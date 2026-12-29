@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc */
+/* asmtree-syms: memset=0x0804b7cc */
 #include "CSensorPhalanx.h"
 
 extern "C" int magnitude(int value) __asm__("FUN_08049574");

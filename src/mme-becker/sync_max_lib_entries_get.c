@@ -40,14 +40,14 @@ int sync_max_lib_entries_get(void *db, uint64_t msid, struct sync_thread *t)
 
 int sync_skip_file(const char *name)
 {
-    if (name[0] == '.' && (name[1] == '\0' || (name[1] == '.' && name[2] == '\0')))
-        goto skip;
-    if (sync_skip_regex != NULL) {
-        do { } while (0);
-        if (regexec(sync_skip_regex, name, 0, NULL, 0) == 0)
-            goto skip;
+    if (name[0] != '.' || name[1] != '\0' && (name[1] != '.' || name[2] != '\0')) {
+        if (sync_skip_regex != NULL) {
+            do {
+            } while (0);
+            if (regexec(sync_skip_regex, name, 0, NULL, 0) == 0)
+                return 1;
+        }
+        return 0;
     }
-    return 0;
-skip:
     return 1;
 }

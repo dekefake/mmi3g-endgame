@@ -10,9 +10,9 @@ int TtsUtil_1875(void)
 {
     int t1, t2, t3;
     t1 = FUN_08112754();
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t3 = 0;
-        goto L2;
+        return t3;
     }
     t2 = F(t1, 8, int);
     F(F(t1, 8, int), 1404, int) = 0;
@@ -21,6 +21,5 @@ int TtsUtil_1875(void)
     F(t2, 17160, int) = (int)encoderLsf1;
     F(t2, 17164, int) = (int)encoderLsf2;
     t3 = t1;
-L2:
     return t3;
 }

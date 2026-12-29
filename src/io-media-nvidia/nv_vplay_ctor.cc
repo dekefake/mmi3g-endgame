@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: strcpy=0x08044fb8 */
 extern "C" char *strcpy(char *d, const char *s);
 
 struct gl_Msg {

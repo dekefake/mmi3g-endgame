@@ -11,14 +11,11 @@ int Srec_089(int v0, int v4, int v8)
     int v16;
     v12 = 0;
     v16 = v4;
-L80bf92a:
-    if (v16 < v8) {
+    while (v16 < v8) {
         if (StarRec_PAL_strcmp((((struct o68_l *)v0)->f + *(int *)(((struct o64_l *)v0)->f + (v16 * 16))), (int)
-            "@voice:+vt+") != 0) {
+            "@voice:+vt+") != 0)
             v12 = (v12 + 1);
-        }
         v16 = (v16 + 1);
-        goto L80bf92a;
     }
     return v12;
 }

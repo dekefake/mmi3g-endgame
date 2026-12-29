@@ -53,7 +53,7 @@ struct a2dp_stream *openA2dpDevice(struct a2dp *self, struct a2dp_req *req, int 
     a2dp_dbg_conn("a2dpopen", i, i >= self->stream_count, self->stream_count);
     if (i >= self->stream_count) {
         CDispatcher_SendInfo2Router(self->owner, "WARNING openA2dpDevice() no free instance available.");
-        goto out;
+        return s;
     }
     s = &self->streams[i];
     addr = *req->addr;
@@ -76,6 +76,5 @@ struct a2dp_stream *openA2dpDevice(struct a2dp *self, struct a2dp_req *req, int 
         } else
             s->active = 1;
     }
-out:
     return s;
 }

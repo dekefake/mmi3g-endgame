@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms:        _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+static inline int getInt(const char *p) { return *(const int *)p; }
 extern const CHBTraceInfo ti08fc6c28 __asm__("d_09d78618");
 extern const char m108fc6c28[] __asm__("s_09966b1c");
 extern const char m208fc6c28[] __asm__("s_09966b3c");
@@ -11,26 +12,24 @@ int f08fc6c28(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc6c28);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc6c28(self, *(int *)(self + k) + 17, m108fc6c28); }
+        h = look08fc6c28(self, getInt(self + 144) + 17, m108fc6c28);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc6c28);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
+            t.error(m308fc6c28);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
-        t.error(m308fc6c28);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -45,26 +44,24 @@ int f08fc6d64(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc6d64);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc6d64(self, *(int *)(self + k) + 17, m108fc6d64); }
+        h = look08fc6d64(self, getInt(self + 144) + 17, m108fc6d64);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc6d64);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
+            t.error(m308fc6d64);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
-        t.error(m308fc6d64);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -79,26 +76,24 @@ int f08fc7014(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc7014);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc7014(self, *(int *)(self + k) + 17, m108fc7014); }
+        h = look08fc7014(self, getInt(self + 144) + 17, m108fc7014);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc7014);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
+            t.error(m308fc7014);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
-        t.error(m308fc7014);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -113,26 +108,24 @@ int f08fc7150(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc7150);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc7150(self, *(int *)(self + k) + 17, m108fc7150); }
+        h = look08fc7150(self, getInt(self + 144) + 17, m108fc7150);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc7150);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
+            t.error(m308fc7150);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
-        t.error(m308fc7150);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -147,26 +140,24 @@ int f08fc73ac(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc73ac);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc73ac(self, *(int *)(self + k) + 17, m108fc73ac); }
+        h = look08fc73ac(self, getInt(self + 144) + 17, m108fc73ac);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc73ac);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
+            t.error(m308fc73ac);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
-        t.error(m308fc73ac);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -181,26 +172,24 @@ int f08fc74e8(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc74e8);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc74e8(self, *(int *)(self + k) + 17, m108fc74e8); }
+        h = look08fc74e8(self, getInt(self + 144) + 17, m108fc74e8);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc74e8);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
+            t.error(m308fc74e8);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 696))(self, h, a, b, c)) {
-        t.error(m308fc74e8);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -215,26 +204,24 @@ int f08fc79f8(char *self, int a, int b, int c, int s0, int s1)
 {
     int h = 0;
     CHBTrace t(&ti08fc79f8);
-    char *vt;
     if (s1 == 0)
-        { register int k __asm__("r0") = 144; h = look08fc79f8(self, *(int *)(self + k) + 17, m108fc79f8); }
+        h = look08fc79f8(self, getInt(self + 144) + 17, m108fc79f8);
     else
         h = ((int (*)(char *, int))*(void **)(*(char **)self + 708))(self, s1);
     if (h == 0) {
         t.error(m208fc79f8);
-        goto fail;
+    } else {
+        int z = (c == 0) & (s1 != 0);
+        if (z)
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+        if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
+            t.error(m308fc79f8);
+        } else {
+            if (s1 != 0)
+                return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
+            return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
+        }
     }
-    int z = (c == 0) & (s1 != 0);
-    if (z)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    if (!((int (*)(char *, int, int, int, int))*(void **)(*(char **)self + 692))(self, h, a, b, c)) {
-        t.error(m308fc79f8);
-        goto fail;
-    }
-    if (s1 != 0)
-        return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 724))(self, s0, &h);
-    return ((int (*)(char *, int *))*(void **)(*(char **)self + 712))(self, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }

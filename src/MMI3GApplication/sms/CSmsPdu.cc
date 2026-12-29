@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/sms -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CSmsAddressC1Ev=0x08f7cf3c _ZN14CSmsDeliverPduC1EP7CSmsPdu=0x08f7a2e4 _ZN13CSmsSubmitPduC1EP7CSmsPdu=0x08f79c48 _ZN19CSmsStatusReportPduC1EP7CSmsPdu=0x08f79558 _ZN7CSmsPduC1EP15CSmsPduSettings=0x08f77a7c _ZTV11CSmsAddress=0x09935580 _ZTV7CSmsPdu=0x09934d54 memcpy=0x08049910 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN14CSmsDeliverPduC1EP7CSmsPdu=0x08f7a2e4 _ZN13CSmsSubmitPduC1EP7CSmsPdu=0x08f79c48 _ZN19CSmsStatusReportPduC1EP7CSmsPdu=0x08f79558 _ZN7CSmsPduC1EP15CSmsPduSettings=0x08f77a7c _ZTV11CSmsAddress=0x09935580 _ZTV7CSmsPdu=0x09934d54 memcpy=0x08049910 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 #define CHBSTRING_UNSIGNED_AT
 #include "CSmsPdu.h"
 

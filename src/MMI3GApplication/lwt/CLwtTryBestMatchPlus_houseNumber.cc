@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/lwt */
-/* asmtree-syms: _ZN14SLwtNameResultC1Ev=0x08301d88 sprintf=0x0804bf58 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN14SLwtNameResultC1Ev=0x08301d88 sprintf=0x0804bf58 memset=0x0804b7cc */
 #include "CLwtLitAccess.h"
 #include "CLwtTryBestMatchPlus.h"
 #include "CLwtNameList.h"

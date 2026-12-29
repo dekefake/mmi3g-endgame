@@ -29,11 +29,11 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int HspGwResult_FromString(const char *s, int *value) __asm__("FUN_08102b40");
 int sRcCtrl_BSSHSPConnectSCO_callDataComposeFunc(void *gcf, int *req) __asm__("FUN_0811de84");
 int sRcCtrl_BSSHSPConnectSCO_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811dec0");
-int RcCtrl_BSSHSPConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, const char **ppResultOfReceiver) __asm__("FUN_0811dd64");
+int RcCtrl_BSSHSPConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *const pRcData, const char **ppResultOfReceiver) __asm__("FUN_0811dd64");
 
 extern const char *const RcCtrl_ResultNames[] __asm__("d_083b0c3c");
 
-int RcCtrl_BSSHSPConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, const char **ppResultOfReceiver)
+int RcCtrl_BSSHSPConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *const pRcData, const char **ppResultOfReceiver)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
@@ -83,7 +83,6 @@ int RcCtrl_BSSHSPConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData,
             }
         }
     }
-    asm volatile ("" : : "r" (pRcData));
     return ret;
 }
 

@@ -7,17 +7,15 @@ int EncoderWbe11_1470(int a0)
 {
     int t1, t2, t3, t4;
     t1 = F(a0, 80, int);
-    if (!(F(a0, 80, int) == 0))
-        goto L2;
-    F(a0, 72, int) = 13;
-    t4 = t1;
-    goto L3;
-L2:
+    if (F(a0, 80, int) == 0) {
+        F(a0, 72, int) = 13;
+        t4 = t1;
+        return t4;
+    }
     t2 = F(a0, 76, int);
     F(a0, 80, int) = (t1 - 1);
     t3 = F((t2 + ((t1 - 1) << 2)), 0, int);
     t4 = t3;
-L3:
     return t4;
 }
 
@@ -27,17 +25,15 @@ int EncoderWbe11_1471(int a0)
 {
     int t1, t2, t3, t4;
     t1 = F(a0, 80, int);
-    if (!(F(a0, 80, int) == 0))
-        goto L2;
-    F(a0, 72, int) = 13;
-    t4 = t1;
-    goto L3;
-L2:
+    if (F(a0, 80, int) == 0) {
+        F(a0, 72, int) = 13;
+        t4 = t1;
+        return t4;
+    }
     t2 = F(a0, 76, int);
     F(a0, 80, int) = (t1 - 1);
     t3 = F((t2 + ((t1 - 1) << 2)), 0, int);
     t4 = t3;
-L3:
     return t4;
 }
 

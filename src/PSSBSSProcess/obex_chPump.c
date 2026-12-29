@@ -13,14 +13,14 @@ static __inline__ int obex_chAvail(struct obex *o, struct obex_ch *c)
 {
     register signed char raw __asm__("r1") = *(signed char *)&c->f20;
     register unsigned int m __asm__("r5") = (unsigned char)raw;
+
     if (m == 0)
         return 0;
     else if (m > 9) {
         register unsigned int b __asm__("r1") = o->f242;
         register int w __asm__("r2") = *(short *)&o->f228;
-        register int r __asm__("r0") = w;
-        r += b;
-        return r;
+        w += b;
+        return w;
     } else
         return obex_getF2a0(o);
 }

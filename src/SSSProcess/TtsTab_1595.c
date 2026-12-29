@@ -5,20 +5,16 @@ void TtsTab_1595(int a0, int a1) __asm__("FUN_080b26e8");
 
 void TtsTab_1595(int a0, int a1)
 {
-    if ((a0 == 0))
-        goto L2;
+    if (a0 == 0)
+        return;
     F(a0, 56, int) = a1;
-L2:
-    ;
 }
 
 void TtsTab_1596(int a0, int a1) __asm__("FUN_080b26fc");
 
 void TtsTab_1596(int a0, int a1)
 {
-    if ((a0 == 0))
-        goto L2;
+    if (a0 == 0)
+        return;
     F(a0, 160, int) = a1;
-L2:
-    ;
 }

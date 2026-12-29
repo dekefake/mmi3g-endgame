@@ -9,16 +9,12 @@ int SAIP_1242(int a0)
 {
     int t2, t3;
     t3 = 1;
-    if (!(a0 == 0))
-        goto L2;
-    t3 = 5;
-    goto L4;
-L2:
-    if ((F(a0, 8, int) == 0))
-        goto L4;
-    t2 = FUN_08099e88(a0);
-    t3 = t2;
-L4:
+    if (a0 == 0)
+        t3 = 5;
+    else if (F(a0, 8, int) != 0) {
+        t2 = FUN_08099e88(a0);
+        t3 = t2;
+    }
     return t3;
 }
 
@@ -28,12 +24,9 @@ int SAIP_1243(int a0)
 {
     int t2;
     t2 = 1;
-    if (!(a0 == 0))
-        goto L2;
-    t2 = 5;
-    goto L3;
-L2:
-    F(a0, 12, int) = F(a0, 8, int);
-L3:
+    if (a0 == 0)
+        t2 = 5;
+    else
+        F(a0, 12, int) = F(a0, 8, int);
     return t2;
 }

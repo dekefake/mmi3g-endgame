@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __udivdi3_i4=0x08045bac __divdi3_i4=0x08045630 */
 static inline bool NV_FAILED(int r) { return r < 0; }
 
 struct NvAud;

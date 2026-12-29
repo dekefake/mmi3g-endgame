@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _ZnajRKSt9nothrow_t=0x08045e1c _ZSt7nothrow=0x083806d0 _ZdaPv=0x08045984 */
+/* asmtree-syms: _ZnajRKSt9nothrow_t=0x08045e1c _ZSt7nothrow=0x083806d0 */
 namespace std {
 struct nothrow_t {
 };
@@ -126,8 +126,7 @@ int cbuffers_heap_get(CBuffersHeap *p, CBuffer **out, unsigned n)
     CBuffer *b = *out;
     b->size = n;
     b->len = n;
-    __asm__ volatile ("");
-    b->pos = d;
     b->data = d;
+    b->pos = d;
     return 0;
 }

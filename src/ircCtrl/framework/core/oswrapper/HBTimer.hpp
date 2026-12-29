@@ -7,12 +7,6 @@ namespace HBTimer
 {
 struct SHBTimerServer;
 
-struct SHBTimerServerInfo
-{
-    HBOSTypes::TID threadID;
-    UInt64 cpuTime;
-};
-
 bool destroyTimer(SHBTimerServer& timerServer, UInt32 timerHandle);
 }
 

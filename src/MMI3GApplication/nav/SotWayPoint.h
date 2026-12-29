@@ -64,6 +64,7 @@ private:
 
 class SotWayPointList {
 public:
+    SotWayPointList();
     void init(SotWayPoint *points, unsigned int size) __asm__("FUN_08f35c38");
     void init(void *state) __asm__("FUN_08f35d04");
     void load(const void *state) __asm__("FUN_08f35d2e");

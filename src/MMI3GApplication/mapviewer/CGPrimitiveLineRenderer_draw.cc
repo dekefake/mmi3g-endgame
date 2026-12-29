@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI9CGGRValueEC1Ev=0x09321c80 _ZN7CHBListI9CGGRValueED1Ev=0x09321ca4 _ZN7CHBListI9CGGRValueEixEi=0x09321d10 _ZNK7CHBListI11CShortPointEixEi=0x09321cdc _ZN7CHBListI9CGGRValueE6insertEiiPKS0_=0x09321d94 sqrtf=0x08049788 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI9CGGRValueEC1Ev=0x09321c80 _ZN7CHBListI9CGGRValueED1Ev=0x09321ca4 _ZN7CHBListI9CGGRValueEixEi=0x09321d10 _ZNK7CHBListI11CShortPointEixEi=0x09321cdc _ZN7CHBListI9CGGRValueE6insertEiiPKS0_=0x09321d94 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGGRLineRenderer.h"
 #include "CGColor.h"

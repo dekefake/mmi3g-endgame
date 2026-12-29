@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct conv { unsigned fl:2; unsigned r:30; int src; int pos; int (*f3)(); void (*f4)(); int (*f5)(); int (*f6)(); int (*f7)(); int arg; int cv; int x10; int out; int olen; int ipos; };
 

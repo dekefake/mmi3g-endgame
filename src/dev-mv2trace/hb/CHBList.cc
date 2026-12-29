@@ -1,4 +1,3 @@
-/* asmtree-syms:  */
 #include "CHBList.h"
 
 struct CHBListHeader {

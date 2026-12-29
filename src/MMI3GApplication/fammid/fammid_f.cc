@@ -3,7 +3,7 @@
 #include "CHBTrace.h"
 extern const CHBTraceInfo ti083be4a8 __asm__("d_09cd9a50");
 extern const char m083be4a8[] __asm__("s_094f178c");
-int *g083be4a8(void *) __asm__("FUN_0805f3e4");
+int *g083be4a8(void *, int) __asm__("FUN_0805f3e4");
 struct O083be4a8 {
     virtual void v0();
     virtual void v1();
@@ -24,13 +24,13 @@ int f083be4a8(char *self)
 {
     CHBTrace t(&ti083be4a8);
     int r = 0;
-    register int id __asm__("r5") = *(int *)(self + 36);
+    int id = *(int *)(self + 36);
     if (id < 0) {
         t.warning(m083be4a8);
         return -1;
     }
     if (*(O083be4a8 **)(self + 28)) {
-        int *a = g083be4a8(self + 48);
+        int *a = g083be4a8(self + 48, id);
         r = (*(O083be4a8 **)(self + 28))->run(*a);
     }
     return r;
@@ -38,7 +38,7 @@ int f083be4a8(char *self)
 
 extern const CHBTraceInfo ti083be524 __asm__("d_09cd9a50");
 extern const char m083be524[] __asm__("s_094f17bc");
-int *g083be524(void *) __asm__("FUN_0805f3e4");
+int *g083be524(void *, int) __asm__("FUN_0805f3e4");
 struct O083be524 {
     virtual void v0();
     virtual void v1();
@@ -58,13 +58,13 @@ int f083be524(char *self)
 {
     CHBTrace t(&ti083be524);
     int r = -1;
-    register int id __asm__("r5") = *(int *)(self + 36);
+    int id = *(int *)(self + 36);
     if (id < 0) {
         t.warning(m083be524);
         return -1;
     }
     if (*(O083be524 **)(self + 28)) {
-        int *a = g083be524(self + 48);
+        int *a = g083be524(self + 48, id);
         r = (*(O083be524 **)(self + 28))->run(*a);
     }
     return r;
@@ -72,7 +72,7 @@ int f083be524(char *self)
 
 extern const CHBTraceInfo ti083be5a0 __asm__("d_09cd9a50");
 extern const char m083be5a0[] __asm__("s_094f17ec");
-int *g083be5a0(void *) __asm__("FUN_0805f3e4");
+int *g083be5a0(void *, int) __asm__("FUN_0805f3e4");
 struct O083be5a0 {
     virtual void v0();
     virtual void v1();
@@ -91,13 +91,13 @@ int f083be5a0(char *self)
 {
     CHBTrace t(&ti083be5a0);
     int r = -1;
-    register int id __asm__("r5") = *(int *)(self + 36);
+    int id = *(int *)(self + 36);
     if (id < 0) {
         t.warning(m083be5a0);
         return -1;
     }
     if (*(O083be5a0 **)(self + 28)) {
-        int *a = g083be5a0(self + 48);
+        int *a = g083be5a0(self + 48, id);
         r = (*(O083be5a0 **)(self + 28))->run(*a);
     }
     return r;
@@ -105,7 +105,7 @@ int f083be5a0(char *self)
 
 extern const CHBTraceInfo ti083be61c __asm__("d_09cd9a50");
 extern const char m083be61c[] __asm__("s_094f181c");
-int *g083be61c(void *) __asm__("FUN_0805f3e4");
+int *g083be61c(void *, int) __asm__("FUN_0805f3e4");
 struct O083be61c {
     virtual void v0();
     virtual void v1();
@@ -123,13 +123,13 @@ int f083be61c(char *self)
 {
     CHBTrace t(&ti083be61c);
     int r = -1;
-    register int id __asm__("r5") = *(int *)(self + 36);
+    int id = *(int *)(self + 36);
     if (id < 0) {
         t.warning(m083be61c);
         return -1;
     }
     if (*(O083be61c **)(self + 28)) {
-        int *a = g083be61c(self + 48);
+        int *a = g083be61c(self + 48, id);
         r = (*(O083be61c **)(self + 28))->run(*a);
     }
     return r;

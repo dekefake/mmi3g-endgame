@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9S092a5214aSERKS_=0x092a5214 _ZN9U092a5214aSERKS_=0x080bbd40 __movstrSI12_i4=0x0804d180 _ZN9S0934e3acaSERKS_=0x0934e3ac _ZN9U0934e3acaSERKS_=0x080bbd40 __movstrSI12_i4=0x0804d180 _ZN9S093684e8aSERKS_=0x093684e8 _ZN9U093684e8aSERKS_=0x093684a8 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9S092a5214aSERKS_=0x092a5214 _ZN9U092a5214aSERKS_=0x080bbd40 __movstrSI12_i4=0x0804d180 _ZN9S0934e3acaSERKS_=0x0934e3ac _ZN9U0934e3acaSERKS_=0x080bbd40 _ZN9S093684e8aSERKS_=0x093684e8 _ZN9U093684e8aSERKS_=0x093684a8 */
 
 struct T092a5214 { int m[3]; };
 struct U092a5214 { int x; U092a5214 &operator=(const U092a5214 &); };

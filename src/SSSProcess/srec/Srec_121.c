@@ -19,9 +19,8 @@ int Srec_121(int v0, int v4)
     v8 = 0;
     if (v8 != 0) {
         v12 = *(int *)(FUN_080beca8(v0));
-        if (v12 != 1) {
-            if (v12 != 5) goto L80c11ee;
-        }
+        if (v12 != 1 && v12 != 5)
+            goto L80c11ee;
         FUN_080c120c(v0, v4);
     } else {
 L80c11ee:
@@ -76,17 +75,12 @@ int Srec_127(int v0, int v4)
     int v8;
     if (((struct o1192_l *)v0)->f != v4) {
         v8 = 0;
-        if (v4 != 0) {
-            if ((v4 & -4) == 0) goto L80c1332;
-        }
-        return 0;
-L80c1332:
-        if ((v4 & 2) != 0) {
+        if (v4 == 0 || (v4 & -4) != 0)
+            return 0;
+        if ((v4 & 2) != 0)
             v8 = (v8 | 2);
-        }
-        if ((v4 & 1) != 0) {
+        if ((v4 & 1) != 0)
             v8 = (v8 | 1);
-        }
         FUN_08104204(((struct o40_l *)((struct o248_l *)v0)->f)->f, v8);
         ((struct o1192_l *)v0)->f = v4;
         ((struct o268_l *)v0)->f = (((struct o268_l *)v0)->f | 1);

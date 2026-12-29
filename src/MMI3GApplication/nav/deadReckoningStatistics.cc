@@ -1,0 +1,39 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN30CNavExLogdevWPNavigationClientD1Ev=0x08e27f28 _ZN30CNavExLogdevWPNavigationClientD0Ev=0x08e28014 _ZTV30CNavExLogdevWPNavigationClient=0x0986510c _ZN33CNavExLogdevTrailManagementClientD1Ev=0x08e28ca4 _ZN33CNavExLogdevTrailManagementClientD0Ev=0x08e28d90 _ZTV33CNavExLogdevTrailManagementClient=0x09865804 _ZN31CNavExLogdevStatusControlClientD1Ev=0x08e2a438 _ZN31CNavExLogdevStatusControlClientD0Ev=0x08e2a524 _ZTV31CNavExLogdevStatusControlClient=0x09865d0c _ZN30CNavExLogdevSpeechOutputClientD1Ev=0x08e2ae5c _ZN30CNavExLogdevSpeechOutputClientD0Ev=0x08e2af48 _ZTV30CNavExLogdevSpeechOutputClient=0x09866828 _ZN31CNavExLogdevRouteGuidanceClientD1Ev=0x08e2b258 _ZN31CNavExLogdevRouteGuidanceClientD0Ev=0x08e2b354 _ZTV31CNavExLogdevRouteGuidanceClient=0x09866b08 _ZN23CNavExLogdevRouteClientD1Ev=0x08e2c6a8 _ZN23CNavExLogdevRouteClientD0Ev=0x08e2c7a4 _ZTV23CNavExLogdevRouteClient=0x09866cf8 _ZN29CNavExLogdevPositioningClientD1Ev=0x08e2d820 _ZN29CNavExLogdevPositioningClientD0Ev=0x08e2d90c _ZTV29CNavExLogdevPositioningClient=0x09867894 _ZN33CNavExLogdevMapRouteDisplayClientD1Ev=0x08e2dd60 _ZN33CNavExLogdevMapRouteDisplayClientD0Ev=0x08e2de5c _ZTV33CNavExLogdevMapRouteDisplayClient=0x09867b08 _ZN31CNavExLogdevLocationInputClientD1Ev=0x08e2f328 _ZN31CNavExLogdevLocationInputClientD0Ev=0x08e2f424 _ZTV31CNavExLogdevLocationInputClient=0x09867d50 _ZN24CDeadReckoningStatisticsD2Ev=0x0937481c */
+#include "deadReckoningStatistics.h"
+
+CNavExLogdevWPNavigationClient::~CNavExLogdevWPNavigationClient()
+{
+}
+
+CNavExLogdevTrailManagementClient::~CNavExLogdevTrailManagementClient()
+{
+}
+
+CNavExLogdevStatusControlClient::~CNavExLogdevStatusControlClient()
+{
+}
+
+CNavExLogdevSpeechOutputClient::~CNavExLogdevSpeechOutputClient()
+{
+}
+
+CNavExLogdevRouteGuidanceClient::~CNavExLogdevRouteGuidanceClient()
+{
+}
+
+CNavExLogdevRouteClient::~CNavExLogdevRouteClient()
+{
+}
+
+CNavExLogdevPositioningClient::~CNavExLogdevPositioningClient()
+{
+}
+
+CNavExLogdevMapRouteDisplayClient::~CNavExLogdevMapRouteDisplayClient()
+{
+}
+
+CNavExLogdevLocationInputClient::~CNavExLogdevLocationInputClient()
+{
+}

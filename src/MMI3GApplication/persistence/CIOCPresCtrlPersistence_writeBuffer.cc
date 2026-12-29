@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SIOCRequestC1Ev=0x09078d98 _ZN12CDiagBusDataC1Ev=0x0807dd08 _ZN12CDiagBusDataD1Ev=0x0807d524 atexit=0x0804bfac __tcf_0=0x0890dac4 .text.FUN_0890dac4=0x0890dac4 _ZGVZN23CIOCPresCtrlPersistence18processWriteBufferERKxRK16CPersistenceDataiE7request=0x09d03c24 _ZZN23CIOCPresCtrlPersistence18processWriteBufferERKxRK16CPersistenceDataiE7request=0x09d03cfc _ZN11SIOCRequestD1Ev=0x09078d6c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SIOCRequestC1Ev=0x09078d98 _ZN12CDiagBusDataC1Ev=0x0807dd08 _ZN12CDiagBusDataD1Ev=0x0807d524 atexit=0x0804bfac __tcf_0=0x0890dac4 _ZGVZN23CIOCPresCtrlPersistence18processWriteBufferERKxRK16CPersistenceDataiE7request=0x09d03c24 _ZZN23CIOCPresCtrlPersistence18processWriteBufferERKxRK16CPersistenceDataiE7request=0x09d03cfc _ZN11SIOCRequestD1Ev=0x09078d6c */
 #include "CIOCPresCtrlDevices.h"
 
 extern const CHBTraceInfo traceWriteBuffer __asm__("d_09d03a3c");

@@ -12,16 +12,13 @@ int btio_devResume(struct btio_dev *d)
 
     btio_lock(d->f0);
     if (d->excl == 2) {
-        int r;
-
         btio_unlock(d->f0);
-        r = bt_chResume(&d->ch);
-        ret = (r == 2 || r == 19) == 0;
+        ret = bt_chResume(&d->ch);
+        ret = (ret == 2 || ret == 19) == 0;
         d->excl = 1;
         btio_lock(d->f0);
     }
     d->up = 0;
     btio_unlock(d->f0);
-    __asm__ volatile ("" : : "r" (ret));
     return ret;
 }

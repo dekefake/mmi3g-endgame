@@ -23,82 +23,79 @@ static inline int sMergePlugin_CreateSysTables(void)
     db = DataBase_GetDb();
     if (db == 0) {
         ret = 3;
-        goto end;
-    }
-    if (Unidb_ObjectExists(*db, "sys_merge_phonebooks", 0) == 103)
-        goto end;
-    if (Unidb_Exec(*db, "BEGIN IMMEDIATE TRANSACTION _MERGE_PLUGIN_CREATE_SYSTABLES", &err) != 0) {
-        ret = 4;
-        DataBase_FreeResult(&err);
-    } else
-        began = 1;
-    if (ret != 0)
-        goto end;
-    if (Unidb_ObjectExists(*db, "sys_merge_phonebooks", 0) != 103) {
-        StarRec_PAL_sprintf(sql,
-            "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer NOT NULL,ENTRY_DATE DATETIME );",
-            "sys_merge_phonebooks", "ID", "PB_TYPE_ID");
-        if (Unidb_Exec(*db, sql, &err) != 0) {
+    } else if (Unidb_ObjectExists(*db, "sys_merge_phonebooks", 0) != 103) {
+        if (Unidb_Exec(*db, "BEGIN IMMEDIATE TRANSACTION _MERGE_PLUGIN_CREATE_SYSTABLES", &err) != 0) {
             ret = 4;
             DataBase_FreeResult(&err);
-        } else {
-            StarRec_PAL_sprintf(sql,
-                "CREATE TRIGGER %s AFTER INSERT ON %s BEGIN UPDATE %s SET ENTRY_DATE = DATETIME('NOW') where rowid = new.rowid; end; ",
-                "sys_merged_phonebook_insert_entrydate_trigger", "sys_merge_phonebooks", "sys_merge_phonebooks");
-            if (Unidb_Exec(*db, sql, &err) != 0) {
-                ret = 3;
-                DataBase_FreeResult(&err);
-            }
-        }
-    }
-    if (ret == 0 && Unidb_ObjectExists(*db, "sys_merged_phonebook_delete_phonebook_trigger", 1) != 103) {
-        StarRec_PAL_sprintf(sql,
-            "CREATE TRIGGER %s BEFORE DELETE ON %s BEGIN DELETE FROM %s WHERE %s = (SELECT %s FROM %s WHERE rowid = old.rowid); end; ",
-            "sys_merged_phonebook_delete_phonebook_trigger", "sys_merge_phonebooks", "sys_merge_phonebook_entries",
-            "PB_ID",
-                            "ID", "sys_merge_phonebooks");
-        if (Unidb_Exec(*db, sql, &err) != 0) {
-            ret = 3;
-            DataBase_FreeResult(&err);
-        }
-    }
-    if (ret != 0)
-        goto end;
-    if (Unidb_ObjectExists(*db, "sys_merge_phonebook_type", 0) != 103) {
-        StarRec_PAL_sprintf(sql, "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s varchar(%d));",
-            "sys_merge_phonebook_type", "ID", "CREATION_TYPE", 15);
-        if (Unidb_Exec(*db, sql, &err) != 0) {
-            ret = 4;
-            DataBase_FreeResult(&err);
-        }
-    }
-    if (ret != 0)
-        goto end;
-    if (Unidb_ObjectExists(*db, "sys_merge_phonebook_entries", 0) != 103) {
-        StarRec_PAL_sprintf(sql,
-            "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer, %s integer, %s integer NOT NULL, %s integer NOT NULL, %s varchar(%d) NOT NULL);",
-            "sys_merge_phonebook_entries", "ID", "TAG", "MTAG", "PB_ENTRY_ID", "PB_ID", "NAME",
-                            64);
-        if (Unidb_Exec(*db, sql, &err) != 0) {
-            DataBase_FreeResult(&err);
-            ret = 4;
-        } else {
-            StarRec_PAL_sprintf(sql, "CREATE INDEX %s ON %s(%s);", "sys_merge_table_name_idx",
-                "sys_merge_phonebook_entries", "NAME");
-            if (Unidb_Exec(*db, sql, &err) != 0) {
-                DataBase_FreeResult(&err);
-                ret = 3;
-            } else {
-                StarRec_PAL_sprintf(sql, "CREATE INDEX %s ON %s(%s);", "sys_merge_table_pb_id_idx",
-                    "sys_merge_phonebook_entries", "PB_ID");
+        } else
+            began = 1;
+        if (ret == 0) {
+            if (Unidb_ObjectExists(*db, "sys_merge_phonebooks", 0) != 103) {
+                StarRec_PAL_sprintf(sql,
+                    "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer NOT NULL,ENTRY_DATE DATETIME );",
+                    "sys_merge_phonebooks", "ID", "PB_TYPE_ID");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
+                    ret = 4;
                     DataBase_FreeResult(&err);
+                } else {
+                    StarRec_PAL_sprintf(sql,
+                        "CREATE TRIGGER %s AFTER INSERT ON %s BEGIN UPDATE %s SET ENTRY_DATE = DATETIME('NOW') where rowid = new.rowid; end; ",
+                        "sys_merged_phonebook_insert_entrydate_trigger", "sys_merge_phonebooks", "sys_merge_phonebooks");
+                    if (Unidb_Exec(*db, sql, &err) != 0) {
+                        ret = 3;
+                        DataBase_FreeResult(&err);
+                    }
+                }
+            }
+            if (ret == 0 && Unidb_ObjectExists(*db, "sys_merged_phonebook_delete_phonebook_trigger", 1) != 103) {
+                StarRec_PAL_sprintf(sql,
+                    "CREATE TRIGGER %s BEFORE DELETE ON %s BEGIN DELETE FROM %s WHERE %s = (SELECT %s FROM %s WHERE rowid = old.rowid); end; ",
+                    "sys_merged_phonebook_delete_phonebook_trigger", "sys_merge_phonebooks", "sys_merge_phonebook_entries",
+                    "PB_ID",
+                                    "ID", "sys_merge_phonebooks");
+                if (Unidb_Exec(*db, sql, &err) != 0) {
                     ret = 3;
+                    DataBase_FreeResult(&err);
+                }
+            }
+            if (ret == 0) {
+                if (Unidb_ObjectExists(*db, "sys_merge_phonebook_type", 0) != 103) {
+                    StarRec_PAL_sprintf(sql, "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s varchar(%d));",
+                        "sys_merge_phonebook_type", "ID", "CREATION_TYPE", 15);
+                    if (Unidb_Exec(*db, sql, &err) != 0) {
+                        ret = 4;
+                        DataBase_FreeResult(&err);
+                    }
+                }
+                if (ret == 0) {
+                    if (Unidb_ObjectExists(*db, "sys_merge_phonebook_entries", 0) != 103) {
+                        StarRec_PAL_sprintf(sql,
+                            "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer, %s integer, %s integer NOT NULL, %s integer NOT NULL, %s varchar(%d) NOT NULL);",
+                            "sys_merge_phonebook_entries", "ID", "TAG", "MTAG", "PB_ENTRY_ID", "PB_ID", "NAME",
+                                            64);
+                        if (Unidb_Exec(*db, sql, &err) != 0) {
+                            DataBase_FreeResult(&err);
+                            ret = 4;
+                        } else {
+                            StarRec_PAL_sprintf(sql, "CREATE INDEX %s ON %s(%s);", "sys_merge_table_name_idx",
+                                "sys_merge_phonebook_entries", "NAME");
+                            if (Unidb_Exec(*db, sql, &err) != 0) {
+                                DataBase_FreeResult(&err);
+                                ret = 3;
+                            } else {
+                                StarRec_PAL_sprintf(sql, "CREATE INDEX %s ON %s(%s);", "sys_merge_table_pb_id_idx",
+                                    "sys_merge_phonebook_entries", "PB_ID");
+                                if (Unidb_Exec(*db, sql, &err) != 0) {
+                                    DataBase_FreeResult(&err);
+                                    ret = 3;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
-end:
     if (db != 0 && began == 1) {
         if (ret == 0) {
             if (Unidb_Exec(*db, "COMMIT TRANSACTION _MERGE_PLUGIN_CREATE_SYSTABLES", &err) != 0) {

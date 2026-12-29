@@ -52,11 +52,11 @@ static __inline__ char *sPutChar(char *buf, unsigned char ch, int width, int lef
 static __inline__ char *sPutInt(char *buf, int val, int left, unsigned char pad, int width, int *size)
 {
     int n = 0;
+
     if (buf != 0) {
         int t = val;
         int i;
         char *p;
-
         if (val < 0)
             n = 1;
         do {
@@ -92,9 +92,13 @@ static __inline__ char *sPutInt(char *buf, int val, int left, unsigned char pad,
             buf += n;
             t = val;
             do {
-                __asm__ ("" : : "r" (p));
-                if (t < 0) *p = utf8_digits[-(t % 10)]; else *p = (t % 10)[utf8_digits];
-                p--;
+                if (t < 0) {
+                    *p = utf8_digits[-(t % 10)];
+                    p--;
+                } else {
+                    *p = (t % 10)[utf8_digits];
+                    p--;
+                }
                 t /= 10;
             } while (t != 0);
         }

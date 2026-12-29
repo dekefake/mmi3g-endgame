@@ -76,10 +76,10 @@ int bt_ldevAdd(struct bt_ldev *src, struct bt_ldev **out)
         ev.reg = bt_ldevReg.reg;
         bt_ldevReg.reg->cb(&ev);
     }
-    {
-        register int z __asm__("r0") = 0;
-        if (out)
-            *out = d;
-        return z;
+    if (out) {
+        *out = d;
+        return 0;
+    } else {
+        return 0;
     }
 }

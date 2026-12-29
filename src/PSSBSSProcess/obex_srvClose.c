@@ -34,16 +34,10 @@ int obex_srvClose(struct obsrv *p)
                         ret = 0;
                     } else {
                         int (*fn)(void *, struct obapp_ent2 *, int) = obex_disconnect;
-                        register int off __asm__("r1");
+                        int off;
                         __asm__ volatile ("" : "+r"(fn));
                         off = 0x158;
-                        {
-                            register struct obapp_ent2 *e5 __asm__("r5") = e;
-                            {
-                                register int flag __asm__("r6") = 1;
-                                ret = fn(base + off, e5, flag);
-                            }
-                        }
+                        ret = fn(base + off, e, 1);
                         if (ret == 0) {
                             e->st.mode = 0;
                             p->hs.f24 = 0;

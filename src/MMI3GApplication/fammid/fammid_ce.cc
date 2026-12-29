@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:   _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 void lg08304f58(char *p, int lv, const char *s, int a, int b) __asm__("FUN_08df1e54");
 extern const char s08304f58[] __asm__("s_09486234");

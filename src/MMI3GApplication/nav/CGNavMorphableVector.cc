@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGNavRouteMemoryContainerD1Ev=0x08153c24 _ZN20CGNavMorphableVectorC1EPK22CGNavRouteMemoryConfig=0x0815cfc4 _ZN22CGNavRouteMemoryVectorC1Ev=0x08153ee0 _ZN28CGNavSortedRouteMemoryVectorC1Ei=0x0815cf9c _ZN14CGNavRouteInfoC1Ev=0x08153228 _ZN20CGNavFreeIdentifiersC1Ei=0x0815b684 _ZN20CGNavFreeIdentifiersD1Ev=0x08111b6c _ZN25CGNavRouteMemoryContainerC1ERKS_=0x08158928 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGNavRouteMemoryContainerD1Ev=0x08153c24 _ZN20CGNavMorphableVectorC1EPK22CGNavRouteMemoryConfig=0x0815cfc4 _ZN22CGNavRouteMemoryVectorC1Ev=0x08153ee0 _ZN28CGNavSortedRouteMemoryVectorC1Ei=0x0815cf9c _ZN14CGNavRouteInfoC1Ev=0x08153228 _ZN20CGNavFreeIdentifiersC1Ei=0x0815b684 _ZN20CGNavFreeIdentifiersD1Ev=0x08111b6c _ZN25CGNavRouteMemoryContainerC1ERKS_=0x08158928 */
 #include "CGNavRouteMemory.h"
 
 class CGNavFreeIdentifiers {

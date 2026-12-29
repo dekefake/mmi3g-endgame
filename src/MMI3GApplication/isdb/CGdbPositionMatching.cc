@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CGdbLineRefC1Ev=0x08cadd54 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN18CHeapObjectPointerD1Ev=0x08cc48ec _ZN16CGdbTileGeometryC1EPK12CGdbTileData=0x092533f0 _ZN16CGdbTileGeometryD1Ev=0x09250d14 abs=0x0804cdac */
+/* asmtree-syms: _ZN11CGdbLineRefC1Ev=0x08cadd54 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN16CGdbTileGeometryC1EPK12CGdbTileData=0x092533f0 _ZN16CGdbTileGeometryD1Ev=0x09250d14 abs=0x0804cdac */
 #include "CGdb.h"
 #include "CGdbRefFinder.h"
 #include "CGdbRouteMatcher.h"

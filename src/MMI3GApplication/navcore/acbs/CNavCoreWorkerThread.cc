@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN20CNavCoreWorkerThreadC2Ev=0x08e88824 _ZN20CNavCoreWorkerThreadD0Ev=0x08e888fc _ZN20CNavCoreWorkerThreadD1Ev=0x08e889a0 _ZN20CNavCoreWorkerThreadD2Ev=0x08e88a38 _ZTV20CNavCoreWorkerThread=0x09875f08 _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN13CHBWorkerBaseD2Ev=0x08c7817c _ZN14CHBThreadLocalI20CNavCoreWorkerThreadE3setERKPS0_=0x08063b48 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZdlPv=0x0807e414 memcpy=0x08049910 */
+/* asmtree-syms: _ZN20CNavCoreWorkerThreadC2Ev=0x08e88824 _ZN20CNavCoreWorkerThreadD0Ev=0x08e888fc _ZN20CNavCoreWorkerThreadD1Ev=0x08e889a0 _ZN20CNavCoreWorkerThreadD2Ev=0x08e88a38 _ZTV20CNavCoreWorkerThread=0x09875f08 _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN13CHBWorkerBaseD2Ev=0x08c7817c _ZN14CHBThreadLocalI20CNavCoreWorkerThreadE3setERKPS0_=0x08063b48 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZdlPv=0x0807e414 memcpy=0x08049910 _ZN13CNCMv2WrapThrD1Ev=0x08e88b24 _ZTV13CNCMv2WrapThr=0x09875f2c _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
 #include "CHBWorkerThread.h"
+#include "CHBString.h"
 #include "CHBTrace.h"
 
 struct CHBThreadInfo {
@@ -38,19 +39,15 @@ protected:
     int m_running;
 };
 
-struct SNavCoreTask {
-    char m_0[17];
-    char m_name[1];
-};
-
 class CNCMv2WrapThr : public CNavCoreWorkerThread {
 public:
+    virtual ~CNCMv2WrapThr();
     virtual int work() __asm__("FUN_08e8866c");
 
 private:
     void (*m_function)(void *argument);
     void *m_argument;
-    const SNavCoreTask *m_task;
+    CHBString m_name;
 };
 
 class CNavCoreThreadList {
@@ -100,7 +97,7 @@ CNavCoreWorkerThread *CNavCoreWorkerThread::getCurrent()
 int CNCMv2WrapThr::work()
 {
     CHBTrace trace(&g_traceWork);
-    const char *name = m_task->m_name;
+    const char *name = m_name.c_str();
     trace.info(g_execute, name, getMilliseconds() - g_startTime);
     if (m_function)
         m_function(m_argument);
@@ -129,4 +126,11 @@ CNavCoreWorkerThread::~CNavCoreWorkerThread()
     mutex.unlock();
     if (g_currentThread.get() == this)
         g_currentThread.set(0);
+}
+
+CNCMv2WrapThr::~CNCMv2WrapThr()
+{
+    m_function = 0;
+    m_argument = 0;
+    m_name = 0;
 }

@@ -1,8 +1,6 @@
 /* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
-/* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 #include "mmiMost.h"
-
-void *memset(void *target, int value, unsigned size);
 
 typedef struct SMostCandidate {
     int m_0[5];
@@ -36,25 +34,6 @@ typedef struct SMostAreaSearch {
     int m_link;
 } SMostAreaSearch;
 
-typedef struct SMostSearchState {
-    int m_0;
-    int m_4;
-    STmcPosition m_8;
-    STmcPosition m_20;
-    STmcPosition m_32;
-    int m_44;
-    STmcPosition m_48;
-    int m_60[17];
-    int m_128;
-    int m_132;
-    int m_136;
-    int m_140;
-    int m_144;
-    int m_148[20];
-    int m_228;
-    int m_232;
-} SMostSearchState;
-
 typedef struct SMostPositionHolder {
     int m_0[2];
     STmcPosition m_position;
@@ -77,7 +56,6 @@ void mostInitCandidate(SMostCandidate *candidate) __asm__("FUN_08ef285c");
 int mostFirstLink(SMostAreaSearch *const search, int *link) __asm__("FUN_08ef293c");
 int mostNextLink(SMostAreaSearch *const search, int *link) __asm__("FUN_08ef297c");
 void mostSetPosition(SMostPositionHolder *holder, const STmcPosition *position) __asm__("FUN_08ef29bc");
-void mostInitSearchState(SMostSearchState *state) __asm__("FUN_08ef29e8");
 void mostSearchPoint(int first, int second, int third, int level, int limit) __asm__("FUN_08ef3864");
 int mostFindPoint(char *search, int *way, int *distance) __asm__("FUN_08ef38c8");
 void mostSearchNearest(int first, int second, int third, const STmcPosition *position, int level, int limit)
@@ -121,26 +99,6 @@ int mostNextLink(SMostAreaSearch *const search, int *link)
 void mostSetPosition(SMostPositionHolder *holder, const STmcPosition *position)
 {
     holder->m_position = *position;
-}
-
-void mostInitSearchState(SMostSearchState *state)
-{
-    state->m_0 = 0;
-    state->m_4 = 0;
-    state->m_8 = tmcNoPosition;
-    state->m_20 = tmcNoPosition;
-    state->m_32 = tmcNoPosition;
-    state->m_44 = 0;
-    state->m_48 = tmcNoPosition;
-    memset(state->m_60, 0, sizeof(state->m_60));
-    state->m_128 = 0x3ffff;
-    state->m_132 = 0x3ffff;
-    state->m_136 = 0x7fffffff;
-    state->m_140 = 0;
-    state->m_144 = 0;
-    memset(state->m_148, 0, sizeof(state->m_148));
-    state->m_228 = 0;
-    state->m_232 = 0;
 }
 
 void mostSearchPoint(int first, int second, int third, int level, int limit)

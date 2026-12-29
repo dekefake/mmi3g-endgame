@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230  _Z10hbListCopyI8CGVertexEvPT_PKS1_i=0x08d10ad8 _ZdaPv=0x0807e79c _ZN7CHBListI8CGVertexE6insertEiiPKS0_=0x08d10f10 _ZN7CHBListI8CGVertexE6resizeEiRKS0_=0x08d10bf0 _ZN7CHBListI8CGVertexE7reserveEi=0x08d10b54 _ZN7CHBListI8CGVertexEC1Ei=0x08d109c4 _Znaj=0x0807e760 */
+/* asmtree-syms: _Z10hbListCopyI8CGVertexEvPT_PKS1_i=0x08d10ad8 _ZdaPv=0x0807e79c _ZN7CHBListI8CGVertexE6insertEiiPKS0_=0x08d10f10 _ZN7CHBListI8CGVertexE6resizeEiRKS0_=0x08d10bf0 _ZN7CHBListI8CGVertexE7reserveEi=0x08d10b54 _ZN7CHBListI8CGVertexEC1Ei=0x08d109c4 _Znaj=0x0807e760 */
 #include "CGBatchRenderer.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

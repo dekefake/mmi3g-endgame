@@ -29,17 +29,15 @@ void MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *arg, int status) __asm__("F
 
 static int sMCtrl_GetInstByGapHandle(struct MCtrl *m, int handle, struct MCtrl_inst **out, int *which)
 {
-    unsigned int i;
+    unsigned int i = 0;
     int ret = 1;
 
     if (m != 0) {
         if (out == 0)
             CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
-            register int b __asm__("r2"), c __asm__("r3");
             *out = 0;
-            __asm__ ("" : "=r" (i), "+r" (c) : "0" (0), "r" (b), "r" (m->count));
-            for (; i < m->count; i++) {
+            for (i = 0; i < m->count; i++) {
                 if (m->inst[i].gapHandle1 == handle) {
                     *out = &m->inst[i];
                     i = m->count;
@@ -67,7 +65,6 @@ void MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *arg, int status)
         return;
     if (d->m != 0) {
         if (status == 1) {
-            register int b __asm__("r2"), c __asm__("r3");
             if (sMCtrl_GetInstByGapHandle(d->m, d->handle, &inst, &which) != 0) {
                 CDispatcher_SendError2Router(d->m->owner,
                     "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), sMCtrl_GetInstByGapHandle() failed.");

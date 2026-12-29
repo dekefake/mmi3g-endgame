@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: closedir=0x0804cee0 opendir=0x0804ba88 readdir=0x08049f4c strcat=0x0804a8ec strcmp=0x0804bcd4 strcpy=0x08048cd0 strlen=0x0804cc08 strncpy=0x0804b1ac */
+/* asmtree-syms: closedir=0x0804cee0 opendir=0x0804ba88 readdir=0x08049f4c strcat=0x0804a8ec strcpy=0x08048cd0 */
 #include "CCdmOSDirectoryIterator.h"
 #include "cdmPosix.h"
 #include "cdmTrace.h"

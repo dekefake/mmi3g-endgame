@@ -54,7 +54,7 @@ struct stream *fildes_open(const char *url, const char *mode)
         while (isalnum(c) || c == '+' || c == '-' || c == '.')
             c = *p++;
         if (c == ':')
-            goto fail;
+            return NULL;
         p = (const unsigned char *)url;
     }
     strncpy(m, mode, 3);
@@ -64,9 +64,9 @@ struct stream *fildes_open(const char *url, const char *mode)
         fd = open((const char *)p, O_RDONLY);
     else if (strcmp(m, "wb") == 0)
         fd = open((const char *)p, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (fd < 0) {
+    if (fd < 0)
         AoLog(2, "filedes Couldn't open '%s' for '%s'.\n", p, m);
-    } else {
+    else {
         while ((h = AoIterateHoldGet("AOStreamerFdOpen", 100, &idx, &iface)) != 0) {
             if ((s = iface->open((const char *)p, mode, fd)) != NULL) {
                 if (s->hold == 0)
@@ -77,9 +77,9 @@ struct stream *fildes_open(const char *url, const char *mode)
             }
             AoRelease(h);
         }
-        if ((f = calloc(1, sizeof *f)) == NULL) {
+        if ((f = calloc(1, sizeof *f)) == NULL)
             close(fd);
-        } else {
+        else {
             f->fd = fd;
             f->s.ops = fildes_ops;
             f->s.priv = f;
@@ -89,6 +89,5 @@ struct stream *fildes_open(const char *url, const char *mode)
             free(f);
         }
     }
-fail:
     return NULL;
 }

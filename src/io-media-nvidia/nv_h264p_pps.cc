@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memset=0x08045954 _Znwj=0x08045c60 _Znaj=0x08044fdc _ZdaPv=0x08045984 __movstr_i4_even=0x0804506c */
+/* asmtree-syms: memset=0x08045954 _Znwj=0x08045c60 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 extern "C" void *memset(void *d, int c, unsigned int n);
 void *operator new(unsigned int n);
 void *operator new[](unsigned int n);

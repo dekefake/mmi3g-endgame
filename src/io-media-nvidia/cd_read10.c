@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-thread-jumps */
-/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c close=0x08045e10 devctl=0x08045690 memcpy=0x0804524c */
+/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c memcpy=0x0804524c */
 #define SWAP32(x) ((((x) >> 24) & 0xff) | (((x) >> 8) & 0xff00) | (((x) & 0xff00) << 8) | (((x) & 0xff) << 24))
 #define SWAP24(x) ((((x) >> 16) & 0xff) | ((x) & 0xff00) | (((x) & 0xff) << 16))
 struct nv_trace {
@@ -173,24 +173,23 @@ int cd_read10(struct cd_drive *const d, unsigned int lba, unsigned int *count, c
     d->retries = 32;
     d->single = 0;
     nv_trace_print(nv_trace_get(), 1, cd_read10_passthru_failed, r, lba);
-    if (r == 0)
-        goto fail;
-    d->vt->reset_cache(d);
-    if (d->err_cb->cb != 0) {
-        d->err_cb->cb->vt->on_err(d->err_cb->cb, 1, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
-        switch (res) {
-        case 0:
+    if (r != 0) {
+        d->vt->reset_cache(d);
+        if (d->err_cb->cb != 0) {
+            d->err_cb->cb->vt->on_err(d->err_cb->cb, 1, d->sense[2] & 15, d->sense[12], d->sense[13], &res);
+            switch (res) {
+            case 0:
+                return 0x8000000a;
+            case 1:
+                return 0x80000040;
+            case 2:
+                return 0x80000041;
+            case 3:
+                return 0x8000004d;
+            }
             return 0x8000000a;
-        case 1:
-            return 0x80000040;
-        case 2:
-            return 0x80000041;
-        case 3:
-            return 0x8000004d;
         }
-        return 0x8000000a;
+        nv_trace_print(nv_trace_get(), 1, cd_read10_no_drive_err_cb);
     }
-    nv_trace_print(nv_trace_get(), 1, cd_read10_no_drive_err_cb);
-fail:
     return 0x8000000a;
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CGPathStepperSplineD1Ev=0x08cffa58 _ZN19CGPathStepperSplineD0Ev=0x08cffa94 _ZN17CGPathStepperBaseD2Ev=0x08d03d40 _ZTV19CGPathStepperSpline=0x0982e4ec _ZdlPv=0x0807e414 atexit=0x0804bfac __fpscr_values=0x09a61230 __tcf_0=0x08cff570 _ZZ7pointAtRK17CGPathStepperBaseiE4none=0x09d0c850 _ZGVZ7pointAtRK17CGPathStepperBaseiE4none=0x09a61784 _ZN19CGPathStepperSpline5startEPK11CGPathPointiR12CGPathBufferRK12CGFixedValueP21CGPathAngleCorrectioni=0x08d00188 */
+/* asmtree-syms: _ZN19CGPathStepperSplineD1Ev=0x08cffa58 _ZN19CGPathStepperSplineD0Ev=0x08cffa94 _ZN17CGPathStepperBaseD2Ev=0x08d03d40 _ZTV19CGPathStepperSpline=0x0982e4ec _ZdlPv=0x0807e414 atexit=0x0804bfac __tcf_0=0x08cff570 _ZZ7pointAtRK17CGPathStepperBaseiE4none=0x09d0c850 _ZGVZ7pointAtRK17CGPathStepperBaseiE4none=0x09a61784 _ZN19CGPathStepperSpline5startEPK11CGPathPointiR12CGPathBufferRK12CGFixedValueP21CGPathAngleCorrectioni=0x08d00188 */
 #include "CGPathStepperSpline.h"
 
 unsigned short angleOf(int x, int y) __asm__("FUN_08cf965c");

@@ -175,9 +175,8 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.speech_library`, `b.DATA_REL` | a Harman speech library from its objects: runtime, stubs, link and strip; the `.data.rel` edit its sources need |
 | `b.regroup` | compiled files split into the original's objects; `files=` gives the objects that `file` lines of `objects.txt` name |
 | `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
-| `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/mme-becker/build.py`) |
+| `b.soshdr`, `b.firmware_asm` | a binary still partly in asm (`src/mme-becker/build.py`) |
 | `b.header`, `b.fetch`, `b.write`, `b.changed` | a generated header, a downloaded source tree, a text file, a file kept when its content is the same |
-| `b.cobjects`, `b.defined` | the objects of a `.cobjects` list; the names some objects define |
 | `b.openqnx`, `b.kercall`, `b.link_static` | an openQNX libc source (patch, leaf functions, dropped sections); a kernel call stub; a static program with its map |
 | `b.crtstuff`, `b.cxx_runtime`, `b.libcpp`, `b.libcpp_asm` | GCC 3.4's crtbegin/crtend, its C++ runtime, QNX's libcpp |
 | `b.pinned_list`, `b.unit_name`, `b.pinned` | the changed functions of `layout/<name>.pinned`, linked below the firmware's own file (`research/WHOLE-BINARY.md` section 9) |
@@ -204,8 +203,7 @@ from openQNX.
 A binary still partly in asm is built by `tools/fwasm.sh`: `tools/asmtree.py` turns the firmware file into one
 assembly section per function (extents from Ghidra, `layout/<name>.bodies`) and `tools/asmsrc.py` splits it into the
 units of `layout/<name>.link`. The C objects listed in `layout/<name>.cobjects` replace their asm, and the link places
-everything at its stock address, so the file is byte identical at every step. Functions that do not match yet are
-spliced in as their original bytes from `layout/<name>.park`, with their near-miss C kept in the units.
+everything at its stock address, so the file is byte identical at every step.
 
 Sources use readable names (from log strings, PLT names or what the code does) bound to the original symbols with asm
 labels (`int _msgnext(...) __asm__("FUN_081b4740");`).
@@ -217,7 +215,7 @@ Tools for matching single functions:
 
 ```sh
 tools/match.py <binary> <addr> <file.c> <function> [name=0xaddr...] [--flags=...]   # compile, link at addr, compare
-tools/matchsrc.sh <file.c>                      # a source against the firmware, following its asm labels
+tools/matchsrc.sh <name> <file.c>               # a source against the firmware, following its asm labels
 tools/pool.py <binary> <gendir> <start> <end>   # literal pool words with tree names
 tools/disasm.py <binary> <start> <end>          # disassembly of an address range
 tools/ghidra.sh decompile <binary> <addr>...    # Ghidra's decompile (export: the whole binary)

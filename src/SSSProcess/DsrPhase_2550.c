@@ -10,10 +10,8 @@ void DsrPhase_2550(int a0)
 {
     int t1;
     t1 = F(a0, 0, int);
-    if ((F(a0, 0, int) == 0))
-        goto L2;
-    FUN_08049454_v(F(t1, 12, int));
-L2:
+    if (F(a0, 0, int) != 0)
+        FUN_08049454_v(F(t1, 12, int));
     FUN_08049454_v(F(a0, 0, int));
     F(a0, 0, int) = 0;
 }

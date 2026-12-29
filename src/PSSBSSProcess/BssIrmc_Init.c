@@ -100,10 +100,11 @@ int BssIrmc_Init(struct BssIrmc **out, void *owner, void *config, void **dispatc
     struct BssIrmc *m;
     int i;
 
-    if (out == 0 || owner == 0 || config == 0 || dispatcher == 0)
+    if (out == 0 || owner == 0) {
         ret = 1;
-    else if ((m = internStarRec_PAL_calloc(1, sizeof *m)) == 0) {
-        __asm__ volatile ("" : : "r" (ret), "r" (owner));
+    } else if (config == 0 || dispatcher == 0) {
+        ret = 1;
+    } else if ((m = internStarRec_PAL_calloc(1, sizeof *m)) == 0) {
         CDispatcher_SendError2Router(owner, "IRMC_Init(): StarRec_PAL_calloc(IrmcServiceData) failed.");
         ret = 1;
     } else {

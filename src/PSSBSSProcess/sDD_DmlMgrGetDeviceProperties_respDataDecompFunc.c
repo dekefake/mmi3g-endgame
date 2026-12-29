@@ -38,14 +38,18 @@ int sDD_DmlMgrGetDeviceProperties_respDataDecompFunc(void *pRespGCFStruct, struc
     else if (DmlMgrResult_fromStr(result, &pData->result) != 0)
         ret = 1;
     else if (pData->result == 0) {
-        if (GCFStruct_GetString(pRespGCFStruct, "manufacturer", &manufacturer) != 0
-            || StarRec_PAL_strlen(manufacturer) > 31
-            || GCFStruct_GetString(pRespGCFStruct, "model", &model) != 0
-            || StarRec_PAL_strlen(model) > 31
-            || GCFStruct_GetString(pRespGCFStruct, "version", &version) != 0)
+        if (GCFStruct_GetString(pRespGCFStruct, "manufacturer", &manufacturer) != 0) {
             ret = 1;
-        else {
-            { register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
+        } else if (StarRec_PAL_strlen(manufacturer) > 31) {
+            ret = 1;
+        } else if (GCFStruct_GetString(pRespGCFStruct, "model", &model) != 0) {
+            ret = 1;
+        } else if (StarRec_PAL_strlen(model) > 31) {
+            ret = 1;
+        } else if (GCFStruct_GetString(pRespGCFStruct, "version", &version) != 0) {
+            ret = 1;
+        } else {
+            { int k; __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
             StarRec_PAL_strcpy((*ppModel)->vendor, manufacturer);
             StarRec_PAL_strcpy((*ppModel)->model, model);
             (*ppModel)->version = 0;

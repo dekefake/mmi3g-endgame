@@ -33,9 +33,9 @@ void GPhoneSms_UrcCpms(struct GPhoneSms *s, char **line, int *status) __asm__("F
 
 void GPhoneSms_UrcCpms(struct GPhoneSms *s, char **line, int *status)
 {
+    int *masks = s->masks;
     char name[12];
     int used = 0;
-    int *masks = s->masks;
     int total = 0;
     unsigned int mem;
     int bad;
@@ -67,7 +67,7 @@ void GPhoneSms_UrcCpms(struct GPhoneSms *s, char **line, int *status)
             GPhoneParse_UInt(line, status, &total, ',');
             if (*status != 1 || GPhoneSms_MemFromName(name, &mem) != 0) {
                 mem = 6;
-                { register int one __asm__("r0") = 1; bad = one; }
+                bad = 1;
                 total = 0;
                 used = 0;
             }

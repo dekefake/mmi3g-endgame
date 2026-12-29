@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN13CBthsApiReplyC1EP9GCFStruct=0x08fd14c4 _ZN12CtemicscpapiC2EPKc=0x089eab48 _ZN12CtemicscpapiD2Ev=0x089ec67c _ZTV13CtemicBthsApi=0x099532b4 _ZN13CtemicBthsApiC1EPKcS1_S1_=0x08fbd978 _ZN13CtemicBthsApiD1Ev=0x08fbda6c _ZN13CtemicBthsApiD0Ev=0x08fbdaec */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN12CtemicscpapiC2EPKc=0x089eab48 _ZN12CtemicscpapiD2Ev=0x089ec67c _ZTV13CtemicBthsApi=0x099532b4 _ZN13CtemicBthsApiC1EPKcS1_S1_=0x08fbd978 _ZN13CtemicBthsApiD1Ev=0x08fbda6c _ZN13CtemicBthsApiD0Ev=0x08fbdaec */
 
 #include "CtemicBthsApiState.h"
 #include "CHBTrace.h"

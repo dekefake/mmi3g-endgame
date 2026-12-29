@@ -8,12 +8,10 @@ void SAIPDevCBData_2306(int a0, int a1) __asm__("FUN_080fc114");
 
 void SAIPDevCBData_2306(int a0, int a1)
 {
-    if ((a1 == 0))
-        goto L3;
-    if ((F(a1, 0, int) == 0))
-        goto L3;
+    if (a1 == 0)
+        return;
+    if (F(a1, 0, int) == 0)
+        return;
     FUN_080fe238_v(F(a0, 180, int), a1);
     F(a1, 0, int) = 0;
-L3:
-    ;
 }

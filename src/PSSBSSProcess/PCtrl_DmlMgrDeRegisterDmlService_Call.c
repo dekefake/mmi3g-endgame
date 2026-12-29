@@ -29,7 +29,7 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_ResultToValue(const char *name, int *out) __asm__("FUN_08149764");
-int sPCtrl_DmlMgrDeRegisterDmlService_callDataComposeFunc(void *gcf, struct DmlMgrDeRegisterDmlService_req *arg)
+int sPCtrl_DmlMgrDeRegisterDmlService_callDataComposeFunc(void *gcf, void *pData)
     __asm__("FUN_081471a0");
 int sPCtrl_DmlMgrDeRegisterDmlService_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_081471fc");
 int PCtrl_DmlMgrDeRegisterDmlService_Call(struct PCtrl *m, char *pBTAddress, char *pService) __asm__("FUN_081470ac");
@@ -81,17 +81,18 @@ int PCtrl_DmlMgrDeRegisterDmlService_Call(struct PCtrl *m, char *pBTAddress, cha
     return ret;
 }
 
-int sPCtrl_DmlMgrDeRegisterDmlService_callDataComposeFunc(void *gcf, struct DmlMgrDeRegisterDmlService_req *arg)
+int sPCtrl_DmlMgrDeRegisterDmlService_callDataComposeFunc(void *gcf, void *pData)
 {
-    register struct DmlMgrDeRegisterDmlService_req *req asm("r11") = arg;
+    struct DmlMgrDeRegisterDmlService_req *req = pData;
     int ret = 0;
 
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, "address", arg->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->pBTAddress) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
         ret = 1;
     return ret;
 }

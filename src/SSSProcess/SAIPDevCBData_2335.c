@@ -9,12 +9,11 @@ int SAIPDevCBData_2335(int a0, int a1)
 {
     int t1, t2, t3;
     t1 = FUN_080fd300(a1);
-    if ((t1 == -1)) {
+    if (t1 == -1) {
         t3 = 0;
-        goto L2;
+        return t3;
     }
     t2 = (F(a0, 48, int) + t1);
     t3 = t2;
-L2:
     return t3;
 }

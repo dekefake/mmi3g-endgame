@@ -9,20 +9,18 @@ void SAIP_1179(int a0) __asm__("FUN_080950c0");
 void SAIP_1179(int a0)
 {
     int t2, t3;
-    if ((a0 == 0))
-        goto L5;
-    if (!(F(a0, 88, int) == 1))
-        goto L5;
+    if (a0 == 0)
+        return;
+    if (F(a0, 88, int) != 1)
+        return;
     t2 = F(a0, 84, int);
-    if ((F(a0, 84, int) == 0))
-        goto L5;
+    if (F(a0, 84, int) == 0)
+        return;
     t3 = StarRec_PAL_SemaSignal(t2);
-    if ((t3 == 0))
-        goto L5;
+    if (t3 == 0)
+        return;
     FUN_0809466c(a0, (int)"cbRefPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
     return;
-L5:
-    ;
 }
 
 void SAIP_1180(int a0) __asm__("FUN_0809510c");
@@ -30,18 +28,16 @@ void SAIP_1180(int a0) __asm__("FUN_0809510c");
 void SAIP_1180(int a0)
 {
     int t2, t3;
-    if ((a0 == 0))
-        goto L5;
-    if (!(F(a0, 88, int) == 1))
-        goto L5;
+    if (a0 == 0)
+        return;
+    if (F(a0, 88, int) != 1)
+        return;
     t2 = F(a0, 80, int);
-    if ((F(a0, 80, int) == 0))
-        goto L5;
+    if (F(a0, 80, int) == 0)
+        return;
     t3 = StarRec_PAL_SemaSignal(t2);
-    if ((t3 == 0))
-        goto L5;
+    if (t3 == 0)
+        return;
     FUN_0809466c(a0, (int)"cbAudioPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
     return;
-L5:
-    ;
 }

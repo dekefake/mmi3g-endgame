@@ -16,14 +16,17 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int MCtrl_GetBssA2dpResultID(const char *s, int *out) __asm__("FUN_081fb850");
 int MCtrl_GetBssA2dpReasonID(const char *s, int *out) __asm__("FUN_081fb86c");
-int sMCtrl_BssA2dpDisconnect_callDataComposeFunc(void *gcf, struct A2dpDisconnect_req *req) __asm__("FUN_0822c8f8");
+int sMCtrl_BssA2dpDisconnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822c8f8");
 int sMCtrl_BssA2dpDisconnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822c960");
 
-int sMCtrl_BssA2dpDisconnect_callDataComposeFunc(void *gcf, struct A2dpDisconnect_req *req)
+int sMCtrl_BssA2dpDisconnect_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct A2dpDisconnect_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;

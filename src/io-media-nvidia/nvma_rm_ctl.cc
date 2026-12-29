@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memset=0x08045954 sched_yield=0x08045dbc */
+/* asmtree-syms: sched_yield=0x08045dbc */
 extern "C" void *memset(void *d, int c, unsigned int n);
 extern "C" int sched_yield(void);
 extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");

@@ -15,11 +15,16 @@ unsigned short bt_connAdd(unsigned short h, unsigned char type)
     unsigned short i;
     struct dl *q;
 
-    if (*p == h || *(p = &g->cfgB) == h) {
+    if (*p == h) {
         i = bt_connFind(h);
         if (i != 0xffff) {
             bt_connNewHandle(p);
-            __asm__ volatile ("" : : "r" (g));
+            g->conn[i].handle = *p;
+        }
+    } else if (*(p = &g->cfgB) == h) {
+        i = bt_connFind(h);
+        if (i != 0xffff) {
+            bt_connNewHandle(p);
             g->conn[i].handle = *p;
         }
     }

@@ -30,11 +30,10 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, co
                                    void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDCtrl_SMSClose_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b70ec");
-int DCtrl_SMSClose_Call(struct DCtrl *d, struct DCtrl_comp *comp) __asm__("FUN_080b6fdc");
+int DCtrl_SMSClose_Call(struct DCtrl *const d, struct DCtrl_comp *comp) __asm__("FUN_080b6fdc");
 
-int DCtrl_SMSClose_Call(struct DCtrl *pD, struct DCtrl_comp *comp)
+int DCtrl_SMSClose_Call(struct DCtrl *const d, struct DCtrl_comp *comp)
 {
-    register struct DCtrl *d asm("r11") = pD;
     int ret = 0;
     struct SysCallResp sc;
     int resp;
@@ -64,6 +63,5 @@ int DCtrl_SMSClose_Call(struct DCtrl *pD, struct DCtrl_comp *comp)
                 ret = SysCallMgr_Send(d->sysCallMgr, &sc, 10);
         }
     }
-    asm ("" : "+r" (ret) : "r" (d));
     return ret;
 }

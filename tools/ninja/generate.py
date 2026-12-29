@@ -35,7 +35,7 @@ def main():
                generator="1", description="unpack firmware/" + os.path.dirname(settings["FW_TREE"]))
     ninja.build("unpack", firmware, link=settings["FW_PKG_LINK"], fw=fw)
     names, elsewhere, verified, differs, built, rebuilt, added = [], [], [], [], [], {}, {}
-    for component in facts.components(settings):
+    for component in facts.components():
         name, folder, orig = component["name"], component["folder"], component.get("orig", "")
         if fw not in component.get("fw", fw).split():
             elsewhere.append(name)

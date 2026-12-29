@@ -3,7 +3,9 @@
 Working notes for the MMI3GApplication whole link (`PLAN.md`): build facts and the functions tried and left in asm.
 The procedure and the general source shapes are in `WHOLE-BINARY.md`. The one-off source generators named below
 (`tools/gen*.py`, `tools/fam*static*.py`, `tools/famtpl/`, `tools/twin*.py`, `tools/asmindex.py`) are only in the git
-history, last in 2721066e7e.
+history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.py`, `liftgoto.py`, `liftlist.py`,
+`liftauto.py`, `hmioslift.py`, `osdrop.py`, `famcluster.py`, `fam2cluster.py`, `famdefs.py`), last in ec0c795203; only
+`liftstraight.py` is left, which `clscheck.py` and `clsdiff.py` use.
 
 ## Link
 
@@ -55,7 +57,6 @@ history, last in 2721066e7e.
   is an incoming stack argument (`s0`, `s1` after `r7`, behind the saved registers), and every later
   `add #-N,r15`/`add #N,r15` pair is a call's argument push and pop. Calls get as many arguments as were set since
   the last call (the `min` variant: `new` plus constructor factories), and a call through `r0` returns `int`.
-- Rerun a lifter on the pruned tree with the leaf directory as output; it adds only functions that match.
 - Code with unfilled delay slots (`nop` after every `rts`/`jsr`/`jmp`, epilogue `mov.l @r15+,r14; rts; nop`) is the
   same compiler with `-fno-delayed-branch`; most of 0x8a30000-0x8cb0000 is built that way. `liftstraight.py` and
   `liftgoto.py` take `--nodelay` for it (outputs in `leaf/nd/`, run with `leaf/nd` as the output directory).
@@ -2105,7 +2106,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   virtual (`n22`), `new[]` plus `memset` init (`n23`, `-fno-optimize-sibling-calls`), flag setters and getter +
   vcall shapes (`n25`, `n27`-`n29`), a 20-byte guard local destroyed on both return paths (`n30`).
 
-## Round mmi-ctorexpr (branch-free constructors and destructors over the whole binary, `ctorexpr/`)
+## Round mmi-ctorexpr (branch-free constructors and destructors over the whole binary; since rewritten as classes)
 
 - Matched (790): `tools/genctorexpr.py` run on every still-asm function with a call, in 10 parallel chunks
   (`<seg0> <out.cc> addr...`, 40k candidates in under a minute). Among them the 37 view constructors of 94

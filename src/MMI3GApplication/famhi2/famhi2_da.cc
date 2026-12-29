@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZdaPv=0x0807e79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZdaPv=0x0807e79c */
 
 struct E08d98d48 {
     virtual void v0();

@@ -53,27 +53,26 @@ class Runtime:
     def sdk(self, name, flags="", abs=False):
         return self.assemble("qnx/libgcc/%s.s" % name, name + ".o", flags, ABS if abs else "")
 
-    def libgcc2(self, name, isa, asflags="", output=None, objcopy="", gcc="3.4"):
+    def libgcc2(self, name, isa, asflags="", output=None, gcc="3.4"):
         source = "$GCC_3_3_QNX_SRC/gcc/config/sh/divdi.c" if name == "divdi" else LIBGCC2_SOURCE[gcc]
         flags = LIBGCC2_FLAGS[gcc] + ("" if name == "divdi" else " -DL_" + name)
-        return self.cc(source, flags, isa, output=output or "_" + name, asflags=asflags, objcopy=objcopy, gcc=gcc,
+        return self.cc(source, flags, isa, output=output or "_" + name, asflags=asflags, gcc=gcc,
                        headers="none")
 
-    def libgcc_member(self, name, output, isa, asflags="", objcopy=""):
+    def libgcc_member(self, name, output, isa, asflags=""):
         if name in LIB1FUNCS:
             source = self.run(output + ".s", r"printf '\t.set\tL_%s,1\n' | cat - $in > $out" % name,
                               "qnx/libgcc/lib1funcs-3.4.s")
-            return self.assemble(source, output + ".o", " ".join(["--isa=" + isa, asflags]).strip(), objcopy)
+            return self.assemble(source, output + ".o", " ".join(["--isa=" + isa, asflags]).strip())
         if name == "floatdisf":
-            return self.assemble("qnx/libgcc/_floatdisf.s", output + ".o", " ".join(["--isa=" + isa, asflags]).strip(),
-                                 objcopy)
-        return self.libgcc2(name, isa, asflags, output=output, objcopy=objcopy)
+            return self.assemble("qnx/libgcc/_floatdisf.s", output + ".o", " ".join(["--isa=" + isa, asflags]).strip())
+        return self.libgcc2(name, isa, asflags, output=output)
 
     def archive(self, output, *objects):
         return self.edge("ar", output, objects)
 
-    def libgcc(self, *names, isa, asflags=""):
-        return self.archive("libgcc.a", *[self.libgcc_member(name, "_" + name, isa, asflags) for name in names])
+    def libgcc(self, *names, isa):
+        return self.archive("libgcc.a", *[self.libgcc_member(name, "_" + name, isa) for name in names])
 
     def slog(self, isa, source="qnx/slog/slog-1.17-nopic.s", asflags="", edit="", abs=False):
         source = self.source(source)

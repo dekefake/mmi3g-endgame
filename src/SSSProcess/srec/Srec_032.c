@@ -22,24 +22,18 @@ int Srec_032(int v0, int v4)
     v8 = ((struct o216_l *)v0)->f;
     ((struct o824_b *)v0)->f = 0;
     v12 = FUN_080b35a4(v0, ((struct o708_l *)v0)->f);
-    if (v12 == 0) {
+    if (v12 == 0)
         v12 = FUN_080b35a4(v0, ((struct o712_l *)v0)->f);
-    }
-    if (v12 == 0) {
+    if (v12 == 0)
         v12 = FUN_080b35a4(v0, ((struct o716_l *)v0)->f);
-    }
-    if (v12 != 0) {
+    if (v12 != 0)
         return v12;
-    }
-    if (v4 != 0) {
+    if (v4 != 0)
         return 0;
-    }
-L80b7ad6:
-    if ((v12 == 0) && (((struct o16_l *)v8)->f != ((struct o20_l *)v8)->f)) {
+    while ((v12 == 0) && (((struct o16_l *)v8)->f != ((struct o20_l *)v8)->f)) {
         ((struct o8_l *)((struct o16_l *)v8)->f)->f = ((struct o32_l *)v8)->f;
         v12 = FUN_080b7b50(v0, 0, 255, ((struct o18_b *)((struct o16_l *)v8)->f)->f);
         ((struct o16_l *)v8)->f = FUN_080b2478(((struct o16_l *)v8)->f, v8, 1);
-        goto L80b7ad6;
     }
     return v12;
 }

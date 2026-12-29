@@ -566,14 +566,12 @@ int port_merge(struct mm_format *p, struct mm_buf *q)
         if ((p->buf.mode & 16) && q->fmt.mem == 0)
             q->fmt.mem = p->buf.mem;
         else if (q->fmt.mem)
-            goto bad;
+            return 0xfa6;
     }
     if (p->buf.alloc && q->fmt.alloc == 0)
         q->fmt.alloc = p->buf.alloc;
-    else if (p->buf.alloc) {
-    bad:
+    else if (p->buf.alloc)
         return 0xfa6;
-    }
     q->fmt.mode |= p->buf.mode;
     return 0;
 }
@@ -919,16 +917,14 @@ int graph_check(struct mm_graph *g)
         if (ops) {
             r = ops->check(g->filters[i]);
             if (r == 1)
-                goto none;
+                return 0xfa2;
             if (r & 12)
                 n++;
         }
     }
     if (n != 1) {
-        if (n == 0) {
-none:
+        if (n == 0)
             return 0xfa2;
-        }
         return 0xfca;
     }
     return 0;

@@ -286,13 +286,12 @@ static __inline__ int smlp_HandleDevInf(struct smlp *p)
     int flen = 0;
     int i;
     char save;
+    int z;
 
-    {
-        int z = 0;
-        p->dev.mfr = z == 1;
-        p->dev.model = z == 1;
-        p->dev.crc = z == 1;
-    }
+    z = 0;
+    p->dev.mfr = z == 1;
+    p->dev.model = z == 1;
+    p->dev.crc = z == 1;
     if (p->pending == 0) {
         ev.type = 5;
         ev.u.dev = p->dev;

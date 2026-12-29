@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV22CGNavAppRecentRoutesSM=0x0984df4c _ZN12CNavLocationD1Ev=0x080ff20c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN12CNavLocationD1Ev=0x080ff20c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGNavAppRecentRoutesSM.h"
 #include "CHBList.h"
 

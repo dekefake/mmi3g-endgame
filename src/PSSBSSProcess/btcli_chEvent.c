@@ -77,12 +77,15 @@ void btcli_chEvent(struct bt_ch *ch, struct btcli_chEv *ev)
         l = (struct obex_link *)c->pad18;
         obex_linkClose(l);
         bt_linkFree(l);
-        if (c->state == 2)
+        if (c->state == 2) {
             uev.code = 1;
-        else
+            btcli_notify(c, &uev, c->ctx);
+        }
+        else {
             uev.code = 2;
-        btcli_notify(c, &uev, c->ctx);
-        { register int s __asm__("r2") = 3; c->state = s; }
+            btcli_notify(c, &uev, c->ctx);
+        }
+        { int s = 3; c->state = s; }
         btcli_release(c);
         break;
     case 6:

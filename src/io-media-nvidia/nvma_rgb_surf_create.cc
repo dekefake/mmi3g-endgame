@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memcpy=0x0804524c calloc=0x08045510 free=0x08045e64 */
+/* asmtree-syms: calloc=0x08045510 free=0x08045e64 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" void *calloc(unsigned int n, unsigned int size);
 extern "C" void free(void *p);

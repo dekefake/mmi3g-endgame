@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
-/* asmtree-syms: memset=0x0804b7cc */
 #include "navManeuvers.h"
 
 extern "C" void *memset(void *to, int value, unsigned int size);

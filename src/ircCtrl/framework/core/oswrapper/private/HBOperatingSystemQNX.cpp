@@ -6,7 +6,6 @@
 #include <sys/neutrino.h>
 #include <sys/wait.h>
 #include <time.h>
-#include <unistd.h>
 #include "framework/core/base/HBError.hpp"
 #include "framework/core/oswrapper/HBOperatingSystem.hpp"
 #include "framework/core/trace/CHBTraceScope.hpp"

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZTV25CPersistencySysCtrlConfig=0x09548774 _ZN25CPersistencySysCtrlConfigC1Ev=0x08513ab4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZTV25CPersistencySysCtrlConfig=0x09548774 _ZN25CPersistencySysCtrlConfigC1Ev=0x08513ab4 */
 #include "CPersistencyRegistration.h"
 
 extern const CHBTraceInfo tiConfig __asm__("d_09cdf474");

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CLimLocationC1Ev=0x08f09bd8 _ZN12CLimIteratorD1Ev=0x0820ed16 _ZN13CCrossingAreaC1Ev=0x08f0badc _ZN12CHouseSearchC1Ev=0x08f0bb60 _ZN15CCrossingSearchC1Ev=0x08ef37c8 _ZN17CCrossingIteratorD1Ev=0x08272068 __movstrSI12_i4=0x0804d180 memset=0x0804b7cc memcpy=0x08049910 _ZGVZ12findCrossingPKjiPKcS2_RK9SNavPointS5_RS3_PjjE14crossingLoader=0x09d5e710 _ZZ12findCrossingPKjiPKcS2_RK9SNavPointS5_RS3_PjjE14crossingLoader=0x09d5e730 */
+/* asmtree-syms: _ZN12CLimLocationC1Ev=0x08f09bd8 _ZN12CLimIteratorD1Ev=0x0820ed16 _ZN13CCrossingAreaC1Ev=0x08f0badc _ZN12CHouseSearchC1Ev=0x08f0bb60 _ZN15CCrossingSearchC1Ev=0x08ef37c8 _ZN17CCrossingIteratorD1Ev=0x08272068 __movstrSI12_i4=0x0804d180 memset=0x0804b7cc memcpy=0x08049910 _ZGVZ12findCrossingPKjiPKcS2_RK9SNavPointS5_RS3_PjjE14crossingLoader=0x09d5e710 _ZZ12findCrossingPKjiPKcS2_RK9SNavPointS5_RS3_PjjE14crossingLoader=0x09d5e730 _ZN13CCrossingAreaC2Ev=0x08ef29e8 _ZN11CStreetWaysC1Ev=0x0938bf9c */
 #include "CLimLocationSearch.h"
 
 extern "C" {
@@ -296,4 +296,9 @@ int findCrossing(const unsigned *names, int count, const char *name, const char 
         }
     }
     return result;
+}
+
+CCrossingSearch::CCrossingSearch()
+    : m_nearest(Unlimited)
+{
 }

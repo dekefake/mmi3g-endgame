@@ -35,11 +35,11 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int HspGwResult_FromString(const char *s, int *value) __asm__("FUN_08102b40");
-int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811da40");
+int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *const pRcData) __asm__("FUN_0811da40");
 int sRcCtrl_BSSHSPConnect_callDataComposeFunc(void *gcf, char **address) __asm__("FUN_0811db24");
 int sRcCtrl_BSSHSPConnect_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_0811db60");
 
-int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *pRcData)
+int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *const pRcData)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
@@ -81,7 +81,6 @@ int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *pRcData)
             }
         }
     }
-    asm volatile ("" : : "r" (pRcData));
     return ret;
 }
 

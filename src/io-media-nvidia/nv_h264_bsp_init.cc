@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: _Znaj=0x08044fdc _ZdlPv=0x08045420 _ZdaPv=0x08045984 */
+/* asmtree-syms: _Znaj=0x08044fdc */
 struct gb_bits {
     unsigned char *data;
     int x4;

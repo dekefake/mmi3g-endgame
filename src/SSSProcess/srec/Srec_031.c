@@ -23,15 +23,12 @@ int Srec_031(int v0, int v4)
         return 2;
     case 4:
         if ((v28 & 64) != 0) {
-            if ((((struct o660_l *)v0)->f != 0) && (*(int *)((struct o660_l *)v0)->f > 0)) {
+            if ((((struct o660_l *)v0)->f != 0) && (*(int *)((struct o660_l *)v0)->f > 0))
                 v12 = *(int *)((struct o660_l *)v0)->f;
-            }
-            if (v12 == 0) {
+            if (v12 == 0)
                 return 1;
-            }
-            if (((struct o1176_l *)v0)->f < v12) {
+            if (((struct o1176_l *)v0)->f < v12)
                 return 3;
-            }
         }
         v24 = 6;
         break;
@@ -39,14 +36,11 @@ int Srec_031(int v0, int v4)
         return 2;
     }
     v20 = 0;
-L80b7a02:
-    if (v20 < v12) {
-        if ((v12 + -1) == v20) {
+    while (v20 < v12) {
+        if ((v12 + -1) == v20)
             v16 = (v16 | 8);
-        }
         FUN_080b7b50(v0, v24, v16, v8);
         v20 = (v20 + 1);
-        goto L80b7a02;
     }
     return 0;
 }

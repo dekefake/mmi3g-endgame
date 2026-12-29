@@ -102,149 +102,107 @@ int RcssMsgReceive_AbProfileGetInfo(struct RcssSrv *s, struct RcssMsgIn *msg)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_ID_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_GetNextFV4Name(msg->root, "imei_list", &imeiL) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "imei_list", &imeiL) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_IMEI_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (__builtin_expect(GCFStruct_GetNextFV4Name(msg->root, "imsi_list", &imsiL) != 0, 1)) {
+        } else if (__builtin_expect(GCFStruct_GetNextFV4Name(msg->root, "imsi_list", &imsiL) != 0, 1)) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_IMSI_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_NAME_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_GetNextFV4Name(msg->root, "home_list", &homeL) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "home_list", &homeL) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_HOME_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_GetNextFV4Name(msg->root, "mem_list", &memL) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "mem_list", &memL) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_MEM_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_GetNextFV4Name(msg->root, "access_list", &accessL) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(msg->root, "access_list", &accessL) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_GetNextFV4Name (PROFILE_ACCESS_RIGHT_LIST) failed.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(profileL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(profileL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVIdList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVIdList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(imeiL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(imeiL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVImeiList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVImeiList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(imsiL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(imsiL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVImsiList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVImsiList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(nameL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(nameL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVNameList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVNameList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(homeL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(homeL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVHomeList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVHomeList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(memL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(memL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVMemList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVMemList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (GCFStruct_CountListElements(accessL, &cnt) != 0) {
+        } else if (GCFStruct_CountListElements(accessL, &cnt) != 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: GCFStruct_CountListElements(pFVAccessRightsList) failed.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != info.used) {
+        } else if (cnt != info.used) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
                     "RcssMsgReceive_AbProfileGetInfo: pFVAccessRightsList list sizes are not identical.");
             ok = 0;
-            goto done;
-        }
-        if (cnt != 0) {
+        } else if (cnt != 0) {
             profileL = (struct RcssNode *)profileL->value;
             imeiL = (struct RcssNode *)imeiL->value;
             imsiL = (struct RcssNode *)imsiL->value;
@@ -271,7 +229,6 @@ int RcssMsgReceive_AbProfileGetInfo(struct RcssSrv *s, struct RcssMsgIn *msg)
                 i++;
             }
         }
-done:
         if (ok == 0)
             return 0;
         if (GRemote_onSendResp(s->grc, 0xb6, &info, 0) == 0) {

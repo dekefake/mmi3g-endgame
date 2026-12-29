@@ -8,6 +8,7 @@
 class CHBParaBool : public CHBParameter {
 public:
     CHBParaBool(int value);
+    virtual ~CHBParaBool();
     virtual int recover() __asm__("FUN_0809e6fc");
     virtual int readFromStream(CHBStream *stream, int statusOnly) __asm__("FUN_0809e7d8");
     virtual int validateStream(CHBStream *stream) __asm__("FUN_0809e8c4");

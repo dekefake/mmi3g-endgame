@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN17CGMapStyleHandler10scaleIndexEj=0x0926c90c */
+/* asmtree-syms: __fpscr_values=0x09a61230 */
 #include "CGMapStyleHandler.h"
 
 class CGMapSignStyle {

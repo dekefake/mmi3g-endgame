@@ -37,7 +37,7 @@ int SapDrv_Response(struct SapDrv *d, unsigned kind, const char *str)
     if (d->open != 1)
         ret = 1;
     else {
-    register const char *q __asm__("r8") = str;
+    const char *q = str;
 
     switch (kind) {
     case 0:

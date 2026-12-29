@@ -166,6 +166,7 @@ public:
 
 class CHBFunctionPropSingle : public CHBFunctionProperty {
 public:
+    CHBFunctionPropSingle();
     virtual int canCreateSTATUSMessage();
     virtual void writeParams(CHBMessageStream *stream, CHBParameterList *parameters);
     virtual void readSETMessage(CHBMessageStream *stream, int receiver);

@@ -17,11 +17,10 @@ int Srec_GetEnrolledPatternList(int v0, int v4, int v8, int v12)
     int v52;
     int v56;
     v44 = FUN_080bfd5c(v0, v4);
-    if (v44 >= 0) {
+    if (v44 >= 0)
         v56 = 0;
-    } else {
+    else
         v56 = -1;
-    }
     v48 = v56;
     StarRec_PAL_strcpy((v0 + 824), (int)"");
     if (v44 > 0) {
@@ -29,17 +28,14 @@ int Srec_GetEnrolledPatternList(int v0, int v4, int v8, int v12)
         if (v52 == 0) {
             StarRec_PAL_strcat(StarRec_PAL_strcpy((v0 + 824), (int)&v16), (int)": not enough memory");
             v48 = -2;
-            goto L80bff82;
-        }
-        FUN_080bfc8c(v0, v4, v52);
-        *(int *)v12 = v44;
-        *(int *)v8 = (((struct o16_l *)((struct o1180_l *)v0)->f)->f = v52);
-    } else {
-        if (v44 == 0) {
+        } else {
+            FUN_080bfc8c(v0, v4, v52);
             *(int *)v12 = v44;
-            *(int *)v8 = 0;
+            *(int *)v8 = (((struct o16_l *)((struct o1180_l *)v0)->f)->f = v52);
         }
+    } else if (v44 == 0) {
+        *(int *)v12 = v44;
+        *(int *)v8 = 0;
     }
-L80bff82:
     return v48;
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringaSERKS_=0x080641d0 _ZN9CHBStringD1Ev=0x08077774 _ZN9SLastModeC1Ev=0x087836d4 _ZN18CPlaylistEntryListC1ERKS_=0x08780498 _ZN18CPlaylistEntryListaSERKS_=0x08780c34 _ZN18CPlaylistEntryListD1Ev=0x08776d68 _Z10hbListCopyI9SLastModeEvPT_PKS1_i=0x08783b30 _ZN7CHBListI9SLastModeEC1ERKS1_=0x08783c18 _Znaj=0x0807e760 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9SLastModeC1Ev=0x087836d4 _ZN18CPlaylistEntryListC1ERKS_=0x08780498 _ZN18CPlaylistEntryListaSERKS_=0x08780c34 _Z10hbListCopyI9SLastModeEvPT_PKS1_i=0x08783b30 _ZN7CHBListI9SLastModeEC1ERKS1_=0x08783c18 _Znaj=0x0807e760 */
 void *operator new[](unsigned size) throw();
 
 #include "CHBList.h"

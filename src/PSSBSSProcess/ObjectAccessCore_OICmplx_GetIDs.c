@@ -20,19 +20,19 @@ int ObjectAccessCore_OICmplx_GetIDs(struct ObjectAccessCore *core, int object, i
 int ObjectAccessCore_OICmplx_GetIDs(struct ObjectAccessCore *core, int object, int type, int **ids, int *const count)
 {
     int cols;
-    char *err;
+    char *err = 0;
     char **res;
     int rows;
     char **fields;
     int ret = 1;
     char *table;
     int i;
-
     table = 0;
     res = 0;
     fields = 0;
     err = 0;
     char sql[512] = "";
+
     rows = 0;
     cols = 0;
     if (core == 0)
@@ -55,9 +55,8 @@ int ObjectAccessCore_OICmplx_GetIDs(struct ObjectAccessCore *core, int object, i
         } else if (cols == 1 && rows == 1)
             table = res[1];
         else {
-            ret = 8;
             Unidb_FreeTable(res);
-            __asm__ ("" : : "r" (table));
+            ret = 8;
         }
         if (ret == 1) {
             StarRec_PAL_sprintf(sql, "select OBJ_ITEM_PID from %s where OBJECT_SID=%d;", table, object);

@@ -8,17 +8,14 @@
 #include "SotVectorInfo.h"
 
 struct SotAcdMessage {
+    SotAcdMessage() { memset(this, 0, sizeof(*this)); }
+
     int m_state;
     SotAcdPosition m_position;
     int m_segment;
     char m_20[10];
     short m_heading;
     int m_32[15];
-};
-
-struct SotAcdWarning {
-    SotAcdListEntry m_entry;
-    int m_distance;
 };
 
 class AcdTrip : public SotMessageBase {
@@ -34,11 +31,12 @@ public:
 
 private:
     SotAcdCDConfig m_config;
-    int m_files[8];
+    SotAcdSign m_sign;
     SotAcdList m_list;
     SotAcdCDRead m_reader;
     SotAcdMessage m_message;
-    SotAcdWarning m_warning;
+    SotAcdListEntry m_warning;
+    int m_warningDistance;
     SotAcdListEntry m_lastWarning;
     SotVectorInfo m_vectorInfo;
 };

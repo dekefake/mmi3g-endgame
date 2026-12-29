@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN17CMostRegistryLockD1Ev=0x08075598 _ZN10CMmeFblockC1EhjPvS0_S0_=0x090065b0 _ZN10CMmeFblockC1EhjPvS0_i=0x090065b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CMostRegistryLockD1Ev=0x08075598 _ZN10CMmeFblockC1EhjPvS0_i=0x090065b0 */
 #include "../most/CMostFblockRegistry.h"
 
 class CMmeFblock : public CMostFblock {

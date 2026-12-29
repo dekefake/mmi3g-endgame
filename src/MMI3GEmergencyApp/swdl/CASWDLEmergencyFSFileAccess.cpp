@@ -3,7 +3,6 @@
 #include "swdl/CASWDLEmergencyFileAccesWorker.hpp"
 #include "swdl/CASWDLEmergencyProcessFileAccessEvent.hpp"
 #include "swdl/CASWDLFileAccess.hpp"
-#include "swdl/SwdlAssert.hpp"
 #include "swdl/SwdlRetry.hpp"
 #include "swdl/THBWorkerStarter.hpp"
 

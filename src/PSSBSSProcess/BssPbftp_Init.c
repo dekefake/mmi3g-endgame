@@ -100,10 +100,11 @@ int BssPbftp_Init(struct BssPbftp **out, void *owner, void *config, void **dispa
     struct BssPbftp *m;
     int i;
 
-    if (out == 0 || owner == 0 || config == 0 || dispatcher == 0)
+    if (out == 0 || owner == 0) {
         ret = 1;
-    else if ((m = internStarRec_PAL_calloc(1, sizeof *m)) == 0) {
-        __asm__ volatile ("" : : "r" (ret), "r" (owner));
+    } else if (config == 0 || dispatcher == 0) {
+        ret = 1;
+    } else if ((m = internStarRec_PAL_calloc(1, sizeof *m)) == 0) {
         CDispatcher_SendError2Router(owner, "PBFTP_Init(): StarRec_PAL_calloc(PbftpServiceData) failed.");
         ret = 1;
     } else {

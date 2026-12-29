@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: strcpy=0x08048cd0 memcpy=0x08049910 _ZN14CISLitLocationC1Ev=0x0822c3c6 */
+/* asmtree-syms: strcpy=0x08048cd0 memcpy=0x08049910 */
 #include "CISLitSearch.h"
 
 extern "C" char *strcpy(char *target, const char *source);

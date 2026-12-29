@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CGMapNameIconD2Ev=0x0929d8d4 _ZN20CGMapNameLandmarkPOID1Ev=0x0929d3c4 _ZN20CGMapNameLandmarkPOID0Ev=0x0929d3ec _ZTV20CGMapNameLandmarkPOI=0x09a00b18 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN13CGMapNameIconD2Ev=0x0929d8d4 _ZN20CGMapNameLandmarkPOID1Ev=0x0929d3c4 _ZN20CGMapNameLandmarkPOID0Ev=0x0929d3ec _ZTV20CGMapNameLandmarkPOI=0x09a00b18 _ZdlPv=0x0807e414 _ZN20CGMapNameLandmarkPOIC1Ev=0x0929d380 _ZN13CGMapNameIconC2Ev=0x0929d79c _ZN17CGMapStyleTextureC1Ei=0x092afae4 */
 #define MAPNAME_FILE "s_09a00c24"
 #include "CGMapNameLandmarkPOI.h"
 
@@ -22,4 +22,9 @@ void CGMapNameLandmarkPOI::resetImages(CGMapNameDrawContext *context)
 {
     m_target.forgetImage();
     m_target.release(context);
+}
+
+CGMapNameLandmarkPOI::CGMapNameLandmarkPOI()
+    : m_landmark(0), m_store(0), m_texture(0)
+{
 }

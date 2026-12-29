@@ -49,17 +49,16 @@ int GRemote_onSendResp(struct GRemoteCtrl *grc, unsigned int cmd, const void *da
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len)
 {
     int ret;
-    int (*set)(struct GRemoteCtrl *, unsigned int, int) = GRemoteCtrl_SetCmd;
 
-    switch (set(grc, cmd, 1)) {
+    switch (GRemoteCtrl_SetCmd(grc, cmd, 1)) {
     case 2:
         if (cmd <= 91) {
             ret = GRemoteCtrl_PostMsg(grc->owner, cmd, data, len);
             if (ret != 2)
-                set(grc, cmd, 0);
+                GRemoteCtrl_SetCmd(grc, cmd, 0);
         } else {
             ret = GRemote_onSendResp(grc, cmd, data, len);
-            set(grc, cmd, 0);
+            GRemoteCtrl_SetCmd(grc, cmd, 0);
         }
         break;
     case 4:

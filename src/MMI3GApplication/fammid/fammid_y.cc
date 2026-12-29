@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZN9E083df518C1Eiiix=0x083e8170 _Znwj=0x0807e738 _ZN9E083df62cC1Eiiix=0x083e8170 _Znwj=0x0807e738 _ZN9E083df6b0C1Eiiix=0x083e8170 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9E083df518C1Eiiix=0x083e8170 _Znwj=0x0807e738 _ZN9E083df62cC1Eiiix=0x083e8170 _ZN9E083df6b0C1Eiiix=0x083e8170 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 struct E083df518 {
     E083df518(int a, int b, int c, long long d);

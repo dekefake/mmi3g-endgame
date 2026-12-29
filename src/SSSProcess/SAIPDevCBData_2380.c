@@ -12,11 +12,9 @@ void SAIPDevCBData_2380(int a0, int a1)
 {
     int t2;
     t2 = ((a1 * 28) + a0);
-    if ((F(((a1 * 28) + a0), 20, int) == 0))
-        goto L2;
+    if (F(((a1 * 28) + a0), 20, int) == 0)
+        return;
     FUN_08100e08_v(a0);
     FUN_08049454_v(F(t2, 20, int));
     F(t2, 20, int) = 0;
-L2:
-    ;
 }

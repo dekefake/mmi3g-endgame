@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c "JPEG 2000 color specification atom"=0x082b30d8 s_082b30fc=0x082b30fc */
+/* asmtree-syms: memcpy=0x0804524c 2000 color specification */
 typedef unsigned u32;
 typedef unsigned char u8;
 

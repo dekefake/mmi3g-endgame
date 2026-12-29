@@ -2178,7 +2178,9 @@ definition, with an `R_SH_COPY`, unless that definition is in the library's bss.
 the stub's `.bss` where the firmware library has them, so the program's common stays (`__progname` in the program's
 `.bss` without a copy reloc).
 
-A function that resists matching can be parked in such a build. `tools/parkfn.py <original> <start> <end> <rebuilt
+The tools for parking (`parkfn.py`, `splicefn.py`, `strorder.py`, `parkspec.py`, `parkgen.py`, `parkexe.py`, linkso's
+`--park`) and `unitasm.py` are only in the git history, last in ec0c795203: no build splices parked bodies any more.
+A function that resists matching can be parked in such a build. `parkfn.py <original> <start> <end> <rebuilt
 elf> --rename <order file>` writes its bytes as an asm body: `.short` instructions, `@PLT` imports and `@GOT` slots
 by symbol (taken from the rebuilt ELF once its PLT and GOT match, or with `--orig-got` from the original's own GOT
 relocations once the layouts agree), everything else raw. A call is resolved through the original's own PLT entry
@@ -2188,7 +2190,7 @@ usually its own tail: the `.dynsym` `st_size` gives the real struct size.
 Text relocations of non-PIC code are written by symbol too, `R_SH_RELATIVE` ones as the rebuilt ELF's symbol at
 that address. Park those last, once the data layout agrees. Take `<end>` from the rebuilt ELF's `nm -S` size, but
 check the bytes behind it: the original can have a final pool word past its symbol size (deva-ctrl-hbfab's 7751
-`isr`), and that word has to be parked too. `tools/splicefn.py <file.s>
+`isr`), and that word has to be parked too. `splicefn.py <file.s>
 <dir>` swaps each `<dir>/<function>.s` into GCC's output in place of the C version's body (up to `.size` for GCC
 3.4, up to the `.LfeN` label for 2.95), skipping functions the file does not define, so several units can share one
 directory, and static functions of the same name in different units get one directory each. The C stays compiled,
@@ -2198,7 +2200,7 @@ above it), so recheck the rest of the unit after editing a parked function's C. 
 debug and CFI labels around the parked one.
 
 The parked body's raw `@GOTOFF` words point at the original's string positions, but the C version emits the
-literals it uses first in its own block order. `tools/strorder.py <file.s> <original> <dir>`, run after splicefn,
+literals it uses first in its own block order. `strorder.py <file.s> <original> <dir>`, run after splicefn,
 sorts the `.rodata.str1.4` run right before each parked function into the original's order. A C version close
 enough to give that order by itself needs no sorting. Regenerate the bodies with `--orig-got` once the layouts
 agree. Names from the rebuilt ELF follow the C version's GOT order, and slots go to symbols by first reference,
@@ -2324,15 +2326,11 @@ address: `object @ALIGN .text <units' .text end> <same> .bss <a> <a>` ahead of `
 `.text` start, stable) with `@ALIGN` expanding to `units/align.o` (dev-mlb).
 
 An executable with PIC objects linked in (srv-drvflsh: libsupc++, the SjLj unwinder and crtstuff, next to non-PIC
-Harman code) has `.rela.got` and PLT entries only those objects ask for. `linkasm.py --pic <original>` names their
-pool words like linkso does (`sym@GOT` from the original's `GLOB_DAT` slots, `bsrf` targets as `sym@PLT`), and
-`hashorder split` then counts those references for the name order. An ifs-root original has no `.plt` section header:
-linkasm then finds each PLT entry by its GOT slot word 20 bytes in (devb-sdc-hbfpga). With ld 2.17 an import goes
+Harman code) has `.rela.got` and PLT entries only those objects ask for. With ld 2.17 an import goes
 into `.dynstr` when an object references it after `libc.so.2` was loaded, in the object's symbol order, and when the library is
 loaded, in the library's order, for names seen before it: the PSP3 link has `libc.so.2` right after `crtbegin.o`
 (`errno __cxa_finalize _init_libc main atexit __set_fpscr` open its `.dynstr`). `-E` exports go in by hash bucket,
-newest entry first, so their order is the order in which ld first saw each name. `--object-refs` counts a word
-pointing inside an exported object (a vtable's `+8`) as a reference to that object; a vtable or other weak
+newest entry first, so their order is the order in which ld first saw each name. A vtable or other weak
 `.rodata` object first seen in an earlier unit than its own address says (an inherited virtual referenced from
 another class's vtable, a `const` member only defined in `.rodata`) takes a `namepos <name> <address>` line in the
 link description, which moves its first sighting there. A `namepos` must point into an asm unit: once its function
@@ -2492,13 +2490,13 @@ a file-scope `__asm__(".hidden <name>")` next to its definition.
 the object's globals get bucket-ordered names through `units/redefine.txt`, which the build applies to every C
 object with objcopy. A near-miss function is parked: `--park <function>:<start>:<end>` writes its body under the
 object's pre-rename names into `<outdir>/park/<function>.s`. Run it on freshly compiled objects, then
-`tools/parkspec.py <original> park/<function> <body.s>` writes it as a section of `layout/<name>.park`, its raw
+`parkspec.py <original> park/<function> <body.s>` writes it as a section of `layout/<name>.park`, its raw
 `.short`/`.long`/`.byte` runs as `@half`/`@word`/`@byte` file-offset ranges. The build expands the spec from the
-firmware file with `tools/parkgen.py <original> layout/<name>.park fw` and splices from `fw/park`.
+firmware file with `parkgen.py <original> layout/<name>.park fw` and splices from `fw/park`.
 In a non-PIC executable that links at the original's addresses (srv-starter-ClientQNX), write the body from the
 firmware: halfwords as `.short`, each `mov.l` pool word as `.long <name>` when the C build's unstripped link (`as -L`,
 no `-s`) has a symbol there (`.LC` literals after `strorder.py`, imports at their PLT address, globals), so
-`--gc-sections` keeps what only the body references; the rest stays raw. `tools/parkexe.py <original> <start> <end>
+`--gc-sections` keeps what only the body references; the rest stays raw. `parkexe.py <original> <start> <end>
 <unstripped elf>` writes that body for `parkspec.py`; the spec section is `== park/<function>`. When the C
 function has another size, a first pass without the ELF names only the `.dynsym` symbols and, with `--literals
 <file.s>`, the strings by their text; the spliced build then has the original's layout, and a second pass on its
@@ -2554,7 +2552,7 @@ bodies missed) fails with `d_<address> is not in a unit` once the last asm funct
 pruned pool takes the label with it. Convert the hidden function too, or leave its callers in asm.
 
 A small non-PIC stripped executable, whose library imports all show in `.dynsym` as PLT addresses, can go to
-source one unit at a time with raw bytes instead of fwasm (showScreen, `tools/unitasm.py` and
+source one unit at a time with raw bytes instead of fwasm (showScreen, `unitasm.py` and
 `layout/showScreen.units`): a unit without its C file is written from address ranges, only words holding a PLT
 entry or pointing into a copy-relocated object become `.long <import>`, labels are needed only for globals other
 units call or `.dynsym` exports (with their size), and the unit's `.ident` bytes come by offset from the original's

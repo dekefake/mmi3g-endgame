@@ -1,4 +1,3 @@
-#include <new>
 
 #include "framework/core/base/HBError.hpp"
 #include "framework/core/containers/THBMap.hpp"

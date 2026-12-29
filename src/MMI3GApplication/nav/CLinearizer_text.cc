@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CFeatureNodeRefC1EP12CFeatureNode=0x08e5ac24 _ZN15CFeatureNodeRefD1Ev=0x08e5a73c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CFeatureIteratorC1EP8CFeature=0x08e5b420 _ZN16CFeatureIteratorD1Ev=0x08e6ee88 atexit=0x0804bfac __tcf_0=0x08e5b3e4 .text.FUN_08e5b3e4=0x08e5b3e4 _ZGVZN11CLinearizer8sentenceEvE11punctuation=0x09d113f4 _ZZN11CLinearizer8sentenceEvE11punctuation=0x09d11410 */
+/* asmtree-syms: _ZN15CFeatureNodeRefD1Ev=0x08e5a73c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CFeatureIteratorC1EP8CFeature=0x08e5b420 _ZN16CFeatureIteratorD1Ev=0x08e6ee88 atexit=0x0804bfac __tcf_0=0x08e5b3e4 _ZGVZN11CLinearizer8sentenceEvE11punctuation=0x09d113f4 _ZZN11CLinearizer8sentenceEvE11punctuation=0x09d11410 */
 #include "CHBString.h"
 #include "grammarFeatures.h"
 

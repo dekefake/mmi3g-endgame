@@ -53,11 +53,19 @@ void Psc_PbRead(struct Psc *d, struct GPhoneReq *req)
     const char *name = Psc_StorageName(req->pb.storage);
     struct PscSeq *s;
 
-    if (name[0] == 0 || pb->first == 0 || pb->last < pb->first || pb->buf == 0) {
+    if (name[0] == 0) {
+        GPhoneSrv_Dispatch(d->srv, req, 4, 0);
+        return;
+    } else if (pb->first == 0) {
+        GPhoneSrv_Dispatch(d->srv, req, 4, 0);
+        return;
+    } else if (pb->last < pb->first) {
+        GPhoneSrv_Dispatch(d->srv, req, 4, 0);
+        return;
+    } else if (pb->buf == 0) {
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;
     }
-    { register int k __asm__ ("r8"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (d) : "r" (k)); }
     s = &d->seq;
     if (s->job.list == 0) {
         StarRec_PAL_memset(pb->buf, 0, pb->count * 0xdc);

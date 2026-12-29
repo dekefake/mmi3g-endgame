@@ -103,8 +103,8 @@ static void bt_l2cfgReq(struct bt_l2ch *c)
         default:
             if (!(*p & 0x80)) {
                 o[0] = *p;
-                o[1] = 0;
                 ret = 3;
+                o[1] = 0;
                 c->optLen += 2;
             }
             break;
@@ -112,7 +112,6 @@ static void bt_l2cfgReq(struct bt_l2ch *c)
         n -= p[1] + 2;
         p += p[1] + 2;
     }
-    __asm__ volatile ("" : : "r" (p));
     c->result = ret;
     bt_l2confRspSend(c);
 }
@@ -224,14 +223,12 @@ void bt_l2chEvent(struct bt_l2ch *c, unsigned int ev)
 {
     int r;
     unsigned short why;
+    struct bt_lnk *l;
 
     if (c->cid == 0)
         return;
-    {
-        struct bt_lnk *l = c->lnk;
-
-        bt_glob.ev.lnk = l;
-    }
+    l = c->lnk;
+    bt_glob.ev.lnk = l;
     bt_glob.ev.reg = c->reg;
     switch (ev) {
     case 16:

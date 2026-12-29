@@ -33,7 +33,11 @@ struct smlc_evItem {
     union {
         struct smlc_evData inl;
         struct {
-            char pad1c[0x44 - 0x1c];
+            char pad1c[0x28 - 0x1c];
+            struct smlc_evData *d28;
+            char pad2c[0x30 - 0x2c];
+            struct smlc_evData *d30;
+            char pad34[0x44 - 0x34];
             struct smlc_evRef *ref;
         } r;
     } u;
@@ -74,10 +78,10 @@ void smlc_OnEvent(void *arg)
                 switch (it->kind) {
                 case 22:
                 case 24:
-                    d = *(struct smlc_evData **)((char *)ev->u.item + 0x28);
+                    d = ((struct smlc_evItem *)ev->u.item)->u.r.d28;
                     break;
                 case 35:
-                    d = *(struct smlc_evData **)((char *)it + 0x30);
+                    d = it->u.r.d30;
                     break;
                 case 12:
                     d = &it->u.inl;
@@ -88,10 +92,7 @@ void smlc_OnEvent(void *arg)
                     d->part->off = 0;
                     d->part->left = 0;
                     d->data = (char *)smlc.user + smlc.userSent;
-                    {
-                        unsigned short sent = smlc.userSent;
-                        d->len = smlc.userLen - sent;
-                    }
+                    d->len = smlc.userLen - smlc.userSent;
                     d->flags &= ~0x40;
                     return;
                 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN12CNavSignTextC1Ev=0x08336d40 _ZN12CNavSignTextD1Ev=0x08336d20 _ZN13CNavSignTextsC1Ev=0x08336e5c _ZN13CNavSignTextsD1Ev=0x08336e20 */
+/* asmtree-syms: _ZN12CNavSignTextC1Ev=0x08336d40 _ZN12CNavSignTextD1Ev=0x08336d20 _ZN13CNavSignTextsC1Ev=0x08336e5c _ZN13CNavSignTextsD1Ev=0x08336e20 */
 #include "CHBString.h"
 
 class CNavSignText {

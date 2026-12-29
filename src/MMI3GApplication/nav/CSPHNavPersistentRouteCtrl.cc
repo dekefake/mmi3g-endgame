@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN18CNavDeviceListenerC2Ev=0x08108aec _ZN18CNavDeviceListenerD2Ev=0x08108b10 _ZN15CNavAppListenerC2Ev=0x08178e28 _ZN15CNavAppListenerD2Ev=0x08178e4c _ZN23CNavRouteMemoryListenerC2Ev=0x08dcd274 _ZN23CNavRouteMemoryListenerD2Ev=0x08dcd298 _ZTV26CSPHNavPersistentRouteCtrl=0x0956cf88 _ZThn16_N26CSPHNavPersistentRouteCtrl12processEventERK12CNavAppEvent=0x08585fe4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZThn16_N26CSPHNavPersistentRouteCtrl12processEventERK12CNavAppEvent=0x08585fe4 */
 #include "CSPHNavPersistentRouteCtrl.h"
 #include "CLocation.h"
 #include "CSPHNavAudiNG3Impl.h"

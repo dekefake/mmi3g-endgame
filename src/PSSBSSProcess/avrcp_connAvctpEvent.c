@@ -742,8 +742,6 @@ static void avrcp_onResponse(struct avrcp_conn *c, struct avrcp_ev *e)
     case 0x31: {
         char buf[256];
         unsigned int ev;
-        unsigned int r;
-        const char *fmt;
         register unsigned int t __asm__("r0");
         a2dp_dbg_conn("avrcprsp", c->event, e->err, c->active);
         t = c->event;

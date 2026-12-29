@@ -30,7 +30,10 @@ void make_heap36(struct it36 first, struct it36 last, int c) __asm__("FUN_080b4a
 void list_clear(struct lnode **l) __asm__("FUN_080b4b20");
 void push_heap36(struct it36 first, int hole, int top, struct ev36 v, int c) __asm__("FUN_080b4b60");
 
-#define less36(x, y) ({ const struct ev36 *a_ = (x), *b_ = (y); a_->rev ? a_->key < b_->key : a_->key > b_->key; })
+static inline int less36(const struct ev36 *a, const struct ev36 *b)
+{
+    return a->rev ? a->key < b->key : a->key > b->key;
+}
 
 void make_heap32(struct ev32 *first, struct ev32 *last, int c)
 {

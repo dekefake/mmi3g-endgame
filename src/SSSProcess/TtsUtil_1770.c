@@ -9,13 +9,11 @@ void TtsUtil_1770(int a0) __asm__("FUN_080cbc64");
 void TtsUtil_1770(int a0)
 {
     int t1;
-    if ((a0 == 0))
-        goto L4;
+    if (a0 == 0)
+        return;
     t1 = F(a0, 88, int);
-    if ((F(a0, 88, int) == 0))
-        goto L3;
-    FUN_08049454_v(t1);
-L3:
+    if (F(a0, 88, int) != 0)
+        FUN_08049454_v(t1);
     F(a0, 80, int) = 0;
     F(a0, 84, int) = 0;
     F(a0, 88, int) = 0;
@@ -27,6 +25,4 @@ L3:
     F(a0, 112, int) = 0;
     F(a0, 116, int) = 0;
     F(a0, 120, int) = 0;
-L4:
-    ;
 }

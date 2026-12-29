@@ -8,27 +8,16 @@ int Prompt_778(int a0, int a1) __asm__("FUN_0806e8b0");
 
 int Prompt_778(int a0, int a1)
 {
-    int t1, t2, t3, t4, t5, t7;
+    int t7;
     t7 = 0;
-    if ((a0 == 0))
-        goto L6;
-    if (!(a1 == 0))
-        goto L3;
-    t1 = F(a0, 4, int);
-    t4 = t1;
-    t5 = (int)"AmxSvcComp_Init(): invalid parameter 'pMessage'.";
-    goto L5;
-L3:
-    t2 = FUN_0806d9b8(a0, "*", 1);
-    if ((t2 == 0))
-        goto L7;
-    t3 = F(a0, 4, int);
-    t4 = t3;
-    t5 = (int)"sAmxSvcComp_CbCtrlReset(): sAmxSvcComp_SetMode() failed.";
-L5:
-    CDispatcher_SendError2Router(t4, t5);
-L6:
-    t7 = 1;
-L7:
+    if (a0 == 0)
+        t7 = 1;
+    else if (a1 == 0) {
+        CDispatcher_SendError2Router(F(a0, 4, int), (int)"AmxSvcComp_Init(): invalid parameter 'pMessage'.");
+        t7 = 1;
+    } else if (FUN_0806d9b8(a0, "*", 1) != 0) {
+        CDispatcher_SendError2Router(F(a0, 4, int), (int)"sAmxSvcComp_CbCtrlReset(): sAmxSvcComp_SetMode() failed.");
+        t7 = 1;
+    }
     return t7;
 }

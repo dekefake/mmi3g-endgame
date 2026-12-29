@@ -99,8 +99,15 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
         else if (Unidb_GetTable(core->db, sql ? sql->buf : 0, &res, &rows, &cols, &err) != 0) {
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
-        } else if (cols != 1 || rows != 1 || dynstring_init(&name) != 0 || dynstring_sprintf(name, res[cols]) != 0)
+        } else if (cols != 1) {
             ret = 8;
+        } else if (rows != 1) {
+            ret = 8;
+        } else if (dynstring_init(&name) != 0) {
+            ret = 8;
+        } else if (dynstring_sprintf(name, res[cols]) != 0) {
+            ret = 8;
+        }
         if (ret == 1) {
             if ((ret = sObjectAccessCore_CmplxType_GetFields(core, type, &flds, &nflds)) == 1) {
                 if (dynstring_reset(sql) != 0 || dynstring_sprintf(sql, "update %s set ", name ? name->buf : 0) != 0)
@@ -158,6 +165,5 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
         dynstring_deInit(&sql);
     if (name != 0)
         dynstring_deInit(&name);
-    __asm__ ("" : : "r" (ret));
     return ret;
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN15SotAcdListEntryC1Ev=0x08f3cfd8 _ZN7AcdTrip5startEP13SotNavigation=0x08f3d214 _ZN7AcdTrip7publishEv=0x08f3da24 */
+/* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN15SotAcdListEntryC1Ev=0x08f3cfd8 _ZN7AcdTrip5startEP13SotNavigation=0x08f3d214 _ZN7AcdTrip7publishEv=0x08f3da24 _ZN7AcdTripC1Ev=0x08f3d164 _ZTV7AcdTrip=0x09925cb8 _ZN14SotMessageBaseC2Ev=0x08f37284 _ZN14SotAcdCDConfigC1Ev=0x08f3cafc _ZN10SotAcdSignC1Ev=0x08f43ab4 _ZN10SotAcdListC1EPK14SotAcdCDConfig=0x08f43060 _ZN12SotAcdCDReadC1EPK14SotAcdCDConfig=0x08f44148 _ZN13SotVectorInfoC1Ev=0x08f3d128 */
 #include "SotNavigation.h"
 
 struct SotAcdSharedMemory {
@@ -42,8 +42,8 @@ int AcdTrip::start(SotNavigation *navigation)
     SotAcdSharedMemory *shared;
     unsigned int size;
     int state = startState(this, navigation);
-    m_warning.m_entry.m_file = 0xff;
-    m_warning.m_distance = -1;
+    m_warning.m_file = 0xff;
+    m_warningDistance = -1;
     m_lastWarning.m_file = 0xff;
     switch (state) {
     case 0: {
@@ -198,4 +198,10 @@ void AcdTrip::publish()
             m_reader.trace();
         readChunks();
     }
+}
+
+AcdTrip::AcdTrip()
+    : m_list(&m_config), m_reader(&m_config), m_warningDistance(-1)
+{
+    m_message.m_state = 0;
 }

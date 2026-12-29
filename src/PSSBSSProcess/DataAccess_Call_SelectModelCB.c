@@ -43,7 +43,7 @@ void DataAccess_Call_SelectModelCB(void *arg, int status) __asm__("FUN_080b7ab4"
 
 void DataAccess_Call_SelectModelCB(void *arg, int status)
 {
-    register const char *str __asm__ ("r10") = "DA_RESULT_OK";
+    const char *str = "DA_RESULT_OK";
 
     int *list = 0;
     struct DA_selectCtx *ctx = arg;
@@ -58,12 +58,18 @@ void DataAccess_Call_SelectModelCB(void *arg, int status)
             else {
                 int count = 0;
 
-                if (DataAccess_GetPhonebookInfo(ctx->m, ctx->args, ctx->m->state.f24, ctx->m->state.mode, &list, &count) != 0)
+                if (DataAccess_GetPhonebookInfo(ctx->m, ctx->args, ctx->m->state.f24, ctx->m->state.mode, &list, &count) != 0) {
                     str = "DA_RESULT_NOT_SUPPORTED";
-                ctx->m->state.args.model = ctx->args.model;
-                ctx->m->state.args.a = ctx->args.a;
-                ctx->m->state.args.b = ctx->args.b;
-                ctx->m->state.status = 8;
+                    ctx->m->state.args.model = ctx->args.model;
+                    ctx->m->state.args.a = ctx->args.a;
+                    ctx->m->state.args.b = ctx->args.b;
+                    ctx->m->state.status = 8;
+                } else {
+                    ctx->m->state.args.model = ctx->args.model;
+                    ctx->m->state.args.a = ctx->args.a;
+                    ctx->m->state.args.b = ctx->args.b;
+                    ctx->m->state.status = 8;
+                }
             }
             if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
                 CDispatcher_SendError2Router(ctx->m->owner,

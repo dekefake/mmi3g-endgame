@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CGHeapReferenceD1Ev=0x08cc48ec _ZN15CGHeapReferenceD2Ev=0x08cc48ec strlen=0x0804cc08 strcpy=0x08048cd0 */
+/* asmtree-syms: _ZN15CGHeapReferenceD1Ev=0x08cc48ec strlen=0x0804cc08 strcpy=0x08048cd0 */
 #include "../hb/CGHydraContainerServer.h"
 #include "CGdbTile.h"
 #include "CGdbDatabase.h"

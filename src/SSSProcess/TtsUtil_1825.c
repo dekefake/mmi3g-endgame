@@ -10,14 +10,13 @@ int TtsUtil_1825(int a0)
     t2 = 0;
     t3 = t1;
     t4 = (a0 + 4);
-L1:
-    if ((t3 == 0))
-        goto L3;
-    t8 = F(t4, 0, int);
-    t2 = (t2 + 1);
-    t3 = t8;
-    t4 = (t4 + 4);
-    goto L1;
-L3:
+    for (;;) {
+        if (t3 == 0)
+            return t2;
+        t8 = F(t4, 0, int);
+        t2 = (t2 + 1);
+        t3 = t8;
+        t4 = (t4 + 4);
+    }
     return t2;
 }

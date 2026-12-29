@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _Znaj=0x0807e760 __udivsi3_i4=0x0804a33c _ZN12CSwdlFileOutC1Ev=0x086e4808 _ZN15CSwdlFileOutZipC1Ev=0x086e6200 _ZTV12CSwdlFileOut=0x095ce7ec _ZTV15CSwdlFileOutZip=0x095ce8e0 _ZN15CSwdlFileOutputC2Ev=0x086e4458 _ZN18CSwdlFileOutputZipC2Ev=0x086ee3a0 _ZN13CSwdlFileNameC1Ev=0x086ec61c _ZN16CSwdlFlashAccessC1Eiiii=0x086e2e40 _ZTV16CSwdlFlashAccess=0x095ce68c _ZN15CSwdlDeviceLockC1EPv=0x086eb0e4 _ZN15CSwdlDeviceLockD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZN12CSwdlFileOutC1Ev=0x086e4808 _ZN15CSwdlFileOutZipC1Ev=0x086e6200 _ZTV12CSwdlFileOut=0x095ce7ec _ZTV15CSwdlFileOutZip=0x095ce8e0 _ZN15CSwdlFileOutputC2Ev=0x086e4458 _ZN18CSwdlFileOutputZipC2Ev=0x086ee3a0 _ZN13CSwdlFileNameC1Ev=0x086ec61c _ZN16CSwdlFlashAccessC1Eiiii=0x086e2e40 _ZTV16CSwdlFlashAccess=0x095ce68c _ZN15CSwdlDeviceLockC1EPv=0x086eb0e4 _ZN15CSwdlDeviceLockD1Ev=0x086eb108 _ZN12CSwdlFileOutD1Ev=0x086e5bfc _ZN16CSwdlFlashAccessD1Ev=0x086e3144 _ZN15CSwdlFileOutZipD1Ev=0x086e6554 _ZN13CSwdlFileNameD1Ev=0x086ec5b4 _ZN15CSwdlFileOutputD2Ev=0x086e4470 _ZN18CSwdlFileOutputZipD2Ev=0x086ee3b8 */
 #include "CASWDLString.h"
 #include "libcImports.h"
 
@@ -22,6 +22,7 @@ extern const char s_zlibVersion[] __asm__("s_095ce938");
 class CSwdlFlashAccess {
 public:
     CSwdlFlashAccess(int exclusive, int flash, int lock, int watch);
+    ~CSwdlFlashAccess();
     virtual void release();
     void lockAll() __asm__("FUN_086e2cf0");
     void lockFlash() __asm__("FUN_086e2d50");
@@ -71,6 +72,7 @@ struct CSwdlStream {
 class CSwdlFileName {
 public:
     CSwdlFileName();
+    ~CSwdlFileName();
     int create(const char *name) __asm__("FUN_086ecdfc");
     int open(const char *name) __asm__("FUN_086ece18");
     int prepare(const char *name, int from, int size) __asm__("FUN_086ec8d8");
@@ -83,6 +85,7 @@ public:
 class CSwdlFileOutput {
 public:
     CSwdlFileOutput();
+    ~CSwdlFileOutput();
     virtual void v0();
     virtual void v1();
     virtual int release();
@@ -106,20 +109,21 @@ public:
 class CSwdlFileOutputZip {
 public:
     CSwdlFileOutputZip();
+    ~CSwdlFileOutputZip();
     virtual void v0();
 };
 
 class CSwdlFileOut : public CSwdlFileOutput {
 public:
     CSwdlFileOut();
-    virtual void close();
+    ~CSwdlFileOut();
+    virtual int release() __asm__("FUN_086e5ac0");
     int open(const CASWDLString &name, int isRaw) __asm__("FUN_086e5588");
     int openStream() __asm__("FUN_086e5544");
     int prepare(int size) __asm__("FUN_086e4acc");
     int copy(const CASWDLString &from, const CASWDLString &to) __asm__("FUN_086e4e48");
     int write(const void *data, unsigned size) __asm__("FUN_086e5814");
     int flush() __asm__("FUN_086e58c8");
-    int close(int) __asm__("FUN_086e5ac0");
     int finish() __asm__("FUN_086e59ac");
 
     CSwdlFileName m_file;
@@ -189,6 +193,7 @@ int inflate(CSwdlStream *stream, int flush) __asm__("inflate");
 class CSwdlFileOutZip : public CSwdlFileOutputZip {
 public:
     CSwdlFileOutZip();
+    ~CSwdlFileOutZip();
     virtual int close() __asm__("FUN_086e63c4");
     int openStream() __asm__("FUN_086e62b8");
     int readBlock() __asm__("FUN_086e666c");
@@ -369,7 +374,7 @@ int CSwdlFileOut::flush()
 
 CASWDLString &assignText(CASWDLString &to, const CASWDLString &from) __asm__("FUN_08609dd0");
 
-int CSwdlFileOut::close(int)
+int CSwdlFileOut::release()
 {
     int result = 1;
     m_access.close();
@@ -466,4 +471,14 @@ int CSwdlFileOutZip::close()
         isClosed = inflateEnd(&m_stream) == 0 && isClosed;
     }
     return isClosed;
+}
+
+CSwdlFileOut::~CSwdlFileOut()
+{
+    CSwdlFileOut::release();
+}
+
+CSwdlFileOutZip::~CSwdlFileOutZip()
+{
+    CSwdlFileOutZip::close();
 }

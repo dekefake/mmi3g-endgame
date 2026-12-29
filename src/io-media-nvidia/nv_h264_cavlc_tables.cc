@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O3 -fno-gcse -fomit-frame-pointer */
-/* asmtree-syms: memset=0x08045954 */
 typedef unsigned int size_t;
 extern "C" void *memset(void *s, int c, size_t n);
 

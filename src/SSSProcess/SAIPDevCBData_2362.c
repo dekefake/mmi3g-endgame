@@ -13,11 +13,10 @@ int SAIPDevCBData_2362(int a0)
     int t1, t2;
     t1 = FUN_080fff84(a0, 0, 7, 8, 0);
     t2 = F(((a0 << 2) + (int)StarRecFile_slots), 0, int);
-    if ((F(((a0 << 2) + (int)StarRecFile_slots), 0, int) == 0))
-        goto L2;
-    FUN_08049454_v(F(t2, 8, int));
-    F(F(((a0 << 2) + (int)StarRecFile_slots), 0, int), 8, int) = 0;
-L2:
+    if (F(((a0 << 2) + (int)StarRecFile_slots), 0, int) != 0) {
+        FUN_08049454_v(F(t2, 8, int));
+        F(F(((a0 << 2) + (int)StarRecFile_slots), 0, int), 8, int) = 0;
+    }
     FUN_08049454_v(F(((a0 << 2) + (int)StarRecFile_slots), 0, int));
     F(((a0 << 2) + (int)StarRecFile_slots), 0, int) = 0;
     return t1;

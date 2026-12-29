@@ -11,7 +11,6 @@ typedef unsigned short UInt16;
 typedef unsigned int WChar;
 typedef int Int32;
 typedef unsigned int UInt32;
-typedef long long Int64;
 typedef unsigned long long UInt64;
 
 #endif

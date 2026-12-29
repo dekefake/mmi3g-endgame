@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CAudioChannelsC1EP6CAmpLCPvS2_=0x08384ecc _ZN14CAudioChannelsD1Ev=0x08385014 _ZN14CAudioChannelsD0Ev=0x083850c0 _ZTV14CAudioChannels=0x094e2d74 _ZN11ACChannelsID2Ev=0x0838394c _ZTV11ACChannelsI=0x094e3a1c _ZN6ACItemC1Ev=0x08384e78 _ZN6ACSinkC1Ei=0x083844b4 _ZN13CSoundSettingC1Eh=0x08377088 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CAudioChannelsC1EP6CAmpLCPvS2_=0x08384ecc _ZN14CAudioChannelsD1Ev=0x08385014 _ZN14CAudioChannelsD0Ev=0x083850c0 _ZTV14CAudioChannels=0x094e2d74 _ZN11ACChannelsID2Ev=0x0838394c _ZN6ACItemC1Ev=0x08384e78 _ZN6ACSinkC1Ei=0x083844b4 _ZN13CSoundSettingC1Eh=0x08377088 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #pragma interface
 #include "CHBTrace.h"
 

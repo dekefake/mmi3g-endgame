@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O2 */
-/* asmtree-syms: AoGetInterface=0x08045c84 AoRelease=0x08045138 AoFindName=0x08045678 calloc=0x08045510 free=0x08045e64 MmCreateFilter=0x08084bc0 MmIterateChannels=0x08084d20 MmAcquireChannel=0x08084da0 clock_gettime=0x08044fac */
+/* asmtree-syms: calloc=0x08045510 free=0x08045e64 clock_gettime=0x08044fac */
 #include "mm_clock.h"
 
 struct mm_graph {

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CTmcIdListC1Ev=0x08073e7c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN16CTmcEventDetailsC1Ev=0x085bc28c _ZN16CTmcEventDetailsC1ERK9CTmcEventRK13CTmcEventTextiih=0x085bc2f8 _ZN16CTmcEventDetailsD1Ev=0x085bc1c8 _ZN13CTmcEventTextD1Ev=0x085b01e4 _ZN20CTmcEventDetailsListC1Ev=0x085ad950 _ZN20CTmcEventDetailsListD1Ev=0x085ad970 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CTmcIdListC1Ev=0x08073e7c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN16CTmcEventDetailsC1ERK9CTmcEventRK13CTmcEventTextiih=0x085bc2f8 _ZN16CTmcEventDetailsD1Ev=0x085bc1c8 _ZN13CTmcEventTextD1Ev=0x085b01e4 _ZN20CTmcEventDetailsListC1Ev=0x085ad950 _ZN20CTmcEventDetailsListD1Ev=0x085ad970 */
 #include "CSPHTmcShmPresCtl.h"
 
 extern const CHBTraceInfo traceTmcWindow __asm__("d_09ce1678");

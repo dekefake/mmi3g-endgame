@@ -32,85 +32,80 @@ int sSMS_PhoneSMSReadDetail(struct SMS *m, unsigned int storage, const int index
 
     if (m == 0) {
         ret = 5;
-        goto out;
-    }
-    if (buf == 0) {
+    } else if (buf == 0) {
         ret = 5;
-        goto out;
-    }
-    if (status == 0) {
+    } else if (status == 0) {
         ret = 5;
-        goto out;
-    }
-    *status = mark;
-    if (mark == 1)
-        state = 1;
-    while (state != 4) {
-        if (SMS_GetControlMode(m) != 2) {
-            state = 4;
-            ret = 6;
-            CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReadDetail(), SMS is not opened.");
-        } else
-            switch (state) {
-            case 0:
-                state = 2;
-                if (SMS_PhoneSMSPeekDetail_Call(m, index, sSMS_StorageFromPhone(storage), buf, &result) == 0) {
-                    ret = SMS_FromPhoneResult(result);
-                    switch (ret) {
-                    case 0:
-                    case 3:
-                    case 5:
-                        state = 2;
-                        break;
-                    case 2:
-                        state = 1;
-                        *status = state;
-                        break;
-                    default:
-                        state = 4;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                state = 2;
-                if (SMS_PhoneSMSReadDetail_Call(m, index, sSMS_StorageFromPhone(storage), buf, &result) == 0) {
-                    ret = SMS_FromPhoneResult(result);
-                    switch (ret) {
-                    case 0:
-                    case 3:
-                    case 5:
-                        break;
-                    default:
-                        state = 4;
-                        break;
-                    }
-                }
-                break;
-            case 2:
+    } else {
+        *status = mark;
+        if (mark == 1)
+            state = 1;
+        while (state != 4) {
+            if (SMS_GetControlMode(m) != 2) {
                 state = 4;
-                if (n++ < tries) {
-    char msg[256] = "";
-                    state = 3;
-                    StarRec_PAL_sprintf(msg, "sSMS_PhoneSMSReadDetail(), retry system call after %d ms.",
-                        m->retries * 200);
-                    k = 0;
-                    CDispatcher_SendInfo2Router(m->owner, msg);
+                ret = 6;
+                CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReadDetail(), SMS is not opened.");
+            } else
+                switch (state) {
+                case 0:
+                    state = 2;
+                    if (SMS_PhoneSMSPeekDetail_Call(m, index, sSMS_StorageFromPhone(storage), buf, &result) == 0) {
+                        ret = SMS_FromPhoneResult(result);
+                        switch (ret) {
+                        case 0:
+                        case 3:
+                        case 5:
+                            state = 2;
+                            break;
+                        case 2:
+                            state = 1;
+                            *status = state;
+                            break;
+                        default:
+                            state = 4;
+                            break;
+                        }
+                    }
+                    break;
+                case 1:
+                    state = 2;
+                    if (SMS_PhoneSMSReadDetail_Call(m, index, sSMS_StorageFromPhone(storage), buf, &result) == 0) {
+                        ret = SMS_FromPhoneResult(result);
+                        switch (ret) {
+                        case 0:
+                        case 3:
+                        case 5:
+                            break;
+                        default:
+                            state = 4;
+                            break;
+                        }
+                    }
+                    break;
+                case 2:
+                    state = 4;
+                    if (n++ < tries) {
+                        char msg[256] = "";
+                        state = 3;
+                        StarRec_PAL_sprintf(msg, "sSMS_PhoneSMSReadDetail(), retry system call after %d ms.",
+                            m->retries * 200);
+                        k = 0;
+                        CDispatcher_SendInfo2Router(m->owner, msg);
+                    }
+                    break;
+                case 3:
+                    if (k++ < m->retries) {
+                        StarRec_PAL_msleep(200);
+                        state = 3;
+                    } else
+                        state = *status == 1;
+                    break;
+                default:
+                    state = 4;
+                    ret = 5;
+                    break;
                 }
-                break;
-            case 3:
-                if (k++ < m->retries) {
-                    StarRec_PAL_msleep(200);
-                    state = 3;
-                } else
-                    state = *status == 1;
-                break;
-            default:
-                state = 4;
-                ret = 5;
-                break;
-            }
+        }
     }
-out:
     return ret;
 }

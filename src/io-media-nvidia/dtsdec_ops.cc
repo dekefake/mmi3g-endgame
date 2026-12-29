@@ -172,26 +172,25 @@ int dtsdec_data(NvMedia *m, NvDataReq *r)
             return 0;
         }
         sink_time(m->priv.sink, r->buf + off, r->len - off, valid, t);
-        goto done;
-    }
-    if (!p->synced) {
-        for (unsigned int i = 0; i < r->len - 3; i++) {
-            if (r->buf[i] == 0x7f && r->buf[i + 1] == 0xfe && r->buf[i + 2] == 0x80 && r->buf[i + 3] == 1) {
-                m->priv.synced = r->buf[i + 3];
-                off = i;
-                break;
+    } else {
+        if (!p->synced) {
+            for (unsigned int i = 0; i < r->len - 3; i++) {
+                if (r->buf[i] == 0x7f && r->buf[i + 1] == 0xfe && r->buf[i + 2] == 0x80 && r->buf[i + 3] == 1) {
+                    m->priv.synced = r->buf[i + 3];
+                    off = i;
+                    break;
+                }
             }
         }
+        q = &m->priv;
+        if (q->synced) {
+            if (r->time != nv_time_invalid) {
+                valid = 1;
+                t = (int)r->time;
+            }
+            sink = q->sink;
+            sink_time(sink, r->buf + off, r->len - off, valid, t);
+        }
     }
-    q = &m->priv;
-    if (!q->synced)
-        goto done;
-    if (r->time != nv_time_invalid) {
-        valid = 1;
-        t = (int)r->time;
-    }
-    sink = q->sink;
-    sink_time(sink, r->buf + off, r->len - off, valid, t);
-done:
     return 0;
 }

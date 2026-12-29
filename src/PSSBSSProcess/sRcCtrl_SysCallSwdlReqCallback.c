@@ -70,10 +70,9 @@ int sRcCtrl_SysCallSwdlReqCallback(struct RcCtrl *rc, struct RcMsg *msg)
         p->resp = (struct GCFStruct *)resp;
         p->mode = *mode;
         if (GCFMsgMgr_InsertSysCall(rc->msgMgr, msg->callId, p, sRcCtrl_SwdlReqResp) != 0) {
-            { register int k __asm__ ("r11"); __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
             internStarRec_PAL_free(p);
-            failed = 1;
             p = 0;
+            failed = 1;
             CDispatcher_SendError2Router(rc->owner, "sRcCtrl_SysCallSwdlReqCallback: GCFMsgMgr_InsertEvent() failed.");
         }
         if (failed != 0) {

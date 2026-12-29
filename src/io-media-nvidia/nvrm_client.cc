@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: devctl=0x08045690 memcpy=0x0804524c fprintf=0x0804557c _Stderr=0x08380678 */
+/* asmtree-syms: devctl=0x08045690 fprintf=0x0804557c _Stderr=0x08380678 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int fprintf(void *f, const char *fmt, ...);

@@ -15,7 +15,7 @@ struct sml_b64 {
 
 int sml_B64Decode(struct sml_buf *out, struct sml_buf *in, struct sml_b64 *st) __asm__("FUN_080d8738");
 
-int sml_B64Decode(struct sml_buf *out, struct sml_buf *in, struct sml_b64 *st)
+int sml_B64Decode(struct sml_buf *const out, struct sml_buf *in, struct sml_b64 *st)
 {
     unsigned char *p;
     unsigned char n;
@@ -63,6 +63,5 @@ int sml_B64Decode(struct sml_buf *out, struct sml_buf *in, struct sml_b64 *st)
         st->n = 0;
     }
     { unsigned char *d = out->data; unsigned short *lp = &out->len; *lp = p - d; }
-    __asm__ volatile ("" : : "r" (out));
     return st->n == 0;
 }

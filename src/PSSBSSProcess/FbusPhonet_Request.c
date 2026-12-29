@@ -27,7 +27,6 @@ int FbusPhonet_Request(struct FbusPhonet *p, struct FbusPhonetEvent *msg)
         return FbusPhonet_SetReq(p, 2);
     case 3: {
         unsigned char state = msg->u.code;
-
         p->req = 3;
         if (FbusPhonet_SetState(p, state) != 0) {
             p->phase = 5;
@@ -37,14 +36,13 @@ int FbusPhonet_Request(struct FbusPhonet *p, struct FbusPhonetEvent *msg)
     }
     case 4: {
         int first = msg->first;
-        int last = msg->last;
+        int last;
         unsigned char state = msg->u.code;
-
+        last = msg->last;
         if (first > last || first <= 0) {
             p->phase = 5;
             return 0;
         }
-        __asm__ volatile ("" : : "r"(msg));
         if (FbusPhonet_SetState(p, state) != 0) {
             p->phase = 5;
             return 4;

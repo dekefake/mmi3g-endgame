@@ -48,56 +48,43 @@ int Srec_056(int v0, int v4, int v8, int v12)
     v56 = ((struct o72_l *)v52)->f;
     v32 = ((struct o80_l *)v52)->f;
     v36 = ((struct o52_l *)v52)->f;
-    if (v4 >= v36) {
+    if (v4 >= v36)
         return -9;
-    }
-    if (((struct o8_l *)((v4 * 16) + v28))->f <= v8) {
-        if (*(int *)((v4 * 16) + v32) >= v8) goto L80bad08;
-    }
-    return -9;
-L80bad08:
+    if (((struct o8_l *)((v4 * 16) + v28))->f > v8 || *(int *)((v4 * 16) + v32) < v8)
+        return -9;
     v40 = (v8 - ((struct o8_l *)((v4 * 16) + v28))->f);
     v16 = (((struct o20_l *)(int)((struct s28 *)v56 + v4))->f + (v40 * 8));
-    if ((v16 != 0) && (((struct o4_l *)v16)->f != 0)) {
+    if ((v16 != 0) && (((struct o4_l *)v16)->f != 0))
         return -1;
-    }
     v20 = FUN_080ba6e8(v0, v4, v12, (int)&v64, (int)&v68);
-    if (v20 == 0) {
+    if (v20 == 0)
         v20 = FUN_08110470(v48, v64, v68);
-    }
-    if (v20 == 0) {
+    if (v20 == 0)
         v20 = FUN_08110344(v48, v16);
-    }
     if (v20 == 0) {
         v60 = *(int *)(int)((struct s28 *)v56 + v4);
-        if (v60 != 0) {
+        if (v60 != 0)
             v20 = FUN_08101650(v60);
-        }
-        if (v20 != 0) {
+        if (v20 != 0)
             v20 = -128;
-        }
     }
     if (v20 == 0) {
         v20 = FUN_080baf20(v0, v4, v40, v40);
-        if ((v20 != 0) && (v20 != -3)) {
+        if ((v20 != 0) && (v20 != -3))
             v20 = -128;
-        }
     }
-    if (v20 != 0) {
+    if (v20 != 0)
         FUN_081103f4(v16);
-    } else {
+    else {
         v44 = (((struct o12_l *)((v4 * 16) + v32))->f + v40);
         *(char *)(((struct o44_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v44) = (*(char *)(((struct o44_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v44) | 2);
         ((struct o268_l *)v0)->f = (((struct o268_l *)v0)->f | 2);
     }
     v24 = FUN_080bcca8(v0, 2, v4);
-    if (v24 == -5) {
+    if (v24 == -5)
         v20 = -3;
-    } else {
-        if (v24 != 0) {
-            v20 = -128;
-        }
-    }
+    else if (v24 != 0)
+        v20 = -128;
     FUN_081102a8((v0 + 528));
     FUN_0810f050((v0 + 660));
     ((struct o268_l *)v0)->f = (((struct o268_l *)v0)->f | 1);

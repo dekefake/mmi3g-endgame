@@ -7,6 +7,7 @@ void wbxml_OutInit(struct wbxml_tag *tags, void *ctx, void (*fn)(unsigned char))
 void wbxml_OutInit(struct wbxml_tag *tags, void *ctx, void (*fn)(unsigned char))
 {
     struct wbxml_sub *s;
+    struct dl *l;
 
     wbxml_g.sub->sp = 12;
     wbxml_g.sub->type = 1;
@@ -15,10 +16,8 @@ void wbxml_OutInit(struct wbxml_tag *tags, void *ctx, void (*fn)(unsigned char))
     s->tags = tags;
     s->fn = fn;
     s->ctx = ctx;
-    {
-        struct dl *l = &s->list;
-        l->next = l->prev = l;
-    }
+    l = &s->list;
+    l->next = l->prev = l;
 }
 
 void wbxml_OutFreeBuf(void) __asm__("FUN_080da2a0");

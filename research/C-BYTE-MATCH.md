@@ -6,10 +6,9 @@ Short field guide for turning a disassembled SH-4 function (or a parked near-mis
 
 Never iterate through full binary links. Compile the single translation unit with the exact flags from `src/<name>/build.py` (or the file's `/* asmtree-cflags: ... */` header) and compare the function directly against the firmware binary with relocations masked out:
 
-- Executables with `.bodies` (`io-media-nvidia`, `PSSBSSProcess`, `mme-becker`, `SSSProcess`): `tools/objmatch.py -v --bodies layout/<name>.bodies <firmware-bin> <unit.o> <addr> --dis <fn>` (or `tools/ccmatch.sh -b <name>` / `tools/matchsrc.sh`).
-- ndr: `tools/ndrcheck.py src/ndr/<file> [--dis FUN_x]` (split C++ units, literals checked by content; ours left);
-  `--bin <name>` for the other binaries on ndr's layout (srv_drivehandler).
-- Shared libraries with `-ffunction-sections` (`libhybrid`): extract `.text.<fn>` from `<unit.o>`, mask its `.rela.text.<fn>` slots, and diff halfwords against the firmware range in `layout/<name>.park`.
+- Executables with `.bodies` (`PSSBSSProcess`, `mme-becker`, `SSSProcess`): `tools/objmatch.py -v --bodies layout/<name>.bodies <firmware-bin> <unit.o> <addr> --dis <fn>` (or `tools/ccmatch.sh -b <name>`; `tools/matchsrc.sh` for mme-becker, whose `gen/` the build writes).
+- ndr: `tools/ndrcheck.py src/ndr/<file> [--dis FUN_x]` (split C++ units, literals checked by content; ours left).
+- Shared libraries with `-ffunction-sections` (`libhybrid`): extract `.text.<fn>` from `<unit.o>`, mask its `.rela.text.<fn>` slots, and diff halfwords against the firmware at the symbol's address.
 
 Run `make <name>-verify` only after the single function hits 0 halfword diffs (and for SjLj C++, `.gcc_except_table` matches the firmware LSDA bytes referenced from the function's literal pool).
 
@@ -3551,7 +3550,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   `volatile`: a `volatile T *b` parameter, with `a`'s field plain (io-media-nvidia `discplayer_volume.cc`).
 - **Infinite loop at `-O0`**: `while (1)` emits a `nop` after its label, `for (;;)` does not (dp_shutdown,
   discplayer_shutdown.cc).
-- **Lifting small GCC 3.4 `-Os` functions mechanically** (`tools/oslift.py`, SSSProcess): symbolic registers per
+- **Lifting small GCC 3.4 `-Os` functions mechanically** (`oslift.py`, SSSProcess; in the git history, last in ec0c795203): symbolic registers per
   basic block, one label per jump target and `if (c) goto L;` in address order, a variable per register that differs
   at a join (assigned on each incoming edge) and per register live into a loop header, match about one function in
   six up to 150 instructions without hand work. A constant set in a branch's delay slot and carried to the join is a
@@ -3607,7 +3606,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   later is a post-increment `*q = v++`; `add #8; mov.l @(4,rN)` is `*(int *)(x + 8 + 4)` on an `int` sum (a
   pointer-typed `x` folds both into `@(12,rN)`). `return c ? x : k;` writes the arms to a temp after the
   return-value slot (a constant arm through `r3`) and copies it over; `if (c) v = x; else v = k; return v;` puts
-  `v` among the locals. `tools/o0lift.py` does all of this but the `return c ? x : k` temp.
+  `v` among the locals.
 - **A byte loaded into a third register at 2.95 `-O0`** (`mov.b @r1,r3; mov r3,r2; mov r2,r1; add r3,r1` for a
   `short` table index): the source dereferences the array name, `isdigit(*ent->d_name)`; `ent->d_name[0]` loads into
   the address register (`mov.b @r2,r1; mov r1,r2; add r2,r1`, checkFreeMem).
@@ -5391,7 +5390,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   unit. `new` into a member with `hbAssertFailed(line, file)` on null is `m_x = new T; if (!m_x) ...` with a
   `throw()` `operator new`. Case bodies after a `braf` table are dumped as `.long` in `asm/seg0`: disassemble the
   firmware range instead.
-- **`tools/liftauto.py` on a whole binary**: run it on every remaining `FUN_` of a ndr-layout binary's asm tree
+- **`liftauto.py` on a whole binary** (in the git history, last in ec0c795203): run it on every remaining `FUN_` of a ndr-layout binary's asm tree
   (srv_drivehandler: 191 of 251 branch-free candidates). Its `calls.cc` and `calls_nosib.cc` compile each function in
   a separate chunk, so one file needs the alias names made unique per function (`V1_FUN_x_<fn>`, prototypes
   differ) and `cflags:` in place of `asmtree-cflags:`; decimal image addresses read better as `d_`/`FUN_` names.
@@ -16851,3 +16850,15 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Resetting `last_spill_reg` on volatile `movua.l` without asm**: when the repo compiler's `sign_extract:SI` `movua.l` prevents `combine` from folding a volatile packed read into `r4`, `local-alloc` assigns its temp directly to `r0` and skips `RELOAD_FOR_OUTPUT (R0_REGS)`, so subsequent calls cycle `r2`/`r3` instead of `r1`. Assigning the volatile packed read into an existing global variable (e.g. a loop counter) that already conflicts with `r0` sends it to `global-alloc` in a non-`r0` register, forcing `reload` to emit `RELOAD_FOR_OUTPUT (R0_REGS)` (resetting `last_spill_reg` to 0 so every call gets `r1`), and `postreload` (`cprop_hardreg`) folds the copy straight into `r4` with zero extra instructions (`udp_receive`, `listener_receive`). If `sched2` still hoists `movua.l` (`type="move"`) ahead of a pool load after a stack store, adding `may_alias` to the packed struct gives the load alias set 0 and restores the true memory dependence (`listener_receive`).
 - **Ordering `COMMON` globals in `.bss` under GNU ld 2.16.1**: `ld` allocates `COMMON` symbols grouped by their owning object in link order, and within each object in ascending `bfd_hash(name) % 4051` order (`h = (h + c + (c << 17)); h ^= h >> 2`, finalized with `len`). Choosing clean names whose BFD hash sorts in the firmware's `.bss` order places every `COMMON` global at its exact address with no linker script or asm.
 - **Breaking CSE1's extended basic block across a zero check**: `if (v == 0) { ... } else { ... }` instead of `if (v != 0) { ... }` keeps a following call out of CSE1's extended basic block so its address allocates as a local pseudo in `r0` instead of reloading a GCSE register (`pci-sh7785` `scan_device`).
+
+## Register pins that a plainer source removes (GCC 3.4.4 `-Os`, PSSBSSProcess)
+
+- **A `long` member**: a load of `long a` does not alias a store to an `int` member of another struct, so
+  `t->x = c->b; t->y = c->c; switch (c->a)` in plain order schedules the load of `a` first, which with an `int` took
+  a temporary and a pinned pointer (`fbusTransport_Request.c`).
+- **An error body per `else if`**: a `?:` inside the test, or one shared error block, gives other registers than each
+  branch with its own copy, which cross-jumping merges again (`BssBths_WT_CB_Read.c`).
+- **Locals set to zero at the top** and assigned after the guards, not declared with their value behind them (the dial
+  functions).
+- **An inline helper's arguments** are evaluated before its stores: a value loaded ahead of the stores was an
+  argument (`btpc_listen`).

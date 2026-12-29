@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M08d281d4C1ERKiij=0x08d2d5c0 _ZN9M08dcd584C1ERKiij=0x08dce0f8 _ZN9M08dce680C1ERKiij=0x08dd0ef0 _ZN9M08de71f4C1ERKiij=0x08de89bc _ZN9M08debbbcC1ERKiij=0x08ded4b8 _ZN9M08e526b4C1ERKiij=0x081d4c10 _ZN9M08fb0198C1ERKiij=0x08fb4418 _ZN9M09032514C1ERKiij=0x0852b6bc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9M08d281d4C1ERKiij=0x08d2d5c0 _ZN9M08dcd584C1ERKiij=0x08dce0f8 _ZN9M08dce680C1ERKiij=0x08dd0ef0 _ZN9M08de71f4C1ERKiij=0x08de89bc _ZN9M08debbbcC1ERKiij=0x08ded4b8 _ZN9M08e526b4C1ERKiij=0x081d4c10 _ZN9M08fb0198C1ERKiij=0x08fb4418 _ZN9M09032514C1ERKiij=0x0852b6bc */
 
 struct M08d281d4 {
     char m_pad[40];

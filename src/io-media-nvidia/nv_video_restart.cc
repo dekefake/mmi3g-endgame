@@ -82,9 +82,11 @@ static inline int nv_vid_stop_impl(NvVid *const v)
 int nv_vid_restart(NvVid *v) __asm__("FUN_080dd780");
 int nv_vid_restart(NvVid *const v)
 {
-    register int r __asm__("r1") = nv_vid_stop_impl(v);
+    int r = nv_vid_stop_impl(v);
     NvVidPriv *p = &v->priv;
-    if (r >= 0 && p->obj)
-        r = p->obj->vt->start(p->obj, p->id);
+    if (r < 0)
+        return r;
+    if (p->obj)
+        return p->obj->vt->start(p->obj, p->id);
     return r;
 }

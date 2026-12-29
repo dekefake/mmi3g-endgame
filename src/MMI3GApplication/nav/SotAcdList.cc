@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZN10SotAcdLockC1EPx=0x08f43030 _ZN10SotAcdLockD1Ev=0x08f43048 _ZN10SotAcdListC1Ei=0x08f43060 */
+/* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZN10SotAcdLockC1EPx=0x08f43030 _ZN10SotAcdLockD1Ev=0x08f43048 _ZN10SotAcdListC1EPK14SotAcdCDConfig=0x08f43060 */
 #include "SotTrace.h"
 #include "SotAcdList.h"
 
@@ -13,8 +13,8 @@ unsigned char toAcdDirection(int heading)
     return (heading % 360) * 128 / 360;
 }
 
-SotAcdList::SotAcdList(int size)
-    : m_entries(0), m_size(size), m_count(0), m_empty(0), m_first(None), m_last(None), m_current(None),
+SotAcdList::SotAcdList(const SotAcdCDConfig *config)
+    : m_entries(0), m_config(config), m_count(0), m_empty(0), m_first(None), m_last(None), m_current(None),
       m_isPositionValid(0), m_isSorting(0), m_mutex(0)
 {
     m_position.clear();

@@ -68,7 +68,7 @@ template <class T> struct FrDtPtr {
 
 struct FrDtNotify {
     virtual void m0();
-    virtual void Unregister(int id);
+    virtual int Unregister(int id);
 };
 
 struct FrDtReg {
@@ -98,7 +98,7 @@ FrDtTh::~FrDtTh()
 {
     Stop();
     if (FrDtNotify *n = reg.n) {
-        register int id __asm__("r2");
+        int id;
         id = reg.id;
         if (id != -1) {
             n->Unregister(id);

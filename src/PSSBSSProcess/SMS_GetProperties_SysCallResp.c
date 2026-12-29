@@ -86,8 +86,11 @@ int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int resul
                     }
                 }
             }
-            if (GCFStruct_AppendFV(pCallGCFStruct, access) != 0 || GCFStruct_AppendFV(pCallGCFStruct, total) != 0
-                || GCFStruct_AppendFV(pCallGCFStruct, used) != 0) {
+            if (GCFStruct_AppendFV(pCallGCFStruct, access) != 0) {
+                ret = 1;
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendFV() failed");
+            } else if (GCFStruct_AppendFV(pCallGCFStruct, total) != 0 || GCFStruct_AppendFV(pCallGCFStruct, used) != 0) {
                 ret = 1;
                 CDispatcher_SendError2Router(m->owner,
                     "SMS_GetProperties_SysCallResp(), function call GCFStruct_AppendFV() failed");
@@ -108,6 +111,5 @@ int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int resul
             }
         }
     }
-    __asm__ ("" : : "r" (m));
     return ret;
 }

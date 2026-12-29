@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: strlen=0x08045d20 memcpy=0x0804524c "data entry URN"=0x082b32ec */
+/* asmtree-syms: strlen=0x08045d20 memcpy=0x0804524c entry */
 typedef unsigned u32;
 typedef unsigned char u8;
 

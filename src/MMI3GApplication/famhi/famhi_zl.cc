@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9T08e9f298C1Ev=0x08e9f284 _ZN9T08e9f304C1Ev=0x0820ec4c _ZN9T08e9f384C1Ev=0x08e9f370 _ZN9T08e9f404C1Ev=0x08e9f3f0 _ZN9T08e9f484C1Ev=0x08e9f470 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9T08e9f298C1Ev=0x08e9f284 _ZN9T08e9f304C1Ev=0x0820ec4c _ZN9T08e9f384C1Ev=0x08e9f370 _ZN9T08e9f404C1Ev=0x08e9f3f0 _ZN9T08e9f484C1Ev=0x08e9f470 */
 
 extern const char s08e9f298[] __asm__("d_0987ef38");
 struct T08e9f298 { int v; T08e9f298(); };

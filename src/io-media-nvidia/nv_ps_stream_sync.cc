@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c memcpy=0x0804524c memset=0x08045954 */
+/* asmtree-syms: memcpy=0x0804524c */
 struct nv_trace {
     int x0;
     int x4;
@@ -150,11 +150,11 @@ int NvMpegPsStreamParser:: Sync()
             cur = start;
         while (cur + 4 <= end && NV_FAILED(r = Find()))
             cur++;
-        register unsigned c __asm__("r7") = cnt;
+        unsigned c = cnt;
         if ((unsigned)(cur - start) >= c) {
+            end = buf + size;
             unsigned d = cur - start - c;
             start = buf;
-            end = buf + size;
             cur = buf + d;
             cnt = 0;
         }
@@ -168,16 +168,15 @@ int NvMpegPsStreamParser:: Sync()
     }
     while (cur + 4 <= end && NV_FAILED(r = Find()) && r != (int)0x80000013)
         cur++;
-    if (!NV_FAILED(r) && __builtin_expect(cur + 4 <= end, 0)) {
+    if (!NV_FAILED(r) && __builtin_expect(cur + 4 <= end, 0))
         misses = 0;
-        goto out;
+    else {
+        if (cur < end)
+            SaveTail();
+        if (__builtin_expect(++misses * size > limit, 0)) {
+            owner->vt->error(owner, 0x8000001b);
+            return 0x8000000a;
+        }
     }
-    if (cur < end)
-        SaveTail();
-    if (__builtin_expect(++misses * size > limit, 0)) {
-        owner->vt->error(owner, 0x8000001b);
-        return 0x8000000a;
-    }
-out:
     return r;
 }

@@ -73,51 +73,50 @@ int VCardDyn_RegisterCallbacks(struct VCardDyn *m)
 
     if (m == 0) {
         fail = 1;
-        goto out;
-    }
-    if (CDispatcher_AddCtrlMsgListener(m->owner, *m->dispatcher, 12, sVCardDyn_Reset_CtrlCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCtrlMsgListener() failed.");
-    }
-    if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, m->name, "", "", sVCardDyn_VCard_SysCallCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCallMsgListener() failed.");
-    }
-    if (CDispatcher_AddRespMsgListenerSrc(m->owner, *m->dispatcher, m->name, sVCardDyn_Common_RespCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddRespMsgListenerSrc() failed.");
-    }
-    cb = VCardDyn_callbacks;
-    while (cb->msg != 0 && !fail) {
-        len = StarRec_PAL_strlen(m->name);
-        len += StarRec_PAL_strlen(cb->msg);
-        if (GCFStrArray_AllocateNew(m->strArray, len + 1, &full) != 0) {
+    } else {
+        if (CDispatcher_AddCtrlMsgListener(m->owner, *m->dispatcher, 12, sVCardDyn_Reset_CtrlCB, m) != 0) {
             fail = 1;
             CDispatcher_SendError2Router(m->owner,
-                "VCardDyn_RegisterCallbacks(), function call GCFStrArray_AllocateNew() failed.");
-        } else {
-            StarRec_PAL_strcpy(full, m->name);
-            StarRec_PAL_strcat(full, cb->msg);
-            if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, full, cb->a, cb->b, cb->call, m) != 0) {
+                "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCtrlMsgListener() failed.");
+        }
+        if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, m->name, "", "", sVCardDyn_VCard_SysCallCB, m) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCallMsgListener() failed.");
+        }
+        if (CDispatcher_AddRespMsgListenerSrc(m->owner, *m->dispatcher, m->name, sVCardDyn_Common_RespCB, m) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddRespMsgListenerSrc() failed.");
+        }
+        cb = VCardDyn_callbacks;
+        while (cb->msg != 0 && !fail) {
+            len = StarRec_PAL_strlen(m->name);
+            len += StarRec_PAL_strlen(cb->msg);
+            if (GCFStrArray_AllocateNew(m->strArray, len + 1, &full) != 0) {
                 fail = 1;
                 CDispatcher_SendError2Router(m->owner,
-                    "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCallMsgListener() failed.");
-            } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, full, cb->abrt, m) != 0) {
-                fail = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddAbrtMsgListener() failed.");
-            } else
-                cb++;
+                    "VCardDyn_RegisterCallbacks(), function call GCFStrArray_AllocateNew() failed.");
+            } else {
+                StarRec_PAL_strcpy(full, m->name);
+                StarRec_PAL_strcat(full, cb->msg);
+                if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, full, cb->a, cb->b, cb->call, m) != 0) {
+                    fail = 1;
+                    CDispatcher_SendError2Router(m->owner,
+                        "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddCallMsgListener() failed.");
+                } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, full, cb->abrt, m) != 0) {
+                    fail = 1;
+                    CDispatcher_SendError2Router(m->owner,
+                        "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddAbrtMsgListener() failed.");
+                } else
+                    cb++;
+            }
+        }
+        if (CDispatcher_AddEvntMsgListener(m->owner, *m->dispatcher, m->name, sVCardDyn_Common_EvntCB, m) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddEvntMsgListener() failed.");
         }
     }
-    if (CDispatcher_AddEvntMsgListener(m->owner, *m->dispatcher, m->name, sVCardDyn_Common_EvntCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "VCardDyn_RegisterCallbacks(), function call CDispatcher_AddEvntMsgListener() failed.");
-    }
-out:
     return fail;
 }

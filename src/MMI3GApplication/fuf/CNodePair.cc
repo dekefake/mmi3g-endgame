@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN9CNodePairC1ERKP13CFeatureEntryS3_=0x08e6c3a4 _ZN9CNodePairD1Ev=0x08e6c3ba _ZN13CNodePairListC1Eii=0x08e6c624 _ZN13CNodePairListD1Ev=0x08e6c658 _ZN12CArcIteratorC1EP13CFeatureEntry=0x08e5b420 _ZN12CArcIteratorD1Ev=0x08e6ee88 _ZN10CArcCursorC1EP13CFeatureEntry=0x08e6552c _ZN11CFeatureRefC1EP12CFeatureNode=0x08e5ac24 _ZN11CFeatureRefC1ERKS_=0x08e5e69c */
+/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN9CNodePairC1ERKP13CFeatureEntryS3_=0x08e6c3a4 _ZN9CNodePairD1Ev=0x08e6c3ba _ZN13CNodePairListC1Eii=0x08e6c624 _ZN13CNodePairListD1Ev=0x08e6c658 _ZN12CArcIteratorC1EP13CFeatureEntry=0x08e5b420 _ZN12CArcIteratorD1Ev=0x08e6ee88 _ZN10CArcCursorC1EP13CFeatureEntry=0x08e6552c */
 #include "CPatternType.h"
 
 extern const char sourceFileNodePair[] __asm__("s_0986e3d0");

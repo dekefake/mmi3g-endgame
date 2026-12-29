@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: strncpy=0x0804b1ac */
+/* asmtree-syms: strncpy=0x0804b1ac _ZN12CCdmMountJobC1Ev=0x08e8f744 _ZTV12CCdmMountJob=0x0987925c _ZN7ICdmJobC2Ev=0x08e910ac memset=0x0804b7cc */
 #pragma interface "CCdmJobs.h"
 #include "CCdmJobs.h"
 #include "CCdmMultiDatabaseAccess.h"
@@ -107,4 +107,14 @@ int CCdmReadJob::execute()
     }
     m_result = result;
     return result;
+}
+
+CCdmMountJob::CCdmMountJob()
+{
+    memset(&m_file, 0, sizeof(m_file));
+    m_start = 0;
+    m_buffer = 0;
+    m_length = 0;
+    m_kind = KIND_MOUNT;
+    clearCdmFileHandle(&m_file, 0);
 }

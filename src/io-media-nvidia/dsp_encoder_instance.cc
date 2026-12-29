@@ -1,5 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN21CNvDspEncoderInstanceD1Ev=FUN_08225f00,_ZN21CNvDspEncoderInstanceD0Ev=FUN_08225f20,_ZN21CNvDspEncoderInstance5Ret1aEv=FUN_08225f60,_ZN21CNvDspEncoderInstance5Ret1bEv=FUN_08225f80 */
 /* asmtree-syms: _Znaj=0x08044fdc _ZdaPv=0x08045984 _ZdlPv=0x08045420 atexit=0x08045b1c */
+void operator delete(void *p) throw();
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdaPv(void *p);
@@ -53,8 +54,9 @@ struct CNvDspCodecInstance {
 
 struct CNvDspEncoderInstance : CNvDspCodecInstance {
     CNvDspEncoderInstance(void *p);
-    virtual void key();
-    virtual ~CNvDspEncoderInstance();
+    virtual ~CNvDspEncoderInstance() {}
+    virtual int Ret1a() { return 1; }
+    virtual int Ret1b() { return 1; }
     int Recv(void *buf, unsigned int *len, unsigned long long *ts) __asm__("FUN_08225dc0");
 };
 
@@ -87,41 +89,6 @@ void gs_encoder_mutex_tcf(void)
     nv_mutex_destroy(&nv_mutex_obj);
 }
 
-struct DspEncoderRaw {
-    const void *vptr;
-};
-
-extern const char dsp_encoder_vtbl[] __asm__("_ZTV21CNvDspEncoderInstance");
-extern "C" void _ZdlPv(void *p);
-void dsp_codec_dtor(DspEncoderRaw *p) __asm__("FUN_08143e00");
-
-void dsp_encoder_dtor(DspEncoderRaw *p) __asm__("FUN_08225f00");
-void dsp_encoder_dtor(DspEncoderRaw *p)
-{
-    p->vptr = dsp_encoder_vtbl + 8;
-    dsp_codec_dtor(p);
-    __asm__ volatile("");
-}
-
-void dsp_encoder_delete(DspEncoderRaw *p) __asm__("FUN_08225f20");
-void dsp_encoder_delete(DspEncoderRaw *p)
-{
-    p->vptr = dsp_encoder_vtbl + 8;
-    dsp_codec_dtor(p);
-    _ZdlPv(p);
-}
-
-int dsp_encoder_ret1a(void *p) __asm__("FUN_08225f60");
-int dsp_encoder_ret1a(void *p)
-{
-    return 1;
-}
-
-int dsp_encoder_ret1b(void *p) __asm__("FUN_08225f80");
-int dsp_encoder_ret1b(void *p)
-{
-    return 1;
-}
-
 __asm__(".set _ZN19CNvDspCodecInstanceC2EPv, FUN_08143c00\n\t"
+        ".set _ZN19CNvDspCodecInstanceD2Ev, FUN_08143e00\n\t"
         ".set FUN_08225da0, _ZN21CNvDspEncoderInstanceC1EPv");

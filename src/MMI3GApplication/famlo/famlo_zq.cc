@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZN9T0821bdb8C1EPviih=0x0821bd60 _Znwj=0x0807e738 _ZN9T0821e2d8C1EPviih=0x0821e280 _Znwj=0x0807e738 _ZN9T0821f310C1EPviih=0x0821f2b8 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9T0821bdb8C1EPviih=0x0821bd60 _Znwj=0x0807e738 _ZN9T0821e2d8C1EPviih=0x0821e280 _ZN9T0821f310C1EPviih=0x0821f2b8 */
 
 struct T0821bdb8 {
     T0821bdb8(void *a, int b, int c, unsigned char d);

@@ -456,6 +456,8 @@ struct el36 {
 void wbxml_ElDefault(struct el36 *p) __asm__("FUN_080c8800");
 void wbxml_ElDefault(struct el36 *p)
 {
+    struct wbxml *t;
+
     switch (wbxml_g.cur->level) {
     case 2:
         wbxml_Concat(&p->a);
@@ -465,13 +467,10 @@ void wbxml_ElDefault(struct el36 *p)
         break;
     default:
         wbxml_Repeat(0);
-        {
-            struct wbxml *t = wbxml_g.cur;
-
-            if (t->state == 3 && p->kind == t->level) {
-                p->flags |= 2;
-                wbxml_Suspend();
-            }
+        t = wbxml_g.cur;
+        if (t->state == 3 && p->kind == t->level) {
+            p->flags |= 2;
+            wbxml_Suspend();
         }
         break;
     }

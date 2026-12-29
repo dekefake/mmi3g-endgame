@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CHBDateTimeC1Ev=0x08c7c4a8 _ZN11CHBDateTimeD1Ev=0x08c7c572 _ZN7SItem28C1Ev=0x08837b9c _ZN7SItem28D1Ev=0x08839334 _ZN8CHBDateXC1Ethh=0x08c7c680 _ZN8CHBTimeXC1Ehhhj=0x08c7c69a _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c __udivdi3_i4=0x0804c428 _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN11CHBDateTimeC1Ev=0x08c7c4a8 _ZN11CHBDateTimeD1Ev=0x08c7c572 _ZN7SItem28C1Ev=0x08837b9c _ZN7SItem28D1Ev=0x08839334 _ZN8CHBDateXC1Ethh=0x08c7c680 _ZN8CHBTimeXC1Ehhhj=0x08c7c69a _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c __udivdi3_i4=0x0804c428 */
 #include "CHBTrace.h"
 #include "CHBString.h"
 

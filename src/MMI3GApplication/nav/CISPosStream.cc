@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: snprintf=0x080492f0 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: snprintf=0x080492f0 memcpy=0x08049910 */
 #include "CISPos.h"
 
 extern const char s_short[] __asm__("s_09918400");

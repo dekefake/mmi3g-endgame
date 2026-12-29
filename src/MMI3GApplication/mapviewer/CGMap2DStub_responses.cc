@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN12CGMap2DReplyC1ERK10CHBProcessij=0x08d2d5c0 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN12CGMap2DReplyC1ERK10CHBProcessij=0x08d2d5c0 */
 #include "CGMap2DMessage.h"
 
 class CGMap2DStub : public CHBStub {

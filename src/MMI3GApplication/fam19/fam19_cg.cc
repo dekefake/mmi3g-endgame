@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9R089e98acC1EPv=0x081c4e1c _ZN9R08e741d4C1EPv=0x08e5ac24 _ZN9R08e741f8C1EPv=0x08e5ac24 _ZN9R08e744dcC1EPv=0x08e5ac24 _ZN9R08fa516cC1EPv=0x08fa6788 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9R089e98acC1EPv=0x081c4e1c _ZN9R08e741d4C1EPv=0x08e5ac24 _ZN9R08e741f8C1EPv=0x08e5ac24 _ZN9R08e744dcC1EPv=0x08e5ac24 _ZN9R08fa516cC1EPv=0x08fa6788 */
 
 struct R089e98ac {
     int v;

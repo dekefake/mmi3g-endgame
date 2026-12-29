@@ -98,6 +98,7 @@ private:
 
 class CSNCNavStatusControlData {
 public:
+    CSNCNavStatusControlData();
     CSNCNavStatusControlData(const CSNCNavStatusControlData &other);
 
     unsigned char m_0;

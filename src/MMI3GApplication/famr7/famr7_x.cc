@@ -12,14 +12,12 @@ int f08fc42b8(char *self, int a, int b, int c)
     CHBTrace t(&ti08fc42b8);
     h = 0;
     h = ((int (*)(char *, int))*(void **)(*(char **)self + 700 + 8))(self, c);
-    if (h == 0)
-        goto fail;
-    if (cmp08fc42b8(h, m108fc42b8, a) != 0) {
-        t.error(m208fc42b8);
-        goto fail;
+    if (h != 0) {
+        if (cmp08fc42b8(h, m108fc42b8, a) != 0)
+            t.error(m208fc42b8);
+        else
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
     }
-    return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -35,14 +33,12 @@ int f08fc4440(char *self, int a, int b, int c)
     CHBTrace t(&ti08fc4440);
     h = 0;
     h = ((int (*)(char *, int))*(void **)(*(char **)self + 700 + 8))(self, c);
-    if (h == 0)
-        goto fail;
-    if (cmp08fc4440(h, m108fc4440, a) != 0) {
-        t.error(m208fc4440);
-        goto fail;
+    if (h != 0) {
+        if (cmp08fc4440(h, m108fc4440, a) != 0)
+            t.error(m208fc4440);
+        else
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
     }
-    return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }
@@ -58,14 +54,12 @@ int f08fc4624(char *self, int a, int b, int c)
     CHBTrace t(&ti08fc4624);
     h = 0;
     h = ((int (*)(char *, int))*(void **)(*(char **)self + 700 + 8))(self, c);
-    if (h == 0)
-        goto fail;
-    if (cmp08fc4624(h, m108fc4624, a) != 0) {
-        t.error(m208fc4624);
-        goto fail;
+    if (h != 0) {
+        if (cmp08fc4624(h, m108fc4624, a) != 0)
+            t.error(m208fc4624);
+        else
+            return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
     }
-    return ((int (*)(char *, int, int *))*(void **)(*(char **)self + 700 + 24))(self, b, &h);
-fail:
     ((int (*)(char *, int *))*(void **)(*(char **)self + 716))(self, &h);
     return 0;
 }

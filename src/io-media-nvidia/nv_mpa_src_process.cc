@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __sdivsi3_i4=0x08045000 __udivdi3_i4=0x08045bac __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __sdivsi3_i4=0x08045000 __udivdi3_i4=0x08045bac */
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 void *memcpy(void *d, const void *s, unsigned n);
@@ -130,14 +130,14 @@ bool nv_mpa_src_process(NvMpaSrc *s)
         r = s->o.sink->vt->deliver(s->o.sink, s->ptr.get());
         if (r == (int)0x80000012) {
             ret = false;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             s->ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
         s->ptr.release();
     }
@@ -151,7 +151,7 @@ bool nv_mpa_src_process(NvMpaSrc *s)
                 s->o.sink->vt->done(s->o.sink);
                 nv_src_notify(s, 0);
                 ret = true;
-                goto out;
+                return ret;
             }
             if (NV_FAILED(r) && r != (int)0x80000018) {
                 s->x104++;
@@ -160,18 +160,18 @@ bool nv_mpa_src_process(NvMpaSrc *s)
                     s->o.sink->vt->done(s->o.sink);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
             } else {
                 if (!nv_mpa_hdr_same(&s->hdr, &s->cur)) {
                     ret = true;
-                    goto out;
+                    return ret;
                 }
                 if (NV_FAILED(r)) {
                     s->o.sink->vt->done(s->o.sink);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
             }
             if (!(s->speed < 0.0)) {
@@ -181,20 +181,20 @@ bool nv_mpa_src_process(NvMpaSrc *s)
                     s->o.sink->vt->fail(s->o.sink, r);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
                 r = nv_ev_seek(s->ev, p + s->cur.x1c - 4);
                 if (r == (int)0x8000001c) {
                     s->o.sink->vt->done(s->o.sink);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
                 if (NV_FAILED(r)) {
                     s->o.sink->vt->fail(s->o.sink, r);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
             }
             s->xf4--;
@@ -204,7 +204,7 @@ bool nv_mpa_src_process(NvMpaSrc *s)
             s->o.sink->vt->done(s->o.sink);
             nv_src_notify(s, 0);
             ret = true;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r) && r != (int)0x80000018) {
             s->x104++;
@@ -213,18 +213,18 @@ bool nv_mpa_src_process(NvMpaSrc *s)
                 s->o.sink->vt->done(s->o.sink);
                 nv_src_notify(s, 0);
                 ret = true;
-                goto out;
+                return ret;
             }
         } else {
             if (!nv_mpa_hdr_same(&s->hdr, &s->cur)) {
                 ret = true;
-                goto out;
+                return ret;
             }
             if (NV_FAILED(r)) {
                 s->o.sink->vt->done(s->o.sink);
                 nv_src_notify(s, 0);
                 ret = true;
-                goto out;
+                return ret;
             }
         }
         s->res++;
@@ -241,18 +241,18 @@ bool nv_mpa_src_process(NvMpaSrc *s)
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     r = nv_queue_get(s->queue, &s->ptr, s->cur.x1c);
     if (r == (int)0x80000012) {
         ret = false;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     memcpy(s->ptr->data, &s->cur, 4);
     s->synced = 0;
@@ -263,19 +263,18 @@ bool nv_mpa_src_process(NvMpaSrc *s)
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     s->ptr->len = got + 4;
     s->ptr->t0 = (pos - 4) / s->cur.x1c * s->cur.x18 * 90000 / s->cur.x10;
     s->ptr->t1 = pos - 4;
     ret = true;
-out:
     return ret;
 }

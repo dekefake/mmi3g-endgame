@@ -30,23 +30,19 @@ int Srec_132(int v0, int v4, int v8)
         v28 = (((struct o0_l *)((struct o48_l *)v0)->f)->f = internStarRec_PAL_realloc(v28, ((*(int *)v40 * 8) + 800)));
         *(int *)v40 = (*(int *)v40 + 100);
         v20 = *(int *)v36;
-L80c193c:
-        if (*(int *)v40 > v20) {
+        while (*(int *)v40 > v20) {
             *(int *)((v20 * 8) + v28) = 0;
             ((struct o4_l *)((v20 * 8) + v28))->f = 0;
             v20 = (v20 + 1);
-            goto L80c193c;
         }
     }
     v32 = ((*(int *)v36 * 8) + v28);
-    if (((struct o4_l *)v32)->f == 0) {
+    if (((struct o4_l *)v32)->f == 0)
         ((struct o4_l *)v32)->f = bitarray_new((((struct o4_l *)v8)->f + 1));
-    }
     *(int *)v32 = v4;
     bitarray_cpy(((struct o4_l *)v32)->f, ((struct o12_l *)v8)->f, *(int *)((struct o4_l *)v32)->f);
     v20 = 0;
-L80c19bc:
-    if (*(int *)v36 > v20) {
+    while (*(int *)v36 > v20) {
         if (((*(int *)((v20 * 8) + v28) == v4)
             && (*(int *)((struct o4_l *)((v20 * 8) + v28))->f == *(int *)((struct o4_l *)v32)->f))
             && (bitarray_cmp(((struct o4_l *)((v20 * 8) + v28))->f, ((struct o4_l *)v32)->f,
@@ -56,15 +52,12 @@ L80c19bc:
             ((struct o4_l *)v32)->f = 0;
             *(int *)v32 = 0;
             v24 = 1;
-            goto L80c1a60;
+            break;
         }
         v20 = (v20 + 1);
-        goto L80c19bc;
     }
-L80c1a60:
-    if (v24 == 0) {
+    if (v24 == 0)
         v16 = (*(int *)v36 = (*(int *)v36 + 1));
-    }
     v12 = (-v16);
     return v12;
 }

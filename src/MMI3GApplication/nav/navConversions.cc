@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CNavRouteC1Ev=0x0833d098 _ZN9CNavRouteD1Ev=0x0833d48c _ZN19CNavRouteDescriptorC1Ev=0x085cee00 _ZN22CNavLocationDescriptorC1Ev=0x085cfef0 _ZN22CNavLocationDescriptorD1Ev=0x0855e270 _ZN22CNavLocationDescriptorD2Ev=0x0855e270 _ZN16CHmiLocationDataC1Ev=0x08345418 _ZN16CHmiLocationDataD1Ev=0x08112304 _ZN20CHmiRouteDestinationC1ERKS_=0x0833f684 _ZN20CNavRouteDestinationC1Ev=0x08569d58 _ZN20CHmiRouteDestinationC1Ev=0x0833f6c0 _ZN20CHmiRouteDestinationD1Ev=0x0833f620 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CNavRouteC1Ev=0x0833d098 _ZN9CNavRouteD1Ev=0x0833d48c _ZN19CNavRouteDescriptorC1Ev=0x085cee00 _ZN22CNavLocationDescriptorC1Ev=0x085cfef0 _ZN22CNavLocationDescriptorD1Ev=0x0855e270 _ZN22CNavLocationDescriptorD2Ev=0x0855e270 _ZN16CHmiLocationDataC1Ev=0x08345418 _ZN16CHmiLocationDataD1Ev=0x08112304 _ZN20CHmiRouteDestinationC1ERKS_=0x0833f684 _ZN20CNavRouteDestinationC1Ev=0x08569d58 _ZN20CHmiRouteDestinationC1Ev=0x0833f6c0 _ZN20CHmiRouteDestinationD1Ev=0x0833f620 */
 #include "CHBString.h"
 
 class CNavRoute {

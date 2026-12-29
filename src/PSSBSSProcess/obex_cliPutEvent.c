@@ -16,6 +16,7 @@ void obex_cliPutEvent(struct obex *o, unsigned char ev) __asm__("FUN_081e3908");
 void obex_cliPutEvent(struct obex *o, unsigned char ev)
 {
     unsigned char rsp;
+    char r;
 
     if (ev == 4) {
         obex_evOp = 2;
@@ -54,14 +55,12 @@ void obex_cliPutEvent(struct obex *o, unsigned char ev)
                 o->f2a8(&obex_cliState);
             }
         } else {
-            {
-                char r = o->f2ac;
-                if (r != (char)0x82) {
-                    r = o->ch.f21 & 0x7f;
-                    o->f2ac = r;
-                }
-                obex_evRsp = r;
+            r = o->f2ac;
+            if (r != (char)0x82) {
+                r = o->ch.f21 & 0x7f;
+                o->f2ac = r;
             }
+            obex_evRsp = r;
             obex_finish(o, 4);
         }
     } else if (ev == 1 || ev == 2) {

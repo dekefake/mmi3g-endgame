@@ -12,14 +12,13 @@ int EncoderWbe11_1455(int a0)
     int t1, t2, t4;
     t1 = FUN_080a6f78(a0);
     t2 = F(a0, 72, int);
-    if (!(F(a0, 72, int) == 0)) {
+    if (F(a0, 72, int) != 0) {
         t4 = 0;
-        goto L2;
+        return t4;
     }
     F(t1, 8, int) = t2;
     F(t1, 4, int) = t2;
     F(t1, 0, int) = (int)gdmRes_emptyText;
     t4 = t1;
-L2:
     return t4;
 }

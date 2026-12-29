@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN33CSPHDABTunerEngineeringAttributesC1ERKS_=0x0917069c _ZN10Attribute4C1Ev=0x09076d58 _ZN11Attribute36C1Ev=0x09076e44 _ZN11Attribute48C1Ev=0x09076e84 _ZN11Attribute56C1Ev=0x0916cdb4 _ZN12Attribute100C1Ev=0x09077208 _ZN12Attribute112C1Ev=0x0916d024 _ZN12Attribute132C1Ev=0x0916d044 _ZN12Attribute156C1Ev=0x0916d064 _ZN12Attribute236C1Ev=0x0806244c memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN33CSPHDABTunerEngineeringAttributesC1ERKS_=0x0917069c _ZN10Attribute4C1Ev=0x09076d58 _ZN11Attribute36C1Ev=0x09076e44 _ZN11Attribute48C1Ev=0x09076e84 _ZN11Attribute56C1Ev=0x0916cdb4 _ZN12Attribute100C1Ev=0x09077208 _ZN12Attribute112C1Ev=0x0916d024 _ZN12Attribute132C1Ev=0x0916d044 _ZN12Attribute156C1Ev=0x0916d064 _ZN12Attribute236C1Ev=0x0806244c memcpy=0x08049910 */
 
 struct Attribute4 {
     Attribute4();

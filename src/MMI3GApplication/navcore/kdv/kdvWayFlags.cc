@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc __divdi3_i4=0x0804ab70 __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc */
 #include "kdvWay.h"
 
 extern "C" void *memcpy(void *to, const void *from, unsigned size);

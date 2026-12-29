@@ -140,14 +140,19 @@ void Hfp10Clcc_UrcClcc(struct Hfp10Clcc *d, char **line, int *status)
         }
         if (type == 0x80 || pnumber == 0)
             type = 0;
-        __asm__ volatile ("");
         GPhoneSrv_SetLineState(d->srv, id, state);
-        if ((pnumber == 0) <= 0)
+        if ((pnumber == 0) <= 0) {
             GPhoneSrv_SetLine(d->srv, id, pnumber, type, 0);
-        if (noDir == 0)
-            GPhoneSrv_SetLineAttrA(d->srv, id, dir);
-        else
-            GPhoneSrv_SetLineAttrA(d->srv, id, mt);
+            if (noDir == 0)
+                GPhoneSrv_SetLineAttrA(d->srv, id, dir);
+            else
+                GPhoneSrv_SetLineAttrA(d->srv, id, mt);
+        } else {
+            if (noDir == 0)
+                GPhoneSrv_SetLineAttrA(d->srv, id, dir);
+            else
+                GPhoneSrv_SetLineAttrA(d->srv, id, mt);
+        }
         GPhoneSrv_SetLineAttrB(d->srv, id, mode);
         GPhoneSrv_SetLineAttrC(d->srv, id, mpty);
         d->lineSeen[id] = 1;

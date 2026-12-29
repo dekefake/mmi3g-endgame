@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZdlPv=0x08054dcc _ZTV15CDriveInfoEvent=0x0807a0b4 _ZN9CDiscInfoC1ERKS_=0x0806597c _ZN18CDriveInfoEventBaseC2ERK9CDiscInfo=0x0806597c _ZN19CDriveInfoEventBaseC2ERK9CDiscInfo=0x0806597c _ZN19CDriveInfoEventBaseD2Ev=0x080659b8 _ZN15CDriveInfoEventC1ERK9CDiscInfo=0x080659e8 _ZN15CDriveInfoEventD0Ev=0x08066e78 */
+/* asmtree-syms: _ZdlPv=0x08054dcc _ZTV15CDriveInfoEvent=0x0807a0b4 _ZN19CDriveInfoEventBaseC2ERK9CDiscInfo=0x0806597c _ZN19CDriveInfoEventBaseD2Ev=0x080659b8 _ZN15CDriveInfoEventC1ERK9CDiscInfo=0x080659e8 _ZN15CDriveInfoEventD0Ev=0x08066e78 */
 class CDiscInfo;
 class CDiscInfoEvent;
 

@@ -11,14 +11,12 @@ def build(b):
     libasound, libm, libc = (b.stub(name, "sdk2.sizes") for name in ("libasound.so.2", "libm.so.2", "libc.so.2"))
     libsocket = b.stub("libsocket.so.2", "sdk2.sizes", versions=True)
 
-    parked = b.files("src/libpal_core/asm")
-    splice = "$python tools/splicefn.py $out src/libpal_core/asm"
     gotorder = b.run("gotorder.txt", "$python tools/gotorder.py $in > $out", b.source("libpal_core.gotorder"))
-    units = [b.cc(name + ".c", b.SPEECH_FLAGS, "sh4", headers="pal", needs=parked, names=[gotorder],
-                  edit=r"sed 's/^\t\.section\t\.data\.rel.*/\t.data/' $in > $out && " + splice,
+    units = [b.cc(name + ".c", b.SPEECH_FLAGS, "sh4", headers="pal", names=[gotorder],
+                  edit=r"sed 's/^\t\.section\t\.data\.rel.*/\t.data/' $in > $out",
                   objcopy="$$(cat %s)" % gotorder, program="$BINUTILS_2_16_1/binutils/objcopy") for name in UNITS]
     hbsystime = b.cc("hbsystime.c", "-O2 -falign-functions=1 -falign-jumps=1 -fno-regmove -frename-registers "
-                     "-fno-gcse -fno-defer-pop", "sh4", headers="pal", edit="cp $in $out && " + splice, needs=parked)
+                     "-fno-gcse -fno-defer-pop", "sh4", headers="pal")
 
     exports = b.write("libpal_core.map",
                       "VERSION { global: StarRec_*; internStarRec_*; starRec_*; local: *; };\n")

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10VB084ee0acD2Ev=0x08c603d4 _ZTV9V084ee0ac=0x095437c4 _ZN9V084ee0acD1Ev=0x084ee0ac _ZN10VB084ee5a4D2Ev=0x08c603d4 _ZTV9V084ee5a4=0x0954333c _ZN9V084ee5a4D1Ev=0x084ee5a4 _ZN10VB084f02f4D2Ev=0x08c603d4 _ZTV9V084f02f4=0x0954224c _ZN9V084f02f4D1Ev=0x084f02f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN2PLD1Ev=0x0805f374 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN10VB084ee0acD2Ev=0x08c603d4 _ZTV9V084ee0ac=0x095437c4 _ZN9V084ee0acD1Ev=0x084ee0ac _ZN10VB084ee5a4D2Ev=0x08c603d4 _ZTV9V084ee5a4=0x0954333c _ZN9V084ee5a4D1Ev=0x084ee5a4 _ZN10VB084f02f4D2Ev=0x08c603d4 _ZTV9V084f02f4=0x0954224c _ZN9V084f02f4D1Ev=0x084f02f4 _ZN2PLD1Ev=0x0805f374 _ZdlPv=0x0807e414 */
 struct O {
     virtual ~O();
 };

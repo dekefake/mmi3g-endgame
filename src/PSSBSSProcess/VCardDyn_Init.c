@@ -89,12 +89,11 @@ static __inline__ int sVCardDyn_GetConfigParams(struct VCardDyn *const m, void *
     unsigned char *filter;
     unsigned int i;
     int r;
+    const char **pv;
 
-    {
-        const char **pv = &value;
-        len = 0;
-        *pv = 0;
-    }
+    pv = &value;
+    len = 0;
+    *pv = 0;
     val = 0;
     if (cfg == 0) {
         err = 1;

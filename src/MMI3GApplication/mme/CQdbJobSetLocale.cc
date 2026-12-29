@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN7CQdbJobC2EP10CMmeConfigi=0x083eb0dc _ZN16CQdbJobSetLocaleC1EP10CMmeConfigiRK9CHBStringS4_ii=0x083e9b3c _ZN16CQdbJobSetLocaleC1EP10CMmeConfigii=0x083e9bf8 _ZTV16CQdbJobSetLocale=0x094ffb80 _ZN7icu_3_56LocaleC1EPKcS2_S2_S2_=0x0804adbc _ZN7icu_3_56LocaleD1Ev=0x0804ba50 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN7CQdbJobC2EP10CMmeConfigi=0x083eb0dc _ZN16CQdbJobSetLocaleC1EP10CMmeConfigiRK9CHBStringS4_ii=0x083e9b3c _ZN16CQdbJobSetLocaleC1EP10CMmeConfigii=0x083e9bf8 _ZTV16CQdbJobSetLocale=0x094ffb80 _ZN7icu_3_56LocaleC1EPKcS2_S2_S2_=0x0804adbc _ZN7icu_3_56LocaleD1Ev=0x0804ba50 */
 #include "CQdbJob.h"
 
 namespace icu_3_5 {

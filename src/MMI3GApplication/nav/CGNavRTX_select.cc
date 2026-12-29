@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/most -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN15CNavSegmentCardC1Ev=0x0833891c _ZN15CNavSegmentCardD1Ev=0x08338b08 _ZN16CNavSegmentCardsD1Ev=0x0815d798 _ZN13CNavSelectionC1ERK17CNavRoadSegmentIdS2_=0x08d66e4c _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN19CNavSelectionRangesC1ERKS_=0x0811280c _ZN19CNavSelectionRangesD1Ev=0x08111a68 _ZN14CNavRoadRangesC1ERKS_=0x08112630 _ZN14CNavRoadRangesD1Ev=0x08111ac0 _ZN18CNavSelectionRangeC1Ev=0x08d65de4 _ZN18CNavSelectionRangeD1Ev=0x08d65ef4 _ZN18CNavSelectionRangeC1ERK16SNavSegmentRangeiiiiiiiiii=0x08d65eac _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN15CNavSegmentCardC1Ev=0x0833891c _ZN15CNavSegmentCardD1Ev=0x08338b08 _ZN16CNavSegmentCardsD1Ev=0x0815d798 _ZN13CNavSelectionC1ERK17CNavRoadSegmentIdS2_=0x08d66e4c _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN19CNavSelectionRangesC1ERKS_=0x0811280c _ZN19CNavSelectionRangesD1Ev=0x08111a68 _ZN14CNavRoadRangesC1ERKS_=0x08112630 _ZN14CNavRoadRangesD1Ev=0x08111ac0 _ZN18CNavSelectionRangeC1Ev=0x08d65de4 _ZN18CNavSelectionRangeD1Ev=0x08d65ef4 _ZN18CNavSelectionRangeC1ERK16SNavSegmentRangeiiiiiiiiii=0x08d65eac _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
 #include "CGNavRTX.h"
 #include "CMostProperty.h"
 
@@ -207,4 +207,11 @@ void CGNavRTX::requestForward()
     } else {
         onPosition(-1);
     }
+}
+
+void CGNavRTX::deselectAll()
+{
+    m_roadRanges.clear();
+    m_ranges.clear();
+    m_selectedLength = 0;
 }

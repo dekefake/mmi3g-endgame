@@ -36,7 +36,7 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_GetBssDunResultID(const char *s, int *out) __asm__("FUN_0814980c");
-int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, struct BssDunGWAccept_req *req) __asm__("FUN_08148898");
+int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08148898");
 int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08148900");
 int PCtrl_BssDunGWAccept_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle) __asm__("FUN_08148780");
 
@@ -91,11 +91,14 @@ int PCtrl_BssDunGWAccept_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle)
     return ret;
 }
 
-int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, struct BssDunGWAccept_req *req)
+int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct BssDunGWAccept_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;

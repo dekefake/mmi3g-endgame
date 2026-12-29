@@ -12,10 +12,8 @@ int TtsUtil_1807(int a0, int a1, int a2)
     int t1, t3;
     t1 = (a1 * a2);
     t3 = internStarRec_PAL_malloc((a1 * a2));
-    if ((t3 == 0))
-        goto L2;
-    FUN_080cd5e4(t3, 0, t1);
-L2:
+    if (t3 != 0)
+        FUN_080cd5e4(t3, 0, t1);
     return t3;
 }
 

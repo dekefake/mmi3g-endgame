@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
 /* asmtree-syms:  _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+static inline void initPtr(char *p, char *v) { *(char **)p = v; }
 void detach(char *self) __asm__("FUN_089eb7e8");
 int lock(char *m, int t) __asm__("FUN_080804bc");
 void unlock(char *m) __asm__("FUN_08080678");
@@ -17,7 +18,7 @@ void f0922fa90(char *self) __asm__("FUN_0922fa90");
 void f0922fa90(char *self)
 {
     *(char **)self = vt0922fa90;
-    { register int k __asm__("r0") = 0x8c; *(char **)(self + k) = vt20922fa90; }
+    initPtr(self + 0x8c, vt20922fa90);
     detach(self);
     lock(self + 0x94, -1);
     if (*(E0922fa90 **)(self + 124 + 20)) {

@@ -4,9 +4,9 @@ extern int mpega_samplerates[] __asm__("d_081f6b4c");
 int mpega_frame_bytes(unsigned char *h)
 {
     int col, lsf, mpeg25, sr, si, bi, k;
-    register int n __asm__("r1");
-    register int p __asm__("r1");
-    register int bitrate __asm__("r7");
+    int n;
+    int p;
+    int bitrate;
 
     col = 3 - ((h[1] & 6) >> 1);
     lsf = (((signed char)h[1] >> 3) ^ 1) & 1;

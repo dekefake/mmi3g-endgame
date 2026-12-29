@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9T08777610C1EPKc=0x087775b0 _ZN9T08777610D1Ev=0x08776dc0 _ZN9T08777610D2Ev=0x08776dc0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9T08777610C1EPKc=0x087775b0 _ZN9T08777610D1Ev=0x08776dc0 */
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo trace08793cec __asm__("d_09cf8f5c");

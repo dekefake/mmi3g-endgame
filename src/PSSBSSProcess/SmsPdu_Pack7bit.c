@@ -4,11 +4,11 @@ int SmsPdu_Pack7bit(const unsigned char *src, unsigned int len, unsigned char *d
 
 int SmsPdu_Pack7bit(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int max)
 {
-    unsigned int i;
+    unsigned int i = 0;
     unsigned int n = 0;
     unsigned int acc = 0;
     int bits = 0;
-    register int rc __asm__("r4") = 0;
+    int rc = 0;
     unsigned int c;
     unsigned char b;
 

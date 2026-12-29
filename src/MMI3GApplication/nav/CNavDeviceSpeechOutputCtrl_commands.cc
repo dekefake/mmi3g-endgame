@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CMostHandleC1Ev=0x08defd08 _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceSpeechOutputCtrl12processEventERK10CMostEvent=0x081bc370 _ZN18CNavSpeechLanguageC1Ev=0x08e3bfb4 _ZN18CNavSpeechLanguageD1Ev=0x08e3c004 _ZThn128_N26CNavDeviceSpeechOutputCtrl12processEventERK10CMostEvent=0x081bc364 */
+/* asmtree-syms: _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceSpeechOutputCtrl12processEventERK10CMostEvent=0x081bc370 _ZN18CNavSpeechLanguageC1Ev=0x08e3bfb4 _ZN18CNavSpeechLanguageD1Ev=0x08e3c004 _ZThn128_N26CNavDeviceSpeechOutputCtrl12processEventERK10CMostEvent=0x081bc364 */
 #include "CNavDeviceSpeechOutputCtrl.h"
 
 extern const CHBTraceInfo onCommandTrace __asm__("d_09a75edc");

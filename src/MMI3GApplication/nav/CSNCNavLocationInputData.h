@@ -69,6 +69,7 @@ private:
 
 class CSNCNavLocationInputData {
 public:
+    CSNCNavLocationInputData();
     CSNCNavLocationInputData(const CSNCNavLocationInputData &other);
     CSNCNavLocationInputData(CHBInputStream &stream);
 

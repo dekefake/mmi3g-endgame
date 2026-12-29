@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CSPUSBSDCStubMsg0nwEj=0x0807e738 _ZN17CSPUSBSDCStubMsg0C1ERKiij=0x089becfc _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN17CSPUSBSDCStubMsg0nwEj=0x0807e738 _ZN17CSPUSBSDCStubMsg0C1ERKiij=0x089becfc */
 
 #include "CHBString.h"
 

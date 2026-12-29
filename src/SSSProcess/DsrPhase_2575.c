@@ -49,24 +49,23 @@ int DsrPhase_2575(int a0) __asm__("FUN_0810e3cc");
 int DsrPhase_2575(int a0)
 {
     int t1, t3;
-    if ((a0 > 1230)) {
+    if (a0 > 1230) {
         t3 = 0;
-        goto L5;
+        return t3;
     }
-    if ((a0 > 1080)) {
+    if (a0 > 1080) {
         t3 = 1;
-        goto L5;
+        return t3;
     }
-    if ((a0 > 1010)) {
+    if (a0 > 1010) {
         t3 = 2;
-        goto L5;
+        return t3;
     }
     if (!(a0 >= 0)) {
         t3 = 4096;
-        goto L5;
+        return t3;
     }
     t1 = F(((int)LogExp_table + (a0 << 2)), 0, int);
     t3 = t1;
-L5:
     return t3;
 }

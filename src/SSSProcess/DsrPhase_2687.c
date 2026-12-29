@@ -8,19 +8,13 @@ void DsrPhase_2687(int a0, int a1) __asm__("FUN_08113a18");
 void DsrPhase_2687(int a0, int a1)
 {
     int t1, t3;
-    if ((a1 == 0))
-        goto L6;
+    if (a1 == 0)
+        return;
     t1 = F(a1, 24, int);
-    if ((F(a1, 24, int) == 0))
-        goto L3;
-    FUN_08113a18_v(a0, t1);
-L3:
+    if (F(a1, 24, int) != 0)
+        FUN_08113a18_v(a0, t1);
     t3 = F(a1, 28, int);
-    if ((F(a1, 28, int) == 0))
-        goto L5;
-    FUN_08113a18_v(a0, t3);
-L5:
+    if (F(a1, 28, int) != 0)
+        FUN_08113a18_v(a0, t3);
     F(a1, 32, int) = -4;
-L6:
-    ;
 }

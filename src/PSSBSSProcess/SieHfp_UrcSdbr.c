@@ -64,13 +64,11 @@ void SieHfp_UrcSdbr(struct SieHfp *h, char **line, int *status)
     char buf[161];
     void *ptr;
     int r;
+    char *b;
 
-    {
-        char *b = buf;
-
-        *b = *s_empty;
-        memset(b + 1, 0, 160);
-    }
+    b = buf;
+    *b = *s_empty;
+    memset(b + 1, 0, 160);
     if (GPhoneJob_GetState(h->job) == 3) {
         req = &h->req;
         par = &h->param;

@@ -9,16 +9,14 @@ void Prompt_696(int a0) __asm__("FUN_08061bfc");
 void Prompt_696(int a0)
 {
     int t2;
-    if ((a0 == 0))
-        goto L4;
-    if ((F(a0, 0, int) == 0))
-        goto L4;
+    if (a0 == 0)
+        return;
+    if (F(a0, 0, int) == 0)
+        return;
     t2 = FUN_08053e3c(a0, 1);
-    if ((t2 == 1))
-        goto L4;
+    if (t2 == 1)
+        return;
     CDispatcher_SendError2Router(F(a0, 0, int), (int)
         "prompt: playerFinished_CB(), prompterSendPrompterMessage() failed");
     return;
-L4:
-    ;
 }

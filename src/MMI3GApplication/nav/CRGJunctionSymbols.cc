@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN19CRGJunctionCalcTurnC1EP15CRGManeuverInfo12CRGWgtConfig=0x082ec3a4 _ZN16CRGJunctionArms8C1Ev=0x082ea884 _ZN16CRGJunctionArms8D1Ev=0x082ea094 _ZN17CRGJunctionArms16C1Ev=0x082eaab4 _ZN17CRGJunctionArms16D1Ev=0x082e9fac _ZN19CRGJunctionCalcTurnD1Ev=0x082ec3c4 memcpy=0x08049910 */
+/* asmtree-syms: _ZN19CRGJunctionCalcTurnC1EP15CRGManeuverInfo12CRGWgtConfig=0x082ec3a4 _ZN17CRGJunctionArms16C1Ev=0x082eaab4 _ZN17CRGJunctionArms16D1Ev=0x082e9fac _ZN19CRGJunctionCalcTurnD1Ev=0x082ec3c4 memcpy=0x08049910 */
 #include "CRGJunctionCalcTurn.h"
 
 struct SWgtSymbol {

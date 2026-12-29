@@ -58,9 +58,8 @@ int utf8_to_utf16(const unsigned char *src, unsigned short *dst, int n)
         } else if (ch > 0x10ffff) {
             register int z __asm__("r2") = 0;
 
-            __asm__ volatile ("" : : : "r9");
             *start = z;
-            goto fail;
+            return 0;
         } else {
             unsigned short *t = dst + 1;
 
@@ -76,8 +75,6 @@ int utf8_to_utf16(const unsigned char *src, unsigned short *dst, int n)
     if (0) {
 bad:
         *start = 0;
-        __asm__ volatile ("" : : : "r8", "r9", "r10", "r11", "r12", "r13", "r14");
-fail:
         return 0;
     }
     *dst = 0;

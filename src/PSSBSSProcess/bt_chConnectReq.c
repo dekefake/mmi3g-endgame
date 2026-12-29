@@ -28,11 +28,10 @@ int bt_chConnectReq(void *addr, unsigned char srv, struct bt_ch *c, unsigned cha
         return 18;
     if ((unsigned short)c->mtu > 667)
         goto bad;
-    if ((unsigned short)c->mtu > 22)
-        goto ok;
+    if ((unsigned short)c->mtu <= 22) {
 bad:
-    return 18;
-ok:
+        return 18;
+    }
     if (bt_muxFind(addr, &m) == 0) {
         for (i = 0; i < 16; i++)
             if ((bt_glob.dlc[m][i].flags & 1) && bt_glob.dlc[m][i].ch == (void *)c)

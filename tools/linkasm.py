@@ -4,7 +4,6 @@ import argparse
 import bisect
 import os
 import struct
-import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -129,9 +128,6 @@ def main():
     ap.add_argument("--need-file", help="FUN_/d_/s_xxxxxxxx names the real objects reference, one per line")
     ap.add_argument("--align-units", action="store_true",
                     help="give `align` alignments to the unit sections that start on such a boundary")
-    ap.add_argument("--object-refs", action="store_true",
-                    help="in hashorder split, a word pointing inside an exported object counts as a reference to it")
-    ap.add_argument("--pic", metavar="ORIGINAL", help="the original ELF: name the GOT and PLT words of PIC code")
     args = ap.parse_args()
 
     img = Image(args.binary, args.gendir)
@@ -223,33 +219,6 @@ def main():
                         if t != u:
                             globl.add(v)
 
-    after = {}
-    if args.pic:
-        from linkso import Dyn, scan_pool
-        dyn = Dyn(open(args.pic, "rb").read())
-        gotslots = {off - dyn.got: n for off, t, n, _ in dyn.relas(7, 8) if t == 163}
-        pltrel = [n for off, t, n, _ in dyn.relas(23, 2)]
-        o = dyn.d
-        osecs = sections(o)
-        pltbase = next((s[4] for s in osecs if s[0] == ".plt"), None)
-        if pltbase is not None:
-            plt = {pltbase + 28 * (i + 1): n for i, n in enumerate(pltrel)}
-        else:
-            init = dyn.tags[12]
-            slots = {off: n for off, t, n, _ in dyn.relas(23, 2)}
-            plt = {}
-            for a in range(init & ~3, init + 28 * (len(slots) + 8) + 0x200, 4):
-                n = slots.get(struct.unpack_from("<I", o, dyn.at(a))[0])
-                if n is not None and n not in plt.values():
-                    plt[a - 20] = n
-        for u, g in gaps.items():
-            if ".text" in g:
-                a, b = g[".text"]
-                pool, aft = scan_pool(img, a, b, plt, gotslots)
-                for t, e in pool.items():
-                    refs[t] = e
-                after.update(aft)
-
     first = {}
     if "" in weak:
         for v, (n, _, _) in exports.items():
@@ -258,15 +227,8 @@ def main():
         pos = {}
         for v, (n, _, _) in exports.items():
             pos[n] = v
-        objs = sorted((v, v + size, n) for v, (n, typ, size) in exports.items() if typ == "object" and size)
-        ostart = [o[0] for o in objs]
         for w, n in refs.items():
-            n = n.split("+")[0].split("@")[0]
-            if n.startswith("A_") and args.object_refs:
-                t = int(n[2:], 16)
-                k = bisect.bisect_right(ostart, t) - 1
-                if k >= 0 and objs[k][0] < t < objs[k][1]:
-                    n = objs[k][2]
+            n = n.split("+")[0]
             u = unit_of(w)
             if u is not None and first.get(n, nunits) > u:
                 first[n] = u
@@ -335,7 +297,7 @@ def main():
                     if v < b:
                         emit_label(out, v, exports, need)
                 continue
-            emit_bytes(out, img, a, b, marks, refs, exports, need, after)
+            emit_bytes(out, img, a, b, marks, refs, exports, need)
         if u in gcrefs:
             out.write('\n\t.section .text.gcref,"ax",@progbits\n')
             out.write("".join("\t.ualong %s\n" % n for n in gcrefs[u]))

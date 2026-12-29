@@ -12,22 +12,18 @@ void DsrPhase_2636(int a0)
 {
     int t1, t3, t5;
     t1 = F(a0, 116, int);
-    if ((F(a0, 116, int) == 0))
-        goto L2;
-    FUN_08049e9c_v(t1);
-    F(a0, 116, int) = 0;
-L2:
+    if (F(a0, 116, int) != 0) {
+        FUN_08049e9c_v(t1);
+        F(a0, 116, int) = 0;
+    }
     t3 = F(a0, 80, int);
-    if ((F(a0, 80, int) == 0))
-        goto L4;
-    FUN_08049454_v(t3);
-    F(a0, 80, int) = 0;
-L4:
+    if (F(a0, 80, int) != 0) {
+        FUN_08049454_v(t3);
+        F(a0, 80, int) = 0;
+    }
     t5 = F(a0, 84, int);
-    if ((F(a0, 84, int) == 0))
-        goto L6;
+    if (F(a0, 84, int) == 0)
+        return;
     FUN_08049454_v(t5);
     F(a0, 84, int) = 0;
-L6:
-    ;
 }

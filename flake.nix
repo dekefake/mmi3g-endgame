@@ -59,9 +59,6 @@
               gcc
               gnumake
               ninja
-              flex
-              bison
-              bzip2
               gnutar
               curl
               (python3.withPackages (p: [ p.python-lzo p.pefile p.unicorn ]))

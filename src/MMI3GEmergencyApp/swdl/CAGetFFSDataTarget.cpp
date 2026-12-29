@@ -1,7 +1,6 @@
 #include <string.h>
 
 #include "swdl/CSwdlFile.hpp"
-#include "swdl/SwdlAssert.hpp"
 #include "swdl/SwdlRetry.hpp"
 
 CSwdlFileIn::CSwdlFileIn()

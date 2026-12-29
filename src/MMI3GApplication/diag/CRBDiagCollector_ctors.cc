@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CRBDiagBlockC2EPKciS1_=0x093ac814 _ZN7CHBListIcEC1Ei=0x08386b84 _ZN7CHBListIcEixEi=0x0835cd80 _ZN7CHBListIiEC1Ei=0x0806b5d4 _ZN16CRBDiagCollectorC1EP19CRBDiagBlockFactoryPKcS3_=0x093ab630 _ZN16CRBDiagCollectorC1EP19CRBDiagBlockFactoryPKcS3_S3_=0x093ab5a0 _ZTV16CRBDiagCollector=0x09a24f58 _ZN9CHBStringC1EPKc=0x08078040 */
+/* asmtree-syms: _ZN12CRBDiagBlockC2EPKciS1_=0x093ac814 _ZN7CHBListIcEC1Ei=0x08386b84 _ZN16CRBDiagCollectorC1EP19CRBDiagBlockFactoryPKcS3_=0x093ab630 _ZN16CRBDiagCollectorC1EP19CRBDiagBlockFactoryPKcS3_S3_=0x093ab5a0 _ZTV16CRBDiagCollector=0x09a24f58 _ZN9CHBStringC1EPKc=0x08078040 */
 #include "CRBDiagCollector.h"
 
 extern const char textCollector[] __asm__("s_09a25008");

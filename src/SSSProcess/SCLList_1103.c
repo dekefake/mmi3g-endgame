@@ -14,25 +14,20 @@ int SCLList_1103(int a0, int a1)
     t9 = 0;
     F((int)fr, 0, int) = 0;
     F((int)fr, 4, int) = 0;
-    if ((((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t9 = 1;
-    goto L7;
-L2:
-    t3 = ConfigMgr_GetValueString(a0, (int)"SAOP", (int)"AmxIdleName", ((int)fr + 4), (int)fr);
-    if ((t3 == 0))
-        goto L4;
-    t9 = 7;
-    goto L7;
-L4:
-    t5 = internStarRec_PAL_calloc((F((int)fr, 0, int) + 1), 1);
-    F(a1, 0, int) = t5;
-    if (!(t5 == 0))
-        goto L6;
-    t9 = 2;
-    goto L7;
-L6:
-    StarRec_PAL_memcpy(t5, F((int)fr, 4, int), F((int)fr, 0, int));
-L7:
+    if (a0 == 0 || a1 == 0)
+        t9 = 1;
+    else {
+        t3 = ConfigMgr_GetValueString(a0, (int)"SAOP", (int)"AmxIdleName", ((int)fr + 4), (int)fr);
+        if (t3 != 0)
+            t9 = 7;
+        else {
+            t5 = internStarRec_PAL_calloc((F((int)fr, 0, int) + 1), 1);
+            F(a1, 0, int) = t5;
+            if (t5 == 0)
+                t9 = 2;
+            else
+                StarRec_PAL_memcpy(t5, F((int)fr, 4, int), F((int)fr, 0, int));
+        }
+    }
     return t9;
 }

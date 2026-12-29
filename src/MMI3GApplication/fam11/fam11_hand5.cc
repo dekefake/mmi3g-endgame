@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN4Sub1aSERKS_=0x08609dd0 _ZN4Sub2aSERKS_=0x0865c69c _ZN9S0860cf5cC2ERK9CHBStringRK3E12=0x0860cf5c _ZN9S0860a510C2ERKS_=0x0860a510 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN9S0860cf5cC2ERK9CHBStringRK3E12=0x0860cf5c _ZN9S0860a510C2ERKS_=0x0860a510 */
 #include "CHBString.h"
 
 extern const char s0861d03c[] __asm__("s_095a7e30");

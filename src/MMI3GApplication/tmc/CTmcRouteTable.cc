@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CTmcRouteTableC1Ev=0x082667e8 _ZN11CTmcSegmentC1Ev=0x0826ef80 _ZN11CTmcSegmentD1Ev=0x08261ef4 memset=0x0804b7cc memcpy=0x08049910 */
+/* asmtree-syms: _ZN14CTmcRouteTableC1Ev=0x082667e8 _ZN11CTmcSegmentC1Ev=0x0826ef80 memset=0x0804b7cc memcpy=0x08049910 */
 #pragma interface
 #include "tmcRoute.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CISLitLocationC1Eit=0x08c9e3b0 memcpy=0x08049910 */
+/* asmtree-syms: _ZN14CISLitLocationC1Eit=0x08c9e3b0 memcpy=0x08049910 */
 #include "CLitCharacterStatistics.h"
 
 static inline int isNullLocation(const CISLitLocation &location)

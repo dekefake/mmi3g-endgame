@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c __udivdi3_i4=0x08045bac */
+/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
 struct nv_trace {
     int x0;
     int x4;
@@ -193,7 +193,7 @@ static inline nv_trace *nv_trace_get(void)
 
 int nv_capture_stop(nv_cap *self, nedl_msg *m)
 {
-    register char *b __asm__("r2") = (char *)self + 0x4fc;
+    char *b = (char *)self + 0x4fc;
     __asm__ ("" : "+r" (b));
     register int z __asm__("r0") = 0;
     *(int *)(b + 44) = z;

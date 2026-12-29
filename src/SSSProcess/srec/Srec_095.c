@@ -25,8 +25,7 @@ int Srec_095(int v0, int v4, int v8)
     if (v16 >= 0) {
         v20 = 0;
         v32 = 0;
-L80bfcda:
-        if (*(int *)(((struct o80_l *)v24)->f + (v16 * 16)) > v32) {
+        while (*(int *)(((struct o80_l *)v24)->f + (v16 * 16)) > v32) {
             if (FUN_080c118c(*(unsigned char *)((((struct o12_l *)(((struct o80_l *)v24)->f + (v16 * 16)))->f + v32) + v28)) != 0) {
                 if (v8 != 0) {
                     *(int *)v8 = v32;
@@ -35,7 +34,6 @@ L80bfcda:
                 v20 = (v20 + 1);
             }
             v32 = (v32 + 1);
-            goto L80bfcda;
         }
     }
     return v20;

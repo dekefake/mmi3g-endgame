@@ -34,7 +34,6 @@ struct smlc_chalEl *smlc_BuildChal(unsigned short code)
 {
     struct smlc_chalEl *el;
     unsigned short size;
-    unsigned short n;
 
     size = 200;
     if (code == 1225 || code == 223)
@@ -57,17 +56,16 @@ struct smlc_chalEl *smlc_BuildChal(unsigned short code)
         break;
     case 223:
     case 1225:
-        __asm__ volatile ("" : : "r" (size));
-        n = bt_os_strlen(smlc.authNonce) + 1;
+        size = bt_os_strlen(smlc.authNonce) + 1;
         if (smlc.flags & 0x2000) {
-            el->item->src->b.data = wbxml_ArenaAlloc(&el->a, n);
-            bt_memcpy(el->item->src->b.data, smlc.authNonce, n);
-            el->item->src->b.len = n;
+            el->item->src->b.data = wbxml_ArenaAlloc(&el->a, size);
+            bt_memcpy(el->item->src->b.data, smlc.authNonce, size);
+            el->item->src->b.len = size;
             el->item->tgt = 0;
         } else {
-            el->item->tgt->b.data = wbxml_ArenaAlloc(&el->a, n);
-            bt_memcpy(el->item->tgt->b.data, smlc.authNonce, n);
-            el->item->tgt->b.len = n;
+            el->item->tgt->b.data = wbxml_ArenaAlloc(&el->a, size);
+            bt_memcpy(el->item->tgt->b.data, smlc.authNonce, size);
+            el->item->tgt->b.len = size;
             el->item->src = 0;
         }
         el->flags |= 1;

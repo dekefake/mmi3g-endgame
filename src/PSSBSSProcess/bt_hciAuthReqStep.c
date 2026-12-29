@@ -35,16 +35,14 @@ void bt_hciAuthReqStep(unsigned char step) __asm__("FUN_081f35e0");
 void bt_hciAuthReqStep(unsigned char step)
 {
     struct bt_authOp *op;
+    struct bt_hciCur *c;
 
     switch (step) {
     case 1:
         bt_hciTmrA.cb = bt_hciCmdStatus;
         bt_hciTmrEv = 15;
-        {
-            struct bt_hciCur *c = &bt_hciCur;
-
-            le16_put(c->parm, c->op->lnk->handle);
-        }
+        c = &bt_hciCur;
+        le16_put(c->parm, c->op->lnk->handle);
         bt_hciSend(0x411, 2);
         return;
     case 3:

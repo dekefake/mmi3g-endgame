@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: .text.FUN_08894158=0x08894158 _ZGVZ10columnTextP13CHBDmsSqlViewRK9CHBStringE6result=0x09cffe14 _ZN10CHBVariantD1Ev=0x08305d40 _ZN12CHBSqlColumnC1Ev=0x08f5b138 _ZN9CHBSqlRowC1Ev=0x08f5b518 _ZN9CHBSqlRowD1Ev=0x08f5b550 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZZ10columnTextP13CHBDmsSqlViewRK9CHBStringE6result=0x09cffe30 __tcf_0=0x08894158 atexit=0x0804bfac */
+/* asmtree-syms: _ZGVZ10columnTextP13CHBDmsSqlViewRK9CHBStringE6result=0x09cffe14 _ZN10CHBVariantD1Ev=0x08305d40 _ZN12CHBSqlColumnC1Ev=0x08f5b138 _ZN9CHBSqlRowC1Ev=0x08f5b518 _ZN9CHBSqlRowD1Ev=0x08f5b550 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZZ10columnTextP13CHBDmsSqlViewRK9CHBStringE6result=0x09cffe30 __tcf_0=0x08894158 atexit=0x0804bfac */
 #include "CProfileManagerPresCtrl.h"
 
 extern const char s_0968a480[];

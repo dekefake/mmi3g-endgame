@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:   _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN2RbC1EPKc=0x08609af8 _ZN2RbC1EPK2Xb=0x08609b84 */
+/* asmtree-syms: _ZN2RbC1EPKc=0x08609af8 _ZN2RbC1EPK2Xb=0x08609b84 */
 struct Xb;
 struct Rb {
     Rb(const char *s);

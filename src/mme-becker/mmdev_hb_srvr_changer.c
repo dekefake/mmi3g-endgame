@@ -279,13 +279,11 @@ void srvr_slot_state_change(unsigned idx, unsigned status)
         }
         break;
     case 5:
-        if (srvr_slots[idx].state == 3 || old == 0) {
-            if (srvr_slots[idx].state != 2) {
-                if (verbose > 4)
-                    MME_LOG(5, "slot_state_change", 611, 5, "Changer slot %u state change: %s to available.", idx + 1, mme_ms_state_str(srvr_slots[idx].state));
-                srvr_slots[idx].state = 2;
-                srvr_available_handle(&srvr_db, srvr_slots[idx].msid, idx);
-            }
+        if (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((srvr_slots[idx].state == 3 || old == 0)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) && srvr_slots[idx].state != 2) {
+            if (verbose > 4)
+                MME_LOG(5, "slot_state_change", 611, 5, "Changer slot %u state change: %s to available.", idx + 1, mme_ms_state_str(srvr_slots[idx].state));
+            srvr_slots[idx].state = 2;
+            srvr_available_handle(&srvr_db, srvr_slots[idx].msid, idx);
         }
         break;
     }
@@ -409,52 +407,51 @@ void *srvr_device_monitor(void *arg)
         mmpl_disconnect(&srvr_db);
         return NULL;
     }
-next:
-    memset(&info, 0, sizeof(info));
-    info.mech = srvr_notify;
-    rc = devctl(srvr_fd, 0xc10c0507, &info, sizeof(info), NULL);
-    if (rc != 0) {
-        MME_LOG(2, "devicemonitor", 770, 0, "devctl DCMD_HBDRV_GETLOADERINFO_QUEUED failed: %s (%d).", strerror(rc), rc);
-        goto fail;
-    }
-    if (verbose > 4)
-        MME_LOG(5, "devicemonitor", 783, 5, "Received driver notification: change mask %s; disk status %s; current slot %d.", srvr_mask_str(info.mask), srvr_loader_status_str(info.loader), info.slots.current);
-    if (pthread_mutex_lock(&srvr_mutex) != 0) {
-        MME_LOG(1, "devicemonitor", 790, 0, "Unable lock cancel mutex: %s (%d).", strerror(errno), errno);
-fail:
-        devctl(srvr_fd, 0x8004050a, &srvr_notify, sizeof(srvr_notify), NULL);
-        mmpl_disconnect(&srvr_db);
-        return NULL;
-    }
-    if (info.mask == 8) {
-        if (verbose > 4)
-            MME_LOG(5, "devicemonitor", 801, 5, "Notification received: %s changed.", srvr_mask_str(info.mask));
-        srvr_log_slot_info(&info.slots);
-    } else if (verbose > 4) {
-        mask = srvr_mask_str(info.mask);
-        if (info.mask != 0) {
-            if (info.mask == 1)
-                value = srvr_mech_status_str(info.mech);
-            else if (info.mask == 2)
-                value = srvr_door_str(info.door);
-            else if (info.mask == 4)
-                value = srvr_loader_status_str(info.loader);
-            else if (info.mask == 16)
-                value = srvr_disc_type_str(info.disc_type);
-            else if (info.mask == 32)
-                value = srvr_range_str(info.range);
-            else if (info.mask == 64)
-                value = srvr_error_str(info.error);
-            else
-                value = "<unknown>";
-        } else {
-            value = "";
+    for (;;) {
+        memset(&info, 0, sizeof(info));
+        info.mech = srvr_notify;
+        rc = devctl(srvr_fd, 0xc10c0507, &info, sizeof(info), NULL);
+        if (rc != 0) {
+            MME_LOG(2, "devicemonitor", 770, 0, "devctl DCMD_HBDRV_GETLOADERINFO_QUEUED failed: %s (%d).", strerror(rc), rc);
+            goto fail;
         }
-        MME_LOG(5, "devicemonitor", 820, 5, "Notification received: %s change: %s.", mask, value);
+        if (verbose > 4)
+            MME_LOG(5, "devicemonitor", 783, 5, "Received driver notification: change mask %s; disk status %s; current slot %d.", srvr_mask_str(info.mask), srvr_loader_status_str(info.loader), info.slots.current);
+        if (pthread_mutex_lock(&srvr_mutex) != 0) {
+            MME_LOG(1, "devicemonitor", 790, 0, "Unable lock cancel mutex: %s (%d).", strerror(errno), errno);
+fail:
+            devctl(srvr_fd, 0x8004050a, &srvr_notify, sizeof(srvr_notify), NULL);
+            mmpl_disconnect(&srvr_db);
+            return NULL;
+        }
+        if (info.mask == 8) {
+            if (verbose > 4)
+                MME_LOG(5, "devicemonitor", 801, 5, "Notification received: %s changed.", srvr_mask_str(info.mask));
+            srvr_log_slot_info(&info.slots);
+        } else if (verbose > 4) {
+            mask = srvr_mask_str(info.mask);
+            if (info.mask != 0) {
+                if (info.mask == 1)
+                    value = srvr_mech_status_str(info.mech);
+                else if (info.mask == 2)
+                    value = srvr_door_str(info.door);
+                else if (info.mask == 4)
+                    value = srvr_loader_status_str(info.loader);
+                else if (info.mask == 16)
+                    value = srvr_disc_type_str(info.disc_type);
+                else if (info.mask == 32)
+                    value = srvr_range_str(info.range);
+                else if (info.mask == 64)
+                    value = srvr_error_str(info.error);
+                else
+                    value = "<unknown>";
+            } else
+                value = "";
+            MME_LOG(5, "devicemonitor", 820, 5, "Notification received: %s change: %s.", mask, value);
+        }
+        srvr_status_handle(&info);
+        pthread_mutex_unlock(&srvr_mutex);
     }
-    srvr_status_handle(&info);
-    pthread_mutex_unlock(&srvr_mutex);
-    goto next;
 }
 
 extern char auto_sync;
@@ -534,23 +531,17 @@ int srvr_check_available(void **db, const char *path)
                 if (verbose > 4)
                     MME_LOG(5, "check_available", 949, 5, "Non-current slot %u is assumed to be available.", i + 1);
                 srvr_inserted(db, path, i + 1);
-            } else {
-                if (verbose > 4)
-                    MME_LOG(5, "check_available", 953, 5, "Non-current slot %u is assumed to be unavailable.", i + 1);
-            }
-        } else {
-            if (info.loader == 4) {
-                if (verbose > 4)
-                    MME_LOG(5, "check_available", 958, 5, "Current slot %u is assumed to be active.", i + 1);
-            } else if (info.loader == 5) {
-                if (verbose > 4)
-                    MME_LOG(5, "check_available", 962, 5, "Current slot %u is assumed to be available.", i + 1);
-                srvr_inserted(db, path, i + 1);
-            } else {
-                if (verbose > 4)
-                    MME_LOG(5, "check_available", 966, 5, "Current slot %u is assumed to be unavailable.", i + 1);
-            }
-        }
+            } else if (verbose > 4)
+                MME_LOG(5, "check_available", 953, 5, "Non-current slot %u is assumed to be unavailable.", i + 1);
+        } else if (info.loader == 4) {
+            if (verbose > 4)
+                MME_LOG(5, "check_available", 958, 5, "Current slot %u is assumed to be active.", i + 1);
+        } else if (info.loader == 5) {
+            if (verbose > 4)
+                MME_LOG(5, "check_available", 962, 5, "Current slot %u is assumed to be available.", i + 1);
+            srvr_inserted(db, path, i + 1);
+        } else if (verbose > 4)
+            MME_LOG(5, "check_available", 966, 5, "Current slot %u is assumed to be unavailable.", i + 1);
     }
     return 0;
 }

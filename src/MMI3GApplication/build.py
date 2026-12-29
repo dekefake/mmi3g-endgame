@@ -144,7 +144,7 @@ def sources(b, at, cobjects):
     return lists, sums, whole
 
 
-def patched(b, at, folder, files, fetch, *patches):
+def patched(b, folder, files, fetch, *patches):
     command = "%s && rm -rf $outdir/%s && cp -r .cache/%s $outdir/%s" % (fetch, folder, folder, folder)
     command += "".join(" && patch -s -d $outdir/%s -p1 < %s" % (folder, p) for p in patches)
     own = [p for p in patches if not p.startswith(".cache/")]
@@ -162,11 +162,11 @@ def libraries(b, at):
 
     names = " ".join("-D%s=FUN_%s" % tuple(at.text("%s FUN_%s" % tuple(w)).replace("FUN_", "").split())
                      for w in b.words(LAYOUT + ".jpegsyms"))
-    zlib = patched(b, at, "zlib-1.2.3", [f + ".c" for f in ZLIB_FILES] + [f + ".h" for f in ZLIB_HEADERS],
+    zlib = patched(b, "zlib-1.2.3", [f + ".c" for f in ZLIB_FILES] + [f + ".h" for f in ZLIB_HEADERS],
                    fetch("zlib-1.2.3", "zlib-1.2.3.tar.gz", ZLIB_SHA, *ZLIB))
-    jpeg = patched(b, at, "jpeg-6b", [f + ".c" for g in JPEG_GROUPS for f in g] + [f + ".h" for f in JPEG_HEADERS] +
+    jpeg = patched(b, "jpeg-6b", [f + ".c" for g in JPEG_GROUPS for f in g] + [f + ".h" for f in JPEG_HEADERS] +
                    ["jconfig.doc"], fetch("jpeg-6b", "jpegsrc.v6b.tar.gz", JPEG_SHA, JPEG), patch("jpeg-6b"))
-    png = patched(b, at, "libpng-1.2.5", [f + ".c" for g in PNG_GROUPS for f in g] + ["png.h", "pngconf.h"],
+    png = patched(b, "libpng-1.2.5", [f + ".c" for g in PNG_GROUPS for f in g] + ["png.h", "pngconf.h"],
                   fetch("libpng-1.2.5", "libpng-1.2.5.tar.gz", PNG_SHA, PNG) + " && " + PNG_PATCHES,
                   ".cache/src/libpng-1.2.5-all-patches.txt", patch("libpng-1.2.5"))
     b.header("jpeg/jconfig.h", "cp $in $out", jpeg + "/jconfig.doc")

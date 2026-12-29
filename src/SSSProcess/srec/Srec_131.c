@@ -30,19 +30,19 @@ void Srec_131(int v0, int v4, int v8)
         *(int *)v24 = (*(int *)v24 + 100);
     }
     v12 = 0;
-L80c173a:
-    if (*(int *)v20 <= v12) goto L80c1804;
-    if (*(int *)((v12 * 16) + v16) == v8) {
-        if (bitarray_tst(((struct o12_l *)((v12 * 16) + v16))->f, v4) == 0) {
-            bitarray_set(((struct o12_l *)((v12 * 16) + v16))->f, v4);
-            ((struct o4_l *)(((v12 * 16) + v16)))->f = ((struct o4_l *)((v12 * 16) + v16))->f < v4 ? v4 : 1;
-            ((struct o8_l *)((v12 * 16) + v16))->f = (((struct o8_l *)((v12 * 16) + v16))->f + 1);
+    for (;;) {
+        if (*(int *)v20 <= v12)
+            break;
+        if (*(int *)((v12 * 16) + v16) == v8) {
+            if (bitarray_tst(((struct o12_l *)((v12 * 16) + v16))->f, v4) == 0) {
+                bitarray_set(((struct o12_l *)((v12 * 16) + v16))->f, v4);
+                ((struct o4_l *)(((v12 * 16) + v16)))->f = ((struct o4_l *)((v12 * 16) + v16))->f < v4 ? v4 : 1;
+                ((struct o8_l *)((v12 * 16) + v16))->f = (((struct o8_l *)((v12 * 16) + v16))->f + 1);
+            }
+            return;
         }
-        return;
+        v12 = (v12 + 1);
     }
-    v12 = (v12 + 1);
-    goto L80c173a;
-L80c1804:
     v12 = (*(int *)v20)++;
     *(int *)((v12 * 16) + v16) = v8;
     if (*(int *)v32 < v12) {

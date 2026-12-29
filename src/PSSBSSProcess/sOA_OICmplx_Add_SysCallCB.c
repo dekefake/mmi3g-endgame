@@ -38,11 +38,11 @@ int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __as
 int ObjectAccess_Common_SysCallResp(struct OA *m, void *resp, const char *name, const char *value) __asm__("FUN_0806b18c");
 void sOA_OICmplx_Add_GcfMsgMgrCB(void) __asm__("FUN_08071900");
 
-int sOA_OICmplx_Add_SysCallCB(struct OA *m, struct OA_call *call) __asm__("FUN_0807162c");
+int sOA_OICmplx_Add_SysCallCB(void *pData, struct OA_call *call) __asm__("FUN_0807162c");
 
-int sOA_OICmplx_Add_SysCallCB(struct OA *m, struct OA_call *call0)
+int sOA_OICmplx_Add_SysCallCB(void *pData, struct OA_call *call)
 {
-    register struct OA_call *call __asm__("r11") = call0;
+    struct OA *m = pData;
     int ret = 0;
     const char *resultStr = "OA_RESULT_SYSTEM_ERROR";
     void *resp = 0;

@@ -7,13 +7,10 @@ int SPMResult_913(int a0, int a1)
 {
     int t6;
     t6 = 1;
-    if ((((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t6 = 0;
-    goto L3;
-L2:
-    F(a1, 0, int) = F(a0, 76, int);
-L3:
+    if (a0 == 0 || a1 == 0)
+        t6 = 0;
+    else
+        F(a1, 0, int) = F(a0, 76, int);
     return t6;
 }
 
@@ -23,12 +20,9 @@ int SPMResult_914(int a0, int a1)
 {
     int t4;
     t4 = 1;
-    if ((((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t4 = 0;
-    goto L3;
-L2:
-    F(a0, 104, int) = a1;
-L3:
+    if (a0 == 0 || a1 == 0)
+        t4 = 0;
+    else
+        F(a0, 104, int) = a1;
     return t4;
 }

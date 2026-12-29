@@ -79,6 +79,7 @@ void Hfp10Clcc_Dial(struct Hfp10Clcc *d, struct GPhoneReq *req)
     void *p;
     int st = 0;
     unsigned int level;
+    unsigned int len = 0;
     unsigned int feat;
 
     memset(&msg, 0, sizeof msg);
@@ -87,9 +88,6 @@ void Hfp10Clcc_Dial(struct Hfp10Clcc *d, struct GPhoneReq *req)
     if (GPhoneSs_IsCode(number) != 0) {
         level = GPhoneSrv_DetectSimType(d->srv);
         if (level != 0 && StarRec_PAL_strncmp("*#06*", number, 5) == 0) {
-            __asm__ ("" : : "r"(number));
-            __asm__ ("" : : "r"(number));
-            __asm__ ("" : : "r"(number));
             d->dbg.s.on = 1;
             st = 3;
             if (StarRec_PAL_strcmp("0#", number + 5) == 0) {
@@ -150,12 +148,13 @@ void Hfp10Clcc_Dial(struct Hfp10Clcc *d, struct GPhoneReq *req)
         param.type = 26;
         param.dbg = d->dbg;
         GPhoneSrv_SendParam(d->srv, &param);
+        len = sizeof msg;
         if (st == 3) {
             GPhoneSrv_Complete(d->srv, req, &d->param);
             msg.type = 0;
             msg.f2e0 = 15;
             p = &msg;
-            GPhoneSrv_SendData(d->srv, 9, &p, sizeof msg);
+            GPhoneSrv_SendData(d->srv, 9, &p, len);
         } else
             GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;

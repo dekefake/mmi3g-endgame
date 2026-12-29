@@ -4,7 +4,6 @@
 #include "framework/core/base/HBTypes.h"
 #include "framework/core/itc/CHBEvent.hpp"
 #include "framework/core/oswrapper/CHBThread.hpp"
-#include "framework/core/oswrapper/HBOSTypes.hpp"
 
 class SOnOffIpcStatus
 {

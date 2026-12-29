@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9L083d430cC1Eii=0x083e3d24 _ZN9L083d430cD1Ev=0x083e3d9c _ZN9L083d4350C1Eii=0x083e34b8 _ZN9L083d4350D1Ev=0x083e3538 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9L083d430cC1Eii=0x083e3d24 _ZN9L083d430cD1Ev=0x083e3d9c _ZN9L083d4350C1Eii=0x083e34b8 _ZN9L083d4350D1Ev=0x083e3538 */
 
 struct L083d430c {
     L083d430c(int a, int b);

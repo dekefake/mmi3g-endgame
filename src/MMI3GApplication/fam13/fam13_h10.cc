@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:  _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char sBuf[] __asm__("s_095d58f8");
 short f08700474(char *self, int i) __asm__("FUN_08700474");

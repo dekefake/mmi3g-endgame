@@ -69,10 +69,9 @@ int PCtrl_SimServiceOpen_Call(struct PCtrl *p, struct PCtrl_inst *const pInstDat
     int ret = 1;
 
     if (p != 0) {
-        if (pInstData == 0)
-            goto bad;
-        if (pPhone == 0) {
-bad:
+        if (pInstData == 0) {
+            CDispatcher_SendError2Router(p->owner, "PCtrl_SimServiceOpen_Call(), invalid parameter \"pInstData\".");
+        } else if (pPhone == 0) {
             CDispatcher_SendError2Router(p->owner, "PCtrl_SimServiceOpen_Call(), invalid parameter \"pInstData\".");
         } else {
             StarRec_PAL_memset(&req, 0, sizeof(req));

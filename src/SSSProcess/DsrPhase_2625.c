@@ -12,14 +12,13 @@ int DsrPhase_2625(int a0, int a1)
     t1 = F(a0, 0, int);
     t6 = t1;
     t7 = a1;
-L1:
-    if ((t6 == 0))
-        goto L3;
-    FUN_08048440_v(F(t6, 12, int), (t7 + 5));
-    t10 = F(t6, 184, int);
-    t6 = t10;
-    goto L1;
-L3:
+    for (;;) {
+        if (t6 == 0)
+            return 0;
+        FUN_08048440_v(F(t6, 12, int), (t7 + 5));
+        t10 = F(t6, 184, int);
+        t6 = t10;
+    }
     return 0;
 }
 
@@ -27,18 +26,8 @@ int DsrPhase_2626(int a0, int a1) __asm__("FUN_08110880");
 
 int DsrPhase_2626(int a0, int a1)
 {
-    int t1, t2, t8;
-    t1 = a0;
-    t2 = (-15728641 & a1);
-    goto L3;
-L1:
-    if ((F(t1, 4, int) == t2))
-        goto L4;
-    t8 = F(t1, 0, int);
-    t1 = t8;
-L3:
-    if (!(t1 == 0))
-        goto L1;
-L4:
-    return t1;
+    a1 &= -15728641;
+    while (a0 != 0 && F(a0, 4, int) != a1)
+        a0 = F(a0, 0, int);
+    return a0;
 }

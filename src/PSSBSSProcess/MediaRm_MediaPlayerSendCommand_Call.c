@@ -42,7 +42,7 @@ int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command) __asm__(
 int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, void *pData) __asm__("FUN_0823035c");
 int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_082303e4");
 int MediaRm_MediaPlayerSetEventDestination_Call(struct MediaRm *m) __asm__("FUN_08230468");
-int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, struct SetEventDestination_req *req) __asm__("FUN_08230584");
+int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, void *pData) __asm__("FUN_08230584");
 int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_082305e0");
 
 int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command)
@@ -185,9 +185,10 @@ int MediaRm_MediaPlayerSetEventDestination_Call(struct MediaRm *m)
     return failed;
 }
 
-int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, struct SetEventDestination_req *req)
+int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct SetEventDestination_req *req = pData;
+    int ret = 0;
 
     if (req == 0)
         ret = 2;

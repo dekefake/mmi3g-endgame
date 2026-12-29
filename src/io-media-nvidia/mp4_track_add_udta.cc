@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: __udivdi3_i4=0x08045bac */
 typedef unsigned u32;
 typedef unsigned long long u64;
 
@@ -101,34 +100,34 @@ int mp4_track_add_udta(Mp4Track *t, void *a, u32 b, int n, u64 v)
 
     if (!t || n < 0 || n > 1)
         goto bad;
-    z = !a && !b; __asm__("" : "+r" (z) : : "r1");
+    z = !a && !b;
+    __asm__("" : "+r" (z) : : "r1");
     if (z && n == 1) {
         if (v == 0)
             goto bad;
-        goto mdat;
+    } else {
+        udta = t->udta;
+        if (!udta) {
+            err = mp4_udta_create(&udta);
+            if (err)
+                goto bail;
+            err = t->add_atom(t, udta);
+            if (err)
+                goto bail;
+        }
+        rec = udta->rec;
+        if (!rec) {
+            err = mp4_udta_rec_create(&rec);
+            if (err)
+                goto bail;
+            err = udta->add_atom(udta, rec);
+            if (err)
+                goto bail;
+        }
+        err = rec->add(rec, (void *)a, (void *)b, n, v);
+        if (err)
+            goto bail;
     }
-    udta = t->udta;
-    if (!udta) {
-        err = mp4_udta_create(&udta);
-        if (err)
-            goto bail;
-        err = t->add_atom(t, udta);
-        if (err)
-            goto bail;
-    }
-    rec = udta->rec;
-    if (!rec) {
-        err = mp4_udta_rec_create(&rec);
-        if (err)
-            goto bail;
-        err = udta->add_atom(udta, rec);
-        if (err)
-            goto bail;
-    }
-    err = rec->add(rec, (void *)a, (void *)b, n, v);
-    if (err)
-        goto bail;
-mdat:
     {
         void *mdat = t->moov->mdat;
         Mp4Mdia *mdia;

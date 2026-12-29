@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CSecDriver15retrievePhonemeEPKcR8CSecText=0x083013f4 */
 #include "CSecDriver.h"
 
 extern const char nullPointer[] __asm__("s_094849e4");

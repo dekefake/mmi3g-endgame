@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN16CGMapNamedObjectD1Ev=0x0925a654 _ZN9CGTexTileC1Ev=0x09323268 _Z10hbListCopyI9CGTexTileEvPT_PKS1_i=0x09324e6c _ZN7CHBListI9CGTexTileE7reserveEi=0x09324eec _ZN7CHBListI9CGTexTileE6resizeEiRKS0_=0x09324fac _Z10hbListCopyI11CGLineWidthEvPT_PKS1_i=0x09321d44 _ZN7CHBListI11CGLineWidthE6insertEiiPKS0_=0x09321d94 */
+/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN9CGTexTileC1Ev=0x09323268 _Z10hbListCopyI9CGTexTileEvPT_PKS1_i=0x09324e6c _ZN7CHBListI9CGTexTileE7reserveEi=0x09324eec _ZN7CHBListI9CGTexTileE6resizeEiRKS0_=0x09324fac _Z10hbListCopyI11CGLineWidthEvPT_PKS1_i=0x09321d44 _ZN7CHBListI11CGLineWidthE6insertEiiPKS0_=0x09321d94 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"
 

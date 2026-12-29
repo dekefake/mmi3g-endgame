@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CTunerQualityC1ERKh=0x08f6c8f4 _ZN31CAMFMTunerEngineeringAttribute0C1Ev=0x08f6c864 _ZN17CTunerPersistenceC1Ev=0x0835cd10 _ZN12CTunerValuesC1Ev=0x0807dd08 _ZN30CSGAMFMTunerEngineeringPayloadC1ERKS_=0x08445348 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN13CTunerQualityC1ERKh=0x08f6c8f4 _ZN31CAMFMTunerEngineeringAttribute0C1Ev=0x08f6c864 _ZN17CTunerPersistenceC1Ev=0x0835cd10 _ZN12CTunerValuesC1Ev=0x0807dd08 _ZN30CSGAMFMTunerEngineeringPayloadC1ERKS_=0x08445348 */
 struct CAMFMTunerEngineeringAttribute0 {
     CAMFMTunerEngineeringAttribute0();
     CAMFMTunerEngineeringAttribute0 &operator=(const CAMFMTunerEngineeringAttribute0 &v) __asm__("FUN_08f6c884");

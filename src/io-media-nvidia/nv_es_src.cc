@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 __divdi3=0x08045630 __divdi3_i4=0x08045630 */
+/* asmtree-syms: __fpscr_values=0x0837a6b4 __divdi3_i4=0x08045630 */
 static inline bool NV_FAILED(int r) { return r < 0; }
 
 struct NvEsCtl;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: .text.FUN_08889160=0x08889160 _ZGVZ16normalizeInitialR9CHBStringE6sharpS=0x09cff85c _ZN9CHBStringD1Ev=0x08077774 _ZZ16normalizeInitialR9CHBStringE6sharpS=0x09cff864 __tcf_0=0x08889160 atexit=0x0804bfac */
+/* asmtree-syms: _ZGVZ16normalizeInitialR9CHBStringE6sharpS=0x09cff85c _ZN9CHBStringD1Ev=0x08077774 _ZZ16normalizeInitialR9CHBStringE6sharpS=0x09cff864 __tcf_0=0x08889160 atexit=0x0804bfac */
 #include "CADBSpellerBase.h"
 
 CHBString characterString(const wchar_t *characters, int count) __asm__("FUN_08c7ac6c");

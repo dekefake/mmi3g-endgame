@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CRouteWayC1ERK10CSegmentIdiii=0x08d3c758 _ZN9CRouteWayC1E10CSegmentIdiii=0x08d3c758 _ZN9CRouteWayD1Ev=0x0804d44c _ZN16CRouteDescriptorC1ERK17CRouteSegmentCardiiii=0x08d3063c _ZN16CRouteDescriptorC1ERK10CRouteCardiiii=0x08d305f0 _ZN16CRouteDescriptorD1Ev=0x08d30690 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CRouteWayC1E10CSegmentIdiii=0x08d3c758 _ZN9CRouteWayD1Ev=0x0804d44c _ZN16CRouteDescriptorC1ERK17CRouteSegmentCardiiii=0x08d3063c _ZN16CRouteDescriptorC1ERK10CRouteCardiiii=0x08d305f0 _ZN16CRouteDescriptorD1Ev=0x08d30690 */
 #pragma interface
 #include "CGMapViewCommands.h"
 

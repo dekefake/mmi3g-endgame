@@ -39,11 +39,11 @@ void bt_hciInitDone(unsigned char ev, int len, unsigned char *p)
             a = p[4];
             if (a == 3 || p[7] == 3) {
                 v = 3;
-                goto set;
+                bt_hciVersion = v;
+                break;
             }
             if (a == 2 || p[7] == 2) {
                 v = 2;
-set:
                 bt_hciVersion = v;
                 break;
             }
@@ -51,7 +51,8 @@ set:
                 v = 1;
             else
                 v = 0;
-            goto set;
+            bt_hciVersion = v;
+            break;
         case 3:
             bt_memcpy(bt_hciFeatures, p + 4, 8);
             break;

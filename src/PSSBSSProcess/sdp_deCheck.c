@@ -7,6 +7,7 @@ int sdp_deCheck(const unsigned char *p, unsigned short len, unsigned char depth)
     unsigned short hl;
     unsigned int n;
     unsigned char t;
+    unsigned int i;
 
     if (depth == 0)
         return 0;
@@ -37,16 +38,14 @@ int sdp_deCheck(const unsigned char *p, unsigned short len, unsigned char depth)
             return 0;
         if (n == 0)
             break;
-        {
-            unsigned int i = 0;
-            p += hl;
-            do {
-                if (!sdp_deCheck(p + i, n - i, depth - 1))
-                    return 0;
-                i += sdp_deLen(p + i, &hl);
-                i += hl;
-            } while (i < n);
-        }
+        i = 0;
+        p += hl;
+        do {
+            if (!sdp_deCheck(p + i, n - i, depth - 1))
+                return 0;
+            i += sdp_deLen(p + i, &hl);
+            i += hl;
+        } while (i < n);
         break;
     case 0x20:
     case 0x40:

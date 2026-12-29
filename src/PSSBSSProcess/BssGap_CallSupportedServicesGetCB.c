@@ -41,14 +41,13 @@ static int ExecSupportedServicesGet(void **call)
     void *en;
     void *svc;
     int ok = 1;
-    register int z __asm__("r0") = 0;
+    int z = 0;
     unsigned int i;
-    struct bt_service *s;
+    struct bt_service *s = 0;
 
     count = z;
     en = (void *)z;
     svc = (void *)z;
-
     if (GCFStruct_InitListFV(&en, "enable_list") != 0) {
         CDispatcher_SendError2Router(bssgap.owner,
             "ExecSupportedServicesGet(): GCFStruct_InitListFV() for enable_list failed.");

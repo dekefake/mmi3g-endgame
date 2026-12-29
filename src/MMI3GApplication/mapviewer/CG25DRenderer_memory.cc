@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZNK7CHBListIiEixEi=0x080d3950 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16SGGlobePixelRectC1Ev=0x080bbd60 _ZN16SGGlobePixelRectaSERKS_=0x080bbd40 _ZN8CGAGLQnx11makeCurrentEP12CGSurfaceQnx=0x08d08be4 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 */
+/* asmtree-syms: _ZNK7CHBListIiEixEi=0x080d3950 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16SGGlobePixelRectC1Ev=0x080bbd60 _ZN8CGAGLQnx11makeCurrentEP12CGSurfaceQnx=0x08d08be4 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 */
 #include "CG25DRenderer.h"
 
 extern int rendererFlags __asm__("d_09a5f68c");

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CGMapNameImageC2Ev=0x0929a340 _ZN12CGMapImageIdC1Ev=0x092a3134 _ZN12CGMapImageIdC2Ev=0x092a3134 _ZTV19CGMapAnimationImage=0x09a01384 _ZN19CGMapAnimationImageC1Ev=0x092a336c _ZTV19CGMapNameStyleImage=0x09a0135c _ZN19CGMapNameStyleImageC1Ev=0x092a31ec _ZN17CGMapStyleFillingC2Ev=0x092a2720 _ZTV21CGMapStyleAreaFilling=0x099fe718 _ZN21CGMapStyleAreaFillingC1Ev=0x092a1f6c */
+/* asmtree-syms: _ZN14CGMapNameImageC2Ev=0x0929a340 _ZN12CGMapImageIdC2Ev=0x092a3134 _ZTV19CGMapAnimationImage=0x09a01384 _ZN19CGMapAnimationImageC1Ev=0x092a336c _ZTV19CGMapNameStyleImage=0x09a0135c _ZN19CGMapNameStyleImageC1Ev=0x092a31ec _ZN17CGMapStyleFillingC2Ev=0x092a2720 _ZTV21CGMapStyleAreaFilling=0x099fe718 _ZN21CGMapStyleAreaFillingC1Ev=0x092a1f6c */
 #define MAPNAME_FILE "s_09a00120"
 #include "CGMapName.h"
 

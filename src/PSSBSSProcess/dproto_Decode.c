@@ -404,235 +404,224 @@ int dproto_Decode(void *self, int mode, char *src, int srcLen, struct dproto_nod
 
     if (self == 0) {
         ret = -2;
-        goto out;
-    }
-    if (res == 0) {
+    } else if (res == 0) {
         ret = -2;
-        goto out;
-    }
-    if (head == 0) {
+    } else if (head == 0) {
         ret = -2;
-        goto out;
-    }
-    if (rest == 0) {
+    } else if (rest == 0) {
         ret = -2;
-        goto out;
-    }
-    if (restLen == 0) {
+    } else if (restLen == 0) {
         ret = -2;
-        goto out;
-    }
-    if (src == 0) {
+    } else if (src == 0) {
         ret = -1;
-        goto out;
-    }
-    data = src;
-    len = srcLen;
-    list = head;
-    telCount = 0;
-    res->cls = 1;
-    while (done == 0) {
-        r = sDproto_ParseNode(data, len, list, rest, restLen);
-        if (r < 0) {
-            *rest = data;
-            *restLen = len;
-            if (dproto_FreeList(list) != 0)
-                ret = -2;
-            else
-                ret = r;
-            done = 1;
-            break;
-        }
-        (*list)->type = -1;
-        for (i = 0; dproto_tags[i].id != -1; i++) {
-            if (dproto_MemCompare(dproto_tags[i].str, dproto_tags[i].len, (*list)->name, (*list)->nameLen) == 0) {
-                (*list)->type = dproto_tags[i].id;
+    } else {
+        data = src;
+        len = srcLen;
+        list = head;
+        telCount = 0;
+        res->cls = 1;
+        while (done == 0) {
+            r = sDproto_ParseNode(data, len, list, rest, restLen);
+            if (r < 0) {
+                *rest = data;
+                *restLen = len;
+                if (dproto_FreeList(list) != 0)
+                    ret = -2;
+                else
+                    ret = r;
+                done = 1;
                 break;
             }
-        }
-        switch ((*list)->type) {
-        case 0:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            done = 1;
-            ret = 0;
-            break;
-        case 3:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            if (mode == 1) {
-                r = dproto_SplitName((*list)->value, (*list)->valueLen, &res->name);
-                if (r != 0) {
-                    ret = -10;
-                    done = 1;
+            (*list)->type = -1;
+            for (i = 0; dproto_tags[i].id != -1; i++) {
+                if (dproto_MemCompare(dproto_tags[i].str, dproto_tags[i].len, (*list)->name, (*list)->nameLen) == 0) {
+                    (*list)->type = dproto_tags[i].id;
                     break;
-                }
-                if (dproto_GetParams(*list, &params) < 0) {
-                    ret = -11;
-                    done = 1;
-                    break;
-                }
-                if (res->name.last.len > 0) {
-                    dproto_Convert(last, sizeof last, res->name.last.p, res->name.last.len, params.encoding,
-                                   params.charset, res->charset);
-                    StarRec_UTF8_strncpy(res->fullName, last, 64);
-                }
-                if (res->name.first.len > 0) {
-                    dproto_Convert(first, sizeof first, res->name.first.p, res->name.first.len, params.encoding,
-                                   params.charset, res->charset);
-                    if (StarRec_UTF8_strlen(res->fullName) <= 62) {
-                        if (res->name.last.len > 0)
-                            StarRec_PAL_strcat(res->fullName, " ");
-                        StarRec_UTF8_strncat(res->fullName, first, 64 - StarRec_UTF8_strlen(res->fullName));
-                    }
                 }
             }
-            break;
-        case 5:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            if (mode == 1) {
-                if (telCount > 9)
-                    break;
-                if ((*list)->valueLen > 64) {
-                    StarRec_PAL_strncpy(res->tel[telCount].num, (*list)->value, 64);
-                    n = 64;
-                } else {
-                    StarRec_PAL_strncpy(res->tel[telCount].num, (*list)->value, (*list)->valueLen);
-                    n = (*list)->valueLen;
-                }
-                res->tel[telCount].num[n] = 0;
-                if ((*list)->params == 0)
-                    res->tel[telCount].type = 7;
-                else {
-                    p = (*list)->params;
-                    do {
-                        switch (p->type) {
-                        case 61:
-                            res->tel[telCount].type = 0;
-                            break;
-                        case 62:
-                            res->tel[telCount].type = 1;
-                            break;
-                        case 64:
-                            res->tel[telCount].type = 4;
-                            break;
-                        case 66:
-                            res->tel[telCount].type = 3;
-                            break;
-                        case 67:
-                            res->tel[telCount].type = 5;
-                            break;
-                        case 70:
-                            res->tel[telCount].type = 6;
-                            break;
-                        case 63:
-                            break;
-                        default:
-                            res->tel[telCount].type = 7;
-                            break;
+            switch ((*list)->type) {
+            case 0:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                done = 1;
+                ret = 0;
+                break;
+            case 3:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                if (mode == 1) {
+                    r = dproto_SplitName((*list)->value, (*list)->valueLen, &res->name);
+                    if (r != 0) {
+                        ret = -10;
+                        done = 1;
+                        break;
+                    }
+                    if (dproto_GetParams(*list, &params) < 0) {
+                        ret = -11;
+                        done = 1;
+                        break;
+                    }
+                    if (res->name.last.len > 0) {
+                        dproto_Convert(last, sizeof last, res->name.last.p, res->name.last.len, params.encoding,
+                                       params.charset, res->charset);
+                        StarRec_UTF8_strncpy(res->fullName, last, 64);
+                    }
+                    if (res->name.first.len > 0) {
+                        dproto_Convert(first, sizeof first, res->name.first.p, res->name.first.len, params.encoding,
+                                       params.charset, res->charset);
+                        if (StarRec_UTF8_strlen(res->fullName) <= 62) {
+                            if (res->name.last.len > 0)
+                                StarRec_PAL_strcat(res->fullName, " ");
+                            StarRec_UTF8_strncat(res->fullName, first, 64 - StarRec_UTF8_strlen(res->fullName));
                         }
-                        p = (struct dproto_item *)(*list)->next;
-                    } while (p != 0);
-                }
-                telCount++;
-            }
-            break;
-        case 6:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            if (mode == 1) {
-                r = dproto_SplitName((*list)->value, (*list)->valueLen, &res->sound);
-                if (r != 0) {
-                    ret = -10;
-                    done = 1;
-                    break;
-                }
-                if (dproto_GetParams(*list, &params) < 0) {
-                    ret = -11;
-                    done = 1;
-                    break;
-                }
-                if (res->sound.last.len > 0) {
-                    dproto_Convert(last, sizeof last, res->sound.last.p, res->sound.last.len, params.encoding,
-                                   params.charset, res->charset);
-                    StarRec_UTF8_strncpy(res->soundName, last, 64);
-                }
-                if (res->sound.first.len > 0) {
-                    dproto_Convert(first, sizeof first, res->sound.first.p, res->sound.first.len, params.encoding,
-                                   params.charset, res->charset);
-                    if (StarRec_UTF8_strlen(res->soundName) <= 62) {
-                        if (res->sound.last.len > 0)
-                            StarRec_PAL_strcat(res->soundName, " ");
-                        StarRec_UTF8_strncat(res->soundName, first, 64 - StarRec_UTF8_strlen(res->soundName));
                     }
                 }
-            }
-            break;
-        case 7:
-        case 35:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            if ((*list)->value != 0 && (*list)->valueLen > 0) {
-                char *value = (*list)->value;
-                int valueLen = (*list)->valueLen;
+                break;
+            case 5:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                if (mode == 1) {
+                    if (telCount > 9)
+                        break;
+                    if ((*list)->valueLen > 64) {
+                        StarRec_PAL_strncpy(res->tel[telCount].num, (*list)->value, 64);
+                        n = 64;
+                    } else {
+                        StarRec_PAL_strncpy(res->tel[telCount].num, (*list)->value, (*list)->valueLen);
+                        n = (*list)->valueLen;
+                    }
+                    res->tel[telCount].num[n] = 0;
+                    if ((*list)->params == 0)
+                        res->tel[telCount].type = 7;
+                    else {
+                        p = (*list)->params;
+                        do {
+                            switch (p->type) {
+                            case 61:
+                                res->tel[telCount].type = 0;
+                                break;
+                            case 62:
+                                res->tel[telCount].type = 1;
+                                break;
+                            case 64:
+                                res->tel[telCount].type = 4;
+                                break;
+                            case 66:
+                                res->tel[telCount].type = 3;
+                                break;
+                            case 67:
+                                res->tel[telCount].type = 5;
+                                break;
+                            case 70:
+                                res->tel[telCount].type = 6;
+                                break;
+                            case 63:
+                                break;
+                            default:
+                                res->tel[telCount].type = 7;
+                                break;
+                            }
+                            p = (struct dproto_item *)(*list)->next;
+                        } while (p != 0);
+                    }
+                    telCount++;
+                }
+                break;
+            case 6:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                if (mode == 1) {
+                    r = dproto_SplitName((*list)->value, (*list)->valueLen, &res->sound);
+                    if (r != 0) {
+                        ret = -10;
+                        done = 1;
+                        break;
+                    }
+                    if (dproto_GetParams(*list, &params) < 0) {
+                        ret = -11;
+                        done = 1;
+                        break;
+                    }
+                    if (res->sound.last.len > 0) {
+                        dproto_Convert(last, sizeof last, res->sound.last.p, res->sound.last.len, params.encoding,
+                                       params.charset, res->charset);
+                        StarRec_UTF8_strncpy(res->soundName, last, 64);
+                    }
+                    if (res->sound.first.len > 0) {
+                        dproto_Convert(first, sizeof first, res->sound.first.p, res->sound.first.len, params.encoding,
+                                       params.charset, res->charset);
+                        if (StarRec_UTF8_strlen(res->soundName) <= 62) {
+                            if (res->sound.last.len > 0)
+                                StarRec_PAL_strcat(res->soundName, " ");
+                            StarRec_UTF8_strncat(res->soundName, first, 64 - StarRec_UTF8_strlen(res->soundName));
+                        }
+                    }
+                }
+                break;
+            case 7:
+            case 35:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                if ((*list)->value != 0 && (*list)->valueLen > 0) {
+                    char *value = (*list)->value;
+                    int valueLen = (*list)->valueLen;
 
-                if (StarRec_PAL_strncmp(value, "PUBLIC", valueLen) == 0)
-                    res->cls = 1;
-                else if (StarRec_PAL_strncmp(value, "PRIVATE", valueLen) == 0)
-                    res->cls = 2;
-                else if (StarRec_PAL_strncmp(value, "CONFIDENTIAL", valueLen) == 0)
-                    res->cls = 3;
-                else
-                    res->cls = 1;
+                    if (StarRec_PAL_strncmp(value, "PUBLIC", valueLen) == 0)
+                        res->cls = 1;
+                    else if (StarRec_PAL_strncmp(value, "PRIVATE", valueLen) == 0)
+                        res->cls = 2;
+                    else if (StarRec_PAL_strncmp(value, "CONFIDENTIAL", valueLen) == 0)
+                        res->cls = 3;
+                    else
+                        res->cls = 1;
+                }
+                break;
+            case 8:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                break;
+            case 10:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                break;
+            case 12:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                break;
+            case 19:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                break;
+            case 21:
+            case 36:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                if ((*list)->value != 0 && (*list)->valueLen > 0) {
+                    if ((*list)->valueLen > 16)
+                        StarRec_UTF8_strncpy(res->uid, (*list)->value, 16);
+                    else
+                        StarRec_UTF8_strncpy(res->uid, (*list)->value, (*list)->valueLen);
+                }
+                break;
+            case 22:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                break;
+            case 1:
+                if (dproto_tags[i].fn)
+                    dproto_tags[i].fn();
+                done = 1;
+                ret = 0;
+                break;
             }
-            break;
-        case 8:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            break;
-        case 10:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            break;
-        case 12:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            break;
-        case 19:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            break;
-        case 21:
-        case 36:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            if ((*list)->value != 0 && (*list)->valueLen > 0) {
-                if ((*list)->valueLen > 16)
-                    StarRec_UTF8_strncpy(res->uid, (*list)->value, 16);
-                else
-                    StarRec_UTF8_strncpy(res->uid, (*list)->value, (*list)->valueLen);
-            }
-            break;
-        case 22:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            break;
-        case 1:
-            if (dproto_tags[i].fn)
-                dproto_tags[i].fn();
-            done = 1;
-            ret = 0;
-            break;
+            if (res->first == 0)
+                res->first = *list;
+            res->cur = *list;
+            res->tail = &(*list)->next;
+            data = *rest;
+            len = *restLen;
+            list = res->tail;
         }
-        if (res->first == 0)
-            res->first = *list;
-        res->cur = *list;
-        res->tail = &(*list)->next;
-        data = *rest;
-        len = *restLen;
-        list = res->tail;
     }
-out:
     return ret;
 }

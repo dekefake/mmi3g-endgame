@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CSPHMediaAttributesC1ERKS_=0x09187b1c _ZN11Attribute16C1Ev=0x091825b2 _ZN11Attribute28C1Ev=0x08774414 _ZN12Attribute108C1Ev=0x0879d8ac _ZN12Attribute152C1Ev=0x0879d568 _ZN12Attribute260C1Ev=0x09182524 _ZN12Attribute272C1Ev=0x08774138 _ZN12Attribute316C1Ev=0x09182714 _ZN12Attribute352C1Ev=0x08073e7c _ZN12Attribute456C1Ev=0x09186e6c memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN19CSPHMediaAttributesC1ERKS_=0x09187b1c _ZN11Attribute16C1Ev=0x091825b2 _ZN11Attribute28C1Ev=0x08774414 _ZN12Attribute108C1Ev=0x0879d8ac _ZN12Attribute152C1Ev=0x0879d568 _ZN12Attribute260C1Ev=0x09182524 _ZN12Attribute272C1Ev=0x08774138 _ZN12Attribute316C1Ev=0x09182714 _ZN12Attribute352C1Ev=0x08073e7c _ZN12Attribute456C1Ev=0x09186e6c memcpy=0x08049910 */
 #include "CHBString.h"
 
 struct Attribute16 {

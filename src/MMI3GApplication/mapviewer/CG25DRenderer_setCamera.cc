@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SG25DMatrixC1Ev=0x093c6644 _ZN11SG25DMatrixC1ERKS_=0x093c63b0 _ZN11SG25DBoundsC1Ev=0x080cd118 _FSin=0x0804a10c tanf=0x0804c5b0 ceilf=0x0804c594 sqrtf=0x08049788 fabsf=0x08049f68 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1ERKS_=0x08121ba0 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SG25DMatrixC1Ev=0x093c6644 _ZN11SG25DBoundsC1Ev=0x080cd118 _FSin=0x0804a10c tanf=0x0804c5b0 ceilf=0x0804c594 sqrtf=0x08049788 fabsf=0x08049f68 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1ERKS_=0x08121ba0 */
 #include "CG25DRenderer.h"
 #include "CGFaceRenderer.h"
 #include "CHBTrace.h"

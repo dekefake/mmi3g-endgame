@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZdlPv=0x0807e414 __fpscr_values=0x09a61230 _ZTV21CGMapAxisParallelRect=0x09833974 _ZTV16CGMapRotatedRect=0x098339bc _ZN13CGMapRectBaseC2Ev=0x08d36008 _ZN13CGMapRectBaseD2Ev=0x08d36020 _ZN21CGMapAxisParallelRectC1ERK14CGMapRectPointS2_=0x08d372cc _ZN21CGMapAxisParallelRectC1Ev=0x08d36ed8 _ZN16CGMapRotatedRectC1Ev=0x08d37360 _ZN16CGMapRotatedRectD1Ev=0x08d36058 _ZN16CGMapRotatedRectD0Ev=0x08d360b4 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZdlPv=0x0807e414 __fpscr_values=0x09a61230 _ZTV21CGMapAxisParallelRect=0x09833974 _ZTV16CGMapRotatedRect=0x098339bc _ZN13CGMapRectBaseC2Ev=0x08d36008 _ZN13CGMapRectBaseD2Ev=0x08d36020 _ZN21CGMapAxisParallelRectC1ERK14CGMapRectPointS2_=0x08d372cc _ZN16CGMapRotatedRectC1Ev=0x08d37360 _ZN16CGMapRotatedRectD1Ev=0x08d36058 _ZN16CGMapRotatedRectD0Ev=0x08d360b4 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGMapRect.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

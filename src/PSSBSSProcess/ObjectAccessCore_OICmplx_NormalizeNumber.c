@@ -6,7 +6,7 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
 int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigned int max)
 {
     const char *s = src;
-    register char *d __asm__ ("r9") = dst;
+    char *d = dst;
     unsigned int j = 0;
     int seen = 0;
     int ret = 1;

@@ -154,27 +154,24 @@ void btmgr_onEvent(struct btmgr_ev *e)
                 }
                 if (status == 8)
                     goto st_same;
-                goto st_zero;
-            }
-            if (status == 0x16)
-                goto st_same;
-            if (status <= 0x16) {
-                if (status == 0x14)
+            } else {
+                if (status == 0x16)
                     goto st_same;
-                if (status == 0x15)
-                    goto st_same;
-                goto st_zero;
+                if (status <= 0x16) {
+                    if (status == 0x14)
+                        goto st_same;
+                    if (status == 0x15)
+                        goto st_same;
+                } else {
+                    if (status == 0x21)
+                        goto st_same;
+                    if (status <= 0x21) {
+                        if (status == 0x1a)
+                            goto st_same;
+                    } else if (status == 0x29)
+                        goto st_same;
+                }
             }
-            if (status == 0x21)
-                goto st_same;
-            if (status <= 0x21) {
-                if (status == 0x1a)
-                    goto st_same;
-                goto st_zero;
-            }
-            if (status == 0x29)
-                goto st_same;
-        st_zero:
             ev.f4 = 0;
             goto st_done;
         st_13:

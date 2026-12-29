@@ -5,9 +5,7 @@ void EncoderWbe11_1457(int a0) __asm__("FUN_080a72e4");
 
 void EncoderWbe11_1457(int a0)
 {
-    if ((a0 == 0))
-        goto L2;
+    if (a0 == 0)
+        return;
     F(a0, 12, int) = (F(a0, 12, int) + 1);
-L2:
-    ;
 }

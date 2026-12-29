@@ -24,7 +24,7 @@ int mpega_xing_parse(struct mpega_xing *x, unsigned char *h, int len)
 
     x->flags = 0;
     if (len <= 0x95)
-        goto fail;
+        return 0;
     x->id = (h[1] >> 3) & 1;
     x->layer = 3 - ((h[1] & 6) >> 1);
     x->mode = (h[3] & 0xc0) >> 6;
@@ -34,18 +34,14 @@ int mpega_xing_parse(struct mpega_xing *x, unsigned char *h, int len)
             h += 36;
         else
             h += 21;
-    } else {
-        if (x->mode != 3)
-            h += 21;
-        else
-            h += 13;
-    }
-    if (h[0] == 'X' && h[1] == 'i' && h[2] == 'n' && h[3] == 'g')
-        ;
-    else if (h[0] != 'I' || h[1] != 'n' || h[2] != 'f' || h[3] != 'o') {
-fail:
+    } else if (x->mode != 3)
+        h += 21;
+    else
+        h += 13;
+    if (h[0] == 'X' && h[1] == 'i' && h[2] == 'n' && h[3] == 'g') {
+    } else if (h[0] != 'I' || h[1] != 'n' || h[2] != 'f' || h[3] != 'o')
         return 0;
-    } else
+    else
         x->info = 1;
     h += 4;
     x->rate = mpega_rates[sr];

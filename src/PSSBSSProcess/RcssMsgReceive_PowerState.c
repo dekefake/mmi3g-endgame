@@ -46,10 +46,9 @@ int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg)
     const char *power = 0;
     const char *bta = 0;
     const char *modem = 0;
-    int old310;
+    long old310;
     int flag = 0;
     int old308;
-    register int (*tv)(const struct RcssEnum *, const char *) __asm__("r9");
 
     if (s == 0)
         ok = 0;
@@ -75,12 +74,10 @@ int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg)
         }
         if (ok == 0)
             goto out;
-        tv = RcssEnum_ToValue;
         old308 = s->grc->data.f308;
         old310 = s->grc->data.fd50;
-        __asm__ volatile ("");
-        s->grc->data.f308 = tv(Rcss_powerStateEnum, power);
-        s->grc->data.fd50 = tv(Rcss_btaModeEnum, bta);
+        s->grc->data.f308 = RcssEnum_ToValue(Rcss_powerStateEnum, power);
+        s->grc->data.fd50 = RcssEnum_ToValue(Rcss_btaModeEnum, bta);
         if (s->grc->data.f308 == 3)
             s->grc->data.f30c = 1;
         if (s->grc->data.f308 != old308) {

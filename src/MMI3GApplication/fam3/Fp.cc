@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9R0865f8f0C1Ei=0x08609b84 _ZN9R0865f8f0C1EPKc=0x08609af8 _ZN9R0865fbe4C1Ei=0x08609b84 _ZN9R0865fbe4C1EPKc=0x08609af8 _ZN9R0865fc6cC1Ei=0x08609b84 _ZN9R0865fc6cC1EPKc=0x08609af8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN1GC1EPKvz=0x086eb0e4 _ZN1GD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN9R0865f8f0C1Ei=0x08609b84 _ZN9R0865f8f0C1EPKc=0x08609af8 _ZN9R0865fbe4C1Ei=0x08609b84 _ZN9R0865fbe4C1EPKc=0x08609af8 _ZN9R0865fc6cC1Ei=0x08609b84 _ZN9R0865fc6cC1EPKc=0x08609af8 _ZN1GC1EPKvz=0x086eb0e4 _ZN1GD1Ev=0x086eb108 */
 struct G {
     char b[8];
     G(const void *, ...);

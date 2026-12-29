@@ -699,151 +699,148 @@ int mss_ipod_pass(struct sync_ctx *c, unsigned pass)
     default:
         MME_LOG(2, "mss_ipod_pass", 1137, 0, "Invalid pass requested (%d).", pass);
         return 4;
-    cancelled:
-        rc = 0x85;
-        goto out;
     }
     if (verbose > 1)
         MME_LOG(5, "mss_ipod_pass", 1144, 2, "Attempting full device sync on iPod media store %llu (pass %d).", c->msid, pass);
     if (pass == 0)
         ipod_synced_add(c->msid);
     for (;;) {
-    if (pass == 0) {
-        rootid = check_make_folderid(c, 0, "/", "");
-        if (rootid == 0)
-            break;
-    } else {
-        rootid = mmpl_get_folderid(c->db, c->msid, "/");
-        if (rootid == 0) {
-            MME_LOG(2, "mss_ipod_pass", 1177, 0, "Root folder for media store \"%llu\" doesn't exist.", c->msid);
-            break;
-        }
-    }
-    sprintf(path, "/%s/", ipod_music);
-    if (pass != 0) {
-        musicid = mmpl_get_folderid(c->db, c->msid, path);
-        if (musicid == 0) {
-            MME_LOG(2, "mss_ipod_pass", 1199, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
-            break;
-        }
-    } else {
-        musicid = check_make_folderid(c, rootid, "/", ipod_music);
-        if (musicid == 0)
-            break;
-    }
-    if (pass != 0) {
-        strcat(path, ipod_genres);
-        strcat(path, "/");
-        genresid = mmpl_get_folderid(c->db, c->msid, path);
-        if (genresid == 0) {
-            MME_LOG(2, "mss_ipod_pass", 1224, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
-            break;
-        }
-    } else {
-        genresid = check_make_folderid(c, musicid, path, ipod_genres);
-        if (genresid == 0)
-            break;
-    }
-    args[0].idx = 1;
-    args[0].type = 1;
-    args[0].len = 8;
-    args[0].data = &rootid;
-    args[1].idx = 2;
-    args[1].type = 1;
-    args[1].len = 8;
-    args[1].data = &musicid;
-    args[2].idx = 3;
-    args[2].type = 1;
-    args[2].len = 8;
-    args[2].data = &genresid;
-    args[3].idx = 4;
-    args[3].type = 1;
-    args[3].value = synced;
-    args[3].len = 8;
-    args[3].data = &args[3].value;
-    if (sql_exec(c->db, 0x12b, "UPDATE folders   SET synced=(synced&(~?4)) WHERE folderid    IN (?1,?2,?3);", args, 4, NULL) == -1)
-        break;
-    snprintf(path, 4000, "%s/%s/%s", c->mountpath, ipod_music, ipod_genres);
-    if (pass == 0) {
-        rc = do_ipod_folder(c, genresid, path, "", 1, NULL, &flag, 0, pass);
-    } else if (pass == 1) {
-        memset(&md, 0, sizeof(md));
-        md.msid = c->msid;
-        md.last_sync = *(uint64_t *)((struct sync_thread *)c->thread)->pad10;
-        rc = do_ipod_folder(c, genresid, path, "", 1, &md, NULL, 0, pass);
-    } else {
-        rc = do_ipod_folder(c, genresid, path, "", 1, NULL, NULL, 0, pass);
-    }
-    if (rc != 0)
-        break;
-    args[4].idx = 5;
-    args[4].type = 1;
-    args[4].value = *(uint64_t *)((struct sync_thread *)c->thread)->pad10;
-    args[4].len = 8;
-    args[4].data = &args[4].value;
-    if (sql_exec(c->db, 0x12c, "UPDATE folders   SET synced=synced|?4,last_sync=?5 WHERE folderid    IN (?1,?2,?3);", args, 5, NULL) == -1)
-        break;
-    sprintf(path, "/%s/", ipod_music);
-    if (pass != 0) {
-        strcat(path, ipod_songs);
-        strcat(path, "/");
-        songsid = mmpl_get_folderid(c->db, c->msid, path);
-        if (songsid == 0) {
-            MME_LOG(2, "mss_ipod_pass", 1307, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
-            break;
-        }
-    } else {
-        songsid = check_make_folderid(c, rootid, path, ipod_songs);
-        if (songsid == 0)
-            break;
-    }
-    if (pass == 0) {
-        if (sync_thread_is_cancelled(c->thread))
-            goto cancelled;
-        if (verbose > 1)
-            MME_LOG(5, "mss_ipod_pass", 1326, 2, "Attempting sync on iPod /Music/Songs/ media store %llu.", c->msid);
-        snprintf(path, 4000, "%s/%s/%s", c->mountpath, ipod_music, ipod_songs);
-        dir = opendir(path);
-        if (dir == NULL) {
-            MME_LOG(2, "mss_ipod_pass", 1334, 0, "Failed to open directory '%s'; can't find missed files: %s (%d).", path, strerror(errno), errno);
-            break;
-        }
-        for (;;) {
-            d = readdir64(dir);
-            if (d == NULL)
+        if (pass == 0) {
+            rootid = check_make_folderid(c, 0, "/", "");
+            if (rootid == 0)
                 break;
+        } else {
+            rootid = mmpl_get_folderid(c->db, c->msid, "/");
+            if (rootid == 0) {
+                MME_LOG(2, "mss_ipod_pass", 1177, 0, "Root folder for media store \"%llu\" doesn't exist.", c->msid);
+                break;
+            }
+        }
+        sprintf(path, "/%s/", ipod_music);
+        if (pass != 0) {
+            musicid = mmpl_get_folderid(c->db, c->msid, path);
+            if (musicid == 0) {
+                MME_LOG(2, "mss_ipod_pass", 1199, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
+                break;
+            }
+        } else {
+            musicid = check_make_folderid(c, rootid, "/", ipod_music);
+            if (musicid == 0)
+                break;
+        }
+        if (pass != 0) {
+            strcat(path, ipod_genres);
+            strcat(path, "/");
+            genresid = mmpl_get_folderid(c->db, c->msid, path);
+            if (genresid == 0) {
+                MME_LOG(2, "mss_ipod_pass", 1224, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
+                break;
+            }
+        } else {
+            genresid = check_make_folderid(c, musicid, path, ipod_genres);
+            if (genresid == 0)
+                break;
+        }
+        args[0].idx = 1;
+        args[0].type = 1;
+        args[0].len = 8;
+        args[0].data = &rootid;
+        args[1].idx = 2;
+        args[1].type = 1;
+        args[1].len = 8;
+        args[1].data = &musicid;
+        args[2].idx = 3;
+        args[2].type = 1;
+        args[2].len = 8;
+        args[2].data = &genresid;
+        args[3].idx = 4;
+        args[3].type = 1;
+        args[3].value = synced;
+        args[3].len = 8;
+        args[3].data = &args[3].value;
+        if (sql_exec(c->db, 0x12b, "UPDATE folders   SET synced=(synced&(~?4)) WHERE folderid    IN (?1,?2,?3);", args, 4, NULL) == -1)
+            break;
+        snprintf(path, 4000, "%s/%s/%s", c->mountpath, ipod_music, ipod_genres);
+        if (pass == 0)
+            rc = do_ipod_folder(c, genresid, path, "", 1, NULL, &flag, 0, pass);
+        else if (pass == 1) {
+            memset(&md, 0, sizeof(md));
+            md.msid = c->msid;
+            md.last_sync = *(uint64_t *)((struct sync_thread *)c->thread)->pad10;
+            rc = do_ipod_folder(c, genresid, path, "", 1, &md, NULL, 0, pass);
+        } else
+            rc = do_ipod_folder(c, genresid, path, "", 1, NULL, NULL, 0, pass);
+        if (rc != 0)
+            break;
+        args[4].idx = 5;
+        args[4].type = 1;
+        args[4].value = *(uint64_t *)((struct sync_thread *)c->thread)->pad10;
+        args[4].len = 8;
+        args[4].data = &args[4].value;
+        if (sql_exec(c->db, 0x12c, "UPDATE folders   SET synced=synced|?4,last_sync=?5 WHERE folderid    IN (?1,?2,?3);", args, 5, NULL) == -1)
+            break;
+        sprintf(path, "/%s/", ipod_music);
+        if (pass != 0) {
+            strcat(path, ipod_songs);
+            strcat(path, "/");
+            songsid = mmpl_get_folderid(c->db, c->msid, path);
+            if (songsid == 0) {
+                MME_LOG(2, "mss_ipod_pass", 1307, 0, "Folder \"%s\" for media store \"%llu\" doesn't exist.", path, c->msid);
+                break;
+            }
+        } else {
+            songsid = check_make_folderid(c, rootid, path, ipod_songs);
+            if (songsid == 0)
+                break;
+        }
+        if (pass == 0) {
             if (sync_thread_is_cancelled(c->thread)) {
                 rc = 0x85;
                 break;
             }
-            if (sync_skip_file(d->d_name)) {
-                if (verbose > 3)
-                    MME_LOG(5, "mss_ipod_pass", 1349, 4, "SKIPPING (file mask) \"%s\".", d->d_name);
-                continue;
+            if (verbose > 1)
+                MME_LOG(5, "mss_ipod_pass", 1326, 2, "Attempting sync on iPod /Music/Songs/ media store %llu.", c->msid);
+            snprintf(path, 4000, "%s/%s/%s", c->mountpath, ipod_music, ipod_songs);
+            dir = opendir(path);
+            if (dir == NULL) {
+                MME_LOG(2, "mss_ipod_pass", 1334, 0, "Failed to open directory '%s'; can't find missed files: %s (%d).", path, strerror(errno), errno);
+                break;
             }
-            rc = do_file_pass1(c, songsid, path, d->d_name, &flag);
-            if (rc & 0x80)
+            for (;;) {
+                d = readdir64(dir);
+                if (d == NULL)
+                    break;
+                if (sync_thread_is_cancelled(c->thread)) {
+                    rc = 0x85;
+                    break;
+                }
+                if (sync_skip_file(d->d_name)) {
+                    if (verbose > 3)
+                        MME_LOG(5, "mss_ipod_pass", 1349, 4, "SKIPPING (file mask) \"%s\".", d->d_name);
+                    continue;
+                }
+                rc = do_file_pass1(c, songsid, path, d->d_name, &flag);
+                if (rc & 0x80)
+                    break;
+            }
+            closedir(dir);
+            if (rc != 0)
                 break;
         }
-        closedir(dir);
-        if (rc != 0)
+        args[0].idx = 1;
+        args[0].type = 1;
+        args[0].len = 8;
+        args[0].data = &songsid;
+        args[1].idx = 2;
+        args[1].type = 1;
+        args[1].value = synced;
+        args[1].len = 8;
+        args[1].data = &args[1].value;
+        if (sql_exec(c->db, 0x12d, "UPDATE folders   SET synced=synced|?2 WHERE folderid=?1;", args, 2, NULL) == -1)
             break;
-    }
-    args[0].idx = 1;
-    args[0].type = 1;
-    args[0].len = 8;
-    args[0].data = &songsid;
-    args[1].idx = 2;
-    args[1].type = 1;
-    args[1].value = synced;
-    args[1].len = 8;
-    args[1].data = &args[1].value;
-    if (sql_exec(c->db, 0x12d, "UPDATE folders   SET synced=synced|?2 WHERE folderid=?1;", args, 2, NULL) == -1)
-        break;
-    rc = 0;
+        rc = 0;
         break;
     }
-out:
     if (pass == 0)
         ipod_synced_remove(c->msid);
     return rc;

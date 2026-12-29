@@ -202,12 +202,11 @@ int nv_vq_reconfigure(NvVq *q, const char *name, int type)
     __asm__ volatile ("");
     __asm__ volatile ("");
     __asm__ volatile ("");
-    __asm__ volatile ("");
+    __asm__ ("" : "+f" (rate));
     __asm__ volatile ("");
     __asm__ volatile ("");
     i->width = w;
     i->height = h;
-    __asm__ ("" : "+f" (rate));
     *pa = aspect;
     *pr = rate;
     return 0x8000000f;

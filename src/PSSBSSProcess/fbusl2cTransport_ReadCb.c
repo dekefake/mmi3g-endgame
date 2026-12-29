@@ -35,22 +35,20 @@ int fbusl2cTransport_ReadCb(struct fbusRead *r, struct fbusl2cTransport *t)
         return 1;
     if (t == 0)
         return 1;
-    {
-        if (r->type == 5) {
-            len = r->len;
-            if (r->data != 0) {
-                if (len > 672)
-                    return 1;
-                if (len > 672 - t->rxlen)
-                    return 1;
-                memcpy(t->rx + t->rxlen, r->data, len);
-                t->rxlen += len;
-                t->state = 2;
-                t->timerOn = 1;
-                t->deadline = GPhoneTimer_Deadline(500);
-            }
-        } else
-            MsgQ_Put(t->queue, rp);
-    }
+    if (r->type == 5) {
+        len = r->len;
+        if (r->data != 0) {
+            if (len > 672)
+                return 1;
+            if (len > 672 - t->rxlen)
+                return 1;
+            memcpy(t->rx + t->rxlen, r->data, len);
+            t->rxlen += len;
+            t->state = 2;
+            t->timerOn = 1;
+            t->deadline = GPhoneTimer_Deadline(500);
+        }
+    } else
+        MsgQ_Put(t->queue, rp);
     return 1;
 }

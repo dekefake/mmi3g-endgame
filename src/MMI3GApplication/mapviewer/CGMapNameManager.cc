@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 __fpscr_values=0x09a61230 _ZN21SGMapSelectionRequestC1ERKS_=0x092866b0 _ZN21SGMapSelectionRequestC1ENS_4KindEP22CGMapSelectionListeneriRK22SGMapSelectionPosition=0x092866f8 _ZN16SGMapSelectionIdC1ERKS_=0x09286674 _ZN16SGMapSelectionIdC1EP22CGMapSelectionListeneri=0x0928669e _ZN7CHBListI21SGMapSelectionRequestE6insertEiiPKS0_=0x0928fa10 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _ZN21SGMapSelectionRequestC1ERKS_=0x092866b0 _ZN21SGMapSelectionRequestC1ENS_4KindEP22CGMapSelectionListeneriRK22SGMapSelectionPosition=0x092866f8 _ZN16SGMapSelectionIdC1ERKS_=0x09286674 _ZN16SGMapSelectionIdC1EP22CGMapSelectionListeneri=0x0928669e _ZN7CHBListI21SGMapSelectionRequestE6insertEiiPKS0_=0x0928fa10 */
 #define MAPNAME_FILE "s_099fe000"
 #include "CGMapNameManager.h"
 

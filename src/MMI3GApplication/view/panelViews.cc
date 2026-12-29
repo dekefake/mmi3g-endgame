@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CPanel3072C1Ev=0x0874d104 _ZTV10CPanel3072=0x095e0fa8 _ZN10CPanelBaseC2Ev=0x080ab738 _ZN10CPanel3073C1Ev=0x0874d4f0 _ZTV10CPanel3073=0x095e1040 _ZN9CPanel273C1Ev=0x08755728 _ZTV9CPanel273=0x095e21dc _ZN9CPanel274C1Ev=0x08755a6c _ZTV9CPanel274=0x095e2274 _ZN10CPanel1122C1Ev=0x08756d74 _ZTV10CPanel1122=0x095e26cc _ZN10CPanel1024C1Ev=0x08759564 _ZTV10CPanel1024=0x095e2d20 _ZN11CPanel1122xC1Ev=0x08759eb8 _ZTV11CPanel1122x=0x095e2f98 _ZN8CPanel34C1Ev=0x0875d72c _ZTV8CPanel34=0x095e3c58 _ZN9CPanel272C1Ev=0x0875ebb0 _ZTV9CPanel272=0x095e3fc0 _ZN8CPanel35C1Ev=0x0875eebc _ZTV8CPanel35=0x095e4058 _ZN8CPanel36C1Ev=0x0875f2fc _ZTV8CPanel36=0x095e40f0 _ZN9CPanel256C1Ev=0x0875f760 _ZTV9CPanel256=0x095e4188 _ZN8CPanel32C1Ev=0x087600d0 _ZTV8CPanel32=0x095e4310 _ZN8CPanel33C1Ev=0x087605f8 _ZTV8CPanel33=0x095e43a8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTextItemC1Ev=0x0809b87c _ZN11CTextBufferC1Ei=0x0809b8c0 _ZN10CStateListC1EiPK10CStateInfo=0x0809ca50 _ZN12CCommandListC1EiPK10CStateInfo=0x0809cc98 _ZN11CToggleListC1EiPK10CStateInfo=0x0809cdf4 _ZN10CValueListC1EiPK10CStateInfo=0x0809cf20 _ZN12CSoftKeyListC1Ei=0x0809e614 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 */
+/* asmtree-syms: _ZN11CNumberItemD2Ev=0x0809cfb4 _ZN9CTextItemD1Ev=0x0809b908 _ZN11CTextBufferD1Ev=0x0809b908 _ZN12CSoftKeyListD1Ev=0x0809e644 _ZN11CInputFieldD1Ev=0x08c57098 _ZN10CPanelBaseD2Ev=0x080ab768 _ZN10CPanel3072D1Ev=0x0874d260 _ZN9CPanel273D1Ev=0x08755850 _ZN10CPanel1122D1Ev=0x08756ecc _ZN11CPanel1122xD1Ev=0x0875a014 _ZN8CPanel34D1Ev=0x0875d854 _ZN9CPanel272D1Ev=0x0875eccc _ZN8CPanel35D1Ev=0x0875f02c _ZN8CPanel36D1Ev=0x0875f458 _ZN8CPanel32D1Ev=0x087602b4 _ZN8CPanel33D1Ev=0x087607c0 _ZN10CPanel3072C1Ev=0x0874d104 _ZTV10CPanel3072=0x095e0fa8 _ZN10CPanelBaseC2Ev=0x080ab738 _ZN10CPanel3073C1Ev=0x0874d4f0 _ZTV10CPanel3073=0x095e1040 _ZN9CPanel273C1Ev=0x08755728 _ZTV9CPanel273=0x095e21dc _ZN9CPanel274C1Ev=0x08755a6c _ZTV9CPanel274=0x095e2274 _ZN10CPanel1122C1Ev=0x08756d74 _ZTV10CPanel1122=0x095e26cc _ZN10CPanel1024C1Ev=0x08759564 _ZTV10CPanel1024=0x095e2d20 _ZN11CPanel1122xC1Ev=0x08759eb8 _ZTV11CPanel1122x=0x095e2f98 _ZN8CPanel34C1Ev=0x0875d72c _ZTV8CPanel34=0x095e3c58 _ZN9CPanel272C1Ev=0x0875ebb0 _ZTV9CPanel272=0x095e3fc0 _ZN8CPanel35C1Ev=0x0875eebc _ZTV8CPanel35=0x095e4058 _ZN8CPanel36C1Ev=0x0875f2fc _ZTV8CPanel36=0x095e40f0 _ZN9CPanel256C1Ev=0x0875f760 _ZTV9CPanel256=0x095e4188 _ZN8CPanel32C1Ev=0x087600d0 _ZTV8CPanel32=0x095e4310 _ZN8CPanel33C1Ev=0x087605f8 _ZTV8CPanel33=0x095e43a8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTextItemC1Ev=0x0809b87c _ZN11CTextBufferC1Ei=0x0809b8c0 _ZN10CStateListC1EiPK10CStateInfo=0x0809ca50 _ZN12CCommandListC1EiPK10CStateInfo=0x0809cc98 _ZN11CToggleListC1EiPK10CStateInfo=0x0809cdf4 _ZN10CValueListC1EiPK10CStateInfo=0x0809cf20 _ZN12CSoftKeyListC1Ei=0x0809e614 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 */
 
 #include "CHBString.h"
 
@@ -43,40 +43,32 @@ private:
     int m_0;
 };
 
-class CStateList {
+class CNumberItem {
+public:
+    ~CNumberItem();
+
+private:
+    int m_0[6];
+};
+
+class CStateList : public CNumberItem {
 public:
     CStateList(int state, const CStateInfo *info);
-    ~CStateList();
-
-private:
-    int m_0[6];
 };
 
-class CCommandList {
+class CCommandList : public CNumberItem {
 public:
     CCommandList(int state, const CStateInfo *info);
-    ~CCommandList();
-
-private:
-    int m_0[6];
 };
 
-class CToggleList {
+class CToggleList : public CNumberItem {
 public:
     CToggleList(int state, const CStateInfo *info);
-    ~CToggleList();
-
-private:
-    int m_0[6];
 };
 
-class CValueList {
+class CValueList : public CNumberItem {
 public:
     CValueList(int state, const CStateInfo *info);
-    ~CValueList();
-
-private:
-    int m_0[6];
 };
 
 class CSoftKeyList {
@@ -202,6 +194,7 @@ protected:
 class CPanel3072 : public CPanelBase {
 public:
     CPanel3072();
+    ~CPanel3072();
     virtual void v0();
 
 private:
@@ -240,6 +233,10 @@ CPanel3072::CPanel3072()
     m_268.assign(1, 0);
 }
 
+CPanel3072::~CPanel3072()
+{
+}
+
 class CPanel3073 : public CPanelBase {
 public:
     CPanel3073();
@@ -275,6 +272,7 @@ CPanel3073::CPanel3073()
 class CPanel273 : public CPanelBase {
 public:
     CPanel273();
+    ~CPanel273();
     virtual void v0();
 
 private:
@@ -306,6 +304,10 @@ CPanel273::CPanel273()
     m_176.add(&m_380);
     m_236.reset(0);
     m_268.assign(1, 0);
+}
+
+CPanel273::~CPanel273()
+{
 }
 
 class CPanel274 : public CPanelBase {
@@ -340,6 +342,7 @@ CPanel274::CPanel274()
 class CPanel1122 : public CPanelBase {
 public:
     CPanel1122();
+    ~CPanel1122();
     virtual void v0();
 
 private:
@@ -377,6 +380,10 @@ CPanel1122::CPanel1122()
     m_268.assign(0, 0);
 }
 
+CPanel1122::~CPanel1122()
+{
+}
+
 class CPanel1024 : public CPanelBase {
 public:
     CPanel1024();
@@ -408,6 +415,7 @@ CPanel1024::CPanel1024()
 class CPanel1122x : public CPanelBase {
 public:
     CPanel1122x();
+    ~CPanel1122x();
     virtual void v0();
 
 private:
@@ -445,9 +453,14 @@ CPanel1122x::CPanel1122x()
     m_268.assign(0, 0);
 }
 
+CPanel1122x::~CPanel1122x()
+{
+}
+
 class CPanel34 : public CPanelBase {
 public:
     CPanel34();
+    ~CPanel34();
     virtual void v0();
 
 private:
@@ -480,9 +493,14 @@ CPanel34::CPanel34()
     m_268.assign(1, 0);
 }
 
+CPanel34::~CPanel34()
+{
+}
+
 class CPanel272 : public CPanelBase {
 public:
     CPanel272();
+    ~CPanel272();
     virtual void v0();
 
 private:
@@ -513,9 +531,14 @@ CPanel272::CPanel272()
     m_268.assign(1, 0);
 }
 
+CPanel272::~CPanel272()
+{
+}
+
 class CPanel35 : public CPanelBase {
 public:
     CPanel35();
+    ~CPanel35();
     virtual void v0();
 
 private:
@@ -555,9 +578,14 @@ CPanel35::CPanel35()
     m_268.assign(2, 0);
 }
 
+CPanel35::~CPanel35()
+{
+}
+
 class CPanel36 : public CPanelBase {
 public:
     CPanel36();
+    ~CPanel36();
     virtual void v0();
 
 private:
@@ -596,6 +624,10 @@ CPanel36::CPanel36()
     m_268.assign(3, 0);
 }
 
+CPanel36::~CPanel36()
+{
+}
+
 class CPanel256 : public CPanelBase {
 public:
     CPanel256();
@@ -628,6 +660,7 @@ CPanel256::CPanel256()
 class CPanel32 : public CPanelBase {
 public:
     CPanel32();
+    ~CPanel32();
     virtual void v0();
 
 private:
@@ -675,9 +708,14 @@ CPanel32::CPanel32()
     m_268.assign(2, 0);
 }
 
+CPanel32::~CPanel32()
+{
+}
+
 class CPanel33 : public CPanelBase {
 public:
     CPanel33();
+    ~CPanel33();
     virtual void v0();
 
 private:
@@ -722,4 +760,8 @@ CPanel33::CPanel33()
     m_176.add(&m_380);
     m_236.reset(0);
     m_268.assign(2, 0);
+}
+
+CPanel33::~CPanel33()
+{
 }

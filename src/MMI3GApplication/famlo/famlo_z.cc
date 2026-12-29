@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9S08208248C1EPKc=0x08208230 _ZN9S082c30d4C1EPKc=0x082c30bc _ZN9S082c312cC1EPKc=0x082c30bc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN9S08208248C1EPKc=0x08208230 _ZN9S082c30d4C1EPKc=0x082c30bc _ZN9S082c312cC1EPKc=0x082c30bc __movstrSI12_i4=0x0804d180 */
 
 struct S08208248 {
     S08208248(const char *s);

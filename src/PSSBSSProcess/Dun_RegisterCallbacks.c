@@ -52,39 +52,38 @@ int Dun_RegisterCallbacks(struct Dun *m)
 
     if (m == 0) {
         fail = 1;
-        goto out;
-    }
-    if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, m->name, "", "", sDun_Dun_SysCallCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner, "Dun_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
-    }
-    if (CDispatcher_AddRespMsgListenerSrc(m->owner, *m->dispatcher, m->name, sDun_Common_RespCB, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner, "Dun_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
-    }
-    cb = Dun_callbacks;
-    while (cb->msg != 0 && !fail) {
-        len = StarRec_PAL_strlen(m->name);
-        len += StarRec_PAL_strlen(cb->msg);
-        if (GCFStrArray_AllocateNew(m->strArray, len + 1, &full) != 0) {
+    } else {
+        if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, m->name, "", "", sDun_Dun_SysCallCB, m) != 0) {
             fail = 1;
-            CDispatcher_SendError2Router(m->owner,
-                "Dun_RegisterCallbacks(), function call GCFStrArray_AllocateNew() failed.");
-        } else {
-            StarRec_PAL_strcpy(full, m->name);
-            StarRec_PAL_strcat(full, cb->msg);
-            if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, full, cb->a, cb->b, cb->call, m) != 0) {
+            CDispatcher_SendError2Router(m->owner, "Dun_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
+        }
+        if (CDispatcher_AddRespMsgListenerSrc(m->owner, *m->dispatcher, m->name, sDun_Common_RespCB, m) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(m->owner, "Dun_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
+        }
+        cb = Dun_callbacks;
+        while (cb->msg != 0 && !fail) {
+            len = StarRec_PAL_strlen(m->name);
+            len += StarRec_PAL_strlen(cb->msg);
+            if (GCFStrArray_AllocateNew(m->strArray, len + 1, &full) != 0) {
                 fail = 1;
                 CDispatcher_SendError2Router(m->owner,
-                    "Dun_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
-            } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, full, cb->abrt, m) != 0) {
-                fail = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "Dun_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
-            } else
-                cb++;
+                    "Dun_RegisterCallbacks(), function call GCFStrArray_AllocateNew() failed.");
+            } else {
+                StarRec_PAL_strcpy(full, m->name);
+                StarRec_PAL_strcat(full, cb->msg);
+                if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, full, cb->a, cb->b, cb->call, m) != 0) {
+                    fail = 1;
+                    CDispatcher_SendError2Router(m->owner,
+                        "Dun_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
+                } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, full, cb->abrt, m) != 0) {
+                    fail = 1;
+                    CDispatcher_SendError2Router(m->owner,
+                        "Dun_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
+                } else
+                    cb++;
+            }
         }
     }
-out:
     return fail;
 }

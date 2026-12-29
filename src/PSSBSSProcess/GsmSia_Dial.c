@@ -78,7 +78,6 @@ void GsmSia_Dial(struct GsmSia *d, struct GPhoneReq *req)
     void *p;
     int st = 0;
     unsigned int level;
-    register char *code __asm__ ("r10");
 
     memset(&msg, 0, sizeof msg);
     __asm__ ("" : "+r" (st));
@@ -87,13 +86,12 @@ void GsmSia_Dial(struct GsmSia *d, struct GPhoneReq *req)
     if (GPhoneSs_IsCode(number) != 0) {
         level = GPhoneSrv_DetectSimType(d->srv);
         if (level != 0 && StarRec_PAL_strncmp("*#06*", number, 5) == 0) {
-            code = number + 5;
             d->dbg.s.on = 1;
             st = 3;
-            if (StarRec_PAL_strcmp("0#", code) == 0) {
+            if (StarRec_PAL_strcmp("0#", number + 5) == 0) {
                 sprintf(msg.text, "%s\r\nDriver Version: (%d.%d.%d)", d->srv->name, d->srv->drvMajor, d->srv->drvMinor,
                         d->srv->drvPatch);
-            } else if (level > 2 && StarRec_PAL_strcmp("01#", code) == 0) {
+            } else if (level > 2 && StarRec_PAL_strcmp("01#", number + 5) == 0) {
                 sprintf(msg.text, "%s\r\nNetwork: GSM(%c) CDMA(%c)", d->srv->name, d->srv->net == 1 ? '+' : '-',
                         d->srv->net == 2 ? '+' : '-');
             } else if (level > 1 && StarRec_PAL_strcmp("1#", number + 5) == 0) {

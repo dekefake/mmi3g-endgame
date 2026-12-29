@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN8SWayListC1Ev=0x082951a4 _ZN8SWayListD1Ev=0x0829475c _ZN8SWayInfoC1Ev=0x08286ec0 _ZN8SWayInfoD1Ev=0x08286828 */
+/* asmtree-syms: _ZN8SWayInfoC1Ev=0x08286ec0 _ZN8SWayInfoD1Ev=0x08286828 */
 struct SWayList {
     SWayList();
     ~SWayList();

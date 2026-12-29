@@ -7,10 +7,8 @@ void Prompt_764(int a0) __asm__("FUN_0806d7a0");
 
 void Prompt_764(int a0)
 {
-    if ((a0 == 0))
-        goto L2;
+    if (a0 == 0)
+        return;
     internStarRec_PAL_free();
     return;
-L2:
-    ;
 }

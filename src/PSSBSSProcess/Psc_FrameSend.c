@@ -21,7 +21,7 @@ int Psc_FrameSend(struct Psc *d, unsigned char *f) __asm__("FUN_08186868");
 int Psc_FrameSend(struct Psc *d, unsigned char *f)
 {
     unsigned char buf[0x210];
-    register char c __asm__ ("r2");
+    char c;
     unsigned int n;
     char a;
 
@@ -30,8 +30,8 @@ int Psc_FrameSend(struct Psc *d, unsigned char *f)
     a = f[0];
     c = f[1];
     buf[0] = a;
-    buf[1] = c;
     n = (unsigned char)c + 1;
+    buf[1] = c;
     buf[2] = f[2];
     GPhoneSrv_WriteData(d->srv, (char *)buf, n, d->ch);
     return 0;

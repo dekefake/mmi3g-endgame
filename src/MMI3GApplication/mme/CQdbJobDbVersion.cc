@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN16CQdbVersionEventC1ERK9CHBStringi=0x083e8518 _ZN16CQdbVersionEventD1Ev=0x083e8554 _ZN11CGQdbResultC1Ev=0x08f94db4 _ZN11CGQdbResultD1Ev=0x08f94dd0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN16CQdbVersionEventC1ERK9CHBStringi=0x083e8518 _ZN16CQdbVersionEventD1Ev=0x083e8554 _ZN11CGQdbResultC1Ev=0x08f94db4 _ZN11CGQdbResultD1Ev=0x08f94dd0 */
 #include "CQdbJob.h"
 
 extern const CHBTraceInfo traceVersion __asm__("d_09cdaad4");

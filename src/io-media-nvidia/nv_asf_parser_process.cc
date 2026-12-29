@@ -54,13 +54,12 @@ int CNvAsfParser::Process()
         cur = buf;
         if ((unsigned)state > 5) {
             r = 0x8000000a;
-            goto out;
+            return r;
         }
         switch (state) {
         case 0:
         default:
             return 0x8000000a;
-        out:
             return r;
         case 1:
             r = Header(&state);
@@ -78,10 +77,8 @@ int CNvAsfParser::Process()
             r = Payload(&state);
             break;
         }
-        if (NV_FAILED(r))
-            goto out;
-        if (r == 1)
-            goto out;
+        if (NV_FAILED(r) || r == 1)
+            return r;
         x32 = 0;
         cur = buf;
         if (r == 3)

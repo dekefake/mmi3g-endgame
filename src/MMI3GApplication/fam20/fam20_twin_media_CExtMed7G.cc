@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memset=0x0804b7cc _ZN9CHBStringD1Ev=0x08077774 _ZN9ExtMed7E9C1Ev=0x0839b20c */
+/* asmtree-syms: memset=0x0804b7cc */
 #include "CHBString.h"
 
 extern "C" void *memset(void *, int, unsigned);

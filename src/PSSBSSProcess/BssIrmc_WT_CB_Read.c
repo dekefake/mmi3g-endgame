@@ -98,9 +98,12 @@ void BssIrmc_WT_CB_Read(struct BssIrmcCtx *ctx)
                     "BssIrmc__WT_CB_Read(): GCFStruct_AppendStringFV(data) failed.");
                 fail = 1;
             } else {
-                if ((len - 1 != StarRec_PAL_strlen(buf)
-                     ? BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK")
-                     : BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE")) != 0) {
+                if (len - 1 != StarRec_PAL_strlen(buf)) {
+                    if (BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK") != 0) {
+                        CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): BssIrmc__SendGCFResp() failed.");
+                        fail = 1;
+                    }
+                } else if (BssIrmc_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE") != 0) {
                     CDispatcher_SendError2Router(self->owner, "BssIrmc__WT_CB_Read(): BssIrmc__SendGCFResp() failed.");
                     fail = 1;
                 }

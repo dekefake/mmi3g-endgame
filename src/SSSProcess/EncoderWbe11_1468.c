@@ -11,9 +11,7 @@ int EncoderWbe11_1468(int a0, int a1)
 {
     int t1;
     t1 = FUN_080a79d8();
-    if ((t1 == 0))
-        goto L2;
-    FUN_080a7d3c_v(t1, 0, F(a1, 4, int));
-L2:
+    if (t1 != 0)
+        FUN_080a7d3c_v(t1, 0, F(a1, 4, int));
     return t1;
 }

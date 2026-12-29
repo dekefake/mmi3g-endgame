@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN11CFeatureRefC1EP12CFeatureNode=0x08e5ac24 _Znwj=0x0807e738 _ZN7CFDNodeC1EP7CBareFDRK11CFeatureRefPKvPS_=0x08e6e32c _ZN10CArcCursorC1EP16CConstituentNode=0x08e6552c */
+/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _Znwj=0x0807e738 _ZN7CFDNodeC1EP7CBareFDRK11CFeatureRefPKvPS_=0x08e6e32c _ZN10CArcCursorC1EP16CConstituentNode=0x08e6552c */
 #include "CPatternType.h"
 
 extern const char sourceFileExtFD[] __asm__("s_0986e0d4");

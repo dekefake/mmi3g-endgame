@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _ZN4CArcD1Ev=0x08e732cc _ZN4CArcD0Ev=0x08e73338 _ZN4CArcC1EPK9CHBStringP10CFufObject=0x08e7326c _ZN8CFufNodeC2Ev=0x08e5c0e4 _ZN8CFufNodeD2Ev=0x08e72088 _ZN8CArcListC1Ev=0x08e727a8 _ZN8CArcListD1Ev=0x08e72778 _ZTV4CArc=0x0986e90c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CCurNodeC1Ev=0x08e70ffc _ZN8CCurNodeC1EPK9CHBString=0x08e71034 _ZTV8CCurNode=0x0986d56c _ZN8CKeyNodeC2EPK9CHBString=0x08e73070 _ZdlPv=0x0807e414 _ZN8CKeyNodeD2Ev=0x08e72088 _ZThn8_N4CArcD1Ev=0x08e732c0 _ZThn8_N4CArcD0Ev=0x08e7332c */
+/* asmtree-syms: _ZN4CArcD1Ev=0x08e732cc _ZN4CArcD0Ev=0x08e73338 _ZN4CArcC1EPK9CHBStringP10CFufObject=0x08e7326c _ZN8CFufNodeC2Ev=0x08e5c0e4 _ZN8CFufNodeD2Ev=0x08e72088 _ZN8CArcListC1Ev=0x08e727a8 _ZN8CArcListD1Ev=0x08e72778 _ZTV4CArc=0x0986e90c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CCurNodeC1Ev=0x08e70ffc _ZN8CCurNodeC1EPK9CHBString=0x08e71034 _ZTV8CCurNode=0x0986d56c _ZN8CKeyNodeC2EPK9CHBString=0x08e73070 _ZdlPv=0x0807e414 _ZThn8_N4CArcD1Ev=0x08e732c0 _ZThn8_N4CArcD0Ev=0x08e7332c */
 #include "CArc.h"
 
 extern const char sourceFileArc[] __asm__("s_0986e8f8");

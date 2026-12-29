@@ -2,7 +2,6 @@
 #define CHBMUTEX_HPP
 
 #include <pthread.h>
-#include "framework/core/base/HBTypes.h"
 #include "framework/core/oswrapper/HBMutexAccess.hpp"
 
 class CHBMutex

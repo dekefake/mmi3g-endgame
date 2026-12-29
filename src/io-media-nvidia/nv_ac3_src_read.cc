@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __udivdi3=0x08045bac __udivdi3_i4=0x08045bac */
+/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __udivdi3_i4=0x08045bac */
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 void *memcpy(void *d, const void *s, unsigned n);
@@ -121,14 +121,14 @@ bool nv_ac3_src_read(NvAud *s)
         r = s->o.sink->vt->deliver(s->o.sink, s->o.ptr.get());
         if (r == (int)0x80000012) {
             ret = false;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             s->o.ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
         s->o.ptr.release();
     }
@@ -142,13 +142,13 @@ bool nv_ac3_src_read(NvAud *s)
                 s->o.sink->vt->done(s->o.sink);
                 nv_src_notify(s, 0);
                 ret = true;
-                goto out;
+                return ret;
             }
             if (NV_FAILED(r)) {
                 s->o.sink->vt->fail(s->o.sink, r);
                 nv_src_notify(s, 0);
                 ret = true;
-                goto out;
+                return ret;
             }
             if (!(s->rate < 0.0)) {
                 unsigned long long cur;
@@ -157,20 +157,20 @@ bool nv_ac3_src_read(NvAud *s)
                     s->o.sink->vt->fail(s->o.sink, r);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
                 r = nv_ev_seek(s->o.ev, cur + s->blk.hdr.size - 8);
                 if (r == (int)0x8000001c) {
                     s->o.sink->vt->done(s->o.sink);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
                 if (NV_FAILED(r)) {
                     s->o.sink->vt->done(s->o.sink);
                     nv_src_notify(s, 0);
                     ret = true;
-                    goto out;
+                    return ret;
                 }
             }
             s->o.skip--;
@@ -180,13 +180,13 @@ bool nv_ac3_src_read(NvAud *s)
             s->o.sink->vt->done(s->o.sink);
             nv_src_notify(s, 0);
             ret = true;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             ret = true;
-            goto out;
+            return ret;
         }
         s->blk.synced = 1;
         if (--s->o.cnt == 0) {
@@ -200,18 +200,18 @@ bool nv_ac3_src_read(NvAud *s)
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     r = nv_queue_get(s->queue, &s->o.ptr, s->blk.hdr.size);
     if (r == (int)0x80000012) {
         ret = false;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     memcpy(s->o.ptr->data, s->blk.hdr.raw, 8);
     s->blk.synced = 0;
@@ -222,19 +222,18 @@ bool nv_ac3_src_read(NvAud *s)
         nv_src_notify(s, 0);
         s->o.ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         s->o.ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     s->o.ptr->len = got + 8;
     s->o.ptr->t0 = (pos - 8) / s->blk.hdr.size * 1536 * 90000 / s->blk.hdr.freq;
     s->o.ptr->t1 = pos - 8;
     ret = true;
-out:
     return ret;
 }

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: __udivdi3_i4=0x08045bac memcpy=0x0804524c */
+/* asmtree-syms: __udivdi3_i4=0x08045bac */
 typedef unsigned u32;
 typedef unsigned long long u64;
 

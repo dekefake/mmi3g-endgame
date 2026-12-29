@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: memcpy=0x0804524c memset=0x08045954 */
+/* asmtree-syms: memcpy=0x0804524c */
 extern "C" void *memset(void *d, int c, unsigned int n);
 
 struct nvma_rect {

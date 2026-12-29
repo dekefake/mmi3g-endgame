@@ -84,9 +84,8 @@ void PB_GcfMsgMgr_FinishBgDlCB(struct BgDownloadCtx *ctx, int reason)
             }
             mode = Phonebook_GetControlMode(ctx->pb);
             if ((found == 1 & ctx->pb->fb4 == 1) && mode == 2) {
-                __typeof__(PB_Availability_EventV2) *f = PB_Availability_EventV2;
-                f(ctx->pb, 0);
-                f(ctx->pb, 1);
+                PB_Availability_EventV2(ctx->pb, 0);
+                PB_Availability_EventV2(ctx->pb, 1);
             }
         } else if (reason == 2)
             CDispatcher_SendInfo2Router(ctx->pb->owner, "PB_GcfMsgMgr_FinishBgDlCB(), aborted.");

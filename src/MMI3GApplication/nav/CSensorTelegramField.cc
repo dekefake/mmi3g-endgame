@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
-/* asmtree-syms: __fpscr_values=0x09a61230 __assert=0x0804cd20 memcpy=0x08049910 */
+/* asmtree-syms: __assert=0x0804cd20 memcpy=0x08049910 */
 extern "C" {
 void __assert(const char *condition, const char *file, int line, const char *function);
 void *memcpy(void *target, const void *source, unsigned size);

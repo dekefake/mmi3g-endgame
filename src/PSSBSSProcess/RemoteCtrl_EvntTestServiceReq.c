@@ -13,15 +13,14 @@ void *RemoteCtrl_GetGcfStruct(struct GcfSrv *c, const char *name) __asm__("FUN_0
 int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, void *gcf) __asm__("FUN_080fd3e0");
 int RemoteCtrl_EvntTestServiceReq(void *handle, void *msg) __asm__("FUN_080ffe40");
 
-int RemoteCtrl_EvntTestServiceReq(void *handle, void *msg0)
+int RemoteCtrl_EvntTestServiceReq(void *handle, void *msg)
 {
-    register void *msg __asm__("r9") = msg0;
     int failed = 0;
     struct GcfSrv *c;
     const char *addr = 0;
     const char *service = 0;
     char instance[20];
-    register void *gcf __asm__("r11");
+    void *gcf;
 
     if (handle == 0) {
         failed = 1;
@@ -62,8 +61,12 @@ int RemoteCtrl_EvntTestServiceReq(void *handle, void *msg0)
                 }
             }
             if (failed != 1) {
-                if (GCFStruct_AppendStringFV(gcf, "address", addr) != 0
-                    || GCFStruct_AppendStringFV(gcf, "service", service) != 0) {
+                if (GCFStruct_AppendStringFV(gcf, "address", addr) != 0) {
+                    if (c != 0)
+                        CDispatcher_SendError2Router(c->owner,
+                            "RemoteCtrl_EvntTestServiceReq: Not able to add item to message!");
+                    failed = 1;
+                } else if (GCFStruct_AppendStringFV(gcf, "service", service) != 0) {
                     if (c != 0)
                         CDispatcher_SendError2Router(c->owner,
                             "RemoteCtrl_EvntTestServiceReq: Not able to add item to message!");

@@ -9,9 +9,9 @@ int DsrPhase_2611(int a0)
 {
     int t1, t2;
     t1 = internStarRec_PAL_calloc(240, 1);
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t2 = 0;
-        goto L2;
+        return t2;
     }
     F(t1, 168, int) = a0;
     F(t1, 0, int) = 0;
@@ -21,6 +21,5 @@ int DsrPhase_2611(int a0)
     F(t1, 4, int) = 0;
     F((236 + t1), 0, int) = 0;
     t2 = t1;
-L2:
     return t2;
 }

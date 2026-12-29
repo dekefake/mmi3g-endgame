@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZN14CHBTraceStreamC1Ev=0x08050cc4 _ZN14CHBTraceStreamD1Ev=0x08050cf8 _ZN15CHBTraceMessageC1Eiij=0x08050d38 _ZN15CHBTraceMessageD1Ev=0x08050d1c */
+/* asmtree-syms: _ZN15CHBTraceMessageC1Eiij=0x08050d38 _ZN15CHBTraceMessageD1Ev=0x08050d1c */
 #include "CHBTraceStream.h"
 
 extern "C" void *memset(void *dst, int c, unsigned n);

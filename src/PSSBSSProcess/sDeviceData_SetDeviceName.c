@@ -14,9 +14,8 @@ char *StarRec_PAL_strncat(char *dst, const char *src, unsigned int n) __asm__("S
 
 int sDeviceData_SetDeviceName(struct DD *m, unsigned int len, char *name) __asm__("FUN_0807e0d0");
 
-int sDeviceData_SetDeviceName(struct DD *m, unsigned int len0, char *name)
+int sDeviceData_SetDeviceName(struct DD *m, const unsigned int len, char *name)
 {
-    register unsigned int len __asm__("r11") = len0;
     int ret = 1;
 
     if (m == 0)

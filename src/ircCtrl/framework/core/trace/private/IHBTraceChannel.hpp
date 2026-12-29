@@ -1,7 +1,6 @@
 #ifndef IHBTRACECHANNEL_HPP
 #define IHBTRACECHANNEL_HPP
 
-#include "framework/core/base/HBTypes.h"
 
 class CHBTraceMessageData;
 

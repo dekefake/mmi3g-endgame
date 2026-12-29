@@ -19,22 +19,18 @@ int Srec_130(int v0, int v4)
     int v28;
     v12 = ((struct o76_l *)(*(int *)((struct o40_l *)v4)->f))->f;
     v28 = 0;
-    if (v0 >= 0) {
+    if (v0 >= 0)
         return v0;
-    }
     v0 = (v0 * -1);
     v8 = ((*(int *)((struct o48_l *)v4)->f + (v0 * 8)) + -8);
     v16 = *(int *)v8;
     v20 = ((struct o4_l *)((struct o4_l *)v8)->f)->f;
     v24 = ((struct o4_l *)v8)->f;
-L80c166a:
-    if ((bitarray_tst(v24, v28) == 0) && ((unsigned)v28 < (unsigned)v20)) {
+    while ((bitarray_tst(v24, v28) == 0) && ((unsigned)v28 < (unsigned)v20)) {
         v28 = (v28 + 1);
         v16 = ((struct o8_l *)(int)((struct s12 *)v12 + v16))->f;
-        goto L80c166a;
     }
-    if ((unsigned)v28 < (unsigned)v20) {
+    if ((unsigned)v28 < (unsigned)v20)
         return v16;
-    }
     return 0;
 }

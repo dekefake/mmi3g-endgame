@@ -36,8 +36,8 @@ int obex_nextTag(struct obex *o, struct obex_tag *t)
     p = o->tcur;
     n = o->tleft;
     if (p == 0) {
-        p = (const unsigned char *)o->ch.f4;
         n = o->ch.f14;
+        p = (const unsigned char *)o->ch.f4;
     }
     while (n != 0) {
         switch (o->tstate) {
@@ -87,7 +87,6 @@ int obex_nextTag(struct obex *o, struct obex_tag *t)
     }
     p = 0;
 out:
-    __asm__ ("" : : "r" (o));
     o->tcur = p;
     o->tleft = n;
     obex_unlock();

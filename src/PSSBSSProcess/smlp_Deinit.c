@@ -15,20 +15,19 @@ struct smlp {
 
 int MsgQ_DeInit(void *q) __asm__("FUN_081594e0");
 int Lock_DeInit(void *lock) __asm__("FUN_08104ee8");
-int smlp_Deinit(struct smlp *h) __asm__("FUN_080b1cc8");
+int smlp_Deinit(void *h) __asm__("FUN_080b1cc8");
 
-int smlp_Deinit(struct smlp *h)
+int smlp_Deinit(void *h)
 {
+    struct smlp *s = 0;
+
     if (!h)
         return 4;
-    {
-        register struct smlp *s __asm__ ("r8") = h;
-
-        if (h != h->self)
-            return 3;
-        MsgQ_DeInit(s->msgq);
-        s->self = 0;
-        Lock_DeInit(s->lock);
-    }
+    s = h;
+    if (h != s->self)
+        return 3;
+    MsgQ_DeInit(s->msgq);
+    s->self = 0;
+    Lock_DeInit(s->lock);
     return 0;
 }

@@ -126,6 +126,7 @@ void wbxml_Repeat(void *arg)
 void wbxml_Step(void)
 {
     struct wbxml *t = wbxml_g.cur;
+    struct wbxml *c;
 
     if (t->level == 0xff)
         wbxml_Repeat(0);
@@ -134,12 +135,9 @@ void wbxml_Step(void)
         return;
     } else
         t->frames[t->sp].fn(t->frames[t->sp].arg);
-    {
-        struct wbxml *c = wbxml_g.cur;
-
-        if (c->state == 3 && !(c->flags & 2) && c->frames[c->sp].level == c->level)
-            wbxml_Pop();
-    }
+    c = wbxml_g.cur;
+    if (c->state == 3 && !(c->flags & 2) && c->frames[c->sp].level == c->level)
+        wbxml_Pop();
 }
 
 void wbxml_Token(unsigned char c)

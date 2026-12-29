@@ -1,29 +1,20 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:    _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZTVN3Ndr11INdrChannelE=0x0992e738 _ZN3Ndr11INdrChannelD0Ev=0x08f5397c _ZTV7CNdrLog=0x0992f3e0 _ZN7CNdrLogD0Ev=0x08f57000 _ZTVN3Ndr14CNdrConnectionE=0x0992f744 _ZN3Ndr14CNdrConnectionD0Ev=0x08f5885c */
+#pragma interface
 
-void d08f5397c(void *) __asm__("FUN_0807e414");
-void f08f5397c(int *self) __asm__("FUN_08f5397c");
-void f08f5397c(int *self)
-{
-    register int v __asm__("r0") = 0x992e740;
-    *self = v;
-    d08f5397c(self);
+namespace Ndr {
+struct INdrChannel {
+    virtual ~INdrChannel();
+};
+INdrChannel::~INdrChannel() {}
+
+struct CNdrConnection {
+    virtual ~CNdrConnection();
+};
+CNdrConnection::~CNdrConnection() {}
 }
 
-void d08f57000(void *) __asm__("FUN_0807e414");
-void f08f57000(int *self) __asm__("FUN_08f57000");
-void f08f57000(int *self)
-{
-    register int v __asm__("r0") = 0x992f3e8;
-    *self = v;
-    d08f57000(self);
-}
-
-void d08f5885c(void *) __asm__("FUN_0807e414");
-void f08f5885c(int *self) __asm__("FUN_08f5885c");
-void f08f5885c(int *self)
-{
-    register int v __asm__("r0") = 0x992f74c;
-    *self = v;
-    d08f5885c(self);
-}
+struct CNdrLog {
+    virtual ~CNdrLog();
+};
+CNdrLog::~CNdrLog() {}
