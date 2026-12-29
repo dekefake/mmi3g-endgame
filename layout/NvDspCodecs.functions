@@ -113,7 +113,7 @@
 807a723c 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_slot_lookup
 807a72a4 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_init_by_type
 807a7580 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_exit_by_type
-807a7860 104 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .gap=_ac3dec_check_frame_size --symdebug:none -o2
+807a7860 104 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_check_frame_size --symdebug:none -o2
 807a7964 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_channel_layout --symdebug:none -o2
 807a7acc 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_create --symdebug:none -o2
 807a7c34 4cc src/NvDspCodecs/wrappers/ac3dec_wrapper.c .gap=_ac3dec_setup --symdebug:none -o2

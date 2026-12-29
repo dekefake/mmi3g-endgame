@@ -108,18 +108,20 @@ int ac3dec_delete(Codec *codec);
 
 int ac3dec_check_frame_size(Codec *codec, unsigned *consumed, unsigned available, unsigned frame_words, int error)
 {
+    unsigned size = frame_words * 2;
+
     if (error) {
-        *consumed += MIN(available, MAX(frame_words * 2, AC3_MIN_SKIP));
+        *consumed += MIN(available, MAX(size, AC3_MIN_SKIP));
         return 1;
     }
     if (frame_words <= AC3_MIN_FRAME_WORDS || frame_words > AC3_MAX_FRAME_WORDS) {
-        if (frame_words - 1 < AC3_MAX_FRAME_WORDS)
-            *consumed += MIN(available, MAX(frame_words * 2, AC3_MIN_SKIP));
-        else
+        if (frame_words == 0 || frame_words > AC3_MAX_FRAME_WORDS)
             *consumed = MIN(codec->inBufRemaining, AC3_MAX_FRAME_WORDS * 2);
+        else
+            *consumed += MIN(available, MAX(size, AC3_MIN_SKIP));
         return 1;
     }
-    if (frame_words * 2 > available) {
+    if (size > available) {
         if (codec->end_of_stream == 1)
             *consumed = codec->inBufRemaining;
         return 1;
