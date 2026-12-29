@@ -333,7 +333,6 @@
 8085f164 cd src/NvDspCodecs/main/main_strings.c
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
-8085f4e3 47 src/NvDspCodecs/monitor/test_decoder_strings.c
 8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
 8085f5aa 36 src/NvDspCodecs/monitor/test_encoder_strings.c
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c

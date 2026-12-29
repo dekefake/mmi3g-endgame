@@ -2,6 +2,7 @@
 0001ec00 interrupt_vectors
 0001ee00 int4_isr
 0001f080 int5_isr
+0001f62c var_0001f62c
 80014fa0 wmapro_control
 800153a0 wmapro_process
 80015f00 wmapro_alg_init
@@ -228,6 +229,8 @@
 807aab54 testdec_message_handler
 807ab320 testdec_alloc
 807ab584 testdec_free
+807ab628 testdec_check_block
+807ab7d8 testdec_fetch_bitstream
 807ab8d4 testdec_task
 807ac1e0 wmvdec_init
 807ac358 wmvdec_exit
@@ -690,6 +693,7 @@
 807d9c20 mpeg2_alg_num_alloc
 807d9c40 _trunc
 807d9c60 clamped_norm
+80817788 var_80817788
 8081b4a4 var_8081b4a4
 8081bf20 mcasp_md_fxns
 8081bf44 av_shared_clock
@@ -906,6 +910,8 @@
 8097aca0 HWI_disable
 8097acb8 HWI_enable
 8097accc HWI_restore
+8097ad80 fn_8097ad80
+8097ae00 fn_8097ae00
 8097ae80 IOM_mdNotImpl
 8097aea0 fn_8097aea0
 8097aee0 fn_8097aee0

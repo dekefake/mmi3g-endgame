@@ -2,13 +2,6 @@
 #include <assert.h>
 #include "codec.h"
 
-#define CODEC_STEP(codec, number) \
-    { \
-        (codec)->status.bytes_left = (codec)->bytes_left; \
-        (codec)->status.step = (number); \
-        debug_status_update(&(codec)->status); \
-    }
-
 #define CODEC_COMMAND(codec, number) \
     { \
         (codec)->status.command = (number); \

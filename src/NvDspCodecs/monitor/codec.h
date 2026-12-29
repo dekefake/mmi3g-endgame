@@ -65,6 +65,13 @@ enum {
 
 #define PACKET_HEADER_SIZE 8
 
+#define CODEC_STEP(codec, number) \
+    { \
+        (codec)->status.bytes_left = (codec)->bytes_left; \
+        (codec)->status.step = (number); \
+        debug_status_update(&(codec)->status); \
+    }
+
 typedef struct TimeEvent {
     QUE_Elem link;
     U32 low;
@@ -134,6 +141,13 @@ typedef struct CodecBase {
     QUE_Handle commands;
     U8 unknown_44[20];
 } CodecBase;
+
+struct TransferChannel {
+    U8 unknown_0[232];
+    SEM_Handle semaphore;
+    U8 unknown_236[12];
+    U32 digest_errors;
+};
 
 struct Codec {
     CodecBase base;
@@ -232,6 +246,7 @@ extern int transfer_channel_bytes_available(TransferChannel *channel, U32 *bytes
 extern int transfer_channel_request(TransferChannel *channel, U32 size, U32 ticks);
 extern int transfer_channel_flush(TransferChannel *channel);
 extern int transfer_channel_space_available(TransferChannel *channel, U32 *bytes);
+extern int transfer_channel_request_untimed(TransferChannel *channel, U32 size);
 extern int transfer_channel_request_space(TransferChannel *channel, U32 size);
 
 extern int fn_80774800(AudioChannel *channel, int enable);
