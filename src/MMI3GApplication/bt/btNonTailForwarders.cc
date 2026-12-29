@@ -10,16 +10,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08484a8c");
 };
 
-class CBtNosibBase {
-public:
-    void call(int b, int c, int d) __asm__("FUN_08484a8c");
-};
-
-class CBtNosibForwarder_2 : public CBtNosibBase {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_084859b4");
-};
-
 class L08f89efc {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08f89efc");
@@ -42,11 +32,6 @@ public:
 void CBtNosibForwarder::forward(int b, int c, int d)
 {
     L08484938::destroy(b, c, d);
-}
-
-void CBtNosibForwarder_2::forward(int b, int c, int d)
-{
-    CBtNosibBase::call(b, c, d);
 }
 
 void CBtNosibForwarder_3::forward(int b, int c, int d)

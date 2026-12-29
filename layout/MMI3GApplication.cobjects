@@ -20454,6 +20454,7 @@ split src/MMI3GApplication/waveplayer/waveplayerThisForwarders.cc
 split src/MMI3GApplication/addressbook/addressbookNonTailForwarders.cc
 split src/MMI3GApplication/audio/audioNonTailForwarders.cc
 split src/MMI3GApplication/bt/btNonTailForwarders.cc
+split src/MMI3GApplication/bt/SRequestMap_dtor.cc
 split src/MMI3GApplication/diag/diagNonTailForwarders.cc
 split src/MMI3GApplication/display/displayNonTailForwarders.cc
 split src/MMI3GApplication/dsi/dsiNonTailForwarders.cc

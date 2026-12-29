@@ -9,14 +9,23 @@ public:
     void unregisterClient() __asm__("FUN_0902a4d0");
 };
 
+class CNavTarget_25 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_085933b4");
+    char m_0;
+};
+
 class CSPHNavAudiNG3Impl {
 public:
     void registerErrors() __asm__("FUN_0856f7c8");
     void unregisterErrors() __asm__("FUN_0856f7fc");
+    int invoke(int b, int c, int d) __asm__("FUN_08571ae8");
 
 private:
     char m_0[20];
     CErrorMemoryClient *m_client;
+    int m_24[793];
+    CNavTarget_25 m_target;
 };
 
 void CSPHNavAudiNG3Impl::registerErrors()
@@ -33,4 +42,9 @@ void CSPHNavAudiNG3Impl::unregisterErrors()
         hbAssertFailed(205, s_file);
     else
         m_client->unregisterClient();
+}
+
+int CSPHNavAudiNG3Impl::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
 }
