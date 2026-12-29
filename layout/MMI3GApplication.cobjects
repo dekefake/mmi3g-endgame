@@ -17729,3 +17729,16 @@ split src/MMI3GApplication/telephony/CTelephonyEntryOperations.cc
 split src/MMI3GApplication/tmc/CTmcEntryOperations.cc
 split src/MMI3GApplication/tuner/CTunerObjectOperations.cc
 split src/MMI3GApplication/tuner/CTunerSettersMembers.cc
+split src/MMI3GApplication/audio/CAudioObjectOperations.cc
+split src/MMI3GApplication/most/CMostConstructorsMethods.cc
+split src/MMI3GApplication/most/CMostObjectOperations.cc
+split src/MMI3GApplication/most/CMostConstructorsSimpleNoTailCalls.cc
+split src/MMI3GApplication/nav/CRoutePlanOperations.cc
+split src/MMI3GApplication/nav/CNavValueConstructorsNoTailCalls.cc
+split src/MMI3GApplication/swdl/CSwdlOperationsMethods.cc
+split src/MMI3GApplication/telephony/CTelephonyDataOperations.cc
+split src/MMI3GApplication/tmc/CTmcDataOperations.cc
+split src/MMI3GApplication/tuner/CTunerEntryOperations.cc
+split src/MMI3GApplication/tuner/CTunerConstructorsMethodsNoTailCalls.cc
+split src/MMI3GApplication/video/CVideoOperationsSimple.cc
+split src/MMI3GApplication/waveplayer/CWaveplayerOperationsMembers.cc
