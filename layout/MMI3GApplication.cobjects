@@ -58,6 +58,7 @@ split src/MMI3GApplication/hb/assertOwnerSet.cc
 split src/MMI3GApplication/hb/listRefAdd.cc
 split src/MMI3GApplication/hb/hbGuardHelpers.cc
 split src/MMI3GApplication/hb/hbListOwnerDtor.cc
+split src/MMI3GApplication/hb/constPayloadEventCtor.cc
 split src/MMI3GApplication/dms/sqlResultCtors.cc
 split src/MMI3GApplication/hb/stringRecordCopy.cc
 split src/MMI3GApplication/hb/callHelpers.cc
@@ -65,7 +66,6 @@ split src/MMI3GApplication/hb/streamMessageCtor.cc
 split src/MMI3GApplication/fuf/grammarLexiconCtor.cc
 split src/MMI3GApplication/mme/audioPresCtrlSubDtor.cc
 split src/MMI3GApplication/mme/mmeTraceNotify.cc
-split src/MMI3GApplication/leaf/ns2/s33_calls_nosib.c
 split src/MMI3GApplication/leaf/ns2/s34_calls.c
 split src/MMI3GApplication/leaf/ns2/s34_calls_nofp.c
 split src/MMI3GApplication/leaf/ns2/s34_calls_nosib.c

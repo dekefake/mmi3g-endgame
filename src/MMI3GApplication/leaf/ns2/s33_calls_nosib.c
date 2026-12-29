@@ -1,3 +1,0 @@
-/* asmtree-cflags: -gcc=3.3 -Os -fno-optimize-sibling-calls */
-extern char R_d_09552da0[] __asm__("d_09552da0"); int F3_FUN_08049910(int, int, int) __asm__("FUN_08049910"); void V4_FUN_08075b40(int, int, int, int) __asm__("FUN_08075b40"); int FUN_08534468(int a, int b, int c, int d) { int t2; V4_FUN_08075b40(a, b, c, d); *(int *)a = (int)R_d_09552da0; t2 = F3_FUN_08049910((a + 20), b, 16); return t2; }
-extern char R_d_09a0fb38[] __asm__("d_09a0fb38"); int F3_FUN_08049910(int, int, int) __asm__("FUN_08049910"); void V4_FUN_08075b40(int, int, int, int) __asm__("FUN_08075b40"); int FUN_0933d03c(int a, int b, int c, int d) { int t2; V4_FUN_08075b40(a, b, c, d); *(int *)a = (int)R_d_09a0fb38; t2 = F3_FUN_08049910((a + 20), b, 16); return t2; }
