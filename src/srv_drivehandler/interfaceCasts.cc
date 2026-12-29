@@ -1,16 +1,5 @@
 
 
-extern const char id0804e1fc[] __asm__("d_08080600");
-void *baseCast0804e1fc(void *self, const void *id) __asm__("FUN_0804ecc4");
-void *cast0804e1fc(void *self, const void *id) __asm__("FUN_0804e1fc");
-
-void *cast0804e1fc(void *self, const void *id)
-{
-    if (id == id0804e1fc)
-        return self;
-    return baseCast0804e1fc(self, id);
-}
-
 extern const char id0806385c[] __asm__("d_08080980");
 void *baseCast0806385c(void *self, const void *id) __asm__("FUN_08071234");
 void *cast0806385c(void *self, const void *id) __asm__("FUN_0806385c");
