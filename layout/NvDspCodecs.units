@@ -265,7 +265,6 @@
 8085c680 80 src/NvDspCodecs/dts/dts_bit_rates.c
 8085c7c0 60 src/NvDspCodecs/dts/dts_block_code_quant.c
 8085c820 20 src/NvDspCodecs/dts/dts_block_code_bits.c
-8085c840 64 src/NvDspCodecs/aac/aac_version_string.c
 8085c8a8 10 src/NvDspCodecs/aac/aac_pow2_quarter_q27.c
 8085c8b8 64 src/NvDspCodecs/mpeg2/mpeg2_version_string.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c

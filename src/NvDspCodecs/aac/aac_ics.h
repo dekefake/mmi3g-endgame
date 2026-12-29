@@ -23,15 +23,52 @@ typedef struct {
 } AacIcsInfo;
 
 typedef struct {
-    short core_length;
-    short extension_length;
+    int sampling_rate;
     short long_sfb_count;
     short short_sfb_count;
 } AacRateInfo;
 
 typedef struct {
-    char unknown_0[828];
+    unsigned int code;
+    int index;
+} AacScalefactorCode;
+
+typedef struct {
+    unsigned short dimension;
+    unsigned short value_bits;
+    unsigned short signed_lav;
+    unsigned short codebook;
+} AacCodebookInfo;
+
+typedef struct {
+    short long_offsets_96[42];
+    short short_offsets_96[13];
+    short long_offsets_64[48];
+    short short_offsets_64[13];
+    short long_offsets_48[50];
+    short short_offsets_48[15];
+    short long_offsets_32[52];
+    short long_offsets_24[48];
+    short short_offsets_24[16];
+    short long_offsets_16[44];
+    short short_offsets_16[16];
+    short long_offsets_8[41];
+    short short_offsets_8[16];
     AacRateInfo rates[AAC_SAMPLING_RATES];
+    char codebook_1[81];
+    char codebook_2[82];
+    char codebook_3[82];
+    char codebook_4[82];
+    char codebook_5[82];
+    char codebook_6[82];
+    char codebook_7[65];
+    char codebook_8[65];
+    char codebook_9[170];
+    char codebook_10[170];
+    char codebook_11[289][2];
+    unsigned int scalefactor_code_counts[21];
+    AacScalefactorCode scalefactor_codes[121];
+    AacCodebookInfo codebooks[13];
 } AacSectionTables;
 
 typedef struct {
@@ -51,12 +88,15 @@ typedef struct {
 typedef struct {
     const AacDecodeTables *decode;
     const AacSectionTables *section;
-    char *filterbank;
+    const char *filterbank;
     const short *long_offsets[AAC_SAMPLING_RATES];
     const short *short_offsets[AAC_SAMPLING_RATES];
+    const char *codebooks[13];
 } AacTables;
 
 int aac_get_bits(AacBitBuffer *buffer, int count);
+void aac_byte_align(AacBitBuffer *buffer, int *start);
+void aac_skip_data_stream(AacBitBuffer *buffer, int *start);
 
 int aac_is_long_block(const AacIcsInfo *ics);
 void aac_ics_init(AacIcsInfo *ics, const void *stream);
