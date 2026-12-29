@@ -1,38 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_loadToVideoMemoryTrace=0x08d10948 _GLOBAL__I_loadToVideoMemoryTrace=0x08d1092c _Z41__static_initialization_and_destruction_0ii=0x08d10828 _ZGVN12CScreenPointIiE4nullE=0x09a6c50c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN12CScreenPointIiE4nullE=0x09a6c514 loadToVideoMemoryTrace=0x09d0cb78 renderAlphaTrace=0x09d0cb60 renderTrace=0x09d0cb6c */
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char loadToVideoMemoryTraceName[] __asm__("s_098305d0");
+extern const char renderTraceName[] __asm__("s_09830608");
+extern const char renderAlphaTraceName[] __asm__("s_09830634");
 
-extern const CHBTraceInfo traceLoadToVideoMemory __asm__("d_09d0cb78");
-extern const char textLoadToVideoMemory[] __asm__("s_098305d0");
-extern const CHBTraceInfo traceRender __asm__("d_09d0cb6c");
-extern const char textRender[] __asm__("s_09830608");
-extern const CHBTraceInfo traceRenderAlpha __asm__("d_09d0cb60");
-extern const char textRenderAlpha[] __asm__("s_09830634");
-
-void staticInitGGRImageQnx(int initialize, int priority) __asm__("FUN_08d10828");
-
-void staticInitGGRImageQnx(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceLoadToVideoMemory, textLoadToVideoMemory);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRender, textRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderAlpha, textRenderAlpha);
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullScreenPointGuard == 1) {
-            nullScreenPoint.m_first = 0;
-            nullScreenPoint.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullScreenPointGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderAlpha);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceLoadToVideoMemory);
-}
+CHBTraceInfo loadToVideoMemoryTrace(loadToVideoMemoryTraceName);
+CHBTraceInfo renderTrace(renderTraceName);
+CHBTraceInfo renderAlphaTrace(renderAlphaTraceName);
+template const CScreenPoint<int> CScreenPoint<int>::null;

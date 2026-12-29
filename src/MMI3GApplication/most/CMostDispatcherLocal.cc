@@ -13,15 +13,3 @@ public:
 CMostDispatcherLocal::~CMostDispatcherLocal()
 {
 }
-
-extern CMostDispatcherLocal mostDispatcher __asm__("d_09a6af60");
-
-void staticInitMostDispatcherLocal(int initialize, int priority) __asm__("FUN_08064110");
-
-void staticInitMostDispatcherLocal(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&mostDispatcher) CMostDispatcherLocal;
-    if (int now = priority == 0xffff && initialize == 0)
-        mostDispatcher.CMostDispatcherLocal::~CMostDispatcherLocal();
-}

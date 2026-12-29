@@ -19,15 +19,3 @@ public:
 CHBNullEventCreator::~CHBNullEventCreator()
 {
 }
-
-extern CHBNullEventCreator nullEventCreator __asm__("d_09a6b554");
-
-void staticInitHBNullEventCreator(int initialize, int priority) __asm__("FUN_0807c86c");
-
-void staticInitHBNullEventCreator(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&nullEventCreator) CHBNullEventCreator;
-    if (int now = priority == 0xffff && initialize == 0)
-        nullEventCreator.CHBNullEventCreator::~CHBNullEventCreator();
-}

@@ -6,11 +6,12 @@ symbols GCC names itself (constructors, destructors, thunks, vtables) to their F
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
 without an address are dropped as unused. A weak one below the source's first own function is the link's copy from an
 earlier object: --weak=FILE lists those apart, for addresses no other source provides; --thunks keeps only the
-this-adjusting thunks (_ZThn names of the map) of a source that exists for them; --data=ADDR is where d_ names start, --lits=FILE moves the
-literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
-addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
-sections of their own (-fdata-sections) link as objects too. --sections='.bss=ADDR .ctors=ADDR .dtors=ADDR' places the entries of
-the unit's static constructor and destructor, and its variables from ADDR on in the object of its first function. Prints
+this-adjusting thunks (_ZThn names of the map) of a source that exists for them; --data=ADDR is where d_ names start,
+--lits=FILE moves the literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels
+(tools/litresolve.py binds them), --objend=FILE lists the addresses of functions that end an original object: two zero
+bytes follow them. Variables named d_xxxxxxxx in sections of their own (-fdata-sections) link as objects too; weak ones
+are another object's copy and are dropped. --sections='.bss=ADDR .ctors=ADDR .dtors=ADDR' places the entries of the
+unit's static constructor and destructor, and its variables from ADDR on in the object of its first function. Prints
 'name file address' lines for cplace.py."""
 import os
 import re
@@ -21,6 +22,8 @@ REF = re.compile(r"\bFUN_([0-9a-f]{8})\b")
 DREF = re.compile(r"\bd_([0-9a-f]{8})\b")
 VAR = re.compile(r"^(?:\t\.global\td_\w+\n)?(\t\.section\t\.(data|bss)\.d_([0-9a-f]{8}),[^\n]*\n"
                  r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*)", re.M)
+WEAKVAR = re.compile(r"^\t\.weak\t(d_[0-9a-f]{8})\n\t\.section\t\.gnu\.linkonce\.[bd]\.\1,[^\n]*\n"
+                     r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*", re.M)
 
 
 def drop_bound_literals(text, syms):
@@ -81,6 +84,7 @@ def main():
     first = min(re.findall(r"^\t\.section\t\.text\.FUN_([0-9a-f]{8}),", text, re.M), default="")
     weak = set(re.findall(r"^\t\.section\t\.gnu\.linkonce\.t\.(FUN_[0-9a-f]{8}),", text, re.M))
     variables = []
+    text = WEAKVAR.sub("", text)
     text = VAR.sub(lambda r: variables.append(r.groups()) or "", text)
     for line in text.splitlines():
         m = SEC.match(line)

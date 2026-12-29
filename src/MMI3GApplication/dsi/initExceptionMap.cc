@@ -1,93 +1,37 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x086fbbf8 _GLOBAL__I_constructorTrace=0x086fbbdc _Z41__static_initialization_and_destruction_0ii=0x086fb9b0 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN16CDSIExceptionMapC1Ev=0x086fb584 _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c addCurrentThreadTrace=0x09cf5f2c clearCurrentThreadExceptionTrace=0x09cf5ef0 constructorTrace=0x09cf5f38 dumpTrace=0x09cf5ed8 getCurrentThreadExceptionTrace=0x09cf5f08 getCurrentThreadIdentifierTrace=0x09cf5f20 getErrorCodeTextTrace=0x09cf5ecc getThreadInfoIndexTrace=0x09cf5ee4 mutex=0x09cf5dfc removeCurrentThreadTrace=0x09cf5f14 s_exceptionMap=0x09cf5e04 setCurrentThreadExceptionTrace=0x09cf5efc */
+#include "CHBTraceInfo.h"
+#include "CHBMutex.h"
 
-struct CHBMutex;
-struct CDSIExceptionMap;
+class CDSIExceptionMap {
+public:
+    CDSIExceptionMap();
+    ~CDSIExceptionMap() {}
 
-extern const CHBTraceInfo s_constructorTrace __asm__("d_09cf5f38");
-extern const char s_constructor[] __asm__("s_095d4428");
-extern const CHBTraceInfo s_addCurrentThreadTrace __asm__("d_09cf5f2c");
-extern const char s_addCurrentThread[] __asm__("s_095d4454");
-extern const CHBTraceInfo s_identifierTrace __asm__("d_09cf5f20");
-extern const char s_identifier[] __asm__("s_095d4484");
-extern const CHBTraceInfo s_removeCurrentThreadTrace __asm__("d_09cf5f14");
-extern const char s_removeCurrentThread[] __asm__("s_095d44bc");
-extern const CHBTraceInfo s_exceptionTrace __asm__("d_09cf5f08");
-extern const char s_exception[] __asm__("s_095d44f0");
-extern const CHBTraceInfo s_setExceptionTrace __asm__("d_09cf5efc");
-extern const char s_setException[] __asm__("s_095d4528");
-extern const CHBTraceInfo s_clearExceptionTrace __asm__("d_09cf5ef0");
-extern const char s_clearException[] __asm__("s_095d4560");
-extern const CHBTraceInfo s_threadInfoIndexTrace __asm__("d_09cf5ee4");
-extern const char s_threadInfoIndex[] __asm__("s_095d459c");
-extern const CHBTraceInfo s_dumpTrace __asm__("d_09cf5ed8");
-extern const char s_dump[] __asm__("s_095d45cc");
-extern const CHBTraceInfo s_errorCodeTextTrace __asm__("d_09cf5ecc");
-extern const char s_errorCodeText[] __asm__("s_095d45f0");
-extern CDSIExceptionMap s_exceptionMap __asm__("d_09cf5e04");
-extern CHBMutex s_mapMutex __asm__("d_09cf5dfc");
+private:
+    int m_data[50];
+};
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void createExceptionMap(CDSIExceptionMap *map) __asm__("FUN_086fb584");
-void createMutex(CHBMutex *mutex) __asm__("FUN_08081b74");
-void destroyMutex(CHBMutex *mutex) __asm__("FUN_08081b8c");
-void initExceptionMap(int initialize, int priority) __asm__("FUN_086fb9b0");
+extern const char constructorTraceName[] __asm__("s_095d4428");
+extern const char addCurrentThreadTraceName[] __asm__("s_095d4454");
+extern const char getCurrentThreadIdentifierTraceName[] __asm__("s_095d4484");
+extern const char removeCurrentThreadTraceName[] __asm__("s_095d44bc");
+extern const char getCurrentThreadExceptionTraceName[] __asm__("s_095d44f0");
+extern const char setCurrentThreadExceptionTraceName[] __asm__("s_095d4528");
+extern const char clearCurrentThreadExceptionTraceName[] __asm__("s_095d4560");
+extern const char getThreadInfoIndexTraceName[] __asm__("s_095d459c");
+extern const char dumpTraceName[] __asm__("s_095d45cc");
+extern const char getErrorCodeTextTraceName[] __asm__("s_095d45f0");
 
-void initExceptionMap(int initialize, int priority)
-{
-    int k = 0xffff;
-    int isActive;
-    int isLast;
-    isActive = priority == k && initialize == 1;
-    if (int c = isActive)
-        traceInfoInit(&s_constructorTrace, s_constructor);
-    if (int c = isActive)
-        traceInfoInit(&s_addCurrentThreadTrace, s_addCurrentThread);
-    if (int c = isActive)
-        traceInfoInit(&s_identifierTrace, s_identifier);
-    if (int c = isActive)
-        traceInfoInit(&s_removeCurrentThreadTrace, s_removeCurrentThread);
-    if (int c = isActive)
-        traceInfoInit(&s_exceptionTrace, s_exception);
-    if (int c = isActive)
-        traceInfoInit(&s_setExceptionTrace, s_setException);
-    if (int c = isActive)
-        traceInfoInit(&s_clearExceptionTrace, s_clearException);
-    if (int c = isActive)
-        traceInfoInit(&s_threadInfoIndexTrace, s_threadInfoIndex);
-    if (int c = isActive)
-        traceInfoInit(&s_dumpTrace, s_dump);
-    if (int c = isActive)
-        traceInfoInit(&s_errorCodeTextTrace, s_errorCodeText);
-    isActive = priority == k && initialize == 1;
-    if (int c = isActive)
-        createExceptionMap(&s_exceptionMap);
-    if (int c = isActive)
-        createMutex(&s_mapMutex);
-    isActive = priority == k && initialize == 0;
-    if (int c = isActive)
-        destroyMutex(&s_mapMutex);
-    if (int c = isActive)
-        traceInfoFini(&s_errorCodeTextTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_dumpTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_threadInfoIndexTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_clearExceptionTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_setExceptionTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_exceptionTrace);
-    if (int c = isActive)
-        traceInfoFini(&s_removeCurrentThreadTrace);
-    isLast = priority == k && initialize == 0;
-    if (int c = isLast)
-        traceInfoFini(&s_identifierTrace);
-    if (int c = isLast)
-        traceInfoFini(&s_addCurrentThreadTrace);
-    isActive = priority == k && initialize == 0;
-    if (int c = isActive)
-        traceInfoFini(&s_constructorTrace);
-}
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo addCurrentThreadTrace(addCurrentThreadTraceName);
+CHBTraceInfo getCurrentThreadIdentifierTrace(getCurrentThreadIdentifierTraceName);
+CHBTraceInfo removeCurrentThreadTrace(removeCurrentThreadTraceName);
+CHBTraceInfo getCurrentThreadExceptionTrace(getCurrentThreadExceptionTraceName);
+CHBTraceInfo setCurrentThreadExceptionTrace(setCurrentThreadExceptionTraceName);
+CHBTraceInfo clearCurrentThreadExceptionTrace(clearCurrentThreadExceptionTraceName);
+CHBTraceInfo getThreadInfoIndexTrace(getThreadInfoIndexTraceName);
+CHBTraceInfo dumpTrace(dumpTraceName);
+CHBTraceInfo getErrorCodeTextTrace(getErrorCodeTextTraceName);
+CDSIExceptionMap s_exceptionMap;
+CHBMutex mutex;

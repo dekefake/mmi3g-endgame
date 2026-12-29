@@ -1,203 +1,88 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-struct STraceInfo;
-struct SRequestMap;
-struct STestCommand;
-struct STestParameter;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_callbacksTrace=0x08485f40 _GLOBAL__I_callbacksTrace=0x08485f24 _Z41__static_initialization_and_destruction_0ii=0x084859cc _ZN11SRequestMapC1Ev=0x08484aa4 _ZN11SRequestMapD1Ev=0x084859b4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 addressParameter=0x09cdcc40 addressParameter2=0x09cdcbdc callbacksTrace=0x09cdccf8 deleteDatabaseCommand=0x09cdcc08 disableBluetoothCommand=0x09cdcc88 enableBluetoothCommand=0x09cdcca4 enabled1Parameter=0x09cdcb90 enabled2Parameter=0x09cdcb70 enabled3Parameter=0x09cdcb50 enabled4Parameter=0x09cdcb30 enabled5Parameter=0x09cdcb10 getConnectionHistoryCommand=0x09cdcc6c getServiceListCommand=0x09cdcc50 getSupportedServicesCommand=0x09cdcaf4 hciCommandParameter=0x09cdcac8 removeConnectionHistoryEntryCommand=0x09cdcbec requestMap1=0x09cdccdc sendHCICommandCommand=0x09cdcad8 service1Parameter=0x09cdcba0 service2Parameter=0x09cdcb80 service3Parameter=0x09cdcb60 service4Parameter=0x09cdcb40 service5Parameter=0x09cdcb20 serviceParameter=0x09cdcbcc setEnabledServicesCommand=0x09cdcbb0 setNotificationsCommand=0x09cdccc0 storeDatabaseCommand=0x09cdcc24 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
-void initTraceInfo(STraceInfo *trace, const char *name) __asm__("FUN_080795a8");
-void initRequestMap(SRequestMap *map) __asm__("FUN_08484aa4");
-void initTestCommand(STestCommand *command, void (*callback)(), const char *name, const char *description) __asm__("FUN_0807c028");
-void initTestParameter(STestParameter *parameter, STestCommand *command, const char *name, int type) __asm__("FUN_0807b720");
-void destroyTestParameter(STestParameter *object) __asm__("FUN_0807b794");
-void destroyTestCommand(STestCommand *object) __asm__("FUN_0807c174");
-void destroyRequestMap(SRequestMap *map) __asm__("FUN_084859b4");
-void destroyTraceInfo(STraceInfo *object) __asm__("FUN_08079644");
+class SRequestMap {
+public:
+    SRequestMap();
+    ~SRequestMap();
 
-void callback1() __asm__("FUN_084858d4");
-void callback2() __asm__("FUN_08485830");
-void callback3() __asm__("FUN_0848578c");
-void callback4() __asm__("FUN_084856e8");
-void callback5() __asm__("FUN_084855e4");
-void callback6() __asm__("FUN_08485540");
-void callback7() __asm__("FUN_0848549c");
-void callback8() __asm__("FUN_08485374");
-void callback9() __asm__("FUN_08485130");
-void callback10() __asm__("FUN_0848508c");
-void callback11() __asm__("FUN_08484fbc");
+private:
+    int m_data[7];
+};
 
-extern STraceInfo trace1 __asm__("d_09cdccf8");
-extern const char s_095215ac[] __asm__("s_095215ac");
-extern SRequestMap requestMap1 __asm__("d_09cdccdc");
-extern STestCommand command1 __asm__("d_09cdccc0");
-extern const char s_095215d8[] __asm__("s_095215d8");
-extern const char s_0952160c[] __asm__("s_0952160c");
-extern STestCommand command2 __asm__("d_09cdcca4");
-extern const char s_0952163c[] __asm__("s_0952163c");
-extern const char s_09521670[] __asm__("s_09521670");
-extern STestCommand command3 __asm__("d_09cdcc88");
-extern const char s_09521694[] __asm__("s_09521694");
-extern STestCommand command4 __asm__("d_09cdcc6c");
-extern const char s_095216c8[] __asm__("s_095216c8");
-extern const char s_09521700[] __asm__("s_09521700");
-extern STestCommand command5 __asm__("d_09cdcc50");
-extern const char s_09521724[] __asm__("s_09521724");
-extern const char s_09521758[] __asm__("s_09521758");
-extern STestParameter parameter1 __asm__("d_09cdcc40");
-extern const char s_09521780[] __asm__("s_09521780");
-extern STestCommand command6 __asm__("d_09cdcc24");
-extern const char s_09521788[] __asm__("s_09521788");
-extern const char s_095217b8[] __asm__("s_095217b8");
-extern STestCommand command7 __asm__("d_09cdcc08");
-extern const char s_095217d8[] __asm__("s_095217d8");
-extern const char s_0952180c[] __asm__("s_0952180c");
-extern STestCommand command8 __asm__("d_09cdcbec");
-extern const char s_0952182c[] __asm__("s_0952182c");
-extern const char s_0952186c[] __asm__("s_0952186c");
-extern STestParameter parameter2 __asm__("d_09cdcbdc");
-extern STestParameter parameter3 __asm__("d_09cdcbcc");
-extern const char s_09521890[] __asm__("s_09521890");
-extern STestCommand command9 __asm__("d_09cdcbb0");
-extern const char s_09521898[] __asm__("s_09521898");
-extern const char s_095218d0[] __asm__("s_095218d0");
-extern STestParameter parameter4 __asm__("d_09cdcba0");
-extern const char s_095218f0[] __asm__("s_095218f0");
-extern STestParameter parameter5 __asm__("d_09cdcb90");
-extern const char s_095218fc[] __asm__("s_095218fc");
-extern STestParameter parameter6 __asm__("d_09cdcb80");
-extern const char s_09521908[] __asm__("s_09521908");
-extern STestParameter parameter7 __asm__("d_09cdcb70");
-extern const char s_09521914[] __asm__("s_09521914");
-extern STestParameter parameter8 __asm__("d_09cdcb60");
-extern const char s_09521920[] __asm__("s_09521920");
-extern STestParameter parameter9 __asm__("d_09cdcb50");
-extern const char s_0952192c[] __asm__("s_0952192c");
-extern STestParameter parameter10 __asm__("d_09cdcb40");
-extern const char s_09521938[] __asm__("s_09521938");
-extern STestParameter parameter11 __asm__("d_09cdcb30");
-extern const char s_09521944[] __asm__("s_09521944");
-extern STestParameter parameter12 __asm__("d_09cdcb20");
-extern const char s_09521950[] __asm__("s_09521950");
-extern STestParameter parameter13 __asm__("d_09cdcb10");
-extern const char s_0952195c[] __asm__("s_0952195c");
-extern STestCommand command10 __asm__("d_09cdcaf4");
-extern const char s_09521968[] __asm__("s_09521968");
-extern const char s_095219a0[] __asm__("s_095219a0");
-extern STestCommand command11 __asm__("d_09cdcad8");
-extern const char s_095219c8[] __asm__("s_095219c8");
-extern const char s_095219fc[] __asm__("s_095219fc");
-extern STestParameter parameter14 __asm__("d_09cdcac8");
-extern const char s_09521a14[] __asm__("s_09521a14");
+extern const char callbacksTraceName[] __asm__("s_095215ac");
+CHBTraceCommandHandler setNotificationsHandler __asm__("FUN_084858d4");
+extern const char setNotificationsCommandName[] __asm__("s_095215d8");
+extern const char setNotificationsCommandHelp[] __asm__("s_0952160c");
+CHBTraceCommandHandler enableBluetoothHandler __asm__("FUN_08485830");
+extern const char enableBluetoothCommandName[] __asm__("s_0952163c");
+extern const char enableBluetoothCommandHelp[] __asm__("s_09521670");
+CHBTraceCommandHandler disableBluetoothHandler __asm__("FUN_0848578c");
+extern const char disableBluetoothCommandName[] __asm__("s_09521694");
+CHBTraceCommandHandler getConnectionHistoryHandler __asm__("FUN_084856e8");
+extern const char getConnectionHistoryCommandName[] __asm__("s_095216c8");
+extern const char getConnectionHistoryCommandHelp[] __asm__("s_09521700");
+CHBTraceCommandHandler getServiceListHandler __asm__("FUN_084855e4");
+extern const char getServiceListCommandName[] __asm__("s_09521724");
+extern const char getServiceListCommandHelp[] __asm__("s_09521758");
+extern const char addressName[] __asm__("s_09521780");
+CHBTraceCommandHandler storeDatabaseHandler __asm__("FUN_08485540");
+extern const char storeDatabaseCommandName[] __asm__("s_09521788");
+extern const char storeDatabaseCommandHelp[] __asm__("s_095217b8");
+CHBTraceCommandHandler deleteDatabaseHandler __asm__("FUN_0848549c");
+extern const char deleteDatabaseCommandName[] __asm__("s_095217d8");
+extern const char deleteDatabaseCommandHelp[] __asm__("s_0952180c");
+CHBTraceCommandHandler removeConnectionHistoryEntryHandler __asm__("FUN_08485374");
+extern const char removeConnectionHistoryEntryCommandName[] __asm__("s_0952182c");
+extern const char removeConnectionHistoryEntryCommandHelp[] __asm__("s_0952186c");
+extern const char serviceName[] __asm__("s_09521890");
+CHBTraceCommandHandler setEnabledServicesHandler __asm__("FUN_08485130");
+extern const char setEnabledServicesCommandName[] __asm__("s_09521898");
+extern const char setEnabledServicesCommandHelp[] __asm__("s_095218d0");
+extern const char service1Name[] __asm__("s_095218f0");
+extern const char enabled1Name[] __asm__("s_095218fc");
+extern const char service2Name[] __asm__("s_09521908");
+extern const char enabled2Name[] __asm__("s_09521914");
+extern const char service3Name[] __asm__("s_09521920");
+extern const char enabled3Name[] __asm__("s_0952192c");
+extern const char service4Name[] __asm__("s_09521938");
+extern const char enabled4Name[] __asm__("s_09521944");
+extern const char service5Name[] __asm__("s_09521950");
+extern const char enabled5Name[] __asm__("s_0952195c");
+CHBTraceCommandHandler getSupportedServicesHandler __asm__("FUN_0848508c");
+extern const char getSupportedServicesCommandName[] __asm__("s_09521968");
+extern const char getSupportedServicesCommandHelp[] __asm__("s_095219a0");
+CHBTraceCommandHandler sendHCICommandHandler __asm__("FUN_08484fbc");
+extern const char sendHCICommandCommandName[] __asm__("s_095219c8");
+extern const char sendHCICommandCommandHelp[] __asm__("s_095219fc");
+extern const char hciCommandName[] __asm__("s_09521a14");
 
-void initializeBluetoothCallbacks(int initialize, int priority) __asm__("FUN_084859cc");
-
-void initializeBluetoothCallbacks(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace1, s_095215ac);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRequestMap(&requestMap1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command1, callback1, s_095215d8, s_0952160c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command2, callback2, s_0952163c, s_09521670);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command3, callback3, s_09521694, s_09521670);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command4, callback4, s_095216c8, s_09521700);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command5, callback5, s_09521724, s_09521758);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter1, &command5, s_09521780, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command6, callback6, s_09521788, s_095217b8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command7, callback7, s_095217d8, s_0952180c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command8, callback8, s_0952182c, s_0952186c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter2, &command8, s_09521780, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter3, &command8, s_09521890, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command9, callback9, s_09521898, s_095218d0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter4, &command9, s_095218f0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter5, &command9, s_095218fc, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter6, &command9, s_09521908, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter7, &command9, s_09521914, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter8, &command9, s_09521920, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter9, &command9, s_0952192c, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter10, &command9, s_09521938, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter11, &command9, s_09521944, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter12, &command9, s_09521950, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter13, &command9, s_0952195c, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command10, callback10, s_09521968, s_095219a0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command11, callback11, s_095219c8, s_095219fc);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter14, &command11, s_09521a14, 2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRequestMap(&requestMap1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace1);
-}
+CHBTraceInfo callbacksTrace(callbacksTraceName);
+SRequestMap requestMap1;
+CHBTraceCommand setNotificationsCommand(setNotificationsHandler, setNotificationsCommandName, setNotificationsCommandHelp);
+CHBTraceCommand enableBluetoothCommand(enableBluetoothHandler, enableBluetoothCommandName, enableBluetoothCommandHelp);
+CHBTraceCommand disableBluetoothCommand(disableBluetoothHandler, disableBluetoothCommandName, enableBluetoothCommandHelp);
+CHBTraceCommand getConnectionHistoryCommand(getConnectionHistoryHandler, getConnectionHistoryCommandName, getConnectionHistoryCommandHelp);
+CHBTraceCommand getServiceListCommand(getServiceListHandler, getServiceListCommandName, getServiceListCommandHelp);
+CHBTraceCommandParameter addressParameter(getServiceListCommand, addressName, 2);
+CHBTraceCommand storeDatabaseCommand(storeDatabaseHandler, storeDatabaseCommandName, storeDatabaseCommandHelp);
+CHBTraceCommand deleteDatabaseCommand(deleteDatabaseHandler, deleteDatabaseCommandName, deleteDatabaseCommandHelp);
+CHBTraceCommand removeConnectionHistoryEntryCommand(removeConnectionHistoryEntryHandler, removeConnectionHistoryEntryCommandName, removeConnectionHistoryEntryCommandHelp);
+CHBTraceCommandParameter addressParameter2(removeConnectionHistoryEntryCommand, addressName, 2);
+CHBTraceCommandParameter serviceParameter(removeConnectionHistoryEntryCommand, serviceName, 1);
+CHBTraceCommand setEnabledServicesCommand(setEnabledServicesHandler, setEnabledServicesCommandName, setEnabledServicesCommandHelp);
+CHBTraceCommandParameter service1Parameter(setEnabledServicesCommand, service1Name, 1);
+CHBTraceCommandParameter enabled1Parameter(setEnabledServicesCommand, enabled1Name, 1);
+CHBTraceCommandParameter service2Parameter(setEnabledServicesCommand, service2Name, 1);
+CHBTraceCommandParameter enabled2Parameter(setEnabledServicesCommand, enabled2Name, 1);
+CHBTraceCommandParameter service3Parameter(setEnabledServicesCommand, service3Name, 1);
+CHBTraceCommandParameter enabled3Parameter(setEnabledServicesCommand, enabled3Name, 1);
+CHBTraceCommandParameter service4Parameter(setEnabledServicesCommand, service4Name, 1);
+CHBTraceCommandParameter enabled4Parameter(setEnabledServicesCommand, enabled4Name, 1);
+CHBTraceCommandParameter service5Parameter(setEnabledServicesCommand, service5Name, 1);
+CHBTraceCommandParameter enabled5Parameter(setEnabledServicesCommand, enabled5Name, 1);
+CHBTraceCommand getSupportedServicesCommand(getSupportedServicesHandler, getSupportedServicesCommandName, getSupportedServicesCommandHelp);
+CHBTraceCommand sendHCICommandCommand(sendHCICommandHandler, sendHCICommandCommandName, sendHCICommandCommandHelp);
+CHBTraceCommandParameter hciCommandParameter(sendHCICommandCommand, hciCommandName, 2);

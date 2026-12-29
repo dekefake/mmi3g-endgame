@@ -1,46 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x081c5bb0 _GLOBAL__I_moduleVersion=0x081c5b94 _Z41__static_initialization_and_destruction_0ii=0x081c5a68 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 handleSendMOSTErrorTrace=0x09a76000 handleWP_RecordingTrace=0x09a76018 moduleVersion=0x09a7603c onCommandTrace=0x09a76024 processEventTrace=0x09a76030 sendMOSTParamErrorTrace=0x09a7600c */
+#include "CHBTraceInfo.h"
 
+extern const char processEventTraceName[] __asm__("s_0940d3c4");
+extern const char onCommandTraceName[] __asm__("s_0940d400");
+extern const char handleWP_RecordingTraceName[] __asm__("s_0940d43c");
+extern const char sendMOSTParamErrorTraceName[] __asm__("s_0940d480");
+extern const char handleSendMOSTErrorTraceName[] __asm__("s_0940d4c4");
 const char *implVersion() __asm__("FUN_081c5bcc");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
-extern const char *moduleVersion __asm__("d_09a7603c");
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09a76030");
-extern const char textProcessEvent[] __asm__("s_0940d3c4");
-extern const CHBTraceInfo traceOnCommand __asm__("d_09a76024");
-extern const char textOnCommand[] __asm__("s_0940d400");
-extern const CHBTraceInfo traceHandleWPRecording __asm__("d_09a76018");
-extern const char textHandleWPRecording[] __asm__("s_0940d43c");
-extern const CHBTraceInfo traceSendMOSTParamError __asm__("d_09a7600c");
-extern const char textSendMOSTParamError[] __asm__("s_0940d480");
-extern const CHBTraceInfo traceHandleSendMOSTError __asm__("d_09a76000");
-extern const char textHandleSendMOSTError[] __asm__("s_0940d4c4");
-
-void staticInitNavDeviceNavTrailMgtCtrl(int initialize, int priority) __asm__("FUN_081c5a68");
-
-void staticInitNavDeviceNavTrailMgtCtrl(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceOnCommand, textOnCommand);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHandleWPRecording, textHandleWPRecording);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendMOSTParamError, textSendMOSTParamError);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHandleSendMOSTError, textHandleSendMOSTError);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHandleSendMOSTError);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendMOSTParamError);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHandleWPRecording);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceOnCommand);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo onCommandTrace(onCommandTraceName);
+CHBTraceInfo handleWP_RecordingTrace(handleWP_RecordingTraceName);
+CHBTraceInfo sendMOSTParamErrorTrace(sendMOSTParamErrorTraceName);
+CHBTraceInfo handleSendMOSTErrorTrace(handleSendMOSTErrorTraceName);

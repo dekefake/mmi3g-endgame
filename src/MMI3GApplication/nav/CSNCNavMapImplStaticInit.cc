@@ -1,58 +1,29 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x081e5b44 _GLOBAL__I_moduleVersion=0x081e5b28 _Z41__static_initialization_and_destruction_0ii=0x081e5840 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN20CNavCoreRingSpeicherC1EPFivES1_=0x08e45f30 _ZN20CNavCoreRingSpeicherD1Ev=0x081b3e64 moduleVersion=0x09a7650c navCoreRingSpeicher=0x09a764c0 readIntersectionZoomDescriptionTrace=0x09a764dc readRingSpeicherTrace=0x09a764e8 requestIZ_DistanceToManeuverIdTrace=0x09a76500 requestIntersectionDescriptionTrace=0x09a764f4 sendIsMapCallBackFunctionsTrace=0x09a764d0 */
+#include "CHBTraceInfo.h"
 
-class CNavCoreRingSpeicher;
-typedef int (*ReadRing)();
+class CNavCoreRingSpeicher {
+public:
+    CNavCoreRingSpeicher(int ( *)(), int ( *)());
+    ~CNavCoreRingSpeicher();
 
+private:
+    int m_data[4];
+};
+
+extern const char requestIZ_DistanceToManeuverIdTraceName[] __asm__("s_09411278");
+extern const char requestIntersectionDescriptionTraceName[] __asm__("s_094112c4");
+extern const char readRingSpeicherTraceName[] __asm__("s_09411310");
+extern const char readIntersectionZoomDescriptionTraceName[] __asm__("s_0941134c");
+extern const char sendIsMapCallBackFunctionsTraceName[] __asm__("s_09411398");
 const char *implVersion() __asm__("FUN_081e5d04");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructRing(CNavCoreRingSpeicher *ring, ReadRing read, ReadRing readNext) __asm__("FUN_08e45f30");
-void destroyRing(CNavCoreRingSpeicher *ring) __asm__("FUN_081b3e64");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const char *moduleVersion __asm__("d_09a7650c");
-extern const CHBTraceInfo traceRequestIZDistanceToManeuverId __asm__("d_09a76500");
-extern const char textRequestIZDistanceToManeuverId[] __asm__("s_09411278");
-extern const CHBTraceInfo traceRequestIntersectionDescription __asm__("d_09a764f4");
-extern const char textRequestIntersectionDescription[] __asm__("s_094112c4");
-extern const CHBTraceInfo traceReadRingSpeicher __asm__("d_09a764e8");
-extern const char textReadRingSpeicher[] __asm__("s_09411310");
-extern const CHBTraceInfo traceReadIntersectionZoomDescription __asm__("d_09a764dc");
-extern const char textReadIntersectionZoomDescription[] __asm__("s_0941134c");
-extern const CHBTraceInfo traceSendIsMapCallBackFunctions __asm__("d_09a764d0");
-extern const char textSendIsMapCallBackFunctions[] __asm__("s_09411398");
-extern CNavCoreRingSpeicher navCoreRingSpeicher __asm__("d_09a764c0");
 int readRing() __asm__("FUN_081fcae8");
 int readRing2() __asm__("FUN_081fcacc");
 
-void staticInitSNCNavMapImpl(int initialize, int priority) __asm__("FUN_081e5840");
-
-void staticInitSNCNavMapImpl(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestIZDistanceToManeuverId, textRequestIZDistanceToManeuverId);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestIntersectionDescription, textRequestIntersectionDescription);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadRingSpeicher, textReadRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadIntersectionZoomDescription, textReadIntersectionZoomDescription);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendIsMapCallBackFunctions, textSendIsMapCallBackFunctions);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructRing(&navCoreRingSpeicher, readRing, readRing2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRing(&navCoreRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendIsMapCallBackFunctions);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadIntersectionZoomDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestIntersectionDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestIZDistanceToManeuverId);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo requestIZ_DistanceToManeuverIdTrace(requestIZ_DistanceToManeuverIdTraceName);
+CHBTraceInfo requestIntersectionDescriptionTrace(requestIntersectionDescriptionTraceName);
+CHBTraceInfo readRingSpeicherTrace(readRingSpeicherTraceName);
+CHBTraceInfo readIntersectionZoomDescriptionTrace(readIntersectionZoomDescriptionTraceName);
+CHBTraceInfo sendIsMapCallBackFunctionsTrace(sendIsMapCallBackFunctionsTraceName);
+CNavCoreRingSpeicher navCoreRingSpeicher(readRing, readRing2);

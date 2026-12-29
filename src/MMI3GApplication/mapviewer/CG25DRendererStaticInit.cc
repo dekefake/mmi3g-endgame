@@ -1,146 +1,47 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_initTrace=0x09312b2c _GLOBAL__I_initTrace=0x09312b10 _Z41__static_initialization_and_destruction_0ii=0x0931275c _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZGVN11CScreenRectIiE4nullE=0x09d0f290 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN11CHBTraceArgC1ER15CHBTraceCommandPKci=0x0807b6ec _ZN11CHBTraceArgD1Ev=0x0807b710 _ZN11CScreenRectIiE4nullE=0x09d0f298 _ZN11CScreenRectIiEC1Ev=0x080bbd60 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 cGTexRenderer_renderTrace=0x09d8a2e0 doNamingTrace=0x09d8a334 finishRenderTrace=0x09d8a34c initTrace=0x09d8a364 paramParameter=0x09d8a2b4 paramParameter2=0x09d8a280 renderCityModelTrace=0x09d8a304 renderMapWithTexturesTrace=0x09d8a31c renderTexturedFacesTrace=0x09d8a2ec renderTexturesTrace=0x09d8a340 renderTrace=0x09d8a358 resultResult=0x09d8a2ac resultResult2=0x09d8a278 setDbgFlagsCommand=0x09d8a2c4 setDepthOffsetCommand=0x09d8a290 setupStencilTrace=0x09d8a310 updateTrace=0x09d8a328 updateViewingFrustumTrace=0x09d8a2f8 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
+#include "CGSharedStatics.h"
 
-class CParameterInfo;
-class CRequestInfo;
-class CResultInfo;
-typedef void (*RequestHandler)();
+extern const char initTraceName[] __asm__("s_09a0c7fc");
+extern const char renderTraceName[] __asm__("s_09a0c828");
+extern const char finishRenderTraceName[] __asm__("s_09a0c858");
+extern const char renderTexturesTraceName[] __asm__("s_09a0c88c");
+extern const char doNamingTraceName[] __asm__("s_09a0c8c4");
+extern const char updateTraceName[] __asm__("s_09a0c8f4");
+extern const char renderMapWithTexturesTraceName[] __asm__("s_09a0c924");
+extern const char setupStencilTraceName[] __asm__("s_09a0c960");
+extern const char renderCityModelTraceName[] __asm__("s_09a0c994");
+extern const char updateViewingFrustumTraceName[] __asm__("s_09a0c9cc");
+extern const char renderTexturedFacesTraceName[] __asm__("s_09a0ca08");
+extern const char cGTexRenderer_renderTraceName[] __asm__("s_09a0ca44");
+CHBTraceCommandHandler setDbgFlagsHandler __asm__("FUN_0930d828");
+extern const char setDbgFlagsCommandName[] __asm__("s_09a0ca80");
+extern const char setDbgFlagsCommandHelp[] __asm__("s_09a0ca9c");
+extern const char paramName[] __asm__("s_09a0cb6c");
+extern const char resultName[] __asm__("s_09a0cb74");
+CHBTraceCommandHandler setDepthOffsetHandler __asm__("FUN_0930d874");
+extern const char setDepthOffsetCommandName[] __asm__("s_09a0cb7c");
+extern const char setDepthOffsetCommandHelp[] __asm__("s_09a0cb9c");
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void parameterInfoInit(CParameterInfo *info, CRequestInfo *request, const char *name, int type) __asm__("FUN_0807b720");
-void resultInfoInit(CResultInfo *info, CRequestInfo *request, const char *name, int type) __asm__("FUN_0807b6ec");
-void constructNullRect(CGNullRect *rect) __asm__("FUN_080bbd60");
-void resultInfoFini(CResultInfo *info) __asm__("FUN_0807b710");
-void parameterInfoFini(CParameterInfo *info) __asm__("FUN_0807b794");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const CHBTraceInfo traceInit __asm__("d_09d8a364");
-extern const char textInit[] __asm__("s_09a0c7fc");
-extern const CHBTraceInfo traceRender __asm__("d_09d8a358");
-extern const char textRender[] __asm__("s_09a0c828");
-extern const CHBTraceInfo traceFinishRender __asm__("d_09d8a34c");
-extern const char textFinishRender[] __asm__("s_09a0c858");
-extern const CHBTraceInfo traceRenderTextures __asm__("d_09d8a340");
-extern const char textRenderTextures[] __asm__("s_09a0c88c");
-extern const CHBTraceInfo traceDoNaming __asm__("d_09d8a334");
-extern const char textDoNaming[] __asm__("s_09a0c8c4");
-extern const CHBTraceInfo traceUpdate __asm__("d_09d8a328");
-extern const char textUpdate[] __asm__("s_09a0c8f4");
-extern const CHBTraceInfo traceRenderMapWithTextures __asm__("d_09d8a31c");
-extern const char textRenderMapWithTextures[] __asm__("s_09a0c924");
-extern const CHBTraceInfo traceSetupStencil __asm__("d_09d8a310");
-extern const char textSetupStencil[] __asm__("s_09a0c960");
-extern const CHBTraceInfo traceRenderCityModel __asm__("d_09d8a304");
-extern const char textRenderCityModel[] __asm__("s_09a0c994");
-extern const CHBTraceInfo traceUpdateViewingFrustum __asm__("d_09d8a2f8");
-extern const char textUpdateViewingFrustum[] __asm__("s_09a0c9cc");
-extern const CHBTraceInfo traceRenderTexturedFaces __asm__("d_09d8a2ec");
-extern const char textRenderTexturedFaces[] __asm__("s_09a0ca08");
-extern const CHBTraceInfo traceCGTexRendererRender __asm__("d_09d8a2e0");
-extern const char textCGTexRendererRender[] __asm__("s_09a0ca44");
-extern CRequestInfo requestInfoMapViewer25DSetDbgFlags __asm__("d_09d8a2c4");
-void handleMapViewer25DSetDbgFlags() __asm__("FUN_0930d828");
-extern const char nameMapViewer25DSetDbgFlags[] __asm__("s_09a0ca80");
-extern const char helpMapViewer25DSetDbgFlags[] __asm__("s_09a0ca9c");
-extern CParameterInfo parameterInfoMapViewer25DSetDbgFlagsParam __asm__("d_09d8a2b4");
-extern const char textParam[] __asm__("s_09a0cb6c");
-extern CResultInfo resultInfoMapViewer25DSetDbgFlagsResult __asm__("d_09d8a2ac");
-extern const char textResult[] __asm__("s_09a0cb74");
-extern CRequestInfo requestInfoMapViewer25DSetDepthOffset __asm__("d_09d8a290");
-void handleMapViewer25DSetDepthOffset() __asm__("FUN_0930d874");
-extern const char nameMapViewer25DSetDepthOffset[] __asm__("s_09a0cb7c");
-extern const char helpMapViewer25DSetDepthOffset[] __asm__("s_09a0cb9c");
-extern CParameterInfo parameterInfoMapViewer25DSetDepthOffsetParam __asm__("d_09d8a280");
-extern CResultInfo resultInfoMapViewer25DSetDepthOffsetResult __asm__("d_09d8a278");
-
-void staticInitG25DRenderer(int initialize, int priority) __asm__("FUN_0931275c");
-
-void staticInitG25DRenderer(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceInit, textInit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRender, textRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceFinishRender, textFinishRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderTextures, textRenderTextures);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDoNaming, textDoNaming);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceUpdate, textUpdate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderMapWithTextures, textRenderMapWithTextures);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetupStencil, textSetupStencil);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderCityModel, textRenderCityModel);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceUpdateViewingFrustum, textUpdateViewingFrustum);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderTexturedFaces, textRenderTexturedFaces);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGTexRendererRender, textCGTexRendererRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoMapViewer25DSetDbgFlags, handleMapViewer25DSetDbgFlags, nameMapViewer25DSetDbgFlags, helpMapViewer25DSetDbgFlags);
-    if (int now = priority == 0xffff && initialize == 1)
-        parameterInfoInit(&parameterInfoMapViewer25DSetDbgFlagsParam, &requestInfoMapViewer25DSetDbgFlags, textParam, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoMapViewer25DSetDbgFlagsResult, &requestInfoMapViewer25DSetDbgFlags, textResult, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoMapViewer25DSetDepthOffset, handleMapViewer25DSetDepthOffset, nameMapViewer25DSetDepthOffset, helpMapViewer25DSetDepthOffset);
-    if (int now = priority == 0xffff && initialize == 1)
-        parameterInfoInit(&parameterInfoMapViewer25DSetDepthOffsetParam, &requestInfoMapViewer25DSetDepthOffset, textParam, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoMapViewer25DSetDepthOffsetResult, &requestInfoMapViewer25DSetDepthOffset, textResult, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullRectGuard == 1) {
-            constructNullRect(&nullRect);
-        }
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullRectGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoMapViewer25DSetDepthOffsetResult);
-    if (int now = priority == 0xffff && initialize == 0)
-        parameterInfoFini(&parameterInfoMapViewer25DSetDepthOffsetParam);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoMapViewer25DSetDepthOffset);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoMapViewer25DSetDbgFlagsResult);
-    if (int now = priority == 0xffff && initialize == 0)
-        parameterInfoFini(&parameterInfoMapViewer25DSetDbgFlagsParam);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoMapViewer25DSetDbgFlags);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGTexRendererRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderTexturedFaces);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceUpdateViewingFrustum);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderCityModel);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetupStencil);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderMapWithTextures);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceUpdate);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDoNaming);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderTextures);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceFinishRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceInit);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo initTrace(initTraceName);
+CHBTraceInfo renderTrace(renderTraceName);
+CHBTraceInfo finishRenderTrace(finishRenderTraceName);
+CHBTraceInfo renderTexturesTrace(renderTexturesTraceName);
+CHBTraceInfo doNamingTrace(doNamingTraceName);
+CHBTraceInfo updateTrace(updateTraceName);
+CHBTraceInfo renderMapWithTexturesTrace(renderMapWithTexturesTraceName);
+CHBTraceInfo setupStencilTrace(setupStencilTraceName);
+CHBTraceInfo renderCityModelTrace(renderCityModelTraceName);
+CHBTraceInfo updateViewingFrustumTrace(updateViewingFrustumTraceName);
+CHBTraceInfo renderTexturedFacesTrace(renderTexturedFacesTraceName);
+CHBTraceInfo cGTexRenderer_renderTrace(cGTexRenderer_renderTraceName);
+CHBTraceCommand setDbgFlagsCommand(setDbgFlagsHandler, setDbgFlagsCommandName, setDbgFlagsCommandHelp);
+CHBTraceCommandParameter paramParameter(setDbgFlagsCommand, paramName, 1);
+CHBTraceArg resultResult(setDbgFlagsCommand, resultName, 1);
+CHBTraceCommand setDepthOffsetCommand(setDepthOffsetHandler, setDepthOffsetCommandName, setDepthOffsetCommandHelp);
+CHBTraceCommandParameter paramParameter2(setDepthOffsetCommand, paramName, 1);
+CHBTraceArg resultResult2(setDepthOffsetCommand, resultName, 1);
+template const CScreenRect<int> CScreenRect<int>::null;

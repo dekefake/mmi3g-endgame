@@ -1,36 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_startRedrawTrace=0x0935f3d4 _GLOBAL__I_startRedrawTrace=0x0935f3b8 _Z41__static_initialization_and_destruction_0ii=0x0935f2c8 _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 processTimerTrace=0x09d8bdec startRedrawTrace=0x09d8be04 stopRedrawTrace=0x09d8bdf8 */
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char startRedrawTraceName[] __asm__("s_09a16ffc");
+extern const char stopRedrawTraceName[] __asm__("s_09a1702c");
+extern const char processTimerTraceName[] __asm__("s_09a1705c");
 
-extern const CHBTraceInfo traceStartRedraw __asm__("d_09d8be04");
-extern const char textStartRedraw[] __asm__("s_09a16ffc");
-extern const CHBTraceInfo traceStopRedraw __asm__("d_09d8bdf8");
-extern const char textStopRedraw[] __asm__("s_09a1702c");
-extern const CHBTraceInfo traceProcessTimer __asm__("d_09d8bdec");
-extern const char textProcessTimer[] __asm__("s_09a1705c");
-
-void staticInitGMapRedrawer(int initialize, int priority) __asm__("FUN_0935f2c8");
-
-void staticInitGMapRedrawer(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStartRedraw, textStartRedraw);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStopRedraw, textStopRedraw);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessTimer, textProcessTimer);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessTimer);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStopRedraw);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStartRedraw);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo startRedrawTrace(startRedrawTraceName);
+CHBTraceInfo stopRedrawTrace(stopRedrawTraceName);
+CHBTraceInfo processTimerTrace(processTimerTraceName);

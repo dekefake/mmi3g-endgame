@@ -1,42 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_updateTrace=0x0935d1b4 _GLOBAL__I_updateTrace=0x0935d198 _Z41__static_initialization_and_destruction_0ii=0x0935d084 _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 notifyMapSizeInfoDataTrace=0x09d8bd38 processEventTrace=0x09d8bd44 setViewportTrace=0x09d8bd2c updateTrace=0x09d8bd50 */
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char updateTraceName[] __asm__("s_09a167d0");
+extern const char processEventTraceName[] __asm__("s_09a16804");
+extern const char notifyMapSizeInfoDataTraceName[] __asm__("s_09a1683c");
+extern const char setViewportTraceName[] __asm__("s_09a16880");
 
-extern const CHBTraceInfo traceUpdate __asm__("d_09d8bd50");
-extern const char textUpdate[] __asm__("s_09a167d0");
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09d8bd44");
-extern const char textProcessEvent[] __asm__("s_09a16804");
-extern const CHBTraceInfo traceNotifyMapSizeInfoData __asm__("d_09d8bd38");
-extern const char textNotifyMapSizeInfoData[] __asm__("s_09a1683c");
-extern const CHBTraceInfo traceSetViewport __asm__("d_09d8bd2c");
-extern const char textSetViewport[] __asm__("s_09a16880");
-
-void staticInitGMapViewportHandler(int initialize, int priority) __asm__("FUN_0935d084");
-
-void staticInitGMapViewportHandler(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceUpdate, textUpdate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceNotifyMapSizeInfoData, textNotifyMapSizeInfoData);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetViewport, textSetViewport);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetViewport);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceNotifyMapSizeInfoData);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceUpdate);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo updateTrace(updateTraceName);
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo notifyMapSizeInfoDataTrace(notifyMapSizeInfoDataTraceName);
+CHBTraceInfo setViewportTrace(setViewportTraceName);

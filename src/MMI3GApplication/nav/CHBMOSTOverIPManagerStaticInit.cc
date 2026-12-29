@@ -1,123 +1,53 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x08186d44 _GLOBAL__I_moduleVersion=0x08186d28 _Z41__static_initialization_and_destruction_0ii=0x08186974 _ZN11CHBTraceArgC1ER15CHBTraceCommandPKci=0x0807b6ec _ZN11CHBTraceArgD1Ev=0x0807b710 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN17CInterfaceVersionC1Ett=0x08084d62 _ZN17CInterfaceVersionD1Ev=0x08084da2 _ZN22CMostOverIPManagerListC1Ev=0x08182ac0 _ZN22CMostOverIPManagerListD1Ev=0x0818694c _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c deviceCountResult=0x09a759d0 dumpAllTrace=0x09a75a3c interfaceVersion=0x09a75964 logDevCountResult=0x09a759ac moduleVersion=0x09a75a48 mostOverIPManagerList=0x09a7597c mutex=0x09a75974 mutex2=0x09a7596c proxyDeviceCountResult=0x09a759f4 proxyLogDevCountResult=0x09a75a18 systemservice_mostoverip_server_dumpAllCommand=0x09a75990 systemservice_mostoverip_server_dumpInternalDeviceRegistryCommand=0x09a759d8 systemservice_mostoverip_server_dumpLocalLogDevRegistryCommand=0x09a759b4 systemservice_mostoverip_server_dumpProxyDevicesCommand=0x09a759fc systemservice_mostoverip_server_dumpProxyLogDevsCommand=0x09a75a20 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
+#include "CHBMutex.h"
+#include "CInterfaceVersion.h"
 
-struct CEvTime;
-class CHBSimpleMutex;
-class CMostOverIPManagerList;
-class CRequestInfo;
-class CResultInfo;
-typedef void (*RequestHandler)();
+class CMostOverIPManagerList {
+public:
+    CMostOverIPManagerList();
+    ~CMostOverIPManagerList();
 
+private:
+    int m_data[5];
+};
+
+extern const char dumpAllTraceName[] __asm__("s_094033f0");
+CHBTraceCommandHandler systemservice_mostoverip_server_dumpProxyLogDevsHandler __asm__("FUN_08183b9c");
+extern const char systemservice_mostoverip_server_dumpProxyLogDevsCommandName[] __asm__("s_09403434");
+extern const char systemservice_mostoverip_server_dumpProxyLogDevsCommandHelp[] __asm__("s_09403470");
+extern const char proxyLogDevCountName[] __asm__("s_094034a4");
+CHBTraceCommandHandler systemservice_mostoverip_server_dumpProxyDevicesHandler __asm__("FUN_08183a9c");
+extern const char systemservice_mostoverip_server_dumpProxyDevicesCommandName[] __asm__("s_094034b8");
+extern const char systemservice_mostoverip_server_dumpProxyDevicesCommandHelp[] __asm__("s_094034f4");
+extern const char proxyDeviceCountName[] __asm__("s_09403528");
+CHBTraceCommandHandler systemservice_mostoverip_server_dumpInternalDeviceRegistryHandler __asm__("FUN_081835b4");
+extern const char systemservice_mostoverip_server_dumpInternalDeviceRegistryCommandName[] __asm__("s_0940353c");
+extern const char systemservice_mostoverip_server_dumpInternalDeviceRegistryCommandHelp[] __asm__("s_09403580");
+extern const char deviceCountName[] __asm__("s_094035c4");
+CHBTraceCommandHandler systemservice_mostoverip_server_dumpLocalLogDevRegistryHandler __asm__("FUN_08183fd8");
+extern const char systemservice_mostoverip_server_dumpLocalLogDevRegistryCommandName[] __asm__("s_094035d0");
+extern const char systemservice_mostoverip_server_dumpLocalLogDevRegistryCommandHelp[] __asm__("s_09403610");
+extern const char logDevCountName[] __asm__("s_09403658");
+CHBTraceCommandHandler systemservice_mostoverip_server_dumpAllHandler __asm__("FUN_08184094");
+extern const char systemservice_mostoverip_server_dumpAllCommandName[] __asm__("s_09403664");
+extern const char systemservice_mostoverip_server_dumpAllCommandHelp[] __asm__("s_09403694");
 const char *implVersion() __asm__("FUN_08186d60");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void resultInfoInit(CResultInfo *info, CRequestInfo *request, const char *name, int type) __asm__("FUN_0807b6ec");
-void constructManagers(CMostOverIPManagerList *managers) __asm__("FUN_08182ac0");
-void constructSimpleMutex(CHBSimpleMutex *mutex) __asm__("FUN_08081b74");
-void constructInterfaceVersion(CEvTime *version, int major, int minor) __asm__("FUN_08084d62");
-void evTimeFini(CEvTime *time) __asm__("FUN_08084da2");
-void destroySimpleMutex(CHBSimpleMutex *mutex) __asm__("FUN_08081b8c");
-void destroyManagers(CMostOverIPManagerList *managers) __asm__("FUN_0818694c");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-void resultInfoFini(CResultInfo *info) __asm__("FUN_0807b710");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
-extern const char *moduleVersion __asm__("d_09a75a48");
-extern const CHBTraceInfo traceDumpAll __asm__("d_09a75a3c");
-extern const char textDumpAll[] __asm__("s_094033f0");
-extern CRequestInfo requestInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevs __asm__("d_09a75a20");
-void handleHBDebugSystemserviceMostoveripServerDumpProxyLogDevs() __asm__("FUN_08183b9c");
-extern const char nameHBDebugSystemserviceMostoveripServerDumpProxyLogDevs[] __asm__("s_09403434");
-extern const char helpHBDebugSystemserviceMostoveripServerDumpProxyLogDevs[] __asm__("s_09403470");
-extern CResultInfo resultInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevsProxyLogDevCount __asm__("d_09a75a18");
-extern const char textProxyLogDevCount[] __asm__("s_094034a4");
-extern CRequestInfo requestInfoHBDebugSystemserviceMostoveripServerDumpProxyDevices __asm__("d_09a759fc");
-void handleHBDebugSystemserviceMostoveripServerDumpProxyDevices() __asm__("FUN_08183a9c");
-extern const char nameHBDebugSystemserviceMostoveripServerDumpProxyDevices[] __asm__("s_094034b8");
-extern const char helpHBDebugSystemserviceMostoveripServerDumpProxyDevices[] __asm__("s_094034f4");
-extern CResultInfo resultInfoHBDebugSystemserviceMostoveripServerDumpProxyDevicesProxyDeviceCount __asm__("d_09a759f4");
-extern const char textProxyDeviceCount[] __asm__("s_09403528");
-extern CRequestInfo requestInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry __asm__("d_09a759d8");
-void handleHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry() __asm__("FUN_081835b4");
-extern const char nameHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry[] __asm__("s_0940353c");
-extern const char helpHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry[] __asm__("s_09403580");
-extern CResultInfo resultInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistryDeviceCount __asm__("d_09a759d0");
-extern const char textDeviceCount[] __asm__("s_094035c4");
-extern CRequestInfo requestInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry __asm__("d_09a759b4");
-void handleHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry() __asm__("FUN_08183fd8");
-extern const char nameHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry[] __asm__("s_094035d0");
-extern const char helpHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry[] __asm__("s_09403610");
-extern CResultInfo resultInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistryLogDevCount __asm__("d_09a759ac");
-extern const char textLogDevCount[] __asm__("s_09403658");
-extern CRequestInfo requestInfoHBDebugSystemserviceMostoveripServerDumpAll __asm__("d_09a75990");
-void handleHBDebugSystemserviceMostoveripServerDumpAll() __asm__("FUN_08184094");
-extern const char nameHBDebugSystemserviceMostoveripServerDumpAll[] __asm__("s_09403664");
-extern const char helpHBDebugSystemserviceMostoveripServerDumpAll[] __asm__("s_09403694");
-extern CMostOverIPManagerList mostOverIPManagerList __asm__("d_09a7597c");
-extern CHBSimpleMutex simpleMutex __asm__("d_09a75974");
-extern CHBSimpleMutex simpleMutex2 __asm__("d_09a7596c");
-extern CEvTime evTime __asm__("d_09a75964");
-
-void staticInitHBMOSTOverIPManager(int initialize, int priority) __asm__("FUN_08186974");
-
-void staticInitHBMOSTOverIPManager(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDumpAll, textDumpAll);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevs, handleHBDebugSystemserviceMostoveripServerDumpProxyLogDevs, nameHBDebugSystemserviceMostoveripServerDumpProxyLogDevs, helpHBDebugSystemserviceMostoveripServerDumpProxyLogDevs);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevsProxyLogDevCount, &requestInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevs, textProxyLogDevCount, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoHBDebugSystemserviceMostoveripServerDumpProxyDevices, handleHBDebugSystemserviceMostoveripServerDumpProxyDevices, nameHBDebugSystemserviceMostoveripServerDumpProxyDevices, helpHBDebugSystemserviceMostoveripServerDumpProxyDevices);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoHBDebugSystemserviceMostoveripServerDumpProxyDevicesProxyDeviceCount, &requestInfoHBDebugSystemserviceMostoveripServerDumpProxyDevices, textProxyDeviceCount, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry, handleHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry, nameHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry, helpHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistryDeviceCount, &requestInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry, textDeviceCount, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry, handleHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry, nameHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry, helpHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistryLogDevCount, &requestInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry, textLogDevCount, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoHBDebugSystemserviceMostoveripServerDumpAll, handleHBDebugSystemserviceMostoveripServerDumpAll, nameHBDebugSystemserviceMostoveripServerDumpAll, helpHBDebugSystemserviceMostoveripServerDumpAll);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructManagers(&mostOverIPManagerList);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSimpleMutex(&simpleMutex);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSimpleMutex(&simpleMutex2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructInterfaceVersion(&evTime, 1, 1);
-    if (int now = priority == 0xffff && initialize == 0)
-        evTimeFini(&evTime);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroySimpleMutex(&simpleMutex2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroySimpleMutex(&simpleMutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyManagers(&mostOverIPManagerList);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoHBDebugSystemserviceMostoveripServerDumpAll);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistryLogDevCount);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoHBDebugSystemserviceMostoveripServerDumpLocalLogDevRegistry);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistryDeviceCount);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoHBDebugSystemserviceMostoveripServerDumpInternalDeviceRegistry);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoHBDebugSystemserviceMostoveripServerDumpProxyDevicesProxyDeviceCount);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoHBDebugSystemserviceMostoveripServerDumpProxyDevices);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevsProxyLogDevCount);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoHBDebugSystemserviceMostoveripServerDumpProxyLogDevs);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDumpAll);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo dumpAllTrace(dumpAllTraceName);
+CHBTraceCommand systemservice_mostoverip_server_dumpProxyLogDevsCommand(systemservice_mostoverip_server_dumpProxyLogDevsHandler, systemservice_mostoverip_server_dumpProxyLogDevsCommandName, systemservice_mostoverip_server_dumpProxyLogDevsCommandHelp);
+CHBTraceArg proxyLogDevCountResult(systemservice_mostoverip_server_dumpProxyLogDevsCommand, proxyLogDevCountName, 1);
+CHBTraceCommand systemservice_mostoverip_server_dumpProxyDevicesCommand(systemservice_mostoverip_server_dumpProxyDevicesHandler, systemservice_mostoverip_server_dumpProxyDevicesCommandName, systemservice_mostoverip_server_dumpProxyDevicesCommandHelp);
+CHBTraceArg proxyDeviceCountResult(systemservice_mostoverip_server_dumpProxyDevicesCommand, proxyDeviceCountName, 1);
+CHBTraceCommand systemservice_mostoverip_server_dumpInternalDeviceRegistryCommand(systemservice_mostoverip_server_dumpInternalDeviceRegistryHandler, systemservice_mostoverip_server_dumpInternalDeviceRegistryCommandName, systemservice_mostoverip_server_dumpInternalDeviceRegistryCommandHelp);
+CHBTraceArg deviceCountResult(systemservice_mostoverip_server_dumpInternalDeviceRegistryCommand, deviceCountName, 1);
+CHBTraceCommand systemservice_mostoverip_server_dumpLocalLogDevRegistryCommand(systemservice_mostoverip_server_dumpLocalLogDevRegistryHandler, systemservice_mostoverip_server_dumpLocalLogDevRegistryCommandName, systemservice_mostoverip_server_dumpLocalLogDevRegistryCommandHelp);
+CHBTraceArg logDevCountResult(systemservice_mostoverip_server_dumpLocalLogDevRegistryCommand, logDevCountName, 1);
+CHBTraceCommand systemservice_mostoverip_server_dumpAllCommand(systemservice_mostoverip_server_dumpAllHandler, systemservice_mostoverip_server_dumpAllCommandName, systemservice_mostoverip_server_dumpAllCommandHelp);
+CMostOverIPManagerList mostOverIPManagerList;
+CHBMutex mutex;
+CHBMutex mutex2;
+CInterfaceVersion interfaceVersion(1, 1);

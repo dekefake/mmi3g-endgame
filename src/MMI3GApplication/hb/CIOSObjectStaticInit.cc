@@ -1,27 +1,25 @@
-/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
-#include "CIOSTraceName.h"
-
+/* cflags: -gcc=sjlj -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
+/* asmtree-syms: _GLOBAL__D_globalLock=0x08f598d0 _GLOBAL__I_globalLock=0x08f598b4 _Z41__static_initialization_and_destruction_0ii=0x08f5967c _ZN13CIOSTraceNameC1EPKc=0x08f588ec _ZN13CIOSTraceNameD1Ev=0x08f588fc _ZN14CIOSObjectLockC1EPKc=0x08f5687c _ZN14CIOSObjectLockD1Ev=0x08f56968 globalLock=0x09d768b4 traceCIOSObject=0x09d768b0 */
 class CIOSObjectLock {
 public:
-    void construct(const char *name) __asm__("FUN_08f5687c");
-    void destroy() __asm__("FUN_08f56968");
+    CIOSObjectLock(const char *);
+    ~CIOSObjectLock();
+
+private:
+    int m_data[5];
 };
 
-extern CIOSTraceName traceCIOSObject __asm__("d_09d768b0");
-extern CIOSObjectLock globalLock __asm__("d_09d768b4");
-extern const char textCIOSObject[] __asm__("s_0992fb50");
-extern const char textGlobal[] __asm__("s_0992fb48");
+class CIOSTraceName {
+public:
+    CIOSTraceName(const char *);
+    ~CIOSTraceName();
 
-void staticInitCIOSObject(int initialize, int priority) __asm__("FUN_08f5967c");
+private:
+    int m_data;
+};
 
-void staticInitCIOSObject(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        globalLock.construct(textGlobal);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceCIOSObject.set(textCIOSObject);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceCIOSObject.clear();
-    if (int now = priority == 0xffff && initialize == 0)
-        globalLock.destroy();
-}
+extern const char globalText[] __asm__("s_0992fb48");
+extern const char cIOSObjectText[] __asm__("s_0992fb50");
+
+CIOSObjectLock globalLock(globalText);
+CIOSTraceName traceCIOSObject(cIOSObjectText);

@@ -1,48 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_startScrollingTrace=0x08d22358 _GLOBAL__I_startScrollingTrace=0x08d2233c _Z41__static_initialization_and_destruction_0ii=0x08d22204 _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 doStepTrace=0x09d0cff0 processTimeTrace=0x09d0cffc processTimerTrace=0x09d0d008 scrollByIndexTrace=0x09d0cfe4 startScrollingTrace=0x09d0d014 */
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char startScrollingTraceName[] __asm__("s_098328d8");
+extern const char processTimerTraceName[] __asm__("s_0983290c");
+extern const char processTimeTraceName[] __asm__("s_09832940");
+extern const char doStepTraceName[] __asm__("s_09832970");
+extern const char scrollByIndexTraceName[] __asm__("s_0983299c");
 
-extern const CHBTraceInfo traceStartScrolling __asm__("d_09d0d014");
-extern const char textStartScrolling[] __asm__("s_098328d8");
-extern const CHBTraceInfo traceProcessTimer __asm__("d_09d0d008");
-extern const char textProcessTimer[] __asm__("s_0983290c");
-extern const CHBTraceInfo traceProcessTime __asm__("d_09d0cffc");
-extern const char textProcessTime[] __asm__("s_09832940");
-extern const CHBTraceInfo traceDoStep __asm__("d_09d0cff0");
-extern const char textDoStep[] __asm__("s_09832970");
-extern const CHBTraceInfo traceScrollByIndex __asm__("d_09d0cfe4");
-extern const char textScrollByIndex[] __asm__("s_0983299c");
-
-void staticInitCGMapScroller(int initialize, int priority) __asm__("FUN_08d22204");
-
-void staticInitCGMapScroller(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStartScrolling, textStartScrolling);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessTimer, textProcessTimer);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessTime, textProcessTime);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDoStep, textDoStep);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceScrollByIndex, textScrollByIndex);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceScrollByIndex);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDoStep);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessTime);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessTimer);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStartScrolling);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo startScrollingTrace(startScrollingTraceName);
+CHBTraceInfo processTimerTrace(processTimerTraceName);
+CHBTraceInfo processTimeTrace(processTimeTraceName);
+CHBTraceInfo doStepTrace(doStepTraceName);
+CHBTraceInfo scrollByIndexTrace(scrollByIndexTraceName);
