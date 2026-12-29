@@ -1,0 +1,170 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV20CBrowserEventHandlerILi1EE=0x094e8144 _ZN20CBrowserEventHandlerILi1EEC2Ev=0x08399b7c _ZN20CBrowserEventHandlerILi1EED2Ev=0x0839953c _ZN20CBrowserEventHandlerILi1EED1Ev=0x0839a284 _ZN20CBrowserEventHandlerILi1EED0Ev=0x0839a2a4 _ZTV20CBrowserEventHandlerILi2EE=0x094e8158 _ZN20CBrowserEventHandlerILi2EEC2Ev=0x08399ba0 _ZN20CBrowserEventHandlerILi2EED2Ev=0x0839955c _ZN20CBrowserEventHandlerILi2EED1Ev=0x0839a2d0 _ZN20CBrowserEventHandlerILi2EED0Ev=0x0839a2f0 _ZTV20CBrowserEventHandlerILi3EE=0x094e816c _ZN20CBrowserEventHandlerILi3EEC2Ev=0x08399bc4 _ZN20CBrowserEventHandlerILi3EED2Ev=0x0839957c _ZN20CBrowserEventHandlerILi3EED1Ev=0x0839a31c _ZN20CBrowserEventHandlerILi3EED0Ev=0x0839a33c _ZTV20CBrowserEventHandlerILi4EE=0x094e8180 _ZN20CBrowserEventHandlerILi4EEC2Ev=0x08399be8 _ZN20CBrowserEventHandlerILi4EED2Ev=0x0839959c _ZN20CBrowserEventHandlerILi4EED1Ev=0x0839a368 _ZN20CBrowserEventHandlerILi4EED0Ev=0x0839a388 _ZTV20CBrowserEventHandlerILi5EE=0x094e8194 _ZN20CBrowserEventHandlerILi5EEC2Ev=0x08399c0c _ZN20CBrowserEventHandlerILi5EED2Ev=0x083995bc _ZN20CBrowserEventHandlerILi5EED1Ev=0x0839a3b4 _ZN20CBrowserEventHandlerILi5EED0Ev=0x0839a3d4 _ZTV20CBrowserEventHandlerILi6EE=0x094e81a8 _ZN20CBrowserEventHandlerILi6EEC2Ev=0x08399c30 _ZN20CBrowserEventHandlerILi6EED2Ev=0x083995dc _ZN20CBrowserEventHandlerILi6EED1Ev=0x0839a400 _ZN20CBrowserEventHandlerILi6EED0Ev=0x0839a420 _ZTV20CBrowserEventHandlerILi7EE=0x094e81bc _ZN20CBrowserEventHandlerILi7EEC2Ev=0x08399c54 _ZN20CBrowserEventHandlerILi7EED2Ev=0x083995fc _ZN20CBrowserEventHandlerILi7EED1Ev=0x0839a44c _ZN20CBrowserEventHandlerILi7EED0Ev=0x0839a46c _ZTV20CBrowserEventHandlerILi8EE=0x094e81d0 _ZN20CBrowserEventHandlerILi8EEC2Ev=0x08399c78 _ZN20CBrowserEventHandlerILi8EED2Ev=0x0839961c _ZN20CBrowserEventHandlerILi8EED1Ev=0x0839a498 _ZN20CBrowserEventHandlerILi8EED0Ev=0x0839a4b8 _ZTV20CBrowserEventHandlerILi9EE=0x094e81e4 _ZN20CBrowserEventHandlerILi9EEC2Ev=0x08399c9c _ZN20CBrowserEventHandlerILi9EED2Ev=0x0839963c _ZN20CBrowserEventHandlerILi9EED1Ev=0x0839a4e4 _ZN20CBrowserEventHandlerILi9EED0Ev=0x0839a504 _ZTV20CBrowserEventHandlerILi10EE=0x094e81f8 _ZN20CBrowserEventHandlerILi10EEC2Ev=0x08399cc0 _ZN20CBrowserEventHandlerILi10EED2Ev=0x0839965c _ZN20CBrowserEventHandlerILi10EED1Ev=0x0839a530 _ZN20CBrowserEventHandlerILi10EED0Ev=0x0839a550 _ZTV20CBrowserEventHandlerILi11EE=0x094e820c _ZN20CBrowserEventHandlerILi11EEC2Ev=0x08399ce4 _ZN20CBrowserEventHandlerILi11EED2Ev=0x0839967c _ZN20CBrowserEventHandlerILi11EED1Ev=0x0839a57c _ZN20CBrowserEventHandlerILi11EED0Ev=0x0839a59c _ZTV20CBrowserEventHandlerILi12EE=0x094e8220 _ZN20CBrowserEventHandlerILi12EEC2Ev=0x08399d08 _ZN20CBrowserEventHandlerILi12EED2Ev=0x0839969c _ZN20CBrowserEventHandlerILi12EED1Ev=0x0839a5c8 _ZN20CBrowserEventHandlerILi12EED0Ev=0x0839a5e8 _ZTV20CBrowserEventHandlerILi13EE=0x094e8234 _ZN20CBrowserEventHandlerILi13EEC2Ev=0x08399d2c _ZN20CBrowserEventHandlerILi13EED2Ev=0x083996bc _ZN20CBrowserEventHandlerILi13EED1Ev=0x0839a614 _ZN20CBrowserEventHandlerILi13EED0Ev=0x0839a634 _ZTV20CBrowserEventHandlerILi14EE=0x094e8248 _ZN20CBrowserEventHandlerILi14EEC2Ev=0x08399d50 _ZN20CBrowserEventHandlerILi14EED2Ev=0x083996dc _ZN20CBrowserEventHandlerILi14EED1Ev=0x0839a660 _ZN20CBrowserEventHandlerILi14EED0Ev=0x0839a680 _ZTV20CBrowserEventHandlerILi15EE=0x094e825c _ZN20CBrowserEventHandlerILi15EEC2Ev=0x08399d74 _ZN20CBrowserEventHandlerILi15EED2Ev=0x083996fc _ZN20CBrowserEventHandlerILi15EED1Ev=0x0839a6ac _ZN20CBrowserEventHandlerILi15EED0Ev=0x0839a6cc _ZTV20CBrowserEventHandlerILi16EE=0x094e8270 _ZN20CBrowserEventHandlerILi16EEC2Ev=0x08399d98 _ZN20CBrowserEventHandlerILi16EED2Ev=0x0839971c _ZN20CBrowserEventHandlerILi16EED1Ev=0x0839a6f8 _ZN20CBrowserEventHandlerILi16EED0Ev=0x0839a718 _ZTV20CBrowserEventHandlerILi17EE=0x094e8284 _ZN20CBrowserEventHandlerILi17EEC2Ev=0x08399dbc _ZN20CBrowserEventHandlerILi17EED2Ev=0x0839973c _ZN20CBrowserEventHandlerILi17EED1Ev=0x0839a744 _ZN20CBrowserEventHandlerILi17EED0Ev=0x0839a764 _ZTV20CBrowserEventHandlerILi18EE=0x094e8298 _ZN20CBrowserEventHandlerILi18EEC2Ev=0x08399de0 _ZN20CBrowserEventHandlerILi18EED2Ev=0x0839975c _ZN20CBrowserEventHandlerILi18EED1Ev=0x0839a790 _ZN20CBrowserEventHandlerILi18EED0Ev=0x0839a7b0 _ZTV20CBrowserEventHandlerILi19EE=0x094e82ac _ZN20CBrowserEventHandlerILi19EEC2Ev=0x08399e04 _ZN20CBrowserEventHandlerILi19EED2Ev=0x0839977c _ZN20CBrowserEventHandlerILi19EED1Ev=0x0839a7dc _ZN20CBrowserEventHandlerILi19EED0Ev=0x0839a7fc _ZTV20CBrowserEventHandlerILi20EE=0x094e82c0 _ZN20CBrowserEventHandlerILi20EEC2Ev=0x08399e28 _ZN20CBrowserEventHandlerILi20EED2Ev=0x0839979c _ZN20CBrowserEventHandlerILi20EED1Ev=0x0839a828 _ZN20CBrowserEventHandlerILi20EED0Ev=0x0839a848 _ZTV20CBrowserEventHandlerILi21EE=0x094e82d4 _ZN20CBrowserEventHandlerILi21EEC2Ev=0x08399e4c _ZN20CBrowserEventHandlerILi21EED2Ev=0x083997bc _ZN20CBrowserEventHandlerILi21EED1Ev=0x0839a874 _ZN20CBrowserEventHandlerILi21EED0Ev=0x0839a894 _ZTV20CBrowserEventHandlerILi22EE=0x094e82e8 _ZN20CBrowserEventHandlerILi22EEC2Ev=0x08399e70 _ZN20CBrowserEventHandlerILi22EED2Ev=0x083997dc _ZN20CBrowserEventHandlerILi22EED1Ev=0x0839a8c0 _ZN20CBrowserEventHandlerILi22EED0Ev=0x0839a8e0 _ZTV20CBrowserEventHandlerILi23EE=0x094e82fc _ZN20CBrowserEventHandlerILi23EEC2Ev=0x08399e94 _ZN20CBrowserEventHandlerILi23EED2Ev=0x083997fc _ZN20CBrowserEventHandlerILi23EED1Ev=0x0839a90c _ZN20CBrowserEventHandlerILi23EED0Ev=0x0839a92c _ZTV20CBrowserEventHandlerILi24EE=0x094e8310 _ZN20CBrowserEventHandlerILi24EEC2Ev=0x08399eb8 _ZN20CBrowserEventHandlerILi24EED2Ev=0x0839981c _ZN20CBrowserEventHandlerILi24EED1Ev=0x0839a958 _ZN20CBrowserEventHandlerILi24EED0Ev=0x0839a978 _ZTV20CBrowserEventHandlerILi25EE=0x094e8324 _ZN20CBrowserEventHandlerILi25EEC2Ev=0x08399edc _ZN20CBrowserEventHandlerILi25EED2Ev=0x0839983c _ZN20CBrowserEventHandlerILi25EED1Ev=0x0839a9a4 _ZN20CBrowserEventHandlerILi25EED0Ev=0x0839a9c4 _ZTV20CBrowserEventHandlerILi26EE=0x094e8338 _ZN20CBrowserEventHandlerILi26EEC2Ev=0x08399f00 _ZN20CBrowserEventHandlerILi26EED2Ev=0x0839985c _ZN20CBrowserEventHandlerILi26EED1Ev=0x0839a9f0 _ZN20CBrowserEventHandlerILi26EED0Ev=0x0839aa10 _ZTV20CBrowserEventHandlerILi27EE=0x094e834c _ZN20CBrowserEventHandlerILi27EEC2Ev=0x08399f24 _ZN20CBrowserEventHandlerILi27EED2Ev=0x0839987c _ZN20CBrowserEventHandlerILi27EED1Ev=0x0839aa3c _ZN20CBrowserEventHandlerILi27EED0Ev=0x0839aa5c _ZTV20CBrowserEventHandlerILi28EE=0x094e8360 _ZN20CBrowserEventHandlerILi28EEC2Ev=0x08399f48 _ZN20CBrowserEventHandlerILi28EED2Ev=0x0839989c _ZN20CBrowserEventHandlerILi28EED1Ev=0x0839aa88 _ZN20CBrowserEventHandlerILi28EED0Ev=0x0839aaa8 _ZTV20CBrowserEventHandlerILi29EE=0x094e8374 _ZN20CBrowserEventHandlerILi29EEC2Ev=0x08399f6c _ZN20CBrowserEventHandlerILi29EED2Ev=0x083998bc _ZN20CBrowserEventHandlerILi29EED1Ev=0x0839aad4 _ZN20CBrowserEventHandlerILi29EED0Ev=0x0839aaf4 _ZTV20CBrowserEventHandlerILi30EE=0x094e8388 _ZN20CBrowserEventHandlerILi30EEC2Ev=0x08399f90 _ZN20CBrowserEventHandlerILi30EED2Ev=0x083998dc _ZN20CBrowserEventHandlerILi30EED1Ev=0x0839ab20 _ZN20CBrowserEventHandlerILi30EED0Ev=0x0839ab40 _ZTV20CBrowserEventHandlerILi31EE=0x094e839c _ZN20CBrowserEventHandlerILi31EEC2Ev=0x08399fb4 _ZN20CBrowserEventHandlerILi31EED2Ev=0x083998fc _ZN20CBrowserEventHandlerILi31EED1Ev=0x0839ab6c _ZN20CBrowserEventHandlerILi31EED0Ev=0x0839ab8c _ZTV20CBrowserEventHandlerILi32EE=0x094e83b0 _ZN20CBrowserEventHandlerILi32EEC2Ev=0x08399fd8 _ZN20CBrowserEventHandlerILi32EED2Ev=0x0839991c _ZN20CBrowserEventHandlerILi32EED1Ev=0x0839abb8 _ZN20CBrowserEventHandlerILi32EED0Ev=0x0839abd8 _ZTV20CBrowserEventHandlerILi33EE=0x094e83c4 _ZN20CBrowserEventHandlerILi33EEC2Ev=0x08399ffc _ZN20CBrowserEventHandlerILi33EED2Ev=0x0839993c _ZN20CBrowserEventHandlerILi33EED1Ev=0x0839ac04 _ZN20CBrowserEventHandlerILi33EED0Ev=0x0839ac24 _ZTV20CBrowserEventHandlerILi34EE=0x094e83d8 _ZN20CBrowserEventHandlerILi34EEC2Ev=0x0839a020 _ZN20CBrowserEventHandlerILi34EED2Ev=0x0839995c _ZN20CBrowserEventHandlerILi34EED1Ev=0x0839ac50 _ZN20CBrowserEventHandlerILi34EED0Ev=0x0839ac70 _ZTV20CBrowserEventHandlerILi35EE=0x094e83ec _ZN20CBrowserEventHandlerILi35EEC2Ev=0x0839a044 _ZN20CBrowserEventHandlerILi35EED2Ev=0x0839997c _ZN20CBrowserEventHandlerILi35EED1Ev=0x0839ac9c _ZN20CBrowserEventHandlerILi35EED0Ev=0x0839acbc _ZTV20CBrowserEventHandlerILi36EE=0x094e8400 _ZN20CBrowserEventHandlerILi36EEC2Ev=0x0839a068 _ZN20CBrowserEventHandlerILi36EED2Ev=0x0839999c _ZN20CBrowserEventHandlerILi36EED1Ev=0x0839ace8 _ZN20CBrowserEventHandlerILi36EED0Ev=0x0839ad08 _ZTV20CBrowserEventHandlerILi37EE=0x094e8414 _ZN20CBrowserEventHandlerILi37EEC2Ev=0x0839a08c _ZN20CBrowserEventHandlerILi37EED2Ev=0x083999bc _ZN20CBrowserEventHandlerILi37EED1Ev=0x0839ad34 _ZN20CBrowserEventHandlerILi37EED0Ev=0x0839ad54 _ZTV20CBrowserEventHandlerILi38EE=0x094e8428 _ZN20CBrowserEventHandlerILi38EEC2Ev=0x0839a0b0 _ZN20CBrowserEventHandlerILi38EED2Ev=0x083999dc _ZN20CBrowserEventHandlerILi38EED1Ev=0x0839ad80 _ZN20CBrowserEventHandlerILi38EED0Ev=0x0839ada0 _ZTV20CBrowserEventHandlerILi39EE=0x094e843c _ZN20CBrowserEventHandlerILi39EEC2Ev=0x0839a0d4 _ZN20CBrowserEventHandlerILi39EED2Ev=0x083999fc _ZN20CBrowserEventHandlerILi39EED1Ev=0x0839adcc _ZN20CBrowserEventHandlerILi39EED0Ev=0x0839adec _ZTV20CBrowserEventHandlerILi40EE=0x094e8450 _ZN20CBrowserEventHandlerILi40EEC2Ev=0x0839a0f8 _ZN20CBrowserEventHandlerILi40EED2Ev=0x08399a1c _ZN20CBrowserEventHandlerILi40EED1Ev=0x0839ae18 _ZN20CBrowserEventHandlerILi40EED0Ev=0x0839ae38 _ZTV20CBrowserEventHandlerILi41EE=0x094e8464 _ZN20CBrowserEventHandlerILi41EEC2Ev=0x0839a11c _ZN20CBrowserEventHandlerILi41EED2Ev=0x08399a3c _ZN20CBrowserEventHandlerILi41EED1Ev=0x0839ae64 _ZN20CBrowserEventHandlerILi41EED0Ev=0x0839ae84 _ZTV20CBrowserEventHandlerILi42EE=0x094e8478 _ZN20CBrowserEventHandlerILi42EEC2Ev=0x0839a140 _ZN20CBrowserEventHandlerILi42EED2Ev=0x08399a5c _ZN20CBrowserEventHandlerILi42EED1Ev=0x0839aeb0 _ZN20CBrowserEventHandlerILi42EED0Ev=0x0839aed0 _ZTV20CBrowserEventHandlerILi43EE=0x094e848c _ZN20CBrowserEventHandlerILi43EEC2Ev=0x0839a164 _ZN20CBrowserEventHandlerILi43EED2Ev=0x08399a7c _ZN20CBrowserEventHandlerILi43EED1Ev=0x0839aefc _ZN20CBrowserEventHandlerILi43EED0Ev=0x0839af1c _ZTV20CBrowserEventHandlerILi44EE=0x094e84a0 _ZN20CBrowserEventHandlerILi44EEC2Ev=0x0839a188 _ZN20CBrowserEventHandlerILi44EED2Ev=0x08399a9c _ZN20CBrowserEventHandlerILi44EED1Ev=0x0839af48 _ZN20CBrowserEventHandlerILi44EED0Ev=0x0839af68 _ZTV20CBrowserEventHandlerILi45EE=0x094e84b4 _ZN20CBrowserEventHandlerILi45EEC2Ev=0x0839a1ac _ZN20CBrowserEventHandlerILi45EED2Ev=0x08399abc _ZN20CBrowserEventHandlerILi45EED1Ev=0x0839af94 _ZN20CBrowserEventHandlerILi45EED0Ev=0x0839afb4 _ZTV20CBrowserEventHandlerILi46EE=0x094e84c8 _ZN20CBrowserEventHandlerILi46EEC2Ev=0x0839a1d0 _ZN20CBrowserEventHandlerILi46EED2Ev=0x08399adc _ZN20CBrowserEventHandlerILi46EED1Ev=0x0839afe0 _ZN20CBrowserEventHandlerILi46EED0Ev=0x0839b000 _ZTV20CBrowserEventHandlerILi47EE=0x094e84dc _ZN20CBrowserEventHandlerILi47EEC2Ev=0x0839a1f4 _ZN20CBrowserEventHandlerILi47EED2Ev=0x08399afc _ZN20CBrowserEventHandlerILi47EED1Ev=0x0839b02c _ZN20CBrowserEventHandlerILi47EED0Ev=0x0839b04c _ZTV20CBrowserEventHandlerILi48EE=0x094e84f0 _ZN20CBrowserEventHandlerILi48EEC2Ev=0x0839a218 _ZN20CBrowserEventHandlerILi48EED2Ev=0x08399b1c _ZN20CBrowserEventHandlerILi48EED1Ev=0x0839b078 _ZN20CBrowserEventHandlerILi48EED0Ev=0x0839b098 _ZTV20CBrowserEventHandlerILi49EE=0x094e8504 _ZN20CBrowserEventHandlerILi49EEC2Ev=0x0839a23c _ZN20CBrowserEventHandlerILi49EED2Ev=0x08399b3c _ZN20CBrowserEventHandlerILi49EED1Ev=0x0839b0c4 _ZN20CBrowserEventHandlerILi49EED0Ev=0x0839b0e4 _ZTV20CBrowserEventHandlerILi50EE=0x094e8518 _ZN20CBrowserEventHandlerILi50EEC2Ev=0x0839a260 _ZN20CBrowserEventHandlerILi50EED2Ev=0x08399b5c _ZN20CBrowserEventHandlerILi50EED1Ev=0x0839b110 _ZN20CBrowserEventHandlerILi50EED0Ev=0x0839b130 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+template <int id> class CBrowserEventHandler : public CHBEventReceiver {
+public:
+    CBrowserEventHandler();
+    virtual ~CBrowserEventHandler();
+};
+
+template <int id> CBrowserEventHandler<id>::CBrowserEventHandler()
+{
+}
+
+template <int id> CBrowserEventHandler<id>::~CBrowserEventHandler()
+{
+}
+
+extern template class CBrowserEventHandler<1>;
+template CBrowserEventHandler<1>::CBrowserEventHandler();
+template CBrowserEventHandler<1>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<2>;
+template CBrowserEventHandler<2>::CBrowserEventHandler();
+template CBrowserEventHandler<2>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<3>;
+template CBrowserEventHandler<3>::CBrowserEventHandler();
+template CBrowserEventHandler<3>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<4>;
+template CBrowserEventHandler<4>::CBrowserEventHandler();
+template CBrowserEventHandler<4>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<5>;
+template CBrowserEventHandler<5>::CBrowserEventHandler();
+template CBrowserEventHandler<5>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<6>;
+template CBrowserEventHandler<6>::CBrowserEventHandler();
+template CBrowserEventHandler<6>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<7>;
+template CBrowserEventHandler<7>::CBrowserEventHandler();
+template CBrowserEventHandler<7>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<8>;
+template CBrowserEventHandler<8>::CBrowserEventHandler();
+template CBrowserEventHandler<8>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<9>;
+template CBrowserEventHandler<9>::CBrowserEventHandler();
+template CBrowserEventHandler<9>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<10>;
+template CBrowserEventHandler<10>::CBrowserEventHandler();
+template CBrowserEventHandler<10>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<11>;
+template CBrowserEventHandler<11>::CBrowserEventHandler();
+template CBrowserEventHandler<11>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<12>;
+template CBrowserEventHandler<12>::CBrowserEventHandler();
+template CBrowserEventHandler<12>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<13>;
+template CBrowserEventHandler<13>::CBrowserEventHandler();
+template CBrowserEventHandler<13>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<14>;
+template CBrowserEventHandler<14>::CBrowserEventHandler();
+template CBrowserEventHandler<14>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<15>;
+template CBrowserEventHandler<15>::CBrowserEventHandler();
+template CBrowserEventHandler<15>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<16>;
+template CBrowserEventHandler<16>::CBrowserEventHandler();
+template CBrowserEventHandler<16>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<17>;
+template CBrowserEventHandler<17>::CBrowserEventHandler();
+template CBrowserEventHandler<17>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<18>;
+template CBrowserEventHandler<18>::CBrowserEventHandler();
+template CBrowserEventHandler<18>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<19>;
+template CBrowserEventHandler<19>::CBrowserEventHandler();
+template CBrowserEventHandler<19>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<20>;
+template CBrowserEventHandler<20>::CBrowserEventHandler();
+template CBrowserEventHandler<20>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<21>;
+template CBrowserEventHandler<21>::CBrowserEventHandler();
+template CBrowserEventHandler<21>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<22>;
+template CBrowserEventHandler<22>::CBrowserEventHandler();
+template CBrowserEventHandler<22>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<23>;
+template CBrowserEventHandler<23>::CBrowserEventHandler();
+template CBrowserEventHandler<23>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<24>;
+template CBrowserEventHandler<24>::CBrowserEventHandler();
+template CBrowserEventHandler<24>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<25>;
+template CBrowserEventHandler<25>::CBrowserEventHandler();
+template CBrowserEventHandler<25>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<26>;
+template CBrowserEventHandler<26>::CBrowserEventHandler();
+template CBrowserEventHandler<26>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<27>;
+template CBrowserEventHandler<27>::CBrowserEventHandler();
+template CBrowserEventHandler<27>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<28>;
+template CBrowserEventHandler<28>::CBrowserEventHandler();
+template CBrowserEventHandler<28>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<29>;
+template CBrowserEventHandler<29>::CBrowserEventHandler();
+template CBrowserEventHandler<29>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<30>;
+template CBrowserEventHandler<30>::CBrowserEventHandler();
+template CBrowserEventHandler<30>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<31>;
+template CBrowserEventHandler<31>::CBrowserEventHandler();
+template CBrowserEventHandler<31>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<32>;
+template CBrowserEventHandler<32>::CBrowserEventHandler();
+template CBrowserEventHandler<32>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<33>;
+template CBrowserEventHandler<33>::CBrowserEventHandler();
+template CBrowserEventHandler<33>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<34>;
+template CBrowserEventHandler<34>::CBrowserEventHandler();
+template CBrowserEventHandler<34>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<35>;
+template CBrowserEventHandler<35>::CBrowserEventHandler();
+template CBrowserEventHandler<35>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<36>;
+template CBrowserEventHandler<36>::CBrowserEventHandler();
+template CBrowserEventHandler<36>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<37>;
+template CBrowserEventHandler<37>::CBrowserEventHandler();
+template CBrowserEventHandler<37>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<38>;
+template CBrowserEventHandler<38>::CBrowserEventHandler();
+template CBrowserEventHandler<38>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<39>;
+template CBrowserEventHandler<39>::CBrowserEventHandler();
+template CBrowserEventHandler<39>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<40>;
+template CBrowserEventHandler<40>::CBrowserEventHandler();
+template CBrowserEventHandler<40>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<41>;
+template CBrowserEventHandler<41>::CBrowserEventHandler();
+template CBrowserEventHandler<41>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<42>;
+template CBrowserEventHandler<42>::CBrowserEventHandler();
+template CBrowserEventHandler<42>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<43>;
+template CBrowserEventHandler<43>::CBrowserEventHandler();
+template CBrowserEventHandler<43>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<44>;
+template CBrowserEventHandler<44>::CBrowserEventHandler();
+template CBrowserEventHandler<44>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<45>;
+template CBrowserEventHandler<45>::CBrowserEventHandler();
+template CBrowserEventHandler<45>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<46>;
+template CBrowserEventHandler<46>::CBrowserEventHandler();
+template CBrowserEventHandler<46>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<47>;
+template CBrowserEventHandler<47>::CBrowserEventHandler();
+template CBrowserEventHandler<47>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<48>;
+template CBrowserEventHandler<48>::CBrowserEventHandler();
+template CBrowserEventHandler<48>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<49>;
+template CBrowserEventHandler<49>::CBrowserEventHandler();
+template CBrowserEventHandler<49>::~CBrowserEventHandler();
+extern template class CBrowserEventHandler<50>;
+template CBrowserEventHandler<50>::CBrowserEventHandler();
+template CBrowserEventHandler<50>::~CBrowserEventHandler();
