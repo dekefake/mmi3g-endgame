@@ -43,12 +43,12 @@ void CHBFunctionMethod::sendSessionProcessing(unsigned long long id)
             isSet = setHandle(tag, handle);
             if (isSet && tag.write(stream)) {
                 unsigned short length = stream->m_size;
-                MOSTHeader header(static_cast<unsigned short>(id >> 32), fblock, instance, m_functionId, OPTYPE_PROCESSING, length);
+                unsigned long long client = id >> 32;
+                MOSTHeader header(static_cast<unsigned short>(client), fblock, instance, m_functionId, OPTYPE_PROCESSING, length);
                 CHBMessageEvent *event = CHBMessageEvent::create(MOSTMessage(header, *stream, 0, 255));
                 event->post(currentThread(), queueAddress(static_cast<unsigned>(id >> 32) >> 16));
             }
         }
-        __asm__("" : : "X"(stream));
         int unused = handle & 2;
         int offset = ((unused >> 2) + 1) << 2;
         ((CHBMessageStream *)((char *)&trace + offset))->CHBMessageStream::~CHBMessageStream();

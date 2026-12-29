@@ -1364,14 +1364,14 @@ void CPAMEngineering::connectionStarted(const CConn *conn)
 bool CAudioManagementPresCtrl::updateMixerControl(const CConn &conn, const signed char &mode, bool start)
 {
     CHBTrace trace(&traceUpdateMixer);
+    int reserved = 0;
     if (m_variant == 3) {
         trace.info(msgLowVariant);
         return true;
     }
     int a, c;
-    int z = 0;
-    asm volatile("" : "+r"(z));
-    if (findMixerMapping(&conn, &mode, &a, &c, z, z)) {
+    if (findMixerMapping(&conn, &mode, &a, &c, reserved, reserved)) {
+        bool ok = false;
         if (start) {
             trace.info(msgHighStart);
             if (conn.m_id == 22) {
@@ -1379,7 +1379,7 @@ bool CAudioManagementPresCtrl::updateMixerControl(const CConn &conn, const signe
                 setMute(p, 0);
                 releaseSoundMgr(p);
             }
-            bool ok = m_mixer.connect(a, c, 0, 0) == 0;
+            ok = m_mixer.connect(a, c, 0, 0) == 0;
             if (ok) {
                 trace.info(msgMwb);
                 m_engineering.connectionStarted(&conn);

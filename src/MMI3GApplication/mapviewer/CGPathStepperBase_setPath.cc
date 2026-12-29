@@ -40,14 +40,11 @@ int CGPathStepperBase::setPath(const CGPathPoint *points, int count, CGPathBuffe
                 }
             }
             if (!m_smoothing) {
-                register int reserved __asm__("r7");
-                __asm__("" : "=r"(reserved));
                 for (int i = count - 1; i >= 0; i--) {
                     target[i] = points[i];
                     target[i].m_x += deltaY.truncated();
                     target[i].m_y -= deltaX.truncated();
                 }
-                __asm__("" : : "r"(reserved));
                 m_points = target;
             } else {
                 if (m_smoothing == 128) {
@@ -110,7 +107,8 @@ int CGPathStepperBase::setPath(const CGPathPoint *points, int count, CGPathBuffe
                             m_pointCount++;
                     }
                     CGPathPoint &last = target[m_pointCount];
-                    int lastX = points[i].m_x;
+                    const CGPathPoint &end = points[i];
+                    int lastX = end.m_x;
                     lastX += deltaY.truncated();
                     last.m_x = lastX;
                     int *lastY = &target[m_pointCount].m_y;
