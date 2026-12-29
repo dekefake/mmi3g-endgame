@@ -112,6 +112,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   further down in the file counts too: `mpeg4_restore_vector_row` matches only with `mpeg4_copy_rows` after it.
 - Software-pipelined loops that save `csr`, clear its lowest bit and restore it are what 4.32 makes without `-mi`; with any `-mi` it does not. So `csr` alone
   does not prove hand-written assembly: try the function without `-mi` first. A conditional restore inside the loop is a better sign.
+- CAL and DivX need `4.32 -o2 -ml3`, `frame_pool.c` and `buf_alg.c` also `-mt`, two DivX DMA functions `-o1`. Pointers are read after the `if`/`else`
+  that picks a channel, not in the declarations. The blocks of a `switch` come out in reverse source order. A `void *` local stops repeated loads.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -154,6 +156,10 @@ Words that differ of the function's length, best draft:
 | `mpeg4_parse_visual_object`, `mpeg4_parse_visual_sequence` | 15 and 2 words, two saved registers swapped; declaration order, control flow, `restrict` and options tried |
 | MPEG-4 0x80767044, 0x8076433c | only padding: need 0x807667a0, 0x80766c98 and 0x80766ed8 in the file |
 | MPEG-4 0x807692b4, 0x809bcfe0, 0x809bc2dc, 0x80980ea0, 0x80984800, 0x80766c98, 0x807699e0, 0x8076c4e0, 0x8096a300, 0x8096de60, 0x8076c0a0, 0x8076c6c0, 0x8076c8e0 | registers, load order or unrolling; 10 of 79 words at best |
+| `cal_queue_set_buffers`, `cal_process_input`, `cal_idma2_init` | 1 of 22 (operand order of an add), 3 of 25 (one compare), 7 of 36 |
+| `cal_extended_error`, `cal_free`, `cal_alloc`, `cal_set_ports`, `frame_pool_find_free` | 24 of 34, 69 of 144 (alignment loop and a register swap, `cal_alloc` the same), about 65, 16 of 43 |
+| `cal_find_scratch`, `cal_next_command`, `cal_run_commands`, `cal_dequeue_buffers`, `cal_init` | not close; 50 and 60 forms tried for the first two. `cal_process` and `cal_control` are empty |
+| DivX 0x8078f020, 0x809a7ef4, 0x809a8080, 0x809a8174, 0x8078f46c, 0x809c7868, 0x809c8260, 0x807911e0 | table base registers in the VLC loops, schedule, store order; the loop of the last one is not pipelined in the image |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
@@ -177,7 +183,7 @@ of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **The other codecs: CGT 4.32**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. 23 of 33 functions
-tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3; none for DivX and MP3 yet. Callers need `-ml3` (far calls);
+tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3, and later DivX; none for MP3 yet. Callers need `-ml3` (far calls);
 `-o2` and `-o3` give the same code for these, and `split` in WMA needs `-mt`. Parts of the codecs are hand-written assembly. Test for a compiler:
 `int f(void) { return 3; }` loads the constant in the `.D` unit (`mvk .D1 3,a4`), which 5.1.0 to 7.4.24 do not do.
 
