@@ -391,25 +391,17 @@ void HWGDrawable_fadeStops(HWGDrawable *d, float *s, int *n)
 
 float HWGDrawable_fadeAlpha(HWGDrawable *d, int x)
 {
-    int start = d->fadeStart;
-    int end = start + d->fadeLength;
+    int end = d->fadeStart + d->fadeLength;
     float r;
 
-    __asm__ ("" : : "r" (x));
-    if (start > x)
+    if (d->fadeStart > x)
         r = 1.0f;
     else if (end <= x)
         r = 0.0f;
     else {
-        register int len __asm__("r3");
-
         r = 1.0f;
-        if ((len = d->fadeLength) != 0) {
-            int s = start;
-
-            __asm__ ("" : "+r" (s));
-            r = 1.0f - (float)(x - s) / (float)len;
-        }
+        if (d->fadeLength != 0)
+            r = 1.0f - (float)(x - d->fadeStart) / (float)d->fadeLength;
     }
     return r;
 }
