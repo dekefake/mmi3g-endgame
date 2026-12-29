@@ -10,22 +10,21 @@ int CDispatcher_AddRespMsgListener(void **d, const char *name, const char *key, 
 
 int CDispatcher_AddRespMsgListenerSrc(void **d, const char *name, const char *key, void *cb, void *arg)
 {
-    int ret = 2;
+    int ret = 0;
 
     if (d == NULL) {
+        ret = 2;
     } else if (name == NULL) {
         CDChannel_SendError2Router(*d, "CDispatcher_AddRespMsgListenerSrc(): invalid parameter.");
+        ret = 2;
     } else if (*name == '\0') {
         CDChannel_SendError2Router(*d, "CDispatcher_AddRespMsgListenerSrc(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 2;
     } else if (key == NULL) {
         CDChannel_SendError2Router(*d, "CDispatcher_AddRespMsgListenerSrc(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 2;
     } else if (*key == '\0') {
         CDChannel_SendError2Router(*d, "CDispatcher_AddRespMsgListenerSrc(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 2;
     } else {
         ret = sCDispatcher_AddStdNotificationCb(d, 2, name, key, cb, arg);
