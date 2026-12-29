@@ -8,7 +8,6 @@ class CReorderEntryData;
 class SData8;
 class SData6;
 class CWayWalkItem;
-class SData11;
 
 class CNavWaySegments {
 public:
@@ -171,18 +170,7 @@ public:
 class SData10 {
 public:
     char m_unused0[16];
-    SData11 *m_16;
-};
-
-class SData12 {
-public:
-    char m_data[4];
-};
-
-class SData11 {
-public:
-    char m_unused0[1];
-    SData12 m_1;
+    int m_16;
 };
 
 extern "C" {
@@ -204,7 +192,7 @@ void postSemaphore(int semaphore) __asm__("FUN_08e88db4");
 int assignBlock(SData7 *, int) __asm__("FUN_08e9e9a8");
 int assignBlock2(SData7 *object, int value) __asm__("FUN_08e9e9c4");
 CWayWalkItem *moveTarget(SData9 *target, int distance) __asm__("FUN_08ecb924");
-void setPosition(CKdvMetaArrayPos *, SData10 *, SData12 *) __asm__("FUN_08ecc148");
+void setPosition(CKdvMetaArrayPos *, SData10 *, int) __asm__("FUN_08ecc148");
 int lengthBefore(CKdvMetaArrayPos *position, SData10 *pos) __asm__("FUN_08ecc190");
 int createModule() __asm__("FUN_08ee86cc");
 int createModule2() __asm__("FUN_08ee87c0");
@@ -290,7 +278,7 @@ CWayWalkItem *moveTarget(SData9 *target, int distance)
 
 int lengthBefore(CKdvMetaArrayPos *position, SData10 *pos)
 {
-    setPosition(position, pos, &pos->m_16->m_1);
+    setPosition(position, pos, pos->m_16 + 1);
     return position->twid();
 }
 
