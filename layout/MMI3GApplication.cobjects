@@ -26880,3 +26880,6 @@ split src/MMI3GApplication/nav/destinationQueue.cc
 split src/MMI3GApplication/nav/maneuverQueue.cc
 split src/MMI3GApplication/nav/navigationRunner.cc
 split src/MMI3GApplication/nav/speechJobs_instance.cc
+split src/MMI3GApplication/fuf/CArcTable_equals.cc
+split src/MMI3GApplication/fuf/CGrammarSymbolTable_equals.cc
+split src/MMI3GApplication/mme/CUdFileMap_equals.cc
