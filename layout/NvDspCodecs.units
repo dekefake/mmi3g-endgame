@@ -1,4 +1,8 @@
 # address size source flags
+8085f6a8 108 src/NvDspCodecs/dts/cinit_scale_factor_quant6.c
+8085f7b0 208 src/NvDspCodecs/dts/cinit_scale_factor_quant7.c
+8085f9b8 208 src/NvDspCodecs/dts/cinit_lossy_quant_d.c
+8085fbc0 208 src/NvDspCodecs/dts/cinit_lossless_quant_d.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c
