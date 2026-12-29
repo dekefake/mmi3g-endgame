@@ -121,6 +121,13 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Loops that load ahead need `-mh<n>` with a number (MP3 encoder: `4.32 -o2 -ml3 -mh64`, from `-mh24` on); plain `-mh` is far off. Its interface file needs `-ms2`.
 - `#pragma UNROLL(2)` for a loop the image unrolled twice. The order in which sums are set to zero decides their registers. An `unsigned` table index stays a value
   of its own, an `int` one is folded into the address.
+- Pipelined copy loops: `restrict` on parameters and locals, pointers set just before each loop, stepped with `*out = *in++; out += 2`. Index forms gave serial loops.
+- Two loads of one field: read one through another pointer type, e.g. a `void *` local cast where it is used. `lddw` on an `int` array needs
+  `_nassert(((int)p & 7) == 0)`; `_memd8` gives `ldndw`. `int *p = a[i]; p[0] = 0` gives one `stndw`, `a[i][0] = 0` two `stw`. A `double` member aligns the whole struct.
+- With many constant offsets the index registers `a16`-`a31`, then `a0`-`a2`, are handed out in source order, and stores of one value come out in reverse
+  source order: read the order off the image. Swapping two neighbouring stores can fix an `a10`/`a11` swap in the whole function.
+- MPEG-2 needs `4.32 -o3 -ml3`: callees come first, then the other functions in reverse alphabetical order, so the names must fit the image. AC-3 needs
+  `4.32 -o2 -ml3`, some files `-ms2`. A run of `nop 1` up to 32 bytes marks a new source file.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -173,6 +180,11 @@ Words that differ of the function's length, best draft:
 | MP3 decoder 0x809c18fc, 0x809c1958, 0x80975220, 0x8097301c | one draft each. The image stores a field and loads it straight back (also 0x80971020, 0x809717e8): `volatile` or `-o1` not tried out. `-mt` breaks `mp3dec_copy_header` |
 | `mp3enc_count_bits_2`, `mp3enc_count_bits_escape`, `mp3enc_choose_table` | `a16` and `a17` swapped (550 forms), 106 of 108 without registers (2,600 forms), 139 of 145: retry after the other two |
 | `mp3enc_request_work_memory`, `mp3enc_request_table_memory` | store order, 22 of 38 and 6 of 26 the same; no orders tried |
+| `ac3_parse_bsi`, `ac3_interleave`, `ac3_align_channels`, `ac3_rematrix` | one spilled temporary in `a5` for `a3` (300 forms); registers only; the first loop is unrolled by 4 in the image; table base. The last three are worth a retry with stepped pointers |
+| `ac3_tables_get`, `ac3dec_codec_control`, `ac3_parse_header`, `ac3dec_decode_frame`, `ac3_start_block`, `ac3_read_bsi`, `ac3_delta_bit_alloc`, `ac3_find_sync` | schedule and registers, 20 to 900 forms each |
+| `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
+| `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
+| MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
