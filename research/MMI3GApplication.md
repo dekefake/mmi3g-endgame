@@ -1337,11 +1337,11 @@ Parked:
 - Left in asm and untried: the other ~95 of the lists above (state handlers with by-value struct stack parameters `08435b44`, constructors `084393e0`, chained `CHBString`/sqlite sequences in 0x8600000-0x8610000 such as `0860b444`, 0x89b0000-0x89c0000 listener/list handlers `089baad8`).
 ## Round mmi-av34 (0x9094000-0x9110000)
 
-- Matched (8): `audio/reqTraceAV34.cc` (`090c5ce8`, siblings of `090e9240`), `audio/respAV34*.cc` (`090b3a20 090bc9ac 09094718` from `tools/genresp2.py`; hand `090f4260 0909d548 090d7094 09103428`): multi-case `086fcf34`/`09052b3c`/`086fcf04` responders. Shapes: `if (v == C) { p->get(&m.m_K); if (lockStatus(&lock) != -1) return 0; m.m_L = m.m_K; goto ok; }` ladder with empty `if (v == C) goto ok;` arms kept separate (an `||` chain adds `mov #2,r2`); the stores copy from scratch fields of the message (frame size shows them: `m.m_28` is r14+32), a short or byte store takes `short *`/`char` fields; `&m.m_K` not `&pm->m_K` once the message has more than 8 fields; `m.send()`.
+- Matched (8): `audio/reqTraceAV34.cc` (`090c5ce8`, siblings of `090e9240`), the request parsers `hb/CSPH{SDARSTuner,CarLight,CarSuspensionControl,AudioManagement,CallLists,MOSTInfo,SwdlDeviceInfo}SARequest.cc`.
 - Untried: the message-constructor responders `0910b9f4 090d10c8 090fc34c` (arms with several typed getters, `genresp2.py` handles one getter per arm with an `int` result); `090ddc10` not attempted.
 ## Round mmi-av35 (message-constructor responders, 0x9094000-0x9110000)
 
-- Matched (10): `audio/respAV35.cc` (`090f71b8 090b0c34 09098640 090a9394 090c0600 090ca614 0909b2d0`, from `tools/genresp3.py`), hand `respAV35B.cc` (`090f1930`), `respAV35C.cc` (`090d50a8`), `respAV35D.cc` (`090c3294`). Shapes: the message is a ctor/dtor struct holding only the typed getter outputs that are never copied; every scratch that is later stored to a message field is a separate top-level local, sorted by frame offset, declared after `M m` (the struct ends where the first local starts); `09052ae4` writes a `long long` local (low word copied), `086fcf04` a `short`; stores take the sim of `add #K,r1 / mov.l @r1,r1 / mov.l r1,@(D,r14|msg)` forms, a store in a getter's delay slot comes before that getter's call. List arms (`n` getter, list `init(n)`, loop of element getter + `add`, `m.f.assign(&L)`, `L.fini()`) use a POD list local declared before the scratch locals with plain member calls (`init`/`fini` are not ctor/dtor), `assign`/`add` void or int per `jsr @r1` vs `jsr @r0`; a `char` scratch needs `union { char c; int i; }` to avoid hole filling next to a `short` local.
+- Matched (10): the request parsers `hb/CSPH{ProfileManager,SMS,CarKombi,Bluetooth,CarComfort,DABTuner,InfotainmentRecorder,Browser,MediaRecorder,DataDisplay}SARequest.cc`. Shape of all `CSPH*SARequest.cc`: an `if`/`else if` chain on the request type with empty arms, values declared in the arm that reads them, list arms with a real list object. The request struct has one member per request type; one without parameters still takes 4 bytes, also at the end.
 
 - Untried: the message-constructor responders `090c7dd8 090ecbac 090a3784` (arms with several typed getters, `genresp2.py` handles one getter per arm with an `int` result); heap-message writers `090cbee0`; `090e02ac 090e55ec 090a19e0` not attempted.
 ## Round mmi-av36 (heap-message writers, CBths/media leftovers)
@@ -1685,7 +1685,6 @@ Parked:
   `add #64` into a callee-saved register and `@(0,rN)`. List readers/writers (`sa/listIo.cc`): `int n = m_0;
   io2(io1(s, &n), &m_12); for (i < m_0) io2(s, m_8 + i * E);`, readers `int n = 0;` with `reserve(n)` before the
   loop and `m_0 = n` after it.
-- `audio/respAV35*.cc` were committed without their `split` lines; they are registered now.
 - Message senders (`sa/msgFieldsNosib.cc`, `msgStackNosib.cc`, `msgRequestNosib.cc`, `msgFactory.cc`):
   - The callee-saved registers follow local-alloc's priority, references over lifetime in insns: `self` (three
     references) ties with a parameter stored right after `create` and wins the tie as the older quantity. Each
