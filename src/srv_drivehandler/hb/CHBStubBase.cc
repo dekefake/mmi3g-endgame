@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN10CHBProcessC1Ev=0x0804c32c _ZN13CHBStubClientC1EjiRK10CHBProcess=0x0806291c */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 extern const char stubBaseFile[] __asm__("s_0807dbd8");

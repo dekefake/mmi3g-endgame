@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 #include "CHBEventQueue.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");

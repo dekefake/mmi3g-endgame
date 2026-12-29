@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 extern char vt_08046594[] __asm__("d_0806f558");
 extern char vt_080466b0[] __asm__("d_0806f56c");
 extern "C" {

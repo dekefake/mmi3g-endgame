@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x080689dc _ZN8CHBTraceD1Ev=0x08068990 _ZN9CHBStringC1EPKc=0x08068150 _ZN9CHBStringC1ERKS_=0x08068430 _ZN9CHBStringD1Ev=0x08067e04 _ZdlPv=0x0806a364 _Znwj=0x0806a470 _ZN15CHBFormatStringC1EPKcz=0x08067ed8 _ZN15CHBFormatStringD1Ev=0x08067e7c */
 typedef __builtin_va_list va_list;
 #define CHBSTRING_IMPL

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 void internalEventInit(int initialize, int priority) __asm__("FUN_0804e224");
 void internalEventInitConstruct() __asm__("FUN_0804e288");

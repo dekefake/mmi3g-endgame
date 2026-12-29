@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08050088 _ZN9CHBStringD1Ev=0x0804fd4c _ZN20CHBDeviceInputStreamC1ER11CHBIODevicei=0x08053748 _ZN20CHBDeviceInputStreamD1Ev=0x08053790 _ZN15CHBTraceRequestC1ER14CHBInputStream=0x08052468 _ZN15CHBMemoryStreamC1Ej=0x08054680 _ZN15CHBMemoryStreamD1Ev=0x08054264 */
 #pragma interface
 #include "CHBString.h"

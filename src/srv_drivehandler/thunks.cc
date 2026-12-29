@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti */
 /* asmtree-syms: _ZThn4_N13Class08050cf84callEv=0x08050cec _ZThn4_N13Class08050d8c4callEv=0x08050d80 */
 /* asmtree-syms: _ZThn4_N13Class080537904callEv=0x08053784 _ZThn4_N13Class080537c04callEv=0x080537b4 */
 /* asmtree-syms: _ZThn4_N13Class080538984callEv=0x0805388c _ZThn4_N13Class080539204callEv=0x08053914 */

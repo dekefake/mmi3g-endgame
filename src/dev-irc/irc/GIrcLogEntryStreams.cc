@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN13CGIrcLogEntry4readER11CGIrcStream=0x080620f4 _ZN13CGIrcLogEntry5writeER11CGIrcStream=0x080621bc _ZN13CGIrcLogEntryaSERKS_=0x08062260 */
 extern const char ircSourceFile[] __asm__("s_08070534");
 

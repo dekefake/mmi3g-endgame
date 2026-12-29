@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CHBRunnableC2Ev=0x080596e0 _ZTV21CHBErrorHandlerThread=0x08075dd4 _ZN21CHBErrorHandlerThreadC1EPK17CHBThreadRegistryRKP7CHBListIiEj=0x08047704 _ZN18CHBWatchdogOptionsC1EiPKPKc=0x08047770 _ZN7CHBListIiE7reserveEi=0x080472a8 _ZN16CHBThreadAddressC1Eii=0x0804c364 _ZN10CHBAddressC1ERK16CHBThreadAddressS2_=0x08049d20 _ZN10CHBAddressD1Ev=0x080467d0 _ZN10CHBMessageC1ERK10CHBAddressiii=0x080499f8 _ZN21CHBClassLoaderRequestC1EtPKci=0x080479a0 _Znwj=0x080550a0 */
 #pragma interface
 #include "CHBList.h"

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 extern const char text0806e300[] __asm__("s_0806e300") = "FATAL ERROR\t in %s:%u\n";
 extern const char text08071e6c[] __asm__("s_08071e6c") = "CGIrcLogEntry.cpp";
 extern const char text080723b0[] __asm__("s_080723b0") = "CGIrcControlJob.cpp";

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CHBRunnableC2Ev=0x080596e0 _ZN14CHBEventThreadC1EP13CHBDispatcher=0x0804e8dc _ZTV14CHBEventThread=0x08076a10 */
 #pragma interface
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");

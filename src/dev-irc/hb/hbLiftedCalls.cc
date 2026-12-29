@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern char D_08076c28[] __asm__("d_08073794");
 extern char D_08076fb8[] __asm__("d_08072bf0");
 extern char T_08043e94[] __asm__("FUN_0806bfc0");

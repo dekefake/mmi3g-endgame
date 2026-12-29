@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CHBConditionD1Ev=0x08056e10 */
 struct pthread_mutex_t;
 struct pthread_cond_t;

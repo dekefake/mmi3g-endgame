@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new */
 /* asmtree-syms: _ZN9W08049a84C1Ehht=0x08049a3c _ZN9W08049a84D1Ev=0x080499d4 _ZN9L08047e24ixEi=0x08048138 */
 
 struct V0804e93c {

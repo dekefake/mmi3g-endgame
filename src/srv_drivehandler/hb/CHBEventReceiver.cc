@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV16CHBEventReceiver=0x08076998 _ZN16CHBEventReceiverD0Ev=0x0804de7c _ZN16CHBEventReceiverD1Ev=0x0804de24 _ZN16CHBEventReceiverD2Ev=0x0804ddcc _ZdlPv=0x08054dcc */
 class CHBEventReceiver;
 

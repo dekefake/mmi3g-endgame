@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14TemperatureMsgC1ERK15MldrTemperature=0x08064f28 _ZN12DriveInfoMsgC1ERK13MldrDriveInfo=0x08064d68 _ZN11SlotInfoMsgC1ERK12MldrSlotInfo=0x08065090 */
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 

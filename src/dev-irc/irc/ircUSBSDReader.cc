@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN15CGIrcRingBufferI9E08044d6cE3addEPKS0_=0x08044fc0 _ZN8CGIrcLogI9E08044d6cE3addERKS0_=0x0804506c _ZN9E08044d6caSERKS_=0x080638b8 _ZN15CGIrcRingBufferI9E08044da4E3addEPKS0_=0x08045184 _ZN8CGIrcLogI9E08044da4E3addERKS0_=0x08045230 _ZN9E08044da4aSERKS_=0x080639c8 _ZN15E08044d6cFieldsC1Ev=0x08044d6c _ZN15E08044d6cFieldsD1Ev=0x08044d84 _ZN15E08044da4FieldsC1Ev=0x08044da4 _ZN15E08044da4FieldsD1Ev=0x08044dbc _ZN9CHBStringC1EPKc=0x08068150 _ZN9CHBStringD1Ev=0x08067e04 */
 #include <devctl.h>
 #include <errno.h>

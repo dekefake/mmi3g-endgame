@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN8CHBMutexC1Ev=0x080583ac _ZN7CHBWDogC1EP10CHBChanneliP23CHBThreadWatchdogClientij=0x0805e9c8 */
 #include "CHBThread.h"
 

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int MsgReceive(int channel, void *message, int size, void *info) __asm__("MsgReceive");
 int MsgReply(int receive, int status, const void *message, int size) __asm__("MsgReply");
 int MsgError(int receive, int error) __asm__("MsgError");

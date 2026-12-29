@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN15CGIrcRingBufferI9E08043d44E3addEPKS0_=0x08044330 _ZN8CGIrcLogI9E08043d44E3addERKS0_=0x080443d8 _ZN9E08043d44aSERKS_=0x0806251c _ZN9E08043d44C1Ev=0x08043d44 _ZN9E08043d44D1Ev=0x08043d5c _ZN15CGIrcControlJobC1Ev=0x08065d3c _ZN9CHBStringC1EPKc=0x08068150 _ZN9CHBStringD1Ev=0x08067e04 */
 struct Ocb;
 #define IOFUNC_OCB_T struct Ocb

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZTV18CPTracePersistence=0x080789e8 _ZN18CPTracePersistenceC1Ev=0x080607e4 _ZN9B080789f0C2Ev=0x0806ef28 _Znwj=0x080550a0 */
 #include "CHBTrace.h"
 

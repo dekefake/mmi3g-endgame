@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fstrict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHBProxyEntryC2EPKc=0x0804c1d4 _ZN15CHBProxyAddressC1ERKS_=0x0804be1c _ZN10CHBChannelC1ERKS_=0x0804c9ca _ZN17CInterfaceVersionC1ERKS_=0x0805b35a _ZN21CHBProxySubscriptionsC1Eii=0x080721cc _ZN12CHBProxyBaseC1EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080721f4 _ZTV12CHBProxyBase=0x0807dc00 */
 #include "CHBProxyBase.h"
 

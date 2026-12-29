@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _Znaj=0x0806a498 _ZdaPv=0x0806a4d4 _Z10hbListCopyIsEvPT_PKS0_i=0x08047dac _Z10hbListCopyIiEvPT_PKS0_i=0x08061ab0 _ZN7CHBListIsE7reserveEi=0x08048c00 _ZN7CHBListIsE6resizeEiRKs=0x0806529c _ZN7CHBListIsEixEi=0x08065308 _ZN7CHBListIsE6insertEiiPKs=0x08052c68 _ZN7CHBListIiE6insertEiiPKi=0x08061f44 */
 #include "CHBList.h"
 

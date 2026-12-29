@@ -2,7 +2,7 @@ import os
 import re
 
 DEFAULT = "-Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop"
-CXX = " -fno-exceptions -fno-rtti -fno-builtin"
+CXX = " -fno-exceptions -fno-rtti -fno-builtin -fcheck-new"
 QNX_SRC = "$GCC_3_3_QNX_SRC/libstdc++-v3/libsupc++"
 
 
@@ -28,9 +28,13 @@ class Harman:
                 words.append(flag)
         includes = [flag for flag in words if flag.startswith("-I")] + ["-I" + self.out]
         rest = [flag for flag in words if not flag.startswith("-I")]
-        folder = "-I%s " % os.path.dirname(path)
+        folder = os.path.dirname(path)
+        root = "/".join(path.split("/")[:2])
+        extra_inc = ["-I" + folder]
+        if path.startswith("src/") and os.path.isdir(root + "/hb"):
+            extra_inc += ["-I" + root + "/hb", "-I" + root]
         return self.compile(path, output, " ".join(rest + [extra]).strip(), gcc=gcc,
-                            includes=folder + " ".join(includes) + " ")
+                            includes=" ".join(dict.fromkeys(extra_inc + includes)) + " ")
 
     def harman_objects(self, order, folder, extra="", flags="", isa="sh4"):
         asms = [(path, self.harman(path, "cs/%s.s" % self.stem(path, folder), extra=(

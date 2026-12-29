@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include <errno.h>
 extern "C" int MsgSend(int connection, const void *message, int size, void *reply, int replySize);
 

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CHBTimerKeyC1EP12CHBTimerData=0x0805f6ae _ZN11CHBTimerKeyD1Ev=0x0805f6be */
 struct CHBTimerData {
     int m_0;

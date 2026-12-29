@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-optimize-sibling-calls */
 /* asmtree-syms: _Znwj=0x0806a470 _Znaj=0x0806a498 _ZdlPv=0x0806a364 _ZdaPv=0x0806a4d4 _ZN10HBHashNodeC1Ev=0x0806b71a _ZN10HBHashNodeC1EiiPS_=0x0806b706 _ZN11HBHashTable4linkEP10HBHashNodeii=0x0806b730 _ZN11HBHashTable4initEj=0x0806b790 _ZN11HBHashTable6bucketEi=0x0806b868 _ZN11HBHashTable5clearEv=0x0806b890 _ZN11HBHashTable4growEj=0x0806b9bc _ZN11HBHashTable6insertEii=0x0806ba90 _ZN11HBHashTable4findEi=0x0806bb04 _ZN11HBHashTable10nextBucketEP10HBHashNode=0x0806bb8c _ZN11HBHashTable5firstEv=0x0806bbe8 */
 struct HBHashNode {
     int key;

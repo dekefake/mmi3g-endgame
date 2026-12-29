@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZdaPv=0x08055104 _ZN7CHBListI9P08043bc4ED1Ev=0x08043bc4 _ZN7CHBListI9P08046c70ED1Ev=0x08046c70 _ZN7CHBListI9P0804b204ED1Ev=0x0804b204 _ZN7CHBListI9P0804f23cED1Ev=0x0804f23c _ZN7CHBListI9P080525a0ED1Ev=0x080525a0 _ZN7CHBListI9P08057b24ED1Ev=0x08057b24 _ZN7CHBListI9P0805b0c0ED1Ev=0x0805b0c0 _ZN7CHBListI9P0805c230ED1Ev=0x0805c230 _ZN7CHBListI9P08071ffcED1Ev=0x08071ffc */
 #include "CHBList.h"
 

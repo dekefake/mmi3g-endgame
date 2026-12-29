@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop  */
 #include "CHBTrace.h"
 void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_0805b3fc");
 void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_0805b40c");

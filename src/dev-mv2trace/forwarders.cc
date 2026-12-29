@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 void target080441d8(int x, int y) __asm__("FUN_0804417c");
 void call080441d8() __asm__("FUN_080441d8");

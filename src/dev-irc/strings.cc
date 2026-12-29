@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 extern const char text0806e2e4[] __asm__("s_0806e2e4") = "Assertion failed\t in %s:%u\n";
 extern const char text080709cc[] __asm__("s_080709cc") = "Buffer size %d for %s too small.\n";
 extern const char text080709f0[] __asm__("s_080709f0") = "_%d";

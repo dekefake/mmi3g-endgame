@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9S0804b2d8C1EPKc=0x08068150 _ZN9S0804b2d8D1Ev=0x08067e04 _ZN9S0804b2d86formatEPKcz=0x080682f4 _ZNK9S0804b2d86reportERKS_S1_=0x0806a724 _Znwj=0x0806a470 _ZnwjRKSt9nothrow_t=0x0806a484 _Znaj=0x0806a498 _ZnajRKSt9nothrow_t=0x0806a4ac _ZdlPv=0x0806a364 _ZdlPvRKSt9nothrow_t=0x0806a4c0 _ZdaPv=0x0806a4d4 _ZdaPvRKSt9nothrow_t=0x0806a4e8 */
 
 namespace std {

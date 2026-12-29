@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN9CHBTracerC1EPvS0_=0x08068d58 _Znwj=0x0806a470 */
 struct CHBTraceRecord;
 typedef void (*CHBTraceWriter)(CHBTraceRecord *record);

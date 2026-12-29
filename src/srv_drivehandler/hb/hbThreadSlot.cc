@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" void *pthread_getspecific(int key);
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");

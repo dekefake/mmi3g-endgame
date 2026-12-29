@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znaj=0x08045874 _Z10hbListCopyIcEvPT_PKS0_i=0x08047994 _ZN7CHBListIcEC1ERKS0_=0x08047b00 */
 void *operator new[](unsigned int size) throw();
 template <class T> void hbListCopy(T *dst, const T *src, int n);
