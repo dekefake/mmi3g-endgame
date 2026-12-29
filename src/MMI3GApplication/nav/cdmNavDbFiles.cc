@@ -109,26 +109,25 @@ void addNavDbInfo(char **end, char *info, int size, const char *text)
 
 int buildNavDbFileName(const SCdmNavDbFile *file, char *name, int size)
 {
+    const char *text;
     int length = 0;
-    int result;
     int common = file->m_common;
     if (common) {
         if (common > size)
             common = size;
-        result = buildNavDbFileName(file - 1, name, common);
-        length = result;
-        if (result < 0)
-            return result;
-        result = -1;
-        __asm__("" : "+r"(result));
-        name += length;
-        size -= length;
-        if (length != common) {
-            __asm__("");
-            return result;
+        int result = buildNavDbFileName(file - 1, name, common);
+        if (result >= 0) {
+            length = result;
+            result = -1;
+            name += length;
+            size -= length;
+            if (length == common)
+                goto copyName;
         }
+        return result;
     }
-    const char *text = file->m_name;
+copyName:
+    text = file->m_name;
     for (;;) {
         if (!size)
             return length;
