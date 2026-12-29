@@ -4,7 +4,7 @@ extern void wmv_alg_init(void);
 extern void wmv_alg_num_alloc(void);
 extern void wmv_process(void);
 extern void wmv_control(void);
-extern void L_80735440(void);
+extern void fn_80735440(void);
 
 const struct {
     unsigned int size;
@@ -38,6 +38,6 @@ const struct {
         .num_alloc = wmv_alg_num_alloc,
         .process = wmv_process,
         .xdm_control = wmv_control,
-        .version = L_80735440,
+        .version = fn_80735440,
     },
 };

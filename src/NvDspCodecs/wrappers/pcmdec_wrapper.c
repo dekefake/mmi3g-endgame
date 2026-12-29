@@ -207,7 +207,7 @@ int pcmdec_process(Codec *codec, unsigned *consumed)
             codec->output_bytes = decoder->channels * PCM_FRAMES * 16 >> 3;
             if (decoder->deemphasis == 1)
                 fn_807d0c40(codec->output_buffer, codec->output_buffer, PCM_FRAMES, decoder->channels, decoder->filter_state);
-            fn_80779f48(codec->inputs, codec->unknown_388, &codec->input_count);
+            mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
             if (codec->input_count) {
                 for (i = 0; i < codec->input_count; i++) {
                     codec->inputs[i]->playback = codec->playback;
@@ -217,8 +217,8 @@ int pcmdec_process(Codec *codec, unsigned *consumed)
                         input->channel_mask = 2;
                     else
                         input->channel_mask = 4;
-                    fn_8077a600(input->channel_mask, input->unknown_52);
-                    fn_807747ec(input->stream, 1);
+                    mixer_convert_mode(input->channel_mask, input->unknown_52);
+                    mixer_store_atomic(input->stream, 1);
                 }
                 codec->output_block_size = input->channels << 10;
                 av_audio_set_start_pts(codec, decoder->block_size);

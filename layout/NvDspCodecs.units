@@ -274,7 +274,6 @@
 8085c920 64 src/NvDspCodecs/wmapro/wmapro_version_string.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
-8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c

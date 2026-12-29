@@ -13,7 +13,7 @@ UNITS = "layout/NvDspCodecs.units"
 FUNCTIONS = "layout/NvDspCodecs.functions"
 SYMBOLS = "layout/NvDspCodecs.symbols"
 CC = "$GCC_TIC6X/bin/tic6x-elf-gcc -march=c64x -mlittle-endian -ffreestanding"
-CL6X = "/bin/cl6x -mv6400 -g --mem_model:data=far"
+CL6X = "-mv6400 -g --mem_model:data=far"
 
 
 def unit(b, source, flags):
@@ -23,8 +23,11 @@ def unit(b, source, flags):
 
 
 def functions(b, needs, section):
-    listed, split = {}, set()
-    for address, _, source, name, *flags in b.words(FUNCTIONS):
+    listed, split, gaps = {}, set(), {}
+    for address, size, source, name, *flags in b.words(FUNCTIONS):
+        if name.startswith(".gap="):
+            gaps[source] = gaps.get(source, "") + " %s=%s" % (name[len(".gap="):], size)
+            continue
         listed.setdefault(source, (flags, []))[1].append((int(address, 16), ticoff.unit_name(source, name)))
         if name.startswith(".text:"):
             split.add(source)
@@ -32,9 +35,9 @@ def functions(b, needs, section):
     cgt = b.run("cgt", "nix build --out-link $out .#ti-cgt-c6000")
     for source, (flags, names) in listed.items():
         stem = os.path.splitext(os.path.relpath(source, b.folder))[0]
-        folder = "%s/ti/%s" % (b.out, os.path.dirname(stem))
-        obj = b.run("ti/%s.obj" % stem, "%s%s %s -i%s -i%s -i%s/include -c -fr%s -ft%s $in" % (
-            cgt, CL6X, " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt, folder, folder), source, needs=[cgt, *headers])
+        obj = b.run("ti/%s.obj" % stem, "$python tools/ticompile.py %s $in $out%s -- %s %s -i%s -i%s -i%s/include" % (
+            cgt, gaps.get(source, ""), CL6X, " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
+                    source, needs=[cgt, *headers])
         placed = [(section(address), name) for address, name in names if section(address)]
         made = b.run(["units/%s.s" % name for _, name in placed],
                      "$python tools/dspcoff.py %s %s $in $outdir/units" % (FUNCTIONS, source), obj, needs=[FUNCTIONS])

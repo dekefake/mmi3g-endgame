@@ -48,9 +48,9 @@ extern int SEM_pend(SEM_Handle semaphore, unsigned timeout);
 
 extern int src_open(PcmFormat *in, PcmFormat *out, void *rate_converter);
 extern void av_audio_set_start_pts(Codec *codec, unsigned consumed);
-extern void fn_80779f48(AudioInput **inputs, int unknown_388, unsigned short *count);
-extern void fn_8077a600(unsigned channel_mask, void *unknown_52);
-extern void fn_807747ec(void *stream, int count);
+extern void mixer_hold_streams(AudioInput **inputs, int unknown_388, unsigned short *count);
+extern void mixer_convert_mode(unsigned channel_mask, void *unknown_52);
+extern void mixer_store_atomic(void *stream, int count);
 extern void fn_807864dc(Codec *codec);
 
 #endif
