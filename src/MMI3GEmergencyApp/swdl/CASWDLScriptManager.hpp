@@ -2,7 +2,6 @@
 #define CASWDLSCRIPTMANAGER_HPP
 
 #include "framework/core/containers/CHBStringVector.hpp"
-#include "swdl/CSwdlString.hpp"
 #include "swdl/CSwdlTimer.hpp"
 
 struct SScript

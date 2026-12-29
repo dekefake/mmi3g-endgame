@@ -1,7 +1,5 @@
 #include <stdio.h>
 
-#include "framework/core/base/HBError.hpp"
-#include "framework/core/oswrapper/HBOperatingSystem.hpp"
 #include "framework/core/trace/CHBTraceScope.hpp"
 #include "onoff/CEmergencyOnOffDevCtrl.hpp"
 #include "onoff/CGraphicsInterface.hpp"

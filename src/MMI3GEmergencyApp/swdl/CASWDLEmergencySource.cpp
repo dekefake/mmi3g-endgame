@@ -8,7 +8,6 @@
 #include "swdl/CASWDLEmergencySourceEvent.hpp"
 #include "swdl/CASWDLMountWorker.hpp"
 #include "swdl/CSwdlFile.hpp"
-#include "swdl/SwdlAssert.hpp"
 #include "swdl/SwdlRetry.hpp"
 #include "swdl/THBWorkerStarter.hpp"
 
