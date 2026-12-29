@@ -19,25 +19,23 @@ int io_fmt_default(IoD *h);
 int io_fmt_default(IoD *h)
 {
     int rc = 0;
+    IoBuf *b = 0;
+    unsigned char *p;
 
     if (h == 0)
         rc = 1;
-    else {
-        IoBuf *b = h->b;
-        if (b == 0)
-            rc = 10;
-        else if (b->w16 != 0) {
-            IoBuf *q = b;
-            unsigned char *p = internStarRec_PAL_calloc(1, q->cap);
-            __asm__ volatile ("" : : "r"(b));
-            q->base = p;
+    else if (h->b == 0)
+        rc = 10;
+    else if (h->b->w16 != 0) {
+        b = h->b;
+            p = internStarRec_PAL_calloc(1, b->cap);
+            b->base = p;
             if (p == 0)
                 rc = 10;
             else {
-                q->w16 = rc;
-                q->ptr = p;
+                b->w16 = 0;
+                b->ptr = p;
             }
         }
-    }
     return rc;
 }

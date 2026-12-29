@@ -32,10 +32,9 @@ HEnt *hash_find(HTab *h0, const char *s)
             return e;
         step = hash_string((const unsigned char *)s, h->b) + 1;
         do {
-            register unsigned int t __asm__("r7") = idx + step;
+            unsigned int t = idx + step;
             unsigned int n = h->n;
-            idx = t;
-            idx -= t / n * n;
+            idx = t - (t / n * n);
             e = &h->tab[idx];
             if (e->state == 0)
                 return e;
