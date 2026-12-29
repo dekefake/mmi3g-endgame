@@ -148,10 +148,12 @@ extern const char msg_dcf0_2[] __asm__("s_096ff28c");
 extern const char msg_dcf0_3[] __asm__("s_096ff2ac");
 extern const char msg_dcf0_4[] __asm__("s_096ff2c8");
 extern const char msg_dcf0_5[] __asm__("s_096ff2f0");
-extern "C" const int *F0898dcbc(const void *, int) __asm__("FUN_0898dcbc");
 extern "C" void F0913bda8(void *, const int &, const int &) __asm__("FUN_0913bda8");
 
 struct ListDcf0 {
+    const int &operator[](int index) const __asm__("FUN_0898dcbc");
+    int state(int index) const { return (*this)[index]; }
+
     int m_count;
 };
 
@@ -171,23 +173,20 @@ private:
 
 void C0898dcf0::onSimCardReader(const ListDcf0 &list, const int &valid)
 {
-    C0898dcf0 *self = this;
-    register const ListDcf0 *lp __asm__("r10") = &list;
     CHBTrace trace(&trace_dcf0);
     if ((unsigned int)valid <= 1U) {
         trace.info(msg_dcf0_1);
         return;
     }
-    if (lp->m_count > 0) {
-        int st = *F0898dcbc(lp, 0);
-        switch (st) {
+    if (list.m_count > 0) {
+        switch (list.state(0)) {
         case 0:
             trace.info(msg_dcf0_2);
-            F0913bda8(self->m_2c->m_5d4, 1, 1);
+            F0913bda8(m_2c->m_5d4, 1, 1);
             break;
         case 1:
             trace.info(msg_dcf0_3);
-            F0913bda8(self->m_2c->m_5d4, 1, 0);
+            F0913bda8(m_2c->m_5d4, 1, 0);
             break;
         case 2:
             trace.warning(msg_dcf0_4);
@@ -197,6 +196,6 @@ void C0898dcf0::onSimCardReader(const ListDcf0 &list, const int &valid)
         }
     } else {
         trace.warning(msg_dcf0_5);
-        F0913bda8(self->m_2c->m_5d4, 1, 0);
+        F0913bda8(m_2c->m_5d4, 1, 0);
     }
 }

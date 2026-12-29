@@ -374,6 +374,7 @@ public:
     void updateStations() __asm__("FUN_08364dec");
     void updateLastFrequencies() __asm__("FUN_08364adc");
     void requestFrequency(const struct STunerFrequencyRequest &frequency) __asm__("FUN_083640fc");
+    void requestStation(const unsigned &station) __asm__("FUN_0836402c");
     unsigned char getAnnouncement() const { return m_announcement; }
     const STunerFrequencies &getFrequencies() const { return m_frequencies; }
     int isProfileComplete() const { return m_profileComplete; }
