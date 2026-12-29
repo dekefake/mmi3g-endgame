@@ -35,7 +35,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
                                    void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
-int sPCtrl_BssDunConnect_callDataComposeFunc(void *gcf, struct BssDunConnect_req *req) __asm__("FUN_08147e34");
+int sPCtrl_BssDunConnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08147e34");
 int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, struct BssDunConnect_resp *resp) __asm__("FUN_08147e9c");
 int PCtrl_BssDunConnect_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle, int *pMaxRead, int *pMaxWrite)
     __asm__("FUN_08147d04");
@@ -95,11 +95,14 @@ int PCtrl_BssDunConnect_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle, i
     return ret;
 }
 
-int sPCtrl_BssDunConnect_callDataComposeFunc(void *gcf, struct BssDunConnect_req *req)
+int sPCtrl_BssDunConnect_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct BssDunConnect_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;

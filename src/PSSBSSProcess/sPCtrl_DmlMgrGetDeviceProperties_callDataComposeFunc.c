@@ -23,29 +23,30 @@ int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__(
 unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 int PCtrl_ResultToValue(const char *name, int *out) __asm__("FUN_08149764");
-int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *req)
+int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, void *pData)
     __asm__("FUN_08146f60");
-int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgrGetDeviceProperties_resp *resp)
+int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_08146fbc");
 
-int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *arg)
+int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, void *pData)
 {
-    register struct DmlMgrGetDeviceProperties_req *req asm("r11") = arg;
+    struct DmlMgrGetDeviceProperties_req *req = pData;
     int ret = 0;
 
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, "address", arg->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->pBTAddress) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
         ret = 1;
     return ret;
 }
 
-int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgrGetDeviceProperties_resp *arg)
+int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, void *pData)
 {
-    register struct DmlMgrGetDeviceProperties_resp *resp asm("r10") = arg;
+    struct DmlMgrGetDeviceProperties_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
     const char *manufacturer = 0;
@@ -56,16 +57,22 @@ int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgr
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0
-             || PCtrl_ResultToValue(ident, &resp->result) != 0)
+    else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0)
+        ret = 1;
+    else if (PCtrl_ResultToValue(ident, &resp->result) != 0)
         ret = 1;
     else if (resp->result == 0) {
-        if (GCFStruct_GetString(gcf, "manufacturer", &manufacturer) != 0
-            || StarRec_PAL_strlen(manufacturer) > 31
-            || GCFStruct_GetString(gcf, "model", &model) != 0
-            || StarRec_PAL_strlen(model) > 31
-            || GCFStruct_GetString(gcf, "version", &version) != 0
-            || StarRec_PAL_strlen(version) > 31)
+        if (GCFStruct_GetString(gcf, "manufacturer", &manufacturer) != 0)
+            ret = 1;
+        else if (StarRec_PAL_strlen(manufacturer) > 31)
+            ret = 1;
+        else if (GCFStruct_GetString(gcf, "model", &model) != 0)
+            ret = 1;
+        else if (StarRec_PAL_strlen(model) > 31)
+            ret = 1;
+        else if (GCFStruct_GetString(gcf, "version", &version) != 0)
+            ret = 1;
+        else if (StarRec_PAL_strlen(version) > 31)
             ret = 1;
         else {
             StarRec_PAL_strcpy(resp->pPhoneModelData->manufacturer, manufacturer);

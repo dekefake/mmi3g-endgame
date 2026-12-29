@@ -6,19 +6,20 @@ struct BthsDisconnect_req {
 
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
-int sRcCtrl_BthsDisconnect_callDataComposeFunc(void *gcf, struct BthsDisconnect_req *req) __asm__("FUN_0811f87c");
+int sRcCtrl_BthsDisconnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0811f87c");
 
-int sRcCtrl_BthsDisconnect_callDataComposeFunc(void *gcf, struct BthsDisconnect_req *arg)
+int sRcCtrl_BthsDisconnect_callDataComposeFunc(void *gcf, void *pData)
 {
-    register struct BthsDisconnect_req *req asm ("r10") = arg;
+    struct BthsDisconnect_req *req = pData;
     int ret = 0;
 
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(gcf, "handle", arg->handle) != 0
-             || GCFStruct_AppendStringFV(gcf, "address", req->address) != 0)
+    else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->address) != 0)
         ret = 1;
     return ret;
 }

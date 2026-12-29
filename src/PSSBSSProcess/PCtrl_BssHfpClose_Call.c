@@ -36,7 +36,7 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
-int sPCtrl_BssHfpClose_callDataComposeFunc(void *gcf, struct HfpClose_req *req) __asm__("FUN_0814417c");
+int sPCtrl_BssHfpClose_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0814417c");
 int sPCtrl_BssHfpClose_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_081441e4");
 int PCtrl_BssHfpClose_Call(struct PCtrl *p, int *pHandle) __asm__("FUN_0814408c");
 
@@ -80,11 +80,14 @@ int PCtrl_BssHfpClose_Call(struct PCtrl *p, int *pHandle)
     return ret;
 }
 
-int sPCtrl_BssHfpClose_callDataComposeFunc(void *gcf, struct HfpClose_req *req)
+int sPCtrl_BssHfpClose_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct HfpClose_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
