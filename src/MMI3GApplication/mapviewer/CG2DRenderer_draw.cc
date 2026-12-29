@@ -3,7 +3,7 @@
 #include "CG2DRenderer.h"
 #include "CGGR2DRenderJob.h"
 #include "CGAGLQnx.h"
-#include "CGBatchRenderer.h"
+#include "CGGRTextureAllocator.h"
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo traceRender __asm__("d_09d8a3f0");
@@ -75,7 +75,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroups(const CScr
     int kindCount = m_groups.count();
     m_context.graphics()->setClipping(&m_surface, area);
     if (m_context.graphics()->pixelFormat())
-        batchRenderer.start();
+        textureAllocator.batchRenderer().start();
     int i;
     for (i = 0; i < kindCount; i++) {
         CG2DGroupList &groups = m_groups[i].m_value;
@@ -83,7 +83,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroups(const CScr
         for (int j = 0; j < count; j++) {
             if (cancelFlag.isSet()) {
                 if (m_context.graphics()->pixelFormat())
-                    batchRenderer.cancel();
+                    textureAllocator.batchRenderer().cancel();
                 m_context.graphics()->disableClipping(&m_surface);
                 return;
             }
@@ -98,7 +98,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroups(const CScr
         for (int j = 0; j < count; j++) {
             if (cancelFlag.isSet()) {
                 if (m_context.graphics()->pixelFormat())
-                    batchRenderer.cancel();
+                    textureAllocator.batchRenderer().cancel();
                 m_context.graphics()->disableClipping(&m_surface);
                 return;
             }
@@ -107,7 +107,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroups(const CScr
         }
     }
     if (m_context.graphics()->pixelFormat())
-        batchRenderer.stop();
+        textureAllocator.batchRenderer().stop();
     m_context.graphics()->disableClipping(&m_surface);
 }
 

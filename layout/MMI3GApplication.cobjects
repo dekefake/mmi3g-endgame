@@ -9385,7 +9385,6 @@ split src/MMI3GApplication/mapviewer/CMapPresCtrlHelper.cc
 split src/MMI3GApplication/mapviewer/MapPresCtrlLists.cc
 split src/MMI3GApplication/mapviewer/CNavigationApplication.cc
 split src/MMI3GApplication/mapviewer/CMapConfiguratorQNX.cc
-split src/MMI3GApplication/mapviewer/CGGRImageListStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawer_turnTo.cc
 split src/MMI3GApplication/mapviewer/addTurnToText.cc
 split src/MMI3GApplication/mapviewer/CGMapSignLabel_drawLargeSign.cc
@@ -26608,3 +26607,5 @@ split src/MMI3GApplication/mapviewer/CGGMemTrackerStaticInit.cc .bss=09d0b444 .c
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrlStaticInit.cc .bss=09cf9dc8 .ctors=09a2c0bc .dtors=09a2eec8
 0882e184 src/MMI3GApplication/bt/CBthsHmiCtrlStaticInit.cc .bss=09cfca28 .ctors=09a2c178 .dtors=09a2ef84
 split src/MMI3GApplication/mapviewer/CGMapStatisticsStaticInit.cc .bss=09d8bb40 .ctors=09a2dac4 .dtors=09a307dc
+split src/MMI3GApplication/nav/CSecDriverStaticInit.cc .bss=09cd1b5c .ctors=09a2b1e4 .dtors=09a2dffc
+08d0f024 src/MMI3GApplication/mapviewer/CGGRImageListStaticInit.cc .bss=09d0cacc .ctors=09a2c7b0 .dtors=09a2f5b0
