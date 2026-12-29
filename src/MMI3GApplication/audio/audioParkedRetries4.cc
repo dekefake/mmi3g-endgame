@@ -241,7 +241,6 @@ char **C08602fb0::f()
         for (; d09a383d4[n]; n++) {
             m_94[n] = (char *)fn0807e348(len + fn0804cc08(d09a383d4[n]));
             char **slot = &m_94[n];
-            __asm__("" : "+r"(slot));
             if (*slot) {
                 const char *s1 = v4();
                 const char *s2 = v4();

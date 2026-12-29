@@ -61,7 +61,6 @@ void C089bfdb8::h(char *msg)
     case 2: {
         t.warning(s_089bfdb8_2);
         char *p = (char *)this + 0x17c;
-        __asm__("" : "+r"(p));
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
         register int k __asm__("r0") = 0x1b0;
@@ -82,7 +81,6 @@ void C089bfdb8::h(char *msg)
     case 1: {
         t.warning(s_089bfdb8_1);
         char *p = (char *)this + 0x17c;
-        __asm__("" : "+r"(p));
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
         register int k __asm__("r0") = 0x1b0;
@@ -98,7 +96,6 @@ void C089bfdb8::h(char *msg)
     case 7: {
         if (t.isEnabled(64)) {
             char *q = msg + 20;
-            __asm__("" : "+r"(q));
             int r = fn080491bc(*(int *)(q + 20));
             t.debug(s_089bfdb8_7, m_1ac ? d0971ba9c : d0971baa0, *(int *)(q + 20), r);
         }
@@ -115,7 +112,6 @@ void C089bfdb8::h(char *msg)
     case 5: {
         if (t.isEnabled(64)) {
             char *q = msg + 20;
-            __asm__("" : "+r"(q));
             int r = fn080491bc(*(int *)(q + 20));
             t.debug(s_089bfdb8_5, *(int *)(q + 20), r);
         }
@@ -125,7 +121,6 @@ void C089bfdb8::h(char *msg)
     case 8: {
         if (t.isEnabled(64)) {
             char *q = msg + 20;
-            __asm__("" : "+r"(q));
             const char *s = *(int *)(q + 8) ? s_089bfdb8_8a : s_089bfdb8_8b;
             t.debug(s_089bfdb8_8c, s, *(int *)(q + 12), *(int *)(q + 16));
         }
@@ -135,13 +130,11 @@ void C089bfdb8::h(char *msg)
     case 9: {
         if (t.isEnabled(64)) {
             char *q = msg + 20;
-            __asm__("" : "+r"(q));
             int r = fn080491bc(*(int *)(q + 20));
             t.debug(s_089bfdb8_9, *(int *)(q + 20), r);
         }
         fn089c24a8((Sub089bfdb8 *)this, 0xc0000003);
         char *p = (char *)this + 0x17c;
-        __asm__("" : "+r"(p));
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
         register int k __asm__("r0") = 0x1b0;

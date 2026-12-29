@@ -71,7 +71,6 @@ void f08426984(char *self, char *a)
     if (o) {
         int st = *(int *)(o + 0xec);
         char *q = o + 100;
-        __asm__("" : "+r"(q));
         int v = *(int *)q;
         if (st == 2) {
             if (v) {
@@ -96,7 +95,6 @@ char *f08430c2c(S08430c2c *s)
     int a = s->a;
     int b = s->b;
     register char *p __asm__("r1") = (char *)s + 4;
-    __asm__("" : "+r"(p));
     int c = *(short *)p;
     sprintf08430c2c(buf08430c2c, fmt08430c2c, a, b, c, s->d);
     return buf08430c2c;
@@ -309,20 +307,17 @@ void f0843aac4(char *self, const int *a) __asm__("FUN_0843aac4");
 void f0843aac4(char *self, const int *a)
 {
     register int z __asm__("r9") = 0;
-    __asm__("" : "+r"(z));
     register int i __asm__("r11") = 0;
     CHBTrace t(&ti0843aac4);
     t.info(s0843aac4_1, *a);
     register int k __asm__("r0") = 0x154;
     *(int *)(self + k) = z;
     char *l = self + 0x144;
-    __asm__("" : "+r"(l));
     assign0843aac4(l, a);
     if (z < *(int *)l) {
         register char *lp __asm__("r9");
         do {
             lp = (char *)0x144;
-            __asm__("" : "+r"(lp));
             lp += (int)self;
             unsigned short v1 = at0843aac4(lp, i)->m_2;
             unsigned short v0 = at0843aac4(lp, i)->m_0;
@@ -602,7 +597,6 @@ int f08431558(char *self, int a, void *out)
     body:
         t.info(s2_1558, *(int *)((char *)&t + 16));
         register char *fp __asm__("r5") = (char *)&t;
-        __asm__("" : "+r"(fp));
         R08431558 r = mk08431558(self, (M08430f14 *)(fp + 12));
         assign08431558(out, r);
     }

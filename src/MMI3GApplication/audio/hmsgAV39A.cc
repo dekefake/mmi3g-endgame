@@ -33,7 +33,6 @@ struct S39A {
 static inline int rd(char *y, int k)
 {
     register int r __asm__("r0") = k;
-    __asm__("" : "+r"(r));
     return *(int *)(y + r);
 }
 typedef int (*Vf)(S39A *, unsigned);

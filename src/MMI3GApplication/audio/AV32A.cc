@@ -76,7 +76,6 @@ void f09093eb4(char *self, char *p)
             hbAssertFailed(520, file09093eb4);
         g09093eb4_5(s->m_56, p + 48);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t09091768 __asm__("0x09d7e698");
@@ -445,7 +444,6 @@ void f090b2abc(char *self, char *p)
             hbAssertFailed(871, file090b2abc);
         g090b2abc_13(s->m_56, *(int *)(q + 60));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090c2450 __asm__("0x09d7ef58");
@@ -736,7 +734,6 @@ void f090ab598(char *self, char *p)
             hbAssertFailed(1019, file090ab598);
         g090ab598_14(s->m_56, *(int *)(q + 64));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090af654 __asm__("0x09d7eb98");
@@ -913,7 +910,6 @@ void f090af654(char *self, char *p)
             hbAssertFailed(2279, file090af654);
         g090af654_17(s->m_56, q + 204);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090a74d0 __asm__("0x09d7ea58");
@@ -1153,7 +1149,6 @@ void f090a74d0(char *self, char *p)
             hbAssertFailed(2315, file090a74d0);
         g090a74d0_24(s->m_56, q + 116);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t091047a0 __asm__("0x09d7fbd8");
@@ -1414,7 +1409,6 @@ void f0909a3f8(char *self, char *p)
             hbAssertFailed(841, file0909a3f8);
         g0909a3f8_19(s->m_56, *(int *)(q + 80));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090a0db8 __asm__("0x09d7e9b8");
@@ -1807,7 +1801,6 @@ void f090a0db8(char *self, char *p)
             hbAssertFailed(2260, file090a0db8);
         g090a0db8_41(s->m_56, *(int *)(q + 256));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090fa2b4 __asm__("0x09d7f958");

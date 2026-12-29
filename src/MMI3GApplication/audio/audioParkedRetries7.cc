@@ -142,7 +142,6 @@ void C08434618::f(const int *key)
     }
     int i = 0;
     char *s0 = (char *)this;
-    __asm__("" : "+r"(s0));
     register int *lp0 __asm__("r4") = (int *)(s0 + 8);
     if (i < m_list) {
         do {
@@ -289,7 +288,6 @@ extern "C" int FUN_084320a4(char *self, const unsigned char *a, P20a4 *p)
             ok = 1;
         if (ok) {
             int m = 1;
-            __asm__("" : "+r"(m));
             *(int *)(self + 48) |= (m << p->b0);
         } else {
             fn084353fc(a, p->b0);

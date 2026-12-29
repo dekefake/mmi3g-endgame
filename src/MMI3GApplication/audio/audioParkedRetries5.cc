@@ -181,7 +181,6 @@ extern "C" int FUN_084381d4(char *self, unsigned short *arg)
             }
             i++;
             lp = (int *)(self + 0x188);
-            __asm__("" : "+r"(lp));
             if (i >= *lp)
                 break;
         } while (!found);
