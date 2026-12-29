@@ -49,3 +49,12 @@ err:
     bn_ctx_end(ctx);
     return ret;
 }
+
+int BN_mod_add_quick(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m)
+{
+    BN_add(r, a, b);
+    if (BN_ucmp(r, m) >= 0) BN_usub_in_place(r, m);
+    return 1;
+}
+
+ASM_GAP_PACKET(8074c780, 3, 39)

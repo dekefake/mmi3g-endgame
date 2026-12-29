@@ -126,8 +126,10 @@
 80748418 ec_jacobian_dbl
 80748868 affine_is_zero
 80748f4c jacobian_to_affine
+80749634 ec_mul_binary
 8074998c ec_affine_mul
 80749f38 rotate_left
+8074a06c ecdsa_sign
 8074ba48 random_state_save
 8074ba78 random_64
 8074bac0 random_96
@@ -139,6 +141,8 @@
 8074c400 BN_rshift1
 8074c58c BN_mod_sub_quick
 8074c5d4 BN_mod_mul
+8074c724 BN_mod_add_quick
+8074c780 BN_div_word
 8074c830 point_init
 8074c884 verify_revocation_list
 8074ddec fn_8074ddec

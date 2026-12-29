@@ -1,7 +1,5 @@
 #include "dtcp_auth.h"
 
-ASM_GAP(8074c724, 66)
-
 void point_init(Point *point)
 {
     memset(&point->x, 0, sizeof(BIGNUM));
@@ -26,7 +24,41 @@ int verify_revocation_list(unsigned int handle, const unsigned char *list, int *
     return ok;
 }
 
-ASM_GAP_PACKET(8074c940, 4, 2649)
+ASM_GAP_PACKET(8074c940, 4, 189)
+
+void fn_8074cc4c(void)
+{
+}
+
+void fn_8074cd10(void)
+{
+}
+
+void fn_8074d000(void)
+{
+}
+
+void fn_8074d2e0(void)
+{
+}
+
+void fn_8074ddec(void)
+{
+}
+
+ASM_GAP_PACKET(8074e8c0, 5, 99)
+
+void fn_8074ea68(void)
+{
+}
+
+void fn_8074f180(void)
+{
+}
+
+void fn_8074f288(void)
+{
+}
 
 int fn_8074f2bc(unsigned int handle, int *value)
 {

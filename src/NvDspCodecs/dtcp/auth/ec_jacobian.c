@@ -1,6 +1,8 @@
 #include "dtcp_auth.h"
 
-ASM_GAP(80740e60, 6972)
+void fn_80747680(void)
+{
+}
 
 int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx)
 {
@@ -36,7 +38,13 @@ int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_C
     return ret;
 }
 
-ASM_GAP(80747e70, 301)
+void fn_80747e70(void)
+{
+}
+
+void fn_80748170(void)
+{
+}
 
 int jacobian_get(int handle, ECJacobianPoint *point, BN_CTX *ctx)
 {
@@ -106,7 +114,9 @@ int affine_is_zero(const ECAffinePoint *point)
     return BN_is_zero(point->x) && BN_is_zero(point->y);
 }
 
-ASM_GAP(807488f4, 405)
+void fn_807488f4(void)
+{
+}
 
 int jacobian_to_affine(int handle, ECAffinePoint *r, const ECJacobianPoint *point, BN_CTX *ctx)
 {
@@ -131,7 +141,50 @@ err:
     return ret;
 }
 
-ASM_GAP(80749144, 529)
+void fn_80749144(void)
+{
+}
+
+int ec_mul_binary(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a, BN_CTX *point_ctx)
+{
+    BN_CTX *ctx;
+    ECPoint sum, point;
+    int i;
+    int ret = 1;
+
+    ctx = BN_CTX_new(handle);
+    if (ctx == 0) {
+        err_put(handle, 6, 611, 661, 0, 0);
+        return 0;
+    }
+    BN_CTX_start(ctx);
+    sum.x = BN_CTX_get(handle, ctx);
+    sum.y = BN_CTX_get(handle, ctx);
+    sum.z = BN_CTX_get(handle, ctx);
+    point.x = BN_CTX_get(handle, ctx);
+    point.y = BN_CTX_get(handle, ctx);
+    point.z = BN_CTX_get(handle, ctx);
+    if (point.z == 0) {
+        err_put(handle, 6, 611, 662, 0, 0);
+        bn_ctx_end(ctx);
+        bn_ctx_free(ctx);
+        return 0;
+    }
+    ec_point_set_affine(&sum, a);
+    ec_point_set_affine(&point, a);
+    for (i = BN_num_bits(k) - 2; i >= 0; i--) {
+        ret = ec_point_dbl(handle, &sum, &sum, point_ctx);
+        if (!ret) break;
+        if (BN_is_bit_set(k, i)) {
+            ret = ec_point_add(handle, &sum, &sum, &point, point_ctx);
+            if (!ret) break;
+        }
+    }
+    if (ret) ret = ec_point_to_affine(handle, r, &sum, ctx);
+    bn_ctx_end(ctx);
+    bn_ctx_free(ctx);
+    return ret;
+}
 
 int ec_affine_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *ctx)
 {
@@ -148,4 +201,8 @@ int ec_affine_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffineP
         }
     }
     return ret;
+}
+
+void fn_80749aa8(void)
+{
 }

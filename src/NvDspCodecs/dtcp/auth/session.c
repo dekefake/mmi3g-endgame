@@ -1,7 +1,5 @@
 #include "dtcp_auth.h"
 
-ASM_GAP(80749f48, 1727)
-
 void random_state_save(int handle, Hash *r)
 {
     *r = random_state[handle];
@@ -26,7 +24,17 @@ void random_96(int handle, Words3 *r)
     r->w[2] = hash.w[4];
 }
 
-ASM_GAP(8074bb0c, 247)
+void fn_8074bb0c(void)
+{
+}
+
+void fn_8074bb88(void)
+{
+}
+
+void gap_8074bcc0(void)
+{
+}
 
 void reset_all(int handle)
 {
