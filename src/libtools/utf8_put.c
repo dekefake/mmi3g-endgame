@@ -21,7 +21,6 @@ int utf8_put(unsigned int c, char **p, int *avail)
             int n = *avail - 1;
             *avail = n;
             if (n == -1) { rc = 0x581; *p = *p - start; break; }
-            __asm__ volatile("");
             if (p != 0) {
                 char *q = *p;
                 unsigned int t = c >> shift;
