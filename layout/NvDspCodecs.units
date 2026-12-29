@@ -138,6 +138,15 @@
 808c0b48 1748 src/NvDspCodecs/vc1/dc_high_motion_luma_vlc.c
 808c2290 1128 src/NvDspCodecs/vc1/dc_high_motion_chroma_vlc.c
 808c3500 28a00 src/NvDspCodecs/h264mp/cabac_ctx_init.c
+80989400 e44 src/NvDspCodecs/aac/aac_section_tables.c
+8098a248 f64 src/NvDspCodecs/aac/aac_decode_tables.c
+8098b1b0 25e8 src/NvDspCodecs/aac/aac_filterbank_tables.c
+809b1e00 8ac src/NvDspCodecs/mp3dec/mp3dec_layer3_tables.c
+809b26b0 5ec src/NvDspCodecs/mp3dec/mp3dec_layer2_tables.c
+809b2ca0 8da src/NvDspCodecs/mp3dec/mp3dec_synthesis_tables.c
+809b3580 12d2 src/NvDspCodecs/mp3dec/mp3dec_huffman_tables.c
+809b4858 2c src/NvDspCodecs/mp3dec/mp3dec_pretab.c
+809b4888 2c src/NvDspCodecs/mp3dec/mp3dec_no_pretab.c
 809cb940 20 src/NvDspCodecs/mpeg2/motion_type_info.c
 809cb960 18 src/NvDspCodecs/mpeg2/mb_type_p_vlc.c
 809cb978 18 src/NvDspCodecs/mpeg2/mb_type_b_vlc.c
