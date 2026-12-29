@@ -1,204 +1,89 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cleanupTrace=0x08d0af94 _GLOBAL__I_cleanupTrace=0x08d0af78 _Z41__static_initialization_and_destruction_0ii=0x08d0aa10 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN12CGSurfaceMapC1Ei=0x085ad2a4 _ZN12CGSurfaceMapD1Ev=0x085acc7c _ZN13CGSurfacePairC1Ev=0x08d06758 attachWindowSurfaceTrace=0x09d0ca00 blit1Trace=0x09d0ca30 blit2Trace=0x09d0ca24 cgAGLQnxTrace=0x09d0ca3c cleanupTrace=0x09d0ca48 clearSurfaceTrace=0x09d0c988 createEGLSurfaceTrace=0x09d0c91c createGFSurfaceTrace=0x09d0c928 detachWindowSurfaceTrace=0x09d0c910 disableClippingTrace=0x09d0c934 emptyWindowSurfaceCacheTrace=0x09d0c9c4 freeTrace=0x09d0c958 getColorDepthTrace=0x09d0c9d0 getConfigTrace=0x09d0c964 getTrace=0x09d0c97c getZBufferConfigTrace=0x09d0c970 globalConfig=0x09d0c8fc globalDevice=0x09d0c904 globalDisplay=0x09d0c900 globalDisplayInfo=0x09d0c8b8 globalGFDisplay=0x09d0c8b4 globalPbufferConfig=0x09d0c8f8 globalZBufferConfig=0x09d0c8f4 initPBufferSurfaceTrace=0x09d0c9b8 initSurfaceTrace=0x09d0c9f4 makeCurrentTrace=0x09d0ca18 makeUncurrentTrace=0x09d0c9ac mutex=0x09d0c908 mutex2=0x09d0c8ac recreateSurfaceTrace=0x09d0ca0c renderAlphaRectangleTrace=0x09d0c94c renderImageTrace=0x09d0c9e8 renderRectangleTrace=0x09d0c994 renderSolidRectangleTrace=0x09d0c9a0 setClippingTrace=0x09d0c940 surfaceAttachWindowSurfaceTrace=0x09d0c9dc surfaceMap=0x09d0c894 surfacePair=0x09d0c8ec surfacePair2=0x09d0c8e4 */
+#include "CHBMutex.h"
+#include "CHBTraceInfo.h"
 
-class CGSurfaceMap;
-class CGSurfacePair;
-class CHBMutex;
+class CGSurfacePair {
+public:
+    CGSurfacePair();
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructMutex(CHBMutex *mutex, int recursive, int shared) __asm__("FUN_080847d8");
-void constructSurfacePair(CGSurfacePair *pair) __asm__("FUN_08d06758");
-void constructSurfaceMap(CGSurfaceMap *map, int size) __asm__("FUN_085ad2a4");
-void destroySurfaceMap(CGSurfaceMap *map) __asm__("FUN_085acc7c");
-void destroyMutex(CHBMutex *mutex) __asm__("FUN_080847ec");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+private:
+    int m_data[2];
+};
 
-extern const CHBTraceInfo traceCleanup __asm__("d_09d0ca48");
-extern const char textCleanup[] __asm__("s_0982f66c");
-extern const CHBTraceInfo traceCGAGLQnx __asm__("d_09d0ca3c");
-extern const char textCGAGLQnx[] __asm__("s_0982f698");
-extern const CHBTraceInfo traceBlit1 __asm__("d_09d0ca30");
-extern const char textBlit1[] __asm__("s_0982f6c4");
-extern const CHBTraceInfo traceBlit2 __asm__("d_09d0ca24");
-extern const char textBlit2[] __asm__("s_0982f6ec");
-extern const CHBTraceInfo traceMakeCurrent __asm__("d_09d0ca18");
-extern const char textMakeCurrent[] __asm__("s_0982f714");
-extern const CHBTraceInfo traceRecreateSurface __asm__("d_09d0ca0c");
-extern const char textRecreateSurface[] __asm__("s_0982f744");
-extern const CHBTraceInfo traceAttachWindowSurface __asm__("d_09d0ca00");
-extern const char textAttachWindowSurface[] __asm__("s_0982f778");
-extern const CHBTraceInfo traceInitSurface __asm__("d_09d0c9f4");
-extern const char textInitSurface[] __asm__("s_0982f7b0");
-extern const CHBTraceInfo traceRenderImage __asm__("d_09d0c9e8");
-extern const char textRenderImage[] __asm__("s_0982f7e0");
-extern const CHBTraceInfo traceCGSurfaceQnxAttachWindowSurface __asm__("d_09d0c9dc");
-extern const char textCGSurfaceQnxAttachWindowSurface[] __asm__("s_0982f810");
-extern const CHBTraceInfo traceGetColorDepth __asm__("d_09d0c9d0");
-extern const char textGetColorDepth[] __asm__("s_0982f854");
-extern const CHBTraceInfo traceCGSurfaceQnxEmptyWindowSurfaceCache __asm__("d_09d0c9c4");
-extern const char textCGSurfaceQnxEmptyWindowSurfaceCache[] __asm__("s_0982f884");
-extern const CHBTraceInfo traceInitPBufferSurface __asm__("d_09d0c9b8");
-extern const char textInitPBufferSurface[] __asm__("s_0982f8cc");
-extern const CHBTraceInfo traceMakeUncurrent __asm__("d_09d0c9ac");
-extern const char textMakeUncurrent[] __asm__("s_0982f900");
-extern const CHBTraceInfo traceRenderSolidRectangle __asm__("d_09d0c9a0");
-extern const char textRenderSolidRectangle[] __asm__("s_0982f930");
-extern const CHBTraceInfo traceRenderRectangle __asm__("d_09d0c994");
-extern const char textRenderRectangle[] __asm__("s_0982f968");
-extern const CHBTraceInfo traceClearSurface __asm__("d_09d0c988");
-extern const char textClearSurface[] __asm__("s_0982f99c");
-extern const CHBTraceInfo traceCGGlobalGFInitializationGet __asm__("d_09d0c97c");
-extern const char textCGGlobalGFInitializationGet[] __asm__("s_0982f9cc");
-extern const CHBTraceInfo traceCGGlobalGFInitializationGetZBufferConfig __asm__("d_09d0c970");
-extern const char textCGGlobalGFInitializationGetZBufferConfig[] __asm__("s_0982fa04");
-extern const CHBTraceInfo traceCGGlobalGFInitializationGetConfig __asm__("d_09d0c964");
-extern const char textCGGlobalGFInitializationGetConfig[] __asm__("s_0982fa48");
-extern const CHBTraceInfo traceCGGlobalGFInitializationFree __asm__("d_09d0c958");
-extern const char textCGGlobalGFInitializationFree[] __asm__("s_0982fa84");
-extern const CHBTraceInfo traceRenderAlphaRectangle __asm__("d_09d0c94c");
-extern const char textRenderAlphaRectangle[] __asm__("s_0982fabc");
-extern const CHBTraceInfo traceSetClipping __asm__("d_09d0c940");
-extern const char textSetClipping[] __asm__("s_0982faf4");
-extern const CHBTraceInfo traceDisableClipping __asm__("d_09d0c934");
-extern const char textDisableClipping[] __asm__("s_0982fb24");
-extern const CHBTraceInfo traceCGSurfaceQnxCreateGFSurface __asm__("d_09d0c928");
-extern const char textCGSurfaceQnxCreateGFSurface[] __asm__("s_0982fb58");
-extern const CHBTraceInfo traceCGSurfaceQnxCreateEGLSurface __asm__("d_09d0c91c");
-extern const char textCGSurfaceQnxCreateEGLSurface[] __asm__("s_0982fb98");
-extern const CHBTraceInfo traceCGSurfaceQnxDetachWindowSurface __asm__("d_09d0c910");
-extern const char textCGSurfaceQnxDetachWindowSurface[] __asm__("s_0982fbd8");
-extern CHBMutex mutex __asm__("d_09d0c908");
-extern CGSurfacePair surfacePair __asm__("d_09d0c8ec");
-extern CGSurfacePair surfacePair2 __asm__("d_09d0c8e4");
-extern CHBMutex mutex2 __asm__("d_09d0c8ac");
-extern CGSurfaceMap surfaceMap __asm__("d_09d0c894");
+class CGSurfaceMap {
+public:
+    CGSurfaceMap(int size);
+    ~CGSurfaceMap();
 
-void staticInitGAGLQnx(int initialize, int priority) __asm__("FUN_08d0aa10");
+private:
+    int m_data[6];
+};
 
-void staticInitGAGLQnx(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCleanup, textCleanup);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGAGLQnx, textCGAGLQnx);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceBlit1, textBlit1);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceBlit2, textBlit2);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceMakeCurrent, textMakeCurrent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRecreateSurface, textRecreateSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceAttachWindowSurface, textAttachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceInitSurface, textInitSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderImage, textRenderImage);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGSurfaceQnxAttachWindowSurface, textCGSurfaceQnxAttachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetColorDepth, textGetColorDepth);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGSurfaceQnxEmptyWindowSurfaceCache, textCGSurfaceQnxEmptyWindowSurfaceCache);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceInitPBufferSurface, textInitPBufferSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceMakeUncurrent, textMakeUncurrent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderSolidRectangle, textRenderSolidRectangle);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderRectangle, textRenderRectangle);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceClearSurface, textClearSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGGlobalGFInitializationGet, textCGGlobalGFInitializationGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGGlobalGFInitializationGetZBufferConfig, textCGGlobalGFInitializationGetZBufferConfig);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGGlobalGFInitializationGetConfig, textCGGlobalGFInitializationGetConfig);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGGlobalGFInitializationFree, textCGGlobalGFInitializationFree);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderAlphaRectangle, textRenderAlphaRectangle);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetClipping, textSetClipping);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDisableClipping, textDisableClipping);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGSurfaceQnxCreateGFSurface, textCGSurfaceQnxCreateGFSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGSurfaceQnxCreateEGLSurface, textCGSurfaceQnxCreateEGLSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGSurfaceQnxDetachWindowSurface, textCGSurfaceQnxDetachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&mutex, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSurfacePair(&surfacePair);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSurfacePair(&surfacePair2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&mutex2, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSurfaceMap(&surfaceMap, 0);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroySurfaceMap(&surfaceMap);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&mutex2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&mutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGSurfaceQnxDetachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGSurfaceQnxCreateEGLSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGSurfaceQnxCreateGFSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDisableClipping);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetClipping);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderAlphaRectangle);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGGlobalGFInitializationFree);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGGlobalGFInitializationGetConfig);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGGlobalGFInitializationGetZBufferConfig);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGGlobalGFInitializationGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceClearSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderRectangle);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderSolidRectangle);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceMakeUncurrent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceInitPBufferSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGSurfaceQnxEmptyWindowSurfaceCache);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetColorDepth);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGSurfaceQnxAttachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderImage);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceInitSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceAttachWindowSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRecreateSurface);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceMakeCurrent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceBlit2);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceBlit1);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGAGLQnx);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCleanup);
-}
+extern const char cleanupTraceName[] __asm__("s_0982f66c");
+extern const char cgAGLQnxTraceName[] __asm__("s_0982f698");
+extern const char blit1TraceName[] __asm__("s_0982f6c4");
+extern const char blit2TraceName[] __asm__("s_0982f6ec");
+extern const char makeCurrentTraceName[] __asm__("s_0982f714");
+extern const char recreateSurfaceTraceName[] __asm__("s_0982f744");
+extern const char attachWindowSurfaceTraceName[] __asm__("s_0982f778");
+extern const char initSurfaceTraceName[] __asm__("s_0982f7b0");
+extern const char renderImageTraceName[] __asm__("s_0982f7e0");
+extern const char surfaceAttachWindowSurfaceTraceName[] __asm__("s_0982f810");
+extern const char getColorDepthTraceName[] __asm__("s_0982f854");
+extern const char emptyWindowSurfaceCacheTraceName[] __asm__("s_0982f884");
+extern const char initPBufferSurfaceTraceName[] __asm__("s_0982f8cc");
+extern const char makeUncurrentTraceName[] __asm__("s_0982f900");
+extern const char renderSolidRectangleTraceName[] __asm__("s_0982f930");
+extern const char renderRectangleTraceName[] __asm__("s_0982f968");
+extern const char clearSurfaceTraceName[] __asm__("s_0982f99c");
+extern const char getTraceName[] __asm__("s_0982f9cc");
+extern const char getZBufferConfigTraceName[] __asm__("s_0982fa04");
+extern const char getConfigTraceName[] __asm__("s_0982fa48");
+extern const char freeTraceName[] __asm__("s_0982fa84");
+extern const char renderAlphaRectangleTraceName[] __asm__("s_0982fabc");
+extern const char setClippingTraceName[] __asm__("s_0982faf4");
+extern const char disableClippingTraceName[] __asm__("s_0982fb24");
+extern const char createGFSurfaceTraceName[] __asm__("s_0982fb58");
+extern const char createEGLSurfaceTraceName[] __asm__("s_0982fb98");
+extern const char detachWindowSurfaceTraceName[] __asm__("s_0982fbd8");
+
+CHBTraceInfo cleanupTrace(cleanupTraceName);
+CHBTraceInfo cgAGLQnxTrace(cgAGLQnxTraceName);
+CHBTraceInfo blit1Trace(blit1TraceName);
+CHBTraceInfo blit2Trace(blit2TraceName);
+CHBTraceInfo makeCurrentTrace(makeCurrentTraceName);
+CHBTraceInfo recreateSurfaceTrace(recreateSurfaceTraceName);
+CHBTraceInfo attachWindowSurfaceTrace(attachWindowSurfaceTraceName);
+CHBTraceInfo initSurfaceTrace(initSurfaceTraceName);
+CHBTraceInfo renderImageTrace(renderImageTraceName);
+CHBTraceInfo surfaceAttachWindowSurfaceTrace(surfaceAttachWindowSurfaceTraceName);
+CHBTraceInfo getColorDepthTrace(getColorDepthTraceName);
+CHBTraceInfo emptyWindowSurfaceCacheTrace(emptyWindowSurfaceCacheTraceName);
+CHBTraceInfo initPBufferSurfaceTrace(initPBufferSurfaceTraceName);
+CHBTraceInfo makeUncurrentTrace(makeUncurrentTraceName);
+CHBTraceInfo renderSolidRectangleTrace(renderSolidRectangleTraceName);
+CHBTraceInfo renderRectangleTrace(renderRectangleTraceName);
+CHBTraceInfo clearSurfaceTrace(clearSurfaceTraceName);
+CHBTraceInfo getTrace(getTraceName);
+CHBTraceInfo getZBufferConfigTrace(getZBufferConfigTraceName);
+CHBTraceInfo getConfigTrace(getConfigTraceName);
+CHBTraceInfo freeTrace(freeTraceName);
+CHBTraceInfo renderAlphaRectangleTrace(renderAlphaRectangleTraceName);
+CHBTraceInfo setClippingTrace(setClippingTraceName);
+CHBTraceInfo disableClippingTrace(disableClippingTraceName);
+CHBTraceInfo createGFSurfaceTrace(createGFSurfaceTraceName);
+CHBTraceInfo createEGLSurfaceTrace(createEGLSurfaceTraceName);
+CHBTraceInfo detachWindowSurfaceTrace(detachWindowSurfaceTraceName);
+CHBMutexPair mutex(1, 0);
+void *globalDevice;
+void *globalDisplay;
+void *globalConfig;
+void *globalPbufferConfig;
+void *globalZBufferConfig;
+CGSurfacePair surfacePair;
+CGSurfacePair surfacePair2;
+int globalDisplayInfo[11];
+void *globalGFDisplay;
+CHBMutexPair mutex2(1, 0);
+CGSurfaceMap surfaceMap(0);
