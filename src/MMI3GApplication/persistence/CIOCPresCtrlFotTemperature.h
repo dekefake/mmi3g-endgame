@@ -38,8 +38,14 @@ public:
 class CIOCPresCtrlFotTemperature : public CIOCPresCtrlDevice, public CLogDevClient, public CHBClient_0876c280 {
 public:
     virtual ~CIOCPresCtrlFotTemperature();
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0891c30c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_0891c530");
+    void requestReadBuffer(const long long &key) __asm__("FUN_0891c9f0");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891c5a8");
+    void requestReadString(const long long &key) __asm__("FUN_0891c620");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891c6c0");
     virtual void requestReadInt(const long long &key);
-    virtual void requestReadArray(const long long &key);
+    virtual void requestReadArray(const long long &key) __asm__("FUN_0891c958");
     virtual void onEvent();
     virtual void onMessage(CHBMessage *message);
 

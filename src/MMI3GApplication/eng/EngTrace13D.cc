@@ -6,53 +6,6 @@
 extern int gA13D __asm__("d_09a50338");
 extern int gB13D __asm__("d_09a5033c");
 
-extern const CHBTraceInfo i08917fe8 __asm__("d_09d03e38");
-extern const char sA08917fe8[] __asm__("s_096c97dc");
-
-void f08917fe8(char *self, long long *a) __asm__("FUN_08917fe8");
-void f08917fe8(char *self, long long *a)
-{
-    CHBTrace t(&i08917fe8);
-    t.warning(sA08917fe8, gA13D, gB13D, *a);
-    char *o = *(char **)(self + 32);
-    char *vt = *(char **)o + 64;
-    int v1 = 3;
-    int v2 = 2;
-    (*(void (**)(char *, int *, long long *, int *))(vt + 40))(o, &v1, a, &v2);
-}
-
-extern const CHBTraceInfo i08918068 __asm__("d_09d03e20");
-extern const char sA08918068[] __asm__("s_096c9810");
-
-void f08918068(char *self, long long *a) __asm__("FUN_08918068");
-void f08918068(char *self, long long *a)
-{
-    CHBTrace t(&i08918068);
-    t.warning(sA08918068, gA13D, gB13D, *a);
-    char *o = *(char **)(self + 32);
-    char *vt = *(char **)o + 64;
-    int v1 = 3;
-    int v2 = 2;
-    (*(void (**)(char *, int *, long long *, int *))(vt + 48))(o, &v1, a, &v2);
-}
-
-extern const CHBTraceInfo i08917f5c __asm__("d_09d03e5c");
-extern const char sA08917f5c[] __asm__("s_096c97ac");
-
-void f08917f5c(char *self, long long *a) __asm__("FUN_08917f5c");
-void f08917f5c(char *self, long long *a)
-{
-    CHBTrace t(&i08917f5c);
-    t.warning(sA08917f5c, gA13D, gB13D, *a);
-    char *o = *(char **)(self + 32);
-    char *vt = *(char **)o + 64;
-    int v1, v2, v3;
-    v2 = 3;
-    v3 = 0;
-    v1 = 2;
-    (*(void (**)(char *, int *, long long *, int *, int *))(vt + 28))(o, &v2, a, &v3, &v1);
-}
-
 void h08918a8c(char *, long long *, int, int) __asm__("FUN_08918a8c");
 extern const CHBTraceInfo i08918c40 __asm__("d_09d03e68");
 extern const char sA08918c40[] __asm__("s_096c9bb0");

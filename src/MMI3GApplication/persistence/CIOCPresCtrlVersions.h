@@ -181,8 +181,43 @@ private:
     unsigned char m_bits;
 };
 
+class CIOCPresCtrlBatteryVoltage : public CIOCPresCtrlVersion, public CLogDevClient {
+public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0890371c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_089038a8");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08903d40");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08903920");
+    void requestReadString(const long long &key) __asm__("FUN_08903998");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08903a38");
+    void requestReadArray(const long long &key) __asm__("FUN_08903ca8");
+
+private:
+    CSPHPersistenceStub *m_stub;
+};
+
+class CIOCPresCtrlAmiCable : public CIOCPresCtrlVersion, public CLogDevClient {
+public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_089041b4");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08904340");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08904808");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_089043b8");
+    void requestReadString(const long long &key) __asm__("FUN_08904430");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_089044d0");
+    void requestReadArray(const long long &key) __asm__("FUN_08904770");
+
+private:
+    CSPHPersistenceStub *m_stub;
+};
+
 class CIOCPresCtrlSWVersionInfoIOC : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08904c74");
+    void requestReadInt(const long long &key) __asm__("FUN_08904cfc");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08904d84");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08904dfc");
+    void requestReadString(const long long &key) __asm__("FUN_08904e74");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08904f14");
+    void requestReadArray(const long long &key) __asm__("FUN_08905178");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_08905348");
 
 private:
@@ -192,6 +227,12 @@ private:
 
 class CIOCPresCtrlSWApplication : public CIOCPresCtrlVersion {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08919c14");
+    void requestReadInt(const long long &key) __asm__("FUN_08919c9c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08919d24");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08919d9c");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08919fe0");
+    void requestReadArray(const long long &key) __asm__("FUN_0891a14c");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891a3f4");
 
 private:
@@ -205,6 +246,12 @@ private:
 
 class CIOCPresCtrlBootloaderIOC : public CIOCPresCtrlVersion {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0891af64");
+    void requestReadInt(const long long &key) __asm__("FUN_0891afec");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_0891b074");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891b0ec");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891b3f0");
+    void requestReadArray(const long long &key) __asm__("FUN_0891b55c");
     void requestReadBuffer(const long long &key) __asm__("FUN_0891bdc4");
     void requestReadString(const long long &key) __asm__("FUN_0891b164");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891b814");
@@ -224,8 +271,12 @@ class CIOCPresCtrlHWVersionMU : public CIOCPresCtrlVersion, public CLogDevClient
 public:
     CIOCPresCtrlHWVersionMU(CSPHPersistenceStub *stub);
     virtual ~CIOCPresCtrlHWVersionMU();
-    virtual void requestWriteArray(const long long &key, const CPersistenceIntArray &data);
-    virtual void requestReadArray(const long long &key);
+    void requestReadInt(const long long &key) __asm__("FUN_0891d00c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_0891d094");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891d10c");
+    void requestReadString(const long long &key) __asm__("FUN_0891d184");
+    virtual void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891d224");
+    virtual void requestReadArray(const long long &key) __asm__("FUN_0891d370");
     virtual void onEvent();
     void requestReadBuffer(const long long &key) __asm__("FUN_0891da64");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891d554");
@@ -246,6 +297,12 @@ private:
 
 class CIOCPresCtrlVersionMostData : public CIOCPresCtrlVersion {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0891df34");
+    void requestReadInt(const long long &key) __asm__("FUN_0891dfbc");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_0891e504");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891e044");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891e288");
+    void requestReadArray(const long long &key) __asm__("FUN_0891e598");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891e770");
 
 private:
