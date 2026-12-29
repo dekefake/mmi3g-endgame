@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 #include "hfsIo.h"
 
 static inline int readNameDir(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb, HfsAttr *a)

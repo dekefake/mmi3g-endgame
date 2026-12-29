@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 /* asmtree-syms: _ZTV17COutDeadReckoning=0x080909d8 _ZN17COutDeadReckoningC1EiPKcS1_=0x080637a4 _ZN17COutDeadReckoningD1Ev=0x08063838 _ZN17COutDeadReckoningD0Ev=0x08063880 _ZN8COutBaseC2EiPKcS1_=0x0805f31c _ZN8COutBaseD2Ev=0x0805f374 _ZN10CDrAdapterC1Ev=0x08065f3c _ZN10CDrAdapterD1Ev=0x08065410 */
 #include "COutDeadReckoning.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
 /* asmtree-syms: _ZTV8CDrFrame=0x08090d14 _ZN8CDrFrameC1Ev=0x08063efc _ZN8CDrFrameD1Ev=0x08063f38 _ZN8CDrFrameD0Ev=0x08063f50 */
 #include "COutDeadReckoning.h"
 
