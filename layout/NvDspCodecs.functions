@@ -1,6 +1,7 @@
 # address size source section flags
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
+807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807b0620 1638 src/NvDspCodecs/wrappers/h264bpdec.c .text
@@ -24,6 +25,7 @@
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+8085bbb0 287 src/NvDspCodecs/wrappers/wmadec_wrapper.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085caa8 5c src/NvDspCodecs/wrappers/mpeg2dec.c .const

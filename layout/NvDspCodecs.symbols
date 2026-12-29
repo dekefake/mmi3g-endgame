@@ -125,6 +125,8 @@
 807a455c wmadec_setup
 807a4710 wmadec_create
 807a4df4 wmadec_delete
+807a5000 wmadec_process
+807a56d0 wmaprodec_process
 807a5e40 monitor_host_interrupt
 807a5e74 monitor_alloc
 807a5ed0 monitor_free
@@ -617,9 +619,13 @@
 8081c148 var_8081c148
 8081c1a0 var_8081c1a0
 8081c4f8 mcbsp_md_fxns
+8081ca3c var_8081ca3c
+8081ca90 var_8081ca90
 8081cd48 var_8081cd48
 8081cd84 var_8081cd84
+8081ce54 var_8081ce54
 8081cf84 mcasp_codec_md_fxns
+8081d0cc var_8081d0cc
 8081d2d0 var_8081d2d0
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
