@@ -22,7 +22,7 @@ void mpeg2_report_error(Mpeg2Decoder *decoder, int error, int *consumed)
     unsigned char incomplete = error == 21;
 
     if (incomplete) {
-        decoder->current->picture.interlaced = !decoder->progressive_frame;
+        decoder->current->picture.info.interlaced = !decoder->progressive_frame;
         decoder->picture_structure = TOP_FIELD;
         decoder->second_field = 1;
         decoder->field_pending = 1;
@@ -58,7 +58,7 @@ int mpeg2_measure(Mpeg2Bits *bits, int *height, int *width)
     double jump_buffer[7];
     int error = 0;
 
-    error = mpeg2_setjmp((Mpeg2Decoder *)jump_buffer);
+    error = mpeg2_setjmp(jump_buffer);
     if (!started) {
         error = 0;
         started = 1;
@@ -66,14 +66,14 @@ int mpeg2_measure(Mpeg2Bits *bits, int *height, int *width)
         if (mpeg2_show_bits(bits, 32) == SEQUENCE_HEADER_CODE) {
             unsigned size;
 
-            mpeg2_skip_bits(bits, 32, (Mpeg2Decoder *)jump_buffer);
-            size = mpeg2_get_bits(bits, 32, (Mpeg2Decoder *)jump_buffer);
+            mpeg2_skip_bits(bits, 32, jump_buffer);
+            size = mpeg2_get_bits(bits, 32, jump_buffer);
             *width = size >> 20;
             *height = size << 12 >> 20;
         } else {
             error = 7;
         }
-        mpeg2_longjmp((Mpeg2Decoder *)jump_buffer, error);
+        mpeg2_longjmp(jump_buffer, error);
         return 0;
     }
     return error;

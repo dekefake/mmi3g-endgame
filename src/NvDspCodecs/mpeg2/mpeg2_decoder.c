@@ -64,17 +64,17 @@ void mpeg2_video_slices(Mpeg2Decoder *decoder)
 int mpeg2_video_picture_end(Mpeg2Decoder *decoder, Mpeg2Output *output)
 {
     Mpeg2Bits *bits = decoder->bits;
-    Mpeg2FrameStatus *status;
+    Mpeg2PictureInfo *info;
 
     decoder->previous_coding_type = decoder->picture_coding_type;
     output->consumed = (bits->position + 7) >> 3;
     decoder_dma_wait(decoder->dma.bitstream);
-    status = &decoder->current->picture.status;
-    status->fields = 2;
+    info = &decoder->current->picture.info;
+    info->fields = 2;
     if (decoder->picture_structure != FRAME_PICTURE && decoder->second_field)
-        status->fields = 1;
+        info->fields = 1;
     if (decoder->dma_failed == 1) {
-        status->corrupt = 1;
+        info->corrupt = 1;
         mpeg2_longjmp(decoder, 2);
     } else if (bits->position < bits->size && mpeg2_show_bits(bits, 32) == SEQUENCE_END_CODE) {
         mpeg2_skip_bits(bits, 32, decoder);
@@ -85,7 +85,7 @@ int mpeg2_video_picture_end(Mpeg2Decoder *decoder, Mpeg2Output *output)
         decoder->sequence_valid = 0;
         mpeg2_longjmp(decoder, 255);
     } else if (decoder->error) {
-        decoder->current->picture.status.corrupt = 1;
+        decoder->current->picture.info.corrupt = 1;
         mpeg2_longjmp(decoder, 0);
     } else
         mpeg2_longjmp(decoder, 0);
@@ -742,8 +742,8 @@ unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memor
 
     object->state = &object->storage;
     object->state->free = (Mpeg2FreeFrames *)(object->state + 1);
-    object->state->decode = (Mpeg2FrameSlot *)(object->state->free + 1);
-    object->state->display = object->state->decode + 1;
+    object->state->decode = (Mpeg2DecodeSlot *)(object->state->free + 1);
+    object->state->display = (Mpeg2FrameSlot *)(object->state->decode + 1);
     frames = memory[1].base;
     object->state->free->frames = frames->frames;
     for (i = 0; i < 3; i++) {
@@ -785,7 +785,7 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
     Mpeg2Decoder *decoder = handle->decoder;
     Mpeg2BufferManager *manager = decoder->buffers;
     Mpeg2BufferState *state = manager->object->state;
-    Mpeg2FrameSlot *decode = state->decode;
+    Mpeg2DecodeSlot *decode = state->decode;
     Mpeg2FrameSlot *display = state->display;
     Mpeg2Picture *picture;
     Mpeg2BufferStatus status;
@@ -815,23 +815,23 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
         }
         result = -1;
     }
-    if (!result && picture->status.fields != 2)
+    if (!result && picture->info.fields != 2)
         result = -1;
     if (!result) {
         switch (decoder->skip_mode) {
         case 1:
         case 6:
-            if (picture->picture_coding_type != P_PICTURE)
+            if (picture->info.picture_coding_type != P_PICTURE)
                 result = -1;
             break;
         case 3:
         case 5:
-            if (picture->picture_coding_type == I_PICTURE)
+            if (picture->info.picture_coding_type == I_PICTURE)
                 result = -1;
             break;
         case 4:
         case 7:
-            if (picture->picture_coding_type == I_PICTURE || picture->picture_coding_type == P_PICTURE)
+            if (picture->info.picture_coding_type == I_PICTURE || picture->info.picture_coding_type == P_PICTURE)
                 result = -1;
             break;
         }
@@ -840,15 +840,15 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
         output->planes.luma = picture->planes.luma;
         output->planes.cb = picture->planes.cb;
         output->planes.cr = picture->planes.cr;
-        output->picture_coding_type = picture->picture_coding_type;
-        output->interlaced = picture->interlaced;
-        output->output_limit = picture->output_limit;
-        output->unknown_0 = picture->unknown_28;
-        output->top_field_first = picture->top_field_first;
-        output->repeat_first_field = picture->repeat_first_field;
-        output->corrupt = picture->status.corrupt;
-        output->display_height = picture->display_height;
-        output->display_width = picture->display_width;
+        output->picture_coding_type = picture->info.picture_coding_type;
+        output->interlaced = picture->info.interlaced;
+        output->output_limit = picture->info.output_limit;
+        output->unknown_0 = picture->info.unknown_28;
+        output->top_field_first = picture->info.top_field_first;
+        output->repeat_first_field = picture->info.repeat_first_field;
+        output->corrupt = picture->info.corrupt;
+        output->display_height = picture->info.display_height;
+        output->display_width = picture->info.display_width;
         output->luma_stride = decoder->horizontal_size;
         output->chroma_stride = decoder->horizontal_size >> 1;
     }

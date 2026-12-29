@@ -66,13 +66,6 @@ typedef struct {
 } Mpeg2Planes;
 
 typedef struct {
-    unsigned char corrupt;
-    int fields;
-} Mpeg2FrameStatus;
-
-typedef struct {
-    Mpeg2Planes planes;
-    int unknown_c[2];
     signed char index;
     unsigned char interlaced;
     unsigned char picture_coding_type;
@@ -85,7 +78,14 @@ typedef struct {
     int unknown_30;
     int top_field_first;
     int repeat_first_field;
-    Mpeg2FrameStatus status;
+    unsigned char corrupt;
+    int fields;
+} Mpeg2PictureInfo;
+
+typedef struct {
+    Mpeg2Planes planes;
+    int unknown_c[2];
+    Mpeg2PictureInfo info;
 } Mpeg2Picture;
 
 typedef struct {
@@ -128,8 +128,14 @@ typedef struct {
 } Mpeg2FrameSlot;
 
 typedef struct {
+    unsigned short index;
+    int unknown_4;
+    unsigned char last;
+} Mpeg2DecodeSlot;
+
+typedef struct {
     Mpeg2FreeFrames *free;
-    Mpeg2FrameSlot *decode;
+    Mpeg2DecodeSlot *decode;
     Mpeg2FrameSlot *display;
     unsigned short count;
 } Mpeg2BufferState;
@@ -139,7 +145,7 @@ typedef struct {
     Mpeg2BufferState *state;
     Mpeg2BufferState storage;
     Mpeg2FreeFrames free;
-    Mpeg2FrameSlot decode;
+    Mpeg2DecodeSlot decode;
     Mpeg2FrameSlot display;
 } Mpeg2BufferObject;
 
@@ -177,7 +183,7 @@ typedef struct {
     const unsigned char *default_intra_matrix;
     const void *zigzag_to_alternate_scan;
     const void *aan_idct_scale;
-    const void *field_parity_delta;
+    const signed char *field_parity_delta;
     const unsigned char *alternate_scan;
     const unsigned char *zigzag_scan;
     const void *motion_type_info;
@@ -189,7 +195,7 @@ typedef struct {
     const void *mb_type_p_vlc;
     const void *mb_type_b_vlc;
     const void *unknown_40[2];
-    const void *motion_code_tree;
+    const signed char *motion_code_tree;
     const void *dmvector_tree;
     const void *cbp_vlc;
     const void *unknown_54[2];
@@ -202,10 +208,11 @@ typedef struct {
 typedef struct Mpeg2Decoder Mpeg2Decoder;
 typedef void (*Mpeg2DecodePicture)(Mpeg2Decoder *decoder);
 typedef void (*Mpeg2Predict)(void);
+typedef void (*Mpeg2ReadVector)(int r, int s, Mpeg2Decoder *decoder);
 
 struct Mpeg2Decoder {
     double jump_buffer[7];
-    unsigned char unknown_38[56];
+    double slice_jump_buffer[7];
     short motion_vector_predictor[2][2][2];
     unsigned char motion_vertical_field_select[2][2];
     unsigned char unknown_84[22];
@@ -292,7 +299,7 @@ struct Mpeg2Decoder {
     Mpeg2Bits *bits;
     unsigned short non_intra_quantiser_matrix[64];
     unsigned short intra_quantiser_matrix[64];
-    Mpeg2Predict read_motion_vector;
+    Mpeg2ReadVector read_motion_vector;
     unsigned char unknown_358[36];
     int unknown_37c;
     unsigned char unknown_380[344];
@@ -385,14 +392,15 @@ enum {
 
 extern const char mpeg2_version_string[100];
 
-extern int mpeg2_setjmp(Mpeg2Decoder *decoder);
-extern void mpeg2_longjmp(Mpeg2Decoder *decoder, int error);
+extern int mpeg2_setjmp(void *jump_buffer);
+extern void mpeg2_longjmp(void *jump_buffer, int error);
 
-extern int mpeg2_get_bit(Mpeg2Bits *bits, Mpeg2Decoder *decoder);
-extern int mpeg2_get_bits(Mpeg2Bits *bits, int count, Mpeg2Decoder *decoder);
+extern int mpeg2_get_bit(Mpeg2Bits *bits, void *jump_buffer);
+extern int mpeg2_get_bits(Mpeg2Bits *bits, int count, void *jump_buffer);
 extern int mpeg2_show_bits(Mpeg2Bits *bits, int count);
-extern int mpeg2_skip_bits(Mpeg2Bits *bits, int count, Mpeg2Decoder *decoder);
-extern void mpeg2_next_start_code(Mpeg2Bits *bits, Mpeg2Decoder *decoder, signed char *error);
+extern int mpeg2_skip_bits(Mpeg2Bits *bits, int count, void *jump_buffer);
+extern int mpeg2_read_tree(Mpeg2Bits *bits, const signed char *tree, unsigned char length, Mpeg2Decoder *decoder);
+extern void mpeg2_next_start_code(Mpeg2Bits *bits, void *jump_buffer, signed char *error);
 
 extern void mpeg2_decode_i_picture(Mpeg2Decoder *decoder);
 extern void mpeg2_decode_p_picture(Mpeg2Decoder *decoder);
@@ -427,8 +435,8 @@ extern void mpeg2_wait_macroblock(int unknown_0, int unknown_4, int unknown_8, M
 extern unsigned char mpeg2_frame_records(unsigned width, unsigned height, IALG_MemRec *memory);
 extern void mpeg2_predict_frame(void);
 extern void mpeg2_predict_field(void);
-extern void mpeg1_read_motion_vector(void);
-extern void mpeg2_read_motion_vector(void);
+extern void mpeg2_read_vector_mpeg1(int r, int s, Mpeg2Decoder *decoder);
+extern void mpeg2_read_vectors(int r, int s, Mpeg2Decoder *decoder);
 extern const Mpeg2BufferFunctions mpeg2_buffer_functions;
 extern void mpeg2_output_last_frame(Mpeg2Decoder *decoder);
 extern void mpeg2_decode_slices(Mpeg2Decoder *decoder);

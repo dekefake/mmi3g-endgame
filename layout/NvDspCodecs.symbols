@@ -232,6 +232,7 @@
 807704c4 mpeg2_decode_header
 80770608 mpeg2_decode_frame
 80770868 mpeg2_buffer_records
+807709a0 mpeg2_start_sequence
 80770be0 mpeg2_start_picture
 807710e8 mpeg2_output_frame
 807712a0 mpeg2_report_error
@@ -244,6 +245,9 @@
 80772f70 mpeg2_frame_records
 8077304c mpeg2_decoder_records
 807732bc mpeg2_context_records
+80773340 mpeg2_set_dual_prime_vectors
+80773504 mpeg2_read_vector_mpeg1
+80773760 mpeg2_read_sequence_end
 807738bc mpeg2_next_start_code
 807739a0 mpeg2_more_bits
 807739c0 mpeg2_table_record
@@ -251,6 +255,7 @@
 80773a48 mpeg2_init_tables
 80773c00 mpeg2_init_memory
 80773dc0 mpeg2_set_defaults
+80773f60 mpeg2_read_tree
 80774240 mpeg2_finish_field
 80774380 mpeg2_longjmp
 807743c0 mpeg2_setjmp

@@ -5,7 +5,7 @@ void mpeg2_finish_field(Mpeg2Decoder *decoder)
     int consumed;
     Mpeg2BufferStatus status;
     Mpeg2BufferManager *manager;
-    Mpeg2FrameSlot *decode;
+    Mpeg2DecodeSlot *decode;
     Mpeg2FrameSlot *display;
 
     decoder->error = 21;

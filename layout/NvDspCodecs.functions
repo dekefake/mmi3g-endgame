@@ -257,18 +257,26 @@
 807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_decode_header 4.32 -o3 -ml3
 80770608 260 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_frame 4.32 -o3 -ml3
 80770868 128 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_buffer_records 4.32 -o3 -ml3
+807709a0 240 src/NvDspCodecs/mpeg2/mpeg2_buffers.c .gap=_mpeg2_start_sequence 4.32 -o3 -ml3
+80770be0 508 src/NvDspCodecs/mpeg2/mpeg2_buffers.c .gap=_mpeg2_start_picture 4.32 -o3 -ml3
+807710e8 1ac src/NvDspCodecs/mpeg2/mpeg2_buffers.c .text=_mpeg2_output_frame 4.32 -o3 -ml3
 807712a0 20c src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_report_error 4.32 -o3 -ml3
 807714ac ac src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_output_last_frame 4.32 -o3 -ml3
 80771558 160 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_measure 4.32 -o3 -ml3
 807716b8 16c src/NvDspCodecs/mpeg2/mpeg2_error.c .gap=_mpeg2_init_state 4.32 -o3 -ml3
 80771824 2c0 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_decode_first_header 4.32 -o3 -ml3
 80772ee0 444 src/NvDspCodecs/mpeg2/mpeg2_records.c .text 4.32 -o3 -ml3
+80773340 1c4 src/NvDspCodecs/mpeg2/mpeg2_vectors.c .gap=_mpeg2_set_dual_prime_vectors 4.32 -o3 -ml3
+80773504 248 src/NvDspCodecs/mpeg2/mpeg2_vectors.c .text=_mpeg2_read_vector_mpeg1 4.32 -o3 -ml3
+80773760 240 src/NvDspCodecs/mpeg2/mpeg2_start_code.c .text 4.32 -o3 -ml3
 807739a0 10 src/NvDspCodecs/mpeg2/mpeg2_more_bits.c .text 4.32 -o3 -ml3
 807739c0 20 src/NvDspCodecs/mpeg2/mpeg2_table_record.c .text 4.32 -o3 -ml3
 807739e0 68 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .text=_mpeg2_table_records 4.32 -o3 -ml3
 80773a48 1a4 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .gap=_mpeg2_init_tables 4.32 -o3 -ml3
 80773c00 1a4 src/NvDspCodecs/mpeg2/mpeg2_memory.c .text 4.32 -o3 -ml3
+80773f60 100 src/NvDspCodecs/mpeg2/mpeg2_read_tree.c .text 4.32 -o3 -ml3
 80774240 d8 src/NvDspCodecs/mpeg2/mpeg2_finish_field.c .text 4.32 -o3 -ml3
+80774400 c src/NvDspCodecs/mpeg2/mpeg2_alg_activate.c .text 4.32 -o3 -ml3
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
 807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
 807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
