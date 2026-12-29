@@ -15,14 +15,13 @@ int sISCommon_Reset(ISCommon *s);
 int ISCommon_DeInit(ISCommon **pp)
 {
     int ret = 0;
-    ISCommon *s;
-    register ISCommon *t __asm__ ("r4");
+    ISCommon *s = NULL;
 
     if (pp == NULL) {
         ret = 1;
-    } else if ((t = *pp) == NULL) {
+    } else if (*pp == NULL) {
         ret = 1;
-    } else if (s = t, StarRec_PAL_MutexWait(t->mutex) != 0) {
+    } else if (s = *pp, StarRec_PAL_MutexWait(s->mutex) != 0) {
         CDispatcher_SendError2Router(s->disp, "ISCommon_DeInit(): StarRec_PAL_MutexWait() failed.");
         ret = 1;
     } else if (sISCommon_Reset(s) != 0) {
