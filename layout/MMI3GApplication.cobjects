@@ -4156,15 +4156,12 @@ split src/MMI3GApplication/dsi/CDSIShellSA.cc
 split src/MMI3GApplication/dsi/CHmiDSIController_destructor.cc
 split src/MMI3GApplication/leaf/hand/pad.cc
 split src/MMI3GApplication/leaf/hand/pad_nofp.cc
-split src/MMI3GApplication/leaf/hand/pad_nd.cc
 split src/MMI3GApplication/leaf/hand/st.cc
 split src/MMI3GApplication/leaf/hand/st_nofp.cc
 split src/MMI3GApplication/leaf/hand/st_nosib.cc
-split src/MMI3GApplication/leaf/hand/st_nd.cc
 split src/MMI3GApplication/leaf/hand/sb.cc
 split src/MMI3GApplication/leaf/hand/sb_nd.cc
 split src/MMI3GApplication/leaf/hand/sc.cc
-split src/MMI3GApplication/leaf/hand/sc_nd.cc
 split src/MMI3GApplication/leaf/hand/sc_nosib.cc
 split src/MMI3GApplication/leaf/hand/sg.cc
 split src/MMI3GApplication/leaf/hand/ss.cc
@@ -21381,3 +21378,9 @@ split src/MMI3GApplication/tuner/CTunerDataAccessors.cc
 split src/MMI3GApplication/tuner/CTunerDataCopies.cc
 split src/MMI3GApplication/tuner/CTunerDataFieldInit.cc
 split src/MMI3GApplication/waveplayer/CWaveplayerDataAccessors.cc
+split src/MMI3GApplication/netfront/nf_dom_helpers.c
+split src/MMI3GApplication/netfront/nf_handle_ops.c
+split src/MMI3GApplication/netfront/nf_js_runtime_ops.c
+split src/MMI3GApplication/netfront/nf_struct_accessors.c
+split src/MMI3GApplication/netfront/nf_window_font_ops.c
+split src/MMI3GApplication/netfront/nf_xml_node_ops.c
