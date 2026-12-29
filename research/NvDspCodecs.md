@@ -40,6 +40,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   a gap of that size, so everything after it keeps its place and pads and can be listed as `.text=`. The image takes the function itself
   from the firmware file. Its draft stays in the source, because the compiler uses what it knows of a callee's registers in the callers; without a
   draft an empty function will do. `dspmatch.py --whole` reads these lines, `--gap name=size` tries one.
+- A gap keeps the first packet of its draft, because the pads of the function before it depend on it. That packet needs the original's length.
 - A gap has the alignment of its draft: if the original starts on a 32-byte boundary after a padded function, the draft needs an
   aligned loop too, or everything behind it moves. Until it has one, list the padded function before it as a gap as well.
 - `dspmatch.py` masks call targets and addresses: a wrong callee or variable shows only in the image build. A `.switch` table
@@ -90,6 +91,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Fields of different types get separate zero constants. Levels copied into locals before a loop avoid extra loop versions.
 - A local pointer to a nested struct (`WmvCoreIn *in = &wmv->in;`) changes base registers: fields addressed from one base are usually a
   nested struct or an array. A pointer declared inside the outer loop fixes nested copy loops.
+- Use the types of TI's headers: a size as `unsigned` keeps the mask -8 in a register, with `int` it is folded. DMA channel handles are integers.
+- In runs of `p += a * b` the order of the statements and of the factors changes the schedule; a short search over both finds it.
 - The compiler knows which registers a callee in the same file uses: compile a caller with its real callees above it.
 - `(int)p + 80` is `mvk`/`add`, `(char *)p + 80` is `addk`. The operand order of a product decides `mpylh` or `mpyhl`.
 - DTS needs `-mt -mh` as well: without them even functions of plain assignments differ. It uses one variable per bitstream word, `_extu(word, l, r)`
@@ -121,9 +124,9 @@ Words that differ of the function's length, best draft:
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
 | `src_linear_process`, `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft |
 | `mixer_mix_to_stereo` | registers and order of the level loads and alias checks |
-| `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
-| `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
-| `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
+| `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 207 (`a6` and `a7` swapped in the copy loop), 18 of 144 (`b7` and `b9`), 19 of 321 (pointer updates at the end of a row) |
+| `wmv_control`, `wmv_process` | 109 of 177, 126 of 171: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 410 forms and 75 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
+| `wmv_alg_alloc`, `fn_80736e60` | 30 of 232 (`a10` and `a11` swapped); 198 of 293: the image keeps the handle in two registers, a second pointer of another type does not give it |
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
