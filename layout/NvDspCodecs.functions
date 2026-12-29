@@ -571,6 +571,19 @@
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 8090e5c0 88 src/NvDspCodecs/wmv9/block_decode.c .text:_fn_8090e5c0 4.32 -o2 -ml3 -mt
+809410a0 39c src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_filter 4.32 -o2 -ml3 -mt
+8094143c c src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_present 4.32 -o2 -ml3 -mt
+80941448 330 src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_read 4.32 -o2 -ml3 -mt
+80941778 168 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_dequantize 4.32 -o2 -ml3 -mt
+809418e0 51c src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_parcor_to_lpc 4.32 -o2 -ml3 -mt
+80944860 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_set_correlated 4.32 -o2 -ml3 -mt
+809448b8 108 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_read 4.32 -o2 -ml3 -mt
+809449c0 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_used 4.32 -o2 -ml3 -mt
+80944a18 54 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_correlated 4.32 -o2 -ml3 -mt
+80944a6c 40 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset 4.32 -o2 -ml3 -mt
+80944aac 58 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
+80946340 2d4 src/NvDspCodecs/aac/aac_ics.c .text 4.32 -o2 -ml3 -mt
+809468c0 260 src/NvDspCodecs/aac/aac_pulse.c .text 4.32 -o2 -ml3 -mt
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
@@ -593,6 +606,11 @@
 809a5b68 4 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_activate -o2 --symdebug:none
 809a5b6c 84 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_fill_fxns -o2 --symdebug:none
 809a5c00 24c src/NvDspCodecs/sbcenc/sbcenc_codec.c .text -o2 --symdebug:none
+809bbc48 58 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_move 4.32 -o2 -ml3 -mt -ms2
+809bbca0 9c src/NvDspCodecs/aac/aac_bit_buffer.c .gap=_aac_skip_bits 4.32 -o2 -ml3 -mt -ms2
+809bbd3c 34 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_attach 4.32 -o2 -ml3 -mt -ms2
+809bbd70 38 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_init 4.32 -o2 -ml3 -mt -ms2
+809bbda8 20 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_save 4.32 -o2 -ml3 -mt -ms2
 809c2840 8 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_num_alloc 4.32 -o3 -ml3
 809c2a4c 7c src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_alloc 4.32 -o3 -ml3
 809c2ac8 50 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_free 4.32 -o3 -ml3

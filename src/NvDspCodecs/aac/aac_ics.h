@@ -1,0 +1,74 @@
+#ifndef AAC_ICS_H
+#define AAC_ICS_H
+
+#include "aac_bit_buffer.h"
+
+enum { AAC_ONLY_LONG, AAC_LONG_START, AAC_EIGHT_SHORT, AAC_LONG_STOP };
+
+#define AAC_WINDOWS 8
+#define AAC_SAMPLING_RATES 16
+
+typedef struct {
+    short valid;
+    short reserved;
+    short window_shape;
+    short window_sequence;
+    short max_sfb;
+    short scale_factor_grouping;
+    short sfb_count;
+    short sampling_rate_index;
+    short channel_configuration;
+    short window_groups;
+    short group_length[AAC_WINDOWS];
+} AacIcsInfo;
+
+typedef struct {
+    short core_length;
+    short extension_length;
+    short long_sfb_count;
+    short short_sfb_count;
+} AacRateInfo;
+
+typedef struct {
+    char unknown_0[828];
+    AacRateInfo rates[AAC_SAMPLING_RATES];
+} AacSectionTables;
+
+typedef struct {
+    unsigned short codebook_first_index[12][17];
+    unsigned short codebook_last_code[12][17];
+    unsigned short codebook_prefix[12][17][2];
+    unsigned int scalefactor_prefix[21];
+    unsigned int pow43_q17[513];
+    unsigned short pow2_quarter_q14[4];
+    char tns_max_bands[12][2][2];
+    int tns_coef_3bit_q31[8];
+    int tns_coef_4bit_q31[16];
+    unsigned short pow2_quarter_floor_q14[4];
+    unsigned short pow2_minus_half_q14[5];
+} AacDecodeTables;
+
+typedef struct {
+    const AacDecodeTables *decode;
+    const AacSectionTables *section;
+    char *filterbank;
+    const short *long_offsets[AAC_SAMPLING_RATES];
+    const short *short_offsets[AAC_SAMPLING_RATES];
+} AacTables;
+
+int aac_get_bits(AacBitBuffer *buffer, int count);
+
+int aac_is_long_block(const AacIcsInfo *ics);
+void aac_ics_init(AacIcsInfo *ics, const void *stream);
+int aac_ics_read(AacBitBuffer *buffer, AacIcsInfo *ics, const AacTables *tables);
+int aac_windows_per_frame(const AacIcsInfo *ics);
+int aac_window_shape(const AacIcsInfo *ics);
+int aac_window_groups(const AacIcsInfo *ics);
+const short *aac_group_lengths(const AacIcsInfo *ics);
+int aac_group_length(const AacIcsInfo *ics, int group);
+int aac_max_sfb(const AacIcsInfo *ics);
+int aac_sfb_count(const AacIcsInfo *ics);
+const short *aac_sfb_offsets(const AacIcsInfo *ics, const AacTables *tables);
+int aac_tns_max_bands(const AacIcsInfo *ics, const AacTables *tables);
+
+#endif
