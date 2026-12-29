@@ -4966,7 +4966,6 @@ split src/MMI3GApplication/nav/CWay_position.cc
 split src/MMI3GApplication/nav/CWay_segment.cc
 split src/MMI3GApplication/nav/CPNavPersistenceStoragePersistency.cc
 split src/MMI3GApplication/nav/CCdmNullRangeStaticInit.cc
-split src/MMI3GApplication/nav/NCMoCCAv2AdpaterStaticInit.cc
 split src/MMI3GApplication/nav/CGNavRouteInfo.cc
 split src/MMI3GApplication/nav/CGNavGeoPositionListCopy.cc
 split src/MMI3GApplication/nav/CGPoiIterator.cc
@@ -9050,7 +9049,6 @@ split src/MMI3GApplication/swdl/CASWDLUpdateImages_pause.cc
 split src/MMI3GApplication/swdl/CASWDLWakeUp.cc
 split src/MMI3GApplication/swdl/illegalFscsAttribute.cc
 split src/MMI3GApplication/most/CResourcePrioManagerFblock.cc
-split src/MMI3GApplication/most/HBNalStaticInit.cc
 split src/MMI3GApplication/most/CAmplifierFblock.cc
 split src/MMI3GApplication/most/CCarClimateSequences.cc
 split src/MMI3GApplication/most/CCarClimateSequenceReset.cc
@@ -9391,7 +9389,6 @@ split src/MMI3GApplication/mapviewer/CMapPresCtrlHelper.cc
 split src/MMI3GApplication/mapviewer/MapPresCtrlLists.cc
 split src/MMI3GApplication/mapviewer/CNavigationApplication.cc
 split src/MMI3GApplication/mapviewer/CMapConfiguratorQNX.cc
-split src/MMI3GApplication/mapviewer/CGAGLQnxStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGGRImageListStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawer_turnTo.cc
 split src/MMI3GApplication/mapviewer/addTurnToText.cc
@@ -9416,7 +9413,6 @@ split src/MMI3GApplication/mapviewer/CGMapViewCommands_viewport.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_routeBrowser.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_configuration.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngineStaticInit.cc
-split src/MMI3GApplication/mapviewer/CGGMemTrackerStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRendererStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGTileStaticInit.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2StaticInit.cc
@@ -13432,8 +13428,6 @@ split src/MMI3GApplication/tmc/tmcListDestructors.cc
 split src/MMI3GApplication/tmc/tmcListRemoval.cc
 split src/MMI3GApplication/tvhi01/tvhi01ListConstructors.cc
 split src/MMI3GApplication/vcardexchange/vcardexchangeListConstructors.cc
-split src/MMI3GApplication/bt/btStaticObjects.cc
-split src/MMI3GApplication/tvhi01/tvhi01StaticObjects.cc
 split src/MMI3GApplication/most/function/CHBArrayWindowDeletingDestructors.cc
 split src/MMI3GApplication/most/function/CHBArrayWindowDestructors.cc
 split src/MMI3GApplication/most/function/CMostDeletingDestructors.cc
@@ -26645,6 +26639,14 @@ split src/MMI3GApplication/telephony/CSuppServicesFSMStaticInit.cc .bss=09d834ac
 split src/MMI3GApplication/telephony/CCallListFSMStaticInit.cc .bss=09d834c8 .ctors=09a2d898 .dtors=09a305b8
 split src/MMI3GApplication/telephony/CPhonebookDownloadCtrlFSMStaticInit.cc .bss=09d834e4 .ctors=09a2d8a0 .dtors=09a305c0
 split src/MMI3GApplication/telephony/CTelephonyFSMStaticInit.cc .bss=09d83500 .ctors=09a2d8a8 .dtors=09a305c8
+086a1034 src/MMI3GApplication/swdl/CASWDLAccessSecSiStaticInit.cc .bss=09ce49f8 .ctors=09a2bd34 .dtors=09a2eb40
+08d56534 src/MMI3GApplication/mapviewer/CGMapIZIntersectionReadFromXARStaticInit.cc .bss=09d0f314 .ctors=09a2c880 .dtors=09a2f670
+split src/MMI3GApplication/bt/CPBTTelLogDevListenerStaticInit.cc .bss=09cdb488 .ctors=09a2b5d0 .dtors=09a2e3e0
+split src/MMI3GApplication/telephony/CPNADTelLogDevListenerStaticInit.cc .bss=09cdb694 .ctors=09a2b600 .dtors=09a2e410
+split src/MMI3GApplication/nav/NCMoCCAv2AdpaterStaticInit.cc .bss=09d131b0 .ctors=09a2cce0 .dtors=09a2faac
+split src/MMI3GApplication/mapviewer/CGGMemTrackerStaticInit.cc .bss=09d0b444 .ctors=09a2c784 .dtors=09a2f588
+08d0aa10 src/MMI3GApplication/mapviewer/CGAGLQnxStaticInit.cc .bss=09d0c894 .ctors=09a2c79c .dtors=09a2f59c
+09371c14 src/MMI3GApplication/most/HBNalStaticInit.cc .bss=09d8c478 .ctors=09a2db04 .dtors=09a3081c
 split src/MMI3GApplication/bt/SABViewEntry.cc
 split src/MMI3GApplication/nav/CNavExLogicalDevice.cc
 split src/MMI3GApplication/audio/CSPHMediaRecorderSARequestMember44.cc
