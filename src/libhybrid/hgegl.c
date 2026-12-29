@@ -1229,11 +1229,6 @@ int hgEglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContex
         ((void (*)(int, int, int, int))cglf->unk18[2])(0, 0, sfd->unk08, sfd->unk0c);
     }
     hgeglUnlockAll(c, sfd, sfr);
-    {
-        register int z __asm__("r1");
-
-        __asm__ volatile ("" : "=z" (z));
-    }
     return 1;
 }
 
