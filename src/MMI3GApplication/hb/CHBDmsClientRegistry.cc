@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CHBDmsClientRegistry=0x099306ec _ZN20CHBDmsClientRegistryD1Ev=0x08f6050c _ZN20CHBDmsClientRegistryD0Ev=0x08f604b0 _ZN16CHBDmsClientListD1Ev=0x08f60498 _ZN20CHBDmsClientRegistryC1Ev=0x08f60638 _ZN14CHBThreadLocalI20CHBDmsClientRegistryE3setERKPS0_=0x08063b48 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CHBDmsClientRegistry=0x099306ec _ZN20CHBDmsClientRegistryD1Ev=0x08f6050c _ZN20CHBDmsClientRegistryD0Ev=0x08f604b0 _ZN16CHBDmsClientListD1Ev=0x08f60498 _ZN20CHBDmsClientRegistryC1Ev=0x08f60638 _ZN14CHBThreadLocalI20CHBDmsClientRegistryE3setERKPS0_=0x08063b48 _ZN18CDmsClientListBaseD2Ev=0x08f60480 _ZN16CHBDmsClientListC1Ei=0x08f60620 */
 #pragma interface
 #include "CHBString.h"
 
@@ -10,17 +10,23 @@ struct CHBDmsClientEntry {
     CHBDmsClient *m_client;
 };
 
-class CHBDmsClientList {
+class CDmsClientListBase {
 public:
+    ~CDmsClientListBase();
+
+protected:
+    int m_count;
+    int m_4[6];
+};
+
+class CHBDmsClientList : public CDmsClientListBase {
+public:
+    CHBDmsClientList(int capacity);
     ~CHBDmsClientList();
     int find(const CHBString &name) const __asm__("FUN_08f6080c");
     const CHBDmsClientEntry &operator[](int index) const __asm__("FUN_08f60668");
     void remove(int first, int last) __asm__("FUN_08f60c90");
     int count() const { return m_count; }
-
-private:
-    int m_count;
-    int m_4[6];
 };
 
 void *operator new(unsigned size) throw();
@@ -56,6 +62,14 @@ void hbDmsRegisterClient(CHBDmsClient *client, const char *name) __asm__("FUN_08
 void hbDmsUnregisterClient(CHBDmsClient *client, const char *name) __asm__("FUN_08f60da0");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char sourceFileDmsSqlFacadeMux[] __asm__("s_09930714");
+
+CHBDmsClientList::~CHBDmsClientList()
+{
+}
+
+CHBDmsClientRegistry::CHBDmsClientRegistry() : m_clients(10)
+{
+}
 
 CHBDmsClientRegistry::~CHBDmsClientRegistry()
 {

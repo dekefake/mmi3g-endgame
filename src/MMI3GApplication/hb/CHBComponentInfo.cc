@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBProcessC1Ev=0x08072630 _ZN10CHBChannelC1Ev=0x08073cdc _ZN16CHBThreadAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1EPKc=0x08073cf8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c strcmp=0x0804bcd4 */
+/* asmtree-syms: _ZN10CHBProcessC1Ev=0x08072630 _ZN10CHBChannelC1Ev=0x08073cdc _ZN16CHBThreadAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1EPKc=0x08073cf8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c strcmp=0x0804bcd4 _ZN10CHBChannelC1ERKS_=0x08073d42 */
 #include "CHBTrace.h"
 
 extern "C" int strcmp(const char *a, const char *b);
@@ -38,9 +38,14 @@ CHBProcess::CHBProcess() : CHBAddressValue(unknownProcess)
 class CHBChannel : public CHBAddressValue {
 public:
     CHBChannel();
+    CHBChannel(const CHBChannel &other);
 };
 
 CHBChannel::CHBChannel() : CHBAddressValue(unknownChannel)
+{
+}
+
+CHBChannel::CHBChannel(const CHBChannel &other) : CHBAddressValue(other)
 {
 }
 

@@ -44,6 +44,7 @@ class CHBDmsSqlViewSchema {
 public:
     virtual unsigned columnCount() const;
     CHBDmsResult column(unsigned index, CHBDmsColumnSchema &column) const __asm__("FUN_08f61044");
+    int vf08(int value) const __asm__("FUN_08f60ee4");
     void read(CHBSqlStatementColumns &statement) __asm__("FUN_08f61430");
 
 private:
@@ -73,4 +74,9 @@ void CHBDmsSqlViewSchema::read(CHBSqlStatementColumns &statement)
         column.nullable = 1;
         m_columns.append(column);
     }
+}
+
+int CHBDmsSqlViewSchema::vf08(int value) const
+{
+    return value;
 }

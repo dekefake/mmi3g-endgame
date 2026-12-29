@@ -5,16 +5,25 @@ public:
     void addRef() __asm__("FUN_08f5d7a0");
     void release() __asm__("FUN_08f5d848");
 
-    int m_0;
+private:
+    int m_0[9];
+
+protected:
+    int m_36;
 };
 
 class CHBDmsSqlClientView : public CHBDmsViewClient {
 public:
-    void doVf60() __asm__("FUN_08f5d8ac");
+    int doVf60() const __asm__("FUN_08f5d8ac");
     void addRef() __asm__("FUN_08f5f02c");
     void release() __asm__("FUN_08f5f04c");
-    void vf60() __asm__("FUN_08f5f06c");
+    int vf60() const __asm__("FUN_08f5f06c");
 };
+
+int CHBDmsSqlClientView::doVf60() const
+{
+    return m_36;
+}
 
 void CHBDmsSqlClientView::addRef()
 {
@@ -26,7 +35,7 @@ void CHBDmsSqlClientView::release()
     CHBDmsViewClient::release();
 }
 
-void CHBDmsSqlClientView::vf60()
+int CHBDmsSqlClientView::vf60() const
 {
-    doVf60();
+    return doVf60();
 }

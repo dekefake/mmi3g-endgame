@@ -229,6 +229,7 @@ class CHBDmsMultiStatementInfo {
 public:
     CHBDmsMultiStatementInfo();
     CHBDmsMultiStatementInfo(const CDmsStringList &tables);
+    CHBDmsMultiStatementInfo(const CHBDmsMultiStatementInfo &info);
     CHBDmsMultiStatementInfo(const CDmsStringList &tables, CDmsMultiStatement statement, int y, int z, int w);
     ~CHBDmsMultiStatementInfo();
     CHBDmsMultiStatementInfo &operator=(const CHBDmsMultiStatementInfo &info) __asm__("FUN_08315a20");

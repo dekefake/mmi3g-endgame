@@ -108,21 +108,6 @@ private:
     CNavTarget_23 m_target;
 };
 
-class CNavTarget_25 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_085933b4");
-    char m_0;
-};
-
-class CSPHNavAudiNG3Impl_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08571ae8");
-
-private:
-    int m_pad[799];
-    CNavTarget_25 m_target;
-};
-
 class CNavTarget_28 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e5bb08");
@@ -169,11 +154,6 @@ int SotNavigation::invoke(int b, int c, int d)
 }
 
 int CSPHNavAudiNG3Impl::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSPHNavAudiNG3Impl_3::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
