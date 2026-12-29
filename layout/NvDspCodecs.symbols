@@ -193,8 +193,19 @@
 80759ca0 wma_version
 80759e30 wma_control
 8075a320 wma_process
+80761700 mpeg4_parse_video_signal_type
+80762ee0 mpeg4_skip_vol_start_code
+80766fe8 mpeg4_decode_macroblocks
 807692b4 mpeg4_process
+80769d30 mpeg4_set_output_width
+8076a400 mpeg4_skip_bits
+8076a8b0 fn_8076a8b0
+8076b314 mpeg4_table_record
 8076b6d8 mpeg4_control
+8076c960 mpeg4_clear_macroblock_info
+8076c9e0 mpeg4_init_direct_scale
+8076ca20 mpeg4_longjmp
+8076ca60 mpeg4_setjmp
 8076caa0 mpeg4_alg_moved
 8076caa4 mpeg4_alg_deactivate
 8076caa8 mpeg4_alg_activate
@@ -1284,6 +1295,10 @@
 80962d20 h264mp_deblock_chroma_v
 80963100 h264mp_deblock_luma_strong_v
 80963380 h264mp_deblock_luma_v
+8096a440 mpeg4_decode_i_macroblocks
+8096bba0 mpeg4_reset_vector_row
+8096e0c0 mpeg4_clear_frame_info
+8096e8c0 mpeg4_reset_vectors
 809720e0 mp3dec_version
 80972598 mp3dec_codec_control
 809729e4 mp3dec_codec_process
@@ -1378,6 +1393,7 @@
 80982900 mpeg4_idct8x8_add
 80983060 mpeg4_dequant_h263
 80983440 mpeg4_copy_rows
+809834a0 mpeg4_decode_p_macroblocks
 809845e0 mpeg4_dequant_mpeg
 80984c00 mpeg4_add_dc_8x8
 80987b80 aac_version
@@ -1451,6 +1467,7 @@
 809b8e80 divx3_idct8x8_add
 809b95e0 divx3_dequant_h263
 809b99c0 divx3_copy_rows
+809bc420 mpeg4_table_count
 809bcfe0 mpeg4_alg_alloc
 809bd140 mpeg4_alg_free
 809bd300 mpeg4_alg_init
