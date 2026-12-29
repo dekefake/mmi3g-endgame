@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CNavArrayElem44D1Ev=0x08295c28 _ZN16CNavArrayMember4D1Ev=0x082bf9d0 _ZN16CNavArrayElem148D1Ev=0x082bc3ac _ZN15CNavArrayElem36D1Ev=0x08261ef4 */
+/* asmtree-syms: _ZN15CNavArrayElem44D1Ev=0x08295c28 _ZN16CNavArrayMember4D1Ev=0x082bf9d0 _ZN16CNavArrayElem148D1Ev=0x082bc3ac _ZN15CNavArrayElem36D1Ev=0x08261ef4 _ZN18CNavFixedArray1024D1Ev=0x08261f04 _ZdlPv=0x0807e414 _ZN16CNavFixedArray10D2Ev=0x0829455c _ZN16CNavFixedArray10D1Ev=0x08294f9c _ZN16CNavFixedArray10D0Ev=0x08294fe0 _ZTV16CNavFixedArray10=0x0945c424 _ZN16CNavFixedArray33D2Ev=0x082bfd34 _ZN16CNavFixedArray33D1Ev=0x082bff0c _ZN16CNavFixedArray33D0Ev=0x082bff54 _ZTV16CNavFixedArray33=0x09467238 _ZN16CNavFixedArray16D2Ev=0x082e870c _ZN16CNavFixedArray16D1Ev=0x082e8d60 _ZN16CNavFixedArray16D0Ev=0x082e8da8 _ZTV16CNavFixedArray16=0x0947b520 */
 
 struct CNavByteArray6 {
     int m_vtable;
@@ -83,10 +83,7 @@ void CNavPairArrayBase::swapItemsB(int i, int j)
     }
 }
 
-extern char g_vtableNavArray10[] __asm__("d_0945c42c");
-extern char g_vtableNavArray33[] __asm__("d_09467240");
-extern char g_vtableNavArray16[] __asm__("d_0947b528");
-void navOperatorDelete(void *p) __asm__("FUN_0807e414");
+#pragma interface
 
 struct CNavArrayElem44 {
     ~CNavArrayElem44();
@@ -94,57 +91,12 @@ struct CNavArrayElem44 {
 };
 
 struct CNavFixedArray10 {
-    void *m_vtable;
+    virtual ~CNavFixedArray10();
     CNavArrayElem44 m_items[10];
-    void destroyBase() __asm__("FUN_0829455c");
-    void destroyComplete() __asm__("FUN_08294f9c");
-    void destroyDeleting() __asm__("FUN_08294fe0");
 };
 
-void CNavFixedArray10::destroyBase()
+CNavFixedArray10::~CNavFixedArray10()
 {
-    m_vtable = g_vtableNavArray10;
-    if (m_items) {
-        CNavArrayElem44 *p = m_items + 10;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem44();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray10::destroyComplete()
-{
-    m_vtable = g_vtableNavArray10;
-    if (m_items) {
-        CNavArrayElem44 *p = m_items + 10;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem44();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray10::destroyDeleting()
-{
-    m_vtable = g_vtableNavArray10;
-    if (m_items) {
-        CNavArrayElem44 *p = m_items + 10;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem44();
-        goto top;
-    done:;
-    }
-    navOperatorDelete(this);
 }
 
 struct CNavArrayMember4 {
@@ -159,57 +111,12 @@ struct CNavArrayElem24 {
 };
 
 struct CNavFixedArray33 {
-    void *m_vtable;
+    virtual ~CNavFixedArray33();
     CNavArrayElem24 m_items[33];
-    void destroyBase() __asm__("FUN_082bfd34");
-    void destroyComplete() __asm__("FUN_082bff0c");
-    void destroyDeleting() __asm__("FUN_082bff54");
 };
 
-void CNavFixedArray33::destroyBase()
+CNavFixedArray33::~CNavFixedArray33()
 {
-    m_vtable = g_vtableNavArray33;
-    if (m_items) {
-        CNavArrayElem24 *p = m_items + 33;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->m_member.~CNavArrayMember4();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray33::destroyComplete()
-{
-    m_vtable = g_vtableNavArray33;
-    if (m_items) {
-        CNavArrayElem24 *p = m_items + 33;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->m_member.~CNavArrayMember4();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray33::destroyDeleting()
-{
-    m_vtable = g_vtableNavArray33;
-    if (m_items) {
-        CNavArrayElem24 *p = m_items + 33;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->m_member.~CNavArrayMember4();
-        goto top;
-    done:;
-    }
-    navOperatorDelete(this);
 }
 
 struct CNavArrayElem148 {
@@ -218,57 +125,12 @@ struct CNavArrayElem148 {
 };
 
 struct CNavFixedArray16 {
-    void *m_vtable;
+    virtual ~CNavFixedArray16();
     CNavArrayElem148 m_items[16];
-    void destroyBase() __asm__("FUN_082e870c");
-    void destroyComplete() __asm__("FUN_082e8d60");
-    void destroyDeleting() __asm__("FUN_082e8da8");
 };
 
-void CNavFixedArray16::destroyBase()
+CNavFixedArray16::~CNavFixedArray16()
 {
-    m_vtable = g_vtableNavArray16;
-    if (m_items) {
-        CNavArrayElem148 *p = m_items + 16;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem148();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray16::destroyComplete()
-{
-    m_vtable = g_vtableNavArray16;
-    if (m_items) {
-        CNavArrayElem148 *p = m_items + 16;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem148();
-        goto top;
-    done:;
-    }
-}
-
-void CNavFixedArray16::destroyDeleting()
-{
-    m_vtable = g_vtableNavArray16;
-    if (m_items) {
-        CNavArrayElem148 *p = m_items + 16;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem148();
-        goto top;
-    done:;
-    }
-    navOperatorDelete(this);
 }
 
 struct CNavArrayElem36 {
@@ -277,23 +139,13 @@ struct CNavArrayElem36 {
 };
 
 struct CNavFixedArray1024 {
+    ~CNavFixedArray1024();
     char m_header[16];
     CNavArrayElem36 m_items[1024];
-    void destroyItems() __asm__("FUN_08261f04");
 };
 
-void CNavFixedArray1024::destroyItems()
+CNavFixedArray1024::~CNavFixedArray1024()
 {
-    if (m_items) {
-        CNavArrayElem36 *p = m_items + 1024;
-    top:
-        if (m_items == p)
-            goto done;
-        --p;
-        p->~CNavArrayElem36();
-        goto top;
-    done:;
-    }
 }
 
 struct CNavRecordElem1796 {

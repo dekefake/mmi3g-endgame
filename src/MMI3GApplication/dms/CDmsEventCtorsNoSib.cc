@@ -1,4 +1,22 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
+/* asmtree-syms: _ZN13CDmsEventBaseC2Eiiii=0x08320ed4 _ZN11CDmsIntListC1Ei=0x080728b0 _ZN14CDmsFilterTextC1ERKS_=0x08078b38 _ZN22CDmsDefaultQueryEventAC1EiiiiiiRK14CDmsFilterText=0x0831b358 _ZTV22CDmsDefaultQueryEventA=0x09487f90 _ZN22CDmsDefaultQueryEventBC1EiiiiiiRK14CDmsFilterText=0x0831c304 _ZTV22CDmsDefaultQueryEventB=0x0948812c _ZN22CDmsDefaultQueryEventCC1EiiiiiiRK14CDmsFilterText=0x0831d8a4 _ZTV22CDmsDefaultQueryEventC=0x094882a4 */
+
+#pragma interface
+struct CDmsEventBase {
+    CDmsEventBase(int a, int b, int c, int d);
+    virtual ~CDmsEventBase();
+    char m_pad[16];
+};
+
+struct CDmsIntList {
+    CDmsIntList(int capacity);
+    char m_data[16];
+};
+
+struct CDmsFilterText {
+    CDmsFilterText(const CDmsFilterText &other);
+    char *m_text;
+};
 
 extern char g_vtableDmsSubEventA[] __asm__("d_09487cd4");
 extern char g_vtableDmsSubEventB[] __asm__("d_09487d74");
@@ -34,52 +52,51 @@ void CDmsSubEvent::initSubEventB(int a, int b, int c, int d)
     dmsSubEventPayloadInitB(m_payload);
 }
 
-struct CDmsDefaultQueryEvent {
-    void *m_vtable;
-    char m_pad[16];
+struct CDmsDefaultQueryEventA : CDmsEventBase {
+    CDmsDefaultQueryEventA(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter);
+    virtual ~CDmsDefaultQueryEventA();
     int m_mode;
     int m_id;
-    char m_list[16];
+    CDmsIntList m_list;
     int m_offset;
     int m_count;
-    char m_filter[4];
-    void initDefaultQueryA(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter) __asm__("FUN_0831b358");
-    void initDefaultQueryB(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter) __asm__("FUN_0831c304");
-    void initDefaultQueryC(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter) __asm__("FUN_0831d8a4");
+    CDmsFilterText m_filter;
 };
 
-void CDmsDefaultQueryEvent::initDefaultQueryA(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter)
+CDmsDefaultQueryEventA::CDmsDefaultQueryEventA(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter)
+    : CDmsEventBase(a, b, c, d), m_mode(mode), m_id(-1), m_list(42), m_offset(-1), m_count(count), m_filter(filter)
 {
-    dmsEventBaseInitRaw(this, a, b, c, d);
-    m_id = -1;
-    m_vtable = g_vtableDmsQueryEventA;
-    m_mode = mode;
-    dmsDefaultListInit(m_list, 42);
-    m_offset = -1;
-    m_count = count;
-    dmsStringCopyInit(m_filter, filter);
 }
 
-void CDmsDefaultQueryEvent::initDefaultQueryB(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter)
+struct CDmsDefaultQueryEventB : CDmsEventBase {
+    CDmsDefaultQueryEventB(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter);
+    virtual ~CDmsDefaultQueryEventB();
+    int m_mode;
+    int m_id;
+    CDmsIntList m_list;
+    int m_offset;
+    int m_count;
+    CDmsFilterText m_filter;
+};
+
+CDmsDefaultQueryEventB::CDmsDefaultQueryEventB(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter)
+    : CDmsEventBase(a, b, c, d), m_mode(mode), m_id(-1), m_list(42), m_offset(-1), m_count(count), m_filter(filter)
 {
-    dmsEventBaseInitRaw(this, a, b, c, d);
-    m_id = -1;
-    m_vtable = g_vtableDmsQueryEventB;
-    m_mode = mode;
-    dmsDefaultListInit(m_list, 42);
-    m_offset = -1;
-    m_count = count;
-    dmsStringCopyInit(m_filter, filter);
 }
 
-void CDmsDefaultQueryEvent::initDefaultQueryC(int a, int b, int c, int d, volatile int mode, volatile int count, const int &filter)
+struct CDmsDefaultQueryEventC : CDmsEventBase {
+    CDmsDefaultQueryEventC(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter);
+    virtual ~CDmsDefaultQueryEventC();
+    int m_mode;
+    int m_id;
+    CDmsIntList m_list;
+    int m_offset;
+    int m_count;
+    CDmsFilterText m_filter;
+};
+
+CDmsDefaultQueryEventC::CDmsDefaultQueryEventC(int a, int b, int c, int d, int mode, int count, const CDmsFilterText &filter)
+    : CDmsEventBase(a, b, c, d), m_mode(mode), m_id(-1), m_list(42), m_offset(-1), m_count(count), m_filter(filter)
 {
-    dmsEventBaseInitRaw(this, a, b, c, d);
-    m_id = -1;
-    m_vtable = g_vtableDmsQueryEventC;
-    m_mode = mode;
-    dmsDefaultListInit(m_list, 42);
-    m_offset = -1;
-    m_count = count;
-    dmsStringCopyInit(m_filter, filter);
 }
+
