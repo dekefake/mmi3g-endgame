@@ -1,0 +1,218 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CNavLocationC1Ev=0x08343ed8 */
+#include "CHBString.h"
+#include "CHBTrace.h"
+
+#pragma interface
+
+class CFieldA;
+class CHBOutputStream;
+class CHBTraceArg;
+class CNavAppStateMachine;
+class CNavLocation;
+class CSGNavAppProxy;
+class CSGNavListener;
+class CSTRconst;
+
+class CHBComponent {
+public:
+    static int current() __asm__("FUN_0807543c");
+};
+
+class CHBThread {
+public:
+    CSTRconst &name() __asm__("FUN_08074a88");
+
+    int m_value;
+};
+
+class CGMapWindowId {
+public:
+    int isValid() __asm__("FUN_080d2bde");
+};
+
+class CSGTmcDataClientClientBaseBroker {
+public:
+    static CSGTmcDataClientClientBaseBroker *attach(const char *text, int value) __asm__("FUN_080efebc");
+};
+
+class CUnsignedIntList {
+public:
+    CFieldA &operator=(CUnsignedIntList &) __asm__("FUN_080d6bd4");
+};
+
+class CHBTraceCommand {
+public:
+    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
+};
+
+class CSGNavLiPoiProxy {
+public:
+    static void releaseInstance(const char *) __asm__("FUN_08175538");
+    int requestPOI_EnterByLD(CSGNavListener *, CNavLocation &) __asm__("FUN_0817642c");
+};
+
+class CNavAppCtrl : public CSGNavLiPoiProxy {
+public:
+    static CNavAppCtrl *getInstance(const char *) __asm__("FUN_0817550c");
+};
+
+class CNavLocation {
+public:
+    ~CNavLocation();
+    CNavLocation();
+
+    int m_pad[8];
+};
+
+class CItemList {
+public:
+    void append(CNavAppStateMachine *const *) __asm__("FUN_0805f580");
+};
+
+class CGNavAppCtrlObject {
+public:
+    void addStateMachine(CNavAppStateMachine *navAppStateMachine) __asm__("FUN_081332e0");
+
+    int m_pad[1195];
+    CItemList m_itemList;
+};
+
+class CGNavAppImpl {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(int);
+    CSGNavAppProxy *getNav() __asm__("FUN_08135edc");
+};
+
+class CValueStream {
+public:
+    CValueStream &operator>>(const int &) __asm__("FUN_08062310");
+};
+
+class CSGTmcDataClientProxyData {
+public:
+    int m_value;
+    CUnsignedIntList m_unsignedIntList;
+};
+
+class CSGTmcDataClientProxyData2 {
+public:
+    int m_value;
+    CUnsignedIntList m_unsignedIntList;
+};
+
+class CGNavAppPersistentHandleData {
+public:
+    int m_pad;
+    CGNavAppImpl *m_navAppImpl;
+};
+
+class CTraceCallbacks {
+public:
+    static int releaseInstance() __asm__("FUN_081306bc");
+};
+
+void createProxy() __asm__("FUN_080f022c");
+extern const char sText2[] __asm__("d_093f2d0c");
+extern CHBTraceArg g_traceArg __asm__("d_09a6d320");
+extern CHBTraceCommand g_traceCommand __asm__("d_09a6d330");
+extern CSGNavListener g_navListener __asm__("d_09a6da88");
+extern const CHBTraceInfo traceTraceCallbacks __asm__("d_09a6dab0");
+extern const CHBTraceInfo traceConsole __asm__("d_09a6dac8");
+extern const char sSGTmcDataClient[] __asm__("s_093e692c");
+extern const char sNavAppCtrl[] __asm__("s_093ecbc8");
+extern const char sText[] __asm__("s_093ecbf0");
+extern const char sCallbackPOIEnterLocDesID[] __asm__("s_093f09d4");
+extern const char sNavApp[] __asm__("s_093f2d10");
+extern const char sStopGuidance[] __asm__("s_093f3b40");
+
+int hbPrintf(const char *, ...) __asm__("FUN_08048fc4");
+CHBOutputStream &operator<<(CHBOutputStream &, const int &) __asm__("FUN_0805e9f6");
+void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
+void handle2(CSGNavAppProxy *) __asm__("FUN_08106848");
+int getPredefinedLocation(int, CNavLocation &) __asm__("FUN_08130020");
+CSTRconst *pfGetA() __asm__("FUN_0804d424");
+CHBOutputStream *isValid(CHBOutputStream *outputStream, CGMapWindowId *mapWindowId) __asm__("FUN_080d2c14");
+CSGTmcDataClientProxyData &operatorValue(CSGTmcDataClientProxyData *tmcDataClientProxyData, CSGTmcDataClientProxyData2 *tmcDataClientProxyData2) __asm__("FUN_080f04e4");
+void logText(CHBString &string) __asm__("FUN_081358f4");
+void getNav(CGNavAppPersistentHandleData *navAppPersistentHandleData, int, int value, int value2) __asm__("FUN_081371b8");
+int handle(int, CValueStream *valueStream) __asm__("FUN_0813aa20");
+
+CSTRconst *pfGetA()
+{
+    CHBThread thread;
+    thread.m_value = CHBComponent::current();
+    return &thread.name();
+}
+
+CHBOutputStream *isValid(CHBOutputStream *outputStream, CGMapWindowId *mapWindowId)
+{
+    int valid = mapWindowId->isValid();
+    *outputStream << valid;
+    return outputStream;
+}
+
+CSGTmcDataClientClientBaseBroker *CSGTmcDataClientClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSGTmcDataClientClientBaseBroker *)hbGetProxyMajor(sSGTmcDataClient, text, createProxy, value, 1);
+}
+
+CSGTmcDataClientProxyData &operatorValue(CSGTmcDataClientProxyData *tmcDataClientProxyData, CSGTmcDataClientProxyData2 *tmcDataClientProxyData2)
+{
+    tmcDataClientProxyData->m_value = tmcDataClientProxyData2->m_value;
+    tmcDataClientProxyData->m_unsignedIntList = tmcDataClientProxyData2->m_unsignedIntList;
+    return *tmcDataClientProxyData;
+}
+
+int CTraceCallbacks::releaseInstance()
+{
+    CHBTrace trace(&traceTraceCallbacks);
+    int value;
+    g_traceCommand.getArg(g_traceArg, value);
+    trace.info(sText);
+    trace.info(sCallbackPOIEnterLocDesID, value);
+    trace.info(sText);
+    CNavAppCtrl *instance = CNavAppCtrl::getInstance(sNavAppCtrl);
+    CNavLocation navLocation;
+    if (getPredefinedLocation(value, navLocation))
+        instance->requestPOI_EnterByLD(&g_navListener, navLocation);
+    CSGNavLiPoiProxy::releaseInstance(sNavAppCtrl);
+    return 1;
+}
+
+void CGNavAppCtrlObject::addStateMachine(CNavAppStateMachine *navAppStateMachine)
+{
+    if (navAppStateMachine) {
+        CNavAppStateMachine *navAppStateMachine2 = navAppStateMachine;
+        m_itemList.append(&navAppStateMachine2);
+    }
+}
+
+void logText(CHBString &string)
+{
+    CHBTrace trace(&traceConsole);
+    if (trace.isEnabled(64))
+        trace.debug(sText2, string.c_str());
+    hbPrintf(sNavApp, string.c_str());
+}
+
+void getNav(CGNavAppPersistentHandleData *navAppPersistentHandleData, int, int value, int value2)
+{
+    CHBString string;
+    string.format(sStopGuidance, value, value2);
+    logText(string);
+    handle2(navAppPersistentHandleData->m_navAppImpl->getNav());
+    CGNavAppImpl *navAppImpl = navAppPersistentHandleData->m_navAppImpl;
+    navAppImpl->v4(2);
+}
+
+int handle(int, CValueStream *valueStream)
+{
+    int value;
+    *valueStream >> value;
+    return 1;
+}
