@@ -67,7 +67,6 @@ typedef struct NVTS_CHANNEL {
     U32 bad_pointer;
     U32 priority;
     SEM_Obj sem;
-    U32 unknown_188;
     U32 index;
     U32 id;
     U32 unknown_200;
@@ -108,7 +107,6 @@ typedef struct NVTS {
     int period;
     int number_of_channels;
     SEM_Obj sem;
-    U32 unknown_8408;
     U32 segment;
     struct NVTS_DEBUG *debug;
 } NVTS;
@@ -171,6 +169,10 @@ extern int transfer_channel_request(NVTS_CHANNEL *sch, U32 length, U32 timeOut);
 extern int transfer_channel_flush(NVTS_CHANNEL *sch);
 extern int transfer_channel_request_idle(NVTS_CHANNEL *sch);
 extern void transfer_channel_update_status(NVTS_CHANNEL *pChannel, NVTS_CHANNEL_DEBUG *pChannelDebug);
+extern int ts_channel_notify(NVTS_CHANNEL *sch, U32 event);
+extern int ts_channel_notify_ready(NVTS_CHANNEL *sch);
+extern int ts_channel_notify_empty(NVTS_CHANNEL *sch);
+extern int ts_channel_notify_idle(NVTS_CHANNEL *sch);
 
 extern int transfer_scheduler_init(NVTS *pNvTS, int number_of_channels, int period, U32 *remote_reads, U32 *remote_writes, U32 segment);
 extern int transfer_scheduler_channel_at(NVTS *pNvTS, int index, NVTS_CHANNEL **pSCH);

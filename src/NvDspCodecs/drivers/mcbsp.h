@@ -10,6 +10,23 @@ typedef struct {
     unsigned dxr_address;
 } MCBSP_Obj, *MCBSP_Handle;
 
+typedef struct {
+    unsigned spcr;
+    unsigned rcr;
+    unsigned xcr;
+    unsigned srgr;
+    unsigned mcr;
+    unsigned rcere0;
+    unsigned rcere1;
+    unsigned rcere2;
+    unsigned rcere3;
+    unsigned xcere0;
+    unsigned xcere1;
+    unsigned xcere2;
+    unsigned xcere3;
+    unsigned pcr;
+} MCBSP_Config;
+
 #define MCBSP_OPEN_RESET 1
 #define MCBSP_INV ((MCBSP_Handle)-1)
 

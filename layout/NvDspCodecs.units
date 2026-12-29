@@ -317,13 +317,10 @@
 8085cb58 8 src/NvDspCodecs/wrappers/mp4vdec_name.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
-8085cbf0 18 src/NvDspCodecs/mixer/mcbsp_codec_dev_params.c
-8085cc08 18 src/NvDspCodecs/mixer/mcbsp_codec_edma_config.c
 8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
 8085ebd1 e src/NvDspCodecs/monitor/heartbeat_task_name.c
 8085ee19 1e8 src/NvDspCodecs/monitor/codec_tasks_strings.c
-8085f001 14e src/NvDspCodecs/monitor/scom_strings.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f164 cd src/NvDspCodecs/main/main_strings.c
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
@@ -434,9 +431,6 @@
 808928d8 38 src/NvDspCodecs/mp3/cinit_mp3enc_fxns.c
 80892910 30 src/NvDspCodecs/mp3/cinit_mp3enc_ialg_fxns.c
 80892940 20 src/NvDspCodecs/mp3/cinit_mp3enc_default_params.c
-80892a70 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_params.c
-80892a90 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_fxns.c
-80892ab0 40 src/NvDspCodecs/drivers/cinit_mcbsp_config.c
 80892b68 30 src/NvDspCodecs/main/cinit_audio_mixer_channels.c
 80892b98 48 src/NvDspCodecs/main/cinit_audio_playback_inputs.c
 80892c70 28 src/NvDspCodecs/bios/cinit_tsk_attrs.c

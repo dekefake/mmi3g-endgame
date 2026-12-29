@@ -416,6 +416,7 @@
 807c9fc0 _fcpy
 807ca3a0 aac_alg_init
 807ca760 _pconv_e
+807cab00 mcbsp_codec_csl_init
 807cab38 mcbsp_codec_md_bind_dev
 807caca0 mcbsp_codec_md_create_chan
 807caddc mcbsp_codec_init
@@ -482,9 +483,10 @@
 807d1de0 _buff_read
 807d1f40 _mpyf
 807d20a0 _divf
-807d22c8 fn_807d22c8
-807d22f4 fn_807d22f4
-807d2320 fn_807d2320
+807d2200 ts_channel_notify
+807d22c8 ts_channel_notify_ready
+807d22f4 ts_channel_notify_empty
+807d2320 ts_channel_notify_idle
 807d2360 fputc
 807d24a0 EDMA_intDispatcher
 807d25e0 MCASP_config
@@ -518,7 +520,7 @@
 807d41a0 memset
 807d42a0 TIMER_reset
 807d43a0 _search_fp
-807d44a0 fn_807d44a0
+807d44a0 mcasp_md_init
 807d45a0 HOSTunlink
 807d46a0 _fixflli
 807d47a0 _divi
@@ -548,6 +550,7 @@
 807d5d60 mpeg2_dma_change_channels
 807d5e20 _doflush
 807d5ee0 readmsg
+807d5fa0 mcbsp_md_init
 807d6060 _divu
 807d6120 aac_alg_free
 807d61e0 mpeg2_alg_free
@@ -639,6 +642,7 @@
 807d9060 _negf
 807d90a0 _negd
 807d90e0 IRQ_disable
+807d9120 scom_init
 807d9160 _fltud
 807d91a0 decoder_dma_wait
 807d9220 _fltuf
@@ -689,6 +693,7 @@
 8081bf44 av_shared_clock
 8081c4f8 mcbsp_md_fxns
 8081ca38 pNVTIMon
+8081cc2c mcbsp_codec_md_fxns
 8081cd48 var_8081cd48
 8081cd84 var_8081cd84
 8081cf84 mcasp_codec_md_fxns
