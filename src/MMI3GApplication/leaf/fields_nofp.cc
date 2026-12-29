@@ -21,12 +21,10 @@ extern char R_d_093df278[] __asm__("d_093df278"); void FUN_08ca7718(int a) { *(i
 int FUN_08cb3a38(int a) { int t1 = *(int *)(a + 888); return t1; }
 int FUN_08cb3a40(int a) { int t1 = *(int *)(a + 892); return t1; }
 int FUN_08cb3a48(int a) { int t1 = *(int *)(a + 896); return t1; }
-extern char R_d_0981fbb4[] __asm__("d_0981fbb4"); int FUN_08cb3aa4() { return (int)R_d_0981fbb4; }
 void FUN_08cc742c(int a) { *(int *)a = 0; *(short *)(a + 4) = 0; }
 int FUN_08cc7436(int a, int b) { short t1 = *(short *)(((b + b) + a) + 6); return t1; }
 int FUN_08ccb4f8(int a, int b) { *(int *)(a + 21060) = b; return 21060; }
 int FUN_08ccb500(int a, int b) { *(int *)(a + 20884) = b; return 20884; }
-extern char R_s_09827b60[] __asm__("s_09827b60"); int FUN_08cdc4bc() { return (int)R_s_09827b60; }
 int FUN_08cdd424(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08ce4a18(int a, int b) { *(int *)(a + 8) = b; *(int *)a = 1; *(int *)(a + 4) = 0; }
 void FUN_08ce4a52(int a, int b) { *(int *)(a + 8) = b; *(int *)a = 1; *(int *)(a + 4) = 0; }
