@@ -47,6 +47,7 @@
 8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
 8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
+807a2820 158 src/NvDspCodecs/dts/dts_bitstream.c .text:_dts_read_trailer -o2 --symdebug:none -mt -mh
 807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
 807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
 807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
@@ -67,6 +68,12 @@
 807a7964 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_channel_layout --symdebug:none -o3
 807a8fcc d8 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_swap_bytes --symdebug:none -o3
 807a90a4 60 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_exit --symdebug:none -o3
+807a9260 1cc src/NvDspCodecs/dts/dts_decoder.c .text:_dts_init -o2 --symdebug:none -mt -mh
+807a942c 1c0 src/NvDspCodecs/dts/dts_decoder.c .text:_dts_free -o2 --symdebug:none -mt -mh
+807a95ec 188 src/NvDspCodecs/dts/dts_decoder.c .text:_dts_alloc -o2 --symdebug:none -mt -mh
+807a9774 50 src/NvDspCodecs/dts/dts_decoder.c .text:_dts_reset -o2 --symdebug:none -mt -mh
+807a97c4 8 src/NvDspCodecs/dts/dts_decoder.c .text:_dts_num_alloc -o2 --symdebug:none -mt -mh
+807aaa00 80 src/NvDspCodecs/dts/dts_decoder.c .text:_dts_clear_history -o2 --symdebug:none -mt -mh
 807aaa80 1754 src/NvDspCodecs/monitor/test_decoder.c .text
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
@@ -79,6 +86,7 @@
 807b5cd8 3c src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text:_dtsadec_exit
 807b6018 234 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text:_dtsadec_create
 807b624c 150 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text:_dtsadec_delete
+807b6ab0 3f8 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text:_dts_channel_layout
 807b6ec0 12ec src/NvDspCodecs/wrappers/divxvdec_wrapper.c .text
 807b81c0 88 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_init
 807b8248 4c src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_exit
