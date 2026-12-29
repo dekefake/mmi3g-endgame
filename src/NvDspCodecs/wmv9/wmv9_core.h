@@ -124,7 +124,7 @@ struct Wmv9Decoder {
     int reference_y;
     int reference_u;
     int reference_v;
-    int unknown_500;
+    void *unknown_500;
     char unknown_504[29];
     unsigned char second_field;
     unsigned char top_field_first;
@@ -178,11 +178,11 @@ struct Wmv9Decoder {
     char unknown_1413[35];
     Wmv9Frame *first_field_reference;
     Wmv9Frame *second_field_reference;
-    int unknown_1456;
-    int unknown_1460;
-    int unknown_1464;
-    int unknown_1468;
-    int unknown_1472;
+    int reference_origin_y;
+    int backward_reference_y;
+    int backward_reference_u;
+    int backward_reference_v;
+    int backward_origin_y;
     int first_reference_y;
     int first_reference_u;
     int first_reference_v;
@@ -205,7 +205,9 @@ struct Wmv9Decoder {
     unsigned char unknown_1545;
     char unknown_1546[6];
     int unknown_1552;
-    char unknown_1556[2876];
+    char unknown_1556[2868];
+    int *unknown_4424;
+    char unknown_4428[4];
     void *fast_tables;
     Wmv9VlcSet *vlc_set;
     char unknown_4440[24];

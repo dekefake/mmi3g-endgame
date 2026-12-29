@@ -34,7 +34,10 @@
 80710cec read_macroblock_quantizer
 807154cc get_chroma_origin
 807161b8 wait_predictions
+80716280 fn_80716280
+807164c0 fn_807164c0
 80719ab4 clip_mv_packed
+80719b50 pad_planes
 80719e08 set_picture_size
 8071cb28 fn_8071cb28
 8071cb6c fn_8071cb6c
@@ -45,6 +48,8 @@
 8072d8fc clear_vlc_set
 8072db00 select_scans
 8072dc58 clear_decoder
+8072dc9c reset_picture_state
+80731560 fn_80731560
 80732580 wmv_version
 80734bc0 reset_macroblock_quantizer
 80735040 init_ac_tables
@@ -1202,6 +1207,8 @@
 80908e3c h264mp_bufapi_version
 80908ef8 h264mp_bufapi_control
 809094f8 h264mp_bufapi_alloc
+8090e5c0 fn_8090e5c0
+8090e660 fn_8090e660
 80911e60 wmv9_inverse_transform
 80912ce0 wmv9_inverse_transform_blocks
 80914940 wmv9_inverse_transform_8x8

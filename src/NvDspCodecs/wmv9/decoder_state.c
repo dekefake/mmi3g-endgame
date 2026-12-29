@@ -52,3 +52,20 @@ void reset_macroblock_quantizer(Wmv9Decoder *decoder)
     decoder->unknown_1552 = 0;
     decoder->unknown_1323 = decoder->quantizer;
 }
+
+void reset_picture_state(Wmv9Decoder *decoder)
+{
+    decoder->unknown_500 = 0;
+    decoder->unknown_1537 = 0;
+    decoder->unknown_1536 = 0;
+    decoder->unknown_1512 = 0;
+    decoder->interlaced_source = 0;
+    decoder->unknown_1412 = 0;
+    decoder->unknown_1140 = 0;
+    decoder->unknown_1144 = 0;
+    decoder->unknown_1148 = 0;
+    decoder->unknown_1408 = -1;
+    memset(decoder->unknown_1076, 0, sizeof decoder->unknown_1076);
+    memset(decoder->unknown_1079, 0, sizeof decoder->unknown_1079);
+    decoder->fast_chroma = 0;
+}
