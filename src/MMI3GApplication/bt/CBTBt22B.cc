@@ -6,7 +6,7 @@
 
 extern const CHBTraceInfo trace22B_4a0 __asm__("d_09cfc4a0");
 extern const CHBTraceInfo trace22B_864 __asm__("d_09cfc864");
-void call1e4e0(void *o, int a, int b) __asm__("FUN_0881e4e0");
+void call1e4e0(void *o, int a) __asm__("FUN_0881e4e0");
 void call94afc(void *o, int a, int b) __asm__("FUN_08094afc");
 const char **getName22B() __asm__("FUN_0804d424");
 char *strcpy(char *d, const char *s) __asm__("FUN_08048cd0");
@@ -29,11 +29,10 @@ private:
 void CBrowser22B::f08814754()
 {
     CHBTrace trace(&trace22B_4a0);
-    register int one __asm__("r6") = 1;
     if (m_3a8 == 0)
-        call1e4e0(m_1c8, 8, one);
+        call1e4e0(m_1c8, 8);
     else
-        call94afc(m_4e8, m_4f8, one);
+        call94afc(m_4e8, m_4f8, 1);
 }
 
 void ctor22B(void *s, const char *c) __asm__("FUN_08078040");
