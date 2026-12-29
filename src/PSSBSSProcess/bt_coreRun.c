@@ -94,6 +94,7 @@ extern struct dl bt_coreListE __asm__("d_083d8ec4");
 extern struct dl bt_corePool __asm__("d_083d8ecc");
 extern struct dl bt_coreCmd __asm__("d_083d8f64");
 extern struct dl bt_coreRegs __asm__("d_083d9190");
+extern unsigned int bt_coreInits;
 
 void bt_os_stopHw(void) __asm__("FUN_081d5c10");
 void bt_os_resumeHw(void) __asm__("FUN_081d5c24");
@@ -118,6 +119,7 @@ static inline void bt_coreRunRx(void)
     int ret;
     unsigned char hdr;
     unsigned short len;
+    unsigned int inits;
 
     hdr = 0;
     len = 0;
@@ -126,6 +128,7 @@ static inline void bt_coreRunRx(void)
     bt_coreRxTask();
     bt_os_stopHw();
     dl_replace(&rx, &bt_coreListA);
+    inits = bt_coreInits;
     while (rx.next != &rx) {
         p = (struct bt_runRx *)dl_removeHead(&rx);
         bt_os_resumeHw();
@@ -161,6 +164,9 @@ static inline void bt_coreRunRx(void)
                 }
             }
         }
+        /* The packet has restarted the stack: p and the rest of rx are already back in the free pool. */
+        if (inits != bt_coreInits)
+            return;
         ret = 0;
         for (r = (struct bt_runReg *)bt_coreRegs.next; r != (struct bt_runReg *)&bt_coreRegs;
              r = (struct bt_runReg *)r->dl.next)
