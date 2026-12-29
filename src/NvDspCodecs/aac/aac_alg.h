@@ -46,6 +46,39 @@ typedef struct {
     const void *implementation_id;
 } AacFunctions;
 
+#define AAC_PROGRAM_ELEMENTS 16
+
+typedef struct {
+    char element_tag;
+    int object_type;
+    char sampling_rate_index;
+    char front_count;
+    char side_count;
+    char back_count;
+    char lfe_count;
+    char data_count;
+    char coupling_count;
+    char mono_mixdown_present;
+    char mono_mixdown;
+    char stereo_mixdown_present;
+    char stereo_mixdown;
+    char matrix_mixdown_present;
+    char pseudo_surround;
+    char matrix_mixdown;
+    char front_is_pair[AAC_PROGRAM_ELEMENTS];
+    char front_tag[AAC_PROGRAM_ELEMENTS];
+    char side_is_pair[AAC_PROGRAM_ELEMENTS];
+    char side_tag[AAC_PROGRAM_ELEMENTS];
+    char back_is_pair[AAC_PROGRAM_ELEMENTS];
+    char back_tag[AAC_PROGRAM_ELEMENTS];
+    char lfe_tag[AAC_PROGRAM_ELEMENTS];
+    char data_tag[AAC_PROGRAM_ELEMENTS];
+    char coupling_is_switched[AAC_PROGRAM_ELEMENTS];
+    char coupling_tag[AAC_PROGRAM_ELEMENTS];
+    int channels;
+    char comment_size;
+} AacProgramConfig;
+
 typedef struct {
     int size;
     int unknown_4;
@@ -59,7 +92,9 @@ typedef struct {
     int initialized;
     int unknown_40[6];
     int channels;
-    int unknown_68[58];
+    int program_present;
+    AacProgramConfig program;
+    int unknown_264[9];
 } AacConfig;
 
 typedef struct AacState AacState;
@@ -89,13 +124,14 @@ struct AacState {
     int unknown_20;
     int unknown_24;
     char unknown_28;
-    short unknown_30;
-    short unknown_32;
-    int unknown_36;
-    int unknown_40;
-    int unknown_44;
+    short is_adts;
+    short is_adif;
+    int object_type;
+    int sampling_rate;
+    int extension_sampling_rate;
     int unknown_48;
-    int unknown_52[9];
+    int channel_configuration;
+    int unknown_56[8];
     int unknown_88;
     int unknown_92;
     char *channel_memory;

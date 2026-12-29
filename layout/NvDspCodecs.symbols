@@ -2007,8 +2007,13 @@
 809b9980 fn_809b9980
 809b99c0 divx3_copy_rows
 809b9d00 aac_align_bits
+809b9d40 aac_read_program_config
+809ba378 aac_read_audio_specific_config
+809ba728 adif_read_header
 809ba95c adts_read_syncword
 809ba9ac adts_find_syncword
+809baa88 adts_read_header
+809bad28 aac_skip_program_config
 809bb580 aac_core_set_tables
 809bb594 aac_core_open
 809bb67c aac_core_size

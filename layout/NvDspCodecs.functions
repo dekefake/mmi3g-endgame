@@ -1000,8 +1000,14 @@
 809abc98 98 src/NvDspCodecs/mp3enc/mp3enc_sample_rate.c .text:_mp3enc_supported_sample_rate 4.32 -o2 -ml3 -ms2
 809b7300 160 src/NvDspCodecs/divx3/divx3_macroblock_dma.c .text:_divx3_start_macroblock_dma 4.32 -o2 -ml3
 809b9980 3c src/NvDspCodecs/divx3/divx3_row_copy.c .text:_fn_809b9980 4.32 -o2 -ml3
-809b9d00 40 src/NvDspCodecs/aac/aac_align_bits.c .text 4.32 -o2 -ml3 -mt -ms2
-809ba95c 12c src/NvDspCodecs/aac/aac_adts.c .text 4.32 -o2 -ml3 -mt -ms2
+809b9d00 40 src/NvDspCodecs/aac/aac_adts.c .text=_aac_align_bits 4.32 -o2 -ml3 -mt -ms2
+809b9d40 638 src/NvDspCodecs/aac/aac_adts.c .gap=_aac_read_program_config 4.32 -o2 -ml3 -mt -ms2
+809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .gap=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
+809ba728 234 src/NvDspCodecs/aac/aac_adts.c .text=_adif_read_header 4.32 -o2 -ml3 -mt -ms2
+809ba95c 50 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_syncword 4.32 -o2 -ml3 -mt -ms2
+809ba9ac dc src/NvDspCodecs/aac/aac_adts.c .text=_adts_find_syncword 4.32 -o2 -ml3 -mt -ms2
+809baa88 2a0 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_header 4.32 -o2 -ml3 -mt -ms2
+809bad28 30 src/NvDspCodecs/aac/aac_adts.c .text=_aac_skip_program_config 4.32 -o2 -ml3 -mt -ms2
 809bb580 14 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_set_tables 4.32 -o2 -ml3 -mt -ms2
 809bb594 e8 src/NvDspCodecs/aac/aac_core.c .gap=_aac_core_open 4.32 -o2 -ml3 -mt -ms2
 809bb67c 8 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_size 4.32 -o2 -ml3 -mt -ms2
