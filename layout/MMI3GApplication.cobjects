@@ -19203,6 +19203,7 @@ split src/MMI3GApplication/tuner/CSPHInfotainmentRecorderInternalProxyMethods.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrlMethods.cc
 split src/MMI3GApplication/tuner/CTunerPTY31HandlerMethods.cc
 split src/MMI3GApplication/tuner/CTunerRequestQueueMethods.cc
+split src/MMI3GApplication/tuner/CTunerRequestQueue_selectTestMode.cc
 split src/MMI3GApplication/tuner/CTunerTAHandlerMethods.cc
 split src/MMI3GApplication/tvhi01/CNADTelStartupHandlerObjectMethods.cc
 split src/MMI3GApplication/usb/CUsbDeviceListenerSPUSBSDCNotificationListenerMethods.cc
@@ -21272,6 +21273,7 @@ split src/MMI3GApplication/netfront/shell_fields.c
 split src/MMI3GApplication/netfront/style_reader_init.c
 split src/MMI3GApplication/netfront/view_pool_fields.c
 split src/MMI3GApplication/netfront/view_state_init.c
+split src/MMI3GApplication/netfront/view_event_init.c
 split src/MMI3GApplication/netfront/widget_fonts.c
 split src/MMI3GApplication/netfront/window_fields.c
 split src/MMI3GApplication/netfront/xml_object_init.c
