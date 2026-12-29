@@ -205,3 +205,7 @@ AcdTrip::AcdTrip()
 {
     m_message.m_state = 0;
 }
+
+SotVectorInfo::SotVectorInfo() : m_kind(-1), m_4(0), m_isKindChanged(0), m_isRestricted(0), m_wasRestricted(0)
+{
+}

@@ -5,7 +5,14 @@ class CNavTaskRunner {
 public:
     CNavTaskRunner(int arg);
     ~CNavTaskRunner();
+
+    int m_0;
 };
+
+CNavTaskRunner::~CNavTaskRunner()
+{
+    m_0 = 0;
+}
 
 CNavTaskRunner *navigationRunner(int arg)
 {

@@ -11,11 +11,6 @@ struct SLwtTypedField {
     unsigned short m_1280;
 };
 
-struct SLwtState_6 {
-    void assign() __asm__("FUN_08f12cd4");
-    int m_0;
-};
-
 void SLwtState::assign()
 {
     m_0 = 0;
@@ -24,9 +19,4 @@ void SLwtState::assign()
 unsigned short SLwtTypedField::get1280() const
 {
     return m_1280;
-}
-
-void SLwtState_6::assign()
-{
-    m_0 = 0;
 }

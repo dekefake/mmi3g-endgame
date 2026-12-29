@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13SNavPairEntryC1ERKiS1_=0x08052bf8 _ZN10SNavRecordC1Ev=0x081cff18 _ZN13SNavIntPair_4C1Eii=0x08208742 _ZN12SNavRecord_3C1Ev=0x0820c2ec _ZN12SNavRecord_4C1Ev=0x0820e19c _ZN13SNavIntPair_5C1Eii=0x082126d8 _ZN12SNavRecord_5C1Ev=0x08227758 _ZN12SNavRecord_6C1Ev=0x08228294 _ZN13SNavIntPair_8C1Eii=0x08295a64 _ZN13SNavIntPair_9C1Eii=0x0829b4b4 _ZN14SNavIntPair_10C1Eii=0x0829b534 _ZN14SNavIntPair_11C1Eii=0x0829b5b4 _ZN14SNavIntPair_12C1Eii=0x0829b634 _ZN14SNavIntPair_13C1Eii=0x082c3a58 _ZN19CRoundaboutBaseDataC1Ev=0x082ee108 _ZTV15CRoundaboutBase=0x094685ac _ZN15CRoundaboutBaseC1Ev=0x082ee12c _ZN14SNavIntPair_15C1Eii=0x08302d08 _ZN14SNavIntPair_16C1Eii=0x08302d1a _ZN14SNavIntPair_17C1Eii=0x08304504 _ZN14SNavIntPair_18C1Eii=0x08304516 _ZN14SNavIntPair_19C1Eii=0x08304528 _ZN14SNavIntPair_20C1Eii=0x0830453a _ZN14SNavIntPair_21C1Eii=0x0830454c _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN14SNavIntPair_22C1Eii=0x0856d64c _ZN13SNavRecord_13C1Ev=0x08d672ac _ZN13CNavInitObj_6C1Ev=0x08d87a58 _ZN14CNavRingIdListC2Ev=0x08072908 _ZN13CNavInitObj_8C1Ev=0x08dae8f0 _ZN19CSNavHmiTriggerBaseC2Ev=0x08db702c _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN11CCurNodeRefC2Ev=0x08e711e2 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN13SNavRecord_18C1Ev=0x08e913c4 _ZN14SNavIntPair_23C1Eii=0x08ee61be _ZN13SNavRecord_26C1Ev=0x08ef0bc0 _ZN13SNavRecord_29C1Ev=0x08f38044 _ZN13SNavRecord_30C1Ev=0x08f38128 _ZN13SNavRecord_31C1Ev=0x08f3d128 */
+/* asmtree-syms: _ZN13SNavPairEntryC1ERKiS1_=0x08052bf8 _ZN10SNavRecordC1Ev=0x081cff18 _ZN12SNavRecord_3C1Ev=0x0820c2ec _ZN12SNavRecord_4C1Ev=0x0820e19c _ZN12SNavRecord_5C1Ev=0x08227758 _ZN12SNavRecord_6C1Ev=0x08228294 _ZN13SNavIntPair_9C1Eii=0x0829b4b4 _ZN14SNavIntPair_10C1Eii=0x0829b534 _ZN14SNavIntPair_11C1Eii=0x0829b5b4 _ZN14SNavIntPair_12C1Eii=0x0829b634 _ZN14SNavIntPair_13C1Eii=0x082c3a58 _ZN19CRoundaboutBaseDataC1Ev=0x082ee108 _ZTV15CRoundaboutBase=0x094685ac _ZN15CRoundaboutBaseC1Ev=0x082ee12c _ZN14SNavIntPair_15C1Eii=0x08302d08 _ZN14SNavIntPair_16C1Eii=0x08302d1a _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN14SNavIntPair_22C1Eii=0x0856d64c _ZN13SNavRecord_13C1Ev=0x08d672ac _ZN13CNavInitObj_6C1Ev=0x08d87a58 _ZN14CNavRingIdListC2Ev=0x08072908 _ZN13CNavInitObj_8C1Ev=0x08dae8f0 _ZN19CSNavHmiTriggerBaseC2Ev=0x08db702c _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN11CCurNodeRefC2Ev=0x08e711e2 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN13SNavRecord_18C1Ev=0x08e913c4 _ZN13SNavRecord_26C1Ev=0x08ef0bc0 */
 
 #pragma interface
 
@@ -18,12 +18,6 @@ struct SNavRecord {
     int m_12;
 };
 
-struct SNavIntPair_4 {
-    SNavIntPair_4(int first, int second);
-    int m_first;
-    int m_second;
-};
-
 struct SNavRecord_3 {
     SNavRecord_3();
 
@@ -39,12 +33,6 @@ struct SNavRecord_4 {
     int m_4;
 };
 
-struct SNavIntPair_5 {
-    SNavIntPair_5(int first, int second);
-    int m_first;
-    int m_second;
-};
-
 struct SNavRecord_5 {
     SNavRecord_5();
 
@@ -58,12 +46,6 @@ struct SNavRecord_6 {
     int m_0;
     int m_4;
     int m_8;
-};
-
-struct SNavIntPair_8 {
-    SNavIntPair_8(int first, int second);
-    int m_first;
-    int m_second;
 };
 
 struct SNavIntPair_9 {
@@ -118,36 +100,6 @@ struct SNavIntPair_15 {
 
 struct SNavIntPair_16 {
     SNavIntPair_16(int first, int second);
-    int m_first;
-    int m_second;
-};
-
-struct SNavIntPair_17 {
-    SNavIntPair_17(int first, int second);
-    int m_first;
-    int m_second;
-};
-
-struct SNavIntPair_18 {
-    SNavIntPair_18(int first, int second);
-    int m_first;
-    int m_second;
-};
-
-struct SNavIntPair_19 {
-    SNavIntPair_19(int first, int second);
-    int m_first;
-    int m_second;
-};
-
-struct SNavIntPair_20 {
-    SNavIntPair_20(int first, int second);
-    int m_first;
-    int m_second;
-};
-
-struct SNavIntPair_21 {
-    SNavIntPair_21(int first, int second);
     int m_first;
     int m_second;
 };
@@ -301,12 +253,6 @@ struct SNavRecord_18 {
     int m_4;
 };
 
-struct SNavIntPair_23 {
-    SNavIntPair_23(int first, int second);
-    int m_first;
-    int m_second;
-};
-
 struct SNavRecord_26 {
     SNavRecord_26();
 
@@ -314,40 +260,11 @@ struct SNavRecord_26 {
     int m_4;
 };
 
-struct SNavRecord_29 {
-    SNavRecord_29();
-
-    int m_0;
-    int m_4;
-};
-
-struct SNavRecord_30 {
-    SNavRecord_30();
-
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
-struct SNavRecord_31 {
-    SNavRecord_31();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-    int m_16;
-};
-
 SNavPairEntry::SNavPairEntry(const int &key, const int &value) : m_key(key), m_value(value)
 {
 }
 
 SNavRecord::SNavRecord() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SNavIntPair_4::SNavIntPair_4(int first, int second) : m_first(first), m_second(second)
 {
 }
 
@@ -359,19 +276,11 @@ SNavRecord_4::SNavRecord_4() : m_0(262143), m_4(0)
 {
 }
 
-SNavIntPair_5::SNavIntPair_5(int first, int second) : m_first(first), m_second(second)
-{
-}
-
 SNavRecord_5::SNavRecord_5() : m_0(0), m_4(0)
 {
 }
 
 SNavRecord_6::SNavRecord_6() : m_0(0), m_4(-1), m_8(0)
-{
-}
-
-SNavIntPair_8::SNavIntPair_8(int first, int second) : m_first(first), m_second(second)
 {
 }
 
@@ -404,26 +313,6 @@ SNavIntPair_15::SNavIntPair_15(int first, int second) : m_first(first), m_second
 }
 
 SNavIntPair_16::SNavIntPair_16(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SNavIntPair_17::SNavIntPair_17(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SNavIntPair_18::SNavIntPair_18(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SNavIntPair_19::SNavIntPair_19(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SNavIntPair_20::SNavIntPair_20(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SNavIntPair_21::SNavIntPair_21(int first, int second) : m_first(first), m_second(second)
 {
 }
 
@@ -507,22 +396,6 @@ SNavRecord_18::SNavRecord_18() : m_0(96), m_4(2)
 {
 }
 
-SNavIntPair_23::SNavIntPair_23(int first, int second) : m_first(first), m_second(second)
-{
-}
-
 SNavRecord_26::SNavRecord_26() : m_0(0), m_4(0)
-{
-}
-
-SNavRecord_29::SNavRecord_29() : m_0(0), m_4(0)
-{
-}
-
-SNavRecord_30::SNavRecord_30() : m_0(-1), m_4(0), m_8(0)
-{
-}
-
-SNavRecord_31::SNavRecord_31() : m_0(-1), m_4(0), m_8(0), m_12(0), m_16(0)
 {
 }
