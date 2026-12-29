@@ -29,24 +29,25 @@ void f0897f044(char *self)
 {
     CHBTrace trace(&trace0897f044);
     int l4, l8, l12, l16, l20, l24;
+    bool handled = false;
     if ((*(unsigned char *)(self + 116) >> 2) & 1) {
         if (s1_42G(self) == 1) {
             l4 = 5;
             send42G(*(void **)(self + 0x5d0), &l4);
             t1_42G(*(void **)(self + 0x4e4));
             trace.info(msgA0897f044);
-            goto end;
-        }
-        if (s2_42G(self) == 1) {
+            handled = true;
+        } else if (s2_42G(self) == 1) {
             l8 = 5;
             send42G(*(void **)(self + 0x5d0), &l8);
             t2_42G(*(void **)(self + 0x4e4));
             trace.info(msgB0897f044);
-            goto end;
+            handled = true;
+        } else {
+            trace.info(msgC0897f044);
         }
-        trace.info(msgC0897f044);
     }
-    {
+    if (!handled) {
         int a0 = s3_42G(self);
         int b0 = s4_42G(self);
         int a = a0 > 0;
@@ -72,5 +73,4 @@ void f0897f044(char *self)
             ((Fn42G) * (int *)(*(char **)self + 0xe8))(self, &l24);
         }
     }
-end:;
 }

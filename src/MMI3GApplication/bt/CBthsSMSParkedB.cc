@@ -177,19 +177,12 @@ void CBthsSMSParkedB::onSMStoragesUpdate(const StorageList45d4 *lst, const int *
         trace.debug(msg_45d4a, m_40.m_hmi->bthsId());
     StorageOut45d4 arr[3];
     memset(arr, 0, sizeof(arr));
-    int i = 0;
     arr[1].m_4 = 1;
     arr[2].m_4 = 2;
     if (*state == 2) {
-    loop:
-        if (i < lst->m_count) {
-            int t = lst->at(i)->m_type;
-            __asm__("" : "+r"(i), "+r"(lst) : "r"(t));
+        int i = 0;
+        while (i < lst->m_count && lst->at(i)->m_type != 1)
             i++;
-            if (t != 1) goto loop;
-            i--;
-            __asm__("" : : "r"(lst), "r"(lst) : "memory");
-        }
         if (i < lst->m_count) {
             for (unsigned int j = 0; j < 3; j++) {
                 arr[j].m_8 = lst->at(i)->m_4;
