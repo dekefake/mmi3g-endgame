@@ -19,6 +19,8 @@ private:
 
 class CSPVCardStub : public CHBStub {
 public:
+    CSPVCardResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c7e24");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091c7cec");
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_091c7ef4");
     void sendResponse1(const int &value) __asm__("FUN_091c7e64");
 };
@@ -44,4 +46,16 @@ void CSPVCardStub::sendResponse1(const int &value)
         message->payload().m_4 = value;
         sendResponse(client, message);
     }
+}
+
+CSPVCardResponse *CSPVCardStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPVCardResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPVCardStub::sendBusy(const CHBStubClient &client)
+{
+    CSPVCardResponse *message = new CSPVCardResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

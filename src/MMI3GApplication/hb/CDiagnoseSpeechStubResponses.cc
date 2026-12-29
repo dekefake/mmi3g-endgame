@@ -23,6 +23,8 @@ private:
 
 class CDiagnoseSpeechStub : public CHBStub {
 public:
+    CDiagnoseSpeechResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09083a78");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_09083828");
     void sendResponse0() __asm__("FUN_090840a8");
     void sendResponse1(const int &value) __asm__("FUN_09084010");
     void sendResponse2(const int &value) __asm__("FUN_09083f78");
@@ -108,4 +110,16 @@ void CDiagnoseSpeechStub::sendResponse6(const unsigned char &value)
         message->payload().m_96 = value;
         sendResponse(client, message);
     }
+}
+
+CDiagnoseSpeechResponse *CDiagnoseSpeechStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CDiagnoseSpeechResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CDiagnoseSpeechStub::sendBusy(const CHBStubClient &client)
+{
+    CDiagnoseSpeechResponse *message = new CDiagnoseSpeechResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

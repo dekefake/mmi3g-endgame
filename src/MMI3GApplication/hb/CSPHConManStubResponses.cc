@@ -18,6 +18,8 @@ private:
 
 class CSPHConManStub : public CHBStub {
 public:
+    CSPHConManResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09167134");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_09167004");
     void sendResponse0() __asm__("FUN_09167174");
 };
 
@@ -29,4 +31,16 @@ void CSPHConManStub::sendResponse0()
         CSPHConManResponse *message = new CSPHConManResponse(receiver, CHBStubMessage::Response, 0x80000000);
         sendResponse(client, message);
     }
+}
+
+CSPHConManResponse *CSPHConManStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHConManResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHConManStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHConManResponse *message = new CSPHConManResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

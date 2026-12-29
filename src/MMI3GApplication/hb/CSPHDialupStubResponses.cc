@@ -18,6 +18,8 @@ private:
 
 class CSPHDialupStub : public CHBStub {
 public:
+    CSPHDialupResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09179228");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091790c4");
     void sendResponse0(const int &value) __asm__("FUN_091792f8");
     void sendResponse1(const int &value) __asm__("FUN_09179268");
 };
@@ -42,4 +44,16 @@ void CSPHDialupStub::sendResponse1(const int &value)
         message->payload().m_0 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHDialupResponse *CSPHDialupStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHDialupResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHDialupStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHDialupResponse *message = new CSPHDialupResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

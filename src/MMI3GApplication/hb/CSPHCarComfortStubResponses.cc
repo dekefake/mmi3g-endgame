@@ -18,6 +18,7 @@ private:
 
 class CSPHCarComfortStub : public CHBStub {
 public:
+    CSPHCarComfortResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0914c85c");
     void responseAcknowledgeRDKEducateSensors() __asm__("FUN_0914c924");
     void responseAcknowledgeRDKSavePressures() __asm__("FUN_0914c89c");
 };
@@ -40,4 +41,9 @@ void CSPHCarComfortStub::responseAcknowledgeRDKSavePressures()
         CSPHCarComfortResponse *message = new CSPHCarComfortResponse(receiver, CHBStubMessage::Response, 0x80000001);
         sendResponse(client, message);
     }
+}
+
+CSPHCarComfortResponse *CSPHCarComfortStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHCarComfortResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

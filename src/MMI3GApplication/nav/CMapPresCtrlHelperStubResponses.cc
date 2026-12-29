@@ -22,6 +22,7 @@ private:
 
 class CMapPresCtrlHelperStub : public CHBStub {
 public:
+    CMapPresCtrlHelperResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0907010c");
     void sendResponse0(const CGMapSelectedObject &value1, const int &value2) __asm__("FUN_09070200");
     void sendResponse1(const CUnsignedIntList &value1, const int &value2) __asm__("FUN_0907014c");
 };
@@ -48,4 +49,9 @@ void CMapPresCtrlHelperStub::sendResponse1(const CUnsignedIntList &value1, const
         message->payload().m_200 = value2;
         sendResponse(client, message);
     }
+}
+
+CMapPresCtrlHelperResponse *CMapPresCtrlHelperStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CMapPresCtrlHelperResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

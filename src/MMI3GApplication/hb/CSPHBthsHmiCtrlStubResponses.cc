@@ -19,6 +19,8 @@ private:
 
 class CSPHBthsHmiCtrlStub : public CHBStub {
 public:
+    CSPHBthsHmiCtrlResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0913fe50");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_0913fd04");
     void sendResponse0(const int &value) __asm__("FUN_0913ff98");
 };
 
@@ -31,4 +33,16 @@ void CSPHBthsHmiCtrlStub::sendResponse0(const int &value)
         message->payload().m_40 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHBthsHmiCtrlResponse *CSPHBthsHmiCtrlStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHBthsHmiCtrlResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHBthsHmiCtrlStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHBthsHmiCtrlResponse *message = new CSPHBthsHmiCtrlResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

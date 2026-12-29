@@ -22,6 +22,8 @@ private:
 
 class CSPHSMSStub : public CHBStub {
 public:
+    CSPHSMSResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091a6dcc");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091a6b14");
     void responseReadSMDetails(const int &value1, const SMSValueD &value2) __asm__("FUN_091a76fc");
     void responseSetSMStatusRead(const int &value) __asm__("FUN_091a7664");
     void responseSendTextSM(const int &value) __asm__("FUN_091a75cc");
@@ -156,4 +158,16 @@ void CSPHSMSStub::responseReadStatusReportDetails(const int &value1, const SMSSe
         message->payload().m_136 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPHSMSResponse *CSPHSMSStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHSMSResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHSMSStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHSMSResponse *message = new CSPHSMSResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

@@ -29,6 +29,8 @@ private:
 
 class CSPHProfileManagerStub : public CHBStub {
 public:
+    CSPHProfileManagerResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0919edb4");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_0919eaf0");
     void responseNewDeviceConnected(const CHBString &value) __asm__("FUN_0919f630");
     void responseDeviceReconnect(const int &value1, const CHBString &value2, const int &value3) __asm__("FUN_0919f370");
     void responseDownloadFinished(const int &value1, const int &value2, const int &value3, const int &value4) __asm__("FUN_0919f42c");
@@ -182,4 +184,16 @@ void CSPHProfileManagerStub::responseEntryMeterResult(const int &value1, const i
         message->payload().m_112 = value3;
         sendResponse(client, message);
     }
+}
+
+CSPHProfileManagerResponse *CSPHProfileManagerStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHProfileManagerResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHProfileManagerStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHProfileManagerResponse *message = new CSPHProfileManagerResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

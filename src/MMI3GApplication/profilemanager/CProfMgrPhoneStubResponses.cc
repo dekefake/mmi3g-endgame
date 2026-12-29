@@ -4,7 +4,7 @@
 #include "CHBStubPayloadTypes.h"
 
 struct CProfMgrPhoneResponsePayload {
-    char m_pad0[4];
+    int m_0;
     int m_4;
     int m_8;
     int m_12;
@@ -26,11 +26,21 @@ private:
 
 class CProfMgrPhoneStub : public CHBStub {
 public:
+    void notify(unsigned id) __asm__("FUN_091cd168");
+    const int &attribute() const { return m_108; }
+    CProfMgrPhoneResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091cceb4");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091cccf4");
     void sendResponse0(const int &value1, const int &value2, const int &value3, const int &value4, const int &value5) __asm__("FUN_091cd0a4");
     void sendResponse1(const int &value) __asm__("FUN_091ccf84");
     void sendResponse2(const int &value) __asm__("FUN_091ccef4");
     void sendResponse3(const int &value) __asm__("FUN_091cd014");
     void sendResponse4(const int &value1, const ProfileManagerValueA &value2) __asm__("FUN_091cd210");
+
+private:
+    enum { AttributeValid = 2 };
+
+    int m_108;
+    int m_attributeState;
 };
 
 void CProfMgrPhoneStub::sendResponse0(const int &value1, const int &value2, const int &value3, const int &value4, const int &value5)
@@ -90,5 +100,30 @@ void CProfMgrPhoneStub::sendResponse4(const int &value1, const ProfileManagerVal
         message->payload().m_4 = value1;
         message->payload().m_24 = value2;
         sendResponse(client, message);
+    }
+}
+
+CProfMgrPhoneResponse *CProfMgrPhoneStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CProfMgrPhoneResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CProfMgrPhoneStub::sendBusy(const CHBStubClient &client)
+{
+    CProfMgrPhoneResponse *message = new CProfMgrPhoneResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
+}
+
+void CProfMgrPhoneStub::notify(unsigned id)
+{
+    if (id == 0xc0000000) {
+        m_attributeState = AttributeValid;
+        int client = findClient(id);
+        if (client >= 0) {
+            CProfMgrPhoneResponse *message = createAttributeMessage(m_clients.at(client));
+            message->payload().m_0 = attribute();
+            sendAttribute(client, message);
+        }
     }
 }

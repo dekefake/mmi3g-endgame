@@ -25,6 +25,7 @@ private:
 
 class CSPHSoundStub : public CHBStub {
 public:
+    CSPHSoundResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091ab500");
     void responseMenuVolumeRange(const int &value1, const CSoundVolumeLimit &value2) __asm__("FUN_091ab89c");
     void responseInputGainOffsetRange(const int &value1, const CSoundVolumeLimit &value2) __asm__("FUN_091ab7e8");
     void responseUpdateCreateExportFile(const unsigned short &value1, const int &value2) __asm__("FUN_091ab5e8");
@@ -103,4 +104,9 @@ void CSPHSoundStub::responseMenuVolEntRange(const int &value1, const CSoundVolum
         message->payload().m_220 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPHSoundResponse *CSPHSoundStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHSoundResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

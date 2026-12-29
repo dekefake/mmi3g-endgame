@@ -633,7 +633,7 @@ history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.p
   the `CPIPodCtrl` slots use `CPMediaSubCtrl`'s order; the 44/32/52-byte list elements carry a `CPlaylistEntry`.
   Parked: `CPIPodCtrl::reset` (0x878a578: ours schedules the `entry` stack store before `mov r8,r5`, so the call address
   takes r1 where the firmware has r0; every spelling of the local gave the same).
-- Bluetooth leftovers (`bt/CBTEmptyHandlers.cc`, `CBTFactoryInst.cc`, `CTelDevPostInst.cc`, `CTelDevRespCbInst.cc`, `CSGTelDev*Inst*.cc`, `CTelDevReqFwdInst.cc`, `CTelDevResultMap.cc`, `CTelDevTriple.cc`, `CBthsSMSMisc.cc`, `hb/hbListReserveBtInst.cc`; generators `tools/gen{factory,callarg,respcb,post,handle,handle2,vfwd,reqfwd}.py`, `clsdiff.py`).
+- Bluetooth leftovers (`bt/CBTEmptyHandlers.cc`, `CTelDevPostInst.cc`, `CTelDevRespCbInst.cc`, `CSGTelDev*Inst*.cc`, `CTelDevReqFwdInst.cc`, `CTelDevResultMap.cc`, `CTelDevTriple.cc`, `CBthsSMSMisc.cc`, `hb/hbListReserveBtInst.cc`; generators `tools/gen{factory,callarg,respcb,post,handle,handle2,vfwd,reqfwd}.py`, `clsdiff.py`).
   Parked: `CBthsPhonebook` list updates 0x8837254..0x88374e8 (vcall slot 0x1b0, r0/r1 swap); post forwarder 0x84910ac (stack/register permutation);
   `CGBluetoothDevCtrl` 0x8f8685c, 0x8f86b88, 0x8f87c60, 0x8f88080, 0x8f883b4, 0x8f88ba8; 0x8419468, 0x841874c, 0x8418710.
 - audio/video/tuner leftovers (`tuner/CTVTunerPresCtrl*.cc` with the `CTVTunerPresCtrlV.h` 64-slot view, `video/CVideoConnection*.cc`,
@@ -851,7 +851,7 @@ Parked:
 
 - `tools/gensatrace.py`, `genstubspill.py`, `genfsm834.py`, `genstaticmulti2.py`, `genlisteq.py`, `genlistcopyctor.py`,
   `genstubnotify.py` emit `hb/saTraceSwitchInst.cc`, `fsmSingleArmInst.cc`, `staticInitMultiInst.cc`,
-  `listEqInst.cc`, `listCopyCtorInst.cc`, `dsiStubNotifyInst.cc` (functions that compile identical; the rest are skipped).
+  `listEqInst.cc`, `listCopyCtorInst.cc` (functions that compile identical; the rest are skipped).
 - Parked: 0x917d230 family (a load is placed differently), the 45-instruction trace-plus-vcall family at 0x8426408 (delay slot),
   0x8436758 (state dump: the `bt.s` delay slot holds `mov r9,r4` from the fall-through, ours takes the counter copy from
   the increment; `continue`, `while`, `++i`, an `int` counter, an int-typed test and empty-then tried), 0x843641c (`self`

@@ -25,6 +25,7 @@ private:
 
 class CSPHCarClimateStub : public CHBStub {
 public:
+    CSPHCarClimateResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091457b8");
     void responseAUXTimer(const int &value1, const CarClimateStubValueH &value2) __asm__("FUN_09145970");
     void responseRequestPopup(const int &value1, const int &value2, const int &value3, const int &value4) __asm__("FUN_091458b4");
     void responseCancelPopup(const int &value1, const int &value2, const int &value3, const int &value4) __asm__("FUN_091457f8");
@@ -68,4 +69,9 @@ void CSPHCarClimateStub::responseCancelPopup(const int &value1, const int &value
         message->payload().m_488 = value4;
         sendResponse(client, message);
     }
+}
+
+CSPHCarClimateResponse *CSPHCarClimateStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHCarClimateResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

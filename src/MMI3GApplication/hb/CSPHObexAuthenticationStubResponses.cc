@@ -19,6 +19,7 @@ private:
 
 class CSPHObexAuthenticationStub : public CHBStub {
 public:
+    CSPHObexAuthenticationResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09196d08");
     void responseIndAuthentication(const int &value) __asm__("FUN_09196d48");
 };
 
@@ -31,4 +32,9 @@ void CSPHObexAuthenticationStub::responseIndAuthentication(const int &value)
         message->payload().m_12 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHObexAuthenticationResponse *CSPHObexAuthenticationStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHObexAuthenticationResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }
