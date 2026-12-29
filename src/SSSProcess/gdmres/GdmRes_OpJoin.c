@@ -1,7 +1,7 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
-const unichar gdmRes_separators[3] = { 0, ' ', 0 };
+const unichar gdmRes_separators[3] __attribute__((aligned(4))) = { 0, ' ', 0 };
 
 void GdmRes_OpJoin(struct GdmRes *res)
 {

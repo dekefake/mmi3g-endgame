@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x080550a0 _ZN9CHBTracerC1EP20CHBTraceScopeManagerP23CHBTraceCommandRegistry=0x080510f8 */
 void *operator new(unsigned size) throw();
 

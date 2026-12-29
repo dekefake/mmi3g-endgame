@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
 void STTS_SetPitchInRange(struct Stts *stts, int value, int min, int max, const char *engine)

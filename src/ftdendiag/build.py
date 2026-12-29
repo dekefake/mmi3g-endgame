@@ -12,6 +12,6 @@ def build(b):
     libgcc = b.archive("libgcc.a", b.sdk("libgcc1", "--isa=sh3e", abs=True))
     slog = b.slog("sh3e", edit=SLOG, abs=True)
     libc = b.stub("libc.so.2")
-    unit = b.cc("ftdendiag.c", "-O1 -fno-delayed-branch -fno-omit-frame-pointer", "sh3e")
+    unit = b.cc("ftdendiag.c", "-O1", "sh3e")
 
     b.link("ftdendiag", *start, unit, libgcc, libc, slog, *end, options="-z now")

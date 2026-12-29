@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int hbPtrVectorIndexError(int code, int line) __asm__("FUN_0805ae84");
 
 class THBPtrVector {

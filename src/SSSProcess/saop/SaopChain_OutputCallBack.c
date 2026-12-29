@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
 int SaopDevice_GetChannelIds(struct SaopDevice *dev, unsigned int **ids) __asm__("FUN_08092624");

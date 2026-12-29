@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
 
 int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c, void *d, int compound)

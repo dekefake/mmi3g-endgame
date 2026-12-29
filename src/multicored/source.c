@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "conn.h"
 #include "mc_log.h"
 
@@ -24,14 +25,17 @@ typedef struct sources {
     unsigned int current;
 } sources_t;
 
-extern sources_t *sources __asm__("d_0806005c");
+extern sources_t *sources;
 
-sources_t *sources_init(unsigned int count) __asm__("FUN_08045bc0");
-int source_set_thread(pthread_t thread, int source, int limit) __asm__("FUN_080464c0");
-int source_account(unsigned int id, unsigned int now, int size) __asm__("FUN_08045ca0");
-int sources_stats(void) __asm__("FUN_08046340");
-int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source) __asm__("FUN_08045f40");
-int sources_dump(void) __asm__("FUN_08046500");
+sources_t *sources_init(unsigned int count);
+int source_set_thread(pthread_t thread, int source, int limit);
+int source_account(unsigned int id, unsigned int now, int size);
+int sources_stats(void);
+int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source);
+int multicons_switch(multicons_t *mc, char channel, buffer_t *buf);
+int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf);
+buffer_t *get_next_outbuff(conn_t *conn, buffer_t *cur);
+int sources_dump(void);
 
 sources_t *sources_init(unsigned int count)
 {
@@ -56,27 +60,6 @@ sources_t *sources_init(unsigned int count)
     return s;
 }
 
-int source_set_thread(pthread_t thread, int source, int limit)
-{
-    source_t *s;
-
-    if (sources == NULL)
-        return -1;
-    s = sources->list[source];
-    s->limit = limit;
-    s->thread = thread;
-    return pthread_getschedparam(thread, &s->policy, &s->param) ? -1 : 0;
-}
-
-int sources_dump(void)
-{
-    int i;
-
-    for (i = 0; i < sources->count; i++)
-        MC_DEBUG(0, 0x10000, "Source %d, prio %02d\n", i, sources->list[i]->param.sched_priority);
-    return 0;
-}
-
 int source_account(unsigned int id, unsigned int now, int size)
 {
     struct sched_param param;
@@ -85,7 +68,7 @@ int source_account(unsigned int id, unsigned int now, int size)
     unsigned int elapsed;
     source_t *s;
 
-    if (sources == NULL || !(mc_features & 0x40) || id >= sources->count)
+    if (sources == NULL || !(g_feature_flags & 0x40) || id >= sources->count)
         return 0;
     s = sources->list[id];
     elapsed = now - s->last;
@@ -126,25 +109,113 @@ int source_account(unsigned int id, unsigned int now, int size)
     return 0;
 }
 
+int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source)
+{
+    int done = 0;
+    int switched = 0;
+    buffer_t *buf;
+    buffer_t *next;
+    unsigned int start = mc_time_ms();
+
+    if (done >= size || data == NULL)
+        return 0;
+    if (wait == 0)
+        wait = 1;
+    source_account(source, start, size);
+    MC_DEBUG(2, 0x4000, " -2- MUTEX on Multiconsole.mutex\n");
+    pthread_mutex_lock(&conn->multicons->mutex);
+    while (size > done) {
+        MC_DEBUG(2, 0x4000, " -2- MUTEX on outBuffs->mutex\n");
+        pthread_mutex_lock((pthread_mutex_t *)conn->buffers->out);
+        buf = conn->buffers->out->first;
+        MC_DEBUG(2, 0x4000, " -2- MUTEX on buff->mutex\n");
+        if (pthread_mutex_trylock(&buf->mutex) == 0) {
+            if (buf->used == 0)
+                buf->channel = channel;
+            if (!switched && multicons_switch(conn->multicons, channel, buf) != 0)
+                switched = 1;
+            if (buf->size - buf->used <= 0) {
+                switched = 0;
+                pthread_mutex_unlock(&buf->mutex);
+                pthread_mutex_unlock((pthread_mutex_t *)conn->buffers->out);
+                next = get_next_outbuff(conn, buf);
+                if (conn->flags & 8) {
+                    MC_DEBUG(1, 0x1080, "t3 buff %03d (%d)\n", buf->number, conn->events & 0x1000);
+                    conn_trigger(conn, conn->events & 0x1000);
+                }
+                if (next == buf) {
+                    if (!conn->overrun_out) {
+                        MC_DEBUG(0, 0x1080, "full buff %03d (%04x,%04x)\n", buf->number, conn->events & 0x1000,
+                                 conn->flags);
+                        conn->overrun_out = 1;
+                    }
+                    delay(wait);
+                } else if (buf->size - buf->used <= 0 && !(conn->flags & 0xa)) {
+                    next->used = 0;
+                }
+            } else {
+                done += multicons_fill(conn->multicons, data + done, size - done, buf);
+                pthread_mutex_unlock((pthread_mutex_t *)conn->buffers->out);
+                if (-done < 0)
+                    switched = 0;
+                pthread_mutex_unlock(&buf->mutex);
+            }
+        } else {
+            pthread_mutex_unlock((pthread_mutex_t *)conn->buffers->out);
+            delay(wait);
+        }
+    }
+    pthread_mutex_unlock(&conn->multicons->mutex);
+    if (conn->flags != 0)
+        conn->events |= 0x2000;
+    if (mc_time_ms() - start > 9) {
+        MC_DEBUG(0, 0x1080, "fill_outbuff() took %03d ms\n", mc_time_ms() - start);
+        if (conn->overrun_out)
+            conn->overrun_out = 0;
+    }
+    return 0;
+}
+
 int sources_stats(void)
 {
     char buf[0x80];
     int len = 0;
     int i = 0;
 
-    if (mc_verbosity > 0) {
+    if (g_debug_level > 0) {
         mc_timestamp(buf, &len);
         len += snprintf(buf + len, sizeof(buf) - len, "source stats\n");
     }
-    if (mc_features & 0x40) {
+    if (g_feature_flags & 0x40) {
         for (; i < sources->count; i++) {
-            if (mc_verbosity > 0)
+            if (g_debug_level > 0)
                 len += snprintf(buf + len, sizeof(buf) - len, "\t%d\t% 8dbytes\n", i, sources->list[i]->bytes);
             sources->list[i]->bytes = 0;
             sources->list[i]->sent = 0;
         }
-        if (mc_verbosity > 0)
-            fill_outbuff(mc_config.conns[0], buf, len, mc_config.conns[0]->fcc[5], 1, 2);
+        if (g_debug_level > 0)
+            fill_outbuff(mc_state.conns[0], buf, len, mc_state.conns[0]->fcc[5], 1, 2);
     }
+    return 0;
+}
+
+int source_set_thread(pthread_t thread, int source, int limit)
+{
+    source_t *s;
+
+    if (sources == NULL)
+        return -1;
+    s = sources->list[source];
+    s->limit = limit;
+    s->thread = thread;
+    return pthread_getschedparam(thread, &s->policy, &s->param) ? -1 : 0;
+}
+
+int sources_dump(void)
+{
+    int i;
+
+    for (i = 0; i < sources->count; i++)
+        MC_DEBUG(0, 0x10000, "Source %d, prio %02d\n", i, sources->list[i]->param.sched_priority);
     return 0;
 }

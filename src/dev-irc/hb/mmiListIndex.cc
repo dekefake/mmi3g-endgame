@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 template <int N> struct E { char d[N]; };
 template <int N> struct L { int c; int cap; E<N> *d; E<N> dflt; };
 extern "C" {

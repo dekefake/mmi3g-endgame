@@ -18,8 +18,8 @@ struct ifaddrs {
 int getifaddrs(struct ifaddrs **addrs);
 void freeifaddrs(struct ifaddrs *addrs);
 
-int addr_trace_add(struct ifaddrs *ifa, int unused) __asm__("FUN_08055700");
-int sloop_check_net(void) __asm__("FUN_08055a20");
+int addr_trace_add(struct ifaddrs *ifa, int unused);
+int sloop_check_net(void);
 
 int sloop_check_net(void)
 {
@@ -33,12 +33,12 @@ int sloop_check_net(void)
 
     if (getifaddrs(&addrs) < 0)
         return -1;
-    MC_DEBUG(0, 0x80000, "sloop_check_net(), g_flags 0x%08x\n", mc_signals);
+    MC_DEBUG(0, 0x80000, "sloop_check_net(), g_flags 0x%08x\n", event_flags);
     for (ifa = addrs; ifa != NULL; ifa = ifa->ifa_next)
         addr_trace_add(ifa, 0);
     freeifaddrs(addrs);
-    if (addr_traces != NULL) {
-        for (t = addr_traces; t != NULL; t = t->next) {
+    if (mc_net_traces != NULL) {
+        for (t = mc_net_traces; t != NULL; t = t->next) {
             changed = ((t->flags & 0xff00) >> 8) ^ (t->flags & 0xff);
             keep = t->flags & 0xff000000;
             t->flags = ((t->flags & 0xff00) >> 8) | keep;
@@ -85,12 +85,12 @@ int sloop_check_net(void)
             MC_DEBUG(1, 0x80000, "new_g_flags 0x%08x, p_nif->flags 0x%08x\n", flags, t->flags);
         }
     }
-    if ((flags & 0xf) != (mc_signals & 0xf)) {
-        MC_DEBUG(1, 0x80000, "changed flags %08x\n", (flags & 0xf) ^ (mc_signals & 0xf));
-        mc_signals = (mc_signals & ~0xf) | (flags & 0xf);
+    if ((flags & 0xf) != (event_flags & 0xf)) {
+        MC_DEBUG(1, 0x80000, "changed flags %08x\n", (flags & 0xf) ^ (event_flags & 0xf));
+        event_flags = (event_flags & ~0xf) | (flags & 0xf);
         if (changes == 0)
             changes = 1;
     }
-    MC_DEBUG(0, 0x80000, "new_g_flags 0x%08x, g_proc_chg_flags 0x%08x, n %d\n", flags, mc_signals, changes);
+    MC_DEBUG(0, 0x80000, "new_g_flags 0x%08x, g_proc_chg_flags 0x%08x, n %d\n", flags, event_flags, changes);
     return changes;
 }

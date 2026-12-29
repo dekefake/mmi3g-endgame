@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
 int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *name, int **value);

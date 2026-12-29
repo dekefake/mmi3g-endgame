@@ -9,6 +9,6 @@ typedef struct addr_trace {
     struct addr_trace *next;
 } addr_trace_t;
 
-extern addr_trace_t *addr_traces __asm__("d_080606b4");
+extern addr_trace_t *mc_net_traces;
 
 #endif

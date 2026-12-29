@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "verulelist.h"
 
 int SSVERulePatternList_Init(struct VERulePatternList **out, void *cdispatcher, void *configMgr, void *params)

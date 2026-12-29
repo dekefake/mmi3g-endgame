@@ -32,12 +32,12 @@ typedef struct buffer_ocb {
     int f5c;
 } buffer_ocb_t;
 
-extern buffer_ocb_t *buffer_ocbs __asm__("d_0806067c");
+extern buffer_ocb_t *buffer_ocbs;
 
-int buffer_ocb_lock(void) __asm__("FUN_08053f60");
-int buffer_ocb_trylock(void) __asm__("FUN_08053f80");
-int buffer_ocb_unlock(void) __asm__("FUN_08053fa0");
-buffer_ocb_t *buffer_ocb_calloc(resmgr_context_t *ctp, file_attr_t *attr) __asm__("FUN_0804b4c0");
-void buffer_ocb_free(buffer_ocb_t *ocb) __asm__("FUN_0804b600");
+int buffer_ocb_lock(void);
+int buffer_ocb_trylock(void);
+int buffer_ocb_unlock(void);
+buffer_ocb_t *buffer_ocb_calloc(resmgr_context_t *ctp, file_attr_t *attr);
+void buffer_ocb_free(buffer_ocb_t *ocb);
 
 #endif

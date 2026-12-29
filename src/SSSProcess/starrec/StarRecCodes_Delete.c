@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
 
 void StarRecCodes_Delete(short *a, short *b, short *c, int len, int count, int pos)

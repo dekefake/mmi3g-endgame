@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 extern const char text08075328[] __asm__("s_08075328") = "OnOff.HBRootService";
 extern const char text0807533c[] __asm__("s_0807533c") = "DriveHandler.SGDriveHandler";
 extern const char text08075358[] __asm__("s_08075358") = "LoaderControl.SPLoaderControl";

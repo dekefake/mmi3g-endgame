@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 extern "C" {
 extern char R_FUN_08042d00[] __asm__("pthread_mutex_lock"); int FUN_08043018(int a, int b, int c, int d) { int t1 = ((int (*)(int, int, int, int))(int)R_FUN_08042d00)(a, b, c, d); return t1; }
 extern char R_d_0807199c[] __asm__("d_0807199c"); int F1_FUN_0806a364(int) __asm__("FUN_0806a364"); void V4_FUN_08061d04(int, int, int, int) __asm__("FUN_08061d04"); int FUN_08061d2c(int a, int b, int c, int d) { *(int *)a = (int)R_d_0807199c; V4_FUN_08061d04((a + 4), b, c, d); int t2 = F1_FUN_0806a364(a); return t2; }

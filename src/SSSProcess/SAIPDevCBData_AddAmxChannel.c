@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
 int AmxSvcComp_AddExOutputChannel(void *amx, const char *name, void *cb, void *cbData, void **chan) __asm__("FUN_0806fb24");

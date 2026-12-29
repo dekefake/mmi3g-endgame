@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: __tcf_0=0x08044354 _ZTV6CTrace=0x0808b010 _ZN6CTraceD1Ev=0x0804433c _ZN6CTraceD0Ev=0x08044370 */
 #include <stdio.h>
 #include <stdlib.h>

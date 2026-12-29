@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "decoder.h"
 
 int audecGetPCMWrap(struct audio_decoder *decoder, int samples, u32 *done, u8 *data, u32 size, int *bytes,

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN14CHBApplicationC1Ei=0x0805b420 */
 typedef __SIZE_TYPE__ size_t;
 extern "C" void *memset(void *to, int value, size_t size);

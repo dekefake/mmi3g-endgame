@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GdmParams {
     void *f0, *f4, *f8, *f12, *f16, *f20, *f24, *f28, *name, *timeout;
 };

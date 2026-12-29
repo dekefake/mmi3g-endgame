@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
 int ExportConfig_Expand(struct Chan *chan, const char *section, const char *key, char **out)

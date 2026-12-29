@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znaj=0x080550c8 _ZN17CHBInterfaceWatchC1Ev=0x08049df0 _ZN17CHBInterfaceWatchC1ERK16CHBThreadAddressi=0x08049d90 _ZN17CHBInterfaceWatchaSERKS_=0x08049e48 _Z10hbListCopyI17CHBInterfaceWatchEvPT_PKS1_i=0x0804a0b8 _ZN7CHBListI17CHBInterfaceWatchE6insertEiiPKS0_=0x0804a1f4 _ZN7CHBListI17CHBInterfaceWatchE7squeezeEv=0x0804a134 _ZN16CHBThreadAddressC1Eti=0x0804c9a4 _ZN9CHBStringD1Ev=0x0804fd4c */
 #include "CHBList.h"
 #define CHBSTRING_IMPL

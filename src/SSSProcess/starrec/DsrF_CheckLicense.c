@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
 const char dsr_licenseExpired[] = "\223\226\234\232\221\214\232\337\232\207\217\226\215\232\233";

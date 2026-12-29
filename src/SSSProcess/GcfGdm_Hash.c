@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 unsigned int GcfGdm_Hash(const unsigned char *s) __asm__("FUN_0804dc84");
 
 unsigned int GcfGdm_Hash(const unsigned char *s)

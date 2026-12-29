@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "msg.h"
 
 int SPMMsg_AppendString(struct SPMMsgString *list, const char *str) __asm__("FUN_080817e0");

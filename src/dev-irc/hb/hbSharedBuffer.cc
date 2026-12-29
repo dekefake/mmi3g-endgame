@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14HBSharedBuffer7releaseEv=0x0806c6fc _ZN14HBSharedBufferC1Ej=0x0806c768 _ZN14HBSharedBufferaSERKS_=0x0806c7d8 _ZN14HBSharedBuffer6addRefEv=0x0806c6d0 */
 extern "C" {
 int atomic_sub_value(volatile unsigned int *p, unsigned int v);

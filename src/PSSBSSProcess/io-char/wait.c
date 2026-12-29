@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 TTYWAIT *wait_add(TTYWAIT **queue, resmgr_context_t *ctp, int offset);

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-optimize-sibling-calls */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "db.h"
 
 int db_init(void) __asm__("FUN_081e1e30");

@@ -5,8 +5,8 @@
 #include "mc_log.h"
 #include "sbuff.h"
 
-extern pthread_mutexattr_t sbuff_mutexattr __asm__("d_0806068c");
-extern pthread_once_t sbuff_once __asm__("d_0805fb34");
+pthread_mutexattr_t sbuff_mutexattr;
+pthread_once_t sbuff_once = PTHREAD_ONCE_INIT;
 
 int sbuff_attr_init(void)
 {

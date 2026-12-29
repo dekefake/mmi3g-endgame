@@ -8,8 +8,8 @@
 #include "mc_log.h"
 #include "sbuff.h"
 
-buffer_t *check_for_rdbuff(file_attr_t *attr, int create) __asm__("FUN_08052440");
-int io_read_prepare_reply(buffer_ocb_t *ocb) __asm__("FUN_08053280");
+buffer_t *check_for_rdbuff(file_attr_t *attr, int create);
+int io_read_prepare_reply(buffer_ocb_t *ocb);
 
 int io_read_prepare_reply(buffer_ocb_t *ocb)
 {

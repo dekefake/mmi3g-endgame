@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int IntLog2(int value) __asm__("FUN_0810e410");
 void *internStarRec_PAL_realloc(void *p, unsigned int size);
 

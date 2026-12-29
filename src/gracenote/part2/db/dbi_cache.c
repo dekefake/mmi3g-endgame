@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "dbi.h"
 
 static db_cache_t *find_index_cache(db_t *db, gn_int32_t offset) __asm__("FUN_08157f40");

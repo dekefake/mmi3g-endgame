@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
 int StarRecNet_CountCands(struct StarRecNet *net, int rule) __asm__("FUN_081021c4");

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-regmove -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN14CHBTraceStreamC1Ev=0x08050cc4 _ZN14CHBTraceStreamD1Ev=0x08050cf8 _ZN15CHBTraceMessageC1Eiij=0x08050d38 _ZN15CHBTraceMessageD1Ev=0x08050d1c */
 #include "CHBTraceStream.h"
 

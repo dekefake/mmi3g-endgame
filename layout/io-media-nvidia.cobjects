@@ -163,7 +163,7 @@
 08083740 src/io-media-nvidia/mm_initialize.c .rodata=082a2140
 080837c0 src/io-media/mm_set_graph_params.c
 08083800 src/io-media/mm_set_graph_string.c
-08083980 src/io-media/mm_get_graph_error.c
+08083980 src/io-media/mm_get_graph_error.c -gcc=3.4 -O2 -fno-omit-frame-pointer
 080839a0 src/io-media/graph_wait.c
 08083a60 src/io-media/intset.c
 08083c20 src/io-media/intset_merge.c

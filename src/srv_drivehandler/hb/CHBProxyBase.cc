@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN20CHBProxySubscriptionC1EjiP16CHBProxyListener=0x08071a54 _ZN24CHBProxySubscriptionCopyC1Ev=0x08071d40 _ZN24CHBProxySubscriptionCopyD1Ev=0x08071ffc _ZN20CHBProxyNotificationC1ERK15CHBProxyAddressii=0x08070f60 _Znwj=0x080550a0 _ZN9CHBStringC1Ej=0x08050494 _ZN9CHBStringC1ERKS_=0x08050474 _ZN9CHBStringD1Ev=0x0804fd4c _ZTV12CHBProxyBase=0x0807dc00 _ZN12CHBProxyBaseD0Ev=0x0807203c _ZN12CHBProxyBaseD1Ev=0x080720a0 _ZN13CHBProxyEntryD2Ev=0x0804c1f8 _ZN21CHBProxySubscriptionsD1Ev=0x08072024 _ZN17CInterfaceVersionD1Ev=0x0805b37e _ZdlPv=0x08054dcc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c */
 #define CHBSTRING_CAPACITY_CTOR
 #include "CHBProxyBase.h"

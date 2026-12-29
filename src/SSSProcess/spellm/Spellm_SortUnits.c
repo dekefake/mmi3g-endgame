@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spellm.h"
 
 void Spellm_SortUnits(struct Spellm *spellm, unsigned int *units, int lo, int hi, int forward) __asm__("FUN_080cd3f4");

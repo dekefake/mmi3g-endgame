@@ -1,11 +1,11 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
 #define key_key "key"
 
 struct msg {
     int type;
-    void *resp;
+    struct gcf *resp;
     void *key;
     void *action;
     int pad[5];
@@ -15,7 +15,7 @@ int callAvrcpSendKeyCb(struct avrcp *self, void *req) __asm__("FUN_081cf0e0");
 
 int callAvrcpSendKeyCb(struct avrcp *self, void *req)
 {
-    _Bool fail = 1;
+    int fail = 1;
     struct msg msg;
     const char *error = 0;
     int ret = 0;

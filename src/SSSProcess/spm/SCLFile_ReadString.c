@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
 int SCLFile_ReadString(struct SCLFile *file, char **str) __asm__("FUN_08082b74");

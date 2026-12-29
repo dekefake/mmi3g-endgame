@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHBThreadListC1ERK21CHBTimerServerEntries=0x080589ec _ZN13CHBThreadListD1Ev=0x08058a78 */
 extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" void qsort(void *base, unsigned count, unsigned size, int (*compare)(const void *, const void *));

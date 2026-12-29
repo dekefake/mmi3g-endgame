@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 const char *hbDevicePath(const char *path) __asm__("FUN_080595fc");
 int openFile(const char *path, int flags, ...) __asm__("open");
 int hbLastError() __asm__("FUN_08058394");

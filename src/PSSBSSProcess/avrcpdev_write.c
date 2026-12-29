@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse --param max-cse-path-length=5 */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpdev.h"
 
 struct avrcp_conn;

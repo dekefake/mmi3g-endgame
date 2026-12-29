@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: _ZN19CPCommandLineParserC1EiPPc=0x0806cecc */
 extern "C" int strcmp(const char *a, const char *b);
 extern "C" int strncmp(const char *a, const char *b, unsigned size);

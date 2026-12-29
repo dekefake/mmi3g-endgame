@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 void target08042870(void *p) __asm__("getpid");
 void target08043210(void *p) __asm__("pthread_mutex_unlock");
 void target08043344(void *p) __asm__("pthread_self");

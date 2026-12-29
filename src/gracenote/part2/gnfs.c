@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O0 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -qnx -O0 */
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>

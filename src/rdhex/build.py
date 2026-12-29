@@ -4,7 +4,7 @@ orig = "ifs-root_41/mnt/ifs-root/usr/bin/rdhex"
 
 def build(b):
     start, end = b.crt("crti", "crt1", "crtbegin")
-    flags = "-O2 -fomit-frame-pointer -fno-regmove -fno-gcse-lm"
+    flags = "-O2 -fomit-frame-pointer -fno-regmove"
     units = [b.cc(name, flags, "sh3e", headers="sdk", objcopy=b.ABS) for name in ("hblog.c", "rdhex.c")]
     libgcc = b.archive("libgcc.a", b.lib1func("set_fpscr", "sh3e", strip=True, abs=True))
     libc = b.stub("libc.so.2", "sdk2.sizes")

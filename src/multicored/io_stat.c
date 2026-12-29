@@ -12,8 +12,8 @@
 #include "file_attr.h"
 #include "mc_log.h"
 
-buffer_t *check_for_rdbuff(file_attr_t *attr, int create) __asm__("FUN_08052440");
-int io_stat(resmgr_context_t *ctp, struct stat *msg, buffer_ocb_t *ocb) __asm__("FUN_08052900");
+buffer_t *check_for_rdbuff(file_attr_t *attr, int create);
+int io_stat(resmgr_context_t *ctp, struct stat *msg, buffer_ocb_t *ocb);
 
 int io_stat(resmgr_context_t *ctp, struct stat *msg, buffer_ocb_t *ocb)
 {

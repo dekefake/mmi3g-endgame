@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 extern char vt08043e34[] __asm__("d_0804e5c8");
 void base08043e34(void **p) __asm__("FUN_0804787c");

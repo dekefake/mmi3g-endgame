@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9L0804c26cC1Ei=0x0804c26c _ZN9L0804c26cD1Ev=0x0804c214 _ZTV9V0804ed58=0x0804ed50 _ZN9V0804ed58C1Esi=0x0804c28c _ZN9V0804ed58D1Ev=0x0804c4bc _ZN9V0804ed58D0Ev=0x0804c484 _ZN9V0804ed585closeEv=0x0804c420 _ZN9B0804ab70C2Ev=0x0804ab70 _ZN9B0804ab70D2Ev=0x0804ab88 _ZTV9V0804eab8=0x0804eab0 _ZN9V0804eab8C1Es=0x080493f4 _ZN9V0804eab8D1Ev=0x08049434 _ZN9V0804eab8D0Ev=0x08049478 _ZTV9V0804eadc=0x0804ead4 _ZN9V0804eadcD1Ev=0x080495f0 _ZN9V0804eadcD0Ev=0x08049628 */
 
 struct O0804c420 {

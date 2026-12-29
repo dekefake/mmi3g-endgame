@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "decoder.h"
 
 void prvSetChDnMix(float **matrix, int count, int outputs, const int *channels, const float *weights);

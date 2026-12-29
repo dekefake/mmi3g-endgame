@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 typedef __builtin_va_list va_list;
 
 extern "C" int vsnprintf(char *buf, unsigned size, const char *fmt, va_list ap);

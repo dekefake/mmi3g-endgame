@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
 int dun_Reply(struct dun *self, int slot, const char *ident, const char *value)

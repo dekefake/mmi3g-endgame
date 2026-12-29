@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 ps_handle_t *pstore_open(ps_objid_t *objid, TTYPSTORE *ps);

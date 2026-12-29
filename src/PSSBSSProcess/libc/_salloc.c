@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O2 -fno-delayed-branch -msmallpools */
+/* cflags: -gcc=2.95 -O2 -msmallpools */
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 extern const char ioDeviceStreamFile[] __asm__("s_08076f84") = "CHBIODeviceStream.cpp";
 

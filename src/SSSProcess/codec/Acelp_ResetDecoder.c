@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "acelp.h"
 
 int Acelp_ResetDecoder(AcelpDecoder *state) __asm__("FUN_08111db4");

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN14CHBRemoteEventC2Ev=0x0804e68c _ZN24CHBTerminateRequestEventC1ER14CHBInputStream=0x0805b844 _ZTV24CHBTerminateRequestEvent=0x08077d00 _ZN25CHBErrorNotificationEventC1ER14CHBInputStream=0x0805bc30 _ZTV25CHBErrorNotificationEvent=0x08077d5c _ZN33CHBComponentLoadNotificationEventC1ER14CHBInputStream=0x0805ef00 _ZTV33CHBComponentLoadNotificationEvent=0x080783f4 _ZN14CHBRemoteEventC2ER14CHBInputStream=0x0804e6b0 _ZN22CHBComponentLoadStatusC1Ev=0x0805ed94 */
 #pragma interface
 

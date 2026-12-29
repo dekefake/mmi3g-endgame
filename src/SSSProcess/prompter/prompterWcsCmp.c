@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
 int prompterWcsCmp(const unsigned short *a, const unsigned short *b) __asm__("FUN_08057478");

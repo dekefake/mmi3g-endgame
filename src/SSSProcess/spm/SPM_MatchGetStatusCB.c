@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
 int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg) __asm__("FUN_08072fb4");

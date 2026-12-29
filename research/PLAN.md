@@ -43,14 +43,6 @@ the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`sl
 `libc.so.2`. Left in asm: `scan_device` and the message handler `0x08047a80`, whose C waits for the `movua.l`
 pattern (`research/pci-sh7785.md`).
 
-## multicored
-
-Harman's multicore logging daemon (`usr/bin/multicored`, QNX 6.3.0 SP2 PSP10 runtime: crt objects without
-`SHARED`), GCC 3.4.4 `-m4a`, 225 functions behind the asm-first link (ld 2.16.1, `hashorder split`). libgcc sits
-between `libsocket.so.2` and `libc.so.2` (`@SOCKET`, `@LIBC`); the slog object behind `libc.so.2` builds from
-`$QNX_SLOG/slog.c` (2.95 `-O2 -msmallpools`, no `-fPIC`, no delay slots). Functions go to C one source per topic, as
-`split` lines (`research/multicored.md`).
-
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

@@ -62,14 +62,14 @@ def sqlite(b):
              "$$1,$$2,$$3}') && sed -e \"s/--VERS--/$$v/\" -e \"s/--VERSION-NUMBER--/$$n/\" $in > $out" % version, header,
              needs=[version])
 
-    flags = ("-I%s -I%s/src -I%s -Os -fno-gcse -ffunction-sections -fdata-sections -DSQLITE_DISABLE_LFS -DTEMP_STORE=3 "
-             "-fdelayed-branch" % (folder, SQLITE_FOLDER, b.source("sqlite")))
-    return {group: [b.cc(sources[name], flags, "sh4", output="sqlite/" + name, asflags="--no-pad-data-sections")
+    flags = ("-I%s -I%s/src -I%s -Os -fno-gcse -ffunction-sections -fdata-sections -DSQLITE_DISABLE_LFS -DTEMP_STORE=3"
+             % (folder, SQLITE_FOLDER, b.source("sqlite")))
+    return {group: [b.cc(sources[name], flags, "sh4", output="sqlite/" + name)
                     for name in units] for group, units in SQLITE_UNITS.items()}
 
 
 def flags_of(b, path):
-    gcc, flags = "3.3", ["-fdelayed-branch"]
+    gcc, flags = "3.3", []
     for flag in b.cflags(path).split():
         if flag.startswith("-gcc="):
             gcc = flag[5:]

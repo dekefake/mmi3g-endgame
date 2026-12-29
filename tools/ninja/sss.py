@@ -3,6 +3,7 @@ import os
 
 class SpeechLibrary:
     DATA_REL = r"sed 's/^\t\.section\t\.data\.rel.*/\t.data/' $in > $out"
+    SPEECH_FLAGS = "-Os -fPIC -ffunction-sections -fno-gcse -fno-unit-at-a-time -fno-zero-initialized-in-bss"
 
     def speech_library(self, units, *libraries, exports, plain=False, size=True):
         name = os.path.basename(self.folder)

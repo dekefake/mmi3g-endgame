@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: _ZTV9CTransTel=0x08090ee0 _ZN9CTransTelC1Eiii=0x08064754 _ZN9CTransTelC1EiPKc=0x08064a00 _ZN9CTransTelD1Ev=0x08064a24 _ZN9CTransTelD0Ev=0x08064a60 _ZN9CTransTelaSERKS_=0x08064d10 _ZN9CTransTelC1EiiiR6CValue=0x080647e0 */
 #include <stdlib.h>
 #include <string.h>

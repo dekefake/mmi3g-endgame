@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
 
 int sAmxOutputChannel_CbStatHdrGetFrameSize(struct AmxOutChan *c, char *body, unsigned int *out) __asm__("FUN_080f5344");

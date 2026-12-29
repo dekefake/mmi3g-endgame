@@ -37,22 +37,22 @@ typedef struct logfile {
     log_block_t *block;
 } logfile_t;
 
-int log_block_reset(log_block_t *block) __asm__("FUN_08048060");
-unsigned int log_block_number(log_block_t *block, unsigned int number) __asm__("FUN_08048080");
-log_block_t *log_block_create(int size) __asm__("FUN_080480c0");
-int log_index_open(logfile_t *log) __asm__("FUN_08048160");
-int log_index_write(logfile_t *log) __asm__("FUN_080483e0");
-unsigned long long log_disk_free(int fd) __asm__("FUN_08048660");
-char *log_set_path(logfile_t *log, const char *path) __asm__("FUN_080487c0");
-logfile_t *log_init(logfile_t *log, int conns) __asm__("FUN_08048880");
-int log_close(logfile_t *log) __asm__("FUN_08048960");
-int log_open(logfile_t *log, const char *path, unsigned int size) __asm__("FUN_08049e60");
-int log_put_timestamp(logfile_t *log) __asm__("FUN_080489c0");
-void log_start(logfile_t *log) __asm__("FUN_08048b00");
-int log_put_toggle_num(logfile_t *log) __asm__("FUN_08048bc0");
-int log_find_escape(const char *data, int size) __asm__("FUN_080492a0");
-int log_write_block(logfile_t *log) __asm__("FUN_08049300");
-int log_write(logfile_t *log, int id, const char *data, int size) __asm__("FUN_08049660");
-unsigned int log_get_block_no(logfile_t *log, int offset) __asm__("FUN_08049900");
+int log_block_reset(log_block_t *block);
+unsigned int log_block_number(log_block_t *block, unsigned int number);
+log_block_t *log_block_create(int size);
+int log_index_open(logfile_t *log);
+int log_index_write(logfile_t *log);
+unsigned long long log_disk_free(int fd);
+char *log_set_path(logfile_t *log, const char *path);
+logfile_t *log_init(logfile_t *log, int conns);
+int log_close(logfile_t *log);
+int log_open(logfile_t *log, const char *path, unsigned int size);
+int log_put_timestamp(logfile_t *log);
+void log_start(logfile_t *log);
+int log_put_toggle_num(logfile_t *log);
+int log_find_escape(const char *data, int size);
+int log_write_block(logfile_t *log);
+int log_write(logfile_t *log, int id, const char *data, int size);
+unsigned int log_get_block_no(logfile_t *log, int offset);
 
 #endif

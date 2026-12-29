@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
 void StarRecCodes_Rotate(short *codes, int lo, int mid, int hi) __asm__("FUN_0810180c");

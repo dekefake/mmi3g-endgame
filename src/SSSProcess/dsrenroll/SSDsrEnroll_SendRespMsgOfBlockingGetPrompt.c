@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
 int SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(struct SSDsrEnroll *enroll, const char *result) __asm__("FUN_0806d0e4");

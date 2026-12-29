@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 int tti_flags(TTYDEV *dev, int c) __asm__("FUN_082349c0");

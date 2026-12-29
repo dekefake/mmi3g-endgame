@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gnencode.h"
 
 gn_int32_t gnencode_write_UTF8(gn_uint32_t code, gn_uchar_t *out)

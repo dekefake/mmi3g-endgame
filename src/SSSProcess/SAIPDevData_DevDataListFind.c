@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
 int SAIPDevData_DevDataListFind(struct SAIPDevDataList *l, int type, const char *id, struct SAIPDevData **out) __asm__("FUN_080f8368");

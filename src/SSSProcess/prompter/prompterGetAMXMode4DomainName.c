@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
 int prompterGetAMXMode4DomainName(struct PromptInst *inst, const char *domain, char **mode) __asm__("FUN_08054970");

@@ -14,7 +14,7 @@ NAME = "MMI3GApplication"
 LAYOUT = "layout/" + NAME
 POOL = "mmi3gapplication"
 SOURCE = ("GCC_2_95_3=$GCC_2_95_3 GCC_2_95_3_QNX_NTO=$GCC_2_95_3_QNX_NTO GCC_3_3_5=$GCC_3_3_5 GCC_3_4_4=$GCC_3_4_4 "
-          "GCC_3_4_4_SRC=$GCC_3_4_4_SRC QNX_INCLUDE=$QNX_INCLUDE BINUTILS_2_16_1=$BINUTILS_2_16_1 OBJCOPY=$objcopy "
+          "GCC_3_4_4_SJLJ=$GCC_3_4_4_SJLJ GCC_3_4_4_SRC=$GCC_3_4_4_SRC QNX_INCLUDE=$QNX_INCLUDE BINUTILS_2_16_1=$BINUTILS_2_16_1 OBJCOPY=$objcopy "
           "$python -I tools/appsource.py %s --output $folder --objects $objects --depfile $folder/$objects.d $how -- $in $flags")
 
 ZLIB = ("https://zlib.net/fossils/zlib-1.2.3.tar.gz", "https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz")
@@ -45,7 +45,7 @@ PNG_DEFINES = (["SETJMP_NOT_SUPPORTED", "NO_STDIO", "NO_FLOATING_POINT_SUPPORTED
                ["NO_READ_" + name for name in ("GAMMA", "BACKGROUND", "DITHER", "RGB_TO_GRAY", "INVERT", "PACKSWAP",
                                                "SWAP", "STRIP_ALPHA", "OPT_PLTE")])
 SECTIONS = " -fno-strict-aliasing -ffunction-sections -fdata-sections"
-PLAIN = "-fno-regmove -fno-omit-frame-pointer -fno-delayed-branch" + SECTIONS
+PLAIN = "-fno-regmove -fno-delayed-branch" + SECTIONS
 
 LIBS1A = ["usr/lib/libpal_core.so", "usr/lib/libparsercreator.so", "usr/lib/libsac.so", "usr/lib/libpdiparser.so",
           "usr/lib/libthirdparty_qdb_icu_3_5.so"]
@@ -163,7 +163,7 @@ def libraries(b, at):
     names = " ".join("-D%s=FUN_%s" % tuple(at.text("%s FUN_%s" % tuple(w)).replace("FUN_", "").split())
                      for w in b.words(LAYOUT + ".jpegsyms"))
     zlib = patched(b, at, "zlib-1.2.3", [f + ".c" for f in ZLIB_FILES] + [f + ".h" for f in ZLIB_HEADERS],
-                   fetch("zlib-1.2.3", "zlib-1.2.3.tar.gz", ZLIB_SHA, *ZLIB), patch("zlib-1.2.3"))
+                   fetch("zlib-1.2.3", "zlib-1.2.3.tar.gz", ZLIB_SHA, *ZLIB))
     jpeg = patched(b, at, "jpeg-6b", [f + ".c" for g in JPEG_GROUPS for f in g] + [f + ".h" for f in JPEG_HEADERS] +
                    ["jconfig.doc"], fetch("jpeg-6b", "jpegsrc.v6b.tar.gz", JPEG_SHA, JPEG), patch("jpeg-6b"))
     png = patched(b, at, "libpng-1.2.5", [f + ".c" for g in PNG_GROUPS for f in g] + ["png.h", "pngconf.h"],
@@ -174,7 +174,7 @@ def libraries(b, at):
 
     merge = "cp $in $out && $python -I tools/mergestr.py $out"
     for f in ZLIB_FILES:
-        b.cc("%s/%s.c" % (zlib, f), "-I%s -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop" % zlib + SECTIONS,
+        b.cc("%s/%s.c" % (zlib, f), "-I%s -Os -fno-crossjumping -fno-rerun-cse-after-loop" % zlib + SECTIONS,
              "sh4", output="zlib/" + f)
     for f in sum(JPEG_GROUPS, []):
         b.cc("%s/%s.c" % (jpeg, f), "-I%s/jpeg -I%s -Os %s %s" % (b.out, jpeg, PLAIN, names), "sh4", output="jpeg/" + f, cpu="-m4a")

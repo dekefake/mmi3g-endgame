@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
 static inline int SAIP_SendSSEDataResponse(struct Saip *saip, int result, const char *data, struct GCFStruct *gcf)

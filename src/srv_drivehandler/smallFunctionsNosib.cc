@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN9H0804ecfc4callEPviii=0x0804fbc4 _ZN9B080479a0C2Ev=0x0804e68c _ZN9M080479a0C1Eii=0x08047e08 _ZTV9C080479a0=0x08075f44 _ZN9C080479a0C1Esii=0x080479a0 */
 struct CHBStream;
 extern char vtable08075f4c[] __asm__("d_08075f4c");

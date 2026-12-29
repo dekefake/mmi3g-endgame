@@ -301,10 +301,10 @@ trees -Os -fno-function-sections
 compress -Os -fno-function-sections
 adler32 -Os -fno-function-sections
 @libimg
-hgsfree -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgsconnect -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgsentry -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgscmd -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgsfd -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgssend -Os -fdelayed-branch -fno-rerun-cse-after-loop
-hgsdev -Os -fdelayed-branch -fno-rerun-cse-after-loop
+hgsfree -Os -fno-rerun-cse-after-loop
+hgsconnect -Os -fno-rerun-cse-after-loop
+hgsentry -Os -fno-rerun-cse-after-loop
+hgscmd -Os -fno-rerun-cse-after-loop
+hgsfd -Os -fno-rerun-cse-after-loop
+hgssend -Os -fno-rerun-cse-after-loop
+hgsdev -Os -fno-rerun-cse-after-loop

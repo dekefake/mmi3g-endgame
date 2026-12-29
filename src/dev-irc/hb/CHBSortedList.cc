@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZNK10CHBCompareI9E0806c1e4E7compareERKS0_S3_=0x0806c1e4 _ZN10CHBCompareI9E0806c1e4EC1ERKS1_=0x0806c274 _ZNK7CHBListI9E0806c1e4EixEi=0x0806bef8 _Z12hbLowerBoundI9E0806c1e410CHBCompareIS0_EEiPKT_iRS4_RKT0_=0x0806c200 _ZNK13CHBSortedListI9E0806c1e410CHBCompareIS0_EE4findERKS0_=0x0806c284 _ZNK13CHBSortedListI9E0806c1e410CHBCompareIS0_EE7indexOfERKS0_=0x0806c2d8 _ZN9E0806c1e4C1ERKiS1_=0x0806bdcc _ZN9E0806c1e4D1Ev=0x0806bde2 _ZNK6CHBMapI9E0806c1e410CHBCompareIS0_EiE10indexOfKeyERKi=0x0806c330 */
 #include "CHBSortedList.h"
 

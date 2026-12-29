@@ -10,7 +10,7 @@ def build(b):
     start, end = b.crt("crti", "crtbegin", old=True)
     libaoi, libc = (b.stub(name, "sdk1.sizes") for name in ("libaoi.so.1", "libc.so.2"))
     libgcc = b.archive("libgcc.a", b.sdk("_movstr_i4", "--no-pad-sections"))
-    units = [b.cc(source, "-O2 -fPIC -fno-delayed-branch") for source in UNITS]
+    units = [b.cc(source, "-O2 -fPIC") for source in UNITS]
 
     library = b.link_shared("libmmfilter.elf", "libmmfilter.so.1", *start, *units, libaoi, libgcc, libc, *end)
     b.qnx_info(library, "libmmfilter.so.1", "--usemsg", size=False, NAME="libmmfilter.so",

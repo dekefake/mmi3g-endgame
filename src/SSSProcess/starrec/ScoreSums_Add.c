@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int LogAdd(int a, int b) __asm__("FUN_0810e2d8");
 int LogExp(int value) __asm__("FUN_0810e3cc");
 

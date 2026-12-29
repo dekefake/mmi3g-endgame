@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
 void StarRecNet_FindRule(struct StarRecNet *net, const char *name, int *rule, int *kind)

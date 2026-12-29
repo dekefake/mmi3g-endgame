@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fstrict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-rerun-cse-after-loop */
 
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" unsigned strlen(const char *text);

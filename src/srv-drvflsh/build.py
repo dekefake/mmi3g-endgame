@@ -1,7 +1,7 @@
 out = "srv-drvflsh"
 orig = "efs-system_41/usr/bin/srv-drvflsh"
 
-FLAGS = ("-Os -fdelayed-branch -fomit-frame-pointer -fno-builtin -fno-crossjumping -fno-regmove -fno-strict-aliasing "
+FLAGS = ("-Os -fomit-frame-pointer -fno-builtin -fno-crossjumping -fno-regmove -fno-strict-aliasing "
          "-fno-rerun-cse-after-loop -fno-trapping-math ")
 DRIVE = "CHBMediaDrive"
 UNITS = ["CAtaDrvUpd", "CFlashIt", DRIVE] + [DRIVE + name for name in """

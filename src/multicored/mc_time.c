@@ -2,10 +2,10 @@
 #include <sys/syspage.h>
 #include "mc_log.h"
 
-extern struct qtime_entry *mc_qtime_ns __asm__("d_0805fdc8");
-extern struct qtime_entry *mc_qtime_ms __asm__("d_0805fdcc");
+static struct qtime_entry *mc_qtime_ns;
+static struct qtime_entry *mc_qtime_ms;
 
-unsigned long long mc_time_ns(void) __asm__("FUN_080465c0");
+unsigned long long mc_time_ns(void);
 
 unsigned long long mc_time_ns(void)
 {

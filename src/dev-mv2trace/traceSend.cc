@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new */
 /* asmtree-syms: _ZN9M0804bd9cC1Ei=0x0804bd9c _ZN9M0804bd9c3addEh=0x0804bdf8 _ZN9M0804bd9cD1Ev=0x0804bdc4 _ZN9V0804e93c7reserveEi=0x0804731c _ZN9V0804e93c4dataEv=0x080471a8 */
 
 extern char none0804a454[] __asm__("d_08051920");

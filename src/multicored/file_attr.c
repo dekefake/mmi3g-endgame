@@ -4,12 +4,30 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include "buffer_ocb.h"
 #include "file_attr.h"
 #include "inode_pool.h"
 #include "mc_log.h"
 #include "sbuff.h"
 
-extern inode_pool_t *inode_pool __asm__("d_08060688");
+buffer_ocb_t *buffer_ocbs;
+pthread_mutex_t mc_ocb_lock;
+inode_pool_t *g_inodes;
+
+int buffer_ocb_lock(void)
+{
+    return pthread_mutex_lock(&mc_ocb_lock);
+}
+
+int buffer_ocb_trylock(void)
+{
+    return pthread_mutex_trylock(&mc_ocb_lock);
+}
+
+int buffer_ocb_unlock(void)
+{
+    return pthread_mutex_unlock(&mc_ocb_lock);
+}
 
 file_attr_t *io_attr_calloc(void)
 {
@@ -40,7 +58,7 @@ int io_attr_init(file_attr_t *attr, const char *name, int mode)
         return -1;
     }
     attr->f5c = 0;
-    attr->attr.inode = inode_pool_get(inode_pool);
+    attr->attr.inode = inode_pool_get(g_inodes);
     attr->attr.nlink = 1;
     attr->attr.mode = mode;
     attr->attr.uid = 0;
@@ -115,6 +133,41 @@ int list_add_sub(file_conn_t *conn, file_attr_t *dir, file_attr_t *attr)
     return 0;
 }
 
+file_attr_t *attr_list_find(file_conn_t *conn, const char *name, unsigned int *mode, int *err)
+{
+    file_attr_t *p = NULL;
+
+    if (conn->cwd != NULL) {
+        MC_DEBUG(2, 0x10000, "attr_list_find %s in\t%s,\t0x%08x\t%08o\t%d\n\t\t\tpos\tname\tp_attr\t\tmode\t\tinode\n", name,
+                 conn->cwd->name, conn->cwd, conn->cwd->attr.mode, (int)conn->cwd->attr.inode);
+        for (p = conn->cwd->children; p != NULL; p = p->next) {
+            if (p->name != NULL)
+                MC_DEBUG(2, 0x10000, "\t-\t%s\t0x%08x\t%04o\n", p->name, p, p->attr.mode);
+            if (strcmp(p->name, name) == 0) {
+                if ((p->attr.mode & *mode & S_IFMT) || *mode == 0x8000) {
+                    MC_DEBUG(2, 0x10000, "\tFOUND!\t%06o\t%06o\n", p->attr.mode, *mode);
+                    if (*mode == 0x8000 && (p->attr.mode & S_IFDIR))
+                        *mode = p->attr.mode;
+                    if (p->attr.mode & *mode & S_IFDIR) {
+                        conn->cwd = p;
+                        MC_DEBUG(2, 0x10000, "changed internal cwd to %s\n", p->name);
+                    }
+                    return p;
+                } else {
+                    if (p->attr.mode & S_IFDIR)
+                        *err = EISDIR;
+                    else
+                        *err = ENOTDIR;
+                    *mode = 0;
+                    return p;
+                }
+                return p;
+            }
+        }
+    }
+    return p;
+}
+
 int attr_list_remove(file_conn_t *conn, file_attr_t *attr)
 {
     file_attr_t *prev = NULL;
@@ -158,41 +211,6 @@ int attr_list_fsize(file_attr_t *attr, int *blocks)
         MC_DEBUG(2, 0x10000, "\t\tattr_list_fsize: %d blocks\n", *blocks);
     }
     return size;
-}
-
-file_attr_t *attr_list_find(file_conn_t *conn, const char *name, unsigned int *mode, int *err)
-{
-    file_attr_t *p = NULL;
-
-    if (conn->cwd != NULL) {
-        MC_DEBUG(2, 0x10000, "attr_list_find %s in\t%s,\t0x%08x\t%08o\t%d\n\t\t\tpos\tname\tp_attr\t\tmode\t\tinode\n", name,
-                 conn->cwd->name, conn->cwd, conn->cwd->attr.mode, (int)conn->cwd->attr.inode);
-        for (p = conn->cwd->children; p != NULL; p = p->next) {
-            if (p->name != NULL)
-                MC_DEBUG(2, 0x10000, "\t-\t%s\t0x%08x\t%04o\n", p->name, p, p->attr.mode);
-            if (strcmp(p->name, name) == 0) {
-                if ((p->attr.mode & *mode & S_IFMT) || *mode == 0x8000) {
-                    MC_DEBUG(2, 0x10000, "\tFOUND!\t%06o\t%06o\n", p->attr.mode, *mode);
-                    if (*mode == 0x8000 && (p->attr.mode & S_IFDIR))
-                        *mode = p->attr.mode;
-                    if (p->attr.mode & *mode & S_IFDIR) {
-                        conn->cwd = p;
-                        MC_DEBUG(2, 0x10000, "changed internal cwd to %s\n", p->name);
-                    }
-                    return p;
-                } else {
-                    if (p->attr.mode & S_IFDIR)
-                        *err = EISDIR;
-                    else
-                        *err = ENOTDIR;
-                    *mode = 0;
-                    return p;
-                }
-                return p;
-            }
-        }
-    }
-    return p;
 }
 
 static inline int dirent_size(int len)

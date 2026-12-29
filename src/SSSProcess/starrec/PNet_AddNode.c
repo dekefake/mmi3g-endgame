@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-if-conversion */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-if-conversion */
 #include "signal.h"
 
 int PNet_AddNode(struct PNet *net)

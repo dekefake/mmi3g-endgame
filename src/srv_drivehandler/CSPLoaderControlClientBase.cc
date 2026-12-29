@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN26CSPLoaderControlClientBaseC2EPv=0x080734c8 _ZN26CSPLoaderControlClientBaseD2Ev=0x08073534 _ZN26CSPLoaderControlClientBaseD1Ev=0x080735b4 _ZN26CSPLoaderControlClientBaseD0Ev=0x08073634 _ZN26CSPLoaderControlClientBase9onMessageEP10CHBMessage=0x08073848 _ZTV26CSPLoaderControlClientBase=0x0807de84 _ZN18CHBClient_08074198C2Ev=0x08074198 _ZN18CHBClient_08074198D2Ev=0x080741bc _ZN20CHBListener_080719f0C2Ev=0x080719f0 _ZN20CHBListener_080719f0D2Ev=0x08071a08 _ZdlPv=0x08054dcc */
 struct CHBMessage {
     int m_0[6];

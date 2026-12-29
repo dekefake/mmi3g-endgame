@@ -1,7 +1,7 @@
 out = "getTime"
 orig = "efs-system_41/usr/bin/getTime"
 
-SHM = ("-O2 -fPIC -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 "
+SHM = ("-O2 -fPIC -falign-functions=1 -falign-jumps=1 "
        "-fno-regmove -frename-registers -fno-gcse -fno-defer-pop")
 
 

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int GCFStruct_CreateRespHeader(void *req, void **resp);
 int GCFStruct_AppendIdentFV(void *resp, const char *name, const char *value);

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 int h08045264(char *) __asm__("FUN_08044944");
 void g08045264(char *, int, int) __asm__("FUN_080451ec");

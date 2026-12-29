@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08050088 _ZN9CHBStringC1ERKS_=0x08050474 _ZN9CHBStringD1Ev=0x0804fd4c _ZN15CHBTraceArgListD1Ev=0x0804b204 _ZdlPv=0x08054dcc _ZN11CHBTraceArgC1EP15CHBTraceCommandPKci=0x08052520 _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x08052e24 _ZN15CHBTraceCommandD1Ev=0x08052f4c _ZN15CHBTraceArgListC1Ev=0x08052f0c _ZN23CHBTraceCommandRegistryC1Ev=0x08052bdc _Znwj=0x080550a0 _ZN14CHBTraceStreamC1Ev=0x08050cc4 _ZN14CHBTraceStreamD1Ev=0x08050cf8 _ZN15CHBTraceMessageC1Eiij=0x08050d38 _ZN15CHBTraceMessageD1Ev=0x08050d1c */
 #include "CHBString.h"
 #include "CHBTraceStream.h"

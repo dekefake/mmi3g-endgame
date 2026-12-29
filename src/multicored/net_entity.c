@@ -18,12 +18,12 @@ typedef struct announce {
     char name[32];
 } announce_t;
 
-extern net_entity_t *net_entities __asm__("d_080606c8");
+net_entity_t *net_entities;
 
-net_entity_t *tserver_ent_init(void) __asm__("FUN_08058820");
-net_entity_t *net_entities_init(void) __asm__("FUN_08058880");
-unsigned int net_find_broadcast(unsigned int address) __asm__("FUN_08058900");
-void announce_init(conn_t *conn, announce_t *msg) __asm__("FUN_08058960");
+net_entity_t *tserver_ent_init(void);
+net_entity_t *net_entities_init(void);
+unsigned int net_find_broadcast(unsigned int address);
+void announce_init(conn_t *conn, announce_t *msg);
 
 net_entity_t *tserver_ent_init(void)
 {

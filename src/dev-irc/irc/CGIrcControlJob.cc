@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN15CGIrcControlJobC1Ev=0x08065d3c _ZN15CGIrcControlJobD1Ev=0x08065db4 _ZN15CGIrcControlJobD0Ev=0x08065e00 _ZN15CGIrcControlJob6loggedEP12CGIrcLogBaseP13CGIrcLogEntry=0x080667c8 _ZTV15CGIrcControlJob=0x08072018 _ZN16CGIrcLogListenerC2Ev=0x08061afc _ZN16CGIrcLogListenerD2Ev=0x08061b14 _ZN17CGIrcMemoryStreamC1Ev=0x08046594 _ZN17CGIrcMemoryStreamD1Ev=0x080465b4 _ZN17CGIrcMemoryStream5writeEPKvi=0x08046610 _ZN8CHBMutexC1Eii=0x0806b4fc _ZN8CHBMutexD1Ev=0x0806b510 _ZN17CGIrcFileIOStreamC1Ev=0x080466b0 _ZN17CGIrcFileIOStreamD1Ev=0x080466d8 _ZN9CHBStringD1Ev=0x08067e04 _ZdlPv=0x0806a364 _ZN15E08046e78FieldsC1Ev=0x08046e78 _ZN15E08046e78FieldsD1Ev=0x08046e90 _ZN8CGIrcLogI9E08046e78E3addERKS0_=0x080474f8 */
 #include <errno.h>
 #include <fcntl.h>

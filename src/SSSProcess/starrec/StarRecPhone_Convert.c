@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int Utf8_Next(const char **in, unsigned int *code) __asm__("FUN_081130cc");
 int StarRecPhone_Convert(char *to, const char *text, int language) __asm__("FUN_0810063c");

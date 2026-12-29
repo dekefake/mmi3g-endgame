@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x080718cc _ZTV20CSPLoaderControlStub=0x08079428 _ZN20CSPLoaderControlStubC2Ev=0x08062980 */
 class CHBStubBase {
 public:

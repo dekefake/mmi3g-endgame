@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
 struct msg {
@@ -24,7 +24,7 @@ int callAvrcpGetMdaMediaInfo(struct avrcp *self, struct gcf *req)
     const char *reason = 0;
     int *handle = 0;
     struct gcf_node *node = 0;
-    _Bool fail = 1;
+    int fail = 1;
     struct avrcp_stream *s;
     struct gcf_node *e;
     const char *name;
@@ -66,9 +66,7 @@ int callAvrcpGetMdaMediaInfo(struct avrcp *self, struct gcf *req)
         msg.genre = 0;
         msg.duration = 0;
         e = (struct gcf_node *)node->value;
-        for (;;) {
-            if (e == 0)
-                break;
+        while (e != 0) {
                 name = (const char *)e->value;
                 if (StarRec_PAL_strcmp(name, "BSS_AVRCP_MEDIA_ATTR_TITLE") == 0)
                     msg.title = 1;

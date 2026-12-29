@@ -21,12 +21,11 @@ struct ifaddrs {
     void *ifa_data;
 };
 
-extern unsigned int net_masks[] __asm__("d_080602d0");
-extern int net_nmasks __asm__("d_080603dc");
+extern int net_nmasks;
 
-struct sockaddr_in *sockaddr_inet(struct sockaddr *sa) __asm__("FUN_080555c0");
-int addr_trace_clear(void) __asm__("FUN_080555e0");
-int addr_trace_add(struct ifaddrs *ifa, unsigned int flags) __asm__("FUN_08055700");
+struct sockaddr_in *sockaddr_inet(struct sockaddr *sa);
+int addr_trace_clear(void);
+int addr_trace_add(struct ifaddrs *ifa, unsigned int flags);
 
 struct sockaddr_in *sockaddr_inet(struct sockaddr *sa)
 {
@@ -35,10 +34,10 @@ struct sockaddr_in *sockaddr_inet(struct sockaddr *sa)
 
 int addr_trace_clear(void)
 {
-    addr_trace_t *p = addr_traces;
+    addr_trace_t *p = mc_net_traces;
     addr_trace_t *next;
 
-    mc_signals = (mc_signals & ~0xf) | 0x10;
+    event_flags = (event_flags & ~0xf) | 0x10;
     while (p != NULL) {
         next = p;
         p = p->next;
@@ -46,14 +45,14 @@ int addr_trace_clear(void)
         free(next->name);
         free(next);
     }
-    addr_traces = NULL;
-    MC_DEBUG(0, 0x80000, "list clear, flags %08x\n", mc_signals);
+    mc_net_traces = NULL;
+    MC_DEBUG(0, 0x80000, "list clear, flags %08x\n", event_flags);
     return 0;
 }
 
 int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
 {
-    addr_trace_t *p = addr_traces;
+    addr_trace_t *p = mc_net_traces;
     addr_trace_t *new;
     struct sockaddr_in *sin;
     unsigned int bits = 0;
@@ -82,7 +81,7 @@ int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
             i = 0;
             if (net_nmasks > 0) {
                 do {
-                    if ((net_masks[i] & ntohl(mask)) == (ntohl(addr) & ntohl(mask))) {
+                    if ((g_net_mask_list[i] & ntohl(mask)) == (ntohl(addr) & ntohl(mask))) {
                         free(p->name);
                         p->name = strdup(ifa->ifa_name);
                         break;
@@ -141,7 +140,7 @@ int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
     }
     new->flags |= (bits << 8) | flags;
     if (__builtin_expect(p == NULL, 0))
-        addr_traces = new;
+        mc_net_traces = new;
     else
         p->next = new;
     return 1;

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
 int SCLList_1031(int a0, int a1) __asm__("FUN_080849da");

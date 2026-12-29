@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CHBStringC1Ej=0x08050494 _ZN16CHBThreadAddressC1Eti=0x0804c9a4 */
 #pragma interface
 #define CHBSTRING_CAPACITY_CTOR

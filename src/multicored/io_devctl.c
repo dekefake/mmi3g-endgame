@@ -42,20 +42,20 @@ typedef struct notify_request {
     int signal;
 } notify_request_t;
 
-extern char devctl_data[0x200] __asm__("d_0805fe20") __attribute__((aligned(4)));
-extern iov_t devctl_iov __asm__("d_08060020");
-extern struct termios tty_termios __asm__("d_08060370");
-extern struct winsize tty_winsize __asm__("d_080603d4");
-extern struct _ttyinfo tty_info __asm__("d_080606cc");
-extern char *log_wanted __asm__("d_08060030");
-extern int log_size __asm__("d_08060034");
+static char devctl_data[0x200] __attribute__((aligned(8)));
+static iov_t devctl_iov;
+extern struct termios serial_termios;
+extern struct winsize tty_winsize;
+extern struct _ttyinfo tty_info;
+extern char *log_wanted;
+extern int log_bytes;
 
-void tty_print_termios(struct termios *t) __asm__("FUN_080589a0");
-int announce_set_path(conn_t *conn, struct _ttyinfo *info, const char *path) __asm__("FUN_08058ba0");
-int log_thread_start(void) __asm__("FUN_08042c80");
-void multicons_set_state(multicons_t *mc, unsigned int level) __asm__("FUN_08047fc0");
-void multicons_set_level(conn_t *conn) __asm__("FUN_08047360");
-int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb) __asm__("FUN_08051280");
+void tty_print_termios(struct termios *t);
+int announce_set_path(conn_t *conn, struct _ttyinfo *info, const char *path);
+int log_thread_start(void);
+void multicons_set_state(multicons_t *mc, unsigned int level);
+void multicons_set_level(conn_t *conn);
+int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb);
 
 #define REPLY() \
     do { \
@@ -98,7 +98,7 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
         case DCMD_MC_SCOPE:
             data = _DEVCTL_DATA(msg->i);
             MC_DEBUG(0, 0x800, "devctrl g_dbg_scope: %08x, l = %d\n", data->value, msg->i.nbytes);
-            mc_scope = data->byte;
+            mc_scope_bits = data->byte;
             return EOK;
         case DCMD_MC_LEVEL:
             data = _DEVCTL_DATA(msg->i);
@@ -115,7 +115,7 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
         case DCMD_MC_FLAGS:
             data = _DEVCTL_DATA(msg->i);
             MC_DEBUG(0, 0x800, "devctrl g_dbg_scope: %08x, l = %d\n", data->value, msg->i.nbytes);
-            mc_config.flags = data->value;
+            mc_state.flags = data->value;
             if (data->value & 0x20) {
                 conn->flags |= 0x20;
                 multicons_set_state(conn->multicons, conn->desc->init_level);
@@ -142,23 +142,23 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
             mc_print(0, "new path %s\n", log_wanted);
             break;
         case DCMD_MC_LOG_SIZE:
-            log_size = *(int *)_DEVCTL_DATA(msg->i);
-            mc_print(0, "new size %d\n", log_size);
+            log_bytes = *(int *)_DEVCTL_DATA(msg->i);
+            mc_print(0, "new size %d\n", log_bytes);
             break;
         case DCMD_MC_LOG_START:
             n = 0;
             if (log_thread_start() == 0) {
-                for (i = 0; i < mc_config.nconns; i = n) {
-                    mc_config.conns[i]->file_state |= 2;
+                for (i = 0; i < mc_state.nconns; i = n) {
+                    mc_state.conns[i]->file_state |= 2;
                     n = i + 1;
                 }
-                if (mc_config.flags & 0x4000)
-                    mc_config.flags ^= 0x4000;
+                if (mc_state.flags & 0x4000)
+                    mc_state.flags ^= 0x4000;
             }
             break;
         case DCMD_MC_LOG_STOP:
             n = 0;
-            cfg = &mc_config;
+            cfg = &mc_state;
             count = cfg->nconns;
             j = 0;
         next:
@@ -166,7 +166,7 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
                 goto done;
             if (cfg->conns[j]->file_state & 2)
                 cfg->conns[j]->file_state ^= 2;
-            cfg = &mc_config;
+            cfg = &mc_state;
             n++;
             j = n;
             goto next;
@@ -287,7 +287,7 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
             MC_DEBUG(0, 0x800, "wrong size of data (was %d, should be %d)\n", msg->i.nbytes, sizeof(struct termios));
             return EINVAL;
         }
-        *(struct termios *)devctl_data = tty_termios;
+        *(struct termios *)devctl_data = serial_termios;
         REPLY();
         break;
     case DCMD_CHR_TCSETPGRP:
@@ -332,4 +332,12 @@ int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, buffer_ocb_t *ocb)
         break;
     }
     return EOK;
+}
+
+int io_noent(resmgr_context_t *ctp, void *msg, void *handle, void *reserved);
+
+int io_noent(resmgr_context_t *ctp, void *msg, void *handle, void *reserved)
+{
+    MC_DEBUG(2, 0x100, "\tio_noent\n");
+    return 0;
 }

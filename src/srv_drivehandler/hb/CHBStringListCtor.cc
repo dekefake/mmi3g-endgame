@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN7CHBListI9CHBStringEC1Ev=0x08051064 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBString.h"

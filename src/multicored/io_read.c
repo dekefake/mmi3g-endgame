@@ -13,10 +13,9 @@
 
 #define min(a, b) ((a) <= (b) ? (a) : (b))
 
-extern char multicored_version[] __asm__("d_080602cc");
 
-buffer_t *check_for_rdbuff(file_attr_t *attr, int create) __asm__("FUN_08052440");
-int io_read(resmgr_context_t *ctp, io_read_t *msg, buffer_ocb_t *ocb) __asm__("FUN_08052c00");
+buffer_t *check_for_rdbuff(file_attr_t *attr, int create);
+int io_read(resmgr_context_t *ctp, io_read_t *msg, buffer_ocb_t *ocb);
 
 int io_read(resmgr_context_t *ctp, io_read_t *msg, buffer_ocb_t *ocb)
 {
@@ -70,7 +69,7 @@ int io_read(resmgr_context_t *ctp, io_read_t *msg, buffer_ocb_t *ocb)
         if (ocb->offset <= 1)
             nbytes = 2;
         MC_DEBUG(0, 0x100, "version request\n");
-        SETIOV(ctp->iov, multicored_version, nbytes);
+        SETIOV(ctp->iov, mc_version, nbytes);
         ocb->offset += 2;
         _IO_SET_READ_NBYTES(ctp, nbytes);
         return _RESMGR_NPARTS(1);
