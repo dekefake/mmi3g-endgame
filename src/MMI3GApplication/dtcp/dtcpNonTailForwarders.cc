@@ -30,12 +30,12 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0843f7c0");
 };
 
-class CDtcpNosibBase_5 {
+class CSPHSwdlLoggingClientBaseBase {
 public:
     void call(int b, int c, int d) __asm__("FUN_08070064");
 };
 
-class CDtcpDtorObj : public CDtcpNosibBase_5 {
+class CDtcpDtorObj : public CSPHSwdlLoggingClientBaseBase {
 public:
     void forward(int b, int c, int d) __asm__("FUN_0844fb38");
 };
@@ -57,5 +57,5 @@ void CDtcpNosibForwarder_4::forward(int b, int c, int d)
 
 void CDtcpDtorObj::forward(int b, int c, int d)
 {
-    CDtcpNosibBase_5::call(b, c, d);
+    CSPHSwdlLoggingClientBaseBase::call(b, c, d);
 }

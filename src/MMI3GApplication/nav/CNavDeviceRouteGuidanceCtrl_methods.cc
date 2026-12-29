@@ -16,23 +16,23 @@ public:
     CSNCNavRouteGuidanceProxy *m_168;
 };
 
-class CMostMemberDelegate_23 {
+class CNavDeviceMember26652 {
 public:
-    int invoke(const CMostHandle *) __asm__("FUN_08e019e4");
+    int value() __asm__("FUN_08e019e4");
 
     char m_data0[452];
 };
 
-class CMostMemberDelegate_24 {
+class CNavDeviceMember27104 {
 public:
-    int invoke2(const CMostHandle *) __asm__("FUN_08e01e2c");
+    int value() __asm__("FUN_08e01e2c");
 
     char m_data0[928];
 };
 
-class CMostMemberDelegate_25 {
+class CNavDeviceMember28032 {
 public:
-    int invoke3(const CMostHandle *) __asm__("FUN_08e0251c");
+    int value() __asm__("FUN_08e0251c");
 
     char m_data0[452];
 };
@@ -48,9 +48,9 @@ public:
 class SData {
 public:
     char m_unused0[26652];
-    CMostMemberDelegate_23 m_26652;
-    CMostMemberDelegate_24 m_27104;
-    CMostMemberDelegate_25 m_28032;
+    CNavDeviceMember26652 m_26652;
+    CNavDeviceMember27104 m_27104;
+    CNavDeviceMember28032 m_28032;
     CMostMemberDelegate_26 m_28484;
 };
 
@@ -65,19 +65,19 @@ int sendNavHdrShortMsg_1(CSNCNavRouteGuidanceProxy *, const CMostHandle *, int) 
 
 void CNavDeviceRouteGuidanceCtrl::getRouteInfo(const CMostHandle &handle)
 {
-    int result = m_164->m_26652.invoke(&handle);
+    int result = m_164->m_26652.value();
     sendNavHdrShortMsg_0(m_168, &handle, result);
 }
 
 void CNavDeviceRouteGuidanceCtrl::getRouteInfoEx(const CMostHandle &handle)
 {
-    int result = m_164->m_27104.invoke2(&handle);
+    int result = m_164->m_27104.value();
     sendNavHdrShortMsg_2(m_168, &handle, result);
 }
 
 void CNavDeviceRouteGuidanceCtrl::getDestinationInfo(const CMostHandle &handle)
 {
-    int result = m_164->m_28032.invoke3(&handle);
+    int result = m_164->m_28032.value();
     sendNavHdrShortMsg_1(m_168, &handle, result);
 }
 

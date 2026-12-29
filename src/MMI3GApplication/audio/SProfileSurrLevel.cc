@@ -1,18 +1,42 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-void *streamOpAudio(void *stream, void *field, int c, int d) __asm__("FUN_0807daf4");
+class CHBStream {
+public:
+    CHBStream &operator>>(int &value) __asm__("FUN_0807daf4");
+    CHBStream &operator<<(const int &value) __asm__("FUN_0807d92c");
+};
 
 class SProfileSurrLevel {
 public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b1fc");
+    CHBStream &unpack(CHBStream &stream) __asm__("FUN_0836b1fc");
+    CHBStream &pack(CHBStream &stream) const __asm__("FUN_0836b220");
 
 private:
     int m_pad[6];
-    int m_field;
+    int m_24;
 };
 
-void *SProfileSurrLevel::transfer(void *stream, int c, int d)
+CHBStream &operator>>(CHBStream &stream, SProfileSurrLevel &data) __asm__("FUN_0836c210");
+CHBStream &operator<<(CHBStream &stream, const SProfileSurrLevel &data) __asm__("FUN_0836cff8");
+
+CHBStream &SProfileSurrLevel::unpack(CHBStream &stream)
 {
-    streamOpAudio(stream, &m_field, c, d);
+    stream >> m_24;
     return stream;
+}
+
+CHBStream &SProfileSurrLevel::pack(CHBStream &stream) const
+{
+    stream << m_24;
+    return stream;
+}
+
+CHBStream &operator>>(CHBStream &stream, SProfileSurrLevel &data)
+{
+    return data.unpack(stream);
+}
+
+CHBStream &operator<<(CHBStream &stream, const SProfileSurrLevel &data)
+{
+    return data.pack(stream);
 }

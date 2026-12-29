@@ -7,18 +7,6 @@ public:
 
 extern CMmeService g_CMmeService __asm__("d_09cf8708");
 int forwardCMmeService(void *unused, int b, int c, int d) __asm__("FUN_0877f264");
-class CMmeService_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08783580");
-};
-
-int applyCMmeService_2(int stream, CMmeService_2 *obj, int c, int d) __asm__("FUN_08783648");
-class CMmeService_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_087835a4");
-};
-
-int applyCMmeService_3(int stream, CMmeService_3 *obj, int c, int d) __asm__("FUN_0878368c");
 class CMmeService_4 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_087839fc");
@@ -52,16 +40,6 @@ private:
 int forwardCMmeService(void *unused, int b, int c, int d)
 {
     return g_CMmeService.invoke(b, c, d);
-}
-
-int applyCMmeService_2(int stream, CMmeService_2 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCMmeService_3(int stream, CMmeService_3 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
 }
 
 int applyCMmeService_4(int stream, CMmeService_4 *obj, int c, int d)

@@ -26110,3 +26110,9 @@ split src/MMI3GApplication/eng/CSoundPosition.cc
 split src/MMI3GApplication/eng/CSoundVolumeLimit.cc
 split src/MMI3GApplication/nav/SWPDirection.cc
 split src/MMI3GApplication/nav/SWPTrackpointGuidance.cc
+split src/MMI3GApplication/mme/CMediaKeyPressed.cc
+split src/MMI3GApplication/nav/CMapScrollMode.cc
+split src/MMI3GApplication/nav/CMapScrollSpeed1.cc
+split src/MMI3GApplication/nav/CMapScrollSpeed2.cc
+split src/MMI3GApplication/nav/CMapScrollSpeed3.cc
+split src/MMI3GApplication/nav/CMapScrollTimeInterval.cc
