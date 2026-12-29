@@ -133,12 +133,10 @@ static int Main_SetChannels(char **argv, int i)
             while (((err == 0) & (found != 1)) && e != 0 && e->name != 0) {
                 if (StarRec_PAL_strcmp(argv[j], e->name) == 0) {
                     int r;
-                    if (j == i) {
-                        register dynstring_t **p __asm__("r2") = &channel_names;
-                        r = dynstring_sprintf(*p, "%s", argv[j]);
-                    }
+                    if (j == i)
+                        r = dynstring_sprintf(*names, "%s", argv[j]);
                     else
-                        r = dynstring_sprintf(channel_names, ",%s", argv[j]);
+                        r = dynstring_sprintf(*names, ",%s", argv[j]);
                     if (r != 0)
                         err = -1;
                     if (err == 0)

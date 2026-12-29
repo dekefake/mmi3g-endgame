@@ -8,26 +8,28 @@ int MtagPlugin_SelectInt(const char *table, const char *column, void *names, voi
 
 int BasePlugin_PhonebookCheck(int pbId) __asm__("FUN_080a6774");
 
-int BasePlugin_PhonebookCheck(int pbId0)
+int BasePlugin_PhonebookCheck(const int pbId)
 {
-    register int pbId __asm__("r9") = pbId0;
-    register int busy __asm__("r10");
     void *names = 0;
     void *values = 0;
     void *types = 0;
     int id = 0;
-    int ret = 0;
+    int ret = 1;
 
-    if (GCFStrArray_Init(&names) == 0 && GCFStrArray_Init(&values) == 0 && GCFStrArray_Init(&types) == 0) {
-        __asm__ ("" : : "r" (busy));
-        if (GCFStrArray_Add(names, "ID") == 0 && GCFStrArray_AddByInteger(values, pbId) == 0
-            && GCFStrArray_Add(types, "NUMERIC") == 0)
-        {
-            ret = 1;
-            if (MtagPlugin_SelectInt("sys_base_phonebooks", "ID", names, values, types, &id) == 0)
-                ret = 0;
-        }
-    }
+    if (GCFStrArray_Init(&names) != 0)
+        ret = 0;
+    else if (GCFStrArray_Init(&values) != 0)
+        ret = 0;
+    else if (GCFStrArray_Init(&types) != 0)
+        ret = 0;
+    else if (GCFStrArray_Add(names, "ID") != 0)
+        ret = 0;
+    else if (GCFStrArray_AddByInteger(values, pbId) != 0)
+        ret = 0;
+    else if (GCFStrArray_Add(types, "NUMERIC") != 0)
+        ret = 0;
+    else if (MtagPlugin_SelectInt("sys_base_phonebooks", "ID", names, values, types, &id) == 0)
+        ret = 0;
     if (names != 0 && GCFStrArray_DeInit(&names) != 0)
         ret = 0;
     if (values != 0 && GCFStrArray_DeInit(&values) != 0)

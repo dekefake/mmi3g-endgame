@@ -24,58 +24,64 @@ int SMS_Download_SysCallResp(struct SMS *m, void *resp, int result, int *infos, 
     void *list = 0;
     unsigned int i = 0;
 
-    ret = 1;
-
-    if (m != 0) {
-        if (resp == 0)
-            CDispatcher_SendError2Router(m->owner, "SMS_Download_SysCallResp(), invalid parameter \"pRespGCFStruct\".");
-        else {
-            if (SmsResult_toStr(result, &str) != 0)
-                CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), function SMS_SMSResultString() failed.");
-            if (infos == 0) {
-                str = "SMS_RESULT_SYSTEM_ERROR";
-                CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), invalid parameter \"pDownloadStorageInfo\".");
-            } else if (GCFStruct_InitListFV(&list, "storage_type_info") != 0) {
-                str = "SMS_RESULT_SYSTEM_ERROR";
-                CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), function call GCFStruct_InitListFV(storage_type_info) failed.");
-            } else if (m->simState != 2) {
-                str = "SMS_RESULT_NOT_ALLOWED";
-                CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), downloading data isn't currently available because SIM state ready isn't signaled.");
-            } else {
-                for (; i < count; i++) {
-                    if (SmsStorageInfo_toStr(infos[i], &info) != 0) {
-                        i = count;
-                        str = "SMS_RESULT_SYSTEM_ERROR";
-                        CDispatcher_SendError2Router(m->owner,
-                            "SMS_Download_SysCallResp(), function call SMS_GetDownloadStorageInfoString() failed.");
-                    } else if (GCFStruct_AppendIdentListFV(list, info) != 0) {
-                        i = count;
-                        str = "SMS_RESULT_SYSTEM_ERROR";
-                        CDispatcher_SendError2Router(m->owner,
-                            "SMS_Download_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
-                    }
-                }
-                if (GCFStruct_AppendFV(resp, list) != 0) {
+    if (m == 0)
+        ret = 1;
+    else if (resp == 0) {
+        ret = 1;
+        CDispatcher_SendError2Router(m->owner, "SMS_Download_SysCallResp(), invalid parameter \"pRespGCFStruct\".");
+    } else {
+        if (SmsResult_toStr(result, &str) != 0) {
+            ret = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), function SMS_SMSResultString() failed.");
+        }
+        if (infos == 0) {
+            ret = 1;
+            str = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), invalid parameter \"pDownloadStorageInfo\".");
+        } else if (GCFStruct_InitListFV(&list, "storage_type_info") != 0) {
+            ret = 1;
+            str = "SMS_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), function call GCFStruct_InitListFV(storage_type_info) failed.");
+        } else if (m->simState != 2) {
+            ret = 1;
+            str = "SMS_RESULT_NOT_ALLOWED";
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), downloading data isn't currently available because SIM state ready isn't signaled.");
+        } else {
+            for (; i < count; i++) {
+                if (SmsStorageInfo_toStr(infos[i], &info) != 0) {
+                    i = count;
                     str = "SMS_RESULT_SYSTEM_ERROR";
                     CDispatcher_SendError2Router(m->owner,
-                        "SMS_Download_SysCallResp(), function call GCFStruct_AppendFV() failed.");
+                        "SMS_Download_SysCallResp(), function call SMS_GetDownloadStorageInfoString() failed.");
+                } else if (GCFStruct_AppendIdentListFV(list, info) != 0) {
+                    i = count;
+                    str = "SMS_RESULT_SYSTEM_ERROR";
+                    CDispatcher_SendError2Router(m->owner,
+                        "SMS_Download_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
                 }
             }
-            if (GCFStruct_AppendIdentFV(resp, "result", str) != 0)
-                CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
-            ret = 0;
-            if (CDispatcher_SendGCFStruct2Router(m->owner, resp) != 0) {
+            if (GCFStruct_AppendFV(resp, list) != 0) {
                 ret = 1;
+                str = "SMS_RESULT_SYSTEM_ERROR";
                 CDispatcher_SendError2Router(m->owner,
-                    "SMS_Download_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
+                    "SMS_Download_SysCallResp(), function call GCFStruct_AppendFV() failed.");
             }
         }
+        if (GCFStruct_AppendIdentFV(resp, "result", str) != 0) {
+            ret = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
+        }
+        if (CDispatcher_SendGCFStruct2Router(m->owner, resp) != 0) {
+            ret = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_Download_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
+        } else
+            ret = 0;
     }
-    __asm__ volatile ("" : : "r"(ret));
     return ret;
 }
