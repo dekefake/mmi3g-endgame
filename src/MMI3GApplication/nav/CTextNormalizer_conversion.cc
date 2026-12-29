@@ -28,21 +28,24 @@ public:
     virtual int vf54(int b, int c, int d);
 };
 
-class CAsciiEncodingPart {
+class CTextNormalizer : public INavSelfInt {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08207718");
+    int vf5c(int b, int c, int d) __asm__("FUN_08e7efcc");
+    int vf60(int b, int c, int d) __asm__("FUN_08e7efe2");
+    int vf24(int b, int c, int d) __asm__("FUN_08e7eb24");
 };
 
-extern CAsciiEncodingPart g_CNavService_4 __asm__("d_09ac44a0");
+int CTextNormalizer::vf60(int b, int c, int d)
+{
+    return vf54(b, c, d);
+}
 
-extern CAsciiEncodingPart g_CNavService_4 __asm__("d_09ac44a0");
-
-class CAsciiEncoding : public INavSelfInt {
-public:
-    int dispatch(int b, int c, int d) __asm__("FUN_08e7fd80");
-};
-
-int CAsciiEncoding::dispatch(int b, int c, int d)
+int CTextNormalizer::vf24(int b, int c, int d)
 {
     return vf8(b, c, d);
+}
+
+int CTextNormalizer::vf5c(int b, int c, int d)
+{
+    return vf54(b, c, d);
 }

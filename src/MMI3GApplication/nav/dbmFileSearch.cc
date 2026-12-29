@@ -160,3 +160,9 @@ int getFileInfo(const char *name, int disc, char *path, int *size, void *info)
     }
     return 0;
 }
+
+void stopLoading() __asm__("FUN_08eb1958");
+
+void stopLoading()
+{
+}

@@ -279,7 +279,6 @@ public:
     void noop_2() __asm__("FUN_08f8dcc6");
     int value_2() const __asm__("FUN_08f8dcd4");
     void noop_3() __asm__("FUN_08f8dd74");
-    void noop_4() __asm__("FUN_08f8dd82");
 };
 
 SBrowserData *SBrowserData::self()
@@ -553,9 +552,5 @@ int SBrowserData_12::value_2() const
 }
 
 void SBrowserData_12::noop_3()
-{
-}
-
-void SBrowserData_12::noop_4()
 {
 }

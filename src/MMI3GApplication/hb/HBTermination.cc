@@ -89,3 +89,9 @@ void hbFatalSystemError(int channel, const char *text)
 {
     hbFatalErrno(channel, hbGetErrno(), text);
 }
+
+void cb08081f04_8081ef0_p(const void *value) __asm__("FUN_08081ef0");
+
+void cb08081f04_8081ef0_p(const void *value)
+{
+}

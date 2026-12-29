@@ -295,3 +295,15 @@ void clearEvent(void *unused, struct Event *event, const char *name)
         rgTrace(infoTrace, textEventCleared, name);
     }
 }
+
+struct CRGRouteList {
+    char m_unused0[82076];
+    int m_82076;
+};
+
+int elementCount(struct CRGRouteList *list) __asm__("FUN_082973d4");
+
+int elementCount(struct CRGRouteList *list)
+{
+    return list->m_82076;
+}

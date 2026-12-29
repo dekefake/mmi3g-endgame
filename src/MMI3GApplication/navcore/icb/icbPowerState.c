@@ -62,3 +62,12 @@ void sendGpsData(const void *data, int size)
     if (size > 0)
         sendTrigger(triggerPort(10), data, size);
 }
+
+struct SDestinationList;
+struct STargetList;
+
+void extendDestinations(struct SDestinationList *list, const struct STargetList *targets, int mode) __asm__("FUN_08ec9302");
+
+void extendDestinations(struct SDestinationList *list, const struct STargetList *targets, int mode)
+{
+}

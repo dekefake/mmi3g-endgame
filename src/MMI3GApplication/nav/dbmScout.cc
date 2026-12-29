@@ -684,3 +684,19 @@ int isScoutChunk(int chunk)
     navTrace(*(const CNavTraceChannel *)0, dbmDynamicFullScoutFlagText2, chunk, result);
     return (short)result;
 }
+
+const char *navIsRegional(int) __asm__("FUN_08ea45a8");
+const char *xacTmcCatalog(int number) __asm__("FUN_08eb3ce4");
+
+const char *xacTmcCatalog(int number)
+{
+    return navIsRegional(number);
+}
+
+const char *isBorderTableLoaded(unsigned char, unsigned char) __asm__("FUN_08ea4578");
+const char *xacFindTmcDetails(unsigned char country, unsigned char table) __asm__("FUN_08eb3cf8");
+
+const char *xacFindTmcDetails(unsigned char country, unsigned char table)
+{
+    return isBorderTableLoaded(country, table);
+}

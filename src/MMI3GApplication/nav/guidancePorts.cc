@@ -35,3 +35,15 @@ int isDefaultLocale()
         return 0;
     return 1;
 }
+
+struct SGuidanceOptions {
+    char m_unused0[24];
+    int m_24;
+};
+
+int drivingState(SGuidanceOptions *options) __asm__("FUN_082ad0cc");
+
+int drivingState(SGuidanceOptions *options)
+{
+    return options->m_24;
+}

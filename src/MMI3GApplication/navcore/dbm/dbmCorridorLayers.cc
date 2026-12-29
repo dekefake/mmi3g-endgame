@@ -137,3 +137,9 @@ int canSkipLayer3(int options, const SAreaList *starts, const SAreaList *targets
         canSkip = 1;
     return canSkip;
 }
+
+void startFullScout() __asm__("FUN_08ec92f4");
+
+void startFullScout()
+{
+}

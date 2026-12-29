@@ -91,11 +91,6 @@ private:
     int m_0;
 };
 
-class SHbData_2 {
-public:
-    void noop() __asm__("FUN_0807ad34");
-};
-
 class CHBTraceArg {
 public:
     void noop() __asm__("FUN_0807b710");
@@ -670,11 +665,6 @@ public:
     void noop() __asm__("FUN_086ccbec");
 };
 
-class CHbInterface_2 {
-public:
-    int value() const __asm__("FUN_086d7860");
-};
-
 class C086ec75c {
 public:
     void noop() __asm__("FUN_086ec63c");
@@ -924,11 +914,6 @@ private:
     int m_0;
 };
 
-class SHbData_17 {
-public:
-    void noop() __asm__("FUN_08c7ae24");
-};
-
 class CHBDateAndTime {
 public:
     void noop() __asm__("FUN_08c7c572");
@@ -967,16 +952,6 @@ public:
 class C08d5c198 {
 public:
     void noop() __asm__("FUN_08d5c188");
-};
-
-class CHbDtorObj_3 {
-public:
-    int value() const __asm__("FUN_08d8eae4");
-};
-
-class CHbDtorObj_5 {
-public:
-    int value() const __asm__("FUN_08d95518");
 };
 
 class C08de3510 {
@@ -1209,13 +1184,6 @@ public:
     void noop() __asm__("FUN_0936b4c4");
 };
 
-class SHbData_22 {
-public:
-    int value() const __asm__("FUN_09370f74");
-    int value_2() const __asm__("FUN_09370fb4");
-    int value_3() const __asm__("FUN_09370fc4");
-};
-
 class SHbData_23 {
 public:
     int value() const __asm__("FUN_093715c0");
@@ -1231,11 +1199,6 @@ public:
 class SHbData_25 {
 public:
     int value() const __asm__("FUN_09372778");
-};
-
-class SHbData_26 {
-public:
-    void noop() __asm__("FUN_09372e68");
 };
 
 class SHbData_27 {
@@ -1366,10 +1329,6 @@ CHBShortText *CHBShortText::self_2()
 int SHbData::get0() const
 {
     return m_0;
-}
-
-void SHbData_2::noop()
-{
 }
 
 void CHBTraceArg::noop()
@@ -1824,11 +1783,6 @@ void C086ccbfc::noop()
 {
 }
 
-int CHbInterface_2::value() const
-{
-    return 0;
-}
-
 void C086ec75c::noop()
 {
 }
@@ -2026,10 +1980,6 @@ void CHBCharacterByteCompare::set0(int value)
     m_0 = value;
 }
 
-void SHbData_17::noop()
-{
-}
-
 void CHBDateAndTime::noop()
 {
 }
@@ -2060,16 +2010,6 @@ void C08c82b68::noop()
 
 void C08d5c198::noop()
 {
-}
-
-int CHbDtorObj_3::value() const
-{
-    return 100;
-}
-
-int CHbDtorObj_5::value() const
-{
-    return 100;
 }
 
 void C08de3510::noop()
@@ -2265,21 +2205,6 @@ void I0936e078::noop()
 {
 }
 
-int SHbData_22::value() const
-{
-    return 0;
-}
-
-int SHbData_22::value_2() const
-{
-    return 0;
-}
-
-int SHbData_22::value_3() const
-{
-    return 0;
-}
-
 int SHbData_23::value() const
 {
     return 3;
@@ -2302,10 +2227,6 @@ void SHbData_24::noop()
 int SHbData_25::value() const
 {
     return 1;
-}
-
-void SHbData_26::noop()
-{
 }
 
 int SHbData_27::value() const

@@ -640,15 +640,6 @@ public:
     int vf68() const __asm__("FUN_09262cde");
 };
 
-class M092626c0_1 {
-public:
-    void set20(int value) __asm__("FUN_09267768");
-
-private:
-    int m_pad0[5];
-    int m_20;
-};
-
 class SGNav {
 public:
     void vf310() __asm__("FUN_0812716c");
@@ -1919,11 +1910,6 @@ int CTileIGTileLayer::vf64() const
 int CTileIGTileLayer::vf68() const
 {
     return 1;
-}
-
-void M092626c0_1::set20(int value)
-{
-    m_20 = value;
 }
 
 void SGNav::vf310()

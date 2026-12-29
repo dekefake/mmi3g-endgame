@@ -91,89 +91,9 @@ public:
     void dispatch(int b, int c, int d) __asm__("FUN_08099c7a");
 };
 
-class CSPHSwdlSelectionProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_0872ba48");
-};
-
-class CMostWrap_2 : public CSPHSwdlSelectionProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_0872bae4");
-};
-
-class CHBSyncRoutingProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_08de7b24");
-};
-
-class CMostWrap_4 : public CHBSyncRoutingProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08de7ba4");
-};
-
 class CMostDispatch_4 : public IMostSelfVoid {
 public:
     void dispatch(int b, int c, int d) __asm__("FUN_08e180b0");
-};
-
-class CMostDispatch_5 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09006af0");
-};
-
-class CMostDispatch_6 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_090073f4");
-};
-
-class CMostDispatch_7 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_0900f170");
-};
-
-class CMostDispatch_8 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_0900f280");
-};
-
-class CMostDispatch_9 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_0900fe3c");
-};
-
-class CMostDispatch_10 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_0901481c");
-};
-
-class CMostDispatch_11 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_0901492c");
-};
-
-class CMostDispatch_12 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09014a3c");
-};
-
-class CMostDispatch_13 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09014b4c");
-};
-
-class CMostDispatch_14 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09014c5c");
-};
-
-class CMostDispatch_15 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09014d6c");
-};
-
-class CMostDispatch_16 : public IMostSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_09014e7c");
 };
 
 class CMostDispatch_18 : public IMostSelfInt {
@@ -271,77 +191,7 @@ void CMostDispatch::dispatch(int b, int c, int d)
     vf2c(b, c, d);
 }
 
-int CMostWrap_2::call(int unused, int c, int d)
-{
-    return CSPHSwdlSelectionProxy::releaseProxy(0, c, d);
-}
-
-int CMostWrap_4::call(int unused, int c, int d)
-{
-    return CHBSyncRoutingProxy::releaseProxy(0, c, d);
-}
-
 void CMostDispatch_4::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_5::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_6::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_7::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_8::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_9::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_10::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_11::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_12::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_13::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_14::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_15::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CMostDispatch_16::dispatch(int b, int c, int d)
 {
     vf2c(b, c, d);
 }

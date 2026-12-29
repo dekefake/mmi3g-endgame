@@ -9,3 +9,10 @@ SPvzForm *SPvzForm::self()
 {
     return this;
 }
+
+const char *textOf(char *text) __asm__("FUN_082ccca4");
+
+const char *textOf(char *text)
+{
+    return (const char *)text;
+}

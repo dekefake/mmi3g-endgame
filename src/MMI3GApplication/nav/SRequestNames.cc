@@ -11,3 +11,15 @@ SRequestNames::SRequestNames(const char *const *names, int count)
     : m_0(names), m_4(count)
 {
 }
+
+struct SGuidanceList {
+    char m_unused0[6104];
+    int m_6104;
+};
+
+int isTripStarted(SGuidanceList *list) __asm__("FUN_082c56a0");
+
+int isTripStarted(SGuidanceList *list)
+{
+    return list->m_6104;
+}

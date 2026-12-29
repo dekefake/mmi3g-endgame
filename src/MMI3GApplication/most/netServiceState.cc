@@ -47,3 +47,10 @@ int netServiceNodePosition()
         position = networkNodePosition;
     return position;
 }
+
+int netServiceExit() __asm__("FUN_09370f74");
+
+int netServiceExit()
+{
+    return 0;
+}

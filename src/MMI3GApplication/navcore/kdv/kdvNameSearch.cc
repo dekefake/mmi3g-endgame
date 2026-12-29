@@ -220,3 +220,14 @@ int addCrossingWay(const SKdvTwidInfo *info, unsigned name, SKdvPoint *point, in
     searchWays(search.m_ownTwid, direction, SEARCH_ALL, 0, findNamedWay, &search, &buffer, CROSSING_SIZE);
     return 1;
 }
+
+struct STwidFlags {
+    int m_0;
+};
+
+int hasFlags(const STwidFlags *flags) __asm__("FUN_08ed3dd4");
+
+int hasFlags(const STwidFlags *flags)
+{
+    return flags->m_0;
+}

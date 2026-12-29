@@ -313,3 +313,10 @@ int setSpeaker(struct Speaker *speaker)
 {
     return setSpeechValue(speaker, speakerKey[0], speakerValues[speaker->m_class->m_getIndex()]);
 }
+
+int logSpeech(const char *text) __asm__("FUN_082f1ce4");
+
+int logSpeech(const char *text)
+{
+    return 0;
+}

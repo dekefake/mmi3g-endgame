@@ -182,3 +182,10 @@ int isRouteTwid(void *route, int twid, int forward)
     }
     return result;
 }
+
+const char *widgetName(int kind) __asm__("FUN_0829c3c0");
+
+const char *widgetName(int kind)
+{
+    return (const char *)kind;
+}

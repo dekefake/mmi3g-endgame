@@ -166,16 +166,6 @@ private:
     int m_0;
 };
 
-class CFufInterface_2 {
-public:
-    int value() const __asm__("FUN_08e72f6c");
-};
-
-class CFufInterface_3 {
-public:
-    int value() const __asm__("FUN_08e76270");
-};
-
 class SSavedLocation {
 public:
     void noop() __asm__("FUN_08e772d6");
@@ -313,16 +303,6 @@ int CFufInterface::value() const
 int CTypeMap::get0() const
 {
     return m_0;
-}
-
-int CFufInterface_2::value() const
-{
-    return 0;
-}
-
-int CFufInterface_3::value() const
-{
-    return 0;
 }
 
 void SSavedLocation::noop()

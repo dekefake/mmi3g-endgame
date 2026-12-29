@@ -38,29 +38,6 @@ private:
     int m_56;
 };
 
-class SCarData_2 {
-public:
-    int get56() const __asm__("FUN_0885a444");
-
-private:
-    int m_pad0[14];
-    int m_56;
-};
-
-class SCarData_8 {
-public:
-    void set632(int value) __asm__("FUN_088e2ce4");
-    void set652(int value) __asm__("FUN_088e2cf8");
-
-private:
-    int m_pad0[88];
-    int m_352;
-    int m_pad1[69];
-    int m_632;
-    int m_pad2[4];
-    int m_652;
-};
-
 class SCarData_9 {
 public:
     SCarData_9 *self() __asm__("FUN_088e69c8");
@@ -478,21 +455,6 @@ void CSPHPersistenceNotificationAttributes::reset0()
 void SCarData::set56()
 {
     m_56 = 1;
-}
-
-int SCarData_2::get56() const
-{
-    return m_56;
-}
-
-void SCarData_8::set632(int value)
-{
-    m_632 = value;
-}
-
-void SCarData_8::set652(int value)
-{
-    m_652 = value;
 }
 
 SCarData_9 *SCarData_9::self()

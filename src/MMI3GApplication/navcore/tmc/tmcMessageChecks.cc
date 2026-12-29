@@ -160,3 +160,17 @@ const char *metricName(void *, int metric)
         return s_metricImperial;
     return s_metricUnknown;
 }
+
+void tmcReleaseScout() __asm__("FUN_0824b030");
+void tmcScoutPowerUp() __asm__("FUN_0824b0c4");
+
+void tmcScoutPowerUp()
+{
+    tmcReleaseScout();
+}
+
+void tmcSetRegionTime(int region, int time, int local, int zone) __asm__("FUN_082511d8");
+
+void tmcSetRegionTime(int region, int time, int local, int zone)
+{
+}

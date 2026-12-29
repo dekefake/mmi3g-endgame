@@ -33,3 +33,10 @@ int fromUnicode(unsigned code, unsigned char *character)
     *character = code;
     return code;
 }
+
+int toUnicode(int character) __asm__("FUN_08e7e660");
+
+int toUnicode(int character)
+{
+    return character;
+}

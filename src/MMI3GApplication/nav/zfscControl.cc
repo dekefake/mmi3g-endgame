@@ -105,3 +105,10 @@ void setScout(const char *cause, int scout)
     }
     currentScout = scout;
 }
+
+void clearScout(const char *caller) __asm__("FUN_082a2c64");
+
+void clearScout(const char *caller)
+{
+    setScout(caller, 0);
+}

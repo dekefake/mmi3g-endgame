@@ -35,3 +35,9 @@ void setCurrentOption(int option)
     kdvState()->m_option = number;
     saveKdvState();
 }
+
+void kdvChanged() __asm__("FUN_08ed5ef4");
+
+void kdvChanged()
+{
+}

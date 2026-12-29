@@ -473,3 +473,8 @@ int readBlockParameter(const unsigned char *buffer, unsigned int size, CPayloadB
     }
     return result;
 }
+
+int getLongType(const unsigned int *value)
+{
+    return 6;
+}

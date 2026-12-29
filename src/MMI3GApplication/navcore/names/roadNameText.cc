@@ -207,3 +207,31 @@ unsigned short parseNumber(const char *text, int mode, int *length)
     }
     return number;
 }
+
+int isFerry(int road) __asm__("FUN_08edbf54");
+
+int isFerry(int road)
+{
+    return hasRoadFlags(road, 128);
+}
+
+int isFederalRoad(int roadClass) __asm__("FUN_08edbf6c");
+
+int isFederalRoad(int roadClass)
+{
+    return hasRoadFlags(roadClass, 64);
+}
+
+int isInternationalRoad(int roadClass) __asm__("FUN_08edbfcc");
+
+int isInternationalRoad(int roadClass)
+{
+    return hasRoadFlags(roadClass, 2);
+}
+
+int isExpressway(int road) __asm__("FUN_08edbfe4");
+
+int isExpressway(int road)
+{
+    return hasRoadFlags(road, 1);
+}

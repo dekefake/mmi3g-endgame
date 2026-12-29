@@ -38,3 +38,9 @@ void hbTraceToSystemLog(CHBTraceRecord *record)
     hbLog(0, severity, sRecord, hbTraceLevelName(record->m_level), record->m_time, record->m_process, record->m_thread,
           record->m_text);
 }
+
+void hbTraceToNowhere(CHBTraceRecord *record) __asm__("FUN_0807ad34");
+
+void hbTraceToNowhere(CHBTraceRecord *record)
+{
+}

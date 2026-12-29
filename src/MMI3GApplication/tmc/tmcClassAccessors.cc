@@ -197,25 +197,10 @@ private:
     int m_12;
 };
 
-class STmcData_10 {
-public:
-    void noop() __asm__("FUN_0824fb40");
-};
-
-class STmcData_11 {
-public:
-    void noop() __asm__("FUN_082511d8");
-};
-
 class CTmcInterface {
 public:
     void noop() __asm__("FUN_08257e24");
     void noop_2() __asm__("FUN_08257e32");
-};
-
-class CTmcInterface_2 {
-public:
-    int value() const __asm__("FUN_08261f6c");
 };
 
 class CTmcNavLock {
@@ -228,8 +213,6 @@ public:
     int value() const __asm__("FUN_0826482c");
     int value_2() const __asm__("FUN_0826483c");
     int value_3() const __asm__("FUN_08264918");
-    int value_4() const __asm__("FUN_08264acc");
-    void noop() __asm__("FUN_08264adc");
 };
 
 class STmcData_15 {
@@ -302,16 +285,8 @@ private:
     int m_8;
 };
 
-class STmcData_18 {
-public:
-    void noop() __asm__("FUN_08ed0040");
-};
-
 class STmcData_19 {
 public:
-    int value() const __asm__("FUN_08ed086c");
-    int value_2() const __asm__("FUN_08ed087c");
-    int value_3() const __asm__("FUN_08ed088c");
     int value_5() const __asm__("FUN_08ed08ac");
 };
 
@@ -530,25 +505,12 @@ void CTmcLog::noop_2()
 {
 }
 
-void STmcData_10::noop()
-{
-}
-
-void STmcData_11::noop()
-{
-}
-
 void CTmcInterface::noop()
 {
 }
 
 void CTmcInterface::noop_2()
 {
-}
-
-int CTmcInterface_2::value() const
-{
-    return 1;
 }
 
 int CTmcNavLock::value() const
@@ -569,15 +531,6 @@ int STmcData_12::value_2() const
 int STmcData_12::value_3() const
 {
     return 0;
-}
-
-int STmcData_12::value_4() const
-{
-    return 0;
-}
-
-void STmcData_12::noop()
-{
 }
 
 void STmcData_15::set8()
@@ -628,25 +581,6 @@ void CGTmcSdarsNoFreeFlowingFilter::set16(int value)
 void CTmcAreaKeyObjectBase::set8(int value)
 {
     m_8 = value;
-}
-
-void STmcData_18::noop()
-{
-}
-
-int STmcData_19::value() const
-{
-    return -123;
-}
-
-int STmcData_19::value_2() const
-{
-    return -123;
-}
-
-int STmcData_19::value_3() const
-{
-    return -123;
 }
 
 int STmcData_19::value_5() const

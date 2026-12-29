@@ -27,14 +27,6 @@ private:
     int m_0;
 };
 
-class SNavcoreData_3 {
-public:
-    int get0() const __asm__("FUN_08ed3dd4");
-
-private:
-    int m_0;
-};
-
 class CKdvMetaArrayPos {
 public:
     void reset12() __asm__("FUN_08ed6994");
@@ -66,11 +58,6 @@ int SNavcoreData_2::get0() const
 void CTwidFlags::reset0()
 {
     m_0 = 0;
-}
-
-int SNavcoreData_3::get0() const
-{
-    return m_0;
 }
 
 void CKdvMetaArrayPos::reset12()

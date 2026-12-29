@@ -15,11 +15,6 @@ public:
     void noop() __asm__("FUN_08076ba0");
 };
 
-class SMapviewerData_2 {
-public:
-    void noop() __asm__("FUN_08081ef0");
-};
-
 class CGMapJVRendererBase {
 public:
     void noop() __asm__("FUN_080bee10");
@@ -168,7 +163,6 @@ private:
 class SMapviewerData_12 {
 public:
     void *addr80() __asm__("FUN_08d09430");
-    void noop() __asm__("FUN_08d09442");
 
 private:
     int m_pad0[20];
@@ -673,10 +667,6 @@ void SMapviewerData::noop()
 {
 }
 
-void SMapviewerData_2::noop()
-{
-}
-
 void CGMapJVRendererBase::noop()
 {
 }
@@ -828,10 +818,6 @@ int CGSurfaceQnx::get12() const
 void *SMapviewerData_12::addr80()
 {
     return &m_80;
-}
-
-void SMapviewerData_12::noop()
-{
 }
 
 void *CGTextureRegion::addr4()

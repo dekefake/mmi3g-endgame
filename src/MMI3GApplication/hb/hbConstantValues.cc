@@ -129,3 +129,17 @@ int getValue32767()
 {
     return 32767;
 }
+
+int hbMostRole() __asm__("FUN_092176d8");
+
+int hbMostRole()
+{
+    return 0;
+}
+
+int hbMostInstanceId() __asm__("FUN_092176e8");
+
+int hbMostInstanceId()
+{
+    return 1;
+}

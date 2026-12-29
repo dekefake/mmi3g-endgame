@@ -155,3 +155,18 @@ int freeMemoryBlock(SMemoryBlock *block)
     closeBlock(&navDatabase->m_freeBlock);
     return error;
 }
+
+int getRootHandle(char *, int) __asm__("FUN_08e8becc");
+int isNavCdMissing(char *state) __asm__("FUN_08eb1770");
+
+int isNavCdMissing(char *state)
+{
+    return getRootHandle(state, 1);
+}
+
+int checkUpdate() __asm__("FUN_08ebbd6c");
+
+int checkUpdate()
+{
+    return -1;
+}

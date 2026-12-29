@@ -45,3 +45,10 @@ CLwtMarkDetail::~CLwtMarkDetail()
 CLwtAreaDetail::~CLwtAreaDetail()
 {
 }
+
+int getItemKind() __asm__("FUN_08f1e68c");
+
+int getItemKind()
+{
+    return 0;
+}

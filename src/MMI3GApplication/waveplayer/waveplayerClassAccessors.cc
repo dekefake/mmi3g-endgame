@@ -61,12 +61,6 @@ public:
     int value_2() const __asm__("FUN_0904ec34");
 };
 
-class CWaveplayerInterface_2 {
-public:
-    void noop() __asm__("FUN_0904eecc");
-    void noop_2() __asm__("FUN_0904eeda");
-};
-
 class CSGTimeNotificationAttributes {
 public:
     void reset0() __asm__("FUN_090509ce");
@@ -124,14 +118,6 @@ int CWaveplayerInterface::value() const
 int CWaveplayerInterface::value_2() const
 {
     return 0;
-}
-
-void CWaveplayerInterface_2::noop()
-{
-}
-
-void CWaveplayerInterface_2::noop_2()
-{
 }
 
 void CSGTimeNotificationAttributes::reset0()

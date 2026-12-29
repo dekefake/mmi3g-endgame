@@ -16,3 +16,9 @@ int tmcLastTime()
         time = s_data->m_lastTime;
     return time;
 }
+
+void tmcUnlockMessages() __asm__("FUN_0824fb40");
+
+void tmcUnlockMessages()
+{
+}

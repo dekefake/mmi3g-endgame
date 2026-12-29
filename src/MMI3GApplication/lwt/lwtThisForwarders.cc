@@ -30,16 +30,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f12ce8");
 };
 
-class CLwtBase_8 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_09382fc4");
-};
-
-class CLwtForwarder_8 : public CLwtBase_8 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09382ffc");
-};
-
 class CDetailHeadBase {
 public:
     int construct(int b, int c, int d) __asm__("FUN_08f1e5ec");
@@ -82,11 +72,6 @@ int CLwtForwarder_2::forward(int b, int c, int d)
 int CLwtForwarder_6::forward(int b, int c, int d)
 {
     return CLwtBase_6::call(b, c, d);
-}
-
-int CLwtForwarder_8::forward(int b, int c, int d)
-{
-    return CLwtBase_8::call(b, c, d);
 }
 
 int CLwtForwarder_9::forward(int b, int c, int d)

@@ -26,12 +26,6 @@ private:
     int m_92;
 };
 
-class SIrcData_2 {
-public:
-    int value() const __asm__("FUN_092176d8");
-    int value_2() const __asm__("FUN_092176e8");
-    int value_3() const __asm__("FUN_09217734");
-};
 void SIrcData::noop()
 {
 }
@@ -54,19 +48,4 @@ void *CRemoteControlDevice::addr92()
 int CRemoteControlDevice::value() const
 {
     return 227;
-}
-
-int SIrcData_2::value() const
-{
-    return 0;
-}
-
-int SIrcData_2::value_2() const
-{
-    return 1;
-}
-
-int SIrcData_2::value_3() const
-{
-    return 1;
 }

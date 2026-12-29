@@ -33,16 +33,6 @@ public:
     int call(int b, int unused, int d) __asm__("FUN_08084cfc");
 };
 
-class CHbService_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0807eebc");
-};
-
-class CHbWrap2_2 : public CHbService_2 {
-public:
-    int call(int b, int unused, int d) __asm__("FUN_08084d14");
-};
-
 class CHBMOSTControlProxy {
 public:
     int releaseProxy(int b, int c, int d) __asm__("FUN_080884f4");
@@ -123,16 +113,6 @@ public:
 };
 
 int applyCHbService_12(int stream, CHbService_12 *obj, int c, int d) __asm__("FUN_08df2730");
-class CHBDmsSqlProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_08f5f1a8");
-};
-
-class CHbWrap_2 : public CHBDmsSqlProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08f5f1f8");
-};
-
 class CDiagWrapper {
 public:
     int removeEntry(int b, int c, int d) __asm__("FUN_08fd84d4");
@@ -157,16 +137,6 @@ public:
 };
 
 int applyCHbService_15(int stream, CHbService_15 *obj, int c, int d) __asm__("FUN_0913cbe8");
-class CSPHDiagHMIAttribsProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_09175564");
-};
-
-class CHbWrap_3 : public CSPHDiagHMIAttribsProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_091755d0");
-};
-
 class CHbService_16 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0918065c");
@@ -179,16 +149,6 @@ public:
 };
 
 int applyCHbService_17(int stream, CHbService_17 *obj, int c, int d) __asm__("FUN_0918acec");
-class CSPHSDARSTunerEngineeringProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_091a3548");
-};
-
-class CHbWrap_4 : public CSPHSDARSTunerEngineeringProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_091a35c4");
-};
-
 class CHbService_18 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_091a56d0");
@@ -201,16 +161,6 @@ public:
 };
 
 int applyCHbService_19(int stream, CHbService_19 *obj, int c, int d) __asm__("FUN_091a5a54");
-class CSPHTunerAnnouncementProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_091bdac0");
-};
-
-class CHbWrap_5 : public CSPHTunerAnnouncementProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_091bdb58");
-};
-
 class CHbService_20 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0937163c");
@@ -224,11 +174,6 @@ public:
 int CHbWrap2::call(int b, int unused, int d)
 {
     return CHbService::invoke(b, 0, d);
-}
-
-int CHbWrap2_2::call(int b, int unused, int d)
-{
-    return CHbService_2::invoke(b, 0, d);
 }
 
 int CHbWrap::call(int unused, int c, int d)
@@ -296,11 +241,6 @@ int applyCHbService_12(int stream, CHbService_12 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int CHbWrap_2::call(int unused, int c, int d)
-{
-    return CHBDmsSqlProxy::releaseProxy(0, c, d);
-}
-
 int CHbHandle::invoke(int b, int c, int d)
 {
     return m_impl->removeEntry(b, c, d);
@@ -316,11 +256,6 @@ int applyCHbService_15(int stream, CHbService_15 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int CHbWrap_3::call(int unused, int c, int d)
-{
-    return CSPHDiagHMIAttribsProxy::releaseProxy(0, c, d);
-}
-
 int applyCHbService_16(int stream, CHbService_16 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
@@ -331,11 +266,6 @@ int applyCHbService_17(int stream, CHbService_17 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int CHbWrap_4::call(int unused, int c, int d)
-{
-    return CSPHSDARSTunerEngineeringProxy::releaseProxy(0, c, d);
-}
-
 int applyCHbService_18(int stream, CHbService_18 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
@@ -344,11 +274,6 @@ int applyCHbService_18(int stream, CHbService_18 *obj, int c, int d)
 int applyCHbService_19(int stream, CHbService_19 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
-}
-
-int CHbWrap_5::call(int unused, int c, int d)
-{
-    return CSPHTunerAnnouncementProxy::releaseProxy(0, c, d);
 }
 
 int CHbWrap_6::call(int unused, int c, int d)

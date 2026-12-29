@@ -260,3 +260,17 @@ SAreaList *openAreaMemory()
     }
     return &s_areaMemory->m_areas;
 }
+
+int getKdvBaseSize() __asm__("FUN_08ed5a44");
+
+int getKdvBaseSize()
+{
+    return 48;
+}
+
+int getKdvMainSize() __asm__("FUN_08ed5a54");
+
+int getKdvMainSize()
+{
+    return 1727784;
+}

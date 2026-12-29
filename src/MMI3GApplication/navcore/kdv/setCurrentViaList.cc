@@ -37,3 +37,16 @@ void setCurrentViaList(int list)
     kdvState()->m_viaList = number;
     saveKdvState();
 }
+
+int hasNode(const int *header, short node) __asm__("FUN_08ed0a64");
+
+int hasNode(const int *header, short node)
+{
+    return 0;
+}
+
+void saveTrips() __asm__("FUN_08ed0b0c");
+
+void saveTrips()
+{
+}
