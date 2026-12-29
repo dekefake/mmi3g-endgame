@@ -1677,6 +1677,11 @@
 8093eb70 cal_empty_command
 8093eb88 cal_fill_command
 8093ee00 aac_shift_samples
+8093ef24 aac_dequantize
+8093f3dc aac_scale_band
+8093f6c4 aac_scale_spectrum
+8093f740 aac_window
+80940068 aac_huffman_decode
 80940f58 aac_read_scale_factor
 809410a0 aac_tns_filter
 8094143c aac_tns_present
@@ -1688,6 +1693,8 @@
 80942628 aac_read_long_spectrum
 809428d8 aac_read_long_sections
 80942a7c aac_read_long_scale_factors
+80942bf0 aac_window_flat_stride
+80942f94 aac_window_flat
 80943580 aac_interleave
 8094364c aac_interleave_overlap
 80943768 aac_read_short_spectrum

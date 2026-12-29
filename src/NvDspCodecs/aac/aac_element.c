@@ -60,7 +60,7 @@ int aac_read_single_channel(AacBitBuffer *buffer, AacChannel **channels, AacElem
 
 void aac_decode_single_channel(AacChannel **channels, AacElement *element, const AacTables *tables)
 {
-    aac_shift_samples(channels[element->channel]->unknown_12, 1024, 3);
+    aac_shift_samples(channels[element->channel]->spectrum, AAC_FRAME_LINES, 3);
     aac_noise_apply(channels, element->channel, tables);
     aac_tns_apply(channels[element->channel], channels[element->channel]->ics.max_sfb, tables);
 }
@@ -108,7 +108,7 @@ void aac_decode_channel_pair(AacChannel **channels, const AacTables *tables)
     aac_apply_intensity(channels, aac_sfb_offsets(&channels[1]->ics, tables), aac_group_lengths(&channels[1]->ics),
                         aac_window_groups(&channels[1]->ics), channels[1]->ics.max_sfb, channels[0]->common_window);
     for (i = 0; i < AAC_CHANNELS; i++) {
-        aac_shift_samples(channels[i]->unknown_12, 1024, 3);
+        aac_shift_samples(channels[i]->spectrum, AAC_FRAME_LINES, 3);
         aac_noise_apply(channels, i, tables);
         aac_tns_apply(channels[i], channels[i]->ics.max_sfb, tables);
     }
