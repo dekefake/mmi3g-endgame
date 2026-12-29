@@ -25,8 +25,8 @@
 #include "h264_mb.h"
 
 #define COEFFICIENTS_PER_MB 384
-#define READ_LOCAL_UE() h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
-#define READ_LOCAL_SE() h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
+#define READ_LOCAL_UE() h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_UE, position, data)
+#define READ_LOCAL_SE() h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_SE, position, data)
 
 void *memset(void *data, int value, unsigned size);
 void h264bp_luma_dc_dequant(short *coefficients, int scale);

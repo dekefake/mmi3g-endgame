@@ -43,7 +43,7 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         deblock = decoder->deblock_infos + index;
         h264bp_init_deblock_params(deblock, slice, decoder->neighbours);
         position = bits->position;
-        mb_type = h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_UE, position, data);
+        mb_type = h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_UE, position, data);
         if (mb_type > MB_TYPES_I)
             h264bp_error(32, decoder);
         mb->mb_type = mb_type;

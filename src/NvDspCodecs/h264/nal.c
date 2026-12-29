@@ -62,10 +62,10 @@ int h264bp_decode_slice(int idr, unsigned char nal_ref_idc, H264Decoder *decoder
         h264bp_error(code, decoder); \
     } while (0)
 
-#define PPS_UE() h264bp_read_exp_golomb(offset, 0, &position, EXP_GOLOMB_UE, position, data)
-#define PPS_SE() h264bp_read_exp_golomb(offset, 0, &position, EXP_GOLOMB_SE, position, data)
-#define NEXT_UE() h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
-#define NEXT_SE() h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
+#define PPS_UE() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
+#define PPS_SE() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_SE, position, data)
+#define NEXT_UE() h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_UE, position, data)
+#define NEXT_SE() h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_SE, position, data)
 
 int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet *sps)
 {
@@ -211,21 +211,18 @@ int h264bp_parse_pps(H264Decoder *decoder, Bitstream *bits)
 {
     PictureParameterSet *pps;
     SequenceParameterSet *sps;
-    unsigned char id, sps_id, count, idc;
-    unsigned *data;
-    unsigned *offset;
-    unsigned position;
+    unsigned char id;
+    unsigned char num_ref_idx_l0, num_ref_idx_l1;
+    unsigned char sps_id, idc;
+    unsigned position = decoder->bits->position;
+    unsigned *data = decoder->bits->data;
 
-    data = decoder->bits->data;
-    position = decoder->bits->position;
-    offset = &decoder->bits->position;
     id = PPS_UE();
     if (id & 0xe0)
         h264bp_error(ERROR_INVALID_PARAMETER_SET, decoder);
     pps = &decoder->pps_table[id];
     pps->valid = 0;
     pps->pic_parameter_set_id = id;
-    offset = &decoder->bits->position;
     sps_id = PPS_UE();
     if (sps_id >= 32)
         return -1;
@@ -238,20 +235,17 @@ int h264bp_parse_pps(H264Decoder *decoder, Bitstream *bits)
         h264bp_error(ERROR_UNSUPPORTED_FEATURE, decoder);
     pps->pic_order_present_flag = h264bp_read_bit(bits);
 
-    offset = &decoder->bits->position;
-    position = *offset;
+    position = decoder->bits->position;
     pps->num_slice_groups = PPS_UE() + 1;
     h264bp_parse_slice_groups(decoder, pps, bits);
-    offset = &decoder->bits->position;
-    position = *offset;
-    count = PPS_UE() + 1;
-    pps->num_ref_idx_active[0] = count;
-    if (count > 32)
+    position = decoder->bits->position;
+    num_ref_idx_l0 = PPS_UE() + 1;
+    pps->num_ref_idx_active[0] = num_ref_idx_l0;
+    if (num_ref_idx_l0 > 32)
         h264bp_error(ERROR_REF_IDX_COUNT, decoder);
-    offset = &decoder->bits->position;
-    count = PPS_UE() + 1;
-    pps->num_ref_idx_active[1] = count;
-    if (count > 32)
+    num_ref_idx_l1 = PPS_UE() + 1;
+    pps->num_ref_idx_active[1] = num_ref_idx_l1;
+    if (num_ref_idx_l1 > 32)
         h264bp_error(ERROR_REF_IDX_COUNT, decoder);
     pps->weighted_pred_flag = h264bp_read_bit(bits);
     idc = h264bp_read_bits(bits, 2);
@@ -259,16 +253,13 @@ int h264bp_parse_pps(H264Decoder *decoder, Bitstream *bits)
     if (idc > 2)
         h264bp_error(ERROR_INVALID_PARAMETER_SET, decoder);
 
-    offset = &decoder->bits->position;
-    position = *offset;
+    position = decoder->bits->position;
     pps->pic_init_qp = PPS_SE() + 26;
     if (pps->pic_init_qp > 51)
         h264bp_error(ERROR_QP_RANGE, decoder);
-    offset = &decoder->bits->position;
     pps->pic_init_qs = PPS_SE() + 26;
     if (pps->pic_init_qs > 51)
         h264bp_error(ERROR_QP_RANGE, decoder);
-    offset = &decoder->bits->position;
     pps->chroma_qp_index_offset = PPS_SE();
     if (pps->chroma_qp_index_offset > 12)
         h264bp_error(ERROR_QP_RANGE, decoder);
