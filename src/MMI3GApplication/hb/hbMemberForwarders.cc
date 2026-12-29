@@ -118,36 +118,6 @@ private:
     CDisplayConfiguration m_target;
 };
 
-class CHbTarget_5 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b330");
-    char m_0;
-};
-
-class CHbForwarder_12 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b368");
-
-private:
-    int m_pad;
-    CHbTarget_5 m_target;
-};
-
-class CHbTarget_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b4d0");
-    char m_0;
-};
-
-class CHbForwarder_13 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b50c");
-
-private:
-    int m_pad;
-    CHbTarget_6 m_target;
-};
-
 class CMediaKeyPayload {
 public:
     CMediaKeyPayload &operator=(const CMediaKeyPayload &other) __asm__("FUN_08783d08");
@@ -228,16 +198,6 @@ SData3 &CHbForwarder_10::invoke(const SData3 &other)
 int CHbForwarder_11::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
-}
-
-int CHbForwarder_12::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CHbForwarder_13::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
 }
 
 CMediaKeyPayload &CHbForwarder_17::invoke(const CMediaKeyPayload &other)

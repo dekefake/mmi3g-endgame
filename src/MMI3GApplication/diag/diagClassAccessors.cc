@@ -281,15 +281,6 @@ private:
     int m_616;
 };
 
-class SDiagData_10 {
-public:
-    int get4() const __asm__("FUN_093a55a4");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CRBDiagRunnerBase {
 public:
     int get16() const __asm__("FUN_093a55b4");
@@ -572,11 +563,6 @@ void CTuneAdapterBase::set620(int value)
 void CDeadReckoningStatisticsObject6::set616(int value)
 {
     m_616 = value;
-}
-
-int SDiagData_10::get4() const
-{
-    return m_4;
 }
 
 int CRBDiagRunnerBase::get16() const

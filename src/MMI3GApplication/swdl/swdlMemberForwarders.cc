@@ -17,36 +17,6 @@ private:
     CSwdlTarget m_target;
 };
 
-class CSwdlTarget_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0863d7d4");
-    char m_0;
-};
-
-class CSwdlForwarder_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0863d80c");
-
-private:
-    int m_pad;
-    CSwdlTarget_3 m_target;
-};
-
-class CSwdlTarget_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b690");
-    char m_0;
-};
-
-class CSwdlForwarder_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0864b6ac");
-
-private:
-    int m_pad;
-    CSwdlTarget_4 m_target;
-};
-
 class CSwdlSortedStrings {
 public:
     CSwdlString &operator[](int i) __asm__("FUN_0860fb5c");
@@ -61,21 +31,6 @@ public:
 private:
     int m_pad;
     CSwdlSortedStrings m_target;
-};
-
-class CSwdlTarget_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086564ac");
-    char m_0;
-};
-
-class CSwdlForwarder_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086564e8");
-
-private:
-    int m_pad;
-    CSwdlTarget_6 m_target;
 };
 
 class CSwdlTarget_7 {
@@ -550,24 +505,9 @@ int CSwdlForwarder::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_3::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_4::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 CSwdlString &CSwdlForwarder_5::invoke(int i)
 {
     return m_target.operator[](i);
-}
-
-int CSwdlForwarder_6::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
 }
 
 int CSwdlForwarder_7::invoke(int b, int c, int d)

@@ -25,15 +25,6 @@ private:
     int m_0;
 };
 
-class SSwdlData_3 {
-public:
-    void *addr4() __asm__("FUN_0860ab00");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class CASWDLFileCopyThread {
 public:
     int get4() const __asm__("FUN_0863cb40");
@@ -443,11 +434,6 @@ int SSwdlData::value_4() const
 void CSPSwdlConfigNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *SSwdlData_3::addr4()
-{
-    return &m_4;
 }
 
 int CASWDLFileCopyThread::get4() const

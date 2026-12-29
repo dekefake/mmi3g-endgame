@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class SData11;
-
 class STwid;
 
 class CHRISegmentId;
@@ -22,22 +20,6 @@ public:
 private:
     int m_pad[38213];
     CNavTarget m_target;
-};
-
-class CScoutParameter {
-public:
-    int segment() const __asm__("FUN_0821d6e8");
-
-    char m_0;
-};
-
-class CNavForwarder_3 {
-public:
-    int invoke() __asm__("FUN_0820aadc");
-
-private:
-    int m_pad[2];
-    CScoutParameter m_target;
 };
 
 class CNavTarget_4 {
@@ -220,54 +202,6 @@ private:
     SotInitBuffer m_target;
 };
 
-class CTmcWayListenerMember1008 {
-public:
-    int get4() const __asm__("FUN_082bbc3c");
-
-    char m_0;
-};
-
-class CNavForwarder_17 {
-public:
-    int invoke() __asm__("FUN_082bbe4c");
-
-private:
-    int m_pad[252];
-    CTmcWayListenerMember1008 m_target;
-};
-
-class CRouteWay {
-public:
-    int getNumber() __asm__("FUN_08ecd500");
-
-    char m_0;
-};
-
-class CNavForwarder_18 {
-public:
-    int invoke() __asm__("FUN_082bbe84");
-
-private:
-    int m_pad[26];
-    CRouteWay m_target;
-};
-
-class CRGRPE {
-public:
-    int tmcReadDelays(SData11 *value) __asm__("FUN_082bbca8");
-
-    char m_0;
-};
-
-class CNavForwarder_19 {
-public:
-    int invoke(SData11 *value) __asm__("FUN_082bbecc");
-
-private:
-    int m_pad[248];
-    CRGRPE m_target;
-};
-
 class CNavTarget_20 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082e8b58");
@@ -311,22 +245,6 @@ public:
 private:
     int m_pad[799];
     CNavTarget_25 m_target;
-};
-
-class CNavRISegmentInfoList {
-public:
-    void removeAll() __asm__("FUN_08e351a0");
-
-    char m_0;
-};
-
-class CNavForwarder_27 {
-public:
-    void invoke() __asm__("FUN_08e39308");
-
-private:
-    int m_pad;
-    CNavRISegmentInfoList m_target;
 };
 
 class CNavTarget_28 {
@@ -394,11 +312,6 @@ int CNavForwarder::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_3::invoke()
-{
-    return m_target.segment();
-}
-
 int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -459,21 +372,6 @@ void SotNavigation_2::invoke(const void *source)
     m_target.initFrom(source);
 }
 
-int CNavForwarder_17::invoke()
-{
-    return m_target.get4();
-}
-
-int CNavForwarder_18::invoke()
-{
-    return m_target.getNumber();
-}
-
-int CNavForwarder_19::invoke(SData11 *value)
-{
-    return m_target.tmcReadDelays(value);
-}
-
 int CNavForwarder_21::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -487,11 +385,6 @@ int CSPHNavAudiNG3Impl::invoke(int b, int c, int d)
 int CSPHNavAudiNG3Impl_3::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-void CNavForwarder_27::invoke()
-{
-    m_target.removeAll();
 }
 
 int CGrammarConverter::invoke(int b, int c, int d)

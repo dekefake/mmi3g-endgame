@@ -18,13 +18,6 @@ struct SLwtTypedField {
     unsigned short m_1280;
 };
 
-struct SLwtState_3 {
-    void assign(int b, int c) __asm__("FUN_08f071aa");
-    int m_pad0;
-    int m_4;
-    int m_8;
-};
-
 struct SLwtState_5 {
     void assign(int b) __asm__("FUN_08f0ec1e");
     int m_0;
@@ -33,14 +26,6 @@ struct SLwtState_5 {
 struct SLwtState_6 {
     void assign() __asm__("FUN_08f12cd4");
     int m_0;
-};
-
-struct SLwtState_7 {
-    void assign(int b) __asm__("FUN_08f1c19a");
-    int m_0;
-    int m_4;
-    int m_8;
-    short m_12;
 };
 
 struct SLwtState_8 {
@@ -65,12 +50,6 @@ unsigned short SLwtTypedField::get1280() const
     return m_1280;
 }
 
-void SLwtState_3::assign(int b, int c)
-{
-    m_8 = b;
-    m_4 = c;
-}
-
 void SLwtState_5::assign(int b)
 {
     m_0 = b;
@@ -79,14 +58,6 @@ void SLwtState_5::assign(int b)
 void SLwtState_6::assign()
 {
     m_0 = 0;
-}
-
-void SLwtState_7::assign(int b)
-{
-    m_0 = 0;
-    m_4 = b;
-    m_8 = 0;
-    m_12 = 0;
 }
 
 void SLwtState_8::assign(int b)

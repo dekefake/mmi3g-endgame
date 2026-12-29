@@ -244,15 +244,6 @@ private:
     int m_28;
 };
 
-class SMapviewerData_14 {
-public:
-    int get0() const __asm__("FUN_08d112e0");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class SMapviewerElement12 {
 public:
     void noop() __asm__("FUN_08d13188");
@@ -460,15 +451,6 @@ private:
     int m_472;
 };
 
-class SMapviewerData_28 {
-public:
-    int get40() const __asm__("FUN_092f2408");
-
-private:
-    int m_pad0[10];
-    int m_40;
-};
-
 class CGGRStripList {
 public:
     int get28() const __asm__("FUN_092f30e8");
@@ -523,15 +505,6 @@ private:
 class CGGRImageInstanceGroup {
 public:
     void reset40() __asm__("FUN_0931ec1e");
-
-private:
-    int m_pad0[10];
-    int m_40;
-};
-
-class SMapviewerData_32 {
-public:
-    int get40() const __asm__("FUN_09320bb8");
 
 private:
     int m_pad0[10];
@@ -926,11 +899,6 @@ void CGImage::set28(int value)
     m_28 = value;
 }
 
-int SMapviewerData_14::get0() const
-{
-    return m_0;
-}
-
 void SMapviewerElement12::noop()
 {
 }
@@ -1130,11 +1098,6 @@ void CGGlobeRenderer::set472(int value)
     m_472 = value;
 }
 
-int SMapviewerData_28::get40() const
-{
-    return m_40;
-}
-
 int CGGRStripList::get28() const
 {
     return m_28;
@@ -1189,11 +1152,6 @@ int CG2DGroupMapObjectBaseData::get40() const
 void CGGRImageInstanceGroup::reset40()
 {
     m_40 = 0;
-}
-
-int SMapviewerData_32::get40() const
-{
-    return m_40;
 }
 
 void CGGRMapFillStyle::noop()

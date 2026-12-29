@@ -20,16 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_081c42bc");
 };
 
-class CNavNosibBase_2 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_081c42bc");
-};
-
-class CNavNosibForwarder_3 : public CNavNosibBase_2 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_081c42d4");
-};
-
 class CDTCPJobList {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_0805f374");
@@ -58,21 +48,6 @@ public:
 class CNavNosibForwarder_8 : public CSNavDialogueCurrentLDData3 {
 public:
     void forward(int b, int c, int d) __asm__("FUN_08db70d0");
-};
-
-class CNavNosibForwarder_15 : public CSNavDialogueCurrentLDData3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08db8790");
-};
-
-class CNavNosibForwarder_18 : public CSNavDialogueCurrentLDData3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08db8838");
-};
-
-class CNavNosibForwarder_25 : public CSNavDialogueCurrentLDData3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08db8a90");
 };
 
 class CNavNosibForwarder_27 : public CSNavDialogueCurrentLDData3 {
@@ -120,11 +95,6 @@ void CNavNosibForwarder_2::forward(int b, int c, int d)
     CNavNosibBase::call(b, c, d);
 }
 
-void CNavNosibForwarder_3::forward(int b, int c, int d)
-{
-    CNavNosibBase_2::call(b, c, d);
-}
-
 void CNavNosibForwarder_6::forward(int b, int c, int d)
 {
     CDTCPJobList::destroy(b, c, d);
@@ -136,21 +106,6 @@ void CNavNosibForwarder_7::forward(int b, int c, int d)
 }
 
 void CNavNosibForwarder_8::forward(int b, int c, int d)
-{
-    CSNavDialogueCurrentLDData3::destroy(b, c, d);
-}
-
-void CNavNosibForwarder_15::forward(int b, int c, int d)
-{
-    CSNavDialogueCurrentLDData3::destroy(b, c, d);
-}
-
-void CNavNosibForwarder_18::forward(int b, int c, int d)
-{
-    CSNavDialogueCurrentLDData3::destroy(b, c, d);
-}
-
-void CNavNosibForwarder_25::forward(int b, int c, int d)
 {
     CSNavDialogueCurrentLDData3::destroy(b, c, d);
 }

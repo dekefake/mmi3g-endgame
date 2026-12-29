@@ -490,6 +490,10 @@ public:
     CNavExSpeechTranslateListLogdevFunction &speechTranslateList() __asm__("FUN_081a94a4");
     CNavExSelectionCriteriaDescriptionLogdevFunction &selectionCriteriaDescription() __asm__("FUN_081a8c54");
     CNavExValueListStatusLogdevFunction &valueListStatus() __asm__("FUN_081a8cf4");
+
+private:
+    int m_pad0[13561];
+    CNavExTrackpointDataLogdevFunction m_trackpointData;
 };
 
 #endif
