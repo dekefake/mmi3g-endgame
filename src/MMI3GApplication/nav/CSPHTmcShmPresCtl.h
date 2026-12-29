@@ -304,6 +304,7 @@ public:
     void dumpState() __asm__("FUN_085ac430");
 
 private:
+    static int setMessageReductionConsole() __asm__("FUN_085ac7fc");
     void updateWindow(const int windowId) __asm__("FUN_085ac9dc");
     void receiveWindow(const CTmcEventList &events, int msgIndex, const int msgId, unsigned windowId, const int &totalEvents) __asm__("FUN_085af334");
     void sendTmcCommand(CTmcCommand *command) __asm__("FUN_085abd78");
@@ -315,8 +316,8 @@ private:
     int m_maxMessages;
     int m_minMessages;
     int m_updateDelay;
-    int m_1108;
-    int m_1112;
+    int m_delayFactor;
+    int m_delayDivisor;
     CTmcWndProxy *m_windowOne;
     CTmcWndProxy *m_windowTwo;
     CTmcWndProxy *m_windowThree;

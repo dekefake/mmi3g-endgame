@@ -256,7 +256,7 @@ CSPHTmcShmPresCtl::~CSPHTmcShmPresCtl()
 CSPHTmcShmPresCtl::CSPHTmcShmPresCtl()
     : CSGTmcWndCmdClientBase((void *)sTmcShmDevCtrl), CSGNavClientBase((void *)sNavDevCtrl),
       CSPHPersistenceClientBase((void *)sPersistencePresCtrl), CSPHSDARSTunerClientBase((void *)sSdarsTunerPresCtrl),
-      CSGTmcCmdCtrlClientBase((void *)sTmcShmDevCtrl), m_maxMessages(1000), m_minMessages(500), m_updateDelay(20000), m_1108(8), m_1112(10),
+      CSGTmcCmdCtrlClientBase((void *)sTmcShmDevCtrl), m_maxMessages(1000), m_minMessages(500), m_updateDelay(20000), m_delayFactor(8), m_delayDivisor(10),
       m_windowOne(CTmcWndProxy::createProxy(sTmcWndOne)), m_windowTwo(CTmcWndProxy::createProxy(sTmcWndTwo)),
       m_windowThree(CTmcWndProxy::createProxy(sTmcWndThree)), m_windowOnRoute(CTmcWndProxy::createProxy(sTmcWndOnRoute)),
       m_windowXUrgent(CTmcWndProxy::createProxy(sTmcWndXUrgent)), m_siriusState(1), m_siriusAvailable(1), m_updateInterval(200000),
