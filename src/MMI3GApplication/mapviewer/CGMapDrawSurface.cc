@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memset=0x0804b7cc _ZN16CGMapDrawSurfaceC1ERK15CGMapProjectionRK20CGMapVisibleTileListiP13CGMapRendereriRK13CGCarPositionP17CGMapTileListenerP17CGMapAreaListeneriiiiiiiiiRK13CGMapPositioni=0x093396b8 _ZN18CGProjectionCameraC1ERKS_=0x08d30ae8 _ZN20CGProjectionViewportC1ERKS_=0x08121ba0 _ZN20CGMapVisibleTileListC1ERKS_=0x093392c0 _ZN16CGDrawObjectListC1Ev=0x092d2da8 _ZN17CGDrawSegmentListC1Ei=0x09338b68 _ZN20CGDrawTileObjectListC1Ev=0x09338bd0 _ZN15CGDrawPlaceListC1Ei=0x092818ac _ZN16CGDrawTargetListC1Ei=0x09281754 _ZN14CGDrawPoiStateC1Ev=0x080d2cc8 _ZN17CGDrawTilePointerC1Ev=0x0925a5d0 */
 #define CGMAPPOSITION_MEMBER_COPY
 #include "CGMapProjection.h"

@@ -30,18 +30,11 @@ code is QNX GCC 2.95 `-O1 -fno-function-cse -fno-delayed-branch`; each cobjects 
 ## io-media-nvidia
 
 QNX's io-media with Harman's nVidia graph and filter code, C++.
-All code and data are built from source except the spans in `layout/io-media-nvidia.stock`, which the build copies from the
-firmware file: the DSP image and the CSS keys stay there for good, 2,389 bytes of exception tables are open
-(`research/io-media-nvidia.md`, "Read from the firmware file").
+All code, exception tables and data are built from source except the three spans in `layout/io-media-nvidia.stock`, which the build copies from the
+firmware file: the DSP image and the CSS keys stay there for good (`research/io-media-nvidia.md`, "Read from the firmware file").
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
-## pci-sh7785
-
-The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m4a -O2 -fomit-frame-pointer`, behind
-the asm-first link (ld 2.16.1, `hashorder split`); QNX's static slog object (`slog-1.17-nopic.s`) is linked behind
-`libc.so.2`. Left in asm: `scan_device` and the message handler `0x08047a80`, whose C waits for the `movua.l`
-pattern (`research/pci-sh7785.md`).
 
 ## Out of scope
 

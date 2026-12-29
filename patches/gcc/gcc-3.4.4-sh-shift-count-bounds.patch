@@ -1,0 +1,29 @@
+--- a/gcc/config/sh/sh.c
++++ b/gcc/config/sh/sh.c
+@@ -1463,7 +1463,7 @@
+ shift_insns_rtx (rtx insn)
+ {
+   rtx set_src = SET_SRC (XVECEXP (PATTERN (insn), 0, 0));
+-  int shift_count = INTVAL (XEXP (set_src, 1));
++  int shift_count = INTVAL (XEXP (set_src, 1)) & 31;
+   enum rtx_code shift_code = GET_CODE (set_src);
+ 
+   switch (shift_code)
+@@ -1502,7 +1502,7 @@
+   if (GET_CODE (XEXP (x, 1)) != CONST_INT)
+     return SH_DYNAMIC_SHIFT_COST;
+ 
+-  value = INTVAL (XEXP (x, 1));
++  value = INTVAL (XEXP (x, 1)) & 31;
+ 
+   /* Otherwise, return the true cost in instructions.  */
+   if (GET_CODE (x) == ASHIFTRT)
+@@ -1956,7 +1956,7 @@
+ int
+ sh_dynamicalize_shift_p (rtx count)
+ {
+-  return shift_insns[INTVAL (count)] > 1 + SH_DYNAMIC_SHIFT_COST;
++  return shift_insns[INTVAL (count) & 31] > 1 + SH_DYNAMIC_SHIFT_COST;
+ }
+ 
+ /* Try to find a good way to implement the combiner pattern

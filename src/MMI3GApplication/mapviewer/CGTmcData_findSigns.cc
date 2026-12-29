@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CGTmcMessageCodesC1Ev=0x0806244c _ZN17CGTmcMessageCodesC1Ei=0x0806b5d4 _ZN17CGTmcMessageCodesD1Ev=0x080624a4 _ZN17CGTmcMessageRulesC1Ev=0x08074368 _ZN17CGTmcMessageRulesD1Ev=0x08052f5c _ZN12CGTmcMessageC1Ev=0x09349b18 _ZN12CGTmcMessageC1ERK15CGTmcEventPointPKtiij=0x09349b4c _ZN18CGTmcMessageRatingC1Ev=0x0934cf5c _ZN18CGTmcMessageRatingD1Ev=0x0934cf74 _ZN17CGTmcRatedMessageC1ERKhRK12CGTmcMessage=0x09349d80 _ZN17CGTmcRatedMessageD1Ev=0x09349dcc */
 #include "CGTmcData.h"
 #include "CHBTrace.h"

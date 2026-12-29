@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 memcpy=0x08049910 sprintf=0x0804bf58 strerror=0x080491bc __get_errno_ptr=0x0804acc0 pthread_attr_init=0x08049210 pthread_attr_setinheritsched=0x0804aa58 pthread_attr_setschedpolicy=0x0804caf0 pthread_attr_getschedparam=0x0804d164 pthread_attr_setschedparam=0x0804ce8c pthread_create=0x0804914c ipcOpen=0x093bd108 ipcRead=0x093bd184 ipcWrite=0x093bd30c ipcWaitException=0x093bd510 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBIpcProtocol.h"
 #include "CHBTrace.h"

@@ -51,7 +51,7 @@ struct smlc_mapItem *smlc_AddMapItem(struct smlc_mapSrc *s)
     else
         uri = &s->src->uri;
     m = &smlc_map;
-    { register int k __asm__ ("r13"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (uri) : "r" (k)); }
+    { register int k __asm__ ("r13"); __asm__ ("" : "+r" (uri) : "r" (k)); }
     if (wbxml_ArenaGrow((struct wbxml_arena *)m->arena, ((uri->len + 3) & ~3) + 44) == 0)
         return 0;
     it = wbxml_ArenaAllocLink((struct wbxml_arena *)m->arena, 36, &m->arena->items);

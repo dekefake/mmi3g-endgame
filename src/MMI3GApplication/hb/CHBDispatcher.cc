@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBEventListC1Ev=0x08094c54 _ZN8CHBMutexC1Ev=0x08081b74 _ZN15CHBEventTargetsC1Ev=0x08076e90 _ZN13CHBDispatcherC1Ev=0x08076d10 __movstrSI12_i4=0x0804d180 */
 #pragma interface
 

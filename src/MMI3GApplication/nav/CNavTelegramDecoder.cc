@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _Znaj=0x0807e760 _Znwj=0x0807e738 _ZN17CNavTelegramStoreC1EPcii=0x09387aac _ZN19CNavTelegramDecoderC1Ev=0x09387d70 */
 extern "C" void *memset(void *target, int value, unsigned size);
 

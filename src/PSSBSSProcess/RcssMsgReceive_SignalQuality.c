@@ -26,7 +26,7 @@ int RcssMsgReceive_SignalQuality(struct RcssSrv *s, void *msg)
         }
         if (ok == 0)
             return 0;
-        { register int k __asm__ ("r1"); __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
+        { register int k __asm__ ("r1"); __asm__ ("" : : "r" (k)); }
         grc = s->grc;
         grc->data.ber = *ber;
         grc->data.rssi = *rssi;

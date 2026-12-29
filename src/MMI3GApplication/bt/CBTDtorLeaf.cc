@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R09521c78[] __asm__("d_09521c78");
 void P08487834(int) __asm__("FUN_08487834");

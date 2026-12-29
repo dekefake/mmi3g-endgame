@@ -1,5 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI9dsp_ifcmdEC1Ej=FUN_08142900,_ZN8hc_QueueI9dsp_ifcmdED1Ev=FUN_08142a80 -lsda=FUN_08142900=0837c466,FUN_08142a80=0837c470 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI9dsp_ifcmdEC1Ej=FUN_08142900,_ZN8hc_QueueI9dsp_ifcmdED1Ev=FUN_08142a80 -lsda=FUN_08142900=0837c466,FUN_08142a80=0837c470,_ZN8CNvTrace5TraceE12NvTraceLevelPKc17__builtin_va_list=0837c478 */
 /* asmtree-syms: _ZdaPv=0x08045984 atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc */
+#include "nv_trace_lsda.h"
 extern "C" int atexit(void (*f)(void));
 extern "C" void _ZdaPv(void *p);
 

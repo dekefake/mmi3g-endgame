@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 #include "shell.h"
 
 extern const char s_09728b84[] __asm__("s_09728b84");

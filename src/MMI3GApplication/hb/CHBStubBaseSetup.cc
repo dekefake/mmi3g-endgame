@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CHBThreadAgentC2Ev=0x08073b84 _ZN14CHBThreadAgentD2Ev=0x08073ba8 _ZN17CHBStubClientListC1Eii=0x0806ed0c _ZN17CHBNotifierIdListC1Ev=0x0806f11c _ZTV11CHBStubBase=0x093d4a90 _ZN11CHBStubBaseC1EPKci=0x0806f134 */
 #pragma interface
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

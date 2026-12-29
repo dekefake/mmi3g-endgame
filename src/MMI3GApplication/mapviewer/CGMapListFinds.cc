@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZNK9CGMapListI15CGRoutePositionE8findLastERKS0_=0x0933f2f8 _ZNK9CGMapListI19CGSurfaceTextureKeyE8findLastERKS0_=0x093485a4 */
 struct CGRoutePosition {
     int operator==(const CGRoutePosition &other) const

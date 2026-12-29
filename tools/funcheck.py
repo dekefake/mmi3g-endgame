@@ -51,7 +51,7 @@ def compile_(src, tmp):
     t = open(src).read()
     m = re.search(r"^/\* (?:asmtree-)?cflags: (.*) \*/$", t, re.M)
     fl = m.group(1).split() if m else DEFAULT
-    g = os.environ["GCC_3_3_5"] + "/gcc"
+    g = os.environ["GCC_3_4_4"] + "/gcc"
     if fl and fl[0] == "-gcc=3.4":
         g = os.environ["GCC_3_4_4"] + "/gcc"
     fl = [f for f in fl if not f.startswith("-gcc=") and f != "-nopad"]

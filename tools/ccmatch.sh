@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
-usage="usage: ccmatch.sh [-g 3.3|3.4|q3.3|2.95|nto2.95] [-b binary] [-d function]... [-v] <source.c> <address> [cflags...]
+usage="usage: ccmatch.sh [-g 3.4|q3.3|2.95|nto2.95] [-b binary] [-d function]... [-v] <source.c> <address> [cflags...]
 Compiles source.c with function sections and compares each function, in source order, with the firmware binary
 (a component with layout/<binary>.bodies, default PSSBSSProcess) starting at address (hex). Default compiler: the
-patched GCC 3.3.5; cflags default to the Harman set."
+patched GCC 3.4.4; cflags default to the Harman set."
 root=$(cd "$(dirname "$0")/.." && pwd)
 if ! command -v sh4-unknown-linux-gnu-objcopy >/dev/null; then
     exec nix develop "$root" -c bash "$0" "$@"
 fi
-gcc=3.3
+gcc=3.4
 bin=PSSBSSProcess
 dis=()
 verbose=
@@ -27,7 +27,6 @@ src=$1 addr=$2
 shift 2
 [ $# -gt 0 ] || set -- -Os -fno-reorder-blocks -fno-regmove
 case $gcc in
-    3.3) G=$GCC_3_3_5/gcc ;;
     3.4) G=$GCC_3_4_4/gcc ;;
     q3.3) G=$GCC_3_3_QNX/gcc ;;
     2.95) G=$GCC_2_95_3/gcc ;;

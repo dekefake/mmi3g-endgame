@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CVideoRectC1Ev=0x0842f0b0 _ZN10CVideoRectD1Ev=0x0842f0da _ZN14CVideoWatchdogC1Ev=0x0842f0e8 _ZN14CVideoWatchdogD1Ev=0x0842f108 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 #include "CVideoChannel.h"
 

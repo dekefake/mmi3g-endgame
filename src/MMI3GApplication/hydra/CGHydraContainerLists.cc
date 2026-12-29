@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN7CHBListI17SGSingleContainerE6removeEii=0x08c8e2ac _ZN7CHBListI18SGContainerElementE6removeEii=0x08c8f248 _ZN7CHBListI7SGPointE6removeEii=0x08c8f1e4 _ZN7CHBListI18SGContainerElementE6insertEiiPKS0_=0x08c8f5d4 _Z10hbListCopyI18SGContainerElementEvPT_PKS1_i=0x08c87f28 _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGHydraInterface.h"

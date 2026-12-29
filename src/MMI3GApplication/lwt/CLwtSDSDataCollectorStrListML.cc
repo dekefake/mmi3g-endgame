@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN27CLwtSDSDataCollectorStrListC2EiPKcP22CISLitDatabaseIteratorii=0x08f21818 _ZTV29CLwtSDSDataCollectorStrListML=0x09921c9c _ZN29CLwtSDSDataCollectorStrListMLC1EiPKcP22CISLitDatabaseIteratorii=0x08f2168c __udivsi3_i4=0x0804a33c */
 #include "CLwtSDSDataCollectorStrList.h"
 #include "lwtTracing.h"

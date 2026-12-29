@@ -11,11 +11,11 @@ int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatc
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_GetBssDunResultID(const char *s, int *out) __asm__("FUN_0814980c");
-int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, struct BssDunConnect_resp *resp) __asm__("FUN_08147e9c");
+int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08147e9c");
 
-int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, struct BssDunConnect_resp *resp)
+int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct BssDunConnect_resp *resp = pData;
     int ret = 0;
     const char *ident;
     int *handle;
@@ -26,8 +26,9 @@ int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, struct BssDunConnect_resp
     maxWrite = 0;
     ident = 0;
     handle = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -58,8 +59,7 @@ int sPCtrl_BssDunConnect_respDataDecompFunc(void *gcf, struct BssDunConnect_resp
             resp->handle = *handle;
             resp->maxRead = *maxRead;
             resp->maxWrite = *maxWrite;
-            asm volatile ("" : : "r" (busy));
-        }
+}
     }
     return ret;
 }

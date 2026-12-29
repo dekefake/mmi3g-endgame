@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN17CHBMOSTDeviceListC1Ev=0x080631c8 _ZN17CHBMOSTDeviceListD1Ev=0x0806318c _ZN13CHBMOSTDeviceC1Eitti=0x08063ac0 _ZN13CHBMOSTDeviceD1Ev=0x08063ade _ZN16CHBFunctionEventC1Eittix=0x0809a89c _ZN16CHBFunctionEventD1Ev=0x0809a928 _ZN13CHBDeviceBaseC2EhhP15CHBEventHandlerii=0x0808fc4c _ZTV13CHBDeviceBase=0x093d74ac _ZN13CHBClientListC1Eii=0x0808e9f4 _ZN20CHBClientFunctionMapC1Ev=0x0808f360 _ZN17CHBClientProxyMapC1Ev=0x0808f488 _ZN16CHBClientDevicesC1Ev=0x0808f408 _ZN16CHBClientStreamsC1Ev=0x0808f508 */
 #include "CHBMOSTFunctionBlock.h"
 

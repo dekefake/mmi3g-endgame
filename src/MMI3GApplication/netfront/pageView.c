@@ -178,3 +178,19 @@ void clipToStyle(struct itemRect *rect, struct clipParent *parent, struct clipSt
     if (isRectEmpty(rect))
         setItemRect(rect, 0, 0, 0, 0);
 }
+
+struct pageFlushObj { char p[568]; int gfx; };
+
+int pageCheckHigh(struct pageFlushObj *page) __asm__("FUN_08b0146e");
+int pageCheckLow(struct pageFlushObj *page) __asm__("FUN_08b014d0");
+void pageApplyFlags(int gfx, int flags, int mode) __asm__("FUN_08a3fb24");
+void pageFlushFlags(struct pageFlushObj *page, int flags) __asm__("FUN_08b01554");
+void pageFlushFlags(struct pageFlushObj *page, int flags)
+{
+    if ((flags & 0x100) && pageCheckHigh(page))
+        flags &= ~0x100;
+    if ((flags & 0x80) && pageCheckLow(page))
+        flags &= ~0x80;
+    if (flags)
+        pageApplyFlags(page->gfx, flags, 1);
+}

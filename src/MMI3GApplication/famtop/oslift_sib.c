@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fdelayed-branch */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 extern char d_09a0f97c[];
 extern char d_09d8d7f8[];

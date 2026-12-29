@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 #include "shell.h"
 
 int Shell_filterEvent(struct Shell *shell, int event, struct ShellEvent *data) __asm__("FUN_089faf08");

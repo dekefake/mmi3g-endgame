@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1Ej=0x08079034 _ZN9CHBStringD1Ev=0x08077774 _ZplRK9CHBStringS1_=0x0806a180 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN12CGrammarFileC1ERK9CHBStringi=0x08e5b6d8 _ZN12CGrammarFileD1Ev=0x08e5b730 _ZN16CGrammarCompilerC1Ev=0x08e5ba3c _ZN16CGrammarCompilerD1Ev=0x08e5ba68 _ZN14CGrammarReaderC1ER12CGrammarFileR16CGrammarCompiler=0x08e5cf34 _ZN14CGrammarReaderD1Ev=0x08e5cf08 _ZN15CGrammarVersionD1Ev=0x08084da2 strncpy=0x0804b1ac strcpy=0x08048cd0 */
 #define CHBSTRING_CAPACITY_CTOR
 #include "CHBString.h"

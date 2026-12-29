@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN11CFrozenNodeD1Ev=0x08e76a7c _ZN12CTraversorIdD1Ev=0x08e66464 _ZN13CTraversorSetD0Ev=0x08e77c58 _ZN14CTraversorListD1Ev=0x08e77c24 _ZN14CTraversorBaseD2Ev=0x08e77bf0 _ZTV13CTraversorSet=0x0986f0a0 _ZThn8_N13CTraversorSetD0Ev=0x08e77c4c */
 void operator delete(void *p);
 

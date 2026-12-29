@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
 /* asmtree-syms: _Znwj=0x0807e738 memset=0x0804b7cc _ZN16CCdmJobTableBaseC2Ev=0x08e8cbe8 _ZN12CCdmJobTableC1Ev=0x08e8cbf8 */
 enum { JobCount = 10 };
 

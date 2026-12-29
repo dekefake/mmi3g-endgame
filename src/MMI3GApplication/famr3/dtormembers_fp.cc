@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9B084fa938D2Ev=0x080ab768 _ZN11M084fa938_0D1Ev=0x0809cfb4 _ZN11M084fa938_1D1Ev=0x0809b908 _ZN9X084fa938D0Ev=0x084fa938 _ZTV9X084fa938=0x09545218 _ZdlPv=0x0807e414 */
 struct P084fa938 { virtual ~P084fa938(); char p[136]; };
 struct Q084fa938 { virtual void q(); };

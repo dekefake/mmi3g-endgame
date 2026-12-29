@@ -1406,7 +1406,6 @@ int uartOpen(UartCallback callback)
     register int pz asm("r2");
     register int busy asm("r13");
 
-    asm ("" : "=r" (busy));
     txCount = txOffset = 0;
     pz = 0;
     uartCallback = callback;

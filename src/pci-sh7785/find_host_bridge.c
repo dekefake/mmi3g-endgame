@@ -1,10 +1,10 @@
 #include "server.h"
 
-extern uint32_t pci_host_class __asm__("d_080520a4");
-extern int pci_nhost_bridges __asm__("d_08052458");
-extern int configure_bridge(uint8_t bus, uint8_t devfn, uint8_t secbus) __asm__("FUN_080443e0");
-extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn) __asm__("FUN_080459a0");
-extern int setup_pci2pci_bridges(uint8_t bus) __asm__("FUN_080464c0");
+extern uint32_t pci_host_class;
+extern int pci_nhost_bridges;
+extern int configure_bridge(uint8_t bus, uint8_t devfn, uint8_t secbus);
+extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn);
+extern int setup_pci2pci_bridges(uint8_t bus);
 
 int find_host_bridge(uint32_t class)
 {

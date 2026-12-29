@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9S092e3c60C1ERK9P092e3c60S2_=0x080bc2a0 _ZN9S092f9240C1ERK9P092f9240S2_=0x080bc2a0 _ZN9S0930842cC1ERK9P0930842cS2_=0x080bc2a0 _ZN9S0930e4acC1ERK9P0930e4acS2_=0x080bc2a0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 struct P092e3c60 { int x, y; P092e3c60(int a, int b) : x(a), y(b) {} };

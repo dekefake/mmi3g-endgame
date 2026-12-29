@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CDTCPPersistentDataC1EPv=0x08441a20 _ZTV19CDTCPPersistentData=0x0951aff0 _ZN20CDMSPersistentObjectC2EiRK7CEvTimeiiPv=0x085236bc _ZN7CEvTimeC1Eii=0x08084d62 _ZN7CEvTimeD1Ev=0x08084da2 _ZN13CHBByteBufferC1Ei=0x0807dc60 */
 #pragma interface
 

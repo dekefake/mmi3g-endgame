@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CHRINodeC2Ev=0x08217ae8 _ZN8CHRINodeD2Ev=0x08217b1c _ZTV8CHRITrip=0x0941e9ac _ZN15CHRITripSegmentC1Ev=0x08212c8c _ZN16CHRIChangeStatusC1Ev=0x08218f4c _ZdlPv=0x0807e414 _ZN8CHRITripC1Ev=0x0821356c _ZN8CHRITripD1Ev=0x08213c54 _ZN8CHRITripD0Ev=0x08213ca4 */
 #include "CHRINode.h"
 #include "navTrace.h"

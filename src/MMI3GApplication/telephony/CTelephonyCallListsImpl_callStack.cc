@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCallListEntryC1Ev=0x090758f8 _ZN14CCallListEntryC1ERKS_=0x090759b4 _ZN14CCallListEntryD1Ev=0x08985740 _ZN14CCallListQueueC1Ei=0x08988ff8 _ZN14CCallListIndexD2Ev=0x084bea9c _ZN23CTelephonyCallListsImpl15updateCallStackERK9CHBStringiS2_=0x0898a1c0 */
 #include "CHBTrace.h"
 #include "CHBString.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN9CGMapAreaC1ERK10CGMapPointS2_=0x080bc2a0 _ZN9CGMapAreaC1ERKS_=0x08121ba0 _ZN14CGManeuverPathC1Ev=0x08d5641c */
 struct CGMapPoint {
     CGMapPoint(int x, int y) : m_x(x), m_y(y) {}

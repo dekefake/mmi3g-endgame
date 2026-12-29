@@ -75,7 +75,6 @@ int utf8_to_utf16(const unsigned char *src, unsigned short *dst, int n)
     }
     if (0) {
 bad:
-        __asm__ volatile ("" : : : "r12");
         *start = 0;
         __asm__ volatile ("" : : : "r8", "r9", "r10", "r11", "r12", "r13", "r14");
 fail:

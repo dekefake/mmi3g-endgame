@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14AMPersistEntryD1Ev=0x0835cd58 _ZdaPv=0x0807e79c _ZGVZ9amNextBitPvjiE6s_bits=0x09cd9520 _ZZ9amNextBitPvjiE6s_bits=0x09cd9530 _ZN7AMGuardD1Ev=0x0837cfec _ZN8AMSourceC1Ev=0x0837d89c _ZGVZ16amSourceInstancevE5guard=0x09cd9528 _ZZ16amSourceInstancevE5guard=0x09cd9534 atexit=0x0804bfac __tcf_0=0x0837d028 */
 struct AMPersistEntry {
     ~AMPersistEntry();

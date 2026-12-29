@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN23CLwtPoiCategorieSpellerC1EP13CNavDataQueue=0x08f1adf4 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN24CLwtPoiCategorieIteratorC1EP16CLwtPoiCategoriePS1_i=0x08f1b344 _ZN24CLwtPoiCategorieIteratorD1Ev=0x08f1b364 _Znaj=0x0807e760 _ZdaPv=0x0807e79c strlen=0x0804cc08 atoi=0x0804c9d8 */
 #pragma interface
 

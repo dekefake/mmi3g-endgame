@@ -16,13 +16,15 @@ int DA_vcExport_Key_SOUND(struct DA_Instance *self, struct DA_vcProp *pData, str
     char *v3 = 0;
     char *v4 = 0;
 
-    ret = 1;
-    if (self != 0 && self->owner != 0) {
-        if (pData == 0) {
-            CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_SOUND(), invalid Ptr [pData].");
-        } else if (pParserObject == 0) {
-            __asm__ ("" : "+r" (ret));
-            ret = 1;
+    if (self == 0) {
+        ret = 1;
+    } else if (self->owner == 0) {
+        ret = 1;
+    } else if (pData == 0) {
+        ret = 1;
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_SOUND(), invalid Ptr [pData].");
+    } else if (pParserObject == 0) {
+        ret = 1;
             CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_SOUND(), invalid Ptr [pParserObject].");
         } else if ((ret = GCFStrArray_GetNumOfItems(pData->values, &num)) != 0
                    || (ret = GCFStrArray_GetNumOfItems(pData->params, &nparams)) != 0) {
@@ -119,7 +121,6 @@ int DA_vcExport_Key_SOUND(struct DA_Instance *self, struct DA_vcProp *pData, str
                     StarRec_PAL_strcat(buf, da_vcCrlf);
                 }
             }
-        }
     }
     return ret;
 }

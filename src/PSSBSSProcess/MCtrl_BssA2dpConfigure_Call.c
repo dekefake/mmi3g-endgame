@@ -40,8 +40,8 @@ void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("StarRec_PA
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
                                    void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
-int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, struct A2dpConfigure_req *req) __asm__("FUN_0822b928");
-int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, struct A2dpConfigure_resp *resp) __asm__("FUN_0822b9bc");
+int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822b928");
+int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822b9bc");
 int MCtrl_BssA2dpConfigure_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b808");
 
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
@@ -97,14 +97,13 @@ int MCtrl_BssA2dpConfigure_Call(struct MCtrl *m, struct MCtrl_inst *inst)
     return ret;
 }
 
-int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, struct A2dpConfigure_req *req)
+int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, void *pData)
 {
+    struct A2dpConfigure_req *req = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -119,20 +118,19 @@ int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, struct A2dpConfigure_
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpConfigure_callDataComposeFunc(), function call GCFStruct_AppendStringFV(feature) failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }
 
-int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, struct A2dpConfigure_resp *resp)
+int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct A2dpConfigure_resp *resp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *ident = 0;
     const char *reason = 0;
 
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -155,6 +153,5 @@ int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, struct A2dpConfigure_r
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpConfigure_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

@@ -31,7 +31,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetDunGWResultID(const char *name, int *out) __asm__("FUN_0814987c");
-int sPCtrl_DunGWClose_respDataDecompFunc(void *gcf, struct DunGWClose_resp *resp)
+int sPCtrl_DunGWClose_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_0814907c");
 int PCtrl_DunGWClose_Call(struct PCtrl *m, const char *pDunGWCompName) __asm__("FUN_08148f28");
 
@@ -85,15 +85,16 @@ int PCtrl_DunGWClose_Call(struct PCtrl *m, const char *pDunGWCompName)
     return ret;
 }
 
-int sPCtrl_DunGWClose_respDataDecompFunc(void *gcf, struct DunGWClose_resp *resp)
+int sPCtrl_DunGWClose_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct DunGWClose_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -108,6 +109,5 @@ int sPCtrl_DunGWClose_respDataDecompFunc(void *gcf, struct DunGWClose_resp *resp
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_DunGWClose_respDataDecompFunc(), function call PCtrl_GetDunGWResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

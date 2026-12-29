@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-builtin */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 memcpy=0x08049910 memmove=0x0804929c strlen=0x0804cc08 sprintf=0x0804bf58 fopen=0x0804b778 fprintf=0x0804a7f0 fclose=0x0804b98c printf=0x08048fc4 vsprintf=0x08048ffc __udivdi3_i4=0x0804c428 */
 #include "CHBTrace.h"
 #include "CDiagDataBlocks.h"

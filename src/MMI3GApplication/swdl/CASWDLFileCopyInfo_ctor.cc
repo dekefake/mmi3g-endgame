@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CASWDLFileCopyInfoC1Ev=0x08640b4c _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN7CHBListImEC1Ev=0x08073e7c _ZN7CHBListIiEC1Ev=0x08099b5c */
 #include "CASWDLFileCopyInfo.h"
 

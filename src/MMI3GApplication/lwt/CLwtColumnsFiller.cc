@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN8CGtmTextC1Ev=0x0821116c sscanf=0x0804b4d8 _ZN12CLimIteratorC1ERKS_=0x08efc3bc _ZN12CLimIteratorD1Ev=0x0820ed16 _ZN18CLwtColumnsVisitorC1ERK17CLwtColumnsFiller=0x08f0ec1e */
 #include "CLwtColumnsFiller.h"
 #include "CLim.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN12CISLitSearchC1EP14CISLitDatabase=0x08cd162c _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN22CISLitDatabaseIteratorC1EP14CISLitDatabase=0x08ccea40 _ZN17CISLitSearchEntryC1Ev=0x08cd1548 _ZN17CISLitIndexBufferC1Ev=0x08cdbeb0 _ZN12CISLitBufferC1Ev=0x08cdb7f0 memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 _ZN14CISLitLocationC1Eit=0x08c9e3b0 strcpy=0x08048cd0 */
 #include "CISLitSearch.h"
 

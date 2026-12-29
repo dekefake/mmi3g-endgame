@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 __sdivsi3_i4=0x08048e3c __udivsi3_i4=0x0804a33c _ZNK7CHBListI12CScreenPointEixEi=0x08d133ec */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGMapStyleOutline.h"

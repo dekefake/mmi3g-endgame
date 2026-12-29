@@ -1,4 +1,4 @@
-/* asmtree-cflags: -O2 -fno-reorder-blocks -falign-jumps=1 -falign-functions=1 */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 extern int a2dp_connectFailed;
 
 int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");

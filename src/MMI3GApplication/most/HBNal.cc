@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: ChannelCreate=0x0804ba18 ConnectAttach=0x0804b4a0 __get_errno_ptr=0x0804acc0 strerror=0x080491bc timer_create=0x08049408 timer_settime=0x0804d0d8 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN12CGNalMessageD1Ev=0x0808cdc0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "HBNal.h"
 #include "HBNalSys.h"

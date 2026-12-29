@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Z10hbListCopyI11CShortPointEvPT_PKS1_i=0x0926ac90 _ZN7CHBListI11CShortPointE7reserveEi=0x0926acec _ZN7CHBListI11CShortPointE6resizeEiRKS0_=0x0926ad94 _ZN7CHBListI11CShortPointE6insertEiiPKS0_=0x0926ae0c */
 #include "CHBList.h"
 #include "CShortPoint.h"

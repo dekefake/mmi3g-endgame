@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN17CLwtPoiResultListC1EP18CLwtPoiResultEntryPS1_tt=0x08f2b7b4 _ZN17CLwtPoiResultListD1Ev=0x08f2b7e0 _ZN18CLwtPoiResultEntryC1Ev=0x08f1fddc _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN20CLwtPoiEntryIteratorC1EP18CLwtPoiResultEntryPS1_i=0x08f25c08 _ZN20CLwtPoiEntryIteratorD1Ev=0x08f25c28 _Znaj=0x0807e760 _ZdaPv=0x0807e79c qsort=0x08049718 memcpy=0x08049910 sprintf=0x0804bf58 strlen=0x0804cc08 __movstrSI12_i4=0x0804d180 */
 #include "CISLitDecodeTree.h"
 #include "CLwtLitAccess.h"

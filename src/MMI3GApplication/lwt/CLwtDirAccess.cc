@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CLwtDirAccessC1Ev=0x08f1ffc0 memset=0x0804b7cc strncpy=0x0804b1ac strcmp=0x0804bcd4 opendir=0x0804ba88 readdir=0x08049f4c __get_errno_ptr=0x0804acc0 */
 #include "CLwtDirAccess.h"
 #include "lwtTracing.h"

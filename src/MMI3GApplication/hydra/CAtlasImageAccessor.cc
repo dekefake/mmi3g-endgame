@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN14CImageAccessorC2Ev=0x093c3064 _ZN14CImageAccessorD2Ev=0x093c3080 _ZTV19CAtlasImageAccessor=0x099f2880 _ZN19CAtlasImageAccessorC1ERK26SAtlasImageContainerHeader=0x0924a310 _ZN19CAtlasImageAccessorD1Ev=0x0924a338 _ZN19CAtlasImageAccessorD0Ev=0x0924a354 */
 #include "CAtlasImageAccessor.h"
 

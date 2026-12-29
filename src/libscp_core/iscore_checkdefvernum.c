@@ -33,17 +33,16 @@ int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, un
     ISCoreCd *cc = c;
     DefVer *v;
 
-    ret = 1;
     if (cc == NULL) {
+        ret = 1;
     } else if (n == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckDefVerNum(): invalid parameter.");
+        ret = 1;
     } else if (*n == 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (out == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (StarRec_PAL_MutexWait(cc->mutex) != 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckDefVerNum(): StarRec_PAL_MutexWait() failed.");

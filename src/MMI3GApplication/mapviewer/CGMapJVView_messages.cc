@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CGArrayReaderC1EPKvj=0x08d2f8f0 _ZN20CGDistanceToManeuverC1ERKS_=0x08345560 _ZN20CGDistanceToManeuverD1Ev=0x0834557e _ZNK7CHBListI10CGLaneDataEixEi=0x080c1678 _ZN8CHBTimer4stopEv=0x08094a38 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGMapJVView.h"

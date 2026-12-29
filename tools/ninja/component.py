@@ -14,7 +14,7 @@ from runtime import ABS, CRT, Runtime
 from sss import SpeechLibrary
 
 ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
-               "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5",
+               "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC",
                "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4", "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX",
                "QNX_INCLUDE", "QNX_SLOG", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
 PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm",
@@ -25,7 +25,7 @@ VARIABLES = {
     "java_env": "ANT_1_6_5_SRC=$ANT_1_6_5_SRC COMMONS_CODEC_1_3_SRC=$COMMONS_CODEC_1_3_SRC "
                 "SUN_JDK_1_4_2=$SUN_JDK_1_4_2 SUN_JDK_1_5_0=$SUN_JDK_1_5_0 PATH=\"$$(dirname $java):$$PATH\"",
 }
-COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_3_3_5", "q3.3": "GCC_3_3_QNX",
+COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "q3.3": "GCC_3_3_QNX",
              "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
 RULES = {
     "cc": ("$xgcc $flags -Wp,-MD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),

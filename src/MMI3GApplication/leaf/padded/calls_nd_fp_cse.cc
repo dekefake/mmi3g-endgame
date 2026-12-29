@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer -fno-rerun-cse-after-loop */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 int F4_FUN_08ad8ff8_08ad98a4(int, int, int, int) __asm__("FUN_08ad8ff8"); int FUN_08ad98a4(int a, int b, int c, int d) { int t1 = F4_FUN_08ad8ff8_08ad98a4(a, b, c, d); return t1; }
 void V5_FUN_08bd1278_08bd1384(int, int, int, int, int) __asm__("FUN_08bd1278"); void FUN_08bd1384(int a, int b, int c, int d) { V5_FUN_08bd1278_08bd1384(a, b, c, d, 146608960); }

@@ -85,12 +85,10 @@ int shm_get(int a, int b, int c, void *d, void **out)
     m.c = c;
     m.d = d;
     void **t = shm_tab[a];
-    __asm__("" : "+r"(d) : "r"(t));
     int r = ipc_send(((ShmEntry *)t[b])->conn, 1, &m, 40, reply, 16);
     if (reply[0] == 0)
         r = 0x80000000;
     void **t2 = shm_tab[a];
-    __asm__("" : "+r"(r) : "r"(t2));
     *out = ((ShmEntry *)t2[b])->map + c * 80;
     return r;
 }
@@ -105,7 +103,6 @@ int shm_put(int a, int b, int c)
     m.b = b;
     m.c = c;
     void **t = shm_tab[a];
-    __asm__("" : "+r"(c) : "r"(t));
     int r = ipc_send(((ShmEntry *)t[b])->conn, 3, &m, 40, reply, 16);
     if (reply[0] == 0)
         r = 0x80000000;
@@ -128,7 +125,6 @@ int shm_cmd(int a, int b, int c, void *d, int h, int e, int f, int g, int i, int
     *(void **)&m.g = (void *)g;
     *(void **)&m.i = (void *)i;
     void **t = shm_tab[a];
-    __asm__("" : "+r"(c) : "r"(t));
     int r = ipc_send(((ShmEntry *)t[b])->conn, 2, &m, 40, reply, 16);
     if (reply[0] == 0)
         r = 0x80000000;

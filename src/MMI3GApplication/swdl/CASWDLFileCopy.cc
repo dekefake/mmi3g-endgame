@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CSwdlSignalC1Eii=0x08c7b6b0 _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN12CSwdlTextCrcC1Ei=0x086c4c4c _ZN14CASWDLFileCopyC1ERiS0_S0_=0x0864d49c _ZN16CSwdlDirectIoMapC1Ev=0x0864d484 _ZN19CSwdlDirectIoBufferC1Ev=0x0864c48c _ZN24CASWDLFileCopyCheckpointC1Ev=0x0864c4ac _ZN7CHBListIhEC1Ev=0x08073e7c _ZN7CHBListImEixEi=0x0806baf8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV14CASWDLFileCopy=0x095b1a38 */
 #include "CASWDLFileCopy.h"
 #include "CASWDownloadCtrlDataContainer.h"

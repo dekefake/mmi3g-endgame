@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7gm_qcmdEC1Ej=FUN_0820bd80,_ZN8hc_QueueI6gm_qevEC1Ej=FUN_0820bee0 -lsda=FUN_0820bd80=0837e4e8,FUN_0820bee0=0837e4fa */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7gm_qcmdEC1Ej=FUN_0820bd80,_ZN8hc_QueueI6gm_qevEC1Ej=FUN_0820bee0 -lsda=FUN_0820bd80=0837e4e8,_ZN8hc_QueueI7gm_qcmdED1Ev=0837e4f2,FUN_0820bee0=0837e4fa,_ZN8hc_QueueI6gm_qevED1Ev=0837e504 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 
 struct hc_Mutex {
@@ -59,4 +59,6 @@ struct gm_qev {
 };
 
 template hc_Queue<gm_qcmd>::hc_Queue(unsigned n);
+template hc_Queue<gm_qcmd>::~hc_Queue();
 template hc_Queue<gm_qev>::hc_Queue(unsigned n);
+template hc_Queue<gm_qev>::~hc_Queue();

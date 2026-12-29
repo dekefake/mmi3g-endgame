@@ -36,7 +36,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetModemResultID(const char *name, int *out) __asm__("FUN_08149828");
-int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, struct ModemClose_resp *resp)
+int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_08148508");
 int PCtrl_ModemClose_Call(struct PCtrl *m, struct PCtrl_inst *pInstData) __asm__("FUN_081483ac");
 
@@ -90,15 +90,16 @@ int PCtrl_ModemClose_Call(struct PCtrl *m, struct PCtrl_inst *pInstData)
     return ret;
 }
 
-int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, struct ModemClose_resp *resp)
+int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct ModemClose_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -113,6 +114,5 @@ int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, struct ModemClose_resp *resp
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_ModemClose_respDataDecompFunc(), function call PCtrl_GetModemResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

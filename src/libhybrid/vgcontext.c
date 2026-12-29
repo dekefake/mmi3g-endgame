@@ -60,7 +60,6 @@ void vgiStateRelease(VGIState *st)
     if ((r = st->bind.read) != 0) {
         VGISurface *t = r;
 
-        __asm__ ("" : "+r" (t));
         if ((t->refs = r->refs - 1) == 0)
             st->bind.read->bound = 0;
         vgiImageRelease(t->image, 2);

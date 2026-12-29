@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memset */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CTmcRdsDriverC1Ev=0x0826abac _ZTV13CTmcRdsDriver=0x09430f8c _ZN12CTmcRdsQueueC1Ev=0x0826ab90 _ZN15CTmcCarResolverC1Ev=0x0826d3a8 memset=0x0804b7cc memcpy=0x08049910 memcmp=0x0804b44c __movstrSI12_i4=0x0804d180 */
 #pragma interface
 #include "CTmcRdsDriver.h"

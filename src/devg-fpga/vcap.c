@@ -71,7 +71,6 @@ void fpga_vcap_program(fpga_t *fpga)
     float scaleX, scaleY;
     unsigned source, start, control, size, end, max;
 
-    __asm__ ("" : "+r" (regs));
     field = props->field & 3;
     srcWidth = props->x2 - props->x1 + 1;
     enabled = fpga->vcapEnabled;
@@ -104,9 +103,6 @@ void fpga_vcap_program(fpga_t *fpga)
             maxY = 0;
             maxX = 0;
             scale = 0;
-            __asm__ ("" : : "r" (maxX), "r" (maxX));
-            __asm__ ("" : "+r" (endY));
-            __asm__ ("" : "+r" (scale));
         }
     }
     __asm__ ("" : "+m" (props->srcHeight));
@@ -115,7 +111,6 @@ void fpga_vcap_program(fpga_t *fpga)
     if (props->srcHeight < VCAP_INTERLACED_LINES)
         interlaced = 1;
 
-    __asm__ ("" : "+r" (maxX));
     source = (props->srcHeight & 0xfff) | (props->srcWidth & 0xfff) << 12 | field << 24;
     if (interlaced)
         source |= VCAP_INTERLACED;
@@ -124,7 +119,6 @@ void fpga_vcap_program(fpga_t *fpga)
         control |= VCAP_ENABLED;
 
     start = PACK12(startX, startY);
-    __asm__ ("" : "+r" (endY));
     if (scale)
         start |= VCAP_SCALE;
 

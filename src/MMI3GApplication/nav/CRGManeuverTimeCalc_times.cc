@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc abs=0x0804cdac _ZN14STimedManeuverC1Ev=0x0828b9c8 _ZN14STimedManeuverD1Ev=0x082c4844 */
 extern "C" void *memset(void *to, int value, unsigned int size);
 extern "C" int abs(int value);

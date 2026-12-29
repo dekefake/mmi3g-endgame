@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: abs=0x0804cdac memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN11SPassedWaysC1Ev=0x082c9408 _ZN11SPassedWaysD1Ev=0x082c8e1c _ZN6SPointC1ERK9SWayPoint=0x082c30bc _ZN11SRoundaboutC1EP6SCrossPK11SVectorInfoi=0x082ee14c _ZN11SRoundaboutD1Ev=0x082c9280 */
 #include "zfCounterWays.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9R08d660fcC1EPc=0x081b034c _ZN9R08d8e6d0C1EPc=0x08343194 _ZN9R08da4730C1EPc=0x08343194 _ZN9R08da5340C1EPc=0x08d65b88 _ZN9R08da7d68C1EPc=0x08343194 _ZN9R08da7dbcC1EPc=0x08343194 _ZN9R08e5b904C1EPc=0x08084d7e _ZN9R08e5b928C1EPc=0x08084d7e _ZN9R08e61ee8C1EPc=0x081212aa _ZN9R08e6675cC1EPc=0x08e6671c _ZN9R08f78b5cC1EPc=0x08967b30 _ZN9R08fd9168C1EPc=0x08fd62fc _ZN9R09036fd0C1EPc=0x08085a24 _ZN9R09323a30C1EPc=0x08121ba0 _ZN9R093b0790C1EPc=0x08fd62fc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 struct R08d660fc {

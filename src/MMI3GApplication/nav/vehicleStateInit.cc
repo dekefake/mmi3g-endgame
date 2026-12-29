@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-optimize-sibling-calls -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-optimize-sibling-calls -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN6CRGIPDC1Ev=0x0829a2a4 memset=0x0804b7cc _ZN9CNavPointC1Ev=0x082c30d4 _ZN8CRGMutexC1Ev=0x0829a228 _ZN13CRGIPDMonitorC1EP6CRGIPD=0x082cc6e4 */
 #include "CRGIPD.h"
 

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 int FUN_08084924(void *, int, int, int);
 struct VFUN_09244440 { int count; int pad[1]; int *data; };

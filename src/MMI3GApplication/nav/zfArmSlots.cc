@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZN11SSectorNodeC1ERKS_=0x082a6e60 _ZN8SArmListD1Ev=0x0821e9f4 */
 extern "C" void *memset(void *to, int value, unsigned int size);
 struct SSectorArm {
@@ -24,6 +24,10 @@ int compareArms(const void *left, const void *right) __asm__("FUN_0828b1d4");
 void sortArms(SArmList *arms, int (*compare)(const void *left, const void *right)) __asm__("FUN_082c0f44");
 short slotOf(int kind, signed char sector) __asm__("FUN_082c0804");
 short slotHeading(short slot) __asm__("FUN_082c0896");
+short slotHeading(short slot)
+{
+    return (slot * 16 + 128) & 0xff;
+}
 const SSectorArm *armAt(const SArmList *arms, unsigned int index) __asm__("FUN_0828ccec");
 int armCount(const SArmList *arms) __asm__("FUN_0828f8c0");
 

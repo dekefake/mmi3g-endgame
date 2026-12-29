@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CFDNodeC1EP12SNodeStorageRK11CFeatureRefP8CCurNodePS_=0x08e6e32c _ZN7CFDNodeD1Ev=0x08e6e4c0 _ZN9SNodeMarkC2Ev=0x08e6dd28 _ZN10CUnionLinkC1EP7CFDNode=0x08e78748 _ZN10CUnionLinkD1Ev=0x08e6e1c4 _ZN9CArcTableC1ERKP7CFDNode=0x08e6e1ec _ZN9CArcTableD1Ev=0x08e6e2fc _ZN7CArcEndC1ERK11CCurNodeRefRKP7CFDNode=0x08e6de8e _ZN7CArcEndD1Ev=0x08e5b1fc _ZN11CNodeValuesC1EP7CFDNodeRK11CFeatureRef=0x08e6db0c _ZN11CNodeValuesD1Ev=0x08e6d3cc _ZN11CCurNodeRefC1Ev=0x08e711e2 _ZN11CCurNodeRefC1EP8CCurNode=0x08e711f4 _ZN8CCurNodeC1EPK9CHBString=0x08e71034 _ZN11CNodeCursorC1EP7CFDNode=0x08e6de18 */
 #include "CArc.h"
 

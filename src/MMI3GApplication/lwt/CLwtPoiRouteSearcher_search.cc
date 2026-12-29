@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN17CLwtPoiSearchAreaC1Ev=0x08301d74 _ZN15CLwtWayObserverC1Ev=0x08f26e84 _ZN15CLwtWayObserverD1Ev=0x08f26e92 __movstrSI12_i4=0x0804d180 memcpy=0x08049910 */
 #include "CLwtPoiRouteSearcher.h"
 

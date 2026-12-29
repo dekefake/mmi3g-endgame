@@ -59,7 +59,6 @@ void BssBths__WT_CB_SetSniffModeParams(struct bssbths_wt *wt)
         id = inst->id;
         m = inst->module;
         z = 0;
-        __asm__ ("" : "+r"(z));
         msg.type = 6;
         s = (struct bssbths_sniff *)((char *)inst + 0xbc);
         msg.b = s->b;

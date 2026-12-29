@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -fno-delayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -fno-delayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 int F4_FUN_08a36d04(int, int, int, int) __asm__("FUN_08a36d04"); void V1_FUN_08a36d24(int) __asm__("FUN_08a36d24"); struct S08a2328c_t1 { char p0[8]; int f8; }; int FUN_08a2328c(int a, int b, int c, int d) { S08a2328c_t1 *t1 = (S08a2328c_t1 *)(F4_FUN_08a36d04(a, b, c, d)); t1->f8 = b; V1_FUN_08a36d24(a); asm volatile("" :: "r"(a)); return 1; }
 int F4_FUN_08a36d3c(int, int, int, int) __asm__("FUN_08a36d3c"); void V1_FUN_08a36d54(int) __asm__("FUN_08a36d54"); struct S08a2af58_b { char p0[4]; int f4; }; struct S08a2af58_t1 { char p0[164]; int f164; }; int FUN_08a2af58(int a, S08a2af58_b *b, int c, int d) { S08a2af58_t1 *t1 = (S08a2af58_t1 *)(F4_FUN_08a36d3c(a, (int)b, c, d)); int t2 = b->f4; t1->f164 = t2; V1_FUN_08a36d54(a); asm volatile("" :: "r"(a)); return 1; }

@@ -17,19 +17,18 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PhoneResult_fromStr(const char *s, int *out) __asm__("FUN_0805c538");
 
-int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, struct PB_propertyResp *pResp) __asm__("FUN_08058aa4");
+int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08058aa4");
 
-int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, struct PB_propertyResp *pResp)
+int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct PB_propertyResp *pResp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
     int *used = 0;
     int *total = 0;
     int *firstIndex = 0;
     int *lastIndex = 0;
 
-    asm ("" : "=r" (busy));
     if (pResp == 0)
         ret = 2;
     else if (pResp->owner == 0)
@@ -67,7 +66,6 @@ int sPB_PhoneReadPbProperty_respDataDecompFunc(void *pRespGCFStruct, struct PB_p
         pResp->pProperties->total = *total;
         pResp->pProperties->firstIndex = *firstIndex;
         pResp->pProperties->lastIndex = *lastIndex;
-        asm volatile ("" : : "r" (busy));
-    }
+}
     return ret;
 }

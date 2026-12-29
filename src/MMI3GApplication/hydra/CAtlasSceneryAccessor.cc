@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN16CSceneryAccessorC2Ev=0x093c2e44 _ZN16CSceneryAccessorD2Ev=0x093c2e60 _ZTV21CAtlasSceneryAccessor=0x099f2240 _ZN21CAtlasSceneryAccessorC1ERK22SAtlasSceneryContainer=0x09247eec _ZN21CAtlasSceneryAccessorD1Ev=0x09247f18 _ZN21CAtlasSceneryAccessorD0Ev=0x09247f38 */
 #include "CAtlasSceneryAccessor.h"
 

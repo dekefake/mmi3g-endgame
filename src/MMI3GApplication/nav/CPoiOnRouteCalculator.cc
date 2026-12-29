@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN13CPoiRouteListC1ERK13CHRISegmentId=0x0822c2d8 _ZN21CPoiOnRouteCalculatorC1Ev=0x0821c98c _ZN21CPoiOnRouteCalculatorD1Ev=0x0821c08c _ZN10CRouteTextC1Ev=0x08227294 _ZN13CHRISegmentIdC1Ev=0x08213d3c _ZN13CHRISegmentIdC1EPK7CHRIWay=0x08213fd4 _ZN10CPoiSearchC1Ev=0x0822c504 _ZN14CRouteIteratorC1EPK7CHRIWayi=0x0822ab78 _ZN14CRouteIteratorD1Ev=0x0822a778 */
 #include "CPoiOnRouteCalculator.h"
 #include "navTrace.h"

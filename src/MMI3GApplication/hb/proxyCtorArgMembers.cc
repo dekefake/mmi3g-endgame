@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CHBProxyC2EiiiPiii=0x080936c8 _ZN9D081ce800C1Eii=0x081ce800 _ZTV9D081ce800=0x0940e934 _ZN9T08e3b8acC1Ei=0x08e3b8ac _ZN9T081da55cC1Ev=0x081da55c _ZN9T08e3bfb4C1Ev=0x08e3bfb4 _ZN9T08defd08C1Ev=0x08defd08 _ZN9T08e3274cC1Ei=0x08e3274c _ZN9D081da7b4C1Eii=0x081da7b4 _ZTV9D081da7b4=0x0940f554 _ZN9T08defe44C1Ei=0x08defe44 _ZN9D08f5fbd8C1Eii=0x08f5fbd8 _ZTV9D08f5fbd8=0x099305ac _ZN9T0832cfb4C1Ev=0x0832cfb4 _ZN9T08323508C1Ei=0x08323508 _ZN9T08322004C1Ev=0x08322004 _ZN9T08099b5cC1Ev=0x08099b5c _ZN9D09030758C1Eii=0x09030758 _ZTV9D09030758=0x0997d018 _ZTV9V09030758=0x09a31388 _ZN9T08084d46C1Ev=0x08084d46 _ZN9T0807dd08C1Ev=0x0807dd08 */
 
 class CHBProxy {

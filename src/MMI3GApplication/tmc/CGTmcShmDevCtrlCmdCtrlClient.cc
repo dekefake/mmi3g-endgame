@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN23CSGTmcCmdCtrlClientBaseC2EPv=0x080f1750 _ZN28CGTmcShmDevCtrlCmdCtrlClientC1EP16CSGTmcWndCmdStubP19CGTmcCentralBuilder=0x080e1be0 _ZTV28CGTmcShmDevCtrlCmdCtrlClient=0x093e41c4 _ZN22CGTmcShmDevCtrlCmdCtrlnwEj=0x0807e738 _ZN22CGTmcShmDevCtrlCmdCtrlC1EP28CGTmcShmDevCtrlCmdCtrlClientP19CGTmcCentralBuilder=0x080e2528 */
 #include "CGTmcShmDevCtrlCmdCtrl.h"
 

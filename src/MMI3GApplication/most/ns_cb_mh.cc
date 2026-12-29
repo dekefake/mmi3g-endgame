@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdaPv=0x0807e79c sprintf=0x0804bf58 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN20CGNalTransmitMessageC1ERK12CGNalAddressRK15CGNalDataStreamii=0x0808cd48 _ZN12CGNalAddressC1Etiiiii=0x0808d18c _ZN12CGNalAddressD1Ev=0x0808d21c _ZN15CGNalDataStreamC1Ei=0x0807dc60 _ZN15CGNalDataStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivsi3_i4=0x0804a33c */
 #include "HBNal.h"
 #include "HBNalSys.h"

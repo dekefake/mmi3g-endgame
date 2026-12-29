@@ -18,9 +18,6 @@ int sDD_DAOpen_CallDataComposeFunc(void *pCallGCFStruct, void *pData)
 {
     struct DAOpen_req *pReq = pData;
     int ret = 0;
-    register int busy asm ("r12");
-
-    asm ("" : "=r" (busy));
     if (pReq == 0)
         ret = 2;
     else if (pCallGCFStruct == 0) {
@@ -39,8 +36,8 @@ int sDD_DAOpen_CallDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAOpen_CallDataComposeFunc(), GCFStruct_AppendIdentFV(service) failed.");
-    } else if (({ int r_ = GCFStruct_AppendIdentFV(pCallGCFStruct, "format",
-        pReq->format); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "format",
+        pReq->format) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAOpen_CallDataComposeFunc(), GCFStruct_AppendIdentFV(format) failed.");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include "navDatabase.h"
 
 enum { LAYER_BLOCK = 44, LAYERS_BLOCK = 45, NO_CHUNK = -1, NO_GROUP = -1, MAX_GROUPS = 128, LOAD_CHUNKS_JOB = 17 };

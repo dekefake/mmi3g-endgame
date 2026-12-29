@@ -13,7 +13,7 @@ struct dl_lib {
     const struct dl_sym *syms;
 };
 
-extern char pci_entry[] __asm__("d_080520a8");
+extern char pci_entry[];
 
 static const struct dl_sym sh7785_syms[] = {
     { "pci_entry", pci_entry },

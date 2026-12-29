@@ -8,14 +8,12 @@ struct VCardDynResp {
     int result;
 };
 
-int sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(void *pRespGCFStruct, struct VCardDynResp *pResp) __asm__("FUN_080a0668");
+int sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_080a0668");
 
-int sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(void *pRespGCFStruct, struct VCardDynResp *pResp)
+int sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct VCardDynResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -33,6 +31,5 @@ int sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(void *pRespGCFStruct, st
         CDispatcher_SendError2Router(pResp->owner,
             "sVCardDyn_BssOppServerDisconnect_respDataDecompFunc(), function call VCard_BssOppResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

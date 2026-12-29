@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN5CNodeC1Eii=0x0820e1b8 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN12CAddressNameC1Ev=0x08227294 _ZN12CAddressListC1Ev=0x0820e580 _ZN12CAddressListD1Ev=0x0820e5a4 _ZN11CSegmentIdsC1Ev=0x08210e60 _ZN11CSegmentIdsD1Ev=0x0820ec78 _ZN8CTypeSetC1ERK11CSegmentIds=0x08226848 _ZN10CNodeArrayC1Ev=0x0821137c _ZN10CNodeArrayD1Ev=0x08210784 _ZN9CNodeListC1Ev=0x08210d9c _ZN8CNodeIdsD1Ev=0x0820eae0 _ZN13CSegmentClassC1EPK10SCandidate=0x08229752 _ZN14CRoutePositionC1EPKi=0x08208230 */
 #include "CWhereAmI.h"
 

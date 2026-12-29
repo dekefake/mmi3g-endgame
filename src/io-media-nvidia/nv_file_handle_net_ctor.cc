@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN16CNvFileHandleNetC2Ej=0837eddc,_ZN16CNvFileHandleNetC1Ej=0837edf8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837edd0,_ZN15INvRefCountImplD0Ev=0837edd6,_ZN16CNvFileHandleNetC2Ej=0837eddc,_ZN16CNvFileHandleNetC1Ej=0837edf8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 _ZNSs4_Rep10_M_destroyERKSaIcE=0x08045da4 _ZN19CNvFileHandleCommonD2Ev=0x08172ea0 _ZN6hb_bufD1Ev=0x08249f80 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZN9__gnu_cxx17_Atomic_add_mutexE=0x083806c8 pthread_create=0x08045090 _ZN19CNvFileHandleCommonC2EPKc=0x08172b40 _Znwj=0x08045c60 _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs20_S_empty_rep_storageE=0x083805e8 */
 extern const char nv_rc_expr[] __asm__("nv_file_handle_net_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_file_handle_net_assert_fmt");
@@ -17,8 +17,13 @@ class CNvBinarySerializer : public virtual INvSerializer {
 public:
     virtual int PutU32(unsigned v, unsigned char *p);
 };
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_file_handle.h"
 #include "nv_file_handle_net.h"
+
+struct nv_fhn_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void nv_fhn_rc_fn(void *p) { new (p) T; }
+template void nv_fhn_rc_fn<nv_fhn_rc>(void *);
 
 struct hv_trace {
     int x0;

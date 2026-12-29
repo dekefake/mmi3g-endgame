@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CMostRecordd20C1Ev=0x08374c38 _ZN14CMostRecord450C1Ev=0x08375160 _ZTV14CMostRecordd20=0x09498fc4 _ZTV14CMostRecord450=0x0949889c _ZN19CMostRecordPropertyC2EP15CMostConnection=0x08c628a0 _ZN17CMostNumberVectorC1Ev=0x08098974 _ZN14CMostByteFieldC1EjRK14SMostByteRange=0x0809ca50 _ZN20CMostSignedByteFieldC1EiRK20SMostSignedByteRange=0x0809c8cc */
 #include "CMostRecordProperties.h"
 #include "CMostSettings.h"

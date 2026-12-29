@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: pthread_mutexattr_init=0x0804c444 pthread_condattr_init=0x08049670 pthread_mutexattr_setpshared=0x0804bb30 pthread_condattr_setpshared=0x080493b4 pthread_mutex_init=0x0804cbb4 pthread_cond_init=0x0804b3c0 pthread_mutex_destroy=0x0804c6c8 pthread_condattr_destroy=0x0804a6f4 pthread_mutexattr_destroy=0x08049a0c */
 struct pthread_mutex_t;
 struct pthread_cond_t;

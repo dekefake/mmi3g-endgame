@@ -7,7 +7,9 @@ int BrowserGetPageTimeout(Browser *b) __asm__("FUN_08a42890");
 int BrowserGetIoTimeout(Browser *b, int *wait) __asm__("FUN_08a42998");
 int BrowserLoadFrame(Browser *b, int frame) __asm__("FUN_08a42bac");
 int BrowserCountModal(Browser *b) __asm__("FUN_08a42c04");
-void BrowserWake() __asm__("FUN_08a42e9c");
+int BrowserStatusNotify(int unused, int text, int bit, Browser *b) __asm__("FUN_08a41074");
+void BrowserSetWake(Browser *b, void (*wake)(), int arg) __asm__("FUN_08a42e80");
+void BrowserWake(Browser *b) __asm__("FUN_08a42e9c");
 int BrowserRunScript(Browser *b, int page, int source, int length, int flags) __asm__("FUN_08a42ec0");
 void PageInvalidate(Browser *b, Page *p) __asm__("FUN_08a434f0");
 int PageSetFocusNode(Browser *b, Page *p, int node) __asm__("FUN_08a435b4");
@@ -15,7 +17,24 @@ int BrowserGetFrameDocument(Browser *b, int *p) __asm__("FUN_08a44434");
 int FrameSelectRange(int b, char *f, int from, int to, int flags) __asm__("FUN_08a44450");
 int FrameSelectNode(int b, char *f, int node, int flags) __asm__("FUN_08a44484");
 int BrowserPostUiRequest(Browser *b, int a) __asm__("FUN_08a449ac");
+int BrowserPeekDialog(Browser *b, int mode) __asm__("FUN_08a449f4");
+void BrowserDropDialog(Browser *b, int mode) __asm__("FUN_08a44a3c");
+int BrowserNextDialog(Browser *b, int mode) __asm__("FUN_08a44a80");
 int BrowserStopTimer(Browser *b, int id) __asm__("FUN_08a44ac8");
+int BrowserSwapMode(Browser *b, int v) __asm__("FUN_08a4537c");
+void BrowserNotify11(Browser *b, int a, int c) __asm__("FUN_08a4921c");
+void BrowserNotify10(Browser *b, int a) __asm__("FUN_08a4924c");
+void BrowserNotify5(Browser *b, int a) __asm__("FUN_08a492b4");
+void BrowserNotify4(Browser *b, int a) __asm__("FUN_08a492e4");
+void BrowserNotify8(Browser *b, int a) __asm__("FUN_08a49314");
+void BrowserNotify3(Browser *b, int a) __asm__("FUN_08a49344");
+void BrowserNotify7(Browser *b, int a, int c) __asm__("FUN_08a49374");
+int BrowserUiStatus() __asm__("FUN_08a47a60");
+void FUN_08a491a8();
+int FUN_08a493d0();
+int FUN_08a49448();
+void FUN_08a496cc();
+int FUN_08a49860();
 void FrameWalkInit() __asm__("FUN_08a4f85c");
 int FrameWalkDone() __asm__("FUN_08a4f87a");
 int FrameWalkNext() __asm__("FUN_08a4f8a8");
@@ -194,4 +213,122 @@ int BrowserStopTimer(Browser *b, int id)
 	if (!(b->flags & 1))
 		BrowserWake(b);
 	return r != 0;
+}
+
+int BrowserStatusNotify(int unused, int text, int bit, Browser *b)
+{
+	if ((b->statusMask >> bit) & 1)
+		return BrowserUiStatus(b, 1 << bit, text);
+	return 1;
+}
+
+void BrowserSetWake(Browser *b, void (*wake)(), int arg)
+{
+	b->wake = wake;
+	b->wakeArg = arg;
+}
+
+void BrowserWake(Browser *b)
+{
+	if (b->wake)
+		b->wake(b->wakeArg);
+}
+
+int BrowserPeekDialog(Browser *b, int mode)
+{
+	int t = FUN_08a493d0(b->timers, mode);
+
+	if (t)
+		return FUN_08a49448(b->timers, t);
+	return 0;
+}
+
+void BrowserDropDialog(Browser *b, int mode)
+{
+	int t = FUN_08a493d0(b->timers, mode);
+
+	if (t)
+		FUN_08a496cc(b->timers, t);
+}
+
+int BrowserNextDialog(Browser *b, int mode)
+{
+	int t = FUN_08a493d0(b->timers, mode);
+
+	if (t)
+		return FUN_08a49860(b->timers, t);
+	return 0;
+}
+
+int BrowserSwapMode(Browser *b, int v)
+{
+	int old = b->f12cac;
+
+	b->f12cac = v;
+	return old;
+}
+
+void BrowserNotify11(Browser *b, int a, int c)
+{
+	int msg[4];
+
+	msg[0] = 11;
+	msg[1] = a;
+	msg[2] = c;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify10(Browser *b, int a)
+{
+	int msg[4];
+
+	msg[0] = 10;
+	msg[1] = a;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify5(Browser *b, int a)
+{
+	int msg[4];
+
+	msg[0] = 5;
+	msg[1] = a;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify4(Browser *b, int a)
+{
+	int msg[4];
+
+	msg[0] = 4;
+	msg[1] = a;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify8(Browser *b, int a)
+{
+	int msg[4];
+
+	msg[0] = 8;
+	msg[1] = a;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify3(Browser *b, int a)
+{
+	int msg[4];
+
+	msg[0] = 3;
+	msg[1] = a;
+	FUN_08a491a8(b->timers, msg);
+}
+
+void BrowserNotify7(Browser *b, int a, int c)
+{
+	int msg[4];
+
+	msg[0] = 7;
+	msg[1] = a;
+	msg[2] = c;
+	FUN_08a491a8(b->timers, msg);
 }

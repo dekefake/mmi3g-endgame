@@ -222,8 +222,6 @@ int CNvAsfParser::Object(long *st)
             __asm__ volatile ("");
             __asm__ volatile ("");
             __asm__ volatile ("");
-            __asm__ volatile ("");
-            __asm__ volatile ("");
             r = io->vt->f[34](io, &data);
             x1b8 = 0;
             x120 = 1;

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CSearchFlagsC1Ev=0x0820f25c _ZN16CDirectionSearchC1EiiiRK12CSearchFlags=0x0820e910 _ZN11CNameResultD1Ev=0x08226760 */
 #include "navTrace.h"
 

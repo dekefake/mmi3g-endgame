@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fstrict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-strict-aliasing */
 void *hbMalloc(unsigned size) __asm__("FUN_0807e348");
 void hbFree(void *data) __asm__("FUN_0807e3c4");
 int *errnoLocation() __asm__("FUN_0804acc0");

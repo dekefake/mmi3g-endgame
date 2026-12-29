@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_resync_mediastore(mme_hdl_t *hdl, uint64_t a, int flags, uint64_t b)

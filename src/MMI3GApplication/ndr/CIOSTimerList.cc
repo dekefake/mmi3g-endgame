@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: _ZN13CIOSTimerListC1ERKiS1_i=0x08f577d8 _ZN9CNdrMutexC1Ei=0x08f568e0 _ZN9CNdrMutexD1Ev=0x08f56968 memcpy=0x08049910 */
 #include "CIOSTimerList.h"
 #include "ndrTrace.h"

@@ -12,17 +12,17 @@ struct PBResp {
     int result;
 };
 
-int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct PBResp *pResp) __asm__("FUN_0805c364");
+int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_0805c364");
 
-int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct PBResp *pResp)
+int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct PBResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
-    if (pResp == 0 || pResp->inst == 0)
+    if (pResp == 0)
+        ret = 2;
+    else if (pResp->inst == 0)
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
@@ -37,6 +37,5 @@ int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct PBRe
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sPB_PhoneRegisterEvents_respDataDecompFunc(), PB_PhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

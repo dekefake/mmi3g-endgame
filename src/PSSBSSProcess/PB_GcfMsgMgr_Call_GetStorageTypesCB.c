@@ -213,7 +213,6 @@ static int sPhonebook_GetStorageTypes(struct Phonebook *const pb, int *const pSt
                 pStorageTypes[k] = 1;
         {
             register unsigned int z __asm__ ("r7") = 0;
-            __asm__ ("" : "+r" (z));
             i = z;
         }
         for (; i < pb->numStorages; i++) {
@@ -224,7 +223,6 @@ static int sPhonebook_GetStorageTypes(struct Phonebook *const pb, int *const pSt
             if (Phonebook_GetControlMode(pb) != 2) {
                 {
                     register int v __asm__ ("r2") = 3;
-                    __asm__ ("" : "+r" (v));
                     ret = v;
                 }
                 i = pb->numStorages;

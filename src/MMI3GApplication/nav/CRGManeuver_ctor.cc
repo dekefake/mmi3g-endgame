@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: memset=0x0804b7cc _ZN15CRGManeuverBaseC2Ev=0x08295bc0 _ZN11CRGManFlagsC1Ev=0x0828b2e8 _ZN11CRGManPointC1Ev=0x082c4490 _ZN9CRGManWayC1Ev=0x08286ec0 _ZN8CRGTurnsC1Ev=0x0828b29c _ZN16CRGGuidanceFlagsC1Ev=0x0828b2fa _ZN16CRGJunctionNamesC1Ev=0x0828b30c _ZN12CRGOtherNameC1Ev=0x0828b338 _ZN11CRGPositionC1Ev=0x082866dc _ZN11CRGManeuverC1Ev=0x0828b9c8 _ZN11CRGManeuverC2Ev=0x0828bb38 */
 
 struct CRGManeuverBase {

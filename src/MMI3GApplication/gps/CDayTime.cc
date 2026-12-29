@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __divdi3_i4=0x0804ab70 _ZN4CDayC1Etah=0x08e7c4e2 _ZN4CDayC2Etah=0x08e7c4e2 _ZN4CDayC1Ethh=0x08e7c4fc _ZN8CDayTimeC1Etahhhht=0x08e7c3fc memcpy=0x08049910 */
 class CDay {
 public:

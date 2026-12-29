@@ -14,9 +14,6 @@ int sDD_PhoneReadPbProperty_callDataComposeFunc(void *pCallGCFStruct, void *pDat
 {
     struct DDReq *pReq = pData;
     int ret = 0;
-    register int busy asm ("r11");
-
-    asm ("" : "=r" (busy));
     const char *str = 0;
 
     if (pReq == 0)
@@ -31,8 +28,8 @@ int sDD_PhoneReadPbProperty_callDataComposeFunc(void *pCallGCFStruct, void *pDat
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_PhoneReadPbProperty_callDataComposeFunc(), function call DD_StorageTypeString() failed.");
-    } else if (({ int r_ = GCFStruct_AppendIdentFV(pCallGCFStruct, "phonebook",
-        str); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "phonebook",
+        str) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_PhoneReadPbProperty_callDataComposeFunc(), function call GCFStruct_AppendStringFV(phonebook) failed.");

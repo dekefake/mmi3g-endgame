@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __tls=0x0804a908 SyncMutexLock_r=0x0804aeb8 SyncMutexUnlock_r=0x0804a8d0 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN16CGSurfaceTextureC1ERK16CGSurfaceRequestP17CGSurfaceAccessorii=0x09349028 _ZN16CGSurfaceTextureD1Ev=0x09348f48 _ZN24CGSurfaceTextureIteratorC1EjP16CGSurfaceTexture=0x09348aec _ZN13CGSurfaceAreaC1Ev=0x080bbd60 __movstrSI12_i4=0x0804d180 */
 #include "CGSurfaceData.h"
 #include "CHBTrace.h"

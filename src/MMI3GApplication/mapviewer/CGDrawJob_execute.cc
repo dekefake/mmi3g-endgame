@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-implicit-templates -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: TraceEvent=0x0804b9c4 __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI19SGMapManeuverCircleEC1Ev=0x09336f24 _ZN7CHBListI19SGMapManeuverCircleED1Ev=0x08d33c14 _ZN7CHBListI19SGMapManeuverCircleEixEi=0x09281efc _ZN7CHBListI19SGMapManeuverCircleE6insertEiiPKS0_=0x0933ab18 _ZN17CGDrawRequestListC1Ev=0x092d2da8 _ZN17CGDrawRequestListD1Ev=0x08d33c3c _ZN11CGNameColorC1Effff=0x08cf9324 _ZN21CGDrawJobFinishedInfoC1Eiiii=0x09336ab0 _ZdaPv=0x0807e79c */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGDrawJob.h"

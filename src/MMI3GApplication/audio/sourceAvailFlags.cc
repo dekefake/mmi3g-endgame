@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 char *x084ec290(int a) __asm__("FUN_084ec290");
 char *x084ec434(int a) __asm__("FUN_084ec434");
 int y0809e6ec(char *a) __asm__("FUN_0809e6ec");

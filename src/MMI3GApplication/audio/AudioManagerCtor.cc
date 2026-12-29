@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fcheck-new -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fcheck-new -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN12AudioManagerC1EP16CStatusForwarderiP15CAudioResourcesP6CAmpLCP14CAudioSettings=0x08380284 _ZN18CGAudioManagerBaseC2Ei=0x0838cc9c _ZTV12AudioManager=0x094e14ec _ZN12CAudioVectorC1EP12AudioManager=0x0837e190 _ZN11CAudioMixerC1EP12AudioManagerP12CAudioVectorP6CAmpLCP15CAudioResourcesP14CAudioSettings=0x08378a84 _ZN23CAudioTransitionHandlerC1EP12CAudioVectorP11CAudioMixer=0x08386c0c */
 #pragma interface
 #include "CHBTrace.h"

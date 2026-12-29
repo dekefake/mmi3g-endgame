@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CIOCPresCtrlD1Ev=0x088fd124 _ZN12CIOCPresCtrlD0Ev=0x088fd208 _ZN14CHBDebugClientD2Ev=0x080753b4 _ZTV12CIOCPresCtrl=0x096b9838 _ZdlPv=0x0807e414 */
 #include "CPersistencePresCtrl.h"
 

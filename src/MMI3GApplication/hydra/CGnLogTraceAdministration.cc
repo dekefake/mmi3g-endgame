@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN22CGnTraceAdministrationC2Ev=0x080b5860 _ZN25CGnLogTraceAdministrationC1Ev=0x080b6064 _ZTV25CGnLogTraceAdministration=0x093de5a0 _ZN6CMutexC1EPKc=0x080b63fc memcpy=0x08049910 */
 #include "CGnLogTraceAdministration.h"
 #include "CGnSystem.h"

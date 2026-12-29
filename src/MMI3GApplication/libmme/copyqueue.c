@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_mediacopier_add(mme_hdl_t *hdl, struct mme_copy_info *arg, const char *s)

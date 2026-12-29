@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CLwtSlotLinkD1Ev=0x08efc76c _ZN8CLwtSlotD1Ev=0x08efe234 _ZN13CLwtSlotTableD1Ev=0x08f05014 _ZN10CLwtQueuesD1Ev=0x08efa1b8 */
 
 class CLwtSlotTable {

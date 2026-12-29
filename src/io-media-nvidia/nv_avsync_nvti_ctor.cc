@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837c8c0:4,_ZN15INvRefCountImplD0Ev=0837c8c6,_ZN13CNvAvSyncNVTIC2Ev=0837c8cc,_ZN13CNvAvSyncNVTIC1Ev=0837c8d4 -nopad -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
 #include <list>
 #include <algorithm>
@@ -6,6 +6,7 @@
 extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr");
 extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt");
 extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file");
+#define NV_EMIT_REFCOUNT_DTOR
 #include "au_clock_class.h"
 extern const char nv_avsync_nvti_ctor_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern const char nv_avsync_nvti_ctor_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
@@ -45,6 +46,10 @@ __asm__(".set _ZN13CNvAvSyncBaseC2Ev, FUN_080b0ac0");
 __asm__(".set _ZN13CNvAvSyncBaseD2Ev, FUN_080b1840");
 __asm__(".global FUN_08178a40\n.set FUN_08178a40, _ZN13CNvAvSyncNVTIC2Ev");
 __asm__(".global FUN_08178cc0\n.set FUN_08178cc0, _ZN13CNvAvSyncNVTIC1Ev");
+
+struct avs_nvti_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void avs_nvti_rc_fn(void *p) { new (p) T; }
+template void avs_nvti_rc_fn<avs_nvti_rc>(void *);
 
 CNvAvSyncNVTI::CNvAvSyncNVTI()
     : m_res(0), m_sync(0), m_prof(nv_profiler()), m_id(-1), m_x100(0), m_x104(0), m_x10c(0), m_x114(0), m_x11c(0)

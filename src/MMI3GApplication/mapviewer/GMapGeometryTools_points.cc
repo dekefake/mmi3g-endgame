@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN7CHBListI14TGeometryPointEC1Ei=0x09256c40 _ZN7CHBListI14TGeometryPointE6removeEii=0x09256d38 _ZN7CHBListI14TGeometryPointE7reserveEi=0x09256e54 _ZN7CHBListI14TGeometryPointE6resizeEiRKS0_=0x09256ee4 _ZN7CHBListI14TGeometryPointE6insertEiiPKS0_=0x09256f60 _ZN7CHBListI14TGeometryPointEixEi=0x09256cc8 */
 #include "CHBList.h"
 

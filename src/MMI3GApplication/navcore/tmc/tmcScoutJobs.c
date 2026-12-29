@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc __udivsi3_i4=0x0804a33c __sdivsi3_i4=0x08048e3c .LC0=0x09427d60 .LC1=0x09427d7c */
 #include "tmcData.h"
 #include "tmcJobs.h"

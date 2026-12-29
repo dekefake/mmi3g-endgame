@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
 int avrcp_GcfHeaderCheckHandle(int *req, struct avrcp *self, int **handle)

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CMostSequenced19C1Ev=0x08372220 _ZTV16CMostSequenced19=0x09498bd4 _ZN21CMostSequencePropertyC2EP15CMostConnection=0x08186f54 _ZN20CMostSignedWordFieldC1EiRK20SMostSignedWordRange=0x0809cb14 _ZN20CMostSignedByteFieldC1EiRK20SMostSignedByteRange=0x0809c8cc */
 #include "CMostSequenceProperties.h"
 #include "CMostSettings.h"

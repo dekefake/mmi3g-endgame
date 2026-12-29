@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CDisplayOrderC1Ev=0x088bc9e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE6center=0x09d01178 _ZGVZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE6center=0x09d01158 _ZZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE8complete=0x09d0117c _ZGVZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE8complete=0x09d01150 __tcf_0=0x088bcafc __tcf_1=0x088bcb18 atexit=0x0804bfac */
 
 struct CHBTraceInfo;

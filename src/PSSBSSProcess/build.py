@@ -69,7 +69,7 @@ def sqlite(b):
 
 
 def flags_of(b, path):
-    gcc, flags = "3.3", []
+    gcc, flags = "3.4", []
     for flag in b.cflags(path).split():
         if flag.startswith("-gcc="):
             gcc = flag[5:]

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN9B0908e6fcC1Ev=0x085cfef0 _ZN9B0908e6fcD1Ev=0x0855e270 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9E090e4640C1Ev=0x085647e4 _ZN9L090e4640C1Ei=0x090e4510 _ZN9L090e4640D1Ev=0x0855e214 _ZN9L090e46406appendERK9E090e4640=0x085ce024 _ZN9L090e4640aSERKS_=0x08565584 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN9E090e4914C1Ev=0x08569d58 _ZN9E090e4914D1Ev=0x0855e270 _ZN9L090e4914C1Ei=0x090e44a0 _ZN9L090e4914D1Ev=0x08569d80 _ZN9L090e49146appendERK9E090e4914=0x085cf6b8 _ZN9L090e4914aSERKS_=0x0856ac90 */
 
 #include "CHBString.h"

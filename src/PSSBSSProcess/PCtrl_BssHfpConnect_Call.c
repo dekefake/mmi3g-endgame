@@ -43,8 +43,8 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
-int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, struct HfpConnect_req *req) __asm__("FUN_08144380");
-int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, struct HfpConnect_resp *resp) __asm__("FUN_08144410");
+int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08144380");
+int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08144410");
 int PCtrl_BssHfpConnect_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, int *pHandle, int *pError) __asm__("FUN_08144274");
 
 int PCtrl_BssHfpConnect_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, int *pHandle, int *pError)
@@ -90,13 +90,14 @@ int PCtrl_BssHfpConnect_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, int 
     return ret;
 }
 
-int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, struct HfpConnect_req *req)
+int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct HfpConnect_req *req = pData;
     int ret = 0;
 
-    asm ("" : "=r" (busy));
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -111,19 +112,19 @@ int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, struct HfpConnect_req *r
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_BssHfpConnect_callDataComposeFunc(), function call GCFStruct_AppendIntFV(handle) failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }
 
-int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, struct HfpConnect_resp *resp)
+int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct HfpConnect_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -138,6 +139,5 @@ int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, struct HfpConnect_resp *r
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_BssHfpConnect_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

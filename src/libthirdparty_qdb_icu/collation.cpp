@@ -146,13 +146,11 @@ static int unicode_compare(void *arg, int len1, const void *s1, int len2, const 
 
         if (MAX(len1, ulen1) > 255) {
             int n = MAX(len1, ulen1) + 1;
-            __asm__("" : "+r"(n));
             u1 = new UChar[n];
             alloc1 = true;
         }
         if (MAX(len2, ulen2) > 255) {
             int n = MAX(len2, ulen2) + 1;
-            __asm__("" : "+r"(n));
             u2 = new UChar[n];
             alloc2 = true;
         }
@@ -264,7 +262,6 @@ static inline void set_level(CollationCfg *c)
             strength = Collator::SECONDARY;
             break;
         case 3:
-            __asm__("");
             __asm__("");
             strength = Collator::TERTIARY;
             break;

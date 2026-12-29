@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN10CGResourceC2ERK9CHBStringy=0x080b3fc4 _ZN10CGResourceD2Ev=0x080b4008 _ZN14CGFileResourceC1EP27CGFileResourceAdministratorRK9CHBStringyS4_x=0x080b2210 _ZN14CGFileResourceD1Ev=0x080b228c _ZN14CGFileResourceD0Ev=0x080b22e4 _ZTV14CGFileResource=0x093dcd9c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec strcmp=0x0804bcd4 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGFileResource.h"

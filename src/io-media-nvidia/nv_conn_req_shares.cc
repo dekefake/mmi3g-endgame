@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=FUN_08243e40=0837ecf8,_ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_=0837ed20 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 strlen=0x08045d20 _ZNSs6assignEPKcj=0x08044fe8 _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZNSsC1ERKSs=0x080451c8 _ZNSs6appendEPKcj=0x08045e70 _ZNSs6assignERKSs=0x080453e4 pthread_create=0x08045090 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZNSs4_Rep10_M_destroyERKSaIcE=0x08045da4 __cxa_call_unexpected=0x08045228 fprintf=0x0804557c */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -8,8 +8,16 @@ static inline int gx_gthr_() { return &pthread_create != 0; }
 #include <vector>
 
 typedef std::basic_string<unsigned short> ustr;
-template<> void ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> ustr::size_type ustr::_S_empty_rep_storage[4];
+
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
+".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
+".set _ZNSt6vectorI10CNvUnicodeSaIS0_EEaSERKS2_, FUN_082453c0\n"
+".set _ZTV13INvSerializer, 0x082b5f44 - 8\n"
+".set _ZTV19CNvBinarySerializer, 0x082b7f4c - 20\n"
+".set _ZTV21INvNetDirectoryPacket, 0x082bef5c - 8\n"
+".set _ZTV34CNvNetDirectorySharedFolderRequest, 0x082c17fc - 8\n"
+".set _ZTV35CNvNetDirectorySharedFolderResponse, 0x082c17e0 - 8");
 
 struct CNvUnicode {
     ustr s;
@@ -98,12 +106,3 @@ int cr_req_shares(cr_link *const l, int kind, const CNvUnicode &n, cr_names &out
         return v.result;
     }
 }
-
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
-".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
-".set _ZNSt6vectorI10CNvUnicodeSaIS0_EEaSERKS2_, FUN_082453c0\n"
-".set _ZTV13INvSerializer, 0x082b5f44 - 8\n"
-".set _ZTV19CNvBinarySerializer, 0x082b7f4c - 20\n"
-".set _ZTV21INvNetDirectoryPacket, 0x082bef5c - 8\n"
-".set _ZTV34CNvNetDirectorySharedFolderRequest, 0x082c17fc - 8\n"
-".set _ZTV35CNvNetDirectorySharedFolderResponse, 0x082c17e0 - 8");

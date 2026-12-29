@@ -11,14 +11,12 @@ struct SMSResp {
     int result;
 };
 
-int sSMS_PhoneReadIMEI_respDataDecompFunc(void *pRespGCFStruct, struct SMSResp *pResp) __asm__("FUN_08096428");
+int sSMS_PhoneReadIMEI_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08096428");
 
-int sSMS_PhoneReadIMEI_respDataDecompFunc(void *pRespGCFStruct, struct SMSResp *pResp)
+int sSMS_PhoneReadIMEI_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct SMSResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
     const char *value = 0;
 
@@ -39,8 +37,8 @@ int sSMS_PhoneReadIMEI_respDataDecompFunc(void *pRespGCFStruct, struct SMSResp *
         CDispatcher_SendError2Router(pResp->owner,
             "sSMS_PhoneReadIMEI_respDataDecompFunc(), function call SMS_PhoneResultID() failed.");
     } else if (pResp->result == 1) {
-        if (({ int r_ = GCFStruct_GetString(pRespGCFStruct, "imei",
-            &value); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+        if (GCFStruct_GetString(pRespGCFStruct, "imei",
+            &value) != 0) {
             ret = 1;
             CDispatcher_SendError2Router(pResp->owner,
                 "sSMS_PhoneReadIMEI_respDataDecompFunc(), function call GCFStruct_GetString(imei) failed.");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN14CVidSearchBaseC2Ev=0x08210c84 _ZTV10CVidSearch=0x0941e0fc _ZN10CVidSearchC1ERK12SSearchPointiRKi=0x08210cc4 */
 #include "CVidSearch.h"
 

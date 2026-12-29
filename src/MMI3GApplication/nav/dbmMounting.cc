@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include "dbmMemory.h"
 
 enum EMountState { MOUNT_IDLE, MOUNT_QUEUED, MOUNT_STARTED, MOUNT_RUNNING, MOUNT_READY, MOUNT_FAILED };

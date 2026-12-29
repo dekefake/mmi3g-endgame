@@ -10,8 +10,8 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CROSS = "sh4-unknown-linux-gnu-"
-GCC = os.path.join(os.environ["GCC_3_3_5"], "gcc")
-GCCS = {"3.3": GCC, "2.95": os.path.join(os.environ["GCC_2_95_3"], "gcc"), "3.4": os.path.join(os.environ["GCC_3_4_4"], "gcc"),
+GCC = os.path.join(os.environ["GCC_3_4_4"], "gcc")
+GCCS = {"2.95": os.path.join(os.environ["GCC_2_95_3"], "gcc"), "3.4": GCC,
         "q3.3": os.path.join(os.environ["GCC_3_3_QNX"], "gcc")}
 
 

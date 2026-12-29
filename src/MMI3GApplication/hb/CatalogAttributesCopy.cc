@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -finline-limit=20000 -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -finline-limit=20000 -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 _ZN17CatalogAttributesC1ERKS_=0x08716e28 _ZN7CFieldAC1Ev=0x0814d510 _ZN7CFieldBC1Ev=0x08569e24 _ZN7CFieldCC1Ev=0x085cee00 _ZN7CFieldDC1Ev=0x08574af8 _ZN7CFieldEC1Ev=0x08570018 _ZN7CFieldFC1Ev=0x08574630 _ZN7CFieldGC1Ev=0x0856ffe0 _ZN7CFieldHC1Ev=0x085cfef0 _ZN11CStringListC1Ev=0x08099b5c _ZN7CFieldIC1Ev=0x08709140 _ZN8CIntListC1Ev=0x08085636 _ZN7CFieldJC1Ev=0x0856a2c4 _ZN7CFieldKC1Ev=0x08573ff4 _ZN7CFieldLC1Ev=0x085cc370 _ZN7CFieldMC1Ev=0x08591b28 _ZN7CFieldNC1Ev=0x08590718 _ZN9CHBBufferC1Ev=0x080642b0 _ZN7CFieldOC1Ev=0x08574124 _ZN7CFieldPC1Ev=0x0856a288 _ZN7CFieldQC1Ev=0x0870920c _ZN7CFieldRC1Ev=0x08574c50 _ZN7CFieldSC1Ev=0x085cc7a4 */
 
 class CFieldA {

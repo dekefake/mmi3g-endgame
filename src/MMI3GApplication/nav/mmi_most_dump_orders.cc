@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN15CTmcTraceStreamC2EPvPcj=0x08269228 _ZN15CTmcTraceStream5writeEPK15CTmcTraceRecord=0x08f339e8 _ZN17CMostRouteRequestC1EPKv=0x08f350b0 _ZN17CMostRouteRequestD1Ev=0x08ef8858 _ZN15CMostMapRequestC1EPKv=0x08f35014 _ZN15CMostMapRequestD1Ev=0x08ef8878 _ZN16CMostMoveRequestC1EPKv=0x08f34f94 _ZN16CMostMoveRequestD1Ev=0x08ef8898 _ZN16CMostRouteResultC1EPKv=0x08f35348 _ZN16CMostRouteResultD1Ev=0x08ef8f44 _ZN22CMostDestinationResultC1EPKv=0x08f353f8 _ZN22CMostDestinationResultD1Ev=0x08ef8f64 */
 #pragma interface
 #include "mmiMostOrder.h"

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837ce48,_ZN15INvRefCountImplD0Ev=0837ce4e,_ZN15CMediaAudioBaseD1Ev=0837ce54,_ZN15CMediaAudioBaseD0Ev=0837ce62,_ZN18CDspMediaAudioBaseC2EPKcS1_=0837ce70,_ZN18CDspMediaAudioBaseC1EPKcS1_=0837ce8a -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -9,6 +9,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 extern const char nv_rc_expr[] __asm__("nvdec_base_open_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nvdec_base_open_assert_fmt");
 extern const char nv_rc_file[] __asm__("nvdec_base_open_rc_file");
+#define NV_EMIT_BASE_DTORS
 #include "dsp_media_audio_base.h"
 
 extern const char s_wait[] __asm__("nvdec_base_open_waitforcommand");

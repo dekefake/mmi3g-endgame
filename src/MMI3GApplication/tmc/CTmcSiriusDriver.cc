@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memset */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN16CTmcSiriusDriverC1EP18CTmcAmericanTablesi=0x08269250 _ZTV16CTmcSiriusDriver=0x09430268 _Znwj=0x0807e738 memset=0x0804b7cc memcpy=0x08049910 */
 #pragma interface
 #include "CTmcCountrySelection.h"

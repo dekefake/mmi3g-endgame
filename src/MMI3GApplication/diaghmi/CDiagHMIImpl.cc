@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN13CBase08075388C2Ev=0x08075388 _ZN21TDiagPersistenceAgentC1Ev=0x088cb3cc _ZN18CDiagHMIMethodImplC1EP21TDiagPersistenceAgent=0x088ca2fc _ZN12CDiagHMIImplC1Ev=0x088c79e4 _ZTV12CDiagHMIImpl=0x0969f284 */
 
 void *operator new(unsigned size) throw();

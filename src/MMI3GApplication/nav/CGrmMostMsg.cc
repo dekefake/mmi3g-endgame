@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZTV11CGrmMostMsg=0x0941bf3c _ZN11CGrmMostMsgC1EPKc=0x082071b8 _ZN14CMostMsgBufferC1EPci=0x08e9e928 _ZN14CMostMsgStreamC1EP14CMostMsgBuffer=0x08207168 */
 #include "CGrmMostMsg.h"
 #include "navTrace.h"

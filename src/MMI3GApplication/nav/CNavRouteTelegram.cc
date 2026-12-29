@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CNavWayTableC1EP12CNavWayStorePKi=0x08ed713a _ZN12CNavWayTableD1Ev=0x08ed7150 _ZN15CNavWayPositionD1Ev=0x08ed6994 */
 #include "CNavTelegram.h"
 

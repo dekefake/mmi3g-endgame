@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CFDTurnOffApproachC1Ev=0x082ff5ec _ZN21CFDRoundaboutApproachC1Ev=0x082fe7a0 _ZN21CFDTurnOffPreparationC1Ev=0x082ff540 _ZN22CFDWaypointGuidanceNowC1Ev=0x082fbf18 _ZN25CFDWaypointGuidanceMvrNowC1Ev=0x082fd990 _ZN27CFDIntoStreetnameAdditionalC1Ev=0x082fd368 _ZN8CSecTextC1Ev=0x08e7cad4 */
 #include "CSecDriver.h"
 #include "CSpeechPhrase.h"

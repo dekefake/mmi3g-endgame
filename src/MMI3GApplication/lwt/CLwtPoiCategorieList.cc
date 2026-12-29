@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN13CLwtListEntryC1EPKct=0x08f1aaf8 _ZN13CLwtListEntryC1EPKcj=0x08f1aaf8 _ZN22CLwtPoiCategorieCursorC2Ev=0x08f1bcfc _ZN27CLwtPoiCategorieSpellCursorC1EP23CLwtPoiCategorieSpeller=0x08f1bd2c _ZTV27CLwtPoiCategorieSpellCursor=0x09920c08 strlen=0x0804cc08 */
 #include "CISLitDatabaseIterator.h"
 #include "CISLitDecodeTree.h"

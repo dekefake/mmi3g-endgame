@@ -10,4 +10,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 typedef std::string S;
 typedef std::vector<std::string>::iterator str_it;
 
-namespace std { template str_it __uninitialized_fill_n_aux(str_it, unsigned, const S &, __false_type); }
+namespace std {
+template str_it __uninitialized_fill_n_aux(str_it, unsigned, const S &, __false_type);
+template str_it vector<S>::erase(str_it, str_it);
+}

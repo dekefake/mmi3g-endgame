@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN19CManeuverRouteListsD1Ev=0x0821f566 _ZN13CHRISegmentIdC1EPK7CHRIWay=0x08213fd4 _ZN14CRouteIteratorC1EPK7CHRIWayi=0x0822ab78 _ZN14CRouteIteratorD1Ev=0x0822a778 */
 #include "CManeuverListCalculator.h"
 #include "navTrace.h"

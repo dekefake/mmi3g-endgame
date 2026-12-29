@@ -1,7 +1,9 @@
 # MMI3GApplication
 
 Working notes for the MMI3GApplication whole link (`PLAN.md`): build facts and the functions tried and left in asm.
-The procedure and the general source shapes are in `WHOLE-BINARY.md`.
+The procedure and the general source shapes are in `WHOLE-BINARY.md`. The one-off source generators named below
+(`tools/gen*.py`, `tools/fam*static*.py`, `tools/famtpl/`, `tools/twin*.py`, `tools/asmindex.py`) are only in the git
+history, last in 2721066e7e.
 
 ## Link
 
@@ -39,7 +41,7 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 ## C objects
 
 - `layout/MMI3GApplication.cobjects`, one object per source at its `.text` address; compiler `$GCC_3_4_4` unless
-  `-gcc=2.95`/`-gcc=3.3`, flags from the `asmtree-cflags:` comment on top of `-m4 -ml`. `asmtree-syms:` names that
+  `-gcc=2.95`/`-gcc=sjlj`, flags from the `asmtree-cflags:` comment on top of `-m4 -ml`. `asmtree-syms:` names that
   are not addresses (constructors and destructors, whose `__asm__` labels GCC ignores) are renamed to `FUN_`/`d_` of
   their address with objcopy; calls to a PLT entry's `FUN_` address are renamed to the import.
 - A `split <source>` line compiles the source once with `-ffunction-sections` and links every `FUN_xxxxxxxx` in it

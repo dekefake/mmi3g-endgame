@@ -1,6 +1,6 @@
 #include "server.h"
 
-extern int pci_no_assign __asm__("d_08052444");
+extern int pci_no_assign;
 extern uint16_t pci_disable_decode(uint8_t bus, uint8_t devfn);
 extern void pci_enable_command(uint8_t bus, uint8_t devfn, uint16_t bits);
 extern uint64_t bar_size(uint8_t bus, uint8_t devfn, unsigned reg, unsigned type, int is64);

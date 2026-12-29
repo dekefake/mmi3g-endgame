@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=2.95 -qnx -O1 -fno-delayed-branch -nopad */
+/* asmtree-cflags: -gcc=2.95 -qnx -O1 -nopad */
 /* asmtree-syms: flashcfg_setup=0x089f7020 */
 #include "f3s_mtd.h"
 

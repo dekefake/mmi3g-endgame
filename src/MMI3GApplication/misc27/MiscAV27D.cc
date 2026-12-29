@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN2XBC1Ev=0x085bf8a4 _ZN2XBD1Ev=0x085bf930 _ZN2XBaSERKS_=0x085bf9c8 _ZN2E2C1Ev=0x085bd1a8 _ZN2E2D1Ev=0x085bd210 _ZN2L2C1Ei=0x085bd474 _ZN2L2D1Ev=0x085bd638 _ZN2L26appendERK2E2=0x085bedfc _ZN2L2aSERKS_=0x085be258 _ZN2E3C1Ev=0x085bf414 _ZN2E3D1Ev=0x085bf4d0 _ZN2L3C1Ei=0x085bd4e4 _ZN2L3D1Ev=0x085bd694 _ZN2L36appendERK2E3=0x085bef84 _ZN2L3aSERKS_=0x085be2c4 _ZN2E4C1Ev=0x085bfd98 _ZN2E4D1Ev=0x085bfd48 _ZN2L4C1Ei=0x085bd554 _ZN2L4D1Ev=0x085bd6f0 _ZN2L46appendERK2E4=0x085bf10c _ZN2L4aSERKS_=0x085be330 _ZN2E5C1Ev=0x085c0080 _ZN2E5D1Ev=0x085c00f4 _ZN2L5C1Ei=0x085bd5c8 _ZN2L5D1Ev=0x085bd750 _ZN2L56appendERK2E5=0x085bf294 _ZN2L5aSERKS_=0x085be3a0 */
 #include "CHBString.h"
 

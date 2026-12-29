@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_register_for_events(mme_hdl_t *hdl, int classes, struct sigevent *event)

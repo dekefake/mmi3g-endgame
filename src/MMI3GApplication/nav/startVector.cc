@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN14CCrossingEntryC1Ev=0x0828af44 _ZN14CCrossingPartsC1Ev=0x082951a4 _ZN14CCrossingPartsD1Ev=0x0829475c */
 #include "rgTrace.h"
 #include "segmentPosition.h"

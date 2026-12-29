@@ -1297,7 +1297,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   its neighbour (MMI3GApplication view constructors: asm order 20, 16, 0xe8, 24, 28, source order 16, 20, 0xe8,
   24, 28). Trying every single adjacent swap of the run is cheap and finds most of them; a far vptr store indexed
   through `r0` that the laundered offset does not give comes from `register int k __asm__("r0") = off;` declared
-  at the top of the function (`tools/genctorexpr.py` tries both).
+  at the top of the function.
 - **A store at `+128` as `mov.w #128,r0; mov.l r1,@(r0,r8)`** where ours folds it into `add #124` and `@(4,rN)` with
   its neighbours: index through a laundered offset, `int k = 128; __asm__("" : "+r"(k)); *(char **)((char *)self +
   k) = vtbl;` (a `register int k __asm__("r0")` also gives the indexed store but moves `this` to another register).
@@ -4031,7 +4031,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   - `if (a) { if (b) { ..; goto end; } } else-block; end:;` keeps one shared epilogue where `return` duplicates it; a
     `CHBString` local needs its own `{ }` scope for the `goto` to compile.
   - Static initializers with mixed registration calls (trace infos, `0807c028`/`0807b720` pairs, `08078040`/`08077774`
-    strings) are `tools/genstaticmixed.py` (groups from the `tst`/`bt` targets, a `bf` + `bra` pair for far ones).
+    strings) group by the `tst`/`bt` targets, a `bf` + `bra` pair for far ones.
 - **Inline helper's result tested where it lives**: a helper result the original keeps in a callee-saved register,
   compares there (`mov r13,r0; cmp/eq #2,r0`) and copies to the caller's `ret` in the test's delay slot, where ours
   spills it and tests a copy, is the helper body written out in a block with its own result variable pinned to that
@@ -5387,8 +5387,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **`const` on a by-value parameter that lives in a frame slot**: its slot is unchanging, so a read after a call
   is forwarded from the entry register (kept in a callee-saved register, the slot store left dead) and a load of
   a `T *const` stack parameter moves ahead of earlier stores. Without `const` the read comes back from the slot.
-- **Generated families**: `fam2staticmixed.py` handles a unit's whole static initializer once the unit's own static
-  object ctor/dtor are added as 1-argument init/fini; the assert file string after `_GLOBAL__I/D` names the next
+- **Whole static initializers**: a unit's own static object ctor/dtor are 1-argument init/fini; the assert file string after `_GLOBAL__I/D` names the next
   unit. `new` into a member with `hbAssertFailed(line, file)` on null is `m_x = new T; if (!m_x) ...` with a
   `throw()` `operator new`. Case bodies after a `braf` table are dumped as `.long` in `asm/seg0`: disassemble the
   firmware range instead.
@@ -5816,7 +5815,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **`tst; subc r1,r1; add #1,r1` counting**: `if (f()) n++;` with `f` returning `bool`.
 - **One result register on a shared failure path**: `goto fail` arms ending in `fail: r = -1; out: return r;`;
   separate `return -1;` statements give each arm its own constant load.
-- **Destructors of classes with member destructors** (`tools/gendtormembers.py`): write the real class with one
+- **Destructors of classes with member destructors**: write the real class with one
   member type per destructor callee (members sharing a type let GCC keep the callee's address in a register across
   calls) and a first `virtual void key();` so the vtable stays external.
 - **`add r1,r0` keeping a call result as the sum**: `char *p = o + k; __asm__("" : "+r"(p));` before the load
@@ -7797,8 +7796,7 @@ Binding `CHBList<T>` against `CHBList<T *>`: `mov r0,rN` right after `operator[]
   built inside the argument list of a plain call (`table[i].construct(name, a, b, c)` with `const CHBString &`). A placement
   `new (p) T(name, ...)` or a named local evaluates the constructor arguments first (`car/CCarKombiBaseHandlerStaticInit.cc`).
 - **Static initializers of a presentation controller unit** (trace, request and parameter infos, in any number):
-  `tools/genstaticreg.py` writes the source from the firmware's calls and recompute points; a string array, an object table or inline stores in the middle
-  are added by hand (`bt/CBthsHmiCtrlStaticInit.cc`, `car/CCarKombiBaseHandlerStaticInit.cc`, `waveplayer/CWavePlayerPresCtrlStaticInit.cc`).
+  the source follows the firmware's calls and recompute points, with a string array, an object table or inline stores in the middle (`bt/CBthsHmiCtrlStaticInit.cc`, `car/CCarKombiBaseHandlerStaticInit.cc`, `waveplayer/CWavePlayerPresCtrlStaticInit.cc`).
 - A store sitting in the delay slot of a loop's entry branch runs on both paths: it is an unconditional statement before
   the loop, not the first one inside an `if`. If ours keeps it ahead of the branch, the field is `volatile`; drop the
   qualifier and pass the plain field to the atomic call.
@@ -13951,7 +13949,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A range check in an inline helper gives `cmp/hs; bf` where the written-out test gives `cmp/hi; bt`.
 - `x ? 4 : 0` and `if (x) n++` give `tst; subc; add #1`; `n += x != 0` gives `mov #-1; negc`.
 - An early `return;` right after a trace call duplicates the trace destructor; an `else` arm shares it.
-- Member-pointer calls that test the virtual bit with `tst #1` come from `-gcc=3.3`.
+- Member-pointer calls that test the virtual bit with `tst #1` come from GCC 3.3 (`-gcc=q3.3`).
 - An 8-byte struct result stored to the stack and read back (`mov.l r0,@(4,r14); mov.l @(4,r14),r2`): the local is a small class
   around it with a destructor, even an empty one (`CDivision` in `waveplayer/CHBGWavePlayer_device.cc`); constructors,
   references and `volatile` leave it in registers or load it too late.
@@ -16852,3 +16850,4 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Avoiding `local-alloc`'s `r0` suggestion on an indirect `call_valuei` pointer**: hoist the function pointer (and any earlier `movua` tied with `"=r":"0"`) ahead of a dummy `if (cond) r = fn(...); else r = fn(...);` whose identical arms crossjump away in `jump2` after `reload`, so the function pointer is allocated by `global-alloc` into `r1` while `local-alloc` gives the call's `movua` `r0` (`devctl_recv`, `devctl_send`, `devctl_sendrecv`).
 - **Resetting `last_spill_reg` on volatile `movua.l` without asm**: when the repo compiler's `sign_extract:SI` `movua.l` prevents `combine` from folding a volatile packed read into `r4`, `local-alloc` assigns its temp directly to `r0` and skips `RELOAD_FOR_OUTPUT (R0_REGS)`, so subsequent calls cycle `r2`/`r3` instead of `r1`. Assigning the volatile packed read into an existing global variable (e.g. a loop counter) that already conflicts with `r0` sends it to `global-alloc` in a non-`r0` register, forcing `reload` to emit `RELOAD_FOR_OUTPUT (R0_REGS)` (resetting `last_spill_reg` to 0 so every call gets `r1`), and `postreload` (`cprop_hardreg`) folds the copy straight into `r4` with zero extra instructions (`udp_receive`, `listener_receive`). If `sched2` still hoists `movua.l` (`type="move"`) ahead of a pool load after a stack store, adding `may_alias` to the packed struct gives the load alias set 0 and restores the true memory dependence (`listener_receive`).
 - **Ordering `COMMON` globals in `.bss` under GNU ld 2.16.1**: `ld` allocates `COMMON` symbols grouped by their owning object in link order, and within each object in ascending `bfd_hash(name) % 4051` order (`h = (h + c + (c << 17)); h ^= h >> 2`, finalized with `len`). Choosing clean names whose BFD hash sorts in the firmware's `.bss` order places every `COMMON` global at its exact address with no linker script or asm.
+- **Breaking CSE1's extended basic block across a zero check**: `if (v == 0) { ... } else { ... }` instead of `if (v != 0) { ... }` keeps a following call out of CSE1's extended basic block so its address allocates as a local pseudo in `r0` instead of reloading a GCSE register (`pci-sh7785` `scan_device`).

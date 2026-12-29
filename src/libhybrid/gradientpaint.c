@@ -70,7 +70,6 @@ void A2DGGradientPaint_setStopList(A2DGGradientPaint *p, HGJArray *offsets, HGJA
         ok &= -(off != 0);
     }
     if (ok) {
-        __asm__ ("" : : "r" (ok), "r" (ok));
         col = hgjArrayInts(colors, 0, m);
         ok &= -(col != 0);
     }

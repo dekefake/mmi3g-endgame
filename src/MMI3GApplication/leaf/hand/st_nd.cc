@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -fno-delayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -fno-delayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 struct S089f7e18_a { char p0[32]; int f32; }; void FUN_089f7e18(S089f7e18_a *a) { int t1 = a->f32; a->f32 = (t1 + 1); }
 struct S089f86b0_b { char p0[28]; int f28; int f32; int f36; int f40; }; struct S089f86b0_a { int f0; int f4; int f8; int f12; }; void FUN_089f86b0(S089f86b0_a *a, S089f86b0_b *b) { int t1 = b->f28; a->f0 = t1; int t2 = b->f36; a->f4 = t2; int t3 = b->f32; a->f8 = t3; int t4 = b->f40; a->f12 = t4; }

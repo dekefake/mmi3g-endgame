@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CGTmcCoordC2Ev=0x08d62498 _ZN12CTmcPositionC1Ev=0x080d4288 _ZN14CGTmcCoordSortC1EP16CTmcSharedMemoryji=0x08d63ad4 */
 #include "CGTmcCoordSortVector.h"
 #include "CTmcSharedMemory.h"

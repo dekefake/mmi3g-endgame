@@ -6,24 +6,22 @@ struct SMSOpen_req {
 };
 
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
-int sDCtrl_SMSOpen_callDataComposeFunc(void *gcf, struct SMSOpen_req *req)
+int sDCtrl_SMSOpen_callDataComposeFunc(void *gcf, void *req)
     __asm__("FUN_080b6f1c");
 
-int sDCtrl_SMSOpen_callDataComposeFunc(void *gcf, struct SMSOpen_req *arg)
+int sDCtrl_SMSOpen_callDataComposeFunc(void *gcf, void *arg)
 {
-    register struct SMSOpen_req *req asm("r8") = arg;
+    struct SMSOpen_req *req = arg;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, "assigned_device", req->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, "address", req->pService) != 0
-             || GCFStruct_AppendStringFV(gcf, "service", req->pSysCall) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "assigned_device", req->pBTAddress) != 0)
         ret = 1;
-    asm volatile ("" : : "r" (busy));
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->pService) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "service", req->pSysCall) != 0)
+        ret = 1;
     return ret;
 }

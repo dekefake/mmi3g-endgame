@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: fread=0x0804b5d4 __get_errno_ptr=0x0804acc0 feof=0x08049be8 strrchr=0x0804a550 fseek=0x0804ab8c */
 struct FILE;
 extern "C" int fread(void *data, int size, int count, FILE *file);

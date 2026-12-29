@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN12CLimFunctionC2EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08f03f14 _ZN16CLimDescriptionsC1Ev=0x0938bff4 _ZN16CLimDescriptionsD1Ev=0x0938c01c strcpy=0x08048cd0 sscanf=0x0804b4d8 _ZN12CLimIteratorD1Ev=0x0820ed16 _ZN12CRequestTextC1Ev=0x0821116c _ZN14CRequestNumberC1Ev=0x08e9f870 _ZN16CRequestPositionC1Ev=0x0820ec38 _ZN20CLimSDSTranslateListC1EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08efe2d0 _ZTV20CLimSDSTranslateList=0x0991c038 _ZN18CLimSDSGetListInfoC1EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08efe784 _ZTV18CLimSDSGetListInfo=0x0991c18c _ZN32CLimLocationDescriptionTransformC1EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08efc014 _ZTV32CLimLocationDescriptionTransform=0x0991bbec */
 #pragma interface
 #include "CLim.h"

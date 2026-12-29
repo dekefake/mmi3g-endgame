@@ -51,7 +51,6 @@ int bt_lnkReqStart(struct bt_lnkReq *r)
         h = (struct bt_secReg *)g->hq[2].next;
         if (h != (struct bt_secReg *)hd) {
             struct dl *h2 = hd;
-            __asm__ ("" : "+r" (h2));
             do {
                 if (h->f8 == r->f8 && h->fc == r->f10)
                     break;

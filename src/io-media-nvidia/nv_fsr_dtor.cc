@@ -9,6 +9,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
 extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_demux_base.h"
 #include <vector>
 

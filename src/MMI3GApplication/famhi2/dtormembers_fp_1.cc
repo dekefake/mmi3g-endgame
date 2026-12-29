@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9B08dd75e4D2Ev=0x08debab8 _ZN9C08dd75e4D2Ev=0x080857fc _ZN11M08dd75e4_0D1Ev=0x08deb664 _ZN11M08dd75e4_1D1Ev=0x08deb74a _ZN11M08dd75e4_2D1Ev=0x08094ab4 _ZN11M08dd75e4_3D1Ev=0x080624a4 _ZN9X08dd75e4D1Ev=0x08dd75e4 _ZTV9X08dd75e4=0x09852fbc _ZN9B092626c0D2Ev=0x0933e560 _ZN11M092626c0_0D1Ev=0x09267588 _ZN11M092626c0_1D1Ev=0x09267800 _ZN11M092626c0_2D1Ev=0x0926387c _ZN11M092626c0_3D1Ev=0x080847ec _ZN9X092626c0D0Ev=0x092626c0 _ZTV9X092626c0=0x099f90f0 _ZdlPv=0x0807e414 */
 struct B08dd75e4 { virtual ~B08dd75e4(); char b[208]; };
 struct C08dd75e4 { virtual void c(); ~C08dd75e4(); char c_[32]; };

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop */
 extern "C" {
 int FUN_080b6a18(int a, int b, int c) { *(int *)(b + 16) = c; *(int *)(b + 20) = 0; return b; }
 void FUN_080b753c(int a, int b) { *(int *)(a + 24) = b; }

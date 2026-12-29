@@ -41,7 +41,7 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_BssSapResult_fromStr(const char *s, void *out) __asm__("FUN_081495dc");
 int sPCtrl_BssSapConnect_callDataComposeFunc(void *gcf, struct SapConnect_req *req) __asm__("FUN_081460c4");
-int sPCtrl_BssSapConnect_respDataDecompFunc(void *gcf, struct SapConnect_resp *resp) __asm__("FUN_08146100");
+int sPCtrl_BssSapConnect_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_08146100");
 int PCtrl_BssSapConnect_Call(struct PCtrl *p, struct PCtrl_inst *inst, int *result) __asm__("FUN_08145fe4");
 
 int PCtrl_BssSapConnect_Call(struct PCtrl *p, struct PCtrl_inst *inst, int *result)
@@ -96,17 +96,15 @@ int sPCtrl_BssSapConnect_callDataComposeFunc(void *gcf, struct SapConnect_req *r
     return ret;
 }
 
-int sPCtrl_BssSapConnect_respDataDecompFunc(void *g, struct SapConnect_resp *r)
+int sPCtrl_BssSapConnect_respDataDecompFunc(void *g, void *r)
 {
-    register struct SapConnect_resp *resp asm("r8") = r;
+    struct SapConnect_resp *resp = r;
     void *gcf = g;
     const char *ident;
     int *handle = 0;
     int ret = 0;
-    int busy;
 
     ident = 0;
-    asm ("" : "=r" (busy));
 
     if (gcf == 0)
         ret = 2;
@@ -120,6 +118,5 @@ int sPCtrl_BssSapConnect_respDataDecompFunc(void *g, struct SapConnect_resp *r)
         ret = 1;
     else
         resp->handle = *handle;
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

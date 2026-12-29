@@ -35,7 +35,7 @@ int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__(
 int MPlayer_BssAvrcpResult_fromStr(const char *s, int *out) __asm__("FUN_081fd21c");
 int MPlayer_BssAvrcpReason_fromStr(const char *s, int *out) __asm__("FUN_081fd238");
 int sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(void *gcf, void *arg) __asm__("FUN_0822f12c");
-int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, struct SetEventDestination_resp *resp) __asm__("FUN_0822f1b4");
+int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822f1b4");
 int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp) __asm__("FUN_0822f054");
 
 int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp)
@@ -103,15 +103,12 @@ int sMediaPlayer_BssAvrcpSetEventDestination_callDataCompFunc(void *gcf, void *a
     return ret;
 }
 
-int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, struct SetEventDestination_resp *resp)
+int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SetEventDestination_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
     const char *reason = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -135,6 +132,5 @@ int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, struc
         CDispatcher_SendError2Router(resp->owner,
             "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpReasonString() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fno-optimize-sibling-calls -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fno-optimize-sibling-calls -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 typedef int (*FAddBlocks)(void *blocks, int count);
 
 int addNameBlock(void *blocks, FAddBlocks add) __asm__("FUN_08f09440");

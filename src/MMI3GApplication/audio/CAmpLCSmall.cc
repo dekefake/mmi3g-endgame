@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int ampIsSet(char *list, int i) __asm__("FUN_0809b520");
 void ampSet(char *list, int i) __asm__("FUN_0809b566");
 void ampText(char *w, int v) __asm__("FUN_0809e120");

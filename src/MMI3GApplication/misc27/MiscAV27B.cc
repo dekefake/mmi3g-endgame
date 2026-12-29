@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9L090c7a4cC1Ei=0x080728b0 _ZN9L090c7a4cD1Ev=0x080728e0 _ZN9L090c7a4c6appendERKi=0x0806dfe8 _ZN9L090c7a4caSERKS_=0x0832d5f8 _ZN9B090e4848C1Ev=0x085cfef0 _ZN9B090e4848D1Ev=0x0855e270 _ZN9S090e4848C1Ev=0x085cee00 _ZN9E090e4a78C1Ev=0x08574b88 _ZN9E090e4a78D1Ev=0x08574ba4 _ZN9L090e4a78C1Ei=0x090e4430 _ZN9L090e4a78D1Ev=0x08574bf8 _ZN9L090e4a786appendERK9E090e4a78=0x08593398 _ZN9L090e4a78aSERKS_=0x08578a6c */
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

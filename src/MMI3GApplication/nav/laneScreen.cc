@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN18CRGWidgetCollectorC1Ev=0x082bf634 _ZN18CRGWidgetCollectorD1Ev=0x082bf368 _ZN16CManeuverOptionsC1Ev=0x082a4ed8 _ZN14CManeuverLanesC1Ev=0x082a4eb4 _ZN12CSymbolKindsC1Ev=0x08289aac */
 class CRGWidget;
 

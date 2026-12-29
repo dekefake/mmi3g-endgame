@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= -lsda=_ZN8gd_OuterC2Ei=0837e404,_ZN8gd_OuterC1Ei=0837e416,_ZN8gd_cgprmD0Ev=0837e428,_ZN8gd_cgprmD1Ev=0837e430,_ZN9gd_cstateD0Ev=0837e438,_ZN9gd_cstateD1Ev=0837e446 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZTV7gd_Base, _ZTV5CBase");
 __asm__(".set _ZTV8gd_Owner, _ZTV5CGprm");
@@ -11,6 +11,8 @@ __asm__(".set _ZN11NvTrackInfoC1Ev, FUN_08113500");
 __asm__(".set _ZN6NvHmsfC1Ev, FUN_08112da0");
 __asm__(".set _ZN8gd_InnerC1Ei, _ZN5CSprmC1EP8sr_title");
 __asm__(".set _ZN8gd_OwnerC1Ei, _ZN5CGprmC1EP8sr_title");
+__asm__(".global FUN_08205520\n.set FUN_08205520, _ZN8gd_OuterC2Ei\n"
+        ".global FUN_08205760\n.set FUN_08205760, _ZN8gd_OuterC1Ei");
 
 struct gd_Mutex {
     int d[2];
@@ -87,5 +89,51 @@ gd_Outer::gd_Outer(int a) : gd_Base(a), inner(a), owner(a), x1c8(0)
 {
 }
 
-__asm__(".global FUN_08205520\n.set FUN_08205520, _ZN8gd_OuterC2Ei\n"
-        ".global FUN_08205760\n.set FUN_08205760, _ZN8gd_OuterC1Ei");
+struct gd_sowner {
+    virtual ~gd_sowner() {}
+    virtual int title();
+    virtual void o3();
+};
+
+struct gd_sbase {
+    virtual ~gd_sbase() {}
+    virtual void s2();
+    virtual void s3(int v) = 0;
+};
+
+struct gd_cgprm : gd_sowner {
+    gd_Timer timer;
+    gd_Mutex mutex;
+    int title() { return 0; }
+    void o3() {}
+    virtual ~gd_cgprm() {}
+};
+
+struct gd_ssprm : gd_sbase, gd_sowner {
+    gd_Timer timer;
+    gd_Mutex mtx;
+    virtual void s4(int v);
+    void s2();
+    void s3(int v);
+};
+
+struct gd_sgprm {
+    ~gd_sgprm();
+};
+
+struct gd_cstate : gd_sowner {
+    gd_ssprm sprm;
+    gd_sgprm gprm;
+    int title() { return 0; }
+    void o3() {}
+};
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+template <int> struct gd_dtor_use {
+    static void g(void *p, void *q)
+    {
+        new (p) gd_cgprm;
+        new (q) gd_cstate;
+    }
+};
+template struct gd_dtor_use<0>;

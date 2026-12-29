@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN6CMonthC1Eh=0x08e7c1f8 _ZN4CDayC1Ev=0x08e7c4c4 _ZN4CDayC2Etah=0x08e7c4e2 _ZN4CDayC1Etah=0x08e7c4fc */
 class CMonth {
 public:

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN15CLwtPoiSearcherC2EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f285fc _ZN19CLwtPoiTypeSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27b00 _ZN24CLwtPoiAttributeSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27ce8 _ZN18CLwtPoiGeoSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27ee8 _ZN19CLwtPoiAreaSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f281a8 _ZN19CLwtPoiSearcherBaseC2Ev=0x08f26dec _ZTV15CLwtPoiSearcher=0x09922e94 _ZTV19CLwtPoiTypeSearcher=0x09922b84 _ZTV24CLwtPoiAttributeSearcher=0x09922d24 _ZTV18CLwtPoiGeoSearcher=0x09922d64 _ZTV19CLwtPoiAreaSearcher=0x09922dd8 _ZN12CLwtIndexSetC1Ejj=0x08f27a0c _ZN13CISLitColumnsC1Ev=0x08ccdc4c */
 #include "CLwtPoiSearch.h"
 

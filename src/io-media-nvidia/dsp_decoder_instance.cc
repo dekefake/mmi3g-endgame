@@ -1,5 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN8CNvTrace5TraceE12NvTraceLevelPKc17__builtin_va_list=0837c4ba */
 /* asmtree-syms: _ZN19CNvDspCodecInstanceC2EPv=0x08143c00 _ZTV21CNvDspDecoderInstance=0x082b3918 _Znaj=0x08044fdc _ZdaPv=0x08045984 _ZdlPv=0x08045420 atexit=0x08045b1c */
+#include "nv_trace_lsda.h"
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdaPv(void *p);

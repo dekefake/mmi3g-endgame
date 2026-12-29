@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 printf=0x08048fc4 gettimeofday=0x0804b724 system=0x08049bcc _ZN7CHBDateC1Ev=0x08c7cc34 _ZN7CHBTimeC1Ev=0x08c7c45a _ZN14CHBDateAndTimeC1Ey=0x08c7c560 _ZN14CHBDateAndTimeD1Ev=0x08c7c572 */
 #include "CGMapLayerManagerImpl.h"
 #include "CHBString.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CNavSemaphoreC1Ev=0x082014ac _ZN13SGrmWayNumberC1Ev=0x08201500 _ZN17CGrmWayNumberPoolC1Ev=0x08201544 memcpy=0x08049910 */
 #include "CGrmWayNumberPool.h"
 

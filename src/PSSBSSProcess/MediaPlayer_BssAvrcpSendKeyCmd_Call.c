@@ -37,8 +37,8 @@ int MPlayer_BssAvrcpKey_toStr(int v, const char **out) __asm__("FUN_081fd294");
 int MPlayer_KeyAction_toStr(int v, const char **out) __asm__("FUN_081fd2cc");
 int MPlayer_BssAvrcpResult_fromStr(const char *s, int *out) __asm__("FUN_081fd21c");
 int MPlayer_BssAvrcpReason_fromStr(const char *s, int *out) __asm__("FUN_081fd238");
-int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, struct SendKeyCmd_req *req) __asm__("FUN_0822eea0");
-int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, struct SendKeyCmd_resp *resp) __asm__("FUN_0822ef84");
+int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, void *pData) __asm__("FUN_0822eea0");
+int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822ef84");
 int MediaPlayer_BssAvrcpSendKeyCmd_Call(struct MediaPlayer *mp, int key, int action, int *reason) __asm__("FUN_0822edb0");
 
 int MediaPlayer_BssAvrcpSendKeyCmd_Call(struct MediaPlayer *mp, int key, int action, int *reason)
@@ -85,14 +85,11 @@ int MediaPlayer_BssAvrcpSendKeyCmd_Call(struct MediaPlayer *mp, int key, int act
     return ret;
 }
 
-int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, struct SendKeyCmd_req *req)
+int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, void *pData)
 {
+    struct SendKeyCmd_req *req = pData;
     int ret = 0;
     const char *s;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (req == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -120,19 +117,15 @@ int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, struct SendKeyCm
         CDispatcher_SendError2Router(req->owner,
             "sMediaPlayer_BssAvrcpSendactionCmd_callDataCompFunc(), GCFStruct_AppendStringFV(action) failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }
 
-int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, struct SendKeyCmd_resp *resp)
+int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SendKeyCmd_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
     const char *reason = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -156,6 +149,5 @@ int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, struct SendKey
         CDispatcher_SendError2Router(resp->owner,
             "sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpReasonString() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBMutexC1Ev=0x08081b74 _ZN11CHBJobQueueC1Ev=0x08c77db0 _ZN11CHBJobQueueD1Ev=0x08c77de0 _ZN12CHBJobThreadC1EPKci=0x08c77d14 */
 #include "CHBJobThread.h"
 

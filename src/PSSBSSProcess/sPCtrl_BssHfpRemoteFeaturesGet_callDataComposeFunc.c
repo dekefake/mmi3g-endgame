@@ -18,7 +18,7 @@ int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFSt
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
 int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
     __asm__("FUN_0814922c");
-int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemoteFeaturesGet_resp *resp)
+int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_08149294");
 
 int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
@@ -39,9 +39,9 @@ int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemo
     return ret;
 }
 
-int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemoteFeaturesGet_resp *resp)
+int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct HfpRemoteFeaturesGet_resp *resp = pData;
     int *version;
     int *data;
     const char *ident;
@@ -52,9 +52,10 @@ int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemot
     data = 0;
     version = 0;
 
-    asm ("" : "=r" (busy));
 
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -79,7 +80,6 @@ int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemot
     } else {
         *resp->pVersion = *version;
         *resp->pData = *data;
-        asm volatile ("" : : "r" (busy));
-    }
+}
     return ret;
 }

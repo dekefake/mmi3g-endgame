@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN19CGGlobeTextureEntryC1Ev=0x092e8ff0 _ZN19CGGlobeTextureEntryD1Ev=0x092e1f10 _Z10hbListCopyI19CGGlobeTextureEntryEvPT_PKS1_i=0x092e93a0 _ZN7CHBListI19CGGlobeTextureEntryE6insertEiiPKS0_=0x092e941c */
 #include "CHBList.h"
 

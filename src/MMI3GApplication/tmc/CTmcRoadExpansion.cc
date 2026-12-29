@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memset */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 __udivsi3_i4=0x0804a33c __udivdi3_i4=0x0804c428 _ZN11CTmcSegmentC1Ev=0x0826ef80 _ZN11CTmcSegmentD1Ev=0x08261ef4 */
 #pragma interface
 #include "CTmcRoadExpansion.h"

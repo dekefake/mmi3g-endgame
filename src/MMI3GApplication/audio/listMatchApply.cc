@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN3LogC1EPv=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9L0842b944C1Ev=0x08429bd8 _ZN9L0842b944D1Ev=0x0805f374 _ZN9L08434394C1Ev=0x084331c0 _ZN9L08434394D1Ev=0x08431658 _ZN9L08434394aSERK9R08434394=0x08434320 _ZN9R08434394D1Ev=0x0807d524 _ZN9T0842adccC1Ev=0x084297b0 _ZN9T0842adccD1Ev=0x084297ce _ZN9L08434470C1Ev=0x084331c0 _ZN9L08434470D1Ev=0x08431658 _ZN9L08434470aSERK9R08434470=0x08434320 _ZN9R08434470D1Ev=0x0807d524 */
 
 extern char d_09cdbef0[] __asm__("d_09cdbef0");

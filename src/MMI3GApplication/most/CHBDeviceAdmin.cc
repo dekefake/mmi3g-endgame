@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV14CHBDeviceAdmin=0x093d3a30 _ZN14CHBDeviceAdminD1Ev=0x08068b20 _ZN14CHBDeviceAdminD0Ev=0x08068a84 _ZN16CHBMOSTComponentD2Ev=0x08088cf4 _ZN13CHBDeviceListD1Ev=0x08068764 _ZN16CHBDeviceNameMapD1Ev=0x08068854 _ZdlPv=0x0807e414 */
 #include "CHBLogDevAdmin.h"
 #include "CHBMOSTMessage.h"

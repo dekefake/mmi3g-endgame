@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZTV20CGGRLineContainerVBO=0x09a0e09c _ZN20CGGRLineContainerVBOC1Ev=0x09320674 _ZN17CGGRLineContainerC2Ev=0x09320a60 */
 #include "CGGRLineContainer.h"
 

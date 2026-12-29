@@ -15,7 +15,7 @@ int Collation_KoreaMap(unsigned int c, unsigned int *out)
         ret = 3;
     else {
         found = 0;
-        { register int k __asm__ ("r11"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (out) : "r" (k)); }
+        { register int k __asm__ ("r11"); __asm__ ("" : "+r" (out) : "r" (k)); }
         r = Map16_Find(c, Collation_JapanTab + 6931 + 688, 0xac1);
         if (r != -1) {
             *out = r;

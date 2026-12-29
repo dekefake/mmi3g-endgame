@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN17CLimPoiCategoriesC1Ev=0x08f0ae44 _ZN17CLimPoiCategoriesD1Ev=0x08f09fbc _ZN8CLimAreaC1Ev=0x08301d74 __movstrSI12_i4=0x0804d180 _ZGVZ14fillLinkTargetPK12CLimLocationP10SKdvTargetE10linkLoader=0x09d5e6f8 _ZZ14fillLinkTargetPK12CLimLocationP10SKdvTargetE10linkLoader=0x09d5e708 */
 #include "CLimLocationTargets.h"
 #include "../navcore/kdv/kdvData.h"

@@ -48,7 +48,6 @@ static __inline__ void DialUp_MoveContexts(struct DialUpGPRSContext *contexts, c
         __asm__ ("" : : : "r3");
         __asm__ ("" : : : "r3");
         __asm__ ("" : : : "r3");
-        __asm__ ("" : : : "r3");
         contexts[i].apn -= offset;
         contexts[i].addr -= offset;
         contexts[i].type -= offset;

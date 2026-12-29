@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN14CBlockIteratorC2EPKvj=0x080b6258 _ZN18TGdbLineAttributesC1Ev=0x08cb3ca4 _ZN18TGdbAreaAttributesC1Ev=0x08cb3cf8 _ZN16CGdbTileGeometryC1Ev=0x092534ac _ZN21CGdbTilePointIteratorC1Ev=0x09252224 _ZN23CGdbTileElementIteratorC1ERK21CGdbElementBagPointer=0x08cb4b04 _ZN13CGdbTileEntryC1Ev=0x08cb3ab0 */
 #include "CGdbTileElement.h"
 #include "CGdbCluster.h"

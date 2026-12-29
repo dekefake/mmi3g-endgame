@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: memset=0x0804b7cc _ZN12SFufSettingsC1Ev=0x08e7249c _ZN9SNodeMarkC1Ev=0x08e6dd28 */
 void operator delete[](void *p) __asm__("FUN_0807e79c");
 void *operator new[](unsigned size) __asm__("FUN_0807e760");

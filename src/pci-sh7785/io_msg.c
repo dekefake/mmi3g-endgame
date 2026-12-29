@@ -10,37 +10,37 @@
 typedef struct { uint32_t v; } __attribute__((packed)) u32p_t;
 #define NV(T, x) (*(T *)(uintptr_t)&(x))
 
-extern int pci_multi __asm__("d_0805209c");
-extern int pci_opt_h __asm__("d_08052448");
-extern int pci_mech __asm__("d_08052460");
-extern int pci_r70 __asm__("d_08052470");
-extern int pci_version __asm__("d_0805247c");
-extern int pci_hardware __asm__("d_08052480");
-extern struct pci_devinfo *pci_cur_dev __asm__("d_0805245c");
-extern uint8_t pci_cur_bus __asm__("d_0805246b");
-extern uint8_t pci_cur_devfn __asm__("d_0805246c");
-extern struct pci_devinfo *pci_devices_tail __asm__("d_080524cc");
+extern int pci_multi;
+extern int pci_opt_h;
+extern int pci_mech;
+extern int pci_nbuses;
+extern int pci_version;
+extern int pci_hardware;
+extern struct pci_devinfo *pci_cur_dev;
+extern uint8_t pci_r6b;
+extern uint8_t pci_r6c;
+extern struct pci_devinfo *pci_devices_tail;
 
-extern struct pci_devinfo *find_class(uint32_t class, int index) __asm__("FUN_08046e40");
+extern struct pci_devinfo *find_class(uint32_t class, int index);
 static inline struct pci_devinfo *find_class_w(uint32_t c, int idx)
 {
 	__asm__ ("" : "+r" (c));
 	return find_class(c, idx);
 }
-extern struct pci_devinfo *find_device_masked(unsigned vendor, unsigned device, unsigned vmask, unsigned dmask, unsigned index) __asm__("FUN_08046e80");
-extern struct pci_devinfo *find_busdev(uint8_t bus, uint8_t devfn) __asm__("FUN_08046f00");
-extern int irq_line_writable(uint8_t bus, uint8_t devfn) __asm__("FUN_08046f60");
-extern int same_irq_pin(uint8_t bus, uint8_t devfn) __asm__("FUN_08047040");
-extern int not_bridge(uint8_t bus, uint8_t devfn) __asm__("FUN_080470c0");
-extern int get_translations(void *hdl, void *info) __asm__("FUN_08047120");
-extern void get_dev_info(void *info, struct pci_devinfo *d) __asm__("FUN_080473e0");
-extern int detach_device(struct pci_devinfo *dev, struct pci_ocb *ocb, int force) __asm__("FUN_080474c0");
-extern void pci_enable_command(uint8_t bus, uint8_t devfn, uint16_t bits) __asm__("FUN_080432a0");
-extern uint16_t pci_disable_decode(uint8_t bus, uint8_t devfn) __asm__("FUN_08043340");
-extern int pci_alloc_resource(struct pci_res *res, unsigned align, uint8_t bus) __asm__("FUN_08043ba0");
-extern int pci_free_resource(struct pci_res *res, uint8_t bus) __asm__("FUN_08044020");
-extern int pci_free_irq(unsigned irq) __asm__("FUN_08044300");
-extern int scan_device(uint8_t pri, uint8_t bus, uint8_t devfn) __asm__("FUN_080459a0");
+extern struct pci_devinfo *find_device_masked(unsigned vendor, unsigned device, unsigned vmask, unsigned dmask, unsigned index);
+extern struct pci_devinfo *find_busdev(uint8_t bus, uint8_t devfn);
+extern int irq_line_writable(uint8_t bus, uint8_t devfn);
+extern int same_irq_pin(uint8_t bus, uint8_t devfn);
+extern int not_bridge(uint8_t bus, uint8_t devfn);
+extern int get_translations(void *hdl, void *info);
+extern void get_dev_info(void *info, struct pci_devinfo *d);
+extern int detach_device(struct pci_devinfo *dev, struct pci_ocb *ocb, int force);
+extern void pci_enable_command(uint8_t bus, uint8_t devfn, uint16_t bits);
+extern uint16_t pci_disable_decode(uint8_t bus, uint8_t devfn);
+extern int pci_alloc_resource(struct pci_res *res, unsigned align, uint8_t bus);
+extern int pci_free_resource(struct pci_res *res, uint8_t bus);
+extern int pci_free_irq(unsigned irq);
+extern int scan_device(uint8_t pri, uint8_t bus, uint8_t devfn);
 
 struct hw_msg_funcs {
 	void *r00[7];
@@ -551,8 +551,8 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 	devfn = d->devfn;
 	get_dev_info(info, d);
 	pci_cur_dev = d;
-	pci_cur_bus = bus;
-	pci_cur_devfn = devfn;
+	pci_r6b = bus;
+	pci_r6c = devfn;
 	if (d->class == 0x60700)
 		cardbus = 1;
 	if (noinit)
@@ -792,7 +792,7 @@ static inline int rescan(void)
 	if (seen == NULL)
 		return -1;
 	p = seen;
-	for (bus = 0; bus <= pci_r70; bus++) {
+	for (bus = 0; bus <= pci_nbuses; bus++) {
 		for (dev = 0; dev < 32; dev++) {
 			nfn = 1;
 			for (fn = 0; fn < nfn; fn++) {
@@ -870,7 +870,7 @@ static inline int rescan(void)
 }
 
 typedef int (*cfg_fn)(uint8_t, uint8_t, unsigned, unsigned, void *);
-int PCI_IoMsg(resmgr_context_t *ctp, pci_msg_t *msg, struct pci_ocb *ocb) __asm__("FUN_08047a80");
+int PCI_IoMsg(resmgr_context_t *ctp, pci_msg_t *msg, struct pci_ocb *ocb);
 int PCI_IoMsg(resmgr_context_t *ctp, pci_msg_t *msg, struct pci_ocb *ocb)
 {
 	int last;

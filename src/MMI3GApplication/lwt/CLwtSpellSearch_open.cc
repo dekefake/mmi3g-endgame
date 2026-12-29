@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fno-omit-frame-pointer -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strlen=0x0804cc08 */
 
 unsigned textLength(const char *s) __asm__("strlen");

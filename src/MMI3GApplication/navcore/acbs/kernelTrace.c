@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memcpy=0x08049910 strcpy=0x08048cd0 strlen=0x0804cc08 printf=0x08048fc4 vsnprintf=0x08049d70 slogf=0x0804b660 abort=0x0804a294 exit=0x0804c888 open=0x0804cc5c close=0x0804d12c pthread_self=0x0804c3f0 TraceEvent=0x0804b9c4 ClockId_r=0x0804c914 ClockTime_r=0x0804cbec __udivdi3_i4=0x0804c428 */
 typedef __builtin_va_list Arguments;
 

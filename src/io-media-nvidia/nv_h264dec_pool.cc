@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN7hc_PoolC2Ev=0837ef34,_ZN7hc_PoolC1Ev=0837ef40,_ZN7hc_PoolD2Ev=0837ef54,_ZN7hc_PoolD1Ev=0837ef60,_ZN7hc_PoolD0Ev=0837ef6c */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN7hc_PoolC2Ev=0837ef34:4,_ZN7hc_PoolC1Ev=0837ef40,_ZN7hc_PoolD2Ev=0837ef54,_ZN7hc_PoolD1Ev=0837ef60,_ZN7hc_PoolD0Ev=0837ef6c */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
 __asm__(".set _ZTV9hc_PoolIf, _ZTV16INvH264decMemory");
 __asm__(".set _ZTV7hc_Pool, _ZTV16CNvH264decMemory");

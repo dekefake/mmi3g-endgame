@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN14CISLitIteratorC1Ev=0x08cc7440 _ZN17CISLitBlockReaderC2Ev=0x08ccf6a4 _ZN12CISLitReaderC1Ev=0x08cd0698 _ZN17CISLitRangeReaderC1Ev=0x08cc73fc _ZN17CISLitReaderStateC1Ev=0x08cc73ac _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN10CISLitAreaC1Ev=0x08301d74 memcpy=0x08049910 sprintf=0x0804bf58 strcat=0x0804a8ec strlen=0x0804cc08 strcmp=0x0804bcd4 */
 #include "CISLitIterator.h"
 #include "CISLitHouseNumber.h"

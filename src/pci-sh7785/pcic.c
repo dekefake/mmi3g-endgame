@@ -9,8 +9,9 @@
 #include "sh7785.h"
 
 extern int pci_default_board;
-extern uint8_t dev_present[16][4] __asm__("d_080525b8");
-extern int pci_irq_level[16][8] __asm__("d_080527fc");
+uint8_t dev_present[16][4] = { { 0 } };
+extern int pci_irq_level[16][8];
+const struct sh_cpu *sh_cpu;
 
 struct kdbg_private {
 	unsigned flags;

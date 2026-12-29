@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/bt */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/bt */
 /* asmtree-syms: _ZN13CTelephonyFSMC1EP20CTelephonyFSMContext=0x092220d8 _ZN15CHBEventHandlerC2Ev=0x0808581c _ZN21CTelephonyFSMTriggersC2Ev=0x092220b4 _ZN8CHBTimerC1EP15CHBEventHandler=0x08094968 _ZN15CPhoneLockStateC1Ev=0x0922912c _ZTV13CTelephonyFSM=0x099e5b60 */
 #include "CTelephonyFSM.h"
 

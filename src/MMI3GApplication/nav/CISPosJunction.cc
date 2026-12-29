@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CISPosPathC1Ev=0x08ee9cfc _ZN14CISPosJunctionC1Ev=0x08eea030 _ZN14CISPosJunctionC1ERKS_=0x08ee9f10 _ZN14CISPosJunctionD1Ev=0x08eea500 _ZN14CISPosJunctionD0Ev=0x08eea54c _ZTV14CISPosJunction=0x09917d40 _ZN13IPathJunctionD2Ev=0x08ee9880 memcpy=0x08049910 memmove=0x0804929c */
 #include "CISPosPath.h"
 

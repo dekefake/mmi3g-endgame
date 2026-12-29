@@ -60,8 +60,8 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetDunGWResultID(const char *s, int *out) __asm__("FUN_0814987c");
-int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, struct DunGWOpen_req *req) __asm__("FUN_08148d90");
-int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, struct DunGWOpen_resp *resp) __asm__("FUN_08148e98");
+int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08148d90");
+int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08148e98");
 int PCtrl_DunGWOpen_Call(struct PCtrl *p, const char *pDunGWCompName, struct PCtrl_inst *pTerminalInstData,
                          struct PCtrl_inst *pGWInstData) __asm__("FUN_08148bb0");
 
@@ -134,13 +134,14 @@ int PCtrl_DunGWOpen_Call(struct PCtrl *p, const char *pDunGWCompName, struct PCt
     return ret;
 }
 
-int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, struct DunGWOpen_req *req)
+int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct DunGWOpen_req *req = pData;
     int ret = 0;
 
-    asm ("" : "=r" (busy));
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -171,19 +172,19 @@ int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, struct DunGWOpen_req *req)
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_DunGWOpen_callDataComposeFunc(), function call GCFStruct_AppendStringFV(gw_write_call_name) failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }
 
-int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, struct DunGWOpen_resp *resp)
+int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct DunGWOpen_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -198,6 +199,5 @@ int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, struct DunGWOpen_resp *resp)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_DunGWOpen_respDataDecompFunc(), function call PCtrl_GetDunGWResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

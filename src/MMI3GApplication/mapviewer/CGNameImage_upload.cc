@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN14CGImageContextC1ERK11CGNameImageiiiiii=0x092446ec _ZN14CGImageContextD1Ev=0x092445f8 _ZN11CGPixelLockC2Ev=0x09244838 _ZN15CGPixelReadLockD1Ev=0x09244980 _ZN16CGPixelWriteLockD1Ev=0x092449cc _ZTV15CGPixelReadLock=0x099f05c8 _ZTV16CGPixelWriteLock=0x099f05d8 */
 #pragma interface "CGNameImage_upload.cc"
 

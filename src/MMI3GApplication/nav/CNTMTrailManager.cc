@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps -fno-rerun-cse-after-loop */
 /* asmtree-syms: opendir=0x0804ba88 readdir=0x08049f4c closedir=0x0804cee0 strlen=0x0804cc08 strcmp=0x0804bcd4 _ZN9CNTMTrailC1Ev=0x0820ccf0 _ZN9CNTMTrailD1Ev=0x0820d5dc _ZN17CNTMTrailIteratorC1Ev=0x0820cb3e _ZN16CNTMTrailManagerC1Ev=0x0820c870 _ZN16CNTMTrailManagerD1Ev=0x0820cac4 */
 #include "CNTMTrail.h"
 #include "navTrace.h"

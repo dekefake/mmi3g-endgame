@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 _ZN8SHeadingC1Ev=0x0828af44 _ZN8SWayTreeC1Ev=0x082951a4 _ZN8SWayTreeD1Ev=0x0829475c _ZN8SLaneRefC1Ev=0x082bc1c0 _ZN15SLaneConnectionC1Ev=0x082bc598 _ZN15SLaneConnectionD1Ev=0x082bc3ac */
 extern "C" void *memcpy(void *to, const void *from, unsigned int size);
 struct SHeading {

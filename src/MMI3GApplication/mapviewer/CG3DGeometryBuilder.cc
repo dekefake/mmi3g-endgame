@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdlPv=0x0807e414 __movstrSI12_i4=0x0804d180 _ZN14CG3DVertexNodeC2Ev=0x093c5a10 _ZN18CG3DGeometryVertexC1ERK14CG3DSpacePointRK16CG3DTexturePoint=0x093c5a48 _ZTV18CG3DGeometryVertex=0x09a27620 _ZN17CG3DPrimitiveNodeC2Ev=0x093c5ab8 _ZN17CG3DPrimitiveNodeD2Ev=0x093c5ad4 _ZTV21CG3DGeometryPrimitive=0x09a27600 _ZN21CG3DGeometryPrimitiveC1Ei=0x093c5af0 _ZN21CG3DGeometryPrimitiveD1Ev=0x093c5be8 _ZN21CG3DGeometryPrimitiveD0Ev=0x093c5c3c _ZN18CG3DPrimitiveRangeC1Ev=0x093c5e50 glVertexPointer=0x0804b5b8 glTexCoordPointer=0x08048c44 glEnableClientState=0x080499d4 glDisableClientState=0x0804c658 glEnable=0x0804c1f8 glDisable=0x08049ff4 */
 #include "CG3DGeometryBuilder.h"
 

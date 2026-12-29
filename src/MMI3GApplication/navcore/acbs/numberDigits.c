@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __udivdi3_i4=0x0804c428 */
 unsigned takeDecimalDigit(unsigned long long *value) __asm__("FUN_08e861f4");
 unsigned takeHexDigit(unsigned long long *value) __asm__("FUN_08e86284");

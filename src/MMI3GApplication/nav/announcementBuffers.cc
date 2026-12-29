@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memset=0x0804b7cc _ZN12CSymbolTableC1Ev=0x082bd404 _ZN12CSpeechStateC1Ev=0x082bb8e4 _ZN9CSymbolIdC1Ev=0x08287284 */
 extern "C" void *memset(void *s, int c, unsigned int n);
 

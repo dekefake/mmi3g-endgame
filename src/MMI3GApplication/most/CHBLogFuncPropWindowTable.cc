@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN10CHBParaTagC1EiPKv=0x0809cc98 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN27CHBLogFuncPropArrayOfRecordC2EP16CHBLogFuncConfig=0x08c60388 _ZN27CHBLogFuncPropArrayOfRecordD2Ev=0x08c603d4 _ZN18CHBParameterColumnC1Ev=0x08098974 _ZN18CHBParameterColumnD1Ev=0x0805f374 _ZTV25CHBLogFuncPropWindowTable=0x0980898c _ZN25CHBLogFuncPropWindowTableC1Ev=0x08c80824 _ZN25CHBLogFuncPropWindowTableD0Ev=0x08c80af4 _ZN25CHBLogFuncPropWindowTableD1Ev=0x08c80c18 _ZN25CHBLogFuncPropWindowTable5resetEv=0x08c807a4 */
 #include "CHBLogFuncPropWindowTable.h"
 #include "CHBMOSTConfigManager.h"

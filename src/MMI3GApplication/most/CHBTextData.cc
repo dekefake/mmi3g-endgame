@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc _ZN14CHBMMIDataBaseC2Ev=0x0805ebc4 _ZN11CHBTextDataC1Ev=0x0805f080 */
 typedef __SIZE_TYPE__ size_t;
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN8CDDOrderC1Ev=0x088bc9e0 _Z10hbListCopyI8CDDOrderEvPT_PKS1_i=0x088bf9c4 _ZN7CHBListI8CDDOrderE6insertEiiPKS0_=0x088bfa40 _ZN7CHBListI8CDDOrderE7reserveEi=0x088bfbb8 */
 #include "CHBList.h"
 

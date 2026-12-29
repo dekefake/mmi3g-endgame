@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CXacLaneC1Ei=0x08286f40 memset=0x0804b7cc _ZN12CXacWayFlagsC1Ev=0x08289b7c */
 
 extern "C" void *memset(void *destination, int value, unsigned size);

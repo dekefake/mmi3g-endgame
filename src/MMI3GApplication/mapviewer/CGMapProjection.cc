@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN14CGMapTransformC1Ev=0x08d59844 _ZN18CGProjectionCameraC1Ev=0x08d30aa4 _ZN20CGProjectionViewportC1Ev=0x080bbd60 _ZN15CGMapProjectionC1ERK16CGProjectionSizef=0x09334efc _ZN18CGProjectionMatrixC1Ev=0x093c6644 div=0x0804cd74 printf=0x08048fc4 */
 #include "CHBTrace.h"
 #include "CHBString.h"

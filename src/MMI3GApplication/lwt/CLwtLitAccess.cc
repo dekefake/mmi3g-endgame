@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN13CLwtLitAccessC1Ev=0x08f0950e _ZN16CISLitSearchPoolC1EP14CISLitDatabase=0x08ccb574 _ZN22CISLitDatabaseIteratorC1EP14CISLitDatabase=0x08ccea40 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c _ZN13CLwtTextQueryC1EPKciPv=0x08cce034 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN17CISLitSearchMatchC1Ev=0x08301d88 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CISGdbLitMainDirectory.h"
 #include "CLwtLitAccess.h"

@@ -1,5 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN8CNvTrace5TraceE12NvTraceLevelPKc17__builtin_va_list=0837c2a2 */
 /* asmtree-syms: _ZdaPv=0x08045984 */
+#include "nv_trace_lsda.h"
 struct nv_trace {
     int x0;
     int x4;

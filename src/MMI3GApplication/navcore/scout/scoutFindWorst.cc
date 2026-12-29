@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti */
 #include "scoutTraffic.h"
 
 enum { SCOUT_ERROR_WORST = 18, SCOUT_CHECKS = 1000, SCOUT_LEVELS = 12, SCOUT_OPTIONS_KEPT = 0x40800000 };

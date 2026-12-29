@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN28CHBFunctionPropUShortTriplesC1Ev=0x08099274 _ZN28CHBFunctionPropUShortTriplesD0Ev=0x08099064 _ZN28CHBFunctionPropUShortTriplesD1Ev=0x08099170 _ZTV28CHBFunctionPropUShortTriples=0x093d82f4 _ZN28CHBFunctionPropArrayOfRecordC2Ev=0x080a8040 _ZN28CHBFunctionPropArrayOfRecordD2Ev=0x080a80cc _ZN19CHBParaNumberVectorC1Ev=0x08098974 _ZN19CHBParaNumberVectorD1Ev=0x0805f374 _ZN13CHBParaNumberC1EtRK17CHBParaNumberInfo=0x0809cc98 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CHBFunctionPropUShortTriples.h"
 

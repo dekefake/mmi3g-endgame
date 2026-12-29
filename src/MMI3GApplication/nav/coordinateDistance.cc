@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fno-builtin-abs */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fno-builtin */
 /* asmtree-syms: abs=0x0804cdac __udivdi3_i4=0x0804c428 __udivsi3_i4=0x0804a33c __movstrSI12_i4=0x0804d180 __divdi3_i4=0x0804ab70 */
 struct SScaledPosition {
     int m_x;

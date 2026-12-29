@@ -146,7 +146,6 @@ int dvd_open(DvdDrive *d, int dev)
     if (__builtin_expect(p->m_pT == 0, 0))
         nvptr_create(p);
     register int z __asm__("r10");
-    __asm__ volatile ("" : "=r" (z));
     if (__builtin_expect(NV_FAILED((*p)->Open(dev)), 0)) {
         __asm__ volatile ("" : : "r" (z));
         dvd_trace_print(nv_trace_get(), 1, dvd_open_open_failed);

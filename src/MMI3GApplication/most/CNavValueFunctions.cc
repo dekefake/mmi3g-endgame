@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN14CMostShortItemC1EiRK10CMostRange=0x0809cb14 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZN15CMostStringItemC1Ei=0x0809b8c0 _ZTV15CNavFunctiondf2=0x0985ef34 _ZN15CNavFunctiondf2C1Ev=0x08e07f30 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZTV15CNavFunctiondf3=0x0985efcc _ZN15CNavFunctiondf3C1Ev=0x08e08608 */
 #include "CNavValueFunctions.h"
 

@@ -39,7 +39,6 @@ unsigned gv_bbits::get(unsigned n)
         __asm__ ("" : "+r" (v));
         unsigned q = r;
         __asm__ ("" : "+r" (q));
-        __asm__ ("" : "+r" (q));
         if (r > 8) {
             unsigned w = 8;
             do {
@@ -48,7 +47,6 @@ unsigned gv_bbits::get(unsigned n)
                 v |= c << t;
                 q = t;
             } while (q > w);
-            __asm__("" : "+r" (q));
         }
         left = 8 - q;
         v |= buf[bytepos] >> left;

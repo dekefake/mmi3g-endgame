@@ -8,14 +8,12 @@ struct PBResp {
     int result;
 };
 
-int sPB_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, struct PBResp *pResp) __asm__("FUN_0805a9cc");
+int sPB_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_0805a9cc");
 
-int sPB_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, struct PBResp *pResp)
+int sPB_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct PBResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -33,6 +31,5 @@ int sPB_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, struct PBR
         CDispatcher_SendError2Router(pResp->owner,
             "sPB_DataAccessDisconnect_respDataDecompFunc(), function call PB_DataAccessResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

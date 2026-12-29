@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strlen=0x0804cc08 strcpy=0x08048cd0 strcat=0x0804a8ec qsort=0x08049718 _ZN10SSignEntryC1Ev=0x082c3aa2 */
 extern "C" unsigned int strlen(const char *text);
 extern "C" char *strcpy(char *to, const char *from);

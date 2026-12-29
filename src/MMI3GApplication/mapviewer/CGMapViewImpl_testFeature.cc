@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKcj=0x08078018 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CMapPerspectiveC1Ev=0x08d314ec _ZN15CGMapViewCameraC1Ev=0x08d30aa4 _ZN15CGMapViewCameraC1ERKS_=0x08d30ae8 _ZN9CGMapAreaC1ERKS_=0x08121ba0 _ZNK7CHBListIiEixEi=0x08d454c0 _ZN7CHBListIiEC1Ei=0x08069378 _ZN7CHBListIiED1Ev=0x0804d504 _ZN7CHBListIiE6insertEiiPKi=0x0806bdc8 memcpy=0x08049910 fopen=0x0804b778 fclose=0x0804b98c fread=0x0804b5d4 fwrite=0x0804c5e8 __fpscr_values=0x09a61230 */
 #define CGMAPPOSITION_MEMBER_COPY
 #define CHBSTRING_INLINE_COMPARE_ASSIGN

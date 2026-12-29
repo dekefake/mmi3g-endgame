@@ -8,14 +8,12 @@ struct DDResp {
     int result;
 };
 
-int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp) __asm__("FUN_08085a78");
+int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08085a78");
 
-int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp)
+int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct DDResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -33,6 +31,5 @@ int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *p
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_DASetEventDest_respDataDecompFunc(), DD_DataAccessResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

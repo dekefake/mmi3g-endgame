@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9X08fc3144C1Ei=0x08fd14c4 _ZN9X08fc3144nwEj=0x0807e738 _ZN9X08fc3884C1Ei=0x08fd14c4 _ZN9X08fc3884nwEj=0x0807e738 _ZN9X08fc3ba0C1Ei=0x08fd14c4 _ZN9X08fc3ba0nwEj=0x0807e738 _ZN9X08fc570cC1Ei=0x08fd14c4 _ZN9X08fc570cnwEj=0x0807e738 _ZN9X08fc8ac8C1Ei=0x08fd14c4 _ZN9X08fc8ac8nwEj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 extern const CHBTraceInfo ti08fc3144 __asm__("d_09d789f0");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBThreadInfoC2Ev=0x08082360 _ZN13CHBThreadInfoC1ERKS_=0x080823a8 _ZN19CHBThreadInfoVectorC1EPK18CHBThreadInfoTable=0x080821b4 _ZN19CHBThreadInfoVectorC1ERKS_=0x08082240 _ZN19CHBThreadInfoVectorD1Ev=0x08082274 _Znwj=0x0807e738 _ZdlPv=0x0807e414 memset=0x0804b7cc */
 #include "CHBThreadInfoVector.h"
 

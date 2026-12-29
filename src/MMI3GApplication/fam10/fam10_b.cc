@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 char *h085bdda0(char *, unsigned) __asm__("FUN_085bdd68");
 int g085bdda0(char *, char *) __asm__("FUN_085c015c");
 int f085bdda0(char *self, char *out, unsigned *idx) __asm__("FUN_085bdda0");

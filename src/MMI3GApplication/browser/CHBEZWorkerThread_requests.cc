@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CBrowserErrorDataC1ERKii=0x083a54fc _ZN17CBrowserErrorDataD1Ev=0x083a5510 _ZN18CBrowserSearchDataC1Ei=0x083a4318 _ZN18CBrowserSearchDataD1Ev=0x083a4328 _ZN21CBrowserAddCookieDataC1Ei=0x083a5eb8 _ZN21CBrowserAddCookieDataD1Ev=0x083a5ec8 _ZN23CBrowserCertificateDataC1Ei=0x083a43d4 _ZN23CBrowserCertificateDataD1Ev=0x083a43e4 _ZN24CBrowserConfigureEfiDataC1ERKi=0x083a56ac _ZN24CBrowserConfigureEfiDataD1Ev=0x083a56be _ZN24CBrowserDeleteCookieDataC1ERKi=0x083a592c _ZN24CBrowserDeleteCookieDataD1Ev=0x083a593e _ZN24CBrowserModifyCookieDataC1ERKi=0x083a4ab4 _ZN24CBrowserModifyCookieDataD1Ev=0x083a4ac6 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBEZWorkerThread.h"
 

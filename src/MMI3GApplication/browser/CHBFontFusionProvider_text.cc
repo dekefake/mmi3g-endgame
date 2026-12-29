@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c gf_context_disable_alpha=0x0804aa04 gf_context_set_alpha=0x08049d8c gf_context_set_fgcolor=0x08048f54 gf_draw_begin=0x08049dc4 gf_draw_end=0x0804ca10 gf_draw_flush=0x08048f1c gf_draw_rect=0x08049a98 gf_surface_attach=0x0804c71c gf_surface_free=0x0804a390 T2K_MeasureTextInX=0x0804a898 FF_GlyphExists=0x08048bd4 FF_CM_RenderGlyph=0x0804c2d8 T2K_TransformXFunits=0x0804cfc0 T2K_PurgeMemory=0x0804c460 gf_surface_reattach=0x0804c850 gf_draw_bitmap=0x0804cb60 __fpscr_values=0x09a61230 */
 #include "CHBFontFusionProvider.h"
 #include "gf.h"

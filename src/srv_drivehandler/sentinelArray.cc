@@ -42,7 +42,7 @@ void clear0804e310()
 void init0804e350(int n) __asm__("FUN_0804e350");
 void init0804e350(int n)
 {
-    register Array0804e2dc *t __asm__("r8") = &table0804e310;
+    Array0804e2dc *t = &table0804e310;
     if (n) {
         t->m_count = n;
         Entry0804e350 *p = (Entry0804e350 *)operator new[](n * sizeof(Entry0804e350));
@@ -60,5 +60,4 @@ void init0804e350(int n)
             }
         }
     }
-    __asm__ volatile ("" : : "r"(t));
 }

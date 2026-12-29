@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837ba3e,_ZN15INvRefCountImplD0Ev=0837ba44,_ZN16CEncodeAudioBaseD1Ev=0837ba4a,_ZN16CEncodeAudioBaseD0Ev=0837ba56,_ZN16CEncodeAudioBaseC2Ev=0837ba62,_ZN16CEncodeAudioBaseC1Ev=0837ba6c -nopad */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
@@ -46,8 +46,13 @@ struct EncAudioInfo {
 
 struct CEncodeAudioBase : INvRefCountImpl, CBuffersFixed::ICallback {
     CEncodeAudioBase();
-    virtual void Open(), Close(), Start(), Stop(), SetInfo(), Get();
-    virtual void b0();
+    virtual void Open() {}
+    virtual void Close() {}
+    virtual void Start() {}
+    virtual void Stop() {}
+    virtual void SetInfo() {}
+    virtual void Get() {}
+    virtual void b0() {}
     int m_owner;
     EncAudioInfo m_info;
     CBuffersFixed m_queue;

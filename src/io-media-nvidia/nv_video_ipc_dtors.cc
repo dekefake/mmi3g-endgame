@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce=_ZN15CNvWorkerThreadI16NvVideoIpcPacketLi32EED1Ev=FUN_08112bc0,_ZN15CNvWorkerThreadI16NvVideoIpcPacketLi32EED0Ev=FUN_08112c80 -lsda=FUN_08112bc0=0837c32e,FUN_08112c80=0837c334 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce=_ZN15CNvWorkerThreadI16NvVideoIpcPacketLi32EED1Ev=FUN_08112bc0,_ZN15CNvWorkerThreadI16NvVideoIpcPacketLi32EED0Ev=FUN_08112c80 -lsda=_Z6_vi_mkI15CNvWorkerThreadI16NvVideoIpcPacketLi32EEEvPv=0837c328,FUN_08112bc0=0837c32e,FUN_08112c80=0837c334 */
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set vt_INvmRenderManager, _ZTV17INvmRenderManager + 8");
 __asm__(".set vt_INvRenderICallback, _ZTVN9INvRender9ICallbackE + 8");
@@ -60,12 +60,14 @@ void bc_dtor0(NvIface *p)
 __asm__("\t.text\n\t.p2align 5");
 
 struct CNvThread {
+    CNvThread();
     virtual ~CNvThread();
     virtual void t1();
     char d[60];
 };
 
 template <class T> struct CNvQueue {
+    CNvQueue(int n);
     ~CNvQueue();
     int d[12];
 };
@@ -74,10 +76,14 @@ struct NvVideoIpcPacket;
 
 template <class T, int N> struct CNvWorkerThread : CNvThread {
     CNvQueue<T> queue;
+    CNvWorkerThread() : queue(N) {}
 };
 
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLi32EE, _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLj32EE");
 __asm__(".set _ZN8CNvQueueI16NvVideoIpcPacketED1Ev, FUN_081129a0");
 
+inline void *operator new(unsigned, void *p) throw() { return p; }
+template <class T> void _vi_mk(void *p) { new (p) T(); }
+template void _vi_mk<CNvWorkerThread<NvVideoIpcPacket, 32> >(void *);
 template struct CNvWorkerThread<NvVideoIpcPacket, 32>;

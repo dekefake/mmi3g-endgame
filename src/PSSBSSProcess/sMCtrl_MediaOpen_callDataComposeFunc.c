@@ -22,18 +22,18 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int MCtrl_GetMediaTypeString(int type, const char **out) __asm__("FUN_081fb924");
 int MCtrl_GetOutputTypeString(int type, const char **out) __asm__("FUN_081fba74");
 int MCtrl_GetMediaResultID(const char *s, int *out) __asm__("FUN_081fb834");
-int sMCtrl_MediaOpen_callDataComposeFunc(void *gcf, struct MediaOpen_req *req) __asm__("FUN_0822d7ec");
-int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, struct MediaOpen_resp *resp) __asm__("FUN_0822d900");
+int sMCtrl_MediaOpen_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822d7ec");
+int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822d900");
 
-int sMCtrl_MediaOpen_callDataComposeFunc(void *gcf, struct MediaOpen_req *req)
+int sMCtrl_MediaOpen_callDataComposeFunc(void *gcf, void *pData)
 {
+    struct MediaOpen_req *req = pData;
     int ret = 0;
     const char *type = 0;
     const char *output = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -59,19 +59,20 @@ int sMCtrl_MediaOpen_callDataComposeFunc(void *gcf, struct MediaOpen_req *req)
         ret = 1;
     else if (MCtrl_GetOutputTypeString(req->output, &output) != 0)
         ret = 1;
-    else if (({ int r_ = GCFStruct_AppendIdentFV(gcf, "output", output); asm volatile ("" : : "r" (busy)); r_; }) != 0)
+    else if (GCFStruct_AppendIdentFV(gcf, "output", output) != 0)
         ret = 1;
     return ret;
 }
 
-int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, struct MediaOpen_resp *resp)
+int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct MediaOpen_resp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -86,6 +87,5 @@ int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, struct MediaOpen_resp *resp)
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_MediaOpen_respDataDecompFunc(), function call MCtrl_GetMediaResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

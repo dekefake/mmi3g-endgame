@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CSearchFlagsC1Ev=0x0820f25c _ZN16CDirectionSearchC1EiiiRK12CSearchFlags=0x0820e910 _ZN11CNameResultD1Ev=0x08226760 _ZN12CAddressNameC1Ev=0x08227294 _ZN12CNodeAddressC1Ev=0x0820e17c _ZN9CRoadListC1Ei=0x0822a618 _ZN9CRoadListD1Ev=0x0822a574 _ZN10CTextValueC1EPKc=0x08e9d280 _ZN14CPositionValueC1Eii=0x08e9d2a8 _ZN12CNumberValueC1ERKi=0x082109b0 _ZN10CSideValueC1ERKc=0x08210a20 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN13CSignPostTextC1Ev=0x0821127c _ZN13CSignPostTextD1Ev=0x082112d4 */
 #include "CWhereAmI.h"
 #include "navTrace.h"

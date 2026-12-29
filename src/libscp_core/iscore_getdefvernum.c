@@ -30,25 +30,22 @@ int ISCore_GetDefVerNum(ISCoreGd *c, const char *name, unsigned char *a, unsigne
     unsigned char *pa = a;
     unsigned char *pb = b;
 
-    ret = 1;
     if (cc == NULL) {
+        ret = 1;
     } else if (name == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid parameter.");
+        ret = 1;
     } else if (*name == 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (a == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (b == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (e == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (StarRec_PAL_MutexWait(cc->mutex) != 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_GetDefVerNum(): StarRec_PAL_MutexWait() failed.");

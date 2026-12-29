@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
 /* asmtree-syms: _ZdlPv=0x0807e414 socket=0x0804c380 send=0x0804be94 close=0x0804d12c strlen=0x0804cc08 strerror=0x080491bc __get_errno_ptr=0x0804acc0 sscanf=0x0804b4d8 ntohl=0x0804b238 _ZTV11CSocketBase=0x0992f3f8 _ZN11CSocketBaseC2Eiii=0x08f57160 _ZN11CSocketBaseD0Ev=0x08f57390 _ZN11CSocketBaseD1Ev=0x08f573e8 _ZN11CSocketBaseD2Ev=0x08f57434 _ZN9CNdrMutexC1EPKc=0x08f5687c _ZN9CNdrMutexD1Ev=0x08f56968 recv=0x0804b6b4 */
 #include "CSocketBase.h"
 #include "ndrTrace.h"

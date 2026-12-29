@@ -3,7 +3,7 @@ from glob import glob
 
 GAS = "$cross/sh4-unknown-linux-gnu-as -little -o $out $in"
 LD = "$cross/sh4-unknown-linux-gnu-ld -EL -m shlelf_linux --hash-style=sysv -o $out "
-GCC = "$GCC_3_3_5/gcc/xgcc -B$GCC_3_3_5/gcc/ -m4 -ml -O2 -fno-leading-underscore -Wall -Wp,-MD,$out.d -S -o $out $in"
+GCC = "$GCC_3_4_4/gcc/xgcc -B$GCC_3_4_4/gcc/ -m4 -ml -O2 -fno-leading-underscore -Wall -Wp,-MD,$out.d -S -o $out $in"
 PROGRAM = ("-dynamic-linker /usr/lib/ldqnx.so.2 -z now -z norelro --build-id=none -Ttext-segment=0x08040000 -e _start $in "
            "&& $cross/sh4-unknown-linux-gnu-strip $out")
 

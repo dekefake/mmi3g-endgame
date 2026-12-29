@@ -48,7 +48,7 @@ int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GCFNode **no
 int MediaRm_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_08231114");
 int MediaRm_BssAvrcpGetPlayerSetting_Call(struct MediaRm *m, int attr, int *value) __asm__("FUN_08230af4");
 int sMediaRm_BssAvrcpGetPlayerSetting_callDataCompFunc(void *gcf, struct GetPlayerSetting_req *req) __asm__("FUN_08230bec");
-int sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(void *gcf, struct GetPlayerSetting_resp *resp) __asm__("FUN_08230cb0");
+int sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08230cb0");
 
 int MediaRm_BssAvrcpGetPlayerSetting_Call(struct MediaRm *m, int attr, int *value)
 {
@@ -128,15 +128,12 @@ int sMediaRm_BssAvrcpGetPlayerSetting_callDataCompFunc(void *gcf, struct GetPlay
     return ret;
 }
 
-int sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(void *gcf, struct GetPlayerSetting_resp *resp)
+int sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct GetPlayerSetting_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
     struct GCFNode *list = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -151,9 +148,7 @@ int sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(void *gcf, struct GetPl
         ret = 1;
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(), function call MediaRm_GetBssAvrcpResultID() failed.");
-    } else if (({ int r_ = GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, "playerValueIdList", &list);
-                  asm volatile ("" : : "r" (busy));
-                  r_; }) != 0) {
+    } else if (GCFStruct_GetNextFV4Name(((struct GCFStruct *)gcf)->fields, "playerValueIdList", &list) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_BssAvrcpGetPlayerSetting_respDataDecompFunc(), function call GCFStruct_GetNextFV4Name(playerValueIdList) failed.");

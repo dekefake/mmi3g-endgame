@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV19CGPathStepperLinear=0x0982e54c _ZN17CGPathStepperBaseD2Ev=0x08d03d40 _ZN16CGMapStyleStreet8nameSizeEPKiR14SGMapStyleSizePii=0x0926a96c _ZN10CGNameRectC1Ev=0x080bbd60 _ZN12CGNameEngineC1Ev=0x08cfc1a0 _ZN19CGPathStepperSplineC1Ev=0x08cff580 _ZN19CGPathStepperSplineD1Ev=0x08cffa58 _ZN19CGPathStepperLinearC1Ev=0x08d0198c */
 #include "CGMapStyleStreet.h"
 #include "CGPathStepperSpline.h"

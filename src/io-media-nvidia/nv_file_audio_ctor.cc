@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837b3b0:4,_ZN15INvRefCountImplD0Ev=0837b3b6,_ZN10CFileAudioC2Ev=0837b3bc,_ZN10CFileAudioC1Ev=0837b3d8 -nopad -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c sprintf=0x08045aec _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZN9__gnu_cxx17_Atomic_add_mutexE=0x083806c8 pthread_create=0x08045090 _ZNSs4_Rep10_M_destroyERKSaIcE=0x08045da4 _ZNSs20_S_empty_rep_storageE=0x083805e8 _ZNSs4_Rep11_S_terminalE=0x08380540 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -10,8 +10,13 @@ static inline int fa_gthr_() { return &pthread_create != 0; }
 extern const char nv_rc_expr[] __asm__("nv_file_audio_open_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_file_audio_open_assert_fmt");
 extern const char nv_rc_file[] __asm__("nv_file_audio_open_rc_file");
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_demux_base.h"
 #include "nv_file_audio_class.h"
+
+struct fa_ctor_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void fa_ctor_rc_fn(void *p) { new (p) T; }
+template void fa_ctor_rc_fn<fa_ctor_rc>(void *);
 
 extern const char s_fa_name[] __asm__("nv_file_audio_open_fileaudio");
 extern const char s_fa_open[] __asm__("nv_file_audio_open_open");

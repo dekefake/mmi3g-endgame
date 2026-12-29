@@ -16,7 +16,6 @@ int Map16_Find(unsigned int key, const struct u16map *t, unsigned short n)
     if (n == 0)
         return -1;
     key &= 0xffff;
-    __asm__ ("" : "=r" (busy));
     hi = (unsigned short)(n - 1);
     do {
         mid = (lo + hi) >> 1;

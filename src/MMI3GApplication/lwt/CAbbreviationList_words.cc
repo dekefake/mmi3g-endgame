@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 strlen=0x0804cc08 strstr=0x0804ae2c fopen=0x0804b778 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN16CDirectoryReaderC1Ev=0x09386ab8 _ZN16CDirectoryReaderD1Ev=0x09386ba8 */
 struct FILE;
 

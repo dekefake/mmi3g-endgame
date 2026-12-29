@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN12CBranchStateD1Ev=0x08e6ee88 _ZN17CBranchStateQueueD1Ev=0x08e6eaa6 _ZN10CLevelListD1Ev=0x08111b6c _ZN11CBranchHeapD1Ev=0x08e6eaf4 _ZN14CTraversorLinkD1Ev=0x08e6565a _ZN10CLinkQueueD1Ev=0x08e656ce _ZN12CLinkVisitorD1Ev=0x08e65794 _ZN16CBranchTraversorD1Ev=0x08e657bc */
 void operator delete(void *p) __asm__("FUN_0807e414");
 

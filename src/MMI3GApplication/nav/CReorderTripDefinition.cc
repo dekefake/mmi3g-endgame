@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 memset=0x0804b7cc _ZN11CScoutInOutC2Ev=0x0821d3d0 _ZN13SReorderEntryC1Ev=0x0821a680 _ZN22CReorderTripDefinitionC1Ev=0x0821a6ac _ZN15CReorderOptionsC1Eh=0x081fe5e4 _ZN14CPositionStateC1Es=0x082019a0 */
 #include "CReorderTripDefinition.h"
 #include "CGrmRouteCalculate.h"

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15CNvmEncodeAudioC2Ev=0837b4b4,_ZN15CNvmEncodeAudioC1Ev=0837b4bc,_ZN15CNvmEncodeAudioD2Ev=0837b4c4,_ZN15CNvmEncodeAudioD1Ev=0837b4d0,_ZN15CNvmEncodeAudioD0Ev=0837b4dc */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837b4a8:4,_ZN15INvRefCountImplD0Ev=0837b4ae,_ZN15CNvmEncodeAudioC2Ev=0837b4b4,_ZN15CNvmEncodeAudioC1Ev=0837b4bc,_ZN15CNvmEncodeAudioD2Ev=0837b4c4,_ZN15CNvmEncodeAudioD1Ev=0837b4d0,_ZN15CNvmEncodeAudioD0Ev=0837b4dc */
 /* asmtree-syms: _ZdlPv=0x08045420 fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];

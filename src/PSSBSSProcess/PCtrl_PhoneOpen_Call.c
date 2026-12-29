@@ -70,7 +70,7 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int PCtrl_GetPhoneTypeString(int value, const char **s) __asm__("FUN_08149614");
 int PCtrl_GetPhoneResultID(const char *s, int *out) __asm__("FUN_08149588");
 int sPCtrl_PhoneOpen_callDataComposeFunc(void *gcf, struct PhoneOpen_req *req) __asm__("FUN_08144658");
-int sPCtrl_PhoneOpen_respDataDecompFunc(void *gcf, struct PhoneOpen_resp *resp) __asm__("FUN_08144870");
+int sPCtrl_PhoneOpen_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08144870");
 int PCtrl_PhoneOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, int *pHandles, int hfpVersion, int remoteFeatures) __asm__("FUN_081444a0");
 
 int PCtrl_PhoneOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, int *pHandles, int hfpVersion, int remoteFeatures)
@@ -222,15 +222,16 @@ int sPCtrl_PhoneOpen_callDataComposeFunc(void *gcf, struct PhoneOpen_req *req)
     return ret;
 }
 
-int sPCtrl_PhoneOpen_respDataDecompFunc(void *gcf, struct PhoneOpen_resp *resp)
+int sPCtrl_PhoneOpen_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct PhoneOpen_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -245,6 +246,5 @@ int sPCtrl_PhoneOpen_respDataDecompFunc(void *gcf, struct PhoneOpen_resp *resp)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }

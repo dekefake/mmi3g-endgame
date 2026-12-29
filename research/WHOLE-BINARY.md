@@ -198,7 +198,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
 
 - Every toolchain is a flake package (`nix/toolchains.nix`) with its `patches/` applied, and `nix develop` exports
   its path: `$BINUTILS_2_13_2_1`, `$BINUTILS_2_15`, `$BINUTILS_2_16_1` (`gas/as-new`, `ld/ld-new`, `binutils/ar`),
-  `$GCC_2_95_3`, `$GCC_2_95_3_QNX_NTO`, `$GCC_3_3_5`, `$GCC_3_4_4` (`gcc/xgcc`, `gcc/cc1`, ...),
+  `$GCC_2_95_3`, `$GCC_2_95_3_QNX_NTO`, `$GCC_3_4_4` (`gcc/xgcc`, `gcc/cc1`, ...),
   `$GCC_3_3_QNX` and `$QNX_INCLUDE` (the QNX 6.3.2 headers, `.cache/qnx-target/usr/include`: `qnx/include` plus
   libstdc++ from the 3.3 branch per `qnx/libstdc++-headers.txt`). Changing a patch rebuilds the toolchain.
   `tools/seed_sources.sh` adds the source archives in `.cache/src` to the Nix store so nothing is downloaded.
@@ -461,12 +461,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
     it). Its libgcc is GCC 3.4's own, non-PIC: `lib1funcs-3.4.s` pieces, the QNX branch's `config/sh/divdi.c`
     and 3.4.4 `libgcc2.c` (`L_udivmoddi4`, `L_clz`) at 3.4.4 `-O2 -fno-delayed-branch -fno-regmove`, with the
     config headers of `src/ndr/libgcc`.
-  - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not
-    (`patches/gcc/gcc-*-sh-save-pr-with-frame-pointer.patch`).
-- `$GCC_3_3_5` is FSF GCC 3.3.5 with QNX changes; it compiles the asmtree overrides (`SOURCE.md`, `tools/match.py`).
-  The changes: `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
-  dependence to the last scheduled insn), `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
-  sorted by rank and merged under the ready ones, ties to the older) and `gcc-3.3.5-sh-save-pr-with-frame-pointer.patch`.
+  - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not.
 - Telling 3.4.4 from 3.3.5: 3.4.4 turns `if (a == b) r = 0; else r = 1;` into `subc`/`add #1` (3.3.5 never emits
   that), and with an `int` flag `resp != 0 && fail == 1` becomes `mov #-1`/`negc`/`and` (3.3.5 needed `_Bool`).
 - GCC 3.4.4 changes found through SQLite 3.3.7 (statically linked into PSSBSSProcess). A 64-bit `HOST_WIDE_INT`
@@ -474,7 +469,10 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   an unsigned 64-bit `x > 0` into `x != 0` (`or`/`tst`) where the firmware compares the words with `cmp/hi` against
   two `mov #0` registers, so 3.4 is built on an i686 host (`.#gcc-3_4_4`). QNX's `__sdivsi3_i4` clobbers r0-r3
   (`gcc-3.4.4-sh-divsi3-i4-clobber-r0-r3.patch`); in `-m4a` code the call clobbers r0 and r1 only (`divsi3_i4_sh4a` in
-  `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. 64-bit division calls
+  `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. The compiler of label
+  `RL_qnx_os_632a_PSP3_07283A` (pci-sh7785) keeps r0 and r1 as well: `-mdiv-keeps-r0-r1`. Stock 3.4.4 reads its shift cost
+  tables past their end for a shift by 32 or more, so the code depended on the compiler's own layout
+  (`gcc-3.4.4-sh-shift-count-bounds.patch` takes the count modulo 32: a shift by 64 is a `nop`, as in the firmware). 64-bit division calls
   `__udivdi3_i4`/`__divdi3_i4` as const library calls (`gcc-3.4.4-sh-divdi3-i4.patch`: a real call keeps the frame,
   `LCT_CONST` lets values loaded from memory live across it). The other GCC 3.4.4 binaries are unchanged
   by both.
@@ -1017,8 +1015,7 @@ the old-SDK one (test-dev-nvram, ipc-test).
    - A `GCC: (GNU) 3.4.4` binary whose argument loads sit at their computation (`mov.l @(8,r4),r5` before the
      function pointer load, `sts macl,r5` right after the `mul.l`) where 3.4.4 moves them to the argument copy was
      built with 3.3's combine: 3.4 refuses to combine into a hard register only when its class is likely spilled.
-     `$GCC_3_3_QNX` with `-fno-ident` and the `.comment` entries written by the build matches it (libhybrid);
-     `$GCC_3_3_5` gives the same code but saves `pr` in leaf functions.
+     `$GCC_3_3_QNX` with `-fno-ident` and the `.comment` entries written by the build matches it (libhybrid).
    - A parameter held in two callee-saved registers at once (`mov r6,r10; mov r6,r9`) is used under two names:
      a local copy (`ctx = (void *)h;`) for some uses, the parameter for the others (libhybrid's `Platform` wrappers
      lock with the copy and pass the parameter).
@@ -2417,7 +2414,7 @@ as a `const char x[]` before the table, in `.rodata` order (the reverse of the e
 names wherever the first half reused the literal (conf's `"enabled"`).
 
 Start every new binary this way: no firmware-derived asm is checked in; `tools/fwasm.sh <firmware file> <name>
-<link.txt> <outdir>` generates it at build time (`b.firmware_asm`; copy `src/multicored/build.py`).
+<link.txt> <outdir>` generates it at build time (`b.firmware_asm`; see `src/mme-becker/build.py`).
 It runs `asmtree.py gen --incbin` on the firmware file with `layout/<name>.bodies`, then `tools/asmsrc.py split
 <gendir> <bodies> layout/<name>.link <outdir>/asm`, which writes one `.S` per function, named like the function (instruction
 words with the disassembly as comment, literal pool words naming the `FUN_`/`d_`/`s_` they point at), plus
@@ -5220,7 +5217,7 @@ and its choices say what the source was.
 - To see the chains, ticks and available sets, build a diagnostic stock 3.3.5 (it renames like QNX's, only the
   scheduling differs) with an `fprintf` after `do_replace (this, best_new_reg)` in `regrename.c` printing `reg`,
   `best_new_reg`, `this_tick` and `tick[]` of the registers not in `this_unavailable`: `overrideAttrs` with a
-  `postPatch` on `gcc-3_3_5`, built with `nix build --impure -f`. `-dn` dumps the insns the chains refer to.
+  `postPatch` on FSF 3.3.5 sources, built with `nix build --impure -f`. `-dn` dumps the insns the chains refer to.
   The same override works on `gcc-3_3_qnx` itself (`builtins.getFlake` on a copy of `flake.nix`, `flake.lock`, `nix`,
   `patches` and `qnx`; about two minutes on devbox): an `fprintf` of `reg_names[new_reg]` and `tick[new_reg]` in
   the candidate loop puts every chain's candidates and ticks on its `renamed as` line. The store directory copied

@@ -30,7 +30,6 @@
             GCC_2_95_3 = tc.gcc-2_95_3;
             GCC_2_95_3_QNX_NTO = tc.gcc-2_95_3-qnx-nto;
             GCC_2_95_QNX_SRC = tc.gcc-2_95-qnx-src;
-            GCC_3_3_5 = tc.gcc-3_3_5;
             GCC_3_3_QNX = tc.gcc-3_3_qnx;
             GCC_3_3_QNX_SRC = tc.gcc-3_3-qnx-src;
             GCC_3_4_4 = tc.gcc-3_4_4;

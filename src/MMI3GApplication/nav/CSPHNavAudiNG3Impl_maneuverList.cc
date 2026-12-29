@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CRoadInfoListC1ERK13CRoadInfoData=0x083387bc _ZN13CRoadInfoListD1Ev=0x08336e20 _ZN18CGSignPostRoadInfoC1Ev=0x08336c28 _ZN18CGSignPostRoadInfoD1Ev=0x08336cb0 _ZN13CNavSignEntryC1Ev=0x085740c8 _ZN13CNavSignEntryD1Ev=0x085740f0 _ZN7CHBListI13CNavSignEntryEC1Ei=0x0857427c _ZN7CHBListI13CNavSignEntryED1Ev=0x08574144 _ZN13CNavManeuversC1Ev=0x08d2fbcc _ZN13CNavManeuversD1Ev=0x080c0930 _ZN16CNavManeuverPoisC1Ev=0x08574630 _ZN16CNavManeuverPoisD1Ev=0x08574650 sscanf=0x0804b4d8 atoi=0x0804c9d8 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CSPHNavAudiNG3Impl.h"

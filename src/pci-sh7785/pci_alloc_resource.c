@@ -2,7 +2,7 @@
 #include "server.h"
 #include <sys/rsrcdbmgr.h>
 
-const char s_failed[] __asm__("s_0804f870") = "Failed";
+const char s_failed[] = "Failed";
 
 int pci_alloc_resource(struct pci_res *res, unsigned align, uint8_t bus)
 {

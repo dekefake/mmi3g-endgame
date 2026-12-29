@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 _ZTV13CRBDiagTarget=0x09a249f4 _ZN16SDiagServiceKeyC1Ev=0x08fd9130 _ZN17CDiagServiceEntryC1ERK15SDiagServiceIdsRK13CRBDiagTarget=0x093a7a10 */
 #include "CRBDiagQueue.h"
 

@@ -44,7 +44,6 @@ int smlp_Open(struct smlp *p, const char *name, void *cb, void *ctx)
         {
             void *fd = _dss_io_open("/dev/bt/irmc", &o);
             register int off __asm__("r8") = 0x153c;
-            __asm__ ("" : "+r" (off));
             off += (int)h;
             ((void **)off)[3] = fd;
             if (fd == 0)

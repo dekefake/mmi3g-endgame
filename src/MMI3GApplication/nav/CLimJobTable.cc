@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN12CLimJobTableC1Ev=0x08f04fbc _ZN12CLimJobTableD1Ev=0x08f05014 _ZN7SLimJobC1Ev=0x08f04fa4 _ZN10CLimFilterD1Ev=0x08efe234 */
 #include "CLim.h"
 

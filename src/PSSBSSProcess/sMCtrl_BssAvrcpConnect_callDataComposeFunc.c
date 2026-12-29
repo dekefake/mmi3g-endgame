@@ -21,18 +21,17 @@ int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__(
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int MCtrl_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_081fb8ac");
 int MCtrl_GetBssAvrcpReasonID(const char *s, int *out) __asm__("FUN_081fb8c8");
-int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, struct AvrcpConnect_req *req) __asm__("FUN_0822d23c");
-int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, struct AvrcpConnect_resp *resp) __asm__("FUN_0822d2f0");
+int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822d23c");
+int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822d2f0");
 
-int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, struct AvrcpConnect_req *req)
+int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, void *pData)
 {
+    struct AvrcpConnect_req *req = pData;
     int ret = 0;
     const char *role = 0;
-    register int busy asm ("r11");
-
-    asm ("" : "=r" (busy));
-
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -51,22 +50,21 @@ int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, struct AvrcpConnect_re
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssAvrcpConnect_callDataComposeFunc(), function call GCFStruct_AppendStringFV(localChannelRole) failed.");
     }
-    asm volatile ("" : : "r" (busy));
     return ret;
 }
 
-int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, struct AvrcpConnect_resp *resp)
+int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct AvrcpConnect_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
     const char *reason;
     int *handle = 0;
-    register int busy asm ("r11");
-
-    asm ("" : "=r" (busy));
     reason = 0;
 
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -88,7 +86,7 @@ int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, struct AvrcpConnect_res
         ret = 1;
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssAvrcpConnect_respDataDecompFunc(), function call MCtrl_GetBssAvrcpReasonID() failed.");
-    } else if (({ asm volatile ("" : : "r" (busy)); resp->result; }) == 0) {
+    } else if (({resp->result; }) == 0) {
         if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
             ret = 1;
             CDispatcher_SendError2Router(resp->owner,

@@ -27,7 +27,6 @@ int sPhone_SendGetRadioBandsResp(struct sPhone *p, void *resp, unsigned int band
             CDispatcher_SendError2Router(p->owner, "sPhone_SendGetRadioBandsResp(): GCFStruct_InitListFV() failed.");
             err = 1;
         } else {
-            __asm__ volatile ("" : : "r" (err));
             if ((bands & 1) && GCFStruct_AppendIdentListFV(list, "PHONE_RADIO_BAND_GSM_900") != 0) {
                 err = 1;
                 CDispatcher_SendError2Router(p->owner,

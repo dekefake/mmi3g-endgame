@@ -4,12 +4,12 @@
 #include <dlfcn.h>
 #include <sys/dispatch.h>
 
-extern const char *pci_progname __asm__("d_080520a0");
-extern const char *const pci_default_module __asm__("d_0804f684");
-extern const char s_pci_entry[] __asm__("s_0804f694");
-extern void *dl_open(const char *name, int mode) __asm__("FUN_08041f60");
-extern void *dl_sym(void *handle, const char *name) __asm__("FUN_08041fc0");
-extern int dl_close(void *handle) __asm__("FUN_08042060");
+extern const char *pci_progname;
+extern const char *const pci_default_dl[];
+extern const char s_pci_entry[];
+extern void *dl_open(const char *name, int mode);
+extern void *dl_sym(void *handle, const char *name);
+extern int dl_close(void *handle);
 
 int load_module(const char *opts, const char *name)
 {
@@ -19,8 +19,8 @@ int load_module(const char *opts, const char *name)
 	const struct pci_hw_funcs *e;
 
 	if (opts == NULL && name == NULL) {
-		if (pci_default_module)
-			strcpy(path, pci_default_module);
+		if (pci_default_dl[0])
+			strcpy(path, pci_default_dl[0]);
 	} else if (strchr(name, '/'))
 		strcpy(path, name);
 	else
