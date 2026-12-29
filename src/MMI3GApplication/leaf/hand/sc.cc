@@ -1,4 +1,0 @@
-/* asmtree-cflags: -gcc=3.4 -fdelayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-extern "C" {
-struct S0845f41c_b { int f0; int f4; int f8; int f12; int f16; int f20; int f24; int f28; int f32; int f36; int f40; int f44; }; struct S0845f41c_a { int f0; int f4; int f8; int f12; int f16; int f20; int f24; int f28; int f32; int f36; int f40; int f44; }; void FUN_0845f41c(S0845f41c_a *a, S0845f41c_b *b) { int t1 = b->f0; int t2 = b->f4; a->f0 = t1; int t3 = b->f8; a->f4 = t2; int t4 = b->f12; a->f8 = t3; int t5 = b->f16; a->f12 = t4; a->f16 = t5; int t6 = b->f20; int t7 = b->f32; a->f20 = t6; int t8 = b->f24; a->f24 = t8; int t9 = b->f28; a->f28 = t9; int t10 = b->f36; a->f32 = t7; a->f36 = t10; int t11 = b->f44; int t12 = b->f40; a->f40 = t12; a->f44 = t11; }
-}

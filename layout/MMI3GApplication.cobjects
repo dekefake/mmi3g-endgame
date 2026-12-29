@@ -24,12 +24,22 @@
 093bcfc0 src/MMI3GApplication/swdl/ipcDevice.c .rodata=09a26b04
 093a94bc src/MMI3GApplication/diag/CRBDiagConfigurator_load.cc .rodata=09a24bdc
 split src/MMI3GApplication/leaf/calls.cc
-split src/MMI3GApplication/leaf/fields.cc
+split src/MMI3GApplication/nav/CNavRoadPosition_ctor.cc
+split src/MMI3GApplication/nav/CGtmFileReader_ctor.cc
+split src/MMI3GApplication/nav/navDisplayStatus.cc
+split src/MMI3GApplication/mme/CGMmeRipReqData_copy.cc
+split src/MMI3GApplication/profilemanager/CProfileManagerCommandHandler_presCtrl.cc
+split src/MMI3GApplication/nav/dbmBlockPlace.cc
+split src/MMI3GApplication/nav/CRussianNumber_reset.cc
 split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
 split src/MMI3GApplication/leaf/goto_nosib.cc
 split src/MMI3GApplication/leaf/nd/fields.cc
 split src/MMI3GApplication/leaf/nd/goto.cc
+split src/MMI3GApplication/netfront/window_graphics_close.c
+split src/MMI3GApplication/netfront/transfer_flags.c
+split src/MMI3GApplication/netfront/js_state_check.c
+split src/MMI3GApplication/netfront/parser_element_dispatch.c
 split src/MMI3GApplication/malloc/malloc_trace.c
 split src/MMI3GApplication/hb/assertOwnerSet.cc
 split src/MMI3GApplication/hb/listRefAdd.cc
@@ -80,7 +90,7 @@ split src/MMI3GApplication/hydra/CGHydraHelpers.cc
 split src/MMI3GApplication/nav/coordinateDistanceX.cc
 split src/MMI3GApplication/lwt/lwtLitHelpers.cc
 split src/MMI3GApplication/isdb/CISLitCheck.cc
-split src/MMI3GApplication/leaf/os/oslift_nosib_nofp.c
+split src/MMI3GApplication/isdb/CISGdbLitBlock_recover.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase_message.cc
 split src/MMI3GApplication/hb/equalBytes.cc
@@ -4075,7 +4085,7 @@ split src/MMI3GApplication/dsi/CDSIMsgChannelThread.cc
 split src/MMI3GApplication/dsi/CDSISocketChannel.cc
 split src/MMI3GApplication/dsi/CDSIShellSA.cc
 split src/MMI3GApplication/dsi/CHmiDSIController_destructor.cc
-split src/MMI3GApplication/leaf/hand/sc.cc
+split src/MMI3GApplication/mme/CSGMmeBrowseResponse_copy.cc
 split src/MMI3GApplication/gcf/CGcfMessage.cc
 split src/MMI3GApplication/gcf/CGcfApiBase.cc
 split src/MMI3GApplication/gcf/CGScpApi.cc
