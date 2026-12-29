@@ -314,6 +314,8 @@ int wmadec_process(Codec *codec, unsigned *consumed)
             decoder->in.bufSizes[0] = decoder->block_remaining;
         }
         decoder->out.bufs[0] = codec->output_buffer;
+        if (decoder->block_remaining == 0) {
+        }
         result = handle->fxns->process(handle, &decoder->in, &decoder->out, &in_args, &out_args);
         result = handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
         if (decoder->first && result == 0) {
@@ -344,6 +346,10 @@ int wmadec_process(Codec *codec, unsigned *consumed)
                         input->channel_mask = 2;
                     else
                         input->channel_mask = 4;
+                    if (*consumed) {
+                    }
+                    if (out_args.extendedError) {
+                    }
                     mixer_convert_mode(input->channel_mask, input->unknown_52);
                     mixer_store_atomic(input->stream, 1);
                 }
@@ -357,7 +363,7 @@ int wmadec_process(Codec *codec, unsigned *consumed)
             }
         }
         decoder->block_remaining -= out_args.bytesConsumed;
-        if (result) {
+        if (*consumed) {
         }
         if (!decoder->block_remaining) {
             decoder->block_remaining = decoder->block_size;
@@ -412,14 +418,20 @@ int wmaprodec_process(Codec *codec, unsigned *consumed)
             result = handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
             if (decoder->first && result == 0) {
                 if (status.sampleRate != MIXER_RATE) {
+                    if (codec->input_count) {
+                    }
                     in_format.unknown_0 = 1;
                     in_format.bits = status.bitsPerSample;
                     in_format.channels = status.numChannels;
                     in_format.sample_rate = status.sampleRate;
                     out_format.unknown_0 = 1;
                     out_format.bits = MIXER_BITS;
+                    if (codec->read_pointer == 0) {
+                    }
                     out_format.channels = status.numChannels;
                     out_format.sample_rate = MIXER_RATE;
+                    if (input->channels == 1) {
+                    }
                     if (0 == src_open(&in_format, &out_format, rate_converter)) {
                         codec->convert_rate = 1;
                     }
@@ -443,8 +455,6 @@ int wmaprodec_process(Codec *codec, unsigned *consumed)
                             input->channel_mask = 15;
                         mixer_convert_mode(input->channel_mask, input->unknown_52);
                         mixer_store_atomic(input->stream, 1);
-                        if (result) {
-                        }
                     }
                     codec->output_block_size = input->channels << 10;
                     codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
@@ -458,8 +468,6 @@ int wmaprodec_process(Codec *codec, unsigned *consumed)
         }
     } else {
         result = handle->fxns->control(handle, XDM_RESET, 0, &status);
-        if (result) {
-        }
         *consumed = 0;
         codec->flush = 0;
     }
