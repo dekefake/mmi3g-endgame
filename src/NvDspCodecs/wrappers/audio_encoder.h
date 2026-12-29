@@ -90,9 +90,9 @@ extern void QUE_put(QUE_Handle queue, void *element);
 extern QUE_Handle fn_8097ad80(void *attrs);
 extern SEM_Handle fn_8097a260(int count, SEM_Attrs *attrs);
 extern unsigned fn_807c0cfc(unsigned type);
-extern int fn_8077ae50(void *unknown_392, SEM_Handle semaphore, QUE_Handle free_commands, QUE_Handle pending_commands);
-extern void fn_80774800(void *unknown_392, int unknown_1);
-extern void fn_807749a8(void *unknown_392, int max_speed);
-extern void fn_8077acec(void *unknown_392);
+extern int fn_8077ae50(unsigned unknown_392, SEM_Handle semaphore, QUE_Handle free_commands, QUE_Handle pending_commands);
+extern void fn_80774800(unsigned unknown_392, int unknown_1);
+extern void fn_807749a8(unsigned unknown_392, int max_speed);
+extern void fn_8077acec(unsigned unknown_392);
 
 #endif

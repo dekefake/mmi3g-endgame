@@ -158,7 +158,7 @@ typedef struct Codec {
     unsigned created;
     float unknown_384;
     unsigned unknown_388;
-    void *unknown_392;
+    unsigned unknown_392;
     AudioInput *inputs[5];
     unsigned short input_count;
     unsigned output_block_size;
