@@ -19,6 +19,8 @@ private:
 
 class CSPAdbEngineeringStub : public CHBStub {
 public:
+    CSPAdbEngineeringResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09121988");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_09121850");
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_091219c8");
 };
 
@@ -32,4 +34,16 @@ void CSPAdbEngineeringStub::sendResponse0(const int &value1, const int &value2)
         message->payload().m_4 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPAdbEngineeringResponse *CSPAdbEngineeringStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPAdbEngineeringResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPAdbEngineeringStub::sendBusy(const CHBStubClient &client)
+{
+    CSPAdbEngineeringResponse *message = new CSPAdbEngineeringResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

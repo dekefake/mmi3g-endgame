@@ -4,6 +4,8 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo traceCreate __asm__("d_09ce0a80");
 extern const char s_sourceFile[] __asm__("s_0956413c");
 extern const char s_noText[] __asm__("d_09564c30");
@@ -889,4 +891,10 @@ CSPHNavAudiNG3Impl::CSPHNavAudiNG3Impl()
     setGuidanceState(0);
     setNavigationState(0);
     readPersistence(this);
+}
+
+CPresCtrl *createCSPHNavAudiNG3Impl() __asm__("FUN_0804e2f8");
+CPresCtrl *createCSPHNavAudiNG3Impl()
+{
+    return new CSPHNavAudiNG3Impl;
 }

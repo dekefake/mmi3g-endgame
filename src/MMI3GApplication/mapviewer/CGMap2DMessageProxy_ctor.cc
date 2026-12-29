@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZTV19CGMap2DMessageProxy=0x098332e4 _ZN19CGMap2DMessageProxyC1Eii=0x08d2c364 _ZN14CGMap2DPoiListC1Ev=0x08d28dac _ZN16CGMap2DSelectionC1Ev=0x08d32a78 _ZN16CGMap2DRouteListC1Ev=0x08d28e28 _ZN13CGMap2DStatusC1Ev=0x081138a8 _ZN22CGMap2DRestrictionListC1Ev=0x08122f14 _ZN18CGMap2DCameraStateC1Ev=0x08d30aa4 _ZN11CGMap2DAreaC1Ev=0x08d31cb4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZTV19CGMap2DMessageProxy=0x098332e4 _ZN19CGMap2DMessageProxyC1Eii=0x08d2c364 _ZN14CGMap2DPoiListC1Ev=0x08d28dac _ZN16CGMap2DSelectionC1Ev=0x08d32a78 _ZN16CGMap2DRouteListC1Ev=0x08d28e28 _ZN13CGMap2DStatusC1Ev=0x081138a8 _ZN22CGMap2DRestrictionListC1Ev=0x08122f14 _ZN18CGMap2DCameraStateC1Ev=0x08d30aa4 _ZN11CGMap2DAreaC1Ev=0x08d31cb4 */
 #include "CGMap2DMessage.h"
+
+void *operator new(unsigned size) throw();
 
 const int *map2DInterfaceInfo() __asm__("FUN_08d2c014");
 
@@ -48,4 +50,10 @@ private:
 CGMap2DMessageProxy::CGMap2DMessageProxy(int context, int receiver)
     : CHBClient(context, receiver, 101, map2DInterfaceInfo(), m_attributeStates, m_requestStates)
 {
+}
+
+CGMap2DMessageProxy *createCGMap2DMessageProxy(int context, int receiver) __asm__("FUN_08d2c498");
+CGMap2DMessageProxy *createCGMap2DMessageProxy(int context, int receiver)
+{
+    return new CGMap2DMessageProxy(context, receiver);
 }

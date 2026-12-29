@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN13CSGUSBSDCStubC2Ev=0x089c2304 _ZN18CUsbDeviceListenerC2Ev=0x089c06d8 _ZN17CUsbPowerListenerC2Ev=0x089c06fc _ZN12CHBJobThreadC1EPKci=0x08c77d14 _ZTV9CSGUSBSDC=0x0971b940 _ZN9CSGUSBSDCC1Ev=0x089c07f8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN13CSGUSBSDCStubC2Ev=0x089c2304 _ZN18CUsbDeviceListenerC2Ev=0x089c06d8 _ZN17CUsbPowerListenerC2Ev=0x089c06fc _ZN12CHBJobThreadC1EPKci=0x08c77d14 _ZTV9CSGUSBSDC=0x0971b940 _ZN9CSGUSBSDCC1Ev=0x089c07f8 */
 #include "CSGUSBSDC.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo usbSdcTrace __asm__("d_09d08c04");
 extern const CHBJobId noJob __asm__("d_09d0ad54");
@@ -24,4 +26,10 @@ CSGUSBSDC::CSGUSBSDC()
     startPower(self());
     m_worker = startUsbWorker(workerName);
     m_powerMonitor = startPowerMonitor(powerMonitorName);
+}
+
+CSGUSBSDC *createCSGUSBSDC() __asm__("FUN_0804f37c");
+CSGUSBSDC *createCSGUSBSDC()
+{
+    return new CSGUSBSDC;
 }

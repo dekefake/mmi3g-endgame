@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CPPhonebookProxyC1Eii=0x08721448 _ZTV16CPPhonebookProxy=0x095d8a7c _ZN11CHBPairListC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN15PhonebookFieldAC1Ev=0x08073e7c _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CPPhonebookProxyC1Eii=0x08721448 _ZTV16CPPhonebookProxy=0x095d8a7c _ZN11CHBPairListC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN15PhonebookFieldAC1Ev=0x08073e7c _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 */
+
+void *operator new(unsigned size) throw();
 
 extern char *const emptyString __asm__("d_09a31390");
 
@@ -80,9 +82,16 @@ private:
     CHBString m_384;
     CHBString m_388;
     CHBString m_392;
+    int m_reserved[1];
 };
 
 CPPhonebookProxy::CPPhonebookProxy(int address, int context)
     : CHBClient(address, context, 29, names(), &m_104, &m_108)
 {
+}
+
+CPPhonebookProxy *createCPPhonebookProxy(int address, int context) __asm__("FUN_08721534");
+CPPhonebookProxy *createCPPhonebookProxy(int address, int context)
+{
+    return new CPPhonebookProxy(address, context);
 }

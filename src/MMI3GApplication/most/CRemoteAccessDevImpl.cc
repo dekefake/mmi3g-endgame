@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV20CRemoteAccessDevImpl=0x095dde78 _ZN20CRemoteAccessDevImplC1Ev=0x087430f8 _ZN13CMostDevImplAC2Ev=0x08075388 _ZN13CMostDevImplBC2Ev=0x08c55ea4 _ZN13CMostDevImplCC2Ev=0x08182f60 _ZN13CMostDevImplDC2Ev=0x080b44a4 _ZN12CPDebugShellC1Ev=0x08743680 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV20CRemoteAccessDevImpl=0x095dde78 _ZN20CRemoteAccessDevImplC1Ev=0x087430f8 _ZN13CMostDevImplAC2Ev=0x08075388 _ZN13CMostDevImplBC2Ev=0x08c55ea4 _ZN13CMostDevImplCC2Ev=0x08182f60 _ZN13CMostDevImplDC2Ev=0x080b44a4 _ZN12CPDebugShellC1Ev=0x08743680 */
 #include "CHBTrace.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo constructorInfo __asm__("d_09cf6c60");
 extern const char constructorText[] __asm__("d_095de824");
@@ -168,4 +170,10 @@ CRemoteAccessDevImpl::CRemoteAccessDevImpl()
     error.notify();
     error.process();
     m_192->service()->addListener(this);
+}
+
+CRemoteAccessDevImpl *createCRemoteAccessDevImpl() __asm__("FUN_08050214");
+CRemoteAccessDevImpl *createCRemoteAccessDevImpl()
+{
+    return new CRemoteAccessDevImpl;
 }

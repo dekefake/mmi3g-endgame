@@ -23,6 +23,8 @@ private:
 
 class CSPHDiagHMIMethodsStub : public CHBStub {
 public:
+    CSPHDiagHMIMethodsResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09176e78");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_09176b38");
     void responseStoredTrafficProgramState(const int &value1, const unsigned char &value2) __asm__("FUN_091774e0");
     void responseStoredPopupOnLanguageSwitch(const int &value1, const unsigned char &value2) __asm__("FUN_091773ac");
     void responseSetAllLanguages(const unsigned char &value) __asm__("FUN_091770b0");
@@ -135,4 +137,16 @@ void CSPHDiagHMIMethodsStub::responseStoreEngineeringMenuState(const unsigned ch
         message->payload().m_0 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHDiagHMIMethodsResponse *CSPHDiagHMIMethodsStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHDiagHMIMethodsResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHDiagHMIMethodsStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHDiagHMIMethodsResponse *message = new CSPHDiagHMIMethodsResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

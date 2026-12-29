@@ -29,6 +29,8 @@ private:
 
 class CSPHVCardExchangeStub : public CHBStub {
 public:
+    CSPHVCardExchangeResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c3a60");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091c37cc");
     void responseSpellerResult(const int &value1, const SpellerContext &value2, const int &value3, const CHBString &value4, const CHBString &value5, const int &value6) __asm__("FUN_091c4170");
     void responseViewResult(const int &value1, const SpellerContext &value2) __asm__("FUN_091c4258");
     void responseInvalidData(const int &value) __asm__("FUN_091c3cb0");
@@ -113,4 +115,16 @@ void CSPHVCardExchangeStub::responseSetSortOrderResult(const int &value)
         message->payload().m_32 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHVCardExchangeResponse *CSPHVCardExchangeStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHVCardExchangeResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHVCardExchangeStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHVCardExchangeResponse *message = new CSPHVCardExchangeResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

@@ -102,3 +102,9 @@ CAMFMTunerPresCtrl::CAMFMTunerPresCtrl()
     setBackgroundTuner(0);
     m_persistency->addClient(CHBString(self->m_persistencyName));
 }
+
+CAMFMTunerPresCtrl *createCAMFMTunerPresCtrl() __asm__("FUN_0804d9ec");
+CAMFMTunerPresCtrl *createCAMFMTunerPresCtrl()
+{
+    return new CAMFMTunerPresCtrl;
+}

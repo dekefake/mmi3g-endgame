@@ -6,6 +6,8 @@
 #include "CAddressbookEntry.h"
 #include "../profilemanager/CHBTimer.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo traceCAddressbookPresCtrlCtor __asm__("d_09cff330");
 extern const char s_09681704[];
 extern const char s_0968171c[];
@@ -524,4 +526,10 @@ CAddressbookPresCtrl::CAddressbookPresCtrl()
     m_idQueries.insert(VIEW_TOP_DESTINATION, s_09681758);
     m_idQueries.insert(VIEW_VOICE_TAG, s_09681770);
     m_actions.add(new CAdbStartupAction(this));
+}
+
+CAddressbookPresCtrl *createCAddressbookPresCtrl() __asm__("FUN_080502d4");
+CAddressbookPresCtrl *createCAddressbookPresCtrl()
+{
+    return new CAddressbookPresCtrl;
 }

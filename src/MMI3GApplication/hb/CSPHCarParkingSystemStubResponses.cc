@@ -20,6 +20,7 @@ private:
 
 class CSPHCarParkingSystemStub : public CHBStub {
 public:
+    CSPHCarParkingSystemResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0915cff0");
     void responseCancelPopup(const int &value) __asm__("FUN_0915d1f8");
     void responseAcknowledgePopup(const int &value) __asm__("FUN_0915d160");
     void responseCancelPopupSvc(const int &value) __asm__("FUN_0915d0c8");
@@ -68,4 +69,9 @@ void CSPHCarParkingSystemStub::responseAcknowledgePopupSvc(const int &value)
         message->payload().m_124 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHCarParkingSystemResponse *CSPHCarParkingSystemStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHCarParkingSystemResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

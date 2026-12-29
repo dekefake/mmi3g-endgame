@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHAudioManagementResponsePayload {
-    char m_pad0[4];
+    int m_0;
     int m_4;
     char m_pad8[8];
 };
@@ -20,10 +20,19 @@ private:
 
 class CSPHAudioManagementStub : public CHBStub {
 public:
+    void notify(unsigned id) __asm__("FUN_0913195c");
+    const int &attribute() const { return m_108; }
+    CSPHAudioManagementResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091314fc");
     void responseFadedIn(const int &value) __asm__("FUN_0913167c");
     void responseStopConnection(const int &value) __asm__("FUN_091318cc");
     void responseStartConnection(const int &value) __asm__("FUN_091317ac");
     void responsePauseConnection(const int &value) __asm__("FUN_0913183c");
+
+private:
+    enum { AttributeValid = 2 };
+
+    int m_108;
+    int m_attributeState;
 };
 
 void CSPHAudioManagementStub::responseFadedIn(const int &value)
@@ -67,5 +76,23 @@ void CSPHAudioManagementStub::responsePauseConnection(const int &value)
         CSPHAudioManagementResponse *message = new CSPHAudioManagementResponse(receiver, CHBStubMessage::Response, 0x80000004);
         message->payload().m_4 = value;
         sendResponse(client, message);
+    }
+}
+
+CSPHAudioManagementResponse *CSPHAudioManagementStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHAudioManagementResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHAudioManagementStub::notify(unsigned id)
+{
+    if (id == 0xc0000000) {
+        m_attributeState = AttributeValid;
+        int client = findClient(id);
+        if (client >= 0) {
+            CSPHAudioManagementResponse *message = createAttributeMessage(m_clients.at(client));
+            message->payload().m_0 = attribute();
+            sendAttribute(client, message);
+        }
     }
 }

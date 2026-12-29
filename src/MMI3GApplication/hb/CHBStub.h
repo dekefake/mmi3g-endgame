@@ -19,12 +19,15 @@ struct CHBStubClientList {
 };
 
 struct CHBStubMessage {
-    enum { Response = 0x200, RequestError, Attribute, AttributeError, RequestRejected };
-    char m_0[56];
+    enum { Response = 0x200, RequestError, Attribute, AttributeError, RequestRejected, RequestBusy };
+    char m_0[40];
+    int m_40;
+    char m_44[12];
 };
 
 class CHBStub {
 public:
+    void deliver(CHBStubMessage *msg) __asm__("FUN_0806ebec");
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     void sendAttribute(int client, CHBStubMessage *msg) __asm__("FUN_0806ed8c");
     void sendResponse(int client, CHBStubMessage *msg) __asm__("FUN_0806f404");

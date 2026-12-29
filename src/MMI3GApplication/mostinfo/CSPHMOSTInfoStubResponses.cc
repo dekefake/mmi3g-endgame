@@ -26,6 +26,7 @@ private:
 
 class CSPHMOSTInfoStub : public CHBStub {
 public:
+    CSPHMOSTInfoResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09194818");
     void responseDeviceInfo(const int &value1, const unsigned short &value2, const unsigned char &value3, const int &value4, const CHBByteList &value5) __asm__("FUN_091949d0");
     void responseFBlockList(const int &value1, const unsigned short &value2, const CFunctionList &value3) __asm__("FUN_09194918");
     void responseGroupAddress(const int &value1, const unsigned char &value2, const unsigned short &value3, const unsigned short &value4) __asm__("FUN_09194858");
@@ -71,4 +72,9 @@ void CSPHMOSTInfoStub::responseGroupAddress(const int &value1, const unsigned ch
         message->payload().m_56 = value4;
         sendResponse(client, message);
     }
+}
+
+CSPHMOSTInfoResponse *CSPHMOSTInfoStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHMOSTInfoResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

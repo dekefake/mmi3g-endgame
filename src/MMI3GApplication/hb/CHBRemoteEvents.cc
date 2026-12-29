@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CHBRemoteEventC2Ev=0x08076060 _ZN24CHBTerminateRequestEventC1ER14CHBInputStream=0x080922e8 _ZTV24CHBTerminateRequestEvent=0x093d77ac _ZN25CHBErrorNotificationEventC1ER14CHBInputStream=0x080926d4 _ZTV25CHBErrorNotificationEvent=0x093d7808 _ZN33CHBComponentLoadNotificationEventC1ER14CHBInputStream=0x08092ba0 _ZTV33CHBComponentLoadNotificationEvent=0x093d7864 _ZN14CHBRemoteEventC2ER14CHBInputStream=0x08076084 _ZN22CHBComponentLoadStatusC1Ev=0x08092a34 memset=0x0804b7cc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CHBRemoteEventC2Ev=0x08076060 _ZN24CHBTerminateRequestEventC1ER14CHBInputStream=0x080922e8 _ZTV24CHBTerminateRequestEvent=0x093d77ac _ZN25CHBErrorNotificationEventC1ER14CHBInputStream=0x080926d4 _ZTV25CHBErrorNotificationEvent=0x093d7808 _ZN33CHBComponentLoadNotificationEventC1ER14CHBInputStream=0x08092ba0 _ZTV33CHBComponentLoadNotificationEvent=0x093d7864 _ZN14CHBRemoteEventC2ER14CHBInputStream=0x08076084 _ZN22CHBComponentLoadStatusC1Ev=0x08092a34 memset=0x0804b7cc */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 extern "C" void *memset(void *memory, int value, unsigned size);
 
@@ -100,4 +102,16 @@ CHBComponentLoadNotificationEvent::CHBComponentLoadNotificationEvent(CHBInputStr
 {
     stream >> m_threadId;
     stream >> m_status;
+}
+
+CHBErrorNotificationEvent *createCHBErrorNotificationEvent(CHBInputStream &stream) __asm__("FUN_0809292c");
+CHBErrorNotificationEvent *createCHBErrorNotificationEvent(CHBInputStream &stream)
+{
+    return new CHBErrorNotificationEvent(stream);
+}
+
+CHBComponentLoadNotificationEvent *createCHBComponentLoadNotificationEvent(CHBInputStream &stream) __asm__("FUN_08092ddc");
+CHBComponentLoadNotificationEvent *createCHBComponentLoadNotificationEvent(CHBInputStream &stream)
+{
+    return new CHBComponentLoadNotificationEvent(stream);
 }

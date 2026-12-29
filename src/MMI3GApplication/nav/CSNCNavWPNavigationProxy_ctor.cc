@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV24CSNCNavWPNavigationProxy=0x0940fa90 _ZN24CSNCNavWPNavigationProxyC1Eii=0x081df264 _ZN16CNavValue81de51cC1Ev=0x081de51c _ZN16CNavValue81de576C1Ev=0x081de576 _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN16CNavValue81de5caC1Ev=0x081de5ca _ZN16CNavValue81de62aC1Ev=0x081de62a _ZN16CNavValue81de68aC1Ev=0x081de68a _ZN16CNavValue81de6eeC1Ev=0x081de6ee _ZN16CNavValue81de748C1Ev=0x081de748 _ZN16CNavValue81de820C1Ev=0x081de820 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e30234C1Ev=0x08e30234 _ZN16CNavValue8e310a8C1Ev=0x08e310a8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV24CSNCNavWPNavigationProxy=0x0940fa90 _ZN24CSNCNavWPNavigationProxyC1Eii=0x081df264 _ZN16CNavValue81de51cC1Ev=0x081de51c _ZN16CNavValue81de576C1Ev=0x081de576 _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN16CNavValue81de5caC1Ev=0x081de5ca _ZN16CNavValue81de62aC1Ev=0x081de62a _ZN16CNavValue81de68aC1Ev=0x081de68a _ZN16CNavValue81de6eeC1Ev=0x081de6ee _ZN16CNavValue81de748C1Ev=0x081de748 _ZN16CNavValue81de820C1Ev=0x081de820 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e30234C1Ev=0x08e30234 _ZN16CNavValue8e310a8C1Ev=0x08e310a8 */
 #include "CHBString.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -142,9 +144,16 @@ private:
     char m_pad2792[4];
     CNavValue8e310a8 m_2796;
     CNavValue81de820 m_2828;
+    int m_reserved[5];
 };
 
 CSNCNavWPNavigationProxy::CSNCNavWPNavigationProxy(int client, int server)
     : CHBProxy(client, server, 37, requestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSNCNavWPNavigationProxy *createCSNCNavWPNavigationProxy(int client, int server) __asm__("FUN_081df3b8");
+CSNCNavWPNavigationProxy *createCSNCNavWPNavigationProxy(int client, int server)
+{
+    return new CSNCNavWPNavigationProxy(client, server);
 }

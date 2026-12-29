@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN20CSGSActiveHMIRequestC1ER14CHBInputStream=0x08dce3d8 _ZN20CSGSActiveHMIRequestD1Ev=0x08dce358 _ZTV25CSGSActiveHMIRequestEvent=0x09851d84 _ZN25CSGSActiveHMIRequestEventD1Ev=0x08dce3a8 _ZN25CSGSActiveHMIRequestEventD0Ev=0x08dce370 _ZN25CSGSActiveHMIRequestEventC1ER14CHBInputStream=0x08dce408 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN21CSGSActiveHMIResponseC1Ev=0x08dce0d0 _ZN21CSGSActiveHMIResponseC1ERKS_=0x08dcdf44 _ZN21CSGSActiveHMIResponseC1ER14CHBInputStream=0x08dce024 _ZN21CSGSActiveHMIResponseD1Ev=0x08dcdeb4 _ZTV26CSGSActiveHMIResponseEvent=0x09851d38 _ZN26CSGSActiveHMIResponseEventD1Ev=0x08dcdf14 _ZN26CSGSActiveHMIResponseEventD0Ev=0x08dcdedc _ZN26CSGSActiveHMIResponseEventC1EiRKS_=0x08dcdfa8 _ZN26CSGSActiveHMIResponseEventC1ER14CHBInputStream=0x08dce060 _ZN26CSGSActiveHMIResponseEventC1Eiii=0x08dce0f8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN20CSGSActiveHMIRequestC1ER14CHBInputStream=0x08dce3d8 _ZN20CSGSActiveHMIRequestD1Ev=0x08dce358 _ZTV25CSGSActiveHMIRequestEvent=0x09851d84 _ZN25CSGSActiveHMIRequestEventD1Ev=0x08dce3a8 _ZN25CSGSActiveHMIRequestEventD0Ev=0x08dce370 _ZN25CSGSActiveHMIRequestEventC1ER14CHBInputStream=0x08dce408 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN21CSGSActiveHMIResponseC1Ev=0x08dce0d0 _ZN21CSGSActiveHMIResponseC1ERKS_=0x08dcdf44 _ZN21CSGSActiveHMIResponseC1ER14CHBInputStream=0x08dce024 _ZN21CSGSActiveHMIResponseD1Ev=0x08dcdeb4 _ZTV26CSGSActiveHMIResponseEvent=0x09851d38 _ZN26CSGSActiveHMIResponseEventD1Ev=0x08dcdf14 _ZN26CSGSActiveHMIResponseEventD0Ev=0x08dcdedc _ZN26CSGSActiveHMIResponseEventC1EiRKS_=0x08dcdfa8 _ZN26CSGSActiveHMIResponseEventC1ER14CHBInputStream=0x08dce060 _ZN26CSGSActiveHMIResponseEventC1Eiii=0x08dce0f8 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CSGSActiveHMIRequest {
 public:
@@ -142,4 +144,22 @@ CHBOutputStream &CSGSActiveHMIResponseEvent::write(CHBOutputStream &stream) cons
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCSGSActiveHMIResponseEvent(CHBInputStream &stream) __asm__("FUN_08dce098");
+CHBEvent *createCSGSActiveHMIResponseEvent(CHBInputStream &stream)
+{
+    return new CSGSActiveHMIResponseEvent(stream);
+}
+
+CHBEvent *createCSGSActiveHMIRequestEvent(CHBInputStream &stream) __asm__("FUN_08dce440");
+CHBEvent *createCSGSActiveHMIRequestEvent(CHBInputStream &stream)
+{
+    return new CSGSActiveHMIRequestEvent(stream);
+}
+
+CHBEvent *createCSGSActiveHMIResponseEvent(const CSGSActiveHMIResponseEvent &other, int proxy) __asm__("FUN_08dcdfe4");
+CHBEvent *createCSGSActiveHMIResponseEvent(const CSGSActiveHMIResponseEvent &other, int proxy)
+{
+    return new CSGSActiveHMIResponseEvent(proxy, other);
 }

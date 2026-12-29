@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CSGTelephonyProxyC1EPKcS1_=0x0847000c _ZTV17CSGTelephonyProxy=0x0951d89c _ZN8CHBProxyC2EPKcS1_iPKvPiS4_=0x080936c8 _ZN19CTelActivationStateC1Ev=0x08085636 _ZN13CTelCallEntryC1Ev=0x08f7e2e8 _ZN16CTelServiceStateC1Ev=0x08073e7c _ZN11CTelNetworkC1Ev=0x0846b924 _ZN16CTelRegistrationC1Ev=0x08414084 _ZN13CTelPhoneInfoC1Ev=0x0846b9c0 _ZN13CTelLockStateC1Ev=0x08414b24 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CSGTelephonyProxyC1EPKcS1_=0x0847000c _ZTV17CSGTelephonyProxy=0x0951d89c _ZN8CHBProxyC2EPKcS1_iPKvPiS4_=0x080936c8 _ZN19CTelActivationStateC1Ev=0x08085636 _ZN13CTelCallEntryC1Ev=0x08f7e2e8 _ZN16CTelServiceStateC1Ev=0x08073e7c _ZN11CTelNetworkC1Ev=0x0846b924 _ZN16CTelRegistrationC1Ev=0x08414084 _ZN13CTelPhoneInfoC1Ev=0x0846b9c0 _ZN13CTelLockStateC1Ev=0x08414b24 */
 #include "CHBString.h"
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -95,9 +97,16 @@ private:
     CHBString m_revision;
     int m_attributeStates[34];
     int m_responseIds[1];
+    int m_reserved[37];
 };
 
 CSGTelephonyProxy::CSGTelephonyProxy(const char *interface, const char *name)
     : CHBProxy(interface, name, 84, info(), m_attributeStates, m_responseIds)
 {
+}
+
+CSGTelephonyProxy *createCSGTelephonyProxy(const char *interface, const char *name) __asm__("FUN_08470130");
+CSGTelephonyProxy *createCSGTelephonyProxy(const char *interface, const char *name)
+{
+    return new CSGTelephonyProxy(interface, name);
 }

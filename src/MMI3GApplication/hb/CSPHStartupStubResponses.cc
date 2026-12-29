@@ -20,6 +20,7 @@ private:
 
 class CSPHStartupStub : public CHBStub {
 public:
+    CSPHStartupResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091b1530");
     void responseStartDomain(const int &value1, const int &value2) __asm__("FUN_091b1570");
 };
 
@@ -33,4 +34,9 @@ void CSPHStartupStub::responseStartDomain(const int &value1, const int &value2)
         message->payload().m_56 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPHStartupResponse *CSPHStartupStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHStartupResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

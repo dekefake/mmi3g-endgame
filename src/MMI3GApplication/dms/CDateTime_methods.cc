@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHBString2C1EP5SData=0x08078040 _ZN11CHBDmsTableC1Ev=0x0832cbf8 _ZN15CHBBinaryBufferC1Eii=0x0832c15c _ZN15CHBDmsConditionC1Ev=0x0832cd8c _ZN16CHBVariantColumnC1EiRK15CHBVariantValue=0x0832b384 _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZTV15CHBBinaryBuffer=0x0948978c atomic_add=0x0804992c memcpy=0x08049910 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN10CHBString2C1EP5SData=0x08078040 _ZN11CHBDmsTableC1Ev=0x0832cbf8 _ZN15CHBBinaryBufferC1Eii=0x0832c15c _ZN15CHBDmsConditionC1Ev=0x0832cd8c _ZN16CHBVariantColumnC1EiRK15CHBVariantValue=0x0832b384 _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZTV15CHBBinaryBuffer=0x0948978c atomic_add=0x0804992c memcpy=0x08049910 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBVariant;
 class CHBVariantList;
@@ -228,4 +230,10 @@ CHBDmsTable::CHBDmsTable()
 CHBDmsCondition::CHBDmsCondition()
     : m_0(&g_data2), m_4(0)
 {
+}
+
+CHBBinaryBuffer *createCHBBinaryBuffer(int value, int value2) __asm__("FUN_0832c1a4");
+CHBBinaryBuffer *createCHBBinaryBuffer(int value, int value2)
+{
+    return new CHBBinaryBuffer(value, value2);
 }

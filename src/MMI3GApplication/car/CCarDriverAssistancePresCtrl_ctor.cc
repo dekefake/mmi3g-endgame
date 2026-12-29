@@ -147,3 +147,9 @@ void CCarDriverAssistancePresCtrl::refresh16()
 {
     m_listener->refresh16();
 }
+
+CCarDriverAssistancePresCtrl *createCCarDriverAssistancePresCtrl() __asm__("FUN_0804e13c");
+CCarDriverAssistancePresCtrl *createCCarDriverAssistancePresCtrl()
+{
+    return new CCarDriverAssistancePresCtrl;
+}

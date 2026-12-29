@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN16CHBComponentBaseC2Ev=0x08075388 _ZN25CSPHTunerAnnouncementStubC2Ev=0x091bd2f8 _ZN18CAMFMTunerListenerC2Ev=0x0912c7d8 _ZN29CAMFMTunerEngineeringListenerC2Ev=0x0912fff4 _ZN17CDABTunerListenerC2Ev=0x0916b270 _ZN28CDABTunerEngineeringListenerC2Ev=0x0916f870 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN26CTunerAnnouncementPresCtrlC1Ev=0x089ae87c _ZTV26CTunerAnnouncementPresCtrl=0x09712a9c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN16CHBComponentBaseC2Ev=0x08075388 _ZN25CSPHTunerAnnouncementStubC2Ev=0x091bd2f8 _ZN18CAMFMTunerListenerC2Ev=0x0912c7d8 _ZN29CAMFMTunerEngineeringListenerC2Ev=0x0912fff4 _ZN17CDABTunerListenerC2Ev=0x0916b270 _ZN28CDABTunerEngineeringListenerC2Ev=0x0916f870 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN26CTunerAnnouncementPresCtrlC1Ev=0x089ae87c _ZTV26CTunerAnnouncementPresCtrl=0x09712a9c */
 
 #include "CTunerAnnouncementPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo constructorTrace __asm__("d_09d08070");
 extern const CHBString noStationName __asm__("d_09a6b4c0");
@@ -52,4 +54,10 @@ CTunerAnnouncementPresCtrl::CTunerAnnouncementPresCtrl()
     } else {
         trace.error(noEngineeringProxyText, noProxyHead, noProxyTail, dabRoleName);
     }
+}
+
+CTunerAnnouncementPresCtrl *createCTunerAnnouncementPresCtrl() __asm__("FUN_0804daac");
+CTunerAnnouncementPresCtrl *createCTunerAnnouncementPresCtrl()
+{
+    return new CTunerAnnouncementPresCtrl;
 }

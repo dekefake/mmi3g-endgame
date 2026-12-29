@@ -186,3 +186,9 @@ CCarComfortPresCtrl::~CCarComfortPresCtrl()
         CSPHPersistenceProxy::release(sPersistencePresCtrl);
     }
 }
+
+CCarComfortPresCtrl *createCCarComfortPresCtrl() __asm__("FUN_0804e0ac");
+CCarComfortPresCtrl *createCCarComfortPresCtrl()
+{
+    return new CCarComfortPresCtrl;
+}

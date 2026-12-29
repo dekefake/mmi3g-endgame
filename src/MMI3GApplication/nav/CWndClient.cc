@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV10CWndClient=0x0957a808 _ZN10CWndClientC1Ev=0x085ab740 _ZN10CWndClientD0Ev=0x085ab81c _ZN10CWndClientD1Ev=0x085ab7b4 _ZN13CHBRefCountedC2Ev=0x08075388 _ZN13CHBRefCountedD2Ev=0x080753b4 _ZN18CTmcWndServiceBaseC2Ev=0x08d5e388 _ZN18CTmcWndServiceBaseD2Ev=0x08d5e3b4 _ZN16CTmcWndReplyBaseC2Ev=0x090717e8 _ZN16CTmcWndReplyBaseD2Ev=0x09071814 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CTmcStringListC1Ev=0x080642b0 _ZN14CTmcStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZThn128_N10CWndClientD1Ev=0x085ab79c _ZThn20_N10CWndClientD1Ev=0x085ab7a8 _ZThn128_N10CWndClientD0Ev=0x085ab804 _ZThn20_N10CWndClientD0Ev=0x085ab810 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV10CWndClient=0x0957a808 _ZN10CWndClientC1Ev=0x085ab740 _ZN10CWndClientD0Ev=0x085ab81c _ZN10CWndClientD1Ev=0x085ab7b4 _ZN13CHBRefCountedC2Ev=0x08075388 _ZN13CHBRefCountedD2Ev=0x080753b4 _ZN18CTmcWndServiceBaseC2Ev=0x08d5e388 _ZN18CTmcWndServiceBaseD2Ev=0x08d5e3b4 _ZN16CTmcWndReplyBaseC2Ev=0x090717e8 _ZN16CTmcWndReplyBaseD2Ev=0x09071814 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CTmcStringListC1Ev=0x080642b0 _ZN14CTmcStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZThn128_N10CWndClientD1Ev=0x085ab79c _ZThn20_N10CWndClientD1Ev=0x085ab7a8 _ZThn128_N10CWndClientD0Ev=0x085ab804 _ZThn20_N10CWndClientD0Ev=0x085ab810 */
 #include "CWndClient.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceWndClient __asm__("d_09ce14f0");
 extern const char sReceiveWindowPane[] __asm__("s_0957a8a0");
@@ -51,4 +53,10 @@ void CWndClient::receiveWindowPane(const CTmcEventList &events, const int &msgId
         responseWindowPane(events, msgIndex, msgId, m_windowId, totalEvents);
     }
     updateWindowPane();
+}
+
+CWndClient *createCWndClient() __asm__("FUN_0804ef6c");
+CWndClient *createCWndClient()
+{
+    return new CWndClient;
 }

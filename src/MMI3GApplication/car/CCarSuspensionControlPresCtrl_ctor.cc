@@ -70,3 +70,9 @@ CCarSuspensionControlPresCtrl::CCarSuspensionControlPresCtrl() : m_bap(0), m_cde
     if (!m_cdef)
         hbAssertFailed(64, sourceFile);
 }
+
+CCarSuspensionControlPresCtrl *createCCarSuspensionControlPresCtrl() __asm__("FUN_0804e10c");
+CCarSuspensionControlPresCtrl *createCCarSuspensionControlPresCtrl()
+{
+    return new CCarSuspensionControlPresCtrl;
+}

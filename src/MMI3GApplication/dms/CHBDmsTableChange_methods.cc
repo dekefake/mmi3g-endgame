@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CDmsUpdateC1ERK9CHBStringRK9CDmsWhereiiS2_=0x08332d28 _ZN10CHBString2C1EP5SData=0x08078040 _ZN12CHBSqlResultC1Ei=0x08323508 _ZN17CHBDmsSqlResponseC1ER15CHBOutputStream=0x0832e17c _ZN17CHBDmsSqlResponseC1Ev=0x0832ddf0 _ZN17CHBDmsTableChangeC1ERKS_=0x0832cffc _ZN17CHBDmsTableChangeC1Ev=0x0832cfb4 _ZN18CHBDmsSourceChangeC1ERKS_=0x08330040 _ZN18CHBDmsSourceChangeC1Ev=0x0832fff8 _ZN18CHBDmsTableChange2C1Ev=0x0832cfb4 _ZN19CHBDmsSourceChange2C1Ev=0x0832fff8 _ZN20CHBDmsSourceResponseC1ER15CHBOutputStream=0x08330d54 _ZN20CHBDmsStreamableTypeC1Ev=0x083343f8 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN6SData2C1Ei=0x08333828 _ZN6SData3C1Eii=0x083338d4 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV20CHBDmsStreamableType=0x0948a024 _ZTV6SData3=0x09489fcc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN10CDmsUpdateC1ERK9CHBStringRK9CDmsWhereiiS2_=0x08332d28 _ZN10CHBString2C1EP5SData=0x08078040 _ZN12CHBSqlResultC1Ei=0x08323508 _ZN17CHBDmsSqlResponseC1ER15CHBOutputStream=0x0832e17c _ZN17CHBDmsSqlResponseC1Ev=0x0832ddf0 _ZN17CHBDmsTableChangeC1ERKS_=0x0832cffc _ZN17CHBDmsTableChangeC1Ev=0x0832cfb4 _ZN18CHBDmsSourceChangeC1ERKS_=0x08330040 _ZN18CHBDmsSourceChangeC1Ev=0x0832fff8 _ZN18CHBDmsTableChange2C1Ev=0x0832cfb4 _ZN19CHBDmsSourceChange2C1Ev=0x0832fff8 _ZN20CHBDmsSourceResponseC1ER15CHBOutputStream=0x08330d54 _ZN20CHBDmsStreamableTypeC1Ev=0x083343f8 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN6SData2C1Ei=0x08333828 _ZN6SData3C1Eii=0x083338d4 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV20CHBDmsStreamableType=0x0948a024 _ZTV6SData3=0x09489fcc */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 extern const char hbEmptyString[] __asm__("d_09a31390");
 
@@ -149,6 +151,9 @@ public:
     int m_16;
     int m_20;
     SData2 m_24;
+
+private:
+    int m_reserved[5];
 };
 
 class CHBDmsStreamableType {
@@ -232,4 +237,10 @@ CHBDmsStreamableType::CHBDmsStreamableType()
     : m_8(0)
 {
     update(this);
+}
+
+SData3 *createSData3(int value, int value2) __asm__("FUN_0833391c");
+SData3 *createSData3(int value, int value2)
+{
+    return new SData3(value, value2);
 }

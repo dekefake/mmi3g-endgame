@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memset=0x0804b7cc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11SDeviceInfoD1Ev=0x091945ac _ZN16CPersistenceDataC1Ei=0x08386b84 _ZN14CHBDebugClientC2Ev=0x08075388 _ZN16CSPHMOSTInfoStubC2Ev=0x09194678 _ZN15CNetBlockClientC2Ev=0x08dea980 _ZN14CServiceClientC2Ev=0x0808adb8 _ZN18CPersistenceClientC2Ev=0x0871a370 _ZTV17CMOSTInfoPresCtrl=0x096a6124 _ZN17CMOSTInfoPresCtrlC1Ev=0x088d62e0 */
+/* asmtree-syms: _Znwj=0x0807e738 memset=0x0804b7cc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11SDeviceInfoD1Ev=0x091945ac _ZN16CPersistenceDataC1Ei=0x08386b84 _ZN14CHBDebugClientC2Ev=0x08075388 _ZN16CSPHMOSTInfoStubC2Ev=0x09194678 _ZN15CNetBlockClientC2Ev=0x08dea980 _ZN14CServiceClientC2Ev=0x0808adb8 _ZN18CPersistenceClientC2Ev=0x0871a370 _ZTV17CMOSTInfoPresCtrl=0x096a6124 _ZN17CMOSTInfoPresCtrlC1Ev=0x088d62e0 */
 #include "CMOSTInfoPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceConstructor __asm__("d_09d01ad8");
 extern const char *netBlockName __asm__("d_09a502d0");
@@ -38,4 +40,10 @@ CMOSTInfoPresCtrl::CMOSTInfoPresCtrl()
     CSPHMOSTInfoStub::updateDeviceInfo(info);
     CSPHMOSTInfoStub::updateCommunicationState(1);
     CSPHMOSTInfoStub::updateNodeCount(0);
+}
+
+CMOSTInfoPresCtrl *createCMOSTInfoPresCtrl() __asm__("FUN_0804dd84");
+CMOSTInfoPresCtrl *createCMOSTInfoPresCtrl()
+{
+    return new CMOSTInfoPresCtrl;
 }

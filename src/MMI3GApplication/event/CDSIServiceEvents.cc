@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CDSIServiceRequestC1ER14CHBInputStream=0x08703b3c _ZTV23CDSIServiceRequestEvent=0x095d6a8c _ZN23CDSIServiceRequestEventD1Ev=0x08703bd4 _ZN23CDSIServiceRequestEventD0Ev=0x08703bf4 _ZN23CDSIServiceRequestEventC1Eii=0x08703b78 _ZN23CDSIServiceRequestEventC1ER14CHBInputStream=0x08703b9c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV24CDSIServiceResponseEvent=0x095d6a40 _ZN24CDSIServiceResponseEventD1Ev=0x0870390c _ZN24CDSIServiceResponseEventD0Ev=0x0870392c _ZN24CDSIServiceResponseEventC1Eiii=0x087038a0 _ZN24CDSIServiceResponseEventC1EiRKS_=0x087038c4 _ZN24CDSIServiceResponseEventC1ER14CHBInputStream=0x087038e8 _ZN33CDSIServiceNotificationAttributesC1Ev=0x09089e7c _ZN33CDSIServiceNotificationAttributesD1Ev=0x09089e96 _ZTV12CHBDataEventI33CDSIServiceNotificationAttributesE=0x0998f360 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesEC2Ev=0x09089ea8 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED2Ev=0x09089ed8 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED1Ev=0x09089f2c _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED0Ev=0x09089f5c _ZTV28CDSIServiceNotificationEvent=0x0998f37c _ZN28CDSIServiceNotificationEventC1Ev=0x09089f08 _ZN28CDSIServiceNotificationEventD1Ev=0x09089f94 _ZN28CDSIServiceNotificationEventD0Ev=0x09089fb4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CDSIServiceRequestC1ER14CHBInputStream=0x08703b3c _ZTV23CDSIServiceRequestEvent=0x095d6a8c _ZN23CDSIServiceRequestEventD1Ev=0x08703bd4 _ZN23CDSIServiceRequestEventD0Ev=0x08703bf4 _ZN23CDSIServiceRequestEventC1Eii=0x08703b78 _ZN23CDSIServiceRequestEventC1ER14CHBInputStream=0x08703b9c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV24CDSIServiceResponseEvent=0x095d6a40 _ZN24CDSIServiceResponseEventD1Ev=0x0870390c _ZN24CDSIServiceResponseEventD0Ev=0x0870392c _ZN24CDSIServiceResponseEventC1Eiii=0x087038a0 _ZN24CDSIServiceResponseEventC1EiRKS_=0x087038c4 _ZN24CDSIServiceResponseEventC1ER14CHBInputStream=0x087038e8 _ZN33CDSIServiceNotificationAttributesC1Ev=0x09089e7c _ZN33CDSIServiceNotificationAttributesD1Ev=0x09089e96 _ZTV12CHBDataEventI33CDSIServiceNotificationAttributesE=0x0998f360 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesEC2Ev=0x09089ea8 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED2Ev=0x09089ed8 _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED1Ev=0x09089f2c _ZN12CHBDataEventI33CDSIServiceNotificationAttributesED0Ev=0x09089f5c _ZTV28CDSIServiceNotificationEvent=0x0998f37c _ZN28CDSIServiceNotificationEventC1Ev=0x09089f08 _ZN28CDSIServiceNotificationEventD1Ev=0x09089f94 _ZN28CDSIServiceNotificationEventD0Ev=0x09089fb4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CDSIServiceRequest {
 public:
@@ -73,6 +75,9 @@ CHBOutputStream &CDSIServiceRequestEvent::write(CHBOutputStream &stream) const
     return stream;
 }
 
+class CDSIServiceResponse {
+};
+
 class CDSIServiceResponseEvent : public CHBServiceResponseEvent {
 public:
     static const CHBEventType s_type __asm__("d_09cf6220");
@@ -86,6 +91,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_08703980");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_087039b4");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_08703994");
+
+private:
+    CDSIServiceResponse m_response;
 };
 
 CDSIServiceResponseEvent::CDSIServiceResponseEvent(int proxy, int type, int id)
@@ -181,4 +189,28 @@ void CDSIServiceNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CDSIServiceNotificationEvent::deliver(CDSIServiceNotificationEvent *event, CHBEventListener<CDSIServiceNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+CHBEvent *createCDSIServiceRequestEvent(CHBInputStream &stream) __asm__("FUN_08703cc4");
+CHBEvent *createCDSIServiceRequestEvent(CHBInputStream &stream)
+{
+    return new CDSIServiceRequestEvent(stream);
+}
+
+CHBEvent *createCDSIServiceNotificationEvent() __asm__("FUN_09089b0c");
+CHBEvent *createCDSIServiceNotificationEvent()
+{
+    return new CDSIServiceNotificationEvent;
+}
+
+CHBEvent *createCDSIServiceResponseEvent(CHBInputStream &stream) __asm__("FUN_087039d4");
+CHBEvent *createCDSIServiceResponseEvent(CHBInputStream &stream)
+{
+    return new CDSIServiceResponseEvent(stream);
+}
+
+CHBEvent *createCDSIServiceResponseEvent(const CDSIServiceResponseEvent &other, int proxy) __asm__("FUN_08703a0c");
+CHBEvent *createCDSIServiceResponseEvent(const CDSIServiceResponseEvent &other, int proxy)
+{
+    return new CDSIServiceResponseEvent(proxy, other);
 }

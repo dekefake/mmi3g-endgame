@@ -21,6 +21,8 @@ private:
 
 class CSPHSSSStub : public CHBStub {
 public:
+    CSPHSSSResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091afa18");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091af8cc");
     void responseGcfCommand(const CHBString &value) __asm__("FUN_091afcb4");
     void responseSetLanguage(const int &value) __asm__("FUN_091afc20");
 };
@@ -45,4 +47,16 @@ void CSPHSSSStub::responseSetLanguage(const int &value)
         message->payload().m_24 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHSSSResponse *CSPHSSSStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHSSSResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHSSSStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHSSSResponse *message = new CSPHSSSResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

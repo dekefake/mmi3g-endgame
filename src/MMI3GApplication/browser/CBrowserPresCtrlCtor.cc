@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-cse-skip-blocks -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN20CBrowserPresCtrlStubC2Ev=0x0913d300 _ZN13CHBDeviceBaseC2Ev=0x08075388 _ZN15CBrowserDevCtrlC2EPKc=0x08f67c70 _ZN19CBrowserDevListenerC2Ev=0x08f6313c _ZN26CDisplayManagementPresCtrlC2EPKc=0x09179cb4 _ZN26CSoftwareDownloadSelectionC2EPKc=0x08607ddc _ZN7CHddMgrC2EPKc=0x09032aec _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN21CBrowserStateListenerC2Ev=0x0881a3f8 _ZN20CBrowserStateMachineC1EP21CBrowserStateListener=0x0881aa1c _ZN16CBrowserMediaMgrC1EP21CBrowserMediaListener=0x08822f6c _ZN18CBrowserActivationC1Ev=0x0881f21c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN16CBrowserPresCtrlC1Ev=0x08818ae0 _ZTV16CBrowserPresCtrl=0x09651e1c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN20CBrowserPresCtrlStubC2Ev=0x0913d300 _ZN13CHBDeviceBaseC2Ev=0x08075388 _ZN15CBrowserDevCtrlC2EPKc=0x08f67c70 _ZN19CBrowserDevListenerC2Ev=0x08f6313c _ZN26CDisplayManagementPresCtrlC2EPKc=0x09179cb4 _ZN26CSoftwareDownloadSelectionC2EPKc=0x08607ddc _ZN7CHddMgrC2EPKc=0x09032aec _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN21CBrowserStateListenerC2Ev=0x0881a3f8 _ZN20CBrowserStateMachineC1EP21CBrowserStateListener=0x0881aa1c _ZN16CBrowserMediaMgrC1EP21CBrowserMediaListener=0x08822f6c _ZN18CBrowserActivationC1Ev=0x0881f21c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN16CBrowserPresCtrlC1Ev=0x08818ae0 _ZTV16CBrowserPresCtrl=0x09651e1c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CBrowserPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo browserCtorTrace __asm__("d_09cfc710");
 extern const char nameBrowserDevCtrl[] __asm__("s_09654818");
@@ -40,4 +42,10 @@ CBrowserPresCtrl::CBrowserPresCtrl()
     m_stateMachine.start();
     m_stateMachine.trigger(download);
     publishState();
+}
+
+CHBDeviceBase *createCBrowserPresCtrl() __asm__("FUN_08050464");
+CHBDeviceBase *createCBrowserPresCtrl()
+{
+    return new CBrowserPresCtrl;
 }

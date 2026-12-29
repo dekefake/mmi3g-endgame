@@ -69,3 +69,9 @@ CCarLightPresCtrl::CCarLightPresCtrl() : m_bap(0), m_cdef(0)
     if (!m_cdef)
         hbAssertFailed(56, sourceFile);
 }
+
+CCarLightPresCtrl *createCCarLightPresCtrl() __asm__("FUN_0804e19c");
+CCarLightPresCtrl *createCCarLightPresCtrl()
+{
+    return new CCarLightPresCtrl;
+}

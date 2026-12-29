@@ -20,6 +20,7 @@ private:
 
 class CSPPersistenceEngineeringStub : public CHBStub {
 public:
+    CSPPersistenceEngineeringResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091224c4");
     void sendResponse0(const int &value1, const CHBByteBuffer &value2) __asm__("FUN_09122504");
 };
 
@@ -33,4 +34,9 @@ void CSPPersistenceEngineeringStub::sendResponse0(const int &value1, const CHBBy
         message->payload().m_4 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPPersistenceEngineeringResponse *CSPPersistenceEngineeringStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPPersistenceEngineeringResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN21CSGMmeInternalRequestC1ER14CHBInputStream=0x0845356c _ZTV26CSGMmeInternalRequestEvent=0x0951c0f4 _ZN26CSGMmeInternalRequestEventD1Ev=0x08453604 _ZN26CSGMmeInternalRequestEventD0Ev=0x08453624 _ZN26CSGMmeInternalRequestEventC1Eii=0x084535a8 _ZN26CSGMmeInternalRequestEventC1ER14CHBInputStream=0x084535cc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV27CSGMmeInternalResponseEvent=0x0951c0a8 _ZN27CSGMmeInternalResponseEventD1Ev=0x08453300 _ZN27CSGMmeInternalResponseEventD0Ev=0x08453320 _ZN27CSGMmeInternalResponseEventC1Eiii=0x08453294 _ZN27CSGMmeInternalResponseEventC1EiRKS_=0x084532b8 _ZN27CSGMmeInternalResponseEventC1ER14CHBInputStream=0x084532dc _ZN36CSGMmeInternalNotificationAttributesC1Ev=0x08453018 _ZN36CSGMmeInternalNotificationAttributesD1Ev=0x08453032 _ZTV12CHBDataEventI36CSGMmeInternalNotificationAttributesE=0x0951c040 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesEC2Ev=0x08453044 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED2Ev=0x08453074 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED1Ev=0x084530c8 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED0Ev=0x084530f8 _ZTV31CSGMmeInternalNotificationEvent=0x0951c05c _ZN31CSGMmeInternalNotificationEventC1Ev=0x084530a4 _ZN31CSGMmeInternalNotificationEventD1Ev=0x08453130 _ZN31CSGMmeInternalNotificationEventD0Ev=0x08453150 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN21CSGMmeInternalRequestC1ER14CHBInputStream=0x0845356c _ZTV26CSGMmeInternalRequestEvent=0x0951c0f4 _ZN26CSGMmeInternalRequestEventD1Ev=0x08453604 _ZN26CSGMmeInternalRequestEventD0Ev=0x08453624 _ZN26CSGMmeInternalRequestEventC1Eii=0x084535a8 _ZN26CSGMmeInternalRequestEventC1ER14CHBInputStream=0x084535cc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV27CSGMmeInternalResponseEvent=0x0951c0a8 _ZN27CSGMmeInternalResponseEventD1Ev=0x08453300 _ZN27CSGMmeInternalResponseEventD0Ev=0x08453320 _ZN27CSGMmeInternalResponseEventC1Eiii=0x08453294 _ZN27CSGMmeInternalResponseEventC1EiRKS_=0x084532b8 _ZN27CSGMmeInternalResponseEventC1ER14CHBInputStream=0x084532dc _ZN36CSGMmeInternalNotificationAttributesC1Ev=0x08453018 _ZN36CSGMmeInternalNotificationAttributesD1Ev=0x08453032 _ZTV12CHBDataEventI36CSGMmeInternalNotificationAttributesE=0x0951c040 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesEC2Ev=0x08453044 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED2Ev=0x08453074 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED1Ev=0x084530c8 _ZN12CHBDataEventI36CSGMmeInternalNotificationAttributesED0Ev=0x084530f8 _ZTV31CSGMmeInternalNotificationEvent=0x0951c05c _ZN31CSGMmeInternalNotificationEventC1Ev=0x084530a4 _ZN31CSGMmeInternalNotificationEventD1Ev=0x08453130 _ZN31CSGMmeInternalNotificationEventD0Ev=0x08453150 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CSGMmeInternalRequest {
 public:
@@ -73,6 +75,9 @@ CHBOutputStream &CSGMmeInternalRequestEvent::write(CHBOutputStream &stream) cons
     return stream;
 }
 
+class CSGMmeInternalResponse {
+};
+
 class CSGMmeInternalResponseEvent : public CHBServiceResponseEvent {
 public:
     static const CHBEventType s_type __asm__("d_09cdc4f4");
@@ -86,6 +91,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_08453374");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_084533a8");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_08453388");
+
+private:
+    CSGMmeInternalResponse m_response;
 };
 
 CSGMmeInternalResponseEvent::CSGMmeInternalResponseEvent(int proxy, int type, int id)
@@ -181,4 +189,28 @@ void CSGMmeInternalNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CSGMmeInternalNotificationEvent::deliver(CSGMmeInternalNotificationEvent *event, CHBEventListener<CSGMmeInternalNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+CHBEvent *createCSGMmeInternalNotificationEvent() __asm__("FUN_08452cac");
+CHBEvent *createCSGMmeInternalNotificationEvent()
+{
+    return new CSGMmeInternalNotificationEvent;
+}
+
+CHBEvent *createCSGMmeInternalRequestEvent(CHBInputStream &stream) __asm__("FUN_084536f4");
+CHBEvent *createCSGMmeInternalRequestEvent(CHBInputStream &stream)
+{
+    return new CSGMmeInternalRequestEvent(stream);
+}
+
+CHBEvent *createCSGMmeInternalResponseEvent(CHBInputStream &stream) __asm__("FUN_084533c8");
+CHBEvent *createCSGMmeInternalResponseEvent(CHBInputStream &stream)
+{
+    return new CSGMmeInternalResponseEvent(stream);
+}
+
+CHBEvent *createCSGMmeInternalResponseEvent(const CSGMmeInternalResponseEvent &other, int proxy) __asm__("FUN_08453400");
+CHBEvent *createCSGMmeInternalResponseEvent(const CSGMmeInternalResponseEvent &other, int proxy)
+{
+    return new CSGMmeInternalResponseEvent(proxy, other);
 }

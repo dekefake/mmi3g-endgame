@@ -4,7 +4,7 @@
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHPersistenceResponsePayload {
-    char m_pad0[4];
+    int m_0;
     int m_4;
     long long m_8;
     int m_16;
@@ -29,6 +29,9 @@ private:
 
 class CSPHPersistenceStub : public CHBStub {
 public:
+    void notify(unsigned id) __asm__("FUN_0919c5bc");
+    const int &attribute() const { return m_108; }
+    CSPHPersistenceResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0919b9cc");
     void responseWriteInt(const int &value1, const long long &value2, const int &value3) __asm__("FUN_0919c508");
     void responseReadInt(const int &value1, const long long &value2, const int &value3, const int &value4) __asm__("FUN_0919c448");
     void responseWriteBuffer(const int &value1, const long long &value2, const int &value3) __asm__("FUN_0919c394");
@@ -43,6 +46,12 @@ public:
     void responseReadStringSet(const int &value1, const long long &value2, const CHBPairList &value3, const int &value4) __asm__("FUN_0919bcdc");
     void responseGetVisibleSystemLanguages(const CHBString &value) __asm__("FUN_0919bc3c");
     void responseFlushSQLDatabase(const int &value) __asm__("FUN_0919bba4");
+
+private:
+    enum { AttributeValid = 2 };
+
+    int m_108;
+    int m_attributeState;
 };
 
 void CSPHPersistenceStub::responseWriteInt(const int &value1, const long long &value2, const int &value3)
@@ -226,5 +235,23 @@ void CSPHPersistenceStub::responseFlushSQLDatabase(const int &value)
         CSPHPersistenceResponse *message = new CSPHPersistenceResponse(receiver, CHBStubMessage::Response, 0x8000000d);
         message->payload().m_16 = value;
         sendResponse(client, message);
+    }
+}
+
+CSPHPersistenceResponse *CSPHPersistenceStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHPersistenceResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHPersistenceStub::notify(unsigned id)
+{
+    if (id == 0xc0000000) {
+        m_attributeState = AttributeValid;
+        int client = findClient(id);
+        if (client >= 0) {
+            CSPHPersistenceResponse *message = createAttributeMessage(m_clients.at(client));
+            message->payload().m_0 = attribute();
+            sendAttribute(client, message);
+        }
     }
 }

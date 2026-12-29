@@ -4,6 +4,8 @@
 
 #include "CProfileManagerCommand.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo traceCtor __asm__("d_09cffa48");
 extern const char s_0968b2a8[];
 extern const char s_0968b2bc[];
@@ -737,4 +739,10 @@ CProfileManagerPresCtrl::~CProfileManagerPresCtrl()
     m_startupTimer->stop();
     delete m_startupTimer;
     m_startupTimer = 0;
+}
+
+CProfileManagerPresCtrl *createCProfileManagerPresCtrl() __asm__("FUN_08050304");
+CProfileManagerPresCtrl *createCProfileManagerPresCtrl()
+{
+    return new CProfileManagerPresCtrl;
 }

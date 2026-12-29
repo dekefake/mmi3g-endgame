@@ -22,6 +22,8 @@ private:
 
 class CSPProfMgrAdbStub : public CHBStub {
 public:
+    CSPProfMgrAdbResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091cf188");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091cf014");
     void sendResponse0() __asm__("FUN_091cf4a4");
     void sendResponse1(const int &value1, const int &value2, const int &value3) __asm__("FUN_091cf3f8");
     void sendResponse2(const int &value) __asm__("FUN_091cf364");
@@ -93,4 +95,16 @@ void CSPProfMgrAdbStub::sendResponse5(const int &value)
         message->payload().m_36 = value;
         sendResponse(client, message);
     }
+}
+
+CSPProfMgrAdbResponse *CSPProfMgrAdbStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPProfMgrAdbResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPProfMgrAdbStub::sendBusy(const CHBStubClient &client)
+{
+    CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

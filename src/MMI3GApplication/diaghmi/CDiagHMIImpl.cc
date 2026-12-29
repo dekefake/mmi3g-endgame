@@ -42,3 +42,9 @@ CDiagHMIImpl::CDiagHMIImpl()
     if (m_method == 0)
         hbAssertFailed(33, s_0969f294);
 }
+
+CDiagHMIImpl *createCDiagHMIImpl() __asm__("FUN_0804e298");
+CDiagHMIImpl *createCDiagHMIImpl()
+{
+    return new CDiagHMIImpl;
+}

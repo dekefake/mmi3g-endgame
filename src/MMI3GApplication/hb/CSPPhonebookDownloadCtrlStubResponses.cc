@@ -22,6 +22,8 @@ private:
 
 class CSPPhonebookDownloadCtrlStub : public CHBStub {
 public:
+    CSPPhonebookDownloadCtrlResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091cae44");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091cacac");
     void sendResponse0(const int &value) __asm__("FUN_091cb0ec");
     void sendResponse1(const int &value) __asm__("FUN_091cb058");
     void sendResponse2(const int &value) __asm__("FUN_091cafc4");
@@ -84,4 +86,16 @@ void CSPPhonebookDownloadCtrlStub::sendResponse4(const int &value1, const int &v
         message->payload().m_8 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPPhonebookDownloadCtrlResponse *CSPPhonebookDownloadCtrlStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPPhonebookDownloadCtrlResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPPhonebookDownloadCtrlStub::sendBusy(const CHBStubClient &client)
+{
+    CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

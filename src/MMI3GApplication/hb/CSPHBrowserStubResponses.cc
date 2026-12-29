@@ -20,6 +20,8 @@ private:
 
 class CSPHBrowserStub : public CHBStub {
 public:
+    CSPHBrowserResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0913d158");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_0913cebc");
     void responseStartBrowser(const int &value) __asm__("FUN_0913d568");
 };
 
@@ -32,4 +34,16 @@ void CSPHBrowserStub::responseStartBrowser(const int &value)
         message->payload().m_64 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHBrowserResponse *CSPHBrowserStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHBrowserResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHBrowserStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHBrowserResponse *message = new CSPHBrowserResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

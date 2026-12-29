@@ -23,6 +23,8 @@ private:
 
 class CSPHTmcWndClientStub : public CHBStub {
 public:
+    CSPHTmcWndClientResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_090719ec");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_090718a4");
     void sendResponse0(const CTmcMessageDetails &value1, const int &value2, const int &value3, const int &value4, const int &value5) __asm__("FUN_09071b5c");
     void sendResponse1(const int &value) __asm__("FUN_09071ac4");
     void sendResponse2(const int &value) __asm__("FUN_09071a2c");
@@ -63,4 +65,16 @@ void CSPHTmcWndClientStub::sendResponse2(const int &value)
         message->payload().m_208 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHTmcWndClientResponse *CSPHTmcWndClientStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHTmcWndClientResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHTmcWndClientStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHTmcWndClientResponse *message = new CSPHTmcWndClientResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

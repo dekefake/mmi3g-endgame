@@ -3,6 +3,8 @@
 #include "CGTmcData.h"
 #include "CHBString.h"
 
+void *operator new(unsigned size) throw();
+
 class CHBProcessName {
 public:
     CHBProcessName(int process) : m_process(process) {}
@@ -42,4 +44,14 @@ CGTmcData::CGTmcData(int device)
 CGTmcData::~CGTmcData()
 {
     delete m_service;
+}
+
+class CGMapServiceFactory {
+public:
+    CGTmcData *createTmcData() __asm__("FUN_08d33254");
+};
+
+CGTmcData *CGMapServiceFactory::createTmcData()
+{
+    return new CGTmcData(-2);
 }

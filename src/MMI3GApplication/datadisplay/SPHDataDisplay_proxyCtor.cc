@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CDDProxyBaseP6C2EiiiPiS0_S0_=0x080936c8 _ZN20CSPHDataDisplayProxyC1Eii=0x0917252c _ZTV20CSPHDataDisplayProxy=0x099d57c8 _ZN16CDDAttributeListC1Ev=0x09170f58 _ZN15CDDVisibilitiesC1Ev=0x0917112c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CDDProxyBaseP6C2EiiiPiS0_S0_=0x080936c8 _ZN20CSPHDataDisplayProxyC1Eii=0x0917252c _ZTV20CSPHDataDisplayProxy=0x099d57c8 _ZN16CDDAttributeListC1Ev=0x09170f58 _ZN15CDDVisibilitiesC1Ev=0x0917112c */
+
+void *operator new(unsigned size) throw();
 int *dataDisplayProxyInfo() __asm__("FUN_091724d4");
 
 class CDDProxyBaseP6 {
@@ -40,4 +42,10 @@ public:
 CSPHDataDisplayProxy::CSPHDataDisplayProxy(int a, int b)
     : CDDProxyBaseP6(a, b, 22, dataDisplayProxyInfo(), m_attrs, m_flags)
 {
+}
+
+CSPHDataDisplayProxy *createCSPHDataDisplayProxy(int a, int b) __asm__("FUN_091725b4");
+CSPHDataDisplayProxy *createCSPHDataDisplayProxy(int a, int b)
+{
+    return new CSPHDataDisplayProxy(a, b);
 }

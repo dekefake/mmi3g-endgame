@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN16CHBBufferPointerC1ERKS_=0x0807d3e0 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZTV16CHBMessageStream=0x093d58a0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN16CHBBufferPointerC1ERKS_=0x0807d3e0 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZTV16CHBMessageStream=0x093d58a0 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBIOStream {
 public:
@@ -52,4 +54,10 @@ int hbPtrVectorIndexError(int code, int line)
 {
     hbAssertError(code, s_tHBPtrVectorHpp, line);
     return 0;
+}
+
+CHBMessageStream *createCHBMessageStream(const CHBMessageStream &other) __asm__("FUN_0851fabc");
+CHBMessageStream *createCHBMessageStream(const CHBMessageStream &other)
+{
+    return new CHBMessageStream(other);
 }

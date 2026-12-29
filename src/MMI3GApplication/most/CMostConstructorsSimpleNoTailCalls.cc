@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN16CRoutingListenerC1Ev=0x08739c9c _ZN16CRoutingObserverC2Ev=0x08c55ea4 _ZN19CRoutingEventClientC2Ev=0x08182f60 _ZN20CRoutingListenerBaseC2Ev=0x08075388 _ZTV16CRoutingListener=0x095da01c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CRoutingListenerC1Ev=0x08739c9c _ZN16CRoutingObserverC2Ev=0x08c55ea4 _ZN19CRoutingEventClientC2Ev=0x08182f60 _ZN20CRoutingListenerBaseC2Ev=0x08075388 _ZTV16CRoutingListener=0x095da01c */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CRoutingEventClient;
 class CRoutingListener;
@@ -55,4 +57,10 @@ CRoutingListener::CRoutingListener()
 {
     m_144 = CRoutingSource::create(1, this, 0);
     m_144->addListener(this);
+}
+
+CRoutingListener *createCRoutingListener() __asm__("FUN_08050274");
+CRoutingListener *createCRoutingListener()
+{
+    return new CRoutingListener;
 }

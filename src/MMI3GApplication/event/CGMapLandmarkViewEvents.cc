@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN24CGMapLandmarkViewRequestC1Ev=0x08d22bfc _ZN24CGMapLandmarkViewRequestC1ER14CHBInputStream=0x08d22b84 _ZTV29CGMapLandmarkViewRequestEvent=0x09832a58 _ZN29CGMapLandmarkViewRequestEventD1Ev=0x08d22a94 _ZN29CGMapLandmarkViewRequestEventD0Ev=0x08d22ab4 _ZN29CGMapLandmarkViewRequestEventC1ER14CHBInputStream=0x08d22bc4 _ZN29CGMapLandmarkViewRequestEventC1Eii=0x08d22c2c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN15CGMapScaledAreaC1ERKS_=0x08d22690 _ZN15CGMapScaledAreaC1ER14CHBInputStream=0x08d22674 _ZTV30CGMapLandmarkViewResponseEvent=0x09832a08 _ZN30CGMapLandmarkViewResponseEventD1Ev=0x08d2276c _ZN30CGMapLandmarkViewResponseEventD0Ev=0x08d2278c _ZN30CGMapLandmarkViewResponseEventC1EiRKS_=0x08d226f8 _ZN30CGMapLandmarkViewResponseEventC1ER14CHBInputStream=0x08d22734 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN24CGMapLandmarkViewRequestC1Ev=0x08d22bfc _ZN24CGMapLandmarkViewRequestC1ER14CHBInputStream=0x08d22b84 _ZTV29CGMapLandmarkViewRequestEvent=0x09832a58 _ZN29CGMapLandmarkViewRequestEventD1Ev=0x08d22a94 _ZN29CGMapLandmarkViewRequestEventD0Ev=0x08d22ab4 _ZN29CGMapLandmarkViewRequestEventC1ER14CHBInputStream=0x08d22bc4 _ZN29CGMapLandmarkViewRequestEventC1Eii=0x08d22c2c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN15CGMapScaledAreaC1ERKS_=0x08d22690 _ZN15CGMapScaledAreaC1ER14CHBInputStream=0x08d22674 _ZTV30CGMapLandmarkViewResponseEvent=0x09832a08 _ZN30CGMapLandmarkViewResponseEventD1Ev=0x08d2276c _ZN30CGMapLandmarkViewResponseEventD0Ev=0x08d2278c _ZN30CGMapLandmarkViewResponseEventC1EiRKS_=0x08d226f8 _ZN30CGMapLandmarkViewResponseEventC1ER14CHBInputStream=0x08d22734 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CGMapLandmarkViewRequest {
 public:
@@ -140,4 +142,22 @@ CHBOutputStream &CGMapLandmarkViewResponseEvent::write(CHBOutputStream &stream) 
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCGMapLandmarkViewResponseEvent(CHBInputStream &stream) __asm__("FUN_08d2285c");
+CHBEvent *createCGMapLandmarkViewResponseEvent(CHBInputStream &stream)
+{
+    return new CGMapLandmarkViewResponseEvent(stream);
+}
+
+CHBEvent *createCGMapLandmarkViewRequestEvent(CHBInputStream &stream) __asm__("FUN_08d22c5c");
+CHBEvent *createCGMapLandmarkViewRequestEvent(CHBInputStream &stream)
+{
+    return new CGMapLandmarkViewRequestEvent(stream);
+}
+
+CHBEvent *createCGMapLandmarkViewResponseEvent(const CGMapLandmarkViewResponseEvent &other, int proxy) __asm__("FUN_08d22894");
+CHBEvent *createCGMapLandmarkViewResponseEvent(const CGMapLandmarkViewResponseEvent &other, int proxy)
+{
+    return new CGMapLandmarkViewResponseEvent(proxy, other);
 }

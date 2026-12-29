@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN19CHBDmsSourceRequestC1ER14CHBInputStream=0x08331748 _ZN19CHBDmsSourceRequestD1Ev=0x083311c0 _ZTV24CHBDmsSourceRequestEvent=0x09489c54 _ZN24CHBDmsSourceRequestEventD1Ev=0x08331294 _ZN24CHBDmsSourceRequestEventD0Ev=0x0833125c _ZN24CHBDmsSourceRequestEventC1ER14CHBInputStream=0x083317d8 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN20CHBDmsSourceResponseC1Ev=0x08330cb0 _ZN20CHBDmsSourceResponseC1ERKS_=0x08330cd0 _ZN20CHBDmsSourceResponseC1ER14CHBInputStream=0x08330d54 _ZN20CHBDmsSourceResponseD1Ev=0x08330d08 _ZTV25CHBDmsSourceResponseEvent=0x09489c08 _ZN25CHBDmsSourceResponseEventD1Ev=0x08330e60 _ZN25CHBDmsSourceResponseEventD0Ev=0x08330e90 _ZN25CHBDmsSourceResponseEventC1Eiii=0x08330dbc _ZN25CHBDmsSourceResponseEventC1EiRKS_=0x08330dec _ZN25CHBDmsSourceResponseEventC1ER14CHBInputStream=0x08330e28 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN19CHBDmsSourceRequestC1ER14CHBInputStream=0x08331748 _ZN19CHBDmsSourceRequestD1Ev=0x083311c0 _ZTV24CHBDmsSourceRequestEvent=0x09489c54 _ZN24CHBDmsSourceRequestEventD1Ev=0x08331294 _ZN24CHBDmsSourceRequestEventD0Ev=0x0833125c _ZN24CHBDmsSourceRequestEventC1ER14CHBInputStream=0x083317d8 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN20CHBDmsSourceResponseC1Ev=0x08330cb0 _ZN20CHBDmsSourceResponseC1ERKS_=0x08330cd0 _ZN20CHBDmsSourceResponseC1ER14CHBInputStream=0x08330d54 _ZN20CHBDmsSourceResponseD1Ev=0x08330d08 _ZTV25CHBDmsSourceResponseEvent=0x09489c08 _ZN25CHBDmsSourceResponseEventD1Ev=0x08330e60 _ZN25CHBDmsSourceResponseEventD0Ev=0x08330e90 _ZN25CHBDmsSourceResponseEventC1Eiii=0x08330dbc _ZN25CHBDmsSourceResponseEventC1EiRKS_=0x08330dec _ZN25CHBDmsSourceResponseEventC1ER14CHBInputStream=0x08330e28 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBDmsSourceRequest {
 public:
@@ -142,4 +144,22 @@ CHBOutputStream &CHBDmsSourceResponseEvent::write(CHBOutputStream &stream) const
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCHBDmsSourceResponseEvent(CHBInputStream &stream) __asm__("FUN_08330f6c");
+CHBEvent *createCHBDmsSourceResponseEvent(CHBInputStream &stream)
+{
+    return new CHBDmsSourceResponseEvent(stream);
+}
+
+CHBEvent *createCHBDmsSourceRequestEvent(CHBInputStream &stream) __asm__("FUN_08331810");
+CHBEvent *createCHBDmsSourceRequestEvent(CHBInputStream &stream)
+{
+    return new CHBDmsSourceRequestEvent(stream);
+}
+
+CHBEvent *createCHBDmsSourceResponseEvent(const CHBDmsSourceResponseEvent &other, int proxy) __asm__("FUN_08330fa4");
+CHBEvent *createCHBDmsSourceResponseEvent(const CHBDmsSourceResponseEvent &other, int proxy)
+{
+    return new CHBDmsSourceResponseEvent(proxy, other);
 }

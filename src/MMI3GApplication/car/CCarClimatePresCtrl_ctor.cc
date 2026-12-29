@@ -109,3 +109,9 @@ CCarClimatePresCtrl::~CCarClimatePresCtrl()
     delete m_cdef;
     m_cdef = 0;
 }
+
+CCarClimatePresCtrl *createCCarClimatePresCtrl() __asm__("FUN_0804e07c");
+CCarClimatePresCtrl *createCCarClimatePresCtrl()
+{
+    return new CCarClimatePresCtrl;
+}

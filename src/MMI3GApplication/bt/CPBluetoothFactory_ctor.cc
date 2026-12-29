@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV18CPBluetoothFactory=0x0958b91c _ZN18CPBluetoothFactoryC1Ev=0x085d11b8 _ZN22CPBluetoothFactoryBaseC2EPv=0x08f855c4 _ZN25CPBluetoothFactoryBase404C2Ev=0x085d1554 _ZN18CPBluetoothLibraryC1EP25CPBluetoothFactoryBase340P25CPBluetoothFactoryBase404=0x085d1238 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV18CPBluetoothFactory=0x0958b91c _ZN18CPBluetoothFactoryC1Ev=0x085d11b8 _ZN22CPBluetoothFactoryBaseC2EPv=0x08f855c4 _ZN25CPBluetoothFactoryBase404C2Ev=0x085d1554 _ZN18CPBluetoothLibraryC1EP25CPBluetoothFactoryBase340P25CPBluetoothFactoryBase404=0x085d1238 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CPBluetoothFactoryBase0 {
 public:
@@ -213,4 +215,10 @@ CPBluetoothFactory::CPBluetoothFactory()
 {
     m_432 = 0;
     load();
+}
+
+CPBluetoothFactory *createCPBluetoothFactory() __asm__("FUN_0804f3e4");
+CPBluetoothFactory *createCPBluetoothFactory()
+{
+    return new CPBluetoothFactory;
 }

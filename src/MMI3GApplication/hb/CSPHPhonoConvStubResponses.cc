@@ -22,6 +22,7 @@ private:
 
 class CSPHPhonoConvStub : public CHBStub {
 public:
+    CSPHPhonoConvResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091982d0");
     void responseKanjiToPinYinResult(const CHBString &value1, const CHBString &value2, const CHBString &value3, const CHBString &value4) __asm__("FUN_09198310");
 };
 
@@ -37,4 +38,9 @@ void CSPHPhonoConvStub::responseKanjiToPinYinResult(const CHBString &value1, con
         message->payload().m_12 = value4;
         sendResponse(client, message);
     }
+}
+
+CSPHPhonoConvResponse *CSPHPhonoConvStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHPhonoConvResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

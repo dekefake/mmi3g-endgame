@@ -63,3 +63,9 @@ CSyncJobListBaseEventReceiver::CSyncJobListBaseEventReceiver()
 CAudioManagementPresCtrlEventReceiver::CAudioManagementPresCtrlEventReceiver()
 {
 }
+
+CAudioMngWrapper *createCAudioMngWrapper() __asm__("FUN_0804e234");
+CAudioMngWrapper *createCAudioMngWrapper()
+{
+    return new CAudioMngWrapper;
+}

@@ -34,6 +34,8 @@ private:
 
 class CSPHAddressbookStub : public CHBStub {
 public:
+    CSPHAddressbookResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09123e88");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091238ac");
     void responseDeleteAllResult(const int &value) __asm__("FUN_091247f0");
     void responseInsertEntryResult(const int &value1, const CAddressbookEntry &value2) __asm__("FUN_09124a78");
     void responseGetEntryResult(const int &value1, const CAddressbookEntry &value2) __asm__("FUN_091249cc");
@@ -330,4 +332,16 @@ void CSPHAddressbookStub::responseDeleteAllOppResult(const int &value)
         message->payload().m_20 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHAddressbookResponse *CSPHAddressbookStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHAddressbookResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHAddressbookStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHAddressbookResponse *message = new CSPHAddressbookResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

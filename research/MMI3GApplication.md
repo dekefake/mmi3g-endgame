@@ -611,9 +611,12 @@ history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.p
   (`XResponseEvent` in `event/XEvents.cc`), the method name from the `SPHx::RPST_*` table behind `XIdConversion` and
   `XNames`, or from an `UPD_ID_response*` trace in a `processEvent` of that interface; without either it is
   `sendResponseN`.
-- `hb/factoryInst.cc` (`tools/genfactory.py`): the `T *create(args) { return new T(args); }` factories (class
-  `operator new(unsigned) throw()` mapped to 0x807e738, an incoming-argument `int` constructor); about 340 candidates
-  remain, mostly factories that return a base sub-object (`mov #N,r0` null path, `add #N,r0`).
+- Factories (`X *createX(args) { return new X(args); }`) stand next to the class they create, with the constructor's
+  parameter types; `hb/factoryInst.cc` and `hb/factoryInst2.cc` (`tools/genfactory.py`) hold those whose constructor has
+  no real class name yet or whose class does not match with the allocated size. A factory that returns a base sub-object
+  returns that base class. The size in `new` is the size of the class: an event of 60 bytes without data members has an
+  empty payload member, and the last member of a proxy is its array of attribute versions. A one-argument event factory
+  takes the event's payload and is called by the `send` function 0x38 behind it (`createX(data)->send()`).
 - These files are generated from the asm and match function by function; delete a function from them when it is matched
   by hand elsewhere (duplicate symbol).
 - `CSGObjectAccessDevice` (`media/CSGObjectAccessDeviceResp.cc`, `Req.cc`, `Empty.cc`; `tools/genobjaccessresp.py`,
@@ -630,7 +633,7 @@ history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.p
   the `CPIPodCtrl` slots use `CPMediaSubCtrl`'s order; the 44/32/52-byte list elements carry a `CPlaylistEntry`.
   Parked: `CPIPodCtrl::reset` (0x878a578: ours schedules the `entry` stack store before `mov r8,r5`, so the call address
   takes r1 where the firmware has r0; every spelling of the local gave the same).
-- Bluetooth leftovers (`bt/CBTEmptyHandlers.cc`, `CBTFactoryInst.cc`, `CTelDevPostInst.cc`, `CTelDevRespCbInst.cc`, `CSGTelDev*Inst*.cc`, `CTelDevReqFwdInst.cc`, `CTelDevResultMap.cc`, `CTelDevTriple.cc`, `CBthsSMSMisc.cc`, `hb/hbListReserveBtInst.cc`; generators `tools/gen{factory,callarg,respcb,post,handle,handle2,vfwd,reqfwd}.py`, `clsdiff.py`).
+- Bluetooth leftovers (`bt/CBTEmptyHandlers.cc`, `CTelDevPostInst.cc`, `CTelDevRespCbInst.cc`, `CSGTelDev*Inst*.cc`, `CTelDevReqFwdInst.cc`, `CTelDevResultMap.cc`, `CTelDevTriple.cc`, `CBthsSMSMisc.cc`, `hb/hbListReserveBtInst.cc`; generators `tools/gen{factory,callarg,respcb,post,handle,handle2,vfwd,reqfwd}.py`, `clsdiff.py`).
   Parked: `CBthsPhonebook` list updates 0x8837254..0x88374e8 (vcall slot 0x1b0, r0/r1 swap); post forwarder 0x84910ac (stack/register permutation);
   `CGBluetoothDevCtrl` 0x8f8685c, 0x8f86b88, 0x8f87c60, 0x8f88080, 0x8f883b4, 0x8f88ba8; 0x8419468, 0x841874c, 0x8418710.
 - audio/video/tuner leftovers (`tuner/CTVTunerPresCtrl*.cc` with the `CTVTunerPresCtrlV.h` 64-slot view, `video/CVideoConnection*.cc`,
@@ -848,7 +851,7 @@ Parked:
 
 - `tools/gensatrace.py`, `genstubspill.py`, `genfsm834.py`, `genstaticmulti2.py`, `genlisteq.py`, `genlistcopyctor.py`,
   `genstubnotify.py` emit `hb/saTraceSwitchInst.cc`, `fsmSingleArmInst.cc`, `staticInitMultiInst.cc`,
-  `listEqInst.cc`, `listCopyCtorInst.cc`, `dsiStubNotifyInst.cc` (functions that compile identical; the rest are skipped).
+  `listEqInst.cc`, `listCopyCtorInst.cc` (functions that compile identical; the rest are skipped).
 - Parked: 0x917d230 family (a load is placed differently), the 45-instruction trace-plus-vcall family at 0x8426408 (delay slot),
   0x8436758 (state dump: the `bt.s` delay slot holds `mov r9,r4` from the fall-through, ours takes the counter copy from
   the increment; `continue`, `while`, `++i`, an `int` counter, an int-typed test and empty-then tried), 0x843641c (`self`

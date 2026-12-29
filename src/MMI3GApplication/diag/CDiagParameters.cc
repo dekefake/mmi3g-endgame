@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CDiagParameterSetC2Ei=0x08fd5958 _ZN18CDiagParameterListC1Ev=0x08fd619c _ZN15CDiagParametersC1EiPK15CDiagDataBlocks=0x08fd6ec8 strcat=0x0804a8ec strlen=0x0804cc08 sprintf=0x0804bf58 _ZN14CDiagByteOrderC1E14EDiagByteOrder=0x086f169c _ZN14CDiagParameterC1Eh=0x08fd5a54 _ZN14CDiagParameterD1Ev=0x08fd5c18 _ZTV17CDiagParameterSet=0x095d0f04 _ZTV15CDiagParameters=0x0996f980 _ZN18CDiagParameterListC1ERKS_=0x08fd47cc _ZN15CDiagParametersC1ERKS_=0x08fd62fc _ZNK15CDiagParameters8toStringEv=0x08fd63b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CDiagParameterSetC2Ei=0x08fd5958 _ZN18CDiagParameterListC1Ev=0x08fd619c _ZN15CDiagParametersC1EiPK15CDiagDataBlocks=0x08fd6ec8 strcat=0x0804a8ec strlen=0x0804cc08 sprintf=0x0804bf58 _ZN14CDiagByteOrderC1E14EDiagByteOrder=0x086f169c _ZN14CDiagParameterC1Eh=0x08fd5a54 _ZN14CDiagParameterD1Ev=0x08fd5c18 _ZTV17CDiagParameterSet=0x095d0f04 _ZTV15CDiagParameters=0x0996f980 _ZN18CDiagParameterListC1ERKS_=0x08fd47cc _ZN15CDiagParametersC1ERKS_=0x08fd62fc _ZNK15CDiagParameters8toStringEv=0x08fd63b0 */
 #include "CDiagDataBlocks.h"
+
+void *operator new(unsigned size) throw();
 
 extern char parametersText[] __asm__("d_09d7a798");
 
@@ -150,4 +152,16 @@ CDiagParameters::CDiagParameters(int override, const CDiagDataBlocks *blocks)
                 append(blocks->size(i), blocks->data(i), DIAG_SHARE_DATA);
         }
     }
+}
+
+CDiagParameters *createCDiagParameters(const CDiagParameters &other) __asm__("FUN_08fd6340");
+CDiagParameters *createCDiagParameters(const CDiagParameters &other)
+{
+    return new CDiagParameters(other);
+}
+
+CDiagParameters *createCDiagParameters(const CDiagDataBlocks *blocks, int override) __asm__("FUN_08fd6fa4");
+CDiagParameters *createCDiagParameters(const CDiagDataBlocks *blocks, int override)
+{
+    return new CDiagParameters(override, blocks);
 }

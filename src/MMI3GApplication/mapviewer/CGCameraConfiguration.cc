@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: sscanf=0x0804b4d8 strchr=0x0804ce00 _ZN18CGCameraParametersC1Ev=0x08d314ec _Z10upperBoundPK13CGCameraEntryiRS0_21CGCompareCameraScales=0x08d120b8 _ZN13CGCameraTableC2Ei=0x08d12150 _ZN21CGCameraConfiguration4readERK12CGByteBuffer=0x08d12800 _ZN21CGCameraConfigurationC1Ev=0x08d126a4 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringD2Ev=0x08077774 _ZNK21CGCameraConfiguration4findEi=0x08d122c0 _ZNK21CGCameraConfiguration5writeER12CGOutputFile=0x08d12338 _ZN12CGCameraTextC1EPKci=0x08078018 */
+/* asmtree-syms: _Znwj=0x0807e738 sscanf=0x0804b4d8 strchr=0x0804ce00 _ZN18CGCameraParametersC1Ev=0x08d314ec _Z10upperBoundPK13CGCameraEntryiRS0_21CGCompareCameraScales=0x08d120b8 _ZN13CGCameraTableC2Ei=0x08d12150 _ZN21CGCameraConfiguration4readERK12CGByteBuffer=0x08d12800 _ZN21CGCameraConfigurationC1Ev=0x08d126a4 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringD2Ev=0x08077774 _ZNK21CGCameraConfiguration4findEi=0x08d122c0 _ZNK21CGCameraConfiguration5writeER12CGOutputFile=0x08d12338 _ZN12CGCameraTextC1EPKci=0x08078018 */
 #include "CGCameraConfiguration.h"
 #include "CHBString.h"
+
+void *operator new(unsigned size) throw();
 
 extern "C" {
 int sscanf(const char *text, const char *format, ...);
@@ -122,4 +124,10 @@ void CGCameraConfiguration::read(const CGByteBuffer &buffer)
             line = lineEnd(line);
         }
     }
+}
+
+CGCameraConfiguration *createCGCameraConfiguration() __asm__("FUN_08d333c0");
+CGCameraConfiguration *createCGCameraConfiguration()
+{
+    return new CGCameraConfiguration;
 }

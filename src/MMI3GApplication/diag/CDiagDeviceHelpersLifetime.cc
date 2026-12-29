@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CGDriveIfBaseC2Ev=0x0844b9a0 _ZN16CCDCDriveDevCtrlC1Ev=0x085f05e8 _ZN25CSGDriveControlClientBaseC2EPKc=0x08449074 _ZN9CHBObjectC2Ev=0x08075388 _ZTV16CCDCDriveDevCtrl=0x095999d8 .LC0=0x09599b18 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CGDriveIfBaseC2Ev=0x0844b9a0 _ZN16CCDCDriveDevCtrlC1Ev=0x085f05e8 _ZN25CSGDriveControlClientBaseC2EPKc=0x08449074 _ZN9CHBObjectC2Ev=0x08075388 _ZTV16CCDCDriveDevCtrl=0x095999d8 .LC0=0x09599b18 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBObject;
 class CGDriveIfBase;
@@ -137,4 +139,10 @@ CCDCDriveDevCtrl::CCDCDriveDevCtrl()
     driveImplGuardedForward(this);
     readDriveInfo(this);
     doValue();
+}
+
+CCDCDriveDevCtrl *createCCDCDriveDevCtrl() __asm__("FUN_0804f188");
+CCDCDriveDevCtrl *createCCDCDriveDevCtrl()
+{
+    return new CCDCDriveDevCtrl;
 }

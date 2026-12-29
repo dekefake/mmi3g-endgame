@@ -3,6 +3,8 @@
 #pragma interface
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 class CCarPresCtrl {
 public:
     CCarPresCtrl();
@@ -188,6 +190,7 @@ private:
     CHBTimer *m_speedTimer;
     bool m_isUpdatePending;
     bool m_isMoving;
+    int m_reserved[2];
 };
 
 static inline CCarSpeedListener *speedListenerOf(CCarServicePresCtrl *ctrl) { return ctrl; }
@@ -221,4 +224,10 @@ CCarServicePresCtrl::CCarServicePresCtrl()
     m_speedTimer = new CHBTimer(this);
     setUpdateInterval(500);
     CSPHOnOffClientBase::request(0xC0000003, 1);
+}
+
+CCarServicePresCtrl *createCCarServicePresCtrl() __asm__("FUN_0804e1cc");
+CCarServicePresCtrl *createCCarServicePresCtrl()
+{
+    return new CCarServicePresCtrl;
 }

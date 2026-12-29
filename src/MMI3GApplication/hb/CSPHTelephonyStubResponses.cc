@@ -29,6 +29,8 @@ private:
 
 class CSPHTelephonyStub : public CHBStub {
 public:
+    CSPHTelephonyResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091b25a0");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091b2124");
     void responseDialNumber(const int &value1, const CFieldI &value2) __asm__("FUN_091b3744");
     void responseSplitCall(const int &value) __asm__("FUN_091b344c");
     void responseJoinCalls(const int &value) __asm__("FUN_091b34e4");
@@ -278,4 +280,16 @@ void CSPHTelephonyStub::responseAbortNetworkRegistration(const int &value)
         message->payload().m_320 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHTelephonyResponse *CSPHTelephonyStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHTelephonyResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHTelephonyStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHTelephonyResponse *message = new CSPHTelephonyResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

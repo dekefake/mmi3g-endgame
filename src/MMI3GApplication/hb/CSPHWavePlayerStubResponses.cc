@@ -20,6 +20,7 @@ private:
 
 class CSPHWavePlayerStub : public CHBStub {
 public:
+    CSPHWavePlayerResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c6248");
     void responseAudioTrigger(const int &value) __asm__("FUN_091c6288");
     void responseSetPlayTone(const int &value) __asm__("FUN_091c631c");
 };
@@ -44,4 +45,9 @@ void CSPHWavePlayerStub::responseSetPlayTone(const int &value)
         message->payload().m_8 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHWavePlayerResponse *CSPHWavePlayerStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHWavePlayerResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
 }

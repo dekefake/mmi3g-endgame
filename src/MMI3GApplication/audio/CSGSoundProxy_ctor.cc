@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CSGSoundProxyC1Eii=0x08395af4 _ZTV13CSGSoundProxy=0x094e7908 _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CSGSoundProxyC1Eii=0x08395af4 _ZTV13CSGSoundProxy=0x094e7908 _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 */
 #include "CSGSoundPayload.h"
+
+void *operator new(unsigned size) throw();
 
 const void *soundInterfaceVersion() __asm__("FUN_08395a98");
 
@@ -59,4 +61,10 @@ private:
 CSGSoundProxy::CSGSoundProxy(int owner, int address)
     : CHBClient(owner, address, 54, soundInterfaceVersion(), m_attributeStates, m_requestStates)
 {
+}
+
+CSGSoundProxy *createCSGSoundProxy(int owner, int address) __asm__("FUN_08395c88");
+CSGSoundProxy *createCSGSoundProxy(int owner, int address)
+{
+    return new CSGSoundProxy(owner, address);
 }

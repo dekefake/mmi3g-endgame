@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN25CHBWPRouteGuidanceRSPDataD1Ev=0x081f8b42 _ZTV12CHBDataEventI25CHBWPRouteGuidanceRSPDataE=0x09418030 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataEC2ERKS0_=0x081f7fb0 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED2Ev=0x081f7fe0 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED1Ev=0x081f811c _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED0Ev=0x081f814c _ZTV26CHBWPRouteGuidanceRSPEvent=0x09418014 _ZN26CHBWPRouteGuidanceRSPEventC1ERK25CHBWPRouteGuidanceRSPData=0x081f8010 _ZN26CHBWPRouteGuidanceRSPEventD1Ev=0x081f823c _ZN26CHBWPRouteGuidanceRSPEventD0Ev=0x081f825c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV34CHBWPRouteGuidanceRSPEventListener=0x0941804c _ZN34CHBWPRouteGuidanceRSPEventListenerC2Ev=0x081f7de8 _ZN34CHBWPRouteGuidanceRSPEventListenerD1Ev=0x081f7f64 _ZN34CHBWPRouteGuidanceRSPEventListenerD0Ev=0x081f7f84 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN25CHBWPRouteGuidanceRSPDataD1Ev=0x081f8b42 _ZTV12CHBDataEventI25CHBWPRouteGuidanceRSPDataE=0x09418030 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataEC2ERKS0_=0x081f7fb0 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED2Ev=0x081f7fe0 _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED1Ev=0x081f811c _ZN12CHBDataEventI25CHBWPRouteGuidanceRSPDataED0Ev=0x081f814c _ZTV26CHBWPRouteGuidanceRSPEvent=0x09418014 _ZN26CHBWPRouteGuidanceRSPEventC1ERK25CHBWPRouteGuidanceRSPData=0x081f8010 _ZN26CHBWPRouteGuidanceRSPEventD1Ev=0x081f823c _ZN26CHBWPRouteGuidanceRSPEventD0Ev=0x081f825c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV34CHBWPRouteGuidanceRSPEventListener=0x0941804c _ZN34CHBWPRouteGuidanceRSPEventListenerC2Ev=0x081f7de8 _ZN34CHBWPRouteGuidanceRSPEventListenerD1Ev=0x081f7f64 _ZN34CHBWPRouteGuidanceRSPEventListenerD0Ev=0x081f7f84 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBWPRouteGuidanceRSPData {
 public:
@@ -82,4 +84,10 @@ void CHBWPRouteGuidanceRSPEvent::addReceiver(CHBEventReceiver *receiver)
 void CHBWPRouteGuidanceRSPEvent::removeReceiver(CHBEventReceiver *receiver)
 {
     s_type.remove(receiver);
+}
+
+CHBEvent *createCHBWPRouteGuidanceRSPEvent(const CHBWPRouteGuidanceRSPData &data) __asm__("FUN_081f8034");
+CHBEvent *createCHBWPRouteGuidanceRSPEvent(const CHBWPRouteGuidanceRSPData &data)
+{
+    return new CHBWPRouteGuidanceRSPEvent(data);
 }

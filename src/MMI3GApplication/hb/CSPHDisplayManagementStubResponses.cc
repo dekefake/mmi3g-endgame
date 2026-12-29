@@ -27,6 +27,8 @@ private:
 
 class CSPHDisplayManagementStub : public CHBStub {
 public:
+    CSPHDisplayManagementResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0917a918");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_0917a5b8");
     void responseFadeStarted(const int &value1, const int &value2) __asm__("FUN_0917ae94");
     void responseFadeComplete(const int &value1, const int &value2) __asm__("FUN_0917adf4");
     void responseGetExtents(const int &value1, const int &value2, const int &value3) __asm__("FUN_0917afd4");
@@ -145,4 +147,16 @@ void CSPHDisplayManagementStub::responseGetTint(const int &value1, const int &va
         message->payload().m_36 = value2;
         sendResponse(client, message);
     }
+}
+
+CSPHDisplayManagementResponse *CSPHDisplayManagementStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHDisplayManagementResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHDisplayManagementStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHDisplayManagementResponse *message = new CSPHDisplayManagementResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

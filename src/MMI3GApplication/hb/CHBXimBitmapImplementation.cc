@@ -3,6 +3,8 @@
 #include "CHBXimBitmapImplementation.h"
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
 extern "C" void *memset(void *data, int value, size_t size);
@@ -279,4 +281,10 @@ CHBColorStream *CHBXimBitmapImplementation::createColorStream()
             trace.warning(sNoColorStreamDriverFound);
     }
     return stream;
+}
+
+CHBXimBitmapImplementation *createCHBXimBitmapImplementation(const CHBXimBitmapImplementation &other) __asm__("FUN_092431b8");
+CHBXimBitmapImplementation *createCHBXimBitmapImplementation(const CHBXimBitmapImplementation &other)
+{
+    return new CHBXimBitmapImplementation(other);
 }

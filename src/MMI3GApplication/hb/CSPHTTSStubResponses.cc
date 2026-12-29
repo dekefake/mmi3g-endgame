@@ -20,6 +20,8 @@ private:
 
 class CSPHTTSStub : public CHBStub {
 public:
+    CSPHTTSResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091bbedc");
+    void sendBusy(const CHBStubClient &client) __asm__("FUN_091bbcac");
     void responseAudioTrigger(const unsigned char &value1, const int &value2) __asm__("FUN_091bc3c8");
     void responseSetSpeed(const int &value) __asm__("FUN_091bc168");
     void responseSetVolume(const int &value) __asm__("FUN_091bc200");
@@ -105,4 +107,16 @@ void CSPHTTSStub::responseSetRole(const int &value)
         message->payload().m_84 = value;
         sendResponse(client, message);
     }
+}
+
+CSPHTTSResponse *CSPHTTSStub::createAttributeMessage(const CHBStubClient &client)
+{
+    return new CSPHTTSResponse(client.m_process, CHBStubMessage::Attribute, client.m_id);
+}
+
+void CSPHTTSStub::sendBusy(const CHBStubClient &client)
+{
+    CSPHTTSResponse *message = new CSPHTTSResponse(client.m_process, CHBStubMessage::RequestBusy, client.m_id);
+    message->m_40 = client.m_state;
+    deliver(message);
 }

@@ -2,6 +2,8 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBObjectC2Ev=0x08075388 _ZN17CHBMOSTDeviceStubC2Ev=0x08c55ea4 _ZN12CMostSessionC1EPvS0_=0x089eda80 _ZN17CMicrophoneWriterC1EPKc=0x089d825c _ZN28CtemicmicrophoneserviceProxyC1EPKc=0x08fe384c _ZTV27Ctemicmicrophoneserviceimpl=0x097230d8 _ZN27CtemicmicrophoneserviceimplC1Ev=0x089d73cc */
 #include "Ctemicmicrophoneserviceimpl.h"
 
+void *operator new(unsigned size) throw();
+
 const char *microphoneConnectionType() __asm__("FUN_0897a52c");
 unsigned microphoneReaderPriority() __asm__("FUN_0897a540");
 extern const char writerThread[] __asm__("s_09723108");
@@ -15,4 +17,10 @@ Ctemicmicrophoneserviceimpl::Ctemicmicrophoneserviceimpl()
     m_reader->setConnectionType(microphoneConnectionType());
     m_reader->setPriority(microphoneReaderPriority());
     m_session = new CMostSession(m_reader, m_writer);
+}
+
+Ctemicmicrophoneserviceimpl *createCtemicmicrophoneserviceimpl() __asm__("FUN_0804fa88");
+Ctemicmicrophoneserviceimpl *createCtemicmicrophoneserviceimpl()
+{
+    return new Ctemicmicrophoneserviceimpl;
 }

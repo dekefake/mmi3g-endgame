@@ -82,3 +82,9 @@ CCarParkingSystemPresCtrl::CCarParkingSystemPresCtrl() : m_bap(0), m_cdef(0), m_
     if (!m_cdef)
         hbAssertFailed(65, sourceFile);
 }
+
+CCarParkingSystemPresCtrl *createCCarParkingSystemPresCtrl() __asm__("FUN_0804e0dc");
+CCarParkingSystemPresCtrl *createCCarParkingSystemPresCtrl()
+{
+    return new CCarParkingSystemPresCtrl;
+}

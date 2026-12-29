@@ -26,7 +26,7 @@ public:
     virtual ~CSPSwdlClientStub();
     virtual void onAttach();
     virtual void onDetach();
-    virtual void onStubRequest() = 0;
+    virtual void onRequest() = 0;
     virtual void v5();
     virtual void v6();
 
