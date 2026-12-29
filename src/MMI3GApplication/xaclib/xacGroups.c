@@ -79,37 +79,35 @@ int xacGetGroupOf(int number)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_groupBeginCheck);
-        goto failed;
-    }
-    data = xacGetGroupChunk();
-    if (!data)
-        goto failed;
-    if ((unsigned short)(XAC_SHORT(data + 20) - 1) > 2)
-        goto failed;
-    count = XAC_SHORT(data + 26);
-    data += xacReadLong(data + 22);
-    for (i = 0; i < count; i++) {
-        if (data[0] != 'G' || data[1] != 'R')
-            goto failed;
-        members = XAC_SHORT(data + 6);
-        if (members <= 0)
-            goto failed;
-        for (j = 0; j < members; j++)
-            if (number == XAC_SHORT(data + 8 + 2 * j)) {
-                group = XAC_SHORT(data + 4);
-                if (group < 0)
+    } else {
+        data = xacGetGroupChunk();
+        if (data && (unsigned short)(XAC_SHORT(data + 20) - 1) <= 2) {
+            count = XAC_SHORT(data + 26);
+            data += xacReadLong(data + 22);
+            for (i = 0; i < count; i++) {
+                if (data[0] != 'G' || data[1] != 'R')
                     goto failed;
-                goto found;
+                members = XAC_SHORT(data + 6);
+                if (members <= 0)
+                    goto failed;
+                for (j = 0; j < members; j++)
+                    if (number == XAC_SHORT(data + 8 + 2 * j)) {
+                        group = XAC_SHORT(data + 4);
+                        if (group < 0)
+                            goto failed;
+                        goto found;
+                    }
+                data += XAC_SIZE(data + 2);
             }
-        data += XAC_SIZE(data + 2);
+        found:
+            if (mark != xacCheckMark()) {
+                xacTrace(s_groupEndCheck);
+            } else {
+                xacUnlock(g_groupOfMutex, 303);
+                return group;
+            }
+        }
     }
-found:
-    if (mark != xacCheckMark()) {
-        xacTrace(s_groupEndCheck);
-        goto failed;
-    }
-    xacUnlock(g_groupOfMutex, 303);
-    return group;
 failed:
     xacUnlock(g_groupOfMutex, 308);
     return -1;
@@ -124,37 +122,35 @@ int xacGetAreaGroupOf(int number)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_areaBeginCheck);
-        goto failed;
-    }
-    data = xacGetAreaGroupChunk();
-    if (!data)
-        goto failed;
-    if ((unsigned short)(XAC_SHORT(data + 20) - 1) > 3)
-        goto failed;
-    count = XAC_SHORT(data + 26);
-    data += xacReadLong(data + 22);
-    for (i = 0; i < count; i++) {
-        if (data[0] != 'G' || data[1] != 'R')
-            goto failed;
-        members = XAC_SHORT(data + 6);
-        if (members <= 0)
-            goto failed;
-        for (j = 0; j < members; j++)
-            if (number == XAC_SHORT(data + 8 + 2 * j)) {
-                group = XAC_SHORT(data + 4);
-                if (group < 0)
+    } else {
+        data = xacGetAreaGroupChunk();
+        if (data && (unsigned short)(XAC_SHORT(data + 20) - 1) <= 3) {
+            count = XAC_SHORT(data + 26);
+            data += xacReadLong(data + 22);
+            for (i = 0; i < count; i++) {
+                if (data[0] != 'G' || data[1] != 'R')
                     goto failed;
-                goto found;
+                members = XAC_SHORT(data + 6);
+                if (members <= 0)
+                    goto failed;
+                for (j = 0; j < members; j++)
+                    if (number == XAC_SHORT(data + 8 + 2 * j)) {
+                        group = XAC_SHORT(data + 4);
+                        if (group < 0)
+                            goto failed;
+                        goto found;
+                    }
+                data += XAC_SIZE(data + 2);
             }
-        data += XAC_SIZE(data + 2);
+        found:
+            if (mark != xacCheckMark()) {
+                xacTrace(s_areaEndCheck);
+            } else {
+                xacUnlock(g_areaGroupMutex, 539);
+                return group;
+            }
+        }
     }
-found:
-    if (mark != xacCheckMark()) {
-        xacTrace(s_areaEndCheck);
-        goto failed;
-    }
-    xacUnlock(g_areaGroupMutex, 539);
-    return group;
 failed:
     xacUnlock(g_areaGroupMutex, 544);
     return -1;
@@ -169,44 +165,44 @@ int xacGetAreaGroup(int number)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_areaGroupBeginCheck);
-        goto failed;
-    }
-    data = xacGetAreaGroupChunk();
-    if (!data)
-        goto failed;
-    version = XAC_SHORT(data + 20);
-    if ((unsigned short)(version - 1) <= 1) {
-        group = xacFindGroup(number);
-        if (group <= 0)
-            goto failed;
     } else {
-        if ((unsigned short)(version - 3) > 1)
-            goto failed;
-        count = XAC_SHORT(data + 32);
-        data += xacReadLong(data + 28);
-        for (i = 0; i < count; i++, data += XAC_SIZE(data + 2)) {
-            if (data[0] != 'L' || data[1] != 'D')
-                goto failed;
-            members = XAC_SHORT(data + 12);
-            if (members <= 0)
-                goto failed;
-            if (number >= XAC_SHORT(data + 14) && number <= XAC_SHORT(data + 12 + 2 * members))
-                for (j = 0; j < members; j++)
-                    if (number == XAC_SHORT(data + 14 + 2 * j)) {
-                        group = XAC_SIZE(data + 4);
-                        if (group <= 0)
-                            goto failed;
-                        goto found;
-                    }
+        data = xacGetAreaGroupChunk();
+        if (data) {
+            version = XAC_SHORT(data + 20);
+            if ((unsigned short)(version - 1) <= 1) {
+                group = xacFindGroup(number);
+                if (group <= 0)
+                    goto failed;
+            } else {
+                if ((unsigned short)(version - 3) > 1)
+                    goto failed;
+                count = XAC_SHORT(data + 32);
+                data += xacReadLong(data + 28);
+                for (i = 0; i < count; i++, data += XAC_SIZE(data + 2)) {
+                    if (data[0] != 'L' || data[1] != 'D')
+                        goto failed;
+                    members = XAC_SHORT(data + 12);
+                    if (members <= 0)
+                        goto failed;
+                    if (number >= XAC_SHORT(data + 14) && number <= XAC_SHORT(data + 12 + 2 * members))
+                        for (j = 0; j < members; j++)
+                            if (number == XAC_SHORT(data + 14 + 2 * j)) {
+                                group = XAC_SIZE(data + 4);
+                                if (group <= 0)
+                                    goto failed;
+                                goto found;
+                            }
+                }
+            }
+        found:
+            if (mark != xacCheckMark()) {
+                xacTrace(s_areaGroupEndCheck);
+            } else {
+                xacUnlock(g_areaInfoMutex, 782);
+                return group;
+            }
         }
     }
-found:
-    if (mark != xacCheckMark()) {
-        xacTrace(s_areaGroupEndCheck);
-        goto failed;
-    }
-    xacUnlock(g_areaInfoMutex, 782);
-    return group;
 failed:
     xacUnlock(g_areaInfoMutex, 787);
     return 0;
