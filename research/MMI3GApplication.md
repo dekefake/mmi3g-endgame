@@ -3127,3 +3127,10 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - The pool is 4000 units of 4 bytes with 42 block entries; entry 0 heads the chain of free areas, ordered by address, and `blockFree`, right behind the array, heads the list of unused entries.
 - `netRun`: the cases 512 and 2048 do nothing. The firmware only shows that two more cases, one of 257-1023 and one above 1024, existed when the switch tree was laid out; the values are guesses.
 - `MhpRequest` has the fields of `MhpHeader` but must stay a type of its own (see the scheduling entry in `C-BYTE-MATCH.md`).
+- Parked from `leaf/calls.cc` and `leaf/calls_nosib.cc`: 0x8232520 (`CGtmTourDirectory` constructor: the 7240 literal is
+  loaded before the two directory pointers are stored; three statement orders tried), 0x88e47b0 (`~COnOffFSM`: ours keeps
+  `this + 24` and `this + 40` in r11/r12 from the vptr stores for the base destructors; with a label in between, such as a
+  member array, the registers are right but its loop is too much).
+- Static initialisers left as generated pairs in `leaf/calls.cc`: 0x8cfde94 (r9/r10 swapped), 0x926ba98 and 0x92a0284 (one
+  literal load earlier), 0x930c01c (register order), 0x8236c18 and 0x931ea58 (only a shared static, so GCC names the entry
+  points after the file), 0x92ec3ec (its `.bss` holds a texture shared with other sources).
