@@ -3781,7 +3781,6 @@ split src/MMI3GApplication/fam9/fam9_sc.cc
 split src/MMI3GApplication/fam9/fam9_k.cc
 split src/MMI3GApplication/fam9/fam9_d1.cc
 split src/MMI3GApplication/fam9/fam9_d2.cc
-split src/MMI3GApplication/fam9/fam9_r.cc
 split src/MMI3GApplication/fam9/fam9_o.cc
 split src/MMI3GApplication/fam9/fam9_p.cc
 split src/MMI3GApplication/fam9/fam9_q.cc
@@ -8128,7 +8127,6 @@ split src/MMI3GApplication/audio/CAudioSourceRegistry_reset.cc
 split src/MMI3GApplication/fam14/fam14_bt1_t4.cc
 split src/MMI3GApplication/fam14/fam14_f11.cc
 split src/MMI3GApplication/fam14/fam14_f12.cc
-split src/MMI3GApplication/fam14/fam14_f13.cc
 split src/MMI3GApplication/fam14/fam14_f14.cc
 split src/MMI3GApplication/fam14/fam14_f22.cc
 split src/MMI3GApplication/fam14/fam14_f25.cc
@@ -8181,7 +8179,6 @@ split src/MMI3GApplication/fam14/fam14_fam4_z3.cc
 split src/MMI3GApplication/fam14/fam14_fam5_e.cc
 split src/MMI3GApplication/fam15/fam15_f11.cc
 split src/MMI3GApplication/fam15/fam15_f12.cc
-split src/MMI3GApplication/fam15/fam15_f13.cc
 split src/MMI3GApplication/fam15/fam15_f14.cc
 split src/MMI3GApplication/fam15/fam15_f22.cc
 split src/MMI3GApplication/fam15/fam15_f25.cc
@@ -8227,7 +8224,6 @@ split src/MMI3GApplication/fam15/fam15_fam4_i.cc
 split src/MMI3GApplication/fam15/fam15_fam4_p.cc
 split src/MMI3GApplication/fam15/fam15_fam4_r.cc
 split src/MMI3GApplication/fam15/fam15_fam4_z1.cc
-split src/MMI3GApplication/fam15/fam15_fam5_a.cc
 split src/MMI3GApplication/fam15/fam15_fam5_e.cc
 split src/MMI3GApplication/fam15/fam15_fam5_g.cc
 split src/MMI3GApplication/fam15/fam15_fam5_m.cc
@@ -8258,7 +8254,6 @@ split src/MMI3GApplication/fam16/fam16_fam4_au.cc
 split src/MMI3GApplication/fam16/fam16_fam4_bf.cc
 split src/MMI3GApplication/fam16/fam16_fam4_f.cc
 split src/MMI3GApplication/fam16/fam16_fam4_i.cc
-split src/MMI3GApplication/fam16/fam16_fam5_a.cc
 split src/MMI3GApplication/fam16/fam16_fam5_e.cc
 split src/MMI3GApplication/fam16/fam16_fam6_ab.cc
 split src/MMI3GApplication/fam16/fam16_fam6_ad.cc
@@ -12396,3 +12391,25 @@ split src/MMI3GApplication/netservices/receive.c
 split src/MMI3GApplication/netservices/supervisor.c
 split src/MMI3GApplication/netservices/timer.c
 split src/MMI3GApplication/netservices/transmit.c
+split src/MMI3GApplication/most/function/CAvSourceCreateParams.cc
+split src/MMI3GApplication/most/function/CBluetoothCreateParams.cc
+split src/MMI3GApplication/most/function/CBluetoothSessionCreateParams.cc
+split src/MMI3GApplication/most/function/CCarBAPCreateParams.cc
+split src/MMI3GApplication/most/function/CCarCDEFCreateParams.cc
+split src/MMI3GApplication/most/function/CDTCPCreateParams.cc
+split src/MMI3GApplication/most/function/CMediaPlayerCreateParams.cc
+split src/MMI3GApplication/most/function/CMicrophoneCreateParams.cc
+split src/MMI3GApplication/most/function/CMostStandardCreateParams.cc
+split src/MMI3GApplication/most/function/CNavigationCreateParams.cc
+split src/MMI3GApplication/most/function/CRACCreateParams.cc
+split src/MMI3GApplication/most/function/CRemoteCreateParams.cc
+split src/MMI3GApplication/most/function/CSDARSCreateParams.cc
+split src/MMI3GApplication/most/function/CSyncCreateParams.cc
+split src/MMI3GApplication/most/function/CTIMTunerCreateParams.cc
+split src/MMI3GApplication/most/function/CTVCreateParams.cc
+split src/MMI3GApplication/most/function/CMostInitializeSession.cc
+split src/MMI3GApplication/most/function/CNavInitializeSession.cc
+split src/MMI3GApplication/most/function/CNavigationInitializeSession.cc
+split src/MMI3GApplication/most/function/CRecorderInitializeSession.cc
+split src/MMI3GApplication/most/function/CSpeechInitializeSession.cc
+split src/MMI3GApplication/most/function/CSrcActivityMethodInitializeSession.cc
