@@ -18,28 +18,18 @@ struct dl *bt_hciReqFind(struct bt_hciReq *r, struct dl *list) __asm__("FUN_081e
 
 static int bt_hciReqMatch(struct bt_hciReq *a, struct bt_hciReq *b)
 {
-    register unsigned char ta __asm__ ("r1") = a->type;
-    long tb = b->type;
-    unsigned char t = ta;
-    unsigned char u = tb;
-
-    if (t != u) {
-        if (t != 38)
-            goto no;
-        if (u != 17)
-            goto no;
+    if (a->type == b->type || (a->type == 38 && b->type == 17)) {
+        switch (a->type) {
+        case 17:
+        case 38:
+            return bt_memeq(a->addr, 6, b->addr, 6);
+        case 26:
+            if ((a->f39 & 2) && (b->f39 & 2) && a->f28 == b->f28)
+                return 1;
+            return 0;
+        }
+        return 1;
     }
-    switch (t) {
-    case 17:
-    case 38:
-        return bt_memeq(a->addr, 6, b->addr, 6);
-    case 26:
-        if ((a->f39 & 2) && (b->f39 & 2) && a->f28 == b->f28)
-            return 1;
-        return 0;
-    }
-    return 1;
-no:
     return 0;
 }
 

@@ -48,7 +48,7 @@ int sModem_OpenDC_SysCallCB(struct Modem *m, int *call)
     int mode;
     int fail;
     int ln;
-    register const char *fmt __asm__("r13");
+    const char *fmt;
     const char *num;
     char *buf;
     unsigned int len;
@@ -109,8 +109,8 @@ int sModem_OpenDC_SysCallCB(struct Modem *m, int *call)
                     "sModem_OpenDC_SysCallCB(), function call Modem_Common_SysCallResp() failed.");
             }
         } else {
-            num = number;
             p->resp = resp;
+            num = number;
             fmt = modem_dialFmt;
             dial = 71;
             if (type == 0)

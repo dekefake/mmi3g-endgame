@@ -5,6 +5,14 @@ int btpc_listen(struct btpc *p) __asm__("FUN_0820d8c4");
 
 int btpc_refs __asm__("d_083b70e8") = 0;
 
+static inline void btpc_sdpInit(unsigned char ch)
+{
+    btpc_sdpRec.nattr = 3;
+    btpc_sdpRec.attrs = btpc_sdpAttrs;
+    btpc_sdpRec.f10 = 0;
+    btpc_sdpChannel = ch;
+}
+
 int btpc_listen(struct btpc *p)
 {
     int ret = 0;
@@ -15,13 +23,7 @@ int btpc_listen(struct btpc *p)
         ret = 5;
     else {
         if (++btpc_refs == 1) {
-            btpc_sdpRec.nattr = 3;
-            btpc_sdpRec.attrs = btpc_sdpAttrs;
-            btpc_sdpRec.f10 = 0;
-            {
-                register unsigned char c __asm__("r3") = btpc_flag;
-                btpc_sdpChannel = c;
-            }
+            btpc_sdpInit(btpc_flag);
             if (sppch_sdpAdd(&btpc_sdpRec) != 0)
                 ret = 5;
         }
