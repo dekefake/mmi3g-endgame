@@ -207,29 +207,29 @@ int loadLocalArea(int mode)
         return 0;
     }
     error = areaError(loadScoutView(), mode);
-    if (error)
-        goto cancelled;
-    error = areaError(loadStartFe(), mode);
-    if (error)
-        goto cancelled;
-    error = areaError(prepareTargetFes(), mode);
-    if (error)
-        goto cancelled;
-    if (mode != AREA_FROM_MEMORY) {
-        int group = xacGetAreaGroupOf(s_startFe);
-        if (group == -1) {
-            dbmTrace(&traceNavError, s_noGroup, -1, 2452);
-        } else {
-            error = areaError(loadXacParts(group, -1, -1, GROUP_PARTS, error), mode);
-            if (error)
-                goto cancelled;
+    if (!error) {
+        error = areaError(loadStartFe(), mode);
+        if (!error) {
+            error = areaError(prepareTargetFes(), mode);
+            if (!error) {
+                if (mode != AREA_FROM_MEMORY) {
+                    int group = xacGetAreaGroupOf(s_startFe);
+                    if (group == -1) {
+                        dbmTrace(&traceNavError, s_noGroup, -1, 2452);
+                    } else {
+                        error = areaError(loadXacParts(group, -1, -1, GROUP_PARTS, error), mode);
+                    }
+                }
+                if (!error) {
+                    error = areaError(loadNeighbours(4), mode);
+                    if (!error) {
+                        dbmTrace(0, s_areaLoaded, mode);
+                        return 0;
+                    }
+                }
+            }
         }
     }
-    error = areaError(loadNeighbours(4), mode);
-    if (error)
-        goto cancelled;
-    dbmTrace(0, s_areaLoaded, mode);
-    return 0;
 cancelled:
     error = jobError(error);
     dbmTrace(0, s_areaCancelled, mode, error);
