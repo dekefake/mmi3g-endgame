@@ -6,10 +6,6 @@ void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 int sseSetParam(void *sse, int id, int value) __asm__("sseSetParam");
 int sseProcess(void *sse, struct SrecSignal *signal, const short **input, int f12,
                const short **input2) __asm__("sseProcess");
-void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-void Srec_004(struct SrecPcmFile *file, const short *samples, int count) __asm__("FUN_080b3560");
-int Srec_ProcessFeatures(struct Srec *srec, struct Features *features, int last) __asm__("FUN_080b76e4");
-int Srec_ProcessInput(struct Srec *srec, int last) __asm__("FUN_080b6d48");
 
 int Srec_ProcessInput(struct Srec *srec, int last)
 {
@@ -32,12 +28,12 @@ int Srec_ProcessInput(struct Srec *srec, int last)
         count += session->delay;
     else
         count2 = count2 - session->delay;
-    if (session->f4)
+    if (session->hasReference)
         sseSetParam(srec->sse, 7, 2);
     else
         sseSetParam(srec->sse, 7, 1);
-    while (count >= size && (!session->f4 || count2 >= size)) {
-        if (session->f4) {
+    while (count >= size && (!session->hasReference || count2 >= size)) {
+        if (session->hasReference) {
             if (session->delay > 0) {
                 if (session->delay > size) {
                     StarRec_PAL_memcpy(session->buffer, session->delayed, size * 2);
@@ -86,9 +82,9 @@ int Srec_ProcessInput(struct Srec *srec, int last)
             session->input += size;
         }
         count = count - size;
-        Srec_013(srec->profile, 10, 0);
+        Srec_Profile(srec->profile, 10, 0);
         sseProcess(srec->sse, srec->signal, &input, 0, &input2);
-        Srec_013(srec->profile, 10, 0);
+        Srec_Profile(srec->profile, 10, 0);
         if (session->skip > 0) {
             session->skip = session->skip - 1;
             continue;
@@ -103,7 +99,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
                 DataBuf_Skip(session->pcm, size);
             written = DataBuf_Write(session->pcm, *srec->signal->samples, size);
         }
-        Srec_004(srec->clearedFile, *srec->signal->samples, size);
+        Srec_WritePcmFile(srec->clearedFile, *srec->signal->samples, size);
         if (srec->sink.write) {
             char *data;
             struct SrecRecord record;

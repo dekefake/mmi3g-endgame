@@ -2,8 +2,6 @@
 #include "srec.h"
 
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
-void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states,
-                      struct SrecFrames *frames) __asm__("FUN_080c6f88");
 
 void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states, struct SrecFrames *frames)
 {

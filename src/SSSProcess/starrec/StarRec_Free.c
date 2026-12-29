@@ -10,7 +10,7 @@ void StarRec_Free(struct StarRec **handle)
 
     if (StarRecRef_Release(StarRec_refs, rec) >= 0 && rec != 0) {
         StarRecLexicon_Free(&rec->lexicon);
-        StarRecModel_Free(&rec->f4);
+        StarRecModel_Free(&rec->phones);
         LangSet_Free(&rec->langs);
         StarRecDict_Free(&rec->dict);
         DecoderInfo_Free(&rec->decoder);

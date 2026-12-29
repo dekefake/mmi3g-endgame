@@ -1,17 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-struct SrecState *Srec_137(struct SrecPhon *phon, struct SrecState *next, int path, int score, unsigned char *f32,
-                           int *f40) __asm__("FUN_080c3cb8");
-struct SrecState *Srec_138(struct SrecPhon *phon, struct SrecState *next, int frame) __asm__("FUN_080c3fa8");
-void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes,
-                       int node) __asm__("FUN_080c3188");
-void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes,
-                     int node) __asm__("FUN_080c1a8c");
-void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states,
-                      struct SrecFrames *frames) __asm__("FUN_080c6f88");
-void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best) __asm__("FUN_080c6880");
-
 void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best)
 {
     int j;
@@ -46,7 +35,7 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best)
     else
         lowest += beam;
     phon->index[state->node] = 0;
-    next = Srec_137(phon, next, state->path, lowest, phon->history.f32, phon->history.f40);
+    next = Srec_EnterArcs(phon, next, state->path, lowest, phon->history.f32, phon->history.f40);
     state++;
     for (i = 0; i < nstates - 1; i++, state++) {
         int base;
@@ -124,7 +113,7 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best)
     }
     if (*history->f0 <= 0xffff) {
         frames->count = frames->frame;
-        next = Srec_138(phon, next, frames->frame);
+        next = Srec_ExitFrame(phon, next, frames->frame);
     }
     count = next - phon->next;
     next = phon->next;

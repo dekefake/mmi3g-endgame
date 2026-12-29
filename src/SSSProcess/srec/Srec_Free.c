@@ -2,12 +2,8 @@
 #include "srec.h"
 
 void internStarRec_PAL_free(void *data);
-int Srec_003(struct Srec *srec, const char *name, struct SrecPcmFile **file) __asm__("FUN_080b33a8");
-void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
 void UniConv_Normalization_Deinit(struct Normalization *normalization);
 void LexFind_Free(void *find) __asm__("FUN_08106d40");
-void free_string_lists(struct SrecStrings **strings) __asm__("FUN_080bf570");
-void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");
 
 void Srec_Free(struct Srec **handle)
 {
@@ -21,16 +17,16 @@ void Srec_Free(struct Srec **handle)
     session->delayBuffer = 0;
     session->delayed = 0;
     DataBuf_Free(&session->pcm);
-    Srec_003(srec, "", &srec->primaryFile);
-    Srec_003(srec, "", &srec->referenceFile);
-    Srec_003(srec, "", &srec->clearedFile);
+    Srec_OpenPcmFile(srec, "", &srec->primaryFile);
+    Srec_OpenPcmFile(srec, "", &srec->referenceFile);
+    Srec_OpenPcmFile(srec, "", &srec->clearedFile);
     srec->f620 = 0;
     srec->f624 = 0;
     srec->f628 = 0;
-    srec->f636 = 0;
+    srec->stored = 0;
     srec->nsamples = 0;
-    srec->f648 = 0;
-    Srec_013(srec->profile, 42, 0);
+    srec->samplesSize = 0;
+    Srec_Profile(srec->profile, 42, 0);
     if (srec->samples) {
         internStarRec_PAL_free(srec->samples);
         srec->samples = 0;

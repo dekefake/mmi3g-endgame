@@ -2,8 +2,6 @@
 #include "srec.h"
 
 int ident_get(void *ident, const char *name, unsigned int *value, int *size);
-int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0,
-                      int *flag8) __asm__("FUN_080c0068");
 
 int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0, int *flag8)
 {

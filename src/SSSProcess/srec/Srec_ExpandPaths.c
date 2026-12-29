@@ -4,9 +4,6 @@
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
-int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
-void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets,
-                      int *counts) __asm__("FUN_080cab8c");
 
 void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets, int *counts)
 {

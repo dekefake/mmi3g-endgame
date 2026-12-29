@@ -90,6 +90,7 @@ void seg_ItemEvaluate(struct SegFrame *frame, struct Segmenter *seg) __asm__("FU
 int seg_GrobFein(struct Segmenter *seg, int *energy, int *values) __asm__("FUN_080b2e38");
 int seg_SetWordPause(struct Segmenter *seg, int pause) __asm__("FUN_080b2684");
 void seg_SetF224(struct Segmenter *seg, int value) __asm__("FUN_080b2712");
+int seg_Reset(struct Segmenter *seg) __asm__("FUN_080b27d4");
 int seg_ResetUtterance(struct Segmenter *seg) __asm__("FUN_080b2742");
 short seg_PrevIndex(struct Segmenter *seg, short index) __asm__("FUN_080b27e8");
 int seg_IsQuiet(struct Segmenter *seg, short index) __asm__("FUN_080b280a");

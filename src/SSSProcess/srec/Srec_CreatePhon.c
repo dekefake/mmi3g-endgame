@@ -6,10 +6,7 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
 struct SrecFeatures *SAIPDevCBData_2376(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
-void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
 int srec_beams[13] = { 1, 1, 10, 10, 10, 10, 10, 10, 10, 5, 3, 10, 10 };
-struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
-                                 struct ConfNet *confidence, struct ConfNet *confidenceAlt, struct ConfNet *confidenceInvoc, int nstates, int f4576, int nframes, int *missing) __asm__("FUN_080c454c");
 
 struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
                                  struct ConfNet *confidence, struct ConfNet *confidenceAlt, struct ConfNet *confidenceInvoc, int nstates, int f4576, int nframes, int *missing)

@@ -4,7 +4,6 @@
 unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
-int Srec_CleanPhones(struct Srec *srec, const char *text) __asm__("FUN_080bc83c");
 
 int Srec_CleanPhones(struct Srec *srec, const char *text)
 {

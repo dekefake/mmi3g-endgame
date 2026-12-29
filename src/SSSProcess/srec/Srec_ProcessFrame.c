@@ -1,26 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-void Srec_GetStage(struct Srec *srec, int stage, unsigned short *size, void **data) __asm__("FUN_080c0364");
 void Phase_Compute(struct PartModel *model, const int *values, int *out) __asm__("FUN_0810b230");
-int Srec_114(int type) __asm__("FUN_080c1064");
 void NoiseModel_Update(struct NoiseModel *model, const int *in) __asm__("FUN_0810c79c");
 void Decoder_Transform(struct MeanBlock *block, const int *in, int *out, int *ready) __asm__("FUN_0810d7b0");
-void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *candidates) __asm__("FUN_080c6880");
-int Srec_IsSilent(struct SrecPhon *phon) __asm__("FUN_080c73c8");
-int Srec_147(struct SrecPhon *phon) __asm__("FUN_080c738c");
 void EncoderWbe11_1592(struct Segmenter *search, int a1, int a2) __asm__("FUN_080b26b4");
-int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
-int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon) __asm__("FUN_080bee24");
-int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word) __asm__("FUN_080b7b50");
 
 int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
 {
     int error = 0;
     int i;
     struct VoiceBest *candidates;
-    struct SrecPhon *phon = srec->lex;
+    struct SrecPhon *phon = srec->phon;
     struct Segmenter *search = srec->search;
     struct SrecSession *session = &srec->session;
     struct SegFrame *frame = srec->search->read;
@@ -71,9 +62,9 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         }
         if (!srec->level)
             break;
-        Srec_013(srec->profile, 0, 0);
+        Srec_Profile(srec->profile, 0, 0);
         Phase_Compute(srec->parts, frame->values, srec->partValues);
-        Srec_013(srec->profile, 0, 0);
+        Srec_Profile(srec->profile, 0, 0);
     case 1:
         if (session->f80.print) {
             int *values = srec->partValues;
@@ -83,7 +74,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
             line[0] = frame->state;
             for (i = 0; i < count; i++)
                 line[i + 1] = values[i];
-            session->f80.print(session->f80.context, session->f80.user, line, count + 1, Srec_114(2));
+            session->f80.print(session->f80.context, session->f80.user, line, count + 1, Srec_GetStageOfType(2));
         }
         if (srec->sinks[1].write) {
             struct SrecRecord record;
@@ -97,11 +88,11 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         {
             int *values = srec->partValues;
 
-            Srec_013(srec->profile, 3, 0);
+            Srec_Profile(srec->profile, 3, 0);
             if (frame->state == 6 || frame->state == 5 || frame->state == 3)
                 NoiseModel_Update(srec->noise, values);
             NoiseModel_Subtract(srec->noise, values, srec->noiseValues);
-            Srec_013(srec->profile, 3, 0);
+            Srec_Profile(srec->profile, 3, 0);
         }
     case 2:
         if (srec->sinks[2].write) {
@@ -119,7 +110,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
             line[0] = frame->state;
             for (i = 0; i < count; i++)
                 line[i + 1] = values[i];
-            session->f92.print(session->f92.context, session->f92.user, line, count + 1, Srec_114(2));
+            session->f92.print(session->f92.context, session->f92.user, line, count + 1, Srec_GetStageOfType(2));
         }
         if (srec->level <= 2)
             break;
@@ -127,9 +118,9 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
             int ready = 0;
             int *values = srec->noiseValues;
 
-            Srec_013(srec->profile, 4, 0);
+            Srec_Profile(srec->profile, 4, 0);
             Decoder_Transform(srec->means, values, srec->meanValues, &ready);
-            Srec_013(srec->profile, 4, 0);
+            Srec_Profile(srec->profile, 4, 0);
             if (!ready)
                 break;
         }
@@ -143,19 +134,19 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         }
         if (session->f104.print)
             session->f104.print(session->f104.context, session->f104.user, srec->meanValues, MeanBlock_GetF8(srec->means),
-                                Srec_114(2));
+                                Srec_GetStageOfType(2));
         if (srec->f620 & 16) {
-            Srec_013(srec->profile, 7, 0);
+            Srec_Profile(srec->profile, 7, 0);
             Row_Append(srec->rows, srec->meanValues);
-            Srec_013(srec->profile, 7, 0);
+            Srec_Profile(srec->profile, 7, 0);
         }
         if (srec->level <= 3)
             break;
         Voices_ResetBest(srec->voices);
         if (word < 0) {
-            Srec_013(srec->profile, 12, 0);
+            Srec_Profile(srec->profile, 12, 0);
             Voices_Score(srec->voices, srec->meanValues);
-            Srec_013(srec->profile, 12, 0);
+            Srec_Profile(srec->profile, 12, 0);
             candidates = Voices_GetBest(srec->voices);
         } else {
             candidates = Voices_GetBest(srec->voices);
@@ -182,15 +173,15 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         candidates = Voices_GetBest(srec->voices);
         if (candidates->num > 0 || candidates->voiceNum > 0) {
             if (srec->f620 & 32) {
-                Srec_013(srec->profile, 7, 0);
+                Srec_Profile(srec->profile, 7, 0);
                 Block_Append(srec->candidates, candidates->num, candidates->ids, candidates->scores);
-                Srec_013(srec->profile, 7, 0);
+                Srec_Profile(srec->profile, 7, 0);
             }
             if (srec->f620 & 64) {
-                Srec_013(srec->profile, 7, 0);
+                Srec_Profile(srec->profile, 7, 0);
                 Block_Append(srec->results, candidates->voiceNum, candidates->voiceIds,
                                  candidates->voiceScores);
-                Srec_013(srec->profile, 7, 0);
+                Srec_Profile(srec->profile, 7, 0);
             }
             if (session->f116.print && level == 1) {
                 int j;
@@ -212,10 +203,10 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         if (srec->level <= 4)
             break;
         phon->f16[2] = word >= 0 ? phon->version : phon->features->table.maxScore;
-        Srec_013(srec->profile, 11, 0);
+        Srec_Profile(srec->profile, 11, 0);
         Srec_AdvanceFrame(phon, candidates);
-        EncoderWbe11_1592(srec->search, Srec_IsSilent(phon) == 0, Srec_147(phon));
-        Srec_013(srec->profile, 11, 0);
+        EncoderWbe11_1592(srec->search, Srec_IsSilent(phon) == 0, Srec_HasPath(phon));
+        Srec_Profile(srec->profile, 11, 0);
     }
     if (mode & 8) {
         error = vit_GenerateResult(phon);

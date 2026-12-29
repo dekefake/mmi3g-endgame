@@ -6,9 +6,6 @@ void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void internStarRec_PAL_free(void *data);
 unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strcpy(char *to, const char *from);
-int Srec_051(struct Srec *srec, int rule, int first, int last) __asm__("FUN_080b9814");
-int Srec_052(struct Srec *srec, int *scores, int *total, int nwords, int first) __asm__("FUN_080b98fc");
-int Srec_TrainUtterance(struct Srec *srec) __asm__("FUN_080b9b24");
 
 int Srec_TrainUtterance(struct Srec *srec)
 {
@@ -38,10 +35,10 @@ int Srec_TrainUtterance(struct Srec *srec)
     int to;
     struct Grammar *utterance;
 
-    rules = srec->lex->net->rules;
-    net = srec->lex->net;
+    rules = srec->phon->net->rules;
+    net = srec->phon->net;
     training = srec->training;
-    rule = srec->lex->decoder->voice;
+    rule = srec->phon->decoder->voice;
     length = training->head->nwords;
     if (!length)
         return 0;
@@ -71,10 +68,10 @@ int Srec_TrainUtterance(struct Srec *srec)
             rules[rule].slots[word].head->text = node->text;
             node = node->next;
         }
-        error = Srec_051(srec, rule, first, last - 1);
+        error = Srec_BuildRule(srec, rule, first, last - 1);
     }
     if (!error)
-        error = Srec_052(srec, scores, &total, length, first);
+        error = Srec_ScoreWords(srec, scores, &total, length, first);
     if (!error) {
         count = 0;
         for (i = 0; i < length; i++) {
@@ -154,13 +151,13 @@ int Srec_TrainUtterance(struct Srec *srec)
     if (nutterances > 1 && !error) {
         length = training->head->nwords;
         if (!error)
-            error = Srec_051(srec, rule, first, last - 1);
+            error = Srec_BuildRule(srec, rule, first, last - 1);
         if (!error) {
             results = srec->results;
             for (k = training->count - 2; k >= 0; k--) {
                 srec->results = srec->results->next;
                 if (!error) {
-                    error = Srec_052(srec, &training->scores[k][first], &total, length, first);
+                    error = Srec_ScoreWords(srec, &training->scores[k][first], &total, length, first);
                     training->head->f44[k + 1] = total;
                 }
             }
@@ -173,9 +170,9 @@ int Srec_TrainUtterance(struct Srec *srec)
             from = utterance->first;
             to = utterance->nwords + from;
             if (!error)
-                error = Srec_051(srec, rule, from, to - 1);
+                error = Srec_BuildRule(srec, rule, from, to - 1);
             if (!error) {
-                error = Srec_052(srec, &training->scores[nutterances - 1][from], &total, utterance->nwords, from);
+                error = Srec_ScoreWords(srec, &training->scores[nutterances - 1][from], &total, utterance->nwords, from);
                 utterance->f44[nutterances - 1 + 1] = total;
             }
             StarRecNet_ResetRule(net, rule);

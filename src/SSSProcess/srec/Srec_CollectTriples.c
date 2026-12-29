@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-int Srec_CollectTriples(struct SrecPhon *phon, void *triples, int state) __asm__("FUN_080cb2a0");
-
-int Srec_CollectTriples(struct SrecPhon *phon, void *triples, int state)
+int Srec_CollectTriples(struct SrecPhon *phon, struct Triples *triples, int state)
 {
     struct StarRecNet *net = phon->net;
     struct Decoder *decoder = phon->decoder;
@@ -27,7 +24,7 @@ int Srec_CollectTriples(struct SrecPhon *phon, void *triples, int state)
     while (trace->links[pos] > 1 && !error) {
         phone = trace->links[pos];
         if (phone < 0) {
-            node = Srec_130(phone, phon);
+            node = Srec_GetSetNode(phone, phon);
             phone = nodes[node].phone;
         } else if (phone > 1) {
             phone = nodes[phone - 2].phone;

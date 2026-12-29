@@ -9,8 +9,8 @@ struct DsrConfig {
     int f1892;
 };
 
-void Srec_Stop(void *srec) __asm__("FUN_080bb268");
-void Srec_Finish(void *srec, int rule) __asm__("FUN_080bcdcc");
+void Srec_AbortWords(void *srec) __asm__("FUN_080bb268");
+void Srec_ResetRule(void *srec, int rule) __asm__("FUN_080bcdcc");
 int DsrF_AbortEnroll(int handle) __asm__("FUN_080af980");
 
 static inline int DsrF_StateIn(int state, int a, int b)
@@ -43,14 +43,14 @@ int DsrF_AbortEnroll(int handle)
         void *srec = dsr->srec;
         if (mode == 5) {
             if (DsrF_StateIn(dsr->state, 14, 10) || DsrF_StateIn(dsr->state, 11, 12) || dsr->state == 13)
-                Srec_Stop(DSR_handles[handle]->srec);
+                Srec_AbortWords(DSR_handles[handle]->srec);
         } else if (mode == 7 || mode == 11) {
             if (dsr->state != 15) {
                 DsrF_ReportState(handle);
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 2;
             }
-            Srec_Finish(srec, rule);
+            Srec_ResetRule(srec, rule);
         }
     }
 

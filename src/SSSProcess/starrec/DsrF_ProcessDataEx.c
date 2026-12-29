@@ -9,7 +9,7 @@ struct DsrConfig {
     unsigned int nwords;
 };
 
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 void Srec_SetInput(void *srec, void *data, int size) __asm__("FUN_080b69f0");
 void Srec_SetReference(void *srec, void *data, int size) __asm__("FUN_080b6a94");
 int Srec_ProcessInput(void *srec, int last) __asm__("FUN_080b6d48");
@@ -17,8 +17,8 @@ int Srec_ProcessRecorded(void *srec, int type) __asm__("FUN_080b7958");
 int Srec_HasReference(void *srec) __asm__("FUN_080c0ef4");
 int Srec_GetDataTypes(void *srec) __asm__("FUN_080c1128");
 int Srec_IsOffline(void *srec) __asm__("FUN_080c114c");
-int Srec_SetBusy(void *srec, int state) __asm__("FUN_080c11ac");
-void Srec_RestoreState(void *srec, int state) __asm__("FUN_080c1248");
+int Srec_Lock(void *srec, int state) __asm__("FUN_080c11ac");
+void Srec_LeavePhase(void *srec, int state) __asm__("FUN_080c1248");
 int DsrF_UpdateState(int handle) __asm__("FUN_080ae7e4");
 int DsrF_GetEvent(int handle, unsigned short **words) __asm__("FUN_080adb3c");
 int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *reference, unsigned int referenceSize) __asm__("FUN_080aea40");
@@ -65,7 +65,7 @@ static inline int DsrF_ProcessPcm(int handle, void *data, unsigned int size, voi
     int ret;
 
     for (;;) {
-        state = Srec_SetBusy(DSR_handles[handle]->srec, 13);
+        state = Srec_Lock(DSR_handles[handle]->srec, 13);
         if (size <= 512) {
             Srec_SetInput(DSR_handles[handle]->srec, data, size);
         } else if (size != 0) {
@@ -85,11 +85,11 @@ static inline int DsrF_ProcessPcm(int handle, void *data, unsigned int size, voi
         ret = Srec_ProcessInput(DSR_handles[handle]->srec, DSR_handles[handle]->state);
         if (ret != 0) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error processing PCM data: ");
-            StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+            StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
         }
         break;
     }
-    Srec_RestoreState(DSR_handles[handle]->srec, state);
+    Srec_LeavePhase(DSR_handles[handle]->srec, state);
     return ret;
 }
 
@@ -103,10 +103,10 @@ int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *referenc
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parameter");
                 ret = 5;
             } else {
-                int state = Srec_SetBusy(DSR_handles[handle]->srec, 14);
+                int state = Srec_Lock(DSR_handles[handle]->srec, 14);
 
                 ret = DsrF_RunRecorded(handle, DSR_handles[handle]->config);
-                Srec_RestoreState(DSR_handles[handle]->srec, state);
+                Srec_LeavePhase(DSR_handles[handle]->srec, state);
             }
         } else {
             if (referenceSize == 0 && reference == 0 && Srec_HasReference(DSR_handles[handle]->srec) == 0)

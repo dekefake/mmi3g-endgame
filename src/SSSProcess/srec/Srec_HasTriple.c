@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
-
 int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4)
 {
     int done = 0;

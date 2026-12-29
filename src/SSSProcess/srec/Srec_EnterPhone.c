@@ -4,11 +4,6 @@
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_clearall(struct bitarray *bits);
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-void Srec_131(struct SrecPhon *phon, int index, int score) __asm__("FUN_080c16c4");
-int Srec_132(struct SrecPhon *phon, int node, struct SrecBlock *block) __asm__("FUN_080c18cc");
-void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes,
-                     int node) __asm__("FUN_080c1a8c");
 
 const int srec_wordClass = 2;
 
@@ -97,7 +92,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
         score = scores[pos] + delta;
         phone = links[pos];
         if (phone < 0) {
-            found = Srec_130(phone, phon);
+            found = Srec_GetSetNode(phone, phon);
             phone = nodes[found].phone;
             f4 = nodes[found].index;
         } else if (phone > 1) {
@@ -115,7 +110,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
             pos = previous[pos];
             phone = links[pos];
             if (phone < 0) {
-                found = Srec_130(phone, phon);
+                found = Srec_GetSetNode(phone, phon);
                 phone = nodes[found].phone;
                 f4 = nodes[found].index;
             } else if (phone > 1) {
@@ -196,10 +191,10 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                     if (*nvalues > 1) {
                         several = 1;
                         for (j = 0; *nvalues > j; j++)
-                            Srec_131(phon, index, values[j]);
+                            Srec_AddBlockScore(phon, index, values[j]);
                     } else if (*nvalues == 1) {
                         if (several) {
-                            Srec_131(phon, index, *values);
+                            Srec_AddBlockScore(phon, index, *values);
                         } else {
                             base += *values;
                             mode = 2;
@@ -211,7 +206,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                     triple = Srec_GetTripleScore(phon->decoder, a, sibling, phoneClass, class, f4, nextF4);
                     if (triple > limit)
                         continue;
-                    Srec_131(phon, index, triple);
+                    Srec_AddBlockScore(phon, index, triple);
                     mode = 1;
                 } else {
                     base += Srec_GetTripleScore(phon->decoder, a, sibling, phoneClass, class, f4, nextF4);
@@ -234,7 +229,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                 if (phon->history.f0[insert] <= score)
                     continue;
                 if ((*blocks)[i].f8 > 1) {
-                    result = Srec_132(phon, first, &(*blocks)[i]);
+                    result = Srec_AddNodeSet(phon, first, &(*blocks)[i]);
                     class = result > 1 ? classes[model[result].id] : 4;
                 } else {
                     int entry = first;
@@ -258,7 +253,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                 bestLink = bestLinks[k];
                 b = bestLink;
                 if (b < 0) {
-                    found = Srec_130(bestLink, phon);
+                    found = Srec_GetSetNode(bestLink, phon);
                     b = nodes[found].phone;
                 } else if (b > 1) {
                     b = nodes[b - 2].phone;
@@ -273,7 +268,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                     bestLink = links[bestPath];
                     b = bestLink;
                     if (b < 0) {
-                        found = Srec_130(bestLink, phon);
+                        found = Srec_GetSetNode(bestLink, phon);
                         b = nodes[found].phone;
                     } else if (b > 1) {
                         b = nodes[b - 2].phone;
@@ -290,7 +285,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                     link = links[linkPath];
                     a = link;
                     if (a < 0) {
-                        found = Srec_130(link, phon);
+                        found = Srec_GetSetNode(link, phon);
                         a = nodes[found].phone;
                     } else if (a > 1) {
                         a = nodes[a - 2].phone;
@@ -309,14 +304,14 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                         continue;
                     a = link;
                     if (a < 0) {
-                        found = Srec_130(link, phon);
+                        found = Srec_GetSetNode(link, phon);
                         a = nodes[found].phone;
                     } else if (a > 1) {
                         a = nodes[a - 2].phone;
                     }
                     b = bestLink;
                     if (b < 0) {
-                        found = Srec_130(bestLink, phon);
+                        found = Srec_GetSetNode(bestLink, phon);
                         b = nodes[found].phone;
                     } else if (b > 1) {
                         b = nodes[b - 2].phone;
@@ -334,7 +329,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                         link = links[linkPath];
                         a = link;
                         if (a < 0) {
-                            found = Srec_130(link, phon);
+                            found = Srec_GetSetNode(link, phon);
                             a = nodes[found].phone;
                         } else if (a > 1) {
                             a = nodes[a - 2].phone;
@@ -345,7 +340,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecC
                         bestLink = links[bestPath];
                         b = bestLink;
                         if (b < 0) {
-                            found = Srec_130(bestLink, phon);
+                            found = Srec_GetSetNode(bestLink, phon);
                             b = nodes[found].phone;
                         } else if (b > 1) {
                             b = nodes[b - 2].phone;

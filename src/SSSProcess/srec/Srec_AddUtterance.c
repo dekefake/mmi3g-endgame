@@ -6,9 +6,6 @@ void internStarRec_PAL_free(void *data);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strcpy(char *to, const char *from);
-const char *Srec_GetWordText(struct Srec *srec, int index) __asm__("FUN_080bedf0");
-void Srec_079(const char *text, char *name, char *category, int *n1, int *n2) __asm__("FUN_080bf344");
-int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon) __asm__("FUN_080bee24");
 
 int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
 {
@@ -48,7 +45,7 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
         link = phon->paths.f8[0][i];
         phone = phon->net->tree->cands[link - 2].phone;
         id = phon->decoder->words[phone].id;
-        if (StarRecNet_GetState(srec->lex->net, id) != 1)
+        if (StarRecNet_GetState(srec->phon->net, id) != 1)
             nwords++;
     }
     total = 0;
@@ -67,8 +64,8 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
             phone = phon->net->tree->cands[link - 2].phone;
             id = phon->decoder->words[phone].id;
             text = Srec_GetWordText(srec, id);
-            if (StarRecNet_GetState(srec->lex->net, id) != 1) {
-                Srec_079(text, names + k * nameMax, categories + k * categoryMax, &nameSize, &categorySize);
+            if (StarRecNet_GetState(srec->phon->net, id) != 1) {
+                Srec_SplitName(text, names + k * nameMax, categories + k * categoryMax, &nameSize, &categorySize);
                 size = nameSize + categorySize;
                 if (size > 0)
                     nused++;

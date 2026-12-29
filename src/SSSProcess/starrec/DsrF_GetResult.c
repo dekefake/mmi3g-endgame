@@ -123,7 +123,7 @@ struct ResultNode {
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_sprintf(char *dest, const char *format, ...);
 int atoi(const char *s);
-int Srec_GetWordKind(void *srec, int word) __asm__("FUN_080c0034");
+int Srec_GetWordType(void *srec, int word) __asm__("FUN_080c0034");
 int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
 int Srec_FindWord(void *srec, const char *text) __asm__("FUN_080bf4ac");
 int DsrTiming_ResolveSpan(struct DsrTiming *timing, int span, int *value) __asm__("FUN_080ada44");
@@ -280,12 +280,12 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
                 if (path > 0)
                     pos = lattice->positions[path][pos];
                 if (confirmed) {
-                    if (id != *words && Srec_GetWordKind(srec, id) == 3)
+                    if (id != *words && Srec_GetWordType(srec, id) == 3)
                         continue;
                     if (id == *words)
                         words++;
                 }
-                kind = Srec_GetWordKind(srec, id);
+                kind = Srec_GetWordType(srec, id);
                 if (kind != 1) {
                     int err;
 
@@ -320,7 +320,7 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
             scores = timing->wordScores;
             count = 0;
             for (i = 0; i < n; i++) {
-                kind = Srec_GetWordKind(srec, words[i]);
+                kind = Srec_GetWordType(srec, words[i]);
                 if (kind != 1) {
                     wordNames[count] = srec->names->names[names[i]];
                     wordIds[count] = words[i] + srec->names->offsets[0];

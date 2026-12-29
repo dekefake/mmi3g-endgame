@@ -4,21 +4,12 @@
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void CRYPTO_InitData(void);
 void CRYPTO_EnCodeString(const char *text, char *to);
-int Srec_001(const unsigned char *data) __asm__("FUN_080b3308");
-int Srec_048(const unsigned char *data, const char *magic, int *size, int *swapped) __asm__("FUN_080b93a0");
-int Srec_061(struct Srec *srec, int kind, int rule, int count) __asm__("FUN_080bb2fc");
-int Srec_CheckAlternatives(struct Srec *srec, int rule, int first, int last) __asm__("FUN_080baf20");
-int Srec_070(struct Srec *srec, int kind, int rule) __asm__("FUN_080bcca8");
-void Srec_071(struct Srec *srec, int rule) __asm__("FUN_080bcdcc");
-void Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054");
-int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace,
-                   int word) __asm__("FUN_080bd30c");
 
 extern int crypto_ready;
 
 int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace, int word)
 {
-    struct StarRecNet *net = srec->lex->net;
+    struct StarRecNet *net = srec->phon->net;
     struct StarRecRule *rules = net->rules;
     struct StarRecRange *sizes = net->ranges;
     int count;
@@ -56,7 +47,7 @@ int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int r
     srec->flags |= 4;
     if (!data)
         return 0;
-    error = Srec_048(data, "VEP_V100", &size, &swapped);
+    error = Srec_CheckHeader(data, "VEP_V100", &size, &swapped);
     if (error)
         return error;
     if (!size)
@@ -66,7 +57,7 @@ int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int r
     mode = data[1];
     if (mode != 2)
         return -2;
-    nwords = Srec_001(data + 2);
+    nwords = Srec_ReadInt(data + 2);
     if (!nwords)
         return 0;
     if (data[size - 1])
@@ -151,7 +142,7 @@ int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int r
         }
     }
     if (!error)
-        error = Srec_061(srec, 2, rule, last + 1);
+        error = Srec_StartNet(srec, 2, rule, last + 1);
     if (!error) {
         if (replace == 1) {
             from = 0;
@@ -178,14 +169,14 @@ int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int r
         }
     }
     if (!error) {
-        error = Srec_070(srec, 2, rule);
+        error = Srec_FinishNet(srec, 2, rule);
     } else if (error == -5 || replace == 1) {
         StarRecRules_ReleaseSlots(rules, rule);
-        Srec_071(srec, rule);
+        Srec_ResetRule(srec, rule);
     } else {
         GrammarNames_Free(slots + word);
         Srec_SetModel(srec, rule, word);
-        Srec_070(srec, 2, rule);
+        Srec_FinishNet(srec, 2, rule);
     }
     return error;
 }

@@ -1,20 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
 
-struct LexColsInfo {
-    int nrules;
-    struct PhoneRule *rules;
-    int f8;
-    short *codes;
-    short *models;
-    int f20;
-    struct PhoneGroup *groups;
-    short boundary;
-    int nlanguages;
-};
-
 void *internStarRec_PAL_calloc(int count, int size);
-struct LexCols *LexCols_Create(struct LexColsInfo *info) __asm__("FUN_08105564");
 
 struct LexCols *LexCols_Create(struct LexColsInfo *info)
 {

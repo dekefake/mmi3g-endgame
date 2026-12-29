@@ -4,8 +4,6 @@
 void internStarRec_PAL_free(void *data);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int Srec_044(struct Srec *srec) __asm__("FUN_080b8daa");
-int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char **data) __asm__("FUN_080b8fe8");
 
 int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char **data)
 {
@@ -28,7 +26,7 @@ int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char 
     internStarRec_PAL_free(srec->speakerData);
     srec->speakerData = 0;
     voices = srec->voices;
-    if (!Srec_044(srec)) {
+    if (!Srec_IsLoading(srec)) {
         voice = Voices_Find(voices, speaker);
         if (!voice)
             return -1;
@@ -63,7 +61,7 @@ int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char 
     body[9] = charset >> 8;
     body[10] = charset >> 16;
     body[11] = charset >> 24;
-    if (!Srec_044(srec)) {
+    if (!Srec_IsLoading(srec)) {
         to = body + 12;
         StarRec_PAL_memcpy(to, voice->counts, nmeans * 4);
         to += nmeans * 4;

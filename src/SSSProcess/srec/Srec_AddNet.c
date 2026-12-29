@@ -5,8 +5,6 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
 unsigned int StarRec_PAL_strlen(const char *text);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int Srec_120(int flags) __asm__("FUN_080c118c");
-int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data) __asm__("FUN_080bda0c");
 
 int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
 {
@@ -43,7 +41,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
     *data = 0;
     internStarRec_PAL_free(srec->netData);
     srec->netData = 0;
-    net = srec->lex->net;
+    net = srec->phon->net;
     groups = net->names;
     rules = net->rules;
     sizes = net->ranges;
@@ -63,7 +61,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
     names = rules[rule].names;
     offsets = rules[rule].offsets;
     for (i = first; i < end; i++, word++) {
-        if (Srec_120(flags[i])) {
+        if (Srec_IsEnrolled(flags[i])) {
             nwords++;
             length++;
             delta = word - previous;
@@ -135,7 +133,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
     names = rules[rule].names;
     offsets = rules[rule].offsets;
     for (i = first; i < end; i++, word++) {
-        if (Srec_120(flags[i])) {
+        if (Srec_IsEnrolled(flags[i])) {
             int start;
             int code;
             unsigned char n;

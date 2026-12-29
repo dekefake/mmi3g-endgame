@@ -4,7 +4,7 @@
 
 extern void *Lex_log;
 
-int PNet_Free(struct PNet **handle)
+unsigned short PNet_Free(struct PNet **handle)
 {
     struct PNet *net = *handle;
     int i;

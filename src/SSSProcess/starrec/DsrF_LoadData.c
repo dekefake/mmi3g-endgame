@@ -57,12 +57,12 @@ void DsrParam_Lock(void) __asm__("FUN_08105284");
 void DsrParam_Unlock(void) __asm__("FUN_081052a0");
 int DsrF_IsBusy(int handle) __asm__("FUN_080a908c");
 int Srec_FreeData(void *srec) __asm__("FUN_080b3950");
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 void SearchTask_Free(void *task) __asm__("FUN_080b2090");
 int Srec_LoadModelFile(void *srec, const char *name, int mapped) __asm__("FUN_080b458c");
 void Files_FreeName(char **name) __asm__("FUN_080aae2c");
 int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
-int Srec_GetPhoneCount(void *srec) __asm__("FUN_080bf708");
+int Srec_GetRuleNames(void *srec) __asm__("FUN_080bf708");
 const char *Srec_GetWordText(void *srec, int index) __asm__("FUN_080bedf0");
 int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, int speaker, void *model)
     __asm__("FUN_080aae50");
@@ -122,7 +122,7 @@ int DsrF_LoadData(int handle, int *nwords)
     }
     if (ret != 0) {
         StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: reading application data: ");
-        StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+        StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
         Files_FreeName(&name);
         DsrParam_Unlock();
         return ret;
@@ -160,7 +160,7 @@ int DsrF_LoadData(int handle, int *nwords)
 
         if (srec->model->f48 != 0) {
             if (SearchTask_LoadGrammar(srec->model->f48, srec->model->f52, DSR_handles[handle]->search, srec->model->f40,
-                                  Srec_GetPhoneCount(srec), Srec_GetWordText, srec) != 0) {
+                                  Srec_GetRuleNames(srec), Srec_GetWordText, srec) != 0) {
                 int err = Srec_FreeData(DSR_handles[handle]->srec);
 
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "error generating data");

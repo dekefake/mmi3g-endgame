@@ -2,7 +2,6 @@
 #include "srec.h"
 
 int bitarray_tst(void *bits, unsigned int bit);
-int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
 
 int Srec_GetBestScore(struct SrecPhon *phon, int index, int state)
 {

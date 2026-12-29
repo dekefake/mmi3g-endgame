@@ -79,7 +79,6 @@ void StarRecModel_Free(void *p) __asm__("FUN_08105690");
 void StarRec_GetParam(const char *text, const char *name, const char *end, char *out) __asm__("FUN_080fe5e8");
 int StarRec_IsConv(const char *text) __asm__("FUN_080fe680");
 int StarRecRef_Release(struct StarRecRef **refs, void *owner) __asm__("FUN_080fe6bc");
-void StarRec_Free(struct StarRec **handle) __asm__("FUN_080fefe8");
 int StarRecFile_GetTypeSize(int type) __asm__("FUN_080fff44");
 int StarRecFile_ReadInts(int slot, void *data) __asm__("FUN_081002f0");
 int StarRecFile_LoadInts(int slot, struct StarRecHeader *header, void **data) __asm__("FUN_08100314");

@@ -6,6 +6,7 @@
 #include "voices.h"
 
 struct LangSet;
+struct LexColsInfo;
 
 struct StarRecHmm {
     int f0;
@@ -34,7 +35,7 @@ struct StarRecLexicon {
 
 struct StarRec {
     struct StarRecLexicon *lexicon;
-    void *f4;
+    struct LexColsInfo *phones;
     struct StarRecDict *dict;
     struct DecoderInfo *decoder;
     int f16;
@@ -49,5 +50,7 @@ struct StarRec {
     int f52;
     char outFont[256];
 };
+
+void StarRec_Free(struct StarRec **handle) __asm__("FUN_080fefe8");
 
 #endif

@@ -59,7 +59,7 @@ struct ResultNode {
     int value;
 };
 
-const char *Srec_GetText(void *srec, int offset) __asm__("FUN_080bedf0");
+const char *Srec_GetWordText(void *srec, int offset) __asm__("FUN_080bedf0");
 int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last) __asm__("FUN_080b0728");
 
 int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last)
@@ -80,7 +80,7 @@ int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last)
     for (;;) {
         if (node == 0 || node->text != 0)
             return 0;
-        node->text = Srec_GetText(DSR_handles[handle]->srec, offsets[node->index + skip] + 1);
+        node->text = Srec_GetWordText(DSR_handles[handle]->srec, offsets[node->index + skip] + 1);
         node->index = 0;
         switch (node->type) {
         case 1:
@@ -93,9 +93,9 @@ int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last)
                     } else {
                         k = ((int *)node->value)[i] - base;
                         if (k < rules->count - 1)
-                            node->values[i] = (int)Srec_GetText(DSR_handles[handle]->srec, offsets[k] + 1);
+                            node->values[i] = (int)Srec_GetWordText(DSR_handles[handle]->srec, offsets[k] + 1);
                         else
-                            node->values[i] = (int)Srec_GetText(DSR_handles[handle]->srec, k);
+                            node->values[i] = (int)Srec_GetWordText(DSR_handles[handle]->srec, k);
                     }
                 }
                 if (node->type == 7)
@@ -106,9 +106,9 @@ int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last)
                 } else {
                     k = node->value - base;
                     if (k < rules->count)
-                        node->value = (int)Srec_GetText(DSR_handles[handle]->srec, offsets[k] + 1);
+                        node->value = (int)Srec_GetWordText(DSR_handles[handle]->srec, offsets[k] + 1);
                     else
-                        node->value = (int)Srec_GetText(DSR_handles[handle]->srec, k);
+                        node->value = (int)Srec_GetWordText(DSR_handles[handle]->srec, k);
                 }
             }
             break;

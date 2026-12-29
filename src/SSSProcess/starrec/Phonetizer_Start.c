@@ -69,7 +69,7 @@ static inline unsigned short toUcs2(const char *text, unsigned short **out, int 
             break;
         }
         value = code > 0xffff ? 0xfffd : code;
-        err = DynBuf_AddItem(out, size, count, 2, 100, "UnicodeSeqFromUtf8: GraphemicWord_UCS2");
+        err = DynBuf_AddItem((void **)out, size, count, 2, 100, "UnicodeSeqFromUtf8: GraphemicWord_UCS2");
         if (err != 0)
             break;
         (*out)[*count - 1] = value;

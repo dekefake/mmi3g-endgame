@@ -12,8 +12,8 @@ extern int DSR_initialized;
 
 int StarRecSession_IsClosed(void *session) __asm__("FUN_080a90e6");
 void StarRecSession_Close(void *session) __asm__("FUN_080a90d0");
-int Srec_StopTraining(void *srec) __asm__("FUN_080b3950");
-void Srec_Reset(void *srec) __asm__("FUN_080b3718");
+int Srec_FreeData(void *srec) __asm__("FUN_080b3950");
+void Srec_FreeParams(void *srec) __asm__("FUN_080b3718");
 void Srec_Free(void **handle) __asm__("FUN_080b524c");
 void SearchTask_Free(void *task) __asm__("FUN_080b2090");
 void SearchTask_Destroy(void **task) __asm__("FUN_080b20f8");
@@ -46,10 +46,10 @@ void DsrF_FreeBuffers(int handle)
     case 4:
     case 11:
     case 13:
-        Srec_StopTraining(DSR_handles[handle]->srec);
+        Srec_FreeData(DSR_handles[handle]->srec);
         SearchTask_Free(DSR_handles[handle]->search);
     case 2:
-        Srec_Reset(DSR_handles[handle]->srec);
+        Srec_FreeParams(DSR_handles[handle]->srec);
     }
     if (DSR_handles[handle]->config != 0) {
         if (DSR_handles[handle]->config->f2196 != 0)

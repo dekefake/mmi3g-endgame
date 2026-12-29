@@ -36,7 +36,7 @@ struct DsrSrec {
 int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
 int Srec_StartNet(void *srec, int kind, int index, int value) __asm__("FUN_080bb2fc");
 void Srec_StopNet(void *srec) __asm__("FUN_080bb1f4");
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 int Srec_CheckWord(void *srec, int rule, int index, const char *name, const char *text, char *phones, int mode, int type, int *exists, int coding) __asm__("FUN_080bc3bc");
 int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, char *transcription, int *exists) __asm__("FUN_080b1df8");
 
@@ -112,7 +112,7 @@ int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, 
                 ret = 9;
             } else {
                 StarRec_PAL_strcpy(dsr->message, "error: '");
-                StarRec_PAL_strcat(dsr->message, Srec_GetError(srec));
+                StarRec_PAL_strcat(dsr->message, Srec_GetErrorText(srec));
                 ret = 21;
             }
         }

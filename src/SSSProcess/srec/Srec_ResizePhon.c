@@ -4,8 +4,6 @@
 void internStarRec_PAL_free(void *data);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
-void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
-int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576) __asm__("FUN_080c535c");
 
 int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576)
 {

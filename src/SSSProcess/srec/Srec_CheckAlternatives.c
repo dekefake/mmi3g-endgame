@@ -2,9 +2,6 @@
 #include "srec.h"
 
 int StarRec_PAL_sprintf(char *to, const char *format, ...);
-int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode, int type,
-                   int *exists, int coding) __asm__("FUN_080bc3bc");
-int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to) __asm__("FUN_080baf20");
 
 int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to)
 {
@@ -21,7 +18,7 @@ int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to)
     const char *name;
     char text[1024];
 
-    net = srec->lex->net;
+    net = srec->phon->net;
     rules = net->rules;
     slots = rules[rule].slots;
     name = StarRecNet_GetRuleName(net, rule);

@@ -2,13 +2,10 @@
 #include "srec.h"
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-int Srec_001(const unsigned char *data) __asm__("FUN_080b3308");
-int Srec_048(const unsigned char *data, const char *magic, int *size, int *swapped) __asm__("FUN_080b93a0");
-int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data) __asm__("FUN_080be3bc");
 
 int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
 {
-    struct StarRecNet *net = srec->lex->net;
+    struct StarRecNet *net = srec->phon->net;
     struct StarRecName *groups;
     struct StarRecRule *rules;
     struct StarRecRange *sizes;
@@ -44,7 +41,7 @@ int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
     srec->flags |= 4;
     if (!data)
         return 0;
-    error = Srec_048(data, "TEP_V100", &size, &swapped);
+    error = Srec_CheckHeader(data, "TEP_V100", &size, &swapped);
     if (error)
         return error;
     if (!size)
@@ -52,10 +49,10 @@ int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
     data += 24;
     value = data[0];
     mode = data[1];
-    nwords = Srec_001(data + 2);
+    nwords = Srec_ReadInt(data + 2);
     if (!nwords)
         return 0;
-    i = Srec_001(data + 6);
+    i = Srec_ReadInt(data + 6);
     if (srec->f548 != i)
         return -4;
     data += value;
