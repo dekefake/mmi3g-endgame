@@ -1,24 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_interfaceVersion=0x08d5b028 _GLOBAL__I_interfaceVersion=0x08d5b00c _Z41__static_initialization_and_destruction_0ii=0x08d5af6c _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN17CInterfaceVersionC1Ett=0x08084d62 _ZN17CInterfaceVersionD1Ev=0x08084da2 interfaceVersion=0x09d0f3d0 */
+#include "CInterfaceVersion.h"
+#include "CGSharedStatics.h"
 
-struct CHBVersion;
-
-void constructVersion(CHBVersion *version, int major, int minor) __asm__("FUN_08084d62");
-void destroyVersion(CHBVersion *version) __asm__("FUN_08084da2");
-
-extern CHBVersion mapviewClientVersion __asm__("d_09d0f3d0");
-
-void staticInitMapviewClientVersion(int initialize, int priority) __asm__("FUN_08d5af6c");
-
-void staticInitMapviewClientVersion(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        constructVersion(&mapviewClientVersion, 1, 0);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyVersion(&mapviewClientVersion);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CInterfaceVersion interfaceVersion(1, 0);

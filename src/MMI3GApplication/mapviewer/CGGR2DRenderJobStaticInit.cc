@@ -1,45 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_executeTrace=0x09320070 _GLOBAL__I_executeTrace=0x09320054 _Z41__static_initialization_and_destruction_0ii=0x0931fe64 _ZGVN11CScreenRectIiE4nullE=0x09d0f290 _ZGVN12CScreenPointIiE4nullE=0x09a6c50c _ZN11CScreenRectIiE4nullE=0x09d0f298 _ZN11CScreenRectIiEC1Ev=0x080bbd60 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN12CScreenPointIiE4nullE=0x09a6c514 constructorTrace=0x09d8a5dc executeTrace=0x09d8a5f4 scrollingFollowsTrace=0x09d8a5e8 */
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructNullRect(CGNullRect *rect) __asm__("FUN_080bbd60");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char executeTraceName[] __asm__("s_09a0dfa8");
+extern const char scrollingFollowsTraceName[] __asm__("s_09a0dfd8");
+extern const char constructorTraceName[] __asm__("s_09a0e014");
 
-extern const CHBTraceInfo traceExecute __asm__("d_09d8a5f4");
-extern const char textExecute[] __asm__("s_09a0dfa8");
-extern const CHBTraceInfo traceScrollingFollows __asm__("d_09d8a5e8");
-extern const char textScrollingFollows[] __asm__("s_09a0dfd8");
-extern const CHBTraceInfo traceCGGR2DRenderJob __asm__("d_09d8a5dc");
-extern const char textCGGR2DRenderJob[] __asm__("s_09a0e014");
-
-void staticInitGGR2DRenderJob(int initialize, int priority) __asm__("FUN_0931fe64");
-
-void staticInitGGR2DRenderJob(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceExecute, textExecute);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceScrollingFollows, textScrollingFollows);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGGR2DRenderJob, textCGGR2DRenderJob);
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullRectGuard == 1) {
-            constructNullRect(&nullRect);
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullScreenPointGuard == 1) {
-            nullScreenPoint.m_first = 0;
-            nullScreenPoint.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullScreenPointGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullRectGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGGR2DRenderJob);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceScrollingFollows);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceExecute);
-}
+CHBTraceInfo executeTrace(executeTraceName);
+CHBTraceInfo scrollingFollowsTrace(scrollingFollowsTraceName);
+CHBTraceInfo constructorTrace(constructorTraceName);
+template const CScreenRect<int> CScreenRect<int>::null;
+template const CScreenPoint<int> CScreenPoint<int>::null;

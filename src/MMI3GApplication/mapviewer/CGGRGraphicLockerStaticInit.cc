@@ -1,27 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_outputWarningTrace=0x08d0f7b0 _GLOBAL__I_outputWarningTrace=0x08d0f794 _Z41__static_initialization_and_destruction_0ii=0x08d0f704 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN13CGGraphicLockC1Eii=0x09255ec8 _ZN13CGGraphicLockD1Ev=0x09255edc graphicLock=0x09d0cb4c outputWarningTrace=0x09d0cb54 */
+#include "CHBTraceInfo.h"
 
-class CGGraphicLock;
+class CGGraphicLock {
+public:
+    CGGraphicLock(int, int);
+    ~CGGraphicLock();
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructLock(CGGraphicLock *lock, int count, int shared) __asm__("FUN_09255ec8");
-void destroyLock(CGGraphicLock *lock) __asm__("FUN_09255edc");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+private:
+    int m_data[2];
+};
 
-extern const CHBTraceInfo traceOutputWarning __asm__("d_09d0cb54");
-extern const char textOutputWarning[] __asm__("s_098300d0");
-extern CGGraphicLock graphicLock __asm__("d_09d0cb4c");
+extern const char outputWarningTraceName[] __asm__("s_098300d0");
 
-void staticInitGGRGraphicLocker(int initialize, int priority) __asm__("FUN_08d0f704");
-
-void staticInitGGRGraphicLocker(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceOutputWarning, textOutputWarning);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructLock(&graphicLock, 1, 0);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyLock(&graphicLock);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceOutputWarning);
-}
+CHBTraceInfo outputWarningTrace(outputWarningTraceName);
+CGGraphicLock graphicLock(1, 0);

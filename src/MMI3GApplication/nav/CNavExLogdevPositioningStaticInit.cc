@@ -1,46 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x08e2daec _GLOBAL__I_moduleVersion=0x08e2dad0 _Z41__static_initialization_and_destruction_0ii=0x08e2d9a4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 moduleVersion=0x09d10e30 responseGPS_RawDataTrace=0x09d10e18 responsePos_PositionDescriptionTrace=0x09d10e00 responsePos_PositionTrace=0x09d10e0c responsePos_VicinityDescriptionTrace=0x09d10df4 setPos_PositionTrace=0x09d10e24 */
+#include "CHBTraceInfo.h"
 
+extern const char setPos_PositionTraceName[] __asm__("s_09867978");
+extern const char responseGPS_RawDataTraceName[] __asm__("s_098679b8");
+extern const char responsePos_PositionTraceName[] __asm__("s_098679fc");
+extern const char responsePos_PositionDescriptionTraceName[] __asm__("s_09867a44");
+extern const char responsePos_VicinityDescriptionTraceName[] __asm__("s_09867a94");
 const char *implVersion() __asm__("FUN_08e300b4");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
-extern const char *moduleVersion __asm__("d_09d10e30");
-extern const CHBTraceInfo traceSetPosPosition __asm__("d_09d10e24");
-extern const char textSetPosPosition[] __asm__("s_09867978");
-extern const CHBTraceInfo traceResponseGPSRawData __asm__("d_09d10e18");
-extern const char textResponseGPSRawData[] __asm__("s_098679b8");
-extern const CHBTraceInfo traceResponsePosPosition __asm__("d_09d10e0c");
-extern const char textResponsePosPosition[] __asm__("s_098679fc");
-extern const CHBTraceInfo traceResponsePosPositionDescription __asm__("d_09d10e00");
-extern const char textResponsePosPositionDescription[] __asm__("s_09867a44");
-extern const CHBTraceInfo traceResponsePosVicinityDescription __asm__("d_09d10df4");
-extern const char textResponsePosVicinityDescription[] __asm__("s_09867a94");
-
-void staticInitNavExLogdevPositioning(int initialize, int priority) __asm__("FUN_08e2d9a4");
-
-void staticInitNavExLogdevPositioning(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetPosPosition, textSetPosPosition);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseGPSRawData, textResponseGPSRawData);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponsePosPosition, textResponsePosPosition);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponsePosPositionDescription, textResponsePosPositionDescription);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponsePosVicinityDescription, textResponsePosVicinityDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponsePosVicinityDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponsePosPositionDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponsePosPosition);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseGPSRawData);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetPosPosition);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo setPos_PositionTrace(setPos_PositionTraceName);
+CHBTraceInfo responseGPS_RawDataTrace(responseGPS_RawDataTraceName);
+CHBTraceInfo responsePos_PositionTrace(responsePos_PositionTraceName);
+CHBTraceInfo responsePos_PositionDescriptionTrace(responsePos_PositionDescriptionTraceName);
+CHBTraceInfo responsePos_VicinityDescriptionTrace(responsePos_VicinityDescriptionTraceName);

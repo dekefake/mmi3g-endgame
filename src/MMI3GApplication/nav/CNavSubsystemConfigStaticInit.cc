@@ -1,22 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
-class CHBSimpleMutex;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x0818214c _GLOBAL__I_moduleVersion=0x08182130 _Z41__static_initialization_and_destruction_0ii=0x081820b8 _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c moduleVersion=0x09a758e0 mutex=0x09a758d8 */
+#include "CHBMutex.h"
 
 const char *implVersion() __asm__("FUN_08182168");
-void constructSimpleMutex(CHBSimpleMutex *mutex) __asm__("FUN_08081b74");
-void destroySimpleMutex(CHBSimpleMutex *mutex) __asm__("FUN_08081b8c");
 
-extern const char *moduleVersion __asm__("d_09a758e0");
-extern CHBSimpleMutex simpleMutex __asm__("d_09a758d8");
-
-void staticInitNavSubsystemConfig(int initialize, int priority) __asm__("FUN_081820b8");
-
-void staticInitNavSubsystemConfig(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        constructSimpleMutex(&simpleMutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroySimpleMutex(&simpleMutex);
-}
+const char *moduleVersion = implVersion();
+CHBMutex mutex;

@@ -13,15 +13,3 @@ public:
 CHBDmsTransactionLocal::~CHBDmsTransactionLocal()
 {
 }
-
-extern CHBDmsTransactionLocal dmsTransaction __asm__("d_09cd8bcc");
-
-void staticInitHBDmsTransactionLocal(int initialize, int priority) __asm__("FUN_0831eda4");
-
-void staticInitHBDmsTransactionLocal(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&dmsTransaction) CHBDmsTransactionLocal;
-    if (int now = priority == 0xffff && initialize == 0)
-        dmsTransaction.CHBDmsTransactionLocal::~CHBDmsTransactionLocal();
-}

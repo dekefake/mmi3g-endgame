@@ -13,15 +13,3 @@ public:
 CHBTimerManagerLocal::~CHBTimerManagerLocal()
 {
 }
-
-extern CHBTimerManagerLocal timerManager __asm__("d_09a6b88c");
-
-void staticInitHBTimerManagerLocal(int initialize, int priority) __asm__("FUN_080947dc");
-
-void staticInitHBTimerManagerLocal(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&timerManager) CHBTimerManagerLocal;
-    if (int now = priority == 0xffff && initialize == 0)
-        timerManager.CHBTimerManagerLocal::~CHBTimerManagerLocal();
-}

@@ -1,95 +1,32 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_setTilesTrace=0x09367adc _GLOBAL__I_setTilesTrace=0x09367ac0 _Z41__static_initialization_and_destruction_0ii=0x09367840 _ZGVN11CScreenRectIiE4nullE=0x09d0f290 _ZN11CScreenRectIiE4nullE=0x09d0f298 _ZN11CScreenRectIiEC1Ev=0x080bbd60 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 activateTextureTrace=0x09d8c374 cityModelRendererString=0x09d8c34c getBuildingsTrace=0x09d8c35c preprocessTrace=0x09d8c3bc processTilesTrace=0x09d8c350 renderPlaneTrace=0x09d8c3a4 renderTrace=0x09d8c3b0 renderTransparentBuildingsTrace=0x09d8c398 setLandUseMaterialTrace=0x09d8c380 setMaterialTrace=0x09d8c38c setTilesTrace=0x09d8c3c8 updateCullingInfoTrace=0x09d8c368 */
+#include "CHBTraceInfo.h"
 #include "CHBString.h"
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+#include "CGSharedStatics.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructString(CHBString *string, const char *text) __asm__("FUN_08078040");
-void constructNullRect(CGNullRect *rect) __asm__("FUN_080bbd60");
-void destroyString(CHBString *string) __asm__("FUN_08077774");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char setTilesTraceName[] __asm__("s_09a17c08");
+extern const char preprocessTraceName[] __asm__("s_09a17c44");
+extern const char renderTraceName[] __asm__("s_09a17c84");
+extern const char renderPlaneTraceName[] __asm__("s_09a17cc0");
+extern const char renderTransparentBuildingsTraceName[] __asm__("s_09a17d00");
+extern const char setMaterialTraceName[] __asm__("s_09a17d50");
+extern const char setLandUseMaterialTraceName[] __asm__("s_09a17d90");
+extern const char activateTextureTraceName[] __asm__("s_09a17dd8");
+extern const char updateCullingInfoTraceName[] __asm__("s_09a17e1c");
+extern const char getBuildingsTraceName[] __asm__("s_09a17e64");
+extern const char processTilesTraceName[] __asm__("s_09a17ea4");
+extern const char cityModelRendererText[] __asm__("s_09a17ee4");
 
-extern const CHBTraceInfo traceSetTiles __asm__("d_09d8c3c8");
-extern const char textSetTiles[] __asm__("s_09a17c08");
-extern const CHBTraceInfo tracePreprocess __asm__("d_09d8c3bc");
-extern const char textPreprocess[] __asm__("s_09a17c44");
-extern const CHBTraceInfo traceRender __asm__("d_09d8c3b0");
-extern const char textRender[] __asm__("s_09a17c84");
-extern const CHBTraceInfo traceRenderPlane __asm__("d_09d8c3a4");
-extern const char textRenderPlane[] __asm__("s_09a17cc0");
-extern const CHBTraceInfo traceRenderTransparentBuildings __asm__("d_09d8c398");
-extern const char textRenderTransparentBuildings[] __asm__("s_09a17d00");
-extern const CHBTraceInfo traceSetMaterial __asm__("d_09d8c38c");
-extern const char textSetMaterial[] __asm__("s_09a17d50");
-extern const CHBTraceInfo traceSetLandUseMaterial __asm__("d_09d8c380");
-extern const char textSetLandUseMaterial[] __asm__("s_09a17d90");
-extern const CHBTraceInfo traceActivateTexture __asm__("d_09d8c374");
-extern const char textActivateTexture[] __asm__("s_09a17dd8");
-extern const CHBTraceInfo traceUpdateCullingInfo __asm__("d_09d8c368");
-extern const char textUpdateCullingInfo[] __asm__("s_09a17e1c");
-extern const CHBTraceInfo traceGetBuildings __asm__("d_09d8c35c");
-extern const char textGetBuildings[] __asm__("s_09a17e64");
-extern const CHBTraceInfo traceProcessTiles __asm__("d_09d8c350");
-extern const char textProcessTiles[] __asm__("s_09a17ea4");
-extern CHBString stringCityModelRenderer __asm__("d_09d8c34c");
-extern const char textCityModelRenderer[] __asm__("s_09a17ee4");
-
-void staticInitGCityModelRendererBase(int initialize, int priority) __asm__("FUN_09367840");
-
-void staticInitGCityModelRendererBase(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetTiles, textSetTiles);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&tracePreprocess, textPreprocess);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRender, textRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderPlane, textRenderPlane);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderTransparentBuildings, textRenderTransparentBuildings);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetMaterial, textSetMaterial);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetLandUseMaterial, textSetLandUseMaterial);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceActivateTexture, textActivateTexture);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceUpdateCullingInfo, textUpdateCullingInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetBuildings, textGetBuildings);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessTiles, textProcessTiles);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructString(&stringCityModelRenderer, textCityModelRenderer);
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullRectGuard == 1) {
-            constructNullRect(&nullRect);
-        }
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullRectGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyString(&stringCityModelRenderer);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessTiles);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetBuildings);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceUpdateCullingInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceActivateTexture);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetLandUseMaterial);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetMaterial);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderTransparentBuildings);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderPlane);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&tracePreprocess);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetTiles);
-}
+CHBTraceInfo setTilesTrace(setTilesTraceName);
+CHBTraceInfo preprocessTrace(preprocessTraceName);
+CHBTraceInfo renderTrace(renderTraceName);
+CHBTraceInfo renderPlaneTrace(renderPlaneTraceName);
+CHBTraceInfo renderTransparentBuildingsTrace(renderTransparentBuildingsTraceName);
+CHBTraceInfo setMaterialTrace(setMaterialTraceName);
+CHBTraceInfo setLandUseMaterialTrace(setLandUseMaterialTraceName);
+CHBTraceInfo activateTextureTrace(activateTextureTraceName);
+CHBTraceInfo updateCullingInfoTrace(updateCullingInfoTraceName);
+CHBTraceInfo getBuildingsTrace(getBuildingsTraceName);
+CHBTraceInfo processTilesTrace(processTilesTraceName);
+CHBString cityModelRendererString(cityModelRendererText);
+template const CScreenRect<int> CScreenRect<int>::null;

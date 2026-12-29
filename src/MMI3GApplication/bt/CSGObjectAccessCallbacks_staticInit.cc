@@ -1,127 +1,52 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-struct STraceInfo;
-struct STestCommand;
-struct STestParameter;
-struct SRequestMap;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x08493f3c _GLOBAL__I_constructorTrace=0x08493f20 _Z41__static_initialization_and_destruction_0ii=0x08493be0 _ZN11SRequestMapC1Ev=0x08492d54 _ZN11SRequestMapD1Ev=0x08492d78 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 calculateHashcodeCommand=0x09cdd164 cb_contextParameter=0x09cdd118 cb_field10Parameter=0x09cdd078 cb_field1Parameter=0x09cdd108 cb_field2Parameter=0x09cdd0f8 cb_field3Parameter=0x09cdd0e8 cb_field4Parameter=0x09cdd0d8 cb_field5Parameter=0x09cdd0c8 cb_field6Parameter=0x09cdd0b8 cb_field7Parameter=0x09cdd0a8 cb_field8Parameter=0x09cdd098 cb_field9Parameter=0x09cdd088 cb_hashcodeParameter=0x09cdd128 cb_objIDParameter=0x09cdd154 constructorTrace=0x09cdd180 requestMap1=0x09cdd068 sectionCalcOfHashcodeCommand=0x09cdd138 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
-void initTraceInfo(STraceInfo *trace, const char *name) __asm__("FUN_080795a8");
-void initTestCommand(STestCommand *command, void (*callback)(), const char *name, const char *description) __asm__("FUN_0807c028");
-void initTestParameter(STestParameter *parameter, STestCommand *command, const char *name, int type) __asm__("FUN_0807b720");
-void initRequestMap(SRequestMap *map) __asm__("FUN_08492d54");
-void destroyRequestMap(SRequestMap *map) __asm__("FUN_08492d78");
-void destroyTestParameter(STestParameter *object) __asm__("FUN_0807b794");
-void destroyTestCommand(STestCommand *object) __asm__("FUN_0807c174");
-void destroyTraceInfo(STraceInfo *object) __asm__("FUN_08079644");
+class SRequestMap {
+public:
+    SRequestMap();
+    ~SRequestMap();
 
-void callback1() __asm__("FUN_08492dd4");
-void callback2() __asm__("FUN_08493888");
+private:
+    int m_data[4];
+};
 
-extern STraceInfo trace1 __asm__("d_09cdd180");
-extern const char s_09524698[] __asm__("s_09524698");
-extern STestCommand command1 __asm__("d_09cdd164");
-extern const char s_095246ec[] __asm__("s_095246ec");
-extern const char s_09524710[] __asm__("s_09524710");
-extern STestParameter parameter1 __asm__("d_09cdd154");
-extern const char s_0952472c[] __asm__("s_0952472c");
-extern STestCommand command2 __asm__("d_09cdd138");
-extern const char s_09524738[] __asm__("s_09524738");
-extern const char s_09524760[] __asm__("s_09524760");
-extern STestParameter parameter2 __asm__("d_09cdd128");
-extern const char s_095247bc[] __asm__("s_095247bc");
-extern STestParameter parameter3 __asm__("d_09cdd118");
-extern const char s_095247c8[] __asm__("s_095247c8");
-extern STestParameter parameter4 __asm__("d_09cdd108");
-extern const char s_095247d4[] __asm__("s_095247d4");
-extern STestParameter parameter5 __asm__("d_09cdd0f8");
-extern const char s_095247e0[] __asm__("s_095247e0");
-extern STestParameter parameter6 __asm__("d_09cdd0e8");
-extern const char s_095247ec[] __asm__("s_095247ec");
-extern STestParameter parameter7 __asm__("d_09cdd0d8");
-extern const char s_095247f8[] __asm__("s_095247f8");
-extern STestParameter parameter8 __asm__("d_09cdd0c8");
-extern const char s_09524804[] __asm__("s_09524804");
-extern STestParameter parameter9 __asm__("d_09cdd0b8");
-extern const char s_09524810[] __asm__("s_09524810");
-extern STestParameter parameter10 __asm__("d_09cdd0a8");
-extern const char s_0952481c[] __asm__("s_0952481c");
-extern STestParameter parameter11 __asm__("d_09cdd098");
-extern const char s_09524828[] __asm__("s_09524828");
-extern STestParameter parameter12 __asm__("d_09cdd088");
-extern const char s_09524834[] __asm__("s_09524834");
-extern STestParameter parameter13 __asm__("d_09cdd078");
-extern const char s_09524840[] __asm__("s_09524840");
-extern SRequestMap requestMap1 __asm__("d_09cdd068");
+extern const char constructorTraceName[] __asm__("s_09524698");
+CHBTraceCommandHandler calculateHashcodeHandler __asm__("FUN_08492dd4");
+extern const char calculateHashcodeCommandName[] __asm__("s_095246ec");
+extern const char calculateHashcodeCommandHelp[] __asm__("s_09524710");
+extern const char cb_objIDName[] __asm__("s_0952472c");
+CHBTraceCommandHandler sectionCalcOfHashcodeHandler __asm__("FUN_08493888");
+extern const char sectionCalcOfHashcodeCommandName[] __asm__("s_09524738");
+extern const char sectionCalcOfHashcodeCommandHelp[] __asm__("s_09524760");
+extern const char cb_hashcodeName[] __asm__("s_095247bc");
+extern const char cb_contextName[] __asm__("s_095247c8");
+extern const char cb_field1Name[] __asm__("s_095247d4");
+extern const char cb_field2Name[] __asm__("s_095247e0");
+extern const char cb_field3Name[] __asm__("s_095247ec");
+extern const char cb_field4Name[] __asm__("s_095247f8");
+extern const char cb_field5Name[] __asm__("s_09524804");
+extern const char cb_field6Name[] __asm__("s_09524810");
+extern const char cb_field7Name[] __asm__("s_0952481c");
+extern const char cb_field8Name[] __asm__("s_09524828");
+extern const char cb_field9Name[] __asm__("s_09524834");
+extern const char cb_field10Name[] __asm__("s_09524840");
 
-void initializeObjectAccessCallbacks(int initialize, int priority) __asm__("FUN_08493be0");
-
-void initializeObjectAccessCallbacks(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace1, s_09524698);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command1, callback1, s_095246ec, s_09524710);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter1, &command1, s_0952472c, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command2, callback2, s_09524738, s_09524760);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter2, &command2, s_095247bc, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter3, &command2, s_095247c8, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter4, &command2, s_095247d4, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter5, &command2, s_095247e0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter6, &command2, s_095247ec, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter7, &command2, s_095247f8, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter8, &command2, s_09524804, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter9, &command2, s_09524810, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter10, &command2, s_0952481c, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter11, &command2, s_09524828, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter12, &command2, s_09524834, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter13, &command2, s_09524840, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRequestMap(&requestMap1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRequestMap(&requestMap1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace1);
-}
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceCommand calculateHashcodeCommand(calculateHashcodeHandler, calculateHashcodeCommandName, calculateHashcodeCommandHelp);
+CHBTraceCommandParameter cb_objIDParameter(calculateHashcodeCommand, cb_objIDName, 1);
+CHBTraceCommand sectionCalcOfHashcodeCommand(sectionCalcOfHashcodeHandler, sectionCalcOfHashcodeCommandName, sectionCalcOfHashcodeCommandHelp);
+CHBTraceCommandParameter cb_hashcodeParameter(sectionCalcOfHashcodeCommand, cb_hashcodeName, 1);
+CHBTraceCommandParameter cb_contextParameter(sectionCalcOfHashcodeCommand, cb_contextName, 1);
+CHBTraceCommandParameter cb_field1Parameter(sectionCalcOfHashcodeCommand, cb_field1Name, 2);
+CHBTraceCommandParameter cb_field2Parameter(sectionCalcOfHashcodeCommand, cb_field2Name, 2);
+CHBTraceCommandParameter cb_field3Parameter(sectionCalcOfHashcodeCommand, cb_field3Name, 2);
+CHBTraceCommandParameter cb_field4Parameter(sectionCalcOfHashcodeCommand, cb_field4Name, 2);
+CHBTraceCommandParameter cb_field5Parameter(sectionCalcOfHashcodeCommand, cb_field5Name, 2);
+CHBTraceCommandParameter cb_field6Parameter(sectionCalcOfHashcodeCommand, cb_field6Name, 2);
+CHBTraceCommandParameter cb_field7Parameter(sectionCalcOfHashcodeCommand, cb_field7Name, 2);
+CHBTraceCommandParameter cb_field8Parameter(sectionCalcOfHashcodeCommand, cb_field8Name, 2);
+CHBTraceCommandParameter cb_field9Parameter(sectionCalcOfHashcodeCommand, cb_field9Name, 2);
+CHBTraceCommandParameter cb_field10Parameter(sectionCalcOfHashcodeCommand, cb_field10Name, 2);
+SRequestMap requestMap1;
