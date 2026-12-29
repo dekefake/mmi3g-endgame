@@ -334,7 +334,7 @@
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
 8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
-8085f5aa 36 src/NvDspCodecs/monitor/test_encoder_strings.c
+8085f5cc 14 src/NvDspCodecs/monitor/test_encoder_strings.c
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c
 8085f5e9 21 src/NvDspCodecs/bios/printf_digits.c
 8085f60a 87 src/NvDspCodecs/bios/sys_error_strings.c

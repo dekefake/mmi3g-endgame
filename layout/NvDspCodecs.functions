@@ -27,6 +27,13 @@
 807a7580 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_exit_by_type
 807aaa80 1754 src/NvDspCodecs/monitor/test_decoder.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807b81c0 88 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_init
+807b8248 4c src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_exit
+807b8294 684 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_message_handler
+807b8918 29c src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_alloc
+807b8bb4 104 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_free
+807b8cb8 20 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_encode
+807b8d50 58 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_random_size
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
 807c57c0 660 src/NvDspCodecs/drivers/board.c .text
@@ -60,7 +67,9 @@
 8085f492 51 src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .const
 8085f4e3 47 src/NvDspCodecs/monitor/test_decoder.c .const
 8085f56b 3f src/NvDspCodecs/mixer/av_mixer.c .const
+8085f5aa 22 src/NvDspCodecs/monitor/test_encoder.c .const
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
+809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
