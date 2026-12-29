@@ -2,3 +2,7 @@
 0001ec00 interrupt_vectors
 804815cc trc_mask
 807d9c60 clamped_norm
+808abf60 mvdiff_vlc_tab0_stages
+808ac1d0 mvdiff_vlc_tab1_stages
+808ac360 mvdiff_vlc_tab2_stages
+808ac698 mvdiff_vlc_tab3_stages

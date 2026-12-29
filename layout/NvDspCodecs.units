@@ -24,6 +24,17 @@
 808937b8 25 src/NvDspCodecs/vc1/mvdiff_x_set.c
 808937e0 25 src/NvDspCodecs/vc1/mvdiff_y_set.c
 80893808 30 src/NvDspCodecs/vc1/mv_pred_avail_4mv.c
+808abcf8 20 src/NvDspCodecs/vc1/mvdiff_vlc_descs.c
+808abd18 288 src/NvDspCodecs/vc1/mvdiff_vlc_tab0.c
+808abfa0 280 src/NvDspCodecs/vc1/mvdiff_vlc_tab1.c
+808ac220 158 src/NvDspCodecs/vc1/mvdiff_vlc_tab2.c
+808ac378 348 src/NvDspCodecs/vc1/mvdiff_vlc_tab3.c
+808ac6c0 20 src/NvDspCodecs/vc1/ttblk_high_rate_vlc.c
+808ac6e0 10 src/NvDspCodecs/vc1/ttblk_med_rate_vlc.c
+808ac6f0 10 src/NvDspCodecs/vc1/ttblk_low_rate_vlc.c
+808ac700 40 src/NvDspCodecs/vc1/subblkpat_high_rate_vlc.c
+808ac740 20 src/NvDspCodecs/vc1/subblkpat_med_rate_vlc.c
+808ac760 20 src/NvDspCodecs/vc1/subblkpat_low_rate_vlc.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c
