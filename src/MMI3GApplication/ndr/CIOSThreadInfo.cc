@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: _ZN14CIOSThreadInfoC1EiP10CIOSObjectPKci=0x08f59a2c memcpy=0x08049910 */
 extern "C" void *memcpy(void *target, const void *source, unsigned size);
 
