@@ -166,7 +166,7 @@ void sleep08080784(int ms) __asm__("FUN_08080784");
 int post088322ac(char *o, int *v) __asm__("FUN_088322ac");
 
 void reply0883333c(char *self, int a) __asm__("FUN_0883333c");
-void reply0883333c(char *self, int a)
+void reply0883333c(char * const self, int a)
 {
     CHBTrace t(&trace883333c);
     int l4, l8, l12;
@@ -181,7 +181,6 @@ void reply0883333c(char *self, int a)
         sleep08080784(1000);
         t.info(m883333cb, name08825314(*(int *)(sub + 12)));
         char *q = self + 124;
-        __asm__("" : "+r"(q));
         int z = *(int *)(q + 4);
         if (z) {
             l8 = 1;

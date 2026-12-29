@@ -24,7 +24,7 @@ struct C087a121c {
     L087a121c *m_24;
 };
 
-void C087a121c::f(signed char *p, short *q, char *r)
+void C087a121c::f(signed char * const p, short * const q, char * const r)
 {
     char *self = (char *)this;
     char *sub = self + 28;
@@ -52,5 +52,4 @@ void C087a121c::f(signed char *p, short *q, char *r)
         if (m_24)
             m_24->v7();
     }
-    __asm__ volatile("" : : "r"(q));
 }

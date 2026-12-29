@@ -12,7 +12,7 @@ extern const char mC[] __asm__("s_096617bc");
 typedef int (*Fn4)(char *, int, int, int);
 
 void reply088336ec(char *self, int *a) __asm__("FUN_088336ec");
-void reply088336ec(char *self, int *a)
+void reply088336ec(char * const self, int * const a)
 {
     CHBTrace t(&trace88336ec);
     if (t.isEnabled(64))
@@ -78,5 +78,4 @@ void reply088336ec(char *self, int *a)
     char *g = *(char **)(sub + 12) + 0x57c;
     *(int *)(g + 12) = 0;
     *(int *)(g + 16) = -1;
-    __asm__("" : : "r"(self));
 }
