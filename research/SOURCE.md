@@ -172,7 +172,7 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.speech_library`, `b.DATA_REL` | a Harman speech library from its objects: runtime, stubs, link and strip; the `.data.rel` edit its sources need |
 | `b.regroup` | compiled files split into the original's objects; `files=` gives the objects that `file` lines of `objects.txt` name |
 | `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
-| `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/multicored/build.py`) |
+| `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/mme-becker/build.py`) |
 | `b.header`, `b.fetch`, `b.write`, `b.changed` | a generated header, a downloaded source tree, a text file, a file kept when its content is the same |
 | `b.cobjects`, `b.defined` | the objects of a `.cobjects` list; the names some objects define |
 | `b.openqnx`, `b.kercall`, `b.link_static` | an openQNX libc source (patch, leaf functions, dropped sections); a kernel call stub; a static program with its map |
