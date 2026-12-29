@@ -109,16 +109,6 @@ public:
     int forward(const char *const &a, const char *const &b) __asm__("FUN_08744ea0");
 };
 
-class CHBPOSIXDevice {
-public:
-    int replyError(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c75870");
-};
-
-class CHbForwarder_27 : public CHBPOSIXDevice {
-public:
-    int forward(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c7592c");
-};
-
 class CHbBase_25 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08342ef0");
@@ -442,11 +432,6 @@ int CHbForwarder_23::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry
 int CHbForwarder_25::forward(const char *const &a, const char *const &b)
 {
     return compare(a, b);
-}
-
-int CHbForwarder_27::forward(const CHBDeviceRequestId &id, int error)
-{
-    return replyError(id, error);
 }
 
 int CHbForwarder_30::forward(int b, int c, int d)

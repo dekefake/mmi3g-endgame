@@ -12,13 +12,6 @@ struct SHbTypedField {
     unsigned char m_132;
 };
 
-struct SHbState_3 {
-    void assign(int b, int c, int d) __asm__("FUN_08c7be30");
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 void SHbState::assign(int b, int c)
 {
     m_0 = b;
@@ -28,11 +21,4 @@ void SHbState::assign(int b, int c)
 unsigned char SHbTypedField::get132() const
 {
     return m_132;
-}
-
-void SHbState_3::assign(int b, int c, int d)
-{
-    m_0 = b;
-    m_4 = c;
-    m_8 = d;
 }

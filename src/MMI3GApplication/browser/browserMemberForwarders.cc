@@ -15,67 +15,7 @@ private:
     CSGBrowserListenerProxy *m_target;
 };
 
-class CBrowserTarget_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08a01464");
-    char m_0;
-};
-
-class CBrowserForwarder_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_083ac234");
-
-private:
-    int m_pad[2];
-    CBrowserTarget_3 *m_target;
-};
-
-class CBrowserTarget_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08a01c98");
-    char m_0;
-};
-
-class CBrowserForwarder_5 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_083ac27c");
-
-private:
-    int m_pad[2];
-    CBrowserTarget_4 *m_target;
-};
-
-class CBrowserTarget_5 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08a0d760");
-    char m_0;
-};
-
-class CBrowserForwarder_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_083ac294");
-
-private:
-    int m_pad[2];
-    CBrowserTarget_5 *m_target;
-};
-
 int CBrowserForwarder::request15(int b, int c, int d)
 {
     return m_target->request15(b, c, d);
-}
-
-int CBrowserForwarder_4::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
-}
-
-int CBrowserForwarder_5::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
-}
-
-int CBrowserForwarder_6::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
 }

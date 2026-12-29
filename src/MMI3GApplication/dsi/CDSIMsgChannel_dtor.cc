@@ -16,6 +16,8 @@ class CDSIQueueElement {
 public:
     ~CDSIQueueElement();
     CDSIStream *stream() __asm__("FUN_086fc3f6");
+    CDSIQueueElement *next() __asm__("FUN_086fc3e6");
+    void setNext(CDSIQueueElement *next) __asm__("FUN_086fc3d6");
     int m_0[2];
 };
 
@@ -48,7 +50,8 @@ public:
     ~CDSISendQueue();
     CDSIQueueElement *take() __asm__("FUN_086fc450");
     int m_count;
-    int m_4[2];
+    CDSIQueueElement *m_head;
+    CDSIQueueElement *m_tail;
 };
 
 class CDSIChannel {
@@ -88,4 +91,19 @@ CDSIMsgChannel::~CDSIMsgChannel()
         delete element;
     }
     m_mutex.unlock();
+}
+
+CDSIQueueElement *CDSISendQueue::take()
+{
+    CDSIQueueElement *node = 0;
+    if (m_count > 0) {
+        node = m_head;
+        CDSIQueueElement *next = node->next();
+        m_head = next;
+        if (!next)
+            m_tail = next;
+        --m_count;
+        node->setNext(0);
+    }
+    return node;
 }

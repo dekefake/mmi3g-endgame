@@ -225,3 +225,18 @@ void CGFIFOQueue::get(CGMessage **message)
         m_mutex->unlock();
     }
 }
+
+CGMessage *CGMessageList::takeFirst()
+{
+    CGMessage *node = 0;
+    if (m_count > 0) {
+        node = m_first;
+        CGMessage *next = node->next();
+        m_first = next;
+        if (!next)
+            m_last = next;
+        --m_count;
+        node->setNext(0);
+    }
+    return node;
+}

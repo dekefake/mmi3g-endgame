@@ -18378,6 +18378,7 @@ split src/MMI3GApplication/most/CConnectionRequests.cc
 split src/MMI3GApplication/nav/CNavigationSingletons.cc
 split src/MMI3GApplication/tmc/CTmcSingletons.cc
 split src/MMI3GApplication/lwt/CLwtSingletons.cc
+split src/MMI3GApplication/lwt/CValueObject2_ctor.cc
 split src/MMI3GApplication/browser/CBrowserSkinSingleton.cc
 split src/MMI3GApplication/mapviewer/CMapviewerSingletons.cc
 split src/MMI3GApplication/addressbook/CAddressbookProxyForwarding.cc
@@ -20429,7 +20430,6 @@ split src/MMI3GApplication/mme/mmeMemberForwardersNosib.cc
 split src/MMI3GApplication/nav/navMemberForwardersNosib.cc
 split src/MMI3GApplication/audio/audioThisForwarders.cc
 split src/MMI3GApplication/browser/browserThisForwarders.cc
-split src/MMI3GApplication/bt/btThisForwarders.cc
 split src/MMI3GApplication/car/carThisForwarders.cc
 split src/MMI3GApplication/datadisplay/datadisplayThisForwarders.cc
 split src/MMI3GApplication/diag/diagThisForwarders.cc
@@ -20443,7 +20443,6 @@ split src/MMI3GApplication/fuf/fufThisForwarders.cc
 split src/MMI3GApplication/gcf/gcfThisForwarders.cc
 split src/MMI3GApplication/gps/gpsThisForwarders.cc
 split src/MMI3GApplication/hb/hbThisForwarders.cc
-split src/MMI3GApplication/hdd/hddThisForwarders.cc
 split src/MMI3GApplication/lwt/lwtThisForwarders.cc
 split src/MMI3GApplication/mapviewer/CGDefaultSettings.cc
 split src/MMI3GApplication/mapviewer/mapviewerThisForwarders.cc
@@ -20463,7 +20462,6 @@ split src/MMI3GApplication/video/videoThisForwarders.cc
 split src/MMI3GApplication/waveplayer/waveplayerThisForwarders.cc
 split src/MMI3GApplication/addressbook/addressbookNonTailForwarders.cc
 split src/MMI3GApplication/audio/audioNonTailForwarders.cc
-split src/MMI3GApplication/browser/browserNonTailForwarders.cc
 split src/MMI3GApplication/bt/btNonTailForwarders.cc
 split src/MMI3GApplication/diag/diagNonTailForwarders.cc
 split src/MMI3GApplication/display/displayNonTailForwarders.cc
@@ -20780,7 +20778,6 @@ split src/MMI3GApplication/diag/CDiagConfigEntryFactories.cc
 split src/MMI3GApplication/hydra/CHydraArrayResets.cc
 split src/MMI3GApplication/hb/CHBProxyRequestDispatch.cc
 split src/MMI3GApplication/hb/CHBArrayAllocAndReset.cc
-split src/MMI3GApplication/hb/CHBIntrusiveQueuePop.cc
 split src/MMI3GApplication/hb/CHBPairAssignments.cc
 split src/MMI3GApplication/hb/CHBListCopyCtors.cc
 split src/MMI3GApplication/hb/CHBListCopyCtorsChecked.cc
