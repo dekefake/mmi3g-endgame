@@ -60,7 +60,7 @@ void C0879c25c::f(const E0879c25c &ev)
         return;
     switch (ev.m_28) {
     case 0x80000001: {
-        register int k0x194 __asm__("r0") = 0x194;
+        int k0x194 = 0x194;
         int v = *(int *)(m_20 + k0x194);
         const long long &t = *(long long *)(m_20 + 0x198);
         if (trace.isEnabled(64))
@@ -71,7 +71,7 @@ void C0879c25c::f(const E0879c25c &ev)
     }
     case 0xc0000000: {
         char *o = m_20;
-        register int k0x118 __asm__("r0") = 0x118;
+        int k0x118 = 0x118;
         if (*(int *)(o + k0x118) == 2)
             b(ev);
         else
@@ -81,12 +81,12 @@ void C0879c25c::f(const E0879c25c &ev)
     case 0xc0000003: {
         trace.info(s0879c25cc);
         char *o = m_20;
-        register int k0x124 __asm__("r0") = 0x124;
+        int k0x124 = 0x124;
         if (*(int *)(o + k0x124) == 2) {
             int st = state();
             if (pend0879c25c(m_12)) {
                 char *o8 = (char *)m_8;
-                register int k0x204 __asm__("r0") = 0x204;
+                int k0x204 = 0x204;
                 if (*(int *)(o8 + k0x204) == 2)
                     if (st == 4) {
                         char *q = o8 + 120;
@@ -108,10 +108,10 @@ void C0879c25c::f(const E0879c25c &ev)
     }
     case 0xc0000002: {
         char *o = m_20;
-        register int k0x120 __asm__("r0") = 0x120;
+        int k0x120 = 0x120;
         if (*(int *)(o + k0x120) == 2) {
             if (trace.isEnabled(64)) {
-                register int k0x98 __asm__("r0") = 0x98;
+                int k0x98 = 0x98;
                 trace.debug(s0879c25ch, nameC0879c25c(*(int *)(m_20 + k0x98)));
             }
             c();
@@ -120,10 +120,10 @@ void C0879c25c::f(const E0879c25c &ev)
     }
     case 0xc0000001: {
         char *o = m_20;
-        register int k0x11c __asm__("r0") = 0x11c;
+        int k0x11c = 0x11c;
         if (*(int *)(o + k0x11c) == 2) {
             if (trace.isEnabled(64)) {
-                register int k0x94 __asm__("r0") = 0x94;
+                int k0x94 = 0x94;
                 trace.debug(s0879c25ci, nameD0879c25c(*(int *)(m_20 + k0x94)));
             }
             c();

@@ -13,9 +13,9 @@ void f087d3f64(O087d3f64 *self) __asm__("FUN_087d3f64");
 void f087d3f64(O087d3f64 *self)
 {
     register int one __asm__("r8") = 1;
-    register int two __asm__("r11") = 2;
-    register int three __asm__("r12") = 3;
-    register int four __asm__("r13") = 4;
+    int two = 2;
+    int three = 3;
+    int four = 4;
     L087d3f64 l;
     ctorL087d3f64(&l);
     S087d3f64 s;

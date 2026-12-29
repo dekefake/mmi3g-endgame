@@ -126,7 +126,7 @@ void DDNotificationConsumer::processEvent(const DDEvent *event)
         }
         case 0x8000000b: {
             const char *proxy = (const char *)deviceDataProxy;
-            register const char *states __asm__("r2") = proxy + 124;
+            const char *states = proxy + 124;
             int service = deviceDataProxy->service();
             state = *(const int *)(states + 48);
             int userId = deviceDataProxy->userId();

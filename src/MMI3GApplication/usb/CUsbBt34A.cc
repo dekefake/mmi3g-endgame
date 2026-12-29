@@ -16,7 +16,7 @@ void f089c7898(char *self, char *ev)
     CHBTrace t(&i089c7898);
     char *c = self + 124;
     char *o = *(char **)(c + 36);
-    register int k __asm__("r0") = 252;
+    int k = 252;
     int a = *(int *)(o + k);
     k += 28;
     int b = *(int *)(o + k);

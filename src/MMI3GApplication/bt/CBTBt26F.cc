@@ -25,7 +25,7 @@ void d08988df8(char *self)
     *(char **)b = vt08988df8b;
     *(char **)c = vt08988df8c;
     *(char **)d = vt08988df8d;
-    register int k __asm__("r0") = 0x198;
+    int k = 0x198;
     *(char **)(self + k) = vt08988df8e;
     k += 16;
     char *p = *(char **)(self + k);

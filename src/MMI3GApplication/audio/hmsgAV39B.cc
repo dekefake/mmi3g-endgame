@@ -32,7 +32,7 @@ struct S39B {
 
 static inline int rd(char *y, int k)
 {
-    register int r __asm__("r0") = k;
+    int r = k;
     return *(int *)(y + r);
 }
 typedef int (*Vf)(S39B *, unsigned);
@@ -291,11 +291,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 520;
         int t = *(int *)(y0 + k);
         char *list = y0 + 128;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ceb94char(m, at0877793c(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -312,11 +312,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 532;
         int t = *(int *)(y0 + k);
         char *list = y0 + 168;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ceb94char(m, at0877793c(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -333,11 +333,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 508;
         int t = *(int *)(y0 + k);
         char *list = y0 + 208;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ce75cchar(m, at08777728(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -354,11 +354,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 528;
         int t = *(int *)(y0 + k);
         char *list = y0 + 252;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ce6bcchar(m, at08777a60(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -403,11 +403,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 564;
         int t = *(int *)(y0 + k);
         char *list = y0 + 372;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ce3c4char(m, at0878560c(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -483,11 +483,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 544;
         int t = *(int *)(y0 + k);
         char *list = y0 + 416;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ce44cchar(m, at090cfb48(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;
@@ -518,11 +518,11 @@ void S39B::f090cfb80(unsigned p)
         int k = 576;
         int t = *(int *)(y0 + k);
         char *list = y0 + 452;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r8") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h09052abcunsignedlonglong(m, (unsigned)*(int *)at080d3950(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;

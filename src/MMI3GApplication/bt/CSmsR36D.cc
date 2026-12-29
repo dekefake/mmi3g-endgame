@@ -19,9 +19,9 @@ void f0897d6a4(char *self, int *a) __asm__("FUN_0897d6a4");
 void f0897d6a4(char *self, int *a)
 {
     CHBTrace t(&trace0897d6a4);
-    register int k1 __asm__("r0") = 0x4f4;
+    int k1 = 0x4f4;
     char *h = *(char **)(self + k1);
-    register int k2 __asm__("r0") = 0x21c;
+    int k2 = 0x21c;
     int x = *(int *)(h + k2);
     if (x != 0) {
         t.info(mA, *a);
@@ -61,7 +61,7 @@ void f0897d6a4(char *self, int *a)
         }
     } else {
         t.info(mB, *a);
-        register char *vt __asm__("r0") = *(char **)self;
+        char *vt = *(char **)self;
         int l20 = x;
         register int k __asm__("r1") = 0x110;
         (*(Vf *)(vt + k))(self, &l20);

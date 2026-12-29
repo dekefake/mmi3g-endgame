@@ -46,11 +46,11 @@ void reply08834230(char *self, int a)
         SBuf b;
         char *h = *(char **)(sub + 12);
         register int k __asm__("r1") = 0x134;
-        register char *h0 __asm__("r0") = h;
+        char *h0 = h;
         char *pr = *(char **)(h0 + k);
         if (pr) {
             register int g __asm__("r1") = 0x588;
-            register char *h1 __asm__("r0") = h;
+            char *h1 = h;
             int gv = *(int *)(h1 + g);
             register char *vt __asm__("r0");
             ((Fn)*(int *)((vt = *(char **)pr) + 0x12c))(pr, 0, 0, &p, &s1, &s2, &b, 5, gv);

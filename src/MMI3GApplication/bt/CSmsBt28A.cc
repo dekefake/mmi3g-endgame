@@ -37,7 +37,7 @@ void f089876cc(char *self, int ev, long long a, const CHBString &s0, const int *
             if (*x == 0) {
                 CHBString s(s0);
                 trim089876cc(&s);
-                register char *ob __asm__("r1") = *(char **)(self + 28);
+                char *ob = *(char **)(self + 28);
                 set089876cc(*(int *)(ob + 0x4e4), &s);
                 t.info(m1_089876cc, s.c_str());
             } else {

@@ -77,7 +77,7 @@ void C0897cab8::requestSetHandsFreeMode(const int &mode)
         }
         State14_cab8 *st = m_3fc.m_24->m_14;
         int s25c = st->m_25c;
-        register int k98 __asm__("r0") = 0x98;
+        int k98 = 0x98;
         int s98 = *(int *)((char *)st + k98);
         if ((s25c == 2) & (s98 != hf)) {
             trace.info(msg_cab8_3, hf);
@@ -242,7 +242,7 @@ void C0897da64::processBTPrioManagerEvent(const EventDa64 *ev)
     case 514:
         switch (id) {
         case (int)0xc0000000: {
-            register char *q __asm__("r1") = (char *)m_5d4 + 124;
+            char *q = (char *)m_5d4 + 124;
             int v = *(int *)(q + 8);
             q -= 24;
             if (v == 2)

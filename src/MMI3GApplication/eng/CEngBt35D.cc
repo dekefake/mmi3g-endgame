@@ -23,11 +23,11 @@ void f089204dc(char *self0, long long *a)
     switch (*a) {
     case 0x1e0000: {
         char *o = *(char **)(self + 64 + 52);
-        register int k0xc0 __asm__("r0") = 0xc0;
+        int k0xc0 = 0xc0;
         int v0xc0 = *(int *)(o + k0xc0);
         if (v0xc0 == 2) {
             *(int *)(self + 60) = v0xc0;
-            register int k0x98 __asm__("r0") = 0x98;
+            int k0x98 = 0x98;
             int l12 = -(*(int *)(o + k0x98) == 0);
             l12 += 1;
             t.info(sB089204dc, l12);
@@ -49,11 +49,11 @@ void f089204dc(char *self0, long long *a)
     }
     case 0x1e0004: {
         char *o = *(char **)(self + 64 + 52);
-        register int k0xc4 __asm__("r0") = 0xc4;
+        int k0xc4 = 0xc4;
         int v0xc4 = *(int *)(o + k0xc4);
         if (v0xc4 == 2) {
             *(int *)(self + 60) = v0xc4;
-            register int k0x94 __asm__("r0") = 0x94;
+            int k0x94 = 0x94;
             int l36 = -(*(int *)(o + k0x94) == 0);
             l36 += 1;
             t.info(sD089204dc, l36);

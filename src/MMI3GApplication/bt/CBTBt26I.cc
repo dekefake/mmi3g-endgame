@@ -37,7 +37,7 @@ void d08831714(char *self)
     *(char **)s2 = v6_08831544;
     s2 += 12;
     *(char **)s2 = v7_08831544;
-    register int k __asm__("r0") = 0x118;
+    int k = 0x118;
     *(char **)(self + k) = v8_08831544;
     k += 16;
     *(char **)(self + k) = v9_08831544;

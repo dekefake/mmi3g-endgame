@@ -87,17 +87,17 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
     CHBTrace t(&ti0842a0f4);
     if (i < *list) {
         do {
-            register int ok1 __asm__("r12") = 0;
+            int ok1 = 0;
             if (!d095d00b0) {
-                register unsigned char *cntp __asm__("r11") = &d095d00a8;
-                register unsigned int j __asm__("r8") = 0;
+                unsigned char *cntp = &d095d00a8;
+                unsigned int j = 0;
                 if ((unsigned)ok1 < *cntp) {
                     do {
                         register int v __asm__("r3") = fn0842a0bc(list, i)[0];
                         __asm__("" : "+r"(v));
                         if (d09cf5a5c[j].a == v)
                             ok1 = 1;
-                        register int nj __asm__("r1") = j;
+                        int nj = j;
                         __asm__("" : "+r"(nj));
                         j = (unsigned char)(nj + 1);
                         __asm__("" : "+r"(j));
@@ -108,15 +108,15 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
             } else {
                 ok1 = 1;
             }
-            register int ok2 __asm__("r11") = 0;
-            register unsigned int j2 __asm__("r8") = 0;
+            int ok2 = 0;
+            unsigned int j2 = 0;
             if ((unsigned)ok2 < d095d00a8) {
                 do {
                     register int v __asm__("r3") = fn0842a0bc(list, i)[1];
                     __asm__("" : "+r"(v));
                     if (d09cf5a5c[j2].b == v)
                         ok2 = 1;
-                    register int nj __asm__("r1") = j2;
+                    int nj = j2;
                     __asm__("" : "+r"(nj));
                     j2 = (unsigned char)(nj + 1);
                     __asm__("" : "+r"(j2));
@@ -319,7 +319,7 @@ extern "C" int FUN_08431884(void *self, const unsigned char *a)
     int ok = 1;
     L1884 list = fn08434560(a);
     if (list.count) {
-        register int i __asm__("r11") = 0;
+        int i = 0;
         if (i < list.count) {
             do {
                 unsigned char a4 = a[4];

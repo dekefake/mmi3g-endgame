@@ -17,7 +17,7 @@ void f0897b18c(char *self, int *msg)
 {
     CHBTrace t(&trace0897b18c);
     register int id __asm__("r6") = msg[6];
-    register int v __asm__("r2") = msg[7];
+    int v = msg[7];
     if (id != 0x202) {
         t.error(mA);
     } else {

@@ -202,7 +202,7 @@ int CBthsPbParked::onPbkReadProperty(int type, int reqId)
         status = 4;
         break;
     }
-    register char *h __asm__("r0") = (char *)m_hmi;
+    char *h = (char *)m_hmi;
     register int k __asm__("r1") = 0x134;
     CProxy6e60 *p = *(CProxy6e60 **)(h + k);
     if (p != 0)

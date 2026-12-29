@@ -21,8 +21,8 @@ void reply088336ec(char * const self, int * const a)
     case 0: {
         char *sub = self + 64;
         char *h = *(char **)(sub + 12);
-        register int k __asm__("r1") = 0x134;
-        register char *h0 __asm__("r0") = h;
+        int k = 0x134;
+        char *h0 = h;
         char *pr = *(char **)(h0 + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
@@ -30,7 +30,7 @@ void reply088336ec(char * const self, int * const a)
             Fn4 fn = (Fn4)*(int *)(vt + k);
             char *q = self + 124;
             register int g __asm__("r1") = 0x588;
-            register char *h1 __asm__("r0") = h;
+            char *h1 = h;
             fn(pr, *(int *)(q + 12), 1, *(int *)(h1 + g));
         }
         break;
@@ -40,8 +40,8 @@ void reply088336ec(char * const self, int * const a)
             t.debug(mB, name08825314(*(int *)(self + 64 + 12)));
         char *sub = self + 64;
         char *h = *(char **)(sub + 12);
-        register int k __asm__("r1") = 0x134;
-        register char *h0 __asm__("r0") = h;
+        int k = 0x134;
+        char *h0 = h;
         char *pr = *(char **)(h0 + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
@@ -49,7 +49,7 @@ void reply088336ec(char * const self, int * const a)
             Fn4 fn = (Fn4)*(int *)(vt + k);
             char *q = self + 124;
             register int g __asm__("r1") = 0x588;
-            register char *h1 __asm__("r0") = h;
+            char *h1 = h;
             fn(pr, *(int *)(q + 12), 10, *(int *)(h1 + g));
         }
         break;
@@ -59,8 +59,8 @@ void reply088336ec(char * const self, int * const a)
             t.debug(mC, name08825314(*(int *)(self + 64 + 12)), *a);
         char *sub = self + 64;
         char *h = *(char **)(sub + 12);
-        register int k __asm__("r1") = 0x134;
-        register char *h0 __asm__("r0") = h;
+        int k = 0x134;
+        char *h0 = h;
         char *pr = *(char **)(h0 + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
@@ -68,7 +68,7 @@ void reply088336ec(char * const self, int * const a)
             Fn4 fn = (Fn4)*(int *)(vt + k);
             char *q = self + 124;
             register int g __asm__("r1") = 0x588;
-            register char *h1 __asm__("r0") = h;
+            char *h1 = h;
             fn(pr, *(int *)(q + 12), 9, *(int *)(h1 + g));
         }
         break;

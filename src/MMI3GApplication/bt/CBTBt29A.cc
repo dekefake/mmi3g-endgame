@@ -14,7 +14,7 @@ int fwd08836684(char *self, int a, int b, int c) __asm__("FUN_08836684");
 int fwd088363b4(char *self, int a, int b)
 {
     register int aa __asm__("r6") = a;
-    register int bb __asm__("r7") = b;
+    int bb = b;
     char *p = *(char **)(self + 20);
     if (p)
         return g088363b4(p, self, aa, bb);
@@ -25,7 +25,7 @@ int fwd088363b4(char *self, int a, int b)
 int fwd08836438(char *self, int a, int b)
 {
     register int aa __asm__("r6") = a;
-    register int bb __asm__("r7") = b;
+    int bb = b;
     char *p = *(char **)(self + 20);
     if (p)
         return g08836438(p, self, aa, bb);
@@ -36,8 +36,8 @@ int fwd08836438(char *self, int a, int b)
 int fwd088364f8(char *self, int a, int b, int c)
 {
     register char *s3 __asm__("r3") = self;
-    register int a1 __asm__("r1") = a;
-    register int b2 __asm__("r2") = b;
+    int a1 = a;
+    int b2 = b;
     __asm__("" : "+r"(s3));
     char *p = *(char **)(self + 20);
     if (p)
@@ -49,8 +49,8 @@ int fwd088364f8(char *self, int a, int b, int c)
 int fwd08836684(char *self, int a, int b, int c)
 {
     register char *s3 __asm__("r3") = self;
-    register int a1 __asm__("r1") = a;
-    register int b2 __asm__("r2") = b;
+    int a1 = a;
+    int b2 = b;
     __asm__("" : "+r"(s3));
     char *p = *(char **)(self + 20);
     if (p)

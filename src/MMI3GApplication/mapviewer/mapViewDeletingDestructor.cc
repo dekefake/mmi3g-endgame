@@ -20,12 +20,12 @@ void mapViewDeletingDestructor(CMapViewBase *self)
 {
     self->m_vtable = mapViewVtable;
     { register int offset __asm__("r0") = 616; *(char **)((char *)self + offset) = mapViewVtable616; }
-    { register int offset __asm__("r0") = 636; *(char **)((char *)self + offset) = mapViewVtable636; }
-    { register int offset __asm__("r0") = 652; *(char **)((char *)self + offset) = mapViewVtable652; }
-    { register int offset __asm__("r0") = 656; *(char **)((char *)self + offset) = mapViewVtable656; }
-    { register int offset __asm__("r0") = 660; *(char **)((char *)self + offset) = mapViewVtable660; }
-    { register int offset __asm__("r0") = 664; *(char **)((char *)self + offset) = mapViewVtable664; }
-    { register int offset __asm__("r0") = 668; *(char **)((char *)self + offset) = mapViewVtable668; }
+    { int offset = 636; *(char **)((char *)self + offset) = mapViewVtable636; }
+    { int offset = 652; *(char **)((char *)self + offset) = mapViewVtable652; }
+    { int offset = 656; *(char **)((char *)self + offset) = mapViewVtable656; }
+    { int offset = 660; *(char **)((char *)self + offset) = mapViewVtable660; }
+    { int offset = 664; *(char **)((char *)self + offset) = mapViewVtable664; }
+    { int offset = 668; *(char **)((char *)self + offset) = mapViewVtable668; }
     self->destroyBase();
     CMapViewBase::operator delete(self);
 }

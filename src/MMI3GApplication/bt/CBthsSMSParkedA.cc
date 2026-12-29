@@ -92,7 +92,7 @@ int CBthsSMSParkedA::onSMSDeleteIdx(int idx)
         ret = 0;
         trace.error(msg_2500b, m_40.m_hmi->bthsId());
         char *h = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
+        int k = 0x134;
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -100,7 +100,7 @@ int CBthsSMSParkedA::onSMSDeleteIdx(int idx)
             typedef void (*Fn)(char *, int, int);
             register Fn fn __asm__("r3") = *(Fn *)(vt + k);
             register int g __asm__("r1") = 0x588;
-            register char *h0 __asm__("r0") = h;
+            char *h0 = h;
             fn(p, 4, *(int *)(h0 + g));
         }
         CBthsHmiSmsA *g = m_40.m_hmi;
@@ -154,7 +154,7 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
         if (trace.isEnabled(64))
             trace.debug(msg_3a34b, m_40.m_hmi->bthsId(), *a);
         char *h = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
+        int k = 0x134;
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -162,7 +162,7 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
             typedef void (*Fn)(char *, int, int, int);
             register Fn fn __asm__("r3") = *(Fn *)(vt + k);
             register int g __asm__("r1") = 0x588;
-            register char *h0 __asm__("r0") = h;
+            char *h0 = h;
             fn(p, 0, 4, *(int *)(h0 + g));
         }
         CBthsHmiSmsA *hm = m_40.m_hmi;
@@ -172,7 +172,7 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
         int v = m_40.m_1c;
         if (v != 0) {
             char *h = (char *)m_40.m_hmi;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             char *p = *(char **)(h + k);
             if (p != 0) {
                 register char *vt __asm__("r0") = *(char **)p;
@@ -180,7 +180,7 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
                 typedef void (*Fn)(char *, int, int, int);
                 register Fn fn __asm__("r3") = *(Fn *)(vt + k);
                 register int g __asm__("r1") = 0x588;
-                register char *h0 __asm__("r0") = h;
+                char *h0 = h;
                 fn(p, v, 1, *(int *)(h0 + g));
             }
             CBthsHmiSmsA *hm = m_40.m_hmi;
@@ -201,7 +201,7 @@ void CBthsSMSParkedA::onSMIndicationUpdate(const int *a)
     if (*a == 0) {
         if (trace.isEnabled(64))
             trace.debug(msg_3b48b, m_40.m_hmi->bthsId());
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
+        char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
         char *p = *(char **)(h + k);
         if (p != 0) {
@@ -219,7 +219,7 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
     if (trace.isEnabled(64))
         trace.debug(msg_44b0, m_40.m_hmi->bthsId());
     if (*a != 0) {
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
+        char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
         char *p = *(char **)(h + k);
         if (p != 0) {
@@ -237,9 +237,9 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
         if (i < lst.m_count) {
             short &a4 = lst.at(i)->m_4;
             short &a6 = lst.at(i)->m_6;
-            register int v4 __asm__("r2") = a4;
+            int v4 = a4;
             if (a6 == v4) {
-                register char *h __asm__("r0") = (char *)m_40.m_hmi;
+                char *h = (char *)m_40.m_hmi;
                 register int k __asm__("r1") = 0x134;
                 char *p = *(char **)(h + k);
                 if (p != 0) {

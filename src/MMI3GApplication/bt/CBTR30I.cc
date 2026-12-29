@@ -135,7 +135,7 @@ int CBthsR30I::f08838e7c(int a)
         char *b = (char *)this + 0x2fc;
         char *hmi = *(char **)(b + 4);
         register int g1 __asm__("r1") = 0x134;
-        register char *h1 __asm__("r0") = hmi;
+        char *h1 = hmi;
         char *proxy = *(char **)(h1 + g1);
         if (proxy)
             ((int (*)(char *, int, int))*(int *)(*(char **)proxy + 0x268))(proxy, 4, *(int *)(hmi + 0x588));

@@ -109,10 +109,10 @@ void f089b4d04(char *self) __asm__("FUN_089b4d04");
 void f089b4d04(char *self)
 {
     CHBTrace t(&ti089b4d04);
-    register int k __asm__("r0") = 0x3c4;
+    int k = 0x3c4;
     *(int *)(self + k) = 0;
     k -= 88;
-    register char *o __asm__("r5") = *(char **)(self + k);
+    char *o = *(char **)(self + k);
     k = 0x244;
     int v = *(int *)(o + k);
     k = 0x3c4;

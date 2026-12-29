@@ -171,7 +171,7 @@ private:
 
 void C0898dcf0::onSimCardReader(const ListDcf0 &list, const int &valid)
 {
-    register C0898dcf0 *self __asm__("r9") = this;
+    C0898dcf0 *self = this;
     register const ListDcf0 *lp __asm__("r10") = &list;
     CHBTrace trace(&trace_dcf0);
     if ((unsigned int)valid <= 1U) {

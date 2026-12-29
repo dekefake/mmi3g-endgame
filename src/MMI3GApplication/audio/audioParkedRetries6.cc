@@ -95,13 +95,13 @@ extern int fn0843d9de(void *) __asm__("FUN_0843d9de");
 
 extern "C" int FUN_08439034(char *self, int arg)
 {
-    register int i __asm__("r13") = 0;
+    int i = 0;
     CHBTrace t(&ti08439034);
     register int z __asm__("r0") = 0;
     __asm__("" : "+r"(z));
     register char *s2 __asm__("r2") = self;
     __asm__("" : "+r"(s2));
-    register int *lp0 __asm__("r1") = (int *)(s2 + 0x188);
+    int *lp0 = (int *)(s2 + 0x188);
     int found = z;
     int *lp = lp0;
     if (z < *lp0) {

@@ -32,7 +32,7 @@ struct S39C {
 
 static inline int rd(char *y, int k)
 {
-    register int r __asm__("r0") = k;
+    int r = k;
     return *(int *)(y + r);
 }
 typedef int (*Vf)(S39C *, unsigned);
@@ -190,7 +190,7 @@ void S39C::f0910a584(unsigned p)
         m->put(n2);
         if (lockStatus(&lock39C) != -1)
             goto fail;
-        for (register int i __asm__("r10") = 0; i < n2; i++) {
+        for (int i = 0; i < n2; i++) {
             m->putp((int *)at0806c590(list2, i));
             if (lockStatus(&lock39C) != -1)
                 goto fail;

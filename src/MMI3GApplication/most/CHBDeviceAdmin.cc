@@ -250,7 +250,7 @@ void CHBDeviceAdmin::processMessage(const CHBMOSTMessage &message)
             }
         }
     } else {
-        register unsigned short value __asm__("r2") = message.m_data.m_header.fblock() << 8 | instance;
+        unsigned short value = message.m_data.m_header.fblock() << 8 | instance;
         unsigned short key = value;
         int index = m_devices.indexOf(key);
         if (index != -1) {

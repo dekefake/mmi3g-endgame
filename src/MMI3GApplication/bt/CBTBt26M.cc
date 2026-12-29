@@ -41,7 +41,7 @@ void d0897ad80(char *self)
     *(char **)pa8 = v0_0897ab7c + 112;
     char *pbc = self + 0xbc;
     *(char **)pbc = v1_0897ab7c;
-    register int k __asm__("r0") = 0xcc;
+    int k = 0xcc;
     *(char **)(self + k) = v2_0897ab7c;
     char *pd8 = self + 0xd8;
     *(char **)pd8 = v3_0897ab7c;

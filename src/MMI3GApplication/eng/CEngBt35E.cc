@@ -33,11 +33,11 @@ void f0891aa8c(char *self, long long *a)
     case 16: {
         t.info(sB0891aa8c);
         char *q1 = *(char **)(self + 60);
-        register int k1 __asm__("r0") = 0xbc;
+        int k1 = 0xbc;
         if (*(int *)(q1 + k1) == 2) {
             t.info(sC0891aa8c);
             char *q2 = *(char **)(self + 60);
-            register int k2 __asm__("r0") = 0x80;
+            int k2 = 0x80;
             if (*(int *)(q2 + k2)) {
                 t.info(sD0891aa8c);
                 X0891aa8c x;

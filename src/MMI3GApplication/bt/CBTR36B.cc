@@ -44,13 +44,13 @@ void f098f468(char *self, int *a, int b)
     } else {
         char *i = *(char **)(self + 44);
         int o = 0x4bc;
-        register int k __asm__("r0") = 0x224;
+        int k = 0x224;
         char *sub = *(char **)(i + o + 56);
         *(int *)(sub + k) = b;
         t.info(mD, b);
         char *i2 = *(char **)(self + 44);
-        register int k2 __asm__("r0") = 0x218;
-        register char *s2 __asm__("r4") = *(char **)(i2 + o + 56);
+        int k2 = 0x218;
+        char *s2 = *(char **)(i2 + o + 56);
         if (*(int *)(s2 + k2) == 1) {
             if (b == 3) {
                 act2098f468(s2);
@@ -58,12 +58,12 @@ void f098f468(char *self, int *a, int b)
             }
         }
         {
-            register int k3 __asm__("r0") = 0x4f4;
+            int k3 = 0x4f4;
             act098f468(*(char **)(i2 + k3));
         }
     tail:
         {
-            register int k4 __asm__("r0") = 0x4f4;
+            int k4 = 0x4f4;
             char *z = *(char **)(*(char **)(self + 44) + k4) + 0x1fc;
             __asm__("" : "+r"(z));
             *(int *)(z + 28) = 0;

@@ -21,7 +21,7 @@ void f089bad70(char *self)
     while (i >= 0) {
         char *list = self + 0x23fc;
         Item089bad70 *it = *at089bad70(list, i);
-        register int k __asm__("r0") = 0x80;
+        int k = 0x80;
         if (*(int *)(self + k) != 1)
             break;
         use089bad70(self, &it->a, &it->b, &it->c);
@@ -310,12 +310,12 @@ void f0843aac4(char *self, const int *a)
     register int i __asm__("r11") = 0;
     CHBTrace t(&ti0843aac4);
     t.info(s0843aac4_1, *a);
-    register int k __asm__("r0") = 0x154;
+    int k = 0x154;
     *(int *)(self + k) = z;
     char *l = self + 0x144;
     assign0843aac4(l, a);
     if (z < *(int *)l) {
-        register char *lp __asm__("r9");
+        char *lp;
         do {
             lp = (char *)0x144;
             lp += (int)self;
@@ -577,7 +577,7 @@ extern int assign08431558(void *, const R08431558 &) __asm__("FUN_08430cac");
 int f08431558(char *self, int a, void *out) __asm__("FUN_08431558");
 int f08431558(char *self, int a, void *out)
 {
-    register int ok __asm__("r9") = 0;
+    int ok = 0;
     CHBTrace t(&ti08432cb4);
     M08430f14 m = { 0, 0 };
     devctl0843((m.a = a, self + 12), 0xc0080505, &m, 8, ok, tmoA4);
@@ -596,7 +596,7 @@ int f08431558(char *self, int a, void *out)
     if (ok) {
     body:
         t.info(s2_1558, *(int *)((char *)&t + 16));
-        register char *fp __asm__("r5") = (char *)&t;
+        char *fp = (char *)&t;
         R08431558 r = mk08431558(self, (M08430f14 *)(fp + 12));
         assign08431558(out, r);
     }

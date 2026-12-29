@@ -42,7 +42,7 @@ void f0898d318(char *self)
     } while (--n != -1);
     void *la = self + 68;
     lA44B(la, 4);
-    register char one __asm__("r10") = 1;
+    char one = 1;
     lB44B(self + 88, 1);
     register char eighty __asm__("r11") = 80;
     r1.id = 44;

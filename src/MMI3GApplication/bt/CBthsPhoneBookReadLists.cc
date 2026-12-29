@@ -185,7 +185,7 @@ extern "C" int FUN_0883a44c(CBthsPB *self, int start, int end) {
                 ++idx;
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {
@@ -240,7 +240,7 @@ extern "C" int FUN_0883aa98(CBthsPB *self, int start, int end) {
                 ++idx;
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {
@@ -309,7 +309,7 @@ extern "C" int FUN_0883a0ac(CBthsPB *self, int start, int end) {
                 ++idx;
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {
@@ -378,7 +378,7 @@ extern "C" int FUN_0883a6f8(CBthsPB *self, int start, int end) {
                 ++idx;
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {
@@ -447,7 +447,7 @@ extern "C" int FUN_0883ad44(CBthsPB *self, int start, int end) {
                 ++idx;
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {
@@ -510,7 +510,7 @@ extern "C" int FUN_0883b0e4(CBthsPB *self, int start, int end) {
                 }
             }
             register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
+            int k = 0x134;
             register char *h0 __asm__("r0") = h;
             SCb115 *p = *(SCb115 **)(h0 + k);
             if (p) {

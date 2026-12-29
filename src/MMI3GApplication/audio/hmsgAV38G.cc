@@ -32,7 +32,7 @@ struct S38G {
 
 static inline int rd(char *y, int k)
 {
-    register int r __asm__("r0") = k;
+    int r = k;
     return *(int *)(y + r);
 }
 typedef int (*Vf)(S38G *, unsigned);

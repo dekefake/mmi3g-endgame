@@ -59,14 +59,14 @@ int CBthsPhonebook29G::f08833650(int a)
     int n = ++*(int *)(c + 12);
     char *b = c - 60;
     CBthsHmiCtrl29G *hmi = *(CBthsHmiCtrl29G **)(b + 12);
-    register int k __asm__("r1") = 0x134;
+    int k = 0x134;
     char *proxy = *(char **)((char *)hmi + k);
     if (proxy) {
         register char *vt __asm__("r0") = *(char **)proxy;
         k += 20;
         register void (*fn)(char *, int, int, int) __asm__("r3") = (void (*)(char *, int, int, int))*(int *)(vt + k);
         register int g __asm__("r1") = 0x588;
-        register char *h __asm__("r0") = (char *)hmi;
+        char *h = (char *)hmi;
         fn(proxy, n, 1, *(int *)(h + g));
     }
     return 1;

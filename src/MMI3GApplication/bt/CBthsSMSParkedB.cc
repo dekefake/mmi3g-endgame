@@ -145,7 +145,7 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
     CHBTrace trace(&trace_2c98);
     if (trace.isEnabled(64))
         trace.debug(msg_2c98a, m_40.m_hmi->bthsId());
-    register int t0 __asm__("r0") = 145;
+    int t0 = 145;
     int type = t0;
     int st = m_14.m_14->m_d8;
     if (st == 2) {
@@ -157,7 +157,7 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
         if (st != 2) {
             if (trace.isEnabled(64))
                 trace.debug(msg_2c98b, m_40.m_hmi->bthsId());
-            register char *h __asm__("r0") = (char *)m_40.m_hmi;
+            char *h = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
             char *p = *(char **)(h + k);
             if (p != 0) {
@@ -166,7 +166,7 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
                 (*(VFn2c98 *)(vt + 28))(p, CHBString(msg_2c98c), type, 1, reqId);
             }
         } else {
-            register char *h __asm__("r0") = (char *)m_40.m_hmi;
+            char *h = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
             char *p = *(char **)(h + k);
             if (p != 0) {
@@ -177,7 +177,7 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
     } else {
         if (trace.isEnabled(64))
             trace.debug(msg_2c98d, m_40.m_hmi->bthsId());
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
+        char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
         char *p = *(char **)(h + k);
         if (p != 0) {
@@ -208,13 +208,13 @@ int CBthsSMSParkedB::onGetSmsSettings(int reqId)
         if (st != 2) {
             if (trace.isEnabled(64))
                 trace.debug(msg_2c98b, m_40.m_hmi->bthsId());
-            register char *h __asm__("r0") = (char *)m_40.m_hmi;
+            char *h = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
             CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
             if (p != 0)
                 p->v90(fl, a, b, 4, reqId);
         } else {
-            register char *h __asm__("r0") = (char *)m_40.m_hmi;
+            char *h = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
             CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
             if (p != 0)
@@ -223,7 +223,7 @@ int CBthsSMSParkedB::onGetSmsSettings(int reqId)
     } else {
         if (trace.isEnabled(64))
             trace.debug(msg_3040c, m_40.m_hmi->bthsId());
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
+        char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
         CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
         if (p != 0)
@@ -257,7 +257,7 @@ void CBthsSMSParkedB::onSMStoragesUpdate(const StorageList45d4 *lst, const int *
                 arr[j].m_8 = lst->at(i)->m_4;
                 arr[j].m_c = lst->at(i)->m_6;
                 if (lst->at(i)->m_4 < lst->at(i)->m_6) {
-                    register char *h __asm__("r0") = (char *)m_40.m_hmi;
+                    char *h = (char *)m_40.m_hmi;
                     register int k __asm__("r1") = 0x134;
                     char *p = *(char **)(h + k);
                     if (p != 0) {
@@ -268,7 +268,7 @@ void CBthsSMSParkedB::onSMStoragesUpdate(const StorageList45d4 *lst, const int *
                         fn(p, 0);
                     }
                 } else {
-                    register char *h __asm__("r0") = (char *)m_40.m_hmi;
+                    char *h = (char *)m_40.m_hmi;
                     register int k __asm__("r1") = 0x134;
                     char *p = *(char **)(h + k);
                     if (p != 0) {
@@ -299,7 +299,7 @@ int CBthsSMSParkedB::onSMSBufferState()
     __asm__("" : "+r"(sub));
     int status = 1;
     int state = 0;
-    register State2c98 *s __asm__("r5") = sub->m_14;
+    State2c98 *s = sub->m_14;
     int kcc = 0xcc;
     __asm__("" : "+r"(kcc) : "r"(s));
     if (*(int *)((char *)s + kcc) == 2) {
@@ -329,7 +329,7 @@ int CBthsSMSParkedB::onSMSBufferState()
             trace.debug(msg_4764d, m_40.m_hmi->bthsId());
     }
     char *h = (char *)m_40.m_hmi;
-    register int k __asm__("r1") = 0x134;
+    int k = 0x134;
     char *p = *(char **)(h + k);
     if (p != 0) {
         register char *vt __asm__("r0") = *(char **)p;
@@ -337,7 +337,7 @@ int CBthsSMSParkedB::onSMSBufferState()
         typedef void (*Fn)(char *, int, int, int);
         register Fn fn __asm__("r3") = *(Fn *)(vt + k);
         register int g __asm__("r1") = 0x588;
-        register char *h0 __asm__("r0") = h;
+        char *h0 = h;
         fn(p, state, status, *(int *)(h0 + g));
     }
     CBthsHmiSmsB *hm = m_40.m_hmi;

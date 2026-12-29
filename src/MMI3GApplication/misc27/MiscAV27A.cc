@@ -48,7 +48,7 @@ void f0842635c(char *self, S0842635c *a)
     t.info(fmt0842635c, a->a, a->b);
     char *p = *(char **)(self + 648);
     if (p) {
-        register int k __asm__("r0") = 308;
+        int k = 308;
         if (!*(int *)(self + k) || a->a != 2)
             (*(void (**)(char *, S0842635c *))(*(char **)p + 8))(p, a);
         else {
@@ -77,19 +77,19 @@ void f084265f8(char *self, S084265f8 *a)
     t.info(fmt084265f8, a->a);
     char *p = *(char **)(self + 652);
     if (p) {
-        register int k __asm__("r0") = 292;
+        int k = 292;
         if (*(int *)(self + k) != 2 || a->a == 0)
             (*(void (**)(char *, S084265f8 *))(*(char **)p + 8))(p, a);
         else {
             t.error(err084265f8);
             char *q = 0;
-            register char *vt __asm__("r0") = *(char **)self;
+            char *vt = *(char **)self;
             register int o __asm__("r1") = 260;
             (*(void (**)(char *, char **))(vt + o))(self, &q);
         }
     } else {
         char *q = p;
-        register char *vt __asm__("r0") = *(char **)self;
+        char *vt = *(char **)self;
         register int o __asm__("r1") = 260;
         (*(void (**)(char *, char **))(vt + o))(self, &q);
     }
@@ -122,7 +122,7 @@ struct S0842406c {
 void S0842406c::f(int a, B0842406c *b)
 {
     CHBTrace t(&ti0842406c);
-    register int a6 __asm__("r6") = a;
+    int a6 = a;
     t.info(fmt0842406c, a6);
     register int v __asm__("r6") = b->m_4;
     if (v == 0) {

@@ -72,7 +72,7 @@ struct C0879b554 {
 void C0879b554::f()
 {
     CHBTrace trace(&t0879b554);
-    register int k118 __asm__("r0") = 0x118;
+    int k118 = 0x118;
     int mode = *(int *)(m_20 + k118);
     T0879b554 *p = (T0879b554 *)(m_20 + 116);
     m_5bc.m_16 = p->m_0;

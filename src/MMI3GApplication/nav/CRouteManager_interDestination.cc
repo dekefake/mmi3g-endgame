@@ -43,7 +43,7 @@ void CRouteManager::checkRouteAfterInterDestination()
     CRoute *route = m_routes.route(ROUTE_ACTIVE);
     if (!route)
         return;
-    register DescribeRoute describe __asm__("r8") = describeRoute;
+    DescribeRoute describe = describeRoute;
     if (!describe(route)->isActive())
         return;
     unsigned char target = describe(route)->target();
@@ -54,7 +54,7 @@ void CRouteManager::checkRouteAfterInterDestination()
     if (index > last)
         return;
     do {
-        register CRoute *next __asm__("r12") = m_routes.subRoute(target, index);
+        CRoute *next = m_routes.subRoute(target, index);
         if (!next) {
             isDone = 1;
         } else {

@@ -58,7 +58,7 @@ void CBthsPhonebook24A::f088385e0()
         trace.debug(msg088385e0, m_hmi->bthsId());
     char *proxy = ((char **)m_hmi)[0x134 / 4];
     if (proxy) {
-        register char *vt __asm__("r1") = *(char **)proxy;
+        char *vt = *(char **)proxy;
         register void (*fn)(char *, int, int) __asm__("r3") = (void (*)(char *, int, int))*(int *)(vt + 0x23c);
         fn(proxy, 4, m_hmi->gate.busy);
     }

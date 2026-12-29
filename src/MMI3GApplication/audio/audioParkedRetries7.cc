@@ -142,7 +142,7 @@ void C08434618::f(const int *key)
     }
     int i = 0;
     char *s0 = (char *)this;
-    register int *lp0 __asm__("r4") = (int *)(s0 + 8);
+    int *lp0 = (int *)(s0 + 8);
     if (i < m_list) {
         do {
             if (fn08433a58(lp0, i)->m_4) {

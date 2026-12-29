@@ -31,7 +31,7 @@ int CBthsPhonebook29I::f0883758c(int a, int b)
     if (trace.isEnabled(64))
         trace.debug(msg0883758c, m_hmi->bthsId());
     sub88362d8(this);
-    register int k __asm__("r1") = 0x134;
+    int k = 0x134;
     char *proxy = *(char **)((char *)m_hmi + k);
     if (proxy) {
         register char *vt __asm__("r0");

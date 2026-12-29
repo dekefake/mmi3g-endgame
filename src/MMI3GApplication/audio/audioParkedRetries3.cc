@@ -17,8 +17,8 @@ void C089b318c::f()
 {
     CHBTrace t(&ti089b318c);
     char *dev = *(char **)((char *)this + 0x36c);
-    register int state __asm__("r2") = *(int *)(dev + 0x204);
-    register int k __asm__("r0") = 0xb4;
+    int state = *(int *)(dev + 0x204);
+    int k = 0xb4;
     int flag = *(int *)(dev + k);
     register int saved __asm__("r10") = state;
     if (state == 2) {
@@ -78,7 +78,7 @@ extern unsigned char *at08432bcc(char *, int) __asm__("FUN_08085ef4");
 int f08432bcc(char *self, int a) __asm__("FUN_08432bcc");
 int f08432bcc(char *self, int a)
 {
-    register int i __asm__("r8") = 0;
+    int i = 0;
     int conflict = 0;
     CHBTrace t(&ti08431fc4);
     t.info(s1_2bcc, a);
@@ -86,8 +86,8 @@ int f08432bcc(char *self, int a)
         int ch = f0842700c(a, i);
         if (ch != 0xff) {
             char *list = self + 24;
-            register int hit __asm__("r9") = 0;
-            register int j __asm__("r10") = 0;
+            int hit = 0;
+            int j = 0;
             if (hit < *(int *)(self + 24)) {
                 do {
                     int ch2 = f0842700c(*at08432bcc(list, j), i);
@@ -109,7 +109,7 @@ int f08432bcc(char *self, int a)
                 } while (!hit);
             }
         }
-        register int next __asm__("r1") = i;
+        int next = i;
         __asm__("" : "+r"(next));
         i = (unsigned char)(next + 1);
         __asm__("" : "+r"(i));
@@ -167,7 +167,7 @@ extern int fn08427138(int, unsigned char *, unsigned char *) __asm__("FUN_084271
 extern "C" int FUN_08431994(char *self, int a1, int a2, int *outIdx)
 {
     register int i __asm__("r10") = 0;
-    register int ret __asm__("r11") = 0;
+    int ret = 0;
     CHBTrace t(&ti08431fc4);
     unsigned char b0;
     unsigned char b1;
@@ -269,7 +269,7 @@ struct C089bfc7c {
 void C089bfc7c::f()
 {
     CHBTrace t(&ti089bfc7c);
-    register int k __asm__("r0") = 0x1b0;
+    int k = 0x1b0;
     if (*(int *)((char *)this + k)) {
         if (g089bfc7c == m_cur) {
             t.info(c_089bfc7c);
@@ -289,7 +289,7 @@ void C089bfc7c::f()
 void C089bfc7c::g(const KStr98 &s)
 {
     CHBTrace t(&ti089bf988);
-    register int k __asm__("r0") = 0x1b0;
+    int k = 0x1b0;
     int ok = *(int *)((char *)this + k);
     if (ok) {
         m_str = s;
@@ -380,9 +380,9 @@ extern "C" void FUN_0860a3ac(char *self)
         fn08527458(self + 0x268, &s);
     }
     int flag = 0;
-    register int k0 __asm__("r0") = 0x3f4;
+    int k0 = 0x3f4;
     char *p = *(char **)(self + k0);
-    register int k __asm__("r0") = 0xcc;
+    int k = 0xcc;
     int v2 = *(int *)(p + k);
     k -= 60;
     if (*(int *)(p + k)) {
@@ -392,7 +392,7 @@ extern "C" void FUN_0860a3ac(char *self)
     t.info(s0860a3ac, flag);
     if (flag) {
         fn08641e40(fn08676d34(mgr));
-        register int k2 __asm__("r0") = 0x748;
+        int k2 = 0x748;
         *(int *)(self + k2) = 1;
     }
     fn0869bba0(self + 0x164);

@@ -18,7 +18,7 @@ int closeFile(FILE *file) __asm__("FUN_0804b98c");
 
 void CTracePersistence::load(const char *name, CHBByteStream *stream)
 {
-    register int keep __asm__("r11");
+    int keep;
     char path[256];
     char buffer[256];
     stream->clear();

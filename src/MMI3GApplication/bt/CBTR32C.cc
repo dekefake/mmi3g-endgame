@@ -21,14 +21,14 @@ void reply08833478(char * const self, int a)
     t.info(m8833478a, n, name08825140(s8833478, a));
     if (a != 0x205) {
         char *h = *(char **)(sub + 12);
-        register int k __asm__("r1") = 0x134;
+        int k = 0x134;
         char *pr = *(char **)(h + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
             k += 56;
             register int fn __asm__("r3") = *(int *)(vt + k);
             register int g __asm__("r1") = 0x588;
-            register char *hh __asm__("r0") = h;
+            char *hh = h;
             ((void (*)(char *, int, int))fn)(pr, 5, *(int *)(hh + g));
         }
         char *g = *(char **)(sub + 12) + 0x57c;
