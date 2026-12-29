@@ -104,3 +104,12 @@ void CHBVariant::assign(const CHBVariantValue &value)
     CHBVariantValue::operator=(value);
     retain();
 }
+
+const CHBVariantValue &CHBVariant::value() const
+{
+    return *this;
+}
+
+CDateTime::CDateTime(unsigned long long value) : m_value(value)
+{
+}

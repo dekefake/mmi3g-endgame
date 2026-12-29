@@ -6,6 +6,9 @@ class CHBVariantBool;
 class CHBBinaryData {
 public:
     const CHBBinaryPtr &ptr() const __asm__("FUN_0832c5e4");
+
+private:
+    int m_ptr;
 };
 
 class CHBVariant {
@@ -13,6 +16,7 @@ public:
     void retain() __asm__("FUN_08328a90");
     void release() __asm__("FUN_08328b84");
     void clear() __asm__("FUN_08328c8c");
+    void reset() __asm__("FUN_083298b8");
     void setBool(const CHBVariantBool &value) __asm__("FUN_08329494");
     void setInt(int value) __asm__("FUN_083294c0");
     void setBinary(const CHBBinaryData &data) __asm__("FUN_08329718");
@@ -56,4 +60,14 @@ void CHBVariant::setBinary(const CHBBinaryData &data)
     m_0 = 9;
     m_4 = binaryBuffer(data.ptr());
     retain();
+}
+
+const CHBBinaryPtr &CHBBinaryData::ptr() const
+{
+    return *(const CHBBinaryPtr *)&m_ptr;
+}
+
+void CHBVariant::reset()
+{
+    clear();
 }

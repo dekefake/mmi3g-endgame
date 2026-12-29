@@ -20434,6 +20434,8 @@ split src/MMI3GApplication/car/carThisForwarders.cc
 split src/MMI3GApplication/datadisplay/datadisplayThisForwarders.cc
 split src/MMI3GApplication/diag/diagThisForwarders.cc
 split src/MMI3GApplication/display/displayThisForwarders.cc
+split src/MMI3GApplication/dms/CDmsRecordItem.cc
+split src/MMI3GApplication/dms/CExportStatementMap_at.cc
 split src/MMI3GApplication/dms/dmsThisForwarders.cc
 split src/MMI3GApplication/dsi/dsiThisForwarders.cc
 split src/MMI3GApplication/eng/engThisForwarders.cc
