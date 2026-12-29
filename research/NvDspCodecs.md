@@ -198,7 +198,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
 | `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
 | `h264bp_extend_side` | 2 of 210 words: two parallel moves swapped |
-| `h264bp_reconstruct`, `h264bp_store_mbs`, `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, Main `h264mp_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
+| 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
 | `aac_decode_channel_pair`, `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 124 of 129 (a call through `b5`, not `a3`), 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
