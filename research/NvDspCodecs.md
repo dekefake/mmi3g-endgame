@@ -54,13 +54,16 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   `(x & ~mask) | ((value << shift) & mask)`.
 - Signedness steers registers through the whole function, its callers included: when only a few registers are swapped, try `int` against
   `unsigned` on locals and parameters first.
+  A conversion elsewhere in the function does it too: an address passed as a pointer where the called function takes `unsigned`.
 - Nested `if` differs from `a && b`. `a = b = x` loads the value once, two statements load it twice. A stray `nop 1` after a store at the end of a
   block marks a loop boundary, for example `do { ... } while (0)` over several lines.
 
 ### Parked
 
-- `pci_read_word_start` (0x807c5e80, `drivers/pci_transfer.c`): 4 of 51 words, `b4` and `b5` are swapped where the size 4 is stored. About 40
-  variants of types, casts, struct layout, prototypes and grouping made no difference.
+- `monitor_task` (0x807a5f30, `monitor/NvModule_Monitor.c`): 27 of 618 words, load order and registers in its two
+  `transfer_scheduler_channel_create` calls (cases 27 and 28). The scheduler's real prototypes, other types of the request, the locals and
+  `host_queue_write`, and casts did not help. With `host_queue_read` taking an `unsigned` address case 27 gets the order case 28 has, so a
+  conversion before case 27 is probably missing. Not tried: the queue argument, `SEM_pend`, `codec_slot_*`.
 
 ## Which TI compiler
 

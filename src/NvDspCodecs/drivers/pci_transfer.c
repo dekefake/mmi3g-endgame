@@ -27,6 +27,18 @@ static int pci_transfer_idle(void)
     }
 }
 
+int pci_read_word_start(unsigned pci_address)
+{
+    nv_cache_inv((unsigned)pci_word, sizeof(pci_word[0]));
+    PCI_xfrConfigArgs((unsigned)pci_word, pci_address, sizeof(pci_word[0]) << COUNT_SHIFT, SINGLE_WORD_CONTROL);
+    PCI_xfrStart(PCI_READ_PREFETCH);
+    pci_transfer.dsp_address = (unsigned)pci_word;
+    pci_transfer.pci_address = pci_address;
+    pci_transfer.size = sizeof(pci_word[0]);
+    pci_transfer.mode = PCI_READ_PREFETCH;
+    return 1;
+}
+
 int pci_write_word_start(unsigned pci_address, unsigned value)
 {
     pci_word[0] = value;
@@ -80,7 +92,7 @@ int pci_transfer_finish(void)
     fn_807c3dec(EVENT_MASTER_OK);
     fn_807c3dec(EVENT_MASTER_ABORT);
     if (pci_transfer.mode == PCI_READ_PREFETCH || pci_transfer.mode == PCI_READ_NOPREFETCH) {
-        nv_cache_inv((void *)pci_transfer.dsp_address, pci_transfer.size);
+        nv_cache_inv(pci_transfer.dsp_address, pci_transfer.size);
     }
     pci_transfer.mode = MODE_NONE;
     if (pci_transfer_idle() == 1) {
