@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 strlen=0x0804cc08 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN15CHBSqlStatementC1EP14CHBSqlDatabase=0x083239c8 _ZN15CHBSqlStatementD1Ev=0x08323a54 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN15CHBSqlValueListD1Ev=0x083288a0 _ZN11CHBSqlValueD1Ev=0x08305d40 _ZN11CHBSqlValueC1ERK15CHBSqlValueList=0x08328f10 _ZN17CHBSqlTransactionC1EP14CHBSqlDatabase=0x08321df4 _ZN17CHBSqlTransactionD1Ev=0x08321e48 _ZN15CHBSqlRecordsetC1Ev=0x083238b8 _ZN15CHBSqlRecordsetD1Ev=0x08323884 _ZN25CHBSqlSerializedRecordsetC1ER15CHBSqlRecordsetii=0x083233bc _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN25CHBSqlSerializedRecordsetD1Ev=0x08322154 _ZN12CHBSqlSchemaC1Ev=0x08324248 _ZN12CHBSqlSchemaD1Ev=0x0831942c _ZN17CHBSqlCommandListC1ERKS_=0x08309d88 _ZN13CHBSqlIntListC1Ei=0x080728b0 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CHBSqlShutdownEventC1Ei=0x08317bec _ZN19CHBSqlShutdownEventD1Ev=0x08317c78 _ZN18CDmsMultiStatementC1ERKS_=0x0830a830 _ZN32CHBSqlJobExecuteMultiTransactionC1EiiP14CHBSqlDatabaseRK18CDmsMultiStatementRKiRK9CHBString=0x0831c530 _ZTV32CHBSqlJobExecuteMultiTransaction=0x09488190 _ZN14CHBSqlTextListC1Ei=0x0806c468 _ZN14CHBSqlTextListD1Ev=0x0804d4b0 _ZN18CHBSqlRowIndexListC1Ei=0x080728b0 _ZN18CHBSqlRowIndexListD1Ev=0x080728e0 _ZN10CHBSqlRowsD1Ev=0x08327464 */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 strlen=0x0804cc08 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN15CHBSqlStatementC1EP14CHBSqlDatabase=0x083239c8 _ZN15CHBSqlStatementD1Ev=0x08323a54 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN15CHBSqlValueListD1Ev=0x083288a0 _ZN11CHBSqlValueD1Ev=0x08305d40 _ZN11CHBSqlValueC1ERK15CHBSqlValueList=0x08328f10 _ZN17CHBSqlTransactionC1EP14CHBSqlDatabase=0x08321df4 _ZN17CHBSqlTransactionD1Ev=0x08321e48 _ZN15CHBSqlRecordsetC1Ev=0x083238b8 _ZN15CHBSqlRecordsetD1Ev=0x08323884 _ZN25CHBSqlSerializedRecordsetC1ER15CHBSqlRecordsetii=0x083233bc _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN25CHBSqlSerializedRecordsetD1Ev=0x08322154 _ZN12CHBSqlSchemaC1Ev=0x08324248 _ZN12CHBSqlSchemaD1Ev=0x0831942c _ZN17CHBSqlCommandListC1ERKS_=0x08309d88 _ZN13CHBSqlIntListC1Ei=0x080728b0 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CHBSqlShutdownEventC1Ei=0x08317bec _ZN19CHBSqlShutdownEventD1Ev=0x08317c78 _ZN18CDmsMultiStatementC1ERKS_=0x0830a830 _ZN32CHBSqlJobExecuteMultiTransactionC1EiiP14CHBSqlDatabaseRK18CDmsMultiStatementRKiRK9CHBString=0x0831c530 _ZTV32CHBSqlJobExecuteMultiTransaction=0x09488190 _ZN14CHBSqlTextListC1Ei=0x0806c468 _ZN14CHBSqlTextListD1Ev=0x0804d4b0 _ZN18CHBSqlRowIndexListC1Ei=0x080728b0 _ZN18CHBSqlRowIndexListD1Ev=0x080728e0 _ZN10CHBSqlRowsD1Ev=0x08327464 _ZN37CHBSqlJobExecuteMultiTransactionEventD1Ev=0x0831c3c4 _ZN32CHBSqlJobExecuteMultiTransaction9sendErrorERK12CHBSqlResultRK9CHBString=0x0831cd84 _ZN32CHBSqlJobExecuteMultiTransaction10sendResultEv=0x0831cddc _ZN37CHBSqlJobExecuteMultiTransactionEventC1EiiRK12CHBSqlResultRK9CHBStringiiS5_=0x0831c304 _ZN37CHBSqlJobExecuteMultiTransactionEventC1EiiiRK13CHBSqlIntListiiiRK9CHBString=0x0831c280 */
 #pragma interface
 
 #include "CHBSqlMultiStatement.h"
@@ -9,6 +9,24 @@ extern const char msgCanceled[] __asm__("s_09488218");
 extern const char msgEmptyStatement[] __asm__("s_09488238");
 extern const char msgNoLock[] __asm__("s_09488248");
 extern const char msgEmptyTransaction[] __asm__("s_09488268");
+
+class CHBSqlJobExecuteMultiTransactionEvent : public CHBSqlJobEvent {
+public:
+    CHBSqlJobExecuteMultiTransactionEvent(int client, int id, int lastId, const CHBSqlIntList &ids, int executed, int version, int changes,
+         const CHBString &name);
+    CHBSqlJobExecuteMultiTransactionEvent(int client, int id, const CHBSqlResult &result, const CHBString &message, int executed,
+         int changes, const CHBString &name);
+    virtual ~CHBSqlJobExecuteMultiTransactionEvent();
+    void send() const __asm__("FUN_0831cd64");
+
+private:
+    int m_executed;
+    int m_lastId;
+    CHBSqlIntList m_ids;
+    int m_version;
+    int m_changes;
+    CHBString m_name;
+};
 
 class CHBSqlJobExecuteMultiTransaction : public CHBSqlJob {
 public:
@@ -289,4 +307,14 @@ int CHBSqlJobExecuteMultiTransaction::execute()
         sendError(CHBSqlResult(m_database->errorCode()), CHBString(m_database->errorMessage()));
     }
     return 1;
+}
+
+void CHBSqlJobExecuteMultiTransaction::sendError(const CHBSqlResult &result, const CHBString &message)
+{
+    CHBSqlJobExecuteMultiTransactionEvent(m_client, m_id, result, message, m_executed, m_changes, m_name).send();
+}
+
+void CHBSqlJobExecuteMultiTransaction::sendResult()
+{
+    CHBSqlJobExecuteMultiTransactionEvent(m_client, m_id, m_lastId, m_ids, m_executed, m_version, m_changes, m_name).send();
 }

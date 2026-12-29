@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN26CHBSqlJobExecuteBatchEventC1EiiRK12CHBSqlResultRK9CHBStringi=0x0831ef88 _ZTV26CHBSqlJobExecuteBatchEvent=0x09488494 _ZN21CHBSqlJobExecuteBatchC1EiiP14CHBSqlDatabaseRK9CHBStringRK16CHBSqlStringListiS4_i=0x0831f1ec _ZTV21CHBSqlJobExecuteBatch=0x094884c0 */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN26CHBSqlJobExecuteBatchEventC1EiiRK12CHBSqlResultRK9CHBStringi=0x0831ef88 _ZTV26CHBSqlJobExecuteBatchEvent=0x09488494 _ZN21CHBSqlJobExecuteBatchC1EiiP14CHBSqlDatabaseRK9CHBStringRK16CHBSqlStringListiS4_i=0x0831f1ec _ZTV21CHBSqlJobExecuteBatch=0x094884c0 _ZN26CHBSqlJobExecuteBatchEventD1Ev=0x0831f01c _ZN21CHBSqlJobExecuteBatch9sendErrorERK12CHBSqlResultRK9CHBString=0x0831f360 _ZN21CHBSqlJobExecuteBatch10sendResultEv=0x0831f3a4 _ZN26CHBSqlJobExecuteBatchEventC1Eiii=0x0831ef2c */
 #pragma interface
 
 #include "CHBSqlJob.h"
@@ -8,8 +8,10 @@ extern const char noPrefix[] __asm__("d_0948851c");
 
 class CHBSqlJobExecuteBatchEvent : public CHBSqlJobEvent {
 public:
+    CHBSqlJobExecuteBatchEvent(int client, int id, int count);
     CHBSqlJobExecuteBatchEvent(int client, int id, const CHBSqlResult &result, const CHBString &message, int count);
     virtual ~CHBSqlJobExecuteBatchEvent();
+    void send() const __asm__("FUN_0831f340");
 
 private:
     int m_count;
@@ -66,4 +68,14 @@ int CHBSqlJobExecuteBatch::execute()
         sendError(CHBSqlResult(m_database->errorCode()), CHBString(m_database->errorMessage()));
     }
     return 1;
+}
+
+void CHBSqlJobExecuteBatch::sendError(const CHBSqlResult &result, const CHBString &message)
+{
+    CHBSqlJobExecuteBatchEvent(m_client, m_id, result, message, m_count).send();
+}
+
+void CHBSqlJobExecuteBatch::sendResult()
+{
+    CHBSqlJobExecuteBatchEvent(m_client, m_id, m_count).send();
 }

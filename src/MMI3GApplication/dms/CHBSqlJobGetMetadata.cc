@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN14CHBSqlMetadataC1Ev=0x08324444 __movstrSI12_i4=0x0804d180 _ZN14CHBSqlJobEventC2ERKS_=0x083180ec _ZN25CHBSqlJobGetMetadataEventC1EiiRK14CHBSqlMetadata=0x08319bb8 _ZN25CHBSqlJobGetMetadataEventC1ERKS_=0x08319e6c _ZTV25CHBSqlJobGetMetadataEvent=0x09487d6c */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN14CHBSqlMetadataC1Ev=0x08324444 __movstrSI12_i4=0x0804d180 _ZN14CHBSqlJobEventC2ERKS_=0x083180ec _ZN25CHBSqlJobGetMetadataEventC1EiiRK14CHBSqlMetadata=0x08319bb8 _ZN25CHBSqlJobGetMetadataEventC1ERKS_=0x08319e6c _ZTV25CHBSqlJobGetMetadataEvent=0x09487d6c _ZN25CHBSqlJobGetMetadataEventD1Ev=0x08319cbc _ZN20CHBSqlJobGetMetadata10sendResultERK14CHBSqlMetadata=0x08319f9c */
 #pragma interface
 
 #include "CHBSqlJob.h"
@@ -9,6 +9,7 @@ public:
     CHBSqlJobGetMetadataEvent(int client, int id, const CHBSqlMetadata &metadata);
     CHBSqlJobGetMetadataEvent(const CHBSqlJobGetMetadataEvent &event);
     virtual ~CHBSqlJobGetMetadataEvent();
+    void send() const __asm__("FUN_08319f3c");
 
 private:
     CHBSqlMetadata m_metadata;
@@ -46,4 +47,9 @@ int CHBSqlJobGetMetadata::execute()
         sendError(CHBSqlResult(m_database->errorCode()), CHBString(m_database->errorMessage()));
     }
     return 1;
+}
+
+void CHBSqlJobGetMetadata::sendResult(const CHBSqlMetadata &metadata)
+{
+    CHBSqlJobGetMetadataEvent(m_client, m_id, metadata).send();
 }

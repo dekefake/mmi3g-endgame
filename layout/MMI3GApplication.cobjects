@@ -12488,6 +12488,10 @@ split src/MMI3GApplication/nav/speechServer.cc
 split src/MMI3GApplication/nav/speechState.cc
 split src/MMI3GApplication/nav/streetNameText.cc
 split src/MMI3GApplication/nav/guidanceFlagTests.cc
+split src/MMI3GApplication/nav/CGSignPostItem_itemType.cc
+split src/MMI3GApplication/nav/CNavCountry_assign.cc
+split src/MMI3GApplication/nav/CNavLocation_append.cc
+split src/MMI3GApplication/nav/CNavRouteOption_stream.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
