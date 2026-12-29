@@ -13,6 +13,7 @@ struct CNavSemaphore {
 
 struct CSectionOptionsGrmMostMsgRouteInfo {
     CSectionOptionsGrmMostMsgRouteInfo();
+    int value_6() const __asm__("FUN_08ea0420");
     CSectionOptionsGrmMostMsgRouteInfoMember0 m_0;
     int m_pad1[1025];
     CNavSemaphore m_4104;
@@ -20,4 +21,9 @@ struct CSectionOptionsGrmMostMsgRouteInfo {
 
 CSectionOptionsGrmMostMsgRouteInfo::CSectionOptionsGrmMostMsgRouteInfo()
 {
+}
+
+int CSectionOptionsGrmMostMsgRouteInfo::value_6() const
+{
+    return 1;
 }

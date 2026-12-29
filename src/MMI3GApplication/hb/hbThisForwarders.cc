@@ -134,14 +134,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08439888");
 };
 
-class CHbBase_18 {
+class CNavGeoPosition {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08340678");
+    CNavGeoPosition &operator=(const CNavGeoPosition &other) __asm__("FUN_08340678");
 };
 
-class CHbForwarder_18 : public CHbBase_18 {
+class CHbForwarder_18 : public CNavGeoPosition {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_085cccac");
+    CNavGeoPosition &forward(const CNavGeoPosition &other) __asm__("FUN_085cccac");
 };
 
 class CHBStringOrder {
@@ -260,14 +260,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e7800c");
 };
 
-class CHbBase_30 {
+class CFieldHValue {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0907bc12");
+    CFieldHValue &operator=(const CFieldHValue &other) __asm__("FUN_0907bc12");
 };
 
-class CHbForwarder_34 : public CHbBase_30 {
+class CHbForwarder_34 : public CFieldHValue {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0907bc30");
+    CFieldHValue &forward(const CFieldHValue &other) __asm__("FUN_0907bc30");
 };
 
 class CHbBase_31 {
@@ -485,12 +485,12 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090e4c98");
 };
 
-class CNaviContainer_2 {
+class CAddressbookEntryData {
 public:
-    int construct(int b, int c, int d) __asm__("FUN_0856a454");
+    int copyFrom(int b) __asm__("FUN_0856a454");
 };
 
-class CHbForwarder_66 : public CNaviContainer_2 {
+class CHbForwarder_66 : public CAddressbookEntryData {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4cac");
 };
@@ -505,22 +505,22 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090e4d24");
 };
 
-class CHbForwarder_68 : public CNaviContainer_2 {
+class CHbForwarder_68 : public CAddressbookEntryData {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4d38");
 };
 
-class CHbForwarder_69 : public CNaviContainer_2 {
+class CHbForwarder_69 : public CAddressbookEntryData {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4d4c");
 };
 
-class CHbForwarder_70 : public CNaviContainer_2 {
+class CHbForwarder_70 : public CAddressbookEntryData {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4d60");
 };
 
-class CHbForwarder_71 : public CNaviContainer_2 {
+class CHbForwarder_71 : public CAddressbookEntryData {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4ea0");
 };
@@ -545,24 +545,24 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090e4f80");
 };
 
-class CHbBase_39 {
+class SDeviceData {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0918c5b8");
+    SDeviceData &operator=(SDeviceData &deviceData) __asm__("FUN_0918c5b8");
 };
 
-class CHbForwarder_77 : public CHbBase_39 {
+class CHbForwarder_77 : public SDeviceData {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0918c5e8");
+    SDeviceData &forward(SDeviceData &deviceData) __asm__("FUN_0918c5e8");
 };
 
-class CHbBase_40 {
+class CSyncRequest {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0918c662");
+    CSyncRequest &operator=(const CSyncRequest &request) __asm__("FUN_0918c662");
 };
 
-class CHbForwarder_78 : public CHbBase_40 {
+class CHbForwarder_78 : public CSyncRequest {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0918c68c");
+    CSyncRequest &forward(const CSyncRequest &request) __asm__("FUN_0918c68c");
 };
 
 class CHbBase_41 {
@@ -649,9 +649,9 @@ int CHbForwarder_17::forward(int b, int c, int d)
     return CHbBase_17::call(b, c, d);
 }
 
-int CHbForwarder_18::forward(int b, int c, int d)
+CNavGeoPosition &CHbForwarder_18::forward(const CNavGeoPosition &other)
 {
-    return CHbBase_18::call(b, c, d);
+    return CNavGeoPosition::operator=(other);
 }
 
 int CHbForwarder_19::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
@@ -729,9 +729,9 @@ int CHbForwarder_31::forward(int b, int c, int d)
     return CHbBase_27::call(b, c, d);
 }
 
-int CHbForwarder_34::forward(int b, int c, int d)
+CFieldHValue &CHbForwarder_34::forward(const CFieldHValue &other)
 {
-    return CHbBase_30::call(b, c, d);
+    return CFieldHValue::operator=(other);
 }
 
 int CHbForwarder_35::forward(int b, int c, int d)
@@ -861,7 +861,7 @@ int CHbForwarder_65::forward(int b, int c, int d)
 
 int CHbForwarder_66::forward(int b, int c, int d)
 {
-    return CNaviContainer_2::construct(b, c, d);
+    return CAddressbookEntryData::copyFrom(b);
 }
 
 int CHbForwarder_67::forward(int b, int c, int d)
@@ -871,22 +871,22 @@ int CHbForwarder_67::forward(int b, int c, int d)
 
 int CHbForwarder_68::forward(int b, int c, int d)
 {
-    return CNaviContainer_2::construct(b, c, d);
+    return CAddressbookEntryData::copyFrom(b);
 }
 
 int CHbForwarder_69::forward(int b, int c, int d)
 {
-    return CNaviContainer_2::construct(b, c, d);
+    return CAddressbookEntryData::copyFrom(b);
 }
 
 int CHbForwarder_70::forward(int b, int c, int d)
 {
-    return CNaviContainer_2::construct(b, c, d);
+    return CAddressbookEntryData::copyFrom(b);
 }
 
 int CHbForwarder_71::forward(int b, int c, int d)
 {
-    return CNaviContainer_2::construct(b, c, d);
+    return CAddressbookEntryData::copyFrom(b);
 }
 
 int CHbForwarder_72::forward(int b, int c, int d)
@@ -904,14 +904,14 @@ int CHbForwarder_74::forward(int b, int c, int d)
     return CHBStringList::construct(b, c, d);
 }
 
-int CHbForwarder_77::forward(int b, int c, int d)
+SDeviceData &CHbForwarder_77::forward(SDeviceData &deviceData)
 {
-    return CHbBase_39::call(b, c, d);
+    return SDeviceData::operator=(deviceData);
 }
 
-int CHbForwarder_78::forward(int b, int c, int d)
+CSyncRequest &CHbForwarder_78::forward(const CSyncRequest &request)
 {
-    return CHbBase_40::call(b, c, d);
+    return CSyncRequest::operator=(request);
 }
 
 int CHBMaskedAlphaStream::forward(int b, int c, int d)

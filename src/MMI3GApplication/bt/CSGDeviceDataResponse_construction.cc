@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11SBtRecord_5C1Ev=0x084ceeb0 _ZN11SDialUpModeC1Ev=0x08f7baec _ZN11StorageListC1Ev=0x084be93c _ZN16CGPRSContextListC1Ev=0x0849e810 _ZN19CEventRecord8Field3C1Ev=0x084beb80 _ZN19CEventRecord8Field4C1Ev=0x084bec3c _ZN19CEventRecord8Field5C1Ev=0x084cee98 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN21CSGDeviceDataRequest2C1ER14CHBInputStream=0x084d0b7c _ZN22CSGDeviceDataResponse2C1ER14CHBInputStream=0x084d0694 _ZN22CSGDeviceDataResponse2C1Ev=0x084cfcb8 _ZN32CSGTelephonyDeviceDialUpResponseC1ER15CHBOutputStream=0x084cbbcc */
+/* asmtree-syms: _ZN19CEventRecord8Field6C1Ev=0x084ceeb0 _ZN11SDialUpModeC1Ev=0x08f7baec _ZN11StorageListC1Ev=0x084be93c _ZN16CGPRSContextListC1Ev=0x0849e810 _ZN19CEventRecord8Field3C1Ev=0x084beb80 _ZN19CEventRecord8Field4C1Ev=0x084bec3c _ZN19CEventRecord8Field5C1Ev=0x084cee98 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN21CSGDeviceDataRequest2C1ER14CHBInputStream=0x084d0b7c _ZN22CSGDeviceDataResponse2C1ER14CHBInputStream=0x084d0694 _ZN22CSGDeviceDataResponse2C1Ev=0x084cfcb8 _ZN32CSGTelephonyDeviceDialUpResponseC1ER15CHBOutputStream=0x084cbbcc */
 #include "CHBString.h"
 
 class CHBOutputStream;
@@ -69,10 +69,10 @@ public:
     char m_data0[16];
 };
 
-class SBtRecord_5 {
+class CEventRecord8Field6 {
 public:
-    SBtRecord_5();
-    ~SBtRecord_5();
+    CEventRecord8Field6();
+    ~CEventRecord8Field6();
 
     char m_data0[16];
 };
@@ -93,7 +93,7 @@ public:
     CEventRecord8Field3 m_48;
     CEventRecord8Field4 m_64;
     CEventRecord8Field5 m_80;
-    SBtRecord_5 m_96;
+    CEventRecord8Field6 m_96;
     CPersistenceIntArray m_112;
     CPersistenceIntArray m_128;
 };

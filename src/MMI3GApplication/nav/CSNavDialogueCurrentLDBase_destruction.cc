@@ -15,9 +15,9 @@ public:
     char m_data0[4];
 };
 
-class CNavNosibForwarder_36 {
+class CSNavDialogueCurrentLDBaseMember44 {
 public:
-    void forward() __asm__("FUN_08dc5e34");
+    void noop() __asm__("FUN_08dc5e34");
 
     char m_data0[8];
 };
@@ -36,9 +36,9 @@ public:
     char m_data0[4];
 };
 
-class CNavNosibForwarder_10 {
+class CSNavDialoguePositionBase {
 public:
-    void forward3() __asm__("FUN_08db8678");
+    void forward7() __asm__("FUN_08db8678");
 
     char m_data0[8];
 };
@@ -57,10 +57,10 @@ public:
     CNavNosibForwarder_21 m_0;
     CNavNosibForwarder_21 m_8;
     CNavNosibForwarder_21 m_16;
-    CNavNosibForwarder_10 m_24;
+    CSNavDialoguePositionBase m_24;
     CSNavHmiTriggerBase m_32;
     CNavNosibForwarder_25 m_36;
-    CNavNosibForwarder_36 m_44;
+    CSNavDialogueCurrentLDBaseMember44 m_44;
     CGSNavAppAccessData m_52;
     CGSNavFileData m_56;
 };
@@ -69,10 +69,10 @@ CSNavDialogueCurrentLDBase::~CSNavDialogueCurrentLDBase()
 {
     m_56.reset0();
     m_52.reset02();
-    m_44.forward();
+    m_44.noop();
     m_36.forward2();
     m_32.noop();
-    m_24.forward3();
+    m_24.forward7();
     m_16.forward4();
     m_8.forward4();
     m_0.forward4();

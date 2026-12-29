@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10SFufRecordC1Ev=0x08e5b1d8 _ZN12SFufRecord_3C1Ev=0x08e6266c _ZN12SFufRecord_4C1Ev=0x08e62f08 _ZN12SFufRecord_5C1Ev=0x08e6557e _ZN13SFufPairEntryC1ERKiS1_=0x08e65644 _ZN12SFufRecord_8C1Ev=0x08e6c330 _ZN15SFufPairEntry_5C1ERKiS1_=0x08e6edc4 _ZN15SFufPairEntry_6C1ERKiS1_=0x08e6f238 _ZN18SFufShortPairEntryC1ERKsRKi=0x08e6f3de _ZN13SFufRecord_10C1Ev=0x08e76a04 _ZN15SFufPairEntry_8C1ERKiS1_=0x08e772c0 _ZN13SFufRecord_11C1Ev=0x08e77bd8 _ZN15SFufPairEntry_9C1ERKiS1_=0x08e77f90 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CFufInitObjC1Ev=0x09244d48 */
+/* asmtree-syms: _ZN10SFufRecordC1Ev=0x08e5b1d8 _ZN12SFufRecord_3C1Ev=0x08e6266c _ZN12SFufRecord_5C1Ev=0x08e6557e _ZN13SFufPairEntryC1ERKiS1_=0x08e65644 _ZN12SFufRecord_8C1Ev=0x08e6c330 _ZN15SFufPairEntry_5C1ERKiS1_=0x08e6edc4 _ZN15SFufPairEntry_6C1ERKiS1_=0x08e6f238 _ZN18SFufShortPairEntryC1ERKsRKi=0x08e6f3de _ZN13SFufRecord_10C1Ev=0x08e76a04 _ZN15SFufPairEntry_8C1ERKiS1_=0x08e772c0 _ZN13SFufRecord_11C1Ev=0x08e77bd8 _ZN15SFufPairEntry_9C1ERKiS1_=0x08e77f90 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CFufInitObjC1Ev=0x09244d48 */
 
 struct SFufRecord {
     SFufRecord();
@@ -11,15 +11,6 @@ struct SFufRecord {
 
 struct SFufRecord_3 {
     SFufRecord_3();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SFufRecord_4 {
-    SFufRecord_4();
 
     int m_0;
     int m_4;
@@ -115,10 +106,6 @@ SFufRecord::SFufRecord() : m_0(0), m_4(0), m_8(0)
 }
 
 SFufRecord_3::SFufRecord_3() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SFufRecord_4::SFufRecord_4() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }
 

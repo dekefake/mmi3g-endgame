@@ -10,21 +10,21 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08736828");
 };
 
-class CEngBase_2 {
+class SCradleDiagnoseStubValueA {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091996d2");
+    SCradleDiagnoseStubValueA &operator=(const SCradleDiagnoseStubValueA &other) __asm__("FUN_091996d2");
 };
 
-class CEngForwarder_2 : public CEngBase_2 {
+class CEngForwarder_2 : public SCradleDiagnoseStubValueA {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091996fc");
+    SCradleDiagnoseStubValueA &forward(const SCradleDiagnoseStubValueA &other) __asm__("FUN_091996fc");
 };
 int CEngForwarder::forward(int b, int c, int d)
 {
     return CEngBase::call(b, c, d);
 }
 
-int CEngForwarder_2::forward(int b, int c, int d)
+SCradleDiagnoseStubValueA &CEngForwarder_2::forward(const SCradleDiagnoseStubValueA &other)
 {
-    return CEngBase_2::call(b, c, d);
+    return SCradleDiagnoseStubValueA::operator=(other);
 }

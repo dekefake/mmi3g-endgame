@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN14CNavStringListC1Ev=0x080642b0 _ZN17CBrowserInitObj_4C1Ev=0x083bfc54 _ZN17CBrowserInitObj_5C1Ev=0x083bfc74 _ZN17CBrowserInitObj_6C1Ev=0x083bfc94 _ZN17CBrowserInitObj_7C1Ev=0x083bfcb4 _ZN18CHBFontManagerItemC1Ev=0x083c691c _ZN21CHBFontFusionProviderC1Ev=0x083bfcd4 _ZN5SDataC1Ev=0x083c681c _ZTV18CHBFontManagerItem=0x094f4af8 _ZTV21CHBFontFusionProvider=0x094f1fd8 */
+/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN14CNavStringListC1Ev=0x080642b0 _ZN29CHBFontFusionProviderMember52C1Ev=0x083bfc54 _ZN29CHBFontFusionProviderMember68C1Ev=0x083bfc74 _ZN29CHBFontFusionProviderMember84C1Ev=0x083bfc94 _ZN30CHBFontFusionProviderMember100C1Ev=0x083bfcb4 _ZN18CHBFontManagerItemC1Ev=0x083c691c _ZN21CHBFontFusionProviderC1Ev=0x083bfcd4 _ZN5SDataC1Ev=0x083c681c _ZTV18CHBFontManagerItem=0x094f4af8 _ZTV21CHBFontFusionProvider=0x094f1fd8 */
 #pragma interface
 
 class CNavStringList {
@@ -18,34 +18,34 @@ public:
     char m_data0[16];
 };
 
-class CBrowserInitObj_4 {
+class CHBFontFusionProviderMember52 {
 public:
-    CBrowserInitObj_4();
-    ~CBrowserInitObj_4();
+    CHBFontFusionProviderMember52();
+    ~CHBFontFusionProviderMember52();
 
     char m_data0[16];
 };
 
-class CBrowserInitObj_5 {
+class CHBFontFusionProviderMember68 {
 public:
-    CBrowserInitObj_5();
-    ~CBrowserInitObj_5();
+    CHBFontFusionProviderMember68();
+    ~CHBFontFusionProviderMember68();
 
     char m_data0[16];
 };
 
-class CBrowserInitObj_6 {
+class CHBFontFusionProviderMember84 {
 public:
-    CBrowserInitObj_6();
-    ~CBrowserInitObj_6();
+    CHBFontFusionProviderMember84();
+    ~CHBFontFusionProviderMember84();
 
     char m_data0[16];
 };
 
-class CBrowserInitObj_7 {
+class CHBFontFusionProviderMember100 {
 public:
-    CBrowserInitObj_7();
-    ~CBrowserInitObj_7();
+    CHBFontFusionProviderMember100();
+    ~CHBFontFusionProviderMember100();
 
     char m_data0[16];
 };
@@ -61,10 +61,10 @@ public:
     int m_40;
     int m_44;
     int m_48;
-    CBrowserInitObj_4 m_52;
-    CBrowserInitObj_5 m_68;
-    CBrowserInitObj_6 m_84;
-    CBrowserInitObj_7 m_100;
+    CHBFontFusionProviderMember52 m_52;
+    CHBFontFusionProviderMember68 m_68;
+    CHBFontFusionProviderMember84 m_84;
+    CHBFontFusionProviderMember100 m_100;
     CBthsIntList m_116;
     int m_132;
 };

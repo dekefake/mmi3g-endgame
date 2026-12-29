@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CNCMv2WrapThrC1Eiii=0x08e88b70 _ZN13SNavRecord_19C1Ev=0x08e91458 _ZN14TCdmFileHandleC1ERK14SCdmFileHandle=0x08e8c598 _ZN20CNavCoreWorkerThreadC2Ev=0x08e88824 _ZN21TCdmDirectoryIteratorC1ERK21SCdmDirectoryIterator=0x08e8c540 _ZN23TCdmDirectoryPositionerC1EPv=0x08e8c4b0 _ZN7CCdmRIMC1Ev=0x08e8ccac _ZN9CHBStringC1Ei=0x08078040 _ZTV13CNCMv2WrapThr=0x09875f2c _ZTV14TCdmFileHandle=0x098774c4 _ZTV21TCdmDirectoryIterator=0x098774b4 _ZTV23TCdmDirectoryPositioner=0x098774d4 memcpy=0x08049910 memset=0x0804b7cc */
+/* asmtree-syms: _ZN13CNCMv2WrapThrC1Eiii=0x08e88b70 _ZN15CCdmRIMMember12C1Ev=0x08e91458 _ZN14TCdmFileHandleC1ERK14SCdmFileHandle=0x08e8c598 _ZN20CNavCoreWorkerThreadC2Ev=0x08e88824 _ZN21TCdmDirectoryIteratorC1ERK21SCdmDirectoryIterator=0x08e8c540 _ZN23TCdmDirectoryPositionerC1EPv=0x08e8c4b0 _ZN7CCdmRIMC1Ev=0x08e8ccac _ZN9CHBStringC1Ei=0x08078040 _ZTV13CNCMv2WrapThr=0x09875f2c _ZTV14TCdmFileHandle=0x098774c4 _ZTV21TCdmDirectoryIterator=0x098774b4 _ZTV23TCdmDirectoryPositioner=0x098774d4 memcpy=0x08049910 memset=0x0804b7cc */
 #pragma interface
 
 class SCdmDirectoryIterator;
@@ -63,10 +63,10 @@ public:
     char m_4[20];
 };
 
-class SNavRecord_19 {
+class CCdmRIMMember12 {
 public:
-    SNavRecord_19();
-    ~SNavRecord_19();
+    CCdmRIMMember12();
+    ~CCdmRIMMember12();
 
     char m_data0[8];
 };
@@ -78,7 +78,7 @@ public:
     int m_0;
     int m_4;
     int m_8;
-    SNavRecord_19 m_12;
+    CCdmRIMMember12 m_12;
     int m_20;
     int m_24;
     int m_28;

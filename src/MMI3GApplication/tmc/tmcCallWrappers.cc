@@ -10,12 +10,12 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_0824d4c8");
 };
 
-class CTmcService_4 {
+class CTmcMessageStore {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08d65468");
+    int collect(int b) __asm__("FUN_08d65468");
 };
 
-class CTmcWrap_2 : public CTmcService_4 {
+class CTmcWrap_2 : public CTmcMessageStore {
 public:
     int call(int unused, int c, int d) __asm__("FUN_0825d2c0");
 };
@@ -24,12 +24,12 @@ int calleeTmc(int a, int b, int c, int d) __asm__("FUN_08260280");
 int wrapTmc(int unused, int b, int c, int d) __asm__("FUN_08260304");
 int calleeTmc_2(int a, int b, int c, int d) __asm__("FUN_08260280");
 int wrapTmc_2(int unused, int b, int c, int d) __asm__("FUN_0826031c");
-class CTmcService_6 {
+class CJobSemaphore {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e85ad8");
+    int post() __asm__("FUN_08e85ad8");
 };
 
-extern CTmcService_6 g_CTmcService_6 __asm__("d_09c909a4");
+extern CJobSemaphore g_CTmcService_6 __asm__("d_09c909a4");
 int forwardCTmcService_6(void *unused, int b, int c, int d) __asm__("FUN_08261294");
 int calleeTmc_3(int a, int b, int c, int d) __asm__("FUN_082620fc");
 int wrapTmc_3(int unused, int b, int c, int d) __asm__("FUN_08263f84");
@@ -42,7 +42,7 @@ int CTmcWrap::call(int unused, int c, int d)
 
 int CTmcWrap_2::call(int unused, int c, int d)
 {
-    return CTmcService_4::invoke(1, c, d);
+    return CTmcMessageStore::collect(1);
 }
 
 int wrapTmc(int unused, int b, int c, int d)
@@ -57,7 +57,7 @@ int wrapTmc_2(int unused, int b, int c, int d)
 
 int forwardCTmcService_6(void *unused, int b, int c, int d)
 {
-    return g_CTmcService_6.invoke(b, c, d);
+    return g_CTmcService_6.post();
 }
 
 int wrapTmc_3(int unused, int b, int c, int d)

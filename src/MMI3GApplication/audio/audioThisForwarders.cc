@@ -60,34 +60,34 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090d4218");
 };
 
-class CAudioBase_6 {
+class Attribute12 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091a9f8c");
+    Attribute12 &operator=(const Attribute12 &other) __asm__("FUN_091a9f8c");
 };
 
-class CAudioForwarder_17 : public CAudioBase_6 {
+class CAudioForwarder_17 : public Attribute12 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091a9fac");
+    Attribute12 &forward(const Attribute12 &other) __asm__("FUN_091a9fac");
 };
 
-class CAudioBase_7 {
+class Attribute100 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091aa286");
+    Attribute100 &operator=(const Attribute100 &other) __asm__("FUN_091aa286");
 };
 
-class CAudioForwarder_18 : public CAudioBase_7 {
+class CAudioForwarder_18 : public Attribute100 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091aa2a8");
+    Attribute100 &forward(const Attribute100 &other) __asm__("FUN_091aa2a8");
 };
 
-class CAudioBase_8 {
+class Attribute184 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091aa362");
+    Attribute184 &operator=(const Attribute184 &other) __asm__("FUN_091aa362");
 };
 
-class CAudioForwarder_19 : public CAudioBase_8 {
+class CAudioForwarder_19 : public Attribute184 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091aa394");
+    Attribute184 &forward(const Attribute184 &other) __asm__("FUN_091aa394");
 };
 int CAudioForwarder::forward(int b, int c, int d)
 {
@@ -119,17 +119,17 @@ int CAudioForwarder_15::forward(int b, int c, int d)
     return Attribute128::construct(b, c, d);
 }
 
-int CAudioForwarder_17::forward(int b, int c, int d)
+Attribute12 &CAudioForwarder_17::forward(const Attribute12 &other)
 {
-    return CAudioBase_6::call(b, c, d);
+    return Attribute12::operator=(other);
 }
 
-int CAudioForwarder_18::forward(int b, int c, int d)
+Attribute100 &CAudioForwarder_18::forward(const Attribute100 &other)
 {
-    return CAudioBase_7::call(b, c, d);
+    return Attribute100::operator=(other);
 }
 
-int CAudioForwarder_19::forward(int b, int c, int d)
+Attribute184 &CAudioForwarder_19::forward(const Attribute184 &other)
 {
-    return CAudioBase_8::call(b, c, d);
+    return Attribute184::operator=(other);
 }

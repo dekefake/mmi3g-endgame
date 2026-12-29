@@ -36,6 +36,7 @@ class CTrailMetaInfo {
 public:
     const SMetaInfoData *data() const __asm__("FUN_0820cca8");
     bool assign(const CTrailText &text) __asm__("FUN_0820cd18");
+    int value_5() const __asm__("FUN_08ea0364");
 };
 
 struct SWayPoint {

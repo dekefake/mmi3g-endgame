@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CHbForwarder_21C1Ev=0x090d81e4 _ZN15CHbForwarder_54C1Ev=0x090d80d8 _ZN15CHbForwarder_55C1Ev=0x090e3c24 _ZN15CHbForwarder_56C1Ev=0x090e3c38 _ZN15CHbForwarder_57C1Ev=0x090e3c4c _ZN15CHbForwarder_58C1Ev=0x090e3c60 _ZN15CHbForwarder_59C1Ev=0x090e3c74 _ZN15CHbForwarder_60C1Ev=0x090e3d38 _ZN15CHbForwarder_61C1Ev=0x090e3d4c _ZN15CHbForwarder_62C1Ev=0x090e3d60 _ZN15CHbForwarder_63C1Ev=0x090e3dd0 _ZN15CHbForwarder_64C1Ev=0x090e3e58 _ZN16SHbStringHolder5C1Ev=0x090d80ec _ZN16SHbStringHolder6C1Ev=0x090d8104 _ZN16SHbStringHolder7C1Ev=0x090d811c _ZN16SHbStringHolder8C1Ev=0x090d81b4 _ZN16SHbStringHolder9C1Ev=0x090d81cc _ZN17SHbStringHolder10C1Ev=0x090d81fc _ZN17SHbStringHolder11C1Ev=0x090d8214 _ZN17SHbStringHolder12C1Ev=0x090d822c _ZN17SHbStringHolder13C1Ev=0x090d8244 _ZN17SHbStringHolder14C1Ev=0x090d825c _ZN17SHbStringHolder15C1Ev=0x090d8274 _ZN17SHbStringHolder16C1Ev=0x090d828c _ZN17SHbStringHolder17C1Ev=0x090d82a4 _ZN17SHbStringHolder18C1Ev=0x090d82bc _ZN21CSPHNavigationSAReplyC1Ev=0x090e3d74 _ZN23CSPHNavigationSAMessageC1Ev=0x090e3cdc _ZN23CSPHNavigationSARequestC1Ev=0x090e3b80 _ZN24CSPHNavigationSARequest2C1Ev=0x090e3bd0 _ZN24CSPHNavigationSARequest3C1Ev=0x090e3c88 _ZN24CSPHNavigationSARequest4C1Ev=0x090e3e6c _ZN5SDataC1Ev=0x090e3dfc _ZN6SData2C1Ev=0x090d8134 _ZN6SData3C1Ev=0x090d8174 _ZN7CFieldCC1Ev=0x085cee00 */
+/* asmtree-syms: _ZN33CSPHNavigationSARequestMember1868C1Ev=0x090d81e4 _ZN15CHbForwarder_54C1Ev=0x090d80d8 _ZN15CHbForwarder_55C1Ev=0x090e3c24 _ZN15CHbForwarder_56C1Ev=0x090e3c38 _ZN15CHbForwarder_57C1Ev=0x090e3c4c _ZN15CHbForwarder_58C1Ev=0x090e3c60 _ZN15CHbForwarder_59C1Ev=0x090e3c74 _ZN15CHbForwarder_60C1Ev=0x090e3d38 _ZN15CHbForwarder_61C1Ev=0x090e3d4c _ZN15CHbForwarder_62C1Ev=0x090e3d60 _ZN33CSPHNavigationSARequestMember1636C1Ev=0x090e3dd0 _ZN33CSPHNavigationSARequestMember2228C1Ev=0x090e3e58 _ZN16SHbStringHolder5C1Ev=0x090d80ec _ZN16SHbStringHolder6C1Ev=0x090d8104 _ZN16SHbStringHolder7C1Ev=0x090d811c _ZN16SHbStringHolder8C1Ev=0x090d81b4 _ZN16SHbStringHolder9C1Ev=0x090d81cc _ZN17SHbStringHolder10C1Ev=0x090d81fc _ZN17SHbStringHolder11C1Ev=0x090d8214 _ZN17SHbStringHolder12C1Ev=0x090d822c _ZN17SHbStringHolder13C1Ev=0x090d8244 _ZN17SHbStringHolder14C1Ev=0x090d825c _ZN17SHbStringHolder15C1Ev=0x090d8274 _ZN17SHbStringHolder16C1Ev=0x090d828c _ZN17SHbStringHolder17C1Ev=0x090d82a4 _ZN17SHbStringHolder18C1Ev=0x090d82bc _ZN21CSPHNavigationSAReplyC1Ev=0x090e3d74 _ZN23CSPHNavigationSAMessageC1Ev=0x090e3cdc _ZN23CSPHNavigationSARequestC1Ev=0x090e3b80 _ZN24CSPHNavigationSARequest2C1Ev=0x090e3bd0 _ZN24CSPHNavigationSARequest3C1Ev=0x090e3c88 _ZN24CSPHNavigationSARequest4C1Ev=0x090e3e6c _ZN5SDataC1Ev=0x090e3dfc _ZN6SData2C1Ev=0x090d8134 _ZN6SData3C1Ev=0x090d8174 _ZN7CFieldCC1Ev=0x085cee00 */
 
 class CSPHNavigationSARequest {
 public:
@@ -169,10 +169,10 @@ public:
     char m_data0[148];
 };
 
-class CHbForwarder_63 {
+class CSPHNavigationSARequestMember1636 {
 public:
-    CHbForwarder_63();
-    ~CHbForwarder_63();
+    CSPHNavigationSARequestMember1636();
+    ~CSPHNavigationSARequestMember1636();
 
     char m_data0[84];
 };
@@ -185,10 +185,10 @@ public:
     char m_data0[148];
 };
 
-class CHbForwarder_21 {
+class CSPHNavigationSARequestMember1868 {
 public:
-    CHbForwarder_21();
-    ~CHbForwarder_21();
+    CSPHNavigationSARequestMember1868();
+    ~CSPHNavigationSARequestMember1868();
 
     char m_data0[348];
 };
@@ -201,10 +201,10 @@ public:
     char m_data0[12];
 };
 
-class CHbForwarder_64 {
+class CSPHNavigationSARequestMember2228 {
 public:
-    CHbForwarder_64();
-    ~CHbForwarder_64();
+    CSPHNavigationSARequestMember2228();
+    ~CSPHNavigationSARequestMember2228();
 
     char m_data0[28];
 };
@@ -308,11 +308,11 @@ public:
     SHbStringHolder9 m_1364;
     CHbForwarder_59 m_1384;
     CHbForwarder_61 m_1488;
-    CHbForwarder_63 m_1636;
+    CSPHNavigationSARequestMember1636 m_1636;
     CHbForwarder_62 m_1720;
-    CHbForwarder_21 m_1868;
+    CSPHNavigationSARequestMember1868 m_1868;
     SHbStringHolder10 m_2216;
-    CHbForwarder_64 m_2228;
+    CSPHNavigationSARequestMember2228 m_2228;
     SHbStringHolder11 m_2256;
     SHbStringHolder12 m_2260;
     CFieldC m_2280;

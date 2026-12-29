@@ -1646,11 +1646,6 @@ private:
     int m_20;
 };
 
-class SNavData_95 {
-public:
-    int value() const __asm__("FUN_082ecd50");
-};
-
 class CRGLaneSignData {
 public:
     void reset0() __asm__("FUN_082ed144");
@@ -1667,8 +1662,6 @@ private:
 
 class SNavData_97 {
 public:
-    int reset1216() __asm__("FUN_082ede72");
-    int reset404() __asm__("FUN_082ede88");
     int get404() const __asm__("FUN_082edfdc");
 
 private:
@@ -2079,14 +2072,6 @@ private:
 class SNavStringHolder9 {
 public:
     void reset0() __asm__("FUN_08db8a5e");
-
-private:
-    int m_0;
-};
-
-class CNavInitObj_29 {
-public:
-    void reset0() __asm__("FUN_08dbf088");
 
 private:
     int m_0;
@@ -2513,11 +2498,8 @@ public:
 class SNavData_145 {
 public:
     int value() const __asm__("FUN_08e9fd7c");
-    int value_2() const __asm__("FUN_08e9ff50");
     int value_3() const __asm__("FUN_08ea011c");
     int value_4() const __asm__("FUN_08ea023c");
-    int value_5() const __asm__("FUN_08ea0364");
-    int value_6() const __asm__("FUN_08ea0420");
 };
 
 class CSisNotification {
@@ -2554,7 +2536,6 @@ public:
 
 class SNavData_151 {
 public:
-    int value() const __asm__("FUN_08eb3adc");
     int value_2() const __asm__("FUN_08eb3bc4");
     int value_3() const __asm__("FUN_08eb3c38");
     int value_4() const __asm__("FUN_08eb3c70");
@@ -4511,11 +4492,6 @@ int CRGJunctionArms8Data::get20() const
     return m_20;
 }
 
-int SNavData_95::value() const
-{
-    return 16;
-}
-
 void CRGLaneSignData::reset0()
 {
     m_0 = 0;
@@ -4529,18 +4505,6 @@ void *CRGLaneSignData::addr212()
 void *CRGLaneSignData::addr220()
 {
     return &m_220;
-}
-
-int SNavData_97::reset1216()
-{
-    m_1216 = 0;
-    return 1216;
-}
-
-int SNavData_97::reset404()
-{
-    m_404 = 0;
-    return 404;
 }
 
 int SNavData_97::get404() const
@@ -4889,11 +4853,6 @@ void SNavStringHolder8::reset0()
 }
 
 void SNavStringHolder9::reset0()
-{
-    m_0 = 0;
-}
-
-void CNavInitObj_29::reset0()
 {
     m_0 = 0;
 }
@@ -5272,11 +5231,6 @@ int SNavData_145::value() const
     return 6;
 }
 
-int SNavData_145::value_2() const
-{
-    return 18;
-}
-
 int SNavData_145::value_3() const
 {
     return 21;
@@ -5285,16 +5239,6 @@ int SNavData_145::value_3() const
 int SNavData_145::value_4() const
 {
     return 16;
-}
-
-int SNavData_145::value_5() const
-{
-    return 21;
-}
-
-int SNavData_145::value_6() const
-{
-    return 1;
 }
 
 int CSisNotification::get0() const
@@ -5339,11 +5283,6 @@ int SNavData_149::value_5() const
 
 void SNavData_150::noop()
 {
-}
-
-int SNavData_151::value() const
-{
-    return 0;
 }
 
 int SNavData_151::value_2() const

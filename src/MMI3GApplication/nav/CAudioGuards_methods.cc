@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CLaneSetDataC1Ev=0x082bc648 _ZN12CSpeechStateC1Ev=0x082bb8e4 _ZN13SNavRecord_11C1Ev=0x082e9dbc _ZN15CLaneSetObject3C1Ev=0x082be0d4 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CManeuverOptionsC1Ev=0x082a4ed8 _ZN19CLaneSetObject2BaseC1Ev=0x082be154 _ZN21CSpeechRequestObject4C1EP6SData3i=0x082bb678 _ZN6SData8C2Ev=0x082bb608 _ZTV19CLaneSetObject2Base=0x09466cf4 _ZTV21CSpeechRequestObject4=0x094668a0 */
+/* asmtree-syms: _ZN12CLaneSetDataC1Ev=0x082bc648 _ZN12CSpeechStateC1Ev=0x082bb8e4 _ZN28CLaneSetObject2BaseMember696C1Ev=0x082e9dbc _ZN15CLaneSetObject3C1Ev=0x082be0d4 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CManeuverOptionsC1Ev=0x082a4ed8 _ZN19CLaneSetObject2BaseC1Ev=0x082be154 _ZN21CSpeechRequestObject4C1EP6SData3i=0x082bb678 _ZN6SData8C2Ev=0x082bb608 _ZTV19CLaneSetObject2Base=0x09466cf4 _ZTV21CSpeechRequestObject4=0x094668a0 */
 #pragma interface
 
 class SData3;
@@ -56,9 +56,9 @@ public:
     virtual int vf08();
 };
 
-class SNavState_30 {
+class CManeuverSlotMember696 {
 public:
-    void assign() __asm__("FUN_082e9dd2");
+    void reset() __asm__("FUN_082e9dd2");
 
     char m_data[4];
 };
@@ -78,7 +78,7 @@ public:
     SData9 m_4;
     short m_692;
     char m_unused694[2];
-    SNavState_30 m_696;
+    CManeuverSlotMember696 m_696;
 };
 
 class IManeuverScreen {
@@ -96,10 +96,10 @@ public:
     char m_data0[688];
 };
 
-class SNavRecord_11 {
+class CLaneSetObject2BaseMember696 {
 public:
-    SNavRecord_11();
-    ~SNavRecord_11();
+    CLaneSetObject2BaseMember696();
+    ~CLaneSetObject2BaseMember696();
 
     char m_data0[12];
 };
@@ -119,7 +119,7 @@ public:
     CLaneSetObject3 m_4;
     short m_692;
     char m_unused694[2];
-    SNavRecord_11 m_696;
+    CLaneSetObject2BaseMember696 m_696;
     CManeuverOptions m_708;
 };
 
@@ -267,7 +267,7 @@ CLaneSetData::CLaneSetData()
 
 int CManeuverSlot::clear4()
 {
-    m_696.assign();
+    m_696.reset();
     m_4.update2();
     m_692 = 0;
     return 692;

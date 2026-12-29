@@ -102,21 +102,6 @@ private:
     CHRIGuidedTourSet m_target;
 };
 
-class CNavTarget_8 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082282ac");
-    char m_0;
-};
-
-class CNavForwarder_8 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082283cc");
-
-private:
-    int m_pad[10];
-    CNavTarget_8 m_target;
-};
-
 class CWaySigns {
 public:
     void set(int x, int y, int z) __asm__("FUN_0822973a");
@@ -235,19 +220,20 @@ private:
     SotInitBuffer m_target;
 };
 
-class CNavTarget_17 {
+class CTmcWayListenerMember1008 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbc3c");
+    int get4() const __asm__("FUN_082bbc3c");
+
     char m_0;
 };
 
 class CNavForwarder_17 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbe4c");
+    int invoke() __asm__("FUN_082bbe4c");
 
 private:
     int m_pad[252];
-    CNavTarget_17 m_target;
+    CTmcWayListenerMember1008 m_target;
 };
 
 class CRouteWay {
@@ -433,11 +419,6 @@ void CNavForwarder_7::invoke(const CHRISegmentId &id, int selection, CDestinatio
     m_target.destinations(id, selection, message);
 }
 
-int CNavForwarder_8::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 void CNavForwarder_9::invoke(int x, int y, int z)
 {
     m_target.set(x, y, z);
@@ -478,9 +459,9 @@ void SotNavigation_2::invoke(const void *source)
     m_target.initFrom(source);
 }
 
-int CNavForwarder_17::invoke(int b, int c, int d)
+int CNavForwarder_17::invoke()
 {
-    return m_target.invoke(b, c, d);
+    return m_target.get4();
 }
 
 int CNavForwarder_18::invoke()

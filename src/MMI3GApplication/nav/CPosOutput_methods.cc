@@ -64,9 +64,9 @@ public:
     void sortFalts(int falts, int amount, int size, int value) __asm__("FUN_08ee52f8");
 };
 
-class SNavData_164 {
+class CISPosMainObjMember6508 {
 public:
-    int getValue() __asm__("FUN_08ee2260");
+    int value() __asm__("FUN_08ee2260");
 
     char m_data[4];
 };
@@ -74,7 +74,7 @@ public:
 class SData6 {
 public:
     char m_unused0[6508];
-    SNavData_164 m_6508;
+    CISPosMainObjMember6508 m_6508;
 };
 
 class CISPosFaltKlmnRangeCleanup {
@@ -221,7 +221,7 @@ CPosOutput::CPosOutput()
 
 void CPosOutput::prepare()
 {
-    rgTrace(&g_data, s_sOPINITLu, getPosition(this)->m_6508.getValue());
+    rgTrace(&g_data, s_sOPINITLu, getPosition(this)->m_6508.value());
     rgTrace(&g_data, s_sOPVERSIONS, getSobVersion());
 }
 

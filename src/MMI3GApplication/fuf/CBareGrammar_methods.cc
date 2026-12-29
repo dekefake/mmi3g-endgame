@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CNavBase21C1Ev=0x08e63da0 _ZN10CValueListC1Ei=0x08e6654c _ZN11CFeatureRefC1ERKS_=0x08e5e69c _ZN12CAddPathCmdAC1EiP11CFeatureRef=0x08e62dcc _ZN12CFeatureTextC1Ei=0x08e773a0 _ZN12SFufRecord_7C1Ev=0x08e663f8 _ZN12SPathCursor2C1Ei=0x08e66448 _ZN14CFufObjectSubBC2Ev=0x08e667a0 _ZN15CFufFeatureNodeC2Ev=0x08e62ec4 _ZN16CPatternNodeItemC1Ei=0x08e667d8 _ZN20CPatternPathListBaseC2Ev=0x08e62d18 _ZTV10CNavBase21=0x0986d9fc _ZTV12CAddPathCmdA=0x0986dd34 _ZTV16CPatternNodeItem=0x0986e344 */
+/* asmtree-syms: _ZN10CNavBase21C1Ev=0x08e63da0 _ZN10CValueListC1Ei=0x08e6654c _ZN11CFeatureRefC1ERKS_=0x08e5e69c _ZN12CAddPathCmdAC1EiP11CFeatureRef=0x08e62dcc _ZN12CFeatureTextC1Ei=0x08e773a0 _ZN9CSetNodesC1Ev=0x08e663f8 _ZN12SPathCursor2C1Ei=0x08e66448 _ZN14CFufObjectSubBC2Ev=0x08e667a0 _ZN15CFufFeatureNodeC2Ev=0x08e62ec4 _ZN16CPatternNodeItemC1Ei=0x08e667d8 _ZN20CPatternPathListBaseC2Ev=0x08e62d18 _ZTV10CNavBase21=0x0986d9fc _ZTV12CAddPathCmdA=0x0986dd34 _ZTV16CPatternNodeItem=0x0986e344 */
 #pragma interface
 
 class SData;
@@ -88,10 +88,10 @@ public:
     int m_4;
 };
 
-class SFufRecord_7 {
+class CSetNodes {
 public:
-    SFufRecord_7();
-    ~SFufRecord_7();
+    CSetNodes();
+    ~CSetNodes();
 
     char m_data[4];
 };
@@ -101,7 +101,7 @@ public:
     CValueList(int value);
     void reserve(int) __asm__("FUN_08e664dc");
 
-    SFufRecord_7 m_0;
+    CSetNodes m_0;
 };
 
 class CFufObjectSubB {

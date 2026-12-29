@@ -19,12 +19,12 @@ private:
     CSwdlService *m_impl;
 };
 
-class CSwdlService_2 {
+class CSwdlString {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e36d8");
+    int compare(int b, int c) __asm__("FUN_086e36d8");
 };
 
-class CSwdlWrap2 : public CSwdlService_2 {
+class CSwdlWrap2 : public CSwdlString {
 public:
     int call(int b, int unused, int d) __asm__("FUN_086e370c");
 };
@@ -41,5 +41,5 @@ int CSwdlHandle_3::invoke(int b, int c, int d)
 
 int CSwdlWrap2::call(int b, int unused, int d)
 {
-    return CSwdlService_2::invoke(b, 1, d);
+    return CSwdlString::compare(b, 1);
 }

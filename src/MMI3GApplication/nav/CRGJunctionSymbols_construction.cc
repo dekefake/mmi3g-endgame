@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CManeuverJobC1Ev=0x08286e9c _ZN12SNavState_11C1Ev=0x08286814 _ZN15CLaneSetObject9C1Ev=0x082edca8 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CRGJunctionArms8C1Ev=0x082ea884 _ZN16CRGLaneSignData2C1Ev=0x082edccc _ZN17CRGJunctionArms16C1Ev=0x082eaab4 _ZN20CRGJunctionArms8DataC1Ev=0x082ea798 _ZN21CRGJunctionArms16DataC1Ev=0x082ea860 _ZN22CRGJunctionArms16Data2C1Ev=0x082ea6e4 _ZN9CNavPointC1Ev=0x082c30d4 _ZTV16CRGLaneSignData2=0x0947b998 */
+/* asmtree-syms: _ZN12CManeuverJobC1Ev=0x08286e9c _ZN23CManeuverRouteMember228C1Ev=0x08286814 _ZN15CLaneSetObject9C1Ev=0x082edca8 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CRGJunctionArms8C1Ev=0x082ea884 _ZN16CRGLaneSignData2C1Ev=0x082edccc _ZN17CRGJunctionArms16C1Ev=0x082eaab4 _ZN20CRGJunctionArms8DataC1Ev=0x082ea798 _ZN21CRGJunctionArms16DataC1Ev=0x082ea860 _ZN22CRGJunctionArms16Data2C1Ev=0x082ea6e4 _ZN9CNavPointC1Ev=0x082c30d4 _ZTV16CRGLaneSignData2=0x0947b998 */
 #pragma interface
 
 class CRGJunctionArms8Data {
@@ -59,10 +59,10 @@ public:
     char m_data0[200];
 };
 
-class SNavState_11 {
+class CManeuverRouteMember228 {
 public:
-    SNavState_11();
-    ~SNavState_11();
+    CManeuverRouteMember228();
+    ~CManeuverRouteMember228();
 
     char m_data0[4];
 };
@@ -91,7 +91,7 @@ public:
     int m_204;
     int m_208;
     int m_212;
-    SNavState_11 m_216;
+    CManeuverRouteMember228 m_216;
     CLaneSetObject9 m_220;
     int m_1020;
     short m_1024;

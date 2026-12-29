@@ -53,6 +53,7 @@ public:
     void request43() __asm__("FUN_08d2b9f8");
     void setRegion(const int &value) __asm__("FUN_08d2b898");
     void request9() __asm__("FUN_08d2b0f8");
+    int request8() __asm__("FUN_08d2b0d0");
     char m_0;
 };
 
@@ -83,19 +84,13 @@ private:
     CGMap2DProxy *m_target;
 };
 
-class CGMap2DProxy_4 {
-public:
-    int request8(int b, int c, int d) __asm__("FUN_08d2b0d0");
-    char m_0;
-};
-
 class CGMap2DCtrl {
 public:
     int request8(int b, int c, int d) __asm__("FUN_08124ca8");
 
 private:
     int m_pad[155];
-    CGMap2DProxy_4 *m_target;
+    CGMap2DProxy *m_target;
 };
 
 class CGMap2DCtrl_2 {
@@ -214,7 +209,7 @@ void CMapviewerForwarder_5::invoke(const int &value)
 
 int CGMap2DCtrl::request8(int b, int c, int d)
 {
-    return m_target->request8(b, c, d);
+    return m_target->request8();
 }
 
 void CGMap2DCtrl_2::request9()

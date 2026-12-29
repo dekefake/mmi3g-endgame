@@ -110,24 +110,6 @@ private:
     CHBParaTag m_member;
 };
 
-class CMostMemberDelegate_17 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08df85bc");
-
-private:
-    int m_pad[83];
-    CMostMember m_member;
-};
-
-class CMostMemberDelegate_18 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08df8bb4");
-
-private:
-    int m_pad[89];
-    CMostMember m_member;
-};
-
 class CMostMemberDelegate_19 {
 public:
     unsigned short invoke() __asm__("FUN_08e005f4");
@@ -200,15 +182,6 @@ private:
     CHBParaTag m_member;
 };
 
-class CMostMemberDelegate_27 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e029bc");
-
-private:
-    int m_pad[89];
-    CMostMember m_member;
-};
-
 class CMostMemberDelegate_28 {
 public:
     unsigned short invoke() __asm__("FUN_08e04754");
@@ -216,15 +189,6 @@ public:
 private:
     int m_pad[95];
     CHBParaTag m_member;
-};
-
-class CMostMemberDelegate_29 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e04e74");
-
-private:
-    int m_pad[83];
-    CMostMember m_member;
 };
 
 class CMostMemberDelegate_31 {
@@ -306,24 +270,6 @@ public:
 private:
     int m_pad[89];
     CHBParaTag m_member;
-};
-
-class CMostMemberDelegate_43 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e0ac68");
-
-private:
-    int m_pad[95];
-    CMostMember m_member;
-};
-
-class CMostMemberDelegate_44 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e0ac84");
-
-private:
-    int m_pad[101];
-    CMostMember m_member;
 };
 
 class CMostMemberDelegate_45 {
@@ -501,16 +447,6 @@ unsigned short CMostMemberDelegate_14::invoke()
     return m_member.value();
 }
 
-int CMostMemberDelegate_17::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_18::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
 unsigned short CMostMemberDelegate_19::invoke()
 {
     return m_member.value();
@@ -551,19 +487,9 @@ unsigned short CMostMemberDelegate_26::invoke()
     return m_member.value();
 }
 
-int CMostMemberDelegate_27::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
 unsigned short CMostMemberDelegate_28::invoke()
 {
     return m_member.value();
-}
-
-int CMostMemberDelegate_29::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
 }
 
 int CMostMemberDelegate_31::invoke(int b, int c, int d)
@@ -609,16 +535,6 @@ int CMostMemberDelegate_41::invoke(int b, int c, int d)
 unsigned short CMostMemberDelegate_42::invoke()
 {
     return m_member.value();
-}
-
-int CMostMemberDelegate_43::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_44::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
 }
 
 int CMostMemberDelegate_45::invoke(int b, int c, int d)

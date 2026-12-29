@@ -234,6 +234,12 @@ public:
     int setValid(unsigned char valid) __asm__("FUN_08e02698");
 };
 
+class CHBParaNumber {
+public:
+    unsigned char getUint8() __asm__("FUN_0809d03c");
+    int getInt32() __asm__("FUN_0809d630");
+};
+
 class CWaypointInfoProperty : public CNavFblockProperty {
 public:
     int setRouteId(unsigned id) __asm__("FUN_08e029d8");
@@ -242,6 +248,11 @@ public:
     int setDeviation(short deviation) __asm__("FUN_08e02ae0");
     int setTime(short time) __asm__("FUN_08e02b38");
     int setValid(unsigned char valid) __asm__("FUN_08e02b90");
+    unsigned char getUint8() __asm__("FUN_08e029bc");
+
+private:
+    int m_pad0[89];
+    CHBParaNumber m_paraNumber;
 };
 
 class CGuidanceVersionProperty : public CNavFblockProperty {
@@ -321,6 +332,11 @@ public:
 class CSelfTestProperty : public CNavFblockProperty {
 public:
     int setResult(unsigned char result) __asm__("FUN_08df8bd0");
+    unsigned char getUint8() __asm__("FUN_08df8bb4");
+
+private:
+    int m_pad0[89];
+    CHBParaNumber m_paraNumber;
 };
 
 class CNavVersionProperty : public CNavFblockProperty {
@@ -350,6 +366,11 @@ public:
     int setState(unsigned char state) __asm__("FUN_08df85d8");
     int setText(const CMostPayload &text) __asm__("FUN_08df8630");
     int setText(const CHBLogdevStream &text) __asm__("FUN_08df8630");
+    unsigned char getUint8() __asm__("FUN_08df85bc");
+
+private:
+    int m_pad0[83];
+    CHBParaNumber m_paraNumber;
 };
 
 class CDiagnosisProperty : public CNavFblockProperty {
@@ -359,9 +380,19 @@ public:
     int endSession(long long key) __asm__("FUN_080ae940");
 };
 
+class CHBParaString {
+public:
+    const CHBString &getValue() const __asm__("FUN_08c57118");
+};
+
 class CDatabaseUpdateProperty : public CNavFblockProperty {
 public:
     int setProgress(const int &progress) __asm__("FUN_08e1880c");
+    const CHBString &getValue() __asm__("FUN_08e187f0");
+
+private:
+    int m_pad0[89];
+    CHBParaString m_paraString;
 };
 
 class CDatabaseActivationProperty : public CNavFblockProperty {
@@ -474,6 +505,11 @@ public:
     int setCriteria(int criteria) __asm__("FUN_08e0437c");
     int setDynamic(int dynamic) __asm__("FUN_08e043d4");
     int setOptions(int options) __asm__("FUN_08e0442c");
+    unsigned char getUint8() __asm__("FUN_08e04e74");
+
+private:
+    int m_pad0[83];
+    CHBParaNumber m_paraNumber;
 };
 
 class CRouteCountProperty : public CNavFblockProperty {
@@ -564,11 +600,21 @@ public:
     int setSession(unsigned short session) __asm__("FUN_08e10db0");
 };
 
+class CMostTarget {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0809d514");
+};
+
 class CWaypointGuidanceProperty : public CNavFblockProperty {
 public:
     int setActive(int active) __asm__("FUN_08e0da7c");
     int setMode(int mode) __asm__("FUN_08e0dad4");
     int setRouteId(int id) __asm__("FUN_08e0db2c");
+    int number(int b, int c, int d) __asm__("FUN_08e100d4");
+
+private:
+    int m_pad0[95];
+    CMostTarget m_mostTarget;
 };
 
 class CWaypointStatusProperty : public CNavFblockProperty {
@@ -636,10 +682,34 @@ public:
     int setState(const CHBLogdevStream &state) __asm__("FUN_08e09b78");
 };
 
+class CMostTrailNumber {
+public:
+    unsigned value() const __asm__("FUN_0809d514");
+};
+
+class CMostMember {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0809d03c");
+};
+
 class CZoomImageProperty : public CNavFblockProperty {
 public:
     int setSession(unsigned short session) __asm__("FUN_08e0ad9c");
     int setImage(const int &image) __asm__("FUN_08e0adf4");
+    unsigned char getUint8() __asm__("FUN_08e0ac68");
+    int number() __asm__("FUN_08e0aca0");
+    int getInt32() __asm__("FUN_08e0acbc");
+    int getUint8(int b, int c, int d) __asm__("FUN_08e0ac84");
+
+private:
+    int m_pad0[95];
+    CHBParaNumber m_paraNumber;
+    char m_pad381[23];
+    CMostMember m_mostMember;
+    char m_pad405[23];
+    CMostTrailNumber m_mostTrailNumber;
+    char m_pad429[23];
+    CHBParaNumber m_452;
 };
 
 class CNavPowerProperty;

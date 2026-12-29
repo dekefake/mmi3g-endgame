@@ -76,15 +76,6 @@ private:
     int m_9788;
 };
 
-class SAudioData_5 {
-public:
-    void set36(int value) __asm__("FUN_0837dbdc");
-
-private:
-    int m_pad0[9];
-    int m_36;
-};
-
 class SAudioData_8 {
 public:
     void noop() __asm__("FUN_08385efc");
@@ -442,11 +433,6 @@ void *SAudioData_4::addr9340()
 void *SAudioData_4::addr9788()
 {
     return &m_9788;
-}
-
-void SAudioData_5::set36(int value)
-{
-    m_36 = value;
 }
 
 void SAudioData_8::noop()

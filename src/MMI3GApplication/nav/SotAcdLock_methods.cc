@@ -16,9 +16,9 @@ public:
     int m_0;
 };
 
-class SNavState_51 {
+class SotLwdbIndex {
 public:
-    void assign() __asm__("FUN_08f4644c");
+    void reset() __asm__("FUN_08f4644c");
 
     char m_data0[4];
 };
@@ -40,7 +40,7 @@ public:
     int m_8;
     int m_12;
     int m_16;
-    SNavState_51 m_20;
+    SotLwdbIndex m_20;
     int m_24;
     int m_28;
     int m_32;
@@ -66,7 +66,7 @@ void SotAcdList::init(int memory)
 SotAcdCDRead::SotAcdCDRead(int value)
     : m_0(0), m_4(-1), m_8(0), m_12(0), m_16(value)
 {
-    m_20.assign();
+    m_20.reset();
     m_24 = 0;
     m_28 = 0;
     m_32 = 0;

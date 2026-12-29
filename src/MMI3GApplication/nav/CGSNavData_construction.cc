@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CGSNavDataC1Ev=0x08dbb3b8 _ZN12CGSNavLiDataC1Ev=0x08dc2fc4 _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CGSNavDbIdDataC1Ev=0x08dc2894 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_11C1Ev=0x08db8690 _ZN14CNavInitObj_12C1Ev=0x08db86c8 _ZN14CNavInitObj_13C1Ev=0x08db8700 _ZN14CNavInitObj_14C1Ev=0x08db8738 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_16C1Ev=0x08db87a8 _ZN14CNavInitObj_17C1Ev=0x08db87e0 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_19C1Ev=0x08db8850 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_22C1Ev=0x08db88f8 _ZN14CNavInitObj_23C1Ev=0x08db8930 _ZN14CNavInitObj_24C1Ev=0x08db8968 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_30C1Ev=0x08dc04e4 _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN14CNavInitObj_33C1Ev=0x08dc2f8c _ZN16CGSNavHmiTriggerC1Ev=0x08db7068 _ZN16CNavInitObj_24_2C1Ev=0x08db89a0 _ZN16CNavInitObj_30_2C1Ev=0x08dc04ac _ZN17SNavStringHolder7C1Ev=0x08db89c4 _ZN17SNavStringHolder8C1Ev=0x08db8a1c _ZN17SNavStringHolder9C1Ev=0x08db8a34 _ZN19SNavStringHolder8_2C1Ev=0x08db8a4c _ZN5SDataC1Ev=0x08dbb388 _ZN6SData2C1Ev=0x08db89dc */
+/* asmtree-syms: _ZN10CGSNavDataC1Ev=0x08dbb3b8 _ZN12CGSNavLiDataC1Ev=0x08dc2fc4 _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CGSNavDbIdDataC1Ev=0x08dc2894 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN18CGSNavDataMember24C1Ev=0x08db8690 _ZN18CGSNavDataMember36C1Ev=0x08db86c8 _ZN18CGSNavDataMember44C1Ev=0x08db8700 _ZN18CGSNavDataMember52C1Ev=0x08db8738 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN18CGSNavDataMember68C1Ev=0x08db87a8 _ZN18CGSNavDataMember80C1Ev=0x08db87e0 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN19CGSNavDataMember104C1Ev=0x08db8850 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN19CGSNavDataMember148C1Ev=0x08db88f8 _ZN19CGSNavDataMember164C1Ev=0x08db8930 _ZN19CGSNavDataMember172C1Ev=0x08db8968 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CGSNavFileDataC1Ev=0x08dc04e4 _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN20CGSNavLiDataMember16C1Ev=0x08dc2f8c _ZN16CGSNavHmiTriggerC1Ev=0x08db7068 _ZN16CNavInitObj_24_2C1Ev=0x08db89a0 _ZN16CNavInitObj_30_2C1Ev=0x08dc04ac _ZN17SNavStringHolder7C1Ev=0x08db89c4 _ZN17SNavStringHolder8C1Ev=0x08db8a1c _ZN17SNavStringHolder9C1Ev=0x08db8a34 _ZN19SNavStringHolder8_2C1Ev=0x08db8a4c _ZN5SDataC1Ev=0x08dbb388 _ZN6SData2C1Ev=0x08db89dc */
 
 class CNavInitObj_9 {
 public:
@@ -25,34 +25,34 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_11 {
+class CGSNavDataMember24 {
 public:
-    CNavInitObj_11();
-    ~CNavInitObj_11();
+    CGSNavDataMember24();
+    ~CGSNavDataMember24();
 
     char m_data0[8];
 };
 
-class CNavInitObj_12 {
+class CGSNavDataMember36 {
 public:
-    CNavInitObj_12();
-    ~CNavInitObj_12();
+    CGSNavDataMember36();
+    ~CGSNavDataMember36();
 
     char m_data0[8];
 };
 
-class CNavInitObj_13 {
+class CGSNavDataMember44 {
 public:
-    CNavInitObj_13();
-    ~CNavInitObj_13();
+    CGSNavDataMember44();
+    ~CGSNavDataMember44();
 
     char m_data0[8];
 };
 
-class CNavInitObj_14 {
+class CGSNavDataMember52 {
 public:
-    CNavInitObj_14();
-    ~CNavInitObj_14();
+    CGSNavDataMember52();
+    ~CGSNavDataMember52();
 
     char m_data0[8];
 };
@@ -65,18 +65,18 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_16 {
+class CGSNavDataMember68 {
 public:
-    CNavInitObj_16();
-    ~CNavInitObj_16();
+    CGSNavDataMember68();
+    ~CGSNavDataMember68();
 
     char m_data0[8];
 };
 
-class CNavInitObj_17 {
+class CGSNavDataMember80 {
 public:
-    CNavInitObj_17();
-    ~CNavInitObj_17();
+    CGSNavDataMember80();
+    ~CGSNavDataMember80();
 
     char m_data0[8];
 };
@@ -89,10 +89,10 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_19 {
+class CGSNavDataMember104 {
 public:
-    CNavInitObj_19();
-    ~CNavInitObj_19();
+    CGSNavDataMember104();
+    ~CGSNavDataMember104();
 
     char m_data0[8];
 };
@@ -113,26 +113,26 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_22 {
+class CGSNavDataMember148 {
 public:
-    CNavInitObj_22();
-    ~CNavInitObj_22();
+    CGSNavDataMember148();
+    ~CGSNavDataMember148();
 
     char m_data0[8];
 };
 
-class CNavInitObj_23 {
+class CGSNavDataMember164 {
 public:
-    CNavInitObj_23();
-    ~CNavInitObj_23();
+    CGSNavDataMember164();
+    ~CGSNavDataMember164();
 
     char m_data0[8];
 };
 
-class CNavInitObj_24 {
+class CGSNavDataMember172 {
 public:
-    CNavInitObj_24();
-    ~CNavInitObj_24();
+    CGSNavDataMember172();
+    ~CGSNavDataMember172();
 
     char m_data0[8];
 };
@@ -209,28 +209,28 @@ public:
     CGSNavHmiTrigger m_8;
     CNavInitObj_10 m_12;
     CGSNavHmiTrigger m_20;
-    CNavInitObj_11 m_24;
+    CGSNavDataMember24 m_24;
     CGSNavHmiTrigger m_32;
-    CNavInitObj_12 m_36;
-    CNavInitObj_13 m_44;
-    CNavInitObj_14 m_52;
+    CGSNavDataMember36 m_36;
+    CGSNavDataMember44 m_44;
+    CGSNavDataMember52 m_52;
     CNavInitObj_15 m_60;
-    CNavInitObj_16 m_68;
+    CGSNavDataMember68 m_68;
     CGSNavHmiTrigger m_76;
-    CNavInitObj_17 m_80;
+    CGSNavDataMember80 m_80;
     CNavInitObj_18 m_88;
     CNavInitObj_18 m_96;
-    CNavInitObj_19 m_104;
+    CGSNavDataMember104 m_104;
     CGSNavHmiTrigger m_112;
     CNavInitObj_20 m_116;
     CGSNavHmiTrigger m_124;
     CGSNavHmiTrigger m_128;
     CNavInitObj_21 m_132;
     CNavInitObj_15 m_140;
-    CNavInitObj_22 m_148;
+    CGSNavDataMember148 m_148;
     CNavInitObj_21 m_156;
-    CNavInitObj_23 m_164;
-    CNavInitObj_24 m_172;
+    CGSNavDataMember164 m_164;
+    CGSNavDataMember172 m_172;
     CNavInitObj_15 m_180;
     CNavInitObj_24_2 m_188;
     SData m_192;
@@ -254,10 +254,10 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_30 {
+class CGSNavFileData {
 public:
-    CNavInitObj_30();
-    ~CNavInitObj_30();
+    CGSNavFileData();
+    ~CGSNavFileData();
 
     char m_data0[4];
 };
@@ -267,7 +267,7 @@ public:
     CGSNavDbIdData();
 
     CNavInitObj_32 m_0;
-    CNavInitObj_30 m_8;
+    CGSNavFileData m_8;
     CNavInitObj_20 m_12;
     CNavInitObj_24_2 m_20;
 };
@@ -280,10 +280,10 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_33 {
+class CGSNavLiDataMember16 {
 public:
-    CNavInitObj_33();
-    ~CNavInitObj_33();
+    CGSNavLiDataMember16();
+    ~CGSNavLiDataMember16();
 
     char m_data0[8];
 };
@@ -294,10 +294,10 @@ public:
 
     CNavInitObj_30_2 m_0;
     CNavInitObj_20 m_8;
-    CNavInitObj_33 m_16;
+    CGSNavLiDataMember16 m_16;
     CNavInitObj_24_2 m_24;
     CNavInitObj_24_2 m_28;
-    CNavInitObj_30 m_32;
+    CGSNavFileData m_32;
     SNavStringHolder7 m_36;
 };
 

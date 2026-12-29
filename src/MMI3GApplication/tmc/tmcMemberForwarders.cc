@@ -15,22 +15,6 @@ private:
     CTmcTarget *m_target;
 };
 
-class CNavMessageQueue {
-public:
-    int remaining() __asm__("FUN_081fb74a");
-
-    char m_0;
-};
-
-class CTmcForwarder_2 {
-public:
-    int invoke() __asm__("FUN_0825f148");
-
-private:
-    int m_pad;
-    CNavMessageQueue *m_target;
-};
-
 class CTmcTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08d639c8");
@@ -48,11 +32,6 @@ private:
 int CTmcForwarder::invoke(int b, int c, int d)
 {
     return m_target->invoke(b, c, d);
-}
-
-int CTmcForwarder_2::invoke()
-{
-    return m_target->remaining();
 }
 
 int CTmcForwarder_3::invoke(int b, int c, int d)

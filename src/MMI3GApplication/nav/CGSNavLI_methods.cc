@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_34C1Ev=0x08dc5e14 _ZN16CGSNavHmiTriggerC1Ev=0x08db7068 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CGSNavCommandGroupC1Ev=0x08dc6e6c _ZN19CGSNavCurrentLDDataC1Ev=0x08dc5e4c _ZN25CSNavDialoguePositionBaseC1Ev=0x08dc4ed0 _ZN6SData3C2Ev=0x08dc6d08 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV18CGSNavCommandGroup=0x0985125c */
+/* asmtree-syms: _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN27CGSNavCurrentLDDataMember44C1Ev=0x08dc5e14 _ZN16CGSNavHmiTriggerC1Ev=0x08db7068 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CGSNavCommandGroupC1Ev=0x08dc6e6c _ZN19CGSNavCurrentLDDataC1Ev=0x08dc5e4c _ZN25CSNavDialoguePositionBaseC1Ev=0x08dc4ed0 _ZN6SData3C2Ev=0x08dc6d08 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV18CGSNavCommandGroup=0x0985125c */
 #pragma interface
 
 class SData2;
@@ -94,17 +94,17 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_34 {
+class CGSNavCurrentLDDataMember44 {
 public:
-    CNavInitObj_34();
-    ~CNavInitObj_34();
+    CGSNavCurrentLDDataMember44();
+    ~CGSNavCurrentLDDataMember44();
 
     char m_data0[8];
 };
 
-class CNavInitObj_29 {
+class CGSNavProxyReference {
 public:
-    void reset03() __asm__("FUN_08dbf088");
+    void reset() __asm__("FUN_08dbf088");
 
     char m_data0[4];
 };
@@ -126,8 +126,8 @@ public:
     CNavInitObj_10 m_24;
     CGSNavHmiTrigger m_32;
     CNavInitObj_25 m_36;
-    CNavInitObj_34 m_44;
-    CNavInitObj_29 m_52;
+    CGSNavCurrentLDDataMember44 m_44;
+    CGSNavProxyReference m_52;
     CNavInitObj_30 m_56;
 };
 
@@ -269,7 +269,7 @@ CSNavDialoguePositionBase::CSNavDialoguePositionBase()
 
 CGSNavCurrentLDData::CGSNavCurrentLDData()
 {
-    m_52.reset03();
+    m_52.reset();
     m_56.reset04();
 }
 

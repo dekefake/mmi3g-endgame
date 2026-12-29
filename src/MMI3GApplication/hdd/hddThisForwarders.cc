@@ -10,21 +10,21 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08539960");
 };
 
-class CHddBase_2 {
+class CHddModes {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08539a3a");
+    CHddModes &operator=(const CHddModes &modes) __asm__("FUN_08539a3a");
 };
 
-class CHddForwarder_2 : public CHddBase_2 {
+class CHddForwarder_2 : public CHddModes {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08539a64");
+    CHddModes &forward(const CHddModes &modes) __asm__("FUN_08539a64");
 };
 int CHddForwarder::forward(int b, int c, int d)
 {
     return CHddBase::call(b, c, d);
 }
 
-int CHddForwarder_2::forward(int b, int c, int d)
+CHddModes &CHddForwarder_2::forward(const CHddModes &modes)
 {
-    return CHddBase_2::call(b, c, d);
+    return CHddModes::operator=(modes);
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CGSNavPoiDataC1Ev=0x08dc1f30 _ZN14CGSNavFileDataC1Ev=0x08dc0508 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_28C1Ev=0x08dbf018 _ZN14CNavInitObj_29C1Ev=0x08dbf050 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_31C1Ev=0x08dc1ef8 _ZN16CHBSqlStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN19CGSNavAppAccessDataC1Ev=0x08dbf0ac _ZN6SData4C1Ev=0x08dbb388 _ZN6SData4D1Ev=0x08dbb170 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN13CGSNavPoiDataC1Ev=0x08dc1f30 _ZN14CGSNavFileDataC1Ev=0x08dc0508 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN27CGSNavAppAccessDataMember40C1Ev=0x08dbf018 _ZN27CGSNavAppAccessDataMember48C1Ev=0x08dbf050 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN21CGSNavPoiDataMember16C1Ev=0x08dc1ef8 _ZN16CHBSqlStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN19CGSNavAppAccessDataC1Ev=0x08dbf0ac _ZN6SData4C1Ev=0x08dbb388 _ZN6SData4D1Ev=0x08dbb170 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 
 class SData2;
@@ -79,18 +79,18 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_28 {
+class CGSNavAppAccessDataMember40 {
 public:
-    CNavInitObj_28();
-    ~CNavInitObj_28();
+    CGSNavAppAccessDataMember40();
+    ~CGSNavAppAccessDataMember40();
 
     char m_data0[8];
 };
 
-class CNavInitObj_29 {
+class CGSNavAppAccessDataMember48 {
 public:
-    CNavInitObj_29();
-    ~CNavInitObj_29();
+    CGSNavAppAccessDataMember48();
+    ~CGSNavAppAccessDataMember48();
 
     char m_data0[8];
 };
@@ -110,9 +110,9 @@ public:
     char m_data0[4];
 };
 
-class CNavInitObj_29_2 {
+class CGSNavProxyReference {
 public:
-    void reset02() __asm__("FUN_08dbf088");
+    void reset() __asm__("FUN_08dbf088");
 
     char m_data[4];
 };
@@ -126,11 +126,11 @@ public:
     CNavInitObj_10 m_16;
     CNavInitObj_27 m_24;
     CNavInitObj_21 m_32;
-    CNavInitObj_28 m_40;
-    CNavInitObj_29 m_48;
+    CGSNavAppAccessDataMember40 m_40;
+    CGSNavAppAccessDataMember48 m_48;
     CNavInitObj_20 m_56;
     CNavInitObj_24 m_64;
-    CNavInitObj_29_2 m_68;
+    CGSNavProxyReference m_68;
 };
 
 class CNavInitObj_30 {
@@ -162,10 +162,10 @@ public:
     CNavInitObj_30_2 m_48;
 };
 
-class CNavInitObj_31 {
+class CGSNavPoiDataMember16 {
 public:
-    CNavInitObj_31();
-    ~CNavInitObj_31();
+    CGSNavPoiDataMember16();
+    ~CGSNavPoiDataMember16();
 
     char m_data0[8];
 };
@@ -176,7 +176,7 @@ public:
 
     CNavInitObj_20 m_0;
     CNavInitObj_21 m_8;
-    CNavInitObj_31 m_16;
+    CGSNavPoiDataMember16 m_16;
     CNavInitObj_24 m_24;
     CNavInitObj_30_2 m_28;
 };
@@ -239,7 +239,7 @@ SData5 &SData5::operator=(const SData5 &other)
 CGSNavAppAccessData::CGSNavAppAccessData()
 {
     m_64.reset0();
-    m_68.reset02();
+    m_68.reset();
 }
 
 CGSNavFileData::CGSNavFileData()

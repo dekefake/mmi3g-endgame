@@ -15,19 +15,19 @@ private:
     CBtParam m_param;
 };
 
-class CBtParam_2 {
+class CHBString {
 public:
-    CBtParam_2 &set(int b, int c, int d) __asm__("FUN_080641d0");
+    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
     int m_0;
 };
 
 class CBtProperty_2 {
 public:
     int notify(int id) __asm__("FUN_091b55bc");
-    int update(int b, int c, int d) __asm__("FUN_091b5780");
+    int update(const CHBString &value) __asm__("FUN_091b5780");
 private:
     int m_pad[28];
-    CBtParam_2 m_param;
+    CHBString m_param;
 };
 
 int CBtProperty::update(int b, int c, int d)
@@ -36,8 +36,8 @@ int CBtProperty::update(int b, int c, int d)
     return notify(-1073741811);
 }
 
-int CBtProperty_2::update(int b, int c, int d)
+int CBtProperty_2::update(const CHBString &value)
 {
-    m_param.set(b, c, d);
+    m_param = value;
     return notify(-1073741823);
 }

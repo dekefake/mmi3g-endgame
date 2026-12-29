@@ -12,14 +12,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0848923c");
 };
 
-class CBtBase_2 {
+class CFieldB {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0873678e");
+    CFieldB &operator=(const CFieldB &other) __asm__("FUN_0873678e");
 };
 
-class CBtForwarder_2 : public CBtBase_2 {
+class CBtForwarder_2 : public CFieldB {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_087367ac");
+    CFieldB &forward(const CFieldB &other) __asm__("FUN_087367ac");
 };
 
 class CHBStringOrder {
@@ -67,23 +67,23 @@ public:
     void forward(unsigned &v) __asm__("FUN_08f6ed4c");
 };
 
-class CBtBase_8 {
+class CUssdMessage {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08f7c156");
+    CUssdMessage &operator=(const CUssdMessage &other) __asm__("FUN_08f7c156");
 };
 
-class CBtForwarder_9 : public CBtBase_8 {
+class CBtForwarder_9 : public CUssdMessage {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08f7c190");
+    CUssdMessage &forward(const CUssdMessage &other) __asm__("FUN_08f7c190");
 };
 int CBtForwarder::forward(int b, int c, int d)
 {
     return CBtBase::call(b, c, d);
 }
 
-int CBtForwarder_2::forward(int b, int c, int d)
+CFieldB &CBtForwarder_2::forward(const CFieldB &other)
 {
-    return CBtBase_2::call(b, c, d);
+    return CFieldB::operator=(other);
 }
 
 int CBtForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
@@ -111,7 +111,7 @@ void CBtForwarder_8::forward(unsigned &v)
     readULong(v);
 }
 
-int CBtForwarder_9::forward(int b, int c, int d)
+CUssdMessage &CBtForwarder_9::forward(const CUssdMessage &other)
 {
-    return CBtBase_8::call(b, c, d);
+    return CUssdMessage::operator=(other);
 }

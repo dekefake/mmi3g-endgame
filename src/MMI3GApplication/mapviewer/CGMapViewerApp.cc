@@ -5,6 +5,8 @@
 #pragma interface
 
 
+
+
 class CElement;
 class CGMap2DCtrl;
 class CGMapGeoPosition;
@@ -33,6 +35,20 @@ public:
     int m_0;
 };
 
+class CIntList {
+public:
+    CIntList &operator=(const CIntList &other) __asm__("FUN_081153c4");
+
+    int m_0;
+};
+
+class CGNavMapAppAttributeB {
+public:
+    CGNavMapAppAttributeB &operator=(const CGNavMapAppAttributeB &other) __asm__("FUN_0811695c");
+
+    int m_0;
+};
+
 class CGMapViewerApp {
 public:
     void requestRouteCards(CGMapRouteCardList &) __asm__("FUN_08117974");
@@ -51,8 +67,17 @@ public:
     void updateRouteDescriptor(CGMapRouteDescriptor mapRouteDescriptor) __asm__("FUN_08118f28");
     void set216(const CGMapViewCamera &value) __asm__("FUN_08167ff0");
     void notify(unsigned id) __asm__("FUN_08166e70");
+    void set188(const CIntList &value) __asm__("FUN_081680e0");
+    void set172(const CIntList &value) __asm__("FUN_08168110");
+    void set144(const CGNavMapAppAttributeB &value) __asm__("FUN_08168140");
 
-    int m_pad[54];
+    int m_pad[36];
+    CGNavMapAppAttributeB m_144;
+    int m_pad148[6];
+    CIntList m_172;
+    int m_pad176[3];
+    CIntList m_188;
+    int m_pad192[6];
     CGMapViewCamera m_216;
     int m_pad220[1022];
     CGMapViewConfigurationList *m_mapViewConfigurationList;
@@ -332,4 +357,22 @@ void CGMapViewerApp::set216(const CGMapViewCamera &value)
 {
     m_216 = value;
     notify(-1073741817);
+}
+
+void CGMapViewerApp::set188(const CIntList &value)
+{
+    m_188 = value;
+    notify(-1073741822);
+}
+
+void CGMapViewerApp::set172(const CIntList &value)
+{
+    m_172 = value;
+    notify(-1073741801);
+}
+
+void CGMapViewerApp::set144(const CGNavMapAppAttributeB &value)
+{
+    m_144 = value;
+    notify(-1073741818);
 }
