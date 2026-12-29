@@ -88,10 +88,19 @@ template <class T> CHBDataEvent<T>::~CHBDataEvent()
 {
 }
 
-template <class E> class CHBEventListener {
+class CHBEventReceiver {
 public:
-    virtual ~CHBEventListener();
-    virtual void onEvent(E *event);
+    CHBEventReceiver();
+    virtual ~CHBEventReceiver();
+    static void leave(const char *interface, CHBEventReceiver *receiver) __asm__("FUN_0807181c");
+
+private:
+    int m_state[3];
+};
+
+template <class E> class CHBEventListener : public CHBEventReceiver {
+public:
+    virtual void onEvent(E *event) = 0;
 };
 
 class CHBIPCEvent : public CHBEvent {

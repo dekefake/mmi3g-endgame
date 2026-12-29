@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CGMap2DRequestDataC1Ev=0x08d2e5c0 _ZN18CGMap2DRequestDataC1ER14CHBInputStream=0x08d2f508 _ZN18CGMap2DRequestDataD1Ev=0x08d2e480 _ZTV19CGMap2DRequestEvent=0x09833544 _ZN19CGMap2DRequestEventD1Ev=0x08d2e590 _ZN19CGMap2DRequestEventD0Ev=0x08d2e558 _ZN19CGMap2DRequestEventC1Eii=0x08d2e7a4 _ZN19CGMap2DRequestEventC1ER14CHBInputStream=0x08d2f700 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN14CGMap2DPayloadC1Ev=0x08d2d4d0 _ZN14CGMap2DPayloadC1ERKS_=0x08d2df44 _ZN14CGMap2DPayloadC1ER14CHBInputStream=0x08d2ddd4 _ZN14CGMap2DPayloadD1Ev=0x08d2d3b8 _ZTV20CGMap2DResponseEvent=0x098334e8 _ZN20CGMap2DResponseEventD1Ev=0x08d2d4a0 _ZN20CGMap2DResponseEventD0Ev=0x08d2d468 _ZN20CGMap2DResponseEventC1Eiii=0x08d2d5c0 _ZN20CGMap2DResponseEventC1ER14CHBInputStream=0x08d2ded4 _ZN20CGMap2DResponseEventC1EiRKS_=0x08d2e160 _ZN29CGMap2DNotificationAttributesC1Ev=0x08d2d02c _ZN29CGMap2DNotificationAttributesD1Ev=0x08d2d046 _ZTV12CHBDataEventI29CGMap2DNotificationAttributesE=0x09833478 _ZN12CHBDataEventI29CGMap2DNotificationAttributesEC2Ev=0x08d2d058 _ZN12CHBDataEventI29CGMap2DNotificationAttributesED2Ev=0x08d2d088 _ZN12CHBDataEventI29CGMap2DNotificationAttributesED1Ev=0x08d2d0dc _ZN12CHBDataEventI29CGMap2DNotificationAttributesED0Ev=0x08d2d10c _ZTV24CGMap2DNotificationEvent=0x098334a8 _ZN24CGMap2DNotificationEventC1Ev=0x08d2d0b8 _ZN24CGMap2DNotificationEventD1Ev=0x08d2d218 _ZN24CGMap2DNotificationEventD0Ev=0x08d2d238 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CGMap2DRequestDataC1Ev=0x08d2e5c0 _ZN18CGMap2DRequestDataC1ER14CHBInputStream=0x08d2f508 _ZN18CGMap2DRequestDataD1Ev=0x08d2e480 _ZTV19CGMap2DRequestEvent=0x09833544 _ZN19CGMap2DRequestEventD1Ev=0x08d2e590 _ZN19CGMap2DRequestEventD0Ev=0x08d2e558 _ZN19CGMap2DRequestEventC1Eii=0x08d2e7a4 _ZN19CGMap2DRequestEventC1ER14CHBInputStream=0x08d2f700 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN14CGMap2DPayloadC1Ev=0x08d2d4d0 _ZN14CGMap2DPayloadC1ERKS_=0x08d2df44 _ZN14CGMap2DPayloadC1ER14CHBInputStream=0x08d2ddd4 _ZN14CGMap2DPayloadD1Ev=0x08d2d3b8 _ZTV20CGMap2DResponseEvent=0x098334e8 _ZN20CGMap2DResponseEventD1Ev=0x08d2d4a0 _ZN20CGMap2DResponseEventD0Ev=0x08d2d468 _ZN20CGMap2DResponseEventC1Eiii=0x08d2d5c0 _ZN20CGMap2DResponseEventC1ER14CHBInputStream=0x08d2ded4 _ZN20CGMap2DResponseEventC1EiRKS_=0x08d2e160 _ZN29CGMap2DNotificationAttributesC1Ev=0x08d2d02c _ZN29CGMap2DNotificationAttributesD1Ev=0x08d2d046 _ZTV12CHBDataEventI29CGMap2DNotificationAttributesE=0x09833478 _ZN12CHBDataEventI29CGMap2DNotificationAttributesEC2Ev=0x08d2d058 _ZN12CHBDataEventI29CGMap2DNotificationAttributesED2Ev=0x08d2d088 _ZN12CHBDataEventI29CGMap2DNotificationAttributesED1Ev=0x08d2d0dc _ZN12CHBDataEventI29CGMap2DNotificationAttributesED0Ev=0x08d2d10c _ZTV24CGMap2DNotificationEvent=0x098334a8 _ZN24CGMap2DNotificationEventC1Ev=0x08d2d0b8 _ZN24CGMap2DNotificationEventD1Ev=0x08d2d218 _ZN24CGMap2DNotificationEventD0Ev=0x08d2d238 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV27CGMap2DNotificationListener=0x09833494 _ZN27CGMap2DNotificationListenerC2Ev=0x08d2d144 _ZN27CGMap2DNotificationListenerD2Ev=0x08d2d168 _ZN27CGMap2DNotificationListenerD1Ev=0x08d2d1a0 _ZN27CGMap2DNotificationListenerD0Ev=0x08d2d1d8 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CGMap2DNotificationAttributes>;
 template CHBDataEvent<CGMap2DNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CGMap2DNotificationAttributes>::~CHBDataEvent();
 
+class CGMap2DNotificationEvent;
+
+class CGMap2DNotificationListener : public CHBEventReceiver {
+public:
+    CGMap2DNotificationListener();
+    virtual ~CGMap2DNotificationListener();
+    virtual void onEvent(CGMap2DNotificationEvent *event) = 0;
+};
+
 class CGMap2DNotificationEvent : public CHBDataEvent<CGMap2DNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d0d1ac");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08d2d264");
 
 private:
-    static void deliver(CGMap2DNotificationEvent *event, CHBEventListener<CGMap2DNotificationEvent> *listener) __asm__("FUN_08d2d29c");
+    static void deliver(CGMap2DNotificationEvent *event, CGMap2DNotificationListener *listener) __asm__("FUN_08d2d29c");
 };
 
 CGMap2DNotificationEvent::CGMap2DNotificationEvent()
@@ -198,7 +207,18 @@ void CGMap2DNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CGMap2DNotificationEvent::deliver(CGMap2DNotificationEvent *event, CHBEventListener<CGMap2DNotificationEvent> *listener)
+void CGMap2DNotificationEvent::deliver(CGMap2DNotificationEvent *event, CGMap2DNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceGMap2D[] __asm__("s_098334c4");
+
+CGMap2DNotificationListener::CGMap2DNotificationListener()
+{
+}
+
+CGMap2DNotificationListener::~CGMap2DNotificationListener()
+{
+    leave(interfaceGMap2D, this);
 }

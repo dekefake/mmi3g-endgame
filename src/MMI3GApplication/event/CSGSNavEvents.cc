@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN14CSGSNavRequestC1Ev=0x08dd1810 _ZN14CSGSNavRequestC1ER14CHBInputStream=0x08dd1e14 _ZN14CSGSNavRequestD1Ev=0x08dd16b0 _ZTV19CSGSNavRequestEvent=0x098520ac _ZN19CSGSNavRequestEventD1Ev=0x08dd1790 _ZN19CSGSNavRequestEventD0Ev=0x08dd1758 _ZN19CSGSNavRequestEventC1Eii=0x08dd188c _ZN19CSGSNavRequestEventC1ER14CHBInputStream=0x08dd1ea4 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN15CSGSNavResponseC1Ev=0x08dd0e98 _ZN15CSGSNavResponseC1ERKS_=0x08dd1090 _ZN15CSGSNavResponseC1ER14CHBInputStream=0x08dd13a0 _ZN15CSGSNavResponseD1Ev=0x08dd0dcc _ZTV20CSGSNavResponseEvent=0x09852050 _ZN20CSGSNavResponseEventD1Ev=0x08dd0e68 _ZN20CSGSNavResponseEventD0Ev=0x08dd0e30 _ZN20CSGSNavResponseEventC1Eiii=0x08dd0ef0 _ZN20CSGSNavResponseEventC1EiRKS_=0x08dd11b4 _ZN20CSGSNavResponseEventC1ER14CHBInputStream=0x08dd1408 _ZN29CSGSNavNotificationAttributesC1Ev=0x08dd089c _ZN29CSGSNavNotificationAttributesD1Ev=0x08dd08b6 _ZTV12CHBDataEventI29CSGSNavNotificationAttributesE=0x09851fe0 _ZN12CHBDataEventI29CSGSNavNotificationAttributesEC2Ev=0x08dd08c8 _ZN12CHBDataEventI29CSGSNavNotificationAttributesED2Ev=0x08dd08f8 _ZN12CHBDataEventI29CSGSNavNotificationAttributesED1Ev=0x08dd094c _ZN12CHBDataEventI29CSGSNavNotificationAttributesED0Ev=0x08dd097c _ZTV24CSGSNavNotificationEvent=0x09852010 _ZN24CSGSNavNotificationEventC1Ev=0x08dd0928 _ZN24CSGSNavNotificationEventD1Ev=0x08dd0a88 _ZN24CSGSNavNotificationEventD0Ev=0x08dd0aa8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN14CSGSNavRequestC1Ev=0x08dd1810 _ZN14CSGSNavRequestC1ER14CHBInputStream=0x08dd1e14 _ZN14CSGSNavRequestD1Ev=0x08dd16b0 _ZTV19CSGSNavRequestEvent=0x098520ac _ZN19CSGSNavRequestEventD1Ev=0x08dd1790 _ZN19CSGSNavRequestEventD0Ev=0x08dd1758 _ZN19CSGSNavRequestEventC1Eii=0x08dd188c _ZN19CSGSNavRequestEventC1ER14CHBInputStream=0x08dd1ea4 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN15CSGSNavResponseC1Ev=0x08dd0e98 _ZN15CSGSNavResponseC1ERKS_=0x08dd1090 _ZN15CSGSNavResponseC1ER14CHBInputStream=0x08dd13a0 _ZN15CSGSNavResponseD1Ev=0x08dd0dcc _ZTV20CSGSNavResponseEvent=0x09852050 _ZN20CSGSNavResponseEventD1Ev=0x08dd0e68 _ZN20CSGSNavResponseEventD0Ev=0x08dd0e30 _ZN20CSGSNavResponseEventC1Eiii=0x08dd0ef0 _ZN20CSGSNavResponseEventC1EiRKS_=0x08dd11b4 _ZN20CSGSNavResponseEventC1ER14CHBInputStream=0x08dd1408 _ZN29CSGSNavNotificationAttributesC1Ev=0x08dd089c _ZN29CSGSNavNotificationAttributesD1Ev=0x08dd08b6 _ZTV12CHBDataEventI29CSGSNavNotificationAttributesE=0x09851fe0 _ZN12CHBDataEventI29CSGSNavNotificationAttributesEC2Ev=0x08dd08c8 _ZN12CHBDataEventI29CSGSNavNotificationAttributesED2Ev=0x08dd08f8 _ZN12CHBDataEventI29CSGSNavNotificationAttributesED1Ev=0x08dd094c _ZN12CHBDataEventI29CSGSNavNotificationAttributesED0Ev=0x08dd097c _ZTV24CSGSNavNotificationEvent=0x09852010 _ZN24CSGSNavNotificationEventC1Ev=0x08dd0928 _ZN24CSGSNavNotificationEventD1Ev=0x08dd0a88 _ZN24CSGSNavNotificationEventD0Ev=0x08dd0aa8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV27CSGSNavNotificationListener=0x09851ffc _ZN27CSGSNavNotificationListenerC2Ev=0x08dd09b4 _ZN27CSGSNavNotificationListenerD2Ev=0x08dd09d8 _ZN27CSGSNavNotificationListenerD1Ev=0x08dd0a10 _ZN27CSGSNavNotificationListenerD0Ev=0x08dd0a48 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSGSNavNotificationAttributes>;
 template CHBDataEvent<CSGSNavNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSGSNavNotificationAttributes>::~CHBDataEvent();
 
+class CSGSNavNotificationEvent;
+
+class CSGSNavNotificationListener : public CHBEventReceiver {
+public:
+    CSGSNavNotificationListener();
+    virtual ~CSGSNavNotificationListener();
+    virtual void onEvent(CSGSNavNotificationEvent *event) = 0;
+};
+
 class CSGSNavNotificationEvent : public CHBDataEvent<CSGSNavNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d0fb24");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08dd0ad4");
 
 private:
-    static void deliver(CSGSNavNotificationEvent *event, CHBEventListener<CSGSNavNotificationEvent> *listener) __asm__("FUN_08dd0b0c");
+    static void deliver(CSGSNavNotificationEvent *event, CSGSNavNotificationListener *listener) __asm__("FUN_08dd0b0c");
 };
 
 CSGSNavNotificationEvent::CSGSNavNotificationEvent()
@@ -198,7 +207,18 @@ void CSGSNavNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSGSNavNotificationEvent::deliver(CSGSNavNotificationEvent *event, CHBEventListener<CSGSNavNotificationEvent> *listener)
+void CSGSNavNotificationEvent::deliver(CSGSNavNotificationEvent *event, CSGSNavNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSGSNav[] __asm__("s_0985202c");
+
+CSGSNavNotificationListener::CSGSNavNotificationListener()
+{
+}
+
+CSGSNavNotificationListener::~CSGSNavNotificationListener()
+{
+    leave(interfaceSGSNav, this);
 }

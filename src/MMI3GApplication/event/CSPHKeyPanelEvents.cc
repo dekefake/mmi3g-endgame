@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN19CSPHKeyPanelRequestC1ER14CHBInputStream=0x08708e90 _ZTV24CSPHKeyPanelRequestEvent=0x095d785c _ZN24CSPHKeyPanelRequestEventD1Ev=0x08708f48 _ZN24CSPHKeyPanelRequestEventD0Ev=0x08708f68 _ZN24CSPHKeyPanelRequestEventC1Eii=0x08708eec _ZN24CSPHKeyPanelRequestEventC1ER14CHBInputStream=0x08708f10 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN20CSPHKeyPanelResponseC1Ev=0x08708a14 _ZN20CSPHKeyPanelResponseC1ERKS_=0x08708a3c _ZN20CSPHKeyPanelResponseC1ER14CHBInputStream=0x08708ae8 _ZN20CSPHKeyPanelResponseD1Ev=0x08708a8c _ZTV25CSPHKeyPanelResponseEvent=0x095d7810 _ZN25CSPHKeyPanelResponseEventD1Ev=0x08708bfc _ZN25CSPHKeyPanelResponseEventD0Ev=0x08708c2c _ZN25CSPHKeyPanelResponseEventC1Eiii=0x08708b58 _ZN25CSPHKeyPanelResponseEventC1EiRKS_=0x08708b88 _ZN25CSPHKeyPanelResponseEventC1ER14CHBInputStream=0x08708bc4 _ZN34CSPHKeyPanelNotificationAttributesC1Ev=0x087086c4 _ZN34CSPHKeyPanelNotificationAttributesD1Ev=0x087086de _ZTV12CHBDataEventI34CSPHKeyPanelNotificationAttributesE=0x095d7798 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesEC2Ev=0x087086f0 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED2Ev=0x08708720 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED1Ev=0x08708774 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED0Ev=0x087087a4 _ZTV29CSPHKeyPanelNotificationEvent=0x095d77c8 _ZN29CSPHKeyPanelNotificationEventC1Ev=0x08708750 _ZN29CSPHKeyPanelNotificationEventD1Ev=0x087088b0 _ZN29CSPHKeyPanelNotificationEventD0Ev=0x087088d0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 memcpy=0x08049910 _ZTV12CHBDataEventI21CSPHKeyPanelSAMsgDataE=0x099ad3d4 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataEC2ERKS0_=0x090cc288 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED2Ev=0x090cc2c4 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED1Ev=0x090cc544 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED0Ev=0x090cc564 _ZTV22CSPHKeyPanelSAMsgEvent=0x099ad3b8 _ZN22CSPHKeyPanelSAMsgEventC1ERK21CSPHKeyPanelSAMsgData=0x090cc2e4 _ZN22CSPHKeyPanelSAMsgEventD1Ev=0x090cc928 _ZN22CSPHKeyPanelSAMsgEventD0Ev=0x090cc948 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN19CSPHKeyPanelRequestC1ER14CHBInputStream=0x08708e90 _ZTV24CSPHKeyPanelRequestEvent=0x095d785c _ZN24CSPHKeyPanelRequestEventD1Ev=0x08708f48 _ZN24CSPHKeyPanelRequestEventD0Ev=0x08708f68 _ZN24CSPHKeyPanelRequestEventC1Eii=0x08708eec _ZN24CSPHKeyPanelRequestEventC1ER14CHBInputStream=0x08708f10 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN20CSPHKeyPanelResponseC1Ev=0x08708a14 _ZN20CSPHKeyPanelResponseC1ERKS_=0x08708a3c _ZN20CSPHKeyPanelResponseC1ER14CHBInputStream=0x08708ae8 _ZN20CSPHKeyPanelResponseD1Ev=0x08708a8c _ZTV25CSPHKeyPanelResponseEvent=0x095d7810 _ZN25CSPHKeyPanelResponseEventD1Ev=0x08708bfc _ZN25CSPHKeyPanelResponseEventD0Ev=0x08708c2c _ZN25CSPHKeyPanelResponseEventC1Eiii=0x08708b58 _ZN25CSPHKeyPanelResponseEventC1EiRKS_=0x08708b88 _ZN25CSPHKeyPanelResponseEventC1ER14CHBInputStream=0x08708bc4 _ZN34CSPHKeyPanelNotificationAttributesC1Ev=0x087086c4 _ZN34CSPHKeyPanelNotificationAttributesD1Ev=0x087086de _ZTV12CHBDataEventI34CSPHKeyPanelNotificationAttributesE=0x095d7798 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesEC2Ev=0x087086f0 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED2Ev=0x08708720 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED1Ev=0x08708774 _ZN12CHBDataEventI34CSPHKeyPanelNotificationAttributesED0Ev=0x087087a4 _ZTV29CSPHKeyPanelNotificationEvent=0x095d77c8 _ZN29CSPHKeyPanelNotificationEventC1Ev=0x08708750 _ZN29CSPHKeyPanelNotificationEventD1Ev=0x087088b0 _ZN29CSPHKeyPanelNotificationEventD0Ev=0x087088d0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV32CSPHKeyPanelNotificationListener=0x095d77b4 _ZN32CSPHKeyPanelNotificationListenerC2Ev=0x087087dc _ZN32CSPHKeyPanelNotificationListenerD2Ev=0x08708800 _ZN32CSPHKeyPanelNotificationListenerD1Ev=0x08708838 _ZN32CSPHKeyPanelNotificationListenerD0Ev=0x08708870 memcpy=0x08049910 _ZTV12CHBDataEventI21CSPHKeyPanelSAMsgDataE=0x099ad3d4 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataEC2ERKS0_=0x090cc288 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED2Ev=0x090cc2c4 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED1Ev=0x090cc544 _ZN12CHBDataEventI21CSPHKeyPanelSAMsgDataED0Ev=0x090cc564 _ZTV22CSPHKeyPanelSAMsgEvent=0x099ad3b8 _ZN22CSPHKeyPanelSAMsgEventC1ERK21CSPHKeyPanelSAMsgData=0x090cc2e4 _ZN22CSPHKeyPanelSAMsgEventD1Ev=0x090cc928 _ZN22CSPHKeyPanelSAMsgEventD0Ev=0x090cc948 _ZTV30CSPHKeyPanelSAMsgEventListener=0x099ad3a4 _ZN30CSPHKeyPanelSAMsgEventListenerC2Ev=0x090cc15c _ZN30CSPHKeyPanelSAMsgEventListenerD2Ev=0x090cc13c _ZN30CSPHKeyPanelSAMsgEventListenerD1Ev=0x090cc23c _ZN30CSPHKeyPanelSAMsgEventListenerD0Ev=0x090cc25c */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -163,6 +163,15 @@ extern template class CHBDataEvent<CSPHKeyPanelNotificationAttributes>;
 template CHBDataEvent<CSPHKeyPanelNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHKeyPanelNotificationAttributes>::~CHBDataEvent();
 
+class CSPHKeyPanelNotificationEvent;
+
+class CSPHKeyPanelNotificationListener : public CHBEventReceiver {
+public:
+    CSPHKeyPanelNotificationListener();
+    virtual ~CSPHKeyPanelNotificationListener();
+    virtual void onEvent(CSPHKeyPanelNotificationEvent *event) = 0;
+};
+
 class CSPHKeyPanelNotificationEvent : public CHBDataEvent<CSPHKeyPanelNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09cf639c");
@@ -173,7 +182,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_087088fc");
 
 private:
-    static void deliver(CSPHKeyPanelNotificationEvent *event, CHBEventListener<CSPHKeyPanelNotificationEvent> *listener) __asm__("FUN_08708934");
+    static void deliver(CSPHKeyPanelNotificationEvent *event, CSPHKeyPanelNotificationListener *listener) __asm__("FUN_08708934");
 };
 
 CSPHKeyPanelNotificationEvent::CSPHKeyPanelNotificationEvent()
@@ -197,9 +206,20 @@ void CSPHKeyPanelNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHKeyPanelNotificationEvent::deliver(CSPHKeyPanelNotificationEvent *event, CHBEventListener<CSPHKeyPanelNotificationEvent> *listener)
+void CSPHKeyPanelNotificationEvent::deliver(CSPHKeyPanelNotificationEvent *event, CSPHKeyPanelNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHKeyPanel[] __asm__("s_095d77e4");
+
+CSPHKeyPanelNotificationListener::CSPHKeyPanelNotificationListener()
+{
+}
+
+CSPHKeyPanelNotificationListener::~CSPHKeyPanelNotificationListener()
+{
+    leave(interfaceSPHKeyPanel, this);
 }
 
 struct CSPHKeyPanelSAMsgData {
@@ -209,6 +229,15 @@ struct CSPHKeyPanelSAMsgData {
 extern template class CHBDataEvent<CSPHKeyPanelSAMsgData>;
 template CHBDataEvent<CSPHKeyPanelSAMsgData>::CHBDataEvent(const CSPHKeyPanelSAMsgData &);
 template CHBDataEvent<CSPHKeyPanelSAMsgData>::~CHBDataEvent();
+
+class CSPHKeyPanelSAMsgEvent;
+
+class CSPHKeyPanelSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHKeyPanelSAMsgEventListener();
+    virtual ~CSPHKeyPanelSAMsgEventListener();
+    virtual void onEvent(CSPHKeyPanelSAMsgEvent *event) = 0;
+};
 
 class CSPHKeyPanelSAMsgEvent : public CHBDataEvent<CSPHKeyPanelSAMsgData> {
 public:
@@ -220,7 +249,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090cc99c");
 
 private:
-    static void deliver(CSPHKeyPanelSAMsgEvent *event, CHBEventListener<CSPHKeyPanelSAMsgEvent> *listener) __asm__("FUN_090cc9d4");
+    static void deliver(CSPHKeyPanelSAMsgEvent *event, CSPHKeyPanelSAMsgEventListener *listener) __asm__("FUN_090cc9d4");
 };
 
 CSPHKeyPanelSAMsgEvent::CSPHKeyPanelSAMsgEvent(const CSPHKeyPanelSAMsgData &data) : CHBDataEvent<CSPHKeyPanelSAMsgData>(data)
@@ -244,7 +273,15 @@ void CSPHKeyPanelSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHKeyPanelSAMsgEvent::deliver(CSPHKeyPanelSAMsgEvent *event, CHBEventListener<CSPHKeyPanelSAMsgEvent> *listener)
+void CSPHKeyPanelSAMsgEvent::deliver(CSPHKeyPanelSAMsgEvent *event, CSPHKeyPanelSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHKeyPanelSAMsgEventListener::CSPHKeyPanelSAMsgEventListener()
+{
+}
+
+CSPHKeyPanelSAMsgEventListener::~CSPHKeyPanelSAMsgEventListener()
+{
 }

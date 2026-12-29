@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN21CSPHCarComfortRequestC1Ev=0x09150a84 _ZN21CSPHCarComfortRequestC1ER14CHBInputStream=0x09150b88 _ZN21CSPHCarComfortRequestD1Ev=0x09150ab0 _ZTV26CSPHCarComfortRequestEvent=0x099d3ff0 _ZN26CSPHCarComfortRequestEventD1Ev=0x09150cd8 _ZN26CSPHCarComfortRequestEventD0Ev=0x09150d08 _ZN26CSPHCarComfortRequestEventC1Eii=0x09150c70 _ZN26CSPHCarComfortRequestEventC1ER14CHBInputStream=0x09150ca0 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN22CSPHCarComfortResponseC1Ev=0x0914fecc _ZN22CSPHCarComfortResponseC1ERKS_=0x0914ffa4 _ZN22CSPHCarComfortResponseC1ER14CHBInputStream=0x091504a4 _ZN22CSPHCarComfortResponseD1Ev=0x091501d0 _ZTV27CSPHCarComfortResponseEvent=0x099d3fa4 _ZN27CSPHCarComfortResponseEventD1Ev=0x09150830 _ZN27CSPHCarComfortResponseEventD0Ev=0x09150860 _ZN27CSPHCarComfortResponseEventC1Eiii=0x0915078c _ZN27CSPHCarComfortResponseEventC1EiRKS_=0x091507bc _ZN27CSPHCarComfortResponseEventC1ER14CHBInputStream=0x091507f8 _ZN23CSPHCarComfortSAMsgDataC1ERKS_=0x090a923c _ZN23CSPHCarComfortSAMsgDataD1Ev=0x090a5284 _ZTV12CHBDataEventI23CSPHCarComfortSAMsgDataE=0x0999aed4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataEC2ERKS0_=0x090a92e0 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED2Ev=0x090a91e4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED1Ev=0x090a99f4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED0Ev=0x090a9a24 _ZTV24CSPHCarComfortSAMsgEvent=0x0999aeb8 _ZN24CSPHCarComfortSAMsgEventC1ERK23CSPHCarComfortSAMsgData=0x090a9318 _ZN24CSPHCarComfortSAMsgEventD1Ev=0x090a9df4 _ZN24CSPHCarComfortSAMsgEventD0Ev=0x090a9e14 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN36CSPHCarComfortNotificationAttributesC1Ev=0x0914fa8c _ZN36CSPHCarComfortNotificationAttributesD1Ev=0x0914faa6 _ZTV12CHBDataEventI36CSPHCarComfortNotificationAttributesE=0x099d3f28 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesEC2Ev=0x0914fab8 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED2Ev=0x0914fae8 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED1Ev=0x0914fb3c _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED0Ev=0x0914fb6c _ZTV31CSPHCarComfortNotificationEvent=0x099d3f58 _ZN31CSPHCarComfortNotificationEventC1Ev=0x0914fb18 _ZN31CSPHCarComfortNotificationEventD1Ev=0x0914fc78 _ZN31CSPHCarComfortNotificationEventD0Ev=0x0914fc98 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN21CSPHCarComfortRequestC1Ev=0x09150a84 _ZN21CSPHCarComfortRequestC1ER14CHBInputStream=0x09150b88 _ZN21CSPHCarComfortRequestD1Ev=0x09150ab0 _ZTV26CSPHCarComfortRequestEvent=0x099d3ff0 _ZN26CSPHCarComfortRequestEventD1Ev=0x09150cd8 _ZN26CSPHCarComfortRequestEventD0Ev=0x09150d08 _ZN26CSPHCarComfortRequestEventC1Eii=0x09150c70 _ZN26CSPHCarComfortRequestEventC1ER14CHBInputStream=0x09150ca0 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN22CSPHCarComfortResponseC1Ev=0x0914fecc _ZN22CSPHCarComfortResponseC1ERKS_=0x0914ffa4 _ZN22CSPHCarComfortResponseC1ER14CHBInputStream=0x091504a4 _ZN22CSPHCarComfortResponseD1Ev=0x091501d0 _ZTV27CSPHCarComfortResponseEvent=0x099d3fa4 _ZN27CSPHCarComfortResponseEventD1Ev=0x09150830 _ZN27CSPHCarComfortResponseEventD0Ev=0x09150860 _ZN27CSPHCarComfortResponseEventC1Eiii=0x0915078c _ZN27CSPHCarComfortResponseEventC1EiRKS_=0x091507bc _ZN27CSPHCarComfortResponseEventC1ER14CHBInputStream=0x091507f8 _ZN23CSPHCarComfortSAMsgDataC1ERKS_=0x090a923c _ZN23CSPHCarComfortSAMsgDataD1Ev=0x090a5284 _ZTV12CHBDataEventI23CSPHCarComfortSAMsgDataE=0x0999aed4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataEC2ERKS0_=0x090a92e0 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED2Ev=0x090a91e4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED1Ev=0x090a99f4 _ZN12CHBDataEventI23CSPHCarComfortSAMsgDataED0Ev=0x090a9a24 _ZTV24CSPHCarComfortSAMsgEvent=0x0999aeb8 _ZN24CSPHCarComfortSAMsgEventC1ERK23CSPHCarComfortSAMsgData=0x090a9318 _ZN24CSPHCarComfortSAMsgEventD1Ev=0x090a9df4 _ZN24CSPHCarComfortSAMsgEventD0Ev=0x090a9e14 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV32CSPHCarComfortSAMsgEventListener=0x0999aea4 _ZN32CSPHCarComfortSAMsgEventListenerC2Ev=0x090a90b8 _ZN32CSPHCarComfortSAMsgEventListenerD2Ev=0x090a9098 _ZN32CSPHCarComfortSAMsgEventListenerD1Ev=0x090a9198 _ZN32CSPHCarComfortSAMsgEventListenerD0Ev=0x090a91b8 _ZN36CSPHCarComfortNotificationAttributesC1Ev=0x0914fa8c _ZN36CSPHCarComfortNotificationAttributesD1Ev=0x0914faa6 _ZTV12CHBDataEventI36CSPHCarComfortNotificationAttributesE=0x099d3f28 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesEC2Ev=0x0914fab8 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED2Ev=0x0914fae8 _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED1Ev=0x0914fb3c _ZN12CHBDataEventI36CSPHCarComfortNotificationAttributesED0Ev=0x0914fb6c _ZTV31CSPHCarComfortNotificationEvent=0x099d3f58 _ZN31CSPHCarComfortNotificationEventC1Ev=0x0914fb18 _ZN31CSPHCarComfortNotificationEventD1Ev=0x0914fc78 _ZN31CSPHCarComfortNotificationEventD0Ev=0x0914fc98 _ZTV34CSPHCarComfortNotificationListener=0x099d3f44 _ZN34CSPHCarComfortNotificationListenerC2Ev=0x0914fba4 _ZN34CSPHCarComfortNotificationListenerD2Ev=0x0914fbc8 _ZN34CSPHCarComfortNotificationListenerD1Ev=0x0914fc00 _ZN34CSPHCarComfortNotificationListenerD0Ev=0x0914fc38 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSPHCarComfortSAMsgData>;
 template CHBDataEvent<CSPHCarComfortSAMsgData>::CHBDataEvent(const CSPHCarComfortSAMsgData &);
 template CHBDataEvent<CSPHCarComfortSAMsgData>::~CHBDataEvent();
 
+class CSPHCarComfortSAMsgEvent;
+
+class CSPHCarComfortSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHCarComfortSAMsgEventListener();
+    virtual ~CSPHCarComfortSAMsgEventListener();
+    virtual void onEvent(CSPHCarComfortSAMsgEvent *event) = 0;
+};
+
 class CSPHCarComfortSAMsgEvent : public CHBDataEvent<CSPHCarComfortSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ea3c");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090a9e68");
 
 private:
-    static void deliver(CSPHCarComfortSAMsgEvent *event, CHBEventListener<CSPHCarComfortSAMsgEvent> *listener) __asm__("FUN_090a9ea0");
+    static void deliver(CSPHCarComfortSAMsgEvent *event, CSPHCarComfortSAMsgEventListener *listener) __asm__("FUN_090a9ea0");
 };
 
 CSPHCarComfortSAMsgEvent::CSPHCarComfortSAMsgEvent(const CSPHCarComfortSAMsgData &data) : CHBDataEvent<CSPHCarComfortSAMsgData>(data)
@@ -198,9 +207,17 @@ void CSPHCarComfortSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHCarComfortSAMsgEvent::deliver(CSPHCarComfortSAMsgEvent *event, CHBEventListener<CSPHCarComfortSAMsgEvent> *listener)
+void CSPHCarComfortSAMsgEvent::deliver(CSPHCarComfortSAMsgEvent *event, CSPHCarComfortSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHCarComfortSAMsgEventListener::CSPHCarComfortSAMsgEventListener()
+{
+}
+
+CSPHCarComfortSAMsgEventListener::~CSPHCarComfortSAMsgEventListener()
+{
 }
 
 class CSPHCarComfortNotificationAttributes {
@@ -216,6 +233,15 @@ extern template class CHBDataEvent<CSPHCarComfortNotificationAttributes>;
 template CHBDataEvent<CSPHCarComfortNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHCarComfortNotificationAttributes>::~CHBDataEvent();
 
+class CSPHCarComfortNotificationEvent;
+
+class CSPHCarComfortNotificationListener : public CHBEventReceiver {
+public:
+    CSPHCarComfortNotificationListener();
+    virtual ~CSPHCarComfortNotificationListener();
+    virtual void onEvent(CSPHCarComfortNotificationEvent *event) = 0;
+};
+
 class CSPHCarComfortNotificationEvent : public CHBDataEvent<CSPHCarComfortNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80618");
@@ -226,7 +252,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0914fcc4");
 
 private:
-    static void deliver(CSPHCarComfortNotificationEvent *event, CHBEventListener<CSPHCarComfortNotificationEvent> *listener) __asm__("FUN_0914fcfc");
+    static void deliver(CSPHCarComfortNotificationEvent *event, CSPHCarComfortNotificationListener *listener) __asm__("FUN_0914fcfc");
 };
 
 CSPHCarComfortNotificationEvent::CSPHCarComfortNotificationEvent()
@@ -250,7 +276,18 @@ void CSPHCarComfortNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHCarComfortNotificationEvent::deliver(CSPHCarComfortNotificationEvent *event, CHBEventListener<CSPHCarComfortNotificationEvent> *listener)
+void CSPHCarComfortNotificationEvent::deliver(CSPHCarComfortNotificationEvent *event, CSPHCarComfortNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHCarComfort[] __asm__("d_099d3f74");
+
+CSPHCarComfortNotificationListener::CSPHCarComfortNotificationListener()
+{
+}
+
+CSPHCarComfortNotificationListener::~CSPHCarComfortNotificationListener()
+{
+    leave(interfaceSPHCarComfort, this);
 }

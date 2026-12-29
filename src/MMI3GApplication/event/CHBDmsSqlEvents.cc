@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CHBDmsSqlRequestC1Ev=0x0832e458 _ZN16CHBDmsSqlRequestC1ER14CHBInputStream=0x0832e690 _ZN16CHBDmsSqlRequestD1Ev=0x0832e388 _ZTV21CHBDmsSqlRequestEvent=0x094899bc _ZN21CHBDmsSqlRequestEventD1Ev=0x0832e428 _ZN21CHBDmsSqlRequestEventD0Ev=0x0832e3f0 _ZN21CHBDmsSqlRequestEventC1Eii=0x0832e4b0 _ZN21CHBDmsSqlRequestEventC1ER14CHBInputStream=0x0832e6f8 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN17CHBDmsSqlResponseC1Ev=0x0832ddf0 _ZN17CHBDmsSqlResponseC1ERKS_=0x0832df5c _ZN17CHBDmsSqlResponseC1ER14CHBInputStream=0x0832e17c _ZN17CHBDmsSqlResponseD1Ev=0x0832dd54 _ZTV22CHBDmsSqlResponseEvent=0x0948995c _ZN22CHBDmsSqlResponseEventD1Ev=0x0832ddc0 _ZN22CHBDmsSqlResponseEventD0Ev=0x0832dd88 _ZN22CHBDmsSqlResponseEventC1Eiii=0x0832de34 _ZN22CHBDmsSqlResponseEventC1EiRKS_=0x0832dff4 _ZN22CHBDmsSqlResponseEventC1ER14CHBInputStream=0x0832e1d0 _ZN31CHBDmsSqlNotificationAttributesC1Ev=0x08f60064 _ZN31CHBDmsSqlNotificationAttributesD1Ev=0x08f6007e _ZTV12CHBDataEventI31CHBDmsSqlNotificationAttributesE=0x09930678 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesEC2Ev=0x08f60090 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED2Ev=0x08f600c0 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED1Ev=0x08f60114 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED0Ev=0x08f60144 _ZTV26CHBDmsSqlNotificationEvent=0x099306a8 _ZN26CHBDmsSqlNotificationEventC1Ev=0x08f600f0 _ZN26CHBDmsSqlNotificationEventD1Ev=0x08f60250 _ZN26CHBDmsSqlNotificationEventD0Ev=0x08f60270 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CHBDmsSqlRequestC1Ev=0x0832e458 _ZN16CHBDmsSqlRequestC1ER14CHBInputStream=0x0832e690 _ZN16CHBDmsSqlRequestD1Ev=0x0832e388 _ZTV21CHBDmsSqlRequestEvent=0x094899bc _ZN21CHBDmsSqlRequestEventD1Ev=0x0832e428 _ZN21CHBDmsSqlRequestEventD0Ev=0x0832e3f0 _ZN21CHBDmsSqlRequestEventC1Eii=0x0832e4b0 _ZN21CHBDmsSqlRequestEventC1ER14CHBInputStream=0x0832e6f8 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN17CHBDmsSqlResponseC1Ev=0x0832ddf0 _ZN17CHBDmsSqlResponseC1ERKS_=0x0832df5c _ZN17CHBDmsSqlResponseC1ER14CHBInputStream=0x0832e17c _ZN17CHBDmsSqlResponseD1Ev=0x0832dd54 _ZTV22CHBDmsSqlResponseEvent=0x0948995c _ZN22CHBDmsSqlResponseEventD1Ev=0x0832ddc0 _ZN22CHBDmsSqlResponseEventD0Ev=0x0832dd88 _ZN22CHBDmsSqlResponseEventC1Eiii=0x0832de34 _ZN22CHBDmsSqlResponseEventC1EiRKS_=0x0832dff4 _ZN22CHBDmsSqlResponseEventC1ER14CHBInputStream=0x0832e1d0 _ZN31CHBDmsSqlNotificationAttributesC1Ev=0x08f60064 _ZN31CHBDmsSqlNotificationAttributesD1Ev=0x08f6007e _ZTV12CHBDataEventI31CHBDmsSqlNotificationAttributesE=0x09930678 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesEC2Ev=0x08f60090 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED2Ev=0x08f600c0 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED1Ev=0x08f60114 _ZN12CHBDataEventI31CHBDmsSqlNotificationAttributesED0Ev=0x08f60144 _ZTV26CHBDmsSqlNotificationEvent=0x099306a8 _ZN26CHBDmsSqlNotificationEventC1Ev=0x08f600f0 _ZN26CHBDmsSqlNotificationEventD1Ev=0x08f60250 _ZN26CHBDmsSqlNotificationEventD0Ev=0x08f60270 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CHBDmsSqlNotificationListener=0x09930694 _ZN29CHBDmsSqlNotificationListenerC2Ev=0x08f6017c _ZN29CHBDmsSqlNotificationListenerD2Ev=0x08f601a0 _ZN29CHBDmsSqlNotificationListenerD1Ev=0x08f601d8 _ZN29CHBDmsSqlNotificationListenerD0Ev=0x08f60210 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CHBDmsSqlNotificationAttributes>;
 template CHBDataEvent<CHBDmsSqlNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CHBDmsSqlNotificationAttributes>::~CHBDataEvent();
 
+class CHBDmsSqlNotificationEvent;
+
+class CHBDmsSqlNotificationListener : public CHBEventReceiver {
+public:
+    CHBDmsSqlNotificationListener();
+    virtual ~CHBDmsSqlNotificationListener();
+    virtual void onEvent(CHBDmsSqlNotificationEvent *event) = 0;
+};
+
 class CHBDmsSqlNotificationEvent : public CHBDataEvent<CHBDmsSqlNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d76958");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08f6029c");
 
 private:
-    static void deliver(CHBDmsSqlNotificationEvent *event, CHBEventListener<CHBDmsSqlNotificationEvent> *listener) __asm__("FUN_08f602d4");
+    static void deliver(CHBDmsSqlNotificationEvent *event, CHBDmsSqlNotificationListener *listener) __asm__("FUN_08f602d4");
 };
 
 CHBDmsSqlNotificationEvent::CHBDmsSqlNotificationEvent()
@@ -198,7 +207,18 @@ void CHBDmsSqlNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CHBDmsSqlNotificationEvent::deliver(CHBDmsSqlNotificationEvent *event, CHBEventListener<CHBDmsSqlNotificationEvent> *listener)
+void CHBDmsSqlNotificationEvent::deliver(CHBDmsSqlNotificationEvent *event, CHBDmsSqlNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceHBDmsSql[] __asm__("s_099306c4");
+
+CHBDmsSqlNotificationListener::CHBDmsSqlNotificationListener()
+{
+}
+
+CHBDmsSqlNotificationListener::~CHBDmsSqlNotificationListener()
+{
+    leave(interfaceHBDmsSql, this);
 }

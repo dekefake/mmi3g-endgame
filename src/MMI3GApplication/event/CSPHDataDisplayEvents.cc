@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN14CDDRequestDataC1Ev=0x09173528 _ZN14CDDRequestDataC1ER14CHBInputStream=0x09173780 _ZN14CDDRequestDataD1Ev=0x09173478 _ZTV27CSPHDataDisplayRequestEvent=0x099d591c _ZN27CSPHDataDisplayRequestEventD1Ev=0x091734f8 _ZN27CSPHDataDisplayRequestEventD0Ev=0x091734c0 _ZN27CSPHDataDisplayRequestEventC1Eii=0x09173558 _ZN27CSPHDataDisplayRequestEventC1ER14CHBInputStream=0x091737c4 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN9CDDValuesC1Ev=0x09172df8 _ZN9CDDValuesC1ERKS_=0x09172e34 _ZN9CDDValuesC1ER14CHBInputStream=0x09172f90 _ZN9CDDValuesD1Ev=0x09172edc _ZTV28CSPHDataDisplayResponseEvent=0x099d58cc _ZN28CSPHDataDisplayResponseEventD1Ev=0x091730f8 _ZN28CSPHDataDisplayResponseEventD0Ev=0x09173128 _ZN28CSPHDataDisplayResponseEventC1Eiii=0x09173054 _ZN28CSPHDataDisplayResponseEventC1EiRKS_=0x09173084 _ZN28CSPHDataDisplayResponseEventC1ER14CHBInputStream=0x091730c0 _ZN24CSPHDataDisplaySAMsgDataC1ERKS_=0x090c3108 _ZN24CSPHDataDisplaySAMsgDataD1Ev=0x090c2fa0 _ZTV12CHBDataEventI24CSPHDataDisplaySAMsgDataE=0x099a8b94 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataEC2ERKS0_=0x090c31e0 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED2Ev=0x090c2ff8 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED1Ev=0x090c38bc _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED0Ev=0x090c38ec _ZTV25CSPHDataDisplaySAMsgEvent=0x099a8b78 _ZN25CSPHDataDisplaySAMsgEventC1ERK24CSPHDataDisplaySAMsgData=0x090c3218 _ZN25CSPHDataDisplaySAMsgEventD1Ev=0x090c3cbc _ZN25CSPHDataDisplaySAMsgEventD0Ev=0x090c3cdc _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN37CSPHDataDisplayNotificationAttributesC1Ev=0x09172a30 _ZN37CSPHDataDisplayNotificationAttributesD1Ev=0x09172a4a _ZTV12CHBDataEventI37CSPHDataDisplayNotificationAttributesE=0x099d584c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesEC2Ev=0x09172a5c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED2Ev=0x09172a8c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED1Ev=0x09172ae0 _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED0Ev=0x09172b10 _ZTV32CSPHDataDisplayNotificationEvent=0x099d587c _ZN32CSPHDataDisplayNotificationEventC1Ev=0x09172abc _ZN32CSPHDataDisplayNotificationEventD1Ev=0x09172c1c _ZN32CSPHDataDisplayNotificationEventD0Ev=0x09172c3c */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN14CDDRequestDataC1Ev=0x09173528 _ZN14CDDRequestDataC1ER14CHBInputStream=0x09173780 _ZN14CDDRequestDataD1Ev=0x09173478 _ZTV27CSPHDataDisplayRequestEvent=0x099d591c _ZN27CSPHDataDisplayRequestEventD1Ev=0x091734f8 _ZN27CSPHDataDisplayRequestEventD0Ev=0x091734c0 _ZN27CSPHDataDisplayRequestEventC1Eii=0x09173558 _ZN27CSPHDataDisplayRequestEventC1ER14CHBInputStream=0x091737c4 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN9CDDValuesC1Ev=0x09172df8 _ZN9CDDValuesC1ERKS_=0x09172e34 _ZN9CDDValuesC1ER14CHBInputStream=0x09172f90 _ZN9CDDValuesD1Ev=0x09172edc _ZTV28CSPHDataDisplayResponseEvent=0x099d58cc _ZN28CSPHDataDisplayResponseEventD1Ev=0x091730f8 _ZN28CSPHDataDisplayResponseEventD0Ev=0x09173128 _ZN28CSPHDataDisplayResponseEventC1Eiii=0x09173054 _ZN28CSPHDataDisplayResponseEventC1EiRKS_=0x09173084 _ZN28CSPHDataDisplayResponseEventC1ER14CHBInputStream=0x091730c0 _ZN24CSPHDataDisplaySAMsgDataC1ERKS_=0x090c3108 _ZN24CSPHDataDisplaySAMsgDataD1Ev=0x090c2fa0 _ZTV12CHBDataEventI24CSPHDataDisplaySAMsgDataE=0x099a8b94 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataEC2ERKS0_=0x090c31e0 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED2Ev=0x090c2ff8 _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED1Ev=0x090c38bc _ZN12CHBDataEventI24CSPHDataDisplaySAMsgDataED0Ev=0x090c38ec _ZTV25CSPHDataDisplaySAMsgEvent=0x099a8b78 _ZN25CSPHDataDisplaySAMsgEventC1ERK24CSPHDataDisplaySAMsgData=0x090c3218 _ZN25CSPHDataDisplaySAMsgEventD1Ev=0x090c3cbc _ZN25CSPHDataDisplaySAMsgEventD0Ev=0x090c3cdc _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV33CSPHDataDisplaySAMsgEventListener=0x099a8b64 _ZN33CSPHDataDisplaySAMsgEventListenerC2Ev=0x090c2de0 _ZN33CSPHDataDisplaySAMsgEventListenerD2Ev=0x090c2dc0 _ZN33CSPHDataDisplaySAMsgEventListenerD1Ev=0x090c2ec0 _ZN33CSPHDataDisplaySAMsgEventListenerD0Ev=0x090c2ee0 _ZN37CSPHDataDisplayNotificationAttributesC1Ev=0x09172a30 _ZN37CSPHDataDisplayNotificationAttributesD1Ev=0x09172a4a _ZTV12CHBDataEventI37CSPHDataDisplayNotificationAttributesE=0x099d584c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesEC2Ev=0x09172a5c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED2Ev=0x09172a8c _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED1Ev=0x09172ae0 _ZN12CHBDataEventI37CSPHDataDisplayNotificationAttributesED0Ev=0x09172b10 _ZTV32CSPHDataDisplayNotificationEvent=0x099d587c _ZN32CSPHDataDisplayNotificationEventC1Ev=0x09172abc _ZN32CSPHDataDisplayNotificationEventD1Ev=0x09172c1c _ZN32CSPHDataDisplayNotificationEventD0Ev=0x09172c3c _ZTV35CSPHDataDisplayNotificationListener=0x099d5868 _ZN35CSPHDataDisplayNotificationListenerC2Ev=0x09172b48 _ZN35CSPHDataDisplayNotificationListenerD2Ev=0x09172b6c _ZN35CSPHDataDisplayNotificationListenerD1Ev=0x09172ba4 _ZN35CSPHDataDisplayNotificationListenerD0Ev=0x09172bdc */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSPHDataDisplaySAMsgData>;
 template CHBDataEvent<CSPHDataDisplaySAMsgData>::CHBDataEvent(const CSPHDataDisplaySAMsgData &);
 template CHBDataEvent<CSPHDataDisplaySAMsgData>::~CHBDataEvent();
 
+class CSPHDataDisplaySAMsgEvent;
+
+class CSPHDataDisplaySAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHDataDisplaySAMsgEventListener();
+    virtual ~CSPHDataDisplaySAMsgEventListener();
+    virtual void onEvent(CSPHDataDisplaySAMsgEvent *event) = 0;
+};
+
 class CSPHDataDisplaySAMsgEvent : public CHBDataEvent<CSPHDataDisplaySAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ef3c");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090c3d30");
 
 private:
-    static void deliver(CSPHDataDisplaySAMsgEvent *event, CHBEventListener<CSPHDataDisplaySAMsgEvent> *listener) __asm__("FUN_090c3d68");
+    static void deliver(CSPHDataDisplaySAMsgEvent *event, CSPHDataDisplaySAMsgEventListener *listener) __asm__("FUN_090c3d68");
 };
 
 CSPHDataDisplaySAMsgEvent::CSPHDataDisplaySAMsgEvent(const CSPHDataDisplaySAMsgData &data) : CHBDataEvent<CSPHDataDisplaySAMsgData>(data)
@@ -198,9 +207,17 @@ void CSPHDataDisplaySAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHDataDisplaySAMsgEvent::deliver(CSPHDataDisplaySAMsgEvent *event, CHBEventListener<CSPHDataDisplaySAMsgEvent> *listener)
+void CSPHDataDisplaySAMsgEvent::deliver(CSPHDataDisplaySAMsgEvent *event, CSPHDataDisplaySAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHDataDisplaySAMsgEventListener::CSPHDataDisplaySAMsgEventListener()
+{
+}
+
+CSPHDataDisplaySAMsgEventListener::~CSPHDataDisplaySAMsgEventListener()
+{
 }
 
 class CSPHDataDisplayNotificationAttributes {
@@ -216,6 +233,15 @@ extern template class CHBDataEvent<CSPHDataDisplayNotificationAttributes>;
 template CHBDataEvent<CSPHDataDisplayNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHDataDisplayNotificationAttributes>::~CHBDataEvent();
 
+class CSPHDataDisplayNotificationEvent;
+
+class CSPHDataDisplayNotificationListener : public CHBEventReceiver {
+public:
+    CSPHDataDisplayNotificationListener();
+    virtual ~CSPHDataDisplayNotificationListener();
+    virtual void onEvent(CSPHDataDisplayNotificationEvent *event) = 0;
+};
+
 class CSPHDataDisplayNotificationEvent : public CHBDataEvent<CSPHDataDisplayNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80938");
@@ -226,7 +252,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_09172c68");
 
 private:
-    static void deliver(CSPHDataDisplayNotificationEvent *event, CHBEventListener<CSPHDataDisplayNotificationEvent> *listener) __asm__("FUN_09172ca0");
+    static void deliver(CSPHDataDisplayNotificationEvent *event, CSPHDataDisplayNotificationListener *listener) __asm__("FUN_09172ca0");
 };
 
 CSPHDataDisplayNotificationEvent::CSPHDataDisplayNotificationEvent()
@@ -250,7 +276,18 @@ void CSPHDataDisplayNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHDataDisplayNotificationEvent::deliver(CSPHDataDisplayNotificationEvent *event, CHBEventListener<CSPHDataDisplayNotificationEvent> *listener)
+void CSPHDataDisplayNotificationEvent::deliver(CSPHDataDisplayNotificationEvent *event, CSPHDataDisplayNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHDataDisplay[] __asm__("d_099d5898");
+
+CSPHDataDisplayNotificationListener::CSPHDataDisplayNotificationListener()
+{
+}
+
+CSPHDataDisplayNotificationListener::~CSPHDataDisplayNotificationListener()
+{
+    leave(interfaceSPHDataDisplay, this);
 }

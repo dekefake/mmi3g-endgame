@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGNavAppRequestC1Ev=0x0817ba50 _ZN16CSGNavAppRequestC1ER14CHBInputStream=0x0817c364 _ZN16CSGNavAppRequestD1Ev=0x0817b8c8 _ZTV21CSGNavAppRequestEvent=0x094017e4 _ZN21CSGNavAppRequestEventD1Ev=0x0817ba20 _ZN21CSGNavAppRequestEventD0Ev=0x0817b9e8 _ZN21CSGNavAppRequestEventC1Eii=0x0817bb54 _ZN21CSGNavAppRequestEventC1ER14CHBInputStream=0x0817c478 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN19CGNavAppMessageDataC1Ev=0x08179444 _ZN19CGNavAppMessageDataC1ERKS_=0x0817ae30 _ZN19CGNavAppMessageDataC1ER14CHBInputStream=0x0817aaec _ZN19CGNavAppMessageDataD1Ev=0x08179114 _ZTV22CSGNavAppResponseEvent=0x09401784 _ZN22CSGNavAppResponseEventD1Ev=0x08179414 _ZN22CSGNavAppResponseEventD0Ev=0x081793dc _ZN22CSGNavAppResponseEventC1Eiii=0x08179704 _ZN22CSGNavAppResponseEventC1ER14CHBInputStream=0x0817adc0 _ZN22CSGNavAppResponseEventC1EiRKS_=0x0817b6c8 _ZN31CSGNavAppNotificationAttributesC1Ev=0x08178d10 _ZN31CSGNavAppNotificationAttributesD1Ev=0x08178d2a _ZTV12CHBDataEventI31CSGNavAppNotificationAttributesE=0x09401710 _ZN12CHBDataEventI31CSGNavAppNotificationAttributesEC2Ev=0x08178d3c _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED2Ev=0x08178d6c _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED1Ev=0x08178dc0 _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED0Ev=0x08178df0 _ZTV26CSGNavAppNotificationEvent=0x09401740 _ZN26CSGNavAppNotificationEventC1Ev=0x08178d9c _ZN26CSGNavAppNotificationEventD1Ev=0x08178efc _ZN26CSGNavAppNotificationEventD0Ev=0x08178f1c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGNavAppRequestC1Ev=0x0817ba50 _ZN16CSGNavAppRequestC1ER14CHBInputStream=0x0817c364 _ZN16CSGNavAppRequestD1Ev=0x0817b8c8 _ZTV21CSGNavAppRequestEvent=0x094017e4 _ZN21CSGNavAppRequestEventD1Ev=0x0817ba20 _ZN21CSGNavAppRequestEventD0Ev=0x0817b9e8 _ZN21CSGNavAppRequestEventC1Eii=0x0817bb54 _ZN21CSGNavAppRequestEventC1ER14CHBInputStream=0x0817c478 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN19CGNavAppMessageDataC1Ev=0x08179444 _ZN19CGNavAppMessageDataC1ERKS_=0x0817ae30 _ZN19CGNavAppMessageDataC1ER14CHBInputStream=0x0817aaec _ZN19CGNavAppMessageDataD1Ev=0x08179114 _ZTV22CSGNavAppResponseEvent=0x09401784 _ZN22CSGNavAppResponseEventD1Ev=0x08179414 _ZN22CSGNavAppResponseEventD0Ev=0x081793dc _ZN22CSGNavAppResponseEventC1Eiii=0x08179704 _ZN22CSGNavAppResponseEventC1ER14CHBInputStream=0x0817adc0 _ZN22CSGNavAppResponseEventC1EiRKS_=0x0817b6c8 _ZN31CSGNavAppNotificationAttributesC1Ev=0x08178d10 _ZN31CSGNavAppNotificationAttributesD1Ev=0x08178d2a _ZTV12CHBDataEventI31CSGNavAppNotificationAttributesE=0x09401710 _ZN12CHBDataEventI31CSGNavAppNotificationAttributesEC2Ev=0x08178d3c _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED2Ev=0x08178d6c _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED1Ev=0x08178dc0 _ZN12CHBDataEventI31CSGNavAppNotificationAttributesED0Ev=0x08178df0 _ZTV26CSGNavAppNotificationEvent=0x09401740 _ZN26CSGNavAppNotificationEventC1Ev=0x08178d9c _ZN26CSGNavAppNotificationEventD1Ev=0x08178efc _ZN26CSGNavAppNotificationEventD0Ev=0x08178f1c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSGNavAppNotificationListener=0x0940172c _ZN29CSGNavAppNotificationListenerC2Ev=0x08178e28 _ZN29CSGNavAppNotificationListenerD2Ev=0x08178e4c _ZN29CSGNavAppNotificationListenerD1Ev=0x08178e84 _ZN29CSGNavAppNotificationListenerD0Ev=0x08178ebc */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSGNavAppNotificationAttributes>;
 template CHBDataEvent<CSGNavAppNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSGNavAppNotificationAttributes>::~CHBDataEvent();
 
+class CSGNavAppNotificationEvent;
+
+class CSGNavAppNotificationListener : public CHBEventReceiver {
+public:
+    CSGNavAppNotificationListener();
+    virtual ~CSGNavAppNotificationListener();
+    virtual void onEvent(CSGNavAppNotificationEvent *event) = 0;
+};
+
 class CSGNavAppNotificationEvent : public CHBDataEvent<CSGNavAppNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09a6dd1c");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08178f48");
 
 private:
-    static void deliver(CSGNavAppNotificationEvent *event, CHBEventListener<CSGNavAppNotificationEvent> *listener) __asm__("FUN_08178f80");
+    static void deliver(CSGNavAppNotificationEvent *event, CSGNavAppNotificationListener *listener) __asm__("FUN_08178f80");
 };
 
 CSGNavAppNotificationEvent::CSGNavAppNotificationEvent()
@@ -198,7 +207,18 @@ void CSGNavAppNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSGNavAppNotificationEvent::deliver(CSGNavAppNotificationEvent *event, CHBEventListener<CSGNavAppNotificationEvent> *listener)
+void CSGNavAppNotificationEvent::deliver(CSGNavAppNotificationEvent *event, CSGNavAppNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSGNavApp[] __asm__("s_0940175c");
+
+CSGNavAppNotificationListener::CSGNavAppNotificationListener()
+{
+}
+
+CSGNavAppNotificationListener::~CSGNavAppNotificationListener()
+{
+    leave(interfaceSGNavApp, this);
 }

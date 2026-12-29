@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV31CSPHPowerManagementRequestEvent=0x099d8a9c _ZN31CSPHPowerManagementRequestEventD1Ev=0x0919dec0 _ZN31CSPHPowerManagementRequestEventD0Ev=0x0919dee0 _ZN31CSPHPowerManagementRequestEventC1Eii=0x0919de78 _ZN31CSPHPowerManagementRequestEventC1ER14CHBInputStream=0x0919de9c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN27CSPHPowerManagementResponseC1ERKS_=0x0919db74 _ZN27CSPHPowerManagementResponseC1ER14CHBInputStream=0x0919db58 _ZTV32CSPHPowerManagementResponseEvent=0x099d8a48 _ZN32CSPHPowerManagementResponseEventD1Ev=0x0919dc40 _ZN32CSPHPowerManagementResponseEventD0Ev=0x0919dc60 _ZN32CSPHPowerManagementResponseEventC1Eiii=0x0919dba8 _ZN32CSPHPowerManagementResponseEventC1EiRKS_=0x0919dbcc _ZN32CSPHPowerManagementResponseEventC1ER14CHBInputStream=0x0919dc08 memcpy=0x08049910 _ZTV12CHBDataEventI28CSPHPowerManagementSAMsgDataE=0x099bb414 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataEC2ERKS0_=0x090eea60 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED2Ev=0x090eea9c _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED1Ev=0x090eecb4 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED0Ev=0x090eecd4 _ZTV29CSPHPowerManagementSAMsgEvent=0x099bb3f8 _ZN29CSPHPowerManagementSAMsgEventC1ERK28CSPHPowerManagementSAMsgData=0x090eeabc _ZN29CSPHPowerManagementSAMsgEventD1Ev=0x090ef098 _ZN29CSPHPowerManagementSAMsgEventD0Ev=0x090ef0b8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN41CSPHPowerManagementNotificationAttributesC1Ev=0x0919d7e8 _ZN41CSPHPowerManagementNotificationAttributesD1Ev=0x0919d802 _ZTV12CHBDataEventI41CSPHPowerManagementNotificationAttributesE=0x099d89c0 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesEC2Ev=0x0919d814 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED2Ev=0x0919d844 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED1Ev=0x0919d898 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED0Ev=0x0919d8c8 _ZTV36CSPHPowerManagementNotificationEvent=0x099d89f0 _ZN36CSPHPowerManagementNotificationEventC1Ev=0x0919d874 _ZN36CSPHPowerManagementNotificationEventD1Ev=0x0919d9d4 _ZN36CSPHPowerManagementNotificationEventD0Ev=0x0919d9f4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV31CSPHPowerManagementRequestEvent=0x099d8a9c _ZN31CSPHPowerManagementRequestEventD1Ev=0x0919dec0 _ZN31CSPHPowerManagementRequestEventD0Ev=0x0919dee0 _ZN31CSPHPowerManagementRequestEventC1Eii=0x0919de78 _ZN31CSPHPowerManagementRequestEventC1ER14CHBInputStream=0x0919de9c _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN27CSPHPowerManagementResponseC1ERKS_=0x0919db74 _ZN27CSPHPowerManagementResponseC1ER14CHBInputStream=0x0919db58 _ZTV32CSPHPowerManagementResponseEvent=0x099d8a48 _ZN32CSPHPowerManagementResponseEventD1Ev=0x0919dc40 _ZN32CSPHPowerManagementResponseEventD0Ev=0x0919dc60 _ZN32CSPHPowerManagementResponseEventC1Eiii=0x0919dba8 _ZN32CSPHPowerManagementResponseEventC1EiRKS_=0x0919dbcc _ZN32CSPHPowerManagementResponseEventC1ER14CHBInputStream=0x0919dc08 memcpy=0x08049910 _ZTV12CHBDataEventI28CSPHPowerManagementSAMsgDataE=0x099bb414 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataEC2ERKS0_=0x090eea60 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED2Ev=0x090eea9c _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED1Ev=0x090eecb4 _ZN12CHBDataEventI28CSPHPowerManagementSAMsgDataED0Ev=0x090eecd4 _ZTV29CSPHPowerManagementSAMsgEvent=0x099bb3f8 _ZN29CSPHPowerManagementSAMsgEventC1ERK28CSPHPowerManagementSAMsgData=0x090eeabc _ZN29CSPHPowerManagementSAMsgEventD1Ev=0x090ef098 _ZN29CSPHPowerManagementSAMsgEventD0Ev=0x090ef0b8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV37CSPHPowerManagementSAMsgEventListener=0x099bb3e4 _ZN37CSPHPowerManagementSAMsgEventListenerC2Ev=0x090ee934 _ZN37CSPHPowerManagementSAMsgEventListenerD2Ev=0x090ee914 _ZN37CSPHPowerManagementSAMsgEventListenerD1Ev=0x090eea14 _ZN37CSPHPowerManagementSAMsgEventListenerD0Ev=0x090eea34 _ZN41CSPHPowerManagementNotificationAttributesC1Ev=0x0919d7e8 _ZN41CSPHPowerManagementNotificationAttributesD1Ev=0x0919d802 _ZTV12CHBDataEventI41CSPHPowerManagementNotificationAttributesE=0x099d89c0 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesEC2Ev=0x0919d814 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED2Ev=0x0919d844 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED1Ev=0x0919d898 _ZN12CHBDataEventI41CSPHPowerManagementNotificationAttributesED0Ev=0x0919d8c8 _ZTV36CSPHPowerManagementNotificationEvent=0x099d89f0 _ZN36CSPHPowerManagementNotificationEventC1Ev=0x0919d874 _ZN36CSPHPowerManagementNotificationEventD1Ev=0x0919d9d4 _ZN36CSPHPowerManagementNotificationEventD0Ev=0x0919d9f4 _ZTV39CSPHPowerManagementNotificationListener=0x099d89dc _ZN39CSPHPowerManagementNotificationListenerC2Ev=0x0919d900 _ZN39CSPHPowerManagementNotificationListenerD2Ev=0x0919d924 _ZN39CSPHPowerManagementNotificationListenerD1Ev=0x0919d95c _ZN39CSPHPowerManagementNotificationListenerD0Ev=0x0919d994 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -140,6 +140,15 @@ extern template class CHBDataEvent<CSPHPowerManagementSAMsgData>;
 template CHBDataEvent<CSPHPowerManagementSAMsgData>::CHBDataEvent(const CSPHPowerManagementSAMsgData &);
 template CHBDataEvent<CSPHPowerManagementSAMsgData>::~CHBDataEvent();
 
+class CSPHPowerManagementSAMsgEvent;
+
+class CSPHPowerManagementSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHPowerManagementSAMsgEventListener();
+    virtual ~CSPHPowerManagementSAMsgEventListener();
+    virtual void onEvent(CSPHPowerManagementSAMsgEvent *event) = 0;
+};
+
 class CSPHPowerManagementSAMsgEvent : public CHBDataEvent<CSPHPowerManagementSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f6bc");
@@ -150,7 +159,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090ef10c");
 
 private:
-    static void deliver(CSPHPowerManagementSAMsgEvent *event, CHBEventListener<CSPHPowerManagementSAMsgEvent> *listener) __asm__("FUN_090ef144");
+    static void deliver(CSPHPowerManagementSAMsgEvent *event, CSPHPowerManagementSAMsgEventListener *listener) __asm__("FUN_090ef144");
 };
 
 CSPHPowerManagementSAMsgEvent::CSPHPowerManagementSAMsgEvent(const CSPHPowerManagementSAMsgData &data) : CHBDataEvent<CSPHPowerManagementSAMsgData>(data)
@@ -174,9 +183,17 @@ void CSPHPowerManagementSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHPowerManagementSAMsgEvent::deliver(CSPHPowerManagementSAMsgEvent *event, CHBEventListener<CSPHPowerManagementSAMsgEvent> *listener)
+void CSPHPowerManagementSAMsgEvent::deliver(CSPHPowerManagementSAMsgEvent *event, CSPHPowerManagementSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHPowerManagementSAMsgEventListener::CSPHPowerManagementSAMsgEventListener()
+{
+}
+
+CSPHPowerManagementSAMsgEventListener::~CSPHPowerManagementSAMsgEventListener()
+{
 }
 
 class CSPHPowerManagementNotificationAttributes {
@@ -192,6 +209,15 @@ extern template class CHBDataEvent<CSPHPowerManagementNotificationAttributes>;
 template CHBDataEvent<CSPHPowerManagementNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHPowerManagementNotificationAttributes>::~CHBDataEvent();
 
+class CSPHPowerManagementNotificationEvent;
+
+class CSPHPowerManagementNotificationListener : public CHBEventReceiver {
+public:
+    CSPHPowerManagementNotificationListener();
+    virtual ~CSPHPowerManagementNotificationListener();
+    virtual void onEvent(CSPHPowerManagementNotificationEvent *event) = 0;
+};
+
 class CSPHPowerManagementNotificationEvent : public CHBDataEvent<CSPHPowerManagementNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80fd0");
@@ -202,7 +228,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0919da20");
 
 private:
-    static void deliver(CSPHPowerManagementNotificationEvent *event, CHBEventListener<CSPHPowerManagementNotificationEvent> *listener) __asm__("FUN_0919da58");
+    static void deliver(CSPHPowerManagementNotificationEvent *event, CSPHPowerManagementNotificationListener *listener) __asm__("FUN_0919da58");
 };
 
 CSPHPowerManagementNotificationEvent::CSPHPowerManagementNotificationEvent()
@@ -226,7 +252,18 @@ void CSPHPowerManagementNotificationEvent::dispatch(CHBEventDispatcher *dispatch
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHPowerManagementNotificationEvent::deliver(CSPHPowerManagementNotificationEvent *event, CHBEventListener<CSPHPowerManagementNotificationEvent> *listener)
+void CSPHPowerManagementNotificationEvent::deliver(CSPHPowerManagementNotificationEvent *event, CSPHPowerManagementNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHPowerManagement[] __asm__("d_099d8a0c");
+
+CSPHPowerManagementNotificationListener::CSPHPowerManagementNotificationListener()
+{
+}
+
+CSPHPowerManagementNotificationListener::~CSPHPowerManagementNotificationListener()
+{
+    leave(interfaceSPHPowerManagement, this);
 }

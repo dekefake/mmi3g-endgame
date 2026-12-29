@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CHBNavMapRSPDataD1Ev=0x081e5b72 _ZTV12CHBDataEventI16CHBNavMapRSPDataE=0x09410f04 _ZN12CHBDataEventI16CHBNavMapRSPDataEC2ERKS0_=0x081e5398 _ZN12CHBDataEventI16CHBNavMapRSPDataED2Ev=0x081e53c8 _ZN12CHBDataEventI16CHBNavMapRSPDataED1Ev=0x081e57d8 _ZN12CHBDataEventI16CHBNavMapRSPDataED0Ev=0x081e5808 _ZTV17CHBNavMapRSPEvent=0x09410ee8 _ZN17CHBNavMapRSPEventC1ERK16CHBNavMapRSPData=0x081e53f8 _ZN17CHBNavMapRSPEventD1Ev=0x081e5a48 _ZN17CHBNavMapRSPEventD0Ev=0x081e5a68 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN23SMapIntersectionMessageC1ERKS_=0x081e5534 _ZN23SMapIntersectionMessageD1Ev=0x081e5c4c _ZTV12CHBDataEventI23SMapIntersectionMessageE=0x09410f3c _ZN12CHBDataEventI23SMapIntersectionMessageEC2ERKS0_=0x081e5568 _ZN12CHBDataEventI23SMapIntersectionMessageED2Ev=0x081e5504 _ZN12CHBDataEventI23SMapIntersectionMessageED1Ev=0x081e5770 _ZN12CHBDataEventI23SMapIntersectionMessageED0Ev=0x081e57a0 _ZTV22CHBNavMapCallBackEvent=0x09410f20 _ZN22CHBNavMapCallBackEventC1ERK23SMapIntersectionMessage=0x081e55a0 _ZN22CHBNavMapCallBackEventD1Ev=0x081e599c _ZN22CHBNavMapCallBackEventD0Ev=0x081e59bc _ZN19SMrdSegmentsMessageC1ERKS_=0x081e6624 _ZN19SMrdSegmentsMessageD1Ev=0x081e6aa8 _ZTV12CHBDataEventI19SMrdSegmentsMessageE=0x09411544 _ZN12CHBDataEventI19SMrdSegmentsMessageEC2ERKS0_=0x081e6650 _ZN12CHBDataEventI19SMrdSegmentsMessageED2Ev=0x081e65b8 _ZN12CHBDataEventI19SMrdSegmentsMessageED1Ev=0x081e67d4 _ZN12CHBDataEventI19SMrdSegmentsMessageED0Ev=0x081e6804 _ZTV34CHBNavMapRouteDisplayCallBackEvent=0x09411528 _ZN34CHBNavMapRouteDisplayCallBackEventC1ERK19SMrdSegmentsMessage=0x081e6688 _ZN34CHBNavMapRouteDisplayCallBackEventD1Ev=0x081e6978 _ZN34CHBNavMapRouteDisplayCallBackEventD0Ev=0x081e6998 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CHBNavMapRSPDataD1Ev=0x081e5b72 _ZTV12CHBDataEventI16CHBNavMapRSPDataE=0x09410f04 _ZN12CHBDataEventI16CHBNavMapRSPDataEC2ERKS0_=0x081e5398 _ZN12CHBDataEventI16CHBNavMapRSPDataED2Ev=0x081e53c8 _ZN12CHBDataEventI16CHBNavMapRSPDataED1Ev=0x081e57d8 _ZN12CHBDataEventI16CHBNavMapRSPDataED0Ev=0x081e5808 _ZTV17CHBNavMapRSPEvent=0x09410ee8 _ZN17CHBNavMapRSPEventC1ERK16CHBNavMapRSPData=0x081e53f8 _ZN17CHBNavMapRSPEventD1Ev=0x081e5a48 _ZN17CHBNavMapRSPEventD0Ev=0x081e5a68 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN23SMapIntersectionMessageC1ERKS_=0x081e5534 _ZN23SMapIntersectionMessageD1Ev=0x081e5c4c _ZTV12CHBDataEventI23SMapIntersectionMessageE=0x09410f3c _ZN12CHBDataEventI23SMapIntersectionMessageEC2ERKS0_=0x081e5568 _ZN12CHBDataEventI23SMapIntersectionMessageED2Ev=0x081e5504 _ZN12CHBDataEventI23SMapIntersectionMessageED1Ev=0x081e5770 _ZN12CHBDataEventI23SMapIntersectionMessageED0Ev=0x081e57a0 _ZTV22CHBNavMapCallBackEvent=0x09410f20 _ZN22CHBNavMapCallBackEventC1ERK23SMapIntersectionMessage=0x081e55a0 _ZN22CHBNavMapCallBackEventD1Ev=0x081e599c _ZN22CHBNavMapCallBackEventD0Ev=0x081e59bc _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV30CHBNavMapCallBackEventListener=0x09410f58 _ZN30CHBNavMapCallBackEventListenerC2Ev=0x081e4e14 _ZN30CHBNavMapCallBackEventListenerD2Ev=0x081e4b8c _ZN30CHBNavMapCallBackEventListenerD1Ev=0x081e4f6c _ZN30CHBNavMapCallBackEventListenerD0Ev=0x081e4f8c _ZN19SMrdSegmentsMessageC1ERKS_=0x081e6624 _ZN19SMrdSegmentsMessageD1Ev=0x081e6aa8 _ZTV12CHBDataEventI19SMrdSegmentsMessageE=0x09411544 _ZN12CHBDataEventI19SMrdSegmentsMessageEC2ERKS0_=0x081e6650 _ZN12CHBDataEventI19SMrdSegmentsMessageED2Ev=0x081e65b8 _ZN12CHBDataEventI19SMrdSegmentsMessageED1Ev=0x081e67d4 _ZN12CHBDataEventI19SMrdSegmentsMessageED0Ev=0x081e6804 _ZTV34CHBNavMapRouteDisplayCallBackEvent=0x09411528 _ZN34CHBNavMapRouteDisplayCallBackEventC1ERK19SMrdSegmentsMessage=0x081e6688 _ZN34CHBNavMapRouteDisplayCallBackEventD1Ev=0x081e6978 _ZN34CHBNavMapRouteDisplayCallBackEventD0Ev=0x081e6998 _ZTV42CHBNavMapRouteDisplayCallBackEventListener=0x09411560 _ZN42CHBNavMapRouteDisplayCallBackEventListenerC2Ev=0x081e60f4 _ZN42CHBNavMapRouteDisplayCallBackEventListenerD2Ev=0x081e60d4 _ZN42CHBNavMapRouteDisplayCallBackEventListenerD1Ev=0x081e6118 _ZN42CHBNavMapRouteDisplayCallBackEventListenerD0Ev=0x081e6138 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -68,6 +68,15 @@ extern template class CHBDataEvent<SMapIntersectionMessage>;
 template CHBDataEvent<SMapIntersectionMessage>::CHBDataEvent(const SMapIntersectionMessage &);
 template CHBDataEvent<SMapIntersectionMessage>::~CHBDataEvent();
 
+class CHBNavMapCallBackEvent;
+
+class CHBNavMapCallBackEventListener : public CHBEventReceiver {
+public:
+    CHBNavMapCallBackEventListener();
+    virtual ~CHBNavMapCallBackEventListener();
+    virtual void onEvent(CHBNavMapCallBackEvent *event) = 0;
+};
+
 class CHBNavMapCallBackEvent : public CHBDataEvent<SMapIntersectionMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09a76514");
@@ -78,7 +87,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_081e5a10");
 
 private:
-    static void deliver(CHBNavMapCallBackEvent *event, CHBEventListener<CHBNavMapCallBackEvent> *listener) __asm__("FUN_081e5af4");
+    static void deliver(CHBNavMapCallBackEvent *event, CHBNavMapCallBackEventListener *listener) __asm__("FUN_081e5af4");
 };
 
 CHBNavMapCallBackEvent::CHBNavMapCallBackEvent(const SMapIntersectionMessage &data) : CHBDataEvent<SMapIntersectionMessage>(data)
@@ -102,9 +111,17 @@ void CHBNavMapCallBackEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CHBNavMapCallBackEvent::deliver(CHBNavMapCallBackEvent *event, CHBEventListener<CHBNavMapCallBackEvent> *listener)
+void CHBNavMapCallBackEvent::deliver(CHBNavMapCallBackEvent *event, CHBNavMapCallBackEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CHBNavMapCallBackEventListener::CHBNavMapCallBackEventListener()
+{
+}
+
+CHBNavMapCallBackEventListener::~CHBNavMapCallBackEventListener()
+{
 }
 
 class SMrdSegmentsMessage {
@@ -120,6 +137,15 @@ extern template class CHBDataEvent<SMrdSegmentsMessage>;
 template CHBDataEvent<SMrdSegmentsMessage>::CHBDataEvent(const SMrdSegmentsMessage &);
 template CHBDataEvent<SMrdSegmentsMessage>::~CHBDataEvent();
 
+class CHBNavMapRouteDisplayCallBackEvent;
+
+class CHBNavMapRouteDisplayCallBackEventListener : public CHBEventReceiver {
+public:
+    CHBNavMapRouteDisplayCallBackEventListener();
+    virtual ~CHBNavMapRouteDisplayCallBackEventListener();
+    virtual void onEvent(CHBNavMapRouteDisplayCallBackEvent *event) = 0;
+};
+
 class CHBNavMapRouteDisplayCallBackEvent : public CHBDataEvent<SMrdSegmentsMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09a7655c");
@@ -130,7 +156,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_081e69ec");
 
 private:
-    static void deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBEventListener<CHBNavMapRouteDisplayCallBackEvent> *listener) __asm__("FUN_081e6a24");
+    static void deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBNavMapRouteDisplayCallBackEventListener *listener) __asm__("FUN_081e6a24");
 };
 
 CHBNavMapRouteDisplayCallBackEvent::CHBNavMapRouteDisplayCallBackEvent(const SMrdSegmentsMessage &data) : CHBDataEvent<SMrdSegmentsMessage>(data)
@@ -154,7 +180,15 @@ void CHBNavMapRouteDisplayCallBackEvent::dispatch(CHBEventDispatcher *dispatcher
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CHBNavMapRouteDisplayCallBackEvent::deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBEventListener<CHBNavMapRouteDisplayCallBackEvent> *listener)
+void CHBNavMapRouteDisplayCallBackEvent::deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBNavMapRouteDisplayCallBackEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CHBNavMapRouteDisplayCallBackEventListener::CHBNavMapRouteDisplayCallBackEventListener()
+{
+}
+
+CHBNavMapRouteDisplayCallBackEventListener::~CHBNavMapRouteDisplayCallBackEventListener()
+{
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN26CSPHAudioManagementRequestC1ER14CHBInputStream=0x09132b9c _ZTV31CSPHAudioManagementRequestEvent=0x099d27f0 _ZN31CSPHAudioManagementRequestEventD1Ev=0x09132c48 _ZN31CSPHAudioManagementRequestEventD0Ev=0x09132c68 _ZN31CSPHAudioManagementRequestEventC1Eii=0x09132bec _ZN31CSPHAudioManagementRequestEventC1ER14CHBInputStream=0x09132c10 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN27CSPHAudioManagementResponseC1ERKS_=0x09132828 _ZN27CSPHAudioManagementResponseC1ER14CHBInputStream=0x0913280c _ZTV32CSPHAudioManagementResponseEvent=0x099d279c _ZN32CSPHAudioManagementResponseEventD1Ev=0x09132930 _ZN32CSPHAudioManagementResponseEventD0Ev=0x09132950 _ZN32CSPHAudioManagementResponseEventC1Eiii=0x09132898 _ZN32CSPHAudioManagementResponseEventC1EiRKS_=0x091328bc _ZN32CSPHAudioManagementResponseEventC1ER14CHBInputStream=0x091328f8 memcpy=0x08049910 _ZTV12CHBDataEventI28CSPHAudioManagementSAMsgDataE=0x09992cdc _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataEC2ERKS0_=0x09094640 _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED2Ev=0x0909467c _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED1Ev=0x090949a0 _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED0Ev=0x090949c0 _ZTV29CSPHAudioManagementSAMsgEvent=0x09992cc0 _ZN29CSPHAudioManagementSAMsgEventC1ERK28CSPHAudioManagementSAMsgData=0x0909469c _ZN29CSPHAudioManagementSAMsgEventD1Ev=0x09094d84 _ZN29CSPHAudioManagementSAMsgEventD0Ev=0x09094da4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN41CSPHAudioManagementNotificationAttributesC1Ev=0x091323b8 _ZN41CSPHAudioManagementNotificationAttributesD1Ev=0x091323d2 _ZTV12CHBDataEventI41CSPHAudioManagementNotificationAttributesE=0x099d2714 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesEC2Ev=0x091323e4 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED2Ev=0x09132414 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED1Ev=0x09132468 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED0Ev=0x09132498 _ZTV36CSPHAudioManagementNotificationEvent=0x099d2744 _ZN36CSPHAudioManagementNotificationEventC1Ev=0x09132444 _ZN36CSPHAudioManagementNotificationEventD1Ev=0x091325a4 _ZN36CSPHAudioManagementNotificationEventD0Ev=0x091325c4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN26CSPHAudioManagementRequestC1ER14CHBInputStream=0x09132b9c _ZTV31CSPHAudioManagementRequestEvent=0x099d27f0 _ZN31CSPHAudioManagementRequestEventD1Ev=0x09132c48 _ZN31CSPHAudioManagementRequestEventD0Ev=0x09132c68 _ZN31CSPHAudioManagementRequestEventC1Eii=0x09132bec _ZN31CSPHAudioManagementRequestEventC1ER14CHBInputStream=0x09132c10 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN27CSPHAudioManagementResponseC1ERKS_=0x09132828 _ZN27CSPHAudioManagementResponseC1ER14CHBInputStream=0x0913280c _ZTV32CSPHAudioManagementResponseEvent=0x099d279c _ZN32CSPHAudioManagementResponseEventD1Ev=0x09132930 _ZN32CSPHAudioManagementResponseEventD0Ev=0x09132950 _ZN32CSPHAudioManagementResponseEventC1Eiii=0x09132898 _ZN32CSPHAudioManagementResponseEventC1EiRKS_=0x091328bc _ZN32CSPHAudioManagementResponseEventC1ER14CHBInputStream=0x091328f8 memcpy=0x08049910 _ZTV12CHBDataEventI28CSPHAudioManagementSAMsgDataE=0x09992cdc _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataEC2ERKS0_=0x09094640 _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED2Ev=0x0909467c _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED1Ev=0x090949a0 _ZN12CHBDataEventI28CSPHAudioManagementSAMsgDataED0Ev=0x090949c0 _ZTV29CSPHAudioManagementSAMsgEvent=0x09992cc0 _ZN29CSPHAudioManagementSAMsgEventC1ERK28CSPHAudioManagementSAMsgData=0x0909469c _ZN29CSPHAudioManagementSAMsgEventD1Ev=0x09094d84 _ZN29CSPHAudioManagementSAMsgEventD0Ev=0x09094da4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV37CSPHAudioManagementSAMsgEventListener=0x09992cac _ZN37CSPHAudioManagementSAMsgEventListenerC2Ev=0x09094514 _ZN37CSPHAudioManagementSAMsgEventListenerD2Ev=0x090944f4 _ZN37CSPHAudioManagementSAMsgEventListenerD1Ev=0x090945f4 _ZN37CSPHAudioManagementSAMsgEventListenerD0Ev=0x09094614 _ZN41CSPHAudioManagementNotificationAttributesC1Ev=0x091323b8 _ZN41CSPHAudioManagementNotificationAttributesD1Ev=0x091323d2 _ZTV12CHBDataEventI41CSPHAudioManagementNotificationAttributesE=0x099d2714 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesEC2Ev=0x091323e4 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED2Ev=0x09132414 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED1Ev=0x09132468 _ZN12CHBDataEventI41CSPHAudioManagementNotificationAttributesED0Ev=0x09132498 _ZTV36CSPHAudioManagementNotificationEvent=0x099d2744 _ZN36CSPHAudioManagementNotificationEventC1Ev=0x09132444 _ZN36CSPHAudioManagementNotificationEventD1Ev=0x091325a4 _ZN36CSPHAudioManagementNotificationEventD0Ev=0x091325c4 _ZTV39CSPHAudioManagementNotificationListener=0x099d2730 _ZN39CSPHAudioManagementNotificationListenerC2Ev=0x091324d0 _ZN39CSPHAudioManagementNotificationListenerD2Ev=0x091324f4 _ZN39CSPHAudioManagementNotificationListenerD1Ev=0x0913252c _ZN39CSPHAudioManagementNotificationListenerD0Ev=0x09132564 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -157,6 +157,15 @@ extern template class CHBDataEvent<CSPHAudioManagementSAMsgData>;
 template CHBDataEvent<CSPHAudioManagementSAMsgData>::CHBDataEvent(const CSPHAudioManagementSAMsgData &);
 template CHBDataEvent<CSPHAudioManagementSAMsgData>::~CHBDataEvent();
 
+class CSPHAudioManagementSAMsgEvent;
+
+class CSPHAudioManagementSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHAudioManagementSAMsgEventListener();
+    virtual ~CSPHAudioManagementSAMsgEventListener();
+    virtual void onEvent(CSPHAudioManagementSAMsgEvent *event) = 0;
+};
+
 class CSPHAudioManagementSAMsgEvent : public CHBDataEvent<CSPHAudioManagementSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e71c");
@@ -167,7 +176,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_09094df8");
 
 private:
-    static void deliver(CSPHAudioManagementSAMsgEvent *event, CHBEventListener<CSPHAudioManagementSAMsgEvent> *listener) __asm__("FUN_09094e30");
+    static void deliver(CSPHAudioManagementSAMsgEvent *event, CSPHAudioManagementSAMsgEventListener *listener) __asm__("FUN_09094e30");
 };
 
 CSPHAudioManagementSAMsgEvent::CSPHAudioManagementSAMsgEvent(const CSPHAudioManagementSAMsgData &data) : CHBDataEvent<CSPHAudioManagementSAMsgData>(data)
@@ -191,9 +200,17 @@ void CSPHAudioManagementSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHAudioManagementSAMsgEvent::deliver(CSPHAudioManagementSAMsgEvent *event, CHBEventListener<CSPHAudioManagementSAMsgEvent> *listener)
+void CSPHAudioManagementSAMsgEvent::deliver(CSPHAudioManagementSAMsgEvent *event, CSPHAudioManagementSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHAudioManagementSAMsgEventListener::CSPHAudioManagementSAMsgEventListener()
+{
+}
+
+CSPHAudioManagementSAMsgEventListener::~CSPHAudioManagementSAMsgEventListener()
+{
 }
 
 class CSPHAudioManagementNotificationAttributes {
@@ -209,6 +226,15 @@ extern template class CHBDataEvent<CSPHAudioManagementNotificationAttributes>;
 template CHBDataEvent<CSPHAudioManagementNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHAudioManagementNotificationAttributes>::~CHBDataEvent();
 
+class CSPHAudioManagementNotificationEvent;
+
+class CSPHAudioManagementNotificationListener : public CHBEventReceiver {
+public:
+    CSPHAudioManagementNotificationListener();
+    virtual ~CSPHAudioManagementNotificationListener();
+    virtual void onEvent(CSPHAudioManagementNotificationEvent *event) = 0;
+};
+
 class CSPHAudioManagementNotificationEvent : public CHBDataEvent<CSPHAudioManagementNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80398");
@@ -219,7 +245,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_091325f0");
 
 private:
-    static void deliver(CSPHAudioManagementNotificationEvent *event, CHBEventListener<CSPHAudioManagementNotificationEvent> *listener) __asm__("FUN_09132628");
+    static void deliver(CSPHAudioManagementNotificationEvent *event, CSPHAudioManagementNotificationListener *listener) __asm__("FUN_09132628");
 };
 
 CSPHAudioManagementNotificationEvent::CSPHAudioManagementNotificationEvent()
@@ -243,7 +269,18 @@ void CSPHAudioManagementNotificationEvent::dispatch(CHBEventDispatcher *dispatch
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHAudioManagementNotificationEvent::deliver(CSPHAudioManagementNotificationEvent *event, CHBEventListener<CSPHAudioManagementNotificationEvent> *listener)
+void CSPHAudioManagementNotificationEvent::deliver(CSPHAudioManagementNotificationEvent *event, CSPHAudioManagementNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHAudioManagement[] __asm__("d_099d2760");
+
+CSPHAudioManagementNotificationListener::CSPHAudioManagementNotificationListener()
+{
+}
+
+CSPHAudioManagementNotificationListener::~CSPHAudioManagementNotificationListener()
+{
+    leave(interfaceSPHAudioManagement, this);
 }

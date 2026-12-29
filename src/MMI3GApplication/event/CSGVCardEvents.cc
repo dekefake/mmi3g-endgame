@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN15CSGVCardRequestC1Ev=0x084cd038 _ZN15CSGVCardRequestC1ER14CHBInputStream=0x084cd150 _ZN15CSGVCardRequestD1Ev=0x084ccfb8 _ZTV20CSGVCardRequestEvent=0x0953c730 _ZN20CSGVCardRequestEventD1Ev=0x084cd008 _ZN20CSGVCardRequestEventD0Ev=0x084ccfd0 _ZN20CSGVCardRequestEventC1Eii=0x084cd050 _ZN20CSGVCardRequestEventC1ER14CHBInputStream=0x084cd180 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGVCardResponseC1ERKS_=0x084ccc0c _ZN16CSGVCardResponseC1ER14CHBInputStream=0x084ccbf0 _ZTV21CSGVCardResponseEvent=0x0953c6e8 _ZN21CSGVCardResponseEventD1Ev=0x084ccd44 _ZN21CSGVCardResponseEventD0Ev=0x084ccd64 _ZN21CSGVCardResponseEventC1Eiii=0x084cccac _ZN21CSGVCardResponseEventC1EiRKS_=0x084cccd0 _ZN21CSGVCardResponseEventC1ER14CHBInputStream=0x084ccd0c _ZN30CSGVCardNotificationAttributesC1Ev=0x08fde608 _ZN30CSGVCardNotificationAttributesD1Ev=0x08fde622 _ZTV12CHBDataEventI30CSGVCardNotificationAttributesE=0x09970130 _ZN12CHBDataEventI30CSGVCardNotificationAttributesEC2Ev=0x08fde634 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED2Ev=0x08fde664 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED1Ev=0x08fde6b8 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED0Ev=0x08fde6e8 _ZTV25CSGVCardNotificationEvent=0x09970160 _ZN25CSGVCardNotificationEventC1Ev=0x08fde694 _ZN25CSGVCardNotificationEventD1Ev=0x08fde7f4 _ZN25CSGVCardNotificationEventD0Ev=0x08fde814 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN15CSGVCardRequestC1Ev=0x084cd038 _ZN15CSGVCardRequestC1ER14CHBInputStream=0x084cd150 _ZN15CSGVCardRequestD1Ev=0x084ccfb8 _ZTV20CSGVCardRequestEvent=0x0953c730 _ZN20CSGVCardRequestEventD1Ev=0x084cd008 _ZN20CSGVCardRequestEventD0Ev=0x084ccfd0 _ZN20CSGVCardRequestEventC1Eii=0x084cd050 _ZN20CSGVCardRequestEventC1ER14CHBInputStream=0x084cd180 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGVCardResponseC1ERKS_=0x084ccc0c _ZN16CSGVCardResponseC1ER14CHBInputStream=0x084ccbf0 _ZTV21CSGVCardResponseEvent=0x0953c6e8 _ZN21CSGVCardResponseEventD1Ev=0x084ccd44 _ZN21CSGVCardResponseEventD0Ev=0x084ccd64 _ZN21CSGVCardResponseEventC1Eiii=0x084cccac _ZN21CSGVCardResponseEventC1EiRKS_=0x084cccd0 _ZN21CSGVCardResponseEventC1ER14CHBInputStream=0x084ccd0c _ZN30CSGVCardNotificationAttributesC1Ev=0x08fde608 _ZN30CSGVCardNotificationAttributesD1Ev=0x08fde622 _ZTV12CHBDataEventI30CSGVCardNotificationAttributesE=0x09970130 _ZN12CHBDataEventI30CSGVCardNotificationAttributesEC2Ev=0x08fde634 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED2Ev=0x08fde664 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED1Ev=0x08fde6b8 _ZN12CHBDataEventI30CSGVCardNotificationAttributesED0Ev=0x08fde6e8 _ZTV25CSGVCardNotificationEvent=0x09970160 _ZN25CSGVCardNotificationEventC1Ev=0x08fde694 _ZN25CSGVCardNotificationEventD1Ev=0x08fde7f4 _ZN25CSGVCardNotificationEventD0Ev=0x08fde814 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV28CSGVCardNotificationListener=0x0997014c _ZN28CSGVCardNotificationListenerC2Ev=0x08fde720 _ZN28CSGVCardNotificationListenerD2Ev=0x08fde744 _ZN28CSGVCardNotificationListenerD1Ev=0x08fde77c _ZN28CSGVCardNotificationListenerD0Ev=0x08fde7b4 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -163,6 +163,15 @@ extern template class CHBDataEvent<CSGVCardNotificationAttributes>;
 template CHBDataEvent<CSGVCardNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSGVCardNotificationAttributes>::~CHBDataEvent();
 
+class CSGVCardNotificationEvent;
+
+class CSGVCardNotificationListener : public CHBEventReceiver {
+public:
+    CSGVCardNotificationListener();
+    virtual ~CSGVCardNotificationListener();
+    virtual void onEvent(CSGVCardNotificationEvent *event) = 0;
+};
+
 class CSGVCardNotificationEvent : public CHBDataEvent<CSGVCardNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d7cc4c");
@@ -173,7 +182,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08fde840");
 
 private:
-    static void deliver(CSGVCardNotificationEvent *event, CHBEventListener<CSGVCardNotificationEvent> *listener) __asm__("FUN_08fde878");
+    static void deliver(CSGVCardNotificationEvent *event, CSGVCardNotificationListener *listener) __asm__("FUN_08fde878");
 };
 
 CSGVCardNotificationEvent::CSGVCardNotificationEvent()
@@ -197,7 +206,18 @@ void CSGVCardNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSGVCardNotificationEvent::deliver(CSGVCardNotificationEvent *event, CHBEventListener<CSGVCardNotificationEvent> *listener)
+void CSGVCardNotificationEvent::deliver(CSGVCardNotificationEvent *event, CSGVCardNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSGVCard[] __asm__("s_0997017c");
+
+CSGVCardNotificationListener::CSGVCardNotificationListener()
+{
+}
+
+CSGVCardNotificationListener::~CSGVCardNotificationListener()
+{
+    leave(interfaceSGVCard, this);
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPHMediaRecorderRequestC1Ev=0x09192c60 _ZN24CSPHMediaRecorderRequestC1ER14CHBInputStream=0x09192eb0 _ZN24CSPHMediaRecorderRequestD1Ev=0x09192bcc _ZTV29CSPHMediaRecorderRequestEvent=0x099d7bb4 _ZN29CSPHMediaRecorderRequestEventD1Ev=0x09192c30 _ZN29CSPHMediaRecorderRequestEventD0Ev=0x09192bf8 _ZN29CSPHMediaRecorderRequestEventC1Eii=0x09192c88 _ZN29CSPHMediaRecorderRequestEventC1ER14CHBInputStream=0x09192eec _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN25CSPHMediaRecorderResponseC1Ev=0x09192254 _ZN25CSPHMediaRecorderResponseC1ERKS_=0x091927f8 _ZN25CSPHMediaRecorderResponseC1ER14CHBInputStream=0x091926bc _ZN25CSPHMediaRecorderResponseD1Ev=0x09192124 _ZTV30CSPHMediaRecorderResponseEvent=0x099d7b44 _ZN30CSPHMediaRecorderResponseEventD1Ev=0x09192224 _ZN30CSPHMediaRecorderResponseEventD0Ev=0x091921ec _ZN30CSPHMediaRecorderResponseEventC1Eiii=0x0919230c _ZN30CSPHMediaRecorderResponseEventC1ER14CHBInputStream=0x09192788 _ZN30CSPHMediaRecorderResponseEventC1EiRKS_=0x091929cc _ZN26CSPHMediaRecorderSAMsgDataC1ERKS_=0x090d4f5c _ZN26CSPHMediaRecorderSAMsgDataD1Ev=0x090d4258 _ZTV12CHBDataEventI26CSPHMediaRecorderSAMsgDataE=0x099afe58 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataEC2ERKS0_=0x090d4ff4 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED2Ev=0x090d4ef4 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED1Ev=0x090d5738 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED0Ev=0x090d5768 _ZTV27CSPHMediaRecorderSAMsgEvent=0x099afe3c _ZN27CSPHMediaRecorderSAMsgEventC1ERK26CSPHMediaRecorderSAMsgData=0x090d502c _ZN27CSPHMediaRecorderSAMsgEventD1Ev=0x090d5b38 _ZN27CSPHMediaRecorderSAMsgEventD0Ev=0x090d5b58 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN39CSPHMediaRecorderNotificationAttributesC1Ev=0x09191d20 _ZN39CSPHMediaRecorderNotificationAttributesD1Ev=0x09191d3a _ZTV12CHBDataEventI39CSPHMediaRecorderNotificationAttributesE=0x099d7ac0 _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesEC2Ev=0x09191d4c _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED2Ev=0x09191d7c _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED1Ev=0x09191dd0 _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED0Ev=0x09191e00 _ZTV34CSPHMediaRecorderNotificationEvent=0x099d7af0 _ZN34CSPHMediaRecorderNotificationEventC1Ev=0x09191dac _ZN34CSPHMediaRecorderNotificationEventD1Ev=0x09191f0c _ZN34CSPHMediaRecorderNotificationEventD0Ev=0x09191f2c */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPHMediaRecorderRequestC1Ev=0x09192c60 _ZN24CSPHMediaRecorderRequestC1ER14CHBInputStream=0x09192eb0 _ZN24CSPHMediaRecorderRequestD1Ev=0x09192bcc _ZTV29CSPHMediaRecorderRequestEvent=0x099d7bb4 _ZN29CSPHMediaRecorderRequestEventD1Ev=0x09192c30 _ZN29CSPHMediaRecorderRequestEventD0Ev=0x09192bf8 _ZN29CSPHMediaRecorderRequestEventC1Eii=0x09192c88 _ZN29CSPHMediaRecorderRequestEventC1ER14CHBInputStream=0x09192eec _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN25CSPHMediaRecorderResponseC1Ev=0x09192254 _ZN25CSPHMediaRecorderResponseC1ERKS_=0x091927f8 _ZN25CSPHMediaRecorderResponseC1ER14CHBInputStream=0x091926bc _ZN25CSPHMediaRecorderResponseD1Ev=0x09192124 _ZTV30CSPHMediaRecorderResponseEvent=0x099d7b44 _ZN30CSPHMediaRecorderResponseEventD1Ev=0x09192224 _ZN30CSPHMediaRecorderResponseEventD0Ev=0x091921ec _ZN30CSPHMediaRecorderResponseEventC1Eiii=0x0919230c _ZN30CSPHMediaRecorderResponseEventC1ER14CHBInputStream=0x09192788 _ZN30CSPHMediaRecorderResponseEventC1EiRKS_=0x091929cc _ZN26CSPHMediaRecorderSAMsgDataC1ERKS_=0x090d4f5c _ZN26CSPHMediaRecorderSAMsgDataD1Ev=0x090d4258 _ZTV12CHBDataEventI26CSPHMediaRecorderSAMsgDataE=0x099afe58 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataEC2ERKS0_=0x090d4ff4 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED2Ev=0x090d4ef4 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED1Ev=0x090d5738 _ZN12CHBDataEventI26CSPHMediaRecorderSAMsgDataED0Ev=0x090d5768 _ZTV27CSPHMediaRecorderSAMsgEvent=0x099afe3c _ZN27CSPHMediaRecorderSAMsgEventC1ERK26CSPHMediaRecorderSAMsgData=0x090d502c _ZN27CSPHMediaRecorderSAMsgEventD1Ev=0x090d5b38 _ZN27CSPHMediaRecorderSAMsgEventD0Ev=0x090d5b58 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV35CSPHMediaRecorderSAMsgEventListener=0x099afe28 _ZN35CSPHMediaRecorderSAMsgEventListenerC2Ev=0x090d40ec _ZN35CSPHMediaRecorderSAMsgEventListenerD2Ev=0x090d40cc _ZN35CSPHMediaRecorderSAMsgEventListenerD1Ev=0x090d41cc _ZN35CSPHMediaRecorderSAMsgEventListenerD0Ev=0x090d41ec _ZN39CSPHMediaRecorderNotificationAttributesC1Ev=0x09191d20 _ZN39CSPHMediaRecorderNotificationAttributesD1Ev=0x09191d3a _ZTV12CHBDataEventI39CSPHMediaRecorderNotificationAttributesE=0x099d7ac0 _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesEC2Ev=0x09191d4c _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED2Ev=0x09191d7c _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED1Ev=0x09191dd0 _ZN12CHBDataEventI39CSPHMediaRecorderNotificationAttributesED0Ev=0x09191e00 _ZTV34CSPHMediaRecorderNotificationEvent=0x099d7af0 _ZN34CSPHMediaRecorderNotificationEventC1Ev=0x09191dac _ZN34CSPHMediaRecorderNotificationEventD1Ev=0x09191f0c _ZN34CSPHMediaRecorderNotificationEventD0Ev=0x09191f2c _ZTV37CSPHMediaRecorderNotificationListener=0x099d7adc _ZN37CSPHMediaRecorderNotificationListenerC2Ev=0x09191e38 _ZN37CSPHMediaRecorderNotificationListenerD2Ev=0x09191e5c _ZN37CSPHMediaRecorderNotificationListenerD1Ev=0x09191e94 _ZN37CSPHMediaRecorderNotificationListenerD0Ev=0x09191ecc */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSPHMediaRecorderSAMsgData>;
 template CHBDataEvent<CSPHMediaRecorderSAMsgData>::CHBDataEvent(const CSPHMediaRecorderSAMsgData &);
 template CHBDataEvent<CSPHMediaRecorderSAMsgData>::~CHBDataEvent();
 
+class CSPHMediaRecorderSAMsgEvent;
+
+class CSPHMediaRecorderSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHMediaRecorderSAMsgEventListener();
+    virtual ~CSPHMediaRecorderSAMsgEventListener();
+    virtual void onEvent(CSPHMediaRecorderSAMsgEvent *event) = 0;
+};
+
 class CSPHMediaRecorderSAMsgEvent : public CHBDataEvent<CSPHMediaRecorderSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f2fc");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090d5bac");
 
 private:
-    static void deliver(CSPHMediaRecorderSAMsgEvent *event, CHBEventListener<CSPHMediaRecorderSAMsgEvent> *listener) __asm__("FUN_090d5be4");
+    static void deliver(CSPHMediaRecorderSAMsgEvent *event, CSPHMediaRecorderSAMsgEventListener *listener) __asm__("FUN_090d5be4");
 };
 
 CSPHMediaRecorderSAMsgEvent::CSPHMediaRecorderSAMsgEvent(const CSPHMediaRecorderSAMsgData &data) : CHBDataEvent<CSPHMediaRecorderSAMsgData>(data)
@@ -198,9 +207,17 @@ void CSPHMediaRecorderSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHMediaRecorderSAMsgEvent::deliver(CSPHMediaRecorderSAMsgEvent *event, CHBEventListener<CSPHMediaRecorderSAMsgEvent> *listener)
+void CSPHMediaRecorderSAMsgEvent::deliver(CSPHMediaRecorderSAMsgEvent *event, CSPHMediaRecorderSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHMediaRecorderSAMsgEventListener::CSPHMediaRecorderSAMsgEventListener()
+{
+}
+
+CSPHMediaRecorderSAMsgEventListener::~CSPHMediaRecorderSAMsgEventListener()
+{
 }
 
 class CSPHMediaRecorderNotificationAttributes {
@@ -216,6 +233,15 @@ extern template class CHBDataEvent<CSPHMediaRecorderNotificationAttributes>;
 template CHBDataEvent<CSPHMediaRecorderNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHMediaRecorderNotificationAttributes>::~CHBDataEvent();
 
+class CSPHMediaRecorderNotificationEvent;
+
+class CSPHMediaRecorderNotificationListener : public CHBEventReceiver {
+public:
+    CSPHMediaRecorderNotificationListener();
+    virtual ~CSPHMediaRecorderNotificationListener();
+    virtual void onEvent(CSPHMediaRecorderNotificationEvent *event) = 0;
+};
+
 class CSPHMediaRecorderNotificationEvent : public CHBDataEvent<CSPHMediaRecorderNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80dc0");
@@ -226,7 +252,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_09191f58");
 
 private:
-    static void deliver(CSPHMediaRecorderNotificationEvent *event, CHBEventListener<CSPHMediaRecorderNotificationEvent> *listener) __asm__("FUN_09191f90");
+    static void deliver(CSPHMediaRecorderNotificationEvent *event, CSPHMediaRecorderNotificationListener *listener) __asm__("FUN_09191f90");
 };
 
 CSPHMediaRecorderNotificationEvent::CSPHMediaRecorderNotificationEvent()
@@ -250,7 +276,18 @@ void CSPHMediaRecorderNotificationEvent::dispatch(CHBEventDispatcher *dispatcher
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHMediaRecorderNotificationEvent::deliver(CSPHMediaRecorderNotificationEvent *event, CHBEventListener<CSPHMediaRecorderNotificationEvent> *listener)
+void CSPHMediaRecorderNotificationEvent::deliver(CSPHMediaRecorderNotificationEvent *event, CSPHMediaRecorderNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHMediaRecorder[] __asm__("d_099d7b0c");
+
+CSPHMediaRecorderNotificationListener::CSPHMediaRecorderNotificationListener()
+{
+}
+
+CSPHMediaRecorderNotificationListener::~CSPHMediaRecorderNotificationListener()
+{
+    leave(interfaceSPHMediaRecorder, this);
 }

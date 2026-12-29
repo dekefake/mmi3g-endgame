@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN20CSPHCallListsRequestC1ER14CHBInputStream=0x09143db8 _ZTV25CSPHCallListsRequestEvent=0x099d38fc _ZN25CSPHCallListsRequestEventD1Ev=0x09143e7c _ZN25CSPHCallListsRequestEventD0Ev=0x09143e9c _ZN25CSPHCallListsRequestEventC1Eii=0x09143e20 _ZN25CSPHCallListsRequestEventC1ER14CHBInputStream=0x09143e44 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN21CSPHCallListsResponseC1Ev=0x0914378c _ZN21CSPHCallListsResponseC1ERKS_=0x09143b2c _ZN21CSPHCallListsResponseC1ER14CHBInputStream=0x09143a60 _ZN21CSPHCallListsResponseD1Ev=0x091436dc _ZTV26CSPHCallListsResponseEvent=0x099d3894 _ZN26CSPHCallListsResponseEventD1Ev=0x0914375c _ZN26CSPHCallListsResponseEventD0Ev=0x09143724 _ZN26CSPHCallListsResponseEventC1Eiii=0x091437d4 _ZN26CSPHCallListsResponseEventC1ER14CHBInputStream=0x09143abc _ZN26CSPHCallListsResponseEventC1EiRKS_=0x09143be4 memcpy=0x08049910 _ZTV12CHBDataEventI22CSPHCallListsSAMsgDataE=0x09996c74 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataEC2ERKS0_=0x0909d470 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED2Ev=0x0909d4ac _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED1Ev=0x0909d774 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED0Ev=0x0909d794 _ZTV23CSPHCallListsSAMsgEvent=0x09996c58 _ZN23CSPHCallListsSAMsgEventC1ERK22CSPHCallListsSAMsgData=0x0909d4cc _ZN23CSPHCallListsSAMsgEventD1Ev=0x0909db58 _ZN23CSPHCallListsSAMsgEventD0Ev=0x0909db78 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN35CSPHCallListsNotificationAttributesC1Ev=0x091432d8 _ZN35CSPHCallListsNotificationAttributesD1Ev=0x091432f2 _ZTV12CHBDataEventI35CSPHCallListsNotificationAttributesE=0x099d3818 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesEC2Ev=0x09143304 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED2Ev=0x09143334 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED1Ev=0x09143388 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED0Ev=0x091433b8 _ZTV30CSPHCallListsNotificationEvent=0x099d3848 _ZN30CSPHCallListsNotificationEventC1Ev=0x09143364 _ZN30CSPHCallListsNotificationEventD1Ev=0x091434c4 _ZN30CSPHCallListsNotificationEventD0Ev=0x091434e4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN20CSPHCallListsRequestC1ER14CHBInputStream=0x09143db8 _ZTV25CSPHCallListsRequestEvent=0x099d38fc _ZN25CSPHCallListsRequestEventD1Ev=0x09143e7c _ZN25CSPHCallListsRequestEventD0Ev=0x09143e9c _ZN25CSPHCallListsRequestEventC1Eii=0x09143e20 _ZN25CSPHCallListsRequestEventC1ER14CHBInputStream=0x09143e44 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN21CSPHCallListsResponseC1Ev=0x0914378c _ZN21CSPHCallListsResponseC1ERKS_=0x09143b2c _ZN21CSPHCallListsResponseC1ER14CHBInputStream=0x09143a60 _ZN21CSPHCallListsResponseD1Ev=0x091436dc _ZTV26CSPHCallListsResponseEvent=0x099d3894 _ZN26CSPHCallListsResponseEventD1Ev=0x0914375c _ZN26CSPHCallListsResponseEventD0Ev=0x09143724 _ZN26CSPHCallListsResponseEventC1Eiii=0x091437d4 _ZN26CSPHCallListsResponseEventC1ER14CHBInputStream=0x09143abc _ZN26CSPHCallListsResponseEventC1EiRKS_=0x09143be4 memcpy=0x08049910 _ZTV12CHBDataEventI22CSPHCallListsSAMsgDataE=0x09996c74 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataEC2ERKS0_=0x0909d470 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED2Ev=0x0909d4ac _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED1Ev=0x0909d774 _ZN12CHBDataEventI22CSPHCallListsSAMsgDataED0Ev=0x0909d794 _ZTV23CSPHCallListsSAMsgEvent=0x09996c58 _ZN23CSPHCallListsSAMsgEventC1ERK22CSPHCallListsSAMsgData=0x0909d4cc _ZN23CSPHCallListsSAMsgEventD1Ev=0x0909db58 _ZN23CSPHCallListsSAMsgEventD0Ev=0x0909db78 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV31CSPHCallListsSAMsgEventListener=0x09996c44 _ZN31CSPHCallListsSAMsgEventListenerC2Ev=0x0909cc24 _ZN31CSPHCallListsSAMsgEventListenerD2Ev=0x0909cc04 _ZN31CSPHCallListsSAMsgEventListenerD1Ev=0x0909cd04 _ZN31CSPHCallListsSAMsgEventListenerD0Ev=0x0909cd24 _ZN35CSPHCallListsNotificationAttributesC1Ev=0x091432d8 _ZN35CSPHCallListsNotificationAttributesD1Ev=0x091432f2 _ZTV12CHBDataEventI35CSPHCallListsNotificationAttributesE=0x099d3818 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesEC2Ev=0x09143304 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED2Ev=0x09143334 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED1Ev=0x09143388 _ZN12CHBDataEventI35CSPHCallListsNotificationAttributesED0Ev=0x091433b8 _ZTV30CSPHCallListsNotificationEvent=0x099d3848 _ZN30CSPHCallListsNotificationEventC1Ev=0x09143364 _ZN30CSPHCallListsNotificationEventD1Ev=0x091434c4 _ZN30CSPHCallListsNotificationEventD0Ev=0x091434e4 _ZTV33CSPHCallListsNotificationListener=0x099d3834 _ZN33CSPHCallListsNotificationListenerC2Ev=0x091433f0 _ZN33CSPHCallListsNotificationListenerD2Ev=0x09143414 _ZN33CSPHCallListsNotificationListenerD1Ev=0x0914344c _ZN33CSPHCallListsNotificationListenerD0Ev=0x09143484 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -158,6 +158,15 @@ extern template class CHBDataEvent<CSPHCallListsSAMsgData>;
 template CHBDataEvent<CSPHCallListsSAMsgData>::CHBDataEvent(const CSPHCallListsSAMsgData &);
 template CHBDataEvent<CSPHCallListsSAMsgData>::~CHBDataEvent();
 
+class CSPHCallListsSAMsgEvent;
+
+class CSPHCallListsSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHCallListsSAMsgEventListener();
+    virtual ~CSPHCallListsSAMsgEventListener();
+    virtual void onEvent(CSPHCallListsSAMsgEvent *event) = 0;
+};
+
 class CSPHCallListsSAMsgEvent : public CHBDataEvent<CSPHCallListsSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e8fc");
@@ -168,7 +177,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0909dbcc");
 
 private:
-    static void deliver(CSPHCallListsSAMsgEvent *event, CHBEventListener<CSPHCallListsSAMsgEvent> *listener) __asm__("FUN_0909dc04");
+    static void deliver(CSPHCallListsSAMsgEvent *event, CSPHCallListsSAMsgEventListener *listener) __asm__("FUN_0909dc04");
 };
 
 CSPHCallListsSAMsgEvent::CSPHCallListsSAMsgEvent(const CSPHCallListsSAMsgData &data) : CHBDataEvent<CSPHCallListsSAMsgData>(data)
@@ -192,9 +201,17 @@ void CSPHCallListsSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHCallListsSAMsgEvent::deliver(CSPHCallListsSAMsgEvent *event, CHBEventListener<CSPHCallListsSAMsgEvent> *listener)
+void CSPHCallListsSAMsgEvent::deliver(CSPHCallListsSAMsgEvent *event, CSPHCallListsSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHCallListsSAMsgEventListener::CSPHCallListsSAMsgEventListener()
+{
+}
+
+CSPHCallListsSAMsgEventListener::~CSPHCallListsSAMsgEventListener()
+{
 }
 
 class CSPHCallListsNotificationAttributes {
@@ -210,6 +227,15 @@ extern template class CHBDataEvent<CSPHCallListsNotificationAttributes>;
 template CHBDataEvent<CSPHCallListsNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHCallListsNotificationAttributes>::~CHBDataEvent();
 
+class CSPHCallListsNotificationEvent;
+
+class CSPHCallListsNotificationListener : public CHBEventReceiver {
+public:
+    CSPHCallListsNotificationListener();
+    virtual ~CSPHCallListsNotificationListener();
+    virtual void onEvent(CSPHCallListsNotificationEvent *event) = 0;
+};
+
 class CSPHCallListsNotificationEvent : public CHBDataEvent<CSPHCallListsNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d80578");
@@ -220,7 +246,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_09143510");
 
 private:
-    static void deliver(CSPHCallListsNotificationEvent *event, CHBEventListener<CSPHCallListsNotificationEvent> *listener) __asm__("FUN_09143548");
+    static void deliver(CSPHCallListsNotificationEvent *event, CSPHCallListsNotificationListener *listener) __asm__("FUN_09143548");
 };
 
 CSPHCallListsNotificationEvent::CSPHCallListsNotificationEvent()
@@ -244,7 +270,18 @@ void CSPHCallListsNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHCallListsNotificationEvent::deliver(CSPHCallListsNotificationEvent *event, CHBEventListener<CSPHCallListsNotificationEvent> *listener)
+void CSPHCallListsNotificationEvent::deliver(CSPHCallListsNotificationEvent *event, CSPHCallListsNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHCallLists[] __asm__("d_099d3864");
+
+CSPHCallListsNotificationListener::CSPHCallListsNotificationListener()
+{
+}
+
+CSPHCallListsNotificationListener::~CSPHCallListsNotificationListener()
+{
+    leave(interfaceSPHCallLists, this);
 }

@@ -12608,3 +12608,12 @@ split src/MMI3GApplication/event/CVideoWatchdogEvent.cc
 split src/MMI3GApplication/event/CWorkerThreadInfoEvent.cc
 split src/MMI3GApplication/event/IrcWorkerEvent.cc
 split src/MMI3GApplication/event/TemicReaderEvent.cc
+split src/MMI3GApplication/event/CBrowserEventHandler.cc
+split src/MMI3GApplication/event/CHBDmsSqlJobHandler.cc
+split src/MMI3GApplication/event/eventListeners.cc
+split src/MMI3GApplication/event/graphicsListeners.cc
+split src/MMI3GApplication/event/hddListeners.cc
+split src/MMI3GApplication/event/mediaListeners.cc
+split src/MMI3GApplication/event/mostListeners.cc
+split src/MMI3GApplication/event/navListeners.cc
+split src/MMI3GApplication/event/swdlListeners.cc

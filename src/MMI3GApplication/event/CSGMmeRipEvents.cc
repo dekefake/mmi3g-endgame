@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGMmeRipRequestC1Ev=0x0845d950 _ZN16CSGMmeRipRequestC1ER14CHBInputStream=0x0845dfb4 _ZN16CSGMmeRipRequestD1Ev=0x0845d86c _ZTV21CSGMmeRipRequestEvent=0x0951ca18 _ZN21CSGMmeRipRequestEventD1Ev=0x0845d900 _ZN21CSGMmeRipRequestEventD0Ev=0x0845d8c8 _ZN21CSGMmeRipRequestEventC1Eii=0x0845d99c _ZN21CSGMmeRipRequestEventC1ER14CHBInputStream=0x0845e010 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGMmeRipPayloadC1Ev=0x0845d12c _ZN16CSGMmeRipPayloadC1ERKS_=0x0845d158 _ZN16CSGMmeRipPayloadC1ER14CHBInputStream=0x0845d30c _ZN16CSGMmeRipPayloadD1Ev=0x0845d210 _ZTV22CSGMmeRipResponseEvent=0x0951c9d0 _ZN22CSGMmeRipResponseEventD1Ev=0x0845d4bc _ZN22CSGMmeRipResponseEventD0Ev=0x0845d4ec _ZN22CSGMmeRipResponseEventC1Eiii=0x0845d418 _ZN22CSGMmeRipResponseEventC1EiRKS_=0x0845d448 _ZN22CSGMmeRipResponseEventC1ER14CHBInputStream=0x0845d484 _ZN31CSGMmeRipNotificationAttributesC1Ev=0x0845cbac _ZN31CSGMmeRipNotificationAttributesD1Ev=0x0845cbc6 _ZTV12CHBDataEventI31CSGMmeRipNotificationAttributesE=0x0951c95c _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesEC2Ev=0x0845cbd8 _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED2Ev=0x0845cc08 _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED1Ev=0x0845cc5c _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED0Ev=0x0845cc8c _ZTV26CSGMmeRipNotificationEvent=0x0951c98c _ZN26CSGMmeRipNotificationEventC1Ev=0x0845cc38 _ZN26CSGMmeRipNotificationEventD1Ev=0x0845cd98 _ZN26CSGMmeRipNotificationEventD0Ev=0x0845cdb8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGMmeRipRequestC1Ev=0x0845d950 _ZN16CSGMmeRipRequestC1ER14CHBInputStream=0x0845dfb4 _ZN16CSGMmeRipRequestD1Ev=0x0845d86c _ZTV21CSGMmeRipRequestEvent=0x0951ca18 _ZN21CSGMmeRipRequestEventD1Ev=0x0845d900 _ZN21CSGMmeRipRequestEventD0Ev=0x0845d8c8 _ZN21CSGMmeRipRequestEventC1Eii=0x0845d99c _ZN21CSGMmeRipRequestEventC1ER14CHBInputStream=0x0845e010 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGMmeRipPayloadC1Ev=0x0845d12c _ZN16CSGMmeRipPayloadC1ERKS_=0x0845d158 _ZN16CSGMmeRipPayloadC1ER14CHBInputStream=0x0845d30c _ZN16CSGMmeRipPayloadD1Ev=0x0845d210 _ZTV22CSGMmeRipResponseEvent=0x0951c9d0 _ZN22CSGMmeRipResponseEventD1Ev=0x0845d4bc _ZN22CSGMmeRipResponseEventD0Ev=0x0845d4ec _ZN22CSGMmeRipResponseEventC1Eiii=0x0845d418 _ZN22CSGMmeRipResponseEventC1EiRKS_=0x0845d448 _ZN22CSGMmeRipResponseEventC1ER14CHBInputStream=0x0845d484 _ZN31CSGMmeRipNotificationAttributesC1Ev=0x0845cbac _ZN31CSGMmeRipNotificationAttributesD1Ev=0x0845cbc6 _ZTV12CHBDataEventI31CSGMmeRipNotificationAttributesE=0x0951c95c _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesEC2Ev=0x0845cbd8 _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED2Ev=0x0845cc08 _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED1Ev=0x0845cc5c _ZN12CHBDataEventI31CSGMmeRipNotificationAttributesED0Ev=0x0845cc8c _ZTV26CSGMmeRipNotificationEvent=0x0951c98c _ZN26CSGMmeRipNotificationEventC1Ev=0x0845cc38 _ZN26CSGMmeRipNotificationEventD1Ev=0x0845cd98 _ZN26CSGMmeRipNotificationEventD0Ev=0x0845cdb8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSGMmeRipNotificationListener=0x0951c978 _ZN29CSGMmeRipNotificationListenerC2Ev=0x0845ccc4 _ZN29CSGMmeRipNotificationListenerD2Ev=0x0845cce8 _ZN29CSGMmeRipNotificationListenerD1Ev=0x0845cd20 _ZN29CSGMmeRipNotificationListenerD0Ev=0x0845cd58 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSGMmeRipNotificationAttributes>;
 template CHBDataEvent<CSGMmeRipNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSGMmeRipNotificationAttributes>::~CHBDataEvent();
 
+class CSGMmeRipNotificationEvent;
+
+class CSGMmeRipNotificationListener : public CHBEventReceiver {
+public:
+    CSGMmeRipNotificationListener();
+    virtual ~CSGMmeRipNotificationListener();
+    virtual void onEvent(CSGMmeRipNotificationEvent *event) = 0;
+};
+
 class CSGMmeRipNotificationEvent : public CHBDataEvent<CSGMmeRipNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09cdc624");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0845cde4");
 
 private:
-    static void deliver(CSGMmeRipNotificationEvent *event, CHBEventListener<CSGMmeRipNotificationEvent> *listener) __asm__("FUN_0845ce1c");
+    static void deliver(CSGMmeRipNotificationEvent *event, CSGMmeRipNotificationListener *listener) __asm__("FUN_0845ce1c");
 };
 
 CSGMmeRipNotificationEvent::CSGMmeRipNotificationEvent()
@@ -198,7 +207,18 @@ void CSGMmeRipNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSGMmeRipNotificationEvent::deliver(CSGMmeRipNotificationEvent *event, CHBEventListener<CSGMmeRipNotificationEvent> *listener)
+void CSGMmeRipNotificationEvent::deliver(CSGMmeRipNotificationEvent *event, CSGMmeRipNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSGMmeRip[] __asm__("s_0951c9a8");
+
+CSGMmeRipNotificationListener::CSGMmeRipNotificationListener()
+{
+}
+
+CSGMmeRipNotificationListener::~CSGMmeRipNotificationListener()
+{
+    leave(interfaceSGMmeRip, this);
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV22CSPDiagSerRequestEvent=0x0959a418 _ZN22CSPDiagSerRequestEventD1Ev=0x085f42f0 _ZN22CSPDiagSerRequestEventD0Ev=0x085f4310 _ZN22CSPDiagSerRequestEventC1Eii=0x085f42a8 _ZN22CSPDiagSerRequestEventC1ER14CHBInputStream=0x085f42cc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN18CSPDiagSerResponseC1ERKS_=0x085f3f7c _ZN18CSPDiagSerResponseC1ER14CHBInputStream=0x085f3f60 _ZTV23CSPDiagSerResponseEvent=0x0959a3d0 _ZN23CSPDiagSerResponseEventD1Ev=0x085f4070 _ZN23CSPDiagSerResponseEventD0Ev=0x085f4090 _ZN23CSPDiagSerResponseEventC1Eiii=0x085f3fd8 _ZN23CSPDiagSerResponseEventC1EiRKS_=0x085f3ffc _ZN23CSPDiagSerResponseEventC1ER14CHBInputStream=0x085f4038 _ZN32CSPDiagSerNotificationAttributesC1Ev=0x085f3b94 _ZN32CSPDiagSerNotificationAttributesD1Ev=0x085f3bae _ZTV12CHBDataEventI32CSPDiagSerNotificationAttributesE=0x0959a35c _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesEC2Ev=0x085f3bc0 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED2Ev=0x085f3bf0 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED1Ev=0x085f3c44 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED0Ev=0x085f3c74 _ZTV27CSPDiagSerNotificationEvent=0x0959a38c _ZN27CSPDiagSerNotificationEventC1Ev=0x085f3c20 _ZN27CSPDiagSerNotificationEventD1Ev=0x085f3d80 _ZN27CSPDiagSerNotificationEventD0Ev=0x085f3da0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV22CSPDiagSerRequestEvent=0x0959a418 _ZN22CSPDiagSerRequestEventD1Ev=0x085f42f0 _ZN22CSPDiagSerRequestEventD0Ev=0x085f4310 _ZN22CSPDiagSerRequestEventC1Eii=0x085f42a8 _ZN22CSPDiagSerRequestEventC1ER14CHBInputStream=0x085f42cc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN18CSPDiagSerResponseC1ERKS_=0x085f3f7c _ZN18CSPDiagSerResponseC1ER14CHBInputStream=0x085f3f60 _ZTV23CSPDiagSerResponseEvent=0x0959a3d0 _ZN23CSPDiagSerResponseEventD1Ev=0x085f4070 _ZN23CSPDiagSerResponseEventD0Ev=0x085f4090 _ZN23CSPDiagSerResponseEventC1Eiii=0x085f3fd8 _ZN23CSPDiagSerResponseEventC1EiRKS_=0x085f3ffc _ZN23CSPDiagSerResponseEventC1ER14CHBInputStream=0x085f4038 _ZN32CSPDiagSerNotificationAttributesC1Ev=0x085f3b94 _ZN32CSPDiagSerNotificationAttributesD1Ev=0x085f3bae _ZTV12CHBDataEventI32CSPDiagSerNotificationAttributesE=0x0959a35c _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesEC2Ev=0x085f3bc0 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED2Ev=0x085f3bf0 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED1Ev=0x085f3c44 _ZN12CHBDataEventI32CSPDiagSerNotificationAttributesED0Ev=0x085f3c74 _ZTV27CSPDiagSerNotificationEvent=0x0959a38c _ZN27CSPDiagSerNotificationEventC1Ev=0x085f3c20 _ZN27CSPDiagSerNotificationEventD1Ev=0x085f3d80 _ZN27CSPDiagSerNotificationEventD0Ev=0x085f3da0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV30CSPDiagSerNotificationListener=0x0959a378 _ZN30CSPDiagSerNotificationListenerC2Ev=0x085f3cac _ZN30CSPDiagSerNotificationListenerD2Ev=0x085f3cd0 _ZN30CSPDiagSerNotificationListenerD1Ev=0x085f3d08 _ZN30CSPDiagSerNotificationListenerD0Ev=0x085f3d40 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -145,6 +145,15 @@ extern template class CHBDataEvent<CSPDiagSerNotificationAttributes>;
 template CHBDataEvent<CSPDiagSerNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPDiagSerNotificationAttributes>::~CHBDataEvent();
 
+class CSPDiagSerNotificationEvent;
+
+class CSPDiagSerNotificationListener : public CHBEventReceiver {
+public:
+    CSPDiagSerNotificationListener();
+    virtual ~CSPDiagSerNotificationListener();
+    virtual void onEvent(CSPDiagSerNotificationEvent *event) = 0;
+};
+
 class CSPDiagSerNotificationEvent : public CHBDataEvent<CSPDiagSerNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09ce2854");
@@ -155,7 +164,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_085f3dcc");
 
 private:
-    static void deliver(CSPDiagSerNotificationEvent *event, CHBEventListener<CSPDiagSerNotificationEvent> *listener) __asm__("FUN_085f3e04");
+    static void deliver(CSPDiagSerNotificationEvent *event, CSPDiagSerNotificationListener *listener) __asm__("FUN_085f3e04");
 };
 
 CSPDiagSerNotificationEvent::CSPDiagSerNotificationEvent()
@@ -179,7 +188,18 @@ void CSPDiagSerNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPDiagSerNotificationEvent::deliver(CSPDiagSerNotificationEvent *event, CHBEventListener<CSPDiagSerNotificationEvent> *listener)
+void CSPDiagSerNotificationEvent::deliver(CSPDiagSerNotificationEvent *event, CSPDiagSerNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPDiagSer[] __asm__("s_0959a3a8");
+
+CSPDiagSerNotificationListener::CSPDiagSerNotificationListener()
+{
+}
+
+CSPDiagSerNotificationListener::~CSPDiagSerNotificationListener()
+{
+    leave(interfaceSPDiagSer, this);
 }

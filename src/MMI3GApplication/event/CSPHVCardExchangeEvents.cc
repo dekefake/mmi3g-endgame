@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPHVCardExchangeRequestC1Ev=0x091c5d30 _ZN24CSPHVCardExchangeRequestC1ER14CHBInputStream=0x091c5f6c _ZN24CSPHVCardExchangeRequestD1Ev=0x091c5c94 _ZTV29CSPHVCardExchangeRequestEvent=0x099dae68 _ZN29CSPHVCardExchangeRequestEventD1Ev=0x091c5d00 _ZN29CSPHVCardExchangeRequestEventD0Ev=0x091c5cc8 _ZN29CSPHVCardExchangeRequestEventC1Eii=0x091c5d5c _ZN29CSPHVCardExchangeRequestEventC1ER14CHBInputStream=0x091c5fac _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN25CSPHVCardExchangeResponseC1Ev=0x091c569c _ZN25CSPHVCardExchangeResponseC1ERKS_=0x091c59e4 _ZN25CSPHVCardExchangeResponseC1ER14CHBInputStream=0x091c5934 _ZN25CSPHVCardExchangeResponseD1Ev=0x091c5600 _ZTV30CSPHVCardExchangeResponseEvent=0x099dadf8 _ZN30CSPHVCardExchangeResponseEventD1Ev=0x091c566c _ZN30CSPHVCardExchangeResponseEventD0Ev=0x091c5634 _ZN30CSPHVCardExchangeResponseEventC1Eiii=0x091c56cc _ZN30CSPHVCardExchangeResponseEventC1ER14CHBInputStream=0x091c5974 _ZN30CSPHVCardExchangeResponseEventC1EiRKS_=0x091c5a94 _ZN26CSPHVCardExchangeSARequestC1ERKS_=0x0911f380 _ZN26CSPHVCardExchangeSARequestD1Ev=0x0911e9e4 _ZTV12CHBDataEventI26CSPHVCardExchangeSARequestE=0x099cf9e4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestEC2ERKS0_=0x0911f3f4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED2Ev=0x0911f2dc _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED1Ev=0x0911fad4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED0Ev=0x0911fb04 _ZTV27CSPHVCardExchangeSAMsgEvent=0x099cf9c8 _ZN27CSPHVCardExchangeSAMsgEventC1ERK26CSPHVCardExchangeSARequest=0x0911f42c _ZN27CSPHVCardExchangeSAMsgEventD1Ev=0x0911fed4 _ZN27CSPHVCardExchangeSAMsgEventD0Ev=0x0911fef4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN39CSPHVCardExchangeNotificationAttributesC1Ev=0x091c51fc _ZN39CSPHVCardExchangeNotificationAttributesD1Ev=0x091c5216 _ZTV12CHBDataEventI39CSPHVCardExchangeNotificationAttributesE=0x099dad74 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesEC2Ev=0x091c5228 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED2Ev=0x091c5258 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED1Ev=0x091c52ac _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED0Ev=0x091c52dc _ZTV34CSPHVCardExchangeNotificationEvent=0x099dada4 _ZN34CSPHVCardExchangeNotificationEventC1Ev=0x091c5288 _ZN34CSPHVCardExchangeNotificationEventD1Ev=0x091c53e8 _ZN34CSPHVCardExchangeNotificationEventD0Ev=0x091c5408 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPHVCardExchangeRequestC1Ev=0x091c5d30 _ZN24CSPHVCardExchangeRequestC1ER14CHBInputStream=0x091c5f6c _ZN24CSPHVCardExchangeRequestD1Ev=0x091c5c94 _ZTV29CSPHVCardExchangeRequestEvent=0x099dae68 _ZN29CSPHVCardExchangeRequestEventD1Ev=0x091c5d00 _ZN29CSPHVCardExchangeRequestEventD0Ev=0x091c5cc8 _ZN29CSPHVCardExchangeRequestEventC1Eii=0x091c5d5c _ZN29CSPHVCardExchangeRequestEventC1ER14CHBInputStream=0x091c5fac _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN25CSPHVCardExchangeResponseC1Ev=0x091c569c _ZN25CSPHVCardExchangeResponseC1ERKS_=0x091c59e4 _ZN25CSPHVCardExchangeResponseC1ER14CHBInputStream=0x091c5934 _ZN25CSPHVCardExchangeResponseD1Ev=0x091c5600 _ZTV30CSPHVCardExchangeResponseEvent=0x099dadf8 _ZN30CSPHVCardExchangeResponseEventD1Ev=0x091c566c _ZN30CSPHVCardExchangeResponseEventD0Ev=0x091c5634 _ZN30CSPHVCardExchangeResponseEventC1Eiii=0x091c56cc _ZN30CSPHVCardExchangeResponseEventC1ER14CHBInputStream=0x091c5974 _ZN30CSPHVCardExchangeResponseEventC1EiRKS_=0x091c5a94 _ZN26CSPHVCardExchangeSARequestC1ERKS_=0x0911f380 _ZN26CSPHVCardExchangeSARequestD1Ev=0x0911e9e4 _ZTV12CHBDataEventI26CSPHVCardExchangeSARequestE=0x099cf9e4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestEC2ERKS0_=0x0911f3f4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED2Ev=0x0911f2dc _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED1Ev=0x0911fad4 _ZN12CHBDataEventI26CSPHVCardExchangeSARequestED0Ev=0x0911fb04 _ZTV27CSPHVCardExchangeSAMsgEvent=0x099cf9c8 _ZN27CSPHVCardExchangeSAMsgEventC1ERK26CSPHVCardExchangeSARequest=0x0911f42c _ZN27CSPHVCardExchangeSAMsgEventD1Ev=0x0911fed4 _ZN27CSPHVCardExchangeSAMsgEventD0Ev=0x0911fef4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV35CSPHVCardExchangeSAMsgEventListener=0x099cf9b4 _ZN35CSPHVCardExchangeSAMsgEventListenerC2Ev=0x0911e81c _ZN35CSPHVCardExchangeSAMsgEventListenerD2Ev=0x0911e7fc _ZN35CSPHVCardExchangeSAMsgEventListenerD1Ev=0x0911e8fc _ZN35CSPHVCardExchangeSAMsgEventListenerD0Ev=0x0911e91c _ZN39CSPHVCardExchangeNotificationAttributesC1Ev=0x091c51fc _ZN39CSPHVCardExchangeNotificationAttributesD1Ev=0x091c5216 _ZTV12CHBDataEventI39CSPHVCardExchangeNotificationAttributesE=0x099dad74 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesEC2Ev=0x091c5228 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED2Ev=0x091c5258 _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED1Ev=0x091c52ac _ZN12CHBDataEventI39CSPHVCardExchangeNotificationAttributesED0Ev=0x091c52dc _ZTV34CSPHVCardExchangeNotificationEvent=0x099dada4 _ZN34CSPHVCardExchangeNotificationEventC1Ev=0x091c5288 _ZN34CSPHVCardExchangeNotificationEventD1Ev=0x091c53e8 _ZN34CSPHVCardExchangeNotificationEventD0Ev=0x091c5408 _ZTV37CSPHVCardExchangeNotificationListener=0x099dad90 _ZN37CSPHVCardExchangeNotificationListenerC2Ev=0x091c5314 _ZN37CSPHVCardExchangeNotificationListenerD2Ev=0x091c5338 _ZN37CSPHVCardExchangeNotificationListenerD1Ev=0x091c5370 _ZN37CSPHVCardExchangeNotificationListenerD0Ev=0x091c53a8 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -164,6 +164,15 @@ extern template class CHBDataEvent<CSPHVCardExchangeSARequest>;
 template CHBDataEvent<CSPHVCardExchangeSARequest>::CHBDataEvent(const CSPHVCardExchangeSARequest &);
 template CHBDataEvent<CSPHVCardExchangeSARequest>::~CHBDataEvent();
 
+class CSPHVCardExchangeSAMsgEvent;
+
+class CSPHVCardExchangeSAMsgEventListener : public CHBEventReceiver {
+public:
+    CSPHVCardExchangeSAMsgEventListener();
+    virtual ~CSPHVCardExchangeSAMsgEventListener();
+    virtual void onEvent(CSPHVCardExchangeSAMsgEvent *event) = 0;
+};
+
 class CSPHVCardExchangeSAMsgEvent : public CHBDataEvent<CSPHVCardExchangeSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d800bc");
@@ -174,7 +183,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0911ff48");
 
 private:
-    static void deliver(CSPHVCardExchangeSAMsgEvent *event, CHBEventListener<CSPHVCardExchangeSAMsgEvent> *listener) __asm__("FUN_0911ff80");
+    static void deliver(CSPHVCardExchangeSAMsgEvent *event, CSPHVCardExchangeSAMsgEventListener *listener) __asm__("FUN_0911ff80");
 };
 
 CSPHVCardExchangeSAMsgEvent::CSPHVCardExchangeSAMsgEvent(const CSPHVCardExchangeSARequest &data) : CHBDataEvent<CSPHVCardExchangeSARequest>(data)
@@ -198,9 +207,17 @@ void CSPHVCardExchangeSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHVCardExchangeSAMsgEvent::deliver(CSPHVCardExchangeSAMsgEvent *event, CHBEventListener<CSPHVCardExchangeSAMsgEvent> *listener)
+void CSPHVCardExchangeSAMsgEvent::deliver(CSPHVCardExchangeSAMsgEvent *event, CSPHVCardExchangeSAMsgEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CSPHVCardExchangeSAMsgEventListener::CSPHVCardExchangeSAMsgEventListener()
+{
+}
+
+CSPHVCardExchangeSAMsgEventListener::~CSPHVCardExchangeSAMsgEventListener()
+{
 }
 
 class CSPHVCardExchangeNotificationAttributes {
@@ -216,6 +233,15 @@ extern template class CHBDataEvent<CSPHVCardExchangeNotificationAttributes>;
 template CHBDataEvent<CSPHVCardExchangeNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHVCardExchangeNotificationAttributes>::~CHBDataEvent();
 
+class CSPHVCardExchangeNotificationEvent;
+
+class CSPHVCardExchangeNotificationListener : public CHBEventReceiver {
+public:
+    CSPHVCardExchangeNotificationListener();
+    virtual ~CSPHVCardExchangeNotificationListener();
+    virtual void onEvent(CSPHVCardExchangeNotificationEvent *event) = 0;
+};
+
 class CSPHVCardExchangeNotificationEvent : public CHBDataEvent<CSPHVCardExchangeNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d813fc");
@@ -226,7 +252,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_091c5434");
 
 private:
-    static void deliver(CSPHVCardExchangeNotificationEvent *event, CHBEventListener<CSPHVCardExchangeNotificationEvent> *listener) __asm__("FUN_091c546c");
+    static void deliver(CSPHVCardExchangeNotificationEvent *event, CSPHVCardExchangeNotificationListener *listener) __asm__("FUN_091c546c");
 };
 
 CSPHVCardExchangeNotificationEvent::CSPHVCardExchangeNotificationEvent()
@@ -250,7 +276,18 @@ void CSPHVCardExchangeNotificationEvent::dispatch(CHBEventDispatcher *dispatcher
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHVCardExchangeNotificationEvent::deliver(CSPHVCardExchangeNotificationEvent *event, CHBEventListener<CSPHVCardExchangeNotificationEvent> *listener)
+void CSPHVCardExchangeNotificationEvent::deliver(CSPHVCardExchangeNotificationEvent *event, CSPHVCardExchangeNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHVCardExchange[] __asm__("d_099dadc0");
+
+CSPHVCardExchangeNotificationListener::CSPHVCardExchangeNotificationListener()
+{
+}
+
+CSPHVCardExchangeNotificationListener::~CSPHVCardExchangeNotificationListener()
+{
+    leave(interfaceSPHVCardExchange, this);
 }

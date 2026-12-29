@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSPHOnOffRequestC1ER14CHBInputStream=0x0876983c _ZTV21CSPHOnOffRequestEvent=0x095e54e4 _ZN21CSPHOnOffRequestEventD1Ev=0x08769918 _ZN21CSPHOnOffRequestEventD0Ev=0x08769938 _ZN21CSPHOnOffRequestEventC1Eii=0x087698bc _ZN21CSPHOnOffRequestEventC1ER14CHBInputStream=0x087698e0 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN17CSPHOnOffResponseC1Ev=0x08769360 _ZN17CSPHOnOffResponseC1ERKS_=0x08769468 _ZN17CSPHOnOffResponseC1ER14CHBInputStream=0x08769610 _ZN17CSPHOnOffResponseD1Ev=0x087692c0 _ZTV22CSPHOnOffResponseEvent=0x095e5484 _ZN22CSPHOnOffResponseEventD1Ev=0x08769330 _ZN22CSPHOnOffResponseEventD0Ev=0x087692f8 _ZN22CSPHOnOffResponseEventC1Eiii=0x08769398 _ZN22CSPHOnOffResponseEventC1EiRKS_=0x087694f4 _ZN22CSPHOnOffResponseEventC1ER14CHBInputStream=0x0876965c _ZN31CSPHOnOffNotificationAttributesC1Ev=0x08768ef8 _ZN31CSPHOnOffNotificationAttributesD1Ev=0x08768f12 _ZTV12CHBDataEventI31CSPHOnOffNotificationAttributesE=0x095e5410 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesEC2Ev=0x08768f24 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED2Ev=0x08768f54 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED1Ev=0x08768fa8 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED0Ev=0x08768fd8 _ZTV26CSPHOnOffNotificationEvent=0x095e5440 _ZN26CSPHOnOffNotificationEventC1Ev=0x08768f84 _ZN26CSPHOnOffNotificationEventD1Ev=0x087690e4 _ZN26CSPHOnOffNotificationEventD0Ev=0x08769104 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSPHOnOffRequestC1ER14CHBInputStream=0x0876983c _ZTV21CSPHOnOffRequestEvent=0x095e54e4 _ZN21CSPHOnOffRequestEventD1Ev=0x08769918 _ZN21CSPHOnOffRequestEventD0Ev=0x08769938 _ZN21CSPHOnOffRequestEventC1Eii=0x087698bc _ZN21CSPHOnOffRequestEventC1ER14CHBInputStream=0x087698e0 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN17CSPHOnOffResponseC1Ev=0x08769360 _ZN17CSPHOnOffResponseC1ERKS_=0x08769468 _ZN17CSPHOnOffResponseC1ER14CHBInputStream=0x08769610 _ZN17CSPHOnOffResponseD1Ev=0x087692c0 _ZTV22CSPHOnOffResponseEvent=0x095e5484 _ZN22CSPHOnOffResponseEventD1Ev=0x08769330 _ZN22CSPHOnOffResponseEventD0Ev=0x087692f8 _ZN22CSPHOnOffResponseEventC1Eiii=0x08769398 _ZN22CSPHOnOffResponseEventC1EiRKS_=0x087694f4 _ZN22CSPHOnOffResponseEventC1ER14CHBInputStream=0x0876965c _ZN31CSPHOnOffNotificationAttributesC1Ev=0x08768ef8 _ZN31CSPHOnOffNotificationAttributesD1Ev=0x08768f12 _ZTV12CHBDataEventI31CSPHOnOffNotificationAttributesE=0x095e5410 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesEC2Ev=0x08768f24 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED2Ev=0x08768f54 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED1Ev=0x08768fa8 _ZN12CHBDataEventI31CSPHOnOffNotificationAttributesED0Ev=0x08768fd8 _ZTV26CSPHOnOffNotificationEvent=0x095e5440 _ZN26CSPHOnOffNotificationEventC1Ev=0x08768f84 _ZN26CSPHOnOffNotificationEventD1Ev=0x087690e4 _ZN26CSPHOnOffNotificationEventD0Ev=0x08769104 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSPHOnOffNotificationListener=0x095e542c _ZN29CSPHOnOffNotificationListenerC2Ev=0x08769010 _ZN29CSPHOnOffNotificationListenerD2Ev=0x08769034 _ZN29CSPHOnOffNotificationListenerD1Ev=0x0876906c _ZN29CSPHOnOffNotificationListenerD0Ev=0x087690a4 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -163,6 +163,15 @@ extern template class CHBDataEvent<CSPHOnOffNotificationAttributes>;
 template CHBDataEvent<CSPHOnOffNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSPHOnOffNotificationAttributes>::~CHBDataEvent();
 
+class CSPHOnOffNotificationEvent;
+
+class CSPHOnOffNotificationListener : public CHBEventReceiver {
+public:
+    CSPHOnOffNotificationListener();
+    virtual ~CSPHOnOffNotificationListener();
+    virtual void onEvent(CSPHOnOffNotificationEvent *event) = 0;
+};
+
 class CSPHOnOffNotificationEvent : public CHBDataEvent<CSPHOnOffNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09cf76c8");
@@ -173,7 +182,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08769130");
 
 private:
-    static void deliver(CSPHOnOffNotificationEvent *event, CHBEventListener<CSPHOnOffNotificationEvent> *listener) __asm__("FUN_08769168");
+    static void deliver(CSPHOnOffNotificationEvent *event, CSPHOnOffNotificationListener *listener) __asm__("FUN_08769168");
 };
 
 CSPHOnOffNotificationEvent::CSPHOnOffNotificationEvent()
@@ -197,7 +206,18 @@ void CSPHOnOffNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSPHOnOffNotificationEvent::deliver(CSPHOnOffNotificationEvent *event, CHBEventListener<CSPHOnOffNotificationEvent> *listener)
+void CSPHOnOffNotificationEvent::deliver(CSPHOnOffNotificationEvent *event, CSPHOnOffNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSPHOnOff[] __asm__("s_095e545c");
+
+CSPHOnOffNotificationListener::CSPHOnOffNotificationListener()
+{
+}
+
+CSPHOnOffNotificationListener::~CSPHOnOffNotificationListener()
+{
+    leave(interfaceSPHOnOff, this);
 }

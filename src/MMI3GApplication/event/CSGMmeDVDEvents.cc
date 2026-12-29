@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGMmeDVDRequestC1Ev=0x0845a8a0 _ZN16CSGMmeDVDRequestC1ER14CHBInputStream=0x0845a954 _ZTV21CSGMmeDVDRequestEvent=0x0951c79c _ZN21CSGMmeDVDRequestEventD1Ev=0x0845aa80 _ZN21CSGMmeDVDRequestEventD0Ev=0x0845aaa0 _ZN21CSGMmeDVDRequestEventC1Eii=0x0845aa18 _ZN21CSGMmeDVDRequestEventC1ER14CHBInputStream=0x0845aa48 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGMmeDVDPayloadC1Ev=0x08459e64 _ZN16CSGMmeDVDPayloadC1ERKS_=0x0845a14c _ZN16CSGMmeDVDPayloadC1ER14CHBInputStream=0x0845a6ac _ZN16CSGMmeDVDPayloadD1Ev=0x08459dc4 _ZTV22CSGMmeDVDResponseEvent=0x0951c73c _ZN22CSGMmeDVDResponseEventD1Ev=0x08459e34 _ZN22CSGMmeDVDResponseEventD0Ev=0x08459dfc _ZN22CSGMmeDVDResponseEventC1Eiii=0x08459ecc _ZN22CSGMmeDVDResponseEventC1EiRKS_=0x0845a280 _ZN22CSGMmeDVDResponseEventC1ER14CHBInputStream=0x0845a724 _ZN31CSGMmeDVDNotificationAttributesC1Ev=0x08459858 _ZN31CSGMmeDVDNotificationAttributesD1Ev=0x08459872 _ZTV12CHBDataEventI31CSGMmeDVDNotificationAttributesE=0x0951c6c8 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesEC2Ev=0x08459884 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED2Ev=0x084598b4 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED1Ev=0x08459908 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED0Ev=0x08459938 _ZTV26CSGMmeDVDNotificationEvent=0x0951c6f8 _ZN26CSGMmeDVDNotificationEventC1Ev=0x084598e4 _ZN26CSGMmeDVDNotificationEventD1Ev=0x08459a44 _ZN26CSGMmeDVDNotificationEventD0Ev=0x08459a64 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN16CSGMmeDVDRequestC1Ev=0x0845a8a0 _ZN16CSGMmeDVDRequestC1ER14CHBInputStream=0x0845a954 _ZTV21CSGMmeDVDRequestEvent=0x0951c79c _ZN21CSGMmeDVDRequestEventD1Ev=0x0845aa80 _ZN21CSGMmeDVDRequestEventD0Ev=0x0845aaa0 _ZN21CSGMmeDVDRequestEventC1Eii=0x0845aa18 _ZN21CSGMmeDVDRequestEventC1ER14CHBInputStream=0x0845aa48 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN16CSGMmeDVDPayloadC1Ev=0x08459e64 _ZN16CSGMmeDVDPayloadC1ERKS_=0x0845a14c _ZN16CSGMmeDVDPayloadC1ER14CHBInputStream=0x0845a6ac _ZN16CSGMmeDVDPayloadD1Ev=0x08459dc4 _ZTV22CSGMmeDVDResponseEvent=0x0951c73c _ZN22CSGMmeDVDResponseEventD1Ev=0x08459e34 _ZN22CSGMmeDVDResponseEventD0Ev=0x08459dfc _ZN22CSGMmeDVDResponseEventC1Eiii=0x08459ecc _ZN22CSGMmeDVDResponseEventC1EiRKS_=0x0845a280 _ZN22CSGMmeDVDResponseEventC1ER14CHBInputStream=0x0845a724 _ZN31CSGMmeDVDNotificationAttributesC1Ev=0x08459858 _ZN31CSGMmeDVDNotificationAttributesD1Ev=0x08459872 _ZTV12CHBDataEventI31CSGMmeDVDNotificationAttributesE=0x0951c6c8 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesEC2Ev=0x08459884 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED2Ev=0x084598b4 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED1Ev=0x08459908 _ZN12CHBDataEventI31CSGMmeDVDNotificationAttributesED0Ev=0x08459938 _ZTV26CSGMmeDVDNotificationEvent=0x0951c6f8 _ZN26CSGMmeDVDNotificationEventC1Ev=0x084598e4 _ZN26CSGMmeDVDNotificationEventD1Ev=0x08459a44 _ZN26CSGMmeDVDNotificationEventD0Ev=0x08459a64 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSGMmeDVDNotificationListener=0x0951c6e4 _ZN29CSGMmeDVDNotificationListenerC2Ev=0x08459970 _ZN29CSGMmeDVDNotificationListenerD2Ev=0x08459994 _ZN29CSGMmeDVDNotificationListenerD1Ev=0x084599cc _ZN29CSGMmeDVDNotificationListenerD0Ev=0x08459a04 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -163,6 +163,15 @@ extern template class CHBDataEvent<CSGMmeDVDNotificationAttributes>;
 template CHBDataEvent<CSGMmeDVDNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CSGMmeDVDNotificationAttributes>::~CHBDataEvent();
 
+class CSGMmeDVDNotificationEvent;
+
+class CSGMmeDVDNotificationListener : public CHBEventReceiver {
+public:
+    CSGMmeDVDNotificationListener();
+    virtual ~CSGMmeDVDNotificationListener();
+    virtual void onEvent(CSGMmeDVDNotificationEvent *event) = 0;
+};
+
 class CSGMmeDVDNotificationEvent : public CHBDataEvent<CSGMmeDVDNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09cdc5d4");
@@ -173,7 +182,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08459a90");
 
 private:
-    static void deliver(CSGMmeDVDNotificationEvent *event, CHBEventListener<CSGMmeDVDNotificationEvent> *listener) __asm__("FUN_08459ac8");
+    static void deliver(CSGMmeDVDNotificationEvent *event, CSGMmeDVDNotificationListener *listener) __asm__("FUN_08459ac8");
 };
 
 CSGMmeDVDNotificationEvent::CSGMmeDVDNotificationEvent()
@@ -197,7 +206,18 @@ void CSGMmeDVDNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CSGMmeDVDNotificationEvent::deliver(CSGMmeDVDNotificationEvent *event, CHBEventListener<CSGMmeDVDNotificationEvent> *listener)
+void CSGMmeDVDNotificationEvent::deliver(CSGMmeDVDNotificationEvent *event, CSGMmeDVDNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceSGMmeDVD[] __asm__("s_0951c714");
+
+CSGMmeDVDNotificationListener::CSGMmeDVDNotificationListener()
+{
+}
+
+CSGMmeDVDNotificationListener::~CSGMmeDVDNotificationListener()
+{
+    leave(interfaceSGMmeDVD, this);
 }

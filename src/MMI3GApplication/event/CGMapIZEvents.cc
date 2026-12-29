@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN14CGMapIZRequestC1Ev=0x08d28044 _ZN14CGMapIZRequestC1ER14CHBInputStream=0x08d27fc8 _ZN14CGMapIZRequestD1Ev=0x08d27d30 _ZTV19CGMapIZRequestEvent=0x098330d8 _ZN19CGMapIZRequestEventD1Ev=0x08d27ebc _ZN19CGMapIZRequestEventD0Ev=0x08d27eec _ZN19CGMapIZRequestEventC1ER14CHBInputStream=0x08d2800c _ZN19CGMapIZRequestEventC1Eii=0x08d28078 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN15CGMapIZResponseC1ERKS_=0x08d27b64 _ZN15CGMapIZResponseC1ER14CHBInputStream=0x08d27ab8 _ZN15CGMapIZResponseD1Ev=0x08d278dc _ZTV20CGMapIZResponseEvent=0x0983307c _ZN20CGMapIZResponseEventD1Ev=0x08d27940 _ZN20CGMapIZResponseEventD0Ev=0x08d27908 _ZN20CGMapIZResponseEventC1ER14CHBInputStream=0x08d27af4 _ZN20CGMapIZResponseEventC1EiRKS_=0x08d27be4 _ZN29CGMapIZNotificationAttributesC1Ev=0x08d27550 _ZN29CGMapIZNotificationAttributesD1Ev=0x08d2756a _ZTV12CHBDataEventI29CGMapIZNotificationAttributesE=0x0983300c _ZN12CHBDataEventI29CGMapIZNotificationAttributesEC2Ev=0x08d2757c _ZN12CHBDataEventI29CGMapIZNotificationAttributesED2Ev=0x08d275ac _ZN12CHBDataEventI29CGMapIZNotificationAttributesED1Ev=0x08d27600 _ZN12CHBDataEventI29CGMapIZNotificationAttributesED0Ev=0x08d27630 _ZTV24CGMapIZNotificationEvent=0x0983303c _ZN24CGMapIZNotificationEventC1Ev=0x08d275dc _ZN24CGMapIZNotificationEventD1Ev=0x08d2773c _ZN24CGMapIZNotificationEventD0Ev=0x08d2775c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN14CGMapIZRequestC1Ev=0x08d28044 _ZN14CGMapIZRequestC1ER14CHBInputStream=0x08d27fc8 _ZN14CGMapIZRequestD1Ev=0x08d27d30 _ZTV19CGMapIZRequestEvent=0x098330d8 _ZN19CGMapIZRequestEventD1Ev=0x08d27ebc _ZN19CGMapIZRequestEventD0Ev=0x08d27eec _ZN19CGMapIZRequestEventC1ER14CHBInputStream=0x08d2800c _ZN19CGMapIZRequestEventC1Eii=0x08d28078 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN15CGMapIZResponseC1ERKS_=0x08d27b64 _ZN15CGMapIZResponseC1ER14CHBInputStream=0x08d27ab8 _ZN15CGMapIZResponseD1Ev=0x08d278dc _ZTV20CGMapIZResponseEvent=0x0983307c _ZN20CGMapIZResponseEventD1Ev=0x08d27940 _ZN20CGMapIZResponseEventD0Ev=0x08d27908 _ZN20CGMapIZResponseEventC1ER14CHBInputStream=0x08d27af4 _ZN20CGMapIZResponseEventC1EiRKS_=0x08d27be4 _ZN29CGMapIZNotificationAttributesC1Ev=0x08d27550 _ZN29CGMapIZNotificationAttributesD1Ev=0x08d2756a _ZTV12CHBDataEventI29CGMapIZNotificationAttributesE=0x0983300c _ZN12CHBDataEventI29CGMapIZNotificationAttributesEC2Ev=0x08d2757c _ZN12CHBDataEventI29CGMapIZNotificationAttributesED2Ev=0x08d275ac _ZN12CHBDataEventI29CGMapIZNotificationAttributesED1Ev=0x08d27600 _ZN12CHBDataEventI29CGMapIZNotificationAttributesED0Ev=0x08d27630 _ZTV24CGMapIZNotificationEvent=0x0983303c _ZN24CGMapIZNotificationEventC1Ev=0x08d275dc _ZN24CGMapIZNotificationEventD1Ev=0x08d2773c _ZN24CGMapIZNotificationEventD0Ev=0x08d2775c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV27CGMapIZNotificationListener=0x09833028 _ZN27CGMapIZNotificationListenerC2Ev=0x08d27668 _ZN27CGMapIZNotificationListenerD2Ev=0x08d2768c _ZN27CGMapIZNotificationListenerD1Ev=0x08d276c4 _ZN27CGMapIZNotificationListenerD0Ev=0x08d276fc */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -157,6 +157,15 @@ extern template class CHBDataEvent<CGMapIZNotificationAttributes>;
 template CHBDataEvent<CGMapIZNotificationAttributes>::CHBDataEvent();
 template CHBDataEvent<CGMapIZNotificationAttributes>::~CHBDataEvent();
 
+class CGMapIZNotificationEvent;
+
+class CGMapIZNotificationListener : public CHBEventReceiver {
+public:
+    CGMapIZNotificationListener();
+    virtual ~CGMapIZNotificationListener();
+    virtual void onEvent(CGMapIZNotificationEvent *event) = 0;
+};
+
 class CGMapIZNotificationEvent : public CHBDataEvent<CGMapIZNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09d0d15c");
@@ -167,7 +176,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08d27788");
 
 private:
-    static void deliver(CGMapIZNotificationEvent *event, CHBEventListener<CGMapIZNotificationEvent> *listener) __asm__("FUN_08d277c0");
+    static void deliver(CGMapIZNotificationEvent *event, CGMapIZNotificationListener *listener) __asm__("FUN_08d277c0");
 };
 
 CGMapIZNotificationEvent::CGMapIZNotificationEvent()
@@ -191,7 +200,18 @@ void CGMapIZNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
 }
 
-void CGMapIZNotificationEvent::deliver(CGMapIZNotificationEvent *event, CHBEventListener<CGMapIZNotificationEvent> *listener)
+void CGMapIZNotificationEvent::deliver(CGMapIZNotificationEvent *event, CGMapIZNotificationListener *listener)
 {
     listener->onEvent(event);
+}
+
+extern const char interfaceGMapIZ[] __asm__("s_09833058");
+
+CGMapIZNotificationListener::CGMapIZNotificationListener()
+{
+}
+
+CGMapIZNotificationListener::~CGMapIZNotificationListener()
+{
+    leave(interfaceGMapIZ, this);
 }

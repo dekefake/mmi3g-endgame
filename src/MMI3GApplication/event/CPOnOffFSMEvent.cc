@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZTV12CHBDataEventI14CPOnOffFSMDataE=0x096b1014 _ZN12CHBDataEventI14CPOnOffFSMDataEC2ERKS0_=0x088ec5cc _ZN12CHBDataEventI14CPOnOffFSMDataED2Ev=0x088ec5fc _ZN12CHBDataEventI14CPOnOffFSMDataED1Ev=0x088f1514 _ZN12CHBDataEventI14CPOnOffFSMDataED0Ev=0x088f1534 _ZTV15CPOnOffFSMEvent=0x096b0ff8 _ZN15CPOnOffFSMEventC1ERK14CPOnOffFSMData=0x088ec61c _ZN15CPOnOffFSMEventD1Ev=0x088f15ec _ZN15CPOnOffFSMEventD0Ev=0x088f160c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZTV12CHBDataEventI14CPOnOffFSMDataE=0x096b1014 _ZN12CHBDataEventI14CPOnOffFSMDataEC2ERKS0_=0x088ec5cc _ZN12CHBDataEventI14CPOnOffFSMDataED2Ev=0x088ec5fc _ZN12CHBDataEventI14CPOnOffFSMDataED1Ev=0x088f1514 _ZN12CHBDataEventI14CPOnOffFSMDataED0Ev=0x088f1534 _ZTV15CPOnOffFSMEvent=0x096b0ff8 _ZN15CPOnOffFSMEventC1ERK14CPOnOffFSMData=0x088ec61c _ZN15CPOnOffFSMEventD1Ev=0x088f15ec _ZN15CPOnOffFSMEventD0Ev=0x088f160c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV23CPOnOffFSMEventListener=0x096b1030 _ZN23CPOnOffFSMEventListenerC2Ev=0x088ebf34 _ZN23CPOnOffFSMEventListenerD1Ev=0x088ec088 _ZN23CPOnOffFSMEventListenerD0Ev=0x088ec0a8 */
 #include "CHBEvent.h"
 
 #pragma interface
@@ -12,6 +12,15 @@ extern template class CHBDataEvent<CPOnOffFSMData>;
 template CHBDataEvent<CPOnOffFSMData>::CHBDataEvent(const CPOnOffFSMData &);
 template CHBDataEvent<CPOnOffFSMData>::~CHBDataEvent();
 
+class CPOnOffFSMEvent;
+
+class CPOnOffFSMEventListener : public CHBEventReceiver {
+public:
+    CPOnOffFSMEventListener();
+    virtual ~CPOnOffFSMEventListener();
+    virtual void onEvent(CPOnOffFSMEvent *event) = 0;
+};
+
 class CPOnOffFSMEvent : public CHBDataEvent<CPOnOffFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d026d0");
@@ -22,7 +31,7 @@ public:
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_088f1660");
 
 private:
-    static void deliver(CPOnOffFSMEvent *event, CHBEventListener<CPOnOffFSMEvent> *listener) __asm__("FUN_088f1698");
+    static void deliver(CPOnOffFSMEvent *event, CPOnOffFSMEventListener *listener) __asm__("FUN_088f1698");
 };
 
 CPOnOffFSMEvent::CPOnOffFSMEvent(const CPOnOffFSMData &data) : CHBDataEvent<CPOnOffFSMData>(data)
@@ -46,7 +55,15 @@ void CPOnOffFSMEvent::dispatch(CHBEventDispatcher *dispatcher)
     CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
 }
 
-void CPOnOffFSMEvent::deliver(CPOnOffFSMEvent *event, CHBEventListener<CPOnOffFSMEvent> *listener)
+void CPOnOffFSMEvent::deliver(CPOnOffFSMEvent *event, CPOnOffFSMEventListener *listener)
 {
     listener->onEvent(event);
+}
+
+CPOnOffFSMEventListener::CPOnOffFSMEventListener()
+{
+}
+
+CPOnOffFSMEventListener::~CPOnOffFSMEventListener()
+{
 }
