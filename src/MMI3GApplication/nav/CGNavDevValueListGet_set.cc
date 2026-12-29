@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CGNavLocationaSERKS_=0x0834498c */
-class CGNavLocation {
+/* asmtree-syms: _ZN12CNavLocationaSERKS_=0x0834498c */
+class CNavLocation {
 public:
-    CGNavLocation &operator=(const CGNavLocation &other);
+    CNavLocation &operator=(const CNavLocation &other);
 
 private:
     int m_0[8];
@@ -10,11 +10,11 @@ private:
 
 class CGNavDevValueListGet {
 public:
-    void set(const CGNavLocation &location, unsigned char options, int sortOrder, int maximum) __asm__("FUN_08da3d3c");
+    void set(const CNavLocation &location, unsigned char options, int sortOrder, int maximum) __asm__("FUN_08da3d3c");
 
 private:
     int m_0[3];
-    CGNavLocation m_location;
+    CNavLocation m_location;
     unsigned char m_options;
     int m_sortOrder;
     int m_maximum;
@@ -22,7 +22,7 @@ private:
     int m_104;
 };
 
-void CGNavDevValueListGet::set(const CGNavLocation &location, unsigned char options, int sortOrder, int maximum)
+void CGNavDevValueListGet::set(const CNavLocation &location, unsigned char options, int sortOrder, int maximum)
 {
     m_location = location;
     m_options = options;

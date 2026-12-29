@@ -1,18 +1,31 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBMessageC1EPKiiii=0x0806fb50 _ZN14CHBMessageBaseC2EPKiS1_=0x08073828 _ZTV10CHBMessage=0x093d4ab4 */
+/* asmtree-syms: _ZN10CHBMessageC1EPK14SHbAddressPairiii=0x0806fb50 _ZN26CHBServiceRequestEventBaseC2EPK10CHBAddressPK11CHBClientId=0x08073828 _ZTV10CHBMessage=0x093d4ab4 */
 #pragma interface
 
-class CHBMessageBase {
+struct CHBAddress {
+    int m_0[2];
+};
+
+struct CHBClientId {
+    int m_0[2];
+};
+
+struct SHbAddressPair {
+    CHBAddress m_0;
+    CHBClientId m_8;
+};
+
+class CHBServiceRequestEventBase {
 public:
-    CHBMessageBase(const int *target, const int *source);
+    CHBServiceRequestEventBase(const CHBAddress *address, const CHBClientId *client);
     virtual void vf00();
 
     int m_4[9];
 };
 
-class CHBMessage : public CHBMessageBase {
+class CHBMessage : public CHBServiceRequestEventBase {
 public:
-    CHBMessage(const int *addresses, int c, int d, int e);
+    CHBMessage(const SHbAddressPair *addresses, int c, int d, int e);
 
 private:
     int m_40;
@@ -21,7 +34,7 @@ private:
     int m_52;
 };
 
-CHBMessage::CHBMessage(const int *addresses, int c, int d, int e)
-    : CHBMessageBase(addresses, addresses + 2), m_40(e), m_44(c), m_48(d), m_52(0)
+CHBMessage::CHBMessage(const SHbAddressPair *addresses, int c, int d, int e)
+    : CHBServiceRequestEventBase(&addresses->m_0, &addresses->m_8), m_40(e), m_44(c), m_48(d), m_52(0)
 {
 }

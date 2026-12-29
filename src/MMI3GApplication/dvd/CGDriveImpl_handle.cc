@@ -12,7 +12,7 @@ struct CGDriveIf {
     int m_0[77];
 };
 
-struct CGDriveTrigger {
+struct CGDriveObject1 {
     void trigger(CGDriveControlProxyData *data) __asm__("FUN_083cbf88");
 
     int m_0[31];
@@ -25,7 +25,7 @@ public:
 private:
     int m_0[2];
     CGDriveIf m_driveIf;
-    CGDriveTrigger m_trigger;
+    CGDriveObject1 m_trigger;
     int m_440;
     int m_444;
     int m_448;

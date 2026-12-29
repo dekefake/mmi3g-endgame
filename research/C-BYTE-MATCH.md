@@ -16963,3 +16963,7 @@ What replaced about 100 pins and empty asm statements in the libraries and small
   sibling-call pass (`loadFinished`).
 - **The null-checked upcast of `this` repeated at each call, with the proxy member reloaded after it**: an inline member that takes the base pointer (`void add(int id, CListener *l) { set(m_proxy, id, l); }`).
 - **Two callee-saved registers swapped in a "find, else ask and cache" function**: put the result of `find()` in a local declared before the flag that is returned (`CHBGWavePlayer::isValidIndex`).
+- **Member copies `L0 S0 L4 S4` where the scalars of ours come out in another schedule**: the members are one-word structs, not `int`s (`CArcEnd`).
+- **A short `memset` on a member stays a call where ours stores inline**: the member is a `char` array of its own class, cleared by an inline method (`m_16.clear()`), so the known alignment is gone (`CSwdlMuInfo`).
+- **`r0` avoided for an address after a call through a function pointer member**: the pointer returns `int`, not `void` (`CVCardParser::reset`).
+- **`mov.l rN,@(0,rM)` instead of `@rM` in a run of field stores**: the fields are direct members addressed as `this + large offset`; a sub-object with its own inline method gives `@rM` (`CLwtNameList::reset`).

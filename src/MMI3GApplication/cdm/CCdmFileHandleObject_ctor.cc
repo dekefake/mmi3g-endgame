@@ -4,9 +4,9 @@
 
 extern "C" void *memset(void *to, int value, unsigned size);
 
-struct SCdmBuffer {
+struct SCdmPart4 {
     int m_0[5944];
-    SCdmBuffer() { memset(this, 0, sizeof *this); }
+    SCdmPart4() { memset(this, 0, sizeof *this); }
 };
 
 class CCdmFileHandleObject {
@@ -15,7 +15,7 @@ public:
     virtual void vf08();
 
 private:
-    SCdmBuffer m_data;
+    SCdmPart4 m_data;
     int m_23780;
     bool m_23784;
 };

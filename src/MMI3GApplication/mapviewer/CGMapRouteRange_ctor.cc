@@ -1,16 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CGMapRouteRangeC1ERKS_iiii=0x08d65e60 _ZN17CGMapRouteElementC2ERKS_=0x08338a58 _ZTV15CGMapRouteRange=0x0983cde4 */
+/* asmtree-syms: _ZN15CGMapRouteRangeC1ERKS_iiii=0x08d65e60 _ZN18CMapRouteRangeBaseC2ERKS_=0x08338a58 _ZTV15CGMapRouteRange=0x0983cde4 */
 #pragma interface
 
-class CGMapRouteElement {
+class CMapRouteRangeBase {
 public:
-    CGMapRouteElement(const CGMapRouteElement &other);
+    CMapRouteRangeBase(const CMapRouteRangeBase &other);
     virtual void vf08();
 
     int m_4[9];
 };
 
-class CGMapRouteRange : public CGMapRouteElement {
+class CGMapRouteRange : public CMapRouteRangeBase {
 public:
     CGMapRouteRange(const CGMapRouteRange &other, int c, int d, int e, int f);
 
@@ -24,6 +24,6 @@ private:
 };
 
 CGMapRouteRange::CGMapRouteRange(const CGMapRouteRange &other, int c, int d, int e, int f)
-    : CGMapRouteElement(other), m_40(other.m_40), m_44(e), m_48(f), m_52(0), m_56(c), m_60(d)
+    : CMapRouteRangeBase(other), m_40(other.m_40), m_44(e), m_48(f), m_52(0), m_56(c), m_60(d)
 {
 }

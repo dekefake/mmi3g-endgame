@@ -2,7 +2,7 @@
 class CISLitDatabaseIterator {
 public:
     void doReset() __asm__("FUN_08cc7734");
-    void resetRange() __asm__("FUN_08ccf714");
+    void resetClusters() __asm__("FUN_08ccf714");
 
 private:
     int m_0[264];
@@ -31,7 +31,7 @@ private:
 
 void CISLitDatabaseIterator::doReset()
 {
-    resetRange();
+    resetClusters();
     m_1060 = 0;
     m_1064 = 0;
     m_1056 = 0;

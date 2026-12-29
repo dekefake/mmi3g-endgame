@@ -11,7 +11,7 @@ extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" char *strcpy(char *to, const char *from);
 extern const char defaultName[] __asm__("s_095b8248");
 
-struct SCode {
+struct SSwdlPart16 {
     char m_text[3];
     void clear() { memset(m_text, 0, sizeof m_text); }
 };
@@ -38,7 +38,7 @@ private:
     char m_name[10];
     char m_10;
     char m_11[5];
-    SCode m_16;
+    SSwdlPart16 m_16;
     char m_19[20];
     char m_39;
     int m_40;

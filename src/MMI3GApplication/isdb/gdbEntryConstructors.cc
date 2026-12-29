@@ -1,33 +1,33 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fomit-frame-pointer */
-/* asmtree-syms: _ZN12CGdbBlobBaseC2EiPKi=0x080b6a3c _ZN12CGdbLocationC1Ev=0x080b8be0 _ZN17CGdbRefTableEntryC1Ev=0x08cb7080 _ZN19CISGdbLitBlockEntryC1Ev=0x08cc6fe4 _ZN8CGdbBlobC1ERK13SGdbBlobEntry=0x08cb0e20 _ZTV8CGdbBlob=0x0981f134 */
-struct SGdbBlobEntry {
+/* asmtree-syms: _ZN12CGHeapObjectC2EiPK12CGHeapHandle=0x080b6a3c _ZN12CGHeapHandleC1Ev=0x080b8be0 _ZN17CGdbRefTableEntryC1Ev=0x08cb7080 _ZN19CISGdbLitBlockEntryC1Ev=0x08cc6fe4 _ZN8CGdbBlobC1ERK13CGdbBlobEntry=0x08cb0e20 _ZTV8CGdbBlob=0x0981f134 */
+#pragma interface
+
+class CGHeapHandle {
+public:
+    CGHeapHandle();
+
+    int m_0;
+};
+
+struct CGdbBlobEntry {
     int m_0[2];
     int m_8;
     int m_12;
     int m_16[4];
-    int m_32;
+    CGHeapHandle m_32;
 };
 
-#pragma interface
-
-class CGdbBlobBase {
+class CGHeapObject {
 public:
-    CGdbBlobBase(int type, const int *id);
+    CGHeapObject(int type, const CGHeapHandle *handle);
     virtual void vf08();
 
     int m_4[6];
 };
 
-class CGdbLocation {
+class CGdbBlob : public CGHeapObject {
 public:
-    CGdbLocation();
-
-    int m_0;
-};
-
-class CGdbBlob : public CGdbBlobBase {
-public:
-    CGdbBlob(const SGdbBlobEntry &entry);
+    CGdbBlob(const CGdbBlobEntry &entry);
 
 private:
     int m_28;
@@ -36,7 +36,7 @@ private:
     int m_40[1];
 };
 
-CGdbBlob::CGdbBlob(const SGdbBlobEntry &entry) : CGdbBlobBase(27, &entry.m_32)
+CGdbBlob::CGdbBlob(const CGdbBlobEntry &entry) : CGHeapObject(27, &entry.m_32)
 {
     m_data = m_40;
     m_28 = entry.m_8;
@@ -57,7 +57,7 @@ public:
 private:
     int m_0;
     int m_4;
-    CGdbLocation m_location;
+    CGHeapHandle m_handle;
 };
 
 CGdbRefTableEntry::CGdbRefTableEntry()
@@ -83,7 +83,7 @@ private:
     char m_6;
     char m_7;
     int m_8;
-    CGdbLocation m_location;
+    CGHeapHandle m_handle;
 };
 
 CISGdbLitBlockEntry::CISGdbLitBlockEntry()

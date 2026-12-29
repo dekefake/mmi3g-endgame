@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-struct SSmsPduFields {
+struct SSmsPduPart4 {
     int m_0[91];
     int m_364;
     char m_368;
@@ -12,18 +12,18 @@ public:
 
 private:
     int m_0;
-    SSmsPduFields *m_fields;
+    SSmsPduPart4 *m_4;
 };
 
 int CSmsSubmitPdu::vf18(int &value)
 {
-    value = m_fields->m_364;
+    value = m_4->m_364;
     return 0;
 }
 
 int CSmsSubmitPdu::vf60(char &value)
 {
-    value = m_fields->m_368;
+    value = m_4->m_368;
     return 0;
 }
 
@@ -34,17 +34,17 @@ public:
 
 private:
     int m_0;
-    SSmsPduFields *m_fields;
+    SSmsPduPart4 *m_4;
 };
 
 int CSmsDeliverPdu::vf18(int &value)
 {
-    value = m_fields->m_364;
+    value = m_4->m_364;
     return 0;
 }
 
 int CSmsDeliverPdu::vf60(char &value)
 {
-    value = m_fields->m_368;
+    value = m_4->m_368;
     return 0;
 }

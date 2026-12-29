@@ -1,12 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15SotAcdReadCacheC1Ev=0x08f466f0 memset=0x0804b7cc */
+/* asmtree-syms: _ZN19SotAcdObject8f466f0C1Ev=0x08f466f0 memset=0x0804b7cc */
 extern "C" void *memset(void *to, int value, unsigned size);
-void navLog(void *context, const char *format, ...) __asm__("FUN_08e832b0");
+void rgTrace(void *context, const char *format, ...) __asm__("FUN_08e832b0");
 extern char acdLogContext[] __asm__("d_09d6fc28");
 extern const char initMessage[] __asm__("s_09929548");
 
-struct SotAcdReadCache {
-    SotAcdReadCache();
+struct SotAcdObject8f466f0 {
+    SotAcdObject8f466f0();
 
     int m_0;
     int m_4;
@@ -17,7 +17,7 @@ struct SotAcdReadCache {
     int m_276;
 };
 
-SotAcdReadCache::SotAcdReadCache() : m_0(0), m_4(0), m_264(0), m_268(0), m_272(0), m_276(-1)
+SotAcdObject8f466f0::SotAcdObject8f466f0() : m_0(0), m_4(0), m_264(0), m_268(0), m_272(0), m_276(-1)
 {
     memset(m_chunks, -1, sizeof m_chunks);
 }
@@ -36,7 +36,7 @@ struct SotAcdChunkCache {
 
 void SotAcdChunkCache::init()
 {
-    navLog(acdLogContext, initMessage);
+    rgTrace(acdLogContext, initMessage);
     m_0 = 0;
     m_264 = 0;
     m_268 = 0;

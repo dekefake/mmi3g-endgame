@@ -3,7 +3,7 @@
 
 class CNavDataBuffer {
 public:
-    void writeInt(int value) __asm__("FUN_08df0550");
+    void writeCount(int value) __asm__("FUN_08df0550");
     void writeShort(unsigned short value) __asm__("FUN_08df04ac");
     void write(int value) __asm__("FUN_08df0500");
 };
@@ -24,8 +24,8 @@ private:
 
 bool CNavTrackpoint::write(CNavDataBuffer &buffer) const
 {
-    buffer.writeInt(m_4);
-    buffer.writeInt(m_8);
+    buffer.writeCount(m_4);
+    buffer.writeCount(m_8);
     buffer.writeShort(m_12);
     buffer.write(m_16);
     buffer.write(m_20);
@@ -45,7 +45,7 @@ private:
 
 bool CNavSignPostData::write(CNavDataBuffer &buffer) const
 {
-    buffer.writeInt(m_4);
-    buffer.writeInt(m_8);
+    buffer.writeCount(m_4);
+    buffer.writeCount(m_8);
     return true;
 }

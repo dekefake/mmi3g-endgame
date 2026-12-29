@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CHBLogFuncBaseC1EP16CHBLogFuncConfig=0x08c6db48 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBTimerHandlerC2Ev=0x0808581c _ZN19CHBLogFuncListenersC1Ev=0x08c6db28 _ZN8CHBTimerC1EP15CHBTimerHandler=0x08094968 _ZTV14CHBLogFuncBase=0x09804b38 */
+/* asmtree-syms: _ZN14CHBLogFuncBaseC1EP16CHBLogFuncConfig=0x08c6db48 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBTimerHandlerC2Ev=0x0808581c _ZN17CHBLogFuncPart192C1Ev=0x08c6db28 _ZN8CHBTimerC1EP15CHBTimerHandler=0x08094968 _ZTV14CHBLogFuncBase=0x09804b38 */
 #pragma interface
 
 class CHBTimerHandler {
@@ -24,9 +24,9 @@ public:
     int m_0[6];
 };
 
-class CHBLogFuncListeners {
+class CHBLogFuncPart192 {
 public:
-    CHBLogFuncListeners();
+    CHBLogFuncPart192();
 
     int m_0[4];
 };
@@ -60,7 +60,7 @@ private:
     int m_180;
     int m_184;
     int m_188;
-    CHBLogFuncListeners m_192;
+    CHBLogFuncPart192 m_192;
     CHBTimer m_208;
     int m_224;
     int m_228;

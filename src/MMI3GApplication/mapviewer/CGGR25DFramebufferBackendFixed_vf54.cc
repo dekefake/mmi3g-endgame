@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CGGRFramebuffer {
+class CGDrawMatrix {
 public:
-    void bind(int value) __asm__("FUN_093c63da");
+    CGDrawMatrix &operator=(const CGDrawMatrix &other) __asm__("FUN_093c63da");
 
 private:
     int m_0;
@@ -13,12 +13,12 @@ public:
 
 private:
     int m_0[66];
-    int m_264;
+    CGDrawMatrix *m_264;
     int m_268[32];
-    CGGRFramebuffer m_396;
+    CGDrawMatrix m_396;
 };
 
 void CGGR25DFramebufferBackendFixed::vf54()
 {
-    m_396.bind(m_264);
+    m_396 = *m_264;
 }

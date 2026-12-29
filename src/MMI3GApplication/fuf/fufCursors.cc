@@ -39,7 +39,7 @@ CConstituentNode *SPathCursor::get() const
     return (*m_path)[m_index];
 }
 
-struct SArcNode {
+struct SFufValue1 {
     int m_node;
 };
 
@@ -48,10 +48,10 @@ public:
     CArcEnd(const CArcEnd &other);
 
 private:
-    SArcNode m_from;
-    SArcNode m_to;
+    SFufValue1 m_0;
+    SFufValue1 m_4;
 };
 
-CArcEnd::CArcEnd(const CArcEnd &other) : m_from(other.m_from), m_to(other.m_to)
+CArcEnd::CArcEnd(const CArcEnd &other) : m_0(other.m_0), m_4(other.m_4)
 {
 }

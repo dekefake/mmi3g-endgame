@@ -4153,9 +4153,7 @@ split src/MMI3GApplication/dsi/CDSIMsgChannelThread.cc
 split src/MMI3GApplication/dsi/CDSISocketChannel.cc
 split src/MMI3GApplication/dsi/CDSIShellSA.cc
 split src/MMI3GApplication/dsi/CHmiDSIController_destructor.cc
-split src/MMI3GApplication/leaf/hand/st.cc
 split src/MMI3GApplication/leaf/hand/sc.cc
-split src/MMI3GApplication/leaf/hand2/h2_r.c
 split src/MMI3GApplication/gcf/CGcfMessage.cc
 split src/MMI3GApplication/gcf/CGcfApiBase.cc
 split src/MMI3GApplication/gcf/CGScpApi.cc
@@ -21596,3 +21594,4 @@ split src/MMI3GApplication/tuner/CSDARSStation_clear.cc
 split src/MMI3GApplication/tuner/CSPHTIMTunerEngineeringResponse_copyCtor.cc
 split src/MMI3GApplication/tuner/CSPHTVTunerAttributes_streamCtor.cc
 split src/MMI3GApplication/tvhi01/tvAdapterConstructors.cc
+split src/MMI3GApplication/hb/hbListCopyFrom.cc

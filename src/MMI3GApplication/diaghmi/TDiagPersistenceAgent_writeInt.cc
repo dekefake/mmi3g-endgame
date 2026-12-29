@@ -6,7 +6,7 @@ public:
 
 class TDiagPersistenceAgent {
 public:
-    void prepare(int *registered, int id) __asm__("FUN_088c87b4");
+    void notify(int *registered, int id) __asm__("FUN_088c87b4");
     void writeInt(const int &nameSpace, const long long &key, const int &value) __asm__("FUN_088c8a00");
 
 private:
@@ -18,6 +18,6 @@ private:
 
 void TDiagPersistenceAgent::writeInt(const int &nameSpace, const long long &key, const int &value)
 {
-    prepare(&m_36, 0x80000000);
+    notify(&m_36, 0x80000000);
     m_proxy->writeInt(nameSpace, key, value);
 }

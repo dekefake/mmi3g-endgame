@@ -1,25 +1,25 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-struct SMostRoute {
+struct SMostPart2 {
     int m_id;
     int m_4;
     int m_handle;
 };
 
-struct SMostOwnerState {
+struct SMostPart1 {
     int m_0[2536];
-    SMostRoute *m_route;
+    SMostPart2 *m_10144;
 };
 
 struct SMostOwner {
     int m_0[6591];
-    SMostOwnerState *m_state;
+    SMostPart1 *m_26364;
 };
 
 int mostKillRoute(SMostOwner *owner, int handle, int id) __asm__("FUN_09394000");
 
-int killCurrentRoute(SMostOwner *owner) __asm__("FUN_09394058");
+int mostKillRouteCallback(SMostOwner *owner) __asm__("FUN_09394058");
 
-int killCurrentRoute(SMostOwner *owner)
+int mostKillRouteCallback(SMostOwner *owner)
 {
-    return mostKillRoute(owner, owner->m_state->m_route->m_handle, owner->m_state->m_route->m_id);
+    return mostKillRoute(owner, owner->m_26364->m_10144->m_handle, owner->m_26364->m_10144->m_id);
 }

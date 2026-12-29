@@ -5,7 +5,7 @@
 class CDABEngineeringFrequency {
 public:
     CDABEngineeringFrequency();
-    void clear() __asm__("FUN_09076f18");
+    void init() __asm__("FUN_09076f18");
 
 private:
     int m_0;
@@ -14,5 +14,5 @@ private:
 
 CDABEngineeringFrequency::CDABEngineeringFrequency()
 {
-    clear();
+    init();
 }

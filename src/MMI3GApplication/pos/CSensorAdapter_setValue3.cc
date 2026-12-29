@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CSensorValueList {
+class CSensorPart4412 {
 public:
     void set(int value) __asm__("FUN_083047bc");
 
@@ -13,12 +13,12 @@ public:
 
 private:
     int m_0[1103];
-    CSensorValueList m_values;
+    CSensorPart4412 m_4412;
     int m_value3;
 };
 
 void CSensorAdapter::setValue3(int value)
 {
     m_value3 = value;
-    m_values.set(value);
+    m_4412.set(value);
 }

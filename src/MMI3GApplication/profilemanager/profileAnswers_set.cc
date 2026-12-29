@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
 
-struct SProfileAnswer {
-    void setProfile(int first, int second, int third, int fourth, const CHBString &fifth, const CHBString &sixth) __asm__("FUN_0889c718");
+struct SProfileObject889c718 {
+    void set(int first, int second, int third, int fourth, const CHBString &fifth, const CHBString &sixth) __asm__("FUN_0889c718");
 
     int m_0[12];
     int m_48;
@@ -13,7 +13,7 @@ struct SProfileAnswer {
     CHBString m_68;
 };
 
-void SProfileAnswer::setProfile(int first, int second, int third, int fourth, const CHBString &fifth, const CHBString &sixth)
+void SProfileObject889c718::set(int first, int second, int third, int fourth, const CHBString &fifth, const CHBString &sixth)
 {
     m_52 = second;
     m_56 = third;
@@ -23,8 +23,8 @@ void SProfileAnswer::setProfile(int first, int second, int third, int fourth, co
     m_68 = sixth;
 }
 
-struct SStatusAnswer {
-    void setStatus(int first, const CHBString &second, int third, int fourth, int fifth, int sixth) __asm__("FUN_0889f65c");
+struct SProfileObject889f65c {
+    void set(int first, const CHBString &second, int third, int fourth, int fifth, int sixth) __asm__("FUN_0889f65c");
 
     int m_0[4];
     int m_16;
@@ -35,7 +35,7 @@ struct SStatusAnswer {
     int m_36;
 };
 
-void SStatusAnswer::setStatus(int first, const CHBString &second, int third, int fourth, int fifth, int sixth)
+void SProfileObject889f65c::set(int first, const CHBString &second, int third, int fourth, int fifth, int sixth)
 {
     m_16 = first;
     m_20 = second;

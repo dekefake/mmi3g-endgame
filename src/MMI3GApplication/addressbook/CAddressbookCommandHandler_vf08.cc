@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CAddressbookCommandTarget {
+class CAddressbookObject1 {
 public:
     virtual void vf00();
     virtual void vf04();
@@ -69,7 +69,7 @@ public:
 
 private:
     int m_0[9];
-    CAddressbookCommandTarget *m_target;
+    CAddressbookObject1 *m_target;
 };
 
 int CAddressbookCommandHandler::vf08()

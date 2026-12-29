@@ -1,9 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CIOCMostDataC2Ev=0x08075388 _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN27CIOCPresCtrlVersionMostDataC1EPv=0x0891e710 _ZTV27CIOCPresCtrlVersionMostData=0x096cd26c */
+/* asmtree-syms: _ZN9CHBObjectC2Ev=0x08075388 _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN27CIOCPresCtrlVersionMostDataC1EPv=0x0891e710 _ZTV27CIOCPresCtrlVersionMostData=0x096cd26c */
 #pragma interface
-class CIOCMostData {
+class CHBObject {
 public:
-    CIOCMostData();
+    CHBObject();
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
@@ -28,9 +28,9 @@ public:
     int m_4[3];
 };
 
-void *createHandler(int kind, CMostEventClient *client, int option) __asm__("FUN_084dff14");
+void *create(int kind, CMostEventClient *client, int option) __asm__("FUN_084dff14");
 
-class CIOCPresCtrlVersionMostData : public CIOCMostData, public CMostEventClient {
+class CIOCPresCtrlVersionMostData : public CHBObject, public CMostEventClient {
 public:
     CIOCPresCtrlVersionMostData(void *stub);
 
@@ -42,6 +42,6 @@ private:
 };
 
 CIOCPresCtrlVersionMostData::CIOCPresCtrlVersionMostData(void *stub)
-    : m_stub(stub), m_handler(createHandler(1, this, 0)), m_44(0), m_48(0)
+    : m_stub(stub), m_handler(create(1, this, 0)), m_44(0), m_48(0)
 {
 }

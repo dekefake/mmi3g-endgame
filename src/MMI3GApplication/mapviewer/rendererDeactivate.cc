@@ -1,20 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CGGRDrawTarget {
+class CGGRSurface {
 public:
     void deactivate() __asm__("FUN_08d07e38");
 };
 
-class CGGRGraphicLock {
+class CGSurfaceQnx {
+    int m_0[87];
+};
+
+class CG2DBuffer {
 public:
-    void lock(int *state) __asm__("FUN_09321150");
-    void unlock(int *state) __asm__("FUN_09321168");
+    void beginDrawing(CGSurfaceQnx *state) __asm__("FUN_09321150");
+    void endDrawing(CGSurfaceQnx *state) __asm__("FUN_09321168");
 
 private:
     int m_0;
 };
 
-void lockGraphics(void *renderer) __asm__("FUN_08d0f6cc");
-void unlockGraphics() __asm__("FUN_08d0f6e8");
+void gfLock(void *renderer) __asm__("FUN_08d0f6cc");
+void gfUnlock() __asm__("FUN_08d0f6e8");
 
 class CG2DRenderer {
 public:
@@ -22,17 +26,17 @@ public:
 
 private:
     int m_0[112];
-    CGGRDrawTarget *m_target;
+    CGGRSurface *m_surface;
     int m_452[812];
-    int m_3700[87];
-    CGGRGraphicLock m_lock;
+    CGSurfaceQnx m_3700;
+    CG2DBuffer m_buffer;
 };
 
 void CG2DRenderer::vfbc()
 {
-    m_lock.lock(m_3700);
-    m_target->deactivate();
-    m_lock.unlock(m_3700);
+    m_buffer.beginDrawing(&m_3700);
+    m_surface->deactivate();
+    m_buffer.endDrawing(&m_3700);
 }
 
 class CGGlobeRenderer {
@@ -41,12 +45,12 @@ public:
 
 private:
     int m_0[112];
-    CGGRDrawTarget *m_target;
+    CGGRSurface *m_surface;
 };
 
 void CGGlobeRenderer::vfbc()
 {
-    lockGraphics(this);
-    m_target->deactivate();
-    unlockGraphics();
+    gfLock(this);
+    m_surface->deactivate();
+    gfUnlock();
 }

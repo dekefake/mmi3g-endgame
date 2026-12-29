@@ -3,7 +3,7 @@ class CGMap2DProxy {
 public:
     void request19(const void *client) __asm__("FUN_08d2b2c4");
     void request31(const void *client) __asm__("FUN_08d2b6a0");
-    void setRotation(short angle) __asm__("FUN_08d2af64");
+    void set(short angle) __asm__("FUN_08d2af64");
 };
 
 class CGMap2DCtrl {
@@ -29,7 +29,7 @@ void CGMap2DCtrl::request31()
 
 class CGMap2DCamera {
 public:
-    void setRotation(const short &angle) __asm__("FUN_08124c5c");
+    void set(const short &angle) __asm__("FUN_08124c5c");
 
 private:
     int m_0[13];
@@ -38,8 +38,8 @@ private:
     CGMap2DProxy *m_proxy;
 };
 
-void CGMap2DCamera::setRotation(const short &angle)
+void CGMap2DCamera::set(const short &angle)
 {
-    m_proxy->setRotation(angle);
+    m_proxy->set(angle);
     m_rotation = angle;
 }

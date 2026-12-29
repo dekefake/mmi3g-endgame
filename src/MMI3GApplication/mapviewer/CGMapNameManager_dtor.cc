@@ -1,5 +1,5 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGMapNameManagerD1Ev=0x09288f40 _ZN19CGMapNameCollisionsD1Ev=0x092a0c8c _ZN7CHBListI21SGMapSelectionRequestED1Ev=0x09286870 _ZN7CHBListIP20CGMapSelectionLookupED1Ev=0x09286848 _ZN7CHBListIP9CGMapNameED1Ev=0x0805f374 _ZN8CHBMutexD1Ev=0x080847ec _ZTV16CGMapNameManager=0x099fe728 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGMapNameManagerD1Ev=0x09288f40 _ZN16CGMapNameManagerD0Ev=0x09288e80 _ZN19CGMapNameCollisionsD1Ev=0x092a0c8c _ZN7CHBListI21SGMapSelectionRequestED1Ev=0x09286870 _ZN7CHBListIP20CGMapSelectionLookupED1Ev=0x09286848 _ZN7CHBListIP9CGMapNameED1Ev=0x0805f374 _ZN8CHBMutexD1Ev=0x080847ec _ZdlPv=0x0807e414 _ZTV16CGMapNameManager=0x099fe728 */
 #pragma interface
 #include "CHBList.h"
 
@@ -10,14 +10,6 @@ class CGMapSelectionLookup;
 class CGMapSelectionListener {
 public:
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
 };
 
 class CGMapNameManagerBase1 {
@@ -69,7 +61,13 @@ template <> CHBList<SGMapSelectionRequest>::~CHBList();
 
 class CGMapNameManager : public CGMapSelectionListener, public CGMapNameManagerBase1, public CGMapNameManagerBase2, public CGMapNameManagerBase3 {
 public:
-    ~CGMapNameManager();
+    virtual ~CGMapNameManager();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
     void releaseNames(CGMapNameDrawContext *context) __asm__("FUN_09286728");
     void clearNames() __asm__("FUN_09286b60");
 

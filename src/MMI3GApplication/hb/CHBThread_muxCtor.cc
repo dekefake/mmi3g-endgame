@@ -1,6 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN11CHBProxyMuxC1Ei=0x0807164c _ZN14CHBEventThreadC2EPv=0x080762b0 _ZN9CHBThreadC1ERKPviiii=0x0807591c _ZTV9CHBThread=0x093d5240 */
+/* asmtree-syms: _ZN11CHBProxyMuxC1ERK20CHBComponentRegistry=0x0807164c _ZN14CHBEventThreadC2EPv=0x080762b0 _ZN9CHBThreadC1ERKPvP19CHBComponentFactoryiRK16CHBThreadAddressRK20CHBComponentRegistry=0x0807591c _ZTV9CHBThread=0x093d5240 */
 #pragma interface
+
+class CHBComponentFactory;
+class CHBComponentRegistry;
+class CHBThreadAddress;
 
 class CHBEventThread {
 public:
@@ -12,26 +16,30 @@ public:
 
 class CHBProxyMux {
 public:
-    CHBProxyMux(int mux);
+    CHBProxyMux(const CHBComponentRegistry &registry);
+    static void install(CHBProxyMux *mux) __asm__("FUN_08071138");
 
     int m_0;
 };
 
-void registerThread(int c, int d, int e, int f) __asm__("FUN_08073554");
-void setThreadState(int state) __asm__("FUN_08081ba0");
+class CHBComponentMux {
+public:
+    static void create(CHBComponentFactory *factories, int count, const CHBThreadAddress &address, const CHBComponentRegistry &registry) __asm__("FUN_08073554");
+};
+
+void hbWorkerStarted(int on) __asm__("FUN_08081ba0");
 
 class CHBThread : public CHBEventThread {
 public:
-    CHBThread(void *const &dispatcher, int c, int d, int e, int f);
-    static void openMux(CHBProxyMux *mux) __asm__("FUN_08071138");
+    CHBThread(void *const &dispatcher, CHBComponentFactory *factories, int count, const CHBThreadAddress &address, const CHBComponentRegistry &registry);
 
 private:
     CHBProxyMux m_mux;
 };
 
-CHBThread::CHBThread(void *const &dispatcher, int c, int d, int e, int f) : CHBEventThread(dispatcher), m_mux(f)
+CHBThread::CHBThread(void *const &dispatcher, CHBComponentFactory *factories, int count, const CHBThreadAddress &address, const CHBComponentRegistry &registry) : CHBEventThread(dispatcher), m_mux(registry)
 {
-    openMux(&m_mux);
-    registerThread(c, d, e, f);
-    setThreadState(0);
+    CHBProxyMux::install(&m_mux);
+    CHBComponentMux::create(factories, count, address, registry);
+    hbWorkerStarted(0);
 }

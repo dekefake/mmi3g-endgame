@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CGGRImageJobC1EiiRK10SImageSizeii=0x09328b04 _ZN16CCreateBufferJobC1EP12CG2DRendereri=0x093277d4 _ZN16CMapviewerGRJob8C1Eii=0x093280a0 _ZN16CMapviewerGRJob9C1Eiiii=0x09328990 _ZN7CGGRJobC2Ej=0x0931f7a4 _ZTV12CGGRImageJob=0x09a0f05c _ZTV16CCreateBufferJob=0x09a0ec54 _ZTV16CMapviewerGRJob8=0x09a0ee24 _ZTV16CMapviewerGRJob9=0x09a0f014 */
+/* asmtree-syms: _ZN12CGGRImageJobC1EiiRK8SGGRPairii=0x09328b04 _ZN16CCreateBufferJobC1EP12CG2DRendereri=0x093277d4 _ZN16CMapviewerGRJob8C1Eii=0x093280a0 _ZN16CMapviewerGRJob9C1Eiiii=0x09328990 _ZN7CGGRJobC2Ej=0x0931f7a4 _ZTV12CGGRImageJob=0x09a0f05c _ZTV16CCreateBufferJob=0x09a0ec54 _ZTV16CMapviewerGRJob8=0x09a0ee24 _ZTV16CMapviewerGRJob9=0x09a0f014 */
 #pragma interface
 
 class CGGRJob {
@@ -12,9 +12,9 @@ public:
 
 class CG2DRenderer;
 
-struct SImageSize {
-    int width;
-    int height;
+struct SGGRPair {
+    int m_0;
+    int m_4;
 };
 
 class CCreateBufferJob : public CGGRJob {
@@ -60,18 +60,18 @@ CMapviewerGRJob9::CMapviewerGRJob9(int b, int c, int d, int e) : CGGRJob(19), m_
 
 class CGGRImageJob : public CGGRJob {
 public:
-    CGGRImageJob(int b, int c, const SImageSize &size, int e, int f);
+    CGGRImageJob(int b, int c, const SGGRPair &size, int e, int f);
 
 private:
     int m_24;
     int m_28;
     int m_32;
-    int m_width;
-    int m_height;
+    int m_36;
+    int m_40;
     int m_44;
 };
 
-CGGRImageJob::CGGRImageJob(int b, int c, const SImageSize &size, int e, int f)
-    : CGGRJob(16), m_24(f), m_28(b), m_32(c), m_width(size.width), m_height(size.height), m_44(e)
+CGGRImageJob::CGGRImageJob(int b, int c, const SGGRPair &size, int e, int f)
+    : CGGRJob(16), m_24(f), m_28(b), m_32(c), m_36(size.m_0), m_40(size.m_4), m_44(e)
 {
 }

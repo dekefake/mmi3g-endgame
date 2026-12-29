@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 class CGMapJVClearArea;
 
-struct SJVClearAreas {
+struct SJVStylePart188 {
     const CGMapJVClearArea *areas(unsigned *amount) const
     {
         *amount = m_amount;
@@ -19,7 +19,7 @@ public:
 
 private:
     int m_0[47];
-    SJVClearAreas m_clearAreas;
+    SJVStylePart188 m_clearAreas;
 };
 
 const CGMapJVClearArea *CGMapSymbolicJVStyleDB::clearAreas(unsigned *amount) const
