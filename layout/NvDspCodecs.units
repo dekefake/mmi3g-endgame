@@ -309,9 +309,6 @@
 8085c9e4 18 src/NvDspCodecs/wrappers/divxvdec_dynamic_params.c
 8085c9fc 3c src/NvDspCodecs/wrappers/divxvdec_dma_functions.c
 8085ca38 9 src/NvDspCodecs/wrappers/divxvdec_name.c
-8085ca48 8 src/NvDspCodecs/mixer/video_display_fill_luma.c
-8085ca50 8 src/NvDspCodecs/mixer/video_display_fill_chroma.c
-8085ca58 4d src/NvDspCodecs/mixer/video_display_strings.c
 8085caa8 18 src/NvDspCodecs/wrappers/mpeg2dec_dynamic_params.c
 8085cac0 3c src/NvDspCodecs/wrappers/mpeg2dec_dma_functions.c
 8085cafc 8 src/NvDspCodecs/wrappers/mpeg2dec_name.c
@@ -415,9 +412,6 @@
 80891b30 18 src/NvDspCodecs/vc1/cinit_mc_bicubic_filter.c
 80891b58 38 src/NvDspCodecs/wmv9/cinit_wmv_fxns.c
 80891b90 20 src/NvDspCodecs/wmv9/cinit_wmv_idma2_fxns.c
-80891d58 20 src/NvDspCodecs/drivers/cinit_video_port_params.c
-80891d78 a0 src/NvDspCodecs/drivers/cinit_video_display_525.c
-80891e18 a0 src/NvDspCodecs/drivers/cinit_video_display_625.c
 80891f10 30 src/NvDspCodecs/csl/cinit_date_stamp_13_48_57.c
 80891f40 88 src/NvDspCodecs/csl/cinit_irq_event_mask.c
 80891fc8 48 src/NvDspCodecs/csl/cinit_irq_int_event.c
