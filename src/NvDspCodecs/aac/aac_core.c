@@ -14,15 +14,17 @@ void aac_core_set_tables(AacCore *core, const AacTables *tables, int option)
 
 void aac_core_open(AacCore *core, int *offset, int channels, int clear)
 {
+    AacChannelMemory **memory = &core->decoder.channel_memory;
+
     if (clear) {
         memset(core, 0, sizeof(AacCore));
     }
-    core->overlap = (AacOverlap *)((char *)core + *offset);
+    ((AacOverlap **)memory)[-37] = (AacOverlap *)((char *)core + *offset);
     if (clear) {
         memset((char *)core + *offset, 0, channels * sizeof(AacOverlap));
     }
     *offset += channels * sizeof(AacOverlap);
-    core->decoder.channel_memory = (AacChannelMemory *)((char *)core + *offset);
+    *memory = (AacChannelMemory *)((char *)core + *offset);
     if (clear) {
         memset((char *)core + *offset, 0, channels * sizeof(AacChannelMemory));
     }
