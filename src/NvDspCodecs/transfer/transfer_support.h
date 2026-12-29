@@ -6,6 +6,8 @@
 enum {
     TS_OK = 0,
     TS_ERROR = 1,
+    TS_NO_MEMORY = 2,
+    TS_BAD_TYPE = 3,
     TS_TIMEOUT = 4
 };
 
