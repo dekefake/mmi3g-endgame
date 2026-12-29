@@ -1,14 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 int FUN_080d43e8(int a, int b) { *(int *)(a + 336) = b; return 336; }
-extern char R_d_093ebbc0[] __asm__("d_093ebbc0"); void FUN_08121c44(int a) { *(int *)a = (int)R_d_093ebbc0; }
-extern char R_d_093ebe84[] __asm__("d_093ebe84"); void FUN_08125178(int a) { *(int *)a = (int)R_d_093ebe84; }
 int FUN_08129348(int a) { int t1 = *(int *)(a + 4740); return t1; }
 extern char R_d_093f2e64[] __asm__("d_093f2e64"); void FUN_08135ef0(int a) { *(int *)a = (int)R_d_093f2e64; }
 extern char R_d_093f6cbc[] __asm__("d_093f6cbc"); void FUN_0813ad28(int a) { *(int *)a = (int)R_d_093f6cbc; }
 extern char R_d_093fa41c[] __asm__("d_093fa41c"); void FUN_08146fec(int a) { *(int *)a = (int)R_d_093fa41c; }
 void FUN_0821d3a4(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 12) = 9999; *(int *)(a + 8) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 0; *(int *)(a + 40) = 0; }
-extern char R_d_0946aa04[] __asm__("d_0946aa04"); void FUN_082d2048(int a) { *(int *)a = (int)R_d_0946aa04; }
 void FUN_08956222(int a) { *(int *)a = 0; *(signed char *)(a + 4) = 0; }
 int FUN_0896b12c(int a) { int t1 = *(int *)(a + 192); return t1; }
 extern char R_d_097237f0[] __asm__("d_097237f0"); void FUN_089d9e3c(int a) { *(int *)a = (int)R_d_097237f0; }
