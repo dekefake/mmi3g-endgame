@@ -1016,7 +1016,7 @@
 809baa88 2a0 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_header 4.32 -o2 -ml3 -mt -ms2
 809bad28 30 src/NvDspCodecs/aac/aac_adts.c .text=_aac_skip_program_config 4.32 -o2 -ml3 -mt -ms2
 809bb580 14 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_set_tables 4.32 -o2 -ml3 -mt -ms2
-809bb594 e8 src/NvDspCodecs/aac/aac_core.c .gap=_aac_core_open 4.32 -o2 -ml3 -mt -ms2
+809bb594 e8 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_open 4.32 -o2 -ml3 -mt -ms2
 809bb67c 8 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_size 4.32 -o2 -ml3 -mt -ms2
 809bb684 c src/NvDspCodecs/aac/aac_core.c .text=_aac_core_overlap 4.32 -o2 -ml3 -mt -ms2
 809bb690 18 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_section_tables 4.32 -o2 -ml3 -mt -ms2
