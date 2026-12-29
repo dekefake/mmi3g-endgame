@@ -10,7 +10,8 @@ this-adjusting thunks (_ZThn names of the map) of a source that exists for them;
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
 addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
 sections of their own (-fdata-sections) link as objects too. --sections='.bss=ADDR .ctors=ADDR .dtors=ADDR' places the entries of
-the unit's static constructor and destructor, and its variables from ADDR on in the object of its first function. Prints 'name file address' lines for cplace.py."""
+the unit's static constructor and destructor, and its variables from ADDR on in the object of its first function. Prints
+'name file address' lines for cplace.py."""
 import os
 import re
 import sys
@@ -74,8 +75,8 @@ def main():
         tag = re.sub(r"\W", "_", os.path.basename(lits).split(".")[0])
         text = re.sub(r"\.LC(\d+)\b", lambda r: "__lit_%s_%s" % (tag, r.group(1)), text)
         text = re.sub(r"\b__(?:FUNCTION|func|PRETTY_FUNCTION)__\.(\d+)\b", lambda r: "__lit_%s_f%s" % (tag, r.group(1)), text)
-    tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(FUN_\w+)\n", text, re.M)
-    text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\tFUN_\w+\n", "", text, flags=re.M)
+    tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(\w+)\n", text, re.M)
+    text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\t\w+\n", "", text, flags=re.M)
     tors = {f: s for s, f in tors}
     first = min(re.findall(r"^\t\.section\t\.text\.FUN_([0-9a-f]{8}),", text, re.M), default="")
     weak = set(re.findall(r"^\t\.section\t\.gnu\.linkonce\.t\.(FUN_[0-9a-f]{8}),", text, re.M))
