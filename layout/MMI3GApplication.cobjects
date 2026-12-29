@@ -12237,6 +12237,8 @@ split src/MMI3GApplication/swdl/flashLocks.cc
 split src/MMI3GApplication/swdl/flashSteps.cc
 split src/MMI3GApplication/swdl/iniScannerBuffers.cc
 split src/MMI3GApplication/swdl/pendingDevices.cc
+split src/MMI3GApplication/swdl/CASWDLLimitedLifetime_retry.cc
+split src/MMI3GApplication/swdl/CASWDLScriptManager_start.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
@@ -12510,6 +12512,12 @@ split src/MMI3GApplication/nav/CNavLocation_append.cc
 split src/MMI3GApplication/nav/CNavRouteOption_stream.cc
 split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl_segmentationStatus.cc
 split src/MMI3GApplication/nav/CSPHTmcShmPresCtl_messageReduction.cc
+split src/MMI3GApplication/nav/CSPHNavImportExportCtrl_files.cc
+split src/MMI3GApplication/nav/CSPHNavLanguage_voiceOutput.cc
+split src/MMI3GApplication/nav/CSPHNavRouteMemoryCtrl_delete.cc
+split src/MMI3GApplication/nav/CSPHNavTraceCtrl_delete.cc
+split src/MMI3GApplication/nav/ImportExportAh_setTours.cc
+split src/MMI3GApplication/nav/RouteMemoryAh_setRouteTitle.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc

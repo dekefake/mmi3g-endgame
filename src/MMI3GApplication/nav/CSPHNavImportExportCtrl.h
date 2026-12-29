@@ -11,12 +11,17 @@ class CImportExportData {
 public:
     CImportExportData(class CImportExportFSM *fsm);
     void start() __asm__("FUN_085a2d04");
+    void open() __asm__("FUN_085a2854");
+    void exportFile() __asm__("FUN_085a272c");
+    void importFile() __asm__("FUN_085a2604");
     void finished() __asm__("FUN_085a2460");
 
 private:
-    int m_0[33];
+    int m_0[31];
 
 public:
+    CHBString m_fileName;
+    int m_userID;
     int m_isSuccessful;
     CNavDestinationList m_destinations;
     CNavRouteList m_importedRoutes;
@@ -52,6 +57,8 @@ public:
     virtual void vf0c();
     virtual void vf10();
     virtual void processEvent(const CNavRouteMemoryEvent &event) __asm__("FUN_08588460");
+    void createExportFile(const CHBString &fileName, const int &userID) __asm__("FUN_0858807c");
+    void importFile(const CHBString &fileName, const int &userID) __asm__("FUN_08588114");
 
 private:
     CNavAppCtrl *m_appCtrl;

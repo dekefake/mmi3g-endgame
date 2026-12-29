@@ -4,7 +4,7 @@
 
 CTraceFSM::CTraceFSM(TraceAh *handler)
     : m_handler(handler), m_state(STATE_NONE), m_active(0), m_timestamp(0), m_routeResult(0), m_routeID(0), m_guidanceTraceID(0), m_renameTraceID(0),
-      m_120(0)
+      m_deleteTraceID(0)
 {
     m_history[0] = STATE_INIT;
     m_history[1] = STATE_IDLE;

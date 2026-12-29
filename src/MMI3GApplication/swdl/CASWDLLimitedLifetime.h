@@ -15,6 +15,7 @@ public:
 
 class CSwdlStub {
 public:
+    void versionChecked(int valid) __asm__("FUN_0860c380");
     void metaInfoChecked(int valid) __asm__("FUN_08616d68");
 
     char m_0[40];
@@ -24,6 +25,7 @@ public:
 class CASWDLLimitedLifetime : public CSPHPersistenceClientBase, public CSwdlTimerHandler {
 public:
     enum { NameSpace = 3, CountdownKey = 0x120000, VersionKey = 0x120001, Unlimited = 0xa0d1 };
+    enum { AllAttributes = 0x80000000 };
 
     CASWDLLimitedLifetime(CSwdlStub *stub);
     virtual ~CASWDLLimitedLifetime();
@@ -44,9 +46,12 @@ private:
     int isMetaInfoEngineering() __asm__("FUN_0863aa8c");
     int isMetaInfoSigned() __asm__("FUN_0863aabc");
     int mapVersionString(const CHBString &version) __asm__("FUN_0863ac38");
+    void checkVersion(const CHBString &version) __asm__("FUN_0863a984");
+    void countdownFailed() __asm__("FUN_0863ae34");
     void updateEngineering() __asm__("FUN_0863adfc");
     void lifetimeExpired() __asm__("FUN_0863afd0");
     void gotInfoFromPersistence() __asm__("FUN_0863afec");
+    void notify(unsigned attribute, bool enable) __asm__("FUN_08718b30");
     void write(int nameSpace, long long key, int value) __asm__("FUN_08588fe0");
     void write(int nameSpace, long long key, const CHBString &value) __asm__("FUN_0860a070");
 
@@ -61,7 +66,7 @@ private:
     CHBString m_expectedVersion;
     CHBString m_currentVersion;
     int m_versionRead;
-    int m_7c;
+    int m_versionPending;
     int m_resultPending;
 };
 

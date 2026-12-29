@@ -32,14 +32,19 @@ private:
 };
 
 class CImportExportFSM;
+class CNavNumberedDestinations;
+class CSGNavLiPoiProxy;
+class CSGNavListener;
 
 class CSPHNavImportExportCtrl {
 public:
+    CSGNavListener *navListener() { return (CSGNavListener *)this; }
     CSGNavRouteMemoryListener *routeMemoryListener() { return (CSGNavRouteMemoryListener *)m_routeMemoryListener; }
 
     char m_pad0[16];
     char m_routeMemoryListener[16];
-    char m_pad32[8];
+    CSGNavLiPoiProxy *m_navProxy;
+    CSGNavRouteMemoryProxy *m_memoryToursProxy;
     CSGNavRouteMemoryProxy *m_routeMemoryProxy;
 };
 
@@ -47,6 +52,8 @@ class ImportExportAh {
 public:
     virtual ~ImportExportAh();
     virtual void setStatus(const int &status);
+    void setLastDestinations(const CNavNumberedDestinations &destinations, const int &status) __asm__("FUN_0859c5a0");
+    void setMemoryTours(const CNavRouteDataList &routes, const int &status) __asm__("FUN_0859c630");
     void setPersistentRoute(const CNavRouteDataList &routes, const int &status) __asm__("FUN_0859c858");
     void saveToFile(const CHBString &fileName, const CNavDestinationList &lastDestinations, const CNavRouteDataList &memoryTours,
                     const CNavRouteDataList &persistentRoute) __asm__("FUN_0859c92c");

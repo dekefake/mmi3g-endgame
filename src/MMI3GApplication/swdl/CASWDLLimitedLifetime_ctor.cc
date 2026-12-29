@@ -10,6 +10,6 @@ extern const char sSwdlLtdLifetimeWriteString[] __asm__("s_095af7cc");
 CASWDLLimitedLifetime::CASWDLLimitedLifetime(CSwdlStub *stub)
     : CSPHPersistenceClientBase((void *)sPersistencePresCtrl), m_readTimer(this, CHBString(sSwdlLtdLifetimeRead)),
       m_writeIntTimer(this, CHBString(sSwdlLtdLifetimeWriteInt)), m_writeStringTimer(this, CHBString(sSwdlLtdLifetimeWriteString)),
-      m_stub(stub), m_countdown(0), m_newCountdown(0), m_countdownRead(0), m_versionRead(0), m_7c(0), m_resultPending(0)
+      m_stub(stub), m_countdown(0), m_newCountdown(0), m_countdownRead(0), m_versionRead(0), m_versionPending(0), m_resultPending(0)
 {
 }

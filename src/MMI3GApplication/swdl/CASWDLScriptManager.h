@@ -34,6 +34,7 @@ public:
     virtual ~CASWDLScriptManager();
     virtual void onTimer(int timer) __asm__("FUN_08639ac8");
     void setDevices(int all, const CHBList<CHBString> &metaInfo) __asm__("FUN_0863a1b0");
+    int start(int pre) __asm__("FUN_08639988");
     int startNext() __asm__("FUN_08639918");
     int isRunning() __asm__("FUN_08639a08");
 

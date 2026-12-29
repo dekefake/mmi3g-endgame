@@ -55,6 +55,9 @@ public:
     void responseRouteGet() __asm__("FUN_085a918c");
     void responseResult() __asm__("FUN_085a92e8");
     void requestRouteGet() __asm__("FUN_085a8c00");
+    void requestRouteDelete() __asm__("FUN_085a8f54");
+    void requestRouteDeleteAll() __asm__("FUN_085a8e38");
+    void requestRouteGetByID() __asm__("FUN_085a8d1c");
     void requestRouteAdd() __asm__("FUN_085a9070");
 
 private:
@@ -70,8 +73,8 @@ public:
     CNavRoute m_currentRoute;
     CNavRoute m_route;
     CHBString m_addName;
-    int m_340;
-    int m_344;
+    int m_deleteRouteID;
+    int m_getRouteID;
     CSGNavRouteMemoryProxy *m_proxy;
     int m_routeID;
     CHBString m_getName;
@@ -87,6 +90,9 @@ public:
     void updateRouteInfoVector() __asm__("FUN_08590d08");
     CSGNavRouteMemoryProxy *getRMProxy(const int &rmID) __asm__("FUN_085900c8");
     void requestRmRouteAdd(const int &rmID, const CHmiRoute &route, const CHBString &name) __asm__("FUN_0859029c");
+    void requestRmRouteDelete(const int &rmID, const int &routeID) __asm__("FUN_085903c8");
+    void requestRmRouteDeleteAll(const int &rmID) __asm__("FUN_0859047c");
+    void requestRmRouteGet(const int &rmID, const int &routeID) __asm__("FUN_08590520");
     void requestRmRouteGet(const int &rmID, const int &routeID, const CHBString &name) __asm__("FUN_085905d4");
 
 private:
