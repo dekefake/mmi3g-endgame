@@ -147,6 +147,9 @@ Words that differ of the function's length, best draft:
 | `fn_8074c080`, `fn_8074d000` | saved registers: retry once `fn_8074758c`, `fn_80745aa0` and `fn_8074cd10` match |
 | `next_content_block`, `init_slots`, `init_ctx_pool`, `fn_8074c9ac`, `fn_8074e8c0`, `fn_8074cd10`, `fn_8074ea68`, `BN_div_word` | not close |
 | `fn_8074b4ac`, `fn_8074c940`, `fn_8074d2e0`, `fn_8074ddec` | empty; the last two not started |
+| WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
+| WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
+| WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
 | WMA Pro 0x809e38a4, 0x800168f0 | only a `\|\| nop 1` pad, which depends on the neighbours in the file |
 | WMA Pro 0x80018568, 0x80015600, 0x8001a76c, 0x800189c0, 0x800165b4, 0x8001bda0 | 4 to 9 words: registers, operand order, in the last one store order |
 | WMA Pro 0x809e3c48, 0x8001b584, 0x800182a0, 0x8001834c, 0x80012c20, 0x800184c0, 0x809e37a0 | 15 to 25 words: registers |
@@ -174,6 +177,11 @@ tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, 
 - `4.32` among the flags in `layout/NvDspCodecs.functions` or `dspmatch.py --flags` selects it, e.g. `4.32 -o3 -ml3`. nVidia's files get worse with it.
 - It is a Windows program and runs under `wibo`, which gives the same objects as Wine. It does not take a temporary folder with a hyphen in its path.
 - Without `-ml3` a `switch` with a table gives relocation types from 0x4000 on, which `tools/ticoff.py` does not read. With it they are the usual ones.
+
+**The WMV9 core: a 4.x version near 4.32 that we do not have.** 30 of its functions match with 4.32 and 2 of those with 5.1.0, 5.1.11 and 5.3.0. But a constant
+that is one run of bits, such as `0x1fffe`, is `mvk`/`mvkh` in WMV9 (22 of 22 times) and `zero`/`set` in the other codecs (73 of 74). 4.32 makes
+`set` with all 18 option sets tried, 5.1.0 to 5.3.0 make `mvk`/`mvkh`, 6.0.7 and 6.0.16 `set` again. The core also has no tail call at 0x80735328
+where 4.32 makes one. Test for the right version: `void f(int *p) { p[1] = 0x1fffe; }` gives `mvk`/`mvkh` and `int f(void) { return 3; }` gives `mvk .D1`.
 
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
