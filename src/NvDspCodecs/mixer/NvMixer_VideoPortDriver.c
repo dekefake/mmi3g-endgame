@@ -251,6 +251,8 @@ int video_port_channel_delete(VideoPortChannel *channel)
         base = chan->base;
         base[VDCTL] |= 1 << 31;
         chan->status = 0;
+        if (!chan->sem) {
+        }
     }
     return IOM_COMPLETED;
 }

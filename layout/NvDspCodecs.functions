@@ -19,6 +19,7 @@
 8077f9a4 7c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_queue_put
 8077fa20 13c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_open
 8077fb5c 184 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_control
+80780280 2f0 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_channel_delete
 807807ec cc src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_set_params
 807808b8 1188 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_configure
 80781a40 120 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_configure_port
