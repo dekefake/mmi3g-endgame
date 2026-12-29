@@ -16,7 +16,7 @@ typedef struct PoolOwner {
     Pool *pool;
 } PoolOwner;
 
-int sPool_Push(Pool *pool, PoolItem *item);
+void sPool_Push(Pool *pool, PoolItem *item);
 int SpApiSrvSend(PoolOwner *o, void *data);
 
 int SpApiSrvSend(PoolOwner *o, void *data)
@@ -36,7 +36,6 @@ int SpApiSrvSend(PoolOwner *o, void *data)
             item->data = data;
             item->next = NULL;
             sPool_Push(pool, item);
-            __asm__ ("");
             if (StarRec_PAL_SemaSignal(pool->sema) != 0) {
                 return 4;
             }

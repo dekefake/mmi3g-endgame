@@ -11,13 +11,13 @@ typedef struct ISCoreChk {
 
 int CDispatcher_SendError2Router(void *d, const char *text);
 int sISCore_Interrupt(ISCoreChk *c);
-int sISCore_CBCheckAbrt(ISCoreChk *c, int *msg);
+int sISCore_CBCheckAbrt(void *userData, int *msg);
 
-int sISCore_CBCheckAbrt(ISCoreChk *c, int *msg)
+int sISCore_CBCheckAbrt(void *userData, int *msg)
 {
     int ret = 0;
+    ISCoreChk *c = (ISCoreChk *)userData;
 
-    __asm__ ("" : "+r" (ret));
     if (c == NULL) {
         ret = 1;
     } else if (msg == NULL) {
