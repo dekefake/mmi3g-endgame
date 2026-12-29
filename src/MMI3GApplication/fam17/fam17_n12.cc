@@ -1,444 +1,62 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:                           _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN4Sub0D1Ev=0x0809b908 _ZN4Sub1D1Ev=0x0809cfb4 _ZN5Base0D2Ev=0x080ab768 _ZN5Base1D2Ev=0x080ab768 _ZdlPv=0x0807e414 _ZTV4Obj0=0x0985c038 _ZN4Obj0D0Ev=0x08df6788 _ZTV4Obj1=0x0985cce8 _ZN4Obj1D0Ev=0x08dfbc38 _ZTV4Obj2=0x0985d830 _ZN4Obj2D0Ev=0x08e00f74 _ZTV4Obj3=0x0985dce8 _ZN4Obj3D0Ev=0x08e02f5c _ZTV4Obj4=0x0985de18 _ZN4Obj4D0Ev=0x08e03490 _ZTV4Obj5=0x0985e20c _ZN4Obj5D0Ev=0x08e045e4 _ZTV4Obj6=0x09860254 _ZN4Obj6D0Ev=0x08e10f6c _ZTV4Obj7=0x098602ec _ZN4Obj7D0Ev=0x08e11210 _ZTV4Obj8=0x0986041c _ZN4Obj8D0Ev=0x08e118c8 _ZTV4Obj9=0x09860c9c _ZN4Obj9D0Ev=0x08e14c70 _ZTV5Obj10=0x09860d34 _ZN5Obj10D0Ev=0x08e14f44 _ZTV5Obj11=0x09861154 _ZN5Obj11D0Ev=0x08e17348 _ZTV5Obj12=0x098611ec _ZN5Obj12D0Ev=0x08e17614 _ZTV5Obj13=0x09861924 _ZN5Obj13D0Ev=0x08e19adc _ZTV5Obj14=0x09861d84 _ZN5Obj14D0Ev=0x08e1ae68 _ZTV5Obj15=0x099733a0 _ZN5Obj15D0Ev=0x08fec17c _ZTV5Obj16=0x09973d00 _ZN5Obj16D0Ev=0x08fef058 _ZTV5Obj17=0x09973f28 _ZN5Obj17D0Ev=0x08fef9a4 _ZTV5Obj18=0x09976d0c _ZN5Obj18D0Ev=0x09004ce4 _ZTV5Obj19=0x099781c4 _ZN5Obj19D0Ev=0x0900cee8 _ZTV5Obj20=0x09979068 _ZN5Obj20D0Ev=0x0900ffe0 _ZTV5Obj21=0x09979100 _ZN5Obj21D0Ev=0x09010328 _ZTV5Obj22=0x09979198 _ZN5Obj22D0Ev=0x0901059c _ZTV5Obj23=0x0997af08 _ZN5Obj23D0Ev=0x09016920 _ZTV5Obj24=0x0997b188 _ZN5Obj24D0Ev=0x09017694 _ZTV5Obj25=0x099eff80 _ZN5Obj25D0Ev=0x092417ac */
+#pragma interface
 
-extern char va08df6788[] __asm__("d_0985c040");
-extern char vb08df6788[] __asm__("d_0985c0c4");
-void sub08df6788(char *) __asm__("FUN_0809cfb4");
-void base08df6788(char *) __asm__("FUN_080ab768");
-void del08df6788(char *) __asm__("FUN_0807e414");
-void d08df6788(char *self) __asm__("FUN_08df6788");
-void d08df6788(char *self)
-{
-    *(char **)self = va08df6788;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08df6788;
-    sub08df6788(self + 380);
-    sub08df6788(self + 356);
-    base08df6788(self);
-    del08df6788(self);
-}
+struct Sub0 { char pad[68]; ~Sub0(); };
+struct Sub1 { char pad[24]; ~Sub1(); };
+struct BaseIface { virtual void v0(); };
+struct Base0 { virtual ~Base0(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); char pad[136]; };
+struct Base1 { virtual ~Base1(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); char pad[136]; };
 
-extern char va08dfbc38[] __asm__("d_0985ccf0");
-extern char vb08dfbc38[] __asm__("d_0985cd74");
-void sub08dfbc38(char *) __asm__("FUN_0809b908");
-void base08dfbc38(char *) __asm__("FUN_080ab768");
-void del08dfbc38(char *) __asm__("FUN_0807e414");
-void d08dfbc38(char *self) __asm__("FUN_08dfbc38");
-void d08dfbc38(char *self)
-{
-    *(char **)self = va08dfbc38;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08dfbc38;
-    sub08dfbc38(self + 424);
-    sub08dfbc38(self + 356);
-    base08dfbc38(self);
-    del08dfbc38(self);
-}
-
-extern char va08e00f74[] __asm__("d_0985d838");
-extern char vb08e00f74[] __asm__("d_0985d8bc");
-void sub08e00f74(char *) __asm__("FUN_0809cfb4");
-void base08e00f74(char *) __asm__("FUN_080ab768");
-void del08e00f74(char *) __asm__("FUN_0807e414");
-void d08e00f74(char *self) __asm__("FUN_08e00f74");
-void d08e00f74(char *self)
-{
-    *(char **)self = va08e00f74;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e00f74;
-    sub08e00f74(self + 380);
-    sub08e00f74(self + 356);
-    base08e00f74(self);
-    del08e00f74(self);
-}
-
-extern char va08e02f5c[] __asm__("d_0985dcf0");
-extern char vb08e02f5c[] __asm__("d_0985dd74");
-void sub08e02f5c(char *) __asm__("FUN_0809b908");
-void base08e02f5c(char *) __asm__("FUN_080ab768");
-void del08e02f5c(char *) __asm__("FUN_0807e414");
-void d08e02f5c(char *self) __asm__("FUN_08e02f5c");
-void d08e02f5c(char *self)
-{
-    *(char **)self = va08e02f5c;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e02f5c;
-    sub08e02f5c(self + 424);
-    sub08e02f5c(self + 356);
-    base08e02f5c(self);
-    del08e02f5c(self);
-}
-
-extern char va08e03490[] __asm__("d_0985de20");
-extern char vb08e03490[] __asm__("d_0985dea4");
-void sub08e03490(char *) __asm__("FUN_0809b908");
-void base08e03490(char *) __asm__("FUN_080ab768");
-void del08e03490(char *) __asm__("FUN_0807e414");
-void d08e03490(char *self) __asm__("FUN_08e03490");
-void d08e03490(char *self)
-{
-    *(char **)self = va08e03490;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e03490;
-    sub08e03490(self + 424);
-    sub08e03490(self + 356);
-    base08e03490(self);
-    del08e03490(self);
-}
-
-extern char va08e045e4[] __asm__("d_0985e214");
-extern char vb08e045e4[] __asm__("d_0985e298");
-void sub08e045e4(char *) __asm__("FUN_0809cfb4");
-void base08e045e4(char *) __asm__("FUN_080ab768");
-void del08e045e4(char *) __asm__("FUN_0807e414");
-void d08e045e4(char *self) __asm__("FUN_08e045e4");
-void d08e045e4(char *self)
-{
-    *(char **)self = va08e045e4;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e045e4;
-    sub08e045e4(self + 380);
-    sub08e045e4(self + 356);
-    base08e045e4(self);
-    del08e045e4(self);
-}
-
-extern char va08e10f6c[] __asm__("d_0986025c");
-extern char vb08e10f6c[] __asm__("d_098602e0");
-void sub08e10f6c(char *) __asm__("FUN_0809cfb4");
-void base08e10f6c(char *) __asm__("FUN_080ab768");
-void del08e10f6c(char *) __asm__("FUN_0807e414");
-void d08e10f6c(char *self) __asm__("FUN_08e10f6c");
-void d08e10f6c(char *self)
-{
-    *(char **)self = va08e10f6c;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e10f6c;
-    sub08e10f6c(self + 380);
-    sub08e10f6c(self + 356);
-    base08e10f6c(self);
-    del08e10f6c(self);
-}
-
-extern char va08e11210[] __asm__("d_098602f4");
-extern char vb08e11210[] __asm__("d_09860378");
-void sub08e11210(char *) __asm__("FUN_0809cfb4");
-void base08e11210(char *) __asm__("FUN_080ab768");
-void del08e11210(char *) __asm__("FUN_0807e414");
-void d08e11210(char *self) __asm__("FUN_08e11210");
-void d08e11210(char *self)
-{
-    *(char **)self = va08e11210;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e11210;
-    sub08e11210(self + 380);
-    sub08e11210(self + 356);
-    base08e11210(self);
-    del08e11210(self);
-}
-
-extern char va08e118c8[] __asm__("d_09860424");
-extern char vb08e118c8[] __asm__("d_098604a8");
-void sub08e118c8(char *) __asm__("FUN_0809b908");
-void base08e118c8(char *) __asm__("FUN_080ab768");
-void del08e118c8(char *) __asm__("FUN_0807e414");
-void d08e118c8(char *self) __asm__("FUN_08e118c8");
-void d08e118c8(char *self)
-{
-    *(char **)self = va08e118c8;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e118c8;
-    sub08e118c8(self + 424);
-    sub08e118c8(self + 356);
-    base08e118c8(self);
-    del08e118c8(self);
-}
-
-extern char va08e14c70[] __asm__("d_09860ca4");
-extern char vb08e14c70[] __asm__("d_09860d28");
-void sub08e14c70(char *) __asm__("FUN_0809b908");
-void base08e14c70(char *) __asm__("FUN_080ab768");
-void del08e14c70(char *) __asm__("FUN_0807e414");
-void d08e14c70(char *self) __asm__("FUN_08e14c70");
-void d08e14c70(char *self)
-{
-    *(char **)self = va08e14c70;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e14c70;
-    sub08e14c70(self + 424);
-    sub08e14c70(self + 356);
-    base08e14c70(self);
-    del08e14c70(self);
-}
-
-extern char va08e14f44[] __asm__("d_09860d3c");
-extern char vb08e14f44[] __asm__("d_09860dc0");
-void sub08e14f44(char *) __asm__("FUN_0809b908");
-void base08e14f44(char *) __asm__("FUN_080ab768");
-void del08e14f44(char *) __asm__("FUN_0807e414");
-void d08e14f44(char *self) __asm__("FUN_08e14f44");
-void d08e14f44(char *self)
-{
-    *(char **)self = va08e14f44;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e14f44;
-    sub08e14f44(self + 424);
-    sub08e14f44(self + 356);
-    base08e14f44(self);
-    del08e14f44(self);
-}
-
-extern char va08e17348[] __asm__("d_0986115c");
-extern char vb08e17348[] __asm__("d_098611e0");
-void sub08e17348(char *) __asm__("FUN_0809cfb4");
-void base08e17348(char *) __asm__("FUN_080ab768");
-void del08e17348(char *) __asm__("FUN_0807e414");
-void d08e17348(char *self) __asm__("FUN_08e17348");
-void d08e17348(char *self)
-{
-    *(char **)self = va08e17348;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e17348;
-    sub08e17348(self + 380);
-    sub08e17348(self + 356);
-    base08e17348(self);
-    del08e17348(self);
-}
-
-extern char va08e17614[] __asm__("d_098611f4");
-extern char vb08e17614[] __asm__("d_09861278");
-void sub08e17614(char *) __asm__("FUN_0809cfb4");
-void base08e17614(char *) __asm__("FUN_080ab768");
-void del08e17614(char *) __asm__("FUN_0807e414");
-void d08e17614(char *self) __asm__("FUN_08e17614");
-void d08e17614(char *self)
-{
-    *(char **)self = va08e17614;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e17614;
-    sub08e17614(self + 380);
-    sub08e17614(self + 356);
-    base08e17614(self);
-    del08e17614(self);
-}
-
-extern char va08e19adc[] __asm__("d_0986192c");
-extern char vb08e19adc[] __asm__("d_098619b0");
-void sub08e19adc(char *) __asm__("FUN_0809b908");
-void base08e19adc(char *) __asm__("FUN_080ab768");
-void del08e19adc(char *) __asm__("FUN_0807e414");
-void d08e19adc(char *self) __asm__("FUN_08e19adc");
-void d08e19adc(char *self)
-{
-    *(char **)self = va08e19adc;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e19adc;
-    sub08e19adc(self + 424);
-    sub08e19adc(self + 356);
-    base08e19adc(self);
-    del08e19adc(self);
-}
-
-extern char va08e1ae68[] __asm__("d_09861d8c");
-extern char vb08e1ae68[] __asm__("d_09861e10");
-void sub08e1ae68(char *) __asm__("FUN_0809b908");
-void base08e1ae68(char *) __asm__("FUN_080ab768");
-void del08e1ae68(char *) __asm__("FUN_0807e414");
-void d08e1ae68(char *self) __asm__("FUN_08e1ae68");
-void d08e1ae68(char *self)
-{
-    *(char **)self = va08e1ae68;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08e1ae68;
-    sub08e1ae68(self + 424);
-    sub08e1ae68(self + 356);
-    base08e1ae68(self);
-    del08e1ae68(self);
-}
-
-extern char va08fec17c[] __asm__("d_099733a8");
-extern char vb08fec17c[] __asm__("d_0997342c");
-void sub08fec17c(char *) __asm__("FUN_0809cfb4");
-void base08fec17c(char *) __asm__("FUN_080ab768");
-void del08fec17c(char *) __asm__("FUN_0807e414");
-void d08fec17c(char *self) __asm__("FUN_08fec17c");
-void d08fec17c(char *self)
-{
-    *(char **)self = va08fec17c;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08fec17c;
-    sub08fec17c(self + 380);
-    sub08fec17c(self + 356);
-    base08fec17c(self);
-    del08fec17c(self);
-}
-
-extern char va08fef058[] __asm__("d_09973d08");
-extern char vb08fef058[] __asm__("d_09973d8c");
-void sub08fef058(char *) __asm__("FUN_0809b908");
-void base08fef058(char *) __asm__("FUN_080ab768");
-void del08fef058(char *) __asm__("FUN_0807e414");
-void d08fef058(char *self) __asm__("FUN_08fef058");
-void d08fef058(char *self)
-{
-    *(char **)self = va08fef058;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08fef058;
-    sub08fef058(self + 424);
-    sub08fef058(self + 356);
-    base08fef058(self);
-    del08fef058(self);
-}
-
-extern char va08fef9a4[] __asm__("d_09973f30");
-extern char vb08fef9a4[] __asm__("d_09973fb4");
-void sub08fef9a4(char *) __asm__("FUN_0809cfb4");
-void base08fef9a4(char *) __asm__("FUN_080ab768");
-void del08fef9a4(char *) __asm__("FUN_0807e414");
-void d08fef9a4(char *self) __asm__("FUN_08fef9a4");
-void d08fef9a4(char *self)
-{
-    *(char **)self = va08fef9a4;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08fef9a4;
-    sub08fef9a4(self + 380);
-    sub08fef9a4(self + 356);
-    base08fef9a4(self);
-    del08fef9a4(self);
-}
-
-extern char va09004ce4[] __asm__("d_09976d14");
-extern char vb09004ce4[] __asm__("d_09976d98");
-void sub09004ce4(char *) __asm__("FUN_0809cfb4");
-void base09004ce4(char *) __asm__("FUN_080ab768");
-void del09004ce4(char *) __asm__("FUN_0807e414");
-void d09004ce4(char *self) __asm__("FUN_09004ce4");
-void d09004ce4(char *self)
-{
-    *(char **)self = va09004ce4;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb09004ce4;
-    sub09004ce4(self + 380);
-    sub09004ce4(self + 356);
-    base09004ce4(self);
-    del09004ce4(self);
-}
-
-extern char va0900cee8[] __asm__("d_099781cc");
-extern char vb0900cee8[] __asm__("d_09978250");
-void sub0900cee8(char *) __asm__("FUN_0809cfb4");
-void base0900cee8(char *) __asm__("FUN_080ab768");
-void del0900cee8(char *) __asm__("FUN_0807e414");
-void d0900cee8(char *self) __asm__("FUN_0900cee8");
-void d0900cee8(char *self)
-{
-    *(char **)self = va0900cee8;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb0900cee8;
-    sub0900cee8(self + 380);
-    sub0900cee8(self + 356);
-    base0900cee8(self);
-    del0900cee8(self);
-}
-
-extern char va0900ffe0[] __asm__("d_09979070");
-extern char vb0900ffe0[] __asm__("d_099790f4");
-void sub0900ffe0(char *) __asm__("FUN_0809cfb4");
-void base0900ffe0(char *) __asm__("FUN_080ab768");
-void del0900ffe0(char *) __asm__("FUN_0807e414");
-void d0900ffe0(char *self) __asm__("FUN_0900ffe0");
-void d0900ffe0(char *self)
-{
-    *(char **)self = va0900ffe0;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb0900ffe0;
-    sub0900ffe0(self + 380);
-    sub0900ffe0(self + 356);
-    base0900ffe0(self);
-    del0900ffe0(self);
-}
-
-extern char va09010328[] __asm__("d_09979108");
-extern char vb09010328[] __asm__("d_0997918c");
-void sub09010328(char *) __asm__("FUN_0809cfb4");
-void base09010328(char *) __asm__("FUN_080ab768");
-void del09010328(char *) __asm__("FUN_0807e414");
-void d09010328(char *self) __asm__("FUN_09010328");
-void d09010328(char *self)
-{
-    *(char **)self = va09010328;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb09010328;
-    sub09010328(self + 380);
-    sub09010328(self + 356);
-    base09010328(self);
-    del09010328(self);
-}
-
-extern char va0901059c[] __asm__("d_099791a0");
-extern char vb0901059c[] __asm__("d_09979224");
-void sub0901059c(char *) __asm__("FUN_0809cfb4");
-void base0901059c(char *) __asm__("FUN_080ab768");
-void del0901059c(char *) __asm__("FUN_0807e414");
-void d0901059c(char *self) __asm__("FUN_0901059c");
-void d0901059c(char *self)
-{
-    *(char **)self = va0901059c;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb0901059c;
-    sub0901059c(self + 380);
-    sub0901059c(self + 356);
-    base0901059c(self);
-    del0901059c(self);
-}
-
-extern char va09016920[] __asm__("d_0997af10");
-extern char vb09016920[] __asm__("d_0997af94");
-void sub09016920(char *) __asm__("FUN_0809cfb4");
-void base09016920(char *) __asm__("FUN_080ab768");
-void del09016920(char *) __asm__("FUN_0807e414");
-void d09016920(char *self) __asm__("FUN_09016920");
-void d09016920(char *self)
-{
-    *(char **)self = va09016920;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb09016920;
-    sub09016920(self + 380);
-    sub09016920(self + 356);
-    base09016920(self);
-    del09016920(self);
-}
-
-extern char va09017694[] __asm__("d_0997b190");
-extern char vb09017694[] __asm__("d_0997b214");
-void sub09017694(char *) __asm__("FUN_0809cfb4");
-void base09017694(char *) __asm__("FUN_080ab768");
-void del09017694(char *) __asm__("FUN_0807e414");
-void d09017694(char *self) __asm__("FUN_09017694");
-void d09017694(char *self)
-{
-    *(char **)self = va09017694;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb09017694;
-    sub09017694(self + 380);
-    sub09017694(self + 356);
-    base09017694(self);
-    del09017694(self);
-}
-
-extern char va092417ac[] __asm__("d_099eff88");
-extern char vb092417ac[] __asm__("d_099f0014");
-void sub092417ac(char *) __asm__("FUN_0809cfb4");
-void base092417ac(char *) __asm__("FUN_080ab768");
-void del092417ac(char *) __asm__("FUN_0807e414");
-void d092417ac(char *self) __asm__("FUN_092417ac");
-void d092417ac(char *self)
-{
-    *(char **)self = va092417ac;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb092417ac;
-    sub092417ac(self + 380);
-    sub092417ac(self + 356);
-    base092417ac(self);
-    del092417ac(self);
-}
+struct Obj0 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj0(); };
+Obj0::~Obj0() {}
+struct Obj1 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj1(); };
+Obj1::~Obj1() {}
+struct Obj2 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj2(); };
+Obj2::~Obj2() {}
+struct Obj3 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj3(); };
+Obj3::~Obj3() {}
+struct Obj4 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj4(); };
+Obj4::~Obj4() {}
+struct Obj5 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj5(); };
+Obj5::~Obj5() {}
+struct Obj6 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj6(); };
+Obj6::~Obj6() {}
+struct Obj7 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj7(); };
+Obj7::~Obj7() {}
+struct Obj8 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj8(); };
+Obj8::~Obj8() {}
+struct Obj9 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj9(); };
+Obj9::~Obj9() {}
+struct Obj10 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj10(); };
+Obj10::~Obj10() {}
+struct Obj11 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj11(); };
+Obj11::~Obj11() {}
+struct Obj12 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj12(); };
+Obj12::~Obj12() {}
+struct Obj13 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj13(); };
+Obj13::~Obj13() {}
+struct Obj14 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj14(); };
+Obj14::~Obj14() {}
+struct Obj15 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj15(); };
+Obj15::~Obj15() {}
+struct Obj16 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj16(); };
+Obj16::~Obj16() {}
+struct Obj17 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj17(); };
+Obj17::~Obj17() {}
+struct Obj18 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj18(); };
+Obj18::~Obj18() {}
+struct Obj19 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj19(); };
+Obj19::~Obj19() {}
+struct Obj20 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj20(); };
+Obj20::~Obj20() {}
+struct Obj21 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj21(); };
+Obj21::~Obj21() {}
+struct Obj22 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj22(); };
+Obj22::~Obj22() {}
+struct Obj23 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj23(); };
+Obj23::~Obj23() {}
+struct Obj24 : Base0, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj24(); };
+Obj24::~Obj24() {}
+struct Obj25 : Base1, BaseIface { char p0[212]; Sub1 m0; Sub1 m1; virtual ~Obj25(); };
+Obj25::~Obj25() {}

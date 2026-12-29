@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-delayed-branch */
+/* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing -fno-exceptions -fno-rtti */
 /* asmtree-syms:       _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 extern char d_0977b0e0[];
@@ -11,12 +11,13 @@ char *f08ad0d08(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 56);
     if (!e)
         return d_0977b0e0;
     self += 216;
-    return h208ad0d08(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad0d08(s, e, 0) + *(short *)self;
 }
 
 extern char d_0977afe4[];
@@ -29,12 +30,13 @@ char *f08ad0e1c(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 8);
     if (!e)
         return d_0977afe4;
     self += 216;
-    return h208ad0e1c(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad0e1c(s, e, 0) + *(short *)self;
 }
 
 extern char d_0977b068[];
@@ -47,12 +49,13 @@ char *f08ad0f30(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 60);
     if (!e)
         return d_0977b068;
     self += 216;
-    return h208ad0f30(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad0f30(s, e, 0) + *(short *)self;
 }
 
 extern char d_0977af74[];
@@ -65,12 +68,13 @@ char *f08ad1044(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 24);
     if (!e)
         return d_0977af74;
     self += 216;
-    return h208ad1044(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad1044(s, e, 0) + *(short *)self;
 }
 
 extern char d_0977af40[];
@@ -83,12 +87,13 @@ char *f08ad1158(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 56);
     if (!e)
         return d_0977af40;
     self += 216;
-    return h208ad1158(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad1158(s, e, 0) + *(short *)self;
 }
 
 extern char d_0977aedc[];
@@ -101,10 +106,11 @@ char *f08ad126c(char *self, char *k)
     char *q = self;
     q += 16;
     char *p = o + *(short *)q;
-    __asm__("" : "+r"(p));
     char *e = *(char **)(p + 60);
     if (!e)
         return d_0977aedc;
     self += 216;
-    return h208ad126c(self, e, 0) + *(short *)(self + 16);
+    char *s = self;
+    self += 16;
+    return h208ad126c(s, e, 0) + *(short *)self;
 }

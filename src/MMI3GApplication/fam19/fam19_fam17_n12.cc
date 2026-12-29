@@ -1,36 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:   _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN4Sub0D1Ev=0x0809cfb4 _ZN5Base0D2Ev=0x080ab768 _ZdlPv=0x0807e414 _ZTV4Obj0=0x0955a76c _ZN4Obj0D0Ev=0x08551988 _ZTV4Obj1=0x095e4188 _ZN4Obj1D0Ev=0x0875f8a4 */
+#pragma interface
 
-extern char va08551988[] __asm__("d_0955a774");
-extern char vb08551988[] __asm__("d_0955a7f8");
-void sub08551988(char *) __asm__("FUN_0809cfb4");
-void base08551988(char *) __asm__("FUN_080ab768");
-void del08551988(char *) __asm__("FUN_0807e414");
-void d08551988(char *self) __asm__("FUN_08551988");
-void d08551988(char *self)
-{
-    *(char **)self = va08551988;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb08551988;
-    sub08551988(self + 380);
-    sub08551988(self + 356);
-    base08551988(self);
-    del08551988(self);
-}
+struct Sub0 { char pad[24]; ~Sub0(); };
+struct BaseIface { virtual void v0(); };
+struct Base0 { virtual ~Base0(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); char pad[136]; };
 
-extern char va0875f8a4[] __asm__("d_095e4190");
-extern char vb0875f8a4[] __asm__("d_095e4214");
-void sub0875f8a4(char *) __asm__("FUN_0809cfb4");
-void base0875f8a4(char *) __asm__("FUN_080ab768");
-void del0875f8a4(char *) __asm__("FUN_0807e414");
-void d0875f8a4(char *self) __asm__("FUN_0875f8a4");
-void d0875f8a4(char *self)
-{
-    *(char **)self = va0875f8a4;
-    register int k __asm__("r0") = 140;
-    *(char **)(self + k) = vb0875f8a4;
-    sub0875f8a4(self + 380);
-    sub0875f8a4(self + 356);
-    base0875f8a4(self);
-    del0875f8a4(self);
-}
+struct Obj0 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj0(); };
+Obj0::~Obj0() {}
+struct Obj1 : Base0, BaseIface { char p0[212]; Sub0 m0; Sub0 m1; virtual ~Obj1(); };
+Obj1::~Obj1() {}

@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN21x0818988c_Td_09a31390D1Ev=0x08077774 _ZN21x0818bc48_Td_09a31390D1Ev=0x08077774 _ZN21x0818f1a4_Td_09a31390D1Ev=0x08077774 _ZN21x081920bc_Td_09a31390D1Ev=0x08077774 _ZN21x08192f74_Td_09a31390D1Ev=0x08077774 _ZN21x081949f8_Td_09a31390D1Ev=0x08077774 _ZN21x08194bb8_Td_09a31390D1Ev=0x08077774 _ZN21x08194d78_Td_09a31390D1Ev=0x08077774 _ZN21x08194f38_Td_09a31390D1Ev=0x08077774 _ZN21x08199e14_Td_09a31390D1Ev=0x08077774 */
+static inline void initPtr(char *p, char *v) { *(char **)p = v; }
+
 struct Skin {
     virtual int v0();
     virtual int v1();
@@ -145,7 +147,7 @@ void f0810d814(char *self)
     x0810d814_FUN_0806f134(self, x0810d814_s_093e8d14, 11);
     *(char **)(self + 0) = x0810d814_d_093e8cd0;
     x0810d814_FUN_080d5024(self + 112);
-    { register int k __asm__("r0") = 144; *(char * *)(self + k) = x0810d814_d_09a31390; }
+    initPtr(self + 144, x0810d814_d_09a31390);
     x0810d814_FUN_080e3b00(self + 152);
     *(int *)(self + 172) = 0;
     *(int *)(self + 176) = 0;
@@ -258,7 +260,7 @@ void f08156ef4(char *self) __asm__("FUN_08156ef4");
 void f08156ef4(char *self)
 {
     x08156ef4_FUN_0833eed4(self + 4);
-    { register int k __asm__("r0") = 144; *(char * *)(self + k) = x08156ef4_d_09a31390; }
+    initPtr(self + 144, x08156ef4_d_09a31390);
     x08156ef4_FUN_08156edc(self + 148);
     x08156ef4_FUN_083397bc(self + 204);
 }
@@ -459,19 +461,19 @@ void f08179444(char *self)
     x08179444_FUN_0833d098(self + 60);
     x08179444_FUN_08073e7c(self + 100);
     x08179444_FUN_08343ed8(self + 116);
-    { register int k __asm__("r0") = 176; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 176, x08179444_d_09a31390);
     x08179444_FUN_08146ebc(self + 184);
-    { register int k __asm__("r0") = 220; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 220, x08179444_d_09a31390);
     x08179444_FUN_08141658(self + 224);
     x08179444_FUN_0833eed4(self + 328);
-    { register int k __asm__("r0") = 464; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 464, x08179444_d_09a31390);
     x08179444_FUN_08343ed8(self + 468);
     x08179444_FUN_08343ed8(self + 504);
     x08179444_FUN_08345418(self + 560);
-    { register int k __asm__("r0") = 668; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 668, x08179444_d_09a31390);
     x08179444_FUN_08141658(self + 672);
     x08179444_FUN_0833eed4(self + 764);
-    { register int k __asm__("r0") = 900; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 900, x08179444_d_09a31390);
     x08179444_FUN_08340e70(self + 904);
     x08179444_FUN_080fe408(self + 928);
     x08179444_FUN_08335684(self + 1316);
@@ -486,7 +488,7 @@ void f08179444(char *self)
     x08179444_FUN_0833eed4(self + 2708);
     x08179444_FUN_080fe408(self + 2844);
     x08179444_FUN_08340e70(self + 3224);
-    { register int k __asm__("r0") = 3248; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 3248, x08179444_d_09a31390);
     x08179444_FUN_0833d098(self + 3252);
     x08179444_FUN_08339182(self + 3264);
     x08179444_FUN_0833922a(self + 3268);
@@ -502,7 +504,7 @@ void f08179444(char *self)
     x08179444_FUN_08132e50(self + 4428);
     x08179444_FUN_0833eed4(self + 4580);
     x08179444_FUN_08345418(self + 4724);
-    { register int k __asm__("r0") = 4824; *(char * *)(self + k) = x08179444_d_09a31390; }
+    initPtr(self + 4824, x08179444_d_09a31390);
     x08179444_FUN_0807dd08(self + 4828);
     x08179444_FUN_0807dd08(self + 4856);
 }
@@ -516,7 +518,7 @@ void f0817edc8(char *self) __asm__("FUN_0817edc8");
 void f0817edc8(char *self)
 {
     x0817edc8_FUN_0833eed4();
-    { register int k __asm__("r0") = 144; *(char * *)(self + k) = x0817edc8_d_09a31390; }
+    initPtr(self + 144, x0817edc8_d_09a31390);
     x0817edc8_FUN_0807dd08(self + 164);
     x0817edc8_FUN_08073e7c(self + 188);
     x0817edc8_FUN_08156f44(self + 204);

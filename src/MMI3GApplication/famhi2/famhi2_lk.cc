@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-delayed-branch */
+/* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing -fno-exceptions -fno-rtti */
 /* asmtree-syms:         _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 char *g089feeac(void *, const void *, int) __asm__("FUN_08a459e0");
@@ -13,7 +13,6 @@ int f089feeac(char *self)
         return 0;
     char *b = h089feeac(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 8);
 }
 
@@ -29,7 +28,6 @@ int f08a16fe0(void *, char *self)
         return 0;
     char *b = h08a16fe0(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 8);
 }
 
@@ -45,7 +43,6 @@ int f08a1708c(void *, char *self)
         return 0;
     char *b = h08a1708c(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 28);
 }
 
@@ -61,7 +58,6 @@ int f08a170e0(void *, char *self)
         return 0;
     char *b = h08a170e0(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 32);
 }
 
@@ -77,7 +73,6 @@ int f08a17134(void *, char *self)
         return 0;
     char *b = h08a17134(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 16);
 }
 
@@ -93,7 +88,6 @@ int f08a17188(void *, char *self)
         return 0;
     char *b = h08a17188(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 24);
 }
 
@@ -109,7 +103,6 @@ int f08a185a8(void *, char *self)
         return 0;
     char *b = h08a185a8(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 44);
 }
 
@@ -125,6 +118,5 @@ int f08a188f4(void *, char *self)
         return 0;
     char *b = h08a188f4(*(char **)(s + 28) + 8, r);
     char *p = b + *(short *)(*(char **)(s + 28) + 24);
-    __asm__("" : "+r"(p));
     return *(int *)(p + 40);
 }

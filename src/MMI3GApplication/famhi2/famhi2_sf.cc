@@ -11,18 +11,9 @@ int f08cf7704(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf7704(l, 0) : 0;
     int r = lb08cf7704(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at08cf7704(l, r);
-        if (lt08cf7704(e, k))
-            goto fail;
-        if (!lt08cf7704(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at08cf7704(l, r), lt08cf7704(e, k) || lt08cf7704(k, e)))
+        r = -1;
     return r;
 }
 
@@ -36,18 +27,9 @@ int f08cf777c(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf777c(l, 0) : 0;
     int r = lb08cf777c(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at08cf777c(l, r);
-        if (lt08cf777c(e, k))
-            goto fail;
-        if (!lt08cf777c(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at08cf777c(l, r), lt08cf777c(e, k) || lt08cf777c(k, e)))
+        r = -1;
     return r;
 }
 
@@ -61,18 +43,9 @@ int f08cf77f4(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf77f4(l, 0) : 0;
     int r = lb08cf77f4(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at08cf77f4(l, r);
-        if (lt08cf77f4(e, k))
-            goto fail;
-        if (!lt08cf77f4(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at08cf77f4(l, r), lt08cf77f4(e, k) || lt08cf77f4(k, e)))
+        r = -1;
     return r;
 }
 
@@ -86,18 +59,9 @@ int f08d12248(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08d12248(l, 0) : 0;
     int r = lb08d12248(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at08d12248(l, r);
-        if (lt08d12248(e, k))
-            goto fail;
-        if (!lt08d12248(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at08d12248(l, r), lt08d12248(e, k) || lt08d12248(k, e)))
+        r = -1;
     return r;
 }
 
@@ -111,18 +75,9 @@ int f092fc094(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at092fc094(l, 0) : 0;
     int r = lb092fc094(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at092fc094(l, r);
-        if (lt092fc094(e, k))
-            goto fail;
-        if (!lt092fc094(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at092fc094(l, r), lt092fc094(e, k) || lt092fc094(k, e)))
+        r = -1;
     return r;
 }
 
@@ -136,18 +91,9 @@ int f0934e2bc(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at0934e2bc(l, 0) : 0;
     int r = lb0934e2bc(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at0934e2bc(l, r);
-        if (lt0934e2bc(e, k))
-            goto fail;
-        if (!lt0934e2bc(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at0934e2bc(l, r), lt0934e2bc(e, k) || lt0934e2bc(k, e)))
+        r = -1;
     return r;
 }
 
@@ -161,18 +107,9 @@ int f0934e334(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at0934e334(l, 0) : 0;
     int r = lb0934e334(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at0934e334(l, r);
-        if (lt0934e334(e, k))
-            goto fail;
-        if (!lt0934e334(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at0934e334(l, r), lt0934e334(e, k) || lt0934e334(k, e)))
+        r = -1;
     return r;
 }
 
@@ -186,17 +123,8 @@ int f0936d524(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at0936d524(l, 0) : 0;
     int r = lb0936d524(d, n, k, &idx);
-    if (r >= *l)
-        goto fail;
-    {
-        void *e = at0936d524(l, r);
-        if (lt0936d524(e, k))
-            goto fail;
-        if (!lt0936d524(k, e))
-            goto out;
-    }
-fail:
-    r = -1;
-out:
+    void *e;
+    if (r >= *l || (e = at0936d524(l, r), lt0936d524(e, k) || lt0936d524(k, e)))
+        r = -1;
     return r;
 }
