@@ -7687,6 +7687,7 @@ split src/MMI3GApplication/gcf/CbssGapApi_services.cc
 split src/MMI3GApplication/gcf/CbssGapApi_linkPolicy.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_integrityVersion.cc
+split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_getErrorCode.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_dtor.cc
 split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_onExecute.cc
 split src/MMI3GApplication/gcf/Ctemicphoneapi_responses.cc

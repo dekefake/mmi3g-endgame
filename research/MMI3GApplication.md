@@ -3130,9 +3130,10 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Leaf functions left in `leaf/goto_4.cc`, `leaf/nd/` and `leaf/padded/`
 
-- Same code, other registers, or an address kept instead of recomputed: `0922d144`.
-- Unused second object slot: `081553e0`, `08de27d8`.
-- `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
+- `081553e0`: `CHBList<CGNavRouteMemoryContainer>::clear()` allocates `2 * 256` bytes and constructs/destroys one object at `r14 + 256` (leaving `r14 + 0` unused); tried `resize(0, T())`, default arguments, inline/by-value helpers, templates, `CHBSortedList::removeAll`, dead branches, and `-fno-elide-constructors`.
+- `08de27d8`: `CHBList<CGAppMonSlave>::clear()` allocates `2 * 52` bytes and constructs/destroys one object at `r14 + 52` (leaving `r14 + 0` unused); tried the same shapes as `081553e0` plus real `CGAppMonSlave` with virtual dtor and copy ctor.
+- `08bbae64`: with crossjumping, GCC 3.4.4 `flow2` merges the trailing `jsr @r0` (`08bb92e8`) into the pre-loop `jsr @r0` (`08bb92d4`) via `bra 0x14` instead of stopping at `tst r0, r0` (`bra 0x18`, same as neighbour `08bbaeb4`); without crossjumping, `for`/`while` loops either duplicate the exit test or copy `r0` to `r8` before and at the end of the loop; tried `for`/`while`/`do`/`for (;;)` with split `c`/`cur`, `-fno-regmove`, and varied prototypes.
+- `082cc424` (static array initialiser): not tried.
 
 ## Gotos that stay in `xaclib/` and `navcore/`
 
@@ -3151,3 +3152,4 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - `0926ba98` (`mapviewer/CGMapStyleConfigurationHolderStaticInit.cc`, wrappers `0926bbb0`, `0926bbcc`) and `092a0284` (`mapviewer/CGMapNameStaticInit.cc`, wrappers `092a036c`, `092a0388`): plain `SGMapNameLetter[N]` matches the destruction loop (`mov.l end,r1; mov.l base,r2`) but emits a top-tested construction loop (`cmp/eq #-1,r0; bt`) instead of bottom-tested; a wrapper struct matches the bottom-tested construction loop, but its inlined destructor swaps the two literal loads (`mov.l base,r2; mov.l end,r1`).
 - `0927dce4` (`mapviewer/CGMapStyleAreaStaticInit.cc`, wrappers `0927deb8`, `0927ded4`): same `.data`/`.bss` split as `0807e7d4` — dynamically-initialised `areaStyleHashes` (`09a5f1c4`) is in `.data` while the remaining objects are in `.bss` (`09d85880..`).
 - `092ec3ec` (`mapviewer/CGGlobeRendererStaticInit.cc`, wrappers `092ecb88`, `092ecba4`): its `.bss` span `09d89a98..09d89ce8` straddles `_ZGVZ9binaryLogdE4base` (`09d89aa8`) and the shared weak static `CGGlobeTexture<int>::null` (`09d89ab0`), with `viewDistance` (`09d89a98`) below and the trace/command objects (`09d89ad0..09d89ce8`) above.
+
