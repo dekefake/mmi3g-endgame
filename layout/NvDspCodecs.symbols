@@ -1874,6 +1874,7 @@
 80987c64 aac_copy_tables
 80987d34 aac_check_handle
 80987d5c aac_control
+80988070 aac_check_buffers
 809881d4 aac_process
 80988404 aac_check_memory
 809884c0 aac_read_channel_stream

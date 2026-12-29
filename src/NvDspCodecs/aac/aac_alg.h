@@ -1,6 +1,7 @@
 #ifndef AAC_ALG_H
 #define AAC_ALG_H
 
+#include "wrappers/ti_xdm.h"
 #include "aac_core.h"
 
 typedef struct {
@@ -79,9 +80,18 @@ typedef struct {
     char comment_size;
 } AacProgramConfig;
 
+enum { XDM_SETDEFAULT = 4 };
+enum { AAC_ELEMENT_SINGLE, AAC_ELEMENT_PAIR, AAC_ELEMENT_COUPLING, AAC_ELEMENT_LFE };
+
+typedef struct {
+    const AacFunctions *functions;
+} IALG_Obj;
+
+typedef IALG_Obj *IALG_Handle;
+
 typedef struct {
     int size;
-    int unknown_4;
+    int bits_per_sample;
     int unknown_8;
     int unknown_12;
     int unknown_16;
@@ -94,8 +104,53 @@ typedef struct {
     int channels;
     int program_present;
     AacProgramConfig program;
-    int unknown_264[9];
+    int element_types[6];
+    int unknown_288[3];
 } AacConfig;
+
+typedef struct {
+    int size;
+    int output_format;
+} AacDynamicParams;
+
+typedef struct {
+    int size;
+    int extended_error;
+    int bit_rate;
+    int sampling_rate;
+    int lfe_channels;
+    int output_format;
+    int auto_position;
+    int fast_forward_length;
+    int frame_length;
+    int bits_per_sample;
+    XDM_AlgBufInfo buffers;
+} AacStatus;
+
+typedef struct {
+    AacStatus status;
+    int unknown_176;
+    int unknown_180;
+    int unknown_184;
+} AacExtendedStatus;
+
+typedef struct {
+    int size;
+    int bytes;
+} AacInArgs;
+
+typedef struct {
+    int size;
+    int extended_error;
+    int bytes_consumed;
+} AacOutArgs;
+
+typedef struct {
+    AacOutArgs base;
+    int decoding;
+    int flushing;
+    int error;
+} AacExtendedOutArgs;
 
 typedef struct AacState AacState;
 
@@ -117,10 +172,10 @@ typedef struct {
 
 struct AacState {
     AacConfig *config;
-    int unknown_4;
+    int input_bytes;
     int unknown_8;
-    int unknown_12;
-    int unknown_16;
+    int flushing;
+    int decoding;
     int unknown_20;
     int unknown_24;
     char unknown_28;
@@ -129,24 +184,24 @@ struct AacState {
     int object_type;
     int sampling_rate;
     int extension_sampling_rate;
-    int unknown_48;
+    int error;
     int channel_configuration;
-    int unknown_56[8];
-    int unknown_88;
-    int unknown_92;
+    int unknown_56[7];
+    int *decoder_memory;
+    AacDecoder *decoders[2];
     char *channel_memory;
     int unknown_100;
     int unknown_104;
-    int unknown_108;
+    int *unknown_108;
     void *scratch;
     AacCore *core;
     int unknown_120;
     AacOverlap *overlap;
-    int unknown_128;
+    short frame_length;
     int unknown_132;
     short unknown_136;
-    int unknown_140;
-    int unknown_144;
+    int bytes_consumed;
+    int channels_started;
     int unknown_148;
     int unknown_152;
     int unknown_156[2];
@@ -160,14 +215,20 @@ extern const char aac_filterbank_tables[9704];
 extern const AacReservedTable var_8098d798;
 
 int aac_state_size(int channels);
-int aac_check_handle(const AacObject *object);
+int aac_check_handle(IALG_Handle handle);
 void aac_attach_tables(AacObject *object, const IALG_MemRec *records);
 void aac_detach_tables(const AacObject *object, IALG_MemRec *records);
 void aac_copy_tables(IALG_MemRec *records);
 int aac_check_memory(const IALG_MemRec *records);
 int aac_alg_alloc(const IALG_Params *params, const AacFunctions **parent, IALG_MemRec *records);
-int aac_alg_free(AacObject *object, IALG_MemRec *records);
+int aac_alg_free(IALG_Handle handle, IALG_MemRec *records);
 void aac_state_clear(void *memory);
-int aac_state_open(AacState *state, AacConfig *config, const AacTables *tables, int option);
+int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacStatus *status);
+int aac_check_buffers(IALG_Handle handle, const XDM_BufDesc *input, const XDM_BufDesc *output);
+int aac_state_open(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
+int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables,
+                    const AacReservedTable *option, int *unused);
+int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables);
+int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
 
 #endif
