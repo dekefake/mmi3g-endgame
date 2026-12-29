@@ -1,0 +1,186 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV33CSGDTCPParamsProviderRequestEvent=0x0954f8dc _ZN33CSGDTCPParamsProviderRequestEventD1Ev=0x0852b9fc _ZN33CSGDTCPParamsProviderRequestEventD0Ev=0x0852ba1c _ZN33CSGDTCPParamsProviderRequestEventC1Eii=0x0852b9b4 _ZN33CSGDTCPParamsProviderRequestEventC1ER14CHBInputStream=0x0852b9d8 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN29CSGDTCPParamsProviderResponseC1Ev=0x0852b524 _ZN29CSGDTCPParamsProviderResponseC1ERKS_=0x0852b554 _ZN29CSGDTCPParamsProviderResponseC1ER14CHBInputStream=0x0852b634 _ZN29CSGDTCPParamsProviderResponseD1Ev=0x0852b5bc _ZTV34CSGDTCPParamsProviderResponseEvent=0x0954f888 _ZN34CSGDTCPParamsProviderResponseEventD1Ev=0x0852b760 _ZN34CSGDTCPParamsProviderResponseEventD0Ev=0x0852b790 _ZN34CSGDTCPParamsProviderResponseEventC1Eiii=0x0852b6bc _ZN34CSGDTCPParamsProviderResponseEventC1EiRKS_=0x0852b6ec _ZN34CSGDTCPParamsProviderResponseEventC1ER14CHBInputStream=0x0852b728 _ZN43CSGDTCPParamsProviderNotificationAttributesC1Ev=0x0852b1d4 _ZN43CSGDTCPParamsProviderNotificationAttributesD1Ev=0x0852b1ee _ZTV12CHBDataEventI43CSGDTCPParamsProviderNotificationAttributesE=0x0954f7fc _ZN12CHBDataEventI43CSGDTCPParamsProviderNotificationAttributesEC2Ev=0x0852b200 _ZN12CHBDataEventI43CSGDTCPParamsProviderNotificationAttributesED2Ev=0x0852b230 _ZN12CHBDataEventI43CSGDTCPParamsProviderNotificationAttributesED1Ev=0x0852b284 _ZN12CHBDataEventI43CSGDTCPParamsProviderNotificationAttributesED0Ev=0x0852b2b4 _ZTV38CSGDTCPParamsProviderNotificationEvent=0x0954f82c _ZN38CSGDTCPParamsProviderNotificationEventC1Ev=0x0852b260 _ZN38CSGDTCPParamsProviderNotificationEventD1Ev=0x0852b3c0 _ZN38CSGDTCPParamsProviderNotificationEventD0Ev=0x0852b3e0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+class CSGDTCPParamsProviderRequestEvent : public CHBServiceRequestEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09cdf75c");
+    static const CHBEventCreator s_creator __asm__("d_09cdf750");
+
+    CSGDTCPParamsProviderRequestEvent(int service, int request);
+    CSGDTCPParamsProviderRequestEvent(CHBInputStream &stream);
+    virtual ~CSGDTCPParamsProviderRequestEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_0852ba48");
+    virtual const CHBEventCreator &creator() const __asm__("FUN_0852ba70");
+    virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_0852baa4");
+    virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_0852ba84");
+};
+
+CSGDTCPParamsProviderRequestEvent::CSGDTCPParamsProviderRequestEvent(int service, int request)
+    : CHBServiceRequestEvent(service, request)
+{
+}
+
+CSGDTCPParamsProviderRequestEvent::CSGDTCPParamsProviderRequestEvent(CHBInputStream &stream)
+    : CHBServiceRequestEvent(stream)
+{
+}
+
+CSGDTCPParamsProviderRequestEvent::~CSGDTCPParamsProviderRequestEvent()
+{
+}
+
+void *CSGDTCPParamsProviderRequestEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBServiceRequestEvent::cast(type);
+}
+
+const CHBEventCreator &CSGDTCPParamsProviderRequestEvent::creator() const
+{
+    return s_creator;
+}
+
+CHBTraceStream &CSGDTCPParamsProviderRequestEvent::print(CHBTraceStream &stream) const
+{
+    CHBServiceRequestEvent::print(stream);
+    return stream;
+}
+
+CHBOutputStream &CSGDTCPParamsProviderRequestEvent::write(CHBOutputStream &stream) const
+{
+    CHBServiceRequestEvent::write(stream);
+    return stream;
+}
+
+class CSGDTCPParamsProviderResponse {
+public:
+    CSGDTCPParamsProviderResponse();
+    CSGDTCPParamsProviderResponse(const CSGDTCPParamsProviderResponse &other);
+    CSGDTCPParamsProviderResponse(CHBInputStream &stream);
+    ~CSGDTCPParamsProviderResponse();
+
+private:
+    int m_data[19];
+};
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const CSGDTCPParamsProviderResponse &response) __asm__("FUN_0852b5ec");
+CHBTraceStream &operator<<(CHBTraceStream &stream, const CSGDTCPParamsProviderResponse &response) __asm__("FUN_0852b674");
+
+class CSGDTCPParamsProviderResponseEvent : public CHBServiceResponseEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09cdf74c");
+    static const CHBEventCreator s_creator __asm__("d_09cdf740");
+
+    CSGDTCPParamsProviderResponseEvent(int proxy, int type, int id);
+    CSGDTCPParamsProviderResponseEvent(int proxy, const CSGDTCPParamsProviderResponseEvent &other);
+    CSGDTCPParamsProviderResponseEvent(CHBInputStream &stream);
+    virtual ~CSGDTCPParamsProviderResponseEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_0852b7c8");
+    virtual const CHBEventCreator &creator() const __asm__("FUN_0852b7f0");
+    virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_0852b838");
+    virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_0852b804");
+
+private:
+    CSGDTCPParamsProviderResponse m_response;
+};
+
+CSGDTCPParamsProviderResponseEvent::CSGDTCPParamsProviderResponseEvent(int proxy, int type, int id)
+    : CHBServiceResponseEvent(proxy, type, id)
+{
+}
+
+CSGDTCPParamsProviderResponseEvent::CSGDTCPParamsProviderResponseEvent(int proxy, const CSGDTCPParamsProviderResponseEvent &other)
+    : CHBServiceResponseEvent(proxy, other), m_response(other.m_response)
+{
+}
+
+CSGDTCPParamsProviderResponseEvent::CSGDTCPParamsProviderResponseEvent(CHBInputStream &stream)
+    : CHBServiceResponseEvent(stream), m_response(stream)
+{
+}
+
+CSGDTCPParamsProviderResponseEvent::~CSGDTCPParamsProviderResponseEvent()
+{
+}
+
+void *CSGDTCPParamsProviderResponseEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBServiceResponseEvent::cast(type);
+}
+
+const CHBEventCreator &CSGDTCPParamsProviderResponseEvent::creator() const
+{
+    return s_creator;
+}
+
+CHBTraceStream &CSGDTCPParamsProviderResponseEvent::print(CHBTraceStream &stream) const
+{
+    CHBServiceResponseEvent::print(stream);
+    stream << m_response;
+    return stream;
+}
+
+CHBOutputStream &CSGDTCPParamsProviderResponseEvent::write(CHBOutputStream &stream) const
+{
+    CHBServiceResponseEvent::write(stream);
+    stream << m_response;
+    return stream;
+}
+
+class CSGDTCPParamsProviderNotificationAttributes {
+public:
+    CSGDTCPParamsProviderNotificationAttributes();
+    ~CSGDTCPParamsProviderNotificationAttributes();
+
+private:
+    int m_data[4];
+};
+
+extern template class CHBDataEvent<CSGDTCPParamsProviderNotificationAttributes>;
+template CHBDataEvent<CSGDTCPParamsProviderNotificationAttributes>::CHBDataEvent();
+template CHBDataEvent<CSGDTCPParamsProviderNotificationAttributes>::~CHBDataEvent();
+
+class CSGDTCPParamsProviderNotificationEvent : public CHBDataEvent<CSGDTCPParamsProviderNotificationAttributes> {
+public:
+    static const CHBEventType s_type __asm__("d_09cdf73c");
+
+    CSGDTCPParamsProviderNotificationEvent();
+    virtual ~CSGDTCPParamsProviderNotificationEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_0852b460");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_0852b40c");
+
+private:
+    static void deliver(CSGDTCPParamsProviderNotificationEvent *event, CHBEventListener<CSGDTCPParamsProviderNotificationEvent> *listener) __asm__("FUN_0852b444");
+};
+
+CSGDTCPParamsProviderNotificationEvent::CSGDTCPParamsProviderNotificationEvent()
+{
+}
+
+CSGDTCPParamsProviderNotificationEvent::~CSGDTCPParamsProviderNotificationEvent()
+{
+}
+
+void *CSGDTCPParamsProviderNotificationEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBEvent::cast(type);
+}
+
+void CSGDTCPParamsProviderNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
+}
+
+void CSGDTCPParamsProviderNotificationEvent::deliver(CSGDTCPParamsProviderNotificationEvent *event, CHBEventListener<CSGDTCPParamsProviderNotificationEvent> *listener)
+{
+    listener->onEvent(event);
+}

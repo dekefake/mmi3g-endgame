@@ -1,0 +1,160 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CHBNavMapRSPDataD1Ev=0x081e5b72 _ZTV12CHBDataEventI16CHBNavMapRSPDataE=0x09410f04 _ZN12CHBDataEventI16CHBNavMapRSPDataEC2ERKS0_=0x081e5398 _ZN12CHBDataEventI16CHBNavMapRSPDataED2Ev=0x081e53c8 _ZN12CHBDataEventI16CHBNavMapRSPDataED1Ev=0x081e57d8 _ZN12CHBDataEventI16CHBNavMapRSPDataED0Ev=0x081e5808 _ZTV17CHBNavMapRSPEvent=0x09410ee8 _ZN17CHBNavMapRSPEventC1ERK16CHBNavMapRSPData=0x081e53f8 _ZN17CHBNavMapRSPEventD1Ev=0x081e5a48 _ZN17CHBNavMapRSPEventD0Ev=0x081e5a68 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN23SMapIntersectionMessageC1ERKS_=0x081e5534 _ZN23SMapIntersectionMessageD1Ev=0x081e5c4c _ZTV12CHBDataEventI23SMapIntersectionMessageE=0x09410f3c _ZN12CHBDataEventI23SMapIntersectionMessageEC2ERKS0_=0x081e5568 _ZN12CHBDataEventI23SMapIntersectionMessageED2Ev=0x081e5504 _ZN12CHBDataEventI23SMapIntersectionMessageED1Ev=0x081e5770 _ZN12CHBDataEventI23SMapIntersectionMessageED0Ev=0x081e57a0 _ZTV22CHBNavMapCallBackEvent=0x09410f20 _ZN22CHBNavMapCallBackEventC1ERK23SMapIntersectionMessage=0x081e55a0 _ZN22CHBNavMapCallBackEventD1Ev=0x081e599c _ZN22CHBNavMapCallBackEventD0Ev=0x081e59bc _ZN19SMrdSegmentsMessageC1ERKS_=0x081e6624 _ZN19SMrdSegmentsMessageD1Ev=0x081e6aa8 _ZTV12CHBDataEventI19SMrdSegmentsMessageE=0x09411544 _ZN12CHBDataEventI19SMrdSegmentsMessageEC2ERKS0_=0x081e6650 _ZN12CHBDataEventI19SMrdSegmentsMessageED2Ev=0x081e65b8 _ZN12CHBDataEventI19SMrdSegmentsMessageED1Ev=0x081e67d4 _ZN12CHBDataEventI19SMrdSegmentsMessageED0Ev=0x081e6804 _ZTV34CHBNavMapRouteDisplayCallBackEvent=0x09411528 _ZN34CHBNavMapRouteDisplayCallBackEventC1ERK19SMrdSegmentsMessage=0x081e6688 _ZN34CHBNavMapRouteDisplayCallBackEventD1Ev=0x081e6978 _ZN34CHBNavMapRouteDisplayCallBackEventD0Ev=0x081e6998 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+class CHBNavMapRSPData {
+public:
+    ~CHBNavMapRSPData();
+
+private:
+    int m_value;
+};
+
+extern template class CHBDataEvent<CHBNavMapRSPData>;
+template CHBDataEvent<CHBNavMapRSPData>::CHBDataEvent(const CHBNavMapRSPData &);
+template CHBDataEvent<CHBNavMapRSPData>::~CHBDataEvent();
+
+class CHBNavMapRSPEvent : public CHBDataEvent<CHBNavMapRSPData> {
+public:
+    static const CHBEventType s_type __asm__("d_09a76510");
+
+    CHBNavMapRSPEvent(const CHBNavMapRSPData &data);
+    virtual ~CHBNavMapRSPEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_081e5a94");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_081e5abc");
+
+private:
+    static void deliver(CHBNavMapRSPEvent *event, CHBEventListener<CHBNavMapRSPEvent> *listener) __asm__("FUN_081e5b0e");
+};
+
+CHBNavMapRSPEvent::CHBNavMapRSPEvent(const CHBNavMapRSPData &data) : CHBDataEvent<CHBNavMapRSPData>(data)
+{
+}
+
+CHBNavMapRSPEvent::~CHBNavMapRSPEvent()
+{
+}
+
+void *CHBNavMapRSPEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CHBNavMapRSPEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CHBNavMapRSPEvent::deliver(CHBNavMapRSPEvent *event, CHBEventListener<CHBNavMapRSPEvent> *listener)
+{
+    listener->onEvent(event);
+}
+
+class SMapIntersectionMessage {
+public:
+    SMapIntersectionMessage(const SMapIntersectionMessage &other);
+    ~SMapIntersectionMessage();
+
+private:
+    int m_data[10];
+};
+
+extern template class CHBDataEvent<SMapIntersectionMessage>;
+template CHBDataEvent<SMapIntersectionMessage>::CHBDataEvent(const SMapIntersectionMessage &);
+template CHBDataEvent<SMapIntersectionMessage>::~CHBDataEvent();
+
+class CHBNavMapCallBackEvent : public CHBDataEvent<SMapIntersectionMessage> {
+public:
+    static const CHBEventType s_type __asm__("d_09a76514");
+
+    CHBNavMapCallBackEvent(const SMapIntersectionMessage &data);
+    virtual ~CHBNavMapCallBackEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_081e59e8");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_081e5a10");
+
+private:
+    static void deliver(CHBNavMapCallBackEvent *event, CHBEventListener<CHBNavMapCallBackEvent> *listener) __asm__("FUN_081e5af4");
+};
+
+CHBNavMapCallBackEvent::CHBNavMapCallBackEvent(const SMapIntersectionMessage &data) : CHBDataEvent<SMapIntersectionMessage>(data)
+{
+}
+
+CHBNavMapCallBackEvent::~CHBNavMapCallBackEvent()
+{
+}
+
+void *CHBNavMapCallBackEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CHBNavMapCallBackEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CHBNavMapCallBackEvent::deliver(CHBNavMapCallBackEvent *event, CHBEventListener<CHBNavMapCallBackEvent> *listener)
+{
+    listener->onEvent(event);
+}
+
+class SMrdSegmentsMessage {
+public:
+    SMrdSegmentsMessage(const SMrdSegmentsMessage &other);
+    ~SMrdSegmentsMessage();
+
+private:
+    int m_data[13];
+};
+
+extern template class CHBDataEvent<SMrdSegmentsMessage>;
+template CHBDataEvent<SMrdSegmentsMessage>::CHBDataEvent(const SMrdSegmentsMessage &);
+template CHBDataEvent<SMrdSegmentsMessage>::~CHBDataEvent();
+
+class CHBNavMapRouteDisplayCallBackEvent : public CHBDataEvent<SMrdSegmentsMessage> {
+public:
+    static const CHBEventType s_type __asm__("d_09a7655c");
+
+    CHBNavMapRouteDisplayCallBackEvent(const SMrdSegmentsMessage &data);
+    virtual ~CHBNavMapRouteDisplayCallBackEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_081e69c4");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_081e69ec");
+
+private:
+    static void deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBEventListener<CHBNavMapRouteDisplayCallBackEvent> *listener) __asm__("FUN_081e6a24");
+};
+
+CHBNavMapRouteDisplayCallBackEvent::CHBNavMapRouteDisplayCallBackEvent(const SMrdSegmentsMessage &data) : CHBDataEvent<SMrdSegmentsMessage>(data)
+{
+}
+
+CHBNavMapRouteDisplayCallBackEvent::~CHBNavMapRouteDisplayCallBackEvent()
+{
+}
+
+void *CHBNavMapRouteDisplayCallBackEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CHBNavMapRouteDisplayCallBackEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CHBNavMapRouteDisplayCallBackEvent::deliver(CHBNavMapRouteDisplayCallBackEvent *event, CHBEventListener<CHBNavMapRouteDisplayCallBackEvent> *listener)
+{
+    listener->onEvent(event);
+}

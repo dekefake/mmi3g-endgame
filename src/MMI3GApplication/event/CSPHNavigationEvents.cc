@@ -1,0 +1,256 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN21CSPHNavigationRequestC1Ev=0x08717c7c _ZN21CSPHNavigationRequestC1ER14CHBInputStream=0x087186e8 _ZN21CSPHNavigationRequestD1Ev=0x08717abc _ZTV26CSPHNavigationRequestEvent=0x095d80c4 _ZN26CSPHNavigationRequestEventD1Ev=0x08717c4c _ZN26CSPHNavigationRequestEventD0Ev=0x08717c14 _ZN26CSPHNavigationRequestEventC1Eii=0x08717d88 _ZN26CSPHNavigationRequestEventC1ER14CHBInputStream=0x08718808 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN17CatalogAttributesC1Ev=0x08714f58 _ZN17CatalogAttributesC1ERKS_=0x08716e28 _ZN17CatalogAttributesC1ER14CHBInputStream=0x08716b38 _ZN17CatalogAttributesD1Ev=0x08714c6c _ZTV27CSPHNavigationResponseEvent=0x095d805c _ZN27CSPHNavigationResponseEventD1Ev=0x08714f28 _ZN27CSPHNavigationResponseEventD0Ev=0x08714ef0 _ZN27CSPHNavigationResponseEventC1Eiii=0x087151c4 _ZN27CSPHNavigationResponseEventC1ER14CHBInputStream=0x08716db8 _ZN27CSPHNavigationResponseEventC1EiRKS_=0x087176a0 _ZN36CSPHNavigationNotificationAttributesC1Ev=0x08714530 _ZN36CSPHNavigationNotificationAttributesD1Ev=0x0871454a _ZTV12CHBDataEventI36CSPHNavigationNotificationAttributesE=0x095d7fe0 _ZN12CHBDataEventI36CSPHNavigationNotificationAttributesEC2Ev=0x0871455c _ZN12CHBDataEventI36CSPHNavigationNotificationAttributesED2Ev=0x0871458c _ZN12CHBDataEventI36CSPHNavigationNotificationAttributesED1Ev=0x087145e0 _ZN12CHBDataEventI36CSPHNavigationNotificationAttributesED0Ev=0x08714610 _ZTV31CSPHNavigationNotificationEvent=0x095d8010 _ZN31CSPHNavigationNotificationEventC1Ev=0x087145bc _ZN31CSPHNavigationNotificationEventD1Ev=0x0871471c _ZN31CSPHNavigationNotificationEventD0Ev=0x0871473c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN23CSPHNavigationSARequestC1ERKS_=0x090e50b8 _ZN23CSPHNavigationSARequestD1Ev=0x090e4104 _ZTV12CHBDataEventI23CSPHNavigationSARequestE=0x099b22ac _ZN12CHBDataEventI23CSPHNavigationSARequestEC2ERKS0_=0x090e5538 _ZN12CHBDataEventI23CSPHNavigationSARequestED2Ev=0x090e4b84 _ZN12CHBDataEventI23CSPHNavigationSARequestED1Ev=0x090e76b8 _ZN12CHBDataEventI23CSPHNavigationSARequestED0Ev=0x090e76e8 _ZTV24CSPHNavigationSAMsgEvent=0x099b2290 _ZN24CSPHNavigationSAMsgEventC1ERK23CSPHNavigationSARequest=0x090e5570 _ZN24CSPHNavigationSAMsgEventD1Ev=0x090e7ab8 _ZN24CSPHNavigationSAMsgEventD0Ev=0x090e7ad8 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+class CSPHNavigationRequest {
+public:
+    CSPHNavigationRequest();
+    CSPHNavigationRequest(CHBInputStream &stream);
+    ~CSPHNavigationRequest();
+
+private:
+    int m_data[346];
+};
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const CSPHNavigationRequest &request) __asm__("FUN_08718250");
+CHBTraceStream &operator<<(CHBTraceStream &stream, const CSPHNavigationRequest &request) __asm__("FUN_08717db8");
+
+class CSPHNavigationRequestEvent : public CHBServiceRequestEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09cf640c");
+    static const CHBEventCreator s_creator __asm__("d_09cf6400");
+
+    CSPHNavigationRequestEvent(int service, int request);
+    CSPHNavigationRequestEvent(CHBInputStream &stream);
+    virtual ~CSPHNavigationRequestEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_08717a80");
+    virtual const CHBEventCreator &creator() const __asm__("FUN_08717aa8");
+    virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_0871821c");
+    virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_087186b4");
+
+private:
+    CSPHNavigationRequest m_request;
+};
+
+CSPHNavigationRequestEvent::CSPHNavigationRequestEvent(int service, int request)
+    : CHBServiceRequestEvent(service, request)
+{
+}
+
+CSPHNavigationRequestEvent::CSPHNavigationRequestEvent(CHBInputStream &stream)
+    : CHBServiceRequestEvent(stream), m_request(stream)
+{
+}
+
+CSPHNavigationRequestEvent::~CSPHNavigationRequestEvent()
+{
+}
+
+void *CSPHNavigationRequestEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBServiceRequestEvent::cast(type);
+}
+
+const CHBEventCreator &CSPHNavigationRequestEvent::creator() const
+{
+    return s_creator;
+}
+
+CHBTraceStream &CSPHNavigationRequestEvent::print(CHBTraceStream &stream) const
+{
+    CHBServiceRequestEvent::print(stream);
+    stream << m_request;
+    return stream;
+}
+
+CHBOutputStream &CSPHNavigationRequestEvent::write(CHBOutputStream &stream) const
+{
+    CHBServiceRequestEvent::write(stream);
+    stream << m_request;
+    return stream;
+}
+
+class CatalogAttributes {
+public:
+    CatalogAttributes();
+    CatalogAttributes(const CatalogAttributes &other);
+    CatalogAttributes(CHBInputStream &stream);
+    ~CatalogAttributes();
+
+private:
+    int m_data[643];
+};
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const CatalogAttributes &response) __asm__("FUN_087163d4");
+CHBTraceStream &operator<<(CHBTraceStream &stream, const CatalogAttributes &response) __asm__("FUN_087155a8");
+
+class CSPHNavigationResponseEvent : public CHBServiceResponseEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09cf63fc");
+    static const CHBEventCreator s_creator __asm__("d_09cf63f0");
+
+    CSPHNavigationResponseEvent(int proxy, int type, int id);
+    CSPHNavigationResponseEvent(int proxy, const CSPHNavigationResponseEvent &other);
+    CSPHNavigationResponseEvent(CHBInputStream &stream);
+    virtual ~CSPHNavigationResponseEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_08714bc8");
+    virtual const CHBEventCreator &creator() const __asm__("FUN_08714bf0");
+    virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_08715cd8");
+    virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_08716b04");
+
+private:
+    CatalogAttributes m_response;
+};
+
+CSPHNavigationResponseEvent::CSPHNavigationResponseEvent(int proxy, int type, int id)
+    : CHBServiceResponseEvent(proxy, type, id)
+{
+}
+
+CSPHNavigationResponseEvent::CSPHNavigationResponseEvent(int proxy, const CSPHNavigationResponseEvent &other)
+    : CHBServiceResponseEvent(proxy, other), m_response(other.m_response)
+{
+}
+
+CSPHNavigationResponseEvent::CSPHNavigationResponseEvent(CHBInputStream &stream)
+    : CHBServiceResponseEvent(stream), m_response(stream)
+{
+}
+
+CSPHNavigationResponseEvent::~CSPHNavigationResponseEvent()
+{
+}
+
+void *CSPHNavigationResponseEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBServiceResponseEvent::cast(type);
+}
+
+const CHBEventCreator &CSPHNavigationResponseEvent::creator() const
+{
+    return s_creator;
+}
+
+CHBTraceStream &CSPHNavigationResponseEvent::print(CHBTraceStream &stream) const
+{
+    CHBServiceResponseEvent::print(stream);
+    stream << m_response;
+    return stream;
+}
+
+CHBOutputStream &CSPHNavigationResponseEvent::write(CHBOutputStream &stream) const
+{
+    CHBServiceResponseEvent::write(stream);
+    stream << m_response;
+    return stream;
+}
+
+class CSPHNavigationNotificationAttributes {
+public:
+    CSPHNavigationNotificationAttributes();
+    ~CSPHNavigationNotificationAttributes();
+
+private:
+    int m_data[4];
+};
+
+extern template class CHBDataEvent<CSPHNavigationNotificationAttributes>;
+template CHBDataEvent<CSPHNavigationNotificationAttributes>::CHBDataEvent();
+template CHBDataEvent<CSPHNavigationNotificationAttributes>::~CHBDataEvent();
+
+class CSPHNavigationNotificationEvent : public CHBDataEvent<CSPHNavigationNotificationAttributes> {
+public:
+    static const CHBEventType s_type __asm__("d_09cf63ec");
+
+    CSPHNavigationNotificationEvent();
+    virtual ~CSPHNavigationNotificationEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_087147bc");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08714768");
+
+private:
+    static void deliver(CSPHNavigationNotificationEvent *event, CHBEventListener<CSPHNavigationNotificationEvent> *listener) __asm__("FUN_087147a0");
+};
+
+CSPHNavigationNotificationEvent::CSPHNavigationNotificationEvent()
+{
+}
+
+CSPHNavigationNotificationEvent::~CSPHNavigationNotificationEvent()
+{
+}
+
+void *CSPHNavigationNotificationEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBEvent::cast(type);
+}
+
+void CSPHNavigationNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, CHBEvent::s_type, (CHBEventHandler)deliver);
+}
+
+void CSPHNavigationNotificationEvent::deliver(CSPHNavigationNotificationEvent *event, CHBEventListener<CSPHNavigationNotificationEvent> *listener)
+{
+    listener->onEvent(event);
+}
+
+class CSPHNavigationSARequest {
+public:
+    CSPHNavigationSARequest(const CSPHNavigationSARequest &other);
+    ~CSPHNavigationSARequest();
+
+private:
+    int m_data[632];
+};
+
+extern template class CHBDataEvent<CSPHNavigationSARequest>;
+template CHBDataEvent<CSPHNavigationSARequest>::CHBDataEvent(const CSPHNavigationSARequest &);
+template CHBDataEvent<CSPHNavigationSARequest>::~CHBDataEvent();
+
+class CSPHNavigationSAMsgEvent : public CHBDataEvent<CSPHNavigationSARequest> {
+public:
+    static const CHBEventType s_type __asm__("d_09d7f43c");
+
+    CSPHNavigationSAMsgEvent(const CSPHNavigationSARequest &data);
+    virtual ~CSPHNavigationSAMsgEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_090e7b04");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_090e7b2c");
+
+private:
+    static void deliver(CSPHNavigationSAMsgEvent *event, CHBEventListener<CSPHNavigationSAMsgEvent> *listener) __asm__("FUN_090e7b64");
+};
+
+CSPHNavigationSAMsgEvent::CSPHNavigationSAMsgEvent(const CSPHNavigationSARequest &data) : CHBDataEvent<CSPHNavigationSARequest>(data)
+{
+}
+
+CSPHNavigationSAMsgEvent::~CSPHNavigationSAMsgEvent()
+{
+}
+
+void *CSPHNavigationSAMsgEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CSPHNavigationSAMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CSPHNavigationSAMsgEvent::deliver(CSPHNavigationSAMsgEvent *event, CHBEventListener<CSPHNavigationSAMsgEvent> *listener)
+{
+    listener->onEvent(event);
+}

@@ -1,0 +1,52 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZTV12CHBDataEventI29CPhonebookDownloadCtrlFSMDataE=0x099e5a44 _ZN12CHBDataEventI29CPhonebookDownloadCtrlFSMDataEC2ERKS0_=0x0921e2b8 _ZN12CHBDataEventI29CPhonebookDownloadCtrlFSMDataED2Ev=0x0921e2e8 _ZN12CHBDataEventI29CPhonebookDownloadCtrlFSMDataED1Ev=0x0922173c _ZN12CHBDataEventI29CPhonebookDownloadCtrlFSMDataED0Ev=0x0922175c _ZTV30CPhonebookDownloadCtrlFSMEvent=0x099e5a28 _ZN30CPhonebookDownloadCtrlFSMEventC1ERK29CPhonebookDownloadCtrlFSMData=0x0921e308 _ZN30CPhonebookDownloadCtrlFSMEventD1Ev=0x09221814 _ZN30CPhonebookDownloadCtrlFSMEventD0Ev=0x09221834 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+struct CPhonebookDownloadCtrlFSMData {
+    int m_value;
+};
+
+extern template class CHBDataEvent<CPhonebookDownloadCtrlFSMData>;
+template CHBDataEvent<CPhonebookDownloadCtrlFSMData>::CHBDataEvent(const CPhonebookDownloadCtrlFSMData &);
+template CHBDataEvent<CPhonebookDownloadCtrlFSMData>::~CHBDataEvent();
+
+class CPhonebookDownloadCtrlFSMEvent : public CHBDataEvent<CPhonebookDownloadCtrlFSMData> {
+public:
+    static const CHBEventType s_type __asm__("d_09d834fc");
+
+    CPhonebookDownloadCtrlFSMEvent(const CPhonebookDownloadCtrlFSMData &data);
+    virtual ~CPhonebookDownloadCtrlFSMEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_09221860");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_09221888");
+
+private:
+    static void deliver(CPhonebookDownloadCtrlFSMEvent *event, CHBEventListener<CPhonebookDownloadCtrlFSMEvent> *listener) __asm__("FUN_092218c0");
+};
+
+CPhonebookDownloadCtrlFSMEvent::CPhonebookDownloadCtrlFSMEvent(const CPhonebookDownloadCtrlFSMData &data) : CHBDataEvent<CPhonebookDownloadCtrlFSMData>(data)
+{
+}
+
+CPhonebookDownloadCtrlFSMEvent::~CPhonebookDownloadCtrlFSMEvent()
+{
+}
+
+void *CPhonebookDownloadCtrlFSMEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CPhonebookDownloadCtrlFSMEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CPhonebookDownloadCtrlFSMEvent::deliver(CPhonebookDownloadCtrlFSMEvent *event, CHBEventListener<CPhonebookDownloadCtrlFSMEvent> *listener)
+{
+    listener->onEvent(event);
+}

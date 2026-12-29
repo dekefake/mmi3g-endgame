@@ -1,0 +1,52 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZTV12CHBDataEventI18CGExclusiveFSMDataE=0x09491c78 _ZN12CHBDataEventI18CGExclusiveFSMDataEC2ERKS0_=0x083525f0 _ZN12CHBDataEventI18CGExclusiveFSMDataED2Ev=0x08352620 _ZN12CHBDataEventI18CGExclusiveFSMDataED1Ev=0x083549f8 _ZN12CHBDataEventI18CGExclusiveFSMDataED0Ev=0x08354a18 _ZTV19CGExclusiveFSMEvent=0x09491c5c _ZN19CGExclusiveFSMEventC1ERK18CGExclusiveFSMData=0x08352640 _ZN19CGExclusiveFSMEventD1Ev=0x08354ad0 _ZN19CGExclusiveFSMEventD0Ev=0x08354af0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+#include "CHBEvent.h"
+
+#pragma interface
+
+struct CGExclusiveFSMData {
+    int m_value;
+};
+
+extern template class CHBDataEvent<CGExclusiveFSMData>;
+template CHBDataEvent<CGExclusiveFSMData>::CHBDataEvent(const CGExclusiveFSMData &);
+template CHBDataEvent<CGExclusiveFSMData>::~CHBDataEvent();
+
+class CGExclusiveFSMEvent : public CHBDataEvent<CGExclusiveFSMData> {
+public:
+    static const CHBEventType s_type __asm__("d_09cd8ea4");
+
+    CGExclusiveFSMEvent(const CGExclusiveFSMData &data);
+    virtual ~CGExclusiveFSMEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_08354b1c");
+    virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_08354b44");
+
+private:
+    static void deliver(CGExclusiveFSMEvent *event, CHBEventListener<CGExclusiveFSMEvent> *listener) __asm__("FUN_08354b7c");
+};
+
+CGExclusiveFSMEvent::CGExclusiveFSMEvent(const CGExclusiveFSMData &data) : CHBDataEvent<CGExclusiveFSMData>(data)
+{
+}
+
+CGExclusiveFSMEvent::~CGExclusiveFSMEvent()
+{
+}
+
+void *CGExclusiveFSMEvent::cast(const CHBEventType &type)
+{
+    if (&type == &s_type)
+        return this;
+    return CHBInternalEvent::cast(type);
+}
+
+void CGExclusiveFSMEvent::dispatch(CHBEventDispatcher *dispatcher)
+{
+    CHBEvent::dispatch(dispatcher);
+    CHBEvent::dispatch(dispatcher, s_type, (CHBEventHandler)deliver);
+}
+
+void CGExclusiveFSMEvent::deliver(CGExclusiveFSMEvent *event, CHBEventListener<CGExclusiveFSMEvent> *listener)
+{
+    listener->onEvent(event);
+}
