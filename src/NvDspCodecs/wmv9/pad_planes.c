@@ -4,7 +4,7 @@ typedef void PadPlane(int plane, int border_x, int border_y, unsigned width, uns
 
 extern PadPlane fn_807164c0, fn_80716280;
 
-void pad_planes(Wmv9Decoder *restrict decoder, int y, int u, int v, int mode)
+void pad_planes(Wmv9Decoder *decoder, int y, int u, int v, int mode)
 {
     int *unknown = decoder->unknown_4424;
     PadPlane *pad;

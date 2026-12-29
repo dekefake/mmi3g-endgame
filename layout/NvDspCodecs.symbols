@@ -114,6 +114,9 @@
 80719e08 set_picture_size
 8071cb28 fn_8071cb28
 8071cb6c fn_8071cb6c
+807214fc reduce_range
+807215dc copy_doubles
+8072176c copy_rows
 8072567c select_transform_type_vlc
 807256cc select_transform_tables
 8072ca04 chroma_mv_interlaced
