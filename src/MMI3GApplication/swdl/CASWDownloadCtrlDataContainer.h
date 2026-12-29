@@ -626,6 +626,19 @@ public:
     void skipLine(unsigned &position, unsigned size, const char *text) const __asm__("FUN_08674e60");
     CSwdlString endTimeString() const __asm__("FUN_08676bb8");
     const CSwdlStringVector &lameClients() const { return m_lameClients; }
+    int networkState() const __asm__("FUN_08676318");
+    int failedDeviceCount() const __asm__("FUN_08676564");
+    int defaultButton() const __asm__("FUN_08676994");
+    void setSignatureValid(int isValid) __asm__("FUN_08674f1c");
+    void setFinalizeMedium(int medium) __asm__("FUN_08675234");
+    void setAssemblyId(int id) __asm__("FUN_0867ba84");
+    void setUserSwdl(int isActive) __asm__("FUN_0867bf48");
+    void setNadPresent(int isPresent) __asm__("FUN_0867c1f0");
+    void setGpsPresent(int isPresent) __asm__("FUN_0867c230");
+    void setIocBoloVersion(int version) __asm__("FUN_0867ca30");
+    void setIocVersion(int version) __asm__("FUN_0867caac");
+    void setMostState(int state) __asm__("FUN_0867cb28");
+    void setMuBoloMode(int mode) __asm__("FUN_0867cb68");
 
 private:
     CSwdlDeviceAccess m_deviceAccess;
@@ -643,11 +656,22 @@ private:
     unsigned m_metaInfoCrc;
     int m_160[9];
     signed char m_currentDevice;
-    int m_188[30];
+    int m_188[23];
+    int m_failedDeviceCount;
+    int m_1e8[6];
     CSwdlString m_metaInfoPath;
     unsigned short m_signatureStart;
     unsigned m_signatureSize;
-    int m_214[25];
+    int m_networkState;
+    int m_218[3];
+    int m_summaryDeviceNumber;
+    int m_228;
+    int m_defaultButton;
+    int m_230[3];
+    int m_updateMode;
+    int m_areDevicesLogged;
+    int m_isEndRequested;
+    int m_248[12];
     CSwdlString m_mediumDirectory;
     unsigned char m_mediumRetries;
     int m_288[3];
@@ -657,7 +681,11 @@ private:
     CSwdlDeviceVector *m_deviceTable;
     int m_2b0[5];
     CASWDLSvmHistory *m_svmHistory;
-    int m_2c8[5];
+    int m_iocVersion;
+    int m_iocBoloVersion;
+    int m_mostState;
+    int m_boloMode;
+    int m_2d8;
     CSwdlString m_path1;
     CSwdlString m_path2;
     CSwdlString m_path4;
@@ -666,11 +694,19 @@ private:
     int m_338[16];
     CSwdlStringVector m_lameClients;
     CSwdlStringVector m_skippedDevices;
-    int m_3b0[5];
+    int m_3b0;
+    int m_assemblyId;
+    int m_3b8[3];
     CSwdlMuInfo m_muInfo;
-    int m_400[3];
+    int m_400;
+    int m_isUserSwdl;
+    int m_isSignatureValid;
     int m_isReadStopped;
-    int m_410[13];
+    int m_410[3];
+    int m_isNadPresent;
+    int m_isGpsPresent;
+    int m_424[7];
+    int m_finalizeMedium;
     int m_isShuttingDown;
 };
 

@@ -219,6 +219,7 @@ public:
     int count() const { return m_count; }
     int find(const unsigned &id) const __asm__("FUN_08660f50");
     void remove(int first, int last) __asm__("FUN_08662c74");
+    void set(const unsigned &id, const int &value) __asm__("FUN_0866565c");
 
 private:
     int m_count;
@@ -232,6 +233,7 @@ public:
     int count() const { return m_count; }
     int find(const unsigned &id) const __asm__("FUN_086610c8");
     void remove(int i) __asm__("FUN_08662998");
+    void set(const unsigned &id, const int &value) __asm__("FUN_08665968");
 
 private:
     int m_count;
@@ -246,6 +248,7 @@ public:
     const int &valueAt(int i) const __asm__("FUN_0865d49c");
     int find(const unsigned &id) const __asm__("FUN_08660dd8");
     void remove(int i) __asm__("FUN_08662e54");
+    void set(const unsigned &id, const int &value) __asm__("FUN_08665e94");
 
 private:
     int m_count;
@@ -259,6 +262,7 @@ public:
     int count() const { return m_count; }
     int find(const unsigned &id) const __asm__("FUN_08660c6c");
     void remove(int first, int last) __asm__("FUN_08662d64");
+    void set(const unsigned &id, const int &value) __asm__("FUN_08666924");
 
 private:
     int m_count;
@@ -291,6 +295,7 @@ public:
     int set(const unsigned &id, char *const &value) __asm__("FUN_08666370");
     void remove(int i) __asm__("FUN_086628ac");
     void clear() __asm__("FUN_08666690");
+    void replace(const unsigned &id, char *const &value) __asm__("FUN_0866643c");
 
 private:
     int m_count;
@@ -304,6 +309,8 @@ public:
     int count() const { return m_count; }
     int find(const unsigned &id) const __asm__("FUN_08660738");
     void remove(int i) __asm__("FUN_08662ee4");
+    const unsigned &valueAt(int i) const __asm__("FUN_0865d2cc");
+    void set(const unsigned &id, const unsigned &value) __asm__("FUN_08666c30");
 
 private:
     int m_count;
@@ -331,6 +338,9 @@ public:
     CSwdlRequestMap();
     ~CSwdlRequestMap();
     int count() const { return m_count; }
+    const int &valueAt(int i) const __asm__("FUN_0865d244");
+    int find(const unsigned &id) const __asm__("FUN_086605dc");
+    void set(const unsigned &id, const int &value) __asm__("FUN_086681f8");
 
 private:
     int m_count;
@@ -436,7 +446,7 @@ public:
     void removeInstance(unsigned instance) __asm__("FUN_0866222c");
     void removePrevious(unsigned id) __asm__("FUN_0866236c");
     void clearTransfers() __asm__("FUN_08665ba8");
-    void setFlashTimeout(unsigned id, int timeout) __asm__("FUN_08663c48");
+    void setFlashTimeout(unsigned id, unsigned timeout) __asm__("FUN_08663c48");
     char *cache(unsigned id) const __asm__("FUN_0865fe60");
     void setCache(unsigned id, char *cache) __asm__("FUN_086664f0");
     int clientHandle(unsigned id) const __asm__("FUN_0865f4d8");
@@ -447,7 +457,7 @@ public:
     char *clientBuffer(unsigned id) const __asm__("FUN_0865fdf4");
     void setClientBuffer(unsigned id, char *buffer) __asm__("FUN_086664a0");
     int clientSize(unsigned id) const __asm__("FUN_0865f420");
-    void setClientSize(unsigned id, int size) __asm__("FUN_08663d38");
+    void setClientSize(unsigned id, unsigned size) __asm__("FUN_08663d38");
     unsigned requestedSize(unsigned id) const __asm__("FUN_086603a8");
     void setRequestedSize(unsigned id, unsigned short size) __asm__("FUN_086688f0");
     void removeClientHandle(unsigned id) __asm__("FUN_086621d0");
@@ -457,14 +467,14 @@ public:
     void setDownloadError(unsigned id, int error) __asm__("FUN_0866825c");
     void setMode(unsigned id, int mode) __asm__("FUN_08665ef8");
     int readSize(unsigned id) const __asm__("FUN_0865f47c");
-    void setReadSize(unsigned id, int size) __asm__("FUN_08663d88");
+    void setReadSize(unsigned id, unsigned size) __asm__("FUN_08663d88");
     int checksumPosition(unsigned id) const __asm__("FUN_0865f3c4");
-    void setChecksumPosition(unsigned id, int position) __asm__("FUN_08663ce8");
-    void setClientHandle(unsigned id, int handle) __asm__("FUN_08663dd8");
+    void setChecksumPosition(unsigned id, unsigned position) __asm__("FUN_08663ce8");
+    void setClientHandle(unsigned id, unsigned handle) __asm__("FUN_08663dd8");
     void setFileState(unsigned id, int state) __asm__("FUN_08666988");
     void setFileName(unsigned id, const CSwdlString &name) __asm__("FUN_086638f4");
     void setSection(unsigned id, const CSwdlString &section) __asm__("FUN_086638a4");
-    void setErrorCode(unsigned id, int code) __asm__("FUN_08663c98");
+    void setErrorCode(unsigned id, unsigned code) __asm__("FUN_08663c98");
     void setErrorText(unsigned id, const CSwdlString &text) __asm__("FUN_08663854");
     CSwdlString fileName(unsigned id) const __asm__("FUN_0865fa50");
     int blockIndex(unsigned id) const __asm__("FUN_0866077c");
@@ -473,6 +483,8 @@ public:
     int fileSize(unsigned id) const __asm__("FUN_0865f6e4");
     CSwdlString section(unsigned id) const __asm__("FUN_0865f9e4");
     int fileState(unsigned id) const __asm__("FUN_08660cb0");
+    void setCachedSize(unsigned id, unsigned size) __asm__("FUN_08666d34");
+    int errorCode(unsigned id) const __asm__("FUN_0865f2fc");
     void setCachePosition(unsigned id, unsigned position) __asm__("FUN_08666d84");
     void removeCache(unsigned id) __asm__("FUN_086628c4");
     void clearKeepAlives() __asm__("FUN_08663b20");
@@ -482,12 +494,12 @@ public:
     void clearTransfer(unsigned id) __asm__("FUN_086629b0");
     void checkReconnected() __asm__("FUN_08668c14");
     CSwdlString nameAt(int i) const __asm__("FUN_0865cbd8");
-    unsigned idOfHandle(int handle) const __asm__("FUN_0865f5a0");
-    void setFileSize(unsigned id, int size) __asm__("FUN_08663f84");
+    unsigned idOfHandle(unsigned handle) const __asm__("FUN_0865f5a0");
+    void setFileSize(unsigned id, unsigned size) __asm__("FUN_08663f84");
     int blockSize(unsigned id) const __asm__("FUN_0865f5fc");
     int maxBlockSize() const __asm__("FUN_0865bc3c");
     CSwdlString filePath(unsigned id) const __asm__("FUN_0865fb78");
-    void setHandle(int handle, unsigned id) __asm__("FUN_08663e78");
+    void setHandle(unsigned handle, unsigned id) __asm__("FUN_08663e78");
     CSwdlString name(unsigned id) const __asm__("FUN_086614e4");
     void removeAvailable(unsigned id) __asm__("FUN_08662a9c");
     void setFile(unsigned id, const CSwdlString &name, const CSwdlString &path) __asm__("FUN_086641ec");

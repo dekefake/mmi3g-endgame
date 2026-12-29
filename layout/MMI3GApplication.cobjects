@@ -3608,13 +3608,10 @@ split src/MMI3GApplication/av47/F40.cc
 split src/MMI3GApplication/av47/F41.cc
 split src/MMI3GApplication/av47/F42.cc
 split src/MMI3GApplication/av47/F43.cc
-split src/MMI3GApplication/av47/F44.cc
 split src/MMI3GApplication/av47/F45.cc
-split src/MMI3GApplication/av47/F46.cc
 split src/MMI3GApplication/av47/F47.cc
 split src/MMI3GApplication/av47/F48.cc
 split src/MMI3GApplication/av47/F49.cc
-split src/MMI3GApplication/av47/F50.cc
 split src/MMI3GApplication/av47/F51.cc
 split src/MMI3GApplication/av47/F52.cc
 split src/MMI3GApplication/av47/F53.cc
@@ -10213,6 +10210,7 @@ split src/MMI3GApplication/swdl/CASWDLCurrentDevices_set.cc
 split src/MMI3GApplication/swdl/CASWDLCurrentDevices_setHardware.cc
 split src/MMI3GApplication/swdl/CASWDLCurrentDevices_unlocks.cc
 split src/MMI3GApplication/swdl/CASWDLCurrentDevices_userInfo.cc
+split src/MMI3GApplication/swdl/CASWDLCurrentDevices_values.cc
 split src/MMI3GApplication/swdl/CACtrlSoftwareDownload.cc
 split src/MMI3GApplication/swdl/CACtrlSoftwareDownload_devices.cc
 split src/MMI3GApplication/swdl/CACtrlSoftwareDownload_files.cc
@@ -10240,6 +10238,7 @@ split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_text.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_devices.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_open.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_updatePhase.cc
+split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_values.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_checksum.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_metaInfoChecksum.cc
 split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainer_muInfoFlash.cc
