@@ -24,7 +24,13 @@
 093bcfc0 src/MMI3GApplication/swdl/ipcDevice.c .rodata=09a26b04
 093a94bc src/MMI3GApplication/diag/CRBDiagConfigurator_load.cc .rodata=09a24bdc
 split src/MMI3GApplication/leaf/calls.cc
-split src/MMI3GApplication/leaf/fields.cc
+split src/MMI3GApplication/nav/CNavRoadPosition_ctor.cc
+split src/MMI3GApplication/nav/CGtmFileReader_ctor.cc
+split src/MMI3GApplication/nav/navDisplayStatus.cc
+split src/MMI3GApplication/mme/CGMmeRipReqData_copy.cc
+split src/MMI3GApplication/profilemanager/CProfileManagerCommandHandler_presCtrl.cc
+split src/MMI3GApplication/nav/dbmBlockPlace.cc
+split src/MMI3GApplication/nav/CRussianNumber_reset.cc
 split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
 split src/MMI3GApplication/leaf/goto_nosib.cc
@@ -4079,7 +4085,7 @@ split src/MMI3GApplication/dsi/CDSIMsgChannelThread.cc
 split src/MMI3GApplication/dsi/CDSISocketChannel.cc
 split src/MMI3GApplication/dsi/CDSIShellSA.cc
 split src/MMI3GApplication/dsi/CHmiDSIController_destructor.cc
-split src/MMI3GApplication/leaf/hand/sc.cc
+split src/MMI3GApplication/mme/CSGMmeBrowseResponse_copy.cc
 split src/MMI3GApplication/gcf/CGcfMessage.cc
 split src/MMI3GApplication/gcf/CGcfApiBase.cc
 split src/MMI3GApplication/gcf/CGScpApi.cc
