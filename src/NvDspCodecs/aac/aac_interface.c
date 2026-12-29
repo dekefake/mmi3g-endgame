@@ -98,7 +98,7 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         if (status->size == sizeof(AacExtendedStatus)) {
             ((AacExtendedStatus *)status)->unknown_184 = object->instance.config.unknown_40[4];
             ((AacExtendedStatus *)status)->unknown_180 = object->instance.config.unknown_40[3];
-            ((AacExtendedStatus *)status)->unknown_176 = object->instance.config.unknown_288[0];
+            ((AacExtendedStatus *)status)->unknown_176 = object->instance.config.channel_mask;
         }
         break;
     case XDM_SETPARAMS:

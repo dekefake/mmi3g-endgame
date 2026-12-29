@@ -104,8 +104,10 @@ typedef struct {
     int channels;
     int program_present;
     AacProgramConfig program;
-    int element_types[6];
-    int unknown_288[3];
+    int element_types[3];
+    int element_channels[3];
+    int channel_mask;
+    int element_tags[2];
 } AacConfig;
 
 typedef struct {
@@ -215,6 +217,7 @@ extern const char aac_filterbank_tables[9704];
 extern const AacReservedTable var_8098d798;
 
 int aac_state_size(int channels);
+int aac_channel_mask(AacConfig *config);
 int aac_check_handle(IALG_Handle handle);
 void aac_attach_tables(AacObject *object, const IALG_MemRec *records);
 void aac_detach_tables(const AacObject *object, IALG_MemRec *records);

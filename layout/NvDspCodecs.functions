@@ -947,6 +947,7 @@
 80988804 98 src/NvDspCodecs/aac/aac_element.c .text=_aac_decode_single_channel 4.32 -o2 -ml3 -mt -ms2
 8098889c 1e4 src/NvDspCodecs/aac/aac_element.c .text=_aac_read_channel_pair 4.32 -o2 -ml3 -mt -ms2
 80988a80 204 src/NvDspCodecs/aac/aac_element.c .gap=_aac_decode_channel_pair 4.32 -o2 -ml3 -mt -ms2
+80989040 1e8 src/NvDspCodecs/aac/aac_channel_mask.c .text 4.32 -o2 -ml3 -mt -ms2
 80989240 cc src/NvDspCodecs/aac/aac_data_stream.c .text 4.32 -o2 -ml3 -mt -ms2
 80989320 68 src/NvDspCodecs/aac/aac_byte_align.c .text 4.32 -o2 -ml3 -mt -ms2
 8098f4e0 d4 src/NvDspCodecs/h264/motion_copy.c .text 4.32 -o2 -ml3 -mt -mi10

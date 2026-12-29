@@ -1883,6 +1883,7 @@
 80988804 aac_decode_single_channel
 8098889c aac_read_channel_pair
 80988a80 aac_decode_channel_pair
+80989040 aac_channel_mask
 80989240 aac_skip_data_stream
 80989320 aac_byte_align
 80989400 aac_section_tables
