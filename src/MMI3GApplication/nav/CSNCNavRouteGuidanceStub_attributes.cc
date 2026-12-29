@@ -40,6 +40,10 @@ public:
     void set360(int value) __asm__("FUN_08e51b30");
     void set358(unsigned char value) __asm__("FUN_08e51b6c");
     void set356(unsigned short value) __asm__("FUN_08e51ba8");
+    void setSignpost(const CNavValue8e33658 &value) __asm__("FUN_08e51c14");
+    void setNextManeuverTrigger(const CNavValue81cfbfe &value) __asm__("FUN_08e51c44");
+    void setNextManeuverDescriptorAudiD3(const CNavValue81cfeb8 &value) __asm__("FUN_08e51c74");
+    void setDistanceToNextManeuver(const CNavValue81cfb9c &value) __asm__("FUN_08e51dbc");
     void notify(unsigned id) __asm__("FUN_08e512dc");
 
 private:
@@ -299,4 +303,28 @@ void CSNCNavRouteGuidanceStub::set356(unsigned short value)
         return;
     m_356 = value;
     notify(0xc000000a);
+}
+
+void CSNCNavRouteGuidanceStub::setSignpost(const CNavValue8e33658 &value)
+{
+    m_216 = value;
+    notify(0xc0000008);
+}
+
+void CSNCNavRouteGuidanceStub::setNextManeuverTrigger(const CNavValue81cfbfe &value)
+{
+    m_212 = value;
+    notify(0xc0000007);
+}
+
+void CSNCNavRouteGuidanceStub::setNextManeuverDescriptorAudiD3(const CNavValue81cfeb8 &value)
+{
+    m_184 = value;
+    notify(0xc0000012);
+}
+
+void CSNCNavRouteGuidanceStub::setDistanceToNextManeuver(const CNavValue81cfb9c &value)
+{
+    m_108 = value;
+    notify(0xc0000000);
 }
