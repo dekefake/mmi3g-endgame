@@ -40,3 +40,11 @@ unsigned roundedLongRoot(long long value)
         root++;
     return root;
 }
+
+void openSensorQueue() __asm__("FUN_09382fc4");
+void initSensorBuffer() __asm__("FUN_09382ffc");
+
+void initSensorBuffer()
+{
+    openSensorQueue();
+}

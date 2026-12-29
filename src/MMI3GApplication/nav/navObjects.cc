@@ -453,3 +453,21 @@ CSensorDataReader::~CSensorDataReader()
 CSensorDataWriter::~CSensorDataWriter()
 {
 }
+
+const char **hbGetAppTableC(unsigned *) __asm__("FUN_0804d8a8");
+const char **hbThreadNames(unsigned *count) __asm__("FUN_080529e0");
+
+const char **hbThreadNames(unsigned *count)
+{
+    return hbGetAppTableC(count);
+}
+
+struct CHBThreadConfiguration;
+
+const CHBThreadConfiguration *hbFindThread(const char *) __asm__("FUN_080506ec");
+const CHBThreadConfiguration *hbThreadConfiguration(const char *name) __asm__("FUN_080529f4");
+
+const CHBThreadConfiguration *hbThreadConfiguration(const char *name)
+{
+    return hbFindThread(name);
+}

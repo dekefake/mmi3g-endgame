@@ -5,15 +5,6 @@ public:
     int invoke(int b, int c, int d) __asm__("FUN_092a48d4");
 };
 
-class CGGRCaptureListMember72Part {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0936d28c");
-};
-
-extern CGGRCaptureListMember72Part g_CMapviewerService_9 __asm__("d_09d8c108");
-
-extern CGGRCaptureListMember72Part g_CMapviewerService_9 __asm__("d_09d8c108");
-
 class CGGRCaptureListMember72 : public CGGRCaptureListMember72Base {
 public:
     int call(int unused, int c, int d) __asm__("FUN_092a48f8");

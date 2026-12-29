@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0825e4c4");
 };
 
-class CNavcoreBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e8401c");
-};
-
-class CNavcoreForwarder_2 : public CNavcoreBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e84340");
-};
-
 class CJobSemaphore {
 public:
     void post() __asm__("FUN_08e85ad8");
@@ -70,26 +60,6 @@ public:
     void forward() __asm__("FUN_08e88454");
 };
 
-class CNavcoreBase_9 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_080836a4");
-};
-
-class CNavcoreForwarder_9 : public CNavcoreBase_9 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e88658");
-};
-
-class CNavcoreBase_10 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e94f8c");
-};
-
-class CNavcoreForwarder_10 : public CNavcoreBase_10 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e8c450");
-};
-
 class CNavcoreBase_11 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08e94fbc");
@@ -102,11 +72,6 @@ public:
 int CNavcoreForwarder::forward(int b, int c, int d)
 {
     return CNavcoreBase::call(b, c, d);
-}
-
-int CNavcoreForwarder_2::forward(int b, int c, int d)
-{
-    return CNavcoreBase_2::call(b, c, d);
 }
 
 void CNavcoreForwarder_3::forward()
@@ -132,16 +97,6 @@ int CNavcoreForwarder_7::forward(int b, int c, int d)
 void CNavcoreForwarder_8::forward()
 {
     release();
-}
-
-int CNavcoreForwarder_9::forward(int b, int c, int d)
-{
-    return CNavcoreBase_9::call(b, c, d);
-}
-
-int CNavcoreForwarder_10::forward(int b, int c, int d)
-{
-    return CNavcoreBase_10::call(b, c, d);
 }
 
 int CNavcoreForwarder_11::forward(int b, int c, int d)

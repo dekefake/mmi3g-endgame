@@ -443,3 +443,15 @@ void traceAddrFlags(SAddrList *list)
         }
     }
 }
+
+struct SLdwOwner {
+    char m_unused0[56];
+    int m_56;
+};
+
+int ldwIsValid(SLdwOwner *self) __asm__("FUN_0885a444");
+
+int ldwIsValid(SLdwOwner *self)
+{
+    return self->m_56;
+}

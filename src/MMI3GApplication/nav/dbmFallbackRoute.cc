@@ -195,3 +195,17 @@ int removeOffRoute(const SFallbackRoute *route, int level)
         setDatabaseEvent(1);
     return size;
 }
+
+int feTableSize(int count) __asm__("FUN_08ebe8b8");
+
+int feTableSize(int count)
+{
+    return count;
+}
+
+int getFallbackLevelCount() __asm__("FUN_08ebec54");
+
+int getFallbackLevelCount()
+{
+    return 5;
+}

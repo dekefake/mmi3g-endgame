@@ -12,66 +12,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08477f8c");
 };
 
-class CSGPersistencyClientProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_085277d0");
-};
-
-class CTunerWrap_2 : public CSGPersistencyClientProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08527820");
-};
-
-class CSPHSDARSTunerProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_0871b728");
-};
-
-class CTunerWrap_3 : public CSPHSDARSTunerProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_0871b7f0");
-};
-
-class CSGAMFMTunerEngineeringProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_08fae20c");
-};
-
-class CTunerWrap_4 : public CSGAMFMTunerEngineeringProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08fae25c");
-};
-
-class CSGAMFMTunerProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_08faeee0");
-};
-
-class CTunerWrap_5 : public CSGAMFMTunerProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08faef30");
-};
-
-class CSPHMlDeviceInfoProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_09081bf4");
-};
-
-class CTunerWrap_6 : public CSPHMlDeviceInfoProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_09081c44");
-};
-
-class CSPHUsbDeviceInfoProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_090826b0");
-};
-
-class CTunerWrap_7 : public CSPHUsbDeviceInfoProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_09082700");
-};
-
 class CTunerService_2 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0918a98c");
@@ -92,36 +32,6 @@ int wrapTuner(int unused, int b, int c, int d)
 int CTunerWrap::call(int unused, int c, int d)
 {
     return CSGTVHI01Proxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_2::call(int unused, int c, int d)
-{
-    return CSGPersistencyClientProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_3::call(int unused, int c, int d)
-{
-    return CSPHSDARSTunerProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_4::call(int unused, int c, int d)
-{
-    return CSGAMFMTunerEngineeringProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_5::call(int unused, int c, int d)
-{
-    return CSGAMFMTunerProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_6::call(int unused, int c, int d)
-{
-    return CSPHMlDeviceInfoProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_7::call(int unused, int c, int d)
-{
-    return CSPHUsbDeviceInfoProxy::releaseProxy(0, c, d);
 }
 
 int applyCTunerService_2(int stream, CTunerService_2 *obj, int c, int d)

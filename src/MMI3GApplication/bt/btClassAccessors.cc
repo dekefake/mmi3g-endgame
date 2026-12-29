@@ -137,19 +137,7 @@ public:
 
 class SBtData_9 {
 public:
-    int value() const __asm__("FUN_0897a540");
-    int value_2() const __asm__("FUN_0897a554");
-    int value_3() const __asm__("FUN_0897a564");
-    int value_4() const __asm__("FUN_0897a5c0");
-    int value_5() const __asm__("FUN_0897a634");
-    int value_6() const __asm__("FUN_0897a682");
-    int value_7() const __asm__("FUN_0897a774");
-    int value_8() const __asm__("FUN_0897a7c4");
-    int value_9() const __asm__("FUN_0897a7ec");
-    int value_10() const __asm__("FUN_0897a814");
-    int value_11() const __asm__("FUN_0897a83c");
     int value_12() const __asm__("FUN_0897a864");
-    int value_13() const __asm__("FUN_0897a88c");
 };
 
 class SBtData_10 {
@@ -415,67 +403,7 @@ void E088a3780::noop_2()
 {
 }
 
-int SBtData_9::value() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_2() const
-{
-    return 17;
-}
-
-int SBtData_9::value_3() const
-{
-    return 4;
-}
-
-int SBtData_9::value_4() const
-{
-    return 4;
-}
-
-int SBtData_9::value_5() const
-{
-    return 2;
-}
-
-int SBtData_9::value_6() const
-{
-    return 13;
-}
-
-int SBtData_9::value_7() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_8() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_9() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_10() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_11() const
-{
-    return 60000;
-}
-
 int SBtData_9::value_12() const
-{
-    return 60000;
-}
-
-int SBtData_9::value_13() const
 {
     return 60000;
 }

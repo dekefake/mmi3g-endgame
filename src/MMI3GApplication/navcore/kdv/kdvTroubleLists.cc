@@ -86,3 +86,9 @@ int countTrouble(unsigned list, int twid)
             count++;
     return count;
 }
+
+void moveTroubleLists(SKdvData *data) __asm__("FUN_08ed1e20");
+
+void moveTroubleLists(SKdvData *data)
+{
+}

@@ -109,3 +109,23 @@ int currentLengthAfter(SKdvWayPos *pos, WayCheck check)
     CKdvMetaArrayPos position(subArrayPool(), pos->m_way->m_lengths, pos->m_place);
     return lengthAfter(&position, pos);
 }
+
+struct WayWalk;
+
+void seekReverseWalk(WayWalk *, int) __asm__("FUN_08ecccc0");
+void rewindWalk(WayWalk *walk) __asm__("FUN_08ecccdc");
+
+void rewindWalk(WayWalk *walk)
+{
+    seekReverseWalk(walk, -1);
+}
+
+struct SCorridorWay;
+
+void seekWay(SCorridorWay *, int) __asm__("FUN_08ecccf4");
+void rewindWay(SCorridorWay *way) __asm__("FUN_08eccd10");
+
+void rewindWay(SCorridorWay *way)
+{
+    seekWay(way, -1);
+}

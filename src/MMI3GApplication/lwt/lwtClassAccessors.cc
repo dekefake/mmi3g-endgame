@@ -27,21 +27,6 @@ private:
     int m_4;
 };
 
-class CLwtInterface_2 {
-public:
-    void noop() __asm__("FUN_08f06504");
-    void reset4() __asm__("FUN_08f065d4");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
-class CLwtInterface_3 {
-public:
-    void noop() __asm__("FUN_08f06512");
-};
-
 class CLwtCacheEntry {
 public:
     void *addr8() __asm__("FUN_08f06904");
@@ -220,16 +205,6 @@ private:
     int m_4;
 };
 
-class SLwtData_8 {
-public:
-    int value() const __asm__("FUN_08f1e68c");
-
-private:
-    int m_pad0[1120];
-    int m_4480;
-    int m_4484;
-};
-
 class CLwtNameListQuery {
 public:
     int get8() const __asm__("FUN_08f1e720");
@@ -384,19 +359,6 @@ void CLwtInterface::reset4()
     m_4 = 0;
 }
 
-void CLwtInterface_2::noop()
-{
-}
-
-void CLwtInterface_2::reset4()
-{
-    m_4 = 0;
-}
-
-void CLwtInterface_3::noop()
-{
-}
-
 void *CLwtCacheEntry::addr8()
 {
     return &m_8;
@@ -534,11 +496,6 @@ void CLwtPoiSearchManager::set892(int value)
 int CLwtEntryDetailBase::get4() const
 {
     return m_4;
-}
-
-int SLwtData_8::value() const
-{
-    return 0;
 }
 
 int CLwtNameListQuery::get8() const

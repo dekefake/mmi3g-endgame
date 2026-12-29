@@ -167,3 +167,11 @@ unsigned xacSearchPoiNameAndType(int type, int kind, int group, const char *name
     xacUnlock(g_nameTypeLock, 1269);
     return XAC_NO_NAME;
 }
+
+int readFullName(unsigned, char *) __asm__("FUN_08279de8");
+int readPoiText(unsigned poi, char *text) __asm__("FUN_08283f84");
+
+int readPoiText(unsigned poi, char *text)
+{
+    return readFullName(poi, text);
+}

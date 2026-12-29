@@ -27,3 +27,10 @@ void readMatchedPosition(SNavPosition *position, const SotMatchMessage *match)
     if (match->m_usage == 1)
         position->m_flags |= 8;
 }
+
+int getSotSize() __asm__("FUN_08f3e544");
+
+int getSotSize()
+{
+    return 827936;
+}

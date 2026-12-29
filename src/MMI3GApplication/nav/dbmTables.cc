@@ -94,3 +94,10 @@ void freeTables(const STmcPriorityList *list, int parts)
     if (freeUnlistedTables(list, getBorderTables(), parts == -1 ? -1 : PART_BORDERS) < 0)
         navTrace(xacTraceChannel, dbmRemoveDynTmcTablesText3, -1, 836);
 }
+
+int getTableMemorySize() __asm__("FUN_08eaaeac");
+
+int getTableMemorySize()
+{
+    return 4718592;
+}

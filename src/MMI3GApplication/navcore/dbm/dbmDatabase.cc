@@ -216,3 +216,10 @@ int closeDatabase(int level)
     checkMemory(0, 0);
     return 0;
 }
+
+int openDatabase() __asm__("FUN_08ec0e3c");
+
+int openDatabase()
+{
+    return 0;
+}

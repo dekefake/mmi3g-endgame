@@ -169,3 +169,16 @@ int tmcHasVisibleEvent(const STmcMessageData *message)
     }
     return 0;
 }
+
+int tmcRequestDump() __asm__("FUN_08264acc");
+
+int tmcRequestDump()
+{
+    return 0;
+}
+
+void tmcFlushRoute() __asm__("FUN_08264adc");
+
+void tmcFlushRoute()
+{
+}

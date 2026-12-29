@@ -172,3 +172,10 @@ int mostFindLink(char *search, int *way, int *distance)
     }
     return 0;
 }
+
+void mostInitNameSearch(SMostPointSearch *) __asm__("FUN_08ef289c");
+
+void initPointSearch(SMostPointSearch *search)
+{
+    mostInitNameSearch(search);
+}

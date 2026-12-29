@@ -585,3 +585,8 @@ int twidsOfNames(int targetNumber, int number, const SKdvPoint *position)
     kdvChanged();
     return -1;
 }
+
+void addVector(STwidSort *sort, const SKdvTwidInfo *info)
+{
+    addVectorOfSide(sort, info, 0);
+}

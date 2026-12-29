@@ -106,3 +106,11 @@ void nalOnError(int error)
         break;
     }
 }
+
+void nalServiceNeeded() __asm__("FUN_09371818");
+void nalOnReady() __asm__("FUN_093733c8");
+
+void nalOnReady()
+{
+    nalServiceNeeded();
+}

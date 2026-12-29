@@ -184,3 +184,10 @@ int mapHeading(int heading)
         heading += 360;
     return heading;
 }
+
+int hasSpecialCriterion() __asm__("FUN_08ef6fe4");
+
+int hasSpecialCriterion()
+{
+    return 0;
+}

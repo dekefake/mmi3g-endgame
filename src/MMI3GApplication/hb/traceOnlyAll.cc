@@ -1120,3 +1120,15 @@ void trace09307414()
 {
     CHBTrace trace(&info09307414);
 }
+
+void mostEventHandler7() __asm__("FUN_08de4b94");
+
+void mostEventHandler7()
+{
+}
+
+void mostEventHandler8() __asm__("FUN_08de4ba2");
+
+void mostEventHandler8()
+{
+}

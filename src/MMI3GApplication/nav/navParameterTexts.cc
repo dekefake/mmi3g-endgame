@@ -128,3 +128,21 @@ int scanRect(SMostRect *rect, const char *text)
     int *values = (int *)rect;
     return scanText(text, "%ld %ld %ld %ld", values, values + 1, values + 2, values + 3) == 4;
 }
+
+struct CShortEnumPayload;
+
+int getShortEnumType(const CShortEnumPayload *value) __asm__("FUN_08ea011c");
+
+int getShortEnumType(const CShortEnumPayload *value)
+{
+    return 21;
+}
+
+struct CSignedBytePayload;
+
+int getSignedByteType(const CSignedBytePayload *value) __asm__("FUN_08ea023c");
+
+int getSignedByteType(const CSignedBytePayload *value)
+{
+    return 16;
+}

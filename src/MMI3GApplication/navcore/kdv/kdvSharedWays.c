@@ -111,3 +111,10 @@ int readRegionCapitals(void *capitals)
         return readRegionCapital(capitals, 1);
     return 0;
 }
+
+int setPassedVias(int vias) __asm__("FUN_08ed09e4");
+
+int setPassedVias(int vias)
+{
+    return -123;
+}

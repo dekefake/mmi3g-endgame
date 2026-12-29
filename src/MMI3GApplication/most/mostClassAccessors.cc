@@ -139,7 +139,6 @@ private:
 class SMostData_4 {
 public:
     void *addr12976() __asm__("FUN_081a8c04");
-    void *addr14044() __asm__("FUN_081a8c2c");
 
 private:
     int m_pad0[767];
@@ -506,12 +505,6 @@ public:
     void noop() __asm__("FUN_08c8271e");
 };
 
-class SMostData_16 {
-public:
-    void noop() __asm__("FUN_08de4b94");
-    void noop_2() __asm__("FUN_08de4ba2");
-};
-
 class CHBSyncRoutingNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08de83ba");
@@ -872,11 +865,6 @@ void *SMostData_4::addr12976()
     return &m_12976;
 }
 
-void *SMostData_4::addr14044()
-{
-    return &m_14044;
-}
-
 int CAmplifierPropertyd19::value() const
 {
     return 1;
@@ -1105,14 +1093,6 @@ void CDestroyRequestsBaseBase::noop()
 }
 
 void CCreateArrayWindowRequestsBaseBase::noop()
-{
-}
-
-void SMostData_16::noop()
-{
-}
-
-void SMostData_16::noop_2()
 {
 }
 
