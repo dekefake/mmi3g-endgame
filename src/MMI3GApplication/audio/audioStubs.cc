@@ -1,0 +1,23 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CSGAudioManagementBaseD1Ev=0x0838f428 _ZN22CSGAudioManagementBaseD0Ev=0x0838f378 _ZN22CSGAudioManagementBaseD2Ev=0x0838f4d0 _ZTV22CSGAudioManagementBase=0x094e7438 _ZN20CSGDriveControlStub1D1Ev=0x0844b870 _ZN20CSGDriveControlStub1D0Ev=0x0844b7e0 _ZN20CSGDriveControlStub1D2Ev=0x0844b8f8 _ZTV20CSGDriveControlStub1=0x0951b868 _ZN19CSPHNavDiagInfoStubD1Ev=0x09068ca4 _ZN19CSPHNavDiagInfoStubD0Ev=0x09068cc4 _ZN19CSPHNavDiagInfoStubD2Ev=0x09068c84 _ZTV19CSPHNavDiagInfoStub=0x0998b998 _ZN11CSPHTmcStubD1Ev=0x0906a344 _ZN11CSPHTmcStubD0Ev=0x0906a378 _ZN11CSPHTmcStubD2Ev=0x0906a310 _ZTV11CSPHTmcStub=0x0998bb8c _ZN13CSPHSoundStubD1Ev=0x091aadf0 _ZN13CSPHSoundStubD0Ev=0x091aaf5c _ZN13CSPHSoundStubD2Ev=0x091aac84 _ZTV13CSPHSoundStub=0x099d96f8 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN15CForegroundDataD1Ev=0x0838eaa8 _ZN11CVolumeDataD1Ev=0x0838e8da _ZN11CTrebleDataD1Ev=0x0838e92a _ZN9CBassDataD1Ev=0x0838e97a _ZN12CBalanceDataD1Ev=0x0838e9ca _ZN10CFaderDataD1Ev=0x0838ea1a _ZN13CSurroundDataD1Ev=0x0838ea62 _ZN14CEntSourceListD1Ev=0x0838bdfc _ZN17CDriveInformationD1Ev=0x08f6fbb8 _ZN11CPickupInfoD1Ev=0x08f6ff48 _ZN15CSlotStatusListD1Ev=0x0844b764 _ZN12SDriveStatusD1Ev=0x08f6f8d8 _ZN12CLoaderStateD1Ev=0x08f70084 _ZN13CSlotNameListD1Ev=0x0844b78c _ZN9CHBStringD1Ev=0x08077774 _ZN9LowerInfoD1Ev=0x091a9f68 _ZN14CSoundPositionD1Ev=0x091a9fc0 _ZN10TrebleInfoD1Ev=0x091aa004 _ZN8BassInfoD1Ev=0x091aa048 _ZN11BalanceInfoD1Ev=0x091aa08c _ZN9FaderInfoD1Ev=0x091aa0d0 _ZN13SubwooferInfoD1Ev=0x091aa114 _ZN14AudioPilotInfoD1Ev=0x091aa158 _ZN17SurroundLevelInfoD1Ev=0x091aa19c _ZN10VolumeInfoD1Ev=0x091aa1e0 _ZN12SoundSetInfoD1Ev=0x091aa21e _ZN19InputGainOffsetInfoD1Ev=0x091aa262 _ZN9RangeInfoD1Ev=0x091aa2bc _ZN16SoundSetListInfoD1Ev=0x091aa336 _ZN8SinkInfoD1Ev=0x091aa3a8 */
+#include "audioStubs.h"
+
+CSGAudioManagementBase::~CSGAudioManagementBase()
+{
+}
+
+CSGDriveControlStub1::~CSGDriveControlStub1()
+{
+}
+
+CSPHNavDiagInfoStub::~CSPHNavDiagInfoStub()
+{
+}
+
+CSPHTmcStub::~CSPHTmcStub()
+{
+}
+
+CSPHSoundStub::~CSPHSoundStub()
+{
+}

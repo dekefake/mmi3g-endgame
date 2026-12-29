@@ -1,0 +1,39 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN30CNavExDeviceWPNavigationClientD1Ev=0x08e20564 _ZN30CNavExDeviceWPNavigationClientD0Ev=0x08e20660 _ZTV30CNavExDeviceWPNavigationClient=0x09861f28 _ZN33CNavExDeviceTrailManagementClientD1Ev=0x08e21030 _ZN33CNavExDeviceTrailManagementClientD0Ev=0x08e2112c _ZTV33CNavExDeviceTrailManagementClient=0x098627cc _ZN31CNavExDeviceStatusControlClientD1Ev=0x08e21f90 _ZN31CNavExDeviceStatusControlClientD0Ev=0x08e2208c _ZTV31CNavExDeviceStatusControlClient=0x09862e2c _ZN30CNavExDeviceSpeechOutputClientD1Ev=0x08e22870 _ZN30CNavExDeviceSpeechOutputClientD0Ev=0x08e2296c _ZTV30CNavExDeviceSpeechOutputClient=0x098635c4 _ZN31CNavExDeviceRouteGuidanceClientD1Ev=0x08e22d14 _ZN31CNavExDeviceRouteGuidanceClientD0Ev=0x08e22e10 _ZTV31CNavExDeviceRouteGuidanceClient=0x09863864 _ZN23CNavExDeviceRouteClientD1Ev=0x08e2394c _ZN23CNavExDeviceRouteClientD0Ev=0x08e23a48 _ZTV23CNavExDeviceRouteClient=0x098639ec _ZN29CNavExDevicePositioningClientD1Ev=0x08e2449c _ZN29CNavExDevicePositioningClientD0Ev=0x08e24598 _ZTV29CNavExDevicePositioningClient=0x09864088 _ZN33CNavExDeviceMapRouteDisplayClientD1Ev=0x08e24930 _ZN33CNavExDeviceMapRouteDisplayClientD0Ev=0x08e24a2c _ZTV33CNavExDeviceMapRouteDisplayClient=0x098641ac _ZN31CNavExDeviceLocationInputClientD1Ev=0x08e26104 _ZN31CNavExDeviceLocationInputClientD0Ev=0x08e26200 _ZTV31CNavExDeviceLocationInputClient=0x09864450 _ZN19CNavEventStatisticsD2Ev=0x09374ac8 */
+#include "navEventStatistics.h"
+
+CNavExDeviceWPNavigationClient::~CNavExDeviceWPNavigationClient()
+{
+}
+
+CNavExDeviceTrailManagementClient::~CNavExDeviceTrailManagementClient()
+{
+}
+
+CNavExDeviceStatusControlClient::~CNavExDeviceStatusControlClient()
+{
+}
+
+CNavExDeviceSpeechOutputClient::~CNavExDeviceSpeechOutputClient()
+{
+}
+
+CNavExDeviceRouteGuidanceClient::~CNavExDeviceRouteGuidanceClient()
+{
+}
+
+CNavExDeviceRouteClient::~CNavExDeviceRouteClient()
+{
+}
+
+CNavExDevicePositioningClient::~CNavExDevicePositioningClient()
+{
+}
+
+CNavExDeviceMapRouteDisplayClient::~CNavExDeviceMapRouteDisplayClient()
+{
+}
+
+CNavExDeviceLocationInputClient::~CNavExDeviceLocationInputClient()
+{
+}
