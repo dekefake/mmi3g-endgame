@@ -1,45 +1,55 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-int fa089b9834(char *) __asm__("FUN_0836a740");
-int fb089b9834(char *, char *) __asm__("FUN_089b97e8");
-void fc089b9834(char *, char *) __asm__("FUN_089b95b4");
-int fd089b9834(char *, char *) __asm__("FUN_089b9804");
-void fe089b9834(char *) __asm__("FUN_089b9614");
-typedef void (*V089b9834)(char *);
-typedef void (*W089b9834)(char *, char *, short *, char *);
+class L089b9834 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void v2();
+    virtual void v3(signed char *p, short *q, char *r);
+    virtual void vf4();
+    virtual void v5();
+    virtual void vf6();
+    virtual void v7();
+};
 
-void f089b9834(char *self, char *a, short *b, char *c) __asm__("FUN_089b9834");
-void f089b9834(char *self, char *a, short *b, char *c)
+int cmp089b9834(char *k, signed char *p, short *q) __asm__("FUN_0836a740");
+int cp089b9834(char *r, char *k) __asm__("FUN_089b97e8");
+void mk089b9834(char *tmp, char *self) __asm__("FUN_089b95b4");
+char *as089b9834(char *k, char *tmp) __asm__("FUN_089b9804");
+void ds089b9834(char *tmp) __asm__("FUN_089b9614");
+
+struct C089b9834 {
+    void f(signed char *p, short *q, char *r) __asm__("FUN_089b9834");
+    char m_pad[24];
+    L089b9834 *m_24;
+};
+
+void C089b9834::f(signed char * const p, short * const q, char * const r)
 {
-    char *q = self + 28;
-    if ((unsigned char)a[0] == *(unsigned short *)(self + 44)) {
-        if (fa089b9834(q)) {
-            fb089b9834(c, q);
-            char *l = *(char **)(self + 24);
-            if (l)
-                (*(V089b9834 *)(*(char **)l + 8))(l);
-        } else if (b[0] == 0 && b[1] == 0 && *(int *)(c + 16) == 0) {
-            char o[28];
-            fc089b9834(o, self);
-            fd089b9834(q, o);
-            fe089b9834(o);
-            char *l = *(char **)(self + 24);
-            if (l)
-                (*(V089b9834 *)(*(char **)l + 8))(l);
+    char *self = (char *)this;
+    char *sub = self + 28;
+    char tmp[28];
+    if ((unsigned char)*p == *(unsigned short *)(self + 44)) {
+        if (cmp089b9834(sub, p, q)) {
+            cp089b9834(r, sub);
+            if (m_24)
+                m_24->v2();
+        } else if (q[0] == 0 && q[1] == 0 && *(int *)(r + 16) == 0) {
+            mk089b9834(tmp, self);
+            as089b9834(sub, tmp);
+            ds089b9834(tmp);
+            if (m_24)
+                m_24->v2();
         }
     }
-    if (a[0] == 0 && b[0] == 0 && b[1] == 0) {
-        char *l = *(char **)(self + 24);
-        if (l)
-            (*(V089b9834 *)(*(char **)l + 20))(l);
+    if (*p == 0 && q[0] == 0 && q[1] == 0) {
+        if (m_24)
+            m_24->v5();
     }
-    char *l = *(char **)(self + 24);
-    if (l)
-        (*(W089b9834 *)(*(char **)l + 12))(l, a, b, c);
-    if (a[0] == -1 && b[0] == 0 && b[1] == 0) {
-        char *m = *(char **)(self + 24);
-        if (m)
-            (*(V089b9834 *)(*(char **)m + 28))(m);
+    if (m_24)
+        m_24->v3(p, q, r);
+    if (*p == -1 && q[0] == 0 && q[1] == 0) {
+        if (m_24)
+            m_24->v7();
     }
-    __asm__ volatile("" : : "r"(b));
 }
