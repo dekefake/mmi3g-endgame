@@ -200,7 +200,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   its path: `$BINUTILS_2_13_2_1`, `$BINUTILS_2_15`, `$BINUTILS_2_16_1` (`gas/as-new`, `ld/ld-new`, `binutils/ar`),
   `$GCC_2_95_3`, `$GCC_2_95_3_QNX_NTO`, `$GCC_3_3_5`, `$GCC_3_4_4` (`gcc/xgcc`, `gcc/cc1`, ...),
   `$GCC_3_3_QNX` and `$QNX_INCLUDE` (the QNX 6.3.2 headers, `.cache/qnx-target/usr/include`: `qnx/include` plus
-  libstdc++ from the 3.3 branch per `qnx/libstdc++-headers.txt`). Changing a patch rebuilds the toolchain; `.#binutils-2_17` and `.#gcc-3_4_6` are there for comparisons.
+  libstdc++ from the 3.3 branch per `qnx/libstdc++-headers.txt`). Changing a patch rebuilds the toolchain.
   `tools/seed_sources.sh` adds the source archives in `.cache/src` to the Nix store so nothing is downloaded.
 - `qnx/include` holds every QNX header a build reads: openqnx or BSP headers brought to the 6.3.2 code, each code
   line on its 6.3.2 line number (`-g` line info, `__LINE__`). A build that needs a header not there fails on it.
@@ -211,8 +211,8 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   `.data` (relro), so the old section order needs 2.15 or earlier; unpatched 2.14 gave the same layout as 2.15. `binutils-2.15-nto-now-plt.patch` reproduces the QNX linker: with `-z now` it sets only `DF_1_NOW` and
   writes 12-byte PLT entries (`mov.l 1f,r1; mov.l @r1,r1; jmp @r1; nop; .long got`) leaving the GOT slots zero.
   `-z nocombreloc` gives `.rela.bss`. Link the libc stub with ld 2.15 too: its export of `_GLOBAL_OFFSET_TABLE_`
-  makes the executable export it (as `ABS`), as in the firmware. `binutils-2.15-host-relax-table.patch` only lets
-  2.15 gas build with a modern host compiler; gas 2.16.1 is still used for assembling.
+  makes the executable export it (as `ABS`), as in the firmware. Only its ld is built;
+  gas 2.16.1 does the assembling.
   `binutils-2.15-strtab-last4-merge.patch` puts back the 2.14 `elf-strtab.c`: the QNX linker shares string tails
   through a last-4-characters hash on strings sorted longest first (`printf` points into `snprintf`), 2.15
   sorts reversed strings instead (`printf` points into `fprintf`). Only visible when several symbols end in the
@@ -475,7 +475,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
 - GCC 3.4.4 changes found through SQLite 3.3.7 (statically linked into PSSBSSProcess). A 64-bit `HOST_WIDE_INT`
   (x86_64 host) folds `(u64)0xff000000<<32` into the literal pool where the firmware keeps a `.rodata` constant, and
   an unsigned 64-bit `x > 0` into `x != 0` (`or`/`tst`) where the firmware compares the words with `cmp/hi` against
-  two `mov #0` registers, so 3.4 is built on an i686 host (`.#gcc-3_4_4`, `.#gcc-3_4_6`). QNX's `__sdivsi3_i4` clobbers r0-r3
+  two `mov #0` registers, so 3.4 is built on an i686 host (`.#gcc-3_4_4`). QNX's `__sdivsi3_i4` clobbers r0-r3
   (`gcc-3.4.4-sh-divsi3-i4-clobber-r0-r3.patch`); in `-m4a` code the call clobbers r0 and r1 only (`divsi3_i4_sh4a` in
   `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. 64-bit division calls
   `__udivdi3_i4`/`__divdi3_i4` as const library calls (`gcc-3.4.4-sh-divdi3-i4.patch`: a real call keeps the frame,
