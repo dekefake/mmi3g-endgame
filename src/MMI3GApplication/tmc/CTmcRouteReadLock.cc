@@ -1,0 +1,15 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN17CTmcRouteReadLockC1Ei=0x08262144 */
+#include "tmcRoute.h"
+
+int navReadLock(int *lock, int milliseconds) __asm__("FUN_08e89284");
+
+extern int tmcRouteLock __asm__("d_09c90f8c");
+
+CTmcRouteReadLock::CTmcRouteReadLock(int timeout)
+{
+    m_locked = 0;
+    int value = navReadLock(&tmcRouteLock, timeout);
+    if (value >= 0)
+        m_locked = 1;
+}

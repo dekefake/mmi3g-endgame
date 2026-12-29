@@ -52,6 +52,9 @@ int tmcFirstListMapping(TmcSourceList *list, unsigned *index, TmcSourceMapping *
 int tmcFindMapping(TmcSourceList *list, int country, int table, int service, TmcSourceMapping *mapping) __asm__("FUN_082565f8");
 unsigned tmcSelectionOf(TmcSourceList *list, unsigned selection, unsigned sources, int sourceCountry, int sourceTable,
                         int sourceService, int country, int table, int service) __asm__("FUN_082566c8");
+void tmcStartSourceUpdate(TmcSourceList *list) __asm__("FUN_0825655c");
+int tmcSourceData(TmcSourceList *list, int index) __asm__("FUN_08256578");
+int tmcFirstListSource(TmcSourceList *list, TmcSourceCursor *cursor) __asm__("FUN_082568dc");
 void tmcReleaseMappings(TmcSourceList *list) __asm__("FUN_082567e0");
 int tmcNextListSource(TmcSourceList *list, TmcSourceCursor *cursor) __asm__("FUN_08256860");
 int tmcAddSource(TmcSourceList *list, const TmcSourceEntry *entry) __asm__("FUN_08256930");
