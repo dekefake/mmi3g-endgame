@@ -70,6 +70,17 @@ split src/MMI3GApplication/leaf/ns3/sdefn_fields.cc
 split src/MMI3GApplication/leaf/ns3/s33n_calls.c
 split src/MMI3GApplication/leaf/ns3/s33n_fields.c
 split src/MMI3GApplication/leaf/os/oslift_g33.c
+split src/MMI3GApplication/dms/CHBSqlDatabase_detach.cc
+split src/MMI3GApplication/persistence/CPersistencyFileIO_writeStream.cc
+split src/MMI3GApplication/swdl/swdlCloseTarget.cc
+split src/MMI3GApplication/hb/guardEquals.cc
+split src/MMI3GApplication/car/carVolumeSetters.cc
+split src/MMI3GApplication/moip/CHBMostOverIPEvent_init.cc
+split src/MMI3GApplication/fuf/CNodeQueue_clear.cc
+split src/MMI3GApplication/lwt/CLwtSDSPrepareList_type.cc
+split src/MMI3GApplication/tuner/CTunerStation_copy.cc
+split src/MMI3GApplication/diag/diagLogOutput.cc
+split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_writeAck.cc
 split src/MMI3GApplication/nav/wayFlags.cc
 split src/MMI3GApplication/tmc/tmcCreateRdsDriver.cc
 split src/MMI3GApplication/navcore/dbm/nextFeOfGroup.cc
