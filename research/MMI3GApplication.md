@@ -3130,8 +3130,10 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Leaf functions left in `leaf/goto_4.cc`, `leaf/nd/` and `leaf/padded/`
 
-- Unused second object slot: `081553e0`, `08de27d8`.
-- `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
+- `081553e0`: `CHBList<CGNavRouteMemoryContainer>::clear()` allocates `2 * 256` bytes and constructs/destroys one object at `r14 + 256` (leaving `r14 + 0` unused); tried `resize(0, T())`, default arguments, inline/by-value helpers, templates, `CHBSortedList::removeAll`, dead branches, and `-fno-elide-constructors`.
+- `08de27d8`: `CHBList<CGAppMonSlave>::clear()` allocates `2 * 52` bytes and constructs/destroys one object at `r14 + 52` (leaving `r14 + 0` unused); tried the same shapes as `081553e0` plus real `CGAppMonSlave` with virtual dtor and copy ctor.
+- `08bbae64`: with crossjumping, GCC 3.4.4 `flow2` merges the trailing `jsr @r0` (`08bb92e8`) into the pre-loop `jsr @r0` (`08bb92d4`) via `bra 0x14` instead of stopping at `tst r0, r0` (`bra 0x18`, same as neighbour `08bbaeb4`); without crossjumping, `for`/`while` loops either duplicate the exit test or copy `r0` to `r8` before and at the end of the loop; tried `for`/`while`/`do`/`for (;;)` with split `c`/`cur`, `-fno-regmove`, and varied prototypes.
+- `082cc424` (static array initialiser): not tried.
 
 - Parked from `leaf/calls.cc` and `leaf/calls_nosib.cc`: 0x8232520 (`CGtmTourDirectory` constructor: the 7240 literal is
   loaded before the two directory pointers are stored; three statement orders tried), 0x88e47b0 (`~COnOffFSM`: ours keeps
@@ -3150,5 +3152,3 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - `xaclib/xacGetFirstHouse.c`, `xacParseHouse.c`, `navcore/dbm/dbmNextBlock.cc`: a real loop makes `loop.c` spill or move blocks.
 - `navcore/dbm/dbmRelocatedCheck.cc`: `else if` drops two delay slots, direct returns drop `r9` across `navTrace`.
 - `navcore/tmc/tmcScoutJobs.c`, `tmcPosition.c`, `xaclib/xacGetPoiLinks.c`: direct returns and flags both differ.
-
-- `08bbae64`: the end of the loop is merged differently.
