@@ -54,7 +54,7 @@ void BssSppcrd_WT_CB_Read(struct BssSppcrdCtx *ctx)
     unsigned int len = 0;
     int fail = 0;
     struct BssSppcrd *self;
-    register char *buf __asm__ ("r11");
+    char *buf;
     int rc;
 
     inst = ctx->inst;
@@ -88,9 +88,13 @@ void BssSppcrd_WT_CB_Read(struct BssSppcrdCtx *ctx)
                         "BssSppcrd__WT_CB_Read(): GCFStruct_AppendStringFV(data) failed.");
                     fail = 1;
                 } else {
-                    if ((len - 1 != StarRec_PAL_strlen(buf)
-                         ? BssSppcrd_SendGCFResp(self, inst->resp, "error", "READ_ERROR_DATA_LEAK")
-                         : BssSppcrd_SendGCFResp(self, inst->resp, "error", "READ_ERROR_NONE")) != 0) {
+                    if (len - 1 != StarRec_PAL_strlen(buf)) {
+                        if (BssSppcrd_SendGCFResp(self, inst->resp, "error", "READ_ERROR_DATA_LEAK") != 0) {
+                            CDispatcher_SendError2Router(self->owner,
+                                "BssSppcrd__WT_CB_Read(): BssSppcrd__SendGCFResp() failed.");
+                            fail = 1;
+                        }
+                    } else if (BssSppcrd_SendGCFResp(self, inst->resp, "error", "READ_ERROR_NONE") != 0) {
                         CDispatcher_SendError2Router(self->owner,
                             "BssSppcrd__WT_CB_Read(): BssSppcrd__SendGCFResp() failed.");
                         fail = 1;

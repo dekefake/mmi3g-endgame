@@ -102,9 +102,13 @@ void BssPbftp_WT_CB_Read(struct BssPbftpCtx *ctx)
                     "BssPbftp__WT_CB_Read(): GCFStruct_AppendStringFV(data) failed.");
                 fail = 1;
             } else {
-                if ((len - 1 != StarRec_PAL_strlen(buf)
-                     ? BssPbftp_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK")
-                     : BssPbftp_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE")) != 0) {
+                if (len - 1 != StarRec_PAL_strlen(buf)) {
+                    if (BssPbftp_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK") != 0) {
+                        CDispatcher_SendError2Router(self->owner,
+                            "BssPbftp__WT_CB_Read(): BssPbftp__SendGCFResp() failed.");
+                        fail = 1;
+                    }
+                } else if (BssPbftp_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE") != 0) {
                     CDispatcher_SendError2Router(self->owner,
                         "BssPbftp__WT_CB_Read(): BssPbftp__SendGCFResp() failed.");
                     fail = 1;

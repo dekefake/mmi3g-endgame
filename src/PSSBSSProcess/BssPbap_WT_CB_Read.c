@@ -62,7 +62,7 @@ void BssPbap_WT_CB_Read(struct BssPbapCtx *ctx)
     int len = 0;
     struct BssPbap *self;
     struct BssPbapMsg msg;
-    register char *buf __asm__ ("r11");
+    char *buf;
     int rc;
 
     inst = ctx->inst;
@@ -106,9 +106,12 @@ void BssPbap_WT_CB_Read(struct BssPbapCtx *ctx)
                     "BssPbap__WT_CB_Read(): GCFStruct_AppendStringFV(data) failed.");
                 fail = 1;
             } else {
-                if ((len - 1 != StarRec_PAL_strlen(buf)
-                     ? BssPbap_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK")
-                     : BssPbap_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE")) != 0) {
+                if (len - 1 != StarRec_PAL_strlen(buf)) {
+                    if (BssPbap_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_DATA_LEAK") != 0) {
+                        CDispatcher_SendError2Router(self->owner, "BssPbap__WT_CB_Read(): BssPbap__SendGCFResp() failed.");
+                        fail = 1;
+                    }
+                } else if (BssPbap_SendGCFResp(self, inst->readResp, "error", "READ_ERROR_NONE") != 0) {
                     CDispatcher_SendError2Router(self->owner, "BssPbap__WT_CB_Read(): BssPbap__SendGCFResp() failed.");
                     fail = 1;
                 }
@@ -132,8 +135,7 @@ void BssPbap_WT_CB_Read(struct BssPbapCtx *ctx)
             else if (inst->pull[2].resp != 0)
                 p = &inst->pull[2];
             if (p != 0) {
-                if (({ int r_ = BssPbap_SendGCFResp(self, p->resp, "result", "BSS_PBAP_OK");
-                       __asm__ ("" : : "r" (buf)); r_; }) != 0) {
+                if (BssPbap_SendGCFResp(self, p->resp, "result", "BSS_PBAP_OK") != 0) {
                     CDispatcher_SendError2Router(self->owner,
                         "BssPbap__Callback(): ET_PULL_COMPLETE : BssPbap__SendGCFResp() failed.");
                     fail = 1;
