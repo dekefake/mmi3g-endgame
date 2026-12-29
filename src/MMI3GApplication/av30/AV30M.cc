@@ -127,7 +127,7 @@ int h1_0842c988(A0842d708 *, char *) __asm__("FUN_0842d584");
 int h2_0842c988(char *, C0842c988Event *) __asm__("FUN_0842d20c");
 
 void f0842d708(S0842d708 *self, const unsigned char *a, const T0842d708 *b, A0842d708 *c) __asm__("FUN_0842d708");
-void f0842d708(S0842d708 *self, const unsigned char *a, const T0842d708 *b, A0842d708 *c)
+void f0842d708(S0842d708 * const self, const unsigned char * const a, const T0842d708 * const b, A0842d708 * const c)
 {
     char *m0 = (char *)self + 28;
     if (*a == *(unsigned short *)((char *)self + 44)) {
@@ -245,5 +245,4 @@ void f0842d708(S0842d708 *self, const unsigned char *a, const T0842d708 *b, A084
                 self->m_24->v14();
         }
     }
-    __asm__ volatile("" : : "r"(b));
 }

@@ -133,11 +133,10 @@ extern void fn08433e18(void *, void *) __asm__("FUN_08433e18");
 
 extern "C" void FUN_08435624(char *self, int *list, Item08435624 *item)
 {
-    register int found __asm__("r8") = 0;
+    bool found = false;
     int i = 0;
     CHBTrace t(&ti08435624);
-    __asm__("" : "+r"(found));
-    if (found < *list) {
+    if (i < *list) {
         do {
             Item08435624 *p = fn0843184c(list, i);
             unsigned int b = p->id;

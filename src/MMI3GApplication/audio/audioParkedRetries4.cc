@@ -82,7 +82,7 @@ extern char *fn0842a0bc(void *, int) __asm__("FUN_0842a0bc");
 
 extern "C" int FUN_0842a0f4(void *self, int *list)
 {
-    register int i __asm__("r9") = 0;
+    unsigned char i = 0;
     register int ret __asm__("r13") = 1;
     CHBTrace t(&ti0842a0f4);
     if (i < *list) {
@@ -132,10 +132,7 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
                 ret = 0;
                 t.error(s0842a0f4_2, (unsigned char)fn0842a0bc(list, i)[1], i);
             }
-            register int ni __asm__("r1") = i;
-            __asm__("" : "+r"(ni));
-            i = (unsigned char)(ni + 1);
-            __asm__("" : "+r"(i));
+            i++;
             if (i >= *list)
                 break;
         } while (ret);
