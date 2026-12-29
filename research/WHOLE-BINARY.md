@@ -278,7 +278,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   -fno-delayed-branch -fno-unit-at-a-time` with `HAVE_GTHR_DEFAULT` and without weak gthreads.
   `eh_exception.o`'s `std::exception` members are linked but unnamed, and every reference to them goes to the
   Dinkumware `gccex` copies.
-- `$BINUTILS_2_17` links PSP3 executables (srv-drvflsh): no empty `.sbss` output section and no `_btext` export,
+- `$BINUTILS_2_17` (only its ld is built) links PSP3 executables (srv-drvflsh, vdev-flexgps) and srv-starter-ClientQNX's libsocket stub: no empty `.sbss` output section, hidden `_DYNAMIC`, and strong symbol sizes kept over later weak definitions,
   unlike 2.16.1, with otherwise the same layout.
 - gas 2.16.1 infers each object's ISA and can flag one `sh2a-nofpu-or-sh3-nommu` (code using `shld`/`shad`, output of
   `$GCC_2_95_3`), which ld 2.15 rejects as "File format not recognized": assemble with `--isa=sh3` (the merged
