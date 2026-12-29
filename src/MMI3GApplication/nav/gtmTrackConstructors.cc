@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CGtmTrackFileC1Ev=0x08233f8c _ZN13CGtmTrackFileC2Ev=0x08233ffc _ZN14CGtmFileReaderC1EPKc=0x08232d52 _ZN14CGtmPointChunkC1Ev=0x08233d18 _ZN14CGtmTrackChunkC1Ev=0x0823192c _ZN15CGtmHeaderChunkC1Ev=0x08231cf0 _ZN9CGtmChunkC1EiiiPvP14CGtmFileReader=0x08231de0 _ZTV13CGtmTrackFile=0x09425944 _ZTV9CGtmChunk=0x09425128 */
+/* asmtree-syms: _ZN13CGtmTrackFileC1Ev=0x08233f8c _ZN13CGtmTrackFileC2Ev=0x08233ffc _ZN14CGtmFileReaderC1Ei=0x08232d52 _ZN14CGtmPointChunkC1Ev=0x08233d18 _ZN14CGtmTrackChunkC1Ev=0x0823192c _ZN15CGtmHeaderChunkC1Ev=0x08231cf0 _ZN9CGtmChunkC1EiiiPvP14CGtmFileReader=0x08231de0 _ZTV13CGtmTrackFile=0x09425944 _ZTV9CGtmChunk=0x09425128 */
 #pragma interface
 
 class CGtmHeaderChunk {
@@ -25,7 +25,7 @@ public:
 
 class CGtmFileReader {
 public:
-    CGtmFileReader(const char *path);
+    CGtmFileReader(int size);
 
 private:
     int m_0[266];

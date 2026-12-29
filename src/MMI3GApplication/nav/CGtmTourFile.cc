@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN12CGtmTourFileC1EP11CGtmManager=0x08230fa0 _ZN14CGtmFileReaderC1EPKc=0x08232d52 memcpy=0x08049910 memset=0x0804b7cc strncpy=0x0804b1ac _ZN12CGtmTourFileC1Ev=0x08230f44 */
+/* asmtree-syms: _ZN12CGtmTourFileC1EP11CGtmManager=0x08230fa0 _ZN14CGtmFileReaderC1Ei=0x08232d52 memcpy=0x08049910 memset=0x0804b7cc strncpy=0x0804b1ac _ZN12CGtmTourFileC1Ev=0x08230f44 */
 #include "CNavTrace.h"
 #include "CGtmFileReader.h"
 
