@@ -7968,7 +7968,6 @@ split src/MMI3GApplication/most/function/CTIMTunerConstructors.cc
 split src/MMI3GApplication/most/function/CTMCTunerConstructors.cc
 split src/MMI3GApplication/most/function/CTVConstructors.cc
 split src/MMI3GApplication/most/function/CUsbSourceConstructors.cc
-split src/MMI3GApplication/leaf/padded/goto.cc
 split src/MMI3GApplication/leaf/padded/goto_fp_cse.cc
 split src/MMI3GApplication/lift/liftedCallsNosib.cc
 split src/MMI3GApplication/lift/liftedCallsNoDelay.cc
@@ -26244,3 +26243,10 @@ split src/MMI3GApplication/bt/CGBTDevCtrlTest_cod.cc
 split src/MMI3GApplication/mapviewer/CGModelShadow_draw.cc
 split src/MMI3GApplication/mapviewer/CGGRLineStyle_set.cc
 split src/MMI3GApplication/mapviewer/CGRouteData_findEntry.cc
+split src/MMI3GApplication/hb/CHBProxyBase_isConnected.cc
+split src/MMI3GApplication/most/CHBFunctionEvent_copyCtor.cc
+split src/MMI3GApplication/nav/initWayInfos.cc
+split src/MMI3GApplication/nav/CSNCNavRouteImpl_sendDeleteTrip.cc
+split src/MMI3GApplication/mapviewer/CGMapLayerManagerDerived_ctor.cc
+split src/MMI3GApplication/swdl/CSwdlIocVerify_ctor.cc
+split src/MMI3GApplication/swdl/CSwdlIocErase_ctor.cc
