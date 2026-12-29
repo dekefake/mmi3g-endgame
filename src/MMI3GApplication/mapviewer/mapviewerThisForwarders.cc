@@ -80,36 +80,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d0a9fc");
 };
 
-class CNavcoreService {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08095e44");
-};
-
-class CMapviewerForwarder_19 : public CNavcoreService {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09255ec8");
-};
-
-class CHBMutexPair {
-public:
-    void release() __asm__("FUN_08095ec8");
-};
-
-class CMapviewerForwarder_20 : public CHBMutexPair {
-public:
-    void forward() __asm__("FUN_09255edc");
-};
-
-class CGCollector {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_0925b8f0");
-};
-
-class CMapviewerForwarder_21 : public CGCollector {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09263868");
-};
-
 class CGNamingTexturedInitializer : public CMapviewerAllocBase {
 public:
     int forward(int b, int c, int d) __asm__("FUN_0927dfcc");
@@ -178,21 +148,6 @@ int CMapviewerForwarder_14::forward(int b, int c, int d)
 int CMapviewerForwarder_15::forward(int b, int c, int d)
 {
     return CMapviewerBase_8::call(b, c, d);
-}
-
-int CMapviewerForwarder_19::forward(int b, int c, int d)
-{
-    return invoke(b, c, d);
-}
-
-void CMapviewerForwarder_20::forward()
-{
-    release();
-}
-
-int CMapviewerForwarder_21::forward(int b, int c, int d)
-{
-    return CGCollector::construct(b, c, d);
 }
 
 int CGNamingTexturedInitializer::forward(int b, int c, int d)

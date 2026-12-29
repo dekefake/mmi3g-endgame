@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CGMapDataProviderC1EP14CGHydraWrapperP16CGMapViewPart812P13CGMapDataDump=0x09263868 _ZN11CGCollectorC2EP14CGHydraWrapperP16CGMapViewPart812P13CGMapDataDump=0x0925b8f0 */
 #include "CHBTrace.h"
 #include "CHBList.h"
 
@@ -22,8 +22,27 @@ class IPoiConsumer;
 extern const CHBTraceInfo traceRegisterPoi __asm__("d_09d83860");
 extern const char textRegisterPoi[] __asm__("s_099f8a74");
 
-class CGMapDataProvider {
+class CGHydraWrapper;
+class CGMapViewPart812;
+class CGMapDataDump;
+
+class CGCollector {
 public:
+    CGCollector(CGHydraWrapper *hydra, CGMapViewPart812 *part, CGMapDataDump *dump);
+
+protected:
+    int m_0[115];
+    CHBList<IPoiConsumer *> m_poiConsumers;
+    CHBList<IRouteConsumer *> m_routeConsumers;
+    CHBList<IStaticGdbConsumer *> m_staticGdbConsumers;
+    CHBList<ITrailConsumer *> m_trailConsumers;
+    CHBList<IStyleInfoConsumer *> m_styleInfoConsumers;
+    CHBList<IMapSizeInfoConsumer *> m_mapSizeInfoConsumers;
+};
+
+class CGMapDataProvider : public CGCollector {
+public:
+    CGMapDataProvider(CGHydraWrapper *hydra, CGMapViewPart812 *part, CGMapDataDump *dump);
     void registerMapSizeInfoConsumer(IMapSizeInfoConsumer *consumer) __asm__("FUN_092614d0");
     void registerStyleInfoConsumer(IStyleInfoConsumer *consumer) __asm__("FUN_0926158c");
     void registerTrailConsumer(ITrailConsumer *consumer) __asm__("FUN_09261648");
@@ -38,15 +57,12 @@ private:
     void addConsumer(IStaticGdbConsumer *consumer, CHBList<IStaticGdbConsumer *> *list) __asm__("FUN_092616a8");
     void addConsumer(IRouteConsumer *consumer, CHBList<IRouteConsumer *> *list) __asm__("FUN_09261764");
     void addConsumer(IPoiConsumer *consumer, CHBList<IPoiConsumer *> *list) __asm__("FUN_09261820");
-
-    int m_0[115];
-    CHBList<IPoiConsumer *> m_poiConsumers;
-    CHBList<IRouteConsumer *> m_routeConsumers;
-    CHBList<IStaticGdbConsumer *> m_staticGdbConsumers;
-    CHBList<ITrailConsumer *> m_trailConsumers;
-    CHBList<IStyleInfoConsumer *> m_styleInfoConsumers;
-    CHBList<IMapSizeInfoConsumer *> m_mapSizeInfoConsumers;
 };
+
+CGMapDataProvider::CGMapDataProvider(CGHydraWrapper *hydra, CGMapViewPart812 *part, CGMapDataDump *dump)
+    : CGCollector(hydra, part, dump)
+{
+}
 
 void CGMapDataProvider::registerMapSizeInfoConsumer(IMapSizeInfoConsumer *consumer)
 {

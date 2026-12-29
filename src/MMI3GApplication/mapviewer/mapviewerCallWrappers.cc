@@ -70,16 +70,6 @@ public:
     void dispatch(int b, int c, int d) __asm__("FUN_093302de");
 };
 
-class CMapviewerService_8 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0936058c");
-};
-
-class CMapviewerWrap_6 : public CMapviewerService_8 {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_093605b0");
-};
-
 int applyCMapviewerService_2(int stream, CHBPOSIXDevice *obj, int c, int d)
 {
     return obj->onEvent(stream);
@@ -109,9 +99,3 @@ void CMapviewerDispatch::dispatch(int b, int c, int d)
 {
     vf30(b, c, d);
 }
-
-int CMapviewerWrap_6::call(int unused, int c, int d)
-{
-    return CMapviewerService_8::invoke(0, c, d);
-}
-

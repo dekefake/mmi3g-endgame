@@ -14952,6 +14952,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewMethods.cc
 split src/MMI3GApplication/mapviewer/CGMapViewWindowMethods.cc
 split src/MMI3GApplication/mapviewer/CGNameEngineMethods.cc
 split src/MMI3GApplication/mapviewer/CGNavMapAppStubMethods.cc
+split src/MMI3GApplication/mapviewer/CGNavRTXHandler.cc
 split src/MMI3GApplication/mapviewer/CGProviderRoutesMethods.cc
 split src/MMI3GApplication/mapviewer/CGRouteWayMethods.cc
 split src/MMI3GApplication/mapviewer/CGSceneryTileVboMethods.cc
@@ -25949,6 +25950,7 @@ split src/MMI3GApplication/fuf/SPatternSource_ctor.cc
 split src/MMI3GApplication/most/CTelephoneFunctionc20_ctor.cc
 split src/MMI3GApplication/most/CPDeviceAudiNetworkMaster_ctor.cc
 split src/MMI3GApplication/mapviewer/CMapviewerJobQueue_ctor.cc
+split src/MMI3GApplication/mapviewer/CMapviewerJobs.cc
 split src/MMI3GApplication/nav/CGSNavData_dtor.cc
 split src/MMI3GApplication/nav/CGSNavLiData_dtor.cc
 split src/MMI3GApplication/audio/CAmpFeatureValues_access.cc

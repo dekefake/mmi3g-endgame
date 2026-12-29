@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: glEnable=0x0804c1f8 glTexEnvf=0x0804c054 glVertexPointer=0x0804b5b8 glEnableClientState=0x080499d4 glTexCoordPointer=0x08048c44 glColorPointer=0x0804c8c0 glDrawArrays=0x08049e50 glDisableClientState=0x0804c658 glDisable=0x08049ff4 glBindTexture=0x0804c1a4 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN15CGBatchRenderer3addEPK8CGVectorRK20CGTextureCoordinatesji=0x08d11070 _ZN15CGBatchRenderer4stopEv=0x08d10e94 _ZN15CGBatchRenderer5flushEi=0x08d10c88 _ZN15CGBatchRenderer5startEv=0x08d10964 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: glEnable=0x0804c1f8 glTexEnvf=0x0804c054 glVertexPointer=0x0804b5b8 glEnableClientState=0x080499d4 glTexCoordPointer=0x08048c44 glColorPointer=0x0804c8c0 glDrawArrays=0x08049e50 glDisableClientState=0x0804c658 glDisable=0x08049ff4 glBindTexture=0x0804c1a4 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN15CGBatchRenderer3addEPK8CGVectorRK20CGTextureCoordinatesji=0x08d11070 _ZN15CGBatchRenderer4stopEv=0x08d10e94 _ZN15CGBatchRenderer5flushEi=0x08d10c88 _ZN15CGBatchRenderer5startEv=0x08d10964 _ZN15CGBatchRendererD1Ev=0x08d10a5c _ZN7CHBListI8CGVertexED2Ev=0x08d10a34 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CGBatchRenderer.h"
 #include "CHBTrace.h"
 
@@ -45,9 +45,14 @@ extern const CHBTraceInfo traceStart __asm__("d_09d0cba8");
 extern const CHBTraceInfo traceStop __asm__("d_09d0cb90");
 extern const CHBTraceInfo traceFlush __asm__("d_09d0cb84");
 
+template <> CGVertexList::~CHBList();
 template <> CGVertex &CGVertexList::operator[](int i) __asm__("FUN_08d10aa0");
 template <> void CGVertexList::resize(int n, const CGVertex &fill) __asm__("FUN_08d10bf0");
 template <> void CGVertexList::insert(int index, int n, const CGVertex *values) __asm__("FUN_08d10f10");
+
+CGBatchRenderer::~CGBatchRenderer()
+{
+}
 
 void CGBatchRenderer::start()
 {
