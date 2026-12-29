@@ -132,15 +132,16 @@ extern const char sEventCallWaitingGcfparIsNull[] __asm__("s_099eed44");
 
 void Ctemicphoneapi::respLockState(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int state = 0;
     int rc = 1;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sLockState, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sLockState, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneLockstateUndefined, value) == 0)
                 state = 11;
             else if (StarRec_PAL_strcmp(sPhoneLockstateUnlocked, value) == 0)
@@ -173,15 +174,16 @@ void Ctemicphoneapi::respLockState(CtemicphoneapiListener *listener, GCFStruct *
 
 void Ctemicphoneapi::respSimState(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int rc = 1;
     int state = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sSimState, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sSimState, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneSimstateUndefined, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhoneSimstateNoSim, value) == 0)
@@ -206,15 +208,16 @@ void Ctemicphoneapi::respSimState(CtemicphoneapiListener *listener, GCFStruct *g
 
 void Ctemicphoneapi::respRegisterState(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int state = 0;
     int rc = 1;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sRegisterState, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sRegisterState, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneRegstateUnknown, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhoneRegstateNotRegistered, value) == 0)
@@ -243,15 +246,16 @@ void Ctemicphoneapi::respRegisterState(CtemicphoneapiListener *listener, GCFStru
 
 void Ctemicphoneapi::respPowerState(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int state = 0;
     int rc = 1;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sPowerState, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sPowerState, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhonePowerstateUndefined, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhonePowerstateOff, value) == 0)
@@ -278,15 +282,16 @@ void Ctemicphoneapi::respPowerState(CtemicphoneapiListener *listener, GCFStruct 
 
 void Ctemicphoneapi::respCradleState(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int rc = 1;
     int state = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sCradleState, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sCradleState, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneCradlestateUndefined, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhoneCradlestateNotConnected, value) == 0)
@@ -309,15 +314,16 @@ void Ctemicphoneapi::respCradleState(CtemicphoneapiListener *listener, GCFStruct
 
 void Ctemicphoneapi::respInbandRinging(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int rc = 1;
     int state = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sMode, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sMode, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneInbandRingingUndefined, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhoneInbandRingingSupported, value) == 0)
@@ -338,15 +344,16 @@ void Ctemicphoneapi::respInbandRinging(CtemicphoneapiListener *listener, GCFStru
 
 void Ctemicphoneapi::respEchoCancellation(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     int rc = 1;
     int state = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetIdentifier(gcf, sMode, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sMode, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneEchoCancellationOff, value) == 0)
                 state = 0;
             else if (StarRec_PAL_strcmp(sPhoneEchoCancellationOn, value) == 0)
@@ -366,16 +373,17 @@ void Ctemicphoneapi::respEchoCancellation(CtemicphoneapiListener *listener, GCFS
 void Ctemicphoneapi::respSignalQuality(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
     int rc = 1;
-    register int zero __asm__("r0") = 0;
-    int *rssi = (int *)zero;
-    int *ber = (int *)zero;
+    int err = 0;
+    int *rssi = 0;
+    int *ber = 0;
     int rssiValue = 0;
     int berValue = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetInteger(gcf, sRssi, &rssi) == 0) {
+        err = GCFStruct_GetInteger(gcf, sRssi, &rssi);
+        if (err == 0) {
             if (rssi)
                 rssiValue = *rssi;
         } else {
@@ -458,8 +466,8 @@ void Ctemicphoneapi::respDial(CtemicphoneapiListener *listener, GCFStruct *gcf, 
 void Ctemicphoneapi::respHandsfree(CtemicphoneapiListener *listener, GCFStruct *gcf, CtemicscpCallback *cookie)
 {
     int rc = 1;
-    register int zero __asm__("r0") = 0;
-    char *mode = (char *)zero;
+    int err = 0;
+    char *mode = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf && m_connection) {
         if (gcf->type != 4)
@@ -469,7 +477,8 @@ void Ctemicphoneapi::respHandsfree(CtemicphoneapiListener *listener, GCFStruct *
                                             (CHBString(*m_connection) += sGetHandsfree).c_str()) == 0) ||
                         (gcf->type == 4 && StarRec_PAL_strcmp(sPhoneEvHandsfree, gcf->name) == 0);
         if (handsfree) {
-            if (GCFStruct_GetIdentifier(gcf, sMode, &mode) == 0) {
+            err = GCFStruct_GetIdentifier(gcf, sMode, &mode);
+            if (err == 0) {
                 if (StarRec_PAL_strcmp(sPhoneHandsfreeOn, mode) == 0)
                     m_muted = 0;
                 else
@@ -489,12 +498,13 @@ void Ctemicphoneapi::respReadSIMID(CtemicphoneapiListener *listener, GCFStruct *
 {
     CHBTrace trace(&tracePhoneApi);
     int rc = 1;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetString(gcf, sSimId, &value)) {
+        err = GCFStruct_GetString(gcf, sSimId, &value);
+        if (err) {
             trace.error(sRespSerialNumberSIMIDNotAbleToParseMessageS, sSimId);
             rc = 5;
         }
@@ -510,12 +520,13 @@ void Ctemicphoneapi::respReadIMEI(CtemicphoneapiListener *listener, GCFStruct *g
 {
     CHBTrace trace(&tracePhoneApi);
     int rc = 1;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetString(gcf, sImei, &value)) {
+        err = GCFStruct_GetString(gcf, sImei, &value);
+        if (err) {
             trace.error(sRespSerialNumberIMEINotAbleToParseMessageS, sImei);
             rc = 5;
         }
@@ -531,12 +542,13 @@ void Ctemicphoneapi::respReadIMSI(CtemicphoneapiListener *listener, GCFStruct *g
 {
     CHBTrace trace(&tracePhoneApi);
     int rc = 1;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
+    int err = 0;
+    char *value = 0;
     if (gcf) {
         if (gcf->type != 4)
             rc = getErrorCode(gcf);
-        if (GCFStruct_GetString(gcf, sImsi, &value)) {
+        err = GCFStruct_GetString(gcf, sImsi, &value);
+        if (err) {
             trace.error(sRespSerialNumberIMSINotAbleToParseMessageS, sImsi);
             rc = 5;
         }
@@ -553,12 +565,13 @@ void Ctemicphoneapi::eventSMSReceived(CtemicphoneapiListener *listener, GCFStruc
     int rc = 1;
     int storage = 3;
     int index = -1;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
-    int *indexValue = (int *)zero;
+    int err = 0;
+    char *value = 0;
+    int *indexValue = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
-        if (GCFStruct_GetIdentifier(gcf, sStorage, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sStorage, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneSmsStorageMt, value) == 0) {
                 storage = 2;
             } else if (StarRec_PAL_strcmp(sPhoneSmsStorageMe, value) == 0) {
@@ -591,13 +604,14 @@ void Ctemicphoneapi::eventCLIR(CtemicphoneapiListener *listener, GCFStruct *gcf)
 {
     int rc = 1;
     int status = 2;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
-    char *modeValue = (char *)zero;
-    int mode = zero;
+    int err = 0;
+    char *value = 0;
+    char *modeValue = 0;
+    int mode = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
-        if (GCFStruct_GetIdentifier(gcf, sStatus, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sStatus, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneSsstatusInactive, value) == 0) {
                 status = 0;
             } else if (StarRec_PAL_strcmp(sPhoneSsstatusActive, value) == 0) {
@@ -643,13 +657,14 @@ void Ctemicphoneapi::eventCallWaiting(CtemicphoneapiListener *listener, GCFStruc
 {
     int rc = 1;
     int status = 2;
-    register int zero __asm__("r0") = 0;
-    char *value = (char *)zero;
-    char *classValue = (char *)zero;
-    int serviceClass = zero;
+    int err = 0;
+    char *value = 0;
+    char *classValue = 0;
+    int serviceClass = 0;
     CHBTrace trace(&tracePhoneApi);
     if (gcf) {
-        if (GCFStruct_GetIdentifier(gcf, sStatus, &value) == 0) {
+        err = GCFStruct_GetIdentifier(gcf, sStatus, &value);
+        if (err == 0) {
             if (StarRec_PAL_strcmp(sPhoneSsstatusInactive, value) == 0) {
                 status = 0;
             } else if (StarRec_PAL_strcmp(sPhoneSsstatusActive, value) == 0) {
@@ -695,7 +710,7 @@ void Ctemicphoneapi::respSMSPeekDetail(CtemicphoneapiListener *listener, GCFStru
 {
     int rc = getErrorCode(gcf);
     CHBTrace trace(&tracePhoneApi);
-    register int zero __asm__("r0") = 0;
+    int err = 0;
     char *serviceCenter;
     char *name;
     char *number;
@@ -715,28 +730,29 @@ void Ctemicphoneapi::respSMSPeekDetail(CtemicphoneapiListener *listener, GCFStru
     int minuteValue;
     int secondValue;
     int timezoneValue;
-    text = (char *)zero;
-    serviceCenter = (char *)zero;
-    name = (char *)zero;
-    number = (char *)zero;
-    value = (char *)zero;
-    year = (int *)zero;
-    month = (int *)zero;
-    day = (int *)zero;
-    hour = (int *)zero;
-    minute = (int *)zero;
-    second = (int *)zero;
-    timezone = (int *)zero;
-    yearValue = zero;
-    monthValue = zero;
-    dayValue = zero;
-    hourValue = zero;
-    minuteValue = zero;
-    secondValue = zero;
-    timezoneValue = zero;
+    text = 0;
+    serviceCenter = 0;
+    name = 0;
+    number = 0;
+    value = 0;
+    year = 0;
+    month = 0;
+    day = 0;
+    hour = 0;
+    minute = 0;
+    second = 0;
+    timezone = 0;
+    yearValue = 0;
+    monthValue = 0;
+    dayValue = 0;
+    hourValue = 0;
+    minuteValue = 0;
+    secondValue = 0;
+    timezoneValue = 0;
     int status = 4;
     if (gcf) {
-        if (GCFStruct_GetString(gcf, sServiceCenter, &serviceCenter)) {
+        err = GCFStruct_GetString(gcf, sServiceCenter, &serviceCenter);
+        if (err) {
             trace.error(sRespSMSShowDetailsNotAbleToParseMessageS, sServiceCenter);
             rc = 5;
         }
@@ -827,7 +843,7 @@ void Ctemicphoneapi::respSMSReadDetail(CtemicphoneapiListener *listener, GCFStru
 {
     int rc = getErrorCode(gcf);
     CHBTrace trace(&tracePhoneApi);
-    register int zero __asm__("r0") = 0;
+    int err = 0;
     char *serviceCenter;
     char *name;
     char *number;
@@ -847,28 +863,29 @@ void Ctemicphoneapi::respSMSReadDetail(CtemicphoneapiListener *listener, GCFStru
     int minuteValue;
     int secondValue;
     int timezoneValue;
-    text = (char *)zero;
-    serviceCenter = (char *)zero;
-    name = (char *)zero;
-    number = (char *)zero;
-    value = (char *)zero;
-    year = (int *)zero;
-    month = (int *)zero;
-    day = (int *)zero;
-    hour = (int *)zero;
-    minute = (int *)zero;
-    second = (int *)zero;
-    timezone = (int *)zero;
-    yearValue = zero;
-    monthValue = zero;
-    dayValue = zero;
-    hourValue = zero;
-    minuteValue = zero;
-    secondValue = zero;
-    timezoneValue = zero;
+    text = 0;
+    serviceCenter = 0;
+    name = 0;
+    number = 0;
+    value = 0;
+    year = 0;
+    month = 0;
+    day = 0;
+    hour = 0;
+    minute = 0;
+    second = 0;
+    timezone = 0;
+    yearValue = 0;
+    monthValue = 0;
+    dayValue = 0;
+    hourValue = 0;
+    minuteValue = 0;
+    secondValue = 0;
+    timezoneValue = 0;
     int status = 4;
     if (gcf) {
-        if (GCFStruct_GetString(gcf, sServiceCenter, &serviceCenter)) {
+        err = GCFStruct_GetString(gcf, sServiceCenter, &serviceCenter);
+        if (err) {
             trace.error(sRespSMSReadDetailsNotAbleToParseMessageS, sServiceCenter);
             rc = 5;
         }
@@ -991,8 +1008,8 @@ int Ctemicphoneapi::getErrorCode(GCFStruct *gcf)
 int Ctemicphoneapi::getCallid(int *callId, GCFStruct *gcf)
 {
     int ok = 1;
-    register int zero __asm__("r0") = 0;
-    int *value = (int *)zero;
+    int err = 0;
+    int *value = 0;
     CHBTrace trace(&tracePhoneApi);
     if (!callId) {
         trace.error(sGetCallidPu32CallidIsNull);
@@ -1000,7 +1017,7 @@ int Ctemicphoneapi::getCallid(int *callId, GCFStruct *gcf)
     } else if (!gcf) {
         *callId = 0xffff;
         ok = 0;
-    } else if (GCFStruct_GetInteger(gcf, sCallId, &value)) {
+    } else if ((err = GCFStruct_GetInteger(gcf, sCallId, &value))) {
         trace.error(sGetCallidParserError);
         *callId = 0xffff;
         ok = 0;

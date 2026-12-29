@@ -19,14 +19,15 @@ extern const char sIdSys[] __asm__("s_099e90e8");
 int Ctemicbluetoothdiagnoseapi::respIntegrityVersionRead(CtemicbluetoothdiagnoseapiListener *const listener,
                                                          GCFStruct *const gcf)
 {
-    register int zero __asm__("r0") = 0;
-    GCFFV *list = (GCFFV *)zero;
-    unsigned count = zero;
-    unsigned size = zero;
+    int err = 0;
+    GCFFV *list = 0;
+    unsigned count = 0;
+    unsigned size = 0;
     CHBTrace trace(&traceBluetoothDiagnoseApi);
     int isFound = 0;
     if (((listener == 0) | (gcf == 0)) == 0) {
-        if (GCFStruct_GetNextFV4Name(gcf->params, sVersionList, &list)) {
+        err = GCFStruct_GetNextFV4Name(gcf->params, sVersionList, &list);
+        if (err) {
             trace.error(sNotAbleToParse);
             return 0;
         }

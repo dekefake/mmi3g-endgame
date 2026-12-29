@@ -35,23 +35,23 @@ extern const char sPhoneReleaseCauseRejected[] __asm__("s_099ed964");
 
 CtemicphoneCall *Ctemicphoneapi::getCallList(GCFStruct *gcf, int *count)
 {
-    register int zero __asm__("r0") = 0;
-    GCFFV *idList = (GCFFV *)zero;
-    GCFFV *stateList = (GCFFV *)zero;
-    GCFFV *typeList = (GCFFV *)zero;
-    GCFFV *numberList = (GCFFV *)zero;
-    GCFFV *numberTypeList = (GCFFV *)zero;
-    GCFFV *nameList = (GCFFV *)zero;
-    GCFFV *conferenceList = (GCFFV *)zero;
-    GCFFV *releaseCauseList = (GCFFV *)zero;
-    unsigned idCount = zero;
-    unsigned stateCount = zero;
-    unsigned typeCount = zero;
-    unsigned numberCount = zero;
-    unsigned numberTypeCount = zero;
-    unsigned nameCount = zero;
-    unsigned conferenceCount = zero;
-    unsigned releaseCauseCount = zero;
+    int err = 0;
+    GCFFV *idList = 0;
+    GCFFV *stateList = 0;
+    GCFFV *typeList = 0;
+    GCFFV *numberList = 0;
+    GCFFV *numberTypeList = 0;
+    GCFFV *nameList = 0;
+    GCFFV *conferenceList = 0;
+    GCFFV *releaseCauseList = 0;
+    unsigned idCount = 0;
+    unsigned stateCount = 0;
+    unsigned typeCount = 0;
+    unsigned numberCount = 0;
+    unsigned numberTypeCount = 0;
+    unsigned nameCount = 0;
+    unsigned conferenceCount = 0;
+    unsigned releaseCauseCount = 0;
     CtemicphoneCall *calls = 0;
     CHBTrace trace(&tracePhoneApi);
     if (!gcf)
@@ -59,7 +59,8 @@ CtemicphoneCall *Ctemicphoneapi::getCallList(GCFStruct *gcf, int *count)
     if (!count)
         return 0;
     *count = 0;
-    if (GCFStruct_GetNextFV4Name(gcf->params, sIdList, &idList))
+    err = GCFStruct_GetNextFV4Name(gcf->params, sIdList, &idList);
+    if (err)
         return 0;
     if (GCFStruct_GetNextFV4Name(gcf->params, sStateList, &stateList))
         return 0;
