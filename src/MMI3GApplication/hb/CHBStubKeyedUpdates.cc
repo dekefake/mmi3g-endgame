@@ -1,17 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
 int find080efb24(void *, unsigned int) __asm__("FUN_0806ee48");
-int at080efb24(char *, int) __asm__("FUN_08060c80");
-char *conv080efb24(void *, int) __asm__("FUN_080ef9a4");
+int HBStubUpdateAt1(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert1(void *, int) __asm__("FUN_080ef9a4");
 void upd080efb24(void *, int, char *) __asm__("FUN_0806ed8c");
-void f080efb24(char *self, unsigned int key) __asm__("FUN_080efb24");
-void f080efb24(char *self, unsigned int key)
+void HBStubUpdateFunc1(char *self, unsigned int key) __asm__("FUN_080efb24");
+void HBStubUpdateFunc1(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find080efb24(self, key);
         if (i >= 0) {
-            char *o = conv080efb24(self, at080efb24(self + 16, i));
+            char *o = HBStubUpdateConvert1(self, HBStubUpdateAt1(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd080efb24(self, i, o);
@@ -20,17 +19,17 @@ void f080efb24(char *self, unsigned int key)
 }
 
 int find0832f258(void *, unsigned int) __asm__("FUN_0806ee48");
-int at0832f258(char *, int) __asm__("FUN_08060c80");
-char *conv0832f258(void *, int) __asm__("FUN_0832ec04");
+int HBStubUpdateAt2(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert2(void *, int) __asm__("FUN_0832ec04");
 void upd0832f258(void *, int, char *) __asm__("FUN_0806ed8c");
-void f0832f258(char *self, unsigned int key) __asm__("FUN_0832f258");
-void f0832f258(char *self, unsigned int key)
+void HBStubUpdateFunc2(char *self, unsigned int key) __asm__("FUN_0832f258");
+void HBStubUpdateFunc2(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find0832f258(self, key);
         if (i >= 0) {
-            char *o = conv0832f258(self, at0832f258(self + 16, i));
+            char *o = HBStubUpdateConvert2(self, HBStubUpdateAt2(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd0832f258(self, i, o);
@@ -39,17 +38,17 @@ void f0832f258(char *self, unsigned int key)
 }
 
 int find08455b9c(void *, unsigned int) __asm__("FUN_0806ee48");
-int at08455b9c(char *, int) __asm__("FUN_08060c80");
-char *conv08455b9c(void *, int) __asm__("FUN_08455908");
+int HBStubUpdateAt3(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert3(void *, int) __asm__("FUN_08455908");
 void upd08455b9c(void *, int, char *) __asm__("FUN_0806ed8c");
-void f08455b9c(char *self, unsigned int key) __asm__("FUN_08455b9c");
-void f08455b9c(char *self, unsigned int key)
+void HBStubUpdateFunc3(char *self, unsigned int key) __asm__("FUN_08455b9c");
+void HBStubUpdateFunc3(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find08455b9c(self, key);
         if (i >= 0) {
-            char *o = conv08455b9c(self, at08455b9c(self + 16, i));
+            char *o = HBStubUpdateConvert3(self, HBStubUpdateAt3(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd08455b9c(self, i, o);
@@ -58,17 +57,17 @@ void f08455b9c(char *self, unsigned int key)
 }
 
 int find084c8394(void *, unsigned int) __asm__("FUN_0806ee48");
-int at084c8394(char *, int) __asm__("FUN_08060c80");
-char *conv084c8394(void *, int) __asm__("FUN_084c5eb0");
+int HBStubUpdateAt4(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert4(void *, int) __asm__("FUN_084c5eb0");
 void upd084c8394(void *, int, char *) __asm__("FUN_0806ed8c");
-void f084c8394(char *self, unsigned int key) __asm__("FUN_084c8394");
-void f084c8394(char *self, unsigned int key)
+void HBStubUpdateFunc4(char *self, unsigned int key) __asm__("FUN_084c8394");
+void HBStubUpdateFunc4(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find084c8394(self, key);
         if (i >= 0) {
-            char *o = conv084c8394(self, at084c8394(self + 16, i));
+            char *o = HBStubUpdateConvert4(self, HBStubUpdateAt4(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd084c8394(self, i, o);
@@ -77,17 +76,17 @@ void f084c8394(char *self, unsigned int key)
 }
 
 int find085244ac(void *, unsigned int) __asm__("FUN_0806ee48");
-int at085244ac(char *, int) __asm__("FUN_08060c80");
-char *conv085244ac(void *, int) __asm__("FUN_0852446c");
+int HBStubUpdateAt5(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert5(void *, int) __asm__("FUN_0852446c");
 void upd085244ac(void *, int, char *) __asm__("FUN_0806ed8c");
-void f085244ac(char *self, unsigned int key) __asm__("FUN_085244ac");
-void f085244ac(char *self, unsigned int key)
+void HBStubUpdateFunc5(char *self, unsigned int key) __asm__("FUN_085244ac");
+void HBStubUpdateFunc5(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find085244ac(self, key);
         if (i >= 0) {
-            char *o = conv085244ac(self, at085244ac(self + 16, i));
+            char *o = HBStubUpdateConvert5(self, HBStubUpdateAt5(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd085244ac(self, i, o);
@@ -96,17 +95,17 @@ void f085244ac(char *self, unsigned int key)
 }
 
 int find0852917c(void *, unsigned int) __asm__("FUN_0806ee48");
-int at0852917c(char *, int) __asm__("FUN_08060c80");
-char *conv0852917c(void *, int) __asm__("FUN_08528fc4");
+int HBStubUpdateAt6(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert6(void *, int) __asm__("FUN_08528fc4");
 void upd0852917c(void *, int, char *) __asm__("FUN_0806ed8c");
-void f0852917c(char *self, unsigned int key) __asm__("FUN_0852917c");
-void f0852917c(char *self, unsigned int key)
+void HBStubUpdateFunc6(char *self, unsigned int key) __asm__("FUN_0852917c");
+void HBStubUpdateFunc6(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find0852917c(self, key);
         if (i >= 0) {
-            char *o = conv0852917c(self, at0852917c(self + 16, i));
+            char *o = HBStubUpdateConvert6(self, HBStubUpdateAt6(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd0852917c(self, i, o);
@@ -115,17 +114,17 @@ void f0852917c(char *self, unsigned int key)
 }
 
 int find08537c08(void *, unsigned int) __asm__("FUN_0806ee48");
-int at08537c08(char *, int) __asm__("FUN_08060c80");
-char *conv08537c08(void *, int) __asm__("FUN_08537710");
+int HBStubUpdateAt7(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert7(void *, int) __asm__("FUN_08537710");
 void upd08537c08(void *, int, char *) __asm__("FUN_0806ed8c");
-void f08537c08(char *self, unsigned int key) __asm__("FUN_08537c08");
-void f08537c08(char *self, unsigned int key)
+void HBStubUpdateFunc7(char *self, unsigned int key) __asm__("FUN_08537c08");
+void HBStubUpdateFunc7(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find08537c08(self, key);
         if (i >= 0) {
-            char *o = conv08537c08(self, at08537c08(self + 16, i));
+            char *o = HBStubUpdateConvert7(self, HBStubUpdateAt7(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd08537c08(self, i, o);
@@ -134,17 +133,17 @@ void f08537c08(char *self, unsigned int key)
 }
 
 int find085f31b4(void *, unsigned int) __asm__("FUN_0806ee48");
-int at085f31b4(char *, int) __asm__("FUN_08060c80");
-char *conv085f31b4(void *, int) __asm__("FUN_085f30d4");
+int HBStubUpdateAt8(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert8(void *, int) __asm__("FUN_085f30d4");
 void upd085f31b4(void *, int, char *) __asm__("FUN_0806ed8c");
-void f085f31b4(char *self, unsigned int key) __asm__("FUN_085f31b4");
-void f085f31b4(char *self, unsigned int key)
+void HBStubUpdateFunc8(char *self, unsigned int key) __asm__("FUN_085f31b4");
+void HBStubUpdateFunc8(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find085f31b4(self, key);
         if (i >= 0) {
-            char *o = conv085f31b4(self, at085f31b4(self + 16, i));
+            char *o = HBStubUpdateConvert8(self, HBStubUpdateAt8(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd085f31b4(self, i, o);
@@ -153,17 +152,17 @@ void f085f31b4(char *self, unsigned int key)
 }
 
 int find0896923c(void *, unsigned int) __asm__("FUN_0806ee48");
-int at0896923c(char *, int) __asm__("FUN_08060c80");
-char *conv0896923c(void *, int) __asm__("FUN_08968f5c");
+int HBStubUpdateAt9(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert9(void *, int) __asm__("FUN_08968f5c");
 void upd0896923c(void *, int, char *) __asm__("FUN_0806ed8c");
-void f0896923c(char *self, unsigned int key) __asm__("FUN_0896923c");
-void f0896923c(char *self, unsigned int key)
+void HBStubUpdateFunc9(char *self, unsigned int key) __asm__("FUN_0896923c");
+void HBStubUpdateFunc9(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find0896923c(self, key);
         if (i >= 0) {
-            char *o = conv0896923c(self, at0896923c(self + 16, i));
+            char *o = HBStubUpdateConvert9(self, HBStubUpdateAt9(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd0896923c(self, i, o);
@@ -172,17 +171,17 @@ void f0896923c(char *self, unsigned int key)
 }
 
 int find089c9384(void *, unsigned int) __asm__("FUN_0806ee48");
-int at089c9384(char *, int) __asm__("FUN_08060c80");
-char *conv089c9384(void *, int) __asm__("FUN_089c92a8");
+int HBStubUpdateAt10(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert10(void *, int) __asm__("FUN_089c92a8");
 void upd089c9384(void *, int, char *) __asm__("FUN_0806ed8c");
-void f089c9384(char *self, unsigned int key) __asm__("FUN_089c9384");
-void f089c9384(char *self, unsigned int key)
+void HBStubUpdateFunc10(char *self, unsigned int key) __asm__("FUN_089c9384");
+void HBStubUpdateFunc10(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find089c9384(self, key);
         if (i >= 0) {
-            char *o = conv089c9384(self, at089c9384(self + 16, i));
+            char *o = HBStubUpdateConvert10(self, HBStubUpdateAt10(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd089c9384(self, i, o);
@@ -191,17 +190,17 @@ void f089c9384(char *self, unsigned int key)
 }
 
 int find08dd3834(void *, unsigned int) __asm__("FUN_0806ee48");
-int at08dd3834(char *, int) __asm__("FUN_08060c80");
-char *conv08dd3834(void *, int) __asm__("FUN_08dd37f4");
+int HBStubUpdateAt11(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert11(void *, int) __asm__("FUN_08dd37f4");
 void upd08dd3834(void *, int, char *) __asm__("FUN_0806ed8c");
-void f08dd3834(char *self, unsigned int key) __asm__("FUN_08dd3834");
-void f08dd3834(char *self, unsigned int key)
+void HBStubUpdateFunc11(char *self, unsigned int key) __asm__("FUN_08dd3834");
+void HBStubUpdateFunc11(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find08dd3834(self, key);
         if (i >= 0) {
-            char *o = conv08dd3834(self, at08dd3834(self + 16, i));
+            char *o = HBStubUpdateConvert11(self, HBStubUpdateAt11(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd08dd3834(self, i, o);
@@ -210,17 +209,17 @@ void f08dd3834(char *self, unsigned int key)
 }
 
 int find08e44d74(void *, unsigned int) __asm__("FUN_0806ee48");
-int at08e44d74(char *, int) __asm__("FUN_08060c80");
-char *conv08e44d74(void *, int) __asm__("FUN_08e44d34");
+int HBStubUpdateAt12(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert12(void *, int) __asm__("FUN_08e44d34");
 void upd08e44d74(void *, int, char *) __asm__("FUN_0806ed8c");
-void f08e44d74(char *self, unsigned int key) __asm__("FUN_08e44d74");
-void f08e44d74(char *self, unsigned int key)
+void HBStubUpdateFunc12(char *self, unsigned int key) __asm__("FUN_08e44d74");
+void HBStubUpdateFunc12(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find08e44d74(self, key);
         if (i >= 0) {
-            char *o = conv08e44d74(self, at08e44d74(self + 16, i));
+            char *o = HBStubUpdateConvert12(self, HBStubUpdateAt12(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd08e44d74(self, i, o);
@@ -229,17 +228,17 @@ void f08e44d74(char *self, unsigned int key)
 }
 
 int find0902a040(void *, unsigned int) __asm__("FUN_0806ee48");
-int at0902a040(char *, int) __asm__("FUN_08060c80");
-char *conv0902a040(void *, int) __asm__("FUN_0902a000");
+int HBStubUpdateAt13(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert13(void *, int) __asm__("FUN_0902a000");
 void upd0902a040(void *, int, char *) __asm__("FUN_0806ed8c");
-void f0902a040(char *self, unsigned int key) __asm__("FUN_0902a040");
-void f0902a040(char *self, unsigned int key)
+void HBStubUpdateFunc13(char *self, unsigned int key) __asm__("FUN_0902a040");
+void HBStubUpdateFunc13(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find0902a040(self, key);
         if (i >= 0) {
-            char *o = conv0902a040(self, at0902a040(self + 16, i));
+            char *o = HBStubUpdateConvert13(self, HBStubUpdateAt13(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd0902a040(self, i, o);
@@ -248,17 +247,17 @@ void f0902a040(char *self, unsigned int key)
 }
 
 int find091d2864(void *, unsigned int) __asm__("FUN_0806ee48");
-int at091d2864(char *, int) __asm__("FUN_08060c80");
-char *conv091d2864(void *, int) __asm__("FUN_091d2824");
+int HBStubUpdateAt14(char *, int) __asm__("FUN_08060c80");
+char *HBStubUpdateConvert14(void *, int) __asm__("FUN_091d2824");
 void upd091d2864(void *, int, char *) __asm__("FUN_0806ed8c");
-void f091d2864(char *self, unsigned int key) __asm__("FUN_091d2864");
-void f091d2864(char *self, unsigned int key)
+void HBStubUpdateFunc14(char *self, unsigned int key) __asm__("FUN_091d2864");
+void HBStubUpdateFunc14(char *self, unsigned int key)
 {
     if (key == 3221225472u) {
         *(int *)(self + 112) = 2;
         int i = find091d2864(self, key);
         if (i >= 0) {
-            char *o = conv091d2864(self, at091d2864(self + 16, i));
+            char *o = HBStubUpdateConvert14(self, HBStubUpdateAt14(self + 16, i));
             int *p = (int *)(self + 108);
             *(int *)(o + 56) = *p;
             upd091d2864(self, i, o);
