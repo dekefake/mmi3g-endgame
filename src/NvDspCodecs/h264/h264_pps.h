@@ -5,7 +5,7 @@
 
 typedef struct {
     SequenceParameterSet *sps;
-    unsigned char unknown_4[4];
+    int slice_group_change_rate;
     unsigned char pic_parameter_set_id;
     unsigned char entropy_coding_mode_flag;
     unsigned char num_slice_groups;
@@ -20,9 +20,14 @@ typedef struct {
     unsigned char weighted_bipred_idc;
     unsigned char pic_init_qs;
     unsigned char deblocking_filter_control_present_flag;
-    unsigned char unknown_17[25];
+    unsigned char unknown_17;
+    unsigned char slice_group_map_type;
+    unsigned char slice_group_change_direction_flag;
+    unsigned char unknown_1a[22];
     unsigned char valid;
-    unsigned char unknown_31[1623];
+    unsigned char slice_group_map[1620];
+    unsigned char slice_group_map_ready;
+    unsigned char unknown_686[2];
 } PictureParameterSet;
 
 #endif

@@ -1,14 +1,16 @@
 #include "h264_decoder.h"
 #include "h264_error.h"
 
+void *memset(void *target, int value, unsigned size);
+
 #define NEXT_UE() H264(read_exp_golomb)(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
 
 int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits)
 {
     SequenceParameterSet *sps = pps->sps;
     unsigned char groups = pps->num_slice_groups;
-    unsigned short height = sps->height_in_mbs;
     unsigned short width = sps->width_in_mbs;
+    unsigned short height = sps->height_in_mbs;
     unsigned short total = sps->total_mbs;
     unsigned char *map = pps->slice_group_map;
     unsigned position = decoder->bits->position;
@@ -31,8 +33,7 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
             short left;
             unsigned char *target;
 
-            while (start < sps->total_mbs) {
-                for (group = 0; group <= groups - 1 && start < sps->total_mbs; group++) {
+            for (group = 0; group <= groups - 1 && start < sps->total_mbs; group++) {
                     run = NEXT_UE() + 1;
                     if (run > width * height)
                         H264(error)(ERROR_SLICE_GROUPS, decoder);
@@ -40,8 +41,6 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
                     filled += run;
                     start += run;
                 }
-                break;
-            }
             target = map + filled;
             left = sps->total_mbs - filled;
             while (left > 0) {
@@ -85,7 +84,7 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
                 unsigned short left = top_left[group] - top * width;
                 unsigned short right = bottom_right[group] - bottom * width;
                 unsigned char *target = map + top_left[group];
-                int row, column;
+                unsigned short row, column;
 
                 for (row = top; row <= bottom; row++) {
                     for (column = left; column <= right; column++)
@@ -122,6 +121,9 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
 int H264(bit_length)(int value)
 {
     int count = value - 1;
+    int length = 0;
 
-    return count ? 32 - _lmbd(1, count) : 0;
+    if (count)
+        length = 32 - _lmbd(1, count);
+    return length;
 }

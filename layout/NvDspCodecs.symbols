@@ -1421,7 +1421,8 @@
 80925390 h264bp_alg_control
 80925644 h264bp_alloc
 80926ce0 h264bp_strip_trailing_bits
-80926e84 fn_80926e84
+80926d8c h264bp_next_nal_unit
+80926e84 h264bp_nal_unit_length
 80926f84 h264bp_find_start_code
 80927014 fn_80927014
 80927480 h264bp_bufapi_num_alloc
@@ -1454,6 +1455,7 @@
 809298e0 h264bp_finish_reference_marking
 80929918 h264bp_decode_nal
 8092a8a0 h264bp_parse_slice_groups
+8092b018 h264bp_bit_length
 8092b580 h264bp_sei_buffering_period
 8092b78c h264bp_sei_recovery_point
 8092b858 h264bp_sei_pic_timing

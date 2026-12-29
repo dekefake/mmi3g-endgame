@@ -4,13 +4,17 @@ void H264(strip_trailing_bits)(Bitstream *bits)
 {
     unsigned size = bits->size;
     signed char bytes = size >> 3 & 3;
+    unsigned word;
     unsigned char last;
     signed char zeros = 0;
 
-    if (bytes)
-        last = bits->data[size >> 5] << (bytes * 8 - 8) >> 24;
-    else
-        last = bits->data[(size >> 5) - 1];
+    if (bytes) {
+        word = bits->data[size >> 5];
+        last = word << (bytes * 8 - 8) >> 24;
+    } else {
+        word = bits->data[(size >> 5) - 1];
+        last = word;
+    }
     if (!(last & 1)) {
         do {
             zeros++;

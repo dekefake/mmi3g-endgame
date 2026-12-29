@@ -29,7 +29,7 @@ int h264bp_register_sections(CodecHandle *handle, SectionRecord *records)
 
 int h264bp_split_nal_units(CodecHandle *handle, NalBuffer *in, DecodeResult *result)
 {
-    result->nal_units = fn_80926e84(in->data, 0, in->length, result);
+    result->nal_units = h264bp_nal_unit_length(in->data, 0, in->length, result);
     return 0;
 }
 

@@ -64,7 +64,7 @@ typedef struct {
 int setjmp(int *env);
 void *memcpy(void *target, const void *source, unsigned size);
 int fn_808f64e8(unsigned *data, int start, int length, DecodeResult *result);
-int fn_80926e84(unsigned *data, int start, int length, DecodeResult *result);
+int h264bp_nal_unit_length(unsigned *data, int start, int length, DecodeResult *result);
 int fn_80927014(SliceState *slice, DecodeResult *result);
 int h264bp_decode_nal(H264Decoder *decoder);
 int fn_8091df40(H264Decoder *decoder);
