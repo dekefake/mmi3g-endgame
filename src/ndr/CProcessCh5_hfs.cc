@@ -545,15 +545,14 @@ int CProcessCh5_hfs::interpretBuffer(unsigned char id, const unsigned char *msg,
 int CProcessCh5_hfs::reconstruct(const CValue &v)
 {
     int off = 0;
+    short i = 0;
     const unsigned char *p = (const unsigned char *)((CValue &)v).payload();
     unsigned char tag = p[0];
     unsigned short len = (p[3] << 8) + p[2];
     if (tag == 0) {
         unsigned char count = p[1];
         const unsigned char *q = p + 4;
-        short i = tag;
-        __asm__("" : "+r"(i));
-        for (; i < count; i++) {
+        for (i = 0; i < count; i++) {
             if (off >= len)
                 break;
             const unsigned char *h = q;
