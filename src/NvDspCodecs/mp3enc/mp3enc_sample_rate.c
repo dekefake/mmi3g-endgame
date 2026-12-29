@@ -1,3 +1,24 @@
+/*
+ * Nearest MP3 sample rate
+ *
+ * Copyright (c) 1999 Albert L Faber
+ * Copyright (c) 2000-2005 Alexander Leidinger
+ *
+ * Follows LAME (https://lame.sourceforge.io), part of its util.c.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 int mp3enc_supported_sample_rate(int rate)
 {
     if (rate <= 8000)
