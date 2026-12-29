@@ -22,6 +22,14 @@ typedef struct {
     int too_many;
 } BN_CTX;
 
+typedef struct {
+    BIGNUM N;
+    BIGNUM Nr;
+    int num_bits;
+    int shift;
+    int flags;
+} BN_RECP_CTX;
+
 #define BN_BITS2 32
 #define BN_BITS4 16
 #define BN_MASK2 0xffffffff
@@ -39,6 +47,22 @@ typedef struct {
         for (ftl = &((a)->d[(a)->top - 1]); (a)->top > 0; (a)->top--) \
             if (*(ftl--)) break; \
     }
+
+#define bn_zero(a) \
+    { \
+        (a)->neg = 0; \
+        (a)->top = 0; \
+        (a)->d[0] = 0; \
+    }
+
+#define bn_ctx_end(ctx) \
+    { \
+        (ctx)->too_many = 0; \
+        (ctx)->depth--; \
+        (ctx)->tos = (ctx)->pos[(ctx)->depth]; \
+    }
+
+#define BN_is_zero(a) (((a)->top == 0) || (((a)->top == 1) && ((a)->d[0] == (BN_ULONG)0)))
 
 extern BN_ULONG bn_sub_words(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n);
 extern void bn_sqr_words(BN_ULONG *r, const BN_ULONG *a, int n);
@@ -71,5 +95,17 @@ extern void BN_init(BIGNUM *a);
 extern void BN_usub_in_place(BIGNUM *r, const BIGNUM *b);
 extern void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n);
 extern void BN_rshift_in_place(BIGNUM *r, unsigned int n);
+extern int BN_div(int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const BIGNUM *divisor, BN_CTX *ctx);
+extern int BN_is_bit_set(const BIGNUM *a, unsigned int n);
+extern int bn_comb_index(int n, const BIGNUM *a);
+extern int BN_sqr(int handle, BIGNUM *r, const BIGNUM *a, BN_CTX *ctx);
+extern int BN_mod_sqr(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *ctx);
+extern int BN_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx);
+extern void BN_clear(BIGNUM *a);
+extern int BN_reciprocal(int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx);
+extern int BN_sub_word(BIGNUM *a, BN_ULONG w);
+extern int BN_add_word(BIGNUM *a, BN_ULONG w);
+extern int BN_div_recp(int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CTX *recp, BN_CTX *ctx);
+extern int BN_mod_mul_reciprocal(int handle, BIGNUM *r, const BIGNUM *x, const BIGNUM *y, BN_RECP_CTX *recp, BN_CTX *ctx);
 
 #endif

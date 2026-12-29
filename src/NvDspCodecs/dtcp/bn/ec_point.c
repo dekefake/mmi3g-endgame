@@ -46,23 +46,23 @@ int ec_point_dbl(int handle, ECPoint *r, const ECPoint *a, BN_CTX *ctx)
         BN_CTX_end(ctx);
         return 0;
     }
-    fn_8073eb28(handle, t5, a->x, curves[handle].p, ctx);
-    fn_8073ebc4(t5, 3);
-    fn_8073eb28(handle, t6, a->z, curves[handle].p, ctx);
-    fn_8073eb28(handle, t1, t6, curves[handle].p, ctx);
-    fn_8073fae8(handle, t6, t1, curves[handle].a, curves[handle].n0, ctx);
-    fn_8073fc54(handle, t1, t5, t6, curves[handle].p, ctx);
+    BN_mod_sqr(handle, t5, a->x, curves[handle].p, ctx);
+    BN_mul_word(t5, 3);
+    BN_mod_sqr(handle, t6, a->z, curves[handle].p, ctx);
+    BN_mod_sqr(handle, t1, t6, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, t6, t1, curves[handle].a, curves[handle].p_recp, ctx);
+    BN_mod_add(handle, t1, t5, t6, curves[handle].p, ctx);
     BN_lshift1(t3, a->y);
-    fn_8073fae8(handle, r->z, t3, a->z, curves[handle].n0, ctx);
-    fn_8073eb28(handle, t5, t3, curves[handle].p, ctx);
-    fn_8073fae8(handle, t2, t5, a->x, curves[handle].n0, ctx);
-    fn_8073eb28(handle, t4, t5, curves[handle].p, ctx);
-    fn_8073fae8(handle, t3, t4, curve_half[handle], curves[handle].n0, ctx);
-    fn_8073eb28(handle, t5, t1, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, r->z, t3, a->z, curves[handle].p_recp, ctx);
+    BN_mod_sqr(handle, t5, t3, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, t2, t5, a->x, curves[handle].p_recp, ctx);
+    BN_mod_sqr(handle, t4, t5, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, t3, t4, curve_half[handle], curves[handle].p_recp, ctx);
+    BN_mod_sqr(handle, t5, t1, curves[handle].p, ctx);
     BN_lshift1(t6, t2);
     BN_mod_sub(handle, t4, t5, t6, curves[handle].p, ctx);
     BN_mod_sub(handle, t5, t2, t4, curves[handle].p, ctx);
-    fn_8073fae8(handle, t6, t5, t1, curves[handle].n0, ctx);
+    BN_mod_mul_reciprocal(handle, t6, t5, t1, curves[handle].p_recp, ctx);
     ret = BN_mod_sub(handle, r->y, t6, t3, curves[handle].p, ctx);
     BN_copy(r->x, t4);
     BN_CTX_end(ctx);
@@ -110,26 +110,26 @@ int ec_point_add(int handle, ECPoint *r, const ECPoint *a, const ECPoint *b, BN_
     }
     BN_copy(t1, a->x);
     BN_copy(t3, a->y);
-    fn_8073eb28(handle, t10, a->z, curves[handle].p, ctx);
-    fn_8073fae8(handle, t2, t10, b->x, curves[handle].n0, ctx);
-    fn_8073fae8(handle, t6, t10, a->z, curves[handle].n0, ctx);
-    fn_8073fae8(handle, t4, t6, b->y, curves[handle].n0, ctx);
+    BN_mod_sqr(handle, t10, a->z, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, t2, t10, b->x, curves[handle].p_recp, ctx);
+    BN_mod_mul_reciprocal(handle, t6, t10, a->z, curves[handle].p_recp, ctx);
+    BN_mod_mul_reciprocal(handle, t4, t6, b->y, curves[handle].p_recp, ctx);
     BN_mod_sub(handle, t6, t1, t2, curves[handle].p, ctx);
-    fn_8073fc54(handle, t7, t1, t2, curves[handle].p, ctx);
+    BN_mod_add(handle, t7, t1, t2, curves[handle].p, ctx);
     BN_mod_sub(handle, t5, t3, t4, curves[handle].p, ctx);
-    fn_8073fc54(handle, t8, t3, t4, curves[handle].p, ctx);
-    fn_8073fae8(handle, r->z, a->z, t6, curves[handle].n0, ctx);
-    fn_8073eb28(handle, t3, t5, curves[handle].p, ctx);
-    fn_8073eb28(handle, t10, t6, curves[handle].p, ctx);
-    fn_8073fae8(handle, t4, t7, t10, curves[handle].n0, ctx);
+    BN_mod_add(handle, t8, t3, t4, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, r->z, a->z, t6, curves[handle].p_recp, ctx);
+    BN_mod_sqr(handle, t3, t5, curves[handle].p, ctx);
+    BN_mod_sqr(handle, t10, t6, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, t4, t7, t10, curves[handle].p_recp, ctx);
     BN_mod_sub(handle, t9, t3, t4, curves[handle].p, ctx);
     BN_lshift1(t2, t9);
     BN_mod_sub(handle, t1, t4, t2, curves[handle].p, ctx);
-    fn_8073fae8(handle, t2, t1, t5, curves[handle].n0, ctx);
-    fn_8073fae8(handle, t3, t6, t10, curves[handle].n0, ctx);
-    fn_8073fae8(handle, t4, t8, t3, curves[handle].n0, ctx);
+    BN_mod_mul_reciprocal(handle, t2, t1, t5, curves[handle].p_recp, ctx);
+    BN_mod_mul_reciprocal(handle, t3, t6, t10, curves[handle].p_recp, ctx);
+    BN_mod_mul_reciprocal(handle, t4, t8, t3, curves[handle].p_recp, ctx);
     BN_mod_sub(handle, t3, t2, t4, curves[handle].p, ctx);
-    ret = fn_8073fae8(handle, r->y, t3, curve_half[handle], curves[handle].n0, ctx);
+    ret = BN_mod_mul_reciprocal(handle, r->y, t3, curve_half[handle], curves[handle].p_recp, ctx);
     BN_copy(r->x, t9);
     BN_CTX_end(ctx);
     return ret;
@@ -148,11 +148,11 @@ int ec_point_to_affine(int handle, ECAffinePoint *r, const ECPoint *a, BN_CTX *c
         BN_CTX_end(ctx);
         return 0;
     }
-    if (!fn_807420f4(handle, t1, a->z, curves[handle].p, ctx)) goto err;
-    fn_8073eb28(handle, t2, t1, curves[handle].p, ctx);
-    fn_8073fae8(handle, r->x, a->x, t2, curves[handle].n0, ctx);
-    fn_8073fae8(handle, t3, t1, t2, curves[handle].n0, ctx);
-    ret = fn_8073fae8(handle, r->y, a->y, t3, curves[handle].n0, ctx);
+    if (!BN_mod_inverse(handle, t1, a->z, curves[handle].p, ctx)) goto err;
+    BN_mod_sqr(handle, t2, t1, curves[handle].p, ctx);
+    BN_mod_mul_reciprocal(handle, r->x, a->x, t2, curves[handle].p_recp, ctx);
+    BN_mod_mul_reciprocal(handle, t3, t1, t2, curves[handle].p_recp, ctx);
+    ret = BN_mod_mul_reciprocal(handle, r->y, a->y, t3, curves[handle].p_recp, ctx);
 err:
     BN_CTX_end(ctx);
     return ret;
@@ -172,20 +172,20 @@ int ec_mul_base(int handle, ECAffinePoint *r, const BIGNUM *k, BN_CTX *ctx)
     ret = t.z ? 1 : 0;
     if (ret) {
         for (i = 32; i > 0; i--) {
-            n = fn_8073e93c(i - 1, k);
+            n = bn_comb_index(i - 1, k);
             if (n) {
-                BN_copy(t.x, base_points[handle][n].x);
-                BN_copy(t.y, base_points[handle][n].y);
-                BN_copy(t.z, base_points[handle][n].z);
+                BN_copy(t.x, comb_points[handle][n].x);
+                BN_copy(t.y, comb_points[handle][n].y);
+                BN_copy(t.z, comb_points[handle][n].z);
                 break;
             }
         }
         for (i--; i > 0; i--) {
             ret = ec_point_dbl(handle, &t, &t, ctx);
             if (!ret) break;
-            n = fn_8073e93c(i - 1, k);
+            n = bn_comb_index(i - 1, k);
             if (n) {
-                ret = ec_point_add(handle, &t, &t, &base_points[handle][n], ctx);
+                ret = ec_point_add(handle, &t, &t, &comb_points[handle][n], ctx);
                 if (!ret) break;
             }
         }
@@ -238,7 +238,7 @@ void fn_807410d4(int handle, unsigned int *w)
 
 int BN_nnmod(int handle, BIGNUM *r, const BIGNUM *m, const BIGNUM *d, BN_CTX *ctx)
 {
-    if (!fn_8073d400(handle, 0, r, m, d, ctx)) return 0;
+    if (!BN_div(handle, 0, r, m, d, ctx)) return 0;
     if (!r->neg) return 1;
     (d->neg ? BN_sub : BN_add)(r, r, d);
     return 1;

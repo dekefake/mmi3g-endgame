@@ -3,6 +3,12 @@
 
 #include "bn.h"
 
+#define ASM_GAP(address, nops) \
+    void gap_##address(void) \
+    { \
+        asm("\t.loop " #nops "\n\tnop\n\t.endloop"); \
+    }
+
 #define SESSIONS 4
 #define ERR_NUM_ERRORS 16
 
@@ -31,7 +37,10 @@ typedef struct {
     int unknown_10c;
     int unknown_110;
     int unknown_114;
-    int timers[4];
+    int timer_0;
+    int timer_1;
+    int timer_2;
+    int timer_3;
     int unknown_128;
     int unknown_12c;
     int unknown_130[3];
@@ -43,12 +52,14 @@ typedef struct {
 
 extern int var_807fc418[2];
 extern Session sessions[2][SESSIONS];
+extern const int comb_weights[5];
 extern int err_func[2][ERR_NUM_ERRORS];
 extern int err_reason[2][ERR_NUM_ERRORS];
 extern int err_top[2];
 
 extern int fn_80746d44(int handle, int timer, Exchange *exchange);
 extern void release_slot(int handle, BufferSlot *slot);
+extern void *memcpy(void *to, const void *from, unsigned int n);
 extern void *memset(void *s, int c, unsigned int n);
 
 #endif
