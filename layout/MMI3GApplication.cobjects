@@ -1061,6 +1061,8 @@ split src/MMI3GApplication/vcardexchange/CVCardSetUSBFileNames.cc
 split src/MMI3GApplication/vcardexchange/base64.cc
 split src/MMI3GApplication/vcardexchange/naviLocation.cc
 split src/MMI3GApplication/vcardexchange/vCardText.cc
+split src/MMI3GApplication/vcardexchange/CVCardExchangePresCtrl_candidates.cc
+split src/MMI3GApplication/vcardexchange/vCardFileAccess.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_callconvert.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_power.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_calls.cc
@@ -9545,6 +9547,7 @@ split src/MMI3GApplication/profilemanager/toProfileNumber.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerPresCtrl_finalizeDownloadToProfileResult.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerInsertPhoneData_insertEntries.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerPresCtrl_results.cc
+split src/MMI3GApplication/profilemanager/CProfileManagerPresCtrl_nameResults.cc
 split src/MMI3GApplication/most/CSpeechFblock.cc
 split src/MMI3GApplication/most/CHBParaBoolField.cc
 split src/MMI3GApplication/most/CHBParaBitField.cc
@@ -12122,6 +12125,7 @@ split src/MMI3GApplication/most/CTemicBTConnectionListEntry_assign.cc
 split src/MMI3GApplication/most/CHBMOSTServiceBrokerImpl_requests.cc
 split src/MMI3GApplication/most/CHBRegistryProvider_logDev.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
+split src/MMI3GApplication/addressbook/CADBSpellerResult_totalHits.cc
 split src/MMI3GApplication/nav/MapPresCtrl_landmark.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_deleteFiles.cc
 split src/MMI3GApplication/persistence/CPersistencyRegistration_setFullyOperable.cc

@@ -125,6 +125,10 @@ public:
     void moveHomeProfileResult(const int &result) __asm__("FUN_0919efe0");
     void deleteProfilesResult(const int &result) __asm__("FUN_0919f078");
     void savePinResult(const int &result) __asm__("FUN_0919f1a8");
+    void setNameResult(const int &result) __asm__("FUN_0919f110");
+    void setPinResult(const int &result) __asm__("FUN_0919f240");
+    void entryMeterResult(const unsigned &localEntries, const unsigned &phoneEntries,
+                          const unsigned &totalPhoneEntries) __asm__("FUN_0919ef30");
     void selectActiveProfileResult(const int &result) __asm__("FUN_0919f2d8");
     void newDeviceConnected(const CHBString &name) __asm__("FUN_0919f630");
     void setMaximumCacheSize(unsigned size) __asm__("FUN_0919fa48");

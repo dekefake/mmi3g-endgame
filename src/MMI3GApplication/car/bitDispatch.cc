@@ -693,6 +693,9 @@ extern const char sLdwError[] __asm__("s_0967097c");
 char *resolveLdw(int handle) __asm__("FUN_091e4698");
 int ldwSetupChanged(SLdwOwner *self) __asm__("FUN_0885a420");
 void ldwSetupDone(SLdwOwner *self) __asm__("FUN_08859324");
+unsigned char ldwProfile(SLdwOwner *self) __asm__("FUN_0885a3a8");
+int ldwIsValid(SLdwOwner *self) __asm__("FUN_0885a444");
+unsigned ldwFlags(SLdwOwner *self) __asm__("FUN_0885a454");
 int ldwIsHca(SLdwOwner *self) __asm__("FUN_0885a468");
 int ldwIsLdw(SLdwOwner *self) __asm__("FUN_0885a4b8");
 void ldwCheckKey(SLdwOwner *self, int idx, const SBits *bits, const unsigned char *setup, int *out, int both) __asm__("FUN_0885a5c8");
@@ -837,4 +840,26 @@ void processStatusLDW(SLdwOwner *self, int pos, int error)
     } else {
         trace.warning(sLdwError, pos);
     }
+}
+
+int ldwIsHca(SLdwOwner *self)
+{
+    if (ldwSetupChanged(self))
+        return 0;
+    if (ldwProfile(self) != 4)
+        return 0;
+    if (!ldwIsValid(self))
+        return 0;
+    return ldwFlags(self) >> 1 & 1;
+}
+
+int ldwIsLdw(SLdwOwner *self)
+{
+    if (ldwSetupChanged(self))
+        return 1;
+    if (ldwProfile(self) != 4)
+        return 0;
+    if (!ldwIsValid(self))
+        return 0;
+    return ldwFlags(self) & 1;
 }
