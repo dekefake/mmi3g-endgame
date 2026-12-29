@@ -274,6 +274,7 @@
 807739e0 68 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .text=_mpeg2_table_records 4.32 -o3 -ml3
 80773a48 1a4 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .gap=_mpeg2_init_tables 4.32 -o3 -ml3
 80773c00 1a4 src/NvDspCodecs/mpeg2/mpeg2_memory.c .text 4.32 -o3 -ml3
+80773dc0 184 src/NvDspCodecs/mpeg2/mpeg2_defaults.c .text 4.32 -o3 -ml3
 80773f60 100 src/NvDspCodecs/mpeg2/mpeg2_read_tree.c .text 4.32 -o3 -ml3
 80774240 d8 src/NvDspCodecs/mpeg2/mpeg2_finish_field.c .text 4.32 -o3 -ml3
 80774400 c src/NvDspCodecs/mpeg2/mpeg2_alg_activate.c .text 4.32 -o3 -ml3

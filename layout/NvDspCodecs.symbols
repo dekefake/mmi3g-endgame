@@ -1449,6 +1449,8 @@
 809905e0 h264bp_update_qp
 80991380 h264bp_cavlc_intra_4x4_modes
 809928e0 mpeg2_skip_bits
+80992e40 mpeg2_read_vectors
+80994560 mpeg2_predict_frame
 80994e60 mpeg2_get_bit
 80994ec0 mpeg2_get_bits
 80994f40 mpeg2_show_bits
