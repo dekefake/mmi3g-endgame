@@ -269,9 +269,6 @@
 8085b3f8 8 src/NvDspCodecs/mixer/video_port_fill_chroma.c
 8085b400 291 src/NvDspCodecs/mixer/video_port_driver_strings.c
 8085b691 7 src/NvDspCodecs/wrappers/pcmdec_name.c
-8085b698 140 src/NvDspCodecs/wrappers/aaclcdec_create_memtab.c
-8085b7d8 140 src/NvDspCodecs/wrappers/aaclcdec_delete_memtab.c
-8085b918 9 src/NvDspCodecs/wrappers/aaclcdec_name.c
 8085b921 4 src/NvDspCodecs/bios/mem_module_name.c
 8085b928 140 src/NvDspCodecs/wrappers/sbcdec_setup_memtab.c
 8085ba68 140 src/NvDspCodecs/wrappers/sbcdec_delete_memtab.c
