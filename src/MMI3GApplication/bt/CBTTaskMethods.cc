@@ -3,6 +3,11 @@
 class CBTTask {
 public:
     int timeout() __asm__("FUN_088028e6");
+    unsigned id() const __asm__("FUN_08802984");
+
+private:
+    int m_pad0[3];
+    unsigned m_id;
 };
 
 class CBTTasksManager {
@@ -23,4 +28,9 @@ int CBTTasksManager::shutdown()
 {
     m_20 = 1;
     return m_16;
+}
+
+unsigned CBTTask::id() const
+{
+    return m_id;
 }

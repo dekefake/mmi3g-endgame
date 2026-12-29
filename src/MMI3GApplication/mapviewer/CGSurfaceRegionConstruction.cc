@@ -11,6 +11,7 @@ public:
 class CGSurfaceRegion {
 public:
     CGSurfaceRegion();
+    const CScreenRect &area() const __asm__("FUN_08d112ce");
 
 private:
     int m_0;
@@ -20,4 +21,9 @@ private:
 CGSurfaceRegion::CGSurfaceRegion()
     : m_0(0)
 {
+}
+
+const CScreenRect &CGSurfaceRegion::area() const
+{
+    return m_4;
 }

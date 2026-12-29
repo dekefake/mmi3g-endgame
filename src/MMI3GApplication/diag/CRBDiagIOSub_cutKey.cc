@@ -11,10 +11,20 @@ public:
     virtual CDiagParameters *cloneValues();
 };
 
+class CRBDiagUnpacker {
+public:
+    int unpack(CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b3148");
+};
+
 class CRBDiagIOSub {
 public:
     int openKeyCount() const __asm__("FUN_093b1d34");
     int cutKey(CRBDiagInput *input, CDiagParameters **values) __asm__("FUN_093b1d6c");
+    int getIndex(CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b3fe4");
+
+private:
+    int m_pad0[10];
+    CRBDiagUnpacker *m_rBDiagUnpacker;
 };
 
 int CRBDiagIOSub::cutKey(CRBDiagInput *input, CDiagParameters **values)
@@ -29,4 +39,9 @@ int CRBDiagIOSub::cutKey(CRBDiagInput *input, CDiagParameters **values)
     if (!count)
         return 1;
     return parameters->clip(count, -1);
+}
+
+int CRBDiagIOSub::getIndex(CDiagParameters *values, CDiagParameters **result)
+{
+    return m_rBDiagUnpacker->unpack(values, result);
 }

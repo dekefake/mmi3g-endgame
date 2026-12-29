@@ -7,27 +7,9 @@ struct SNavState {
     int m_16;
 };
 
-struct SNavState_2 {
-    void assign(int b) __asm__("FUN_081fd92c");
-    short m_0;
-};
-
-struct SNavState_3 {
-    void assign(int b) __asm__("FUN_081fd954");
-    short m_0;
-};
-
 struct SNavSlot {
     int take() __asm__("FUN_081ffe3c");
     int m_0;
-};
-
-struct SNavState_4 {
-    void assign(int b, int c) __asm__("FUN_08204f5c");
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
 };
 
 struct SNavTypedField {
@@ -83,25 +65,9 @@ struct SNavState_7 {
     short m_0;
 };
 
-struct SNavState_8 {
-    void assign(int b, int c, int d) __asm__("FUN_0822973a");
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 struct SNavState_9 {
     void assign() __asm__("FUN_0822f690");
     int m_0;
-};
-
-struct SNavState_10 {
-    void assign(int b) __asm__("FUN_08236cf8");
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
 };
 
 extern short g_navScalar __asm__("d_09c9a676");
@@ -110,31 +76,6 @@ extern unsigned char g_navScalar_2 __asm__("d_09c9a66c");
 unsigned char getNavScalar_2() __asm__("FUN_08280774");
 struct SNavState_11 {
     void assign() __asm__("FUN_08286814");
-    short m_0;
-};
-
-struct SNavState_12 {
-    void assign() __asm__("FUN_08286840");
-    short m_0;
-};
-
-struct SNavState_13 {
-    void assign() __asm__("FUN_08287214");
-    signed char m_0;
-};
-
-struct SNavState_14 {
-    void assign() __asm__("FUN_08289ad2");
-    signed char m_0;
-};
-
-struct SNavState_15 {
-    void assign() __asm__("FUN_08289b40");
-    int m_0;
-};
-
-struct SNavState_16 {
-    void assign() __asm__("FUN_082944ac");
     short m_0;
 };
 
@@ -160,12 +101,6 @@ struct SNavState_18 {
     int m_0;
     int m_pad0[3];
     int m_16;
-};
-
-struct SNavTypedField_8 {
-    short get692() const __asm__("FUN_082a445c");
-    int m_pad0[173];
-    short m_692;
 };
 
 extern signed char g_navScalar_5 __asm__("d_09cb3f5c");
@@ -219,11 +154,6 @@ struct SNavState_21 {
     int m_pad0[4];
     int m_16;
     int m_20;
-};
-
-struct SNavState_22 {
-    void assign() __asm__("FUN_082bc618");
-    int m_0;
 };
 
 struct SNavTypedField_10 {
@@ -340,14 +270,6 @@ struct SNavTypedField_17 {
     short m_16;
 };
 
-struct SNavState_35 {
-    void assign(int b, int c, int d) __asm__("FUN_08e3b660");
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 struct SNavState_36 {
     void assign(int b) __asm__("FUN_08e7c79c");
     signed char m_0;
@@ -356,13 +278,6 @@ struct SNavState_36 {
 struct SNavState_37 {
     void assign(int b, int c) __asm__("FUN_08e7e8c0");
     int m_0;
-    int m_4;
-    int m_8;
-};
-
-struct SNavState_38 {
-    void assign(int b, int c) __asm__("FUN_08e9e19c");
-    int m_pad0;
     int m_4;
     int m_8;
 };
@@ -424,11 +339,6 @@ struct SNavTypedField_18 {
     short m_8;
 };
 
-struct SNavState_48 {
-    void assign() __asm__("FUN_08ed66d8");
-    int m_0;
-};
-
 struct SNavTypedField_19 {
     unsigned short get6248() const __asm__("FUN_08ee0cec");
     int m_pad0[1562];
@@ -446,13 +356,6 @@ struct SNavTypedField_20 {
     unsigned short get4() const __asm__("FUN_08f014e0");
     int m_pad0;
     unsigned short m_4;
-};
-
-struct SNavState_50 {
-    void assign(int b, int c) __asm__("FUN_08f38158");
-    int m_0;
-    int m_4;
-    int m_8;
 };
 
 struct SNavState_51 {
@@ -478,27 +381,10 @@ struct SNavTypedField_23 {
     unsigned short m_20;
 };
 
-struct SNavState_52 {
-    void assign(int b, int c) __asm__("FUN_0938ce9c");
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 void SNavState::assign(int b)
 {
     m_12 = -1;
     m_16 = b;
-}
-
-void SNavState_2::assign(int b)
-{
-    m_0 = b;
-}
-
-void SNavState_3::assign(int b)
-{
-    m_0 = b;
 }
 
 int SNavSlot::take()
@@ -506,14 +392,6 @@ int SNavSlot::take()
     int prev = m_0;
     m_0 = 0;
     return prev;
-}
-
-void SNavState_4::assign(int b, int c)
-{
-    m_8 = 0;
-    m_0 = b;
-    m_4 = c;
-    m_12 = 1;
 }
 
 unsigned short SNavTypedField::get296() const
@@ -562,25 +440,9 @@ void SNavState_7::assign(int b)
     m_0 = b;
 }
 
-void SNavState_8::assign(int b, int c, int d)
-{
-    m_0 = b;
-    m_4 = c;
-    m_8 = d;
-    m_12 = 1;
-}
-
 void SNavState_9::assign()
 {
     m_0 = 0;
-}
-
-void SNavState_10::assign(int b)
-{
-    m_0 = 0;
-    m_4 = 0;
-    m_8 = b;
-    m_12 = 0;
 }
 
 short getNavScalar()
@@ -594,31 +456,6 @@ unsigned char getNavScalar_2()
 }
 
 void SNavState_11::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_12::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_13::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_14::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_15::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_16::assign()
 {
     m_0 = 0;
 }
@@ -648,11 +485,6 @@ void SNavState_18::assign()
 {
     m_16 = 1;
     m_0 = 1;
-}
-
-short SNavTypedField_8::get692() const
-{
-    return m_692;
 }
 
 signed char getNavScalar_5()
@@ -745,11 +577,6 @@ void SNavState_21::assign(int b, int c)
 {
     m_16 = b;
     m_20 = c;
-}
-
-void SNavState_22::assign()
-{
-    m_0 = 0;
 }
 
 unsigned char SNavTypedField_10::get4() const
@@ -857,13 +684,6 @@ short SNavTypedField_17::get16() const
     return m_16;
 }
 
-void SNavState_35::assign(int b, int c, int d)
-{
-    m_4 = b;
-    m_8 = c;
-    m_12 = d;
-}
-
 void SNavState_36::assign(int b)
 {
     m_0 = b;
@@ -874,12 +694,6 @@ void SNavState_37::assign(int b, int c)
     m_0 = b;
     m_4 = -1;
     m_8 = c;
-}
-
-void SNavState_38::assign(int b, int c)
-{
-    m_8 = b;
-    m_4 = c;
 }
 
 void SNavState_39::assign()
@@ -947,11 +761,6 @@ short SNavTypedField_18::get8() const
     return m_8;
 }
 
-void SNavState_48::assign()
-{
-    m_0 = 0;
-}
-
 unsigned short SNavTypedField_19::get6248() const
 {
     return m_6248;
@@ -967,13 +776,6 @@ void SNavState_49::assign(int b, int c, int d)
 unsigned short SNavTypedField_20::get4() const
 {
     return m_4;
-}
-
-void SNavState_50::assign(int b, int c)
-{
-    m_0 = b;
-    m_4 = c;
-    m_8 = 1;
 }
 
 void SNavState_51::assign()
@@ -994,11 +796,4 @@ unsigned short SNavTypedField_22::get40() const
 unsigned short SNavTypedField_23::get20() const
 {
     return m_20;
-}
-
-void SNavState_52::assign(int b, int c)
-{
-    m_8 = b;
-    m_0 = c;
-    m_4 = 0;
 }

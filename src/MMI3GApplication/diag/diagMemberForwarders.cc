@@ -240,21 +240,6 @@ private:
     CDiagTarget_16 *m_target;
 };
 
-class CDiagTarget_17 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_093b3148");
-    char m_0;
-};
-
-class CDiagForwarder_16 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_093b3fe4");
-
-private:
-    int m_pad[10];
-    CDiagTarget_17 *m_target;
-};
-
 class CDiagTarget_18 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_093b3368");
@@ -405,11 +390,6 @@ int CDiagForwarder_14::invoke(int b, int c, int d)
 }
 
 int CDiagForwarder_15::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
-}
-
-int CDiagForwarder_16::invoke(int b, int c, int d)
 {
     return m_target->invoke(b, c, d);
 }

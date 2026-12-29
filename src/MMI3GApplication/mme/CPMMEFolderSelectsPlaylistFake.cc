@@ -135,3 +135,8 @@ void CPMMEFolderSelectsPlaylistFake::syncState(const unsigned long long &state)
             selectIsPlaylist();
     }
 }
+
+CPMMEFolderSelectsPlaylistFake *CPMMEFolderSelectsPlaylistFake::self()
+{
+    return this;
+}

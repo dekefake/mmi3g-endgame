@@ -701,3 +701,8 @@ int btFillRow20BField(void *pool, SBtRow20BFields *row, int col, char **src)
     }
     return ok;
 }
+
+void CGcfTableParser8::finalizeRows()
+{
+    clear();
+}

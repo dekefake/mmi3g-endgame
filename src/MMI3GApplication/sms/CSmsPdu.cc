@@ -236,3 +236,8 @@ int CSmsPdu::decode(const int storage, const CHBString &hex)
     delete[] octets;
     return result;
 }
+
+CSmsPdu *CSmsPdu::self()
+{
+    return this;
+}

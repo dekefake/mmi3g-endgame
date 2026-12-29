@@ -46,3 +46,8 @@ int CLwtIndexSet::add(const int &value)
     }
     return isKnown;
 }
+
+unsigned CLwtIndexSet::getAmount() const
+{
+    return m_amount;
+}

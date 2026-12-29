@@ -22,6 +22,7 @@ public:
     unsigned short address() const __asm__("FUN_090339b8");
     unsigned char instance() const __asm__("FUN_09033a08");
     unsigned block() const __asm__("FUN_09033a1c");
+    int invalid() const __asm__("FUN_09033a40");
 
 private:
     unsigned long long m_key;
@@ -58,4 +59,9 @@ unsigned char CSyncSourceResourceDescriptor::instance() const
 unsigned CSyncSourceResourceDescriptor::block() const
 {
     return m_key >> 40;
+}
+
+int CSyncSourceResourceDescriptor::invalid() const
+{
+    return m_16;
 }

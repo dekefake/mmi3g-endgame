@@ -7,6 +7,7 @@ public:
     int write(const void *data, int size, int timeout) __asm__("FUN_0808017c");
     int lastResult() __asm__("FUN_08082e10");
     int isOpen() __asm__("FUN_08082e38");
+    int devctl(int dcmd, void *data, int size, int *info, int timeout) __asm__("FUN_0808028c");
 
     int m_0;
 };
@@ -18,6 +19,7 @@ public:
     int write(const void *buffer, int size, int timeout) __asm__("FUN_08fa129c");
     int lastError() __asm__("FUN_08fa12cc");
     int isOpen() __asm__("FUN_08fa12e4");
+    int devctl(int command, void *buffer, int size, int *info, int timeout) __asm__("FUN_08fa12b4");
 
 private:
     int m_0;
@@ -47,4 +49,9 @@ int CGSwdlIODeviceQNX::lastError()
 int CGSwdlIODeviceQNX::isOpen()
 {
     return m_close.isOpen();
+}
+
+int CGSwdlIODeviceQNX::devctl(int command, void *buffer, int size, int *info, int timeout)
+{
+    return m_close.devctl(command, buffer, size, info, timeout);
 }

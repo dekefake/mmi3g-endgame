@@ -30,21 +30,6 @@ private:
     CNavSemaphore m_target;
 };
 
-class SArmList {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_0821e9f4");
-    char m_0;
-};
-
-class CNavNosibForwarder_3 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_0828c750");
-
-private:
-    int m_pad[55];
-    SArmList m_target;
-};
-
 class CNavNosibTarget {
 public:
     void invoke(int b, int c, int d) __asm__("FUN_08de2f10");
@@ -80,11 +65,6 @@ void CNavNosibForwarder::destroy(int b, int c, int d)
 }
 
 void CNavNosibForwarder_2::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CNavNosibForwarder_3::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

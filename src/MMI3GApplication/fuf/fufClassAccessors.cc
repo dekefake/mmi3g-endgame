@@ -108,7 +108,6 @@ class SFufRecord_6 {
 public:
     void set8(int value) __asm__("FUN_08e65698");
     int get8() const __asm__("FUN_08e656a8");
-    void noop() __asm__("FUN_08e656ce");
 
 private:
     int m_pad0[2];
@@ -140,19 +139,6 @@ public:
     void noop() __asm__("FUN_08e6a0fe");
 };
 
-class SFufRecord_8 {
-public:
-    int get0() const __asm__("FUN_08e6c320");
-
-private:
-    int m_0;
-};
-
-class SFufPairEntry_3 {
-public:
-    void noop() __asm__("FUN_08e6c3ba");
-};
-
 class CNodeCursor {
 public:
     int get4() const __asm__("FUN_08e6de3e");
@@ -181,16 +167,6 @@ private:
 class CNodeQueue {
 public:
     void noop() __asm__("FUN_08e6eaa6");
-};
-
-class SFufPairEntry_5 {
-public:
-    void noop() __asm__("FUN_08e6edda");
-};
-
-class SFufPairEntry_6 {
-public:
-    void noop() __asm__("FUN_08e6f24e");
 };
 
 class SSavedEnds {
@@ -239,15 +215,6 @@ public:
     int value() const __asm__("FUN_08e72f6c");
 };
 
-class SFufData_9 {
-public:
-    int get12() const __asm__("FUN_08e740e8");
-
-private:
-    int m_pad0[3];
-    int m_12;
-};
-
 class SFufData_10 {
 public:
     SFufData_10 *self() __asm__("FUN_08e76018");
@@ -256,15 +223,6 @@ public:
 class CFufInterface_3 {
 public:
     int value() const __asm__("FUN_08e76270");
-};
-
-class SFufData_11 {
-public:
-    int get8() const __asm__("FUN_08e76628");
-
-private:
-    int m_pad0[2];
-    int m_8;
 };
 
 class SSavedLocation {
@@ -357,10 +315,6 @@ int SFufRecord_6::get8() const
     return m_8;
 }
 
-void SFufRecord_6::noop()
-{
-}
-
 int SFufData_5::get0() const
 {
     return m_0;
@@ -395,15 +349,6 @@ void CNodeFeature::noop()
 {
 }
 
-int SFufRecord_8::get0() const
-{
-    return m_0;
-}
-
-void SFufPairEntry_3::noop()
-{
-}
-
 int CNodeCursor::get4() const
 {
     return m_4;
@@ -434,14 +379,6 @@ int SFufData_7::get0_4() const
 }
 
 void CNodeQueue::noop()
-{
-}
-
-void SFufPairEntry_5::noop()
-{
-}
-
-void SFufPairEntry_6::noop()
 {
 }
 
@@ -487,11 +424,6 @@ int CFufInterface_2::value() const
     return 0;
 }
 
-int SFufData_9::get12() const
-{
-    return m_12;
-}
-
 SFufData_10 *SFufData_10::self()
 {
     return this;
@@ -500,11 +432,6 @@ SFufData_10 *SFufData_10::self()
 int CFufInterface_3::value() const
 {
     return 0;
-}
-
-int SFufData_11::get8() const
-{
-    return m_8;
 }
 
 void SSavedLocation::noop()

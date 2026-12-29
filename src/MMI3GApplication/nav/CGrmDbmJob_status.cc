@@ -9,6 +9,7 @@ extern const char formatJobReturnStatus[] __asm__("s_0941d990");
 class CGrmDbmJob {
 public:
     void setJobReturnStatus(int status, int error) __asm__("FUN_0820c688");
+    void setJobType(int type) __asm__("FUN_0820c714");
 
 private:
     void *m_vtable;
@@ -17,6 +18,8 @@ private:
     int m_status;
     int m_error;
     int m_finished;
+    int m_pad24;
+    int m_jobType;
 };
 
 void CGrmDbmJob::setJobReturnStatus(int status, int error)
@@ -57,4 +60,9 @@ void CGrmJobTable::cancel(int reason, unsigned index, int jobId)
         if (slot.isActive() && jobId == slot.jobId())
             slot.cancel(reason);
     }
+}
+
+void CGrmDbmJob::setJobType(int type)
+{
+    m_jobType = type;
 }

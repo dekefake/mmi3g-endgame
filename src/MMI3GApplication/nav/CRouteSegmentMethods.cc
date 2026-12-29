@@ -483,6 +483,7 @@ public:
     const CSegmentArea &getArea() __asm__("FUN_082208c2");
     const CWayPosition *getStart() __asm__("FUN_082208ea");
     const CWayPosition *getEnd() __asm__("FUN_082208fe");
+    int getTime() __asm__("FUN_08220912");
 
     int m_0[5];
     unsigned char m_type;
@@ -497,6 +498,8 @@ public:
     CWayPosition m_start;
     int m_216[2];
     CWayPosition m_end;
+    int m_pad228[2];
+    int m_time;
 };
 
 class CRouteSegmentSender {
@@ -1181,4 +1184,9 @@ CWayIterator &CWayIterator::operator--()
 {
     stepBack();
     return *this;
+}
+
+int CRouteSegment::getTime()
+{
+    return m_time;
 }

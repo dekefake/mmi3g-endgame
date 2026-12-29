@@ -86,11 +86,6 @@ private:
     int m_4;
 };
 
-class SSmsData_2 {
-public:
-    SSmsData_2 *self() __asm__("FUN_08f77a6c");
-};
-
 class CSmsPdu {
 public:
     void set512(int value) __asm__("FUN_08f789e6");
@@ -173,11 +168,6 @@ int Browser7BaseBase::get4() const
 int SSmsData::get4() const
 {
     return m_4;
-}
-
-SSmsData_2 *SSmsData_2::self()
-{
-    return this;
 }
 
 void CSmsPdu::set512(int value)

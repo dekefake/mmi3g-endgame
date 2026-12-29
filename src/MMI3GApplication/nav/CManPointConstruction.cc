@@ -42,6 +42,9 @@ class CManPoint : public CNavPoint {
 public:
     CManPoint();
     ~CManPoint();
+    int distance() const __asm__("FUN_0828c400");
+    int index() const __asm__("FUN_0828c410");
+    int kind() const __asm__("FUN_082a41b0");
 
     int m_12;
     int m_16;
@@ -603,4 +606,19 @@ CRGIPDLock::CRGIPDLock(CRGIPD *rgipd)
 {
     m_0 = rgipd;
     lock(rgipd, -1);
+}
+
+int CManPoint::distance() const
+{
+    return m_12;
+}
+
+int CManPoint::index() const
+{
+    return m_16;
+}
+
+int CManPoint::kind() const
+{
+    return m_12;
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CUsbDeviceListC1Ev=0x085dfad0 _ZN15CKeyPanelBufferC1ERKS_=0x085fd05c _ZN15CKeypanelObjectC1Ei=0x085fd144 _ZN17CUsbDeviceDetailsC1Ev=0x085f9820 _ZN19CMmeApiEventsObjectC2Ev=0x08f9ceac _ZN25CSPHUsbDeviceInfoResponseC1ER15CHBOutputStream=0x085fa638 _ZTV15CKeypanelObject=0x0959beb8 memcpy=0x08049910 */
+/* asmtree-syms: _ZN14CUsbDeviceListC1Ev=0x085dfad0 _ZN15CKeyPanelBufferC1ERKS_=0x085fd05c _ZN15CKeypanelObjectC1Ei=0x085fd144 _ZN17CUsbDeviceDetailsC1Ev=0x085f9820 _ZN19CMmeApiEventsObjectC2Ev=0x08f9ceac _ZN25CSPHUsbDeviceInfoResponseC1ER15CHBOutputStream=0x085fa638 _ZN25CSPHUsbDeviceInfoResponseC1Ev=0x085fa344 _ZTV15CKeypanelObject=0x0959beb8 memcpy=0x08049910 */
 #pragma interface
 
 class CHBOutputStream;
@@ -23,6 +23,7 @@ public:
 class CSPHUsbDeviceInfoResponse {
 public:
     CSPHUsbDeviceInfoResponse(CHBOutputStream &stream);
+    CSPHUsbDeviceInfoResponse();
 
     CUsbDeviceList m_0;
     CUsbDeviceDetails m_20;
@@ -83,4 +84,8 @@ CKeypanelObject::CKeypanelObject(int value)
     set32(1);
     set36(1);
     set40(5);
+}
+
+CSPHUsbDeviceInfoResponse::CSPHUsbDeviceInfoResponse()
+{
 }

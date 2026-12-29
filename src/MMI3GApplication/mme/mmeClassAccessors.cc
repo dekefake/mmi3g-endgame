@@ -19,11 +19,6 @@ public:
     void noop_2() __asm__("FUN_083e4276");
 };
 
-class SMmeData_2 {
-public:
-    void noop() __asm__("FUN_083f0664");
-};
-
 class CSGMmeInternalNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08453032");
@@ -82,11 +77,6 @@ public:
     void noop() __asm__("FUN_0845fbb4");
 };
 
-class SMmeData_3 {
-public:
-    void noop() __asm__("FUN_0845fc40");
-};
-
 class CAutoPlayInfo {
 public:
     void noop() __asm__("FUN_0845fcfc");
@@ -132,11 +122,6 @@ public:
     void noop() __asm__("FUN_0877bac8");
 };
 
-class SMmeData_4 {
-public:
-    SMmeData_4 *self() __asm__("FUN_0877bb30");
-};
-
 class CPIPodDetailInfoCtrl {
 public:
     int get1064() const __asm__("FUN_0878a480");
@@ -175,10 +160,6 @@ class SMmeData_6 {
 public:
     int get20() const __asm__("FUN_08793872");
     void *addr32() __asm__("FUN_08793a56");
-    void *addr24() __asm__("FUN_08793ab4");
-    void *addr40() __asm__("FUN_08793ac6");
-    void *addr80() __asm__("FUN_08793ad8");
-    void *addr84() __asm__("FUN_08793aea");
     void *addr40_2() __asm__("FUN_08793afc");
 
 private:
@@ -232,17 +213,8 @@ private:
 
 class SMmeData_8 {
 public:
-    void set12() __asm__("FUN_087a4c1e");
-    void reset12() __asm__("FUN_087a4c30");
-    void reset16() __asm__("FUN_087a4c42");
-    void set24() __asm__("FUN_087a4c54");
-    void reset24() __asm__("FUN_087a4c66");
-    void set28() __asm__("FUN_087a4c78");
-    void reset28() __asm__("FUN_087a4c8a");
-    void set32() __asm__("FUN_087a4c9c");
     void reset32() __asm__("FUN_087a4cae");
     void set36() __asm__("FUN_087a4cc0");
-    void reset36() __asm__("FUN_087a4cd2");
 
 private:
     int m_pad0[3];
@@ -255,46 +227,9 @@ private:
     int m_36;
 };
 
-class SMmeData_9 {
-public:
-    int get16() const __asm__("FUN_087a4f10");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
-class SMmeData_10 {
-public:
-    SMmeData_10 *self() __asm__("FUN_087ae63c");
-};
-
-class SMmeData_11 {
-public:
-    void *addr56() __asm__("FUN_087b2af8");
-
-private:
-    int m_pad0[14];
-    int m_56;
-};
-
-class SMmeData_12 {
-public:
-    SMmeData_12 *self() __asm__("FUN_087b7798");
-};
-
 class SMmeSortedMap6 {
 public:
     void noop() __asm__("FUN_087cb4a0");
-};
-
-class SMmeData_13 {
-public:
-    void *addr28() __asm__("FUN_087cbb70");
-
-private:
-    int m_pad0[7];
-    int m_28;
 };
 
 class CDSyncTrState {
@@ -326,16 +261,6 @@ public:
 private:
     int m_pad0[3];
     int m_12;
-};
-
-class SMmeData_14 {
-public:
-    SMmeData_14 *self() __asm__("FUN_087d78f4");
-};
-
-class SMmeData_15 {
-public:
-    SMmeData_15 *self() __asm__("FUN_087d8efc");
 };
 
 class SMmeData_16 {
@@ -390,10 +315,6 @@ void SMmeData::noop_2()
 {
 }
 
-void SMmeData_2::noop()
-{
-}
-
 void CSGMmeInternalNotificationAttributes::reset0()
 {
     m_0 = 0;
@@ -432,10 +353,6 @@ void CMmePlaybackAttribute0::noop()
 {
 }
 
-void SMmeData_3::noop()
-{
-}
-
 void CAutoPlayInfo::noop()
 {
 }
@@ -465,11 +382,6 @@ void *CTemperatureListener::addr28()
 
 void CPMMERetryState::noop()
 {
-}
-
-SMmeData_4 *SMmeData_4::self()
-{
-    return this;
 }
 
 int CPIPodDetailInfoCtrl::get1064() const
@@ -511,26 +423,6 @@ void *SMmeData_6::addr32()
     return &m_32;
 }
 
-void *SMmeData_6::addr24()
-{
-    return &m_24;
-}
-
-void *SMmeData_6::addr40()
-{
-    return &m_40;
-}
-
-void *SMmeData_6::addr80()
-{
-    return &m_80;
-}
-
-void *SMmeData_6::addr84()
-{
-    return &m_84;
-}
-
 void *SMmeData_6::addr40_2()
 {
     return &m_40;
@@ -556,46 +448,6 @@ void CMMESyncMachineDataData::set24(short value)
     m_24 = value;
 }
 
-void SMmeData_8::set12()
-{
-    m_12 = 1;
-}
-
-void SMmeData_8::reset12()
-{
-    m_12 = 0;
-}
-
-void SMmeData_8::reset16()
-{
-    m_16 = 0;
-}
-
-void SMmeData_8::set24()
-{
-    m_24 = 1;
-}
-
-void SMmeData_8::reset24()
-{
-    m_24 = 0;
-}
-
-void SMmeData_8::set28()
-{
-    m_28 = 1;
-}
-
-void SMmeData_8::reset28()
-{
-    m_28 = 0;
-}
-
-void SMmeData_8::set32()
-{
-    m_32 = 1;
-}
-
 void SMmeData_8::reset32()
 {
     m_32 = 0;
@@ -606,38 +458,8 @@ void SMmeData_8::set36()
     m_36 = 1;
 }
 
-void SMmeData_8::reset36()
-{
-    m_36 = 0;
-}
-
-int SMmeData_9::get16() const
-{
-    return m_16;
-}
-
-SMmeData_10 *SMmeData_10::self()
-{
-    return this;
-}
-
-void *SMmeData_11::addr56()
-{
-    return &m_56;
-}
-
-SMmeData_12 *SMmeData_12::self()
-{
-    return this;
-}
-
 void SMmeSortedMap6::noop()
 {
-}
-
-void *SMmeData_13::addr28()
-{
-    return &m_28;
 }
 
 void *CDSyncTrState::addr52()
@@ -657,16 +479,6 @@ void CMMEDSyncAutoplayData::noop()
 int CMmeInitObj::get12() const
 {
     return m_12;
-}
-
-SMmeData_14 *SMmeData_14::self()
-{
-    return this;
-}
-
-SMmeData_15 *SMmeData_15::self()
-{
-    return this;
 }
 
 SMmeData_16 *SMmeData_16::self()

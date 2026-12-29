@@ -448,22 +448,6 @@ public:
     void noop() __asm__("FUN_085ca0dc");
 };
 
-class SHbData_9 {
-public:
-    void set8(int value) __asm__("FUN_085cccc0");
-    void set12(int value) __asm__("FUN_085cccd0");
-    void set16(int value) __asm__("FUN_085ccce0");
-    int get0() const __asm__("FUN_085cccf0");
-    int get4() const __asm__("FUN_085ccd00");
-
-private:
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-    int m_16;
-};
-
 class SHbData_10 {
 public:
     void noop() __asm__("FUN_085d927c");
@@ -552,19 +536,9 @@ public:
     void noop() __asm__("FUN_0865bd9e");
 };
 
-class SHbPairEntry_8 {
-public:
-    void noop() __asm__("FUN_0865bdc2");
-};
-
 class SHbPairEntry_9 {
 public:
     void noop() __asm__("FUN_0865bde6");
-};
-
-class SHbPairEntry_10 {
-public:
-    void noop() __asm__("FUN_0865be0a");
 };
 
 class E08666370 {
@@ -585,11 +559,6 @@ public:
 class SHbPairEntry_14 {
 public:
     void noop() __asm__("FUN_0865be9a");
-};
-
-class SHbPairEntry_15 {
-public:
-    void noop() __asm__("FUN_0865bec0");
 };
 
 class SHbPairEntry_16 {
@@ -869,18 +838,8 @@ public:
     Attribute372 *self() __asm__("FUN_08774128");
 };
 
-class SHbData_13 {
-public:
-    void set6708(int value) __asm__("FUN_08775f20");
-
-private:
-    int m_pad0[1677];
-    int m_6708;
-};
-
 class SHbData_14 {
 public:
-    int get400() const __asm__("FUN_08784124");
     void *addr164() __asm__("FUN_087841a4");
 
 private:
@@ -1098,11 +1057,6 @@ public:
     int value() const __asm__("FUN_08d95518");
 };
 
-class SHbData_18 {
-public:
-    SHbData_18 *self() __asm__("FUN_08d95cdc");
-};
-
 class C08de3510 {
 public:
     void noop() __asm__("FUN_08de3500");
@@ -1304,12 +1258,6 @@ private:
     int m_0;
 };
 
-class SHbPairEntry_29 {
-public:
-    void noop() __asm__("FUN_092f0d82");
-    void noop_2() __asm__("FUN_092f0da6");
-};
-
 class CGTmcPosition {
 public:
     void noop() __asm__("FUN_09349564");
@@ -1396,7 +1344,6 @@ public:
 
 class SHbData_28 {
 public:
-    int get16() const __asm__("FUN_093a5ec0");
     SHbData_28 *self() __asm__("FUN_093a5ed0");
 
 private:
@@ -1826,31 +1773,6 @@ void C085ca1f8::noop()
 {
 }
 
-void SHbData_9::set8(int value)
-{
-    m_8 = value;
-}
-
-void SHbData_9::set12(int value)
-{
-    m_12 = value;
-}
-
-void SHbData_9::set16(int value)
-{
-    m_16 = value;
-}
-
-int SHbData_9::get0() const
-{
-    return m_0;
-}
-
-int SHbData_9::get4() const
-{
-    return m_4;
-}
-
 void SHbData_10::noop()
 {
 }
@@ -1922,15 +1844,7 @@ void E0865c13c::noop()
 {
 }
 
-void SHbPairEntry_8::noop()
-{
-}
-
 void SHbPairEntry_9::noop()
-{
-}
-
-void SHbPairEntry_10::noop()
 {
 }
 
@@ -1947,10 +1861,6 @@ void SHbPairEntry_13::noop()
 }
 
 void SHbPairEntry_14::noop()
-{
-}
-
-void SHbPairEntry_15::noop()
 {
 }
 
@@ -2173,16 +2083,6 @@ Attribute372 *Attribute372::self()
     return this;
 }
 
-void SHbData_13::set6708(int value)
-{
-    m_6708 = value;
-}
-
-int SHbData_14::get400() const
-{
-    return m_400;
-}
-
 void *SHbData_14::addr164()
 {
     return &m_164;
@@ -2360,11 +2260,6 @@ int CHbDtorObj_5::value() const
     return 100;
 }
 
-SHbData_18 *SHbData_18::self()
-{
-    return this;
-}
-
 void C08de3510::noop()
 {
 }
@@ -2537,14 +2432,6 @@ void CSPShutdownCallbackNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-void SHbPairEntry_29::noop()
-{
-}
-
-void SHbPairEntry_29::noop_2()
-{
-}
-
 void CGTmcPosition::noop()
 {
 }
@@ -2631,11 +2518,6 @@ void SHbData_26::noop()
 int SHbData_27::value() const
 {
     return 0;
-}
-
-int SHbData_28::get16() const
-{
-    return m_16;
 }
 
 SHbData_28 *SHbData_28::self()

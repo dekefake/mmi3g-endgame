@@ -4376,3 +4376,8 @@ void CBluetoothPresCtrl::informationPairingComplete(const CBTDevice &device)
         }
     }
 }
+
+CSGBluetooth *CBluetoothPresCtrl::getBluetooth()
+{
+    return m_bluetooth;
+}

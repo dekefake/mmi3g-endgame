@@ -96,3 +96,13 @@ CHBFileStream::~CHBFileStream()
         hbFileClose(m_file);
     }
 }
+
+int CHBFileStream::getReadBytes() const
+{
+    return m_readBytes;
+}
+
+int CHBFileStream::getWrittenBytes() const
+{
+    return m_writtenBytes;
+}

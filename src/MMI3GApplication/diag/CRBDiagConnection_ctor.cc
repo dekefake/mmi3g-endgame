@@ -23,6 +23,7 @@ class CRBDiagConnection : public CRBDiagRequest {
 public:
     CRBDiagConnection(CRBDiagBlock *target, int input, int channel, const CDiagParameters *values);
     virtual ~CRBDiagConnection();
+    CDiagParameters *values() const __asm__("FUN_093a5ec0");
 
 private:
     CDiagParameters *m_values;
@@ -33,4 +34,9 @@ CRBDiagConnection::CRBDiagConnection(CRBDiagBlock *target, int input, int channe
 {
     if (values)
         m_values = values->clone();
+}
+
+CDiagParameters *CRBDiagConnection::values() const
+{
+    return m_values;
 }

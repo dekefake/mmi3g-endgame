@@ -16,6 +16,7 @@ public:
     void vfdc(int value) __asm__("FUN_0877e314");
     bool responseConnection() __asm__("FUN_0877f4d0");
     CPlayerSubCtrl &active() __asm__("FUN_0877c728");
+    CPMMEPlayerPresCtrl *self() __asm__("FUN_0877bb30");
 
     int m_0[137];
     int m_548;
@@ -108,4 +109,9 @@ bool CPMMEPlayerPresCtrl::responseConnection()
 {
     CAudioManagementProxy::getProxy("AudioManagementDevCtrl")->responseConnection(17, 0);
     return false;
+}
+
+CPMMEPlayerPresCtrl *CPMMEPlayerPresCtrl::self()
+{
+    return this;
 }

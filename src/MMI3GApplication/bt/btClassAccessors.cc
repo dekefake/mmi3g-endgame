@@ -115,46 +115,6 @@ public:
     void noop() __asm__("FUN_08739486");
 };
 
-class SBtData_2 {
-public:
-    void set36() __asm__("FUN_087f40de");
-    void set16(int value) __asm__("FUN_087f40f0");
-
-private:
-    int m_pad0[4];
-    int m_16;
-    int m_pad1[4];
-    int m_36;
-};
-
-class SBtData_3 {
-public:
-    int get928() const __asm__("FUN_087f4314");
-
-private:
-    int m_pad0[232];
-    int m_928;
-};
-
-class SBtData_4 {
-public:
-    int get12() const __asm__("FUN_08802984");
-    SBtData_4 *self() __asm__("FUN_088029dc");
-
-private:
-    int m_pad0[3];
-    int m_12;
-};
-
-class SBtRecord_6 {
-public:
-    int get840() const __asm__("FUN_08802d00");
-
-private:
-    int m_pad0[210];
-    int m_840;
-};
-
 class CBTPersistenceData {
 public:
     void set28(int value) __asm__("FUN_0880a9a0");
@@ -162,36 +122,6 @@ public:
 private:
     int m_pad0[7];
     int m_28;
-};
-
-class SBtData_5 {
-public:
-    int get212() const __asm__("FUN_0880ea68");
-
-private:
-    int m_pad0[53];
-    int m_212;
-};
-
-class SBtData_6 {
-public:
-    int get48() const __asm__("FUN_0881f7a8");
-    int get4() const __asm__("FUN_0881f7b8");
-    int get8() const __asm__("FUN_0881f7c8");
-    int get16() const __asm__("FUN_0881f820");
-    int get20() const __asm__("FUN_0881f830");
-    void set16(int value) __asm__("FUN_0881f8e8");
-    void set20(int value) __asm__("FUN_0881f8f8");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_pad1;
-    int m_16;
-    int m_20;
-    int m_pad2[6];
-    int m_48;
 };
 
 class SBtData_7 {
@@ -286,26 +216,10 @@ public:
     void noop() __asm__("FUN_08f6d3a6");
 };
 
-class SBtData_14 {
-public:
-    int get0() const __asm__("FUN_08f6d540");
-
-private:
-    int m_0;
-};
-
 class CBTClassOfDevice {
 public:
     void reset0() __asm__("FUN_08f6ed60");
     void noop() __asm__("FUN_08f6ed72");
-
-private:
-    int m_0;
-};
-
-class SBtData_15 {
-public:
-    void set0(int value) __asm__("FUN_08f6edda");
 
 private:
     int m_0;
@@ -339,15 +253,6 @@ public:
 private:
     int m_pad0[52];
     int m_208;
-};
-
-class SBtData_16 {
-public:
-    void set24(int value) __asm__("FUN_08f8317c");
-
-private:
-    int m_pad0[6];
-    int m_24;
 };
 
 class L08f89efc {
@@ -391,7 +296,6 @@ private:
 
 class SBtData_18 {
 public:
-    void *addr92() __asm__("FUN_08ff9278");
     void *addr2200() __asm__("FUN_08ff92c6");
     void *addr2700() __asm__("FUN_08ff92da");
     void *addr7584() __asm__("FUN_08ff938e");
@@ -525,79 +429,9 @@ void CSPHTTSResponseBase::noop()
 {
 }
 
-void SBtData_2::set36()
-{
-    m_36 = 1;
-}
-
-void SBtData_2::set16(int value)
-{
-    m_16 = value;
-}
-
-int SBtData_3::get928() const
-{
-    return m_928;
-}
-
-int SBtData_4::get12() const
-{
-    return m_12;
-}
-
-SBtData_4 *SBtData_4::self()
-{
-    return this;
-}
-
-int SBtRecord_6::get840() const
-{
-    return m_840;
-}
-
 void CBTPersistenceData::set28(int value)
 {
     m_28 = value;
-}
-
-int SBtData_5::get212() const
-{
-    return m_212;
-}
-
-int SBtData_6::get48() const
-{
-    return m_48;
-}
-
-int SBtData_6::get4() const
-{
-    return m_4;
-}
-
-int SBtData_6::get8() const
-{
-    return m_8;
-}
-
-int SBtData_6::get16() const
-{
-    return m_16;
-}
-
-int SBtData_6::get20() const
-{
-    return m_20;
-}
-
-void SBtData_6::set16(int value)
-{
-    m_16 = value;
-}
-
-void SBtData_6::set20(int value)
-{
-    m_20 = value;
 }
 
 void SBtData_7::noop()
@@ -720,11 +554,6 @@ void CBTProfileId::noop()
 {
 }
 
-int SBtData_14::get0() const
-{
-    return m_0;
-}
-
 void CBTClassOfDevice::reset0()
 {
     m_0 = 0;
@@ -732,11 +561,6 @@ void CBTClassOfDevice::reset0()
 
 void CBTClassOfDevice::noop()
 {
-}
-
-void SBtData_15::set0(int value)
-{
-    m_0 = value;
 }
 
 void CGcfApiBase::noop()
@@ -764,11 +588,6 @@ void C0898cd2c::set208(int value)
     m_208 = value;
 }
 
-void SBtData_16::set24(int value)
-{
-    m_24 = value;
-}
-
 void L08f89efc::noop()
 {
 }
@@ -794,11 +613,6 @@ void CSGBluetoothNotificationAttributes::reset0()
 void CSGMicrophoneNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *SBtData_18::addr92()
-{
-    return &m_92;
 }
 
 void *SBtData_18::addr2200()

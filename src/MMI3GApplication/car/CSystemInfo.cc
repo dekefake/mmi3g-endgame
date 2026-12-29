@@ -44,6 +44,10 @@ struct CSystemInfo {
     int isComplete() __asm__("FUN_088e6a74");
     void setRelease(int id, const CSPHPersistenceData &data) __asm__("FUN_088e6b38");
     void setTrain(int id, const CHBString &name) __asm__("FUN_088e6c5c");
+    const CHBString &releaseName() const __asm__("FUN_088e69d8");
+    const int &majorVersion() const __asm__("FUN_088e69ea");
+    const int &minorVersion() const __asm__("FUN_088e69fc");
+    const int &buildNumber() const __asm__("FUN_088e6a0e");
 
     CHBString train;
     CHBString release;
@@ -116,4 +120,24 @@ void CSystemInfo::setTrain(int id, const CHBString &name)
     received.set(id, 1);
     if (isComplete())
         printInfo();
+}
+
+const CHBString &CSystemInfo::releaseName() const
+{
+    return release;
+}
+
+const int &CSystemInfo::majorVersion() const
+{
+    return major;
+}
+
+const int &CSystemInfo::minorVersion() const
+{
+    return minor;
+}
+
+const int &CSystemInfo::buildNumber() const
+{
+    return build;
 }

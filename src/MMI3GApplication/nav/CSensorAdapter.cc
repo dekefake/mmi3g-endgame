@@ -506,3 +506,18 @@ void CSensorAdapter::getMounting(SMounting *mounting)
     mounting->m_16 = values[357];
     readMounting(reinterpret_cast<char *>(this) + 1160, mounting);
 }
+
+void CSensorAdapter::setValue6(int value)
+{
+    m_6236 = value;
+}
+
+void CSensorAdapter::setValue7(int value)
+{
+    m_6240 = value;
+}
+
+void CSensorAdapter::setValue9(UInt16 value)
+{
+    m_6248 = value;
+}

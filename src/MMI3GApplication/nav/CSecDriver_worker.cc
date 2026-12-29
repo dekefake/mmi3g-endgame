@@ -296,3 +296,8 @@ int CSecDriver::retrieveLanguages(CSecLanguageCode *languages, int size)
     }
     return count;
 }
+
+void CSecDriver::setTraced(int isTraced)
+{
+    m_isTraced = isTraced;
+}

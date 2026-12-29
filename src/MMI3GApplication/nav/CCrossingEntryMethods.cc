@@ -21,6 +21,10 @@ public:
     short turnTo(const CCrossingEntry &other) const __asm__("FUN_0828b090");
     unsigned char angleTo(short heading) const __asm__("FUN_0828b0c4");
     unsigned char angleTo(const SSegmentPart &other) const __asm__("FUN_0828b0f4");
+    int id() const __asm__("FUN_082943ec");
+
+private:
+    int m_id;
 };
 
 class CLaneAngles {
@@ -360,4 +364,9 @@ void CProfile::release()
 SRouteLane &CRouteCorridor::lane(int index)
 {
     return m_12.lane(index);
+}
+
+int CCrossingEntry::id() const
+{
+    return m_id;
 }

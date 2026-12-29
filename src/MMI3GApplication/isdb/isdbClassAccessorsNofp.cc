@@ -12,17 +12,6 @@ private:
     int m_884;
 };
 
-class SIsdbNofpData_2 {
-public:
-    void set21060(int value) __asm__("FUN_08ccb4f8");
-    void set20884(int value) __asm__("FUN_08ccb500");
-
-private:
-    int m_pad0[5221];
-    int m_20884;
-    int m_pad1[43];
-    int m_21060;
-};
 int SIsdbNofpData::get40() const
 {
     return m_40;
@@ -31,14 +20,4 @@ int SIsdbNofpData::get40() const
 int SIsdbNofpData::get884() const
 {
     return m_884;
-}
-
-void SIsdbNofpData_2::set21060(int value)
-{
-    m_21060 = value;
-}
-
-void SIsdbNofpData_2::set20884(int value)
-{
-    m_20884 = value;
 }

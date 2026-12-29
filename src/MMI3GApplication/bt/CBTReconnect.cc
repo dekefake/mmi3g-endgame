@@ -308,3 +308,8 @@ void CBTReconnect::updateReconnectLists(const CHBString &address, const int &ser
         startReconnectTimer(reason);
     }
 }
+
+void CBTReconnect::setSContactOn(int on)
+{
+    mbSContactOn = on;
+}

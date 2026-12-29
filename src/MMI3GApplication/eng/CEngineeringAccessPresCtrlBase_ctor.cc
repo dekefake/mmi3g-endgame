@@ -6,3 +6,13 @@ CEngineeringAccessPresCtrlBase::CEngineeringAccessPresCtrlBase(CEngineeringAcces
     : m_listener(listener), m_60(0), m_status(ENG_INVALID_KEY)
 {
 }
+
+void CEngineeringAccessPresCtrlBase::abortInvalidAttribute(const EngKey event)
+{
+    abortFailed(event);
+}
+
+void CEngineeringAccessPresCtrlBase::abortInvalidRequest(const EngKey event)
+{
+    abortFailed(event);
+}

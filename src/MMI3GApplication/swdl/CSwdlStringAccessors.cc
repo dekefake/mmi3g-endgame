@@ -30,6 +30,8 @@ class CSwdlString : public CHBString {
 public:
     CSwdlString &append(const CSwdlString &s) __asm__("FUN_08609cd4");
     CSwdlString &operator=(const CSwdlString &s) __asm__("FUN_08609dd0");
+    const CHBString &toHBString() const __asm__("FUN_08609d1c");
+    void trim() __asm__("FUN_08651420");
 };
 
 CSwdlString &CSwdlString::append(const CSwdlString &s)
@@ -47,4 +49,13 @@ CSwdlString &CSwdlString::operator=(const CSwdlString &s)
 CSwdlDevice &CSwdlDeviceVector::operator[](int i)
 {
     return m_4.device(i);
+}
+
+const CHBString &CSwdlString::toHBString() const
+{
+    return *this;
+}
+
+void CSwdlString::trim()
+{
 }

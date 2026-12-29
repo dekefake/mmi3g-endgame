@@ -75,21 +75,6 @@ private:
     CGMap2DProxy_2 *m_target;
 };
 
-class CMapviewerTarget_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08d2b4cc");
-    char m_0;
-};
-
-class CMapviewerForwarder_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08122df4");
-
-private:
-    int m_pad[189];
-    CMapviewerTarget_2 *m_target;
-};
-
 class CMapviewerTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08d2b898");
@@ -247,11 +232,6 @@ int CMapviewerForwarder_2::request17(int b, int c, int d)
 int CMapviewerForwarder_3::request43(int b, int c, int d)
 {
     return m_target->request43(b, c, d);
-}
-
-int CMapviewerForwarder_4::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
 }
 
 int CMapviewerForwarder_5::invoke(int b, int c, int d)

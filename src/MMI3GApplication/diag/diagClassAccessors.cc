@@ -63,26 +63,6 @@ private:
     int m_0;
 };
 
-class SDiagData_2 {
-public:
-    int get4() const __asm__("FUN_086f5fd0");
-    int get8() const __asm__("FUN_086f5fe0");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-};
-
-class SDiagData_3 {
-public:
-    int get12() const __asm__("FUN_086f71b4");
-
-private:
-    int m_pad0[3];
-    int m_12;
-};
-
 class CDiagStateFunction {
 public:
     int set8() __asm__("FUN_086f8f50");
@@ -115,15 +95,6 @@ class CSparePartNumberListener {
 public:
     void noop() __asm__("FUN_08955010");
     void noop_2() __asm__("FUN_0895501e");
-};
-
-class SDiagData_5 {
-public:
-    int get4() const __asm__("FUN_08955294");
-
-private:
-    int m_pad0;
-    int m_4;
 };
 
 class CWavePlayerServiceEvent {
@@ -164,19 +135,6 @@ private:
     int m_16;
 };
 
-class SDiagData_7 {
-public:
-    int get0() const __asm__("FUN_08fd3b7c");
-    int get8() const __asm__("FUN_08fd3b8c");
-    int get12() const __asm__("FUN_08fd3b9c");
-
-private:
-    int m_0;
-    int m_pad0;
-    int m_8;
-    int m_12;
-};
-
 class CDiagParameterSet {
 public:
     int get4() const __asm__("FUN_08fd5970");
@@ -189,15 +147,6 @@ private:
 class SDiagData_8 {
 public:
     int value() const __asm__("FUN_08fd5d88");
-};
-
-class SDiagData_9 {
-public:
-    int get8() const __asm__("FUN_08fd62d0");
-
-private:
-    int m_pad0[2];
-    int m_8;
 };
 
 class CDiagClientList {
@@ -505,21 +454,6 @@ int E086f698c::get0() const
     return m_0;
 }
 
-int SDiagData_2::get4() const
-{
-    return m_4;
-}
-
-int SDiagData_2::get8() const
-{
-    return m_8;
-}
-
-int SDiagData_3::get12() const
-{
-    return m_12;
-}
-
 int CDiagStateFunction::set8()
 {
     m_8 = -1;
@@ -548,11 +482,6 @@ void CSparePartNumberListener::noop()
 
 void CSparePartNumberListener::noop_2()
 {
-}
-
-int SDiagData_5::get4() const
-{
-    return m_4;
 }
 
 void CWavePlayerServiceEvent::set24(short value)
@@ -585,21 +514,6 @@ int SDiagData_6::get16() const
     return m_16;
 }
 
-int SDiagData_7::get0() const
-{
-    return m_0;
-}
-
-int SDiagData_7::get8() const
-{
-    return m_8;
-}
-
-int SDiagData_7::get12() const
-{
-    return m_12;
-}
-
 int CDiagParameterSet::get4() const
 {
     return m_4;
@@ -608,11 +522,6 @@ int CDiagParameterSet::get4() const
 int SDiagData_8::value() const
 {
     return 1;
-}
-
-int SDiagData_9::get8() const
-{
-    return m_8;
 }
 
 void CDiagClientList::set0(int value)

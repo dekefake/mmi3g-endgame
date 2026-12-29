@@ -672,7 +672,6 @@ private:
 
 class STunerData_3 {
 public:
-    void *addr92() __asm__("FUN_09203e70");
     int value() const __asm__("FUN_09203f86");
 
 private:
@@ -1111,11 +1110,6 @@ void CSPProfMgrAdbNotificationAttributes::reset0()
 }
 
 void *STunerData_2::addr92()
-{
-    return &m_92;
-}
-
-void *STunerData_3::addr92()
 {
     return &m_92;
 }

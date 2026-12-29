@@ -95,15 +95,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08c7cc68");
 };
 
-class R08fa516c {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08fa6788");
-};
-
-class CSwdlForwarder_11 : public R08fa516c {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08fa5e64");
-};
 int CSwdlMessage::forward(int b, int c, int d)
 {
     return CSwdlBase::call(b, c, d);
@@ -157,9 +148,4 @@ int CSwdlForwarder_9::forward(int b, int c, int d)
 int CSwdlForwarder_10::forward(int b, int c, int d)
 {
     return CSwdlBase_8::call(b, c, d);
-}
-
-int CSwdlForwarder_11::forward(int b, int c, int d)
-{
-    return R08fa516c::construct(b, c, d);
 }

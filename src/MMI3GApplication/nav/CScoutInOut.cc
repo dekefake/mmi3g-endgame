@@ -283,3 +283,8 @@ int CScoutInOut::initFromTo(int trip, int changeCount, int from, int to, int way
         isInitialised = 1;
     return isInitialised;
 }
+
+int CScoutInOut::wayNumber() const
+{
+    return m_trip;
+}

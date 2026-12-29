@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0807cb98");
 };
 
-class SAudioSortedMap1 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_0807ccfc");
-};
-
-class CAudioForwarder_2 : public SAudioSortedMap1 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0807cd14");
-};
-
 class CAudioBase_2 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0837a6a4");
@@ -192,11 +182,6 @@ public:
 int CAudioForwarder::forward(int b, int c, int d)
 {
     return CAudioBase::call(b, c, d);
-}
-
-int CAudioForwarder_2::forward(int b, int c, int d)
-{
-    return SAudioSortedMap1::construct(b, c, d);
 }
 
 int CAudioForwarder_3::forward(int b, int c, int d)

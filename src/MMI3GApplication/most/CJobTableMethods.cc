@@ -3,6 +3,7 @@
 class CJobTable {
 public:
     unsigned available() __asm__("FUN_09043b86");
+    void dump() __asm__("FUN_09043b78");
 
 private:
     int m_0[5];
@@ -12,4 +13,8 @@ private:
 unsigned CJobTable::available()
 {
     return m_available;
+}
+
+void CJobTable::dump()
+{
 }

@@ -6,12 +6,6 @@ struct SMostState {
     signed char m_2;
 };
 
-struct SMostState_2 {
-    void assign(int b, int c) __asm__("FUN_08065a0e");
-    short m_0;
-    short m_2;
-};
-
 struct SMostTypedField {
     unsigned short get16() const __asm__("FUN_0808e864");
     int m_pad0[4];
@@ -28,12 +22,6 @@ struct SMostState_3 {
 };
 
 void SMostState::assign(int b, int c)
-{
-    m_0 = b;
-    m_2 = c;
-}
-
-void SMostState_2::assign(int b, int c)
 {
     m_0 = b;
     m_2 = c;

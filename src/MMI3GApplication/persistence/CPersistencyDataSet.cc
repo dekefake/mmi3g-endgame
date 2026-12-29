@@ -120,3 +120,28 @@ CHBInputStream &readStoreMode(CHBInputStream &stream, int &storeMode)
     }
     return stream;
 }
+
+const CHBByteStream &CPersistencyDataSet::data() const
+{
+    return m_data;
+}
+
+int CPersistencyDataSet::isModified() const
+{
+    return m_modified;
+}
+
+void CPersistencyDataSet::clearModified()
+{
+    m_modified = 0;
+}
+
+int CPersistencyDataSet::storage() const
+{
+    return m_storage;
+}
+
+int CPersistencyDataSet::storeMode() const
+{
+    return m_storeMode;
+}

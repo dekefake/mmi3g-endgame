@@ -6,6 +6,11 @@ public:
     int writeLong(int value) __asm__("FUN_08edf4ac");
     int writeFlag(bool value) __asm__("FUN_08ee3980");
     int writeShort(short value) __asm__("FUN_08eec2a4");
+    int isWritten() const __asm__("FUN_08ee0d2c");
+
+private:
+    int m_pad0[3];
+    int m_written;
 };
 
 int CISPosWriter::write(int value)
@@ -26,4 +31,9 @@ int CISPosWriter::writeFlag(bool value)
 int CISPosWriter::writeShort(short value)
 {
     return writeBytes(&value, 2);
+}
+
+int CISPosWriter::isWritten() const
+{
+    return m_written;
 }

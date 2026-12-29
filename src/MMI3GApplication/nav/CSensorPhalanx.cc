@@ -19,3 +19,8 @@ CSensorPhalanx::CSensorPhalanx()
 {
     activePhalanx = this;
 }
+
+int CSensorPhalanx::isGpsIgnored() const
+{
+    return m_4292;
+}

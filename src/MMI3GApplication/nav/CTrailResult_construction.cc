@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CGSegmentIdC1Ev=0x081b030c _ZN12CTrailResultC1ER15CHBOutputStream=0x081ddc1c _ZN17CHBMessageAddressC1Ev=0x08defd08 */
+/* asmtree-syms: _ZN11CGSegmentIdC1Ev=0x081b030c _ZN12CTrailResultC1ER15CHBOutputStream=0x081ddc1c _ZN12CTrailResultC1Ev=0x081ddb0c _ZN17CHBMessageAddressC1Ev=0x08defd08 */
 class CHBOutputStream;
 
 class CHBMessageAddress {
@@ -21,6 +21,7 @@ public:
 class CTrailResult {
 public:
     CTrailResult(CHBOutputStream &stream);
+    CTrailResult();
 
     CHBMessageAddress m_0;
     CGSegmentId m_16;
@@ -31,4 +32,8 @@ CHBOutputStream &operator<<(CHBOutputStream &stream, const CHBMessageAddress &va
 CTrailResult::CTrailResult(CHBOutputStream &stream)
 {
     stream << m_0;
+}
+
+CTrailResult::CTrailResult()
+{
 }

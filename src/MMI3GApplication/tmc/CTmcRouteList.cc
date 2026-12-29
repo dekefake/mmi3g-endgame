@@ -280,3 +280,8 @@ int CTmcRouteList::update(int message, const STmcMessageData *data)
     int last = m_table->previous(m_table->m_end);
     return evaluate(first, last, -1, 0, message, data);
 }
+
+void CTmcRouteList::deactivate()
+{
+    m_isActive = 0;
+}

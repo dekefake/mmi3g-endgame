@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CHBParameter;
+
 class CDABAttribute {
 public:
     int enableNotification() __asm__("FUN_08c5d65c");
@@ -18,6 +20,7 @@ class CHBLogFuncProperty : public CDABAttribute {
 public:
     void vf24() __asm__("FUN_08c5d48c");
     void store() __asm__("FUN_08c5d7e0");
+    int setChanged(CHBParameter *parameter) __asm__("FUN_08c5d46c");
 
 private:
     CHBParameterMask m_376;
@@ -40,4 +43,9 @@ void CHBLogFuncProperty::vf24()
 void CHBLogFuncProperty::store()
 {
     enableNotification();
+}
+
+int CHBLogFuncProperty::setChanged(CHBParameter *parameter)
+{
+    return 1;
 }

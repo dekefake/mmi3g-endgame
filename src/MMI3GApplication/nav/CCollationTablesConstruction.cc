@@ -7,6 +7,7 @@ public:
     ~CCollationTables();
     void clear() __asm__("FUN_08e80790");
     void init() __asm__("FUN_08e807b4");
+    int isOpen() const __asm__("FUN_08e80890");
 
     int m_0;
 };
@@ -40,4 +41,9 @@ void CCollationTables::init()
 
 CCollationTables::~CCollationTables()
 {
+}
+
+int CCollationTables::isOpen() const
+{
+    return m_0;
 }

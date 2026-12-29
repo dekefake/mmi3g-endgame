@@ -15,6 +15,7 @@ public:
     virtual void v6();
     virtual void v7();
     void processConnected() __asm__("FUN_0903c2f4");
+    CGGenLogDevCtrl *self() __asm__("FUN_0903bea8");
 
     int m_pad[4];
     int m_value;
@@ -31,4 +32,9 @@ void CGGenLogDevCtrl::processConnected()
     trace.info(sCGGenLogDevCtrlProcLDConn0xDISCONNQUERYINFO1, m_value2);
     m_value = 1;
     v7();
+}
+
+CGGenLogDevCtrl *CGGenLogDevCtrl::self()
+{
+    return this;
 }

@@ -90,26 +90,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_091549a8");
 };
 
-class CCarBase_10 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_091549e8");
-};
-
-class CCarForwarder_10 : public CCarBase_10 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09154a14");
-};
-
-class CCarBase_11 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_09154a98");
-};
-
-class CCarForwarder_11 : public CCarBase_11 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09154ad4");
-};
-
 class CCarBase_12 {
 public:
     int call(int b, int c, int d) __asm__("FUN_09154b6c");
@@ -222,16 +202,6 @@ int CCarForwarder_8::forward(int b, int c, int d)
 int CCarForwarder_9::forward(int b, int c, int d)
 {
     return CCarBase_9::call(b, c, d);
-}
-
-int CCarForwarder_10::forward(int b, int c, int d)
-{
-    return CCarBase_10::call(b, c, d);
-}
-
-int CCarForwarder_11::forward(int b, int c, int d)
-{
-    return CCarBase_11::call(b, c, d);
 }
 
 int CCarForwarder_12::forward(int b, int c, int d)

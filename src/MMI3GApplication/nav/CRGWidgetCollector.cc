@@ -2,6 +2,11 @@
 #pragma interface
 #include "rgTrace.h"
 
+class CRGWidgetList {
+private:
+    int m_0;
+};
+
 class CRGWidget {
 public:
     virtual void v0() = 0;
@@ -17,6 +22,11 @@ public:
     void add(CRGWidget *widget) __asm__("FUN_082bf53c");
     int contains(CRGWidget *widget) __asm__("FUN_082bf4a4");
     void append(CRGWidget *const *widget) __asm__("FUN_082bf3bc");
+    CRGWidgetList *active() __asm__("FUN_082bf682");
+
+private:
+    int m_pad0[22];
+    CRGWidgetList m_active;
 };
 
 struct SWidgetSlots {
@@ -48,4 +58,9 @@ SWidgetSlots &SWidgetSlots::operator=(const SWidgetSlots &other)
             m_slots[i] = other.m_slots[i];
     }
     return *this;
+}
+
+CRGWidgetList *CRGWidgetCollector::active()
+{
+    return &m_active;
 }

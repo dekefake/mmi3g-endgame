@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14SNavNosibPartAC1Ev=0x08defd08 _ZN14SNavNosibPartBC1Ev=0x081db9c8 _ZN18SNavNosibCompositeC1Ev=0x081dcc14 _ZN16SNavNosibPartA_2C1Ev=0x08defd08 _ZN16SNavNosibPartB_2C1Ev=0x081b030c _ZN20SNavNosibComposite_2C1Ev=0x081ddb0c _ZN16SNavNosibPartA_3C1Ev=0x08202100 _ZN16SNavNosibPartB_3C1Ev=0x0820228c _ZN20SNavNosibComposite_3C1Ev=0x082022bc _ZN16SNavNosibPartA_4C1Ev=0x08203750 _ZN16SNavNosibPartB_4C1Ev=0x082014ac _ZN20SNavNosibComposite_4C1Ev=0x08203774 _ZN16SNavNosibPartA_5C1Ev=0x082039ac _ZN16SNavNosibPartB_5C1Ev=0x082014ac _ZN20SNavNosibComposite_5C1Ev=0x082039d0 _ZN16SNavNosibPartA_6D1Ev=0x082145b8 _ZN16SNavNosibPartB_6D1Ev=0x081fd0bc _ZN20SNavNosibComposite_6D1Ev=0x08203acc _ZN16SNavNosibPartA_7D1Ev=0x08cc48ec _ZN16SNavNosibPartB_7D1Ev=0x08236d10 _ZN20SNavNosibComposite_7D1Ev=0x082342a0 _ZN16SNavNosibPartA_8C1Ev=0x0828b29c _ZN16SNavNosibPartB_8C1Ev=0x082c4490 _ZN20SNavNosibComposite_8C1Ev=0x0828c71c _ZN16SNavNosibPartA_9D1Ev=0x08569c90 _ZN16SNavNosibPartB_9D1Ev=0x0816ad6c _ZN20SNavNosibComposite_9D1Ev=0x08569ce8 _ZN17SNavNosibPartA_10C1Ev=0x0816ada8 _ZN17SNavNosibPartB_10C1Ev=0x08569d10 _ZN21SNavNosibComposite_10C1Ev=0x08569d30 _ZN17SNavNosibPartA_11C1Ev=0x085cfef0 _ZN17SNavNosibPartB_11C1Ev=0x085cee00 _ZN21SNavNosibComposite_11C1Ev=0x08569d58 _ZN17SNavNosibPartA_12C1Ev=0x080642b0 _ZN17SNavNosibPartB_12C1Ev=0x08085636 _ZN21SNavNosibComposite_12C1Ev=0x08da4174 _ZN17SNavNosibPartA_13C1Ev=0x08e5d9dc _ZN17SNavNosibPartB_13C1Ev=0x08e5da00 _ZN21SNavNosibComposite_13C1Ev=0x08e5da20 */
+/* asmtree-syms: _ZN14SNavNosibPartAC1Ev=0x08defd08 _ZN14SNavNosibPartBC1Ev=0x081db9c8 _ZN18SNavNosibCompositeC1Ev=0x081dcc14 _ZN16SNavNosibPartA_3C1Ev=0x08202100 _ZN16SNavNosibPartB_3C1Ev=0x0820228c _ZN20SNavNosibComposite_3C1Ev=0x082022bc _ZN16SNavNosibPartA_4C1Ev=0x08203750 _ZN16SNavNosibPartB_4C1Ev=0x082014ac _ZN20SNavNosibComposite_4C1Ev=0x08203774 _ZN16SNavNosibPartA_5C1Ev=0x082039ac _ZN16SNavNosibPartB_5C1Ev=0x082014ac _ZN20SNavNosibComposite_5C1Ev=0x082039d0 _ZN16SNavNosibPartA_6D1Ev=0x082145b8 _ZN16SNavNosibPartB_6D1Ev=0x081fd0bc _ZN20SNavNosibComposite_6D1Ev=0x08203acc _ZN16SNavNosibPartA_7D1Ev=0x08cc48ec _ZN16SNavNosibPartB_7D1Ev=0x08236d10 _ZN20SNavNosibComposite_7D1Ev=0x082342a0 _ZN16SNavNosibPartA_8C1Ev=0x0828b29c _ZN16SNavNosibPartB_8C1Ev=0x082c4490 _ZN20SNavNosibComposite_8C1Ev=0x0828c71c _ZN16SNavNosibPartA_9D1Ev=0x08569c90 _ZN16SNavNosibPartB_9D1Ev=0x0816ad6c _ZN20SNavNosibComposite_9D1Ev=0x08569ce8 _ZN17SNavNosibPartA_10C1Ev=0x0816ada8 _ZN17SNavNosibPartB_10C1Ev=0x08569d10 _ZN21SNavNosibComposite_10C1Ev=0x08569d30 _ZN17SNavNosibPartA_11C1Ev=0x085cfef0 _ZN17SNavNosibPartB_11C1Ev=0x085cee00 _ZN21SNavNosibComposite_11C1Ev=0x08569d58 _ZN17SNavNosibPartA_12C1Ev=0x080642b0 _ZN17SNavNosibPartB_12C1Ev=0x08085636 _ZN21SNavNosibComposite_12C1Ev=0x08da4174 _ZN17SNavNosibPartA_13C1Ev=0x08e5d9dc _ZN17SNavNosibPartB_13C1Ev=0x08e5da00 _ZN21SNavNosibComposite_13C1Ev=0x08e5da20 */
 
 struct SNavNosibProxyReq {
     int m_pad[400];
@@ -93,16 +93,6 @@ struct SNavNosibComposite {
     SNavNosibPartA m_0;
     int m_pad1[4];
     SNavNosibPartB m_20;
-};
-
-struct SNavNosibPartA_2 { SNavNosibPartA_2(); int m_0; };
-struct SNavNosibPartB_2 { SNavNosibPartB_2(); int m_0; };
-
-struct SNavNosibComposite_2 {
-    SNavNosibComposite_2();
-    SNavNosibPartA_2 m_0;
-    int m_pad1[3];
-    SNavNosibPartB_2 m_16;
 };
 
 struct SNavNosibPartA_3 { SNavNosibPartA_3(); int m_0; };
@@ -303,10 +293,6 @@ void CNavNosibProxy_7::sendCmd58(int value)
 }
 
 SNavNosibComposite::SNavNosibComposite()
-{
-}
-
-SNavNosibComposite_2::SNavNosibComposite_2()
 {
 }
 

@@ -31,7 +31,6 @@ public:
 
 class SViewData_2 {
 public:
-    void *addr5152() __asm__("FUN_08754ea4");
     void *addr8340() __asm__("FUN_08754f1c");
     void *addr8788() __asm__("FUN_08754f30");
 
@@ -76,11 +75,6 @@ void *SViewData::addr5624()
 int CExternalMediaPlayerProperty104LogFuncPropArray::value() const
 {
     return 49;
-}
-
-void *SViewData_2::addr5152()
-{
-    return &m_5152;
 }
 
 void *SViewData_2::addr8340()

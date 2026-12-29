@@ -6,3 +6,8 @@ CLwtPoiGeoSearcher::~CLwtPoiGeoSearcher()
 {
     m_iterator = 0;
 }
+
+CISLitColumns *CLwtPoiGeoSearcher::getColumns()
+{
+    return &m_columns;
+}

@@ -20,26 +20,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f068c8");
 };
 
-class CLwtBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08f09580");
-};
-
-class CLwtForwarder_3 : public CLwtBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f09610");
-};
-
-class CLwtBase_4 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08f0dc28");
-};
-
-class CLwtForwarder_4 : public CLwtBase_4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f0dc58");
-};
-
 class CLwtBase_5 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08ccbe80");
@@ -58,16 +38,6 @@ public:
 class CLwtForwarder_6 : public CLwtBase_6 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08f12ce8");
-};
-
-class CLwtBase_7 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08f14020");
-};
-
-class CLwtForwarder_7 : public CLwtBase_7 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f140c8");
 };
 
 class CLwtBase_8 {
@@ -119,16 +89,6 @@ int CLwtForwarder_2::forward(int b, int c, int d)
     return CLwtBase_2::call(b, c, d);
 }
 
-int CLwtForwarder_3::forward(int b, int c, int d)
-{
-    return CLwtBase_3::call(b, c, d);
-}
-
-int CLwtForwarder_4::forward(int b, int c, int d)
-{
-    return CLwtBase_4::call(b, c, d);
-}
-
 int CLwtForwarder_5::forward(int b, int c, int d)
 {
     return CLwtBase_5::call(b, c, d);
@@ -137,11 +97,6 @@ int CLwtForwarder_5::forward(int b, int c, int d)
 int CLwtForwarder_6::forward(int b, int c, int d)
 {
     return CLwtBase_6::call(b, c, d);
-}
-
-int CLwtForwarder_7::forward(int b, int c, int d)
-{
-    return CLwtBase_7::call(b, c, d);
 }
 
 int CLwtForwarder_8::forward(int b, int c, int d)

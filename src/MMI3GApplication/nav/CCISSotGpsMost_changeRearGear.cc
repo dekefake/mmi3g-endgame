@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc */
 
+class SotNavigation;
+
 void *memset(void *to, int value, unsigned size) __asm__("FUN_0804b7cc");
 void navTrace(void *trace, const char *format, ...) __asm__("FUN_08e832b0");
 
@@ -30,6 +32,11 @@ public:
 class CCISSotGpsMost {
 public:
     void changeRearGear(int gear, int movement) __asm__("FUN_08f3c2bc");
+    SotNavigation *navigation() const __asm__("FUN_08f3c358");
+
+private:
+    int m_pad0;
+    SotNavigation *m_navigation;
 };
 
 void CCISSotGpsMost::changeRearGear(int gear, int movement)
@@ -47,4 +54,9 @@ void CCISSotGpsMost::changeRearGear(int gear, int movement)
             navTrace(gpsMostErrorTrace, s_099258b0);
         navTrace(gpsMostTrace, s_099258e4, gear, movement);
     }
+}
+
+SotNavigation *CCISSotGpsMost::navigation() const
+{
+    return m_navigation;
 }

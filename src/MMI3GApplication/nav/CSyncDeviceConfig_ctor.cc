@@ -28,3 +28,8 @@ CSyncDeviceConfig::CSyncDeviceConfig(int id, const char *proxy, int flags, const
             names.append(sources.valueAt(i).name());
     }
 }
+
+const char *CSyncDeviceConfig::proxy() const
+{
+    return m_proxy;
+}

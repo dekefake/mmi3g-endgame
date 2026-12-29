@@ -22,6 +22,16 @@ int readText(char *text, int size, unsigned short id, const CNameSection *sectio
 class CRouteDescription {
 public:
     bool appendType(const CNameSection *section, void *list) __asm__("FUN_0822cb70");
+    int alternative() const __asm__("FUN_081fd04a");
+    int isActive() const __asm__("FUN_081fd08a");
+    int isChecked() const __asm__("FUN_081fd09a");
+
+private:
+    int m_pad0[9];
+    int m_alternative;
+    int m_active;
+    int m_pad44[4];
+    int m_checked;
 };
 
 bool CRouteDescription::appendType(const CNameSection *section, void *list)
@@ -36,4 +46,19 @@ bool CRouteDescription::appendType(const CNameSection *section, void *list)
         isAppended = appendName(list, &type, &name) >= 0;
     }
     return isAppended;
+}
+
+int CRouteDescription::alternative() const
+{
+    return m_alternative;
+}
+
+int CRouteDescription::isActive() const
+{
+    return m_active;
+}
+
+int CRouteDescription::isChecked() const
+{
+    return m_checked;
 }

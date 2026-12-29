@@ -25,11 +25,6 @@ private:
     int m_0;
 };
 
-class SSwdlData_2 {
-public:
-    SSwdlData_2 *self() __asm__("FUN_08609d1c");
-};
-
 class SSwdlData_3 {
 public:
     int get0() const __asm__("FUN_0860aaf0");
@@ -79,7 +74,6 @@ private:
 
 class SSwdlData_7 {
 public:
-    void noop() __asm__("FUN_08651420");
     int get0() const __asm__("FUN_0865142e");
 
 private:
@@ -278,15 +272,6 @@ private:
     int m_216;
 };
 
-class SSwdlCtorMember_5 {
-public:
-    int get4() const __asm__("FUN_086aba9c");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CCOMReceiverStarter {
 public:
     void set0(int value) __asm__("FUN_086bda6c");
@@ -370,7 +355,6 @@ private:
 
 class SSwdlData_13 {
 public:
-    int get0() const __asm__("FUN_086e1b54");
     void noop() __asm__("FUN_086e1b9c");
 
 private:
@@ -484,36 +468,12 @@ private:
     int m_0;
 };
 
-class SSwdlData_16 {
-public:
-    SSwdlData_16 *self() __asm__("FUN_0876d4c8");
-};
-
 class CSGRouteTreeExtensionNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08dd310e");
 
 private:
     int m_0;
-};
-
-class SSwdlData_17 {
-public:
-    void set8(int value) __asm__("FUN_08f9cf9c");
-    void set12(int value) __asm__("FUN_08f9cfac");
-    void set24(int value) __asm__("FUN_08f9cfbc");
-    void set28(int value) __asm__("FUN_08f9cfcc");
-    void set40(int value) __asm__("FUN_08f9cfdc");
-
-private:
-    int m_pad0[2];
-    int m_8;
-    int m_12;
-    int m_pad1[2];
-    int m_24;
-    int m_28;
-    int m_pad2[2];
-    int m_40;
 };
 
 class CHBSWDLMMI3GFileData {
@@ -574,11 +534,6 @@ void CSPSwdlConfigNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-SSwdlData_2 *SSwdlData_2::self()
-{
-    return this;
-}
-
 int SSwdlData_3::get0() const
 {
     return m_0;
@@ -612,10 +567,6 @@ void *SSwdlData_6::addr4()
 int CASWDLFileCopyThread::get4() const
 {
     return m_4;
-}
-
-void SSwdlData_7::noop()
-{
 }
 
 int SSwdlData_7::get0() const
@@ -786,11 +737,6 @@ int SSwdlData_9::get216() const
     return m_216;
 }
 
-int SSwdlCtorMember_5::get4() const
-{
-    return m_4;
-}
-
 void CCOMReceiverStarter::set0(int value)
 {
     m_0 = value;
@@ -848,11 +794,6 @@ int E086e02f0::get4_2() const
 void E086e02f0::set0(int value)
 {
     m_0 = value;
-}
-
-int SSwdlData_13::get0() const
-{
-    return m_0;
 }
 
 void SSwdlData_13::noop()
@@ -930,39 +871,9 @@ void CSGOnOffNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-SSwdlData_16 *SSwdlData_16::self()
-{
-    return this;
-}
-
 void CSGRouteTreeExtensionNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void SSwdlData_17::set8(int value)
-{
-    m_8 = value;
-}
-
-void SSwdlData_17::set12(int value)
-{
-    m_12 = value;
-}
-
-void SSwdlData_17::set24(int value)
-{
-    m_24 = value;
-}
-
-void SSwdlData_17::set28(int value)
-{
-    m_28 = value;
-}
-
-void SSwdlData_17::set40(int value)
-{
-    m_40 = value;
 }
 
 void CHBSWDLMMI3GFileData::set44(int value)

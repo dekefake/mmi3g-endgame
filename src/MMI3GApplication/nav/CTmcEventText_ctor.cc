@@ -18,6 +18,7 @@ class CTmcEventText {
 public:
     virtual void vf00();
     CTmcEventText(int a, int b, int c, int d);
+    int priority() const __asm__("FUN_085b0130");
 
 private:
     CHBList<CHBString> m_texts;
@@ -31,4 +32,9 @@ private:
 
 CTmcEventText::CTmcEventText(int a, int b, int c, int d) : m_36(0), m_40(a), m_44(b), m_48(c), m_52(d)
 {
+}
+
+int CTmcEventText::priority() const
+{
+    return m_52;
 }

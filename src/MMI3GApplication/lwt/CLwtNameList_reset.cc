@@ -2,6 +2,8 @@
 class CLwtNameList {
 public:
     void reset() __asm__("FUN_08f1f4a0");
+    int getHasNext() const __asm__("FUN_08f1e6f8");
+    int getHasPrevious() const __asm__("FUN_08f1e70c");
 
 private:
     int m_0[1110];
@@ -24,4 +26,14 @@ void CLwtNameList::reset()
     m_4444 = 0;
     m_4448 = 0;
     m_4440 = 0;
+}
+
+int CLwtNameList::getHasNext() const
+{
+    return m_4480;
+}
+
+int CLwtNameList::getHasPrevious() const
+{
+    return m_4484;
 }

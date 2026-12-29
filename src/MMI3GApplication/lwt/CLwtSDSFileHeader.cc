@@ -223,3 +223,43 @@ const char *CLwtSDSFileHeader::getText()
         text += strlen(text);
     return start;
 }
+
+void CLwtSDSFileHeader::setUtf8(int isUtf8)
+{
+    m_isUtf8 = isUtf8;
+}
+
+int CLwtSDSFileHeader::getFormat() const
+{
+    return m_format;
+}
+
+void CLwtSDSFileHeader::setSortColumn(int column)
+{
+    m_sortColumn = column;
+}
+
+void CLwtSDSFileHeader::setOrder(int order)
+{
+    m_order = order;
+}
+
+void CLwtSDSFileHeader::setContent(int content)
+{
+    m_content = content;
+}
+
+void CLwtSDSFileHeader::setSeparator(char separator)
+{
+    m_separator = separator;
+}
+
+int CLwtSDSFileHeader::getOrder() const
+{
+    return m_order;
+}
+
+int CLwtSDSFileHeader::getColumnAmount() const
+{
+    return m_columnAmount;
+}

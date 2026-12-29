@@ -135,3 +135,8 @@ void CGMapNameIconContainer::rotatedBounds(CGMapNameRect *rect, int angle)
         rect->unite(bounds);
     }
 }
+
+int CGMapNameIconContainer::isOpen() const
+{
+    return m_188;
+}

@@ -35,3 +35,8 @@ Ctemicdevicescpctrl::~Ctemicdevicescpctrl()
     if (m_api)
         m_api->removeListener(this);
 }
+
+void Ctemicdevicescpctrl::setConnected(int connected)
+{
+    m_connected = connected;
+}

@@ -115,16 +115,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_09211c90");
 };
 
-class CMostBase_10 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0922b584");
-};
-
-class CMostForwarder_13 : public CMostBase_10 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0922b894");
-};
-
 class CMostBase_11 {
 public:
     int call(int b, int c, int d) __asm__("FUN_080ae940");
@@ -212,11 +202,6 @@ int CMostForwarder_11::forward(int b, int c, int d)
 int CMostForwarder_12::forward(int b, int c, int d)
 {
     return CMostBase_9::call(b, c, d);
-}
-
-int CMostForwarder_13::forward(int b, int c, int d)
-{
-    return CMostBase_10::call(b, c, d);
 }
 
 int CHBFunctionMoveArrayWindow::forward(int b, int c, int d)

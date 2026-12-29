@@ -472,3 +472,8 @@ void CBluetoothPrioManagementImpl::requestSimCardStatusChanged(const int &telDev
         }
     }
 }
+
+int CBluetoothPrioManagementImpl::getSimState()
+{
+    return mActiveTelDevice;
+}

@@ -10,6 +10,7 @@ public:
 class CGSurfaceData {
 public:
     void startTimer() __asm__("FUN_09347000");
+    CGSurfaceData *self() __asm__("FUN_09346de8");
 
 private:
     int m_0[23];
@@ -19,4 +20,9 @@ private:
 void CGSurfaceData::startTimer()
 {
     m_92.start(500, 1);
+}
+
+CGSurfaceData *CGSurfaceData::self()
+{
+    return this;
 }

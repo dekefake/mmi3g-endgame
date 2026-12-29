@@ -3,6 +3,11 @@
 class CWavePlayerMapping {
 public:
     CWavePlayerMapping();
+    int count() const __asm__("FUN_089b763a");
+
+private:
+    int m_pad0;
+    int m_count;
 };
 
 extern char g_data[] __asm__("d_0971913c");
@@ -12,4 +17,9 @@ void handle(CWavePlayerMapping *, int, int, void *, int, int) __asm__("FUN_089b7
 CWavePlayerMapping::CWavePlayerMapping()
 {
     handle(this, 1, 3, g_data, 0, 1);
+}
+
+int CWavePlayerMapping::count() const
+{
+    return m_count;
 }

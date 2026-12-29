@@ -10,14 +10,21 @@ private:
 class CRouteMessage {
 public:
     void init(const CSectionOptions &selection, const int &option) __asm__("FUN_08222240");
+    const char *data() const __asm__("FUN_0821bf9e");
 
 private:
     CSectionOptions m_selection;
     int m_52;
+    char m_data[4];
 };
 
 void CRouteMessage::init(const CSectionOptions &selection, const int &option)
 {
     m_selection = selection;
     m_52 = option;
+}
+
+const char *CRouteMessage::data() const
+{
+    return m_data;
 }

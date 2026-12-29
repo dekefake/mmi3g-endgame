@@ -10,6 +10,8 @@ public:
     void setRoad(int road, unsigned index) __asm__("FUN_082f1bc4");
     int secDriver() __asm__("FUN_082f1d28");
     int hasDistance() const __asm__("FUN_082f7f7c");
+    const char *numberPrefix() const __asm__("FUN_082f3714");
+    const char *numberSuffix() const __asm__("FUN_082f3726");
 
     int m_0;
     int m_4;
@@ -22,6 +24,9 @@ public:
     int m_44[1];
     int m_48[11];
     int m_92[1];
+    int m_pad96[3];
+    char m_numberPrefix[4];
+    char m_numberSuffix[4];
 };
 
 class CSecDriver {
@@ -69,4 +74,14 @@ int CSpeechAnnouncement::secDriver()
 int CSpeechAnnouncement::hasDistance() const
 {
     return m_36 > 0;
+}
+
+const char *CSpeechAnnouncement::numberPrefix() const
+{
+    return m_numberPrefix;
+}
+
+const char *CSpeechAnnouncement::numberSuffix() const
+{
+    return m_numberSuffix;
 }

@@ -19,24 +19,6 @@ private:
     int m_20;
 };
 
-class SAudioData_2 {
-public:
-    void set408(int value) __asm__("FUN_0836622c");
-
-private:
-    int m_pad0[102];
-    int m_408;
-};
-
-class SAudioData_3 {
-public:
-    int get4() const __asm__("FUN_08368dd4");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class SAudioData_4 {
 public:
     void *addr1056() __asm__("FUN_08374522");
@@ -97,30 +79,14 @@ private:
 class SAudioData_5 {
 public:
     void set36(int value) __asm__("FUN_0837dbdc");
-    int get36() const __asm__("FUN_0837dbec");
 
 private:
     int m_pad0[9];
     int m_36;
 };
 
-class SAudioData_6 {
-public:
-    void noop() __asm__("FUN_083807d4");
-};
-
-class SAudioData_7 {
-public:
-    void set8(int value) __asm__("FUN_08385174");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
 class SAudioData_8 {
 public:
-    int get20() const __asm__("FUN_08385e54");
     void noop() __asm__("FUN_08385efc");
 
 private:
@@ -153,15 +119,6 @@ public:
 private:
     int m_pad0[71];
     int m_284;
-};
-
-class SAudioData_10 {
-public:
-    void set280(int value) __asm__("FUN_08389974");
-
-private:
-    int m_pad0[70];
-    int m_280;
 };
 
 class CSGAudioManagementClientNotificationAttributes {
@@ -273,7 +230,6 @@ private:
 class SAudioData_11 {
 public:
     SAudioData_11 *self() __asm__("FUN_08429828");
-    int get4() const __asm__("FUN_08429838");
     int get52() const __asm__("FUN_08429848");
     int get44() const __asm__("FUN_08429858");
     void *addr12() __asm__("FUN_08429868");
@@ -439,16 +395,6 @@ int SAudioData::get20() const
     return m_20;
 }
 
-void SAudioData_2::set408(int value)
-{
-    m_408 = value;
-}
-
-int SAudioData_3::get4() const
-{
-    return m_4;
-}
-
 void *SAudioData_4::addr1056()
 {
     return &m_1056;
@@ -539,25 +485,6 @@ void SAudioData_5::set36(int value)
     m_36 = value;
 }
 
-int SAudioData_5::get36() const
-{
-    return m_36;
-}
-
-void SAudioData_6::noop()
-{
-}
-
-void SAudioData_7::set8(int value)
-{
-    m_8 = value;
-}
-
-int SAudioData_8::get20() const
-{
-    return m_20;
-}
-
 void SAudioData_8::noop()
 {
 }
@@ -590,11 +517,6 @@ void SAudioData_9::set60(int value)
 int CListenerRegistry::get284() const
 {
     return m_284;
-}
-
-void SAudioData_10::set280(int value)
-{
-    m_280 = value;
 }
 
 void CSGAudioManagementClientNotificationAttributes::reset0()
@@ -682,11 +604,6 @@ int CTVHI01DevCtrlBTPhoneEvent::get8() const
 SAudioData_11 *SAudioData_11::self()
 {
     return this;
-}
-
-int SAudioData_11::get4() const
-{
-    return m_4;
 }
 
 int SAudioData_11::get52() const

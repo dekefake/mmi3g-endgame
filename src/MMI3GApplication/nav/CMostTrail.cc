@@ -349,3 +349,8 @@ int CMostTrail::importTrail()
     }
     return isImported;
 }
+
+int CMostTrail::number() const
+{
+    return m_number;
+}
