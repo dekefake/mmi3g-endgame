@@ -489,7 +489,7 @@ int MemMgr_GC(void *mem)
     int go = 1;
     int go2 = 1;
     MemPool *p;
-    register MemPool *q __asm__ ("r13");
+    MemPool *q;
     MemPool *cur;
     MemBlock *b;
     int ret = 0;

@@ -34,9 +34,9 @@ int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result)
 {
     int ret = 0;
     ScElem *elem = NULL;
-    register struct ScTail *p __asm__ ("r10");
+    struct ScTail *p;
     ISCoreSc *cc = c;
-    register const char *n __asm__ ("r11") = name;
+    const char *n = name;
 
     if (cc == NULL) {
         ret = 1;

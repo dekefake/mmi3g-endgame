@@ -18,7 +18,7 @@ int PaCo_Release(PaCo *paco, void *x);
 
 int PaCo_ReleaseSamples(PaCo *paco, unsigned int *samples, void *x)
 {
-    register int ret __asm__ ("r9");
+    int ret;
     unsigned int *src;
     unsigned int i;
 

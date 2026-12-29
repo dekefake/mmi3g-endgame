@@ -31,7 +31,7 @@ extern const char gdmGetDlgVerInfo[] __attribute__((visibility("hidden")));
 int sISGcfGdm_AbortCheck(ISGcfGdm *s)
 {
     int ret = 0;
-    register ISGcfGdm *c __asm__ ("r8") = s;
+    ISGcfGdm *c = s;
     CheckGcf *gcf;
     void *d;
     int rc;

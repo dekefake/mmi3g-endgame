@@ -32,7 +32,7 @@ extern const char prompterCheckOtd[] __attribute__((visibility("hidden")));
 int sISPrompter_AbortCheck(ISPrompter *s)
 {
     int ret = 0;
-    register ISPrompter *c __asm__ ("r8") = s;
+    ISPrompter *c = s;
     CheckGcf *gcf;
     void *d;
     int rc;

@@ -33,7 +33,7 @@ int sSCFService_UnloadFileCallback(UlSvc *s, UlCall *call)
     const char *result = scfOk;
     void *item = NULL;
     int rc;
-    register UlSvc *c __asm__ ("r8");
+    UlSvc *c;
 
     if (s == NULL) {
         ret = 1;
