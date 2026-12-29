@@ -3,7 +3,41 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 
+#pragma interface
+
 class CHBTraceArg;
+
+class CDataDisplayPresCtrlListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(const int &);
+};
+
+class CDataDisplayPresCtrlBase {
+public:
+    virtual void update();
+
+    int m_pad[4];
+};
+
+class CDataDisplayPresCtrl : public CDataDisplayPresCtrlBase, public CDataDisplayPresCtrlListener {
+public:
+    void onCombiOn() __asm__("FUN_088bcd64");
+    static int drawDistBar() __asm__("FUN_088bdd84");
+    static int drawTitleLine() __asm__("FUN_088bdf18");
+    static int drawSteetName() __asm__("FUN_088be498");
+    static int drawSteetName2() __asm__("FUN_088be540");
+    static int drawETA() __asm__("FUN_088be5e8");
+    static int drawDTD() __asm__("FUN_088be690");
+    int m_pad2[101];
+    int m_value;
+    int m_value2;
+    int m_pad3[73];
+    signed char m_flag;
+};
 
 class CHBTraceCommand {
 public:
@@ -14,16 +48,6 @@ public:
 class CDataDisplayProxy {
 public:
     void drawRGIName(CHBString &) __asm__("FUN_09172238");
-};
-
-class CDataDisplayPresCtrl {
-public:
-    static int drawDistBar() __asm__("FUN_088bdd84");
-    static int drawTitleLine() __asm__("FUN_088bdf18");
-    static int drawSteetName() __asm__("FUN_088be498");
-    static int drawSteetName2() __asm__("FUN_088be540");
-    static int drawETA() __asm__("FUN_088be5e8");
-    static int drawDTD() __asm__("FUN_088be690");
 };
 
 extern CDataDisplayProxy *g_dataDisplayProxy __asm__("d_09a5028c");
@@ -46,7 +70,9 @@ extern const CHBTraceInfo traceDrawStreetNameProxy __asm__("d_09d00d58");
 extern const CHBTraceInfo traceDrawTitleLineProxy __asm__("d_09d00d94");
 extern const CHBTraceInfo traceDrawDistanceBarProxy __asm__("d_09d00dac");
 extern const CHBTraceInfo traceGetCursorByte __asm__("d_09d00e54");
+extern const CHBTraceInfo traceProcessSetCombiToOn __asm__("d_09d00f20");
 extern const char sDDCursorByte[] __asm__("s_0969940c");
+extern const char sDDSetCombiToOnCOMBIPOWERSTATEON[] __asm__("s_09699480");
 extern const char sDDNOProxy[] __asm__("s_0969989c");
 extern const char sDDPointerValid[] __asm__("s_0969995c");
 extern const char sDDDrawDistBar[] __asm__("s_09699998");
@@ -74,6 +100,16 @@ unsigned char ddpArrows(int value, int value2)
         byte = result + 2;
     trace.info(sDDCursorByte, byte);
     return byte;
+}
+
+void CDataDisplayPresCtrl::onCombiOn()
+{
+    CHBTrace trace(&traceProcessSetCombiToOn);
+    trace.warning(sDDSetCombiToOnCOMBIPOWERSTATEON);
+    m_flag = 0;
+    m_value = 1;
+    m_value2 = 1;
+    v4(2);
 }
 
 int CDataDisplayPresCtrl::drawDistBar()

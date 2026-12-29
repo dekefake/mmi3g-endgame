@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CPatBranchNodeEntryD1Ev=0x08e613e8 _ZN19CPatBranchNodeEntryC1EP11CPatternRefPv=0x08e6155c _ZN9CNodeStepC1EP7CFDNodei=0x08e65668 _ZN15CPatternTypeRefD1Ev=0x08e66738 _ZN15CPatternTypeRefC1EP12CPatternType=0x08e6688c _ZN14CNodeMarkTableC1Ei=0x08e6d20c _ZN10CChildLinkC1EiP7CFDNode=0x08e6ede8 _ZN10CBareBlockC1EiP10CBareLines=0x08e6f284 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CPatBranchNodeEntryD1Ev=0x08e613e8 _ZN19CPatBranchNodeEntryC1EP11CPatternRefPv=0x08e6155c _ZN9CNodeStepC1EP7CFDNodei=0x08e65668 _ZN15CPatternTypeRefD1Ev=0x08e66738 _ZN15CPatternTypeRefC1EP12CPatternType=0x08e6688c _ZN14CNodeMarkTableC1Ei=0x08e6d20c _ZN10CChildLinkC1EiP7CFDNode=0x08e6ede8 _ZN10CBareBlockC1EiP10CBareLines=0x08e6f284 */
 class CBareLines;
 class CFDNode;
 class CPattern;
@@ -121,6 +121,11 @@ public:
     int m_value2;
 };
 
+class CGrammarSymbolTableData {
+public:
+    int m_pad[12];
+};
+
 int hashOf2(CSTRconst *) __asm__("FUN_087f2994");
 void handle(const int *, CPatternPathList *const &) __asm__("FUN_08e617e8");
 void handle2(const int *, const CPatBranchNodeEntry &) __asm__("FUN_08e61aa8");
@@ -131,10 +136,12 @@ void handle6(CNodeMarkTable *, int) __asm__("FUN_08e6d1dc");
 int handle7(const int &) __asm__("FUN_08e6dd10");
 void handle8(CChildLink *, int, CFDNode *const &) __asm__("FUN_08e6edc4");
 void handle9(CBareBlock *, const int &, CBareLines *const &) __asm__("FUN_08e6f238");
-void handle10(const int *, const int &) __asm__("FUN_08e77f00");
+void handle10(CGrammarSymbolTableData *, const int &) __asm__("FUN_08e7141c");
+void handle11(const int *, const int &) __asm__("FUN_08e77f00");
 void setPaths(CPatBranchNode *patBranchNode, CPatternPathList *patternPathList) __asm__("FUN_08e61804");
 void push(CPatBranchNode *patBranchNode, CPatternRef &patternRef) __asm__("FUN_08e61ac4");
 int set(int, int value) __asm__("FUN_08e6e974");
+void update(CGrammarSymbolTableData *&value) __asm__("FUN_08e7144c");
 int hashOf(int, int value) __asm__("FUN_08e717c4");
 
 void setPaths(CPatBranchNode *patBranchNode, CPatternPathList *patternPathList)
@@ -201,6 +208,16 @@ CBareBlock::CBareBlock(int value, CBareLines *bareLines)
     handle9(this, value, bareLines);
 }
 
+void update(CGrammarSymbolTableData *&value)
+{
+    int value2 = 0;
+    CGrammarSymbolTableData *grammarSymbolTableData = new CGrammarSymbolTableData;
+    CGrammarSymbolTableData *grammarSymbolTableData2 = grammarSymbolTableData;
+    if (grammarSymbolTableData)
+        handle10(grammarSymbolTableData, value2);
+    value = grammarSymbolTableData2;
+}
+
 int hashOf(int, int value)
 {
     CSTRconst stRconst;
@@ -213,12 +230,12 @@ void CPatternTable::append(CPatternItemRef &patternItemRef, int value)
     m_patternItemList.append(patternItemRef);
     if (value)
         m_value2++;
-    handle10(&m_value, value);
+    handle11(&m_value, value);
 }
 
 void CPatternTable::append2(CPatternItemRef &patternItemRef)
 {
     m_patternItemList.append(patternItemRef);
     int value = 0;
-    handle10(&m_value, value);
+    handle11(&m_value, value);
 }

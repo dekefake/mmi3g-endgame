@@ -11,11 +11,30 @@ class CCarProperty;
 class CCarServiceModel;
 class CCarUnitModel;
 
-class CCarLightHandler {
+class SLevelLight {
+public:
+};
+
+class CCarLightCDEFHandler : public SLevelLight {
+public:
+    void sendSetIntLightStandard(const int &value) __asm__("FUN_088677c0");
+    void sendSetIntLightHighway(const int &value) __asm__("FUN_08867808");
+    void sendSetIntLightCity(const int &value) __asm__("FUN_08867850");
+    void sendSetIntLightCockpit(const int &value) __asm__("FUN_08867898");
+    void sendSetIntLightFond(const int &value) __asm__("FUN_088678e0");
+    void sendSetIntLightAddon1(const int &value) __asm__("FUN_08867928");
+    void sendSetIntLightAddon2(const int &value) __asm__("FUN_08867970");
+};
+
+class SLightSender {
+public:
+    virtual void v0();
+};
+
+class CCarLightHandler : public SLightSender {
 public:
     CCarLightHandler(void *);
     CCarLightHandler();
-    virtual void v0();
 
     int m_pad[5];
 };
@@ -29,6 +48,7 @@ public:
 class CCarLightBAPHandler : public CCarLightHandler {
 public:
     CCarLightBAPHandler(CCarPresListener *carPresListener);
+    void sendSwitchExtLightFullBeam() __asm__("FUN_08869124");
 
     CCarLightModel *m_carLightModel;
     int m_value;
@@ -42,6 +62,11 @@ public:
 
 class CCarRecord {
 public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    void removeAllListeners() __asm__("FUN_08c5d4d0");
     void addListener(void *) __asm__("FUN_08c6dc20");
 };
 
@@ -129,9 +154,10 @@ public:
 class CCarUnitModel : public CAMWorker {
 public:
     CCarProperty *unitDistance() __asm__("FUN_091f399e");
+    CCarProperty *unitTime() __asm__("FUN_091f39c6");
 };
 
-class CRemoteService {
+class CRemoteService : public CCarRecord {
 public:
     void reset() __asm__("FUN_08c5d65c");
 };
@@ -179,19 +205,31 @@ public:
     int m_value;
 };
 
+extern const CHBTraceInfo traceSendSetIntLightAddon2 __asm__("d_09cfe9d0");
+extern const CHBTraceInfo traceSendSetIntLightAddon1 __asm__("d_09cfe9dc");
+extern const CHBTraceInfo traceSendSetIntLightFond __asm__("d_09cfe9e8");
+extern const CHBTraceInfo traceSendSetIntLightCockpit __asm__("d_09cfe9f4");
+extern const CHBTraceInfo traceSendSetIntLightCity __asm__("d_09cfea00");
+extern const CHBTraceInfo traceSendSetIntLightHighway __asm__("d_09cfea0c");
+extern const CHBTraceInfo traceSendSetIntLightStandard __asm__("d_09cfea18");
+extern const CHBTraceInfo traceSendSwitchExtLightFullBeam __asm__("d_09cfeb20");
 extern const CHBTraceInfo traceConstructor __asm__("d_09cfeb50");
 extern const CHBTraceInfo traceProcessDisconnected __asm__("d_09cfeb5c");
 extern const CHBTraceInfo traceProcessConnected __asm__("d_09cfeb68");
 extern const CHBTraceInfo traceProcessDisconnected2 __asm__("d_09cfefb8");
 extern const CHBTraceInfo traceProcessConnected2 __asm__("d_09cfefc4");
 extern const CHBTraceInfo traceProcessStatusExteriorLight __asm__("d_09cff084");
+extern const CHBTraceInfo traceProcessDisconnected3 __asm__("d_09cff0c0");
 extern const CHBTraceInfo traceProcessConnected3 __asm__("d_09cff0e4");
-extern const CHBTraceInfo traceProcessDisconnected3 __asm__("d_09cff2e8");
+extern const CHBTraceInfo traceProcessDisconnected4 __asm__("d_09cff2e8");
 extern const CHBTraceInfo traceProcessConnected4 __asm__("d_09cff2f4");
+extern const char sSendSwitchExtLightFullBeam[] __asm__("s_09676b60");
 extern const char sOPSRVCCCarParkingSystemBaseHandlerProcessConnect[] __asm__("s_0967c340");
 extern const char sProcessStatusExteriorLightStatusValid[] __asm__("s_0967c7d0");
 
 CCarLightModel *createLightModel(int, void *, int) __asm__("FUN_0884d544");
+void applyDimLevel(SLevelLight *, int, int) __asm__("FUN_0886764c");
+void traceLightSwitch(SLightSender *, int, const char *, int) __asm__("FUN_0886ae7c");
 void *interiorLightRecord(CCarLightModel *) __asm__("FUN_091e4466");
 void *exteriorLightRecord(CCarLightModel *) __asm__("FUN_091e448e");
 void onLight2Event11(CLight2EventSink *light2EventSink) __asm__("FUN_0886aa3c");
@@ -199,9 +237,58 @@ void onLight2Event12(CLight2EventSink *light2EventSink) __asm__("FUN_0886aa7c");
 void onLightEvent12(CLightEventSink *lightEventSink) __asm__("FUN_088720c8");
 void onLightEvent11(CLightEventSink *lightEventSink) __asm__("FUN_0887222c");
 void onKombiEvent11(SKombiEventOwner *kombiEventOwner) __asm__("FUN_088726e4");
+void onKombiEvent12(SKombiEventOwner *kombiEventOwner) __asm__("FUN_088727b8");
 void onExteriorLights(SCarSignalOwner *carSignalOwner, int value) __asm__("FUN_08872930");
 void onTaskEvent11(CTaskEventSink *taskEventSink) __asm__("FUN_088796c0");
 void onTaskEvent12(CTaskEventSink *taskEventSink) __asm__("FUN_08879700");
+
+void CCarLightCDEFHandler::sendSetIntLightStandard(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightStandard);
+    applyDimLevel(this, 0, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightHighway(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightHighway);
+    applyDimLevel(this, 1, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightCity(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightCity);
+    applyDimLevel(this, 2, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightCockpit(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightCockpit);
+    applyDimLevel(this, 3, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightFond(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightFond);
+    applyDimLevel(this, 4, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightAddon1(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightAddon1);
+    applyDimLevel(this, 5, value);
+}
+
+void CCarLightCDEFHandler::sendSetIntLightAddon2(const int &value)
+{
+    CHBTrace trace(&traceSendSetIntLightAddon2);
+    applyDimLevel(this, 6, value);
+}
+
+void CCarLightBAPHandler::sendSwitchExtLightFullBeam()
+{
+    CHBTrace trace(&traceSendSwitchExtLightFullBeam);
+    traceLightSwitch(this, 0, sSendSwitchExtLightFullBeam, m_value2);
+}
 
 CCarLightBAPHandler::CCarLightBAPHandler(CCarPresListener *carPresListener)
     : CCarLightHandler(carPresListener), m_carLightModel(createLightModel(1, this, 0)), m_value(0), m_value2(0), m_mostPayload(7)
@@ -261,6 +348,45 @@ void onKombiEvent11(SKombiEventOwner *kombiEventOwner)
     kombiEventOwner->m_carUnitModel->sub57c()->reset();
 }
 
+void onKombiEvent12(SKombiEventOwner *kombiEventOwner)
+{
+    CHBTrace trace(&traceProcessDisconnected3);
+    CCarServiceModel *carServiceModel = kombiEventOwner->m_carServiceModel;
+    kombiEventOwner->m_value = 0;
+    CCarProperty *serviceKey2 = carServiceModel->serviceKey();
+    serviceKey2->v3();
+    CCarProperty *serviceDistance2 = kombiEventOwner->m_carServiceModel->serviceDistance();
+    serviceDistance2->v3();
+    CCarProperty *serviceTime2 = kombiEventOwner->m_carServiceModel->serviceTime();
+    serviceTime2->v3();
+    CCarProperty *oilDistance2 = kombiEventOwner->m_carServiceModel->oilDistance();
+    oilDistance2->v3();
+    CCarProperty *oilTime2 = kombiEventOwner->m_carServiceModel->oilTime();
+    oilTime2->v3();
+    CCarProperty *inspectionDistance2 = kombiEventOwner->m_carServiceModel->inspectionDistance();
+    inspectionDistance2->v3();
+    CCarProperty *serviceState2 = kombiEventOwner->m_carServiceModel->serviceState();
+    serviceState2->v3();
+    CCarProperty *unitDistance2 = kombiEventOwner->m_carUnitModel->unitDistance();
+    unitDistance2->v3();
+    CCarProperty *inspectionTime2 = kombiEventOwner->m_carServiceModel->inspectionTime();
+    inspectionTime2->v3();
+    CAMSubObj *sub57c2 = kombiEventOwner->m_carUnitModel->sub57c();
+    sub57c2->v3();
+    CCarProperty *unitTime2 = kombiEventOwner->m_carUnitModel->unitTime();
+    unitTime2->v3();
+    kombiEventOwner->m_carServiceModel->serviceKey()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->serviceDistance()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->serviceTime()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->oilDistance()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->oilTime()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->inspectionDistance()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->serviceState()->removeAllListeners();
+    kombiEventOwner->m_carServiceModel->inspectionTime()->removeAllListeners();
+    kombiEventOwner->m_carUnitModel->unitDistance()->removeAllListeners();
+    kombiEventOwner->m_carUnitModel->sub57c()->removeAllListeners();
+}
+
 void onExteriorLights(SCarSignalOwner *carSignalOwner, int value)
 {
     CHBTrace trace(&traceProcessStatusExteriorLight);
@@ -279,7 +405,7 @@ void onTaskEvent11(CTaskEventSink *taskEventSink)
 
 void onTaskEvent12(CTaskEventSink *taskEventSink)
 {
-    CHBTrace trace(&traceProcessDisconnected3);
+    CHBTrace trace(&traceProcessDisconnected4);
     taskEventSink->m_value = 0;
     taskEventSink->v19();
     taskEventSink->v21();

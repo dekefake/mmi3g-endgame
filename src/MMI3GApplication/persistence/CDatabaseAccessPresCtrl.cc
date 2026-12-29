@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN35CDatabaseAccessRequestReadIntSetJobD1Ev=0x08902c9c _ZN35CDatabaseAccessRequestReadIntSetJobD0Ev=0x08902ce0 _ZN38CDatabaseAccessRequestReadStringSetJobD1Ev=0x08902d94 _ZN38CDatabaseAccessRequestReadStringSetJobD0Ev=0x08902dd8 _ZN39CDatabaseAccessRequestReadIntSetJobBaseD2Ev=0x08c78064 _ZTV35CDatabaseAccessRequestReadIntSetJob=0x096bcb80 _ZTV38CDatabaseAccessRequestReadStringSetJob=0x096bcbb8 */
+/* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN35CDatabaseAccessRequestReadIntSetJobD1Ev=0x08902c9c _ZN35CDatabaseAccessRequestReadIntSetJobD0Ev=0x08902ce0 _ZN38CDatabaseAccessRequestReadStringSetJobD1Ev=0x08902d94 _ZN38CDatabaseAccessRequestReadStringSetJobD0Ev=0x08902dd8 _ZN28CIOCPresCtrlSWVersionInfoIOCD1Ev=0x08905290 _ZN39CDatabaseAccessRequestReadIntSetJobBaseD2Ev=0x08c78064 _ZTV35CDatabaseAccessRequestReadIntSetJob=0x096bcb80 _ZTV38CDatabaseAccessRequestReadStringSetJob=0x096bcbb8 _ZTV28CIOCPresCtrlSWVersionInfoIOC=0x096be308 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -57,19 +57,47 @@ public:
     int m_value2;
 };
 
-class CIOCPresCtrlSWVersionInfoIOC {
+class CHBObject {
 public:
-    void processDisconnected() __asm__("FUN_08904f8c");
-    void processConnected() __asm__("FUN_08904fe4");
+    virtual ~CHBObject();
 
-    int m_pad[5];
-    int m_value;
-    int m_pad2[4];
-    CVersionInfoDevice *m_versionInfoDevice;
-    int m_value2;
+    int m_pad[4];
 };
 
-class CVersionInfoDevice {
+class CCarHandlerBase {
+public:
+    virtual void v0();
+};
+
+class CMostEventClient : public CCarHandlerBase {
+public:
+    virtual ~CMostEventClient();
+};
+
+class CIOCPresCtrlSWVersionInfoIOC : public CHBObject, public CMostEventClient {
+public:
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual ~CIOCPresCtrlSWVersionInfoIOC();
+    void processDisconnected() __asm__("FUN_08904f8c");
+    int m_pad[4];
+    CVersionInfoDevice *m_versionInfoDevice;
+    int m_value;
+};
+
+class CCarComfortModel {
+public:
+    void removeClient(CCarHandlerBase *) __asm__("FUN_08c6f068");
+};
+
+class CVersionInfoDevice : public CCarComfortModel {
 public:
     CVersionInfoAccess *access() __asm__("FUN_08754df0");
 };
@@ -80,7 +108,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    void addListener(void *) __asm__("FUN_08c6dc20");
+    void removeListener(CCarHandlerBase *) __asm__("FUN_08c6e32c");
 };
 
 class CVersionInfoAccess : public CCarRecord {
@@ -171,7 +199,6 @@ extern const CHBTraceInfo traceDtor __asm__("d_09d034a8");
 extern const CHBTraceInfo traceProcessDisconnected __asm__("d_09d034f0");
 extern const CHBTraceInfo traceProcessDisconnected2 __asm__("d_09d03580");
 extern const CHBTraceInfo traceProcessDisconnected3 __asm__("d_09d0361c");
-extern const CHBTraceInfo traceProcessConnected __asm__("d_09d03628");
 extern const CHBTraceInfo traceProcessDisconnected4 __asm__("d_09d03724");
 extern const CHBTraceInfo traceHandleNewToSendEntry __asm__("d_09d0373c");
 extern const CHBTraceInfo traceProcessDisconnected5 __asm__("d_09d0382c");
@@ -182,7 +209,6 @@ extern const char sHBpersistenceDataPSTCopy[] __asm__("s_096bb518");
 extern const char sDISCONNECTED[] __asm__("s_096bd410");
 extern const char sDISCONNECTED2[] __asm__("s_096bdd8c");
 extern const char sDISCONNECTED3[] __asm__("s_096be6c4");
-extern const char sCONNECTED[] __asm__("s_096be6d4");
 extern const char sDISCONNECTED4[] __asm__("s_096bef74");
 extern const char sAddToVector[] __asm__("s_096bf3c0");
 extern const char sCIOCPresCtrlFrontHandleNewToSendEntryElemMSh4IdX[] __asm__("s_096bf3d0");
@@ -247,15 +273,13 @@ void CIOCPresCtrlSWVersionInfoIOC::processDisconnected()
     trace.info(sDISCONNECTED3);
     CVersionInfoAccess *access2 = m_versionInfoDevice->access();
     access2->v3();
-    m_value2 = 0;
+    m_value = 0;
 }
 
-void CIOCPresCtrlSWVersionInfoIOC::processConnected()
+CIOCPresCtrlSWVersionInfoIOC::~CIOCPresCtrlSWVersionInfoIOC()
 {
-    CHBTrace trace(&traceProcessConnected);
-    trace.info(sCONNECTED);
-    m_versionInfoDevice->access()->addListener(&m_value);
-    m_value2 = 1;
+    m_versionInfoDevice->access()->removeListener(this);
+    m_versionInfoDevice->removeClient(this);
 }
 
 void CIOCPresCtrlFront::processDisconnected()

@@ -88,6 +88,7 @@ public:
 class CSWDLBthsClient {
 public:
     void helperA() __asm__("FUN_086b1bd4");
+    void helperB() __asm__("FUN_086b2e78");
 
     int m_pad[119];
 };
@@ -105,6 +106,7 @@ public:
 class CSWDLMuINICClient : public CSWDLDisplayClient {
 public:
     void reportError(int value2) __asm__("FUN_086d12c4");
+    void onStartApplication() __asm__("FUN_086d1308");
 };
 
 class CHBJobDU {
@@ -137,6 +139,7 @@ extern const CHBTraceInfo traceDtor __asm__("d_09ce5288");
 extern const CHBTraceInfo traceStopAllWork __asm__("d_09ce5324");
 extern const CHBTraceInfo traceDtorCASWDLStartAppList __asm__("d_09ce53c0");
 extern const CHBTraceInfo traceDumpStates __asm__("d_09ce53fc");
+extern const CHBTraceInfo traceOnStartApplication __asm__("d_09ce54a8");
 extern const CHBTraceInfo traceReportError __asm__("d_09ce54b4");
 extern const CHBTraceInfo traceOnFileClosed __asm__("d_09ce55c8");
 extern const CHBTraceInfo traceOnBlockExReceived __asm__("d_09ce55d4");
@@ -216,6 +219,12 @@ void CSWDLMuINICClient::reportError(int value2)
 {
     CHBTrace trace(&traceReportError);
     updateFailed(value2);
+}
+
+void CSWDLMuINICClient::onStartApplication()
+{
+    CHBTrace trace(&traceOnStartApplication);
+    helperB();
 }
 
 void CSWDLMainUClient::onBlockExReceived(int value2, int value3, int value4)

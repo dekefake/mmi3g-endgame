@@ -5,6 +5,7 @@
 
 #pragma interface
 
+class CCCProxy;
 class CGNavAppImpl;
 class CGNavRouteMemoryImplListener;
 class CGNavRouteMemoryVector;
@@ -23,14 +24,26 @@ public:
 class CGNavAppADRSM {
 public:
     void demute() __asm__("FUN_08151058");
+    void releaseAudioFocus() __asm__("FUN_081516c8");
 
     int m_pad;
     CGNavAppImpl *m_navAppImpl;
+    int m_pad2[5];
+    CCCProxy *m_ccProxy;
+    int m_pad3;
+    int m_value;
+    int m_pad4[2];
+    int m_value2;
 };
 
 class CGNavAppImpl {
 public:
     CSGNavAppProxy *getNav() __asm__("FUN_08135edc");
+};
+
+class CCCProxy {
+public:
+    void releaseConnection(const int &, const int &) __asm__("FUN_08390af4");
 };
 
 class CSGNavAppProxy {
@@ -221,6 +234,18 @@ void CGNavAppADRSM::demute()
     if (trace.isEnabled(64))
         trace.debug(sReceivedAbort);
     m_navAppImpl->getNav()->requestAFA_Demute();
+}
+
+void CGNavAppADRSM::releaseAudioFocus()
+{
+    m_value2 = 0;
+    CCCProxy *ccProxy = m_ccProxy;
+    if (ccProxy) {
+        int result = m_value ? 49 : 48;
+        int value = 0;
+        ccProxy->releaseConnection(result, value);
+    }
+    m_value = 0;
 }
 
 void CSGNavRouteMemory::oUT(int operable)

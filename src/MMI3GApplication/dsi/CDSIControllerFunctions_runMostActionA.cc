@@ -4,9 +4,9 @@
 
 class CElement;
 
-class CDSIProxy {
+class CDSIStubInfo {
 public:
-    void printStatistics() __asm__("FUN_086fa064");
+    void dumpAttributes() __asm__("FUN_086fa2c4");
 };
 
 class CGMapViewConfigurationList {
@@ -17,7 +17,7 @@ public:
     int m_value;
 };
 
-class CElement : public CDSIProxy {
+class CElement : public CDSIStubInfo {
 public:
 };
 
@@ -28,14 +28,14 @@ public:
 };
 
 extern const CHBTraceInfo traceCallbacks __asm__("d_09cf5d18");
-extern const char sRoleServiceIdCountSsumSavgTminTmaxTsumTavg[] __asm__("s_095d3614");
+extern const char sRoleServiceSizeCount[] __asm__("s_095d36b4");
 
-void runMostActionA(CDSIStubInfoData *dsiStubInfoData) __asm__("FUN_086fa1c0");
+void runMostActionB(CDSIStubInfoData *dsiStubInfoData) __asm__("FUN_086fa390");
 
-void runMostActionA(CDSIStubInfoData *dsiStubInfoData)
+void runMostActionB(CDSIStubInfoData *dsiStubInfoData)
 {
     CHBTrace trace(&traceCallbacks);
-    trace.info(sRoleServiceIdCountSsumSavgTminTmaxTsumTavg);
+    trace.info(sRoleServiceSizeCount);
     for (int i = 0; i < dsiStubInfoData->m_mapViewConfigurationList.value(); i++)
-        dsiStubInfoData->m_mapViewConfigurationList.at(i)->printStatistics();
+        dsiStubInfoData->m_mapViewConfigurationList.at(i)->dumpAttributes();
 }

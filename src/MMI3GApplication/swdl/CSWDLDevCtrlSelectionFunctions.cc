@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
+/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -10,6 +10,7 @@ class CASWDLFileCopyInfoVector;
 class CIntList;
 class CSwdlErrorMemoryListenerListener;
 class CSwdlString;
+class CSwdlStringList;
 
 class CBrowserDrawEventFSM {
 public:
@@ -78,13 +79,16 @@ public:
 class CSPSwdlDevCtrlDebug {
 public:
     void requestIsDataModule(int, int) __asm__("FUN_0862d7b8");
+    void requestGetFileNames(const unsigned char &, const unsigned char &) __asm__("FUN_0862d858");
     void responseIsDataModule(const int &, int, int) __asm__("FUN_0862dc2c");
+    void responseGetFileNames(CSwdlStringList &, const unsigned char &, const unsigned char &) __asm__("FUN_0862df74");
 };
 
 class CSwdlDevCtrl {
 public:
     CSwdlDevCtrl(int value);
     void responseIsDataModule(int value, int value2) __asm__("FUN_08623c90");
+    void responseGetFileNames(const unsigned char &value, const unsigned char &value2) __asm__("FUN_0862651c");
 
     int m_pad[2];
     CHBString m_string;
@@ -101,6 +105,22 @@ public:
     CHBByteList m_byteList;
     int m_pad4[105];
     CSPSwdlDevCtrlDebug m_swdlDevCtrlDebug;
+};
+
+class CSwdlStringList {
+public:
+};
+
+class CHBSqlStringList : public CSwdlStringList {
+public:
+    ~CHBSqlStringList();
+};
+
+class CNavStringList : public CHBSqlStringList {
+public:
+    CNavStringList();
+
+    int m_pad[4];
 };
 
 class CSwdlMessageKey {
@@ -315,6 +335,13 @@ void CSwdlDevCtrl::responseIsDataModule(int value, int value2)
     m_swdlDevCtrlDebug.requestIsDataModule(value, value2);
     int value3 = 0;
     m_swdlDevCtrlDebug.responseIsDataModule(value3, value, value2);
+}
+
+void CSwdlDevCtrl::responseGetFileNames(const unsigned char &value, const unsigned char &value2)
+{
+    m_swdlDevCtrlDebug.requestGetFileNames(value, value2);
+    CNavStringList navStringList;
+    m_swdlDevCtrlDebug.responseGetFileNames(navStringList, value, value2);
 }
 
 void CSWDLDevCtrl::finishDownload()

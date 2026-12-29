@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN13CG3DRectangleC1ER11CScreenRect=0x08d0b6cc */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1ER12CScreenPointR11CScreenSize=0x080bc2a0 _ZN13CG3DRectangleC1ER11CScreenRect=0x08d0b6cc */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -7,6 +7,8 @@
 class CG25DNamingCtrlData2;
 class CG25DNamingCtrlListener2;
 class CG25DNamingCtrlListener;
+class CG25DRenderer2Data;
+class CGAGLQnx;
 class CGGRResetBufferJobListener2;
 class CGGRResetBufferJobListener;
 class CGGlobeRendererData2;
@@ -15,6 +17,7 @@ class CGGlobeRendererListener;
 class CGTileSize;
 class CHBTraceArg;
 class CSGRendererImageList;
+class CScreenPoint;
 class CScreenRect;
 class CScreenSize;
 
@@ -32,13 +35,47 @@ class CG25DRenderer2 {
 public:
     void createSurface(CScreenSize &) __asm__("FUN_09307b70");
     void init() __asm__("FUN_09307c50");
+    void clearBuffer() __asm__("FUN_093085cc");
 
-    int m_pad[997];
+    int m_pad[112];
+    CGAGLQnx *m_aglQnx;
+    int m_pad2[76];
+    CG25DRenderer2Data *m_cG25DRenderer2Data;
+    int m_pad3[807];
+    int m_value;
+    int m_value2;
+    CScreenSize *m_screenSize;
+};
+
+class CG25DRenderer2Data {
+public:
+    int m_pad[4];
+    int m_value;
+};
+
+class CGSurfaceQnx {
+public:
+};
+
+class CScreenSize : public CGSurfaceQnx {
+public:
     int m_value;
     int m_value2;
 };
 
-class CScreenSize {
+class CGAGLQnx {
+public:
+    void clearSurface(CGSurfaceQnx *, CScreenRect &) __asm__("FUN_08d09874");
+};
+
+class CScreenRect {
+public:
+    CScreenRect(CScreenPoint &, CScreenSize &);
+
+    int m_pad[4];
+};
+
+class CScreenPoint {
 public:
     int m_value;
     int m_value2;
@@ -137,16 +174,26 @@ public:
     virtual void v4();
     virtual void v5();
     void setTileSize(CGTileSize &tileSize) __asm__("FUN_093232cc");
+    void deleteBufferTextures() __asm__("FUN_09323c28");
 
     int m_pad[4];
     int m_value;
     int m_value2;
+    int m_pad2[4];
+    int m_value3;
+    int m_pad3[20];
+    unsigned m_value4;
 };
 
 class CGTileSize {
 public:
     int m_value;
     int m_value2;
+};
+
+class CGGRMemoryStatistics {
+public:
+    void remove(int, const void *) __asm__("FUN_08cf88e4");
 };
 
 class CGRenderTarget {
@@ -386,6 +433,7 @@ extern const char sTypeOfImageInstanceGroups[] __asm__("d_09a0d994");
 extern int g_value3 __asm__("d_09a5f634");
 extern int g_value2 __asm__("d_09a5f638");
 extern int g_value __asm__("d_09a5f63c");
+extern CGGRMemoryStatistics g_grMemoryStatistics __asm__("d_09d0b444");
 extern CHBTraceArg g_traceArg6 __asm__("d_09d89b1c");
 extern CHBTraceArg g_traceArg5 __asm__("d_09d89b24");
 extern CHBTraceArg g_traceArg4 __asm__("d_09d89b2c");
@@ -403,12 +451,15 @@ extern CHBTraceInfo g_traceInfo3 __asm__("d_09d8a730");
 extern CHBTraceInfo g_traceInfo4 __asm__("d_09d8a748");
 extern const char sInitializing25DRenderer[] __asm__("s_09a0c068");
 
+void glClear(unsigned) __asm__("FUN_0804c47c");
+void glDeleteTextures(int, unsigned &) __asm__("FUN_0804cbd0");
 short createThread2(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 void removeImage(CSGRendererImageList *, const int *) __asm__("FUN_092ff7fc");
 int handle2(int) __asm__("FUN_0931e0b4");
 void handle3(int) __asm__("FUN_0931e138");
 void handle(const int *, int, int, int, int) __asm__("FUN_093215d4");
+unsigned *handle4(void *, int) __asm__("FUN_09323bf0");
 int handleMapViewer3GSetLightSrcDir() __asm__("FUN_092e23fc");
 int enter(CHBRunnable *runnable) __asm__("FUN_0931e15c");
 short createThread(int value, const char *text) __asm__("FUN_0931e1bc");
@@ -447,6 +498,20 @@ void CG25DRenderer2::init()
             screenSize.m_value2 = 128;
             createSurface(screenSize);
         }
+    }
+}
+
+void CG25DRenderer2::clearBuffer()
+{
+    int value = m_cG25DRenderer2Data->m_value;
+    if (value) {
+        glClear(16384);
+    } else {
+        CScreenPoint screenPoint;
+        screenPoint.m_value = value;
+        screenPoint.m_value2 = value;
+        CScreenRect screenRect(screenPoint, *m_screenSize);
+        m_aglQnx->clearSurface(m_screenSize, screenRect);
     }
 }
 
@@ -530,6 +595,24 @@ void CGTexTileRenderer::setTileSize(CGTileSize &tileSize)
     m_value = tileSize.m_value;
     m_value2 = tileSize.m_value2;
     v5();
+}
+
+void CGTexTileRenderer::deleteBufferTextures()
+{
+    for (int i = 0; i < m_value3; i++) {
+        unsigned *result = handle4(&m_value3, i);
+        if (*result) {
+            g_grMemoryStatistics.remove(1, handle4(&m_value3, i));
+            glDeleteTextures(1, *handle4(&m_value3, i));
+            result = handle4(&m_value3, i);
+            *result = 0;
+        }
+    }
+    if (m_value4) {
+        g_grMemoryStatistics.remove(1, &m_value4);
+        glDeleteTextures(1, m_value4);
+        m_value4 = 0;
+    }
 }
 
 void unlock(CG25DNamingCtrlData *cG25DNamingCtrlData)

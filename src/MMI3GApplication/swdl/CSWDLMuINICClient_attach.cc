@@ -12,13 +12,18 @@ public:
     void helperB() __asm__("FUN_086b2e78");
 };
 
-class CSWDLMuINICClient : public CSWDLBthsClient {
+class CSwdlMostTarget : public CSWDLBthsClient {
 public:
-    void onStartApplication() __asm__("FUN_086d1308");
+    void reportDisplays() __asm__("FUN_086d71a0");
+};
+
+class CSWDLDisplayClient : public CSwdlMostTarget {
+public:
+    void onStartApplication() __asm__("FUN_086d7410");
 };
 
 void createProxy() __asm__("FUN_086c36d4");
-extern const CHBTraceInfo traceOnStartApplication __asm__("d_09ce54a8");
+extern const CHBTraceInfo traceOnStartApplication __asm__("d_09ce5670");
 extern const char sSPSwdlDevCtrl[] __asm__("s_095c6d20");
 
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
@@ -28,8 +33,9 @@ CSPSwdlDevCtrlProxy *CSPSwdlDevCtrlProxy::attach(const char *text, int value)
     return (CSPSwdlDevCtrlProxy *)hbGetProxyMajor(sSPSwdlDevCtrl, text, createProxy, value, 1);
 }
 
-void CSWDLMuINICClient::onStartApplication()
+void CSWDLDisplayClient::onStartApplication()
 {
     CHBTrace trace(&traceOnStartApplication);
+    reportDisplays();
     helperB();
 }

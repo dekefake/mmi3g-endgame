@@ -1,8 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CMmeEventC1Eiii=0x083e31bc _ZN9CMmeEventD1Ev=0x083e33e8 */
+/* asmtree-syms: _ZN9CMmeEventC1Eiii=0x083e31bc _ZN9CMmeEventC1EP26CGMmeGlobalEventWorkerData=0x083e3284 _ZN9CMmeEventD1Ev=0x083e33e8 */
+class CGMmeGlobalEventWorkerData;
+class CMmeGlobalMsg;
+
 class CMmeEvent {
 public:
     CMmeEvent(int, int, int);
+    CMmeEvent(CGMmeGlobalEventWorkerData *);
     ~CMmeEvent();
 
     int m_pad[64];
@@ -23,8 +27,37 @@ public:
 class CGMmeGlobalEventWorker : public CMmeWorker {
 public:
     void post(CMmeEvent &) __asm__("FUN_083e359c");
+    void onCopyError(CMmeGlobalMsg &mmeGlobalMsg) __asm__("FUN_083e3780");
 
     CGMmeApi m_mmeApi;
+};
+
+class CMmeGlobalMsgData {
+public:
+    int m_value;
+    int m_value2;
+};
+
+class CMmeGlobalMsgData2 {
+public:
+    int m_value;
+    int m_value2;
+};
+
+class CMmeGlobalMsg {
+public:
+    int m_pad[2];
+    int m_value;
+    int m_pad2;
+    CMmeGlobalMsgData m_mmeGlobalMsgData;
+    CMmeGlobalMsgData2 m_mmeGlobalMsgData2;
+};
+
+class CGMmeGlobalEventWorkerData {
+public:
+    int m_value;
+    CMmeGlobalMsgData m_mmeGlobalMsgData;
+    CMmeGlobalMsgData2 m_mmeGlobalMsgData2;
 };
 
 void post(CGMmeGlobalEventWorker *mmeGlobalEventWorker) __asm__("FUN_083e35cc");
@@ -50,4 +83,14 @@ void registerForEvents(CGMmeGlobalEventWorker *mmeGlobalEventWorker)
         mmeGlobalEventWorker->post(mmeEvent);
     }
     mmeGlobalEventWorker->checkResult(mmeGlobalEventWorker->m_mmeApi.registerForEvents(14, 1));
+}
+
+void CGMmeGlobalEventWorker::onCopyError(CMmeGlobalMsg &mmeGlobalMsg)
+{
+    CGMmeGlobalEventWorkerData mmeGlobalEventWorkerData;
+    mmeGlobalEventWorkerData.m_value = mmeGlobalMsg.m_value;
+    mmeGlobalEventWorkerData.m_mmeGlobalMsgData = mmeGlobalMsg.m_mmeGlobalMsgData;
+    mmeGlobalEventWorkerData.m_mmeGlobalMsgData2 = mmeGlobalMsg.m_mmeGlobalMsgData2;
+    CMmeEvent mmeEvent(&mmeGlobalEventWorkerData);
+    post(mmeEvent);
 }

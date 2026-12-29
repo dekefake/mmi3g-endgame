@@ -323,16 +323,22 @@ public:
     virtual void v19(const int *);
 };
 
-class CCarKombiCDEFHandler {
+class SKombiSwitch {
+public:
+    int m_pad[5];
+};
+
+class CCarKombiCDEFHandler : public SKombiSwitch {
 public:
     void sendResetBCDisplayData(SKombi8 *kombi8) __asm__("FUN_0885e7f0");
     void sendSetShiftUpIndication(const int &sendSetShiftUpIndication) __asm__("FUN_0885e9a8");
+    void sendSetConsumptionUnit(const int &sendSetConsumptionUnit) __asm__("FUN_0885f048");
 
-    int m_pad[5];
     int m_value;
     int m_value2;
     int m_value3;
     int m_value4;
+    int m_value5;
 };
 
 class SKombi8 {
@@ -383,6 +389,7 @@ extern const CHBTraceInfo traceRequestSetWiperRainSensorConfig __asm__("d_09cfdc
 extern const CHBTraceInfo traceProcessDisconnected2 __asm__("d_09cfe338");
 extern const CHBTraceInfo traceProcessConnected2 __asm__("d_09cfe344");
 extern const CHBTraceInfo traceRequestSetDateFormat __asm__("d_09cfe374");
+extern const CHBTraceInfo traceSendSetConsumptionUnit __asm__("d_09cfe4dc");
 extern const CHBTraceInfo traceSendSetShiftUpIndication __asm__("d_09cfe530");
 extern const CHBTraceInfo traceSendResetBCDisplayData __asm__("d_09cfe548");
 extern const char sCOnOffIPCCOnOffIPCOpeningIPCChannel2[] __asm__("s_0959e420");
@@ -399,6 +406,9 @@ extern const char sCDEFSendResetBCDisplayData[] __asm__("s_096729ac");
 extern const char sSendSetShiftUpIndication[] __asm__("s_09672a0c");
 extern const char sCDEFSendSetShiftUpIndication[] __asm__("s_09672a28");
 extern const char sCDEFSendSetShiftUpIndicationNoHandlingAvailable[] __asm__("s_09672a4c");
+extern const char sSendSetConsumptionUnit[] __asm__("s_09672bfc");
+extern const char sCDEFSendSetConsumptionUnit[] __asm__("s_09672c14");
+extern const char sCDEFSendSetConsumptionUnitNoHandlingAvailable[] __asm__("s_09672c38");
 
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
@@ -415,7 +425,9 @@ int handle10(CControlRequest *, int) __asm__("FUN_0885dd80");
 int handle11(CControlRequest *, int) __asm__("FUN_0885ddd8");
 int handle12(CControlRequest *, int) __asm__("FUN_0885de30");
 int handle13(CControlRequest *, int) __asm__("FUN_0885de88");
+int isKombiReady(SKombiSwitch *) __asm__("FUN_0885ea2c");
 int dateFormatName(int) __asm__("FUN_0886511c");
+int languageName(int) __asm__("FUN_0886518c");
 const char *stateName(int) __asm__("FUN_08865220");
 void dumpKombi8(const char *, SKombi8 &) __asm__("FUN_08865780");
 void traceKombiSwitch(void *, int, const char *, int) __asm__("FUN_08865b34");
@@ -564,5 +576,15 @@ void CCarKombiCDEFHandler::sendSetShiftUpIndication(const int &sendSetShiftUpInd
     if (m_value == 1 && m_value4 == 1) {
         trace.info(sCDEFSendSetShiftUpIndication, stateName(sendSetShiftUpIndication));
         trace.warning(sCDEFSendSetShiftUpIndicationNoHandlingAvailable);
+    }
+}
+
+void CCarKombiCDEFHandler::sendSetConsumptionUnit(const int &sendSetConsumptionUnit)
+{
+    CHBTrace trace(&traceSendSetConsumptionUnit);
+    traceKombiSwitch(this, 1, sSendSetConsumptionUnit, m_value5);
+    if (isKombiReady(this) == 1) {
+        trace.info(sCDEFSendSetConsumptionUnit, languageName(sendSetConsumptionUnit));
+        trace.warning(sCDEFSendSetConsumptionUnitNoHandlingAvailable);
     }
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN20CNavHouseNumberRangeC1ER9CHBStringS1_=0x08146ed4 _ZN14CGNavRouteInfoC1Ev=0x08153228 _ZN20CGNavRouteMemoryStubC1ER24CGNavRouteMemoryStubData=0x0817cba4 _ZN8CNavTextC1EPvii=0x081b0848 _ZN8CNavTextD1Ev=0x081b086c _ZN24CNavStatusControlFromICBC1EP24CSNCNavStatusControlImpl=0x081f33e4 _ZN13CNavSegmentIdC1ERS_=0x083397d6 _ZN12CNavDateTimeC1Ev=0x08e3e8a4 _ZN12CNavDateTimeD1Ev=0x08e3e908 _ZN16CRouteRingReaderC2Ev=0x08e45ecc _ZN11CNavTrailIdD1Ev=0x08e59598 _ZN11CNavTrailIdC1EPKi=0x08e596b0 _ZTV24CNavStatusControlFromICB=0x0941633c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN20CNavHouseNumberRangeC1ER9CHBStringS1_=0x08146ed4 _ZN14CGNavRouteInfoC1Ev=0x08153228 _ZN20CGNavRouteMemoryStubC1ER24CGNavRouteMemoryStubData=0x0817cba4 _ZN8CNavTextC1EPvii=0x081b0848 _ZN8CNavTextD1Ev=0x081b086c _ZN24CNavStatusControlFromICBC1EP24CSNCNavStatusControlImpl=0x081f33e4 _ZN13CNavSegmentIdC1ERS_=0x083397d6 _ZN11CMostHandleC1Ev=0x08defd08 _ZN11CMostHandleD1Ev=0x08defd54 _ZN12CNavDateTimeC1Ev=0x08e3e8a4 _ZN12CNavDateTimeD1Ev=0x08e3e908 _ZN16CRouteRingReaderC2Ev=0x08e45ecc _ZN11CNavTrailIdD1Ev=0x08e59598 _ZN11CNavTrailIdC1EPKi=0x08e596b0 _ZTV24CNavStatusControlFromICB=0x0941633c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -8,6 +8,7 @@
 class CGNavRouteMemoryStubData;
 class CHBLogdevStream;
 class CHBMessageAddress;
+class CMostHandle;
 class CNavDateTime;
 class CNavDeviceRouteGuidanceCtrlData2;
 class CNavDeviceRouteGuidanceCtrlData;
@@ -124,11 +125,12 @@ public:
 
 class SNavCoreMessage {
 public:
-    int m_pad[2];
     int m_value;
+    int m_pad;
     int m_value2;
-    int m_pad2;
     int m_value3;
+    int m_pad2;
+    int m_value4;
 };
 
 class CNavRouteGRMQueue {
@@ -139,7 +141,7 @@ public:
     CNavRouteGRMQueueData *m_navRouteGRMQueueData;
 };
 
-class CNavHouseNumberRangeListener {
+class CGNavRouteInfoVectorListener {
 public:
     virtual void v0();
     virtual void v1();
@@ -193,7 +195,7 @@ public:
     int m_pad[4];
 };
 
-class CNavRouteGRMQueueData : public CNavRouteGRMQueueDataBase, public CNavHouseNumberRangeListener {
+class CNavRouteGRMQueueData : public CNavRouteGRMQueueDataBase, public CGNavRouteInfoVectorListener {
 public:
 };
 
@@ -213,7 +215,7 @@ public:
     CNavRouteGuidanceTextInfoData *m_navRouteGuidanceTextInfoData;
 };
 
-class CNavHouseNumberRangeListener2 {
+class CGNavRouteInfoVectorListener2 {
 public:
     virtual void v0();
     virtual void v1();
@@ -247,7 +249,7 @@ public:
     int m_pad[4];
 };
 
-class CNavRouteGuidanceTextInfoData : public CNavRouteGuidanceTextInfoDataBase, public CNavHouseNumberRangeListener2 {
+class CNavRouteGuidanceTextInfoData : public CNavRouteGuidanceTextInfoDataBase, public CGNavRouteInfoVectorListener2 {
 public:
 };
 
@@ -267,7 +269,7 @@ public:
     CNavSpeechOutputFromMMIData *m_navSpeechOutputFromMMIData;
 };
 
-class CNavHouseNumberRangeListener3 {
+class CGNavRouteInfoVectorListener3 {
 public:
     virtual void v0();
     virtual void v1();
@@ -294,7 +296,7 @@ public:
     int m_pad[4];
 };
 
-class CNavSpeechOutputFromMMIData : public CNavSpeechOutputFromMMIDataBase, public CNavHouseNumberRangeListener3 {
+class CNavSpeechOutputFromMMIData : public CNavSpeechOutputFromMMIDataBase, public CGNavRouteInfoVectorListener3 {
 public:
 };
 
@@ -330,6 +332,16 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29(const signed char *);
+    virtual void v30();
+    virtual void v31(CMostHandle *, CNavText *);
+    virtual void v32();
+    virtual void v33();
+    virtual void v34(CMostHandle *, const short *);
+};
+
+class CNavOrderVector {
+public:
+    int take(CHBMessageAddress &, int) __asm__("FUN_08e46b70");
 };
 
 class CSNCNavStatusControlImplBase {
@@ -342,6 +354,22 @@ public:
 class CSNCNavStatusControlImpl : public CSNCNavStatusControlImplBase, public CSNCNavStatusControlImplListener {
 public:
     void readMetricSystem(SNavCoreMessage *navCoreMessage) __asm__("FUN_081f2030");
+    void readDebug(SNavCoreMessage *navCoreMessage) __asm__("FUN_081f2180");
+    void readTriggerCommand(SNavCoreMessage *error) __asm__("FUN_081f2574");
+    int m_pad2[100];
+    CNavOrderVector m_navOrderVector;
+};
+
+class CHBMessageAddress {
+public:
+};
+
+class CMostHandle : public CHBMessageAddress {
+public:
+    CMostHandle();
+    ~CMostHandle();
+
+    int m_pad[3];
 };
 
 class CNavDateTime {
@@ -381,6 +409,8 @@ public:
 
 extern int g_value __asm__("d_09a328e4");
 extern const CHBTraceInfo traceReadGDTVisibility __asm__("d_09a76764");
+extern const CHBTraceInfo traceReadNavTriggerCommand __asm__("d_09a769dc");
+extern const char sReadNavTriggerCommandAuftragVectorError[] __asm__("s_09415c10");
 
 void resize(CGNavRouteInfoVector *, int, CGNavRouteInfo *) __asm__("FUN_0815c2d4");
 int handle(CMostProperty *, CHBString *) __asm__("FUN_08e0b6f0");
@@ -421,37 +451,57 @@ void CNavDeviceRouteGuidanceCtrl::updateTrafficOffset()
 
 void CSNCPowerOnOffImpl::readIsPoweredDown(SNavCoreMessage *navCoreMessage)
 {
-    int value = navCoreMessage->m_value2;
+    int value = navCoreMessage->m_value3;
     v4(&value);
 }
 
 void CNavRouteGRMQueue::readGDT_Visibility(SNavCoreMessage *navCoreMessage, CHBMessageAddress &messageAddress)
 {
     CHBTrace trace(&traceReadGDTVisibility);
-    CNavTrailId navTrailId(&navCoreMessage->m_value3);
+    CNavTrailId navTrailId(&navCoreMessage->m_value4);
     CNavRouteGRMQueueData *navRouteGRMQueueData = m_navRouteGRMQueueData;
     navRouteGRMQueueData->v42(&messageAddress, &navTrailId);
 }
 
 void CNavRouteGuidanceTextInfo::readRG_RerouteInformation(SNavCoreMessage *navCoreMessage)
 {
-    CNavText navText(&navCoreMessage->m_value2, g_value, 0);
+    CNavText navText(&navCoreMessage->m_value3, g_value, 0);
     CNavRouteGuidanceTextInfoData *navRouteGuidanceTextInfoData = m_navRouteGuidanceTextInfoData;
     navRouteGuidanceTextInfoData->v22(&navText);
 }
 
 void CNavSpeechOutputFromMMI::readSpeaker(SNavCoreMessage *navCoreMessage)
 {
-    signed char value = navCoreMessage->m_value;
-    signed char value2 = navCoreMessage->m_value2;
+    signed char value = navCoreMessage->m_value2;
+    signed char value2 = navCoreMessage->m_value3;
     CNavSpeechOutputFromMMIData *navSpeechOutputFromMMIData = m_navSpeechOutputFromMMIData;
     navSpeechOutputFromMMIData->v15(&value, &value2);
 }
 
 void CSNCNavStatusControlImpl::readMetricSystem(SNavCoreMessage *navCoreMessage)
 {
-    signed char value = navCoreMessage->m_value;
+    signed char value = navCoreMessage->m_value2;
     v29(&value);
+}
+
+void CSNCNavStatusControlImpl::readDebug(SNavCoreMessage *navCoreMessage)
+{
+    CNavText navText(&navCoreMessage->m_value2, g_value, 0);
+    CMostHandle mostHandle;
+    if (m_navOrderVector.take(mostHandle, navCoreMessage->m_value))
+        v31(&mostHandle, &navText);
+}
+
+void CSNCNavStatusControlImpl::readTriggerCommand(SNavCoreMessage *error)
+{
+    CHBTrace trace(&traceReadNavTriggerCommand);
+    CMostHandle mostHandle;
+    if (m_navOrderVector.take(mostHandle, error->m_value)) {
+        short value = error->m_value2;
+        v34(&mostHandle, &value);
+    } else {
+        trace.warning(sReadNavTriggerCommandAuftragVectorError, error->m_value);
+    }
 }
 
 CNavStatusControlFromICB::CNavStatusControlFromICB(CSNCNavStatusControlImpl *navStatusControlImpl)

@@ -5,6 +5,7 @@
 #pragma interface
 
 class CHBMessageAddress;
+class CHRINodeRequest;
 class CRoute;
 class CRouteSegment;
 class SGrmResult;
@@ -81,6 +82,29 @@ public:
     int m_pad[70];
 };
 
+class CHRINodeWithWay {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2(CHRINodeRequest *);
+    int isVisible() __asm__("FUN_082148d8");
+};
+
+class CTripSegment : public CHRINodeWithWay {
+public:
+    int isValid() __asm__("FUN_08217baa");
+
+    int m_pad[68];
+};
+
+class CHRINodeSpecial {
+public:
+    void visitMarked(CHRINodeRequest *hriNodeRequest) __asm__("FUN_08216cc4");
+
+    int m_pad[1137];
+    CTripSegment m_tripSegment[20];
+};
+
 class CHRITripData {
 public:
     int m_pad[17];
@@ -154,6 +178,18 @@ CRoute *findRoute(CHRITripData2 *hriTripData2, CRouteSegment *routeSegment)
             return result;
     }
     return result;
+}
+
+void CHRINodeSpecial::visitMarked(CHRINodeRequest *hriNodeRequest)
+{
+    for (int i = 0; i < 20; i++) {
+        int valid = m_tripSegment[i].isValid();
+        if (valid) {
+            valid = m_tripSegment[i].isVisible();
+            if (valid)
+                m_tripSegment[i].v2(hriNodeRequest);
+        }
+    }
 }
 
 int hasChanges2(CHRINodeSpecialData *hriNodeSpecialData)

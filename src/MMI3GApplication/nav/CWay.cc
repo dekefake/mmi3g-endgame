@@ -123,7 +123,13 @@ public:
     int m_value;
 };
 
-class CSegmentReader {
+class CWayReader {
+public:
+    int getPosition() __asm__("FUN_08eccd7c");
+    int getCurrentPosition() __asm__("FUN_08eccd98");
+};
+
+class CSegmentReader : public CWayReader {
 public:
     CWayElement *route() __asm__("FUN_08ecd4b8");
 };
@@ -136,6 +142,11 @@ public:
 class CRouteWayReader : public CHRIWay {
 public:
     int isReady() __asm__("FUN_08228bac");
+};
+
+class SWay : public CHRIWay {
+public:
+    int m_value;
 };
 
 class CGtmEntryHolder {
@@ -190,6 +201,7 @@ CWayElement *wayHandle(CRouteHandle *) __asm__("FUN_08ecd4dc");
 void initTrip(STripInfo *) __asm__("FUN_08ed1a48");
 void outputText(CWhereAmI *, CSignPostText *signPostText, CSelectionCriteria *selectionCriteria) __asm__("FUN_0820f0d4");
 CSignTextTable *assign(CSignTextTable *signTextTable, CSignTextTable *signTextTable2) __asm__("FUN_0821eaf4");
+int currentPosition(SWay *way) __asm__("FUN_082293cc");
 void stopLoader() __asm__("FUN_0823610c");
 
 int CGrmFieldWriter::writeSegment(int value, CHRISegmentId &hriSegmentId)
@@ -264,6 +276,19 @@ int CRouteWayReader::isReady()
 {
     int value = 0;
     return isChanged(value);
+}
+
+int currentPosition(SWay *way)
+{
+    int result = -1;
+    CRouteHandle routeHandle;
+    if (way->open(&routeHandle)) {
+        if (way->m_value == 1)
+            result = routeHandle.getCurrentPosition();
+        else
+            result = routeHandle.getPosition();
+    }
+    return result;
 }
 
 void CGtmManager::getEntry(int value)

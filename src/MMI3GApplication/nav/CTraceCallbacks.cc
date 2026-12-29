@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CNavLocationC1Ev=0x08343ed8 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CNavLocationD1Ev=0x080ff20c _ZN13CStatemachineD1Ev=0x08136b8c _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN12CNavLocationC1Ev=0x08343ed8 _ZTV13CStatemachine=0x093f379c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -11,6 +11,7 @@ class CHBTraceArg;
 class CNavAppStateMachine;
 class CNavLocation;
 class CSGNavAppProxy;
+class CSGNavLiPoiEventListener;
 class CSGNavListener;
 class CSTRconst;
 
@@ -49,6 +50,7 @@ public:
 class CSGNavLiPoiProxy {
 public:
     static void releaseInstance(const char *) __asm__("FUN_08175538");
+    int requestLI_SetCurrentLD(CSGNavLiPoiEventListener *, CNavLocation &, int, int) __asm__("FUN_08176174");
     int requestPOI_EnterByLD(CSGNavListener *, CNavLocation &) __asm__("FUN_0817642c");
 };
 
@@ -65,6 +67,14 @@ public:
     int m_pad[8];
 };
 
+class CSGNavLiPoiEventListener {
+public:
+};
+
+class CSGNavListener : public CSGNavLiPoiEventListener {
+public:
+};
+
 class CItemList {
 public:
     void append(CNavAppStateMachine *const *) __asm__("FUN_0805f580");
@@ -76,6 +86,32 @@ public:
 
     int m_pad[1195];
     CItemList m_itemList;
+};
+
+class CGNavAppStateMachine {
+public:
+    virtual ~CGNavAppStateMachine();
+
+    int m_pad;
+};
+
+class CStatemachineData {
+public:
+    virtual void v0();
+};
+
+class CStatemachine : public CGNavAppStateMachine, public CStatemachineData {
+public:
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual ~CStatemachine();
 };
 
 class CGNavAppImpl {
@@ -114,20 +150,26 @@ public:
 class CTraceCallbacks {
 public:
     static int releaseInstance() __asm__("FUN_081306bc");
+    static int releaseInstance2() __asm__("FUN_08130784");
 };
 
 void createProxy() __asm__("FUN_080f022c");
 extern const char sText2[] __asm__("d_093f2d0c");
 extern CHBTraceArg g_traceArg __asm__("d_09a6d320");
 extern CHBTraceCommand g_traceCommand __asm__("d_09a6d330");
+extern CHBTraceArg g_traceArg2 __asm__("d_09a6d5ac");
+extern CHBTraceCommand g_traceCommand2 __asm__("d_09a6d5bc");
 extern CSGNavListener g_navListener __asm__("d_09a6da88");
 extern const CHBTraceInfo traceTraceCallbacks __asm__("d_09a6dab0");
 extern const CHBTraceInfo traceConsole __asm__("d_09a6dac8");
+extern const CHBTraceInfo traceRRDummy __asm__("d_09a6dae0");
 extern const char sSGTmcDataClient[] __asm__("s_093e692c");
 extern const char sNavAppCtrl[] __asm__("s_093ecbc8");
 extern const char sText[] __asm__("s_093ecbf0");
 extern const char sCallbackPOIEnterLocDesID[] __asm__("s_093f09d4");
+extern const char sCallbackLISetCurrentLDLocDesID[] __asm__("s_093f09f4");
 extern const char sNavApp[] __asm__("s_093f2d10");
+extern const char sCGNavAppRRDummySMDestroyed[] __asm__("s_093f3844");
 extern const char sStopGuidance[] __asm__("s_093f3b40");
 
 int hbPrintf(const char *, ...) __asm__("FUN_08048fc4");
@@ -184,6 +226,22 @@ int CTraceCallbacks::releaseInstance()
     return 1;
 }
 
+int CTraceCallbacks::releaseInstance2()
+{
+    CHBTrace trace(&traceTraceCallbacks);
+    int value;
+    g_traceCommand2.getArg(g_traceArg2, value);
+    trace.info(sText);
+    trace.info(sCallbackLISetCurrentLDLocDesID, value);
+    trace.info(sText);
+    CNavLocation navLocation;
+    CNavAppCtrl *instance = CNavAppCtrl::getInstance(sNavAppCtrl);
+    if (getPredefinedLocation(value, navLocation))
+        instance->requestLI_SetCurrentLD(&g_navListener, navLocation, 1, 1);
+    CSGNavLiPoiProxy::releaseInstance(sNavAppCtrl);
+    return 1;
+}
+
 void CGNavAppCtrlObject::addStateMachine(CNavAppStateMachine *navAppStateMachine)
 {
     if (navAppStateMachine) {
@@ -198,6 +256,13 @@ void logText(CHBString &string)
     if (trace.isEnabled(64))
         trace.debug(sText2, string.c_str());
     hbPrintf(sNavApp, string.c_str());
+}
+
+CStatemachine::~CStatemachine()
+{
+    CHBTrace trace(&traceRRDummy);
+    if (trace.isEnabled(64))
+        trace.debug(sCGNavAppRRDummySMDestroyed);
 }
 
 void getNav(CGNavAppPersistentHandleData *navAppPersistentHandleData, int, int value, int value2)

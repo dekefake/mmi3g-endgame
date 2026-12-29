@@ -8,12 +8,15 @@ public:
     CSwdlHardwareInfo *hardware() __asm__("FUN_08677100");
     int applicationSize() __asm__("FUN_0867ca70");
     int bootloaderSize() __asm__("FUN_0867caec");
+    unsigned char displays() __asm__("FUN_0867cbe8");
 
     int m_pad[176];
     CSwdlHardwareInfo *m_swdlHardwareInfo;
     int m_pad2;
     int m_value;
     int m_value2;
+    int m_pad3[2];
+    unsigned char m_flag;
 };
 
 class CSwdlLock {
@@ -46,4 +49,10 @@ int CSwdlConfiguration::bootloaderSize()
 {
     CSwdlLock swdlLock(&g_swdlMutex);
     return m_value;
+}
+
+unsigned char CSwdlConfiguration::displays()
+{
+    CSwdlLock swdlLock(&g_swdlMutex);
+    return m_flag;
 }

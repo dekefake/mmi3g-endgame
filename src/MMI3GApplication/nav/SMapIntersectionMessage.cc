@@ -9,12 +9,14 @@ class CSelectionCriteria;
 class CSignPostText;
 class CWPNavigationFromRGWPData;
 class CZoomPosition;
+class SCandidate;
 class SDirectory;
 class SNavCoreMessage;
 class SNavOrderKey;
+class SPositionBlock;
 class SWPTrackpointGuidance;
 class SWPWaypointInfo;
-class SXacReader;
+class SXacGlobals;
 
 class CSNCNavMapImplListener {
 public:
@@ -133,8 +135,19 @@ public:
 
 class CWhereAmI {
 public:
+    void addCriterionWithNid(int, int, CSelectionCriteria &) __asm__("FUN_0820fc4c");
     void addAddress(CAddressName *, int, CSelectionCriteria &, CSignPostText &) __asm__("FUN_08210144");
+    int parentId(CAddressName *, SPositionBlock *, const int &) __asm__("FUN_082105f0");
     void addCountryText(CAddressName *addressName, CSelectionCriteria &selectionCriteria, CSignPostText &signPostText) __asm__("FUN_082104f4");
+    void addRoadCriterion(CAddressName *addressName, SCandidate *candidate, CSelectionCriteria &selectionCriteria) __asm__("FUN_08210670");
+};
+
+class SPositionBlock {
+public:
+};
+
+class SCandidate : public SPositionBlock {
+public:
 };
 
 class CHRINodeWithWay {
@@ -163,11 +176,36 @@ public:
     void print(const char *, ...) __asm__("FUN_08e832b0");
 };
 
+class SXacVectorTree {
+public:
+};
+
+class CTroubleWay : public SXacVectorTree {
+public:
+};
+
+class ScoutLinkEnds : public SXacVectorTree {
+public:
+};
+
+class CSearchWay : public SXacVectorTree {
+public:
+};
+
 class CDirectionFilter {
 public:
     unsigned m_value;
 };
 
+class SXacReader {
+public:
+};
+
+class CWayVectors : public SXacReader {
+public:
+};
+
+void xacGetVectorClass() __asm__("FUN_08270588");
 extern CRouteTrace g_routeTrace __asm__("d_09bde0d4");
 extern const char sCGtmDirAccessGetFirstDirItemDirNotOpen[] __asm__("s_09425880");
 
@@ -179,15 +217,21 @@ int storeIntersectionMessage3(unsigned short, int, unsigned short, const void *,
 void handle7() __asm__("FUN_081e81a0");
 void handle8() __asm__("FUN_081eefc0");
 void handle9() __asm__("FUN_081f80ac");
+int xacGetVectorTree(unsigned, int, SXacVectorTree *, int, int, SXacGlobals *) __asm__("FUN_0826ffe8");
 int xacScanFarTree(unsigned, int, short, short, int, void *, void *, CDirectionFilter &, unsigned) __asm__("FUN_08270158");
+int xacOpenTree(int, int, int, int, void (*)(), SXacReader *) __asm__("FUN_08270464");
 void handle(int, int value, int value2) __asm__("FUN_081e54dc");
 int storeIntersectionMessage(int value, unsigned short value2, void *value3, int value4) __asm__("FUN_081e56e0");
 int storeIntersectionMessage2(int value, unsigned short value2, void *value3, int value4) __asm__("FUN_081e5728");
 void handle2(int, int value, int value2) __asm__("FUN_081e81e8");
 void handle3(int, int value, int value2) __asm__("FUN_081ef008");
 void handle4(int, int value, int value2) __asm__("FUN_081f80f4");
+int readTroubleWay(unsigned value, int value2, CTroubleWay *troubleWay) __asm__("FUN_082700f0");
+int readLinkEnds(unsigned value, int value2, ScoutLinkEnds *scoutLinkEnds) __asm__("FUN_08270110");
+int readSearchWay(unsigned value, int value2, CSearchWay *searchWay) __asm__("FUN_08270134");
 int xacReadTree(unsigned value, int value2, short value3, short value4, int value5, SXacReader *xacReader, CDirectionFilter *directionFilter, unsigned value6) __asm__("FUN_0827040c");
 int searchSegments(unsigned value, int value2, short value3, short value4, void *value5, CDirectionFilter *directionFilter, CDirectionFilter *directionFilter2, unsigned value6) __asm__("FUN_08270438");
+int readBranches(int value, int value2, CWayVectors *wayVectors, int value3) __asm__("FUN_082705c4");
 
 void CSNCNavMapImpl::readPositionToManeuver(SNavCoreMessage *navCoreMessage)
 {
@@ -280,6 +324,14 @@ void CWhereAmI::addCountryText(CAddressName *addressName, CSelectionCriteria &se
     addAddress(addressName, 0, selectionCriteria, signPostText);
 }
 
+void CWhereAmI::addRoadCriterion(CAddressName *addressName, SCandidate *candidate, CSelectionCriteria &selectionCriteria)
+{
+    int value = 262143;
+    int parentId2 = parentId(addressName, candidate, value);
+    if (parentId2)
+        addCriterionWithNid(2, value, selectionCriteria);
+}
+
 void CHRITripSegment::init(CHRISegmentId &hriSegmentId, int value, int value2)
 {
     CHRINodeWithWay::init(hriSegmentId, value, value2, value + 1);
@@ -308,6 +360,21 @@ bool CGtmDirAccess::readFirst(void *value, int value2, int &value3, int &value4)
     return result;
 }
 
+int readTroubleWay(unsigned value, int value2, CTroubleWay *troubleWay)
+{
+    return xacGetVectorTree(value, value2, troubleWay, 7, 0, 0);
+}
+
+int readLinkEnds(unsigned value, int value2, ScoutLinkEnds *scoutLinkEnds)
+{
+    return xacGetVectorTree(value, value2, scoutLinkEnds, 7, 8, 0);
+}
+
+int readSearchWay(unsigned value, int value2, CSearchWay *searchWay)
+{
+    return xacGetVectorTree(value, value2, searchWay, 7, 24, 0);
+}
+
 int xacReadTree(unsigned value, int value2, short value3, short value4, int value5, SXacReader *xacReader, CDirectionFilter *directionFilter, unsigned value6)
 {
     return xacScanFarTree(value, value2, value3, value4, value5, 0, xacReader, *directionFilter, value6);
@@ -316,4 +383,9 @@ int xacReadTree(unsigned value, int value2, short value3, short value4, int valu
 int searchSegments(unsigned value, int value2, short value3, short value4, void *value5, CDirectionFilter *directionFilter, CDirectionFilter *directionFilter2, unsigned value6)
 {
     return xacScanFarTree(value, value2, value3, value4, 0, value5, directionFilter, *directionFilter2, value6);
+}
+
+int readBranches(int value, int value2, CWayVectors *wayVectors, int value3)
+{
+    return xacOpenTree(value, value2, 7, value3 & 7, xacGetVectorClass, wayVectors);
 }

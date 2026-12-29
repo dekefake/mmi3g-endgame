@@ -39,7 +39,7 @@ public:
     int m_value;
 };
 
-class CGLandmarkIconsStoreData2 {
+class CG25DHighlightData {
 public:
     int value() const { return m_value; }
 
@@ -49,10 +49,10 @@ public:
 class CG25DRendererData {
 public:
     int m_pad[1159];
-    CGLandmarkIconsStoreData2 m_landmarkIconsStoreData2;
+    CG25DHighlightData m_cG25DHighlightData;
 };
 
-class CGLandmarkIconsStoreData3 {
+class CG25DHighlightData2 {
 public:
     int value() const { return m_value; }
 
@@ -62,7 +62,7 @@ public:
 class CGRouteDataData {
 public:
     int m_pad[21];
-    CGLandmarkIconsStoreData3 m_landmarkIconsStoreData3;
+    CG25DHighlightData2 m_cG25DHighlightData2;
 };
 
 class CGTmcEventLinksData {
@@ -78,9 +78,9 @@ public:
 };
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
-const int *handle2(CGLandmarkIconsStoreData2 *, int) __asm__("FUN_0930e744");
+const int *handle2(CG25DHighlightData *, int) __asm__("FUN_0930e744");
 void handle3(int) __asm__("FUN_09340f98");
-int handle4(CGLandmarkIconsStoreData3 *, int) __asm__("FUN_093426c8");
+int handle4(CG25DHighlightData2 *, int) __asm__("FUN_093426c8");
 CGLandmarkIconsStoreData &operatorValue(CGLandmarkIconsStoreData *landmarkIconsStoreData, CGLandmarkIconsStoreData *landmarkIconsStoreData2) __asm__("FUN_092a4c94");
 int handle(CG25DRendererData *cG25DRendererData, int value) __asm__("FUN_0930e77c");
 void update(CGRouteDataData *routeDataData) __asm__("FUN_09342dc4");
@@ -99,8 +99,8 @@ CGLandmarkIconsStoreData &operatorValue(CGLandmarkIconsStoreData *landmarkIconsS
 int handle(CG25DRendererData *cG25DRendererData, int value)
 {
     int result = -1;
-    for (int i = 0; i < cG25DRendererData->m_landmarkIconsStoreData2.value(); i++) {
-        if (*handle2(&cG25DRendererData->m_landmarkIconsStoreData2, i) == value)
+    for (int i = 0; i < cG25DRendererData->m_cG25DHighlightData.value(); i++) {
+        if (*handle2(&cG25DRendererData->m_cG25DHighlightData, i) == value)
             result = i;
     }
     return result;
@@ -116,8 +116,8 @@ CG2DOverlayImage::CG2DOverlayImage(CGImage *image, CScreenRect &screenRect, SGGl
 
 void update(CGRouteDataData *routeDataData)
 {
-    for (int i = 0; i < routeDataData->m_landmarkIconsStoreData3.value(); i++)
-        handle3(handle4(&routeDataData->m_landmarkIconsStoreData3, i) + 60);
+    for (int i = 0; i < routeDataData->m_cG25DHighlightData2.value(); i++)
+        handle3(handle4(&routeDataData->m_cG25DHighlightData2, i) + 60);
 }
 
 CGTmcEventLinksData &operatorValue2(CGTmcEventLinksData *tmcEventLinksData, CGTmcEventLinksData *tmcEventLinksData2)

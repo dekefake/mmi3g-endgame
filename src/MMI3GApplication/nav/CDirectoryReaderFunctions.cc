@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN14CGRouteSegmentC2Eiiiiii=0x093411e4 */
 #include "CHBTrace.h"
 
 class MhpReceive;
@@ -28,6 +28,11 @@ public:
     int m_pad[4];
     int m_value;
     int m_value2;
+};
+
+class CGRouteSegment : public CGRouteSetting {
+public:
+    CGRouteSegment(int value, int value2, int value3, int value4, int value5, int value6);
 };
 
 class SFileInfo {
@@ -70,6 +75,13 @@ void constructDefaultSetting(CGRouteSetting *routeSetting)
     handle(routeSetting, 1, -1, -1, 0);
     routeSetting->m_value = -1;
     routeSetting->m_value2 = -1;
+}
+
+CGRouteSegment::CGRouteSegment(int value, int value2, int value3, int value4, int value5, int value6)
+{
+    handle(this, value3, value4, value5, value6);
+    m_value = value;
+    m_value2 = value2;
 }
 
 int closedir(SDirectory *&value)

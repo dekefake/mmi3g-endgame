@@ -14,7 +14,7 @@ public:
     CNavRouteFromGRMData *m_navRouteFromGRMData;
 };
 
-class CNavHouseNumberRangeListener {
+class CGNavRouteInfoVectorListener {
 public:
     virtual void v0();
     virtual void v1();
@@ -32,7 +32,7 @@ public:
     int m_pad[4];
 };
 
-class CNavRouteFromGRMData : public CNavRouteFromGRMDataBase, public CNavHouseNumberRangeListener {
+class CNavRouteFromGRMData : public CNavRouteFromGRMDataBase, public CGNavRouteInfoVectorListener {
 public:
 };
 

@@ -26,6 +26,19 @@ public:
     static CHBErrorMemory *attach(const char *text, CHBErrorMemoryListener *errorMemoryListener) __asm__("FUN_0902a3f0");
 };
 
+class CHBErrorMemoryListener {
+public:
+};
+
+class CErrorMemoryApplication : public CHBErrorMemoryListener {
+public:
+};
+
+class CErrorMemoryCtrlClient {
+public:
+    static CErrorMemoryCtrlClient *create(const char *text, CErrorMemoryApplication *errorMemoryApplication) __asm__("FUN_0902ef30");
+};
+
 class CDSIProxy {
 public:
     virtual void v0();
@@ -64,6 +77,8 @@ public:
 
 void createProxy() __asm__("FUN_08f5a734");
 void createProxy2() __asm__("FUN_0902a648");
+void createProxy3() __asm__("FUN_0902f108");
+extern const char sSGErrorMemoryCtrlClient[] __asm__("d_0997cdf8");
 extern const CHBTraceInfo traceSetAllAttributeNotifications __asm__("d_09d7dd7c");
 extern const CHBTraceInfo traceSetAllAsyncResponseNotifications __asm__("d_09d7dd88");
 extern const CHBTraceInfo traceSetAllAttributeNotifications2 __asm__("d_09d7de1c");
@@ -96,6 +111,11 @@ CHBDmsRowValues &CHBDmsRowValues::operator=(CHBDmsRowValues &dmsRowValues)
 CHBErrorMemory *CHBErrorMemory::attach(const char *text, CHBErrorMemoryListener *errorMemoryListener)
 {
     return (CHBErrorMemory *)hbGetProxyMajor(sSGErrorMemoryApp, text, createProxy2, errorMemoryListener, 1);
+}
+
+CErrorMemoryCtrlClient *CErrorMemoryCtrlClient::create(const char *text, CErrorMemoryApplication *errorMemoryApplication)
+{
+    return (CErrorMemoryCtrlClient *)hbGetProxyMajor(sSGErrorMemoryCtrlClient, text, createProxy3, errorMemoryApplication, 0);
 }
 
 void CSPHIconrendererSA::setAllAsyncResponseNotifications()

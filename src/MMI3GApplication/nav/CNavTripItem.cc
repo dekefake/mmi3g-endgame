@@ -8,6 +8,7 @@ class CGrammarCompiler;
 class CGrammarConverterListener;
 class CGrammarFile;
 class CMostPayload;
+class CNavTripItemData;
 class SCdmDriver;
 class SCdmDriverState;
 
@@ -37,6 +38,30 @@ public:
 class CNavContainer {
 public:
     void clear() __asm__("FUN_08e3ed14");
+};
+
+class CNavDeviationParameter {
+public:
+    CNavDeviationParameter &operator=(CNavDeviationParameter &) __asm__("FUN_08e3f0fc");
+};
+
+class CNavTripItem {
+public:
+    void set(int value, CNavTripItemData &navTripItemData) __asm__("FUN_08e39544");
+
+    int m_pad;
+    int m_value;
+    int m_value2;
+    CHBString m_string;
+    CNavDeviationParameter m_navDeviationParameter;
+    int m_pad2;
+    int m_value3;
+    int m_value4;
+    int m_value5;
+};
+
+class CNavTripItemData : public CNavDeviationParameter {
+public:
 };
 
 class CGrammarConverter {
@@ -116,7 +141,7 @@ public:
     int m_value2;
 };
 
-class CNavTripItemData {
+class CNavTripItemData2 {
 public:
     int m_pad;
     int m_value;
@@ -129,7 +154,7 @@ public:
     int m_value5;
 };
 
-class CNavTripItemData2 {
+class CNavTripItemData3 {
 public:
     int m_pad;
     int m_value;
@@ -183,8 +208,8 @@ void handle(const int *, CHBString *) __asm__("FUN_08e5ce90");
 int handle2(const int &) __asm__("FUN_08e666d4");
 int handle3(CCdmTraceValues *) __asm__("FUN_08e94b88");
 int read(CNavSignPostDataData *navSignPostDataData, CMostPayload *mostPayload) __asm__("FUN_08e38798");
-void clear(CNavTripItemData *navTripItemData) __asm__("FUN_08e39458");
-void clear2(CNavTripItemData2 *navTripItemData2, int value, int value2, int value3) __asm__("FUN_08e39650");
+void clear(CNavTripItemData2 *navTripItemData2) __asm__("FUN_08e39458");
+void clear2(CNavTripItemData3 *navTripItemData3, int value, int value2, int value3) __asm__("FUN_08e39650");
 int read2(CNavDateTimeData *navDateTimeData, CMostPayload *mostPayload) __asm__("FUN_08e3e954");
 int read3(CNavDateValueData *navDateValueData, CMostPayload *mostPayload) __asm__("FUN_08e3ec04");
 int set(int, int value) __asm__("FUN_08e69dc0");
@@ -200,28 +225,40 @@ int read(CNavSignPostDataData *navSignPostDataData, CMostPayload *mostPayload)
     return !byteReader.m_value;
 }
 
-void clear(CNavTripItemData *navTripItemData)
+void clear(CNavTripItemData2 *navTripItemData2)
 {
-    navTripItemData->m_value2 = 1;
-    navTripItemData->m_value = 0;
-    CHBString string(g_data);
-    navTripItemData->m_string = string;
-    navTripItemData->m_navContainer.clear();
-    navTripItemData->m_value3 = 0;
-    navTripItemData->m_value4 = 0;
-    navTripItemData->m_value5 = 0;
-}
-
-void clear2(CNavTripItemData2 *navTripItemData2, int value, int value2, int value3)
-{
-    navTripItemData2->m_value2 = value2;
-    navTripItemData2->m_value = value;
+    navTripItemData2->m_value2 = 1;
+    navTripItemData2->m_value = 0;
     CHBString string(g_data);
     navTripItemData2->m_string = string;
     navTripItemData2->m_navContainer.clear();
     navTripItemData2->m_value3 = 0;
     navTripItemData2->m_value4 = 0;
-    navTripItemData2->m_value5 = value3;
+    navTripItemData2->m_value5 = 0;
+}
+
+void CNavTripItem::set(int value, CNavTripItemData &navTripItemData)
+{
+    m_value = value;
+    m_value2 = 21;
+    m_navDeviationParameter = navTripItemData;
+    CHBString string(g_data);
+    m_string = string;
+    m_value3 = 0;
+    m_value4 = 0;
+    m_value5 = 0;
+}
+
+void clear2(CNavTripItemData3 *navTripItemData3, int value, int value2, int value3)
+{
+    navTripItemData3->m_value2 = value2;
+    navTripItemData3->m_value = value;
+    CHBString string(g_data);
+    navTripItemData3->m_string = string;
+    navTripItemData3->m_navContainer.clear();
+    navTripItemData3->m_value3 = 0;
+    navTripItemData3->m_value4 = 0;
+    navTripItemData3->m_value5 = value3;
 }
 
 int read2(CNavDateTimeData *navDateTimeData, CMostPayload *mostPayload)

@@ -3,7 +3,12 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 
-class CSWDLDevCtrlSelection {
+class CHBBrowseStub {
+public:
+    void sendError(unsigned) __asm__("FUN_08729a7c");
+};
+
+class CSWDLDevCtrlSelection : public CHBBrowseStub {
 public:
     void post4() __asm__("FUN_0872a09c");
     void post3() __asm__("FUN_0872a124");
@@ -23,6 +28,7 @@ public:
     static void requestSetTargetLanguage(int, const unsigned char &targetLanguage) __asm__("FUN_08630590");
     static void requestStoreCifsServer(int, CHBString *storeCifsServer) __asm__("FUN_08630704");
     static void requestStoreCifsPath(int, CHBString *storeCifsPath) __asm__("FUN_0863074c");
+    void sendError(unsigned error) __asm__("FUN_0863089c");
     static void requestCheckSingleFsc(int, const int &checkSingleFsc) __asm__("FUN_086309b8");
 };
 
@@ -38,6 +44,7 @@ extern const char sRequestStoreNfsPath[] __asm__("s_095ac134");
 extern const char sRequestSetTargetLanguage[] __asm__("s_095ac1ec");
 extern const char sRequestStoreCifsServer[] __asm__("s_095ac2c0");
 extern const char sRequestStoreCifsPath[] __asm__("s_095ac2e0");
+extern const char sError[] __asm__("s_095ac398");
 extern const char sRequestCheckSingleFsc[] __asm__("s_095ac408");
 
 void CSPHSwdlSelectionStubDebug::responseGetUserDefinedAllowed(const int &userDefinedAllowed)
@@ -105,6 +112,14 @@ void CSPHSwdlSelectionStubDebug::requestStoreCifsPath(int, CHBString *storeCifsP
 {
     CHBTrace trace(&traceRequest);
     trace.info(sRequestStoreCifsPath, storeCifsPath->c_str());
+}
+
+void CSPHSwdlSelectionStubDebug::sendError(unsigned error)
+{
+    CHBTrace trace(&traceResponse);
+    if (trace.isEnabled(64))
+        trace.debug(sError, error);
+    CHBBrowseStub::sendError(error);
 }
 
 void CSPHSwdlSelectionStubDebug::requestCheckSingleFsc(int, const int &checkSingleFsc)

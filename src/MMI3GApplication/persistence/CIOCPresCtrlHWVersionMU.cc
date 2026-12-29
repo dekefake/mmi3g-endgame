@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN23CIOCPresCtrlHWVersionMUD1Ev=0x0891d488 _ZN27CIOCPresCtrlVersionMostDataD1Ev=0x0891e6b0 _ZTV23CIOCPresCtrlHWVersionMU=0x096cc6fc _ZTV27CIOCPresCtrlVersionMostData=0x096cd26c */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -134,20 +134,48 @@ public:
     virtual void v3();
 };
 
-class CIOCPresCtrlHWVersionMU {
+class CHBObject {
 public:
-    void processDisconnected() __asm__("FUN_0891d29c");
-    void processConnected() __asm__("FUN_0891d2f4");
+    virtual ~CHBObject();
 
-    int m_pad[5];
-    int m_value;
-    int m_pad2[5];
-    CHardwareVersionDevice *m_hardwareVersionDevice;
-    int m_pad3;
-    int m_value2;
+    int m_pad[4];
 };
 
-class CHardwareVersionDevice {
+class CCarHandlerBase {
+public:
+    virtual void v0();
+};
+
+class CMostEventClient : public CCarHandlerBase {
+public:
+    virtual ~CMostEventClient();
+};
+
+class CIOCPresCtrlHWVersionMU : public CHBObject, public CMostEventClient {
+public:
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual ~CIOCPresCtrlHWVersionMU();
+    void processDisconnected() __asm__("FUN_0891d29c");
+    int m_pad[5];
+    CHardwareVersionDevice *m_hardwareVersionDevice;
+    int m_pad2;
+    int m_value;
+};
+
+class CCarComfortModel {
+public:
+    void removeClient(CCarHandlerBase *) __asm__("FUN_08c6f068");
+};
+
+class CHardwareVersionDevice : public CCarComfortModel {
 public:
     CHardwareVersionAccess *access() __asm__("FUN_08754e40");
 };
@@ -158,27 +186,33 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    void addListener(void *) __asm__("FUN_08c6dc20");
+    void removeListener(CCarHandlerBase *) __asm__("FUN_08c6e32c");
 };
 
 class CHardwareVersionAccess : public CCarRecord {
 public:
 };
 
-class CIOCPresCtrlVersionMostData {
+class CIOCPresCtrlVersionMostData : public CHBObject, public CMostEventClient {
 public:
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual ~CIOCPresCtrlVersionMostData();
     void processDisconnected() __asm__("FUN_0891e300");
-    void processConnected() __asm__("FUN_0891e358");
-
-    int m_pad[5];
-    int m_value;
-    int m_pad2[4];
+    int m_pad[4];
     CMostVersionDevice *m_mostVersionDevice;
-    int m_pad3;
-    int m_value2;
+    int m_pad2;
+    int m_value;
 };
 
-class CMostVersionDevice {
+class CMostVersionDevice : public CCarComfortModel {
 public:
     CMostVersionAccess *access() __asm__("FUN_08754e90");
 };
@@ -206,9 +240,7 @@ extern const CHBTraceInfo traceProcessDisconnected3 __asm__("d_09d03db4");
 extern const CHBTraceInfo traceProcessDisconnected4 __asm__("d_09d03ea4");
 extern const CHBTraceInfo traceProcessDisconnected5 __asm__("d_09d03f58");
 extern const CHBTraceInfo traceProcessDisconnected6 __asm__("d_09d0409c");
-extern const CHBTraceInfo traceProcessConnected __asm__("d_09d040a8");
 extern const CHBTraceInfo traceProcessDisconnected7 __asm__("d_09d04150");
-extern const CHBTraceInfo traceProcessConnected2 __asm__("d_09d0415c");
 extern const CHBTraceInfo traceProcessEvent __asm__("d_09d044a4");
 extern const char sPPCCIOCPresCtrlOnOffDISCONNECTED[] __asm__("s_096c114c");
 extern const char sPPCCIOCPresCtrlPersistenceDISCONNECTED[] __asm__("s_096c30e8");
@@ -216,9 +248,7 @@ extern const char sDISCONNECTED[] __asm__("s_096c9844");
 extern const char sDISCONNECTED2[] __asm__("s_096ca938");
 extern const char sDISCONNECTED3[] __asm__("s_096cb570");
 extern const char sDISCONNECTED4[] __asm__("s_096cca8c");
-extern const char sCONNECTED[] __asm__("s_096cca9c");
 extern const char sDISCONNECTED5[] __asm__("s_096cd61c");
-extern const char sCONNECTED2[] __asm__("s_096cd62c");
 extern const char sGotAnUnexpectedEvent[] __asm__("s_096d4dcc");
 
 void CIOCPresCtrlOnOff::processDisconnected()
@@ -272,15 +302,13 @@ void CIOCPresCtrlHWVersionMU::processDisconnected()
     trace.info(sDISCONNECTED4);
     CHardwareVersionAccess *access2 = m_hardwareVersionDevice->access();
     access2->v3();
-    m_value2 = 0;
+    m_value = 0;
 }
 
-void CIOCPresCtrlHWVersionMU::processConnected()
+CIOCPresCtrlHWVersionMU::~CIOCPresCtrlHWVersionMU()
 {
-    CHBTrace trace(&traceProcessConnected);
-    trace.info(sCONNECTED);
-    m_hardwareVersionDevice->access()->addListener(&m_value);
-    m_value2 = 1;
+    m_hardwareVersionDevice->access()->removeListener(this);
+    m_hardwareVersionDevice->removeClient(this);
 }
 
 void CIOCPresCtrlVersionMostData::processDisconnected()
@@ -289,15 +317,13 @@ void CIOCPresCtrlVersionMostData::processDisconnected()
     trace.info(sDISCONNECTED5);
     CMostVersionAccess *access2 = m_mostVersionDevice->access();
     access2->v3();
-    m_value2 = 0;
+    m_value = 0;
 }
 
-void CIOCPresCtrlVersionMostData::processConnected()
+CIOCPresCtrlVersionMostData::~CIOCPresCtrlVersionMostData()
 {
-    CHBTrace trace(&traceProcessConnected2);
-    trace.info(sCONNECTED2);
-    m_mostVersionDevice->access()->addListener(&m_value);
-    m_value2 = 1;
+    m_mostVersionDevice->access()->removeListener(this);
+    m_mostVersionDevice->removeClient(this);
 }
 
 void CEngineeringAccessPresCtrlMost::processEvent(int, CEngineeringAccessPresCtrlMostData *engineeringAccessPresCtrlMostData)

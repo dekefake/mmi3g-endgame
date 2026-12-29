@@ -124,6 +124,8 @@ public:
 
 class CHBCentralResourceManager {
 public:
+    void releaseJob(CGRPMJob *, int) __asm__("FUN_09047480");
+    void releaseAllJobs() __asm__("FUN_09047564");
     void forgetJob(int value) __asm__("FUN_09048980");
 
     int m_pad[9];
@@ -144,13 +146,20 @@ public:
     CChangeFlags m_changeFlags;
 };
 
+class CHBCentralResourceManagerData {
+public:
+    int m_pad;
+    CGRPMJob *m_rpmJob;
+};
+
 extern const char sCSyncSourceResourceDescriptorPrintDescriptionSou[] __asm__("d_0997d57c");
 extern CHBTraceInfo g_traceInfo __asm__("d_09d7d8ac");
 
 void handle(CHBWorkerThread *) __asm__("FUN_08de5ca8");
 void handle2(CHBWorkerThread *) __asm__("FUN_08de5ccc");
 CTriggerMessage *createTriggerMessage(CQueueTrigger *) __asm__("FUN_09042e50");
-int handle3(const int *, const int &) __asm__("FUN_09048944");
+CHBCentralResourceManagerData *handle3(void *, int) __asm__("FUN_09046da4");
+int handle4(void *, const int &) __asm__("FUN_09048944");
 void run(int, CHBThread *thread) __asm__("FUN_08ddf348");
 int set(CMicrophoneFunctionc00Data *microphoneFunctionc00Data) __asm__("FUN_09003fe4");
 int set2(CMicrophoneFunctionBlockData *microphoneFunctionBlockData) __asm__("FUN_09004590");
@@ -253,8 +262,17 @@ void CGRPMJobList::insert(int value, CGRPMJob *rpmJob)
     CGGRTileList::insert(value, 1, &rpmJob);
 }
 
+void CHBCentralResourceManager::releaseAllJobs()
+{
+    for (int i = 0; i < m_value; i++) {
+        CHBCentralResourceManagerData *centralResourceManagerData = handle3(&m_value, i);
+        if (centralResourceManagerData->m_rpmJob)
+            releaseJob(handle3(&m_value, i)->m_rpmJob, 0);
+    }
+}
+
 void CHBCentralResourceManager::forgetJob(int value)
 {
-    handle3(&m_value, value);
+    handle4(&m_value, value);
     m_jobIdList.remove(value);
 }

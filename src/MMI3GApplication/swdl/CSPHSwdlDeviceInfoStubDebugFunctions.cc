@@ -1,8 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+#include "CHBString.h"
 #include "CHBTrace.h"
 
-class CSWDLDevCtrlDeviceInfo {
+class CHBPairStub {
+public:
+    void postNames(CHBString &, CHBString &) __asm__("FUN_0871ff84");
+};
+
+class CSWDLDevCtrlDeviceInfo : public CHBPairStub {
 public:
     void post2(const int &) __asm__("FUN_087203c0");
     void post(const int &) __asm__("FUN_08720458");
@@ -16,6 +22,7 @@ public:
     static void requestGetFileDetails(int, const unsigned short &fileDetails) __asm__("FUN_08632b30");
     void responseIsDataModule(const int &dataModule) __asm__("FUN_08632bb4");
     void responseIsNoExclusiveBoloUpdate(const int &noExclusiveBoloUpdate) __asm__("FUN_08632c0c");
+    void responseGetInfoFilePath(CHBString &src, CHBString &dest) __asm__("FUN_08632c64");
 };
 
 extern const CHBTraceInfo traceTrace __asm__("d_09ce3408");
@@ -25,6 +32,7 @@ extern const char sRequestToggleSelection[] __asm__("s_095ad4f4");
 extern const char sRequestGetFileDetails[] __asm__("s_095ad530");
 extern const char sResponseIsDataModule[] __asm__("s_095ad56c");
 extern const char sResponseIsNoExclusiveBoloUpdate[] __asm__("s_095ad58c");
+extern const char sResponseGetInfoFilePathDebugSrcDest[] __asm__("s_095ad5b8");
 
 void CSPHSwdlDeviceInfoStubDebug::requestSetDevice(int, const unsigned char &device)
 {
@@ -62,4 +70,12 @@ void CSPHSwdlDeviceInfoStubDebug::responseIsNoExclusiveBoloUpdate(const int &noE
     CHBTrace trace(&traceTrace);
     trace.info(sResponseIsNoExclusiveBoloUpdate, noExclusiveBoloUpdate);
     post2(noExclusiveBoloUpdate);
+}
+
+void CSPHSwdlDeviceInfoStubDebug::responseGetInfoFilePath(CHBString &src, CHBString &dest)
+{
+    CHBTrace trace(&traceTrace);
+    if (trace.isEnabled(64))
+        trace.debug(sResponseGetInfoFilePathDebugSrcDest, src.c_str(), dest.c_str());
+    postNames(src, dest);
 }

@@ -100,11 +100,16 @@ public:
     int isValid() __asm__("FUN_080d2bde");
 };
 
-class CNavSelectionRangeBase {
+class CNavSegmentCard {
+public:
+    virtual void v0();
+    CNavSegmentCard &operator=(CNavSegmentCard &) __asm__("FUN_0815d168");
+};
+
+class CNavSelectionRangeBase : public CNavSegmentCard {
 public:
     CNavSelectionRangeBase(SNavSegmentRange *, int, int, int, int);
     CNavSelectionRangeBase();
-    virtual void v0();
 
     int m_pad[9];
 };
@@ -112,6 +117,7 @@ public:
 class CNavSelectionRange : public CNavSelectionRangeBase {
 public:
     CNavSelectionRange(SNavSegmentRange &navSegmentRange, int value, int value2, int value3, int value4, int value5, int value6, int value7, int value8, int value9, int value10);
+    CNavSelectionRange &operator=(CNavSelectionRange &navSelectionRange) __asm__("FUN_08d65f90");
 
     int m_value;
     int m_value2;
@@ -236,4 +242,18 @@ CNavSelectionRange::CNavSelectionRange(SNavSegmentRange &navSegmentRange, int va
     m_value4 = value10;
     m_value5 = value6;
     m_value6 = value7;
+}
+
+CNavSelectionRange &CNavSelectionRange::operator=(CNavSelectionRange &navSelectionRange)
+{
+    if (this != &navSelectionRange) {
+        m_value = navSelectionRange.m_value;
+        m_value2 = navSelectionRange.m_value2;
+        m_value3 = navSelectionRange.m_value3;
+        m_value4 = navSelectionRange.m_value4;
+        m_value5 = navSelectionRange.m_value5;
+        m_value6 = navSelectionRange.m_value6;
+        CNavSegmentCard::operator=(navSelectionRange);
+    }
+    return *this;
 }

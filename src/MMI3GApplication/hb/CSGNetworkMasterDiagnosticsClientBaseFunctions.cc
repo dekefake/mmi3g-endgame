@@ -2,7 +2,23 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBTrace.h"
 
+#pragma interface
+
+class CElement;
 class CGNalStream;
+
+class CGMapViewConfigurationList {
+public:
+    CElement *const &at(int) __asm__("FUN_0805f3e4");
+
+    int m_value;
+};
+
+class CElement {
+public:
+    virtual void v0();
+    virtual void v1();
+};
 
 class CItemList {
 public:
@@ -18,6 +34,12 @@ public:
 class CHBPerformanceCheckData {
 public:
     int m_pad[2];
+    CGMapViewConfigurationList m_mapViewConfigurationList;
+};
+
+class CHBPerformanceCheckData2 {
+public:
+    int m_pad[2];
     CItemList m_itemList;
 };
 
@@ -27,14 +49,25 @@ extern CHBTraceInfo g_traceInfo2 __asm__("d_09d8c64c");
 extern CHBTraceInfo g_traceInfo __asm__("d_09d8c658");
 extern CHBIpcDecoder g_ipcDecoder __asm__("d_09d8c664");
 
-void append(CHBPerformanceCheckData *performanceCheckData, int value) __asm__("FUN_09244df0");
+void update(CHBPerformanceCheckData *performanceCheckData) __asm__("FUN_09244d08");
+void append(CHBPerformanceCheckData2 *performanceCheckData2, int value) __asm__("FUN_09244df0");
 int mostSetTxGain(int) __asm__("FUN_093719a8");
 int netServiceSyncInit(const char *text, CGNalStream *nalStream, CGNalStream *nalStream2) __asm__("FUN_09371fe8");
 int netServiceSyncDeinit(const char *text) __asm__("FUN_09372050");
 
-void append(CHBPerformanceCheckData *performanceCheckData, int value)
+void update(CHBPerformanceCheckData *performanceCheckData)
 {
-    performanceCheckData->m_itemList.append(&value);
+    while (performanceCheckData->m_mapViewConfigurationList.m_value) {
+        CElement *const *result = &performanceCheckData->m_mapViewConfigurationList.at(performanceCheckData->m_mapViewConfigurationList.m_value - 1);
+        CElement *element = *result;
+        if (element)
+            element->v1();
+    }
+}
+
+void append(CHBPerformanceCheckData2 *performanceCheckData2, int value)
+{
+    performanceCheckData2->m_itemList.append(&value);
 }
 
 int mostSetTxGain(int)

@@ -12,6 +12,7 @@ class CTraceAhListener;
 class CTraceAh {
 public:
     void requestAddTrail(CHBString *string) __asm__("FUN_0859d59c");
+    void requestRM_GetRoute(const int &value) __asm__("FUN_0859d6a4");
     void requestRM_RemoveAllRoutes() __asm__("FUN_0859d710");
     void requestRM_RemoveRoute(const int &value) __asm__("FUN_0859d770");
     void requestRM_SetRouteTitle(const int &value, CHBString *string) __asm__("FUN_0859d7dc");
@@ -30,7 +31,11 @@ public:
     CTraceAhListener *m_traceAhListener;
 };
 
-class CSGNavRouteMemoryListener {
+class CNavRouteMemoryListener {
+public:
+};
+
+class CSGNavRouteMemoryListener : public CNavRouteMemoryListener {
 public:
 };
 
@@ -42,7 +47,12 @@ public:
     CSGNavRouteMemoryProxy *m_navRouteMemoryProxy;
 };
 
-class CSGNavRouteMemoryProxy {
+class CNavRouteMemoryCtrl {
+public:
+    int requestRoutes(CNavRouteMemoryListener *, int) __asm__("FUN_08dcc6e0");
+};
+
+class CSGNavRouteMemoryProxy : public CNavRouteMemoryCtrl {
 public:
     int requestRmRouteTitleSet(CSGNavRouteMemoryListener *, int, CHBString &) __asm__("FUN_08dcc868");
     int requestRmTrailStart(CSGNavRouteMemoryListener *, int, int, CHBString &, int) __asm__("FUN_08dcc8e0");
@@ -241,6 +251,7 @@ public:
 extern const CHBTraceInfo traceTraceAhRsp __asm__("d_09ce1414");
 extern const CHBTraceInfo traceTraceAhReq __asm__("d_09ce1420");
 extern const char sTraceAhRequestAddTrailName[] __asm__("s_09576e90");
+extern const char sTraceAhRequestRMGetRouteId[] __asm__("s_09576eec");
 extern const char sTraceAhRequestRMRemoveAllRoutes[] __asm__("s_09576f14");
 extern const char sTraceAhRequestRMRemoveRouteId[] __asm__("s_09576f3c");
 extern const char sTraceAhRequestRMSetRouteTitleIdName[] __asm__("s_09576f64");
@@ -266,6 +277,15 @@ void CTraceAh::requestAddTrail(CHBString *string)
         trace.debug(sTraceAhRequestAddTrailName, string->c_str());
     CTraceAhData *traceAhData = m_traceAhData;
     traceAhData->m_navRouteMemoryProxy->requestRmTrailStart(&traceAhData->m_navRouteMemoryListener, 0, 0, *string, 0);
+}
+
+void CTraceAh::requestRM_GetRoute(const int &value)
+{
+    CHBTrace trace(&traceTraceAhReq);
+    if (trace.isEnabled(64))
+        trace.debug(sTraceAhRequestRMGetRouteId, value);
+    CTraceAhData *traceAhData = m_traceAhData;
+    traceAhData->m_navRouteMemoryProxy->requestRoutes(&traceAhData->m_navRouteMemoryListener, value);
 }
 
 void CTraceAh::requestRM_RemoveAllRoutes()

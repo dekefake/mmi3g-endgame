@@ -5,21 +5,20 @@
 
 #pragma interface
 
-class CBrowserTransferProgress;
+class CBrowserTransferProgress {
+public:
+};
 
-class CBrowserProgressReader {
+class CBrowserProgressReader : public CBrowserTransferProgress {
 public:
     void takeTransfer(CBrowserTransferProgress *, int &, int &, int &) __asm__("FUN_083a790c");
 
     int m_pad[5];
 };
 
-class CBrowserTransferProgress {
-public:
-};
-
 class CBrowserProgress : public CBrowserProgressReader {
 public:
+    void takeScrollBy(int &value, int &value2, int &value3) __asm__("FUN_083a7960");
     void takeScrollTo(int &value, int &value2, int &value3) __asm__("FUN_083a79e0");
 
     CBrowserTransferProgress m_browserTransferProgress;
@@ -36,6 +35,11 @@ public:
 extern const CHBTraceInfo traceDestructor __asm__("d_09cfc858");
 
 void convert(void *) __asm__("FUN_0807e79c");
+
+void CBrowserProgress::takeScrollBy(int &value, int &value2, int &value3)
+{
+    takeTransfer(this, value, value2, value3);
+}
 
 void CBrowserProgress::takeScrollTo(int &value, int &value2, int &value3)
 {

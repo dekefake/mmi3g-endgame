@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CGMapRouteRangeListD2Ev=0x08111a68 _ZN18CGMapRouteCardListD2Ev=0x08111ac0 _ZN14CNavRoadRangesC1ERS_=0x08112630 _ZN19CNavSelectionRangesC1ERS_=0x0811280c _ZN19CGMapRouteCardEntryC1Ei=0x08d65e1c _ZN15CGMapRouteRangeD2Ev=0x08d65ef4 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CGMapRouteRangeListD2Ev=0x08111a68 _ZN18CGMapRouteCardListD2Ev=0x08111ac0 _ZN14CNavRoadRangesC1ERS_=0x08112630 _ZN19CNavSelectionRangesC1ERS_=0x0811280c _ZN19CGMapRouteCardEntryC1Ei=0x08d65e1c _ZN15CGMapRouteRangeD2Ev=0x08d65ef4 _ZN20CGMapRouteVisibilityC1Ev=0x08d669cc */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -8,11 +8,22 @@ class CElement;
 class CGMap2DCtrl;
 class CGMapGeoPosition;
 class CGMapRouteCardList;
+class CGMapRouteDescriptor;
 class CGMapRouteRange;
 class CGMapRouteRangeList;
+class CGMapRouteVisibility;
 class CGMapViewConfigurationList;
 class CGMapViewerAppListener;
 class CGMapViewerContext;
+
+class CGMapRouteVisibilityList {
+public:
+    void remove(int, int) __asm__("FUN_08115990");
+    void insert(int, int, CGMapRouteVisibility *) __asm__("FUN_08118c10");
+    int value() const { return m_value; }
+
+    int m_value;
+};
 
 class CGMapViewerApp {
 public:
@@ -29,12 +40,15 @@ public:
     void requestMap_StopScrollToDirection() __asm__("FUN_08110540");
     void requestMap_StopScrollAlongRoute() __asm__("FUN_08110708");
     void refreshScreen(const unsigned char &value, int value2) __asm__("FUN_081130d8");
+    void updateRouteDescriptor(CGMapRouteDescriptor mapRouteDescriptor) __asm__("FUN_08118f28");
 
     int m_pad[1077];
     CGMapViewConfigurationList *m_mapViewConfigurationList;
     CGMapViewerAppListener *m_mapViewerAppListener;
     int m_pad2[7];
     CGMap2DCtrl *m_map2DCtrl;
+    int m_pad3[373];
+    CGMapRouteVisibilityList m_mapRouteVisibilityList;
 };
 
 class CGMapViewerAppListener {
@@ -114,6 +128,28 @@ public:
     CGMapRouteCardEntry(int);
 
     int m_pad[16];
+};
+
+class CGMapRouteRequest {
+public:
+    int type() __asm__("FUN_08d660dc");
+    int color() __asm__("FUN_08d66120");
+    int nightColor() __asm__("FUN_08d66130");
+};
+
+class CGMapRouteDescriptor : public CGMapRouteRequest {
+public:
+    CGMapRouteDescriptor(const CGMapRouteDescriptor &);
+};
+
+class CGMapRouteVisibility {
+public:
+    CGMapRouteVisibility();
+    int value() const { return m_value; }
+
+    int m_value;
+    int m_value2;
+    int m_value3;
 };
 
 extern char g_data[] __asm__("d_093e9330");
@@ -262,5 +298,20 @@ void handleCards(CGMapViewerApp *mapViewerApp, int value)
     if (mapViewerApp) {
         CGMapRouteCardEntry mapRouteCardEntry(value);
         mapViewerApp->requestRouteRange(mapRouteCardEntry);
+    }
+}
+
+void CGMapViewerApp::updateRouteDescriptor(CGMapRouteDescriptor mapRouteDescriptor)
+{
+    int type2 = mapRouteDescriptor.type();
+    if (type2 < m_mapRouteVisibilityList.value()) {
+        CGMapRouteVisibility mapRouteVisibility;
+        mapRouteVisibility.m_value = mapRouteDescriptor.type();
+        mapRouteVisibility.m_value2 = mapRouteDescriptor.color();
+        int nightColor2 = mapRouteDescriptor.nightColor();
+        int result = mapRouteVisibility.value();
+        mapRouteVisibility.m_value3 = nightColor2;
+        m_mapRouteVisibilityList.remove(result, result);
+        m_mapRouteVisibilityList.insert(mapRouteVisibility.value(), 1, &mapRouteVisibility);
     }
 }

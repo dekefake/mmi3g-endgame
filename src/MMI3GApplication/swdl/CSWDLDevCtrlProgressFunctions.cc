@@ -104,7 +104,7 @@ public:
     CSPHSwdlProgressStubDebug m_swdlProgressStubDebug;
 };
 
-class CSWDLDevCtrlProgressData3 {
+class CASWDLDigitalRightData {
 public:
     int value() const { return m_value; }
 
@@ -114,7 +114,7 @@ public:
 class CSwdlOpenRequestMapData {
 public:
     int m_pad[209];
-    CSWDLDevCtrlProgressData3 m_wdlDevCtrlProgressData3;
+    CASWDLDigitalRightData m_swdlDigitalRightData;
     int m_pad2[194];
     CSwdlMutex *m_swdlMutex;
 };
@@ -124,7 +124,7 @@ extern const CHBTraceInfo traceCASWDLDigitalRight __asm__("d_09ce49ec");
 extern const CHBTraceInfo traceAddImageTodo __asm__("d_09ce5734");
 extern const char sAddImageTodo[] __asm__("s_095ccce4");
 
-const unsigned *handle(CSWDLDevCtrlProgressData3 *, int) __asm__("FUN_0865ce64");
+const unsigned *handle(CASWDLDigitalRightData *, int) __asm__("FUN_0865ce64");
 void handle2(int, int, CASWDLLogRetryIntSWLogPtrNode *) __asm__("FUN_08694694");
 void handle3(int, int, CASWDLLogRetryShortSWLogPtrElement *) __asm__("FUN_08697478");
 void responseIndicateDismissPopUp(CSWDLDevCtrlProgressData *wdlDevCtrlProgressData) __asm__("FUN_0861d3f4");
@@ -149,8 +149,8 @@ void closeFile(CSwdlOpenRequestMapData *swdlOpenRequestMapData)
 {
     CSwdlLock swdlLock(swdlOpenRequestMapData->m_swdlMutex);
     CASWDownloadCtrlDataContainer *instance2 = CASWDownloadCtrlDataContainer::instance();
-    while (swdlOpenRequestMapData->m_wdlDevCtrlProgressData3.value() > 0)
-        instance2->closeFile(*handle(&swdlOpenRequestMapData->m_wdlDevCtrlProgressData3, 0));
+    while (swdlOpenRequestMapData->m_swdlDigitalRightData.value() > 0)
+        instance2->closeFile(*handle(&swdlOpenRequestMapData->m_swdlDigitalRightData, 0));
 }
 
 SGSNavParameter::SGSNavParameter(CHBString &string, CHBString &string2)

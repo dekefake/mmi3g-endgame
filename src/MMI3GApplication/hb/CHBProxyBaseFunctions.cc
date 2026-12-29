@@ -39,6 +39,14 @@ public:
     int m_value;
 };
 
+class CHBThreadAddress {
+public:
+};
+
+class CHBProcess : public CHBThreadAddress {
+public:
+};
+
 class CHBMOSTConfigManagerInstance {
 public:
     static CHBMOSTConfigManager *const &value(int) __asm__("FUN_08080f34");
@@ -46,7 +54,8 @@ public:
 
 class CHBProxyMux {
 public:
-    CHBProxyBase *proxy(const char *, const int &) __asm__("FUN_08071a84");
+    CHBProxyBase *proxy(const char *, CHBThreadAddress &) __asm__("FUN_08071970");
+    CHBProxyBase *proxy2(const char *, const int &) __asm__("FUN_08071a84");
 };
 
 class CHBMOSTConfigManager : public CHBProxyMux {
@@ -164,19 +173,20 @@ public:
     int m_value2;
 };
 
-class CMostDeviceMapData2 {
+class CHBErrorHandlerThreadData3 {
 public:
     int m_pad[3];
     int m_value;
 };
 
-extern CMostDeviceMapData2 g_mostDeviceMapData2 __asm__("d_09a6b35c");
+extern CHBErrorHandlerThreadData3 g_errorHandlerThreadData3 __asm__("d_09a6b35c");
 
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
 int handle(void *, CHBErrorHandlerThreadData2 *, int, int, int) __asm__("FUN_08080ce0");
 void handle2(CHBProxySubscriptions *, const CHBProxySubscription &) __asm__("FUN_08093ae0");
 CHBByteAttribute *const *handle3(CHBFunctionPropDynamicArrayOfRecordData *, int) __asm__("FUN_080a2530");
 void handle4(const int *, CHBParameterRecord *) __asm__("FUN_080a7a44");
+CHBProxyBase *hbFindProxy(const char *text, CHBProcess &process) __asm__("FUN_08071a3c");
 CHBProxyBase *proxy(const char *text, const int &value2) __asm__("FUN_08071b64");
 
 void CMostDeviceMap::insert(int value2, void *value3)
@@ -201,11 +211,19 @@ int CHBErrorHandlerThread::hbMemset()
     return result;
 }
 
+CHBProxyBase *hbFindProxy(const char *text, CHBProcess &process)
+{
+    CHBMOSTConfigManager *mostConfigManager = CHBMOSTConfigManagerInstance::value(g_errorHandlerThreadData3.m_value);
+    if (mostConfigManager)
+        return mostConfigManager->proxy(text, process);
+    return 0;
+}
+
 CHBProxyBase *proxy(const char *text, const int &value2)
 {
-    CHBMOSTConfigManager *mostConfigManager = CHBMOSTConfigManagerInstance::value(g_mostDeviceMapData2.m_value);
+    CHBMOSTConfigManager *mostConfigManager = CHBMOSTConfigManagerInstance::value(g_errorHandlerThreadData3.m_value);
     if (mostConfigManager)
-        return mostConfigManager->proxy(text, value2);
+        return mostConfigManager->proxy2(text, value2);
     return 0;
 }
 

@@ -1,25 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
-#include "CHBString.h"
 #include "CHBTrace.h"
 
-class CHBPairStub {
+class CHBPhonebookStub {
 public:
-    void postNames(CHBString &, CHBString &) __asm__("FUN_0871ff84");
+    void sendError(unsigned, const int &) __asm__("FUN_0871fd2c");
 };
 
-class CSPHSwdlDeviceInfoStubDebug : public CHBPairStub {
+class CSPHSwdlDeviceInfoStubDebug : public CHBPhonebookStub {
 public:
-    void responseGetInfoFilePath(CHBString &src, CHBString &dest) __asm__("FUN_08632c64");
+    void trace(unsigned error, const int &value) __asm__("FUN_08632cd8");
 };
 
 extern const CHBTraceInfo traceTrace __asm__("d_09ce3408");
-extern const char sResponseGetInfoFilePathDebugSrcDest[] __asm__("s_095ad5b8");
+extern const char sError[] __asm__("s_095ad5f0");
 
-void CSPHSwdlDeviceInfoStubDebug::responseGetInfoFilePath(CHBString &src, CHBString &dest)
+void CSPHSwdlDeviceInfoStubDebug::trace(unsigned error, const int &value)
 {
     CHBTrace trace(&traceTrace);
     if (trace.isEnabled(64))
-        trace.debug(sResponseGetInfoFilePathDebugSrcDest, src.c_str(), dest.c_str());
-    postNames(src, dest);
+        trace.debug(sError, error, value);
+    sendError(error, value);
 }

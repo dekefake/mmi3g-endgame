@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN11CPIPodPair3D1Ev=0x087ba7c0 _ZN11CPIPodPair3C1Ev=0x087bce9c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN20CMediaLauncherReaderC1Ei=0x085df3f4 _ZN11CPIPodPair3D1Ev=0x087ba7c0 _ZN11CPIPodPair3C1Ev=0x087bce9c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -8,6 +8,22 @@
 class CHBDmsSqlClient;
 class CPIPodPlayerPresCtrlListener;
 class CPMMEMediaRecorderPresCtrl;
+
+class CHBWorkerThread {
+public:
+};
+
+class CMediaLauncherReader : public CHBWorkerThread {
+public:
+    CMediaLauncherReader(int);
+
+    int m_pad[20];
+};
+
+class CHBThread {
+public:
+    void run(CHBWorkerThread *) __asm__("FUN_08083618");
+};
 
 class CMostPayload {
 public:
@@ -129,11 +145,13 @@ extern const char sOnDataSetGeneralLastImportStatus10Changed[] __asm__("s_09601e
 extern const char sReceivedSlogEvent[] __asm__("s_0960bef8");
 
 short createThread2(void (*)(), void *, const char *) __asm__("FUN_080834e8");
-void handle(const int *) __asm__("FUN_0878bc78");
-void handle2(void *, CFolderIDMapperData *const &) __asm__("FUN_0878c1e8");
+void handle(CMediaLauncherReader *) __asm__("FUN_085de13c");
+void handle2(const int *) __asm__("FUN_0878bc78");
+void handle3(void *, CFolderIDMapperData *const &) __asm__("FUN_0878c1e8");
 void resize(CFolderSelection *, int, CPIPodPair3 *) __asm__("FUN_087bd9f8");
 CHBDmsSqlClient *dmsSqlClient(CHBString &) __asm__("FUN_08f5b488");
 short createThread(int value, const char *text) __asm__("FUN_085ddd60");
+void run(const int *const &value, CHBThread *thread) __asm__("FUN_085de15c");
 void update(SLastModeData *lastModeData) __asm__("FUN_087836a8");
 void setActive(CPIPodDetailInfoCtrlData *piPodDetailInfoCtrlData) __asm__("FUN_087841b8");
 void update2(CFolderIDMapperData *folderIDMapperData) __asm__("FUN_0878c204");
@@ -143,6 +161,13 @@ void prepare(CPIPodPair3Data *piPodPair3Data) __asm__("FUN_087ba850");
 short createThread(int value, const char *text)
 {
     return createThread2(callback, &value, text);
+}
+
+void run(const int *const &value, CHBThread *thread)
+{
+    CMediaLauncherReader mediaLauncherReader(*value);
+    thread->run(&mediaLauncherReader);
+    handle(&mediaLauncherReader);
 }
 
 void CPMMEMediaRecorderPresCtrl::requestStopRecording()
@@ -181,9 +206,9 @@ void CPIPodPlayerPresCtrl::requestEnableContentFilter(const int &value)
 void update2(CFolderIDMapperData *folderIDMapperData)
 {
     folderIDMapperData->m_value = 2;
-    handle(&folderIDMapperData->m_value2);
+    handle2(&folderIDMapperData->m_value2);
     CFolderIDMapperData *folderIDMapperData2 = folderIDMapperData;
-    handle2(g_data, folderIDMapperData2);
+    handle3(g_data, folderIDMapperData2);
 }
 
 void CPMMERecPersistencyManager::onDataSetGeneralLastImportStatus_1_0Changed()

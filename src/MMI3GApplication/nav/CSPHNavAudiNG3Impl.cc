@@ -1,14 +1,63 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN15CNavRouteRecordC1Ev=0x08569e24 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
+#pragma interface
+
+class CHmiRoute;
 class CLIPOIFSM;
+class CNavRouteRecord;
+class CNavTestRoute;
 class CNavVoiceCtrl;
 class CSGNavLiPoiProxy;
 
 class CSPHNavAudiNG3Impl {
 public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43(CNavRouteRecord *);
     void requestAfaAbort() __asm__("FUN_0857008c");
     void requestADR_SetMode(const int &value) __asm__("FUN_085701b0");
     void requestEtcSetDemoMode(const int &value) __asm__("FUN_08570228");
@@ -23,8 +72,9 @@ public:
     void requestRgDetourRemove() __asm__("FUN_08570fd4");
     void setGuidanceState(const int &value) __asm__("FUN_08571050");
     void requestEtcGetCountryAbbreviation(CHBString *string) __asm__("FUN_08571a48");
+    void onTestRoute(CNavTestRoute &navTestRoute, const int &value) __asm__("FUN_08574580");
 
-    int m_pad[581];
+    int m_pad[580];
     CSGNavLiPoiProxy *m_navLiPoiProxy;
     CNavVoiceCtrl *m_navVoiceCtrl;
     int m_pad2[94];
@@ -56,6 +106,28 @@ public:
     void skipRrdAnnouncement() __asm__("FUN_08106968");
 };
 
+class CNavRouteInfo {
+public:
+    void convertFrom(CHmiRoute &) __asm__("FUN_085cf6d4");
+};
+
+class CNavRouteRecord : public CNavRouteInfo {
+public:
+    ~CNavRouteRecord();
+    CNavRouteRecord();
+
+    int m_pad[35];
+};
+
+class CHmiRoute {
+public:
+};
+
+class CNavTestRoute : public CHmiRoute {
+public:
+};
+
+extern const CHBTraceInfo traceTestRouteUpdate __asm__("d_09ce0960");
 extern const CHBTraceInfo traceRRDRequest __asm__("d_09ce0978");
 extern const CHBTraceInfo traceRGRequest __asm__("d_09ce09a8");
 extern const CHBTraceInfo traceLISPRequest __asm__("d_09ce09fc");
@@ -75,6 +147,7 @@ extern const char sCSPHNavAudiNG3ImplRequestRgDetourSetLength[] __asm__("s_09564
 extern const char sCSPHNavAudiNG3ImplRequestRgDetourRemove[] __asm__("s_09564bc8");
 extern const char sCSPHNavAudiNG3ImplRequestRgRestartAfterIGNRestar[] __asm__("s_09564bf4");
 extern const char sCSPHNavAudiNG3ImplRequestEtcGetCountryAbbreviati[] __asm__("s_09565004");
+extern const char sCSPHNavAudiNG3ImplOnETCTestRouteUpdate[] __asm__("s_09565c80");
 
 void handle(CSGNavLiPoiProxy *) __asm__("FUN_08175614");
 void handle3(CSGNavLiPoiProxy *, int) __asm__("FUN_08175cb4");
@@ -197,4 +270,16 @@ void CSPHNavAudiNG3Impl::requestEtcGetCountryAbbreviation(CHBString *string)
         trace.debug(sCSPHNavAudiNG3ImplRequestEtcGetCountryAbbreviati, string->c_str());
     m_lipoifsm->m_string = *string;
     m_lipoifsm->trigger5();
+}
+
+void CSPHNavAudiNG3Impl::onTestRoute(CNavTestRoute &navTestRoute, const int &value)
+{
+    CHBTrace trace(&traceTestRouteUpdate);
+    if (value == 2) {
+        if (trace.isEnabled(64))
+            trace.debug(sCSPHNavAudiNG3ImplOnETCTestRouteUpdate);
+        CNavRouteRecord navRouteRecord;
+        navRouteRecord.convertFrom(navTestRoute);
+        v43(&navRouteRecord);
+    }
 }

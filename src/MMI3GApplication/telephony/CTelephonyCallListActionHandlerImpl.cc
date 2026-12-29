@@ -118,10 +118,13 @@ public:
 
 class CPhonebookDownloadCtrlImpl {
 public:
+    void responseDownloadedEntries(int downloaded) __asm__("FUN_089a0e40");
     void info(const int &service, int value) __asm__("FUN_089a0f28");
 
     int m_pad[7];
     CPhonebookDownloadCtrlImplListener *m_phonebookDownloadCtrlImplListener;
+    int m_pad2[5];
+    int m_value;
 };
 
 class CPhonebookDownloadCtrlImplListener {
@@ -138,7 +141,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
+    virtual void v12(const unsigned &);
     virtual void v13(const int *, const int *);
 };
 
@@ -149,8 +152,11 @@ extern const CHBTraceInfo traceReadCDMASetting __asm__("d_09d0738c");
 extern const CHBTraceInfo traceCtor __asm__("d_09d075a8");
 extern const CHBTraceInfo traceTransactionResult __asm__("d_09d0765c");
 extern const CHBTraceInfo traceInformationAuthenticationRequiredInfo __asm__("d_09d078d8");
+extern const CHBTraceInfo traceResponseDownloadedEntries __asm__("d_09d07944");
 extern const char sTransactionSucceeded[] __asm__("s_0970ad84");
 extern const char sTransactionFailedReason[] __asm__("s_0970ad9c");
+extern const char sDownloadedPbEntries[] __asm__("s_0970d030");
+extern const char sNoPropagation[] __asm__("s_0970d04c");
 extern const char sAuthenticationRequestForServiceUserIdRequired[] __asm__("s_0970d07c");
 
 void trigger(CPhonebookFSM *) __asm__("FUN_092201fc");
@@ -204,6 +210,18 @@ void CPdcDmsClient::transactionResult(const int &reason)
         }
         result->v4();
         m_pdcDmsClientListener = 0;
+    }
+}
+
+void CPhonebookDownloadCtrlImpl::responseDownloadedEntries(int downloaded)
+{
+    CHBTrace trace(&traceResponseDownloadedEntries);
+    trace.info(sDownloadedPbEntries, downloaded);
+    if (m_value) {
+        CPhonebookDownloadCtrlImplListener *phonebookDownloadCtrlImplListener = m_phonebookDownloadCtrlImplListener;
+        phonebookDownloadCtrlImplListener->v12(downloaded);
+    } else {
+        trace.info(sNoPropagation);
     }
 }
 

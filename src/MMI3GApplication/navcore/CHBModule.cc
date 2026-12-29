@@ -2,7 +2,31 @@
 class SMemoryBlock;
 class SMostEvent;
 class SMostOwner;
-class STmcPosition;
+
+class STmcMessageData {
+public:
+};
+
+class TmcMessageData : public STmcMessageData {
+public:
+};
+
+class STmcTextEntry {
+public:
+    int m_pad[192];
+};
+
+class TmcMessage : public TmcMessageData {
+public:
+};
+
+class SDatabasePosition {
+public:
+};
+
+class STmcPosition : public SDatabasePosition {
+public:
+};
 
 class SMemoryChain {
 public:
@@ -35,10 +59,14 @@ void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void glMultMatrixf2(CHBModuleData2 &) __asm__("FUN_08049ea4");
 void glLoadMatrixf(CHBModuleData2 &) __asm__("FUN_0804ada0");
 void *hbStrncpy(void *, const char *, unsigned) __asm__("FUN_0804b1ac");
+int tmcReadEntries(STmcMessageData *, STmcTextEntry *, int) __asm__("FUN_0824e504");
 unsigned tmcMaxMessages() __asm__("FUN_0824fcd0");
+int tmcNextDataMessage(int, int, TmcMessageData *, void *, unsigned) __asm__("FUN_0825421c");
+int tmcHasVisibleEvent(STmcMessageData *) __asm__("FUN_08264a80");
 int xacGetTmcLocations(unsigned, unsigned, int, STmcPosition *, STmcPosition *, int, int, bool, int, bool) __asm__("FUN_08275e78");
 void readDataLanguage(void *) __asm__("FUN_08e84ec0");
 void readSpeechLanguage(void *) __asm__("FUN_08e84f00");
+int findStart(int &, SDatabasePosition *, const char *, int, int) __asm__("FUN_08eabb14");
 int getProcessViews(const unsigned short &) __asm__("FUN_08ead35c");
 int nextViewCounter(unsigned short) __asm__("FUN_08ead4ec");
 int getChain(int, SMemoryChain *) __asm__("FUN_08eadee0");
@@ -49,9 +77,13 @@ bool createFreeBlock(int, int, SMemoryBlock *&, int, int) __asm__("FUN_08ec3fa4"
 int mostLoadFile(SMostOwner *, SMostEvent *, const char *, int, int) __asm__("FUN_08ef64ac");
 int handle(void *) __asm__("FUN_08f48f88");
 void toMatrix(CGGRTextureMatrix &, CHBModuleData2 &) __asm__("FUN_09259994");
+int tmcMessageValidity(TmcMessageData *tmcMessageData) __asm__("FUN_0824f11c");
 int tmcDataSize() __asm__("FUN_0825005c");
+int tmcNextSourceMessage(int value, int value2, TmcMessage *tmcMessage) __asm__("FUN_082545b8");
+int tmcFirstSourceMessage(int value, TmcMessage *tmcMessage) __asm__("FUN_082545d8");
 int tmcTableTouches(unsigned value, unsigned value2, STmcPosition *tmcPosition, STmcPosition *tmcPosition2) __asm__("FUN_08275f48");
 int tmcTableContains(unsigned value, unsigned value2, STmcPosition *tmcPosition) __asm__("FUN_08275f74");
+short readCurrentPosition(int &value, STmcPosition *tmcPosition, const char *text, int value2) __asm__("FUN_08eabf00");
 unsigned short currentPriority() __asm__("FUN_08eac3d8");
 int getMapVersion() __asm__("FUN_08eac4d4");
 int isNavCdLoaded() __asm__("FUN_08eb1968");
@@ -64,9 +96,29 @@ int mostLoadNames(SMostOwner *mostOwner, SMostEvent *mostEvent, const char *text
 void loadTextureMatrix(CGGRTextureMatrix &grTextureMatrix) __asm__("FUN_09259a34");
 void glMultMatrixf(CGGRTextureMatrix *grTextureMatrix) __asm__("FUN_09259a5c");
 
+int tmcMessageValidity(TmcMessageData *tmcMessageData)
+{
+    int tmcHasVisibleEvent2 = tmcHasVisibleEvent(tmcMessageData);
+    if (tmcHasVisibleEvent2) {
+        STmcTextEntry tmcTextEntry;
+        tmcHasVisibleEvent2 = tmcReadEntries(tmcMessageData, &tmcTextEntry, 16) > 0;
+    }
+    return tmcHasVisibleEvent2;
+}
+
 int tmcDataSize()
 {
     return 12 * tmcMaxMessages() + 7976;
+}
+
+int tmcNextSourceMessage(int value, int value2, TmcMessage *tmcMessage)
+{
+    return tmcNextDataMessage(value, value2, tmcMessage, 0, 0);
+}
+
+int tmcFirstSourceMessage(int value, TmcMessage *tmcMessage)
+{
+    return tmcNextDataMessage(value, 0, tmcMessage, 0, 0);
 }
 
 int tmcTableTouches(unsigned value, unsigned value2, STmcPosition *tmcPosition, STmcPosition *tmcPosition2)
@@ -77,6 +129,11 @@ int tmcTableTouches(unsigned value, unsigned value2, STmcPosition *tmcPosition, 
 int tmcTableContains(unsigned value, unsigned value2, STmcPosition *tmcPosition)
 {
     return xacGetTmcLocations(value, value2, 0, tmcPosition, tmcPosition, 0, 0, 0, 0, 0);
+}
+
+short readCurrentPosition(int &value, STmcPosition *tmcPosition, const char *text, int value2)
+{
+    return findStart(value, tmcPosition, text, value2, 1) & 3;
 }
 
 unsigned short currentPriority()

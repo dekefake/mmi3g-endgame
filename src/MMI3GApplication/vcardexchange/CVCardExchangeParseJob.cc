@@ -23,22 +23,32 @@ public:
     CHBString m_string;
 };
 
+class CVCardExchangePresCtrl {
+public:
+    bool importFile(CHBString &) __asm__("FUN_088a1b70");
+};
+
 class CVCardExchangeParseJobBase {
 public:
     virtual ~CVCardExchangeParseJobBase();
 
-    int m_pad[9];
+    int m_pad[8];
 };
 
 class CVCardExchangeParseJob : public CVCardExchangeParseJobBase {
 public:
     virtual ~CVCardExchangeParseJob();
+    int execute() __asm__("FUN_088a9068");
 
+    CVCardExchangePresCtrl *m_cvCardExchangePresCtrl;
     CHBString m_string;
 };
 
+extern const CHBTraceInfo traceExecute __asm__("d_09d002bc");
 extern const CHBTraceInfo traceDtor __asm__("d_09d002c8");
 extern const CHBTraceInfo traceCtor __asm__("d_09d002d4");
+
+void handle(const int &) __asm__("FUN_088a9048");
 
 CVCardImportJob::CVCardImportJob(CVCardExchangePresCtrl *cvCardExchangePresCtrl, CHBString &string)
     : m_cvCardExchangePresCtrl(cvCardExchangePresCtrl), m_string(string)
@@ -49,4 +59,12 @@ CVCardImportJob::CVCardImportJob(CVCardExchangePresCtrl *cvCardExchangePresCtrl,
 CVCardExchangeParseJob::~CVCardExchangeParseJob()
 {
     CHBTrace trace(&traceDtor);
+}
+
+int CVCardExchangeParseJob::execute()
+{
+    CHBTrace trace(&traceExecute);
+    int importFile2 = m_cvCardExchangePresCtrl->importFile(m_string);
+    handle(importFile2);
+    return 1;
 }
