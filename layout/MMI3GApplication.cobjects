@@ -5499,6 +5499,9 @@ split src/MMI3GApplication/display/CDisplayManagementDevCtrl_picture.cc
 split src/MMI3GApplication/display/CDisplayManagementDevCtrl_lookup.cc
 split src/MMI3GApplication/display/CDisplayManagementDevCtrl_requestFade.cc
 split src/MMI3GApplication/display/onOffSteps.c
+split src/MMI3GApplication/display/CSortedDisplayContextList_insert.cc
+split src/MMI3GApplication/display/CSortedDisplayableList_insert.cc
+split src/MMI3GApplication/display/displayConsoleCommands_visibility.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_enterState.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_poiResult.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_liResult.cc
@@ -7816,7 +7819,6 @@ split src/MMI3GApplication/nav/predictedVector.c
 split src/MMI3GApplication/nav/navHelperMethods.cc
 split src/MMI3GApplication/nav/navChunkAndRouteHelpers.cc
 split src/MMI3GApplication/famlo/oslift2_nosib.c
-split src/MMI3GApplication/famlo/oslift2_sib.c
 split src/MMI3GApplication/famr1/fam19_e.cc
 split src/MMI3GApplication/famr1/fam19_g.cc
 split src/MMI3GApplication/famr1/famr1_a.cc
@@ -12202,6 +12204,8 @@ split src/MMI3GApplication/persistence/CPersistencyFileIO_stop.cc
 split src/MMI3GApplication/persistence/CPersistencyFileCache_lowerBound.cc
 split src/MMI3GApplication/persistence/CPersistencyClientEntry_destroy.cc
 split src/MMI3GApplication/persistence/CPersistencyDataSetIndexTable_destroy.cc
+split src/MMI3GApplication/persistence/CEventBase_ctor.cc
+split src/MMI3GApplication/persistence/CPersistencyDataSetStreams_replace.cc
 split src/MMI3GApplication/dsi/CDSIShellSA_notifications.cc
 split src/MMI3GApplication/dsi/CDSIStream_headerSize.cc
 split src/MMI3GApplication/dsi/CPDSIController_ctor.cc
@@ -12355,6 +12359,9 @@ split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/waveplayer/CHBWaveStream_rewind.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_createMOSTStop.cc
+split src/MMI3GApplication/waveplayer/CGWavePlayerJobs_job.cc
+split src/MMI3GApplication/waveplayer/CHBGWavePlayer_isValidIndex.cc
+split src/MMI3GApplication/waveplayer/CWavePlayerFblock_ctor.cc
 split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc
 split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
 split src/MMI3GApplication/lwt/CLwtTBMRankingList_goToItem.cc
@@ -12674,6 +12681,11 @@ split src/MMI3GApplication/nav/CGNavRouteMemoryImpl_convertSegmentId.cc
 split src/MMI3GApplication/nav/CNdlJobQueue_loadFinished.cc
 split src/MMI3GApplication/nav/CSPHNavImportExportCtrl_dtor.cc
 split src/MMI3GApplication/nav/CSPHNavTraceCtrl_dtor.cc
+split src/MMI3GApplication/nav/CPNavDBChecker_startSisTimer.cc
+split src/MMI3GApplication/nav/CPNavUpdateCtrl_resultActivate.cc
+split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl_streetList.cc
+split src/MMI3GApplication/nav/LiPoiAh_resultsAfterSetInput.cc
+split src/MMI3GApplication/nav/debugTmcState.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
