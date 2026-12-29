@@ -14,6 +14,7 @@
 807c0508 424 src/NvDspCodecs/wrappers/pcmdec_wrapper.c .text:_pcmdec_process
 807c0940 c6c src/NvDspCodecs/main/heartbeat.c .text
 807c2100 afc src/NvDspCodecs/wrappers/dtcp_codec.c .text
+807c2c00 a88 src/NvDspCodecs/wrappers/sbcdec_wrapper.c .text
 807c36a0 9bc src/NvDspCodecs/main/cache_interrupt.c .text
 807c4060 2e4 src/NvDspCodecs/main/NvMain.c .text:_host_comm_init
 807c4344 28 src/NvDspCodecs/main/NvMain.c .text:_edma_interrupt
@@ -37,6 +38,7 @@
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8085b691 7 src/NvDspCodecs/wrappers/pcmdec_wrapper.c .const
+8085b928 287 src/NvDspCodecs/wrappers/sbcdec_wrapper.c .const
 8085be38 287 src/NvDspCodecs/wrappers/mp3dec_wrapper.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far

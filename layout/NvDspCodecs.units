@@ -272,9 +272,6 @@
 8085b7d8 140 src/NvDspCodecs/wrappers/aaclcdec_delete_memtab.c
 8085b918 9 src/NvDspCodecs/wrappers/aaclcdec_name.c
 8085b921 4 src/NvDspCodecs/bios/mem_module_name.c
-8085b928 140 src/NvDspCodecs/wrappers/sbcdec_setup_memtab.c
-8085ba68 140 src/NvDspCodecs/wrappers/sbcdec_delete_memtab.c
-8085bba8 7 src/NvDspCodecs/wrappers/sbcdec_name.c
 8085bbb0 140 src/NvDspCodecs/wrappers/wmadec_create_memtab.c
 8085bcf0 140 src/NvDspCodecs/wrappers/wmadec_delete_memtab.c
 8085be30 7 src/NvDspCodecs/wrappers/wmadec_name.c

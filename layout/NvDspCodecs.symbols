@@ -352,6 +352,11 @@
 807c6e20 _setfield
 807c7340 decoder_dma_start
 807c7860 cos
+807c7d60 fn_807c7d60
+807c7d68 fn_807c7d68
+807c7e6c fn_807c7e6c
+807c7f88 fn_807c7f88
+807c8064 fn_807c8064
 807c8260 sin
 807c8700 host_queue_init
 807c8844 host_queue_write
