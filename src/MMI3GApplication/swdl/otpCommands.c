@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: send_command=0x089f74c0 */
 
 struct Flash {
     char m_pad0[4];
