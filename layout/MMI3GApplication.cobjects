@@ -116,7 +116,6 @@ split src/MMI3GApplication/leaf/os/oslift_nofp.c
 split src/MMI3GApplication/leaf/os/oslift_nosib.c
 split src/MMI3GApplication/leaf/os/oslift_nosib_cse.c
 split src/MMI3GApplication/leaf/os/oslift_nosib_nofp.c
-split src/MMI3GApplication/leaf/os/oslift_sib.c
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase_message.cc
 split src/MMI3GApplication/hb/equalBytes.cc
@@ -7808,7 +7807,6 @@ split src/MMI3GApplication/famlo/famlo_zu.cc
 split src/MMI3GApplication/famlo/famlo_zt.cc
 split src/MMI3GApplication/famlo/famlo_zs.cc
 split src/MMI3GApplication/famlo/famlo_zs2.cc
-split src/MMI3GApplication/famlo/oslift_sib.c
 split src/MMI3GApplication/hydra/CHeapLock_ctor.cc
 split src/MMI3GApplication/hydra/CGHydraInterfaceStub_createAttribute.cc
 split src/MMI3GApplication/navcore/tmc/tmcMessageFlags.c
@@ -7932,7 +7930,6 @@ split src/MMI3GApplication/dms/sqlAttachRead.cc
 split src/MMI3GApplication/dms/dmsDispatchHelpers.cc
 split src/MMI3GApplication/dms/sqlTransactionStep.cc
 split src/MMI3GApplication/mme/ripDispatch.cc
-split src/MMI3GApplication/fammid/oslift_sib.c
 split src/MMI3GApplication/mme/proxyFactoryMme.cc
 split src/MMI3GApplication/usb/proxyFactoryUsb.cc
 split src/MMI3GApplication/mme/CAudioManagementPresCtrlCallbacks.cc
@@ -9174,7 +9171,6 @@ split src/MMI3GApplication/famr7/famr7_e.cc
 split src/MMI3GApplication/famr7/famr7_f.cc
 split src/MMI3GApplication/famr7/famr7_h.cc
 split src/MMI3GApplication/famr7/famr7_i.cc
-split src/MMI3GApplication/famr7/oslift_nosib.c
 split src/MMI3GApplication/famr7/famr7_k.cc
 split src/MMI3GApplication/famr7/famr7_m.cc
 split src/MMI3GApplication/famr7/famr7_o.cc
@@ -11591,6 +11587,7 @@ split src/MMI3GApplication/diag/CRBDiagServiceEntry.cc
 split src/MMI3GApplication/diag/CRBDiagBlockFactory_receive.cc
 split src/MMI3GApplication/tvhi01/ITVHI01Manager.cc
 split src/MMI3GApplication/tvhi01/CTVHI01AudioRegistration.cc
+split src/MMI3GApplication/tvhi01/CTuneAdapter_ctor.cc
 split src/MMI3GApplication/diag/CRBDiagBlockFactory_route.cc
 split src/MMI3GApplication/diag/CRBDiagTable_checkText.cc
 split src/MMI3GApplication/diag/CRBDiagPass_convert.cc
@@ -11849,6 +11846,7 @@ split src/MMI3GApplication/diag/CRBDiagTable_destroy.cc
 split src/MMI3GApplication/diag/CRBDiagConnection_ctor.cc
 split src/MMI3GApplication/diag/CRBDiagInput_ctor.cc
 split src/MMI3GApplication/diag/CRBDiagIOSub_cutKey.cc
+split src/MMI3GApplication/diag/CDiagParameter_copy.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_render.cc
 split src/MMI3GApplication/mapviewer/CGGRTile_ctor.cc
@@ -12078,6 +12076,7 @@ split src/MMI3GApplication/nav/updateWayPoints.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_constructor.cc
 split src/MMI3GApplication/dtcp/CDSPReceiveThread_destroy.cc
 split src/MMI3GApplication/dtcp/CGDTCPDSPCommunication_transfer.cc
+split src/MMI3GApplication/dtcp/CGDTCPDSPCommunication_readKeys.cc
 split src/MMI3GApplication/most/CHBFunctionMethodUnclassified_startAck.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_resolve.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_onSMSBufferState.cc
@@ -12126,6 +12125,7 @@ split src/MMI3GApplication/hb/CTraceStream_destroy.cc
 split src/MMI3GApplication/hb/CHBString_buffer.cc
 split src/MMI3GApplication/hb/sortedListInsertUnique.cc
 split src/MMI3GApplication/hb/CHBComponentNames_find.cc
+split src/MMI3GApplication/hb/CHBProxyEvent_send.cc
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12179,6 +12179,7 @@ split src/MMI3GApplication/most/CRBLogFblock.cc
 split src/MMI3GApplication/most/CResourceManagerMostDevice.cc
 split src/MMI3GApplication/most/CSpeechIOFblock.cc
 split src/MMI3GApplication/most/CMostRecord_text.cc
+split src/MMI3GApplication/most/Ctemicmicrophoneserviceimpl_dtor.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
 split src/MMI3GApplication/addressbook/addressbookSteps.c
 split src/MMI3GApplication/addressbook/CADBNumberMatching_destroy.cc
@@ -12670,6 +12671,9 @@ split src/MMI3GApplication/nav/kdv_clearCarriers.cc
 split src/MMI3GApplication/nav/slotQueue_initialize.cc
 split src/MMI3GApplication/nav/CSNCNavMapRouteDisplayStub_sendSegments.cc
 split src/MMI3GApplication/nav/CGNavRouteMemoryImpl_convertSegmentId.cc
+split src/MMI3GApplication/nav/CNdlJobQueue_loadFinished.cc
+split src/MMI3GApplication/nav/CSPHNavImportExportCtrl_dtor.cc
+split src/MMI3GApplication/nav/CSPHNavTraceCtrl_dtor.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
