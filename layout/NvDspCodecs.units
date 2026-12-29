@@ -1,0 +1,4 @@
+# address size source flags
+809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
+809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
+809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c

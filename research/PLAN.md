@@ -36,6 +36,12 @@ Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-po
 (`research/WHOLE-BINARY.md` section 3).
 
 
+## NvDspCodecs
+
+The media DSP's program. All of it builds from generated assembly; data tables move to C one by one
+(`layout/NvDspCodecs.units`) and functions get names (`layout/NvDspCodecs.symbols`). Code stays assembly: GCC cannot match
+TI's compiler (`research/NvDspCodecs.md`).
+
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

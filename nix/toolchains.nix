@@ -143,6 +143,30 @@ rec {
     products = [ "all-ld" ];
   };
 
+  binutils-tic6x = pkgs.stdenv.mkDerivation {
+    pname = "binutils-tic6x";
+    inherit (pkgs.binutils-unwrapped) version src;
+    nativeBuildInputs = [ pkgs.bison pkgs.flex pkgs.perl pkgs.texinfo ];
+    hardeningDisable = [ "all" ];
+    enableParallelBuilding = true;
+    configureFlags = [ "--target=tic6x-elf" "--disable-nls" "--disable-werror" "--disable-gdb" "--disable-sim" "--disable-gprofng" ];
+  };
+  gcc-tic6x = pkgs.stdenv.mkDerivation {
+    pname = "gcc-tic6x";
+    inherit (pkgs.gcc-unwrapped) version src;
+    nativeBuildInputs = [ pkgs.bison pkgs.flex pkgs.perl pkgs.texinfo binutils-tic6x ];
+    buildInputs = [ pkgs.gmp pkgs.mpfr pkgs.libmpc pkgs.zlib ];
+    hardeningDisable = [ "all" ];
+    enableParallelBuilding = true;
+    preConfigure = "configureScript=$PWD/configure; mkdir ../build; cd ../build";
+    configureFlags = [
+      "--target=tic6x-elf" "--with-as=${binutils-tic6x}/bin/tic6x-elf-as" "--with-ld=${binutils-tic6x}/bin/tic6x-elf-ld"
+      "--with-arch=c64x" "--enable-languages=c" "--without-headers" "--with-newlib" "--disable-bootstrap" "--disable-nls"
+      "--disable-shared" "--disable-threads" "--disable-libssp" "--disable-libquadmath" "--disable-libgomp"
+    ];
+    buildFlags = [ "all-gcc" ];
+    installTargets = [ "install-gcc" ];
+  };
   gcc-2_95_3 = (gcc {
     ver = "2.95.3";
     srcs = [ gcc-2_95-qnx-src ];
