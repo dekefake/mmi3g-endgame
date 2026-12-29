@@ -28,7 +28,7 @@ enum { XDM_YUV_420P = 1, XDM_YUV_422P };
 enum { XDM_BYTE = 1 };
 
 typedef struct {
-    int size;
+    unsigned size;
     int alignment;
     int space;
     int attrs;
@@ -227,8 +227,8 @@ extern void fn_807d9a00(void *channel, unsigned short frames);
 extern void fn_807d9a20(void *channel, short index);
 extern void fn_807d9a60(void *channel, short index);
 extern void fn_807d9b44(void *channel);
-extern far void *wmv_dma_start_2d(int type, void *from, void *to, unsigned short size, unsigned short lines, unsigned short stride);
-extern far void *wmv_dma_start(void *from, void *to, unsigned short size);
-extern far void wmv_dma_wait(void *channel);
+extern far unsigned wmv_dma_start_2d(int type, void *from, void *to, unsigned short size, unsigned short lines, unsigned short stride);
+extern far unsigned wmv_dma_start(void *from, void *to, unsigned short size);
+extern far void wmv_dma_wait(unsigned channel);
 
 #endif

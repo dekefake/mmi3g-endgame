@@ -127,7 +127,7 @@ int wmv_error(int status)
     return flags;
 }
 
-void *wmv_dma_start_2d(int type, void *from, void *to, unsigned short size, unsigned short lines, unsigned short stride)
+unsigned wmv_dma_start_2d(int type, void *from, void *to, unsigned short size, unsigned short lines, unsigned short stride)
 {
     void *channel;
     int rest = size & 3;
@@ -160,16 +160,16 @@ void *wmv_dma_start_2d(int type, void *from, void *to, unsigned short size, unsi
         fn_807d9b44(channel);
         break;
     }
-    return channel;
+    return (unsigned)channel;
 }
 
-void wmv_dma_wait(void *channel)
+void wmv_dma_wait(unsigned channel)
 {
     int i, j;
 
-    if ((unsigned)channel != WMV_DMA_NONE) {
-        if ((unsigned)channel != WMV_DMA_ALL) {
-            decoder_dma_wait(channel);
+    if (channel != WMV_DMA_NONE) {
+        if (channel != WMV_DMA_ALL) {
+            decoder_dma_wait((void *)channel);
         } else {
             WmvDmaChannel (*channels)[WMV_DMA_MODES] = wmv_dma_channels;
 
@@ -214,12 +214,12 @@ void wmv_copy_frame(unsigned char *y, unsigned char *u, unsigned char *v, unsign
                 wmv_dma_wait(wmv_dma_start_2d(WMV_DMA_1D2D, buffer_v, out_v + (column >> 1) + (out_stride_uv >> 1), columns >> 1, lines >> 1, out_stride_uv));
             }
         }
-        y += stride * lines;
         out_y += lines * out_stride;
-        out_u += (lines * out_stride_uv) >> 1;
+        v += (lines * stride) >> 2;
+        out_u += (out_stride_uv * lines) >> 1;
         out_v += (lines * out_stride_uv) >> 1;
-        v += (stride * lines) >> 2;
-        u += (stride * lines) >> 2;
+        y += lines * stride;
+        u += (lines * stride) >> 2;
     }
 }
 
@@ -638,7 +638,7 @@ int wmv_process(void *handle, XDM_BufDesc *in, XDM_BufDesc *out, WmvInArgs *in_a
     return result;
 }
 
-void *wmv_dma_start(void *from, void *to, unsigned short size)
+unsigned wmv_dma_start(void *from, void *to, unsigned short size)
 {
     void *channel;
     int rest = size & 3;
@@ -657,5 +657,5 @@ void *wmv_dma_start(void *from, void *to, unsigned short size)
         decoder_dma_start(channel, from, to, size);
     }
     fn_807d9b44(channel);
-    return channel;
+    return (unsigned)channel;
 }
