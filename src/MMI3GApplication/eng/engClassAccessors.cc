@@ -14,11 +14,6 @@ private:
     int m_4;
 };
 
-class SEngData_2 {
-public:
-    SEngData_2 *self() __asm__("FUN_089c443c");
-};
-
 class CSGVersionInfoClientNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08fba3c6");
@@ -51,11 +46,6 @@ void CTelephonyTemperature::noop()
 int SEngData::get4() const
 {
     return m_4;
-}
-
-SEngData_2 *SEngData_2::self()
-{
-    return this;
 }
 
 void CSGVersionInfoClientNotificationAttributes::reset0()

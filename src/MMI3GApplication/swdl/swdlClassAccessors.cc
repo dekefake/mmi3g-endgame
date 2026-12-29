@@ -63,11 +63,6 @@ public:
     void noop() __asm__("FUN_0865dc96");
 };
 
-class SSwdlData_8 {
-public:
-    void noop() __asm__("FUN_08686554");
-};
-
 class E08688afc {
 public:
     void set0(int value) __asm__("FUN_086878f4");
@@ -452,10 +447,6 @@ void S0865c06c::noop()
 }
 
 void SSwdlSortedCmp20::noop()
-{
-}
-
-void SSwdlData_8::noop()
 {
 }
 

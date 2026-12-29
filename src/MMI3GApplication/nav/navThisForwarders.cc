@@ -34,26 +34,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_081b6400");
 };
 
-class CNavBase_4 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_081cbea4");
-};
-
-class CNavForwarder_4 : public CNavBase_4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_081cbedc");
-};
-
-class SRouteSummary {
-public:
-    SRouteSummary &operator=(const SRouteSummary &other) __asm__("FUN_081cfdd0");
-};
-
-class CNavForwarder_8 : public SRouteSummary {
-public:
-    SRouteSummary &forward(const SRouteSummary &other) __asm__("FUN_081cfe04");
-};
-
 class CNavBase_10 {
 public:
     int call(int b, int c, int d) __asm__("FUN_081d59f6");
@@ -62,56 +42,6 @@ public:
 class CNavForwarder_10 : public CNavBase_10 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_081d5a2c");
-};
-
-class CTrackpointGuidance {
-public:
-    CTrackpointGuidance &operator=(const CTrackpointGuidance &other) __asm__("FUN_081de532");
-};
-
-class CNavForwarder_11 : public CTrackpointGuidance {
-public:
-    CTrackpointGuidance &forward(const CTrackpointGuidance &other) __asm__("FUN_081de554");
-};
-
-class CDistanceToGo {
-public:
-    CDistanceToGo &operator=(const CDistanceToGo &other) __asm__("FUN_081de58a");
-};
-
-class CNavForwarder_12 : public CDistanceToGo {
-public:
-    CDistanceToGo &forward(const CDistanceToGo &other) __asm__("FUN_081de5a8");
-};
-
-class CTimedLength {
-public:
-    CTimedLength &operator=(const CTimedLength &other) __asm__("FUN_081de5e4");
-};
-
-class CNavForwarder_13 : public CTimedLength {
-public:
-    CTimedLength &forward(const CTimedLength &other) __asm__("FUN_081de608");
-};
-
-class CRouteCounters {
-public:
-    CRouteCounters &operator=(const CRouteCounters &other) __asm__("FUN_081de642");
-};
-
-class CNavForwarder_14 : public CRouteCounters {
-public:
-    CRouteCounters &forward(const CRouteCounters &other) __asm__("FUN_081de668");
-};
-
-class CWaypointDirection {
-public:
-    CWaypointDirection &operator=(const CWaypointDirection &other) __asm__("FUN_081de704");
-};
-
-class CNavForwarder_16 : public CWaypointDirection {
-public:
-    CWaypointDirection &forward(const CWaypointDirection &other) __asm__("FUN_081de724");
 };
 
 class CNavBase_20 {
@@ -757,16 +687,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f47628");
 };
 
-class CIffDataWriter {
-public:
-    int isValid() const __asm__("FUN_09381334");
-};
-
-class CNavForwarder_114 : public CIffDataWriter {
-public:
-    int forward() __asm__("FUN_09375cac");
-};
-
 int CNavForwarder::forward(int b, int c, int d)
 {
     return CNavBase::call(b, c, d);
@@ -782,44 +702,9 @@ int CNavForwarder_3::forward(int b, int c, int d)
     return CNavBase_3::call(b, c, d);
 }
 
-int CNavForwarder_4::forward(int b, int c, int d)
-{
-    return CNavBase_4::call(b, c, d);
-}
-
-SRouteSummary &CNavForwarder_8::forward(const SRouteSummary &other)
-{
-    return SRouteSummary::operator=(other);
-}
-
 int CNavForwarder_10::forward(int b, int c, int d)
 {
     return CNavBase_10::call(b, c, d);
-}
-
-CTrackpointGuidance &CNavForwarder_11::forward(const CTrackpointGuidance &other)
-{
-    return CTrackpointGuidance::operator=(other);
-}
-
-CDistanceToGo &CNavForwarder_12::forward(const CDistanceToGo &other)
-{
-    return CDistanceToGo::operator=(other);
-}
-
-CTimedLength &CNavForwarder_13::forward(const CTimedLength &other)
-{
-    return CTimedLength::operator=(other);
-}
-
-CRouteCounters &CNavForwarder_14::forward(const CRouteCounters &other)
-{
-    return CRouteCounters::operator=(other);
-}
-
-CWaypointDirection &CNavForwarder_16::forward(const CWaypointDirection &other)
-{
-    return CWaypointDirection::operator=(other);
 }
 
 int CNavForwarder_20::forward(int b, int c, int d)
@@ -1185,9 +1070,4 @@ int CNavForwarder_111::forward(int b, int c, int d)
 int CNavForwarder_112::forward(int b, int c, int d)
 {
     return CNavBase_118::call(b, c, d);
-}
-
-int CNavForwarder_114::forward()
-{
-    return isValid();
 }

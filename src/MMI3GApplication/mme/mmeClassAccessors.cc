@@ -208,11 +208,6 @@ private:
     int m_12;
 };
 
-class SMmeData_16 {
-public:
-    SMmeData_16 *self() __asm__("FUN_087dbd38");
-};
-
 class SMmeData_17 {
 public:
     int get0() const __asm__("FUN_087f2ea4");
@@ -379,11 +374,6 @@ void CMMEDSyncAutoplayData::noop()
 int CMmeInitObj::get12() const
 {
     return m_12;
-}
-
-SMmeData_16 *SMmeData_16::self()
-{
-    return this;
 }
 
 int SMmeData_17::get0() const

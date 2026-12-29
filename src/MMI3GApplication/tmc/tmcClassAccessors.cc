@@ -28,11 +28,6 @@ private:
     int m_16;
 };
 
-class STmcData_2 {
-public:
-    STmcData_2 *self() __asm__("FUN_080dcf12");
-};
-
 class CTmcWindows {
 public:
     CTmcWindows *self() __asm__("FUN_080df254");
@@ -82,25 +77,6 @@ public:
 
 private:
     int m_0;
-};
-
-class STmcData_7 {
-public:
-    void *addr88() __asm__("FUN_080f5990");
-    void *addr8() __asm__("FUN_080f59a2");
-    void *addr28() __asm__("FUN_080f59b4");
-    void *addr48() __asm__("FUN_080f59c6");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_pad1[4];
-    int m_28;
-    int m_pad2[4];
-    int m_48;
-    int m_pad3[9];
-    int m_88;
 };
 
 class S080f814c {
@@ -301,11 +277,6 @@ void STmcData::set16(int value)
     m_16 = value;
 }
 
-STmcData_2 *STmcData_2::self()
-{
-    return this;
-}
-
 CTmcWindows *CTmcWindows::self()
 {
     return this;
@@ -354,26 +325,6 @@ void CSGTmcDataClientNotificationAttributes::reset0()
 void CSGTmcCmdCtrlNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *STmcData_7::addr88()
-{
-    return &m_88;
-}
-
-void *STmcData_7::addr8()
-{
-    return &m_8;
-}
-
-void *STmcData_7::addr28()
-{
-    return &m_28;
-}
-
-void *STmcData_7::addr48()
-{
-    return &m_48;
 }
 
 int S080f814c::get12() const

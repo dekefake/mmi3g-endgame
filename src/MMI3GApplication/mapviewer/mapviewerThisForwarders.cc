@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-struct CGTmcMessageIdEntry;
-
 class CMapviewerAllocBase {
 public:
     int release(int b, int c, int d) __asm__("FUN_0807e414");
@@ -35,16 +33,6 @@ public:
 class CMapviewerForwarder_6 : public CMapviewerAllocBase {
 public:
     int forward(int b, int c, int d) __asm__("FUN_0804e5b8");
-};
-
-class CGTmcMessageIdSet {
-public:
-    const CGTmcMessageIdEntry &at(int index) const __asm__("FUN_08073fb4");
-};
-
-class CMapviewerForwarder_8 : public CGTmcMessageIdSet {
-public:
-    const CGTmcMessageIdEntry &forward(int index) __asm__("FUN_08073fec");
 };
 
 class CHBNameOrder {
@@ -90,16 +78,6 @@ public:
 class CMapviewerForwarder_15 : public CMapviewerBase_8 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08d0a9fc");
-};
-
-class CGCameraParameters {
-public:
-    CGCameraParameters &operator=(const CGCameraParameters &other) __asm__("FUN_08d31550");
-};
-
-class CMapviewerForwarder_16 : public CGCameraParameters {
-public:
-    CGCameraParameters &forward(const CGCameraParameters &other) __asm__("FUN_08d31594");
 };
 
 class CGMapWindowInfo {
@@ -187,11 +165,6 @@ int CMapviewerForwarder_6::forward(int b, int c, int d)
     return CMapviewerAllocBase::release(b, c, d);
 }
 
-const CGTmcMessageIdEntry &CMapviewerForwarder_8::forward(int index)
-{
-    return at(index);
-}
-
 int CMapviewerForwarder_11::forward(const char *const &a, const char *const &b)
 {
     return compare(a, b);
@@ -215,11 +188,6 @@ int CMapviewerForwarder_14::forward(int b, int c, int d)
 int CMapviewerForwarder_15::forward(int b, int c, int d)
 {
     return CMapviewerBase_8::call(b, c, d);
-}
-
-CGCameraParameters &CMapviewerForwarder_16::forward(const CGCameraParameters &other)
-{
-    return CGCameraParameters::operator=(other);
 }
 
 int CMapviewerForwarder_18::forward(int b, int c, int d)

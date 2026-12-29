@@ -20,16 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08082d10");
 };
 
-class CHBProxySubscriptionCopy {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_080934d0");
-};
-
-class CHbNosibForwarder_3 : public CHBProxySubscriptionCopy {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_080934f8");
-};
-
 class CHbNosibBase_3 {
 public:
     void call(int b, int c, int d) __asm__("FUN_081c47a0");
@@ -127,11 +117,6 @@ void CHbNosibForwarder::forward(int b, int c, int d)
 void CHbNosibForwarder_2::forward(int b, int c, int d)
 {
     CHbNosibBase_2::call(b, c, d);
-}
-
-void CHbNosibForwarder_3::forward(int b, int c, int d)
-{
-    CHBProxySubscriptionCopy::destroy(b, c, d);
 }
 
 void CHbNosibForwarder_4::forward(int b, int c, int d)

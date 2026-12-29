@@ -102,15 +102,6 @@ public:
     void noop() __asm__("FUN_08e6de80");
 };
 
-class SFufData_7 {
-public:
-    int get0() const __asm__("FUN_08e6e420");
-    int get0_3() const __asm__("FUN_08e6e5cc");
-
-private:
-    int m_0;
-};
-
 class CNodeQueue {
 public:
     void noop() __asm__("FUN_08e6eaa6");
@@ -232,16 +223,6 @@ int CNodeCursor::get4() const
 
 void CFeaturePathData::noop()
 {
-}
-
-int SFufData_7::get0() const
-{
-    return m_0;
-}
-
-int SFufData_7::get0_3() const
-{
-    return m_0;
 }
 
 void CNodeQueue::noop()

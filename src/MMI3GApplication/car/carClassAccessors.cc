@@ -38,18 +38,6 @@ private:
     int m_56;
 };
 
-class SCarData_9 {
-public:
-    SCarData_9 *self() __asm__("FUN_088e69c8");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_12;
-    int m_16;
-};
-
 class SStationHD {
 public:
     void noop() __asm__("FUN_08f6c570");
@@ -455,11 +443,6 @@ void CSPHPersistenceNotificationAttributes::reset0()
 void SCarData::set56()
 {
     m_56 = 1;
-}
-
-SCarData_9 *SCarData_9::self()
-{
-    return this;
 }
 
 void SStationHD::noop()

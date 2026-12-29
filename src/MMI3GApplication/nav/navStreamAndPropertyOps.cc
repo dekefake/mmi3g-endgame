@@ -196,21 +196,6 @@ private:
     CNavParam_13 m_param;
 };
 
-class CTurnList {
-public:
-    CTurnList &operator=(const CTurnList &other) __asm__("FUN_081cfe5c");
-    int m_0;
-};
-
-class CNavProperty_17 {
-public:
-    int notify(int id) __asm__("FUN_08e512dc");
-    int update(const CTurnList &value) __asm__("FUN_08e51a64");
-private:
-    int m_pad[96];
-    CTurnList m_param;
-};
-
 class CNavParam_19 {
 public:
     CNavParam_19 &set(int b, int c, int d) __asm__("FUN_081d115c");
@@ -487,12 +472,6 @@ int CNavProperty_13::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741822);
-}
-
-int CNavProperty_17::update(const CTurnList &value)
-{
-    m_param = value;
-    return notify(-1073741808);
 }
 
 int CNavProperty_19::update(int b, int c, int d)

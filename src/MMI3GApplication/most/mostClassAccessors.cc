@@ -389,11 +389,6 @@ private:
     int m_12;
 };
 
-class SMostData_9 {
-public:
-    SMostData_9 *self() __asm__("FUN_08743ae4");
-};
-
 class CReportData {
 public:
     CReportData *self() __asm__("FUN_0874905c");
@@ -996,11 +991,6 @@ void CDSPSessionsBaseBase::noop()
 }
 
 SMostData_8 *SMostData_8::self()
-{
-    return this;
-}
-
-SMostData_9 *SMostData_9::self()
 {
     return this;
 }
