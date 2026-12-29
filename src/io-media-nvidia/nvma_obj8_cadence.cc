@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: __movstr_i4_even=0x0804506c __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: __fpscr_values=0x0837a6b4 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 
 struct nvma_obj8;

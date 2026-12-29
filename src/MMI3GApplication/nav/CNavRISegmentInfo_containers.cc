@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN14CNavLinkNumberListC1Ei=0x08e34118 _ZN18CNavLinkNumberListC1Ei=0x08e34118 _ZN18CNavLinkNumberListD1Ev=0x08e34290 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN18CNavLinkNumberListC1Ei=0x08e34118 _ZN18CNavLinkNumberListD1Ev=0x08e34290 */
 #include "CNavRISegmentInfoList.h"
 
 void *operator new(unsigned size) throw();

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN17CG3dJVSegmentBaseC2Ev=0x080c4f94 _ZN13CGLineStippleC1Ev=0x080c488c _ZN24CG3dJVSymbolicDoubleExitC1Ei=0x080c6aa0 _ZN19CG3dJVLaneSelectionC1Ev=0x080c6a7e memset=0x0804b7cc __fpscr_values=0x09a61230 _ZTV18CG3dJVSymbolicExit=0x093e1c20 _ZN18CG3dJVSymbolicExitC1Ei=0x080c5f38 */
+/* asmtree-syms: _ZN17CG3dJVSegmentBaseC2Ev=0x080c4f94 _ZN13CGLineStippleC1Ev=0x080c488c _ZN24CG3dJVSymbolicDoubleExitC1Ei=0x080c6aa0 memset=0x0804b7cc __fpscr_values=0x09a61230 _ZTV18CG3dJVSymbolicExit=0x093e1c20 _ZN18CG3dJVSymbolicExitC1Ei=0x080c5f38 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CG3dJVSymbolicExit.h"
 #include "CGManeuverTile.h"

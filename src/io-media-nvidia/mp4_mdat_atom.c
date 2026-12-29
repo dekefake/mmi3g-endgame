@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: strcpy=0x08044fb8 "media data"=0x082bc26c "wb"=0x082bc278 */
+/* asmtree-syms: strcpy=0x08044fb8 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;

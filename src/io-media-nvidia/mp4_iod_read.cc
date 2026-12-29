@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: "URLString"=0x082b2f70 */
 typedef unsigned u32;
 typedef unsigned char u8;
 

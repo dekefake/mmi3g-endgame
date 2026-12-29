@@ -2,7 +2,6 @@
 #define HBEMERGENCYSYSTEMCONFIG_HPP
 
 #include "framework/core/containers/THBVector.hpp"
-#include "framework/core/oswrapper/HBOSTypes.hpp"
 #include "framework/core/trace/IHBTraceConfig.hpp"
 #include "framework/core/trace/IHBTracePersistence.hpp"
 

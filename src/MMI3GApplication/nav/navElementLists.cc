@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN12CNavLaneInfoC1Ev=0x085cc16c _ZN15CNavListElementC1Ev=0x08574b88 _ZN15CNavListElementD1Ev=0x08574ba4 */
+/* asmtree-syms: _ZN12CNavLaneInfoC1Ev=0x085cc16c _ZN15CNavListElementC1Ev=0x08574b88 _ZN15CNavListElementD1Ev=0x08574ba4 */
 #include "CHBString.h"
 
 struct CNavLaneInfo {

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: memcpy=0x0804524c pow=0x08045750 */
+/* asmtree-syms: pow=0x08045750 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" double pow(double x, double y);
 

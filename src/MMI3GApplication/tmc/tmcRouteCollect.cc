@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CTmcRouteReadLockC1Ei=0x08262144 _ZN17CTmcRouteReadLockD1Ev=0x08262174 _ZN18CTmcRouteWriteLockC1Ei=0x08262028 _ZN18CTmcRouteWriteLockD1Ev=0x08262058 __ashldi3=0x08048cec */
+/* asmtree-syms: _ZN17CTmcRouteReadLockC1Ei=0x08262144 _ZN17CTmcRouteReadLockD1Ev=0x08262174 __ashldi3=0x08048cec */
 #pragma interface
 #include "tmcRoute.h"
 

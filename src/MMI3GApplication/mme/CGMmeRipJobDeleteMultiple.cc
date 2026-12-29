@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CGMmeJobEventC1E9EJobEventRK8CHBJobId10EJobResulty=0x083e97f4 _ZN13CGMmeJobEventD1Ev=0x083e9854 _ZN6CHBJobC2Ev=0x08c78038 _ZN7CMmeApiC1ERK9CHBStringS2_ijj=0x08f95a20 _ZTV25CGMmeRipJobDeleteMultiple=0x094ff510 _ZN25CGMmeRipJobDeleteMultipleC1EP10CMmeConfigP13CReMoveHelperP17CGMmeRipDmsAccessji=0x083e8cc4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CGMmeJobEventC1E9EJobEventRK8CHBJobId10EJobResulty=0x083e97f4 _ZN13CGMmeJobEventD1Ev=0x083e9854 _ZN6CHBJobC2Ev=0x08c78038 _ZN7CMmeApiC1ERK9CHBStringS2_ijj=0x08f95a20 _ZTV25CGMmeRipJobDeleteMultiple=0x094ff510 _ZN25CGMmeRipJobDeleteMultipleC1EP10CMmeConfigP13CReMoveHelperP17CGMmeRipDmsAccessji=0x083e8cc4 */
 #include "CGMmeRipDeleteJob.h"
 
 extern const CHBTraceInfo traceDeleteMultiple __asm__("d_09cdaae0");

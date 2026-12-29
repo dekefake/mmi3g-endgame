@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteStreamC1Ev=0x0807dd08 _ZN13CHBByteStreamD1Ev=0x0807d524 _ZTV19CPersistencyDataSet=0x0954e554 _ZN19CPersistencyDataSetC1ERKhRKtS3_RK13CHBByteStreamRKiS8_=0x08523280 _ZN19CPersistencyDataSetC1ER13CHBByteStream=0x08523358 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteStreamC1Ev=0x0807dd08 _ZTV19CPersistencyDataSet=0x0954e554 _ZN19CPersistencyDataSetC1ERKhRKtS3_RK13CHBByteStreamRKiS8_=0x08523280 _ZN19CPersistencyDataSetC1ER13CHBByteStream=0x08523358 */
 #include "CPersistencyClientEntry.h"
 
 extern const CHBTraceInfo tiDataSet __asm__("d_09cdf5d8");

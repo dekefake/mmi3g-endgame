@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN9M09062c5cnwEj=0x0807e738 _ZN9M09062c5cC1ERKiij=0x09066fc0 _ZN9M0906b1acnwEj=0x0807e738 _ZN9M0906b1acC1ERKiij=0x0906c2ac __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN9M09062c5cnwEj=0x0807e738 _ZN9M09062c5cC1ERKiij=0x09066fc0 _ZN9M0906b1acnwEj=0x0807e738 _ZN9M0906b1acC1ERKiij=0x0906c2ac */
 
 struct CStubClient {
     int m_0[2];

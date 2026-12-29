@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c __movstrSI12_i4=0x0804d180 _Z10hbListCopyI17CDetectedMediaRefEvPT_PKS1_i=0x084236c8 _ZN7CHBListI17CDetectedMediaRefEC1ERKS1_=0x08469d50 */
+/* asmtree-syms: _Znaj=0x0807e760 __movstrSI12_i4=0x0804d180 _Z10hbListCopyI17CDetectedMediaRefEvPT_PKS1_i=0x084236c8 _ZN7CHBListI17CDetectedMediaRefEC1ERKS1_=0x08469d50 */
 #include "CHBList.h"
 
 struct CDetectedMediaRef {

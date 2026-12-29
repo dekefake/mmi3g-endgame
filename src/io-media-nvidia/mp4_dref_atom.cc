@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: "data reference"=0x082b32c8 */
 typedef unsigned u32;
 typedef unsigned char u8;
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN16CMostFunctionMapC1Ev=0x0808f360 _ZN16CMostFunctionMapD1Ev=0x0808f138 _ZN19CMostFunctionIdListC1Ei=0x0806b5d4 _ZN19CMostFunctionIdListD1Ev=0x080624a4 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1Eii=0x08072668 */
+/* asmtree-syms: _ZN16CMostFunctionMapC1Ev=0x0808f360 _ZN16CMostFunctionMapD1Ev=0x0808f138 _ZN19CMostFunctionIdListC1Ei=0x0806b5d4 _ZN19CMostFunctionIdListD1Ev=0x080624a4 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1Eii=0x08072668 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

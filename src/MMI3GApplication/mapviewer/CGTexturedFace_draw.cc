@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: __fpscr_values=0x09a61230 __movstrSI12_i4=0x0804d180 __movstrSI12_i4=0x0804d180 sqrtf=0x08049788 _FSin=0x0804a10c */
+/* asmtree-syms: __fpscr_values=0x09a61230 __movstrSI12_i4=0x0804d180 sqrtf=0x08049788 _FSin=0x0804a10c */
 #include "CGFaceRenderer.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

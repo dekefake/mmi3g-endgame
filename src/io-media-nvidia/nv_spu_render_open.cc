@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memset=0x08045954 */
 extern "C" void *memset(void *d, int c, unsigned n);
 
 struct ge_rsub {

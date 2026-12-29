@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct pool { char ***pages; int p1[3]; short off, y; int p14; int head; struct win *win; unsigned fl; int f24; struct doc *doc; int f2c; int f30; int f34; int root; int list; int f40; int p44[6]; int f5c; int f60; };
 struct win { int mode; char p[0x5dc]; int width, height; };

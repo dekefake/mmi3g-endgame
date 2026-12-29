@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/browser -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV11CGFIFOQueue=0x09934a64 _ZN11CGFIFOQueueD1Ev=0x08f76c28 _ZN11CGFIFOQueueD0Ev=0x08f76ca0 _ZN9CGMessageD1Ev=0x08f76c18 _ZN13CGMessageListD1Ev=0x08f76c18 _ZN7CGMutexD1Ev=0x080847ec _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV11CGFIFOQueue=0x09934a64 _ZN11CGFIFOQueueD1Ev=0x08f76c28 _ZN11CGFIFOQueueD0Ev=0x08f76ca0 _ZN13CGMessageListD1Ev=0x08f76c18 _ZN7CGMutexD1Ev=0x080847ec _ZdlPv=0x0807e414 */
 #pragma interface "CGFIFOQueue.cc"
 #include "CHBTrace.h"
 

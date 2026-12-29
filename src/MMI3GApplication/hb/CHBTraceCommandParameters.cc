@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBMemoryStreamC1Ej=0x0807dc60 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBParameterListC1Ev=0x0807b748 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 _Znwj=0x0807e738 memset=0x0804b7cc */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBParameterListC1Ev=0x0807b748 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 _Znwj=0x0807e738 memset=0x0804b7cc */
 #pragma interface
 #include "CHBTraceStream.h"
 

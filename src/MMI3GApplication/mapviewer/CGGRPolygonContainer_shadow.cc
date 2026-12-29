@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN7CGColorC1Ev=0x08cf92cc _Sin=0x080490c0 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN7CGColorC1Ev=0x08cf92cc */
 #include "CGGRPolygonContainer.h"
 
 enum { GL_LINE_SMOOTH = 0xb20, GL_BLEND = 0xbe2 };

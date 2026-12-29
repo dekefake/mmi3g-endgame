@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c open=0x0804cc5c devctl=0x0804acdc strerror=0x080491bc close=0x0804d12c memset=0x0804b7cc _ZN14CUSBPowerEventC1ERKi=0x089c33ee _ZN14CUSBPowerEventC1ERKiiii=0x089c340c _ZN14CUSBPowerEventC1ERKi14EUSBPowerState=0x089c344a _ZN14CUSBPowerEventC1ERKii=0x089c342c _ZN14CUSBPowerEventD1Ev=0x089c3468 _ZN19CUSBPowerEventC1ERKii=0x089c342c _ZN19CUSBPowerEventD1Ev=0x089c3468 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c open=0x0804cc5c devctl=0x0804acdc strerror=0x080491bc close=0x0804d12c memset=0x0804b7cc _ZN14CUSBPowerEventC1ERKi=0x089c33ee _ZN14CUSBPowerEventC1ERKiiii=0x089c340c _ZN14CUSBPowerEventC1ERKi14EUSBPowerState=0x089c344a _ZN14CUSBPowerEventC1ERKii=0x089c342c _ZN14CUSBPowerEventD1Ev=0x089c3468 */
 #include "CUSBPowerMonitor.h"
 
 extern "C" int open(const char *path, int flags, ...);

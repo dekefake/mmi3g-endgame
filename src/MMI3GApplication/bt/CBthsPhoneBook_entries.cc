@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8SABEntryC1ERKS_=0x085bdcc8 _ZN8SABEntryC1Ev=0x085bf2b0 _ZN8SABEntryD1Ev=0x085bd820 _ZN9SABNumberC1Ev=0x085bd1a8 _ZN9SABNumberD1Ev=0x085bd210 _ZN9CHBStringaSERKS_=0x080641d0 _ZN13SCategoryListC1ERKS_=0x0882cb0c _ZN13SCategoryListC1Ev=0x0882c4a0 _ZN13SCategoryListD1Ev=0x0882c4b8 _ZN15CBthsStringListC1Ev=0x080642b0 _ZN15CBthsStringListD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8SABEntryC1ERKS_=0x085bdcc8 _ZN8SABEntryC1Ev=0x085bf2b0 _ZN8SABEntryD1Ev=0x085bd820 _ZN9SABNumberC1Ev=0x085bd1a8 _ZN9SABNumberD1Ev=0x085bd210 _ZN13SCategoryListC1ERKS_=0x0882cb0c _ZN13SCategoryListC1Ev=0x0882c4a0 _ZN13SCategoryListD1Ev=0x0882c4b8 _ZN15CBthsStringListC1Ev=0x080642b0 _ZN15CBthsStringListD1Ev=0x0804d4b0 */
 #include "CBthsHmiCtrlClass.h"
 
 extern const CHBTraceInfo traceUpdateEntry __asm__("d_09cfd490");

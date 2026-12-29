@@ -7,10 +7,8 @@
 #include "framework/core/oswrapper/CHBWatchdogHandler.hpp"
 #include "framework/core/oswrapper/CHBWDog.hpp"
 #include "framework/core/oswrapper/HBOSTypes.hpp"
-#include "framework/core/oswrapper/HBTimer.hpp"
 
 class CHBThread;
-class CHBThreadAdmin;
 class CHBWorkerThread;
 class IHBRunnable;
 class IHBThreadConfigurator;

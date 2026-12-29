@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct sheet { int a, b; short dpi, em, ex, z; int owner; int f14, f18, f1c; int f20, f24, f28, f2c, f30; int f34[15]; int f70; int (*allow)(); int f78, f7c, f80; };
 struct at { int pos, left; };

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN22CSPHTelephonySARequestC1Ev=0x0910fcb8 _ZN22CSPHTelephonySARequestD1Ev=0x0910fd30 _ZN13SACallForwardC1Ev=0x0907bd8c _ZN17SACallForwardListC1Ei=0x0882b5c0 _ZN17SACallForwardListD1Ev=0x087328e8 _ZN13SACallBarringC1Ev=0x0907c05c _ZN17SACallBarringListC1Ei=0x0882b550 _ZN17SACallBarringListD1Ev=0x08732aa0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN22CSPHTelephonySARequestC1Ev=0x0910fcb8 _ZN22CSPHTelephonySARequestD1Ev=0x0910fd30 _ZN13SACallForwardC1Ev=0x0907bd8c _ZN17SACallForwardListC1Ei=0x0882b5c0 _ZN17SACallForwardListD1Ev=0x087328e8 _ZN13SACallBarringC1Ev=0x0907c05c _ZN17SACallBarringListC1Ei=0x0882b550 _ZN17SACallBarringListD1Ev=0x08732aa0 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

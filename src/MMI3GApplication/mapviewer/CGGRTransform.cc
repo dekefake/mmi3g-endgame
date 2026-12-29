@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN10SGGRBoundsC1Ev=0x092b20d0 _ZN13CGGRTransformC1Ev=0x08d59844 */
+/* asmtree-syms: _ZN10SGGRBoundsC1Ev=0x092b20d0 _ZN13CGGRTransformC1Ev=0x08d59844 */
 #include "CGGRTransform.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

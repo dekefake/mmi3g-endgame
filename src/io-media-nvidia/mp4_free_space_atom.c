@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c "free space"=0x082b3258 "data"=0x082b3264 */
+/* asmtree-syms: memcpy=0x0804524c */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;

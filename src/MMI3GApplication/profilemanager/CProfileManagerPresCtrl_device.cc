@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZN19CDeviceConnectedJobC1EP23CProfileManagerPresCtrlRK9CHBStringS3_S3_=0x08890af4 _ZN19CDeviceConnectedJobC1EP23CProfileManagerPresCtrlRK9CHBStringS4_S4_=0x08890af4 _ZN22CDeviceDisconnectedJobC1EP23CProfileManagerPresCtrl=0x08890ba4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 */
+/* asmtree-syms: _ZN19CDeviceConnectedJobC1EP23CProfileManagerPresCtrlRK9CHBStringS4_S4_=0x08890af4 _ZN22CDeviceDisconnectedJobC1EP23CProfileManagerPresCtrl=0x08890ba4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 */
 #include "CProfileManagerPresCtrl.h"
 
 extern const CHBTraceInfo traceFinalizeDeviceConnectedResult __asm__("d_09cffaa8");

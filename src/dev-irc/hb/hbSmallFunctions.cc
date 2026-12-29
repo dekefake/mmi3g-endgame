@@ -1,4 +1,3 @@
-/* asmtree-syms: */
 extern const char s080779e8[] __asm__("s_0807311c") = "%s - aborting process";
 void g08059664(int a, int b, const char *s, ...) __asm__("FUN_0806b1dc");
 extern "C" void abort_() __asm__("abort") __attribute__((noreturn));

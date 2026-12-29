@@ -1,4 +1,4 @@
-/* asmtree-syms: _Znaj=0x080550c8 _ZN14CHBEventTargetC1Ev=0x0804f370 _ZN14CHBEventTargetC1EiPv=0x0804f384 _ZN14CHBEventTargetC1Ei=0x0804f396 _Z10hbListCopyI14CHBEventTargetEvPT_PKS1_i=0x0804f624 _ZN7CHBListI14CHBEventTargetE6insertEiiPKS0_=0x0804f684 _ZN7CHBListI14CHBEventTargetE6removeEii=0x0804f92c */
+/* asmtree-syms: _ZN14CHBEventTargetC1EiPv=0x0804f384 _ZN14CHBEventTargetC1Ei=0x0804f396 _ZN7CHBListI14CHBEventTargetE6removeEii=0x0804f92c */
 #include "CHBList.h"
 void hbSetCurrentComponent(const int &id) __asm__("FUN_0804dbc4");
 

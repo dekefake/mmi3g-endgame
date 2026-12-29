@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: printf=0x08048fc4 _ZThn40_N12CRBDiagIOSub4Impl12timerExpiredEv=0x093b3974 _ZN12CRBDiagIOSub4Impl12timerExpiredEv=0x093b3980 _ZNK15CDiagParameters4sizeEv=0x08fd6558 _ZN14CDiagParameterD1Ev=0x08fd5c18 _ZdlPv=0x0807e414 */
+/* asmtree-syms: printf=0x08048fc4 _ZThn40_N12CRBDiagIOSub4Impl12timerExpiredEv=0x093b3974 _ZN12CRBDiagIOSub4Impl12timerExpiredEv=0x093b3980 _ZN14CDiagParameterD1Ev=0x08fd5c18 _ZdlPv=0x0807e414 */
 #include "CRBDiagIOSub.h"
 #include "diagConvert.h"
 

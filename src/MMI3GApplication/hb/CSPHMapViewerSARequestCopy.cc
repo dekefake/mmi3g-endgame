@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN22CSPHMapViewerSARequestC1ERKS_=0x090587f8 _ZN14ScreenViewPortC1ERKS_=0x09052bc0 _ZN11MapPositionC1ERKS_=0x09052bde _ZN14ScreenPositionC1ERKS_=0x0856026a _ZN11MapLocationC1ERKS_=0x0856a454 _ZN21ScreenViewportSettingC1ERKS_=0x090586cc _ZN18MapViewportSettingC1ERKS_=0x090586e8 _ZN18OrientationSettingC1ERKS_=0x0905871c _ZN15ViewportCornersC1ERKS_=0x09058738 _ZN14LocationTargetC1ERKS_=0x09058768 _ZN12ViewLocationC1ERKS_=0x0905877c _ZN11VisiblePoisC1ERKS_=0x090587b4 _ZN14DistanceStringC1ERKS_=0x090587c8 _ZN12FlagSettingsC1ERKS_=0x090587dc __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN22CSPHMapViewerSARequestC1ERKS_=0x090587f8 _ZN14ScreenViewPortC1ERKS_=0x09052bc0 _ZN11MapPositionC1ERKS_=0x09052bde _ZN14ScreenPositionC1ERKS_=0x0856026a _ZN21ScreenViewportSettingC1ERKS_=0x090586cc _ZN18MapViewportSettingC1ERKS_=0x090586e8 _ZN18OrientationSettingC1ERKS_=0x0905871c _ZN15ViewportCornersC1ERKS_=0x09058738 _ZN14LocationTargetC1ERKS_=0x09058768 _ZN12ViewLocationC1ERKS_=0x0905877c _ZN11VisiblePoisC1ERKS_=0x090587b4 _ZN14DistanceStringC1ERKS_=0x090587c8 _ZN12FlagSettingsC1ERKS_=0x090587dc __movstrSI12_i4=0x0804d180 */
 #include "CHBString.h"
 
 struct ScreenViewPort {

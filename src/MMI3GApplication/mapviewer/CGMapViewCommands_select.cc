@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CGMapViewValuesC1Ev=0x08d2e414 _ZN15CGMapViewValuesD1Ev=0x08d2c184 _ZN9CHBStringC1ERKS_=0x08078b38 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CGMapViewValuesC1Ev=0x08d2e414 _ZN15CGMapViewValuesD1Ev=0x08d2c184 */
 #pragma interface
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGMapViewCommands.h"

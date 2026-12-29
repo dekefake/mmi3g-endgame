@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN20CAudioManagementBaseC2Ev=0x08f8e4ac _ZN20CAudioManagementBaseD2Ev=0x08f8e4c8 _ZN19CMediaStateListenerC2Ev=0x080b44a4 _ZN18CMediaPlayerClientC2Ev=0x08391a80 _ZN18CMediaPlayerClientD2Ev=0x08391aa4 _ZN16CAudioMediumListC1Ev=0x085d4314 _ZN13CMediaFileMapC1Ev=0x085d72dc _ZN15CMediaFolderMapC1Ev=0x085d7370 _ZTV24CGAudioManagementDevCtrl=0x0958c154 _ZN24CGAudioManagementDevCtrlC1Ev=0x085d7388 */
+/* asmtree-syms: _ZN20CAudioManagementBaseC2Ev=0x08f8e4ac _ZN19CMediaStateListenerC2Ev=0x080b44a4 _ZN18CMediaPlayerClientC2Ev=0x08391a80 _ZN16CAudioMediumListC1Ev=0x085d4314 _ZN13CMediaFileMapC1Ev=0x085d72dc _ZN15CMediaFolderMapC1Ev=0x085d7370 _ZTV24CGAudioManagementDevCtrl=0x0958c154 _ZN24CGAudioManagementDevCtrlC1Ev=0x085d7388 */
 #pragma interface
 
 class CGAudioManagementDevCtrl;

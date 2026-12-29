@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZN16CHBEventReceiverD2Ev=0x0804ddcc _ZTV21CSGDriveHandlerClient=0x0807b298 _ZN21CSGDriveHandlerClientD2Ev=0x080690ac _ZN21CSGDriveHandlerClientD1Ev=0x080690e4 _ZN22CSGDriveHandlerMessageC2EiRKS_=0x08070fb8 _ZTV23CSGDriveHandlerResponse=0x0807b2fc _ZN23CSGDriveHandlerResponseC1EiRKS_=0x080692e4 _ZN14CHBStubMessageC2EiRKS_=0x08070fb8 */
+/* asmtree-syms: _ZN16CHBEventReceiverD2Ev=0x0804ddcc _ZTV21CSGDriveHandlerClient=0x0807b298 _ZN21CSGDriveHandlerClientD2Ev=0x080690ac _ZN21CSGDriveHandlerClientD1Ev=0x080690e4 _ZTV23CSGDriveHandlerResponse=0x0807b2fc _ZN23CSGDriveHandlerResponseC1EiRKS_=0x080692e4 _ZN14CHBStubMessageC2EiRKS_=0x08070fb8 */
 class CHBEventReceiver {
 public:
     virtual ~CHBEventReceiver();

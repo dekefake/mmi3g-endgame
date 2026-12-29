@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _FSin=0x0804a10c sqrtf=0x08049788 tanf=0x0804c5b0 atanf=0x0804c984 fprintf=0x0804a7f0 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 _ZN8CGAGLQnx11makeCurrentEP12CGSurfaceQnx=0x08d08be4 _ZN9CGAGLBase5clearEv=0x08d0e050 */
+/* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _FSin=0x0804a10c sqrtf=0x08049788 tanf=0x0804c5b0 atanf=0x0804c984 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 _ZN8CGAGLQnx11makeCurrentEP12CGSurfaceQnx=0x08d08be4 _ZN9CGAGLBase5clearEv=0x08d0e050 */
 #include "CG3DRenderer.h"
 #include "CGAGLQnx.h"
 #include "CG3DBrunnelMgr.h"

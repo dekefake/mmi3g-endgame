@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN12CTVEventInfoC1Ev=0x084748e0 _ZN10CTVStationC1Ev=0x08474750 _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN11CTVTeletextC1Ev=0x08475474 _ZN8CTVEventC1Ev=0x084748c8 _ZN11CTVEpgEventC1Ev=0x08474738 _ZN13CTVEpgDetailsC1Ev=0x08474994 _ZN11CTVPageListC1Ev=0x0806244c _ZN11CTVPageListD1Ev=0x080624a4 memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN12CTVEventInfoC1Ev=0x084748e0 _ZN10CTVStationC1Ev=0x08474750 _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN11CTVTeletextC1Ev=0x08475474 _ZN8CTVEventC1Ev=0x084748c8 _ZN11CTVEpgEventC1Ev=0x08474738 _ZN13CTVEpgDetailsC1Ev=0x08474994 _ZN11CTVPageListC1Ev=0x0806244c memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
 #include "CTVHI01Types.h"
 
 extern const char emptyText[] __asm__("s_0951dda4");

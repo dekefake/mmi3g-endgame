@@ -3,7 +3,6 @@
 
 #include "swdl/CASWDLMetaInfo.hpp"
 #include "swdl/CSwdlLock.hpp"
-#include "swdl/SwdlAssert.hpp"
 
 extern Int32 metaInfoLine;
 

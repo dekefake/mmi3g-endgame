@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 */
 struct gf_pal {
     char pad0[32];
     unsigned char color[4];

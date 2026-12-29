@@ -4,208 +4,6 @@ Working notes for the io-media-nvidia whole link (`PLAN.md`): build facts and th
 is C/C++; no function comes from the firmware file.
 The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 
-The drafts in `park/` hold the best variant of a greedy sweep (`*const` per pointer parameter, `__builtin_expect`
-per test, `NV_FAILED` for `< 0` tests, `int` for `void` callees, `long` per `int` field, 16 `-f` flags, repeated
-while the count drops), so a draft's cflags may carry a `-fno-*` that only lowered its count. An
-`__asm__ ("" : "+r" (x));` line in a draft is a laundering-sweep result too; the m4 sweep left these counts, newer
-than the entries below: `nv_ts_open.cc` 83, `nv_rm_mmap.cc` 95,
-`nv_h264_cabac_coef.cc` 71, `mp4_track_add_udta.cc` 76, `nvma_ring_wait.cc` 39,
-`nv_h264_mb_nbr_frame.cc` 90, `nv_h264_nbr_a.cc` 120, `nv_h264_nbr_b.cc` 139, `nv_ats_error.cc` 123. A swap and
-flag sweep after it moved none of the first four. h4 ran the greedy laundering sweep (to convergence) and a
-`volatile`-parameter sweep over the high-range drafts, then laundering of each parameter at entry and a round
-that drops one added asm line or adds/drops one `__builtin_expect` (both alternated with the greedy sweep):
-`nv_ps_stream_mpeg1_header.cc` 165, `nv_h264_cabac_cbf_cac.cc` 152,
-`nv_fs_file_seek.cc` 143, `nvrm_control.cc` 258/183, `nv_nav_spu.cc` 109, `nvma_subpic_upload.cc` 100,
-`nv_h264_cabac_cbf_luma.cc` 187, `nv_h264_mb_motion.cc` 167, `nv_ts_packet_parse.cc` 232, `nv_h264_nbr_c.cc` 348,
-`nv_netdir_enum.cc` 373, `nv_ps_src_put.cc` 385, `nv_h264dec_pool_alloc.cc` 413,
-`nv_dir_next_entry.cc` 422, `nv_sprm_proxy_gprm_set.cc` 518, `nv_gdc_frame_i16.cc` 572,
-and 1-10 fewer in
-nineteen others; a swap sweep in between (no call statement moved) took `nv_gdc_frame_i16.cc` from 586. A
-`"+m"` laundering forces the variable into a frame slot: `nv_nav_spu.cc` 109 has an 8-byte frame where the original
-has 4 (`n` spilled, `e` in a register; with only `n` laundered it is 122). The store-across-call audit flags most of these drafts, but nearly all flagged tokens are stack-slot offsets shifted by a different frame
-layout, not stores on the other side of a call.
-b33 ran a greedy source-mutation sweep (`out/wip/unpark-iom-b33/mut.py`: `if`/`else` and early-return arm swaps
-with the expect inverted, loops tested at the bottom behind `goto`, an asm use of each local after each statement,
-adjacent non-call statement swaps, declarations hoisted to the top, expects added or dropped, asm lines dropped;
-three rounds) over the 19 drafts under 40. Besides matching `nv_dev_fwd13.cc` it moved `nvdec_base2_close.cc` 14
-to 9, `nv_sei_mcts.cc` 32 to 30 and `nv_navctx_ifo_load.cc` 62 to 60 (asm uses, now in the drafts); the other
-sixteen stay at their counts below.
-m8 rescored the 41-150 slice over every `R` range (`out/wip/unpark-iom-m8/score.py`: `nv_bits_get.cc` is 96, not 44,
-`nv_ats_locate.cc` 339, `nvma_tv_mode_fit.cc` 142; the others within a few) and ran the b33 sweep over it with
-per-field `int`/`long`/`unsigned` swaps, `"=z"` dummies and `else v = init` arms added (three rounds). Besides
-matching two, the drafts now hold: `nvma_open.cc` 18, `nv_spu_render_ent.cc` 40, `nv_ts_open.cc` 56,
-`nv_rm_map_region.cc` 63, `dsp_ti_read.cc` 45, `nvma_vip_capture.cc` 74, `nv_sprm_proxy_exec.cc` 75,
-`nv_h264p_luma_nbr.cc` 92, `nv_ts_restart.cc` 99, `nv_spu_pes_header.cc` 112, `nvma_dma_download.cc` 118,
-`nvma_tv_mode_fit.cc` 133, and 1-9 fewer in thirty-eight others.
-
-b34 extended that sweep (`out/wip/unpark-iom-b34/mut2.py`: `int`/`long`/`unsigned` per struct field, a `"=z"`
-dummy before and after each statement, a `"=r"` dummy before each local's store, r8-r14 pins per constant
-after the last call before its first use, an operand copy into a local before nested tests, two tests with one
-body merged with `||`, `case N: default:`, an initialiser moved into an `else`, dropped or added `-fno-*` flags),
-scored every `R` range of the `.bodies` entry (no cold block was unscored; `nv_navctx_ifo_load.cc` is 22 per
-copy over its ranges, `nv_h264p_mbpart.cc` 14), and ran it greedily and
-as a beam (three variants per round, deduplicated by their asm). It matched nothing; `nv_sei_mcts.cc` went 30
-to 20 (an r13-pinned zero for `bits` and `i`), `nv_dvd_vinfo.cc` 23 to 19, `nv_navctx_ifo_load.cc` 44 to 42 (both copies),
-`nv_vp1_dxva2_end.cc` 25 to 24 (`"=z"`/`"=r"` dummies) and `nv_dmx_idx_merge.cc` 36 to 35 (now in the drafts).
-b35 worked the eight closest by hand. `nv_vp1_dxva2_open.cc` went 9 to 2 (pinned vptr calls and an r0 tie, below).
-`__attribute__((nothrow))` on each callee and on all of them changes nothing in the seven drafts without a
-cleanup and makes `conn_cache_get.cc` worse (139-269). b34's sweep rerun on the new vp1 draft found nothing.
-b36 matched `cbuffers_heap_get.cc` and took `nv_pgci_pgc_offset.cc` to 6; vp1 open, PS stream audio, qwords, VIP next
-and the base2 close stay (notes per entry).
-b38 matched `nv_fifo_open.cc` (failure tests merged into one expected-false `||`, C-BYTE-MATCH.md) and took
-`nvdec_base2_close.cc` to 3 the same way. Every combination of none/0/1 `__builtin_expect` per `if` (one test at
-a time where a draft has more than six; `out/wip/unpark-iom-b38/expsweep.py`) moved none of `nv_asf_parser_qwords.cc`
-(10), `nv_gr_init.cc` (21), `nv_vp1_dxva2_end.cc` (23), `nv_h264_reflist_reorder_list.cc` (25),
-`nv_pgci_pgc_offset.cc` (6), `nv_ps_stream_audio.cc` (5), `nvma_vip_next.cc` (9), `nv_dmx_idx_merge.cc` (35),
-`nv_vp1_dxva2_open.cc` (2) or `conn_cache_get.cc` (5).
-
-h6 rescored the high-range drafts over the original's whole span (function start to the last `.bodies` range
-before the next function): eleven objects are shorter than the original's code, so objmatch never scored its tail
-(`nvma_surface_blit.cc` by 76 bytes, `nv_h264_dblk_frame.cc` 60,
-`nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_h264p_residual_block.cc`
-28, `nv_cmdq_open.cc` 16, `nv_h264_implicit_wp.cc` 12, `nv_sprm_proxy_gprm_set.cc` 10, `nv_render_mgr_output.cc`
-10). It then ran b33's sweep plus struct-field and local type swaps (int/long/unsigned/`char *`, char and short
-signedness), a `"=z"` dummy after each statement and before each return, `else v = K` for an initialiser, a
-`__typeof__` copy of one operand in one arm, `||`/`&&` merges and splits and `case N: default:` merges
-(`out/wip/unpark-iom-h6/mut2.py`), greedy and then with plateau steps (equal or up to 4 worse, a new object each
-step), over the 30 closest drafts, then dropped each extra `-f` flag. New counts (whole span; the drafts carry the
-results): `nv_vplay_span.cc` 44, `nv_h264_cabac_cbf_cac.cc` 116, `nv_h264p_slice_data.cc` 118,
-`nvti_atapi_command.cc` 127, `nv_sei_film_grain_get.cc` 136, `nv_dir_first_entry.cc` 137, `nv_sprm_proxy_link.cc`
-144, `nv_h264_dpb_store.cc` 149, `nv_spu_set_rect.cc` 151, `nv_cmdq_open.cc` 169, `nv_error_log.cc` 172,
-`nv_h264_cabac_cbf_luma.cc` 177 (without `-fno-force-mem`), `nvrm_control.cc` 243/165, `nv_nav_spu.cc` 90,
-`nvma_subpic_upload.cc` 97, `nvma_rgb_surf_io.cc` 64/62, `nv_dev_fwd3.cc` 131 (without `-fno-strict-aliasing`),
-and 1-3 fewer in four others. `nv_mpa_src_start.cc`, `nv_ts_put_audio.cc` (2), `nv_ps_stream_parse.cc` (18),
-`nv_ps_stream_mpeg1_header.cc`, `nv_h264_mb_motion.cc`, `nv_src_g_seek.cc`,
-`nv_mpa_hdr_parse.cc` and `nv_dmx_src_process.cc` did not move. Most gains are `"=z"` dummies, asm uses and arm
-swaps; of the new shapes only `nv_cmdq_open.cc`'s took any (a `__typeof__` copy of `n` in the scope ctor's arm, 201
-to 195, and `long x100`, 171 to 169), and no `else` initialiser, `||` merge or `case` merge lowered a count.
-
-h7 matched `nv_mpa_src_start.cc` by hand (store order and per-store cast types; see its entry), then extended h6's
-sweep (`out/wip/unpark-iom-h7/mut3.py`: `nothrow` per called prototype, `volatile` toggled per struct field, an
-r8-r14 hard-register copy per pointer parameter, an r0-r14 pinned register per `x = K;` constant) and ran it with
-plateau steps over the 30 closest drafts, then again over the 13 closest. New counts (in the drafts):
-`nv_h264_dpb_store.cc` 119 (a `volatile` `count` and pinned `ref_t` constants), `nv_h264_mb_motion.cc` 157,
-`nvti_atapi_command.cc` 120, `nv_sei_film_grain_get.cc` 135; `nv_ts_put_audio.cc` (2), `nv_ps_stream_parse.cc`
-(18), `nv_vplay_span.cc` (44) and the rest did not move.
-
-m9 ran m8's sweep over the 41-150 slice with plateau steps (equal or up to 4 worse, a new object each step; scripts
-in `out/wip/unpark-iom-m9/`: `mut9.py`, `sw9.py`) and new mutations: `__attribute__((nothrow))`/`throw()` per
-callee and function-pointer member and on all at once, a hard-register copy of a pointer before one field access,
-a hard-register declaration of each asm-used local, a hard-register constant after each call or right before its
-statement, a member offset as a hard-register `(int)&((T *)0)->f` before one access, and `((int *)&x)[1]` for
-`x >> 32`; then it dropped each extra `-f` flag once more. Besides matching two, the drafts now hold:
-`mp4_stream_info.cc` 20, `nv_udf_vds.cc` 33 (without `-fno-strict-aliasing`),
-`nv_spu_render_ent.cc` 34, `nv_dev_fwd27.cc` 36, `nv_dev_fwd29.cc` 29, `dsp_ti_read.cc` 42, `nv_ipc_switch_source.cc`
-57, `nv_rm_map_region.cc` 57, `nvma_vmix_hw_init.cc` 61, `nv_sprm_proxy_exec.cc` 62, `nv_mpa_src_speed.cc` 74,
-`nv_dvd_vinfo.cc` 91, `nv_ts_restart.cc` 97 (without `-fno-regmove`),
-`nv_spu_pes_header.cc` 98, and 1-17 fewer in twenty others. `throw()` on every callee took `nv_dev_fwd27.cc` from
-59; the other large gains are the hard-register shapes. `nvma_open.cc` 17, `nvma_ring_term.cc` 23, `nv_ps_parser.cc` 34, `nvma_rm_sync.c` 37
-and `nv_ats_speed.cc` 41 did not move (twelve rounds; their entries below).
-
-h8 replayed regrename's picks (`out/wip/unpark-iom-h8/rnpsp.py`) and matched `nv_ps_stream_parse.cc` and
-`nv_ps_stream_mpeg1_header.cc` with rotated `while` loops (C-BYTE-MATCH.md). Its sweep
-(`out/wip/unpark-iom-h8/sweep4.py`, mut4.py: h7's mutations plus `storety.py`, a cast type per store and swaps of
-adjacent stores to one base in runs of three or more) walked the 30 closest drafts for 60 steps with plateau
-moves up to 4 above the best, never revisiting an object and backing off to kept states. New counts (in the
-drafts): `nv_mpa_src_process.cc` 126, `nvma_rgb_surf_io.cc` 117,
-`nv_src_g_seek.cc` 182, `nv_ps_stream_parse_direct.cc` 164, `nv_cmdq_open.cc` 164, `nv_h264_implicit_wp.cc`
-142, `nv_fs_file_seek.cc` 138, `nvti_atapi_command.cc` 119; the other twenty did not move.
-An exhaustive store sweep after it (`stfull.py`: every order within same-base groups times every per-store cast
-type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
-`volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
-`nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
-`nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
-h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
-replay over any draft (`out/wip/unpark-iom-h9/rno.py SRC FN`): it reads the `.26.flow2` RTL and the `.28.rnreg`
-chains, replays the picks (it reproduces the draft's own picks exactly for single-function files), takes the
-original's register per chain through the `-dp` insn uids and classifies each differing chain as busy (the
-original's register is live there in ours: a pre-rename difference), tick (free but older-ticked in ours: an
-order or earlier-pick difference) or not renamed. `--orders` tries every single-block move, `--skip` every
-dropped chain, `--vb N,M` prints candidates and ticks per chain. On the slice nearly every first differing chain
-is a pre-rename (local-alloc or reload) difference, not a block order: no single-block move takes more than 4 of
-39 differing chains off `nv_mpa_src_process.cc` or 23 of 51 off `nv_h264p_slice_data.cc`.
-
-m10 audited the slice's drafts for sweep results that change what the code does: a pin sharing a register with a
-live pinned local (`mp4_stream_info.cc` returned `out` through `err`'s r7, `nv_dvd_vinfo.cc` stored through a
-constant in `v`'s r5, `nvma_ring_wait.cc` clobbered `put`), an initialiser moved into an `else` after a test that
-reads it (`dsp_ti_read.cc`'s `remain`), and an early statement-order sweep that moved calls
-(`nv_spu_pes_header.cc` read its start code bytes out of order, `nvma_dma_download.cc` pushed three words reversed,
-`nv_h264_ctx_set_pic.cc` released a cleared pointer, `nv_h264_reflist_b_field.cc`, `nv_ps_stream_flush.cc` and
-`nvma_tv_mode_fit.cc` called in another order). The drafts now hold the honest code: `mp4_stream_info.cc` 39,
-`nv_dvd_vinfo.cc` 28/99, `nvma_ring_wait.cc` 39, `dsp_ti_read.cc` 34/53, `nv_spu_pes_header.cc` 125,
-`nvma_dma_download.cc` 151, `nv_h264_ctx_set_pic.cc` 93, `nv_h264_reflist_b_field.cc` 94 (the firmware's first
-`fields` call takes the 0x308 list), `nv_ps_stream_flush.cc` 77, `nvma_tv_mode_fit.cc` 135. `nv_dev_fwd27.cc`'s
-36 and `nv_dev_fwd29.cc`'s 40 had a callee made nothrow where the original stores a call-site index before the
-call (honest forms 59 and 70).
-m10's sweep (`out/wip/unpark-iom-m10/`: `mut10.py`, `sw10.py`) adds a packed enum per byte-field store (C;
-`-fshort-enums` in C++; `bool` is 4 bytes in this compiler, so no `_Bool` casts), a pointer view per local
-array or struct store and the reverse, a drop pass over every asm line, pin and `volatile` (singly and in pairs),
-and an `if` arm moved behind a label after the function's `return` (`goto`); it rejects a pin to a register
-another pinned local holds. Two plateau runs over the 42 closest drafts moved `nv_ps_parser.cc` 34 to 33,
-`nv_seg_range.cc` 45 to 40, `mp4_stream_info.cc` 39 to 27, `nv_spu_render_ent.cc` 34 to 33 (packed enum on the
-`used` store) and `dsp_ti_read.cc` to 34/44.
-m11 (`out/wip/unpark-iom-m11/`: `mut11.py`, `sw11.py`) adds merged-`||` failure tests, loop rotation and
-unrotation, `||` splits and `else if` swaps to m10's sweep; over the 40 closest drafts it found nothing. Hand
-rewrites from the regrename dump moved `nv_seg_range.cc` 40 to 19, `nv_ats_speed.cc` 41 to 9, `nv_dev_fwd27.cc`
-59 to 26, `nv_dev_fwd29.cc` 70 to 34 and `nv_spu_render_ent.cc` 33 to 32, all without nothrow or shared pins.
-`nv_ps_parser.cc`'s 33 had pins computing `c + c` in r1; the honest draft is 34. `nvma_open.cc` 17 (the heads arm
-after the copy keeps allocation only as `goto alloc` and reschedules the copy, 65; moved arms 118-120),
-`nvma_ring_term.cc` 23 (goto, expect and next forms 99), `mp4_stream_info.cc` 27 (case orders 50-84),
-`nv_gdc_mem.cc` 29 (a `size` local for the zero stores 32-38; the original keeps size 0 in r10 through cse),
-and `nv_crc_init.cc` 38 (the original copies the mask r9 to r8 and loads 0xff into r9; local mask forms
-47-50) did not move.
-
-b39 replayed regrename exactly (`out/wip/unpark-iom-b39/rnsim.py` over the `-da` `.flow2` RTL, C-BYTE-MATCH.md)
-and matched `nv_asf_parser_qwords.cc` and `nvdec_base2_data.cc` (was `nvdec_base2_close.cc`): in both, a copy
-that cprop later deletes took a rename tick the original never made. Of the rest, VP1 open, PS stream audio,
-decode_c alloc and GR init differ in rename picks, and no single or double block move fits them;
-the others differ in schedule or layout, which the replay doesn't model. A sweep toggling each callee's and virtual's return type between
-`int` and `void` moved none of the eleven left (notes per entry).
-m12 ran b39's `diag.sh` over the fifteen closest drafts of the 41-150 slice (scripts in
-`out/wip/unpark-iom-m12/`). Only `nv_ats_speed.cc` (matched) and `nvma_ring_term.cc` (23 to 17) were pure
-rename-order cases; `nv_seg_range.cc`'s and `nv_crc_init.cc`'s first differences are greg, and for
-`nvma_open.cc`, `mp4_stream_info.cc`, `nv_gdc_mem.cc`, `nv_spu_render_ent.cc`, `nv_ps_parser.cc` and
-`nvma_rm_sync.c` no single block move, drop, force or injected tick fits the picks; `nv_dev_fwd27.cc`,
-`nv_dev_fwd29.cc`, `nv_udf_vds.cc`, `dsp_ti_read.cc` and `nv_h264_cavlc_vlc.cc` (since matched) already have every pick right, so
-what is left there is allocation and schedule. The `void` audit over the slice's unused `int` results (each callee
-and all at once) moved `nvma_dma_download.cc` 151 to 142 and `nv_h264_ctx_set_pic.cc` 93 to 91, both callees
-`void` in their matched sources; `void` for `nvma_ring_reserve` (matched as `void`) is 64 in the ring term draft,
-which keeps `int`. The one always-inline helper (`nv_ps_demux_open.cc`'s `Init`) written out in the caller is
-194 against 122.
-m13 counted the rounds per entry of the 41-150 slice from the sweep job lists in `out/wip/unpark-iom-m*/`: m3, m5,
-m6 (a flag sweep), m8 and m9 scored every draft of the slice, m10 and m11 the 40-42 closest, m12 fifteen. Every
-entry still parked had 5 or more, so all of them are now hard-parked and the slice has no regular entries left.
-hp10 (`out/wip/unpark-hp10/mut10.py`) swept signedness per type (`int`/`unsigned`, `char`/`unsigned char`), an enum
-per `int` field (own alias set), commutative operand swaps, swapped declarators (`a = x, b = y`), loop counters
-hoisted to the function top and single `-f` flags over `nvma_open.cc` (17), `nvma_ring_term.cc` (17),
-`nv_dev_fwd27.cc` (26), `mp4_stream_info.cc` (27), `nv_gdc_mem.cc` (29), `nv_spu_render_ent.cc` (32),
-`nv_udf_vds.cc` (33), `nv_dev_fwd29.cc` (34) and `nvma_rm_sync.c` (37), greedy and with plateau steps: none moved.
-
-h11 matched `nv_dir_first_entry.cc` and `nv_dir_next_entry.cc` (a loop shape, C-BYTE-MATCH.md). The scorers'
-span ends at the last `.bodies` range, and `.bodies` leaves out SjLj landing pads and dispatch code placed after
-a function's literal pool: `GetFirstEntry`'s "420 extra bytes" were those (0x822e8bc-0x822ea60, unlisted in the
-original), not extra code of ours. Compare the whole gap to the next function before chasing a size difference.
-h12 counted rounds per entry of the high-range slice from the h-round job lists in `out/wip/unpark-iom-h*/`: h2
-(`targets.txt`) and h4 (the intro above) swept every draft, h6, h7, h8 and h10 the 30-41 closest, plus the rounds
-named in the entries and in the h1, h3 and h5 commits; 58 entries had 3 or more and are now hard-parked. Of the
-other thirteen, five more are hard-parked after h12's tries; `unc_path_resolve.cc`, `nv_ps_demux_ctor.cc`,
-`nv_netdir_enum.cc`, `nv_h264dec_pool_alloc.cc`, `nv_video_ipc_thread_ctor.cc`, `nv_h264_nbr_abc.cc`
-are left for a regular round. Several drafts are shorter or longer than the original's whole span, so h12 scored with an alignment-robust
-instruction diff (`out/wip/unpark-iom-h12/ld.py SRC FN [-n] [-s]`, difflib over the whole gap) next to `sc.py`.
-
-hp6 matched `nv_seg_range.cc` and `nv_crc_init.cc` (greg order from block frequency and from hoisted invariants,
-C-BYTE-MATCH.md). Its sweep (`out/wip/unpark-hp6/lev.py SRC FN OUT`: `__builtin_expect` 0/1 on each whole test and
-on each operand of a top-level `||`/`&&`, and `int`/`long` per field, parameter and local, greedy) moved none of
-`nvma_open.cc`, `nvma_ring_term.cc`, `mp4_stream_info.cc`, `nv_spu_render_ent.cc`, `nv_udf_vds.cc`,
-`nv_dev_fwd29.cc`, `nv_ps_parser.cc`, `nvma_rm_sync.c`, `nv_dev_fwd27.cc`, `nv_vplay_find.cc` or `nv_gdc_mem.cc`.
-hp33 matched `nv_bbits_get.cc` (a hand loop fix, then `"+r"` launders as greg bumps, C-BYTE-MATCH.md). hp24's
-greedy launder sweep (`out/wip/unpark-hp33/lsweep.py`) and every pair of single launders (`lpair.py`) moved none of
-`nvma_open.cc`, `nvma_ring_term.cc`, `nv_gdc_mem.cc`, `mp4_stream_info.cc`, `nvma_rm_sync.c`,
-`nv_spu_render_ent.cc`, `nv_udf_vds.cc`, `nv_vplay_find.cc`, `nv_dev_fwd27.cc` or `nv_dev_fwd29.cc`. The masked
-twin search (`MASKREG=1 TH=0.5`) ranks no matched function above 0.52 for any of them except the forwarders' own
-family (`nv_dev_fwd29.cc`: `FUN_0818abc0` 0.93, asm, whose main block is the same code; `nv_dev_fwd27.cc`: the
-known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83).
-
 ## Code shared with other binaries
 
 - `NvSpy` (efs-system `/usr/sbin`, QNX GCC 3.3.5, unstripped) has the NVIDIA common code byte for byte: about 640
@@ -254,8 +52,7 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   comment on top of `-m4 -ml -O2 -fno-delayed-branch`, compiler `$GCC_3_3_QNX` unless `-gcc=2.95`/`-gcc=3.4`. Flags
   in the cobjects line replace the comment's (`.section=` words don't), so a lone `-linkonce=` goes in the comment. Data in a
   span of `layout/io-media-nvidia.stock` is reached through `__asm__("d_<address>")`.
-- Data at an export's address (`layout/io-media-nvidia.link`) goes by the export name, also in `asmtree-syms:`
-  for `first.sh`; a `d_<address>` name there fails the link with an undefined reference.
+- Data at an export's address (`layout/io-media-nvidia.link`) goes by the export name, also in `asmtree-syms:`; a `d_<address>` name there fails the link with an undefined reference.
 - The C++ from the NEDL unit (~0x8096720) on is QNX's shipped GCC 3.3.5 (`-gcc=q3.3 -O2 -fomit-frame-pointer
   -frename-registers`). `-gcc=q3.3` is `$GCC_3_3_QNX`, which gives the shipped `cc1`'s code for every unit (WHOLE-BINARY.md);
   `.cc` goes in as C++ (QNX's
@@ -264,7 +61,7 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   -fno-delayed-branch` and defines.
 - SjLj C++ compiles to the right shape under `-gcc=q3.3`, and its `.gcc_except_table` LSDA is byte-identical; the
   cobjects line places it with `ADDR FILE.cc .gcc_except_table=<LSDA address>` (the literal stored next to
-  `__gxx_personality_sj0`). `first.sh`/`match.py` don't link that section, so they show the LSDA literal as junk
+  `__gxx_personality_sj0`). `match.py` doesn't link that section, so it shows the LSDA literal as junk
   (the only `*` lines); check the LSDA by comparing the object's `.gcc_except_table` bytes with the firmware (data
   file offset = addr - 0x082c41e4 + 0x2831e2). asmtree-syms needs `__gxx_personality_sj0=0x08045c24` and the
   `_Unwind_SjLj_*` exports.
@@ -313,7 +110,7 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   `NvStr3List` Add/Remove/Find (`nv_str3_list_*.cc`) compare keys with `==` on an inline
   `char_traits<unsigned short>::compare` specialization and call the item getters as members.
 
-## Parked
+## Source shapes
 
 - WMS (2.95 `-O2`): a shared `goto fail` vs an inline `return <err>;` per error block changes loop-invariant and CSE
   register choices, not only block layout; error-first blocks with their own unlock let cross-jumping merge arms the
@@ -354,18 +151,6 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   The this-adjust and vcall thunks after 0x80d3d60 and 0x80d4980 need the real hierarchy with virtual bases.
 - MPEG configure (`mpgdec_configure.cc`): the interlace `switch` needs explicit cases 0, 1 and default, and the sink
   test `__builtin_expect(p->sink != 0, 0)`, which puts `m` in r9 ahead of `r`.
-- The parked entries from here to the end of this section also went through a greedy search, up to four steps of
-  one change each: `__builtin_expect(..., 0/1)` on each `if`/`while` condition and on each `&&`/`||` operand,
-  `T *const` on each pointer parameter, and one of `-fno-regmove`, `-fno-gcse`, `-f[no-]strict-aliasing`,
-  `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`, `-fno-rerun-cse-after-loop`, `-fno-if-conversion`,
-  `-fno-crossjumping`, `-fno-reorder-blocks`, `-fno-rename-registers`, `-fno-optimize-sibling-calls`,
-  `-fno-loop-optimize`, `-fno-force-mem` or `-fno-schedule-insns2`. Partial gains, in differing lines: CSS open
-  `-fno-gcse` plus expect 0 on the `Open` failure (117 to 46), ASF index build expect 0 on `!entries` (82 to 56), DVD
-  sector read expect 1 on the `Command` failure (90 to 53), H.264 SetParam expect 1 on `!dec` plus `-fno-regmove`
-  (97 to 64), AVI index seek `-fno-loop-optimize` (120 to 72), source G seek expect 0 on `!s->x328` (296 to 206),
-  avcC builder expect 1 on the last `if (err)` (37 to 25), reader read-prev expect 1 on `*flags & 1` (149 to 116),
-  MPA find end expect 0 on `s->dur < s->hdr.x1c` (74 to 67), MPA start `*const s` (14 to 10), ASF ReadStream
-  `*const o` (20 to 16), region check expect 1 on the final test (15 to 13).
 - WMA configure (`wmadec_configure.cc`): `__restrict__` short copies as in `lpcmdec_configure.cc` (x8 plain, x14
   through a restrict destination, then x12 through restrict source and destination), with `x8` in an anonymous
   union so its store comes before the x12 load.
@@ -427,18 +212,6 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   sub-struct; an r0-indexed field sharing one offset constant for load and store was reached through an inline taking
   `T **`; `if (t != A) { if (__builtin_expect(t != B, 0)) return err; v = ...; } else v = ...;` gives an out-of-line
   block plus shared store; merging conditions into one `||` gives a shared `mov #0,r0` exit.
-- Swept over the q3.3 drafts from `FUN_0809a6a0` to `FUN_080e6740` (not the NEDL ctor or the probe): a greedy
-  `may_alias` sweep (one field at a time, stacked) moved only video configure (now in C) and by one halfword the
-  capture interface (`nv_mode::a`), frame done (`x218`) and port alloc (`grab`), not kept. Duplicating one store
-  statement in place (count shift for cse's 1000-insn flush, which matched `CMediaAudioBase`) over the ctors, frame
-  done, render frame, worker idle, the probe, cdda open and the metadata get changes nothing. `-f[no-]strict-aliasing`
-  leaves the 2.95 drafts as they are.
-- A pair-move sweep (every block of every draft above from `FUN_08083f20` on, window 6, the capture functions per
-  function under `-ffunction-sections`) moved only video configure and capture start (both now in C) by moves that keep
-  the original's order; the other gains reorder calls against the asm (render frame, worker idle 397, capture
-  `cbc0`/`cc60`/`ce60`) or the frame (NEDL ctor). Cdda open, the PES parsers, port alloc (now in C), event
-  routes (now in C), frame done and the probe (1221, moves across the switch) don't move. For frame done `fill`
-  set by an `if`/`else` or a ternary gives 425 or more.
 - TS open (`nv_ts_open.cc`, `FUN_080e9260`): `-fno-strict-aliasing` (as in `nv_ts_src_probe.cc` and `nv_ts_seek.cc`),
   `NV_FAILED` on every test, `last = first + (size - first) / 188 * 188 - 188`, and `unsigned long long lim;` assigned
   in both arms of `if (s->i.last - s->i.first > 0x1cafc0) lim = s->i.last - 0x1cafc0; else lim = s->i.first;` (zero
@@ -778,32 +551,6 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   boundary and the commonest locals (greedy, up to five insertions) it matched `mp4_open.cc`, `mp4_track_map_time.cc`,
   `nv_h264_mb_start.cc`, `nvma_layer_surf_poll.cc`, `nv_timer_create.cc` and the ftyp/bpcc reads, and brought
   `nvma_vip_next.cc` to 9. Compiler flags (-O1/-O3/-Os and 29 `-fno-*`) don't move it.
-- Swept over the drafts from `FUN_080e9260` on: dropping each `__builtin_expect` (alone, all, all but one),
-  adding one with 0 or 1 to each `if`/`while` (start, qwords, Parse, header), and runs of empty
-  `asm volatile` at each statement (audio, idx seek, open title). Only
-  `mp4_track_dec_config.cc`, `nv_ps_stream_seq_header.cc` and `nv_ipc_zoom.cc` moved (all matched); the others
-  keep their counts.
-- Swept again over every draft from `FUN_080e9260` on (all but the AVI parser): runs of 1-8 empty `asm volatile`
-  at each statement and an r0-r14 hard-register dummy (volatile-asm set, asm use) over statement pairs up to 4-8
-  apart, then greedily stacked. Matched `nv_asf_src_put.cc`; brought `FUN_080ea0a0` to 4
-  (noted above) and the CD 0xEA command to 4. Stacked dummies halve the IOD read (145 to 92), the MPA
-  header parse (395 to 199) and the AVI chunk (248 to 94); everything else moves by a few halfwords at most.
-- A greedy `__attribute__((may_alias))` sweep (one struct field at a time, stacked) over the drafts from
-  `FUN_080e9260` on with counts up to ~85, plus qwords, Feed and Parse: only TS put audio moved (4 to 2, kept);
-  Parse went 258 to 252 with `state`, `x0e8` and `x144` (not kept), SPU output select 78 to 76. File-wide
-  `-fno-strict-aliasing` helps only the ES probe (437 to 394) and the dmx process (364 to 348), now in their drafts.
-- A pair-move sweep (two statements at a time, every pair of positions within 6-10 lines, `out/t2/pairsw.py` in the
-  unpark-iom-b10 wip) over every draft from `FUN_080e9260` on matched Init and Seek and moved these drafts (now in
-  `park/`): Flush 108 to 82, Feed 14 to 13, READ CD 126 to 92, READ(10) sector 53 to 31 and disc key 46 to 44 (both since matched), demux
-  open 84 to 80, demux seek 349 to 251, MPA header parse 394 to 199, SPU output select 78 to 69 (its `out_id` store
-  now follows the `Set` call; check that `Set` doesn't read it). A greedy `throw()` add/drop sweep over the SjLj drafts
-  only moved the MPA probe (437 to 431). No pair move, switch-arm order, `enum` field or expect placement moved
-  `nv_mpa_src_start.cc` (2), `nv_ts_put_audio.cc` (2), qwords (10), Parse (18) or GetBuffer (111); for Parse every case-group order and both `0x80000013`/success test orders were tried, and Ghidra's single
-  `nv_ps_parse_pes(p, priv)` call after the switch is 24 (the original's `not` lands in r7, ours reuses r0).
-- b29: swapping one struct field or parameter at a time to `int`, `unsigned`, `void *`, `char *`, `long` or
-  `unsigned char *` in each park draft under 40 halfwords (about 3900 variants) moved none of them.
-  Wrapping each integer literal of those drafts in turn in an r0-r7 pinned register variable (`({ register int k
-  __asm__ ("rN") = 15; k; })`, about 3700 variants) moved only the gpio set (22 to 15, then 4 by hand).
 - Duplicating each plain store once, twice or three times (cse's 1000-insn flush, C-BYTE-MATCH.md) leaves
   the dmx process, the MPA process, LayerAcquire and SetOutput at their counts.
 - Tried and not kept: mpa start (2) loses because sched2 ranks the `speed` store (class 1, data-dependent on the
@@ -823,35 +570,6 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   sequential `be >>= 8` byte stores (member or raw, either group first) are 95-129. Flush: three forms (member,
   cast, `may_alias` cast) of the four DImode stores in every order give 81 at best. Dropping the dummies takes TS
   put audio to 46 and qwords to 16.
-- Tried after the header, AC3 BSI and idx seek matched: one `__builtin_expect(c, 0/1)` per `if`/`while` over
-  every draft from `FUN_080e9260` on moved only the chunk parser (217 to 198). TS put audio: the assert's `fprintf`
-  address chain spans a call, so regrename only offers it a free call-saved register, and r11 is the only one not
-  live there (the original keeps r0, so r11 must be live in it); `throw()` or `void` on `memcpy`/`fprintf` and
-  `len` spellings don't change that. qwords: `throw()` on `Need`, `int` shift or loop locals, and a laundered or
-  r0/r2 zero are 10-66. mpa start: the order xf4, xf8, x100, xfc, speed, x104 with the reset mask gets the
-  registers but schedules xf8 before x100 (3-4); an asm use extending the `1` chain is 12-59. mp4 stream info: a laundered zero on the "neither"
-  path is 76 (CSE turns the asm's 0 input into `err`), pinned to r6 72. TS put video in the audio's member form
-  is 209.
-- Tried after the MPA find end, video IPC create and AVI chunk parse matched: TS put audio with an r1-r7 dummy
-  around `len +=` is 5-29, with an r8-r14 dummy before or after `nv_bq_get` 18-62. qwords: `Need`'s address chain
-  takes r8 (unticked) where the original has r2; r8-r13 dummy pairs across `Need` are 85 or more. set_param: the original computes
-  `this + 64` in the head and again in each predecessor of the join (PRE-like); with `-fgcse` on it is 73. A single `-f`/`-fno-` flag over every draft (none reach 0):
-  `-fno-gcse` PS src put 410 to 312 and render-mgr output 567 to 503, `-fno-cse-skip-blocks` ASF parser seek 98
-  to 82, `-fno-crossjumping` IOD read 145 to 106, `-fno-if-conversion` PES 480 to 427, `-fno-cprop-registers` TS
-  open 279 to 257, `-fforce-addr` layer acquire 469 to 428 and ASF src read 1384 to 1278, `-fno-strict-aliasing`
-  video IPC thread ctor 974 to 936; not kept in the drafts. Dropping each draft's extra flags makes every one
-  worse.
-- Tried after Deliver and ID3 matched: a call-target check over every draft from `FUN_080e9260` on finds no wrong
-  callee (the ASF src read calls `__fixsfdi` once where the original calls it twice), and adding or dropping each
-  flag a draft differs in from its matched neighbours moves none. mpa start: the speed store is data-dependent on the
-  pool `fmov` load at cost 0 (`sh_adjust_cost` lowers a PCFLOAD dependence), so the class test issues x104 first; a
-  volatile chain xf8, xfc, speed, x104 (casts) fixes the schedule, but regrename then handles the `1` chain (closed
-  at x100) after the 0xbc base chain (closed at xf8) and swaps r0/r2 (7); `1`/base pins and five shapes of the rate
-  test are 7-13. TS put audio: the last assert's `fprintf` chain crosses its own call (the call writes r0), so only
-  call-saved registers qualify, and r11 is free there in the original too: its chain was not r0 before regrename. A
-  laundered function pointer in a per-site `operator->` keeps the `REG_EQUIV` (7-8); shapes of the `bq_get` block
-  stay at 2. set_param: every combination of the two flags, both expects, `bool created` and the `i > 10` forms is
-  60 or worse. MPA header parse: `goto bad`, an ok flag or `throw 0` for the returns inside the `try` are 463-566.
 - Tried after TS process matched (a regrename tick table from `-dn`, C-BYTE-MATCH.md): TS put audio's last assert
   chain starts in r0 and stays there only while r0's tick is older than r11's (set by the `len +=` assert just
   before); ours ticks r0 with the `len +=` store chain in between. The pts value computed before `i.ob->`, an
@@ -859,45 +577,6 @@ All `.gcc_except_table` entries are emitted from source (dropped-copy tables pla
   original's first `not` takes r7, so its block is renamed after the loop body; `while (NV_SUCCEEDED(r =
   sync(p)))` renames it last but moves the other picks (21), `do`/`while` 20, expects on either unchanged. mpa
   start without `*const` is 13.
-- Tried with the regrename source (b17): TS put audio's tick reading above does not hold. The `fprintf` chain is in r0
-  before regrename (local-alloc ties the single-use address load to the call's r0 output), so it is still open at the
-  call and needs a call-saved register: r0 survives only as "no available registers" (as at the 0x80ea2e0 assert,
-  where r8-r14 are all live). For the original's r0 at the `bq_get` assert, r11 must be live there too; in ours that
-  block's live set is r8-r10, r12-r14. A `void` cast of `fprintf` with the result read from a hard-register r0 asm
-  gives a chain that dies at the call and takes r0 by tick there, but then r0 is ticked too early for the 0x80ea320
-  block (68); the `bq_get` block moved after the `memcpy` with `goto` (to the end, or into `if (0)` blocks after the
-  `memcpy`, `len +=` or `pts` lines) is 24-280, `flush`/`id` asm uses after the assert 72-114, laundered per-site
-  `operator->` copies 7-9. Parse: `count:` in an `if (0)` block at the loop top or before the `switch`, a `goto top`
-  loop, `||` on the 0x1ba/0x1b9 exits and `if (!NV_SUCCEEDED(r)) goto count` (24 variants) are 18 or worse; the
-  original's 0xbc and #67 constants both in r0 cannot come from tick order (the second would see r0 just ticked).
-- Tried in b18: a greedy one-at-a-time operand flip of every comparison (`a < b` to `b > a`, `==`/`!=` operands
-  swapped) over every draft from `FUN_080e9260` on and the NVRM, DVD-file and video-player drafts moved the video
-  player select (since matched), ASF seek (98 to 86), the index merge, the PS private dispatch, the PS put packet, the MP4
-  fill and the two big PS parser drafts by a little, nothing else. A pool check of every draft against the
-  firmware words (masked where ours has a relocation) found a wrong pool constant. TS put audio, Parse and
-  mpa start (2, 18, 2) were not retried.
-- Tried in b22: every draft from `FUN_080e9260` on with `-fno-strict-aliasing` and `-fno-delete-null-pointer-checks`
-  (alone and together). The null-check flag never helps; `-fno-strict-aliasing` moves 13 drafts by 1-12 and is kept
-  there. A prototype audit against the defining units (void/int, bool, argument count) moved only the video
-  player path drafts; the other mismatches change no code.
-- Tried in b24 over every draft from `FUN_080e9260` on: each `struct X { XVt *vt; ...}` turned into real `virtual`
-  methods (plain, and `void` where the result is unused) moved only ParseBuffered (520 to 515); a pointer local
-  before the value (`T *p = &lhs; *p = rhs;`) at every member or array store, single and greedily stacked, moved 24
-  drafts by 1-39 (largest: channel alloc 104 to 69, layer acquire 466 to 427, MPA process 253 to 226), none to 0.
-  An `__asm__ volatile ("" : : "r" (x))` after each statement for each local and parameter (single, then the best
-  twelve stacked) over every draft up to 60 halfwords moved 22: CBuffersHeap get 17 to 2, VIP next 25 to 9 (the
-  `.greedy` form), spy io 37 to 19, gr init 52 to 35 and smaller steps. All kept in `park/`; no other draft moved.
-- Tried in b25: the GCSE expression-table size (C-BYTE-MATCH.md, `cd_read10.c`) set to every odd size from 11 to
-  2x the function's own by a diagnostic cc1, over the near-misses (CBuffersHeap get, PS stream audio, qwords, VIP
-  next, both MP4 descriptor reads), channel alloc and every other draft from `FUN_080e9260` on up to 60 halfwords:
-  the PRE pseudos permute but no count moves (the nine largest permuters emit identical assembly). ddsp_c ctor,
-  conn_cache_get, PGC offset and spy io run no GCSE pass (SjLj, or too small).
-- Tried in b27 over every draft under 40 halfwords (the near-misses included): each parameter of each function made
-  `*const`/`const`, or copied into a local at the top (`int n = n0;`, which matched the reference-list adds), one at
-  a time; no count moved. The C++ near-misses compiled as C (`out/toc.py`) keep their counts, and their neighbours
-  are C++ too. CBuffersHeap get without its `out` asm use is 8 (with it 2).
-- b28 over the same drafts: the argument registers set before each call match the original's in every draft (no
-  missing callee argument), and toggling `-fno-strict-aliasing` moves no count down.
 - `FUN_0814f060` (`nvma_heap_alloc_pitched.cc`): matched cleanly without `-fno-if-conversion` by nesting the mask/send checks inside `do { ... break; } while (0)` with a single `return 0;` (so `ce2` hoists `r0 = 0` only for `kind != 2`, not the four mask/send failures) and sharing the `mem->handle`/`offset`/`id` stores after the loop (dropping `mem` from 8 to 5 refs so `id` outranks it for r12/r13).
 
 ## DSP health monitor (0x81409e0 on)

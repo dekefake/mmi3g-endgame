@@ -1,5 +1,5 @@
 /* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-regmove */
-/* asmtree-syms: _ZN14CHBTraceStreamC1Ev=0x0806ccf8 _ZN14CHBTraceStreamD1Ev=0x0806cd2c _ZN15CHBTraceMessageC1Eiij=0x0806cd6c _ZN15CHBTraceMessageD1Ev=0x0806cd50 */
+/* asmtree-syms: _ZN14CHBTraceStreamC1Ev=0x0806ccf8 _ZN15CHBTraceMessageC1Eiij=0x0806cd6c */
 #include "CHBTraceStream.h"
 
 extern "C" unsigned strlen(const char *s);

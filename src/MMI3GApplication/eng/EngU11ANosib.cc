@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZdlPv=0x0807e414 */
 void operator delete(void *);
 
 extern char vt0892ae34[] __asm__("d_096d5430");

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN20CHBMOSTConfigManagerC1Ev=0x08c590d4 _ZN16CHBLogFuncConfigC1Ejijjjijijijijijijjji=0x08c6d1f4 _ZN16CHBLogFuncConfigC1ERKS_=0x08c6d298 _ZN16CHBLogFuncConfigD1Ev=0x08c6d264 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CHBMOSTConfigManagerC1Ev=0x08c590d4 _ZN16CHBLogFuncConfigC1Ejijjjijijijijijijjji=0x08c6d1f4 _ZN16CHBLogFuncConfigC1ERKS_=0x08c6d298 _ZN16CHBLogFuncConfigD1Ev=0x08c6d264 */
 #include "CHBMOSTConfigManager.h"
 
 class CHBMOSTConfigManagerInstance {

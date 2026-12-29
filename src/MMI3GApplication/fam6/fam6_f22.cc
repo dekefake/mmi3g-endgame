@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M088d27ccC1EPcii=0x088d3174 _ZN9M088d3824C1EPcii=0x088d443c _ZN9M08968f5cC1EPcii=0x0895e67c _ZN9M089c92a8C1EPcii=0x089ca0d0 _ZN9M089cb0dcC1EPcii=0x089cb88c _ZN9M089d6c50C1EPcii=0x089d6f5c _ZN9M089da20cC1EPcii=0x089da518 _ZN9M089dd31cC1EPcii=0x089dd628 _ZN9M089ea3b0C1EPcii=0x089ea6bc _ZN9M089ede7cC1EPcii=0x089ef034 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9M088d27ccC1EPcii=0x088d3174 _ZN9M088d3824C1EPcii=0x088d443c _ZN9M08968f5cC1EPcii=0x0895e67c _ZN9M089c92a8C1EPcii=0x089ca0d0 _ZN9M089cb0dcC1EPcii=0x089cb88c _ZN9M089d6c50C1EPcii=0x089d6f5c _ZN9M089da20cC1EPcii=0x089da518 _ZN9M089dd31cC1EPcii=0x089dd628 _ZN9M089ea3b0C1EPcii=0x089ea6bc _ZN9M089ede7cC1EPcii=0x089ef034 */
 
 struct M088d27cc {
     char m[60];

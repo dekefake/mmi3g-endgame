@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGNavRouteMemoryContainerC1Ev=0x08158788 _ZN25CGNavRouteMemoryContainerC1EPK22CGNavRouteMemoryConfig=0x081586ec _ZN25CGNavRouteMemoryContainerD1Ev=0x08153c24 _ZN20CGNavMorphableVectorC1EPK22CGNavRouteMemoryConfig=0x0815cfc4 _ZN16CGNavRouteMemoryC1EPK22CGNavRouteMemoryConfig=0x0815ab10 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN25CGNavRouteMemoryContainerC1Ev=0x08158788 _ZN25CGNavRouteMemoryContainerC1EPK22CGNavRouteMemoryConfig=0x081586ec _ZN25CGNavRouteMemoryContainerD1Ev=0x08153c24 _ZN20CGNavMorphableVectorC1EPK22CGNavRouteMemoryConfig=0x0815cfc4 _ZN16CGNavRouteMemoryC1EPK22CGNavRouteMemoryConfig=0x0815ab10 */
 #include "CGNavRouteMemory.h"
 
 extern const CHBTraceInfo s_trace __asm__("d_09a6dc2c");

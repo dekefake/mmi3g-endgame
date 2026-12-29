@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN16CHRIChangeStatusC1Ev=0x08218f4c _ZN14CNavCoordinateC1Ev=0x0820827c _ZN14CRoutePositionC1Eii=0x082083a0 _ZN14CRoutePositionC1ERKS_=0x08208230 */
+/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN16CHRIChangeStatusC1Ev=0x08218f4c _ZN14CNavCoordinateC1Ev=0x0820827c _ZN14CRoutePositionC1Eii=0x082083a0 */
 #include "CHRINode.h"
 #include "navTrace.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/lmgr */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringaSERKS_=0x080641d0 _ZN10CTVEpgListC1Ev=0x089b3e0c _ZN10CTVEpgListD1Ev=0x089b4368 _ZN11CTVEpgEntryC1Ev=0x0907cfc0 _ZN11CTVEpgEntryD1Ev=0x0907d050 _ZN10CTVProgramC1Ev=0x0907ce6c _ZN10CTVProgramD1Ev=0x0907cee8 _ZN14CTVServiceListC1Ev=0x089af1fc _ZN14CTVServiceListD1Ev=0x089afcd8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CTVEpgListC1Ev=0x089b3e0c _ZN10CTVEpgListD1Ev=0x089b4368 _ZN11CTVEpgEntryC1Ev=0x0907cfc0 _ZN11CTVEpgEntryD1Ev=0x0907d050 _ZN10CTVProgramC1Ev=0x0907ce6c _ZN10CTVProgramD1Ev=0x0907cee8 _ZN14CTVServiceListC1Ev=0x089af1fc _ZN14CTVServiceListD1Ev=0x089afcd8 */
 #include "CTVTunerPresCtrl.h"
 
 extern const CHBTraceInfo traceSendEpgData __asm__("d_09d08610");

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CGAGLQnx7cleanupEP12CGSurfaceQnx=0x08d078dc _ZN8CGAGLQnx16setConfigurationEi=0x08d075c4 _ZN11CScreenRectC1Ev=0x080bbd60 _ZNK7CHBListIiEixEi=0x080d3950 */
+/* asmtree-syms: _ZN8CGAGLQnx7cleanupEP12CGSurfaceQnx=0x08d078dc _ZN11CScreenRectC1Ev=0x080bbd60 */
 #include "CG25DRenderer2.h"
 
 template <> const int &CHBList<int>::operator[](int i) const;

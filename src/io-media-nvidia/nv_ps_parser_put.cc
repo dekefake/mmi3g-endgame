@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memcpy=0x0804524c __divdi3_i4=0x08045630 */
+/* asmtree-syms: memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 
 static inline bool NV_FAILED(int r) { return r < 0; }

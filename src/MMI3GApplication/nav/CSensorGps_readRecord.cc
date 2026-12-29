@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: __fpscr_values=0x09a61230 memcpy=0x08049910 _FSin=0x0804a10c */
+/* asmtree-syms: memcpy=0x08049910 */
 #include "CSensorPhalanx.h"
 
 extern "C" float _FSin(float value, unsigned quadrant);

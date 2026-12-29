@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __divdi3=0x08045630 __divdi3_i4=0x08045630 _ZnajRKSt9nothrow_t=0x08045e1c _ZSt7nothrow=0x083806d0 memcpy=0x0804524c */
+/* asmtree-syms: __divdi3_i4=0x08045630 */
 namespace std {
 struct nothrow_t {
 };

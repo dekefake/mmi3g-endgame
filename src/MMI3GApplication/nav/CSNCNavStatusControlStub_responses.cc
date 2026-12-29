@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN24SNavStatusControlMessagenwEj=0x0807e738 _ZN24SNavStatusControlMessageC1ERKijj=0x081cdb34 */
+/* asmtree-syms: _ZN24SNavStatusControlMessagenwEj=0x0807e738 _ZN24SNavStatusControlMessageC1ERKijj=0x081cdb34 */
 #include "CSNCNavStatusControlData.h"
 #include "CSNCNavStubMessage.h"
 

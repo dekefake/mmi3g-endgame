@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec memcpy=0x08049910 sprintf=0x0804bf58 __udivsi3_i4=0x0804a33c _ZN18CLitPoiTilePointerC1Ev=0x08cdeea8 _ZN20CLitPoiTileDbPointerC1ERKS_=0x08cdd418 _ZN13CLitPoiTileDbD1Ev=0x08cdd428 _ZN13CLitPoiTileDbD0Ev=0x08cdd484 _ZTV13CLitPoiTileDb=0x09827c6c */
+/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec memcpy=0x08049910 sprintf=0x0804bf58 __udivsi3_i4=0x0804a33c _ZN18CLitPoiTilePointerC1Ev=0x08cdeea8 _ZN20CLitPoiTileDbPointerC1ERKS_=0x08cdd418 _ZN13CLitPoiTileDbD1Ev=0x08cdd428 _ZN13CLitPoiTileDbD0Ev=0x08cdd484 _ZTV13CLitPoiTileDb=0x09827c6c */
 #include "CLitPoiTileDb.h"
 #include "CGnTrace.h"
 

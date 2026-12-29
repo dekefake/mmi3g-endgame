@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-regmove -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 */
 #include "CGGRLineStyle.h"
 
 enum { GL_TEXTURE_2D = 0xde1, GL_BLEND = 0xbe2, GL_TEXTURE_COORD_ARRAY = 0x8078 };

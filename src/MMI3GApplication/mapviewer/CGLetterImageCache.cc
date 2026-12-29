@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN12CGLetterPageD1Ev=0x08cfa800 _ZN12CGLetterPageC1Ev=0x08cfa2a8 _ZN7CGColorC1Ej=0x08cf939e _ZN7CGColorC1Ei=0x08cf939e pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN12CGLetterPageC1Ev=0x08cfa2a8 _ZN7CGColorC1Ei=0x08cf939e pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 __fpscr_values=0x09a61230 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGLetterImageCreator.h"
 

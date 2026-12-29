@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9R08820f80C1EPKc=0x08078b38 _ZN9R08820fa8C1EPKc=0x08078b38 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9R08820f80C1EPKc=0x08078b38 _ZN9R08820fa8C1EPKc=0x08078b38 */
 
 struct R08820f80 {
     int a[4];

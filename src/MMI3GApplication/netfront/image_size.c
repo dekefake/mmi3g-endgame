@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 extern int memCompare() __asm__("FUN_08a68090");
 extern int pngIsPng() __asm__("FUN_08a80958");

@@ -6,7 +6,6 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(os.environ["GCC_3_4_4"], "gcc")
 FLAGS = ["-m4", "-ml", "-fno-delayed-branch", "-fno-leading-underscore"]
 CROSS = "sh4-unknown-linux-gnu-"

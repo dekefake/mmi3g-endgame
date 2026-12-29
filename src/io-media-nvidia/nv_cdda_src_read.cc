@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: fprintf=0x0804557c __divdi3_i4=0x08045630 __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: fprintf=0x0804557c __divdi3_i4=0x08045630 */
 extern const char nv_cdda_src_read_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CGNamingTileDataPtrD1Ev=0x0925a654 _ZN20SGMapNameLineElementC1Ev=0x09295c6c _ZN20SGMapNameLineElementD1Ev=0x092946ec _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c memset=0x0804b7cc __fpscr_values=0x09a61230 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CGNamingTileDataPtrD1Ev=0x0925a654 _ZN20SGMapNameLineElementC1Ev=0x09295c6c _ZN20SGMapNameLineElementD1Ev=0x092946ec _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdlPv=0x0807e414 memset=0x0804b7cc __fpscr_values=0x09a61230 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 */
 #define MAPNAME_FILE "s_09a00120"
 #include "CHBTrace.h"
 #include "CGMapNameLine.h"

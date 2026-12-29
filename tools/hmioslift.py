@@ -444,10 +444,6 @@ def compile_chunk(items, flags, tmp, tag):
     return ls.sections(o, OBJDUMP)
 
 
-def fixdecl(d):
-    return d
-
-
 def render(v, name, label):
     decl, p, t = v
     return decl, p.replace('NAME__', name).replace('LABEL__', label), t.replace('NAME__', name)

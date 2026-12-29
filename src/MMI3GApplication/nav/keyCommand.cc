@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: strcmp=0x0804bcd4 strlen=0x0804cc08 */
+/* asmtree-syms: strlen=0x0804cc08 */
 extern "C" unsigned strlen(const char *text);
 
 enum ParameterMode {

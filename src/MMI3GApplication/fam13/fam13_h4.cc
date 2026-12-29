@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms:  _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 char *mk08711920(char *, int) __asm__("FUN_08711134");
 void send08711920(char *, char *) __asm__("FUN_08093164");
 void f08711920(char *self, const int *a) __asm__("FUN_08711920");

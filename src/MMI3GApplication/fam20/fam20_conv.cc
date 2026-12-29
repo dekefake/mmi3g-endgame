@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-delayed-branch */
-/* asmtree-syms:                _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 struct F08b193a0 { char m_pad[4]; unsigned m_lo : 1, m_b : 1; };
 int g08b193a0(int *p) __asm__("FUN_08b03e80");

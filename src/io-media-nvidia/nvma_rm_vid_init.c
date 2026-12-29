@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memset=0x08045954 */
 struct nvma_rm_dev {
     char pad0[36];
     int client;

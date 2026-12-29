@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV9S08db0240=0x0984f504 _ZN9B08db0240C2Ev=0x08daeda0 _ZN9L08db0240C1Ei=0x08db01ac _ZN9S08db0240C1Ei=0x08db0240 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZTV9S08db0240=0x0984f504 _ZN9B08db0240C2Ev=0x08daeda0 _ZN9L08db0240C1Ei=0x08db01ac _ZN9S08db0240C1Ei=0x08db0240 */
 
 struct P08db0240 { int a, b; void clear() { a = 0; b = 0; } };
 struct B08db0240 { B08db0240(); virtual void v(); char p[12]; P08db0240 q; char r[8]; };

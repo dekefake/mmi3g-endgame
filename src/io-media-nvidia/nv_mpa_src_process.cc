@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __sdivsi3_i4=0x08045000 __udivdi3_i4=0x08045bac __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: fprintf=0x0804557c memcpy=0x0804524c __sdivsi3_i4=0x08045000 __udivdi3_i4=0x08045bac */
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 void *memcpy(void *d, const void *s, unsigned n);

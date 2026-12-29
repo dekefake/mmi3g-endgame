@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CGSNavDescriptionC1ERK12CNavLocation=0x08343194 sscanf=0x0804b4d8 _ZN12CGSNavLiDataC2Ev=0x08dc2fc4 _ZN12CGSNavLiDataD2Ev=0x08dc3028 _ZN12CNavLocationC1ERKS_=0x08343194 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CNavLocationD2Ev=0x080ff20c _ZN14CGSNavLiEventsC1EP8CGSNavLI=0x08dc3798 _ZN14CGSNavLiEventsD1Ev=0x08dc36b0 _ZN14CNavStringListC1ERKS_=0x0806c508 _ZN14CNavStringListD1Ev=0x0804d4b0 _ZN15CGSNavLiCommandC1Ei=0x08dc32c8 _ZN15CGSNavLiCommandD1Ev=0x08dc308c _ZN18CGSNavTownLocationC1Ev=0x08dc0acc _ZN19CGSNavStateLocationC1ERK12CNavLocation=0x08dbb924 _ZN20CGSNavDetailLocationC1ERK12CNavLocation=0x08dc3454 _ZN21CGSNavCountryLocationC1ERK12CNavLocation=0x08dc2b8c _ZN8CGSNavLIC1Ei=0x08dc475c _ZN8CGSNavLID1Ev=0x08dc36cc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGSNavLI.h"
 
 extern "C" int sscanf(const char *text, const char *format, ...);

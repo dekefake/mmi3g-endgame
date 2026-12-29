@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN18CHBMMIStorageEntryC1Eiitti=0x0805ea68 */
+/* asmtree-syms: _ZN18CHBMMIStorageEntryC1Eiitti=0x0805ea68 */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char mmiStorageFile[] __asm__("s_093d2b1c");
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1Ev=0x080bbd60 _Znwj=0x0807e738 _ZN11CG2DOverlayC1ERK15SGGlobePosition=0x09321914 _ZN16CG2DOverlayImageC1EP7CGImageRK11CScreenRectRK12SGGlobePointRK14CGSurfaceColor=0x09321814 */
+/* asmtree-syms: _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _Znwj=0x0807e738 _ZN11CG2DOverlayC1ERK15SGGlobePosition=0x09321914 _ZN16CG2DOverlayImageC1EP7CGImageRK11CScreenRectRK12SGGlobePointRK14CGSurfaceColor=0x09321814 */
 #include "CG25DRenderer2.h"
 
 CG2DOverlay *CG25DRenderer2::createOverlay(int x, int y)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN16CPersistenceDataC1ERKS_=0x084442e8 _ZN16CPersistenceDataD1Ev=0x0835cd58 _Znwj=0x0807e738 _ZN16CDebugStringListC1Ev=0x0807dd08 _ZN16CDebugStringListD1Ev=0x0807d524 _ZN33CIOControllerNotificationConsumerC1Ev=0x088d4954 */
+/* asmtree-syms: _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN16CPersistenceDataD1Ev=0x0835cd58 _Znwj=0x0807e738 _ZN16CDebugStringListC1Ev=0x0807dd08 _ZN16CDebugStringListD1Ev=0x0807d524 _ZN33CIOControllerNotificationConsumerC1Ev=0x088d4954 */
 #include "CIOControllerPresCtrl.h"
 
 void *operator new(unsigned size) throw();

@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 struct A0834c48c {
     char m[4];
     A0834c48c &operator=(const A0834c48c &) __asm__("FUN_080641d0");

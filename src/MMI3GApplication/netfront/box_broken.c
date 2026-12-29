@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct node { char p[16]; short off; };
 struct fl { int p[2]; int s; int q[3]; unsigned a:1, b:1, c:1; };

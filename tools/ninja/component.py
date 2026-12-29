@@ -4,7 +4,6 @@ import shlex
 import shutil
 from glob import glob
 
-from cobjects import CObjects
 from cxxrt import CxxRuntime
 from harman import Harman, cflags
 from openqnx import OpenQNX
@@ -16,7 +15,7 @@ from sss import SpeechLibrary
 ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
                "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC",
                "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4", "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX",
-               "QNX_INCLUDE", "QNX_SLOG", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
+               "QNX_INCLUDE", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
 PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm",
             "java": "java"}
 VARIABLES = {
@@ -81,7 +80,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
+class Component(Runtime, Harman, Placed, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     DEFINES = DEFINES
@@ -162,13 +161,13 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
             flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
 
-    def compile_at(self, source, output, cwd, path, put, flags, options="", needs=(), edit=""):
+    def compile_at(self, source, output, cwd, path, put, flags, options="", edit=""):
         source = self.source(source)
         puts = " ".join("--put %s %s" % (file, shlex.quote(target)) for file, target in put)
         command = "$python tools/compile_at.py --cwd %s --path %s %s %s $in $out %s -m4 -ml -fno-leading-underscore -nostdinc %s" % (
             cwd, shlex.quote(path), puts, options, xgcc(self.gcc), flags)
         files = [name for file, _ in put for name in (self.files(file) if os.path.isdir(file) else [file]) if not name.startswith("$")]
-        return self.run(output, command + edit, source, needs=[*files, *needs])
+        return self.run(output, command + edit, source, needs=files)
 
     def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), program="$objcopy", names=(), **how):
         name = output or os.path.splitext(os.path.basename(source))[0]
@@ -196,11 +195,12 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
         return self.edge("ld", output, files, needs, ld=self.linker(ld), order=order,
                          flags="-dynamic-linker /usr/lib/ldqnx.so.2 " + options)
 
-    def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None, needs=(), ld=None):
+    def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None):
         flags = "-shared %s%s" % ("-soname %s " % soname if soname else "", options)
+        needs = [exports] if exports else ()
         if exports:
-            flags, needs = "%s --version-script %s" % (flags, exports), [*needs, exports]
-        return self.edge("ld", output, inputs, needs, ld=self.linker(ld), flags=flags, order=" ".join(inputs))
+            flags = "%s --version-script %s" % (flags, exports)
+        return self.edge("ld", output, inputs, needs, ld=self.linker(None), flags=flags, order=" ".join(inputs))
 
     def linker(self, version):
         return "$BINUTILS_%s/ld/ld-new" % (version or self.ld).replace(".", "_")

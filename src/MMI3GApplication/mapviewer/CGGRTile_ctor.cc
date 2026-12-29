@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZTV8CGGRTile=0x09a06b5c _ZN8CGGRTileC1EP10CGGROpenGLRK13CGGRTransformRK10SGGRLimitsPK12SGGRTileInfo=0x092d12b4 _ZN12SGGRTileSizeC1Ev=0x092cf3c4 _ZN10SGGRLimitsC1Ev=0x08d0b728 _ZN10SGGRLimitsC1ERK12SGGRPositionS2_=0x08d0b784 _ZN12CGGRTileDataC1Ev=0x0925a5d0 _ZN13CGGRStripListC1Ev=0x092f3118 _ZN12SGGRTileInfoC1Ev=0x092a30a4 _ZN13CGGRTransformC1Ev=0x08d59844 */
+/* asmtree-syms: memset=0x0804b7cc _ZTV8CGGRTile=0x09a06b5c _ZN8CGGRTileC1EP10CGGROpenGLRK13CGGRTransformRK10SGGRLimitsPK12SGGRTileInfo=0x092d12b4 _ZN12SGGRTileSizeC1Ev=0x092cf3c4 _ZN10SGGRLimitsC1Ev=0x08d0b728 _ZN10SGGRLimitsC1ERK12SGGRPositionS2_=0x08d0b784 _ZN12CGGRTileDataC1Ev=0x0925a5d0 _ZN13CGGRStripListC1Ev=0x092f3118 _ZN12SGGRTileInfoC1Ev=0x092a30a4 _ZN13CGGRTransformC1Ev=0x08d59844 */
 #include "CGGRTile.h"
 
 CGGRTile::CGGRTile(CGGROpenGL *openGL, const CGGRTransform &transform, const SGGRLimits &limits, const SGGRTileInfo *info)

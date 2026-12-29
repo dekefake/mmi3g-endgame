@@ -2,7 +2,6 @@
 #define HDDMGR_DCMD_H
 
 #include <devctl.h>
-#include "hddmgr.h"
 
 #define HDDMGR_STATE_NOT_CHECKED 0
 #define HDDMGR_STATE_CHECKING 1

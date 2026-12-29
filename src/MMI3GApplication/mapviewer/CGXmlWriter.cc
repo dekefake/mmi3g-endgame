@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -DCHBSTRING_INLINE_COMPARE_ASSIGN */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 memcpy=0x08049910 memset=0x0804b7cc strlen=0x0804cc08 fprintf=0x0804a7f0 __get_errno_ptr=0x0804acc0 fwrite=0x0804c5e8 fflush=0x0804a02c write=0x0804a72c fopen=0x0804b778 fclose=0x0804b98c fscanf=0x0804976c floor=0x08049558 strcpy=0x08048cd0 strcat=0x0804a8ec sprintf=0x0804bf58 open=0x0804cc5c remove=0x08049c04 _Ctype=0x09a610f0 stderr=0x09a61720 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 memcpy=0x08049910 memset=0x0804b7cc strlen=0x0804cc08 fprintf=0x0804a7f0 __get_errno_ptr=0x0804acc0 fwrite=0x0804c5e8 fflush=0x0804a02c write=0x0804a72c fopen=0x0804b778 fclose=0x0804b98c fscanf=0x0804976c floor=0x08049558 strcpy=0x08048cd0 strcat=0x0804a8ec sprintf=0x0804bf58 open=0x0804cc5c remove=0x08049c04 _Ctype=0x09a610f0 stderr=0x09a61720 __movstrSI12_i4=0x0804d180 */
 typedef struct File FILE;
 
 extern "C" {

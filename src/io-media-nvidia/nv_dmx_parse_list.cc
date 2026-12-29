@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __fixdfdi=0x08045b10 __movstr_i4_even=0x0804506c __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: __fixdfdi=0x08045b10 */
 static inline bool NV_FAILED(int r) { return r < 0; }
 
 struct NvDmxVideo;

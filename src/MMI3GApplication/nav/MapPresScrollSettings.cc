@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN20CMapScrollClientBaseD2Ev=0x00000000 _ZN20CMapScrollClientBaseC2Ev=0x0905fdd0 _ZN22CMapScrollDataListenerD2Ev=0x00000000 _ZN22CMapScrollDataListenerC2Ev=0x085690b4 _ZN16CMapScrollMapperD1Ev=0x00000001 _ZN16CMapScrollClientD1Ev=0x00000002 _ZTV21MapPresScrollSettings=0x09561748 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN21MapPresScrollSettingsC1EP18CMapScrollListenerRK9CHBString=0x0856916c _ZN16CMapScrollMapperC1ERK9CHBStringP22CMapScrollDataListener=0x0856dd5c _ZN16CMapScrollClientC1ERK9CHBStringP16CMapScrollMapper=0x08523eb4 */
+/* asmtree-syms: _ZN20CMapScrollClientBaseC2Ev=0x0905fdd0 _ZN22CMapScrollDataListenerC2Ev=0x085690b4 _ZTV21MapPresScrollSettings=0x09561748 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN21MapPresScrollSettingsC1EP18CMapScrollListenerRK9CHBString=0x0856916c _ZN16CMapScrollMapperC1ERK9CHBStringP22CMapScrollDataListener=0x0856dd5c _ZN16CMapScrollClientC1ERK9CHBStringP16CMapScrollMapper=0x08523eb4 */
 #include "MapPresScrollSettings.h"
 
 extern const CHBTraceInfo traceScrollDefaults __asm__("d_09ce0768");

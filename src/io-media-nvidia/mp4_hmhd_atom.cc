@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: "hint media header"=0x082b3128 */
+/* asmtree-syms: media */
 typedef unsigned u32;
 typedef unsigned char u8;
 

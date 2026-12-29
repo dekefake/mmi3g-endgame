@@ -1,5 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
-/* asmtree-syms: _ZdaPv=0x08045984 _Znaj=0x08044fdc strcpy=0x08044fb8 */
+/* asmtree-syms: _ZdaPv=0x08045984 strcpy=0x08044fb8 */
 struct nv_trace {
     int x0;
     int x4;

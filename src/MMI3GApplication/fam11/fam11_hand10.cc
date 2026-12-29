@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN1GC1EPKvz=0x086eb0e4 _ZN1GD1Ev=0x086eb108 _ZN9CHBStringC1ERKS_=0x08078b38 */
+/* asmtree-syms: _ZN1GC1EPKvz=0x086eb0e4 _ZN1GD1Ev=0x086eb108 */
 #include "CHBString.h"
 struct G {
     char b[8];

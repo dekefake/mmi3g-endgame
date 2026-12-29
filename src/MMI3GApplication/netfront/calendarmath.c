@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __sdivsi3_i4=0x08048e3c */
 
 #define DAY_MILLISECONDS 86400000
 

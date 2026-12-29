@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN12CGDrawMatrixC1Ev=0x093c6644 _ZN16SGGlobePixelRect9normalizeEv=0x080bc260 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN12CGDrawMatrixC1Ev=0x093c6644 */
 #include "CG3DRenderer.h"
 #include "CGFaceRenderer.h"
 

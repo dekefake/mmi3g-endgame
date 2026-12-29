@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/bt -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZTV16CBTDeviceAddress=0x09931384 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CBTByteListC1Ev=0x08085636 _ZN16CBTDeviceAddressC1ERK9CHBString=0x08f6e968 _ZN16CBTDeviceAddressC1ERK12CMostPayload=0x08f6eb00 */
+/* asmtree-syms: _ZTV16CBTDeviceAddress=0x09931384 _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN11CBTByteListC1Ev=0x08085636 _ZN16CBTDeviceAddressC1ERK9CHBString=0x08f6e968 _ZN16CBTDeviceAddressC1ERK12CMostPayload=0x08f6eb00 */
 #define CHBSTRING_UNSIGNED_AT
 #include "CBTDeviceAddress.h"
 

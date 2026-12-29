@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN13CGCarPositionC1Ev=0x08d203e4 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN13CGCarPositionC1Ev=0x08d203e4 */
 #include "CGCarPosition.h"
 
 CGCarPosition::CGCarPosition()

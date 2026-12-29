@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN18CPlaylistEntryListC1Ev=0x08774414 _ZN18CPlaylistEntryListD1Ev=0x08776d68 _ZN19CZoneFolderCallbackC1Ev=0x087c2fcc _ZTV19CPMMEZoneFolderCtrl=0x09613a04 _ZN19CPMMEZoneFolderCtrlC1EP16CFolderResponsesRK17CFolderTempTables=0x087c2ff0 _ZN21CPMMEPlayerFolderCtrlC2EP16CFolderResponsesRK17CFolderTempTablesiiPKc=0x087c1614 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN18CPlaylistEntryListC1Ev=0x08774414 _ZN19CZoneFolderCallbackC1Ev=0x087c2fcc _ZTV19CPMMEZoneFolderCtrl=0x09613a04 _ZN19CPMMEZoneFolderCtrlC1EP16CFolderResponsesRK17CFolderTempTables=0x087c2ff0 _ZN21CPMMEPlayerFolderCtrlC2EP16CFolderResponsesRK17CFolderTempTablesiiPKc=0x087c1614 */
 #include "CPMMEZoneFolderCtrl.h"
 
 CMmeZoneDevCtrl *getZoneDevCtrl(const char *name) __asm__("FUN_08458ec4");

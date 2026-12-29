@@ -2324,15 +2324,11 @@ address: `object @ALIGN .text <units' .text end> <same> .bss <a> <a>` ahead of `
 `.text` start, stable) with `@ALIGN` expanding to `units/align.o` (dev-mlb).
 
 An executable with PIC objects linked in (srv-drvflsh: libsupc++, the SjLj unwinder and crtstuff, next to non-PIC
-Harman code) has `.rela.got` and PLT entries only those objects ask for. `linkasm.py --pic <original>` names their
-pool words like linkso does (`sym@GOT` from the original's `GLOB_DAT` slots, `bsrf` targets as `sym@PLT`), and
-`hashorder split` then counts those references for the name order. An ifs-root original has no `.plt` section header:
-linkasm then finds each PLT entry by its GOT slot word 20 bytes in (devb-sdc-hbfpga). With ld 2.17 an import goes
+Harman code) has `.rela.got` and PLT entries only those objects ask for. With ld 2.17 an import goes
 into `.dynstr` when an object references it after `libc.so.2` was loaded, in the object's symbol order, and when the library is
 loaded, in the library's order, for names seen before it: the PSP3 link has `libc.so.2` right after `crtbegin.o`
 (`errno __cxa_finalize _init_libc main atexit __set_fpscr` open its `.dynstr`). `-E` exports go in by hash bucket,
-newest entry first, so their order is the order in which ld first saw each name. `--object-refs` counts a word
-pointing inside an exported object (a vtable's `+8`) as a reference to that object; a vtable or other weak
+newest entry first, so their order is the order in which ld first saw each name. A vtable or other weak
 `.rodata` object first seen in an earlier unit than its own address says (an inherited virtual referenced from
 another class's vtable, a `const` member only defined in `.rodata`) takes a `namepos <name> <address>` line in the
 link description, which moves its first sighting there. A `namepos` must point into an asm unit: once its function

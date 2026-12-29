@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: atexit=0x0804bfac _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CGAGLQnx11renderImageEP12CGSurfaceQnxPK7CGImageRK11CScreenRectRK12CScreenPointRK14CGSurfaceColori=0x08d09450 _ZN13CGGRImageList6renderEP8CGAGLQnxP12CGSurfaceQnxP7CGImageRK11CScreenRectRK12CScreenPointSB_RK14CGSurfaceColorif=0x08d0ef00 _ZN8CGAGLQnx11renderImageEP12CGSurfaceQnxP7CGImageRK11CScreenRectRK12CScreenPointRK14CGSurfaceColori=0x08d09450 */
+/* asmtree-syms: atexit=0x0804bfac _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CGGRImageList6renderEP8CGAGLQnxP12CGSurfaceQnxP7CGImageRK11CScreenRectRK12CScreenPointSB_RK14CGSurfaceColorif=0x08d0ef00 _ZN8CGAGLQnx11renderImageEP12CGSurfaceQnxP7CGImageRK11CScreenRectRK12CScreenPointRK14CGSurfaceColori=0x08d09450 */
 #include "CGAGLQnx.h"
 
 extern "C" int atexit(void (*function)());

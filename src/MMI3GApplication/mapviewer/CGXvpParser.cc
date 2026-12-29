@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN14CGXvpBitReaderC1EPKvi=0x08d5e29c _ZN14CGXvpBitReaderD1Ev=0x08d5e2b4 _ZN11CGXvpParserC1EPKji=0x08d5d298 _ZN7CHBListIPvEixEi=0x0805f3e4 _ZN7CHBListIPvE6appendERKS0_=0x0805f580 _ZN7CHBListIPvED2Ev=0x0805f374 */
+/* asmtree-syms: _ZN14CGXvpBitReaderC1EPKvi=0x08d5e29c _ZN14CGXvpBitReaderD1Ev=0x08d5e2b4 _ZN11CGXvpParserC1EPKji=0x08d5d298 _ZN7CHBListIPvEixEi=0x0805f3e4 _ZN7CHBListIPvE6appendERKS0_=0x0805f580 */
 #include "CGXvpParser.h"
 
 enum CGXvpTag {

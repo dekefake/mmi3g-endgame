@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9SAIntListD1Ev=0x080728e0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN30CSPHDisplayManagementSARequestC1Ev=0x090c7958 _ZN30CSPHDisplayManagementSARequestD1Ev=0x090c7984 _ZN8SAScreenC1Ev=0x090c792c _ZN12SAScreenListC1Ei=0x090c79b0 _ZN12SAScreenListD1Ev=0x088e4b2c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN9SAIntListD1Ev=0x080728e0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN30CSPHDisplayManagementSARequestC1Ev=0x090c7958 _ZN30CSPHDisplayManagementSARequestD1Ev=0x090c7984 _ZN8SAScreenC1Ev=0x090c792c _ZN12SAScreenListC1Ei=0x090c79b0 _ZN12SAScreenListD1Ev=0x088e4b2c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

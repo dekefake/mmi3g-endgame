@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CPIPodTrackInfoAC2Ev=0x087875c4 _ZN16CPIPodTrackInfoBC2Ev=0x0878f5bc _ZN16CPIPodTrackInfoCC2Ev=0x087b7858 _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN16CPIPodTrackInfoAC2Ev=0x087875c4 _ZN16CPIPodTrackInfoBC2Ev=0x0878f5bc _ZN16CPIPodTrackInfoCC2Ev=0x087b7858 */
 #include "CHBString.h"
 
 struct CPIPodTrackInfoA {

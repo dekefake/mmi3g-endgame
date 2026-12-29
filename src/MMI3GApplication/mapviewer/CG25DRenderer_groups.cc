@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _Znwj=0x0807e738 _ZN22CGGRImageInstanceGroupC1Ei=0x0931ec58 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN7CHBListI18SG25DInstanceGroupE6insertEiiPKS0_=0x0931169c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN22CGGRImageInstanceGroupC1Ei=0x0931ec58 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN7CHBListI18SG25DInstanceGroupE6insertEiiPKS0_=0x0931169c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CG25DRenderer.h"
 
 extern const CHBTraceInfo traceUpdate __asm__("d_09d8a328");

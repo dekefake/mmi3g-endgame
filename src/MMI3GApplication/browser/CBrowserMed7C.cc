@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9Browser7GC1ERKS_=0x08f668c4 _ZN12Browser7BaseC2Ei=0x083a6ab4 _ZN12Browser7BaseC1Ei=0x083a6ab4 _ZN11Browser7MsgC1EiiiiRK9Browser7G=0x083a695c _ZTV11Browser7Msg=0x094eb1d4 */
+/* asmtree-syms: _ZN9Browser7GC1ERKS_=0x08f668c4 _ZN12Browser7BaseC2Ei=0x083a6ab4 _ZN11Browser7MsgC1EiiiiRK9Browser7G=0x083a695c _ZTV11Browser7Msg=0x094eb1d4 */
 #pragma interface
 
 struct Browser7G {

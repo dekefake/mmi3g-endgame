@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9R086744d0C1EPKv=0x08609b84 _ZN9R086744f4C1EPKv=0x08609b84 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9R086744d0C1EPKv=0x08609b84 _ZN9R086744f4C1EPKv=0x08609b84 */
 
 struct R086744d0 {
     R086744d0(const void *);

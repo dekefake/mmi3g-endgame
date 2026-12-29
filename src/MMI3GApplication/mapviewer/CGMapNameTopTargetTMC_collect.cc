@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CGMapNameC2Ev=0x0929fafc _ZN15CGMapNameTargetC1Ev=0x09346d24 _ZN21CGMapNameTopTargetTMCC1Ev=0x09299018 _ZN9CGMapNameD2Ev=0x0929fb34 _ZN21CGMapNameTopTargetTMCD1Ev=0x0929908c _ZN21CGMapNameTopTargetTMCD0Ev=0x092990d0 _ZTV21CGMapNameTopTargetTMC=0x09a00580 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CGMapNameRectC1Ev=0x080bbd60 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CGMapNameRectC1Ev=0x080bbd60 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 */
 #define MAPNAME_FILE "s_09a005e0"
 #include "CHBTrace.h"
 #include "CGMapNameTopTargetTMC.h"

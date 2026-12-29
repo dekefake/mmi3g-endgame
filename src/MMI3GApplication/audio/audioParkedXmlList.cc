@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __sdivsi3_i4=0x08048e3c memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTrace9isEnabledEj=0x080796b0 _ZN8S0907e81C1ERKS_=0x0907d8b4 _ZN8C0907e812atEi=0x0907e81c _ZN8S0907f3eC1ERKS_=0x0907d8b4 _ZN8S0907f3eD1Ev=0x0907e804 _ZN8C0907f3e8getChildEPKcPi=0x0907f344 _ZN8C0907f3e6getNthEPKci=0x0907f3ec */
+/* asmtree-syms: __sdivsi3_i4=0x08048e3c memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8S0907e81C1ERKS_=0x0907d8b4 _ZN8C0907e812atEi=0x0907e81c _ZN8S0907f3eC1ERKS_=0x0907d8b4 _ZN8S0907f3eD1Ev=0x0907e804 _ZN8C0907f3e8getChildEPKcPi=0x0907f344 _ZN8C0907f3e6getNthEPKci=0x0907f3ec */
 #include "CHBTrace.h"
 
 int xmlStrLen(const char *s) __asm__("FUN_0804cc08");

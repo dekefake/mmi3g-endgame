@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/trail */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTVN4IsDb10CTrailTileE=0x0982bb9c _ZN4IsDb10CTrailTileC1Ej=0x08cf0c5c _ZN4IsDb17CTrailTilePointerC1Ev=0x08cf0c28 _ZN4IsDb12CTrailBoundsC1Ev=0x08ca1598 _ZN4IsDb10CTrailTile14getDescriptionEPc=0x08cf0dc8 memset=0x0804b7cc sprintf=0x0804bf58 */
+/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZTVN4IsDb10CTrailTileE=0x0982bb9c _ZN4IsDb10CTrailTileC1Ej=0x08cf0c5c _ZN4IsDb17CTrailTilePointerC1Ev=0x08cf0c28 _ZN4IsDb12CTrailBoundsC1Ev=0x08ca1598 _ZN4IsDb10CTrailTile14getDescriptionEPc=0x08cf0dc8 memset=0x0804b7cc sprintf=0x0804bf58 */
 #include "CTrailTile.h"
 
 extern "C" void *memset(void *target, int value, unsigned size);

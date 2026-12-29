@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _Znwj=0x0807e738 memset=0x0804b7cc _ZN13CGGRTransformC1Ev=0x08d59844 _ZN17CGMapRenderTargetC1Ev=0x08d0678c _ZN14SGGRJobContextC1EP17CGMapRenderTargetPK12CGGRStopFlagPKiPK16SGGRJobTransformS9_S9_fiiiiiPK13SGGRJobTargetfi=0x092efdf8 _ZN12CGGRBuildJobC1EP13SGGRBuildTilePK13SGGRJobTargetRK16SGGRJobTransformfiii=0x092d9c48 _ZN16CGGRTileRendererC1Ev=0x092b2fbc _ZN21CGVertexBufferManagerC1Eiii=0x093c4088 _ZN14CGGRVBOBackendC1EP21CGVertexBufferManager=0x092ee93c */
+/* asmtree-syms: __fpscr_values=0x09a61230 _Znwj=0x0807e738 _ZN13CGGRTransformC1Ev=0x08d59844 _ZN17CGMapRenderTargetC1Ev=0x08d0678c _ZN14SGGRJobContextC1EP17CGMapRenderTargetPK12CGGRStopFlagPKiPK16SGGRJobTransformS9_S9_fiiiiiPK13SGGRJobTargetfi=0x092efdf8 _ZN12CGGRBuildJobC1EP13SGGRBuildTilePK13SGGRJobTargetRK16SGGRJobTransformfiii=0x092d9c48 _ZN16CGGRTileRendererC1Ev=0x092b2fbc _ZN21CGVertexBufferManagerC1Eiii=0x093c4088 _ZN14CGGRVBOBackendC1EP21CGVertexBufferManager=0x092ee93c */
 #include "CGGROpenGL.h"
 #include "CGGRBuildJob.h"
 #include "CGGRVBOBackend.h"

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CHBChannelC1Ev=0x0807ff34 _ZN10CHBChannelD1Ev=0x0807ff4c _ZN9CHBThreadC2Ev=0x08c781e8 _ZTV15CKeyPanelWorker=0x0959b4ec _ZN15CKeyPanelWorkerC1Ev=0x085fc024 _ZN15CKeyPanelBufferC1Ev=0x085fd044 _ZN15CKeyPanelBufferD1Ev=0x085fd074 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CHBChannelC1Ev=0x0807ff34 _ZN9CHBThreadC2Ev=0x08c781e8 _ZTV15CKeyPanelWorker=0x0959b4ec _ZN15CKeyPanelWorkerC1Ev=0x085fc024 _ZN15CKeyPanelBufferC1Ev=0x085fd044 _ZN15CKeyPanelBufferD1Ev=0x085fd074 */
 #include "CBitInterpreter.h"
 
 enum { OPEN_READ = 1, READ_SIZE = 254, RETRY_WAIT = 2000 };

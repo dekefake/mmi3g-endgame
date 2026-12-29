@@ -48,15 +48,6 @@ struct SHBThreadInfo
     char name[65];
 };
 
-struct SHBErrorMessage
-{
-    Int32 command;
-    union
-    {
-        ThreadContextID threadContextID;
-    } arguments;
-};
-
 struct SHBThreadParam
 {
     Int32 watchdogLimit;

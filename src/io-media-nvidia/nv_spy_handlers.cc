@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: strstr=0x080456cc atoi=0x08045ca8 sprintf=0x08045aec _Znaj=0x08044fdc atexit=0x08045b1c */
+/* asmtree-syms: sprintf=0x08045aec _Znaj=0x08044fdc atexit=0x08045b1c */
 extern "C" char *strstr(const char *s, const char *n);
 extern "C" int atoi(const char *s);
 extern "C" int sprintf(char *b, const char *fmt, ...);

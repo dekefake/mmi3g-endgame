@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZdlPv=0x0807e414 pthread_mutex_unlock=0x0804bd28 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN12SGGRTileRectC1ERKS_=0x08121ba0 _ZN12CGGRTileDataC1ERKS_=0x0925a604 _ZN12CGGlobeSignsC1Ev=0x092e4938 _ZN12CGGlobeSignsD1Ev=0x092e4958 _ZN13CGGlobeBufferC1Ej=0x093c2cf4 _ZN13CG3DRectangleC1ERK11CScreenRect=0x08d0b6cc _ZN13CG3DRectangle7includeERK7CGPixel=0x08d0ba20 _ZNK13CG3DRectangle4sizeEv=0x08d0bab8 */
+/* asmtree-syms: _ZdlPv=0x0807e414 pthread_mutex_unlock=0x0804bd28 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN12SGGRTileRectC1ERKS_=0x08121ba0 _ZN12CGGRTileDataC1ERKS_=0x0925a604 _ZN12CGGlobeSignsC1Ev=0x092e4938 _ZN12CGGlobeSignsD1Ev=0x092e4958 _ZN13CGGlobeBufferC1Ej=0x093c2cf4 _ZN13CG3DRectangleC1ERK11CScreenRect=0x08d0b6cc _ZN13CG3DRectangle7includeERK7CGPixel=0x08d0ba20 _ZNK13CG3DRectangle4sizeEv=0x08d0bab8 */
 #include "CG2DRenderer.h"
 #include "CGGR2DRenderJob.h"
 #include "CGGRTile.h"

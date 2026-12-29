@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CNdrMessageC1Ev=0x08f514c0 _ZN11CNdrMessageD1Ev=0x08f51538 _ZN11CNdrMessageC1ERKS_=0x08f51850 _ZTV11CNdrMessage=0x0992e528 _ZN13CNdrInfoEventC1ERKS_=0x08542ebc _ZTV13CNdrInfoEvent=0x09554bb4 _ZN13CNdrInfoEventC1Eii=0x08542c90 _ZN13CNdrInfoEventD1Ev=0x08542cb0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CNdrMessageC1Ev=0x08f514c0 _ZN11CNdrMessageD1Ev=0x08f51538 _ZN11CNdrMessageC1ERKS_=0x08f51850 _ZN13CNdrInfoEventC1ERKS_=0x08542ebc _ZTV13CNdrInfoEvent=0x09554bb4 _ZN13CNdrInfoEventC1Eii=0x08542c90 _ZN13CNdrInfoEventD1Ev=0x08542cb0 */
 #include "CHBTrace.h"
 #include "CNdrInfoEvent.h"
 

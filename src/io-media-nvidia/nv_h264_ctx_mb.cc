@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _ZdlPv=0x08045420 memset=0x08045954 */
 extern "C" void _ZdlPv(void *p);
 extern "C" void *memset(void *, int, unsigned int) throw();
 

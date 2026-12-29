@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: fopen=0x0804b778 fclose=0x0804b98c fwrite=0x0804c5e8 strlen=0x0804cc08 _ZN14CNavStringListC1ERKS_=0x0806c508 _ZN14CNavStringListC1Ev=0x080642b0 _ZN14CNavStringListD1Ev=0x0804d4b0 _ZN19CGSNavParameterListC1Ev=0x0868ada4 _ZN19CGSNavParameterListD1Ev=0x0868a6d4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: fopen=0x0804b778 fclose=0x0804b98c fwrite=0x0804c5e8 strlen=0x0804cc08 _ZN19CGSNavParameterListC1Ev=0x0868ada4 _ZN19CGSNavParameterListD1Ev=0x0868a6d4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGSNavFile.h"
 
 struct FILE;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CGHeapReferenceD1Ev=0x08cc48ec _ZN15CGHeapReferenceD2Ev=0x08cc48ec _ZN15CGHeapReferenceC1ER12CGHeapHandle=0x08cc48b4 _ZN15CGHeapReferenceC1ERKS_=0x08cc4888 _ZN15CGHeapReferenceC1EPK12CGHeapObject=0x08cc48a0 _ZN18CGdbElementAddressD1Ev=0x09250d14 _ZN15CGdbElementTextD1Ev=0x09252280 _ZN19CGdbElementIteratorC1ERK15CGHeapReference=0x08cb4b04 _ZN18CGdbTileElementBagC1ERK15CGHeapReferencetit=0x08caacc4 */
+/* asmtree-syms: _ZN15CGHeapReferenceD1Ev=0x08cc48ec _ZN15CGHeapReferenceC1ER12CGHeapHandle=0x08cc48b4 _ZN15CGHeapReferenceC1ERKS_=0x08cc4888 _ZN15CGHeapReferenceC1EPK12CGHeapObject=0x08cc48a0 _ZN18CGdbElementAddressD1Ev=0x09250d14 _ZN15CGdbElementTextD1Ev=0x09252280 _ZN19CGdbElementIteratorC1ERK15CGHeapReference=0x08cb4b04 _ZN18CGdbTileElementBagC1ERK15CGHeapReferencetit=0x08caacc4 */
 #include "../hb/CGHydraContainerServer.h"
 #include "CGdbDatabase.h"
 #include "CGdbTile.h"

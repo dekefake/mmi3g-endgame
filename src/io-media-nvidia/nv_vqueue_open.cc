@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _ZNSs6assignEPKcj=0x08044fe8 _ZNSs4_Rep11_S_terminalE=0x08380540 strlen=0x08045d20 */
+/* asmtree-syms: _ZNSs6assignEPKcj=0x08044fe8 strlen=0x08045d20 */
 extern "C" unsigned strlen(const char *s);
 
 struct NvStr {

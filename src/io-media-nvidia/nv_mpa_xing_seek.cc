@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 __divdi3=0x08045630 __divdi3_i4=0x08045630 __floatdidf=0x08045030 __fixunsdfdi=0x08045a98 */
+/* asmtree-syms: __fpscr_values=0x0837a6b4 __divdi3_i4=0x08045630 __floatdidf=0x08045030 __fixunsdfdi=0x08045a98 */
 struct NvMpaHdr {
     int x0;
     unsigned w;
