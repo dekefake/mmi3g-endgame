@@ -1,7 +1,7 @@
 #ifndef VIDEO_DECODER_H
 #define VIDEO_DECODER_H
 
-#include "wrapper_codec.h"
+#include "codec.h"
 #include "ti_xdm.h"
 
 #define CODEC_EVENTS 300

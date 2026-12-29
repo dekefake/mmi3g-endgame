@@ -1,5 +1,5 @@
-#ifndef WRAPPER_CODEC_H
-#define WRAPPER_CODEC_H
+#ifndef CODEC_H
+#define CODEC_H
 
 typedef struct QUE_Elem {
     struct QUE_Elem *next;

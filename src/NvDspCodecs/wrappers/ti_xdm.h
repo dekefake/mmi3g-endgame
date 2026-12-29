@@ -6,6 +6,10 @@
 enum { XDM_GETSTATUS, XDM_SETPARAMS, XDM_GETPARAMS, XDM_FLUSH = 5, XDM_GETBUFINFO };
 
 #define IALG_EXTERNAL 17
+#define IALG_DEFMEMRECS 4
+#define IALG_MAXMEMRECS 16
+
+#define XDM_ISFATALERROR(x) (((x) >> 15) & 1)
 
 typedef struct {
     unsigned char **bufs;
