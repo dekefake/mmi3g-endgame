@@ -553,14 +553,37 @@ void reset_exchange(int handle, Exchange *exchange)
     exchange->slot = 0;
 }
 
-ASM_GAP(8073b980, 349)
+#include "sha1.c"
+
+ASM_GAP(8073be38, 47)
 
 int fn_8073bef8(void)
 {
     return 1;
 }
 
-ASM_GAP(8073bf00, 91)
+ASM_GAP(8073bf00, 44)
+
+static inline int compare(int a, int b)
+{
+    if (a > b) return 1;
+    if (b > a) return -1;
+    return 0;
+}
+
+int compare_ids(DeviceId a, DeviceId b)
+{
+    switch (compare(a.w[0], b.w[0])) {
+    case -1: return -1;
+    case 0:
+        switch (compare(a.w[1], b.w[1])) {
+        case 0: return 0;
+        case 1: return 1;
+        default: return -1;
+        }
+    default: return 1;
+    }
+}
 
 void xor_words_3(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
 {
@@ -577,7 +600,41 @@ int fn_8073c220(int handle, Exchange *exchange)
     return 7;
 }
 
-ASM_GAP(8073c248, 129)
+void shift_left_bytes_10(BN_ULONG *restrict to, const BN_ULONG *restrict from, int bytes)
+{
+    int i;
+    int left = bytes << 3;
+    int right = 32 - left;
+
+    for (i = 0; i < 10; i++) {
+        *to++ = (from[0] << left) | (from[1] >> right);
+        from++;
+    }
+}
+
+BN_CTX *BN_CTX_new(unsigned int handle)
+{
+    int i;
+    BN_CTX *ctx = 0;
+
+    for (i = 0; i < BN_CTX_POOL; i++)
+        if (ctx_pool[handle][i].flags == BN_CTX_FREE) {
+            ctx_pool[handle][i].flags = 1;
+            ctx = &ctx_pool[handle][i];
+            break;
+        }
+    if (ctx) {
+        ctx->tos = 0;
+        ctx->depth = 0;
+        ctx->too_many = 0;
+        memset(ctx->bn[0].d, 0, 2048);
+        for (i = 0; i < BN_CTX_NUM; i++) {
+            ctx->bn[i].top = 0;
+            ctx->bn[i].neg = 0;
+        }
+    }
+    return ctx;
+}
 
 void err_put(unsigned int handle, int lib, int func, int reason, const char *file, int line)
 {
@@ -641,7 +698,7 @@ BIGNUM *BN_bin2bn(const unsigned char *s, int len, BIGNUM *ret)
     return ret;
 }
 
-void bn_from_words_5(const BN_ULONG *w, BIGNUM *r)
+BIGNUM *bn_from_words_5(const BN_ULONG *w, BIGNUM *r)
 {
     unsigned char b[20];
 
@@ -665,7 +722,7 @@ void bn_from_words_5(const BN_ULONG *w, BIGNUM *r)
     b[17] = w[4] >> 16;
     b[18] = w[4] >> 8;
     b[19] = w[4];
-    BN_bin2bn(b, 20, r);
+    return BN_bin2bn(b, 20, r);
 }
 
 void BN_zero(BIGNUM *a)
@@ -712,7 +769,13 @@ void BN_rshift_in_place(BIGNUM *r, unsigned int n)
     bn_fix_top(r);
 }
 
-ASM_GAP(8073c99c, 25)
+void hash_to_bn(int handle, BIGNUM *r, const unsigned int *message, int length)
+{
+    Sha1Digest digest;
+
+    sha1(&digest, message, length);
+    BN_rshift_in_place(bn_from_words_5(digest.h, r), 160 - curves[handle].bits);
+}
 
 int BN_cmp(const BIGNUM *a, const BIGNUM *b)
 {
@@ -808,7 +871,34 @@ int BN_num_bits(const BIGNUM *a)
     return i + BN_num_bits_word(l);
 }
 
-ASM_GAP(8073cce0, 127)
+void BN_lshift(BIGNUM *r, const BIGNUM *a, unsigned int n)
+{
+    int i;
+    unsigned int nw, lb, rb;
+    BN_ULONG *t, *f;
+    BN_ULONG l;
+
+    lb = n % BN_BITS2;
+    nw = n / BN_BITS2;
+    r->neg = a->neg;
+    f = a->d;
+    t = r->d;
+    t[a->top + nw] = 0;
+    if (lb == 0)
+        for (i = a->top - 1; i >= 0; i--)
+            t[nw + i] = f[i];
+    else {
+        rb = BN_BITS2 - lb;
+        for (i = a->top - 1; i >= 0; i--) {
+            l = f[i];
+            t[nw + i + 1] |= (l >> rb) & BN_MASK2;
+            t[nw + i] = (l << lb) & BN_MASK2;
+        }
+    }
+    memset(t, 0, nw * sizeof(t[0]));
+    r->top = a->top + nw + 1;
+    bn_fix_top(r);
+}
 
 void BN_init(BIGNUM *a)
 {
@@ -894,7 +984,41 @@ void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n)
     bn_fix_top(r);
 }
 
-ASM_GAP(8073d400, 1344)
+ASM_GAP(8073d400, 1240)
+
+BufferSlot *allocate_slot(int handle)
+{
+    int i;
+    BufferSlot *slot = 0;
+
+    for (i = 0; i < SLOTS; i++)
+        if (slots[handle][i].state == SLOT_FREE) {
+            slots[handle][i].state = 1;
+            slot = &slots[handle][i];
+            break;
+        }
+    if (slot) {
+        slot->buffer->unknown_4 = 0;
+        slot->buffer->unknown_c = 0;
+    }
+    return slot;
+}
+
+void random_bn(int handle, BIGNUM *k)
+{
+    Words5 random;
+    int more = 1;
+
+    while (more) {
+        fn_80745934(handle, &random);
+        bn_from_words_5(random.w, k);
+        if (BN_cmp(k, curve_orders[handle]) > 0) {
+            int bits = BN_num_bits(k);
+            if (bits >= curves[handle].bits) BN_rshift_in_place(k, bits - curves[handle].bits + 1);
+            more = 0;
+        }
+    }
+}
 
 int BN_is_bit_set(const BIGNUM *a, unsigned int n)
 {
