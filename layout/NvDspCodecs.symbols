@@ -1387,6 +1387,8 @@
 80942628 aac_read_long_spectrum
 809428d8 aac_read_long_sections
 80942a7c aac_read_long_scale_factors
+80943580 aac_interleave
+8094364c aac_interleave_overlap
 80943768 aac_read_short_spectrum
 80943b00 aac_read_short_sections
 80943cc0 aac_read_short_scale_factors
@@ -1540,6 +1542,11 @@
 80984c00 mpeg4_add_dc_8x8
 809859f4 aac_state_clear
 80986688 aac_state_size
+809866c0 aac_overlap_short_to_long
+80986864 aac_overlap_short_first_half
+80986908 aac_overlap_short_second_half
+809869ac aac_overlap_long_to_eight_short
+80986d64 aac_overlap_long_to_stop
 80986ef0 aac_read_short_stream
 80987004 aac_read_long_stream
 80987b80 aac_version
