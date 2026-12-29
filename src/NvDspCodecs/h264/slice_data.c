@@ -109,6 +109,7 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
     unsigned position = decoder->bits->position;
     PictureParameterSet *pps = decoder->pps;
     unsigned char idc;
+    unsigned char length;
 
     if (slice->nal_ref_idc) {
         if (decoder->marking->valid == 0)
@@ -117,7 +118,7 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
             decoder->bits->position += decoder->marking_bits;
     }
     position = decoder->bits->position;
-    slice->qp = pps->pic_init_qp + READ_SE_AT();
+    slice->qp = READ_SE_AT() + pps->pic_init_qp;
     if (slice->qp >= 52)
         h264bp_error(30, decoder);
     if (pps->deblocking_filter_control_present_flag == 1) {
@@ -147,10 +148,11 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
         unsigned short width = decoder->width_in_mbs;
 
         size = height * width / rate + (height * width % rate != 0) + 1;
-        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, fn_8092b018(size));
+        length = fn_8092b018(size);
+        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, length);
         fn_8092a520(decoder, pps, slice);
     }
-    if (decoder->ref_lists[0] == NULL) {
+    if (NULL == decoder->ref_lists[0]) {
         fn_80929c40(decoder);
         if (decoder->slice->ref_pic_list_reordering_flag)
             decoder->ref_lists[0] = decoder->dpb->default_list[0];

@@ -1581,7 +1581,10 @@
 8092897c h264bp_parse_sps
 8092942c h264bp_parse_pps
 80929918 h264bp_decode_nal
+80929c40 fn_80929c40
+8092a520 fn_8092a520
 8092a8a0 h264bp_parse_slice_groups
+8092b018 fn_8092b018
 8092b580 h264bp_sei_buffering_period
 8092b78c h264bp_sei_recovery_point
 8092b858 h264bp_sei_pic_timing
