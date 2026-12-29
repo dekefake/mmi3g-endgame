@@ -1566,6 +1566,8 @@
 80921234 h264bp_delete_lt_node
 809214f8 h264bp_delete_st_node_or_make_lt
 809234d4 h264bp_advance_mb
+8092350c h264bp_copy_rows
+80924090 h264bp_copy_plane
 80924140 h264bp_abort_decode
 80924180 h264bp_load_motion
 809241a8 h264bp_match_motion
@@ -1605,6 +1607,7 @@
 80928378 h264bp_buffer_state
 809283d0 h264bp_buffer_get_display_field
 809284c0 h264bp_byte_aligned
+809284e0 h264bp_step_output_rows
 809288e0 h264bp_parse_aud
 80928974 h264bp_nal_stub
 8092897c h264bp_parse_sps
@@ -1622,6 +1625,7 @@
 8092bca0 h264bp_ceil_log2
 8092bd20 h264bp_parse_hrd
 8092bf28 h264bp_parse_vui
+8092cf14 h264bp_copy_row_pairs
 8092d2b4 h264bp_bufapi_fxns
 8092d304 h264bp_bufapi_params
 8092db9c h264bp_buffer_count_error
