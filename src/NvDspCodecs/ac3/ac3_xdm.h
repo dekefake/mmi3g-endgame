@@ -67,7 +67,7 @@ typedef struct {
     const int (*unknown_93)[7];
     const int *unknown_94;
     const int *unknown_95;
-    const void *unknown_96;
+    const int (*unknown_96)[3];
     const void *unknown_97;
     const void *fft128_twiddles;
     const void *fft64_twiddles;
@@ -129,16 +129,29 @@ typedef struct {
 } Ac3Headroom;
 
 typedef struct {
-    char unknown_0[16];
-    const int *mantissas;
+    short unknown_0[8];
+    int *mantissas;
     short unknown_14;
     short start;
     short end;
-    short unknown_1a;
+    short dithflag;
     short unknown_1c;
     int *cplco_mantissas;
     short *cplco_exponents;
+    short unknown_28[3];
 } Ac3Channel;
+
+typedef struct {
+    short counts[3];
+    unsigned short codes[3];
+} Ac3MantissaGroups;
+
+typedef struct {
+    signed char *exponents;
+    char unknown_4[1528];
+    signed char *bap;
+    short unknown_600;
+} Ac3BitAllocation;
 
 typedef struct {
     short unknown_0[8];
@@ -159,7 +172,7 @@ typedef struct {
     short number;
     short unknown_2[2];
     short repeats;
-    short unknown_8;
+    short dither_seed;
     short karaoke;
     int downmix_coefficients[6];
     short unknown_24;
@@ -298,7 +311,9 @@ typedef struct {
     Ac3Counters unknown_490;
     char unknown_4cc[244];
     Ac3Bitstream bitstream;
-    char unknown_5d0[100];
+    Ac3MantissaGroups groups;
+    char unknown_5dc[40];
+    Ac3Channel lfe;
     char unknown_634[144];
     short present[6];
     Ac3BlockState block;

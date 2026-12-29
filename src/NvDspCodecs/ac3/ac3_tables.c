@@ -95,7 +95,7 @@ void ac3_tables_init(Ac3Tables *tables)
     tables->table.unknown_93 = var_80858508;
     tables->table.unknown_94 = var_80858578;
     tables->table.unknown_95 = var_80858620;
-    tables->table.unknown_96 = var_808586a0;
+    tables->table.unknown_96 = (const int (*)[3])var_808586a0;
     tables->table.quant3_levels = ac3_quant3_levels;
     tables->table.quant5_levels = ac3_quant5_levels;
     tables->table.quant7_levels = ac3_quant7_levels;

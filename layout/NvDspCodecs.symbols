@@ -1489,6 +1489,8 @@
 809bdcc0 mpeg4_get_bit
 809bdd20 mpeg4_get_bits
 809bdda0 mpeg4_show_bits
+809bf2c0 fn_809bf2c0
+809bf820 fn_809bf820
 809c18fc mp3dec_get_bits_short
 809c1958 mp3dec_get_bits
 809c1ac0 ac3_tables_init
@@ -1529,6 +1531,7 @@
 809d6360 ac3_start_block
 809d6920 ac3dec_decode_frame
 809d7420 var_809d7420
+809d7460 ac3_bit_allocation
 809d7e40 ac3_parse_header
 809d8c98 heap_system
 809d8c9c heap_internal
@@ -1542,6 +1545,8 @@
 809d8d80 var_809d8d80
 809d8e50 audio_port_is_video
 809d8e58 wmv_dma_channels
+809d9240 ac3_unpack_mantissas
+809d9370 ac3_decode_channel
 809d94a4 ac3_delta_bit_alloc
 809d9940 ac3_align_channels
 809d9f80 ac3_check_crc

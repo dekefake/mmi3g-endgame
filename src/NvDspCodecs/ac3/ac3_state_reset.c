@@ -10,7 +10,7 @@ void ac3_state_reset(Ac3State *state, Ac3Tables *tables)
 
     memset(state, 0, sizeof(Ac3State));
     state->tables = tables;
-    state->block.unknown_8 = 1;
+    state->block.dither_seed = 1;
     block->repeats = 0;
     output->previous_channels = -1;
     output->previous_downmix = -1;
