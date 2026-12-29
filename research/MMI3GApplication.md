@@ -1035,9 +1035,9 @@ Parked:
   `audio/listCopyCtor.cc` (`09062f48 09063288 09063404`) instantiates `CHBList<T>(const CHBList &)` as
   `misc27/MiscAV27D.cc` does.
 - CHBProxy-style constructors: `tools/genproxyctor.py` (now also with a member that has an inline empty constructor,
-  which gives the `add #12,r15` ahead of the vptr store; `hb/proxyCtorEmptyMember.cc`, 28) and
-  `tools/genproxyctor2.py` (`hb/proxyCtorMembers.cc`, 120: vptr stores of members with an inline constructor and
-  constructor calls of other members after the base call, `-fno-optimize-sibling-calls`); `0906b7f8` by hand in
+  which gives the `add #12,r15` ahead of the vptr store; `hb/proxyCtorEmptyMember.cc`, 28);
+  `C<Interface>ProxyConstructor.cc` (119) hold the constructors with attribute members and their factories. The
+  interface name of a proxy is the string its getter passes to `hbGetProxy` with the factory; `0906b7f8` by hand in
   `audio/proxyCtorVptrMembers.cc`. `081ce800 081da7b4 08f5fbd8 09030758` (member constructors with constant arguments, a vptr member and a
   2-aligned member at +166) by hand in `hb/proxyCtorArgMembers.cc`. Left: about 30 the parser rejects.
 - `tools/genstubrequest.py` (`hb/stubRequestInst.cc`, 47): the stubs' request handlers with up to four requests,

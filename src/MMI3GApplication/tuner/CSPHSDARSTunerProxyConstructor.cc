@@ -1,0 +1,97 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHSDARSTunerProxyC1Eii=0x0871bcd0 _ZTV19CSPHSDARSTunerProxy=0x095d8580 _ZN12Attribute112C1Ev=0x0907abe4 _ZN12Attribute132C1Ev=0x0907ac46 _ZN12Attribute160C1Ev=0x0907acbc _ZN12Attribute192C1Ev=0x0907ad3c _ZN13CSDARSStationC1Ev=0x0907a5d0 _ZN12Attribute224C1Ev=0x0871b9f4 _ZN12Attribute256C1Ev=0x0871bcb0 _ZN15CSDARSRadioTextC1Ev=0x0907a9a8 */
+#include "CHBString.h"
+
+void *operator new(unsigned size) throw();
+
+const int *attributeInfo() __asm__("FUN_0871b974");
+
+class CHBClient {
+public:
+    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
+    virtual ~CHBClient();
+
+private:
+    char m_4[96];
+};
+
+struct Attribute112 {
+    Attribute112();
+
+    int m_0[5];
+};
+
+struct Attribute132 {
+    Attribute132();
+
+    int m_0[7];
+};
+
+struct Attribute160 {
+    Attribute160();
+
+    int m_0[8];
+};
+
+struct Attribute192 {
+    Attribute192();
+
+    int m_0[3];
+};
+
+struct CSDARSStation {
+    CSDARSStation();
+
+    int m_0[5];
+};
+
+struct Attribute224 {
+    Attribute224();
+
+    int m_0[8];
+};
+
+struct Attribute256 {
+    Attribute256();
+
+    int m_0[6];
+};
+
+struct CSDARSRadioText {
+    CSDARSRadioText();
+
+    int m_0[9];
+};
+
+class CSPHSDARSTunerProxy : public CHBClient {
+public:
+    CSPHSDARSTunerProxy(int a, int b);
+    virtual ~CSPHSDARSTunerProxy();
+
+private:
+    int m_100[1];
+    CHBString m_104;
+    CHBString m_108;
+    Attribute112 m_112;
+    Attribute132 m_132;
+    Attribute160 m_160;
+    Attribute192 m_192;
+    CSDARSStation m_204;
+    Attribute224 m_224;
+    Attribute256 m_256;
+    CSDARSRadioText m_280;
+    int m_versions[12];
+    int m_requests[2];
+};
+
+CSPHSDARSTunerProxy::CSPHSDARSTunerProxy(int a, int b)
+    : CHBClient(a, b, 15, attributeInfo(), m_versions, m_requests)
+{
+}
+
+CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(int a, int b) __asm__("FUN_0871bdc0");
+
+CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(int a, int b)
+{
+    return new CSPHSDARSTunerProxy(a, b);
+}
