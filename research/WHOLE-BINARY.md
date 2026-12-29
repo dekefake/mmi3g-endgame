@@ -198,7 +198,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
 
 - Every toolchain is a flake package (`nix/toolchains.nix`) with its `patches/` applied, and `nix develop` exports
   its path: `$BINUTILS_2_13_2_1`, `$BINUTILS_2_15`, `$BINUTILS_2_16_1` (`gas/as-new`, `ld/ld-new`, `binutils/ar`),
-  `$GCC_2_95_3`, `$GCC_2_95_3_QNX_NTO`, `$GCC_3_3_5`, `$GCC_3_4_4` (`gcc/xgcc`, `gcc/cc1`, ...),
+  `$GCC_2_95_3`, `$GCC_2_95_3_QNX_NTO`, `$GCC_3_4_4` (`gcc/xgcc`, `gcc/cc1`, ...),
   `$GCC_3_3_QNX` and `$QNX_INCLUDE` (the QNX 6.3.2 headers, `.cache/qnx-target/usr/include`: `qnx/include` plus
   libstdc++ from the 3.3 branch per `qnx/libstdc++-headers.txt`). Changing a patch rebuilds the toolchain.
   `tools/seed_sources.sh` adds the source archives in `.cache/src` to the Nix store so nothing is downloaded.
@@ -461,12 +461,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
     it). Its libgcc is GCC 3.4's own, non-PIC: `lib1funcs-3.4.s` pieces, the QNX branch's `config/sh/divdi.c`
     and 3.4.4 `libgcc2.c` (`L_udivmoddi4`, `L_clz`) at 3.4.4 `-O2 -fno-delayed-branch -fno-regmove`, with the
     config headers of `src/ndr/libgcc`.
-  - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not
-    (`patches/gcc/gcc-*-sh-save-pr-with-frame-pointer.patch`).
-- `$GCC_3_3_5` is FSF GCC 3.3.5 with QNX changes; it compiles the asmtree overrides (`SOURCE.md`, `tools/match.py`).
-  The changes: `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
-  dependence to the last scheduled insn), `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
-  sorted by rank and merged under the ready ones, ties to the older) and `gcc-3.3.5-sh-save-pr-with-frame-pointer.patch`.
+  - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not.
 - Telling 3.4.4 from 3.3.5: 3.4.4 turns `if (a == b) r = 0; else r = 1;` into `subc`/`add #1` (3.3.5 never emits
   that), and with an `int` flag `resp != 0 && fail == 1` becomes `mov #-1`/`negc`/`and` (3.3.5 needed `_Bool`).
 - GCC 3.4.4 changes found through SQLite 3.3.7 (statically linked into PSSBSSProcess). A 64-bit `HOST_WIDE_INT`
@@ -1017,8 +1012,7 @@ the old-SDK one (test-dev-nvram, ipc-test).
    - A `GCC: (GNU) 3.4.4` binary whose argument loads sit at their computation (`mov.l @(8,r4),r5` before the
      function pointer load, `sts macl,r5` right after the `mul.l`) where 3.4.4 moves them to the argument copy was
      built with 3.3's combine: 3.4 refuses to combine into a hard register only when its class is likely spilled.
-     `$GCC_3_3_QNX` with `-fno-ident` and the `.comment` entries written by the build matches it (libhybrid);
-     `$GCC_3_3_5` gives the same code but saves `pr` in leaf functions.
+     `$GCC_3_3_QNX` with `-fno-ident` and the `.comment` entries written by the build matches it (libhybrid).
    - A parameter held in two callee-saved registers at once (`mov r6,r10; mov r6,r9`) is used under two names:
      a local copy (`ctx = (void *)h;`) for some uses, the parameter for the others (libhybrid's `Platform` wrappers
      lock with the copy and pass the parameter).
@@ -5220,7 +5214,7 @@ and its choices say what the source was.
 - To see the chains, ticks and available sets, build a diagnostic stock 3.3.5 (it renames like QNX's, only the
   scheduling differs) with an `fprintf` after `do_replace (this, best_new_reg)` in `regrename.c` printing `reg`,
   `best_new_reg`, `this_tick` and `tick[]` of the registers not in `this_unavailable`: `overrideAttrs` with a
-  `postPatch` on `gcc-3_3_5`, built with `nix build --impure -f`. `-dn` dumps the insns the chains refer to.
+  `postPatch` on FSF 3.3.5 sources, built with `nix build --impure -f`. `-dn` dumps the insns the chains refer to.
   The same override works on `gcc-3_3_qnx` itself (`builtins.getFlake` on a copy of `flake.nix`, `flake.lock`, `nix`,
   `patches` and `qnx`; about two minutes on devbox): an `fprintf` of `reg_names[new_reg]` and `tick[new_reg]` in
   the candidate loop puts every chain's candidates and ticks on its `renamed as` line. The store directory copied

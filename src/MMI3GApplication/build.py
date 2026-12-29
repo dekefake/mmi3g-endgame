@@ -12,7 +12,7 @@ orig = "ifs-root_41/mnt/ifs-root/usr/apps/MMI3GApplication"
 NAME = "MMI3GApplication"
 LAYOUT = "layout/" + NAME
 POOL = "mmi3gapplication"
-SOURCE = ("GCC_2_95_3=$GCC_2_95_3 GCC_2_95_3_QNX_NTO=$GCC_2_95_3_QNX_NTO GCC_3_3_5=$GCC_3_3_5 GCC_3_4_4=$GCC_3_4_4 "
+SOURCE = ("GCC_2_95_3=$GCC_2_95_3 GCC_2_95_3_QNX_NTO=$GCC_2_95_3_QNX_NTO GCC_3_4_4=$GCC_3_4_4 "
           "GCC_3_4_4_SJLJ=$GCC_3_4_4_SJLJ GCC_3_4_4_SRC=$GCC_3_4_4_SRC QNX_INCLUDE=$QNX_INCLUDE BINUTILS_2_16_1=$BINUTILS_2_16_1 OBJCOPY=$objcopy "
           "$python -I tools/appsource.py %s --output $folder --objects $objects --depfile $folder/$objects.d $how -- $in $flags")
 

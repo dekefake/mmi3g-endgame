@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GCC = os.path.join(os.environ["GCC_3_3_5"], "gcc")
+GCC = os.path.join(os.environ["GCC_3_4_4"], "gcc")
 FLAGS = ["-m4", "-ml", "-fno-delayed-branch", "-fno-leading-underscore"]
 CROSS = "sh4-unknown-linux-gnu-"
 
@@ -45,7 +45,7 @@ def main():
         gcc, flags = GCC, []
         for f in args.flags.split() or ["-O2"]:
             if f.startswith("-gcc="):
-                env, sub = {"3.3": ("GCC_3_3_5", "gcc"), "2.95": ("GCC_2_95_3", "gcc"), "3.4": ("GCC_3_4_4", "gcc"),
+                env, sub = {"2.95": ("GCC_2_95_3", "gcc"), "3.4": ("GCC_3_4_4", "gcc"),
                             "q3.3": ("GCC_3_3_QNX", "gcc")}[f[5:]]
                 gcc = os.path.join(os.environ[env], sub)
             else:

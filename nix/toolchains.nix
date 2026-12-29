@@ -81,10 +81,6 @@ let
     patch -s -p1 < ${../patches/gcc/qnx-branch + "/gcc-${ver}.patch"}
     xargs rm -f < ${../patches/gcc/qnx-branch + "/gcc-${ver}.deleted"}
   '';
-  gcc335src = [
-    (gnu "gcc/gcc-3.3.5/gcc-core-3.3.5.tar.bz2" "3c3647a258b74a6a9a3b4f23a8c16c869d566fc9088a43920a98c63fdacdceeb")
-    (gnu "gcc/gcc-3.3.5/gcc-g++-3.3.5.tar.bz2" "6bad5aed393ef086e90ba1b9bc1499eaa12bba344e687bffbda703c6ff56ca69")
-  ];
   gcc34src = {
     "3.4.4" = [
       (gnu "gcc/gcc-3.4.4/gcc-core-3.4.4.tar.bz2" "a390ca6123fe71c665f4422e124ced31efbbe98dd08e8f8d171caeba892ab472")
@@ -210,12 +206,6 @@ rec {
     triplet = "i686";
     preprocessor = true;
   }).overrideAttrs { pname = "gcc-sh-qnx-nto"; };
-  gcc-3_3_5 = gcc {
-    ver = "3.3.5";
-    srcs = gcc335src;
-    patches = patchDir ../patches/gcc "gcc-3.3.5-";
-    cxx = true;
-  };
   gcc-3_4_4 = gcc34 "3.4.4";
   gcc-3_4_4-src = pkgs.runCommand "gcc-3.4.4-src" { } ''
     mkdir $out

@@ -13949,7 +13949,7 @@ plain arm is the `else`: `if (argv[1] != NULL) { ... } else { handler(NULL, NULL
 - A range check in an inline helper gives `cmp/hs; bf` where the written-out test gives `cmp/hi; bt`.
 - `x ? 4 : 0` and `if (x) n++` give `tst; subc; add #1`; `n += x != 0` gives `mov #-1; negc`.
 - An early `return;` right after a trace call duplicates the trace destructor; an `else` arm shares it.
-- Member-pointer calls that test the virtual bit with `tst #1` come from `-gcc=3.3`.
+- Member-pointer calls that test the virtual bit with `tst #1` come from GCC 3.3 (`-gcc=q3.3`).
 - An 8-byte struct result stored to the stack and read back (`mov.l r0,@(4,r14); mov.l @(4,r14),r2`): the local is a small class
   around it with a destructor, even an empty one (`CDivision` in `waveplayer/CHBGWavePlayer_device.cc`); constructors,
   references and `volatile` leave it in registers or load it too late.

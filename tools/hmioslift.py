@@ -31,9 +31,6 @@ SETS = {
     'nd': '-gcc=3.4 %s -fno-delayed-branch' % BASE,
     'nd_nosib': '-gcc=3.4 %s -fno-delayed-branch -fno-optimize-sibling-calls' % BASE,
     'nosib_cse': '-gcc=3.4 %s -fdelayed-branch -fno-optimize-sibling-calls -fno-rerun-cse-after-loop' % BASE,
-    'g33': '-gcc=3.3 %s -fdelayed-branch' % BASE,
-    'g33_nosib': '-gcc=3.3 %s -fdelayed-branch -fno-optimize-sibling-calls' % BASE,
-    'g33_nd': '-gcc=3.3 %s -fno-delayed-branch' % BASE,
 }
 DELAYED = ('rts', 'jsr', 'jmp', 'bra', 'bt.s', 'bf.s')
 FILES = {}
@@ -409,16 +406,16 @@ def nodelay(ins):
 def sets_for(ins):
     leaf = not any(mn in ('jsr', 'jmp') for _, mn, _, _ in ins)
     if nodelay(ins):
-        return ['nd', 'g33_nd'] if leaf else ['nd_nosib', 'nd', 'g33_nd']
+        return ['nd'] if leaf else ['nd_nosib', 'nd']
     if leaf:
-        return ['nosib', 'nosib_nofp', 'nosib_cse', 'g33']
-    return ['nosib', 'sib', 'nosib_nofp', 'nofp', 'nosib_cse', 'g33', 'g33_nosib']
+        return ['nosib', 'nosib_nofp', 'nosib_cse']
+    return ['nosib', 'sib', 'nosib_nofp', 'nofp', 'nosib_cse']
 
 
 def compile_chunk(items, flags, tmp, tag):
     """items: (label, decls, text) -> {label: bytes}; drops items GCC rejects."""
     fl = flags.split()
-    g = os.environ['GCC_3_4_4' if fl[0] == '-gcc=3.4' else 'GCC_3_3_5'] + '/gcc'
+    g = os.environ['GCC_3_4_4'] + '/gcc'
     fl = fl[1:]
     src = os.path.join(tmp, tag + '.c')
     while True:

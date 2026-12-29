@@ -19,7 +19,7 @@ import cplace
 import splitfuncs
 from objmatch import symbols
 
-COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_3_3_5", "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
+COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
 QNX = ["-I" + os.environ["QNX_INCLUDE"], "-D__LANGUAGE_C", "-D_LANGUAGE_C", "-D__QNX__", "-D__QNXNTO__", "-D__unix__",
        "-D__unix", "-D__ELF__", "-D__SH__", "-D__SH4__", "-D__sh__", "-D__LITTLEENDIAN__"]
 ASSEMBLER = os.environ["BINUTILS_2_16_1"] + "/gas/as-new"

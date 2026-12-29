@@ -17,13 +17,11 @@ ap.add_argument('asm')
 ap.add_argument('outdir')
 ap.add_argument('names', help='file of FUN_ names to lift')
 ap.add_argument('--nodelay', action='store_true', help='functions built with -fno-delayed-branch')
-ap.add_argument('--gcc33', action='store_true', help='compile with GCC 3.3.5')
 args = ap.parse_args()
 if args.nodelay:
     ls.use_nodelay()
 ASM = args.asm
-GCC = os.environ['GCC_3_3_5' if args.gcc33 else 'GCC_3_4_4'] + '/gcc'
-GCCV = '3.3' if args.gcc33 else '3.4'
+GCC = os.environ['GCC_3_4_4'] + '/gcc'
 only = set(open(args.names).read().split())
 outdir = args.outdir
 EXTRA = ['-fno-rerun-cse-after-loop']
@@ -145,6 +143,6 @@ os.makedirs(outdir, exist_ok=True)
 for suffix, lst in byk.items():
     path = os.path.join(outdir, 'calls%s.cc' % suffix)
     with open(path, 'w') as f:
-        f.write('/* asmtree-cflags: -gcc=%s %s %s */\n' % (GCCV, FL[suffix], ' '.join(EXTRA)) + 'extern "C" {\n' + '\n'.join(s for _, s in sorted(lst)) + '\n}\n')
+        f.write('/* asmtree-cflags: -gcc=%s %s %s */\n' % ('3.4', FL[suffix], ' '.join(EXTRA)) + 'extern "C" {\n' + '\n'.join(s for _, s in sorted(lst)) + '\n}\n')
     print(path, len(lst))
 print(len(cands), 'cands', len(found), 'found')
