@@ -40,6 +40,19 @@ typedef struct {
     int queueId;
 } IDMA2_ChannelRec;
 
+enum { IDMA2_1D1D, IDMA2_1D2D, IDMA2_2D1D, IDMA2_2D2D };
+enum { IDMA2_ELEM32 = 0, IDMA2_ELEM16, IDMA2_ELEM8 };
+
+typedef struct {
+    int xType;
+    int elemType;
+    int numFrames;
+    int srcElementIndex;
+    int dstElementIndex;
+    int srcFrameIndex;
+    int dstFrameIndex;
+} IDMA2_Params;
+
 typedef struct {
     const void *implementationId;
     void (*dmaChangeChannels)(IALG_Handle handle, IDMA2_ChannelRec *channels);
