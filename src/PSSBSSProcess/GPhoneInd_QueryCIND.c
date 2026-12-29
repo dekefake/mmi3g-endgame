@@ -10,5 +10,6 @@ void GPhoneInd_QueryCIND(struct GPhoneInd *ind, int queue, int a, int b) __asm__
 
 void GPhoneInd_QueryCIND(struct GPhoneInd *ind, int queue, int a, int b)
 {
-    ({ GPhoneAtReq_Set(ind->at, queue, a, b, "AT+CIND?\r"); });
+    if (GPhoneAtReq_Set(ind->at, queue, a, b, "AT+CIND?\r") != 0)
+        return;
 }

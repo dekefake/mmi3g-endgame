@@ -13,5 +13,6 @@ void GPhoneCpin_Query(struct GPhoneCpin *c, int queue, int a, int b) __asm__("FU
 void GPhoneCpin_Query(struct GPhoneCpin *c, int queue, int a, int b)
 {
     c->b = b;
-    ({ GPhoneAtReq_Set(c->at, queue, a, b, "AT+CPIN?\r"); });
+    if (GPhoneAtReq_Set(c->at, queue, a, b, "AT+CPIN?\r") != 0)
+        return;
 }

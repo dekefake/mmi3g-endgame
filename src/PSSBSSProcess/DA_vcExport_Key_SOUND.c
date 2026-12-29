@@ -32,10 +32,8 @@ int DA_vcExport_Key_SOUND(struct DA_Instance *self, struct DA_vcProp *pData, str
             CDispatcher_SendError2Router(self->owner,
                 "DA_vcExport_Key_SOUND(): function call GCFStrArray_GetNumOfItems() failed.");
         } else {
-            char *param = pParserObject->param;
             char *buf = pParserObject->buf;
-            StarRec_PAL_memset(param, 0, 100);
-            __asm__ ("" : : "r" (param));
+            StarRec_PAL_memset(pParserObject->param, 0, 100);
             if (nparams != 0) {
             if (num != 1) {
                 ret = 1;
@@ -47,13 +45,13 @@ int DA_vcExport_Key_SOUND(struct DA_Instance *self, struct DA_vcProp *pData, str
                     CDispatcher_SendError2Router(self->owner,
                         "DA_vcExport_Key_SOUND(): function call GCFStrArray_Get() failed.");
                 } else {
-                    ret = DA_vcExport_Extract_PropParam(self, pData->params, param, pParserObject->version, 71, 71);
+                    ret = DA_vcExport_Extract_PropParam(self, pData->params, pParserObject->param, pParserObject->version, 71, 71);
                     if (ret != 0)
                         CDispatcher_SendError2Router(self->owner,
                             "DA_vcExport_Key_SOUND(): function call DA_vcExport_Extract_PropParam() failed.");
                     if (pParserObject->foldState != 6) {
                         StarRec_PAL_strcat(buf, "SOUND");
-                        StarRec_PAL_strcat(buf, param);
+                        StarRec_PAL_strcat(buf, pParserObject->param);
                         StarRec_PAL_strcat(buf, da_vcColon);
                     }
                     ret = DA_vcExport_Encode_strcatFold(buf, value);
@@ -79,15 +77,15 @@ int DA_vcExport_Key_SOUND(struct DA_Instance *self, struct DA_vcProp *pData, str
                     CDispatcher_SendError2Router(self->owner,
                         "DA_vcExport_Key_SOUND(): function call GCFStrArray_Get() failed.");
                 } else {
-                    StarRec_PAL_strcat(param, ";");
-                    StarRec_PAL_strcat(param, "X-IRMC-N");
-                    ret = DA_vcExport_Extract_PropParam(self, pData->params, param, pParserObject->version,
+                    StarRec_PAL_strcat(pParserObject->param, ";");
+                    StarRec_PAL_strcat(pParserObject->param, "X-IRMC-N");
+                    ret = DA_vcExport_Extract_PropParam(self, pData->params, pParserObject->param, pParserObject->version,
                                                         pParserObject->charset, pParserObject->encoding);
                     if (ret != 0)
                         CDispatcher_SendError2Router(self->owner,
                             "DA_vcExport_Key_SOUND(): function call DA_vcExport_Extract_PropParam() failed.");
                     StarRec_PAL_strcat(buf, "SOUND");
-                    StarRec_PAL_strcat(buf, param);
+                    StarRec_PAL_strcat(buf, pParserObject->param);
                     StarRec_PAL_strcat(buf, da_vcColon);
                     ret = DA_vcExport_Encode_strcat(self, buf, 0x800, v0, pParserObject->charset,
                                                     pParserObject->encoding);
