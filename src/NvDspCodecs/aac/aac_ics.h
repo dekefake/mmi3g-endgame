@@ -96,6 +96,7 @@ typedef struct {
 } AacTables;
 
 int aac_get_bits(AacBitBuffer *buffer, int count);
+int aac_align_bits(AacBitBuffer *buffer);
 void aac_byte_align(AacBitBuffer *buffer, int *start);
 void aac_skip_data_stream(AacBitBuffer *buffer, int *start);
 

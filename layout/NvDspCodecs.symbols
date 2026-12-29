@@ -1637,6 +1637,7 @@
 809b8e80 divx3_idct8x8_add
 809b95e0 divx3_dequant_h263
 809b99c0 divx3_copy_rows
+809b9d00 aac_align_bits
 809ba95c adts_read_syncword
 809ba9ac adts_find_syncword
 809bb580 aac_core_set_tables

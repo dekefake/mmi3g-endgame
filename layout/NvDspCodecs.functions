@@ -634,6 +634,7 @@
 809a5b68 4 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_activate -o2 --symdebug:none
 809a5b6c 84 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_fill_fxns -o2 --symdebug:none
 809a5c00 24c src/NvDspCodecs/sbcenc/sbcenc_codec.c .text -o2 --symdebug:none
+809b9d00 40 src/NvDspCodecs/aac/aac_align_bits.c .text 4.32 -o2 -ml3 -mt -ms2
 809ba95c 12c src/NvDspCodecs/aac/aac_adts.c .text 4.32 -o2 -ml3 -mt -ms2
 809bb580 14 src/NvDspCodecs/aac/aac_core.c .text=_aac_core_set_tables 4.32 -o2 -ml3 -mt -ms2
 809bb594 e8 src/NvDspCodecs/aac/aac_core.c .gap=_aac_core_open 4.32 -o2 -ml3 -mt -ms2
