@@ -1,38 +1,29 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/starrec.h"
 
-int internStarRec_PAL_realloc();
-int StarRec_PAL_strncpy();
-int FUN_081043d8();
+void *internStarRec_PAL_realloc(void *p, int size);
+char *StarRec_PAL_strncpy(char *dst, const char *src, int n);
 
-int SAIPDevCBData_2425(int a0, int a1, int a2) __asm__("FUN_08104598");
+int Rps_CopyText(char **value, const char *text, int len) __asm__("FUN_08104598");
 
-int SAIPDevCBData_2425(int a0, int a1, int a2)
+int Rps_CopyText(char **value, const char *text, int len)
 {
-    int t2, t3, t5;
-    t2 = internStarRec_PAL_realloc(F(a0, 0, int), (a2 + 1));
-    if (t2 == 0) {
-        t5 = -5;
-        return t5;
-    }
-    t3 = StarRec_PAL_strncpy(t2, a1, a2);
-    F(a0, 0, int) = t3;
-    F((a2 + t3), 0, char) = 0;
-    t5 = 0;
-    return t5;
+    char *buf = internStarRec_PAL_realloc(*value, len + 1);
+
+    if (buf == 0)
+        return -5;
+    *value = StarRec_PAL_strncpy(buf, text, len);
+    (*value)[len] = 0;
+    return 0;
 }
 
-int SAIPDevCBData_2426(int a0, int a1) __asm__("FUN_081045e4");
+void **Rps_GetValue(struct Rps *rps, int id) __asm__("FUN_081045e4");
 
-int SAIPDevCBData_2426(int a0, int a1)
+void **Rps_GetValue(struct Rps *rps, int id)
 {
-    int t1, t2, t3;
-    t1 = FUN_081043d8(a0, 0, a1);
-    if (t1 == 0) {
-        t3 = 0;
-        return t3;
-    }
-    t2 = F(t1, 12, int);
-    t3 = t2;
-    return t3;
+    struct RpsItem *item = Rps_Find(rps, 0, id);
+
+    if (item == 0)
+        return 0;
+    return item->value;
 }

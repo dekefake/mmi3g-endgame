@@ -1,13 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void internStarRec_PAL_free(void *p);
 
-int TtsUtil_1860(void) __asm__("FUN_080d9790");
+int Spellm_FreeOutput(void *data) __asm__("FUN_080d9790");
 
-int TtsUtil_1860(void)
+int Spellm_FreeOutput(void *data)
 {
-    FUN_08049454_v();
+    internStarRec_PAL_free(data);
     return 0;
 }

@@ -1,18 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int FUN_0809a144();
+int SAIPDbgData_ClearRequests(struct SAIPDbgData *dbg) __asm__("FUN_0809a144");
 
-int SAIP_1196(int a0) __asm__("FUN_080985e4");
+int SAIP_ResetDbgModes(struct Saip *saip) __asm__("FUN_080985e4");
 
-int SAIP_1196(int a0)
+int SAIP_ResetDbgModes(struct Saip *saip)
 {
-    int t2, t3;
-    if (a0 == 0) {
-        t3 = 3;
-        return t3;
-    }
-    t2 = FUN_0809a144(F(a0, 176, int));
-    t3 = t2;
-    return t3;
+    int ret = 3;
+
+    if (saip != 0)
+        ret = SAIPDbgData_ClearRequests(saip->dbgData);
+    return ret;
 }

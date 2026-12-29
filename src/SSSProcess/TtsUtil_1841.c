@@ -1,11 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spellm/spellm.h"
 
-int FUN_080d3574();
+int Spellm_Abort(struct Spellm *spellm) __asm__("FUN_080d35fc");
 
-void TtsUtil_1841(int a0) __asm__("FUN_080d35fc");
-
-void TtsUtil_1841(int a0)
+int Spellm_Abort(struct Spellm *spellm)
 {
-    FUN_080d3574(a0, 1);
+    return Spellm_Reset(spellm, 1);
 }

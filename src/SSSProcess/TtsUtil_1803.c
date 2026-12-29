@@ -1,12 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spellm/spellm.h"
 
-int FUN_080cd3f4();
-void FUN_080cd3f4_v() __asm__("FUN_080cd3f4");
+void Spellm_SortUnits(struct Spellm *spellm, unsigned int *units, int lo, int hi, int forward) __asm__("FUN_080cd3f4");
 
-void TtsUtil_1803(int a0, int a1, int a2, int a3) __asm__("FUN_080cd5c0");
+void Spellm_Sort(struct Spellm *spellm, unsigned int *units, int num, int forward) __asm__("FUN_080cd5c0");
 
-void TtsUtil_1803(int a0, int a1, int a2, int a3)
+void Spellm_Sort(struct Spellm *spellm, unsigned int *units, int num, int forward)
 {
-    FUN_080cd3f4_v(a0, a1, 0, (a2 - 1), a3);
+    Spellm_SortUnits(spellm, units, 0, num - 1, forward);
 }

@@ -1,24 +1,19 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spellm/spellm.h"
 
-int TtsUtil_1851(int a0, int a1, int a2, int a3) __asm__("FUN_080d4b3c");
+int Spellm_IsLess(struct Spellm *spellm, int a, int b, int longer) __asm__("FUN_080d4b3c");
 
-int TtsUtil_1851(int a0, int a1, int a2, int a3)
+int Spellm_IsLess(struct Spellm *spellm, int a, int b, int longer)
 {
-    int t7, t8;
-    if (F(a0, 744, int) != 0) {
-        t8 = a3;
-        return t8;
-    }
-    t7 = ((int (*)())F(a0, 180, int))((F(a0, 760, int) + ((a1 * F(a0, 160, int)) << 2)), (F(a0, 760, int) + ((a2 * F(a0, 160, int)) << 2)));
-    if (t7 > 0) {
-        t8 = 1;
-        return t8;
-    }
-    if (t7 == 0) {
-        t8 = a3;
-        return t8;
-    }
-    t8 = 0;
-    return t8;
+    int cmp;
+
+    if (spellm->f744 != 0)
+        return longer;
+    cmp = spellm->compare((const unsigned int *)spellm->f760 + a * spellm->f160,
+        (const unsigned int *)spellm->f760 + b * spellm->f160);
+    if (cmp > 0)
+        return 1;
+    if (cmp == 0)
+        return longer;
+    return 0;
 }

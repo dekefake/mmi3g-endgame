@@ -1,35 +1,32 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "srec/srec.h"
 
-int internStarRec_PAL_calloc();
+void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 
-int SAIPDevCBData_2376(int a0) __asm__("FUN_08100cbc");
+struct SrecFeatures *SrecFeatures_Create(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
 
-int SAIPDevCBData_2376(int a0)
+struct SrecFeatures *SrecFeatures_Create(struct SrecSizes *sizes)
 {
-    int t1, t2;
-    t1 = internStarRec_PAL_calloc(1, 68);
-    if (t1 == 0) {
-        t2 = 0;
-        return t2;
-    }
-    F(t1, 0, int) = F(a0, 0, int);
-    F(t1, 4, int) = F(a0, 4, int);
-    F(t1, 8, int) = F(a0, 8, int);
-    F(t1, 12, int) = F(a0, 12, int);
-    F(t1, 16, int) = F(a0, 20, int);
-    F(t1, 20, int) = F(a0, 24, int);
-    F(t1, 24, int) = F(a0, 28, int);
-    F(t1, 28, int) = F(a0, 32, int);
-    F(t1, 32, int) = F(a0, 36, int);
-    F(t1, 36, int) = F(a0, 40, int);
-    F(t1, 48, int) = F(a0, 52, int);
-    F(t1, 52, int) = F(a0, 56, int);
-    F(t1, 56, int) = F(a0, 60, int);
-    F(t1, 64, int) = F(a0, 68, int);
-    F(t1, 44, int) = F(a0, 48, int);
-    F(t1, 40, int) = F(a0, 44, int);
-    F(t1, 60, int) = F(a0, 64, int);
-    t2 = t1;
-    return t2;
+    struct SrecFeatures *features = internStarRec_PAL_calloc(1, sizeof(*features));
+
+    if (features == 0)
+        return 0;
+    features->f0[0] = sizes->f0[0];
+    features->f0[1] = sizes->f0[1];
+    features->f0[2] = sizes->f0[2];
+    features->f0[3] = sizes->f0[3];
+    features->f0[4] = sizes->f20[0];
+    features->f0[5] = sizes->f20[1];
+    features->f0[6] = sizes->f20[2];
+    features->f0[7] = sizes->f20[3];
+    features->f0[8] = sizes->f20[4];
+    features->f0[9] = sizes->f20[5];
+    features->f48 = sizes->f20[8];
+    features->f52 = sizes->f20[9];
+    features->f56 = sizes->f20[10];
+    features->f64 = sizes->f20[12];
+    features->f44 = sizes->f20[7];
+    features->f0[10] = sizes->f20[6];
+    features->f60 = sizes->f20[11];
+    return features;
 }

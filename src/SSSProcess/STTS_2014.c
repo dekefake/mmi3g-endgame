@@ -1,15 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "stts/stts.h"
 
-int SVOX_ResetAbort();
+int SVOX_ResetAbort(void *engine, void *channel);
 
-int STTS_2014(int a0) __asm__("FUN_080e2db0");
+int Svox_Finish(struct Svox *svox) __asm__("FUN_080e2db0");
 
-int STTS_2014(int a0)
+int Svox_Finish(struct Svox *svox)
 {
-    int t4;
-    t4 = 0;
-    if (a0 == 0 || SVOX_ResetAbort(F(a0, 0, int), F(a0, 4, int)) != 0)
-        t4 = 1;
-    return t4;
+    int ret = 0;
+
+    if (svox == 0 || SVOX_ResetAbort(svox->engine, svox->channel) != 0)
+        ret = 1;
+    return ret;
 }

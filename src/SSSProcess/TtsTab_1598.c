@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/segment.h"
 
-void TtsTab_1598(int a0) __asm__("FUN_080b272a");
+void seg_SetF112(struct Segmenter *seg) __asm__("FUN_080b272a");
 
-void TtsTab_1598(int a0)
+void seg_SetF112(struct Segmenter *seg)
 {
-    F(a0, 112, int) = 1;
-    F(a0, 116, int) = 2;
+    seg->f108[1] = 1;
+    seg->f108[2] = 2;
 }

@@ -1,96 +1,62 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int StarRec_PAL_strlen();
-int StarRec_PAL_strncmp();
+int StarRec_PAL_strlen(const char *s);
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 
-int Prompt_723(int a0) __asm__("FUN_080654d0");
+const char *playerIsTep(const char *name) __asm__("FUN_080654d0");
 
-int Prompt_723(int a0)
+const char *playerIsTep(const char *name)
 {
-    int t1, t2;
-    if (a0 == 0) {
-        t2 = 0;
-        return t2;
-    }
-    t1 = StarRec_PAL_strncmp(a0, (int)"@voice:", 7);
-    if (t1 != 0) {
-        t2 = 0;
-        return t2;
-    }
-    t2 = (a0 + 7);
-    return t2;
+    if (name == 0)
+        return 0;
+    if (StarRec_PAL_strncmp(name, "@voice:", 7) != 0)
+        return 0;
+    return name + 7;
 }
 
-int Prompt_724(int a0) __asm__("FUN_08065504");
+const char *playerIsVepFile(const char *name) __asm__("FUN_08065504");
 
-int Prompt_724(int a0)
+const char *playerIsVepFile(const char *name)
 {
-    int t1, t2, t4;
-    if (a0 == 0) {
-        t4 = 0;
-        return t4;
-    }
-    t1 = StarRec_PAL_strncmp(a0, (int)"@text:", 6);
-    if (t1 != 0) {
-        t2 = StarRec_PAL_strncmp(a0, (int)"@list:", 6);
-        if (t2 != 0) {
-            t4 = 0;
-            return t4;
-        }
-    }
-    t4 = (a0 + 6);
-    return t4;
+    if (name == 0)
+        return 0;
+    if (StarRec_PAL_strncmp(name, "@text:", 6) != 0 && StarRec_PAL_strncmp(name, "@list:", 6) != 0)
+        return 0;
+    return name + 6;
 }
 
-int Prompt_725(int a0) __asm__("FUN_0806554c");
+int playerHasVepExtension(const char *name) __asm__("FUN_0806554c");
 
-int Prompt_725(int a0)
+int playerHasVepExtension(const char *name)
 {
-    int t1, t4;
-    if (a0 == 0) {
-        t4 = 0;
-        return t4;
-    }
-    t1 = StarRec_PAL_strlen();
-    if (F((t1 + a0), -4, char) != 46) {
-        t4 = 0;
-        return t4;
-    }
-    if (F((t1 + a0), -3, char) != 118) {
-        t4 = 0;
-        return t4;
-    }
-    if (F((t1 + a0), -2, char) == 101 && F((t1 + a0), -1, char) == 112) {
-        t4 = 1;
-        return t4;
-    }
-    t4 = 0;
-    return t4;
+    const char *end;
+
+    if (name == 0)
+        return 0;
+    end = name + StarRec_PAL_strlen(name);
+    if (end[-4] != '.')
+        return 0;
+    if (end[-3] != 'v')
+        return 0;
+    if (end[-2] == 'e' && end[-1] == 'p')
+        return 1;
+    return 0;
 }
 
-int Prompt_726(int a0) __asm__("FUN_080655a0");
+int playerHasTepExtension(const char *name) __asm__("FUN_080655a0");
 
-int Prompt_726(int a0)
+int playerHasTepExtension(const char *name)
 {
-    int t1, t4;
-    if (a0 == 0) {
-        t4 = 0;
-        return t4;
-    }
-    t1 = StarRec_PAL_strlen();
-    if (F((t1 + a0), -4, char) != 46) {
-        t4 = 0;
-        return t4;
-    }
-    if (F((t1 + a0), -3, char) != 116) {
-        t4 = 0;
-        return t4;
-    }
-    if (F((t1 + a0), -2, char) == 101 && F((t1 + a0), -1, char) == 112) {
-        t4 = 1;
-        return t4;
-    }
-    t4 = 0;
-    return t4;
+    const char *end;
+
+    if (name == 0)
+        return 0;
+    end = name + StarRec_PAL_strlen(name);
+    if (end[-4] != '.')
+        return 0;
+    if (end[-3] != 't')
+        return 0;
+    if (end[-2] == 'e' && end[-1] == 'p')
+        return 1;
+    return 0;
 }

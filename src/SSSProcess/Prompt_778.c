@@ -1,23 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "audiomatrix/amxsvccomp.h"
 
-int CDispatcher_SendError2Router();
-int FUN_0806d9b8();
+int sAmxSvcComp_CbCtrlReset(struct AmxSvcComp *comp, void *message) __asm__("FUN_0806e8b0");
 
-int Prompt_778(int a0, int a1) __asm__("FUN_0806e8b0");
-
-int Prompt_778(int a0, int a1)
+int sAmxSvcComp_CbCtrlReset(struct AmxSvcComp *comp, void *message)
 {
-    int t7;
-    t7 = 0;
-    if (a0 == 0)
-        t7 = 1;
-    else if (a1 == 0) {
-        CDispatcher_SendError2Router(F(a0, 4, int), (int)"AmxSvcComp_Init(): invalid parameter 'pMessage'.");
-        t7 = 1;
-    } else if (FUN_0806d9b8(a0, "*", 1) != 0) {
-        CDispatcher_SendError2Router(F(a0, 4, int), (int)"sAmxSvcComp_CbCtrlReset(): sAmxSvcComp_SetMode() failed.");
-        t7 = 1;
+    int ret = 0;
+
+    if (comp == 0)
+        ret = 1;
+    else if (message == 0) {
+        CDispatcher_SendError2Router(comp->cdispatcher, "AmxSvcComp_Init(): invalid parameter 'pMessage'.");
+        ret = 1;
+    } else if (sAmxSvcComp_SetMode(comp, "*", 1) != 0) {
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_CbCtrlReset(): sAmxSvcComp_SetMode() failed.");
+        ret = 1;
     }
-    return t7;
+    return ret;
 }

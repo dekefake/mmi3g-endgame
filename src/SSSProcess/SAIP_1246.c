@@ -1,24 +1,20 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int SAIP_1246(int a0, int a1) __asm__("FUN_0809a35c");
+int SAIPDbgData_ModeListGetNext(struct SAIPDbgData *dbg, struct GCFStruct **gcf) __asm__("FUN_0809a35c");
 
-int SAIP_1246(int a0, int a1)
+int SAIPDbgData_ModeListGetNext(struct SAIPDbgData *dbg, struct GCFStruct **gcf)
 {
-    int t1, t3;
-    t3 = 1;
-    t3 = 1;
-    if (a0 == 0)
-        t3 = 5;
-    else if (a1 == 0)
-        t3 = 4;
-    else {
-        t1 = F(a0, 12, int);
-        if (F(a0, 12, int) != 0) {
-            F(a1, 0, int) = F(t1, 0, int);
-            F(a0, 12, int) = F(t1, 4, int);
-        } else
-            F(a1, 0, int) = t1;
-    }
-    return t3;
+    int ret = 1;
+
+    if (dbg == 0)
+        ret = 5;
+    else if (gcf == 0)
+        ret = 4;
+    else if (dbg->lastRequest != 0) {
+        *gcf = dbg->lastRequest->gcf;
+        dbg->lastRequest = dbg->lastRequest->next;
+    } else
+        *gcf = 0;
+    return ret;
 }

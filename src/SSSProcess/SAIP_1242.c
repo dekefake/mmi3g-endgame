@@ -1,32 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int FUN_08099e88();
+int SAIPDbgData_ClearRequests(struct SAIPDbgData *dbg) __asm__("FUN_0809a144");
 
-int SAIP_1242(int a0) __asm__("FUN_0809a144");
-
-int SAIP_1242(int a0)
+int SAIPDbgData_ClearRequests(struct SAIPDbgData *dbg)
 {
-    int t2, t3;
-    t3 = 1;
-    if (a0 == 0)
-        t3 = 5;
-    else if (F(a0, 8, int) != 0) {
-        t2 = FUN_08099e88(a0);
-        t3 = t2;
-    }
-    return t3;
+    int ret = 1;
+
+    if (dbg == 0)
+        ret = 5;
+    else if (dbg->requests != 0)
+        ret = SAIPDbgData_FreeRequests(dbg);
+    return ret;
 }
 
-int SAIP_1243(int a0) __asm__("FUN_0809a16c");
+int SAIPDbgData_ModeListReset(struct SAIPDbgData *dbg) __asm__("FUN_0809a16c");
 
-int SAIP_1243(int a0)
+int SAIPDbgData_ModeListReset(struct SAIPDbgData *dbg)
 {
-    int t2;
-    t2 = 1;
-    if (a0 == 0)
-        t2 = 5;
+    int ret = 1;
+
+    if (dbg == 0)
+        ret = 5;
     else
-        F(a0, 12, int) = F(a0, 8, int);
-    return t2;
+        dbg->lastRequest = dbg->requests;
+    return ret;
 }

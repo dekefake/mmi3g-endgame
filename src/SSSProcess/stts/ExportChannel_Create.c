@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct ExportOps {
-    int (*close)(struct ExportOps *ops);
-    int (*connect)(struct ExportOps *ops);
-    int (*send)(struct ChanRef *ref, void *msg);
-    int (*disconnect)(struct ExportOps *ops);
-    struct Chan *chan;
-};
-
 int MsgQueue_Init(void **queue, int size);
 int ExportChannel_Free(struct ExportOps *ops) __asm__("FUN_080e37e4");
 int ExportChannel_Open(struct ExportOps *ops) __asm__("FUN_080e442c");

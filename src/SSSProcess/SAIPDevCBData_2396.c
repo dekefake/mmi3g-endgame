@@ -1,23 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/starrec.h"
+#include "starrec/searchnet.h"
 
-int internStarRec_PAL_free();
+void StarRecNet_FreeNames(struct SearchNet **search) __asm__("FUN_081026a8");
 
-void SAIPDevCBData_2396(int a0, int a1) __asm__("FUN_081026a8");
-
-void SAIPDevCBData_2396(int a0, int a1)
+void StarRecNet_FreeNames(struct SearchNet **search)
 {
-    int t1, t4;
-    t1 = F(a0, 0, int);
-    if (F(a0, 0, int) == 0)
+    struct SearchNet *s = *search;
+
+    if (s == 0)
         return;
-    internStarRec_PAL_free(F(t1, 4, int), a1);
-    t4 = F(t1, 12, int);
-    F(t1, 4, int) = 0;
-    internStarRec_PAL_free(t4);
-    F(t1, 12, int) = 0;
-    F(t1, 8, int) = 0;
-    F(t1, 0, int) = 0;
-    internStarRec_PAL_free(F(a0, 0, int));
-    F(a0, 0, int) = 0;
+    internStarRec_PAL_free(s->nodes);
+    s->nodes = 0;
+    internStarRec_PAL_free(s->arcs);
+    s->arcs = 0;
+    s->narcs = 0;
+    s->count = 0;
+    internStarRec_PAL_free(*search);
+    *search = 0;
 }

@@ -1,37 +1,37 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "stts/stts.h"
 
-int SVOX_GetSynthModifInt();
+int SVOX_GetSynthModifInt(void *engine, void *channel, int id, int *value);
 
-int STTS_2010(int a0, int a1) __asm__("FUN_080e2c64");
+int Svox_GetSpeed(struct Svox *svox, int *value) __asm__("FUN_080e2c64");
 
-int STTS_2010(int a0, int a1)
+int Svox_GetSpeed(struct Svox *svox, int *value)
 {
-    int t6;
-    t6 = 0;
-    if (a0 == 0 || a1 == 0 || SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 0, a1) != 0)
-        t6 = 1;
-    return t6;
+    int ret = 0;
+
+    if (svox == 0 || value == 0 || SVOX_GetSynthModifInt(svox->engine, svox->channel, 0, value) != 0)
+        ret = 1;
+    return ret;
 }
 
-int STTS_2011(int a0, int a1) __asm__("FUN_080e2ca0");
+int Svox_GetVolume(struct Svox *svox, int *value) __asm__("FUN_080e2ca0");
 
-int STTS_2011(int a0, int a1)
+int Svox_GetVolume(struct Svox *svox, int *value)
 {
-    int t6;
-    t6 = 0;
-    if (a0 == 0 || a1 == 0 || SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 2, a1) != 0)
-        t6 = 1;
-    return t6;
+    int ret = 0;
+
+    if (svox == 0 || value == 0 || SVOX_GetSynthModifInt(svox->engine, svox->channel, 2, value) != 0)
+        ret = 1;
+    return ret;
 }
 
-int STTS_2012(int a0, int a1) __asm__("FUN_080e2cdc");
+int Svox_GetPitch(struct Svox *svox, int *value) __asm__("FUN_080e2cdc");
 
-int STTS_2012(int a0, int a1)
+int Svox_GetPitch(struct Svox *svox, int *value)
 {
-    int t6;
-    t6 = 0;
-    if (a0 == 0 || a1 == 0 || SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 1, a1) != 0)
-        t6 = 1;
-    return t6;
+    int ret = 0;
+
+    if (svox == 0 || value == 0 || SVOX_GetSynthModifInt(svox->engine, svox->channel, 1, value) != 0)
+        ret = 1;
+    return ret;
 }

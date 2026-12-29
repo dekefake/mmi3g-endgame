@@ -1,17 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "srec/srec.h"
 
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void internStarRec_PAL_free(void *p);
 
-void SAIPDevCBData_2375(int a0) __asm__("FUN_08100c94");
+void SrecFeatures_Free(struct SrecFeatures **features) __asm__("FUN_08100c94");
 
-void SAIPDevCBData_2375(int a0)
+void SrecFeatures_Free(struct SrecFeatures **features)
 {
-    int t1;
-    t1 = F(a0, 0, int);
-    if (F(a0, 0, int) == 0)
+    if (*features == 0)
         return;
-    FUN_08049454_v(t1);
-    F(a0, 0, int) = 0;
+    internStarRec_PAL_free(*features);
+    *features = 0;
 }

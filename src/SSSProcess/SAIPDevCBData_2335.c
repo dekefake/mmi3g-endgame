@@ -1,19 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080fd300();
+const unichar *GdmResCode_ReadText(struct GdmResCode *code, struct GdmResStream *stream) __asm__("FUN_080fd544");
 
-int SAIPDevCBData_2335(int a0, int a1) __asm__("FUN_080fd544");
-
-int SAIPDevCBData_2335(int a0, int a1)
+const unichar *GdmResCode_ReadText(struct GdmResCode *code, struct GdmResStream *stream)
 {
-    int t1, t2, t3;
-    t1 = FUN_080fd300(a1);
-    if (t1 == -1) {
-        t3 = 0;
-        return t3;
-    }
-    t2 = (F(a0, 48, int) + t1);
-    t3 = t2;
-    return t3;
+    int off = GdmResStream_ReadInt(stream);
+
+    if (off == -1)
+        return 0;
+    return (const unichar *)(code->texts + off);
 }

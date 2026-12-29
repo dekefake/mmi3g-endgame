@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct ExportOps {
-    int (*close)(struct ExportOps *ops);
-    int (*connect)(struct ExportOps *ops);
-    int (*send)(struct ChanRef *ref, void *msg);
-    int (*disconnect)(struct ExportOps *ops);
-    struct Chan *chan;
-};
-
 int SSSConfigMgr_Request(const char *path, void **mgr);
 int ConfigMgr_GetValueIntegerElem(void *mgr, const char *section, const char *key, int index, int *value);
 int GCFParse_Init(void **parser);

@@ -1,28 +1,25 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/lists.h"
 
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void internStarRec_PAL_free(void *p);
 
-void TtsUtil_1770(int a0) __asm__("FUN_080cbc64");
+void TtsData_Reset(struct TtsData *data) __asm__("FUN_080cbc64");
 
-void TtsUtil_1770(int a0)
+void TtsData_Reset(struct TtsData *data)
 {
-    int t1;
-    if (a0 == 0)
+    if (data == 0)
         return;
-    t1 = F(a0, 88, int);
-    if (F(a0, 88, int) != 0)
-        FUN_08049454_v(t1);
-    F(a0, 80, int) = 0;
-    F(a0, 84, int) = 0;
-    F(a0, 88, int) = 0;
-    F(a0, 92, int) = 0;
-    F(a0, 96, int) = 0;
-    F(a0, 100, int) = 0;
-    F(a0, 104, int) = 0;
-    F(a0, 108, int) = 0;
-    F(a0, 112, int) = 0;
-    F(a0, 116, int) = 0;
-    F(a0, 120, int) = 0;
+    if (data->entries != 0)
+        internStarRec_PAL_free(data->entries);
+    data->mask = 0;
+    data->index = 0;
+    data->entries = 0;
+    data->f92[0] = 0;
+    data->f92[1] = 0;
+    data->f92[2] = 0;
+    data->f92[3] = 0;
+    data->f92[4] = 0;
+    data->f92[5] = 0;
+    data->f92[6] = 0;
+    data->f92[7] = 0;
 }

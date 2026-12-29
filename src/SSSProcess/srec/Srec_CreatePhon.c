@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-struct SrecSizes {
-    int f0[4];
-    int total;
-};
-
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);

@@ -1,17 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080fe238();
-void FUN_080fe238_v() __asm__("FUN_080fe238");
+void GdmResBits_Destroy(struct GdmRes *res, struct GdmResBits **bits) __asm__("FUN_080fc114");
 
-void SAIPDevCBData_2306(int a0, int a1) __asm__("FUN_080fc114");
-
-void SAIPDevCBData_2306(int a0, int a1)
+void GdmResBits_Destroy(struct GdmRes *res, struct GdmResBits **bits)
 {
-    if (a1 == 0)
+    if (bits == 0 || *bits == 0)
         return;
-    if (F(a1, 0, int) == 0)
-        return;
-    FUN_080fe238_v(F(a0, 180, int), a1);
-    F(a1, 0, int) = 0;
+    GdmResHeap_Free(res->heap, bits);
+    *bits = 0;
 }

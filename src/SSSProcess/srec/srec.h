@@ -624,12 +624,20 @@ struct SrecPaths {
     int f4448;
 };
 
+struct SrecSizes {
+    int f0[4];
+    int total;
+    int f20[13];
+};
+
 struct SrecFeatures {
     int f0[11];
     int f44;
     int f48;
     int f52;
     int f56;
+    int f60;
+    int f64;
 };
 
 struct SrecPhon {

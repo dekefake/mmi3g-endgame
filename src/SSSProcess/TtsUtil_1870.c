@@ -1,35 +1,27 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "codec/acelp.h"
 
-int internStarRec_PAL_free();
-int FUN_08111db4();
+void internStarRec_PAL_free(void *p);
+int Acelp_ResetDecoder(AcelpDecoder *state) __asm__("FUN_08111db4");
 
-int TtsUtil_1870(int a0) __asm__("FUN_080dacb4");
+int Wbd11Stream_Free(AcelpStream *stream) __asm__("FUN_080dacb4");
 
-int TtsUtil_1870(int a0)
+int Wbd11Stream_Free(AcelpStream *stream)
 {
-    int t1, t4;
-    if (a0 == 0) {
-        t4 = -2;
-        return t4;
-    }
-    t1 = F(a0, 8, int);
-    if (F(a0, 8, int) == 0) {
-        t4 = -2;
-        return t4;
-    }
-    internStarRec_PAL_free(t1);
-    internStarRec_PAL_free(a0);
-    t4 = 0;
-    return t4;
+    if (stream == 0)
+        return -2;
+    if (stream->state == 0)
+        return -2;
+    internStarRec_PAL_free(stream->state);
+    internStarRec_PAL_free(stream);
+    return 0;
 }
 
-int TtsUtil_1871(int a0) __asm__("FUN_080dace8");
+int Wbd11Stream_Reset(AcelpStream *stream) __asm__("FUN_080dace8");
 
-int TtsUtil_1871(int a0)
+int Wbd11Stream_Reset(AcelpStream *stream)
 {
-    if (a0 == 0)
+    if (stream == 0)
         return -2;
-    return FUN_08111db4(F(a0, 8, int));
-    return -2;
+    return Acelp_ResetDecoder(stream->state);
 }

@@ -1,46 +1,38 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int FUN_0809466c();
-int FUN_0809b258();
-int FUN_0809b368();
+int SaipEventLists_RemoveElem(struct SaipEventLists *lists, struct GCFStruct *gcf) __asm__("FUN_0809b368");
 
-int SAIP_AddEvent(int a0, int a1) __asm__("FUN_080989a4");
+int SAIP_AddEvent(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_080989a4");
 
-int SAIP_AddEvent(int a0, int a1)
+int SAIP_AddEvent(struct Saip *saip, struct GCFStruct *gcf)
 {
-    int t2, t4;
-    t4 = 5;
-    if (a0 != 0) {
-        t4 = 4;
-        if (a1 != 0) {
-            t2 = FUN_0809b258(F(a0, 180, int), a1);
-            t4 = t2;
-            if (t2 != 1) {
-                FUN_0809466c(a0, (int)"SAIP_AddEvent: SAIPEvent_AddElem() failed.");
-                t4 = t2;
-            }
+    int ret = 5;
+
+    if (saip != 0) {
+        ret = 4;
+        if (gcf != 0) {
+            ret = SaipEventLists_Add(saip->events, gcf);
+            if (ret != 1)
+                SAIP_SendError(saip, "SAIP_AddEvent: SAIPEvent_AddElem() failed.");
         }
     }
-    return t4;
+    return ret;
 }
 
-int SAIP_RemoveEvent(int a0, int a1) __asm__("FUN_080989f0");
+int SAIP_RemoveEvent(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_080989f0");
 
-int SAIP_RemoveEvent(int a0, int a1)
+int SAIP_RemoveEvent(struct Saip *saip, struct GCFStruct *gcf)
 {
-    int t2, t4;
-    t4 = 5;
-    if (a0 != 0) {
-        t4 = 4;
-        if (a1 != 0) {
-            t2 = FUN_0809b368(F(a0, 180, int), a1);
-            t4 = t2;
-            if (t2 != 1) {
-                FUN_0809466c(a0, (int)"SAIP_RemoveEvent: SAIPEvent_RemoveElem() failed.");
-                t4 = t2;
-            }
+    int ret = 5;
+
+    if (saip != 0) {
+        ret = 4;
+        if (gcf != 0) {
+            ret = SaipEventLists_RemoveElem(saip->events, gcf);
+            if (ret != 1)
+                SAIP_SendError(saip, "SAIP_RemoveEvent: SAIPEvent_RemoveElem() failed.");
         }
     }
-    return t4;
+    return ret;
 }
