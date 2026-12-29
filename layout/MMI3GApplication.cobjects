@@ -51,7 +51,6 @@ split src/MMI3GApplication/leaf/nd/goto.cc
 split src/MMI3GApplication/leaf/nd/goto_nosib.cc
 split src/MMI3GApplication/leaf/ns2/g33d_goto.c
 split src/MMI3GApplication/leaf/ns2/g33d_goto_nosib.c
-split src/MMI3GApplication/leaf/ns2/g33n_goto.c
 split src/MMI3GApplication/leaf/ns2/g34d_goto.c
 split src/MMI3GApplication/leaf/ns2/g34n_goto.c
 split src/MMI3GApplication/leaf/ns2/s295_calls.c
@@ -67,8 +66,6 @@ split src/MMI3GApplication/leaf/ns3/sdef_fields.cc
 split src/MMI3GApplication/leaf/ns3/sdef_fields_nofp.cc
 split src/MMI3GApplication/leaf/ns3/sdefn_calls.cc
 split src/MMI3GApplication/leaf/ns3/sdefn_fields.cc
-split src/MMI3GApplication/leaf/ns3/s33n_calls.c
-split src/MMI3GApplication/leaf/ns3/s33n_fields.c
 split src/MMI3GApplication/leaf/os/oslift_g33.c
 split src/MMI3GApplication/leaf/os/oslift_g33_nd.c
 split src/MMI3GApplication/leaf/os/oslift_g33_nosib.c
@@ -12229,6 +12226,10 @@ split src/MMI3GApplication/netfront/itemText.c
 split src/MMI3GApplication/netfront/pageView.c
 split src/MMI3GApplication/netfront/net_socket.c
 split src/MMI3GApplication/netfront/script_lookup.c
+split src/MMI3GApplication/netfront/control_callbacks.c
+split src/MMI3GApplication/netfront/pool_helpers.c
+split src/MMI3GApplication/netfront/element_props.c
+split src/MMI3GApplication/netfront/engine_state.c
 split src/MMI3GApplication/netfront/styleHeap.c
 split src/MMI3GApplication/netfront/element.c
 split src/MMI3GApplication/escrypt/sha_1.c
