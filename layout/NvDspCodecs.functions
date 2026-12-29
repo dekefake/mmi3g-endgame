@@ -1,4 +1,5 @@
 # address size source section flags
+80737720 3758 src/NvDspCodecs/dtcp/bn/bn_words.c .text -o2 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
@@ -137,6 +138,7 @@
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+80859160 100 src/NvDspCodecs/dtcp/bn/bn_words.c .const -o2 --symdebug:none
 808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const

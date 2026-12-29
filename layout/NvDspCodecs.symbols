@@ -24,6 +24,17 @@
 80736c68 wmv_alg_init
 80736e00 wmv_alg_num_alloc
 80737320 wmv_process
+80737720 bn_sub_words
+80737780 bn_sqr_words
+807377e4 bn_add_words
+8073786c bn_sqr_normal
+80737ff0 bn_mul_normal
+80738700 bn_mul_low_normal
+80739920 bn_mul_5
+8073aa74 BN_num_bits_word
+8073ab04 bn_div_words
+8073ace0 bn_cmp_words
+8073adac bn_add_words_in_place
 8074ddec fn_8074ddec
 80759ca0 wma_version
 80759e30 wma_control
