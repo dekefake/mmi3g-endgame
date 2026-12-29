@@ -116,6 +116,8 @@ private:
 
 void C08988a18::getSimStatus(int &a, int &b, int &mc, int &rc, int &ld)
 {
+    int fileState = 0;
+    int available = 0;
     CHBTrace trace(&trace_8a18);
     void *p = F089a27ea(m_17c.m_28->m_6f8);
     a = 0;
@@ -126,10 +128,8 @@ void C08988a18::getSimStatus(int &a, int &b, int &mc, int &rc, int &ld)
     Sub6c_8a18 *sub = &m_17c.m_28->m_6c;
     switch (sub->m_4) {
     case 3: {
-        int z = 0;
-        __asm__("" : "+r"(z));
-        a = z;
-        b = z;
+        a = available;
+        b = available;
         int i = F089889e8(p, 2);
         if (i == -1)
             i = F089889e8(p, 15);
@@ -140,7 +140,8 @@ void C08988a18::getSimStatus(int &a, int &b, int &mc, int &rc, int &ld)
             b = 1;
             ld = 1;
         }
-        if (F089889e8(p, 3) != -1) {
+        fileState = F089889e8(p, 3);
+        if (fileState != -1) {
             a = 1;
             mc = 0;
         } else {

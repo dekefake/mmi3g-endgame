@@ -13,29 +13,27 @@ static inline int valueOf(const int &value)
 
 void CGMapViewerApp::updateRouteZoomability(int isZoomable)
 {
-    CGMapViewerApp *self = this;
     CHBTrace trace(&traceCGMapViewerAppDbgMsg);
-    if (isZoomable != self->m_isRouteZoomable && self->m_position) {
+    if (isZoomable != m_isRouteZoomable && m_position) {
         CHBList<CGMapFeature> features;
         CHBList<CGMapFeatureInfo> routes;
         CGMapFeatureInfo route;
         int zoom = 0;
-        self->m_isRouteZoomable = isZoomable;
+        m_isRouteZoomable = isZoomable;
         if (isZoomable == 1)
             zoom = 1;
         if (trace.isEnabled(64))
             trace.debug(s_updateRouteZoomability, zoom);
-        for (int i = 0; i < self->m_routeVisibilities.count(); i++) {
-            int type = self->m_routeVisibilities[i].m_type;
-            route = self->m_position->route(type);
+        for (int i = 0; i < m_routeVisibilities.count(); i++) {
+            int type = m_routeVisibilities[i].m_type;
+            route = m_position->route(valueOf(type));
             if (route.count())
                 routes.append(route);
         }
-        self->appendRoutes(routes, &features, 1, defaultRouteColor, zoom);
-        if (valueOf(self->m_isRouteHidden) == 0 && isZoomable == 1)
-            self->m_mapCtrl->showFeatures(features, 0, 1, 1);
+        appendRoutes(routes, &features, 1, defaultRouteColor, zoom);
+        if (valueOf(m_isRouteHidden) == 0 && isZoomable == 1)
+            m_mapCtrl->showFeatures(features, 0, 1, 1);
         else
-            self->m_mapCtrl->addFeatures(features, 0, 0, 0);
+            m_mapCtrl->addFeatures(features, 0, 0, 0);
     }
-    __asm__("" : : "r"(self));
 }
