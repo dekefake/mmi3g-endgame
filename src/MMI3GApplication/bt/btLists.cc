@@ -395,6 +395,8 @@ struct SBtItem115 {};
 
 struct SBtItem116 {
     SBtItem116();
+    int m_0;
+    int m_4;
 };
 
 struct SBtItem117 {};
@@ -741,3 +743,8 @@ template CHBList<CBthsListenersItem>::~CHBList();
 template void CHBList<SBtItem119>::append(const SBtItem119 &);
 template void CHBList<SBtItem120>::swap(CHBList<SBtItem120> &);
 template void CHBList<SBtItem121>::swap(CHBList<SBtItem121> &);
+
+SBtItem116::SBtItem116()
+    : m_0(0), m_4(0)
+{
+}

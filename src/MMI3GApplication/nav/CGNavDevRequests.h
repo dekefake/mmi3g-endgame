@@ -992,7 +992,9 @@ private:
     CGNavDevNotifiedFunction m_11296;
     char m_pad11297[687];
     CGNavDevNotifiedFunction m_11984;
-    char m_pad11985[14019];
+    char m_pad11985[8851];
+    CGNavDevNewTrip m_newTrip;
+    char m_pad21364[4640];
     CGNavDevNotifiedFunction m_26004;
     char m_pad26005[1087];
     CGNavDevNotifiedFunction m_27092;

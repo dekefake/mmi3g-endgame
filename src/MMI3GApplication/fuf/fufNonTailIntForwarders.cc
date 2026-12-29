@@ -30,16 +30,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e67408");
 };
 
-class CFufNonTailBase_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08c7c428");
-};
-
-class CFufNonTailWrap_4 : public CFufNonTailBase_4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e6e0a0");
-};
-
 class CFufNonTailBase_5 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08c7c438");
@@ -82,11 +72,6 @@ int CFufNonTailWrap_2::forward(int b, int c, int d)
 int CFufNonTailWrap_3::forward(int b, int c, int d)
 {
     return CFufNonTailBase_3::invoke(b, c, d);
-}
-
-int CFufNonTailWrap_4::forward(int b, int c, int d)
-{
-    return CFufNonTailBase_4::invoke(b, c, d);
 }
 
 int CFufNonTailWrap_5::forward(int b, int c, int d)

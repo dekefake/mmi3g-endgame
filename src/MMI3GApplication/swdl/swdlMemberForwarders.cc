@@ -15,21 +15,6 @@ private:
     CSwdlTarget m_target;
 };
 
-class CSwdlTarget_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0863d72c");
-    char m_0;
-};
-
-class CSwdlForwarder_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0863d768");
-
-private:
-    int m_pad;
-    CSwdlTarget_2 m_target;
-};
-
 class CSwdlTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0863d7d4");
@@ -300,21 +285,6 @@ private:
     CSwdlTarget_20 m_target;
 };
 
-class CSwdlTarget_21 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0869366c");
-    char m_0;
-};
-
-class CSwdlForwarder_21 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086936a0");
-
-private:
-    int m_pad;
-    CSwdlTarget_21 m_target;
-};
-
 class CSwdlTarget_22 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_086939c8");
@@ -358,21 +328,6 @@ public:
 private:
     int m_pad;
     CSwdlTarget_24 m_target;
-};
-
-class CSwdlTarget_25 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086949c0");
-    char m_0;
-};
-
-class CSwdlForwarder_25 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086949dc");
-
-private:
-    int m_pad;
-    CSwdlTarget_25 m_target;
 };
 
 class CSwdlTarget_26 {
@@ -465,21 +420,6 @@ private:
     CSwdlTarget_31 m_target;
 };
 
-class CSwdlTarget_32 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08696444");
-    char m_0;
-};
-
-class CSwdlForwarder_32 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08696478");
-
-private:
-    int m_pad;
-    CSwdlTarget_32 m_target;
-};
-
 class CSwdlTarget_33 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_086967a0");
@@ -523,21 +463,6 @@ public:
 private:
     int m_pad;
     CSwdlTarget_35 m_target;
-};
-
-class CSwdlTarget_36 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086977a4");
-    char m_0;
-};
-
-class CSwdlForwarder_36 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086977c0");
-
-private:
-    int m_pad;
-    CSwdlTarget_36 m_target;
 };
 
 class CSwdlTarget_37 {
@@ -600,21 +525,6 @@ private:
     CSwdlTarget_40 m_target;
 };
 
-class CSwdlTarget_41 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086ca9dc");
-    char m_0;
-};
-
-class CSwdlForwarder_41 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086caaa8");
-
-private:
-    int m_pad;
-    CSwdlTarget_41 m_target;
-};
-
 class CSwdlTarget_42 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0806baf8");
@@ -630,42 +540,7 @@ private:
     CSwdlTarget_42 m_target;
 };
 
-class CSwdlTarget_43 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e0434");
-    char m_0;
-};
-
-class CSwdlForwarder_43 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e0470");
-
-private:
-    int m_pad;
-    CSwdlTarget_43 m_target;
-};
-
-class CSwdlTarget_44 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e0488");
-    char m_0;
-};
-
-class CSwdlForwarder_44 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e0554");
-
-private:
-    int m_pad;
-    CSwdlTarget_44 m_target;
-};
-
 int CSwdlForwarder::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_2::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
@@ -760,11 +635,6 @@ int CSwdlForwarder_20::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_21::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSwdlForwarder_22::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -776,11 +646,6 @@ int CSwdlForwarder_23::invoke(int b, int c, int d)
 }
 
 int CSwdlForwarder_24::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_25::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
@@ -815,11 +680,6 @@ int CSwdlForwarder_31::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_32::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSwdlForwarder_33::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -831,11 +691,6 @@ int CSwdlForwarder_34::invoke(int b, int c, int d)
 }
 
 int CSwdlForwarder_35::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_36::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
@@ -860,22 +715,7 @@ int CSwdlForwarder_40::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_41::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSwdlForwarder_42::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_43::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_44::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

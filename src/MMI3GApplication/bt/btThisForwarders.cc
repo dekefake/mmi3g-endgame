@@ -45,16 +45,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f6de38");
 };
 
-class CBtBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08f6de4c");
-};
-
-class CBtForwarder_6 : public CBtBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f6de84");
-};
-
 class CBtBase_6 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0805e9f6");
@@ -107,11 +97,6 @@ int CBtForwarder_4::forward(int b, int c, int d)
 int CBtForwarder_5::forward(int b, int c, int d)
 {
     return CBtBase_4::call(b, c, d);
-}
-
-int CBtForwarder_6::forward(int b, int c, int d)
-{
-    return CBtBase_5::call(b, c, d);
 }
 
 int CBtForwarder_7::forward(int b, int c, int d)

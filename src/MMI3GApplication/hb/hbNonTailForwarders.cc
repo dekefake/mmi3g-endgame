@@ -145,16 +145,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0904af3c");
 };
 
-class CHbNosibBase_8 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_0904af3c");
-};
-
-class CHbNosibForwarder_14 : public CHbNosibBase_8 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0904af54");
-};
-
 class L090e4a78 {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08574bf8");
@@ -252,11 +242,6 @@ void UPD_ID_informationRipEvent::forward(int b, int c, int d)
 void CHbNosibForwarder_13::forward(int b, int c, int d)
 {
     CHbNosibBase_7::call(b, c, d);
-}
-
-void CHbNosibForwarder_14::forward(int b, int c, int d)
-{
-    CHbNosibBase_8::call(b, c, d);
 }
 
 void CHbNosibForwarder_15::forward(int b, int c, int d)

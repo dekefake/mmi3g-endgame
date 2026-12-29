@@ -32,7 +32,12 @@ private:
     CTmcIdArray m_storageIds;
 };
 
-class CGTmcStorageIdList {
+class CGTmcStorageIdListBase {
+public:
+    CTmcStorageChange &operator[](int index) __asm__("FUN_080f854c");
+};
+
+class CGTmcStorageIdList : public CGTmcStorageIdListBase {
 public:
     int count() const __asm__("FUN_080f8448");
     CTmcStorageChange &operator[](int index) __asm__("FUN_080f8584");
@@ -74,4 +79,9 @@ void CGTmcStorageIdList::updateUsecounts(CTmcSource *source, int insert, CHBStri
             break;
         }
     }
+}
+
+CTmcStorageChange &CGTmcStorageIdList::operator[](int index)
+{
+    return CGTmcStorageIdListBase::operator[](index);
 }

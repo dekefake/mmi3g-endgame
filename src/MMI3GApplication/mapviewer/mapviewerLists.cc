@@ -687,6 +687,8 @@ struct SMapviewerItem141 {
 
 struct SMapviewerItem142 {
     SMapviewerItem142();
+    int m_0;
+    int m_4;
 };
 
 struct SMapviewerItem143 {};
@@ -1194,3 +1196,8 @@ template CHBList<SMapviewerItem140>::~CHBList();
 template CHBList<SMapviewerItem141>::CHBList();
 template CHBList<SMapviewerItem142>::CHBList();
 template void CHBList<SMapviewerItem143>::swap(CHBList<SMapviewerItem143> &);
+
+SMapviewerItem142::SMapviewerItem142()
+    : m_0(0), m_4(0)
+{
+}

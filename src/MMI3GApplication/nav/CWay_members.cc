@@ -9,10 +9,13 @@ public:
     int isWayPoint() __asm__("FUN_08228d60");
     bool isTripSegment() __asm__("FUN_08228ddc");
     int getCountry() __asm__("FUN_08228d88");
+    int getLength() __asm__("FUN_0822af2c");
 
     int m_0[2];
     int m_8;
-    int m_12[8];
+    int m_12;
+    int m_length;
+    int m_pad20[6];
     int m_44;
 };
 
@@ -39,4 +42,9 @@ int CWay::isWayPoint()
 bool CWay::isTripSegment()
 {
     return 49 >= (unsigned)(getCountry() - 65);
+}
+
+int CWay::getLength()
+{
+    return m_length;
 }

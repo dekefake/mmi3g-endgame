@@ -33,7 +33,12 @@ public:
     virtual void vf20();
 };
 
-class CGGROpenGLItem2 {
+class CGGROpenGLItem2Base {
+public:
+    void doUpdate() __asm__("FUN_092f4a84");
+};
+
+class CGGROpenGLItem2 : public CGGROpenGLItem2Base {
 public:
     void doUpdate() __asm__("FUN_092f4ac8");
 };
@@ -73,4 +78,9 @@ void CGGROpenGL::vff8()
 {
     if (m_532)
         m_532->doUpdate();
+}
+
+void CGGROpenGLItem2::doUpdate()
+{
+    CGGROpenGLItem2Base::doUpdate();
 }

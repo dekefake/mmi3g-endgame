@@ -127,7 +127,9 @@ public:
     int *data() const __asm__("FUN_082289e4");
 
 private:
-    int m_data[52];
+    int m_data[10];
+    int m_expansion;
+    int m_pad44[41];
 };
 
 class CHRINodeWithWay : public CHRINode {

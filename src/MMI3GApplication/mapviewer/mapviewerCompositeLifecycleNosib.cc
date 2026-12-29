@@ -13,30 +13,6 @@ public:
     void sendCmd26(int value) __asm__("FUN_08d2b594");
 };
 
-struct SMapviewerNosibProxyReq_2 {
-    int m_pad[73];
-    int m_292;
-};
-
-class CMapviewerNosibProxy_2 {
-public:
-    SMapviewerNosibProxyReq_2 *allocReq(int id) __asm__("FUN_08d2aea4");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd66(int value) __asm__("FUN_08d2be5c");
-};
-
-struct SMapviewerNosibProxyReq_3 {
-    int m_pad[273];
-    int m_1092;
-};
-
-class CMapviewerNosibProxy_3 {
-public:
-    SMapviewerNosibProxyReq_3 *allocReq(int id) __asm__("FUN_08d2aea4");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd67(int value) __asm__("FUN_08d2be94");
-};
-
 struct SMapviewerNosibPartA { ~SMapviewerNosibPartA(); int m_0; };
 struct SMapviewerNosibPartB { ~SMapviewerNosibPartB(); int m_0; };
 
@@ -70,20 +46,6 @@ void CMapviewerNosibProxy::sendCmd26(int value)
 {
     SMapviewerNosibProxyReq *req = allocReq(26);
     req->m_292 = value;
-    sendReq(req);
-}
-
-void CMapviewerNosibProxy_2::sendCmd66(int value)
-{
-    SMapviewerNosibProxyReq_2 *req = allocReq(66);
-    req->m_292 = value;
-    sendReq(req);
-}
-
-void CMapviewerNosibProxy_3::sendCmd67(int value)
-{
-    SMapviewerNosibProxyReq_3 *req = allocReq(67);
-    req->m_1092 = value;
     sendReq(req);
 }
 

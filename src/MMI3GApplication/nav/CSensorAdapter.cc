@@ -521,3 +521,13 @@ void CSensorAdapter::setValue9(UInt16 value)
 {
     m_6248 = value;
 }
+
+void CSensorAdapter::setActive()
+{
+    m_6244 = 1;
+}
+
+void CSensorAdapter::setInactive()
+{
+    m_6244 = 0;
+}

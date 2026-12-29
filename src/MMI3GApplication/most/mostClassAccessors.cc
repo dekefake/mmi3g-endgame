@@ -141,7 +141,6 @@ public:
     void *addr12976() __asm__("FUN_081a8c04");
     void *addr14044() __asm__("FUN_081a8c2c");
     void *addr14748() __asm__("FUN_081a8c40");
-    void *addr20836() __asm__("FUN_081a8d08");
     void *addr54244() __asm__("FUN_081a912c");
 
 private:
@@ -909,11 +908,6 @@ void *SMostData_4::addr14044()
 void *SMostData_4::addr14748()
 {
     return &m_14748;
-}
-
-void *SMostData_4::addr20836()
-{
-    return &m_20836;
 }
 
 void *SMostData_4::addr54244()

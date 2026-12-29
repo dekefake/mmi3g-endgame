@@ -93,7 +93,8 @@ template int CHBKeyedMap<SMostMapEntry1, CHBCompare<SMostMapEntry1>, int>::index
 struct SMostMapEntry2 {
     SMostMapEntry2(const int &key, const int &value);
     ~SMostMapEntry2();
-    char m_data[8];
+    int m_0;
+    int m_4;
 };
 template <> int CHBKeyedList<SMostMapEntry2, CHBCompare<SMostMapEntry2> >::indexOf(const SMostMapEntry2 &value) const;
 template int CHBKeyedMap<SMostMapEntry2, CHBCompare<SMostMapEntry2>, int>::indexOfKey(const int &key) const;
@@ -207,3 +208,8 @@ struct SMostSearchItem16 {
     int m_value;
 };
 template int CHBListSearch<SMostSearchItem16>::removeMatch();
+
+SMostMapEntry2::SMostMapEntry2(const int &key, const int &value)
+    : m_0(key), m_4(value)
+{
+}

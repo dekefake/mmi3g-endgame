@@ -34,7 +34,8 @@ struct SMapviewerElement18 {
     SMapviewerElement18();
     ~SMapviewerElement18();
 
-    int m_data[2];
+    int m_0;
+    int m_4;
 };
 
 template CHBList<SMapviewerElement18>::CHBList(int capacity);
@@ -110,3 +111,8 @@ struct CGRouteSection {
 };
 
 template CHBList<CGRouteSection>::CHBList(int capacity);
+
+SMapviewerElement18::SMapviewerElement18()
+    : m_0(0), m_4(0)
+{
+}

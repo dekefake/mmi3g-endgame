@@ -60,11 +60,6 @@ struct SSwdlSlot_12 {
     int m_0;
 };
 
-struct SSwdlSlot_13 {
-    int take() __asm__("FUN_08695928");
-    int m_0;
-};
-
 struct SSwdlSlot_14 {
     int take() __asm__("FUN_086dfa48");
     int m_0;
@@ -151,13 +146,6 @@ int SSwdlSlot_10::take()
 }
 
 int SSwdlSlot_12::take()
-{
-    int prev = m_0;
-    m_0 = 0;
-    return prev;
-}
-
-int SSwdlSlot_13::take()
 {
     int prev = m_0;
     m_0 = 0;

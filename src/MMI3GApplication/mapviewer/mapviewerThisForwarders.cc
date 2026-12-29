@@ -35,16 +35,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0804e5b8");
 };
 
-class CMapviewerBase {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08073f30");
-};
-
-class CMapviewerForwarder_7 : public CMapviewerBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08073f68");
-};
-
 class CMapviewerBase_2 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08073fb4");
@@ -53,16 +43,6 @@ public:
 class CMapviewerForwarder_8 : public CMapviewerBase_2 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08073fec");
-};
-
-class CMapviewerBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08074038");
-};
-
-class CMapviewerForwarder_9 : public CMapviewerBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08074070");
 };
 
 class CMapviewerBase_4 {
@@ -200,16 +180,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0927e05c");
 };
 
-class CMapviewerBase_13 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_092f4a84");
-};
-
-class CMapviewerForwarder_22 : public CMapviewerBase_13 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_092f4ac8");
-};
-
 class CMapviewerBase_15 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0935b584");
@@ -249,19 +219,9 @@ int CMapviewerForwarder_6::forward(int b, int c, int d)
     return CMapviewerAllocBase::release(b, c, d);
 }
 
-int CMapviewerForwarder_7::forward(int b, int c, int d)
-{
-    return CMapviewerBase::call(b, c, d);
-}
-
 int CMapviewerForwarder_8::forward(int b, int c, int d)
 {
     return CMapviewerBase_2::call(b, c, d);
-}
-
-int CMapviewerForwarder_9::forward(int b, int c, int d)
-{
-    return CMapviewerBase_3::call(b, c, d);
 }
 
 int CMapviewerForwarder_10::forward(int b, int c, int d)
@@ -342,11 +302,6 @@ int CGNamingTexturedInitializer_2::forward(int b, int c, int d)
 int CGMapNameCityText::forward(int b, int c, int d)
 {
     return CMapviewerAllocBase::release(b, c, d);
-}
-
-int CMapviewerForwarder_22::forward(int b, int c, int d)
-{
-    return CMapviewerBase_13::call(b, c, d);
 }
 
 int CMapviewerForwarder_24::forward(int b, int c, int d)

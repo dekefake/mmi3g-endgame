@@ -140,3 +140,13 @@ int CGMapNameIconContainer::isOpen() const
 {
     return m_188;
 }
+
+void CGMapNameIconContainer::open()
+{
+    m_188 = 1;
+}
+
+void CGMapNameIconContainer::close()
+{
+    m_188 = 0;
+}

@@ -698,15 +698,6 @@ private:
     int m_1148;
 };
 
-class SNavData_24 {
-public:
-    int reset524() __asm__("FUN_0820e7f0");
-
-private:
-    int m_pad0[131];
-    int m_524;
-};
-
 class SNavData_25 {
 public:
     SNavData_25 *self() __asm__("FUN_0820ed3a");
@@ -757,18 +748,6 @@ public:
 private:
     int m_pad0[6];
     int m_24;
-};
-
-class SNavData_27 {
-public:
-    void set40(int value) __asm__("FUN_08212c0c");
-
-private:
-    int m_pad0[4];
-    int m_16;
-    int m_pad1[5];
-    int m_40;
-    int m_44;
 };
 
 class CHRITripSegment {
@@ -861,24 +840,6 @@ private:
     int m_41312;
 };
 
-class CNavDtorObj_6 {
-public:
-    int set9980() __asm__("FUN_0821d0b0");
-
-private:
-    int m_pad0[2495];
-    int m_9980;
-};
-
-class SNavData_33 {
-public:
-    int reset9980() __asm__("FUN_0821d0c6");
-
-private:
-    int m_pad0[2495];
-    int m_9980;
-};
-
 class SNavData_34 {
 public:
     void set220(int value) __asm__("FUN_0821d484");
@@ -917,29 +878,6 @@ private:
     int m_3240;
 };
 
-class SNavData_37 {
-public:
-    int get12_2() const __asm__("FUN_082207e0");
-    int get16() const __asm__("FUN_082207f0");
-    int get32() const __asm__("FUN_08220800");
-    int get36() const __asm__("FUN_08220810");
-    int get44() const __asm__("FUN_08220830");
-
-private:
-    int m_pad0[3];
-    int m_12;
-    int m_16;
-    int m_pad1[3];
-    int m_32;
-    int m_36;
-    int m_40;
-    int m_44;
-    int m_pad2[6];
-    int m_72;
-    int m_pad3[40];
-    int m_236;
-};
-
 class CPlainListHandlerBase {
 public:
     void set20(int value) __asm__("FUN_08222f44");
@@ -947,17 +885,6 @@ public:
 private:
     int m_pad0[5];
     int m_20;
-};
-
-class SNavData_39 {
-public:
-    int set14044() __asm__("FUN_08224122");
-
-private:
-    int m_pad0[13];
-    int m_52;
-    int m_pad1[3497];
-    int m_14044;
 };
 
 class CNameResultData {
@@ -1000,7 +927,6 @@ class SNavData_41 {
 public:
     void *addr12() __asm__("FUN_082273b8");
     void *addr24() __asm__("FUN_082273ca");
-    int get8() const __asm__("FUN_082273fc");
 
 private:
     int m_0;
@@ -1087,15 +1013,6 @@ private:
     int m_980;
 };
 
-class SNavData_46 {
-public:
-    int get16() const __asm__("FUN_0822af2c");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
 class CAvoidListQuery {
 public:
     int get8() const __asm__("FUN_0822b6f8");
@@ -1116,25 +1033,6 @@ public:
 
 private:
     int m_0;
-};
-
-class SNavData_47 {
-public:
-    int reset1068() __asm__("FUN_0822fd48");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_pad1[7];
-    int m_36;
-    int m_pad2[257];
-    int m_1068;
-    int m_1072;
-    int m_1076;
-    int m_pad3[2];
-    int m_1088;
-    int m_pad4[2];
-    int m_1100;
 };
 
 class CGtmTourFile {
@@ -2049,22 +1947,6 @@ public:
 private:
     int m_pad0[98];
     int m_392;
-};
-
-class SNavData_104 {
-public:
-    int get24() const __asm__("FUN_08301124");
-    int get28() const __asm__("FUN_08301146");
-
-private:
-    int m_0;
-    int m_pad0;
-    int m_8;
-    int m_12;
-    int m_16;
-    int m_20;
-    int m_24;
-    int m_28;
 };
 
 class CStreetInfoSourceBase {
@@ -3105,19 +2987,6 @@ private:
     int m_0;
 };
 
-class SNavData_167 {
-public:
-    int set6244() __asm__("FUN_08eef878");
-    int reset6244() __asm__("FUN_08eef8a2");
-
-private:
-    int m_pad0[1559];
-    int m_6236;
-    int m_6240;
-    int m_6244;
-    short m_6248;
-};
-
 class CSensorSink {
 public:
     int value() const __asm__("FUN_08ef0d78");
@@ -3315,15 +3184,6 @@ private:
     int m_12;
 };
 
-class SNavData_180 {
-public:
-    int get4_2() const __asm__("FUN_08f35b8a");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CValueObject5 {
 public:
     void noop() __asm__("FUN_08f35b9a");
@@ -3349,7 +3209,6 @@ private:
 
 class SNavData_186 {
 public:
-    int reset192() __asm__("FUN_08f3abea");
     void *addr12() __asm__("FUN_08f3ac00");
 
 private:
@@ -4237,12 +4096,6 @@ SNavData_23 *SNavData_23::self_2()
     return this;
 }
 
-int SNavData_24::reset524()
-{
-    m_524 = 0;
-    return 524;
-}
-
 SNavData_25 *SNavData_25::self()
 {
     return this;
@@ -4281,11 +4134,6 @@ int CWayQuery::get20() const
 int CAssignRouteToTripSegment::get24() const
 {
     return m_24;
-}
-
-void SNavData_27::set40(int value)
-{
-    m_40 = value;
 }
 
 int CHRITripSegment::get324() const
@@ -4360,18 +4208,6 @@ int CPoiOnRouteCalculator::reset41312()
     return 41312;
 }
 
-int CNavDtorObj_6::set9980()
-{
-    m_9980 = 1;
-    return 9980;
-}
-
-int SNavData_33::reset9980()
-{
-    m_9980 = 0;
-    return 9980;
-}
-
 void SNavData_34::set220(int value)
 {
     m_220 = value;
@@ -4397,40 +4233,9 @@ int CManeuverText::get3240() const
     return m_3240;
 }
 
-int SNavData_37::get12_2() const
-{
-    return m_12;
-}
-
-int SNavData_37::get16() const
-{
-    return m_16;
-}
-
-int SNavData_37::get32() const
-{
-    return m_32;
-}
-
-int SNavData_37::get36() const
-{
-    return m_36;
-}
-
-int SNavData_37::get44() const
-{
-    return m_44;
-}
-
 void CPlainListHandlerBase::set20(int value)
 {
     m_20 = value;
-}
-
-int SNavData_39::set14044()
-{
-    m_14044 = 1;
-    return 14044;
 }
 
 int CNameResultData::value() const
@@ -4488,11 +4293,6 @@ void *SNavData_41::addr24()
     return &m_24;
 }
 
-int SNavData_41::get8() const
-{
-    return m_8;
-}
-
 int CJobQueue::get0() const
 {
     return m_0;
@@ -4548,11 +4348,6 @@ int CWaySegments::get980() const
     return m_980;
 }
 
-int SNavData_46::get16() const
-{
-    return m_16;
-}
-
 int CAvoidListQuery::get8() const
 {
     return m_8;
@@ -4566,12 +4361,6 @@ CRouteCorridorId *CRouteCorridorId::self()
 int CHRISegmentIdRouteCorridorId3::get0() const
 {
     return m_0;
-}
-
-int SNavData_47::reset1068()
-{
-    m_1068 = 0;
-    return 1068;
 }
 
 void *CGtmTourFile::addr4()
@@ -5360,16 +5149,6 @@ void CRoundaboutObject31::reset8()
 int SNavData_103::get392() const
 {
     return m_392;
-}
-
-int SNavData_104::get24() const
-{
-    return m_24;
-}
-
-int SNavData_104::get28() const
-{
-    return m_28;
 }
 
 void CStreetInfoSourceBase::noop()
@@ -6412,18 +6191,6 @@ void SSensorMessage::set0(int value)
     m_0 = value;
 }
 
-int SNavData_167::set6244()
-{
-    m_6244 = 1;
-    return 6244;
-}
-
-int SNavData_167::reset6244()
-{
-    m_6244 = 0;
-    return 6244;
-}
-
 int CSensorSink::value() const
 {
     return 434668;
@@ -6585,11 +6352,6 @@ void SotWayPointMarker::set0_2(int value)
     m_0 = value;
 }
 
-int SNavData_180::get4_2() const
-{
-    return m_4;
-}
-
 void CValueObject5::noop()
 {
 }
@@ -6606,12 +6368,6 @@ int CValueObject5::get8() const
 
 void SNavData_182::noop()
 {
-}
-
-int SNavData_186::reset192()
-{
-    m_192 = 0;
-    return 192;
 }
 
 void *SNavData_186::addr12()

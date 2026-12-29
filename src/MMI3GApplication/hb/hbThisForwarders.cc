@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0805297c");
 };
 
-class CHbBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0804d84c");
-};
-
-class CHbForwarder_2 : public CHbBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08052990");
-};
-
 class CHbBase_3 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0804d860");
@@ -100,16 +90,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08093200");
 };
 
-class CHbBase_11 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0809af58");
-};
-
-class CHbForwarder_11 : public CHbBase_11 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0809af70");
-};
-
 class CHbBase_12 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0830b4b4");
@@ -148,16 +128,6 @@ public:
 class CHbForwarder_15 : public CHbBase_15 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08342ef0");
-};
-
-class CHbBase_16 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_083d19f0");
-};
-
-class CHbForwarder_16 : public CHbBase_16 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_083d1a28");
 };
 
 class CHbBase_17 {
@@ -210,16 +180,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_086bd14c");
 };
 
-class CHbBase_20 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0873bfac");
-};
-
-class CHbForwarder_24 : public CHbBase_20 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0873bfe4");
-};
-
 class CHbBase_21 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08073e10");
@@ -258,11 +218,6 @@ public:
 class CHbForwarder_28 : public CHbBase_24 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08c76b08");
-};
-
-class CHbForwarder_29 : public CHbBase_13 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08c7aecc");
 };
 
 class CHbBase_25 {
@@ -714,11 +669,6 @@ int CHbForwarder::forward(int b, int c, int d)
     return CHbBase::call(b, c, d);
 }
 
-int CHbForwarder_2::forward(int b, int c, int d)
-{
-    return CHbBase_2::call(b, c, d);
-}
-
 int CHbForwarder_3::forward(int b, int c, int d)
 {
     return CHbBase_3::call(b, c, d);
@@ -759,11 +709,6 @@ int CHbForwarder_10::forward(int b, int c, int d)
     return CHbBase_10::call(b, c, d);
 }
 
-int CHbForwarder_11::forward(int b, int c, int d)
-{
-    return CHbBase_11::call(b, c, d);
-}
-
 int CHbForwarder_12::forward(int b, int c, int d)
 {
     return CHbBase_12::call(b, c, d);
@@ -782,11 +727,6 @@ int CHbForwarder_14::forward(int b, int c, int d)
 int CHbForwarder_15::forward(int b, int c, int d)
 {
     return CHbBase_15::call(b, c, d);
-}
-
-int CHbForwarder_16::forward(int b, int c, int d)
-{
-    return CHbBase_16::call(b, c, d);
 }
 
 int CHbForwarder_17::forward(int b, int c, int d)
@@ -824,11 +764,6 @@ int CHbForwarder_23::forward(int b, int c, int d)
     return CHbBase_19::call(b, c, d);
 }
 
-int CHbForwarder_24::forward(int b, int c, int d)
-{
-    return CHbBase_20::call(b, c, d);
-}
-
 int CHbForwarder_25::forward(int b, int c, int d)
 {
     return CHbBase_21::call(b, c, d);
@@ -847,11 +782,6 @@ int CHbForwarder_27::forward(int b, int c, int d)
 int CHbForwarder_28::forward(int b, int c, int d)
 {
     return CHbBase_24::call(b, c, d);
-}
-
-int CHbForwarder_29::forward(int b, int c, int d)
-{
-    return CHbBase_13::call(b, c, d);
 }
 
 int CHbForwarder_30::forward(int b, int c, int d)

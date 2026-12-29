@@ -13,78 +13,6 @@ public:
     void sendCmd40(int value) __asm__("FUN_0810665c");
 };
 
-struct SNavNosibProxyReq_2 {
-    int m_pad[302];
-    int m_1208;
-};
-
-class CNavNosibProxy_2 {
-public:
-    SNavNosibProxyReq_2 *allocReq(int id) __asm__("FUN_08105c90");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd39(int value) __asm__("FUN_08106694");
-};
-
-struct SNavNosibProxyReq_3 {
-    int m_pad[401];
-    int m_1604;
-};
-
-class CNavNosibProxy_3 {
-public:
-    SNavNosibProxyReq_3 *allocReq(int id) __asm__("FUN_08105c90");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd6(int value) __asm__("FUN_081066cc");
-};
-
-struct SNavNosibProxyReq_4 {
-    int m_pad[302];
-    int m_1208;
-};
-
-class CNavNosibProxy_4 {
-public:
-    SNavNosibProxyReq_4 *allocReq(int id) __asm__("FUN_08105c90");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd38(int value) __asm__("FUN_08106810");
-};
-
-struct SNavNosibProxyReq_5 {
-    int m_pad[158];
-    int m_632;
-};
-
-class CNavNosibProxy_5 {
-public:
-    SNavNosibProxyReq_5 *allocReq(int id) __asm__("FUN_081755c0");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd16(int value) __asm__("FUN_08175cb4");
-};
-
-struct SNavNosibProxyReq_6 {
-    int m_pad[203];
-    int m_812;
-};
-
-class CNavNosibProxy_6 {
-public:
-    SNavNosibProxyReq_6 *allocReq(int id) __asm__("FUN_081755c0");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd65(int value) __asm__("FUN_08176344");
-};
-
-struct SNavNosibProxyReq_7 {
-    int m_pad[215];
-    int m_860;
-};
-
-class CNavNosibProxy_7 {
-public:
-    SNavNosibProxyReq_7 *allocReq(int id) __asm__("FUN_081755c0");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd58(int value) __asm__("FUN_08176bcc");
-};
-
 struct SNavNosibPartA { SNavNosibPartA(); int m_0; };
 struct SNavNosibPartB { SNavNosibPartB(); int m_0; };
 
@@ -198,42 +126,6 @@ struct SNavNosibComposite_12 {
     SNavNosibPartB_12 m_24;
 };
 
-struct SNavNosibProxyReq_8 {
-    int m_pad[161];
-    int m_644;
-};
-
-class CNavNosibProxy_8 {
-public:
-    SNavNosibProxyReq_8 *allocReq(int id) __asm__("FUN_08dca898");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd29(int value) __asm__("FUN_08dcb018");
-};
-
-struct SNavNosibProxyReq_9 {
-    int m_pad[180];
-    int m_720;
-};
-
-class CNavNosibProxy_9 {
-public:
-    SNavNosibProxyReq_9 *allocReq(int id) __asm__("FUN_08dca898");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd35(int value) __asm__("FUN_08dcb0ac");
-};
-
-struct SNavNosibProxyReq_10 {
-    int m_pad[180];
-    int m_720;
-};
-
-class CNavNosibProxy_10 {
-public:
-    SNavNosibProxyReq_10 *allocReq(int id) __asm__("FUN_08dca898");
-    void sendReq(void *req) __asm__("FUN_08093164");
-    void sendCmd34(int value) __asm__("FUN_08dcb0e4");
-};
-
 struct SNavNosibPartA_13 { SNavNosibPartA_13(); int m_0; };
 struct SNavNosibPartB_13 { SNavNosibPartB_13(); int m_0; };
 
@@ -247,48 +139,6 @@ void CNavNosibProxy::sendCmd40(int value)
 {
     SNavNosibProxyReq *req = allocReq(40);
     req->m_1600 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_2::sendCmd39(int value)
-{
-    SNavNosibProxyReq_2 *req = allocReq(39);
-    req->m_1208 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_3::sendCmd6(int value)
-{
-    SNavNosibProxyReq_3 *req = allocReq(6);
-    req->m_1604 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_4::sendCmd38(int value)
-{
-    SNavNosibProxyReq_4 *req = allocReq(38);
-    req->m_1208 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_5::sendCmd16(int value)
-{
-    SNavNosibProxyReq_5 *req = allocReq(16);
-    req->m_632 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_6::sendCmd65(int value)
-{
-    SNavNosibProxyReq_6 *req = allocReq(65);
-    req->m_812 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_7::sendCmd58(int value)
-{
-    SNavNosibProxyReq_7 *req = allocReq(58);
-    req->m_860 = value;
     sendReq(req);
 }
 
@@ -334,27 +184,6 @@ SNavNosibComposite_11::SNavNosibComposite_11()
 
 SNavNosibComposite_12::SNavNosibComposite_12()
 {
-}
-
-void CNavNosibProxy_8::sendCmd29(int value)
-{
-    SNavNosibProxyReq_8 *req = allocReq(29);
-    req->m_644 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_9::sendCmd35(int value)
-{
-    SNavNosibProxyReq_9 *req = allocReq(35);
-    req->m_720 = value;
-    sendReq(req);
-}
-
-void CNavNosibProxy_10::sendCmd34(int value)
-{
-    SNavNosibProxyReq_10 *req = allocReq(34);
-    req->m_720 = value;
-    sendReq(req);
 }
 
 SNavNosibComposite_13::SNavNosibComposite_13()

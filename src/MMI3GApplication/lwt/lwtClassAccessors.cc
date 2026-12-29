@@ -342,14 +342,6 @@ private:
     int m_16;
 };
 
-class SLwtData_14 {
-public:
-    void set0(int value) __asm__("FUN_093840d4");
-
-private:
-    int m_0;
-};
-
 class CAbbreviationList {
 public:
     void set4(int value) __asm__("FUN_093840f6");
@@ -645,11 +637,6 @@ int CFilterBase::get4() const
 
 void SLwtData_13::noop()
 {
-}
-
-void SLwtData_14::set0(int value)
-{
-    m_0 = value;
 }
 
 void CAbbreviationList::set4(int value)

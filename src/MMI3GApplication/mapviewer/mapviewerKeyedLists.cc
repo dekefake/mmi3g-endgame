@@ -70,7 +70,8 @@ struct SMapviewerEntry6 {
     SMapviewerEntry6(const int &key, const int &value);
     ~SMapviewerEntry6();
 
-    int m_data[2];
+    int m_0;
+    int m_4;
 };
 
 template <> int CHBCompare<SMapviewerEntry6>::compare(const SMapviewerEntry6 &a, const SMapviewerEntry6 &b) const;
@@ -102,3 +103,8 @@ template int hbLowerBound(const SMapviewerEntry6 *first, int n, const SMapviewer
 template int CHBSortedList<SMapviewerEntry6, CHBCompare<SMapviewerEntry6> >::indexOf(const SMapviewerEntry6 &value) const;
 template int CHBMap<SMapviewerEntry6, CHBCompare<SMapviewerEntry6>, int>::indexOfKey(const int &key) const;
 template int CHBSortedList<SMapviewerEntry6, CHBCompare<SMapviewerEntry6> >::insert(const SMapviewerEntry6 &value);
+
+SMapviewerEntry6::SMapviewerEntry6(const int &key, const int &value)
+    : m_0(key), m_4(value)
+{
+}
