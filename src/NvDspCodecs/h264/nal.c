@@ -199,7 +199,7 @@ int h264bp_parse_pps(H264Decoder *decoder, Bitstream *bits)
     id = PPS_UE();
     if (id & 0xe0)
         h264bp_error(ERROR_INVALID_PARAMETER_SET, decoder);
-    pps = &decoder->pps[id];
+    pps = &decoder->pps_table[id];
     pps->valid = 0;
     pps->pic_parameter_set_id = id;
     offset = &decoder->bits->position;

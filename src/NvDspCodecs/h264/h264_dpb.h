@@ -37,7 +37,8 @@ typedef struct DpbInfo {
 
 typedef struct DpbManager {
     PictureBuffer *def_dpb[MAX_REF_BUFS];
-    unsigned char unknown_80[1024];
+    PictureBuffer *ref_list[2][64];
+    PictureBuffer *default_list[2][64];
     DpbInfo *st_head;
     DpbInfo *lt_head;
     DpbInfo dpb_info[MAX_REF_BUFS];

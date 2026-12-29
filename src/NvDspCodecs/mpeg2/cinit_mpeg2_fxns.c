@@ -6,12 +6,12 @@ extern void mpeg2_alg_free(void);
 extern void mpeg2_alg_init(void);
 extern void mpeg2_alg_moved(void);
 extern void mpeg2_alg_num_alloc(void);
-extern void mpeg2_process(void);
-extern void mpeg2_control(void);
-extern void L_8076fdf8(void);
-extern void L_80770158(void);
+extern void mpeg2_decode_header(void);
+extern void mpeg2_decode_frame(void);
+extern void mpeg2_input_size(void);
+extern void mpeg2_get_frame(void);
 extern void L_80774320(void);
-extern void mpeg2_version(void);
+extern void mpeg2_library_version(void);
 extern void L_80774160(void);
 
 const struct {
@@ -44,13 +44,13 @@ const struct {
         .init = mpeg2_alg_init,
         .moved = mpeg2_alg_moved,
         .num_alloc = mpeg2_alg_num_alloc,
-        .process = mpeg2_process,
-        .xdm_control = mpeg2_control,
+        .process = mpeg2_decode_header,
+        .xdm_control = mpeg2_decode_frame,
         .codec = {
-            L_8076fdf8,
-            L_80770158,
+            mpeg2_input_size,
+            mpeg2_get_frame,
             L_80774320,
-            mpeg2_version,
+            mpeg2_library_version,
             L_80774160,
         },
     },

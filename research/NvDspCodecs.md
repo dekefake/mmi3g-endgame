@@ -114,6 +114,25 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   does not prove hand-written assembly: try the function without `-mi` first. A conditional restore inside the loop is a better sign.
 - CAL and DivX need `4.32 -o2 -ml3`, `frame_pool.c` and `buf_alg.c` also `-mt`, two DivX DMA functions `-o1`. Pointers are read after the `if`/`else`
   that picks a channel, not in the declarations. The blocks of a `switch` come out in reverse source order. A `void *` local stops repeated loads.
+- Registers follow the declaration order of the locals: with 4.32 try reordering them first when only registers differ.
+- `unsigned magnitude = _abs(x)`, tested against zero, gives the extra copy into a predicate register. `next = a; next -= b; next += c;` keeps the order of a sum.
+- Casting a handle to another struct type loses what `-mt` knows about aliases and causes reloads. Kernels need `_nassert`, `MUST_ITERATE` and `UNROLL(4)`.
+- The compiler pads so that function entries and return points do not cross 32 bytes: the place in the file and the image's offset mod 32 matter. WMA: `4.32 -o2 -ml3 -mt`.
+- Loops that load ahead need `-mh<n>` with a number (MP3 encoder: `4.32 -o2 -ml3 -mh64`, from `-mh24` on); plain `-mh` is far off. Its interface file needs `-ms2`.
+- `#pragma UNROLL(2)` for a loop the image unrolled twice. The order in which sums are set to zero decides their registers. An `unsigned` table index stays a value
+  of its own, an `int` one is folded into the address.
+- Pipelined copy loops: `restrict` on parameters and locals, pointers set just before each loop, stepped with `*out = *in++; out += 2`. Index forms gave serial loops.
+- Two loads of one field: read one through another pointer type, e.g. a `void *` local cast where it is used. `lddw` on an `int` array needs
+  `_nassert(((int)p & 7) == 0)`; `_memd8` gives `ldndw`. `int *p = a[i]; p[0] = 0` gives one `stndw`, `a[i][0] = 0` two `stw`. A `double` member aligns the whole struct.
+- With many constant offsets the index registers `a16`-`a31`, then `a0`-`a2`, are handed out in source order, and stores of one value come out in reverse
+  source order: read the order off the image. Swapping two neighbouring stores can fix an `a10`/`a11` swap in the whole function.
+- MPEG-2 needs `4.32 -o3 -ml3`: callees come first, then the other functions in reverse alphabetical order, so the names must fit the image. AC-3 needs
+  `4.32 -o2 -ml3`, some files `-ms2`. A run of `nop 1` up to 32 bytes marks a new source file.
+- An inlined add function schedules differently from `_sadd` written directly. The base address is the array element the source mentions first. A value
+  cached in a local before a `while` keeps its counters in registers. Recheck a caller once its callee matches.
+- H.264: Baseline `4.32 -o2 -ml3 -mt -mi10`, Main `4.32 -o2 -ml3 -mt`. Exp-Golomb reads use a local `position` and `data`, `position` read after the marking `if`.
+  Fields reached by `mvk offset; add base` are two-element arrays accessed as `[0]`. Stores in a call's delay slots stand before the call. Conditions joined
+  with `&` and `|` avoid conditional loads. An empty gap function is inlined into its callers: give it a body.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -141,11 +160,9 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
-| `sbcenc_calculate_bits` | 24 of 789 (`b17` and `b18` swapped) after 700 forms |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | about 30 of 104 and 60 of 125: the image takes PCM element 2 as the base, the draft element 0. All 24 statement orders, index forms and parameter types tried for 4 bands |
-| `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
-| `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
+| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, then the sample loop has `n` in `a7` where the image has `a3`; 700 forms of the loop tried |
+| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 2,900 forms tried |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and about 60 of 125: the image addresses from PCM element 2 but loads 0 to 3 in order; 1,000 forms tried for 4 bands. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
@@ -160,6 +177,20 @@ Words that differ of the function's length, best draft:
 | `cal_extended_error`, `cal_free`, `cal_alloc`, `cal_set_ports`, `frame_pool_find_free` | 24 of 34, 69 of 144 (alignment loop and a register swap, `cal_alloc` the same), about 65, 16 of 43 |
 | `cal_find_scratch`, `cal_next_command`, `cal_run_commands`, `cal_dequeue_buffers`, `cal_init` | not close; 50 and 60 forms tried for the first two. `cal_process` and `cal_control` are empty |
 | DivX 0x8078f020, 0x809a7ef4, 0x809a8080, 0x809a8174, 0x8078f46c, 0x809c7868, 0x809c8260, 0x807911e0 | table base registers in the VLC loops, schedule, store order; the loop of the last one is not pipelined in the image |
+| `wma_next_offset`, `wma_read_frame_size`, `wma_alg_init`, WMA 0x80752220 | `a10` and `a11` swapped; 5 words of load order; 23 of 176 at the end; 6 words in a struct copy |
+| `wma_set_window_step`, `wma_place_samples`, `wma_control`, `wma_process`, `wma_decoder_reset`, `wma_get_samples`, `wma_decoder_add_packet`, `wma_add_subframe`, `wma_bits_start_packet`, `wma_bits_add_packet` | load order, registers, reloads after stores |
+| WMA 0x8075fb80, 0x8075c660, 0x8075ffc0, 0x80752280, 0x80752de8, 0x80758920, 0x8075f6c0, 0x80752cd4, 0x80754c84, 0x807538a4, 0x8076163c, 0x80760f60, 0x80760dc0, 0x807567f4 | register numbers, block order, loop depth or unrolling |
+| MP3 decoder 0x809c18fc, 0x809c1958, 0x80975220, 0x8097301c | one draft each. The image stores a field and loads it straight back (also 0x80971020, 0x809717e8): `volatile` or `-o1` not tried out. `-mt` breaks `mp3dec_copy_header` |
+| `mp3enc_count_bits_2`, `mp3enc_count_bits_escape`, `mp3enc_choose_table` | `a16` and `a17` swapped (550 forms), 106 of 108 without registers (2,600 forms), 139 of 145: retry after the other two |
+| `mp3enc_request_work_memory`, `mp3enc_request_table_memory` | store order, 22 of 38 and 6 of 26 the same; no orders tried |
+| `ac3_parse_bsi`, `ac3_interleave`, `ac3_align_channels`, `ac3_rematrix` | one spilled temporary in `a5` for `a3` (300 forms); registers only; the first loop is unrolled by 4 in the image; table base. The last three are worth a retry with stepped pointers |
+| `ac3_tables_get`, `ac3dec_codec_control`, `ac3_parse_header`, `ac3dec_decode_frame`, `ac3_start_block`, `ac3_read_bsi`, `ac3_delta_bit_alloc`, `ac3_find_sync` | schedule and registers, 20 to 900 forms each |
+| `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
+| `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
+| MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
+| `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
+| `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
+| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
@@ -183,7 +214,7 @@ of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **The other codecs: CGT 4.32**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. 23 of 33 functions
-tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3, and later DivX; none for MP3 yet. Callers need `-ml3` (far calls);
+tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3, and later DivX; in the MP3 decoder only four small ones. Callers need `-ml3` (far calls);
 `-o2` and `-o3` give the same code for these, and `split` in WMA needs `-mt`. Parts of the codecs are hand-written assembly. Test for a compiler:
 `int f(void) { return 3; }` loads the constant in the `.D` unit (`mvk .D1 3,a4`), which 5.1.0 to 7.4.24 do not do.
 
@@ -195,6 +226,10 @@ tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, 
 that is one run of bits, such as `0x1fffe`, is `mvk`/`mvkh` in WMV9 (22 of 22 times) and `zero`/`set` in the other codecs (73 of 74). 4.32 makes
 `set` with all 18 option sets tried, 5.1.0 to 5.3.0 make `mvk`/`mvkh`, 6.0.7 and 6.0.16 `set` again. The core also has no tail call at 0x80735328
 where 4.32 makes one. Test for the right version: `void f(int *p) { p[1] = 0x1fffe; }` gives `mvk`/`mvkh` and `int f(void) { return 3; }` gives `mvk .D1`.
+
+**The MP3 encoder comes from LAME** (LGPL): its helper tables are byte for byte in the image, and 0x809a9000-0x809a9818 is `takehiro.c` with 16-bit lines and the
+tables as arguments (largest value 8191 instead of 8206). Files that follow it
+carry LAME's notice, with the LGPL text in `src/NvDspCodecs/mp3enc/LICENSE`; add the notice to every new one.
 
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.

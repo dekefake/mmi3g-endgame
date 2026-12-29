@@ -74,6 +74,7 @@ void H264(prepare_output)(H264Decoder *decoder);
 int H264(count_ready)(H264Decoder *decoder);
 void H264(flush_output)(H264Decoder *decoder);
 void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int frame_num);
+void H264(output_next)(H264Decoder *decoder);
 void H264(release_gap_entries)(H264Decoder *decoder);
 #ifdef H264_MAIN
 extern char h264mp_mb_load[], h264mp_mb_run[], h264mp_mb_size[];

@@ -154,7 +154,7 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
             h264bp_decode_nal(decoder);
         else
             fn_80927014(decoder->slice, out);
-        if (decoder->slice->frame_type_known == 1 & (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5)) {
+        if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5)) {
             int types = decoder->frame->coding_types;
 
             if (types & 4)
@@ -177,7 +177,7 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
     return result;
 }
 
-int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
+int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out)
 {
     H264Decoder *decoder;
     ControlArgs **args = &handle->args;
@@ -200,7 +200,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
         break;
     case 6:
         decoder->memory = *(MemoryParams *)(*args)->data;
-        decoder->frame_memory = decoder->memory.frame_memory;
+        decoder->start_dma = decoder->memory.start_dma;
         result = 0;
         break;
     case 7:
@@ -248,7 +248,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
             h264bp_flush_output(decoder);
         break;
     case 0:
-        *out = decoder->version_info;
+        *out = decoder->status;
         result = 0;
         break;
     case 1:

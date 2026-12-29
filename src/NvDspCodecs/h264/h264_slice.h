@@ -21,15 +21,34 @@ typedef struct SliceHeader {
     unsigned char field_pic_flag;
     unsigned char bottom_field_flag;
     unsigned char slice_type;
-    unsigned char unknown_20[22];
+    unsigned char unknown_20[4];
+    unsigned char qp;
+    unsigned char disable_deblocking_filter_idc;
+    signed char alpha_offset;
+    signed char beta_offset;
+    unsigned char unknown_28;
+    unsigned char no_output_of_prior_pics_flag;
+    unsigned char long_term_reference_flag;
+    unsigned char num_ref_idx_active[2];
+    unsigned char unknown_2d;
+    unsigned char num_ref_idx_override_flag;
+    unsigned char unknown_2f[5];
+    unsigned char redundant_pic_cnt;
+    unsigned char unknown_35;
     unsigned char nal_ref_idc;
     unsigned char nal_unit_type;
     unsigned char unknown_38;
     unsigned char has_mmco5;
     unsigned char pic_order_cnt_type;
-    unsigned char unknown_3b[425];
+    unsigned char unknown_3b[37];
+    unsigned short unknown_60;
+    unsigned char unknown_62[386];
     H264Decoder *decoder;
-    unsigned char frame_type_known;
+    unsigned char picture_released;
+    unsigned char unknown_1e9[3];
+    unsigned slice_group_change_cycle;
+    unsigned char default_list_size;
+    unsigned char unknown_1f1[3];
 } SliceHeader;
 
 typedef struct {
