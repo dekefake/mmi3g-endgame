@@ -6,9 +6,9 @@ int MergePlugin_StripNumber(const char *s, char *d, unsigned int n) __asm__("FUN
 int MergePlugin_StripNumber(const char *s, char *d, unsigned int n)
 {
     int ret = 1;
-    register unsigned int j __asm__("r8") = 0;
+    unsigned int j = 0;
     unsigned int len;
-    unsigned int i;
+    unsigned int i = 0;
 
     if (s != 0 && n != 0 && d != 0) {
         len = StarRec_PAL_strlen(s);

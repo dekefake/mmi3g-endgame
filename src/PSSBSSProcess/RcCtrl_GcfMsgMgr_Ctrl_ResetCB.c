@@ -37,11 +37,11 @@ int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
 int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service) __asm__("FUN_0811b848");
 int RcCtrl_DeInit(struct RcCtrl **handle) __asm__("FUN_08101e80");
 
-void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd) __asm__("FUN_0811c670");
+void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(void *pData, unsigned int cmd) __asm__("FUN_0811c670");
 
-void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd)
+void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(void *pData, unsigned int cmd)
 {
-    register struct RcCtrl *p __asm__("r2") = rc;
+    struct RcCtrl *rc = pData;
     unsigned int i = 0;
 
     if (rc == 0)
@@ -79,11 +79,11 @@ void RcCtrl_GcfMsgMgr_Ctrl_ResetCB(struct RcCtrl *rc, unsigned int cmd)
             CDispatcher_SendError2Router(rc->owner,
                 "RcCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexSignal() failed.");
     } else if (rc->closing == 1) {
-        if (i < p->nRcData) do {
-            if (rc->rcData[i].pServiceCfg != 0 && rc->rcData[i].f9c.a)
-                sRcCtrl_Disconnect(rc, &rc->rcData[i], rc->rcData[i].pServiceCfg->type);
-            i++;
-        } while (i < rc->nRcData);
+        if (i < rc->nRcData) do {
+                if (rc->rcData[i].pServiceCfg != 0 && rc->rcData[i].f9c.a)
+                    sRcCtrl_Disconnect(rc, &rc->rcData[i], rc->rcData[i].pServiceCfg->type);
+                i++;
+            } while (i < rc->nRcData);
         RcCtrl_DeInit(&rc);
     }
 }

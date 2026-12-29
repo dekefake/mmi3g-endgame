@@ -27,7 +27,7 @@ int RcssMsgSend_CallBarring(struct RcssSrv *s, struct RcssCallBarringReq *req) _
 extern const struct RcssEnum Rcss_cbTypeEnum[] __asm__("d_08304148");
 extern const struct RcssEnum Rcss_cbModeEnum[] __asm__("d_08304128");
 
-int RcssMsgSend_CallBarring(struct RcssSrv *s, struct RcssCallBarringReq *req)
+int RcssMsgSend_CallBarring(struct RcssSrv *s, struct RcssCallBarringReq *const req)
 {
     void *gcf;
     int ok = 1;
@@ -40,16 +40,19 @@ int RcssMsgSend_CallBarring(struct RcssSrv *s, struct RcssCallBarringReq *req)
         return 0;
     }
     StarRec_PAL_strcpy(name, s->server);
-    __asm__ volatile ("" : : "r" (ok));
     StarRec_PAL_strcat(name, "_CallBarring");
     gcf = GcfClient_GetGcfStruct(s, name);
     if (gcf == 0) {
         ok = 0;
         CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallBarring: Got no GCFStruct!");
     } else {
-        if (GCFStruct_AppendIdentFV(gcf, "type", RcssEnum_ToName(Rcss_cbTypeEnum, req->type)) != 0
-            || GCFStruct_AppendIdentFV(gcf, "mode", RcssEnum_ToName(Rcss_cbModeEnum, req->mode)) != 0
-            || (req->passwd[0] != 0 && GCFStruct_AppendStringFV(gcf, "passwd", req->passwd) != 0)) {
+        if (GCFStruct_AppendIdentFV(gcf, "type", RcssEnum_ToName(Rcss_cbTypeEnum, req->type)) != 0) {
+            ok = 0;
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallBarring: Error appending data!");
+        } else if (GCFStruct_AppendIdentFV(gcf, "mode", RcssEnum_ToName(Rcss_cbModeEnum, req->mode)) != 0) {
+            ok = 0;
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallBarring: Error appending data!");
+        } else if (req->passwd[0] != 0 && GCFStruct_AppendStringFV(gcf, "passwd", req->passwd) != 0) {
             ok = 0;
             CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallBarring: Error appending data!");
         }
@@ -63,7 +66,6 @@ int RcssMsgSend_CallBarring(struct RcssSrv *s, struct RcssCallBarringReq *req)
             }
             if (ok != 0) {
                 if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
-                    __asm__ volatile ("" : : "r" (req));
                     if (s != 0)
                         CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallBarring: Unable to send message!");
                     ok = 0;

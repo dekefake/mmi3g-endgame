@@ -23,7 +23,7 @@ static inline int btlink_write(struct btlink_chan *c, const void *p, int n)
 
 static inline int btlink_pair(struct btlink_chan *c, const char *s)
 {
-    register int ret __asm__("r9");
+    int ret;
     struct bt_addr a;
     unsigned i;
     struct btlink_entry *e;
@@ -47,8 +47,9 @@ static inline int btlink_pair(struct btlink_chan *c, const char *s)
                 e->used = 0;
             }
         } else {
-            ret = 0;
-            if (bt_connect(&c->handle, &a, 0) == 2) {
+            if (bt_connect(&c->handle, &a, 0) != 2) {
+                ret = 0;
+            } else {
                 ret = 1;
                 c->f4 = ret;
                 memcpy(c->addr, &a, 6);

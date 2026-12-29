@@ -36,12 +36,11 @@ void PCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *pEvt, int cmd) __asm__("FUN
 static int sPCtrl_GetInstByGapHandle(struct PCtrl *pc, int gapHandle, struct PCtrl_Inst **ppInst)
 {
     int ret = 1;
-    unsigned int i;
+    unsigned int i = 0;
 
     if (ppInst != 0) {
-        register int a __asm__("r1"), b __asm__("r2");
         *ppInst = 0;
-        __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (pc->count));
+        i = 0;
         for (; i < pc->count; i++) {
             if (pc->inst[i].gapHandle == gapHandle) {
                 *ppInst = &pc->inst[i];

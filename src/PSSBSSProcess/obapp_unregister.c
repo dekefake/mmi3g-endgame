@@ -22,8 +22,9 @@ int obapp_unregister(struct obapp_h *h)
             if (h->idx > 6 || h->slot != 0 || h->nitem > 1 || e->h[h->idx] != h)
                 ret = 18;
             else {
-                ret = 1;
-                if (obapp_pool1.n != 0) {
+                if (obapp_pool1.n == 0) {
+                    ret = 1;
+                } else {
                     if (e->active != 0) {
                         ret = 11;
                         if (e->owner == h)
@@ -31,14 +32,13 @@ int obapp_unregister(struct obapp_h *h)
                     }
                     {
                         unsigned char x = h->idx;
-                        register int k __asm__("r1") = 0x678;
-
-                        *(struct obapp_h **)((char *)e + k + x * 4) = 0;
+                        *(struct obapp_h **)((char *)e + 0x678 + x * 4) = 0;
                     }
                     for (i = 0; i < h->nitem; i++)
                         obex_serverRemoveReq(e, h->item[i]);
-                    ret = 0;
-                    if (--e->used == 0) {
+                    if (--e->used != 0) {
+                        ret = 0;
+                    } else {
                         obapp_pool1.n--;
                         ret = obex_serverPut(e);
                     }
@@ -47,8 +47,6 @@ int obapp_unregister(struct obapp_h *h)
         }
     }
 out:
-    __asm__ volatile ("" : : "r" (ret));
     obex_unlock();
-    __asm__ volatile ("" : : "r" (ret));
     return ret;
 }

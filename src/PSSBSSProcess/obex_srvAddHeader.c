@@ -15,12 +15,12 @@ int obex_srvAddHeader(struct obsrv *p, unsigned char id, void *data, unsigned sh
     unsigned char i;
 
     obex_lock();
-    ret = 0;
-    if (p != 0) {
+    if (p == 0) {
+        ret = 0;
+    } else {
         if (id == 0x46 || id == 0x4a || id == 0xcb || id == 0x4d || id == 0x4e || id == 0x50)
             goto fail;
         if ((id & 0xc0) == 0) {
-            __asm__ ("" : "+r" (ret));
             if (len & 1)
                 goto odd;
         }

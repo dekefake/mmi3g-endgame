@@ -103,8 +103,8 @@ static void bt_l2cfgReq(struct bt_l2ch *c)
         default:
             if (!(*p & 0x80)) {
                 o[0] = *p;
-                o[1] = 0;
                 ret = 3;
+                o[1] = 0;
                 c->optLen += 2;
             }
             break;
@@ -112,7 +112,6 @@ static void bt_l2cfgReq(struct bt_l2ch *c)
         n -= p[1] + 2;
         p += p[1] + 2;
     }
-    __asm__ volatile ("" : : "r" (p));
     c->result = ret;
     bt_l2confRspSend(c);
 }

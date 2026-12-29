@@ -10,9 +10,9 @@ struct msg {
     } u;
 };
 
-int callAvrcpListPlayerSettingValues(struct avrcp *self, struct gcf *req) __asm__("FUN_081cea2c");
+int callAvrcpListPlayerSettingValues(void *pData, struct gcf *req) __asm__("FUN_081cea2c");
 
-int callAvrcpListPlayerSettingValues(struct avrcp *self, struct gcf *req)
+int callAvrcpListPlayerSettingValues(void *pData, struct gcf *req)
 {
     int fail = 1;
     struct msg msg;
@@ -23,6 +23,7 @@ int callAvrcpListPlayerSettingValues(struct avrcp *self, struct gcf *req)
     int *handle = 0;
     int *attr = 0;
     struct avrcp_stream *s;
+    struct avrcp *self = pData;
 
     bss_lock();
     if (avrcp_CheckInstance(self, req) != 0) {
@@ -75,7 +76,6 @@ int callAvrcpListPlayerSettingValues(struct avrcp *self, struct gcf *req)
         }
         resp = 0;
     }
-    __asm__ ("" : : "r" (self));
     bss_unlock();
     return ret;
 }

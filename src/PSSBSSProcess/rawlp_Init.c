@@ -7,16 +7,17 @@ struct rawlp {
     int f32;
 };
 
-int rawlp_Init(struct rawlp *h) __asm__("FUN_080aeae8");
+int rawlp_Init(void *pData) __asm__("FUN_080aeae8");
 
-int rawlp_Init(struct rawlp *h)
+int rawlp_Init(void *pData)
 {
-    register struct rawlp *p __asm__ ("r2") = h;
-    __asm__ ("" : "+r" (p));
-    if (!h)
+    struct rawlp *h = 0;
+
+    if (!pData)
         return 4;
+    h = pData;
     h->name[0] = 0;
-    p->self = h;
+    h->self = h;
     h->arg = 0;
     h->len = 0;
     h->f32 = 0;

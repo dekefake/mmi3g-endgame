@@ -96,10 +96,10 @@ static inline void bt_addConn(void *key, struct bt_conn ev, int first)
 {
     struct bt_slot *slot;
     struct bt_conn *c;
-    int i;
+    int i = 0;
 
     slot = bt_getSlots();
-    __asm__ ("" : "=r" (i) : "0" (first));
+    i = first;
     do {
         if (slot->conn == 0) {
             slot->conn = internStarRec_PAL_malloc(sizeof *c);

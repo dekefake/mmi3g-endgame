@@ -41,7 +41,10 @@ int send_driver_rx_request(struct Dun *m, struct DunChannel *c)
     if (GCFStruct_Init(&gcf) != 0) {
         CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_Init.");
         ret = -1;
-    } else if (GCFStruct_AddGCFAddr(&gcf->dst, c->name) != 0 || GCFStruct_AddGCFAddr(&gcf->src, m->addr) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&gcf->dst, c->name) != 0) {
+        CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AddGCFAddr.");
+        ret = -1;
+    } else if (GCFStruct_AddGCFAddr(&gcf->src, m->addr) != 0) {
         CDispatcher_SendError2Router(m->owner, "send_driver_rx_request:GCFStruct_AddGCFAddr.");
         ret = -1;
     } else {
@@ -58,7 +61,6 @@ int send_driver_rx_request(struct Dun *m, struct DunChannel *c)
         }
         if (ret < 0 && gcf != 0) {
             GCFStruct_FreeGCFStruct(gcf);
-            __asm__ volatile ("" : : "X" (ret));
         }
     }
     return ret;
