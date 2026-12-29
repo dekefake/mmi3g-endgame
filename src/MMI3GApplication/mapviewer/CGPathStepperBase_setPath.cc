@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin -fno-caller-saves */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin */
 /* asmtree-syms: _ZdaPv=0x807e79c _Znaj=0x807e760 __fpscr_values=0x09a61230 sqrtf=0x08049788 */
 #include "CGPathStepperLinear.h"
 

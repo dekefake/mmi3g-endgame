@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -fno-delete-null-pointer-checks -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN20CLwtPoiEntryIteratorC1EP18CLwtPoiResultEntryPS1_i=0x08f25c08 _ZN20CLwtPoiEntryIteratorD1Ev=0x08f25c28 _ZN19CLwtPoiSearchResultC1EP17CLwtPoiResultList=0x08f181ac _ZN19CLwtPoiSearchResultD1Ev=0x08f181f0 _ZN19CLwtPoiResultWriterC1EP13CLwtListReplytPKc=0x08f25c36 _ZN17SLwtPoiListStatusC1Etiii=0x08f259fc */
 #include "CLwtPoiSearchListResult.h"
 #include "CLwtPoiResultWriter.h"
