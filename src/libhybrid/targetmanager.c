@@ -547,7 +547,7 @@ static __inline__ __attribute__((always_inline)) int hgTargetManagerSlot(HGTarge
     int width;
     int height;
     int best;
-    register unsigned oldest __asm__("r7");
+    unsigned oldest;
     register int nine __asm__("r6");
     HGSurface **sl;
     unsigned *stamps;
@@ -565,10 +565,8 @@ static __inline__ __attribute__((always_inline)) int hgTargetManagerSlot(HGTarge
     i = 0;
     nine = 9;
     do {
-        HGSurface *s = sl[i];
-
-        if (s != 0) {
-            if (s->target == u && s->buffer == buffer && s->width == width && s->height == height) {
+        if (sl[i] != 0) {
+            if (sl[i]->target == u && sl[i]->buffer == buffer && sl[i]->width == width && sl[i]->height == height) {
                 best = i;
                 oldest = 0;
                 break;
