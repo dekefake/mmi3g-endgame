@@ -20,8 +20,7 @@ int obex_xfer(struct obex *self, unsigned char op)
     unsigned char *mode = &c->f22;
     unsigned char *buf;
     unsigned short n;
-    unsigned short m, len;
-    unsigned short hl;
+    unsigned short hl, m, len;
     int k;
     unsigned char st;
     int ret;
@@ -44,9 +43,9 @@ int obex_xfer(struct obex *self, unsigned char op)
         hl = 3;
         if (c->flags & 1)
             if (k == 5) {
+                hl = 5;
                 buf[3] = c->f29;
                 buf[4] = 0;
-                hl = 5;
             }
     }
     if ((st = c->f20) == 0)
@@ -82,10 +81,8 @@ send:
     ret = c->lower->ops->f8(c->lower->ctx, buf, n);
     if (obex_avail(o, c, st) > 0) {
         obex_chPump(self);
-        __asm__ volatile ("" : : "r" (buf));
     } else {
         c->f20 = 0;
-        __asm__ volatile ("" : : "r" (buf));
     }
     return ret;
 }

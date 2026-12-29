@@ -29,12 +29,11 @@ void GPhoneDtmf_Send(struct GPhoneDtmf *d, struct GPhoneReq *req) __asm__("FUN_0
 void GPhoneDtmf_Send(struct GPhoneDtmf *d, struct GPhoneReq *req)
 {
     char c;
-    int z = 0;
-    __asm__ ("" : "+r"(z));
+    int rc = 0;
     if (req->u.arg != 0) {
         if (GPhoneJob_GetState(d->job) != 0)
             return;
-        d->idx = z;
+        d->idx = 0;
         c = req->u.arg[0];
         d->idx = 1;
         if (c != 0)
@@ -44,7 +43,8 @@ void GPhoneDtmf_Send(struct GPhoneDtmf *d, struct GPhoneReq *req)
     return;
 send:
     sprintf(d->cmd, "AT+VTS=%c\r", c);
-    if (GPhoneJob_Start(d->job, d->cmd, d->delay, 0, d->timeout, GPhoneDtmf_Step, d) != 0) {
+    rc = GPhoneJob_Start(d->job, d->cmd, d->delay, 0, d->timeout, GPhoneDtmf_Step, d);
+    if (rc != 0) {
         GPhoneSrv_Dispatch(d->srv, req, 5, 0);
         return;
     }

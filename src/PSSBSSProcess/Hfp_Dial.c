@@ -83,7 +83,6 @@ void Hfp_Dial(struct Hfp *d, struct GPhoneReq *req)
     unsigned int len = 0;
 
     memset(&msg, 0, sizeof msg);
-    __asm__ ("" : "+r" (st));
     if (GPhoneJob_GetState(d->job) != 0)
         return;
     if (GPhoneSs_IsCode(number) != 0) {
@@ -164,11 +163,12 @@ void Hfp_Dial(struct Hfp *d, struct GPhoneReq *req)
         GPhoneSrv_Dispatch(d->srv, req, 3, 1);
         return;
     }
-    d->dialing = st;
+    d->dialing = 0;
     if (number == 0)
         StarRec_PAL_strncpy(d->cmd, "AT+BLDN\r", 100);
     else
         sprintf(d->cmd, "ATD%s;\r", number);
-    if (GPhoneJob_Start(d->job, d->cmd, 500, 0, 30000, Hfp_ReqDone, d) != 0)
+    st = GPhoneJob_Start(d->job, d->cmd, 500, 0, 30000, Hfp_ReqDone, d);
+    if (st != 0)
         GPhoneSrv_Dispatch(d->srv, req, 5, 0);
 }

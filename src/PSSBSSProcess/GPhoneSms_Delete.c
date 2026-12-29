@@ -98,8 +98,7 @@ void GPhoneSms_StepDone(struct GPhoneSms *s, unsigned int status) __asm__("FUN_0
 
 void GPhoneSms_Delete(struct GPhoneSms *s, struct GPhoneReq *req)
 {
-    int zero = 0;
-    __asm__ ("" : "+r"(zero));
+    int rc = 0;
     unsigned int *mem = (unsigned int *)&req->buf.buf;
     void (*cb)(struct GPhoneSms *s, unsigned int status);
     if (GPhoneJob_GetState(s->job) != 0)
@@ -107,14 +106,14 @@ void GPhoneSms_Delete(struct GPhoneSms *s, struct GPhoneReq *req)
     if (s->req == 0) {
         s->req = req;
         StarRec_PAL_memset(&s->resp, 0, sizeof s->resp);
-        s->err = zero;
-        s->f18 = zero;
+        s->err = 0;
+        s->f18 = 0;
         goto out;
     }
     if (s->err == 0) {
         if (s->unexpected != 0) {
-            s->f08 = zero;
-            s->unexpected = zero;
+            s->f08 = 0;
+            s->unexpected = 0;
             goto out;
         }
         if (s->mem1 != (int)req->buf.buf && s->f08 != 0 && s->f18 != 0) {
@@ -131,11 +130,13 @@ void GPhoneSms_Delete(struct GPhoneSms *s, struct GPhoneReq *req)
         }
         if (s->f08 == 0) {
             s->f14 = 0;
-            if (GPhoneSms_QueryStorage(s, GPhoneSms_StepDone, 0) == 0)
+            rc = GPhoneSms_QueryStorage(s, GPhoneSms_StepDone, 0);
+            if (rc == 0)
                 goto out;
         } else {
             s->f14 = 1;
-            if (GPhoneSms_QueryStorage(s, GPhoneSms_Done, 0) == 0)
+            rc = GPhoneSms_QueryStorage(s, GPhoneSms_Done, 0);
+            if (rc == 0)
                 goto out;
         }
     }

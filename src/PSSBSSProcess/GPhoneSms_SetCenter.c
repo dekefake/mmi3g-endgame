@@ -87,16 +87,16 @@ void GPhoneSms_SetCenter(struct GPhoneSms *s, struct GPhoneReq *req)
     struct GPhoneSmsCenter *c = (struct GPhoneSmsCenter *)req->buf.buf;
     int rc = 0;
     char num[81] = "";
-    __asm__ ("" : "+r" (rc));
     if (GPhoneJob_GetState(s->job) == 0) {
         s->req = req;
         StarRec_PAL_memset(s->resp, 0, sizeof s->resp);
-        s->err = rc;
+        s->err = 0;
         if (c == 0)
             StarRec_PAL_strcpy(s->cmd, "AT+CSCA=\r");
         else {
             if (s->mode == 1) {
-                if (CSet_UTF8_To_UCS2hex(c->num, num, sizeof num) != 0) {
+                rc = CSet_UTF8_To_UCS2hex(c->num, num, sizeof num);
+                if (rc != 0) {
                     GPhoneSrv_Dispatch(s->srv, req, 4, 0);
                     return;
                 }
