@@ -19,16 +19,16 @@ static inline int Svox_DrainSemas(struct Svox *svox)
     unsigned int status = 0;
 
     svox->playing = svox == 0;
-    if (svox->f52[1] != 0) {
+    if (svox->consumedSema != 0) {
         while ((status != 1) & !err) {
-            status = StarRec_PAL_SemaTryWait((void *)svox->f52[1]);
+            status = StarRec_PAL_SemaTryWait((void *)svox->consumedSema);
             if (status > 1)
                 err = 1;
         }
     }
-    if (svox->f52[0] != 0) {
+    if (svox->finishedSema != 0) {
         while ((status != 1) & !err) {
-            status = StarRec_PAL_SemaTryWait((void *)svox->f52[0]);
+            status = StarRec_PAL_SemaTryWait((void *)svox->finishedSema);
             if (status > 1)
                 err = 1;
         }
@@ -94,9 +94,9 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
                     struct DynString *msg = 0;
 
                     if (dynstring_init(&msg) == 0 && dynstring_append(msg, "TTS is playing file=\"%s\"",
-                        file) == 0 && stts->buffer != 0
-                        && stts->bufferSize != 0)
-                        ((void (*)(char *, int))stts->buffer)(msg->text, stts->bufferSize);
+                        file) == 0 && stts->textCallback != 0
+                        && stts->textCallbackArg != 0)
+                        stts->textCallback(msg->text, stts->textCallbackArg);
                     if (msg != 0)
                         dynstring_deInit(&msg);
                 }
@@ -116,7 +116,7 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
                                 STTS_StartOutput(stts);
                             } else {
                                 sent = 1;
-                                if (StarRec_PAL_SemaWait((void *)svox->f52[1]) != 0) {
+                                if (StarRec_PAL_SemaWait((void *)svox->consumedSema) != 0) {
                                     ret = STTS_ERROR;
                                     STTS_StartOutput(stts);
                                 }
@@ -146,7 +146,7 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
     }
     if (stts != 0 && svox != 0) {
         if ((done != 0 || svox->playing == 1) && (sent != 0 || opened != 0)) {
-            if (StarRec_PAL_SemaWait((void *)svox->f52[0]) != 0)
+            if (StarRec_PAL_SemaWait((void *)svox->finishedSema) != 0)
                 ret = STTS_ERROR;
         }
         stts->decoderName = 0;

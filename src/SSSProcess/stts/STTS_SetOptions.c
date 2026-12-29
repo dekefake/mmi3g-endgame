@@ -3,10 +3,7 @@
 
 int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080de3f0");
 int STTS_FreeVoice(struct SttsEngine *engine, int type) __asm__("FUN_080dd1c8");
-int Svox_Init(struct DynString *dir, void *config, void **out) __asm__("FUN_080e2a38");
-int Svox_GetChannelCount(void *engine, int *count) __asm__("FUN_080e3754");
-int Player_GetVoiceState(void *engine, struct Svox *svox, void *config, struct DynString *file, struct DynString *dir,
-    unsigned int *count) __asm__("FUN_080e35f8");
+int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxEngine **out) __asm__("FUN_080e2a38");
 
 static inline int STTS_GetUsers(struct SttsEngine *engine, int type, int *count)
 {
@@ -91,7 +88,7 @@ static inline int STTS_SetVoice(struct SttsEngine *engine, struct Stts **stts, c
                         if (dynstring_init(&dir) != 0 || dynstring_init(&file) != 0
                             || SttsConfig_GetBinFile((*stts)->config, file, 0) != 0
                             || SttsConfig_GetSvoxDir((*stts)->config, dir, 0) != 0
-                            || Player_GetVoiceState(engine->svox, (*stts)->svox, (*stts)->config, file, dir, &count) != 0) {
+                            || Svox_GetVoiceState(engine->svox, (*stts)->svox, (*stts)->config, file, dir, &count) != 0) {
                             ret = 1;
                         } else if (count <= 1) {
                             if (oldType != -1 && STTS_Reset(engine, *stts) != 0)

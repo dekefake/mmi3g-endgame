@@ -1,56 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "codecs.h"
-
-struct DecoderTts {
-    void *stts;
-    void *queue;
-    int f8[3];
-    int threaded;
-    int f24[2];
-    void *thread;
-    void *mutex;
-    void *stateMutex;
-    void *sema;
-    void *textMutex;
-    int f52;
-    char *text;
-    enum CodecState state;
-    void *done;
-    void *config;
-    void *callback;
-    void *callbackArg;
-    int f80;
-    void *started;
-    void *src;
-    struct CodecRates *rates;
-    short *buffer;
-    int f100;
-    int f104;
-    int f108[2];
-};
+#include "stts.h"
 
 void *memcpy(void *to, const void *from, unsigned int size);
 void *memset(void *to, int c, unsigned int size);
-int StarRec_PAL_strlen(const char *s);
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 int strtoi(const char *text, int size, int *value);
 int StarRec_PAL_SemaWait(void *sema);
-int STTS_OpenChannel(const char *voice, void *engine, void **stts) __asm__("FUN_080deb74");
-int STTS_Release(void *engine, void *stts) __asm__("FUN_080dd3bc");
-int STTS_SetCallback(void *engine, void *stts, void (*call)(char *text, void *arg), void *arg) __asm__("FUN_080df3e8");
-int STTS_GetOptions(void *engine, void *stts, char *data, int size) __asm__("FUN_080ddf2c");
-void STTS_FireText(char *text, void *callback) __asm__("FUN_080dcc70");
-int StarRec_PAL_MutexWait(void *mutex);
-int StarRec_PAL_MutexSignal(void *mutex);
+int STTS_OpenChannel(const char *name, struct SttsEngine *engine, struct Stts **out) __asm__("FUN_080deb74");
+int STTS_Release(struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080dd3bc");
 int StarRec_PAL_MutexTryWait(void *mutex);
-int StarRec_PAL_strcmp(const char *a, const char *b);
-int StarRec_PAL_sprintf(char *dst, const char *fmt, ...);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int StarRec_SRC_Write_close(void **src);
-int SttsOutput_Close(void *out) __asm__("FUN_080db444");
-int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char *value) __asm__("FUN_080dc37c");
+int DecoderTts_SetParam(struct DecoderTts *handle, const char *name, const char *value) __asm__("FUN_080dc37c");
 
-extern void *stts_engine;
 extern int stts_users;
 
 static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name, const char *value)
@@ -69,15 +30,15 @@ static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name
             ret = 5;
         } else {
             StarRec_PAL_sprintf(text, "%s=%s", name, value);
-            if (StarRec_PAL_MutexWait(codec->stateMutex) != 0) {
+            if (StarRec_PAL_MutexWait(codec->textMutex) != 0) {
                 ret = 10;
             } else {
-                codec->f52 = (int)text;
+                codec->text = text;
                 text = 0;
-                if (StarRec_PAL_MutexSignal(codec->stateMutex) != 0) {
+                if (StarRec_PAL_MutexSignal(codec->textMutex) != 0) {
                     ret = 10;
                 } else {
-                    switch (StarRec_PAL_MutexTryWait(codec->textMutex)) {
+                    switch (StarRec_PAL_MutexTryWait(codec->dataMutex)) {
                     default:
                         ret = 10;
                         break;
@@ -85,13 +46,13 @@ static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name
                         ret = SttsOutput_Close(codec);
                         if (ret != 0)
                             ret = 10;
-                        if (StarRec_PAL_SemaWait(codec->sema) != 0)
+                        if (StarRec_PAL_SemaWait(codec->textSema) != 0)
                             ret = 10;
-                        if (StarRec_PAL_MutexSignal(handle->textMutex) != 0)
+                        if (StarRec_PAL_MutexSignal(handle->dataMutex) != 0)
                             ret = 10;
                         break;
                     case 1:
-                        if (StarRec_PAL_SemaWait(codec->sema) != 0)
+                        if (StarRec_PAL_SemaWait(codec->textSema) != 0)
                             ret = 10;
                         break;
                     }
@@ -106,7 +67,7 @@ static inline int DecoderTts_Request(struct DecoderTts *handle, const char *name
     return ret;
 }
 
-int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char *value)
+int DecoderTts_SetParam(struct DecoderTts *handle, const char *name, const char *value)
 {
     int ret = 0;
     int request = 0;
@@ -125,7 +86,7 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
         ret = 10;
     } else {
         if (StarRec_PAL_strcmp("VoiceID", name) == 0) {
-            if (codec->callback != 0) {
+            if (codec->state != 0) {
                 ret = 2;
             } else if (*value == 0) {
                 if (codec->stts != 0) {
@@ -152,14 +113,14 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
                             n++;
                             if (strtoi(text + n, StarRec_PAL_strlen(text + n), &codec->rates->input) != 1) {
                                 ret = 10;
-                            } else if (StarRec_SRC_Write_close(&codec->src) != 0) {
+                            } else if (StarRec_SRC_Write_close(&codec->converter) != 0) {
                                 ret = 10;
                             } else {
-                                codec->src = 0;
-                                if (StarRec_SRC_Write_open(&codec->src, codec->rates) != 0) {
+                                codec->converter = 0;
+                                if (StarRec_SRC_Write_open(&codec->converter, codec->rates) != 0) {
                                     ret = 10;
                                     codec->rates->input = input;
-                                    StarRec_SRC_Write_open(&codec->src, codec->rates);
+                                    StarRec_SRC_Write_open(&codec->converter, codec->rates);
                                 }
                             }
                         } else {
@@ -182,7 +143,7 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
                 request = 1;
             }
         } else if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
-            if (codec->callback != 0) {
+            if (codec->state != 0) {
                 ret = 2;
             } else {
                 int rate = 0;
@@ -193,12 +154,12 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
 
                     if (rate != output) {
                         codec->rates->output = rate;
-                        if (StarRec_SRC_Write_close(&codec->src) != 0) {
+                        if (StarRec_SRC_Write_close(&codec->converter) != 0) {
                             ret = 10;
-                        } else if (StarRec_SRC_Write_open(&codec->src, codec->rates) != 0) {
+                        } else if (StarRec_SRC_Write_open(&codec->converter, codec->rates) != 0) {
                             ret = 10;
                             codec->rates->output = output;
-                            StarRec_SRC_Write_open(&codec->src, codec->rates);
+                            StarRec_SRC_Write_open(&codec->converter, codec->rates);
                         }
                     }
                 } else {
@@ -206,13 +167,13 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
                 }
             }
         } else if (StarRec_PAL_strcmp("TTSScrapTimeID", name) == 0) {
-            if (codec->callback != 0) {
+            if (codec->state != 0) {
                 ret = 2;
             } else {
                 int scrap = 0;
 
                 if (strtoi(value, StarRec_PAL_strlen(value), &scrap) == 1 && scrap > 0)
-                    codec->f108[1] = (unsigned int)(scrap * codec->rates->output) / 1000;
+                    codec->latency = (unsigned int)(scrap * codec->rates->output) / 1000;
                 else
                     ret = 10;
             }
@@ -220,28 +181,28 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
             ret = 10;
         } else if (StarRec_PAL_strcmp("Mode", name) == 0) {
             if (StarRec_PAL_strcmp("DecodePreProcData", value) == 0) {
-                codec->callbackArg = (void *)2;
+                codec->kind = 2;
             } else {
                 if (StarRec_PAL_strcmp("TTS_FILETYPE_PLAIN", value) == 0)
-                    codec->f80 = 0;
+                    codec->options = 0;
                 else if (StarRec_PAL_strcmp("TTS_FILETYPE_SMS", value) == 0)
-                    codec->f80 = 1;
+                    codec->options = 1;
                 else if (StarRec_PAL_strcmp("TTS_FILETYPE_TMC", value) == 0)
-                    codec->f80 = 2;
+                    codec->options = 2;
                 else if (StarRec_PAL_strcmp("TTS_FILETYPE_EMAIL", value) == 0)
-                    codec->f80 = 3;
+                    codec->options = 3;
                 else if (StarRec_PAL_strcmp("TTS_FILETYPE_WWW", value) == 0)
-                    codec->f80 = 4;
+                    codec->options = 4;
                 else
                     ret = 1;
                 if (ret == 0)
-                    codec->callbackArg = (void *)1;
+                    codec->kind = 1;
             }
         } else if (StarRec_PAL_strcmp("Reset", name) == 0) {
-            if (codec->callback != 0)
+            if (codec->state != 0)
                 ret = 2;
             else
-                codec->callbackArg = 0;
+                codec->kind = 0;
         } else {
             request = 1;
         }

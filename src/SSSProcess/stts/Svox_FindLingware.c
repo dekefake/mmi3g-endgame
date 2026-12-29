@@ -1,11 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int Player_Find(void *list, const char *file, const char *voice, struct PlayItem **found)
+int Svox_FindLingware(void *list, const char *file, const char *voice, struct SvoxLingware **found)
 {
     int ret = 0;
     int size = 0;
-    struct PlayItem *item = 0;
+    struct SvoxLingware *item = 0;
     int err;
 
     if (list == 0 || file == 0) {

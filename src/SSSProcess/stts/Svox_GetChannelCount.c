@@ -1,19 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "stts.h"
 
-struct ExportChannelData {
-    char pad0[24];
-    int f24;
-};
-
-int Svox_GetChannelCount(struct ExportChannelData *d, int *v) __asm__("FUN_080e3754");
-
-int Svox_GetChannelCount(struct ExportChannelData *d, int *v)
+int Svox_GetChannelCount(struct SvoxEngine *engine, int *count)
 {
-    int r = 0;
+    int ret = 0;
 
-    if (d == 0 || v == 0)
-        r = 1;
+    if (engine == 0 || count == 0)
+        ret = 1;
     else
-        *v = d->f24;
-    return r;
+        *count = engine->channelCount;
+    return ret;
 }

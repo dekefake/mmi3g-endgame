@@ -15,7 +15,7 @@ void STTS_FireText(char *text, void *callback)
             size = len;
             if (StarRec_IoMemInit(&event.io, text, size, size, 0, 2) == 0) {
                 event.copy = event.io;
-                STTS_FireCallback(callback, &event, 6);
+                DecoderTts_FireCallback(callback, &event.io, 6);
                 StarRec_IoMemClose(&event.copy);
             }
         }

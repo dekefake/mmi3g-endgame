@@ -14,20 +14,20 @@ int StarRec_PAL_SemaInit(void **sema, int value);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int priority);
 int StarRec_PAL_ThreadCreate(void *thread, void *entry, void *arg);
 int SVOX_LoadLingware(void *pool, const char *dir, const char *name, void **lingware);
-int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, unsigned mode, struct PlayItem **out)
+int Svox_LoadLingware(struct SvoxEngine *engine, const char *file, const char *dir, unsigned mode, struct SvoxLingware **out)
     __asm__("FUN_080e1b48");
 
-static inline int loadLingware(struct Player *player, const char *dir, const char *file, unsigned mode, void **lingware,
+static inline int loadLingware(struct SvoxEngine *engine, const char *dir, const char *file, unsigned mode, void **lingware,
     void **map, void **data, int *size, char *text)
 {
     int ret = 0;
 
-    if (player == 0 || dir == 0 || file == 0 || lingware == 0) {
+    if (engine == 0 || dir == 0 || file == 0 || lingware == 0) {
         ret = 1;
     } else {
         switch (mode) {
         case 0:
-            if (SVOX_LoadLingware(player->pool, dir, file, lingware) != 0)
+            if (SVOX_LoadLingware(engine->system, dir, file, lingware) != 0)
                 ret = 9;
             break;
         case 1: {
@@ -45,7 +45,7 @@ static inline int loadLingware(struct Player *player, const char *dir, const cha
                     ret = 1;
                 } else {
                     StarRec_PAL_sprintf(text, "SVOXBINADDR %u", *data);
-                    if (SVOX_LoadLingware(player->pool, dir, text, lingware) != 0) {
+                    if (SVOX_LoadLingware(engine->system, dir, text, lingware) != 0) {
                         ret = 9;
                         if (StarRec_PAL_UnmapFile(map, data) != 0)
                             ret = 1;
@@ -67,7 +67,7 @@ static inline int loadLingware(struct Player *player, const char *dir, const cha
                 ret = 1;
             } else {
                 StarRec_PAL_sprintf(text, "SVOXBINADDR %u", value);
-                if (SVOX_LoadLingware(player->pool, dir, text, lingware) != 0)
+                if (SVOX_LoadLingware(engine->system, dir, text, lingware) != 0)
                     ret = 9;
             }
             break;
@@ -99,7 +99,7 @@ static inline int loadLingware(struct Player *player, const char *dir, const cha
                         ret = 1;
                     } else {
                         StarRec_PAL_sprintf(text, "SVOXBINADDR %u", *data);
-                        if (SVOX_LoadLingware(player->pool, dir, text, lingware) != 0)
+                        if (SVOX_LoadLingware(engine->system, dir, text, lingware) != 0)
                             ret = 9;
                     }
                 }
@@ -137,7 +137,7 @@ static inline int loadLingware(struct Player *player, const char *dir, const cha
                         ret = 1;
                     } else {
                         StarRec_PAL_sprintf(text, "SVOXBINADDR %u", *data);
-                        if (SVOX_LoadLingware(player->pool, dir, text, lingware) != 0)
+                        if (SVOX_LoadLingware(engine->system, dir, text, lingware) != 0)
                             ret = 9;
                     }
                 }
@@ -156,10 +156,10 @@ static inline int loadLingware(struct Player *player, const char *dir, const cha
     return ret;
 }
 
-static inline int removeItem(void *list, struct PlayItem **item, void *pool)
+static inline int removeItem(void *list, struct SvoxLingware **item, void *pool)
 {
     int ret = 0;
-    struct PlayItem *cur = 0;
+    struct SvoxLingware *cur = 0;
     int count = 0;
     int found = 0;
     int err;
@@ -174,7 +174,7 @@ static inline int removeItem(void *list, struct PlayItem **item, void *pool)
         while (found == 0 && (cur != 0) & !ret) {
             if (*item == cur) {
                 found = 1;
-                if (Player_FreeItem(pool, item) != 0)
+                if (Svox_FreeLingware(pool, item) != 0)
                     ret = 1;
             } else {
                 err = StarRec_LL_getNext(list, &cur);
@@ -191,10 +191,10 @@ static inline int removeItem(void *list, struct PlayItem **item, void *pool)
 }
 
 static inline int addItem(void *list, void *lingware, const char *file, const char *dir, void *pool, void *map, void *data,
-    int size, struct PlayItem **out)
+    int size, struct SvoxLingware **out)
 {
     int ret = 0;
-    struct PlayItem *item = 0;
+    struct SvoxLingware *item = 0;
 
     if (list == 0 || lingware == 0 || out == 0 || file == 0 || dir == 0 || pool == 0) {
         ret = 1;
@@ -207,11 +207,11 @@ static inline int addItem(void *list, void *lingware, const char *file, const ch
         } else if (StarRec_PAL_strncpy(item->file, file, 511) == 0) {
             ret = 1;
         } else {
-            item->f0 = (int)lingware;
+            item->handle = lingware;
             item->refs = 0;
             item->data = data;
             item->map = map;
-            item->f12 = size;
+            item->size = size;
             if (StarRec_LL_addFirst(list, item) != 0)
                 ret = 1;
             else
@@ -236,7 +236,7 @@ static inline int addItem(void *list, void *lingware, const char *file, const ch
     return ret;
 }
 
-int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, unsigned mode, struct PlayItem **out)
+int Svox_LoadLingware(struct SvoxEngine *engine, const char *file, const char *dir, unsigned mode, struct SvoxLingware **out)
 {
     char text[200];
     int ret = 0;
@@ -245,38 +245,38 @@ int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, 
     char *data = 0;
     int size = 0;
 
-    if (file == 0 || dir == 0 || player == 0 || out == 0) {
+    if (file == 0 || dir == 0 || engine == 0 || out == 0) {
         ret = 1;
-    } else if (StarRec_PAL_MutexWait(player->mutex) != 0) {
+    } else if (StarRec_PAL_MutexWait(engine->lingwareListMutex) != 0) {
         ret = 1;
     } else {
         *out = 0;
-        if (Player_Find(player->list, file, dir, out) != 0) {
+        if (Svox_FindLingware(engine->lingwares, file, dir, out) != 0) {
             ret = 1;
         } else {
             if (*out == 0) {
-                ret = loadLingware(player, dir, file, mode, &lingware, &map, (void **)&data, &size, text);
-                if (ret == 0 && addItem(player->list, lingware, file, dir, player->pool, map, data, size, out) != 0) {
+                ret = loadLingware(engine, dir, file, mode, &lingware, &map, (void **)&data, &size, text);
+                if (ret == 0 && addItem(engine->lingwares, lingware, file, dir, engine->system, map, data, size, out) != 0) {
                     ret = 1;
                     *out = 0;
                 }
             } else {
-                struct Player *p = player;
-                struct PlayItem *item = *out;
+                struct SvoxEngine *p = engine;
+                struct SvoxLingware *item = *out;
                 int ret2 = 0;
                 int value;
                 int n;
 
-                if (player == 0) {
+                if (engine == 0) {
                     ret2 = 1;
-                } else if (player->pool == 0 || item->voice == 0) {
+                } else if (engine->system == 0 || item->voice == 0) {
                     ret2 = 1;
                 } else if (item == 0) {
                     ret2 = 1;
                 } else {
                     switch (mode) {
                     case 0:
-                        if (SVOX_LoadLingware(p->pool, item->voice, item->file, (void **)&item->f0) != 0)
+                        if (SVOX_LoadLingware(p->system, item->voice, item->file, &item->handle) != 0)
                             ret2 = 9;
                         break;
                     case 2:
@@ -286,7 +286,7 @@ int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, 
                             ret2 = 1;
                         } else {
                             StarRec_PAL_sprintf(text, "SVOXBINADDR %u", value);
-                            if (SVOX_LoadLingware(p->pool, item->voice, text, (void **)&item->f0) != 0)
+                            if (SVOX_LoadLingware(p->system, item->voice, text, &item->handle) != 0)
                                 ret2 = 9;
                         }
                         break;
@@ -297,7 +297,7 @@ int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, 
                             ret2 = 1;
                         } else {
                             StarRec_PAL_sprintf(text, "SVOXBINADDR %u", item->data);
-                            if (SVOX_LoadLingware(p->pool, item->voice, text, (void **)&item->f0) != 0)
+                            if (SVOX_LoadLingware(p->system, item->voice, text, &item->handle) != 0)
                                 ret2 = 9;
                         }
                         break;
@@ -311,7 +311,7 @@ int Svox_LoadLingware(struct Player *player, const char *file, const char *dir, 
         }
         if (ret == 0 && *out != 0)
             (*out)->refs++;
-        if (StarRec_PAL_MutexSignal(player->mutex) != 0)
+        if (StarRec_PAL_MutexSignal(engine->lingwareListMutex) != 0)
             ret = 1;
     }
     return ret;

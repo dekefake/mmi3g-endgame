@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int Svox_GetChannelCount(void *svox, int *count) __asm__("FUN_080e3754");
 int STTS_Release(struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080dd3bc");
 
 int STTS_Release(struct SttsEngine *engine, struct Stts *stts)

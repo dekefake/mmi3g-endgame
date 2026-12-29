@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "codecs.h"
+#include "stts.h"
 
 enum {
     TTS_TEXT,
@@ -7,40 +7,6 @@ enum {
     TTS_BINARY
 };
 
-struct DecoderTts {
-    void *stts;
-    void *queue;
-    void *output;
-    void *callback;
-    void *callbackArg;
-    int running;
-    int flush;
-    int direct;
-    void *thread;
-    void *mutex;
-    void *textMutex;
-    void *textSema;
-    void *dataMutex;
-    void *text;
-    void *data;
-    int f60;
-    void *sema;
-    int f68;
-    unsigned int state;
-    int kind;
-    void *options;
-    void *started;
-    void *converter;
-    struct CodecRates *rates;
-    short *buffer;
-    int f100[2];
-    unsigned int available;
-    unsigned int latency;
-};
-
-extern void *stts_engine;
-
-int StarRec_IoSeek(void *io, int offset, int whence);
 int StarRec_IoTell(void *io, int *pos);
 int StarRec_IoRead(void *io, void *data, unsigned int size, int *got);
 int StarRec_SRC_Write_open(void **converter, struct CodecRates *rates);
@@ -48,17 +14,8 @@ int StarRec_SRC_Write_close(void **converter);
 int StarRec_SRC_Write_process(void *converter, const short *samples, unsigned int count, unsigned int *produced);
 int StarRec_SRC_Write_getData(void *converter, short *samples, unsigned int count, unsigned int *frames);
 int StarRec_SRC_flushQueue(void *converter);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
-int STTS_FireCallback(struct DecoderTts *codec, void **data, int event) __asm__("FUN_080db2e4");
-int SttsJob_Finish(struct DecoderTts *codec) __asm__("FUN_080db31c");
-int SttsOutput_Close(struct DecoderTts *codec) __asm__("FUN_080db444");
 void SttsOutput_Write(short *data, unsigned int size, void *output) __asm__("FUN_080db4f8");
 void STTS_Nop(void) __asm__("FUN_080dd188");
-int STTS_Synthesize(const char *text, void *engine, void *stts, void *callback, void *arg) __asm__("FUN_080defdc");
-int STTS_SynthesizeFile(const char *path, void *options, void *engine, void *stts, void *callback, void *event,
-    void *arg) __asm__("FUN_080df200");
-int STTS_SynthToFile(const char *text, int size, void *engine, void *stts, void *callback, void *arg)
-    __asm__("FUN_080df348");
 void *DecoderTts_Thread(void *arg) __asm__("FUN_080db738");
 
 static __inline__ int getDataSize(void *data, int *size)
@@ -130,7 +87,7 @@ static __inline__ int processText(struct DecoderTts *codec, void **data)
         text = internStarRec_PAL_calloc(1, length);
         if (text == 0) {
             ret = 5;
-        } else if (StarRec_IoRead(*data, text, size, &got) != 0 || size != got || STTS_FireCallback(codec, data, 0) != 0) {
+        } else if (StarRec_IoRead(*data, text, size, &got) != 0 || size != got || DecoderTts_FireCallback(codec, data, 0) != 0) {
             ret = 10;
         } else if (codec->state != 4 && codec->state != 5) {
             if (StarRec_PAL_MutexWait(codec->dataMutex) != 0) {
@@ -147,7 +104,7 @@ static __inline__ int processText(struct DecoderTts *codec, void **data)
                         break;
                     case 1:
                     case 11:
-                        STTS_FireCallback(codec, 0, 5);
+                        DecoderTts_FireCallback(codec, 0, 5);
                         break;
                     case 2:
                     case 3:
@@ -180,7 +137,7 @@ static __inline__ int processText(struct DecoderTts *codec, void **data)
                         break;
                     case 1:
                     case 11:
-                        STTS_FireCallback(codec, 0, 5);
+                        DecoderTts_FireCallback(codec, 0, 5);
                         break;
                     default:
                         ret = 10;
@@ -200,7 +157,7 @@ static __inline__ int processText(struct DecoderTts *codec, void **data)
                         break;
                     case 1:
                     case 11:
-                        STTS_FireCallback(codec, 0, 5);
+                        DecoderTts_FireCallback(codec, 0, 5);
                         break;
                     default:
                         ret = 10;
@@ -224,7 +181,7 @@ static __inline__ int processText(struct DecoderTts *codec, void **data)
     }
     if (ret != 0) {
         if (codec != 0) {
-            ret = STTS_FireCallback(codec, data, 5);
+            ret = DecoderTts_FireCallback(codec, data, 5);
             if (ret != 0) {
                 ret = 10;
             } else if (StarRec_PAL_MutexWait(codec->mutex) != 0) {
@@ -254,7 +211,7 @@ void *DecoderTts_Thread(void *arg)
             ret = 10;
         } else {
             codec->flush = 0;
-            codec->running = 1;
+            codec->threaded = 1;
             if (StarRec_PAL_SemaSignal(codec->started) != 0) {
                 ret = 10;
             } else {
@@ -264,7 +221,7 @@ void *DecoderTts_Thread(void *arg)
                         ret = 10;
                     } else if (codec->state == 4 || (codec->state == 3 && data == 0)) {
                         if (data != 0) {
-                            if (STTS_FireCallback(codec, &data, 3) != 0)
+                            if (DecoderTts_FireCallback(codec, &data, 3) != 0)
                                 ret = 10;
                             codec->flush = 1;
                         }
@@ -272,7 +229,7 @@ void *DecoderTts_Thread(void *arg)
                             if (StarRec_PAL_MutexWait(codec->mutex) != 0) {
                                 ret = 10;
                             } else {
-                                if (SttsJob_Finish(codec) != 0) {
+                                if (DecoderTts_Close(codec) != 0) {
                                     ret = 10;
                                 } else if (codec->flush == 1) {
                                     unsigned int produced = 0;
@@ -297,13 +254,13 @@ void *DecoderTts_Thread(void *arg)
             if (StarRec_SRC_Write_close(&codec->converter) != 0)
                 ret = 10;
         }
-        codec->running = 0;
+        codec->threaded = 0;
     }
     if (ret != 0 && codec != 0) {
         if (data != 0)
-            STTS_FireCallback(codec, &data, 5);
+            DecoderTts_FireCallback(codec, &data, 5);
         else
-            STTS_FireCallback(codec, 0, 5);
+            DecoderTts_FireCallback(codec, 0, 5);
     }
     return 0;
 }

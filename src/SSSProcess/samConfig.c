@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sam.h"
+#include "stts/decodertts.h"
 
 void Main_SamStopCB() __asm__("FUN_0804b6dc");
 int ISCore_Init();
@@ -22,78 +23,28 @@ int monitorSvcInit();
 int monitorSvcDeInit();
 int SSSMonitor_Write();
 int EncoderAns_Create() __asm__("FUN_080a26f8");
-int EncoderAns_Start() __asm__("FUN_080a28a8");
-int EncoderAns_Encode() __asm__("FUN_080a2934");
-int EncoderAns_WriteHeader() __asm__("FUN_080a29f8");
-int EncoderAns_SetOutput() __asm__("FUN_080a2ad4");
-int EncoderAns_Abort() __asm__("FUN_080a2b74");
-int EncoderAns_Finish() __asm__("FUN_080a2c00");
 int EncoderAns_SetParam() __asm__("FUN_080a2c78");
-int EncoderAns_GetParam() __asm__("FUN_080a2dd8");
 int EncoderAns_Destroy() __asm__("FUN_080a2de8");
 int EncoderWbe11_Create() __asm__("FUN_080a4244");
-int EncoderWbe11_Start() __asm__("FUN_080a4418");
-int EncoderWbe11_Encode() __asm__("FUN_080a44ac");
-int EncoderWbe11_WriteHeader() __asm__("FUN_080a4558");
-int EncoderWbe11_SetOutput() __asm__("FUN_080a4568");
-int EncoderWbe11_Abort() __asm__("FUN_080a4600");
-int EncoderWbe11_Finish() __asm__("FUN_080a4688");
 int EncoderWbe11_SetParam() __asm__("FUN_080a46fc");
-int EncoderWbe11_GetParam() __asm__("FUN_080a4868");
 int EncoderWbe11_Destroy() __asm__("FUN_080a4878");
 int EncoderWav_Create() __asm__("FUN_080a0870");
-int EncoderWav_Start() __asm__("FUN_080a0a68");
-int EncoderWav_Encode() __asm__("FUN_080a0afc");
-int EncoderWav_WriteHeader() __asm__("FUN_080a0ba8");
-int EncoderWav_SetOutput() __asm__("FUN_080a0c38");
-int EncoderWav_Abort() __asm__("FUN_080a0cd8");
-int EncoderWav_Finish() __asm__("FUN_080a0d60");
 int EncoderWav_SetParam() __asm__("FUN_080a0ddc");
-int EncoderWav_GetParam() __asm__("FUN_080a0f50");
 int EncoderWav_Destroy() __asm__("FUN_080a0f60");
 int DecoderAns_Create() __asm__("FUN_080a1704");
-int DecoderAns_Start() __asm__("FUN_080a18c8");
 int DecoderAns_Decode() __asm__("FUN_080a1954");
-int DecoderAns_ReadHeader() __asm__("FUN_080a1b30");
-int DecoderAns_SetOutput() __asm__("FUN_080a1b8c");
-int DecoderAns_Abort() __asm__("FUN_080a1c34");
-int DecoderAns_Finish() __asm__("FUN_080a1ccc");
 int DecoderAns_SetParam() __asm__("FUN_080a1d44");
-int DecoderAns_GetParam() __asm__("FUN_080a1e48");
-int DecoderAns_F36() __asm__("FUN_080a1e58");
 int DecoderAns_Destroy() __asm__("FUN_080a1e68");
 int DecoderTts_Create() __asm__("FUN_080dbc5c");
-int SttsJob_Start() __asm__("FUN_080dc018");
-int SttsJob_Send() __asm__("FUN_080dc0ac");
 int DecoderTts_ReadHeader() __asm__("FUN_080dc170");
-int SttsJob_SetOutput() __asm__("FUN_080dc180");
-int SttsJob_Abort() __asm__("FUN_080dc240");
-int SttsJob_Stop() __asm__("FUN_080dc30c");
-int DecoderTts_SetOption() __asm__("FUN_080dc37c");
-int STTS_GetOption() __asm__("FUN_080dc898");
+int DecoderTts_SetParam() __asm__("FUN_080dc37c");
+int DecoderTts_GetParam() __asm__("FUN_080dc898");
 int DecoderTts_F36() __asm__("FUN_080dcab8");
-int SttsJob_Free() __asm__("FUN_080dcac8");
 int DecoderWbd11_Create() __asm__("FUN_080a356c");
-int DecoderWbd11_Start() __asm__("FUN_080a3708");
-int DecoderWbd11_Decode() __asm__("FUN_080a379c");
-int DecoderWbd11_ReadHeader() __asm__("FUN_080a3848");
-int DecoderWbd11_SetOutput() __asm__("FUN_080a3858");
-int DecoderWbd11_Abort() __asm__("FUN_080a3900");
-int DecoderWbd11_Finish() __asm__("FUN_080a3990");
 int DecoderWbd11_SetParam() __asm__("FUN_080a3a04");
-int DecoderWbd11_GetParam() __asm__("FUN_080a3b08");
-int DecoderWbd11_F36() __asm__("FUN_080a3b18");
 int DecoderWbd11_Destroy() __asm__("FUN_080a3b28");
 int DecoderWav_Create() __asm__("FUN_0809f8ac");
-int DecoderWav_Start() __asm__("FUN_0809fa7c");
-int DecoderWav_Decode() __asm__("FUN_0809fb10");
-int DecoderWav_ReadHeader() __asm__("FUN_0809fbc8");
-int DecoderWav_SetOutput() __asm__("FUN_0809fc2c");
-int DecoderWav_Abort() __asm__("FUN_0809fce0");
-int DecoderWav_Finish() __asm__("FUN_0809fd70");
 int DecoderWav_SetParam() __asm__("FUN_0809fde4");
-int DecoderWav_GetParam() __asm__("FUN_0809fefc");
-int DecoderWav_F36() __asm__("FUN_0809ff0c");
 int DecoderWav_Destroy() __asm__("FUN_0809ff1c");
 void *StarRec_SRC_AddrOfMedFilterParamSet();
 void *StarRec_SRC_AddrOfLowFilterParamSet();
@@ -315,8 +266,8 @@ struct DecoderOps decoderAns_ops = {
 struct CodecConfig prompter_ansConfig = { 100 };
 
 struct DecoderOps decoderTts_ops = {
-    DecoderTts_Create, SttsJob_Start, SttsJob_Send, DecoderTts_ReadHeader, SttsJob_SetOutput, SttsJob_Abort, SttsJob_Stop,
-    DecoderTts_SetOption, STTS_GetOption, DecoderTts_F36, SttsJob_Free
+    DecoderTts_Create, DecoderTts_Start, DecoderTts_Decode, DecoderTts_ReadHeader, DecoderTts_SetOutput, DecoderTts_Abort, DecoderTts_Finish,
+    DecoderTts_SetParam, DecoderTts_GetParam, DecoderTts_F36, DecoderTts_Destroy
 };
 
 struct DecoderOps decoderWbd_ops = {
