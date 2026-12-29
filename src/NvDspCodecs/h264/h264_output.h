@@ -22,7 +22,7 @@ typedef struct {
     unsigned char *target[3];
     unsigned char *planes[3];
     unsigned char *copy[3];
-    unsigned char unknown_34;
+    unsigned char chroma_pending;
     unsigned char unknown_35[15];
     unsigned short output_width;
     unsigned short output_height;
@@ -48,5 +48,21 @@ typedef struct {
     void *dma[3];
     unsigned char *lines[9];
 } OutputWindow;
+
+typedef struct {
+    unsigned short luma_width;
+    unsigned short chroma_width;
+    unsigned short height;
+    unsigned char unknown_6[2];
+    unsigned char copy_luma;
+    unsigned char copy_chroma;
+    unsigned char last_luma;
+    unsigned char last_chroma;
+    unsigned short y;
+    unsigned short luma_x;
+    unsigned short chroma_x;
+    unsigned short luma_step;
+    unsigned short chroma_step;
+} WindowPart;
 
 #endif

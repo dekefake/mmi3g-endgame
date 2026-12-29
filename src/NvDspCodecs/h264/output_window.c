@@ -1,5 +1,167 @@
 #include "h264_output.h"
 
+void h264bp_set_top_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
+{
+    part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
+    if ((batch + 1) * window->columns * 16 <= window->right) {
+        part->luma_width = columns * 16 + 4;
+        part->chroma_width = columns * 8 + 4;
+    } else {
+        part->luma_width = columns * 16;
+        part->chroma_width = part->luma_width >> 1;
+        part->last_luma = 1;
+        part->last_chroma = 1;
+    }
+    part->height = mb_y * 16 - window->top + 12;
+    part->luma_x = 0;
+    part->chroma_x = 0;
+    part->copy_luma = 1;
+    part->copy_chroma = 1;
+    part->luma_step = columns * 16;
+    part->chroma_step = columns * 8;
+    if (window->chroma_pending == 1) {
+        window->chroma_pending = 0;
+        part->chroma_x = (window->left >> 1) - batch * (window->columns * 8) + 4;
+        part->chroma_width = part->chroma_width - part->chroma_x;
+        part->chroma_step = part->chroma_width;
+    }
+}
+
+void h264bp_set_middle_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
+{
+    if (window->right >= (batch + 1) * window->columns * 16) {
+        part->luma_width = columns * 16 + 4;
+        part->height = 16;
+        part->chroma_width = columns * 8 + 4;
+    } else {
+        part->height = 16;
+        part->y = 0;
+        part->luma_width = columns * 16;
+        part->luma_x = 0;
+        part->chroma_x = 0;
+        part->last_luma = 1;
+        part->chroma_width = columns * 8;
+        part->last_chroma = 1;
+    }
+    part->copy_luma = 1;
+    part->copy_chroma = 1;
+    part->luma_step = columns * 16;
+    part->chroma_step = columns * 8;
+    if (window->chroma_pending == 1) {
+        part->y = 0;
+        part->last_chroma = 1;
+        part->chroma_x = (window->left >> 1) + (4 - batch * (window->columns * 8));
+        window->chroma_pending = 0;
+        part->chroma_width = columns * 8 - part->chroma_x;
+        part->chroma_step = part->chroma_width;
+    }
+}
+
+void h264bp_set_right_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y)
+{
+    if (window->first_mb_y == mb_y)
+        part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
+    else
+        part->y = 0;
+    part->luma_x = 0;
+    part->chroma_x = 0;
+    part->luma_width = window->right - batch * window->columns * 16 + 4;
+    part->chroma_width = (window->right >> 1) - batch * window->columns * 8 + 4;
+    if (window->first_mb_y == mb_y)
+        part->height = mb_y * 16 - window->top + 12;
+    else if (window->last_mb_y == mb_y)
+        part->height = window->bottom - mb_y * 16 + 4;
+    else
+        part->height = 16;
+    part->copy_luma = 1;
+    part->copy_chroma = 1;
+    part->luma_step = part->luma_width;
+    part->chroma_step = part->chroma_width;
+    if (window->right != window->width_in_mbs * 16) {
+        part->last_luma = 1;
+        part->last_chroma = 1;
+    }
+    if (window->chroma_pending == 1) {
+        window->chroma_pending = 0;
+        part->last_chroma = 1;
+        part->chroma_x = (window->left >> 1) - batch * window->columns * 8 + 4;
+        part->chroma_width = part->chroma_width - part->chroma_x;
+        part->chroma_step = part->chroma_width;
+    }
+}
+
+void h264bp_set_left_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns, int extra)
+{
+    if (window->first_mb_y == mb_y)
+        part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
+    else
+        part->y = 0;
+    part->luma_x = window->left - batch * window->columns * 16 + 4;
+    part->chroma_x = (window->left >> 1) - batch * window->columns * 8 + 4;
+    if (batch == window->last_batch) {
+        part->luma_width = window->right - window->left;
+        part->chroma_width = (window->right >> 1) - (window->left >> 1);
+        part->last_chroma = 1;
+        part->copy_chroma = 1;
+    } else {
+        part->luma_width = columns * 16 - part->luma_x + extra * 4;
+        if (columns * 8 + extra * 4 > part->chroma_x) {
+            part->chroma_width = columns * 8 - part->chroma_x + extra * 4;
+            part->last_chroma = 1;
+            part->copy_chroma = 1;
+        } else {
+            part->last_chroma = 0;
+            part->copy_chroma = 0;
+            window->chroma_pending = 1;
+        }
+    }
+    if (window->first_mb_y == mb_y)
+        part->height = mb_y * 16 - window->top + 12;
+    else if (window->last_mb_y == mb_y)
+        part->height = window->bottom - mb_y * 16 + 4;
+    else
+        part->height = 16;
+    part->copy_luma = 1;
+    part->last_luma = 1;
+    part->luma_step = part->luma_width;
+    part->chroma_step = part->chroma_width;
+    if (window->left == 0 && columns * 16 + 4 <= window->last_batch) {
+        part->last_luma = 0;
+        part->last_chroma = 0;
+        part->luma_x = 4;
+        part->chroma_x = 4;
+        part->luma_width = columns * 16 + 4;
+        part->chroma_width = columns * 8 + 4;
+    }
+}
+
+void h264bp_set_bottom_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
+{
+    part->height = window->bottom - mb_y * 16 + 4;
+    part->y = 0;
+    part->luma_x = 0;
+    part->chroma_x = 0;
+    if (window->right >= (batch + 1) * window->columns * 16) {
+        part->luma_width = columns * 16 + 4;
+        part->chroma_width = columns * 8 + 4;
+    } else {
+        part->luma_width = columns * 16;
+        part->chroma_width = part->luma_width >> 1;
+        part->last_luma = 1;
+        part->last_chroma = 1;
+    }
+    part->copy_luma = 1;
+    part->copy_chroma = 1;
+    part->luma_step = columns * 16;
+    part->chroma_step = columns * 8;
+    if (window->chroma_pending == 1) {
+        window->chroma_pending = 0;
+        part->chroma_x = (window->left >> 1) - batch * window->columns * 8 + 4;
+        part->chroma_width = part->chroma_width - part->chroma_x;
+        part->chroma_step = part->chroma_width;
+    }
+}
+
 void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, OutputWindow *window, int copy, int scaled)
 {
     window->planes[0] = decoder->display.output_frame.luma;
@@ -16,7 +178,7 @@ void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->scaled = scaled;
     window->columns = batch->columns;
     window->rows = batch->rows;
-    window->unknown_34 = 0;
+    window->chroma_pending = 0;
     window->chroma_stride = decoder->chroma_stride;
     window->chroma_rows = decoder->chroma_rows;
     window->width_in_mbs = decoder->width_in_mbs;

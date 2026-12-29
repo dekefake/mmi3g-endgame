@@ -1655,6 +1655,11 @@
 8092bca0 h264bp_ceil_log2
 8092bd20 h264bp_parse_hrd
 8092bf28 h264bp_parse_vui
+8092c4c0 h264bp_set_top_part
+8092c5dc h264bp_set_middle_part
+8092c6ec h264bp_set_right_part
+8092c86c h264bp_set_left_part
+8092ca14 h264bp_set_bottom_part
 8092cb20 h264bp_init_output_window
 8092cf14 h264bp_copy_row_pairs
 8092cf7c h264bp_copy_from_picture

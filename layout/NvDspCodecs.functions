@@ -896,6 +896,11 @@
 8092b580 71c src/NvDspCodecs/h264/sei.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bca0 7c src/NvDspCodecs/h264/ceil_log2.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bd20 790 src/NvDspCodecs/h264/vui.c .text 4.32 -o2 -ml3 -mt -mi10
+8092c4c0 11c src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_top_part 4.32 -o2 -ml3 -mt -mi10
+8092c5dc 110 src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_middle_part 4.32 -o2 -ml3 -mt -mi10
+8092c6ec 180 src/NvDspCodecs/h264/output_window.c .gap=_h264bp_set_right_part 4.32 -o2 -ml3 -mt -mi10
+8092c86c 1a8 src/NvDspCodecs/h264/output_window.c .gap=_h264bp_set_left_part 4.32 -o2 -ml3 -mt -mi10
+8092ca14 10c src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_bottom_part 4.32 -o2 -ml3 -mt -mi10
 8092cb20 3f4 src/NvDspCodecs/h264/output_window.c .gap=_h264bp_init_output_window 4.32 -o2 -ml3 -mt -mi10
 8092cf14 68 src/NvDspCodecs/h264/output_window.c .text=_h264bp_copy_row_pairs 4.32 -o2 -ml3 -mt -mi10
 8092cf7c 48 src/NvDspCodecs/h264/output_window.c .text=_h264bp_copy_from_picture 4.32 -o2 -ml3 -mt -mi10
