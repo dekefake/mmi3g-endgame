@@ -12,6 +12,7 @@ def main():
     ap.add_argument("asm")
     ap.add_argument("bind", help="comma-separated function=address or function=symbol")
     ap.add_argument("outdir")
+    ap.add_argument("--orig")
     args = ap.parse_args()
     bind = dict(b.split("=", 1) for b in filter(None, args.bind.split(",")))
     out, inside, fn, seen, align = [], False, None, {}, []
@@ -50,6 +51,18 @@ def main():
             line = line.replace(w.group(0), "d_" + to if re.fullmatch("[0-9a-f]{8}", to) else to)
             seen[fn] = w.group(0)
         out.append(line)
+    if args.orig and set(seen) != set(bind):
+        orig_fn = None
+        for line in open(args.orig):
+            t = re.match(r"\s*\.set\s+([^,\s]+),\s*(\S+)\s*$", line)
+            if t:
+                alias.setdefault(t.group(1), t.group(2))
+            t = re.match(r"\s*\.type\s+([^,\s]+),\s*@function", line)
+            if t:
+                orig_fn = t.group(1)
+            w = re.search(r"\.LLSDA\d+", line)
+            if w and orig_fn in bind and orig_fn not in seen:
+                seen[orig_fn] = w.group(0)
     if set(seen) != set(bind):
         raise SystemExit("%s: no LSDA word in %s" % (args.asm, " ".join(sorted(set(bind) - set(seen)))))
     open(args.asm, "w").writelines(out)

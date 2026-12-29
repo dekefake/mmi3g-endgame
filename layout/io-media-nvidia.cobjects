@@ -2306,7 +2306,7 @@
 08230900 src/io-media-nvidia/nv_dir_vec_ucopy.cc .gcc_except_table=0837e7c8
 08230d80 src/io-media-nvidia/nv_refcount_iface.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN11INvRefCountD1Ev=FUN_08230d80,_ZN11INvRefCountD0Ev=FUN_08230da0
 08230dc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN19CNvDirectoryMonitor6AddRefEv,_ZTv0_n12_N19CNvDirectoryMonitor6AddRefEv
-08230e00 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD0Ev=FUN_08230e00,_ZTv0_n20_N19CNvDirectoryMonitorD0Ev,_ZThn4_N19CNvDirectoryMonitorD0Ev -lsda=FUN_08230e00=0837e7fc
+08230e00 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD0Ev=FUN_08230e00,_ZTv0_n20_N19CNvDirectoryMonitorD0Ev,_ZThn4_N19CNvDirectoryMonitorD0Ev -lsda=_ZN15INvRefCountImplD1Ev=0837e7f0,_ZN15INvRefCountImplD0Ev=0837e7f6,FUN_08230e00=0837e7fc
 08230f60 src/io-media-nvidia/nv_dir_release.cc
 08230fc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD1Ev=FUN_08230fc0,_ZTv0_n20_N19CNvDirectoryMonitorD1Ev,_ZThn4_N19CNvDirectoryMonitorD1Ev -lsda=FUN_08230fc0=0837e802
 08231120 src/io-media-nvidia/nv_dir_create.cc .gcc_except_table=0837e83c

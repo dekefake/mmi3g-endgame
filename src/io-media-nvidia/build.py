@@ -23,7 +23,7 @@ def compiled(b, unit, exports):
         edits.append("$python -I tools/drop_linkonce.py $out '%s'" % listed.option(unit, "linkonce"))
     if "lsda" in unit.options:
         bind = listed.option(unit, "lsda")
-        edits.append("$python -I tools/bind_lsda.py $out '%s' %s/c > /dev/null" % (bind, b.out))
+        edits.append("$python -I tools/bind_lsda.py --orig $in $out '%s' %s/c > /dev/null" % (bind, b.out))
         tables = [to for _, to in (pair.split("=") for pair in bind.split(",")) if listed.address(to)]
     if "nopad" in unit.options and gcc == "q3.3":
         edits += [ALIGN] if b.pinned_list() else [ALIGN, ALIGN_TEXT]
