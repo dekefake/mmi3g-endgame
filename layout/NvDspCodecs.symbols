@@ -298,8 +298,16 @@
 807c5470 mpeg2_parse_sequence_header
 807c5638 mpeg2_parse_picture_header
 807c5764 mpeg2_parse_gop_header
+807c57c0 board_csl_init
+807c57f8 board_delay_loops
+807c5868 board_delay
+807c589c board_write_register
+807c58c0 board_read_pin
 807c5910 mcasp0_pins_init
 807c59d4 video_port1_pins_init
+807c5a6c mcasp0_clock_present
+807c5ba0 video_port1_clock_present
+807c5cd4 board_select_audio_port
 807c5d6c board_init
 807c5e80 pci_read_word_start
 807c5f4c pci_write_word_start
@@ -559,6 +567,7 @@
 807d95a0 _nop
 807d95c0 abort
 807d95e0 CACHE_getL2Mode
+807d9600 fn_807d9600
 807d9620 _register_lock
 807d9640 _register_unlock
 807d9680 PCI_dspIntReqClear
