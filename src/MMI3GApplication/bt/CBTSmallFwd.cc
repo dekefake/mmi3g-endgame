@@ -31,19 +31,3 @@ void Owner::b()
 {
     g09226074(m_sub.m_40->m_4f4);
 }
-
-void init08987b20(int a, int b) __asm__("FUN_08987b20");
-void init0898c6f0(int a, int b) __asm__("FUN_0898c6f0");
-void fini08987de0() __asm__("FUN_08987de0");
-void fini0898cb7c() __asm__("FUN_0898cb7c");
-
-void fini08987de0()
-{
-    init08987b20(0, 0xffff);
-}
-
-void fini0898cb7c()
-{
-    init0898c6f0(0, 0xffff);
-}
-

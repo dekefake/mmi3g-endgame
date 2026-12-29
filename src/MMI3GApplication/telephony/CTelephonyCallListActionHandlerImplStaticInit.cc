@@ -1,0 +1,65 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_getCallListTrace=0x089989d0 _GLOBAL__I_getCallListTrace=0x089989b4 _Z41__static_initialization_and_destruction_0ii=0x08998470 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 checkCallListChangedTrace=0x09d07308 checkEmergencyTrace=0x09d0723c checkHFPModeTrace=0x09d07248 checkHandsFreeModeTrace=0x09d07230 checkLastDisconnectReasonTrace=0x09d072c0 checkMicrophoneMuteTrace=0x09d0729c checkNameResolutionNeededTrace=0x09d07338 cleanCallListForCDMATrace=0x09d0720c convertCallInformationTrace=0x09d072f0 getCallListTrace=0x09d07368 hangupDataCallsTrace=0x09d0735c logDropTrace=0x09d072a8 prepareEmergencyCallTrace=0x09d07218 printCallListsTrace=0x09d072e4 processCallListReleaseCauseTrace=0x09d07254 processRequestResultTrace=0x09d0726c reloadCallStacksTrace=0x09d07224 resetCallListTrace=0x09d07290 saveLastDisconnectReasonTrace=0x09d072cc saveRequestIDTrace=0x09d07278 sendCallListUpdateTrace=0x09d072fc sendDisconnectResonUpdateTrace=0x09d072b4 sendRequestResultsTrace=0x09d07260 setCallListProcessingStateTrace=0x09d07284 startNameResolutionTrace=0x09d072d8 updateCallDurationListTrace=0x09d0732c updateCallDurationTimerTrace=0x09d07320 updateCallStatesTrace=0x09d07350 updateConferenceCallTrace=0x09d07314 updateNewCallTrace=0x09d07344 */
+#include "CHBTraceInfo.h"
+
+extern const char getCallListTraceName[] __asm__("s_09707708");
+extern const char hangupDataCallsTraceName[] __asm__("s_0970776c");
+extern const char updateCallStatesTraceName[] __asm__("s_097077d4");
+extern const char updateNewCallTraceName[] __asm__("s_0970783c");
+extern const char checkNameResolutionNeededTraceName[] __asm__("s_097078a4");
+extern const char updateCallDurationListTraceName[] __asm__("s_09707918");
+extern const char updateCallDurationTimerTraceName[] __asm__("s_09707988");
+extern const char updateConferenceCallTraceName[] __asm__("s_097079f8");
+extern const char checkCallListChangedTraceName[] __asm__("s_09707a64");
+extern const char sendCallListUpdateTraceName[] __asm__("s_09707ad0");
+extern const char convertCallInformationTraceName[] __asm__("s_09707b3c");
+extern const char printCallListsTraceName[] __asm__("s_09707bac");
+extern const char startNameResolutionTraceName[] __asm__("s_09707c14");
+extern const char saveLastDisconnectReasonTraceName[] __asm__("s_09707c80");
+extern const char checkLastDisconnectReasonTraceName[] __asm__("s_09707cf0");
+extern const char sendDisconnectResonUpdateTraceName[] __asm__("s_09707d64");
+extern const char logDropTraceName[] __asm__("s_09707dd8");
+extern const char checkMicrophoneMuteTraceName[] __asm__("s_09707e38");
+extern const char resetCallListTraceName[] __asm__("s_09707ea4");
+extern const char setCallListProcessingStateTraceName[] __asm__("s_09707f0c");
+extern const char saveRequestIDTraceName[] __asm__("s_09707f80");
+extern const char processRequestResultTraceName[] __asm__("s_09707fe8");
+extern const char sendRequestResultsTraceName[] __asm__("s_09708054");
+extern const char processCallListReleaseCauseTraceName[] __asm__("s_097080c0");
+extern const char checkHFPModeTraceName[] __asm__("s_09708134");
+extern const char checkEmergencyTraceName[] __asm__("s_09708198");
+extern const char checkHandsFreeModeTraceName[] __asm__("s_09708200");
+extern const char reloadCallStacksTraceName[] __asm__("s_0970826c");
+extern const char prepareEmergencyCallTraceName[] __asm__("s_097082d4");
+extern const char cleanCallListForCDMATraceName[] __asm__("s_09708340");
+
+CHBTraceInfo getCallListTrace(getCallListTraceName);
+CHBTraceInfo hangupDataCallsTrace(hangupDataCallsTraceName);
+CHBTraceInfo updateCallStatesTrace(updateCallStatesTraceName);
+CHBTraceInfo updateNewCallTrace(updateNewCallTraceName);
+CHBTraceInfo checkNameResolutionNeededTrace(checkNameResolutionNeededTraceName);
+CHBTraceInfo updateCallDurationListTrace(updateCallDurationListTraceName);
+CHBTraceInfo updateCallDurationTimerTrace(updateCallDurationTimerTraceName);
+CHBTraceInfo updateConferenceCallTrace(updateConferenceCallTraceName);
+CHBTraceInfo checkCallListChangedTrace(checkCallListChangedTraceName);
+CHBTraceInfo sendCallListUpdateTrace(sendCallListUpdateTraceName);
+CHBTraceInfo convertCallInformationTrace(convertCallInformationTraceName);
+CHBTraceInfo printCallListsTrace(printCallListsTraceName);
+CHBTraceInfo startNameResolutionTrace(startNameResolutionTraceName);
+CHBTraceInfo saveLastDisconnectReasonTrace(saveLastDisconnectReasonTraceName);
+CHBTraceInfo checkLastDisconnectReasonTrace(checkLastDisconnectReasonTraceName);
+CHBTraceInfo sendDisconnectResonUpdateTrace(sendDisconnectResonUpdateTraceName);
+CHBTraceInfo logDropTrace(logDropTraceName);
+CHBTraceInfo checkMicrophoneMuteTrace(checkMicrophoneMuteTraceName);
+CHBTraceInfo resetCallListTrace(resetCallListTraceName);
+CHBTraceInfo setCallListProcessingStateTrace(setCallListProcessingStateTraceName);
+CHBTraceInfo saveRequestIDTrace(saveRequestIDTraceName);
+CHBTraceInfo processRequestResultTrace(processRequestResultTraceName);
+CHBTraceInfo sendRequestResultsTrace(sendRequestResultsTraceName);
+CHBTraceInfo processCallListReleaseCauseTrace(processCallListReleaseCauseTraceName);
+CHBTraceInfo checkHFPModeTrace(checkHFPModeTraceName);
+CHBTraceInfo checkEmergencyTrace(checkEmergencyTraceName);
+CHBTraceInfo checkHandsFreeModeTrace(checkHandsFreeModeTraceName);
+CHBTraceInfo reloadCallStacksTrace(reloadCallStacksTraceName);
+CHBTraceInfo prepareEmergencyCallTrace(prepareEmergencyCallTraceName);
+CHBTraceInfo cleanCallListForCDMATrace(cleanCallListForCDMATraceName);

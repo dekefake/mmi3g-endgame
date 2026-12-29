@@ -1,0 +1,29 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cDiagDVDTestExecuteJob_constructorTrace=0x085e3620 _GLOBAL__I_cDiagDVDTestExecuteJob_constructorTrace=0x085e3604 _Z41__static_initialization_and_destruction_0ii=0x085e30b4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cDiagDVDTestExecuteJob_commitTrace=0x09ce1e10 cDiagDVDTestExecuteJob_constructorTrace=0x09ce1e58 cDiagDVDTestExecuteJob_destructorTrace=0x09ce1e4c cDiagDVDTestExecuteJob_executeTrace=0x09ce1e40 cDiagDVDTestExecuteJob_getWarningLimitTrace=0x09ce1dec cDiagDVDTestExecuteJob_prepareTrace=0x09ce1e28 cDiagDVDTestExecuteJob_readdevTrace=0x09ce1e34 cDiagDVDTestExecuteJob_rollbackTrace=0x09ce1e04 cDiagDVDTestExecuteJob_sendResultTrace=0x09ce1df8 cDiagDVDTestExecuteJob_transactTrace=0x09ce1e1c openTrace=0x09ce1de0 operatordeleteTrace=0x09ce1dd4 */
+#include "CHBTraceInfo.h"
+
+extern const char cDiagDVDTestExecuteJob_constructorTraceName[] __asm__("s_09593c30");
+extern const char cDiagDVDTestExecuteJob_destructorTraceName[] __asm__("s_09593c78");
+extern const char cDiagDVDTestExecuteJob_executeTraceName[] __asm__("s_09593cc0");
+extern const char cDiagDVDTestExecuteJob_readdevTraceName[] __asm__("s_09593d04");
+extern const char cDiagDVDTestExecuteJob_prepareTraceName[] __asm__("s_09593d48");
+extern const char cDiagDVDTestExecuteJob_transactTraceName[] __asm__("s_09593d8c");
+extern const char cDiagDVDTestExecuteJob_commitTraceName[] __asm__("s_09593dd0");
+extern const char cDiagDVDTestExecuteJob_rollbackTraceName[] __asm__("s_09593e14");
+extern const char cDiagDVDTestExecuteJob_sendResultTraceName[] __asm__("s_09593e58");
+extern const char cDiagDVDTestExecuteJob_getWarningLimitTraceName[] __asm__("s_09593ea0");
+extern const char openTraceName[] __asm__("s_09593eec");
+extern const char operatordeleteTraceName[] __asm__("s_09593f1c");
+
+CHBTraceInfo cDiagDVDTestExecuteJob_constructorTrace(cDiagDVDTestExecuteJob_constructorTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_destructorTrace(cDiagDVDTestExecuteJob_destructorTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_executeTrace(cDiagDVDTestExecuteJob_executeTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_readdevTrace(cDiagDVDTestExecuteJob_readdevTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_prepareTrace(cDiagDVDTestExecuteJob_prepareTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_transactTrace(cDiagDVDTestExecuteJob_transactTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_commitTrace(cDiagDVDTestExecuteJob_commitTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_rollbackTrace(cDiagDVDTestExecuteJob_rollbackTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_sendResultTrace(cDiagDVDTestExecuteJob_sendResultTraceName);
+CHBTraceInfo cDiagDVDTestExecuteJob_getWarningLimitTrace(cDiagDVDTestExecuteJob_getWarningLimitTraceName);
+CHBTraceInfo openTrace(openTraceName);
+CHBTraceInfo operatordeleteTrace(operatordeleteTraceName);

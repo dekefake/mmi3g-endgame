@@ -1,29 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_torTrace=0x087ed6a0 _GLOBAL__I_torTrace=0x087ed684 _Z41__static_initialization_and_destruction_0ii=0x087ed528 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 torTrace=0x09cfb1d8 typeOfCPMutePinWorkerEvent=0x09cfb1d4 */
+#include "CHBTraceInfo.h"
+#include "CHBEventType.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_08084e20");
-void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_08084e30");
+extern const char torTraceName[] __asm__("s_096347b8");
+extern const char nameOfCPMutePinWorkerEvent[] __asm__("s_096347f0");
 
-extern const CHBTraceInfo traceMutePinWorker0 __asm__("d_09cfb1d8");
-extern const char nameMutePinWorker0[] __asm__("s_096347b8");
-extern const CHBTraceInfo traceMutePinWorker1 __asm__("d_09cfb1d4");
-extern const char nameMutePinWorker1[] __asm__("s_096347f0");
-
-void staticInitMutePinWorker(int initialize, int priority) __asm__("FUN_087ed528");
-
-void staticInitMutePinWorker(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceMutePinWorker0, nameMutePinWorker0);
-    if (int c = g)
-        eventInfoInit(&traceMutePinWorker1, nameMutePinWorker1);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        eventInfoFini(&traceMutePinWorker1);
-    if (int c = g)
-        traceInfoFini(&traceMutePinWorker0);
-}
+CHBTraceInfo torTrace(torTraceName);
+CHBEventType typeOfCPMutePinWorkerEvent(nameOfCPMutePinWorkerEvent);

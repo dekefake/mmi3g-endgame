@@ -1,9 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: strcmp=0x0804bcd4 _stricmp=0x0804c7c4 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #pragma interface
-#include "CHBString.h"
 #include "CHBTrace.h"
-#include "CHBStaticInit.h"
 #include "CSwdlString.h"
 
 extern "C" int strcmp(const char *a, const char *b);
@@ -20,9 +18,6 @@ extern const char sFormatInt[] __asm__("s_095a7e30");
 extern const char sFormatDeviceIndex[] __asm__("s_095b28c8");
 extern const char sFormatDevicePair[] __asm__("s_095b28ec");
 extern const char sFormatDeviceKey[] __asm__("s_095b0bbc");
-
-extern CHBString gStaticSelectionText __asm__("d_09ce361c");
-extern const char sStaticSelectionText[] __asm__("s_095b0838");
 
 class CHBEventDispatcherRef {
 public:
@@ -206,7 +201,6 @@ CHBString swdlFormatDeviceKey(int unused, const CSwdlDeviceKeyData &data) __asm_
 void swdlUnregisterVersionClient(int listener) __asm__("FUN_0861cad0");
 void swdlRegisterMostClient(int listener) __asm__("FUN_08623880");
 void swdlAssertDeviceInfoUnsupported() __asm__("FUN_086232e4");
-void staticInitSelectionText(int initialize, int priority) __asm__("FUN_08640da8");
 
 int CSwdlFileCopyComparator::compareReverse(const CSwdlString &a, const CSwdlString &b)
 {
@@ -332,12 +326,4 @@ void swdlRegisterMostClient(int listener)
 void swdlAssertDeviceInfoUnsupported()
 {
     hbAssertFailed(240, sDevCtrlDeviceInfoFile);
-}
-
-void staticInitSelectionText(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gStaticSelectionText, sStaticSelectionText);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gStaticSelectionText);
 }

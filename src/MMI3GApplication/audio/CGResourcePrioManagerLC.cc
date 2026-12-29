@@ -133,9 +133,6 @@ public:
     virtual void jobBlocked(unsigned channel);
 };
 
-void staticInitRpm(int initialize, int priority) __asm__("FUN_083884b4");
-void staticFiniRpm() __asm__("FUN_08388534");
-
 struct RpmEvent;
 struct RpmTimerEvent {
     char m_0[20];
@@ -330,11 +327,6 @@ void CGResourcePrioManagerLC::onTimer(RpmTimerEvent *e)
         expireChannelTimers();
         restartTimer();
     }
-}
-
-void staticFiniRpm()
-{
-    staticInitRpm(0, 65535);
 }
 
 void CGResourcePrioManagerLC::expireChannelTimers()

@@ -9,8 +9,9 @@ earlier object: --weak=FILE lists those apart, for addresses no other source pro
 this-adjusting thunks (_ZThn names of the map) of a source that exists for them; --data=ADDR is where d_ names start, --lits=FILE moves the
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
 addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
-sections of their own (-fdata-sections) link as objects too. --sections='.ctors=ADDR .dtors=ADDR' places the entries of the
-unit's static constructor and destructor. Prints 'name file address' lines for cplace.py."""
+sections of their own (-fdata-sections) link as objects too. --sections='.bss=ADDR .ctors=ADDR .dtors=ADDR' places the entries of
+the unit's static constructor and destructor, and its variables from ADDR on in the object of its first function. Prints
+'name file address' lines for cplace.py."""
 import os
 import re
 import sys
@@ -74,8 +75,8 @@ def main():
         tag = re.sub(r"\W", "_", os.path.basename(lits).split(".")[0])
         text = re.sub(r"\.LC(\d+)\b", lambda r: "__lit_%s_%s" % (tag, r.group(1)), text)
         text = re.sub(r"\b__(?:FUNCTION|func|PRETTY_FUNCTION)__\.(\d+)\b", lambda r: "__lit_%s_f%s" % (tag, r.group(1)), text)
-    tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(FUN_\w+)\n", text, re.M)
-    text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\tFUN_\w+\n", "", text, flags=re.M)
+    tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(\w+)\n", text, re.M)
+    text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\t\w+\n", "", text, flags=re.M)
     tors = {f: s for s, f in tors}
     first = min(re.findall(r"^\t\.section\t\.text\.FUN_([0-9a-f]{8}),", text, re.M), default="")
     weak = set(re.findall(r"^\t\.section\t\.gnu\.linkonce\.t\.(FUN_[0-9a-f]{8}),", text, re.M))
@@ -109,6 +110,11 @@ def main():
             funcs[-1][1].append(DREF.sub(lambda r: imported.get(r.group(1), r.group(0)), line))
         elif not line.startswith("\t.file"):
             head.append(line)
+    own = sorted(variables, key=lambda v: v[2]) if ".bss" in sections else []
+    if own:
+        variables = []
+        if own[0][2] != sections[".bss"]:
+            sys.exit("%s: its variables start at %s, not at %s" % (src, own[0][2], sections[".bss"]))
     fallback = []
     for sec, body in funcs:
         m = re.match(r"FUN_([0-9a-f]{8})$", sec)
@@ -132,7 +138,11 @@ def main():
                 f.write("\t.hidden %s\n" % name)
             if sec in tors:
                 f.write("\t.section\t.%s,\"aw\",@progbits\n\t.align 2\n\t.long\t%s\n" % (tors[sec], name))
+            for data, _, at in own:
+                f.write("%s\t.global d_%s\n\t.hidden d_%s\n" % (data, at, at))
         place = " .%s=%s" % (tors[sec], sections["." + tors[sec]]) if sec in tors else ""
+        place += "".join(" .%s.d_%s=%s" % (kind, at, at) for _, kind, at in own)
+        own = []
         line = "c_%s %s.o %s%s" % (addr, path[:-2], addr, place)
         if early:
             fallback.append(line + "\n")

@@ -1,838 +1,225 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cPersistencePresCtrl_requestWriteIntTrace=0x088f67fc _GLOBAL__I_cPersistencePresCtrl_requestWriteIntTrace=0x088f67e0 _Z41__static_initialization_and_destruction_0ii=0x088f4fcc _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 cPersistenceNotificationConsumer_processEvent_ExternalTrace=0x09d02e70 cPersistenceNotificationConsumer_processEvent_InternalTrace=0x09d02e64 cPersistencePresCtrl_getVisibleSystemLanguagesTrace=0x09d02e88 cPersistencePresCtrl_processEvent_persistenceTrace=0x09d02e7c cPersistencePresCtrl_requestAddNotificationTrace=0x09d02ec4 cPersistencePresCtrl_requestEnterEngineeringSessionTrace=0x09d02ea0 cPersistencePresCtrl_requestExitEngineeringSessionTrace=0x09d02e94 cPersistencePresCtrl_requestIocDiagBusTrace=0x09d02eac cPersistencePresCtrl_requestReadArrayTrace=0x09d02f00 cPersistencePresCtrl_requestReadBufferTrace=0x09d02f30 cPersistencePresCtrl_requestReadIntSetTrace=0x09d02ee8 cPersistencePresCtrl_requestReadIntTrace=0x09d02f48 cPersistencePresCtrl_requestReadStringSetTrace=0x09d02ed0 cPersistencePresCtrl_requestReadStringTrace=0x09d02f18 cPersistencePresCtrl_requestRemoveNotificationTrace=0x09d02eb8 cPersistencePresCtrl_requestWriteArrayTrace=0x09d02f0c cPersistencePresCtrl_requestWriteBufferTrace=0x09d02f3c cPersistencePresCtrl_requestWriteIntSetTrace=0x09d02ef4 cPersistencePresCtrl_requestWriteIntTrace=0x09d02f54 cPersistencePresCtrl_requestWriteStringSetTrace=0x09d02edc cPersistencePresCtrl_requestWriteStringTrace=0x09d02f24 enterEngineeringSessionCommand=0x09d02710 exitEngineeringSessionCommand=0x09d026e4 getVisibleSystemLanguagesCommand=0x09d02778 iocDiagBusCommand=0x09d0275c paramByteString0Parameter=0x09d027c4 paramByteString1Parameter=0x09d027b4 paramByteString2Parameter=0x09d027a4 paramByteString3Parameter=0x09d02794 paramByteStringParameter=0x09d02c54 paramByteStringParameter2=0x09d02b4c paramByteStringParameter3=0x09d02a44 paramByteStringParameter4=0x09d0272c paramCountParameter=0x09d029b8 paramCountParameter2=0x09d0292c paramCountParameter3=0x09d02860 paramCountParameter4=0x09d027d4 paramHostParameter=0x09d02700 paramHostParameter2=0x09d026d4 paramInt0Parameter=0x09d0291c paramInt1Parameter=0x09d0290c paramInt2Parameter=0x09d028fc paramInt3Parameter=0x09d028ec paramKey0Parameter=0x09d0274c paramKey1Parameter=0x09d0273c paramNameSpace0Parameter=0x09d02e38 paramNameSpace0Parameter10=0x09d0298c paramNameSpace0Parameter11=0x09d028c0 paramNameSpace0Parameter12=0x09d02834 paramNameSpace0Parameter2=0x09d02dbc paramNameSpace0Parameter3=0x09d02d30 paramNameSpace0Parameter4=0x09d02cb4 paramNameSpace0Parameter5=0x09d02c28 paramNameSpace0Parameter6=0x09d02bac paramNameSpace0Parameter7=0x09d02b20 paramNameSpace0Parameter8=0x09d02aa4 paramNameSpace0Parameter9=0x09d02a18 paramNameSpace1Parameter=0x09d02e28 paramNameSpace1Parameter10=0x09d0297c paramNameSpace1Parameter11=0x09d028b0 paramNameSpace1Parameter12=0x09d02824 paramNameSpace1Parameter2=0x09d02dac paramNameSpace1Parameter3=0x09d02d20 paramNameSpace1Parameter4=0x09d02ca4 paramNameSpace1Parameter5=0x09d02c18 paramNameSpace1Parameter6=0x09d02b9c paramNameSpace1Parameter7=0x09d02b10 paramNameSpace1Parameter8=0x09d02a94 paramNameSpace1Parameter9=0x09d02a08 paramSisID0Parameter=0x09d02e18 paramSisID0Parameter10=0x09d0296c paramSisID0Parameter11=0x09d028a0 paramSisID0Parameter12=0x09d02814 paramSisID0Parameter2=0x09d02d9c paramSisID0Parameter3=0x09d02d10 paramSisID0Parameter4=0x09d02c94 paramSisID0Parameter5=0x09d02c08 paramSisID0Parameter6=0x09d02b8c paramSisID0Parameter7=0x09d02b00 paramSisID0Parameter8=0x09d02a84 paramSisID0Parameter9=0x09d029f8 paramSisID1Parameter=0x09d02e08 paramSisID1Parameter10=0x09d0295c paramSisID1Parameter11=0x09d02890 paramSisID1Parameter12=0x09d02804 paramSisID1Parameter2=0x09d02d8c paramSisID1Parameter3=0x09d02d00 paramSisID1Parameter4=0x09d02c84 paramSisID1Parameter5=0x09d02bf8 paramSisID1Parameter6=0x09d02b7c paramSisID1Parameter7=0x09d02af0 paramSisID1Parameter8=0x09d02a74 paramSisID1Parameter9=0x09d029e8 paramSisID2Parameter=0x09d02df8 paramSisID2Parameter10=0x09d0294c paramSisID2Parameter11=0x09d02880 paramSisID2Parameter12=0x09d027f4 paramSisID2Parameter2=0x09d02d7c paramSisID2Parameter3=0x09d02cf0 paramSisID2Parameter4=0x09d02c74 paramSisID2Parameter5=0x09d02be8 paramSisID2Parameter6=0x09d02b6c paramSisID2Parameter7=0x09d02ae0 paramSisID2Parameter8=0x09d02a64 paramSisID2Parameter9=0x09d029d8 paramSisID3Parameter=0x09d02de8 paramSisID3Parameter10=0x09d0293c paramSisID3Parameter11=0x09d02870 paramSisID3Parameter12=0x09d027e4 paramSisID3Parameter2=0x09d02d6c paramSisID3Parameter3=0x09d02ce0 paramSisID3Parameter4=0x09d02c64 paramSisID3Parameter5=0x09d02bd8 paramSisID3Parameter6=0x09d02b5c paramSisID3Parameter7=0x09d02ad0 paramSisID3Parameter8=0x09d02a54 paramSisID3Parameter9=0x09d029c8 paramValueParameter=0x09d02d5c readArrayCommand=0x09d02c38 readBufferCommand=0x09d02d40 readIntCommand=0x09d02e48 readIntSetCommand=0x09d02a28 readStringCommand=0x09d02b30 readStringSetCommand=0x09d028d0 writeArrayCommand=0x09d02bbc writeBufferCommand=0x09d02cc4 writeIntCommand=0x09d02dcc writeIntSetCommand=0x09d0299c writeStringCommand=0x09d02ab4 writeStringSetCommand=0x09d02844 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
-class CRequestInfo;
-class CParameterInfo;
-typedef void (*RequestHandler)();
+extern const char cPersistencePresCtrl_requestWriteIntTraceName[] __asm__("s_096b1e90");
+extern const char cPersistencePresCtrl_requestReadIntTraceName[] __asm__("s_096b1edc");
+extern const char cPersistencePresCtrl_requestWriteBufferTraceName[] __asm__("s_096b1f28");
+extern const char cPersistencePresCtrl_requestReadBufferTraceName[] __asm__("s_096b1f78");
+extern const char cPersistencePresCtrl_requestWriteStringTraceName[] __asm__("s_096b1fc4");
+extern const char cPersistencePresCtrl_requestReadStringTraceName[] __asm__("s_096b2014");
+extern const char cPersistencePresCtrl_requestWriteArrayTraceName[] __asm__("s_096b2060");
+extern const char cPersistencePresCtrl_requestReadArrayTraceName[] __asm__("s_096b20ac");
+extern const char cPersistencePresCtrl_requestWriteIntSetTraceName[] __asm__("s_096b20f8");
+extern const char cPersistencePresCtrl_requestReadIntSetTraceName[] __asm__("s_096b2148");
+extern const char cPersistencePresCtrl_requestWriteStringSetTraceName[] __asm__("s_096b2194");
+extern const char cPersistencePresCtrl_requestReadStringSetTraceName[] __asm__("s_096b21e4");
+extern const char cPersistencePresCtrl_requestAddNotificationTraceName[] __asm__("s_096b2234");
+extern const char cPersistencePresCtrl_requestRemoveNotificationTraceName[] __asm__("s_096b2288");
+extern const char cPersistencePresCtrl_requestIocDiagBusTraceName[] __asm__("s_096b22dc");
+extern const char cPersistencePresCtrl_requestEnterEngineeringSessionTraceName[] __asm__("s_096b2328");
+extern const char cPersistencePresCtrl_requestExitEngineeringSessionTraceName[] __asm__("s_096b2384");
+extern const char cPersistencePresCtrl_getVisibleSystemLanguagesTraceName[] __asm__("s_096b23dc");
+extern const char cPersistencePresCtrl_processEvent_persistenceTraceName[] __asm__("s_096b2430");
+extern const char cPersistenceNotificationConsumer_processEvent_ExternalTraceName[] __asm__("s_096b2484");
+extern const char cPersistenceNotificationConsumer_processEvent_InternalTraceName[] __asm__("s_096b24e0");
+CHBTraceCommandHandler readIntHandler __asm__("FUN_088f2d10");
+extern const char readIntCommandName[] __asm__("s_096b253c");
+extern const char readIntCommandHelp[] __asm__("s_096b256c");
+extern const char paramNameSpace0Name[] __asm__("s_096b257c");
+extern const char paramNameSpace1Name[] __asm__("s_096b258c");
+extern const char paramSisID0Name[] __asm__("s_096b259c");
+extern const char paramSisID1Name[] __asm__("s_096b25a8");
+extern const char paramSisID2Name[] __asm__("s_096b25b4");
+extern const char paramSisID3Name[] __asm__("s_096b25c0");
+CHBTraceCommandHandler writeIntHandler __asm__("FUN_088f2e1c");
+extern const char writeIntCommandName[] __asm__("s_096b25cc");
+extern const char writeIntCommandHelp[] __asm__("s_096b25fc");
+extern const char paramValueName[] __asm__("s_096b260c");
+CHBTraceCommandHandler readBufferHandler __asm__("FUN_088f2f44");
+extern const char readBufferCommandName[] __asm__("s_096b2618");
+extern const char readBufferCommandHelp[] __asm__("s_096b2648");
+CHBTraceCommandHandler writeBufferHandler __asm__("FUN_088f4810");
+extern const char writeBufferCommandName[] __asm__("s_096b265c");
+extern const char writeBufferCommandHelp[] __asm__("s_096b2690");
+extern const char paramByteStringName[] __asm__("s_096b26a4");
+CHBTraceCommandHandler readArrayHandler __asm__("FUN_088f3050");
+extern const char readArrayCommandName[] __asm__("s_096b26b4");
+extern const char readArrayCommandHelp[] __asm__("s_096b26e4");
+CHBTraceCommandHandler writeArrayHandler __asm__("FUN_088f4684");
+extern const char writeArrayCommandName[] __asm__("s_096b26f8");
+extern const char writeArrayCommandHelp[] __asm__("s_096b2728");
+CHBTraceCommandHandler readStringHandler __asm__("FUN_088f315c");
+extern const char readStringCommandName[] __asm__("s_096b273c");
+extern const char readStringCommandHelp[] __asm__("s_096b276c");
+CHBTraceCommandHandler writeStringHandler __asm__("FUN_088f3268");
+extern const char writeStringCommandName[] __asm__("s_096b2780");
+extern const char writeStringCommandHelp[] __asm__("s_096b27b4");
+CHBTraceCommandHandler readIntSetHandler __asm__("FUN_088f33a0");
+extern const char readIntSetCommandName[] __asm__("s_096b27c8");
+extern const char readIntSetCommandHelp[] __asm__("s_096b27f8");
+extern const char paramCountName[] __asm__("s_096b280c");
+CHBTraceCommandHandler writeIntSetHandler __asm__("FUN_088f44c0");
+extern const char writeIntSetCommandName[] __asm__("s_096b2818");
+extern const char writeIntSetCommandHelp[] __asm__("s_096b284c");
+extern const char paramInt0Name[] __asm__("s_096b2860");
+extern const char paramInt1Name[] __asm__("s_096b286c");
+extern const char paramInt2Name[] __asm__("s_096b2878");
+extern const char paramInt3Name[] __asm__("s_096b2884");
+CHBTraceCommandHandler readStringSetHandler __asm__("FUN_088f34c8");
+extern const char readStringSetCommandName[] __asm__("s_096b2890");
+extern const char readStringSetCommandHelp[] __asm__("s_096b28c4");
+CHBTraceCommandHandler writeStringSetHandler __asm__("FUN_088f4c90");
+extern const char writeStringSetCommandName[] __asm__("s_096b28dc");
+extern const char writeStringSetCommandHelp[] __asm__("s_096b2910");
+extern const char paramByteString0Name[] __asm__("s_096b2928");
+extern const char paramByteString1Name[] __asm__("s_096b293c");
+extern const char paramByteString2Name[] __asm__("s_096b2950");
+extern const char paramByteString3Name[] __asm__("s_096b2964");
+CHBTraceCommandHandler getVisibleSystemLanguagesHandler __asm__("FUN_088f35f0");
+extern const char getVisibleSystemLanguagesCommandName[] __asm__("s_096b2978");
+extern const char getVisibleSystemLanguagesCommandHelp[] __asm__("s_096b29b8");
+CHBTraceCommandHandler iocDiagBusHandler __asm__("FUN_088f3644");
+extern const char iocDiagBusCommandName[] __asm__("s_096b29d4");
+extern const char iocDiagBusCommandHelp[] __asm__("s_096b2a04");
+extern const char paramKey0Name[] __asm__("s_096b2a18");
+extern const char paramKey1Name[] __asm__("s_096b2a24");
+CHBTraceCommandHandler enterEngineeringSessionHandler __asm__("FUN_088f3810");
+extern const char enterEngineeringSessionCommandName[] __asm__("s_096b2a30");
+extern const char enterEngineeringSessionCommandHelp[] __asm__("s_096b2a70");
+extern const char paramHostName[] __asm__("s_096b2a90");
+CHBTraceCommandHandler exitEngineeringSessionHandler __asm__("FUN_088f3864");
+extern const char exitEngineeringSessionCommandName[] __asm__("s_096b2a9c");
+extern const char exitEngineeringSessionCommandHelp[] __asm__("s_096b2ad8");
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *trace, const char *name) __asm__("FUN_0807c028");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-void parameterInfoInit(CParameterInfo *info, CRequestInfo *request, const char *name, int direction) __asm__("FUN_0807b720");
-void parameterInfoFini(CParameterInfo *info) __asm__("FUN_0807b794");
-
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteInt __asm__("d_09d02f54");
-extern const char textCPersistencePresCtrlRequestWriteInt[] __asm__("s_096b1e90");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadInt __asm__("d_09d02f48");
-extern const char textCPersistencePresCtrlRequestReadInt[] __asm__("s_096b1edc");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteBuffer __asm__("d_09d02f3c");
-extern const char textCPersistencePresCtrlRequestWriteBuffer[] __asm__("s_096b1f28");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadBuffer __asm__("d_09d02f30");
-extern const char textCPersistencePresCtrlRequestReadBuffer[] __asm__("s_096b1f78");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteString __asm__("d_09d02f24");
-extern const char textCPersistencePresCtrlRequestWriteString[] __asm__("s_096b1fc4");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadString __asm__("d_09d02f18");
-extern const char textCPersistencePresCtrlRequestReadString[] __asm__("s_096b2014");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteArray __asm__("d_09d02f0c");
-extern const char textCPersistencePresCtrlRequestWriteArray[] __asm__("s_096b2060");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadArray __asm__("d_09d02f00");
-extern const char textCPersistencePresCtrlRequestReadArray[] __asm__("s_096b20ac");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteIntSet __asm__("d_09d02ef4");
-extern const char textCPersistencePresCtrlRequestWriteIntSet[] __asm__("s_096b20f8");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadIntSet __asm__("d_09d02ee8");
-extern const char textCPersistencePresCtrlRequestReadIntSet[] __asm__("s_096b2148");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestWriteStringSet __asm__("d_09d02edc");
-extern const char textCPersistencePresCtrlRequestWriteStringSet[] __asm__("s_096b2194");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestReadStringSet __asm__("d_09d02ed0");
-extern const char textCPersistencePresCtrlRequestReadStringSet[] __asm__("s_096b21e4");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestAddNotification __asm__("d_09d02ec4");
-extern const char textCPersistencePresCtrlRequestAddNotification[] __asm__("s_096b2234");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestRemoveNotification __asm__("d_09d02eb8");
-extern const char textCPersistencePresCtrlRequestRemoveNotification[] __asm__("s_096b2288");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestIocDiagBus __asm__("d_09d02eac");
-extern const char textCPersistencePresCtrlRequestIocDiagBus[] __asm__("s_096b22dc");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestEnterEngineeringSession __asm__("d_09d02ea0");
-extern const char textCPersistencePresCtrlRequestEnterEngineeringSession[] __asm__("s_096b2328");
-extern const CHBTraceInfo traceCPersistencePresCtrlRequestExitEngineeringSession __asm__("d_09d02e94");
-extern const char textCPersistencePresCtrlRequestExitEngineeringSession[] __asm__("s_096b2384");
-extern const CHBTraceInfo traceCPersistencePresCtrlGetVisibleSystemLanguages __asm__("d_09d02e88");
-extern const char textCPersistencePresCtrlGetVisibleSystemLanguages[] __asm__("s_096b23dc");
-extern const CHBTraceInfo traceCPersistencePresCtrlProcessEventPersistence __asm__("d_09d02e7c");
-extern const char textCPersistencePresCtrlProcessEventPersistence[] __asm__("s_096b2430");
-extern const CHBTraceInfo traceCPersistenceNotificationConsumerProcessEventExternal __asm__("d_09d02e70");
-extern const char textCPersistenceNotificationConsumerProcessEventExternal[] __asm__("s_096b2484");
-extern const CHBTraceInfo traceCPersistenceNotificationConsumerProcessEventInternal __asm__("d_09d02e64");
-extern const char textCPersistenceNotificationConsumerProcessEventInternal[] __asm__("s_096b24e0");
-void handleRequestReadInt() __asm__("FUN_088f2d10");
-extern CRequestInfo infoRequestReadInt __asm__("d_09d02e48");
-extern const char traceTextReadInt[] __asm__("s_096b253c");
-extern const char textRequestReadInt[] __asm__("s_096b256c");
-extern CParameterInfo infoRequestReadIntParamNameSpace0 __asm__("d_09d02e38");
-extern const char textParamNameSpace0[] __asm__("s_096b257c");
-extern CParameterInfo infoRequestReadIntParamNameSpace1 __asm__("d_09d02e28");
-extern const char textParamNameSpace1[] __asm__("s_096b258c");
-extern CParameterInfo infoRequestReadIntParamSisID0 __asm__("d_09d02e18");
-extern const char textParamSisID0[] __asm__("s_096b259c");
-extern CParameterInfo infoRequestReadIntParamSisID1 __asm__("d_09d02e08");
-extern const char textParamSisID1[] __asm__("s_096b25a8");
-extern CParameterInfo infoRequestReadIntParamSisID2 __asm__("d_09d02df8");
-extern const char textParamSisID2[] __asm__("s_096b25b4");
-extern CParameterInfo infoRequestReadIntParamSisID3 __asm__("d_09d02de8");
-extern const char textParamSisID3[] __asm__("s_096b25c0");
-void handleRequestWriteInt() __asm__("FUN_088f2e1c");
-extern CRequestInfo infoRequestWriteInt __asm__("d_09d02dcc");
-extern const char traceTextWriteInt[] __asm__("s_096b25cc");
-extern const char textRequestWriteInt[] __asm__("s_096b25fc");
-extern CParameterInfo infoRequestWriteIntParamNameSpace0 __asm__("d_09d02dbc");
-extern CParameterInfo infoRequestWriteIntParamNameSpace1 __asm__("d_09d02dac");
-extern CParameterInfo infoRequestWriteIntParamSisID0 __asm__("d_09d02d9c");
-extern CParameterInfo infoRequestWriteIntParamSisID1 __asm__("d_09d02d8c");
-extern CParameterInfo infoRequestWriteIntParamSisID2 __asm__("d_09d02d7c");
-extern CParameterInfo infoRequestWriteIntParamSisID3 __asm__("d_09d02d6c");
-extern CParameterInfo infoRequestWriteIntParamValue __asm__("d_09d02d5c");
-extern const char textParamValue[] __asm__("s_096b260c");
-void handleRequestReadBuffer() __asm__("FUN_088f2f44");
-extern CRequestInfo infoRequestReadBuffer __asm__("d_09d02d40");
-extern const char traceTextReadBuffer[] __asm__("s_096b2618");
-extern const char textRequestReadBuffer[] __asm__("s_096b2648");
-extern CParameterInfo infoRequestReadBufferParamNameSpace0 __asm__("d_09d02d30");
-extern CParameterInfo infoRequestReadBufferParamNameSpace1 __asm__("d_09d02d20");
-extern CParameterInfo infoRequestReadBufferParamSisID0 __asm__("d_09d02d10");
-extern CParameterInfo infoRequestReadBufferParamSisID1 __asm__("d_09d02d00");
-extern CParameterInfo infoRequestReadBufferParamSisID2 __asm__("d_09d02cf0");
-extern CParameterInfo infoRequestReadBufferParamSisID3 __asm__("d_09d02ce0");
-void handleRequestWriteBuffer() __asm__("FUN_088f4810");
-extern CRequestInfo infoRequestWriteBuffer __asm__("d_09d02cc4");
-extern const char traceTextWriteBuffer[] __asm__("s_096b265c");
-extern const char textRequestWriteBuffer[] __asm__("s_096b2690");
-extern CParameterInfo infoRequestWriteBufferParamNameSpace0 __asm__("d_09d02cb4");
-extern CParameterInfo infoRequestWriteBufferParamNameSpace1 __asm__("d_09d02ca4");
-extern CParameterInfo infoRequestWriteBufferParamSisID0 __asm__("d_09d02c94");
-extern CParameterInfo infoRequestWriteBufferParamSisID1 __asm__("d_09d02c84");
-extern CParameterInfo infoRequestWriteBufferParamSisID2 __asm__("d_09d02c74");
-extern CParameterInfo infoRequestWriteBufferParamSisID3 __asm__("d_09d02c64");
-extern CParameterInfo infoRequestWriteBufferParamByteString __asm__("d_09d02c54");
-extern const char textParamByteString[] __asm__("s_096b26a4");
-void handleRequestReadArray() __asm__("FUN_088f3050");
-extern CRequestInfo infoRequestReadArray __asm__("d_09d02c38");
-extern const char traceTextReadArray[] __asm__("s_096b26b4");
-extern const char textRequestReadArray[] __asm__("s_096b26e4");
-extern CParameterInfo infoRequestReadArrayParamNameSpace0 __asm__("d_09d02c28");
-extern CParameterInfo infoRequestReadArrayParamNameSpace1 __asm__("d_09d02c18");
-extern CParameterInfo infoRequestReadArrayParamSisID0 __asm__("d_09d02c08");
-extern CParameterInfo infoRequestReadArrayParamSisID1 __asm__("d_09d02bf8");
-extern CParameterInfo infoRequestReadArrayParamSisID2 __asm__("d_09d02be8");
-extern CParameterInfo infoRequestReadArrayParamSisID3 __asm__("d_09d02bd8");
-void handleRequestWriteArray() __asm__("FUN_088f4684");
-extern CRequestInfo infoRequestWriteArray __asm__("d_09d02bbc");
-extern const char traceTextWriteArray[] __asm__("s_096b26f8");
-extern const char textRequestWriteArray[] __asm__("s_096b2728");
-extern CParameterInfo infoRequestWriteArrayParamNameSpace0 __asm__("d_09d02bac");
-extern CParameterInfo infoRequestWriteArrayParamNameSpace1 __asm__("d_09d02b9c");
-extern CParameterInfo infoRequestWriteArrayParamSisID0 __asm__("d_09d02b8c");
-extern CParameterInfo infoRequestWriteArrayParamSisID1 __asm__("d_09d02b7c");
-extern CParameterInfo infoRequestWriteArrayParamSisID2 __asm__("d_09d02b6c");
-extern CParameterInfo infoRequestWriteArrayParamSisID3 __asm__("d_09d02b5c");
-extern CParameterInfo infoRequestWriteArrayParamByteString __asm__("d_09d02b4c");
-void handleRequestReadString() __asm__("FUN_088f315c");
-extern CRequestInfo infoRequestReadString __asm__("d_09d02b30");
-extern const char traceTextReadString[] __asm__("s_096b273c");
-extern const char textRequestReadString[] __asm__("s_096b276c");
-extern CParameterInfo infoRequestReadStringParamNameSpace0 __asm__("d_09d02b20");
-extern CParameterInfo infoRequestReadStringParamNameSpace1 __asm__("d_09d02b10");
-extern CParameterInfo infoRequestReadStringParamSisID0 __asm__("d_09d02b00");
-extern CParameterInfo infoRequestReadStringParamSisID1 __asm__("d_09d02af0");
-extern CParameterInfo infoRequestReadStringParamSisID2 __asm__("d_09d02ae0");
-extern CParameterInfo infoRequestReadStringParamSisID3 __asm__("d_09d02ad0");
-void handleRequestWriteString() __asm__("FUN_088f3268");
-extern CRequestInfo infoRequestWriteString __asm__("d_09d02ab4");
-extern const char traceTextWriteString[] __asm__("s_096b2780");
-extern const char textRequestWriteString[] __asm__("s_096b27b4");
-extern CParameterInfo infoRequestWriteStringParamNameSpace0 __asm__("d_09d02aa4");
-extern CParameterInfo infoRequestWriteStringParamNameSpace1 __asm__("d_09d02a94");
-extern CParameterInfo infoRequestWriteStringParamSisID0 __asm__("d_09d02a84");
-extern CParameterInfo infoRequestWriteStringParamSisID1 __asm__("d_09d02a74");
-extern CParameterInfo infoRequestWriteStringParamSisID2 __asm__("d_09d02a64");
-extern CParameterInfo infoRequestWriteStringParamSisID3 __asm__("d_09d02a54");
-extern CParameterInfo infoRequestWriteStringParamByteString __asm__("d_09d02a44");
-void handleRequestReadIntSet() __asm__("FUN_088f33a0");
-extern CRequestInfo infoRequestReadIntSet __asm__("d_09d02a28");
-extern const char traceTextReadIntSet[] __asm__("s_096b27c8");
-extern const char textRequestReadIntSet[] __asm__("s_096b27f8");
-extern CParameterInfo infoRequestReadIntSetParamNameSpace0 __asm__("d_09d02a18");
-extern CParameterInfo infoRequestReadIntSetParamNameSpace1 __asm__("d_09d02a08");
-extern CParameterInfo infoRequestReadIntSetParamSisID0 __asm__("d_09d029f8");
-extern CParameterInfo infoRequestReadIntSetParamSisID1 __asm__("d_09d029e8");
-extern CParameterInfo infoRequestReadIntSetParamSisID2 __asm__("d_09d029d8");
-extern CParameterInfo infoRequestReadIntSetParamSisID3 __asm__("d_09d029c8");
-extern CParameterInfo infoRequestReadIntSetParamCount __asm__("d_09d029b8");
-extern const char textParamCount[] __asm__("s_096b280c");
-void handleRequestWriteIntSet() __asm__("FUN_088f44c0");
-extern CRequestInfo infoRequestWriteIntSet __asm__("d_09d0299c");
-extern const char traceTextWriteIntSet[] __asm__("s_096b2818");
-extern const char textRequestWriteIntSet[] __asm__("s_096b284c");
-extern CParameterInfo infoRequestWriteIntSetParamNameSpace0 __asm__("d_09d0298c");
-extern CParameterInfo infoRequestWriteIntSetParamNameSpace1 __asm__("d_09d0297c");
-extern CParameterInfo infoRequestWriteIntSetParamSisID0 __asm__("d_09d0296c");
-extern CParameterInfo infoRequestWriteIntSetParamSisID1 __asm__("d_09d0295c");
-extern CParameterInfo infoRequestWriteIntSetParamSisID2 __asm__("d_09d0294c");
-extern CParameterInfo infoRequestWriteIntSetParamSisID3 __asm__("d_09d0293c");
-extern CParameterInfo infoRequestWriteIntSetParamCount __asm__("d_09d0292c");
-extern CParameterInfo infoRequestWriteIntSetParamInt0 __asm__("d_09d0291c");
-extern const char textParamInt0[] __asm__("s_096b2860");
-extern CParameterInfo infoRequestWriteIntSetParamInt1 __asm__("d_09d0290c");
-extern const char textParamInt1[] __asm__("s_096b286c");
-extern CParameterInfo infoRequestWriteIntSetParamInt2 __asm__("d_09d028fc");
-extern const char textParamInt2[] __asm__("s_096b2878");
-extern CParameterInfo infoRequestWriteIntSetParamInt3 __asm__("d_09d028ec");
-extern const char textParamInt3[] __asm__("s_096b2884");
-void handleRequestReadStringSet() __asm__("FUN_088f34c8");
-extern CRequestInfo infoRequestReadStringSet __asm__("d_09d028d0");
-extern const char traceTextReadStringSet[] __asm__("s_096b2890");
-extern const char textRequestReadStringSet[] __asm__("s_096b28c4");
-extern CParameterInfo infoRequestReadStringSetParamNameSpace0 __asm__("d_09d028c0");
-extern CParameterInfo infoRequestReadStringSetParamNameSpace1 __asm__("d_09d028b0");
-extern CParameterInfo infoRequestReadStringSetParamSisID0 __asm__("d_09d028a0");
-extern CParameterInfo infoRequestReadStringSetParamSisID1 __asm__("d_09d02890");
-extern CParameterInfo infoRequestReadStringSetParamSisID2 __asm__("d_09d02880");
-extern CParameterInfo infoRequestReadStringSetParamSisID3 __asm__("d_09d02870");
-extern CParameterInfo infoRequestReadStringSetParamCount __asm__("d_09d02860");
-void handleRequestWriteStringSet() __asm__("FUN_088f4c90");
-extern CRequestInfo infoRequestWriteStringSet __asm__("d_09d02844");
-extern const char traceTextWriteStringSet[] __asm__("s_096b28dc");
-extern const char textRequestWriteStringSet[] __asm__("s_096b2910");
-extern CParameterInfo infoRequestWriteStringSetParamNameSpace0 __asm__("d_09d02834");
-extern CParameterInfo infoRequestWriteStringSetParamNameSpace1 __asm__("d_09d02824");
-extern CParameterInfo infoRequestWriteStringSetParamSisID0 __asm__("d_09d02814");
-extern CParameterInfo infoRequestWriteStringSetParamSisID1 __asm__("d_09d02804");
-extern CParameterInfo infoRequestWriteStringSetParamSisID2 __asm__("d_09d027f4");
-extern CParameterInfo infoRequestWriteStringSetParamSisID3 __asm__("d_09d027e4");
-extern CParameterInfo infoRequestWriteStringSetParamCount __asm__("d_09d027d4");
-extern CParameterInfo infoRequestWriteStringSetParamByteString0 __asm__("d_09d027c4");
-extern const char textParamByteString0[] __asm__("s_096b2928");
-extern CParameterInfo infoRequestWriteStringSetParamByteString1 __asm__("d_09d027b4");
-extern const char textParamByteString1[] __asm__("s_096b293c");
-extern CParameterInfo infoRequestWriteStringSetParamByteString2 __asm__("d_09d027a4");
-extern const char textParamByteString2[] __asm__("s_096b2950");
-extern CParameterInfo infoRequestWriteStringSetParamByteString3 __asm__("d_09d02794");
-extern const char textParamByteString3[] __asm__("s_096b2964");
-void handleGetVisibleSystemLanguages() __asm__("FUN_088f35f0");
-extern CRequestInfo infoGetVisibleSystemLanguages __asm__("d_09d02778");
-extern const char traceTextGetVisibleSystemLanguages[] __asm__("s_096b2978");
-extern const char textGetVisibleSystemLanguages[] __asm__("s_096b29b8");
-void handleRequestIocDiagBus() __asm__("FUN_088f3644");
-extern CRequestInfo infoRequestIocDiagBus __asm__("d_09d0275c");
-extern const char traceTextIocDiagBus[] __asm__("s_096b29d4");
-extern const char textRequestIocDiagBus[] __asm__("s_096b2a04");
-extern CParameterInfo infoRequestIocDiagBusParamKey0 __asm__("d_09d0274c");
-extern const char textParamKey0[] __asm__("s_096b2a18");
-extern CParameterInfo infoRequestIocDiagBusParamKey1 __asm__("d_09d0273c");
-extern const char textParamKey1[] __asm__("s_096b2a24");
-extern CParameterInfo infoRequestIocDiagBusParamByteString __asm__("d_09d0272c");
-void handleRequestEnterEngineeringSession() __asm__("FUN_088f3810");
-extern CRequestInfo infoRequestEnterEngineeringSession __asm__("d_09d02710");
-extern const char traceTextEnterEngineeringSession[] __asm__("s_096b2a30");
-extern const char textRequestEnterEngineeringSession[] __asm__("s_096b2a70");
-extern CParameterInfo infoRequestEnterEngineeringSessionParamHost __asm__("d_09d02700");
-extern const char textParamHost[] __asm__("s_096b2a90");
-void handleRequestExitEngineeringSession() __asm__("FUN_088f3864");
-extern CRequestInfo infoRequestExitEngineeringSession __asm__("d_09d026e4");
-extern const char traceTextExitEngineeringSession[] __asm__("s_096b2a9c");
-extern const char textRequestExitEngineeringSession[] __asm__("s_096b2ad8");
-extern CParameterInfo infoRequestExitEngineeringSessionParamHost __asm__("d_09d026d4");
-
-void staticInitPersistencePresCtrl(int initialize, int priority) __asm__("FUN_088f4fcc");
-
-void staticInitPersistencePresCtrl(int initialize, int priority)
-{
-    int k = 0xffff;
-    int first = priority == k;
-    int starting = initialize == 1;
-    int g = first & starting;
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteInt, textCPersistencePresCtrlRequestWriteInt);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadInt, textCPersistencePresCtrlRequestReadInt);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteBuffer, textCPersistencePresCtrlRequestWriteBuffer);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadBuffer, textCPersistencePresCtrlRequestReadBuffer);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteString, textCPersistencePresCtrlRequestWriteString);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadString, textCPersistencePresCtrlRequestReadString);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteArray, textCPersistencePresCtrlRequestWriteArray);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadArray, textCPersistencePresCtrlRequestReadArray);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteIntSet, textCPersistencePresCtrlRequestWriteIntSet);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadIntSet, textCPersistencePresCtrlRequestReadIntSet);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestWriteStringSet, textCPersistencePresCtrlRequestWriteStringSet);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestReadStringSet, textCPersistencePresCtrlRequestReadStringSet);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestAddNotification, textCPersistencePresCtrlRequestAddNotification);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestRemoveNotification, textCPersistencePresCtrlRequestRemoveNotification);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestIocDiagBus, textCPersistencePresCtrlRequestIocDiagBus);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestEnterEngineeringSession, textCPersistencePresCtrlRequestEnterEngineeringSession);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlRequestExitEngineeringSession, textCPersistencePresCtrlRequestExitEngineeringSession);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlGetVisibleSystemLanguages, textCPersistencePresCtrlGetVisibleSystemLanguages);
-    if (int c = g)
-        traceInfoInit(&traceCPersistencePresCtrlProcessEventPersistence, textCPersistencePresCtrlProcessEventPersistence);
-    if (int c = g)
-        traceInfoInit(&traceCPersistenceNotificationConsumerProcessEventExternal, textCPersistenceNotificationConsumerProcessEventExternal);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        traceInfoInit(&traceCPersistenceNotificationConsumerProcessEventInternal, textCPersistenceNotificationConsumerProcessEventInternal);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadInt, handleRequestReadInt, traceTextReadInt, textRequestReadInt);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamNameSpace0, &infoRequestReadInt, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamNameSpace1, &infoRequestReadInt, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamSisID0, &infoRequestReadInt, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamSisID1, &infoRequestReadInt, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamSisID2, &infoRequestReadInt, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntParamSisID3, &infoRequestReadInt, textParamSisID3, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteInt, handleRequestWriteInt, traceTextWriteInt, textRequestWriteInt);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamNameSpace0, &infoRequestWriteInt, textParamNameSpace0, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamNameSpace1, &infoRequestWriteInt, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamSisID0, &infoRequestWriteInt, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamSisID1, &infoRequestWriteInt, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamSisID2, &infoRequestWriteInt, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamSisID3, &infoRequestWriteInt, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntParamValue, &infoRequestWriteInt, textParamValue, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadBuffer, handleRequestReadBuffer, traceTextReadBuffer, textRequestReadBuffer);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamNameSpace0, &infoRequestReadBuffer, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamNameSpace1, &infoRequestReadBuffer, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamSisID0, &infoRequestReadBuffer, textParamSisID0, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamSisID1, &infoRequestReadBuffer, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamSisID2, &infoRequestReadBuffer, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadBufferParamSisID3, &infoRequestReadBuffer, textParamSisID3, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteBuffer, handleRequestWriteBuffer, traceTextWriteBuffer, textRequestWriteBuffer);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamNameSpace0, &infoRequestWriteBuffer, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamNameSpace1, &infoRequestWriteBuffer, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamSisID0, &infoRequestWriteBuffer, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamSisID1, &infoRequestWriteBuffer, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamSisID2, &infoRequestWriteBuffer, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamSisID3, &infoRequestWriteBuffer, textParamSisID3, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteBufferParamByteString, &infoRequestWriteBuffer, textParamByteString, 2);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadArray, handleRequestReadArray, traceTextReadArray, textRequestReadArray);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamNameSpace0, &infoRequestReadArray, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamNameSpace1, &infoRequestReadArray, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamSisID0, &infoRequestReadArray, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamSisID1, &infoRequestReadArray, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamSisID2, &infoRequestReadArray, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadArrayParamSisID3, &infoRequestReadArray, textParamSisID3, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteArray, handleRequestWriteArray, traceTextWriteArray, textRequestWriteArray);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamNameSpace0, &infoRequestWriteArray, textParamNameSpace0, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamNameSpace1, &infoRequestWriteArray, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamSisID0, &infoRequestWriteArray, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamSisID1, &infoRequestWriteArray, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamSisID2, &infoRequestWriteArray, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamSisID3, &infoRequestWriteArray, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteArrayParamByteString, &infoRequestWriteArray, textParamByteString, 2);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadString, handleRequestReadString, traceTextReadString, textRequestReadString);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamNameSpace0, &infoRequestReadString, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamNameSpace1, &infoRequestReadString, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamSisID0, &infoRequestReadString, textParamSisID0, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamSisID1, &infoRequestReadString, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamSisID2, &infoRequestReadString, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringParamSisID3, &infoRequestReadString, textParamSisID3, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteString, handleRequestWriteString, traceTextWriteString, textRequestWriteString);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamNameSpace0, &infoRequestWriteString, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamNameSpace1, &infoRequestWriteString, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamSisID0, &infoRequestWriteString, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamSisID1, &infoRequestWriteString, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamSisID2, &infoRequestWriteString, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamSisID3, &infoRequestWriteString, textParamSisID3, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringParamByteString, &infoRequestWriteString, textParamByteString, 2);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadIntSet, handleRequestReadIntSet, traceTextReadIntSet, textRequestReadIntSet);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamNameSpace0, &infoRequestReadIntSet, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamNameSpace1, &infoRequestReadIntSet, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamSisID0, &infoRequestReadIntSet, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamSisID1, &infoRequestReadIntSet, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamSisID2, &infoRequestReadIntSet, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamSisID3, &infoRequestReadIntSet, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadIntSetParamCount, &infoRequestReadIntSet, textParamCount, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteIntSet, handleRequestWriteIntSet, traceTextWriteIntSet, textRequestWriteIntSet);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamNameSpace0, &infoRequestWriteIntSet, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamNameSpace1, &infoRequestWriteIntSet, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamSisID0, &infoRequestWriteIntSet, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamSisID1, &infoRequestWriteIntSet, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamSisID2, &infoRequestWriteIntSet, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamSisID3, &infoRequestWriteIntSet, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamCount, &infoRequestWriteIntSet, textParamCount, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamInt0, &infoRequestWriteIntSet, textParamInt0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamInt1, &infoRequestWriteIntSet, textParamInt1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamInt2, &infoRequestWriteIntSet, textParamInt2, 1);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteIntSetParamInt3, &infoRequestWriteIntSet, textParamInt3, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestReadStringSet, handleRequestReadStringSet, traceTextReadStringSet, textRequestReadStringSet);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamNameSpace0, &infoRequestReadStringSet, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamNameSpace1, &infoRequestReadStringSet, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamSisID0, &infoRequestReadStringSet, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamSisID1, &infoRequestReadStringSet, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamSisID2, &infoRequestReadStringSet, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamSisID3, &infoRequestReadStringSet, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestReadStringSetParamCount, &infoRequestReadStringSet, textParamCount, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestWriteStringSet, handleRequestWriteStringSet, traceTextWriteStringSet, textRequestWriteStringSet);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamNameSpace0, &infoRequestWriteStringSet, textParamNameSpace0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamNameSpace1, &infoRequestWriteStringSet, textParamNameSpace1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamSisID0, &infoRequestWriteStringSet, textParamSisID0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamSisID1, &infoRequestWriteStringSet, textParamSisID1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamSisID2, &infoRequestWriteStringSet, textParamSisID2, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamSisID3, &infoRequestWriteStringSet, textParamSisID3, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamCount, &infoRequestWriteStringSet, textParamCount, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamByteString0, &infoRequestWriteStringSet, textParamByteString0, 2);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamByteString1, &infoRequestWriteStringSet, textParamByteString1, 2);
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamByteString2, &infoRequestWriteStringSet, textParamByteString2, 2);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        parameterInfoInit(&infoRequestWriteStringSetParamByteString3, &infoRequestWriteStringSet, textParamByteString3, 2);
-    if (int c = g)
-        requestInfoInit(&infoGetVisibleSystemLanguages, handleGetVisibleSystemLanguages, traceTextGetVisibleSystemLanguages, textGetVisibleSystemLanguages);
-    if (int c = g)
-        requestInfoInit(&infoRequestIocDiagBus, handleRequestIocDiagBus, traceTextIocDiagBus, textRequestIocDiagBus);
-    if (int c = g)
-        parameterInfoInit(&infoRequestIocDiagBusParamKey0, &infoRequestIocDiagBus, textParamKey0, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestIocDiagBusParamKey1, &infoRequestIocDiagBus, textParamKey1, 1);
-    if (int c = g)
-        parameterInfoInit(&infoRequestIocDiagBusParamByteString, &infoRequestIocDiagBus, textParamByteString, 2);
-    if (int c = g)
-        requestInfoInit(&infoRequestEnterEngineeringSession, handleRequestEnterEngineeringSession, traceTextEnterEngineeringSession, textRequestEnterEngineeringSession);
-    if (int c = g)
-        parameterInfoInit(&infoRequestEnterEngineeringSessionParamHost, &infoRequestEnterEngineeringSession, textParamHost, 1);
-    if (int c = g)
-        requestInfoInit(&infoRequestExitEngineeringSession, handleRequestExitEngineeringSession, traceTextExitEngineeringSession, textRequestExitEngineeringSession);
-    if (int c = g)
-        parameterInfoInit(&infoRequestExitEngineeringSessionParamHost, &infoRequestExitEngineeringSession, textParamHost, 1);
-    first = priority == k;
-    int stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestExitEngineeringSessionParamHost);
-    if (int c = g)
-        requestInfoFini(&infoRequestExitEngineeringSession);
-    if (int c = g)
-        parameterInfoFini(&infoRequestEnterEngineeringSessionParamHost);
-    if (int c = g)
-        requestInfoFini(&infoRequestEnterEngineeringSession);
-    if (int c = g)
-        parameterInfoFini(&infoRequestIocDiagBusParamByteString);
-    if (int c = g)
-        parameterInfoFini(&infoRequestIocDiagBusParamKey1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestIocDiagBusParamKey0);
-    if (int c = g)
-        requestInfoFini(&infoRequestIocDiagBus);
-    if (int c = g)
-        requestInfoFini(&infoGetVisibleSystemLanguages);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamByteString3);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamByteString2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamByteString1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamByteString0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamCount);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringSetParamNameSpace0);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteStringSet);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamCount);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringSetParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadStringSet);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamInt3);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamInt2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamInt1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamInt0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamCount);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntSetParamNameSpace0);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteIntSet);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamCount);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntSetParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadIntSet);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamByteString);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteStringParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteString);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamSisID1);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadStringParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadString);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamByteString);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamNameSpace1);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteArrayParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteArray);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadArrayParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadArray);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamByteString);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteBufferParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteBuffer);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamSisID1);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadBufferParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadBuffer);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamValue);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamNameSpace1);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        parameterInfoFini(&infoRequestWriteIntParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestWriteInt);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamSisID3);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamSisID2);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamSisID1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamSisID0);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamNameSpace1);
-    if (int c = g)
-        parameterInfoFini(&infoRequestReadIntParamNameSpace0);
-    if (int c = g)
-        requestInfoFini(&infoRequestReadInt);
-    if (int c = g)
-        traceInfoFini(&traceCPersistenceNotificationConsumerProcessEventInternal);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&traceCPersistenceNotificationConsumerProcessEventExternal);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlProcessEventPersistence);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlGetVisibleSystemLanguages);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestExitEngineeringSession);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestEnterEngineeringSession);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestIocDiagBus);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestRemoveNotification);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestAddNotification);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadStringSet);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteStringSet);
-    first = priority == k;
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadIntSet);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteIntSet);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadArray);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteArray);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadString);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteString);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadBuffer);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteBuffer);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestReadInt);
-    if (int c = g)
-        traceInfoFini(&traceCPersistencePresCtrlRequestWriteInt);
-}
+CHBTraceInfo cPersistencePresCtrl_requestWriteIntTrace(cPersistencePresCtrl_requestWriteIntTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadIntTrace(cPersistencePresCtrl_requestReadIntTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestWriteBufferTrace(cPersistencePresCtrl_requestWriteBufferTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadBufferTrace(cPersistencePresCtrl_requestReadBufferTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestWriteStringTrace(cPersistencePresCtrl_requestWriteStringTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadStringTrace(cPersistencePresCtrl_requestReadStringTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestWriteArrayTrace(cPersistencePresCtrl_requestWriteArrayTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadArrayTrace(cPersistencePresCtrl_requestReadArrayTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestWriteIntSetTrace(cPersistencePresCtrl_requestWriteIntSetTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadIntSetTrace(cPersistencePresCtrl_requestReadIntSetTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestWriteStringSetTrace(cPersistencePresCtrl_requestWriteStringSetTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestReadStringSetTrace(cPersistencePresCtrl_requestReadStringSetTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestAddNotificationTrace(cPersistencePresCtrl_requestAddNotificationTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestRemoveNotificationTrace(cPersistencePresCtrl_requestRemoveNotificationTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestIocDiagBusTrace(cPersistencePresCtrl_requestIocDiagBusTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestEnterEngineeringSessionTrace(cPersistencePresCtrl_requestEnterEngineeringSessionTraceName);
+CHBTraceInfo cPersistencePresCtrl_requestExitEngineeringSessionTrace(cPersistencePresCtrl_requestExitEngineeringSessionTraceName);
+CHBTraceInfo cPersistencePresCtrl_getVisibleSystemLanguagesTrace(cPersistencePresCtrl_getVisibleSystemLanguagesTraceName);
+CHBTraceInfo cPersistencePresCtrl_processEvent_persistenceTrace(cPersistencePresCtrl_processEvent_persistenceTraceName);
+CHBTraceInfo cPersistenceNotificationConsumer_processEvent_ExternalTrace(cPersistenceNotificationConsumer_processEvent_ExternalTraceName);
+CHBTraceInfo cPersistenceNotificationConsumer_processEvent_InternalTrace(cPersistenceNotificationConsumer_processEvent_InternalTraceName);
+CHBTraceCommand readIntCommand(readIntHandler, readIntCommandName, readIntCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter(readIntCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter(readIntCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter(readIntCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter(readIntCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter(readIntCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter(readIntCommand, paramSisID3Name, 1);
+CHBTraceCommand writeIntCommand(writeIntHandler, writeIntCommandName, writeIntCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter2(writeIntCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter2(writeIntCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter2(writeIntCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter2(writeIntCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter2(writeIntCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter2(writeIntCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramValueParameter(writeIntCommand, paramValueName, 1);
+CHBTraceCommand readBufferCommand(readBufferHandler, readBufferCommandName, readBufferCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter3(readBufferCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter3(readBufferCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter3(readBufferCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter3(readBufferCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter3(readBufferCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter3(readBufferCommand, paramSisID3Name, 1);
+CHBTraceCommand writeBufferCommand(writeBufferHandler, writeBufferCommandName, writeBufferCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter4(writeBufferCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter4(writeBufferCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter4(writeBufferCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter4(writeBufferCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter4(writeBufferCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter4(writeBufferCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramByteStringParameter(writeBufferCommand, paramByteStringName, 2);
+CHBTraceCommand readArrayCommand(readArrayHandler, readArrayCommandName, readArrayCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter5(readArrayCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter5(readArrayCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter5(readArrayCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter5(readArrayCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter5(readArrayCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter5(readArrayCommand, paramSisID3Name, 1);
+CHBTraceCommand writeArrayCommand(writeArrayHandler, writeArrayCommandName, writeArrayCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter6(writeArrayCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter6(writeArrayCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter6(writeArrayCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter6(writeArrayCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter6(writeArrayCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter6(writeArrayCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramByteStringParameter2(writeArrayCommand, paramByteStringName, 2);
+CHBTraceCommand readStringCommand(readStringHandler, readStringCommandName, readStringCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter7(readStringCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter7(readStringCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter7(readStringCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter7(readStringCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter7(readStringCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter7(readStringCommand, paramSisID3Name, 1);
+CHBTraceCommand writeStringCommand(writeStringHandler, writeStringCommandName, writeStringCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter8(writeStringCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter8(writeStringCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter8(writeStringCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter8(writeStringCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter8(writeStringCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter8(writeStringCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramByteStringParameter3(writeStringCommand, paramByteStringName, 2);
+CHBTraceCommand readIntSetCommand(readIntSetHandler, readIntSetCommandName, readIntSetCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter9(readIntSetCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter9(readIntSetCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter9(readIntSetCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter9(readIntSetCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter9(readIntSetCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter9(readIntSetCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramCountParameter(readIntSetCommand, paramCountName, 1);
+CHBTraceCommand writeIntSetCommand(writeIntSetHandler, writeIntSetCommandName, writeIntSetCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter10(writeIntSetCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter10(writeIntSetCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter10(writeIntSetCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter10(writeIntSetCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter10(writeIntSetCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter10(writeIntSetCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramCountParameter2(writeIntSetCommand, paramCountName, 1);
+CHBTraceCommandParameter paramInt0Parameter(writeIntSetCommand, paramInt0Name, 1);
+CHBTraceCommandParameter paramInt1Parameter(writeIntSetCommand, paramInt1Name, 1);
+CHBTraceCommandParameter paramInt2Parameter(writeIntSetCommand, paramInt2Name, 1);
+CHBTraceCommandParameter paramInt3Parameter(writeIntSetCommand, paramInt3Name, 1);
+CHBTraceCommand readStringSetCommand(readStringSetHandler, readStringSetCommandName, readStringSetCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter11(readStringSetCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter11(readStringSetCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter11(readStringSetCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter11(readStringSetCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter11(readStringSetCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter11(readStringSetCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramCountParameter3(readStringSetCommand, paramCountName, 1);
+CHBTraceCommand writeStringSetCommand(writeStringSetHandler, writeStringSetCommandName, writeStringSetCommandHelp);
+CHBTraceCommandParameter paramNameSpace0Parameter12(writeStringSetCommand, paramNameSpace0Name, 1);
+CHBTraceCommandParameter paramNameSpace1Parameter12(writeStringSetCommand, paramNameSpace1Name, 1);
+CHBTraceCommandParameter paramSisID0Parameter12(writeStringSetCommand, paramSisID0Name, 1);
+CHBTraceCommandParameter paramSisID1Parameter12(writeStringSetCommand, paramSisID1Name, 1);
+CHBTraceCommandParameter paramSisID2Parameter12(writeStringSetCommand, paramSisID2Name, 1);
+CHBTraceCommandParameter paramSisID3Parameter12(writeStringSetCommand, paramSisID3Name, 1);
+CHBTraceCommandParameter paramCountParameter4(writeStringSetCommand, paramCountName, 1);
+CHBTraceCommandParameter paramByteString0Parameter(writeStringSetCommand, paramByteString0Name, 2);
+CHBTraceCommandParameter paramByteString1Parameter(writeStringSetCommand, paramByteString1Name, 2);
+CHBTraceCommandParameter paramByteString2Parameter(writeStringSetCommand, paramByteString2Name, 2);
+CHBTraceCommandParameter paramByteString3Parameter(writeStringSetCommand, paramByteString3Name, 2);
+CHBTraceCommand getVisibleSystemLanguagesCommand(getVisibleSystemLanguagesHandler, getVisibleSystemLanguagesCommandName, getVisibleSystemLanguagesCommandHelp);
+CHBTraceCommand iocDiagBusCommand(iocDiagBusHandler, iocDiagBusCommandName, iocDiagBusCommandHelp);
+CHBTraceCommandParameter paramKey0Parameter(iocDiagBusCommand, paramKey0Name, 1);
+CHBTraceCommandParameter paramKey1Parameter(iocDiagBusCommand, paramKey1Name, 1);
+CHBTraceCommandParameter paramByteStringParameter4(iocDiagBusCommand, paramByteStringName, 2);
+CHBTraceCommand enterEngineeringSessionCommand(enterEngineeringSessionHandler, enterEngineeringSessionCommandName, enterEngineeringSessionCommandHelp);
+CHBTraceCommandParameter paramHostParameter(enterEngineeringSessionCommand, paramHostName, 1);
+CHBTraceCommand exitEngineeringSessionCommand(exitEngineeringSessionHandler, exitEngineeringSessionCommandName, exitEngineeringSessionCommandHelp);
+CHBTraceCommandParameter paramHostParameter2(exitEngineeringSessionCommand, paramHostName, 1);

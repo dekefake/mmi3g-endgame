@@ -1,33 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_executeTrace=0x08430be0 _GLOBAL__I_executeTrace=0x08430bc4 _Z41__static_initialization_and_destruction_0ii=0x08430a4c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 destructorTrace=0x09cdbf6c executeTrace=0x09cdbf84 initTrace=0x09cdbf78 */
+#include "CHBTraceInfo.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char executeTraceName[] __asm__("s_0951444c");
+extern const char initTraceName[] __asm__("s_0951449c");
+extern const char destructorTraceName[] __asm__("s_095144e8");
 
-extern const CHBTraceInfo traceVideoWorker0 __asm__("d_09cdbf84");
-extern const char nameVideoWorker0[] __asm__("s_0951444c");
-extern const CHBTraceInfo traceVideoWorker1 __asm__("d_09cdbf78");
-extern const char nameVideoWorker1[] __asm__("s_0951449c");
-extern const CHBTraceInfo traceVideoWorker2 __asm__("d_09cdbf6c");
-extern const char nameVideoWorker2[] __asm__("s_095144e8");
-
-void staticInitVideoWorker(int initialize, int priority) __asm__("FUN_08430a4c");
-
-void staticInitVideoWorker(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceVideoWorker0, nameVideoWorker0);
-    if (int c = g)
-        traceInfoInit(&traceVideoWorker1, nameVideoWorker1);
-    if (int c = g)
-        traceInfoInit(&traceVideoWorker2, nameVideoWorker2);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceVideoWorker2);
-    if (int c = g)
-        traceInfoFini(&traceVideoWorker1);
-    if (int c = g)
-        traceInfoFini(&traceVideoWorker0);
-}
+CHBTraceInfo executeTrace(executeTraceName);
+CHBTraceInfo initTrace(initTraceName);
+CHBTraceInfo destructorTrace(destructorTraceName);

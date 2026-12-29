@@ -2,13 +2,6 @@
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char fileA[] __asm__("s_095a59a4");
 
-void g0842ebb4(int a, int b) __asm__("FUN_0842ebb4");
-void f0842ec34() __asm__("FUN_0842ec34");
-void f0842ec34()
-{
-    g0842ebb4(0, 0xffff);
-}
-
 int f0860160c(char *o) __asm__("FUN_0860160c");
 int f0860160c(char *o)
 {
