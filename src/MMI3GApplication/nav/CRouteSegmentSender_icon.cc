@@ -41,6 +41,14 @@ public:
     unsigned short getIcon(const CRouteSegment *segment, int unused, const CWay *way) __asm__("FUN_08220b08");
 };
 
+CRouteFlags::CRouteFlags() : m_0(0)
+{
+}
+
+CSegmentAttributes::CSegmentAttributes(int attributes) : m_0(attributes)
+{
+}
+
 unsigned short CRouteSegmentSender::getIcon(const CRouteSegment *segment, int unused, const CWay *way)
 {
     CRouteFlags flags;

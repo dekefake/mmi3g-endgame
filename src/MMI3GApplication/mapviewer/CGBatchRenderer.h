@@ -24,6 +24,7 @@ typedef CHBList<CGVertex> CGVertexList;
 
 class CGBatchRenderer : public CGVertexList {
 public:
+    ~CGBatchRenderer();
     void start();
     void stop();
     void cancel() __asm__("FUN_08d10e94");

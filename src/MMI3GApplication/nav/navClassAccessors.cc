@@ -1216,15 +1216,6 @@ public:
     int value() const __asm__("FUN_082beed0");
 };
 
-class SNavData_80 {
-public:
-    SNavData_80 *self() __asm__("FUN_082bf694");
-
-private:
-    int m_pad0[22];
-    int m_88;
-};
-
 class CRGRPEBase {
 public:
     int get84() const __asm__("FUN_082c1bc8");
@@ -2052,15 +2043,11 @@ private:
 
 class SNavData_144 {
 public:
-    SNavData_144 *self_2() __asm__("FUN_08e9ea28");
     SNavData_144 *self_3() __asm__("FUN_08e9ea70");
-    SNavData_144 *self_5() __asm__("FUN_08e9eb00");
     SNavData_144 *self_8() __asm__("FUN_08e9ebd8");
     SNavData_144 *self_9() __asm__("FUN_08e9ec20");
     SNavData_144 *self_10() __asm__("FUN_08e9ec68");
     SNavData_144 *self_11() __asm__("FUN_08e9ecb0");
-    SNavData_144 *self_13() __asm__("FUN_08e9edb0");
-    SNavData_144 *self_15() __asm__("FUN_08e9ee78");
     SNavData_144 *self_16() __asm__("FUN_08e9ef38");
     SNavData_144 *self_17() __asm__("FUN_08e9ef48");
 };
@@ -3505,11 +3492,6 @@ int CIManeuverScreen3::value() const
     return 8;
 }
 
-SNavData_80 *SNavData_80::self()
-{
-    return this;
-}
-
 int CRGRPEBase::get84() const
 {
     return m_84;
@@ -4155,17 +4137,7 @@ int CLocationDescriptorList::get500() const
     return m_500;
 }
 
-SNavData_144 *SNavData_144::self_2()
-{
-    return this;
-}
-
 SNavData_144 *SNavData_144::self_3()
-{
-    return this;
-}
-
-SNavData_144 *SNavData_144::self_5()
 {
     return this;
 }
@@ -4186,16 +4158,6 @@ SNavData_144 *SNavData_144::self_10()
 }
 
 SNavData_144 *SNavData_144::self_11()
-{
-    return this;
-}
-
-SNavData_144 *SNavData_144::self_13()
-{
-    return this;
-}
-
-SNavData_144 *SNavData_144::self_15()
 {
     return this;
 }

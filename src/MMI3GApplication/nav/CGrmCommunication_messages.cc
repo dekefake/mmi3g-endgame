@@ -183,6 +183,12 @@ public:
     int reorderTrip(int orderNumber, int orderType, const SGrmSender &sender) __asm__("FUN_081fe65c");
 };
 
+void CSegmentRange::init(const int *segments, int count) volatile
+{
+    m_segments = segments;
+    m_count = count;
+}
+
 int CGrmCommunication::processMessages(CRouteManager *manager)
 {
     int isRead = 0;

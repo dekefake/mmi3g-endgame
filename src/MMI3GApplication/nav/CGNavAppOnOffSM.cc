@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CGNavAppOnOffSM=0x093f8dbc _ZN10CGNavAppSMC2EP12CGNavAppBase=0x08150b8c _ZN22CGNavAppOnOffInterfaceC2Ev=0x08144da8 _ZN22CSGNavAppEventListenerC2Ev=0x08108aec _ZN14CNavStringListC1Ev=0x080642b0 _ZN14CNavStringListD1Ev=0x0804d4b0 _ZN9CNavRouteC1ERKS_=0x0833ee94 _ZN9CNavRouteD1Ev=0x0833edd4 _ZN15CGNavAppOnOffSMC1EP12CGNavAppBaseii=0x08144f2c _ZN15CGNavAppOnOffSMC2EP12CGNavAppBaseii=0x08144dc0 _ZThn8_N15CGNavAppOnOffSM17confirmDisclaimerEv=0x081453c4 _ZThn8_N15CGNavAppOnOffSM14resumeGuidanceERKi=0x08145444 _ZThn12_N15CGNavAppOnOffSM12processEventERK26CSGNavAppNotificationEvent=0x081454f4 _ZThn28_N15CGNavAppOnOffSM12processEventEP20IPNavPersistenceCtrli=0x08146844 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CGNavAppOnOffSM=0x093f8dbc _ZN10CGNavAppSMC2EP12CGNavAppBase=0x08150b8c _ZN22CGNavAppOnOffInterfaceC2Ev=0x08144da8 _ZN22CSGNavAppEventListenerC2Ev=0x08108aec _ZN14CNavStringListC1Ev=0x080642b0 _ZN14CNavStringListD1Ev=0x0804d4b0 _ZN9CNavRouteC1ERKS_=0x0833ee94 _ZN9CNavRouteD1Ev=0x0833edd4 _ZN15CGNavAppOnOffSMC1EP12CGNavAppBaseii=0x08144f2c _ZN15CGNavAppOnOffSMC2EP12CGNavAppBaseii=0x08144dc0 _ZThn8_N15CGNavAppOnOffSM17confirmDisclaimerEv=0x081453c4 _ZThn8_N15CGNavAppOnOffSM14resumeGuidanceERKi=0x08145444 _ZThn12_N15CGNavAppOnOffSM12processEventERK26CSGNavAppNotificationEvent=0x081454f4 _ZThn28_N15CGNavAppOnOffSM12processEventEP20IPNavPersistenceCtrli=0x08146844 _ZTV22CGNavAppOnOffInterface=0x093f8e44 */
 #include "CGNavAppOnOffSM.h"
 
 extern const CHBTraceInfo s_trace __asm__("d_09a6db1c");
@@ -101,6 +101,10 @@ extern const char s_Name_Route_Options[] __asm__("s_093fa264");
 extern const char s_format_[] __asm__("s_093fa298");
 extern const char s_isGuidanceActive_returned_false_do_not_restart_t[] __asm__("s_093fa2a0");
 CNavStringList &indentLines(CNavStringList &lines, const CHBString &first, const CHBString &other, int count) __asm__("FUN_08339ba0");
+CGNavAppOnOffInterface::CGNavAppOnOffInterface()
+{
+}
+
 
 CGNavAppOnOffSM::CGNavAppOnOffSM(CGNavAppBase *app, int isDisclaimerPending, int isGuidanceResumed)
     : CGNavAppSM(app), m_state(STATE_OFF), m_36(0), m_isNavOperable(0), m_isPersistenceRead(0), m_isDisclaimerPending(isDisclaimerPending), m_isGuidanceResumed(isGuidanceResumed), m_hasLanguage(0), m_hasSpeakerId(0)

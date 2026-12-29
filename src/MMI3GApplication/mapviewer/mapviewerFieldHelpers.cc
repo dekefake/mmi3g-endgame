@@ -13,14 +13,6 @@ struct SMapviewerTypedField {
     short m_584;
 };
 
-struct SMapviewerState_2 {
-    void assign(int b, int c, int d) __asm__("FUN_09355d6c");
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 void SMapviewerState::assign(int b, int c)
 {
     m_12 = c;
@@ -30,12 +22,4 @@ void SMapviewerState::assign(int b, int c)
 short SMapviewerTypedField::get584() const
 {
     return m_584;
-}
-
-void SMapviewerState_2::assign(int b, int c, int d)
-{
-    m_0 = b;
-    m_4 = c;
-    m_8 = d;
-    m_12 = 0;
 }

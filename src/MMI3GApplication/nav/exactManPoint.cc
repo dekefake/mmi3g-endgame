@@ -65,7 +65,8 @@ public:
     CTurnElement(const CSegmentRange &range, int first);
     ~CTurnElement();
 
-    int m_0[2];
+    const CSegmentRange *m_range;
+    int m_first;
 };
 
 class CSideCrossings {
@@ -106,6 +107,10 @@ struct SRouteRange {
 
     int calculate(SManeuver *maneuver) const __asm__("FUN_08291338");
 };
+
+CTurnElement::CTurnElement(const CSegmentRange &range, int first) : m_range(&range), m_first(first)
+{
+}
 
 int SRouteRange::calculate(SManeuver *maneuver) const
 {

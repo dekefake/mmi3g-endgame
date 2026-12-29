@@ -28,6 +28,11 @@ extern const CHBTraceInfo traceUpdate __asm__("d_09d8ae3c");
 extern const CHBTraceInfo traceRequestContainer __asm__("d_09d8ae48");
 
 template <> CGAccessorRequest &CHBList<CGAccessorRequest>::operator[](int index);
+
+CGAccessorRequest::CGAccessorRequest(unsigned long long index, int state)
+    : m_index(index), m_state(state), m_accessor(0)
+{
+}
 template <> CGLoadedAccessor &CHBList<CGLoadedAccessor>::operator[](int index);
 template <> CHBList<CGLoadedAccessor> &CHBList<CHBList<CGLoadedAccessor> >::operator[](int index);
 template <> void CHBList<CGLoadedAccessor>::insert(int index, int count, const CGLoadedAccessor *values);

@@ -62,6 +62,26 @@ PAYLOAD(CUnsignedLongPayload, unsigned int, "FUN_08e9eab8");
 PAYLOAD(CSignedLongPayload, int, "FUN_08e9eb00");
 PAYLOAD(CLongitudePayload, int, "FUN_08e9edb0");
 
+const unsigned short &CShortPayload::getValue() const
+{
+    return m_value;
+}
+
+const unsigned short &CEnumPayload::getValue() const
+{
+    return m_value;
+}
+
+const int &CSignedLongPayload::getValue() const
+{
+    return m_value;
+}
+
+const int &CLongitudePayload::getValue() const
+{
+    return m_value;
+}
+
 class CPayloadBuffer {
 public:
     void init() __asm__("FUN_0820e148");

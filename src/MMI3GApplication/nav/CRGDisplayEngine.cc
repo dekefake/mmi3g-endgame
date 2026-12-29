@@ -52,6 +52,11 @@ public:
 
 extern const char s_noData[] __asm__("s_094671a4");
 
+CRGWidgetList *CRGWidgetCollector::registered()
+{
+    return &m_registered;
+}
+
 void CRGWidgetCollector::deactivate()
 {
     m_active.clear();

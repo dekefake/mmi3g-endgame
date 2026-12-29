@@ -31,16 +31,6 @@ struct SNavState_5 {
     int m_20;
 };
 
-struct SNavState_6 {
-    void assign() __asm__("FUN_08220aa8");
-    short m_0;
-};
-
-struct SNavState_7 {
-    void assign(int b) __asm__("FUN_08220ae0");
-    short m_0;
-};
-
 struct SNavState_9 {
     void assign() __asm__("FUN_0822f690");
     int m_0;
@@ -86,11 +76,6 @@ extern signed char g_navScalar_16 __asm__("d_09cb81c6");
 signed char getNavScalar_16() __asm__("FUN_082b458c");
 extern signed char g_navScalar_17 __asm__("d_09cb86d4");
 signed char getNavScalar_17() __asm__("FUN_082b6658");
-struct SNavState_19 {
-    void assign() __asm__("FUN_082b80f4");
-    int m_0;
-};
-
 extern short g_navScalar_18 __asm__("d_09cb8ee8");
 short getNavScalar_18() __asm__("FUN_082b81c0");
 struct SNavState_25 {
@@ -201,16 +186,6 @@ void SNavState_5::assign()
     m_16 = 0;
 }
 
-void SNavState_6::assign()
-{
-    m_0 = 0;
-}
-
-void SNavState_7::assign(int b)
-{
-    m_0 = b;
-}
-
 void SNavState_9::assign()
 {
     m_0 = 0;
@@ -304,11 +279,6 @@ signed char getNavScalar_16()
 signed char getNavScalar_17()
 {
     return g_navScalar_17;
-}
-
-void SNavState_19::assign()
-{
-    m_0 = 0;
 }
 
 short getNavScalar_18()

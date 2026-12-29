@@ -7,6 +7,11 @@ extern const CHBTraceInfo traceAddCacheItem __asm__("d_09d8acd4");
 extern const char s_addCacheItem[] __asm__("s_09a13ba4");
 extern const char s_streetsExist[] __asm__("s_09a13bd0");
 
+CGTmcStreetEntry::CGTmcStreetEntry(const unsigned &id, CGTmcStreets *const &streets)
+    : m_id(id), m_streets(streets)
+{
+}
+
 void CGTmcData::addCacheItem(CGTmcTileUse use, const CGTmcEvent &event)
 {
     CHBTrace trace(&traceAddCacheItem);
