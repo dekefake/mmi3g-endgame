@@ -36,14 +36,14 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
             logMessage(routeLogInfo, textUnblockAll, request.m_type);
             if (m_routes.clear(5))
                 continue;
-            goto done;
+            break;
         case DEVIATION_BLOCK_AHEAD:
             distance = request.m_ahead.m_distance;
             logMessage(routeLogInfo, textBlockAhead, request.m_type, distance);
             if (distance == 0) {
                 if (m_routes.clear(6))
                     continue;
-                goto done;
+                break;
             }
             changed = m_routes.blockAhead(flags, 1, distance);
             break;
@@ -55,7 +55,7 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
             if (distance == 0) {
                 if (m_routes.clear(6))
                     continue;
-                goto done;
+                break;
             }
             changed = m_routes.blockAhead(flags, 1, distance);
             break;
@@ -68,7 +68,7 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
             if (!request.m_segment.m_isBlocked) {
                 if (m_routes.removeSegment(from))
                     continue;
-                goto done;
+                break;
             }
             if (flags.isSet(DEVIATION_CLEAR) && m_routes.clear(5))
                 hasCleared = 1;
@@ -84,7 +84,7 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
             if (!request.m_segment.m_isBlocked) {
                 logMessage(routeLogError, textNoUnblocking);
                 isStarted = 0;
-                goto done;
+                break;
             }
             if (flags.isSet(DEVIATION_CLEAR) && m_routes.clear(5))
                 hasCleared = 1;
@@ -102,7 +102,7 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
         default:
             logMessage(routeLogError, textUnknownSegmentType, request.m_type);
             isStarted = 0;
-            goto done;
+            break;
         }
         if (!changed) {
             if (!hasCleared)
@@ -118,6 +118,5 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
     } else if (__builtin_expect(changed, 1) && !flags.isSet(DEVIATION_SILENT)) {
         calcDeviationInactiveRouteGuidance(from, changed, 4);
     }
-done:
     return isStarted;
 }
