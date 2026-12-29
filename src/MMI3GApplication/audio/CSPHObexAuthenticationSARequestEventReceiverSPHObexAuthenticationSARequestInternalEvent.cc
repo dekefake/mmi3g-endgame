@@ -1,0 +1,34 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN44CSPHObexAuthenticationSARequestInternalEventC2ERK31CSPHObexAuthenticationSARequest=0x090e898c _ZN87CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEventC1ERK31CSPHObexAuthenticationSARequest=0x090e89c4 _ZTV87CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent=0x099b8aa4 */
+
+#pragma interface
+
+void *operator new(unsigned size) throw();
+
+class CSPHObexAuthenticationSARequest;
+
+class CSPHObexAuthenticationSARequestInternalEvent {
+public:
+    CSPHObexAuthenticationSARequestInternalEvent(const CSPHObexAuthenticationSARequest &data);
+    virtual ~CSPHObexAuthenticationSARequestInternalEvent();
+
+private:
+    int m_4[9];
+};
+
+class CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent : public CSPHObexAuthenticationSARequestInternalEvent {
+public:
+    CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent(const CSPHObexAuthenticationSARequest &data);
+    virtual ~CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent();
+};
+
+CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent::CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent(const CSPHObexAuthenticationSARequest &data) : CSPHObexAuthenticationSARequestInternalEvent(data)
+{
+}
+
+CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent *createCSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent(const CSPHObexAuthenticationSARequest &data) __asm__("FUN_090e89e8");
+
+CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent *createCSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent(const CSPHObexAuthenticationSARequest &data)
+{
+    return new CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent(data);
+}
