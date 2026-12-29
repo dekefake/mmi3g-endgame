@@ -464,11 +464,9 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not
     (`patches/gcc/gcc-*-sh-save-pr-with-frame-pointer.patch`).
 - `$GCC_3_3_5` is FSF GCC 3.3.5 with QNX changes; it compiles the asmtree overrides (`SOURCE.md`, `tools/match.py`).
-  The changes: `gcc-3.3.5-sh4-store-data-bypass.patch` (latency 1 for a load feeding a store's data, except the last store before a
-  call whose register is dead up to the call), `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
-  dependence to the last scheduled insn) and `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
-  sorted by rank and merged under the ready ones, ties to the older). QNX's own 3.3.5 `cc1`
-  is not this compiler: it lacks the store-data bypass.
+  The changes: `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
+  dependence to the last scheduled insn), `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
+  sorted by rank and merged under the ready ones, ties to the older) and `gcc-3.3.5-sh-save-pr-with-frame-pointer.patch`.
 - Telling 3.4.4 from 3.3.5: 3.4.4 turns `if (a == b) r = 0; else r = 1;` into `subc`/`add #1` (3.3.5 never emits
   that), and with an `int` flag `resp != 0 && fail == 1` becomes `mov #-1`/`negc`/`and` (3.3.5 needed `_Bool`).
 - GCC 3.4.4 changes found through SQLite 3.3.7 (statically linked into PSSBSSProcess). A 64-bit `HOST_WIDE_INT`

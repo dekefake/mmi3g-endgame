@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
 #define ROLE_CONTROLLER ((const char *)&avrcp_roleController)
@@ -6,17 +6,17 @@
 
 struct msg {
     int type;
-    void *resp;
-    const char *addr;
+    struct gcf *resp;
+    const void *addr;
     const char *role;
     int pad[5];
 };
 
 int callAvrcpRejectCb(struct avrcp *self, void *req) __asm__("FUN_081cf438");
 
-const int avrcp_roleTarget __asm__("d_0838297c") = 1;
-
 const int avrcp_roleController __asm__("d_08382980") = 0;
+
+const int avrcp_roleTarget __asm__("d_0838297c") = 1;
 
 int callAvrcpRejectCb(struct avrcp *self, void *req)
 {
@@ -25,9 +25,9 @@ int callAvrcpRejectCb(struct avrcp *self, void *req)
     const char *reason = 0;
     const char *error = 0;
     int ret = 0;
+    void *resp = 0;
     const char *addr = 0;
     void *role = 0;
-    void *resp = 0;
     struct avrcp_stream *s;
 
     bss_lock();
@@ -73,9 +73,9 @@ int callAvrcpRejectCb(struct avrcp *self, void *req)
                 StarRec_LL_removeFirst(s->pending);
                 if (s->io) {
                     _io_close(s->io);
+                    s->io = 0;
                     s->active = 0;
                     s->connected = 0;
-                    s->io = 0;
                 }
             }
         }
