@@ -27,7 +27,9 @@
 8073581c wmv_dma_get_channels
 807358d0 wmv_dma_get_channel_count
 807358d8 wmv_error
+80735a20 wmv_dma_start_2d
 80735c6c wmv_dma_wait
+80735d2c wmv_copy_frame
 80736260 wmv_control
 80736538 wmv_state_init
 80736760 wmv_alg_free
@@ -35,6 +37,7 @@
 807368a4 wmv_alg_alloc
 80736c68 wmv_alg_init
 80736e00 wmv_alg_num_alloc
+80736e60 fn_80736e60
 80737320 wmv_process
 807375ec wmv_dma_start
 8074ddec fn_8074ddec
@@ -855,6 +858,7 @@
 8081a990 nvTIAMixer
 8081b4a4 var_8081b4a4
 8081bc64 var_8081bc64
+8081bca0 var_8081bca0
 8081bcd8 var_8081bcd8
 8081bd08 var_8081bd08
 8081be40 mcasp_md_ports
