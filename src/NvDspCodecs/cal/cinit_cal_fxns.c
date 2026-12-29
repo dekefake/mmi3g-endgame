@@ -1,4 +1,4 @@
-extern char L_8093e6c0[];
+extern char var_8093e6c0[];
 extern void cal_activate(void);
 extern void cal_alloc(void);
 extern void cal_alg_control(void);
@@ -32,7 +32,7 @@ const struct {
     unsigned char pad[4];
 } cinit_cal_fxns = {
     52U,
-    L_8093e6c0,
+    var_8093e6c0,
     {
         .implementation_id = 0,
         .activate = cal_activate,
