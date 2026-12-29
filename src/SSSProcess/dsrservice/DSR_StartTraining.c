@@ -3,8 +3,6 @@
 
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int DsrF_StartTraining(int handle, int userId) __asm__("FUN_080b1450");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_StartTraining(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ecce4");
 
 static inline int SSDsr_StartTraining(struct SSDsr *dsr, int userId)

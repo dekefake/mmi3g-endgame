@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_SetSpeaker(void *srec, int speaker, void *data) __asm__("FUN_080b94f4");
-int DsrF_SetSpeaker(int handle, int speaker, void *data) __asm__("FUN_080b1a50");
-
-int DsrF_SetSpeaker(int handle, int speaker, void *data)
+int DsrF_SetTrainingParams(int handle, int speaker, const unsigned char *data)
 {
     int ret = DsrF_CheckState(handle, 4, DSR_END_STATES);
 

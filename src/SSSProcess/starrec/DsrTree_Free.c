@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrTree {
-    struct DsrTree *left;
-    struct DsrTree *right;
-    int count;
-    void *data;
-};
-
-void DsrTree_Free(struct DsrTree **tree) __asm__("FUN_080abad8");
-
 void DsrTree_Free(struct DsrTree **tree)
 {
     struct DsrTree *node = *tree;

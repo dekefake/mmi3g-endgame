@@ -1,30 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[464];
-    int f1856;
-    int f1860;
-    int f1864;
-    int f1868[4];
-    int model;
-    int modelType;
-    int modelValue;
-    int f1896[82];
-    int f2224;
-    int f2228[332];
-    char phoneticCode[32];
-    char ignored[1];
-};
-
-struct DsrSrec {
-    int f0[287];
-    int f1148;
-    int f1152;
-    int f1156;
-    int f1160;
-};
-
 void *internStarRec_PAL_calloc(int count, int size);
 char *StarRec_PAL_strncpy(char *dest, const char *src, unsigned int size);
 char *StarRec_PAL_strncat(char *dest, const char *src, unsigned int size);
@@ -33,13 +9,6 @@ char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strstr(const char *s, const char *sub);
 unsigned int StarRec_PAL_strspn(const char *s, const char *set);
 unsigned int StarRec_PAL_strcspn(const char *s, const char *set);
-
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-void Srec_EnterPhase(void *srec, int phase) __asm__("FUN_080c120c");
-void Srec_LeavePhase(void *srec, int phase) __asm__("FUN_080c1248");
-int Srec_CheckWord(void *srec, int rule, int index, const char *name, const char *text, const char *phones, int mode,
-                   int type, int *exists, int coding) __asm__("FUN_080bc3bc");
-int DsrF_AddPattern(int handle, int number, const char *name, const char *phones) __asm__("FUN_080afb14");
 
 static inline char *DsrF_RemoveIgnored(const char *text, const char *ignored)
 {
@@ -108,7 +77,7 @@ static inline char *DsrF_RemoveIgnored(const char *text, const char *ignored)
 
 int DsrF_AddPattern(int handle, int number, const char *text, const char *phones)
 {
-    struct DsrSrec *srec;
+    struct Srec *srec;
     int rule;
     int err = 0;
     int allocated = 0;
@@ -128,21 +97,21 @@ int DsrF_AddPattern(int handle, int number, const char *text, const char *phones
         return 2;
     }
     srec = DSR_handles[handle]->srec;
-    srec->f1148 = DSR_handles[handle]->config->f2224;
-    srec->f1152 = DSR_handles[handle]->config->f1856;
-    srec->f1156 = DSR_handles[handle]->config->f1860;
-    srec->f1160 = DSR_handles[handle]->config->f1864;
-    if (phones == 0 || StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "SAMPA") == 0) {
+    srec->ipa = DSR_handles[handle]->config->ipa;
+    srec->spelledParts = DSR_handles[handle]->config->spelledParts;
+    srec->spelledCased = DSR_handles[handle]->config->spelledCased;
+    srec->spelledDigits = DSR_handles[handle]->config->spelledDigits;
+    if (phones == 0 || StarRec_PAL_strcmp(DSR_handles[handle]->config->encoding, "SAMPA") == 0) {
         coding = 0;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "PseudoSAMPA") == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->encoding, "PseudoSAMPA") == 0) {
         coding = 1;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "UTF8PseudoSAMPA") == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->encoding, "UTF8PseudoSAMPA") == 0) {
         coding = 2;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "Ortho4G2P") == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->encoding, "Ortho4G2P") == 0) {
         coding = 0;
-        if (StarRec_PAL_strlen(DSR_handles[handle]->config->ignored) != 0) {
+        if (StarRec_PAL_strlen(DSR_handles[handle]->config->ignoreStrings) != 0) {
             allocated = 1;
-            text = DsrF_RemoveIgnored(phones, DSR_handles[handle]->config->ignored);
+            text = DsrF_RemoveIgnored(phones, DSR_handles[handle]->config->ignoreStrings);
             if (text == 0)
                 err = 9;
         } else {
@@ -156,7 +125,7 @@ int DsrF_AddPattern(int handle, int number, const char *text, const char *phones
     }
     if (err == 0) {
         Srec_EnterPhase(srec, 15);
-        err = Srec_CheckWord(srec, rule, number, name, text, phones, 2, DSR_handles[handle]->mode, &exists, coding);
+        err = Srec_CheckWord(srec, rule, number, name, text, (char *)phones, 2, DSR_handles[handle]->wildcard, &exists, coding);
         Srec_LeavePhase(srec, 15);
     }
     switch (err) {

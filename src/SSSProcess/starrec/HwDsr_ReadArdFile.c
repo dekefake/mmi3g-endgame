@@ -102,9 +102,9 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     rec->langs = 0;
     rec->voices = 0;
     hmm = &lexicon->hmm;
-    rec->f40 = 0;
-    rec->f44 = 0;
-    rec->f48 = 0;
+    rec->offsets = 0;
+    rec->symbols = 0;
+    rec->grammar = 0;
     err = STARREC_OK;
     do {
         err = StarRecFile_Open(fd, &header);
@@ -327,12 +327,12 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
             }
             STARREC_FREE(appConfig);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_PARSER_GRAMMAR") == 0) {
-            rec->f52 = header.count;
-            err = StarRecFile_LoadInts(fd, &header, &rec->f48);
+            rec->grammarSize = header.count;
+            err = StarRecFile_LoadInts(fd, &header, (void **)&rec->grammar);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_PARSER_WORDS_REC2PARS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &rec->f44);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&rec->symbols);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_PARSER_WORDS_PARS2REC") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &rec->f40);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&rec->offsets);
         } else {
             err = StarRecFile_Skip(fd);
         }

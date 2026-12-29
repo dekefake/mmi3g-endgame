@@ -6,8 +6,6 @@ int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **v
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int itostr(int value, char **text);
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr) __asm__("FUN_080e9d74");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
 int SSDsr_SetCheckDSRStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *spmClass)
@@ -56,7 +54,7 @@ static inline int SSDSR_CheckDSR(struct SSDsr *dsr, const char *ard, const char 
         if (SSDsr_Initialize(brd, ard, dsr) != 0) {
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), SSDsr_Initialize() failed");
             err = 3;
-        } else if (DsrF_GetParam(dsr->handle, 0x20b, &count, &ids) != 0) {
+        } else if (DsrF_GetStarRecParam(dsr->handle, 0x20b, &count, &ids) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), SSDsr_SetErrorMsg() failed");
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), DsrF_GetStarRecParam() failed");

@@ -30,7 +30,7 @@ int Srec_ProcessFeatures(struct Srec *srec, struct Features *features, int last)
             srec->f612 = 1;
         if (search->tooLong == 1)
             srec->f676 = 1;
-        if (srec->f628) {
+        if (srec->recordUtterance) {
             int error = Srec_StoreSamples(srec, session->pcm, search);
 
             if (error)

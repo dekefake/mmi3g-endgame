@@ -3,8 +3,6 @@
 
 int StarRec_PAL_strlen(const char *s);
 int dynstring_allocAppendBuffer(struct DynString *s, int size);
-int DsrF_GetParams(int handle, char *text, int size) __asm__("FUN_080aa298");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
 
 #define FREE_TEXT(dsr, text) \

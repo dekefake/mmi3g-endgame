@@ -60,11 +60,11 @@ int PNet_Create(struct Srec *srec, struct PNet **handle, int size)
             net->masks[i] = 1 << i;
         if (trace_calls != 0)
             StarRec_PAL_printf("G2P Session Initialized!\n");
-        trace_names = srec->trace > 0;
-        trace_phases = srec->trace > 49;
-        trace_steps = srec->trace > 99;
+        trace_names = srec->g2pLogLevel > 0;
+        trace_phases = srec->g2pLogLevel > 49;
+        trace_steps = srec->g2pLogLevel > 99;
         trace_calls = 0;
-        trace_file = srec->traceFile;
+        trace_file = srec->g2pLog;
         trace_languages = 0;
         if (trace_steps || trace_names)
             Lex_log = StarRec_PAL_fopen(trace_file, "w");

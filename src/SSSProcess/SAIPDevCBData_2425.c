@@ -4,8 +4,6 @@
 void *internStarRec_PAL_realloc(void *p, int size);
 char *StarRec_PAL_strncpy(char *dst, const char *src, int n);
 
-int Rps_CopyText(char **value, const char *text, int len) __asm__("FUN_08104598");
-
 int Rps_CopyText(char **value, const char *text, int len)
 {
     char *buf = internStarRec_PAL_realloc(*value, len + 1);
@@ -16,8 +14,6 @@ int Rps_CopyText(char **value, const char *text, int len)
     (*value)[len] = 0;
     return 0;
 }
-
-void **Rps_GetValue(struct Rps *rps, int id) __asm__("FUN_081045e4");
 
 void **Rps_GetValue(struct Rps *rps, int id)
 {

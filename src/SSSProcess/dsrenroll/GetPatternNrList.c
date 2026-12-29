@@ -18,10 +18,10 @@ const char *GetPatternNrList(struct SSDsrEnroll *enroll, const char *rulename, i
                 CDispatcher_SendError2Router(enroll->cdispatcher, "GetPatternNrList: SSDsr_SetErrorMsg() failed");
             }
             status = "DSR_ERROR";
-        } else if (DSR_GetParam(SSDsr_GetF12(enroll->dsr), 524, rulename, count, list) == 0) {
+        } else if (DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 524, rulename, count, list) == 0) {
             status = "DSR_OK";
         } else {
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "GetPatternNrList: SSDsr_SetErrorMsg() failed");
             }
             status = "DSR_ERROR";

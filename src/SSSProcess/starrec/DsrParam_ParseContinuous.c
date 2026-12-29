@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "dsr.h"
 
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int DsrParam_ParseContinuous(const char *text) __asm__("FUN_080aa388");
 
 int DsrParam_ParseContinuous(const char *text)
 {

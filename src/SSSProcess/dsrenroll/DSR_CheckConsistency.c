@@ -19,7 +19,6 @@ struct GCFRequest {
 
 int playerIsTep(const char *name) __asm__("FUN_080654d0");
 int playerIsVepFile(const char *name) __asm__("FUN_08065504");
-int DSR_DeletePattern(void *handle, const char *rulename, int number) __asm__("FUN_080af46c");
 const char *DeletePatterns(struct SSDsrEnroll *enroll, const char *rulename, int number) __asm__("FUN_08066e38");
 const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const char *file) __asm__("FUN_08066228");
 const char *SSVERulePatternList_GetPatternfile4VERule(void *list, const char *rulename) __asm__("FUN_0806ff4c");
@@ -244,8 +243,8 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
             SEND_ERROR(enroll, "DSR_CheckConsistency: CheckConsistency(), Passed rule is neither a VE nor a TE rule !");
             ok = 0;
         } else {
-            if (DSR_GetParam(SSDsr_GetF12(enroll->dsr), 524, rulename, numHave, &stored) != 0) {
-                SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+            if (DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 524, rulename, numHave, &stored) != 0) {
+                SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                 SEND_ERROR(enroll, "DSR_CheckConsistency: CheckConsistency(), VE DsrF_GetStarRecParam() failed !");
                 ok = 0;
             } else {
@@ -265,7 +264,7 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
                                     j = numPatterns;
                                     if (check == 1) {
                                         if (SSDsrEnroll_LookUp4VEPromptFile(enroll, rulename, stored[i]) != 1) {
-                                            status = DSR_DeletePattern(SSDsr_GetF12(enroll->dsr), rulename, stored[i]);
+                                            status = DsrF_DeletePattern(SSDsr_GetHandle(enroll->dsr), rulename, stored[i]);
                                             if (status != 0) {
                                                 if (status == 52) {
                                                     CDispatcher_SendInfo2Router(enroll->cdispatcher,
@@ -273,7 +272,7 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
                                                         "bCheckPrompts!");
                                                 } else {
                                                     SET_ERROR(enroll, "DSR ",
-                                                              DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                                                              DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                                                     SEND_ERROR(enroll,
                                                         "DSR_CheckConsistency: CheckConsistency(), missing prompt file "
                                                         "DsrF_DeletePattern() failed !");
@@ -284,14 +283,14 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
                                         }
                                     }
                                 } else if (j + 1 == numPatterns) {
-                                    status = DSR_DeletePattern(SSDsr_GetF12(enroll->dsr), rulename, stored[i]);
+                                    status = DsrF_DeletePattern(SSDsr_GetHandle(enroll->dsr), rulename, stored[i]);
                                     if (status != 0) {
                                         if (status == 52) {
                                             CDispatcher_SendInfo2Router(enroll->cdispatcher,
                                                 "DSR_CheckConsistency: Pattern to delete not enrolled !");
                                             SSDsrEnroll_StorePattern(enroll, stored[i], rulename);
                                         } else {
-                                            SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                                            SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                                             SEND_ERROR(enroll,
                                                 "DSR_CheckConsistency: CheckConsistency(), DsrF_DeletePattern() failed "
                                                 "!");
@@ -310,13 +309,13 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
             }
         }
         if (ok == 1) {
-            if (DSR_GetParam(SSDsr_GetF12(enroll->dsr), 524, rulename, numHave, havePatterns) != 0) {
-                SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+            if (DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 524, rulename, numHave, havePatterns) != 0) {
+                SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                 SEND_ERROR(enroll, "DSR_CheckConsistency: CheckConsistency(), DsrF_GetStarRecParam() failed !");
                 ok = 0;
             } else if (playerIsTep(rulename) != 0) {
-                if (DSR_GetParam(SSDsr_GetF12(enroll->dsr), 520, rulename, &max) != 0) {
-                    SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                if (DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 520, rulename, &max) != 0) {
+                    SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                     SEND_ERROR(enroll,
                         "DSR_CheckConsistency: CheckConsistency(), max number of patterns DsrF_GetStarRecParam() "
                         "failed !");

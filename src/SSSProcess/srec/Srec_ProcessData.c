@@ -16,7 +16,7 @@ int Srec_ProcessData(struct Srec *srec, int last)
     } else {
         int count = srec->frameSize;
 
-        if (srec->f628) {
+        if (srec->recordUtterance) {
             int room = session->pcm->size - DataBuf_GetCount(session->pcm);
             int written;
 

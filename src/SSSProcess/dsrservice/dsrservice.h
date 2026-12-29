@@ -1,3 +1,5 @@
+#include "../starrec/dsrf.h"
+
 typedef unsigned short u16;
 
 struct DynString {
@@ -131,7 +133,6 @@ int StarRec_PAL_TimerStart(void *timer, int ms, void *call, void *arg, int *id);
 int StarRec_PAL_TimerStop(void *timer, int id);
 int ConfigMgr_GetValueString(void *mgr, const char *section, const char *key, const char **value,
     unsigned int *size);
-int DsrF_RegisterCallbackEx(int handle, int type, void *call, void *arg) __asm__("FUN_080b026c");
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
 int dynstring_init(struct DynString **s);

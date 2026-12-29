@@ -134,8 +134,8 @@ struct SrecRecord {
 };
 
 struct SrecSink {
-    void (*write)(int context, int type, struct SrecRecord *record, int user);
-    int user;
+    void (*write)(int context, int type, struct SrecRecord *record, void *user);
+    void *user;
     int context;
 };
 
@@ -170,13 +170,14 @@ struct Srec {
     int flags;
     char grammar[256];
     struct GrammarList *training;
-    int f532;
-    int f536;
-    int f540;
+    int utteranceLimit;
+    int simUtteranceLimit;
+    int sloppyReject;
     int f544;
     int f548;
     unsigned int charset;
-    int f556[2];
+    int spmId;
+    int hasSpmId;
     int f564;
     int f568;
     unsigned char *netData;
@@ -193,7 +194,7 @@ struct Srec {
     int f616;
     int f620;
     unsigned int f624;
-    int f628;
+    int recordUtterance;
     int f632;
     struct SegFrame *stored;
     short *samples;
@@ -203,8 +204,8 @@ struct Srec {
     struct Block *candidates;
     struct Block *results;
     struct Triples *triples;
-    int f668;
-    int f672;
+    int initialTimeout;
+    int maxUtteranceLen;
     int f676;
     struct SrecEvent event;
     struct SrecPcmFile *primaryFile;
@@ -232,25 +233,25 @@ struct Srec {
     short *codes;
     unsigned char *f1140;
     int profile;
-    int f1148;
-    int spellShort;
-    int quotes;
-    int spellUpper;
-    int nstates;
-    int f1168;
+    int ipa;
+    int spelledParts;
+    int spelledCased;
+    int spelledDigits;
+    int nbest;
+    int nbestAlternatives;
     int f1172;
     int nframes;
     struct SrecStrings *strings;
     int energy;
-    int f1188;
+    int disableAdaptation;
     int netFlags;
-    int f1196;
-    int f1200;
-    int trace;
-    const char *traceFile;
-    int f1212;
-    int f1216;
-    int f1220;
+    int trainingResult;
+    char *g2pConfig;
+    int g2pLogLevel;
+    const char *g2pLog;
+    int g2pNoEnroll;
+    int g2pMaxAlternatives;
+    int cleanSubset;
     int f1224[2];
 };
 
@@ -298,7 +299,7 @@ struct SrecFrames {
     int f24;
     int limit;
     int beam;
-    int f36;
+    int garbageFilter;
 };
 
 struct SrecTrace {
@@ -351,18 +352,18 @@ struct SrecPaths {
     int count;
     int *lengths;
     int **f8;
-    int **f12;
-    int **f16;
-    int **f20;
-    int **f24;
-    int **f28;
-    int **f32;
-    int *f36;
-    int *f40;
-    int f44[200];
-    int f844[100];
-    struct ConfValues f1244[200];
-    int **f4444;
+    int **words;
+    int **ids;
+    int **names;
+    int **begins;
+    int **ends;
+    int **scores;
+    int *costs;
+    int *values;
+    int confidences[200];
+    int inVoc[100];
+    struct ConfValues confValues[200];
+    int **links;
     int f4448;
 };
 
@@ -401,9 +402,9 @@ struct SrecPhon {
     struct SrecPaths paths;
     struct SrecFrames frames;
     int nstates;
-    int f4576;
+    int nbestAlternatives;
     int nlists;
-    int f4584;
+    int maxAlternatives;
     int nframes;
     struct SrecTrace trace;
     struct SrecHistory history;

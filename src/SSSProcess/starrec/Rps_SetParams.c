@@ -8,9 +8,6 @@ void *memset(void *p, int c, unsigned int size);
 int StarRec_PAL_strcspn(const char *s, const char *set);
 int dezstr2int(const char *text);
 unsigned int hexstr2uint(const char *text);
-int Rps_CopyText(void *value, const char *text, int len) __asm__("FUN_08104598");
-void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
-int Rps_SetParams(struct Rps *rps, const char *text) __asm__("FUN_08104c0c");
 
 int Rps_SetParams(struct Rps *rps, const char *text)
 {

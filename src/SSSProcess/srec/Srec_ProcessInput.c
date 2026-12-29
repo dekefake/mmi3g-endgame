@@ -91,7 +91,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
         }
         if (session->samples.print)
             session->samples.print(session->samples.context, session->samples.user, input, size, 2);
-        if (srec->f628) {
+        if (srec->recordUtterance) {
             int written;
             int room = session->pcm->size - DataBuf_GetCount(session->pcm);
 

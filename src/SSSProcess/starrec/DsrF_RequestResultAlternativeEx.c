@@ -1,40 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrSrec {
-    int f0[152];
-    int ready;
-};
-
-struct DsrTiming {
-    int f0[4];
-    unsigned int *lengths;
-    unsigned int **words;
-    int f24[6];
-    unsigned short *rejected;
-    unsigned short **confidences;
-};
-
-struct DsrState {
-    int f0[233];
-    unsigned short f932;
-    unsigned short nhyps;
-    int f936[6];
-    struct DsrTiming *timing;
-};
-
-#define STATE(handle) ((struct DsrState *)DSR_handles[handle])
-
-int Srec_IsAdapting(void *srec) __asm__("FUN_080b8d6c");
-int Srec_SetTrainingWord(void *srec, void *word) __asm__("FUN_080b8aa4");
-int Srec_Adapt(void *srec) __asm__("FUN_080b8ea4");
-int DsrF_RequestResultAlternativeEx(unsigned int handle, unsigned int index, unsigned int *count, unsigned int **words,
-    unsigned short **confidences, unsigned short *rejected) __asm__("FUN_080b1628");
-
 static inline int DsrF_Adapt(int handle)
 {
     int ret = DsrF_CheckState(handle, 4, DSR_END_STATES);
-    void *srec;
+    struct Srec *srec;
     int err;
 
     if (ret == 0) {
@@ -88,18 +58,18 @@ int DsrF_RequestResultAlternativeEx(unsigned int handle, unsigned int index, uns
         DsrF_ReportState(handle);
         return 2;
     }
-    if (index == 0 && STATE(handle)->nhyps != 0 && DSR_handles[handle]->state == 4) {
+    if (index == 0 && DSR_handles[handle]->event.count != 0 && DSR_handles[handle]->state == 4) {
         int ret = DsrF_Adapt(handle);
         if (ret != 0 && ret != 63)
             return ret;
     }
     DsrParam_MutexWait(DSR_handles[handle]->mutex);
-    if (((struct DsrSrec *)DSR_handles[handle]->srec)->ready == 1 && index < STATE(handle)->nhyps) {
-        struct DsrTiming *timing = STATE(handle)->timing;
-        *count = timing->lengths[index];
-        *words = timing->words[index];
-        *rejected = timing->rejected[index];
-        *confidences = timing->confidences[index];
+    if (DSR_handles[handle]->srec->f608 == 1 && index < DSR_handles[handle]->event.count) {
+        struct DsrLists *lists = DSR_handles[handle]->lists;
+        *count = lists->lengths[index];
+        *words = lists->words[index];
+        *rejected = lists->weights[index];
+        *confidences = lists->confidences[index];
     } else {
         *count = 0;
         *rejected = -1;

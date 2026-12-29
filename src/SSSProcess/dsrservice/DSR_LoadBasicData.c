@@ -7,11 +7,6 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strlen(const char *s);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-int DsrF_SetParams(int handle, const char *params) __asm__("FUN_080a99f8");
-int DsrF_LoadParams(int handle) __asm__("FUN_080aaf0c");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDSR_GetGrammarMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
     __asm__("FUN_080e6b40");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
@@ -54,7 +49,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
         return 3;
     }
-    err = DsrF_SetParam(dsr->handle, 0x101, path);
+    err = DsrF_SetStarRecParam(dsr->handle, 0x101, path);
     if (err != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
@@ -115,7 +110,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             }
         }
     }
-    err = DsrF_LoadParams(dsr->handle);
+    err = DsrF_LoadRecogParams(dsr->handle);
     if (err != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
@@ -129,7 +124,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             return 3;
         }
     }
-    if (DsrF_GetParam(dsr->handle, 0x201, &rate) != 0) {
+    if (DsrF_GetStarRecParam(dsr->handle, 0x201, &rate) != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
         StarRec_PAL_MutexSignal(dsr->audioLock);

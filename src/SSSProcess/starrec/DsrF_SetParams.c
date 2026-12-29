@@ -1,24 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int DsrParam_LoadConfig(void *param, void *config) __asm__("FUN_08104c0c");
 const char *DsrParam_GetF12(void *param) __asm__("FUN_0810466c");
-int DsrF_ApplyParams(int handle) __asm__("FUN_080a98b4");
-int DsrF_LoadConfig(int handle, void *config) __asm__("FUN_080a99f8");
 
-int DsrF_LoadConfig(int handle, void *config)
+int DsrF_SetParams(int handle, const char *params)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
     int err;
 
     if (ret == 0) {
         err = 0;
-        if (config == 0) {
+        if (params == 0) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: invalid pointer");
             ret = 21;
         }
         if (ret == 0)
-            err = DsrParam_LoadConfig(DSR_handles[handle]->param, config);
+            err = Rps_SetParams(DSR_handles[handle]->param, params);
         if (err != 0) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, DsrParam_GetF12(DSR_handles[handle]->param));
             if (err == -6)

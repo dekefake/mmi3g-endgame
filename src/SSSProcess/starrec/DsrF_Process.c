@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_ProcessData(void *srec, unsigned int state) __asm__("FUN_080b7474");
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-int DsrF_UpdateState(int handle) __asm__("FUN_080ae7e4");
-int DsrF_ProcessData(int handle) __asm__("FUN_080ae968");
-
-int DsrF_ProcessData(int handle)
+int DsrF_Process(int handle)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
     struct Dsr *dsr;

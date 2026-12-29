@@ -11,10 +11,6 @@ int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename,
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int RecogFile_Close(void **file) __asm__("FUN_080f2484");
 int RecogFile_OpenWrite(void **file, const char *name, void *router) __asm__("FUN_080f266c");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_GetStarRecStatus(int handle, u16 *state) __asm__("FUN_080aee18");
-int DsrF_StartRecog(int handle) __asm__("FUN_080ad090");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SSDsr *dsr) __asm__("FUN_080e946c");
 int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int init_timeout, int fin_timeout,
     int max_timeout, const char *file, int training) __asm__("FUN_080e8be8");
@@ -93,7 +89,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     }
     dsr->f16[3] = max_results;
     if (rules != 0) {
-        if (DsrF_SetParam(dsr->handle, 0x105, rules) != 0) {
+        if (DsrF_SetStarRecParam(dsr->handle, 0x105, rules) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
@@ -101,7 +97,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         }
     }
     if (init_timeout >= 0) {
-        if (DsrF_SetParam(dsr->handle, 0x107, init_timeout) != 0) {
+        if (DsrF_SetStarRecParam(dsr->handle, 0x107, init_timeout) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
@@ -109,7 +105,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         }
     }
     if (max_timeout >= 0) {
-        if (DsrF_SetParam(dsr->handle, 0x10b, max_timeout) != 0) {
+        if (DsrF_SetStarRecParam(dsr->handle, 0x10b, max_timeout) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             SS_FreePath(path);
@@ -118,7 +114,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
     }
     if (training == 0) {
         if (fin_timeout >= 0) {
-            if (DsrF_SetParam(dsr->handle, 0x108, fin_timeout) != 0) {
+            if (DsrF_SetStarRecParam(dsr->handle, 0x108, fin_timeout) != 0) {
                 if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                     CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
@@ -127,7 +123,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         }
     } else {
         if (fin_timeout >= 0) {
-            if (DsrF_SetParam(dsr->handle, 0x10d, fin_timeout) != 0) {
+            if (DsrF_SetStarRecParam(dsr->handle, 0x10d, fin_timeout) != 0) {
                 if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                     CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
@@ -156,7 +152,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
                     if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() failed", 0) != 1)
                         CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 }
-                if (DsrF_SetParam(dsr->handle, 0x113, path) != 0) {
+                if (DsrF_SetStarRecParam(dsr->handle, 0x113, path) != 0) {
                     if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                         CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                     SS_FreePath(path);
@@ -185,7 +181,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
                 CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         }
         if (dsr->f200[0] == 0) {
-            if (DsrF_SetParam(dsr->handle, 30000, 1) != 0) {
+            if (DsrF_SetStarRecParam(dsr->handle, 30000, 1) != 0) {
                 if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                     CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
                 return 3;
@@ -216,7 +212,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
         if ((vqv == 1) & (dsr->f200[0] == 1)) {
-            DsrF_SetParam(dsr->handle, 30000, 0);
+            DsrF_SetStarRecParam(dsr->handle, 30000, 0);
             dsr->f200[0] = 0;
         }
         return 3;
@@ -230,7 +226,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
             if ((vqv == 1) & (dsr->f200[0] == 1)) {
-                DsrF_SetParam(dsr->handle, 30000, 0);
+                DsrF_SetStarRecParam(dsr->handle, 30000, 0);
                 dsr->f200[0] = 0;
             }
             return 3;

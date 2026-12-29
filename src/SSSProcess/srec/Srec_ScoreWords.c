@@ -30,18 +30,18 @@ int Srec_ScoreWords(struct Srec *srec, int *scores, int *total, int nwords, int 
             k = 0;
             garbage = 1;
             while (garbage == 1 && srec->phon->paths.lengths[path] > k) {
-                garbage = Srec_IsGarbage(srec, srec->phon->paths.f16[path][k]);
+                garbage = Srec_IsGarbage(srec, srec->phon->paths.ids[path][k]);
                 k++;
             }
             k--;
             unused = 0;
-            text = Srec_GetWordText(srec, srec->phon->paths.f16[path][k]);
+            text = Srec_GetWordText(srec, srec->phon->paths.ids[path][k]);
             if (StarRec_PAL_strncmp(text, "@voice:+vt+[", 12) == 0) {
                 number = text + 12;
                 word = atoi(number);
                 word = word - first;
-                if (word >= 0 && word < nwords && scores[word] > srec->phon->paths.f40[path]) {
-                    scores[word] = srec->phon->paths.f40[path];
+                if (word >= 0 && word < nwords && scores[word] > srec->phon->paths.values[path]) {
+                    scores[word] = srec->phon->paths.values[path];
                     if (scores[word] < best)
                         best = scores[word];
                 }

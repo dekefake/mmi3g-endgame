@@ -12,8 +12,6 @@ int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_remove(const char *name);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DsrF_GetTrainingParams(int handle, int user, unsigned int *size, void **data) __asm__("FUN_080b19a0");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_GetTrainingParams(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ed298");
 
 static inline int SSDsr_GetTrainingParams(struct SSDsr *dsr, int user, const char *file)

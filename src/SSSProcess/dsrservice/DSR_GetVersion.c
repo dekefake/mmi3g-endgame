@@ -2,9 +2,6 @@
 #include "dsrservice.h"
 
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DsrF_Initialize(void) __asm__("FUN_080ac104");
-int DsrF_Abort(int handle) __asm__("FUN_080afa84");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
 int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
@@ -61,7 +58,7 @@ static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char
                 internStarRec_PAL_free(value);
                 value = 0;
             }
-            if (DsrF_Abort(dsr->handle) != 0) {
+            if (DsrF_Finish(dsr->handle) != 0) {
                 if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                     CDispatcher_SendError2Router(dsr->router,
                         "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");

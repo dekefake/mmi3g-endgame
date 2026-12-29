@@ -1,133 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrEvent {
-    unsigned short type;
-    unsigned short count;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-};
-
-struct DsrListInfo {
-    int index;
-    char skipped;
-    char shortened;
-};
-
-struct DsrLists {
-    int count;
-    int max;
-    int f8;
-    int f12;
-    int *lengths;
-    int **words;
-    int **ids;
-    int **names;
-    int **begins;
-    int **ends;
-    int **scores;
-    int *values;
-    short *weights;
-    short **labels;
-    short *phones;
-    int f60;
-    int f64;
-    int f68;
-    struct DsrListInfo *infos;
-};
-
-struct DsrNode {
-    int f0[4];
-};
-
-struct SrecAlternatives {
-    int count;
-    int *lengths;
-    int f8;
-    int **words;
-    int **ids;
-    int **names;
-    int **begins;
-    int **ends;
-    int **scores;
-    int *costs;
-    int *values;
-    int labels[200];
-    int phones[100];
-    struct DsrNode nodes[200];
-    int **links;
-};
-
-struct SrecResult {
-    int state;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    struct SrecAlternatives *alternatives;
-};
-
-struct SrecData {
-    int f0[1142];
-    int allWords;
-    int f4572[3];
-    int maxResults;
-};
-
-struct SrecInput {
-    int f0[62];
-    struct SrecData *data;
-    int f252[78];
-    int stage;
-};
-
-struct DsrConfig {
-    int f0[266];
-    int vad;
-    int f1068[207];
-    int loopLimit;
-    unsigned int loopSpeed;
-};
-
-struct DsrState {
-    int state;
-    char message[516];
-    int f520;
-    struct DsrConfig *config;
-    struct SrecInput *srec;
-    int f532[100];
-    struct DsrEvent event;
-    struct DsrLists *lists;
-    int f964[15];
-    int f1024;
-    int f1028;
-    int (*bestCall)(int a, int b, void *nodes, int count, int kind);
-    int f1036;
-    int f1040;
-    int (*nextCall)(int a, int b, void *nodes, int count, int kind);
-    int f1048;
-    int f1052;
-    int (*emptyCall)(int a, int b, void *nodes, int count, int kind);
-};
-
-extern struct DsrState *DSR_states[] __asm__("DSR_handles");
-
 void *StarRec_PAL_memset(void *p, int c, int size);
-struct SrecResult *Srec_GetResult(struct SrecInput *srec) __asm__("FUN_080beca8");
-unsigned int Srec_GetFrameStep(struct SrecInput *srec) __asm__("FUN_080c0f16");
-int Srec_IsGarbage(struct SrecInput *srec, int word) __asm__("FUN_080bffd8");
-int Srec_GetWordType(struct SrecInput *srec, int word) __asm__("FUN_080c0034");
-int DsrLists_Free(struct DsrState *dsr, int all) __asm__("FUN_080abb38");
-int DsrLists_Create(struct DsrState *dsr, int count, int max, int all) __asm__("FUN_080abcd4");
-int IdNames_Get(struct DsrLists *lists, int id, int *name) __asm__("FUN_080ada44");
-int DsrF_GetEvent(int handle, struct DsrEvent **event) __asm__("FUN_080adb3c");
 
-static inline int DsrLists_Resize(struct DsrState *dsr, int count)
+static inline int DsrLists_Resize(struct Dsr *dsr, int count)
 {
     struct DsrLists *lists;
     int ret = 5;
@@ -142,7 +18,7 @@ static inline int DsrLists_Resize(struct DsrState *dsr, int count)
     return ret;
 }
 
-static inline void DsrLists_Reset(struct DsrState *dsr)
+static inline void DsrLists_Reset(struct Dsr *dsr)
 {
     struct DsrLists *lists = dsr->lists;
     int count = lists->count;
@@ -152,11 +28,11 @@ static inline void DsrLists_Reset(struct DsrState *dsr)
         lists->lengths[i] = 0;
 }
 
-static inline int Srec_GetIdleState(struct SrecInput *srec)
+static inline int Srec_GetIdleState(struct Srec *srec)
 {
-    if (srec->stage == 0)
+    if (srec->f564 == 0)
         return 14;
-    if (srec->stage == 1)
+    if (srec->f564 == 1)
         return 11;
     return 13;
 }
@@ -164,7 +40,7 @@ static inline int Srec_GetIdleState(struct SrecInput *srec)
 int DsrF_GetEvent(int handle, struct DsrEvent **event)
 {
     int nodes[100];
-    struct SrecResult *result;
+    struct SrecEvent *result;
     struct DsrEvent *ev;
     struct DsrLists *lists;
     int allWords;
@@ -181,41 +57,41 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
     unsigned int m;
     int ret;
 
-    if ((unsigned int)handle > 63 || DSR_states[handle] == 0) {
+    if ((unsigned int)handle > 63 || DSR_handles[handle] == 0) {
         if (event != 0)
             *event = 0;
         return 1;
     }
     if (event == 0) {
-        StarRec_PAL_strcpy(DSR_states[handle]->message, "error: no valid DSRT_EVENT_STRUCT pointer");
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no valid DSRT_EVENT_STRUCT pointer");
         return 21;
     }
     *event = 0;
-    if (DSR_states[handle]->state == 1 || DSR_states[handle]->state == 2 || DSR_states[handle]->state == 3) {
+    if (DSR_handles[handle]->state == 1 || DSR_handles[handle]->state == 2 || DSR_handles[handle]->state == 3) {
         DsrF_ReportState(handle);
         return 2;
     }
-    if (DSR_states[handle]->config->loopLimit >= 0 && DSR_states[handle]->config->loopSpeed > 12285) {
-        StarRec_PAL_strcpy(DSR_states[handle]->message, "invalid parameter range 'DsrP_SpellLoopThreshold'");
+    if (DSR_handles[handle]->config->loopMode >= 0 && DSR_handles[handle]->config->loopThreshold > 12285) {
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parameter range 'DsrP_SpellLoopThreshold'");
         return 21;
     }
-    result = Srec_GetResult(DSR_states[handle]->srec);
-    ev = &DSR_states[handle]->event;
-    lists = DSR_states[handle]->lists;
-    switch (result->state) {
+    result = Srec_GetResult(DSR_handles[handle]->srec);
+    ev = &DSR_handles[handle]->event;
+    lists = DSR_handles[handle]->lists;
+    switch (result->type) {
     case 3:
         ev->type = 8;
-        if (DSR_states[handle]->state == 5) {
-            DSR_states[handle]->state = 4;
+        if (DSR_handles[handle]->state == 5) {
+            DSR_handles[handle]->state = 4;
         } else {
-            DSR_states[handle]->state = Srec_GetIdleState(DSR_states[handle]->srec);
+            DSR_handles[handle]->state = Srec_GetIdleState(DSR_handles[handle]->srec);
         }
         break;
     case 0:
         ev->type = 0;
         break;
     case 5:
-        if (DSR_states[handle]->config->vad != 0) {
+        if (DSR_handles[handle]->config->confirmSpeech != 0) {
             ev->type = 11;
             break;
         }
@@ -225,90 +101,90 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
     case 2:
     case 4:
         StarRec_PAL_memset(ev, 0, sizeof(*ev));
-        max = DSR_states[handle]->srec->data->maxResults;
+        max = DSR_handles[handle]->srec->phon->maxAlternatives;
         if (max == 0 || lists->count == max) {
-            if (max == 0 && lists->count < result->alternatives->count)
-                max = result->alternatives->count;
+            if (max == 0 && lists->count < result->paths->count)
+                max = result->paths->count;
             else
                 max = 0;
         }
         if (max != 0) {
-            ret = DsrLists_Resize(DSR_states[handle], max);
+            ret = DsrLists_Resize(DSR_handles[handle], max);
             if (ret != 0) {
-                StarRec_PAL_strcpy(DSR_states[handle]->message, "error: not enough memory available");
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory available");
                 return ret;
             }
         }
         max = lists->count;
-        DsrLists_Reset(DSR_states[handle]);
+        DsrLists_Reset(DSR_handles[handle]);
         for (i = 0; i < max; i++) {
             lists->weights[i] = -1;
             lists->values[i] = 0xffff;
             for (m = 0; m < 100; m++)
-                lists->labels[i][m] = -1;
+                lists->confidences[i][m] = -1;
         }
         for (m = 0; m < 100; m++)
-            lists->phones[m] = -1;
+            lists->inVoc[m] = -1;
         count = 0;
-        allWords = DSR_states[handle]->srec->data->allWords;
-        step = Srec_GetFrameStep(DSR_states[handle]->srec);
-        loopLimit = DSR_states[handle]->config->loopLimit;
+        allWords = DSR_handles[handle]->srec->phon->frames.garbageFilter;
+        step = Srec_GetFrameStep(DSR_handles[handle]->srec);
+        loopLimit = DSR_handles[handle]->config->loopMode;
         prev = 0;
         last = 0;
-        for (i = 0; i < result->alternatives->count; i++) {
-            if (result->alternatives->costs[i] <= 28293)
-                lists->weights[count] = 900 - result->alternatives->costs[i] * 31809 / 1000000;
+        for (i = 0; i < result->paths->count; i++) {
+            if (result->paths->costs[i] <= 28293)
+                lists->weights[count] = 900 - result->paths->costs[i] * 31809 / 1000000;
             else
                 lists->weights[count] = -1;
-            lists->values[count] = result->alternatives->values[i];
-            pos = result->alternatives->lengths[i] - 1;
+            lists->values[count] = result->paths->values[i];
+            pos = result->paths->lengths[i] - 1;
             n = 0;
             lists->infos[count].index = i;
             lists->infos[count].skipped = 0;
             lists->infos[count].shortened = 0;
-            for (j = 0; j < result->alternatives->lengths[i]; j++, pos--) {
+            for (j = 0; j < result->paths->lengths[i]; j++, pos--) {
                 int word;
                 int name;
                 int id;
                 int link;
                 int err;
 
-                word = result->alternatives->words[i][pos];
-                name = result->alternatives->names[i][pos];
-                id = result->alternatives->ids[i][pos];
-                link = result->alternatives->links[i][pos];
+                word = result->paths->words[i][pos];
+                name = result->paths->names[i][pos];
+                id = result->paths->ids[i][pos];
+                link = result->paths->links[i][pos];
                 if (link > last)
                     last = link;
-                if (!Srec_IsGarbage(DSR_states[handle]->srec, word) || !allWords) {
+                if (!Srec_IsGarbage(DSR_handles[handle]->srec, word) || !allWords) {
                     lists->words[count][n] = id;
                     lists->ids[count][n] = word;
                     err = IdNames_Get(lists, name, &lists->names[count][n]);
                     if (err != 0)
                         return err;
-                    lists->begins[count][n] = result->alternatives->begins[i][pos] * step;
-                    lists->ends[count][n] = result->alternatives->ends[i][pos] * step;
-                    lists->scores[count][n] = result->alternatives->scores[i][pos];
+                    lists->begins[count][n] = result->paths->begins[i][pos] * step;
+                    lists->ends[count][n] = result->paths->ends[i][pos] * step;
+                    lists->scores[count][n] = result->paths->scores[i][pos];
                     if (i == 0) {
-                        lists->labels[count][n] = result->alternatives->labels[pos];
-                        lists->phones[n] = result->alternatives->phones[pos];
+                        lists->confidences[count][n] = result->paths->confidences[pos];
+                        lists->inVoc[n] = result->paths->inVoc[pos];
                         nodes[n] = pos;
                     } else {
                         if (link > prev)
                             nodes[n] = link;
                         else
                             nodes[n] = -1;
-                        lists->labels[count][n] = result->alternatives->labels[link];
+                        lists->confidences[count][n] = result->paths->confidences[link];
                     }
                     n++;
                     if (n >= 100)
                         break;
-                } else if (Srec_GetWordType(DSR_states[handle]->srec, word) == 2) {
+                } else if (Srec_GetWordType(DSR_handles[handle]->srec, word) == 2) {
                     lists->infos[count].skipped = 1;
                 }
             }
             if (loopLimit >= 0) {
-                struct SrecInput *srec = DSR_states[handle]->srec;
-                int speed = DSR_states[handle]->config->loopSpeed;
+                struct Srec *srec = DSR_handles[handle]->srec;
+                int speed = DSR_handles[handle]->config->loopThreshold;
                 int k;
                 int p;
                 int loops;
@@ -352,19 +228,19 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
                             lists->ends[count][start] = lists->ends[count][k];
                             lists->scores[count][start] = lists->scores[count][k];
                             nodes[start] = nodes[k];
-                            lists->labels[count][start] = lists->labels[count][k];
+                            lists->confidences[count][start] = lists->confidences[count][k];
                             if (count == 0)
-                                lists->phones[start] = lists->phones[k];
+                                lists->inVoc[start] = lists->inVoc[k];
                         }
                         n = start;
                     }
                 }
             }
             lists->lengths[count] = n;
-            if (i == 0 && DSR_states[handle]->bestCall != 0) {
+            if (i == 0 && DSR_handles[handle]->best.print != 0) {
                 for (j = 0; j < n; j++)
-                    DSR_states[handle]->bestCall(DSR_states[handle]->f1024, DSR_states[handle]->f1028,
-                        &result->alternatives->nodes[nodes[j]], 1, 11);
+                    DSR_handles[handle]->best.print(DSR_handles[handle]->best.context, DSR_handles[handle]->best.user,
+                        &result->paths->confValues[nodes[j]], 1, 11);
             }
             if (count == 0 || n > 0) {
                 int same;
@@ -392,12 +268,12 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
                 if (count > 1 && !same) {
                     for (j = 0; j < n; j++) {
                         if (nodes[j] == -1) {
-                            if (DSR_states[handle]->emptyCall != 0)
-                                DSR_states[handle]->emptyCall(DSR_states[handle]->f1048, count - 2, nodes, 1, 11);
+                            if (DSR_handles[handle]->empty.print != 0)
+                                DSR_handles[handle]->empty.print(DSR_handles[handle]->empty.context, count - 2, (struct ConfValues *)nodes, 1, 11);
                         } else {
-                            if (DSR_states[handle]->nextCall != 0)
-                                DSR_states[handle]->nextCall(DSR_states[handle]->f1036, count - 2,
-                                    &result->alternatives->nodes[nodes[j]], 1, 11);
+                            if (DSR_handles[handle]->next.print != 0)
+                                DSR_handles[handle]->next.print(DSR_handles[handle]->next.context, count - 2,
+                                    &result->paths->confValues[nodes[j]], 1, 11);
                         }
                     }
                 }
@@ -409,26 +285,26 @@ int DsrF_GetEvent(int handle, struct DsrEvent **event)
         if (count == 1 && lists->lengths[0] == 0)
             count = 0;
         ev->count = count;
-        ev->f4 = result->f4;
-        ev->f8 = result->f8;
-        ev->f12 = result->f16;
-        ev->f16 = result->f20;
-        ev->f20 = result->f12;
+        ev->begin = result->begin;
+        ev->end = result->end;
+        ev->snr = result->snr;
+        ev->threshold = result->threshold;
+        ev->paths = result->count;
         ev->f24 = 174;
-        if (DSR_states[handle]->state == 5) {
+        if (DSR_handles[handle]->state == 5) {
             ev->type = 2;
-            DSR_states[handle]->state = 4;
-        } else if (DSR_states[handle]->state == 10 || DSR_states[handle]->state == 12) {
+            DSR_handles[handle]->state = 4;
+        } else if (DSR_handles[handle]->state == 10 || DSR_handles[handle]->state == 12) {
             ev->type = 7;
-            DSR_states[handle]->state = DSR_states[handle]->srec->stage == 1 ? 11 : 13;
+            DSR_handles[handle]->state = DSR_handles[handle]->srec->f564 == 1 ? 11 : 13;
         }
-        if (result->state == 4)
+        if (result->type == 4)
             ev->type = 9;
         break;
     default:
-        StarRec_PAL_strcpy(DSR_states[handle]->message, "invalid speech activity state");
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid speech activity state");
         return 21;
     }
-    *event = &DSR_states[handle]->event;
+    *event = &DSR_handles[handle]->event;
     return 0;
 }

@@ -4,9 +4,6 @@
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_LoadUserDictionaries(int handle) __asm__("FUN_080b1b94");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrMessage *msg, const char *name, char ***list)
     __asm__("FUN_080e6844");
 int DSR_LoadPhonetics(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ec9e0");
@@ -64,7 +61,7 @@ static inline int SSDsr_LoadPhonetics(struct SSDsr *dsr, char **list)
                 name = empty;
             }
             if (ret != 3) {
-                if (DsrF_SetParam(dsr->handle, 0x115, index, name) != 0) {
+                if (DsrF_SetStarRecParam(dsr->handle, 0x115, index, name) != 0) {
                     if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                         CDispatcher_SendError2Router(dsr->router,
                             "DSR_LoadPhonetics: SSDsr_LoadPhonetics(), DsrF_SetStarRecParam(), SSDsr_SetErrorMsg() "

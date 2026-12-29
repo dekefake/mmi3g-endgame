@@ -3,7 +3,6 @@
 
 int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 void SSDSR_SendDebugRecording(int handle, int type, void *result, struct SSDsr *dsr) __asm__("FUN_080eff84");
 int DSR_SetDebugRecording(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080efda8");
 

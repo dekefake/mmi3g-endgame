@@ -9,8 +9,6 @@ int StarRec_PAL_fwrite(const void *data, int size, int count, void *file);
 int StarRec_PAL_fclose(void *file);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DsrF_GetAdaptiveParams(int handle, void *params) __asm__("FUN_080aba54");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_GetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ec51c");
 
 static inline int SSDsr_GetSpeakerParams(struct SSDsr *dsr, const char *name)
@@ -38,7 +36,7 @@ static inline int SSDsr_GetSpeakerParams(struct SSDsr *dsr, const char *name)
             SS_FreePath(path);
             return 3;
         }
-        err = DsrF_GetAdaptiveParams(dsr->handle, params);
+        err = DsrF_GetSpeakerParams(dsr->handle, params);
         if (err != 0) {
             internStarRec_PAL_free(params);
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)

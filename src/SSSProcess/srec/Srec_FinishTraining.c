@@ -71,13 +71,13 @@ int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int
     training->head = utterance;
     srec->phon->decoder->useRules = 0;
     if (!error) {
-        first = GrammarList_Select(srec->training, rule, srec->f540, srec->f536, srec->f532, 1);
-        if (first && !srec->f540) {
+        first = GrammarList_Select(srec->training, rule, srec->sloppyReject, srec->simUtteranceLimit, srec->utteranceLimit, 1);
+        if (first && !srec->sloppyReject) {
             first = failed;
             *value = training->head->f36;
         }
         GrammarList_SetRule(srec->training, rule);
-        second = GrammarList_Select(srec->training, rule, srec->f540, srec->f536, srec->f532, 0);
+        second = GrammarList_Select(srec->training, rule, srec->sloppyReject, srec->simUtteranceLimit, srec->utteranceLimit, 0);
         if (training->nresults <= 1) {
             if (failed == first)
                 return failed;

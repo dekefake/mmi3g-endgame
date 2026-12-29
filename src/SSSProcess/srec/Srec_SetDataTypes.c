@@ -3,7 +3,7 @@
 
 void Srec_SetStateCount(struct Srec *srec, int nstates)
 {
-    srec->nstates = nstates;
+    srec->nbest = nstates;
 }
 
 void Srec_SetMaxFrames(struct Srec *srec, int nframes)

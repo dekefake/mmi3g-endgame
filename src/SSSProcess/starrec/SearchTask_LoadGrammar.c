@@ -4,7 +4,7 @@
 void *internStarRec_PAL_malloc(int size);
 
 int SearchTask_LoadGrammar(int *data, int size, struct SearchTask *task, void *f136, const int f140,
-                           const char *(*text)(void *srec, int index), void *srec)
+                           const char *(*text)(struct Srec *srec, int index), struct Srec *srec)
 {
     struct GrammarInfo *info = internStarRec_PAL_malloc(sizeof(struct GrammarInfo));
     int error;
@@ -19,9 +19,9 @@ int SearchTask_LoadGrammar(int *data, int size, struct SearchTask *task, void *f
     nactions = *--data;
     nrules = *--data;
     info->nrules = *--data;
-    info->f20[2] = *--data;
-    info->f20[1] = *--data;
-    info->f20[0] = *--data;
+    info->f28 = *--data;
+    info->f24 = *--data;
+    info->f20 = *--data;
     info->nsymbols = *--data;
     info->f12 = *--data;
     info->f8 = *--data;

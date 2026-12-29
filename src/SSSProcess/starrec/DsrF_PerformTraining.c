@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_SetTrainingWord(void *srec, void *word) __asm__("FUN_080b8aa4");
-int DsrF_SetTrainingWord(int handle, void *word) __asm__("FUN_080b1824");
-
-int DsrF_SetTrainingWord(int handle, void *word)
+int DsrF_PerformTraining(int handle, int word)
 {
     int ret = DsrF_CheckState(handle, 4, 5, DSR_END_STATES);
     int err;

@@ -53,9 +53,9 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
     trace->f0[0] = 0;
     paths->count = 0;
     for (i = 0; i < 200; i++)
-        paths->f44[i] = 0xffff;
+        paths->confidences[i] = 0xffff;
     for (k = 0; k < 100; k++)
-        paths->f844[k] = 0xffff;
+        paths->inVoc[k] = 0xffff;
     StarRec_PAL_memset(phon->history.f28, 0, phon->net->search->nodes[1].arcs + 1);
     Srec_MarkSymbol(phon, phon->history.f28, 1, 0, -1);
     for (j = 0; j < phon->net->search->nodes[1].arcs + 1; j++) {

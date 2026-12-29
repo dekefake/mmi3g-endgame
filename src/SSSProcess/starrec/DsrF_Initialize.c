@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
+#include "lexfind.h"
+#include "searchtask.h"
 
 void *memcpy(void *dest, const void *src, unsigned int n);
 
@@ -7,125 +9,14 @@ struct ParamName {
     char text[12];
 } __attribute__((aligned(4)));
 
-struct DsrConfig {
-    char baseDir[257];
-    char basicConfig[257];
-    char appConfig[257];
-    char recMode[257];
-    int continuous;
-    int f1032;
-    int wordPause;
-    int phrasePause;
-    int phraseProlong;
-    int recordPrompt;
-    int recordUtterance;
-    int maxWordLen;
-    int sensitivity;
-    int confirmSpeech;
-    int echoCancel;
-    int sampleRate;
-    int subset;
-    char primarySignal[257];
-    char referenceSignal[257];
-    char clearedSignal[257];
-    int garbageFilter;
-    int spelledParts;
-    int spelledCased;
-    int spelledDigits;
-    int maxUtteranceLen;
-    int initialTimeout;
-    int keepVoice;
-    int keepText;
-    int model;
-    int modelType;
-    int modelValue;
-    int loopMode;
-    int loopThreshold;
-    int call;
-    int input;
-    int arg;
-    int last;
-    int f1920;
-    char parserString[260];
-    int parserTest;
-    int parserAmbiguity;
-    int f2192;
-    int f2196;
-    int f2200;
-    int nbest;
-    int maxAlternatives;
-    int maxFrames;
-    int recordVqv;
-    int processVqv;
-    int ipa;
-    int f2228;
-    char noiseReduction[257];
-    char text[257];
-    char license[257];
-    char letters[257];
-    int utteranceLimit;
-    int simUtteranceLimit;
-    int sloppyReject;
-    int f3272;
-    int computePitch;
-    int startDelay;
-    int disableAdaptation;
-    int listEnrollment;
-    int nbestAlternatives;
-    char language[256];
-    int volumeScale;
-    char encoding[32];
-    char ignoreStrings[257];
-    char g2pConfig[259];
-    int g2pLogLevel;
-    char g2pLog[260];
-    int g2pNoEnroll;
-    int g2pMaxAlternatives;
-    char g2pLanguage[260];
-    int resetAcoustic;
-    char grammarFont[256];
-    int trainingResult;
-    int pruningThreshold;
-    int extendSegmentation;
-    int forceSegmentation;
-    int cleanSubset;
-    int readAtOnce;
-};
-
-struct SrecPrompts {
-    int f0[2];
-    int volumes[32];
-};
-
-struct Srec {
-    int f0[271];
-    struct SrecPrompts *prompts;
-};
-
 long long Tts_memory;
 int DSR_initialized = 0;
 char DSR_license[256] = "";
 char DSR_dslk[257] = "";
 int DSR_noiseReduction = 0;
 
-void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-void DsrParam_InitMutex(void) __asm__("FUN_08105230");
-void DsrParam_Lock(void) __asm__("FUN_08105284");
-void DsrParam_Unlock(void) __asm__("FUN_081052a0");
 long long Tts_GetMemSize(void) __asm__("FUN_080cd2bc");
 const char *TtsUtil_1796(void) __asm__("FUN_080cd344");
-void StarRecSession_Close(void *session) __asm__("FUN_080a90d0");
-int DsrParam_ParseContinuous(const char *text) __asm__("FUN_080aa388");
-int Rps_Alloc(void **handle) __asm__("FUN_081044e8");
-int Rps_DeclareParameter(void *rps, const char *name, int id, unsigned int type, void *value)
-    __asm__("FUN_08105054");
-int Rps_SetText(void *rps, int id, const char *text) __asm__("FUN_08104608");
-int Srec_Create(void **handle) __asm__("FUN_080b4d24");
-int DsrLists_Create(struct Dsr *dsr, unsigned int count, unsigned int max, int all) __asm__("FUN_080abcd4");
-int SearchTask_Create(void **task, int count) __asm__("FUN_080b2140");
-void *StarRecMutex_CreateIn(void *mem, int size) __asm__("FUN_081052bc");
-void DsrF_FreeBuffers(int handle) __asm__("FUN_080abf04");
-int DsrF_Initialize(void) __asm__("FUN_080ac104");
 
 int DsrF_Initialize(void)
 {
@@ -163,7 +54,7 @@ int DsrF_Initialize(void)
                     dsr->state = 1;
                     dsr->message[0] = 0;
                     DSR_handles[i] = dsr;
-                    dsr->mode = 0;
+                    dsr->wildcard = 0;
                     StarRecSession_Close(dsr);
                 }
                 break;
@@ -172,7 +63,7 @@ int DsrF_Initialize(void)
     }
     if (handle != -1) {
         struct DsrConfig *config = internStarRec_PAL_calloc(sizeof(struct DsrConfig), 1);
-        void **param = &dsr->param;
+        struct Rps **param = &dsr->param;
 
         dsr->config = config;
         if (config != 0) {
@@ -232,7 +123,7 @@ int DsrF_Initialize(void)
             StarRec_PAL_strcpy(config->noiseReduction, "default");
             StarRec_PAL_strcpy(config->text, empty);
             StarRec_PAL_strcpy(config->license, DSR_license);
-            StarRec_PAL_strcpy(config->letters, "@  !@");
+            StarRec_PAL_strcpy(config->currentLicense, "@  !@");
             config->sloppyReject = 0;
             config->simUtteranceLimit = 200;
             config->utteranceLimit = 500;
@@ -520,7 +411,7 @@ int DsrF_Initialize(void)
 
                         int2dezstr(k, name.text + 9 + (k < 10));
                         error = Rps_DeclareParameter(*param, name.text, id, 0x10000007,
-                                                     &((struct Srec *)dsr->srec)->prompts->volumes[k]);
+                                                     &dsr->srec->find->slots[k]);
                         if (error == 0)
                             error = Rps_SetText(*param, id, empty);
                     }
@@ -533,7 +424,7 @@ int DsrF_Initialize(void)
                         if (error == 0) {
                             ret = SearchTask_Create(&dsr->search, config->nbest);
                             if (ret == 0) {
-                                dsr->mutex = StarRecMutex_CreateIn(dsr->f1072, 256);
+                                dsr->mutex = StarRecMutex_CreateIn(dsr->mutexData, 256);
                                 if (dsr->mutex == 0)
                                     ret = 9;
                                 if (ret == 0)

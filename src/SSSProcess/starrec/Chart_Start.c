@@ -4,7 +4,7 @@
 extern int chartRule_once;
 
 void Chart_Start(struct Chart *chart, struct GrammarInfo *info, void *f136, int f140,
-                 const char *(*text)(void *srec, int index), void *srec)
+                 const char *(*text)(struct Srec *srec, int index), struct Srec *srec)
 {
     if (chart->info != 0) {
         do {

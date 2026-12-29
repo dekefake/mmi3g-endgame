@@ -28,7 +28,7 @@ void Srec_FreeParams(struct Srec *srec)
     FrameScore_Free(&srec->frameScore);
     StarRecFront_Free(&srec->params);
     ident_free(srec->ident);
-    srec->f1220 = 0;
+    srec->cleanSubset = 0;
 }
 
 void Srec_DeleteIdents(void *ident)

@@ -1,4 +1,5 @@
 #include "starrecdata.h"
+#include "rps.h"
 
 enum StarRecError {
     STARREC_OK = 0,
@@ -37,21 +38,6 @@ struct StarRecSpan {
 struct StarRecSpans {
     int f0;
     unsigned short *spans;
-};
-
-struct RpsItem {
-    char *name;
-    int id;
-    int type;
-    void **value;
-    int f16;
-};
-
-struct Rps {
-    struct RpsItem *items;
-    int count;
-    int f8;
-    void *buf;
 };
 
 extern const short *_Ctype;
@@ -95,12 +81,5 @@ void StarRecCodes_Swap(short *codes, int a, int b, int count) __asm__("FUN_08101
 int StarRecNodes_GetLength(int node, struct StarRecNode *nodes, char *marks, short *syms, struct StarRecSpans *spans)
     __asm__("FUN_081027fc");
 void StarRecDict_Free(struct StarRecDict **handle) __asm__("FUN_08103db0");
-int Rps_IsName(const char *name) __asm__("FUN_08104328");
-int Rps_IsId(int id) __asm__("FUN_08104370");
-int Rps_SameName(const char *a, const char *b) __asm__("FUN_08104388");
-struct RpsItem *Rps_Find(struct Rps *rps, const char *name, int id) __asm__("FUN_081043d8");
-void Rps_Free(struct Rps **handle) __asm__("FUN_08104460");
-int Rps_Alloc(struct Rps **handle) __asm__("FUN_081044e8");
-int Rps_IsSpace(char c) __asm__("FUN_08104560");
 
 #define STARREC_FREE(p) (internStarRec_PAL_free(p), (p) = 0)

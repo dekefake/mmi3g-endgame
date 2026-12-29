@@ -1,3 +1,5 @@
+#include "../starrec/dsrf.h"
+
 struct GCFStruct {
     int type;
 };
@@ -66,9 +68,7 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_MutexWait(void *m);
 int StarRec_PAL_MutexSignal(void *m);
 int SSDsr_SetErrorMsg(void *dsr, const char *prefix, const char *msg) __asm__("FUN_080e6480");
-void *SSDsr_GetF12(void *dsr) __asm__("FUN_080e6468");
-const char *DSR_GetErrorText(void *handle) __asm__("FUN_080aee48");
-int DSR_GetParam(void *handle, int id, ...) __asm__("FUN_080aacb0");
+int SSDsr_GetHandle(void *dsr) __asm__("FUN_080e6468");
 int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename) __asm__("FUN_080655f4");
 const char *GetPatternNrList(struct SSDsrEnroll *enroll, const char *rulename, int *count, int **list)
     __asm__("FUN_08065f90");

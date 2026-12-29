@@ -3,44 +3,10 @@
 
 #include <stdarg.h>
 
-struct DsrConfig {
-    int f0[818];
-    int identValue;
-};
-
-struct Srec {
-    int f0[138];
-    int id;
-    int spmIds;
-    int nspmIds;
-    int f564[9];
-    void *ident;
-};
-
 void *memset(void *p, int c, unsigned int size);
 int ident_get(void *ident, const char *name, void *value, int *size);
-int Rps_GetType(void *param, int no) __asm__("FUN_08105208");
-void *Rps_GetValue(void *param, int no) __asm__("FUN_081045e4");
 int DsrParam_IsIndex(int index) __asm__("FUN_080a9b38");
-void DsrF_ReportParam(int handle, int param, const char *text) __asm__("FUN_080a9100");
 void Text_Join(char *text, unsigned int size, const char *part, ...) __asm__("FUN_080aa430");
-int DsrParam_ScanValues(int handle, int no, ...) __asm__("FUN_080aadb8");
-int DsrParam_ParseContinuous(const char *text) __asm__("FUN_080aa388");
-int Srec_GetWordCount(struct Srec *srec) __asm__("FUN_080bf4e0");
-int Srec_GetSubsetMax(struct Srec *srec) __asm__("FUN_080bf6dc");
-void *Srec_GetRuleNames(struct Srec *srec) __asm__("FUN_080bf708");
-void **Srec_GetLanguage(struct Srec *srec) __asm__("FUN_080bf79c");
-int Srec_GetVoiceRuleCount(struct Srec *srec) __asm__("FUN_080bf988");
-int Srec_GetTextRuleCount(struct Srec *srec) __asm__("FUN_080bf9c4");
-void *Srec_GetVoiceRuleNames(struct Srec *srec) __asm__("FUN_080bfa10");
-void *Srec_GetTextRuleNames(struct Srec *srec) __asm__("FUN_080bfaf0");
-int Srec_GetPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bfb9c");
-int Srec_GetEnrolledPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bfd5c");
-int Srec_GetAvailablePattern(struct Srec *srec, const char *name) __asm__("FUN_080bfd88");
-int Srec_GetEnrolledPatternList(struct Srec *srec, const char *name, void **list, int *count) __asm__("FUN_080bfe90");
-const char *Srec_GetErrorText(struct Srec *srec) __asm__("FUN_080bffb8");
-int Srec_GetTiming(struct Srec *srec) __asm__("FUN_080c12b4");
-int DsrParam_ScanValuesV(int handle, int no, va_list args) __asm__("FUN_080aa4e4");
 
 static inline int getCount(struct Srec *srec, int no, const char *name, char *text, unsigned int size, int *count)
 {
@@ -80,10 +46,10 @@ static inline int getCount(struct Srec *srec, int no, const char *name, char *te
     return ret;
 }
 
-static inline int getPatterns(struct Srec *srec, const char *name, char *text, unsigned int size, int *count, void **list)
+static inline int getPatterns(struct Srec *srec, const char *name, char *text, unsigned int size, int *count, int **list)
 {
     int n = 0;
-    void *found = 0;
+    int *found = 0;
     int err = Srec_GetEnrolledPatternList(srec, name, &found, &n);
 
     if (err == 0) {
@@ -105,12 +71,12 @@ static inline int getIds(struct Srec *srec, int no, char *text, unsigned int siz
 
     switch (no) {
     case 523:
-        n = srec->nspmIds;
-        ids = &srec->spmIds;
+        n = srec->hasSpmId;
+        ids = &srec->spmId;
         break;
     case 512:
         n = 1;
-        ids = &srec->id;
+        ids = &srec->charset;
         break;
     default:
         n = 0;
@@ -168,7 +134,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
     int ret = 5;
     struct Dsr *dsr;
     struct Srec *srec;
-    void *param;
+    struct Rps *param;
     int type, kind;
     void *value;
 
@@ -258,7 +224,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
                 ret = getPatterns(srec, name, text, sizeof(text), count, list);
             } else if (no == 286) {
                 int size;
-                int *ident = &dsr->config->identValue;
+                int *ident = &dsr->config->f3272;
 
                 ret = ident_get(srec->ident, name, ident, &size);
                 if (ret == 0) {

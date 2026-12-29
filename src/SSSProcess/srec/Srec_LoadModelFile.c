@@ -97,9 +97,9 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         int missing;
         unsigned short code;
 
-        if (!srec->f556[1]) {
-            missing = ident_get(srec->ident, "SPM", &srec->f556[0], &length);
-            srec->f556[1] = !missing;
+        if (!srec->hasSpmId) {
+            missing = ident_get(srec->ident, "SPM", &srec->spmId, &length);
+            srec->hasSpmId = !missing;
         }
         params = srec->modelParams;
         if (params->lexicon->f8 >= 0) {
@@ -110,7 +110,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         }
         missing = 0;
         srec->phon = Srec_CreatePhon(0, (struct SrecSizes *)params->lexicon, params->dict, params->decoder, srec->params->confidence[0],
-                                    srec->params->confidence[1], srec->params->confidence[2], srec->nstates, srec->f1168, srec->nframes,
+                                    srec->params->confidence[1], srec->params->confidence[2], srec->nbest, srec->nbestAlternatives, srec->nframes,
                                     &missing);
         if (!srec->phon) {
             if (missing == 1) {
