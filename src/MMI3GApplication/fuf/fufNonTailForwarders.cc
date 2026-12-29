@@ -10,16 +10,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08e613e8");
 };
 
-class CPathRef {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08e655e0");
-};
-
-class CFufNosibForwarder_2 : public CPathRef {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08e663a8");
-};
-
 class CFufNosibAllocBase {
 public:
     void release(int b, int c, int d) __asm__("FUN_0807e414");
@@ -37,11 +27,6 @@ public:
 void CFufNosibForwarder::forward(int b, int c, int d)
 {
     CPatternValue::destroy(b, c, d);
-}
-
-void CFufNosibForwarder_2::forward(int b, int c, int d)
-{
-    CPathRef::destroy(b, c, d);
 }
 
 void CFufNosibForwarder_4::forward(int b, int c, int d)

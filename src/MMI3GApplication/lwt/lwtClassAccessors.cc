@@ -86,14 +86,6 @@ private:
     int m_0;
 };
 
-class SLwtData_4 {
-public:
-    void reset0() __asm__("FUN_08f10d7a");
-
-private:
-    int m_0;
-};
-
 class CLwtPoiSearchResultBaseBase {
 public:
     int get4() const __asm__("FUN_08f16f24");
@@ -266,14 +258,6 @@ public:
     void noop_4() __asm__("FUN_08f26eae");
 };
 
-class SLwtData_11 {
-public:
-    int get0() const __asm__("FUN_08f27b98");
-
-private:
-    int m_0;
-};
-
 class CAliasByLanguageBase {
 public:
     void set0() __asm__("FUN_08f288e0");
@@ -407,11 +391,6 @@ CRecoveryProxy *CRecoveryProxy::self()
 int SLwtData_3::get0() const
 {
     return m_0;
-}
-
-void SLwtData_4::reset0()
-{
-    m_0 = 0;
 }
 
 int CLwtPoiSearchResultBaseBase::get4() const
@@ -556,11 +535,6 @@ void CLwtWayObserver::noop_3()
 
 void CLwtWayObserver::noop_4()
 {
-}
-
-int SLwtData_11::get0() const
-{
-    return m_0;
 }
 
 void CAliasByLanguageBase::set0()

@@ -83,16 +83,6 @@ public:
     void noop() __asm__("FUN_08e6565a");
 };
 
-class SFufData_5 {
-public:
-    int get0() const __asm__("FUN_08e67ef4");
-    int get0_2() const __asm__("FUN_08e67f04");
-    int get0_3() const __asm__("FUN_08e67f44");
-
-private:
-    int m_0;
-};
-
 class CNodeFeature {
 public:
     void noop() __asm__("FUN_08e6a0fe");
@@ -229,21 +219,6 @@ int STypeChange::get28() const
 
 void SFufPairEntry::noop()
 {
-}
-
-int SFufData_5::get0() const
-{
-    return m_0;
-}
-
-int SFufData_5::get0_2() const
-{
-    return m_0;
-}
-
-int SFufData_5::get0_3() const
-{
-    return m_0;
 }
 
 void CNodeFeature::noop()

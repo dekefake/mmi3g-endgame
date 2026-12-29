@@ -13,3 +13,11 @@ void SCdmFileHandle::set8(int value)
 {
     m_8 = value;
 }
+
+void setNavDbDiscCount(int, int) __asm__("FUN_08e9515c");
+void releaseNavDbDisc(int disc) __asm__("FUN_08e980d8");
+
+void releaseNavDbDisc(int disc)
+{
+    setNavDbDiscCount(disc, 0);
+}

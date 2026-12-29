@@ -316,3 +316,12 @@ void fwd08993468(char *self)
     else
         g08993468(p);
 }
+
+struct Dev22K;
+
+Dev22K *getDev22K(const int *o) __asm__("FUN_089843f8");
+
+Dev22K *getDev22K(const int *o)
+{
+    return (Dev22K *)o[14];
+}

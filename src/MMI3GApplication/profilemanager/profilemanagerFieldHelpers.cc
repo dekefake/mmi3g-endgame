@@ -7,14 +7,6 @@ struct SProfilemanagerState {
     int m_20;
 };
 
-struct SProfilemanagerState_2 {
-    void assign(int b, int c) __asm__("FUN_0889df10");
-    int m_pad0[5];
-    int m_20;
-    int m_pad1;
-    int m_28;
-};
-
 struct SProfilemanagerSlot {
     int take() __asm__("FUN_08f5af00");
     int m_0;
@@ -24,12 +16,6 @@ void SProfilemanagerState::assign(int b, int c)
 {
     m_16 = b;
     m_20 = c;
-}
-
-void SProfilemanagerState_2::assign(int b, int c)
-{
-    m_20 = b;
-    m_28 = c;
 }
 
 int SProfilemanagerSlot::take()

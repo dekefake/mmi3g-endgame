@@ -45,3 +45,16 @@ int hasDirection(const char *directions, int direction)
     unsigned char mask = direction;
     return (mask & *directions) != 0;
 }
+
+struct SManeuver {
+    char m_unused0[1816];
+    char m_1816;
+};
+
+const int *segment(char *) __asm__("FUN_0821e91c");
+const int *maneuverStreet(SManeuver *maneuver) __asm__("FUN_0828b458");
+
+const int *maneuverStreet(SManeuver *maneuver)
+{
+    return segment(&maneuver->m_1816);
+}

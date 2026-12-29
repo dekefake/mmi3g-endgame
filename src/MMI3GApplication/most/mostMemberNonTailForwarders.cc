@@ -15,31 +15,6 @@ private:
     CMostMember m_member;
 };
 
-class CMostMemberDelegate_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0875eb94");
-
-private:
-    int m_pad[83];
-    CMostMember m_member;
-};
-
-class CHBParaNumber {
-public:
-    signed char getInt8() __asm__("FUN_0809d178");
-
-    char m_0;
-};
-
-class CMostMemberDelegate_5 {
-public:
-    signed char invoke() __asm__("FUN_08760ce0");
-
-private:
-    int m_pad[83];
-    CHBParaNumber m_member;
-};
-
 class CHBParaTag {
 public:
     unsigned short value() const __asm__("FUN_0809d2a8");
@@ -122,16 +97,6 @@ private:
 int CMostMemberDelegate::invoke(int b, int c, int d)
 {
     return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_4::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-signed char CMostMemberDelegate_5::invoke()
-{
-    return m_member.getInt8();
 }
 
 int CMostMemberDelegate_45::invoke(int b, int c, int d)

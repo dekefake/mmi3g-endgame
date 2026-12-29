@@ -87,15 +87,6 @@ private:
     CHBParaString m_target;
 };
 
-class CMostForwarder_34 {
-public:
-    const CMostPayload &invoke() __asm__("FUN_08e18a50");
-
-private:
-    int m_pad[89];
-    CNavExLogdevParameter m_target;
-};
-
 class CMostForwarder_37 {
 public:
     const CMostPayload &invoke() __asm__("FUN_08e19bdc");
@@ -105,21 +96,6 @@ private:
     CNavExLogdevParameter m_target;
 };
 
-class CHBByteList {
-public:
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_0;
-};
-
-class CMostForwarder_41 {
-public:
-    CHBByteList &invoke(const CHBByteList &other) __asm__("FUN_0904a5bc");
-
-private:
-    int m_pad[2];
-    CHBByteList m_target;
-};
 int CMostForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -155,17 +131,7 @@ const CHBString &CMostForwarder_32::invoke()
     return m_target.getValue();
 }
 
-const CMostPayload &CMostForwarder_34::invoke()
-{
-    return m_target.payload();
-}
-
 const CMostPayload &CMostForwarder_37::invoke()
 {
     return m_target.payload();
-}
-
-CHBByteList &CMostForwarder_41::invoke(const CHBByteList &other)
-{
-    return m_target.operator=(other);
 }

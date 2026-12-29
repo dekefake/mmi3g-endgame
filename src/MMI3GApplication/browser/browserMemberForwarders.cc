@@ -15,21 +15,6 @@ private:
     CSGBrowserListenerProxy *m_target;
 };
 
-class CBrowserTarget {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08a01568");
-    char m_0;
-};
-
-class CBrowserForwarder_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_083ac174");
-
-private:
-    int m_pad[2];
-    CBrowserTarget *m_target;
-};
-
 class CBrowserTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08a01464");
@@ -78,11 +63,6 @@ private:
 int CBrowserForwarder::request15(int b, int c, int d)
 {
     return m_target->request15(b, c, d);
-}
-
-int CBrowserForwarder_2::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
 }
 
 int CBrowserForwarder_4::invoke(int b, int c, int d)

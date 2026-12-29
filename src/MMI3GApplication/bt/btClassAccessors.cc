@@ -140,15 +140,6 @@ public:
     int value_12() const __asm__("FUN_0897a864");
 };
 
-class SBtData_10 {
-public:
-    int get56() const __asm__("FUN_089843f8");
-
-private:
-    int m_pad0[14];
-    int m_56;
-};
-
 class SBtData_11 {
 public:
     void noop() __asm__("FUN_0898b1c0");
@@ -406,11 +397,6 @@ void E088a3780::noop_2()
 int SBtData_9::value_12() const
 {
     return 60000;
-}
-
-int SBtData_10::get56() const
-{
-    return m_56;
 }
 
 void SBtData_11::noop()

@@ -13,3 +13,10 @@ int SDestinationQueue::get60() const
 {
     return m_60;
 }
+
+int resultKind(const int *result) __asm__("FUN_0829d558");
+
+int resultKind(const int *result)
+{
+    return result[9];
+}

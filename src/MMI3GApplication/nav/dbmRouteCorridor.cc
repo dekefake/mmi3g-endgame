@@ -194,3 +194,13 @@ int isRouteLoading()
 {
     return getCorridorRouteCount(&routeCorridor);
 }
+
+struct CISPosMapFactory;
+
+CISPosMapFactory *getRemovableResourceManager() __asm__("FUN_08ea9a44");
+CISPosMapFactory *getMapFactory() __asm__("FUN_08ea9b94");
+
+CISPosMapFactory *getMapFactory()
+{
+    return getRemovableResourceManager();
+}

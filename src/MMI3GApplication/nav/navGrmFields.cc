@@ -154,3 +154,11 @@ void initEntry(SSignPostEntry *entry, short x, short y)
     entry->m_fields = 0;
     entry->m_next = 0;
 }
+
+void initField(int *field, int kind) __asm__("FUN_082c3a6a");
+
+void initField(int *field, int kind)
+{
+    *field = kind;
+    field[1] = 0;
+}

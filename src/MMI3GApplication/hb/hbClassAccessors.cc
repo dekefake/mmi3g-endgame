@@ -770,17 +770,6 @@ public:
     Attribute372 *self() __asm__("FUN_08774128");
 };
 
-class SHbData_14 {
-public:
-    void *addr164() __asm__("FUN_087841a4");
-
-private:
-    int m_pad0[41];
-    int m_164;
-    int m_pad1[58];
-    int m_400;
-};
-
 class CMMEDSyncAutoplayDataDataBaseBase {
 public:
     void noop() __asm__("FUN_087cff30");
@@ -976,15 +965,6 @@ private:
 class C08e6c7b0 {
 public:
     void noop() __asm__("FUN_08e6c670");
-};
-
-class SHbData_19 {
-public:
-    int get36() const __asm__("FUN_08f5d8ac");
-
-private:
-    int m_pad0[9];
-    int m_36;
 };
 
 class C08f60760 {
@@ -1869,11 +1849,6 @@ Attribute372 *Attribute372::self()
     return this;
 }
 
-void *SHbData_14::addr164()
-{
-    return &m_164;
-}
-
 void CMMEDSyncAutoplayDataDataBaseBase::noop()
 {
 }
@@ -2027,11 +2002,6 @@ void *E08e60e50::addr76()
 
 void C08e6c7b0::noop()
 {
-}
-
-int SHbData_19::get36() const
-{
-    return m_36;
 }
 
 void C08f60760::noop()
