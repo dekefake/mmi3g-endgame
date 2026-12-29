@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-typedef struct {
-    char *str;
-} dynstring_t;
+#include "gcfgdm.h"
 
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_deInit(dynstring_t **ds);
 int StarRec_IoFileInit(void **file, const char *name, int mode, int flags);
 int StarRec_IoSeek(void *io, int off, int whence);
 int StarRec_IoTell(void *io, int *pos);
@@ -13,8 +8,6 @@ int StarRec_IoRead(void *io, void *p, unsigned int n, unsigned int *got);
 int StarRec_IoFileClose(void **file);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
-
-int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int *len) __asm__("FUN_0804db28");
 
 int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int *len)
 {

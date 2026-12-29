@@ -1,12 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdm_Hash(const char *name) __asm__("FUN_0804dc84");
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 
-int GcfGdmData_SetCalls(struct GdmData *d, struct GdmCall *calls) __asm__("FUN_0804f198");
-
-int GcfGdmData_SetCalls(struct GdmData *d, struct GdmCall *calls)
+int GcfGdmData_SetCalls(struct GdmData *d, struct GdmHandler *calls)
 {
     int ret = 0;
 

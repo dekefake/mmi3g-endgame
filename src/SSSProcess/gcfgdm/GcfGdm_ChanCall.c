@@ -1,26 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    void *ctx;
-};
+#include "gcfgdm.h"
 
-typedef int (*GdmCallFn)(struct GdmChan *c, void *arg);
-
-int GcfGdmData_GetCallFn(void *ctx, GdmCallFn *fn) __asm__("FUN_0804e1c0");
-
-int GcfGdm_ChanCall(struct GdmChan *c, void *arg) __asm__("FUN_0804b7b0");
-
-int GcfGdm_ChanCall(struct GdmChan *c, void *arg)
+int GcfGdm_ChanCall(struct GdmChan *c, struct GdmDisp *disp)
 {
     int ret = 1;
-    GdmCallFn fn = 0;
+    int (*fn)(struct GdmChan *c, struct GdmDisp *disp) = 0;
 
     if (c != 0) {
         GcfGdmData_GetCallFn(c->ctx, &fn);
-        ret = fn(c, arg);
+        ret = fn(c, disp);
     }
     return ret;
 }

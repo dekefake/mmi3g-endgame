@@ -1,11 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
-int GCFParse_GetErrorDetails(void *parser, void *msg, int *line, int *col, const char **text);
-
-void GDM_SetParseError(struct Gdm *g, void *parser, void *msg) __asm__("FUN_0804fff0");
-
-void GDM_SetParseError(struct Gdm *g, void *parser, void *msg)
+void GDM_SetParseError(struct Gdm *g, void *parser, struct GCFStruct *msg)
 {
     const char *text = 0;
     int line = 0;

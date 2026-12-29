@@ -1,44 +1,24 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdm.h"
 
-struct GdmRange {
-    int start;
-    int end;
-    int conf;
-    void *fv;
-};
-
-struct GdmRanges {
-    struct GdmRange *items;
-    int n;
-};
-
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_InitFV(void **fv, const char *name);
-int GCFStruct_setFVValueInteger(void *fv, int value);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GDM_AppendFvList(void *list, void *ctx, void *fv) __asm__("FUN_08051640");
-
-int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg) __asm__("FUN_080519c4");
-
-int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
+int GDM_AppendRanges(struct GCFFV *list, struct GdmDb *db, struct GdmResValue *rg)
 {
     int ret = 0;
-    void *lst = 0;
-    void *fv = 0;
+    struct GCFFV *lst = 0;
+    struct GCFFV *fv = 0;
     int i;
 
-    if (resp == 0 || ctx == 0) {
+    if (list == 0 || db == 0) {
         ret = 2;
     } else if (rg != 0) {
-    for (i = 0; i < rg->n && ret == 0; i++) {
+    for (i = 0; i < rg->len && ret == 0; i++) {
         if (GCFStruct_InitListFV(&lst, 0) != 0) {
             ret = 4;
         } else {
             if (GCFStruct_InitFV(&fv, "start") != 0) {
                 ret = 4;
             } else {
-                if (GCFStruct_setFVValueInteger(fv, rg->items[i].start) != 0)
+                if (GCFStruct_setFVValueInteger(fv, rg->u.fields[i].begin) != 0)
                     ret = 4;
                 if (GCFStruct_AppendListFV(lst, fv) != 0) {
                     ret = 4;
@@ -49,7 +29,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
             if (GCFStruct_InitFV(&fv, "end") != 0) {
                 ret = 4;
             } else {
-                if (GCFStruct_setFVValueInteger(fv, rg->items[i].end) != 0)
+                if (GCFStruct_setFVValueInteger(fv, rg->u.fields[i].end) != 0)
                     ret = 4;
                 if (GCFStruct_AppendListFV(lst, fv) != 0) {
                     ret = 4;
@@ -60,7 +40,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
             if (GCFStruct_InitFV(&fv, "conf") != 0) {
                 ret = 4;
             } else {
-                if (GCFStruct_setFVValueInteger(fv, rg->items[i].conf) != 0)
+                if (GCFStruct_setFVValueInteger(fv, rg->u.fields[i].confidence) != 0)
                     ret = 4;
                 if (GCFStruct_AppendListFV(lst, fv) != 0) {
                     ret = 4;
@@ -71,7 +51,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
             if (GCFStruct_InitListFV(&fv, "fv") != 0) {
                 ret = 4;
             } else {
-                if (GDM_AppendFvList(fv, ctx, rg->items[i].fv) != 0)
+                if (GDM_AppendFvList(fv, db, rg->u.fields[i].tree) != 0)
                     ret = 4;
                 if (GCFStruct_AppendListFV(lst, fv) != 0) {
                     ret = 4;
@@ -81,7 +61,7 @@ int GDM_AppendRanges(void *resp, void *ctx, struct GdmRanges *rg)
             }
             if (ret != 0) {
                 GCFStruct_FreeFV(lst);
-            } else if (GCFStruct_AppendListFV(resp, lst) != 0) {
+            } else if (GCFStruct_AppendListFV(list, lst) != 0) {
                 GCFStruct_FreeFV(lst);
                 ret = 4;
             }

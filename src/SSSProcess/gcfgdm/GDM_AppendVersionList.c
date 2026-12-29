@@ -1,31 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
-struct GdmVersionEntry {
-    const char *name;
-    const char *version;
-    unsigned char v[3];
-};
-
-int dynstring_init(dynstring_t **ds);
-int dynstring_deInit(dynstring_t **ds);
-int dynstring_reset(dynstring_t *ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *s);
-int GCFStruct_AppendListFV(void *list, void *ent);
-int GCFStruct_AppendFV(void *resp, void *list);
-int GCFStruct_FreeFV(void *fv);
-
-int GDM_AppendVersionList(void *resp, const char *name, struct GdmVersionEntry **list, unsigned int n)
-    __asm__("FUN_080514ec");
-
-int GDM_AppendVersionList(void *resp, const char *name, struct GdmVersionEntry **list, unsigned int n)
+int GDM_AppendVersionList(struct GCFStruct *resp, const char *name, struct GdmVersionEntry **list, unsigned int n)
 {
     int ret = 0;
     dynstring_t *ds = 0;
-    void *lst = 0;
-    void *ent = 0;
+    struct GCFFV *lst = 0;
+    struct GCFFV *ent = 0;
     unsigned int i;
 
     if (resp == 0 || name == 0) {

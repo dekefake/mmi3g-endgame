@@ -1,11 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
 int ConfigMgr_GetValueStringElem(void *c, const char *section, const char *key, int index, const char **value, int *len);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
-int GcfGdm_SetString(char **dst, const char *src) __asm__("FUN_0804d948");
-
-int GcfGdm_GetInitPath(char **dst, void *cfg, const char *key) __asm__("FUN_0804da60");
 
 int GcfGdm_GetInitPath(char **dst, void *cfg, const char *key)
 {

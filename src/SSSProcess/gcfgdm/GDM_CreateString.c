@@ -4,17 +4,13 @@
 int StarRecUniConv_Init(void **conv, const char *charset, int a, int b, int c);
 int StarRecUniConv_UTF8ToX(void *conv, const char *in, void *out, unsigned int *len);
 int StarRecUniConv_Deinit(void **conv);
-void *GdmRes_Alloc(void *res, unsigned int n) __asm__("FUN_080a8014");
-void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
 
-int GDM_CreateString(struct Gdm *g, void **out, const char *s) __asm__("FUN_0804f464");
-
-int GDM_CreateString(struct Gdm *g, void **out, const char *s)
+int GDM_CreateString(struct Gdm *g, struct GdmResValue **out, const char *s)
 {
     int ret = 0;
     void *conv = 0;
     unsigned int len = 0;
-    void *p;
+    struct GdmResValue *p;
 
     if (g == 0 || out == 0 || s == 0) {
         ret = 7;
@@ -25,7 +21,7 @@ int GDM_CreateString(struct Gdm *g, void **out, const char *s)
             GDM_AppendError(g, " error StarRecUniConv_UTF8ToX");
             ret = 27;
         } else {
-            p = GdmRes_Alloc(g->f0, len - 1);
+            p = GdmRes_Alloc(g->res, len - 1);
             *out = p;
             if (p == 0) {
                 GDM_AppendError(g, " error GDM_CreateString__");

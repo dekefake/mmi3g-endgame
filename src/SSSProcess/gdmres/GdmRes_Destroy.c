@@ -2,7 +2,6 @@
 #include "gdmres.h"
 
 void GdmResBits_Destroy(struct GdmRes *res, struct GdmResBits **bits) __asm__("FUN_080fc114");
-int GdmRes_Destroy(struct GdmRes *res) __asm__("FUN_080a8278");
 
 int GdmRes_Destroy(struct GdmRes *res)
 {

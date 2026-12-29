@@ -1,27 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-struct GdmVersionEntry;
-
-struct GdmDb {
-    char f0[0x84];
-    unsigned int n_cpd;
-    int f88;
-    struct GdmVersionEntry **cpd;
-    unsigned int n_grd;
-    int f94;
-    struct GdmVersionEntry **grd;
-    char info[0x28];
-    char guid[0x24];
-    int numeric;
-};
-
-unsigned int GdmDb_GetNumCpd(struct GdmDb *db) __asm__("FUN_08053d8c");
+#include "gdmdb.h"
 
 unsigned int GdmDb_GetNumCpd(struct GdmDb *db)
 {
     unsigned int ret = -1;
 
     if (db != 0)
-        ret = db->n_cpd;
+        ret = db->dialogs_used;
     return ret;
 }

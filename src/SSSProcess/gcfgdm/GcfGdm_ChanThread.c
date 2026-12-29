@@ -1,124 +1,25 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-typedef struct {
-    char *str;
-} dynstring_t;
-
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    struct GdmData *ctx;
-};
-
-struct GdmDisp {
-    int f0;
-    int (*fn)(struct GdmDisp *disp, const char *msg);
-};
-
-struct GcfHdr {
-    int type;
-    unsigned int cmd;
-    int id;
-    char **from;
-    char **to;
-};
-
-enum GdmCmd {
-    GDM_CMD_CALL,
-    GDM_CMD_END,
-    GDM_CMD_SEND,
-    GDM_CMD_RESET,
-    GDM_CMD_LAST_CALL,
-    GDM_CMD_NONE
-};
-
-enum GdmError {
-    GDM_ERROR_NONE
-};
-
-struct GdmPending {
-    int id;
-    char *name;
-    int timeout;
-    struct GdmPending *next;
-};
-
-struct GdmHandler {
-    int id;
-    const char *name;
-    int (*fn)(struct GdmChan *c, char *msg, struct GcfHdr *hdr);
-};
-
-struct MsgQueueStatus {
-    int count;
-    int f4;
-    int size;
-};
-
-int GCFParse_ParseHeader(void *parser, const char *text, struct GcfHdr **result);
-int GCFParse_FreeGCFStruct(void *parser, struct GcfHdr *msg);
 unsigned int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st);
 int MsgQueue_SendMsg(void *queue, const char *msg, int prio);
 int MsgQueue_ReceiveMsg(void *queue, char **msg);
 int MsgQueue_ReceiveMsg_by_Prio(void *queue, char **msg, int prio);
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_reset(dynstring_t *ds);
-int dynstring_deInit(dynstring_t **ds);
-int GcfGdmData_GetQueue(struct GdmData *d, void **out) __asm__("FUN_0804e610");
-int GcfGdmData_GetReplyQueue(struct GdmData *d, void **out) __asm__("FUN_0804e6b4");
-int GcfGdmData_SetMode(struct GdmData *d, int v) __asm__("FUN_0804e7c4");
-int GcfGdmData_GetMode(struct GdmData *d, unsigned int *out) __asm__("FUN_0804e804");
-int GcfGdmData_GetF44(struct GdmData *d, struct GdmDisp **out) __asm__("FUN_0804e89c");
-int GcfGdmData_GetF52(struct GdmData *d, void **out) __asm__("FUN_0804e9fc");
-int GcfGdmData_GetHandle(struct GdmData *d, void **out) __asm__("FUN_0804ebf8");
-int GcfGdmData_GetName(struct GdmData *d, char ***out) __asm__("FUN_0804efa0");
-int GcfGdmData_GetF68(struct GdmData *d, struct GdmPending **out) __asm__("FUN_0804f0a8");
-int GcfGdmData_SetF72(struct GdmData *d, int v) __asm__("FUN_0804f104");
-int GcfGdmData_GetF72(struct GdmData *d, int *out) __asm__("FUN_0804f148");
-int GcfGdmData_SetCalls(struct GdmData *d, struct GdmHandler *calls) __asm__("FUN_0804f198");
-int GcfGdmData_GetCalls(struct GdmData *d, struct GdmHandler **out) __asm__("FUN_0804f20c");
-int GcfGdmData_GetCallId(struct GdmData *d, const char *name, int *id) __asm__("FUN_0804f25c");
-void GcfGdm_Reset(struct GdmChan *c) __asm__("FUN_0804c298");
-void GcfGdm_AddPending(struct GdmChan *c, char *text, int timeout) __asm__("FUN_0804c350");
-int GcfGdm_SetStateName(struct GdmChan *c, const char *state) __asm__("FUN_0804c488");
-int GcfGdm_ReportError(struct GdmChan *c, int src, int code) __asm__("FUN_0804c568");
-int GcfGdm_Send(struct GdmChan *c, char *msg) __asm__("FUN_0804e340");
-int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result) __asm__("FUN_0804e3a0");
-int GcfGdm_Error(struct GdmChan *c, const char *msg) __asm__("FUN_0804e50c");
-int GDM_BuildCommand(void *g, char *from, char **out, enum GdmCmd *kind, int *slot, int *timeout) __asm__("FUN_08050e04");
-int GDM_ParseResult(void *g, const char *msg, int *id) __asm__("FUN_08050f74");
-int GDM_CheckList(void *g, int id) __asm__("FUN_0805133c");
-int GDM_IsComplete(void *g, char *name, int *out) __asm__("FUN_08051380");
-int GDM_FreeMsg(char **msg) __asm__("FUN_080513e8");
-int GDM_GetBuffers(void *g, int *src, enum GdmError *code) __asm__("FUN_0805141c");
-
-int GcfGdm_CallStart(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c72c");
-int GcfGdm_CallStart2(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c84c");
-int GcfGdm_CallPositions(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804c96c");
-int GcfGdm_CallPositions2(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804ca4c");
-int GcfGdm_CallScope(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804cb2c");
-int GcfGdm_CallVersion(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804cc18");
-int GcfGdm_CallIds(struct GdmChan *c, char *msg, struct GcfHdr *hdr) __asm__("FUN_0804ccf0");
 
 struct GdmHandler gdm_handlers[9] = {
     { 0, "REGS", 0 },
-    { 0, "GDM_RUN", GcfGdm_CallStart },
-    { 0, "GDM_DEBUG_RUN", GcfGdm_CallStart2 },
-    { 0, "GDM_SetBreakpoint", GcfGdm_CallPositions },
-    { 0, "GDM_DelBreakpoint", GcfGdm_CallPositions2 },
-    { 0, "GDM_GetVariable", GcfGdm_CallScope },
-    { 0, "GDM_GetVersion", GcfGdm_CallVersion },
-    { 0, "GDM_GetDlgVerInfo", GcfGdm_CallIds },
+    { 0, "GDM_RUN", GcfGdm_CallRun },
+    { 0, "GDM_DEBUG_RUN", GcfGdm_CallDebugRun },
+    { 0, "GDM_SetBreakpoint", GcfGdm_CallSetBreakpoint },
+    { 0, "GDM_DelBreakpoint", GcfGdm_CallDelBreakpoint },
+    { 0, "GDM_GetVariable", GcfGdm_CallGetVariable },
+    { 0, "GDM_GetVersion", GcfGdm_CallGetVersion },
+    { 0, "GDM_GetDlgVerInfo", GcfGdm_CallGetDlgVerInfo },
     { 0, "REGF", 0 },
 };
 
@@ -127,7 +28,7 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
     int done = 0;
     struct GdmPending *p = 0;
     dynstring_t *ds = 0;
-    void *handle = 0;
+    struct Gdm *gdm = 0;
     char **name = 0;
     struct GdmData *d;
     int t;
@@ -136,9 +37,9 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
         done = 0;
     } else {
         d = c->ctx;
-        GcfGdmData_GetHandle(d, &handle);
+        GcfGdmData_GetGdm(d, &gdm);
         GcfGdmData_GetName(d, &name);
-        GcfGdmData_GetF68(d, &p);
+        GcfGdmData_GetPending(d, &p);
         for (; p != 0; p = p->next) {
             if (p->id <= -1)
                 continue;
@@ -160,8 +61,8 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
                     GcfGdm_Send(c, ds->str);
                 dynstring_deInit(&ds);
             }
-            if (handle != 0)
-                done = GDM_CheckList(handle, p->id) == 0;
+            if (gdm != 0)
+                done = GDM_FinishCall(gdm, p->id) == 0;
             p->id = -1;
             if (p->name != 0) {
                 internStarRec_PAL_free(p->name);
@@ -192,7 +93,7 @@ static int GcfGdm_Internal(struct GdmChan *c, char *msg)
         if (StarRec_PAL_strcmp("INTERNAL_STATE_INIT;", msg) == 0) {
             GcfGdmData_GetMode(d, &mode);
             if (mode > 1) {
-                GcfGdmData_SetF72(d, 0);
+                GcfGdmData_SetDebugWait(d, 0);
                 GcfGdm_Reset(c);
                 GcfGdm_SetStateName(c, "OK");
             }
@@ -216,7 +117,7 @@ static int GcfGdm_Internal(struct GdmChan *c, char *msg)
 
 static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
 {
-    struct GcfHdr *hdr = 0;
+    struct GCFStruct *hdr = 0;
     int matched = 0;
     int found = 0;
     dynstring_t *ds = 0;
@@ -224,11 +125,11 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
     void *parser = 0;
     struct GdmData *d = c->ctx;
 
-    GcfGdmData_GetF52(d, &parser);
+    GcfGdmData_GetThreadParser(d, &parser);
     if (GCFParse_ParseHeader(parser, msg, &hdr) != 0) {
         GcfGdm_Error(c, "Failed to parse response");
     } else {
-        GcfGdmData_GetF68(d, &p);
+        GcfGdmData_GetPending(d, &p);
         for (; p != 0 && !matched; p = p->next) {
             if (p->id == hdr->id) {
                 if (StarRec_PAL_strcmp(p->name, *hdr->from) == 0) {
@@ -268,16 +169,16 @@ static int GcfGdm_Response(struct GdmChan *c, char *msg)
     int ret;
     int src;
     enum GdmError code = GDM_ERROR_NONE;
-    void *handle = 0;
+    struct Gdm *gdm = 0;
     int id = -1;
 
     if (c == 0 || msg == 0)
         return 2;
-    GcfGdmData_GetHandle(c->ctx, &handle);
+    GcfGdmData_GetGdm(c->ctx, &gdm);
     ret = 1;
     if (GcfGdm_MatchResponse(c, msg, &id) == 1) {
-        if (GDM_ParseResult(handle, msg, &id) != 0) {
-            GDM_GetBuffers(handle, &src, &code);
+        if (GDM_ParseResult(gdm, msg, &id) != 0) {
+            GDM_GetLastError(gdm, &src, &code);
             if (GcfGdm_ReportError(c, src, code) == 1)
                 return 2;
         }
@@ -292,14 +193,14 @@ static int GcfGdm_Event(struct GdmChan *c, char *msg)
     int code = 0;
     int id = -1;
     int src = 0;
-    void *handle = 0;
+    struct Gdm *gdm = 0;
 
     if (c == 0 || msg == 0)
         return 2;
-    GcfGdmData_GetHandle(c->ctx, &handle);
-    ret = GDM_ParseResult(handle, msg, &id);
+    GcfGdmData_GetGdm(c->ctx, &gdm);
+    ret = GDM_ParseResult(gdm, msg, &id);
     if (ret != 0) {
-        GDM_GetBuffers(handle, &src, (enum GdmError *)&code);
+        GDM_GetLastError(gdm, &src, (enum GdmError *)&code);
         if (GcfGdm_ReportError(c, src, code) == 1)
             return 2;
     }
@@ -314,8 +215,8 @@ static int GcfGdm_Message(struct GdmChan *c, char *msg)
     int done = 0;
     struct GdmHandler *h = 0;
     int ret = 1;
-    struct GcfHdr *hdr = 0;
-    void *handle = 0;
+    struct GCFStruct *hdr = 0;
+    struct Gdm *gdm = 0;
     void *parser = 0;
     struct GdmData *d;
     int r;
@@ -324,15 +225,15 @@ static int GcfGdm_Message(struct GdmChan *c, char *msg)
         ret = 1;
     } else {
         d = c->ctx;
-        GcfGdmData_GetHandle(d, &handle);
-        GcfGdmData_GetF52(d, &parser);
+        GcfGdmData_GetGdm(d, &gdm);
+        GcfGdmData_GetThreadParser(d, &parser);
         r = GCFParse_ParseHeader(parser, msg, &hdr);
         if (r != 0) {
             GcfGdm_ReportError(c, 4, r);
         } else {
             switch (hdr->type) {
-            case 1:
-            case 3:
+            case GCF_CALL:
+            case GCF_ABRT:
                 GcfGdmData_GetCalls(d, &h);
                 GcfGdmData_GetCallId(d, *hdr->to, &id);
                 for (; StarRec_PAL_strncmp("REGF", h->name, 4) != 0 && found != 1; h++) {
@@ -342,16 +243,16 @@ static int GcfGdm_Message(struct GdmChan *c, char *msg)
                     }
                 }
                 break;
-            case 2:
+            case GCF_RESP:
                 GcfGdmData_GetMode(d, &mode);
                 if (mode > 1) {
-                    if (GDM_IsComplete(handle, *hdr->from, &done) == 0 && done == 1)
-                        GcfGdmData_SetF72(d, 0);
+                    if (GDM_IsDebugCall(gdm, *hdr->from, &done) == 0 && done == 1)
+                        GcfGdmData_SetDebugWait(d, 0);
                     if (GcfGdm_Response(c, msg) == 1)
                         ret = 2;
                 }
                 break;
-            case 4:
+            case GCF_EVNT:
                 GcfGdmData_GetMode(d, &mode);
                 if (mode > 1) {
                     if (GcfGdm_Event(c, msg) == 1)
@@ -359,7 +260,7 @@ static int GcfGdm_Message(struct GdmChan *c, char *msg)
                 }
                 break;
             case 0:
-            case 5:
+            case GCF_CTRL:
                 ret = 1;
                 break;
             }
@@ -379,7 +280,7 @@ static int GcfGdm_Run(struct GdmChan *c)
     int r = 0;
     int src = 0;
     enum GdmError code = GDM_ERROR_NONE;
-    void *handle = 0;
+    struct Gdm *gdm = 0;
     char **name = 0;
     struct GdmData *d;
 
@@ -387,11 +288,11 @@ static int GcfGdm_Run(struct GdmChan *c)
         ret = 2;
     } else {
         d = c->ctx;
-        GcfGdmData_GetHandle(d, &handle);
+        GcfGdmData_GetGdm(d, &gdm);
         GcfGdmData_GetName(d, &name);
-        r = GDM_BuildCommand(handle, *name, &msg, &kind, &slot, &timeout);
+        r = GDM_BuildCommand(gdm, *name, &msg, &kind, &slot, &timeout);
         if (r != 0) {
-            if (GDM_GetBuffers(handle, &src, &code) != 0)
+            if (GDM_GetLastError(gdm, &src, &code) != 0)
                 ret = 2;
             else if (GcfGdm_ReportError(c, src, code) == 1)
                 ret = 2;
@@ -400,7 +301,7 @@ static int GcfGdm_Run(struct GdmChan *c)
         }
         if (r == 0) {
             switch (kind) {
-            case GDM_CMD_SEND:
+            case GDM_CMD_ABORT:
                 if (GcfGdm_Send(c, msg) != 0)
                     GcfGdm_SendError(c, 0, 24, 0);
                 r = GDM_FreeMsg(&msg);
@@ -426,8 +327,8 @@ static int GcfGdm_Run(struct GdmChan *c)
                     GcfGdm_SendError(c, 0, r, 0);
                 ret = 1;
                 break;
-            case GDM_CMD_LAST_CALL:
-                GcfGdmData_SetF72(d, 1);
+            case GDM_CMD_DEBUG:
+                GcfGdmData_SetDebugWait(d, 1);
                 GcfGdm_AddPending(c, msg, timeout);
                 if (GcfGdm_Send(c, msg) != 0)
                     GcfGdm_SendError(c, 0, 24, 0);
@@ -455,9 +356,7 @@ static int GcfGdm_CompareInternal(const char *msg)
     return StarRec_PAL_strncmp("INTERNAL_", msg, 9);
 }
 
-int GcfGdm_ChanThread(void *arg) __asm__("FUN_0804ce84");
-
-int GcfGdm_ChanThread(void *arg)
+void *GcfGdm_ChanThread(void *arg)
 {
     int ret;
     struct GdmChan *c;
@@ -481,7 +380,7 @@ int GcfGdm_ChanThread(void *arg)
         GcfGdmData_SetMode(d, 1);
         do {
             msg = 0;
-            GcfGdmData_GetF72(d, &busy);
+            GcfGdmData_GetDebugWait(d, &busy);
             if (busy == 1)
                 r = MsgQueue_ReceiveMsg_by_Prio(queue, &msg, 255);
             else
@@ -493,8 +392,8 @@ int GcfGdm_ChanThread(void *arg)
                     msg = 0;
                 } else {
                     ret = GcfGdm_Message(c, msg);
-                    GcfGdmData_GetF44(d, &disp);
-                    disp->fn(disp, msg);
+                    GcfGdmData_GetDisp(d, &disp);
+                    disp->free(disp, msg);
                 }
                 GcfGdmData_GetMode(d, &mode);
                 if (ret == 2) {

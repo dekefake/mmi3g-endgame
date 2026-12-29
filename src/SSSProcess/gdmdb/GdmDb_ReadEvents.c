@@ -1,15 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadEvents(struct GdmDb *db, void *bs) __asm__("FUN_080e5484");
-
 static inline const char **GdmDb_AddEvent(struct GdmDb *db, int id)
 {
     if (db == 0)
         return 0;
     if (id == -1)
         id = db->n_events + 1;
-    if (GdmDb_Reserve(&db->events, &db->n_events, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->events, &db->n_events, id, 4) == 0)
         return 0;
     db->events_used++;
     return &db->events[id];

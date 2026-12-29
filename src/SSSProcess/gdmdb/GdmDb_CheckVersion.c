@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_CheckVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e5f54");
-
 int GdmDb_CheckVersion(struct GdmDb *db, void *bs)
 {
     int size = -1;

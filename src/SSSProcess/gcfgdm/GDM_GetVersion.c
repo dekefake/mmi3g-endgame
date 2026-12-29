@@ -1,39 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
-struct GdmVersionInfo {
-    char f0[13];
-    unsigned char v[3];
-    char f16[8];
-};
-
-struct GdmVersionEntry {
-    const char *name;
-    const char *version;
-    unsigned char v[3];
-};
-
-int GCFParse_Init(void **parser);
-int GCFParse_DeInit(void **parser);
-int GCFParse_Parse(void *parser, const char *msg, void **gcf);
-int GCFParse_FreeGCFStruct(void *parser, void *gcf);
-int GCFCreator_FreeGCFMsg(char *msg);
 void *stringpool_new(void);
 const char *stringpool_add(void *pool, const char *s);
 void stringpool_free(void *pool);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
-int GdmRes_GetVersion(void *res, struct GdmVersionInfo *info) __asm__("FUN_080a7fb4");
-int GDM_BuildVersionReply(char **reply, void *req, struct GdmVersionEntry **list, unsigned int n, int a, int b,
-                          const char *status) __asm__("FUN_08052b04");
-
-int GDM_GetVersion(const char *msg, char **out) __asm__("FUN_08050848");
 
 int GDM_GetVersion(const char *msg, char **out)
 {
-    struct GdmVersionInfo info;
+    struct GdmResInfo info;
     void *parser = 0;
-    void *gcf = 0;
+    struct GCFStruct *gcf = 0;
     struct GdmVersionEntry *ent = 0;
     unsigned int n = 0;
     struct GdmVersionEntry **list = 0;
@@ -67,9 +45,9 @@ int GDM_GetVersion(const char *msg, char **out)
                     ent[0].version = stringpool_add(pool, "1.1.2");
                     ent[1].name = stringpool_add(pool, "ID_GDM");
                     ent[1].version = 0;
-                    ent[1].v[0] = info.v[0];
-                    ent[1].v[1] = info.v[1];
-                    ent[1].v[2] = info.v[2];
+                    ent[1].v[0] = info.minVersion.major;
+                    ent[1].v[1] = info.minVersion.minor;
+                    ent[1].v[2] = info.minVersion.patch;
                     for (i = 0; i < cnt; i++)
                         list[i] = &ent[i];
                     n = cnt;

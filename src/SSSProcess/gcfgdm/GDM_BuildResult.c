@@ -1,52 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
-struct GdmNode {
-    struct GdmNode *next;
-    const char *name;
-    int kind;
-    int timeout;
-    int type;
-    int value;
-};
-
-struct GdmArray {
-    void **items;
-};
-
-struct GdmResult {
-    void *name;
-    int kind;
-    int timeout;
-    struct GdmResult *next;
-    struct GdmArray *items;
-    struct GdmResult *child;
-};
-
-struct GdmResult *GdmRes_AllocResult(void *res) __asm__("FUN_080a7f78");
-struct GdmArray *GdmRes_AllocArray(void *res, int n, int f) __asm__("FUN_080a8028");
-int GdmDict_IsNumeric(void *dict) __asm__("FUN_08053e20");
-int GdmDb_GetEnumValue(void *dict, const char *name) __asm__("FUN_08053c80");
-int GdmDb_GetId(void *dict, void *name, int *id) __asm__("FUN_08053d00");
-int GcfGdmList_Count(struct GdmNode *l, int key, int *others);
-void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
-void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
-void GDM_SetError(struct Gdm *g, const char *s) __asm__("FUN_0804f5e4");
-int GDM_CreateString(struct Gdm *g, void **out, const void *s) __asm__("FUN_0804f464");
-int GDM_IntToString(struct Gdm *g, void **out, int value) __asm__("FUN_0804f354");
-
-int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out) __asm__("FUN_0804f648");
-
-int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
+int GDM_BuildResult(struct Gdm *g, struct GCFFV *n, struct GdmResNode **out)
 {
     int i;
     int ret = 0;
     int rest = 0;
     int id = 0;
     const char *name;
-    struct GdmResult **link;
-    struct GdmResult *o;
-    struct GdmNode *p, *list;
+    struct GdmResNode **link;
+    struct GdmResNode *o;
+    struct GCFFV *p, *list;
     int cnt, v;
 
     if (g == 0 || n == 0 || out == 0 || *out != 0) {
@@ -59,28 +23,28 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
     } else {
         name = n->name;
         ret = 1;
-        o = GdmRes_AllocResult(g->f0);
+        o = GdmRes_AllocResult(g->res);
         if (o != 0) {
             *out = o;
-            if (GdmDict_IsNumeric(g->f8) == 0) {
+            if (GdmDb_HasGrammar(g->db) == 0) {
                 ret = GDM_CreateString(g, &o->name, n->name);
             } else {
-                v = GdmDb_GetEnumValue(g->f8, n->name);
+                v = GdmDb_GetEnumValue(g->db, n->name);
                 if (v < 0) {
-                    g->f16 = 29;
+                    g->pendingError = 29;
                     GDM_SetError(g, n->name);
                     GDM_SetLastError(g, 29, 1);
                     ret = GDM_CreateString(g, &o->name, "INVALID");
-                    o->kind = 3;
+                    o->type = 3;
                 } else {
                     ret = GDM_IntToString(g, &o->name, v);
                 }
             }
             if (ret == 0) {
-                o->timeout = n->kind == 3 ? n->timeout : 1000;
-                list = (struct GdmNode *)n->value;
+                o->confidence = n->attribType == 3 ? n->attrib : 1000;
+                list = n->value.list;
                 if (list == 0) {
-                    o->items = GdmRes_AllocArray(g->f0, 0, 0);
+                    o->value = GdmRes_AllocArray(g->res, 0, 0);
                 } else {
                     p = list;
                     v = p->type;
@@ -88,13 +52,13 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                     switch (v) {
                     case 2:
                         cnt = GcfGdmList_Count(n, 2, &rest);
-                        o->items = GdmRes_AllocArray(g->f0, cnt, 0);
-                        o->kind = 1;
+                        o->value = GdmRes_AllocArray(g->res, cnt, 0);
+                        o->type = 1;
                         for (i = 0; i < cnt && ret == 0; i++) {
                             while (p != 0 && p->type != 2)
                                 p = p->next;
                             if (p != 0) {
-                                ret = GDM_CreateString(g, &o->items->items[i], (void *)p->value);
+                                ret = GDM_CreateString(g, &o->value->u.values[i], p->value.text);
                                 p = p->next;
                             }
                         }
@@ -107,13 +71,13 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                         break;
                     case 3:
                         cnt = GcfGdmList_Count(n, 3, &rest);
-                        o->items = GdmRes_AllocArray(g->f0, cnt, 0);
-                        o->kind = 0;
+                        o->value = GdmRes_AllocArray(g->res, cnt, 0);
+                        o->type = 0;
                         for (i = 0; i < cnt && ret == 0; i++) {
                             while (p != 0 && p->type != 3)
                                 p = p->next;
                             if (p != 0) {
-                                ret = GDM_IntToString(g, &o->items->items[i], p->value);
+                                ret = GDM_IntToString(g, &o->value->u.values[i], p->value.number);
                                 p = p->next;
                             }
                         }
@@ -126,13 +90,13 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                         break;
                     case 4:
                         cnt = GcfGdmList_Count(n, 4, &rest);
-                        o->items = GdmRes_AllocArray(g->f0, cnt, 0);
-                        o->kind = 0;
+                        o->value = GdmRes_AllocArray(g->res, cnt, 0);
+                        o->type = 0;
                         for (i = 0; i < cnt && ret == 0; i++) {
                             while (p != 0 && p->type != 4)
                                 p = p->next;
                             if (p != 0) {
-                                ret = GDM_IntToString(g, &o->items->items[i], p->value);
+                                ret = GDM_IntToString(g, &o->value->u.values[i], p->value.number);
                                 p = p->next;
                             }
                         }
@@ -145,24 +109,24 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                         break;
                     case 1:
                         cnt = GcfGdmList_Count(n, 1, &rest);
-                        o->items = GdmRes_AllocArray(g->f0, cnt, 0);
-                        o->kind = 0;
+                        o->value = GdmRes_AllocArray(g->res, cnt, 0);
+                        o->type = 0;
                         for (i = 0; i < cnt && ret == 0; i++) {
                             while (p != 0 && p->type != 1)
                                 p = p->next;
                             if (p != 0) {
-                                if (GdmDict_IsNumeric(g->f8) == 1) {
+                                if (GdmDb_HasGrammar(g->db) == 1) {
                                     id = 0;
-                                    if (GdmDb_GetId(g->f8, (void *)p->value, &id) == 0) {
-                                        g->f16 = 29;
-                                        GDM_SetError(g, (void *)p->value);
+                                    if (GdmDb_GetId(g->db, p->value.text, &id) == 0) {
+                                        g->pendingError = 29;
+                                        GDM_SetError(g, p->value.text);
                                         GDM_SetLastError(g, 29, 1);
-                                        ret = GDM_CreateString(g, &o->items->items[i], "INVALID");
+                                        ret = GDM_CreateString(g, &o->value->u.values[i], "INVALID");
                                     } else {
-                                        ret = GDM_IntToString(g, &o->items->items[i], id);
+                                        ret = GDM_IntToString(g, &o->value->u.values[i], id);
                                     }
                                 } else {
-                                    ret = GDM_CreateString(g, &o->items->items[i], (void *)p->value);
+                                    ret = GDM_CreateString(g, &o->value->u.values[i], p->value.text);
                                 }
                                 p = p->next;
                             }
@@ -176,7 +140,7 @@ int GDM_BuildResult(struct Gdm *g, struct GdmNode *n, struct GdmResult **out)
                         break;
                     case 5:
                         cnt = GcfGdmList_Count(n, 5, &rest);
-                        o->kind = 2;
+                        o->type = 2;
                         for (i = 0; i < cnt && ret == 0; i++) {
                             while (p != 0 && p->type != 5)
                                 p = p->next;

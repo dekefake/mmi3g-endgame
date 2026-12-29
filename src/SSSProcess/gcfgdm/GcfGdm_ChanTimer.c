@@ -1,22 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    void *ctx;
-};
-
-typedef int (*GdmFn)(struct GdmChan *c);
-
-int GcfGdmData_GetTimerFn(void *ctx, GdmFn *fn) __asm__("FUN_0804e2e0");
-
-int GcfGdm_ChanTimer(struct GdmChan *c) __asm__("FUN_0804ba84");
+#include "gcfgdm.h"
 
 int GcfGdm_ChanTimer(struct GdmChan *c)
 {
     int ret = 1;
-    GdmFn fn = 0;
+    int (*fn)(struct GdmChan *c) = 0;
 
     if (c != 0) {
         GcfGdmData_GetTimerFn(c->ctx, &fn);

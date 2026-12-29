@@ -4,9 +4,7 @@
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
 
-int OTD_LoadConceptArray(void *bs, int **out, int tag) __asm__("FUN_080e6054");
-
-int OTD_LoadConceptArray(void *bs, int **out, int tag)
+int OTD_LoadConceptArray(void *bs, void **out, int tag)
 {
     int *p = 0;
     int ret = 1;

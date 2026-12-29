@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    void *ctx;
-};
+#include "gcfgdm.h"
 
-int GcfGdmData_GetQueue(void *ctx, void **queue) __asm__("FUN_0804e610");
-int GcfGdmData_GetReplyQueue(void *ctx, void **queue) __asm__("FUN_0804e6b4");
-int GcfGdmData_SetState(void *ctx, int state) __asm__("FUN_0804e120");
 unsigned int StarRec_PAL_strlen(const char *s);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
@@ -18,15 +9,13 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int MsgQueue_SendMsg(void *queue, void *msg, int prio);
 int MsgQueue_ReceiveMsg(void *queue, char **msg);
 
-int GcfGdm_ChanInit(struct GdmChan *c, int state) __asm__("FUN_0804bba0");
-
 int GcfGdm_ChanInit(struct GdmChan *c, int state)
 {
     int ret = 0;
     void *queue = 0;
     void *reply = 0;
     char *answer = 0;
-    void *ctx;
+    struct GdmData *ctx;
     unsigned int n;
     char *msg;
 

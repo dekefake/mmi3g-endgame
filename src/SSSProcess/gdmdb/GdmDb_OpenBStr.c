@@ -1,10 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdmdb.h"
 
 int StarRec_BStrOpen(void **bs, void *io, int a, int b, int c);
 int StarRec_BStrGetVersion(void *bs, int *version);
 int StarRec_BStrClose(void **bs);
-
-int GdmDb_OpenBStr(void **out, void *io, int a, int version) __asm__("FUN_08052c58");
 
 int GdmDb_OpenBStr(void **out, void *io, int a, int version)
 {

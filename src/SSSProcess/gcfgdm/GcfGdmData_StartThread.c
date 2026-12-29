@@ -1,19 +1,17 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -nameo-gcse */
 #include "gcfgdm.h"
 
-int StarRec_PAL_ThreadInit(void **thread, void *fn, int prio);
+int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 
-int GcfGdmData_StartThread(struct GdmData *d, void *fn) __asm__("FUN_0804e70c");
-
-int GcfGdmData_StartThread(struct GdmData *d, void *fn)
+int GcfGdmData_StartThread(struct GdmData *d, const char *name)
 {
     int ret = 0;
 
-    if (d == 0 || fn == 0) {
+    if (d == 0 || name == 0) {
         ret = 1;
     } else {
         StarRec_PAL_MutexWait(d->mutex);
-        if (StarRec_PAL_ThreadInit(&d->thread, fn, 3) != 0) {
+        if (StarRec_PAL_ThreadInit(&d->thread, name, 3) != 0) {
             d->thread = 0;
             ret = 1;
         }

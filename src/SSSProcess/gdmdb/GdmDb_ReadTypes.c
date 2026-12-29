@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadTypes(struct GdmDb *db, void *bs) __asm__("FUN_080e529c");
-
 int GdmDb_ReadTypes(struct GdmDb *db, void *bs)
 {
     int size = -1;
@@ -23,7 +21,7 @@ int GdmDb_ReadTypes(struct GdmDb *db, void *bs)
         return 18;
     if (n <= 0)
         return 9;
-    if (GdmDb_Reserve(&db->vars, &db->n_vars, n, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->vars, &db->n_vars, n, 4) == 0)
         return 1;
     for (i = 0; i < n; i++) {
         if (StarRec_BStrReadInt32(bs, &id) != 0)
@@ -54,12 +52,12 @@ int GdmDb_ReadTypes(struct GdmDb *db, void *bs)
                 return 18;
             if (db->vars[id]->n_values < 0)
                 return 9;
-            if (GdmDb_Reserve(&db->vars[id]->enums, &db->vars[id]->n_enums, db->vars[id]->n_values, 4) == 0)
+            if (GdmDb_Reserve((void **)&db->vars[id]->enums, &db->vars[id]->n_enums, db->vars[id]->n_values, 4) == 0)
                 return 1;
             for (j = 0; j < db->vars[id]->n_values; j++) {
                 if (StarRec_BStrReadInt32(bs, &k) != 0)
                     return 18;
-                if (GdmDb_Reserve(&db->vars[id]->enums, &db->vars[id]->n_enums, k, 4) == 0)
+                if (GdmDb_Reserve((void **)&db->vars[id]->enums, &db->vars[id]->n_enums, k, 4) == 0)
                     return 1;
                 if ((db->vars[id]->enums[k] = GdmDb_ReadString(db->strings, bs)) == 0)
                     return 1;

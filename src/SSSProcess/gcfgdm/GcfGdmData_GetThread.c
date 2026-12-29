@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_GetThread(struct GdmData *d, void **out) __asm__("FUN_0804e76c");
-
 int GcfGdmData_GetThread(struct GdmData *d, void **out)
 {
     int ret = 0;

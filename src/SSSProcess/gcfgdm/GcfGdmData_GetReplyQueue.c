@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_GetReplyQueue(struct GdmData *d, void **out) __asm__("FUN_0804e6b4");
-
 int GcfGdmData_GetReplyQueue(struct GdmData *d, void **out)
 {
     int ret = 0;

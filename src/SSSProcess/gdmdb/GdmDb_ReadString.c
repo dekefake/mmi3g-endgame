@@ -1,10 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdmdb.h"
 
 char *stringpool_add_no_copy(void *strings, int len);
 int StarRec_BStrStrLen(void *bs, int *len);
 int StarRec_BStrReadString8(void *bs, char *str);
-
-const char *GdmDb_ReadString(void *strings, void *bs) __asm__("FUN_080e4df8");
 
 const char *GdmDb_ReadString(void *strings, void *bs)
 {

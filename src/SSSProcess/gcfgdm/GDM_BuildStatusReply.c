@@ -1,16 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdm.h"
 
-int GCFStruct_CreateRespHeader(void *req, void **resp);
-int GCFStruct_AppendIdentFV(void *resp, const char *name, const char *value);
-int GCFCreator_Create(void *resp, char **msg);
-int GCFStruct_FreeGCFStruct(void *resp);
-
-int GDM_BuildStatusReply(char **reply, void *req, const char *status) __asm__("FUN_08052970");
-
-int GDM_BuildStatusReply(char **reply, void *req, const char *status)
+int GDM_BuildStatusReply(char **reply, struct GCFStruct *req, const char *status)
 {
     int ret = 0;
-    void *resp = 0;
+    struct GCFStruct *resp = 0;
     char *msg = 0;
 
     if (reply == 0 || *reply != 0 || req == 0 || status == 0) {
