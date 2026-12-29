@@ -44,13 +44,15 @@ WmaScaled wma_band_gain(WmaCore *core, WmaChannel *channel, int band)
 void wma_shift_samples(WmaCore *core)
 {
     int size = core->frame_size;
+    int half;
     int i;
+    int *samples;
 
     if (core->start >= size) {
         for (i = 0; i < core->channel_count; i++) {
-            int *samples = core->unknown_d8 + i * (size * 3 / 2);
-
-            memcpy(samples, samples + size, (size >> 1) * 4);
+            samples = core->unknown_d8 + i * (size * 3 / 2);
+            half = size >> 1;
+            memcpy(samples, samples + size, half * 2 * sizeof(short));
         }
         core->start -= size;
         core->unknown_f4 -= size;

@@ -195,6 +195,7 @@
 80751c6c wma_maximum
 80752174 fn_80752174
 80752e74 wma_dequantize_v1
+80753a50 wma_resample_channel
 80753be0 wma_check_nonzero
 80753c54 wma_set_nonzero
 80753cd0 wma_band_gain

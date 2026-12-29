@@ -225,10 +225,11 @@
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
 80751c6c 94 src/NvDspCodecs/wma/wma_block.c .text:_wma_maximum 4.32 -o2 -ml3 -mt
 80752174 94 src/NvDspCodecs/wma/wma_buffers.c .text=_fn_80752174 4.32 -o2 -ml3 -mt
+80753a50 178 src/NvDspCodecs/wma/wma_channels.c .text:_wma_resample_channel 4.32 -o2 -ml3 -mt
 80753be0 74 src/NvDspCodecs/wma/wma_core.c .text=_wma_check_nonzero 4.32 -o2 -ml3 -mt
 80753c54 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_set_nonzero 4.32 -o2 -ml3 -mt
 80753cd0 b0 src/NvDspCodecs/wma/wma_core.c .text=_wma_band_gain 4.32 -o2 -ml3 -mt
-80753d80 128 src/NvDspCodecs/wma/wma_core.c .gap=_wma_shift_samples 4.32 -o2 -ml3 -mt
+80753d80 128 src/NvDspCodecs/wma/wma_core.c .text=_wma_shift_samples 4.32 -o2 -ml3 -mt
 80753ea8 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_first_subframe 4.32 -o2 -ml3 -mt
 807541f8 58 src/NvDspCodecs/wma/wma_channels.c .text:_wma_select_dequantizer 4.32 -o2 -ml3 -mt
 807545f0 c0 src/NvDspCodecs/wma/wma_init.c .text=_wma_start 4.32 -o2 -ml3 -mt

@@ -6,6 +6,32 @@ void wma_butterfly(int count, int *left, int *right);
 void wma_pack_stereo(int **samples, int start, int count);
 void wma_pack_mono(int **samples, int start, int count);
 
+void wma_resample_channel(WmaCore *core, WmaChannel *channel)
+{
+    int ratio;
+    int i;
+    int j;
+    int count;
+    int previous = core->subframe_sizes[core->unknown_28 - 1];
+    int size = core->subframe_sizes[core->unknown_28];
+    int *samples = channel->samples;
+
+    if (previous > size) {
+        ratio = previous / size;
+        for (i = 0; i < core->unknown_3c; i++) {
+            samples[i] = samples[i * ratio];
+        }
+    } else if (previous < size) {
+        ratio = size / previous;
+        count = core->unknown_3c / ratio;
+        for (i = count - 1; i >= 0; i--) {
+            for (j = 0; j < ratio; j++) {
+                samples[i * ratio + j] = samples[i];
+            }
+        }
+    }
+}
+
 int wma_select_dequantizer(WmaCore *core)
 {
     if (core->version == 1) {
@@ -22,17 +48,17 @@ int wma_select_dequantizer(WmaCore *core)
 
 void wma_next_offset(WmaCore *core, int *offset)
 {
-    short start;
     short end;
-    short previous = core->subframe_sizes[core->subframe - 1];
+    short start;
     int next;
+    short previous;
 
-    wma_right_overlap(core, previous, core->subframe_sizes[core->subframe], previous, &end, &start);
-    next = end + core->frame_size - previous * 3 / 2 + core->frame_size / 2;
-    if (next >= 32767) {
-        next = 32767;
-    }
-    *offset = next - core->start;
+    previous = core->subframe_sizes[core->subframe - 1];
+    wma_right_overlap(core, previous, core->subframe_sizes[core->subframe], previous, &start, &end);
+    next = start + core->frame_size;
+    next -= previous * 3 / 2;
+    next += core->frame_size / 2;
+    *offset = (next < 32767 ? next : 32767) - core->start;
 }
 
 int wma_pack_samples(WmaCore *core, int start, int count, int **samples)
