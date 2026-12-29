@@ -4,7 +4,6 @@ import shlex
 import shutil
 from glob import glob
 
-from cobjects import CObjects
 from cxxrt import CxxRuntime
 from harman import Harman, cflags
 from openqnx import OpenQNX
@@ -81,7 +80,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
+class Component(Runtime, Harman, Placed, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     DEFINES = DEFINES
@@ -162,13 +161,13 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
             flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
 
-    def compile_at(self, source, output, cwd, path, put, flags, options="", needs=(), edit=""):
+    def compile_at(self, source, output, cwd, path, put, flags, options="", edit=""):
         source = self.source(source)
         puts = " ".join("--put %s %s" % (file, shlex.quote(target)) for file, target in put)
         command = "$python tools/compile_at.py --cwd %s --path %s %s %s $in $out %s -m4 -ml -fno-leading-underscore -nostdinc %s" % (
             cwd, shlex.quote(path), puts, options, xgcc(self.gcc), flags)
         files = [name for file, _ in put for name in (self.files(file) if os.path.isdir(file) else [file]) if not name.startswith("$")]
-        return self.run(output, command + edit, source, needs=[*files, *needs])
+        return self.run(output, command + edit, source, needs=files)
 
     def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), program="$objcopy", names=(), **how):
         name = output or os.path.splitext(os.path.basename(source))[0]
@@ -196,11 +195,12 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
         return self.edge("ld", output, files, needs, ld=self.linker(ld), order=order,
                          flags="-dynamic-linker /usr/lib/ldqnx.so.2 " + options)
 
-    def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None, needs=(), ld=None):
+    def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None):
         flags = "-shared %s%s" % ("-soname %s " % soname if soname else "", options)
+        needs = [exports] if exports else ()
         if exports:
-            flags, needs = "%s --version-script %s" % (flags, exports), [*needs, exports]
-        return self.edge("ld", output, inputs, needs, ld=self.linker(ld), flags=flags, order=" ".join(inputs))
+            flags = "%s --version-script %s" % (flags, exports)
+        return self.edge("ld", output, inputs, needs, ld=self.linker(None), flags=flags, order=" ".join(inputs))
 
     def linker(self, version):
         return "$BINUTILS_%s/ld/ld-new" % (version or self.ld).replace(".", "_")
