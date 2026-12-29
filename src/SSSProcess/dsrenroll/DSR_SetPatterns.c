@@ -256,7 +256,7 @@ int DSR_SetPatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg)
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_SetPatterns: SSDsr_SetErrorMsg() failed");
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_SetPatterns: Invalid message type");
         return 1;
     }

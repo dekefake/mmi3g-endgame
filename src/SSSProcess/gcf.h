@@ -1,7 +1,7 @@
 #ifndef GCF_H
 #define GCF_H
 
-enum {
+enum GcfType {
     GCF_CALL = 1,
     GCF_RESP = 2,
     GCF_ABRT = 3,
@@ -23,12 +23,12 @@ struct GCFFV {
 };
 
 struct GCFStruct {
-    int type;
+    enum GcfType type;
     unsigned int ctrl;
     int id;
     const char **from;
     const char **to;
-    const char *name;
+    char *name;
     struct GCFFV *values;
 };
 

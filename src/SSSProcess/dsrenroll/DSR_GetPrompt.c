@@ -496,7 +496,7 @@ int DSR_GetPrompt(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: SSDsr_SetErrorMsg() failed");
-    if (msg->type == 3) {
+    if (msg->type == GCF_ABRT) {
         StarRec_PAL_MutexWait(enroll->mutex);
         if (enroll->number >= 0 && enroll->encoderMgr != 0 && enroll->extension != 0 && enroll->f64 != 0) {
             StarRec_PAL_MutexSignal(enroll->mutex);
@@ -505,7 +505,7 @@ int DSR_GetPrompt(void *data, struct GCFStruct *msg)
             StarRec_PAL_MutexSignal(enroll->mutex);
         return 0;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Invalid message type");
         return 1;
     }

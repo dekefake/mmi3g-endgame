@@ -6,7 +6,7 @@ int SAIPEvent_AddElem(struct SaipEventLists *lists, struct GCFStruct *gcf)
     const char *destAddr = 0;
     const char *trigger = 0;
     const int *cycleTime = 0;
-    struct GCFListFV *params = 0;
+    struct GCFFV *params = 0;
     struct SaipEvent *event = 0;
     int ret;
 

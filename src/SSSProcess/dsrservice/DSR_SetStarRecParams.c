@@ -1,10 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 unsigned int StarRec_PAL_strlen(const char *s);
-int DSR_SetStarRecParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080eb27c");
+int DSR_SetStarRecParams(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080eb27c");
 
 static inline int SSDsr_SetStarRecParams(struct SSDsr *dsr, const char *params)
 {
@@ -28,10 +26,10 @@ static inline int SSDsr_SetStarRecParams(struct SSDsr *dsr, const char *params)
     return ret;
 }
 
-int DSR_SetStarRecParams(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_SetStarRecParams(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *params = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
     int ret;
 
@@ -43,7 +41,7 @@ int DSR_SetStarRecParams(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_SetStarRecParams: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_SetStarRecParams: Invalid message type");
         return 1;
     }

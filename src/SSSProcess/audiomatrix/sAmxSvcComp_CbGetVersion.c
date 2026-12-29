@@ -4,10 +4,10 @@
 static inline int sAmxSvcComp_GetVersionSendResp(void *cdispatcher, struct GCFStruct *resp)
 {
     int ret = 0;
-    struct GCFListFV *defList = 0;
-    struct GCFListFV *needList = 0;
-    struct GCFListFV *defElem = 0;
-    struct GCFListFV *needElem = 0;
+    struct GCFFV *defList = 0;
+    struct GCFFV *needList = 0;
+    struct GCFFV *defElem = 0;
+    struct GCFFV *needElem = 0;
 
     if (cdispatcher == 0)
         ret = 1;
@@ -113,7 +113,7 @@ int sAmxSvcComp_CbGetVersion(void *data, void *message)
     else if (msg == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetVersion(): invalid parameter 'pMessage'.\n");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetVersion(): invalid message type.");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {

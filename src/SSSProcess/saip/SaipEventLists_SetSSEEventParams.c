@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-int SaipEventLists_SetSSEEventParams(struct SaipEventLists *lists, struct Saip *saip, struct SaipEvent *event, struct GCFListFV *params)
+int SaipEventLists_SetSSEEventParams(struct SaipEventLists *lists, struct Saip *saip, struct SaipEvent *event, struct GCFFV *params)
 {
     int ret = 1;
     unsigned int i = 0;
     char *value = 0;
-    struct GCFListFV *fv = 0;
+    struct GCFFV *fv = 0;
     const char *str;
     const char *id;
 

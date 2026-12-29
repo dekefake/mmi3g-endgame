@@ -3,8 +3,6 @@
 
 struct SPMMsg;
 struct SPMMsgString;
-struct GCFStruct;
-
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);
 int MsgQueue_ReceiveMsg(void *queue, struct SPMMsg **msg);
 int StarRec_PAL_SemaSignal(void *sema);

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
-int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFv **fv);
+int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFV **fv);
 int StarRec_IoFileCRCInit(void **io, const char *path, int mode, int flags);
 int StarRec_IoFileClose(void **file);
 int StarRec_BStrOpen(void **bs, void *io, int a, int b, int c);
@@ -480,7 +480,7 @@ int prompterCheckOTDFileData(struct PromptInst *inst, const char *file, char **p
                      char **country, const char *checkPrompts)
 {
     void *io = 0;
-    struct GCFFv *config = 0;
+    struct GCFFV *config = 0;
     void *bstr = 0;
     int sectionLength = 0;
     char *path;
@@ -546,17 +546,17 @@ int prompterCheckOTDFileData(struct PromptInst *inst, const char *file, char **p
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompterCheckOTDFileData: No OTD-file default name entry defined");
         ret = 9;
-    } else if (config->value == 0) {
+    } else if (config->value.text == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: No OTD-file default name found");
         ret = 9;
-    } else if ((dirLength = StarRec_PAL_strlen(config->value)) == 0) {
+    } else if ((dirLength = StarRec_PAL_strlen(config->value.text)) == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompterCheckOTDFileData: Invalid length of the default OTD-file name");
         ret = 9;
     } else {
         i = dirLength;
         while (i != 0) {
-            ch = config->value[i - 1];
+            ch = config->value.text[i - 1];
             if (ch != '\\' && ch != '/') {
                 dirLength--;
                 i--;
@@ -574,7 +574,7 @@ int prompterCheckOTDFileData(struct PromptInst *inst, const char *file, char **p
             if (path == 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: Can not allocate memory");
                 ret = 9;
-            } else if (StarRec_PAL_strncpy(path, config->value, dirLength) == 0) {
+            } else if (StarRec_PAL_strncpy(path, config->value.text, dirLength) == 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterCheckOTDFileData: StarRec_PAL_strcpy() failed.");
                 ret = 9;

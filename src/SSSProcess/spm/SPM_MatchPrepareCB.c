@@ -94,7 +94,7 @@ int SPM_MatchPrepareCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: no Matcher instance exists.");
         if ((err = BuildAndSendSimpleResp(spm->cdispatcher, 6, msg)) != 1)
             ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: Invalid GCF message type");
     } else if (SPMMatchGetState(matcher) == 2) {
         if (BuildAndSendSimpleResp(spm->cdispatcher, 2, msg) != 1)

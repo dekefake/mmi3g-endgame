@@ -2,7 +2,6 @@
 #include "prompter.h"
 #include "concept.h"
 
-int GCFStruct_GetNextFV4Name(void *fv, const char *name, struct GCFFv **out);
 int StarRecUniConv_Init(void **conv, const char *charset, int a, int b, int c);
 int StarRecUniConv_Deinit(void **conv);
 int StarRecUniConv_UTF8ToX(void *conv, const char *in, void *out, unsigned int *len);
@@ -16,9 +15,9 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
     struct ConceptParam **tmp;
     struct ConceptParam **list = 0;
     int n = 0;
-    struct GCFFv *fv = 0;
+    struct GCFFV *fv = 0;
     unsigned int len = 0;
-    struct GCFFv *item;
+    struct GCFFV *item;
     void *conv = 0;
     int ret = 1;
     struct ConceptWord **words;
@@ -31,18 +30,18 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
     } else if (numParams == 0) {
         ret = 6;
         *params = 0;
-    } else if (GCFStruct_GetNextFV4Name(*(void **)(&gcf->name + 1), "params", &fv) != 0) {
+    } else if (GCFStruct_GetNextFV4Name(gcf->values, "params", &fv) != 0) {
         *params = 0;
         *numParams = 0;
     } else if (fv->type != 5) {
         *params = 0;
         *numParams = 0;
         ret = 6;
-    } else if (fv->value == 0) {
+    } else if (fv->value.text == 0) {
         *params = 0;
         *numParams = 0;
     } else {
-        fv = (struct GCFFv *)fv->value;
+        fv = fv->value.list;
         for (; fv != 0 && ret == 1;) {
             tmp = internStarRec_PAL_realloc(list, n * sizeof(*list) + sizeof(*list));
             if (tmp == 0) {
@@ -77,7 +76,7 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
                             internStarRec_PAL_free(list);
                             list = 0;
                             ret = 9;
-                        } else if (StarRecUniConv_UTF8ToX(conv, fv->value, list[n], &len) != 0) {
+                        } else if (StarRecUniConv_UTF8ToX(conv, fv->value.text, list[n], &len) != 0) {
                             if (list != 0) {
                                 if (list[n]->data.text != 0) {
                                     internStarRec_PAL_free(list[n]->data.text);
@@ -125,10 +124,10 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
                         break;
                     case 3:
                         list[n]->type = 1;
-                        list[n]->data.text = (unsigned short *)fv->value;
+                        list[n]->data.text = (unsigned short *)fv->value.text;
                         break;
                     case 5:
-                        item = (struct GCFFv *)fv->value;
+                        item = fv->value.list;
                         if (item->type == 2) {
                             words = 0;
                             list[n]->type = 4;
@@ -175,7 +174,7 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
                                                 word = 0;
                                             }
                                             ret = 9;
-                                        } else if (StarRecUniConv_UTF8ToX(conv, item->value, word, &len) != 0) {
+                                        } else if (StarRecUniConv_UTF8ToX(conv, item->value.text, word, &len) != 0) {
                                             if (list != 0) {
                                                 if (list[n]->data.text != 0) {
                                                     internStarRec_PAL_free(list[n]->data.text);

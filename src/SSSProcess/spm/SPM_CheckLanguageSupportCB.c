@@ -28,10 +28,10 @@ static inline int CreateGetLanguagesMessage(struct SPM *spm, struct GCFStruct *g
         } else {
             entry = languages->value.list;
             while (entry != 0 && ret == 1) {
-                if (*entry->value.str == 0) {
+                if (*entry->value.text == 0) {
                     CDispatcher_SendError2Router(spm->cdispatcher, "CreateGetLanguagesMessage: empty language");
                     ret = 6;
-                } else if (SPMMsgAddStringToStringList(strings, entry->value.str) != 1) {
+                } else if (SPMMsgAddStringToStringList(strings, entry->value.text) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateGetLanguagesMessage: SPMMsgAddStringToStringList()  failed");
                     ret = 6;
@@ -78,10 +78,10 @@ static inline int CreateGetLanguagesMessage(struct SPM *spm, struct GCFStruct *g
 static inline int BuildAndSendCheckLanguageResp(void *cdispatcher, int status, struct GCFStruct *msg)
 {
     struct GCFStruct *gcf = 0;
-    void *to = 0;
-    void *from = 0;
+    const char **to = 0;
+    const char **from = 0;
     int ret = 1;
-    void *out = 0;
+    char *out = 0;
     struct GCFFV *fv = 0;
     struct GCFFV *languages = 0;
 
@@ -92,13 +92,13 @@ static inline int BuildAndSendCheckLanguageResp(void *cdispatcher, int status, s
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&to, *(void **)msg->from) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&to, *msg->from) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&from, *msg->to) != 0) {
         ret = 0;
     } else if (gcf != 0) {
         gcf->id = msg->id;
-        gcf->type = 2;
+        gcf->type = GCF_RESP;
         gcf->to = to;
         gcf->from = from;
     } else {

@@ -7,7 +7,7 @@ int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *value, d
                                    dynstring_t **path) __asm__("FUN_0805433c");
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
                     const char *filePath) __asm__("FUN_08057904");
-int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFv **fv);
+int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFV **fv);
 int StarRec_LL_seek(void *l, void *item);
 int StarRec_PAL_SemaWait(void *s);
 extern void *prompter_calls;
@@ -174,7 +174,7 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
     struct PromptInst *inst = 0;
-    struct GCFFv *fv = 0;
+    struct GCFFV *fv = 0;
     dynstring_t *name = 0;
     dynstring_t *path = 0;
     struct PromptDomain *elem = 0;
@@ -200,11 +200,11 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 5) {
+        } else if (gcf->type != GCF_CTRL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid GCF message type");
             ret = 1;
         } else {
-            switch (gcf->f4) {
+            switch (gcf->ctrl) {
             case 12:
                 if (prompterResetPrompting(comp) != 1) {
                     CDispatcher_SendError2Router(comp->cdispatcher,
@@ -240,8 +240,8 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                             CDispatcher_SendError2Router(comp->cdispatcher,
                                 "prompterReceiveCtrlMsg: No OTD file name entry in GCF CNTRL CNFG message defined");
                             ret = 1;
-                        } else if (StarRec_PAL_strcmp(fv->value, "") != 0) {
-                            if (prompterExtractOTDFileNamePath(inst, fv->value, &name, &path) != 1) {
+                        } else if (StarRec_PAL_strcmp(fv->value.text, "") != 0) {
+                            if (prompterExtractOTDFileNamePath(inst, fv->value.text, &name, &path) != 1) {
                                 CDispatcher_SendError2Router(comp->cdispatcher,
                                     "prompterReceiveCtrlMsg: prompterExtractOTDFileNamePath() failed");
                                 ret = 1;

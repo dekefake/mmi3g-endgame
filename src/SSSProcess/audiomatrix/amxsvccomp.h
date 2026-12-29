@@ -1,13 +1,6 @@
 #ifndef AMXSVCCOMP_H
 #define AMXSVCCOMP_H
-
-struct GCFListFV;
-
-struct GCFStruct {
-    int type;
-    char f4[20];
-    struct GCFListFV *values;
-};
+#include "../gcf.h"
 
 struct AmxModeName {
     char *name;
@@ -56,18 +49,6 @@ struct AmxSvcComp {
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
 void CDC_ThrowMsg(void *cdispatcher, const char *msg, const char *file, int line, int level, int type);
-int GCFStruct_CreateRespHeader(struct GCFStruct *req, struct GCFStruct **resp);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_GetFVInteger(struct GCFListFV *fv, const char *name, const int **value);
-int GCFStruct_GetNextFV4Name(struct GCFListFV *fv, const char *name, struct GCFListFV **out);
-int GCFStruct_InitListFV(struct GCFListFV **fv, const char *name);
-int GCFStruct_AppendStringListFV(struct GCFListFV *fv, const char *str);
-int GCFStruct_AppendListFV(struct GCFListFV *list, struct GCFListFV *fv);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, struct GCFListFV *fv);
-int GCFStruct_FreeFV(struct GCFListFV *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_MutexWait(void *mutex);
@@ -90,7 +71,7 @@ int sAmxSvcComp_CbGetVersion(void *data, void *message) __asm__("FUN_0806e65c");
 int AudioMatrix_GetMatrixModeState(void *matrix, const char *name, unsigned int *option) __asm__("FUN_080f6d4c");
 int AudioMatrix_CheckMatrixModeOverlap(void *matrix, const char *name) __asm__("FUN_080f6eac");
 int AudioMatrix_SetMatrixMode(void *matrix, const char *name, unsigned int option) __asm__("FUN_080f6fbc");
-int AudioMatrix_SetTrace(void *matrix, struct GCFListFV *channels, int period,
+int AudioMatrix_SetTrace(void *matrix, struct GCFFV *channels, int period,
     AmxTraceFn trace) __asm__("FUN_080f77ac");
 int AudioMatrix_AddInputChannel(void *matrix, const char *name, void **channel) __asm__("FUN_080f63f8");
 int AudioMatrix_RemoveInputChannel(void *matrix, void *channel) __asm__("FUN_080f656c");

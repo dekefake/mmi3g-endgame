@@ -2,7 +2,6 @@
 #include "stts.h"
 
 int sss_close(void *connection);
-int GCFParse_DeInit(void **parser);
 int SSSConfigMgr_Free(void **mgr);
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");
 

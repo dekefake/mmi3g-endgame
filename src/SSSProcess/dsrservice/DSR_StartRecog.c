@@ -1,14 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int maxResults, int initTimeout, int maxTimeout,
     int finTimeout, const char *toFile, int last) __asm__("FUN_080e8be8");
-int DSR_StartRecog(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080e9248");
+int DSR_StartRecog(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080e9248");
 
-int DSR_StartRecog(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_StartRecog(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *rules = 0;
     const char *toFile = 0;
@@ -16,7 +13,7 @@ int DSR_StartRecog(struct SSDsr *handle, struct DsrMessage *msg)
     int *initTimeout = 0;
     int *maxTimeout = 0;
     int *finTimeout = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
 
     if (handle == 0)
@@ -27,7 +24,7 @@ int DSR_StartRecog(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_StartRecog: Invalid message type");
         return 1;
     }

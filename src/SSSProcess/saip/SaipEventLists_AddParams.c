@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-int SaipEventLists_AddParams(struct SaipEventLists *lists, struct SaipEvent *event, struct GCFListFV *params)
+int SaipEventLists_AddParams(struct SaipEventLists *lists, struct SaipEvent *event, struct GCFFV *params)
 {
     int ret = 1;
-    struct GCFListFV *fv;
+    struct GCFFV *fv;
     unsigned int len;
     char *buf;
     const char *str;
@@ -12,11 +12,11 @@ int SaipEventLists_AddParams(struct SaipEventLists *lists, struct SaipEvent *eve
     if (event == 0 || params == 0 || lists == 0)
         ret = 3;
     else {
-        fv = params->elem;
+        fv = params->value.list;
         if (fv == 0)
             ret = 3;
         while (fv != 0 && ret == 1 && event->paramCnt <= 9) {
-            str = (const char *)fv->elem;
+            str = fv->value.text;
             len = StarRec_PAL_strlen(str);
             if (len != 0) {
                 buf = internStarRec_PAL_calloc(len + 1, 1);

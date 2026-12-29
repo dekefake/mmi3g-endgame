@@ -25,7 +25,7 @@ int DSR_GetPromptGetStatus(void *data, struct GCFStruct *msg)
     } else if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPromptGetStatus: SSDsr_SetErrorMsg() failed");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPromptGetStatus: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {

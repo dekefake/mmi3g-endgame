@@ -9,7 +9,7 @@ int DSR_GetPatternNrList(struct SSDsrEnroll *handle, struct GCFStruct *msg)
     const char *rulename = 0;
     int count = -1;
     int *list = 0;
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     struct GCFStruct *resp = 0;
     unsigned int i = 0;
     const char *status;
@@ -24,7 +24,7 @@ int DSR_GetPatternNrList(struct SSDsrEnroll *handle, struct GCFStruct *msg)
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatternNrList: SSDsr_SetErrorMsg() failed");
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatternNrList: Invalid message type");
         return 1;
     }

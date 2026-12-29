@@ -32,7 +32,7 @@ int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, c
                     ret = 0;
                 } else {
                     if (config->value.list != 0 && config->value.list->type == 2 &&
-                        StarRec_PAL_strcmp(config->value.list->value.str, name) == 0) {
+                        StarRec_PAL_strcmp(config->value.list->value.text, name) == 0) {
                         item = config->value.list->next;
                         if (item->type == 2) {
                             config = item;
@@ -44,10 +44,10 @@ int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, c
                 }
             }
             if (ret == 1) {
-                if (config == 0 || config->value.str == 0) {
+                if (config == 0 || config->value.text == 0) {
                     ret = 0;
                 } else {
-                    str = Files_MakeFileName(config->value.str, file);
+                    str = Files_MakeFileName(config->value.text, file);
                     *path = str;
                     if (str == 0)
                         ret = 0;

@@ -2,8 +2,8 @@
 #define SAOP_H
 
 #include "../saip/saip.h"
+#include "../gcf.h"
 
-struct GCFStruct;
 struct SaopDevice;
 
 struct SaopMessage {
@@ -194,14 +194,6 @@ int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **han
 int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params,
     const char *resp, void *fn, void *arg);
 int CDispatcher_AddCtrlMsgListener(void *cdispatcher, const char *svc, int type, void *fn, void *arg);
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 
 int ConfigMgr_GetNumValueElems(void *mgr, const char *section, const char *key, unsigned int *count);
 int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *section, const char *key, int elem, int min, int max,
@@ -304,7 +296,7 @@ int SaopConfig_Create(struct SaopConfig **out, void *mgr, int instId) __asm__("F
 
 int SaopDbgInfo_Destroy(struct SaopDbgInfo **dbg) __asm__("FUN_08091990");
 int SaopDbgInfo_Create(struct SaopDbgInfo **out, void *trace, int instId) __asm__("FUN_08091a38");
-int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, void *values) __asm__("FUN_08091b1c");
+int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, struct GCFFV *values) __asm__("FUN_08091b1c");
 int SaopDbgInfo_Trace(struct SaopDbgInfo *dbg, int module, const char *name, unsigned int channel, int size,
     const void *data) __asm__("FUN_08091d44");
 

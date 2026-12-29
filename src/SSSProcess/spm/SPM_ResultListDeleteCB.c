@@ -47,7 +47,7 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
     if (spm == 0 || msg == 0) {
         ret = 1;
         failed = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         failed = 1;
     } else if (GCFStruct_GetString(msg, "result_list", &name) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,

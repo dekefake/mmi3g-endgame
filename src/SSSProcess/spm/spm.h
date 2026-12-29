@@ -1,5 +1,6 @@
 #ifndef SPM_H
 #define SPM_H
+#include "../gcf.h"
 
 struct SPMMatcher;
 struct SPMConverter;
@@ -7,29 +8,6 @@ struct SPMSCLBuff;
 struct SPMResBuff;
 struct SPMMsg;
 struct Tracer;
-
-union GCFValue {
-    struct GCFFV *list;
-    const char *str;
-    int number;
-};
-
-struct GCFFV {
-    struct GCFFV *next;
-    int f4[3];
-    int type;
-    union GCFValue value;
-};
-
-struct GCFStruct {
-    int type;
-    int f4;
-    int id;
-    void *from;
-    void *to;
-    int f20;
-    struct GCFFV *values;
-};
 
 struct SPMCallbacks {
     void *f0;
@@ -53,9 +31,6 @@ struct SPM {
 
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);
-int GCFStruct_Init(struct GCFStruct **gcf);
-int GCFStruct_AddGCFAddr(void **addr, void *name);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
 int CDispatcher_SendMsg2Router(void *cdispatcher, void *msg);
 int CDispatcher_GetSvcConfig(void *cdispatcher, const char *service, const char *key, void *config);
 char *Files_MakeFileName(const char *dir, const char *name);

@@ -1,5 +1,4 @@
-struct GCFStruct;
-
+#include "../gcf.h"
 struct uarSync {
     void *mutex;
     void *sema;

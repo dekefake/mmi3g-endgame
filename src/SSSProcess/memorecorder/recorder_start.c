@@ -296,7 +296,7 @@ static inline int sRecorder_GCFGetCheckStartParams(struct sRecorder *rec, struct
                 }
             }
             if (ret == 0) {
-                if (sRecorder_CopyString(rec, *call->addr, &rec->eventAddr) != 0) {
+                if (sRecorder_CopyString(rec, *call->from, &rec->eventAddr) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_GCFGetCheckStartParams(): sRecorder_CopyString() failed.",
                         "sss/SW/memorecorder/recorder.c", 7274, 1, 1);
@@ -419,7 +419,7 @@ int sRecorder_CBStart(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStart(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 10891, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStart(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 10897, 1, 1);
         ret = 1;

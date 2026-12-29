@@ -1,15 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "../gcf.h"
 #include "verulelist.h"
 
-struct GCFStruct {
-    int type;
-};
-
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
-int GCFStruct_CreateRespHeader(struct GCFStruct *req, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 
 int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, struct GCFStruct *msg)
 {
@@ -27,7 +20,7 @@ int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, s
             "VERulePatternList_SetVERulePatternInList(): invalid parameter msg.");
         return 1;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(list->cdispatcher,
             "VERulePatternList_SetVERulePatternInList: Invalid GCF message type");
         return 1;

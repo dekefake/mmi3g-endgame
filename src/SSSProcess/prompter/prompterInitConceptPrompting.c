@@ -6,7 +6,7 @@ int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *section, const char 
 int StarRec_LL_init(void **list);
 void StarRec_PAL_srand(unsigned int seed);
 int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **handle);
-int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFv **fv);
+int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFV **fv);
 int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *config, dynstring_t **name, dynstring_t **path)
     __asm__("FUN_0805433c");
 int prompterLoadOTD(struct PromptInst *inst, const char *fileName, const char *filePath) __asm__("FUN_08057904");
@@ -101,8 +101,8 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "prompterInitConceptPrompting: No OTD file default name entry defined !");
                     ret = 9;
-                } else if (StarRec_PAL_strlen(inst->otdConfig->value) != 0) {
-                    if (prompterExtractOTDFileNamePath(inst, inst->otdConfig->value, &inst->f156, &inst->f160) != 1) {
+                } else if (StarRec_PAL_strlen(inst->otdConfig->value.text) != 0) {
+                    if (prompterExtractOTDFileNamePath(inst, inst->otdConfig->value.text, &inst->f156, &inst->f160) != 1) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterInitConceptPrompting: prompterExtractOTDFileNamePath() failed !");
                         ret = 9;

@@ -472,7 +472,7 @@ int DSR_TextEnroll(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         SEND_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         SEND_ERROR(enroll, "DSR_TextEnroll: Invalid message type");
         return 1;
     }

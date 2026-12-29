@@ -1,5 +1,6 @@
 #include "decodertts.h"
 #include "../codecmgr/decodermgr.h"
+#include "../gcf.h"
 
 typedef unsigned char u8;
 
@@ -26,13 +27,6 @@ struct Svox {
     char voiceFile[512];
     char voiceDir[1024];
     int sendInfo;
-};
-
-struct GcfMessage {
-    int type;
-    int priority;
-    int f8[3];
-    char *address;
 };
 
 struct SttsMap {
@@ -232,13 +226,6 @@ int StarRec_PAL_fread(void *buf, unsigned int size, unsigned int n, void *file);
 int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_MutexDeInit(void **mutex);
 int StarRec_PAL_MutexInit(void **mutex);
-int GCFStruct_Init(struct GcfMessage **msg);
-int GCFStruct_InitFV(void **fv, const char *name);
-int GCFStruct_setFVValueIdentifier(void *fv, const char *value);
-int GCFStruct_AppendFV(struct GcfMessage *msg, void *fv);
-int GCFStruct_FreeGCFStruct(struct GcfMessage *msg);
-int GCFCreator_Create(struct GcfMessage *msg, char **text);
-int GCFCreator_FreeGCFMsg(char *text);
 void *sss_open(const char *name, int flags);
 void StarRec_PAL_msleep(int ms);
 int SttsText_Free(struct SttsMap *map) __asm__("FUN_080dd264");

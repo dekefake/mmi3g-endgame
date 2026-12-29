@@ -1,23 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-struct GCFListFV {
-    int f0[4];
-    int type;
-    void *value;
-};
-
 int dynstring_init(char ***str);
 int dynstring_append(char **str, const char *fmt, ...);
 int dynstring_deInit(char ***str);
-int GCFStruct_InitListFV(struct GCFListFV **fv, const char *name);
-int GCFStruct_AppendStringListFV(struct GCFListFV *fv, const char *str);
-int GCFStruct_AppendListFV(void *list, struct GCFListFV *fv);
-int GCFStruct_FreeFV(struct GCFListFV *fv);
 
 int SPMMatchAppendInfo(struct SPMMatcher *matcher, void *list, int id, const char *name)
 {
-    struct GCFListFV *fv = 0;
+    struct GCFFV *fv = 0;
     char **str = 0;
     unsigned value;
     int ret = 1;

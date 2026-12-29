@@ -1,4 +1,5 @@
 #include "../codecmgr/decodermgr.h"
+#include "../gcf.h"
 
 typedef struct {
     char *str;
@@ -12,14 +13,6 @@ struct PrompterParams {
     const char *recorderName;
     int f16;
     struct DecoderDef *decoders;
-};
-
-struct GCFFv {
-    struct GCFFv *next;
-    char *name;
-    int f8[2];
-    int type;
-    char *value;
 };
 
 struct PromptMarker {
@@ -86,7 +79,7 @@ struct PromptInst {
     struct GCFStruct *waitRespGcf;
     struct GCFStruct *abortRespGcf;
     struct GCFStruct *f92;
-    struct GCFFv *otdConfig;
+    struct GCFFV *otdConfig;
     void *decoderMgr;
     const char *activeDecoder;
     const char *ttsDecoder;
@@ -152,29 +145,9 @@ struct PromptComp {
     struct PrompterParams *params;
 };
 
-enum GcfType { GCF_NONE, GCF_REQ, GCF_RESP };
-
-struct GCFStruct {
-    enum GcfType type;
-    int f4;
-    unsigned int id;
-    const char **src;
-    const char **dst;
-    char *name;
-};
-
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
 int CDispatcher_SendGCFStruct2Router(void *d, struct GCFStruct *gcf);
-int GCFStruct_Init(struct GCFStruct **gcf);
-int GCFStruct_AddGCFAddr(const char ***addr, const char *name);
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_AppendStringFV(struct GCFStruct *gcf, const char *key, const char *value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *key, const char *value);
-int GCFStruct_InitFV(void **fv, const char *key);
-int GCFStruct_setFVValueIdentifier(void *fv, const char *value);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 int MsgQueue_Init(void **q, int size);
 int MsgQueue_DeInit(void **q);
 int MsgQueue_SendMsg(void *q, void *msg, int timeout);

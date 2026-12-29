@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
 int prompterCheckOTDFileData(struct PromptInst *inst, const char *file, char **project, char **cpd, char **language,
@@ -16,13 +10,13 @@ static inline int prompterSendCheckOTDResp(void *cdispatcher, struct GCFStruct *
                                            const char *project, const char *cpd, const char *language, const char *country)
 {
     int ret = 1;
-    void *defList = 0;
-    void *projectStrings = 0;
-    void *cpdStrings = 0;
-    void *languageStrings = 0;
-    void *countryStrings = 0;
-    void *needList = 0;
-    void *needStrings = 0;
+    struct GCFFV *defList = 0;
+    struct GCFFV *projectStrings = 0;
+    struct GCFFV *cpdStrings = 0;
+    struct GCFFV *languageStrings = 0;
+    struct GCFFV *countryStrings = 0;
+    struct GCFFV *needList = 0;
+    struct GCFFV *needStrings = 0;
 
     if (cdispatcher == 0) {
         ret = 6;
@@ -255,7 +249,7 @@ int prompt_CheckOTD(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_CheckOTD: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_CheckOTD: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {

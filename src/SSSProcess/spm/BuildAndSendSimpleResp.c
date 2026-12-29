@@ -1,20 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
-int GCFStruct_InitFV(void **fv, const char *name);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_SetFV_Value(void *fv, int type, const char *value);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-int GCFCreator_Create(struct GCFStruct *gcf, void **msg);
-
 int BuildAndSendSimpleResp(void *cdispatcher, int status, struct GCFStruct *msg)
 {
     struct GCFStruct *gcf = 0;
-    void *to = 0;
-    void *from = 0;
-    void *out = 0;
-    void *fv = 0;
+    const char **to = 0;
+    const char **from = 0;
+    char *out = 0;
+    struct GCFFV *fv = 0;
     int ret = 1;
 
     if (cdispatcher == 0) {
@@ -24,13 +17,13 @@ int BuildAndSendSimpleResp(void *cdispatcher, int status, struct GCFStruct *msg)
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&to, *(void **)msg->from) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&to, *msg->from) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&from, *msg->to) != 0) {
         ret = 0;
     } else {
         gcf->id = msg->id;
-        gcf->type = 2;
+        gcf->type = GCF_RESP;
         gcf->to = to;
         gcf->from = from;
     }

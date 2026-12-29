@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int SSDsr_SetId(struct SSDsr *handle, struct DsrMessage *msg)
+int SSDsr_SetId(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
 
@@ -12,7 +12,7 @@ int SSDsr_SetId(struct SSDsr *handle, struct DsrMessage *msg)
     dsr = handle;
     if (dynstring_reset(dsr->id) != 0)
         return 0;
-    if (dynstring_append(dsr->id, msg->id->text) != 0)
+    if (dynstring_append(dsr->id, *msg->from) != 0)
         return 0;
     StarRec_PAL_MutexWait(dsr->eventLock);
     dsr->confirmed = 0;

@@ -6,18 +6,12 @@ struct ListFV {
     void *first;
 };
 
-int GCFStruct_InitFV(void **fv, const char *name);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_SetFV_Value(void *fv, int type, const char *value);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_AppendStringListFV(void *fv, const char *value);
 int SPMConvertAppendLanguages(struct GCFStruct *gcf, unsigned status, int count, const char **languages)
     __asm__("FUN_08078158");
 
 int SPMConvertAppendLanguages(struct GCFStruct *gcf, unsigned status, int count, const char **languages)
 {
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     int i = 0;
     int ret = 1;
 

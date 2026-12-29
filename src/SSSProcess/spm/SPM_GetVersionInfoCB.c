@@ -40,9 +40,9 @@ static inline int BuildAndSendGetVersInfoResp(void *cdispatcher, int status, str
 {
     int ret = 1;
     struct GCFStruct *gcf = 0;
-    void *to = 0;
-    void *from = 0;
-    void *out = 0;
+    const char **to = 0;
+    const char **from = 0;
+    char *out = 0;
     struct GCFFV *fv = 0;
     struct GCFFV *list = 0;
     struct GCFFV *entry = 0;
@@ -54,13 +54,13 @@ static inline int BuildAndSendGetVersInfoResp(void *cdispatcher, int status, str
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&to, *(void **)msg->from) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&to, *msg->from) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&from, *msg->to) != 0) {
         ret = 0;
     } else if (gcf != 0) {
         gcf->id = msg->id;
-        gcf->type = 2;
+        gcf->type = GCF_RESP;
         gcf->to = to;
         gcf->from = from;
     } else {
@@ -163,7 +163,7 @@ int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg)
 
     if (spm == 0 || msg == 0)
         return 1;
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: Invalid GCF message type");
         return 0;
     }

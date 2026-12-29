@@ -24,7 +24,7 @@ int prompterAbortPrompt(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 3) {
+        } else if (gcf->type != GCF_ABRT) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterAbortPrompt: Invalid message type");
             ret = 1;
         } else if (prompterGetPrompterInstance(comp, "SDS", &inst, &domain) != 1) {

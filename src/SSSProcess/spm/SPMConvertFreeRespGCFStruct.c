@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-
 int SPMConvertFreeRespGCFStruct(struct GCFStruct **resp) __asm__("FUN_08077f7c");
 
 int SPMConvertFreeRespGCFStruct(struct GCFStruct **resp)

@@ -1,12 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DSR_AbortRecog(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ec7b8");
+int DSR_AbortRecog(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ec7b8");
 
-int DSR_AbortRecog(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_AbortRecog(struct SSDsr *handle, struct GCFStruct *msg)
 {
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
 
     if (handle == 0)
@@ -22,7 +21,7 @@ int DSR_AbortRecog(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_AbortRecog: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_AbortRecog: Invalid message type");
         return 1;
     }

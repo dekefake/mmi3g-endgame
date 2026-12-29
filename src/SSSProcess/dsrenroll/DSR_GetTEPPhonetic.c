@@ -9,7 +9,6 @@ int dynstring_init(struct DynString **s);
 int dynstring_deInit(struct DynString **s);
 int dynstring_append(struct DynString *s, const char *fmt, ...);
 int dynstring_reset(struct DynString *s);
-int GCFStruct_AppendStringListFV(void *fv, const char *value);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
@@ -204,7 +203,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
 {
     struct SSDsrEnroll *enroll = 0;
     struct GCFStruct *resp = 0;
-    void *tags = 0;
+    struct GCFFV *tags = 0;
     const char *rulename = 0;
     const char **list = 0;
     int consistent = 0;
@@ -224,7 +223,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
     } else if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsr_SetErrorMsg() failed");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {

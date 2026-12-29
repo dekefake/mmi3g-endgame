@@ -529,7 +529,7 @@ int sRecorder_CBCheckConsistency(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBCheckConsistency(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 10751, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBCheckConsistency(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 10757, 1, 1);
         ret = 1;

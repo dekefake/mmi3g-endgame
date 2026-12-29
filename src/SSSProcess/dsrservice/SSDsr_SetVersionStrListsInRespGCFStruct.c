@@ -1,21 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_AppendFV(void *msg, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
+int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, struct GCFStruct *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
 
-int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
+int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, struct GCFStruct *response, const char *version, const char *info)
 {
-    void *def = 0;
-    void *versionList = 0;
-    void *infoList = 0;
-    void *need = 0;
-    void *needList = 0;
+    struct GCFFV *def = 0;
+    struct GCFFV *versionList = 0;
+    struct GCFFV *infoList = 0;
+    struct GCFFV *need = 0;
+    struct GCFFV *needList = 0;
     int ret = 0;
 
     if (dsr == 0) {

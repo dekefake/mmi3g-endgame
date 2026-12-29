@@ -8,7 +8,7 @@ int SaipEventLists_SendSSEParamEvents(struct SaipEventLists *lists, struct Saip 
     int res = 0;
     struct SaipEvent *event = 0;
     struct GCFStruct *gcf = 0;
-    struct GCFListFV *params = 0;
+    struct GCFFV *params = 0;
 
     if (lists == 0 || saip == 0) {
         ret = 4;

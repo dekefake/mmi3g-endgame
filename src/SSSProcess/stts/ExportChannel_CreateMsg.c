@@ -6,7 +6,7 @@ int ExportChannel_CreateMsg(void *channel, const char *name, int type, char **ou
 int ExportChannel_CreateMsg(void *channel, const char *name, int type, char **out)
 {
     int ret = 0;
-    struct GcfMessage *gcf = 0;
+    struct GCFStruct *gcf = 0;
     char *msg = 0;
     char *text;
 
@@ -17,13 +17,13 @@ int ExportChannel_CreateMsg(void *channel, const char *name, int type, char **ou
     else if (GCFStruct_Init(&gcf) != 0)
         ret = 5;
     else {
-        gcf->type = 5;
-        gcf->priority = type;
-        gcf->address = internStarRec_PAL_calloc(StarRec_PAL_strlen(name) + 1, 1);
-        if (gcf->address == 0)
+        gcf->type = GCF_CTRL;
+        gcf->ctrl = type;
+        gcf->name = internStarRec_PAL_calloc(StarRec_PAL_strlen(name) + 1, 1);
+        if (gcf->name == 0)
             ret = 3;
         else {
-            StarRec_PAL_strcpy(gcf->address, name);
+            StarRec_PAL_strcpy(gcf->name, name);
             if (GCFCreator_Create(gcf, &msg) != 0)
                 ret = 5;
             else {

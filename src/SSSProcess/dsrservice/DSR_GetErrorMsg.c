@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-rerun-cse-after-loop */
 #include "dsrservice.h"
 
-int DSR_GetErrorMsg(struct SSDsr *self, struct DsrMessage *msg)
+int DSR_GetErrorMsg(struct SSDsr *self, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = self;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     const char *text;
 
     if (dsr == 0)
@@ -13,7 +13,7 @@ int DSR_GetErrorMsg(struct SSDsr *self, struct DsrMessage *msg)
         CDispatcher_SendError2Router(dsr->router, "DSR_GetErrorMsg: Passed parameter msg invalid");
         return 1;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_GetErrorMsg: Invalid message type");
         return 1;
     }
