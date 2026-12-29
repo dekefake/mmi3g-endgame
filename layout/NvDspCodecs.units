@@ -24,6 +24,14 @@
 808937b8 25 src/NvDspCodecs/vc1/mvdiff_x_set.c
 808937e0 25 src/NvDspCodecs/vc1/mvdiff_y_set.c
 80893808 30 src/NvDspCodecs/vc1/mv_pred_avail_4mv.c
+80893a00 e30 src/NvDspCodecs/vc1/ac_low_motion_intra_vlc.c
+80894830 e30 src/NvDspCodecs/vc1/ac_low_motion_inter_vlc.c
+80895660 4f98 src/NvDspCodecs/vc1/ac_high_motion_intra_vlc.c
+8089a5f8 4088 src/NvDspCodecs/vc1/ac_high_motion_inter_vlc.c
+8089e680 3240 src/NvDspCodecs/vc1/ac_high_rate_intra_vlc.c
+808a18c0 4ea0 src/NvDspCodecs/vc1/ac_high_rate_inter_vlc.c
+808a6760 1960 src/NvDspCodecs/vc1/ac_mid_rate_intra_vlc.c
+808a80c0 3c38 src/NvDspCodecs/vc1/ac_mid_rate_inter_vlc.c
 808abcf8 20 src/NvDspCodecs/vc1/mvdiff_vlc_descs.c
 808abd18 288 src/NvDspCodecs/vc1/mvdiff_vlc_tab0.c
 808abfa0 280 src/NvDspCodecs/vc1/mvdiff_vlc_tab1.c
