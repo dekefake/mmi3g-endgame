@@ -1236,8 +1236,7 @@ C0804afbc::C0804afbc(const C0804afbc &o)
     : m0(o.m0), m4(o.m4), m12(o.m12), m16(o.m16), m20(o.m20), m24(o.m24), m26(o.m26)
 {
 }
-
-extern const char file0804ec24[] __asm__("s_08076a5c") = "CHBEvent.cpp";
+extern const char file0804ec24[] __asm__("s_08076a5c");
 int get0804ec10() __asm__("FUN_0804ec10");
 void a0804ea9c(int x, int a, int b) __asm__("FUN_0804ea9c");
 void b0804eadc(int x, int a, int b) __asm__("FUN_0804eadc");
@@ -1491,20 +1490,6 @@ void f080454c8(A080454c8 *a, void *x)
 {
     T080454c8 t(a->m0, *a->m4, *a->m8, a->m12, a->m16);
     run080454c8(x, &t);
-}
-
-struct S0804c078 { int m[5]; int m20; unsigned short m24; };
-extern const char file0804c078[] __asm__("s_08076740") = "CHBProxyEvent.cpp";
-void a0804eb48(S0804c078 *s, int id) __asm__("FUN_0804eb48");
-void b0804eb90(S0804c078 *s, int id, int z) __asm__("FUN_0804eb90");
-void f0804c078(S0804c078 *s) __asm__("FUN_0804c078");
-void f0804c078(S0804c078 *s)
-{
-    if (~s->m20 >= 0) {
-        hbAssertFailed(59, file0804c078);
-        a0804eb48(s, 0x7fff);
-    } else
-        b0804eb90(s, s->m24, 1);
 }
 
 struct P08053b00 { P08053b00(); char m[28]; };

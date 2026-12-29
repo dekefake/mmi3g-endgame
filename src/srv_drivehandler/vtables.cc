@@ -58,19 +58,13 @@ void FUN_0804b2ac();
 void FUN_0804b3c8();
 void FUN_0804be4c();
 void FUN_0804befc();
-void FUN_0804c02c();
-void FUN_0804c04c();
 void FUN_0804c078();
 void FUN_0804c0cc();
-void FUN_0804c148();
 void FUN_0804c198();
 void FUN_0804c218();
 void FUN_0804c238();
-void FUN_0804c564();
-void FUN_0804c584();
 void FUN_0804c5b0();
 void FUN_0804c628();
-void FUN_0804c6a4();
 void FUN_0804c7b4();
 void FUN_0804c850();
 void FUN_0804c870();
@@ -82,23 +76,11 @@ void FUN_0804de24();
 void FUN_0804de7c();
 void FUN_0804dff8();
 void FUN_0804e03c();
-void FUN_0804e1b0();
-void FUN_0804e1d0();
 void FUN_0804e1fc();
-void FUN_0804e6f4();
-void FUN_0804e714();
-void FUN_0804e740();
-void FUN_0804e7a8();
 void FUN_0804e970();
 void FUN_0804e9a4();
 void FUN_0804ea34();
 void FUN_0804ea80();
-void FUN_0804ebd8();
-void FUN_0804ecc4();
-void FUN_0804ed44();
-void FUN_0804ed78();
-void FUN_0804ee7c();
-void FUN_0804ee9c();
 void FUN_080507a0();
 void FUN_080507b8();
 void FUN_08050c54();
@@ -152,8 +134,6 @@ void FUN_08059918();
 void FUN_08059964();
 void FUN_080599b4();
 void FUN_080599c2();
-void FUN_0805b220();
-void FUN_0805b238();
 void FUN_0805b610();
 void FUN_0805b640();
 void FUN_0805b678();
@@ -599,12 +579,6 @@ void FUN_0807430c();
 void __cxa_pure_virtual();
 }
 
-extern const Vtable<5> vtable_V080751b4 __asm__("d_080751ac") = {
-    0, 0, {
-        FUN_0804e1b0, FUN_0804e1d0, FUN_0804e1fc, FUN_080437e0, __cxa_pure_virtual
-    }
-};
-
 extern const Vtable<4> vtable_CHBProxyMux __asm__("d_080751c8") = {
     0, 0, {
         FUN_0804b2ac, FUN_0804b22c, FUN_0804b3c8, FUN_080437f4
@@ -676,23 +650,9 @@ extern const Vtable<4> vtable_V0807663c __asm__("d_08076634") = {
     }
 };
 
-extern const Vtable<9> vtable_V08076704 __asm__("d_080766fc") = {
-    0, 0, {
-        FUN_0804c02c, FUN_0804c04c, FUN_0804c148, FUN_0804c078, FUN_0804c0cc, __cxa_pure_virtual, FUN_0804c198,
-        __cxa_pure_virtual, __cxa_pure_virtual
-    }
-};
-
 extern const Vtable<4> vtable_V08076730 __asm__("d_08076728") = {
     0, 0, {
         FUN_0804c218, FUN_0804c238, __cxa_pure_virtual, __cxa_pure_virtual
-    }
-};
-
-extern const Vtable<9> vtable_V08076774 __asm__("d_0807676c") = {
-    0, 0, {
-        FUN_0804c564, FUN_0804c584, FUN_0804c6a4, FUN_0804c5b0, FUN_0804c628, __cxa_pure_virtual, FUN_0804c7b4,
-        __cxa_pure_virtual, __cxa_pure_virtual
     }
 };
 
@@ -716,28 +676,9 @@ extern const Vtable<5> vtable_080769b0 __asm__("d_080769a8") = {
     }
 };
 
-extern const Vtable<9> vtable_V0804e68c __asm__("d_080769d8") = {
-    0, 0, {
-        FUN_0804e6f4, FUN_0804e714, FUN_0804e740, __cxa_pure_virtual, FUN_0804e7a8, __cxa_pure_virtual,
-        __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual
-    }
-};
-
 extern const Vtable<5> vtable_CHBEventThread __asm__("d_08076a10") = {
     0, 0, {
         FUN_0804e970, FUN_0804e9a4, FUN_0804ea34, FUN_0804ea80, FUN_080597c0
-    }
-};
-
-extern const Vtable<5> vtable_08076a34 __asm__("d_08076a2c") = {
-    0, 0, {
-        FUN_0804ed78, FUN_0804ed44, FUN_0804ecc4, FUN_0804ebd8, __cxa_pure_virtual
-    }
-};
-
-extern const Vtable<3> vtable_V08076a50 __asm__("d_08076a48") = {
-    0, 0, {
-        FUN_0804ee7c, FUN_0804ee9c, __cxa_pure_virtual
     }
 };
 
@@ -813,12 +754,6 @@ extern const Vtable<5> vtable_V08059734 __asm__("d_08077a20") = {
 extern const Vtable<4> vtable_L0805986c __asm__("d_08077a3c") = {
     0, 0, {
         FUN_08059918, FUN_08059964, FUN_080599b4, FUN_080599c2
-    }
-};
-
-extern const Vtable<3> vtable_W08077c8c __asm__("d_08077c84") = {
-    0, 0, {
-        FUN_0805b220, FUN_0805b238, __cxa_pure_virtual
     }
 };
 

@@ -375,26 +375,6 @@ void *call08047aa8(void *p, void *q)
 }
 
 char obj0804c148[4] __asm__("d_080804f4");
-void *target0804c148(void *p, void *q) __asm__("FUN_0804e740");
-void *call0804c148(void *p, void *q) __asm__("FUN_0804c148");
-
-void *call0804c148(void *p, void *q)
-{
-    if (q == obj0804c148)
-        return p;
-    return target0804c148(p, q);
-}
-
-extern char obj0804c6a4[] __asm__("d_08080500");
-void *target0804c6a4(void *p, void *q) __asm__("FUN_0804e740");
-void *call0804c6a4(void *p, void *q) __asm__("FUN_0804c6a4");
-
-void *call0804c6a4(void *p, void *q)
-{
-    if (q == obj0804c6a4)
-        return p;
-    return target0804c6a4(p, q);
-}
 
 extern char obj0805b984[] __asm__("d_08080750");
 void *target0805b984(void *p, void *q) __asm__("FUN_0804e740");
