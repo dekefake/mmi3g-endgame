@@ -11,22 +11,22 @@ int ObjectAccessCore_GetColumn(struct OACore *db, const char *sql, char ***resul
 
 int ObjectAccessCore_GetColumn(struct OACore *db, const char *sql, char ***result, int *nrow)
 {
-    register int ret __asm__("r12") = 4;
+    int ret = 1;
     int ncol;
     char *err;
 
     err = 0;
     ncol = 0;
     if (ObjectAccessCore_FreeName(db) == 0)
-        ;
+        ret = 4;
     else if (sql == 0)
-        ;
+        ret = 4;
     else if (result == 0)
-        ;
+        ret = 4;
     else if (*result != 0)
-        ;
+        ret = 4;
     else if (nrow == 0)
-        ;
+        ret = 4;
     else if (Unidb_GetTable(db ? db->id : 0, sql, result, nrow, &ncol, &err) != 0) {
         ret = 8;
         ObjectAccessCore_FreeResult(&err);

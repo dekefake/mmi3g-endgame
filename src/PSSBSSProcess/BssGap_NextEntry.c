@@ -25,9 +25,7 @@ void *BssGap_NextEntry(int *iter, const char *name)
     if (idx >= 0 && *iter >= 0) {
         while (*iter < bssgap.numEntries) {
             if (bssgap.entries[*iter].flags[idx] == 1) {
-                ret = bssgap.entries[*iter].data;
-                __asm__ volatile ("" : : "r" (*iter));
-                (*iter)++;
+                ret = bssgap.entries[(*iter)++].data;
                 break;
             }
             (*iter)++;

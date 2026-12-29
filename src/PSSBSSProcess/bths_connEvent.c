@@ -78,29 +78,24 @@ int bths_connEvent(struct bths_serEv *ev, unsigned int idx)
         StarRec_PAL_strcpy(bths_conns[idx].addr, "");
         bths_conns[idx].state = 0;
         break;
-    case 8:
-    case 11: {
-        int sh = 5;
-        __asm__ ("" : "+r"(sh));
-        idx <<= sh;
-    notify:
-        ret = bths_connNotify((struct bths_conn *)((char *)bths_conns + idx), ev);
-        break;
-    }
     case 6:
-    case 10: {
-        register int sh __asm__("r0") = 5;
-        __asm__ ("" : "+r"(sh));
-        idx <<= sh;
-        goto notify;
-    }
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
+    case 8:
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
     case 9:
-    case 12: {
-        register int sh __asm__("r2") = 5;
-        __asm__ ("" : "+r"(sh));
-        idx <<= sh;
-        goto notify;
-    }
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
+    case 10:
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
+    case 11:
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
+    case 12:
+        ret = bths_connNotify(&bths_conns[idx], ev);
+        break;
     case 14:
         if (bths_conns[idx].slot != 2)
             ret = bths_connNotify(&bths_conns[idx], ev);

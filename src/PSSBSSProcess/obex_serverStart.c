@@ -23,14 +23,11 @@ int obex_serverStart(struct obex *o, void *cb, unsigned char mode)
             if (obex_serverValid(o) == 0 || o->f8 == 0)
                 ret = 18;
             else {
-                o->f124 = ret;
-                o->f238 = ret;
-                {
-                    register unsigned char z __asm__("r2") = 0;
-                    o->f230 = cb;
-                    o->f22c = z;
-                    o->f242 = z;
-                }
+                o->f124 = 0;
+                o->f238 = 0;
+                o->f230 = cb;
+                o->f22c = 0;
+                o->f242 = 0;
                 for (i = 0; i < 1; i++)
                     (&o->f298)[i] = 0;
                 o->f294 = -1;
