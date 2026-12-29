@@ -18,25 +18,24 @@ int obapp_srvRemove(struct obsrv *p)
     obex_lock();
     if (p != 0) {
         ret = 0;
-        if (obapp_pool2.init != 1)
-            goto out;
-        e = &obapp_pool2.e[p->f0d];
-        i = p->type;
-        if (i > 6 || p->f0d != 0 || (q = e->h[i]) != p)
-            ret = 18;
-        else {
-            ret = 11;
-            if (p->hs.f24 == 0) {
-                e->h[i] = 0;
-                ret = 0;
-                if (--e->used == 0) {
-                    obapp_pool2.n--;
-                    ret = obex_stop(e);
+        if (obapp_pool2.init == 1) {
+            e = &obapp_pool2.e[p->f0d];
+            i = p->type;
+            if (i > 6 || p->f0d != 0 || (q = e->h[i]) != p)
+                ret = 18;
+            else {
+                ret = 11;
+                if (p->hs.f24 == 0) {
+                    e->h[i] = 0;
+                    ret = 0;
+                    if (--e->used == 0) {
+                        obapp_pool2.n--;
+                        ret = obex_stop(e);
+                    }
                 }
             }
         }
     }
-out:
     obex_unlock();
     return ret;
 }

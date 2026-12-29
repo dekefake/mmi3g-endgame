@@ -338,380 +338,379 @@ int dproto_DecodeStream(void *self, int mode, char *src, int srcLen, struct dpro
     int n;
 
     ret = -2;
-    if (self == 0)
-        goto out;
-    if (res == 0)
-        goto out;
-    if (head == 0)
-        goto out;
-    if (rest == 0)
-        goto out;
-    if (restLen == 0)
-        goto out;
-    ret = -1;
-    if (src == 0)
-        goto out;
-    data = src;
-    if (0) {
+    if (self != 0) {
+        if (res != 0) {
+            if (head != 0) {
+                if (rest != 0) {
+                    if (restLen != 0) {
+                        ret = -1;
+                        if (src != 0) {
+                            data = src;
+                            if (0) {
 fail:
-        return -2;
-    }
-    list = head;
-    res->cls = 1;
-    len = srcLen;
-    if (res->type == 0)
-        res->type = -1;
-    do {
-        if (res->type != -1) {
-            room = sizeof res->line;
-            n = StarRec_PAL_strlen(res->line);
-            room -= n;
-            res->lineLen = n;
-            if (res->last == 0 || *res->last == 0 || res->cur == 0) {
-                *rest = data;
-                *restLen = len;
-                if (dproto_NewList(list) < 0)
-                    goto fail;
-                res->last = list;
-                res->cur = *list;
-                res->tail = &(*list)->next;
-            } else {
-                list = res->last;
-                (*list)->group = 0;
-                (*list)->groupLen = 0;
-                (*list)->name = 0;
-                (*list)->nameLen = 0;
-            }
-            if (res->params.encoding != 3)
-                r = sDproto_ScanValue(data, len, &(*list)->value, &(*list)->valueLen, rest, restLen, room);
-            else
-                r = sDproto_ScanValueQP(data, len, &(*list)->value, &(*list)->valueLen, rest, restLen, room);
-        } else
-            r = dproto_ParseNode(data, len, list, rest, restLen);
-        if (r < 0) {
-            *rest = data;
-            *restLen = len;
-            if (res->first == *list)
-                res->first = 0;
-            res->cur = 0;
-            res->last = 0;
-            res->tail = 0;
-            if (dproto_FreeList(list) != 0)
-                ret = -2;
-            else
-                ret = r;
-            if (res->first != 0) {
-                if (dproto_FreeList(&res->first) != 0)
-                    ret = -2;
-                else
-                    ret = r;
-            }
-            done = 1;
-        } else {
-            ret = r;
-            (*list)->type = -1;
-            for (i = 0; dproto_tags[i].id != -1; i++) {
-                if (dproto_MemCompare(dproto_tags[i].str, dproto_tags[i].len, (*list)->name, (*list)->nameLen) == 0) {
-                    (*list)->type = dproto_tags[i].id;
-                    break;
-                }
-                if (i == 38 && (*list)->name != 0 && (*list)->nameLen != 0) {
-                    if (StarRec_PAL_strncmp((*list)->name, dproto_tags[i].str, dproto_tags[i].len) == 0) {
-                        (*list)->type = dproto_tags[i].id;
-                        break;
-                    }
-                }
-            }
-            if ((*list)->type != -1) {
-                StarRec_PAL_memset(res->line, 0, sizeof res->line);
-                room = sizeof res->line;
-                n = StarRec_PAL_strlen(res->line);
-                dst = res->line + n;
-                room -= n;
-                res->lineLen = n;
-                switch (ret) {
-                case 0:
-                    copy = 1;
-                    if ((*list)->groupLen > 1) {
-                        if ((*list)->groupLen <= 63)
-                            StarRec_PAL_strncpy(res->group, (*list)->group, (*list)->groupLen);
-                    } else if (res->group[0] != 0)
-                        StarRec_PAL_memset(res->group, 0, sizeof res->group);
-                    if (dproto_GetParams(*list, &res->params) < 0) {
-                        done = 1;
-                        ret = -2;
-                    }
-                    StarRec_PAL_memset(res->tag, 0, sizeof res->tag);
-                    if ((*list)->nameLen > 1 && (*list)->nameLen < 64)
-                        StarRec_PAL_strncpy(res->tag, (*list)->name, (*list)->nameLen);
-                    res->complete = 1;
-                    break;
-                case 1:
-                    copy = 1;
-                    groupLen = (*list)->groupLen;
-                    res->type = (*list)->type;
-                    if (groupLen > 1) {
-                        if (groupLen <= 63)
-                            StarRec_PAL_strncpy(res->group, (*list)->group, groupLen);
-                    } else if (res->group[0] != 0)
-                        StarRec_PAL_memset(res->group, 0, sizeof res->group);
-                    if (dproto_GetParams(*list, &res->params) < 0) {
-                        done = 1;
-                        ret = -2;
-                    }
-                    if (res->params.flag[7] != 1)
-                        (*list)->type = -1;
-                    StarRec_PAL_memset(res->tag, 0, sizeof res->tag);
-                    if ((*list)->nameLen > 1 && (*list)->nameLen < 64)
-                        StarRec_PAL_strncpy(res->tag, (*list)->name, (*list)->nameLen);
-                    res->complete = 0;
-                    break;
-                case 2:
-                    copy = 1;
-                    (*list)->type = res->type;
-                    res->type = -1;
-                    res->complete = 1;
-                    break;
-                }
-                if (copy == 1) {
-                    if (room >= (*list)->valueLen && (*list)->valueLen > 0) {
-                        StarRec_PAL_strncpy(dst, (*list)->value, (*list)->valueLen);
-                        n = StarRec_PAL_strlen(res->line);
-                        res->lineLen = n;
-                    }
-                }
-            } else {
-                room = sizeof res->line;
-                n = StarRec_PAL_strlen(res->line);
-                dst = res->line + n;
-                room -= n;
-                res->lineLen = n;
-                switch (ret) {
-                case 0:
-                    copy = 1;
-                    (*list)->type = res->type;
-                    res->type = -1;
-                    res->complete = 1;
-                    break;
-                case 1:
-                    copy = 1;
-                    res->complete = 0;
-                    if (room > (*list)->valueLen) {
-                        room -= (*list)->valueLen;
-                        if (room < 80)
-                            (*list)->type = res->type;
-                    } else {
-                        (*list)->valueLen = room - 1;
-                        (*list)->type = res->type;
-                    }
-                    break;
-                case 2:
-                    copy = 1;
-                    (*list)->type = res->type;
-                    res->type = -1;
-                    res->complete = 1;
-                    break;
-                }
-                if (copy == 1) {
-                    if ((*list)->valueLen > 0) {
-                        StarRec_PAL_strncpy(dst, (*list)->value, (*list)->valueLen);
-                        n = StarRec_PAL_strlen(res->line);
-                        res->lineLen = n;
-                    }
-                }
-            }
-            if ((unsigned int)((*list)->type + 1) > 2 && res->lineLen < 512) {
-                StarRec_PAL_memset(res->text, 0, sizeof res->text);
-                dproto_Convert(res->text, sizeof res->text, res->line, res->lineLen, res->params.encoding,
-                               res->params.charset, res->charset);
-                res->textLen = StarRec_PAL_strlen(res->text);
-                StarRec_PAL_memset(res->line, 0, sizeof res->line);
-                res->lineLen = StarRec_PAL_strlen(res->line);
-            }
-            switch ((*list)->type) {
-            case 0:
-                CALL_TAG();
-                done = 1;
-                ret = 0;
-                break;
-            case 1:
-                CALL_TAG();
-                done = 1;
-                ret = 0;
-                break;
-            case 2:
-                CALL_TAG();
-                StarRec_PAL_memset(res->bday, 0, sizeof res->bday);
-                if (res->textLen <= 3)
-                    StarRec_PAL_strncpy(res->bday, res->text, 3);
-                done = 1;
-                ret = 0;
-                break;
-            case 3:
-                CALL_TAG();
-                StarRec_PAL_memset(&res->name, 0, sizeof res->name);
-                StarRec_PAL_memset(&res->nameText, 0, sizeof res->nameText);
-                if (dproto_SplitName(res->text, StarRec_PAL_strlen(res->text), &res->name) == 0) {
-                    COPY_FIELD(res->nameText.last, res->name.last);
-                    COPY_FIELD(res->nameText.first, res->name.first);
-                    COPY_FIELD(res->nameText.middle, res->name.middle);
-                    COPY_FIELD(res->nameText.prefix, res->name.prefix);
-                    COPY_FIELD(res->nameText.suffix, res->name.suffix);
-                }
-                done = 1;
-                ret = 0;
-                break;
-            case 4:
-                CALL_TAG();
-                if (res->textLen < sizeof res->nameText.full)
-                    StarRec_PAL_strncpy(res->nameText.full, res->text, res->textLen);
-                else
-                    StarRec_PAL_strncpy(res->nameText.full, res->text, sizeof res->nameText.full);
-                done = 1;
-                ret = 0;
-                break;
-            case 5:
-                CALL_TAG();
-                SET_RAW();
-                done = 1;
-                ret = 0;
-                break;
-            case 6:
-                CALL_TAG();
-                if (res->params.flag[44] == 1 || res->params.flag[46] == 1 || res->params.flag[45] == 1) {
-                    SET_RAW();
-                } else {
-                    StarRec_PAL_memset(&res->sound, 0, sizeof res->sound);
-                    StarRec_PAL_memset(&res->soundText, 0, sizeof res->soundText);
-                    if (dproto_SplitName(res->text, StarRec_PAL_strlen(res->text), &res->sound) == 0) {
-                        COPY_FIELD(res->soundText.last, res->sound.last);
-                        COPY_FIELD(res->soundText.first, res->sound.first);
-                        COPY_FIELD(res->soundText.middle, res->sound.middle);
-                        COPY_FIELD(res->soundText.prefix, res->sound.prefix);
-                        COPY_FIELD(res->soundText.suffix, res->sound.suffix);
-                    }
-                }
-                done = 1;
-                ret = 0;
-                break;
-            case 7:
-            case 35:
-                CALL_TAG();
-                if (res->text != 0 && res->textLen > 0) {
-                    char *value = res->text;
-                    int valueLen = res->textLen;
+                                return -2;
+                            }
+                            list = head;
+                            res->cls = 1;
+                            len = srcLen;
+                            if (res->type == 0)
+                                res->type = -1;
+                            do {
+                                if (res->type != -1) {
+                                    room = sizeof res->line;
+                                    n = StarRec_PAL_strlen(res->line);
+                                    room -= n;
+                                    res->lineLen = n;
+                                    if (res->last == 0 || *res->last == 0 || res->cur == 0) {
+                                        *rest = data;
+                                        *restLen = len;
+                                        if (dproto_NewList(list) < 0)
+                                            goto fail;
+                                        res->last = list;
+                                        res->cur = *list;
+                                        res->tail = &(*list)->next;
+                                    } else {
+                                        list = res->last;
+                                        (*list)->group = 0;
+                                        (*list)->groupLen = 0;
+                                        (*list)->name = 0;
+                                        (*list)->nameLen = 0;
+                                    }
+                                    if (res->params.encoding != 3)
+                                        r = sDproto_ScanValue(data, len, &(*list)->value, &(*list)->valueLen, rest, restLen, room);
+                                    else
+                                        r = sDproto_ScanValueQP(data, len, &(*list)->value, &(*list)->valueLen, rest, restLen, room);
+                                } else
+                                    r = dproto_ParseNode(data, len, list, rest, restLen);
+                                if (r < 0) {
+                                    *rest = data;
+                                    *restLen = len;
+                                    if (res->first == *list)
+                                        res->first = 0;
+                                    res->cur = 0;
+                                    res->last = 0;
+                                    res->tail = 0;
+                                    if (dproto_FreeList(list) != 0)
+                                        ret = -2;
+                                    else
+                                        ret = r;
+                                    if (res->first != 0) {
+                                        if (dproto_FreeList(&res->first) != 0)
+                                            ret = -2;
+                                        else
+                                            ret = r;
+                                    }
+                                    done = 1;
+                                } else {
+                                    ret = r;
+                                    (*list)->type = -1;
+                                    for (i = 0; dproto_tags[i].id != -1; i++) {
+                                        if (dproto_MemCompare(dproto_tags[i].str, dproto_tags[i].len, (*list)->name, (*list)->nameLen) == 0) {
+                                            (*list)->type = dproto_tags[i].id;
+                                            break;
+                                        }
+                                        if (i == 38 && (*list)->name != 0 && (*list)->nameLen != 0) {
+                                            if (StarRec_PAL_strncmp((*list)->name, dproto_tags[i].str, dproto_tags[i].len) == 0) {
+                                                (*list)->type = dproto_tags[i].id;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    if ((*list)->type != -1) {
+                                        StarRec_PAL_memset(res->line, 0, sizeof res->line);
+                                        room = sizeof res->line;
+                                        n = StarRec_PAL_strlen(res->line);
+                                        dst = res->line + n;
+                                        room -= n;
+                                        res->lineLen = n;
+                                        switch (ret) {
+                                        case 0:
+                                            copy = 1;
+                                            if ((*list)->groupLen > 1) {
+                                                if ((*list)->groupLen <= 63)
+                                                    StarRec_PAL_strncpy(res->group, (*list)->group, (*list)->groupLen);
+                                            } else if (res->group[0] != 0)
+                                                StarRec_PAL_memset(res->group, 0, sizeof res->group);
+                                            if (dproto_GetParams(*list, &res->params) < 0) {
+                                                done = 1;
+                                                ret = -2;
+                                            }
+                                            StarRec_PAL_memset(res->tag, 0, sizeof res->tag);
+                                            if ((*list)->nameLen > 1 && (*list)->nameLen < 64)
+                                                StarRec_PAL_strncpy(res->tag, (*list)->name, (*list)->nameLen);
+                                            res->complete = 1;
+                                            break;
+                                        case 1:
+                                            copy = 1;
+                                            groupLen = (*list)->groupLen;
+                                            res->type = (*list)->type;
+                                            if (groupLen > 1) {
+                                                if (groupLen <= 63)
+                                                    StarRec_PAL_strncpy(res->group, (*list)->group, groupLen);
+                                            } else if (res->group[0] != 0)
+                                                StarRec_PAL_memset(res->group, 0, sizeof res->group);
+                                            if (dproto_GetParams(*list, &res->params) < 0) {
+                                                done = 1;
+                                                ret = -2;
+                                            }
+                                            if (res->params.flag[7] != 1)
+                                                (*list)->type = -1;
+                                            StarRec_PAL_memset(res->tag, 0, sizeof res->tag);
+                                            if ((*list)->nameLen > 1 && (*list)->nameLen < 64)
+                                                StarRec_PAL_strncpy(res->tag, (*list)->name, (*list)->nameLen);
+                                            res->complete = 0;
+                                            break;
+                                        case 2:
+                                            copy = 1;
+                                            (*list)->type = res->type;
+                                            res->type = -1;
+                                            res->complete = 1;
+                                            break;
+                                        }
+                                        if (copy == 1) {
+                                            if (room >= (*list)->valueLen && (*list)->valueLen > 0) {
+                                                StarRec_PAL_strncpy(dst, (*list)->value, (*list)->valueLen);
+                                                n = StarRec_PAL_strlen(res->line);
+                                                res->lineLen = n;
+                                            }
+                                        }
+                                    } else {
+                                        room = sizeof res->line;
+                                        n = StarRec_PAL_strlen(res->line);
+                                        dst = res->line + n;
+                                        room -= n;
+                                        res->lineLen = n;
+                                        switch (ret) {
+                                        case 0:
+                                            copy = 1;
+                                            (*list)->type = res->type;
+                                            res->type = -1;
+                                            res->complete = 1;
+                                            break;
+                                        case 1:
+                                            copy = 1;
+                                            res->complete = 0;
+                                            if (room > (*list)->valueLen) {
+                                                room -= (*list)->valueLen;
+                                                if (room < 80)
+                                                    (*list)->type = res->type;
+                                            } else {
+                                                (*list)->valueLen = room - 1;
+                                                (*list)->type = res->type;
+                                            }
+                                            break;
+                                        case 2:
+                                            copy = 1;
+                                            (*list)->type = res->type;
+                                            res->type = -1;
+                                            res->complete = 1;
+                                            break;
+                                        }
+                                        if (copy == 1) {
+                                            if ((*list)->valueLen > 0) {
+                                                StarRec_PAL_strncpy(dst, (*list)->value, (*list)->valueLen);
+                                                n = StarRec_PAL_strlen(res->line);
+                                                res->lineLen = n;
+                                            }
+                                        }
+                                    }
+                                    if ((unsigned int)((*list)->type + 1) > 2 && res->lineLen < 512) {
+                                        StarRec_PAL_memset(res->text, 0, sizeof res->text);
+                                        dproto_Convert(res->text, sizeof res->text, res->line, res->lineLen, res->params.encoding,
+                                                       res->params.charset, res->charset);
+                                        res->textLen = StarRec_PAL_strlen(res->text);
+                                        StarRec_PAL_memset(res->line, 0, sizeof res->line);
+                                        res->lineLen = StarRec_PAL_strlen(res->line);
+                                    }
+                                    switch ((*list)->type) {
+                                    case 0:
+                                        CALL_TAG();
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 1:
+                                        CALL_TAG();
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 2:
+                                        CALL_TAG();
+                                        StarRec_PAL_memset(res->bday, 0, sizeof res->bday);
+                                        if (res->textLen <= 3)
+                                            StarRec_PAL_strncpy(res->bday, res->text, 3);
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 3:
+                                        CALL_TAG();
+                                        StarRec_PAL_memset(&res->name, 0, sizeof res->name);
+                                        StarRec_PAL_memset(&res->nameText, 0, sizeof res->nameText);
+                                        if (dproto_SplitName(res->text, StarRec_PAL_strlen(res->text), &res->name) == 0) {
+                                            COPY_FIELD(res->nameText.last, res->name.last);
+                                            COPY_FIELD(res->nameText.first, res->name.first);
+                                            COPY_FIELD(res->nameText.middle, res->name.middle);
+                                            COPY_FIELD(res->nameText.prefix, res->name.prefix);
+                                            COPY_FIELD(res->nameText.suffix, res->name.suffix);
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 4:
+                                        CALL_TAG();
+                                        if (res->textLen < sizeof res->nameText.full)
+                                            StarRec_PAL_strncpy(res->nameText.full, res->text, res->textLen);
+                                        else
+                                            StarRec_PAL_strncpy(res->nameText.full, res->text, sizeof res->nameText.full);
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 5:
+                                        CALL_TAG();
+                                        SET_RAW();
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 6:
+                                        CALL_TAG();
+                                        if (res->params.flag[44] == 1 || res->params.flag[46] == 1 || res->params.flag[45] == 1) {
+                                            SET_RAW();
+                                        } else {
+                                            StarRec_PAL_memset(&res->sound, 0, sizeof res->sound);
+                                            StarRec_PAL_memset(&res->soundText, 0, sizeof res->soundText);
+                                            if (dproto_SplitName(res->text, StarRec_PAL_strlen(res->text), &res->sound) == 0) {
+                                                COPY_FIELD(res->soundText.last, res->sound.last);
+                                                COPY_FIELD(res->soundText.first, res->sound.first);
+                                                COPY_FIELD(res->soundText.middle, res->sound.middle);
+                                                COPY_FIELD(res->soundText.prefix, res->sound.prefix);
+                                                COPY_FIELD(res->soundText.suffix, res->sound.suffix);
+                                            }
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 7:
+                                    case 35:
+                                        CALL_TAG();
+                                        if (res->text != 0 && res->textLen > 0) {
+                                            char *value = res->text;
+                                            int valueLen = res->textLen;
 
-                    if (strncmp(value, "PUBLIC", valueLen) == 0)
-                        res->cls = 1;
-                    else if (strncmp(value, "PRIVATE", valueLen) == 0)
-                        res->cls = 2;
-                    else if (strncmp(value, "CONFIDENTIAL", valueLen) == 0)
-                        res->cls = 3;
-                    else
-                        res->cls = 1;
-                }
-                done = 1;
-                ret = 0;
-                break;
-            case 8:
-            case 9:
-                CALL_TAG();
-                SET_RAW();
-                done = 1;
-                ret = 0;
-                break;
-            case 10:
-                CALL_TAG();
-                StarRec_PAL_memset(&res->adr, 0, sizeof res->adr);
-                StarRec_PAL_memset(&res->adrText, 0, sizeof res->adrText);
-                if (dproto_SplitAdr(res->text, StarRec_PAL_strlen(res->text), &res->adr) == 0) {
-                    COPY_FIELD(res->adrText.poBox, res->adr.poBox);
-                    COPY_FIELD(res->adrText.extended, res->adr.extended);
-                    if (res->adr.street.p != 0)
-                        StarRec_PAL_strncpy(res->adrText.street, res->adr.street.p, res->adr.street.len);
-                    COPY_FIELD(res->adrText.city, res->adr.city);
-                    COPY_FIELD(res->adrText.region, res->adr.region);
-                    COPY_FIELD(res->adrText.postal, res->adr.postal);
-                    COPY_FIELD(res->adrText.country, res->adr.country);
-                }
-                done = 1;
-                ret = 0;
-                break;
-            case 12:
-                CALL_TAG();
-                StarRec_PAL_memset(&res->org, 0, sizeof res->org);
-                StarRec_PAL_memset(&res->orgText, 0, sizeof res->orgText);
-                if (dproto_SplitInfo(res->text, StarRec_PAL_strlen(res->text), &res->org) == 0) {
-                    COPY_FIELD(res->orgText.company, res->org.last);
-                    COPY_FIELD(res->orgText.unit[0], res->org.first);
-                    COPY_FIELD(res->orgText.unit[1], res->org.middle);
-                    COPY_FIELD(res->orgText.unit[2], res->org.prefix);
-                    COPY_FIELD(res->orgText.unit[3], res->org.suffix);
-                }
-                done = 1;
-                ret = 0;
-                break;
-            case 13:
-                CALL_TAG();
-                goto raw;
-            case 21:
-            case 36:
-                CALL_TAG();
-                if (res->textLen < sizeof res->uid)
-                    StarRec_PAL_strncpy(res->uid, res->text, res->textLen);
-                else
-                    StarRec_PAL_strncpy(res->uid, res->text, sizeof res->uid);
-                done = 1;
-                ret = 0;
-                break;
-            case 22:
-                CALL_TAG();
-                goto raw;
-            case 11:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-            case 29:
-            case 30:
-            case 31:
-            case 32:
-            case 33:
-            case 34:
-            case 37:
-            case 38:
-                CALL_TAG();
+                                            if (strncmp(value, "PUBLIC", valueLen) == 0)
+                                                res->cls = 1;
+                                            else if (strncmp(value, "PRIVATE", valueLen) == 0)
+                                                res->cls = 2;
+                                            else if (strncmp(value, "CONFIDENTIAL", valueLen) == 0)
+                                                res->cls = 3;
+                                            else
+                                                res->cls = 1;
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 8:
+                                    case 9:
+                                        CALL_TAG();
+                                        SET_RAW();
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 10:
+                                        CALL_TAG();
+                                        StarRec_PAL_memset(&res->adr, 0, sizeof res->adr);
+                                        StarRec_PAL_memset(&res->adrText, 0, sizeof res->adrText);
+                                        if (dproto_SplitAdr(res->text, StarRec_PAL_strlen(res->text), &res->adr) == 0) {
+                                            COPY_FIELD(res->adrText.poBox, res->adr.poBox);
+                                            COPY_FIELD(res->adrText.extended, res->adr.extended);
+                                            if (res->adr.street.p != 0)
+                                                StarRec_PAL_strncpy(res->adrText.street, res->adr.street.p, res->adr.street.len);
+                                            COPY_FIELD(res->adrText.city, res->adr.city);
+                                            COPY_FIELD(res->adrText.region, res->adr.region);
+                                            COPY_FIELD(res->adrText.postal, res->adr.postal);
+                                            COPY_FIELD(res->adrText.country, res->adr.country);
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 12:
+                                        CALL_TAG();
+                                        StarRec_PAL_memset(&res->org, 0, sizeof res->org);
+                                        StarRec_PAL_memset(&res->orgText, 0, sizeof res->orgText);
+                                        if (dproto_SplitInfo(res->text, StarRec_PAL_strlen(res->text), &res->org) == 0) {
+                                            COPY_FIELD(res->orgText.company, res->org.last);
+                                            COPY_FIELD(res->orgText.unit[0], res->org.first);
+                                            COPY_FIELD(res->orgText.unit[1], res->org.middle);
+                                            COPY_FIELD(res->orgText.unit[2], res->org.prefix);
+                                            COPY_FIELD(res->orgText.unit[3], res->org.suffix);
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 13:
+                                        CALL_TAG();
+                                        goto raw;
+                                    case 21:
+                                    case 36:
+                                        CALL_TAG();
+                                        if (res->textLen < sizeof res->uid)
+                                            StarRec_PAL_strncpy(res->uid, res->text, res->textLen);
+                                        else
+                                            StarRec_PAL_strncpy(res->uid, res->text, sizeof res->uid);
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    case 22:
+                                        CALL_TAG();
+                                        goto raw;
+                                    case 11:
+                                    case 14:
+                                    case 15:
+                                    case 16:
+                                    case 17:
+                                    case 18:
+                                    case 19:
+                                    case 20:
+                                    case 23:
+                                    case 24:
+                                    case 25:
+                                    case 26:
+                                    case 27:
+                                    case 28:
+                                    case 29:
+                                    case 30:
+                                    case 31:
+                                    case 32:
+                                    case 33:
+                                    case 34:
+                                    case 37:
+                                    case 38:
+                                        CALL_TAG();
 raw:
-                if (res->text != 0) {
-                    res->raw.text = res->text;
-                    res->raw.len = res->textLen;
-                    res->raw.status = ret;
+                                        if (res->text != 0) {
+                                            res->raw.text = res->text;
+                                            res->raw.len = res->textLen;
+                                            res->raw.status = ret;
+                                        }
+                                        done = 1;
+                                        ret = 0;
+                                        break;
+                                    }
+                                    if (res->first == 0)
+                                        res->first = *list;
+                                    res->cur = *list;
+                                    data = *rest;
+                                    res->last = list;
+                                    res->tail = &(*list)->next;
+                                    len = *restLen;
+                                    list = res->tail;
+                                }
+                                if (done == 1)
+                                    break;
+                            } while (done == 0);
+                        }
+                    }
                 }
-                done = 1;
-                ret = 0;
-                break;
             }
-            if (res->first == 0)
-                res->first = *list;
-            res->cur = *list;
-            data = *rest;
-            res->last = list;
-            res->tail = &(*list)->next;
-            len = *restLen;
-            list = res->tail;
         }
-        if (done == 1)
-            break;
-    } while (done == 0);
-out:
+    }
     return ret;
 }

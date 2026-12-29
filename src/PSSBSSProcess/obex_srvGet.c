@@ -29,42 +29,39 @@ int obex_srvGet(struct obsrv *p, struct obapp_get *r)
     obex_lock();
     if (p == 0) {
         ret = 18;
-        goto out;
-    }
-    e = &obapp_pool2.e[p->f0d];
-    if (p->type >= 7 || p->f0d != 0 || r == 0 || e->h[p->type] != p) {
-        ret = 18;
-        goto out;
-    }
-    if (e->st.owner != 0) {
-        ret = 11;
-        goto out;
-    }
-    if (p->hs.cid != -1)
-        obex_putU32(e, 0xcb, p->hs.cid);
-    if (r->name != 0) {
-        n = obapp_ustrsize(r->name) + 2;
-        if (n < 3)
-            obex_put(e, 1, 0, 0);
-        else
-            obex_put(e, 1, r->name, n);
-    } else if (r->f8 != 0)
-        obex_put(e, 1, 0, 0);
-    e->st.mode = 6;
-    if (obapp_srvNext(e, &len) == 0) {
-        obex_resetF124(e);
-        ret = 1;
     } else {
-        ret = obsrv_secRegister(p);
-        if (ret == 0)
-            ret = obex_srvRequest(e, 5, r->op, 0);
-        if (ret == 2) {
-            e->st.owner = p;
-            e->f520 &= 0xf9;
-        } else
-            e->st.mode = 0;
+        e = &obapp_pool2.e[p->f0d];
+        if (p->type >= 7 || p->f0d != 0 || r == 0 || e->h[p->type] != p) {
+            ret = 18;
+        } else if (e->st.owner != 0) {
+            ret = 11;
+        } else {
+            if (p->hs.cid != -1)
+                obex_putU32(e, 0xcb, p->hs.cid);
+            if (r->name != 0) {
+                n = obapp_ustrsize(r->name) + 2;
+                if (n < 3)
+                    obex_put(e, 1, 0, 0);
+                else
+                    obex_put(e, 1, r->name, n);
+            } else if (r->f8 != 0)
+                obex_put(e, 1, 0, 0);
+            e->st.mode = 6;
+            if (obapp_srvNext(e, &len) == 0) {
+                obex_resetF124(e);
+                ret = 1;
+            } else {
+                ret = obsrv_secRegister(p);
+                if (ret == 0)
+                    ret = obex_srvRequest(e, 5, r->op, 0);
+                if (ret == 2) {
+                    e->st.owner = p;
+                    e->f520 &= 0xf9;
+                } else
+                    e->st.mode = 0;
+            }
+        }
     }
-out:
     obex_unlock();
     return ret;
 }

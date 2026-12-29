@@ -21,17 +21,17 @@ int ATCmd_CMERSet(struct ATCtx *at, void *args)
 
     rc = AT_ParamInt(args, 0, &mode);
     if (rc != 0)
-        goto out;
+        return AT_Result(at, rc);
     if (mode == 0)
         on = 0;
     else {
         rc = AT_ParamCount(args, &n);
         if (rc != 0)
-            goto out;
+            return AT_Result(at, rc);
         if (n > 3)
             rc = AT_ParamInt(args, 3, &mode);
         if (rc != 0)
-            goto out;
+            return AT_Result(at, rc);
         on = 1;
         if (mode == 0)
             on = 0;
@@ -39,6 +39,5 @@ int ATCmd_CMERSet(struct ATCtx *at, void *args)
     at->grc->cfg.fb0 = on;
     if (GRemoteCtrl_SendCmd(at->grc, 94, 0, 0) == 0)
         rc = 2;
-out:
     return AT_Result(at, rc);
 }

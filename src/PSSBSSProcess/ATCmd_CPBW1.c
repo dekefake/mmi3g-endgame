@@ -32,51 +32,50 @@ int ATCmd_CPBW1(struct ATCtx *at, void *args)
 
     rc = AT_ParamString(args, 0, name, 3, &len);
     end = 0;
-    if (rc != 0)
-        goto out;
-    rc = AT_ParamString(args, 1, buf, 51, &len);
-    if (rc != 0)
-        goto out;
-    AT_HexDecode(buf);
-    rc = 3;
-    id = AT_strtoul(buf, &end, 16);
-    if (*end != 0)
-        goto out;
-    rc = 0;
-    e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name));
-    rc = 3;
-    if (e == 0)
-        goto out;
-    e->mode = 1;
-    pb = &e->pb;
-    if (id != e->ident)
-        goto out;
-    rc = AT_ParamString(args, 2, pb->entry[0].number, 41, &len);
-    if (rc != 0)
-        goto out;
-    rc = 3;
-    if (StarRec_PAL_strlen(pb->entry[0].number) > 80)
-        goto out;
-    if (pb->entry[0].number[0] == '+')
-        pb->entry[0].numType = 145;
-    else
-        pb->entry[0].numType = 129;
-    rc = AT_ParamString(args, 3, pb->entry[0].name, 401, &len);
-    if (rc != 0)
-        goto out;
-    pb->entry[0].name[len] = 0;
-    AT_HexDecode(pb->entry[0].name);
-    if (StarRec_UTF8_strlen(pb->entry[0].name) > 80) {
-        AT_Error(at, 24);
-        return 1;
+    if (rc == 0) {
+        rc = AT_ParamString(args, 1, buf, 51, &len);
+        if (rc == 0) {
+            AT_HexDecode(buf);
+            rc = 3;
+            id = AT_strtoul(buf, &end, 16);
+            if (*end == 0) {
+                rc = 0;
+                e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name));
+                rc = 3;
+                if (e != 0) {
+                    e->mode = 1;
+                    pb = &e->pb;
+                    if (id == e->ident) {
+                        rc = AT_ParamString(args, 2, pb->entry[0].number, 41, &len);
+                        if (rc == 0) {
+                            rc = 3;
+                            if (StarRec_PAL_strlen(pb->entry[0].number) <= 80) {
+                                if (pb->entry[0].number[0] == '+')
+                                    pb->entry[0].numType = 145;
+                                else
+                                    pb->entry[0].numType = 129;
+                                rc = AT_ParamString(args, 3, pb->entry[0].name, 401, &len);
+                                if (rc == 0) {
+                                    pb->entry[0].name[len] = 0;
+                                    AT_HexDecode(pb->entry[0].name);
+                                    if (StarRec_UTF8_strlen(pb->entry[0].name) > 80) {
+                                        AT_Error(at, 24);
+                                        return 1;
+                                    }
+                                    rc = AT_ParamInt(args, 4, &pb->entry[0].entryId);
+                                    if (rc == 0) {
+                                        pb->entry[0].index = e->used;
+                                        pb->entry[0].category = 9;
+                                        if (GRemoteCtrl_SendCmd(at->grc, 68, e, 4) == 0)
+                                            rc = 2;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    rc = AT_ParamInt(args, 4, &pb->entry[0].entryId);
-    if (rc != 0)
-        goto out;
-    pb->entry[0].index = e->used;
-    pb->entry[0].category = 9;
-    if (GRemoteCtrl_SendCmd(at->grc, 68, e, 4) == 0)
-        rc = 2;
-out:
     return AT_Result(at, rc);
 }

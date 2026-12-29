@@ -29,38 +29,29 @@ int MediaRm_io_write(struct resmgr_context *ctp, struct io_write *msg, struct Me
 
     if (ocb == 0) {
         ret = 22;
-        goto out;
-    }
-    if ((dev = ocb->attr) == 0) {
+    } else if ((dev = ocb->attr) == 0) {
         ret = 22;
-        goto out;
-    }
-    if ((buf = dev->buf) == 0) {
+    } else if ((buf = dev->buf) == 0) {
         ret = 22;
-        goto out;
-    }
-    if (ctp == 0) {
+    } else if (ctp == 0) {
         ret = 22;
-        goto out;
-    }
-    if (msg == 0) {
+    } else if (msg == 0) {
         ret = 22;
-        goto out;
+    } else {
+        ret = iofunc_write_verify(ctp, msg, ocb, &nonblock);
+        if (ret == 0) {
+            if ((unsigned char)msg->xtype != 0)
+                ret = 89;
+            else if (MediaRm_RingReserve(buf->wring, &data, msg->nbytes, &len) != 14) {
+                dev->wdone = 0;
+                dev->wnbytes = msg->nbytes;
+                dev->woff = 16;
+                StarRec_PAL_memcpy(&dev->wctp, ctp, sizeof(dev->wctp));
+                ret = 89;
+                if (StarRec_PAL_SemaSignal(dev->wsema) == 0)
+                    ret = 0x80000000;
+            }
+        }
     }
-    ret = iofunc_write_verify(ctp, msg, ocb, &nonblock);
-    if (ret != 0)
-        goto out;
-    if ((unsigned char)msg->xtype != 0)
-        ret = 89;
-    else if (MediaRm_RingReserve(buf->wring, &data, msg->nbytes, &len) != 14) {
-        dev->wdone = 0;
-        dev->wnbytes = msg->nbytes;
-        dev->woff = 16;
-        StarRec_PAL_memcpy(&dev->wctp, ctp, sizeof(dev->wctp));
-        ret = 89;
-        if (StarRec_PAL_SemaSignal(dev->wsema) == 0)
-            ret = 0x80000000;
-    }
-out:
     return ret;
 }

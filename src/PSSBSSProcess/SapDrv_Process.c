@@ -119,131 +119,130 @@ int SapDrv_Process(struct SapDrv *d)
     int open;
     struct SapDrv *p;
 
-    if (d == 0)
-        goto out;
-    p = d;
-    open = p->open;
-    if (open != 1)
-        goto out;
-    n = MsgQ_Get(&p->q, &msg);
-    if (n < 0)
-        ;
-    else if (n <= 0)
-        ;
-    else
-        sSapDrv_HandleMsg(p, &msg, open);
-    ev.data = 0;
-    ev.len = 0;
-    switch (p->state) {
-    case 2:
-        if (p->idle == 1)
-            SapDrv_Receive(p, &len);
-        if (p->sub.f08 == 1 && Timer_Running(p->sub.timer) == 0) {
-            Timer_Start(p->sub.timer, 0);
-            p->sub.f08 = 0;
-            SapDrv_SetState(p, 5);
-        }
-        if (p->f34 == 1) {
-            SapDrv_SetState(p, 3);
-            SapDrv_SetLinkState(p, 0);
-            ev.type = 0;
-            p->cb(&ev, p->ctx);
-        } else if (p->f34 == 3) {
-            SapDrv_SetState(p, 5);
-            SapDrv_SetLinkState(p, 0);
-        }
-        break;
-    case 3:
-        if (p->idle == 1)
-            SapDrv_Receive(p, &len);
-        if (p->f34 == 3) {
-            SapDrv_SetState(p, 5);
-            SapDrv_SetLinkState(p, 0);
-        }
-        break;
-    case 4:
-        if (p->idle == 1)
-            SapDrv_Receive(p, &len);
-        if (p->f34 == 2) {
-            do
-                SapDrv_Receive(p, &len);
-            while (len > 0);
-            SapDrv_SetState(p, 1);
-            SapDrv_SetLinkState(p, 0);
-            ev.type = 1;
-            p->cb(&ev, p->ctx);
-        } else if (p->sub.discPending == 1) {
-            if (Timer_Running(p->sub.timer) == 0) {
-                Timer_Start(p->sub.timer, 0);
-                p->sub.discPending = 0;
-                if (sSapDrv_SendDisconnect(p, 1) != 0)
+    if (d != 0) {
+        p = d;
+        open = p->open;
+        if (open == 1) {
+            n = MsgQ_Get(&p->q, &msg);
+            if (n < 0)
+                ;
+            else if (n <= 0)
+                ;
+            else
+                sSapDrv_HandleMsg(p, &msg, open);
+            ev.data = 0;
+            ev.len = 0;
+            switch (p->state) {
+            case 2:
+                if (p->idle == 1)
+                    SapDrv_Receive(p, &len);
+                if (p->sub.f08 == 1 && Timer_Running(p->sub.timer) == 0) {
+                    Timer_Start(p->sub.timer, 0);
+                    p->sub.f08 = 0;
                     SapDrv_SetState(p, 5);
-            }
-        } else if (p->sub.discImmediate == 1) {
-            if (Timer_Running(p->sub.timer) == 0) {
-                Timer_Start(p->sub.timer, 0);
-                p->sub.discImmediate = 0;
-                if (p->f28 > 0) {
-                    if (sSapDrv_SendDisconnect(p, 1) != 0) {
-                        SapDrv_SetState(p, 1);
-                        SapDrv_SetLinkState(p, 0);
-                        ev.type = 3;
-                        ev.f04 = 0;
-                        p->cb(&ev, p->ctx);
-                    }
-                    p->f28--;
-                    SapDrv_SetState(p, 6);
-                } else {
+                }
+                if (p->f34 == 1) {
+                    SapDrv_SetState(p, 3);
+                    SapDrv_SetLinkState(p, 0);
+                    ev.type = 0;
+                    p->cb(&ev, p->ctx);
+                } else if (p->f34 == 3) {
+                    SapDrv_SetState(p, 5);
+                    SapDrv_SetLinkState(p, 0);
+                }
+                break;
+            case 3:
+                if (p->idle == 1)
+                    SapDrv_Receive(p, &len);
+                if (p->f34 == 3) {
+                    SapDrv_SetState(p, 5);
+                    SapDrv_SetLinkState(p, 0);
+                }
+                break;
+            case 4:
+                if (p->idle == 1)
+                    SapDrv_Receive(p, &len);
+                if (p->f34 == 2) {
+                    do
+                        SapDrv_Receive(p, &len);
+                    while (len > 0);
                     SapDrv_SetState(p, 1);
                     SapDrv_SetLinkState(p, 0);
-                    ev.f04 = 0;
-                    ev.type = 3;
+                    ev.type = 1;
                     p->cb(&ev, p->ctx);
+                } else if (p->sub.discPending == 1) {
+                    if (Timer_Running(p->sub.timer) == 0) {
+                        Timer_Start(p->sub.timer, 0);
+                        p->sub.discPending = 0;
+                        if (sSapDrv_SendDisconnect(p, 1) != 0)
+                            SapDrv_SetState(p, 5);
+                    }
+                } else if (p->sub.discImmediate == 1) {
+                    if (Timer_Running(p->sub.timer) == 0) {
+                        Timer_Start(p->sub.timer, 0);
+                        p->sub.discImmediate = 0;
+                        if (p->f28 > 0) {
+                            if (sSapDrv_SendDisconnect(p, 1) != 0) {
+                                SapDrv_SetState(p, 1);
+                                SapDrv_SetLinkState(p, 0);
+                                ev.type = 3;
+                                ev.f04 = 0;
+                                p->cb(&ev, p->ctx);
+                            }
+                            p->f28--;
+                            SapDrv_SetState(p, 6);
+                        } else {
+                            SapDrv_SetState(p, 1);
+                            SapDrv_SetLinkState(p, 0);
+                            ev.f04 = 0;
+                            ev.type = 3;
+                            p->cb(&ev, p->ctx);
+                        }
+                    }
+                } else if (p->f34 == 3) {
+                    SapDrv_SetState(p, 5);
+                    SapDrv_SetLinkState(p, 0);
                 }
-            }
-        } else if (p->f34 == 3) {
-            SapDrv_SetState(p, 5);
-            SapDrv_SetLinkState(p, 0);
-        }
-        break;
-    case 5:
-        SapDrv_SetState(p, 6);
-        SapDrv_SetLinkState(p, 0);
-        if (sSapDrv_SendDisconnect(p, 1) != 0) {
-            SapDrv_SetState(p, 1);
-            ev.f04 = 0;
-            ev.type = 3;
-            p->cb(&ev, p->ctx);
-        }
-        break;
-    case 6:
-        if (p->f34 == 3) {
-            SapDrv_SetState(p, 1);
-            SapDrv_SetLinkState(p, 0);
-            ev.type = 3;
-            p->cb(&ev, p->ctx);
-        } else if (p->sub.discImmediate == 1 && Timer_Running(p->sub.timer) == 0) {
-            if (p->f28 > 0) {
+                break;
+            case 5:
+                SapDrv_SetState(p, 6);
+                SapDrv_SetLinkState(p, 0);
                 if (sSapDrv_SendDisconnect(p, 1) != 0) {
                     SapDrv_SetState(p, 1);
-                    SapDrv_SetLinkState(p, 0);
-                    ev.type = 3;
                     ev.f04 = 0;
+                    ev.type = 3;
                     p->cb(&ev, p->ctx);
                 }
-                p->f28--;
-            } else {
-                Timer_Start(p->sub.timer, 0);
-                p->sub.discImmediate = 0;
-                SapDrv_SetState(p, 1);
-                SapDrv_SetLinkState(p, 0);
-                ev.f04 = 0;
-                ev.type = 3;
-                p->cb(&ev, p->ctx);
+                break;
+            case 6:
+                if (p->f34 == 3) {
+                    SapDrv_SetState(p, 1);
+                    SapDrv_SetLinkState(p, 0);
+                    ev.type = 3;
+                    p->cb(&ev, p->ctx);
+                } else if (p->sub.discImmediate == 1 && Timer_Running(p->sub.timer) == 0) {
+                    if (p->f28 > 0) {
+                        if (sSapDrv_SendDisconnect(p, 1) != 0) {
+                            SapDrv_SetState(p, 1);
+                            SapDrv_SetLinkState(p, 0);
+                            ev.type = 3;
+                            ev.f04 = 0;
+                            p->cb(&ev, p->ctx);
+                        }
+                        p->f28--;
+                    } else {
+                        Timer_Start(p->sub.timer, 0);
+                        p->sub.discImmediate = 0;
+                        SapDrv_SetState(p, 1);
+                        SapDrv_SetLinkState(p, 0);
+                        ev.f04 = 0;
+                        ev.type = 3;
+                        p->cb(&ev, p->ctx);
+                    }
+                }
+                break;
             }
         }
-        break;
     }
-out:
     return 0;
 }

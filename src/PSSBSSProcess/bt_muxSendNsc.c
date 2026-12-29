@@ -15,18 +15,17 @@ int bt_muxSendNsc(unsigned char m, unsigned char type)
 
     if (type & 2) {
         q = &bt_glob.mux[m].txFree;
-        if (q->next == q)
-            goto out;
-        t = dl_pop(q);
-        t->len = 3;
-        t->buf[0] = 17;
-        t->buf[1] = 3;
-        t->buf[2] = type;
-        t->f10 = 0;
-        ret = bt_muxSend(m, 0, t);
-        if (ret != 2)
-            dl_append(q, &t->dl);
+        if (q->next != q) {
+            t = dl_pop(q);
+            t->len = 3;
+            t->buf[0] = 17;
+            t->buf[1] = 3;
+            t->buf[2] = type;
+            t->f10 = 0;
+            ret = bt_muxSend(m, 0, t);
+            if (ret != 2)
+                dl_append(q, &t->dl);
+        }
     }
-out:
     return ret;
 }

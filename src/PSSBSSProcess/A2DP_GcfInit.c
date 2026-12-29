@@ -91,95 +91,88 @@ int A2DP_GcfInit(struct a2dp **out, void *owner, void *config, void **dispatcher
     if (self == 0) {
         CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): StarRec_PAL_calloc( t_A2dpComponent ) failed.");
         ret = 1;
-        goto done;
-    }
-    self->dispatcher = dispatcher;
-    self->owner = owner;
-    self->config = config;
-    if (ConfigMgr_GetValueIntegerElemDef(config, "BSS_A2DP", "MaxSinkConnections", 0, 0, 4, 0,
-                                         &self->max_sinks) != 0) {
-        CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): configMgrGetValueIntegerElemDef() failed.");
-        internStarRec_PAL_free(self);
-        *out = 0;
-        ret = 1;
-        goto done;
-    }
-    if (ConfigMgr_GetValueIntegerElemDef(config, "BSS_A2DP", "MaxSourceConnections", 0, 0, 4, 0,
-                                         &self->max_sources) != 0) {
-        CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): configMgrGetValueIntegerElemDef() failed.");
-        internStarRec_PAL_free(self);
-        *out = 0;
-        ret = 1;
-        goto done;
-    }
-    if (self->max_sinks + self->max_sources <= 0) {
-        *out = self;
-        goto done;
-    }
-    io = _io_open("/dev/bt/a2dpconf/", config);
-    if (io == 0)
-        a2dp_SendError(self, "A2DP_GcfInit()(): _io_open() failed.");
-    else
-        _io_close(io);
-    self->stream_count = self->max_sinks + self->max_sources;
-    self->instance = internStarRec_PAL_calloc(1, sizeof(struct a2dp_stream));
-    if (self->instance == 0) {
-        CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): StarRec_PAL_calloc( t_A2dpInstance ) failed.");
-        internStarRec_PAL_free(self);
-        self = 0;
-        *out = self;
-        ret = 1;
-        goto done;
-    }
-    self->instance->owner = (void **)self;
-    self->instance->pending = 0;
-    self->instance->id = 0;
-    if (StarRec_LL_init(&self->instance->pending) != 0) {
-        ret = 1;
-        goto done;
-    }
-    self->streams = internStarRec_PAL_calloc(self->stream_count, sizeof(struct a2dp_stream));
-    if (self->streams == 0) {
-        CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): StarRec_PAL_calloc( t_A2dpInstance ) failed.");
-        internStarRec_PAL_free(self);
-        self = 0;
-        *out = self;
-        ret = 1;
-        goto done;
-    }
-    for (i = 0; i < self->stream_count; i++)
-        self->streams[i].pending = 0;
-    for (i = 0; i < self->stream_count; i++) {
-        self->streams[i].id = i + 1;
-        self->streams[i].owner = (void **)self;
-        if (StarRec_LL_init(&self->streams[i].pending) != 0) {
+    } else {
+        self->dispatcher = dispatcher;
+        self->owner = owner;
+        self->config = config;
+        if (ConfigMgr_GetValueIntegerElemDef(config, "BSS_A2DP", "MaxSinkConnections", 0, 0, 4, 0,
+                &self->max_sinks) != 0) {
+            CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): configMgrGetValueIntegerElemDef() failed.");
+            internStarRec_PAL_free(self);
+            *out = 0;
             ret = 1;
-            break;
+        } else if (ConfigMgr_GetValueIntegerElemDef(config, "BSS_A2DP", "MaxSourceConnections", 0, 0, 4, 0,
+                &self->max_sources) != 0) {
+            CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): configMgrGetValueIntegerElemDef() failed.");
+            internStarRec_PAL_free(self);
+            *out = 0;
+            ret = 1;
+        } else if (self->max_sinks + self->max_sources <= 0) {
+            *out = self;
+        } else {
+            io = _io_open("/dev/bt/a2dpconf/", config);
+            if (io == 0)
+                a2dp_SendError(self, "A2DP_GcfInit()(): _io_open() failed.");
+            else
+                _io_close(io);
+            self->stream_count = self->max_sinks + self->max_sources;
+            self->instance = internStarRec_PAL_calloc(1, sizeof(struct a2dp_stream));
+            if (self->instance == 0) {
+                CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): StarRec_PAL_calloc( t_A2dpInstance ) failed.");
+                internStarRec_PAL_free(self);
+                self = 0;
+                *out = self;
+                ret = 1;
+            } else {
+                self->instance->owner = (void **)self;
+                self->instance->pending = 0;
+                self->instance->id = 0;
+                if (StarRec_LL_init(&self->instance->pending) != 0) {
+                    ret = 1;
+                } else {
+                    self->streams = internStarRec_PAL_calloc(self->stream_count, sizeof(struct a2dp_stream));
+                    if (self->streams == 0) {
+                        CDispatcher_SendError2Router(owner, "A2DP_GcfInit()(): StarRec_PAL_calloc( t_A2dpInstance ) failed.");
+                        internStarRec_PAL_free(self);
+                        self = 0;
+                        *out = self;
+                        ret = 1;
+                    } else {
+                        for (i = 0; i < self->stream_count; i++)
+                            self->streams[i].pending = 0;
+                        for (i = 0; i < self->stream_count; i++) {
+                            self->streams[i].id = i + 1;
+                            self->streams[i].owner = (void **)self;
+                            if (StarRec_LL_init(&self->streams[i].pending) != 0) {
+                                ret = 1;
+                                break;
+                            }
+                        }
+                        if (ret) {
+                            for (i = 0; i < self->stream_count; i++) {
+                                StarRec_LL_deInit(&self->streams[i].pending);
+                            }
+                            internStarRec_PAL_free(self->streams);
+                            self->streams = 0;
+                            internStarRec_PAL_free(self);
+                            self = 0;
+                            *out = self;
+                        } else if (registerCallbacks(self) != 0) {
+                            CDispatcher_SendError2Router(owner, "A2DP_GcfInit(): registerCallbacks() failed.");
+                            for (i = 0; i < self->stream_count; i++) {
+                                StarRec_LL_deInit(&self->streams[i].pending);
+                            }
+                            internStarRec_PAL_free(self->streams);
+                            self->streams = 0;
+                            internStarRec_PAL_free(self);
+                            ret = 1;
+                        } else {
+                            *out = self;
+                        }
+                    }
+                }
+            }
         }
     }
-    if (ret) {
-        for (i = 0; i < self->stream_count; i++) {
-            StarRec_LL_deInit(&self->streams[i].pending);
-        }
-        internStarRec_PAL_free(self->streams);
-        self->streams = 0;
-        internStarRec_PAL_free(self);
-        self = 0;
-        *out = self;
-        goto done;
-    }
-    if (registerCallbacks(self) != 0) {
-        CDispatcher_SendError2Router(owner, "A2DP_GcfInit(): registerCallbacks() failed.");
-        for (i = 0; i < self->stream_count; i++) {
-            StarRec_LL_deInit(&self->streams[i].pending);
-        }
-        internStarRec_PAL_free(self->streams);
-        self->streams = 0;
-        internStarRec_PAL_free(self);
-        ret = 1;
-        goto done;
-    }
-    *out = self;
-done:
     return ret;
 }

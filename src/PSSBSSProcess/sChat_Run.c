@@ -233,51 +233,48 @@ int sChat_Run(struct Modem *m)
     m->lineSize = sizeof(line);
     if (GCFStrArray_Init(&abortList) != 0) {
         ret = 1;
-        goto out;
-    }
-    if (RcSwdl_TimerInit(&c->timer, 1000) != 0) {
+    } else if (RcSwdl_TimerInit(&c->timer, 1000) != 0) {
         ret = 1;
-        goto out;
-    }
-    c->state = 1;
-    if (sChat_Drain(c) != 0) {
-        ret = 1;
-        goto out;
-    }
-    for (;;) {
-        tok = sChat_GetToken(c);
-        if (tok == 0) {
-            ret = 0;
-            break;
-        }
-        if (*tok != 0) {
-            if (StarRec_PAL_strcmp("TIMEOUT", tok) == 0) {
-                timeout = StarRec_PAL_atoi32(sChat_GetToken(c)) * 1000;
-                continue;
-            }
-            if (StarRec_PAL_strcmp("ABORT", tok) == 0) {
-                sChat_AddAbort(c, abortList);
-                continue;
-            }
-            if (StarRec_PAL_strcmp("WAIT", tok) == 0) {
-                StarRec_PAL_Sleep(StarRec_PAL_atoi32(sChat_GetToken(c)));
-                continue;
-            }
-            if (StarRec_PAL_strcmp("ESCAPE", tok) == 0) {
-                sModem_PutItem(m, sChat_GetToken(c), 0);
-                continue;
-            }
-            if (sChat_Expect(m, tok, abortList, timeout) < 0) {
-                ret = 1;
-                break;
-            }
-        }
-        if (sModem_PutItem(m, sChat_GetToken(c), 1) != 0) {
+    } else {
+        c->state = 1;
+        if (sChat_Drain(c) != 0) {
             ret = 1;
-            break;
+        } else {
+            for (;;) {
+                tok = sChat_GetToken(c);
+                if (tok == 0) {
+                    ret = 0;
+                    break;
+                }
+                if (*tok != 0) {
+                    if (StarRec_PAL_strcmp("TIMEOUT", tok) == 0) {
+                        timeout = StarRec_PAL_atoi32(sChat_GetToken(c)) * 1000;
+                        continue;
+                    }
+                    if (StarRec_PAL_strcmp("ABORT", tok) == 0) {
+                        sChat_AddAbort(c, abortList);
+                        continue;
+                    }
+                    if (StarRec_PAL_strcmp("WAIT", tok) == 0) {
+                        StarRec_PAL_Sleep(StarRec_PAL_atoi32(sChat_GetToken(c)));
+                        continue;
+                    }
+                    if (StarRec_PAL_strcmp("ESCAPE", tok) == 0) {
+                        sModem_PutItem(m, sChat_GetToken(c), 0);
+                        continue;
+                    }
+                    if (sChat_Expect(m, tok, abortList, timeout) < 0) {
+                        ret = 1;
+                        break;
+                    }
+                }
+                if (sModem_PutItem(m, sChat_GetToken(c), 1) != 0) {
+                    ret = 1;
+                    break;
+                }
+            }
         }
     }
-out:
     GCFStrArray_DeInit(&abortList);
     if (StarRec_PAL_TimerDeInit(&c->timer) != 0)
         ret = 1;

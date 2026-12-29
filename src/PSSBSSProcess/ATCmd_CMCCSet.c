@@ -28,27 +28,24 @@ int ATCmd_CMCCSet(struct ATCtx *at, void *args)
     int rc;
 
     rc = AT_ParamCount(args, (int *)&count);
-    if (rc != 0)
-        goto out;
-    rc = AT_ParamInt(args, 0, &mode);
-    if (rc != 0)
-        goto out;
-    if (mode > 1) {
-        rc = 3;
-        goto out;
+    if (rc == 0) {
+        rc = AT_ParamInt(args, 0, &mode);
+        if (rc == 0) {
+            if (mode > 1) {
+                rc = 3;
+            } else if (count > 1) {
+                rc = AT_ParamInt(args, 1, &v);
+                if (rc == 0) {
+                    if (GRemoteCtrl_SendCmd(at->grc, 31, &v, 1) == 0)
+                        rc = 2;
+                    else
+                        at->cfg->cmcc = mode != 0;
+                }
+            } else if (AT_Exec(at, 31) != 0)
+                rc = 2;
+            else
+                at->cfg->cmcc = mode != 0;
+        }
     }
-    if (count > 1) {
-        rc = AT_ParamInt(args, 1, &v);
-        if (rc != 0)
-            goto out;
-        if (GRemoteCtrl_SendCmd(at->grc, 31, &v, 1) == 0)
-            rc = 2;
-        else
-            at->cfg->cmcc = mode != 0;
-    } else if (AT_Exec(at, 31) != 0)
-        rc = 2;
-    else
-        at->cfg->cmcc = mode != 0;
-out:
     return AT_Result(at, rc);
 }

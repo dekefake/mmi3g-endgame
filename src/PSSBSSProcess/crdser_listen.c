@@ -17,31 +17,30 @@ int crdser_listen(struct crdser *s)
         return 3;
     if (s->fa0 != 0 || btport_listen(s->port, &crdser_flag) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (++crdser_refs == 1) {
-        unsigned char ch = crdser_flag;
-        ok = 1;
-        crdser_secReg.cb = bt_chConnEvent;
-        crdser_secReg.ch = ch;
-        crdser_secReg.flags = 1;
-        if (bt_secRegister(&crdser_secReg) != 0)
-            ok = 0;
-        else
-            crdser_moduleSetCtx(&crdser_secReg, crdser_ctx);
-        if (ok) {
-            unsigned char ch2 = crdser_flag;
-            crdser_sdpRec.nattr = 3;
-            crdser_sdpRec.attrs = crdser_sdpAttrs;
-            crdser_sdpRec.f10 = 0;
-            crdser_sdpChannel = ch2;
-            if (sppch_sdpAdd(&crdser_sdpRec) == 0)
-                goto done;
+    } else {
+        if (++crdser_refs == 1) {
+            unsigned char ch = crdser_flag;
+            ok = 1;
+            crdser_secReg.cb = bt_chConnEvent;
+            crdser_secReg.ch = ch;
+            crdser_secReg.flags = 1;
+            if (bt_secRegister(&crdser_secReg) != 0)
+                ok = 0;
+            else
+                crdser_moduleSetCtx(&crdser_secReg, crdser_ctx);
+            if (ok) {
+                unsigned char ch2 = crdser_flag;
+                crdser_sdpRec.nattr = 3;
+                crdser_sdpRec.attrs = crdser_sdpAttrs;
+                crdser_sdpRec.f10 = 0;
+                crdser_sdpChannel = ch2;
+                if (sppch_sdpAdd(&crdser_sdpRec) == 0)
+                    goto done;
+            }
+            ret = 5;
         }
-        ret = 5;
-    }
 done:
-    s->fa0 = 1;
-out:
+        s->fa0 = 1;
+    }
     return ret;
 }

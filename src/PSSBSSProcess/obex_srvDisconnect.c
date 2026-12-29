@@ -22,37 +22,36 @@ int obex_srvDisconnect(struct obsrv *p)
     obex_lock();
     if (p == 0) {
         ret = 18;
-        goto out;
-    }
-    e = &obapp_pool2.e[p->f0d];
-    if (p->type >= 7 || p->f0d != 0 || e->h[p->type] != p) {
-        ret = 18;
-        goto out;
-    }
-    st = &e->st;
-    if (st->owner != 0) {
-        ret = 11;
-        goto out;
-    }
-    hs = &p->hs;
-    if (hs->cid != -1)
-        obex_putU32(e, 0xcb, hs->cid);
-    e->st.mode = 2;
-    if (obapp_srvNext(e, &len) == 0) {
-        obex_resetF124(e);
-        ret = 1;
     } else {
-        ret = obsrv_secRegister(p);
-        if (ret == 0)
-            ret = obex_srvRequest(e, 1, 0, 0);
-        if (ret == 2) {
-            st->owner = p;
-            e->f520 &= 0xf9;
-            hs->cid = -1;
-        } else
-            e->st.mode = 0;
+        e = &obapp_pool2.e[p->f0d];
+        if (p->type >= 7 || p->f0d != 0 || e->h[p->type] != p) {
+            ret = 18;
+        } else {
+            st = &e->st;
+            if (st->owner != 0) {
+                ret = 11;
+            } else {
+                hs = &p->hs;
+                if (hs->cid != -1)
+                    obex_putU32(e, 0xcb, hs->cid);
+                e->st.mode = 2;
+                if (obapp_srvNext(e, &len) == 0) {
+                    obex_resetF124(e);
+                    ret = 1;
+                } else {
+                    ret = obsrv_secRegister(p);
+                    if (ret == 0)
+                        ret = obex_srvRequest(e, 1, 0, 0);
+                    if (ret == 2) {
+                        st->owner = p;
+                        e->f520 &= 0xf9;
+                        hs->cid = -1;
+                    } else
+                        e->st.mode = 0;
+                }
+            }
+        }
     }
-out:
     obex_unlock();
     return ret;
 }

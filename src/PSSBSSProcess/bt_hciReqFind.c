@@ -19,7 +19,7 @@ struct dl *bt_hciReqFind(struct bt_hciReq *r, struct dl *list) __asm__("FUN_081e
 static int bt_hciReqMatch(struct bt_hciReq *a, struct bt_hciReq *b)
 {
     register unsigned char ta __asm__ ("r1") = a->type;
-    register unsigned char tb __asm__ ("r2") = b->type;
+    long tb = b->type;
     unsigned char t = ta;
     unsigned char u = tb;
 

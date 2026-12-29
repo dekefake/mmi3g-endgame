@@ -90,26 +90,25 @@ int sTTYdev_IoOpen(void *ctp, void *msg, struct TTYdevDev *dev, void *extra)
 
     pthread_mutex_lock(&dev->mutex);
     ret = dev->tty->open(ctp, msg, dev, extra);
-    if (ret != 0)
-        goto out;
-    if (dev->opened == 0) {
-        if (TTYdev_Start(dev->tty, dev->instance, dev->writeName, 32, dev->readName, 32, &dev->handle, &size, &wsize) == 0
-            || dev->writeName[0] == 0 || dev->readName[0] == 0
-            || StarRec_PAL_strcmp(dev->writeName, "void") == 0 || StarRec_PAL_strcmp(dev->readName, "void") == 0) {
-            pthread_mutex_unlock(&dev->mutex);
-            return 5;
+    if (ret == 0) {
+        if (dev->opened == 0) {
+            if (TTYdev_Start(dev->tty, dev->instance, dev->writeName, 32, dev->readName, 32, &dev->handle, &size, &wsize) == 0
+                || dev->writeName[0] == 0 || dev->readName[0] == 0
+                || StarRec_PAL_strcmp(dev->writeName, "void") == 0 || StarRec_PAL_strcmp(dev->readName, "void") == 0) {
+                pthread_mutex_unlock(&dev->mutex);
+                return 5;
+            }
+            if (sTTYdev_AllocBufs(dev, size, wsize) == 0) {
+                pthread_mutex_unlock(&dev->mutex);
+                return 12;
+            }
+            dev->opened = 1;
         }
-        if (sTTYdev_AllocBufs(dev, size, wsize) == 0) {
-            pthread_mutex_unlock(&dev->mutex);
-            return 12;
+        if (dev->readCall == 0 && dev->readPending == 0) {
+            if (TTYdev_Read(dev->tty, dev->readName, dev, sTTYdev_DevReadCallback, dev->handle, &dev->readCall) == 0)
+                return 5;
         }
-        dev->opened = 1;
     }
-    if (dev->readCall == 0 && dev->readPending == 0) {
-        if (TTYdev_Read(dev->tty, dev->readName, dev, sTTYdev_DevReadCallback, dev->handle, &dev->readCall) == 0)
-            return 5;
-    }
-out:
     pthread_mutex_unlock(&dev->mutex);
     return ret;
 }

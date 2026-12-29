@@ -57,9 +57,8 @@ int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, con
 
 int sNetAccess_WriteCallback(void *h, struct NetAccess_Call *call) __asm__("FUN_08150bb0");
 
-static inline unsigned int sNetAccess_CheckESCSequence(struct NetAccess *n, const char *data, unsigned int *len)
+static inline unsigned int sNetAccess_CheckESCSequence(struct NetAccess *n, const char *p, unsigned int *len)
 {
-    const char *p = data;
     int cont = 1;
     int found = 0;
     unsigned int pending = 0;
@@ -123,7 +122,7 @@ int sNetAccess_WriteCallback(void *h, struct NetAccess_Call *call)
     unsigned int decLen = 0;
     int written = 0;
     char esc[3] = { '+', '+', '+' };
-    unsigned int pending;
+    unsigned int pending = 0;
     struct NetAccess *n;
 
     if (h == 0)
@@ -188,7 +187,6 @@ int sNetAccess_WriteCallback(void *h, struct NetAccess_Call *call)
                         if (n->escEnabled != 0) {
                             if (n->escPort == *handle) {
                                 pending = sNetAccess_CheckESCSequence(n, buf, &decLen);
-                                __asm__ volatile ("" : : "r" (pending));
                                 if (pending != 0)
                                     sNetAccess_XmitSermuxPort(n, *handle, esc, pending);
                                 if (decLen != 0)

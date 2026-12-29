@@ -17,7 +17,7 @@ void *MediaRm_WriterThread(void *arg)
 
     dev = arg;
     if (dev == 0 || (buf = dev->buf) == 0)
-        goto out;
+        return 0;
     while (dev->wstop == 0) {
         if (StarRec_PAL_SemaWait(dev->wsema) != 0)
             err = 5;
@@ -49,7 +49,6 @@ void *MediaRm_WriterThread(void *arg)
         if (err != 0)
             break;
     }
-out:
     return 0;
 }
 

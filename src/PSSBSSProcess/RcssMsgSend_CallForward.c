@@ -37,7 +37,7 @@ const struct RcssEnum Rcss_cfModeEnum[] __asm__("d_083040c0") = {
     { 0 },
 };
 
-int RcssMsgSend_CallForward(struct RcssSrv *s, struct RcssCallForwardReq *req)
+int RcssMsgSend_CallForward(struct RcssSrv *s, struct RcssCallForwardReq *const req)
 {
     void *gcf;
     int ok = 1;
@@ -73,17 +73,24 @@ int RcssMsgSend_CallForward(struct RcssSrv *s, struct RcssCallForwardReq *req)
             }
             if (req->reason == 2) {
                 if (GCFStruct_AppendIntFV(gcf, "time", req->time) != 0) {
-                    __asm__ volatile ("" : : "r" (req));
                     if (s != 0)
                         CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallForward: Error appending data!");
                     ok = 0;
                 }
-            }
-            if (ok != 0) {
-                if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
-                    if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallForward: Unable to send message!");
-                    ok = 0;
+                if (ok != 0) {
+                    if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
+                        if (s != 0)
+                            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallForward: Unable to send message!");
+                        ok = 0;
+                    }
+                }
+            } else {
+                if (ok != 0) {
+                    if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
+                        if (s != 0)
+                            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_CallForward: Unable to send message!");
+                        ok = 0;
+                    }
                 }
             }
             if (ok == 0)

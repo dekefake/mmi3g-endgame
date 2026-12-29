@@ -26,21 +26,20 @@ int btio_linkUp(struct btio_dev *d, void *addr0)
     struct btio_info *info = (struct btio_info *)btmgr_getLocalInfo();
     void *l = d->lk;
 
-    if (bt_linkAdd(l, btio_cbNop) == 18)
-        goto fail;
-    if (bt_linkOpen(l, addr) != 0)
-        goto free;
-    if (bt_linkStart(l, 0) != 0) {
+    if (bt_linkAdd(l, btio_cbNop) != 18) {
+        if (bt_linkOpen(l, addr) != 0)
+            goto free;
+        if (bt_linkStart(l, 0) != 0) {
+            bt_linkStop(l);
+            goto free;
+        }
+        if (bt_linkSetTimeout(l, info, info->f8) == 0 && bt_linkSetF5d(l, info->fc) == 0)
+            goto out;
         bt_linkStop(l);
-        goto free;
-    }
-    if (bt_linkSetTimeout(l, info, info->f8) == 0 && bt_linkSetF5d(l, info->fc) == 0)
-        goto out;
-    bt_linkStop(l);
-    bt_linkDrop(l);
+        bt_linkDrop(l);
 free:
-    bt_linkFree(l);
-fail:
+        bt_linkFree(l);
+    }
     ret = 1;
 out:
     return ret;

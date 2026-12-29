@@ -111,35 +111,34 @@ void GPhoneSms_Delete(struct GPhoneSms *s, struct GPhoneReq *req)
         s->f18 = zero;
         goto out;
     }
-    if (s->err != 0)
-        goto fail;
-    if (s->unexpected != 0) {
-        s->f08 = zero;
-        s->unexpected = zero;
-        goto out;
-    }
-    if (s->mem1 != (int)req->buf.buf && s->f08 != 0 && s->f18 != 0) {
-        GPhoneSrv_Dispatch(s->srv, req, 3, 0);
-        goto out;
-    }
-    if (s->mem1 != *mem && s->f08 != 0) {
-        if (GPhoneSms_SetStorage(s, GPhoneSms_StepDone, *mem, 0, 0) != 0) {
-            GPhoneSrv_Dispatch(s->srv, req, 4, 0);
+    if (s->err == 0) {
+        if (s->unexpected != 0) {
+            s->f08 = zero;
+            s->unexpected = zero;
             goto out;
         }
-        s->f18 = 1;
-        goto out;
-    }
-    if (s->f08 == 0) {
-        s->f14 = 0;
-        if (GPhoneSms_QueryStorage(s, GPhoneSms_StepDone, 0) == 0)
+        if (s->mem1 != (int)req->buf.buf && s->f08 != 0 && s->f18 != 0) {
+            GPhoneSrv_Dispatch(s->srv, req, 3, 0);
             goto out;
-    } else {
-        s->f14 = 1;
-        if (GPhoneSms_QueryStorage(s, GPhoneSms_Done, 0) == 0)
+        }
+        if (s->mem1 != *mem && s->f08 != 0) {
+            if (GPhoneSms_SetStorage(s, GPhoneSms_StepDone, *mem, 0, 0) != 0) {
+                GPhoneSrv_Dispatch(s->srv, req, 4, 0);
+                goto out;
+            }
+            s->f18 = 1;
             goto out;
+        }
+        if (s->f08 == 0) {
+            s->f14 = 0;
+            if (GPhoneSms_QueryStorage(s, GPhoneSms_StepDone, 0) == 0)
+                goto out;
+        } else {
+            s->f14 = 1;
+            if (GPhoneSms_QueryStorage(s, GPhoneSms_Done, 0) == 0)
+                goto out;
+        }
     }
-fail:
     GPhoneSrv_Dispatch(s->srv, req, 5, 0);
 out:
     if (req->id == 0)

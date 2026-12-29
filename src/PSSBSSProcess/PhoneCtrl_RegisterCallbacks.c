@@ -72,36 +72,35 @@ int PhoneCtrl_RegisterCallbacks(struct PhoneCtrl *c)
 
     if (c == 0) {
         fail = 1;
-        goto out;
-    }
-    if (CDispatcher_AddCtrlMsgListener(c->owner, *c->dispatcher, 12, sPCtrl_CtrlResetCallback, c) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(c->owner,
-            "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddCtrlMsgListener() failed.");
-    }
-    if (CDispatcher_AddRespMsgListenerSrc(c->owner, c->dispatcher[0], c->dispatcher[1], sPCtrl_RespCommonCallback, c) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(c->owner,
-            "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
-    }
-    cb = PhoneCtrl_callbacks;
-    if (cb->msg != 0 && !fail) do {
-        if (CDispatcher_AddCallMsgListener(c->owner, *c->dispatcher, cb->msg, cb->a, cb->b, cb->call, c) != 0) {
+    } else {
+        if (CDispatcher_AddCtrlMsgListener(c->owner, *c->dispatcher, 12, sPCtrl_CtrlResetCallback, c) != 0) {
             fail = 1;
             CDispatcher_SendError2Router(c->owner,
-                "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
-        } else if (CDispatcher_AddAbrtMsgListener(c->owner, *c->dispatcher, cb->msg, cb->abrt, c) != 0) {
+                "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddCtrlMsgListener() failed.");
+        }
+        if (CDispatcher_AddRespMsgListenerSrc(c->owner, c->dispatcher[0], c->dispatcher[1], sPCtrl_RespCommonCallback, c) != 0) {
             fail = 1;
             CDispatcher_SendError2Router(c->owner,
-                "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
-        } else
-            cb++;
-    } while (cb->msg != 0 && !fail);
-    if (CDispatcher_AddEvntMsgListener(c->owner, c->dispatcher[0], c->dispatcher[1], sPCtrl_EvntCommonCallback, c) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(c->owner,
-            "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddEvntMsgListener() failed.");
+                "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
+        }
+        cb = PhoneCtrl_callbacks;
+        if (cb->msg != 0 && !fail) do {
+            if (CDispatcher_AddCallMsgListener(c->owner, *c->dispatcher, cb->msg, cb->a, cb->b, cb->call, c) != 0) {
+                fail = 1;
+                CDispatcher_SendError2Router(c->owner,
+                    "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
+            } else if (CDispatcher_AddAbrtMsgListener(c->owner, *c->dispatcher, cb->msg, cb->abrt, c) != 0) {
+                fail = 1;
+                CDispatcher_SendError2Router(c->owner,
+                    "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
+            } else
+                cb++;
+        } while (cb->msg != 0 && !fail);
+        if (CDispatcher_AddEvntMsgListener(c->owner, c->dispatcher[0], c->dispatcher[1], sPCtrl_EvntCommonCallback, c) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(c->owner,
+                "PhoneCtrl_RegisterCallbacks(), CDispatcher_AddEvntMsgListener() failed.");
+        }
     }
-out:
     return fail;
 }

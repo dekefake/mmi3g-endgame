@@ -69,60 +69,41 @@ static inline int sSMS_Write(struct SMS *m, int objectId)
     obj.id = objectId;
     if (m == 0) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Init(&arr) != 0) {
+    } else if (GCFStrArray_Init(&arr) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (ObjectAccessCore_OICmplx_GetIDs(m->oacore, objectId, 6, &ids, &count) != 1) {
+    } else if (ObjectAccessCore_OICmplx_GetIDs(m->oacore, objectId, 6, &ids, &count) != 1) {
         ret = 5;
-        goto out;
-    }
-    if (count == 0) {
+    } else if (count == 0) {
         ret = 5;
-        goto out;
-    }
-    if (ObjectAccessCore_OICmplx_Get(m->oacore, ids[0], 6, arr) != 1) {
+    } else if (ObjectAccessCore_OICmplx_Get(m->oacore, ids[0], 6, arr) != 1) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Get(arr, 2, &index) != 0) {
+    } else if (GCFStrArray_Get(arr, 2, &index) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Get(arr, 3, &status) != 0) {
+    } else if (GCFStrArray_Get(arr, 3, &status) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Get(arr, 4, &pdu) != 0) {
+    } else if (GCFStrArray_Get(arr, 4, &pdu) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (ObjectAccessCore_Object_Get(m->oacore, &obj) != 1) {
+    } else if (ObjectAccessCore_Object_Get(m->oacore, &obj) != 1) {
         ret = 5;
         CDispatcher_SendError2Router(m->owner, "sSMS_Write(), function call ObjectAccessCore_Object_GetV2() failed.");
-        goto out;
-    }
-    if (sSMS_DevPropGetStorage(m->oacore, obj.device, &storage) != 1) {
+    } else if (sSMS_DevPropGetStorage(m->oacore, obj.device, &storage) != 1) {
         ret = 5;
         CDispatcher_SendError2Router(m->owner, "sSMS_Write(), call to sGetDeviceStorage() failed.");
-        goto out;
-    }
-    idx = StarRec_PAL_atoi32(index);
-    st = StarRec_PAL_atoi32(status);
-    if (idx != 0)
-        SMS_PhoneSMS_Delete_Call(m, idx, sSMS_StorageFromPhone(storage), &result);
-    if (SMS_PhoneSMSWritePDU_Call(m, storage, st, pdu, &msgIndex, &result) != 0) {
-        ret = 5;
-        goto out;
-    }
-    ret = SMS_FromPhoneResult(result);
-    StarRec_PAL_sprintf(buf, "%d", msgIndex);
-    if (result == 1)
-        if (ObjectAccessCore_OICmplx_SetField(m->oacore, ids[0], 6, "IDX", buf) != 1)
+    } else {
+        idx = StarRec_PAL_atoi32(index);
+        st = StarRec_PAL_atoi32(status);
+        if (idx != 0)
+            SMS_PhoneSMS_Delete_Call(m, idx, sSMS_StorageFromPhone(storage), &result);
+        if (SMS_PhoneSMSWritePDU_Call(m, storage, st, pdu, &msgIndex, &result) != 0) {
             ret = 5;
-out:
+        } else {
+            ret = SMS_FromPhoneResult(result);
+            StarRec_PAL_sprintf(buf, "%d", msgIndex);
+            if (result == 1)
+                if (ObjectAccessCore_OICmplx_SetField(m->oacore, ids[0], 6, "IDX", buf) != 1)
+                    ret = 5;
+        }
+    }
     if (arr != 0)
         GCFStrArray_DeInit(&arr);
     if (ids != 0)

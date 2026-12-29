@@ -16,17 +16,16 @@ int obex_srvSecure(struct obsrv *p)
     obex_lock();
     if (p == 0) {
         ret = 18;
-        goto out;
+    } else {
+        e = &obapp_pool2.e[p->f0d];
+        if (p->type >= 7 || p->f0d != 0 || e->h[p->type] != p) {
+            ret = 18;
+        } else {
+            ret = obsrv_secRegister(p);
+            if (ret == 0 && p == e->st.owner)
+                ret = obex_srvAccept(e);
+        }
     }
-    e = &obapp_pool2.e[p->f0d];
-    if (p->type >= 7 || p->f0d != 0 || e->h[p->type] != p) {
-        ret = 18;
-        goto out;
-    }
-    ret = obsrv_secRegister(p);
-    if (ret == 0 && p == e->st.owner)
-        ret = obex_srvAccept(e);
-out:
     obex_unlock();
     return ret;
 }

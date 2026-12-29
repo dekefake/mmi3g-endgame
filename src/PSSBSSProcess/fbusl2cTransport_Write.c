@@ -7,7 +7,7 @@ struct fbusCmd {
 
 struct fbusl2cTransport {
     char pad000[0x18];
-    int dev;
+    unsigned long dev;
     char pad01c[0x74 - 0x1c];
     int txState;
     char pad078[0x80 - 0x78];
@@ -28,7 +28,6 @@ int fbusl2cTransport_Write(const void *data, int len, void *ctx)
     struct fbusCmd cmd;
     struct fbusl2cTransport *t = ctx;
     int fd;
-
     if (t == 0)
         return 0;
     if (data == 0)
@@ -43,10 +42,8 @@ int fbusl2cTransport_Write(const void *data, int len, void *ctx)
     fd = t->fd;
     cmd.data = t->tx;
     int (*fn)(int, int, struct fbusCmd *, int) = _dss_io_write;
-    int two = 2;
-    __asm__ ("" : "+r"(two) : "r"(fn));
-    t->txState = two;
-    p[2] = two;
+    t->txState = 2;
+    p[2] = 2;
     cmd.len = len;
     cmd.type = 0;
     if (fn(t->dev, fd, &cmd, 0) < 0) {

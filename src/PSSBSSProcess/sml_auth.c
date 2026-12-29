@@ -411,11 +411,10 @@ int sml_SetCredData(struct sml_cred2 *c, char *nonce, unsigned short nlen)
             ulen = bt_os_strlen(c->user);
             n = ((ulen + plen) * 4 + 4) / 3 + 4;
             c->out = internStarRec_PAL_malloc(n);
-            if (c->out == 0) {
-                ret = 12;
-            } else {
-                register unsigned char *p __asm__ ("r0") = (unsigned char *)c->out;
-                register sml_u16a *pos __asm__ ("r1");
+            ret = 12;
+            if (c->out != 0) {
+                unsigned char *p = (unsigned char *)c->out;
+                sml_u16a *pos;
 
                 out.size = n;
                 pos = &out.pos;

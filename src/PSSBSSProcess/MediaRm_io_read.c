@@ -27,35 +27,32 @@ int MediaRm_io_read(struct resmgr_context *ctp, struct io_read *msg, struct Medi
     struct MediaRm_buf *buf;
 
     ret = 22;
-    if (ocb == 0)
-        goto out;
-    if ((dev = ocb->attr) == 0)
-        goto out;
-    if ((buf = dev->buf) == 0)
-        goto out;
-    if (ctp == 0)
-        goto out;
-    if (msg == 0)
-        goto out;
-    ret = iofunc_read_verify(ctp, msg, ocb, &nonblock);
-    if (ret != 0)
-        goto out;
-    if ((unsigned char)msg->xtype != 0) {
-        ret = 89;
-        goto out;
+    if (ocb != 0) {
+        if ((dev = ocb->attr) != 0) {
+            if ((buf = dev->buf) != 0) {
+                if (ctp != 0) {
+                    if (msg != 0) {
+                        ret = iofunc_read_verify(ctp, msg, ocb, &nonblock);
+                        if (ret == 0) {
+                            if ((unsigned char)msg->xtype != 0) {
+                                ret = 89;
+                            } else if (MediaRm_RingGet(buf->ring, &data, msg->nbytes, &len) != 14) {
+                                if (len == 0) {
+                                    dev->pending = 1;
+                                    StarRec_PAL_memcpy(&dev->ctp, ctp, sizeof(dev->ctp));
+                                    ret = 0x80000000;
+                                    dev->nbytes = msg->nbytes;
+                                } else {
+                                    ret = MediaRm_ReplyData(dev, ctp, data, len);
+                                    if (MediaRm_RingRelease(buf->ring) != 0)
+                                        ret = 89;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    if (MediaRm_RingGet(buf->ring, &data, msg->nbytes, &len) == 14)
-        goto out;
-    if (len == 0) {
-        dev->pending = 1;
-        StarRec_PAL_memcpy(&dev->ctp, ctp, sizeof(dev->ctp));
-        ret = 0x80000000;
-        dev->nbytes = msg->nbytes;
-    } else {
-        ret = MediaRm_ReplyData(dev, ctp, data, len);
-        if (MediaRm_RingRelease(buf->ring) != 0)
-            ret = 89;
-    }
-out:
     return ret;
 }

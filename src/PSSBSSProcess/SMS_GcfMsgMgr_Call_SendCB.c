@@ -91,45 +91,32 @@ static inline int sSMS_Send(struct SMS *m, int objectId, unsigned char *ref)
 
     if (m == 0) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Init(&arr) != 0) {
+    } else if (GCFStrArray_Init(&arr) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (ObjectAccessCore_OICmplx_GetIDs(m->oacore, objectId, 6, &ids, &count) != 1) {
+    } else if (ObjectAccessCore_OICmplx_GetIDs(m->oacore, objectId, 6, &ids, &count) != 1) {
         ret = 5;
-        goto out;
-    }
-    if (count == 0) {
+    } else if (count == 0) {
         ret = 5;
-        goto out;
-    }
-    if (ObjectAccessCore_OICmplx_Get(m->oacore, ids[0], 6, arr) != 1) {
+    } else if (ObjectAccessCore_OICmplx_Get(m->oacore, ids[0], 6, arr) != 1) {
         ret = 5;
-        goto out;
-    }
-    if (GCFStrArray_Get(arr, 4, &pdu) != 0) {
+    } else if (GCFStrArray_Get(arr, 4, &pdu) != 0) {
         ret = 5;
-        goto out;
-    }
-    if (SMS_PhoneSMSSendPDU_Call(m, pdu, ref, &phoneResult) != 0) {
+    } else if (SMS_PhoneSMSSendPDU_Call(m, pdu, ref, &phoneResult) != 0) {
         ret = 5;
-        goto out;
+    } else {
+        ret = SMS_FromPhoneResult(phoneResult);
+        if (phoneResult != 1) {
+            *ref = 0;
+        } else {
+            n = sSMS_HexToBin(pdu, bin, StarRec_PAL_strlen(pdu), sizeof(bin));
+            if (n > 0) {
+                if (n > bin[0] + 2 && (bin[bin[0] + 1] & 3) == 1)
+                    bin[bin[0] + 2] = *ref;
+                sSMS_BinToHex(bin, n, hex);
+                ObjectAccessCore_OICmplx_SetField(m->oacore, objectId, 6, "PDU", hex);
+            }
+        }
     }
-    ret = SMS_FromPhoneResult(phoneResult);
-    if (phoneResult != 1) {
-        *ref = 0;
-        goto out;
-    }
-    n = sSMS_HexToBin(pdu, bin, StarRec_PAL_strlen(pdu), sizeof(bin));
-    if (n > 0) {
-        if (n > bin[0] + 2 && (bin[bin[0] + 1] & 3) == 1)
-            bin[bin[0] + 2] = *ref;
-        sSMS_BinToHex(bin, n, hex);
-        ObjectAccessCore_OICmplx_SetField(m->oacore, objectId, 6, "PDU", hex);
-    }
-out:
     if (arr != 0)
         GCFStrArray_DeInit(&arr);
     if (ids != 0)

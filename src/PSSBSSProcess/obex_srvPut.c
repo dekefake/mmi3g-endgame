@@ -39,55 +39,50 @@ int obex_srvPut(struct obsrv *p, struct obapp_put *r, int more)
     obex_lock();
     if (p == 0) {
         ret = 18;
-        goto out;
-    }
-    e = &obapp_pool2.e[p->f0d];
-    if (p->type >= 7 || p->f0d != 0 || r == 0 || e->h[p->type] != p) {
-        ret = 18;
-        goto out;
-    }
-    if (e->st.owner != 0) {
-        ret = 11;
-        goto out;
-    }
-    if (r->body == 0) {
-        ret = 30;
-        goto out;
-    }
-    if (p->hs.cid != -1)
-        obex_putU32(e, 0xcb, p->hs.cid);
-    if (r->name != 0) {
-        n = obapp_ustrsize(r->name) + 2;
-        if (n > 2)
-            obex_put(e, 1, r->name, n);
-        else
-            obex_put(e, 1, 0, 0);
-    }
-    if (r->type != 0) {
-        n = obapp_strsize(r->type) + 1;
-        if (n > 1)
-            obex_putStr(e, 0x42, r->type);
-    }
-    mode = &e->st.mode;
-    *mode = 5;
-    if (obapp_srvNext(e, &nx) == 0) {
-        obex_resetF124(e);
-        ret = 1;
     } else {
-        e->f524 = r->body;
-        ret = obsrv_secRegister(p);
-        if (ret == 0)
-            {
-                register int m __asm__("r0") = nx.more;
-                ret = obex_srvRequest(e, 3, e->f524, (nx.n != 0) | (m != 0));
+        e = &obapp_pool2.e[p->f0d];
+        if (p->type >= 7 || p->f0d != 0 || r == 0 || e->h[p->type] != p) {
+            ret = 18;
+        } else if (e->st.owner != 0) {
+            ret = 11;
+        } else if (r->body == 0) {
+            ret = 30;
+        } else {
+            if (p->hs.cid != -1)
+                obex_putU32(e, 0xcb, p->hs.cid);
+            if (r->name != 0) {
+                n = obapp_ustrsize(r->name) + 2;
+                if (n > 2)
+                    obex_put(e, 1, r->name, n);
+                else
+                    obex_put(e, 1, 0, 0);
             }
-        if (ret == 2) {
-            e->st.owner = p;
-            e->f520 &= 0xf9;
-        } else
-            *mode = 0;
+            if (r->type != 0) {
+                n = obapp_strsize(r->type) + 1;
+                if (n > 1)
+                    obex_putStr(e, 0x42, r->type);
+            }
+            mode = &e->st.mode;
+            *mode = 5;
+            if (obapp_srvNext(e, &nx) == 0) {
+                obex_resetF124(e);
+                ret = 1;
+            } else {
+                e->f524 = r->body;
+                ret = obsrv_secRegister(p);
+                if (ret == 0)
+                {
+                    register int m __asm__("r0") = nx.more;
+                    ret = obex_srvRequest(e, 3, e->f524, (nx.n != 0) | (m != 0));
+                }
+                if (ret == 2) {
+                    e->st.owner = p;
+                    e->f520 &= 0xf9;
+                } else
+                    *mode = 0;
+            }
+        }
     }
-out:
     obex_unlock();
     return ret;
 }

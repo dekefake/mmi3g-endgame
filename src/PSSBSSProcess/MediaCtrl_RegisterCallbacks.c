@@ -52,36 +52,35 @@ int MediaCtrl_RegisterCallbacks(struct MediaCtrl *m)
 
     if (m == 0) {
         fail = 1;
-        goto out;
-    }
-    if (CDispatcher_AddCtrlMsgListener(m->owner, *m->dispatcher, 12, MediaCtrl_onCtrl, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "MediaCtrl_RegisterCallbacks(), CDispatcher_AddCtrlMsgListener() failed.");
-    }
-    if (CDispatcher_AddRespMsgListenerSrc(m->owner, m->dispatcher[0], m->dispatcher[1], MediaCtrl_onResp, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "MediaCtrl_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
-    }
-    cb = MediaCtrl_callbacks;
-    if ((cb->msg != 0) & !fail) do {
-        if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, cb->msg, cb->a, cb->b, cb->c, m) != 0) {
+    } else {
+        if (CDispatcher_AddCtrlMsgListener(m->owner, *m->dispatcher, 12, MediaCtrl_onCtrl, m) != 0) {
             fail = 1;
             CDispatcher_SendError2Router(m->owner,
-                "MediaCtrl_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
-        } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, cb->msg, cb->abrt, m) != 0) {
+                "MediaCtrl_RegisterCallbacks(), CDispatcher_AddCtrlMsgListener() failed.");
+        }
+        if (CDispatcher_AddRespMsgListenerSrc(m->owner, m->dispatcher[0], m->dispatcher[1], MediaCtrl_onResp, m) != 0) {
             fail = 1;
             CDispatcher_SendError2Router(m->owner,
-                "MediaCtrl_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
-        } else
-            cb++;
-    } while ((cb->msg != 0) & !fail);
-    if (CDispatcher_AddEvntMsgListener(m->owner, m->dispatcher[0], m->dispatcher[1], MediaCtrl_onEvnt, m) != 0) {
-        fail = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "MediaCtrl_RegisterCallbacks(), CDispatcher_AddEvntMsgListener() failed.");
+                "MediaCtrl_RegisterCallbacks(), CDispatcher_AddRespMsgListenerSrc() failed.");
+        }
+        cb = MediaCtrl_callbacks;
+        if ((cb->msg != 0) & !fail) do {
+            if (CDispatcher_AddCallMsgListener(m->owner, *m->dispatcher, cb->msg, cb->a, cb->b, cb->c, m) != 0) {
+                fail = 1;
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaCtrl_RegisterCallbacks(), CDispatcher_AddCallMsgListener() failed.");
+            } else if (CDispatcher_AddAbrtMsgListener(m->owner, *m->dispatcher, cb->msg, cb->abrt, m) != 0) {
+                fail = 1;
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaCtrl_RegisterCallbacks(), CDispatcher_AddAbrtMsgListener() failed.");
+            } else
+                cb++;
+        } while ((cb->msg != 0) & !fail);
+        if (CDispatcher_AddEvntMsgListener(m->owner, m->dispatcher[0], m->dispatcher[1], MediaCtrl_onEvnt, m) != 0) {
+            fail = 1;
+            CDispatcher_SendError2Router(m->owner,
+                "MediaCtrl_RegisterCallbacks(), CDispatcher_AddEvntMsgListener() failed.");
+        }
     }
-out:
     return fail;
 }

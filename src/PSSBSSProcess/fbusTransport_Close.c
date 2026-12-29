@@ -19,7 +19,7 @@ int fbusTransport_Close(struct fbusTransport *t) __asm__("FUN_080c2820");
 
 int fbusTransport_Close(struct fbusTransport *p)
 {
-    struct fbusTransport *t;
+    struct fbusTransport *t = 0;
     int ret;
 
     if (p != 0) {
@@ -35,7 +35,7 @@ int fbusTransport_Close(struct fbusTransport *p)
             t->state = 2;
             _dss_io_close((int)t->fd) < 0;
         }))
-            { __asm__ ("" : : "r" (t)); return ret; }
+            return ret;
         return 0;
     }
     return 4;

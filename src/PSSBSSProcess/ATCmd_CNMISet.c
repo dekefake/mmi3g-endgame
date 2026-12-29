@@ -24,23 +24,22 @@ int ATCmd_CNMISet(struct ATCtx *at, void *args)
     unsigned int v[5];
     int rc;
 
-    if ((rc = AT_ParamInt(args, 0, &v[0])) != 0)
-        goto out;
-    if ((rc = AT_ParamInt(args, 1, &v[1])) != 0)
-        goto out;
-    if ((rc = AT_ParamInt(args, 2, &v[2])) != 0)
-        goto out;
-    if ((rc = AT_ParamInt(args, 3, &v[3])) != 0)
-        goto out;
-    if ((rc = AT_ParamInt(args, 4, &v[4])) != 0)
-        goto out;
-    if (v[0] != 2 || v[1] != 1 || v[2] != 0 || v[3] != 0 || v[4] != 0) {
-        rc = 3;
-        goto out;
+    if ((rc = AT_ParamInt(args, 0, &v[0])) == 0) {
+        if ((rc = AT_ParamInt(args, 1, &v[1])) == 0) {
+            if ((rc = AT_ParamInt(args, 2, &v[2])) == 0) {
+                if ((rc = AT_ParamInt(args, 3, &v[3])) == 0) {
+                    if ((rc = AT_ParamInt(args, 4, &v[4])) == 0) {
+                        if (v[0] != 2 || v[1] != 1 || v[2] != 0 || v[3] != 0 || v[4] != 0) {
+                            rc = 3;
+                        } else {
+                            StarRec_PAL_memcpy(at->cfg->cnmi, v, sizeof v);
+                            if (GRemoteCtrl_SendCmd(at->grc, 165, v, sizeof v) == 0)
+                                rc = 2;
+                        }
+                    }
+                }
+            }
+        }
     }
-    StarRec_PAL_memcpy(at->cfg->cnmi, v, sizeof v);
-    if (GRemoteCtrl_SendCmd(at->grc, 165, v, sizeof v) == 0)
-        rc = 2;
-out:
     return AT_Result(at, rc);
 }

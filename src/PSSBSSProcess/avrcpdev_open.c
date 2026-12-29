@@ -46,11 +46,10 @@ struct bt_ioh *avrcpdev_open(const char *name, struct a2dp_cfg *cfg)
             goto fail;
         slots[i].fn = cfg->fn;
         slots[i].ctx = cfg->ctx;
-        goto out;
+        return h;
 fail:
         h_free(h);
         h = 0;
     }
-out:
     return h;
 }
