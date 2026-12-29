@@ -1,5 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CSPHCarKombiRequestValue;
+
+class SSPHCarKombiArgument1;
+
 struct CHBDeviceRequestId;
 
 class CMMEQueryMapEntry;
@@ -184,16 +188,6 @@ public:
     int forward(const char *const &a, const char *const &b) __asm__("FUN_08744ea0");
 };
 
-class CMediaResetSelection {
-public:
-    void f08774d3c() __asm__("FUN_08774d3c");
-};
-
-class CHbForwarder_26 : public CMediaResetSelection {
-public:
-    void forward() __asm__("FUN_08775ad8");
-};
-
 class CHBPOSIXDevice {
 public:
     int replyError(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c75870");
@@ -260,16 +254,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e7800c");
 };
 
-class CFieldHValue {
-public:
-    CFieldHValue &operator=(const CFieldHValue &other) __asm__("FUN_0907bc12");
-};
-
-class CHbForwarder_34 : public CFieldHValue {
-public:
-    CFieldHValue &forward(const CFieldHValue &other) __asm__("FUN_0907bc30");
-};
-
 class CHbBase_31 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0907bcee");
@@ -325,14 +309,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0908ed6c");
 };
 
-class CHbBase_33 {
+class CSPHCarKombiRequestBase {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091549a8");
+    SSPHCarKombiArgument1 &forward(const SSPHCarKombiArgument1 &other) __asm__("FUN_091549a8");
 };
 
-class CHbForwarder_45 : public CHbBase_33 {
+class CHbForwarder_45 : public CSPHCarKombiRequestBase {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_090b0a1c");
+    SSPHCarKombiArgument1 &forward(const SSPHCarKombiArgument1 &other) __asm__("FUN_090b0a1c");
 };
 
 class SClockDate {
@@ -365,14 +349,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090b0a58");
 };
 
-class CHbBase_35 {
+class CSPHCarKombiSAMsgDataData {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154ddc");
+    CSPHCarKombiRequestValue &forward(const CSPHCarKombiRequestValue &other) __asm__("FUN_09154ddc");
 };
 
-class CHbForwarder_49 : public CHbBase_35 {
+class CHbForwarder_49 : public CSPHCarKombiSAMsgDataData {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_090b0a6c");
+    CSPHCarKombiRequestValue &forward(const CSPHCarKombiRequestValue &other) __asm__("FUN_090b0a6c");
 };
 
 class CHbBase_36 {
@@ -664,11 +648,6 @@ int CHbForwarder_25::forward(const char *const &a, const char *const &b)
     return compare(a, b);
 }
 
-void CHbForwarder_26::forward()
-{
-    f08774d3c();
-}
-
 int CHbForwarder_27::forward(const CHBDeviceRequestId &id, int error)
 {
     return replyError(id, error);
@@ -709,11 +688,6 @@ int CHbForwarder_31::forward(int b, int c, int d)
     return CHbBase_27::call(b, c, d);
 }
 
-CFieldHValue &CHbForwarder_34::forward(const CFieldHValue &other)
-{
-    return CFieldHValue::operator=(other);
-}
-
 int CHbForwarder_35::forward(int b, int c, int d)
 {
     return CHbBase_31::call(b, c, d);
@@ -744,9 +718,9 @@ int CHbForwarder_44::forward(int b, int c, int d)
     return E0887d848::construct(b, c, d);
 }
 
-int CHbForwarder_45::forward(int b, int c, int d)
+SSPHCarKombiArgument1 &CHbForwarder_45::forward(const SSPHCarKombiArgument1 &other)
 {
-    return CHbBase_33::call(b, c, d);
+    return CSPHCarKombiRequestBase::forward(other);
 }
 
 int CHbForwarder_46::forward(int b, int c, int d)
@@ -764,9 +738,9 @@ int CHbForwarder_48::forward(int b, int c, int d)
     return CHbBase_34::call(b, c, d);
 }
 
-int CHbForwarder_49::forward(int b, int c, int d)
+CSPHCarKombiRequestValue &CHbForwarder_49::forward(const CSPHCarKombiRequestValue &other)
 {
-    return CHbBase_35::call(b, c, d);
+    return CSPHCarKombiSAMsgDataData::forward(other);
 }
 
 int CHbForwarder_50::forward(int b, int c, int d)

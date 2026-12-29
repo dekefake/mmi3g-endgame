@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0807cb98");
 };
 
-class CAudioMixer {
-public:
-    void settingChanged(const int &conn, const int &feature) __asm__("FUN_0837a6a4");
-};
-
-class CAudioForwarder_3 : public CAudioMixer {
-public:
-    void forward(const int &conn, const int &feature) __asm__("FUN_0837af08");
-};
-
 class CAudioBase_3 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08439662");
@@ -82,11 +72,6 @@ public:
 int CAudioForwarder::forward(int b, int c, int d)
 {
     return CAudioBase::call(b, c, d);
-}
-
-void CAudioForwarder_3::forward(const int &conn, const int &feature)
-{
-    settingChanged(conn, feature);
 }
 
 int CAudioForwarder_4::forward(int b, int c, int d)

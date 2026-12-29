@@ -101,16 +101,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_0872bae4");
 };
 
-class CHBLogDevBase {
-public:
-    int sendNotificationToAll(int b) __asm__("FUN_08c6f5f0");
-};
-
-class CMostWrap_3 : public CHBLogDevBase {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08c6f78c");
-};
-
 class CMostDispatch_2 : public IMostSelfVoid {
 public:
     void dispatch(int b, int c, int d) __asm__("FUN_08de664c");
@@ -299,11 +289,6 @@ void CMostDispatch::dispatch(int b, int c, int d)
 int CMostWrap_2::call(int unused, int c, int d)
 {
     return CSPHSwdlSelectionProxy::releaseProxy(0, c, d);
-}
-
-int CMostWrap_3::call(int unused, int c, int d)
-{
-    return CHBLogDevBase::sendNotificationToAll(0);
 }
 
 void CMostDispatch_2::dispatch(int b, int c, int d)

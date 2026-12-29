@@ -7,22 +7,6 @@ public:
     char m_data[4];
 };
 
-class CVideoService_2 {
-public:
-    SData *invoke(SData *data, int value, int value2) __asm__("FUN_0842d5a0");
-
-    char m_unused0[24];
-    SData2 m_24;
-};
-
-class CVideoService_3 {
-public:
-    SData *invoke2(SData *data, int value, int value2) __asm__("FUN_0842d5dc");
-
-    char m_unused0[24];
-    SData2 m_24;
-};
-
 class CVideoService_4 {
 public:
     SData *invoke3(SData *data, int value, int value2) __asm__("FUN_0842d618");
@@ -102,18 +86,6 @@ SProfileItemBase *query7(SProfileItemBase *profileItemBase, SProfileItemBase *pr
     *profileItemBase = *profileItemBase2;
     profileItemBase->m_24 = profileItemBase2->m_24;
     return profileItemBase;
-}
-
-SData *CVideoService_2::invoke(SData *data, int value, int value2)
-{
-    update(m_24, *data);
-    return data;
-}
-
-SData *CVideoService_3::invoke2(SData *data, int value, int value2)
-{
-    update(m_24, *data);
-    return data;
 }
 
 SData *CVideoService_4::invoke3(SData *data, int value, int value2)

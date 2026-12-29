@@ -22,11 +22,6 @@ public:
     SPersistencyDataSetIndexEntry &forward(void *entry) __asm__("FUN_08e66fe0");
 };
 
-class CFufNonTailWrap_3 : public CPersistencyDataSetIndex {
-public:
-    SPersistencyDataSetIndexEntry &forward(void *entry) __asm__("FUN_08e67408");
-};
-
 class CFufHashTable {
 public:
     void *nodeValue(void *node) __asm__("FUN_08c7c438");
@@ -35,11 +30,6 @@ public:
 class CFufNonTailWrap_5 : public CFufHashTable {
 public:
     void *forward(void *node) __asm__("FUN_08e6e0b8");
-};
-
-class CFufNonTailWrap_6 : public CFufHashTable {
-public:
-    void *forward(void *node) __asm__("FUN_08e714cc");
 };
 
 class CFufNonTailWrap_7 : public CPersistencyDataSetIndex {
@@ -56,17 +46,7 @@ SPersistencyDataSetIndexEntry &CFufNonTailWrap_2::forward(void *entry)
     return doPosition(entry);
 }
 
-SPersistencyDataSetIndexEntry &CFufNonTailWrap_3::forward(void *entry)
-{
-    return doPosition(entry);
-}
-
 void *CFufNonTailWrap_5::forward(void *node)
-{
-    return nodeValue(node);
-}
-
-void *CFufNonTailWrap_6::forward(void *node)
 {
     return nodeValue(node);
 }

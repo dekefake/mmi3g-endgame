@@ -19,12 +19,6 @@ struct SDiagTypedField {
     unsigned short m_140;
 };
 
-struct SDiagTypedField_2 {
-    unsigned char get142() const __asm__("FUN_093ae95e");
-    char m_pad0[142];
-    unsigned char m_142;
-};
-
 void SDiagState::assign(int b, int c)
 {
     m_0 = b;
@@ -41,9 +35,4 @@ void SDiagState_5::assign(int b, int c)
 unsigned short SDiagTypedField::get140() const
 {
     return m_140;
-}
-
-unsigned char SDiagTypedField_2::get142() const
-{
-    return m_142;
 }

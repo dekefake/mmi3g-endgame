@@ -17,22 +17,6 @@ private:
     CHbTarget m_target;
 };
 
-class CHBStringList {
-public:
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-
-    char m_0;
-};
-
-class CHbForwarder_3 {
-public:
-    CHBStringList &invoke(const CHBStringList &other) __asm__("FUN_08315d98");
-
-private:
-    int m_pad[16];
-    CHBStringList m_target;
-};
-
 class SData3 {
 public:
     SData3 &operator=(const SData3 &other) __asm__("FUN_0842d1cc");
@@ -118,22 +102,6 @@ private:
     CDisplayConfiguration m_target;
 };
 
-class CMediaKeyPayload {
-public:
-    CMediaKeyPayload &operator=(const CMediaKeyPayload &other) __asm__("FUN_08783d08");
-
-    char m_0;
-};
-
-class CHbForwarder_17 {
-public:
-    CMediaKeyPayload &invoke(const CMediaKeyPayload &other) __asm__("FUN_08783d7c");
-
-private:
-    int m_pad[6];
-    CMediaKeyPayload m_target;
-};
-
 class CGSurfaceTexManager {
 public:
     const CGSurfaceAreaMap &getUpdatedAreas() __asm__("FUN_09360e7c");
@@ -153,11 +121,6 @@ private:
 int CHbForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-CHBStringList &CHbForwarder_3::invoke(const CHBStringList &other)
-{
-    return m_target.operator=(other);
 }
 
 SData3 &CHbForwarder_4::invoke(const SData3 &other)
@@ -198,11 +161,6 @@ SData3 &CHbForwarder_10::invoke(const SData3 &other)
 int CHbForwarder_11::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
-}
-
-CMediaKeyPayload &CHbForwarder_17::invoke(const CMediaKeyPayload &other)
-{
-    return m_target.operator=(other);
 }
 
 const CGSurfaceAreaMap &CHbDtorObj_7::invoke()

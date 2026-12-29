@@ -37,26 +37,6 @@ public:
     int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08f606d8");
 };
 
-class CHBOutputStream {
-public:
-    void writeULong(const unsigned &v) __asm__("FUN_0805e9f6");
-};
-
-class CBtForwarder_7 : public CHBOutputStream {
-public:
-    void forward(const unsigned &v) __asm__("FUN_08f6ed38");
-};
-
-class CHBInputStream {
-public:
-    void readULong(unsigned &v) __asm__("FUN_0805e9d8");
-};
-
-class CBtForwarder_8 : public CHBInputStream {
-public:
-    void forward(unsigned &v) __asm__("FUN_08f6ed4c");
-};
-
 class CUssdMessage {
 public:
     CUssdMessage &operator=(const CUssdMessage &other) __asm__("FUN_08f7c156");
@@ -84,16 +64,6 @@ int CBtForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry 
 int CBtForwarder_4::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
     return compare(a, b);
-}
-
-void CBtForwarder_7::forward(const unsigned &v)
-{
-    writeULong(v);
-}
-
-void CBtForwarder_8::forward(unsigned &v)
-{
-    readULong(v);
 }
 
 CUssdMessage &CBtForwarder_9::forward(const CUssdMessage &other)

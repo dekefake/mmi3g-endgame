@@ -1291,7 +1291,6 @@ private:
 
 class SNavData_71 {
 public:
-    void *addr21() __asm__("FUN_082ad9ca");
     void *addr21_2() __asm__("FUN_082ad9dc");
 
 private:
@@ -4044,11 +4043,6 @@ int SNavData_68::get108() const
 int SNavData_69::get24() const
 {
     return m_24;
-}
-
-void *SNavData_71::addr21()
-{
-    return &m_21;
 }
 
 void *SNavData_71::addr21_2()

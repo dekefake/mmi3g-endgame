@@ -37,14 +37,6 @@ public:
     char m_data[4];
 };
 
-class CVideoService_8 {
-public:
-    SData *invoke4(SData *data, int value, int value2) __asm__("FUN_0842dbb8");
-
-    char m_unused0[24];
-    SData4 m_24;
-};
-
 class CVideoService_9 {
 public:
     SData *invoke5(SData *data, int value, int value2) __asm__("FUN_0842dbf4");
@@ -112,12 +104,6 @@ SData2 *CVideoService_7::invoke3(SData2 *object, int value, int value2)
 {
     update(m_24, *object);
     return object;
-}
-
-SData *CVideoService_8::invoke4(SData *data, int value, int value2)
-{
-    update2(m_24, *data);
-    return data;
 }
 
 SData *CVideoService_9::invoke5(SData *data, int value, int value2)

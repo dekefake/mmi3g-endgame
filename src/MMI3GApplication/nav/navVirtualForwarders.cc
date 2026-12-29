@@ -40,34 +40,7 @@ private:
     INavVirtualTarget *m_target;
 };
 
-class CNavVirtualDelegate_2 {
-public:
-    int callVf5c(int b, int c, int d) __asm__("FUN_08e7e274");
-
-private:
-    int m_pad[6];
-    INavVirtualTarget *m_target;
-};
-
-class CNavVirtualDelegate_3 {
-public:
-    int callVf60(int b, int c, int d) __asm__("FUN_08e7e28c");
-
-private:
-    int m_pad[6];
-    INavVirtualTarget *m_target;
-};
 int CNavVirtualDelegate::callVf38(int b, int c, int d)
 {
     return m_target->vf38(b, c, d);
-}
-
-int CNavVirtualDelegate_2::callVf5c(int b, int c, int d)
-{
-    return m_target->vf5c(b, c, d);
-}
-
-int CNavVirtualDelegate_3::callVf60(int b, int c, int d)
-{
-    return m_target->vf60(b, c, d);
 }

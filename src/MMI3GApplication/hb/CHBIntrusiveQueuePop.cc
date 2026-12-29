@@ -27,60 +27,6 @@ CHBQueueNode_0 *CHBIntrusiveQueue_0::popFront()
     return node;
 }
 
-struct CHBQueueNode_1 {
-    CHBQueueNode_1 *getNext() __asm__("FUN_088c7dc0");
-    void setNext(CHBQueueNode_1 *next) __asm__("FUN_088c7dd0");
-};
-class CHBIntrusiveQueue_1 {
-public:
-    CHBQueueNode_1 *popFront() __asm__("FUN_088c8374");
-private:
-    int m_count;
-    CHBQueueNode_1 *m_head;
-    CHBQueueNode_1 *m_tail;
-};
-CHBQueueNode_1 *CHBIntrusiveQueue_1::popFront()
-{
-    CHBQueueNode_1 *node = 0;
-    if (m_count > 0) {
-        node = m_head;
-        CHBQueueNode_1 *next = node->getNext();
-        m_head = next;
-        if (!next)
-            m_tail = next;
-        --m_count;
-        node->setNext(0);
-    }
-    return node;
-}
-
-struct CHBQueueNode_2 {
-    CHBQueueNode_2 *getNext() __asm__("FUN_089541b2");
-    void setNext(CHBQueueNode_2 *next) __asm__("FUN_089541c2");
-};
-class CHBIntrusiveQueue_2 {
-public:
-    CHBQueueNode_2 *popFront() __asm__("FUN_08954214");
-private:
-    int m_count;
-    CHBQueueNode_2 *m_head;
-    CHBQueueNode_2 *m_tail;
-};
-CHBQueueNode_2 *CHBIntrusiveQueue_2::popFront()
-{
-    CHBQueueNode_2 *node = 0;
-    if (m_count > 0) {
-        node = m_head;
-        CHBQueueNode_2 *next = node->getNext();
-        m_head = next;
-        if (!next)
-            m_tail = next;
-        --m_count;
-        node->setNext(0);
-    }
-    return node;
-}
-
 struct CHBQueueNode_3 {
     CHBQueueNode_3 *getNext() __asm__("FUN_08f77568");
     void setNext(CHBQueueNode_3 *next) __asm__("FUN_08f77558");

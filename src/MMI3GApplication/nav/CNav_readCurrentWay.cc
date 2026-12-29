@@ -1,11 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc */
 
-class CNavBase_45 {
-public:
-    void *call(int value, int value2, int value3) __asm__("FUN_082bbc7c");
-};
-
 class SData2 {
 public:
     char m_unused0[12];
@@ -25,11 +20,6 @@ void *memset(void *dst, int value, unsigned size);
 
 void readCurrentWay(SData2 *info) __asm__("FUN_082cc188");
 void *initMessage(SData *data, int value, int value2) __asm__("FUN_08ec9840");
-
-void *CNavBase_45::call(int value, int value2, int value3)
-{
-    return memset(this, 0, 12);
-}
 
 void readCurrentWay(SData2 *info)
 {

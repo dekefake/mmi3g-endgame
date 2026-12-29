@@ -155,22 +155,6 @@ private:
     CLaneRoute m_target;
 };
 
-class CManeuverRoute {
-public:
-    CManeuverRoute &operator=(const CManeuverRoute &other) __asm__("FUN_0829dac0");
-
-    char m_0;
-};
-
-class CNavForwarder_15 {
-public:
-    CManeuverRoute &invoke(const CManeuverRoute &other) __asm__("FUN_082a43dc");
-
-private:
-    int m_pad[386];
-    CManeuverRoute m_target;
-};
-
 class CNavTarget_15 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08f3c2bc");
@@ -355,11 +339,6 @@ const STwid *CNavForwarder_13::invoke()
 int CNavForwarder_14::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
-}
-
-CManeuverRoute &CNavForwarder_15::invoke(const CManeuverRoute &other)
-{
-    return m_target.operator=(other);
 }
 
 int SotNavigation::invoke(int b, int c, int d)

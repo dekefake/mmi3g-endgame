@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class TmcMessageStorage;
-
 class CTmcBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080f8500");
@@ -40,16 +38,6 @@ public:
 class CTmcForwarder_5 : public CTmcBase_5 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08254580");
-};
-
-class CTmcTableQueue {
-public:
-    TmcMessageStorage *doTmcSendSourceEvent() __asm__("FUN_08258c3c");
-};
-
-class CTmcForwarder_6 : public CTmcTableQueue {
-public:
-    TmcMessageStorage *forward() __asm__("FUN_08258c64");
 };
 
 class CTmcBase_7 {
@@ -109,11 +97,6 @@ int CTmcForwarder_4::forward(int b, int c, int d)
 int CTmcForwarder_5::forward(int b, int c, int d)
 {
     return CTmcBase_5::call(b, c, d);
-}
-
-TmcMessageStorage *CTmcForwarder_6::forward()
-{
-    return doTmcSendSourceEvent();
 }
 
 int CTmcForwarder_7::forward(int b, int c, int d)

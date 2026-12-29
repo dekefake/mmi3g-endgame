@@ -235,12 +235,6 @@ struct SNavState_49 {
     int m_8;
 };
 
-struct SNavTypedField_21 {
-    unsigned short get452() const __asm__("FUN_09375e9c");
-    int m_pad0[113];
-    unsigned short m_452;
-};
-
 struct SNavTypedField_22 {
     unsigned short get40() const __asm__("FUN_09375eb2");
     int m_pad0[10];
@@ -532,11 +526,6 @@ void SNavState_49::assign(int b, int c, int d)
     m_0 = b;
     m_4 = c;
     m_8 = d;
-}
-
-unsigned short SNavTypedField_21::get452() const
-{
-    return m_452;
 }
 
 unsigned short SNavTypedField_22::get40() const
