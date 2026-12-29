@@ -14,12 +14,9 @@ void mpeg4_parse_video_signal_type(Mpeg4Bits *bits, int *env)
     }
 }
 
-int mpeg4_skip_vol_start_code(Mpeg4Bits *bits, int *env)
+void mpeg4_skip_user_data(Mpeg4Bits *bits, int *env)
 {
-    if ((mpeg4_show_bits(bits, 32) & ~15) == 0x120) {
-        mpeg4_skip_bits(bits, 32, env);
-        mpeg4_get_bits(bits, env, 9);
-        return 0;
-    }
-    return MPEG4_NO_VOL_START_CODE;
+    mpeg4_get_bits(bits, env, 32);
+    while (mpeg4_show_bits(bits, 24) != 1)
+        mpeg4_get_bits(bits, env, 8);
 }

@@ -1,6 +1,7 @@
 #include "mpeg4dec.h"
 
 void *memset(void *destination, int value, unsigned size);
+void mpeg4_copy_rows(const void *source, int source_gap, void *destination, int destination_gap, int count, int rows);
 
 void mpeg4_reset_vector_row(Mpeg4Vector *vector, Mpeg4Decoder *decoder)
 {
@@ -35,4 +36,10 @@ void mpeg4_reset_vectors(Mpeg4Decoder *decoder)
         decoder->vector_7c[i].x = decoder->vector_7c[i].y = 0;
         decoder->vector_b2c[i].x = decoder->vector_b2c[i].y = 0;
     }
+}
+
+void mpeg4_restore_vector_row(Mpeg4Decoder *decoder)
+{
+    mpeg4_copy_rows(decoder->store_92, 0, (char *)decoder->mv_table + decoder->mb_width * decoder->mb_y * 16, 0,
+                    decoder->mb_width * 2, 1);
 }
