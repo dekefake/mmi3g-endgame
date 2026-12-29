@@ -9389,7 +9389,6 @@ split src/MMI3GApplication/mapviewer/CGMapWindowStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapViewZoomStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteVisibilityList.cc
 split src/MMI3GApplication/mapviewer/nullPositionGlobalInit.cc
-split src/MMI3GApplication/mapviewer/mapViewDeletingDestructor.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleAreaStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_view.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_scroll.cc
