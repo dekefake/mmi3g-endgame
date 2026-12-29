@@ -8995,6 +8995,11 @@ split src/MMI3GApplication/netfront/shell_callbacks.c
 split src/MMI3GApplication/netfront/download_adapter.c
 split src/MMI3GApplication/netfront/control_props.c
 split src/MMI3GApplication/netfront/widget_skin.c
+split src/MMI3GApplication/netfront/display_observers.c
+split src/MMI3GApplication/netfront/event_forwarders.c
+split src/MMI3GApplication/netfront/ui_request_shims.c
+split src/MMI3GApplication/netfront/browser_cache_ops.c
+split src/MMI3GApplication/netfront/pagedstore_cursor.c
 split src/MMI3GApplication/famhi2/oslift_nosib.c
 split src/MMI3GApplication/swdl/swdlDisplayHelpers.cc
 split src/MMI3GApplication/car/diagSetters5.cc
