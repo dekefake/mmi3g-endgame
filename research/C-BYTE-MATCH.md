@@ -16851,3 +16851,23 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Resetting `last_spill_reg` on volatile `movua.l` without asm**: when the repo compiler's `sign_extract:SI` `movua.l` prevents `combine` from folding a volatile packed read into `r4`, `local-alloc` assigns its temp directly to `r0` and skips `RELOAD_FOR_OUTPUT (R0_REGS)`, so subsequent calls cycle `r2`/`r3` instead of `r1`. Assigning the volatile packed read into an existing global variable (e.g. a loop counter) that already conflicts with `r0` sends it to `global-alloc` in a non-`r0` register, forcing `reload` to emit `RELOAD_FOR_OUTPUT (R0_REGS)` (resetting `last_spill_reg` to 0 so every call gets `r1`), and `postreload` (`cprop_hardreg`) folds the copy straight into `r4` with zero extra instructions (`udp_receive`, `listener_receive`). If `sched2` still hoists `movua.l` (`type="move"`) ahead of a pool load after a stack store, adding `may_alias` to the packed struct gives the load alias set 0 and restores the true memory dependence (`listener_receive`).
 - **Ordering `COMMON` globals in `.bss` under GNU ld 2.16.1**: `ld` allocates `COMMON` symbols grouped by their owning object in link order, and within each object in ascending `bfd_hash(name) % 4051` order (`h = (h + c + (c << 17)); h ^= h >> 2`, finalized with `len`). Choosing clean names whose BFD hash sorts in the firmware's `.bss` order places every `COMMON` global at its exact address with no linker script or asm.
 - **Breaking CSE1's extended basic block across a zero check**: `if (v == 0) { ... } else { ... }` instead of `if (v != 0) { ... }` keeps a following call out of CSE1's extended basic block so its address allocates as a local pseudo in `r0` instead of reloading a GCSE register (`pci-sh7785` `scan_device`).
+
+### Taking register pins and empty asm out again
+
+What replaced about 100 pins and empty asm statements in the libraries and small programs. Older entries that recommend a pin for one of these shapes are superseded.
+
+- **Source with one statement per instruction needs pins; whole expressions in small inline helpers do not.** The float code of libhybrid (`hgFloatAdd`, `hgFloatDiv`, `hgTrigReduce`, `hgFrac`)
+  matches with `hgExponent`, `hgMantissa`, `hgLeadingZeros`, `hgPack`, `hgPositive` (`x & ~(x >> 31)`) and `hgWideShift`. An inline function's return value and its modified parameters are pseudos of
+  their own, which is where the extra copies come from. Look for a helper in a matched sibling first.
+- **`~(x >> 31) & x` through `not`/`neg` against a compare**: `hgMax(x, 0)` written as `if (b > a) a = b; return a;` gives the mask form with a `0` in a register, `v < 0 ? 0 : v` gives `cmp/pz`. Try
+  each spelling of min and max (`if`, `?:`, both operand orders), they all compile differently.
+- **A value sits in an argument register long after the argument is dead**: the parameter is reused (`a = hgMantissa(a)`, `b` as the reciprocal in `hgFloatDiv`). A value in `r0` without a call: the
+  variable was also an array index.
+- **`mov rA,rB; add #n,rB; mov rB,rA` where the original changes `rA` in place and then copies it, or a compare that uses the wrong one of two equal registers**: cse takes the copy that lives longest as the
+  main one. Give the second use of the longer-lived variable its own variable, or reuse a short-lived one further down (`hgFloatAdd`: the swapped operand and the later sum are two variables).
+- **A tested parameter in its incoming register beside a call-saved copy**: `T *p = NULL; if (param == NULL) ... else { p = param; ... }` (the `IS*_DeInit` functions, `TcpCom_Init`).
+- **One status variable for everything**: initialise it once, assign call results to it, and try `||` against separate `else if` arms; both change its reference count (`sSCFService_Free`).
+- **A real call where ours jumps to the callee**: `int rc = f(); if (rc != 0) return rc; return 0;`.
+- **Loop bound in a register**: a plain `for (i = 0; i < 10; i++)` hoists it by itself; no variable for the bound.
+- **`0 >= x` in registers instead of `cmp/pl`**: `if (hgLessEqual(x, 0))` with an inline compare.
+- **Pins depend on each other**: a set that fails one at a time may go together, and one real change (`s->dy = dy;` in `vgiRepeatSpanSetup`) can make the remaining empty asm statements pointless.
