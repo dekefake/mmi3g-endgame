@@ -1,6 +1,30 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CCdmTraceRecordC1EPKv=0x08e94d20 _ZN14SotLogTelegramD2Ev=0x08e94d88 */
+class CNavTraceChannel;
 class CTmcTraceRecord;
 class SCdmTraceValue;
+
+class CCdmTraceValues {
+public:
+    int append(SCdmTraceValue *) __asm__("FUN_08e94b9c");
+};
+
+class SotLogTelegram {
+public:
+    ~SotLogTelegram();
+    void add(unsigned value) __asm__("FUN_08f428a4");
+
+    int m_pad[37];
+    CCdmTraceValues m_cdmTraceValues;
+};
+
+class CCdmTraceRecord : public SotLogTelegram {
+public:
+    CCdmTraceRecord(const void *);
+    void send(void *, const void *, int) __asm__("FUN_08e94c54");
+
+    int m_pad[4];
+};
 
 class CTmcTraceStream {
 public:
@@ -37,19 +61,6 @@ public:
     void setup(int, const char *, int, int, int, int, int, int) __asm__("FUN_08e833b0");
 };
 
-class CCdmTraceValues {
-public:
-    int append(SCdmTraceValue *) __asm__("FUN_08e94b9c");
-};
-
-class SotLogTelegram {
-public:
-    void add(unsigned value) __asm__("FUN_08f428a4");
-
-    int m_pad[37];
-    CCdmTraceValues m_cdmTraceValues;
-};
-
 class SCdmTraceValue {
 public:
     void set(unsigned) __asm__("FUN_08e94b0c");
@@ -84,6 +95,7 @@ extern CSensorChannel g_sensorChannel4 __asm__("d_09d6fbf8");
 extern CSensorChannel g_sensorChannel3 __asm__("d_09d6fc08");
 extern CSensorChannel g_sensorChannel2 __asm__("d_09d6fc18");
 extern CSensorChannel g_sensorChannel __asm__("d_09d6fc28");
+extern const char sNobssDbinfos[] __asm__("s_0987b508");
 extern const char sPD0022BaseE00120071207[] __asm__("s_0992455c");
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
@@ -98,11 +110,18 @@ int handle3(SotWayPoint *, SotWayPoint *) __asm__("FUN_08f359bc");
 const int *handle4(SotTimeSpan *, const int &) __asm__("FUN_08f38184");
 const int *handle5(void *, const int &) __asm__("FUN_08f3819e");
 int handle6() __asm__("FUN_08f3e500");
+void traceDbInfo(CNavTraceChannel &navTraceChannel, const void *value, int value2) __asm__("FUN_08e94dbc");
 int write(CTmcTraceStream *tmcTraceStream) __asm__("FUN_08f339a8");
 int update(int value) __asm__("FUN_08f3e600");
 int readCounters(void *value, int &value2, int &value3, int &value4, int &value5) __asm__("FUN_08f475dc");
 unsigned eventKey(int value, int value2, int value3, int value4) __asm__("FUN_08f4763c");
 int xacGetCountry(const char *text) __asm__("FUN_08f48f88");
+
+void traceDbInfo(CNavTraceChannel &navTraceChannel, const void *value, int value2)
+{
+    CCdmTraceRecord cdmTraceRecord(sNobssDbinfos);
+    cdmTraceRecord.send(&navTraceChannel, value, value2);
+}
 
 int write(CTmcTraceStream *tmcTraceStream)
 {

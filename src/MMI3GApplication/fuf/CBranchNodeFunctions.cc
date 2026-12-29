@@ -82,7 +82,7 @@ public:
 
 extern char g_data[] __asm__("d_0986e7e2");
 
-void handle(SNodeData *, void *, CFeatureRef *) __asm__("FUN_08e6d2ac");
+void handle(SNodeData *, void *, const CFeatureRef &) __asm__("FUN_08e6d2ac");
 void handle2(SFufState *, const int &, const int &) __asm__("FUN_08e6f238");
 
 CBranchNode::~CBranchNode()
@@ -96,8 +96,7 @@ CBranchNode::~CBranchNode()
 
 SNodeData::SNodeData()
 {
-    CFeatureRef featureRef(0);
-    handle(this, g_data, &featureRef);
+    handle(this, g_data, CFeatureRef(0));
 }
 
 SFufState::SFufState()

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN13CGTmcRendererD0Ev=0x0933471c _ZN13CGTmcRendererD1Ev=0x09334764 _ZTV13CGTmcRenderer=0x09a0f558 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN17CGTmcRendererBaseD2Ev=0x08c78064 _ZN13CGTmcRendererD0Ev=0x0933471c _ZN13CGTmcRendererD1Ev=0x09334764 _ZTV13CGTmcRenderer=0x09a0f558 */
 #pragma interface
 
 class CElement;
@@ -15,11 +15,17 @@ public:
     void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
 };
 
-class CGTmcRenderer {
+class CGTmcRendererBase {
+public:
+    virtual ~CGTmcRendererBase();
+
+    int m_pad[10];
+};
+
+class CGTmcRenderer : public CGTmcRendererBase {
 public:
     virtual ~CGTmcRenderer();
 
-    int m_pad[10];
     int m_value;
 };
 
@@ -67,9 +73,8 @@ extern CHBTraceArg g_traceArg2 __asm__("d_09d89e20");
 extern CHBTraceArg g_traceArg __asm__("d_09d89e30");
 extern CHBTraceCommand g_traceCommand __asm__("d_09d89e40");
 
-void handle2(CGTmcRenderer *) __asm__("FUN_08c78064");
 void handle(const int &) __asm__("FUN_093346e0");
-int handle3(CGSceneryTileVbo *, int) __asm__("FUN_0936a7ec");
+int handle2(CGSceneryTileVbo *, int) __asm__("FUN_0936a7ec");
 int handleMapViewer3DSetLightSrcDir() __asm__("FUN_092f7140");
 int handleMapViewer3DSetHeightOffsetScale() __asm__("FUN_092f72a8");
 
@@ -105,7 +110,6 @@ CGTmcRenderer::~CGTmcRenderer()
         int value = 0;
         handle(value);
     }
-    handle2(this);
 }
 
 void CGMapHydraClient::sendRequests()
@@ -118,10 +122,10 @@ void CGMapHydraClient::sendRequests()
 
 int CGSceneryTileVbo::normalOffset(int value)
 {
-    return vertexOffset(value) + 12 * handle3(this, value);
+    return vertexOffset(value) + 12 * handle2(this, value);
 }
 
 int CGSceneryTileVbo::textureCoordinateOffset(int value)
 {
-    return normalOffset(value) + 12 * handle3(this, value);
+    return normalOffset(value) + 12 * handle2(this, value);
 }

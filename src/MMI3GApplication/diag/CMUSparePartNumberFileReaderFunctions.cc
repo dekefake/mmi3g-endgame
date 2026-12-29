@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _Znwj=0x0807e738 _ZN24CSparePartNumberListenerC2Ev=0x08955010 _ZN28CMUSparePartNumberFileReaderD1Ev=0x08955370 _ZN28CMUSparePartNumberFileReaderC1Ev=0x089553c8 */
 #include "CHBTrace.h"
 

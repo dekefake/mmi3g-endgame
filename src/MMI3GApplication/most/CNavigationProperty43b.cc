@@ -1,4 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN9CNavRouteC1Ev=0x0833eed4 _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN24CGNavDevRouteCalculationC1EP12CGNavDevCtrl=0x08d93cb4 _ZTV24CGNavDevRouteCalculation=0x098497f8 */
+#include "CHBString.h"
+#include "CHBTrace.h"
+
+#pragma interface
+
+class CGNavDevCtrl;
+
 class CAmpBits {
 public:
     void set(int) __asm__("FUN_0809b566");
@@ -25,11 +33,33 @@ public:
     CChangeFlags m_changeFlags;
 };
 
-class CGNavDevRouteCalculation {
+class CGNavDevMachine {
 public:
+    CGNavDevMachine(const CHBString &, CGNavDevCtrl *);
+    CGNavDevMachine();
+    virtual void v0();
+
+    int m_pad[4];
+};
+
+class CNavRoute {
+public:
+    CNavRoute();
+};
+
+class CGNavDevRouteCalculation : public CGNavDevMachine {
+public:
+    CGNavDevRouteCalculation(CGNavDevCtrl *navDevCtrl);
     int prepare() __asm__("FUN_081a3b88");
 
-    int m_pad[86];
+    int m_value;
+    int m_value2;
+    int m_value3;
+    CNavRoute m_navRoute;
+    int m_pad[33];
+    int m_value4;
+    int m_value5;
+    int m_pad2[42];
     CChangeFlags m_changeFlags;
 };
 
@@ -38,6 +68,9 @@ public:
     int m_pad[97];
     CChangeFlags m_changeFlags;
 };
+
+extern const CHBTraceInfo traceRRD __asm__("d_09d0f7f4");
+extern const char sCGNavDevRRDSM[] __asm__("s_0984988c");
 
 int set(CNavigationProperty43bData *navigationProperty43bData) __asm__("FUN_08188bcc");
 
@@ -105,4 +138,12 @@ int CGNavDevRouteCalculation::prepare()
     if (!m_changeFlags.isSet(1))
         m_changeFlags.set(1);
     return 1;
+}
+
+CGNavDevRouteCalculation::CGNavDevRouteCalculation(CGNavDevCtrl *navDevCtrl)
+    : CGNavDevMachine(CHBString(sCGNavDevRRDSM), navDevCtrl), m_value(0), m_value3(-1), m_value2(0)
+{
+    m_value4 = 0;
+    m_value5 = 0;
+    CHBTrace trace(&traceRRD);
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8SHeadingC1Ev=0x0828af44 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -43,6 +43,30 @@ public:
     int m_value2;
     int m_pad[4];
     TStaticString16 m_tStaticString16;
+};
+
+class CCrossingParts {
+public:
+};
+
+class SWayList : public CCrossingParts {
+public:
+};
+
+class Filter {
+public:
+    Filter(const Filter &);
+};
+
+class CCrossingEntry {
+public:
+};
+
+class SHeading : public CCrossingEntry {
+public:
+    SHeading();
+
+    int m_pad[14];
 };
 
 class CRouteLaneIndices {
@@ -111,6 +135,7 @@ extern const char sRegisterClientClient[] __asm__("s_0948a540");
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
+int readCrossingRoads(int, int, CCrossingEntry *, CCrossingParts *, Filter *) __asm__("FUN_0829bb60");
 void initSymbol(SWgtSymbol *) __asm__("FUN_082bd950");
 int handle() __asm__("FUN_082d31c4");
 void setSymbolKind(SWgtSymbol *, int) __asm__("FUN_082e9d80");
@@ -125,6 +150,7 @@ int navSleep(int) __asm__("FUN_08e880d8");
 void finishSpeech() __asm__("FUN_082d31e0");
 void showArm(CRGWgtSymbols *rgWgtSymbols, unsigned char value) __asm__("FUN_082ea014");
 void showCrossingBase(CRGWgtSymbols *rgWgtSymbols, unsigned char value) __asm__("FUN_082ea0c0");
+int readWays(int value, SWayList *wayList, Filter filter) __asm__("FUN_082eee10");
 int getActiveVoice(SVoiceStatus *voiceStatus) __asm__("FUN_082f1cf4");
 void configureTraces() __asm__("FUN_082f2d24");
 int get(CFDKeepMotorwayPreparationData *fdKeepMotorwayPreparationData) __asm__("FUN_082f98f4");
@@ -178,6 +204,12 @@ void CRGJunctionArms16::clear()
     handle3(&m_value2, value);
     m_value = 0;
     m_tStaticString16.clear();
+}
+
+int readWays(int value, SWayList *wayList, Filter filter)
+{
+    SHeading heading;
+    return readCrossingRoads(value & -32770, 1 & value, &heading, wayList, &filter);
 }
 
 void CRGLaneMarks::shift()

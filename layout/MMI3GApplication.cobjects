@@ -1857,7 +1857,6 @@ split src/MMI3GApplication/mme/CPMMEPlayerLastModesManagerListCopy.cc
 split src/MMI3GApplication/mme/CPMMEPlayerPresCtrlObjSet.cc
 split src/MMI3GApplication/mme/CPMMEPlayerPresCtrlSet.cc
 split src/MMI3GApplication/mme/CPMMETracksessionManagerListCopy.cc
-split src/MMI3GApplication/leaf/goto_media3.cc
 split src/MMI3GApplication/leaf/lift_media3.cc
 split src/MMI3GApplication/leaf/lift_media3_nosib.cc
 split src/MMI3GApplication/media/CBrowserPresCtrlDispatch.cc
@@ -12322,6 +12321,7 @@ split src/MMI3GApplication/browser/CBrowserMouse.cc
 split src/MMI3GApplication/browser/CBrowserMouse_takeDown.cc
 split src/MMI3GApplication/browser/CBrowserProgressReader.cc
 split src/MMI3GApplication/browser/CBrowserProgressReader_members.cc
+split src/MMI3GApplication/browser/CDefault.cc
 split src/MMI3GApplication/browser/CGFIFOQueueFunctions.cc
 split src/MMI3GApplication/browser/CHBEZPlusDNSJob.cc
 split src/MMI3GApplication/browser/CHBEZWorkerThread.cc
@@ -12385,6 +12385,7 @@ split src/MMI3GApplication/dvd/CGDriveIfFunctions.cc
 split src/MMI3GApplication/dvd/CGDriveImplFunctions.cc
 split src/MMI3GApplication/dvd/CSGDriveStubFunctions.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlHdd.cc
+split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlVersionInfos.cc
 split src/MMI3GApplication/eng/CEngineeringReturnCallbackPtr.cc
 split src/MMI3GApplication/fileio/CMUSparePartNumberEvent.cc
 split src/MMI3GApplication/fuf/CBareGrammarFunctions.cc
@@ -12461,6 +12462,9 @@ split src/MMI3GApplication/hdd/CHddMgrDebugIntRequestEvent.cc
 split src/MMI3GApplication/hdd/CHddMgrIntProxyAccessFunctions.cc
 split src/MMI3GApplication/hydra/CGHydraInterfaceStubFunctions.cc
 split src/MMI3GApplication/hydra/CGLoader.cc
+split src/MMI3GApplication/hydra/CGResourceEvent.cc
+split src/MMI3GApplication/hydra/CGResourceEvent_send.cc
+split src/MMI3GApplication/hydra/CGResourceEvent_sendFunctions.cc
 split src/MMI3GApplication/hydra/nonvirtualthunktoCGMapJVImpl.cc
 split src/MMI3GApplication/iconrenderer/CIconrendererDeviceFunctions.cc
 split src/MMI3GApplication/iocontroller/CIOControllerWorkerThread.cc
@@ -12472,6 +12476,7 @@ split src/MMI3GApplication/isdb/CGdbRouteKnotKillerFunctions.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrlFunctions.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorkerFunctions.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorkerFunctions_members.cc
+split src/MMI3GApplication/lwt/CAliasByText.cc
 split src/MMI3GApplication/lwt/CLwtLitAccessFunctions.cc
 split src/MMI3GApplication/lwt/CLwtNameTable.cc
 split src/MMI3GApplication/lwt/CLwtPhoneDetail.cc
@@ -12499,10 +12504,12 @@ split src/MMI3GApplication/mapviewer/CGMapViewImpl_setVisible.cc
 split src/MMI3GApplication/mapviewer/CGMapViewLimitsFunctions.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerAppFunctions.cc
+split src/MMI3GApplication/mapviewer/CGMapWindowControl.cc
 split src/MMI3GApplication/mapviewer/CGSurfaceTextureContainerFunctions.cc
 split src/MMI3GApplication/mapviewer/CGTmcDataFunctions.cc
 split src/MMI3GApplication/mapviewer/CGTmcRendererFunctions.cc
 split src/MMI3GApplication/mapviewer/CGXvpVertexListFunctions.cc
+split src/MMI3GApplication/mme/CDmsClientViews.cc
 split src/MMI3GApplication/mme/CExploreSessionList.cc
 split src/MMI3GApplication/mme/CGMmeBrowseIfFunctions.cc
 split src/MMI3GApplication/mme/CGMmeDmsNotifier.cc
@@ -12541,8 +12548,10 @@ split src/MMI3GApplication/most/CSSDevImpl.cc
 split src/MMI3GApplication/most/CSSDevImpl_sendErr.cc
 split src/MMI3GApplication/most/CTemicBTConnectionListFunctions.cc
 split src/MMI3GApplication/most/CTrackTime.cc
+split src/MMI3GApplication/most/CWindowControllerFunctions.cc
 split src/MMI3GApplication/most/nonvirtualthunktoCHBNetServiceWrapper.cc
 split src/MMI3GApplication/nav/CAtlasRoot.cc
+split src/MMI3GApplication/nav/CCdmTraceRecord.cc
 split src/MMI3GApplication/nav/CCollationTablePoolFunctions.cc
 split src/MMI3GApplication/nav/CDbmInstaller.cc
 split src/MMI3GApplication/nav/CDirectoryReaderFunctions.cc
@@ -12581,6 +12590,7 @@ split src/MMI3GApplication/nav/CNavHouseNumberRangeFunctions_readRP_DistanceTime
 split src/MMI3GApplication/nav/CNavIntList.cc
 split src/MMI3GApplication/nav/CNavLocation.cc
 split src/MMI3GApplication/nav/CNavRequestListA.cc
+split src/MMI3GApplication/nav/CNavRequestListA_distanceTo.cc
 split src/MMI3GApplication/nav/CNavTrailMgtFromGRM.cc
 split src/MMI3GApplication/nav/CNavTripItem.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrlFunctions.cc
@@ -12601,7 +12611,9 @@ split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl.cc
 split src/MMI3GApplication/nav/CSPHNavLanguageFunctions.cc
 split src/MMI3GApplication/nav/CSPHNavSDSCtrlFunctions.cc
 split src/MMI3GApplication/nav/CSPHNavTraceCtrlFunctions.cc
+split src/MMI3GApplication/nav/CScoutWays.cc
 split src/MMI3GApplication/nav/CSensorAdapterFunctions.cc
+split src/MMI3GApplication/nav/CSensorSetup.cc
 split src/MMI3GApplication/nav/CTargetPoiKeys.cc
 split src/MMI3GApplication/nav/CTextNormalizer.cc
 split src/MMI3GApplication/nav/CTraceAh.cc
@@ -12637,9 +12649,11 @@ split src/MMI3GApplication/profilemanager/CProfileManagerCommand.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerCommandHandlerFunctions.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerPresCtrl.cc
 split src/MMI3GApplication/sms/CDeviceSmsClientFunctions.cc
+split src/MMI3GApplication/sms/CSmsNameResolver.cc
 split src/MMI3GApplication/sms/CSmsPcGenController.cc
 split src/MMI3GApplication/sms/CSmsTextPduFunctions.cc
 split src/MMI3GApplication/sms/CSmsTraceCBServer.cc
+split src/MMI3GApplication/speech/CCtemicmicrophonemostdeviceCtrl.cc
 split src/MMI3GApplication/speech/CDiagnoseSpeechImplFunctions.cc
 split src/MMI3GApplication/speech/CscpobjectpushserviceProxy.cc
 split src/MMI3GApplication/swdl/CACtrlSoftwareDownloadFunctions.cc
@@ -12675,6 +12689,7 @@ split src/MMI3GApplication/swdl/CSPHSwdlLoggingStub.cc
 split src/MMI3GApplication/swdl/CSPHSwdlSelectionStub.cc
 split src/MMI3GApplication/swdl/CSPHSwdlSelectionStubDebugFunctions.cc
 split src/MMI3GApplication/swdl/CSPSwdlDevCtrlDebugFunctions.cc
+split src/MMI3GApplication/swdl/CSWController.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlProgressFunctions.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlSelectionFunctions.cc
 split src/MMI3GApplication/swdl/CSWDLMuINICClient.cc
@@ -12693,6 +12708,7 @@ split src/MMI3GApplication/telephony/CPhonebookDownloadCtrlActionHandlerImpl.cc
 split src/MMI3GApplication/telephony/CSGTelephonyClientBaseImpl.cc
 split src/MMI3GApplication/telephony/CSPHCallListsClientBaseBroker.cc
 split src/MMI3GApplication/telephony/CTelephonyCallListActionHandlerImpl.cc
+split src/MMI3GApplication/telephony/CTelephonyDevicePhoneClientBaseImpl.cc
 split src/MMI3GApplication/timemanager/CSGTimeImplFunctions.cc
 split src/MMI3GApplication/timemanager/HBSystemConfig.cc
 split src/MMI3GApplication/tmc/CGTmcMsgQueueManagerFunctions.cc
@@ -12711,6 +12727,7 @@ split src/MMI3GApplication/trail/CTrailTileFunctions.cc
 split src/MMI3GApplication/tts/CTTSNotificationConsumer.cc
 split src/MMI3GApplication/tts/CTTSPresCtrl.cc
 split src/MMI3GApplication/tuner/CAMFMTunerAttribute8.cc
+split src/MMI3GApplication/tuner/CCOMNameList.cc
 split src/MMI3GApplication/tuner/CDABDevice.cc
 split src/MMI3GApplication/tuner/CDABTunerIPCheckThread.cc
 split src/MMI3GApplication/tuner/CDABTunerIPCheckThread_members.cc
@@ -12727,6 +12744,7 @@ split src/MMI3GApplication/tvhi01/CChannelAdapterFunctions.cc
 split src/MMI3GApplication/tvhi01/CTVHI01ManagerBase.cc
 split src/MMI3GApplication/tvhi01/CTVHI01ManagerFunctions.cc
 split src/MMI3GApplication/usb/CSPUSBSDCProxy.cc
+split src/MMI3GApplication/vcardexchange/CVCardCommandHandlerFunctions.cc
 split src/MMI3GApplication/vcardexchange/CVCardExchangeParseJob.cc
 split src/MMI3GApplication/vcardexchange/CVCardParserFunctions.cc
 split src/MMI3GApplication/video/CVideoManager.cc

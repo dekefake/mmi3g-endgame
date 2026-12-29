@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CNavLocationD1Ev=0x080ff20c _ZN13CStatemachineD1Ev=0x08136b8c _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN12CNavLocationC1Ev=0x08343ed8 _ZTV13CStatemachine=0x093f379c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CGNavAppRRSMC2Ev=0x08136afc _ZN13CStatemachineC1EP12CGNavAppImpl=0x08136b14 _ZN13CStatemachineD1Ev=0x08136b8c _ZN20CGNavAppStateMachineC2EP12CGNavAppImpl=0x08150b8c _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN12CNavLocationC1Ev=0x08343ed8 _ZTV13CStatemachine=0x093f379c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
 #pragma interface
 
 class CFieldA;
+class CGNavAppImpl;
 class CHBOutputStream;
 class CHBTraceArg;
 class CNavAppStateMachine;
@@ -90,17 +91,20 @@ public:
 
 class CGNavAppStateMachine {
 public:
+    CGNavAppStateMachine(CGNavAppImpl *);
+    CGNavAppStateMachine();
     virtual ~CGNavAppStateMachine();
 
     int m_pad;
 };
 
-class CStatemachineData {
+class CGNavAppRRSM {
 public:
+    CGNavAppRRSM();
     virtual void v0();
 };
 
-class CStatemachine : public CGNavAppStateMachine, public CStatemachineData {
+class CStatemachine : public CGNavAppStateMachine, public CGNavAppRRSM {
 public:
     virtual void v2();
     virtual void v3();
@@ -111,6 +115,7 @@ public:
     virtual void v8();
     virtual void v9();
     virtual void v10();
+    CStatemachine(CGNavAppImpl *navAppImpl);
     virtual ~CStatemachine();
 };
 
@@ -169,6 +174,7 @@ extern const char sText[] __asm__("s_093ecbf0");
 extern const char sCallbackPOIEnterLocDesID[] __asm__("s_093f09d4");
 extern const char sCallbackLISetCurrentLDLocDesID[] __asm__("s_093f09f4");
 extern const char sNavApp[] __asm__("s_093f2d10");
+extern const char sCGNavAppRRDummySMCreated[] __asm__("s_093f3828");
 extern const char sCGNavAppRRDummySMDestroyed[] __asm__("s_093f3844");
 extern const char sStopGuidance[] __asm__("s_093f3b40");
 
@@ -256,6 +262,14 @@ void logText(CHBString &string)
     if (trace.isEnabled(64))
         trace.debug(sText2, string.c_str());
     hbPrintf(sNavApp, string.c_str());
+}
+
+CStatemachine::CStatemachine(CGNavAppImpl *navAppImpl)
+    : CGNavAppStateMachine(navAppImpl)
+{
+    CHBTrace trace(&traceRRDummy);
+    if (trace.isEnabled(64))
+        trace.debug(sCGNavAppRRDummySMCreated);
 }
 
 CStatemachine::~CStatemachine()

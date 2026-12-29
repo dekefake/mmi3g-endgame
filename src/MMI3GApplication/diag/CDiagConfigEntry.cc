@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN16CDiagConfigEntryC1EPvP14CDiagConfigMapi=0x08fdae48 */
 class CDiagConfigEntryData;
 class CDiagConfigMap;

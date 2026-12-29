@@ -31,11 +31,12 @@ public:
 class CISGdbLitBlockEntry {
 public:
     unsigned getSize() __asm__("FUN_08cc61ea");
+    unsigned getCompressedSize() __asm__("FUN_08cc61fe");
 
-    char m_fill[2];
     unsigned short m_value;
-    char m_fill2;
+    unsigned short m_value2;
     unsigned char m_flag;
+    unsigned char m_flag2;
 };
 
 class CISLitIterator {
@@ -84,6 +85,11 @@ void CNdlTableLock::release()
 }
 
 unsigned CISGdbLitBlockEntry::getSize()
+{
+    return m_value2 | (m_flag2 << 16);
+}
+
+unsigned CISGdbLitBlockEntry::getCompressedSize()
 {
     return m_value | (m_flag << 16);
 }

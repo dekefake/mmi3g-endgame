@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN16CGISZoomViewportC2EP13CGISZoomProxy=0x08125fb4 _ZN16CGMapUpdateEventC1Eihii=0x08126c52 _ZN16CGMapUpdateEventD1Ev=0x08126c6c _ZN12CNavLocationC1Ev=0x08343ed8 _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZTV16CGISZoomViewport=0x093ebf3c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CNavGeoPositionC1ERKiS1_=0x080c0750 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN16CGISZoomViewportC2EP13CGISZoomProxy=0x08125fb4 _ZN16CGMapUpdateEventC1Eihii=0x08126c52 _ZN16CGMapUpdateEventD1Ev=0x08126c6c _ZN15CNavGeoPositionC1ERS_=0x08340424 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN16CGMapTrafficAreaC1Ei12CTmcPositioni=0x08d65bc8 _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZTV16CGISZoomViewport=0x093ebf3c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -14,6 +14,7 @@ class CGMapUpdateEvent;
 class CHBInputStream;
 class CHBTraceArg;
 class CNavSubSystemConfiguration;
+class CTmcPosition;
 
 class CHBTraceCommand {
 public:
@@ -123,6 +124,31 @@ class CHBMutex {
 public:
     void lock() __asm__("FUN_0806b8b0");
     void unlock() __asm__("FUN_0806b908");
+};
+
+class CNavGeoPosition {
+public:
+    CNavGeoPosition(const int &, const int &);
+    CNavGeoPosition(CNavGeoPosition &);
+    CNavGeoPosition();
+};
+
+class CGMapTrafficArea {
+public:
+    CGMapTrafficArea(int value, CTmcPosition tmcPosition, int value2);
+
+    int m_value;
+    int m_value2;
+    CNavGeoPosition m_navGeoPosition;
+    int m_pad;
+    CNavGeoPosition m_navGeoPosition2;
+    int m_pad2;
+    int m_value3;
+};
+
+class CTmcPosition : public CNavGeoPosition {
+public:
+    CTmcPosition(const CTmcPosition &);
 };
 
 class CGMapTrafficAreaData {
@@ -288,4 +314,10 @@ CNavSubSystemConfiguration *getNavSubSystemConfiguration()
         g_mutex.unlock();
     }
     return g_navSubSystemConfiguration;
+}
+
+CGMapTrafficArea::CGMapTrafficArea(int value, CTmcPosition tmcPosition, int value2)
+    : m_value(1), m_value2(value), m_navGeoPosition(tmcPosition), m_navGeoPosition2(0, 0)
+{
+    m_value3 = value2;
 }

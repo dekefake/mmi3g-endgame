@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CIntListD1Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CSWIllegalFscListD1Ev=0x0869bddc _ZN25CASWDLDigitalRightsThreadD0Ev=0x0869dfcc _ZN25CASWDLDigitalRightsThreadD1Ev=0x0869e060 _ZN18CAGetFFSDataTargetD1Ev=0x086e6554 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZTV25CASWDLDigitalRightsThread=0x095bf2ec */
+/* asmtree-syms: _ZN8CIntListD1Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN12CASWDLStringC1EPKv=0x08609af8 _ZN17CSWIllegalFscListD1Ev=0x0869bddc _ZN25CASWDLDigitalRightsThreadD0Ev=0x0869dfcc _ZN25CASWDLDigitalRightsThreadD1Ev=0x0869e060 _ZN18CAGetFFSDataTargetD1Ev=0x086e6554 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZTV25CASWDLDigitalRightsThread=0x095bf2ec */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -152,6 +152,19 @@ public:
     void helperB() __asm__("FUN_086b2e78");
 };
 
+class CASWDLString {
+public:
+    ~CASWDLString();
+    CASWDLString(const void *);
+
+    int m_pad[3];
+};
+
+class CSwdlFileOut {
+public:
+    int remove(const CASWDLString &) __asm__("FUN_086e4ed8");
+};
+
 class CASWDLSwEnabledEventData {
 public:
     int m_pad;
@@ -180,6 +193,12 @@ public:
     int m_value2;
 };
 
+class CSwdlTargetData {
+public:
+    int m_pad[86];
+    CSwdlFileOut m_swdlFileOut;
+};
+
 void callback() __asm__("FUN_086a681c");
 void callback2() __asm__("FUN_086aac34");
 void callback3() __asm__("FUN_086bceec");
@@ -196,6 +215,7 @@ extern const char sStopAllTimers[] __asm__("s_095c075c");
 extern const char sSWDLIT[] __asm__("s_095c32b8");
 extern const char sCallRequestUpdateFinished[] __asm__("s_095c336c");
 extern const char sResponseInvalid[] __asm__("s_095c33e0");
+extern const char sHBpersistenceSWDLIOC[] __asm__("s_095cae50");
 
 short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void handle2() __asm__("FUN_0869fcd8");
@@ -207,6 +227,7 @@ int handle(int, const int &value, int value2, int &value3) __asm__("FUN_086a1b40
 short startMountThread(const int &value, CSWNfsMount *swNfsMount, const char *text) __asm__("FUN_086a67f4");
 short startJobThread(const int &value, int value2, const char *text) __asm__("FUN_086aa648");
 short startReceiver(CCOMReceiverStarter &comReceiverStarter, const char *text) __asm__("FUN_086bccf4");
+void remove(CSwdlTargetData *swdlTargetData, const int &value, const int &value2) __asm__("FUN_086d4ddc");
 
 void append(CASWDLSwEnabledEventData *swdlSwEnabledEventData, int value)
 {
@@ -308,4 +329,10 @@ short startReceiver(CCOMReceiverStarter &comReceiverStarter, const char *text)
 {
     CCOMReceiverStarter *comReceiverStarter2 = &comReceiverStarter;
     return createThread(callback3, &comReceiverStarter2, text);
+}
+
+void remove(CSwdlTargetData *swdlTargetData, const int &value, const int &value2)
+{
+    if (value2 == 2 && value == 3)
+        swdlTargetData->m_swdlFileOut.remove(CASWDLString(sHBpersistenceSWDLIOC));
 }

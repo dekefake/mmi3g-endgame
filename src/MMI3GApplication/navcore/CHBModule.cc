@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 class SMemoryBlock;
 class SMostEvent;
-class SMostOwner;
+class SMostPage;
+class SMostTimer;
 
 class STmcMessageData {
 public:
@@ -34,9 +35,24 @@ public:
     SMemoryBlock *m_memoryBlock;
 };
 
+class CMostScreens {
+public:
+    int removeTimer(SMostPage *, SMostTimer *) __asm__("FUN_0938d0a4");
+    int startTimer(SMostPage *, const char *, int, unsigned) __asm__("FUN_0938d140");
+};
+
+class SMostOwner : public CMostScreens {
+public:
+};
+
 class CGGRTextureMatrix {
 public:
     double m_value;
+};
+
+class CRouteTrace {
+public:
+    void print(const char *, ...) __asm__("FUN_08e832b0");
 };
 
 class CHBModuleData {
@@ -51,9 +67,15 @@ public:
 };
 
 extern char g_data2[] __asm__("d_09a5c0c4");
+extern unsigned g_value __asm__("d_09a6059c");
+extern CRouteTrace g_routeTrace __asm__("d_09d2aa48");
 extern char g_data[] __asm__("d_09d32c74");
 extern const char sToHead[] __asm__("s_09899480");
 extern const char sRod[] __asm__("s_09919d8c");
+extern const char sRICalculation[] __asm__("s_09a21c64");
+extern const char sRIUPDATE[] __asm__("s_09a21c80");
+extern SMostTimer g_mostTimer __asm__("s_09a21c8c");
+extern const char sStopped[] __asm__("s_09a21c94");
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void glMultMatrixf2(CHBModuleData2 &) __asm__("FUN_08049ea4");
@@ -74,9 +96,11 @@ int isNavCdMissing(void *) __asm__("FUN_08eb1770");
 int getFileInfo(const char *, int, void *, int &, void *) __asm__("FUN_08eb2454");
 void collectMemory(int, SMemoryBlock *, int, const char *) __asm__("FUN_08ec3bb4");
 bool createFreeBlock(int, int, SMemoryBlock *&, int, int) __asm__("FUN_08ec3fa4");
+unsigned updateRouteLines(int) __asm__("FUN_08ed22d4");
 int mostLoadFile(SMostOwner *, SMostEvent *, const char *, int, int) __asm__("FUN_08ef64ac");
 int handle(void *) __asm__("FUN_08f48f88");
 void toMatrix(CGGRTextureMatrix &, CHBModuleData2 &) __asm__("FUN_09259994");
+int mostSendRouteInfo(SMostOwner *) __asm__("FUN_0939a940");
 int tmcMessageValidity(TmcMessageData *tmcMessageData) __asm__("FUN_0824f11c");
 int tmcDataSize() __asm__("FUN_0825005c");
 int tmcNextSourceMessage(int value, int value2, TmcMessage *tmcMessage) __asm__("FUN_082545b8");
@@ -95,6 +119,7 @@ int guidanceLanguage() __asm__("FUN_08edb268");
 int mostLoadNames(SMostOwner *mostOwner, SMostEvent *mostEvent, const char *text, const char *text2) __asm__("FUN_08ef71ac");
 void loadTextureMatrix(CGGRTextureMatrix &grTextureMatrix) __asm__("FUN_09259a34");
 void glMultMatrixf(CGGRTextureMatrix *grTextureMatrix) __asm__("FUN_09259a5c");
+int startTimer(SMostOwner *mostOwner, SMostPage *mostPage) __asm__("FUN_0939abf8");
 
 int tmcMessageValidity(TmcMessageData *tmcMessageData)
 {
@@ -209,4 +234,16 @@ void glMultMatrixf(CGGRTextureMatrix *grTextureMatrix)
     CHBModuleData2 moduleData2;
     toMatrix(*grTextureMatrix, moduleData2);
     glMultMatrixf2(moduleData2);
+}
+
+int startTimer(SMostOwner *mostOwner, SMostPage *mostPage)
+{
+    unsigned updateRouteLines2 = updateRouteLines(1);
+    if (updateRouteLines2)
+        return mostSendRouteInfo(mostOwner);
+    g_routeTrace.print(sRICalculation, sStopped);
+    g_value = updateRouteLines2;
+    mostOwner->removeTimer(mostPage, &g_mostTimer);
+    mostOwner->startTimer(mostPage, sRIUPDATE, -1, updateRouteLines2);
+    return 0;
 }

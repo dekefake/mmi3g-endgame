@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CGNavAppAttributeWD2Ev=0x081310c0 _ZN19CNavDestinationListC1Ev=0x08131134 _ZN13CRouteSegmentC1ER15SRouteSegmentId=0x08213e40 */
+/* asmtree-syms: _ZN18CGNavAppAttributeWD2Ev=0x081310c0 _ZN19CNavDestinationListC1Ev=0x08131134 _ZN14CPositionStateC1Es=0x082019a0 _ZN13CRouteSegmentC1ER15SRouteSegmentId=0x08213e40 */
 class CHBInputStream;
 class CHRISegmentId;
 class CNavPoint;
@@ -10,7 +10,9 @@ class CWayPoint;
 class CWayPosition;
 class SGrmSender;
 class SNavOrderKey;
+class SNavPosition;
 class SPackedSegmentId;
+class SWayPoint;
 
 class CNavRequestListA {
 public:
@@ -71,15 +73,12 @@ public:
     int m_value;
 };
 
-class CPoiPosition {
+class CPositionState {
 public:
-    unsigned getDistance(CPoiPosition &) __asm__("FUN_0827c6ac");
+    CPositionState(short);
+    int isSet(int) __asm__("FUN_082019b0");
 
-    int m_pad[3];
-};
-
-class SNavPosition : public CPoiPosition {
-public:
+    int m_pad;
 };
 
 class CNavClientMsg {
@@ -146,6 +145,11 @@ class CNavPoint : public CWayPoint {
 public:
 };
 
+class SCenter {
+public:
+    SCenter(const SCenter &);
+};
+
 class SXacPoint {
 public:
 };
@@ -163,15 +167,17 @@ extern char g_data[] __asm__("d_094193c0");
 extern CNavTraceChannel g_navTraceChannel __asm__("d_09b0dac8");
 extern const char sCRouteManagerTrailVisibilityStart[] __asm__("s_09419b14");
 
-int hasStartPosition(CPoiPosition *) __asm__("FUN_082019c8");
 void movePoint2(SKdvPoint *, int, int) __asm__("FUN_0827c5a4");
+void getWayEnd(const void *, const void *, const int &, short &) __asm__("FUN_0827c708");
 void xacClearSums(SXacSums *) __asm__("FUN_0827cca0");
 void xacAddToSums(SXacSums *, SXacPoint *) __asm__("FUN_0827ccc4");
 int xacGetAverage(SXacSums *, SXacPoint *) __asm__("FUN_0827cd34");
 void getOffset(int, short, const int &, const int &) __asm__("FUN_08e80c9c");
+short readCurrentPosition(const int *, SNavPosition *, const char *) __asm__("FUN_08eabf20");
 int read(int, CHBInputStream *inputStream) __asm__("FUN_0814efb0");
-unsigned distanceTo(SNavPosition &navPosition) __asm__("FUN_08201a00");
+int hasStartPosition(SNavPosition *navPosition) __asm__("FUN_082019c8");
 void movePoint(CISPosGeo *isPosGeo, int value, short value2) __asm__("FUN_0827c5d4");
+void readAngle(SCenter center, SWayPoint *wayPoint, short &value) __asm__("FUN_082c31f8");
 void projectPoint(SNavPoint *navPoint, SXacPoint *xacPoint, SXacPoint *xacPoint2) __asm__("FUN_082c322c");
 
 int read(int, CHBInputStream *inputStream)
@@ -190,13 +196,10 @@ int CRouteManager::setTrailVisibility(CVisibilityReply &visibilityReply, SPacked
     return 1;
 }
 
-unsigned distanceTo(SNavPosition &navPosition)
+int hasStartPosition(SNavPosition *navPosition)
 {
-    unsigned result = -1;
-    CPoiPosition poiPosition;
-    if (hasStartPosition(&poiPosition))
-        result = poiPosition.getDistance(navPosition);
-    return result;
+    CPositionState positionState(readCurrentPosition(0, navPosition, 0));
+    return positionState.isSet(2);
 }
 
 void CRouteReporter::sendChange(int value, int value2, int value3)
@@ -222,6 +225,12 @@ void movePoint(CISPosGeo *isPosGeo, int value, short value2)
 void CNavLine::interpolate(int value, int value2, CNavPoint *navPoint)
 {
     readPoint(&m_wayPoint, value, value2, navPoint);
+}
+
+void readAngle(SCenter center, SWayPoint *wayPoint, short &value)
+{
+    int value2;
+    getWayEnd(&center, wayPoint, value2, value);
 }
 
 void projectPoint(SNavPoint *navPoint, SXacPoint *xacPoint, SXacPoint *xacPoint2)
