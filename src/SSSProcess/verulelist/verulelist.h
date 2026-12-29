@@ -21,7 +21,8 @@ struct VERulePatternModule {
     void *setCallback;
 };
 
-int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params, const char *resp, void *fn, void *arg);
+int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params,
+    const char *resp, void *fn, void *arg);
 int CDispatcher_AddCtrlMsgListener(void *cdispatcher, const char *svc, int type, void *fn, void *arg);
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 void internStarRec_PAL_free(void *p);
@@ -51,7 +52,8 @@ void SSVERulePatternList_FreeList(struct VERulePatternList *list) __asm__("FUN_0
 int SSVERulePatternList_SetIncompleteEncodedVEPrompt(struct VERulePatternList *list, const char *name, void **data)
     __asm__("FUN_08070994");
 int VERulePatternList_SetVERulePatternInList() __asm__("FUN_08070ce8");
-int SSVERulePatternList_Init(struct VERulePatternList **out, void *cdispatcher, void *configMgr, void *params) __asm__("FUN_0806fd08");
+int SSVERulePatternList_Init(struct VERulePatternList **out, void *cdispatcher, void *configMgr,
+    void *params) __asm__("FUN_0806fd08");
 int SSVERulePatternList_DeInit(struct VERulePatternList **list) __asm__("FUN_08070b3c");
 int SSVERulePatternList_RequireVEPrompt(struct VERulePatternList *list, const char *name, int *require)
     __asm__("FUN_08070bc8");

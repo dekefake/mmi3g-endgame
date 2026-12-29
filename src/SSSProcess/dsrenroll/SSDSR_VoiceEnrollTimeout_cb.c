@@ -3,7 +3,7 @@
 
 int SSDSR_VoiceEnrollTimeout_cb(void *timer, struct SSDsrEnroll *enroll) __asm__("FUN_080699e8");
 int SSDsrEnroll_HandleTimeout(void *data) __asm__("FUN_08069598");
-int SSDsr_CallAsync(void *dsr, int (*fn)(void *data), void *data) __asm__("FUN_080e6790");
+int SSDsr_CallWhenIdle(void *dsr, int (*fn)(void *data), void *data) __asm__("FUN_080e6790");
 
 int SSDSR_VoiceEnrollTimeout_cb(void *timer, struct SSDsrEnroll *enroll)
 {
@@ -17,7 +17,7 @@ int SSDSR_VoiceEnrollTimeout_cb(void *timer, struct SSDsrEnroll *enroll)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "SSDSR_VoiceEnrollTimeout_cb: Timer handle not initialized");
         } else {
-            if (SSDsr_CallAsync(enroll->dsr, SSDsrEnroll_HandleTimeout, enroll) == 1)
+            if (SSDsr_CallWhenIdle(enroll->dsr, SSDsrEnroll_HandleTimeout, enroll) == 1)
                 ret = 0;
         }
     }

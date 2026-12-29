@@ -12,7 +12,6 @@ int StarRec_PAL_SemaTryWait(void *sema);
 int MsgQueue_GetStatus(void *queue, struct QueueStatus *status);
 int MsgQueue_ReceiveMsg(void *queue, void **msg);
 void *memset(void *p, int c, unsigned int size);
-int DecoderWav_FireCallback(struct DecoderWav *codec, void **msg, int event) __asm__("FUN_0809ef98");
 
 int DecoderWav_Close(struct DecoderWav *codec)
 {

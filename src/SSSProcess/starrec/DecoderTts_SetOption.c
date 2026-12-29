@@ -35,7 +35,7 @@ int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 int strtoi(const char *text, int size, int *value);
 int StarRec_PAL_SemaWait(void *sema);
-int STTS_Open(const char *voice, void *engine, void **stts) __asm__("FUN_080deb74");
+int STTS_OpenChannel(const char *voice, void *engine, void **stts) __asm__("FUN_080deb74");
 int STTS_Release(void *engine, void *stts) __asm__("FUN_080dd3bc");
 int STTS_SetCallback(void *engine, void *stts, void (*call)(char *text, void *arg), void *arg) __asm__("FUN_080df3e8");
 int STTS_GetOptions(void *engine, void *stts, char *data, int size) __asm__("FUN_080ddf2c");
@@ -137,7 +137,7 @@ int DecoderTts_SetOption(struct DecoderTts *handle, const char *name, const char
                     }
                 }
             } else if (codec->stts == 0) {
-                switch (STTS_Open(value, stts_engine, &codec->stts)) {
+                switch (STTS_OpenChannel(value, stts_engine, &codec->stts)) {
                 case 0:
                     stts_users++;
                     if (STTS_SetCallback(stts_engine, codec->stts, STTS_FireText, codec) != 0) {

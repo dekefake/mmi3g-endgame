@@ -14,8 +14,8 @@ int STTS_SynthToFile(const char *text, const char *file, void *handle, struct St
     } else if (stts->type != STTS_TYPE_SVOX) {
         ret = 2;
     } else {
-        stts->f0[3] = (int)callback;
-        stts->f0[2] = (int)arg;
+        stts->callback = callback;
+        stts->callbackArg = arg;
         ret = Svox_SynthToFile(stts->svox, text, (int)file);
         Svox_Finish(stts->svox);
         stts->f28 = 0;

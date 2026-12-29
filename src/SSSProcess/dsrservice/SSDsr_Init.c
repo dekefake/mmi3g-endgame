@@ -133,12 +133,12 @@ int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrC
             dsr->f4 = 0;
             dsr->started = 0;
             dsr->resultState = 0;
-            dsr->f16[1] = 0;
-            dsr->f16[0] = 0;
-            dsr->f16[3] = 0;
+            dsr->energy = 0;
+            dsr->snr = 0;
+            dsr->maxResults = 0;
             dsr->eventValue = 0;
             dsr->f36 = 0;
-            dsr->f16[2] = 0;
+            dsr->f24 = 0;
             dsr->router = router;
             dsr->response = 0;
             dsr->resetSema = 0;
@@ -154,7 +154,7 @@ int SSDsr_Init(struct SSDsr **handle, void *router, void *configMgr, struct DsrC
             dsr->closed = 0;
             dsr->busy = 0;
             dsr->training = 0;
-            dsr->f192 = 0;
+            dsr->recogFinished = 0;
             dsr->audioState = 0;
             dsr->f200[0] = 0;
             dsr->f200[1] = 0;

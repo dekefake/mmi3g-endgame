@@ -21,7 +21,7 @@ struct SaipCcConfig {
 };
 
 int sseCreate(void **sse, char *msg);
-int sseInitialize(struct SaipSseTable *table, void *sse, void **result, char *msg);
+int sseInitialize(struct SaipSseTable *table, void *sse, struct SseResult **result, char *msg);
 int sseGetParam(void *sse, int id, int *value);
 int sseSetData(void *sse, int id, int channel, int size, const void *data);
 void *StarRec_PAL_fopen(const char *path, const char *mode);
@@ -644,7 +644,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
             }
         }
         if (ret == 1)
-            ret = SAIP_InitPdb(saip);
+            ret = saip_InitPdb(saip);
         if (ret == 1 && saip->f88[0] == 1) {
             if (StarRec_PAL_SemaInit(&saip->sema80, windowing) != 0 ||
                 StarRec_PAL_SemaInit(&saip->sema84, windowing) != 0) {
@@ -665,7 +665,7 @@ int SAIP_InitMode(struct Saip *saip, const char *mode)
         if (ret == 1) {
             saip->f88[1] = 0;
             saip->f88[2] = 0;
-            if (saip->amxCtrl->setInputSendCb(saip->amxCtrl, 0, SAIP_ActivateSendRecogDataCB, saip) != 0) {
+            if (saip->amxCtrl->setInputSendCb(saip->amxCtrl, 0, saip_ActivateSendRecogDataCB, saip) != 0) {
                 SAIP_SendError(saip, "SAIP_InitMode: fpSetInputSendCb(data channel) failed.");
                 ret = 3;
             }

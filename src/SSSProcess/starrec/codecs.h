@@ -47,7 +47,7 @@ struct DecoderWav {
     void *queue;
     void *output;
     int f8[3];
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     int readHeader;
@@ -68,7 +68,7 @@ struct EncoderWav {
     void *queue;
     void *output;
     int f8;
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     int headerWritten;
@@ -88,7 +88,7 @@ struct EncoderWav {
 struct DecoderAns {
     void *queue;
     void *output;
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     int readHeader;
@@ -107,7 +107,7 @@ struct DecoderAns {
 struct EncoderAns {
     void *queue;
     void *output;
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     int headerWritten;
@@ -126,7 +126,7 @@ struct EncoderAns {
 struct DecoderWbd11 {
     void *queue;
     void *output;
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     void *thread;
@@ -143,7 +143,7 @@ struct DecoderWbd11 {
 struct EncoderWbe11 {
     void *queue;
     void *output;
-    void *callback;
+    void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
     int threaded;
     void *thread;
@@ -195,16 +195,38 @@ int EncoderAns_SetOutput(struct EncoderAns *codec, void *output) __asm__("FUN_08
 int EncoderAns_Abort(struct EncoderAns *codec) __asm__("FUN_080a2b74");
 int EncoderAns_Finish(struct EncoderAns *codec) __asm__("FUN_080a2c00");
 int DecoderWbd11_Close(struct DecoderWbd11 *codec) __asm__("FUN_080a2f3c");
-int DecoderWbd11_Start(struct DecoderWbd11 *codec, void *output, void *callback, void *callbackArg) __asm__("FUN_080a3708");
+int DecoderWbd11_Start(struct DecoderWbd11 *codec, void *output, void *callback,
+    void *callbackArg) __asm__("FUN_080a3708");
 int DecoderWbd11_Decode(void *handle, void *data) __asm__("FUN_080a379c");
 int DecoderWbd11_SetOutput(struct DecoderWbd11 *codec, void *output) __asm__("FUN_080a3858");
 int DecoderWbd11_Abort(struct DecoderWbd11 *codec) __asm__("FUN_080a3900");
 int DecoderWbd11_Finish(struct DecoderWbd11 *codec) __asm__("FUN_080a3990");
 int EncoderWbe11_Close(struct EncoderWbe11 *codec) __asm__("FUN_080a3c84");
-int EncoderWbe11_Start(struct EncoderWbe11 *codec, void *output, void *callback, void *callbackArg) __asm__("FUN_080a4418");
+int EncoderWbe11_Start(struct EncoderWbe11 *codec, void *output, void *callback,
+    void *callbackArg) __asm__("FUN_080a4418");
 int EncoderWbe11_Encode(void *handle, void *data) __asm__("FUN_080a44ac");
 int EncoderWbe11_SetOutput(struct EncoderWbe11 *codec, void *output) __asm__("FUN_080a4568");
 int EncoderWbe11_Abort(struct EncoderWbe11 *codec) __asm__("FUN_080a4600");
 int EncoderWbe11_Finish(struct EncoderWbe11 *codec) __asm__("FUN_080a4688");
+int DecoderWav_FireCallback(struct DecoderWav *codec, void **msg, int event) __asm__("FUN_0809ef98");
+int EncoderWav_FireCallback(struct EncoderWav *codec, void **msg, int event) __asm__("FUN_080a0044");
+int DecoderAns_FireCallback(struct DecoderAns *codec, void **msg, int event) __asm__("FUN_080a1088");
+int EncoderAns_FireCallback(struct EncoderAns *codec, void **msg, int event) __asm__("FUN_080a1f90");
+int DecoderWbd11_FireCallback(struct DecoderWbd11 *codec, void **msg, int event) __asm__("FUN_080a2f04");
+int EncoderWbe11_FireCallback(struct EncoderWbe11 *codec, void **msg, int event) __asm__("FUN_080a3c4c");
+int EncoderAns_GetParam(struct EncoderAns *codec, const char *name, void *value) __asm__("FUN_080a2dd8");
+int EncoderWbe11_WriteHeader(struct EncoderWbe11 *codec) __asm__("FUN_080a4558");
+int EncoderWbe11_GetParam(struct EncoderWbe11 *codec, const char *name, void *value) __asm__("FUN_080a4868");
+int EncoderWav_GetParam(struct EncoderWav *codec, const char *name, void *value) __asm__("FUN_080a0f50");
+int DecoderAns_GetParam(struct DecoderAns *codec, const char *name, void *value,
+    unsigned int *size) __asm__("FUN_080a1e48");
+int DecoderAns_F36(struct DecoderAns *codec) __asm__("FUN_080a1e58");
+int DecoderWbd11_ReadHeader(struct DecoderWbd11 *codec) __asm__("FUN_080a3848");
+int DecoderWbd11_GetParam(struct DecoderWbd11 *codec, const char *name, void *value,
+    unsigned int *size) __asm__("FUN_080a3b08");
+int DecoderWbd11_F36(struct DecoderWbd11 *codec) __asm__("FUN_080a3b18");
+int DecoderWav_GetParam(struct DecoderWav *codec, const char *name, void *value,
+    unsigned int *size) __asm__("FUN_0809fefc");
+int DecoderWav_F36(struct DecoderWav *codec) __asm__("FUN_0809ff0c");
 
 #endif

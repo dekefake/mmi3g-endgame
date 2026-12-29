@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
+#include "../starrec/pdb.h"
 
 int StarRec_PAL_ThreadWait(void *thread, int *status);
 int StarRec_PAL_ThreadDeInit(void **thread);
@@ -10,7 +11,6 @@ int StarRec_PAL_TimerUninitializeTiming(void);
 int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_remove(const char *name);
 int AmxSvcComp_RemoveOutputChannel(int comp, void *channel) __asm__("FUN_0806fad0");
-int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int SSDsr_Destroy(struct SSDsr **handle) __asm__("FUN_080e6d44");
 
 int SSDsr_Destroy(struct SSDsr **handle)
@@ -126,7 +126,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->audio = 0;
     dsr->event = 0;
     dsr->router = 0;
-    dsr->f16[2] = 0;
+    dsr->f24 = 0;
     dsr->response = 0;
     dsr->errorMsg = 0;
     dsr->id = 0;
@@ -140,7 +140,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->closed = 0;
     dsr->busy = 0;
     dsr->training = 0;
-    dsr->f192 = 0;
+    dsr->recogFinished = 0;
     dsr->audioState = 0;
     dsr->f200[0] = 0;
     dsr->f200[1] = 0;

@@ -8,16 +8,16 @@ int GdmDb_OpenMem(void **out, void *buf, unsigned int size) __asm__("FUN_08052bd
 int GdmDb_OpenBStr(void **out, void *io, int a, int version) __asm__("FUN_08052c58");
 int GdmDb_Free(struct GdmDb **pdb) __asm__("FUN_08052d1c");
 void GdmDb_CloseAll(struct GdmDb **db, void **dict, void **data, void **dictio, void **dataio) __asm__("FUN_08053098");
-int GdmDb_ReadHeader(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
-int GdmDb_Read51cc(struct GdmDb *db, void *bs) __asm__("FUN_080e51cc");
+int GdmDb_ReadVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
+int GdmDb_ReadConfig(struct GdmDb *db, void *bs) __asm__("FUN_080e51cc");
 int GdmDb_Read5d38(struct GdmDb *db, void *bs) __asm__("FUN_080e5d38");
-int GdmDb_ReadTables(struct GdmDb *db, void *bs) __asm__("FUN_080e5d58");
-int GdmDb_Read5f54(struct GdmDb *db, void *bs) __asm__("FUN_080e5f54");
-int GdmDb_Read5abc(struct GdmDb *db, void *bs) __asm__("FUN_080e5abc");
-int GdmDb_Read529c(struct GdmDb *db, void *bs) __asm__("FUN_080e529c");
-int GdmDb_Read5484(struct GdmDb *db, void *bs) __asm__("FUN_080e5484");
-int GdmDb_Read5580(struct GdmDb *db, void *bs) __asm__("FUN_080e5580");
-int GdmDb_Read5888(struct GdmDb *db, void *bs) __asm__("FUN_080e5888");
+int GdmDb_ReadDialogs(struct GdmDb *db, void *bs) __asm__("FUN_080e5d58");
+int GdmDb_CheckVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e5f54");
+int GdmDb_ReadCallTable(struct GdmDb *db, void *bs) __asm__("FUN_080e5abc");
+int GdmDb_ReadTypes(struct GdmDb *db, void *bs) __asm__("FUN_080e529c");
+int GdmDb_ReadEvents(struct GdmDb *db, void *bs) __asm__("FUN_080e5484");
+int GdmDb_ReadGrammar(struct GdmDb *db, void *bs) __asm__("FUN_080e5580");
+int GdmDb_ReadComponents(struct GdmDb *db, void *bs) __asm__("FUN_080e5888");
 
 int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned int dictlen,
                       unsigned int datalen) __asm__("FUN_08053134");
@@ -74,29 +74,29 @@ int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned
     ret = GdmDb_OpenStreams(&dict, &data, &dictio, &dataio, &db->separate, dictbuf, databuf, dictlen, datalen);
     if (ret == 0) {
         bs = dict;
-        ret = GdmDb_ReadHeader(db, bs);
+        ret = GdmDb_ReadVersion(db, bs);
         if (ret == 0)
-            ret = GdmDb_Read51cc(db, bs);
+            ret = GdmDb_ReadConfig(db, bs);
         if (ret == 0) {
             if (db->separate == 0) {
                 ret = GdmDb_Read5d38(db, bs);
                 if (ret == 0)
-                    ret = GdmDb_ReadTables(db, bs);
+                    ret = GdmDb_ReadDialogs(db, bs);
             } else {
                 bs = data;
-                ret = GdmDb_Read5f54(db, bs);
+                ret = GdmDb_CheckVersion(db, bs);
                 if (ret == 0)
-                    ret = GdmDb_Read5abc(db, bs);
+                    ret = GdmDb_ReadCallTable(db, bs);
             }
         }
         if (ret == 0)
-            ret = GdmDb_Read529c(db, bs);
+            ret = GdmDb_ReadTypes(db, bs);
         if (ret == 0)
-            ret = GdmDb_Read5484(db, bs);
+            ret = GdmDb_ReadEvents(db, bs);
         if (ret == 0)
-            ret = GdmDb_Read5580(db, bs);
+            ret = GdmDb_ReadGrammar(db, bs);
         if (ret == 0)
-            ret = GdmDb_Read5888(db, bs);
+            ret = GdmDb_ReadComponents(db, bs);
     }
     if (ret != 0) {
         GdmDb_CloseAll(&db, &dict, &data, &dictio, &dataio);

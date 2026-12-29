@@ -8,7 +8,7 @@ int SttsConfig_GetPrebufferSize(struct SttsConfig *config, int *value)
     if (config == 0 || value == 0)
         ret = 1;
     else
-        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->name, "prebuffer_size", 0, 1024, 51200, 1024,
+        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->text, "prebuffer_size", 0, 1024, 51200, 1024,
             value);
     return ret;
 }

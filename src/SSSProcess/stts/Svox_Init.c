@@ -14,7 +14,6 @@ struct SvoxLib {
 int StarRec_LL_init(void **list);
 int SVOX_Initialize(const char *dir, void *lib);
 int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxLib **out) __asm__("FUN_080e2a38");
-int Svox_FreeLib(struct SttsConfig *config, struct SvoxLib **lib) __asm__("FUN_080e27e8");
 
 int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxLib **out)
 {
@@ -47,7 +46,7 @@ int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxLib *
                     ret = 9;
             }
             if (ret != 0)
-                Svox_FreeLib(config, &lib);
+                Svox_Free(config, &lib);
             else
                 *out = lib;
         }

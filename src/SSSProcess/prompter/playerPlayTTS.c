@@ -17,7 +17,7 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayTTS(), invalid parameter pPromptInstHdl->pPromptShutdownMutex !");
         ret = 1;
-    } else if (inst->f116 == 0) {
+    } else if (inst->decoder == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayTTS(), invalid parameter pPromptInstHdl->pTTSDecoderName !");
         ret = 1;
@@ -30,7 +30,7 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
         ret = 1;
     } else {
         for (; inst->params->decoders[i].name != 0 && found != 1; i++) {
-            if (StarRec_PAL_strcmp(inst->params->decoders[i].name, inst->f116) == 0) {
+            if (StarRec_PAL_strcmp(inst->params->decoders[i].name, inst->decoder) == 0) {
                 found = 1;
                 len = StarRec_PAL_strlen(text) + 1;
                 if (StarRec_IoMemInit(&io, text, len, len, 0, 2) != 0) {
@@ -43,7 +43,7 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
                             "prompt: playerPlayTTS(), playerPlayerDecoderInit() failed !");
                         ret = 4;
                     } else {
-                        dec->f4 = inst->ttsDecoder;
+                        dec->decoder = inst->ttsDecoder;
                         if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                             if (dec->f40 == 1) {
                                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
@@ -65,13 +65,13 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerPlayTTS(), playerStartDecode() failed !");
                                     ret = 4;
-                                    inst->job = 0;
+                                    inst->activeDecoder = 0;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
                                     }
                                 } else {
-                                    inst->job = dec->f4;
+                                    inst->activeDecoder = dec->decoder;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");
@@ -85,12 +85,12 @@ int playerPlayTTS(char *text, struct PromptInst *inst)
                                         dec->f44 = 0;
                                         ret = 4;
                                     }
-                                    if (inst->job != 0) {
+                                    if (inst->activeDecoder != 0) {
                                         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "prompt: playerPlayTTS(), StarRec_PAL_MutexWait() failed");
                                         }
-                                        inst->job = 0;
+                                        inst->activeDecoder = 0;
                                         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "prompt: playerPlayTTS(), StarRec_PAL_MutexSignal() failed");

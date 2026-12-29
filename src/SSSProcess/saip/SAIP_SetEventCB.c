@@ -52,7 +52,7 @@ int SAIP_SetEventCB(void *data, struct GCFStruct *gcf)
             SAIP_SendError(saip, "SAIP_SetEventCB: invalid mode value.");
             res = 3;
         }
-        SAIP_SendResponse(saip, res, gcf);
+        saip_BuildAndSendSimpleResp(saip, res, gcf);
     }
     return ret;
 }

@@ -9,7 +9,7 @@ int SttsConfig_GetStartupMode(struct SttsConfig *config, int *value, int *source
         ret = 1;
     else {
         *source = 0;
-        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->stts->name, "startup_mode", 0, 0, 4, 0, value);
+        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->lang->text, "startup_mode", 0, 0, 4, 0, value);
     }
     return ret;
 }

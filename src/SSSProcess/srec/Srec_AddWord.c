@@ -249,7 +249,7 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
             rules[rule].used = end;
             StarRec_PAL_strcpy(rules[rule].names + offset, name);
         }
-        StarRecTree_Add(tree, n, srec->phones, pos);
+        lex_AddWord(tree, n, srec->phones, pos);
         net->flags[sizes[rule].first + pos] |= mask;
         srec->flags |= 4;
     } else if (!mode) {

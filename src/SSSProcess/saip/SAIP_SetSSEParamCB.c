@@ -37,7 +37,7 @@ int SAIP_SetSSEParamCB(struct Saip *saip, struct GCFStruct *gcf)
                 res = 3;
             }
         }
-        SAIP_SendResponse(saip, res, gcf);
+        saip_BuildAndSendSimpleResp(saip, res, gcf);
     }
     return ret;
 }

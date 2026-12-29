@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
+#include "../codecmgr/encodermgr.h"
 
 int StarRec_PAL_SemaWait(void *sema);
 void *internStarRec_PAL_malloc(int size);
@@ -13,7 +14,6 @@ int SSVERulePatternList_LookUp4IncompleteEncodedVEPrompt(void *list, int number,
 int SSVERulePatternList_SetIncompleteEncodedVEPrompt(void *list, const char *name, void **data)
     __asm__("FUN_08070994");
 int SSVERulePatternList_RemoveVEPrompt(void *list, const char *name) __asm__("FUN_08070c50");
-int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 
 int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename)
 {
@@ -30,7 +30,7 @@ int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char 
         ret = 0;
     else if (enroll->extension == 0)
         ret = 0;
-    else if (enroll->source == 0)
+    else if (enroll->encoderMgr == 0)
         ret = 0;
     else if (enroll->sema == 0)
         ret = 0;
@@ -72,7 +72,7 @@ int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char 
                                 ret = 0;
                             } else {
                                 StarRec_PAL_MutexSignal(enroll->mutex);
-                                rc = StarRec_EncoderMgr_Abort(enroll->source, enroll->extension);
+                                rc = StarRec_EncoderMgr_Abort(enroll->encoderMgr, enroll->extension);
                                 if (rc != 0 && rc != 2) {
                                     ret = 0;
                                 } else {

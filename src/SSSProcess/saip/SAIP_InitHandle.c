@@ -77,7 +77,7 @@ int SAIP_InitHandle(struct Saip **out, void *cdispatcher, void *configMgr, struc
             saip->sseMutex = 0;
             saip->pdb = 0;
             saip->f48 = 0;
-            saip->f56[0] = 0;
+            saip->f56 = 0;
             saip->sema80 = 0;
             saip->sema84 = 0;
             saip->f32[1] = 1;
@@ -137,9 +137,9 @@ int SAIP_InitHandle(struct Saip **out, void *cdispatcher, void *configMgr, struc
             } else if (SAIP_SetAmxChannels(saip, amx, dataCtrl, refCtrl) != 1) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): SAIP_SetAMXHandle() failed.");
                 ret = 3;
-            } else if (saip->amxCtrl->setModeSwitchCb(saip->amxCtrl, SAIP_AmxPreModeSwitchCB, saip, 0,
+            } else if (saip->amxCtrl->setModeSwitchCb(saip->amxCtrl, saip_AmxPreModeSwitchCB, saip, 0,
                                                       0) != 0 || saip->amxCtrl->setModeSwitchCb(saip->amxCtrl,
-                                                                                                SAIP_AmxPostModeSwitchCB, saip, 1, 0) != 0) {
+                                                                                                saip_AmxPostModeSwitchCB, saip, 1, 0) != 0) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): fpSetModeSwitchCb() failed.");
                 ret = 3;
             } else if (SAIPDevData_DevDataListInit(&saip->devDataList, saip->name) != 1) {
@@ -151,14 +151,14 @@ int SAIP_InitHandle(struct Saip **out, void *cdispatcher, void *configMgr, struc
             } else if (StarRec_PAL_ThreadInit(&saip->thread, "saip_SyncThread", prio) != 0) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): StarRec_PAL_ThreadInit(sync thread) failed.");
                 ret = 3;
-            } else if (StarRec_PAL_ThreadCreate(saip->thread, SAIP_SyncThread, saip) != 0) {
+            } else if (StarRec_PAL_ThreadCreate(saip->thread, saip_SyncThread, saip) != 0) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): StarRec_PAL_ThreadCreate(sync thread) failed.");
                 ret = 3;
             } else if (SAIPDbgData_Init((struct SAIPDbgData **)&saip->dbgData, module->trace, saip->name,
                                         instId) != 1) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): SAIPDbgData_Init() failed.");
                 ret = 3;
-            } else if (SaipEventLists_Init(&saip->events, saip->name, (void *)instId) != 1) {
+            } else if (SAIPEvent_Init(&saip->events, saip->name, (void *)instId) != 1) {
                 SAIP_SendError(saip, "SAIP_InitHandle(): SAIPEvent_Init() failed.");
                 ret = 3;
             } else if (dynstring_init(&saip->sseError) != 0) {

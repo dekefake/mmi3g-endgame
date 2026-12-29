@@ -1,13 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int SttsOption_GetValue(const char *name, char *value, const char **pos) __asm__("FUN_080dda18");
-int STTS_CheckVoice(void *queue, const char *name) __asm__("FUN_080df58c");
 int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080de3f0");
 int STTS_FreeVoice(struct SttsEngine *engine, int type) __asm__("FUN_080dd1c8");
 int Svox_Init(struct DynString *dir, void *config, void **out) __asm__("FUN_080e2a38");
-int Svox_GetUsers(void *engine, int *count) __asm__("FUN_080e3754");
-int Svox_FindUsers(void *engine, struct Svox *svox, void *config, struct DynString *file, struct DynString *dir,
+int Svox_GetChannelCount(void *engine, int *count) __asm__("FUN_080e3754");
+int Player_GetVoiceState(void *engine, struct Svox *svox, void *config, struct DynString *file, struct DynString *dir,
     unsigned int *count) __asm__("FUN_080e35f8");
 
 static inline int STTS_GetUsers(struct SttsEngine *engine, int type, int *count)
@@ -19,7 +17,7 @@ static inline int STTS_GetUsers(struct SttsEngine *engine, int type, int *count)
     } else {
         switch (type) {
         case STTS_TYPE_SVOX:
-            if (Svox_GetUsers(engine->svox, count) != 0)
+            if (Svox_GetChannelCount(engine->svox, count) != 0)
                 ret = 1;
             break;
         default:
@@ -43,7 +41,7 @@ static inline int STTS_InitSvox(struct SttsEngine *engine, struct Stts *stts)
     } else if (StarRec_PAL_MutexWait(engine->mutex) != 0) {
         ret = 1;
     } else {
-        if (engine->svox == 0 && Svox_Init((struct DynString *)stts->f1112[0], stts->queue, &engine->svox) != 0)
+        if (engine->svox == 0 && Svox_Init(stts->str, stts->config, &engine->svox) != 0)
             ret = 1;
         if (StarRec_PAL_MutexSignal(engine->mutex) != 0)
             ret = 1;
@@ -70,8 +68,8 @@ static inline int STTS_SetVoice(struct SttsEngine *engine, struct Stts **stts, c
 
     if (STTS_CheckEngine(engine) != 0) {
         ret = 4;
-    } else if (STTS_CheckVoice((*stts)->queue, voice) != 0 || dynstring_init(&name) != 0
-        || SttsConfig_GetSynthesizer((*stts)->queue, name, &type) != 0 || type == -1) {
+    } else if (STTS_CheckVoice((*stts)->config, voice) != 0 || dynstring_init(&name) != 0
+        || SttsConfig_GetSynthesizer((*stts)->config, name, &type) != 0 || type == -1) {
         ret = 1;
     } else {
         if (valid)
@@ -91,9 +89,9 @@ static inline int STTS_SetVoice(struct SttsEngine *engine, struct Stts **stts, c
                 if ((*stts)->svox != 0) {
                     if (StarRec_PAL_strcmp(voice, (*stts)->voice) != 0) {
                         if (dynstring_init(&dir) != 0 || dynstring_init(&file) != 0
-                            || SttsConfig_GetBinFile((*stts)->queue, file, 0) != 0
-                            || SttsConfig_GetSvoxDir((*stts)->queue, dir, 0) != 0
-                            || Svox_FindUsers(engine->svox, (*stts)->svox, (*stts)->queue, file, dir, &count) != 0) {
+                            || SttsConfig_GetBinFile((*stts)->config, file, 0) != 0
+                            || SttsConfig_GetSvoxDir((*stts)->config, dir, 0) != 0
+                            || Player_GetVoiceState(engine->svox, (*stts)->svox, (*stts)->config, file, dir, &count) != 0) {
                             ret = 1;
                         } else if (count <= 1) {
                             if (oldType != -1 && STTS_Reset(engine, *stts) != 0)

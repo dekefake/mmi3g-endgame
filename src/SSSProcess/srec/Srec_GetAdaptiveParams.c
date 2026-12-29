@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void EncoderWbe11_1589(struct Segmenter *search, int *f4, int *f8, int *f12) __asm__("FUN_080b266c");
+void seg_GetAdaptiveParams(struct Segmenter *search, int *f4, int *f8, int *f12) __asm__("FUN_080b266c");
 int ident_get(void *ident, const char *name, int *value, int *size);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 
@@ -32,7 +32,7 @@ int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data)
             list[i] = values[i];
     }
     out->f72 = srec->noise->count;
-    EncoderWbe11_1589(srec->search, &out->f60, &out->f56, &out->f64);
+    seg_GetAdaptiveParams(srec->search, &out->f60, &out->f56, &out->f64);
     out->f68 = srec->event.count;
     out->f80 = ScoreBlock_GetF24(srec->scoreBlock);
     out->count = count;

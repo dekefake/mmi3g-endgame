@@ -192,7 +192,7 @@ void *Tts_Fill(void *dst, int value, int size) __asm__("FUN_080cd5e4");
 int Tts_ReadInt(const void *p) __asm__("FUN_080cd604");
 void TtsBuffers_FreeUnits(struct Spellm *spellm) __asm__("FUN_080cd39c");
 void TtsBuffers_Free(struct Spellm *spellm) __asm__("FUN_080d3404");
-void TtsUtil_1812(struct Spellm *spellm) __asm__("FUN_080d19f8");
+void Spellm_ClearBuffers(struct Spellm *spellm) __asm__("FUN_080d19f8");
 int WideText_Compare(const unsigned int *a, const unsigned int *b) __asm__("FUN_080d3110");
 int Utf8_Write(unsigned int c, char **out) __asm__("FUN_080cd990");
 int Utf8_Read(const char **in, unsigned int *out) __asm__("FUN_080d2340");
@@ -203,7 +203,6 @@ int Spellm_NormalizeText(struct Spellm *spellm, unsigned int **text, unsigned in
 int Spellm_UnpackLanguage(unsigned int id, int *text, int *version, int *variant) __asm__("FUN_080d2aa8");
 int Spellm_HasRule(struct Spellm *spellm, int from, int to) __asm__("FUN_080d2c70");
 int Spellm_CheckLanguage(struct Spellm *spellm, int lang, int id, int *found) __asm__("FUN_080d2cf8");
-int Spellm_SetExtraSymbols(struct Spellm *spellm, const void **symbols, int num) __asm__("FUN_080d2484");
 int Spellm_CloseStream(struct Spellm *spellm) __asm__("FUN_080d309c");
 int WideText_CompareMapped(const unsigned int *a, const unsigned int *b, int mapping) __asm__("FUN_080d3198");
 int Spellm_GrowUnits(struct Spellm *spellm, int unit, int textSize) __asm__("FUN_080d3300");

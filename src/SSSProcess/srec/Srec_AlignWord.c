@@ -3,7 +3,7 @@
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
-int StarRecTree_Build(struct Decoder *decoder, struct StarRecNet *net,
+int StarRecNet_Build(struct Decoder *decoder, struct StarRecNet *net,
                       struct SrecFeatures *features) __asm__("FUN_08102fdc");
 
 int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count,
@@ -46,7 +46,7 @@ int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int f
     error = StarRecNet_SetMaxCands(net, nlinks);
     if (!error) {
         StarRecNet_Activate(net, rule, 0);
-        error = StarRecTree_Build(phon->decoder, net, phon->features);
+        error = StarRecNet_Build(phon->decoder, net, phon->features);
     }
     if (error)
         goto done;

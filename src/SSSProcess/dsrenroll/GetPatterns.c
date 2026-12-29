@@ -5,9 +5,9 @@ int playerIsTep(const char *name) __asm__("FUN_080654d0");
 int playerIsVepFile(const char *name) __asm__("FUN_08065504");
 int playerHasVepExtension(const char *name) __asm__("FUN_0806554c");
 int playerHasTepExtension(const char *name) __asm__("FUN_080655a0");
-int SS_GetCategoryPath(void *cdispatcher, const char *key, const char *categories, int category, const char *name,
+int SS_GetCatFilePath(void *cdispatcher, const char *key, const char *categories, int category, const char *name,
                        char **path) __asm__("FUN_0806d3c0");
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_0806d624");
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSVERulePatternList_FindVERuleInList(void *list, const char *rulename, const char *pattern) __asm__("FUN_0807030c");
 void *StarRec_PAL_fopen(const char *path, const char *mode);
@@ -48,8 +48,8 @@ const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const 
             }
             return "DSR_ERROR";
         }
-        if (SS_GetCategoryPath(enroll->cdispatcher, "ve_dirname", "ve_cat_dirnames", category, pattern, &path) == 0 &&
-            SS_GetMemoPath(enroll->cdispatcher, "ve_dirname", pattern, &path) == 0) {
+        if (SS_GetCatFilePath(enroll->cdispatcher, "ve_dirname", "ve_cat_dirnames", category, pattern, &path) == 0 &&
+            SS_GetFilePath(enroll->cdispatcher, "ve_dirname", pattern, &path) == 0) {
             if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get full VE filepath", 0) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }
@@ -73,8 +73,8 @@ const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const 
             }
             return "DSR_ERROR";
         }
-        if (SS_GetCategoryPath(enroll->cdispatcher, "te_dirname", "te_cat_dirnames", category, pattern, &path) == 0 &&
-            SS_GetMemoPath(enroll->cdispatcher, "te_dirname", pattern, &path) == 0) {
+        if (SS_GetCatFilePath(enroll->cdispatcher, "te_dirname", "te_cat_dirnames", category, pattern, &path) == 0 &&
+            SS_GetFilePath(enroll->cdispatcher, "te_dirname", pattern, &path) == 0) {
             if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Unable to get full TE filepath", 0) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPatterns: SSDsr_SetErrorMsg() failed");
             }

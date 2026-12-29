@@ -13,7 +13,7 @@ int SttsConfig_GetPhonemeMapFile(struct SttsConfig *config, struct DynString *na
     } else if (dynstring_reset(name) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "pho_map", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "pho_map", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

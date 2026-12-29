@@ -8,7 +8,7 @@ int SttsConfig_GetSpeed(struct SttsConfig *config, int *value, int min, int max,
     if (config == 0 || value == 0)
         ret = 1;
     else
-        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->name, "Speed", 0, min, max, def, value);
+        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->text, "Speed", 0, min, max, def, value);
     return ret;
 }
 

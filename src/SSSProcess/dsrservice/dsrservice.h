@@ -29,25 +29,9 @@ struct DsrFrame {
     u16 type;
     u16 f2;
     void *data;
-};
-
-struct FrameParams {
-    short type;
-    short f2;
-    int f4[2];
-    int size;
-    int rate;
-};
-
-struct FrameBuffer {
-    int f0[4];
-    int size;
-    int rate;
-    int f24[3];
-    short f36;
-    short type;
-    int f40[38];
-    void *owner;
+    int f8;
+    int snr;
+    int energy;
 };
 
 struct DsrResponse {
@@ -76,7 +60,10 @@ struct SSDsr {
     int f4;
     int f8;
     int handle;
-    int f16[4];
+    int snr;
+    int energy;
+    int f24;
+    int maxResults;
     int eventValue;
     short f36;
     u16 event;
@@ -114,13 +101,13 @@ struct SSDsr {
     int closed;
     int busy;
     int training;
-    int f192;
+    int recogFinished;
     int audioState;
     int f200[2];
     int monitorWrite;
     struct DsrComponent *params;
     struct DsrGrammar *grammars;
-    void *pdb;
+    struct Pdb *pdb;
 };
 
 void internStarRec_PAL_free(void *p);
@@ -150,17 +137,17 @@ int SSDsr_SetErrorMsg(struct SSDsr *dsr, const char *prefix, const char *msg) __
 int RecogFile_Write(void *vqv, int type, void *data) __asm__("FUN_080f2750");
 int SSDsr_AbortRecog(struct SSDsr *dsr) __asm__("FUN_080e963c");
 int SSDsr_SendEvent2Router(struct SSDsr *dsr, const char *name) __asm__("FUN_080e8954");
-int SSDsr_SendClosed(struct SSDsr *dsr) __asm__("FUN_080e8a28");
-int SSDsr_SendDetected(struct SSDsr *dsr) __asm__("FUN_080e8b68");
-int SSDsr_SendConfirmed(struct SSDsr *dsr) __asm__("FUN_080e8ab4");
+int SSDsr_SendRecogClosedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8a28");
+int SSDsr_SendSpeechDetectedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8b68");
+int SSDsr_SendSpeechConfirmedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8ab4");
 int SSDsr_SetId(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080e650c");
-int FrameBuffer_SetParams(struct FrameBuffer *buffer, void *owner, struct FrameParams *params)
+int SSDSR_SetRecogFinished(struct SSDsr *dsr, int finished, struct DsrFrame *frame)
     __asm__("FUN_080e6580");
 void SSDsr_FreeList(void ***list) __asm__("FUN_080e6804");
 int SSDsr_StopAudio(struct SSDsr *dsr) __asm__("FUN_080e699c");
 int SSDsr_CallWhenIdle(struct SSDsr *dsr, int (*call)(struct SSDsr *dsr), struct SSDsr *arg) __asm__("FUN_080e6790");
 void SSDsr_RecogCallback(int handle, int type, struct DsrFrame *frame, struct SSDsr *dsr) __asm__("FUN_080e95bc");
-int SSDsr_ResultTimeout(void *timer, struct SSDsr *dsr) __asm__("FUN_080ea668");
+int SSDSR_GetRecogResultTimeout_cb(void *timer, struct SSDsr *dsr) __asm__("FUN_080ea668");
 int SSDsr_IsRecogResultActive(struct SSDsr *dsr, int *active) __asm__("FUN_080e8898");
 int DSR_GetErrorMsg(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ec914");
 int SSDsr_RegisterDSRCallbackEventChange(struct SSDsr *dsr, void *call, void *arg) __asm__("FUN_080e65b4");

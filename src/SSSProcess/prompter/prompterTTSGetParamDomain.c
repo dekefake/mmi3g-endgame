@@ -8,8 +8,6 @@ int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **val
 int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *key, int **value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
-int StarRec_DecoderMgr_GetParam(void *mgr, void *decoder, const char *name, void *value,
-                                unsigned int *size) __asm__("FUN_0809ea00");
 
 static inline int prompterSendTTSGetParamDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *value,
                                                     const char *status)
@@ -89,7 +87,7 @@ int prompterTTSGetParamDomain(void *arg, struct GCFStruct *gcf)
             } else if (inst == 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSGetParamDomain: Invalid prompt instance");
             } else {
-                if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, param, value, &size) != 0) {
+                if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, param, value, &size) != 0) {
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "prompterTTSGetParamDomain: StarRec_DecoderMgr_GetParam() failed.");
                 } else if (size == 0) {
@@ -100,7 +98,7 @@ int prompterTTSGetParamDomain(void *arg, struct GCFStruct *gcf)
                     if (value == 0) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterTTSGetParamDomain: StarRec_PAL_calloc() failed.");
-                    } else if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, param, value, &size) != 0) {
+                    } else if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, param, value, &size) != 0) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterTTSGetParamDomain: StarRec_DecoderMgr_GetParam() failed.");
                     } else {

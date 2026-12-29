@@ -15,7 +15,7 @@ char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int status, const char *text,
                                 int *ok) __asm__("FUN_080659d4");
-int SSDsr_GetStringList(void *dsr, struct GCFStruct *msg, const char *name, const char ***list) __asm__("FUN_080e6844");
+int SSDsr_GetStringListFromGCFStruct(void *dsr, struct GCFStruct *msg, const char *name, const char ***list) __asm__("FUN_080e6844");
 void SSDsr_FreeList(const char ***list) __asm__("FUN_080e6804");
 int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg) __asm__("FUN_0806ac7c");
 
@@ -236,7 +236,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
     } else if (GCFStruct_InitListFV(&tags, "pho_tag_list") != 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter pho_tag_list");
         ret = 1;
-    } else if (SSDsr_GetStringList(enroll->dsr, msg, "ortho_list", &list) != 0) {
+    } else if (SSDsr_GetStringListFromGCFStruct(enroll->dsr, msg, "ortho_list", &list) != 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not get parameter ortho_list");
         ret = 1;
     } else {

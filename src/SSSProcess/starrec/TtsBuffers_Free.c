@@ -8,6 +8,6 @@ void TtsBuffers_Free(struct TtsBuffers *buffers)
     LIST_FREE(buffers->f796);
     LIST_FREE(buffers->f784);
     LIST_FREE(buffers->f800);
-    TtsBuffers_Reset(buffers);
+    Spellm_ResetList(buffers);
 }
 

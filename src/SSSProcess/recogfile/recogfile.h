@@ -15,7 +15,7 @@ void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strchr(const char *s, int c);
 void *STRINGS_Store(const char *s);
-int SS_GetMemoPath(int id, const char *key, const char *name, char **path) __asm__("FUN_0806d624");
+int SS_GetFilePath(int id, const char *key, const char *name, char **path) __asm__("FUN_0806d624");
 int StarRec_IoFileInit(void **io, const char *path, int mode, int flags);
 int StarRec_IoFileCRCInit(void **io, const char *path, int mode, int flags);
 int StarRec_IoFileClose(void **io);

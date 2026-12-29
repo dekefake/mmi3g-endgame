@@ -15,7 +15,7 @@ int Spellm_Reset(struct Spellm *spellm, int all)
     spellm->rules.num = 0;
     spellm->f108 = 0;
     spellm->f872 = 0;
-    TtsUtil_1812(spellm);
+    Spellm_ClearBuffers(spellm);
     if (spellm->f136 != 0)
         Spellm_FreeMatches(spellm);
     if (Spellm_CloseStream(spellm) != 0)

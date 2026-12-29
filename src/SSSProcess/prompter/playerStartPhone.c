@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "player.h"
 
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int prompterAddSubdir2Filename(struct PromptInst *inst, const char *name, char **path) __asm__("FUN_08053f4c");
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second) __asm__("FUN_08061880");
@@ -145,7 +145,7 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
                                     }
                                     inst->f92 = 0;
                                 }
-                            } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
+                            } else if (SS_GetFilePath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
                                 ret = 4;
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "prompt: playerStartPhone(), SS_GetPromptPath() subdir failed");
@@ -156,7 +156,7 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
                                     }
                                     inst->f92 = 0;
                                 }
-                            } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
+                            } else if (SS_GetFilePath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
                                 ret = 4;
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "prompt: playerStartPhone(), SS_GetPromptPath() failed");

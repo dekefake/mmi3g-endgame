@@ -1,3 +1,5 @@
+#include "../codecmgr/decodermgr.h"
+
 struct DecoderMgr;
 
 enum fdStatus { FD_ERROR, FD_FIRST_BLOCK, FD_BLOCK, FD_LAST_BLOCK };
@@ -56,18 +58,6 @@ int fileDecoderReleaseSampleBlock(struct fileDecoder *fd) __asm__("FUN_080fbad0"
 int fileDecoderGetSampleBlock(void *handle, struct fdSampleBlock *sbd) __asm__("FUN_080fbc5c");
 
 void uarError(void *cdispatcher, int level, const char *msg, const char *file, int line) __asm__("FUN_0809e534");
-int StarRec_DecoderMgr_Init(struct DecoderMgr **mgr) __asm__("FUN_0809e694");
-unsigned int StarRec_DecoderMgr_Register(struct DecoderMgr *mgr, const char *name, const void *ops, void *param)
-    __asm__("FUN_0809e714");
-int StarRec_DecoderMgr_Prepare(struct DecoderMgr *mgr, const char *name, void *io,
-                               void (*cb)(void *pUdCtrlCb, void *iOHandle, unsigned int msg), void *cbData)
-    __asm__("FUN_0809e800");
-int StarRec_DecoderMgr_Decode(struct DecoderMgr *mgr, const char *name, void *io) __asm__("FUN_0809e850");
-int StarRec_DecoderMgr_ReadHeader(struct DecoderMgr *mgr, const char *name) __asm__("FUN_0809e898");
-int StarRec_DecoderMgr_SetDest(struct DecoderMgr *mgr, const char *name, void *io) __asm__("FUN_0809e8d8");
-int StarRec_DecoderMgr_Abort(struct DecoderMgr *mgr, const char *name) __asm__("FUN_0809e920");
-int StarRec_DecoderMgr_Finish(struct DecoderMgr *mgr, const char *name) __asm__("FUN_0809e960");
-int StarRec_DecoderMgr_DeInit(struct DecoderMgr **mgr) __asm__("FUN_0809ea68");
 
 void *internStarRec_PAL_malloc(unsigned int size);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);

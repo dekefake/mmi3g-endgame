@@ -6,7 +6,7 @@ int GCFParse_FreeGCFStruct(void *parser, struct GcfMessage *gcf);
 int SAM_Reset(int sam);
 int sss_read(void *connection, char *data, int size, int *total);
 int sss_close(void *connection);
-int ExportChannel_RegisterRemote(struct Chan *chan) __asm__("FUN_080e4114");
+int sExport_Register_Remote(struct Chan *chan) __asm__("FUN_080e4114");
 int ExportRemoteReadThread(struct Chan *chan) __asm__("FUN_080e4920");
 
 static inline int ExportChannel_ResizeRemoteMsgBuff(struct Chan *chan)
@@ -66,7 +66,7 @@ int ExportRemoteReadThread(struct Chan *chan)
                                 if (sss_close(chan->connection) != 0)
                                     chan->connection = 0;
                             }
-                            fail = ExportChannel_Connect(chan, 3, 10);
+                            fail = sExport_Connect(chan, 3, 10);
                             if (fail != 0) {
                                 if (fail == 4) {
                                     ExportChannel_SendInfo2Router(chan,
@@ -78,12 +78,12 @@ int ExportRemoteReadThread(struct Chan *chan)
                                 }
                             } else {
                                 ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
-                                if (ExportChannel_RegisterRemote(chan) != 0) {
+                                if (sExport_Register_Remote(chan) != 0) {
                                     ExportChannel_Send(chan,
                                         "ExportRemoteReadThread(): sExport_Register_Remote() failed.");
-                                    fail = ExportChannel_RegisterLocal(chan);
+                                    fail = sExport_Register_Local(chan);
                                 } else {
-                                    fail = ExportChannel_RegisterLocal(chan);
+                                    fail = sExport_Register_Local(chan);
                                 }
                                 if (fail != 0)
                                     ExportChannel_Send(chan,

@@ -84,7 +84,7 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
             } else {
                 inst->userlevel = 0;
                 inst->params = comp->params;
-                inst->f16 = (int)comp->decoders;
+                inst->decoders = comp->decoders;
                 inst->f260 = 1;
                 StarRec_PAL_srand(0);
                 if (CDispatcher_GetSvcCompHandle(comp->cdispatcher, comp->params->f8, &inst->veRules) != 0) {

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-int SAIPSrcData_Init(struct SAIPSrcData **out, int channelNo, int f24, void *cc)
+int SAIPSrcData_Init(struct SAIPSrcData **out, int no, int f24, void *cc)
 {
     int ret = 1;
     struct SAIPSrcData *src;
@@ -15,11 +15,11 @@ int SAIPSrcData_Init(struct SAIPSrcData **out, int channelNo, int f24, void *cc)
         if (src == 0) {
             ret = 2;
         } else {
-            src->f4 = 0;
+            src->channelNo = 0;
             src->f8 = 0;
             src->next = 0;
-            src->cc = 0;
-            src->channelNo = channelNo;
+            src->ccChannel = 0;
+            src->no = no;
             src->f24 = f24;
             src->f20 = 0;
         }

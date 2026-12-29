@@ -5,11 +5,11 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strncpy(char *to, const char *from, unsigned int size);
 void internStarRec_PAL_free(void *data);
-void TtsTab_1598(struct Segmenter *search, int value) __asm__("FUN_080b272a");
-void TtsTab_SetF52(struct Segmenter *search, int value) __asm__("FUN_080b26d8");
-void TtsTab_1595(struct Segmenter *search, int value) __asm__("FUN_080b26e8");
-void TtsTab_1596(struct Segmenter *search, int value) __asm__("FUN_080b26fc");
-void TtsTab_SetF48(struct Segmenter *search, int value) __asm__("FUN_080b26c8");
+void seg_SetF112(struct Segmenter *search, int value) __asm__("FUN_080b272a");
+void seg_SetMaxSpeech(struct Segmenter *search, int value) __asm__("FUN_080b26d8");
+void seg_SetInitialTimeout(struct Segmenter *search, int value) __asm__("FUN_080b26e8");
+void seg_SetF160(struct Segmenter *search, int value) __asm__("FUN_080b26fc");
+void seg_SetMinSpeech(struct Segmenter *search, int value) __asm__("FUN_080b26c8");
 
 int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, int trainingTime, int store,
                int maxTime, int timeout, int adapt, int f532, int f536, int f540, int skip, int f1196, int wildcard, int f1596)
@@ -44,13 +44,13 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     srec->initialTimeout = timeout / 10;
     seg_ResetUtterance(search);
     if (!session->hasReference)
-        TtsTab_1598(search, 1);
+        seg_SetF112(search, 1);
     else
-        TtsTab_1598(search, 2);
+        seg_SetF112(search, 2);
     seg_SetWordPause(search, wordPause / 10);
-    TtsTab_SetF52(search, srec->maxUtteranceLen);
-    TtsTab_1595(search, srec->initialTimeout);
-    TtsTab_1596(search, f1596);
+    seg_SetMaxSpeech(search, srec->maxUtteranceLen);
+    seg_SetInitialTimeout(search, srec->initialTimeout);
+    seg_SetF160(search, f1596);
     srec->recordUtterance = store;
     srec->stored = 0;
     srec->nsamples = 0;
@@ -131,7 +131,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
             srec->phon = 0;
             return error;
         }
-        TtsTab_SetF48(srec->search, nframes);
+        seg_SetMinSpeech(srec->search, nframes);
     }
     error = Srec_ResetPhon(phon, mode);
     if (error)

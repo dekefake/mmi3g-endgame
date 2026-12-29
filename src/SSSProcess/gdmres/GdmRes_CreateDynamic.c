@@ -2,7 +2,7 @@
 #include "gdmres.h"
 
 int GdmRes_CreateStatic(struct GdmRes **res, const void *data) __asm__("FUN_080a83e4");
-int GdmRes_Free(struct GdmRes *res) __asm__("FUN_080a8278");
+int GdmRes_Destroy(struct GdmRes *res) __asm__("FUN_080a8278");
 int GdmRes_CreateDynamic(struct GdmRes **res, const void *data) __asm__("FUN_080a5070");
 
 int GdmRes_CreateDynamic(struct GdmRes **res, const void *data)
@@ -11,7 +11,7 @@ int GdmRes_CreateDynamic(struct GdmRes **res, const void *data)
 
     if (ret == 0 && res != 0) {
         if ((*res)->startEvent == -1) {
-            GdmRes_Free(*res);
+            GdmRes_Destroy(*res);
             return 4;
         }
         (*res)->runState = 1;

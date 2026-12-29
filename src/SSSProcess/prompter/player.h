@@ -1,8 +1,8 @@
 #include "prompter.h"
 
 struct PlayDec {
-    void *decoderMgr;
-    char *f4;
+    struct DecoderMgr *decoderMgr;
+    const char *decoder;
     void *aoWindowSema;
     void *fragmentSema;
     struct PromptChannel *channel;

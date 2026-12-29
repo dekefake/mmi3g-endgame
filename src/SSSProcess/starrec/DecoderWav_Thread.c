@@ -30,7 +30,6 @@ int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int StarRec_SRC_Write_close(void **src);
 int StarRec_SRC_Write_process(void *src, const short *samples, unsigned int count, unsigned int *produced);
 int StarRec_SRC_Write_getData(void *src, short *samples, unsigned int count, unsigned int *frames);
-int DecoderWav_FireCallback(struct DecoderWav *codec, void **msg, int event) __asm__("FUN_0809ef98");
 void *DecoderWav_Thread(void *arg) __asm__("FUN_0809f110");
 
 #define SWAP_SHORT(x) \

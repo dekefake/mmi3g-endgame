@@ -220,7 +220,7 @@ static inline int fdMgrInitalize(struct fileDecoder *const fd, struct fdDecoderD
     } else {
         while (run == 1 && fd->decoderList[i].name != 0) {
             if (dd->decoder == fd->decoderList[i].name) {
-                switch (StarRec_DecoderMgr_Register(dd->mgr, dd->decoder, fd->decoderList[i].ops,
+                switch (StarRec_DecoderMgr_Add(dd->mgr, dd->decoder, fd->decoderList[i].ops,
                                                     fd->decoderList[i].param)) {
                 case 0:
  break;

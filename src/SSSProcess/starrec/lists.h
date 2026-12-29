@@ -45,7 +45,7 @@ double StarRec_PAL_exp(double x);
 void bitarray_set(void *bits, int index);
 void mempool_clear(void *pool);
 void mempool_freepool(void *pool);
-void TtsBuffers_Reset(struct TtsBuffers *buffers) __asm__("FUN_080d32d4");
+void Spellm_ResetList(struct TtsBuffers *buffers) __asm__("FUN_080d32d4");
 int Utf8_Read(u8 **text, int *code) __asm__("FUN_080d2340");
 extern const long long tts_memSize;
 float ExpFloat(float x) __asm__("FUN_0810e800");

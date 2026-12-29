@@ -92,13 +92,17 @@ int StarRec_PAL_fflush(void *file);
 void *memset(void *p, int c, unsigned int size);
 
 int StarRecPhone_IsClass(short code, short cls) __asm__("FUN_08100bbc");
-int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messageSize, int old, int len, const char *names,
+int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messageSize, int old, int len,
+    const char *names,
     int nameSize, int *nlangs) __asm__("FUN_081067b8");
 void LexFind_LoadNext(struct LexFind *find) __asm__("FUN_08107110");
-int LexFind_Read(struct LexFind *find, void **a, void **out, unsigned short *b, unsigned short *c) __asm__("FUN_08107324");
-int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c, void *d, int compound)
+int LexFind_Read(struct LexFind *find, void **a, void **out, unsigned short *b,
+    unsigned short *c) __asm__("FUN_08107324");
+int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c,
+    void *d, int compound)
     __asm__("FUN_081075f8");
-int LexFind_GetText(struct LexFind *find, const char *text, int *found, unsigned short *left, unsigned short *right, int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
+int LexFind_GetText(struct LexFind *find, const char *text, int *found, unsigned short *left, unsigned short *right,
+    int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
 extern int lexFind_cryptoReady;
 void CRYPTO_InitData(void);
 void CRYPTO_EnCodeString(const void *src, void *dst);
@@ -122,7 +126,8 @@ int LexFind_HasNext(struct LexFind *find, int *more) __asm__("FUN_081070d8");
 void LexFind_SkipToMatch(struct LexFind *find) __asm__("FUN_08107208");
 int LexFind_Start(struct LexFind *find, unsigned short left, unsigned short right) __asm__("FUN_081072a8");
 int LexFind_Peek(struct LexFind *find, void *a, void **out, void *b, void *c) __asm__("FUN_08107554");
-int Lex_Get(struct LexFind *find, const unsigned short *word, int len, void *a, void *b, void *c, int compound) __asm__("FUN_081077fc");
+int Lex_Get(struct LexFind *find, const unsigned short *word, int len, void *a, void *b, void *c,
+    int compound) __asm__("FUN_081077fc");
 int LexFind_Next(struct LexFind *find, void *a, void **out, void *b, void *c) __asm__("FUN_0810782c");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
 int DynBuf_AddItem(void **data, int *size, int *count, int itemSize, int step, const char *caller)

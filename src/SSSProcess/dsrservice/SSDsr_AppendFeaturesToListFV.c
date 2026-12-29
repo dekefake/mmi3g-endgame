@@ -57,7 +57,7 @@ static __inline__ int checkIdent(unsigned char *ident, int *invalid)
     return ret;
 }
 
-static __inline__ int replaceInFeatureName(struct SSDsr *dsr, unsigned char *name)
+static __inline__ int SSDsr_ReplaceInFeatureNameInvalidChars(struct SSDsr *dsr, unsigned char *name)
 {
     int i = 0;
     unsigned char *p = name;
@@ -81,7 +81,7 @@ static __inline__ int replaceInFeatureName(struct SSDsr *dsr, unsigned char *nam
     return ret;
 }
 
-static __inline__ int replaceInIdent(struct SSDsr *dsr, unsigned char *ident)
+static __inline__ int SSDsr_ReplaceInIdentInvalidChars(struct SSDsr *dsr, unsigned char *ident)
 {
     int ret = 0;
     unsigned char *p = ident;
@@ -140,7 +140,7 @@ int SSDsr_AppendFeaturesToListFV(struct DsrFeature *feature, void *list, struct 
                             ret = DSR_ERROR;
                         else if (StarRec_PAL_strcpy(nameCopy, item->name) == 0)
                             ret = DSR_ERROR;
-                        else if (replaceInFeatureName(dsr, nameCopy) != 0)
+                        else if (SSDsr_ReplaceInFeatureNameInvalidChars(dsr, nameCopy) != 0)
                             ret = DSR_ERROR;
                         else
                             name = nameCopy;
@@ -173,7 +173,7 @@ int SSDsr_AppendFeaturesToListFV(struct DsrFeature *feature, void *list, struct 
                                             } else if (StarRec_PAL_strcpy(identCopy, *values) == 0) {
                                                 ret = DSR_ERROR;
                                                 i = item->count;
-                                            } else if (replaceInIdent(dsr, identCopy) != 0) {
+                                            } else if (SSDsr_ReplaceInIdentInvalidChars(dsr, identCopy) != 0) {
                                                 ret = DSR_ERROR;
                                                 i = item->count;
                                             } else {

@@ -289,7 +289,7 @@ int sRecorder_RecordingPrepare(struct sRecorder *rec)
                 "sss/SW/memorecorder/recorder.c", 9716, 1, 1);
         } else {
             if (rec->inputChName != 0) {
-                if (AmxSvcComp_SetMatrixNodeByName(rec->matrix, rec->inputChName, "Recorder", 0) != 0) {
+                if (AmxSvcComp_SetMatrixNode(rec->matrix, rec->inputChName, "Recorder", 0) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_RecordingPrepare(): AmxSvcComp_SetMatrixNodeByName() failed.",
                         "sss/SW/memorecorder/recorder.c", 9731, 1, 1);
@@ -353,7 +353,7 @@ int sRecorder_RecordingAbort(struct sRecorder *rec)
                 }
             }
             if (ret == 0 && rec->inputChName != 0 && rec->matrixNodeSet == 1) {
-                if (AmxSvcComp_SetMatrixNodeByName(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
+                if (AmxSvcComp_SetMatrixNode(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_RecordingAbort(): AmxSvcComp_SetMatrixNodeByName() failed.",
                         "sss/SW/memorecorder/recorder.c", 9282, 1, 1);

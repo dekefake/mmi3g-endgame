@@ -1,47 +1,26 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "prompter.h"
 
-struct DecoderDef { const char *name; int init; int deinit; };
-struct Params { const char *name; const char *svc; int f8[3]; struct DecoderDef *decoders; };
-struct Comp {
-    void *cdispatcher; void *decoderMgr; char *ttsDecoder; void *svcComp; int f16; void *decoders; void *instances;
-    int sendInfo; int blockSize; int sampleRate; int windowSize; int abortByMode; struct Params *params;
-};
 struct DecoderNames { const char *names[4]; };
 struct TtsNames { const char *names[2]; };
-struct Inst { int f0[6]; void *domains; int f28[20]; const char *domain; int f112; const char *decoder; int f120[35]; int f260; };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void *internStarRec_PAL_malloc(unsigned int n);
-void internStarRec_PAL_free(void *p);
-int StarRec_PAL_strlen(const char *s);
-int StarRec_PAL_strcmp(const char *a, const char *b);
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
-int CDispatcher_SendError2Router(void *c, const char *m);
-int CDispatcher_SendInfo2Router(void *c, const char *m);
 int CDispatcher_GetSvcCompHandle(void *c, const char *name, void **h);
 int ConfigMgr_GetValueStringElem(void *mgr, const char *prefix, const char *key, int elem, const char **value, int *len);
 int ConfigMgr_GetValueStringDef(void *mgr, const char *prefix, const char *key, const char *def, const char **value, int *len);
 int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *prefix, const char *key, int elem, int min, int max, int def,
     int *value);
-int StarRec_DecoderMgr_Init(void **m) __asm__("FUN_0809e694");
-int StarRec_DecoderMgr_Register(void *m, const char *name, int init, int deinit) __asm__("FUN_0809e714");
-int DecMgr_GetParam(void *m, const char *name, const char *key, const char *value) __asm__("FUN_0809e9a0");
 int StarRec_LL_init(void **l);
 int StarRec_LL_addLast(void *l, void *d);
-int StarRec_LL_isEmpty(void *l, int *e);
-int StarRec_LL_getFirst(void *l, void *d);
-int StarRec_LL_getNext(void *l, void *d);
-int StarRec_DynArray_GetSize(void *a, int *n);
-int StarRec_DynArray_Get(void *a, int i, void *d);
 int itostr(int v, char **s);
-int prompterSendInfo(struct Inst *i, const char *m, const char *n) __asm__("FUN_080548b8");
-int prompterSetPromptInstancesInComp(struct Comp *c, void *cfg) __asm__("FUN_080587d8");
-int prompterRegisterCallbacks(struct Comp *c, void *cfg) __asm__("FUN_08054ee0");
-int prompterDeInit(struct Comp **c) __asm__("FUN_08056c64");
-int prompterInit(struct Comp **pcomp, void *cdispatcher, void *configMgr, struct Params *params) __asm__("FUN_0805963c");
+int prompterSendInfo(struct PromptInst *i, const char *m, const char *n) __asm__("FUN_080548b8");
+int prompterSetPromptInstancesInComp(struct PromptComp *c, void *cfg) __asm__("FUN_080587d8");
+int prompterRegisterCallbacks(struct PromptComp *c, void *cfg) __asm__("FUN_08054ee0");
+int prompterDeInit(struct PromptComp **c) __asm__("FUN_08056c64");
+int prompterInit(struct PromptComp **pcomp, void *cdispatcher, void *configMgr, struct PrompterParams *params) __asm__("FUN_0805963c");
 #define ERR(m) CDispatcher_SendError2Router(comp->cdispatcher, m)
 
-static inline int prompterCheckDecoderConfiguration(struct Comp *const comp, void *const configMgr)
+static inline int prompterCheckDecoderConfiguration(struct PromptComp *const comp, void *const configMgr)
 {
     const char *value = 0;
     int elem = 0;
@@ -59,7 +38,7 @@ static inline int prompterCheckDecoderConfiguration(struct Comp *const comp, voi
     } else if (comp->params == 0) {
         ERR("prompterCheckDecoderConfiguration: Invalid parameter pPromCompHdl->pPrompterCompParams !");
         ret = 6;
-    } else if (comp->params->name == 0) {
+    } else if (comp->params->svcName == 0) {
         ERR("prompterCheckDecoderConfiguration: Invalid parameter pPromCompHdl->pPrompterCompParams->svcName !");
         ret = 6;
     } else if (configMgr == 0) {
@@ -76,7 +55,7 @@ static inline int prompterCheckDecoderConfiguration(struct Comp *const comp, voi
         do {
             len = 0;
             empty = 0;
-            err = ConfigMgr_GetValueStringElem(configMgr, comp->params->name, "Prompter_Decoder", elem, &value, &len);
+            err = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, "Prompter_Decoder", elem, &value, &len);
             switch (err) {
             case 0:
                 if (value != 0) {
@@ -151,7 +130,7 @@ static inline int prompterCheckDecoderConfiguration(struct Comp *const comp, voi
         } while (err == 0);
         len = 0;
         j = 0;
-        err = ConfigMgr_GetValueStringElem(configMgr, comp->params->name, "Prompter_TTS", 0, &value, &len);
+        err = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, "Prompter_TTS", 0, &value, &len);
         switch (err) {
         case 0:
             if (value != 0) {
@@ -220,11 +199,11 @@ static inline int prompterCheckDecoderConfiguration(struct Comp *const comp, voi
     return ret;
 }
 
-static inline int prompterPrepareDecoding(struct Comp *const comp, void *configMgr)
+static inline int prompterPrepareDecoding(struct PromptComp *const comp, void *configMgr)
 {
     int isDefault;
     const char *section = 0;
-    struct Inst *inst = 0;
+    struct PromptInst *inst = 0;
     const char **domain = 0;
     void *rate = 0;
     char *name = 0;
@@ -260,7 +239,7 @@ static inline int prompterPrepareDecoding(struct Comp *const comp, void *configM
         } else if (inst == 0) {
             ERR("prompterPrepareDecoding: No prompter instance found");
             ret = 9;
-        } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->name, "Prompter_NoTTSLoadImplied", 0, 0, 1,
+        } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, "Prompter_NoTTSLoadImplied", 0, 0, 1,
             0, &noTts) != 0) {
             ERR("prompterPrepareDecoding: ConfigMgr_GetValueIntegerElemDef() PROMPTER_KEY_NO_TTS_LOAD_IMPL failed");
             ret = 9;
@@ -285,7 +264,7 @@ static inline int prompterPrepareDecoding(struct Comp *const comp, void *configM
                     ret = 9;
                     inst = 0;
                 } else {
-                    inst->domain = *domain;
+                    inst->ttsDecoder = *domain;
                     name = comp->ttsDecoder;
                     inst->decoder = name;
                     while (name != 0) {
@@ -295,30 +274,30 @@ static inline int prompterPrepareDecoding(struct Comp *const comp, void *configM
                                     if (inst->f260 == 1) {
                                         if (StarRec_PAL_strcmp(comp->ttsDecoder, name) == 0) {
                                             isDefault = 1;
-                                            name = (char *)inst->domain;
+                                            name = (char *)inst->ttsDecoder;
                                         }
                                     } else {
-                                        name = (char *)inst->domain;
+                                        name = (char *)inst->ttsDecoder;
                                         isDefault = 1;
                                     }
                                 }
-                                err = StarRec_DecoderMgr_Register(comp->decoderMgr, name, comp->params->decoders[i].init,
-                                    comp->params->decoders[i].deinit);
+                                err = StarRec_DecoderMgr_Add(comp->decoderMgr, name, comp->params->decoders[i].ops,
+                                    comp->params->decoders[i].config);
                                 if (err == 0) {
-                                    if (DecMgr_GetParam(comp->decoderMgr, name, "OutputSampleRateID", rate) != 0) {
+                                    if (StarRec_DecoderMgr_SetParam(comp->decoderMgr, name, "OutputSampleRateID", rate) != 0) {
                                         if ((found = prompterSendInfo(inst,
                                             "prompterPrepareDecoding: Can not set output sample rate in decoder ",
                                             name)) != 1)
                                             CDispatcher_SendInfo2Router(comp->cdispatcher,
                                                 "prompterPrepareDecoding: Can not set output sample rate in decoder !");
                                     }
-                                    if (StarRec_PAL_strcmp(inst->domain, name) == 0 && noTts == 0) {
-                                        if (ConfigMgr_GetValueStringDef(configMgr, comp->params->name,
+                                    if (StarRec_PAL_strcmp(inst->ttsDecoder, name) == 0 && noTts == 0) {
+                                        if (ConfigMgr_GetValueStringDef(configMgr, comp->params->svcName,
                                             "Prompter_TTSSectionName", "default", &section,
                                                 &sectionLen) != 0)
                                             ERR("prompterPrepareDecoding: ConfigMgr_GetValueStringDef() failed");
                                         if (section != 0)
-                                            err = DecMgr_GetParam(comp->decoderMgr, name, "VoiceID", section);
+                                            err = StarRec_DecoderMgr_SetParam(comp->decoderMgr, name, "VoiceID", section);
                                         else
                                             err = 1;
                                     }
@@ -410,11 +389,11 @@ static inline int prompterPrepareDecoding(struct Comp *const comp, void *configM
 }
 
 #define FAIL(m) do { CDispatcher_SendError2Router(cdispatcher, m); ret = 1; } while (0)
-#define KEY(k, lo, hi, def, f) ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->name, k, 0, lo, hi, def, &comp->f) != 0
+#define KEY(k, lo, hi, def, f) ConfigMgr_GetValueIntegerElemDef(configMgr, comp->params->svcName, k, 0, lo, hi, def, &comp->f) != 0
 
-int prompterInit(struct Comp **pcomp, void *cdispatcher, void *configMgr, struct Params *params)
+int prompterInit(struct PromptComp **pcomp, void *cdispatcher, void *configMgr, struct PrompterParams *params)
 {
-    struct Comp *comp = 0;
+    struct PromptComp *comp = 0;
     int ret = 0;
 
     if (pcomp == 0) {
@@ -439,17 +418,17 @@ int prompterInit(struct Comp **pcomp, void *cdispatcher, void *configMgr, struct
             comp->decoders = 0;
             comp->decoderMgr = 0;
             comp->instances = 0;
-            comp->f16 = 0;
+            comp->systemcalls = 0;
             comp->blockSize = 0;
             comp->sampleRate = 0;
-            comp->windowSize = 0;
+            comp->aoWindows = 0;
             comp->abortByMode = 0;
             comp->sendInfo = 0;
-            if (CDispatcher_GetSvcCompHandle(cdispatcher, params->svc, &comp->svcComp) != 0)
+            if (CDispatcher_GetSvcCompHandle(cdispatcher, params->f4, &comp->svcComp) != 0)
                 FAIL("prompterInit: CDispatcher_GetSvcCompHandle() failed");
             else if (KEY("Prompter_AbortPromptByModeSwitch", 0, 1, 0, abortByMode))
                 FAIL("prompterInit: ConfigMgr_GetValueIntegerElemDef() PROMPTER_ABRT_PROMPT_BY_AMX_MODESWITCH failed");
-            else if (KEY("Prompter_WindowingSize", 1, 100, 10, windowSize))
+            else if (KEY("Prompter_WindowingSize", 1, 100, 10, aoWindows))
                 FAIL("prompterInit: ConfigMgr_GetValueIntegerElemDef() PROMPTER_WINDOWING_SIZE failed");
             else if (KEY("Prompter_SampleRate", 5000, 49152, 11025, sampleRate))
                 FAIL("prompterInit: ConfigMgr_GetValueIntegerElemDef() PROMPTER_SAMPLE_RATE failed");

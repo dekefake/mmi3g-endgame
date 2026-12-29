@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
+#include "../codecmgr/decodermgr.h"
 
 int StarRec_IoTell(void *io, int *pos);
 int SVOX_PutDecoderSamples(void *engine, void *channel, void *samples, int count);
-int SAIPSrc_Decode(int src, int decoder, void *io) __asm__("FUN_0809e8d8");
-void Stts_DecoderCallback(struct Stts *handle, void *io, int event) __asm__("FUN_080e175c");
+void Stts_DecoderCallback(void *arg, void *io, unsigned int event) __asm__("FUN_080e175c");
 
-void Stts_DecoderCallback(struct Stts *handle, void *io, int event)
+void Stts_DecoderCallback(void *arg, void *io, unsigned int event)
 {
     struct Stts *stts;
     struct Svox *svox = 0;
@@ -18,9 +18,9 @@ void Stts_DecoderCallback(struct Stts *handle, void *io, int event)
 
     buf = 0; next = 0; size = 0;
 
-    if (handle == 0 || io == 0)
+    if (arg == 0 || io == 0)
         return;
-    stts = handle;
+    stts = arg;
     svox = stts->svox;
     switch (event) {
     case 0:
@@ -35,8 +35,8 @@ void Stts_DecoderCallback(struct Stts *handle, void *io, int event)
                 SVOX_PutDecoderSamples(svox->engine, svox->channel, buf, size / 2);
         }
         if (StarRec_IoMemClose(&output) != 0
-            || SttsIo_Create(&buf, &next, stts->f1112[3], stts->f1112[3], 1) != 0
-            || SAIPSrc_Decode(stts->f1112[1], stts->f1112[2], next) != 0)
+            || SttsIo_Create(&buf, &next, stts->blockSize, stts->blockSize, 1) != 0
+            || StarRec_DecoderMgr_SetDest(stts->decoderMgr, stts->decoderName, next) != 0)
             ret = 1;
         if (ret)
             STTS_StartOutput(stts);

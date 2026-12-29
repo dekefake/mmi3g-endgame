@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "../audiomatrix.h"
+#include "audiomatrix.h"
 
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *d, const char *s);

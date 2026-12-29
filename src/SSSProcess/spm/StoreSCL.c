@@ -34,7 +34,7 @@ int StarRecSML_GetColumnSubentriesByIndex(void *sml, const char *name, int colum
 int Spellm_BiCompressFinish(void *spellm, char **data, int *size, int mode, int flags,
                             int stored) __asm__("FUN_080cda00");
 int Spellm_BiCompressScripts(void *spellm, const char **scripts, int count) __asm__("FUN_080d2484");
-int Spellm_Abort(void *spellm) __asm__("FUN_080d35fc");
+int Spellm_MatchReset(void *spellm) __asm__("FUN_080d35fc");
 int Spellm_BiCompressEntry(void *spellm, const char *entry, int flags, const void *data,
                            int size) __asm__("FUN_080d4250");
 int Spellm_SetParam(void *spellm, int param, int index, int value) __asm__("FUN_080d45d0");
@@ -757,7 +757,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
             if (conv->abort == 1) {
                 conv->state = 3;
                 conv->error = 1;
-                Spellm_Abort(conv->spellm);
+                Spellm_MatchReset(conv->spellm);
             } else {
                 more = 1;
                 do {
@@ -795,7 +795,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
                 if (err == 10) {
                     conv->state = 3;
                     conv->error = 1;
-                    Spellm_Abort(conv->spellm);
+                    Spellm_MatchReset(conv->spellm);
                 } else {
                     CDispatcher_SendError2Router(conv->cdispatcher, "CreateDBIDSCL(): Spellm_BiCompressFinish() failed.");
                     ret = 0;
@@ -811,7 +811,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
     }
     if (ret == 0 && conv != 0) {
         if (conv->spellm != 0)
-            Spellm_Abort(conv->spellm);
+            Spellm_MatchReset(conv->spellm);
     }
     if (buf != 0)
         internStarRec_PAL_free(buf);
@@ -894,7 +894,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
             if (conv->abort == 1) {
                 conv->state = 3;
                 conv->error = 1;
-                Spellm_Abort(conv->spellm);
+                Spellm_MatchReset(conv->spellm);
             } else {
                 more = 1;
                 while (line != 1) {
@@ -928,7 +928,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
                 if (err == 10) {
                     conv->state = 3;
                     conv->error = 1;
-                    Spellm_Abort(conv->spellm);
+                    Spellm_MatchReset(conv->spellm);
                 } else {
                     CDispatcher_SendError2Router(conv->cdispatcher, "CreateSCL(): Spellm_BiCompressFinish() failed.");
                     ret = 0;
@@ -944,7 +944,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
     }
     if (ret == 0 && conv != 0) {
         if (conv->spellm != 0)
-            Spellm_Abort(conv->spellm);
+            Spellm_MatchReset(conv->spellm);
     }
     return ret;
 }
