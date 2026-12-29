@@ -268,6 +268,7 @@
 807a1434 mpeg2dec_create
 807a1618 mpeg2dec_delete
 807a1800 mpeg2dec_process
+807a3874 dts_read_info
 807a43a0 wmadec_init
 807a44f0 wmadec_exit
 807a455c wmadec_setup
@@ -300,9 +301,12 @@
 807a8fcc ac3dec_swap_bytes
 807a90a4 ac3dec_exit
 807a9104 ac3dec_init
+807a9260 dts_init
 807a942c fn_807a942c
+807a95ec dts_alloc
 807a9774 fn_807a9774
 807a97c4 fn_807a97c4
+807aa7e4 fn_807aa7e4
 807aaa80 testdec_init
 807aab08 testdec_exit
 807aab54 testdec_message_handler
@@ -384,6 +388,7 @@
 807b6018 dtsadec_create
 807b624c dtsadec_delete
 807b639c dtsadec_process
+807b6ab0 dts_channel_layout
 807b6ec0 divxvdec_init
 807b7038 divxvdec_exit
 807b7094 divxvdec_setup
@@ -591,6 +596,7 @@
 807d0420 mpeg2_alg_control
 807d05c0 MCBSP_reset
 807d0760 aac_alg_alloc
+807d0900 fn_807d0900
 807d0aa0 _pproc_fge
 807d0c40 fn_807d0c40
 807d0de0 DAT_copy2d
