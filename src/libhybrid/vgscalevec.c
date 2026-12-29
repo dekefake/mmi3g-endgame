@@ -53,14 +53,15 @@ int vgiFixedBatch(VGIVec *dst, const VGIVec *src, int count, int bits, int limit
 {
     unsigned o = 0;
     unsigned v;
-    register int n __asm__("r7");
+    int n;
     int e, i, k;
 
     for (i = count - 1; i >= 0; i--) {
         int x = src[i].x;
         int y = src[i].y;
 
-        n = (x >> 31) ^ x;
+        n = x >> 31;
+        n ^= x;
         n |= (y >> 31) ^ y;
         o |= n;
     }

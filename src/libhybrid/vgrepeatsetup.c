@@ -129,18 +129,17 @@ static __inline__ int vgiWideShift(int k, unsigned low, int high)
 
 static __inline__ int vgiWideShiftFirst(int k, unsigned low, int high)
 {
-    register unsigned r __asm__("r2");
     int m;
 
     m = (k > 31) - 1;
-    r = (low & ~m) | (high & m);
+    high = (low & ~m) | (high & m);
     low >>= 1;
     low &= m;
-    r <<= k;
+    high <<= k;
     k ^= 31;
     low >>= k;
-    r |= low;
-    return r;
+    high |= low;
+    return high;
 }
 
 void vgiRepeatSpanSetup(VGIRepeatMatrix *st, void *user, VGITexelPaint *paint, VGITexelSpan *s, int y, int x, int count, int row, VGIImage *image, const int *m)

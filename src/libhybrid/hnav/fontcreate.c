@@ -10,7 +10,7 @@ static __inline__ int hwgMin(int a, int b)
 
 void HWGFont_destroy(HWGFont *f);
 
-HWGFont *HWGFont_create(HWGContextImpl *c, const jchar *name, int n, int style, int size0)
+HWGFont *HWGFont_create(HWGContextImpl *c, const jchar *name, int n, int style, const int size0)
 {
     int size = size0;
     void *ctx = c->ctx;
@@ -65,7 +65,6 @@ HWGFont *HWGFont_create(HWGContextImpl *c, const jchar *name, int n, int style, 
             return 0;
         }
     }
-    __asm__ ("" : : "r" (name));
     memset(f->pages.slots, 0, f->pages.n * 4);
     hgFontSetSize(f->face, size);
     hgFontGetMetrics(f->face, &f->ascent);

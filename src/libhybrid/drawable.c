@@ -224,14 +224,12 @@ static __inline__ float hwgClamp(float a, float lo, float hi)
 static __inline__ void hwgSetOpacity(HWGDrawable *d, float a)
 {
     d->opacity = hwgClamp(a, 0.0f, 1.0f);
-    d->flags |= 0x100;
+    hwgSetFlag(d, 0x100, 1);
 }
 
 void HWGDrawable_setOpacity(HWGDrawable *d, float a)
 {
-    register HWGDrawable *e __asm__("r3") = d;
-
-    hwgSetOpacity(e, a);
+    hwgSetOpacity(d, a);
 }
 
 float HWGDrawable_getOpacity(HWGDrawable *d)
@@ -772,6 +770,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
         c->funcs->setStencilTest(r, 1);
     }
     if (d->shadowMesh != 0) {
+        n = 9;
         col = hwgApplyOpacity(d->shadowColor, p->opacity);
         sx = p->tx + ox + d->shadowDx;
         sy = p->ty + oy + d->shadowDy;
@@ -782,10 +781,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
             p->flags |= 1;
         }
         HWGDrawable_updateShadow(d, d->shadowMesh, (unsigned *)&d->unk64, col, 0);
-        n = 9;
-        i = 0;
-        __asm__ ("" : "+r" (i));
-        for (; i < n; i++) {
+        for (i = 0; i < n; i++) {
             float cx = d->rotX, cy = d->rotY;
 
             c->funcs->setTransform(r, sx + k[i * 2], sy + k[i * 2 + 1], d->scaleX, d->scaleY, d->rotation, cx, cy);
@@ -894,10 +890,8 @@ void HWGDrawable_setFadeOutRamp(HWGDrawable *d, int start, int len)
         l &= hwgPositiveMask(len);
         d->fadeLength = l;
         if (hwgHasFlag(d->flags, 0x1000)) {
-            int f = d->flags | 0x200;
-
-            *(volatile int *)&d->flags = f;
-            d->flags = f | 0x100;
+            hwgSetFlag(d, 0x200, 1);
+            hwgSetFlag(d, 0x100, 1);
         }
     }
 }

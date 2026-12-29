@@ -488,23 +488,27 @@ static int hgTargetManagerMakeCurrent(HGTargetManager *tm, HGSurface *s)
     return 0;
 }
 
+static __inline__ void hgTargetSetFlag(HGTarget *t, unsigned f, int on)
+{
+    if (on)
+        t->flags |= f;
+    else
+        t->flags &= ~f;
+}
+
+static __inline__ void hgTargetUnlock(HGTarget *t)
+{
+    hgTargetSetFlag(t, 0x80, 0);
+    hgTargetSetFlag(t, 8, 1);
+}
+
 int hgTargetManagerRelease(HGTargetManager *tm)
 {
-    HGTarget *t;
-
     if (!(tm->flags & 1))
         return 0;
     hgEglSwapBuffers(tm->display, tm->current->surface);
     tm->flags &= ~1;
-    t = tm->current->target;
-    {
-        HGTarget *u = t;
-        unsigned f = u->flags;
-        register unsigned m __asm__("r1") = ~0x80;
-
-        *(volatile unsigned *)&u->flags = m & f;
-        u->flags |= 8;
-    }
+    hgTargetUnlock(tm->current->target);
     if (vgGetError() == VG_OUT_OF_MEMORY_ERROR)
         return -3;
     return 0;
@@ -609,14 +613,8 @@ int hgTargetManagerBind(HGTargetManager *tm, HGTarget *t)
         if (err == 0)
             tm->flags |= 1;
     }
-    if (!(tm->flags & 1)) {
-        register unsigned f __asm__("r3") = t->flags;
-        register unsigned m __asm__("r1") = ~0x80;
-
-        m &= f;
-        *(volatile unsigned *)&t->flags = m;
-        t->flags = m | 8;
-    }
+    if (!(tm->flags & 1))
+        hgTargetUnlock(t);
     return err;
 }
 
