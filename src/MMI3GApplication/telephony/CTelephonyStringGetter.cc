@@ -3,10 +3,18 @@
 #include "CHBTrace.h"
 #include "CHBString.h"
 
-extern const CHBTraceInfo ti0899d1d0 __asm__("d_09d07620");
-CHBString f0899d1d0(char *self) __asm__("FUN_0899d1d0");
-CHBString f0899d1d0(char *self)
+extern const CHBTraceInfo kTelStringGetterTrace __asm__("d_09d07620");
+
+class CTelephonyInfoHolder {
+public:
+    char m_pad0[96];
+    CHBString m_label;
+
+    CHBString getLabel() __asm__("FUN_0899d1d0");
+};
+
+CHBString CTelephonyInfoHolder::getLabel()
 {
-    CHBTrace t(&ti0899d1d0);
-    return *(CHBString *)(self + 96);
+    CHBTrace trace(&kTelStringGetterTrace);
+    return m_label;
 }
