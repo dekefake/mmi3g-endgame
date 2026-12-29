@@ -16,7 +16,6 @@ void V1_FUN_0805f2ec(int) __asm__("FUN_0805f2ec"); struct S080d6280_a { char p0[
 void V1_FUN_0805f2ec(int) __asm__("FUN_0805f2ec"); struct S080d636c_a { char p0[16]; int f16; }; void FUN_080d636c(S080d636c_a *a, int b) { V1_FUN_0805f2ec((int)a); a->f16 = b; }
 void V1_FUN_08073e7c(int) __asm__("FUN_08073e7c"); struct S080dd584_a { char p0[16]; int f16; }; void FUN_080dd584(S080dd584_a *a, int b) { V1_FUN_08073e7c((int)a); a->f16 = b; }
 void V1_FUN_08078b38(int) __asm__("FUN_08078b38"); struct S080e2094_a { char p0[4]; int f4; }; void FUN_080e2094(S080e2094_a *a, int b, int c) { V1_FUN_08078b38((int)a); a->f4 = c; }
-struct S0826684c_a { int f0; int f4; int f8; int f12; char p16[36864]; int f36880; }; void FUN_0826684c(S0826684c_a *a) { a->f0 = 0; a->f4 = 0; a->f8 = -1; a->f12 = 0; a->f36880 = 0; }
 struct S0832a8d0_a_p { int f0; int f4; }; struct S0832a8d0_a { S0832a8d0_a_p p; }; S0832a8d0_a_p FUN_0832a8d0(S0832a8d0_a *a) { return a->p; }
 struct S0888a07e_a_p { int f0; int f4; }; struct S0888a07e_a { char p0[16]; S0888a07e_a_p p; }; S0888a07e_a_p FUN_0888a07e(S0888a07e_a *a) { return a->p; }
 void V1_FUN_088f3a14(int) __asm__("FUN_088f3a14"); struct S088f3d14_a { char p0[16]; int f16; }; void FUN_088f3d14(S088f3d14_a *a, int b) { V1_FUN_088f3a14((int)a); a->f16 = b; }
