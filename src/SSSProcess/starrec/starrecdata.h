@@ -44,10 +44,10 @@ struct StarRec {
     struct LangSet *langs;
     int f32;
     int f36;
-    void *f40;
-    void *f44;
-    void *f48;
-    int f52;
+    int *offsets;
+    int *symbols;
+    int *grammar;
+    int grammarSize;
     char outFont[256];
 };
 

@@ -22,7 +22,7 @@ void Srec_Free(struct Srec **handle)
     Srec_OpenPcmFile(srec, "", &srec->clearedFile);
     srec->f620 = 0;
     srec->f624 = 0;
-    srec->f628 = 0;
+    srec->recordUtterance = 0;
     srec->stored = 0;
     srec->nsamples = 0;
     srec->samplesSize = 0;

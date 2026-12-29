@@ -3,10 +3,7 @@
 
 #include <stdarg.h>
 
-int DsrParam_ScanValuesV(void *param, int no, va_list args) __asm__("FUN_080aa4e4");
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-
-int DsrF_GetParam(int handle, int no, ...)
+int DsrF_GetStarRecParam(int handle, int no, ...)
 {
     int ret;
     va_list args;
@@ -34,7 +31,7 @@ int DsrF_GetParam(int handle, int no, ...)
     }
     if (ret == 0) {
         va_start(args, no);
-        ret = DsrParam_ScanValuesV((void *)handle, no, args);
+        ret = DsrParam_ScanValuesV(handle, no, args);
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
     }
     return ret;

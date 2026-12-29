@@ -118,14 +118,14 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
             }
             if (!found)
                 break;
-            paths->f24[to][i] = paths->f24[from][i];
-            paths->f28[to][i] = paths->f28[from][i];
-            paths->f32[to][i] = paths->f32[from][i];
-            paths->f4444[to][i] = paths->f4444[from][i];
+            paths->begins[to][i] = paths->begins[from][i];
+            paths->ends[to][i] = paths->ends[from][i];
+            paths->scores[to][i] = paths->scores[from][i];
+            paths->links[to][i] = paths->links[from][i];
         }
         paths->lengths[to] = paths->lengths[from];
-        paths->f36[to] = paths->f36[from];
-        paths->f40[to] = paths->f40[from];
+        paths->costs[to] = paths->costs[from];
+        paths->values[to] = paths->values[from];
         if (found) {
             to--;
             made++;

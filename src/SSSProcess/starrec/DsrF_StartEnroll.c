@@ -1,19 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[471];
-    int model;
-    int modelType;
-    int modelValue;
-};
-
-int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
-int Srec_StartWords(void *srec, int index, int value) __asm__("FUN_080b9748");
-int Srec_StartNet(void *srec, int kind, int index, int value) __asm__("FUN_080bb2fc");
-int DsrF_ReportModel(int code, char *message, const char *name) __asm__("FUN_080af078");
-int DsrF_StartModel(int handle, const char *name, int value) __asm__("FUN_080af564");
-
 static inline int Srec_MapError(int error)
 {
     switch (error) {
@@ -26,11 +13,11 @@ static inline int Srec_MapError(int error)
     return -30000;
 }
 
-int DsrF_StartModel(int handle, const char *name, int value)
+int DsrF_StartEnroll(int handle, const char *name, int value)
 {
     int ret = 0;
     int err = DsrF_CheckState(handle, 4, DSR_END_STATES);
-    void *srec;
+    struct Srec *srec;
     int index;
     int type;
 

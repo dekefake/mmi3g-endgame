@@ -1,32 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[476];
-    void (*notify)(int handle, int code, unsigned short *words, void *arg);
-    int f1908;
-    void *arg;
-    unsigned int nwords;
-};
-
-struct Alternative {
-    int word;
-    int f4;
-    int f8;
-    unsigned int weight;
-};
-
-struct Parser {
-    int ready;
-    int count;
-    struct Alternative *words;
-};
-
-struct DsrState {
-    int f0[332];
-    struct Parser parser;
-};
-
 struct DsrText {
     int alternative;
     unsigned int count;
@@ -40,16 +14,8 @@ struct DsrData {
 };
 
 void *internStarRec_PAL_malloc(unsigned int size);
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-int Srec_FindWord(void *srec, const char *word) __asm__("FUN_080bf4ac");
-int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
-int Srec_GetWordType(void *srec, int word) __asm__("FUN_080c0034");
-int Srec_SetStage(void *srec, int stage, unsigned short size, void *data) __asm__("FUN_080c0790");
-int Srec_ProcessFrame(void *srec, int type, int mode, int word) __asm__("FUN_080b7b50");
-int DsrF_GetEvent(int handle, unsigned short **words) __asm__("FUN_080adb3c");
-int DsrF_PutData(int handle, unsigned int type, void *data) __asm__("FUN_080b03dc");
 
-static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void *srec, char *message)
+static inline int DsrF_SetText(struct DsrTest *test, struct DsrText *text, struct Srec *srec, char *message)
 {
     unsigned int i;
     char name[] = "prepareParserTest";
@@ -66,10 +32,10 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
             StarRec_PAL_strcpy(message, "out of heap memory");
             ret = 21;
         } else {
-            parser->words = words;
+            test->words = words;
         }
     }
-    parser->count = 0;
+    test->count = 0;
     for (i = 0; i < text->count && ret == 0; i++) {
         const char *name = text->words[i];
         int word = Srec_FindWord(srec, name);
@@ -109,26 +75,26 @@ static inline int DsrF_SetText(struct Parser *parser, struct DsrText *text, void
             }
         }
         if (known && ret == 0) {
-            int n = parser->count;
+            int n = test->count;
             unsigned int weight = wildcard ? 1000 : text->weights != 0 ? text->weights[i] : 0;
 
-            parser->words[n].weight = weight;
-            parser->words[n].f4 = -1;
-            parser->words[n].word = word;
-            parser->words[n].f8 = 0;
-            parser->count++;
+            test->words[n].confidence = weight;
+            test->words[n].span = -1;
+            test->words[n].word = word;
+            test->words[n].name = 0;
+            test->count++;
         }
     }
-    parser->ready = ret == 0;
+    test->ready = ret == 0;
     return ret;
 }
 
-static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *data)
+static inline int DsrF_PutRecord(int handle, unsigned int type, struct DsrData *data)
 {
     int ret;
     unsigned int state = DSR_handles[handle]->state;
     struct DsrConfig *config;
-    unsigned short *words;
+    struct DsrEvent *event;
     unsigned int count;
 
     if (state != 5 && state != 10 && state != 12) {
@@ -138,7 +104,7 @@ static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *da
         ret = 0;
         switch (type) {
         case 128:
-            ret = DsrF_SetText(&((struct DsrState *)DSR_handles[handle])->parser, (struct DsrText *)data, DSR_handles[handle]->srec,
+            ret = DsrF_SetText(&DSR_handles[handle]->test, (struct DsrText *)data, DSR_handles[handle]->srec,
                                DSR_handles[handle]->message);
             break;
         case 2:
@@ -166,13 +132,13 @@ static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *da
             break;
         }
         config = DSR_handles[handle]->config;
-        if (config->notify != 0) {
-            ret = DsrF_GetEvent(handle, &words);
+        if (config->call != 0) {
+            ret = DsrF_GetEvent(handle, &event);
             if (ret == 0) {
-                count = *words;
-                if (config->nwords != count && count != 0) {
-                    config->notify(handle, 0, words, config->arg);
-                    config->nwords = count;
+                count = event->type;
+                if (config->last != count && count != 0) {
+                    config->call(handle, 0, event, config->arg);
+                    config->last = count;
                 }
             }
         }
@@ -180,12 +146,12 @@ static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *da
     return ret;
 }
 
-int DsrF_PutData(int handle, unsigned int type, void *data)
+int DsrF_TransferData(int handle, unsigned int type, void *data)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
 
     if (ret == 0) {
-        ret = DsrF_SetData(handle, type, data);
+        ret = DsrF_PutRecord(handle, type, data);
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
     }
     return ret;

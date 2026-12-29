@@ -1,24 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[471];
-    int model;
-    int modelType;
-    int modelValue;
-};
-
-struct DsrSrec {
-    int f0[152];
-    int f608;
-};
-
-int Srec_FinishWords(void *srec, int index, int value, int *similar) __asm__("FUN_080bac78");
-int Srec_FinishNet(void *srec, int kind, int index) __asm__("FUN_080bcca8");
 void Text_AppendNumber(char *dest, int size, const char *prefix, int number, const char *suffix) __asm__("FUN_080af6c4");
-int DsrF_FinishModel(int handle, int *similar) __asm__("FUN_080af710");
 
-static inline int DsrF_FinishWords(void *srec, int index, int value, int *similar, char *message, int size)
+static inline int DsrF_FinishWords(struct Srec *srec, int index, int value, int *similar, char *message, int size)
 {
     switch (Srec_FinishWords(srec, index, value, similar)) {
     case 0:
@@ -57,11 +42,11 @@ static inline int DsrF_FinishWords(void *srec, int index, int value, int *simila
     }
 }
 
-int DsrF_FinishModel(int handle, int *similar)
+int DsrF_EndEnroll(int handle, int *similar)
 {
     struct Dsr **dsr;
     struct DsrConfig *config;
-    void *srec;
+    struct Srec *srec;
     int index;
     int type;
     int err;
@@ -91,7 +76,7 @@ int DsrF_FinishModel(int handle, int *similar)
                 return 2;
             }
             ret = DsrF_FinishWords(srec, index, (*dsr)->config->modelValue, similar, (*dsr)->message, 513);
-            ((struct DsrSrec *)srec)->f608 = 0;
+            srec->f608 = 0;
         } else if (type == 7 || type == 11) {
             if ((*dsr)->state != 15) {
                 DsrF_ReportState(handle);

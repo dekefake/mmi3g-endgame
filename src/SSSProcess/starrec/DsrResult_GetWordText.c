@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-unsigned int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
-const char *Srec_GetWordText(void *srec, int index) __asm__("FUN_080bedf0");
-const char *DsrResult_GetWordText(unsigned int handle, unsigned int index) __asm__("FUN_080aed48");
-
 const char *DsrResult_GetWordText(unsigned int handle, unsigned int index)
 {
     const char *text = "<invalid handle>";

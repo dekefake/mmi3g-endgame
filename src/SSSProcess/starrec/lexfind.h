@@ -1,5 +1,6 @@
 #include <stdarg.h>
 #include "lexcols.h"
+#include "rps.h"
 
 struct LexTab {
     int f0[9];
@@ -77,28 +78,19 @@ struct LexFind {
 
 struct StarRecCodeBook;
 
-struct Rps {
-    void *items;
-    int count;
-    int f8;
-    char *buf;
-};
-
 void *internStarRec_PAL_malloc(int size);
 void *internStarRec_PAL_realloc(void *p, int size);
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_MutexInitMemPtr(void **m, void *mem, int size);
 void *StarRec_PAL_memcpy(void *dst, const void *src, int size);
 void *StarRec_PAL_memset(void *p, int c, int size);
-int StarRec_PAL_strlen(const void *s);
+int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strcat(char *dst, const char *src);
 int StarRec_PAL_vfprintf(void *file, const char *format, va_list ap);
 int StarRec_PAL_fflush(void *file);
 void *memset(void *p, int c, unsigned int size);
 
-void *Rps_GetValue(struct Rps *rps, const char *name) __asm__("FUN_081045e4");
-int Rps_CopyText(void *value, const char *text, int len) __asm__("FUN_08104598");
 int StarRecPhone_IsClass(short code, short cls) __asm__("FUN_08100bbc");
 int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messageSize, int old, int len, const char *names,
     int nameSize, int *nlangs) __asm__("FUN_081067b8");
@@ -112,8 +104,6 @@ void CRYPTO_InitData(void);
 void CRYPTO_EnCodeString(const void *src, void *dst);
 void CRYPTO_DeCodeString(const void *src, void *dst);
 int UTF8_Code(unsigned short code, char **out, int *left);
-int Rps_SetText(struct Rps *rps, const char *name, const char *text) __asm__("FUN_08104608");
-void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
 void *StarRecMutex_CreateIn(void *mem, int size) __asm__("FUN_081052bc");
 void StarRecCodes_Delete(short *a, short *b, short *c, int len, int count, int pos) __asm__("FUN_081053f8");
 void StarRecCodes_MarkContexts(unsigned char *marks, int count, const short *right, const short *mid, const short *left)

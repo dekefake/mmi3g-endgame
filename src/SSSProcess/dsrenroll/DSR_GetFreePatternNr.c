@@ -20,11 +20,11 @@ static inline const char *GetFreePatternNr(struct SSDsrEnroll *enroll, const cha
         status = "DSR_ERROR";
     } else {
         *value = -1;
-        rc = DSR_GetParam(SSDsr_GetF12(enroll->dsr), 522, rulename, value);
+        rc = DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 522, rulename, value);
         if (rc == 0) {
             status = "DSR_OK";
         } else {
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetFreePatternNr: SSDsr_SetErrorMsg() failed");
             }
             if (rc == 51)

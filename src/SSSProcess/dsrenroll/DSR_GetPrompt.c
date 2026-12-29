@@ -27,7 +27,6 @@ int StarRec_EncoderMgr_Encode(void *mgr, const char *name, void *src) __asm__("F
 int StarRec_EncoderMgr_WriteHeader(void *mgr, const char *name) __asm__("FUN_0809ede4");
 int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 int StarRec_EncoderMgr_Finish(void *mgr, const char *name) __asm__("FUN_0809ee64");
-int DsrF_GetPrompt(void *handle, int *numSamples, short **samples) __asm__("FUN_080b018c");
 void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason) __asm__("FUN_0806d184");
 int DSR_GetPrompt(void *data, struct GCFStruct *msg) __asm__("FUN_0806c51c");
 
@@ -310,11 +309,11 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                 if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Passed file name or internal path invalid", 0) != 1)
                     CDispatcher_SendError2Router(enroll->cdispatcher,
                         "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
-            } else if (DsrF_GetPrompt(SSDsr_GetF12(enroll->dsr), &numSamples, &samples) != 0) {
+            } else if (DsrF_GetPrompt(SSDsr_GetHandle(enroll->dsr), &numSamples, &samples) != 0) {
                 CDispatcher_SendError2Router(enroll->cdispatcher,
                     "DSR_GetPrompt: GetPrompt(), DsrF_GetPrompt() failed !");
                 text = "DSR_ERROR";
-                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
                     CDispatcher_SendError2Router(enroll->cdispatcher,
                         "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else if (numSamples <= 0) {

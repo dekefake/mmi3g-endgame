@@ -2,10 +2,8 @@
 #include "dsr.h"
 
 const char *DsrParam_GetError(void *param) __asm__("FUN_0810466c");
-int DsrParam_Load(void *param, const char *file, int flags) __asm__("FUN_08104878");
-int DsrF_LoadParams(unsigned int handle, const char *file, int flags) __asm__("FUN_080aa298");
 
-int DsrF_LoadParams(unsigned int handle, const char *file, int flags)
+int DsrF_GetParams(unsigned int handle, char *text, unsigned int size)
 {
     int ret;
     int err;
@@ -13,13 +11,13 @@ int DsrF_LoadParams(unsigned int handle, const char *file, int flags)
     if (handle > 63 || DSR_handles[handle] == 0)
         return 1;
     DsrParam_MutexWait(DSR_handles[handle]->mutex);
-    if (file == 0) {
+    if (text == 0) {
         StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: invalid pointer");
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return 21;
     }
     ret = 0;
-    err = DsrParam_Load(DSR_handles[handle]->param, file, flags);
+    err = Rps_GetParams(DSR_handles[handle]->param, text, size);
     if (err != 0) {
         StarRec_PAL_strcpy(DSR_handles[handle]->message, DsrParam_GetError(DSR_handles[handle]->param));
         if (err == -5)

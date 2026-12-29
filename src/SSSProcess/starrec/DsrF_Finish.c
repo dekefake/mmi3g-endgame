@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int DsrF_AbortRecog(int handle) __asm__("FUN_080ad894");
-int DsrF_AbortEnroll(int handle) __asm__("FUN_080af980");
-void DsrF_FreeBuffers(int handle) __asm__("FUN_080abf04");
-int DsrF_Abort(int handle) __asm__("FUN_080afa84");
-
-int DsrF_Abort(int handle)
+int DsrF_Finish(int handle)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
 
@@ -14,7 +9,7 @@ int DsrF_Abort(int handle)
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         switch (DSR_handles[handle]->state) {
         case 5:
-            ret = DsrF_AbortRecog(handle);
+            ret = DsrF_AbortRecognition(handle);
             break;
         case 10:
         case 11:

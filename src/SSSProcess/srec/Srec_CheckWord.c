@@ -22,13 +22,13 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
         goto done;
     }
     if (phones && mode == 2) {
-        result = Srec_AddWord(srec, rule, index, name, phones, srec->f1148, 0, mode, exists, coding);
+        result = Srec_AddWord(srec, rule, index, name, phones, srec->ipa, 0, mode, exists, coding);
         goto done;
     }
     if (LangSet_GetCount(srec->langs) > 1) {
-        max = srec->f1216;
+        max = srec->g2pMaxAlternatives;
     } else {
-        srec->f1120 = srec->f1120 + srec->f1216;
+        srec->f1120 = srec->f1120 + srec->g2pMaxAlternatives;
         max = srec->f1120 - srec->f1116;
         if (max <= 0)
             max = 1;
@@ -53,7 +53,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
             Srec_AppendText(srec->message, 257, ": ", name);
             goto done;
         }
-        if ((mode == 2 && !srec->f1212) || !mode) {
+        if ((mode == 2 && !srec->g2pNoEnroll) || !mode) {
             if (*(unsigned char *)next) {
                 result = Srec_AddWord(srec, rule, index, name, next, 0, 1, mode, exists, coding);
                 if (!result) {

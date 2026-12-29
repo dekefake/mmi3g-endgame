@@ -1,4 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "rps.h"
+
 const char rps_off[] = "off";
 const char rps_on[] = "on";
 char *int2dezstr(int value, char *dest);
@@ -9,16 +11,7 @@ char *StarRec_PAL_strcat(char *dst, const char *src);
 
 void *memset(void *p, int c, unsigned int size);
 
-struct RpsParam {
-    const char *name;
-    int f4;
-    int type;
-    void *value;
-};
-
-int Rps_AppendParam(char *text, unsigned int size, struct RpsParam *param) __asm__("FUN_08104684");
-
-int Rps_AppendParam(char *text, unsigned int size, struct RpsParam *param)
+int Rps_AppendParam(char *text, unsigned int size, struct RpsItem *param)
 {
     int ret = 0;
     char number[15] = "";
@@ -26,7 +19,7 @@ int Rps_AppendParam(char *text, unsigned int size, struct RpsParam *param)
 
     switch ((unsigned char)param->type) {
     case 1:
-        value = param->value;
+        value = (const char *)param->value;
         break;
     case 7:
         value = *(const char **)param->value;

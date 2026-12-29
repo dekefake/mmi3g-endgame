@@ -12,7 +12,6 @@ void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSVERulePatternList_FindVERuleInList(void *list, const char *rulename, const char *pattern) __asm__("FUN_0807030c");
 int SSVERulePatternList_SetVERulePatternInList(void *list, const char *rulename, const char *pattern)
     __asm__("FUN_0807015c");
-int DSR_WritePatterns(void *handle, const char *rulename, const void *data) __asm__("FUN_080af244");
 int SendCall2VERulePatternListSvcComp(struct SSDsrEnroll *enroll, const char *callname, const char *rulename,
                                       const char *patternfile) __asm__("FUN_08066618");
 void *StarRec_PAL_fopen(const char *path, const char *mode);
@@ -44,7 +43,7 @@ static inline const char *SetPatterns(struct SSDsrEnroll *enroll, const char *ru
         }
         return "DSR_ERROR";
     }
-    if ((int)SSDsr_GetF12(enroll->dsr) < 0) {
+    if ((int)SSDsr_GetHandle(enroll->dsr) < 0) {
         if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Invalid DSR handle", 0) != 1) {
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_SetPatterns: SSDsr_SetErrorMsg() failed");
         }
@@ -186,10 +185,10 @@ static inline const char *SetPatterns(struct SSDsrEnroll *enroll, const char *ru
                 SS_FreePath(path);
             return "DSR_ERROR";
         }
-        rc = DSR_WritePatterns(SSDsr_GetF12(enroll->dsr), rulename, data);
+        rc = DsrF_WritePatterns(SSDsr_GetHandle(enroll->dsr), rulename, data);
         if (rc != 0) {
             internStarRec_PAL_free(data);
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_SetPatterns: SSDsr_SetErrorMsg() failed");
             }
             if (StarRec_PAL_fclose(file) != 0) {

@@ -13,8 +13,6 @@ int GCFStruct_AppendStringListFV(void *fv, const char *value);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
-int DsrF_GetTEPhonetic(void *handle, const char *text, const char *rulename, char *phon,
-                       int *inconsistent) __asm__("FUN_080b1df8");
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int status, const char *text,
                                 int *ok) __asm__("FUN_080659d4");
 int SSDsr_GetStringList(void *dsr, struct GCFStruct *msg, const char *name, const char ***list) __asm__("FUN_080e6844");
@@ -80,12 +78,12 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                     CDispatcher_SendInfo2Router(enroll->cdispatcher, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid orthography length !");
                     *consistent = 0;
                 } else {
-                    status = DsrF_GetTEPhonetic(SSDsr_GetF12(enroll->dsr), list[i], rulename, phon, &inconsistent);
+                    status = DsrF_GetTEPhonetic(SSDsr_GetHandle(enroll->dsr), list[i], rulename, phon, &inconsistent);
                     if (status != 0) {
                         if (dynstring_init(&text) != 0) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_init() failed");
                         } else if (dynstring_append(text, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), %s parameter ( ",
-                                       DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 0) {
+                                       DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 0) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
                         } else {
                             if (list[i] != 0 && dynstring_append(text, "%s ", list[i]) != 0)
@@ -98,7 +96,7 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                         ok = 1;
                         if (SSDsrEnroll_EvaluateTEError(enroll, status, text->text, &ok) != 1) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), SSDsrEnroll_EvaluateTEError() failed");
-                            SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                            SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                             if (text != 0) {
                                 if (dynstring_deInit(&text) != 0)
                                     SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_deinit() failed");

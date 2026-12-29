@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
 
-int Rps_SetText(struct Rps *rps, const char *name, const char *text)
+int Rps_SetText(struct Rps *rps, int id, const char *text)
 {
-    void *value = Rps_GetValue(rps, name);
+    char **value = (char **)Rps_GetValue(rps, id);
     int err = Rps_CopyText(value, text, StarRec_PAL_strlen(text));
     const char *msg;
 

@@ -21,7 +21,7 @@ int RecogResult_AddWordConfs(struct Recog *recog, int index, struct DynString *t
         }
         if (ret == 0) {
             if (DsrResult_Get(recog->handle, index, 1, &count) != 0) {
-                SSDsr_SetErrorMsg(recog, "DSR ", Dsr_GetErrorText(recog->handle));
+                SSDsr_SetErrorMsg(recog, "DSR ", DsrF_GetErrorText(recog->handle));
                 ret = RECOG_ERROR;
             } else if (DsrResult_Get(recog->handle, index, 6, &confs) != 0) {
                 ret = RECOG_ERROR;

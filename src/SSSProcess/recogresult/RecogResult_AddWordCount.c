@@ -17,7 +17,7 @@ int RecogResult_AddWordCount(struct Recog *recog, int index, struct DynString *t
         }
         if (ret == 0) {
             if (DsrResult_Get(recog->handle, index, 1, &value) != 0) {
-                SSDsr_SetErrorMsg(recog, "DSR ", Dsr_GetErrorText(recog->handle));
+                SSDsr_SetErrorMsg(recog, "DSR ", DsrF_GetErrorText(recog->handle));
                 ret = RECOG_ERROR;
             } else if (dynstring_append(text, "\"%d\"", value) != 0) {
                 ret = RECOG_ERROR;

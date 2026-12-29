@@ -28,7 +28,7 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
             "DSR_VoiceEnroll: DsrEnrollCallback(), parameter ssEnroll->GCF_Resp_Mutex invalid.");
         return;
     }
-    if (SSDsr_GetF12(enroll->dsr) != handle) {
+    if (SSDsr_GetHandle(enroll->dsr) != handle) {
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_VoiceEnroll: DsrEnrollCallback(), parameter ssDsr invalid.");
         return;

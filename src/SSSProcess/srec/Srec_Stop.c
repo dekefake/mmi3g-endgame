@@ -3,7 +3,7 @@
 
 void Srec_FreeSearch(struct Srec *srec)
 {
-    if (srec->f1220) {
+    if (srec->cleanSubset) {
         StarRecNet_FreeHistory(srec->phon->net);
         SearchNet_Free(&srec->phon->net->search);
         Srec_FreePhonStates(srec->phon);
@@ -39,7 +39,7 @@ void Srec_SetInput(struct Srec *srec, const short *samples, int count)
         session->input = samples;
     } else {
         seg_ItemEvaluate(0, search);
-        if (srec->f628)
+        if (srec->recordUtterance)
             Srec_StoreSamples(srec, session->pcm, search);
     }
     if (srec->primaryFile)

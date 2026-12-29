@@ -1,16 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
-int DsrF_ReportModel(int code, char *message, const char *name) __asm__("FUN_080af078");
-int Srec_SetModel(void *srec, int index, int value) __asm__("FUN_080bb054");
-int DsrF_SetModel(int handle, const char *name, int value) __asm__("FUN_080af46c");
-
-int DsrF_SetModel(int handle, const char *name, int value)
+int DsrF_DeletePattern(int handle, const char *name, int value)
 {
     int ret = 0;
     int err = DsrF_CheckState(handle, 4, 11, 13, DSR_END_STATES);
-    void *srec;
+    struct Srec *srec;
     int index;
 
     if (err != 0)

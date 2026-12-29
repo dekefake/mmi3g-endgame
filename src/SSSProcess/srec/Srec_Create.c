@@ -57,7 +57,7 @@ int Srec_Create(struct Srec **handle)
     srec->f612 = 0;
     srec->f620 = 0;
     srec->f624 = 0;
-    srec->f628 = 0;
+    srec->recordUtterance = 0;
     srec->f632 = 0;
     srec->stored = 0;
     srec->samples = 0;
@@ -75,8 +75,8 @@ int Srec_Create(struct Srec **handle)
     srec->f720 = 0;
     srec->f724 = 0;
     srec->message[0] = 0;
-    srec->f1148 = 0;
-    srec->nstates = 10;
+    srec->ipa = 0;
+    srec->nbest = 10;
     srec->nframes = 2000;
     srec->f1172 = 2000;
     srec->netFlags = 0;

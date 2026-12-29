@@ -4,9 +4,6 @@
 extern void *dsrParam_mutex;
 
 void StarRecMutex_Free(void *mutex) __asm__("FUN_08105314");
-void DsrParam_FreeMutex(void) __asm__("FUN_08105264");
-void DsrParam_Lock(void) __asm__("FUN_08105284");
-void DsrParam_Unlock(void) __asm__("FUN_081052a0");
 
 void DsrParam_FreeMutex(void)
 {

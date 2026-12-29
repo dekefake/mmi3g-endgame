@@ -74,7 +74,7 @@ void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRe
                 worst = 0;
                 worstScore = 0;
                 count = 0;
-                max = phon->f4576;
+                max = phon->nbestAlternatives;
                 word = model[silence].id - phon->decoder->firstWord;
                 group = phon->decoder->tones[word] & 0xff00;
                 for (k = insert; k >= 0; k--) {

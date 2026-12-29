@@ -3,30 +3,14 @@
 
 #include <stdarg.h>
 
-struct Srec {
-    int f0[177];
-    void *files[3];
-};
-
 void *memset(void *p, int c, unsigned int size);
 char *uint2hexstr(unsigned int value, char *dest);
-int Rps_GetType(void *param, int no) __asm__("FUN_08105208");
-void *Rps_GetValue(void *param, int no) __asm__("FUN_081045e4");
-int Rps_SetText(void *param, int no, const char *text) __asm__("FUN_08104608");
 int DsrParam_IsIndex(int index) __asm__("FUN_080a9b38");
-int Srec_OpenPcmFile(struct Srec *srec, const char *name, void **file) __asm__("FUN_080b33a8");
-int Srec_GetSubsetMax(struct Srec *srec) __asm__("FUN_080bf6dc");
-int Srec_Restart(struct Srec *srec) __asm__("FUN_080c1284");
-void DsrF_ReportParam(int handle, int param, const char *text) __asm__("FUN_080a9100");
-int DsrF_ApplyParams(int handle) __asm__("FUN_080a98b4");
-int DsrParam_SetInt(int value, int min, int max, void *dst, unsigned int size, int handle, int no) __asm__("FUN_080a9ad8");
-int DsrParam_ParseValues(int handle, unsigned int no, ...) __asm__("FUN_080aa10c");
-int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args) __asm__("FUN_080a9b4c");
 
 int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
     {
     int ret = 0;
-    void *param = DSR_handles[handle]->param;
+    struct Rps *param = DSR_handles[handle]->param;
     struct Srec *srec = DSR_handles[handle]->srec;
     int type = Rps_GetType(param, no);
     void *value = Rps_GetValue(param, no);
@@ -190,14 +174,14 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                     break;
                 }
                 default: {
-                    void **file = 0;
+                    struct SrecPcmFile **file = 0;
 
                     if (no == 273)
-                        file = &srec->files[0];
+                        file = &srec->primaryFile;
                     else if (no == 274)
-                        file = &srec->files[1];
+                        file = &srec->referenceFile;
                     else if (no == 275)
-                        file = &srec->files[2];
+                        file = &srec->clearedFile;
                     if (file != 0) {
                         if (Srec_OpenPcmFile(srec, dst, file) != 0)
                             ret = 5;

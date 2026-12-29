@@ -25,9 +25,9 @@ void StarRec_Free(struct StarRec **handle)
             STARREC_FREE(rec->voices->linear);
             STARREC_FREE(rec->voices);
         }
-        STARREC_FREE(rec->f40);
-        STARREC_FREE(rec->f44);
-        STARREC_FREE(rec->f48);
+        STARREC_FREE(rec->offsets);
+        STARREC_FREE(rec->symbols);
+        STARREC_FREE(rec->grammar);
         STARREC_FREE(*handle);
     }
 }

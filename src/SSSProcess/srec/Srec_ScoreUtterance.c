@@ -34,16 +34,16 @@ int Srec_ScoreUtterance(struct Srec *srec, int rule)
             k = 0;
             garbage = 1;
             while (garbage == 1 && srec->phon->paths.lengths[path] > k) {
-                garbage = Srec_IsGarbage(srec, srec->phon->paths.f16[path][k]);
+                garbage = Srec_IsGarbage(srec, srec->phon->paths.ids[path][k]);
                 k++;
             }
             k--;
             if (garbage == 1) {
-                if (srec->phon->paths.f40[path] < srec->training->head->maxTotal)
-                    srec->training->head->maxTotal = srec->phon->paths.f40[path];
+                if (srec->phon->paths.values[path] < srec->training->head->maxTotal)
+                    srec->training->head->maxTotal = srec->phon->paths.values[path];
             } else {
                 unused = 0;
-                text = Srec_GetWordText(srec, srec->phon->paths.f16[path][k]);
+                text = Srec_GetWordText(srec, srec->phon->paths.ids[path][k]);
                 if (StarRec_PAL_strncmp(text, "@voice", 6) == 0 && word == -1) {
                     name = StarRecNet_GetRuleName(srec->phon->net, rule);
                     length = StarRec_PAL_strlen(name);
@@ -52,8 +52,8 @@ int Srec_ScoreUtterance(struct Srec *srec, int rule)
                         word = atoi(number);
                     }
                 }
-                if (training->head->maxScore == 2500000 && srec->phon->paths.f40[path] < training->head->maxScore) {
-                    training->head->maxScore = srec->phon->paths.f40[path];
+                if (training->head->maxScore == 2500000 && srec->phon->paths.values[path] < training->head->maxScore) {
+                    training->head->maxScore = srec->phon->paths.values[path];
                     training->head->f36 = word;
                 }
             }

@@ -11,15 +11,6 @@ int StarRec_PAL_strlen(const char *s);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int StarRec_Pdb_Init(void **pdb, struct PdbInit *init) __asm__("FUN_080a49a4");
-int DsrF_Initialize(void) __asm__("FUN_080ac104");
-int DsrF_GetStarRecStatus(int handle, short *state) __asm__("FUN_080aee18");
-int DsrF_AbortEnroll(int handle) __asm__("FUN_080af980");
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-int DsrF_SetParams(int handle, const char *params) __asm__("FUN_080a99f8");
-int DsrF_LoadParams(int handle) __asm__("FUN_080aaf0c");
-int DsrF_LoadApplicationData(int handle, int *info) __asm__("FUN_080ab304");
-int DsrF_SetAdaptiveParams(int handle, void *params, u16 *size) __asm__("FUN_080ab6d4");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
 int SSDSR_GetGrammarMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
     __asm__("FUN_080e6b40");
@@ -212,12 +203,12 @@ int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr)
             return 3;
         }
     }
-    if (DsrF_LoadParams(dsr->handle) != 0) {
+    if (DsrF_LoadRecogParams(dsr->handle) != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: SSDsr_SetErrorMsg() failed");
         return 3;
     }
-    if (DsrF_GetParam(dsr->handle, 0x201, &rate) != 0) {
+    if (DsrF_GetStarRecParam(dsr->handle, 0x201, &rate) != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: SSDsr_SetErrorMsg() failed");
         return 3;
@@ -234,7 +225,7 @@ int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr)
             return 3;
         }
     }
-    if (DsrF_LoadApplicationData(dsr->handle, &info) != 0) {
+    if (DsrF_LoadData(dsr->handle, &info) != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: SSDsr_SetErrorMsg() failed");
         return 3;
@@ -246,7 +237,7 @@ int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr)
             return 3;
         }
     }
-    err = DsrF_SetAdaptiveParams(dsr->handle, 0, &size);
+    err = DsrF_SetSpeakerParams(dsr->handle, 0, &size);
     if (err != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: SSDsr_SetErrorMsg() failed");

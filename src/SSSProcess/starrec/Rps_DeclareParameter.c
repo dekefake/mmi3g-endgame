@@ -3,9 +3,6 @@
 
 void *memset(void *p, int c, unsigned int size);
 char *uint2dezstr(unsigned int value, char *dest);
-void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
-int Rps_DeclareParameter(struct Rps *rps, const char *name, int id, unsigned int type, void *value)
-    __asm__("FUN_08105054");
 
 int Rps_DeclareParameter(struct Rps *rps, const char *name, int id, unsigned int type, void *value)
 {

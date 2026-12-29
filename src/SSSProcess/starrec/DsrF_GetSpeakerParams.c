@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_GetAdaptiveParams(void *srec, void *params) __asm__("FUN_080b5a38");
-int DsrF_GetAdaptiveParams(int handle, void *params) __asm__("FUN_080aba54");
-
-int DsrF_GetAdaptiveParams(int handle, void *params)
+int DsrF_GetSpeakerParams(int handle, unsigned char *params)
 {
     int ret = DsrF_CheckState(handle, 4, 11, 13, DSR_END_STATES);
 

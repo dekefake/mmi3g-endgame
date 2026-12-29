@@ -1,24 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    char dir[257];
-    char f257[2487];
-    char f2744[2];
-};
-
-struct DsrParams {
-    char f0[1072];
-    int f1072;
-    char f1076[1156];
-    char noise[514];
-    char f2746[257];
-    char f3003[293];
-    char language[1344];
-    char f4640[276];
-    int f4916;
-};
-
 const char dsr_readingLicense[] =
     "\232\215\215\220\215\305\337\215\232\236\233\226\221\230\337\223\226\234\232\221\214\232\337\303";
 const char dsr_readingLicenseEnd[] = "\301";
@@ -26,27 +8,12 @@ const unsigned int dsr_licenseKinds[2] = { 2, 1 };
 extern long long Tts_memory;
 
 char *Files_MakeFileName(const char *dir, const char *name);
-void DsrParam_Lock(void) __asm__("FUN_08105284");
-void DsrParam_Unlock(void) __asm__("FUN_081052a0");
-int DsrF_IsBusy(int handle) __asm__("FUN_080a908c");
 int StarRecSession_IsClosed(void *session) __asm__("FUN_080a90e6");
-void StarRecSession_Close(void *session) __asm__("FUN_080a90d0");
-int Srec_FreeData(void *srec) __asm__("FUN_080b3950");
-void Srec_FreeParams(void *srec) __asm__("FUN_080b3718");
-int Srec_LoadParams(void *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-int Srec_GetRate(void *srec) __asm__("FUN_080bf778");
-const char **Srec_GetLanguage(void *srec) __asm__("FUN_080bf79c");
 void SearchTask_Free(void *task) __asm__("FUN_080b2090");
 void Files_FreeName(char **name) __asm__("FUN_080aae2c");
-int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, int speaker, void *model)
-    __asm__("FUN_080aae50");
 int License_Create(void *data, void **license) __asm__("FUN_080cd2ec");
 int License_Load(void *license, const char *name) __asm__("FUN_080cd332");
 void Text_JoinInverted(char *text, int size, ...) __asm__("FUN_080a8da0");
-struct DsrSwitch DsrParam_ParseSwitch(const char *text) __asm__("FUN_080aa3c4");
-int DsrF_ApplyParams(int handle) __asm__("FUN_080a98b4");
-int DsrF_LoadRecogParams(int handle) __asm__("FUN_080aaf0c");
 
 static inline int DsrF_LoadLicense(void **license, char *name, char *current, char *message, int size, void *data)
 {
@@ -116,7 +83,7 @@ int DsrF_LoadRecogParams(int handle)
     if (ret == 0) {
         if (DSR_handles[handle]->state == 4 || DSR_handles[handle]->state == 11 || DSR_handles[handle]->state == 13)
             DSR_handles[handle]->state = 3;
-        StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->f4640, "");
+        StarRec_PAL_strcpy(DSR_handles[handle]->config->grammarFont, "");
         if (DSR_handles[handle]->state == 3) {
             if (Srec_FreeData(DSR_handles[handle]->srec) != 0) {
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error releasing application data memory");
@@ -130,22 +97,22 @@ int DsrF_LoadRecogParams(int handle)
             Srec_FreeParams(DSR_handles[handle]->srec);
             DSR_handles[handle]->state = 1;
         }
-        name = Files_MakeFileName(DSR_handles[handle]->config->dir, DSR_handles[handle]->config->f257);
+        name = Files_MakeFileName(DSR_handles[handle]->config->baseDir, DSR_handles[handle]->config->basicConfig);
         if (name == 0) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message,
                 "error: invalid setting of noise reduction mode user parameter");
             ret = 9;
         }
         if (ret == 0) {
-            if (DsrParam_ParseSwitch(((struct DsrParams *)DSR_handles[handle]->config)->noise).valid == 0) {
+            if (DsrParam_ParseSwitch(DSR_handles[handle]->config->noiseReduction).valid == 0) {
                 StarRec_PAL_strcpy(DSR_handles[handle]->message,
                     "error: invalid setting of noise reduction mode user parameter");
                 ret = 21;
             }
         }
         if (ret == 0) {
-            ret = Srec_LoadParams(DSR_handles[handle]->srec, name, ((struct DsrParams *)DSR_handles[handle]->config)->f4916 != 0,
-                                  DsrParam_ParseSwitch(((struct DsrParams *)DSR_handles[handle]->config)->noise).value);
+            ret = Srec_LoadParams(DSR_handles[handle]->srec, name, DSR_handles[handle]->config->readAtOnce != 0,
+                                  DsrParam_ParseSwitch(DSR_handles[handle]->config->noiseReduction).value);
             if (ret != 0) {
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: reading basic data: ");
                 StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
@@ -155,9 +122,9 @@ int DsrF_LoadRecogParams(int handle)
         if (ret == 0) {
             const char **language;
 
-            ((struct DsrParams *)DSR_handles[handle]->config)->f1072 = Srec_GetRate(DSR_handles[handle]->srec);
+            DSR_handles[handle]->config->sampleRate = Srec_GetRate(DSR_handles[handle]->srec);
             language = Srec_GetLanguage(DSR_handles[handle]->srec);
-            StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->language,
+            StarRec_PAL_strcpy(DSR_handles[handle]->config->language,
                                language != 0 && *language != 0 ? *language : "");
             ret = DsrF_ApplyParams(handle);
             if (ret != 0)

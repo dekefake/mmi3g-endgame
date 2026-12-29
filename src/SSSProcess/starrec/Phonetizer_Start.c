@@ -129,7 +129,7 @@ static inline unsigned short buildPhases(struct Srec *srec, struct PNet *net)
             phase->end = net->textLen;
             phase->next = -1;
             phase->length = 1;
-            if (kind == 3 && srec->quotes == 0)
+            if (kind == 3 && srec->spelledCased == 0)
                 phase->kind = 0;
             phase->udp = 0;
             phase->convert = 1;
@@ -268,11 +268,11 @@ static inline int checkSpelled(struct Srec *srec, struct PNet *net, struct PNetP
             if (all) {
                 *convert = 0;
                 *spelled = 1;
-            } else if (srec->spellShort != 0 && phase->length <= 4) {
+            } else if (srec->spelledParts != 0 && phase->length <= 4) {
                 *convert = 1;
                 *spelled = 1;
             }
-        } else if (phase->kind == 3 || (srec->spellUpper != 0 && phase->kind == 1)) {
+        } else if (phase->kind == 3 || (srec->spelledDigits != 0 && phase->kind == 1)) {
             *convert = 0;
             *spelled = 1;
         } else if (pnet_once == 0) {
@@ -341,7 +341,7 @@ static inline unsigned short spellPhases(struct Srec *srec, struct PNet *net)
                 goto done;
             phase = &(*phases)[index];
             pos = net->textLen;
-            err = DynBuf_SetCount(&net->text, &net->textSize, &net->textLen, 2, pos + n * 2, 40,
+            err = DynBuf_SetCount((void **)&net->text, &net->textSize, &net->textLen, 2, pos + n * 2, 40,
                 "LookForSpelledPhasesAndRestructurePhaseNet: realloc GraphemicWord_UCS2");
             if (err != 0)
                 goto done;

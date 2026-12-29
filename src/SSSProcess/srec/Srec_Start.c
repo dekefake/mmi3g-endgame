@@ -40,18 +40,18 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     }
     srec->f612 = 0;
     srec->f676 = 0;
-    srec->f672 = training ? trainingTime / 10 : maxTime / 10;
-    srec->f668 = timeout / 10;
+    srec->maxUtteranceLen = training ? trainingTime / 10 : maxTime / 10;
+    srec->initialTimeout = timeout / 10;
     seg_ResetUtterance(search);
     if (!session->hasReference)
         TtsTab_1598(search, 1);
     else
         TtsTab_1598(search, 2);
     seg_SetWordPause(search, wordPause / 10);
-    TtsTab_SetF52(search, srec->f672);
-    TtsTab_1595(search, srec->f668);
+    TtsTab_SetF52(search, srec->maxUtteranceLen);
+    TtsTab_1595(search, srec->initialTimeout);
     TtsTab_1596(search, f1596);
-    srec->f628 = store;
+    srec->recordUtterance = store;
     srec->stored = 0;
     srec->nsamples = 0;
     srec->samplesSize = 0;
@@ -61,11 +61,11 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     }
     DataBuf_Skip(session->pcm, DataBuf_GetCount(session->pcm));
     srec->f568 = 0;
-    srec->f1196 = f1196;
-    if (srec->f672 == 0)
+    srec->trainingResult = f1196;
+    if (srec->maxUtteranceLen == 0)
         nframes = srec->nframes;
     else
-        nframes = srec->f672;
+        nframes = srec->maxUtteranceLen;
     if (srec->f624 & 256) {
         Block_FreeAll(&srec->candidates);
         Block_FreeAll(&srec->results);
@@ -125,8 +125,8 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
         error = MeanBlock_Reset(srec->means);
     if (error)
         return error;
-    if (srec->nstates != phon->nstates || srec->nframes != phon->nframes || srec->f1168 != phon->f4576) {
-        error = Srec_ResizePhon(phon, srec->nstates, srec->nframes, srec->f1168);
+    if (srec->nbest != phon->nstates || srec->nframes != phon->nframes || srec->nbestAlternatives != phon->nbestAlternatives) {
+        error = Srec_ResizePhon(phon, srec->nbest, srec->nframes, srec->nbestAlternatives);
         if (error) {
             srec->phon = 0;
             return error;
@@ -153,11 +153,11 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
                 return 16;
             srec->f564 = 0;
         }
-        srec->f536 = f536;
-        srec->f532 = f532;
-        srec->f540 = f540;
+        srec->simUtteranceLimit = f536;
+        srec->utteranceLimit = f532;
+        srec->sloppyReject = f540;
         srec->f544 = 1;
-        error = Grammar_Add(srec->training, srec->f672);
+        error = Grammar_Add(srec->training, srec->maxUtteranceLen);
         if (error) {
             if (error == 0xce86)
                 srec->results = Block_Free(&srec->results);

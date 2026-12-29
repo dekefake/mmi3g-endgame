@@ -20,7 +20,7 @@ int Srec_ResetSession(struct Srec *srec, int hasReference, const char *primary, 
     session->rest = rest;
     session->rest2 = session->hasReference ? rest : 0;
     session->delay = 0;
-    srec->f1188 = f1188;
+    srec->disableAdaptation = f1188;
     PartModel_Reset(srec->parts);
     NoiseModel_Reset(srec->noise);
     MeanBlock_Reset(srec->means);
@@ -42,7 +42,7 @@ int Srec_ResetSession(struct Srec *srec, int hasReference, const char *primary, 
     sseReset(srec->sse);
     PreFilter_Reset(srec->filter);
     srec->f612 = 0;
-    srec->f1220 = f1220;
+    srec->cleanSubset = f1220;
     error = Srec_OpenPcmFile(srec, primary, &srec->primaryFile);
     if (!error)
         error = Srec_OpenPcmFile(srec, reference, &srec->referenceFile);

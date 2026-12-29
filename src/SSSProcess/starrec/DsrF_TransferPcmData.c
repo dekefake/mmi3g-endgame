@@ -1,31 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[476];
-    void (*notify)(int handle, int code, unsigned short *words, void *arg);
-    int f1908;
-    void *arg;
-    unsigned int nwords;
-};
-
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-void Srec_SetInput(void *srec, void *data, int size) __asm__("FUN_080b69f0");
-void Srec_SetReference(void *srec, void *data, int size) __asm__("FUN_080b6a94");
-int Srec_ProcessInput(void *srec, int last) __asm__("FUN_080b6d48");
-int Srec_ProcessRecorded(void *srec, int type) __asm__("FUN_080b7958");
-int Srec_HasReference(void *srec) __asm__("FUN_080c0ef4");
-int Srec_GetDataTypes(void *srec) __asm__("FUN_080c1128");
-int Srec_IsOffline(void *srec) __asm__("FUN_080c114c");
-int Srec_Lock(void *srec, int state) __asm__("FUN_080c11ac");
-void Srec_LeavePhase(void *srec, int state) __asm__("FUN_080c1248");
-int DsrF_UpdateState(int handle) __asm__("FUN_080ae7e4");
-int DsrF_GetEvent(int handle, unsigned short **words) __asm__("FUN_080adb3c");
-int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *reference, unsigned int referenceSize) __asm__("FUN_080aea40");
-
 static inline int DsrF_RunRecorded(int handle, struct DsrConfig *config)
 {
-    unsigned short *words;
+    struct DsrEvent *event;
     unsigned int count;
     int ret;
 
@@ -46,15 +24,15 @@ static inline int DsrF_RunRecorded(int handle, struct DsrConfig *config)
         StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: recorded data size to long");
         return 68;
     }
-    if (config->notify == 0)
+    if (config->call == 0)
         return 0;
-    ret = DsrF_GetEvent(handle, &words);
+    ret = DsrF_GetEvent(handle, &event);
     if (ret != 0)
         return ret;
-    count = *words;
-    if (config->nwords != count && count != 0) {
-        config->notify(handle, 0, words, config->arg);
-        config->nwords = count;
+    count = event->type;
+    if (config->last != count && count != 0) {
+        config->call(handle, 0, event, config->arg);
+        config->last = count;
     }
     return 0;
 }
@@ -93,7 +71,7 @@ static inline int DsrF_ProcessPcm(int handle, void *data, unsigned int size, voi
     return ret;
 }
 
-int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *reference, unsigned int referenceSize)
+int DsrF_TransferPcmData(int handle, void *data, unsigned int size, void *reference, unsigned int referenceSize)
 {
     int ret = DsrF_CheckState(handle, 1, 2, 3, DSR_ANY_STATE);
 

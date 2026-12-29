@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-int DSR_SetParam(void *handle, int id, ...) __asm__("FUN_080aa180");
 int SSDsr_StartRecog(void *dsr, const char *rules, int mode, int init_timeout, int max_timeout, int fin_timeout,
                      const char *name, int last) __asm__("FUN_080e8be8");
 int SSDsr_SetId(void *dsr, struct GCFStruct *msg) __asm__("FUN_080e650c");
@@ -38,13 +37,13 @@ static inline const char *VoiceEnroll(struct SSDsrEnroll *enroll, const char *ru
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
-    if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 270, 1) != 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+    if (DsrF_SetStarRecParam(SSDsr_GetHandle(enroll->dsr), 270, 1) != 0) {
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
     if (SSDsr_StartRecog(enroll->dsr, rules, 1, init_timeout, max_timeout, fin_timeout, "", 1) != 0) {
-        if (DSR_SetParam(SSDsr_GetF12(enroll->dsr), 270, 0) != 0)
+        if (DsrF_SetStarRecParam(SSDsr_GetHandle(enroll->dsr), 270, 0) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: DsrF_SetStarRecParam() failed");
         return "DSR_ERROR";
     }

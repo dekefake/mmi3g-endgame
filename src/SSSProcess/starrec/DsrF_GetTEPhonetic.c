@@ -1,51 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrConfig {
-    int f0[464];
-    int f1856;
-    int f1860;
-    int f1864;
-    int f1868;
-    int f1872[88];
-    int f2224;
-};
-
-struct DsrRules {
-    int f0[13];
-    int first;
-};
-
-struct DsrLexicon {
-    int f0[10];
-    struct DsrRules *rules;
-};
-
-struct DsrSrec {
-    int f0[62];
-    struct DsrLexicon *lexicon;
-    int f252[212];
-    char *transcription;
-    int f1104[11];
-    int f1148;
-    int f1152;
-    int f1156;
-    int f1160;
-};
-
-int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
-int Srec_StartNet(void *srec, int kind, int index, int value) __asm__("FUN_080bb2fc");
-void Srec_StopNet(void *srec) __asm__("FUN_080bb1f4");
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-int Srec_CheckWord(void *srec, int rule, int index, const char *name, const char *text, char *phones, int mode, int type, int *exists, int coding) __asm__("FUN_080bc3bc");
-int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, char *transcription, int *exists) __asm__("FUN_080b1df8");
-
-int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, char *transcription, int *exists)
+int DsrF_GetTEPhonetic(unsigned int handle, const char *word, const char *rulename, char *transcription, int *exists)
 {
     int index;
     int dummy;
     struct Dsr *dsr;
-    struct DsrSrec *srec;
+    struct Srec *srec;
     int type;
     int err;
     int ret;
@@ -62,11 +23,11 @@ int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, 
     } else {
         ret = 0;
         srec = DSR_handles[handle]->srec;
-        index = srec->lexicon->rules->first;
-        srec->f1148 = dsr->config->f2224;
-        srec->f1152 = dsr->config->f1856;
-        srec->f1156 = dsr->config->f1860;
-        srec->f1160 = dsr->config->f1864;
+        index = srec->phon->net->nlocal;
+        srec->ipa = dsr->config->ipa;
+        srec->spelledParts = dsr->config->spelledParts;
+        srec->spelledCased = dsr->config->spelledCased;
+        srec->spelledDigits = dsr->config->spelledDigits;
         if (rulename != 0) {
             type = Srec_FindModel(srec, rulename, &index);
             if (type < 0) {
@@ -83,12 +44,12 @@ int DsrF_CheckWord(unsigned int handle, const char *word, const char *rulename, 
         if (ret == 0) {
             err = Srec_StartNet(srec, 1, index, 0);
             if (err == 0)
-                err = Srec_CheckWord(srec, index, 0, word, word, 0, 0, dsr->mode, exists, 0);
+                err = Srec_CheckWord(srec, index, 0, word, word, 0, 0, dsr->wildcard, exists, 0);
             if (err == 0)
-                err = Srec_CheckWord(srec, index, 0, word, word, 0, 1, dsr->mode, &dummy, 0);
+                err = Srec_CheckWord(srec, index, 0, word, word, 0, 1, dsr->wildcard, &dummy, 0);
             Srec_StopNet(srec);
             if (err == 0) {
-                StarRec_PAL_strcpy(transcription, srec->transcription);
+                StarRec_PAL_strcpy(transcription, srec->text);
             } else if (err == -2) {
                 StarRec_PAL_strcpy(dsr->message, "error: no phonetics available for pGra parameter");
                 ret = 60;

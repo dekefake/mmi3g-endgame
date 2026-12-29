@@ -5,9 +5,9 @@ struct SSDsrData {
     int f12;
 };
 
-int SSDsr_GetF12(struct SSDsrData *d) __asm__("FUN_080e6468");
+int SSDsr_GetHandle(struct SSDsrData *d) __asm__("FUN_080e6468");
 
-int SSDsr_GetF12(struct SSDsrData *d)
+int SSDsr_GetHandle(struct SSDsrData *d)
 {
     int r = -1;
 

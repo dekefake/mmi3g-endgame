@@ -2,8 +2,6 @@
 #include "dsrservice.h"
 
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DsrF_AbortTraining(int handle) __asm__("FUN_080b1554");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_AbortTraining(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ed0d0");
 
 static inline int SSDsr_AbortTraining(struct SSDsr *dsr)

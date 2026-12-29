@@ -97,8 +97,8 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int size;
         int failed;
 
-        failed = ident_get(srec->ident, "SPM", &srec->f556[0], &size);
-        srec->f556[1] = !failed;
+        failed = ident_get(srec->ident, "SPM", &srec->spmId, &size);
+        srec->hasSpmId = !failed;
         failed = Srec_GetMelParams(srec->ident, &rate, &srec->frameSize, &high, &flag4, &flag0, &flag8);
         if (failed) {
             StarRec_PAL_strcpy(srec->message, "error: recognizer data and SW-release mismatch");

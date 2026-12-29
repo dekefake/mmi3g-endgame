@@ -1,37 +1,24 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrSrec {
-    int f0[65];
-    void *udp;
-    int f264[84];
-    int f600;
-    int f604[120];
-    void *lexicon;
-};
-
 int LexFind_Open(void *find, void *config, char *message, int size, int a, int count, char *names, int width, int *active) __asm__("FUN_081067b8");
-char *LangSet_GetNames(void *udp, int width) __asm__("FUN_0810a148");
-int LangSet_GetCount(void *udp) __asm__("FUN_0810a1d4");
-int Udp_TraceActivated(void *srec, int count) __asm__("FUN_0810a1e4");
 void Udp_FreeNames(void *names) __asm__("FUN_0810a218");
-int DsrF_OpenLexicon(int handle) __asm__("FUN_080b1b94");
 
-int DsrF_OpenLexicon(int handle)
+int DsrF_LoadUserDictionaries(int handle)
 {
     int active;
     char *names;
-    void *udp;
+    struct LangSet *langs;
     int err;
     int ret = DsrF_CheckState(handle, 3, 4, 11, 13, 14, DSR_END_STATES);
 
     if (ret == 0) {
-        udp = ((struct DsrSrec *)DSR_handles[handle]->srec)->udp;
-        names = LangSet_GetNames(udp, 10);
+        langs = DSR_handles[handle]->srec->langs;
+        names = LangSet_GetNames(langs, 10);
         if (names == 0)
             return 9;
-        err = LexFind_Open(((struct DsrSrec *)DSR_handles[handle]->srec)->lexicon, DSR_handles[handle]->config, DSR_handles[handle]->message, 257,
-                           ((struct DsrSrec *)DSR_handles[handle]->srec)->f600, LangSet_GetCount(udp), names, 10, &active);
+        err = LexFind_Open(DSR_handles[handle]->srec->find, DSR_handles[handle]->config->baseDir, DSR_handles[handle]->message, 257,
+                           (int)DSR_handles[handle]->srec->ident, LangSet_GetCount(langs), names, 10, &active);
         Udp_FreeNames(names);
         if (err == 0)
             err = Udp_TraceActivated(DSR_handles[handle]->srec, active);

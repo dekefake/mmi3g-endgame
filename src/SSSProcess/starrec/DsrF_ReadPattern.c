@@ -1,30 +1,24 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
-int DsrF_ReportModel(int code, char *message, const char *name) __asm__("FUN_080af078");
-int Srec_AddWords(void *srec, int index, int no, const char *text, const char *value) __asm__("FUN_080bce0c");
-int Srec_AddNet(void *srec, int index, const char *text, const char *value) __asm__("FUN_080bda0c");
-int DsrF_AddWords(int handle, const char *name, const char *text, const char *value) __asm__("FUN_080af350");
-
-int DsrF_AddWords(int handle, const char *name, const char *text, const char *value)
+int DsrF_ReadPattern(int handle, const char *name, unsigned int *size, unsigned char **data)
 {
     int ret = DsrF_CheckState(handle, 4, 11, 13, DSR_END_STATES);
-    void *srec;
+    struct Srec *srec;
     int index;
     int type;
     int err;
 
     if (ret == 0) {
         srec = DSR_handles[handle]->srec;
-        if (name == 0 || text == 0 || value == 0)
+        if (name == 0 || size == 0 || data == 0)
             ret = -20;
         if (ret == 0) {
             type = Srec_FindModel(srec, name, &index);
             if (type == 5)
-                err = Srec_AddWords(srec, index, -1, text, value);
+                err = Srec_AddWords(srec, index, -1, size, data);
             else if (type == 7 || type == 11)
-                err = Srec_AddNet(srec, index, text, value);
+                err = Srec_AddNet(srec, index, size, data);
             else if (type < 0)
                 err = -21;
             else

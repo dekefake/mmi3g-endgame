@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-int DsrF_CheckUtterances(void *handle, const char *rulename, int *patternId, unsigned int *count,
-                         int **list) __asm__("FUN_080aee78");
 int DSR_CheckUtterances(void *data, struct GCFStruct *msg) __asm__("FUN_08069f58");
 
 static inline const char *CheckUtterances(struct SSDsrEnroll *enroll, const char *rulename, int *patternId,
@@ -15,23 +13,23 @@ static inline const char *CheckUtterances(struct SSDsrEnroll *enroll, const char
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: SSDsr_SetErrorMsg() failed");
         return text;
     }
-    switch (DsrF_CheckUtterances(SSDsr_GetF12(enroll->dsr), rulename, patternId, count, list)) {
+    switch (DsrF_CheckUtterances(SSDsr_GetHandle(enroll->dsr), rulename, patternId, count, list)) {
     case 0:
         text = "DSR_OK";
         break;
     case 59:
         text = "DSR_VE_NOT_ENOUGH";
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: SSDsr_SetErrorMsg() failed");
         break;
     case 55:
         text = "DSR_VE_PATTERN_SIMILAR";
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: SSDsr_SetErrorMsg() failed");
         break;
     default:
         text = "DSR_ERROR";
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: SSDsr_SetErrorMsg() failed");
         break;
     }

@@ -3,7 +3,7 @@
 
 int Srec_IsTrainingReady(struct Srec *srec)
 {
-    if (srec->voices->basis && !srec->f1188)
+    if (srec->voices->basis && !srec->disableAdaptation)
         return 1;
     return 0;
 }

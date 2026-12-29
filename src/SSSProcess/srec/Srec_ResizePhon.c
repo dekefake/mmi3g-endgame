@@ -12,48 +12,48 @@ int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576)
     struct SrecTrace *lists = &phon->trace;
     int *values;
 
-    phon->f4576 = f4576;
+    phon->nbestAlternatives = f4576;
     phon->nframes = nframes;
     if (nstates != old) {
         phon->nlists = 0;
-        internStarRec_PAL_free(phon->paths.f36);
-        phon->paths.f36 = 0;
-        internStarRec_PAL_free(phon->paths.f40);
-        phon->paths.f40 = 0;
+        internStarRec_PAL_free(phon->paths.costs);
+        phon->paths.costs = 0;
+        internStarRec_PAL_free(phon->paths.values);
+        phon->paths.values = 0;
         for (i = 0; i < old; i++) {
             internStarRec_PAL_free(phon->paths.f8[i]);
             phon->paths.f8[i] = 0;
-            internStarRec_PAL_free(phon->paths.f12[i]);
-            phon->paths.f12[i] = 0;
-            internStarRec_PAL_free(phon->paths.f16[i]);
-            phon->paths.f16[i] = 0;
-            internStarRec_PAL_free(phon->paths.f20[i]);
-            phon->paths.f20[i] = 0;
-            internStarRec_PAL_free(phon->paths.f24[i]);
-            phon->paths.f24[i] = 0;
-            internStarRec_PAL_free(phon->paths.f28[i]);
-            phon->paths.f28[i] = 0;
-            internStarRec_PAL_free(phon->paths.f32[i]);
-            phon->paths.f32[i] = 0;
-            internStarRec_PAL_free(phon->paths.f4444[i]);
-            phon->paths.f4444[i] = 0;
+            internStarRec_PAL_free(phon->paths.words[i]);
+            phon->paths.words[i] = 0;
+            internStarRec_PAL_free(phon->paths.ids[i]);
+            phon->paths.ids[i] = 0;
+            internStarRec_PAL_free(phon->paths.names[i]);
+            phon->paths.names[i] = 0;
+            internStarRec_PAL_free(phon->paths.begins[i]);
+            phon->paths.begins[i] = 0;
+            internStarRec_PAL_free(phon->paths.ends[i]);
+            phon->paths.ends[i] = 0;
+            internStarRec_PAL_free(phon->paths.scores[i]);
+            phon->paths.scores[i] = 0;
+            internStarRec_PAL_free(phon->paths.links[i]);
+            phon->paths.links[i] = 0;
         }
         internStarRec_PAL_free(phon->paths.f8);
         phon->paths.f8 = 0;
-        internStarRec_PAL_free(phon->paths.f12);
-        phon->paths.f12 = 0;
-        internStarRec_PAL_free(phon->paths.f16);
-        phon->paths.f16 = 0;
-        internStarRec_PAL_free(phon->paths.f20);
-        phon->paths.f20 = 0;
-        internStarRec_PAL_free(phon->paths.f24);
-        phon->paths.f24 = 0;
-        internStarRec_PAL_free(phon->paths.f28);
-        phon->paths.f28 = 0;
-        internStarRec_PAL_free(phon->paths.f32);
-        phon->paths.f32 = 0;
-        internStarRec_PAL_free(phon->paths.f4444);
-        phon->paths.f4444 = 0;
+        internStarRec_PAL_free(phon->paths.words);
+        phon->paths.words = 0;
+        internStarRec_PAL_free(phon->paths.ids);
+        phon->paths.ids = 0;
+        internStarRec_PAL_free(phon->paths.names);
+        phon->paths.names = 0;
+        internStarRec_PAL_free(phon->paths.begins);
+        phon->paths.begins = 0;
+        internStarRec_PAL_free(phon->paths.ends);
+        phon->paths.ends = 0;
+        internStarRec_PAL_free(phon->paths.scores);
+        phon->paths.scores = 0;
+        internStarRec_PAL_free(phon->paths.links);
+        phon->paths.links = 0;
         internStarRec_PAL_free(phon->paths.lengths);
         phon->paths.lengths = 0;
         internStarRec_PAL_free(phon->history.f0);
@@ -104,38 +104,38 @@ int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576)
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f12 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f12) {
+        phon->paths.words = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.words) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f16 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f16) {
+        phon->paths.ids = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.ids) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f20 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f20) {
+        phon->paths.names = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.names) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f24 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f24) {
+        phon->paths.begins = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.begins) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f28 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f28) {
+        phon->paths.ends = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.ends) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f32 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f32) {
+        phon->paths.scores = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.scores) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f4444 = internStarRec_PAL_calloc(nstates, sizeof(int *));
-        if (!phon->paths.f4444) {
+        phon->paths.links = internStarRec_PAL_calloc(nstates, sizeof(int *));
+        if (!phon->paths.links) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
@@ -146,49 +146,49 @@ int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576)
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f12[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f12[i]) {
+            phon->paths.words[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.words[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f16[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f16[i]) {
+            phon->paths.ids[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.ids[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f20[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f20[i]) {
+            phon->paths.names[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.names[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f24[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f24[i]) {
+            phon->paths.begins[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.begins[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f28[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f28[i]) {
+            phon->paths.ends[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.ends[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f32[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f32[i]) {
+            phon->paths.scores[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.scores[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
-            phon->paths.f4444[i] = internStarRec_PAL_calloc(100, sizeof(int));
-            if (!phon->paths.f4444[i]) {
+            phon->paths.links[i] = internStarRec_PAL_calloc(100, sizeof(int));
+            if (!phon->paths.links[i]) {
                 Srec_FreePhon(&phon);
                 return 0xc510;
             }
         }
-        phon->paths.f36 = internStarRec_PAL_calloc(nstates, sizeof(int));
-        if (!phon->paths.f36) {
+        phon->paths.costs = internStarRec_PAL_calloc(nstates, sizeof(int));
+        if (!phon->paths.costs) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }
-        phon->paths.f40 = internStarRec_PAL_calloc(nstates, sizeof(int));
-        if (!phon->paths.f40) {
+        phon->paths.values = internStarRec_PAL_calloc(nstates, sizeof(int));
+        if (!phon->paths.values) {
             Srec_FreePhon(&phon);
             return 0xc510;
         }

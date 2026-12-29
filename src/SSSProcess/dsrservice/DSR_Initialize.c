@@ -7,7 +7,6 @@ int CDispatcher_SendInfo2Router(void *router, const char *msg);
 int StarRec_PAL_strlen(const char *s);
 int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr) __asm__("FUN_080e9d74");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_Initialize(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080eb79c");
 
 static inline int SSDsr_SendVersionInfo2Router(struct SSDsr *dsr)

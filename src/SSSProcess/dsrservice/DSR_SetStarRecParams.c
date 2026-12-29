@@ -4,8 +4,6 @@
 int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 unsigned int StarRec_PAL_strlen(const char *s);
-int DsrF_SetParams(int handle, const char *params) __asm__("FUN_080a99f8");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_SetStarRecParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080eb27c");
 
 static inline int SSDsr_SetStarRecParams(struct SSDsr *dsr, const char *params)

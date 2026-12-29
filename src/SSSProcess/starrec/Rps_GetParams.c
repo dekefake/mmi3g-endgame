@@ -3,9 +3,6 @@
 
 void *memset(void *p, int c, unsigned int size);
 int StarRec_PAL_strcspn(const char *s, const char *set);
-int Rps_AppendParam(char *text, unsigned int size, struct RpsItem *param) __asm__("FUN_08104684");
-void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
-int Rps_GetParams(struct Rps *rps, char *text, unsigned int size) __asm__("FUN_08104878");
 
 int Rps_GetParams(struct Rps *rps, char *text, unsigned int size)
 {

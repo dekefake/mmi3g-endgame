@@ -3,6 +3,8 @@
 
 #include "grammar.h"
 
+struct Srec;
+
 struct Tag {
     struct Tag *next;
     int f4;
@@ -77,7 +79,7 @@ struct ChartValue {
     int *scores;
     short kind;
     int key;
-    short count;
+    unsigned short count;
     int f28;
     int f32;
     union {
@@ -107,7 +109,9 @@ struct GrammarInfo {
     int f8;
     int f12;
     int nsymbols;
-    int f20[3];
+    int f20;
+    int f24;
+    int f28;
     int nrules;
     int f36;
     int firstSymbol;
@@ -153,8 +157,8 @@ struct Chart {
     struct ChartPath *path;
     void *f136;
     int f140;
-    const char *(*text)(void *srec, int index);
-    void *srec;
+    const char *(*text)(struct Srec *srec, int index);
+    struct Srec *srec;
 };
 
 #define CHART_FAIL(chart, once) \
@@ -203,7 +207,7 @@ int Tag_CountSymbols(struct Tag *tag) __asm__("FUN_08113d54");
 int *Tag_GetSymbols(struct Chart *chart, struct Tag *tag, int *symbols) __asm__("FUN_08113d7c");
 void GrammarInfo_Init(struct GrammarInfo *info) __asm__("FUN_0810f43c");
 void Chart_Start(struct Chart *chart, struct GrammarInfo *info, void *f136, int f140,
-                 const char *(*text)(void *srec, int index), void *srec) __asm__("FUN_0810f468");
+                 const char *(*text)(struct Srec *srec, int index), struct Srec *srec) __asm__("FUN_0810f468");
 void Chart_AddRule(struct Chart *chart, int from, int to, struct ChartRule *rule, unsigned int *symbol,
                    struct ChartEntry *left, struct ChartEntry *right, int score) __asm__("FUN_0810f2d4");
 void Chart_PredictRules(struct Chart *chart, int from, int to, struct ChartEntry *left) __asm__("FUN_0810f638");
