@@ -527,7 +527,6 @@ static void guess_fun(struct completion *c)
     static char buf[32];
     unsigned start, end, len, mlen, nmatch, i;
     int ch;
-    register const short *lt asm("r6");
     char *s, *q, *match;
     char *p;
     const char *name;
@@ -561,7 +560,7 @@ static void guess_fun(struct completion *c)
             mlen = strlen(match);
         } else {
             for (i = len; i < mlen && (ch = (unsigned char)match[i]) != '\0'
-                          && (lt = _Tolotab)[ch] == lt[(unsigned char)name[i]];
+                          && tolower(ch) == tolower((unsigned char)name[i]);
                  i++)
                 ;
             mlen = i;
