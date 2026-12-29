@@ -8,7 +8,8 @@
 void *memset(void *data, int value, unsigned size);
 void h264bp_luma_dc_dequant(short *coefficients, int scale);
 void h264bp_cavlc_residual(H264Decoder *decoder, MacroblockInfo *mb, int index, int start);
-void fn_8098e58c(short *coefficients, int parameters, Bitstream *bits, int context, int *unknown);
+void fn_8098e58c(short *coefficients, int parameters, const void *scale, Bitstream *bits, int context, int *unknown);
+
 
 int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, int mb_type)
 {
@@ -19,17 +20,14 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
     Bitstream *bits = decoder->bits;
     short *coefficients = decoder->coefficients + index * COEFFICIENTS_PER_MB;
     unsigned position;
+    int number;
     signed char qp_delta;
     unsigned char cbp;
     int start;
-    unsigned char blocks;
     unsigned *data = bits->data;
-    unsigned char scale;
-    unsigned char *above_count;
-    unsigned char context;
-    int shift;
 
     if (mb_type == 0) {
+        number = index;
         decoder->mb_types->mb_type = 0;
         h264bp_cavlc_intra_4x4_modes(decoder, mb->use_predicted_mode, mb->intra_4x4_pred_mode);
         position = bits->position;
@@ -48,6 +46,7 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
                 h264bp_update_qp(decoder, qp_delta);
         }
     } else {
+        number = index;
         decoder->mb_types->mb_type = 1;
         position = bits->position;
         mb->intra_chroma_pred_mode = READ_LOCAL_UE();
@@ -57,26 +56,32 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
         qp_delta = READ_LOCAL_SE();
         if (qp_delta)
             h264bp_update_qp(decoder, qp_delta);
-        scale = *(unsigned char *)decoder->luma_scale;
-        decoder->left_luma_counts = decoder->saved_left_luma_counts[0];
-        above_count = (unsigned char *)(decoder->above_luma_counts + mb->mb_x);
-        context = 0;
-        blocks = 0;
+        {
+            unsigned char scale;
+            unsigned char *above_count;
+            unsigned char context;
+            unsigned char blocks;
+            int shift;
 
-        if (left_available) {
-            context = *(unsigned char *)&decoder->left_luma_counts;
-            blocks = 1;
+            scale = *(unsigned char *)decoder->luma_scale;
+            decoder->left_luma_counts = decoder->saved_left_luma_counts[0];
+            above_count = (unsigned char *)(decoder->above_luma_counts + mb->mb_x);
+            context = 0;
+            blocks = 0;
+            if (left_available) {
+                context = *(unsigned char *)&decoder->left_luma_counts;
+                blocks = 1;
+            }
+            if (above_available) {
+                context += *above_count;
+                blocks++;
+            }
+            context += blocks >= 2;
+            context >>= blocks >> 1;
+            shift = decoder->qp_div_6;
+            fn_8098e58c(coefficients, shift + 0x11000, decoder->luma_scale, bits, context, &decoder->unknown_9c);
+            h264bp_luma_dc_dequant(coefficients, scale << shift);
         }
-        if (above_available) {
-            context += *above_count;
-            blocks++;
-        }
-        context += blocks >= 2;
-        context >>= blocks >> 1;
-
-        shift = decoder->qp_div_6;
-        fn_8098e58c(coefficients, shift + 0x11000, bits, context, &decoder->unknown_9c);
-        h264bp_luma_dc_dequant(coefficients, scale << shift);
         start = 1;
     }
     mb->qp = decoder->qp;
@@ -87,14 +92,13 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
         decoder->saved_above_luma_counts[x] = above[x];
         decoder->left_luma_counts = 0;
         decoder->left_chroma_counts = 0;
-
         memset(decoder->luma_counts + x * 4, 0, 16);
         memset(above + x, 0, 4);
         mb->unknown_c = 0;
         mb->unknown_e = 0;
         decoder->chroma_counts[0] = 0;
     } else {
-        h264bp_cavlc_residual(decoder, mb, index, start);
+        h264bp_cavlc_residual(decoder, mb, number, start);
     }
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;

@@ -6,12 +6,16 @@ void h264bp_release_current_buffer(H264Decoder *decoder);
 
 void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
 {
+    PictureState *picture;
     PicOrder *order;
     SliceHeader *slice = decoder->slice;
+    int lsb;
+    int msb;
 
     decoder->reference_marking_done = 1;
     decoder->slice_done = 1;
-    if (!(decoder->picture->errors & 1)) {
+    picture = decoder->picture;
+    if (!(picture->errors & 1)) {
         if (!slice->picture_released) {
             slice->picture_released = 1;
             decoder->mb_count = 0;
@@ -20,6 +24,7 @@ void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
         h264bp_mark_reference(decoder);
         decoder->mb_count = 0;
         order = &decoder->order;
+        decoder->mb_count = 0;
         if (!idr && slice->nal_ref_idc)
             decoder->previous_ref_frame_num = slice->frame_num;
         if (idr || slice->has_mmco5)
@@ -38,7 +43,7 @@ void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
             order[-1].bottom_field = order->bottom_field;
         }
     } else {
-        decoder->picture->errors ^= 1;
+        picture->errors ^= 1;
         h264bp_release_current_buffer(decoder);
     }
 }
