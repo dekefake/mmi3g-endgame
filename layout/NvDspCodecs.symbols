@@ -101,8 +101,17 @@
 8079682c fn_8079682c
 8079694c transfer_scheduler_run
 80797258 transfer_scheduler_update_status
+807978f0 src_linear_open
 80797c18 src_create
+80797c64 src_polyphase_open
 80797f6c src_delete
+80798040 src_filter_1ch
+807981bc src_filter_2ch
+8079845c src_filter_3ch
+8079886c src_filter_4ch
+80798d80 src_filter_5ch
+807991c8 src_filter_6ch
+80799ac0 src_open
 80799bc0 audio_mixer_init
 80799c0c audio_mixer_exit
 80799c24 audio_mixer_send_reply
@@ -789,6 +798,7 @@
 80953740 mp3enc_codec_control
 80953df8 mp3enc_version
 80953e68 mp3enc_codec_process
+80955be0 src_coeffs
 8095cf00 h264mp_inter_predict
 8095d940 h264mp_copy_block
 8095d9e0 h264mp_mc_bi_average
@@ -957,6 +967,7 @@
 809c2ac8 ac3dec_alg_free
 809c2b20 ac3dec_codec_control
 809c31f8 ac3dec_codec_process
+809c3820 src_shifts
 809c8260 divx3_alg_alloc
 809c8360 divx3_alg_free
 809c8520 divx3_alg_init

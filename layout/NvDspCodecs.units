@@ -295,7 +295,6 @@
 8085c428 40 src/NvDspCodecs/mp3enc/mp3enc_bitrate_pairs.c
 8085c468 8 src/NvDspCodecs/mp3enc/mp3enc_mpeg_version_names.c
 8085c470 101 src/NvDspCodecs/bios/ctypes_table.c
-8085c5d0 6a src/NvDspCodecs/mixer/src_functions_strings.c
 8085c640 40 src/NvDspCodecs/dts/dts_sample_rates.c
 8085c680 80 src/NvDspCodecs/dts/dts_bit_rates.c
 8085c7c0 60 src/NvDspCodecs/dts/dts_block_code_quant.c

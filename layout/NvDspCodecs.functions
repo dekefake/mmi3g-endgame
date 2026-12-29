@@ -1,5 +1,6 @@
 # address size source section flags
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+80798040 17c src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text:_src_filter_1ch -o2 --symdebug:none
 80799bc0 2684 src/NvDspCodecs/mixer/NvMixer_Audio.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
@@ -19,6 +20,7 @@
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8085c0c0 155 src/NvDspCodecs/mixer/NvMixer_Audio.c .const
+8085c578 c2 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .const -o2 --symdebug:none
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
