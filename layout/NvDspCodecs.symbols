@@ -193,6 +193,16 @@
 80759ca0 wma_version
 80759e30 wma_control
 8075a320 wma_process
+8075ce40 wma_bits_reset
+8075ce54 wma_bits_start_packet
+8075ceec wma_bits_peek_last
+8075cfac wma_bits_peek
+8075d07c wma_bits_fill_last
+8075d104 wma_bits_fill
+8075d194 wma_bits_get
+8075d274 wma_bits_skip
+8075d32c wma_bits_add_packet
+8075d570 wma_bits_init
 807692b4 mpeg4_process
 8076b6d8 mpeg4_control
 8076caa0 mpeg4_alg_moved

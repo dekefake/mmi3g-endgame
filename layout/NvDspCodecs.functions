@@ -223,6 +223,16 @@
 8074f3e4 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f3e4 -o2 --symdebug:none
 8074f440 1a4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f440 -o2 --symdebug:none
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
+8075ce40 14 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_reset 4.32 -o2 -ml3 -mt
+8075ce54 98 src/NvDspCodecs/wma/wma_bits.c .gap=_wma_bits_start_packet 4.32 -o2 -ml3 -mt
+8075ceec c0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_peek_last 4.32 -o2 -ml3 -mt
+8075cfac d0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_peek 4.32 -o2 -ml3 -mt
+8075d07c 88 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_fill_last 4.32 -o2 -ml3 -mt
+8075d104 90 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_fill 4.32 -o2 -ml3 -mt
+8075d194 e0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_get 4.32 -o2 -ml3 -mt
+8075d274 b8 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_skip 4.32 -o2 -ml3 -mt
+8075d32c 244 src/NvDspCodecs/wma/wma_bits.c .gap=_wma_bits_add_packet 4.32 -o2 -ml3 -mt
+8075d570 48 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_init 4.32 -o2 -ml3 -mt
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
 807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
 807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
