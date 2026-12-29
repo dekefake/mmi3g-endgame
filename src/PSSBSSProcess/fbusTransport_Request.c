@@ -31,7 +31,7 @@ struct fbusTransport {
 };
 
 struct fbusTransport_cfg {
-    int a;
+    long a;
     int b;
     int c;
 };
@@ -60,22 +60,15 @@ unsigned int GPhoneTimer_Deadline(unsigned int ms) __asm__("FUN_0815cde4");
 
 int fbusTransport_Request(void *h, struct fbusTransport_req *r) __asm__("FUN_080c2878");
 
-static int sFbusTransport_SetMode(struct fbusTransport *t, struct fbusTransport_cfg *c0)
+static int sFbusTransport_SetMode(struct fbusTransport *t, struct fbusTransport_cfg *c)
 {
     struct FbusPhonet_req req;
-    int tmp;
-    int a;
 
     t->x20 = 2;
-    {
-        register struct fbusTransport_cfg *c __asm__("r3") = c0;
-        t->x3c = c->b;
-        tmp = c->c;
-    }
-    a = c0->a;
-    t->x40 = tmp;
+    t->x3c = c->b;
+    t->x40 = c->c;
     t->x44 = 0;
-    switch (a) {
+    switch (c->a) {
     case 1:
         t->mode = 6;
         break;

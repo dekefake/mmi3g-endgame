@@ -6,6 +6,8 @@ int obex_chSendFinal(struct obex *o, unsigned char op, unsigned char kind) __asm
 
 int obex_srvSend(struct obex *o, int body, int final) __asm__("FUN_081e33e4");
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
 int obex_srvSend(struct obex *o, int body, int final)
 {
     int ret;
@@ -13,9 +15,6 @@ int obex_srvSend(struct obex *o, int body, int final)
     unsigned short n;
     int kind;
     unsigned char *mode;
-    unsigned short *p;
-    int v;
-    int len;
 
     obex_lock();
     __asm__ volatile ("" : : "r" (body));
@@ -47,14 +46,7 @@ int obex_srvSend(struct obex *o, int body, int final)
                         obex_chReset(&o->ch);
                         if (o->f2a0 == 0) {
                             kind = 2;
-                            p = &o->f2a0;
-                            if (o->f29c + 3U < obex_chLimit(&o->ch, 2)) {
-                                len = o->f29c;
-                                __asm__ volatile ("" : : "r" (len));
-                                v = len + 3;
-                            } else
-                                v = obex_chLimit(&o->ch, 2);
-                            *p = v;
+                            o->f2a0 = MIN(o->f29c + 3U, obex_chLimit(&o->ch, 2));
                             if (o->f29c == -1)
                                 o->f2a0 = 0;
                         }

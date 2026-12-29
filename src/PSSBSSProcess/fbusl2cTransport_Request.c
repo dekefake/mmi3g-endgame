@@ -42,7 +42,7 @@ struct fbusl2cTransport {
 };
 
 struct fbusl2cTransport_cfg {
-    int a;
+    long a;
     int b;
     int c;
 };
@@ -65,19 +65,15 @@ void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy
 
 int fbusl2cTransport_Request(void *h, struct fbusl2cTransport_req *r) __asm__("FUN_080c1a1c");
 
-static int sFbusl2cTransport_SetMode(struct fbusl2cTransport *t, struct fbusl2cTransport_req *r)
+static int sFbusl2cTransport_SetMode(struct fbusl2cTransport *t, struct fbusl2cTransport_cfg *c)
 {
     struct FbusPhonet_req req;
-    int tmp;
-    struct fbusl2cTransport_cfg *c;
 
     t->x20 = 2;
-    c = &r->cfg;
-    tmp = r->cfg.a;
     t->x3c = c->b;
     t->x40 = c->c;
     t->x44 = 0;
-    switch (tmp) {
+    switch (c->a) {
     case 1:
         t->mode = 6;
         break;
@@ -138,7 +134,7 @@ int fbusl2cTransport_Request(void *h, struct fbusl2cTransport_req *r)
         t->x20 = 3;
         return 0;
     case 4:
-        return sFbusl2cTransport_SetMode(t, r);
+        return sFbusl2cTransport_SetMode(t, &r->cfg);
     case 5:
         t->x3c = r->cfg.a;
         t->x40 = r->cfg.b;
