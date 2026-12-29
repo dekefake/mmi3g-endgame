@@ -142,28 +142,25 @@ int CHBFontFusionProvider::createFont(CHBString fileName, CHBFont *font)
     FontStyle style;
     FontMatrix matrix;
     clearMemory(&style, 0, sizeof(style));
+    bool failed = true;
     data = new CHBFontData;
     if (!data) {
         trace.warning(s_allocationError);
-        goto failed;
-    }
-    {
+    } else {
         clearMemory(data, 0, sizeof(CHBFontData));
         font->m_data = data;
-        {
-            index = m_fileNames.indexOf(fileName);
-            if (index == -1) {
-                m_fileNames.append(fileName);
-                m_references.add(0);
-                index = m_fileNames.count() - 1;
-            }
-            m_references[index]++;
-            file = m_manager->files()->load(fileName);
-            unsigned size = m_manager->files()->size(fileName);
-            if (isZero(size) | isZero((unsigned)file)) {
-                trace.error(s_loadError);
-                goto failed;
-            }
+        index = m_fileNames.indexOf(fileName);
+        if (index == -1) {
+            m_fileNames.append(fileName);
+            m_references.add(0);
+            index = m_fileNames.count() - 1;
+        }
+        m_references[index]++;
+        file = m_manager->files()->load(fileName);
+        unsigned size = m_manager->files()->size(fileName);
+        if (isZero(size) | isZero((unsigned)file)) {
+            trace.error(s_loadError);
+        } else {
             if ((font->m_style & 1) != 0) {
                 style.m_shapeGlyph = tsi_SHAPET_BOLD_GLYPH;
                 style.m_shapeMetrics = tsi_SHAPET_BOLD_METRICS;
@@ -182,44 +179,43 @@ int CHBFontFusionProvider::createFont(CHBString fileName, CHBFont *font)
             memory = tsi_NewMemhandler(&m_error);
             if (m_error) {
                 trace.error(s_memoryError, m_error);
-                goto failed;
-            }
-            stream = New_InputStream3(memory, file, size, &m_error);
-            if (m_error) {
-                trace.error(s_newStreamError, m_error);
-                goto failed;
-            }
-            int type = FF_FontTypeFromStream(stream, &m_error);
-            if (m_error) {
-                trace.error(s_typeError, m_error);
-                goto failed;
-            }
-            fontClass = FF_New_sfntClass(memory, type, index, stream, 0, &style, &m_error);
-            if (m_error) {
-                trace.error(s_newClassError, m_error);
-                goto failed;
-            }
-            scaler = NewT2K(memory, fontClass, &m_error);
-            if (m_error) {
-                trace.error(s_newScalerError, m_error);
-                goto failed;
-            }
-            scaler->m_font->m_platform = 3;
-            scaler->m_font->m_encoding = 1;
-            T2K_SetNameString(scaler, 1033, 4, &m_error);
-            if (m_error) {
-                trace.error(s_nameError, m_error);
-                goto failed;
-            }
-            T2K_NewTransformation(scaler, 1, 72, 72, &matrix, 1, &m_error);
-            if (m_error) {
-                trace.error(s_transformError, m_error);
-                goto failed;
+            } else {
+                stream = New_InputStream3(memory, file, size, &m_error);
+                if (m_error) {
+                    trace.error(s_newStreamError, m_error);
+                } else {
+                    int type = FF_FontTypeFromStream(stream, &m_error);
+                    if (m_error) {
+                        trace.error(s_typeError, m_error);
+                    } else {
+                        fontClass = FF_New_sfntClass(memory, type, index, stream, 0, &style, &m_error);
+                        if (m_error) {
+                            trace.error(s_newClassError, m_error);
+                        } else {
+                            scaler = NewT2K(memory, fontClass, &m_error);
+                            if (m_error) {
+                                trace.error(s_newScalerError, m_error);
+                            } else {
+                                scaler->m_font->m_platform = 3;
+                                scaler->m_font->m_encoding = 1;
+                                T2K_SetNameString(scaler, 1033, 4, &m_error);
+                                if (m_error) {
+                                    trace.error(s_nameError, m_error);
+                                } else {
+                                    T2K_NewTransformation(scaler, 1, 72, 72, &matrix, 1, &m_error);
+                                    if (m_error)
+                                        trace.error(s_transformError, m_error);
+                                    else
+                                        failed = false;
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
-    if (0) {
-    failed:
+    if (failed) {
         if (data)
             delete data;
         font->m_data = 0;
