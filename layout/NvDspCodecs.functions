@@ -1,4 +1,17 @@
 # address size source section flags
+80015c00 2ec src/NvDspCodecs/wmapro/wmapro_util.c .text 4.32 -o2 -ml3 -mt
+800161a0 13c src/NvDspCodecs/wmapro/wmapro_scale.c .text 4.32 -o2 -ml3 -mt
+80016400 48 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_free 4.32 -o2 -ml3 -mt
+80016460 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_moved 4.32 -o2 -ml3 -mt
+80016480 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016480 4.32 -o2 -ml3 -mt
+800164a0 8 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_control 4.32 -o2 -ml3 -mt
+800164c0 8 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_num_alloc 4.32 -o2 -ml3 -mt
+800164e0 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_800164e0 4.32 -o2 -ml3 -mt
+80016500 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016500 4.32 -o2 -ml3 -mt
+80016520 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016520 4.32 -o2 -ml3 -mt
+8001b5ec 20 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_alloc 4.32 -o2 -ml3 -mt
+8001b60c 9c src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_check_memory 4.32 -o2 -ml3 -mt
+8001b7dc c4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_get_version 4.32 -o2 -ml3 -mt
 80735440 88 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_fn_80735440 -o2 --symdebug:none
 807354c8 354 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_dma_init -o2 --symdebug:none
 8073581c b4 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_get_channels -o2 --symdebug:none
@@ -403,6 +416,7 @@
 807d7b00 80 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_get
 807d8000 6c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_put
 807d9120 28 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_init
+807d91e0 28 src/NvDspCodecs/wmapro/wmapro_handle.c .text 4.32 -o2 -ml3 -mt
 80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
 80817780 2180 src/NvDspCodecs/main/NvMain.c .far
 8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far
@@ -443,6 +457,7 @@
 8085c0c0 155 src/NvDspCodecs/mixer/NvMixer_Audio.c .const
 8085c578 c2 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .const -o2 --symdebug:none
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085c920 64 src/NvDspCodecs/wmapro/wmapro_alg.c .const 4.32 -o2 -ml3 -mt
 8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const
 8085ca48 5d src/NvDspCodecs/mixer/NvMixer_Video.c .const
