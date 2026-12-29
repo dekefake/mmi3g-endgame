@@ -364,7 +364,9 @@ struct CRouteCostSection {
     int m_routeId;
     unsigned int m_60 : 5;
     unsigned int m_isTimeRestricted : 1;
-    unsigned int m_66 : 4;
+    unsigned int m_66 : 1;
+    unsigned int m_isSegmented : 1;
+    unsigned int m_68 : 2;
     unsigned int m_hasTunnel : 1;
     unsigned int m_71 : 3;
     unsigned int m_hasFerry : 1;

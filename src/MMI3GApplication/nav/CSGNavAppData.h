@@ -173,9 +173,11 @@ public:
     CNavRouteOption();
     ~CNavRouteOption();
     CNavRouteOption &operator=(const CNavRouteOption &other) __asm__("FUN_0833e998");
+    bool operator==(const CNavRouteOption &other) const __asm__("FUN_0833e9b4");
 
-private:
-    int m_0[3];
+    int m_0;
+    long m_option;
+    long m_value;
 };
 
 class CNavPoiInfo {
@@ -241,7 +243,8 @@ public:
     CNavCountry &operator=(const CNavCountry &other) __asm__("FUN_083391e0");
 
 private:
-    int m_0[1];
+    char m_0;
+    char m_1;
 };
 
 class CNavTextInfo {
@@ -252,7 +255,9 @@ public:
     CNavTextInfo &operator=(const CNavTextInfo &other) __asm__("FUN_083392cc");
 
 private:
-    int m_0[3];
+    int m_0;
+    int m_4;
+    char m_8;
 };
 
 class CNavTimeInfo {

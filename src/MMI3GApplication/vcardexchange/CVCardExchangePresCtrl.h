@@ -325,6 +325,8 @@ private:
     bool readIds(CHBDmsSqlView *view, CHBList<long long> &ids) __asm__("FUN_088a27c8");
     bool readHashcodes(CHBDmsSqlView *view, CHBList<unsigned long long> &hashcodes) __asm__("FUN_088a3964");
     void invertSelection(unsigned count, CHBList<long long> &ids) __asm__("FUN_088a28cc");
+    void candidatesReceived() __asm__("FUN_088a3ff0");
+    void removeIds(const CHBList<long long> &available, CHBList<long long> &ids) __asm__("FUN_088a25cc");
     void startExport() __asm__("FUN_088a3e7c");
 
     CHBDmsSqlClient *m_dms;

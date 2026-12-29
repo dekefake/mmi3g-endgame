@@ -24,6 +24,9 @@ class CTmcTableLoader {
 public:
     CTmcTableLoader();
 
+    void reset() __asm__("FUN_08267554");
+    int beginBuildList() __asm__("FUN_082677ac");
+    int endBuildList() __asm__("FUN_082677fc");
     int step() __asm__("FUN_082675e4");
     int start(CTmcTableQueue *queue, int minimum, int maximum) __asm__("FUN_082676c8");
 

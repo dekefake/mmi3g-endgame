@@ -163,3 +163,37 @@ void CCarParkingSystemBAPHandler::sendShowPopup(const int &v)
         }
     }
 }
+
+int CCarParkingSystemBAPHandler::checkA_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 1 && propByte((char *)resolveParking(handle) + 0x388) == 1)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 1 && propByte((char *)resolveRvc(handle) + 0x2c8) == 1)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkC_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 2)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 2)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkD_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 1)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 1)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkE()
+{
+    if (propByte((char *)resolveRvc(handle) + 0x2b0) == 255 && propByte((char *)resolveRvc(handle) + 0x2c8) == 0)
+        return 1;
+    return 0;
+}

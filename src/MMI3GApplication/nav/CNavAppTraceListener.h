@@ -12,6 +12,7 @@ struct CNavAppTraceEvent {
 class CNavAppTraceListener {
 public:
     void processEvent(const CNavAppTraceEvent &event) __asm__("FUN_08127188");
+    const CNavInputState &inputState() const { return m_inputState; }
 
 private:
     int m_0[4];

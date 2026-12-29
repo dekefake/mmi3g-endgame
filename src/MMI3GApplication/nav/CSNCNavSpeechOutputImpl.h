@@ -11,6 +11,7 @@
 class CNavSpeechLanguage {
 public:
     CNavSpeechLanguage();
+    CNavSpeechLanguage(unsigned char language, unsigned char region, unsigned short variant);
     virtual ~CNavSpeechLanguage();
     CNavSpeechLanguage &operator=(const CNavSpeechLanguage &other)
     {
@@ -157,22 +158,42 @@ private:
     int m_4[4];
 };
 
+class CNavSpeechLanguageList {
+public:
+    CNavSpeechLanguageList(const void *data);
+    virtual ~CNavSpeechLanguageList();
+    int count() const __asm__("FUN_08e3b7b8");
+
+private:
+    int m_4[11];
+};
+
+struct SNavVoiceOutput {
+    SNavVoiceOutput();
+    ~SNavVoiceOutput();
+
+    unsigned short m_id;
+    unsigned short m_kind;
+    unsigned short m_priority;
+    CHBString m_text;
+};
+
 class CSNCNavSpeechOutputStub {
 public:
     CSNCNavSpeechOutputStub();
     virtual ~CSNCNavSpeechOutputStub();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual void setAvailableLanguages(const CNavSpeechLanguageList &languages);
     virtual void v5();
-    virtual void v6();
+    virtual void setVoiceOutput(const SNavVoiceOutput &output);
     virtual void v7();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void v13();
+    virtual void languageResult(const CNavSpeechLanguage &language, const unsigned char &result);
     virtual void availableSpeakersResult(const CHBMessageAddress &client, const CNavSpeechLanguage &language, const CNavSpeakerList &speakers);
     virtual void v15();
     virtual void voiceAdviceFinished(const CHBMessageAddress &client);

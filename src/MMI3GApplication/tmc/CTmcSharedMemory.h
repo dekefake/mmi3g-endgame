@@ -41,6 +41,7 @@ public:
     unsigned short m_country;
     unsigned short m_positionCode;
     CTmcLocationCode m_locations[5];
+    unsigned m_isIncident : 1;
 };
 
 class CTmcRecordExtension {
@@ -79,6 +80,8 @@ public:
 
 class CTmcSharedMemory {
 public:
+    int initialize(CTmcRecordLayout *layout, unsigned length) __asm__("FUN_080fb608");
+    int version(int &major, int &minor) const __asm__("FUN_080fb64a");
     const void *at(unsigned offset) const __asm__("FUN_080dcebc");
     int readField(unsigned offset, unsigned field) const __asm__("FUN_080f7f58");
     int readOnRoute(unsigned offset, int &value) const __asm__("FUN_080fb0ec");
@@ -101,6 +104,12 @@ public:
         __asm__("FUN_080fb5b4");
 
 private:
+    int isOnRoute(const CTmcRecord *record) const __asm__("FUN_080fb06c");
+    int hasLocationText(const CTmcRecord *record) const __asm__("FUN_080fb080");
+    int isExtremelyUrgent(const CTmcRecord *record) const __asm__("FUN_080fb094");
+    int isUrgent(const CTmcRecord *record) const __asm__("FUN_080fb0aa");
+    int isOppositeDirection(const CTmcRecord *record) const __asm__("FUN_080fb0c0");
+    int isRouteCalculationAffected(const CTmcRecord *record) const __asm__("FUN_080fb0d2");
     const int *field(const CTmcRecord *record, unsigned field) const __asm__("FUN_080faff8");
     int fieldValue(const CTmcRecord *const record, unsigned field) const __asm__("FUN_080fb038");
     int position(const CTmcRecord *const record, unsigned index, CTmcPosition &position) const __asm__("FUN_080fb2f0");

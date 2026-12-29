@@ -150,7 +150,7 @@ void CNavDeviceStatusControlCtrl::onUpdate(const SNCUpdateEvent &event)
         updateMetricSystems(update);
         break;
     case 0xc0000006:
-        updateDaylightSaving(update);
+        updateSoftwareVersion(update);
         break;
     case 0xc0000007:
         updateTimeZone(update);

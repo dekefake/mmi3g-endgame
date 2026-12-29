@@ -11,6 +11,8 @@ struct CBrowserAddress {
     unsigned char m_bytes[16];
 };
 
+enum { DNS_PENDING = 1, DNS_RESOLVED = 2 };
+
 struct CBrowserDnsSlot {
     CBrowserDnsSlot() __asm__("FUN_083c3ea0");
 
@@ -27,6 +29,7 @@ public:
     void cancelRequest(int ticket) __asm__("FUN_083c4110");
     int isResolved(int ticket) __asm__("FUN_083c416c");
     int getAddressV4(int ticket, unsigned *address, int count, int *lifetime) __asm__("FUN_083c41f8");
+    void resolved(int ticket, const CHBString &host, unsigned address) __asm__("FUN_083c42d4");
     int requestResolve(const char *host, int length) __asm__("FUN_083c4674");
 
 private:

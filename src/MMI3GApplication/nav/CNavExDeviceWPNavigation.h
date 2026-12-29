@@ -29,6 +29,9 @@ public:
     void responseWP_TrackpointNavigationDataGet(const CMostHandle &handle, unsigned char state, const CNavWaypointList &list) __asm__("FUN_08e200a0");
     void responseWP_TrackpointGuidanceDataGet(const CMostHandle &handle, unsigned char state, const CNavWaypointList &list) __asm__("FUN_08e2015c");
     void responseWP_NextWaypointInfo(const CMostHandle &handle, const CHBString &name, const CNavWritable &description) __asm__("FUN_08e2044c");
+    void responseWP_TrackpointCreate(const CMostHandle &handle, const CNavWritable &destination) __asm__("FUN_08e1ff50");
+    void responseWP_WayPointCreate(const CMostHandle &handle, const CNavWritable &destination) __asm__("FUN_08e1fff8");
+    void responseWP_LatestTrackpoint(const CMostHandle &handle, const CNavWritable &destination) __asm__("FUN_08e202d4");
 
 private:
     void registerClients() __asm__("FUN_08e2051c");

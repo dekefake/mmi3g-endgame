@@ -1,5 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-class CGPoiEntry;
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
+#include "CHBString.h"
+
+enum { POI_ID = 123 };
+
+extern "C" int atoi(const char *text) __asm__("FUN_0804c9d8");
+
+class CGPoiEntry {
+public:
+    int getText(int criterion, CHBString &text) const __asm__("FUN_08343a40");
+};
 
 struct CGPoiInfo {
     const CGPoiEntry *m_entry;
@@ -12,6 +22,7 @@ struct CGPoiInfo {
 class CGPois {
 public:
     int count() const { return m_count; }
+    const CGPoiEntry &operator[](int i) const __asm__("FUN_083354fc");
 
 private:
     int m_count;
@@ -67,4 +78,18 @@ int CGPoiIterator::next(CGPoiInfo &info)
         }
     }
     return isRead;
+}
+
+int CGPoiIterator::read(int &segment, int &poi, CGPoiInfo &info) const
+{
+    info.m_entry = &(*m_segments)[m_segment].pois()[m_poi];
+    CHBString text;
+    if ((*m_segments)[m_segment].pois()[m_poi].getText(POI_ID, text) == 1)
+        info.m_id = atoi(text.c_str());
+    else
+        info.m_id = -1;
+    info.m_segment = &(*m_segments)[m_segment];
+    info.m_segmentIndex = m_segment;
+    info.m_poiIndex = m_poi;
+    return 1;
 }

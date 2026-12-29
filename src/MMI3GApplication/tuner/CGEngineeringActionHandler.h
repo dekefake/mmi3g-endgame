@@ -17,6 +17,16 @@ public:
     int m_dualTuner;
 };
 
+enum { NO_SESSION = 0xffff };
+
+class CEngineeringSessionMap {
+public:
+    int indexOfValue(const unsigned short &function) const __asm__("FUN_08349b40");
+    const unsigned short &keyAt(int index) const __asm__("FUN_08348c2c");
+
+    int m_count;
+};
+
 class CEngineeringDevice {
 public:
     int findSession(const unsigned short &function) __asm__("FUN_08349b84");
@@ -26,6 +36,8 @@ public:
 
     char m_0[320];
     CEngineeringConfiguration m_configuration;
+    char m_336[2072];
+    CEngineeringSessionMap m_sessions;
 };
 
 class CTestDataInput {

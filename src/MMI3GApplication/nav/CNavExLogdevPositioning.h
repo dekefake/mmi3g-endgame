@@ -22,6 +22,8 @@ public:
     CNavExLogdevPositioning(int instance);
     virtual ~CNavExLogdevPositioning();
     void setPos_Position(const CNavPosition &position) __asm__("FUN_08e2d2d4");
+    void requestPos_VicinityDescription() __asm__("FUN_08e2d3dc");
+    void requestPos_VicinityDescription(const CNavWritable &position, unsigned short count) __asm__("FUN_08e2d454");
     int responsePos_PositionInfo(CNavPositionInfo &position) __asm__("FUN_08e2d4dc");
     int responsePos_Position(CNavPosition &position) __asm__("FUN_08e2d60c");
     int responsePos_VicinityDescription(CNavLocationCriteria &country, CNavLocationCriteria &city, CNavLocationCriteria &street) __asm__("FUN_08e2d74c");

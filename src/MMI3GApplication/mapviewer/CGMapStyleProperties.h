@@ -152,6 +152,7 @@ public:
     unsigned cityModelLandUses(const CGMapStylePath &path, const SGMapCityModelLandUse **landUses) const __asm__("FUN_08d1c9d8");
     unsigned scaleRanges(const CGMapStylePath &path, const SGMapStyleScaleRange **ranges) const __asm__("FUN_08d1c770");
     unsigned namingDistances(const CGMapStylePath &path, const int **distances) const __asm__("FUN_08d1c604");
+    int configuration(const CGMapStylePath &path, unsigned short *configuration) const __asm__("FUN_08d1db38");
     int angle(const CGMapStylePath &path, short *angle) const __asm__("FUN_08d1db0c");
     unsigned overlapRules(const CGMapStylePath &path, const SGMapStyleOverlapRule **rules) const __asm__("FUN_08d1ce20");
     unsigned markers(const CGMapStylePath &path, const SGMapStyleMarker **markers) const __asm__("FUN_08d1caac");

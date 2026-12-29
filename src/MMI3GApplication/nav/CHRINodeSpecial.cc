@@ -226,7 +226,7 @@ CHRIBlockedRoute *CHRINodeSpecial::findBlocked(int flags, const CHRISegmentId &i
     CHRIBlockedRoute *found = 0;
     for (int i = 0; i < eBlocked; i++) {
         if (m_blocked[i].id().equals(id)) {
-            if (m_blocked[i].isBlocked())
+            if (m_blocked[i].unblock())
                 found = &m_blocked[i];
             break;
         }

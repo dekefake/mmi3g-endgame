@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN36CHBSqlJobChangeCollationSettingEventC1Eii=0x08317cfc _ZN36CHBSqlJobChangeCollationSettingEventC1EiiRK12CHBSqlResultRK9CHBString=0x08317d54 _ZTV36CHBSqlJobChangeCollationSettingEvent=0x09487a68 _ZTV31CHBSqlJobChangeCollationSetting=0x09487aa0 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS8_=0x08317e74 */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN36CHBSqlJobChangeCollationSettingEventC1Eii=0x08317cfc _ZN36CHBSqlJobChangeCollationSettingEventC1EiiRK12CHBSqlResultRK9CHBString=0x08317d54 _ZTV36CHBSqlJobChangeCollationSettingEvent=0x09487a68 _ZTV31CHBSqlJobChangeCollationSetting=0x09487aa0 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS8_=0x08317e74 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS7_=0x08317e74 _ZN36CHBSqlJobChangeCollationSettingEventD1Ev=0x08317df0 _ZN31CHBSqlJobChangeCollationSetting9sendErrorERK12CHBSqlResultRK9CHBString=0x083181fc _ZN31CHBSqlJobChangeCollationSetting10sendResultEv=0x0831823c */
 #pragma interface
 
 #include "CHBSqlJob.h"
@@ -24,6 +24,7 @@ public:
     CHBSqlJobChangeCollationSettingEvent(int client, int setting);
     CHBSqlJobChangeCollationSettingEvent(int client, int setting, const CHBSqlResult &result, const CHBString &message);
     virtual ~CHBSqlJobChangeCollationSettingEvent();
+    void send() const __asm__("FUN_083181dc");
 
 private:
     int m_setting;
@@ -98,4 +99,14 @@ int CHBSqlJobChangeCollationSetting::execute()
         sendResult();
     }
     return 1;
+}
+
+void CHBSqlJobChangeCollationSetting::sendError(const CHBSqlResult &result, const CHBString &message)
+{
+    CHBSqlJobChangeCollationSettingEvent(m_client, m_setting, result, message).send();
+}
+
+void CHBSqlJobChangeCollationSetting::sendResult()
+{
+    CHBSqlJobChangeCollationSettingEvent(m_client, m_setting).send();
 }

@@ -4,6 +4,7 @@
 struct SNavCoreMessage {
     int m_auftragsnummer;
     int m_auftragstyp;
+    int m_arguments[0];
 };
 
 struct SNavCoreError : public SNavCoreMessage {

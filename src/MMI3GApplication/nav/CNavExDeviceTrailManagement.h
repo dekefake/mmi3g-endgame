@@ -22,6 +22,10 @@ public:
     int requestHRI_TrailStoreMetaInfo(const CMostHandle &handle, CNavSegmentId &segment, CNavTrailName &name) __asm__("FUN_08e20a74");
     int requestHRI_TrailVisibility(const CMostHandle &handle, CNavSegmentId &segment, int &visible) __asm__("FUN_08e20b40");
     int requestHRI_TrailDelete(const CMostHandle &handle, CNavSegmentId &segment) __asm__("FUN_08e20c0c");
+    void responseWP_TrailStore(const CMostHandle &handle, const CNavSegmentId &segment) __asm__("FUN_08e20cc0");
+    void responseHRI_TrailStoreMetaInfo(const CMostHandle &handle, const CNavSegmentId &segment) __asm__("FUN_08e20d6c");
+    void responseHRI_TrailVisibility(const CMostHandle &handle, const CNavSegmentId &segment) __asm__("FUN_08e20e18");
+    void responseHRI_TrailDelete(const CMostHandle &handle, const CNavSegmentId &segment) __asm__("FUN_08e20ec4");
 
 private:
     void registerClients() __asm__("FUN_08e20f70");

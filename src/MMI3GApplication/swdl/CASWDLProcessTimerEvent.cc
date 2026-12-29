@@ -30,21 +30,21 @@ extern const char s_stopProcessing[] __asm__("s_095c06ac");
 CASWDLProcessTimerEvent::~CASWDLProcessTimerEvent()
 {
     deleteTimers(m_deviceTimers);
-    deleteTimers(m_blockTimers);
-    deleteTimers(m_resetTimers);
+    deleteTimers(m_flashDeviceTimers);
+    deleteTimers(m_openProcessingTimers);
     deleteTimers(m_checkTimers);
-    deleteTimers(m_requestTimers);
-    deleteTimers(m_eraseTimers);
-    deleteTimers(m_versionTimers);
+    deleteTimers(m_rebootTimers);
+    deleteTimers(m_downloadAvailableTimers);
+    deleteTimers(m_keepAliveTimers);
     deleteTimers(m_retryTimers);
     deleteTimers(m_progressTimers);
-    if (m_mediaTimer) {
-        delete m_mediaTimer;
-        m_mediaTimer = 0;
+    if (m_startAppTimer) {
+        delete m_startAppTimer;
+        m_startAppTimer = 0;
     }
-    if (m_shutdownTimer) {
-        delete m_shutdownTimer;
-        m_shutdownTimer = 0;
+    if (m_sendDlModeTimer) {
+        delete m_sendDlModeTimer;
+        m_sendDlModeTimer = 0;
     }
     if (m_startTimer) {
         delete m_startTimer;
@@ -64,27 +64,27 @@ void CASWDLProcessTimerEvent::onTimer(const CSWTimer *timer)
     else if (isDeviceTimer(timer, id))
         m_handler->onDeviceTimer(deviceId(m_deviceName, id));
     else if (isBlockTimer(timer, id))
-        m_handler->onBlockTimer(deviceId(m_blockName, id));
+        m_handler->onBlockTimer(deviceId(m_downloadAvailableName, id));
     else if (isRequestTimer(timer, id))
-        m_handler->onRequestTimer(deviceId(m_requestName, id));
+        m_handler->onRequestTimer(deviceId(m_keepAliveName, id));
     else if (isEraseTimer(timer, id))
-        m_handler->onEraseTimer(deviceId(m_eraseName, id));
+        m_handler->onEraseTimer(deviceId(m_flashDeviceName, id));
     else if (isResetTimer(timer, id))
-        m_handler->onResetTimer(deviceId(m_resetName, id));
+        m_handler->onResetTimer(deviceId(m_openProcessingName, id));
     else if (isCheckTimer(timer, id))
         m_handler->onCheckTimer(deviceId(m_checkName, id));
-    else if (m_mediaTimer && m_mediaTimer->matches(timer))
+    else if (m_startAppTimer && m_startAppTimer->matches(timer))
         m_handler->onMediaTimer();
     else if (isVersionTimer(timer, id))
-        m_handler->onVersionTimer(deviceId(m_versionName, id));
+        m_handler->onVersionTimer(deviceId(m_retryName, id));
     else if (m_releaseTimer && m_releaseTimer->matches(timer))
         m_handler->onReleaseTimer();
     else if (isRetryTimer(timer, id))
-        m_handler->onRetryTimer(deviceId(m_retryName, id));
-    else if (m_shutdownTimer && m_shutdownTimer->matches(timer))
+        m_handler->onRetryTimer(deviceId(m_progressName, id));
+    else if (m_sendDlModeTimer && m_sendDlModeTimer->matches(timer))
         m_handler->onShutdownTimer();
     else if (isProgressTimer(timer, id))
-        m_handler->onProgressTimer(deviceId(m_progressName, id));
+        m_handler->onProgressTimer(deviceId(m_rebootName, id));
 }
 
 int CASWDLProcessTimerEvent::deviceId(const CHBString &name, int id)
@@ -175,7 +175,7 @@ void CASWDLProcessTimerEvent::stopProcessing(int id)
 {
     CHBTrace trace(&s_traceStopProcessing);
     trace.info(s_stopProcessing, s_name);
-    stopTimers(m_resetName, id, m_resetTimers, 0);
+    stopTimers(m_openProcessingName, id, m_openProcessingTimers, 0);
     stopTimers(m_checkName, id, m_checkTimers, 0);
 }
 

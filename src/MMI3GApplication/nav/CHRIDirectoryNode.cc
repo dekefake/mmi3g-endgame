@@ -336,7 +336,7 @@ int CHRIDirectoryNode::clearNodes(unsigned selection)
         navTrace(hriWarning, s_clearFailed, selection);
         break;
     case 9:
-        isRemoved = m_trails.removeTrails();
+        isRemoved = m_trails.clearNodes(selection);
         break;
     }
     return isRemoved;

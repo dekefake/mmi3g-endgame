@@ -43,6 +43,8 @@ public:
     int invalidSize() const;
     int size() const;
     int copiedSize() const;
+    int moduleState(int index);
+    int moduleNumber(int index);
 
 private:
     unsigned char m_version;

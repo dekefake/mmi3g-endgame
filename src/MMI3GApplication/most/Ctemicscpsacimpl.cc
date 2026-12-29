@@ -79,7 +79,7 @@ void Ctemicscpsacimpl::requestClose()
     unsigned closed = 0;
     CHBTrace trace(&sacServiceTrace);
     if (m_sac)
-        closed = m_sac->close();
+        closed = m_sac->reset();
     else
         responseClose(3);
     responseClose(mapResult(closed));

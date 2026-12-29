@@ -167,9 +167,11 @@ public:
     void open(const unsigned char *data) __asm__("FUN_09252434");
     void setData(const unsigned char *data) __asm__("FUN_09252440");
     void readHeader() __asm__("FUN_09252288");
-    int getSize() const __asm__("FUN_09252470");
+    int getSize() __asm__("FUN_09252470");
 
-    int m_0[47];
+    int m_0[3];
+    int m_size;
+    int m_16[43];
 };
 
 struct TGdbSymbolAttributes {

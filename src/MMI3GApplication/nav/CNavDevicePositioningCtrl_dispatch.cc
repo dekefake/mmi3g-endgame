@@ -94,7 +94,7 @@ void CNavDevicePositioningCtrl::onUpdate(const SNCUpdateEvent &event)
         updatePositionInfo(update);
         break;
     case 0xc0000002:
-        updateMapMatching(update);
+        updateGpsAccuracy(update);
         break;
     case 0xc0000003:
         updateTime(update);

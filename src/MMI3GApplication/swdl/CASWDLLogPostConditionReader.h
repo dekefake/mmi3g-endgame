@@ -61,7 +61,7 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
+    virtual int result();
     virtual void v8();
     virtual void v9();
     virtual void v10();
@@ -82,6 +82,11 @@ public:
     virtual void v24();
     virtual CSWString softwareVersion(int index);
     virtual CSWString partNumber(int index);
+    int updateResult();
+    int applicationCount(int device);
+    int deviceState(int device) const;
+    int resultOf(int application, int device);
+    int numberOf(int application, int device);
 
 private:
     void clear();

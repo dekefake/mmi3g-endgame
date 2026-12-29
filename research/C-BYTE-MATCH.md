@@ -16918,3 +16918,7 @@ Most near misses came from what one cse block can see. It ends at a label and at
   without a message. Compare the set of defined functions before and after a rewrite.
 - **`int ok1 = 0; if (ok0 && get(...)) ok1 = 1;` per argument**: `bool ok = true; ok = ok && message->getInt(name, &value);` per argument, then `if (!ok) status = 1;` (`bt/CSGObjectAccessApi_responses.cc`,
   `bt/CSG*ApiHandle.cc`). The API classes derive from `gcf/CGcfApiBase.h`; the message id next to a call is a pointer to the `HandleResp_*` member that the callback object gets.
+
+- **`add #N,r15` of a varargs call with stack arguments placed after the trace destructor's call**: the trace object sits in its own `{ CHBTrace trace(...); ... }` scope inside the function body.
+- **A constant argument passed by reference stored ahead of the other arguments**: it is a named local set before the call, not a literal in the argument list.
+- **`r0 = 0` in the delay slot of the first branch**: `return a && b;`, separate early returns and one result variable set first (`int x = 0; if (...) {...} return x;`) give three different function ends; try all three before anything else.

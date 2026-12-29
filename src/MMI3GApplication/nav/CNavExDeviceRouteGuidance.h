@@ -19,6 +19,7 @@ public:
     CNavExDeviceRouteGuidance(int instance);
     virtual ~CNavExDeviceRouteGuidance();
     void responseLR_LaneDescription(unsigned short routeHandle, unsigned char state, const CNavWritable &lanes) __asm__("FUN_08e22bd0");
+    void responseRG_SignPost(const CNavWritable &signPost) __asm__("FUN_08e22b38");
 
 private:
     void registerClients() __asm__("FUN_08e22c8c");

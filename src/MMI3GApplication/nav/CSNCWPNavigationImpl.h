@@ -75,6 +75,15 @@ struct SWPTrackpointListResult : public SNavCoreMessage {
     SWPTrackpoint m_trackpoints[32];
 };
 
+class CNavTrackpointPosition {
+public:
+    CNavTrackpointPosition();
+    virtual ~CNavTrackpointPosition();
+
+private:
+    int m_4[7];
+};
+
 class CNavTrackpointText {
 public:
     CNavTrackpointText();
@@ -199,6 +208,7 @@ private:
     void forwardRequest(const CHBMessageAddress &client, int auftragsnummer, const void *message, unsigned size,
                         unsigned request, const CHBString &name) __asm__("FUN_081f87e4");
     void readRing() __asm__("FUN_081f8560");
+    void sendDistanceTimeBusy(const CHBMessageAddress &client) __asm__("FUN_081f833c");
     void readWPDistanceTimeToWaypoint(const SNavCoreMessage *message, const CHBMessageAddress &client) __asm__("FUN_081f84bc");
     void readWPCapabilities(const SNavCoreMessage *message, const CHBMessageAddress &client) __asm__("FUN_081f8448");
 
@@ -308,11 +318,15 @@ public:
     virtual void wayPointCreateResult(const CHBMessageAddress &client, const CNavTrackpointText &trackpoint);
     virtual void v31();
     virtual void v32();
-    virtual void v33();
+    virtual void trackpointMemoryUtilizationResult(const CHBMessageAddress &client, const int &used, const int &available,
+                                                   const unsigned char &state, const unsigned short &trackpoints,
+                                                   const unsigned short &waypoints, const unsigned short &trails);
     virtual void v34();
     virtual void trackpointNavigationDataGetResult(const CHBMessageAddress &client, const int &state, const CNavTrackpointList &trackpoints);
-    virtual void v36();
-    virtual void v37();
+    virtual void distanceTimeToWaypointResult(const CHBMessageAddress &client, const unsigned short &handle,
+                                              const CNavTrackpointPosition &trackpoint, const SWPDistanceTime &distanceTime);
+    virtual void capabilitiesResult(const CHBMessageAddress &client, const unsigned short &trackpoints, const unsigned short &waypoints,
+                                    const unsigned short &trails, const unsigned short &names);
     virtual void v38();
     virtual void v39();
     virtual void sendError(const CHBMessageAddress &client, const unsigned &request, const int &code, const int &detail);

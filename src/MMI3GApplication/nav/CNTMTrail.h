@@ -93,6 +93,7 @@ public:
 
     static CNTMTrailManager &instance() __asm__("FUN_0820c9d8");
 
+    CNTMTrail *trail(unsigned id) __asm__("FUN_0820ca98");
     void findFirst() __asm__("FUN_0820c77e");
     bool registerTrail(unsigned id) __asm__("FUN_0820c7b0");
     unsigned short createTrail() __asm__("FUN_0820c7f8");
