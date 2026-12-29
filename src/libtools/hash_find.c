@@ -14,31 +14,28 @@ typedef struct HTab {
 extern int StarRec_PAL_strcmp(const char *a, const char *b);
 extern unsigned int hash_string(const unsigned char *s, unsigned int n);
 
-HEnt *hash_find(HTab *h0, const char *s);
+HEnt *hash_find(HTab *h, const char *s);
 
-HEnt *hash_find(HTab *h0, const char *s)
+HEnt *hash_find(HTab *h, const char *s)
 {
-    HTab *h = h0;
-    unsigned int idx;
-    register unsigned int step __asm__("r11");
+    unsigned int n;
+    unsigned int step;
     HEnt *e;
     unsigned char st;
 
-    idx = hash_string((const unsigned char *)s, h->n);
-    e = &h->tab[idx];
+    n = hash_string((const unsigned char *)s, h->n);
+    e = &h->tab[n];
     st = e->state;
-    if (st != 0) {
-        if (st != 2 && StarRec_PAL_strcmp(e->name, s) == 0)
-            return e;
+    if (st != 0 && (st == 2 || StarRec_PAL_strcmp(e->name, s) != 0)) {
         step = hash_string((const unsigned char *)s, h->b) + 1;
-        do {
-            unsigned int t = idx + step;
-            unsigned int n = h->n;
-            idx = t - (t / n * n);
-            e = &h->tab[idx];
-            if (e->state == 0)
-                return e;
-        } while (*(volatile signed char *)&e->state != 1 || StarRec_PAL_strcmp(e->name, s) != 0);
+        n = (n + step) % h->n;
+        e = &h->tab[n];
+        while (e->state != 0) {
+            if (*(volatile signed char *)&e->state == 1 && StarRec_PAL_strcmp(e->name, s) == 0)
+                break;
+            n = (n + step) % h->n;
+            e = &h->tab[n];
+        }
     }
     return e;
 }
