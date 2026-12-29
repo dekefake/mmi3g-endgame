@@ -450,24 +450,6 @@ L5:
     FUN_0807970c_v((int)fr);
 }
 
-int f_09380e80(int a0) __asm__("FUN_09380e80");
-int f_09380e80(int a0)
-{
-    int t1, t2;
-    t1 = F(a0, 96, short);
-    if (!(F(a0, 96, short) > 9)) {
-        t2 = 10;
-        goto L3;
-    }
-    if ((t1 > 1000)) {
-        t2 = 1000;
-        goto L3;
-    }
-    t2 = t1;
-L3:
-    return t2;
-}
-
 int f_09383088(void) __asm__("FUN_09383088");
 int f_09383088(void)
 {

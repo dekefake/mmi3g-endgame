@@ -11,7 +11,6 @@ extern char d_09d8c4d8[];
 extern char s_09a18d00[];
 extern char s_09a18db4[];
 extern char s_09a24938[];
-int FUN_08049574();
 int FUN_0804cc08();
 int FUN_0807e738();
 int FUN_080bbd40();
@@ -471,22 +470,6 @@ int f_0937adc4(void *a0, void *a1)
     t3 = 1;
 L2:
     return t3;
-}
-
-int f_0937b650(void *a0) __asm__("FUN_0937b650");
-int f_0937b650(void *a0)
-{
-    int t4, t6;
-    t6 = 0;
-    if (!((F(a0, 28, int) & 3) > 1))
-        goto L3;
-    t4 = FUN_08049574((F(a0, 480, int) - F(a0, 76, int)));
-    t6 = 0;
-    if ((t4 > 999))
-        goto L3;
-    t6 = 1;
-L3:
-    return t6;
 }
 
 void f_0937b690(void *a0) __asm__("FUN_0937b690");
