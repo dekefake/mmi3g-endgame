@@ -3145,3 +3145,13 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - Static initialisers left as generated pairs in `leaf/calls.cc`: 0x8cfde94 (r9/r10 swapped), 0x926ba98 and 0x92a0284 (one
   literal load earlier), 0x930c01c (register order), 0x8236c18 and 0x931ea58 (only a shared static, so GCC names the entry
   points after the file), 0x92ec3ec (its `.bss` holds a texture shared with other sources).
+
+## Gotos that stay in `xaclib/` and `navcore/`
+
+- Most likely in the original: shared unlock, release and teardown exits (`failed:`, `done:`), breaks out of two loops (`found:`) and shared `switch` tails; the components are built with `-fno-crossjumping`, so repeated tails would stay repeated.
+- `xaclib/xacSearchTypedName.c`: nesting the ten `unsearched:` checks gives the same instructions, but the constant pool is split 8 bytes later.
+- `xaclib/xacSearchName.c`: nesting the four `unsearched:` checks costs one delay slot; a helper hoists the stack offset loads.
+- `xaclib/xacReadPoiData.c`, `xacReadPoiRecord.c`: a direct `return -1` gives a second return path.
+- `xaclib/xacGetFirstHouse.c`, `xacParseHouse.c`, `navcore/dbm/dbmNextBlock.cc`: a real loop makes `loop.c` spill or move blocks.
+- `navcore/dbm/dbmRelocatedCheck.cc`: `else if` drops two delay slots, direct returns drop `r9` across `navTrace`.
+- `navcore/tmc/tmcScoutJobs.c`, `tmcPosition.c`, `xaclib/xacGetPoiLinks.c`: direct returns and flags both differ.
