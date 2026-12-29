@@ -16871,3 +16871,10 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **Loop bound in a register**: a plain `for (i = 0; i < 10; i++)` hoists it by itself; no variable for the bound.
 - **`0 >= x` in registers instead of `cmp/pl`**: `if (hgLessEqual(x, 0))` with an inline compare.
 - **Pins depend on each other**: a set that fails one at a time may go together, and one real change (`s->dy = dy;` in `vgiRepeatSpanSetup`) can make the remaining empty asm statements pointless.
+- **The status variable sits in the wrong one of two call-saved registers**: write every failing check as its own arm with its own assignment (`if (p == 0) rc = 12; else if (memcpy(...) == 0) rc = 12; else rc = swap(...);`) instead of
+  `rc = 12; if (p != 0 && ...) rc = ...`. The merged arms compile to the same instructions but raise its reference count (`StarRec_BStrWriteInt32Array`, `sQueue_OpenPair`, `read_elems`, `DbgLvlOutput`; `utf8_put` with
+  `lead` and `shift` set in every arm).
+- **`goto` between two blocks after the return, or empty asm that keeps a jump apart**: a flag cleared in the failing branches and tested again; GCC threads the jumps (`fpga_read_pnp_config`).
+- **A loop counter kept apart from a value that is also 0**: `short i = 0;` at the top and `for (i = 0; ...)` again (`CProcessCh5::reconstruct`).
+- **`x & (e - 1)` with `e` from a compare**: `if (rc == 0 || rc == 5) { if (rc == 5) rc = 0; ... }` (`io_bom_detect`).
+- **A local copy of a parameter**: use the parameters directly, all of them at once; a single one may not match (`vgiRadialSpan`).
