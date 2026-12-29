@@ -14798,10 +14798,9 @@ split src/MMI3GApplication/bt/CBthsCradleMethods.cc
 split src/MMI3GApplication/bt/CBthsPhoneBookMethods.cc
 split src/MMI3GApplication/bt/CBthsSmsMethods.cc
 split src/MMI3GApplication/bt/CDeviceProxyMapMethods.cc
-split src/MMI3GApplication/bt/CHBDmsSqlClientTransactionMethods.cc
 split src/MMI3GApplication/bt/CHBLogDevBluetoothMethods.cc
-split src/MMI3GApplication/bt/CHBStubClientListMethods.cc
-split src/MMI3GApplication/bt/CHBTimerManagerMethods.cc
+split src/MMI3GApplication/hb/CHBStubClientListMethods.cc
+split src/MMI3GApplication/hb/CHBTimerManagerMethods.cc
 split src/MMI3GApplication/bt/CReconnectElementMethods.cc
 split src/MMI3GApplication/bt/CSGTelDevPhoneApiMethods.cc
 split src/MMI3GApplication/bt/CSPHBluetoothStubMethods.cc
@@ -15538,15 +15537,9 @@ split src/MMI3GApplication/bt/CFieldEConstruction.cc
 split src/MMI3GApplication/bt/CFieldHItemConstruction.cc
 split src/MMI3GApplication/bt/CGPRSContextConstruction.cc
 split src/MMI3GApplication/bt/CGTelLogDevListenerConstruction.cc
-split src/MMI3GApplication/bt/CHBArgumentsConstruction.cc
-split src/MMI3GApplication/bt/CHBByteListConstruction.cc
-split src/MMI3GApplication/bt/CHBChannelConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsClientListConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsRowValuesConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsSqlNotificationAttributesConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsTransactionStepConstruction.cc
-split src/MMI3GApplication/bt/CHBTimeConstruction.cc
-split src/MMI3GApplication/bt/CHBTimerManagerLocalConstruction.cc
+split src/MMI3GApplication/hb/CHBByteListConstruction.cc
+split src/MMI3GApplication/hb/CHBDmsRowValues.cc
+split src/MMI3GApplication/hb/CHBDmsSqlNotificationAttributesConstruction.cc
 split src/MMI3GApplication/bt/CHandl2fConstruction.cc
 split src/MMI3GApplication/bt/CHmiStringPairConstruction.cc
 split src/MMI3GApplication/bt/CListA54Construction.cc
@@ -16906,9 +16899,6 @@ split src/MMI3GApplication/bt/CCarPairListConstruction.cc
 split src/MMI3GApplication/bt/CCarServiceBaseConstruction.cc
 split src/MMI3GApplication/bt/CDmsClientListBaseConstruction.cc
 split src/MMI3GApplication/bt/CFieldCConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsRowValuesObjects.cc
-split src/MMI3GApplication/bt/CHBDmsTransactionStepObjects.cc
-split src/MMI3GApplication/bt/CHBTraceEnvironmentConstruction.cc
 split src/MMI3GApplication/bt/CHddMgrIntClientBaseConstruction.cc
 split src/MMI3GApplication/bt/CListA54Objects.cc
 split src/MMI3GApplication/bt/CPhoneFSMActionsBaseConstruction.cc
@@ -17696,8 +17686,8 @@ split src/MMI3GApplication/bt/CDTCPAudioClientBaseObjectConstruction.cc
 split src/MMI3GApplication/bt/CDmsTransactionStepDmsViewConstruction.cc
 split src/MMI3GApplication/bt/CGBTStartupHandlerConstruction.cc
 split src/MMI3GApplication/bt/CGcfResultNamedObjectConstruction.cc
-split src/MMI3GApplication/bt/CHBDmsSqlFacadeKeyConstruction.cc
-split src/MMI3GApplication/bt/CHBStateRequestConstruction.cc
+split src/MMI3GApplication/hb/CHBDmsSqlFacadeKey.cc
+split src/MMI3GApplication/hb/CHBStateRequestConstruction.cc
 split src/MMI3GApplication/bt/CHddMgrIntClientBaseObjects.cc
 split src/MMI3GApplication/bt/CListA54Lifetime.cc
 split src/MMI3GApplication/bt/CMounterThreadEventReceiverConstruction.cc
@@ -18842,8 +18832,6 @@ split src/MMI3GApplication/bt/CBthsConverterAccessors.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrlMethods.cc
 split src/MMI3GApplication/bt/CGTelCallHandlerMethods.cc
 split src/MMI3GApplication/bt/CGcfResultStateLs45Methods.cc
-split src/MMI3GApplication/bt/CHBDmsSqlClientViewMethods.cc
-split src/MMI3GApplication/bt/CHBTimerServerMethods.cc
 split src/MMI3GApplication/bt/CListA54Methods.cc
 split src/MMI3GApplication/bt/CPBTTelephonyDevCtrlMethods.cc
 split src/MMI3GApplication/bt/CReq24ASGObjectAccessDeviceNotificationListenerMethods.cc
@@ -19360,7 +19348,6 @@ split src/MMI3GApplication/browser/CSGBrowserMethods.cc
 split src/MMI3GApplication/browser/WndSessionMethods.cc
 split src/MMI3GApplication/bt/CBTTelStartupHandlerObjectAccessors.cc
 split src/MMI3GApplication/bt/CBthsConverterMembers.cc
-split src/MMI3GApplication/bt/CHBDmsSqlViewSchemaMethods.cc
 split src/MMI3GApplication/bt/CPhoneBaseMethods.cc
 split src/MMI3GApplication/bt/CPhonePart14Methods.cc
 split src/MMI3GApplication/bt/CSGBluetoothStubMethods.cc
@@ -19623,7 +19610,6 @@ split src/MMI3GApplication/bt/CBSSValueObjects.cc
 split src/MMI3GApplication/bt/CDmsTransactionStepDmsViewObjects.cc
 split src/MMI3GApplication/bt/CGcfCallClassConstruction.cc
 split src/MMI3GApplication/bt/CGcfResultNamedObjectObjects.cc
-split src/MMI3GApplication/bt/CHBDmsSqlFacadeKeyObjects.cc
 split src/MMI3GApplication/bt/CMounterThreadEventReceiverObjects.cc
 split src/MMI3GApplication/bt/CPBluetoothComponentBaseObjects.cc
 split src/MMI3GApplication/bt/CPBluetoothFactoryObjects.cc
@@ -21932,7 +21918,7 @@ split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
 08e57904 src/MMI3GApplication/nav/CSNCNavTrailMgtStubStaticInit.cc .bss=09d1137c .ctors=09a2cbf8 .dtors=09a2f9d0
 08e5945c src/MMI3GApplication/nav/CSNCWPNavigationStubStaticInit.cc .bss=09d11382 .ctors=09a2cbfc .dtors=09a2f9d4
 08f5ab08 src/MMI3GApplication/ndr/CHBDmsAdministrationProxyStaticInit.cc .bss=09d76900 .ctors=09a2cdc4 .dtors=09a2fae4
-08f5ffcc src/MMI3GApplication/bt/CHBDmsSqlProxyStaticInit.cc .bss=09d76930 .ctors=09a2cdd0 .dtors=09a2faf0
+08f5ffcc src/MMI3GApplication/hb/CHBDmsSqlProxyStaticInit.cc .bss=09d76930 .ctors=09a2cdd0 .dtors=09a2faf0
 08f63ef8 src/MMI3GApplication/browser/CSGBrowserListenerStubStaticInit.cc .bss=09d76970 .ctors=09a2cde0 .dtors=09a2fb00
 08f64df0 src/MMI3GApplication/media/CSGBrowserListenerProxyStaticInit.cc .bss=09d76976 .ctors=09a2cde4 .dtors=09a2fb04
 08f6a0e8 src/MMI3GApplication/browser/CSGBrowserStubStaticInit.cc .bss=09d769c0 .ctors=09a2cdf4 .dtors=09a2fb14
@@ -22678,7 +22664,7 @@ split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
 08f5ae54 src/MMI3GApplication/event/CHBDmsAdministrationNotificationEventStaticInit.cc .bss=09d76928 .ctors=09a2cdc8 .dtors=09a2fae8
 08f5f0bc src/MMI3GApplication/profilemanager/CHBDmsSqlClientViewStaticInit.cc .bss=09d7692c .ctors=09a2cdcc .dtors=09a2faec
 08f60318 src/MMI3GApplication/event/CHBDmsSqlNotificationEventStaticInit.cc .bss=09d76958 .ctors=09a2cdd4 .dtors=09a2faf4
-08f63050 src/MMI3GApplication/bt/CHBDmsSqlClientTransactionStaticInit.cc .bss=09d7696c .ctors=09a2cddc .dtors=09a2fafc
+08f63050 src/MMI3GApplication/hb/CHBDmsSqlClientTransactionStaticInit.cc .bss=09d7696c .ctors=09a2cddc .dtors=09a2fafc
 08f6513c src/MMI3GApplication/event/CSGBrowserListenerNotificationEventStaticInit.cc .bss=09d7699c .ctors=09a2cde8 .dtors=09a2fb08
 08f655e8 src/MMI3GApplication/event/CSGBrowserListenerResponseEventStaticInit.cc .bss=09d769a0 .ctors=09a2cdec .dtors=09a2fb0c
 08f65ed8 src/MMI3GApplication/event/CSGBrowserListenerRequestEventStaticInit.cc .bss=09d769b0 .ctors=09a2cdf0 .dtors=09a2fb10
@@ -22984,15 +22970,15 @@ split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
 08069f20 src/MMI3GApplication/most/HBApplication_execSingleProcessStaticInit.cc .bss=09a6af80 .ctors=09a2acfc .dtors=09a2db70
 0806acd4 src/MMI3GApplication/nav/HBDebug_callbacksStaticInit.cc .bss=09a6af8c .ctors=09a2ad00 .dtors=09a2db74
 0806b4f0 src/MMI3GApplication/tuner/HBApplication_startupErrorStaticInit.cc .bss=09a6b16c .ctors=09a2ad04 .dtors=09a2db78
-0806cddc src/MMI3GApplication/bt/CHBAppExceptionHandlerStaticInit.cc .bss=09a6b188 .ctors=09a2ad0c .dtors=09a2db80
-0806e594 src/MMI3GApplication/bt/CHBComponentRegistryStaticInit.cc .bss=09a6b1b0 .ctors=09a2ad14 .dtors=09a2db84
+0806cddc src/MMI3GApplication/hb/CHBAppExceptionHandlerStaticInit.cc .bss=09a6b188 .ctors=09a2ad0c .dtors=09a2db80
+0806e594 src/MMI3GApplication/hb/CHBComponentRegistryStaticInit.cc .bss=09a6b1b0 .ctors=09a2ad14 .dtors=09a2db84
 0807b500 src/MMI3GApplication/hb/CHBTraceHelperStaticInit.cc .bss=09a6b4dc .ctors=09a2ad58 .dtors=09a2dbc8
 0807bf88 src/MMI3GApplication/hb/CHBNullCommandStaticInit.cc .bss=09a6b538 .ctors=09a2ad5c .dtors=09a2dbcc
 08080bf0 src/MMI3GApplication/car/HBOperatingSystemStaticInit.cc .bss=09a6b570 .ctors=09a2ad70 .dtors=09a2dbe0
 080820cc src/MMI3GApplication/hb/CHBAsserterStaticInit.cc .bss=09a6b584 .ctors=09a2ad78 .dtors=09a2dbe8
 080882e4 src/MMI3GApplication/most/CHBRegistryProviderStaticInit.cc .bss=09a6b618 .ctors=09a2ad9c .dtors=09a2dc0c
-08094308 src/MMI3GApplication/bt/CHBProxyBaseStaticInit.cc .bss=09a6b874 .ctors=09a2add8 .dtors=09a2dc48
-08094b54 src/MMI3GApplication/bt/CHBTimerStaticInit.cc .bss=09a6b89c .ctors=09a2ade0 .dtors=09a2dc50
+08094308 src/MMI3GApplication/hb/CHBProxyBaseStaticInit.cc .bss=09a6b874 .ctors=09a2add8 .dtors=09a2dc48
+08094b54 src/MMI3GApplication/hb/CHBTimerStaticInit.cc .bss=09a6b89c .ctors=09a2ade0 .dtors=09a2dc50
 08098384 src/MMI3GApplication/most/CHBFunctionPropMotherArrayStaticInit.cc .bss=09a6b90c .ctors=09a2adec .dtors=09a2dc58
 0809a7a0 src/MMI3GApplication/most/CHBFunctionBaseStaticInit.cc .bss=09a6b930 .ctors=09a2adf0 .dtors=09a2dc5c
 0809dfc4 src/MMI3GApplication/most/CHBParaNumberStaticInit.cc .bss=09a6ba34 .ctors=09a2ae04 .dtors=09a2dc70
@@ -23990,9 +23976,9 @@ split src/MMI3GApplication/bt/CDSIDeviceInfoObjectData_methods.cc
 split src/MMI3GApplication/bt/CDeviceState_methods.cc
 split src/MMI3GApplication/bt/CDmsTransactionStepBase_construction.cc
 split src/MMI3GApplication/bt/CGPRSContext_methods.cc
-split src/MMI3GApplication/bt/CHBArguments_methods.cc
-split src/MMI3GApplication/bt/CHBInput_methods.cc
-split src/MMI3GApplication/bt/CHBTraceRecorder_methods.cc
+split src/MMI3GApplication/hb/CHBArguments_methods.cc
+split src/MMI3GApplication/profilemanager/CSPProfMgrBTHSResponse_streams.cc
+split src/MMI3GApplication/hb/CHBTraceCommand_getArg.cc
 split src/MMI3GApplication/bt/CSGBluetoothApiHandle_methods.cc
 split src/MMI3GApplication/bt/CSGDTCPSetupRequest_construction.cc
 split src/MMI3GApplication/bt/CSGDTCPSetupResponse_construction.cc
@@ -24996,7 +24982,7 @@ split src/MMI3GApplication/audio/audioOperations.cc
 split src/MMI3GApplication/browser/browserOperations.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrlOperations.cc
 split src/MMI3GApplication/bt/CBthsPersistenceLifetime.cc
-split src/MMI3GApplication/bt/CHBDmsColumnInfoLifetime.cc
+split src/MMI3GApplication/hb/CHBDmsColumnInfoLifetime.cc
 split src/MMI3GApplication/bt/SPhoneBookEntryLifetime.cc
 split src/MMI3GApplication/bt/btActions.cc
 split src/MMI3GApplication/bt/btOperations.cc
@@ -25621,7 +25607,7 @@ split src/MMI3GApplication/swdl/CHBProxyMuxStaticInit.cc .bss=09a6b35c .ctors=09
 080726f4 src/MMI3GApplication/hb/CHBInvalidProcessStaticInit.cc .bss=09a6b37c .ctors=09a2ad2c .dtors=09a2db9c
 split src/MMI3GApplication/swdl/CHBComponentMuxStaticInit.cc .bss=09a6b384 .ctors=09a2ad30 .dtors=09a2dba0
 080752bc src/MMI3GApplication/swdl/CHBComponentInfoStaticInit.cc .bss=09a6b3b8 .ctors=09a2ad3c .dtors=09a2dbac
-0807c86c src/MMI3GApplication/bt/CHBTraceCallbackParamStaticInit.cc .bss=09a6b554 .ctors=09a2ad60 .dtors=09a2dbd0
+0807c86c src/MMI3GApplication/hb/CHBTraceCallbackParamStaticInit.cc .bss=09a6b554 .ctors=09a2ad60 .dtors=09a2dbd0
 0807de20 src/MMI3GApplication/audio/CHBByteStreamStaticInit.cc .bss=09a6b558 .ctors=09a2ad64 .dtors=09a2dbd4
 08082d28 src/MMI3GApplication/mapviewer/CHBThreadInfoVectorStaticInit.cc .bss=09a6b59c .ctors=09a2ad7c .dtors=09a2dbec
 080840a0 src/MMI3GApplication/hb/CHBThreadStaticInit.cc .bss=09a6b5c4 .ctors=09a2ad80 .dtors=09a2dbf0
@@ -26224,7 +26210,7 @@ split src/MMI3GApplication/swdl/CRBLogTextReply.cc
 split src/MMI3GApplication/swdl/CSWDataList.cc
 split src/MMI3GApplication/swdl/CSwdlErrorFlagList.cc
 split src/MMI3GApplication/tuner/CDABDevice_access.cc
-split src/MMI3GApplication/bt/CHBTextDataMember.cc
+split src/MMI3GApplication/hb/CHBTextDataMember.cc
 split src/MMI3GApplication/hb/CAmFmRdsStatus.cc
 split src/MMI3GApplication/nav/CListPlace.cc
 split src/MMI3GApplication/nav/CLocationDescriptor_members.cc
@@ -26250,7 +26236,7 @@ split src/MMI3GApplication/audio/CAmpMixer.cc
 split src/MMI3GApplication/audio/SAudioItem1Item.cc
 split src/MMI3GApplication/browser/CBrowserHttpStatusDataBase.cc
 split src/MMI3GApplication/bt/CBTDeviceList_members.cc
-split src/MMI3GApplication/bt/CHBTraceConfig.cc
+split src/MMI3GApplication/hb/CHBTraceConfig.cc
 split src/MMI3GApplication/diag/CDiagParameterObjectBase.cc
 split src/MMI3GApplication/dsi/CDSIConnectorItem.cc
 split src/MMI3GApplication/fuf/CArcTable.cc
@@ -26787,7 +26773,7 @@ split src/MMI3GApplication/tvhi01/CTVLogDev.cc
 split src/MMI3GApplication/mapviewer/CMapviewerObject5Member2Base.cc
 split src/MMI3GApplication/audio/CSPHCarKombiSARequestMember104.cc
 split src/MMI3GApplication/bt/CBrowserLanguageMapMember24.cc
-split src/MMI3GApplication/bt/CHBDmsClientListMember24.cc
+split src/MMI3GApplication/hb/CHBDmsClientListMember24.cc
 split src/MMI3GApplication/hb/CGCityModelRendererBaseMember36.cc
 split src/MMI3GApplication/hb/CGOpenGLStateMember16.cc
 split src/MMI3GApplication/hb/CSWDLDevCtrlSelectionMember1128.cc
@@ -27011,7 +26997,7 @@ split src/MMI3GApplication/swdl/CRBLogFunction3408.cc
 split src/MMI3GApplication/swdl/CRBLogFunction8132.cc
 split src/MMI3GApplication/audio/CAmpMixerMember492Member28.cc
 split src/MMI3GApplication/audio/CAudioMixer_setSoundModes.cc
-split src/MMI3GApplication/bt/CHBDmsSqlClientView.cc
+split src/MMI3GApplication/hb/CHBDmsSqlClientView.cc
 split src/MMI3GApplication/diag/CRBDiagAction.cc
 split src/MMI3GApplication/fuf/CArcTable_getNode.cc
 split src/MMI3GApplication/fuf/CBitMatrixNode2Path.cc

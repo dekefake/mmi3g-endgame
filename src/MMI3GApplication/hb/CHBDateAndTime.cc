@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBDateC1Ev=0x08c7cc34 _ZN7CHBDateC1Ethh=0x08c7c680 _ZN7CHBTimeC1Ehhhj=0x08c7c69a _ZN14CHBDateAndTimeC1Ey=0x08c7c59c __udivdi3_i4=0x0804c428 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBDateC1Ev=0x08c7cc34 _ZN7CHBDateC1Ethh=0x08c7c680 _ZN7CHBTimeC1Ehhhj=0x08c7c69a _ZN14CHBDateAndTimeC1Ey=0x08c7c59c __udivdi3_i4=0x0804c428 _ZN7CHBTimeC1Ev=0x08c7c45a */
 #include "CHBTrace.h"
 #include "CHBDateAndTime.h"
 
@@ -21,6 +21,10 @@ int CHBDateAndTime::compare(const CHBDateAndTime &other) const
     if (m_microseconds == other.m_microseconds)
         return 0;
     return m_microseconds < other.m_microseconds ? -1 : 1;
+}
+
+CHBTime::CHBTime() : m_hours(0), m_minutes(0), m_seconds(0), m_microseconds(0)
+{
 }
 
 unsigned long long CHBTime::toMicroseconds(int zone) const

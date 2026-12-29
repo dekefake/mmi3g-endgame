@@ -48,6 +48,8 @@ public:
     CHBTimerServer(CHBTimerStatus *status, int timers, int process, int priority, int policy, int period);
     virtual ~CHBTimerServer();
     void request(int requester) __asm__("FUN_0806c9e4");
+    void vf0c() __asm__("FUN_0806ca30");
+    int vf18() const __asm__("FUN_0806cbc8");
 
 private:
     int m_owner;
@@ -79,4 +81,17 @@ void CHBTimerServer::request(int requester)
         m_status->m_requester = requester;
     m_statusLock.unlock();
     m_wakeUp.signal();
+}
+
+void CHBTimerServer::vf0c()
+{
+    m_statusLock.lock();
+    m_status->m_4 = 1;
+    m_statusLock.unlock();
+    m_wakeUp.signal();
+}
+
+int CHBTimerServer::vf18() const
+{
+    return m_period;
 }

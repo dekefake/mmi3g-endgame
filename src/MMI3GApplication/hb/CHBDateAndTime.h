@@ -19,6 +19,7 @@ public:
 
 class CHBTime {
 public:
+    CHBTime();
     CHBTime(unsigned char hours, unsigned char minutes, unsigned char seconds, unsigned microseconds);
 
     ~CHBTime() {}
