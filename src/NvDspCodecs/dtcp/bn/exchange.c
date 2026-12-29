@@ -2,6 +2,7 @@
 
 int fn_8074400c(unsigned int handle, Session *session, const Received *command)
 {
+    const BN_ULONG *p;
     BN_ULONG *q;
     Words3 words;
     BN_ULONG signature[10];
@@ -12,8 +13,9 @@ int fn_8074400c(unsigned int handle, Session *session, const Received *command)
     fn_80746d44(handle, session->timer_2, session);
     q = copy_words(data, (BN_ULONG *)session->unknown_0, 4);
     q = copy_words(q, command->data, 10);
-    session->unknown_78[10] = *q = command->data[10];
-    shift_left_bytes_10(signature, command->data + 10, 3);
+    p = command->data + 10;
+    session->unknown_78[10] = *q = *p;
+    shift_left_bytes_10(signature, p, 3);
     if (!ecdsa_verify_words(handle, data, 59, signature, session->unknown_a4.w)) {
         fn_80745f34(handle, session, command);
         reset_exchange(handle, session);
@@ -127,7 +129,7 @@ void fn_80744a50(unsigned int handle, Session *session, const Received *command)
     session->message = messages[handle];
 }
 
-int fn_80744b20(unsigned int handle, const BN_ULONG *data, int size)
+int fn_80744b20(int handle, const BN_ULONG *data, int size)
 {
     BN_ULONG *p = revocation_lists[handle];
     BN_ULONG *to = p;
@@ -145,8 +147,9 @@ int fn_80744b20(unsigned int handle, const BN_ULONG *data, int size)
 int fn_80744cec(unsigned int handle, Session *session, const Received *command)
 {
     const BN_ULONG *data = command->data;
-    BN_ULONG buffer[10];
+    Words10 buffer;
     const BN_ULONG *signature;
+    int size;
 
     if (command->more) {
         copy_words(var_807fd3f8[handle][session->unknown_130[1]], data, 32);
@@ -154,25 +157,28 @@ int fn_80744cec(unsigned int handle, Session *session, const Received *command)
         fn_80744a50(handle, session, command);
         return 12;
     }
+
     signature = data + command->size / 4 - 10;
     if (command->size % 4) {
-        shift_left_bytes_10(buffer, signature, command->size % 4);
-        signature = buffer;
+        shift_left_bytes_10(buffer.w, signature, command->size % 4);
+        signature = buffer.w;
     }
     if (session->unknown_130[1]) {
         copy_words(var_807fd3f8[handle][session->unknown_130[1]], data, 32);
-        if (ecdsa_verify_words(handle, var_807fd3f8[handle][0], command->size + session->unknown_130[1] * 128 - 40, signature, var_807fd3e0[handle])) {
+        size = command->size + session->unknown_130[1] * 128 - 40;
+        if (ecdsa_verify_words(handle, var_807fd3f8[handle][0], size, signature, var_807fd3e0[handle])) {
             fn_80744a50(handle, session, command);
-            fn_80744b20(handle, var_807fd3f8[handle][0], command->size + session->unknown_130[1] * 128 - 40);
+            fn_80744b20(handle, var_807fd3f8[handle][0], size);
             event_functions[handle](handle, 104, session->id, 0);
         } else {
             fn_80745f34(handle, session, command);
             err_put(handle, 2, 206, 265, 0, 0);
         }
     } else {
-        if (ecdsa_verify_words(handle, data, command->size - 40, signature, var_807fd3e0[handle])) {
+        size = command->size - 40;
+        if (ecdsa_verify_words(handle, data, size, signature, var_807fd3e0[handle])) {
             fn_80744a50(handle, session, command);
-            fn_80744b20(handle, data, command->size - 40);
+            fn_80744b20(handle, data, size);
             event_functions[handle](handle, 104, session->id, 0);
         } else {
             fn_80745f34(handle, session, command);
@@ -185,20 +191,28 @@ int fn_80744cec(unsigned int handle, Session *session, const Received *command)
 
 void fn_80745080(unsigned int handle, Session *session, const Received *command)
 {
+    int size = session->unknown_130[2];
     const BN_ULONG *from;
+    BN_ULONG *to;
+    int i;
+    int count;
 
     messages[handle].header[0] = 0x400 | command->unknown_c;
     messages[handle].header[1] = 0x7000f00;
     if (var_807fc418[handle] == 2) messages[handle].header[1] |= 0x10000;
-    from = var_807fd3d8[handle] + session->unknown_130[0] * 128;
-    if (session->unknown_130[2] > 128) {
-        messages[handle].header[1] |= ((session->unknown_130[2] >> 7) << 1) + (session->unknown_130[2] & 127 ? 2 : 0);
+    from = var_807fd3d8[handle] + session->unknown_130[0] * 128 + 1;
+    if (size > 128) {
+        count = (size >> 7) << 1;
+        if (size & 127) count += 2;
+        messages[handle].header[1] |= count;
         copy_words(messages[handle].data, from, 32);
         messages[handle].length = 136;
         session->unknown_130[2] -= 128;
     } else {
-        copy_bytes(messages[handle].data, from, session->unknown_130[2]);
-        messages[handle].length = session->unknown_130[2] + 8;
+        to = messages[handle].data;
+        for (i = 0; i < size / 4; i++) *to++ = *from++;
+        if (size % 4 > 0) *to = *from;
+        messages[handle].length = size + 8;
         session->unknown_130[2] = 0;
     }
     messages[handle].id = session->id;
@@ -334,9 +348,9 @@ int fn_80745aa0(unsigned int handle, Session *session, const Received *command)
     }
     p = copy_words(messages[handle].data, (BN_ULONG *)session->unknown_0, 4);
     copy_words(p, var_807fd3d0[handle], 22);
+    messages[handle].type = 2;
     messages[handle].length = 112;
     messages[handle].id = session->id;
-    messages[handle].type = 2;
     send_functions[handle](handle, &messages[handle]);
     session->message = messages[handle];
     fn_80747060(handle, var_807fd340[handle].unknown_14, TIMER_0, session);
@@ -400,8 +414,8 @@ int fn_80746000(unsigned int handle, Session *session, const Received *command)
     BN_ULONG *q;
     BN_ULONG data[15];
 
-    fn_80746d44(handle, session->timer_1, session);
     session->unknown_10c = 0;
+    fn_80746d44(handle, session->timer_1, session);
     copy_words(session->unknown_10, command->data, 4);
     copy_words(session->unknown_20, command->data + 4, 22);
     memcpy(&session->unknown_a4, session->unknown_20 + 2, 40);
@@ -455,9 +469,10 @@ void fn_80746490(unsigned int handle, Session *session, const Received *command)
 
 int fn_80746578(unsigned int handle, Session *session, const Received *command)
 {
+    const BN_ULONG *p;
     BN_ULONG *q;
     BN_ULONG data[15];
-    BN_ULONG signature[10];
+    Words10 signature;
 
     session->unknown_10c = 0;
     fn_80746490(handle, session, command);
@@ -466,9 +481,11 @@ int fn_80746578(unsigned int handle, Session *session, const Received *command)
     fn_80746d44(handle, session->timer_2, session);
     q = copy_words(data, (BN_ULONG *)session->unknown_0, 4);
     q = copy_words(q, command->data, 10);
-    session->unknown_78[10] = *q = command->data[10];
-    shift_left_bytes_10(signature, command->data + 10, 3);
-    if (!ecdsa_verify_words(handle, data, 59, signature, session->unknown_a4.w)) {
+    p = command->data + 10;
+    q[0] = p[0];
+    session->unknown_78[10] = p[0];
+    shift_left_bytes_10(signature.w, p, 3);
+    if (!ecdsa_verify_words(handle, data, 59, signature.w, session->unknown_a4.w)) {
         fn_80745f34(handle, session, command);
         reset_exchange(handle, session);
         err_put(handle, 2, 205, 265, 0, 0);
@@ -586,38 +603,43 @@ int fn_80746d44(unsigned int handle, int timer, Session *session)
     if (kind) var_807fe3c0[handle](handle, timer);
 }
 
-int fn_80746ea4(unsigned int handle, Session *session, const Received *command)
+int fn_80746ea4(unsigned int handle, Session *session, const Received *received)
 {
     const BN_ULONG *data;
     int state = 2;
 
     fn_80746d44(handle, session->timer_0, session);
-    data = command->data;
-    if (*data++ >> 24 == session->unknown_1dc[1]) {
-        var_807fdda0[handle][session->unknown_1d8].unknown_8 = *data++;
-        var_807fdda0[handle][session->unknown_1d8].unknown_c = *data;
-        var_807fdda0[handle][session->unknown_1d8].unknown_34 = var_807fdda0[handle][session->unknown_1d8].unknown_c & 1;
+    data = received->data;
+    if (*data++ >> 24 != session->unknown_1dc[1]) {
+        event_functions[handle](handle, 54, session->id, session->unknown_1d8);
+    } else {
+        ContentKey *key = &var_807fdda0[handle][session->unknown_1d8];
+
+        key->unknown_8 = *data++;
+        key->unknown_c = *data;
+        key->unknown_34 = key->unknown_c & 1;
         event_functions[handle](handle, 105, session->id, 0);
         event_functions[handle](handle, 55, session->id, session->unknown_1d8);
         state = 13;
-    } else {
-        event_functions[handle](handle, 54, session->id, session->unknown_1d8);
     }
     return state;
 }
 
-int fn_80747060(unsigned int handle, int time, int timer, Session *session)
+int fn_80747060(unsigned int handle, int time, unsigned int timer, Session *session)
 {
     int id = ++var_807fd3f0[handle];
 
     if (id >= 0x1000000) id = var_807fd3f0[handle] = 0;
     if (var_807fc418[handle] == 1) {
-        if (timer == TIMER_4 || timer == TIMER_5)
-            id = id | timer;
-        else
-            id = id | timer | (session->unknown_114 << 24);
+        if (timer == TIMER_4 || timer == TIMER_5) {
+            id |= timer;
+        } else {
+            id |= timer;
+            id |= session->unknown_114 << 24;
+        }
     } else {
-        id = id | (session->unknown_114 << 24) | timer;
+        id |= session->unknown_114 << 24;
+        id |= timer;
     }
     switch (timer) {
     case TIMER_0:

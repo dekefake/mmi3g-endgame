@@ -68,14 +68,14 @@ extern int (*var_807fe3b8[2])(unsigned int handle, int time, int timer);
 extern int (*var_807fe3c0[2])(unsigned int handle, int timer);
 extern int var_80814dd0[2];
 
-extern int fn_80747060(unsigned int handle, int time, int timer, Session *session);
+extern int fn_80747060(unsigned int handle, int time, unsigned int timer, Session *session);
 extern BufferSlot *ec_generate_key(unsigned int handle, BN_ULONG *pub);
 extern int ecdh_compute_key(unsigned int handle, BN_ULONG *out, BufferSlot *k, const BN_ULONG *pub_words);
 extern int ecdsa_sign_words(unsigned int handle, BN_ULONG *out, const BN_ULONG *digest, int len);
 extern int ecdsa_verify_words(unsigned int handle, const BN_ULONG *data, int size, const BN_ULONG *signature, const BN_ULONG *key);
 
 extern void fn_80744a50(unsigned int handle, Session *session, const Received *command);
-extern int fn_80744b20(unsigned int handle, const BN_ULONG *data, int size);
+extern int fn_80744b20(int handle, const BN_ULONG *data, int size);
 extern void fn_80745080(unsigned int handle, Session *session, const Received *command);
 extern int fn_80745f34(unsigned int handle, Session *session, const Received *command);
 extern void fn_8074178c(unsigned int handle, Session *session, const Received *command);

@@ -22,7 +22,6 @@ typedef struct {
 extern const signed char var_80859810[161];
 extern const unsigned char var_80859988[20];
 extern BufferSlot private_keys[2];
-extern BIGNUM *bn_one[2];
 extern BIGNUM *curve_half[2];
 extern ECPoint comb_points[2][32];
 
@@ -57,6 +56,13 @@ static inline void bn_set_word(BIGNUM *a, BN_ULONG w)
     a->neg = 0;
     a->top = 1;
     a->d[0] = w;
+}
+
+static inline void bn_set_zero(BIGNUM *a)
+{
+    a->neg = 0;
+    a->top = 0;
+    a->d[0] = 0;
 }
 
 static inline void bn_ctx_free(BN_CTX *ctx)

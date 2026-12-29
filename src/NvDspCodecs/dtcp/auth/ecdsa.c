@@ -242,7 +242,7 @@ void fn_8074b114(void)
     memset((void *)var_80814d18, 0, 96);
     memset((void *)var_80814d78, 0, 8);
     memset(random_state, 0, 40);
-    memset(curve_orders, 0, 8);
+    memset(scalar_lower_bound, 0, 8);
     memset(var_80814db0, 0, 8);
     memset(var_80814db8, 0, 8);
 }

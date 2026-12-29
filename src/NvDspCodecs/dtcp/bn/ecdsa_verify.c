@@ -7,13 +7,13 @@ int ecdsa_do_verify(unsigned int handle, const ECDSASig *sig, const ECAffinePoin
     ECAffinePoint p1, p2, p3;
     int ret = 0;
 
-    if (BN_cmp(sig->r, bn_one[handle]) <= 0) goto end;
-    if (BN_cmp(sig->s, bn_one[handle]) <= 0) goto end;
+    if (BN_cmp(sig->r, scalar_lower_bound[handle]) <= 0) goto end;
+    if (BN_cmp(sig->s, scalar_lower_bound[handle]) <= 0) goto end;
     if (BN_cmp(sig->r, curves[handle].order) >= 0) goto end;
     if (BN_cmp(sig->s, curves[handle].order) >= 0) goto end;
     ctx = BN_CTX_new(handle);
     ctx2 = BN_CTX_new(handle);
-    if (ctx == 0 || ctx2 == 0) {
+    if (ctx2 == 0 || ctx == 0) {
         err_put(handle, 5, 505, 566, 0, 0);
         goto end;
     }
@@ -45,10 +45,7 @@ int ecdsa_do_verify(unsigned int handle, const ECDSASig *sig, const ECAffinePoin
         err_put(handle, 5, 505, 562, 0, 0);
         goto err;
     }
-    if (!ec_mul(handle, &p2, u2, pub, ctx)) {
-        err_put(handle, 5, 505, 562, 0, 0);
-        goto err;
-    }
+    ec_mul(handle, &p2, u2, pub, ctx);
     if (!ec_affine_add(handle, &p3, &p1, &p2, ctx)) {
         err_put(handle, 5, 505, 561, 0, 0);
         goto err;
@@ -71,32 +68,32 @@ int ecdsa_verify_words(unsigned int handle, const BN_ULONG *data, int len, const
     ECDSASig sig = {0};
     ECAffinePoint pub = {0};
     BN_CTX *ctx;
-    BIGNUM *m;
     int ret = 0;
+    BIGNUM *m;
 
     ctx = BN_CTX_new(handle);
     if (ctx == 0) {
         err_put(handle, 5, 505, 566, 0, 0);
-        return 0;
-    }
-    BN_CTX_start(ctx);
-    m = BN_CTX_get(handle, ctx);
-    sig.r = BN_CTX_get(handle, ctx);
-    sig.s = BN_CTX_get(handle, ctx);
-    pub.x = BN_CTX_get(handle, ctx);
-    pub.y = BN_CTX_get(handle, ctx);
-    if (pub.y == 0) {
-        err_put(handle, 5, 505, 567, 0, 0);
     } else {
-        sig.r = bn_from_words_5(sig_words, sig.r);
-        sig.s = bn_from_words_5(sig_words + 5, sig.s);
-        pub.x = bn_from_words_5(pub_words, pub.x);
-        pub.y = bn_from_words_5(pub_words + 5, pub.y);
-        hash_to_bn(handle, m, data, len);
-        ret = ecdsa_do_verify(handle, &sig, &pub, m);
+        BN_CTX_start(ctx);
+        m = BN_CTX_get(handle, ctx);
+        sig.r = BN_CTX_get(handle, ctx);
+        sig.s = BN_CTX_get(handle, ctx);
+        pub.x = BN_CTX_get(handle, ctx);
+        pub.y = BN_CTX_get(handle, ctx);
+        if (pub.y == 0) {
+            err_put(handle, 5, 505, 567, 0, 0);
+        } else {
+            sig.r = bn_from_words_5(sig_words, sig.r);
+            sig.s = bn_from_words_5(sig_words + 5, sig.s);
+            pub.x = bn_from_words_5(pub_words, pub.x);
+            pub.y = bn_from_words_5(pub_words + 5, pub.y);
+            hash_to_bn(handle, m, data, len);
+            ret = ecdsa_do_verify(handle, &sig, &pub, m);
+        }
+        bn_ctx_end(ctx);
+        bn_ctx_free(ctx);
     }
-    bn_ctx_end(ctx);
-    bn_ctx_free(ctx);
     return ret;
 }
 

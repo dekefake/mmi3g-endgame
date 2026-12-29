@@ -41,9 +41,9 @@
 8073b864 11c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_reset_exchange -o2 --symdebug:none
 8073b980 1dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_sha1_block -o2 --symdebug:none
 8073bb5c 2d8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_sha1 -o2 --symdebug:none
-8073be38 c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_bn_add_words_16 -o2 --symdebug:none
+8073be38 c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_add_words_16 -o2 --symdebug:none
 8073bef8 8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073bef8 -o2 --symdebug:none
-8073bf00 b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8073bf00 -o2 --symdebug:none
+8073bf00 b0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073bf00 -o2 --symdebug:none
 8073bfb4 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_compare_ids -o2 --symdebug:none
 8073c070 3c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_xor_words_3 -o2 --symdebug:none
 8073c0ac 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_insert_bytes -o2 --symdebug:none
@@ -68,7 +68,7 @@
 8073ced8 10 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_init -o2 --symdebug:none
 8073cee8 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_usub_in_place -o2 --symdebug:none
 8073d060 3a0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift -o2 --symdebug:none
-8073d400 870 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_BN_div -o2 --symdebug:none
+8073d400 870 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_div -o2 --symdebug:none
 8073dc70 c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dc70 -o2 --symdebug:none
 8073dd38 1c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dd38 -o2 --symdebug:none
 8073dd54 ec src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dd54 -o2 --symdebug:none
@@ -86,8 +86,8 @@
 8073ebc4 338 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mul_word -o2 --symdebug:none
 8073ef00 240 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mul -o2 --symdebug:none
 8073f140 78 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_clear -o2 --symdebug:none
-8073f1b8 ac src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_BN_set_bit -o2 --symdebug:none
-8073f264 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_BN_reciprocal -o2 --symdebug:none
+8073f1b8 ac src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_set_bit -o2 --symdebug:none
+8073f264 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_reciprocal -o2 --symdebug:none
 8073f3a0 1c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_sub_word -o2 --symdebug:none
 8073f560 134 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_add_word -o2 --symdebug:none
 8073f694 454 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_div_recp -o2 --symdebug:none
@@ -106,10 +106,10 @@
 80740e4c 14 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_slot_free -o2 --symdebug:none
 80740e60 274 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_generate_key -o2 --symdebug:none
 807410d4 30 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807410d4 -o2 --symdebug:none
-80741104 488 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_do_sign -o2 --symdebug:none
+80741104 488 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdsa_do_sign -o2 --symdebug:none
 8074158c 200 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_sign_words -o2 --symdebug:none
 8074178c 2b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074178c -o2 --symdebug:none
-80741a40 364 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80741a40 -o2 --symdebug:none
+80741a40 364 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80741a40 -o2 --symdebug:none
 80741da4 a0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_nnmod -o2 --symdebug:none
 80741e44 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_uadd_in_place -o2 --symdebug:none
 80741fb8 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift1_in_place -o2 --symdebug:none
@@ -120,10 +120,10 @@
 807430d8 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_is_infinity -o2 --symdebug:none
 80743164 3e4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_add -o2 --symdebug:none
 80743548 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_is_valid -o2 --symdebug:none
-80743604 544 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_do_verify -o2 --symdebug:none
+80743604 544 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdsa_do_verify -o2 --symdebug:none
 80743b48 27c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_verify_words -o2 --symdebug:none
 80743dc4 248 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdh_compute_key -o2 --symdebug:none
-8074400c 498 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074400c -o2 --symdebug:none
+8074400c 498 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074400c -o2 --symdebug:none
 807444a4 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807444a4 -o2 --symdebug:none
 807445e0 470 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_807445e0 -o2 --symdebug:none
 80744a50 d0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80744a50 -o2 --symdebug:none
@@ -145,7 +145,7 @@
 80745f34 cc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745f34 -o2 --symdebug:none
 80746000 490 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80746000 -o2 --symdebug:none
 80746490 e8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80746490 -o2 --symdebug:none
-80746578 26c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80746578 -o2 --symdebug:none
+80746578 26c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80746578 -o2 --symdebug:none
 807467e4 c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807467e4 -o2 --symdebug:none
 807468a4 3c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807468a4 -o2 --symdebug:none
 807468e0 464 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_807468e0 -o2 --symdebug:none

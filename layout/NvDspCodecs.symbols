@@ -1055,7 +1055,7 @@
 80814d18 var_80814d18
 80814d78 var_80814d78
 80814d80 random_state
-80814da8 curve_orders
+80814da8 scalar_lower_bound
 80814db0 var_80814db0
 80814db8 var_80814db8
 80814dc0 revocation_lists

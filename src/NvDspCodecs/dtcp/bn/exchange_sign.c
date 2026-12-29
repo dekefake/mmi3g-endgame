@@ -6,23 +6,24 @@ void fn_8074178c(unsigned int handle, Session *session, const Received *command)
     BN_ULONG *q;
     BN_ULONG value;
     BN_ULONG data[15];
-    BN_ULONG signature[10];
+    Words10 signature;
+    BN_ULONG *source;
 
-    messages[handle].header[0] = 0x400000 | command->unknown_c;
+    messages[handle].header[0] = 0x200 | command->unknown_c;
     messages[handle].header[1] = 0xf00 | command->unknown_10;
     if (var_807fc418[handle] == 2) messages[handle].header[1] |= 0x10000;
     p = copy_words(messages[handle].data, (BN_ULONG *)session->unknown_78, 10);
     fn_807410d4(handle, &value);
     *p = value;
+    source = (BN_ULONG *)session->unknown_e4;
     if (var_807fc418[handle] == 1) {
         q = copy_words(data, session->unknown_10, 4);
         q = copy_words(q, (BN_ULONG *)session->unknown_78, 10);
         *q = value;
-        if (!ecdsa_sign_words(handle, signature, data, 59)) err_put(handle, 2, 207, 263, 0, 0);
-        insert_bytes(p, signature, 10, 3);
-    } else {
-        insert_bytes(p, (BN_ULONG *)session->unknown_e4, 10, 3);
+        if (!ecdsa_sign_words(handle, signature.w, data, 59)) err_put(handle, 2, 207, 263, 0, 0);
+        source = signature.w;
     }
+    insert_bytes(p, source, 10, 3);
     messages[handle].length = 91;
     messages[handle].id = session->id;
     messages[handle].type = 2;
@@ -40,34 +41,37 @@ void fn_8074178c(unsigned int handle, Session *session, const Received *command)
 int fn_80741a40(unsigned int handle, Session *session, const Received *command)
 {
     unsigned int header = session->unknown_20[0];
+    unsigned int type = header >> 28;
     int kind = (header >> 24) & 15;
     int valid;
+    int state = 1;
 
     fn_80746d44(handle, session->timer_0, session);
-    if ((header >> 28) || kind > 2) {
+    if (type || kind > 2) {
         event_functions[handle](handle, 107, session->id, 0);
         fn_8073e108(handle, session, command);
         reset_exchange(handle, session);
-        return 1;
+        return state;
     }
     if (!ecdsa_verify_words(handle, session->unknown_20, 48, session->unknown_20 + 12, var_807fd3e0[handle])) {
         event_functions[handle](handle, 108, session->id, 0);
         fn_8073e108(handle, session, command);
         reset_exchange(handle, session);
         err_put(handle, 2, 202, 265, 0, 0);
-        return 1;
+        return state;
     }
     check_revocation_list(handle, session->device, &valid);
     if (!valid) {
         event_functions[handle](handle, 109, session->id, 0);
         fn_8073e108(handle, session, command);
         reset_exchange(handle, session);
-        return 1;
+        return state;
     }
     event_functions[handle](handle, 97, session->id, 0);
     session->slot = ec_generate_key(handle, (BN_ULONG *)session->unknown_78);
     if (!session->slot) err_put(handle, 2, 202, 262, 0, 0);
     fn_8074178c(handle, session, command);
     event_functions[handle](handle, 99, session->id, 0);
-    return 6;
+    state = 6;
+    return state;
 }
