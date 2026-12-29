@@ -20685,3 +20685,15 @@ split src/MMI3GApplication/swdl/swdlPayloadStreams.cc
 split src/MMI3GApplication/telephony/telephonyPayloadStreams.cc
 split src/MMI3GApplication/tmc/tmcPayloadStreams.cc
 split src/MMI3GApplication/tuner/tunerPayloadStreams.cc
+split src/MMI3GApplication/nav/CNavExDeviceDestructors.cc
+split src/MMI3GApplication/nav/CGSNavDialogueDestructors.cc
+split src/MMI3GApplication/car/CCarMostHandlerDestructors.cc
+split src/MMI3GApplication/bt/btVirtualDestructors.cc
+split src/MMI3GApplication/hb/hbVirtualDestructors.cc
+split src/MMI3GApplication/mapviewer/mapviewerVirtualDestructors.cc
+split src/MMI3GApplication/mme/mmeVirtualDestructors.cc
+split src/MMI3GApplication/most/mostVirtualDestructors.cc
+split src/MMI3GApplication/nav/navVirtualDestructors.cc
+split src/MMI3GApplication/swdl/swdlVirtualDestructors.cc
+split src/MMI3GApplication/telephony/telephonyVirtualDestructors.cc
+split src/MMI3GApplication/tmc/tmcVirtualDestructors.cc
