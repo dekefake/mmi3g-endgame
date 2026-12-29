@@ -218,23 +218,6 @@ private:
     int m_8;
 };
 
-class SAudioData_11 {
-public:
-    int get52() const __asm__("FUN_08429848");
-    int get44() const __asm__("FUN_08429858");
-    void *addr12() __asm__("FUN_08429868");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_pad1;
-    int m_12;
-    int m_pad2[7];
-    int m_44;
-    int m_pad3;
-    int m_52;
-};
-
 class S3012A {
 public:
     void noop() __asm__("FUN_0842f0da");
@@ -283,11 +266,6 @@ class T116_09061ae4 {
 public:
     void noop() __asm__("FUN_0855e078");
     void noop_2() __asm__("FUN_0855e086");
-};
-
-class SAudioData_12 {
-public:
-    void noop() __asm__("FUN_085d7298");
 };
 
 class SAudioData_13 {
@@ -582,21 +560,6 @@ int CTVHI01DevCtrlBTPhoneEvent::get8() const
     return m_8;
 }
 
-int SAudioData_11::get52() const
-{
-    return m_52;
-}
-
-int SAudioData_11::get44() const
-{
-    return m_44;
-}
-
-void *SAudioData_11::addr12()
-{
-    return &m_12;
-}
-
 void S3012A::noop()
 {
 }
@@ -635,10 +598,6 @@ void T116_09061ae4::noop()
 }
 
 void T116_09061ae4::noop_2()
-{
-}
-
-void SAudioData_12::noop()
 {
 }
 

@@ -2,6 +2,9 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CAudioRangeC1Ev=0x08392cc4 _ZN11CAudioRangeD1Ev=0x08392cfa */
 #include "CHBTrace.h"
 
+
+
+
 extern const CHBTraceInfo traceDevCtrl __asm__("d_09cd9180");
 extern const char msgNotAvailable[] __asm__("s_09495450");
 extern const char msgGetHMIVolumeRange[] __asm__("s_0949615c");
@@ -44,6 +47,27 @@ struct CAudioManagerRef {
     char m_pad[24];
     int m_state;
     CAudioManager *m_manager;
+};
+
+class CSoundTable {
+public:
+    CSoundTable &operator=(const CSoundTable &v) __asm__("FUN_08392c1a");
+
+    int m_0;
+};
+
+class CSoundLevel {
+public:
+    CSoundLevel &operator=(const CSoundLevel &v) __asm__("FUN_08392cda");
+
+    int m_0;
+};
+
+class CSoundAttribute3 {
+public:
+    CSoundAttribute3 &operator=(const CSoundAttribute3 &v) __asm__("FUN_08392c9e");
+
+    int m_0;
 };
 
 class CPAudioManagementDevCtrl {
@@ -112,9 +136,24 @@ public:
     void requestGetVolPlayRange(const int &src, const int &sink) __asm__("FUN_0836845c");
     void requestGetVolEntAPSRange(const int &src, const int &sink) __asm__("FUN_08368574");
     void requestGetVolEntNAVRange(const int &src, const int &sink) __asm__("FUN_0836868c");
+    void set232(const CSoundTable &value) __asm__("FUN_08394838");
+    void notify(unsigned id) __asm__("FUN_08393fbc");
+    void set164(const CSoundLevel &value) __asm__("FUN_083948ec");
+    void set160(const CSoundLevel &value) __asm__("FUN_0839491c");
+    void set136(const CSoundLevel &value) __asm__("FUN_08394a3c");
+    void set128(const CSoundAttribute3 &value) __asm__("FUN_08394a9c");
 
 private:
-    char m_pad[0x17c - 4];
+    char m_pad[124];
+    CSoundAttribute3 m_128;
+    char m_pad132[4];
+    CSoundLevel m_136;
+    char m_pad140[20];
+    CSoundLevel m_160;
+    CSoundLevel m_164;
+    char m_pad168[64];
+    CSoundTable m_232;
+    char m_pad236[144];
     CAudioManagerRef m_audio;
 };
 
@@ -226,4 +265,34 @@ void CPAudioManagementDevCtrl::requestGetVolEntNAVRange(const int &src, const in
     }
     trace.info(msgResultVolEntNAVRange, range.m_min, range.m_max);
     resultVolEntNAVRange(src, sink, range);
+}
+
+void CPAudioManagementDevCtrl::set232(const CSoundTable &value)
+{
+    m_232 = value;
+    notify(-1073741810);
+}
+
+void CPAudioManagementDevCtrl::set164(const CSoundLevel &value)
+{
+    m_164 = value;
+    notify(-1073741813);
+}
+
+void CPAudioManagementDevCtrl::set160(const CSoundLevel &value)
+{
+    m_160 = value;
+    notify(-1073741804);
+}
+
+void CPAudioManagementDevCtrl::set136(const CSoundLevel &value)
+{
+    m_136 = value;
+    notify(-1073741819);
+}
+
+void CPAudioManagementDevCtrl::set128(const CSoundAttribute3 &value)
+{
+    m_128 = value;
+    notify(-1073741821);
 }

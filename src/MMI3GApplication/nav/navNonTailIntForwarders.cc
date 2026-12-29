@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
 
+class SSegmentPart;
+
 class CNavNonTailBase {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08273eb4");
@@ -30,14 +32,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08283f84");
 };
 
-class CNavNonTailBase_4 {
+class CCrossingEntry {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0828b0f4");
+    unsigned char angleTo(const SSegmentPart &other) const __asm__("FUN_0828b0f4");
 };
 
-class CNavNonTailWrap_4 : public CNavNonTailBase_4 {
+class CNavNonTailWrap_4 : public CCrossingEntry {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0828b110");
+    unsigned char forward(const SSegmentPart &other) __asm__("FUN_0828b110");
 };
 
 class CNavNonTailBase_5 {
@@ -104,9 +106,9 @@ int CNavNonTailWrap_3::forward(int b, int c, int d)
     return CNavNonTailBase_3::invoke(b, c, d);
 }
 
-int CNavNonTailWrap_4::forward(int b, int c, int d)
+unsigned char CNavNonTailWrap_4::forward(const SSegmentPart &other)
 {
-    return CNavNonTailBase_4::invoke(b, c, d);
+    return angleTo(other);
 }
 
 int CNavNonTailWrap_5::forward(int b, int c, int d)

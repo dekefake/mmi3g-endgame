@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+
 class DABTunerStubValueJ {
 public:
     DABTunerStubValueJ &operator=(const DABTunerStubValueJ &other) __asm__("FUN_090765f8");
@@ -56,6 +57,13 @@ public:
     int m_0;
 };
 
+class CDABComponent {
+public:
+    CDABComponent &operator=(const CDABComponent &other) __asm__("FUN_09076178");
+
+    int m_0;
+};
+
 class CSPHDABTunerStub {
 public:
     void notify(unsigned id) __asm__("FUN_09169020");
@@ -67,13 +75,16 @@ public:
     void setDABTunerStubValueB(const DABTunerStubValueB &value) __asm__("FUN_09169bd4");
     void setDABTunerStubValueA(const DABTunerStubValueA &value) __asm__("FUN_09169c00");
     void setDABTunerStubValueH(const DABTunerStubValueH &value) __asm__("FUN_09169c2c");
+    void set160(const CDABComponent &value) __asm__("FUN_09169ba4");
 
 private:
     int m_0[27];
     DABTunerStubValueA m_108;
     int m_112[3];
     DABTunerStubValueB m_124;
-    int m_128[15];
+    int m_128[8];
+    CDABComponent m_160;
+    int m_pad164[6];
     DABTunerStubValueD m_188;
     int m_192[8];
     DABTunerStubValueF m_224;
@@ -133,4 +144,10 @@ void CSPHDABTunerStub::setDABTunerStubValueH(const DABTunerStubValueH &value)
 {
     m_312 = value;
     notify(0xc0000007);
+}
+
+void CSPHDABTunerStub::set160(const CDABComponent &value)
+{
+    m_160 = value;
+    notify(-1073741822);
 }

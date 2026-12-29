@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+
+
+
 class CDistanceToGo {
 public:
     CDistanceToGo &operator=(const CDistanceToGo &other) __asm__("FUN_081de58a");
@@ -49,6 +52,27 @@ public:
     int m_0;
 };
 
+class CWaypointDistanceTime {
+public:
+    CWaypointDistanceTime &operator=(const CWaypointDistanceTime &other) __asm__("FUN_081de844");
+
+    int m_0;
+};
+
+class CRouteCounters {
+public:
+    CRouteCounters &operator=(const CRouteCounters &other) __asm__("FUN_081de642");
+
+    int m_0;
+};
+
+class CNavLocationDescription {
+public:
+    CNavLocationDescription &operator=(const CNavLocationDescription &other) __asm__("FUN_08e3abb0");
+
+    int m_0;
+};
+
 class CSNCWPNavigationStub : public CSNCNavWPNavigationStub {
 public:
     void vf34(const CWaypointInfo &value) __asm__("FUN_08e58d84");
@@ -59,14 +83,21 @@ public:
     void setTimedLength(const CTimedLength &value) __asm__("FUN_08e58ea4");
     void setDistanceToGo(const CDistanceToGo &value) __asm__("FUN_08e58f04");
     void setTrackpointGuidance(const CTrackpointGuidance &value) __asm__("FUN_08e58f30");
+    void set316(const CWaypointDistanceTime &value) __asm__("FUN_08e58d54");
+    void set200(const CRouteCounters &value) __asm__("FUN_08e58e74");
+    void set128(const CNavLocationDescription &value) __asm__("FUN_08e58ed4");
 
 private:
     CTrackpointGuidance m_108;
     int m_112[2];
     CDistanceToGo m_120;
-    int m_124[15];
+    int m_124;
+    CNavLocationDescription m_128;
+    int m_pad132[13];
     CTimedLength m_184;
-    int m_188[7];
+    int m_188[3];
+    CRouteCounters m_200;
+    int m_pad204[3];
     CWaypointDistance m_216;
     int m_220[2];
     CWaypointDistance m_228;
@@ -75,6 +106,8 @@ private:
     CWaypointInfo m_244;
     int m_248[8];
     CWaypointInfo m_280;
+    int m_pad284[8];
+    CWaypointDistanceTime m_316;
 };
 
 void CSNCWPNavigationStub::vf34(const CWaypointInfo &value)
@@ -123,4 +156,22 @@ void CSNCWPNavigationStub::setTrackpointGuidance(const CTrackpointGuidance &valu
 {
     m_108 = value;
     notify(0xc0000000);
+}
+
+void CSNCWPNavigationStub::set316(const CWaypointDistanceTime &value)
+{
+    m_316 = value;
+    notify(-1073741814);
+}
+
+void CSNCWPNavigationStub::set200(const CRouteCounters &value)
+{
+    m_200 = value;
+    notify(-1073741820);
+}
+
+void CSNCWPNavigationStub::set128(const CNavLocationDescription &value)
+{
+    m_128 = value;
+    notify(-1073741822);
 }

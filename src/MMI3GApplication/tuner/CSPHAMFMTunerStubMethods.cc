@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+
 class AMFMTunerStubValueA {
 public:
     AMFMTunerStubValueA &operator=(const AMFMTunerStubValueA &other) __asm__("FUN_090734c4");
@@ -28,6 +29,13 @@ public:
     int m_0;
 };
 
+class AMFMTunerValueC {
+public:
+    AMFMTunerValueC &operator=(const AMFMTunerValueC &other) __asm__("FUN_0912ae90");
+
+    int m_0;
+};
+
 class CSPHAMFMTunerStub {
 public:
     void notifyChanged(unsigned id) __asm__("FUN_0912aed0");
@@ -35,6 +43,7 @@ public:
     void setLogDevInfo(const CHBLogDevInfo &value) __asm__("FUN_0912b560");
     void setAMFMTunerStubValueB(const AMFMTunerStubValueB &value) __asm__("FUN_0912b5c0");
     void setAMFMTunerStubValueA(const AMFMTunerStubValueA &value) __asm__("FUN_0912b5ec");
+    void set184(const AMFMTunerValueC &value) __asm__("FUN_0912b618");
 
 private:
     int m_0[27];
@@ -43,7 +52,9 @@ private:
     AMFMTunerStubValueB m_124;
     int m_128[10];
     CHBLogDevInfo m_168;
-    int m_172[11];
+    int m_172[3];
+    AMFMTunerValueC m_184;
+    int m_pad188[7];
     AMFMTunerStubValueD m_216;
 };
 
@@ -69,4 +80,10 @@ void CSPHAMFMTunerStub::setAMFMTunerStubValueA(const AMFMTunerStubValueA &value)
 {
     m_108 = value;
     notifyChanged(0xc0000000);
+}
+
+void CSPHAMFMTunerStub::set184(const AMFMTunerValueC &value)
+{
+    m_184 = value;
+    notifyChanged(-1073741818);
 }

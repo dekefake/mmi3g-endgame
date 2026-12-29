@@ -110,7 +110,6 @@ public:
     int get0() const __asm__("FUN_08e67ef4");
     int get0_2() const __asm__("FUN_08e67f04");
     int get0_3() const __asm__("FUN_08e67f44");
-    int get0_4() const __asm__("FUN_08e67f54");
 
 private:
     int m_0;
@@ -119,7 +118,6 @@ private:
 class SFufData_6 {
 public:
     int get0() const __asm__("FUN_08e69cd0");
-    int get0_2() const __asm__("FUN_08e69d48");
 
 private:
     int m_0;
@@ -181,7 +179,6 @@ private:
 class SFufData_8 {
 public:
     int get0() const __asm__("FUN_08e71648");
-    int get0_2() const __asm__("FUN_08e71658");
     void noop() __asm__("FUN_08e71830");
 
 private:
@@ -316,17 +313,7 @@ int SFufData_5::get0_3() const
     return m_0;
 }
 
-int SFufData_5::get0_4() const
-{
-    return m_0;
-}
-
 int SFufData_6::get0() const
-{
-    return m_0;
-}
-
-int SFufData_6::get0_2() const
 {
     return m_0;
 }
@@ -382,11 +369,6 @@ int CCurNode::get0() const
 }
 
 int SFufData_8::get0() const
-{
-    return m_0;
-}
-
-int SFufData_8::get0_2() const
 {
     return m_0;
 }

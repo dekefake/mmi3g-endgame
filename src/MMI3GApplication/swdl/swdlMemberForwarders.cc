@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CSwdlString;
+
 class CSwdlTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0860f848");
@@ -45,19 +47,20 @@ private:
     CSwdlTarget_4 m_target;
 };
 
-class CSwdlTarget_5 {
+class CSwdlSortedStrings {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0860fb5c");
+    CSwdlString &operator[](int i) __asm__("FUN_0860fb5c");
+
     char m_0;
 };
 
 class CSwdlForwarder_5 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08652434");
+    CSwdlString &invoke(int i) __asm__("FUN_08652434");
 
 private:
     int m_pad;
-    CSwdlTarget_5 m_target;
+    CSwdlSortedStrings m_target;
 };
 
 class CSwdlTarget_6 {
@@ -510,34 +513,36 @@ private:
     CSwdlTarget_39 m_target;
 };
 
-class CSwdlTarget_40 {
+class CHBString {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_080641d0");
+    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
+
     char m_0;
 };
 
 class CSwdlForwarder_40 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_086a5514");
+    CHBString &invoke(const CHBString &other) __asm__("FUN_086a5514");
 
 private:
     int m_pad[19];
-    CSwdlTarget_40 m_target;
+    CHBString m_target;
 };
 
-class CSwdlTarget_42 {
+class CTmcIdList {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0806baf8");
+    int &operator[](int index) __asm__("FUN_0806baf8");
+
     char m_0;
 };
 
 class CSwdlForwarder_42 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_086e0150");
+    int &invoke(int index) __asm__("FUN_086e0150");
 
 private:
     int m_pad;
-    CSwdlTarget_42 m_target;
+    CTmcIdList m_target;
 };
 
 int CSwdlForwarder::invoke(int b, int c, int d)
@@ -555,9 +560,9 @@ int CSwdlForwarder_4::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_5::invoke(int b, int c, int d)
+CSwdlString &CSwdlForwarder_5::invoke(int i)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator[](i);
 }
 
 int CSwdlForwarder_6::invoke(int b, int c, int d)
@@ -710,12 +715,12 @@ int CSwdlForwarder_39::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_40::invoke(int b, int c, int d)
+CHBString &CSwdlForwarder_40::invoke(const CHBString &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CSwdlForwarder_42::invoke(int b, int c, int d)
+int &CSwdlForwarder_42::invoke(int index)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator[](index);
 }

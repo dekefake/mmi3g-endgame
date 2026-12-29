@@ -50,26 +50,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08419d10");
 };
 
-class CCKEKey {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08436fa2");
-};
-
-class CHbNosibForwarder_6 : public CCKEKey {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08437e50");
-};
-
-class CAKEKey {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08436fc8");
-};
-
-class CHbNosibForwarder_7 : public CAKEKey {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08437e68");
-};
-
 class E0860ca4c {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08609ae0");
@@ -135,16 +115,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_089bd7d4");
 };
 
-class L090e4a78 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08574bf8");
-};
-
-class CHbNosibForwarder_15 : public L090e4a78 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_090e3de4");
-};
-
 class CHbNosibBase_9 {
 public:
     void call(int b, int c, int d) __asm__("FUN_093b4144");
@@ -177,16 +147,6 @@ void CHbNosibForwarder_4::forward(int b, int c, int d)
 void CHbNosibForwarder_5::forward(int b, int c, int d)
 {
     L08419c5c::destroy(b, c, d);
-}
-
-void CHbNosibForwarder_6::forward(int b, int c, int d)
-{
-    CCKEKey::destroy(b, c, d);
-}
-
-void CHbNosibForwarder_7::forward(int b, int c, int d)
-{
-    CAKEKey::destroy(b, c, d);
 }
 
 void CHbNosibForwarder_8::forward(int b, int c, int d)
@@ -227,11 +187,6 @@ void CHbNosibForwarder_12::forward(int b, int c, int d)
 void UPD_ID_informationRipEvent::forward(int b, int c, int d)
 {
     CHbNosibBase_4::call(b, c, d);
-}
-
-void CHbNosibForwarder_15::forward(int b, int c, int d)
-{
-    L090e4a78::destroy(b, c, d);
 }
 
 void CHbNosibForwarder_16::forward(int b, int c, int d)

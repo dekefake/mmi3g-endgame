@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+struct CGSurfaceAreaMap;
+
 class CHbTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0806dc58");
@@ -15,88 +17,90 @@ private:
     CHbTarget m_target;
 };
 
-class CHbTarget_3 {
+class CHBStringList {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_080b1208");
+    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
+
     char m_0;
 };
 
 class CHbForwarder_3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08315d98");
+    CHBStringList &invoke(const CHBStringList &other) __asm__("FUN_08315d98");
 
 private:
     int m_pad[16];
-    CHbTarget_3 m_target;
+    CHBStringList m_target;
 };
 
-class CHbTarget_4 {
+class SData3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d1cc");
+    SData3 &operator=(const SData3 &other) __asm__("FUN_0842d1cc");
+
     char m_0;
 };
 
 class CHbForwarder_4 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d378");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d378");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_5 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d390");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d390");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_6 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d3a8");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3a8");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_7 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d3c0");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3c0");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_8 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d3d8");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3d8");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_9 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d3f0");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3f0");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CHbForwarder_10 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0842d408");
+    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d408");
 
 private:
     int m_pad[6];
-    CHbTarget_4 m_target;
+    SData3 m_target;
 };
 
 class CDisplayConfiguration {
@@ -144,136 +148,36 @@ private:
     CHbTarget_6 m_target;
 };
 
-class CHbTarget_10 {
+class CMediaKeyPayload {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08783d08");
+    CMediaKeyPayload &operator=(const CMediaKeyPayload &other) __asm__("FUN_08783d08");
+
     char m_0;
 };
 
 class CHbForwarder_17 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08783d7c");
+    CMediaKeyPayload &invoke(const CMediaKeyPayload &other) __asm__("FUN_08783d7c");
 
 private:
     int m_pad[6];
-    CHbTarget_10 m_target;
+    CMediaKeyPayload m_target;
 };
 
-class CBthsIntList {
+class CGSurfaceTexManager {
 public:
-    int init(int b, int c, int d) __asm__("FUN_08073e7c");
-    char m_0;
-};
+    const CGSurfaceAreaMap &getUpdatedAreas() __asm__("FUN_09360e7c");
 
-class CHbForwarder_18 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_0905bd48");
-
-private:
-    int m_pad[2];
-    CBthsIntList m_target;
-};
-
-class CHbForwarder_19 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_0905bd60");
-
-private:
-    int m_pad[2];
-    CBthsIntList m_target;
-};
-
-class CHbForwarder_20 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_0905bd78");
-
-private:
-    int m_pad[2];
-    CBthsIntList m_target;
-};
-
-class SABEntry {
-public:
-    int init(int b, int c, int d) __asm__("FUN_085bf2b0");
-    char m_0;
-};
-
-class CHbForwarder_21 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_090d81e4");
-
-private:
-    int m_pad;
-    SABEntry m_target;
-};
-
-class CPersistenceData {
-public:
-    int init(int b, int c, int d) __asm__("FUN_0835cd10");
-    char m_0;
-};
-
-class CHbForwarder_22 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_090ebdc8");
-
-private:
-    int m_pad[3];
-    CPersistenceData m_target;
-};
-
-class CDSINotificationList {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08099b5c");
-    char m_0;
-};
-
-class CHbForwarder_23 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_090ebde0");
-
-private:
-    int m_pad[3];
-    CDSINotificationList m_target;
-};
-
-class CHbForwarder_24 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_090ebdf8");
-
-private:
-    int m_pad[4];
-    CDSINotificationList m_target;
-};
-
-class CFontStringList {
-public:
-    int init(int b, int c, int d) __asm__("FUN_080642b0");
-    char m_0;
-};
-
-class CHbForwarder_25 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_090ebe10");
-
-private:
-    int m_pad[4];
-    CFontStringList m_target;
-};
-
-class CHbTarget_11 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_09360e7c");
     char m_0;
 };
 
 class CHbDtorObj_7 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0935fe20");
+    const CGSurfaceAreaMap &invoke() __asm__("FUN_0935fe20");
 
 private:
     int m_pad;
-    CHbTarget_11 m_target;
+    CGSurfaceTexManager m_target;
 };
 
 int CHbForwarder::invoke(int b, int c, int d)
@@ -281,44 +185,44 @@ int CHbForwarder::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CHbForwarder_3::invoke(int b, int c, int d)
+CHBStringList &CHbForwarder_3::invoke(const CHBStringList &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_4::invoke(int b, int c, int d)
+SData3 &CHbForwarder_4::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_5::invoke(int b, int c, int d)
+SData3 &CHbForwarder_5::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_6::invoke(int b, int c, int d)
+SData3 &CHbForwarder_6::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_7::invoke(int b, int c, int d)
+SData3 &CHbForwarder_7::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_8::invoke(int b, int c, int d)
+SData3 &CHbForwarder_8::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_9::invoke(int b, int c, int d)
+SData3 &CHbForwarder_9::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_10::invoke(int b, int c, int d)
+SData3 &CHbForwarder_10::invoke(const SData3 &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
 int CHbForwarder_11::init(int b, int c, int d)
@@ -336,52 +240,12 @@ int CHbForwarder_13::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CHbForwarder_17::invoke(int b, int c, int d)
+CMediaKeyPayload &CHbForwarder_17::invoke(const CMediaKeyPayload &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CHbForwarder_18::init(int b, int c, int d)
+const CGSurfaceAreaMap &CHbDtorObj_7::invoke()
 {
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_19::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_20::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_21::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_22::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_23::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_24::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbForwarder_25::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CHbDtorObj_7::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
+    return m_target.getUpdatedAreas();
 }

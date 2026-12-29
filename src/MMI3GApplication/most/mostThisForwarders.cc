@@ -1,5 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+struct CSyncSourceEntry;
+
+class CMostFunctionEntry;
+
 class CMostBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080668dc");
@@ -10,14 +14,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08066914");
 };
 
-class CMostBase_2 {
+class CMostFunctionMap {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0808ee14");
+    const CMostFunctionEntry &at(int index) const __asm__("FUN_0808ee14");
 };
 
-class CMostForwarder_2 : public CMostBase_2 {
+class CMostForwarder_2 : public CMostFunctionMap {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0808ee64");
+    const CMostFunctionEntry &forward(int index) __asm__("FUN_0808ee64");
 };
 
 class CMostBase_3 {
@@ -50,34 +54,30 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08744b50");
 };
 
-class CMostBase_6 {
+class CHBString {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0806d7e8");
+    int operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
+    void truncate(int n) __asm__("FUN_080787e0");
 };
 
-class CMostForwarder_6 : public CMostBase_6 {
+class CMostForwarder_6 : public CHBString {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_089cc258");
+    int forward(const CHBString &other) __asm__("FUN_089cc258");
 };
 
-class C080787e0 {
+class CMostForwarder_7 : public CHBString {
 public:
-    int construct(int b, int c, int d) __asm__("FUN_080787e0");
+    void forward(int n) __asm__("FUN_08c57bf4");
 };
 
-class CMostForwarder_7 : public C080787e0 {
+class CSyncSourceMap {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08c57bf4");
+    const CSyncSourceEntry &operator[](int index) const __asm__("FUN_0874b424");
 };
 
-class CMostBase_7 {
+class CMostForwarder_8 : public CSyncSourceMap {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0874b424");
-};
-
-class CMostForwarder_8 : public CMostBase_7 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09034054");
+    const CSyncSourceEntry &forward(int index) __asm__("FUN_09034054");
 };
 
 class CMostBase_8 {
@@ -144,9 +144,9 @@ int CMostForwarder::forward(int b, int c, int d)
     return CMostBase::call(b, c, d);
 }
 
-int CMostForwarder_2::forward(int b, int c, int d)
+const CMostFunctionEntry &CMostForwarder_2::forward(int index)
 {
-    return CMostBase_2::call(b, c, d);
+    return at(index);
 }
 
 int CMostForwarder_3::forward(int b, int c, int d)
@@ -164,19 +164,19 @@ int CMostForwarder_5::forward(int b, int c, int d)
     return CMostBase_5::call(b, c, d);
 }
 
-int CMostForwarder_6::forward(int b, int c, int d)
+int CMostForwarder_6::forward(const CHBString &other)
 {
-    return CMostBase_6::call(b, c, d);
+    return operator==(other);
 }
 
-int CMostForwarder_7::forward(int b, int c, int d)
+void CMostForwarder_7::forward(int n)
 {
-    return C080787e0::construct(b, c, d);
+    truncate(n);
 }
 
-int CMostForwarder_8::forward(int b, int c, int d)
+const CSyncSourceEntry &CMostForwarder_8::forward(int index)
 {
-    return CMostBase_7::call(b, c, d);
+    return operator[](index);
 }
 
 int CGCRM::forward(int b, int c, int d)

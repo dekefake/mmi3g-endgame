@@ -247,15 +247,6 @@ public:
     SBrowserStringOwn1 *self() __asm__("FUN_083c724c");
 };
 
-class SBrowserData_11 {
-public:
-    int get120() const __asm__("FUN_08820f6c");
-
-private:
-    int m_pad0[30];
-    int m_120;
-};
-
 class CSGBrowserListenerNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08f64ea2");
@@ -529,11 +520,6 @@ void SBrowserData_8::noop_4()
 SBrowserStringOwn1 *SBrowserStringOwn1::self()
 {
     return this;
-}
-
-int SBrowserData_11::get120() const
-{
-    return m_120;
 }
 
 void CSGBrowserListenerNotificationAttributes::reset0()

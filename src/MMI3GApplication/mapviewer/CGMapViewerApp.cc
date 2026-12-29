@@ -4,6 +4,7 @@
 
 #pragma interface
 
+
 class CElement;
 class CGMap2DCtrl;
 class CGMapGeoPosition;
@@ -25,6 +26,13 @@ public:
     int m_value;
 };
 
+class CGMapViewCamera {
+public:
+    CGMapViewCamera &operator=(const CGMapViewCamera &other) __asm__("FUN_08d667cc");
+
+    int m_0;
+};
+
 class CGMapViewerApp {
 public:
     void requestRouteCards(CGMapRouteCardList &) __asm__("FUN_08117974");
@@ -41,8 +49,12 @@ public:
     void requestMap_StopScrollAlongRoute() __asm__("FUN_08110708");
     void refreshScreen(const unsigned char &value, int value2) __asm__("FUN_081130d8");
     void updateRouteDescriptor(CGMapRouteDescriptor mapRouteDescriptor) __asm__("FUN_08118f28");
+    void set216(const CGMapViewCamera &value) __asm__("FUN_08167ff0");
+    void notify(unsigned id) __asm__("FUN_08166e70");
 
-    int m_pad[1077];
+    int m_pad[54];
+    CGMapViewCamera m_216;
+    int m_pad220[1022];
     CGMapViewConfigurationList *m_mapViewConfigurationList;
     CGMapViewerAppListener *m_mapViewerAppListener;
     int m_pad2[7];
@@ -314,4 +326,10 @@ void CGMapViewerApp::updateRouteDescriptor(CGMapRouteDescriptor mapRouteDescript
         m_mapRouteVisibilityList.remove(result, result);
         m_mapRouteVisibilityList.insert(mapRouteVisibility.value(), 1, &mapRouteVisibility);
     }
+}
+
+void CGMapViewerApp::set216(const CGMapViewCamera &value)
+{
+    m_216 = value;
+    notify(-1073741817);
 }

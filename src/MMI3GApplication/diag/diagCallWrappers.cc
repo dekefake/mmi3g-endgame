@@ -2,6 +2,8 @@
 
 #pragma interface
 
+struct FILE;
+
 class IDiagSelfInt {
 public:
     virtual int vf0(int b, int c, int d);
@@ -60,16 +62,16 @@ public:
 };
 
 int applyCDiagService_8(int stream, CDiagService_8 *obj, int c, int d) __asm__("FUN_0902ad6c");
-class CDiagService_9 {
+class CRBDiagConfigurator {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_093a94bc");
+    int load(FILE *file) __asm__("FUN_093a94bc");
 };
 
 class CDiagHandle_6 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_093aa388");
+    int invoke(FILE *file) __asm__("FUN_093aa388");
 private:
-    CDiagService_9 *m_impl;
+    CRBDiagConfigurator *m_impl;
 };
 
 class CDiagDispatch : public IDiagSelfInt {
@@ -107,9 +109,9 @@ int applyCDiagService_8(int stream, CDiagService_8 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int CDiagHandle_6::invoke(int b, int c, int d)
+int CDiagHandle_6::invoke(FILE *file)
 {
-    return m_impl->invoke(b, c, d);
+    return m_impl->load(file);
 }
 
 int CDiagDispatch::dispatch(int b, int c, int d)

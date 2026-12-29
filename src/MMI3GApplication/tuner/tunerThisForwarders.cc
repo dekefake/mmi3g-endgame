@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CMMEQueryMapEntry;
+
 class CTunerBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_0806a050");
@@ -10,14 +12,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0806b224");
 };
 
-class CTunerBase_3 {
+class CHBStringOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08305d20");
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
 };
 
-class CTunerForwarder_3 : public CTunerBase_3 {
+class CTunerForwarder_3 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0834c0b0");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0834c0b0");
 };
 
 class B09076140 {
@@ -49,9 +51,9 @@ int CTunerForwarder::forward(int b, int c, int d)
     return CTunerBase::call(b, c, d);
 }
 
-int CTunerForwarder_3::forward(int b, int c, int d)
+int CTunerForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CTunerBase_3::call(b, c, d);
+    return compare(a, b);
 }
 
 int CTunerForwarder_4::forward(int b, int c, int d)

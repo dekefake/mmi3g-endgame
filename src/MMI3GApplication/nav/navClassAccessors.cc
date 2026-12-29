@@ -905,14 +905,6 @@ private:
     int m_0;
 };
 
-class SNavRecord_6 {
-public:
-    void reset0() __asm__("FUN_082282ac");
-
-private:
-    int m_0;
-};
-
 class CGrmVectorPacker {
 public:
     int get0() const __asm__("FUN_0822947a");
@@ -1404,17 +1396,6 @@ public:
     void noop() __asm__("FUN_082bb924");
 };
 
-class SNavData_75 {
-public:
-    int get4() const __asm__("FUN_082bbc3c");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_pad1;
-    int m_12;
-};
-
 class CRGRPELink {
 public:
     int get0() const __asm__("FUN_082bbc5c");
@@ -1596,19 +1577,6 @@ public:
     CRoundaboutObject10 *self() __asm__("FUN_082cfaf8");
 };
 
-class SNavData_89 {
-public:
-    int get0() const __asm__("FUN_082d180c");
-    int get12() const __asm__("FUN_082d1844");
-
-private:
-    int m_0;
-    int m_pad0[2];
-    int m_12;
-    int m_pad1[195];
-    int m_796;
-};
-
 class CRoundaboutObject12 {
 public:
     void noop() __asm__("FUN_082d1d4c");
@@ -1695,15 +1663,6 @@ private:
     int m_212;
     int m_pad1;
     int m_220;
-};
-
-class SNavData_96 {
-public:
-    int value() const __asm__("FUN_082ed2ec");
-
-private:
-    int m_pad0[199];
-    int m_796;
 };
 
 class SNavData_97 {
@@ -2458,14 +2417,6 @@ private:
     int m_32;
 };
 
-class SNavData_141 {
-public:
-    void set0(int value) __asm__("FUN_08e94ac8");
-
-private:
-    int m_0;
-};
-
 class SNavData_142 {
 public:
     int get8() const __asm__("FUN_08e981c8");
@@ -2693,23 +2644,6 @@ public:
 class CPosMessages {
 public:
     void noop() __asm__("FUN_08ee210c");
-};
-
-class SNavData_164 {
-public:
-    int value() const __asm__("FUN_08ee2260");
-
-private:
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-    int m_16;
-    int m_20;
-    int m_24;
-    int m_28;
-    int m_pad0[3382];
-    int m_13560;
 };
 
 class CISPosHit {
@@ -3151,7 +3085,6 @@ private:
 class SNavData_202 {
 public:
     int get396() const __asm__("FUN_0937b610");
-    void noop() __asm__("FUN_0937b6d8");
 
 private:
     int m_pad0[3];
@@ -3972,11 +3905,6 @@ int CJobQueue::get0() const
     return m_0;
 }
 
-void SNavRecord_6::reset0()
-{
-    m_0 = 0;
-}
-
 int CGrmVectorPacker::get0() const
 {
     return m_0;
@@ -4369,11 +4297,6 @@ void CSpeechState::noop()
 {
 }
 
-int SNavData_75::get4() const
-{
-    return m_4;
-}
-
 int CRGRPELink::get0() const
 {
     return m_0;
@@ -4528,16 +4451,6 @@ CRoundaboutObject10 *CRoundaboutObject10::self()
     return this;
 }
 
-int SNavData_89::get0() const
-{
-    return m_0;
-}
-
-int SNavData_89::get12() const
-{
-    return m_12;
-}
-
 void CRoundaboutObject12::noop()
 {
 }
@@ -4616,11 +4529,6 @@ void *CRGLaneSignData::addr212()
 void *CRGLaneSignData::addr220()
 {
     return &m_220;
-}
-
-int SNavData_96::value() const
-{
-    return 6;
 }
 
 int SNavData_97::reset1216()
@@ -5215,11 +5123,6 @@ void CCdmMultiDatabaseAccess::set32()
     m_32 = 1;
 }
 
-void SNavData_141::set0(int value)
-{
-    m_0 = value;
-}
-
 int SNavData_142::get8() const
 {
     return m_8;
@@ -5564,11 +5467,6 @@ CBlockMessage *CBlockMessage::self()
 
 void CPosMessages::noop()
 {
-}
-
-int SNavData_164::value() const
-{
-    return 0;
 }
 
 int CISPosHit::get0() const
@@ -6005,10 +5903,6 @@ void *SNavData_201::addr4()
 int SNavData_202::get396() const
 {
     return m_396;
-}
-
-void SNavData_202::noop()
-{
 }
 
 int CSensorInitialValues::value() const

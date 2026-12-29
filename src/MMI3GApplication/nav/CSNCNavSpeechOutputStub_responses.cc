@@ -3,6 +3,8 @@
 #include "CHBString.h"
 #include "CSNCNavStubMessage.h"
 
+
+
 struct CProxyHandle {
     int m_0[3];
 };
@@ -45,10 +47,33 @@ struct SNavSpeechOutputMessage {
     CSNCNavSpeechOutputData m_data;
 };
 
+class CNavSpeechText {
+public:
+    CNavSpeechText &operator=(const CNavSpeechText &other) __asm__("FUN_081da580");
+
+    int m_0;
+};
+
+class SData2 {
+public:
+    SData2 &operator=(const SData2 &other) __asm__("FUN_081ccc2c");
+
+    int m_0;
+};
+
 class CSNCNavSpeechOutputStub : public CSNCNavStubBase {
 public:
     void respondSpeakerList(const CProxyHandle &client, const CNavSpeechLanguage &language, const CNavSpeakerList &speakers) __asm__("FUN_08e50250");
     void respondLanguage(const CNavSpeechLanguage &language, const unsigned char &result) __asm__("FUN_08e50324");
+    void set160(const CNavSpeechText &value) __asm__("FUN_08e50514");
+    void notify(unsigned id) __asm__("FUN_08e503dc");
+    void set108(const SData2 &value) __asm__("FUN_08e50564");
+
+private:
+    int m_pad32[19];
+    SData2 m_108;
+    int m_pad112[12];
+    CNavSpeechText m_160;
 };
 
 void CSNCNavSpeechOutputStub::respondSpeakerList(const CProxyHandle &client, const CNavSpeechLanguage &language, const CNavSpeakerList &speakers)
@@ -76,4 +101,16 @@ void CSNCNavSpeechOutputStub::respondLanguage(const CNavSpeechLanguage &language
         data.m_72 = result;
         respond(target, message);
     }
+}
+
+void CSNCNavSpeechOutputStub::set160(const CNavSpeechText &value)
+{
+    m_160 = value;
+    notify(-1073741822);
+}
+
+void CSNCNavSpeechOutputStub::set108(const SData2 &value)
+{
+    m_108 = value;
+    notify(-1073741824);
 }

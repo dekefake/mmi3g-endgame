@@ -303,7 +303,6 @@ public:
 class SHbData_8 {
 public:
     int get0() const __asm__("FUN_083aebc8");
-    int get0_2() const __asm__("FUN_083aec00");
 
 private:
     int m_0;
@@ -1292,10 +1291,6 @@ private:
     int m_0;
 };
 
-class SHbPairEntry_31 {
-public:
-    void noop() __asm__("FUN_093c3726");
-};
 void C0805308c::noop()
 {
 }
@@ -1553,11 +1548,6 @@ void C0834c13c::noop()
 }
 
 int SHbData_8::get0() const
-{
-    return m_0;
-}
-
-int SHbData_8::get0_2() const
 {
     return m_0;
 }
@@ -2373,8 +2363,4 @@ void C093b45f4::noop()
 void CSPHNetworkMasterDtcCollectorNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void SHbPairEntry_31::noop()
-{
 }

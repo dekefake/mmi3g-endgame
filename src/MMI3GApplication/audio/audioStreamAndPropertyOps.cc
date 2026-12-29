@@ -289,96 +289,6 @@ private:
     CAudioParam m_param;
 };
 
-class CAudioParam_2 {
-public:
-    CAudioParam_2 &set(int b, int c, int d) __asm__("FUN_0838e8b2");
-    int m_0;
-};
-
-class CAudioProperty_2 {
-public:
-    int notify(int id) __asm__("FUN_0838fd7c");
-    int update(int b, int c, int d) __asm__("FUN_083901b8");
-private:
-    int m_pad[31];
-    CAudioParam_2 m_param;
-};
-
-class CAudioParam_3 {
-public:
-    CAudioParam_3 &set(int b, int c, int d) __asm__("FUN_08392c1a");
-    int m_0;
-};
-
-class CAudioProperty_3 {
-public:
-    int notify(int id) __asm__("FUN_08393fbc");
-    int update(int b, int c, int d) __asm__("FUN_08394838");
-private:
-    int m_pad[58];
-    CAudioParam_3 m_param;
-};
-
-class CAudioParam_4 {
-public:
-    CAudioParam_4 &set(int b, int c, int d) __asm__("FUN_08392cda");
-    int m_0;
-};
-
-class CAudioProperty_4 {
-public:
-    int notify(int id) __asm__("FUN_08393fbc");
-    int update(int b, int c, int d) __asm__("FUN_083948ec");
-private:
-    int m_pad[41];
-    CAudioParam_4 m_param;
-};
-
-class CAudioParam_5 {
-public:
-    CAudioParam_5 &set(int b, int c, int d) __asm__("FUN_08392cda");
-    int m_0;
-};
-
-class CAudioProperty_5 {
-public:
-    int notify(int id) __asm__("FUN_08393fbc");
-    int update(int b, int c, int d) __asm__("FUN_0839491c");
-private:
-    int m_pad[40];
-    CAudioParam_5 m_param;
-};
-
-class CAudioParam_6 {
-public:
-    CAudioParam_6 &set(int b, int c, int d) __asm__("FUN_08392cda");
-    int m_0;
-};
-
-class CAudioProperty_6 {
-public:
-    int notify(int id) __asm__("FUN_08393fbc");
-    int update(int b, int c, int d) __asm__("FUN_08394a3c");
-private:
-    int m_pad[34];
-    CAudioParam_6 m_param;
-};
-
-class CAudioParam_7 {
-public:
-    CAudioParam_7 &set(int b, int c, int d) __asm__("FUN_08392c9e");
-    int m_0;
-};
-
-class CAudioProperty_7 {
-public:
-    int notify(int id) __asm__("FUN_08393fbc");
-    int update(int b, int c, int d) __asm__("FUN_08394a9c");
-private:
-    int m_pad[32];
-    CAudioParam_7 m_param;
-};
-
 void *streamOpAudio_3(void *stream, void *field, int c, int d) __asm__("FUN_08062310");
 class CAudioStreamable_35 {
 public:
@@ -605,42 +515,6 @@ int CAudioProperty::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741822);
-}
-
-int CAudioProperty_2::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741824);
-}
-
-int CAudioProperty_3::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741810);
-}
-
-int CAudioProperty_4::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741813);
-}
-
-int CAudioProperty_5::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741804);
-}
-
-int CAudioProperty_6::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741819);
-}
-
-int CAudioProperty_7::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741821);
 }
 
 void *CAudioStreamable_35::transfer(void *stream, int c, int d)

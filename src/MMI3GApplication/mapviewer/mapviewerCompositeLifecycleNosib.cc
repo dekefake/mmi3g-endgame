@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN20SMapviewerNosibPartAD1Ev=0x080847ec _ZN20SMapviewerNosibPartBD1Ev=0x0804d504 _ZN24SMapviewerNosibCompositeD1Ev=0x08d5e024 _ZN22SMapviewerNosibPartA_2D1Ev=0x080847ec _ZN22SMapviewerNosibPartB_2D1Ev=0x092440a8 _ZN26SMapviewerNosibComposite_2D1Ev=0x092440d0 _ZN22SMapviewerNosibPartA_3C1Ev=0x080bbd60 _ZN22SMapviewerNosibPartB_3C1Ev=0x08099b5c _ZN26SMapviewerNosibComposite_3C1Ev=0x092fa930 */
+/* asmtree-syms: _ZN20SMapviewerNosibPartAD1Ev=0x080847ec _ZN20SMapviewerNosibPartBD1Ev=0x0804d504 _ZN24SMapviewerNosibCompositeD1Ev=0x08d5e024 _ZN22SMapviewerNosibPartA_3C1Ev=0x080bbd60 _ZN22SMapviewerNosibPartB_3C1Ev=0x08099b5c _ZN26SMapviewerNosibComposite_3C1Ev=0x092fa930 */
 
 struct SMapviewerNosibProxyReq {
     int m_pad[73];
@@ -23,16 +23,6 @@ struct SMapviewerNosibComposite {
     SMapviewerNosibPartA m_16;
 };
 
-struct SMapviewerNosibPartA_2 { ~SMapviewerNosibPartA_2(); int m_0; };
-struct SMapviewerNosibPartB_2 { ~SMapviewerNosibPartB_2(); int m_0; };
-
-struct SMapviewerNosibComposite_2 {
-    ~SMapviewerNosibComposite_2();
-    SMapviewerNosibPartB_2 m_0;
-    int m_pad1[3];
-    SMapviewerNosibPartA_2 m_16;
-};
-
 struct SMapviewerNosibPartA_3 { SMapviewerNosibPartA_3(); int m_0; };
 struct SMapviewerNosibPartB_3 { SMapviewerNosibPartB_3(); int m_0; };
 
@@ -50,10 +40,6 @@ void CMapviewerNosibProxy::sendCmd26(int value)
 }
 
 SMapviewerNosibComposite::~SMapviewerNosibComposite()
-{
-}
-
-SMapviewerNosibComposite_2::~SMapviewerNosibComposite_2()
 {
 }
 
