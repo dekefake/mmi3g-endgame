@@ -549,50 +549,53 @@ int tmcFindChannel(TmcData *data, int create, int kind, const TmcChannelKey *dec
     unsigned attempt;
     if (!source)
         source = decoder;
+    int isFound = 0;
     for (i = 0; i < TMC_MAX_CHANNELS; i++) {
         const TmcChannel *const channel = &data->m_channels[i];
-        if (channel->m_id > 0 && isEqual(channel->m_decoder.m_country, source->m_country)
-            && isEqual(channel->m_decoder.m_service, source->m_service)
-            && isEqual(channel->m_decoder.m_table, source->m_table)
-            && (isEqual((unsigned short)channel->m_decoder.m_programme, (unsigned short)source->m_programme)
-                || channel->m_source.m_table)
-            && channel->m_kind == kind)
-            goto found;
+        if (channel->m_id > 0 && isEqual(channel->m_decoder.m_country, source->m_country) &&
+            isEqual(channel->m_decoder.m_service, source->m_service) &&
+            isEqual(channel->m_decoder.m_table, source->m_table) &&
+            (isEqual((unsigned short)channel->m_decoder.m_programme, (unsigned short)source->m_programme) || channel->m_source.m_table) &&
+            channel->m_kind == kind) {
+            isFound = 1;
+            break;
+        }
     }
-    if (create) {
-    for (attempt = 0; attempt <= 1; attempt++) {
-        for (i = 0; i < TMC_MAX_CHANNELS; i++) {
-            TmcChannel *const channel = &data->m_channels[i];
-            if (channel->m_id <= 0) {
-                int time;
-                memset(channel, 0, sizeof(*channel));
-                memcpy(&channel->m_decoder, source, sizeof(channel->m_decoder));
-                memcpy(&channel->m_source, decoder, sizeof(channel->m_source));
-                channel->m_kind = kind;
-                time = tmcDataTime();
-                channel->m_timeOffset = 0;
-                channel->m_updateTime = time;
-                channel->m_messageTime = time;
-                channel->m_lastTime = 0;
-                channel->m_known = tmcHasUsableTable(channel->m_decoder.m_country, channel->m_decoder.m_table);
-                switch (tmcTableNature(channel->m_decoder.m_country, channel->m_decoder.m_table)) {
-                case 2:
-                case 3:
-                    channel->m_directional = 1;
-                    break;
-                default:
-                    channel->m_directional = 0;
-                    break;
+    if (!isFound) {
+        if (create) {
+            for (attempt = 0; attempt <= 1; attempt++) {
+                for (i = 0; i < TMC_MAX_CHANNELS; i++) {
+                    TmcChannel *const channel = &data->m_channels[i];
+                    if (channel->m_id <= 0) {
+                        int time;
+                        memset(channel, 0, sizeof(*channel));
+                        memcpy(&channel->m_decoder, source, sizeof(channel->m_decoder));
+                        memcpy(&channel->m_source, decoder, sizeof(channel->m_source));
+                        channel->m_kind = kind;
+                        time = tmcDataTime();
+                        channel->m_timeOffset = 0;
+                        channel->m_updateTime = time;
+                        channel->m_messageTime = time;
+                        channel->m_lastTime = 0;
+                        channel->m_known = tmcHasUsableTable(channel->m_decoder.m_country, channel->m_decoder.m_table);
+                        switch (tmcTableNature(channel->m_decoder.m_country, channel->m_decoder.m_table)) {
+                        case 2:
+                        case 3:
+                            channel->m_directional = 1;
+                            break;
+                        default:
+                            channel->m_directional = 0;
+                            break;
+                        }
+                        return i;
+                    }
                 }
-                return i;
+                if (!attempt)
+                    freeChannels(data);
             }
         }
-        if (!attempt)
-            freeChannels(data);
+        return -1;
     }
-    }
-    return -1;
-found:
     return i;
 }
 

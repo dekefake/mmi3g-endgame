@@ -90,18 +90,20 @@ int CLimTrip::start(const CLimList *const list, int handle, const int *options, 
         SNavPoint position = noPoint;
         SViaPointSearch search;
         int result;
-        if (findFirstViaPoint(&search, &position, &position))
-            goto fail;
+        bool isFailed = false;
+        if (!findFirstViaPoint(&search, &position, &position)) {
             do {
                 result = compareNames(search.m_name, location.getName());
                 if (!result)
                     break;
-                if (findNextViaPoint(&search))
-                    goto fail;
+                if (findNextViaPoint(&search)) {
+                    isFailed = true;
+                    break;
+                }
             } while (true);
-        if (result >= addViaPoint(m_viaList, search.m_point))
-            return (unsigned char)(m_trip + 1);
-fail:
+            if (!isFailed && result >= addViaPoint(m_viaList, search.m_point))
+                return (unsigned char)(m_trip + 1);
+        }
         return Failed;
     }
     CTargetNumbers *numbers = getTargetNumbers();

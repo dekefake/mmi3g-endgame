@@ -82,6 +82,7 @@ int checkRelocatedData(SNavDatabase *data, int offset)
     short errorCount;
     char *end;
     SMemoryBlock *block;
+    bool isDone = false;
     memoryRange(&low, &high);
     if (!low || !high) {
         result = ERROR_RANGE;
@@ -120,15 +121,16 @@ int checkRelocatedData(SNavDatabase *data, int offset)
             goto failed;
         }
         if (isUnaligned((char *)block)) {
-            goto unaligned;
+            isDone = true;
+            break;
         }
         if (!block->m_memory) {
             navTrace(traceNavError, s_memoryNull, -1, 203);
             traceRelocated(s_memoryNullBlock, block, step.m_offset);
             errorCount++;
         }
-        if (block->m_memory + step.m_offset < end || block->m_size < 0
-            || block->m_memory + block->m_size + step.m_offset > data->m_memory.m_tail.m_data) {
+        if (block->m_memory + step.m_offset < end || block->m_size < 0 ||
+            block->m_memory + block->m_size + step.m_offset > data->m_memory.m_tail.m_data) {
             navTrace(traceNavError, s_outOfOrder, -1, 211);
             traceRelocated(s_outOfOrderBlock, block, step.m_offset);
             errorCount++;
@@ -171,12 +173,13 @@ int checkRelocatedData(SNavDatabase *data, int offset)
         }
         end = block->m_memory + block->m_size + step.m_offset;
     }
-    if (!errorCount)
-        return 0;
-    result = ERROR_OFFSET;
-    navTrace(traceNavError, s_errorsFound, result, 276, errorCount);
-    goto failed;
-unaligned:
+    if (!isDone) {
+        if (!errorCount)
+            return 0;
+        result = ERROR_OFFSET;
+        navTrace(traceNavError, s_errorsFound, result, 276, errorCount);
+        goto failed;
+    }
     result = ERROR_BLOCK_UNALIGNED;
     navTrace(traceNavError, s_blockUnaligned, result, 196, block);
 failed:

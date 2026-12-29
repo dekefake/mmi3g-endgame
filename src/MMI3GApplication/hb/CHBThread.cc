@@ -334,6 +334,7 @@ void hbSetErrno(int err) __asm__("FUN_08080a1c");
 int CHBSemaphore::wait(int timeout)
 {
     int err;
+    bool isDone2 = false;
     if (timeout == -1) {
         err = pthread_mutex_lock(&m_mutex);
         if (err == 0) {
@@ -347,8 +348,9 @@ int CHBSemaphore::wait(int timeout)
             if (err == 0) {
                 m_count--;
                 err = pthread_mutex_unlock(&m_mutex);
-            } else
+            } else {
                 pthread_mutex_lock(&m_mutex);
+            }
         }
     } else if (timeout <= 0) {
         err = pthread_mutex_trylock(&m_mutex);
@@ -366,38 +368,39 @@ int CHBSemaphore::wait(int timeout)
         if (deadline == 0 || !hbTimeoutAt(deadline, 0x2000)) {
             err = *__get_errno_ptr();
             if (err != 0)
-                goto done;
+                isDone2 = true;
         }
-        err = pthread_mutex_lock(&m_mutex);
-        if (err != 0)
-            goto done;
-        bool isDone = false;
-        while (m_count == 0) {
-            m_waiting++;
-            if (hbTimeoutAt(deadline, 0x6000) || (err = *__get_errno_ptr()) == 0)
-                err = pthread_cond_wait(&m_cond, &m_mutex);
-            m_waiting--;
-            if (err != 0) {
-                isDone = true;
-                break;
+        if (!isDone2) {
+            err = pthread_mutex_lock(&m_mutex);
+            if (err == 0) {
+                bool isDone = false;
+                while (m_count == 0) {
+                    m_waiting++;
+                    if (hbTimeoutAt(deadline, 0x6000) || (err = *__get_errno_ptr()) == 0)
+                        err = pthread_cond_wait(&m_cond, &m_mutex);
+                    m_waiting--;
+                    if (err != 0) {
+                        isDone = true;
+                        break;
+                    }
+                }
+                if (!isDone)
+                    m_count--;
+                int result = err;
+                int rc = pthread_mutex_unlock(&m_mutex);
+                if (rc != 0) {
+                    int replace = err == 260 || err == 0;
+                    if (replace)
+                        err = rc;
+                }
+                if (result == 22 && !hbTimeoutPending()) {
+                    int replace = err == 0 || err == 260;
+                    if (replace)
+                        err = hbErrno();
+                }
             }
         }
-        if (!isDone)
-            m_count--;
-        int result = err;
-        int rc = pthread_mutex_unlock(&m_mutex);
-        if (rc != 0) {
-            int replace = err == 260 || err == 0;
-            if (replace)
-                err = rc;
-        }
-        if (result == 22 && !hbTimeoutPending()) {
-            int replace = err == 0 || err == 260;
-            if (replace)
-                err = hbErrno();
-        }
     }
-done:
     hbSetErrno(err);
     return err == 0;
 }

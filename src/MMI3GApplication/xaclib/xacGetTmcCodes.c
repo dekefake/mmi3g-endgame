@@ -52,59 +52,59 @@ int xacGetTmcCodes(unsigned vector, int isReversed, int direction, int size, sho
         return 0;
     xacLock(g_tmcLock);
     mark = xacCheckMark();
+    int isFailed = 0;
     if (mark < 0) {
         xacTrace(s_locked, vector);
-        goto failed;
-    }
-    part = vector >> 16;
-    letters = vector & 0x7ffe;
-    state = xacCurrentState();
-    xacGetPartPlace(state, part, &place, &layer);
-    if (place == -1)
-        goto failed;
-    if (layer == -1)
-        goto failed;
-    if (xacReadTmcCodes(xacTmcBlock(place, layer), &table))
-        goto failed;
-    found = 0;
-    if (xacGetLayerNames(state, place, layer, part, letters, 32, &found, names, types))
-        goto failed;
-    if (table.m_version == 0)
-        goto failed;
-    const char *data = table.m_codes;
-    unsigned length = table.m_size;
-    if (data && table.m_count) {
-        short used = 0;
-        int i;
-        int want = isReversed;
-        if (direction == 2)
-            want = -1;
-        else if (direction == 1)
-            want ^= 1;
-        for (i = 0; i < found; i++) {
-            if (types[i] == 4) {
-                unsigned code;
-                unsigned offset = (names[i] & 0xffff) << 2;
-                if (offset >= length)
-                    goto failed;
-                code = xacSwap32(*(const unsigned *)(data + offset));
-                if (want != (code >> 19 & 1)) {
-                    codes[used] = code;
-                    used++;
-                    if (used >= size)
-                        break;
+    } else {
+        part = vector >> 16;
+        letters = vector & 0x7ffe;
+        state = xacCurrentState();
+        xacGetPartPlace(state, part, &place, &layer);
+        if (place != -1 && layer != -1 && !xacReadTmcCodes(xacTmcBlock(place, layer), &table)) {
+            found = 0;
+            if (!xacGetLayerNames(state, place, layer, part, letters, 32, &found, names, types) &&
+                table.m_version != 0) {
+                const char *data = table.m_codes;
+                unsigned length = table.m_size;
+                if (data && table.m_count) {
+                    short used = 0;
+                    int i;
+                    int want = isReversed;
+                    if (direction == 2)
+                        want = -1;
+                    else if (direction == 1)
+                        want ^= 1;
+                    for (i = 0; i < found; i++) {
+                        if (types[i] == 4) {
+                            unsigned code;
+                            unsigned offset = (names[i] & 0xffff) << 2;
+                            if (offset >= length) {
+                                isFailed = 1;
+                                break;
+                            }
+                            code = xacSwap32(*(const unsigned *)(data + offset));
+                            if (want != (code >> 19 & 1)) {
+                                codes[used] = code;
+                                used++;
+                                if (used >= size)
+                                    break;
+                            }
+                        }
+                    }
+                    if (!isFailed)
+                        *count = used;
+                }
+                if (!isFailed) {
+                    if (mark != xacCheckMark()) {
+                        xacTrace(s_changed, vector);
+                    } else {
+                        xacUnlock(g_tmcLock, 528);
+                        return 0;
+                    }
                 }
             }
         }
-        *count = used;
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_changed, vector);
-        goto failed;
-    }
-    xacUnlock(g_tmcLock, 528);
-    return 0;
-failed:
     xacUnlock(g_tmcLock, 533);
     return -1;
 }

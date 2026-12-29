@@ -199,6 +199,7 @@ int CNdlManager::loadName(int page, int part)
 
 int CNdlManager::loadBlock(int block)
 {
+    bool isDone = false;
     if (findBlock(block) <= 0)
         return 0;
     int found = findBlockSize(block);
@@ -257,9 +258,10 @@ int CNdlManager::loadBlock(int block)
     }
     int size = getNdlSize(handle.getSize());
     if (part > 0 || usesWholeBlocks) {
-        if (part > 1)
+        if (part > 1) {
             if (isGrouped)
                 size = getPageData(handle.getSize(), 0, page);
+        }
         handle.getSize();
         size = getBlockData(size, block - first);
     }
@@ -267,17 +269,19 @@ int CNdlManager::loadBlock(int block)
         if (!isShared(handle.getSize(), handle)) {
             int count = context->m_handles.getCount();
             for (int i = 0; i < count; i++) {
-                if (*(const CNdlPageHandle *)context->m_handles.getItem(i) == handle)
-                    goto loaded;
+                if (*(const CNdlPageHandle *)context->m_handles.getItem(i) == handle) {
+                    isDone = true;
+                    break;
+                }
             }
         }
-        registerNdlHandle(context, handle);
+        if (!isDone)
+            registerNdlHandle(context, handle);
     } else {
         if (!context->m_block.isValid())
             atomic_add(&m_handleCount, 1);
         context->m_block.assign(handle);
     }
-loaded:
     context->m_blockId = block;
     context->m_blockSize = size;
     return size;

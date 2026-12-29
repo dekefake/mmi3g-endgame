@@ -51,63 +51,66 @@ void C089707ec::execJob()
     int next = 5;
     register Ctx07ec *(*getCtx)(void *) __asm__("r10") = F08968034;
     Job07ec *job = getCtx(m_8)->m_11c;
+    bool isDone = false;
     if (job == 0) {
         job = F0896e5ec(F0896e7a4());
         if (job == 0) {
             trace.error(msg_07ec_no);
-            goto done;
+            isDone = true;
         }
     }
-    if (job->m_c == 10) {
-        getCtx(m_8)->m_11c = job;
-        if (F0896ca6e(job) <= 0)
-            goto done;
-        job = F0896cd78(job);
-    }
-    if (job != 0) {
-        getCtx(m_8)->m_118 = job;
-        if (job->m_14 != 0) {
-            switch (job->m_c) {
-            case 1:
-                trace.info(msg_07ec_1);
-                next = 6;
-                break;
-            case 3:
-                trace.info(msg_07ec_3);
-                next = 8;
-                break;
-            case 4:
-                trace.info(msg_07ec_4);
-                next = 11;
-                break;
-            case 5:
-                trace.info(msg_07ec_5);
-                next = 12;
-                break;
-            case 6:
-                trace.info(msg_07ec_5);
-                next = 13;
-                break;
-            case 7:
-                trace.info(msg_07ec_7);
-                next = 16;
-                break;
-            case 8:
-                trace.info(msg_07ec_8);
-                next = 19;
-                break;
-            case 9:
-                trace.info(msg_07ec_9);
-                next = 20;
-                break;
-            default:
-                trace.error(msg_07ec_u);
-                job->m_14 = 0;
-                break;
+    if (!isDone) {
+        if (job->m_c == 10) {
+            getCtx(m_8)->m_11c = job;
+            if (F0896ca6e(job) <= 0)
+                isDone = true;
+            if (!isDone)
+                job = F0896cd78(job);
+        }
+        if (!isDone && job != 0) {
+            getCtx(m_8)->m_118 = job;
+            if (job->m_14 != 0) {
+                switch (job->m_c) {
+                case 1:
+                    trace.info(msg_07ec_1);
+                    next = 6;
+                    break;
+                case 3:
+                    trace.info(msg_07ec_3);
+                    next = 8;
+                    break;
+                case 4:
+                    trace.info(msg_07ec_4);
+                    next = 11;
+                    break;
+                case 5:
+                    trace.info(msg_07ec_5);
+                    next = 12;
+                    break;
+                case 6:
+                    trace.info(msg_07ec_5);
+                    next = 13;
+                    break;
+                case 7:
+                    trace.info(msg_07ec_7);
+                    next = 16;
+                    break;
+                case 8:
+                    trace.info(msg_07ec_8);
+                    next = 19;
+                    break;
+                case 9:
+                    trace.info(msg_07ec_9);
+                    next = 20;
+                    break;
+                default:
+                    trace.error(msg_07ec_u);
+                    job->m_14 = 0;
+                    break;
+                }
             }
         }
     }
-done:
     F08976c64(F08968034(m_8), next);
 }
 

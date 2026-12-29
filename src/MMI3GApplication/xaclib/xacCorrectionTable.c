@@ -155,11 +155,14 @@ position:
     end = tables.m_index + tables.m_size;
     data = start;
     length = 0;
+    int isFound = 0;
     while (index > -2) {
         if (data > end)
             goto failed;
-        if (data == end)
-            goto found;
+        if (data == end) {
+            isFound = 1;
+            break;
+        }
         switch ((unsigned char)(((unsigned char)*data & 0xc0) >> 6)) {
         case 0:
             if ((unsigned char)data[3] >> 6 & 1) {
@@ -167,7 +170,8 @@ position:
                     start = data;
                     length = 0;
                 } else if (index < 0) {
-                    goto found;
+                    isFound = 1;
+                    break;
                 }
                 index--;
             }
@@ -195,9 +199,11 @@ position:
             }
             break;
         }
+        if (isFound)
+            break;
     }
-    goto failed;
-found:
+    if (!isFound)
+        goto failed;
     if (!length)
         goto failed;
     if (length > size)

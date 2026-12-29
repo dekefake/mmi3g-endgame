@@ -207,6 +207,7 @@ int collectConnectedWays(int way, int isReverse, CConnectedWays *ways, int roadC
     searchedDirections[0] = isReverse;
     searchedCount = 1;
     int isFirst = 1;
+    bool isDone2 = false;
     do {
         way = searchedWays[index];
         isReverse = (signed char)searchedDirections[index];
@@ -224,31 +225,36 @@ int collectConnectedWays(int way, int isReverse, CConnectedWays *ways, int roadC
             }
             for (i = 0; i < info.m_linkCount; i++) {
                 const CSearchLink &link = info.m_links[i];
+                bool isDone = false;
                 if (roadClass < 0 || link.getClass() == roadClass) {
                     if (!hasConnection(link.getKind(), link.m_from, link.m_to)) {
                         if (hasWay(ways, link))
-                            goto known;
-                        if (ways->m_count > 35)
-                            goto full;
+                            continue;
+                        if (ways->m_count > 35) {
+                            isDone2 = true;
+                            break;
+                        }
                         ways->m_ways[ways->m_count++] = link.m_way;
                     } else {
                         for (j = 0; j != searchedCount; j++) {
-                            if (link.m_way == searchedWays[j] && link.m_isReverse == searchedDirections[j])
-                                goto known;
+                            if (link.m_way == searchedWays[j] && link.m_isReverse == searchedDirections[j]) {
+                                isDone = true;
+                                break;
+                            }
                         }
-                        if (searchedCount <= 249) {
+                        if (!isDone && searchedCount <= 249) {
                             searchedWays[searchedCount] = link.m_way;
                             searchedDirections[searchedCount] = link.m_isReverse;
                             searchedCount++;
                         }
                     }
                 }
-            known:;
             }
+            if (isDone2)
+                break;
         }
         index++;
     } while (index != searchedCount);
-full:
     return 0;
 }
 

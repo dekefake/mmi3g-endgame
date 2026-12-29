@@ -50,17 +50,19 @@ void f098f468(char *self, int *a, int b)
         char *i2 = *(char **)(self + 44);
         int k2 = 0x218;
         char *s2 = *(char **)(i2 + o + 56);
+        bool isDone = false;
         if (*(int *)(s2 + k2) == 1) {
             if (b == 3) {
                 act2098f468(s2);
-                goto tail;
+                isDone = true;
             }
         }
-        {
-            int k3 = 0x4f4;
-            act098f468(*(char **)(i2 + k3));
+        if (!isDone) {
+            {
+                int k3 = 0x4f4;
+                act098f468(*(char **)(i2 + k3));
+            }
         }
-    tail:
         {
             int k4 = 0x4f4;
             char *z = *(char **)(*(char **)(self + 44) + k4) + 0x1fc;

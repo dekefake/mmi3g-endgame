@@ -68,70 +68,72 @@ int tmcSumDelays(const TmcRoute *route, TmcRouteDelays *delays, TmcDelayTotals *
             int length;
             int i;
             unsigned link;
-            if (isSet(mode) & isDirect)
-                goto invalid;
-            position = routePosition(route);
-            if (position < 0) {
-                restartRoute(route);
+            int isDone = 0;
+            if (!(isSet(mode) & isDirect)) {
                 position = routePosition(route);
-            }
-            memset(&added, 0, sizeof(added));
-            length = remainingLength(route);
-            if (length > 0) {
-                tmcAddLinkDelay(routeLink(route), length, &added, 0);
-                nextRouteLink(route);
-                position++;
-            }
-            first = position;
-            last = TMC_NO_POSITION;
-            isPassed = 0;
-            if (isDirect <= 0) {
-                prepareMutex(&delays->m_mutex);
-                lockMutex(&delays->m_mutex);
-                if (delays->m_isValid && delays->m_route == routeId(route) &&
-                    (mode || delays->m_version == s_version)) {
-                    isStored = delays->m_version == s_version;
-                    if (position < delays->m_count) {
-                        *totals = delays->m_totals;
-                        first = position;
-                        last = delays->m_count - 1;
-                        isPassed = 0;
-                    } else {
-                        *totals = delays->m_totals;
-                        setRange(delays->m_count, position - 1, 1, &first, &last, &isPassed);
+                if (position < 0) {
+                    restartRoute(route);
+                    position = routePosition(route);
+                }
+                memset(&added, 0, sizeof(added));
+                length = remainingLength(route);
+                if (length > 0) {
+                    tmcAddLinkDelay(routeLink(route), length, &added, 0);
+                    nextRouteLink(route);
+                    position++;
+                }
+                first = position;
+                last = TMC_NO_POSITION;
+                isPassed = 0;
+                if (isDirect <= 0) {
+                    prepareMutex(&delays->m_mutex);
+                    lockMutex(&delays->m_mutex);
+                    if (delays->m_isValid && delays->m_route == routeId(route) &&
+                        (mode || delays->m_version == s_version)) {
+                        isStored = delays->m_version == s_version;
+                        if (position < delays->m_count) {
+                            *totals = delays->m_totals;
+                            first = position;
+                            last = delays->m_count - 1;
+                            isPassed = 0;
+                        } else {
+                            *totals = delays->m_totals;
+                            setRange(delays->m_count, position - 1, 1, &first, &last, &isPassed);
+                        }
+                    }
+                    unlockMutex(&delays->m_mutex);
+                    if (isSet(mode) & isEqual(last, TMC_NO_POSITION)) {
+                        s_isDisabled = 1;
+                        isDone = 1;
                     }
                 }
-                unlockMutex(&delays->m_mutex);
-                if (isSet(mode) & isEqual(last, TMC_NO_POSITION)) {
-                    s_isDisabled = 1;
-                    goto invalid;
+                if (!isDone) {
+                    i = first;
+                    if (seekRoute(route, i) == 0) {
+                        i = first < 0 ? 0 : i;
+                        link = routeLink(route);
+                        while (isSet(link) & isWithin(i, last)) {
+                            tmcAddLinkDelay(link, 0, totals, isPassed);
+                            i++;
+                            link = nextRouteLink(route);
+                        }
+                    }
+                    if (isStored && delays) {
+                        lockMutex(&delays->m_mutex);
+                        delays->m_route = routeId(route);
+                        delays->m_count = position;
+                        delays->m_totals = *totals;
+                        delays->m_version = s_version;
+                        delays->m_isValid = 1;
+                        unlockMutex(&delays->m_mutex);
+                    }
+                    totals->m_delay += added.m_delay;
+                    totals->m_data[0] += added.m_data[0];
+                    totals->m_data[1] += added.m_data[1];
+                    totals->m_delay = (long long)totals->m_delay * 0x169b2 >> 16;
+                    goto end;
                 }
             }
-            i = first;
-            if (seekRoute(route, i) == 0) {
-                i = first < 0 ? 0 : i;
-                link = routeLink(route);
-                while (isSet(link) & isWithin(i, last)) {
-                    tmcAddLinkDelay(link, 0, totals, isPassed);
-                    i++;
-                    link = nextRouteLink(route);
-                }
-            }
-            if (isStored && delays) {
-                lockMutex(&delays->m_mutex);
-                delays->m_route = routeId(route);
-                delays->m_count = position;
-                delays->m_totals = *totals;
-                delays->m_version = s_version;
-                delays->m_isValid = 1;
-                unlockMutex(&delays->m_mutex);
-            }
-            totals->m_delay += added.m_delay;
-            totals->m_data[0] += added.m_data[0];
-            totals->m_data[1] += added.m_data[1];
-            totals->m_delay = (long long)totals->m_delay * 0x169b2 >> 16;
-            goto end;
-        invalid:
             totals->m_delay = -1;
             totals->m_data[0] = 0;
             totals->m_data[1] = 0;

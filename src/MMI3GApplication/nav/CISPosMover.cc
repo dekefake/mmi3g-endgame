@@ -166,22 +166,26 @@ void CISPosMover::moveWaiting(CISPosFalt *falt)
             return;
         if (falt->m_distance.m_way <= falt->m_distance.m_lastWay)
             return;
-        if (falt->getPath()->getAttributes()->get40() || falt->getPath()->getAttributes()->get44() || (falt->getPath()->getLength() >= 35.0f && !falt->getPath()->getAttributes()->get20())) {
+        if (falt->getPath()->getAttributes()->get40() || falt->getPath()->getAttributes()->get44() ||
+            (falt->getPath()->getLength() >= 35.0f && !falt->getPath()->getAttributes()->get20())) {
             if (heading > 64)
                 return;
             short road = falt->m_heading;
             int turn = turnAngle(getVehicle()->m_direction, road);
             int side = falt->getPath()->getAttributes()->get32();
+            bool isDone = false;
             if (turn < 0) {
                 if (!side)
-                    goto done;
+                    isDone = true;
             }
-            if (turn > 0) {
-                if (side)
-                    goto done;
+            if (!isDone) {
+                if (turn > 0) {
+                    if (side)
+                        isDone = true;
+                }
+                if (!isDone)
+                    return;
             }
-            return;
-done:;
         }
     }
     falt->m_state = CISPosFalt::State_53;

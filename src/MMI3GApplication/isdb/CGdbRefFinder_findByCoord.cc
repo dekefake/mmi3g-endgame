@@ -86,6 +86,7 @@ int CGdbRefFinder::findByCoord(int options, int &referenceAmount)
             m_references[index].clear();
     }
     int found = 0;
+    bool isDone = false;
     if (bag1 == bag2) {
         int left = getMinimum(m_line.m_x1, m_line.m_x2);
         int right = getMaximum(m_line.m_x1, m_line.m_x2);
@@ -95,8 +96,8 @@ int CGdbRefFinder::findByCoord(int options, int &referenceAmount)
             const TGdbTileElement *element = (const TGdbTileElement *)getElements(bag1).getElement(index);
             if (element->m_form != FormLine)
                 GN_ASSERT(&traceFindByCoord, GnError, 178, s_elemForm, (s_notLineTrain));
-            if (element->isPassable() && left >= element->getLeft() && right <= element->getRight()
-                && bottom >= element->getBottom() && top <= element->getTop()) {
+            if (element->isPassable() && left >= element->getLeft() && right <= element->getRight() &&
+                bottom >= element->getBottom() && top <= element->getTop()) {
                 CGdbTileGeometry geometry(&tile1->m_data);
                 int point1 = -1;
                 int point2 = -1;
@@ -126,8 +127,8 @@ int CGdbRefFinder::findByCoord(int options, int &referenceAmount)
             const TGdbTileElement *element = (const TGdbTileElement *)getElements(bag1).getElement(index);
             if (element->m_form != FormLine)
                 GN_ASSERT(&traceFindByCoord, GnError, 240, s_elem1Form, (s_notALineTrain));
-            if (element->isPassable() && m_line.m_x1 >= element->getLeft() && m_line.m_x1 <= element->getRight()
-                && m_line.m_y1 >= element->getBottom() && m_line.m_y1 <= element->getTop()) {
+            if (element->isPassable() && m_line.m_x1 >= element->getLeft() && m_line.m_x1 <= element->getRight() &&
+                m_line.m_y1 >= element->getBottom() && m_line.m_y1 <= element->getTop()) {
                 CGdbTileGeometry geometry1(&tile1->m_data);
                 CGdbTileGeometry geometry2(&tile2->m_data);
                 geometry1.setElement((const TGdbBagElement *)element);
@@ -153,8 +154,9 @@ int CGdbRefFinder::findByCoord(int options, int &referenceAmount)
                         const TGdbTileElement *element2 = (const TGdbTileElement *)getElements(bag2).getElement(index2);
                         if (element2->m_form != FormLine)
                             GN_ASSERT(&traceFindByCoord, GnError, 289, s_elem2Form, (s_unknownForm));
-                        if (element2->isPassable() && m_line.m_x2 >= element2->getLeft() && m_line.m_x2 <= element2->getRight()
-                            && m_line.m_y2 >= element2->getBottom() && m_line.m_y2 <= element2->getTop()) {
+                        if (element2->isPassable() && m_line.m_x2 >= element2->getLeft() &&
+                            m_line.m_x2 <= element2->getRight() && m_line.m_y2 >= element2->getBottom() &&
+                            m_line.m_y2 <= element2->getTop()) {
                             geometry2.setElement((const TGdbBagElement *)element2);
                             geometry2.start();
                             int point2 = -1;
@@ -172,16 +174,19 @@ int CGdbRefFinder::findByCoord(int options, int &referenceAmount)
                                     setLineReference(this, 0, tile1, index, point1, border1);
                                 if (m_maximumReferences > 1 && m_references)
                                     setLineReference(this, 1, tile2, index2, border2, point2);
-                                if (hasOption(options, OptionMetaRoute))
-                                    goto finished;
+                                if (hasOption(options, OptionMetaRoute)) {
+                                    isDone = true;
+                                    break;
+                                }
                             }
                         }
                     }
+                    if (isDone)
+                        break;
                 }
             }
         }
     }
-finished:
     int result = ResultByCoord;
     if (!found)
         result += ResultNotFound;

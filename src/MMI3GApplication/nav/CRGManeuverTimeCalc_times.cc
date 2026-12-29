@@ -499,7 +499,7 @@ again:
         isTunnel |= isForced;
         state = checkStep(self, index, isForced, &maneuver, step);
         if (state == 1)
-            goto limited;
+            break;
         if (state == 2) {
             isRepeated = 1;
             goto again;
@@ -570,7 +570,7 @@ again:
         isTunnel |= isForced;
         state = checkStep(self, index, isForced, &maneuver, step);
         if (state == 1)
-            goto limited;
+            break;
         if (state == 2) {
             isRepeated = 1;
             goto again;
@@ -694,7 +694,7 @@ again:
         isTunnel |= isForced;
         state = checkStep(self, index, isForced, &maneuver, step);
         if (state == 1)
-            goto limited;
+            break;
         if (state == 2) {
             isRepeated = 1;
             goto again;
