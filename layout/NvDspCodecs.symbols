@@ -395,7 +395,9 @@
 807b8294 testenc_message_handler
 807b8918 testenc_alloc
 807b8bb4 testenc_free
+807b8cb8 testenc_encode
 807b8cd8 testenc_read_file
+807b8d50 testenc_random_size
 807b8da8 testenc_task
 807ba5c0 aaclcdec_init
 807ba74c aaclcdec_exit
@@ -826,6 +828,8 @@
 80817788 var_80817788
 80819900 dtcp_object
 80819f08 var_80819f08
+8081a150 input_file
+8081a158 encoded_block
 8081a990 nvTIAMixer
 8081b4a4 var_8081b4a4
 8081bcd8 var_8081bcd8
