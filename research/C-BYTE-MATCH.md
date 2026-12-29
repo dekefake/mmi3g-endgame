@@ -16850,3 +16850,15 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Resetting `last_spill_reg` on volatile `movua.l` without asm**: when the repo compiler's `sign_extract:SI` `movua.l` prevents `combine` from folding a volatile packed read into `r4`, `local-alloc` assigns its temp directly to `r0` and skips `RELOAD_FOR_OUTPUT (R0_REGS)`, so subsequent calls cycle `r2`/`r3` instead of `r1`. Assigning the volatile packed read into an existing global variable (e.g. a loop counter) that already conflicts with `r0` sends it to `global-alloc` in a non-`r0` register, forcing `reload` to emit `RELOAD_FOR_OUTPUT (R0_REGS)` (resetting `last_spill_reg` to 0 so every call gets `r1`), and `postreload` (`cprop_hardreg`) folds the copy straight into `r4` with zero extra instructions (`udp_receive`, `listener_receive`). If `sched2` still hoists `movua.l` (`type="move"`) ahead of a pool load after a stack store, adding `may_alias` to the packed struct gives the load alias set 0 and restores the true memory dependence (`listener_receive`).
 - **Ordering `COMMON` globals in `.bss` under GNU ld 2.16.1**: `ld` allocates `COMMON` symbols grouped by their owning object in link order, and within each object in ascending `bfd_hash(name) % 4051` order (`h = (h + c + (c << 17)); h ^= h >> 2`, finalized with `len`). Choosing clean names whose BFD hash sorts in the firmware's `.bss` order places every `COMMON` global at its exact address with no linker script or asm.
 - **Breaking CSE1's extended basic block across a zero check**: `if (v == 0) { ... } else { ... }` instead of `if (v != 0) { ... }` keeps a following call out of CSE1's extended basic block so its address allocates as a local pseudo in `r0` instead of reloading a GCSE register (`pci-sh7785` `scan_device`).
+
+## Register pins that a plainer source removes (GCC 3.4.4 `-Os`, PSSBSSProcess)
+
+- **A `long` member**: a load of `long a` does not alias a store to an `int` member of another struct, so
+  `t->x = c->b; t->y = c->c; switch (c->a)` in plain order schedules the load of `a` first, which with an `int` took
+  a temporary and a pinned pointer (`fbusTransport_Request.c`).
+- **An error body per `else if`**: a `?:` inside the test, or one shared error block, gives other registers than each
+  branch with its own copy, which cross-jumping merges again (`BssBths_WT_CB_Read.c`).
+- **Locals set to zero at the top** and assigned after the guards, not declared with their value behind them (the dial
+  functions).
+- **An inline helper's arguments** are evaluated before its stores: a value loaded ahead of the stores was an
+  argument (`btpc_listen`).
