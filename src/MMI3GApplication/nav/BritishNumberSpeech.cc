@@ -6,8 +6,8 @@ extern const char *const s_britishFinalDigits[] __asm__("d_094757d4");
 extern const char *const s_britishTeens[] __asm__("d_09475824");
 extern const char *const s_britishFinalTeens[] __asm__("d_0947584c");
 extern const char *const s_britishTyEndings[] __asm__("d_09475874");
-extern const char *const s_britishOrdinals[] __asm__("d_09475880");
-extern const char *const s_britishOrdinalStarts[] __asm__("d_094758b0");
+extern const char *const s_britishOrdinals[] __asm__("d_09475884");
+extern const char *const s_britishOrdinalStarts[] __asm__("d_094758b4");
 
 extern const char hundredp[] __asm__("s_09475314");
 extern const char hundred[] __asm__("s_09475320");
@@ -94,11 +94,9 @@ int appendBritishOrdinal(CSpeechText *text, short value, int isSplit)
 {
     if (value >= 1 && value <= 12) {
         if ((isSplit && value <= 3) != 0) {
-            register const char *const *starts __asm__("r0") = s_britishOrdinalStarts;
-            return appendText(text, starts[value]);
+            return appendText(text, s_britishOrdinalStarts[value - 1]);
         }
-        register const char *const *ordinals __asm__("r0") = s_britishOrdinals;
-        return appendText(text, ordinals[value]);
+        return appendText(text, s_britishOrdinals[value - 1]);
     }
     speechRangeError(text, zfsEngl, zfsEnglNth, value);
     return 0;
