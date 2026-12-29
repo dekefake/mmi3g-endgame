@@ -21120,3 +21120,8 @@ split src/MMI3GApplication/netfront/shell_browser_helpers.c
 split src/MMI3GApplication/netfront/style_layout_fields.c
 split src/MMI3GApplication/netfront/xml_js_core_fields.c
 split src/MMI3GApplication/netfront/css_dom_dispatch.c
+split src/MMI3GApplication/netfront/vtable_ops_dispatch.c
+split src/MMI3GApplication/netfront/guarded_releases.c
+split src/MMI3GApplication/netfront/pagedstore_lookups.c
+split src/MMI3GApplication/netfront/window_flag_accessors.c
+split src/MMI3GApplication/netfront/css_property_defaults.c
