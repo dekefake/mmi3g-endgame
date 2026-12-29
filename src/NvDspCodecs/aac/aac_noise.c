@@ -16,14 +16,16 @@ void aac_noise_set_correlated(AacChannel *channel, short group, short band)
 void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
                     int group, const AacTables *tables)
 {
-    AacNoise *noise = &channel->noise;
-    int index = group * 16 + band;
+    short value;
     int delta;
+    int index = band + group * 16;
+    AacNoise *noise = &channel->noise;
 
-    if (!noise->active) {
-        noise->active = 1;
+    if (noise->active == 0) {
+        value = aac_get_bits(buffer, NOISE_FIRST_BITS) - NOISE_FIRST_OFFSET;
+        delta = value;
         noise->energy = global_gain - NOISE_OFFSET;
-        delta = aac_get_bits(buffer, NOISE_FIRST_BITS) - NOISE_FIRST_OFFSET;
+        noise->active = 1;
     } else {
         delta = aac_read_scale_factor(buffer, codebook, tables);
     }

@@ -1,6 +1,12 @@
+#include "aac_basic_ops.h"
 #include "aac_channel.h"
 
-enum { AAC_TNS_KERNEL_ORDER = 12 };
+enum {
+    AAC_TNS_KERNEL_ORDER = 12,
+    AAC_TNS_COEFFICIENTS = AAC_TNS_MAX_ORDER + 2,
+    AAC_TNS_WORK_SIZE = 2 * (AAC_TNS_COEFFICIENTS + 1),
+    AAC_TNS_MAX_SHIFT = 31
+};
 
 enum { AAC_ERROR_TNS_ORDER = -26618, AAC_ERROR_TNS_LENGTH = -26619 };
 
@@ -52,22 +58,32 @@ int aac_tns_present(const AacTns *tns)
 
 int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables)
 {
-    AacTns *tns = &channel->tns;
+    const AacIcsInfo *ics;
+    int sfb_count;
+    AacTns *tns;
     AacTnsFilter *filter;
-    int windows, filter_bits, length_bits, order_bits;
-    int window, i, k;
-    int resolution, compress;
-    int coefficient_bits, shift;
-    short filters;
+    int length;
+    int window;
+    int filter_bits;
     int order;
-    int top, length, sfb_count;
+    int resolution;
+    int i;
+    int top;
+    int length_bits;
+    int coefficient_bits;
+    int order_bits;
+    int k;
+    int compress;
+    int windows;
+    int shift;
+    short filters;
 
-    tns->present = aac_get_bits(buffer, 1);
-    if (!tns->present) {
+    tns = &channel->tns;
+    ics = &channel->ics;
+    if ((tns->present = aac_get_bits(buffer, 1)) == 0) {
         return 0;
     }
-    sfb_count = channel->ics.sfb_count;
-    if (channel->ics.window_sequence != AAC_EIGHT_SHORT) {
+    if (ics->window_sequence != AAC_EIGHT_SHORT) {
         windows = 1;
         filter_bits = 2;
         length_bits = 6;
@@ -78,6 +94,7 @@ int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tab
         length_bits = 4;
         order_bits = 3;
     }
+    sfb_count = ics->sfb_count;
     for (window = 0; window < windows; window++) {
         filters = aac_get_bits(buffer, filter_bits);
         tns->filters[window] = filters;
@@ -94,6 +111,7 @@ int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tab
                     return AAC_ERROR_TNS_LENGTH;
                 }
                 order = aac_get_bits(buffer, order_bits);
+                filter->order = order;
                 if ((short)(order - AAC_TNS_MAX_ORDER) > 0) {
                     return AAC_ERROR_TNS_ORDER;
                 }
@@ -136,20 +154,25 @@ void aac_tns_dequantize(const AacTnsFilter *filter, int *output, const AacTables
 
 void aac_tns_parcor_to_lpc(const int *parcor, int *lpc, short *scale, int order)
 {
-    int forward[AAC_TNS_MAX_ORDER + 1];
+    int i;
     int backward[AAC_TNS_MAX_ORDER + 1];
-    int i, k, input, sum, overflow;
+    int overflow;
+    int forward[AAC_TNS_MAX_ORDER + 1];
+    int input;
+    int value;
+    int sum;
+    int k;
 
     *scale = 1;
     do {
-        for (i = 0; i <= AAC_TNS_MAX_ORDER; i++) {
+        for (i = AAC_TNS_MAX_ORDER; i >= 0; i--) {
             backward[i] = 0;
             forward[i] = 0;
         }
         overflow = 0;
-        input = 0x40000000 >> (*scale - 1);
+        sum = 0x40000000 >> (*scale - 1);
         for (i = 0; i <= order; i++) {
-            sum = input;
+            input = sum;
             for (k = 0; k < order; k++) {
                 forward[k] = sum;
                 sum = _sadd(sum, multiply_q31(parcor[k], backward[k]));
@@ -158,17 +181,109 @@ void aac_tns_parcor_to_lpc(const int *parcor, int *lpc, short *scale, int order)
                 }
             }
             for (k = order - 1; k >= 0; k--) {
-                backward[k + 1] = _sadd(backward[k], multiply_q31(parcor[k], forward[k]));
-                if (_abs(backward[k + 1]) == 0x7fffffff) {
+                value = _sadd(backward[k], multiply_q31(parcor[k], forward[k]));
+                backward[k + 1] = value;
+                if (_abs(value) == 0x7fffffff) {
                     overflow = 1;
                 }
             }
             backward[0] = input;
             lpc[i] = sum;
-            input = 0;
+            sum = 0;
         }
-        if (overflow) {
-            (*scale)++;
-        }
+        *scale += overflow == 1;
     } while (overflow);
+}
+
+void aac_tns_apply(AacChannel *channel, short bands, const AacTables *tables)
+{
+    const AacTns *tns = &channel->tns;
+    const AacIcsInfo *ics = &channel->ics;
+    int *spectrum = channel->spectrum;
+    const short *offsets;
+    const AacTnsFilter *filter;
+    struct {
+        short value;
+    } shift;
+    int work[AAC_TNS_WORK_SIZE];
+    int first;
+    int last;
+    int start;
+    int stop;
+    int length;
+    int window;
+    int windows;
+    int filters;
+    int max_bands;
+    int scale;
+    short headroom;
+    int bits;
+    int i;
+    int k;
+    int *region;
+    int position;
+
+    if (tns->present == 0) {
+        return;
+    }
+    windows = aac_windows_per_frame(ics);
+    max_bands = aac_tns_max_bands(ics, tables);
+    offsets = aac_sfb_offsets(ics, tables);
+    for (window = 0; window < windows; window++) {
+        filters = tns->filters[window];
+        for (i = 0; i < filters; i++) {
+            filter = &tns->filter[window][i];
+            if (filter->order > 0) {
+                aac_tns_dequantize(filter, work, tables);
+                first = filter->start_band < max_bands ? filter->start_band : max_bands;
+                last = filter->stop_band < max_bands ? filter->stop_band : max_bands;
+                first = first < bands ? first : bands;
+                last = last < bands ? last : bands;
+                start = offsets[first];
+                stop = offsets[last];
+                length = stop - start;
+                if (length > 0) {
+                    aac_tns_parcor_to_lpc(work, work + AAC_TNS_COEFFICIENTS, &shift.value, filter->order);
+                    region = spectrum + window * AAC_SHORT_LINES + start;
+                    bits = 0;
+                    for (k = 0; k < length; k++) {
+                        bits |= _abs(region[k]);
+                    }
+                    headroom = (short)_norm(bits);
+                    scale = headroom;
+                    if (headroom > 17) {
+                        scale = headroom - shift.value - 6;
+                    } else if (headroom > 11) {
+                        scale -= shift.value + 5;
+                    } else {
+                        scale = headroom - shift.value - 4;
+                    }
+                    if (scale > 0) {
+                        scale = scale < AAC_TNS_MAX_SHIFT ? scale : AAC_TNS_MAX_SHIFT;
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] << scale;
+                        }
+                        position = add16(filter->direction, 1) == 0 ? stop - 1 : start;
+                        aac_tns_filter(&spectrum[window * AAC_SHORT_LINES + position], length, filter->direction,
+                                       work + AAC_TNS_COEFFICIENTS, filter->order, shift.value);
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] >> scale;
+                        }
+                    } else {
+                        scale = -scale;
+                        scale = scale < AAC_TNS_MAX_SHIFT ? scale : AAC_TNS_MAX_SHIFT;
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] >> scale;
+                        }
+                        position = add16(filter->direction, 1) == 0 ? stop - 1 : start;
+                        aac_tns_filter(&spectrum[window * AAC_SHORT_LINES + position], length, filter->direction,
+                                       work + AAC_TNS_COEFFICIENTS, filter->order, shift.value);
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] << scale;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

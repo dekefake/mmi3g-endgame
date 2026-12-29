@@ -751,7 +751,7 @@
 808f4590 f8 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_set_row 4.32 -o2 -ml3 -mt
 808f4f60 1ac src/NvDspCodecs/h264mp/dma_mp.c .text 4.32 -o2 -ml3 -mt
 808f54a0 b8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_version 4.32 -o2 -ml3 -mt
-808f5558 120 src/NvDspCodecs/h264mp/alg_mp.c .gap=_h264mp_register_sections 4.32 -o2 -ml3 -mt
+808f5558 120 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_register_sections 4.32 -o2 -ml3 -mt
 808f5678 4c src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_split_nal_units 4.32 -o2 -ml3 -mt
 808f56c4 8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_num_alloc 4.32 -o2 -ml3 -mt
 808f56cc 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_moved 4.32 -o2 -ml3 -mt
@@ -842,7 +842,7 @@
 80924090 a4 src/NvDspCodecs/h264/copy_plane.c .text 4.32 -o2 -ml3 -mt -mi10
 80924140 24 src/NvDspCodecs/h264/abort_decode.c .text 4.32 -o2 -ml3 -mt -mi10
 80924180 570 src/NvDspCodecs/h264/conceal_motion.c .text 4.32 -o2 -ml3 -mt -mi10
-80924a60 ec src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_register_sections 4.32 -o2 -ml3 -mt -mi10
+80924a60 ec src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_register_sections 4.32 -o2 -ml3 -mt -mi10
 80924b4c 4c src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_split_nal_units 4.32 -o2 -ml3 -mt -mi10
 80924b98 d0 src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_free 4.32 -o2 -ml3 -mt -mi10
 80924c68 478 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_get_frame 4.32 -o2 -ml3 -mt -mi10
@@ -965,23 +965,48 @@
 8093d94c 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d94c 4.32 -o2 -ml3
 8093eaf0 64 src/NvDspCodecs/cal/cal_component.c .const 4.32 -o2 -ml3
 8093ed88 58 src/NvDspCodecs/cal/cal_component.c .switch 4.32 -o2 -ml3
+8093ee00 124 src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_shift_samples 4.32 -o2 -ml3 -mt
+8093ef24 4b8 src/NvDspCodecs/aac/aac_spectrum.c .gap=_aac_dequantize 4.32 -o2 -ml3 -mt
+8093f3dc 2e8 src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_scale_band 4.32 -o2 -ml3 -mt
+8093f6c4 7c src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_scale_spectrum 4.32 -o2 -ml3 -mt
+8093f740 314 src/NvDspCodecs/aac/aac_window.c .text 4.32 -o2 -ml3 -mt
 809410a0 39c src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_filter 4.32 -o2 -ml3 -mt
 8094143c c src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_present 4.32 -o2 -ml3 -mt
-80941448 330 src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_read 4.32 -o2 -ml3 -mt
+80941448 330 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_read 4.32 -o2 -ml3 -mt
 80941778 168 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_dequantize 4.32 -o2 -ml3 -mt
-809418e0 51c src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_parcor_to_lpc 4.32 -o2 -ml3 -mt
-80942540 e8 src/NvDspCodecs/aac/aac_round.c .text 4.32 -o2 -ml3 -mt
-809428d8 318 src/NvDspCodecs/aac/aac_long_block.c .text 4.32 -o2 -ml3 -mt
-80943580 1e4 src/NvDspCodecs/aac/aac_interleave.c .text 4.32 -o2 -ml3 -mt
+809418e0 51c src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_parcor_to_lpc 4.32 -o2 -ml3 -mt
+80941dfc 744 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_apply 4.32 -o2 -ml3 -mt
+80942540 e8 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_round_samples 4.32 -o2 -ml3 -mt
+80942628 2b0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_spectrum 4.32 -o2 -ml3 -mt
+809428d8 1a4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_sections 4.32 -o2 -ml3 -mt
+80942a7c 174 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_scale_factors 4.32 -o2 -ml3 -mt
+80942bf0 3a0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat_stride 4.32 -o2 -ml3 -mt
+80942f94 1c4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat 4.32 -o2 -ml3 -mt
+80943158 428 src/NvDspCodecs/aac/aac_long_block.c .gap=_aac_long_filterbank 4.32 -o2 -ml3 -mt
+80943580 cc src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave 4.32 -o2 -ml3 -mt
+8094364c 118 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave_overlap 4.32 -o2 -ml3 -mt
+80943768 398 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_read_short_spectrum 4.32 -o2 -ml3 -mt
 80943b00 1c0 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_read_short_sections 4.32 -o2 -ml3 -mt
 80943cc0 1e8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_read_short_scale_factors 4.32 -o2 -ml3 -mt
-80943ea8 d8 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_clear_side_info 4.32 -o2 -ml3 -mt
+80943ea8 d8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_clear_side_info 4.32 -o2 -ml3 -mt
+80943f80 5a0 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_short_filterbank 4.32 -o2 -ml3 -mt
 80944860 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_set_correlated 4.32 -o2 -ml3 -mt
 809448b8 108 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_read 4.32 -o2 -ml3 -mt
 809449c0 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_used 4.32 -o2 -ml3 -mt
 80944a18 54 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_correlated 4.32 -o2 -ml3 -mt
 80944a6c 40 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset 4.32 -o2 -ml3 -mt
 80944aac 58 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
+80944e60 1d4 src/NvDspCodecs/aac/aac_transform.c .gap=_aac_pre_twiddle 4.32 -o2 -ml3 -mt
+80945034 38 src/NvDspCodecs/aac/aac_transform.c .text=_aac_twiddle_input 4.32 -o2 -ml3 -mt
+8094506c 1a0 src/NvDspCodecs/aac/aac_transform.c .gap=_aac_shift 4.32 -o2 -ml3 -mt
+8094520c d4 src/NvDspCodecs/aac/aac_transform.c .text=_aac_headroom 4.32 -o2 -ml3 -mt
+809452e0 190 src/NvDspCodecs/aac/aac_transform.c .gap=_aac_post_twiddle 4.32 -o2 -ml3 -mt
+80945470 a8 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_short 4.32 -o2 -ml3 -mt
+80945518 d0 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_long 4.32 -o2 -ml3 -mt
+80945600 1c8 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_read_stereo_mask 4.32 -o2 -ml3 -mt
+809457c8 170 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_mid_side 4.32 -o2 -ml3 -mt
+80945938 164 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_scale_intensity 4.32 -o2 -ml3 -mt
+80945a9c 1e4 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_intensity 4.32 -o2 -ml3 -mt
 80946340 2d4 src/NvDspCodecs/aac/aac_ics.c .text 4.32 -o2 -ml3 -mt
 809468c0 260 src/NvDspCodecs/aac/aac_pulse.c .text 4.32 -o2 -ml3 -mt
 80946b20 c8 src/NvDspCodecs/aac/aac_get_bits.c .text 4.32 -o2 -ml3 -mt
@@ -1016,12 +1041,7 @@
 80988070 164 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_buffers 4.32 -o2 -ml3 -mt -ms3 -mo
 809881d4 230 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
 80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo
-809884c0 100 src/NvDspCodecs/aac/aac_element.c .text=_aac_read_channel_stream 4.32 -o2 -ml3 -mt -ms2
-809885c0 15c src/NvDspCodecs/aac/aac_element.c .text=_aac_correlate_noise 4.32 -o2 -ml3 -mt -ms2
-8098871c e8 src/NvDspCodecs/aac/aac_element.c .text=_aac_read_single_channel 4.32 -o2 -ml3 -mt -ms2
-80988804 98 src/NvDspCodecs/aac/aac_element.c .text=_aac_decode_single_channel 4.32 -o2 -ml3 -mt -ms2
-8098889c 1e4 src/NvDspCodecs/aac/aac_element.c .text=_aac_read_channel_pair 4.32 -o2 -ml3 -mt -ms2
-80988a80 204 src/NvDspCodecs/aac/aac_element.c .gap=_aac_decode_channel_pair 4.32 -o2 -ml3 -mt -ms2
+809884c0 7c4 src/NvDspCodecs/aac/aac_element.c .text 4.32 -o2 -ml3 -mt -ms2
 80989040 1e8 src/NvDspCodecs/aac/aac_channel_mask.c .text 4.32 -o2 -ml3 -mt -ms2
 80989240 cc src/NvDspCodecs/aac/aac_data_stream.c .text 4.32 -o2 -ml3 -mt -ms2
 80989320 68 src/NvDspCodecs/aac/aac_byte_align.c .text 4.32 -o2 -ml3 -mt -ms2

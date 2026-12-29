@@ -1,4 +1,9 @@
 # address name
+00000900 h264mp_bits_size
+000015c0 h264mp_filter_size
+00003c20 h264bp_cavlc_size
+00006980 h264mp_mb_size
+00009160 h264bp_mb_size
 0001ec00 interrupt_vectors
 0001ee00 int4_isr
 0001f080 int5_isr
@@ -1659,6 +1664,7 @@
 8092d2b4 h264bp_bufapi_fxns
 8092d304 h264bp_bufapi_params
 8092db9c h264bp_buffer_count_error
+8092dd00 h264bp_mb_run h264bp_mb_load
 8092e000 h264bp_inter_predict
 8092e5e0 h264bp_copy_block
 8092e700 h264bp_mc_chroma
@@ -1752,6 +1758,12 @@
 8093eb70 cal_empty_command
 8093eb88 cal_fill_command
 8093ee00 aac_shift_samples
+8093ef24 aac_dequantize
+8093f3dc aac_scale_band
+8093f6c4 aac_scale_spectrum
+8093f740 aac_window
+8093fa54 aac_window_overlap
+80940068 aac_huffman_decode
 80940f58 aac_read_scale_factor
 809410a0 aac_tns_filter
 8094143c aac_tns_present
@@ -1763,12 +1775,16 @@
 80942628 aac_read_long_spectrum
 809428d8 aac_read_long_sections
 80942a7c aac_read_long_scale_factors
+80942bf0 aac_window_flat_stride
+80942f94 aac_window_flat
+80943158 aac_long_filterbank
 80943580 aac_interleave
 8094364c aac_interleave_overlap
 80943768 aac_read_short_spectrum
 80943b00 aac_read_short_sections
 80943cc0 aac_read_short_scale_factors
 80943ea8 aac_clear_side_info
+80943f80 aac_short_filterbank
 80944860 aac_noise_set_correlated
 809448b8 aac_noise_read
 809449c0 aac_noise_is_used
@@ -1776,9 +1792,18 @@
 80944a6c aac_noise_reset
 80944aac aac_noise_reset_correlated
 80944b04 aac_noise_apply
+80944e60 aac_pre_twiddle
+80945034 aac_twiddle_input
+8094506c aac_shift
+8094520c aac_headroom
+809452e0 aac_post_twiddle
+80945470 aac_transform_short
+80945518 aac_transform_long
 80945600 aac_read_stereo_mask
 809457c8 aac_apply_mid_side
+80945938 aac_scale_intensity
 80945a9c aac_apply_intensity
+80945c80 aac_fft
 80946000 aac_tns_filter_order12
 80946340 aac_is_long_block
 80946350 aac_ics_init
@@ -1799,7 +1824,7 @@
 80953df8 mp3enc_version
 80953e68 mp3enc_codec_process
 80955be0 src_coeffs
-8095cf00 h264mp_inter_predict
+8095cf00 h264mp_inter_predict h264mp_mb_run h264mp_mb_load
 8095d940 h264mp_copy_block
 8095d9e0 h264mp_mc_bi_average
 8095db60 h264mp_mc_chroma
@@ -1972,7 +1997,7 @@
 8098a248 aac_decode_tables
 8098b1b0 aac_filterbank_tables
 8098d798 var_8098d798
-8098d800 h264bp_read_exp_golomb
+8098d800 h264bp_read_exp_golomb h264bp_cavlc_run h264bp_cavlc_load
 8098dac0 h264bp_cavlc_residual
 8098e480 h264bp_cavlc_coeff_token
 8098e600 h264bp_cavlc_residual_block
@@ -2161,6 +2186,7 @@
 809c89a0 divx3_get_bit
 809c89dc divx3_get_bits
 809c8a30 divx3_show_bits
+809ca380 h264mp_filter_run h264mp_filter_load
 809d0560 ac3_parse_bsi
 809d0d9c ac3_read_bsi
 809d1ac0 buf_num_alloc
@@ -2183,7 +2209,7 @@
 809d2400 frame_pool_state
 809d2480 buf_fxns
 809d24cc buf_default_params
-809d2500 h264mp_read_exp_golomb
+809d2500 h264mp_read_exp_golomb h264mp_bits_run h264mp_bits_load
 809d25a0 h264mp_deblock_params
 809d2a60 h264mp_luma_dc_dequant
 809d2c60 h264mp_update_qp

@@ -1,4 +1,98 @@
-#include "aac_channel.h"
+#include "aac_basic_ops.h"
+#include "aac_filterbank.h"
+
+void aac_interleave(short *out, const short *in, int count, short stride)
+{
+    int i;
+
+    for (i = 0; i < count; i++) {
+        out[i * stride] = _spack2(0, _sshl(in[i], 1));
+    }
+}
+
+void aac_interleave_overlap(short *out, short *overlap, const short *next, short stride)
+{
+    int i;
+
+    for (i = 0; i < 64; i++) {
+        out[i * stride] = _spack2(0, _sshl(overlap[i], 1));
+        overlap[i] = next[i];
+    }
+}
+
+int aac_read_short_spectrum(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables)
+{
+    int *spectrum;
+    int band;
+    int group;
+    const short *offsets;
+    int first;
+    AacHuffmanReader reader;
+    int window;
+    int length;
+    AacIcsInfo *ics;
+    int max_sfb;
+    int groups;
+    short *coefficients;
+    int *zero;
+    short *scale_factors;
+    char *next;
+    short *out;
+    char *codebooks;
+    short codebook;
+    int i;
+
+    ics = &channel->ics;
+    codebooks = channel->codebooks;
+    scale_factors = channel->scale_factors;
+    offsets = tables->short_offsets[ics->sampling_rate_index];
+    spectrum = channel->spectrum;
+    coefficients = (short *)channel->spectrum + 1024;
+    zero = (int *)coefficients;
+#pragma UNROLL(16)
+    for (i = 0; i < 512; i++) {
+        zero[i] = 0;
+    }
+    reader.bits_left = buffer->bits_left;
+    reader.position = 7 - buffer->read_position;
+    reader.next = buffer->read_next;
+    max_sfb = ics->max_sfb;
+    groups = ics->window_groups;
+    window = 0;
+    for (group = 0; group < groups; group++) {
+        length = ics->group_length[group];
+        out = coefficients + window * 128;
+        next = codebooks;
+        band = 0;
+        while (band < max_sfb) {
+            codebook = *next;
+            first = band;
+            while (band < max_sfb && *next == codebook) {
+                band++;
+                next++;
+            }
+            if (codebook > 0 && codebook < 13) {
+                if (aac_huffman_decode(&reader, &tables->section->codebooks[codebook], out, offsets, first, band, length, tables)) {
+                    return AAC_ERROR_HUFFMAN;
+                }
+            }
+        }
+        codebooks += AAC_SHORT_BANDS;
+        window += length;
+    }
+    buffer->read_position = 7 - reader.position;
+    buffer->bits_left = reader.bits_left;
+    buffer->read_next = (unsigned char *)reader.next;
+    aac_dequantize(spectrum, coefficients, AAC_FRAME_LINES, (const int *)tables->decode->pow43_q17);
+    window = 0;
+    for (group = 0; group < groups; group++) {
+        for (length = 0; length < ics->group_length[group]; length++) {
+            aac_scale_spectrum(spectrum + window * 128, scale_factors + group * AAC_SHORT_BANDS, max_sfb, offsets, tables);
+            window++;
+        }
+    }
+    return 0;
+}
 
 int aac_read_short_sections(AacBitBuffer *buffer, AacChannel *channel)
 {
@@ -110,4 +204,68 @@ void aac_clear_side_info(AacChannel *channel)
             *scale_factors++ = 0;
         }
     }
+}
+
+void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unused, const AacIcsInfo *ics, short *out, short stride,
+                          int *work, const AacTables *tables)
+{
+    short *overlap;
+    int *in;
+    short shifts[AAC_WINDOWS];
+    const short *short_window;
+    int i;
+    const short *long_window;
+    int headroom;
+    const short *twiddle;
+    int *buffer;
+    short temp[64];
+    short shift;
+    const short *window;
+    int scale;
+    const AacFilterbankTables *base;
+    AacWindowState *last;
+
+    last = &history->last;
+    window = history->short_windows[aac_window_shape(ics)];
+    long_window = history->long_windows[last->window_shape];
+    short_window = history->short_windows[last->window_shape];
+    overlap = history->overlap;
+    base = tables->filterbank;
+    headroom = aac_headroom(spectrum, work, 1024);
+    twiddle = base->short_twiddle[0];
+    in = spectrum;
+    buffer = work;
+    for (i = 0; i < AAC_WINDOWS; i++) {
+        aac_transform_short(in, buffer, &shifts[i], twiddle, tables->filterbank, headroom);
+        shifts[i] = shifts[i] - headroom;
+        in += 128;
+        buffer += 128;
+    }
+    scale = shifts[0] + 31;
+    shift = scale - 23;
+    switch (last->window_sequence) {
+    case AAC_ONLY_LONG:
+    case AAC_LONG_STOP:
+        aac_overlap_long_to_eight_short(spectrum, overlap, out, window, short_window, long_window, scale - 23, stride);
+        break;
+    case AAC_LONG_START:
+    case AAC_EIGHT_SHORT:
+        aac_interleave(out, overlap, 448, stride);
+        aac_window_overlap(spectrum, overlap + 448, out + 448 * stride, short_window, shift, 64, stride);
+        aac_round_samples(temp, spectrum, shift, 64);
+        aac_window_overlap(spectrum + 128, temp, out + 576 * stride, window, shift, 64, stride);
+        aac_round_samples(temp, spectrum + 128, shift, 64);
+        aac_window_overlap(spectrum + 256, temp, out + 704 * stride, window, shift, 64, stride);
+        aac_round_samples(temp, spectrum + 256, shift, 64);
+        aac_window_overlap(spectrum + 384, temp, out + 832 * stride, window, shift, 64, stride);
+        aac_window(spectrum + 512, spectrum + 384, overlap, window, shift, 64, 1);
+        aac_interleave_overlap(out + 960 * stride, overlap, overlap + 64, stride);
+        break;
+    }
+    aac_window(spectrum + 640, spectrum + 512, overlap + 64, window, shift, 64, 1);
+    aac_window(spectrum + 768, spectrum + 640, overlap + 192, window, shift, 64, 1);
+    aac_window(spectrum + 896, spectrum + 768, overlap + 320, window, shift, 64, 1);
+    aac_round_samples(overlap + 448, spectrum + 896, shift, 64);
+    last->window_shape = ics->window_shape;
+    last->window_sequence = ics->window_sequence;
 }
