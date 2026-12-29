@@ -418,7 +418,7 @@ int cp1252_to_utf8(const char *src, char *dst, int *len, int max)
 
 void mm_text_swap(const unsigned char *src, void *dst, int len, unsigned fcc)
 {
-    register int keep __asm__("r13");
+    int keep;
     int native = 1;
     unsigned char tmp[8];
     int i;

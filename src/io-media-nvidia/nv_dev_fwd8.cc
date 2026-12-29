@@ -22,7 +22,7 @@ int fo_vinfo_a(fo_dev *d, int a, int b, fo_vreq *r) __asm__("FUN_0818bac0");
 int fo_dev_8160(fo_dev *const d, int a, int b, int c, int e) __asm__("FUN_08188160");
 int fo_dev_8160(fo_dev *const d, int a, int b, int c, int e)
 {
-    register fo_tracer *tr __asm__("r4") = d->trace.tracer;
+    fo_tracer *tr = d->trace.tracer;
     fo_scope_r s(tr, d->trace.ctx, 8);
     if (__builtin_expect(a == 0, 0))
         return 0;

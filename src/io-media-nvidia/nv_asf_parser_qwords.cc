@@ -97,7 +97,7 @@ struct CNvAsfParser {
 
     template <class T> int Read(T &v)
     {
-        register int z __asm__("r7");
+        int z;
         __asm__ volatile ("" : "=r" (z));
         int r = Need(sizeof(T), 0, z);
         if (NV_FAILED(r) || r == 1)

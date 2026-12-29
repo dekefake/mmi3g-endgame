@@ -145,7 +145,7 @@ int dcmd_seektime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
 int dcmd_setresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
-    register struct dev_hdr *p __asm__("r0") = &msg->h;
+    struct dev_hdr *p = &msg->h;
     char *data = msg->data;
     unsigned b = p->b;
     unsigned a = msg->h.a;
@@ -159,7 +159,7 @@ int dcmd_setresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, str
 
 int dcmd_setresource_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
-    register struct dev_hdr *p __asm__("r0") = &msg->h;
+    struct dev_hdr *p = &msg->h;
     char *data = msg->data;
     unsigned b = p->b;
     unsigned a = msg->h.a;

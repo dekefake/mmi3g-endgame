@@ -1,6 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: memset=0x08045954 _ZdlPv=0x08045420 */
-__asm__(".set vt__ZTSNCNvAsfParserICallback_27, _ZTSN12CNvAsfParser9ICallbackE + 27");
 extern "C" void *memset(void *d, int c, unsigned int n);
 void operator delete(void *p) throw();
 
@@ -73,11 +72,12 @@ struct NvPsFlags {
     int Close() __asm__("FUN_081250a0");
     int Init() __asm__("FUN_081252e0");
     int Reset() __asm__("FUN_08126220");
-    void Destroy() __asm__("FUN_08125060");
+    ~NvPsFlags();
 };
 
 struct CNvMpegPsParser {
-    void *vt;
+    virtual void key();
+    virtual ~CNvMpegPsParser();
     NvPsFlags flags;
     char pad17c[20];
     NvPsSink *sink;
@@ -125,30 +125,11 @@ struct CNvMpegPsParser {
     void UseBuf(int i);
 };
 
-extern char ps_parser_vt[] __asm__("vt__ZTSNCNvAsfParserICallback_27");
+__asm__(".set _ZN9NvPsFlagsD1Ev, FUN_08125060\n\t"
+        ".global FUN_081224e0\n\t.set FUN_081224e0, _ZN15CNvMpegPsParserD1Ev");
 
-void ps_parser_d2(CNvMpegPsParser *p) __asm__("_ZN15CNvMpegPsParserD2Ev");
-void ps_parser_d2(CNvMpegPsParser *p)
+CNvMpegPsParser::~CNvMpegPsParser()
 {
-    p->vt = ps_parser_vt + 9;
-    p->flags.Destroy();
-    __asm__ __volatile__("");
-}
-
-void ps_parser_d1(CNvMpegPsParser *p) __asm__("FUN_081224e0");
-void ps_parser_d1(CNvMpegPsParser *p)
-{
-    p->vt = ps_parser_vt + 9;
-    p->flags.Destroy();
-    __asm__ __volatile__("");
-}
-
-void ps_parser_d0(CNvMpegPsParser *p) __asm__("_ZN15CNvMpegPsParserD0Ev");
-void ps_parser_d0(CNvMpegPsParser *p)
-{
-    p->vt = ps_parser_vt + 9;
-    p->flags.Destroy();
-    operator delete(p);
 }
 
 int CNvMpegPsParser:: Open(NvPsSink *s)

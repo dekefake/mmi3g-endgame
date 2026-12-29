@@ -193,7 +193,7 @@ static inline nv_trace *nv_trace_get(void)
 
 int nv_capture_stop(nv_cap *self, nedl_msg *m)
 {
-    register char *b __asm__("r2") = (char *)self + 0x4fc;
+    char *b = (char *)self + 0x4fc;
     __asm__ ("" : "+r" (b));
     register int z __asm__("r0") = 0;
     *(int *)(b + 44) = z;

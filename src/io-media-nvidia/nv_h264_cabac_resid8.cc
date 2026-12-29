@@ -71,11 +71,13 @@ int fz_xparser::fz_resid_luma_8x8(short *c, int blk, int frame)
                 if (!d)
                     goto have;
             } while (--k >= 0);
-            __asm__ volatile ("" : : "r" (k));
             {
                 int n = 0;
-                while (fz_bypass(this))
+                for (;;) {
+                    if (!fz_bypass(this))
+                        break;
                     n++;
+                }
                 lev = 1;
                 while (n--)
                     lev = lev * 2 | fz_bypass(this);

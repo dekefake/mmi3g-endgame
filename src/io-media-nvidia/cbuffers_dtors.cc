@@ -1,9 +1,13 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN14CBuffersClientD1Ev=FUN_081073c0,_ZN14CBuffersClientD0Ev=FUN_081073e0,_ZN13CBuffersFixedD1Ev=FUN_08107420,_ZN13CBuffersFixedD0Ev=FUN_08107440 */
 /* asmtree-syms: _ZdlPv=0x08045420 */
 __asm__(".set vt_INvRefCount, _ZTV11INvRefCount + 8");
-__asm__(".set vt_CBuffersClient, _ZTV14CBuffersClient + 8");
-__asm__(".set vt_CBuffersFixed, _ZTV13CBuffersFixed + 8");
+__asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 void operator delete(void *p) throw();
+
+#pragma implementation "buffers_client_def.h"
+#pragma implementation "buffers_fixed_def.h"
+#include "buffers_client_def.h"
+#include "buffers_fixed_def.h"
 
 struct CNvQueueCallback;
 
@@ -17,7 +21,7 @@ struct CNvQueueCallback {
     CNvQueueCallbackVt *vt;
 };
 
-struct CBuffers {
+struct CBuffersCallback {
     void *vt;
     unsigned esize;
     unsigned count;
@@ -34,19 +38,15 @@ struct VtObj {
 extern char vt_689c __asm__("vt_INvRefCount");
 __asm__(".set nv_queue_callback_vtable, _ZTVN8CNvQueueIPN8CBuffers7CBufferELj1EE9ICallbackE + 8");
 extern char vt_0d10 __asm__("nv_queue_callback_vtable");
-extern char cbuffers_client_vt __asm__("vt_CBuffersClient");
-extern char cbuffers_fixed_vt __asm__("vt_CBuffersFixed");
 
-void cbuffers_dtor(CBuffers *p) __asm__("FUN_08105f40");
-
-void cbuffers_reference_notify(CBuffers *p) __asm__("FUN_08107300");
-void cbuffers_reference_notify(CBuffers *p)
+void cbuffers_reference_notify(CBuffersCallback *p) __asm__("FUN_08107300");
+void cbuffers_reference_notify(CBuffersCallback *p)
 {
     p->cb->vt->notify(p->cb);
 }
 
-void cbuffers_reference_free(CBuffers *p, void *b) __asm__("FUN_08107320");
-void cbuffers_reference_free(CBuffers *p, void *b)
+void cbuffers_reference_free(CBuffersCallback *p, void *b) __asm__("FUN_08107320");
+void cbuffers_reference_free(CBuffersCallback *p, void *b)
 {
 }
 
@@ -74,36 +74,4 @@ void callback_dtor(VtObj *p) __asm__("FUN_081073a0");
 void callback_dtor(VtObj *p)
 {
     p->vt = &vt_0d10;
-}
-
-void cbuffers_client_dtor(CBuffers *p) __asm__("FUN_081073c0");
-void cbuffers_client_dtor(CBuffers *p)
-{
-    p->vt = &cbuffers_client_vt;
-    cbuffers_dtor(p);
-    __asm__ __volatile__("");
-}
-
-void cbuffers_client_ddtor(CBuffers *p) __asm__("FUN_081073e0");
-void cbuffers_client_ddtor(CBuffers *p)
-{
-    p->vt = &cbuffers_client_vt;
-    cbuffers_dtor(p);
-    operator delete(p);
-}
-
-void cbuffers_fixed_dtor(CBuffers *p) __asm__("FUN_08107420");
-void cbuffers_fixed_dtor(CBuffers *p)
-{
-    p->vt = &cbuffers_fixed_vt;
-    cbuffers_dtor(p);
-    __asm__ __volatile__("");
-}
-
-void cbuffers_fixed_ddtor(CBuffers *p) __asm__("FUN_08107440");
-void cbuffers_fixed_ddtor(CBuffers *p)
-{
-    p->vt = &cbuffers_fixed_vt;
-    cbuffers_dtor(p);
-    operator delete(p);
 }
