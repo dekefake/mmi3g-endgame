@@ -365,7 +365,10 @@ public:
     int m_data[7];
     int m_first;
     int m_last;
-    int m_36[7];
+    int m_36[4];
+    int m_length;
+    int m_selected;
+    int m_excluded;
 };
 
 class CNavSelectionRanges {

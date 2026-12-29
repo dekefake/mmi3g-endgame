@@ -35,7 +35,9 @@ public:
     void set(const int &value) __asm__("FUN_081374d8");
 
 private:
-    int m_0[5];
+    int m_0;
+    int m_4;
+    int m_pad8[3];
 };
 
 class CGNavAppPersistentCount {

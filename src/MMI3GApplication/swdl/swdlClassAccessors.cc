@@ -27,30 +27,10 @@ private:
 
 class SSwdlData_3 {
 public:
-    int get0() const __asm__("FUN_0860aaf0");
     void *addr4() __asm__("FUN_0860ab00");
 
 private:
     int m_0;
-    int m_4;
-};
-
-class SSwdlData_4 {
-public:
-    int get4() const __asm__("FUN_0860cfc8");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
-class SSwdlData_5 {
-public:
-    int get4() const __asm__("FUN_0860ebe4");
-    int get4_2() const __asm__("FUN_0860ec24");
-
-private:
-    int m_pad0;
     int m_4;
 };
 
@@ -70,14 +50,6 @@ public:
 private:
     int m_pad0;
     int m_4;
-};
-
-class SSwdlData_7 {
-public:
-    int get0() const __asm__("FUN_0865142e");
-
-private:
-    int m_0;
 };
 
 class CASWDLDeviceInfoSummary {
@@ -378,15 +350,6 @@ private:
     int m_4;
 };
 
-class SSwdlData_14 {
-public:
-    void reset20() __asm__("FUN_086e413a");
-
-private:
-    int m_pad0[5];
-    int m_20;
-};
-
 class CSwdlFlashDevice {
 public:
     void reset0() __asm__("FUN_086edb54");
@@ -534,29 +497,9 @@ void CSPSwdlConfigNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-int SSwdlData_3::get0() const
-{
-    return m_0;
-}
-
 void *SSwdlData_3::addr4()
 {
     return &m_4;
-}
-
-int SSwdlData_4::get4() const
-{
-    return m_4;
-}
-
-int SSwdlData_5::get4() const
-{
-    return m_4;
-}
-
-int SSwdlData_5::get4_2() const
-{
-    return m_4;
 }
 
 void *SSwdlData_6::addr4()
@@ -567,11 +510,6 @@ void *SSwdlData_6::addr4()
 int CASWDLFileCopyThread::get4() const
 {
     return m_4;
-}
-
-int SSwdlData_7::get0() const
-{
-    return m_0;
 }
 
 int CASWDLDeviceInfoSummary::get4() const
@@ -808,11 +746,6 @@ void CSwdlSection::set0(int value)
 void *CSWDataBuffer::addr4()
 {
     return &m_4;
-}
-
-void SSwdlData_14::reset20()
-{
-    m_20 = 0;
 }
 
 void CSwdlFlashDevice::reset0()

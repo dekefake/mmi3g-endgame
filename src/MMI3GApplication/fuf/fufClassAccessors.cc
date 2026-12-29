@@ -28,15 +28,6 @@ private:
     int m_88;
 };
 
-class SFufData_2 {
-public:
-    void *addr92() __asm__("FUN_08e5b99a");
-
-private:
-    int m_pad0[23];
-    int m_92;
-};
-
 class STraversalStep {
 public:
     int get4() const __asm__("FUN_08e5ebc0");
@@ -255,11 +246,6 @@ void *CFufDtorBaseA2::addr84()
 void *CFufDtorBaseA2::addr88()
 {
     return &m_88;
-}
-
-void *SFufData_2::addr92()
-{
-    return &m_92;
 }
 
 int STraversalStep::get4() const

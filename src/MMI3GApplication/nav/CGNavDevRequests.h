@@ -974,6 +974,74 @@ public:
 private:
     int m_4[15];
     unsigned char m_instance;
+    char m_pad65[3003];
+    CGNavDevNotifiedFunction m_3068;
+    char m_pad3069[491];
+    CGNavDevNotifiedFunction m_3560;
+    char m_pad3561[447];
+    CGNavDevNotifiedFunction m_4008;
+    char m_pad4009[939];
+    CGNavDevNotifiedFunction m_4948;
+    char m_pad4949[1483];
+    CGNavDevNotifiedFunction m_6432;
+    char m_pad6433[3895];
+    CGNavDevNotifiedFunction m_10328;
+    char m_pad10329[519];
+    CGNavDevNotifiedFunction m_10848;
+    char m_pad10849[447];
+    CGNavDevNotifiedFunction m_11296;
+    char m_pad11297[687];
+    CGNavDevNotifiedFunction m_11984;
+    char m_pad11985[14019];
+    CGNavDevNotifiedFunction m_26004;
+    char m_pad26005[1087];
+    CGNavDevNotifiedFunction m_27092;
+    char m_pad27093[567];
+    CGNavDevNotifiedFunction m_27660;
+    char m_pad27661[543];
+    CGNavDevNotifiedFunction m_28204;
+    char m_pad28205[4899];
+    CGNavDevNotifiedFunction m_33104;
+    char m_pad33105[3271];
+    CGNavDevNotifiedFunction m_36376;
+    char m_pad36377[447];
+    CGNavDevNotifiedFunction m_36824;
+    char m_pad36825[963];
+    CGNavDevNotifiedFunction m_37788;
+    char m_pad37789[963];
+    CGNavDevNotifiedFunction m_38752;
+    char m_pad38753[6859];
+    CGNavDevNotifiedFunction m_45612;
+    char m_pad45613[491];
+    CGNavDevNotifiedFunction m_46104;
+    char m_pad46105[491];
+    CGNavDevNotifiedFunction m_46596;
+    char m_pad46597[7155];
+    CGNavDevNotifiedFunction m_53752;
+    char m_pad53753[5167];
+    CGNavDevNotifiedFunction m_58920;
+    char m_pad58921[495];
+    CGNavDevNotifiedFunction m_59416;
+    char m_pad59417[963];
+    CGNavDevNotifiedFunction m_60380;
+    char m_pad60381[1039];
+    CGNavDevNotifiedFunction m_61420;
+    char m_pad61421[1995];
+    CGNavDevNotifiedFunction m_63416;
+    char m_pad63417[539];
+    CGNavDevNotifiedFunction m_63956;
+    char m_pad63957[543];
+    CGNavDevNotifiedFunction m_64500;
+    char m_pad64501[6611];
+    CGNavDevNotifiedFunction m_71112;
+    char m_pad71113[1687];
+    CGNavDevNotifiedFunction m_72800;
+    char m_pad72801[2651];
+    CGNavDevNotifiedFunction m_newRouteSection;
+    char m_pad75453[15759];
+    CGNavDevNotifiedFunction m_91212;
+    char m_pad91213[1107];
+    CGNavDevNotifiedFunction m_92320;
 };
 
 class CGNavDevAvailableLanguage {
@@ -1063,7 +1131,13 @@ public:
     void setExtension(unsigned char extension) __asm__("FUN_08d91af4");
 
 private:
-    int m_0[7];
+    int m_country;
+    int m_roadClass;
+    int m_roadType;
+    int m_speedLimit;
+    int m_speedUnit;
+    int m_drivingSide;
+    int m_pad24;
 };
 
 class CGNavDevPositionReport {

@@ -39,7 +39,8 @@ public:
     void setInternal(int internal) __asm__("FUN_09033a30");
 
 private:
-    int m_4[4];
+    int m_4[3];
+    int m_internal;
 };
 
 class CSyncSourceRequestList {

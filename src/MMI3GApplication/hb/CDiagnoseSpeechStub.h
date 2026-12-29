@@ -7,7 +7,10 @@
 struct CHBBuffer {
     bool operator==(const CHBBuffer &other) const __asm__("FUN_081d7d04");
     CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-    int m_0[4];
+    unsigned owners() const __asm__("FUN_0807d33c");
+    int m_0;
+    unsigned m_owners;
+    int m_pad8[2];
 };
 
 struct DiagnoseSpeechStubAttributes {

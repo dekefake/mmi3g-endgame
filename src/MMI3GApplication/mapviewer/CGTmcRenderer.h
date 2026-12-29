@@ -129,6 +129,11 @@ public:
     void findRoads(const CGTmcTileList &tiles, const CGTmcStyles *styles, CGTmcRoadList &roads, CGTmcRoadFilter &filter)
         __asm__("FUN_0935162c");
     void findSigns(const CGTmcArea &area, const CGTmcStyles *styles, CGTmcSignList &signs) __asm__("FUN_0934ddd0");
+
+private:
+    int m_pad0[67];
+    int m_enabled;
+    int m_version;
 };
 
 class CGTmcJob {

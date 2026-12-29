@@ -33,15 +33,6 @@ public:
     SDtcpRecord *self() __asm__("FUN_0843d390");
 };
 
-class SDtcpData_2 {
-public:
-    void *addr92() __asm__("FUN_0843f370");
-
-private:
-    int m_pad0[23];
-    int m_92;
-};
-
 class CGDTCPDebugNotificationAttributes {
 public:
     void reset0() __asm__("FUN_0844ef2e");
@@ -110,11 +101,6 @@ int SDtcpData::get60() const
 SDtcpRecord *SDtcpRecord::self()
 {
     return this;
-}
-
-void *SDtcpData_2::addr92()
-{
-    return &m_92;
 }
 
 void CGDTCPDebugNotificationAttributes::reset0()

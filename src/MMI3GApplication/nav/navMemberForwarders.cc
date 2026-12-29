@@ -414,15 +414,6 @@ private:
     CDSINotificationList m_target;
 };
 
-class CNavForwarder_26 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08daf6d8");
-
-private:
-    int m_pad;
-    CDSINotificationList m_target;
-};
-
 class CNavTarget_27 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e351a0");
@@ -634,11 +625,6 @@ int CNavForwarder_24::invoke(int b, int c, int d)
 }
 
 int CNavForwarder_25::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CNavForwarder_26::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
 }

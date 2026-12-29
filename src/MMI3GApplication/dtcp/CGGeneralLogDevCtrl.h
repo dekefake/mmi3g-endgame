@@ -105,6 +105,10 @@ public:
     CDTCPStartProcedure *startProcedure() __asm__("FUN_0843f370");
     CDTCPContentKeyProcedure *contentKeyProcedure() __asm__("FUN_0843f382");
     CDTCPProcedure *statusProperty() __asm__("FUN_0843f396");
+
+private:
+    int m_pad80[3];
+    CDTCPStartProcedure m_startProcedure;
 };
 
 class CLogDevTimerManager {

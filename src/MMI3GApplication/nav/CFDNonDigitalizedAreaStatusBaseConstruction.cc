@@ -11,6 +11,7 @@ public:
 class CFDNonDigitalizedAreaStatusBase : public CFDNonDigitalizedAreaStatusBaseBase {
 public:
     virtual ~CFDNonDigitalizedAreaStatusBase();
+    void operator delete(void *p) __asm__("FUN_082f367c");
 };
 
 class CSecBufferText {
@@ -31,5 +32,9 @@ CSecBufferText::CSecBufferText(char *value1, unsigned int value2)
 }
 
 CFDNonDigitalizedAreaStatusBase::~CFDNonDigitalizedAreaStatusBase()
+{
+}
+
+void CFDNonDigitalizedAreaStatusBase::operator delete(void *p)
 {
 }

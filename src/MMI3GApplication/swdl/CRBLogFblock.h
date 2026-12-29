@@ -9,6 +9,10 @@
 class CSWDataList {
 public:
     int count() const __asm__("FUN_0866c7fc");
+
+private:
+    int m_pad0;
+    int m_count;
 };
 
 class CSWDataBuffer {
@@ -18,9 +22,11 @@ public:
     ~CSWDataBuffer();
     bool assign(const CSWDataList &data) __asm__("FUN_086e438c");
     bool copyTo(CSWDataList &data) const __asm__("FUN_086e43f0");
+    void rewind() __asm__("FUN_086e413a");
 
 private:
-    int m_0[6];
+    int m_0[5];
+    int m_20;
 };
 
 class CRBLogReply {
@@ -60,13 +66,20 @@ private:
     char m_4[472];
 };
 
+class CHBParaTag {
+public:
+    int currentValue() __asm__("FUN_0809d2a8");
+};
+
 class CRBLogTextReply : public CRBLogReply {
 public:
     int error() __asm__("FUN_0875ee48");
     bool setError(unsigned short error) __asm__("FUN_0875ee64");
 
 private:
-    char m_4[424];
+    char m_4[400];
+    CHBParaTag m_paraTag;
+    char m_pad405[23];
 };
 
 class CRBLogDataReply : public CRBLogReply {

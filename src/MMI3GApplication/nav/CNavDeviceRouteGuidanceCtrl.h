@@ -61,6 +61,7 @@ class CManeuver {
 public:
     virtual ~CManeuver();
     CManeuver &operator=(const CManeuver &other) __asm__("FUN_081d07d8");
+    int getTotalLength() __asm__("FUN_08220820");
 
 private:
     int m_id;
@@ -69,6 +70,8 @@ private:
     unsigned char m_direction;
     unsigned char m_exit;
     CHBString m_street;
+    int m_pad36;
+    int m_totalLength;
 };
 
 struct CLaneInfo {

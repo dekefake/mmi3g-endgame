@@ -62,7 +62,9 @@ public:
     void setPosition(const CNavGeoPos &position) __asm__("FUN_081517b8");
 
 private:
-    int m_data[5];
+    int m_data;
+    int m_format;
+    int m_pad8[3];
 };
 
 class CNavLocationEntryList;

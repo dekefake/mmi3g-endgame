@@ -374,18 +374,6 @@ public:
     void noop() __asm__("FUN_09385ab8");
 };
 
-class SLwtData_16 {
-public:
-    int get4() const __asm__("FUN_09386f08");
-    int get8() const __asm__("FUN_09386f18");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 class CLwtSpellSearch {
 public:
     void noop() __asm__("FUN_0939144e");
@@ -681,16 +669,6 @@ void CAbbreviationEntry::reset0()
 
 void CLevenshteinMatcher::noop()
 {
-}
-
-int SLwtData_16::get4() const
-{
-    return m_4;
-}
-
-int SLwtData_16::get8() const
-{
-    return m_8;
 }
 
 void CLwtSpellSearch::noop()

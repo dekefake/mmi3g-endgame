@@ -160,6 +160,10 @@ public:
     int size() const __asm__("FUN_08e3d26c");
     const CNavDisk &at(int index) const __asm__("FUN_08e3d2b4");
     int update(unsigned char id, const CNavDataBuffer &text) __asm__("FUN_08e3d51c");
+
+private:
+    int m_pad0[2];
+    int m_size;
 };
 
 class CNavTrip {
@@ -181,12 +185,20 @@ public:
     virtual void v2();
     virtual int write(CNavDataBuffer &buffer) const;
     int length() const __asm__("FUN_08e3dac4");
+
+private:
+    int m_pad4[5];
+    int m_length;
 };
 
 class CNavRouteOptions {
 public:
     int parse(const CMostPayload &payload) __asm__("FUN_08e3cfb8");
     void clear() __asm__("FUN_08e3cf7c");
+
+private:
+    int m_pad0;
+    int m_4;
 };
 
 class CNavWritable {

@@ -661,15 +661,6 @@ private:
     int m_0;
 };
 
-class STunerData_2 {
-public:
-    void *addr92() __asm__("FUN_091fceac");
-
-private:
-    int m_pad0[23];
-    int m_92;
-};
-
 class STunerData_3 {
 public:
     int value() const __asm__("FUN_09203f86");
@@ -1107,11 +1098,6 @@ void CSPProfileManagerNotificationAttributes::reset0()
 void CSPProfMgrAdbNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *STunerData_2::addr92()
-{
-    return &m_92;
 }
 
 int STunerData_3::value() const

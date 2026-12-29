@@ -7,12 +7,20 @@ class CSectionTypes {
 public:
     unsigned count() const __asm__("FUN_08201f88");
     const unsigned &at(unsigned index) const __asm__("FUN_08201f98");
+
+private:
+    int m_pad0;
+    unsigned m_count;
 };
 
 class CRouteInfoTypes {
 public:
     unsigned count() const __asm__("FUN_08201f64");
     const unsigned &at(unsigned index) const __asm__("FUN_08201f74");
+
+private:
+    int m_pad0;
+    unsigned m_count;
 };
 
 struct SOptionWords256 {

@@ -138,45 +138,11 @@ private:
 
 class SMostData_4 {
 public:
-    void *addr3068() __asm__("FUN_081a8ab0");
-    void *addr3560() __asm__("FUN_081a8ac4");
-    void *addr4008() __asm__("FUN_081a8ad8");
-    void *addr4948() __asm__("FUN_081a8b00");
-    void *addr6432() __asm__("FUN_081a8b3c");
-    void *addr10328() __asm__("FUN_081a8ba0");
-    void *addr10848() __asm__("FUN_081a8bb4");
-    void *addr11296() __asm__("FUN_081a8bc8");
-    void *addr11984() __asm__("FUN_081a8bdc");
     void *addr12976() __asm__("FUN_081a8c04");
     void *addr14044() __asm__("FUN_081a8c2c");
     void *addr14748() __asm__("FUN_081a8c40");
     void *addr20836() __asm__("FUN_081a8d08");
-    void *addr26004() __asm__("FUN_081a8d80");
-    void *addr27092() __asm__("FUN_081a8da8");
-    void *addr27660() __asm__("FUN_081a8dbc");
-    void *addr28204() __asm__("FUN_081a8dd0");
-    void *addr33104() __asm__("FUN_081a8de4");
-    void *addr36376() __asm__("FUN_081a8e5c");
-    void *addr36824() __asm__("FUN_081a8e74");
-    void *addr37788() __asm__("FUN_081a8ea4");
-    void *addr38752() __asm__("FUN_081a8ed4");
-    void *addr45612() __asm__("FUN_081a900c");
-    void *addr46104() __asm__("FUN_081a9024");
-    void *addr46596() __asm__("FUN_081a903c");
-    void *addr53752() __asm__("FUN_081a9114");
     void *addr54244() __asm__("FUN_081a912c");
-    void *addr58920() __asm__("FUN_081a91d4");
-    void *addr59416() __asm__("FUN_081a91ec");
-    void *addr60380() __asm__("FUN_081a921c");
-    void *addr61420() __asm__("FUN_081a924c");
-    void *addr63416() __asm__("FUN_081a92ac");
-    void *addr63956() __asm__("FUN_081a92c4");
-    void *addr64500() __asm__("FUN_081a92dc");
-    void *addr71112() __asm__("FUN_081a93b4");
-    void *addr72800() __asm__("FUN_081a93e4");
-    void *addr75452() __asm__("FUN_081a942c");
-    void *addr91212() __asm__("FUN_081a9624");
-    void *addr92320() __asm__("FUN_081a963c");
 
 private:
     int m_pad0[767];
@@ -677,15 +643,6 @@ private:
     int m_0;
 };
 
-class SMostData_17 {
-public:
-    void set16(int value) __asm__("FUN_09033a30");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
 class CSyncAllocatorClient {
 public:
     int get36() const __asm__("FUN_09033b9c");
@@ -939,51 +896,6 @@ void *CNavigationPropertyf7e::addr1044()
     return &m_1044;
 }
 
-void *SMostData_4::addr3068()
-{
-    return &m_3068;
-}
-
-void *SMostData_4::addr3560()
-{
-    return &m_3560;
-}
-
-void *SMostData_4::addr4008()
-{
-    return &m_4008;
-}
-
-void *SMostData_4::addr4948()
-{
-    return &m_4948;
-}
-
-void *SMostData_4::addr6432()
-{
-    return &m_6432;
-}
-
-void *SMostData_4::addr10328()
-{
-    return &m_10328;
-}
-
-void *SMostData_4::addr10848()
-{
-    return &m_10848;
-}
-
-void *SMostData_4::addr11296()
-{
-    return &m_11296;
-}
-
-void *SMostData_4::addr11984()
-{
-    return &m_11984;
-}
-
 void *SMostData_4::addr12976()
 {
     return &m_12976;
@@ -1004,134 +916,9 @@ void *SMostData_4::addr20836()
     return &m_20836;
 }
 
-void *SMostData_4::addr26004()
-{
-    return &m_26004;
-}
-
-void *SMostData_4::addr27092()
-{
-    return &m_27092;
-}
-
-void *SMostData_4::addr27660()
-{
-    return &m_27660;
-}
-
-void *SMostData_4::addr28204()
-{
-    return &m_28204;
-}
-
-void *SMostData_4::addr33104()
-{
-    return &m_33104;
-}
-
-void *SMostData_4::addr36376()
-{
-    return &m_36376;
-}
-
-void *SMostData_4::addr36824()
-{
-    return &m_36824;
-}
-
-void *SMostData_4::addr37788()
-{
-    return &m_37788;
-}
-
-void *SMostData_4::addr38752()
-{
-    return &m_38752;
-}
-
-void *SMostData_4::addr45612()
-{
-    return &m_45612;
-}
-
-void *SMostData_4::addr46104()
-{
-    return &m_46104;
-}
-
-void *SMostData_4::addr46596()
-{
-    return &m_46596;
-}
-
-void *SMostData_4::addr53752()
-{
-    return &m_53752;
-}
-
 void *SMostData_4::addr54244()
 {
     return &m_54244;
-}
-
-void *SMostData_4::addr58920()
-{
-    return &m_58920;
-}
-
-void *SMostData_4::addr59416()
-{
-    return &m_59416;
-}
-
-void *SMostData_4::addr60380()
-{
-    return &m_60380;
-}
-
-void *SMostData_4::addr61420()
-{
-    return &m_61420;
-}
-
-void *SMostData_4::addr63416()
-{
-    return &m_63416;
-}
-
-void *SMostData_4::addr63956()
-{
-    return &m_63956;
-}
-
-void *SMostData_4::addr64500()
-{
-    return &m_64500;
-}
-
-void *SMostData_4::addr71112()
-{
-    return &m_71112;
-}
-
-void *SMostData_4::addr72800()
-{
-    return &m_72800;
-}
-
-void *SMostData_4::addr75452()
-{
-    return &m_75452;
-}
-
-void *SMostData_4::addr91212()
-{
-    return &m_91212;
-}
-
-void *SMostData_4::addr92320()
-{
-    return &m_92320;
 }
 
 int CAmplifierPropertyd19::value() const
@@ -1498,11 +1285,6 @@ void CSGPersistencyAdminNotificationAttributes::reset0()
 void CSGBluetoothVariantCodingProviderNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void SMostData_17::set16(int value)
-{
-    m_16 = value;
 }
 
 int CSyncAllocatorClient::get36() const

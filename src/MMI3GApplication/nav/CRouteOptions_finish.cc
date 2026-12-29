@@ -16,12 +16,17 @@ public:
     void finish() __asm__("FUN_0829a578");
     int adjustSpeed() __asm__("FUN_08299b84");
     void drive(int distance) __asm__("FUN_08299f18");
+    int getAlternative() __asm__("FUN_0821d6e8");
+    int getId() __asm__("FUN_0821d6fc");
 
 private:
     int m_0[2];
     int m_isSimulated;
     int m_mode;
     int m_speed;
+    int m_pad20[53];
+    int m_alternative;
+    int m_id;
 };
 
 void CRouteOptions::finish()
@@ -31,4 +36,14 @@ void CRouteOptions::finish()
         CRouteOptionsLock lock(this);
         drive(distance);
     }
+}
+
+int CRouteOptions::getAlternative()
+{
+    return m_alternative;
+}
+
+int CRouteOptions::getId()
+{
+    return m_id;
 }

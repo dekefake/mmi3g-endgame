@@ -7,6 +7,7 @@ public:
 
     char *getData() __asm__("FUN_08e9cbe0");
     unsigned int getSize() __asm__("FUN_08e9cbb0");
+    const char *data() const __asm__("FUN_08e9cd44");
 
 protected:
     char *m_data;

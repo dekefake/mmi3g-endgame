@@ -14,15 +14,6 @@ private:
     int m_20;
 };
 
-class SAddressbookData_5 {
-public:
-    void *addr12() __asm__("FUN_09073158");
-
-private:
-    int m_pad0[3];
-    int m_12;
-};
-
 class CAddressbookListEntry {
 public:
     int get24() const __asm__("FUN_090731a6");
@@ -49,11 +40,6 @@ void *SAddressbookData::addr16()
 int SAddressbookData::get20() const
 {
     return m_20;
-}
-
-void *SAddressbookData_5::addr12()
-{
-    return &m_12;
 }
 
 int CAddressbookListEntry::get24() const

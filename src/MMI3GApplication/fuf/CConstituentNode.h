@@ -6,6 +6,11 @@
 #include "CHBList.h"
 #include "CHBString.h"
 
+class CFufTypeRef {
+private:
+    int m_0;
+};
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 class CFeatureNode;
@@ -29,10 +34,13 @@ class CFufEnvironment {
 public:
     static CFufEnvironment *instance() __asm__("FUN_08e72610");
     CFeatureNode *getTopType() const __asm__("FUN_08e5b976");
+    const CFufTypeRef &getEmptyType() const __asm__("FUN_08e5b99a");
     int getNextNumber() { return m_nodeAmount++; }
     int getNodeAmount() const { return m_nodeAmount; }
 
-    char m_0[100];
+    char m_0[92];
+    CFufTypeRef m_emptyType;
+    char m_pad96[4];
     int m_nodeAmount;
 };
 

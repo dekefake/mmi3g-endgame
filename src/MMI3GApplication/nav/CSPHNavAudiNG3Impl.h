@@ -109,7 +109,8 @@ public:
     CRoute &operator=(const CRoute &other) __asm__("FUN_0833f170");
 
 private:
-    int m_0[34];
+    int m_count;
+    int m_pad4[33];
 };
 
 class CDestination {
@@ -537,7 +538,8 @@ public:
     int value() const __asm__("FUN_0856f780");
 
 private:
-    int m_0[7];
+    int m_0[6];
+    int m_24;
 };
 
 class CHBStringQueue {
@@ -558,7 +560,8 @@ public:
     int seconds() const __asm__("FUN_0856f770");
 
 private:
-    int m_0[4];
+    int m_seconds;
+    int m_pad4[3];
 };
 
 class CNavTitle {

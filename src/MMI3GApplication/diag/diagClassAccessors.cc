@@ -126,15 +126,6 @@ private:
     int m_16;
 };
 
-class SDiagData_6 {
-public:
-    int get16() const __asm__("FUN_08fd33e0");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
 class CDiagParameterSet {
 public:
     int get4() const __asm__("FUN_08fd5970");
@@ -332,17 +323,6 @@ private:
     int m_44;
 };
 
-class SDiagData_11 {
-public:
-    int get44() const __asm__("FUN_093a6e66");
-    int get48() const __asm__("FUN_093a6e76");
-
-private:
-    int m_pad0[11];
-    int m_44;
-    int m_48;
-};
-
 class CRBDiagCollector {
 public:
     int get12() const __asm__("FUN_093aaa08");
@@ -509,11 +489,6 @@ int CDiagTransport::value() const
     return 0;
 }
 
-int SDiagData_6::get16() const
-{
-    return m_16;
-}
-
 int CDiagParameterSet::get4() const
 {
     return m_4;
@@ -640,16 +615,6 @@ void CRBDiagConnectionsBase::noop()
 int CRBDiagTarget::get44() const
 {
     return m_44;
-}
-
-int SDiagData_11::get44() const
-{
-    return m_44;
-}
-
-int SDiagData_11::get48() const
-{
-    return m_48;
 }
 
 int CRBDiagCollector::get12() const

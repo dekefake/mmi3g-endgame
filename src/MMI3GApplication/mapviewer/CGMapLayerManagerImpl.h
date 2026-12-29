@@ -14,6 +14,7 @@ class CSGMapWindow {
 public:
     CSGMapWindow(int id, int display, unsigned flags, const CSGMapExtent &position, const CSGMapExtent &size);
     void setPriority(int priority) __asm__("FUN_080d2c84");
+    unsigned flags() const __asm__("FUN_080d2d44");
 
 private:
     int m_id;

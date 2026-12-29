@@ -31,6 +31,7 @@ public:
     bool check3() __asm__("FUN_085d4634");
     bool check4() __asm__("FUN_085d465c");
     bool check5() __asm__("FUN_085d4684");
+    CGAudioManagementDevCtrl *instance() __asm__("FUN_085d2264");
 };
 
 extern CGAudioManagementDevCtrl *audioManagementDevCtrl __asm__("d_09a37c78");
@@ -68,4 +69,9 @@ bool CGAudioManagementDevCtrl::check5()
     if (audioManagementDevCtrl)
         audioManagementDevCtrl->vf58();
     return false;
+}
+
+CGAudioManagementDevCtrl *CGAudioManagementDevCtrl::instance()
+{
+    return this;
 }
