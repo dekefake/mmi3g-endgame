@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing -m4a */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 #include "clientmethods.h"
 
 int callMethod3(ClientMethods **methods, void **clients, int index, void *data) __asm__("FUN_08a62c26");
