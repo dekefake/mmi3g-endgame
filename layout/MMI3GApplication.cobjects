@@ -69,7 +69,11 @@ split src/MMI3GApplication/leaf/ns3/sdefn_calls.cc
 split src/MMI3GApplication/leaf/ns3/sdefn_fields.cc
 split src/MMI3GApplication/leaf/ns3/s33n_calls.c
 split src/MMI3GApplication/leaf/ns3/s33n_fields.c
-split src/MMI3GApplication/leaf/os/oslift_g33.c
+split src/MMI3GApplication/mapviewer/CGGRSurface_swap.cc
+split src/MMI3GApplication/mapviewer/CGMapDetailLevel_assign.cc
+split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_clear.cc
+split src/MMI3GApplication/mapviewer/CGMapCollision_clear.cc
+split src/MMI3GApplication/mapviewer/CG25DRenderer_flag.cc
 split src/MMI3GApplication/dms/CHBSqlDatabase_detach.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_writeStream.cc
 split src/MMI3GApplication/swdl/swdlCloseTarget.cc
