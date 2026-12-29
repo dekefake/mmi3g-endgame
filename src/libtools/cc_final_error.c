@@ -37,8 +37,11 @@ int StarRec_CC_FinalErrorString(CC *h, char **out)
         return 4;
     {
         int i;
-        register int over __asm__("r5") = h->e.w12;
-        int under = h->e.w16;
+        int under;
+        int over;
+
+        over = h->e.w12;
+        under = h->e.w16;
 
         for (i = 0; i < h->n; i++) {
             CCErr *c = &h->ch[i]->e;
