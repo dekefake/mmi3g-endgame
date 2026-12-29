@@ -31,7 +31,6 @@ split src/MMI3GApplication/mme/CGMmeRipReqData_copy.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerCommandHandler_presCtrl.cc
 split src/MMI3GApplication/nav/dbmBlockPlace.cc
 split src/MMI3GApplication/nav/CRussianNumber_reset.cc
-split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
 split src/MMI3GApplication/audio/AMBase_deletingDtor.cc
 split src/MMI3GApplication/video/CVideoManagementDevCtrlConfig_deletingDtor.cc
