@@ -262,49 +262,31 @@ void HWGDrawable_getSize(HWGDrawable *d, float *w, float *h)
         *w = *h = 0.0f;
 }
 
-static __inline__ int hwgIsNegative(int x)
+static __inline__ int hwgMin(int a, int b)
 {
-    int z = 0;
-
-    return z > x;
+    if (b < a)
+        a = b;
+    return a;
 }
 
-static __inline__ int hwgPositiveMask(int x)
+static __inline__ int hwgMax(int a, int b)
 {
-    int n = !hwgIsNegative(x);
-
-    return -n;
+    if (b > a)
+        a = b;
+    return a;
 }
 
 void HWGDrawable_intersect(int *a, const int *b)
 {
-    int e = a[2];
-    int bw;
-    int s;
-    int x;
+    int right, bottom;
 
-    if (e >= 0 && (bw = b[2]) >= 0 && a[3] >= 0 && b[3] >= 0) {
-        e += a[0];
-        if (b[0] + bw < e)
-            e = b[0] + bw;
-        x = a[0];
-        if (b[0] > x)
-            x = b[0];
-        a[0] = x;
-        e -= x;
-        e &= hwgPositiveMask(e);
-        a[2] = e;
-        s = a[1] + a[3];
-        if (b[1] + b[3] < s)
-            s = b[1] + b[3];
-        e = a[1];
-        if (b[1] > e)
-            e = b[1];
-        a[1] = e;
-        s -= e;
-        e = s;
-        e &= hwgPositiveMask(e);
-        a[3] = e;
+    if (a[2] >= 0 && b[2] >= 0 && a[3] >= 0 && b[3] >= 0) {
+        right = hwgMin(a[0] + a[2], b[0] + b[2]);
+        a[0] = hwgMax(a[0], b[0]);
+        a[2] = hwgMax(right - a[0], 0);
+        bottom = hwgMin(a[1] + a[3], b[1] + b[3]);
+        a[1] = hwgMax(a[1], b[1]);
+        a[3] = hwgMax(bottom - a[1], 0);
     } else {
         a[0] = 0;
         a[1] = 0;
@@ -370,13 +352,6 @@ void HWGDrawable_drawSelf(HWGDrawable *d, float opacity, float x, float y)
         HWGComposite_render(d, &s);
     }
     __asm__ ("" : : "f" (z));
-}
-
-static __inline__ int hwgMin(int a, int b)
-{
-    if (b < a)
-        a = b;
-    return a;
 }
 
 static __inline__ int hwgLess(int a, int b)
@@ -881,14 +856,9 @@ void HWGDrawable_enableShadow(HWGDrawable *d, int on)
 
 void HWGDrawable_setFadeOutRamp(HWGDrawable *d, int start, int len)
 {
-    if (d->fadeStart != start || d->fadeLength != (len & hwgPositiveMask(len))) {
-        int l;
-
+    if (d->fadeStart != start || d->fadeLength != hwgMax(len, 0)) {
         d->fadeStart = start;
-        l = len;
-        __asm__ ("" : "+r" (l));
-        l &= hwgPositiveMask(len);
-        d->fadeLength = l;
+        d->fadeLength = hwgMax(len, 0);
         if (hwgHasFlag(d->flags, 0x1000)) {
             hwgSetFlag(d, 0x200, 1);
             hwgSetFlag(d, 0x100, 1);
