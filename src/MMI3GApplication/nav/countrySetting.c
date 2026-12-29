@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: atomic_set_value=0x0804b36c getenv=0x08049494 memset=0x0804b7cc delay=0x0804be08 */
 
 typedef struct SDebprot SDebprot;

@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-guess-branch-probability */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-guess-branch-probability */
 
 #include "xacEndian.h"
 #include "xacTrace.h"

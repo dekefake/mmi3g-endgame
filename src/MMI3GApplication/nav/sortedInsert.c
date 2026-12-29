@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 memmove=0x0804929c */
 void *memcpy(void *target, const void *source, unsigned size);
 void *memmove(void *target, const void *source, unsigned size);

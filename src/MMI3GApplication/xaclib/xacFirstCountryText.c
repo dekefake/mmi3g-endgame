@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks */
 #include "xacTrace.h"
 
 typedef struct {

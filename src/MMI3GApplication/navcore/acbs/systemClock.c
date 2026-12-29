@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: __divdi3_i4=0x0804ab70 */
 enum { MillisecondsPerSecond = 1000, MillisecondsPerTick = 10, NanosecondsPerMillisecond = 1000000 };
 

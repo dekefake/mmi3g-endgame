@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-builtin -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-builtin -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 enum { TTI_WAY_NAME = 1, TTI_NEARBY_NAME = 3, TTI_NEARBY = 0x2002, TTI_TEXT = 0x3000 };
 enum { TTI_MODE_JUNCTIONS = 1, TTI_LARGEST_TURN_COUNT = 2 };

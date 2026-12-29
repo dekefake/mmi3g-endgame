@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 #define XAC_HAS_SHORT_NUMBER(id) \
     (((id) & 0xc0000000) == 0x40000000 || ((id) & 0xc0000000) == 0x80000000 || ((id) & 0xe0000000) == 0xc0000000)

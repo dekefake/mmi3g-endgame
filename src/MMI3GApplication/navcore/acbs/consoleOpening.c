@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-regmove */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-regmove */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc strncpy=0x0804b1ac strncat=0x0804b52c snprintf=0x080492f0 strlen=0x0804cc08 strcat=0x0804a8ec open=0x0804cc5c read=0x0804af98 __get_errno_ptr=0x0804acc0 TraceEvent=0x0804b9c4 */
 enum { TraceUserEvent = 0x30000020, TraceConsole = 2100, TextSize = 64 };
 enum { OpenConsoleFlags = 0x82, ErrorAgain = 11 };

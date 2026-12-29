@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc memcmp=0x0804b44c lseek=0x0804a17c write=0x0804a72c read=0x0804af98 open=0x0804cc5c close=0x0804d12c fsync=0x0804c284 asctime_r=0x0804b794 clock=0x0804cccc time=0x0804ba6c gmtime_r=0x0804a304 __get_errno_ptr=0x0804acc0 strerror=0x080491bc */
 enum { HeaderSize = 512, TimeTextSize = 26, PaddingSize = 16 };
 enum { OpenReadWrite = 2, CreateFlags = 0x112, CreateMode = 0x180 };

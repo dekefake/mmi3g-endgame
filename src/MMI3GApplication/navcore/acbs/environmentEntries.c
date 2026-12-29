@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 extern const char g_unsignedFormat[] __asm__("s_098742a0");
 extern const char g_signedFormat[] __asm__("s_098742ac");
 extern const char g_textFormat[] __asm__("s_098742b8");

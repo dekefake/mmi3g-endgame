@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int appendText(const void *entry, const char *text, char **target, int *left) __asm__("FUN_0938a890");
 
 int appendText(const void *entry, const char *text, char **target, int *left)

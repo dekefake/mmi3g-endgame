@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 void swapBytes(char *first, char *second, int size) __asm__("FUN_09388da4");
 void swapShorts(char *first, char *second, int size) __asm__("FUN_09388dd8");
 void swapWords(char *first, char *second, int size) __asm__("FUN_09388e0c");
