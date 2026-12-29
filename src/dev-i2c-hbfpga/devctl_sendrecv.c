@@ -17,7 +17,7 @@ static __inline__ uint32_t w0(const void *p)
 static __inline__ uint32_t w0v(const void *p)
 {
     uint32_t v = ((const volatile un32_t *)p)->v, w;
-    __asm__ ("" : "=r" (w) : "0" (v));
+    w = v;
     return w;
 }
 
@@ -143,7 +143,6 @@ int devctl_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
                 rfn = dev->mfuncs.recv;
                 __asm__ __volatile__ ("" : : "r" (rfn));
                 sp = &hdr->stop;
-                __asm__ __volatile__ ("" : : "r" (sp));
                 __asm__ ("" : "=r" (rl2) : "0" (rl));
                 h = dev->hdl;
                 rb = recvbuf;
