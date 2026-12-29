@@ -2,7 +2,7 @@
 #define SREC_SREC_H
 
 #include "../starrec/analysis.h"
-#include "../starrec/lexicon.h"
+#include "../starrec/pnet.h"
 #include "../starrec/models.h"
 #include "../starrec/rpsstate.h"
 #include "../starrec/scoreblock.h"
@@ -12,6 +12,7 @@
 #include "../starrec/starrecfront.h"
 
 struct LexFind;
+struct Normalization;
 
 struct SrecOutput {
     int context;
@@ -168,8 +169,8 @@ struct Srec {
     struct SrecPhon *lex;
     struct SrecText *parser;
     int f256;
-    int f260;
-    struct Lexicon *lexicon;
+    struct LangSet *langs;
+    struct PNet *pnet;
     int flags;
     char grammar[256];
     struct GrammarList *training;
@@ -220,7 +221,7 @@ struct Srec {
     struct SrecSink progress;
     char message[260];
     struct LexFind *find;
-    void *normalization;
+    struct Normalization *normalization;
     int *f1092;
     void *f1096;
     char *text;
@@ -235,7 +236,10 @@ struct Srec {
     short *codes;
     int f1140;
     int profile;
-    int f1148[4];
+    int f1148;
+    int spellShort;
+    int quotes;
+    int spellUpper;
     int nstates;
     int f1168;
     int f1172;
@@ -245,7 +249,9 @@ struct Srec {
     int f1188;
     int netFlags;
     int f1196;
-    int f1200[3];
+    int f1200;
+    int trace;
+    const char *traceFile;
     int f1212;
     int f1216;
     int f1220[3];

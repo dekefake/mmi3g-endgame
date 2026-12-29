@@ -1,65 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct LangName {
-    char name[40];
-};
-
-struct Trigram {
-    short count;
-    unsigned char *chars;
-    int *scores;
-};
-
-struct LangModel {
-    unsigned short count;
-    unsigned short *chars;
-    int f8[4];
-    struct Trigram *trigrams;
-};
-
-struct LangSet {
-    int f0;
-    struct LangName *names;
-    int f8;
-    int count;
-    int f16[3];
-    struct LangModel *models;
-    int f32[2];
-    int disabled;
-};
-
-struct PNetPhase {
-    int next;
-    int begin;
-    int end;
-    int f12[3];
-    int kind;
-    int udp;
-    int f32;
-    int best;
-    int f40;
-    double scores[10];
-    short mask;
-    int convert;
-    int nested;
-    int child;
-};
-
-struct CodeBuf {
-    unsigned short *data;
-    int size;
-    int count;
-};
-
-struct PNetText {
-    struct LangSet *langs;
-    int nlangs;
-    int f8[10];
-    struct PNetPhase *phases;
-    int f52[5];
-    unsigned short *text;
-    int f76[7];
-    struct CodeBuf codes;
-};
+#include "pnet.h"
 
 extern int trace_steps;
 int trace_languages;
@@ -69,8 +9,6 @@ int StarRec_PAL_printf(const char *format, ...);
 int DynBuf_SetCount(void *data, int *size, int *count, int itemSize, int n, int spare, const char *caller)
     __asm__("FUN_081079c8");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
-int PNet_ToUtf8(const unsigned short *text, int begin, int end) __asm__("FUN_0810947c");
-int PNet_ScoreLanguages(struct PNetText *net, int first, int end) __asm__("FUN_081094d0");
 
 static inline short findChar(struct LangModel *model, unsigned short code)
 {
@@ -198,7 +136,7 @@ done:
     return err;
 }
 
-static inline int scorePhase(struct PNetText *net, struct PNetPhase *phase)
+static inline int scorePhase(struct PNet *net, struct PNetPhase *phase)
 {
     int err = 0;
     int i;
@@ -207,8 +145,8 @@ static inline int scorePhase(struct PNetText *net, struct PNetPhase *phase)
         PNet_ToUtf8(net->text + phase->begin, 0, phase->end - phase->begin);
         Lex_Trace("%s\n", PNet_utf8);
     }
-    phase->best = 0;
-    for (i = 0; i < net->langs->count; i++) {
+    phase->exact = 0;
+    for (i = 0; i < net->langs->numNames; i++) {
         double score = 0.0;
         struct LangSet *langs = net->langs;
 
@@ -230,7 +168,7 @@ static inline int scorePhase(struct PNetText *net, struct PNetPhase *phase)
     return err;
 }
 
-int PNet_ScoreLanguages(struct PNetText *net, int first, int end)
+int PNet_ScoreLanguages(struct PNet *net, int first, int end)
 {
     struct PNetPhase *phases = net->phases;
     int index = first;
@@ -266,7 +204,7 @@ int PNet_ScoreLanguages(struct PNetText *net, int first, int end)
                 if (trace_languages != 0 && phase->kind == 0) {
                     PNet_ToUtf8(net->text + phase->begin, 0, phase->end - phase->begin);
                     Lex_Trace("%s\n", PNet_utf8);
-                    for (i = 0; i < net->langs->count; i++)
+                    for (i = 0; i < net->langs->numNames; i++)
                         Lex_Trace("  %s=%f, ", net->langs->names[i].name, phase->scores[i]);
                     Lex_Trace("\n");
                 }

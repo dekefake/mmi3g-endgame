@@ -4,7 +4,7 @@
 void internStarRec_PAL_free(void *data);
 int Srec_003(struct Srec *srec, const char *name, struct SrecPcmFile **file) __asm__("FUN_080b33a8");
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-void UniConv_Normalization_Deinit(void *normalization);
+void UniConv_Normalization_Deinit(struct Normalization *normalization);
 void LexFind_Free(void *find) __asm__("FUN_08106d40");
 void free_string_lists(struct SrecStrings **strings) __asm__("FUN_080bf570");
 void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");

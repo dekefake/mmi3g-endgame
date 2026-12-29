@@ -5,10 +5,6 @@ unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strncpy(char *to, const char *from, int size);
-int DsrPhase_GetF0(int f260) __asm__("FUN_0810a1d4");
-unsigned short Phonetizer_Start(struct Srec *srec, const char *text, int max, int single,
-                                int *more) __asm__("FUN_0810a508");
-unsigned short Phonetizer_Next(struct Srec *srec, char **phones, int *more) __asm__("FUN_0810a3f4");
 int StarRec_MapToolError(unsigned short code) __asm__("FUN_080bca54");
 void Srec_066(char *message, int size, const char *separator, const char *text) __asm__("FUN_080bc34c");
 int Srec_CleanPhones(struct Srec *srec, const char *text) __asm__("FUN_080bc83c");
@@ -33,10 +29,10 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
         goto done;
     }
     if (phones && mode == 2) {
-        result = Srec_AddWord(srec, rule, index, name, phones, srec->f1148[0], 0, mode, exists, coding);
+        result = Srec_AddWord(srec, rule, index, name, phones, srec->f1148, 0, mode, exists, coding);
         goto done;
     }
-    if (DsrPhase_GetF0(srec->f260) > 1) {
+    if (LangSet_GetCount(srec->langs) > 1) {
         max = srec->f1216;
     } else {
         srec->f1120 = srec->f1120 + srec->f1216;
@@ -46,10 +42,10 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     }
     switch (type) {
     case 0:
-        Lexicon_SetF780(srec->lexicon, 0);
+        PNet_SetQuotes(srec->pnet, 0);
         break;
     case 1:
-        Lexicon_SetF780(srec->lexicon, 1);
+        PNet_SetQuotes(srec->pnet, 1);
         break;
     }
     result = StarRec_MapToolError(Phonetizer_Start(srec, text, max, mode == 1, &more));

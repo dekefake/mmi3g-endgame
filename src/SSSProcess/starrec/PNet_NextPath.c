@@ -5,7 +5,6 @@ extern int trace_steps;
 int trace_paths = 0;
 
 int PNet_GetPhoneticWord(struct PNet *net, char **out) __asm__("FUN_081084b4");
-int PNet_NextPath(struct PNet *net, int first, int *more) __asm__("FUN_081086b0");
 
 static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok)
 {
@@ -37,7 +36,7 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
         langs = parent->langs;
         run = parent->run;
     }
-    langs &= node->f24;
+    langs &= node->other;
     node->langs = langs;
     *ok = langs != 0;
     if (trace_paths) {
@@ -46,27 +45,27 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
         Lex_Trace("\n");
     }
     if (*ok) {
-        if (node->f16 != 0) {
+        if (node->mask != 0) {
             for (i = 0; i < net->nlangs; i++) {
                 if (masks[i] != 0) {
-                    if ((masks[i] & node->f16) == 0) {
+                    if ((masks[i] & node->mask) == 0) {
                         if (run > 3 || run == 0) {
                             if (masks[i] & net->masks[i]) {
                                 if (counts[i] == 0) {
                                     int found = 0;
 
-                                    if (node->scores != 0) {
+                                    if (node->phase != 0) {
                                         int j;
 
                                         for (j = 0; j < net->nlangs; j++) {
-                                            if ((net->masks[j] & node->f16) && !(node->scores->scores[j] < -0.3))
+                                            if ((net->masks[j] & node->mask) && !(node->phase->scores[j] < -0.3))
                                                 found = 1;
                                         }
                                     } else {
                                         found = 1;
                                     }
                                     if (found) {
-                                        masks[i] = node->f16;
+                                        masks[i] = node->mask;
                                         counts[i]++;
                                     } else {
                                         masks[i] = 0;
@@ -75,15 +74,15 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
                                     masks[i] = 0;
                                 }
                             } else {
-                                masks[i] = net->masks[i] & node->f16;
+                                masks[i] = net->masks[i] & node->mask;
                             }
                         } else {
                             masks[i] = 0;
                         }
-                        run = node->f12;
+                        run = node->size;
                     } else {
-                        masks[i] &= node->f16;
-                        run += node->f12;
+                        masks[i] &= node->mask;
+                        run += node->size;
                     }
                 }
             }

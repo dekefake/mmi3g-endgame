@@ -1,56 +1,19 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "signal.h"
-
-struct PNetArc {
-    int child;
-    int begin;
-    int end;
-    int f12[2];
-    int f20;
-    int type;
-    int f28;
-    int f32[2];
-    int f40;
-    int f44[20];
-    unsigned short flags;
-    short f126;
-    int f128[3];
-};
-
-struct PNetText {
-    struct Scores *scores;
-    int f4[11];
-    struct PNetArc *arcs;
-    int f52[5];
-    unsigned short *text;
-    int f76[41];
-    void *options;
-    int f244[5];
-    char message[1];
-};
-
-struct Phonetizer {
-    int f0[271];
-    void *lexicon;
-};
+#include "lexfind.h"
+#include "../srec/srec.h"
 
 extern int trace_steps;
 int pnet_once = 1;
 extern char PNet_utf8[];
 
-int LexFind_Get(void *lexicon, const unsigned short *text, int len, int *found, unsigned short *mask,
-                unsigned short *right, int *whole, unsigned short *flags, void *options) __asm__("FUN_081075f8");
-int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *first, struct PNetArc *last, int *result)
-    __asm__("FUN_08109fb4");
-
-int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *first, struct PNetArc *last, int *result)
+int PNet_LookUp(struct Srec *srec, struct PNet *net, struct PNetPhase *first, struct PNetPhase *last, int *result)
 {
     unsigned short mask;
     unsigned short flags;
     unsigned short right;
     int whole;
     int found;
-    struct PNetArc *arc;
+    struct PNetPhase *phase;
     const char *text;
     int ret;
 
@@ -61,8 +24,8 @@ int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *f
     whole = 0;
     if (trace_steps)
         PNet_ToUtf8(net->text, first->begin, last->end);
-    ret = LexFind_Get(self->lexicon, net->text + first->begin, last->end - first->begin, &found, &mask, &right, &whole,
-                      &flags, net->options);
+    ret = LexFind_Get(srec->find, net->text + first->begin, last->end - first->begin, &found, &mask, &right, &whole,
+                      &flags, net->compound);
     if (ret != 0) {
         PNet_ToUtf8(net->text, first->begin, last->end);
         StarRec_PAL_strcpy(net->message, "Error looking up \"");
@@ -74,25 +37,25 @@ int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *f
     } else {
         if (found) {
             if (whole) {
-                first->child = last->child;
+                first->next = last->next;
                 first->end = last->end;
-                first->f20 = last->f20;
-                first->f28 = 1;
-                if (first->type == 1)
-                    first->f40 = 1;
-                ret = Scores_Mask(net->scores, (struct ScorePair *)first, mask);
+                first->nameEnd = last->nameEnd;
+                first->udp = 1;
+                if (first->kind == 1)
+                    first->filter = 1;
+                ret = LangSet_Mask(net->langs, first, mask);
                 if (ret != 0)
                     goto done;
             } else {
-                arc = first;
+                phase = first;
                 do {
-                    ret = Scores_Mask(net->scores, (struct ScorePair *)arc, mask);
+                    ret = LangSet_Mask(net->langs, phase, mask);
                     if (ret != 0)
                         return ret;
-                    arc->flags = flags;
-                    if (arc == last)
+                    phase->mask = flags;
+                    if (phase == last)
                         break;
-                    arc = &net->arcs[first->child];
+                    phase = &net->phases[first->next];
                 } while (pnet_once);
             }
         }

@@ -18,7 +18,7 @@ struct SrecPhon *Srec_CreatePhon(int *version, void *sizes, struct StarRecDict *
 void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
 void *LexCols_Load(void *data) __asm__("FUN_08105564");
 void LexCols_Free(struct SrecText **columns) __asm__("FUN_08105518");
-unsigned short G2p_Create(struct Srec *srec, int *handle, int size) __asm__("FUN_08107ec0");
+unsigned short PNet_Create(struct Srec *srec, struct PNet **handle, int size) __asm__("FUN_08107ec0");
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped) __asm__("FUN_080b458c");
 
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
@@ -148,9 +148,9 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
                 return 9;
             }
         }
-        if (params->f28) {
-            srec->f260 = params->f28;
-            code = G2p_Create(srec, &srec->lexicon, 1024);
+        if (params->langs) {
+            srec->langs = params->langs;
+            code = PNet_Create(srec, &srec->pnet, 1024);
             if (code) {
                 StarRec_PAL_strcpy(srec->message, "cannot initialize G2P");
                 LexCols_Free(&srec->parser);
@@ -163,7 +163,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         if (params->voices) {
             if (Voices_Load(params->voices, srec->voices)) {
                 StarRec_PAL_strcpy(srec->message, "error initializing prototypes");
-                Lexicon_Free(&srec->lexicon);
+                PNet_Free(&srec->pnet);
                 LexCols_Free(&srec->parser);
                 Srec_FreePhon(&srec->lex);
                 StarRec_Free(&srec->modelParams);

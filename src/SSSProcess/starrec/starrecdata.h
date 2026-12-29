@@ -5,6 +5,8 @@
 #include "net.h"
 #include "voices.h"
 
+struct LangSet;
+
 struct StarRecHmm {
     int f0;
     int f4;
@@ -38,7 +40,7 @@ struct StarRec {
     int f16;
     struct VoicesData *voices;
     int f24;
-    void *f28;
+    struct LangSet *langs;
     int f32;
     int f36;
     void *f40;

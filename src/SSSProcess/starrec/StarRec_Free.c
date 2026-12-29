@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
+#include "langset.h"
 
 extern struct StarRecRef *StarRec_refs[64];
 
@@ -10,7 +11,7 @@ void StarRec_Free(struct StarRec **handle)
     if (StarRecRef_Release(StarRec_refs, rec) >= 0 && rec != 0) {
         StarRecLexicon_Free(&rec->lexicon);
         StarRecModel_Free(&rec->f4);
-        StarRecSearch_Free(&rec->f28);
+        LangSet_Free(&rec->langs);
         StarRecDict_Free(&rec->dict);
         DecoderInfo_Free(&rec->decoder);
         if (rec->voices != 0) {
