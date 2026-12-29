@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9L0842a64cC1Ev=0x084298c4 _ZN9L0842a64cD1Ev=0x08429a0c _ZN9B0842ab90C2Ev=0x08429924 _ZN10M10842ab90C1Ev=0x08429994 _ZN10M20842ab90C1Ev=0x08429bd8 _ZN10M30842ab90C1Ev=0x084316b0 _ZTV9C0842ab90=0x09511514 _ZN9C0842ab90C1Eiii=0x0842ab90 _ZN6S3012AC1Ev=0x0842f0b0 _ZN6S3012AD1Ev=0x0842f0da _ZN9R08431558D1Ev=0x084297ce */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/video -Isrc/MMI3GApplication/tuner */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CVideoFocusListC1Ev=0x084298c4 _ZN15CVideoFocusListD1Ev=0x08429a0c _ZN9B0842ab90C2Ev=0x08429924 _ZN10M10842ab90C1Ev=0x08429994 _ZN10M20842ab90C1Ev=0x08429bd8 _ZN10M30842ab90C1Ev=0x084316b0 _ZTV9C0842ab90=0x09511514 _ZN9C0842ab90C1Eiii=0x0842ab90 _ZN6S3012AC1Ev=0x0842f0b0 _ZN6S3012AD1Ev=0x0842f0da _ZN9R08431558D1Ev=0x084297ce */
 #pragma interface
 #include "CHBTrace.h"
+#include "CVideoManager.h"
+#include "CGAMFMTunerDevCtrl.h"
 
 struct Item089bad70 {
     int a;
@@ -36,28 +38,16 @@ void f089bad70(char *self)
 
 extern const CHBTraceInfo ti08364308 __asm__("d_09cd90f4");
 extern const char s08364308[] __asm__("s_094940a4");
-extern void set08364308(char *, const int &, const int &) __asm__("FUN_08356abc");
-void f08364308(char *self, const unsigned char *a) __asm__("FUN_08364308");
-void f08364308(char *self, const unsigned char *a)
+void CTunerProperties::requestSwitchAnnouncement(const unsigned char &announcement)
 {
-    CHBTrace t(&ti08364308);
-    int b0 = *a & 1;
-    register int k0 __asm__("r0") = 0x27c;
-    char *dev = *(char **)(self + k0);
-    k0 = 0xe8;
-    int v0 = *(int *)(dev + k0);
-    set08364308(dev + 0x78c, v0, b0);
-    int b1 = (*a >> 1) & 1;
-    register int kf8 __asm__("r1") = 0xf8;
-    k0 = 0x27c;
-    char *dev2 = *(char **)(self + k0);
-    if (*(int *)(dev2 + kf8)) {
-        k0 = 0xec;
-        int v1 = *(int *)(dev2 + k0);
-        set08364308(dev2 + 0x764, v1, b1);
-    } else if (b1) {
-        t.warning(s08364308);
-    }
+    CHBTrace trace(&ti08364308);
+    int ta = (announcement & 1) != 0;
+    m_devCtrl->m_taFSM.requestSwitch(+m_devCtrl->m_config.getAbortSwitchTA(), ta);
+    int pty31 = (announcement & 2) ? 1 : 0;
+    if (m_devCtrl->m_config.isPTY31SwitchEnabled())
+        m_devCtrl->m_pty31FSM.requestSwitch(+m_devCtrl->getAbortSwitchPTY31(), pty31);
+    else if (pty31)
+        trace.warning(s08364308);
 }
 
 extern const CHBTraceInfo ti08426984 __asm__("d_09cdb93c");
@@ -130,52 +120,40 @@ int f08432cb4(char *self, const unsigned char &a, const unsigned char &b, unsign
 extern const CHBTraceInfo ti0842a64c __asm__("d_09cdbecc");
 extern const char s0842a64c_1[] __asm__("s_09511d40");
 extern const char s0842a64c_2[] __asm__("s_09511d7c");
-struct Pair0842a64c {
-    unsigned char a;
-    unsigned char b;
+struct SVideoFocus {
+    unsigned char m_source;
+    unsigned char m_sink;
 };
-struct L0842a64c {
-    char d[16];
-    L0842a64c();
-    ~L0842a64c();
-    void add(const Pair0842a64c &) __asm__("FUN_0842a630");
+
+class CVideoFocusList {
+public:
+    CVideoFocusList();
+    ~CVideoFocusList();
+    void append(const SVideoFocus &focus) __asm__("FUN_0842a630");
+
+private:
+    int m_0[4];
 };
-struct Sink0842a64c {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5(const L0842a64c &);
-};
-extern char *at0842a64c(char *, int) __asm__("FUN_08429eac");
-extern char *get0842a64c(char *) __asm__("FUN_08429838");
-void f0842a64c(char *self) __asm__("FUN_0842a64c");
-void f0842a64c(char *self)
+
+void CVideoManager::updateConnectionTable()
 {
-    int i = 0;
-    CHBTrace t(&ti0842a64c);
-    t.info(s0842a64c_1);
-    Pair0842a64c p;
-    L0842a64c l;
-    register int z __asm__("r0") = 0;
-    __asm__("" : "+r"(z));
-    if (z < *(int *)(self + 28)) {
-        do {
-            char *e = get0842a64c(at0842a64c(self + 28, i));
-            if (e) {
-                p.a = e[4];
-                p.b = e[5];
-                l.add(p);
-            }
-            i++;
-        } while (i < *(int *)(self + 28));
+    CHBTrace trace(&ti0842a64c);
+    trace.info(s0842a64c_1);
+    SVideoFocus focus;
+    CVideoFocusList list;
+    CVideoConnection *connection = 0;
+    for (int i = 0; i < m_channels.count(); i++) {
+        connection = m_channels[i].connection();
+        if (connection) {
+            focus.m_source = connection->source();
+            focus.m_sink = connection->sink();
+            list.append(focus);
+        }
     }
-    Sink0842a64c *s = *(Sink0842a64c **)(self + 16);
-    if (s)
-        s->v5(l);
+    if (m_stub)
+        m_stub->notifyConnections(list);
     else
-        t.error(s0842a64c_2);
+        trace.error(s0842a64c_2);
 }
 
 extern const CHBTraceInfo ti08433a90 __asm__("d_09cdbf9c");

@@ -75,6 +75,8 @@ public:
     CVideoWatchdog &operator=(const CVideoWatchdog &other);
     unsigned char id() const { return m_id; }
     int enabled() const { return m_enabled; }
+    short timeout() const { return m_timeout; }
+    short period() const { return m_period; }
 
 private:
     unsigned char m_id;
@@ -139,6 +141,7 @@ public:
     void errorFeature(const int &feature, const int &error) __asm__("FUN_08433ee0");
     void setVideoWatchdog(const CVideoWatchdog &watchdog) __asm__("FUN_08435728");
     void storeVideoWatchdog(CVideoWatchdogTable &table, const CVideoWatchdog &watchdog) __asm__("FUN_08435624");
+    void errorVideoWatchdog(unsigned char watchdog) __asm__("FUN_084353fc");
     void print() __asm__("FUN_08434de4");
     void focusGranted() __asm__("FUN_08433cc4");
     const unsigned char &source() const { return m_source; }

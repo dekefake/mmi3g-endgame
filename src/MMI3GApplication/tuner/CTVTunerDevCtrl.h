@@ -6,6 +6,7 @@
 
 class CTVTunerDevCtrl {
 public:
+    const int &getActivated(int &state) const { state = m_activatedState; return m_activated; }
     int tunedProgramState() const { return m_tunedProgramState; }
     const CTVTunedProgramData &tunedProgram() const { return m_tunedProgram; }
     int normAreaState() const { return m_normAreaState; }
@@ -18,13 +19,17 @@ public:
 private:
     char m_0[100];
     CTVTunedProgramData m_tunedProgram;
-    char m_b0[48];
+    int m_b0;
+    int m_activated;
+    char m_b8[40];
     CMostPayload m_normAreas;
     char m_f8[108];
     CTVEpgDetailData m_epgDetail;
     char m_1ac[40];
     CTVEwsDataVector m_ewsData;
-    char m_200[20];
+    int m_200;
+    int m_activatedState;
+    char m_208[12];
     int m_tunedProgramState;
     char m_218[28];
     int m_normAreaState;

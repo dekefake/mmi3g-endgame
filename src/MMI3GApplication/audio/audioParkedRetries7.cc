@@ -1,7 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/video */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN5M4f8aC1EPv=0x08736bb4 _ZN5M4f8aD1Ev=0x08736bd4 d096ff788=0x096ff788 _ZN5R4618D1Ev=0x0842f0da _ZN5L4618D1Ev=0x08431658 d095d00a4=0x095d00a4 d095d00bc=0x095d00bc */
 #pragma interface
 #include "CHBTrace.h"
+#include "CVideoChannel.h"
 
 extern const CHBTraceInfo ti0898e4f8 __asm__("d_09d06f6c");
 extern const char s0898e4f8_1[] __asm__("s_096ff8bc");
@@ -200,81 +201,78 @@ extern const char s084320a4_6[] __asm__("s_095158f4");
 extern const int d095d00a4;
 extern int d095d00bc;
 
-struct P20a4 {
-    unsigned char b0;
-    char pad[7];
-    short s8;
-    short sa;
+struct SWatchdogSettings {
+    int m_watchdog;
+    int m_decoder;
+    int m_timeout;
+    int m_period;
 };
-extern int fn08429718(P20a4 *) __asm__("FUN_08429718");
-extern int fn08431130(void *, unsigned char) __asm__("FUN_08431130");
-extern int fn08431fc4(void *, const unsigned char *, unsigned char *) __asm__("FUN_08431fc4");
-extern int fn0808028c(void *, unsigned int, void *, int, int, int) __asm__("FUN_0808028c");
-extern int fn08082e10(void *) __asm__("FUN_08082e10");
-extern int fn0843117c(void *, int) __asm__("FUN_0843117c");
-extern void fn084353fc(const unsigned char *, unsigned char) __asm__("FUN_084353fc");
 
-extern "C" int FUN_084320a4(char *self, const unsigned char *a, P20a4 *p)
+static inline int isSuccess(int result)
 {
+    return result == 0 || result == 2;
+}
+
+int CVideoControlInterface::startWatchdog(CVideoConnection *connection, CVideoWatchdog watchdog)
+{
+    CHBTrace trace(&ti084320a4);
+    trace.info(s084320a4_1, connection->source(), connection->sink(), watchdogName(watchdog));
     int ok = 0;
-    CHBTrace t(&ti084320a4);
-    t.info(s084320a4_1, a[4], a[5], fn08429718(p));
-    register int r1 __asm__("r13") = fn08431130(self, p->b0);
-    if (r1) {
+    if (isWatchdogActive(watchdog.id())) {
         ok = 1;
     } else {
-        unsigned char b = 0;
-        ok = fn08431fc4(self, a, &b);
+        unsigned char decoder = 0;
+        ok = findCaptureUnit(connection, decoder);
         if (ok) {
-            register unsigned char sh __asm__("r1") = p->b0;
-            int mask = 1 << sh;
-            char *dev = self + 12;
-            fn0808028c(dev, 0x80040502, &mask, 4, r1, d095d00a4);
-            int rc = fn08082e10(dev);
-            t.info(s084320a4_2, rc);
-            if (((rc == 0) | (rc == 2)) != 0) {
-                int msg[4];
-                msg[0] = p->b0;
-                msg[1] = b;
-                msg[2] = p->s8;
-                msg[3] = p->sa;
-                fn0808028c(dev, 0x80100500, msg, 16, r1, d095d00a4);
-                rc = fn08082e10(dev);
-                t.info(s084320a4_3, rc);
+            int mask = 1;
+            mask <<= watchdog.id();
+            m_watchdogDevice.control(0x80040502, &mask, sizeof mask, 0, d095d00a4);
+            int result = m_watchdogDevice.error();
+            trace.info(s084320a4_2, result);
+            if (isSuccess(result)) {
+                SWatchdogSettings settings;
+                settings.m_watchdog = watchdog.id();
+                settings.m_decoder = decoder;
+                settings.m_timeout = watchdog.timeout();
+                settings.m_period = watchdog.period();
+                m_watchdogDevice.control(0x80100500, &settings, sizeof settings, 0, d095d00a4);
+                result = m_watchdogDevice.error();
+                trace.info(s084320a4_3, result);
             }
-            if (((rc == 0) | (rc == 2)) != 0) {
-                fn0808028c(dev, 0x80040501, &mask, 4, r1, d095d00a4);
-                rc = fn08082e10(dev);
-                t.info(s084320a4_4, rc);
+            if (isSuccess(result)) {
+                m_watchdogDevice.control(0x80040501, &mask, sizeof mask, 0, d095d00a4);
+                result = m_watchdogDevice.error();
+                trace.info(s084320a4_4, result);
             }
-            switch (rc) {
+            switch (result) {
+            case 0:
+                ok = 1;
+                break;
             case 1:
                 ok = 0;
+                break;
+            case 2:
+                ok = 1;
                 break;
             case 3:
                 ok = 0;
                 break;
-            case 0:
-            case 2:
-                ok = 1;
-                break;
-            default:
-                break;
             }
             if (ok)
-                ok = fn0843117c(self, mask);
+                ok = startNotification(mask);
         } else {
-            t.error(s084320a4_5);
+            trace.error(s084320a4_5);
         }
         if (d095d00bc)
             ok = 1;
         if (ok) {
-            int m = 1;
-            *(int *)(self + 48) |= (m << p->b0);
+            int mask = 1;
+            mask <<= watchdog.id();
+            m_activeWatchdogs |= mask;
         } else {
-            fn084353fc(a, p->b0);
+            connection->errorVideoWatchdog(watchdog.id());
         }
     }
-    t.info(s084320a4_6, *(int *)(self + 48), *(int *)(self + 52));
+    trace.info(s084320a4_6, m_activeWatchdogs, m_notifiedWatchdogs);
     return ok;
 }
