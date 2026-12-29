@@ -204,7 +204,6 @@ void FUN_0828c7d4() {}
 void FUN_0828f848() {}
 void FUN_08295a76() {}
 void FUN_0829b0ec() {}
-void FUN_0829b0fa() {}
 void FUN_082a4492() {}
 void FUN_082a44a0() {}
 void FUN_082bb924() {}
@@ -213,7 +212,6 @@ void FUN_082c469c() {}
 void FUN_082c46aa() {}
 void FUN_082d1cc4() {}
 void FUN_082d1cd2() {}
-void FUN_082d1f76() {}
 void FUN_082d201c() {}
 void FUN_082d202a() {}
 void FUN_082e6a64() {}
@@ -1291,7 +1289,6 @@ void FUN_08e772d6() {}
 void FUN_08e7c516() {}
 void FUN_08e8eaa4() {}
 void FUN_08e8eab2() {}
-void FUN_08e9027e() {}
 void FUN_08e9cbd2() {}
 void FUN_08ec92f4() {}
 void FUN_08ec9302() {}
