@@ -323,9 +323,9 @@ void fn_80745934(unsigned int handle, Words5 *random)
 void fn_80745a58(unsigned int handle, Nonce *nonce)
 {
     Words5 hash;
-
     fn_80745934(handle, &hash);
-    *nonce = *(Nonce *)&hash.w[1];
+    _mem8(&nonce->w[0]) = _mem8(&hash.w[1]);
+    _mem8(&nonce->w[2]) = _mem8(&hash.w[3]);
 }
 
 int fn_80745aa0(unsigned int handle, Session *session, const Received *command)
