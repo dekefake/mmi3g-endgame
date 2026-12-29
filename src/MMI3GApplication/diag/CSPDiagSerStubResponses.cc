@@ -1,0 +1,36 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN18CSPDiagSerResponsenwEj=0x0807e738 _ZN18CSPDiagSerResponseC1ERK10CHBProcessij=0x085f3fd8 */
+#include "CHBStub.h"
+
+struct CSPDiagSerResponsePayload {
+    int m_0;
+    int m_4;
+    int m_8;
+};
+
+class CSPDiagSerResponse : public CHBStubMessage {
+public:
+    CSPDiagSerResponse(const CHBProcess &receiver, int type, unsigned id);
+    void *operator new(unsigned size) throw();
+    CSPDiagSerResponsePayload &payload() { return m_payload; }
+
+private:
+    CSPDiagSerResponsePayload m_payload;
+};
+
+class CSPDiagSerStub : public CHBStub {
+public:
+    void sendResponse0(const int &a, const int &b) __asm__("FUN_085f3114");
+};
+
+void CSPDiagSerStub::sendResponse0(const int &a, const int &b)
+{
+    int client = findClient(0x80000000);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPDiagSerResponse *message = new CSPDiagSerResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        message->payload().m_4 = a;
+        message->payload().m_8 = b;
+        sendResponse(client, message);
+    }
+}
