@@ -8770,6 +8770,8 @@ split src/MMI3GApplication/gps/CShortText.cc
 split src/MMI3GApplication/gps/CDay.cc
 split src/MMI3GApplication/gps/CSentenceReader.cc
 split src/MMI3GApplication/gps/CUbxNavMessages.cc
+split src/MMI3GApplication/gps/CTextEncoding_compare.cc
+split src/MMI3GApplication/gps/unicodeCodes.c
 split src/MMI3GApplication/fuf/CPatBranchNode.cc
 split src/MMI3GApplication/fuf/CPatternRef.cc
 split src/MMI3GApplication/fuf/CConstituentNode.cc
@@ -11132,6 +11134,8 @@ split src/MMI3GApplication/navcore/cdm/CCdmRIM.cc
 split src/MMI3GApplication/navcore/cdm/cdmDirectoryIterator.cc
 split src/MMI3GApplication/navcore/cdm/cdmDiscs.c
 split src/MMI3GApplication/navcore/cdm/cdmFileHandle.c
+split src/MMI3GApplication/navcore/cdm/cdmIteratorAccess.cc
+split src/MMI3GApplication/navcore/cdm/isoHandles.cc
 split src/MMI3GApplication/navcore/dbm/dbmFileScan.cc
 split src/MMI3GApplication/navcore/dbm/checkBlockCrc.cc
 split src/MMI3GApplication/navcore/dbm/isExternalDiscInserted.cc
@@ -12348,6 +12352,11 @@ split src/MMI3GApplication/nav/CScoutExtraLink.cc
 split src/MMI3GApplication/nav/CWhereAmI_directions.cc
 split src/MMI3GApplication/nav/navInstances.cc
 split src/MMI3GApplication/nav/wayListAccess.cc
+split src/MMI3GApplication/nav/CNavExDeviceRouteGuidance_signPost.cc
+split src/MMI3GApplication/nav/CNavExDeviceRoute_responses.cc
+split src/MMI3GApplication/nav/CNavExDeviceTrailManagement_responses.cc
+split src/MMI3GApplication/nav/CNavExDeviceWPNavigation_responses.cc
+split src/MMI3GApplication/nav/navMessageWriting.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
@@ -12362,6 +12371,7 @@ split src/MMI3GApplication/isdb/CISLitArea_accessors.cc
 split src/MMI3GApplication/isdb/CISLitIterator_getRangeText.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool_fillColumns.cc
 split src/MMI3GApplication/navcore/acbs/initializeNobss.c
+split src/MMI3GApplication/navcore/acbs/acbsAccess.c
 split src/MMI3GApplication/thunks/audio.cc
 split src/MMI3GApplication/thunks/browser.cc
 split src/MMI3GApplication/thunks/bt_2.cc
