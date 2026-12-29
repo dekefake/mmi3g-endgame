@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Filter_Impulse(const int *lpc, int impulse, int *out, int count, const int *memory) __asm__("FUN_081177b8");
 
 void Filter_Impulse(const int *lpc, int impulse, int *out, int count, const int *memory)

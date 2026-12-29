@@ -12,8 +12,8 @@ def build(b):
 
     asms = []
     for path in b.sources():
-        flags = b.cflags(path).replace("-gcc=3.4 ", "").replace("-nopad", "")
-        asms.append(("/dev/null", b.compile(path, "cs/%s.s" % b.stem(path), "-fdelayed-branch %s -ffunction-sections "
+        flags = b.cflags(path).replace("-gcc=3.4 ", "")
+        asms.append(("/dev/null", b.compile(path, "cs/%s.s" % b.stem(path), "%s -ffunction-sections "
                                             "-fno-zero-initialized-in-bss" % flags)))
     first, *rest = b.regroup(b.source("objects.txt"), asms, "sh4", "--function-sections")
     fpscr = b.lib1func("set_fpscr", "sh3e")

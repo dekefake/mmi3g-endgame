@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
 int SCLFile_GetIndex(struct SCLFile *file, int **index, int *count) __asm__("FUN_08083654");

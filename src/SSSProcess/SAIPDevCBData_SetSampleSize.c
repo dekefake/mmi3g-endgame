@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
 int SAIPDevCBData_SetSampleSize(struct SAIPDevCBData *d, int v) __asm__("FUN_080f937c");

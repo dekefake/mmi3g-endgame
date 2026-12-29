@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
 const int pitchPeakFilter[35] = {
     98, 0, -154, 0, 321, 0, -635, 0, 1153, 0, -1984, 0, 3409, 0, -6474, 0, 20697, 32768, 20697, 0,
     -6474, 0, 3409, 0, -1984, 0, 1153, 0, -635, 0, 321, 0, -154, 0, 98

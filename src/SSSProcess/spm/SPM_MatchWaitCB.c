@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "callback.h"
 
 int SPM_MatchWaitCB(void *data, struct GCFStruct *msg) __asm__("FUN_0807307c");

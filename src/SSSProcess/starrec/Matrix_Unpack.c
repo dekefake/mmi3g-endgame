@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int Matrix_Unpack(const int *packed, int *matrix, int n) __asm__("FUN_080cc1c4");
 

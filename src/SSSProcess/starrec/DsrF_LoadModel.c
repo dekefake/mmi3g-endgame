@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
 int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");

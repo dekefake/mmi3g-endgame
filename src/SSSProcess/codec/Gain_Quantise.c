@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
 const int gainLogStep[16] = {
     -7239426, -5855432, -4832379, -3949232, -3115807, -2316981, -1536129, -790767,
     -95342, 589812, 1250030, 1912695, 2583746, 3324111, 4203832, 5512433

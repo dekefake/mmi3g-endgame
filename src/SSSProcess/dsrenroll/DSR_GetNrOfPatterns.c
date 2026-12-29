@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
 static inline const char *GetNrOfPatterns(struct SSDsrEnroll *enroll, const char *rulename, int *value)

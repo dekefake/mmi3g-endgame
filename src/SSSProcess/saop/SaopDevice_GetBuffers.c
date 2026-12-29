@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
 int SaopDevice_GetBuffers(struct SaopDevice *dev, short **samples, unsigned int **sizes, unsigned int **marks)

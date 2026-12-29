@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
 int DsrParam_LoadConfig(void *param, void *config) __asm__("FUN_08104c0c");

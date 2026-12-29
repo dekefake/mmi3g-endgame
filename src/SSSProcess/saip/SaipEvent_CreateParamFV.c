@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
 int SaipEvent_CreateParamFV(struct GCFListFV **fv, const char *id, const char *value)

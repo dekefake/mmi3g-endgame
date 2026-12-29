@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spellm.h"
 
 int Spellm_NormalizeText(struct Spellm *spellm, unsigned int **text, unsigned int **tmp)

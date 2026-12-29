@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "acelp.h"
 
 short Lattice_Index(const short *steps, AcelpSearchLattice lattice) __asm__("FUN_08116370");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
 int SaipEventLists_SetSSEEventParams(struct SaipEventLists *lists, struct Saip *saip, struct SaipEvent *event, struct GCFListFV *params)

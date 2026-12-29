@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "segment.h"
 
 void seg_ProcessFrame(struct SegFrame *frame, struct Segmenter *seg) __asm__("FUN_080b2a00");

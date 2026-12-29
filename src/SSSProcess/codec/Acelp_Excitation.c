@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
 const int acelpExp2Series[7] = {0x2d88c6, 0x481860, 2560022, 1031500, 327811, 85635, 18947};
 
 const int acelpPitchGain[16] = {

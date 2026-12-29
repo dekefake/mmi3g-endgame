@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "result.h"
 
 int SPMResult_CompareStrings(struct SPMResultItem **a, struct SPMResultItem **b) __asm__("FUN_080828e4");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
 int GDM_GetBuffers(struct Gdm *g, void **a, void **b) __asm__("FUN_0805141c");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
 enum TagKind { TAG_NONE, TAG_STARREC_PHO, TAG_PHONEME, TAG_BREAK };

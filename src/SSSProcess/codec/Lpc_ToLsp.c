@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int Lsp_Evaluate(int x, const int *poly) __asm__("FUN_08114d70");
 
 int Lsp_Evaluate(int x, const int *poly)

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-regmove */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-regmove */
 #include "starrec.h"
 
 const char *phoneClasses[32] = {

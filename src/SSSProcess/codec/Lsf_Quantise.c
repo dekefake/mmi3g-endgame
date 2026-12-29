@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-unit-at-a-time */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
 #include "acelp.h"
 
 const short lsfAcosSeries[14] = {16383, -13271, -1467, -522, -262, -154, -100, -68, -48, -34, -23, -15, -9, -2};

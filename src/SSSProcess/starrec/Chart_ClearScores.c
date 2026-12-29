@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
 void Chart_ClearEntry(struct Chart *chart, struct ChartEntry *entry) __asm__("FUN_08113a18");

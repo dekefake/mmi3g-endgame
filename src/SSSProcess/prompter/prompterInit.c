@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 struct DecoderDef { const char *name; int init; int deinit; };
 struct Params { const char *name; const char *svc; int f8[3]; struct DecoderDef *decoders; };

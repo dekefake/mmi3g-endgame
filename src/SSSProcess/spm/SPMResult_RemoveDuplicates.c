@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "result.h"
 
 int SPMResultItem_SetDuplicate(struct SPMResultItem *item) __asm__("FUN_080818c4");

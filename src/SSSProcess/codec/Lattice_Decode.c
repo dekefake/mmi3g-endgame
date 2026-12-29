@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "acelp.h"
 
 int Lattice_Decode(const AcelpLattice *lattice, int index, int *out) __asm__("FUN_08111e06");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Acelp_Copy(const int *src, int *dst, int count) __asm__("FUN_081119e4");
 void Acelp_Synthesis(const int *lpc, const int *in, int *out) __asm__("FUN_08111d1c");
 

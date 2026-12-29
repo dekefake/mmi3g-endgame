@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "acelp.h"
 
 void Words_Copy(const int *src, int *dest, int count) __asm__("FUN_0811443c");
