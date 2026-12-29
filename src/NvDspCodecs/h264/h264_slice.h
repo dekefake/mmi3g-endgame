@@ -12,14 +12,16 @@ typedef struct {
     unsigned char unknown_7;
 } PictureId;
 
-typedef struct {
+typedef struct SliceState {
     unsigned char unknown_0[2];
     unsigned short frame_num;
     unsigned short idr_pic_id;
     unsigned char unknown_6[24];
     unsigned char bottom_field_flag;
     unsigned char field_pic_flag;
-    unsigned char unknown_20[1046];
+    unsigned char unknown_20[456];
+    unsigned char frame_type_known;
+    unsigned char unknown_1e9[589];
     unsigned char unknown_436;
     unsigned char unknown_437;
 } SliceState;

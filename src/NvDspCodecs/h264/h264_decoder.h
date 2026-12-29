@@ -27,6 +27,46 @@ typedef struct {
     int frame_num;
 } PictureState;
 
+struct SliceState;
+
+struct BufferPool;
+
+typedef struct {
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
+    unsigned short width;
+    unsigned short height;
+    int display_order;
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+    int unknown_18;
+    unsigned short luma_offset;
+    unsigned short chroma_offset;
+    unsigned char unknown_20[36];
+    int coding_types;
+    unsigned char pic_struct;
+} FrameState;
+
+typedef struct {
+    unsigned unknown_0[3];
+    void *frame_memory;
+    unsigned unknown_10[11];
+} MemoryParams;
+
+typedef struct {
+    int unknown_0[3];
+} Setup5;
+
+typedef struct {
+    int unknown_0[2];
+} Setup7;
+
+typedef struct {
+    int unknown_0[3];
+    unsigned char *planes[3];
+} OutputPlanes;
+
 typedef struct {
     int poc;
     int buf_id;
@@ -48,7 +88,8 @@ struct H264Decoder {
     unsigned char unknown_0[4];
     Bitstream *bits;
     SequenceParameterSet *active_sps;
-    unsigned char unknown_c[8];
+    unsigned char unknown_c[4];
+    struct SliceState *slice;
     PictureParameterSet *pps;
     SequenceParameterSet *sps;
     unsigned char unknown_1c[44];
@@ -63,7 +104,12 @@ struct H264Decoder {
     unsigned char reference_marking_done;
     unsigned char unknown_59[11];
     unsigned char nal_unit_type;
-    unsigned char unknown_65[763];
+    unsigned char unknown_65[147];
+    void *frame_memory;
+    unsigned char unknown_fc[292];
+    struct BufferPool *buffers;
+    FrameState *frame;
+    unsigned char unknown_228[312];
     SeiState *sei;
     unsigned char pic_struct;
     unsigned char unknown_365;
@@ -71,9 +117,12 @@ struct H264Decoder {
     unsigned short display_height;
     unsigned short luma_crop_offset;
     unsigned short chroma_crop_offset;
-    unsigned char unknown_36e[10];
+    unsigned char unknown_36e[2];
+    void *memory_records;
+    unsigned char unknown_374[4];
     void *dma[DMA_CHANNELS];
-    unsigned char unknown_3ec[12];
+    int *error_env;
+    unsigned char unknown_3f0[8];
     PocBufferId *poc_buf_id_map;
     unsigned char unknown_3fc[31];
     unsigned char luma_pad;
@@ -86,6 +135,30 @@ struct H264Decoder {
     NalBuffer *nal;
     unsigned short max_width;
     unsigned short max_height;
+    Setup7 version_info;
+    unsigned char unknown_4a4[40];
+    MemoryParams memory;
+    Setup5 setup5;
+    Setup7 setup7;
+    Setup7 setup9;
+    OutputPlanes output;
+    unsigned char unknown_53c[10];
+    unsigned char mid_frame;
+    unsigned char unknown_547[21];
+    int frame_type;
+    unsigned char unknown_560[12];
+    unsigned char display_from_pool;
+    unsigned char frame_ready;
+    unsigned char unknown_56e[2];
+    FrameState *ready_frame;
+    unsigned char unknown_574[76];
+    unsigned char ready_buf_id;
+    unsigned char unknown_5c1[3];
+    int output_format;
+    int frame_rate;
+    unsigned char unknown_5cc[8];
+    int *stop_flag;
+    unsigned char unknown_5d8[12];
 };
 #endif
 

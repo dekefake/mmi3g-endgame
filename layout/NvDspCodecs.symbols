@@ -1306,6 +1306,7 @@
 808f5098 h264mp_idma2_change_channels
 808f54a0 h264mp_version
 808f5558 h264mp_register_sections
+808f5678 h264mp_split_nal_units
 808f56c4 h264mp_num_alloc
 808f56cc h264mp_moved
 808f56d0 h264mp_init
@@ -1317,6 +1318,7 @@
 808f623c h264mp_alloc
 808f62d0 h264mp_activate
 808f62e0 h264mp_strip_trailing_bits
+808f64e8 fn_808f64e8
 808f6590 h264mp_find_start_code
 808f6b60 h264mp_parse_aud
 808f6bf4 h264mp_nal_stub
@@ -1391,7 +1393,10 @@
 8091cd10 fn_8091cd10
 8091d980 h264bp_init
 8091def0 h264bp_map_frame_type
+8091df40 fn_8091df40
+8091e04c fn_8091e04c
 8091e464 h264bp_is_new_picture
+8091ea68 fn_8091ea68
 8091f2e8 fn_8091f2e8
 8091fa60 h264bp_delete_gap_frm_sliding
 8091fe24 h264bp_sliding_window
@@ -1408,13 +1413,17 @@
 809234d4 h264bp_advance_mb
 80924140 h264bp_abort_decode
 80924a60 h264bp_register_sections
+80924b4c h264bp_split_nal_units
 80924b98 h264bp_free
+80924c68 h264bp_get_frame
 809250e0 h264bp_process
 809251d0 h264bp_control
 80925390 h264bp_alg_control
 80925644 h264bp_alloc
 80926ce0 h264bp_strip_trailing_bits
+80926e84 fn_80926e84
 80926f84 h264bp_find_start_code
+80927014 fn_80927014
 80927480 h264bp_bufapi_num_alloc
 80927488 h264bp_bufapi_init
 809275a0 h264bp_bufapi_moved
