@@ -2003,6 +2003,7 @@
 8098e600 h264bp_cavlc_residual_block
 8098f4e0 h264bp_fill_motion
 8098f570 h264bp_copy_motion_row
+80990000 h264bp_set_neighbour_masks
 80990060 h264bp_next_mb_in_slice_group
 80990160 h264bp_init_deblock_params
 80990200 h264bp_skip_mb
