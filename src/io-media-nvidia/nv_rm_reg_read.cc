@@ -24,9 +24,7 @@ int gt_rm_get(int client, int handle, int op, void *out) __asm__("FUN_0815b5a0")
 int gt_rm_reg_read(gt_rm_dev *d, int a, int b, int c, int addr, int size, unsigned int *value) __asm__("FUN_08227b20");
 int gt_rm_reg_read(gt_rm_dev *d, int a, int b, int c, int addr, int size, unsigned int *value)
 {
-    gt_rm_reg r;
-    register unsigned int z __asm__("r2") = 0;
-    r.value = z;
+    gt_rm_reg r = { 0 };
     r.a = a;
     r.b = b;
     r.addr = addr;

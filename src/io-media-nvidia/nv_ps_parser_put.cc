@@ -154,8 +154,6 @@ int CNvMpegPsParser::GetCount(long long *out)
 int CNvMpegPsParser::Put(int type, int idx, const void *src, unsigned n, int has_pts, long long pts, long long dts,
                          int x, void *p)
 {
-    int pin_d0;
-
     NvPsBuf *b = &bufs[type];
     int r = 0;
     b->busy = 1;
@@ -190,20 +188,18 @@ int CNvMpegPsParser::Put(int type, int idx, const void *src, unsigned n, int has
         r = sink->vt->deliver(sink, b);
         if (__builtin_expect(!NV_SUCCEEDED(r), 0)) {
             b->used -= n;
-            __asm__ volatile ("" : "=r" (pin_d0));
-            __asm__ ("" : : "r" (pin_d0));
-            return r;
-        }
-        b->mem = 0;
-        b->data = 0;
-        b->busy = 0;
-        b->size = 0;
-        b->used = 0;
-        if (cur == b) {
-            cur = 0;
-            cur_data = 0;
-            cur_end = 0;
-            cur_off = 0;
+        } else {
+            b->mem = 0;
+            b->data = 0;
+            b->busy = 0;
+            b->size = 0;
+            b->used = 0;
+            if (cur == b) {
+                cur = 0;
+                cur_data = 0;
+                cur_end = 0;
+                cur_off = 0;
+            }
         }
     } else if (cur == b) {
         cur_data = b->data + b->used;
