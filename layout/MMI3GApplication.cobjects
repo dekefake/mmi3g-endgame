@@ -58,6 +58,7 @@ split src/MMI3GApplication/hb/notifySetterCalls.cc
 split src/MMI3GApplication/hb/assertOwnerSet.cc
 split src/MMI3GApplication/hb/listRefAdd.cc
 split src/MMI3GApplication/hb/hbGuardHelpers.cc
+split src/MMI3GApplication/hb/hbListOwnerDtor.cc
 split src/MMI3GApplication/dms/sqlResultCtors.cc
 split src/MMI3GApplication/hb/stringRecordCopy.cc
 split src/MMI3GApplication/hb/callHelpers.cc
@@ -386,6 +387,7 @@ split src/MMI3GApplication/dvd/CGDriveDevFSM_ctor.cc
 split src/MMI3GApplication/dvd/CGDriveFsmHandler.cc
 split src/MMI3GApplication/dvd/CGDriveIf.cc
 split src/MMI3GApplication/dvd/CGDriveImpl.cc
+split src/MMI3GApplication/dvd/dvdDriveTraceStop.cc
 split src/MMI3GApplication/browser/CHBBrowserVScrollbarAudi.cc
 split src/MMI3GApplication/browser/CBrowserScrollbar_create.cc
 split src/MMI3GApplication/browser/CHBSharedFileManager.cc
@@ -707,6 +709,7 @@ split src/MMI3GApplication/tuner/CTunerStation.cc
 split src/MMI3GApplication/tuner/CTunerEngineeringValues.cc
 split src/MMI3GApplication/tuner/CTVTeletextList.cc
 split src/MMI3GApplication/tuner/CTVHI01Types.cc
+split src/MMI3GApplication/tuner/tunerEventFilter.cc
 split src/MMI3GApplication/tvhi01/CChannelAdapter.cc
 split src/MMI3GApplication/tvhi01/CEpgAdapter.cc
 split src/MMI3GApplication/tvhi01/CFixModeAdapter.cc
@@ -7570,6 +7573,7 @@ split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlHdd_values.cc
 split src/MMI3GApplication/eng/CEngineeringAccessPresCtrlHdd_smart.cc
 split src/MMI3GApplication/diag/CMUSparePartNumberFileReader.cc
 split src/MMI3GApplication/diag/CMUSparePartNumber.cc
+split src/MMI3GApplication/diag/CMUSparePartNumberCtor.cc
 split src/MMI3GApplication/diag/CSelfDiagnosisTriggerPresCtrl.cc
 split src/MMI3GApplication/diag/CDiagnosisLogDevRangesStaticInit.cc
 split src/MMI3GApplication/diag/CPDiagSerialDevicesStaticInit.cc
@@ -7764,6 +7768,7 @@ split src/MMI3GApplication/nav/maneuverFlags.cc
 split src/MMI3GApplication/nav/navCoreLogHelpers.c
 split src/MMI3GApplication/nav/predictedVector.c
 split src/MMI3GApplication/nav/navHelperMethods.cc
+split src/MMI3GApplication/nav/navChunkAndRouteHelpers.cc
 split src/MMI3GApplication/famlo/oslift2_nosib.c
 split src/MMI3GApplication/famlo/oslift2_sib.c
 split src/MMI3GApplication/famr1/fam19_e.cc
@@ -7877,6 +7882,7 @@ split src/MMI3GApplication/fammid/fammid_y.cc
 split src/MMI3GApplication/fammid/fammid_z.cc
 split src/MMI3GApplication/dms/sqlAttachRead.cc
 split src/MMI3GApplication/dms/dmsDispatchHelpers.cc
+split src/MMI3GApplication/dms/sqlTransactionStep.cc
 split src/MMI3GApplication/mme/ripDispatch.cc
 split src/MMI3GApplication/fammid/oslift_nosib.c
 split src/MMI3GApplication/fammid/oslift_nosib_cse.c
@@ -8947,7 +8953,9 @@ split src/MMI3GApplication/famhi2/famhi2_gv.cc
 split src/MMI3GApplication/famhi2/famhi2_ev2.cc
 split src/MMI3GApplication/swdl/CSwdlFileOpen.cc
 split src/MMI3GApplication/swdl/swdlTraceDtor.cc
+split src/MMI3GApplication/swdl/swdlStreamSend.cc
 split src/MMI3GApplication/car/carBitTest.cc
+split src/MMI3GApplication/car/carConfigRead.cc
 split src/MMI3GApplication/famhi2/oslift_nd.c
 split src/MMI3GApplication/famhi2/oslift_nosib.c
 split src/MMI3GApplication/famhi2/oslift_sib.c
