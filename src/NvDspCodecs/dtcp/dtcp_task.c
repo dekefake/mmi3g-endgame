@@ -69,9 +69,9 @@ extern int fn_8074ddec(int instance, int event, int argument, int flag);
 extern int fn_8074e860(int instance, int *table);
 extern int fn_8074e8c0(int instance, AkeSettings *settings);
 extern int fn_8074ea68(int instance, AkeCallbacks *callbacks, int argument, int role);
-extern int fn_8074f180(int instance, Constants *constants, DtcpParams20 *params, KeyCallbacks *callbacks,
+extern int set_device_certificate(int instance, Constants *constants, DtcpParams20 *params, KeyCallbacks *callbacks,
                        OtherConstants *other, unsigned *words);
-extern int fn_8074f288(int instance, DtcpParams88 *params);
+extern int set_revocation_list(int instance, DtcpParams88 *params);
 extern int fn_8097a518(int *flag);
 extern int fn_8097a534(int *flag);
 extern int CLK_getltime(void);
@@ -901,7 +901,7 @@ void dtcp_task(Dtcp *dtcp)
                 dtcp_split_params(message.data, &dtcp->params_88, &dtcp->params_20, dtcp->params_40);
                 dtcp->params_88_first = &dtcp->params_88.bytes[8];
                 dtcp->params_88_second = &dtcp->params_88.bytes[48];
-                if (!(fn_8074f288(0, &dtcp->params_88) && fn_8074f288(1, &dtcp->params_88))) {
+                if (!(set_revocation_list(0, &dtcp->params_88) && set_revocation_list(1, &dtcp->params_88))) {
                     dtcp_reject_message(dtcp, &message);
                     break;
                 }
@@ -915,8 +915,8 @@ void dtcp_task(Dtcp *dtcp)
                     callbacks.random = dtcp_random_byte;
                     callbacks.load = dtcp_load_store;
                     callbacks.store = dtcp_save_store;
-                    if (!(fn_8074f180(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
-                          fn_8074f180(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
+                    if (!(set_device_certificate(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
+                          set_device_certificate(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
                         dtcp_reject_message(dtcp, &message);
                         break;
                     }
@@ -950,8 +950,8 @@ void dtcp_task(Dtcp *dtcp)
                         callbacks.random = dtcp_random_byte;
                         callbacks.load = dtcp_load_store;
                         callbacks.store = dtcp_save_store;
-                        if (!(fn_8074f180(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
-                              fn_8074f180(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
+                        if (!(set_device_certificate(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
+                              set_device_certificate(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
                             dtcp_reject_message(dtcp, &message);
                             break;
                         }
