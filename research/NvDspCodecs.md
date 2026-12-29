@@ -138,6 +138,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   multiplies, an `int` one `mpyli`; an `ext` before a call means a wrong parameter type. `error = f(); return error;` differs from `return f();`.
 - `aac_interface.c` needs `-ms3 -mo`: `-ms3` makes its `switch` linear. Repeating `config->field[i]` instead of a local pointer closed `aac_channel_mask`.
   `*p++ = count++` in a nested `if` gives reloads that a separate `count++` does not. Padding can also depend on the next function in the file.
+- H.264's Baseline and Main decoders share source: score a draft against both images. A field that the image reads twice for one step is `+=` on the struct
+  field, not a local. `dspmatch.py` checks only the first packet of a `.gap` function: its MATCH there means nothing.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -195,6 +197,9 @@ Words that differ of the function's length, best draft:
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
 | `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
 | `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
+| `h264bp_extend_side` | 2 of 210 words: two parallel moves swapped |
+| `h264bp_reconstruct`, `h264bp_store_mbs`, `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, Main `h264mp_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
+| `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
 | `aac_decode_channel_pair`, `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 124 of 129 (a call through `b5`, not `a3`), 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
 | `aac_clear_side_info` | only loop padding, probably needs 0x80943f80 in the same file |
@@ -210,6 +215,9 @@ Words that differ of the function's length, best draft:
 | WMA Pro 0x809e3c48, 0x8001b584, 0x800182a0, 0x8001834c, 0x80012c20, 0x800184c0, 0x809e37a0 | 15 to 25 words: registers |
 | WMA Pro 0x80015bb4, 0x809e1a60 | the compiler regroups the 32x32 multiply |
 | WMA Pro 0x800107ec, 0x80015184, 0x80018bdc | need `fn_807d5be0`, `wmapro_control` (0x80014fa0, 169 words off) and 0x80018400 (55) in the same file first |
+
+H.264 Baseline's kernels at 0x8092e5e0-0x8092fac0, 0x80930ae0-0x80931e20 and 0x80932f80-0x80934e00 (about 18,000 bytes) stay assembly: they put the loop branch and
+the return branch in one packet, make constants in multiplier slots and store below the stack pointer without a frame, which the compiler never did. Not tried: `.sa`.
 
 `fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
 
