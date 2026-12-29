@@ -36,17 +36,32 @@ int xacGetVectorGroup(int vector) __asm__("FUN_08ea44f4");
 int xacGetGroupId(int group) __asm__("FUN_08ea4988");
 int xacGetNumber(int area) __asm__("FUN_082827ec");
 
-short xacGetAreaInfo(int index, SXacAreaInfo *info)
+static inline int readAreaEntry(char *data, int index, int count, SXacAreaInfo *info)
 {
     short i;
+    for (i = 0; i < index; i++) {
+        if (data[0] != 'L' || data[1] != 'D')
+            return -1;
+        data += XAC_SIZE(data + 2);
+    }
+    if (data[0] != 'L' || data[1] != 'D')
+        return -1;
+    info->m_id = XAC_SIZE(data + 4);
+    info->m_area = xacReadLong(data + 8);
+    info->m_count = count;
+    info->m_kind = (unsigned char)data[6];
+    info->m_isMain = data[7] & 1;
+    info->m_group = ((unsigned char)data[7] >> 1) & 3;
+    return 0;
+}
+
+static int getAreaInfo(int index, SXacAreaInfo *info)
+{
     int mark, version, count;
     unsigned area;
     char *data = 0;
-    int result;
-    if (!info) {
-        result = -1;
-        goto done;
-    }
+    if (!info)
+        return -1;
     info->m_id = 0;
     info->m_kind = -1;
     info->m_area = 0x3ffff;
@@ -55,68 +70,60 @@ short xacGetAreaInfo(int index, SXacAreaInfo *info)
     info->m_group = 0;
     xacLock(g_areaMutex);
     mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_beginCheck);
-        goto failed;
-    }
-    data = xacGetAreaGroupChunk();
-    if (!data)
-        goto failed;
-    version = XAC_SHORT(data + 20);
-    if ((unsigned short)(version - 1) > 3)
-        goto failed;
-    count = XAC_SHORT(data + 32);
-    if (index < 0 || index >= count)
-        goto failed;
-    data += xacReadLong(data + 28);
-    if (version == 1) {
-        data += index * 8;
-        info->m_id = XAC_SIZE(data);
-        info->m_area = xacReadLong(data + 4);
-        info->m_count = count;
-        info->m_kind = XAC_SHORT(data + 2);
-        if ((unsigned)(info->m_id - 18) < 2)
-            info->m_isMain = 0;
-        else
-            info->m_isMain = version;
-    } else if (version == 2) {
-        data += index * 8;
-        info->m_id = XAC_SIZE(data);
-        info->m_area = xacReadLong(data + 4);
-        info->m_count = count;
-        info->m_kind = (unsigned char)data[2];
-        info->m_isMain = data[3] & 1;
-    } else if ((unsigned short)(version - 3) <= 2) {
-        for (i = 0; i < index; i++) {
-            if (data[0] != 'L' || data[1] != 'D')
-                goto failed;
-            data += XAC_SIZE(data + 2);
+    do {
+        if (mark < 0) {
+            xacTrace(s_beginCheck);
+            break;
         }
-        if (data[0] != 'L' || data[1] != 'D')
-            goto failed;
-        info->m_id = XAC_SIZE(data + 4);
-        info->m_area = xacReadLong(data + 8);
-        info->m_count = count;
-        info->m_kind = (unsigned char)data[6];
-        info->m_isMain = data[7] & 1;
-        info->m_group = ((unsigned char)data[7] >> 1) & 3;
-    } else {
-        goto failed;
-    }
-    area = info->m_area & 0x3ffff;
-    info->m_area = (info->m_kind & 0x3ff) << 18 | area;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_endCheck);
-        goto failed;
-    }
-    xacUnlock(g_areaMutex, 667);
-    result = 0;
-    goto done;
-failed:
+        data = xacGetAreaGroupChunk();
+        if (!data)
+            break;
+        version = XAC_SHORT(data + 20);
+        if ((unsigned short)(version - 1) > 3)
+            break;
+        count = XAC_SHORT(data + 32);
+        if (index < 0 || index >= count)
+            break;
+        data += xacReadLong(data + 28);
+        if (version == 1) {
+            data += index * 8;
+            info->m_id = XAC_SIZE(data);
+            info->m_area = xacReadLong(data + 4);
+            info->m_count = count;
+            info->m_kind = XAC_SHORT(data + 2);
+            if ((unsigned)(info->m_id - 18) < 2)
+                info->m_isMain = 0;
+            else
+                info->m_isMain = version;
+        } else if (version == 2) {
+            data += index * 8;
+            info->m_id = XAC_SIZE(data);
+            info->m_area = xacReadLong(data + 4);
+            info->m_count = count;
+            info->m_kind = (unsigned char)data[2];
+            info->m_isMain = data[3] & 1;
+        } else if ((unsigned short)(version - 3) <= 2) {
+            if (readAreaEntry(data, index, count, info))
+                break;
+        } else {
+            break;
+        }
+        area = info->m_area & 0x3ffff;
+        info->m_area = (info->m_kind & 0x3ff) << 18 | area;
+        if (mark != xacCheckMark()) {
+            xacTrace(s_endCheck);
+            break;
+        }
+        xacUnlock(g_areaMutex, 667);
+        return 0;
+    } while (0);
     xacUnlock(g_areaMutex, 672);
-    result = -1;
-done:
-    return result;
+    return -1;
+}
+
+short xacGetAreaInfo(int index, SXacAreaInfo *info)
+{
+    return getAreaInfo(index, info);
 }
 
 int xacGetAreaId(int area)
