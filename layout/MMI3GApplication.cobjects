@@ -8991,6 +8991,10 @@ split src/MMI3GApplication/swdl/swdlStreamSend.cc
 split src/MMI3GApplication/car/carBitTest.cc
 split src/MMI3GApplication/car/carConfigRead.cc
 split src/MMI3GApplication/famhi2/oslift_nd.c
+split src/MMI3GApplication/netfront/shell_callbacks.c
+split src/MMI3GApplication/netfront/download_adapter.c
+split src/MMI3GApplication/netfront/control_props.c
+split src/MMI3GApplication/netfront/widget_skin.c
 split src/MMI3GApplication/famhi2/oslift_nosib.c
 split src/MMI3GApplication/swdl/swdlDisplayHelpers.cc
 split src/MMI3GApplication/car/diagSetters5.cc
