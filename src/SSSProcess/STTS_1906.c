@@ -1,13 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "stts/stts.h"
 
-int STTS_1906(int a0, int a1) __asm__("FUN_080dd196");
+int STTS_CheckHandle(void *handle, struct Stts *stts) __asm__("FUN_080dd196");
 
-int STTS_1906(int a0, int a1)
+int STTS_CheckHandle(void *handle, struct Stts *stts)
 {
-    int t1, t2, t4;
-    t4 = 0;
-    if (a1 == 0 || (t1 = F(a1, 0, int)) != a0 || (t2 = F((1028 + t1), 0, int)) != 193 || F(a1, 4, int) != t2)
-        t4 = 3;
-    return t4;
+    struct SttsEngine *engine = handle;
+    int ret = 0;
+
+    if (stts == 0 || (struct SttsEngine *)stts->f0[0] != engine
+        || engine->magic != 193 || stts->f0[1] != 193)
+        ret = 3;
+    return ret;
 }

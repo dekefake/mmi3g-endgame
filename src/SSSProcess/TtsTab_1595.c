@@ -1,20 +1,20 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/segment.h"
 
-void TtsTab_1595(int a0, int a1) __asm__("FUN_080b26e8");
+void seg_SetF56(struct Segmenter *seg, int value) __asm__("FUN_080b26e8");
 
-void TtsTab_1595(int a0, int a1)
+void seg_SetF56(struct Segmenter *seg, int value)
 {
-    if (a0 == 0)
+    if (seg == 0)
         return;
-    F(a0, 56, int) = a1;
+    seg->f56[0] = value;
 }
 
-void TtsTab_1596(int a0, int a1) __asm__("FUN_080b26fc");
+void seg_SetF160(struct Segmenter *seg, int value) __asm__("FUN_080b26fc");
 
-void TtsTab_1596(int a0, int a1)
+void seg_SetF160(struct Segmenter *seg, int value)
 {
-    if (a0 == 0)
+    if (seg == 0)
         return;
-    F(a0, 160, int) = a1;
+    seg->f160 = value;
 }

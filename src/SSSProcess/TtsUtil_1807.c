@@ -1,25 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spellm/spellm.h"
 
-int internStarRec_PAL_free();
-int internStarRec_PAL_malloc();
-int FUN_080cd5e4();
+void *Spellm_Alloc(void *opaque, unsigned int num, unsigned int size) __asm__("FUN_080cd678");
 
-int TtsUtil_1807(int a0, int a1, int a2) __asm__("FUN_080cd678");
-
-int TtsUtil_1807(int a0, int a1, int a2)
+void *Spellm_Alloc(void *opaque, unsigned int num, unsigned int size)
 {
-    int t1, t3;
-    t1 = (a1 * a2);
-    t3 = internStarRec_PAL_malloc((a1 * a2));
-    if (t3 != 0)
-        FUN_080cd5e4(t3, 0, t1);
-    return t3;
+    unsigned int total = num * size;
+    void *p = internStarRec_PAL_malloc(total);
+
+    if (p != 0)
+        Tts_Fill(p, 0, total);
+    return p;
 }
 
-void TtsUtil_1808(int a0, int a1) __asm__("FUN_080cd6b4");
+void Spellm_FreeBlock(void *opaque, void *p) __asm__("FUN_080cd6b4");
 
-void TtsUtil_1808(int a0, int a1)
+void Spellm_FreeBlock(void *opaque, void *p)
 {
-    internStarRec_PAL_free(a1);
+    internStarRec_PAL_free(p);
 }

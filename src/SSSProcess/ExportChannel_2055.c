@@ -1,18 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmdb/gdmdb.h"
 
-int FUN_080e5abc();
+int GdmDb_ReadCallTable(struct GdmDb *db, void *bs) __asm__("FUN_080e5abc");
 
-int ExportChannel_2055(int a0, int a1) __asm__("FUN_080e5d38");
+int GdmDb_Read5d38(struct GdmDb *db, void *bs) __asm__("FUN_080e5d38");
 
-int ExportChannel_2055(int a0, int a1)
+int GdmDb_Read5d38(struct GdmDb *db, void *bs)
 {
-    int t1, t2;
-    t1 = FUN_080e5abc(a0, a1);
-    if (t1 == 15) {
-        t2 = 13;
-        return t2;
-    }
-    t2 = t1;
-    return t2;
+    int ret = GdmDb_ReadCallTable(db, bs);
+
+    if (ret == 15)
+        return 13;
+    return ret;
 }

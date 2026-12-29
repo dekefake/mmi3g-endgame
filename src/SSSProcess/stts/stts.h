@@ -251,6 +251,21 @@ struct ChanRef {
     struct Chan *chan;
 };
 
+struct SttsMap {
+    int count;
+    char **keys;
+    char **values;
+    char *text;
+};
+
+struct ExportOps {
+    int (*close)(struct ExportOps *ops);
+    int (*connect)(struct ExportOps *ops);
+    int (*send)(struct ChanRef *ref, void *msg);
+    int (*disconnect)(struct ExportOps *ops);
+    struct Chan *chan;
+};
+
 struct ChanCallback {
     int f0[2];
     void *arg;

@@ -1,25 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "codec/acelp.h"
 
-int FUN_08112754();
+AcelpEncoderStream *Acelp_CreateEncoder(void) __asm__("FUN_08112754");
 extern const short encoderLsf0[512], encoderLsf1[512], encoderLsf2[512];
 
-int TtsUtil_1875(void) __asm__("FUN_080db1d0");
+AcelpEncoderStream *Wbe11Stream_Create(void) __asm__("FUN_080db1d0");
 
-int TtsUtil_1875(void)
+AcelpEncoderStream *Wbe11Stream_Create(void)
 {
-    int t1, t2, t3;
-    t1 = FUN_08112754();
-    if (t1 == 0) {
-        t3 = 0;
-        return t3;
-    }
-    t2 = F(t1, 8, int);
-    F(F(t1, 8, int), 1404, int) = 0;
-    F(t2, 17172, int) = 0;
-    F(t2, 17156, int) = (int)encoderLsf0;
-    F(t2, 17160, int) = (int)encoderLsf1;
-    F(t2, 17164, int) = (int)encoderLsf2;
-    t3 = t1;
-    return t3;
+    AcelpEncoderStream *stream = Acelp_CreateEncoder();
+    AcelpEncoder *state;
+
+    if (stream == 0)
+        return 0;
+    state = stream->state;
+    state->shift = 0;
+    state->level = 0;
+    state->lsfTable[0] = encoderLsf0;
+    state->lsfTable[1] = encoderLsf1;
+    state->lsfTable[2] = encoderLsf2;
+    return stream;
 }

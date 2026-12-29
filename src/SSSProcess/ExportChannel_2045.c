@@ -1,36 +1,24 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int stringpool_add_no_copy();
-int StarRec_BStrStrLen();
-int StarRec_BStrReadString8();
+char *stringpool_add_no_copy(void *strings, int len);
+int StarRec_BStrStrLen(void *bs, int *len);
+int StarRec_BStrReadString8(void *bs, char *str);
 
-int ExportChannel_2045(int a0, int a1) __asm__("FUN_080e4df8");
+const char *GdmDb_ReadString(void *strings, void *bs) __asm__("FUN_080e4df8");
 
-int ExportChannel_2045(int a0, int a1)
+const char *GdmDb_ReadString(void *strings, void *bs)
 {
-    int fr[1];
-    int t3, t4, t5, t6, t8;
-    F((int)fr, 0, int) = -1;
-    if (a0 == 0 || a1 == 0) {
-        t8 = 0;
-        return t8;
-    }
-    t3 = StarRec_BStrStrLen(a1, (int)fr);
-    if (t3 != 0 || (t4 = F((int)fr, 0, int)) < 0) {
-        t8 = 0;
-        return t8;
-    }
-    t5 = stringpool_add_no_copy(a0, t4);
-    if (t5 == 0) {
-        t8 = 0;
-        return t8;
-    }
-    t6 = StarRec_BStrReadString8(a1, t5);
-    if (t6 != 0) {
-        t8 = 0;
-        return t8;
-    }
-    t8 = t5;
-    return t8;
+    int len = -1;
+    char *str;
+
+    if (strings == 0 || bs == 0)
+        return 0;
+    if (StarRec_BStrStrLen(bs, &len) != 0 || len < 0)
+        return 0;
+    str = stringpool_add_no_copy(strings, len);
+    if (str == 0)
+        return 0;
+    if (StarRec_BStrReadString8(bs, str) != 0)
+        return 0;
+    return str;
 }

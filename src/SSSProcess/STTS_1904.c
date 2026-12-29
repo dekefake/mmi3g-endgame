@@ -1,20 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "stts/stts.h"
 
-int StarRec_PAL_fclose();
-int StarRec_PAL_fopen();
+int STTS_CheckName(const char *name) __asm__("FUN_080dd154");
 
-int STTS_1904(int a0) __asm__("FUN_080dd154");
-
-int STTS_1904(int a0)
+int STTS_CheckName(const char *name)
 {
-    int t1, t4;
-    t1 = StarRec_PAL_fopen(a0, "r");
-    if (t1 == 0) {
-        t4 = 7;
-        return t4;
-    }
-    StarRec_PAL_fclose(t1);
-    t4 = 0;
-    return t4;
+    void *file = StarRec_PAL_fopen(name, "r");
+
+    if (file == 0)
+        return 7;
+    StarRec_PAL_fclose(file);
+    return 0;
 }
