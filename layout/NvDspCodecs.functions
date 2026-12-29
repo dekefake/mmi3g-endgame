@@ -480,6 +480,32 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+80936e60 8 src/NvDspCodecs/cal/cal.c .text=_cal_event 4.32 -o2 -ml3
+80936e68 20 src/NvDspCodecs/cal/cal.c .text=_cal_output_done 4.32 -o2 -ml3
+80936e88 4c src/NvDspCodecs/cal/cal.c .text=_cal_input_done 4.32 -o2 -ml3
+80936ed4 4 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_change_channels 4.32 -o2 -ml3
+80936ed8 14 src/NvDspCodecs/cal/cal.c .text=_cal_chroma_format 4.32 -o2 -ml3
+80936eec 88 src/NvDspCodecs/cal/cal.c .gap=_cal_extended_error 4.32 -o2 -ml3
+80936f74 8 src/NvDspCodecs/cal/cal.c .text=_cal_num_alloc 4.32 -o2 -ml3
+80936f7c 4 src/NvDspCodecs/cal/cal.c .text=_cal_moved 4.32 -o2 -ml3
+80936f80 10c src/NvDspCodecs/cal/cal.c .text=_cal_state_init 4.32 -o2 -ml3
+8093708c 10 src/NvDspCodecs/cal/cal.c .text=_cal_yuv_format 4.32 -o2 -ml3
+8093709c 8 src/NvDspCodecs/cal/cal.c .text=_cal_alg_control 4.32 -o2 -ml3
+809370a4 3c src/NvDspCodecs/cal/cal.c .text=_cal_activate 4.32 -o2 -ml3
+809370e0 3b0 src/NvDspCodecs/cal/cal.c .gap=_cal_alloc 4.32 -o2 -ml3
+80937490 38 src/NvDspCodecs/cal/cal.c .text=_cal_deactivate 4.32 -o2 -ml3
+809374c8 15c src/NvDspCodecs/cal/cal.c .text=_cal_free_buffers 4.32 -o2 -ml3
+80937624 2d4 src/NvDspCodecs/cal/cal.c .gap=_cal_free 4.32 -o2 -ml3
+809378f8 4f4 src/NvDspCodecs/cal/cal.c .gap=_cal_set_ports 4.32 -o2 -ml3
+80937dec 198 src/NvDspCodecs/cal/cal.c .text=_cal_use_buffers 4.32 -o2 -ml3
+80937f84 2fc src/NvDspCodecs/cal/cal.c .gap=_cal_init 4.32 -o2 -ml3
+80938280 6f4 src/NvDspCodecs/cal/cal.c .gap=_cal_process 4.32 -o2 -ml3
+80938974 368 src/NvDspCodecs/cal/cal.c .gap=_cal_control 4.32 -o2 -ml3
+80938cdc 38 src/NvDspCodecs/cal/cal.c .text=_cal_set_functions 4.32 -o2 -ml3
+80938d14 4c src/NvDspCodecs/cal/cal.c .text=_cal_version 4.32 -o2 -ml3
+80938d60 44 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channel_count 4.32 -o2 -ml3
+80938da4 38 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channels 4.32 -o2 -ml3
+80938ddc 90 src/NvDspCodecs/cal/cal.c .gap=_cal_idma2_init 4.32 -o2 -ml3
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
@@ -505,6 +531,16 @@
 809c2840 8 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_num_alloc 4.32 -o3 -ml3
 809c2a4c 7c src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_alloc 4.32 -o3 -ml3
 809c2ac8 50 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_free 4.32 -o3 -ml3
+809d2000 78 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_queue 4.32 -o2 -mt -ml3
+809d2078 68 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_reset 4.32 -o2 -mt -ml3
+809d20e0 80 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_release 4.32 -o2 -mt -ml3
+809d2160 70 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_init 4.32 -o2 -mt -ml3
+809d21d0 c src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_queued_count 4.32 -o2 -mt -ml3
+809d21dc ac src/NvDspCodecs/cal/frame_pool.c .gap=_frame_pool_find_free 4.32 -o2 -mt -ml3
+809d2288 ec src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_next_shown 4.32 -o2 -mt -ml3
+809d2374 4c src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_next_queued 4.32 -o2 -mt -ml3
+809d23c0 40 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_add_reference 4.32 -o2 -mt -ml3
+809d2400 64 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_state 4.32 -o2 -mt -ml3
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
 809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
