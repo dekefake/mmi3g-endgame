@@ -1537,7 +1537,7 @@ void GyroKalman::UpdateBias(short temp)
                 m(this, k->mBias, k->mP[0][0], 1);
             } else {
                 mBias = k->mBias;
-                register int one __asm__ ("r9") = 1;
+                int one = 1;
                 mBiasUsed = one;
             }
         }

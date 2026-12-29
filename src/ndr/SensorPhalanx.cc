@@ -1081,7 +1081,7 @@ void CSensorPhalanx::SetGps2(GpsData *g)
 void CSensorPhalanx::SetWheel(WheelIn *d)
 {
     if (gSenCfg.mOdo != 0) {
-        register char *b __asm__("r0") = (char *)this + 0xfbc;
+        char *b = (char *)this + 0xfbc;
         register unsigned short *pt __asm__("r4") = &mTick;
         *(unsigned int *)(b + 12) += (unsigned short)(d->time - *pt);
         *pt = d->time;
