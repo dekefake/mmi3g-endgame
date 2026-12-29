@@ -1,4 +1,4 @@
-#include "bn.h"
+#include "dtcp_core.h"
 
 #define mul64(l, h, bl, bh) \
     { \
@@ -334,4 +334,190 @@ BN_ULONG bn_add_words_in_place(BN_ULONG *r, const BN_ULONG *a, int n)
         r[i] = l;
     }
     return c;
+}
+
+Session *find_session(unsigned int handle, int id)
+{
+    int i;
+    Session *session = 0;
+
+    for (i = 0; i < SESSIONS; i++) {
+        if (sessions[handle][i].id == id) {
+            session = sessions[handle] + i;
+            break;
+        }
+    }
+    return session;
+}
+
+int BN_ucmp(const BIGNUM *a, const BIGNUM *b)
+{
+    int i;
+    BN_ULONG t1, t2, *ap, *bp;
+
+    i = a->top - b->top;
+    if (i != 0) return i;
+    ap = a->d;
+    bp = b->d;
+    for (i = a->top - 1; i >= 0; i--) {
+        t1 = ap[i];
+        t2 = bp[i];
+        if (t1 != t2) return t1 > t2 ? 1 : -1;
+    }
+    return 0;
+}
+
+void BN_usub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b)
+{
+    int max, min;
+    register BN_ULONG t1, t2, *ap, *bp, *rp;
+    int i, carry;
+
+    max = a->top;
+    min = b->top;
+    ap = a->d;
+    bp = b->d;
+    rp = r->d;
+
+    carry = 0;
+    for (i = 0; i < min; i++) {
+        t1 = *(ap++);
+        t2 = *(bp++);
+        if (carry) {
+            carry = (t1 <= t2);
+            t1 = (t1 - t2 - 1) & BN_MASK2;
+        } else {
+            carry = (t1 < t2);
+            t1 = (t1 - t2) & BN_MASK2;
+        }
+        *(rp++) = t1 & BN_MASK2;
+    }
+    if (carry) {
+        while (i < max) {
+            i++;
+            t1 = *(ap++);
+            t2 = (t1 - 1) & BN_MASK2;
+            *(rp++) = t2;
+            if (t1 > t2) break;
+        }
+    }
+    if (rp != ap)
+        for (; i < max; i++)
+            *(rp++) = *(ap++);
+    r->top = max;
+    r->neg = 0;
+    bn_fix_top(r);
+}
+
+void BN_uadd(BIGNUM *r, const BIGNUM *a, const BIGNUM *b)
+{
+    register int i;
+    int max, min;
+    BN_ULONG *ap, *bp, *rp, carry, t1;
+    const BIGNUM *tmp;
+
+    if (a->top < b->top) {
+        tmp = a;
+        a = b;
+        b = tmp;
+    }
+    max = a->top;
+    min = b->top;
+    r->top = max;
+    ap = a->d;
+    bp = b->d;
+    rp = r->d;
+    carry = 0;
+
+    carry = bn_add_words(rp, ap, bp, min);
+    rp += min;
+    ap += min;
+    bp += min;
+    i = min;
+    if (carry) {
+        while (i < max) {
+            i++;
+            t1 = *(ap++);
+            if ((*(rp++) = (t1 + 1) & BN_MASK2) >= t1) {
+                carry = 0;
+                break;
+            }
+        }
+        if ((i >= max) && carry) {
+            *(rp++) = 1;
+            r->top++;
+        }
+    }
+    if (rp != ap) {
+        for (; i < max; i++)
+            *(rp++) = *(ap++);
+    }
+    r->neg = 0;
+}
+
+void BN_sub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b)
+{
+    int add = 0, neg = 0;
+    const BIGNUM *tmp;
+
+    if (a->neg) {
+        if (b->neg) {
+            tmp = a;
+            a = b;
+            b = tmp;
+        } else {
+            add = 1;
+            neg = 1;
+        }
+    } else {
+        if (b->neg) {
+            add = 1;
+            neg = 0;
+        }
+    }
+    if (add) {
+        BN_uadd(r, a, b);
+        r->neg = neg;
+        return;
+    }
+    if (BN_ucmp(a, b) < 0) {
+        BN_usub(r, b, a);
+        r->neg = 1;
+    } else {
+        BN_usub(r, a, b);
+        r->neg = 0;
+    }
+}
+
+void BN_add(BIGNUM *r, const BIGNUM *a, const BIGNUM *b)
+{
+    const BIGNUM *tmp;
+    int a_neg = a->neg;
+
+    if (a_neg ^ b->neg) {
+        if (a_neg) {
+            tmp = a;
+            a = b;
+            b = tmp;
+        }
+        if (BN_ucmp(a, b) < 0) {
+            BN_usub(r, b, a);
+            r->neg = 1;
+        } else {
+            BN_usub(r, a, b);
+            r->neg = 0;
+        }
+        return;
+    }
+    BN_uadd(r, a, b);
+    if (a_neg)
+        r->neg = 1;
+    else
+        r->neg = 0;
+}
+
+int fn_8073b628(int handle, Exchange *exchange)
+{
+    fn_80746d44(handle, exchange->timers[0], exchange);
+    return 8;
 }

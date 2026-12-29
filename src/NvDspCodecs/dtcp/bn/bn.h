@@ -10,6 +10,18 @@ typedef struct {
     int neg;
 } BIGNUM;
 
+#define BN_CTX_NUM 32
+#define BN_CTX_NUM_POS 12
+
+typedef struct {
+    int tos;
+    BIGNUM bn[BN_CTX_NUM];
+    int flags;
+    int depth;
+    int pos[BN_CTX_NUM_POS];
+    int too_many;
+} BN_CTX;
+
 #define BN_BITS2 32
 #define BN_BITS4 16
 #define BN_MASK2 0xffffffff
@@ -20,6 +32,13 @@ typedef struct {
 #define LBITS(a) ((a) & BN_MASK2l)
 #define HBITS(a) (((a) >> BN_BITS4) & BN_MASK2l)
 #define L2HBITS(a) (((a) << BN_BITS4) & BN_MASK2)
+
+#define bn_fix_top(a) \
+    { \
+        BN_ULONG *ftl; \
+        for (ftl = &((a)->d[(a)->top - 1]); (a)->top > 0; (a)->top--) \
+            if (*(ftl--)) break; \
+    }
 
 extern BN_ULONG bn_sub_words(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n);
 extern void bn_sqr_words(BN_ULONG *r, const BN_ULONG *a, int n);
@@ -32,5 +51,25 @@ extern int BN_num_bits_word(BN_ULONG l);
 extern BN_ULONG bn_div_words(BN_ULONG h, BN_ULONG l, BN_ULONG d);
 extern int bn_cmp_words(const BN_ULONG *a, const BN_ULONG *b, int n);
 extern BN_ULONG bn_add_words_in_place(BN_ULONG *r, const BN_ULONG *a, int n);
+extern int BN_ucmp(const BIGNUM *a, const BIGNUM *b);
+extern void BN_usub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
+extern void BN_uadd(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
+extern void BN_sub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
+extern void BN_add(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
+extern void BN_CTX_start(BN_CTX *ctx);
+extern BIGNUM *BN_CTX_get(int handle, BN_CTX *ctx);
+extern int BN_CTX_get_pair(int handle, BIGNUM **pair, BN_CTX *ctx);
+extern void BN_CTX_end(BN_CTX *ctx);
+extern BIGNUM *BN_bin2bn(const unsigned char *s, int len, BIGNUM *ret);
+extern void bn_from_words_5(const BN_ULONG *w, BIGNUM *r);
+extern void BN_zero(BIGNUM *a);
+extern void BN_set_word(BIGNUM *a, BN_ULONG w);
+extern void BN_copy(BIGNUM *a, const BIGNUM *b);
+extern int BN_cmp(const BIGNUM *a, const BIGNUM *b);
+extern int BN_num_bits(const BIGNUM *a);
+extern void BN_init(BIGNUM *a);
+extern void BN_usub_in_place(BIGNUM *r, const BIGNUM *b);
+extern void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n);
+extern void BN_rshift_in_place(BIGNUM *r, unsigned int n);
 
 #endif
