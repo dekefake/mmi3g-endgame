@@ -1,7 +1,19 @@
 # address size source section flags
+8000b7f8 80 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_clear_tail 4.32 -o2 -ml3 -mt
+8000b878 90 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000b878 4.32 -o2 -ml3 -mt
+8000bbc4 154 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_map_bands 4.32 -o2 -ml3 -mt
+8000da88 10 src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_16 4.32 -o2 -ml3 -mt
+8000de58 34 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000de58 4.32 -o2 -ml3 -mt
+8000e368 c4 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000e368 4.32 -o2 -ml3 -mt
+80010760 8c src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_step_size 4.32 -o2 -ml3 -mt
+80011c24 94 src/NvDspCodecs/wmapro/wmapro_math.c .text:_wmapro_bit_length 4.32 -o2 -ml3 -mt
+80012ce4 c0 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80012ce4 4.32 -o2 -ml3 -mt
 800140f4 a4 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_start 4.32 -o2 -ml3 -mt
 80014198 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_reset 4.32 -o2 -ml3 -mt
 800142ac 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_packet_remains 4.32 -o2 -ml3 -mt
+80015648 3c src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_tile_overlap 4.32 -o2 -ml3 -mt
+80015684 8 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80015684 4.32 -o2 -ml3 -mt
+8001568c bc src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_set_value_bits 4.32 -o2 -ml3 -mt
 80015c00 2ec src/NvDspCodecs/wmapro/wmapro_util.c .text 4.32 -o2 -ml3 -mt
 800161a0 13c src/NvDspCodecs/wmapro/wmapro_scale.c .text 4.32 -o2 -ml3 -mt
 80016400 48 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_free 4.32 -o2 -ml3 -mt
@@ -12,6 +24,16 @@
 800164e0 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_800164e0 4.32 -o2 -ml3 -mt
 80016500 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016500 4.32 -o2 -ml3 -mt
 80016520 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016520 4.32 -o2 -ml3 -mt
+80016540 30 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_24 4.32 -o2 -ml3 -mt
+80016570 2c src/NvDspCodecs/wmapro/wmapro_samples.c .text=_wmapro_put_sample_20 4.32 -o2 -ml3 -mt
+8001659c 18 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_16 4.32 -o2 -ml3 -mt
+800165b4 f8 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_any 4.32 -o2 -ml3 -mt
+800166ac 1c0 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_reset_channels 4.32 -o2 -ml3 -mt
+8001686c 84 src/NvDspCodecs/wmapro/wmapro_samples.c .text=_wmapro_select_sample_format 4.32 -o2 -ml3 -mt
+800168f0 70 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_fn_800168f0 4.32 -o2 -ml3 -mt
+80016da8 80 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80016da8 4.32 -o2 -ml3 -mt
+80017cb8 1c src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_24 4.32 -o2 -ml3 -mt
+80017cd4 20 src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_20 4.32 -o2 -ml3 -mt
 8001b5ec 20 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_alloc 4.32 -o2 -ml3 -mt
 8001b60c 9c src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_check_memory 4.32 -o2 -ml3 -mt
 8001b7dc c4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_get_version 4.32 -o2 -ml3 -mt
