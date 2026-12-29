@@ -143,10 +143,12 @@
 807a723c codec_slot_lookup
 807a72a4 codec_init_by_type
 807a7580 codec_exit_by_type
+807a7964 ac3dec_channel_layout
 807a7acc ac3dec_create
 807a7c34 ac3dec_setup
 807a8100 ac3dec_process
 807a8e24 ac3dec_delete
+807a8fcc ac3dec_swap_bytes
 807a90a4 ac3dec_exit
 807a9104 ac3dec_init
 807aaa80 testdec_init

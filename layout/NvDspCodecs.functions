@@ -2,6 +2,9 @@
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
 807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
+807a7964 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_channel_layout --symdebug:none -o3
+807a8fcc d8 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_swap_bytes --symdebug:none -o3
+807a90a4 60 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_exit --symdebug:none -o3
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807b0620 1638 src/NvDspCodecs/wrappers/h264bpdec.c .text
@@ -36,3 +39,4 @@
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o3
