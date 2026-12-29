@@ -218,7 +218,7 @@ extern int memcmp(const void *a, const void *b, unsigned size);
 extern void nv_cache_wbinv(void *address, U32 size);
 
 extern void md5_init(Md5Context *md5);
-extern void md5_update(Md5Context *md5, const void *data, U32 size);
+extern void md5_update(Md5Context *md5, const void *data, int size);
 extern void md5_final(Md5Context *md5, U8 *digest);
 
 extern void heartbeat_watch(U32 stream_id);

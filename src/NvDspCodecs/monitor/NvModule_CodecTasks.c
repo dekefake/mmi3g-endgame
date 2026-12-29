@@ -195,7 +195,7 @@ void codec_fetch_bitstream(Codec *codec, int wanted)
     if (sizeof(header) != PACKET_HEADER_SIZE)
         return;
     space = codec->buffer + codec->buffer_size - (codec->read + codec->bytes_left);
-    wanted = wanted > space ? space : wanted;
+    wanted = space < wanted ? space : wanted;
 
     while (total < wanted) {
         if (codec->packet_left == 0) {
@@ -211,7 +211,7 @@ void codec_fetch_bitstream(Codec *codec, int wanted)
             type = codec->packet_type;
             left = codec->packet_left;
         }
-        size = wanted - total < left ? wanted - total : left;
+        size = left > wanted - total ? wanted - total : left;
 
         if (type == PACKET_DATA) {
             if (codec->has_size_events == 1 && (codec->packet_left == 0 || codec->out_of_size_events == 1)) {
