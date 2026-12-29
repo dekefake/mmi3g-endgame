@@ -1,0 +1,76 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN22CSGNavAppEventListenerD2Ev=0x08108b10 _ZN5SGNavD1Ev=0x08150ec0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN5SGNavD0Ev=0x08150f88 _ZTV5SGNav=0x093fd468 .LC0=0x093fd514 */
+#include "CHBTrace.h"
+
+#pragma interface
+
+class CGNavAppBase;
+class NavObject2;
+class NavObject3;
+class CGNavAppStateMachine;
+class CSGNavAppEventListener;
+class CSGNavAppProxy;
+class SGNav;
+
+class CGNavAppBase {
+public:
+    CSGNavAppProxy *navDevCtrl() __asm__("FUN_08135edc");
+};
+
+class NavObject2 {
+public:
+    virtual ~NavObject2();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+
+    CGNavAppBase *m_4;
+};
+
+class NavObject3 {
+public:
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+};
+
+class CGNavAppStateMachine : public NavObject2, public NavObject3 {
+public:
+    ~CGNavAppStateMachine();
+};
+
+class CSGNavAppEventListener {
+public:
+    virtual void vf00();
+    ~CSGNavAppEventListener();
+};
+
+class CSGNavAppProxy {
+public:
+    void cancel(int, CSGNavAppEventListener *) __asm__("FUN_08105c64");
+};
+
+class SGNav : public CGNavAppStateMachine, public CSGNavAppEventListener {
+public:
+    virtual ~SGNav();
+};
+
+extern const CHBTraceInfo traceADR __asm__("d_09a6db4c");
+
+SGNav::~SGNav()
+{
+    {
+        CHBTrace trace(&traceADR);
+        m_4->navDevCtrl()->cancel(-1073741816, this);
+        m_4->navDevCtrl()->cancel(-1073741815, this);
+        if (trace.isEnabled(64))
+            trace.debug("CGNavAppADRSM destroyed");
+    }
+}
