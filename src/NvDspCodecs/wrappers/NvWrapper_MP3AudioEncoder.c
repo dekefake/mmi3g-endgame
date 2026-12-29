@@ -122,8 +122,8 @@ int mp3enc_setup(Codec *codec)
         encoder->out.bufSizes = encoder->out_sizes;
         encoder->out.bufSizes[0] = status.bufInfo.minOutBufSize[0];
         encoder->out.numBufs = 1;
-        if (0 == fn_8077ae50(codec->unknown_392, codec->task.semaphore, task->free_commands, task->pending_commands)) {
-            fn_80774800(codec->unknown_392, 0);
+        if (0 == encoder_connect(codec->unknown_392, codec->task.semaphore, task->free_commands, task->pending_commands)) {
+            mixer_set_running(codec->unknown_392, 0);
             return 0;
         }
     } else {
@@ -148,7 +148,7 @@ int mp3enc_create(Codec *codec)
 #line 257
         assert(pMP3Params->max_speed != 0);
         encoder->max_speed_mp3 = pMP3Params->max_speed;
-        fn_807749a8(codec->unknown_392, encoder->max_speed_mp3);
+        mixer_set_encoder_max_speed(codec->unknown_392, encoder->max_speed_mp3);
     }
     if (pMP3Params->bitrate != encoder->bit_rate) {
 #line 265
@@ -173,7 +173,7 @@ int mp3enc_delete(Codec *codec)
     AudioEncoder *encoder = (AudioEncoder *)codec;
     IAUDENC_Obj *handle = encoder->handle;
 
-    fn_8077acec(codec->unknown_392);
+    encoder_disconnect(codec->unknown_392);
     nv_mem_free(heap_audio, task->commands, COMMANDS * sizeof(CodecCommand));
     MEM_free(0, task->pending_commands, sizeof(QUE_Elem));
     MEM_free(0, task->free_commands, sizeof(QUE_Elem));

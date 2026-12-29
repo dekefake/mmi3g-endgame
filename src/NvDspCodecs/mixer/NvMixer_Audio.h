@@ -8,7 +8,8 @@
 #define MIXER_COMMANDS 10
 #define MIXER_BLOCK_SIZE 6144
 
-typedef void *Ptr;
+#include "mixer/av_mixer.h"
+
 typedef char *String;
 
 typedef struct QUE_Elem {
@@ -57,7 +58,7 @@ typedef struct {
     short *pcmBuf;
     unsigned short samples;
     int unknown_10;
-    int unknown_14;
+    int rampDown;
     unsigned char unknown_18;
     unsigned char unknown_19;
     unsigned char unknown_1a[2];
@@ -70,18 +71,18 @@ typedef struct {
     int unknown_0c;
     SEM_Handle emptySem;
     int unknown_14;
-    unsigned short sampleRate;
+    unsigned short channels;
     unsigned short unknown_1a;
     AudioBuffer *playing;
-    int unknown_20;
-    int unknown_24;
+    int owner;
+    int lastOwner;
     int flushCount;
-    unsigned short unknown_2c;
+    unsigned short initialDelay;
     unsigned short delay;
-    int unknown_30;
-    int unknown_34;
-    int clock;
-    int unknown_3c;
+    int channelMode;
+    int channelCode;
+    AvMixer *avMixer;
+    int paused;
 } AudioStream;
 
 typedef struct {
@@ -94,39 +95,43 @@ typedef struct {
 } AudioCommand;
 
 typedef struct {
-    int unknown_00;
+    unsigned short channels;
+    short *samples;
+    int clear;
+    short last[6];
+} AudioFade;
+
+typedef struct {
+    int source;
     AudioStream stream;
-    int unknown_44;
-    unsigned short sampleRate;
-    short *silence;
-    int clearSilence;
-    short unknown_54[6];
+    int pin;
+    AudioFade fade;
     int state;
-    int unknown_64;
+    int matrixEncode;
     int EncoderConnected;
-    int unknown_6c;
-    unsigned short unknown_70;
+    int encoderRunning;
+    unsigned short encoderSpeed;
     QUE_Handle encoderQueue;
     SEM_Handle encoderSem;
-    QUE_Handle unknown_7c;
-    QUE_Handle unknown_80;
+    QUE_Handle freeCommands;
+    QUE_Handle pendingCommands;
 } AudioRoute;
 
 typedef struct {
-    int unknown_00;
-    int sampleRate;
+    int pin;
+    int channels;
 } AudioRouteDefaults;
 
 typedef struct {
     short *pcm;
-    unsigned info;
+    unsigned channelCode;
 } AudioOutput;
 
 typedef struct {
     struct {
-        int route;
+        int pin;
         int unknown_04;
-        int unknown_08;
+        int source;
     } routes[MIXER_ROUTES];
 } AudioMixerStatus;
 
@@ -165,15 +170,6 @@ typedef struct {
 } AudioCodec;
 
 typedef struct {
-    unsigned short id;
-    unsigned short sequence;
-    int unknown_04;
-    unsigned param1;
-    unsigned param2;
-    int unknown_10;
-} HostMessage;
-
-typedef struct {
     struct {
         AudioOutputHeader *header;
         AudioOutputHeader *infoFrame;
@@ -184,7 +180,16 @@ typedef struct {
 
 typedef struct {
     int valid[MIXER_OUTPUTS];
-    int clocks[MIXER_OUTPUTS];
+    AvMixer *clocks[MIXER_OUTPUTS];
 } PlaybackClocks;
+
+extern NvTIAMixer nvTIAMixer;
+
+extern Ptr QUE_get(QUE_Handle queue);
+extern void QUE_put(QUE_Handle queue, Ptr elem);
+extern int SEM_pend(SEM_Handle sem, unsigned timeout);
+extern void SEM_post(SEM_Handle sem);
+extern int LCK_pend(LCK_Handle lock, unsigned timeout);
+extern void LCK_post(LCK_Handle lock);
 
 #endif

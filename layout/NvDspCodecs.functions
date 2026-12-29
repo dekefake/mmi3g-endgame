@@ -1,4 +1,21 @@
 # address size source section flags
+80774440 b0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
+807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
+807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
+807747ec 14 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_store_atomic --symdebug:none -o3
+80774800 c0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_running --symdebug:none -o3
+807748c0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_matrix_encode --symdebug:none -o3
+807749a8 e4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_encoder_max_speed --symdebug:none -o3
+80774a8c 98 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_flush_stream --symdebug:none -o3
+80774b24 b8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_delay --symdebug:none -o3
+80774bdc 184 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_scale_samples --symdebug:none -o3
+80774d60 bc src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_release_streams --symdebug:none -o3
+80774e1c 124 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_ramp_down --symdebug:none -o3
+80774f40 20 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_queue_buffer --symdebug:none -o3
+80774f60 134 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_put_buffer --symdebug:none -o3
+80775094 98 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_pause_streams --symdebug:none -o3
+8077512c 9d4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_surround --symdebug:none -o3
+80775b00 14ec src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_stereo_lfe --symdebug:none -o3
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
@@ -149,6 +166,7 @@
 8081cc7c 4 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
+8081d130 28 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .far --symdebug:none -o3
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
 808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
@@ -174,6 +192,7 @@
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085cd28 12b6 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .const
+8085dfde 4f7 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .const --symdebug:none -o3
 8085e4d5 42c src/NvDspCodecs/transfer/NvTransferScheduler.c .const
 8085ebd1 e src/NvDspCodecs/main/heartbeat.c .const
 8085ebdf 23a src/NvDspCodecs/monitor/NvModule_Monitor.c .const
@@ -197,6 +216,7 @@
 80892b68 74 src/NvDspCodecs/mixer/NvMixer_Audio.c .cinit
 80892dd8 20 src/NvDspCodecs/main/NvMain.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
+80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o3
