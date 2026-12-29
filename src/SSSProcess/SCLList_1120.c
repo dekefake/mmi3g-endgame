@@ -36,16 +36,11 @@ int SCLList_1121(int a0)
 {
     int t1, t4;
     t4 = 0;
-    if (a0 != 0) {
-        t1 = F(a0, 0, int);
-        if (F(a0, 0, int) != 0)
-            goto L3;
+    if (a0 == 0 || (t1 = F(a0, 0, int)) == 0) {
+        t4 = 3;
+    } else {
+        FUN_08049454_v(t1);
+        F(a0, 0, int) = 0;
     }
-    t4 = 3;
-    goto L4;
-L3:
-    FUN_08049454_v(t1);
-    F(a0, 0, int) = 0;
-L4:
     return t4;
 }

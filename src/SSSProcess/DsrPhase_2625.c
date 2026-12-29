@@ -26,17 +26,8 @@ int DsrPhase_2626(int a0, int a1) __asm__("FUN_08110880");
 
 int DsrPhase_2626(int a0, int a1)
 {
-    int t1, t2, t8;
-    t1 = a0;
-    t2 = (-15728641 & a1);
-    goto L3;
-L1:
-    if (F(t1, 4, int) == t2)
-        return t1;
-    t8 = F(t1, 0, int);
-    t1 = t8;
-L3:
-    if (t1 != 0)
-        goto L1;
-    return t1;
+    a1 &= -15728641;
+    while (a0 != 0 && F(a0, 4, int) != a1)
+        a0 = F(a0, 0, int);
+    return a0;
 }

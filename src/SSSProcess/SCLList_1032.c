@@ -7,19 +7,12 @@ int SCLList_1032(int a0, int a1, int a2)
 {
     int t3, t8;
     t8 = 1;
-    if (((a0 == 0) | (a1 == 0)) == 0) {
-        if (a2 != 0) {
-            t3 = F(a0, 16, int);
-            if (F(a0, 16, int) != 0)
-                goto L4;
-        }
+    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = F(a0, 16, int)) == 0) {
+        t8 = 0;
+    } else {
+        F(a1, 0, int) = F(t3, 0, int);
+        F(a2, 0, int) = F(t3, 4, int);
     }
-    t8 = 0;
-    goto L5;
-L4:
-    F(a1, 0, int) = F(t3, 0, int);
-    F(a2, 0, int) = F(t3, 4, int);
-L5:
     return t8;
 }
 

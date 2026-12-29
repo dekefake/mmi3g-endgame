@@ -8,20 +8,12 @@ int SAIP_1164(int a0) __asm__("FUN_080942b8");
 
 int SAIP_1164(int a0)
 {
-    int t1, t2, t3;
+    int t1, t3;
     t3 = 1;
-    if (a0 == 0) {
+    if (a0 == 0)
         t3 = 5;
-        goto L5;
-    }
-    t1 = F(a0, 20, int);
-    if (F(a0, 20, int) != 0) {
-        t2 = StarRec_PAL_MutexWait(t1);
-        if (t2 == 0)
-            goto L5;
-    }
-    t3 = 3;
-L5:
+    else if ((t1 = F(a0, 20, int)) == 0 || StarRec_PAL_MutexWait(t1) != 0)
+        t3 = 3;
     return t3;
 }
 
@@ -29,19 +21,11 @@ int SAIP_1165(int a0) __asm__("FUN_080942ec");
 
 int SAIP_1165(int a0)
 {
-    int t1, t2, t3;
+    int t1, t3;
     t3 = 1;
-    if (a0 == 0) {
+    if (a0 == 0)
         t3 = 5;
-        goto L5;
-    }
-    t1 = F(a0, 20, int);
-    if (F(a0, 20, int) != 0) {
-        t2 = StarRec_PAL_MutexSignal(t1);
-        if (t2 == 0)
-            goto L5;
-    }
-    t3 = 3;
-L5:
+    else if ((t1 = F(a0, 20, int)) == 0 || StarRec_PAL_MutexSignal(t1) != 0)
+        t3 = 3;
     return t3;
 }

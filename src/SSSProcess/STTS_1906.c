@@ -7,15 +7,7 @@ int STTS_1906(int a0, int a1)
 {
     int t1, t2, t4;
     t4 = 0;
-    if (a1 != 0) {
-        t1 = F(a1, 0, int);
-        if (F(a1, 0, int) == a0) {
-            t2 = F((1028 + t1), 0, int);
-            if (F((1028 + t1), 0, int) == 193 && F(a1, 4, int) == t2)
-                goto L5;
-        }
-    }
-    t4 = 3;
-L5:
+    if (a1 == 0 || (t1 = F(a1, 0, int)) != a0 || (t2 = F((1028 + t1), 0, int)) != 193 || F(a1, 4, int) != t2)
+        t4 = 3;
     return t4;
 }

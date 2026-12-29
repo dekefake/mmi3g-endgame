@@ -60,26 +60,10 @@ int Srec_138(int v0, int v4, int v8)
     v44 = (*(int *)(v32 + 20) + 1);
     StarRec_PAL_memset(v48, 0, v44);
     v56 = (((struct o4572_l *)v0)->f * v8);
-    v40 = 0;
-L80c4040:
-    if (((struct o4572_l *)v0)->f <= v40)
-        goto L80c4420;
-    v76 = *(int *)(int)((int *)((struct o4_l *)v16)->f + v40);
-    if (v76 == 0)
-        goto L80c440a;
-    v80 = v76;
-    if (v76 < 0) {
-        v68 = FUN_080c1610(v76, v0);
-        v80 = *(int *)(int)((struct s12 *)v84 + v68);
-    } else if (v80 > 1)
-        v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
-    v60 = *(int *)((v80 * 8) + v36);
-    v64 = *(unsigned char *)(v24 + v60);
-    v52 = *(int *)(int)((int *)((struct o8_l *)v16)->f + v40);
-    for (;;) {
-        if (v64 != 1)
-            break;
-        v76 = *(int *)(int)((int *)((struct o4_l *)v12)->f + v52);
+    for (v40 = 0; ((struct o4572_l *)v0)->f > v40; v40++) {
+        v76 = *(int *)(int)((int *)((struct o4_l *)v16)->f + v40);
+        if (v76 == 0)
+            continue;
         v80 = v76;
         if (v76 < 0) {
             v68 = FUN_080c1610(v76, v0);
@@ -87,45 +71,53 @@ L80c4040:
         } else if (v80 > 1)
             v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
         v60 = *(int *)((v80 * 8) + v36);
-        *(int *)((int)&v64) = v60 >= 0 ? (int)(unsigned char)*(char *)(v24 + v60) : 4;
-        v52 = *(int *)(int)((int *)((struct o8_l *)v12)->f + v52);
-    }
-    if (v76 >= 0)
-        goto L80c4366;
-    v100 = ((*(int *)((struct o48_l *)v0)->f + (v76 * -8)) + -8);
-    v104 = ((struct o4_l *)v100)->f;
-    v108 = *(int *)v100;
-    v112 = 0;
-L80c4276:
-    if ((unsigned)((struct o4_l *)v104)->f > (unsigned)v112) {
-        if (v108 == -1)
-            goto L80c440a;
-        if (bitarray_tst(v104, v112) != 0) {
-            v88 = ((struct o4_l *)((*(int *)(int)((struct s12 *)v84 + v108) * 8) + v36))->f;
-            v96 = ((struct o4_l *)(int)((struct s12 *)v84 + v108))->f;
+        v64 = *(unsigned char *)(v24 + v60);
+        v52 = *(int *)(int)((int *)((struct o8_l *)v16)->f + v40);
+        for (;;) {
+            if (v64 != 1)
+                break;
+            v76 = *(int *)(int)((int *)((struct o4_l *)v12)->f + v52);
+            v80 = v76;
+            if (v76 < 0) {
+                v68 = FUN_080c1610(v76, v0);
+                v80 = *(int *)(int)((struct s12 *)v84 + v68);
+            } else if (v80 > 1)
+                v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
+            v60 = *(int *)((v80 * 8) + v36);
+            *(int *)((int)&v64) = v60 >= 0 ? (int)(unsigned char)*(char *)(v24 + v60) : 4;
+            v52 = *(int *)(int)((int *)((struct o8_l *)v12)->f + v52);
+        }
+        if (v76 < 0) {
+            v100 = ((*(int *)((struct o48_l *)v0)->f + (v76 * -8)) + -8);
+            v104 = ((struct o4_l *)v100)->f;
+            v108 = *(int *)v100;
+            v112 = 0;
+            while ((unsigned)((struct o4_l *)v104)->f > (unsigned)v112) {
+                if (v108 == -1)
+                    break;
+                if (bitarray_tst(v104, v112) != 0) {
+                    v88 = ((struct o4_l *)((*(int *)(int)((struct s12 *)v84 + v108) * 8) + v36))->f;
+                    v96 = ((struct o4_l *)(int)((struct s12 *)v84 + v108))->f;
+                    if (v92 != v88) {
+                        FUN_080c3b7c(v0, v48, v88, (v56 + v40), v96);
+                        v92 = v88;
+                    }
+                }
+                v112 = (v112 + 1);
+                v108 = ((struct o8_l *)(int)((struct s12 *)v84 + v108))->f;
+            }
+        } else {
+            if (v76 > 1) {
+                v96 = ((struct o4_l *)((int)((struct s12 *)v84 + v76) - 24))->f;
+                v76 = *(int *)((char *)(int)((struct s12 *)v84 + v76) - 24);
+            }
+            v88 = ((struct o4_l *)((v76 * 8) + v36))->f;
             if (v92 != v88) {
                 FUN_080c3b7c(v0, v48, v88, (v56 + v40), v96);
                 v92 = v88;
             }
         }
-        v112 = (v112 + 1);
-        v108 = ((struct o8_l *)(int)((struct s12 *)v84 + v108))->f;
-        goto L80c4276;
-L80c4366:
-        if (v76 > 1) {
-            v96 = ((struct o4_l *)((int)((struct s12 *)v84 + v76) - 24))->f;
-            v76 = *(int *)((char *)(int)((struct s12 *)v84 + v76) - 24);
-        }
-        v88 = ((struct o4_l *)((v76 * 8) + v36))->f;
-        if (v92 != v88) {
-            FUN_080c3b7c(v0, v48, v88, (v56 + v40), v96);
-            v92 = v88;
-        }
     }
-L80c440a:
-    v40 = (v40 + 1);
-    goto L80c4040;
-L80c4420:
     v72 = (*(int *)(*(int *)v16) + ((struct o8_l *)v0)->f);
     v52 = (((struct o4572_l *)v0)->f * v8);
     if (v8 > 0) {

@@ -7,14 +7,11 @@ int SAIPSrc_1262(int a0, int a1)
 {
     int t1;
     t1 = 1;
-    if (a0 != 0) {
-        if (a1 > 0)
-            goto L3;
-    }
-    t1 = 4;
-    goto L4;
-L3:
-    F(a0, 8, int) = a1;
-L4:
+    if (a0 == 0)
+        t1 = 4;
+    else if (a1 <= 0)
+        t1 = 4;
+    else
+        F(a0, 8, int) = a1;
     return t1;
 }

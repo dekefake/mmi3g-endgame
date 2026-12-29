@@ -8,13 +8,10 @@ int SSDsr_2147(int a0, int a1, int a2) __asm__("FUN_080f2750");
 int SSDsr_2147(int a0, int a1, int a2)
 {
     int t4, t5, t6;
-    if (((a0 == 0) | (a2 == 0)) == 0) {
-        if (a1 != 0)
-            goto L3;
+    if (a0 == 0 || a2 == 0 || a1 == 0) {
+        t6 = 0;
+        return t6;
     }
-    t6 = 0;
-    return t6;
-L3:
     if (F(a0, 12, int) != 1) {
         t6 = 0;
         return t6;

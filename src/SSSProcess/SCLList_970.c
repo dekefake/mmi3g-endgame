@@ -7,14 +7,9 @@ int SCLList_970(int a0, int a1)
 {
     int t4;
     t4 = 1;
-    if (((a0 == 0) | (a1 == 0)) == 0) {
-        if (a1 >= 0)
-            goto L3;
-    }
-    t4 = 0;
-    goto L4;
-L3:
-    F(a0, 12, int) = (-2147483648 | a1);
-L4:
+    if (a0 == 0 || a1 == 0 || a1 < 0)
+        t4 = 0;
+    else
+        F(a0, 12, int) = (-2147483648 | a1);
     return t4;
 }

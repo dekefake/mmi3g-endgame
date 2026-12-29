@@ -17,14 +17,10 @@ int ExportChannel_2045(int a0, int a1)
         return t8;
     }
     t3 = StarRec_BStrStrLen(a1, (int)fr);
-    if (t3 == 0) {
-        t4 = F((int)fr, 0, int);
-        if (F((int)fr, 0, int) >= 0)
-            goto L4;
+    if (t3 != 0 || (t4 = F((int)fr, 0, int)) < 0) {
+        t8 = 0;
+        return t8;
     }
-    t8 = 0;
-    return t8;
-L4:
     t5 = stringpool_add_no_copy(a0, t4);
     if (t5 == 0) {
         t8 = 0;

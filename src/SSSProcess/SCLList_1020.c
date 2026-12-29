@@ -9,23 +9,16 @@ int SCLList_1020(int a0, int a1, int a2)
 {
     int t3, t4, t7;
     t7 = 1;
-    if (((a0 == 0) | (a1 == 0)) == 0) {
-        if (a2 != 0) {
-            t3 = internStarRec_PAL_calloc(1, 12);
-            if (t3 != 0)
-                goto L4;
-        }
+    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = internStarRec_PAL_calloc(1, 12)) == 0) {
+        t7 = 0;
+    } else {
+        F(t3, 4, int) = a2;
+        F(t3, 8, int) = 4;
+        t4 = F(a0, 8, int);
+        F(t3, 0, int) = a1;
+        F(a0, 16, int) = t3;
+        F(a0, 8, int) = (t4 + (a2 << 2));
     }
-    t7 = 0;
-    goto L5;
-L4:
-    F(t3, 4, int) = a2;
-    F(t3, 8, int) = 4;
-    t4 = F(a0, 8, int);
-    F(t3, 0, int) = a1;
-    F(a0, 16, int) = t3;
-    F(a0, 8, int) = (t4 + (a2 << 2));
-L5:
     return t7;
 }
 
@@ -35,18 +28,11 @@ int SCLList_1021(int a0, int a1, int a2)
 {
     int t3, t8;
     t8 = 1;
-    if (((a0 == 0) | (a1 == 0)) == 0) {
-        if (a2 != 0) {
-            t3 = F(a0, 12, int);
-            if (F(a0, 12, int) != 0)
-                goto L4;
-        }
+    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = F(a0, 12, int)) == 0) {
+        t8 = 0;
+    } else {
+        F(a1, 0, int) = F(t3, 0, int);
+        F(a2, 0, int) = F(t3, 4, int);
     }
-    t8 = 0;
-    goto L5;
-L4:
-    F(a1, 0, int) = F(t3, 0, int);
-    F(a2, 0, int) = F(t3, 4, int);
-L5:
     return t8;
 }

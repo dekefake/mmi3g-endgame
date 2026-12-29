@@ -7,14 +7,10 @@ int EncoderWbe11_1549(int a0, int a1) __asm__("FUN_080aee18");
 int EncoderWbe11_1549(int a0, int a1)
 {
     int t1, t6;
-    if ((unsigned)a0 <= (unsigned)63) {
-        t1 = F(((int)DSR_handles + (a0 << 2)), 0, int);
-        if (F(((int)DSR_handles + (a0 << 2)), 0, int) != 0)
-            goto L3;
+    if ((unsigned)a0 > (unsigned)63 || (t1 = F(((int)DSR_handles + (a0 << 2)), 0, int)) == 0) {
+        t6 = 1;
+        return t6;
     }
-    t6 = 1;
-    return t6;
-L3:
     F(a1, 0, short) = F(t1, 0, int);
     t6 = 0;
     return t6;
