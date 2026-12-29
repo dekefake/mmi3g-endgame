@@ -263,27 +263,40 @@ void H264(flush_output)(H264Decoder *decoder)
     decoder->max_poc = 0;
 }
 
-unsigned char H264(is_new_picture)(int frame_num, unsigned char nal_ref_idc, const PicOrder *order,
+unsigned char H264(is_new_picture)(unsigned short frame_num, unsigned char nal_ref_idc, const PicOrder *order,
                                    const PicOrder *previous_order, const SliceHeader *previous,
                                    unsigned char pic_order_cnt_type, unsigned char nal_unit_type, int idr_pic_id,
                                    unsigned char field_pic_flag, unsigned char bottom_field_flag)
 {
-    unsigned char frame_num_changed = previous->frame_num != frame_num;
-    unsigned char field_changed = previous->field_pic_flag != field_pic_flag;
-    unsigned char bottom_changed = 0, reference_changed, order_changed = 0, delta_changed = 0;
-    unsigned char idr_changed = 0, idr_pic_changed = 0;
+    unsigned char reference_changed;
+    unsigned char order_changed;
+    unsigned char bottom_changed;
+    unsigned char idr_changed;
+    unsigned char field_changed;
+    unsigned char idr_pic_changed;
+    unsigned char delta_changed;
+    unsigned char frame_num_changed;
 
-    if (previous->field_pic_flag && field_pic_flag)
+    delta_changed = 0;
+    idr_pic_changed = 0;
+    frame_num_changed = previous->frame_num != frame_num;
+    field_changed = previous->field_pic_flag != field_pic_flag;
+    bottom_changed = 0;
+    order_changed = 0;
+    idr_changed = 0;
+    if (field_pic_flag && previous->field_pic_flag)
         bottom_changed = previous->bottom_field_flag != bottom_field_flag;
     reference_changed = (nal_ref_idc == 0 && previous->nal_ref_idc) || (nal_ref_idc && previous->nal_ref_idc == 0);
-    if (pic_order_cnt_type == 0 && previous->pic_order_cnt_type == 0)
-        order_changed = order->pic_order_cnt_lsb != previous_order->pic_order_cnt_lsb ||
-                        order->delta_pic_order_cnt_bottom != previous_order->delta_pic_order_cnt_bottom;
-    if (pic_order_cnt_type == 1 && previous->pic_order_cnt_type == 1)
-        delta_changed = order->delta_pic_order_cnt[0] != previous_order->delta_pic_order_cnt[0] ||
-                        order->delta_pic_order_cnt[1] != previous_order->delta_pic_order_cnt[1];
+    if (frame_num_changed == 0) {
+        if (pic_order_cnt_type == 0 && previous->pic_order_cnt_type == 0)
+            order_changed = order->pic_order_cnt_lsb != previous_order->pic_order_cnt_lsb ||
+                            order->delta_pic_order_cnt_bottom != previous_order->delta_pic_order_cnt_bottom;
+        if (pic_order_cnt_type == 1 && previous->pic_order_cnt_type == 1)
+            delta_changed = order->delta_pic_order_cnt[0] != previous_order->delta_pic_order_cnt[0] ||
+                            order->delta_pic_order_cnt[1] != previous_order->delta_pic_order_cnt[1];
+    }
     if (nal_unit_type == 5 && previous->nal_unit_type == 5)
-        idr_pic_changed = previous->idr_pic_id != idr_pic_id;
+        idr_pic_changed = idr_pic_id != previous->idr_pic_id;
     if ((nal_unit_type == 5 && previous->nal_unit_type != 5) || (nal_unit_type != 5 && previous->nal_unit_type == 5))
         idr_changed = 1;
     return frame_num_changed + field_changed + bottom_changed + reference_changed + order_changed + delta_changed +
