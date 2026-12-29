@@ -244,17 +244,17 @@
 8076e73c 15c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_sequence_display_extension 4.32 -o3 -ml3
 8076e898 3e8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_extension_and_user_data 4.32 -o3 -ml3
 8076ec80 690 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_picture_coding_extension 4.32 -o3 -ml3
-8076f310 594 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_video_headers 4.32 -o3 -ml3
+8076f310 594 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_video_headers 4.32 -o3 -ml3
 8076f8a4 19c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_start_input 4.32 -o3 -ml3
 8076fa40 30 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_slice_limit 4.32 -o3 -ml3
-8076fa70 1c0 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_picture_rate 4.32 -o3 -ml3
+8076fa70 1c0 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_picture_rate 4.32 -o3 -ml3
 8076fc30 38 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_max_bit_rate 4.32 -o3 -ml3
 8076fc68 d8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_main_decode 4.32 -o3 -ml3
-8076fd40 b8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_library_version 4.32 -o3 -ml3
-8076fdf8 b4 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_input_size 4.32 -o3 -ml3
+8076fd40 b8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_library_version 4.32 -o3 -ml3
+8076fdf8 b4 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_input_size 4.32 -o3 -ml3
 8076feac 2ac src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_init_buffers 4.32 -o3 -ml3
 80770158 36c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_get_frame 4.32 -o3 -ml3
-807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_header 4.32 -o3 -ml3
+807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_decode_header 4.32 -o3 -ml3
 80770608 260 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_frame 4.32 -o3 -ml3
 80770868 128 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_buffer_records 4.32 -o3 -ml3
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
@@ -544,3 +544,4 @@
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
+809d9900 20 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .switch 4.32 -o3 -ml3

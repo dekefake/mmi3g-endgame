@@ -232,9 +232,16 @@
 807704c4 mpeg2_decode_header
 80770608 mpeg2_decode_frame
 80770868 mpeg2_buffer_records
+80770be0 mpeg2_start_picture
 807710e8 mpeg2_output_frame
+807712a0 mpeg2_finish_error
+80771824 mpeg2_decode_first_header
+80772664 mpeg2_read_sequence_size
 807738bc mpeg2_next_start_code
+80773dc0 mpeg2_set_defaults
+80774240 mpeg2_finish_field
 80774380 mpeg2_longjmp
+807743c0 mpeg2_setjmp
 80774400 mpeg2_alg_moved
 80774404 mpeg2_alg_deactivate
 80774408 mpeg2_alg_activate

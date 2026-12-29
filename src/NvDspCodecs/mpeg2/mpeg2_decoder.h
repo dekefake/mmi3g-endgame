@@ -132,12 +132,22 @@ typedef struct {
 } Mpeg2BufferState;
 
 typedef struct {
+    int unknown_0;
+    Mpeg2BufferState *state;
+    Mpeg2BufferState storage;
+    Mpeg2FreeFrames free;
+    Mpeg2FrameSlot decode;
+    Mpeg2FrameSlot display;
+} Mpeg2BufferObject;
+
+typedef struct {
     unsigned size;
     const Mpeg2BufferState *state;
 } Mpeg2BufferParams;
 
 typedef struct {
     unsigned size;
+    int unknown_4;
 } Mpeg2BufferStatus;
 
 typedef struct Mpeg2BufferManager Mpeg2BufferManager;
@@ -149,23 +159,15 @@ typedef struct {
     int (*algControl)(Mpeg2BufferManager *manager, int command, Mpeg2BufferStatus *status);
     void (*algDeactivate)(Mpeg2BufferManager *manager);
     int (*algFree)(Mpeg2BufferManager *manager, IALG_MemRec *memory);
-    int (*algInit)(Mpeg2BufferManager *manager, const IALG_MemRec *memory, void *parent, const Mpeg2BufferState *params);
+    int (*algInit)(Mpeg2BufferManager *manager, const IALG_MemRec *memory, void *parent, const Mpeg2BufferObject *params);
     void (*algMoved)(Mpeg2BufferManager *manager, const IALG_MemRec *memory, void *parent, const Mpeg2BufferParams *params);
     int (*algNumAlloc)(void);
 } Mpeg2BufferFunctions;
 
 struct Mpeg2BufferManager {
     const Mpeg2BufferFunctions *functions;
-    Mpeg2BufferState *state;
+    Mpeg2BufferObject *object;
 };
-
-typedef struct {
-    Mpeg2BufferManager manager;
-    Mpeg2BufferState state;
-    Mpeg2FreeFrames free;
-    Mpeg2FrameSlot decode;
-    Mpeg2FrameSlot display;
-} Mpeg2BufferObject;
 
 typedef struct {
     const void *non_linear_quantizer_scale;
@@ -372,7 +374,7 @@ extern void mpeg2_finish_field(Mpeg2Decoder *decoder);
 
 extern void mpeg2_read_sequence_size(const unsigned char *data, unsigned size, int *width, int *height, int *unknown_a8, Mpeg2Decoder *decoder);
 extern void mpeg2_decode_first_header(Mpeg2Decoder *decoder, Mpeg2Bits *input, Mpeg2Output *output);
-extern void mpeg2_finish_error(Mpeg2Decoder *decoder, int error);
+extern void mpeg2_finish_error(Mpeg2Decoder *decoder, int error, Mpeg2Output *output);
 extern int mpeg2_video_picture_end(Mpeg2Decoder *decoder, Mpeg2Output *output);
 extern void mpeg2_video_headers(Mpeg2Decoder *decoder, unsigned size, const unsigned *data);
 extern void mpeg2_set_defaults(Mpeg2Decoder *decoder, int version);
