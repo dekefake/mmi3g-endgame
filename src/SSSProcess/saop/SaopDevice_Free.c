@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
-int MsgQueue_DeInit(void **queue);
 int SaopEndCb_Destroy(struct SaopCb **c) __asm__("FUN_080f7b54");
 int SaopDataCb_Destroy(struct SaopCb **c) __asm__("FUN_080f7a64");
 

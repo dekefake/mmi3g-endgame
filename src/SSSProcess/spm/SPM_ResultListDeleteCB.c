@@ -2,8 +2,6 @@
 #include "callback.h"
 
 void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
-int dynstring_init(char ***str);
-int dynstring_deInit(char ***str);
 int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg) __asm__("FUN_08074894");
 
 static inline int TracerDeleteElem(struct SPM *spm, const char *name)
@@ -41,13 +39,13 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
     int failed = 0;
     unsigned fileType = 2;
     int ret = 0;
-    char **text = 0;
+    struct DynString *text = 0;
     int r;
 
     if (spm == 0 || msg == 0) {
         ret = 1;
         failed = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         failed = 1;
     } else if (GCFStruct_GetString(msg, "result_list", &name) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,
@@ -128,7 +126,7 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
             }
         }
         if (failed == 0 && text != 0) {
-            r = TracerDeleteElem(spm, *text);
+            r = TracerDeleteElem(spm, text->text);
             if (r != 0 && r != 2) {
                 CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ResultListDeleteCB: TracerDeleteElem() failed");
                 if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)

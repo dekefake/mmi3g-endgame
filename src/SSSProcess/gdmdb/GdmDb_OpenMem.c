@@ -1,9 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdmdb.h"
 
 int StarRec_IoMemInit(void **io, void *buf, unsigned int size, unsigned int cap, int mode, int flags);
 int StarRec_IoMemClose(void **io);
-
-int GdmDb_OpenMem(void **out, void *buf, unsigned int size) __asm__("FUN_08052bdc");
 
 int GdmDb_OpenMem(void **out, void *buf, unsigned int size)
 {

@@ -9,7 +9,6 @@ int SSDsr_SetTimer(void *dsr, void *call, void *arg) __asm__("FUN_080e6698");
 int SSDSR_VoiceEnrollTimeout_cb(void *timer, struct SSDsrEnroll *enroll) __asm__("FUN_080699e8");
 void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *data) __asm__("FUN_0806920c");
 int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll) __asm__("FUN_08069598");
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *name, int **value);
 int DSR_VoiceEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_08069a48");
 
 static inline const char *VoiceEnroll(struct SSDsrEnroll *enroll, const char *rules, int init_timeout, int max_timeout,
@@ -90,7 +89,7 @@ int DSR_VoiceEnroll(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: SSDsr_SetErrorMsg() failed");
-    if (msg->type == 3) {
+    if (msg->type == GCF_ABRT) {
         if (StarRec_PAL_MutexWait(enroll->f72) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: WaitMutex() failed.");
         if (enroll->f120 == 1) {
@@ -106,7 +105,7 @@ int DSR_VoiceEnroll(void *data, struct GCFStruct *msg)
         }
         return 0;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_VoiceEnroll: Invalid message type");
         return 1;
     }

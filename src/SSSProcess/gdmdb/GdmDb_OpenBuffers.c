@@ -4,23 +4,6 @@
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void *mempool_newpool(int size, int count, int grow, const char *name);
 void *stringpool_new(void);
-int GdmDb_OpenMem(void **out, void *buf, unsigned int size) __asm__("FUN_08052bdc");
-int GdmDb_OpenBStr(void **out, void *io, int a, int version) __asm__("FUN_08052c58");
-int GdmDb_Free(struct GdmDb **pdb) __asm__("FUN_08052d1c");
-void GdmDb_CloseAll(struct GdmDb **db, void **dict, void **data, void **dictio, void **dataio) __asm__("FUN_08053098");
-int GdmDb_ReadVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
-int GdmDb_ReadConfig(struct GdmDb *db, void *bs) __asm__("FUN_080e51cc");
-int GdmDb_Read5d38(struct GdmDb *db, void *bs) __asm__("FUN_080e5d38");
-int GdmDb_ReadDialogs(struct GdmDb *db, void *bs) __asm__("FUN_080e5d58");
-int GdmDb_CheckVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e5f54");
-int GdmDb_ReadCallTable(struct GdmDb *db, void *bs) __asm__("FUN_080e5abc");
-int GdmDb_ReadTypes(struct GdmDb *db, void *bs) __asm__("FUN_080e529c");
-int GdmDb_ReadEvents(struct GdmDb *db, void *bs) __asm__("FUN_080e5484");
-int GdmDb_ReadGrammar(struct GdmDb *db, void *bs) __asm__("FUN_080e5580");
-int GdmDb_ReadComponents(struct GdmDb *db, void *bs) __asm__("FUN_080e5888");
-
-int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned int dictlen,
-                      unsigned int datalen) __asm__("FUN_08053134");
 
 static inline int GdmDb_OpenStreams(void **dict, void **data, void **dictio, void **dataio, int *separate,
                                     void *dictbuf,
@@ -79,7 +62,7 @@ int GdmDb_OpenBuffers(struct GdmDb **out, void *dictbuf, void *databuf, unsigned
             ret = GdmDb_ReadConfig(db, bs);
         if (ret == 0) {
             if (db->separate == 0) {
-                ret = GdmDb_Read5d38(db, bs);
+                ret = GdmDb_ReadCalls(db, bs);
                 if (ret == 0)
                     ret = GdmDb_ReadDialogs(db, bs);
             } else {

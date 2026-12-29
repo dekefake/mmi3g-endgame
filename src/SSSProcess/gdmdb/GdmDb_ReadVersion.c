@@ -2,9 +2,6 @@
 #include "gdmdb.h"
 
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
-int GdmDb_HexDigit(unsigned char value, char *out) __asm__("FUN_080e4dc4");
-
-int GdmDb_ReadVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
 
 int GdmDb_ReadVersion(struct GdmDb *db, void *bs)
 {

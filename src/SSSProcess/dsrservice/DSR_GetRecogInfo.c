@@ -30,21 +30,15 @@ struct RecogInfo SSDsr_recogInfos[7] = {
 };
 
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int GCFStruct_AppendFV(void *msg, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int DSR_GetRecogInfo(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080f002c");
+int DSR_GetRecogInfo(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080f002c");
 
-static inline int SSDSR_GetRecogInfo(struct SSDsr *dsr, const char *id, void *response)
+static inline int SSDSR_GetRecogInfo(struct SSDsr *dsr, const char *id, struct GCFStruct *response)
 {
     struct RecogInfo *infos = SSDsr_recogInfos;
     unsigned int i = 0;
     unsigned int j = 0;
     struct DynString *text = 0;
-    void *list = 0;
+    struct GCFFV *list = 0;
     int found = 0;
     int err = 0;
     const char *status = "DSR_OK";
@@ -211,10 +205,10 @@ static inline int SSDSR_GetRecogInfo(struct SSDsr *dsr, const char *id, void *re
     return err;
 }
 
-int DSR_GetRecogInfo(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_GetRecogInfo(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     const char *id = 0;
     int ret = 0;
 
@@ -230,7 +224,7 @@ int DSR_GetRecogInfo(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetRecogInfo: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetRecogInfo: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

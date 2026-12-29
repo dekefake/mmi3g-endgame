@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-struct DynString {
-    char *text;
-};
-
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
 void *internStarRec_PAL_malloc(unsigned int size);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n);
 int ConfigMgr_GetValueString(void *mgr, const char *section, const char *key, const char **value, unsigned int *len);
@@ -472,7 +465,7 @@ int DSR_TextEnroll(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         SEND_ERROR(enroll, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         SEND_ERROR(enroll, "DSR_TextEnroll: Invalid message type");
         return 1;
     }

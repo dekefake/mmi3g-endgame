@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
-void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
-
 void GDM_AppendError(struct Gdm *g, const char *s)
 {
     if (g == 0)

@@ -13,7 +13,7 @@ int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: no Converter instance exists.");
         return 1;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: Invalid GCF message type");
         return 0;
     }

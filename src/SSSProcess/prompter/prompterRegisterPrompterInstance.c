@@ -12,7 +12,7 @@ int prompterRegisterPrompterInstance(struct PromptComp *comp, struct PromptInst 
 {
     int ret = 1;
     struct GCFStruct *gcf = 0;
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     unsigned int len = 0;
 
     if (comp == 0 || comp->cdispatcher == 0) {
@@ -38,8 +38,8 @@ int prompterRegisterPrompterInstance(struct PromptComp *comp, struct PromptInst 
         ret = 9;
     } else {
         gcf->name = 0;
-        gcf->type = 5;
-        gcf->f4 = 5;
+        gcf->type = GCF_CTRL;
+        gcf->ctrl = 5;
         len = StarRec_PAL_strlen(comp->params->svcName);
         if (len == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher,

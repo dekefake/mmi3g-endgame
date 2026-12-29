@@ -1,11 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "amxsvccomp.h"
 
-static inline int sAmxSvcComp_GetNodesCreateList(struct AmxSvcComp *comp, struct GCFListFV **list)
+static inline int sAmxSvcComp_GetNodesCreateList(struct AmxSvcComp *comp, struct GCFFV **list)
 {
     int ret = 0;
-    struct GCFListFV *nodeList = 0;
-    struct GCFListFV *node = 0;
+    struct GCFFV *nodeList = 0;
+    struct GCFFV *node = 0;
     struct AmxModeData *data = 0;
     struct AmxLink *link;
 
@@ -47,11 +47,11 @@ static inline int sAmxSvcComp_GetNodesCreateList(struct AmxSvcComp *comp, struct
 }
 
 static inline int sAmxSvcComp_GetNodesSendResp(struct AmxSvcComp *comp, struct GCFStruct **resp, unsigned int error,
-                                               struct GCFListFV **list)
+                                               struct GCFFV **list)
 {
     int ret = 0;
-    struct GCFListFV *nodeList = 0;
-    struct GCFListFV *node = 0;
+    struct GCFFV *nodeList = 0;
+    struct GCFFV *node = 0;
 
     if (comp == 0)
         ret = 1;
@@ -112,14 +112,14 @@ int sAmxSvcComp_CbGetNodes(void *data, void *message)
     int ret = 0;
     unsigned int error = 0;
     struct GCFStruct *resp = 0;
-    struct GCFListFV *list = 0;
+    struct GCFFV *list = 0;
 
     if (comp == 0)
         ret = 1;
     else if (msg == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetNodes(): invalid parameter 'pMessage'.");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetNodes(): invalid GCF message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {

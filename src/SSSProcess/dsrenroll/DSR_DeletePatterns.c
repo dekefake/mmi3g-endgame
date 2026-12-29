@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *name, int **value);
 const char *DeletePatterns(struct SSDsrEnroll *enroll, const char *rulename, int number) __asm__("FUN_08066e38");
 
 int DSR_DeletePatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg) __asm__("FUN_08066fd8");
@@ -24,7 +23,7 @@ int DSR_DeletePatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg)
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: SSDsr_SetErrorMsg() failed");
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Invalid message type");
         return 1;
     }

@@ -118,7 +118,7 @@ int DSR_StartEnroll(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_StartEnroll: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_StartEnroll: Invalid message type");
         return 1;
     }

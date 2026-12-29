@@ -1,45 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-typedef struct {
-    char *str;
-} dynstring_t;
-
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    struct GdmData *ctx;
-};
-
-int dynstring_init(dynstring_t **ds);
-int dynstring_deInit(dynstring_t **ds);
-int GCFParse_Parse(void *parser, const char *text, void **result);
-int GCFParse_FreeGCFStruct(void *parser, void *msg);
 int StarRec_PAL_TimerStart(void *handle, int ms, int (*cb)(int id, struct GdmChan *c), struct GdmChan *c, int *id);
-int GcfGdmData_GetF52(struct GdmData *d, void **out) __asm__("FUN_0804e9fc");
-int GcfGdmData_GetF56F60(struct GdmData *d, void **a, int *b) __asm__("FUN_0804eef4");
-int GcfGdmData_SetF60(struct GdmData *d, int v) __asm__("FUN_0804eeb4");
-int GcfGdmData_SetGddName(struct GdmData *d, void *gcf) __asm__("FUN_0804eca0");
-int GcfGdmData_Open(struct GdmData *d, void *params, int *err, dynstring_t *ds) __asm__("FUN_0804ea54");
-int GcfGdm_TimerCb(int id, struct GdmChan *c) __asm__("FUN_0804cdc8");
-int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result) __asm__("FUN_0804e3a0");
-int GcfGdm_Error(struct GdmChan *c, const char *msg) __asm__("FUN_0804e50c");
-void GcfGdm_Reset(struct GdmChan *c) __asm__("FUN_0804c298");
-int GcfGdm_SetStateName(struct GdmChan *c, const char *state) __asm__("FUN_0804c488");
 
-int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params) __asm__("FUN_0804c5c4");
-
-int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
+int GcfGdm_Connect(struct GdmChan *c, const char *text, int debug)
 {
     int err = 0;
     int ret = 0;
     int timerId = 0;
     void *parser = 0;
     void *timer = 0;
-    dynstring_t *ds = 0;
-    void *gcf = 0;
+    struct DynString *ds = 0;
+    struct GCFStruct *gcf = 0;
     struct GdmData *d;
 
     if (c == 0 || text == 0) {
@@ -48,9 +20,9 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
         d = c->ctx;
         if (dynstring_init(&ds) != 0) {
             ret = 2;
-        } else if (GcfGdmData_GetF52(d, &parser) != 0) {
+        } else if (GcfGdmData_GetThreadParser(d, &parser) != 0) {
             ret = 2;
-        } else if (GcfGdmData_GetF56F60(d, &timer, &timerId) != 0) {
+        } else if (GcfGdmData_GetTimer(d, &timer, &timerId) != 0) {
             ret = 2;
         } else if (GCFParse_Parse(parser, text, &gcf) != 0) {
             ret = 2;
@@ -58,12 +30,12 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
             ret = 2;
         } else if (StarRec_PAL_TimerStart(timer, 1000, GcfGdm_TimerCb, c, &timerId) != 0) {
             ret = 2;
-        } else if (GcfGdmData_SetF60(d, timerId) != 0) {
+        } else if (GcfGdmData_SetTimerId(d, timerId) != 0) {
             ret = 2;
-        } else if (GcfGdmData_Open(d, params, &err, ds) != 0) {
+        } else if (GcfGdmData_Open(d, debug, &err, ds) != 0) {
             ret = 2;
             GcfGdm_SendError(c, 0, err, 0);
-            GcfGdm_Error(c, ds->str);
+            GcfGdm_Error(c, ds->text);
         } else {
             ret = 1;
         }

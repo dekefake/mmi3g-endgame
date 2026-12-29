@@ -16,7 +16,7 @@ int sRecorder_CBPause(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBPause(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11063, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBPause(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11069, 1, 1);
         ret = 1;
@@ -74,7 +74,7 @@ int sRecorder_CBContinue(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBContinue(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11205, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBContinue(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11211, 1, 1);
         ret = 1;
@@ -131,7 +131,7 @@ int sRecorder_CBStop(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStop(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11341, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStop(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11347, 1, 1);
         ret = 1;
@@ -189,7 +189,7 @@ int sRecorder_CBAbort(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBAbort(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11480, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBAbort(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11486, 1, 1);
         ret = 1;
@@ -251,7 +251,7 @@ int sRecorder_CBWait(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBWait(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11634, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBWait(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11640, 1, 1);
         ret = 1;
@@ -306,7 +306,7 @@ int sRecorder_CBGetState(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetState(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11776, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetState(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11782, 1, 1);
         ret = 1;

@@ -33,7 +33,7 @@ static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, str
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: could not open persistent SCL list.");
         else if (dynstring_append(spm->text, "CreateMatchPrepMsg():  could not open persistent SCL list %s .",
             persistentPath) == 0)
-            CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+            CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
         ret = 4;
     } else if (SPMConvertInitRespGCFStruct(&resp, gcf) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: SPMConvertInitRespGCFStruct() failed");
@@ -94,7 +94,7 @@ int SPM_MatchPrepareCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: no Matcher instance exists.");
         if ((err = BuildAndSendSimpleResp(spm->cdispatcher, 6, msg)) != 1)
             ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: Invalid GCF message type");
     } else if (SPMMatchGetState(matcher) == 2) {
         if (BuildAndSendSimpleResp(spm->cdispatcher, 2, msg) != 1)

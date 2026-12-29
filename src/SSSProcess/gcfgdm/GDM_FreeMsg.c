@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFCreator_FreeGCFMsg(char *msg);
-
-int GDM_FreeMsg(char **msg) __asm__("FUN_080513e8");
+#include "gdm.h"
 
 int GDM_FreeMsg(char **msg)
 {

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GcfGdm_ChanNotSupported4(void) __asm__("FUN_0804bb04");
+#include "gcfgdm.h"
 
-int GcfGdm_ChanNotSupported4(void)
+int GcfGdm_ChanNotSupported4(struct GdmChan *c, const char *msg)
 {
     return 4;
 }

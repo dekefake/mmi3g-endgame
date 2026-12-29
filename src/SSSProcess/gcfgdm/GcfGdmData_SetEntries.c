@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_SetEntries(struct GdmData *d, void *v) __asm__("FUN_0804e030");
-
-int GcfGdmData_SetEntries(struct GdmData *d, void *v)
+int GcfGdmData_SetEntries(struct GdmData *d, struct GdmEntry *v)
 {
     int ret = 0;
 

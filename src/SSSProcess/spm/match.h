@@ -47,7 +47,7 @@ struct SPMMatcher {
     void *abortMutex;
     int abort;
     void *thread;
-    void *queue;
+    struct MsgQueue *queue;
     int sortResult;
     int maxAlternatives;
     void *confMatrix;
@@ -67,7 +67,7 @@ struct SPMMatcher {
     void *compare;
     int failed;
     int f112[2];
-    char **text;
+    struct DynString *text;
 };
 int MatcherAbort(struct SPMMatcher *matcher) __asm__("FUN_08078ec4");
 int MatcherCloseMultiList(struct SPMMatcher *matcher) __asm__("FUN_08080acc");

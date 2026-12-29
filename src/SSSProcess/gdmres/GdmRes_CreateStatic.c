@@ -4,8 +4,6 @@
 void GdmRes_CopyBytes(void *dst, const void *src, unsigned int n) __asm__("FUN_080a7d50");
 struct GdmResValue *GdmRes_CreateEmpty(struct GdmRes *res) __asm__("FUN_080a7240");
 struct GdmResValue *GdmRes_CreateTemp(struct GdmRes *res, int len) __asm__("FUN_080a70d8");
-int GdmRes_CreateStatic(struct GdmRes **out, const void *data) __asm__("FUN_080a83e4");
-int GdmRes_Destroy(struct GdmRes *res) __asm__("FUN_080a8278");
 
 int GdmRes_CreateStatic(struct GdmRes **out, const void *data)
 {

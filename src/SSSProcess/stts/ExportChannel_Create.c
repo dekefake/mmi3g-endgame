@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int MsgQueue_Init(void **queue, int size);
 int ExportChannel_SetOps(struct ExportOps *ops) __asm__("FUN_080e37e4");
 int ExportChannel_Open(struct ExportOps *ops) __asm__("FUN_080e442c");
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");

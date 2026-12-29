@@ -17,7 +17,7 @@ int SPM_MatchAbortCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchAbortCB: no Matcher instance exists.");
         return 1;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchAbortCB: Invalid GCF message type");
         return 0;
     }

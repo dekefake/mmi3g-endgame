@@ -10,24 +10,24 @@ int DecoderTts_Close(struct DecoderTts *codec)
     int type = 0;
     int endType = 2;
     void *msg = 0;
-    int status[3];
+    struct MsgQueueStatus status;
     int i;
     unsigned int r;
 
-    memset(status, 0, sizeof(status));
+    memset(&status, 0, sizeof(status));
     if (codec == 0) {
         ret = 1;
     } else if (codec->state != 3 && codec->state != 4) {
         ret = 2;
-    } else if (MsgQueue_GetStatus(codec->queue, status) != 0) {
+    } else if (MsgQueue_GetStatus(codec->queue, &status) != 0) {
         ret = 10;
     } else {
         if (codec->state == 4) {
             type = 3;
             endType = 4;
         }
-        if (status[0] != 0) {
-            for (i = 0; (i < status[0]) & (ret == 0); i++) {
+        if (status.count != 0) {
+            for (i = 0; (i < status.count) & (ret == 0); i++) {
                 if (MsgQueue_ReceiveMsg(codec->queue, &msg) != 0 ||
                     (msg != 0 && DecoderTts_FireCallback(codec, &msg, type) != 0))
                     ret = 10;

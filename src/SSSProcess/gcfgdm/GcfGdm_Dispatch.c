@@ -1,17 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct GdmChan;
-
-struct GdmDisp {
-    int (*alloc)(struct GdmDisp *disp, int size, char **buf);
-    int (*free)(struct GdmDisp *disp, char *buf);
-    int (*send)(struct GdmDisp *disp, struct GdmChan *c, char *buf, int prio);
-    int (*sendSync)(struct GdmDisp *disp, struct GdmChan *c, char *buf, int prio);
-};
+#include "gcfgdm.h"
 
 int StarRec_PAL_strlen(const char *s);
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
-
-int GcfGdm_Dispatch(struct GdmDisp *disp, const char *msg, struct GdmChan *c, int flags) __asm__("FUN_0804dcb4");
 
 int GcfGdm_Dispatch(struct GdmDisp *disp, const char *msg, struct GdmChan *c, int flags)
 {

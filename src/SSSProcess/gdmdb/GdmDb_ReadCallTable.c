@@ -1,15 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadCallTable(struct GdmDb *db, void *bs) __asm__("FUN_080e5abc");
-
 static inline struct GdmCall *GdmDb_AddCall(struct GdmDb *db, int id)
 {
     if (db == 0)
         return 0;
     if (id == -1)
         id = db->n_calls + 1;
-    if (GdmDb_Reserve(&db->calls, &db->n_calls, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->calls, &db->n_calls, id, 4) == 0)
         return 0;
     if (db->calls[id] != 0)
         return 0;
@@ -26,7 +24,7 @@ static inline struct GdmName *GdmDb_AddField(struct GdmDb *db, struct GdmCall *c
     if (db == 0 || call == 0)
         return 0;
     i = call->fields_used++;
-    if (GdmDb_Reserve(&call->fields, &call->n_fields, i, 4) == 0)
+    if (GdmDb_Reserve((void **)&call->fields, &call->n_fields, i, 4) == 0)
         return 0;
     if (call->fields[i] != 0)
         return 0;
@@ -48,7 +46,7 @@ static inline struct GdmName *GdmDb_AddParam(struct GdmCall *call, struct GdmDb 
     if (call == 0 || db == 0)
         return 0;
     i = call->params_used++;
-    if (GdmDb_Reserve(&call->params, &call->n_params, i, 4) == 0)
+    if (GdmDb_Reserve((void **)&call->params, &call->n_params, i, 4) == 0)
         return 0;
     if (call->params[i] != 0)
         return 0;

@@ -16,7 +16,7 @@ struct SPMConverter {
     void *abortMutex;
     int abort;
     void *thread;
-    void *queue;
+    struct MsgQueue *queue;
     struct SPMSCLBuff *lists;
     int tracing;
     struct Tracer *tracer;
@@ -35,11 +35,9 @@ struct SPMConverter {
     int maxSuffix;
     int stopOnError;
     int stopOnEntryError;
-    char **text;
+    struct DynString *text;
 };
 
-int dynstring_reset(char **text);
-int dynstring_append(char **text, const char *fmt, ...);
 int StarRecSML_GetState(void *sml, int *state, int *line);
 int ConvertSendResponse(struct SPMConverter *converter, struct GCFStruct *resp) __asm__("FUN_08078314");
 int SPMConvertAppendLanguages(struct GCFStruct *gcf, unsigned status, int count, const char **languages)

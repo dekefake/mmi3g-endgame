@@ -5,8 +5,8 @@ int SaopSvcComp_AppendVersionInfo(struct SaopSvcComp *comp, struct GCFStruct *re
                                   const char *value)
 {
     int ret = 0;
-    void *list = 0;
-    void *elements = 0;
+    struct GCFFV *list = 0;
+    struct GCFFV *elements = 0;
 
     if (comp == 0)
         ret = 1;

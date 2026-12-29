@@ -9,7 +9,7 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
 {
     struct PromptInst *inst = 0;
     int ret = 1;
-    dynstring_t *name = 0;
+    struct DynString *name = 0;
 
     if (comp == 0 || comp->cdispatcher == 0) {
         ret = 6;
@@ -78,7 +78,7 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterInitPromptInst: StarRec_DynArray_Init() failed !");
                 ret = 9;
-            } else if (StarRec_PAL_ThreadInit(&inst->thread, name->str, 3) != 0) {
+            } else if (StarRec_PAL_ThreadInit(&inst->thread, name->text, 3) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterInitPromptInst: StarRec_PAL_ThreadInit() failed !");
                 ret = 9;

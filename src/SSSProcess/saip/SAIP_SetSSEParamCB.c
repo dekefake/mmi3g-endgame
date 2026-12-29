@@ -13,7 +13,7 @@ int SAIP_SetSSEParamCB(struct Saip *saip, struct GCFStruct *gcf)
         ret = 1;
     else {
         SAIP_GetName(saip, &name);
-        if (gcf->type != 1) {
+        if (gcf->type != GCF_CALL) {
             SAIP_SendError(saip, "SAIP_SetSSEParamCB: Invalid GCF message type.");
             ret = 1;
             res = 3;

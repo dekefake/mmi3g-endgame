@@ -25,17 +25,17 @@ int prompterSetResetAMXMode(struct PromptInst *inst, int option)
             if (GCFStruct_Init(&gcf) != 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterSetResetAMXMode: GCFStruct_Init() failed !");
                 ret = 9;
-            } else if (GCFStruct_AddGCFAddr(&gcf->src, inst->name) != 0) {
+            } else if (GCFStruct_AddGCFAddr(&gcf->from, inst->name) != 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterSetResetAMXMode: GCFStruct_AddGCFAddr() failed !");
                 ret = 9;
-            } else if (GCFStruct_AddGCFAddr(&gcf->dst, "AudioMatrix_SetModeLayer") != 0) {
+            } else if (GCFStruct_AddGCFAddr(&gcf->to, "AudioMatrix_SetModeLayer") != 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterSetResetAMXMode: GCFStruct_AddGCFAddr() dest failed !");
                 ret = 9;
             } else {
                 inst->msgCount++;
-                gcf->type = 1;
+                gcf->type = GCF_CALL;
                 gcf->id = inst->msgCount;
                 if (prompterGetAMXMode4DomainName(inst, inst->runningDomain, &mode) != 1) {
                     CDispatcher_SendError2Router(inst->cdispatcher,

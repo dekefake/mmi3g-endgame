@@ -3,7 +3,6 @@
 
 enum TagKind { TAG_NONE, TAG_STARREC_PHO, TAG_PHONEME, TAG_BREAK };
 
-int dynstring_append(struct DynString *s, const char *fmt, ...);
 int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos) __asm__("FUN_080e0cfc");
 int Tag_ReadBreak(char *strength, char *time, const char **pos) __asm__("FUN_080e0efc");
 

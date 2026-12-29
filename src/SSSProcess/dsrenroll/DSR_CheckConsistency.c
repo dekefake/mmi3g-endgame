@@ -1,22 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-struct GCFFeature {
-    struct GCFFeature *next;
-    int f4[3];
-    int type;
-    union {
-        int number;
-        struct GCFFeature *list;
-    } value;
-};
-
-struct GCFRequest {
-    int type;
-    int f4[5];
-    struct GCFFeature *features;
-};
-
 int playerIsTep(const char *name) __asm__("FUN_080654d0");
 int playerIsVepFile(const char *name) __asm__("FUN_08065504");
 const char *DeletePatterns(struct SSDsrEnroll *enroll, const char *rulename, int number) __asm__("FUN_08066e38");
@@ -24,8 +8,6 @@ const char *GetPatterns(struct SSDsrEnroll *enroll, const char *rulename, const 
 const char *SSVERulePatternList_GetPatternfile4VERule(void *list, const char *rulename) __asm__("FUN_0806ff4c");
 int SSVERulePatternList_GetFileName4Rule(void *list, int number, const char *rulename,
                                          char **fileName) __asm__("FUN_080703f0");
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_GetNextFV4Name(struct GCFFeature *list, const char *name, struct GCFFeature **fv);
 void *internStarRec_PAL_malloc(unsigned int size);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 int StarRec_PAL_strlen(const char *s);
@@ -45,9 +27,9 @@ int DSR_CheckConsistency(void *data, struct GCFStruct *msg) __asm__("FUN_0806712
 static inline int SSDsrEnroll_GetIntegerListFromGCFStruct(struct SSDsrEnroll *enroll, struct GCFStruct *msg,
                                                           const char *name, int **list, unsigned int *count)
 {
-    struct GCFFeature *fv = 0;
+    struct GCFFV *fv = 0;
     int err = 0;
-    struct GCFFeature *elem;
+    struct GCFFV *elem;
     int *p;
 
     if (enroll == 0) {
@@ -70,7 +52,7 @@ static inline int SSDsrEnroll_GetIntegerListFromGCFStruct(struct SSDsrEnroll *en
         err = 1;
     } else {
         *count = 0;
-        if (GCFStruct_GetNextFV4Name(((struct GCFRequest *)msg)->features, name, &fv) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->values, name, &fv) != 0) {
             SEND_ERROR(enroll, "SSDsrEnroll_GetIntegerListFromGCFStruct(): Can not find integer list in GCF message");
             err = 1;
         } else if (fv == 0 || fv->type != 5) {
@@ -357,7 +339,7 @@ static inline const char *CheckConsistency(struct SSDsrEnroll *enroll, const cha
 }
 
 static inline int SSDsrEnroll_SetHaveListOfPatternInRespGCFStruct(struct SSDsrEnroll *enroll, struct GCFStruct *resp,
-                                                                  const int *patterns, unsigned int count, void **fv)
+                                                                  const int *patterns, unsigned int count, struct GCFFV **fv)
 {
     int err = 0;
     unsigned int i;
@@ -407,7 +389,7 @@ int DSR_CheckConsistency(void *data, struct GCFStruct *msg)
     int *havePatterns = 0;
     unsigned int numPatterns = 0;
     unsigned int numHave = 0;
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     const char *result = 0;
     int ret = 0;
 
@@ -426,7 +408,7 @@ int DSR_CheckConsistency(void *data, struct GCFStruct *msg)
         } else if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
             SEND_ERROR(enroll, "DSR_CheckConsistency: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             SEND_ERROR(enroll, "DSR_CheckConsistency: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {

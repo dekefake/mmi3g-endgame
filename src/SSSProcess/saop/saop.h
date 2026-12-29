@@ -2,8 +2,10 @@
 #define SAOP_H
 
 #include "../saip/saip.h"
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
-struct GCFStruct;
 struct SaopDevice;
 
 struct SaopMessage {
@@ -58,7 +60,7 @@ struct SaopChunkQueue {
     unsigned int count;
     struct SaopChunk **chunks;
     struct SaopChunkMsg *msgs;
-    void *queue;
+    struct MsgQueue *queue;
     void *thread;
 };
 
@@ -73,7 +75,7 @@ struct SaopDevice {
     void *sema;
     struct SaopDbgInfo *dbg;
     void *audioOut;
-    const char **name;
+    struct DynString *name;
     struct SaopFormat *format;
     enum SaopDeviceType type;
     int latency;
@@ -115,7 +117,7 @@ struct SaopChain {
     void *mutex;
     void *cdispatcher;
     struct SaopDbgInfo *dbg;
-    dynstring_t *name;
+    struct DynString *name;
     int f16;
     int f20;
     struct SaopFormat *format;
@@ -144,7 +146,7 @@ struct SaopConfigData {
 
 struct SaopConfig {
     int instId;
-    dynstring_t *section;
+    struct DynString *section;
     void *mgr;
     struct SaopConfigData *data;
     struct SaopConfigData *next;
@@ -177,8 +179,8 @@ struct SaopSvcComp {
     struct SaopModule *module;
     struct SaopDbgInfo *dbg;
     int instId;
-    dynstring_t *name;
-    dynstring_t *id;
+    struct DynString *name;
+    struct DynString *id;
     void *thread;
     struct SaopCore *core;
     void *matrix;
@@ -194,14 +196,6 @@ int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **han
 int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params,
     const char *resp, void *fn, void *arg);
 int CDispatcher_AddCtrlMsgListener(void *cdispatcher, const char *svc, int type, void *fn, void *arg);
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 
 int ConfigMgr_GetNumValueElems(void *mgr, const char *section, const char *key, unsigned int *count);
 int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *section, const char *key, int elem, int min, int max,
@@ -225,9 +219,6 @@ char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_AudioOut_Open_Device(void **out, struct SaopAudioOutConfig *config);
 int StarRec_PAL_AudioOut_Abort(void *out);
 int StarRec_PAL_AudioOut_Close(void **out);
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
-int MsgQueue_ReceiveMsg(void *queue, void *msg);
-int MsgQueue_GetStatus(void *queue, int *status);
 int PaCo_Reset(void *paco, int arg);
 int PaCo_ReleaseSamplesForChannel(void *paco, int channel, int count, int flags);
 int StarRec_CC_FinalErrorString(void *cc, const char **msg);
@@ -304,7 +295,7 @@ int SaopConfig_Create(struct SaopConfig **out, void *mgr, int instId) __asm__("F
 
 int SaopDbgInfo_Destroy(struct SaopDbgInfo **dbg) __asm__("FUN_08091990");
 int SaopDbgInfo_Create(struct SaopDbgInfo **out, void *trace, int instId) __asm__("FUN_08091a38");
-int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, void *values) __asm__("FUN_08091b1c");
+int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, struct GCFFV *values) __asm__("FUN_08091b1c");
 int SaopDbgInfo_Trace(struct SaopDbgInfo *dbg, int module, const char *name, unsigned int channel, int size,
     const void *data) __asm__("FUN_08091d44");
 

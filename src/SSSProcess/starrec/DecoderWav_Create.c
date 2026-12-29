@@ -11,8 +11,6 @@ int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadDeInit(void **thread);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *arg), void *arg);
-int MsgQueue_Init(void *queue, int size);
-int MsgQueue_DeInit(void *queue);
 void *DecoderWav_Thread(void *arg) __asm__("FUN_0809f110");
 int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config) __asm__("FUN_0809f8ac");
 
@@ -70,7 +68,7 @@ int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config)
                         ret = 10;
                     else if (StarRec_PAL_SemaInit(&codec->started, 0) != 0)
                         ret = 10;
-                    else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
+                    else if (MsgQueue_Init(&codec->queue, codec->config->queueSize) != 0)
                         ret = 10;
                     else if (StarRec_PAL_ThreadInit(&codec->thread, "DecoderWav_DecoderThread", 3) != 0)
                         ret = 10;
@@ -93,7 +91,7 @@ int DecoderWav_Create(struct DecoderWav **out, struct WavCodecConfig *config)
             if (codec->sema != 0)
                 StarRec_PAL_SemaDeInit(&codec->sema);
             if (codec->queue != 0)
-                MsgQueue_DeInit(codec);
+                MsgQueue_DeInit(&codec->queue);
             if (codec->thread != 0)
                 StarRec_PAL_ThreadDeInit(&codec->thread);
             internStarRec_PAL_free(codec);

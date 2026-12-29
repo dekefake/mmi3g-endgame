@@ -14,7 +14,7 @@ int SAIP_SetEventCB(void *data, struct GCFStruct *gcf)
     else {
         saip = data;
         SAIP_GetName(saip, &name);
-        if (gcf->type != 1) {
+        if (gcf->type != GCF_CALL) {
             SAIP_SendError(saip, "SAIP_SetEventCB: Invalid GCF message type.");
             ret = 1;
         }

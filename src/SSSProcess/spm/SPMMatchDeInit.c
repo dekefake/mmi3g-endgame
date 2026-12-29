@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-int MsgQueue_Init(void **queue, int size);
-int MsgQueue_DeInit(void **queue);
-int MsgQueue_SendMsg(void *queue, struct SPMMsg *msg, int flags);
 int StarRec_PAL_MutexInit(void **mutex);
 int StarRec_PAL_MutexDeInit(void **mutex);
 int StarRec_PAL_SemaInit(void **sema, int count);
@@ -12,8 +9,6 @@ int StarRec_PAL_ThreadInit(void **thread, const char *name, int priority);
 int StarRec_PAL_ThreadCreate(void *thread, int (*run)(void *arg), void *arg);
 int StarRec_PAL_ThreadWait(void *thread, int *result);
 int StarRec_PAL_ThreadDeInit(void **thread);
-int dynstring_init(char ***str);
-int dynstring_deInit(char ***str);
 void *internStarRec_PAL_malloc(unsigned size);
 int Spellm_Init(void **spellm) __asm__("FUN_080d4994");
 int Spellm_SetParam(void *spellm, int param, int index, int value) __asm__("FUN_080d45d0");

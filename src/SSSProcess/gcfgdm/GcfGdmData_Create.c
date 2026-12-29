@@ -1,26 +1,26 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GdmParams {
-    void *f0, *f4, *f8, *f12, *f16, *f20, *f24, *f28, *name, *timeout;
+    void *gddDir, *gdbDir, *gddName, *gdbName, *gddData, *gdbData, *gddSize, *gdbSize, *name, *timeout;
 };
 
 struct GdmPending {
     int id;
-    void *data;
+    void *name;
     int timeout;
     struct GdmPending *next;
 };
 
 struct GdmData {
     void *mutex;
-    int handle;
+    int gdm;
     struct GdmParams *params;
     void *name, *entries, *states;
     int mode, state;
-    void *queue, *replyQueue, *thread, *f44, *parser, *f52, *timer;
-    int f60;
-    void *f64;
+    void *queue, *replyQueue, *thread, *disp, *parser, *threadParser, *timer;
+    int timerId;
+    void *request;
     struct GdmPending *pending;
-    int f72, calls;
+    int debugWait, calls;
 };
 
 void *internStarRec_PAL_malloc(unsigned int size);
@@ -54,7 +54,7 @@ int GcfGdmData_Create(struct GdmData **out)
         internStarRec_PAL_free(d);
         return 1;
     }
-    d->handle = 0;
+    d->gdm = 0;
     d->params = internStarRec_PAL_malloc(sizeof(*d->params));
     if (d->params == 0) {
         StarRec_PAL_MutexDeInit(&d->mutex);
@@ -62,14 +62,14 @@ int GcfGdmData_Create(struct GdmData **out)
         return 1;
     }
     d->params->name = 0;
-    d->params->f0 = 0;
-    d->params->f4 = 0;
-    d->params->f8 = 0;
-    d->params->f12 = 0;
-    d->params->f20 = 0;
-    d->params->f16 = 0;
-    d->params->f24 = 0;
-    d->params->f28 = 0;
+    d->params->gddDir = 0;
+    d->params->gdbDir = 0;
+    d->params->gddName = 0;
+    d->params->gdbName = 0;
+    d->params->gdbData = 0;
+    d->params->gddData = 0;
+    d->params->gddSize = 0;
+    d->params->gdbSize = 0;
     d->params->timeout = 0;
     d->name = 0;
     d->entries = 0;
@@ -79,9 +79,9 @@ int GcfGdmData_Create(struct GdmData **out)
     d->queue = 0;
     d->replyQueue = 0;
     d->thread = 0;
-    d->f44 = 0;
+    d->disp = 0;
     d->parser = 0;
-    d->f52 = 0;
+    d->threadParser = 0;
     rc = StarRec_PAL_TimerInitializeTiming();
     if (rc != 0) {
         StarRec_PAL_MutexDeInit(&d->mutex);
@@ -99,8 +99,8 @@ int GcfGdmData_Create(struct GdmData **out)
         internStarRec_PAL_free(d);
         return 1;
     }
-    d->f60 = 0;
-    d->f64 = 0;
+    d->timerId = 0;
+    d->request = 0;
     p = internStarRec_PAL_malloc(sizeof(*p));
     d->pending = p;
     if (p == 0) {
@@ -114,10 +114,10 @@ int GcfGdmData_Create(struct GdmData **out)
     }
     p->timeout = 0;
     p->id = -1;
-    d->f72 = 0;
+    d->debugWait = 0;
     d->calls = 0;
     *out = d;
-    p->data = 0;
+    p->name = 0;
     p->next = 0;
     return 0;
 }

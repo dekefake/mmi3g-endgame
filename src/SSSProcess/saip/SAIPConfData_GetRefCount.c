@@ -10,7 +10,7 @@ int SAIPConfData_GetRefCount(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "RefCount", 0, 0, 100, 0, value) != 0)
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "RefCount", 0, 0, 100, 0, value) != 0)
             ret = 6;
     }
     return ret;

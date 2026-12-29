@@ -1,28 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-struct GCFListFV {
-    int f0[4];
-    int type;
-    void *value;
-};
-
-int GCFStruct_InitFV(struct GCFListFV **fv, const char *name);
-int GCFStruct_InitListFV(struct GCFListFV **fv, const char *name);
-int GCFStruct_AppendFV(void *list, struct GCFListFV *fv);
-int GCFStruct_AppendListFV(struct GCFListFV *list, struct GCFListFV *fv);
-int GCFStruct_AppendStringListFV(struct GCFListFV *fv, const char *str);
-int GCFStruct_setFVValueIdentifier(struct GCFListFV *fv, const char *value);
-int GCFStruct_FreeFV(struct GCFListFV *fv);
 int SPMMatchSetVersionRespGCFStruct(struct SPMMatcher *matcher, int status,
                                   struct GCFStruct *msg) __asm__("FUN_0807f1f4");
 
 int SPMMatchSetVersionRespGCFStruct(struct SPMMatcher *matcher, int status, struct GCFStruct *msg)
 {
     int err = 0;
-    struct GCFListFV *list = 0;
-    struct GCFListFV *entry = 0;
-    struct GCFListFV *error = 0;
+    struct GCFFV *list = 0;
+    struct GCFFV *entry = 0;
+    struct GCFFV *error = 0;
     int ret = 1;
 
     if (msg == 0 || matcher == 0 || GCFStruct_InitListFV(&list, "def_version_list") != 0)
@@ -35,7 +22,7 @@ int SPMMatchSetVersionRespGCFStruct(struct SPMMatcher *matcher, int status, stru
                 ret = 0;
             } else {
                 entry->type = 5;
-                entry->value = 0;
+                entry->value.list = 0;
                 if (GCFStruct_AppendListFV(list, entry) != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(entry);
@@ -81,7 +68,7 @@ int SPMMatchSetVersionRespGCFStruct(struct SPMMatcher *matcher, int status, stru
                 ret = 0;
             } else {
                 entry->type = 5;
-                entry->value = 0;
+                entry->value.list = 0;
                 if (GCFStruct_AppendListFV(list, entry) != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(entry);

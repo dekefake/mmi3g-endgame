@@ -6,15 +6,15 @@ int SPMConvertInitRespGCFStruct(struct GCFStruct **resp, struct GCFStruct *msg) 
 
 int SPMConvertInitRespGCFStruct(struct GCFStruct **resp, struct GCFStruct *msg)
 {
-    void *to = 0;
-    void *from = 0;
+    const char **to = 0;
+    const char **from = 0;
     int ret = 1;
 
     if (resp == 0 || msg == 0) {
         ret = 0;
     } else {
-        if (GCFStruct_Init(resp) != 0 || GCFStruct_AddGCFAddr(&to, *(void **)msg->from) != 0 ||
-            GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
+        if (GCFStruct_Init(resp) != 0 || GCFStruct_AddGCFAddr(&to, *msg->from) != 0 ||
+            GCFStruct_AddGCFAddr(&from, *msg->to) != 0) {
             ret = 0;
         } else {
             (*resp)->id = msg->id;

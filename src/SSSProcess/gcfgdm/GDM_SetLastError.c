@@ -1,12 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "GcfGdmList.h"
+#include "gdm.h"
 
-void GDM_SetLastError(struct GdmList *l, struct GdmListItem *head, int f12) __asm__("FUN_0804f2bc");
-
-void GDM_SetLastError(struct GdmList *l, struct GdmListItem *head, int f12)
+void GDM_SetLastError(struct Gdm *g, int code, int src)
 {
-    if (l != 0) {
-        l->head = (int)head;
-        l->f12 = f12;
+    if (g != 0) {
+        g->errorCode = code;
+        g->errorSrc = src;
     }
 }

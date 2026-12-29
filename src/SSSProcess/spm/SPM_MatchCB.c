@@ -41,7 +41,7 @@ static inline int CreateMatchMessage(struct SPM *spm, struct GCFStruct *gcf, str
                 CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchMessage: could not open SCL.");
             else if (dynstring_append(spm->text,
                 "CreateMatchMessage():  could not open persistent SCL %s or temporary SCL %s .", path, name) == 0)
-                CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+                CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
             ret = 4;
         }
     }
@@ -67,7 +67,7 @@ static inline int CreateMatchMessage(struct SPM *spm, struct GCFStruct *gcf, str
                     ret = 6;
                 }
                 while (entry != 0 && ret == 1) {
-                    const char *str = entry->value.str;
+                    const char *str = entry->value.text;
 
                     if (StarRec_PAL_strcmp(str, "") == 0) {
                         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchMessage: empty recog result");
@@ -155,7 +155,7 @@ int SPM_MatchCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchCB: no Matcher instance exists.");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchCB: Invalid GCF message type");
     } else if (SPMMatchGetState(matcher) == 2) {
         if (BuildAndSendSimpleResp(spm->cdispatcher, 2, msg) != 1)

@@ -3,7 +3,7 @@
 
 int uarSysCallPlayCallback(void *handle, struct GCFStruct *gcfstrct)
 {
-    struct GCFListElem *elem;
+    struct GCFFV *elem;
     int ret = 0;
     struct uar *uar = 0;
     struct uarSysCallMsg *msg = 0;
@@ -23,11 +23,11 @@ int uarSysCallPlayCallback(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallPlayCallback(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 659);
-        } else if (gcfstrct->type != 1) {
+        } else if (gcfstrct->type != GCF_CALL) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallPlayCallback(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 668);
-        } else if (GCFStruct_GetNextFV4Name(gcfstrct->fvs, "filename", &fv) != 0) {
+        } else if (GCFStruct_GetNextFV4Name(gcfstrct->values, "filename", &fv) != 0) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallPlayCallback(), GCFStruct_GetNextFV4Name() failed",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 679);
@@ -62,11 +62,11 @@ int uarSysCallPlayCallback(void *handle, struct GCFStruct *gcfstrct)
                     for (i = 0; i < count; i++)
                         msg->u.play.files[i] = 0;
                     if (count != 0)
-                        elem = fv->list;
+                        elem = fv->value.list;
                     else
-                        elem = fv->list;
+                        elem = fv->value.list;
                     while (elem != 0) {
-                        name = elem->string;
+                        name = elem->value.text;
                         if ((msg->u.play.files[msg->u.play.count] = uarMalloc(uar, StarRec_PAL_strlen(name) + 1)) == 0) {
                             ret = 1;
                             elem = 0;

@@ -79,7 +79,7 @@ static inline int sRecorder_GCFGetRecMode(struct sRecorder *rec, struct GCFStruc
 static inline int sRecorder_FileNamesCreate(struct sRecorder *rec)
 {
     int ret = 0;
-    char **str = 0;
+    struct DynString *str = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_FileNamesCreate(): invalid parameter \"pRecorder\".",
@@ -124,7 +124,7 @@ static inline int sRecorder_FileNamesCreate(struct sRecorder *rec)
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): dynstring_append() failed.",
                     "sss/SW/memorecorder/recorder.c", 6359, 1, 1);
                 ret = 7;
-            } else if (sRecorder_CopyString(rec, *str, &rec->memoFileName) != 0) {
+            } else if (sRecorder_CopyString(rec, str->text, &rec->memoFileName) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): sRecorder_CopyString() failed.",
                     "sss/SW/memorecorder/recorder.c", 6365, 1, 1);
                 ret = 7;
@@ -136,7 +136,7 @@ static inline int sRecorder_FileNamesCreate(struct sRecorder *rec)
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): sRecorder_FileNameCreate() failed.",
                     "sss/SW/memorecorder/recorder.c", 6380, 1, 1);
                 ret = 7;
-            } else if (sRecorder_CopyString(rec, *str, &rec->memoFile) != 0) {
+            } else if (sRecorder_CopyString(rec, str->text, &rec->memoFile) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): sRecorder_CopyString() failed.",
                     "sss/SW/memorecorder/recorder.c", 6386, 1, 1);
                 ret = 7;
@@ -148,7 +148,7 @@ static inline int sRecorder_FileNamesCreate(struct sRecorder *rec)
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): sRecorder_FileNameCreate() failed.",
                     "sss/SW/memorecorder/recorder.c", 6401, 1, 1);
                 ret = 7;
-            } else if (sRecorder_CopyString(rec, *str, &rec->tmpMemoFile) != 0) {
+            } else if (sRecorder_CopyString(rec, str->text, &rec->tmpMemoFile) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): sRecorder_CopyString() failed.",
                     "sss/SW/memorecorder/recorder.c", 6409, 1, 1);
                 ret = 7;
@@ -296,7 +296,7 @@ static inline int sRecorder_GCFGetCheckStartParams(struct sRecorder *rec, struct
                 }
             }
             if (ret == 0) {
-                if (sRecorder_CopyString(rec, *call->addr, &rec->eventAddr) != 0) {
+                if (sRecorder_CopyString(rec, *call->from, &rec->eventAddr) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_GCFGetCheckStartParams(): sRecorder_CopyString() failed.",
                         "sss/SW/memorecorder/recorder.c", 7274, 1, 1);
@@ -419,7 +419,7 @@ int sRecorder_CBStart(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStart(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 10891, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBStart(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 10897, 1, 1);
         ret = 1;

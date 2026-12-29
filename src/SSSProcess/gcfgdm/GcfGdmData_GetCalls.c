@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_GetCalls(struct GdmData *d, struct GdmCall **out) __asm__("FUN_0804f20c");
-
-int GcfGdmData_GetCalls(struct GdmData *d, struct GdmCall **out)
+int GcfGdmData_GetCalls(struct GdmData *d, struct GdmHandler **out)
 {
     int ret = 0;
 

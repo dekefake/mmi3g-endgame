@@ -7,7 +7,7 @@ int SAIP_SetDebugMode(struct Saip *saip, struct GCFStruct *gcf, int *mode)
     unsigned int *channels = 0;
     unsigned int cnt = 0;
     unsigned int n = 0;
-    struct GCFListFV *options = 0;
+    struct GCFFV *options = 0;
     int data = 0;
 
     if (saip == 0) {
@@ -33,15 +33,15 @@ int SAIP_SetDebugMode(struct Saip *saip, struct GCFStruct *gcf, int *mode)
                 ret = SAIPDbgData_SetMode(saip->dbgData, 3, channels, cnt, data);
                 break;
             case 6: {
-                struct GCFListFV *e = options;
+                struct GCFFV *e = options;
                 if (e == 0) {
                     ret = 3;
-                } else if ((e = e->elem) == 0) {
+                } else if ((e = e->value.list) == 0) {
                     ret = 3;
                 } else {
-                    int id = (int)e->elem;
+                    int id = e->value.number;
                     if ((e = e->next) != 0) {
-                        int sseType = (int)e->elem;
+                        int sseType = e->value.number;
                         ret = SAIPDbgData_SetSSECallback(saip->dbgData, id, sseType, saip->sse, data, 0);
                     } else {
                         ret = 3;
@@ -52,12 +52,12 @@ int SAIP_SetDebugMode(struct Saip *saip, struct GCFStruct *gcf, int *mode)
                 break;
             }
             case 7: {
-                struct GCFListFV *e = options;
+                struct GCFFV *e = options;
                 if (e == 0) {
                     ret = 3;
                 } else {
-                    if ((e = e->elem) != 0) {
-                        int id = (int)e->elem;
+                    if ((e = e->value.list) != 0) {
+                        int id = e->value.number;
                         ret = SAIPDbgData_SetSSECallback(saip->dbgData, id, 0, saip->sse, data, 1);
                     } else {
                         ret = 3;

@@ -19,12 +19,12 @@ int SAIPConfData_GetSSEBSDFile(struct SAIPConfData *conf, int no, char **path)
         ret = 4;
     else {
         *path = 0;
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_BSDDir", &dir, &dirLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_BSDDir", &dir, &dirLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;
         }
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_BSDFile", &file, &fileLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_BSDFile", &file, &fileLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;

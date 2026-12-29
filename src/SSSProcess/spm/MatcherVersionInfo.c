@@ -2,7 +2,6 @@
 #include "match.h"
 
 struct SPMMsg;
-struct GCFStruct;
 int Spellm_SetParam(void *spellm, int param, void *data, int value) __asm__("FUN_080d45d0");
 int Spellm_GetParam(void *spellm, int param, unsigned *value) __asm__("FUN_080d4cfc");
 int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status,

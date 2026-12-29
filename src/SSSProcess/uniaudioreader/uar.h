@@ -1,5 +1,6 @@
-struct GCFStruct;
-
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 struct uarSync {
     void *mutex;
     void *sema;
@@ -140,7 +141,5 @@ int StarRec_PAL_SemaInit(void **sema, int count);
 int StarRec_PAL_SemaDeInit(void **sema);
 int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_SemaSignal(void *sema);
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
-int MsgQueue_ReceiveMsg(void *queue, void *msg);
 void *MemMgr_Malloc(void *mgr, unsigned int size, int flags);
 void MemMgr_Free__(void *mgr, void *p);

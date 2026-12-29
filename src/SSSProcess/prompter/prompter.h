@@ -1,9 +1,7 @@
 #include "../codecmgr/decodermgr.h"
-
-typedef struct {
-    char *str;
-    unsigned int len;
-} dynstring_t;
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct PrompterParams {
     const char *svcName;
@@ -12,14 +10,6 @@ struct PrompterParams {
     const char *recorderName;
     int f16;
     struct DecoderDef *decoders;
-};
-
-struct GCFFv {
-    struct GCFFv *next;
-    char *name;
-    int f8[2];
-    int type;
-    char *value;
 };
 
 struct PromptMarker {
@@ -64,7 +54,7 @@ struct PromptDomain {
 struct PromptInst {
     void *cdispatcher;
     void *thread;
-    void *queue;
+    struct MsgQueue *queue;
     struct PrompterParams *params;
     void *decoders;
     void *markers;
@@ -86,7 +76,7 @@ struct PromptInst {
     struct GCFStruct *waitRespGcf;
     struct GCFStruct *abortRespGcf;
     struct GCFStruct *f92;
-    struct GCFFv *otdConfig;
+    struct GCFFV *otdConfig;
     void *decoderMgr;
     const char *activeDecoder;
     const char *ttsDecoder;
@@ -101,9 +91,9 @@ struct PromptInst {
     const char **prompts144;
     const char **prompts148;
     const char **prompts152;
-    dynstring_t *f156;
-    dynstring_t *f160;
-    dynstring_t *subdir;
+    struct DynString *f156;
+    struct DynString *f160;
+    struct DynString *subdir;
     void *f168;
     void *f172;
     int f176;
@@ -152,33 +142,9 @@ struct PromptComp {
     struct PrompterParams *params;
 };
 
-enum GcfType { GCF_NONE, GCF_REQ, GCF_RESP };
-
-struct GCFStruct {
-    enum GcfType type;
-    int f4;
-    unsigned int id;
-    const char **src;
-    const char **dst;
-    char *name;
-};
-
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
 int CDispatcher_SendGCFStruct2Router(void *d, struct GCFStruct *gcf);
-int GCFStruct_Init(struct GCFStruct **gcf);
-int GCFStruct_AddGCFAddr(const char ***addr, const char *name);
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_AppendStringFV(struct GCFStruct *gcf, const char *key, const char *value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *key, const char *value);
-int GCFStruct_InitFV(void **fv, const char *key);
-int GCFStruct_setFVValueIdentifier(void *fv, const char *value);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-int MsgQueue_Init(void **q, int size);
-int MsgQueue_DeInit(void **q);
-int MsgQueue_SendMsg(void *q, void *msg, int timeout);
-int MsgQueue_ReceiveMsg(void *q, void *msg);
 int StarRec_PAL_MutexInit(void **m);
 int StarRec_PAL_MutexDeInit(void **m);
 int StarRec_PAL_MutexWait(void *m);
@@ -205,11 +171,6 @@ int StarRec_LL_isEmpty(void *l, int *empty);
 int StarRec_LL_getFirst(void *l, void *item);
 int StarRec_LL_getNext(void *l, void *item);
 int StarRec_LL_deInit(void **l);
-int dynstring_init(dynstring_t **ds);
-int dynstring_deInit(dynstring_t **ds);
-int dynstring_reset(dynstring_t *ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
 
 struct PromptTexts {
     unsigned short none[1];

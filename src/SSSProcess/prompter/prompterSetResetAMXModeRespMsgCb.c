@@ -29,11 +29,11 @@ int prompterSetResetAMXModeRespMsgCb(void *arg, struct GCFStruct *gcf)
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterSetResetAMXModeRespMsgCb: Invalid parameter pGCFStrct");
                 ret = 1;
-            } else if (gcf->type != 2) {
+            } else if (gcf->type != GCF_RESP) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterSetResetAMXModeRespMsgCb: Invalid message type");
                 ret = 1;
-            } else if (StarRec_PAL_strcmp(*gcf->src, "AudioMatrix_SetModeLayer") != 0) {
+            } else if (StarRec_PAL_strcmp(*gcf->from, "AudioMatrix_SetModeLayer") != 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterSetResetAMXModeRespMsgCb: Invalid source address");
             } else if (GCFStruct_GetIdentifier(gcf, "error", &err) != 0) {

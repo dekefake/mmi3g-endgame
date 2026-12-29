@@ -18,7 +18,6 @@ int uarSysCallRegisterSystemCalls(struct uar *uar) __asm__("FUN_0809d3d4");
 int AmxSvcComp_AddInputChannel(void *amxSvcComp, int id, struct uarAmxChannel **chan) __asm__("FUN_0806f9a0");
 int CDispatcher_GetSvcCompHandle(void *cdispatcher, int id, void **handle);
 void *MemMgr_Init(int size, int blockSize);
-int MsgQueue_Init(void **queue, int size);
 int StarRec_LL_init(void **list);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *), void *arg);

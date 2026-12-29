@@ -1,13 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadComponents(struct GdmDb *db, void *bs) __asm__("FUN_080e5888");
-
 static inline struct GdmList *GdmDb_AddAddr(struct GdmDb *db, int id)
 {
     if (db == 0)
         return 0;
-    if (GdmDb_Reserve(&db->addrs, &db->n_addrs, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->addrs, &db->n_addrs, id, 4) == 0)
         return 0;
     if (db->addrs[id] != 0)
         return 0;
@@ -21,7 +19,7 @@ static inline struct GdmList *GdmDb_AddName(struct GdmDb *db, int id)
 {
     if (db == 0)
         return 0;
-    if (GdmDb_Reserve(&db->names, &db->n_names, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->names, &db->n_names, id, 4) == 0)
         return 0;
     if (db->names[id] != 0)
         return 0;

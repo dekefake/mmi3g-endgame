@@ -66,7 +66,7 @@ static inline int SaopConfig_LoadInputChannels(struct SaopConfig *config, const 
     int ret = 0;
     unsigned int i;
     int found = 0;
-    dynstring_t *key = 0;
+    struct DynString *key = 0;
     unsigned int len = 0;
     const char *field = 0;
 
@@ -94,7 +94,7 @@ static inline int SaopConfig_LoadInputChannels(struct SaopConfig *config, const 
                     if (dynstring_append(key, "%s_%d", "InputChannel", i + 1) != 0)
                         ret = 7;
                     else {
-                        ret = SaopConfig_GetString(config, section, key->str, &config->data->names[i]);
+                        ret = SaopConfig_GetString(config, section, key->text, &config->data->names[i]);
                         if (ret != 0) {
                             if (ret == 5)
                                 ret = 0;
@@ -121,7 +121,7 @@ static inline int SaopConfig_LoadDevices(struct SaopConfig *config, const char *
     int ret = 0;
     unsigned int i;
     unsigned int count = 0;
-    dynstring_t *key = 0;
+    struct DynString *key = 0;
     const char *field = 0;
     unsigned int len = 0;
     char *id = 0;
@@ -161,7 +161,7 @@ static inline int SaopConfig_LoadDevices(struct SaopConfig *config, const char *
                                 if (dynstring_append(key, "%s_%s", "DeviceID", id) != 0)
                                     ret = 7;
                                 else {
-                                    ret = SaopConfig_GetString(config, section, key->str, &config->data->values[i]);
+                                    ret = SaopConfig_GetString(config, section, key->text, &config->data->values[i]);
                                     if (ret != 0) {
                                         if (ret != 5)
                                             ret = 7;
@@ -220,7 +220,7 @@ static inline int SaopConfig_LoadData(struct SaopConfig *config, const char *sec
         if (ret != 0) {
             if (ret != 5)
                 ret = 7;
-        } else if (ConfigMgr_GetValueIntegerElemDef(config->mgr, config->section->str, "SaopAMXQueueLength", 0, 10,
+        } else if (ConfigMgr_GetValueIntegerElemDef(config->mgr, config->section->text, "SaopAMXQueueLength", 0, 10,
                                                     256, 100, &config->data->f0) != 0)
             ret = 7;
         else {

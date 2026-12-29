@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_GetName(struct GdmData *d, void **out) __asm__("FUN_0804efa0");
-
-int GcfGdmData_GetName(struct GdmData *d, void **out)
+int GcfGdmData_GetName(struct GdmData *d, char ***out)
 {
     int ret = 0;
 

@@ -1,8 +1,7 @@
 #include "../starrec/dsrf.h"
-
-struct GCFStruct {
-    int type;
-};
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct EncoderDef;
 
@@ -50,15 +49,6 @@ struct SSDsrEnroll {
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
-int GCFStruct_CreateRespHeader(struct GCFStruct *req, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_AppendIntFV(struct GCFStruct *gcf, const char *name, int value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_AppendIntListFV(void *fv, int value);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_MutexWait(void *m);

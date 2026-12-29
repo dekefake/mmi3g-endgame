@@ -1,9 +1,6 @@
 typedef unsigned short u16;
 #include "../starrec/dsrf.h"
-
-struct DynString {
-    const char *text;
-};
+#include "../dynstring.h"
 
 struct Recog {
     void *router;
@@ -24,9 +21,6 @@ struct TimeSpan {
     int end;
 };
 
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
 int CDispatcher_SendInfo2Router(void *router, const char *text);
 int SSDsr_SetErrorMsg(struct Recog *recog, const char *prefix, const char *text) __asm__("FUN_080e6480");
 int RecogResult_SendSnr(struct Recog *recog, int count) __asm__("FUN_080efbf4");

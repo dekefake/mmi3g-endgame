@@ -4,8 +4,6 @@ struct SSDsr {
     void *errorMsg;
 };
 
-int dynstring_reset(void *ds);
-int dynstring_append(void *ds, const char *fmt, ...);
 int SSDsr_SetErrorMsg(struct SSDsr *dsr, const char *prefix, const char *msg) __asm__("FUN_080e6480");
 
 int SSDsr_SetErrorMsg(struct SSDsr *handle, const char *prefix, const char *msg)

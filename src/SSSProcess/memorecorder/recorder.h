@@ -1,11 +1,8 @@
 #include "../starrec/pdb.h"
 #include "../codecmgr/encodermgr.h"
-
-struct GCFStruct {
-    int type;
-    int f4[2];
-    char **addr;
-};
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct sRecorder;
 
@@ -242,18 +239,6 @@ int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **han
 int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params,
                                    const char *resp, void *fn, void *arg);
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
-int GCFStruct_CreateRespHeader(struct GCFStruct *call, struct GCFStruct **resp);
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *item);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *name, int **value);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_CreateEvnt(const char *addr, const char *name, struct GCFStruct **evnt);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 int Files_CheckFile(const char *name);
 int StarRec_IoFileInit(void **file, const char *name, int mode, int flags);
 int StarRec_IoFileClose(void **file);
@@ -285,10 +270,5 @@ char *StarRec_PAL_strcpy(char *d, const char *s);
 char *StarRec_PAL_strcat(char *d, const char *s);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int dynstring_init(void *str);
-int dynstring_deInit(void *str);
-int dynstring_reset(void *str);
-int dynstring_append(void *str, const char *fmt, ...);
-int dynstring_nappend(void *str, const char *s, unsigned int n);
 int itostr(int value, char **str);
 void *memset(void *s, int c, unsigned int n);

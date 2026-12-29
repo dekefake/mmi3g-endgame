@@ -3,10 +3,7 @@
 
 struct SPMMsg;
 struct SPMMsgString;
-struct GCFStruct;
-
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);
-int MsgQueue_ReceiveMsg(void *queue, struct SPMMsg **msg);
 int StarRec_PAL_SemaSignal(void *sema);
 int FileExtension_Check(const char *name, const char *extension);
 int SPMMatchSetSimpleRespGCFStruct(struct GCFStruct *msg, unsigned status) __asm__("FUN_0807d2a4");

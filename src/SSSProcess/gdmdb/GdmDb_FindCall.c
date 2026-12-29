@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_FindCall(struct GdmDb *db, const char *name) __asm__("FUN_080533a4");
-
 int GdmDb_FindCall(struct GdmDb *db, const char *name)
 {
     int i = 0;

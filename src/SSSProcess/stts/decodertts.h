@@ -16,7 +16,7 @@ struct TtsCodecConfig {
 
 struct DecoderTts {
     struct Stts *stts;
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;

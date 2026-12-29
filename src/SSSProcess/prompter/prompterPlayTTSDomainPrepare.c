@@ -3,9 +3,6 @@
 
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_AppendIntFV(struct GCFStruct *gcf, const char *key, int value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
 struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *inst,
@@ -53,7 +50,7 @@ int prompterPlayTTSDomainPrepare(void *arg, struct GCFStruct *gcf)
     const char *name = 0;
     const char *domain = 0;
     const char *text = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int handle = -1;
     int found = 0;
     int ret = 0;
@@ -69,7 +66,7 @@ int prompterPlayTTSDomainPrepare(void *arg, struct GCFStruct *gcf)
             CDispatcher_SendError2Router(comp->cdispatcher,
                 "prompterPlayTTSDomainPrepare: Invalid parameter pGCFStruct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomainPrepare: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
@@ -136,7 +133,7 @@ int prompterPlayTTSDomainPrepare(void *arg, struct GCFStruct *gcf)
                                 inst->f292 = 0;
                                 inst->runningDomain = 0;
                                 handle = -1;
-                            } else if (prompterPlay_StartPrompterThread(inst, 5, ds->str, ds->len + 1,
+                            } else if (prompterPlay_StartPrompterThread(inst, 5, ds->text, ds->len + 1,
                                                                         &elem->handles[handle]) != 1) {
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "prompterPlayTTSDomainPrepare: prompterPlay_StartPrompterThread() failed.");

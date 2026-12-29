@@ -1,15 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-int dynstring_init(char ***str);
-int dynstring_append(char **str, const char *fmt, ...);
-int dynstring_deInit(char ***str);
 int StarRec_IoSeek(void *file, int offset, int whence);
 int StarRec_IoTell(void *file, int *pos);
 
 int SPMMatchTraceSMLSize(struct SPMMatcher *matcher, void *file, const char *name)
 {
-    char **str = 0;
+    struct DynString *str = 0;
     int size = 0;
     int ret = 1;
     int r;
@@ -27,8 +24,8 @@ int SPMMatchTraceSMLSize(struct SPMMatcher *matcher, void *file, const char *nam
             else if (StarRec_IoTell(file, &size) != 0)
                 ret = 6;
             if (ret == 1) {
-                SPMMatchTracerDeleteElem(matcher, "ResFiles", *str);
-                r = SPMMatchTracerAddElem(matcher, "ResFiles", *str, size);
+                SPMMatchTracerDeleteElem(matcher, "ResFiles", str->text);
+                r = SPMMatchTracerAddElem(matcher, "ResFiles", str->text, size);
                 if (r != 0) {
                     if (r == 4 || r == 5)
                         ret = 5;

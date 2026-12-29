@@ -1,16 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct QueueStatus {
-    int count;
-    int f4[2];
-};
-
 int ExportChannel_DeInit(struct ChanRef **ref)
 {
     int ret = 0;
     void *handle = 0;
-    struct QueueStatus status;
+    struct MsgQueueStatus status;
     int i;
     struct Chan *chan;
 
@@ -21,7 +16,7 @@ int ExportChannel_DeInit(struct ChanRef **ref)
     } else if ((*ref)->chan == 0 || (chan = (*ref)->chan)->state == 2) {
         ret = 4;
     } else {
-        if (MsgQueue_GetStatus(chan->queue, (int *)&status) == 0) {
+        if (MsgQueue_GetStatus(chan->queue, &status) == 0) {
             for (i = 0; i < status.count; i++) {
                 if (MsgQueue_ReceiveMsg(chan->queue, &handle) == 0 && handle != 0 && handle != chan->info
                     && handle != chan->control)

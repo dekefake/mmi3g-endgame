@@ -1,19 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-typedef struct {
-    char *str;
-} dynstring_t;
-
-struct GdmChan {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    struct GdmData *ctx;
-};
-
-struct GdmError {
+struct GdmErrorText {
     int src;
     int code;
     int result;
@@ -21,13 +9,7 @@ struct GdmError {
     const char *msg;
 };
 
-int GcfGdm_Dispatch(void *disp, char *msg, struct GdmChan *c, int flags) __asm__("FUN_0804dcb4");
-const char *GDM_GetErrorText(int handle) __asm__("FUN_0805144a");
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_deInit(dynstring_t **ds);
-
-struct GdmError gdm_errors[34] = {
+struct GdmErrorText gdm_errors[34] = {
     { 2, 1, 1, 0, "Dialog manager: Out of memory" },
     { 2, 2, 1, 0, "Dialog manager: Internal error" },
     { 2, 4, 1, 0, "Dialog manager: Invalid dialog description" },
@@ -64,14 +46,12 @@ struct GdmError gdm_errors[34] = {
     { -1, -1, 1, 0, 0 },
 };
 
-int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result) __asm__("FUN_0804e3a0");
-
 int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
 {
     int ret = 0;
-    dynstring_t *cmd = 0;
-    dynstring_t *text = 0;
-    struct GdmError *e = gdm_errors;
+    struct DynString *cmd = 0;
+    struct DynString *text = 0;
+    struct GdmErrorText *e = gdm_errors;
     int found = 0;
     struct GdmData *d;
     int res;
@@ -81,7 +61,7 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
     } else {
         d = c->ctx;
         StarRec_PAL_MutexWait(d->mutex);
-        if (d->f44 == 0 || d->name == 0) {
+        if (d->disp == 0 || d->name == 0) {
             ret = 1;
         } else {
             ret = 1;
@@ -95,7 +75,7 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
                     }
                     if (found == 1) {
                         if (e->withText != 0)
-                            dynstring_append(text, e->msg, GDM_GetErrorText(d->handle));
+                            dynstring_append(text, e->msg, GDM_GetErrorText(d->gdm));
                         else
                             dynstring_append(text, e->msg);
                         res = e->result;
@@ -106,8 +86,8 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
                     if (result != 0)
                         *result = res;
                     ret = 1;
-                    if (dynstring_append(cmd, "CTRL ERRO %s MSG='%s';", *d->name, text->str) == 0)
-                        ret = GcfGdm_Dispatch(d->f44, cmd->str, c, 1);
+                    if (dynstring_append(cmd, "CTRL ERRO %s MSG='%s';", *d->name, text->text) == 0)
+                        ret = GcfGdm_Dispatch(d->disp, cmd->text, c, 1);
                     if (dynstring_deInit(&cmd) != 0)
                         ret = 1;
                 }

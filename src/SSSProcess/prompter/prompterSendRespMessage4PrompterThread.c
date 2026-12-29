@@ -82,25 +82,25 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
             if (data->inst->gcf == 0) {
                 res = 1;
             } else {
-                if (StarRec_PAL_strcmp("prompt_PlayTTS", data->inst->gcf->src[0]) == 0) {
+                if (StarRec_PAL_strcmp("prompt_PlayTTS", *data->inst->gcf->from) == 0) {
                     res = prompterSendPlayTTSResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterSendRespMessage4PrompterThread: prompterSendPlayTTSResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp("prompt_PlayTTSFile", data->inst->gcf->src[0]) == 0) {
+                } else if (StarRec_PAL_strcmp("prompt_PlayTTSFile", *data->inst->gcf->from) == 0) {
                     res = prompterSendPlayTTSFileResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterSendRespMessage4PrompterThread: prompterSendPlayTTSFileResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp("prompt_PlayVoiceMemo", data->inst->gcf->src[0]) == 0) {
+                } else if (StarRec_PAL_strcmp("prompt_PlayVoiceMemo", *data->inst->gcf->from) == 0) {
                     res = prompterSendPlayVoiceMemoResp(data->inst->gcf, data->inst->cdispatcher, status);
                     if (res != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterSendRespMessage4PrompterThread: prompterSendPlayVoiceMemoResp() failed");
                     }
-                } else if (StarRec_PAL_strcmp("prompt", data->inst->gcf->src[0]) == 0) {
+                } else if (StarRec_PAL_strcmp("prompt", *data->inst->gcf->from) == 0) {
                     res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, "''");
                     if (res != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
@@ -108,7 +108,7 @@ int prompterSendRespMessage4PrompterThread(struct PromptInst *inst, struct Promp
                     }
                 } else {
                     res = 9;
-                    if (StarRec_PAL_strcmp("prompt_Domain", data->inst->gcf->src[0]) == 0) {
+                    if (StarRec_PAL_strcmp("prompt_Domain", *data->inst->gcf->from) == 0) {
                     res = prompterSendPromptResp(data->inst->gcf, data->inst->cdispatcher, status, 0, "''");
                     if (res != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,

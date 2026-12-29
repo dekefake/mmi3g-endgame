@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 unsigned int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 void *StarRec_PAL_fopen(const char *name, const char *mode);
@@ -15,7 +12,7 @@ int StarRec_PAL_remove(const char *name);
 void *internStarRec_PAL_calloc(unsigned int num, unsigned int size);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DSR_SetTrainingParams(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ed6d0");
+int DSR_SetTrainingParams(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ed6d0");
 
 static inline int SSDsr_SetTrainingParams(struct SSDsr *dsr, int user, const char *file)
 {
@@ -214,10 +211,10 @@ static inline int SSDsr_SetTrainingParams(struct SSDsr *dsr, int user, const cha
     return ret;
 }
 
-int DSR_SetTrainingParams(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_SetTrainingParams(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     int *user = 0;
     const char *file = 0;
     int ret = 0;
@@ -241,7 +238,7 @@ int DSR_SetTrainingParams(struct SSDsr *handle, struct DsrMessage *msg)
         ret = 1;
         goto done;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_SetTrainingParams: Invalid message type");
         ret = 1;
         goto done;

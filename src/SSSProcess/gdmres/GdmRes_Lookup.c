@@ -4,7 +4,6 @@
 int GdmRes_Run(struct GdmRes *res) __asm__("FUN_080a5c1c");
 void GdmRes_RestoreFrame(struct GdmRes *res) __asm__("FUN_080a7ee4");
 void GdmRes_StartFunc(struct GdmRes *res, int func) __asm__("FUN_080a85dc");
-int GdmRes_Lookup(struct GdmRes *res, void **target, int *slot, int *id) __asm__("FUN_080a8628");
 
 static inline struct GdmResNumber *findHandler(struct GdmRes *res, int event)
 {

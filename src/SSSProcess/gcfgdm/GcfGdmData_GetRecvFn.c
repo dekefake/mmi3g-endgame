@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int GcfGdmData_GetRecvFn(struct GdmData *d, void **out) __asm__("FUN_0804e220");
-
-int GcfGdmData_GetRecvFn(struct GdmData *d, void **out)
+int GcfGdmData_GetRecvFn(struct GdmData *d, int (**out)(struct GdmChan *c))
 {
     int ret = 0;
 

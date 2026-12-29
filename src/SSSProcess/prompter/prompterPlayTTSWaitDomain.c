@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 struct PromptDomain **elem) __asm__("FUN_080545d0");
 int prompterSendPlayTTSWaitDomainResp(struct GCFStruct *gcf, void *cdispatcher,
@@ -31,7 +29,7 @@ int prompterPlayTTSWaitDomain(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid parameter pGCFStruct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSWaitDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {

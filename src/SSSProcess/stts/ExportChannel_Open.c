@@ -3,7 +3,6 @@
 
 int SSSConfigMgr_Request(const char *path, void **mgr);
 int ConfigMgr_GetValueIntegerElem(void *mgr, const char *section, const char *key, int index, int *value);
-int GCFParse_Init(void **parser);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadCreate(void *thread, int (*fn)(struct Chan *), void *arg);
 int ExportConfig_Load(struct Chan *chan, void *config, struct ConfigSet *set) __asm__("FUN_080e3d3c");

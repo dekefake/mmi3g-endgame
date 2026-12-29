@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-const char *GdmDb_GetEnumName(struct GdmDb *db, int value) __asm__("FUN_08053c30");
-
 const char *GdmDb_GetEnumName(struct GdmDb *db, int value)
 {
     int i = 0;

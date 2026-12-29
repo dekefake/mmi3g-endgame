@@ -1,17 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_AppendFV(void *msg, void *fv);
-int GCFStruct_FreeFV(void *fv);
 int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, int max_timeout, int fin_timeout,
     const char *file, struct SSDsr *dsr) __asm__("FUN_080ea6c0");
-int DSR_RecogFromFile(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080eaea0");
+int DSR_RecogFromFile(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080eaea0");
 
-int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_RecogFromFile(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *rules = 0;
     const char *file = 0;
@@ -19,8 +13,8 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
     int *init_timeout = 0;
     int *max_timeout = 0;
     int *fin_timeout = 0;
-    void *fv = 0;
-    void *response = 0;
+    struct GCFFV *fv = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
     int err;
 
@@ -37,7 +31,7 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
-    if (msg->type == 3) {
+    if (msg->type == GCF_ABRT) {
         if (StarRec_PAL_MutexWait(dsr->audioLock) != 0)
             CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexWait() failed.");
         if (SSDsr_AbortRecog(dsr) != 0) {
@@ -51,7 +45,7 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
             CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() failed.");
         return 0;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Invalid message type");
         return 1;
     }

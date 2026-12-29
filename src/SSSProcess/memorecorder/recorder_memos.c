@@ -7,7 +7,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
     int result = 0;
     const char *key = 0;
     const char *prefix = 0;
-    char **str = 0;
+    struct DynString *str = 0;
     unsigned int len = 0;
     int end;
     int i, k;
@@ -57,7 +57,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                                     CDC_ThrowMsg(rec->cdispatcher,
                                         "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                                         "sss/SW/memorecorder/recorder.c", 5931, 1, 1);
-                                } else if (StarRec_PAL_remove(*str) != 0) {
+                                } else if (StarRec_PAL_remove(str->text) != 0) {
                                     CDC_ThrowMsg(rec->cdispatcher,
                                         "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                                         "sss/SW/memorecorder/recorder.c", 5936, 1, 1);
@@ -106,7 +106,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                             CDC_ThrowMsg(rec->cdispatcher,
                                 "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                                 "sss/SW/memorecorder/recorder.c", 6003, 1, 1);
-                        } else if (StarRec_PAL_remove(*str) != 0) {
+                        } else if (StarRec_PAL_remove(str->text) != 0) {
                             CDC_ThrowMsg(rec->cdispatcher, "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                                 "sss/SW/memorecorder/recorder.c", 6008, 1, 1);
                             ret = 7;
@@ -133,7 +133,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                         "sss/SW/memorecorder/recorder.c", 6044, 1, 1);
-                } else if (StarRec_PAL_remove(*str) != 0) {
+                } else if (StarRec_PAL_remove(str->text) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher, "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                         "sss/SW/memorecorder/recorder.c", 6051, 1, 1);
                     ret = 7;
@@ -207,7 +207,7 @@ int sRecorder_CBDeleteMemo(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBDeleteMemo(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 11921, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBDeleteMemo(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 11927, 1, 1);
         ret = 1;
@@ -268,13 +268,13 @@ int sRecorder_CBDeleteMemo(void *param, struct GCFStruct *call)
 }
 
 static inline int sRecorder_GCFCreateMemoLListFV(struct sRecorder *rec, const char *group, int index, int count,
-                                                 void **list)
+                                                 struct GCFFV **list)
 {
     int ret = 0;
     int result = 0;
     const char *key = 0;
     const char *value = 0;
-    void *item = 0;
+    struct GCFFV *item = 0;
     unsigned int len = 0;
     int i;
 
@@ -374,12 +374,12 @@ static inline int sRecorder_GCFCreateMemoLListFV(struct sRecorder *rec, const ch
 }
 
 static inline int sRecorder_GCFSendLListFVResp(struct sRecorder *rec, struct GCFStruct **resp, const char *name,
-                                               void **list, const char *errorName, const char *error)
+                                               struct GCFFV **list, const char *errorName, const char *error)
 {
     int ret = 0;
     void *append = 0;
-    void *item = 0;
-    void *empty = 0;
+    struct GCFFV *item = 0;
+    struct GCFFV *empty = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_GCFSendLListFVResp(): invalid parameter \"pRecorder\".",
@@ -471,7 +471,7 @@ int sRecorder_CBGetMemos(void *param, struct GCFStruct *call)
     const char *group = 0;
     int *index = 0;
     int *count = 0;
-    void *list = 0;
+    struct GCFFV *list = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_CBGetMemos(): invalid parameter \"pRecorder\".", "sss/SW/memorecorder/recorder.c",
@@ -481,7 +481,7 @@ int sRecorder_CBGetMemos(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetMemos(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 12108, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetMemos(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 12114, 1, 1);
         ret = 1;
@@ -552,8 +552,8 @@ int sRecorder_CBGetVersion(void *param, struct GCFStruct *call)
     struct sRecorder *rec = param;
     int ret = 0;
     struct GCFStruct *resp = 0;
-    void *list = 0;
-    void *item = 0;
+    struct GCFFV *list = 0;
+    struct GCFFV *item = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_CBGetVersion(): invalid parameter \"pRecorder\".",
@@ -563,7 +563,7 @@ int sRecorder_CBGetVersion(void *param, struct GCFStruct *call)
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetVersion(): invalid parameter \"pCallGCFStruct\".",
             "sss/SW/memorecorder/recorder.c", 12307, 1, 1);
         ret = 1;
-    } else if (call->type != 1) {
+    } else if (call->type != GCF_CALL) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CBGetVersion(): invalid message type received.",
             "sss/SW/memorecorder/recorder.c", 12313, 1, 1);
         ret = 1;

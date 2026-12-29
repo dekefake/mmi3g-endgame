@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strlen(const char *s);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
@@ -10,7 +8,7 @@ void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSDSR_GetMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
     __asm__("FUN_080e6b40");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-int DSR_LoadApplicationData(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ebe50");
+int DSR_LoadApplicationData(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080ebe50");
 
 static inline int SSDSR_LoadApplicationData(struct SSDsr *dsr, const char *name)
 {
@@ -97,10 +95,10 @@ static inline int SSDSR_LoadApplicationData(struct SSDsr *dsr, const char *name)
     return 0;
 }
 
-int DSR_LoadApplicationData(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_LoadApplicationData(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *name = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
     int err;
 
@@ -112,7 +110,7 @@ int DSR_LoadApplicationData(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_LoadApplicationData: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_LoadApplicationData: Invalid message type");
         return 1;
     }

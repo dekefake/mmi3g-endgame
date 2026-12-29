@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_remove(const char *path);
@@ -13,7 +11,7 @@ int StarRec_PAL_ftell(void *file);
 int StarRec_PAL_fclose(void *file);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DSR_SetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ec1cc");
+int DSR_SetSpeakerParams(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080ec1cc");
 
 static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
 {
@@ -99,10 +97,10 @@ static inline int SSDsr_SetSpeakerParams(struct SSDsr *dsr, const char *name)
     return 0;
 }
 
-int DSR_SetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_SetSpeakerParams(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *name = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
     int err;
 
@@ -114,7 +112,7 @@ int DSR_SetSpeakerParams(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_SetSpeakerParams: Invalid message type");
         return 1;
     }

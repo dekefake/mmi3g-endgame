@@ -14,7 +14,7 @@ int SAIPConfData_SetDevPrefixKey(struct SAIPConfData *conf, int no, char **id)
         ret = 4;
     } else {
         *id = 0;
-        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "DeviceIDs", &str, &len) != 0)
+        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "DeviceIDs", &str, &len) != 0)
             ret = 6;
         if (ret == 1 && (ret = SAIPConfData_GetListElem(no, &str, &len)) != 1) {
             ret = 1;

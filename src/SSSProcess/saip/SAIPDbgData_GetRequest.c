@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-int SAIPDbgData_GetRequest(struct GCFStruct *gcf, int *mode, struct GCFListFV **options, int *data)
+int SAIPDbgData_GetRequest(struct GCFStruct *gcf, int *mode, struct GCFFV **options, int *data)
 {
     int ret = 1;
     const char *modeStr = 0;

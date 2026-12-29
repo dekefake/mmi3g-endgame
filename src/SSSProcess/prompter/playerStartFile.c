@@ -111,7 +111,7 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
                                                         "prompt: Can not open prompt file");
                                                 }
                                                 if (inst->f180 == 1) {
-                                                    dynstring_t *ds = 0;
+                                                    struct DynString *ds = 0;
 
                                                     if (dynstring_init(&ds) != 0) {
                                                         CDispatcher_SendError2Router(inst->cdispatcher,
@@ -121,7 +121,7 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
                                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                                             "prompt: playerStartFile(), dynstring_append() failed !");
                                                     }
-                                                    CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
+                                                    CDispatcher_SendInfo2Router(inst->cdispatcher, ds->text);
                                                     if (ds != 0) {
                                                         if (dynstring_deInit(&ds) != 0) {
                                                             CDispatcher_SendError2Router(inst->cdispatcher,

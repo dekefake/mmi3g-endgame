@@ -69,7 +69,7 @@ static inline int saip_InitSSE_SetBSDFile(struct Saip *saip, struct SaipSseTable
                                 path) != 0)
                             SAIP_SendInfo(saip, "saip_InitSSE_SetBSDFile: BSD file not found.");
                         else
-                            SAIP_SendInfo(saip, saip->sseError->str);
+                            SAIP_SendInfo(saip, saip->sseError->text);
                         if (n == 0)
                             ret = 3;
                     }
@@ -282,7 +282,7 @@ static inline int SAIP_SendSSEInfo(struct Saip *saip)
              dynstring_append(saip->sseError, "SSE reports: %s.", msg) != 0)
         ret = 3;
     else
-        SAIP_SendInfo(saip, saip->sseError->str);
+        SAIP_SendInfo(saip, saip->sseError->text);
     return ret;
 }
 
@@ -311,7 +311,7 @@ static inline int saip_InitSSE_SetPostFile(struct Saip *saip)
                         "saip_InitSSE_SetBSDFile: StarRec_PAL_fopen(%s) failed.", path) != 0)
                         SAIP_SendInfo(saip, "saip_InitSSE_SetPostFile: PostCfg file not found.");
                     else
-                        SAIP_SendInfo(saip, saip->sseError->str);
+                        SAIP_SendInfo(saip, saip->sseError->text);
                     if (i == 0)
                         ret = 3;
                 }

@@ -66,7 +66,7 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
     } else if ((err = StarRec_IoFileInit(&io, file, 5, 0)) != 0) {
         if (dynstring_reset(conv->text) == 0
             && dynstring_append(conv->text, "StoreDBIDSCLBinStream(): StarRec_IoFileInit(%s) failed.\n", file) == 0)
-            CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
+            CDispatcher_SendError2Router(conv->cdispatcher, conv->text->text);
         ret = 6;
     } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreDBIDSCLBinStream(): StarRecSML_GetHeaderInformation() failed");
@@ -317,7 +317,7 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
     } else if ((err = StarRec_IoFileInit(&io, file, 5, 0)) != 0) {
         if (dynstring_reset(conv->text) == 0
             && dynstring_append(conv->text, "StoreSCLBinStream(): StarRec_IoFileInit(%s) failed.\n", file) == 0)
-            CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
+            CDispatcher_SendError2Router(conv->cdispatcher, conv->text->text);
         ret = 6;
     } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCLBinStream(): StarRecSML_GetHeaderInformation() failed");
@@ -549,7 +549,7 @@ static inline int OpenSMLFile(struct SPMConverter *conv, const char *path, char 
     if (path != 0 && encoding != 0 && conv != 0) {
         if ((err = StarRec_IoFileCRCInit(&conv->io, path, 1, 2)) != 0) {
             if (dynstring_reset(conv->text) == 0 && dynstring_append(conv->text, "OpenSMLFile(): StarRec_IoFileCRCInit(%s) failed.\n", path) == 0)
-                CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
+                CDispatcher_SendError2Router(conv->cdispatcher, conv->text->text);
             ret = 0;
         } else if ((err = StarRec_IoSeek(conv->io, 0, 2)) != 0) {
             ret = 0;

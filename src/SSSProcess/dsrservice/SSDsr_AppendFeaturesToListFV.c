@@ -17,8 +17,6 @@ enum {
     DSR_FEATURE_LIST
 };
 
-int GCFStruct_AppendIdentListFV(void *list, const char *value);
-int GCFStruct_SetFV_Attrib(void *fv, int type, int attrib);
 int SSDsr_AppendFeaturesToListFV(struct DsrFeature *feature, void *list, struct SSDsr *dsr) __asm__("FUN_080f1698");
 
 static __inline__ int checkFeatureName(unsigned char *name, int *invalid)
@@ -107,7 +105,7 @@ int SSDsr_AppendFeaturesToListFV(struct DsrFeature *feature, void *list, struct 
 {
     int ret = 0;
     int invalid;
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     unsigned char *name = 0;
     unsigned char *ident = 0;
     unsigned char *nameCopy = 0;

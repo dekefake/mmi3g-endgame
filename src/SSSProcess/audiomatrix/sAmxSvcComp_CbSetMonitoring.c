@@ -6,7 +6,7 @@ int sAmxSvcComp_CbSetMonitoring(void *data, void *message)
     struct AmxSvcComp *comp = data;
     struct GCFStruct *msg = message;
     int ret = 0;
-    struct GCFListFV *channels = 0;
+    struct GCFFV *channels = 0;
     const int *cycle = 0;
 
     if (comp == 0)
@@ -14,7 +14,7 @@ int sAmxSvcComp_CbSetMonitoring(void *data, void *message)
     else if (msg == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbSetMonitoring(): invalid parameter 'pMessage'.");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(comp->cdispatcher, "ERROR sAmxSvcComp_CbSetMonitoring: invalid GCF message type");
         ret = 1;
     } else if (comp->module->trace == 0) {

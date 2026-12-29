@@ -1,11 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int DSR_SetInfoMessage(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080eeacc");
+int DSR_SetInfoMessage(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080eeacc");
 
 int RecogResult_SendUtteranceScore() __asm__("FUN_080eeec8");
 int RecogResult_SendWordCount() __asm__("FUN_080ef09c");
@@ -120,10 +117,10 @@ static inline int SSDSR_SetInfoMessage(struct SSDsr *dsr, int level, int detail,
     return err;
 }
 
-int DSR_SetInfoMessage(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_SetInfoMessage(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     int *level = 0;
     int *detail = 0;
     const char *id = 0;
@@ -141,7 +138,7 @@ int DSR_SetInfoMessage(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_SetInfoMessage: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_SetInfoMessage: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetIdentifier(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_remove(const char *path);
 void *StarRec_PAL_fopen(const char *path, const char *mode);
@@ -12,7 +9,7 @@ int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename,
 int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_dirname, const char *cat,
                       const char *filename, char **path) __asm__("FUN_0806d3c0");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080f0570");
+int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080f0570");
 
 static inline int SSDSR_DeleteFileAvailable(struct SSDsr *dsr, int check, const char *directory, const char *category,
                                             const char *filename)
@@ -66,7 +63,7 @@ static inline int SSDSR_DeleteFileAvailable(struct SSDsr *dsr, int check, const 
     return ok;
 }
 
-int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg)
+int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct GCFStruct *msg)
 {
     int ret = 0;
     int check = 0;
@@ -74,7 +71,7 @@ int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg)
     const char *directory = 0;
     const char *category = 0;
     const char *filename = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
 
     if (dsr == 0) {
         ret = 1;
@@ -83,7 +80,7 @@ int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg)
         ret = 1;
     } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: SSDsr_SetErrorMsg() failed");
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
@@ -99,7 +96,7 @@ int SSDSR_DeleteFileAvailableCb(struct SSDsr *dsr, struct DsrMessage *msg)
         CDispatcher_SendError2Router(dsr->router, "SSDSR_DeleteFileAvailableCb: Unable to get parameter filename");
         ret = 1;
     } else {
-        if (StarRec_PAL_strcmp("DSR_DeleteFile", msg->name->text) != 0)
+        if (StarRec_PAL_strcmp("DSR_DeleteFile", *msg->to) != 0)
             check = 1;
         else
             ret = 0;

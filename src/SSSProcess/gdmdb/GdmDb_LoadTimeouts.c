@@ -9,9 +9,6 @@ void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void *internStarRec_PAL_realloc(void *p, unsigned int size);
 void internStarRec_PAL_free(void *p);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
-int GdmDb_FindCall(struct GdmDb *db, const char *name) __asm__("FUN_080533a4");
-
-int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout) __asm__("FUN_08053400");
 
 int GdmDb_LoadTimeouts(struct GdmDb *db, const char *path, int timeout)
 {

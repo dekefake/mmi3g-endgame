@@ -1,19 +1,9 @@
 #include "../starrec/dsrf.h"
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 typedef unsigned short u16;
-
-struct DynString {
-    char *text;
-    int f4;
-    int size;
-};
-
-struct DsrMessage {
-    int type;
-    int f4[2];
-    struct DynString *id;
-    struct DynString *name;
-};
 
 struct AudioStream {
     int f0[3];
@@ -32,11 +22,6 @@ struct DsrFrame {
     int f8;
     int snr;
     int energy;
-};
-
-struct DsrResponse {
-    int f0[6];
-    void *values;
 };
 
 struct DsrComponent {
@@ -84,7 +69,7 @@ struct SSDsr {
     int f96;
     void *resetLock;
     void *timerLock;
-    void *response;
+    struct GCFStruct *response;
     struct DynString *errorMsg;
     struct DynString *id;
     void *file;
@@ -112,8 +97,6 @@ struct SSDsr {
 
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_SemaSignal(void *sema);
-int GCFStruct_GetNextFV4Name(void *values, const char *name, void **fv);
-int GCFStruct_SetFV_Value(void *fv, int type, const char *value);
 void *internStarRec_PAL_malloc(unsigned int size);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n);
 int StarRec_PAL_TimerStart(void *timer, int ms, void *call, void *arg, int *id);
@@ -122,17 +105,10 @@ int ConfigMgr_GetValueString(void *mgr, const char *section, const char *key, co
     unsigned int *size);
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_reset(struct DynString *s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
 int CDispatcher_SendInfo2Router(void *router, const char *text);
 int CDispatcher_SendError2Router(void *router, const char *text);
 int CDispatcher_SendMsg2Router(void *router, const char *text);
-int CDispatcher_SendGCFStruct2Router(void *router, void *msg);
-int GCFStruct_CreateRespHeader(struct DsrMessage *msg, void **response);
-int GCFStruct_AppendStringFV(void *msg, const char *name, const char *value);
-int GCFStruct_FreeGCFStruct(void *msg);
+int CDispatcher_SendGCFStruct2Router(void *router, struct GCFStruct *msg);
 int SSDsr_SetErrorMsg(struct SSDsr *dsr, const char *prefix, const char *msg) __asm__("FUN_080e6480");
 int RecogFile_Write(void *vqv, int type, void *data) __asm__("FUN_080f2750");
 int SSDsr_AbortRecog(struct SSDsr *dsr) __asm__("FUN_080e963c");
@@ -140,7 +116,7 @@ int SSDsr_SendEvent2Router(struct SSDsr *dsr, const char *name) __asm__("FUN_080
 int SSDsr_SendRecogClosedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8a28");
 int SSDsr_SendSpeechDetectedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8b68");
 int SSDsr_SendSpeechConfirmedEvent2Router(struct SSDsr *dsr) __asm__("FUN_080e8ab4");
-int SSDsr_SetId(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080e650c");
+int SSDsr_SetId(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080e650c");
 int SSDSR_SetRecogFinished(struct SSDsr *dsr, int finished, struct DsrFrame *frame)
     __asm__("FUN_080e6580");
 void SSDsr_FreeList(void ***list) __asm__("FUN_080e6804");
@@ -149,7 +125,7 @@ int SSDsr_CallWhenIdle(struct SSDsr *dsr, int (*call)(struct SSDsr *dsr), struct
 void SSDsr_RecogCallback(int handle, int type, struct DsrFrame *frame, struct SSDsr *dsr) __asm__("FUN_080e95bc");
 int SSDSR_GetRecogResultTimeout_cb(void *timer, struct SSDsr *dsr) __asm__("FUN_080ea668");
 int SSDsr_IsRecogResultActive(struct SSDsr *dsr, int *active) __asm__("FUN_080e8898");
-int DSR_GetErrorMsg(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ec914");
+int DSR_GetErrorMsg(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ec914");
 int SSDsr_RegisterDSRCallbackEventChange(struct SSDsr *dsr, void *call, void *arg) __asm__("FUN_080e65b4");
 int SSDSR_GetConfigMMAPDirectory(struct SSDsr *dsr, void *mgr, const char *key, char **out) __asm__("FUN_080e6a1c");
 int SSDsr_SetTimer(struct SSDsr *dsr, void *call, void *arg) __asm__("FUN_080e6698");

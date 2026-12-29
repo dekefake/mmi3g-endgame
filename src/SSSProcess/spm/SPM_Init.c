@@ -21,8 +21,6 @@ int StarRec_PAL_MutexInit(void **mutex);
 int StarRec_PAL_MutexDeInit(void **mutex);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned size);
 void *internStarRec_PAL_malloc(unsigned size);
-int dynstring_init(char ***str);
-int dynstring_deInit(char ***str);
 int SPM_DeInit(struct SPM **instance) __asm__("FUN_08074b6c");
 int SPM_ConfigCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071a44");
 int SPM_ConvertListCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071dd4");
@@ -156,7 +154,7 @@ static inline int InitTracer(struct SPM *spm, void *config, struct Tracer **trac
 bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPMCallbacks *callbacks)
 {
     bool err = 0;
-    char **str = 0;
+    struct DynString *str = 0;
     struct SPM *spm = 0;
     int queueDepth = 0;
     int maxNoSCL = 0;
@@ -264,29 +262,29 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             "priority:INT, strlen_max:INT ,                                              compare_alg: [SPM_CMP_STD, "
             "SPM_CMP_DIN5007, SPM_CMP_DANISH,                                               SPM_CMP_SWEDISH, "
             "SPM_CMP_LEX, SPM_CMP_USER0, SPM_CMP_USER1,                                               SPM_CMP_USER2, "
-            "SPM_CMP_USER3, SPM_CMP_USER4 ]", *str,
+            "SPM_CMP_USER3, SPM_CMP_USER4 ]", str->text,
                    SPM_ConfigCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher, "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_Config) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertList",
             "match_list:STRING, convert_list:STRING,                         convert_column:STRING, sort_column: "
             "[true, false],                          storage_type: [SPM_PERSISTENT, SPM_PERSISTENT_2_1, "
-            "SPM_TEMPORARY]", *str,
+            "SPM_TEMPORARY]", str->text,
                    SPM_ConvertListCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_ConvertList) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListAbort", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListAbort", "", str->text,
                    SPM_ConvertListAbortCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR v(): CDispatcher_AddSvcCall(SPM_ConvertListAbort) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListGetStatus", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListGetStatus", "", str->text,
                    SPM_ConvertListGetStatusCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_ConvertListGetStatus) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListWait", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListWait", "", str->text,
                    SPM_ConvertListWaitCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher, "ERROR v(): CDispatcher_AddSvcCall(SPM_ConvertListWait) failed.");
             err = 1;
@@ -296,27 +294,27 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
                 "ERROR SPM_Init(): CDispatcher_AddAbrtMsgListener(SPM_ConvertListWait) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchPrepare",
-            "convert_list_persistent:STRING, convert_list_temp:STRING", *str,
+            "convert_list_persistent:STRING, convert_list_temp:STRING", str->text,
                    SPM_MatchPrepareCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_MatchPrepare) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_Match",
-            "rec_results :LIST(1) OF STRING, convert_list:STRING", *str,
+            "rec_results :LIST(1) OF STRING, convert_list:STRING", str->text,
                    SPM_MatchCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher, "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_Match) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchAbort", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchAbort", "", str->text,
                    SPM_MatchAbortCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_MatchAbort) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchGetStatus", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchGetStatus", "", str->text,
                    SPM_MatchGetStatusCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_MatchGetStatus) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchWait", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchWait", "", str->text,
                    SPM_MatchWaitCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(SPM_MatchWait): CDispatcher_AddSvcCall() failed.");
@@ -327,25 +325,25 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddAbrtMsgListener(SPM_MatchWait) failed.");
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchResetResult", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchResetResult", "", str->text,
                    SPM_MatchResetResultCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR v(): CDispatcher_AddSvcCall(SPM_MatchResetResult) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListAvailable",
-            "convert_list:STRING", *str,
+            "convert_list:STRING", str->text,
                    SPM_ConvertListAvailableCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR v(): CDispatcher_AddSvcCall(SPM_ConvertListAvailable) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ConvertListDelete",
-            "convert_list:STRING", *str,
+            "convert_list:STRING", str->text,
                    SPM_ConvertListDeleteCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR v(): CDispatcher_AddSvcCall(SPM_ConvertListDelete) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_ResultListDelete",
-            "result_list:STRING, file_type : [SPM_RES_TEF, SPM_RES_TXT,SPM_RES_SML]", *str,
+            "result_list:STRING, file_type : [SPM_RES_TEF, SPM_RES_TXT,SPM_RES_SML]", str->text,
                    SPM_ResultListDeleteCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR v(): CDispatcher_AddSvcCall(SPM_ResultListDelete) failed.");
@@ -359,7 +357,7 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_MatchGetResult",
             "result_list: STRING, result_list_type :[SPM_RES_TEF, SPM_RES_TXT,SPM_RES_SML],                         "
-            "nRes:INT, result_column: STRING", *str,
+            "nRes:INT, result_column: STRING", str->text,
                    SPM_MatchGetResultCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_MatchGetResult) failed.");
@@ -370,13 +368,13 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             "def_version_list: LIST(2) OF STRING, need_version_list:LIST(2) OF STRING, "
             "getversion_error:[SSS_OK,SSS_ERROR,SSS_TIMEOUT]") != 0) {
             err = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_GetVersion", "", *str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_GetVersion", "", str->text,
                    SPM_GetVersionCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_GetVersionInfo) failed.");
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_GetVersionInfo",
-            "confusion_matrix:STRING,confusion_matrix_no :INT ", *str,
+            "confusion_matrix:STRING,confusion_matrix_no :INT ", str->text,
                    SPM_GetVersionInfoCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_GetVersionInfo) failed.");
@@ -389,7 +387,7 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             "SPM_ERROR") != 0) {
             err = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, spm->callbacks->f0, "SPM_CheckLanguageSupport",
-            "languages:LIST(1) OF STRING", *str,
+            "languages:LIST(1) OF STRING", str->text,
                    SPM_CheckLanguageSupportCB, spm) != 0) {
             CDispatcher_SendError2Router(cdispatcher,
                 "ERROR SPM_Init(): CDispatcher_AddSvcCall(SPM_GetVersionInfo) failed.");

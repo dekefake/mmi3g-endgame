@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "codecs.h"
 
-struct QueueStatus {
-    int count;
-    int f4[2];
-};
-
-int MsgQueue_GetStatus(void *queue, struct QueueStatus *status);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 void *memset(void *p, int c, unsigned int size);
 
 int EncoderAns_Close(struct EncoderAns *codec)
@@ -15,7 +8,7 @@ int EncoderAns_Close(struct EncoderAns *codec)
     int ret = 0;
     int event = 0;
     int last = 2;
-    struct QueueStatus status;
+    struct MsgQueueStatus status;
     void *msg = 0;
     int i;
 

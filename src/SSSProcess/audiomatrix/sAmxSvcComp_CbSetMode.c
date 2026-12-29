@@ -22,7 +22,7 @@ int sAmxSvcComp_CbSetMode(void *data, void *message)
         CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CbSetMode(): invalid parameter \"pMessage\".",
             "sss/SW/audiomatrix/amxsvccomp.c", 3626, 1, 1);
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CbSetMode(): invalid GCF message type.",
             "sss/SW/audiomatrix/amxsvccomp.c", 3635, 1, 1);
         ret = 1;

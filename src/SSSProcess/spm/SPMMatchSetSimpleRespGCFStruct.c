@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
-int GCFStruct_InitFV(struct GCFFV **fv, const char *name);
-int GCFStruct_SetFV_Value(struct GCFFV *fv, int type, const char *value);
-int GCFStruct_FreeFV(struct GCFFV *fv);
 int SPMMatchSetSimpleRespGCFStruct(struct GCFStruct *msg, unsigned status) __asm__("FUN_0807d2a4");
 
 int SPMMatchSetSimpleRespGCFStruct(struct GCFStruct *msg, unsigned status)

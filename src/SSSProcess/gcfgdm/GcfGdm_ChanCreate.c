@@ -1,54 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-struct GdmChanOps {
-    void *call;
-    void *recv;
-    void *send;
-    void *timer;
-    struct GdmData *ctx;
-};
-
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
-int MsgQueue_Init(void **queue, int size);
-int GCFParse_Init(void **parser);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *), void *arg);
-int GcfGdmData_Create(struct GdmData **d) __asm__("FUN_0804dd7c");
-int GcfGdmData_StartThread(struct GdmData *d, const char *name) __asm__("FUN_0804e70c");
-int GcfGdmData_SetName(struct GdmData *d, void *name) __asm__("FUN_0804ef50");
-int GcfGdmData_SetEntries(struct GdmData *d, void *v) __asm__("FUN_0804e030");
-int GcfGdmData_SetStates(struct GdmData *d, void *v) __asm__("FUN_0804e0d4");
-int GcfGdmData_SetQueue(struct GdmData *d, void *v) __asm__("FUN_0804e5c4");
-int GcfGdmData_SetReplyQueue(struct GdmData *d, void *v) __asm__("FUN_0804e668");
-int GcfGdmData_SetParser(struct GdmData *d, void *v) __asm__("FUN_0804e8f4");
-int GcfGdmData_SetF52(struct GdmData *d, void *v) __asm__("FUN_0804e9a4");
-int GcfGdmData_GetThread(struct GdmData *d, void **out) __asm__("FUN_0804e76c");
-int GcfGdmData_SetState(struct GdmData *d, int v) __asm__("FUN_0804e120");
-void *GcfGdm_ChanThread(void *arg) __asm__("FUN_0804ce84");
-int GcfGdm_ChanCall() __asm__("FUN_0804b7b0");
-int GcfGdm_ChanRecv() __asm__("FUN_0804b840");
-int GcfGdm_ChanSend() __asm__("FUN_0804bac8");
-int GcfGdm_ChanTimer() __asm__("FUN_0804ba84");
 
-int GcfGdm_ChanDeInit() __asm__("FUN_0804b700");
-int GcfGdm_ChanNotSupported() __asm__("FUN_0804b7a0");
-int GcfGdm_ChanStart() __asm__("FUN_0804b7ec");
-int GcfGdm_ChanStop() __asm__("FUN_0804b820");
-int GcfGdm_ChanOk() __asm__("FUN_0804b874");
-int GcfGdm_ChanNotSupported2() __asm__("FUN_0804b884");
-int GcfGdm_ChanRegister() __asm__("FUN_0804b894");
-int GcfGdm_ChanNotSupported3() __asm__("FUN_0804bab8");
-int GcfGdm_ChanNotSupported4() __asm__("FUN_0804bb04");
-int GcfGdm_ChanReinit() __asm__("FUN_0804bc98");
-int GcfGdm_ChanDispatch() __asm__("FUN_0804bd50");
-int GcfGdm_ChanCtrl() __asm__("FUN_0804bfb0");
-
-struct GdmRegistration {
-    const char *name;
-    const char *text;
-};
-
-struct GdmRegistration gdm_registrations[10] = {
+struct GdmEntry gdm_registrations[10] = {
     { "REGS",
         "GCF_Version='1.0' INFO='GDMService: Harman/Becker Automotive Systems GmbH ID_GCFGDM=1.1.2' "
         "VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={gddname:STRING='%GDD', "
@@ -77,9 +33,7 @@ struct GdmState gdm_states[3] = {
     { GcfGdm_ChanStop, GcfGdm_ChanOk, GcfGdm_ChanDispatch, GcfGdm_ChanReinit, GcfGdm_ChanNotSupported },
 };
 
-int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name) __asm__("FUN_0804c0f4");
-
-int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name)
+int GcfGdm_ChanCreate(struct GdmChan **out, char **name)
 {
     struct GdmData *d = 0;
     void *parser = 0;
@@ -87,11 +41,11 @@ int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name)
     void *queue = 0;
     void *reply = 0;
     void *thread = 0;
-    struct GdmChanOps *c;
+    struct GdmChan *c;
 
     if (out == 0)
         return 1;
-    *out = internStarRec_PAL_calloc(1, 20);
+    *out = internStarRec_PAL_calloc(1, sizeof(**out));
     if (*out == 0)
         return 3;
     GcfGdmData_Create(&d);
@@ -111,7 +65,7 @@ int GcfGdm_ChanCreate(struct GdmChanOps **out, void *name)
     GcfGdmData_SetParser(d, parser);
     if (GCFParse_Init(&parser2) != 0)
         return 4;
-    GcfGdmData_SetF52(d, parser2);
+    GcfGdmData_SetThreadParser(d, parser2);
     GcfGdmData_GetThread(d, &thread);
     if (StarRec_PAL_ThreadCreate(thread, GcfGdm_ChanThread, *out) != 0)
         return 4;

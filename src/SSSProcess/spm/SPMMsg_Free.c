@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "msg.h"
 
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-
 int SPMMsg_Free(struct SPMMsg **msg)
 {
     struct SPMMsgParam *p;

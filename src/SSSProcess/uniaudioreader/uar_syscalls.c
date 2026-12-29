@@ -139,7 +139,7 @@ int uarSysCallCtrlReset(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallCtrlReset(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 448);
-        } else if (gcfstrct->type != 5) {
+        } else if (gcfstrct->type != GCF_CTRL) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallCtrlReset(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 457);
@@ -266,7 +266,7 @@ int uarSysCallGetStatusCallback(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallGetStatusCallback(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1084);
-        } else if (gcfstrct->type != 1) {
+        } else if (gcfstrct->type != GCF_CALL) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallGetStatusCallback(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1092);
@@ -322,7 +322,7 @@ int uarSysCallStopCallback(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallStopCallback(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 976);
-        } else if (gcfstrct->type != 1) {
+        } else if (gcfstrct->type != GCF_CALL) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallStopCallback(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 984);

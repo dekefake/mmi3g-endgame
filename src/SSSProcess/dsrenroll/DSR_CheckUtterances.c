@@ -43,7 +43,7 @@ int DSR_CheckUtterances(void *data, struct GCFStruct *msg)
     int patternId = -1;
     unsigned int count = -1;
     int *list = 0;
-    void *fv = 0;
+    struct GCFFV *fv = 0;
     struct GCFStruct *resp = 0;
     unsigned int i;
     const char *text = 0;
@@ -57,7 +57,7 @@ int DSR_CheckUtterances(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_CheckUtterances: Invalid message type");
         return 1;
     }

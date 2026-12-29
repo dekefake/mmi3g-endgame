@@ -1,8 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DSR_EndTraining(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ecf08");
+int DSR_EndTraining(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ecf08");
 
 static inline int SSDsr_EndTraining(struct SSDsr *dsr)
 {
@@ -38,10 +37,10 @@ static inline int SSDsr_EndTraining(struct SSDsr *dsr)
     return ret;
 }
 
-int DSR_EndTraining(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_EndTraining(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     int ret = 0;
     int err;
 
@@ -57,7 +56,7 @@ int DSR_EndTraining(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_EndTraining: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_EndTraining: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

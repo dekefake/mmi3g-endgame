@@ -34,7 +34,7 @@ int SetLanguage2SCL(struct SPMConverter *conv)
                 ret = 0;
             else if (region != 0 && *region != 0)
                 ret = dynstring_append(conv->text, "_%s", region) == 0;
-            if (ret == 1 && Spellm_BiCompressLanguages(conv->spellm, conv->text, 1) != 0) {
+            if (ret == 1 && Spellm_BiCompressLanguages(conv->spellm, &conv->text->text, 1) != 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher,
                                              "SetLanguage2SCL(): Spellm_BiCompressLanguages() failed.");
                 ret = 0;

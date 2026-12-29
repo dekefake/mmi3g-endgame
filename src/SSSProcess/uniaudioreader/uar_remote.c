@@ -20,9 +20,6 @@ int uarRemote(struct uar *uar, struct uarPlay *const play) __asm__("FUN_080fa714
 void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n);
 unsigned int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *d, const char *s);
-int dynstring_init(void *str);
-int dynstring_deInit(void *str);
-int dynstring_append(void *str, const char *fmt, ...);
 
 int uarRemoteReceiveBuffer(struct uar *uar, char *receiveBuffer, unsigned int desiredByteSize)
 {
@@ -276,7 +273,7 @@ static inline int uarRemoteMsgFileResponse(struct uar *uar, struct uarPlay *cons
 {
     unsigned int i = 0;
     int ret = 1;
-    char **text = 0;
+    struct DynString *text = 0;
 
     if (uar == 0)
         uarError(0, 1, "uarRemoteMsgFileResponse(), invalid parameter \"uar\"", UAR_FILE, 731);
@@ -309,7 +306,7 @@ static inline int uarRemoteMsgFileResponse(struct uar *uar, struct uarPlay *cons
                         else if (dynstring_append(text, play->files[i]) != 0)
                             uarError(uar->cdispatcher, 1, "uarRemoteMsgFileResponse(), function call dynstring_append() failed", UAR_FILE, 845);
                         else
-                            uarError(uar->cdispatcher, 0, *text, UAR_FILE, 852);
+                            uarError(uar->cdispatcher, 0, text->text, UAR_FILE, 852);
                         if (text != 0) {
                             if (dynstring_deInit(&text) != 0)
                                 uarError(uar->cdispatcher, 1, "uarRemoteMsgFileResponse(), function call dynstring_deInit() failed", UAR_FILE, 862);

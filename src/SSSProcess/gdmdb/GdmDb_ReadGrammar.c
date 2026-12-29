@@ -1,13 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadGrammar(struct GdmDb *db, void *bs) __asm__("FUN_080e5580");
-
 static inline struct GdmStrList *GdmDb_AddCmd(struct GdmDb *db, const char *name, int id)
 {
     if (db == 0)
         return 0;
-    if (GdmDb_Reserve(&db->cmds, &db->n_cmds, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->cmds, &db->n_cmds, id, 4) == 0)
         return 0;
     if (db->cmds[id] != 0)
         return 0;
@@ -26,7 +24,7 @@ static inline const char **GdmDb_AddCmdItem(struct GdmDb *db, struct GdmStrList 
 {
     if (db == 0 || cmd == 0)
         return 0;
-    if (GdmDb_Reserve(&cmd->items, &cmd->n, id, 4) == 0)
+    if (GdmDb_Reserve((void **)&cmd->items, &cmd->n, id, 4) == 0)
         return 0;
     cmd->used++;
     if (name != 0) {
@@ -44,7 +42,7 @@ static inline struct GdmName *GdmDb_AddEnum(struct GdmDb *db, const char *name, 
     if (db == 0)
         return 0;
     i = db->names_used++;
-    if (GdmDb_Reserve(&db->enums, &db->n_enums, i, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->enums, &db->n_enums, i, 4) == 0)
         return 0;
     if (db->enums[i] != 0)
         return 0;
@@ -66,7 +64,7 @@ static inline struct GdmName *GdmDb_AddId(struct GdmDb *db, const char *name, in
     if (db == 0)
         return 0;
     i = db->ids_used++;
-    if (GdmDb_Reserve(&db->ids, &db->n_ids, i, 4) == 0)
+    if (GdmDb_Reserve((void **)&db->ids, &db->n_ids, i, 4) == 0)
         return 0;
     if (db->ids[i] != 0)
         return 0;
@@ -97,7 +95,7 @@ int GdmDb_ReadGrammar(struct GdmDb *db, void *bs)
 
     if (db == 0 || bs == 0)
         return 2;
-    db->grammar = 0;
+    db->hasGrammar = 0;
     if (StarRec_BStrFindBlock(bs, 0x4752414d, &size) != 0 || size < 0)
         return 0;
     if (size == 0)
@@ -158,6 +156,6 @@ int GdmDb_ReadGrammar(struct GdmDb *db, void *bs)
                 return 1;
         }
     }
-    db->grammar = 1;
+    db->hasGrammar = 1;
     return 0;
 }

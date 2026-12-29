@@ -1,11 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-rerun-cse-after-loop */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
+int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, struct GCFStruct *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
-int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ee0cc");
+int DSR_GetVersion(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080ee0cc");
 
 static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char **info)
 {
@@ -78,10 +77,10 @@ static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char
     return ret;
 }
 
-int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_GetVersion(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     char *info = 0;
     const char *version = 0;
     int ret = 0;
@@ -98,7 +97,7 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

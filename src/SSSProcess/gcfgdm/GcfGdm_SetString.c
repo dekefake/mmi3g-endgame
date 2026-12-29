@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
 unsigned int StarRec_PAL_strlen(const char *s);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
 char *StarRec_PAL_strcpy(char *d, const char *s);
-
-int GcfGdm_SetString(char **dst, const char *src) __asm__("FUN_0804d948");
 
 int GcfGdm_SetString(char **dst, const char *src)
 {

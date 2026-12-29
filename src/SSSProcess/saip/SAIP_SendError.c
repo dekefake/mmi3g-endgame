@@ -4,7 +4,7 @@
 int SAIP_SendError(struct Saip *saip, const char *msg)
 {
     int res = 0;
-    dynstring_t *str = 0;
+    struct DynString *str = 0;
     int ret = 1;
     int err = 0;
 
@@ -20,7 +20,7 @@ int SAIP_SendError(struct Saip *saip, const char *msg)
         if (err == 1)
             res = CDispatcher_SendError2Router(saip->cdispatcher, msg);
         else
-            res = CDispatcher_SendError2Router(saip->cdispatcher, str->str);
+            res = CDispatcher_SendError2Router(saip->cdispatcher, str->text);
         if (res != 0)
             ret = 3;
         if (str != 0)

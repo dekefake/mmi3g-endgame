@@ -34,9 +34,9 @@ static inline int prompterGetPromptInst4ABRTWait(struct PromptComp *comp, struct
         ret = 9;
     } else {
         while (inst != 0) {
-            if (inst->waitRespGcf != 0 && inst->waitRespGcf->dst[0] != 0 && gcf->src[0] != 0 &&
+            if (inst->waitRespGcf != 0 && inst->waitRespGcf->to[0] != 0 && *gcf->from != 0 &&
                 inst->waitRespGcf->id == gcf->id &&
-                StarRec_PAL_strcmp(inst->waitRespGcf->dst[0], gcf->src[0]) == 0) {
+                StarRec_PAL_strcmp(inst->waitRespGcf->to[0], *gcf->from) == 0) {
                 found = 1;
                 *pinst = inst;
                 inst = 0;
@@ -73,7 +73,7 @@ int prompterABRTWait(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterABRTWait: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 3) {
+        } else if (gcf->type != GCF_ABRT) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterABRTWait: Invalid message type");
             ret = 1;
         } else if (prompterGetPromptInst4ABRTWait(comp, gcf, &inst) != 1) {
