@@ -1,36 +1,34 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/msg.h"
 
-int internStarRec_PAL_malloc();
+struct SPMMsgParam *SPMMsg_NewParam(void) __asm__("FUN_08081130");
 
-int SPMResult_920(void) __asm__("FUN_08081130");
-
-int SPMResult_920(void)
+struct SPMMsgParam *SPMMsg_NewParam(void)
 {
-    int t1;
-    t1 = internStarRec_PAL_malloc(28);
-    if (t1 != 0) {
-        F(t1, 4, int) = -1;
-        F(t1, 24, int) = 0;
-        F(t1, 0, int) = 0;
-        F(t1, 16, int) = 0;
-        F(t1, 20, int) = 0;
-        F(t1, 8, int) = 0;
-        F(t1, 12, int) = 0;
+    struct SPMMsgParam *param = internStarRec_PAL_malloc(sizeof(*param));
+
+    if (param != 0) {
+        param->value = -1;
+        param->next = 0;
+        param->name = 0;
+        param->strings = 0;
+        param->current = 0;
+        param->str = 0;
+        param->gcf = 0;
     }
-    return t1;
+    return param;
 }
 
-int SPMResult_921(int a0) __asm__("FUN_08081160");
+struct SPMMsg *SPMMsg_Create(int type) __asm__("FUN_08081160");
 
-int SPMResult_921(int a0)
+struct SPMMsg *SPMMsg_Create(int type)
 {
-    int t1;
-    t1 = internStarRec_PAL_malloc(12);
-    if (t1 != 0) {
-        F(t1, 0, int) = a0;
-        F(t1, 4, int) = 0;
-        F(t1, 8, int) = 0;
+    struct SPMMsg *msg = internStarRec_PAL_malloc(sizeof(*msg));
+
+    if (msg != 0) {
+        msg->type = type;
+        msg->first = 0;
+        msg->count = 0;
     }
-    return t1;
+    return msg;
 }

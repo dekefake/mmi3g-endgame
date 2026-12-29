@@ -1,25 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int StarRecSML_SetStreamPos();
-int StarRecSML_CheckNextLine();
+int StarRecSML_SetStreamPos(void *sml, int line);
+int StarRecSML_CheckNextLine(void *sml);
 
-int SPMCheck_879(int a0) __asm__("FUN_08079a20");
+int SPMMatch_SeekLine(void *sml, int line) __asm__("FUN_08079a20");
 
-int SPMCheck_879(int a0)
+int SPMMatch_SeekLine(void *sml, int line)
 {
-    int t1, t2, t3, t4;
-    if (a0 == 0) {
-        t4 = 0;
-        return t4;
-    }
-    t1 = StarRecSML_SetStreamPos();
-    if (t1 != 0) {
-        t4 = 0;
-        return t4;
-    }
-    t2 = StarRecSML_CheckNextLine(a0);
-    t3 = (t2 == 0);
-    t4 = t3;
-    return t4;
+    if (sml == 0)
+        return 0;
+    if (StarRecSML_SetStreamPos(sml, line) != 0)
+        return 0;
+    return StarRecSML_CheckNextLine(sml) == 0;
 }

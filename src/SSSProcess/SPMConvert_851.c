@@ -1,19 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/response.h"
 
-int GCFStruct_FreeFV();
+int SPMConvert_ClearResponse(struct GCFMessage *resp) __asm__("FUN_08078048");
 
-int SPMConvert_851(int a0) __asm__("FUN_08078048");
-
-int SPMConvert_851(int a0)
+int SPMConvert_ClearResponse(struct GCFMessage *resp)
 {
-    int t2, t3, t4;
-    if (a0 == 0) {
-        t4 = 0;
-        return t4;
-    }
-    t2 = GCFStruct_FreeFV(F(a0, 24, int));
-    t3 = (t2 == 0);
-    t4 = t3;
-    return t4;
+    if (resp == 0)
+        return 0;
+    return GCFStruct_FreeFV(resp->values) == 0;
 }

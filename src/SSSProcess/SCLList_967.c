@@ -1,15 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/result.h"
 
-int SCLList_967(int a0, int a1, int a2) __asm__("FUN_0808267c");
+int SPMResultItem_SetString(struct SPMResultItem *item, int column, char *str) __asm__("FUN_0808267c");
 
-int SCLList_967(int a0, int a1, int a2)
+int SPMResultItem_SetString(struct SPMResultItem *item, int column, char *str)
 {
-    int t4;
-    t4 = 1;
-    if (a0 == 0 || a2 == 0 || a1 < 0)
-        t4 = 0;
+    int ret = 1;
+
+    if (item == 0 || str == 0 || column < 0)
+        ret = 0;
     else
-        F(((a1 << 2) + F(a0, 0, int)), 0, int) = a2;
-    return t4;
+        item->strings[column] = str;
+    return ret;
 }

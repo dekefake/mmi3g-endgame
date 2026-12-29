@@ -42,28 +42,36 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, void *params)
     void *gcf = 0;
     struct GdmData *d;
 
-    ret = 2;
     if (c == 0 || text == 0) {
+        ret = 2;
     } else {
         d = c->ctx;
-        if (dynstring_init(&ds) == 0 && GcfGdmData_GetF52(d, &parser) == 0
-            && GcfGdmData_GetF56F60(d, &timer, &timerId) == 0
-            && GCFParse_Parse(parser, text, &gcf) == 0 && GcfGdmData_SetGddName(d, gcf) == 0
-            && StarRec_PAL_TimerStart(timer, 1000, GcfGdm_TimerCb, c, &timerId) == 0
-            && GcfGdmData_SetF60(d, timerId) == 0) {
+        if (dynstring_init(&ds) != 0) {
+            ret = 2;
+        } else if (GcfGdmData_GetF52(d, &parser) != 0) {
+            ret = 2;
+        } else if (GcfGdmData_GetF56F60(d, &timer, &timerId) != 0) {
+            ret = 2;
+        } else if (GCFParse_Parse(parser, text, &gcf) != 0) {
+            ret = 2;
+        } else if (GcfGdmData_SetGddName(d, gcf) != 0) {
+            ret = 2;
+        } else if (StarRec_PAL_TimerStart(timer, 1000, GcfGdm_TimerCb, c, &timerId) != 0) {
+            ret = 2;
+        } else if (GcfGdmData_SetF60(d, timerId) != 0) {
+            ret = 2;
+        } else if (GcfGdmData_Open(d, params, &err, ds) != 0) {
+            ret = 2;
+            GcfGdm_SendError(c, 0, err, 0);
+            GcfGdm_Error(c, ds->str);
+        } else {
             ret = 1;
-            if (GcfGdmData_Open(d, params, &err, ds) != 0) {
-                ret = 2;
-                GcfGdm_SendError(c, 0, err, 0);
-                GcfGdm_Error(c, ds->str);
-            }
         }
         if (GCFParse_FreeGCFStruct(parser, gcf) != 0)
             ret = 2;
         if (dynstring_deInit(&ds) != 0)
             ret = 2;
     }
-    __asm__("" : "+r" (ret));
     if (ret == 2) {
         GcfGdm_Reset(c);
         if (GcfGdm_SetStateName(c, "ERROR") != 0)

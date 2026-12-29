@@ -1,27 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/result.h"
 
-int StarRec_PAL_MutexWait();
-int StarRec_PAL_MutexSignal();
+int SPMResult_GetList(struct SPMResult *result, char **list) __asm__("FUN_080825bc");
 
-int SCLList_965(int a0, int a1) __asm__("FUN_080825bc");
-
-int SCLList_965(int a0, int a1)
+int SPMResult_GetList(struct SPMResult *result, char **list)
 {
-    int t4, t6, t7, t8, t9;
-    if (a0 == 0 || a1 == 0) {
-        t9 = 0;
-        return t9;
-    }
-    t4 = StarRec_PAL_MutexWait(F(a0, 0, int));
-    if (t4 != 0) {
-        t9 = 0;
-        return t9;
-    }
-    t6 = F(a0, 0, int);
-    F(a1, 0, int) = F(a0, 56, int);
-    t7 = StarRec_PAL_MutexSignal(t6);
-    t8 = (t7 == 0);
-    t9 = t8;
-    return t9;
+    if (result == 0 || list == 0)
+        return 0;
+    if (StarRec_PAL_MutexWait(result->mutex) != 0)
+        return 0;
+    *list = result->f56;
+    return StarRec_PAL_MutexSignal(result->mutex) == 0;
 }

@@ -1,33 +1,26 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saop/saop.h"
 
-int internStarRec_PAL_calloc();
-int ConfigMgr_GetValueString();
-int StarRec_PAL_memcpy();
+int SaopCore_GetIdleName(void *configMgr, char **name) __asm__("FUN_08090ca8");
 
-int SCLList_1103(int a0, int a1) __asm__("FUN_08090ca8");
-
-int SCLList_1103(int a0, int a1)
+int SaopCore_GetIdleName(void *configMgr, char **name)
 {
-    int fr[2];
-    int t3, t5, t9;
-    t9 = 0;
-    F((int)fr, 0, int) = 0;
-    F((int)fr, 4, int) = 0;
-    if (a0 == 0 || a1 == 0)
-        t9 = 1;
+    int ret = 0;
+    const char *val;
+    unsigned int len;
+
+    len = 0;
+    val = 0;
+    if (configMgr == 0 || name == 0)
+        ret = 1;
+    else if (ConfigMgr_GetValueString(configMgr, "SAOP", "AmxIdleName", &val, &len) != 0)
+        ret = 7;
     else {
-        t3 = ConfigMgr_GetValueString(a0, (int)"SAOP", (int)"AmxIdleName", ((int)fr + 4), (int)fr);
-        if (t3 != 0)
-            t9 = 7;
-        else {
-            t5 = internStarRec_PAL_calloc((F((int)fr, 0, int) + 1), 1);
-            F(a1, 0, int) = t5;
-            if (t5 == 0)
-                t9 = 2;
-            else
-                StarRec_PAL_memcpy(t5, F((int)fr, 4, int), F((int)fr, 0, int));
-        }
+        *name = internStarRec_PAL_calloc(len + 1, 1);
+        if (*name == 0)
+            ret = 2;
+        else
+            StarRec_PAL_memcpy(*name, val, len);
     }
-    return t9;
+    return ret;
 }

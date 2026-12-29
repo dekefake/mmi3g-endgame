@@ -1,23 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/scl.h"
 
-int internStarRec_PAL_calloc();
+int SCL_SetData(struct SCL *scl, char *data, int size) __asm__("FUN_08084480");
 
-int SCLList_1009(int a0, int a1, int a2) __asm__("FUN_08084480");
-
-int SCLList_1009(int a0, int a1, int a2)
+int SCL_SetData(struct SCL *scl, char *data, int size)
 {
-    int t3, t4, t5;
-    t5 = 1;
-    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = internStarRec_PAL_calloc(1, 12)) == 0) {
-        t5 = 0;
+    struct SCLData *buf;
+    int ret = 1;
+
+    if (scl == 0 || data == 0 || size == 0 || (buf = internStarRec_PAL_calloc(1, sizeof(*buf))) == 0) {
+        ret = 0;
     } else {
-        F(t3, 8, int) = 1;
-        F(t3, 4, int) = a2;
-        t4 = F(a0, 8, int);
-        F(t3, 0, int) = a1;
-        F(a0, 12, int) = t3;
-        F(a0, 8, int) = (t4 + a2);
+        buf->elemSize = 1;
+        buf->size = size;
+        buf->data = data;
+        scl->data = buf;
+        scl->f8 += size;
     }
-    return t5;
+    return ret;
 }

@@ -1,50 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/result.h"
 
-int StarRec_PAL_MutexWait();
-int StarRec_PAL_MutexSignal();
+int SPMResult_First(struct SPMResult *result) __asm__("FUN_08082358");
 
-int SCLList_961(int a0) __asm__("FUN_08082358");
-
-int SCLList_961(int a0)
+int SPMResult_First(struct SPMResult *result)
 {
-    int t2, t4, t5, t6, t7;
-    if (a0 == 0) {
-        t7 = 0;
-        return t7;
-    }
-    t2 = StarRec_PAL_MutexWait(F(a0, 0, int));
-    if (t2 != 0) {
-        t7 = 0;
-        return t7;
-    }
-    F(a0, 24, int) = t2;
-    t4 = F(a0, 0, int);
-    F(a0, 20, int) = F(a0, 4, int);
-    t5 = StarRec_PAL_MutexSignal(t4);
-    t6 = (t5 == 0);
-    t7 = t6;
-    return t7;
+    if (result == 0)
+        return 0;
+    if (StarRec_PAL_MutexWait(result->mutex) != 0)
+        return 0;
+    result->previous = 0;
+    result->current = result->first;
+    return StarRec_PAL_MutexSignal(result->mutex) == 0;
 }
 
-int SCLList_962(int a0) __asm__("FUN_08082398");
+int SPMResult_Rewind(struct SPMResult *result) __asm__("FUN_08082398");
 
-int SCLList_962(int a0)
+int SPMResult_Rewind(struct SPMResult *result)
 {
-    int t2, t4, t5, t6;
-    if (a0 == 0) {
-        t6 = 0;
-        return t6;
-    }
-    t2 = StarRec_PAL_MutexWait(F(a0, 0, int));
-    if (t2 != 0) {
-        t6 = 0;
-        return t6;
-    }
-    F(a0, 20, int) = t2;
-    F(a0, 24, int) = t2;
-    t4 = StarRec_PAL_MutexSignal(F(a0, 0, int));
-    t5 = (t4 == 0);
-    t6 = t5;
-    return t6;
+    if (result == 0)
+        return 0;
+    if (StarRec_PAL_MutexWait(result->mutex) != 0)
+        return 0;
+    result->current = 0;
+    result->previous = 0;
+    return StarRec_PAL_MutexSignal(result->mutex) == 0;
 }

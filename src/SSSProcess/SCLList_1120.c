@@ -1,46 +1,43 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saop/saop.h"
 
-int internStarRec_PAL_calloc();
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+int SaopFormat_Create(struct SaopFormat **out) __asm__("FUN_08091e38");
 
-int SCLList_1120(int a0) __asm__("FUN_08091e38");
-
-int SCLList_1120(int a0)
+int SaopFormat_Create(struct SaopFormat **out)
 {
-    int t2, t4;
-    t4 = 0;
-    if (a0 == 0 || F(a0, 0, int) != 0)
-        t4 = 1;
+    struct SaopFormat *fmt;
+    int ret = 0;
+
+    if (out == 0 || *out != 0)
+        ret = 1;
     else {
-        t2 = internStarRec_PAL_calloc(1, 24);
-        if (t2 == 0)
-            t4 = 2;
+        fmt = internStarRec_PAL_calloc(1, sizeof(*fmt));
+        if (fmt == 0)
+            ret = 2;
         else {
-            F(t2, 4, int) = 0;
-            F(t2, 0, int) = 2;
-            F(t2, 8, int) = 2;
-            F(t2, 12, int) = 0;
-            F(t2, 16, int) = 0;
-            F(t2, 20, int) = 0;
-            F(a0, 0, int) = t2;
+            fmt->channels = 0;
+            fmt->encoding = 2;
+            fmt->layout = 2;
+            fmt->sampleRate = 0;
+            fmt->outRate = 0;
+            fmt->frames = 0;
+            *out = fmt;
         }
     }
-    return t4;
+    return ret;
 }
 
-int SCLList_1121(int a0) __asm__("FUN_08091e88");
+int SaopFormat_Destroy(struct SaopFormat **format) __asm__("FUN_08091e88");
 
-int SCLList_1121(int a0)
+int SaopFormat_Destroy(struct SaopFormat **format)
 {
-    int t1, t4;
-    t4 = 0;
-    if (a0 == 0 || (t1 = F(a0, 0, int)) == 0) {
-        t4 = 3;
-    } else {
-        FUN_08049454_v(t1);
-        F(a0, 0, int) = 0;
+    int ret = 0;
+
+    if (format == 0 || *format == 0)
+        ret = 3;
+    else {
+        internStarRec_PAL_free(*format);
+        *format = 0;
     }
-    return t4;
+    return ret;
 }

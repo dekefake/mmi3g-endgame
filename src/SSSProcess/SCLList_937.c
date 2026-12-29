@@ -1,15 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/result.h"
 
-int SCLList_937(int a0) __asm__("FUN_080818c4");
+int SPMResultItem_SetDuplicate(struct SPMResultItem *item) __asm__("FUN_080818c4");
 
-int SCLList_937(int a0)
+int SPMResultItem_SetDuplicate(struct SPMResultItem *item)
 {
-    int t2;
-    t2 = 1;
-    if (a0 == 0)
-        t2 = 0;
+    int ret = 1;
+
+    if (item == 0)
+        ret = 0;
     else
-        F(a0, 12, int) = (F(a0, 12, int) & 2147483647);
-    return t2;
+        item->flags &= 0x7fffffff;
+    return ret;
 }

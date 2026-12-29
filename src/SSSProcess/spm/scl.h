@@ -3,6 +3,7 @@
 struct SCLData {
     char *data;
     int size;
+    int elemSize;
 };
 
 struct SCL {

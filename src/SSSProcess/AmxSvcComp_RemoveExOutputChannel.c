@@ -1,51 +1,43 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "audiomatrix/amxsvccomp.h"
 
-int CDispatcher_SendError2Router();
-int FUN_080f6b34();
-int FUN_080f7744();
+int AudioMatrix_RemoveExOutputChannel(void *matrix, void *channel) __asm__("FUN_080f6b34");
+int AudioMatrix_SetMatrixNodeByName(void *matrix, const char *input, const char *output, int off) __asm__("FUN_080f7744");
 
-int AmxSvcComp_RemoveExOutputChannel(int a0, int a1) __asm__("FUN_0806fba8");
+int AmxSvcComp_RemoveExOutputChannel(struct AmxSvcComp *comp, void *channel) __asm__("FUN_0806fba8");
 
-int AmxSvcComp_RemoveExOutputChannel(int a0, int a1)
+int AmxSvcComp_RemoveExOutputChannel(struct AmxSvcComp *comp, void *channel)
 {
-    int t1, t3, t4, t5, t6, t9;
-    t9 = 1;
-    if (a0 == 0)
-        goto L6;
-    if (a1 == 0) {
-        t1 = F(a0, 4, int);
-        t5 = t1;
-        t6 = (int)"AmxSvcComp_RemoveExOutputChannel(): invalid parameter 'pChannelHandle'.";
-    } else {
-        t3 = FUN_080f6b34(F(a0, 0, int), a1);
-        t9 = t3;
-        if (t3 == 0)
-            goto L6;
-        t4 = F(a0, 4, int);
-        t5 = t4;
-        t6 = (int)"AmxSvcComp_RemoveExOutputChannel(): AudioMatrix_RemoveExOutputChannel() failed.";
-    }
-    CDispatcher_SendError2Router(t5, t6);
-    t9 = 1;
-L6:
-    return t9;
-}
+    int ret = 1;
 
-int AmxSvcComp_SetMatrixNode(int a0) __asm__("FUN_0806fbf4");
-
-int AmxSvcComp_SetMatrixNode(int a0)
-{
-    int t2, t5;
-    t5 = 1;
-    if (a0 != 0) {
-        t2 = FUN_080f7744(F(a0, 0, int));
-        t5 = t2;
-        if (t2 != 0) {
-            CDispatcher_SendError2Router(F(a0, 4, int), (int)
-                "AmxSvcComp_SetMatrixNode(): AudioMatrix_SetMatrixNodeByName() failed.");
-            t5 = t2;
+    if (comp != 0) {
+        if (channel == 0) {
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "AmxSvcComp_RemoveExOutputChannel(): invalid parameter 'pChannelHandle'.");
+            return 1;
+        }
+        ret = AudioMatrix_RemoveExOutputChannel(comp->matrix, channel);
+        if (ret != 0) {
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "AmxSvcComp_RemoveExOutputChannel(): AudioMatrix_RemoveExOutputChannel() failed.");
+            return 1;
         }
     }
-    return t5;
+    return ret;
+}
+
+int AmxSvcComp_SetMatrixNodeByName(struct AmxSvcComp *comp, const char *input, const char *output, int off)
+    __asm__("FUN_0806fbf4");
+
+int AmxSvcComp_SetMatrixNodeByName(struct AmxSvcComp *comp, const char *input, const char *output, int off)
+{
+    int ret = 1;
+
+    if (comp != 0) {
+        ret = AudioMatrix_SetMatrixNodeByName(comp->matrix, input, output, off);
+        if (ret != 0)
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "AmxSvcComp_SetMatrixNode(): AudioMatrix_SetMatrixNodeByName() failed.");
+    }
+    return ret;
 }
