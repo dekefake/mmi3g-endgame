@@ -7,12 +7,6 @@ struct GCFListFV {
     void *value;
 };
 
-struct GCFMessage {
-    struct GCFStruct header;
-    int f20;
-    struct GCFListFV *body;
-};
-
 int GCFStruct_InitFV(struct GCFListFV **fv, const char *name);
 int GCFStruct_InitListFV(struct GCFListFV **fv, const char *name);
 int GCFStruct_AppendFV(void *list, struct GCFListFV *fv);
@@ -20,12 +14,10 @@ int GCFStruct_AppendListFV(struct GCFListFV *list, struct GCFListFV *fv);
 int GCFStruct_AppendStringListFV(struct GCFListFV *fv, const char *str);
 int GCFStruct_setFVValueIdentifier(struct GCFListFV *fv, const char *value);
 int GCFStruct_FreeFV(struct GCFListFV *fv);
-int SPMMatch_AppendInfo(struct SPMMatcher *matcher, struct GCFListFV *list, int id,
-                        const char *name) __asm__("FUN_080797fc");
 int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status,
-                                     struct GCFMessage *msg) __asm__("FUN_0807f49c");
+                                     struct GCFStruct *msg) __asm__("FUN_0807f49c");
 
-int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, struct GCFMessage *msg)
+int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, struct GCFStruct *msg)
 {
     int err = 0;
     struct GCFListFV *list = 0;
@@ -56,9 +48,9 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
                 }
             }
         } else {
-            if (SPMMatch_AppendInfo(matcher, list, 11, "ID_SPMLANG") == 0)
+            if (SPMMatchAppendInfo(matcher, list, 11, "ID_SPMLANG") == 0)
                 ret = 0;
-            else if (SPMMatch_AppendInfo(matcher, list, 13, "ID_SPMMATRIXID") == 0)
+            else if (SPMMatchAppendInfo(matcher, list, 13, "ID_SPMMATRIXID") == 0)
                 ret = 0;
         }
     }
@@ -84,9 +76,9 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
                     }
                 }
             } else {
-                if (SPMMatch_AppendInfo(matcher, list, 12, "ID_SPMCLASS") == 0)
+                if (SPMMatchAppendInfo(matcher, list, 12, "ID_SPMCLASS") == 0)
                     ret = 0;
-                else if (SPMMatch_AppendInfo(matcher, list, 17, "ID_SPMMATRIX") == 0)
+                else if (SPMMatchAppendInfo(matcher, list, 17, "ID_SPMMATRIX") == 0)
                     ret = 0;
             }
         }
@@ -130,9 +122,9 @@ int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status, str
             GCFStruct_FreeFV(list);
             list = 0;
         }
-        if (msg->body != 0) {
-            GCFStruct_FreeFV(msg->body);
-            msg->body = 0;
+        if (msg->values != 0) {
+            GCFStruct_FreeFV(msg->values);
+            msg->values = 0;
         }
     }
     return ret;

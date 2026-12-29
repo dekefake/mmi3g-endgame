@@ -21,7 +21,7 @@ int SPM_MatchWaitCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchWaitCB: Invalid GCF message type");
         return 0;
     }
-    switch (SPMCheck_GetState(matcher)) {
+    switch (SPMMatchGetState(matcher)) {
     case 0:
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             return 1;
@@ -31,7 +31,7 @@ int SPM_MatchWaitCB(void *data, struct GCFStruct *msg)
             return 1;
         break;
     case 4:
-        if (BuildAndSendSimpleResp(spm->cdispatcher, SPMCheck_GetError(matcher), msg) != 1)
+        if (BuildAndSendSimpleResp(spm->cdispatcher, SPMMatchGetError(matcher), msg) != 1)
             return 1;
         break;
     case 2:
@@ -43,21 +43,21 @@ int SPM_MatchWaitCB(void *data, struct GCFStruct *msg)
                 "SPM_MatchListWaitCB(): ***ERROR*** create msg for thread failed");
             return 1;
         }
-        if (SPMInitResponse(&resp, msg) != 1) {
+        if (SPMMatchInitRespGCFStruct(&resp, msg) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchWaitCB: SPMMatchInitRespGCFStruct() failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
                 return 0;
             return 1;
         }
-        if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
+        if (SPMMsgAddGCFStructParam(threadMsg, "result_GCFStruct", resp) != 1) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchWaitCB: SPMMsgAddGCFStructParam() failed");
-            SPMFreeResponse(&resp);
+            SPMMatchFreeRespGCFStruct(&resp);
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
                 return 0;
             return 1;
         }
-        if (MsgQueue_SendMsg(SPMMatch_GetQueue(matcher), threadMsg, 0) != 0) {
+        if (MsgQueue_SendMsg(SPMMatchGetQueue(matcher), threadMsg, 0) != 0) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_MatchWaitCB(): ***ERROR*** could not send msg to the convert thread");

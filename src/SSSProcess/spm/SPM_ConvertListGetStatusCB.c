@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "spm.h"
+#include "callback.h"
 
 int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg) __asm__("FUN_080722e4");
 
@@ -17,7 +17,7 @@ int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: Invalid GCF message type");
         return 0;
     }
-    switch (SPMConvert_GetState(spm->converter)) {
+    switch (SPMConvertGetState(spm->converter)) {
     case 0:
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListGetStatusCB: converter not configured");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
@@ -32,7 +32,7 @@ int SPM_ConvertListGetStatusCB(void *data, struct GCFStruct *msg)
             return 1;
         break;
     case 4:
-        if (SPMConvert_GetError(spm->converter) == 5) {
+        if (SPMConvertGetError(spm->converter) == 5) {
             if (BuildAndSendSimpleResp(spm->cdispatcher, 5, msg) != 1)
                 return 1;
         } else {

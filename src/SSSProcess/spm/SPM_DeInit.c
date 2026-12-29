@@ -2,12 +2,9 @@
 #include "callback.h"
 
 int StarRec_PAL_MutexDeInit(void **mutex);
-int Tracer_Save(void *tracer);
-int Tracer_DeInit(void **tracer);
+int Tracer_Save(struct Tracer *tracer);
+int Tracer_DeInit(struct Tracer **tracer);
 int dynstring_deInit(char ***str);
-int SPMConvert_Destroy(void **converter) __asm__("FUN_08077c28");
-int SPMMatch_Destroy(void **matcher) __asm__("FUN_08080bdc");
-int SCLList_Destroy(void **lists) __asm__("FUN_08083f14");
 int SPM_DeInit(struct SPM **instance) __asm__("FUN_08074b6c");
 
 int SPM_DeInit(struct SPM **instance)
@@ -17,11 +14,11 @@ int SPM_DeInit(struct SPM **instance)
     if (instance == 0 || *instance == 0)
         return 1;
     spm = *instance;
-    if (spm->converter != 0 && SPMConvert_Destroy(&spm->converter) != 1)
+    if (spm->converter != 0 && SPMConvertDeInit(&spm->converter) != 1)
         return 1;
-    if (spm->matcher != 0 && SPMMatch_Destroy(&spm->matcher) != 1)
+    if (spm->matcher != 0 && SPMMatchDeInit(&spm->matcher) != 1)
         return 1;
-    if (spm->lists != 0 && SCLList_Destroy(&spm->lists) != 1)
+    if (spm->lists != 0 && SPMSCLBuffDeInit(&spm->lists) != 1)
         return 1;
     if (spm->tracing == 1) {
         if (spm->traceMutex != 0)

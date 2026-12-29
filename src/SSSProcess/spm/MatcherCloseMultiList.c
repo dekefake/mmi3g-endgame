@@ -3,7 +3,6 @@
 
 int Spellm_TwoListMatch_Deinit(void *handle) __asm__("FUN_080d97a8");
 int Spellm_Deinit(void *handle) __asm__("FUN_080d4924");
-int MatcherCloseMultiList(struct SPMMatcher *matcher) __asm__("FUN_08080acc");
 
 int MatcherCloseMultiList(struct SPMMatcher *matcher)
 {

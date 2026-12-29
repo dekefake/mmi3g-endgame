@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
-int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, const char *file,
-                         char **path) __asm__("FUN_08078c64");
-
 int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, const char *file, char **path)
 {
     struct GCFFV *item;

@@ -1,0 +1,13 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "scl.h"
+
+int SCLFindTag(void *bstr, int tag, int section)
+{
+    int size;
+
+    if (bstr == 0)
+        return 0;
+    if (section != 0)
+        tag = (tag & ~0xff) | (section + '0');
+    return StarRec_BStrFindBlock(bstr, tag, &size);
+}

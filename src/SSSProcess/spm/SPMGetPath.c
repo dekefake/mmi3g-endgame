@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
-int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_08078a0c");
-
 int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path)
 {
     struct GCFFV *config = 0;

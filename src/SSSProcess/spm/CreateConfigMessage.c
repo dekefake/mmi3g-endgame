@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "callback.h"
 
-int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out) __asm__("FUN_0807134c");
-
 int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
 {
     const char *flag = 0;
@@ -71,7 +69,7 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
                 CDispatcher_SendError2Router(spm->cdispatcher, "CreateConfigMessage: invalid compare function");
                 ret = 6;
             } else {
-                if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
+                if (SPMMatchSetCompareFunct(spm->matcher, function) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
@@ -81,7 +79,7 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
             compare = 6;
             function = spm->callbacks->compare[1];
             if (function != 0) {
-                if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
+                if (SPMMatchSetCompareFunct(spm->matcher, function) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
@@ -94,7 +92,7 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
             function = spm->callbacks->compare[2];
             compare = 7;
             if (function != 0) {
-                if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
+                if (SPMMatchSetCompareFunct(spm->matcher, function) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
@@ -106,7 +104,7 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
         } else if (StarRec_PAL_strcmp(alg, "SPM_CMP_USER3") == 0) {
             compare = 8;
             if ((function = spm->callbacks->compare[3]) != 0) {
-                if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
+                if (SPMMatchSetCompareFunct(spm->matcher, function) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;
@@ -119,7 +117,7 @@ int CreateConfigMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **
             function = spm->callbacks->compare[4];
             compare = 9;
             if (function != 0) {
-                if (SPMMatch_SetCompareFunct(spm->matcher, function) != 1) {
+                if (SPMMatchSetCompareFunct(spm->matcher, function) != 1) {
                     CDispatcher_SendError2Router(spm->cdispatcher,
                         "CreateConfigMessage: SPMMatchSetCompareFunct() failed");
                     ret = 6;

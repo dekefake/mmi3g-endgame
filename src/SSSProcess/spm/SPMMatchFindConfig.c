@@ -1,0 +1,20 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "match.h"
+
+int SPMMatchFindConfig(struct SPMMatcher *matcher, const char *name, struct SPMMultiListConfig ***config)
+{
+    struct SPMMultiListConfig **p;
+    int found = 0;
+
+    if (matcher == 0) {
+        found = 0;
+    } else if (name != 0) {
+        for (p = &matcher->config; *p != 0; p = &(*p)->next) {
+            if ((*p)->name != 0 && StarRec_PAL_strcmp((*p)->name, name) == 0) {
+                *config = p;
+                found = 1;
+            }
+        }
+    }
+    return found;
+}

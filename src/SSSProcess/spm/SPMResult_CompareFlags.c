@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "result.h"
 
-int SPMResult_CompareFlags(struct SPMResultItem **a, struct SPMResultItem **b) __asm__("FUN_0808287c");
-
 int SPMResult_CompareFlags(struct SPMResultItem **a, struct SPMResultItem **b)
 {
     if (a == 0 || b == 0)
