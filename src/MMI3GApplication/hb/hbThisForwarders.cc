@@ -385,16 +385,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090b0a80");
 };
 
-class CLayerList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_088e4b0c");
-};
-
-class CHbForwarder_51 : public CLayerList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090c7944");
-};
-
 class E090c7bb0 {
 public:
     int construct(int b, int c, int d) __asm__("FUN_090c7b18");
@@ -403,16 +393,6 @@ public:
 class CHbForwarder_52 : public E090c7bb0 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090c7c20");
-};
-
-class Attribute128 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08774414");
-};
-
-class CHbForwarder_53 : public Attribute128 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090cfadc");
 };
 
 class CatalogFieldQ {
@@ -794,19 +774,9 @@ int CHbForwarder_50::forward(int b, int c, int d)
     return CHbBase_36::call(b, c, d);
 }
 
-int CHbForwarder_51::forward(int b, int c, int d)
-{
-    return CLayerList::construct(b, c, d);
-}
-
 int CHbForwarder_52::forward(int b, int c, int d)
 {
     return E090c7bb0::construct(b, c, d);
-}
-
-int CHbForwarder_53::forward(int b, int c, int d)
-{
-    return Attribute128::construct(b, c, d);
 }
 
 int CHbForwarder_54::forward(int b, int c, int d)

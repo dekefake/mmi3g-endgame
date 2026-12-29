@@ -140,7 +140,6 @@ class SMostData_4 {
 public:
     void *addr12976() __asm__("FUN_081a8c04");
     void *addr14044() __asm__("FUN_081a8c2c");
-    void *addr54244() __asm__("FUN_081a912c");
 
 private:
     int m_pad0[767];
@@ -421,15 +420,6 @@ private:
     int m_0;
 };
 
-class SMostData_10 {
-public:
-    int get40() const __asm__("FUN_089cc248");
-
-private:
-    int m_pad0[10];
-    int m_40;
-};
-
 class CBluetoothDeviceClass {
 public:
     void reset0() __asm__("FUN_089d5f1c");
@@ -661,15 +651,6 @@ private:
     int m_12;
 };
 
-class SMostData_18 {
-public:
-    void *addr8() __asm__("FUN_090370f8");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
 class CSyncConnectorClient {
 public:
     int get8() const __asm__("FUN_0903711e");
@@ -899,11 +880,6 @@ void *SMostData_4::addr14044()
     return &m_14044;
 }
 
-void *SMostData_4::addr54244()
-{
-    return &m_54244;
-}
-
 int CAmplifierPropertyd19::value() const
 {
     return 1;
@@ -1078,11 +1054,6 @@ void CSGSpeechIONotificationAttributes::reset0()
 void CSGSpeechHMIDeviceNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-int SMostData_10::get40() const
-{
-    return m_40;
 }
 
 void CBluetoothDeviceClass::reset0()
@@ -1283,11 +1254,6 @@ int CSyncSinkRequest::get8() const
 int CSyncSinkRequest::get12() const
 {
     return m_12;
-}
-
-void *SMostData_18::addr8()
-{
-    return &m_8;
 }
 
 int CSyncConnectorClient::get8() const

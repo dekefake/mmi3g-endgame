@@ -44,16 +44,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0808f000");
 };
 
-class CMostBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08744b18");
-};
-
-class CMostForwarder_5 : public CMostBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08744b50");
-};
-
 class CHBString {
 public:
     int operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
@@ -157,11 +147,6 @@ int CMostForwarder_3::forward(int b, int c, int d)
 int CMostForwarder_4::forward(int b, int c, int d)
 {
     return CMostBase_4::call(b, c, d);
-}
-
-int CMostForwarder_5::forward(int b, int c, int d)
-{
-    return CMostBase_5::call(b, c, d);
 }
 
 int CMostForwarder_6::forward(const CHBString &other)

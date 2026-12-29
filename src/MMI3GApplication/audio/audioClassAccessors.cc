@@ -309,7 +309,6 @@ private:
 
 class SAudioData_14 {
 public:
-    int get12() const __asm__("FUN_0907335c");
     int get24() const __asm__("FUN_090733ba");
 
 private:
@@ -619,11 +618,6 @@ void CSPHNavDiagInfoNotificationAttributes::reset0()
 void CSPHTmcNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-int SAudioData_14::get12() const
-{
-    return m_12;
 }
 
 int SAudioData_14::get24() const

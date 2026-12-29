@@ -69,18 +69,6 @@ public:
     void noop() __asm__("FUN_08e609ae");
 };
 
-class SFufData_4 {
-public:
-    void set20(int value) __asm__("FUN_08e61f0c");
-    int get36() const __asm__("FUN_08e620a6");
-
-private:
-    int m_pad0[5];
-    int m_20;
-    int m_pad1[3];
-    int m_36;
-};
-
 class STypeChange {
 public:
     int get28() const __asm__("FUN_08e62c00");
@@ -127,7 +115,6 @@ public:
 class SFufData_7 {
 public:
     int get0() const __asm__("FUN_08e6e420");
-    int get0_2() const __asm__("FUN_08e6e430");
     int get0_3() const __asm__("FUN_08e6e5cc");
     int get0_4() const __asm__("FUN_08e6e5dc");
 
@@ -246,16 +233,6 @@ void CPatternValue::noop()
 {
 }
 
-void SFufData_4::set20(int value)
-{
-    m_20 = value;
-}
-
-int SFufData_4::get36() const
-{
-    return m_36;
-}
-
 int STypeChange::get28() const
 {
     return m_28;
@@ -294,11 +271,6 @@ void CFeaturePathData::noop()
 }
 
 int SFufData_7::get0() const
-{
-    return m_0;
-}
-
-int SFufData_7::get0_2() const
 {
     return m_0;
 }

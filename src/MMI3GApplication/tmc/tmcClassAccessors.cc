@@ -232,14 +232,6 @@ public:
     void noop() __asm__("FUN_08264adc");
 };
 
-class STmcData_14 {
-public:
-    void set0() __asm__("FUN_08266ca2");
-
-private:
-    int m_0;
-};
-
 class STmcData_15 {
 public:
     void set8() __asm__("FUN_08267764");
@@ -586,11 +578,6 @@ int STmcData_12::value_4() const
 
 void STmcData_12::noop()
 {
-}
-
-void STmcData_14::set0()
-{
-    m_0 = -1;
 }
 
 void STmcData_15::set8()

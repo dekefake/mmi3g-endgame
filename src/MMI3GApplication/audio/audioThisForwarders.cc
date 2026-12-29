@@ -50,16 +50,6 @@ public:
     void forward() __asm__("FUN_090ad62c");
 };
 
-class Attribute128 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08774414");
-};
-
-class CAudioForwarder_15 : public Attribute128 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090d4218");
-};
-
 class Attribute12 {
 public:
     Attribute12 &operator=(const Attribute12 &other) __asm__("FUN_091a9f8c");
@@ -112,11 +102,6 @@ int CAudioForwarder_7::forward(int b, int c, int d)
 void CAudioForwarder_11::forward()
 {
     opD();
-}
-
-int CAudioForwarder_15::forward(int b, int c, int d)
-{
-    return Attribute128::construct(b, c, d);
 }
 
 Attribute12 &CAudioForwarder_17::forward(const Attribute12 &other)

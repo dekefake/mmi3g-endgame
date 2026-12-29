@@ -148,30 +148,10 @@ private:
 class SMmeData_5 {
 public:
     void *addr4() __asm__("FUN_08793638");
-    void reset0() __asm__("FUN_0879364a");
-    int get0() const __asm__("FUN_0879365c");
 
 private:
     int m_0;
     int m_4;
-};
-
-class SMmeData_6 {
-public:
-    int get20() const __asm__("FUN_08793872");
-    void *addr40_2() __asm__("FUN_08793afc");
-
-private:
-    int m_pad0[5];
-    int m_20;
-    int m_24;
-    int m_pad1;
-    int m_32;
-    int m_pad2;
-    int m_40;
-    int m_pad3[9];
-    int m_80;
-    int m_84;
 };
 
 class CPMediaTrackInfoCopy {
@@ -375,26 +355,6 @@ void *CDSyncPendingMedium::addr12()
 void *SMmeData_5::addr4()
 {
     return &m_4;
-}
-
-void SMmeData_5::reset0()
-{
-    m_0 = 0;
-}
-
-int SMmeData_5::get0() const
-{
-    return m_0;
-}
-
-int SMmeData_6::get20() const
-{
-    return m_20;
-}
-
-void *SMmeData_6::addr40_2()
-{
-    return &m_40;
 }
 
 void *CPMediaTrackInfoCopy::addr20()

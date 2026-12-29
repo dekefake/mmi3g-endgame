@@ -14,13 +14,6 @@ struct STmcState {
     int m_8;
 };
 
-struct STmcState_2 {
-    void assign(int b, int c) __asm__("FUN_08d6246c");
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 unsigned short STmcTypedField::get156() const
 {
     return m_156;
@@ -31,11 +24,4 @@ void STmcState::assign(int b, int c, int d)
     m_0 = d;
     m_4 = b;
     m_8 = c;
-}
-
-void STmcState_2::assign(int b, int c)
-{
-    m_4 = b;
-    m_8 = c;
-    m_0 = 0;
 }

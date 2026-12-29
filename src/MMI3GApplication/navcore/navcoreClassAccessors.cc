@@ -44,17 +44,6 @@ private:
     int m_12;
 };
 
-class SNavcoreData_4 {
-public:
-    int get0() const __asm__("FUN_08ede52c");
-
-private:
-    int m_0;
-    int m_4;
-    int m_pad0[1445];
-    int m_5788;
-};
-
 void CNavcoreDtorBase1::noop()
 {
 }
@@ -87,9 +76,4 @@ int SNavcoreData_3::get0() const
 void CKdvMetaArrayPos::reset12()
 {
     m_12 = 0;
-}
-
-int SNavcoreData_4::get0() const
-{
-    return m_0;
 }

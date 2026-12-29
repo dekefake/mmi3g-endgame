@@ -37,16 +37,6 @@ public:
     int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08f606d8");
 };
 
-class CBtBase_4 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08f6de00");
-};
-
-class CBtForwarder_5 : public CBtBase_4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f6de38");
-};
-
 class CHBOutputStream {
 public:
     void writeULong(const unsigned &v) __asm__("FUN_0805e9f6");
@@ -94,11 +84,6 @@ int CBtForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry 
 int CBtForwarder_4::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
     return compare(a, b);
-}
-
-int CBtForwarder_5::forward(int b, int c, int d)
-{
-    return CBtBase_4::call(b, c, d);
 }
 
 void CBtForwarder_7::forward(const unsigned &v)

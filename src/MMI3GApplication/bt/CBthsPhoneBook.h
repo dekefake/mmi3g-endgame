@@ -340,7 +340,8 @@ struct SABViewEntry {
     unsigned storageType() const __asm__("FUN_0907335c");
 
     long long m_id;
-    int m_8[2];
+    int m_8;
+    unsigned m_storageType;
     CHBString m_name;
     int m_14[4];
 };

@@ -80,26 +80,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08d5be50");
 };
 
-class CMapviewerNosibBase_9 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_08d5df50");
-};
-
-class CMapviewerNosibForwarder_9 : public CMapviewerNosibBase_9 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08d5df8c");
-};
-
-class CGCollector {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_0925b730");
-};
-
-class CMapviewerNosibForwarder_10 : public CGCollector {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0926387c");
-};
-
 class CMapviewerNosibBase_12 {
 public:
     void call(int b, int c, int d) __asm__("FUN_092afc70");
@@ -190,15 +170,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_09364898");
 };
 
-class CMapviewerNosibBase_21 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_09364898");
-};
-
-class CMapviewerNosibForwarder_22 : public CMapviewerNosibBase_21 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_093648b0");
-};
 void CMapviewerNosibForwarder::forward(int b, int c, int d)
 {
     CMapviewerNosibBase::call(b, c, d);
@@ -237,16 +208,6 @@ void CMapviewerNosibForwarder_7::forward(int b, int c, int d)
 void CMapviewerNosibForwarder_8::forward(int b, int c, int d)
 {
     CMapviewerNosibBase_8::call(b, c, d);
-}
-
-void CMapviewerNosibForwarder_9::forward(int b, int c, int d)
-{
-    CMapviewerNosibBase_9::call(b, c, d);
-}
-
-void CMapviewerNosibForwarder_10::forward(int b, int c, int d)
-{
-    CGCollector::destroy(b, c, d);
 }
 
 void CMapviewerNosibForwarder_13::forward(int b, int c, int d)
@@ -292,9 +253,4 @@ void CMapviewerNosibForwarder_20::forward(int b, int c, int d)
 void CMapviewerNosibForwarder_21::forward(int b, int c, int d)
 {
     CMapviewerNosibBase_20::call(b, c, d);
-}
-
-void CMapviewerNosibForwarder_22::forward(int b, int c, int d)
-{
-    CMapviewerNosibBase_21::call(b, c, d);
 }

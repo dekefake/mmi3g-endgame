@@ -610,7 +610,6 @@ public:
 
 class SHbPairEntry_17 {
 public:
-    int get4() const __asm__("FUN_0866c948");
     void noop() __asm__("FUN_0866c96e");
 
 private:
@@ -1791,11 +1790,6 @@ void C086618a8::noop()
 
 void C08661a0c::noop()
 {
-}
-
-int SHbPairEntry_17::get4() const
-{
-    return m_4;
 }
 
 void SHbPairEntry_17::noop()
