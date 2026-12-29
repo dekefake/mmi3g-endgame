@@ -1,10 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
-void FUN_080dd19c(int a, int b, int c, int d) { int t1 = *(int *)b; int t2 = *(int *)(t1 + 16); ((void (*)(int, int, int, int))t2)(b, (236 + a), c, d); }
-void FUN_082338f4(int a) { *(int *)((3132 + a) + 32) = 0; *(int *)((3132 + a) + 28) = 0; }
-int FUN_088839f0(int a, int b, int c, int d) { int t1 = *(int *)(a + 36); int t2 = *(int *)t1; int t3 = *(int *)(236 + t2); int t4 = ((int (*)(int, int, int, int))t3)(t1, b, c, d); return t4; }
-void FUN_08894640(int a, int b, int c, int d) { int t1 = *(int *)(a + 1100); int t2 = *(int *)t1; int t3 = *(int *)(t2 + 60); ((void (*)(int, int, int, int))t3)(t1, b, c, d); }
-int FUN_088a6670(int a, int b, int c, int d) { int t1 = *(int *)(a + 28); int t2 = *(int *)(220 + a); ((void (*)(int, int, int, int))t1)(t2, b, c, d); *(int *)(a + 16) = 0; *(int *)(a + 280) = 0; return 280; }
 int FUN_08d5544c(int a, int b) { int t1 = *(int *)((188 + a) + 40); *(int *)b = t1; int t2 = *(int *)((188 + a) + 36); return t2; }
 void FUN_08f1f4a0(int a) { *(int *)((4476 + a) + 4) = 0; *(int *)((4476 + a) + 8) = 0; *(int *)((4476 + a) + 0) = 0; *(int *)((4412 + a) + 60) = 0; *(int *)((4412 + a) + 32) = 0; *(int *)((4412 + a) + 36) = 0; *(int *)((4412 + a) + 28) = 0; }
 }
