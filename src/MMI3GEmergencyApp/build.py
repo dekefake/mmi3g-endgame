@@ -7,8 +7,6 @@ ZLIB_FOLDER = ".cache/zlib-1.2.3"
 ZLIB = ("zlib-1.2.3.tar.gz", "1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e",
         "https://zlib.net/fossils/zlib-1.2.3.tar.gz",
         "https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz")
-ZLIB_PATCH = "src/MMI3GApplication/zlib-1.2.3.patch"
-ZLIB_PATCHED = "inflate", "inftrees"
 ZLIB_FLAGS = ("-Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -ffunction-sections "
               "-fdata-sections")
 ZLIB_DROPPED = {
@@ -29,10 +27,6 @@ CPP_FLAGS = ("-gcc=sjlj -Os -finline-limit=47 -fdelayed-branch -fno-crossjumping
 
 def zlib(b):
     paths = dict(zip(ZLIB_DROPPED, b.fetch(ZLIB_FOLDER, [name + ".c" for name in ZLIB_DROPPED], *ZLIB)))
-    patched = b.run(["zlib/%s.c" % name for name in ZLIB_PATCHED],
-                    "cp $in $outdir/zlib && patch -s -d $outdir/zlib -p1 < " + ZLIB_PATCH,
-                    *[paths[name] for name in ZLIB_PATCHED], needs=[ZLIB_PATCH])
-    paths.update(zip(ZLIB_PATCHED, patched))
     return [b.cc(paths[name], ZLIB_FLAGS, "sh4", output="zlib/" + name, includes="-I%s " % ZLIB_FOLDER,
                  edit=("cp $in $out && $python -I tools/drop_sections.py $out " + dropped).strip())
             for name, dropped in ZLIB_DROPPED.items()]

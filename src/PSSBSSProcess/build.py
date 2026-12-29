@@ -62,7 +62,7 @@ def sqlite(b):
 
     flags = ("-I%s -I%s/src -I%s -Os -fno-gcse -ffunction-sections -fdata-sections -DSQLITE_DISABLE_LFS -DTEMP_STORE=3 "
              "-fdelayed-branch" % (folder, SQLITE_FOLDER, b.source("sqlite")))
-    return {group: [b.cc(sources[name], flags, "sh4", output="sqlite/" + name, asflags="--no-pad-data-sections")
+    return {group: [b.cc(sources[name], flags, "sh4", output="sqlite/" + name)
                     for name in units] for group, units in SQLITE_UNITS.items()}
 
 
