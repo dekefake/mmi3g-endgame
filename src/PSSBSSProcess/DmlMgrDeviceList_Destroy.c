@@ -3,13 +3,14 @@
 
 int DmlMgrDeviceList_Destroy(struct DmlMgrDeviceList **pp)
 {
-    register struct DmlMgrDeviceList *t __asm__ ("r4");
+    struct DmlMgrDeviceList *l = 0;
+    struct DmlMgrDeviceList *t = 0;
     int ret = 0;
 
     if (pp == 0 || (t = *pp) == 0)
         ret = 3;
     else {
-        struct DmlMgrDeviceList *l = t;
+        l = t;
         if (l->devices != 0)
             internStarRec_PAL_free(l->devices);
         internStarRec_PAL_free(l);

@@ -260,6 +260,7 @@ static int sIsNext(int n)
 
 void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
 {
+    int type = 0;
     struct DataAccess *m = 0;
     const char *key = "result";
     void *req = 0;
@@ -288,7 +289,7 @@ void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
         if (ev->subtype != 4)
             value = "DA_RESULT_SYSTEM_ERROR";
         else {
-            int type = sIsNext(m->state.count);
+            type = sIsNext(m->state.count);
             if (&ev->data != 0) {
                 m->state.entry = ev->data.b;
                 m->state.count++;
@@ -300,7 +301,6 @@ void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
                 } else
                     send = 0;
             } else {
-                __asm__ ("" : : "r" (type));
                 value = "DA_RESULT_SYSTEM_ERROR";
                 CDispatcher_SendError2Router(m->owner,
                     "sDataAccess_ProtocolCallback(), invalid parameter [dataReceivedPar]");

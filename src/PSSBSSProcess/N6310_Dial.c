@@ -79,8 +79,7 @@ void N6310_Dial(struct N6310 *d, struct GPhoneReq *req)
     void *p;
     int st = 0;
     unsigned int level;
-    register char *code __asm__ ("r9");
-    register unsigned int len __asm__ ("r9");
+    unsigned int len = 0;
 
     memset(&msg, 0, sizeof msg);
     __asm__ ("" : "+r" (st));
@@ -89,13 +88,12 @@ void N6310_Dial(struct N6310 *d, struct GPhoneReq *req)
     if (GPhoneSs_IsCode(number) != 0) {
         level = GPhoneSrv_DetectSimType(d->srv);
         if (level != 0 && StarRec_PAL_strncmp("*#06*", number, 5) == 0) {
-            code = number + 5;
             d->dbg.s.on = 1;
             st = 3;
-            if (StarRec_PAL_strcmp("0#", code) == 0) {
+            if (StarRec_PAL_strcmp("0#", number + 5) == 0) {
                 sprintf(msg.text, "%s\r\nDriver Version: (%d.%d.%d)", d->srv->name, d->srv->drvMajor, d->srv->drvMinor,
                         d->srv->drvPatch);
-            } else if (level > 2 && StarRec_PAL_strcmp("01#", code) == 0) {
+            } else if (level > 2 && StarRec_PAL_strcmp("01#", number + 5) == 0) {
                 sprintf(msg.text, "%s\r\nNetwork: GSM(%c) CDMA(%c)", d->srv->name, d->srv->net == 1 ? '+' : '-',
                         d->srv->net == 2 ? '+' : '-');
             } else if (level > 1 && StarRec_PAL_strcmp("1#", number + 5) == 0) {
@@ -147,10 +145,10 @@ void N6310_Dial(struct N6310 *d, struct GPhoneReq *req)
             st = 1;
         }
         StarRec_PAL_memset(&param, 0, sizeof param);
-        len = sizeof msg;
         param.type = 26;
         param.dbg = d->dbg;
         GPhoneSrv_SendParam(d->srv, &param);
+        len = sizeof msg;
         if (st == 3) {
             GPhoneSrv_Complete(d->srv, req, &d->param);
             msg.type = 0;

@@ -145,6 +145,7 @@ int (*AT_cmdTable[101])(struct ATCtx *at, struct ATArgs *args) __asm__("d_083b06
 
 int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
 {
+    int r = 0;
     char buf[600];
     struct ATArgs args;
     int cmd;
@@ -159,7 +160,6 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
             AT_Error(at, 500);
             return 1;
         }
-        int r;
         r = 1;
         if (GRemoteCtrl_SendCmd(at->grc, 4, 0, 0) == 0)
             AT_Error(at, 100);
@@ -168,7 +168,6 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
         ret = 0;
         if (r == 0)
             goto out;
-        __asm__ volatile ("");
         AT_Error(at, 100);
         return 1;
     }
