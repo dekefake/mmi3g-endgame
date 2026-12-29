@@ -224,11 +224,6 @@ struct CGIrcExceptionLogEntry : public CGIrcLogEntry
     CGIrcExceptionLogEntry& operator=(CGIrcExceptionLogEntry const&);
 };
 
-struct CGIrcExceptionRULogEntry : public CGIrcExceptionLogEntry
-{
-    static EDevIrcLogTypeID const LogID;
-};
-
 struct CGIrcOnOffLogEntry : public CGIrcLogEntry
 {
     EOnOfflogSelector selector;
@@ -712,16 +707,6 @@ enum EDevIrcFunctionID
     SessionControl = 1282,
     LogFileInit = 1283,
     SaveLog = 1284
-};
-
-enum EIrcLogErrorTypes
-{
-    NoError = 0,
-    ReadError = 1,
-    UnknownFileError = 2,
-    SessionError = 3,
-    BlockNumberOutOfRange = 4,
-    WriteError = 5
 };
 
 class CGIrcCommand

@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
 #include "infotainmentrecorder/dev-irc.h"
 #include "infotainmentrecorder/private/IrcUtil.hpp"
 

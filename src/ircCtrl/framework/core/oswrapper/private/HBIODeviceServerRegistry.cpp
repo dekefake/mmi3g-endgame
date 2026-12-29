@@ -1,7 +1,6 @@
 #include "framework/core/containers/THBMap.hpp"
 #include "framework/core/oswrapper/CHBCriticalSection.hpp"
 #include "framework/core/oswrapper/IHBIODeviceServer.hpp"
-#include "framework/core/oswrapper/THBLock.hpp"
 #include "framework/core/oswrapper/private/HBIODeviceServerRegistry.hpp"
 #include "framework/core/tscontainers/CHBString.hpp"
 
