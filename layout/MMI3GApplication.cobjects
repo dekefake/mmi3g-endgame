@@ -12068,6 +12068,12 @@ split src/MMI3GApplication/hb/CHBProxyBase_stopNotification.cc
 split src/MMI3GApplication/hb/CHBDmsTableState_assign.cc
 split src/MMI3GApplication/hb/CGStateCell.cc
 split src/MMI3GApplication/hb/networkMasterActions.cc
+split src/MMI3GApplication/hb/CHBNameTables.cc
+split src/MMI3GApplication/hb/CHBProperty_values.cc
+split src/MMI3GApplication/hb/CHBTraceCallbackParam.cc
+split src/MMI3GApplication/hb/hbComparisons.cc
+split src/MMI3GApplication/hb/hbInstances.cc
+split src/MMI3GApplication/hb/kernelTraceEvents.cc
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12092,6 +12098,8 @@ split src/MMI3GApplication/most/CMmeRemoteBlock_registerProperties.cc
 split src/MMI3GApplication/most/CHBCentralResourceManager_processAllocationFailed.cc
 split src/MMI3GApplication/most/CHBParameterRecord_assign.cc
 split src/MMI3GApplication/most/CTemicBTConnectionListEntry_assign.cc
+split src/MMI3GApplication/most/CHBMOSTServiceBrokerImpl_requests.cc
+split src/MMI3GApplication/most/CHBRegistryProvider_logDev.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
 split src/MMI3GApplication/nav/MapPresCtrl_landmark.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_deleteFiles.cc
