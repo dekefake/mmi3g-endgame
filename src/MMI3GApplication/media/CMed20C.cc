@@ -44,27 +44,31 @@ E56d *f0879d924(Cls56d *self, const long long *key)
 {
     E56d *res;
     Hold56d *h = self->m_3c;
+    bool isPending = true;
     if (h->m_f8 == 2) {
         L56d *list = &h->m_list;
-        for (int i = 0; i < list->m_count; i++)
+        for (int i = 0; i < list->m_count; i++) {
             if (at0879d924(list, i)->m_key == *key) {
                 res = at0879d924(list, i);
-                goto done;
+                isPending = false;
+                break;
             }
+        }
     }
-    static E56d empty;
-    empty.m_30 = 4;
-    empty.m_20 = 0;
-    empty.m_24 = 0;
-    empty.m_28 = 0;
-    empty.m_2c = 0;
-    empty.m_0 = 0;
-    empty.m_key = *key;
-    empty.m_10 = 10;
-    empty.m_14 = s0879d924;
-    empty.m_18 = s0879d924;
-    empty.m_1c = 0;
-    res = &empty;
-done:
+    if (isPending) {
+        static E56d empty;
+        empty.m_30 = 4;
+        empty.m_20 = 0;
+        empty.m_24 = 0;
+        empty.m_28 = 0;
+        empty.m_2c = 0;
+        empty.m_0 = 0;
+        empty.m_key = *key;
+        empty.m_10 = 10;
+        empty.m_14 = s0879d924;
+        empty.m_18 = s0879d924;
+        empty.m_1c = 0;
+        res = &empty;
+    }
     return res;
 }

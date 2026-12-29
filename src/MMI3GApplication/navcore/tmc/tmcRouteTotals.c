@@ -63,6 +63,7 @@ int tmcSumDelays(const TmcRoute *route, TmcRouteDelays *delays, TmcDelayTotals *
     if (routeOptions(route) >> 13 & 1) {
         if (!tmcLockDelays(10))
             return -1;
+        int isPending = 1;
         if (tmcHasDelays()) {
             const int isDirect = delays == 0;
             int length;
@@ -131,14 +132,15 @@ int tmcSumDelays(const TmcRoute *route, TmcRouteDelays *delays, TmcDelayTotals *
                     totals->m_data[0] += added.m_data[0];
                     totals->m_data[1] += added.m_data[1];
                     totals->m_delay = (long long)totals->m_delay * 0x169b2 >> 16;
-                    goto end;
+                    isPending = 0;
                 }
             }
-            totals->m_delay = -1;
-            totals->m_data[0] = 0;
-            totals->m_data[1] = 0;
+            if (isPending) {
+                totals->m_delay = -1;
+                totals->m_data[0] = 0;
+                totals->m_data[1] = 0;
+            }
         }
-    end:
         releaseDelays();
     }
     if (isValid(totals) & isSet(isStored))

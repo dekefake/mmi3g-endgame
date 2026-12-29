@@ -32,36 +32,40 @@ int xacGetGroupNumber(int index)
     char *data;
     xacLock(g_groupInfoMutex);
     mark = xacCheckMark();
+    int isValid = 1;
     if (mark < 0) {
         xacTrace(s_infoBeginCheck);
-        goto failed;
+    } else {
+        data = xacGetGroupChunk();
+        if (data) {
+            if ((unsigned short)(XAC_SHORT(data + 20) - 1) <= 2) {
+                count = XAC_SHORT(data + 26);
+                if (index >= 0) {
+                    if (index < count) {
+                        data += xacReadLong(data + 22);
+                        for (i = 0; i < index; i++) {
+                            if (data[0] != 'G' || data[1] != 'R') {
+                                isValid = 0;
+                                break;
+                            }
+                            data += XAC_SIZE(data + 2);
+                        }
+                        if (isValid) {
+                            number = XAC_SHORT(data + 4);
+                            if (number >= 0) {
+                                if (mark != xacCheckMark()) {
+                                    xacTrace(s_infoEndCheck);
+                                } else {
+                                    xacUnlock(g_groupInfoMutex, 145);
+                                    return number;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    data = xacGetGroupChunk();
-    if (!data)
-        goto failed;
-    if ((unsigned short)(XAC_SHORT(data + 20) - 1) > 2)
-        goto failed;
-    count = XAC_SHORT(data + 26);
-    if (index < 0)
-        goto failed;
-    if (index >= count)
-        goto failed;
-    data += xacReadLong(data + 22);
-    for (i = 0; i < index; i++) {
-        if (data[0] != 'G' || data[1] != 'R')
-            goto failed;
-        data += XAC_SIZE(data + 2);
-    }
-    number = XAC_SHORT(data + 4);
-    if (number < 0)
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_infoEndCheck);
-        goto failed;
-    }
-    xacUnlock(g_groupInfoMutex, 145);
-    return number;
-failed:
     xacUnlock(g_groupInfoMutex, 150);
     return -1;
 }
