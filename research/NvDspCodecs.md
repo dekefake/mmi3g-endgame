@@ -128,6 +128,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   source order: read the order off the image. Swapping two neighbouring stores can fix an `a10`/`a11` swap in the whole function.
 - MPEG-2 needs `4.32 -o3 -ml3`: callees come first, then the other functions in reverse alphabetical order, so the names must fit the image. AC-3 needs
   `4.32 -o2 -ml3`, some files `-ms2`. A run of `nop 1` up to 32 bytes marks a new source file.
+- An inlined add function schedules differently from `_sadd` written directly. The base address is the array element the source mentions first. A value
+  cached in a local before a `while` keeps its counters in registers. Recheck a caller once its callee matches.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -155,11 +157,9 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
-| `sbcenc_calculate_bits` | 24 of 789 (`b17` and `b18` swapped) after 700 forms |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | about 30 of 104 and 60 of 125: the image takes PCM element 2 as the base, the draft element 0. All 24 statement orders, index forms and parameter types tried for 4 bands |
-| `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
-| `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
+| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, then the sample loop has `n` in `a7` where the image has `a3`; 700 forms of the loop tried |
+| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 2,900 forms tried |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and about 60 of 125: the image addresses from PCM element 2 but loads 0 to 3 in order; 1,000 forms tried for 4 bands. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
