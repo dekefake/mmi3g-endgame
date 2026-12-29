@@ -93,6 +93,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   nested struct or an array. A pointer declared inside the outer loop fixes nested copy loops.
 - Use the types of TI's headers: a size as `unsigned` keeps the mask -8 in a register, with `int` it is folded. DMA channel handles are integers.
 - In runs of `p += a * b` the order of the statements and of the factors changes the schedule; a short search over both finds it.
+- `==` on `unsigned long` (40 bits) is `xor` and `cmpeq 0`, on `long` a plain `cmpeq`.
 - The compiler knows which registers a callee in the same file uses: compile a caller with its real callees above it.
 - `(int)p + 80` is `mvk`/`add`, `(char *)p + 80` is `addk`. The operand order of a product decides `mpylh` or `mpyhl`.
 - DTS needs `-mt -mh` as well: without them even functions of plain assignments differ. It uses one variable per bitstream word, `_extu(word, l, r)`
@@ -131,7 +132,10 @@ Words that differ of the function's length, best draft:
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
 | `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
-| SBC encoder core (0x809a2c80-0x809a5590, `-o2 -mt -mh`) | `sbcenc_calculate_bits` 24 of 789 (`b17` and `b18` swapped) after 700 forms; analysis, matrix and packing in drafts or not written |
+| `sbcenc_calculate_bits` | 24 of 789 (`b17` and `b18` swapped) after 700 forms |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | about 30 of 104 and 60 of 125: the image takes PCM element 2 as the base, the draft element 0. All 24 statement orders, index forms and parameter types tried for 4 bands |
+| `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
+| `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
