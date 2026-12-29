@@ -42,6 +42,12 @@ extern const signed char var_808598b8[NAF_DIGITS];
 extern int var_807fdd38[HANDLES];
 extern Words5 random_state[HANDLES];
 
+extern int var_807fe3a8[HANDLES];
+extern void (*var_807fe3d0[HANDLES])(void);
+extern int (*const var_807fbd88[HANDLES][14][15])(unsigned int handle, Session *session, Received *received);
+
+extern int fn_8073e5e0(unsigned int handle, const DeviceId *id, int *found);
+extern Session *fn_8074758c(unsigned int handle, int id);
 extern int ec_affine_dbl(unsigned int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx);
 extern int fn_8074b4ac(unsigned int handle, const void *a, const void *b, const void *c, const void *d);
 

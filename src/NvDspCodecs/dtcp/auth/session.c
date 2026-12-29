@@ -99,7 +99,44 @@ void fn_8074bf8c(unsigned int handle, Session *session)
     fn_80747060(handle, var_807fd340[handle].unknown_c, 0x10000000, session);
 }
 
-GAP_STUB(fn_8074c080, 5)
+void fn_8074c080(unsigned int handle, int id, int flags)
+{
+    Session *session;
+    Received received;
+
+    if (var_807fd3e8[handle] != 1) {
+        event_functions[handle](handle, 51, id, 0);
+        return;
+    }
+    session = find_session(handle, id);
+    if (session) {
+        if (session->unknown_10c == 1 || session->unknown_10c == 2) {
+            fn_8074bf8c(handle, session);
+            session->unknown_10c = 3;
+        }
+        return;
+    }
+    session = fn_8074758c(handle, id);
+    if (!session) {
+        event_functions[handle](handle, 50, id, 0);
+        return;
+    }
+    received.unknown_c = 4;
+    if ((flags & var_807fd340[handle].unknown_8) == flags) session->unknown_13c = flags;
+    if (session->unknown_13c) {
+        received.unknown_10 = session->unknown_13c;
+        if (var_807fe3a8[handle] == 1) {
+            fn_8074bf8c(handle, session);
+            session->unknown_10c = 3;
+        } else {
+            fn_80745aa0(handle, session, &received);
+            session->unknown_10c = 4;
+        }
+    } else {
+        event_functions[handle](handle, 110, session->id, 0);
+        reset_exchange(handle, session);
+    }
+}
 
 void xor_words_2(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
 {

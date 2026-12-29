@@ -85,12 +85,83 @@ void fn_8074cc4c(unsigned int handle, Session *session, const Received *received
     session->message = messages[handle];
 }
 
-void fn_8074cd10(void)
+int fn_8074cd10(unsigned int handle, Session *session, const Message *message, Received *received)
 {
+    int ret = 0;
+    unsigned int w0 = message->header[0], w1 = message->header[1];
+    int type, key, sub, op, mid, low;
+
+    received->unknown_0[1] = type = w0 & 0x0f000000;
+    received->unknown_8 = key = ((w0 >> 8) & 0xff) << 8;
+    received->unknown_c = sub = w0 & 0xff;
+    received->unknown_10 = op = w1 & 0xff000000;
+    received->unknown_14 = mid = ((w1 >> 16) & 0xff) << 16;
+    received->more = (w1 & 0xff) >> 1;
+    received->unknown_1c = low = w1 & 0xf00;
+    received->unknown_0[0] = received_event(received);
+    if (type == 0 || type == 0x1000000 || (type >= 0x8000000 && type <= 0xd000000) || type == 0xf000000) {
+        if ((w0 & 0xf00000) || (w0 & 0xf0000)) {
+            fn_8074cc4c(handle, session, received);
+        } else if (type == 0x1000000) {
+            if (key == 0xff00 && sub == 0xff && op == 0xff000000 && mid == 0xff0000 && low == 0xf00)
+                ret = 1;
+            else
+                fn_8074cc4c(handle, session, received);
+        } else if ((key > 0 && key <= 0x400) || key == 0xc000 || key == 0x8000 || key == 0xff00) {
+            if (sub == (sub & 4)) {
+                ret = 1;
+            } else {
+                event_functions[handle](handle, 49, session->id, 0);
+                fn_8074cc4c(handle, session, received);
+                reset_exchange(handle, session);
+            }
+        } else {
+            fn_8074cc4c(handle, session, received);
+        }
+    }
+    if (received->unknown_0[0] < 0) {
+        fn_80745f34(handle, session, received);
+        reset_exchange(handle, session);
+        ret = 0;
+    }
+    if (ret) {
+        received->data = message->data;
+        received->size = message->length - 8;
+    }
+    return ret;
 }
 
-void fn_8074d000(void)
+int fn_8074d000(unsigned int handle, const Message *message)
 {
+    Session *session;
+    Received received;
+    int created = 0;
+    int done = 0;
+    int id;
+
+    if (handle >= HANDLES) return 0;
+    id = message->id;
+    if (var_807fd3e8[handle] != 1) return 1;
+    session = find_session(handle, id);
+    if (!session) {
+        session = fn_8074758c(handle, id);
+        if (session) created = 1;
+    }
+    if (!session) {
+        if (var_807fc418[handle] == 1) fn_8074c9ac(handle, message);
+        return 1;
+    }
+    if (!session->unknown_10c) return 0;
+    if (fn_8074cd10(handle, session, message, &received)) {
+        if (var_807fbd88[handle][session->unknown_10c][received.unknown_0[0]]) {
+            session->unknown_10c = var_807fbd88[handle][session->unknown_10c][received.unknown_0[0]](handle, session, &received);
+            done = 1;
+        } else if (!(received.unknown_0[1] & ~0x1000000)) {
+            fn_80745f34(handle, session, &received);
+        }
+    }
+    if (!done && created) reset_exchange(handle, session);
+    return 1;
 }
 
 void fn_8074d2e0(void)
@@ -101,7 +172,35 @@ void fn_8074ddec(void)
 {
 }
 
-GAP_STUB(fn_8074e8c0, 5)
+int fn_8074e8c0(unsigned int handle, const Config *config)
+{
+    int ret = 1;
+
+    if (handle >= HANDLES || 0 == config)
+        ret = 0;
+    else
+        var_807fd340[handle] = *config;
+    if (var_807fd340[handle].unknown_30 == 0) var_807fd340[handle].unknown_30 = 1;
+    if (var_807fd340[handle].unknown_2c == 0) var_807fd340[handle].unknown_2c = 1000;
+    if (var_807fd340[handle].unknown_28 == 0) var_807fd340[handle].unknown_28 = 1;
+    if (var_807fd340[handle].unknown_24 == 0) var_807fd340[handle].unknown_24 = 1000;
+    if (var_807fd340[handle].unknown_20 == 0) var_807fd340[handle].unknown_20 = 3;
+    if (var_807fd340[handle].unknown_1c == 0) var_807fd340[handle].unknown_1c = 1000;
+    if (var_807fd340[handle].unknown_18 == 0) var_807fd340[handle].unknown_18 = 4;
+    if (var_807fd340[handle].unknown_14 == 0) var_807fd340[handle].unknown_14 = 1000;
+    if (var_807fd340[handle].unknown_10 == 0) var_807fd340[handle].unknown_10 = 3;
+    if (var_807fd340[handle].unknown_c == 0) var_807fd340[handle].unknown_c = 1000;
+    if (var_807fd340[handle].unknown_8 == 0) var_807fd340[handle].unknown_8 = 0x7000000;
+    if (var_807fd340[handle].unknown_40 == 0) var_807fd340[handle].unknown_40 = 10000;
+    if (var_807fd340[handle].unknown_0[0] == 0) var_807fd340[handle].unknown_0[0] = 90000;
+    if (var_807fd340[handle].unknown_0[1] == 0) var_807fd340[handle].unknown_0[1] = 1000;
+    if (var_807fd340[handle].unknown_38 == 0) var_807fd340[handle].unknown_38 = 1;
+    if (var_807fd340[handle].unknown_3c == 0) var_807fd340[handle].unknown_3c = 9000;
+    if (var_807fd340[handle].unknown_44 == 0) var_807fd340[handle].unknown_44 = 30000;
+    if (var_807fd340[handle].unknown_34 == 0) var_807fd340[handle].unknown_34 = 1000;
+    if (var_807fc418[handle] == 1 && (unsigned int)var_807fd340[handle].unknown_0[0] <= (unsigned int)var_807fd340[handle].unknown_0[1]) ret = 0;
+    return ret;
+}
 
 void fn_8074ea68(void)
 {
@@ -177,7 +276,50 @@ int fn_8074f3e4(unsigned int handle, int id, int *value)
     return 0;
 }
 
-GAP_STUB(fn_8074f440, 4)
+int fn_8074f440(unsigned int handle, int id, int *state)
+{
+    Session *session;
+
+    if (handle < HANDLES) {
+        if (0 == send_functions[handle] || 0 == event_functions[handle] || 0 == var_807fe3b8[handle] || 0 == var_807fe3c0[handle] || 0 == var_807fe3d0[handle]) {
+            *state = 5;
+            return 1;
+        }
+        session = find_session(handle, id);
+        if (session) {
+            switch (session->unknown_10c) {
+            case 1:
+            case 2:
+                *state = 0;
+                return 1;
+            case 11:
+            case 12:
+            case 13:
+                *state = 3;
+                return 1;
+            case 0:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                *state = 1;
+                return 1;
+            case 10:
+                *state = 6;
+                return 1;
+            default:
+                *state = 0;
+                return 1;
+            }
+        }
+        *state = 0;
+        return 1;
+    }
+    return 0;
+}
 
 int verify_certificate(unsigned int handle, const BN_ULONG *certificate, int *status)
 {

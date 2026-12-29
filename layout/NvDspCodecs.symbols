@@ -1021,8 +1021,10 @@
 807fdda0 var_807fdda0
 807fe1b0 var_807fe1b0
 807fe3b0 send_functions
+807fe3b8 var_807fe3b8
 807fe3c0 var_807fe3c0
 807fe3c8 event_functions
+807fe3d0 var_807fe3d0
 8080e3d8 ctx_pool
 80812bd8 err_func
 80812c58 err_reason
