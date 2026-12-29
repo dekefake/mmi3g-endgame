@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CRGLaneChoiceC1ERKS_=0x082ef420 _ZN13CRGLaneChoiceD1Ev=0x082e8350 _ZN6CRGWayC1ERKS_=0x082a6f40 _ZN6CRGWayD1Ev=0x08286828 _ZN12CRGLaneMarksC1Ev=0x082ef7ac _ZN12CRGLaneMarksD1Ev=0x082ef7dc */
 struct SLaneManeuver {
     char m_0[3252];

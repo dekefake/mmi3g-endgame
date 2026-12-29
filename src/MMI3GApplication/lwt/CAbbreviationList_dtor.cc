@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZdaPv=0x0807e79c _ZN17CAbbreviationListD1Ev=0x09384228 _ZN11CFileReaderD1Ev=0x0938402c _ZN10CMemoryMapD1Ev=0x09384064 _ZN18CAbbreviationEntryD1Ev=0x0938569a */
 #pragma interface
 

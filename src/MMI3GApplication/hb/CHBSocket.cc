@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CHBSocketTimeoutC1Ei=0x08c7ac98 memset=0x0804b7cc htons=0x0804c6ac inet_addr=0x0804a940 socket=0x0804c380 perror=0x080499f0 fcntl=0x0804cff8 setsockopt=0x08049478 bind=0x08049360 listen=0x0804cb28 select=0x08049f30 connect=0x0804baf8 __divdi3_i4=0x0804ab70 */
 #include "CHBSocket.h"
 

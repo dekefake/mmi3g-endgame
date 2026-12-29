@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CNavStringC1EPKc=0x080b63fc _ZN11CNdlManagerC1Ev=0x0823484c _ZN12CNdlFileListC1Ev=0x08234634 _ZN13CRouteSectionC1Ev=0x0822da18 _ZN14CRouteSectionsC1Ev=0x0822c504 _ZN15CNdlManagerBaseC2Ev=0x08234292 _ZN6CWayIdC1Eii=0x082083a0 _ZN6CWayIdC1Ev=0x0820827c _ZN9CNdlTableC1Ev=0x082342ec _ZN9CWayTableC1Ev=0x08209a08 _ZTV11CNdlManager=0x0942595c _ZTV14CRouteSections=0x09423e78 __movstrSI12_i4=0x0804d180 */
 #pragma interface
 

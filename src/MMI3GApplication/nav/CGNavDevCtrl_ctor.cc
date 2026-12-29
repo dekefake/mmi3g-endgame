@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CGNavDevCtrlC1EP21CGNavDevConfiguration=0x08d7d7b0 _ZN12CGNavDevStubC2Ev=0x0810136c _ZN14CGNavDevDeviceC1EP15CGNavDevMonitori=0x08da1258 _ZN14CGNavDevObjectC2Ev=0x08075388 _ZN15CGNavDevMonitorC1EP12CGNavDevCtrl=0x08da1830 _ZN18CGNavDevVersionIdsC1Ev=0x08336658 _ZN19CGNavDevEventBrokerC1EP12CGNavDevCtrli=0x08d7b624 _ZN21CGNavDevNotificationsC1EP12CGNavDevCtrl=0x08da06fc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZTV12CGNavDevCtrl=0x09841c38 */
 #include "CGNavDevConfiguration.h"
 

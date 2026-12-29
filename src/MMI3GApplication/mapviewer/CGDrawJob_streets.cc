@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN14CGDrawPolylineC1Ev=0x09271760 _ZN14CGDrawPolylineD1Ev=0x09256aac _ZN18CGDrawPolylineListC1Ev=0x09338c60 _ZN18CGDrawPolylineListD1Ev=0x09338694 _ZN17CGDrawTilePointerC1Ev=0x0925a5d0 _ZN17CGDrawTilePointerC1ERKS_=0x0925a604 _ZN17CGDrawTilePointerD1Ev=0x0925a654 _ZN9CGDrawBoxC1Ev=0x08d0b728 _ZN15SGMapLineStylesC1Ev=0x09336a00 _ZN11CGNameColorC1Effff=0x08cf9324 _ZN14CGMapLineFlagsD1Ev=0x0926a286 _ZN14CGMapLineRangeD1Ev=0x0926a294 */
 #include "CGDrawJob.h"
 #include "CGMapLineStyles.h"

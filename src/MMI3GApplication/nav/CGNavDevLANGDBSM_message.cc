@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN13CGNavDevVoiceC1EhRK9CHBString=0x0833a720 _ZN15CGNavDevSpeakerC1ERK20CGNavDevLanguageCodeRK9CHBString=0x0833a830 _ZN15CGNavDevSpeakerD1Ev=0x08100d5c _ZN20CGNavDevLanguageCodeC1Ev=0x0833a654 _ZN26CGNavDevAvailableLanguagesC1Ei=0x08e3b8ac _ZN26CGNavDevAvailableLanguagesD1Ev=0x08e3bbe4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 */
 #include "CGNavDevCtrl.h"
 #include "CGNavDevLANGSM.h"

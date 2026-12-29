@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CGTileAreaC1ERK11CGTilePointS2_=0x080bc2a0 _ZN13CGGRTransformC1Ev=0x08d59844 memset=0x0804b7cc glClear=0x0804c47c glBlendFunc=0x0804d084 glHint=0x08048e90 glDisable=0x08049ff4 glFinish=0x080498d8 glMatrixMode=0x0804a0d4 glLoadIdentity=0x0804b3f8 glColor4f=0x0804cf18 glVertexPointer=0x0804b5b8 glDrawArrays=0x08049e50 ceilf=0x0804c594 */
 #include "CGTexTileRenderer.h"
 #include "CGGRTransform.h"

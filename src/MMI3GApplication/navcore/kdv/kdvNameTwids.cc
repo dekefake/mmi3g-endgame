@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-defer-pop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 memset=0x0804b7cc strlen=0x0804cc08 _ZN13CVectorLookupC1EPKciS1_P13SVectorSearch=0x082720ac _ZN13CVectorLookupD1Ev=0x08272068 _ZN10CTwidFlagsC1Ev=0x08ed3792 _ZN10CTwidFlagsC1Ej=0x08ed3894 */
 #include "kdvSort.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 __assert=0x0804cd20 _ZN17CSensorDataWriterC1EPci=0x09375d58 _ZN17CSensorDataWriterD1Ev=0x09377bf8 */
 #include "CSensorDataWriter.h"
 #include "CSensorPhalanx.h"

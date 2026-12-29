@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: strcmp=0x0804bcd4 strcpy=0x08048cd0 memset=0x0804b7cc _Znwj=0x0807e738 */
 extern "C" int strcmp(const char *left, const char *right);
 extern "C" char *strcpy(char *to, const char *from);

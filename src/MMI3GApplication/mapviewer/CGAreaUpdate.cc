@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN12CGAreaUpdate11handleEventEPK17CGAreaUpdateEvent=0x09267c60 _ZThn4_N12CGAreaUpdate11handleEventEPK17CGAreaUpdateEvent=0x09267c54 _ZN12CGAreaUpdate12processEventEPKi=0x09267b70 _ZN12CGAreaBoundsC1Ev=0x09267b1c _ZN12CGAreaBoundsD1Ev=0x09267b44 _ZN17CGAreaUpdateEventC1ERK19CGAreaUpdateMessage=0x09268070 _ZN19CGAreaUpdateMessageC1Ei=0x092687f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK7CHBListI17CGSceneryMapPointEixEi=0x08c84ebc _Znwj=0x0807e738 */
 #include "CGLayer.h"
 

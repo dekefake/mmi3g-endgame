@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new -fno-builtin */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN10CDSIStreamC1Ei=0x08700aec _ZN15CHBMemoryStreamC1Ei=0x0807dc60 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN10CDSIThreadC2Ev=0x08c781e8 _ZN10CDSIThreadD2Ev=0x08c78280 _ZN15CDSIDeviceFuncsC1Ev=0x08701dfc _ZN20CDSIMsgChannelThreadC1ERK20CDSIMsgChannelConfig=0x08701e40 _ZN20CDSIMsgChannelThreadD1Ev=0x087021fc _ZN20CDSIMsgChannelThreadD0Ev=0x087022a4 _ZTV20CDSIMsgChannelThread=0x095d5ec8 __movstrSI12_i4=0x0804d180 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CHBTrace.h"
 #include "CDSIMsgChannelThread.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZTV26CNavTrailRecordingFunction=0x098602ec _ZN26CNavTrailRecordingFunctionC1Ev=0x08e110a4 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZN15CMostStringItemC1Ei=0x0809b8c0 _ZTV21CNavTrailListFunction=0x09860384 _ZN21CNavTrailListFunctionC1Ev=0x08e11384 _ZTV23CNavTrailDeleteFunction=0x0986041c _ZN23CNavTrailDeleteFunctionC1Ev=0x08e1176c _ZTV23CNavTrailRenameFunction=0x098604b4 _ZN23CNavTrailRenameFunctionC1Ev=0x08e11a3c _ZTV23CNavTrailExportFunction=0x0986054c _ZN23CNavTrailExportFunctionC1Ev=0x08e11d40 */
 #include "CNavTrailFunctions.h"
 

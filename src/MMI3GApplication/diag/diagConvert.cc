@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN14CDiagByteOrderC1E14EDiagByteOrder=0x086f169c _ZN14CDiagParameterC1Ea=0x08fd5a2c _ZN14CDiagParameterC1Eh=0x08fd5a54 _ZN14CDiagParameterC1Es=0x08fd5a7c _ZN14CDiagParameterC1Et=0x08fd5aa4 _ZN14CDiagParameterC1Ei=0x08fd5acc _ZN14CDiagParameterC1Ej=0x08fd5af4 _ZN14CDiagParameterC1EjPKh14EDiagOwnership=0x08fd5b84 _ZNK15CDiagParameters4sizeEv=0x08fd6558 */
 #include "diagConvert.h"
 

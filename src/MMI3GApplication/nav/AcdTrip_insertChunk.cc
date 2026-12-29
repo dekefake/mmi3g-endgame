@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN17SotAcdChunkHeaderC1EPKc=0x08f3e870 _ZN10SotAcdSignC1Ev=0x08f43ab4 _ZN17SotAcdChunkReaderC1EPKciiiiP10SotAcdSign=0x08f43d90 */
 #include "SotNavigation.h"
 #include "CNavTreeReader.h"

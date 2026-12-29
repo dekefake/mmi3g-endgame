@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN13CGtmTrackFileC1ERK14CGtmFileReaderii=0x08233ee8 _ZN14CGtmFileReaderC1EPKc=0x08232d52 _ZN14CGtmFileReaderD1Ev=0x08232d74 _ZN15CGtmHeaderChunkD1Ev=0x08230b20 _ZN14CGtmPointChunkC1EP14CGtmFileReaderii=0x082313f4 _ZN14CGtmPointChunkC1Ev=0x08233d18 _ZN14CGtmTrackChunkC1EP14CGtmFileReaderii=0x082318e4 _ZN15CGtmHeaderChunkC1EP14CGtmFileReaderii=0x08231c14 _ZN9CGtmChunkC2EiiiPvP14CGtmFileReader=0x08231de0 _ZN9CGtmChunkC2Ev=0x08231da8 _ZTV13CGtmTrackFile=0x09425944 _ZTV14CGtmPointChunk=0x09424e8c memcpy=0x08049910 */
 #pragma interface
 

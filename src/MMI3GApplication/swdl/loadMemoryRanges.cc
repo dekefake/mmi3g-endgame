@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZN9CDiagTextC1Ei=0x086f169c _ZN12CMemoryRangeC1Ejjii=0x086f5f6c */
 typedef __SIZE_TYPE__ size_t;
 void *operator new[](size_t size);

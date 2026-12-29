@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin */
 /* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 _ZN21TCdmDirectoryIteratorC1ERK21SCdmDirectoryIterator=0x08e8c540 _ZN21TCdmDirectoryIteratorD1Ev=0x08e8c560 _ZN14TCdmFileHandleC1ERK14SCdmFileHandle=0x08e8c598 _ZN14TCdmFileHandleD1Ev=0x08e8c5b8 _ZN23TCdmDirectoryPositionerC1Ev=0x08e8c914 _ZN23TCdmDirectoryPositionerC1ERK21SCdmDirectoryIterator=0x08e8c4b0 _ZN23TCdmDirectoryPositionerD1Ev=0x08e8c478 */
 enum { CdmInvalidHandle = -21, NextEntry = 1, SearchEntry = 3 };
 

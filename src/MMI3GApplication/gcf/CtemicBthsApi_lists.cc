@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11SApiVersionC1Ev=0x08fca9dc _ZN11SApiVersionC1ERKS_=0x08fcc158 _ZN11SApiVersionD1Ev=0x08fcaa28 _ZN7CHBListIiEC1ERKS0_=0x080bbb08 _ZN7CHBListIiED1Ev=0x0804d504 _ZN7CHBListI9CHBStringEC1ERKS1_=0x0806c508 _ZN7CHBListI9CHBStringED1Ev=0x0804d4b0 _ZN7CHBListI13EBthsPinStateEC1ERKS1_=0x08839ca4 _ZN7CHBListI13EBthsPinStateED1Ev=0x08839378 _ZN7CHBListI13EBthsCategoryEC1ERKS1_=0x0882cb0c _ZN7CHBListI13EBthsCategoryED1Ev=0x0882c4b8 _ZN7CHBListI13EBthsCategoryEC1Ev=0x0882c4a0 _ZN7CHBListIS_IiEEC1ERKS1_=0x08fcc9c8 _ZN7CHBListIS_IiEED1Ev=0x08fcaa94 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 #include "CtemicBthsApi.h"
 

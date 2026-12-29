@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN10CHBParaTagC1EiPKv=0x0809cc98 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN17CHBParameterArrayC1Ei=0x08099550 _ZN25CHBLogFuncDataChannelList16createParametersEt=0x08c6be28 */
 #include "CHBLogFuncDataChannelList.h"
 #include "CHBParaTag.h"

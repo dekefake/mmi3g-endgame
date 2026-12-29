@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-defer-pop -Isrc/MMI3GApplication/navcore/dbm -Isrc/MMI3GApplication/navcore */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -Isrc/MMI3GApplication/navcore/dbm -Isrc/MMI3GApplication/navcore */
 /* asmtree-syms: memcpy=0x08049910 */
 #include "dbmData.h"
 #include "dbmTrace.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CGRouteSettingsC1ERKS_=0x09340f3c _ZN15CGRouteSettingsC1Ev=0x09341720 _ZN15CGRouteSettingsD1Ev=0x09341474 _ZN12CGRouteEntryC1Ev=0x09341df8 _ZN19CGRouteSegmentEntryC1Ev=0x08d31374 _ZN19CGRouteSegmentEntryC1Eiii=0x08d3138c _ZN19CGRouteTrafficRangeC1Ev=0x08d313d4 */
 #include "CGRouteData.h"
 #include "CHBTrace.h"

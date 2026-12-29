@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN11CHBMapEntryIj20CGCityMaterialColorsEC1Ev=0x0936485c _ZN11CHBMapEntryIj20CGCityMaterialColorsED1Ev=0x0936309a _ZN11CHBMapEntryIj20CGCityMaterialColorsEC1ERKjRKS0_=0x09363074 _ZN20CGCityMaterialColorsC1Ev=0x0936b0c0 */
 #include "CGCityModelRendererBase.h"
 

@@ -110,5 +110,5 @@ R T2::name4()
         return m40 + R(sep) << m124.m36 << R(sep) << R(endac0);
     return m40 + R(sep) + R(endac0);
 }
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN1RC1ERKS_=0x08609b84 _ZN1RD1Ev=0x08609ae0 _ZN1RC1EPKc=0x08609af8 _ZplRK1RS1_=0x08609c98 _ZN5GuardC1Ei=0x086eb0e4 _ZN5GuardD1Ev=0x086eb108 */

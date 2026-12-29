@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strlen=0x0804cc08 _ZNK18CSensorGyroQuality4saveER17CSensorDataWriter=0x09381ec0 _ZNK10CSensorGps4saveER17CSensorDataWriter=0x09380288 */
 #include "CSensorPhalanx.h"
 #include "CSensorDataWriter.h"

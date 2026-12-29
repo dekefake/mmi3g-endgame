@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN15CNavAppListenerC2Ev=0x08178e28 _ZN23CNavRouteMemoryListenerC2Ev=0x08dcd274 _ZTV23CSPHNavImportExportCtrl=0x0956da60 _ZThn16_N23CSPHNavImportExportCtrl12processEventERK20CNavRouteMemoryEvent=0x08588454 _ZN17CImportExportDataC1EP16CImportExportFSM=0x085a2f18 _ZN16CImportExportFSMC1EP23CSPHNavImportExportCtrlP22CImportExportPresenter=0x0859c3d0 _ZN23CSPHNavImportExportCtrlC1EP22CImportExportPresenter=0x08587ecc _ZN6CRouteC1Ev=0x0833eed4 _ZN6CRouteD1Ev=0x0833edd4 */
 #include "CSPHNavImportExportCtrl.h"
 #include "CSPHNavAudiNG3Impl.h"

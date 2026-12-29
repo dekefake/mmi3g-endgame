@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN23CHBBitmapImplementationC1Ev=0x08c83810 _ZN23CHBBitmapImplementationC2Ev=0x08c83844 _ZTV23CHBBitmapImplementation=0x09808da8 */
 #pragma interface
 

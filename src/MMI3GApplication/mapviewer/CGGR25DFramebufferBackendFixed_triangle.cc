@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZTV30CGGR25DFramebufferBackendFixed=0x09a0f0a8 */
 #define POINTBUFFER_FILE ""
 #include "CGGR25DFramebufferBackendFixed.h"

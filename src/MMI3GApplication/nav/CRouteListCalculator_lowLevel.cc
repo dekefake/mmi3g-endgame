@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CManeuverWayC1Ev=0x08227294 _ZN16CManeuverSectionC1ERKS_=0x08213fd4 _ZN18CWayStreamIteratorC1EPK15CRoutePositionsi=0x0822ab78 _ZN18CWayStreamIteratorD1Ev=0x0822a778 */
 #include "CNavTrace.h"
 

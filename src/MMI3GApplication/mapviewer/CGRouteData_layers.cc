@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CGRouteEntryListC1Ei=0x0934256c _ZN16CGRouteEntryListD1Ev=0x09341d9c _ZN12CGRouteEntryC1Ev=0x09341df8 _ZN15CGRouteSettingsD1Ev=0x09341474 _ZN19CGRouteTrafficEntryC1Ev=0x09342678 _ZN19CGRouteTrafficEntryC1EP12CGRouteEntry=0x09342318 memcpy=0x08049910 */
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 #include "CGRouteData.h"

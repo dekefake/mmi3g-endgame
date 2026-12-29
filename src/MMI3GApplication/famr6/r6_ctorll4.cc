@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV9S08db0388=0x0984f53c _ZN9B08db0388C2Ev=0x08daeda0 _ZN9L08db0388C1Ei=0x08db02f4 _ZN9S08db0388C1Ei=0x08db0388 _ZTV9S08db0978=0x0984f5c8 _ZN9B08db0978C2Ev=0x08daeda0 _ZN9L08db0978C1Ei=0x08db08e4 _ZN9S08db0978C1Ei=0x08db0978 _ZTV9S08dbb9f8=0x0984fc04 _ZN9B08dbb9f8C2Ev=0x08daeda0 _ZN9L08dbb9f8C1Ei=0x08db08e4 _ZN9S08dbb9f8C1Ei=0x08dbb9f8 _ZTV9S08dbbb10=0x0984fc20 _ZN9B08dbbb10C2Ev=0x08daeda0 _ZN9L08dbbb10C1Ei=0x08dbba7c _ZN9S08dbbb10C1Ei=0x08dbbb10 _ZTV9S08dbbe1c=0x0984fc58 _ZN9B08dbbe1cC2Ev=0x08daeda0 _ZN9L08dbbe1cC1Ei=0x08dbbd88 _ZN9S08dbbe1cC1Ei=0x08dbbe1c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 struct B08db0388 { B08db0388(); virtual void v(); char p[12]; int m16; char q[12]; };

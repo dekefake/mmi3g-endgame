@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin */
 /* asmtree-syms: memset=0x0804b7cc strcmp=0x0804bcd4 strncpy=0x0804b1ac */
 enum { EntryCount = 7, PathSize = 256, NameSize = 24, PatternSize = 444 };
 enum { NoMoreEntries = -102, UnknownMessage = -1, StandardDisc = 1 };

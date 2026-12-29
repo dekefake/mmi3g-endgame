@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CDDFrameInfoC1Ev=0x09170f58 _ZN12CDDFrameInfoD1Ev=0x09171050 _ZN8CDDRangeC1Ev=0x0917112c _ZN8CDDRangeD1Ev=0x0917115c _ZN20CDataDisplayPresCtrlC1Ev=0x088bf16c _ZTV20CDataDisplayPresCtrl=0x09698e30 _ZN8CDDBase0C2Ev=0x08075388 _ZN9CDDBase20C2Ev=0x09171340 _ZN9CDDBaseDCC2Ev=0x09173904 _ZN10CDDBase148C2Ev=0x0808581c _ZN10CDDBase158C2Ev=0x080b44a4 _ZN10CDDBase168C2Ev=0x0919d900 _ZN10CDDBase178C2Ev=0x09162c38 _ZN10CDDBase188C2Ev=0x0876c280 _ZN13CDDNamedValueC1Ev=0x088bc64c _ZN7CDDCellC1Ev=0x088bc664 _ZN9CHBStringC1EPKc=0x08078040 _ZN7CHBListIhEC1Ev=0x08085636 _ZN7CHBListI8CDDOrderEC1Ev=0x088bc9f4 memset=0x0804b7cc _Znwj=0x0807e738 _ZN8CDDTimerC1EP10CDDBase148=0x08094968 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBTrace.h"

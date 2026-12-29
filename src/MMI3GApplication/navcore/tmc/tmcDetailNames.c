@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Iout/t -Iout/t */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -Iout/t -Iout/t */
 /* asmtree-syms: memcpy=0x08049910 */
 #include "tmcData.h"
 #include "tmcLocations.h"

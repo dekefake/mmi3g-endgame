@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZN7XMLNodeC1EPNS_14XMLNodeDataTagEPcc=0x0907dec8 _ZN7XMLNodeC1ERKS_=0x0907d8b4 _ZN7XMLNodeD1Ev=0x0907e804 _ZN7XMLNodeC1Ev=0x0907d6c0 _ZN7XMLNodeaSERKS_=0x0907e7c8 _ZN7XMLNode12emptyXMLNodeE=0x09d7e3e8 _ZN7XMLNode13emptyXMLClearE=0x09a5ccf8 */
 typedef char *XMLSTR;
 typedef const char *XMLCSTR;

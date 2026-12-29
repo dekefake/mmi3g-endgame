@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new -fno-builtin */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CDSIStreamC1Ei=0x08700aec _ZN25CDSISocketChannelIOStreamC1Ei=0x0870316c _ZN25CDSISocketChannelIOStreamD1Ev=0x087031a8 _ZN27CDSISocketChannelConnectionC1EiP15CDSIStreamQueueiii=0x08701abc _Znwj=0x0807e738 _ZThn4_N25CDSISocketChannelIOStream5writeEPKvj=0x08703278 */
 #include "CHBTrace.h"
 #include "CDSISocketChannel.h"

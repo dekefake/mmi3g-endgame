@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN17CInterfaceVersionC1Ettt=0x08084d2c _ZN17CInterfaceVersionC1Ett=0x08084d62 _ZN17CInterfaceVersionC1ERKS_=0x08084d7e */
 class CInterfaceVersion {
 public:

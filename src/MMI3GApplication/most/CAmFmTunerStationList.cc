@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN10CHBParaTagC1EiPKv=0x0809cc98 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN17CHBParameterArrayC1Ei=0x08099550 _ZN11CHBParaByteC1EiRK16CHBParaByteRange=0x0809ca50 _ZN12CHBParaULongC1EiRK17CHBParaULongRange=0x0809cf20 _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN9CHBStringD1Ev=0x08077774 _ZN11CHBParaDataC1Ei=0x08c57ec8 */
 #include "CHBLogFuncPropDynamicArrayOfRecord.h"
 #include "CHBParaString.h"

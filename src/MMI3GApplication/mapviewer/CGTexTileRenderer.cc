@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV17CGTexTileRenderer=0x09a0e2d0 _ZN17CGTexTileRendererC1EP15CGOpenGLContextiP15CGOpenGLSurface=0x09323b64 _ZN10CGTileAreaC1Ev=0x080bbd60 _ZN10CGTileAreaC1ERK11CGTilePointS2_=0x080bc2a0 _ZN17CGTextureTileListC1Ev=0x093232ac _ZN15CGTileIndexListC1Ei=0x080728b0 __sdivsi3_i4=0x08048e3c */
 #include "CGTexTileRenderer.h"
 #include "CHBTrace.h"

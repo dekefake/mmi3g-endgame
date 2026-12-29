@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN15CDialupPresCtrlC1Ev=0x088cb894 _ZN18CConnectionOptionsC1Ev=0x08f7bb66 _ZN18CConnectionOptionsD1Ev=0x08f7bb8a _ZN12SDeviceStateC1ERKS_=0x087366f8 _ZN12SDeviceStateD1Ev=0x08736718 */
 #include "CDialupPresCtrl.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
 /* asmtree-syms: _ZN9X09341720C1Ev=0x093416d0 _Znwj=0x0807e738 */
 int lockMutex(void *) __asm__("FUN_0804c770");
 int unlockMutex(void *) __asm__("FUN_0804bd28");

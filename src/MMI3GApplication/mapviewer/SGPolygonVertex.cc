@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-builtin-fabsf -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin-fabsf -fno-implicit-templates -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN15SGPolygonVertexC1ERK15SGPolygonVector=0x093c55a8 _ZN15SGPolygonVertexC1EPKS_S1_f=0x093c55c8 _ZN13CG3DRectangle7includeERK7CGPixel=0x08d0ba20 fabsf=0x08049f68 */
 #include "CGPolygonClipper.h"
 #include "CG3DRectangleSet.h"

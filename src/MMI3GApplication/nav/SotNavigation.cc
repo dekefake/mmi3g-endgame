@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN13SotNavigationC1Ev=0x08f3ddb0 _ZN7SotTaskC2Ev=0x08f3e718 _ZN7AcdTripC1Ev=0x08f3d164 _ZTV13SotNavigation=0x094666d4 _ZN8SotInputC1Ev=0x08f41c98 _ZN16SotPositionQueueC1Ev=0x08f3ac38 _ZN14CCISSotGpsMostC1Ev=0x08f3ba0c _ZN10SotHistoryC1Ev=0x08f3740c _ZN12SotReadinessC1Ev=0x08f42ddc _ZN14SotTraceStreamC1EP13STraceChannelPcj=0x08269228 memset=0x0804b7cc strncmp=0x0804b0cc strtol=0x0804a400 */
 #include "SotTrace.h"
 #include "SotNavigation.h"

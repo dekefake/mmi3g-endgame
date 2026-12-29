@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin -fcheck-new -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN12CGraIZServerC1Ev=0x08f2edf8 _ZN12CGraIZServerD1Ev=0x08f2eef4 _ZN22CGraIZManDescGeneratorC1EP12CGraIZServer=0x08f2dc14 */
 #include "CGraIZManDescGenerator.h"
 #include "rgTrace.h"

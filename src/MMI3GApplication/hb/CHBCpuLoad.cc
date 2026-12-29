@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CHBThreadLoadListC1Ev=0x08081160 _ZN19CHBThreadInfoVectorC1Ev=0x08082190 _ZN19CHBThreadInfoVectorD1Ev=0x08082274 _ZN19CHBThreadLoadResultC1Ev=0x08084168 _ZN19CHBThreadLoadResultD1Ev=0x08084198 _ZN10CHBCpuLoadC1EPF19CHBThreadInfoVectorvEtt=0x08081314 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN9CIODeviceD1Ev=0x0807ff4c ClockTime=0x0804aa74 ClockId=0x0804ca2c qsort=0x08049718 sprintf=0x0804bf58 strrchr=0x0804a550 opendir=0x0804ba88 readdir=0x08049f4c closedir=0x0804cee0 atoi=0x0804c9d8 __floatdisf=0x093cab40 __fpscr_values=0x09a61230 */
 #include "CHBCpuLoad.h"
 #include "CIODevice.h"

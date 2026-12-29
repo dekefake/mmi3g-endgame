@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CRoadNamesC1Ev=0x0822b77c _ZN10CRoadSignsC1Ev=0x0822bc50 _ZN12CWayDataBaseC2Ei=0x08214c64 _ZN12CWayRoadDataC1Ei=0x0822bc78 _ZTV12CWayRoadData=0x09423d90 memset=0x0804b7cc */
 #pragma interface
 

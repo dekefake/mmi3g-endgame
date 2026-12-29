@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN15CGGRFramebufferC2Eii=0x09332770 _ZTV22CGGRFramebufferBackend=0x09a0f3b4 _ZN10CGGRRasterC1Ev=0x0933e36c _ZN12CGGRClipRectC1Ev=0x09328cf8 _ZN16CGGRBackendFlagsC1Ej=0x093327dc _ZN22CGGRFramebufferBackendC2Ei=0x0933015c _ZN14CGLineIteratorC1EiiiiPK12CGGRClipRecti=0x093c3384 _ZN14CGLineIteratorD1Ev=0x093c315a __fpscr_values=0x09a61230 */
 #include "CGGRFramebufferBackend.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -qnx -m4a -Os -fno-regmove -fno-omit-frame-pointer -fno-delayed-branch -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -qnx -m4a -Os -fno-regmove -fno-delayed-branch -fno-strict-aliasing */
 /* asmtree-syms: memcpy=0x08a6812a memset=0x08a68268 byteSwap=0x08a74c20 MD5Transform=0x08a74c64 MD5Init=0x08a755f4 MD5Update=0x08a7562c MD5Final=0x08a756f4 endian=0x09778cf4 */
 #include <string.h>
 

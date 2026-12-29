@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/navcore/names */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/navcore/names */
 /* asmtree-syms: _ZN12CLimLocationC1Ev=0x08f09bd8 _ZN8CLimTextC1Ev=0x08e7cad4 _ZN13CLimRectangleC1Ev=0x08f09b6c _ZN12CLimPositionC1Ev=0x0820ec38 _ZN12CRequestTextC1Ev=0x0821116c _ZN14CRequestNumberC1Ev=0x08e9f870 _ZN12CRequestAreaC1Ev=0x08f0b484 memcpy=0x08049910 strchr=0x0804ce00 */
 #include "CLimLocation.h"
 #include "navNote.h"

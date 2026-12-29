@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN10CSwdlTimerC1EP17CSwdlTimerHandlerRK9CHBString=0x086ed008 _ZN17CSwdlTimerHandlerC2Ev=0x0808581c _ZN21CASWDLLimitedLifetimeC1EP9CSwdlStub=0x0863b440 _ZN25CSPHPersistenceClientBaseC2EPv=0x08718948 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV21CASWDLLimitedLifetime=0x095af2bc */
 #include "CASWDLLimitedLifetime.h"
 

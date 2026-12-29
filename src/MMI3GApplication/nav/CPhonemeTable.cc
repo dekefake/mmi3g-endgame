@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: fclose=0x0804b98c fopen=0x0804b778 fread=0x0804b5d4 fseek=0x0804ab8c stat=0x0804c55c strlen=0x0804cc08 strncpy=0x0804b1ac */
 #include "CPhonemeTable.h"
 

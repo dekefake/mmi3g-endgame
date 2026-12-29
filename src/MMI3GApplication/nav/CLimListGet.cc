@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN12CLimFunctionC2EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08f03f14 _ZN16CLimDescriptionsC1Ev=0x0938bff4 _ZN16CLimDescriptionsD1Ev=0x0938c01c memset=0x0804b7cc strcpy=0x08048cd0 sprintf=0x0804bf58 sscanf=0x0804b4d8 _ZN11CLimListGetC1EP13SNavDataQueueS1_iiP15CLimPoiSearcher=0x08f033b4 _ZTV11CLimListGet=0x0991d3a8 __movstrSI12_i4=0x0804d180 _ZN14CLimPartWriterC1Ev=0x0938ad8c */
 #pragma interface
 #include "CLim.h"

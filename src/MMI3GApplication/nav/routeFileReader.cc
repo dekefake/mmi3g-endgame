@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CStreamDataC1Ev=0x09391208 _ZN15CDirectoryBlockC1Ev=0x0938e908 _ZN10CFileBlockC1Ev=0x0938e790 memcpy=0x08049910 */
 #include "CStreamData.h"
 

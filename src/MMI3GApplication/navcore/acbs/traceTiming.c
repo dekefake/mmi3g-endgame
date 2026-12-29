@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: printf=0x08048fc4 slogf=0x0804b660 pthread_self=0x0804c3f0 */
 enum { LogTiming = 20001, SeverityNotice = 4, TraceTiming = 2100, LogMask = 0x60 };
 enum { IdleClock = 3, ThreadClock = 4, MicrosecondsPerSecond = 1000000, MillisecondsPerSecond = 1000 };

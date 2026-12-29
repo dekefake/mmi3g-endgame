@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CMostArrayPropertyD2Ev=0x08c603d4 _ZdlPv=0x0807e414 _ZN16CMostFieldVectorD2Ev=0x0805f374 _ZN16CMostFieldVectorD1Ev=0x0805f374 _ZTV23CTMCStationListProperty=0x0940af90 _ZTV23CTMCServiceListProperty=0x0940af1c _ZN23CTMCStationListPropertyD1Ev=0x081b9624 _ZN23CTMCServiceListPropertyD1Ev=0x081b996c _ZN23CTMCStationListPropertyD0Ev=0x081b9438 _ZN23CTMCServiceListPropertyD0Ev=0x081b9808 */
 #include "CTMCTunerArrayProperties.h"
 

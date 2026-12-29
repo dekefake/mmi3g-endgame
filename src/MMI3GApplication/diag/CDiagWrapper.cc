@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CDiagKeyC1Eiiih=0x08fd7190 _ZN15CDiagClientListC1Ev=0x08fd72b0 _ZN15CDiagClientListD1Ev=0x08fd7354 _ZN12CDiagHandlerC1EsPv=0x08fd723e _ZN12CDiagHandlerD1Ev=0x08fd7250 _ZN15CDiagClientListC1ERKS_=0x08fd7400 */
 #include "CDiagWrapper.h"
 

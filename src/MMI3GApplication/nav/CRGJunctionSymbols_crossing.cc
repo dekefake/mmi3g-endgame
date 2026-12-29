@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN19CRGJunctionCalcTurnC1EP15CRGManeuverInfo12CRGWgtConfig=0x082ec3a4 _ZN16CRGJunctionArms8C1Ev=0x082ea884 _ZN16CRGJunctionArms8D1Ev=0x082ea094 _ZN19CRGJunctionCalcTurnD1Ev=0x082ec3c4 _ZN8CRGLanesC1Ei=0x082ea128 memcpy=0x08049910 */
 #include "CRGJunctionCalcTurn.h"
 

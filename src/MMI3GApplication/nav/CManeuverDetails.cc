@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN13CManeuverTimeC1Ev=0x08213d3c _ZN14CManeuverFlagsC1Ev=0x082022bc _ZN14CManeuverPointC1Ev=0x0820827c _ZN14CManeuverRoadsC1Ev=0x08209a08 _ZN14CManeuverSignsC1Ev=0x08229710 _ZN15CManeuverSpeechC1Ev=0x0821ed7c _ZN16CManeuverDetailsC1ERK13CManeuverTurn=0x0822246c memcpy=0x08049910 memset=0x0804b7cc */
 #include "CManeuver.h"
 

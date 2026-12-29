@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin-memcpy */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memcpy */
 /* asmtree-syms: __fpscr_values=0x09a61230 __assert=0x0804cd20 memcpy=0x08049910 */
 extern "C" {
 void __assert(const char *condition, const char *file, int line, const char *function);

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memset=0x0804b7cc _ZN11CHBMapEntryIj20CGCityMaterialColorsEC1ERKjRKS0_=0x09363074 _ZGVZ17highlightMaterialvE8material=0x09d8c3d4 _ZZ17highlightMaterialvE8material=0x09d8c3dc _ZN11CHBMapEntryIj20CGCityMaterialColorsED1Ev=0x0936309a _ZN20CGCityMaterialColorsC1ERK11CGCityColorS2_=0x0936b118 _ZN20CGCityMaterialColorsC1Ev=0x0936b0c0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 */
 extern "C" void *memset(void *to, int value, unsigned size);
 #include "CHBTrace.h"

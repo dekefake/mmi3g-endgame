@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CFDDestinationNowC1Ev=0x082fcd3c _ZN27CFDRoadAttributesAdditionalC1Ev=0x082fbe00 _ZN27CFDUseRoadfeatureAdditionalC1Ev=0x082fe154 _ZN28CFDDestinationTypeAdditionalC1Ev=0x082feb14 _ZN29CFDPrepSpecialPointAdditionalC1Ev=0x082fb8fc _ZN30CFDDestinationStreetAdditionalC1Ev=0x082fa450 _ZN31CFDOntoNumberedStreetAdditionalC1Ev=0x0830057c _ZN36CFDFollowingNumberedStreetAdditionalC1Ev=0x082fbb18 _ZN42CFDFollowingOnwardNumberedStreetAdditionalC1Ev=0x082fdcf4 _ZN8CSecTextC1Ev=0x08e7cad4 strlen=0x0804cc08 */
 #include "CSecDriver.h"
 #include "CSpeechPhrase.h"

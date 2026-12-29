@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN7CHBListI13CGSceneryMeshEixEi=0x0936a8ac _ZNK7CHBListI19CGSceneryRangeEntryEixEi=0x093642dc _ZN7CHBListI15CGSceneryNormalEixEi=0x0936a8e8 _ZN7CHBListI17CGSceneryBuildingEixEi=0x0936bc4c __fpscr_values=0x09a61230 */
 #include "CGSceneryTile.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SIOCRequestC1Ev=0x09078d98 _ZN12CDiagBusDataC1Ei=0x0807dc60 _ZN12CDiagBusDataD1Ev=0x0807d524 _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN16CPersistenceDataD1Ev=0x0835cd58 memset=0x0804b7cc atexit=0x0804bfac __tcf_0=0x0890daa8 .text.FUN_0890daa8=0x0890daa8 _ZGVZN23CIOCPresCtrlPersistence17processReadBufferERKxiE7request=0x09d03c2c _ZZN23CIOCPresCtrlPersistence17processReadBufferERKxiE7request=0x09d03d24 _ZN11SIOCRequestD1Ev=0x09078d6c */
 #include "CIOCPresCtrlDevices.h"
 

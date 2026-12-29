@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBWorkerC2Ev=0x08c781e8 _ZN30CGMmeDSPIPCCommunicationWorkerC1EPKc=0x08fe98e4 _ZTV30CGMmeDSPIPCCommunicationWorker=0x09972938 _ZN24CGMmeDSPCommunicationIPCC1EPKci=0x08fe908c _ZN15CDSPWorkerStateC1Ei=0x08fe9ef4 _ZN15CDSPWorkerStateD1Ev=0x08fe9f16 _ZN15CGMmeDSPMessageC1Ev=0x08fe9640 _ZN15CGMmeDSPMessageD1Ev=0x08fe9714 */
 #include "CGMmeDSPIPCCommunicationWorker.h"
 

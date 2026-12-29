@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN12CHBParameterC2Ev=0x0809e198 _ZTV16CHBParaBoolField=0x098017f0 _ZN16CHBParaBoolFieldC1Ej=0x08c57ec8 _Znaj=0x0807e760 _ZdaPv=0x0807e79c __ashldi3=0x08048cec __lshrdi3=0x093caae0 memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBParaBoolField7recoverEv=0x08c580b4 _ZN16CHBParaBoolField13writeToStreamEP9CHBStream=0x08c58134 _ZN16CHBParaBoolField14readFromStreamEP9CHBStreami=0x08c58234 _ZN16CHBParaBoolField14validateStreamEP9CHBStream=0x08c583ac */
 #include "CHBParaBoolField.h"
 

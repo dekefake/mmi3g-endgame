@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: memset=0x0804b7cc _ZN11SSectorNodeC1ERKS_=0x082a6e60 _ZN8SArmListD1Ev=0x0821e9f4 */
 extern "C" void *memset(void *to, int value, unsigned int size);
 struct SSectorArm {

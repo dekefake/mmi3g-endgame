@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-builtin */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV11CDiagConfig=0x0996fad4 _ZN11CDiagConfigC1EPKcS1_=0x08fd9874 _ZN11CDiagConfigD1Ev=0x08fd9770 _ZN11CDiagConfigD0Ev=0x08fd96e4 _ZN15CDiagConfigBaseD2Ev=0x08fd90d4 _ZN16CDiagConfigEntryC1EPKcP14CDiagConfigMapi=0x08fdae48 _ZN16CDiagConfigEntryD1Ev=0x08fdae98 _ZN14CDiagConfigMapC1Ev=0x08fd9860 _ZN14CDiagConfigMapD1Ev=0x08fd96cc _ZN14CDiagParametersD1Ev=0x086f1f08 _ZN15CDiagParametersD1Ev=0x086f1f08 _ZN11CDiagConfig7requestEP12CDiagRequestP15CDiagParametersh=0x08fd9240 _ZN11CDiagConfig6notifyEP12CDiagRequestP15CDiagParametersh=0x08fd918c _ZNK15CDiagParameters4sizeEv=0x08fd6558 */
 #include "CDiagConfig.h"
 #include "diagConfigFile.h"

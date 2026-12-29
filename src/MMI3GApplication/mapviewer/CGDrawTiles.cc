@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN10CGDrawTileC1Ev=0x092a30a4 _ZN17CGDrawTilePointerD1Ev=0x0925a654 _ZN16CGDrawObjectListC1Ev=0x092d2da8 _ZN16CGDrawObjectListD1Ev=0x08d33c3c _ZN15CGDrawUsageListC1Ev=0x09336ac8 _ZN15CGDrawUsageListD1Ev=0x09336ae0 _ZN17CGDrawObjectQueueC1EP16CGDrawObjectPool=0x09338f14 _ZN17CGDrawObjectQueueD1Ev=0x09336b08 _ZN17CGDrawTileObjectsC1ERK10CGDrawTileP12CGDrawObject=0x09336e1c _ZN17CGDrawTilePointerC1Ev=0x0925a5d0 _ZN17CGDrawTilePointerC1ERKS_=0x0925a604 */
 #include "CGDrawJob.h"
 #include "CHBTrace.h"

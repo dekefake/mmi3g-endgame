@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include "scoutTree.h"
 
 enum { SCOUT_CLOSE_KEPT = 1, SCOUT_CLOSE_ALWAYS = 2, SCOUT_ERROR_CLOSE = 35, SCOUT_ERROR_BRANCHES = 37 };

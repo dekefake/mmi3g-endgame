@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CGraIZVectorC1Ev=0x08f303e2 _ZN15CGraIZCollectorC1EP15CGraIZPointListP16CGraIZVectorListP19CGraIZRouteExpander=0x08f30448 memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 #include "rgTrace.h"
 #include "CGraIZCollector.h"

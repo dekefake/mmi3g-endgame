@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin */
 /* asmtree-syms: strcmp=0x0804bcd4 _ZN23TCdmDirectoryPositionerC1Ev=0x08e8c914 _ZN23TCdmDirectoryPositionerD1Ev=0x08e8c478 _ZN14TCdmFileHandleC1Ev=0x08e8eda0 _ZN14TCdmFileHandleD1Ev=0x08e8edd0 */
 #define REPORT(log, format, error, line) \
     do { \

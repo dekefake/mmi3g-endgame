@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-implicit-templates -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c sprintf=0x0804bf58 _ZN14CGMapStylePath3setEPKcj=0x08d1c220 _ZN17CGMapStyleHandler4fontEt=0x0926ec14 _ZN7CHBListIPK9CGMapFontEixEi=0x08d045fc _ZN7CHBListIPK9CGMapFontE6insertEiiPKS2_=0x08d04a60 _ZNK20CGMapStyleProperties4fontERK14CGMapStylePathP14CGMapStyleFont=0x08d1d238 */
 #include "CGMapStyleHandler.h"
 #include "CHBTrace.h"

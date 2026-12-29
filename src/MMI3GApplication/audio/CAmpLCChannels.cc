@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN10AMChanListD2Ev=0x08383aa0 _ZN10AMChanListD1Ev=0x08383b00 _ZN10AMChanListD0Ev=0x08383b60 _ZTV10AMChanList=0x094e2c10 _ZN9AMChanEntD1Ev=0x08383a4c _ZdlPv=0x0807e414 */
 #pragma interface
 void amFree(void *) __asm__("FUN_0805e7a0");

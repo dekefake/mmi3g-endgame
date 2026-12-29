@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN11CGNavRTNodeD2Ev=0x08d87f0c _ZN17CGNavRTLevel3ListD0Ev=0x08d85234 _ZN17CGNavRTLevel3ListD1Ev=0x08d852e4 _ZN17CGNavRTLevelXListD0Ev=0x08d854e8 _ZN17CGNavRTLevelXListD1Ev=0x08d85598 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZNK17CGNavRTLevel3List8toStringEv=0x08d851c4 _ZNK17CGNavRTLevelXList8toStringEv=0x08d85478 _ZTV17CGNavRTLevel3List=0x098452a8 _ZTV17CGNavRTLevelXList=0x0984534c _ZdlPv=0x0807e414 */
 #include "CGNavRTNode.h"
 

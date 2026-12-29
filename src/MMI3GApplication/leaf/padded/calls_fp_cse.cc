@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer -fno-rerun-cse-after-loop */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R_d_093d5518[] __asm__("d_093d5518"); void V4_FUN_0807dd58_08079f10(int, int, int, int) __asm__("FUN_0807dd58"); void FUN_08079f10(int a, int b, int c, int d) { V4_FUN_0807dd58_08079f10(a, b, c, d); *(int *)a = (int)R_d_093d5518; *(int *)(a + 4) = ((int)R_d_093d5518 + 44); }
 extern char R_d_093d5830[] __asm__("d_093d5830"); void V4_FUN_08095a50_0807c970(int, int, int, int) __asm__("FUN_08095a50"); void FUN_0807c970(int a, int b, int c, int d) { V4_FUN_08095a50_0807c970(a, b, c, d); *(int *)(a + 8) = b; *(int *)a = (int)R_d_093d5830; *(int *)(a + 4) = ((int)R_d_093d5830 + 44); *(int *)(a + 12) = c; *(int *)(a + 16) = c; }

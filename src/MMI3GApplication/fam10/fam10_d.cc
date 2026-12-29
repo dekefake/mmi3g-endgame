@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 extern const char sf0855cb80[] __asm__("s_0955cd40");
 int g0855cb80(char *, char *, int, int, int, int) __asm__("FUN_08dcae68");

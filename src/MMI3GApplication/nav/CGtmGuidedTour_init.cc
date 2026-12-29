@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CGtmTourFileC1Ev=0x08230f44 _ZN13CGtmPositionsC1Ev=0x08233888 _ZN14CGtmGuidedTourC1Ev=0x08230dc8 _ZN14CGtmNameReaderC1Ev=0x08233f8c _ZN15CGtmPointReaderC1Ev=0x08230c0c _ZN16CGtmNextTourFileC1Ev=0x0823406c _ZN17CGtmTourDirectoryC1Ev=0x08232520 _ZN18CGtmTourAccessBaseC2Ev=0x0822fa20 _ZTV14CGtmGuidedTour=0x09424924 __movstrSI12_i4=0x0804d180 memset=0x0804b7cc */
 #pragma interface
 

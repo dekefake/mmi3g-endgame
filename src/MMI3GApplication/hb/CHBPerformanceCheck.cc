@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
 /* asmtree-syms: ClockTime=0x0804aa74 ClockId=0x0804ca2c __udivdi3_i4=0x0804c428 _ZN19CHBPerformanceCheckC1Ei=0x09244b14 */
 #include "CHBPerformanceCheck.h"
 

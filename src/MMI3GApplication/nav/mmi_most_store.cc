@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: .rodata=0x09919298 __movstrSI12_i4=0x0804d180 strcmp=0x0804bcd4 strcpy=0x08048cd0 strlen=0x0804cc08 strncmp=0x0804b0cc memset=0x0804b7cc strtol=0x0804a400 _ZN14CMostWaySearchC1ERK12STmcPositioniPKc=0x08210cc4 _ZN14CMostWaySearchD1Ev=0x0820e4e4 _ZN19CMostCrossingSearchC1Ev=0x08ef37c8 _ZN21CMostCrossingIteratorD1Ev=0x08272068 */
 #include "mmiMostLocin.h"
 

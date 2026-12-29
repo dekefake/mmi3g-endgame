@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20SApiAddressBookEntryC1Ev=0x08fcab38 _ZN20SApiAddressBookEntryC1ERKS_=0x08fccdbc _ZN20SApiAddressBookEntryD1Ev=0x08fcaaec _ZN7CHBListI9CHBStringEC1Ei=0x0806c468 _ZN7CHBListIiEC1Ei=0x08069378 _ZN7CHBListIS_I13EBthsCategoryEEC1Ei=0x08fcc0e8 _ZN7CHBListIS_I13EBthsCategoryEED1Ev=0x0882c4e0 _ZN7CHBListIiED1Ev=0x0804d504 _ZN7CHBListI9CHBStringED1Ev=0x0804d4b0 _ZN7CHBListI13EBthsCategoryED1Ev=0x0882c4b8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN12CtemicGcfRefC1EP9GCFStruct=0x08fd14c4 */
 #include "CtemicBthsApi.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN14CSensorAdapterC1Ev=0x08ef05f4 _ZN11CSensorBaseC2Ev=0x08eefd28 _ZN11CSensorSinkC2Ev=0x08ef0ce0 _ZTV14CSensorAdapter=0x09918614 _ZN13CSensorFilterC1EP14CSensorChannel=0x08edeebc _ZN14CSensorStorageC1Ev=0x09374b70 _ZN14SSensorMessageC1Ei=0x08eef3c8 _ZN14SSensorMessageC1ERK12SSensorRates=0x08eef444 memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZN13SSensorPacketC1Eii=0x08edf1b4 _ZN15CTmcTraceStreamC1EPvPcj=0x08269228 _ZN15CTmcTraceStream5writeEPK15CTmcTraceRecord=0x08f339e8 _ZN18CSensorWheelRecordC1Eii=0x08f33e94 _ZN18CSensorWheelRecordD1Ev=0x08eefa2c _ZN17CSensorRateRecordC1EPK17SSensorRateReport=0x08f3425c _ZN17CSensorRateRecordD1Ev=0x08eefaf0 __fpscr_values=0x09a61230 */
 #include "CSensorAdapter.h"
 #include "CTmcTraceStream.h"

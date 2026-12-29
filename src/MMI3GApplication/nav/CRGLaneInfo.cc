@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8SLaneSetC1ERKS_=0x082e8988 _ZN8SLaneSetaSERKS_=0x082e8a38 _ZN8SLaneSetD1Ev=0x082bc3ac _ZN8SLaneSetC1Ev=0x082bc598 */
 struct SLaneSet {
     SLaneSet();
