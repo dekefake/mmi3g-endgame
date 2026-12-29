@@ -2,7 +2,7 @@
 #define SMSSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPSmsForBthsStub : public CHBStubBase {
 public:

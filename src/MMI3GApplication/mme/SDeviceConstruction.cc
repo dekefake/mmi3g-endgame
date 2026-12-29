@@ -1,20 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CE56dBaseC2Ev=0x0918c40c _ZN4E56dC1Ev=0x0918c44c _ZN11CMediumBaseD2Ev=0x0918c424 _ZN7SMediumD1Ev=0x0918c478 _ZN7SDeviceC1Ev=0x0918c594 _ZN7SDeviceD1Ev=0x0918c5fc _ZN12CSyncRequestD1Ev=0x0918c6a0 _ZTV16CPMediaListModel=0x099d773c _ZN19CPlaybackDeviceListD1Ev=0x0876e5ac _ZN23CSPHMedialistAttribute2D1Ev=0x0918c9a4 _ZN11CMediumListD1Ev=0x0876e40c _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN16CPMediaListModelD2Ev=0x0918cacc */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CE56dBase {
 public:
     CE56dBase();
 
     int m_0[8];
-};
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CMediumBase {
@@ -47,6 +42,7 @@ public:
 
 class CPMediaListModel : public CHBStubBase {
 public:
+    CPMediaListModel();
     virtual ~CPMediaListModel();
 
     CMediumList m_108;

@@ -1,13 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV26CDiagnoseSpeechServiceStub=0x0998eed8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN26CDiagnoseSpeechServiceStubC2Ev=0x09086d98 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-};
+#include "CHBStubBase.h"
 
 class CDiagnoseSpeechServiceStub : public CHBStubBase {
 public:

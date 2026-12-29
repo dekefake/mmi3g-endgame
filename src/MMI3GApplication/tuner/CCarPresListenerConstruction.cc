@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CCarPresListener=0x099d4d28 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CCarPresListenerDataC1Ev=0x091667e4 _ZN21CCarPresListenerData2C1Ev=0x091668e8 _ZN16CCarPresListenerC2Ev=0x0916399c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CCarPresListenerData {
 public:

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CGDTCPMessagenwEj=0x0807e738 _ZN13CGDTCPMessageC1ERK10CHBProcessij=0x08452004 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CGDTCPPayload {
 public:
@@ -33,8 +33,9 @@ private:
     CGDTCPPayload m_payload;
 };
 
-class CGDTCPStub : public CHBStub {
+class CGDTCPStub : public CHBStubBase {
 public:
+    CGDTCPStub();
     void response9(const unsigned char &value0, const unsigned char &value1, const unsigned char &value2, const unsigned char &value3, const unsigned char &value4, const int &value5)
         __asm__("FUN_0845059c");
 

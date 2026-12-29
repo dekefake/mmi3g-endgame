@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN23CSNCNavTrailMgtResponsenwEj=0x0807e738 _ZN23CSNCNavTrailMgtResponseC1ERK10CHBProcessij=0x081ddcbc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSNCNavTrailMgtResponsePayload {
@@ -22,8 +22,9 @@ private:
     CSNCNavTrailMgtResponsePayload m_payload;
 };
 
-class CSNCNavTrailMgtStub : public CHBStub {
+class CSNCNavTrailMgtStub : public CHBStubBase {
 public:
+    CSNCNavTrailMgtStub();
     void sendResponse0(const CProxyHandle &value1, const int &value2) __asm__("FUN_08e57614");
     void sendResponse1(const CProxyHandle &value1, const CNavRoadSegmentId &value2) __asm__("FUN_08e57564");
     void sendResponse2(const CProxyHandle &value1, const CNavRoadSegmentId &value2) __asm__("FUN_08e574b4");

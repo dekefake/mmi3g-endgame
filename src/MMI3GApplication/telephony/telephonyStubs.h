@@ -5,7 +5,7 @@
 #include "../object/CChannelList.h"
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CNameResolveRequest.h"
 #include "../object/CTelCallWaitingStatus.h"
 #include "../object/CTelServiceStates.h"

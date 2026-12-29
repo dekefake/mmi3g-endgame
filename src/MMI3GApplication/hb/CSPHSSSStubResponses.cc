@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CSPHSSSResponsenwEj=0x0807e738 _ZN15CSPHSSSResponseC1ERK10CHBProcessij=0x091b0d0c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSSSResponsePayload {
@@ -19,8 +19,9 @@ private:
     CSPHSSSResponsePayload m_payload;
 };
 
-class CSPHSSSStub : public CHBStub {
+class CSPHSSSStub : public CHBStubBase {
 public:
+    CSPHSSSStub();
     CSPHSSSResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091afa18");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091af8cc");
     void responseGcfCommand(const CHBString &value) __asm__("FUN_091afcb4");

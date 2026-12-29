@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSPHUsbDeviceInfoResponsenwEj=0x0807e738 _ZN25CSPHUsbDeviceInfoResponseC1ERK10CHBProcessij=0x085fa36c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHUsbDeviceInfoResponsePayload {
@@ -19,8 +19,9 @@ private:
     CSPHUsbDeviceInfoResponsePayload m_payload;
 };
 
-class CSPHUsbDeviceInfoStub : public CHBStub {
+class CSPHUsbDeviceInfoStub : public CHBStubBase {
 public:
+    CSPHUsbDeviceInfoStub();
     void sendResponse1(const CUsbDeviceList &value1, const int &value2) __asm__("FUN_085f9eb8");
 };
 

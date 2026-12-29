@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CGMapViewerResponsenwEj=0x0807e738 _ZN19CGMapViewerResponseC1ERK10CHBProcessij=0x08d25214 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CGMapViewerResponsePayload {
     char m_pad0[68];
@@ -16,8 +16,9 @@ private:
     CGMapViewerResponsePayload m_payload;
 };
 
-class CGMapViewerStub : public CHBStub {
+class CGMapViewerStub : public CHBStubBase {
 public:
+    CGMapViewerStub();
     void sendResponse0() __asm__("FUN_08d23fe4");
 };
 

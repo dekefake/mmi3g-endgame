@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CMapPresCtrlHelperResponsenwEj=0x0807e738 _ZN26CMapPresCtrlHelperResponseC1ERK10CHBProcessij=0x09071054 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CMapPresCtrlHelperResponsePayload {
@@ -20,8 +20,9 @@ private:
     CMapPresCtrlHelperResponsePayload m_payload;
 };
 
-class CMapPresCtrlHelperStub : public CHBStub {
+class CMapPresCtrlHelperStub : public CHBStubBase {
 public:
+    CMapPresCtrlHelperStub();
     CMapPresCtrlHelperResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0907010c");
     void sendResponse0(const CGMapSelectedObject &value1, const int &value2) __asm__("FUN_09070200");
     void sendResponse1(const CUnsignedIntList &value1, const int &value2) __asm__("FUN_0907014c");

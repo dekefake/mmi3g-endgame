@@ -2,7 +2,7 @@
 #define DSISTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CDSIService : public CHBStubBase {
 public:

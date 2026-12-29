@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN28CSNCNavLocationInputResponsenwEj=0x0807e738 _ZN28CSNCNavLocationInputResponseC1ERK10CHBProcessij=0x081d954c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSNCNavLocationInputData.h"
 
 class CSNCNavLocationInputResponse : public CHBStubMessage {
@@ -13,8 +13,9 @@ private:
     CSNCNavLocationInputData m_payload;
 };
 
-class CSNCNavLocationInputStub : public CHBStub {
+class CSNCNavLocationInputStub : public CHBStubBase {
 public:
+    CSNCNavLocationInputStub();
     void sendResponse0(const CProxyHandle &value1, const CHBString &value2) __asm__("FUN_08e55a9c");
     void sendResponse1(const CProxyHandle &value1, const CNavValue8e3b37c &value2) __asm__("FUN_08e55c84");
     void sendResponse6(const CProxyHandle &value1, const CNavSelectionCriteria &value2) __asm__("FUN_08e556b4");

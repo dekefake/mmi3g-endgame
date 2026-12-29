@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -38,8 +38,9 @@ private:
     CSGNavTmcAttributes m_attributes;
 };
 
-class CSGNavTmcStub : public CHBStub {
+class CSGNavTmcStub : public CHBStubBase {
 public:
+    CSGNavTmcStub();
     void setEvents(const CTmcEventList &value) __asm__("FUN_0810dec4");
     void setSourceCount(int value) __asm__("FUN_0810dd84");
     void setCountry(unsigned short value) __asm__("FUN_0810de20");

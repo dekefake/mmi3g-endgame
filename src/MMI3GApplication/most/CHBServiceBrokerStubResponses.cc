@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CHBServiceBrokerResponsenwEj=0x0807e738 _ZN24CHBServiceBrokerResponseC1ERK10CHBProcessij=0x08062018 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CHBServiceBrokerResponsePayload {
     char m_pad0[440];
@@ -16,8 +16,9 @@ private:
     CHBServiceBrokerResponsePayload m_payload;
 };
 
-class CHBServiceBrokerStub : public CHBStub {
+class CHBServiceBrokerStub : public CHBStubBase {
 public:
+    CHBServiceBrokerStub();
     void sendResponse2() __asm__("FUN_08060e9c");
     void sendResponse3() __asm__("FUN_08060e14");
 };

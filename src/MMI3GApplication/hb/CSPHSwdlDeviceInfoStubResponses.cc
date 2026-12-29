@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSPHSwdlDeviceInfoResponsenwEj=0x0807e738 _ZN26CSPHSwdlDeviceInfoResponseC1ERK10CHBProcessij=0x08721f20 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSwdlDeviceInfoResponsePayload {
@@ -40,8 +40,9 @@ private:
     CSPHSwdlDeviceInfoResponsePayload m_payload;
 };
 
-class CSPHSwdlDeviceInfoStub : public CHBStub {
+class CSPHSwdlDeviceInfoStub : public CHBStubBase {
 public:
+    CSPHSwdlDeviceInfoStub();
     void responseGetDevices(const CHBPairList &value1, const CStringList &value2) __asm__("FUN_0872072c");
     void responseGetModules(const CHBPairList &value1, const CStringList &value2, const CHBByteList &value3) __asm__("FUN_08720664");
     void responseGetLanguages(const CHBPairList &value1, const char &value2, const char &value3) __asm__("FUN_087205a8");

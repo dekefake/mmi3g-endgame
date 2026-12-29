@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGBTTelephonyMessagenwEj=0x0807e738 _ZN21CSGBTTelephonyMessageC1ERK10CHBProcessij=0x0846b35c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CBTTelephonyAttribute2 {
     bool operator==(const CBTTelephonyAttribute2 &other) const __asm__("FUN_081d7d04");
@@ -32,8 +32,9 @@ private:
     CSGBTTelephonyPayload m_payload;
 };
 
-class CSGBTTelephonyStub : public CHBStub {
+class CSGBTTelephonyStub : public CHBStubBase {
 public:
+    CSGBTTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_0846abd4");
     void setAttribute2(const CBTTelephonyAttribute2 &value) __asm__("FUN_0846adf8");
     void setAttribute3(int value) __asm__("FUN_0846ae54");

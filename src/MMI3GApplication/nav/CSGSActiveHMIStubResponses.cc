@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGSActiveHMIResponsenwEj=0x0807e738 _ZN21CSGSActiveHMIResponseC1ERK10CHBProcessij=0x08dce0f8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGSActiveHMIResponsePayload {
@@ -22,8 +22,9 @@ private:
     CSGSActiveHMIResponsePayload m_payload;
 };
 
-class CSGSActiveHMIStub : public CHBStub {
+class CSGSActiveHMIStub : public CHBStubBase {
 public:
+    CSGSActiveHMIStub();
     void sendResponse0(const int &value1, const int &value2, const int &value3) __asm__("FUN_08dcd92c");
     void sendResponse1(const int &value) __asm__("FUN_08dcd898");
     void sendResponse2(const int &value1, const CNavLocation &value2, const int &value3) __asm__("FUN_08dcd7e0");

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN20CSNCNavRouteResponsenwEj=0x0807e738 _ZN20CSNCNavRouteResponseC1ERK10CHBProcessij=0x081d4c10 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSNCNavRouteData.h"
 
 class CSNCNavRouteResponse : public CHBStubMessage {
@@ -13,8 +13,9 @@ private:
     CSNCNavRouteData m_payload;
 };
 
-class CSNCNavRouteStub : public CHBStub {
+class CSNCNavRouteStub : public CHBStubBase {
 public:
+    CSNCNavRouteStub();
     void sendResponse0(const CProxyHandle &value1, const unsigned short &value2) __asm__("FUN_08e5374c");
     void sendResponse1(const CProxyHandle &value1, const unsigned short &value2) __asm__("FUN_08e536a0");
     void sendResponse2(const CProxyHandle &value1, const unsigned short &value2) __asm__("FUN_08e535f4");

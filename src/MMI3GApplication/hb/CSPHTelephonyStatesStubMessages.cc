@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CSPHTelephonyStatesResponsenwEj=0x0807e738 _ZN27CSPHTelephonyStatesResponseC1ERK10CHBProcessij=0x091b7b1c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSPHTelephonyStatesResponse : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     int m_payload[2];
 };
 
-class CSPHTelephonyStatesStub : public CHBStub {
+class CSPHTelephonyStatesStub : public CHBStubBase {
 public:
+    CSPHTelephonyStatesStub();
     CSPHTelephonyStatesResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091b6d8c");
 };
 

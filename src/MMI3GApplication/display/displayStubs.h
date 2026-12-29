@@ -2,7 +2,7 @@
 #define DISPLAYSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSGDisplayManagementStub : public CHBStubBase {
 public:

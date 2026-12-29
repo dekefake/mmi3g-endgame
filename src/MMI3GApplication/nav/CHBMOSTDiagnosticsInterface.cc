@@ -29,7 +29,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_lockState = lockState();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_NETWORK_STATE:
@@ -38,7 +38,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_networkState = networkState();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_ERROR_COUNT:
@@ -47,7 +47,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_errorCount = errorCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_RING_BREAK:
@@ -56,7 +56,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_ringBreak = ringBreak();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_RESET_COUNT:
@@ -65,7 +65,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_resetCount = resetCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_STATISTICS:
@@ -74,7 +74,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_statistics = statistics();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_POSITION:
@@ -83,7 +83,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_position = position();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_CONFIGURATION:
@@ -92,7 +92,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_configuration = configuration();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_WAKEUP_REASON:
@@ -101,7 +101,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_wakeupReason = wakeupReason();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_LAST_ERROR:
@@ -110,7 +110,7 @@ void CHBMOSTDiagnosticsStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBMOSTDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_lastError = lastError();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     }

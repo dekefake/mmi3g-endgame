@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CSGPersistencyAdminResponsenwEj=0x0807e738 _ZN27CSGPersistencyAdminResponseC1ERK10CHBProcessij=0x085269ac */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGPersistencyAdminResponsePayload {
@@ -25,8 +25,9 @@ private:
     CSGPersistencyAdminResponsePayload m_payload;
 };
 
-class CSGPersistencyAdminStub : public CHBStub {
+class CSGPersistencyAdminStub : public CHBStubBase {
 public:
+    CSGPersistencyAdminStub();
     void sendResponse0(const int &value) __asm__("FUN_08526144");
     void sendResponse1(const int &value) __asm__("FUN_085260b0");
     void sendResponse2(const int &value) __asm__("FUN_08525ce4");

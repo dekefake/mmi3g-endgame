@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CSPHTTSResponsenwEj=0x0807e738 _ZN15CSPHTTSResponseC1ERK10CHBProcessij=0x08738a40 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHTTSResponsePayload {
     char m_pad0[84];
@@ -18,8 +18,9 @@ private:
     CSPHTTSResponsePayload m_payload;
 };
 
-class CSPHTTSStub : public CHBStub {
+class CSPHTTSStub : public CHBStubBase {
 public:
+    CSPHTTSStub();
     CSPHTTSResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091bbedc");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091bbcac");
     void responseAudioTrigger(const unsigned char &value1, const int &value2) __asm__("FUN_091bc3c8");

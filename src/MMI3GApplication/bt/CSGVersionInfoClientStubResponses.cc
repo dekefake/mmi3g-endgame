@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CSGVersionInfoClientResponsenwEj=0x0807e738 _ZN28CSGVersionInfoClientResponseC1ERK10CHBProcessij=0x08fba7cc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGVersionInfoClientResponsePayload {
@@ -17,8 +17,9 @@ private:
     CSGVersionInfoClientResponsePayload m_payload;
 };
 
-class CSGVersionInfoClientStub : public CHBStub {
+class CSGVersionInfoClientStub : public CHBStubBase {
 public:
+    CSGVersionInfoClientStub();
     void sendResponse0(const CVersionInfoData &value) __asm__("FUN_08fb9a54");
 };
 

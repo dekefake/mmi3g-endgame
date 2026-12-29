@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSGTextToSpeechDeviceResponsenwEj=0x0807e738 _ZN29CSGTextToSpeechDeviceResponseC1ERK10CHBProcessij=0x0848eba0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGTextToSpeechDeviceResponsePayload {
     char m_pad0[8];
@@ -27,8 +27,9 @@ private:
     CSGTextToSpeechDeviceResponsePayload m_payload;
 };
 
-class CSGTextToSpeechDeviceStub : public CHBStub {
+class CSGTextToSpeechDeviceStub : public CHBStubBase {
 public:
+    CSGTextToSpeechDeviceStub();
     void sendResponse1(const int &value1, const int &value2) __asm__("FUN_0848dfb0");
     void sendResponse2(const int &value) __asm__("FUN_0848e3e0");
     void sendResponse3(const int &value) __asm__("FUN_0848e34c");

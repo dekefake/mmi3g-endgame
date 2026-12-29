@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSGMmeDVDResponsenwEj=0x0807e738 _ZN17CSGMmeDVDResponseC1ERK10CHBProcessij=0x08459ecc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGMmeDVDResponsePayload {
     char m_pad0[188];
@@ -17,8 +17,9 @@ private:
     CSGMmeDVDResponsePayload m_payload;
 };
 
-class CSGMmeDVDStub : public CHBStub {
+class CSGMmeDVDStub : public CHBStubBase {
 public:
+    CSGMmeDVDStub();
     void sendResponse2(const int &value) __asm__("FUN_08457e18");
 };
 

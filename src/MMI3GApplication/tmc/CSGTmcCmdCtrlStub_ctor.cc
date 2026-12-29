@@ -2,13 +2,7 @@
 /* asmtree-syms: _ZN10CTmcHandleC1Ev=0x080d4244 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN13CTmcEventListC1Ev=0x080e3b00 _ZN15CTmcCountryNameC1Ev=0x080f165c _ZN17CSGTmcCmdCtrlStubC1Ev=0x080f1f50 _ZTV17CSGTmcCmdCtrlStub=0x093e6b48 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CTmcCountryName {
 public:
@@ -38,6 +32,7 @@ public:
     CSGTmcCmdCtrlStub();
 
 private:
+    int m_108;
     CTmcCountryName m_countryName;
     CTmcEventList m_events;
     CTmcHandle m_144;

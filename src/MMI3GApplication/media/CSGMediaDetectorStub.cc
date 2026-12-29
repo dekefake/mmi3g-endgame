@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMountpointList {
     CMountpointList &operator=(const CMountpointList &list) __asm__("FUN_084681bc");
@@ -29,8 +29,9 @@ private:
     CSGMediaDetectorPayload m_payload;
 };
 
-class CSGMediaDetectorStub : public CHBStub {
+class CSGMediaDetectorStub : public CHBStubBase {
 public:
+    CSGMediaDetectorStub();
     void notifyAttribute(unsigned id) __asm__("FUN_084682d0");
 
     const CMountpointList &mountpoints() const { return m_mountpoints; }

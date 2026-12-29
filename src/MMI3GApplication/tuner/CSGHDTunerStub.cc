@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CHDTunerAttribute1 {
     CHDTunerAttribute1 &operator=(const CHDTunerAttribute1 &v) __asm__("FUN_08f6c77c");
@@ -24,8 +24,9 @@ private:
     CSGHDTunerPayload m_payload;
 };
 
-class CSGHDTunerStub : public CHBStub {
+class CSGHDTunerStub : public CHBStubBase {
 public:
+    CSGHDTunerStub();
     void notifyAttribute(unsigned id) __asm__("FUN_08443140");
 
     const int &attribute0() const { return m_attribute0; }

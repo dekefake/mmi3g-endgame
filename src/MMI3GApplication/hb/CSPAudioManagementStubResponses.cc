@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSPAudioManagementResponsenwEj=0x0807e738 _ZN26CSPAudioManagementResponseC1ERK10CHBProcessij=0x08397474 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPAudioManagementResponsePayload {
@@ -23,8 +23,9 @@ private:
     CSPAudioManagementResponsePayload m_payload;
 };
 
-class CSPAudioManagementStub : public CHBStub {
+class CSPAudioManagementStub : public CHBStubBase {
 public:
+    CSPAudioManagementStub();
     void sendResponse1(const int &value1, const int &value2, const CSoundLevel &value3) __asm__("FUN_08393e10");
     void sendResponse2(const int &value1, const int &value2, const CSoundLevel &value3) __asm__("FUN_08393c90");
     void sendResponse3(const int &value1, const int &value2, const CSoundLevel &value3) __asm__("FUN_08393bd0");

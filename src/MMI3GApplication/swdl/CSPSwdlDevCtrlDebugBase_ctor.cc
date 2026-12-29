@@ -2,13 +2,7 @@
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN23CSPSwdlDevCtrlDebugBaseC1Ev=0x086c1864 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN9CHBStringD1Ev=0x08077774 _ZTV23CSPSwdlDevCtrlDebugBase=0x095c6bf0 _ZdaPv=0x0807e79c */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[30];
-};
+#include "CHBStubBase.h"
 
 #include "CHBList.h"
 #include "CHBString.h"
@@ -22,6 +16,7 @@ public:
     CSPSwdlDevCtrlDebugBase();
 
 private:
+    int m_108[4];
     CHBList<CHBString> m_124;
     CHBList<CHBString> m_140;
     int m_156[5];

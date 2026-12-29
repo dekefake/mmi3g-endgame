@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CTmcEventListC1Ev=0x080e3b00 _ZN10CTmcHandleC1Ev=0x080d4244 _ZN14CTmcEventRangeC1Ev=0x080d4d3c _ZN16CTmcEventDetailsC1Ev=0x080dd394 _ZN15CTmcCountryNameC1Ev=0x080f165c _ZN19CTmcWindowParameterC1ERKS_=0x080eebe0 _ZN20CTmcCommandParameterC1ERKS_=0x080f39e0 _ZN14CTmcDataAnswernwEj=0x0807e738 _ZN14CTmcDataAnswerC1ERK10CHBProcessij=0x080f0be0 */
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -119,8 +119,9 @@ private:
     CTmcCommandAttributes m_attributes;
 };
 
-class CSGTmcWindowStub : public CHBStub {
+class CSGTmcWindowStub : public CHBStubBase {
 public:
+    CSGTmcWindowStub();
     void setIsActive(char value) __asm__("FUN_080edd58");
     void setSources(int value) __asm__("FUN_080ede4c");
     void setCountry(unsigned short value) __asm__("FUN_080edee4");
@@ -220,8 +221,9 @@ void CSGTmcWindowStub::sendAttributes(unsigned id)
     }
 }
 
-class CSGTmcCmdCtrlStub : public CHBStub {
+class CSGTmcCmdCtrlStub : public CHBStubBase {
 public:
+    CSGTmcCmdCtrlStub();
     void setCountry(const CTmcCountryName &value) __asm__("FUN_080f2518");
     void set52(char value) __asm__("FUN_080f2370");
     void set48(int value) __asm__("FUN_080f23ac");
@@ -355,8 +357,9 @@ public:
     } m_data;
 };
 
-class CSGTmcDataStub : public CHBStub {
+class CSGTmcDataStub : public CHBStubBase {
 public:
+    CSGTmcDataStub();
     void responseGetDetails(const CTmcMessageRequests &requests, const int &clientId) __asm__("FUN_080efa78");
 };
 

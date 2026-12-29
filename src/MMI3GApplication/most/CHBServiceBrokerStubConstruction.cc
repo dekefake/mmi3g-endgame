@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN13CNavItem3DataC1Ev=0x080604c8 _ZTV20CHBServiceBrokerStub=0x093d361c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CMostAddressSetC1Ev=0x080631c8 _ZN22CServiceBrokerStubDataC1Ev=0x08089664 _ZN23CServiceBrokerStubData2C1Ev=0x080895ac _ZN23CServiceBrokerStubData3C1Ev=0x08063730 _ZN23CServiceBrokerStubData4C1Ev=0x08062c68 _ZN20CHBServiceBrokerStubC2Ev=0x08060550 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CMostAddressSet {
 public:

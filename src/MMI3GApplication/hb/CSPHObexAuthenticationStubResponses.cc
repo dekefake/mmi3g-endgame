@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CSPHObexAuthenticationResponsenwEj=0x0807e738 _ZN30CSPHObexAuthenticationResponseC1ERK10CHBProcessij=0x09197b58 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHObexAuthenticationResponsePayload {
     char m_pad0[12];
@@ -17,8 +17,9 @@ private:
     CSPHObexAuthenticationResponsePayload m_payload;
 };
 
-class CSPHObexAuthenticationStub : public CHBStub {
+class CSPHObexAuthenticationStub : public CHBStubBase {
 public:
+    CSPHObexAuthenticationStub();
     CSPHObexAuthenticationResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09196d08");
     void responseIndAuthentication(const int &value) __asm__("FUN_09196d48");
 };

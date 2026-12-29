@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN32CSGTelephonyDeviceDialUpResponsenwEj=0x0807e738 _ZN32CSGTelephonyDeviceDialUpResponseC1ERK10CHBProcessij=0x084cb908 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGTelephonyDeviceDialUpResponsePayload {
@@ -19,8 +19,9 @@ private:
     CSGTelephonyDeviceDialUpResponsePayload m_payload;
 };
 
-class CSGTelephonyDeviceDialUpStub : public CHBStub {
+class CSGTelephonyDeviceDialUpStub : public CHBStubBase {
 public:
+    CSGTelephonyDeviceDialUpStub();
     void sendResponse0(const int &value) __asm__("FUN_084cb19c");
     void sendResponse1(const int &value) __asm__("FUN_084cb074");
     void sendResponse2() __asm__("FUN_084caff0");

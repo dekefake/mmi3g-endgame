@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV24CSNCNavRouteGuidanceStub=0x0986cd58 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN28CSNCNavRouteGuidanceStubDataD1Ev=0x081cff54 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x081cfe44 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN17SRouteSummaryTimeD1Ev=0x081cfda4 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN12CNavSignpostD1Ev=0x08e33924 _ZN16SManeuverTriggerD1Ev=0x081cfc48 _ZN19SManeuverDescriptorD1Ev=0x081cff00 _ZN17SManeuverDistanceD1Ev=0x081cfbf0 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN24CSNCNavRouteGuidanceStubD2Ev=0x08e50a5c */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
 
 class CMostPayload {
 public:
@@ -83,6 +77,7 @@ public:
 
 class CSNCNavRouteGuidanceStub : public CHBStubBase {
 public:
+    CSNCNavRouteGuidanceStub();
     virtual ~CSNCNavRouteGuidanceStub();
 
 private:

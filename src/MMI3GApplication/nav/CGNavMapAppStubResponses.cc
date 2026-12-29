@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CGNavMapAppResponsenwEj=0x0807e738 _ZN19CGNavMapAppResponseC1ERK10CHBProcessij=0x081692a0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CGNavMapAppResponsePayload {
@@ -21,8 +21,9 @@ private:
     CGNavMapAppResponsePayload m_payload;
 };
 
-class CGNavMapAppStub : public CHBStub {
+class CGNavMapAppStub : public CHBStubBase {
 public:
+    CGNavMapAppStub();
     void sendResponse1(const CGMapSelectedObject &value) __asm__("FUN_08166940");
     void sendResponse2(const int &value) __asm__("FUN_081665cc");
     void sendResponse3(const CUnsignedIntList &value) __asm__("FUN_0816677c");

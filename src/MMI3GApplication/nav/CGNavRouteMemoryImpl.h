@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "CGNavPersistence.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CGNavRouteMemory.h"
 #include "CSGNavEvents.h"
 #include "CSPHNavTraceCtrl.h"

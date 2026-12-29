@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CTVHI01Attribute5 {
     CTVHI01Attribute5 &operator=(const CTVHI01Attribute5 &v) __asm__("FUN_08474bb8");
@@ -112,8 +112,9 @@ private:
     CSGTVHI01Payload m_payload;
 };
 
-class CSGTVHI01Stub : public CHBStub {
+class CSGTVHI01Stub : public CHBStubBase {
 public:
+    CSGTVHI01Stub();
     void notifyAttribute(unsigned id) __asm__("FUN_084769a8");
 
     const CTVHI01Attribute5 &attribute5() const { return m_attribute5; }

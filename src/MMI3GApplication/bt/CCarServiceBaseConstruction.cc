@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV15CCarServiceBase=0x099d4b04 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11CHBByteListC1Ev=0x08085636 _ZN13CCarSubStatusC1Ev=0x0915fb94 _ZN12SClampSignalC1Ev=0x0915fcdc _ZN19CCarServiceBaseDataC1Ev=0x0915fd74 _ZN20CCarServiceBaseData2C1Ev=0x0915fde6 _ZN15CCarServiceBaseC2Ev=0x09160b68 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[28];
-};
+#include "CHBStubBase.h"
 
 class CHBByteList {
 public:
@@ -52,6 +46,7 @@ public:
     virtual ~CCarServiceBase();
 
 private:
+    int m_108[2];
     CHBByteList m_116;
     int m_120[3];
     CCarSubStatus m_132;

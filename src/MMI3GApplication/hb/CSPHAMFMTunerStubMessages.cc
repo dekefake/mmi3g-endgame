@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSPHAMFMTunerResponsenwEj=0x0807e738 _ZN21CSPHAMFMTunerResponseC1ERK10CHBProcessij=0x0912cdc4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSPHAMFMTunerResponse : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     int m_payload[61];
 };
 
-class CSPHAMFMTunerStub : public CHBStub {
+class CSPHAMFMTunerStub : public CHBStubBase {
 public:
+    CSPHAMFMTunerStub();
     CSPHAMFMTunerResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0912a654");
 };
 

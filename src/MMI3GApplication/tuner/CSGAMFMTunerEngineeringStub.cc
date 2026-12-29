@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CSGAMFMTunerEngineeringMessagenwEj=0x0807e738 _ZN30CSGAMFMTunerEngineeringMessageC1ERK10CHBProcessij=0x084451b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CAMFMTunerEngineeringAttribute0 {
     bool operator==(const CAMFMTunerEngineeringAttribute0 &other) const __asm__("FUN_08f6c8b8");
@@ -41,8 +41,9 @@ private:
     char m_unused[56];
 };
 
-class CSGAMFMTunerEngineeringStub : public CHBStub {
+class CSGAMFMTunerEngineeringStub : public CHBStubBase {
 public:
+    CSGAMFMTunerEngineeringStub();
     void response6(const unsigned char &value0, const int &value1) __asm__("FUN_084446b4");
     void response4(const unsigned char &value0, const int &value1) __asm__("FUN_084447f4");
     void setAttribute0(const CAMFMTunerEngineeringAttribute0 &value) __asm__("FUN_08444c20");

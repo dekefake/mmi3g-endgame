@@ -1,5 +1,5 @@
-#ifndef CHBSTUB_H
-#define CHBSTUB_H
+#ifndef CHBSTUBBASE_H
+#define CHBSTUBBASE_H
 
 #pragma interface
 
@@ -14,6 +14,7 @@ struct CHBStubClient {
 };
 
 struct CHBStubClientList {
+    CHBStubClient &operator[](int i) __asm__("FUN_08060bb0");
     CHBStubClient &at(int i) __asm__("FUN_08060c80");
     char m_0[36];
 };
@@ -25,18 +26,28 @@ struct CHBStubMessage {
     char m_44[12];
 };
 
-class CHBStub {
+class CHBStubBase {
 public:
+    CHBStubBase(const char *name, int version);
+    virtual ~CHBStubBase();
     void deliver(CHBStubMessage *msg) __asm__("FUN_0806ebec");
     int findClient(unsigned id) __asm__("FUN_0806ee48");
+    bool hasClient(unsigned id) __asm__("FUN_0806ee98");
+    void addClient(CHBStubClient &client, int state, unsigned id) __asm__("FUN_0806f254");
+    void removeClients(const CHBProcess &process, unsigned *ids, int &count) __asm__("FUN_0806f5a4");
+    int newRequest() __asm__("FUN_0806fb00");
+    void resumeRequest(int handle) __asm__("FUN_0806f7f0");
     void sendAttribute(int client, CHBStubMessage *msg) __asm__("FUN_0806ed8c");
     void sendResponse(int client, CHBStubMessage *msg) __asm__("FUN_0806f404");
     void sendErrorMessage(int client, CHBStubMessage *msg) __asm__("FUN_0806f2a0");
 
 protected:
-    char m_0[16];
+    int m_4[3];
     CHBStubClientList m_clients;
-    char m_52[56];
+    int m_address[2];
+    int m_notifiers[10];
+    int m_notifier;
+    int m_notifierId;
 };
 
 #endif

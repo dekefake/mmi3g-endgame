@@ -3,7 +3,7 @@
 
 #pragma interface
 
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 extern const char hbEmptyString[] __asm__("d_09a31390");
 

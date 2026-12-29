@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN14CTVEpgInfoDataD1Ev=0x084749b4 _ZTV18CTVHI01ServiceBase=0x0951dc68 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN10CTVStationC1Ev=0x08474750 _ZN14CTVProgramListC1Ev=0x08475090 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN14CTVStationListC1Ev=0x08424b64 _ZN10CTVEpgListC1Ev=0x0847516c _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN6TVCmd2C1Ev=0x08474888 _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN12CTVTunerInfoC1Ev=0x08474aec _ZN10CTVEwsListC1Ev=0x084754dc _ZN18CTVHI01ServiceBaseC2Ev=0x084754fc */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
 
 class CMostPayload {
 public:

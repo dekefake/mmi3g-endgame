@@ -1,13 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV26CtemicbluetoothserviceStub=0x09722fdc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN26CtemicbluetoothserviceStubC2Ev=0x089d6b94 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-};
+#include "CHBStubBase.h"
 
 class CtemicbluetoothserviceStub : public CHBStubBase {
 public:

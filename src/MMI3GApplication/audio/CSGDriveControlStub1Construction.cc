@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20CSGDriveControlStub1=0x0951b868 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CAudioDriveInfoC1Ev=0x08f6fb84 _ZN11CPickupInfoC1Ev=0x08f6ff28 _ZN15CSlotStatusListC1Ev=0x0844b610 _ZN11CDriveStateC1Ev=0x08f6f8b4 _ZN12CLoaderStateC1Ev=0x08f70064 _ZN13CSlotNameListC1Ev=0x0844b980 _ZN20CSGDriveControlStub1C1Ev=0x0844b9a0 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CAudioDriveInfo {
 public:
@@ -15,14 +17,6 @@ public:
     CDriveState();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CLoaderState {

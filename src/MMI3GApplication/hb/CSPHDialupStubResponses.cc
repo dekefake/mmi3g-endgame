@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CSPHDialupResponsenwEj=0x0807e738 _ZN18CSPHDialupResponseC1ERK10CHBProcessij=0x091796d4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHDialupResponsePayload {
     int m_0;
@@ -16,8 +16,9 @@ private:
     CSPHDialupResponsePayload m_payload;
 };
 
-class CSPHDialupStub : public CHBStub {
+class CSPHDialupStub : public CHBStubBase {
 public:
+    CSPHDialupStub();
     CSPHDialupResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09179228");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091790c4");
     void sendResponse0(const int &value) __asm__("FUN_091792f8");

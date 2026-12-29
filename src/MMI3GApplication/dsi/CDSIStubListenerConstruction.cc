@@ -1,13 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CDSIStubListener=0x095d73b0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CDSIStubListenerC2Ev=0x08705434 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-};
+#include "CHBStubBase.h"
 
 class CDSIStubListener : public CHBStubBase {
 public:

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CSGOnOffStub=0x095e5624 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CSGOnOffStubC1Ev=0x0876a488 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[40];
-};
+#include "CHBStubBase.h"
 
 class CSGOnOffStub : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CSGOnOffStub();
 
 private:
+    int m_108[14];
     int m_164;
     int m_168;
     int m_172;

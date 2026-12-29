@@ -1,17 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10SFufRecordC1Ev=0x08e5b1d8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11SWPDistanceC1Ev=0x081de68a _ZN12CTimedLengthC1Ev=0x081de5ca _ZN12SWPDirectionC1Ev=0x081de6ee _ZN13CDistanceToGoC1Ev=0x081de576 _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN14CRouteCountersC1Ev=0x081de62a _ZN14SNavLocRawdataC1Ev=0x081d5a9c _ZN15SNavGpsAccuracyC1Ev=0x081d59d4 _ZN15SNavGpsPositionC1Ev=0x08e3ca5c _ZN15SWPDistanceTimeC1Ev=0x081de820 _ZN15SWPWaypointInfoC1Ev=0x081de748 _ZN16CFeatureIteratorC1Ei=0x08e5b420 _ZN20CSNCWPNavigationStubC1Ev=0x08e5799c _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN21SWPTrackpointGuidanceC1Ev=0x081de51c _ZN22CSNCNavPositioningStubC1Ev=0x08e53d7c _ZN22SNavCarDisplayPositionC1Ev=0x081d5cdc _ZN22SNavPositionAttributesC1Ev=0x081d5c34 _ZN6SData2C1Ev=0x08e5a79c _ZTV20CSNCWPNavigationStub=0x0986d19c _ZTV22CSNCNavPositioningStub=0x0986cf04 */
 #pragma interface
 
+#include "CHBStubBase.h"
+
 class SData;
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    ~CHBStubBase();
-    virtual void vf00();
-
-    char m_unused4[104];
-};
 
 class SNavGpsPosition {
 public:

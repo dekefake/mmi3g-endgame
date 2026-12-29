@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CSPHCarParkingSystemResponsenwEj=0x0807e738 _ZN28CSPHCarParkingSystemResponseC1ERK10CHBProcessij=0x0915f4d8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHCarParkingSystemResponsePayload {
     char m_pad0[120];
@@ -18,8 +18,9 @@ private:
     CSPHCarParkingSystemResponsePayload m_payload;
 };
 
-class CSPHCarParkingSystemStub : public CHBStub {
+class CSPHCarParkingSystemStub : public CHBStubBase {
 public:
+    CSPHCarParkingSystemStub();
     CSPHCarParkingSystemResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0915cff0");
     void responseCancelPopup(const int &value) __asm__("FUN_0915d1f8");
     void responseAcknowledgePopup(const int &value) __asm__("FUN_0915d160");

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV26CSPHTelephonyCallListsStub=0x099d3748 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN30CSPHTelephonyCallListsStubDataC1Ev=0x09141e18 _ZN26CSPHTelephonyCallListsStubC2Ev=0x09141f78 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CSPHTelephonyCallListsStubData {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CSPHTelephonyCallListsStub();
 
 private:
+    int m_108;
     CSPHTelephonyCallListsStubData m_112;
     int m_116[8];
     CSPHTelephonyCallListsStubData m_148;

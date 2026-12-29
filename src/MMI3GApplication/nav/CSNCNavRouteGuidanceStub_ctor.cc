@@ -1,17 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CSNCNavRouteGuidanceStubC1Ev=0x08e50910 _ZTV24CSNCNavRouteGuidanceStub=0x0986cd58 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CNavValue81cfb9cC1Ev=0x081cfb9c _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81cfeb8C1Ev=0x081cfeb8 _ZN16CNavValue81cfbfeC1Ev=0x081cfbfe _ZN16CNavValue8e33658C1Ei=0x08e33658 _ZN16CNavValue81cfcbcC1Ev=0x081cfcbc _ZN16CNavValue81cfd48C1Ev=0x081cfd48 _ZN16CNavValue81cfdb2C1Ev=0x081cfdb2 _ZN16CNavValue81cfe28C1Ev=0x081cfe28 _ZN16CNavValue81cff18C1Ev=0x081cff18 */
 #include "CSNCNavRouteGuidanceData.h"
+#include "CHBStubBase.h"
 
 extern const char interfaceName[] __asm__("s_0986cdf0");
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int capacity);
-    virtual ~CHBStubBase();
-
-private:
-    char m_4[104];
-};
 
 class CSNCNavRouteGuidanceStub : public CHBStubBase {
 public:

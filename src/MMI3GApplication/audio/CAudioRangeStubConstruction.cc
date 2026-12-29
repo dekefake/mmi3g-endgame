@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV15CAudioRangeStub=0x094e77e0 _ZN16CAudioAttributeID1Ev=0x08392c3a _ZN16CAudioAttributeSD1Ev=0x08392bf6 _ZN23CAudioAttributeSoundSetD1Ev=0x08392c7e _ZN19CSGSoundAttribute13D1Ev=0x08392d74 _ZN11CAudioRangeD1Ev=0x08392cfa _ZN18CSGSoundAttribute3D1Ev=0x08392cb6 _ZN18CSGSoundAttribute2D1Ev=0x08392b52 _ZN22CAudioAttributeSettingD1Ev=0x08392ba8 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN15CAudioRangeStubD1Ev=0x08393418 _ZN15CAudioRangeStubD0Ev=0x08393544 _ZdlPv=0x0807e414 _ZN15CAudioRangeStubD2Ev=0x083932ec */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CAudioAttributeI {
 public:
@@ -38,13 +40,6 @@ public:
     int m_0;
 };
 
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
-
 class CSGSoundAttribute13 {
 public:
     ~CSGSoundAttribute13();
@@ -68,6 +63,7 @@ public:
 
 class CAudioRangeStub : public CHBStubBase {
 public:
+    CAudioRangeStub();
     virtual ~CAudioRangeStub();
 
 private:

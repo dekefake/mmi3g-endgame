@@ -3,7 +3,7 @@
 #pragma interface
 
 #include "CHBProxy.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CHBInputStream;
 

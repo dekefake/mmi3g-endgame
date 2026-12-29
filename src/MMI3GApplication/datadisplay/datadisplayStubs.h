@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CCombiVersion.h"
 #include "../object/CDDVisibilities.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPHDataDisplayStub : public CHBStubBase {
 public:

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGDriveResponsenwEj=0x0807e738 _ZN16CSGDriveResponseC1ERK10CHBProcessij=0x0844d9f4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGDriveResponsePayload {
     char m_pad0[116];
@@ -19,8 +19,9 @@ private:
     CSGDriveResponsePayload m_payload;
 };
 
-class CSGDriveStub : public CHBStub {
+class CSGDriveStub : public CHBStubBase {
 public:
+    CSGDriveStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_0844c07c");
     void sendResponse1(const int &value) __asm__("FUN_0844bfe4");
     void sendResponse2(const int &value) __asm__("FUN_0844bf4c");

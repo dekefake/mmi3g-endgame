@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CSPShutdownCallbackResponsenwEj=0x0807e738 _ZN27CSPShutdownCallbackResponseC1ERK10CHBProcessij=0x091ca158 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPShutdownCallbackResponsePayload {
     int m_0;
@@ -17,8 +17,9 @@ private:
     CSPShutdownCallbackResponsePayload m_payload;
 };
 
-class CSPShutdownCallbackStub : public CHBStub {
+class CSPShutdownCallbackStub : public CHBStubBase {
 public:
+    CSPShutdownCallbackStub();
     void notify(unsigned id) __asm__("FUN_091c94e8");
     void setAttribute(const int &value) __asm__("FUN_091c955c");
     const int &attribute() const { return m_108; }

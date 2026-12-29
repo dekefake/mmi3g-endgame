@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSPHTmcEngineeringResponsenwEj=0x0807e738 _ZN26CSPHTmcEngineeringResponseC1ERK10CHBProcessij=0x0906df64 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHTmcEngineeringResponsePayload {
     int m_0;
@@ -17,8 +17,9 @@ private:
     CSPHTmcEngineeringResponsePayload m_payload;
 };
 
-class CSPHTmcEngineeringStub : public CHBStub {
+class CSPHTmcEngineeringStub : public CHBStubBase {
 public:
+    CSPHTmcEngineeringStub();
     void sendResponse0(const int &value) __asm__("FUN_0906d294");
     void sendResponse1(const int &value) __asm__("FUN_0906d204");
 };

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPDiagDVDTestResponsenwEj=0x0807e738 _ZN22CSPDiagDVDTestResponseC1ERK10CHBProcessij=0x085f20e0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPDiagDVDTestResponsePayload {
     char m_pad0[32];
@@ -16,8 +16,9 @@ private:
     CSPDiagDVDTestResponsePayload m_payload;
 };
 
-class CSPDiagDVDTestStub : public CHBStub {
+class CSPDiagDVDTestStub : public CHBStubBase {
 public:
+    CSPDiagDVDTestStub();
     void sendResponse1() __asm__("FUN_085f15f0");
 };
 

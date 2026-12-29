@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV22CTmcDetailsServiceBase=0x0998c020 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CTmcEventDetailsListC1Ev=0x085ad950 _ZN22CTmcDetailsServiceBaseC2Ev=0x0906e778 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CTmcEventDetailsList {
 public:

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CSGDisplayManagementResponsenwEj=0x0807e738 _ZN28CSGDisplayManagementResponseC1ERK10CHBProcessij=0x085f6634 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGDisplayManagementResponsePayload {
     int m_0;
@@ -25,8 +25,9 @@ private:
     CSGDisplayManagementResponsePayload m_payload;
 };
 
-class CSGDisplayManagementStub : public CHBStub {
+class CSGDisplayManagementStub : public CHBStubBase {
 public:
+    CSGDisplayManagementStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_085f4f0c");
     void sendResponse1(const int &value1, const int &value2) __asm__("FUN_085f4e6c");
     void sendResponse2(const int &value1, const int &value2, const int &value3) __asm__("FUN_085f504c");

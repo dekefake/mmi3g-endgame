@@ -2,13 +2,7 @@
 /* asmtree-syms: _ZN10CAudioInfoC1Ev=0x083f652c _ZN10CVideoInfoC1Ev=0x083f6544 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CSkipPreviewC1Ev=0x0845fd56 _ZN13CAutoPlayInfoC1Ev=0x0845fcb0 _ZN13CPlayPositionC1Ev=0x0845fbe8 _ZN14CPlayStateInfoC1Ev=0x0845fb6c _ZN21CPlaybackNotifierBaseC1Ev=0x08460018 _ZTV21CPlaybackNotifierBase=0x0951cc64 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CPlayStateInfo {
 public:
@@ -59,6 +53,7 @@ public:
     CPlaybackNotifierBase();
 
 private:
+    int m_108;
     CPlayStateInfo m_playState;
     CPlayPosition m_position;
     CAutoPlayInfo m_autoPlay;

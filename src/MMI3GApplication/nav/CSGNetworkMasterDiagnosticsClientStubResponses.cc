@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN41CSGNetworkMasterDiagnosticsClientResponsenwEj=0x0807e738 _ZN41CSGNetworkMasterDiagnosticsClientResponseC1ERK10CHBProcessij=0x08dee690 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGNetworkMasterDiagnosticsClientResponsePayload {
     char m_pad0[24];
@@ -17,8 +17,9 @@ private:
     CSGNetworkMasterDiagnosticsClientResponsePayload m_payload;
 };
 
-class CSGNetworkMasterDiagnosticsClientStub : public CHBStub {
+class CSGNetworkMasterDiagnosticsClientStub : public CHBStubBase {
 public:
+    CSGNetworkMasterDiagnosticsClientStub();
     void sendResponse0(const int &value) __asm__("FUN_08dedd90");
 };
 

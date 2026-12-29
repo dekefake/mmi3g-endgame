@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN24CSNCWPNavigationResponsenwEj=0x0807e738 _ZN24CSNCWPNavigationResponseC1ERK10CHBProcessij=0x081e0a64 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSNCWPNavigationResponsePayload {
@@ -40,8 +40,9 @@ private:
     CSNCWPNavigationResponsePayload m_payload;
 };
 
-class CSNCWPNavigationStub : public CHBStub {
+class CSNCWPNavigationStub : public CHBStubBase {
 public:
+    CSNCWPNavigationStub();
     void sendResponse0(const CProxyHandle &value1, const unsigned char &value2, const CNavWaypointList &value3) __asm__("FUN_08e58808");
     void sendResponse1(const CProxyHandle &value1, const CNavSelectionCriteria &value2) __asm__("FUN_08e58748");
     void sendResponse2(const CProxyHandle &value1, const int &value2) __asm__("FUN_08e58694");

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHSWDownloadResponsenwEj=0x0807e738 _ZN22CSPHSWDownloadResponseC1ERK10CHBProcessij=0x0872f91c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSWDownloadResponsePayload {
@@ -23,8 +23,9 @@ private:
     CSPHSWDownloadResponsePayload m_payload;
 };
 
-class CSPHSWDownloadStub : public CHBStub {
+class CSPHSWDownloadStub : public CHBStubBase {
 public:
+    CSPHSWDownloadStub();
     void sendResponse0(const int &value1, const CHBString &value2) __asm__("FUN_0872eaa4");
     void sendResponse1(const CHBString &value1, const int &value2, const int &value3, const CHBString &value4) __asm__("FUN_0872e9d0");
 };

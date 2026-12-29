@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CSPDiagSerResponsenwEj=0x0807e738 _ZN18CSPDiagSerResponseC1ERK10CHBProcessij=0x085f3fd8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPDiagSerResponsePayload {
     char m_pad0[4];
@@ -18,8 +18,9 @@ private:
     CSPDiagSerResponsePayload m_payload;
 };
 
-class CSPDiagSerStub : public CHBStub {
+class CSPDiagSerStub : public CHBStubBase {
 public:
+    CSPDiagSerStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_085f3114");
 };
 

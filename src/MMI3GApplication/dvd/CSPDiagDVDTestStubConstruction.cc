@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV18CSPDiagDVDTestStub=0x0959a0c0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN18CSPDiagDVDTestStubC2Ev=0x085f1384 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[33];
-};
+#include "CHBStubBase.h"
 
 class CSPDiagDVDTestStub : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CSPDiagDVDTestStub();
 
 private:
+    int m_108[7];
     int m_136;
     int m_140;
     int m_144;

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHDataDisplayResponsenwEj=0x0807e738 _ZN23CSPHDataDisplayResponseC1ERK10CHBProcessij=0x09173054 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CDDAttributeList {
 public:
@@ -36,8 +36,9 @@ private:
     CSPHDataDisplayResponsePayload m_payload;
 };
 
-class CSPHDataDisplayStub : public CHBStub {
+class CSPHDataDisplayStub : public CHBStubBase {
 public:
+    CSPHDataDisplayStub();
     void notify(unsigned id) __asm__("FUN_0917173c");
     const int &powerState() const { return m_powerState; }
     CSPHDataDisplayResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09171668");

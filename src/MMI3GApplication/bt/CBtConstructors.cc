@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN13CBtObjectBaseC2Ev=0x08416a8c _ZN14CBthsConverterC1Ev=0x08835e94 _ZN16CGTelCallHandlerC2EP22CTelephoneFblockAccessP20CTelephonyStubAccess=0x08412d04 _ZN17CBtTelCallHandlerC1EP22CTelephoneFblockAccessP20CTelephonyStubAccess=0x08409480 _ZN20CBtNADGeneralHandlerC1Ev=0x084093b8 _ZN21CPBTTelStartupHandlerC1EPvi=0x08409a7c _ZN24CBtNADGeneralHandlerBaseC2Ev=0x08413b58 _ZN25CGTelNotificationsHandlerC2EP20CTelephonyStubAccessP22CTelephoneFblockAccess=0x084155b0 _ZN25CPBTTelStartupHandlerBaseC2Ev=0x08415b70 _ZN26CBTTelStartupHandlerObjectC1EP20CTelephonyStubAccessP22CTelephoneFblockAccess=0x0840979c _ZN28CSGVersionInfoClientListenerC2Ev=0x08fba4c4 _ZN30CBtSGVersionInfoClientListenerC1Ev=0x084c1f94 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CBtObjectC1Ev=0x08409348 _ZN9CBthsBaseC2Ev=0x0913fbc8 _ZN9CBthsInfoC1Ev=0x0913f994 _ZN9CHBObjectC2Ev=0x08075388 _ZTV14CBthsConverter=0x096628e4 _ZTV17CBtTelCallHandler=0x095074c4 _ZTV20CBtNADGeneralHandler=0x09507454 _ZTV21CPBTTelStartupHandler=0x09507668 _ZTV26CBTTelStartupHandlerObject=0x09507628 _ZTV30CBtSGVersionInfoClientListener=0x09539a6c _ZTV9CBtObject=0x09507234 _ZTV9CBthsBase=0x099d34f0 .LC0=0x09662bac .LC1=0x099d352c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -18,7 +19,6 @@ class CBthsInfo;
 class CGTelCallHandler;
 class CGTelNotificationsHandler;
 class CHBObject;
-class CHBStubBase;
 class CPBTTelStartupHandler;
 class CPBTTelStartupHandlerBase;
 class CSGVersionInfoClientListener;
@@ -112,12 +112,6 @@ public:
     CBthsConverter();
 };
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    virtual ~CHBStubBase();
-};
-
 class CBthsInfo {
 public:
     CBthsInfo();
@@ -128,7 +122,7 @@ public:
     virtual ~CBthsBase();
     CBthsBase();
 
-    int m_4[27];
+    int m_108;
     CBthsInfo m_112;
     int m_116[7];
     CHBString m_144;

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHBthsHmiCtrlResponsenwEj=0x0807e738 _ZN23CSPHBthsHmiCtrlResponseC1ERK10CHBProcessij=0x091411dc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHBthsHmiCtrlResponsePayload {
     char m_pad0[40];
@@ -17,8 +17,9 @@ private:
     CSPHBthsHmiCtrlResponsePayload m_payload;
 };
 
-class CSPHBthsHmiCtrlStub : public CHBStub {
+class CSPHBthsHmiCtrlStub : public CHBStubBase {
 public:
+    CSPHBthsHmiCtrlStub();
     CSPHBthsHmiCtrlResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0913fe50");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_0913fd04");
     void sendResponse0(const int &value) __asm__("FUN_0913ff98");

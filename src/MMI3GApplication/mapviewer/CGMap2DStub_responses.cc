@@ -2,8 +2,9 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN12CGMap2DReplyC1ERK10CHBProcessij=0x08d2d5c0 */
 #include "CGMap2DMessage.h"
 
-class CGMap2DStub : public CHBStub {
+class CGMap2DStub : public CHBStubBase {
 public:
+    CGMap2DStub();
     enum { NumberOfAttributes = 14 };
 
     void sendDragPosition(const CGMap2DPosition &position) __asm__("FUN_08d2969c");
@@ -39,7 +40,7 @@ private:
     const CGMap2DStatus &status() const { return m_attributes.m_status; }
     const CGMap2DSelection &highlighted() const { return m_attributes.m_highlighted; }
     const CGMap2DRestrictionList &restrictions() const { return m_attributes.m_restrictions; }
-    void send(int client, CGMap2DReply *message) { CHBStub::sendAttribute(client, message); }
+    void send(int client, CGMap2DReply *message) { CHBStubBase::sendAttribute(client, message); }
 
     CGMap2DAttributes m_attributes;
     int m_states[NumberOfAttributes];

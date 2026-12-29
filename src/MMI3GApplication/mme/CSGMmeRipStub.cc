@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGMmeRipMessagenwEj=0x0807e738 _ZN16CSGMmeRipMessageC1ERK10CHBProcessij=0x0845d418 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmeRipAttribute0 {
     char m_0[52];
@@ -63,8 +63,9 @@ private:
     char m_unused[4];
 };
 
-class CSGMmeRipStub : public CHBStub {
+class CSGMmeRipStub : public CHBStubBase {
 public:
+    CSGMmeRipStub();
     void sendError(unsigned id) __asm__("FUN_0845b1f4");
     void response1(const int &value0, const int &value1, const CMmeRipResponse1Value2 &value2)
         __asm__("FUN_0845b3fc");

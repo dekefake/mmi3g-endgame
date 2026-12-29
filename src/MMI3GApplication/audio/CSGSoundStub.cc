@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CSGSoundMessageC1ERK10CHBProcessij=0x08397474 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSGSoundPayload.h"
 
 class CSGSoundMessage : public CHBStubMessage {
@@ -13,8 +13,9 @@ private:
     CSGSoundPayload m_payload;
 };
 
-class CSGSoundStub : public CHBStub {
+class CSGSoundStub : public CHBStubBase {
 public:
+    CSGSoundStub();
     void notifyAttribute(unsigned id) __asm__("FUN_08393fbc");
     void sendNames(const CHBString &name0, const CHBString &name1, const CHBString &name2, const CHBString &name3,
                    const CHBString &name4) __asm__("FUN_08393ed0");

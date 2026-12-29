@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHWavePlayerResponsenwEj=0x0807e738 _ZN22CSPHWavePlayerResponseC1ERK10CHBProcessij=0x091c72c0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHWavePlayerResponsePayload {
     char m_pad0[8];
@@ -18,8 +18,9 @@ private:
     CSPHWavePlayerResponsePayload m_payload;
 };
 
-class CSPHWavePlayerStub : public CHBStub {
+class CSPHWavePlayerStub : public CHBStubBase {
 public:
+    CSPHWavePlayerStub();
     CSPHWavePlayerResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c6248");
     void responseAudioTrigger(const int &value) __asm__("FUN_091c6288");
     void responseSetPlayTone(const int &value) __asm__("FUN_091c631c");

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSGMmePlaybackResponsenwEj=0x0807e738 _ZN22CSGMmePlaybackResponseC1ERK10CHBProcessij=0x084637b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGMmePlaybackResponsePayload {
@@ -20,8 +20,9 @@ private:
     CSGMmePlaybackResponsePayload m_payload;
 };
 
-class CSGMmePlaybackStub : public CHBStub {
+class CSGMmePlaybackStub : public CHBStubBase {
 public:
+    CSGMmePlaybackStub();
     void sendResponse5(const CMmePlaybackResponse5Value0 &value1, const int &value2) __asm__("FUN_084618c0");
     void sendResponse6(const CMmePlaybackResponse6 &value) __asm__("FUN_08460ac8");
 };

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGMmePlaybackMessagenwEj=0x0807e738 _ZN21CSGMmePlaybackMessageC1ERK10CHBProcessij=0x084637b0 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmePlaybackAttribute3 {
     CMmePlaybackAttribute3 &operator=(const CMmePlaybackAttribute3 &v) __asm__("FUN_0845fb82");
@@ -102,8 +102,9 @@ private:
     char m_unused[72];
 };
 
-class CSGMmePlaybackStub : public CHBStub {
+class CSGMmePlaybackStub : public CHBStubBase {
 public:
+    CSGMmePlaybackStub();
     void response4(const int &value0, const long long &value1) __asm__("FUN_08460b68");
     void bookmarkCreated(const long long &id) __asm__("FUN_08460c10");
     void response2(const long long &value) __asm__("FUN_08460cac");

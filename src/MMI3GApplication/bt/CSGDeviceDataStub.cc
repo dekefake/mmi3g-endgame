@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CSGDeviceDataMessagenwEj=0x0807e738 _ZN20CSGDeviceDataMessageC1ERK10CHBProcessij=0x084cfd28 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGDeviceDataPayload {
 public:
@@ -25,8 +25,9 @@ private:
     char m_responses[152];
 };
 
-class CSGDeviceDataStub : public CHBStub {
+class CSGDeviceDataStub : public CHBStubBase {
 public:
+    CSGDeviceDataStub();
     void sendError(unsigned id) __asm__("FUN_084cda78");
     void notifyAttribute(unsigned id) __asm__("FUN_084ce5a4");
 

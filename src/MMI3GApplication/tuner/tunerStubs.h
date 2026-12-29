@@ -9,7 +9,7 @@
 #include "../object/CGTmcEventCodeList.h"
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CProfileNames.h"
 #include "../object/CSDARSRadioText.h"

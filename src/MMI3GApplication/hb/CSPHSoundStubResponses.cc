@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSPHSoundResponsenwEj=0x0807e738 _ZN17CSPHSoundResponseC1ERK10CHBProcessij=0x091af1a0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSoundResponsePayload {
@@ -23,8 +23,9 @@ private:
     CSPHSoundResponsePayload m_payload;
 };
 
-class CSPHSoundStub : public CHBStub {
+class CSPHSoundStub : public CHBStubBase {
 public:
+    CSPHSoundStub();
     CSPHSoundResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091ab500");
     void responseMenuVolumeRange(const int &value1, const CSoundVolumeLimit &value2) __asm__("FUN_091ab89c");
     void responseInputGainOffsetRange(const int &value1, const CSoundVolumeLimit &value2) __asm__("FUN_091ab7e8");

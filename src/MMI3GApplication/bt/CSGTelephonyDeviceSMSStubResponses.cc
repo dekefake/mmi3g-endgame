@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSGTelephonyDeviceSMSResponsenwEj=0x0807e738 _ZN29CSGTelephonyDeviceSMSResponseC1ERK10CHBProcessij=0x084d25f8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGTelephonyDeviceSMSResponsePayload {
@@ -35,8 +35,9 @@ private:
     CSGTelephonyDeviceSMSResponsePayload m_payload;
 };
 
-class CSGTelephonyDeviceSMSStub : public CHBStub {
+class CSGTelephonyDeviceSMSStub : public CHBStubBase {
 public:
+    CSGTelephonyDeviceSMSStub();
     void sendResponse0(const int &value1, const CValue4 &value2) __asm__("FUN_084d18f8");
     void sendResponse1(const int &value) __asm__("FUN_084d1bfc");
     void sendResponse2(const int &value1, const TelephonyDeviceSMSValueA &value2, const CStringList &value3) __asm__("FUN_084d1b38");

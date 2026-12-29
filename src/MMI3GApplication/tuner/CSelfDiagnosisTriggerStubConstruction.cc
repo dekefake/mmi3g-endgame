@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV25CSelfDiagnosisTriggerStub=0x099d91cc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN25CSelfDiagnosisTriggerStubC2Ev=0x091a482c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[28];
-};
+#include "CHBStubBase.h"
 
 class CSelfDiagnosisTriggerStub : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CSelfDiagnosisTriggerStub();
 
 private:
+    int m_108[2];
     int m_116;
     int m_120;
 };

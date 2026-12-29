@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHPersistenceResponsenwEj=0x0807e738 _ZN23CSPHPersistenceResponseC1ERK10CHBProcessij=0x0871a76c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHPersistenceResponsePayload {
@@ -27,8 +27,9 @@ private:
     CSPHPersistenceResponsePayload m_payload;
 };
 
-class CSPHPersistenceStub : public CHBStub {
+class CSPHPersistenceStub : public CHBStubBase {
 public:
+    CSPHPersistenceStub();
     void notify(unsigned id) __asm__("FUN_0919c5bc");
     const int &attribute() const { return m_108; }
     CSPHPersistenceResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0919b9cc");

@@ -67,8 +67,9 @@ struct CHBMOSTDiagnosticsStubMessage : public CHBStubMessage {
     CHBMOSTDiagnosticsData m_data;
 };
 
-class CHBMOSTDiagnosticsStub : public CHBStub {
+class CHBMOSTDiagnosticsStub : public CHBStubBase {
 public:
+    CHBMOSTDiagnosticsStub();
     void setLockState(int value) __asm__("FUN_08dec3a4");
     void setLastError(const CHBMOSTErrorEntry &value) __asm__("FUN_08dec140");
     void setStatistics(const CHBMOSTStatistics &value) __asm__("FUN_08dec254");

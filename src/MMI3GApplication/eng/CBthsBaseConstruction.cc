@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CBthsInfoD1Ev=0x0913fa50 _ZTV9CBthsBase=0x099d34f0 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN9CBthsBaseD2Ev=0x0913fc18 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
 
 class CBthsInfo {
 public:
@@ -26,8 +20,10 @@ public:
 
 class CBthsBase : public CHBStubBase {
 public:
+    CBthsBase();
     virtual ~CBthsBase();
 
+    int m_108;
     CBthsInfo m_112;
     int m_140;
     CHBString m_144;

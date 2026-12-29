@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CSPHTmcResponsenwEj=0x0807e738 _ZN15CSPHTmcResponseC1ERK10CHBProcessij=0x0906c2ac */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHTmcResponsePayload {
@@ -26,8 +26,9 @@ private:
     CSPHTmcResponsePayload m_payload;
 };
 
-class CSPHTmcStub : public CHBStub {
+class CSPHTmcStub : public CHBStubBase {
 public:
+    CSPHTmcStub();
     void responseWindowChange(const int &value) __asm__("FUN_0906a6a8");
     void responsePhonemesForTmcMsg(const CHBString &value1, const CHBString &value2, const CHBString &value3, const CHBString &value4, const CHBString &value5) __asm__("FUN_0906a5d4");
     void responseTmcWindowOne(const CTmcEventDetailsList &value1, const int &value2, const int &value3) __asm__("FUN_0906b32c");

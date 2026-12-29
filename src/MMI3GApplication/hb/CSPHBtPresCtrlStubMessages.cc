@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHBtPresCtrlResponsenwEj=0x0807e738 _ZN22CSPHBtPresCtrlResponseC1ERK10CHBProcessij=0x0913a728 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSPHBtPresCtrlResponse : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     int m_payload[12];
 };
 
-class CSPHBtPresCtrlStub : public CHBStub {
+class CSPHBtPresCtrlStub : public CHBStubBase {
 public:
+    CSPHBtPresCtrlStub();
     CSPHBtPresCtrlResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09138cc8");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_09138a54");
 };

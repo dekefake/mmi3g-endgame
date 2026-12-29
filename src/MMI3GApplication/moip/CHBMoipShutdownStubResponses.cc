@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CHBMoipShutdownResponsenwEj=0x0807e738 _ZN23CHBMoipShutdownResponseC1ERK10CHBProcessij=0x08df2780 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CHBMoipShutdownResponsePayload {
     int m_0;
@@ -16,8 +16,9 @@ private:
     CHBMoipShutdownResponsePayload m_payload;
 };
 
-class CHBMoipShutdownStub : public CHBStub {
+class CHBMoipShutdownStub : public CHBStubBase {
 public:
+    CHBMoipShutdownStub();
     void sendResponse0(const int &value) __asm__("FUN_08df2368");
     void sendResponse1(const int &value) __asm__("FUN_08df22d8");
     void sendResponse2(const int &value) __asm__("FUN_08df2248");

@@ -8,7 +8,7 @@
 #include "../object/CGMapNameHitList.h"
 #include "../object/CGMapRouteList.h"
 #include "../object/CGMapRouteStates.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CGMapViewerJVStub : public CHBStubBase {
 public:

@@ -2,13 +2,7 @@
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11SDeviceInfoC1Ev=0x09194564 _ZN16CSPHMOSTInfoStubC1Ev=0x09194678 _ZTV16CSPHMOSTInfoStub=0x099d7e30 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[28];
-};
+#include "CHBStubBase.h"
 
 class SDeviceInfo {
 public:
@@ -24,6 +18,7 @@ public:
     CSPHMOSTInfoStub();
 
 private:
+    int m_108[2];
     SDeviceInfo m_116;
     int m_120;
     int m_124;

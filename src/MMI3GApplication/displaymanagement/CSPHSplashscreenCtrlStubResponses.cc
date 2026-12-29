@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CSPHSplashscreenCtrlResponsenwEj=0x0807e738 _ZN28CSPHSplashscreenCtrlResponseC1ERK10CHBProcessij=0x088d443c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHSplashscreenCtrlResponsePayload {
     char m_pad0[4];
@@ -16,8 +16,9 @@ private:
     CSPHSplashscreenCtrlResponsePayload m_payload;
 };
 
-class CSPHSplashscreenCtrlStub : public CHBStub {
+class CSPHSplashscreenCtrlStub : public CHBStubBase {
 public:
+    CSPHSplashscreenCtrlStub();
     void sendResponse0() __asm__("FUN_088d3904");
 };
 

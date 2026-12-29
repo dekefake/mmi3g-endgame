@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CSGTMCResponsenwEj=0x0807e738 _ZN14CSGTMCResponseC1ERK10CHBProcessij=0x0810e6c4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGTMCResponsePayload {
@@ -19,8 +19,9 @@ private:
     CSGTMCResponsePayload m_payload;
 };
 
-class CSGTMCStub : public CHBStub {
+class CSGTMCStub : public CHBStubBase {
 public:
+    CSGTMCStub();
     void sendResponse0(const CTmcMessageList &value) __asm__("FUN_0810e0e0");
     void sendResponse1(const CTmcEventDetailList &value) __asm__("FUN_0810dad4");
 };

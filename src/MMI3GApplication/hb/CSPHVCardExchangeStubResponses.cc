@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSPHVCardExchangeResponsenwEj=0x0807e738 _ZN25CSPHVCardExchangeResponseC1ERK10CHBProcessij=0x091c56cc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHVCardExchangeResponsePayload {
@@ -27,8 +27,9 @@ private:
     CSPHVCardExchangeResponsePayload m_payload;
 };
 
-class CSPHVCardExchangeStub : public CHBStub {
+class CSPHVCardExchangeStub : public CHBStubBase {
 public:
+    CSPHVCardExchangeStub();
     CSPHVCardExchangeResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c3a60");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091c37cc");
     void responseSpellerResult(const int &value1, const SpellerContext &value2, const int &value3, const CHBString &value4, const CHBString &value5, const int &value6) __asm__("FUN_091c4170");

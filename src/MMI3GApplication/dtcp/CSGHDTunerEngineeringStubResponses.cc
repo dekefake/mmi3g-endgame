@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSGHDTunerEngineeringResponsenwEj=0x0807e738 _ZN29CSGHDTunerEngineeringResponseC1ERK10CHBProcessij=0x0844299c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGHDTunerEngineeringResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSGHDTunerEngineeringResponsePayload m_payload;
 };
 
-class CSGHDTunerEngineeringStub : public CHBStub {
+class CSGHDTunerEngineeringStub : public CHBStubBase {
 public:
+    CSGHDTunerEngineeringStub();
     void sendResponse0(const CHDTunerTestMode &value) __asm__("FUN_08442388");
 };
 

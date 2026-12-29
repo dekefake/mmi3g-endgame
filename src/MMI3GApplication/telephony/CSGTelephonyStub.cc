@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CSGTelephonyMessagenwEj=0x0807e738 _ZN19CSGTelephonyMessageC1ERK10CHBProcessij=0x084711c0 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CTelephonyAttribute19 {
     CTelephonyAttribute19 &operator=(const CTelephonyAttribute19 &v) __asm__("FUN_08086194");
@@ -135,8 +135,9 @@ private:
     char m_unused[76];
 };
 
-class CSGTelephonyStub : public CHBStub {
+class CSGTelephonyStub : public CHBStubBase {
 public:
+    CSGTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_0846c660");
     void setAttribute28(const CTelephonyAttribute28 &value) __asm__("FUN_0846e50c");
     void setAttribute17(unsigned char value) __asm__("FUN_0846ed34");

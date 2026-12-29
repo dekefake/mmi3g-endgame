@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN13CSGMmeDVDStubC1Ev=0x08457790 _ZTV13CSGMmeDVDStub=0x0951c55c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CDvdLanguageC1Ev=0x083f2cd0 _ZN12CDvdPositionC1Ev=0x084572a8 _ZN15CDvdAudioStreamC1Ev=0x08457418 _ZN18CDvdSubtitleStreamC1Ev=0x08457438 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *interface, int major);
-    virtual ~CHBStubBase();
-
-private:
-    char m_4[108];
-};
+#include "CHBStubBase.h"
 
 class CDvdLanguage {
 public:
@@ -55,6 +48,7 @@ public:
     virtual ~CSGMmeDVDStub();
 
 private:
+    int m_108;
     CDvdPosition m_position;
     char m_136[12];
     CDvdLanguage m_menuLanguage;

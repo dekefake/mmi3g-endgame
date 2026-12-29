@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPProfMgrBTHSResponsenwEj=0x0807e738 _ZN22CSPProfMgrBTHSResponseC1ERK10CHBProcessij=0x091d2068 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPProfMgrBTHSResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSPProfMgrBTHSResponsePayload m_payload;
 };
 
-class CSPProfMgrBTHSStub : public CHBStub {
+class CSPProfMgrBTHSStub : public CHBStubBase {
 public:
+    CSPProfMgrBTHSStub();
     void sendResponse0(const int &value1, const CProfileSizeList &value2) __asm__("FUN_091d13bc");
 };
 

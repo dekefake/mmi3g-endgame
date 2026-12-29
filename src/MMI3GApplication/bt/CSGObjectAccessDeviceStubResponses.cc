@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSGObjectAccessDeviceResponsenwEj=0x0807e738 _ZN29CSGObjectAccessDeviceResponseC1ERK10CHBProcessij=0x084c9e18 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGObjectAccessDeviceResponsePayload {
@@ -49,8 +49,9 @@ private:
     CSGObjectAccessDeviceResponsePayload m_payload;
 };
 
-class CSGObjectAccessDeviceStub : public CHBStub {
+class CSGObjectAccessDeviceStub : public CHBStubBase {
 public:
+    CSGObjectAccessDeviceStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_084c82f0");
     void sendResponse1(const int &value1, const CStringList &value2) __asm__("FUN_084c8248");
     void sendResponse2(const int &value1, const CHBString &value2) __asm__("FUN_084c81a0");

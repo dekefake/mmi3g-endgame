@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CDeviceEntryList.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CMediaTypeList.h"
 #include "../object/CPlaylistEntryList.h"
 #include "../object/CRecorderJob.h"

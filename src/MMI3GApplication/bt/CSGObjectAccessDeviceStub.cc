@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CSGObjectAccessDeviceMessagenwEj=0x0807e738 _ZN28CSGObjectAccessDeviceMessageC1ERK10CHBProcessij=0x084c9e18 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGObjectAccessDevicePayload {
 public:
@@ -25,8 +25,9 @@ private:
     char m_124[208];
 };
 
-class CSGObjectAccessDeviceStub : public CHBStub {
+class CSGObjectAccessDeviceStub : public CHBStubBase {
 public:
+    CSGObjectAccessDeviceStub();
     void respondCount(const int &result, const int &count) __asm__("FUN_084c7b54");
 };
 

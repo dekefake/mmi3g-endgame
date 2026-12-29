@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHNavDiagInfoResponsenwEj=0x0807e738 _ZN23CSPHNavDiagInfoResponseC1ERK10CHBProcessij=0x09069cb0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHNavDiagInfoResponsePayload {
@@ -20,8 +20,9 @@ private:
     CSPHNavDiagInfoResponsePayload m_payload;
 };
 
-class CSPHNavDiagInfoStub : public CHBStub {
+class CSPHNavDiagInfoStub : public CHBStubBase {
 public:
+    CSPHNavDiagInfoStub();
     void sendResponse0(const int &value1, const CHBByteList &value2) __asm__("FUN_09068e64");
     void sendResponse1(const int &value) __asm__("FUN_09068dd0");
 };

@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN17CAMFMTunerStationC1Ev=0x08f6ca2c _ZN18CTunerRegionValuesC1Ev=0x08445d98 _ZN19CGAMFMTunerStubBaseC1Ev=0x0844683c _ZN20CAMFMTunerAttribute0C1Ev=0x08445f14 _ZN20CAMFMTunerAttribute3C1Ev=0x08446330 _ZN20CAMFMTunerAttribute8C1Ev=0x08446000 _ZN21CAMFMTunerAttribute13C1Ev=0x08f6cbb0 _ZN21CAMFMTunerAttribute15C1Ev=0x08f6ca14 _ZN21CAMFMTunerAttribute19C1Ev=0x08446828 _ZTV19CGAMFMTunerStubBase=0x0951b3c8 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[26];
-};
 
 class CAMFMTunerAttribute0 {
 public:

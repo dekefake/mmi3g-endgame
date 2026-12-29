@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSPHDiagHMIMethodsResponsenwEj=0x0807e738 _ZN26CSPHDiagHMIMethodsResponseC1ERK10CHBProcessij=0x09178890 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHDiagHMIMethodsResponsePayload {
     unsigned char m_0;
@@ -21,8 +21,9 @@ private:
     CSPHDiagHMIMethodsResponsePayload m_payload;
 };
 
-class CSPHDiagHMIMethodsStub : public CHBStub {
+class CSPHDiagHMIMethodsStub : public CHBStubBase {
 public:
+    CSPHDiagHMIMethodsStub();
     CSPHDiagHMIMethodsResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09176e78");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_09176b38");
     void responseStoredTrafficProgramState(const int &value1, const unsigned char &value2) __asm__("FUN_091774e0");

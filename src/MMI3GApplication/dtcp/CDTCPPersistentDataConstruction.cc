@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV19CDTCPPersistentData=0x0951aff0 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN10CEventBaseD2Ev=0x085236ec _ZN19CDTCPPersistentDataD1Ev=0x08441a98 _ZTV25CTunerEngineeringDataBase=0x0951b024 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN25CTunerEngineeringDataBaseD2Ev=0x08442150 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CEventBase {
 public:
@@ -28,13 +30,9 @@ public:
     CMostPayload m_72;
 };
 
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-};
-
 class CTunerEngineeringDataBase : public CHBStubBase {
 public:
+    CTunerEngineeringDataBase();
     virtual ~CTunerEngineeringDataBase();
 };
 

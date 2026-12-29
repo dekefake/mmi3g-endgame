@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGVCardResponsenwEj=0x0807e738 _ZN16CSGVCardResponseC1ERK10CHBProcessij=0x084cccac */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGVCardResponsePayload {
     int m_0;
@@ -23,8 +23,9 @@ private:
     CSGVCardResponsePayload m_payload;
 };
 
-class CSGVCardStub : public CHBStub {
+class CSGVCardStub : public CHBStubBase {
 public:
+    CSGVCardStub();
     void sendResponse0(const int &value) __asm__("FUN_084cc79c");
     void sendResponse1(const int &value1, const int &value2) __asm__("FUN_084cc700");
     void sendResponse2(const int &value) __asm__("FUN_084cc66c");

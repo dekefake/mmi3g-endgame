@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CHBSyncRoutingResponsenwEj=0x0807e738 _ZN22CHBSyncRoutingResponseC1ERK10CHBProcessij=0x08de89bc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CHBSyncRoutingResponsePayload {
@@ -20,8 +20,9 @@ private:
     CHBSyncRoutingResponsePayload m_payload;
 };
 
-class CHBSyncRoutingStub : public CHBStub {
+class CHBSyncRoutingStub : public CHBStubBase {
 public:
+    CHBSyncRoutingStub();
     void sendResponse2(const unsigned char &value1, const CHBByteBuffer &value2) __asm__("FUN_08de7478");
     void sendResponse3(const unsigned char &value) __asm__("FUN_08de73e0");
 };

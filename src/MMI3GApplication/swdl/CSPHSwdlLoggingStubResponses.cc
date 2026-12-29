@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHSwdlLoggingResponsenwEj=0x0807e738 _ZN23CSPHSwdlLoggingResponseC1ERK10CHBProcessij=0x087249e8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSwdlLoggingResponsePayload {
@@ -37,8 +37,9 @@ private:
     CSPHSwdlLoggingResponsePayload m_payload;
 };
 
-class CSPHSwdlLoggingStub : public CHBStub {
+class CSPHSwdlLoggingStub : public CHBStubBase {
 public:
+    CSPHSwdlLoggingStub();
     void responseGetHistory(const CHBPairList &value1, const CStringList &value2) __asm__("FUN_08723798");
     void responseSetUpdate(const unsigned short &value) __asm__("FUN_08723700");
     void responseGetGeneralInformation(const int &value1, const CHBString &value2, const CHBString &value3, const int &value4, const CHBString &value5, const int &value6, const CStringList &value7, const int &value8, const unsigned short &value9, const CStringList &value10) __asm__("FUN_087235dc");

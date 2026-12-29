@@ -27,8 +27,9 @@ struct CSGNetworkMasterDiagnosticsStubMessage : public CHBStubMessage {
     CSGNetworkMasterDiagnosticsAttributes m_data;
 };
 
-class CSGNetworkMasterDiagnosticsClientStub : public CHBStub {
+class CSGNetworkMasterDiagnosticsClientStub : public CHBStubBase {
 public:
+    CSGNetworkMasterDiagnosticsClientStub();
     void setNoAnswerCount(int value) __asm__("FUN_08dee038");
     void setConflictCount(int value) __asm__("FUN_08dee074");
     void setRescanCount(int value) __asm__("FUN_08dee0b0");

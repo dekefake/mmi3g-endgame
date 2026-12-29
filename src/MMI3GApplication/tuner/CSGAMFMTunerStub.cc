@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CAMFMTunerAttribute0 {
     CAMFMTunerAttribute0 &operator=(const CAMFMTunerAttribute0 &v) __asm__("FUN_08445f48");
@@ -106,8 +106,9 @@ private:
     CSGAMFMTunerPayload m_payload;
 };
 
-class CSGAMFMTunerStub : public CHBStub {
+class CSGAMFMTunerStub : public CHBStubBase {
 public:
+    CSGAMFMTunerStub();
     void notifyAttribute(unsigned id) __asm__("FUN_08446a6c");
 
     const CAMFMTunerAttribute0 &attribute0() const { return m_attribute0; }

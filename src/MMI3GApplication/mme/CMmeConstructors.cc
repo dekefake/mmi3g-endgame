@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CGMmeRipIfC1EP12CGMmeRipImpl=0x083df008 _ZN10CMmeIfBaseC2Ev=0x08464c2c _ZN11CDvdObject3C1Ev=0x085f1160 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CVideoLayoutC1Ev=0x08f76090 _ZN14CDTCPProcedureC1Ev=0x08409fb0 _ZN14CGMmeRipIfBaseC2Ev=0x0845ad40 _ZN14CMmeAttribute0C1Ev=0x083e4530 _ZN15CDvdObject3BaseC2Ev=0x08facff4 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN18CDTCPProcedureBaseC2Ev=0x0840cfac _ZN19CDriveLoaderMessageC1ERK16CDriveLoaderInfoRKi=0x083cfc08 _ZN21CSGMmePlaybackRequestC1Ev=0x08464284 _ZN29CMMEEjectHandlerEventReceiverC1Ev=0x087b203c _ZN6CHBJobC2Ev=0x08c78038 _ZN7CUsbJobC1Ei=0x089c3720 _ZTV10CGMmeRipIf=0x094fc48c _ZTV10CMmeIfBase=0x0951cfe4 _ZTV11CDvdObject3=0x0959a008 _ZTV14CDTCPProcedure=0x095077d0 _ZTV19CDriveLoaderMessage=0x094f79ec _ZTV29CMMEEjectHandlerEventReceiver=0x0960bec8 _ZTV7CUsbJob=0x0971cb00 memcpy=0x08049910 .LC0=0x0951d06c */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -15,7 +16,6 @@ class CGMmeRipIfBase;
 class CGMmeRipImpl;
 class CHBEventReceiver;
 class CHBJob;
-class CHBStubBase;
 class CMMEEjectHandlerEventReceiver;
 class CMmeAttribute0;
 class CMmeIfBase;
@@ -83,12 +83,6 @@ public:
     CHBString m_156;
 };
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    virtual ~CHBStubBase();
-};
-
 class CMmeAttribute0 {
 public:
     CMmeAttribute0();
@@ -99,7 +93,7 @@ public:
     virtual ~CMmeIfBase();
     CMmeIfBase();
 
-    int m_4[27];
+    int m_108;
     CMmeAttribute0 m_112;
     int m_116[9];
     CHBString m_152;

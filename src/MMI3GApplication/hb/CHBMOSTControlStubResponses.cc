@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CHBMOSTControlResponsenwEj=0x0807e738 _ZN22CHBMOSTControlResponseC1ERK10CHBProcessij=0x08088fc0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CHBMOSTControlResponsePayload {
     char m_pad0[8];
@@ -17,8 +17,9 @@ private:
     CHBMOSTControlResponsePayload m_payload;
 };
 
-class CHBMOSTControlStub : public CHBStub {
+class CHBMOSTControlStub : public CHBStubBase {
 public:
+    CHBMOSTControlStub();
     void sendResponse0(const int &value) __asm__("FUN_08c56a90");
     void sendResponse1(const int &value) __asm__("FUN_08c569fc");
     void sendResponse2(const int &value) __asm__("FUN_08c56968");

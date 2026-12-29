@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHNavigationResponsenwEj=0x0807e738 _ZN22CSPHNavigationResponseC1ERK10CHBProcessij=0x087151c4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHNavigationResponsePayload {
@@ -82,8 +82,9 @@ private:
     CSPHNavigationResponsePayload m_payload;
 };
 
-class CSPHNavigationStub : public CHBStub {
+class CSPHNavigationStub : public CHBStubBase {
 public:
+    CSPHNavigationStub();
     void responseDmRecentRoutesGetResult(const int &value1, const CNavRouteOptionList &value2) __asm__("FUN_0870d490");
     void responseLiResult(const int &value) __asm__("FUN_0870bea8");
     void responseLiGetStateResult(const CFieldQ &value) __asm__("FUN_0870bf40");

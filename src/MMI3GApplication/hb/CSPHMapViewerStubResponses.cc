@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSPHMapViewerResponsenwEj=0x0807e738 _ZN21CSPHMapViewerResponseC1ERK10CHBProcessij=0x09066fc0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHMapViewerResponsePayload {
@@ -22,8 +22,9 @@ private:
     CSPHMapViewerResponsePayload m_payload;
 };
 
-class CSPHMapViewerStub : public CHBStub {
+class CSPHMapViewerStub : public CHBStubBase {
 public:
+    CSPHMapViewerStub();
     void responseUnpackPOIContainerResult(const int &value) __asm__("FUN_09062cf4");
     void responseGetNumberOfPOIs(const int &value) __asm__("FUN_09062d8c");
     void responseConfigureFlags(const CUnsignedIntList &value) __asm__("FUN_09062ea8");

@@ -2,7 +2,7 @@
 #define HDDSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CHddDiagnostics.h"
 #include "../object/CHddModes.h"
 #include "../object/CHddOperation.h"

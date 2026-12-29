@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGMmeDVDMessagenwEj=0x0807e738 _ZN16CSGMmeDVDMessageC1ERK10CHBProcessij=0x08459ecc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmeDVDAttribute13 {
     CMmeDVDAttribute13 &operator=(const CMmeDVDAttribute13 &v) __asm__("FUN_084572c4");
@@ -90,8 +90,9 @@ private:
     char m_unused[4];
 };
 
-class CSGMmeDVDStub : public CHBStub {
+class CSGMmeDVDStub : public CHBStubBase {
 public:
+    CSGMmeDVDStub();
     void response1(const int &value0, const long long &value1) __asm__("FUN_08457eb0");
     void response0(const int &value0, const int &value1, const long long &value2) __asm__("FUN_08457f58");
     void setAttribute8(const CMmeDVDAttribute8 &value) __asm__("FUN_08458564");
