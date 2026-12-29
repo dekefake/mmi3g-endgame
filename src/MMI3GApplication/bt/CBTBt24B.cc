@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
-
-class CBthsHmiCtrl24B {
-public:
-    int bthsId() const __asm__("FUN_08825314");
-
-    char m_0[0x134];
-    char *m_134;
-};
+#include "CBthsHmiCtrlClass.h"
 
 struct Count24C {
     int m_0[9];
@@ -16,8 +9,6 @@ struct Count24C {
     unsigned limit;
     int flag;
 };
-
-typedef void (*Fn24B)(char *, int, int, int);
 
 extern const CHBTraceInfo trace08837444 __asm__("d_09cfd604");
 extern const char msg08837444[] __asm__("s_096634d0");
@@ -30,7 +21,7 @@ private:
     char m_0[0xbc];
     Count24C m_bc;
     char m_ec[0x300 - 0xec];
-    CBthsHmiCtrl24B *m_hmi;
+    CBthsHmiCtrl *m_hmi;
 };
 
 void CBthsPhonebook24B::f08837444(const unsigned *a)
@@ -45,10 +36,6 @@ void CBthsPhonebook24B::f08837444(const unsigned *a)
     if (v > 20)
         c->limit = 20;
     c->flag = 1;
-    register CBthsHmiCtrl24B *h __asm__("r0") = m_hmi;
-    char *proxy = h->m_134;
-    if (proxy) {
-        register Fn24B fn __asm__("r0") = (Fn24B)(*(int **)proxy)[0x1b0 / 4];
-        fn(proxy, 2, c->count, 1);
-    }
+    if (m_hmi->m_access.api())
+        m_hmi->m_access.api()->v108(2, c->count, 1);
 }
