@@ -379,20 +379,18 @@ int BssBths_Callback(struct BssBthsEvent *ev0, void *p)
                         CDispatcher_SendError2Router(self->owner, "BssSppcrd__WT_CB_Read(): data in queue invalid.");
                 }
                 {
-                    register unsigned long pbc __asm__("r8") = 0xbc;
+                    unsigned long pbc = 0xbc;
                     void (*fn)(void *);
                     fn = internStarRec_PAL_free;
                     pbc += (unsigned long)inst;
                     fn(*(char **)(pbc + 40));
                     {
-                        register int o120 __asm__("r0") = 0x120;
-                        register int z __asm__("r2");
+                        int z;
                         z = 0;
                         *(char **)(pbc + 40) = (char *)z;
-                        *(int *)((char *)inst + o120) = z;
+                        *(int *)((char *)inst + 0x120) = z;
                     }
                 }
-
                 break;
             case 14:
                 if (inst->modeResp != 0 && p4 != inst->modeResp) {
@@ -413,22 +411,22 @@ int BssBths_Callback(struct BssBthsEvent *ev0, void *p)
                     register unsigned int mode_v __asm__("r4") = ev->u.mode;
                     __asm__ ("" : "+r"(mode_v));
                     switch (mode_v) {
-                case 0:
-                    mode = "BSS_BTHS_MODE_ACTIVE";
-                    break;
-                case 1:
-                    mode = "BSS_BTHS_MODE_SNIFF";
-                    break;
-                case 2:
-                    mode = "BSS_BTHS_MODE_PARK";
-                    break;
-                case 3:
-                    mode = "BSS_BTHS_MODE_HOLD";
-                    break;
-                default:
-                    CDispatcher_SendError2Router(self->owner, "BssSppcrd__Callback(): wrong mode.");
-                    break;
-                }
+                    case 0:
+                        mode = "BSS_BTHS_MODE_ACTIVE";
+                        break;
+                    case 1:
+                        mode = "BSS_BTHS_MODE_SNIFF";
+                        break;
+                    case 2:
+                        mode = "BSS_BTHS_MODE_PARK";
+                        break;
+                    case 3:
+                        mode = "BSS_BTHS_MODE_HOLD";
+                        break;
+                    default:
+                        CDispatcher_SendError2Router(self->owner, "BssSppcrd__Callback(): wrong mode.");
+                        break;
+                    }
                 }
                 if (GCFStruct_CreateEvnt(inst->name, "BSS_BTHS_MODE_CHANGED", &evt) != 0)
                     CDispatcher_SendError2Router(self->owner, "BssSppcrd__Callback(): GCFStruct_CreateEvnt() failed.");

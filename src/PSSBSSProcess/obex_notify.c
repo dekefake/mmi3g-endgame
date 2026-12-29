@@ -31,8 +31,11 @@ int obex_notify(struct obex *o, unsigned char ev)
         case 0:
         case 0x40:
             obex_infoMtu = o->ch.fc;
-            { struct obex_info *i = &obex_info; __asm__ ("" : "+r" (i)); i->f4 = o->ch.f4;
-            i->f0 = o->ch.fa; }
+            {
+                int f4 = o->ch.f4;
+                obex_info.f4 = f4;
+                obex_info.f0 = o->ch.fa;
+            }
             obex_infoF2 = o->ch.f14;
             break;
         case 0xc0:

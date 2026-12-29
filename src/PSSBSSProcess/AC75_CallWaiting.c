@@ -35,8 +35,11 @@ void AC75_CallWaiting(struct AC75 *d, struct GPhoneReq *req)
     struct AC75Ccwa *a = &req->a;
     char buf[12];
 
-    if (req->a.mode > 2 || a->cls > 0xff) {
-        { int k; __asm__ ("" : "+r" (d) : "r" (k)); }
+    if (req->a.mode > 2) {
+        GPhoneSrv_Dispatch(d->srv, req, 4, 0);
+        return;
+    }
+    if (a->cls > 0xff) {
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;
     }

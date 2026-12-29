@@ -51,7 +51,7 @@ void AC75_UrcCeer(struct AC75 *d, char **p, int *status, int idx)
     struct AC75Ceer v;
     unsigned int mode;
     unsigned int r;
-    unsigned int reason;
+    unsigned int reason = 0;
 
     memset(&v, 0, sizeof v);
     mode = GPhoneSrv_GetMode(d->srv);
@@ -122,7 +122,6 @@ void AC75_UrcCeer(struct AC75 *d, char **p, int *status, int idx)
         }
         reason = r;
         GPhoneSrv_SetParam5(d->srv, r);
-        __asm__ volatile ("" : : "r" (r));
         if (reason == 4 && (mode >> 12) & 1)
             GPhoneSrv_SelectLine(d->srv, 1);
         if (GPhoneJob_GetState(&d->job[idx]) == 3 && slot->code == 28)

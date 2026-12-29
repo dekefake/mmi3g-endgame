@@ -9,7 +9,7 @@ int btp_txStart(struct btp_conn *c, struct btp_pkt *p) __asm__("FUN_08214490");
 int btp_txStart(struct btp_conn *c, struct btp_pkt *p)
 {
     unsigned short rem = p->total - p->f4c;
-    register unsigned char *frag asm("r11") = (unsigned char *)p->data + p->f4c;
+    unsigned char *frag = (unsigned char *)p->data + p->f4c;
     unsigned char hl;
     unsigned short mtu, n, len;
     unsigned char k;
@@ -29,6 +29,7 @@ int btp_txStart(struct btp_conn *c, struct btp_pkt *p)
             p->chunk = p->len - p->f4e;
             c->fa8 += c->ff0;
         }
+        p->frag = frag;
     } else {
         p->chunk = n = mtu < rem ? mtu : rem;
         k = n / len;
@@ -37,8 +38,8 @@ int btp_txStart(struct btp_conn *c, struct btp_pkt *p)
         c->fa8 += c->ff0 * k;
         p->chunk = k * p->len;
         p->frags = k;
+        p->frag = frag;
     }
-    p->frag = frag;
     p->hl = hl;
     ret = btp_send(c, p->f10);
     if (ret == 2) {

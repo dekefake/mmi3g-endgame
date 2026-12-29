@@ -46,8 +46,8 @@ int BSS_DeInit(void)
 {
     int ret = 1;
     void *status;
-    register void *z __asm__ ("r4") = 0;
-    struct BssTimer *t;
+    void *z = 0;
+    struct BssTimer *t = 0;
 
     if (bss_running == 1) {
         bss_running = (int)z;
