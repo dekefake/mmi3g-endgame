@@ -101,7 +101,15 @@
 80740e4c bn_slot_free
 807410d4 fn_807410d4
 80741da4 BN_nnmod
+80741e44 BN_uadd_in_place
+80741fb8 BN_rshift1_in_place
 807420f4 BN_mod_inverse
+80742acc ec_point_set_affine
+80742b20 BN_mod_word
+80742b9c ec_mul
+807430d8 ec_affine_is_infinity
+80743164 ec_affine_add
+80743548 ec_affine_is_valid
 80746d44 fn_80746d44
 8074ddec fn_8074ddec
 80759ca0 wma_version

@@ -54,6 +54,9 @@
 80740e4c 14 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_bn_slot_free -o3 --symdebug:none
 807410d4 30 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_fn_807410d4 -o3 --symdebug:none
 80741da4 a0 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_BN_nnmod -o3 --symdebug:none
+80742b20 7c src/NvDspCodecs/dtcp/bn/ec_mul.c .text:_BN_mod_word -o3 --symdebug:none
+807430d8 88 src/NvDspCodecs/dtcp/bn/ec_mul.c .text:_ec_affine_is_infinity -o3 --symdebug:none
+80743548 bc src/NvDspCodecs/dtcp/bn/ec_mul.c .text:_ec_affine_is_valid -o3 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
