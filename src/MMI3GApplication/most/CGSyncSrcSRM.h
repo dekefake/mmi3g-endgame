@@ -129,6 +129,9 @@ public:
     CSyncJobList &jobs() __asm__("FUN_0904580c");
     CSyncJob *principal() const __asm__("FUN_09033b9c");
     int isSubJob() const __asm__("FUN_09042710");
+
+    int m_0[9];
+    CSyncJob *m_principal;
 };
 
 class CSyncJobTable {

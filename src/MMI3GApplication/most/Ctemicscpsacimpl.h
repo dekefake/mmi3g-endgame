@@ -13,11 +13,15 @@ public:
     CtemicSac(const char *device, int flags);
     virtual ~CtemicSac();
     int write(const char *data, unsigned size) __asm__("FUN_0923ac54");
-    int close() __asm__("FUN_0923ace4");
+    int reset() __asm__("FUN_0923ace4");
     unsigned read(char *data, unsigned size, unsigned *remaining) __asm__("FUN_0923aa98");
 
 private:
-    char m_4[16];
+    int getResult(int *result) __asm__("FUN_0923abc0");
+
+    CHBString *m_device;
+    int m_handle;
+    int m_12[2];
 };
 
 struct CSACReadData {

@@ -608,9 +608,7 @@ extern char d_09d7ddb8[];
 extern char d_09d7de4c[];
 extern char d_09d7de58[];
 extern char d_09d8351c[];
-extern char d_09d83534[];
 extern char d_09d8356c[];
-extern char d_09d83578[];
 extern char d_09d8359c[];
 extern char d_09d835b4[];
 extern char d_09d83ab0[];
@@ -1038,17 +1036,9 @@ extern char s_09985e04[];
 extern char s_099869a4[];
 extern char s_099869b8[];
 extern char s_099e7368[];
-extern char s_099e8dd0[];
-extern char s_099e8e14[];
-extern char s_099e8e98[];
-extern char s_099e95b8[];
-extern char s_099e9970[];
-extern char s_099e99ac[];
-extern char s_099ec820[];
 extern char s_099ec96c[];
 extern char s_099eee40[];
 extern char s_099eee88[];
-extern char s_099eef40[];
 extern char s_099f95e8[];
 extern char s_09a00c38[];
 extern char s_09a02840[];
@@ -1123,9 +1113,7 @@ int FUN_0804abe0();
 int FUN_0804ac50();
 int FUN_0804acc0();
 int FUN_0804acdc();
-int FUN_0804ad14();
 int FUN_0804ad30();
-int FUN_0804ad68();
 int FUN_0804ae10();
 int FUN_0804ae2c();
 int FUN_0804ae80();
@@ -1531,9 +1519,7 @@ int FUN_089ce1e4();
 int FUN_089d64b0();
 int FUN_089d68f0();
 int FUN_089d69e8();
-int FUN_089eb664();
 int FUN_089eb8a4();
-int FUN_089eb9f4();
 int FUN_089ed5cc();
 int FUN_089f57e0();
 int FUN_08c57314();
@@ -1871,7 +1857,6 @@ int FUN_091f3886();
 int FUN_091f389a();
 int FUN_092176f8();
 int FUN_0922c56c();
-int FUN_0923abc0();
 int FUN_09242568();
 int FUN_09242e28();
 int FUN_09244a18();
@@ -2816,7 +2801,6 @@ void FUN_091cf700_v() __asm__("FUN_091cf700");
 void FUN_092118a8_v() __asm__("FUN_092118a8");
 void FUN_0921df7c_v() __asm__("FUN_0921df7c");
 void FUN_0921e364_v() __asm__("FUN_0921e364");
-void FUN_0922e928_v() __asm__("FUN_0922e928");
 void FUN_09242448_v() __asm__("FUN_09242448");
 void FUN_092426b0_v() __asm__("FUN_092426b0");
 void FUN_09242914_v() __asm__("FUN_09242914");
@@ -23925,73 +23909,6 @@ L2:
     return t1;
 }
 
-void f_0922cd1c(int a0, int a1, int a2, int a3) __asm__("FUN_0922cd1c");
-void f_0922cd1c(int a0, int a1, int a2, int a3)
-{
-    int fr[1];
-    int t3, t4, t7;
-    t4 = 5;
-    FUN_08079758_v((int)fr, (int)d_09d83534);
-    if (!(a2 == 0))
-        goto L2;
-    FUN_08079c54_v((int)fr, (int)s_099e8dd0);
-    goto L3;
-L2:
-    t3 = ((int (*)())F(F(a0, 0, int), 80, int))(a0, a2);
-    t4 = t3;
-L3:
-    if ((a1 == 0))
-        goto L6;
-    t7 = ((int (*)())F(F(a1, 0, int), 12, int))(a1, t4, a3);
-    if ((t7 == 0))
-        goto L6;
-    FUN_08079c54_v((int)fr, (int)s_099e8e14);
-L6:
-    FUN_0807970c_v((int)fr);
-}
-
-void f_0922ce7c(int a0, int a1, int a2, int a3) __asm__("FUN_0922ce7c");
-void f_0922ce7c(int a0, int a1, int a2, int a3)
-{
-    int fr[1];
-    int t3, t4, t7;
-    t4 = 5;
-    FUN_08079758_v((int)fr, (int)d_09d83534);
-    if (!(a2 == 0))
-        goto L2;
-    FUN_08079c54_v((int)fr, (int)s_099e8dd0);
-    goto L3;
-L2:
-    t3 = ((int (*)())F(F(a0, 0, int), 80, int))(a0, a2);
-    t4 = t3;
-L3:
-    if ((a1 == 0))
-        goto L6;
-    t7 = ((int (*)())F(F(a1, 0, int), 16, int))(a1, t4, a3);
-    if ((t7 == 0))
-        goto L6;
-    FUN_08079c54_v((int)fr, (int)s_099e8e98);
-L6:
-    FUN_0807970c_v((int)fr);
-}
-
-void f_0922e470(int a0) __asm__("FUN_0922e470");
-void f_0922e470(int a0)
-{
-    int fr[2];
-    int t2;
-    FUN_08078040_v((int)fr, (int)s_099e95b8);
-    t2 = FUN_089eb664(a0, (F((int)fr, 0, int) + 17));
-    FUN_08079758_v(((int)fr + 4), (int)d_09d8356c);
-    if ((t2 == 0))
-        goto L2;
-    FUN_089eb9f4(a0, t2, 0);
-    FUN_0804ad68(t2);
-L2:
-    FUN_0807970c_v(((int)fr + 4));
-    FUN_08077774_v((int)fr);
-}
-
 void f_0922e834(int a0) __asm__("FUN_0922e834");
 void f_0922e834(int a0)
 {
@@ -24016,26 +23933,6 @@ int f_0922eb78(int a0)
     t3 = t2;
 L2:
     return t3;
-}
-
-void f_0922ec08(int a0, int a1, int a2) __asm__("FUN_0922ec08");
-void f_0922ec08(int a0, int a1, int a2)
-{
-    int fr[2];
-    F((int)fr, 4, int) = 1;
-    FUN_08079758_v((int)fr, (int)d_09d83578);
-    if (!(a2 == 0))
-        goto L2;
-    FUN_08079ddc_v((int)fr, (int)s_099e9970);
-    F((int)fr, 4, int) = 5;
-    goto L4;
-L2:
-    FUN_0922e928_v(a0, a2, ((int)fr + 4));
-    if ((F((int)fr, 4, int) == 1))
-        goto L4;
-    FUN_08079ddc_v((int)fr, (int)s_099e99ac);
-L4:
-    FUN_0807970c_v((int)fr);
 }
 
 void f_0923083c(int a0) __asm__("FUN_0923083c");
@@ -24064,38 +23961,6 @@ L6:
     FUN_089ec67c_v(a0);
 }
 
-int f_09230920(int a0) __asm__("FUN_09230920");
-int f_09230920(int a0)
-{
-    int t1, t2, t3;
-    t1 = F(a0, 140, int);
-    if ((F(a0, 140, int) == 0)) {
-        t3 = 0;
-        goto L2;
-    }
-    t2 = (F(t1, 0, int) + 17);
-    t3 = t2;
-L2:
-    return t3;
-}
-
-void f_0923305c(int a0) __asm__("FUN_0923305c");
-void f_0923305c(int a0)
-{
-    int fr[2];
-    int t2;
-    FUN_08078040_v((int)fr, (int)s_099ec820);
-    t2 = FUN_089eb664(a0, (F((int)fr, 0, int) + 17));
-    FUN_08079758_v(((int)fr + 4), (int)d_09d8359c);
-    if ((t2 == 0))
-        goto L2;
-    FUN_089eb9f4(a0, t2, 0);
-    FUN_0804ad68(t2);
-L2:
-    FUN_0807970c_v(((int)fr + 4));
-    FUN_08077774_v((int)fr);
-}
-
 void f_09233688(int a0) __asm__("FUN_09233688");
 void f_09233688(int a0)
 {
@@ -24106,21 +23971,6 @@ void f_09233688(int a0)
     FUN_089eae48_v(a0, (a0 + 140));
     FUN_089eb8a4(a0);
     FUN_0807970c_v((int)fr);
-}
-
-int f_092337c4(int a0) __asm__("FUN_092337c4");
-int f_092337c4(int a0)
-{
-    int t1, t2, t3;
-    t1 = F(a0, 140, int);
-    if ((F(a0, 140, int) == 0)) {
-        t3 = 0;
-        goto L2;
-    }
-    t2 = (F(t1, 0, int) + 17);
-    t3 = t2;
-L2:
-    return t3;
 }
 
 void f_0923a8e8(int a0, int a1, int a2) __asm__("FUN_0923a8e8");
@@ -24205,70 +24055,6 @@ L4:
 L6:
     FUN_0807970c_v((int)fr);
     FUN_0807e414_v(a0);
-}
-
-int f_0923ac54(int a0, int a1, int a2) __asm__("FUN_0923ac54");
-int f_0923ac54(int a0, int a1, int a2)
-{
-    int fr[2];
-    int t3, t4, t5, t6, t7;
-    t7 = 0;
-    FUN_08079758_v((int)fr, (int)d_09d835b4);
-    if ((((a1 == 0) | (a2 == 0)) == 0))
-        goto L2;
-    t7 = 11;
-    goto L7;
-L2:
-    t3 = F(a0, 8, int);
-    if (!(F(a0, 8, int) == 0))
-        goto L4;
-    t7 = 9;
-    goto L7;
-L4:
-    t4 = FUN_0804ad14(t3, a1, a2);
-    if (!(t4 == 0))
-        goto L7;
-    F((int)fr, 4, int) = 0;
-    t5 = FUN_0923abc0(a0, ((int)fr + 4));
-    if (!(t5 == 0)) {
-        t7 = t5;
-        goto L7;
-    }
-    t6 = F((int)fr, 4, int);
-    t7 = t6;
-L7:
-    FUN_0807970c_v((int)fr);
-    return t7;
-}
-
-int f_0923ace4(int a0) __asm__("FUN_0923ace4");
-int f_0923ace4(int a0)
-{
-    int fr[1];
-    int t1, t2, t3, t5, t7;
-    t7 = 0;
-    FUN_08079758_v((int)fr, (int)d_09d835b4);
-    t1 = F(a0, 8, int);
-    if ((F(a0, 8, int) == 0))
-        goto L3;
-    t2 = FUN_080498a0(t1);
-    F(a0, 8, int) = 0;
-    if (!(t2 == 0))
-        goto L3;
-    FUN_08079c54_v((int)fr, (int)s_099eef40);
-L3:
-    t3 = F(a0, 4, int);
-    if ((F(a0, 4, int) == 0))
-        goto L5;
-    t5 = FUN_0804a09c((F(t3, 0, int) + 17), 0);
-    F(a0, 8, int) = t5;
-L5:
-    if (!(F(a0, 8, int) == 0))
-        goto L7;
-    t7 = 3;
-L7:
-    FUN_0807970c_v((int)fr);
-    return t7;
 }
 
 void f_0923bb3c(int a0, int a1, int a2) __asm__("FUN_0923bb3c");
@@ -27212,12 +26998,6 @@ int f_0903bf1c(int a0) __asm__("FUN_0903bf1c");
 int f_0903bf1c(int a0)
 {
     return !(F(a0, 104, int) == 0);
-}
-
-int f_09042710(int a0) __asm__("FUN_09042710");
-int f_09042710(int a0)
-{
-    return !(F(a0, 36, int) == a0);
 }
 
 int f_0904a774(int a0, int a1, int a2) __asm__("FUN_0904a774");

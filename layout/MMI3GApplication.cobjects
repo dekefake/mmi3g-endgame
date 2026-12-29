@@ -12076,6 +12076,12 @@ split src/MMI3GApplication/gcf/CtemicBthsApi_onSMSBufferState.cc
 split src/MMI3GApplication/gcf/CtemicBthsCtrlApi_startConnecting.cc
 split src/MMI3GApplication/gcf/CtemicBthsApi_freeGCF.cc
 split src/MMI3GApplication/gcf/CtemicBthsCtrlApi_freeGCF.cc
+split src/MMI3GApplication/gcf/CscpObjectPushApi_setEventDestination.cc
+split src/MMI3GApplication/gcf/CscpObjectPushCtrlApi_requestVCardList.cc
+split src/MMI3GApplication/gcf/Ctemicbluetoothdiagnoseapi_responses.cc
+split src/MMI3GApplication/gcf/Ctemicphoneapi_getVersion.cc
+split src/MMI3GApplication/gcf/Ctemicphonebookapi_getVersion.cc
+split src/MMI3GApplication/gcf/Ctemicphonectrlapi_requestPhoneList.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleConfigurationHolderStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_routeRange.cc
@@ -12127,6 +12133,8 @@ split src/MMI3GApplication/most/CHBParameterRecord_assign.cc
 split src/MMI3GApplication/most/CTemicBTConnectionListEntry_assign.cc
 split src/MMI3GApplication/most/CHBMOSTServiceBrokerImpl_requests.cc
 split src/MMI3GApplication/most/CHBRegistryProvider_logDev.cc
+split src/MMI3GApplication/most/CSyncJob_isSubJob.cc
+split src/MMI3GApplication/most/CtemicSac.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
 split src/MMI3GApplication/addressbook/CADBSpellerResult_totalHits.cc
 split src/MMI3GApplication/nav/MapPresCtrl_landmark.cc
