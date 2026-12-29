@@ -1,73 +1,59 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/telephony */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
-#include "CHBTrace.h"
+#include "CTelephonyDevicePhoneClientBaseImpl.h"
 
-extern const CHBTraceInfo trace098f468 __asm__("d_09d06e7c");
-extern const char mA[] __asm__("s_09700928");
-extern const char mB[] __asm__("s_0970097c");
-extern const char mC[] __asm__("s_097009d8");
-extern const char mD[] __asm__("s_09700a14");
-void act098f468(char *o) __asm__("FUN_092269dc");
-void act2098f468(char *o) __asm__("FUN_09226688");
+extern const CHBTraceInfo traceResponseGetPINCount __asm__("d_09d06e7c");
+extern const char msgInvalidNoLock[] __asm__("s_09700928");
+extern const char msgInvalidLocked[] __asm__("s_0970097c");
+extern const char msgInvalid[] __asm__("s_097009d8");
+extern const char msgPinCounter[] __asm__("s_09700a14");
 
-void f098f468(char *self, int *a, int b) __asm__("FUN_0898f468");
-static inline int eqv(int v, int c)
+static inline int isState(int state, int other)
 {
-    int r = v == c;
-    return r;
+    return state == other;
 }
 
-void f098f468(char *self, int *a, int b)
+static inline int isStateBetween(int state, int first, int last)
 {
-    CHBTrace t(&trace098f468);
-    if (*a != 0) {
-        char *i = *(char **)(self + 44);
-        int o = 0x4bc;
-        char *sub = *(char **)(i + o + 56);
-        *(int *)(sub + 0x224) = 63;
-        int k = 0x220;
-        int st = *(int *)(*(char **)(*(char **)(self + 44) + o + 56) + k);
-        if (st == 2) {
-            t.info(mA);
-            act098f468(*(char **)(*(char **)(self + 44) + o + 56));
+    return (unsigned)(state - first) <= last - first;
+}
+
+static inline int isPinLocked(int state)
+{
+    return isStateBetween(state, 3, 5) | isState(state, 7);
+}
+
+static inline int isPukLocked(int state)
+{
+    return isState(state, 12) | isState(state, 13);
+}
+
+void CTelephonyDevicePhoneClientBaseImpl::responseGetPINCount(const int &result, int count)
+{
+    CHBTrace trace(&traceResponseGetPINCount);
+    if (result != 0) {
+        m_phone->m_phoneFSM->retryCounter() = 63;
+        int lockState = m_phone->m_phoneFSM->getLockState();
+        if (lockState == 2) {
+            trace.info(msgInvalidNoLock);
+            m_phone->m_phoneFSM->onPhoneOn();
+        } else if (isPinLocked(lockState) || isPukLocked(lockState)) {
+            trace.info(msgInvalidLocked, lockState);
+            m_phone->m_phoneFSM->onPhoneOn();
         } else {
-            int g = (unsigned)(st - 3) <= 2;
-            int h = st == 7;
-            if (g | h || (eqv(st, 12) | eqv(st, 13))) {
-                t.info(mB, st);
-                act098f468(*(char **)(*(char **)(self + 44) + o + 56));
-            } else {
-                t.info(mC);
-            }
+            trace.info(msgInvalid);
         }
     } else {
-        char *i = *(char **)(self + 44);
-        int o = 0x4bc;
-        int k = 0x224;
-        char *sub = *(char **)(i + o + 56);
-        *(int *)(sub + k) = b;
-        t.info(mD, b);
-        char *i2 = *(char **)(self + 44);
-        int k2 = 0x218;
-        char *s2 = *(char **)(i2 + o + 56);
+        m_phone->m_phoneFSM->retryCounter() = count;
+        trace.info(msgPinCounter, count);
+        CTelephonyPhone *phone = m_phone;
         bool isDone = false;
-        if (*(int *)(s2 + k2) == 1) {
-            if (b == 3) {
-                act2098f468(s2);
-                isDone = true;
-            }
+        if (phone->m_phoneFSM->nadReset() == 1 && count == 3) {
+            phone->m_phoneFSM->onAutoPinEntry();
+            isDone = true;
         }
-        if (!isDone) {
-            {
-                int k3 = 0x4f4;
-                act098f468(*(char **)(i2 + k3));
-            }
-        }
-        {
-            int k4 = 0x4f4;
-            char *z = *(char **)(*(char **)(self + 44) + k4) + 0x1fc;
-            __asm__("" : "+r"(z));
-            *(int *)(z + 28) = 0;
-        }
+        if (!isDone)
+            phone->m_phoneFSM->onPhoneOn();
+        m_phone->m_phoneFSM->setNadReset(0);
     }
 }

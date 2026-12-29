@@ -166,6 +166,7 @@ public:
     void responseReadOperatorList(const int &result, int count, const COperatorList &operators, const int &reason)
         __asm__("FUN_089921e4");
     void responsePINActivation(const int &result) __asm__("FUN_0899244c");
+    void responseGetPINCount(const int &result, int count) __asm__("FUN_0898f468");
     void onTemperatureLevelUpdate(const int &level, const int &validity) __asm__("FUN_0898d808");
     void onTemperatureUpdate(const int &result, int value) __asm__("FUN_0898dac8");
     void onRegisterStatusUpdate(const int &status, const int &validity) __asm__("FUN_0898e628");

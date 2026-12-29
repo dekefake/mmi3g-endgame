@@ -392,11 +392,16 @@ public:
     void disable() __asm__("FUN_09225aac");
     void switchState(int event) __asm__("FUN_09223808");
     void onTemperatureCritical() __asm__("FUN_09228ddc");
+    void onPhoneOn() __asm__("FUN_092269dc");
+    void onAutoPinEntry() __asm__("FUN_09226688");
 
     const CTelEnteredPin &getPin() const { return m_pin; }
     void setPin(const CTelEnteredPin &pin) { m_pin = pin; }
     const int &getPowerStatus() const { return m_powerStatus; }
     const int &getLockState() const { return m_lockState; }
+    int &retryCounter() { return m_retryCounter; }
+    int &nadReset() { return m_nadReset; }
+    void setNadReset(int reset) { m_nadReset = reset; }
     const int &getReportedDevice() const { return m_reportedDevice; }
     const int &getCurrentDevice() const { return m_currentDevice; }
     void setConnectionActive(int active) { m_connectionActive = active; }
