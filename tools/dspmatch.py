@@ -104,9 +104,19 @@ def main():
                         "-isrc/NvDspCodecs", "-i" + args.cgt + "/include", "-c", "-fr" + work, "-ft" + work, args.source], check=True)
         stem = os.path.splitext(os.path.basename(args.source))[0]
         sections = ticoff.read("%s/%s.obj" % (work, stem))
+    starts = [n for n in places if n == ticoff.unit_name(args.source, ".text")]
+    known = {name: a for a, name in names.items()}
+    base = places[starts[0]] if starts else next((known[s.name[7:]] - s.start for s in sections
+                                                  if s.name.startswith(".text=") and s.name[7:] in known), None)
+    if base is not None:
+        places[ticoff.unit_name(args.source, ".text")] = base
     for section in sections:
         if not section.size or not section.name.startswith(".text"):
             continue
+        if "=" in section.name:
+            if base is None:
+                continue
+            places[ticoff.unit_name(args.source, section.name)] = base + section.start
         name, size = ticoff.unit_name(args.source, section.name), trimmed(section)
         mask = masks(section, size // 4)
         hits = [places[name]] if name in places else [a for phase in range(0, 32, 4)
@@ -115,8 +125,10 @@ def main():
             print("%s: %d words, %s" % (name, size // 4, "found at " + " ".join("%08x" % a for a in hits) if hits else "not in the image"))
             continue
         address = hits[0]
-        base, blob = next((a, b) for a, b in records if a <= address < a + len(b))
-        have, want = words(blob[address - base:address - base + size]), ticoff.moved(section, size, address)
+        if section.name == ".text":
+            base = address
+        first, blob = next((a, b) for a, b in records if a <= address < a + len(b))
+        have, want = words(blob[address - first:address - first + size]), ticoff.moved(section, size, address)
         bad = [i for i, m in enumerate(mask) if (want[i] ^ have[i]) & m]
         found = targets(section, address, have)
         print("%s: %s" % (name, "%d of %d words differ" % (len(bad), len(want)) if bad else "MATCH"))
@@ -126,7 +138,7 @@ def main():
                 print("  %s = %s%s" % (key, " or ".join("%08x %s" % (v, names.get(v, "")) for v in sorted(values)),
                                        "  INCONSISTENT" if len(values) > 1 else ""))
         if args.show or bad and size <= 400:
-            left, right = listing(blob[address - base:address - base + size], address), listing(struct.pack("<%dI" % len(want), *want), address)
+            left, right = listing(blob[address - first:address - first + size], address), listing(struct.pack("<%dI" % len(want), *want), address)
             for i, (a, b) in enumerate(zip(left, right)):
                 print("  %s %4x %-44s %s" % ("*" if i in bad else " ", 4 * i, a, b))
 

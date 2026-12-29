@@ -11,6 +11,7 @@ def main():
     layout, source, path, folder = sys.argv[1:]
     listed = {section: (address, size) for address, size, name, section, _ in ticoff.functions(layout) if name == source}
     sections = {s.name: s for s in ticoff.read(path)}
+    anchor = next((name for name in listed if name.startswith(".text=")), None)
     for name, (address, size) in listed.items():
         if name not in sections:
             raise SystemExit("%s: no section %s, only %s" % (source, name, " ".join(sections)))
@@ -28,6 +29,8 @@ def main():
             word = placed[at // 4]
             if at in fixes:
                 fix = fixes.pop(at)
+                if fix.section == ".text" and anchor:
+                    fix = fix._replace(section=anchor, addend=fix.addend - sections[anchor].start)
                 if fix.section and fix.section not in listed and not fix.section.startswith(".text:"):
                     raise SystemExit("%s: %s uses %s, which has no address in %s" % (source, name, fix.section, layout))
                 target = ticoff.unit_name(source, fix.section) if fix.section else fix.symbol[1:]

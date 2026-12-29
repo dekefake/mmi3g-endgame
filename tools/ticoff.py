@@ -1,7 +1,7 @@
 import struct
 from collections import namedtuple
 
-Section = namedtuple("Section", "name size data relocs")
+Section = namedtuple("Section", "name size data relocs start", defaults=[0])
 Reloc = namedtuple("Reloc", "offset kind symbol section addend")
 BRANCHES = [(0x7c, 0x10, 7, 21), (0x1ffc, 0x120, 16, 12), (0xffc, 0x20, 13, 10), (0x1ffc, 0x160, 16, 7)]
 NEAR = {2: "near8", 1: "near8", 3: "near8", 4: "near16", 0: "near16", 5: "near16", 6: "near32", 7: "near32"}
@@ -59,12 +59,23 @@ def read(path):
             local = names[number - 1] if number > 0 else None
             fixes.append(Reloc(offset, kind, name(symbol), local, addend))
         found.append(Section(title, size, blob, fixes))
+    whole = next((s for s in found if s.name == ".text" and s.size), None)
+    if whole:
+        number, starts, index = names.index(".text") + 1, {}, 0
+        while index < symbols:
+            symbol, value, section, _, storage, extra = struct.unpack_from("<8sIhHBB", data, symtab + 18 * index)
+            if section == number and storage in (2, 6) and name(symbol).startswith("_"):
+                starts[value] = name(symbol)
+            index += 1 + extra
+        for start, end in zip(sorted(starts), sorted(starts)[1:] + [whole.size]):
+            fixes = [r._replace(offset=r.offset - start) for r in whole.relocs if start <= r.offset < end]
+            found.append(Section(".text=" + starts[start], end - start, whole.data[start:end], fixes, start))
     return found
 
 
 def unit_name(source, section):
     stem = source.rsplit("/", 1)[-1].rsplit(".", 1)[0]
-    if section.startswith(".text:_"):
+    if section.startswith((".text:_", ".text=_")):
         return section[len(".text:_"):]
     return stem + section.replace(".", "_").replace(":", "_")
 
@@ -73,7 +84,7 @@ def moved(section, size, address):
     found, relocated = list(struct.unpack_from("<%dI" % (size // 4), section.data)), {r.offset for r in section.relocs}
     for i, word in enumerate(found):
         for mask, code, shift, bits in BRANCHES:
-            if word & mask == code and 4 * i not in relocated and section.name.startswith(".text"):
+            if word & mask == code and 4 * i not in relocated and section.name.startswith(".text") and "=" not in section.name:
                 was, now = 4 * i & ~31, (address + 4 * i & ~31) - address
                 reach = signed(word >> shift & (1 << bits) - 1, bits) + (was - now) // 4
                 if not -(1 << bits - 1) <= reach < 1 << bits - 1:
