@@ -25,6 +25,8 @@ struct CHBThreadAddress {
     short m_thread;
 };
 
+class CHBProxyBase;
+CHBProxyBase *hbFindProxy(const char *name, CHBThreadAddress &address) __asm__("FUN_0804b764");
 extern const CHBThreadAddress noThread __asm__("d_08080504");
 extern const CHBThreadAddress noProxyAddress __asm__("d_080804f8");
 
@@ -123,6 +125,7 @@ public:
     static void install(CHBProxyMux *mux) __asm__("FUN_0804aeb0");
     static int priority(const CHBThreadAddress &address) __asm__("FUN_0804af60");
     static void notifyAll(const char *interface, int event) __asm__("FUN_0804b544");
+    static void clear() __asm__("FUN_0804b4a0");
     static void unregister(CHBProxyBase *proxy) __asm__("FUN_0804b8ec");
     static CHBThreadAddress registerProxy(CHBProxyBase *proxy, const char *name) __asm__("FUN_0804bdd8");
 
@@ -268,4 +271,30 @@ CHBThreadAddress CHBProxyMux::registerProxy(CHBProxyBase *proxy, const char *nam
         return mux->add(proxy, name);
     hbAssertFailed(80, proxyMuxFile);
     return noProxyAddress;
+}
+
+void CHBProxyMuxLocal::assign(CHBProxyMux *const &mux)
+{
+    void **slot = hbThreadSlot(m_key);
+    if (slot)
+        *slot = mux;
+}
+
+void CHBProxyMux::clear()
+{
+    CHBProxyMux *mux = proxyMux.get();
+    if (mux) {
+        for (int i = 0; i < mux->m_proxies.count(); i++) {
+            delete mux->m_proxies.at(i);
+            mux->m_proxies.set(i, 0);
+        }
+    }
+}
+
+CHBProxyBase *hbFindProxy(const char *name, CHBThreadAddress &address)
+{
+    CHBProxyMux *mux = proxyMux.get();
+    if (mux)
+        return mux->proxy(name, address);
+    return 0;
 }

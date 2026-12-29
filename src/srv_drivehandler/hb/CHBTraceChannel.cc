@@ -86,7 +86,9 @@ public:
 struct CHBTraceStatistics {
     CHBTraceStatistics &operator=(const CHBTraceStatistics &other) __asm__("FUN_08048af0");
 
-    unsigned short m_0[3];
+    unsigned short m_0;
+    unsigned short m_2;
+    unsigned short m_4;
 };
 
 extern const CHBTraceStatistics noStatistics __asm__("d_0808073c");
@@ -177,4 +179,14 @@ void CHBTraceChannel::statistics(CHBTraceStatistics &statistics)
         if (opened)
             m_device.close();
     }
+}
+
+CHBTraceStatistics &CHBTraceStatistics::operator=(const CHBTraceStatistics &other)
+{
+    if (this != &other) {
+        m_0 = other.m_0;
+        m_2 = other.m_2;
+        m_4 = other.m_4;
+    }
+    return *this;
 }

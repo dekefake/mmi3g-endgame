@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZN17CHBInterfaceWatchC1ERK16CHBThreadAddressi=0x08049d90 _ZN7CHBListI17CHBInterfaceWatchE7squeezeEv=0x0804a134 _ZN16CHBThreadAddressC1Eti=0x0804c9a4 _ZN9CHBStringD1Ev=0x0804fd4c */
+/* asmtree-syms: _ZN17CHBInterfaceWatchC1ERK16CHBThreadAddressi=0x08049d90 _ZN7CHBListI17CHBInterfaceWatchE7squeezeEv=0x0804a134 _ZN16CHBThreadAddressC1Eti=0x0804c9a4 _ZN9CHBStringD1Ev=0x0804fd4c _ZN7CHBListI17CHBInterfaceWatchE6resizeEiRKS0_=0x0804a658 _ZN17CHBInterfaceWatchC1Ev=0x08049df0 */
 #include "CHBList.h"
 #define CHBSTRING_IMPL
 #include "CHBString.h"
@@ -26,6 +26,7 @@ struct CHBInterfaceWatch {
 };
 extern template void CHBList<CHBInterfaceWatch>::insert(int index, int n, const CHBInterfaceWatch *values);
 extern template void CHBList<CHBInterfaceWatch>::squeeze();
+extern template void CHBList<CHBInterfaceWatch>::resize(int n, const CHBInterfaceWatch &fill);
 
 class CHBMutex {
 public:
@@ -162,4 +163,9 @@ int hbUnwatchNamedInterface()
         return -1;
     }
     return -1;
+}
+
+void hbClearWatches(CHBList<CHBInterfaceWatch> &list)
+{
+    list.resize(0, CHBInterfaceWatch());
 }

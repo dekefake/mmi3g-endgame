@@ -21,6 +21,7 @@ public:
     int count() const { return m_count; }
     CHBThreadLoad &at(int index) const __asm__("FUN_08057e44");
     void clear() __asm__("FUN_08058084");
+    void resize(int count, const CHBThreadLoad &fill) __asm__("FUN_08058000");
     void reserve(int count) __asm__("FUN_08057c34");
     void append(const CHBThreadLoad &load) __asm__("FUN_080581d8");
 
