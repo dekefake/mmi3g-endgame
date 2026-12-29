@@ -18,8 +18,7 @@ int src_linear_process(const short *in, unsigned bytes, short *out, unsigned *pW
     p->written = 0;
     while (frames) {
         n = p->in.uSampleRate - p->inPos + 1;
-        if (frames < n)
-            n = frames;
+        n = frames < n ? frames : n;
         ch = p->uChannels;
         memcpy(p->history + p->inPos * ch, in, n * ch * p->bytesIn);
         p->inPos += n;
@@ -30,7 +29,7 @@ int src_linear_process(const short *in, unsigned bytes, short *out, unsigned *pW
             unsigned i0, i1;
             shift = _norm(i);
             pos = _sshl(i, shift);
-            pos = _sadd(_sadd(_mpyhslu(p->step, pos), _mpyhslu(pos, p->step)) >> 16, _mpyh(pos, p->step));
+            pos = _sadd(_sadd(_mpyhslu(pos, p->step), _mpyhslu(p->step, pos)) >> 16, _mpyh(pos, p->step));
             pos = _sshvr(pos * 2, shift + p->shift - 15);
             i0 = (unsigned)pos >> 13;
             i1 = (unsigned)(pos + 8191) >> 13;
@@ -40,7 +39,7 @@ int src_linear_process(const short *in, unsigned bytes, short *out, unsigned *pW
             ni = _norm(inv);
             frac = _sshl(frac, nf);
             inv = _sshl(inv, ni);
-            for (j = 0; j < p->uChannels; j++) {
+            for (j = 0; j < ch; j++) {
                 *out++ = _sadd(_sshvr(_mpylir(p->history[i1 * ch + p->map[j]], frac), nf),
                                _sshvr(_mpylir(p->history[i0 * ch + p->map[j]], inv), ni)) >>
                          16;
@@ -361,11 +360,10 @@ int src_process(unsigned char *in, unsigned bytes, short *out, unsigned *pWritte
             p->space -= bytes;
             bytes = 0;
         } else {
-            unsigned n = p->space;
-            memcpy(p->data + p->used, in, n);
-            p->used += n;
-            in += n;
-            bytes -= n;
+            memcpy(p->data + p->used, in, p->space);
+            p->used += p->space;
+            in += p->space;
+            bytes -= p->space;
             p->space = 0;
         }
         if (p->used > need) {
