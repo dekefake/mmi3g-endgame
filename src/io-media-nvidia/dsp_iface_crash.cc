@@ -17,20 +17,20 @@ extern "C" void *_Znaj(unsigned int n);
 void dsp_iface_trace_tcf(void) __asm__("FUN_08142720");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-#define NV_TRACE_GET(g, t) \
-    ({ \
-        if (__builtin_expect(*g == 0, 0)) { \
-            t->x0 = 1; \
-            t->x4 = 0; \
-            t->level = 3; \
-            t->size = 0x2000; \
-            t->buf = (char *)_Znaj(0x2000); \
-            *g = 1; \
-            atexit(dsp_iface_trace_tcf); \
-        } \
-        &nv_trace_obj; \
-    })
-
+static inline nv_trace *nv_trace_get(void)
+{
+    if (nv_trace_guard == 0) {
+        nv_trace *t = &nv_trace_obj;
+        t->x0 = 1;
+        t->x4 = 0;
+        t->level = 3;
+        t->size = 0x2000;
+        t->buf = (char *)_Znaj(0x2000);
+        nv_trace_guard = 1;
+        atexit(dsp_iface_trace_tcf);
+    }
+    return &nv_trace_obj;
+}
 
 int dsp_crash(void *d) __asm__("FUN_08145900");
 
@@ -42,10 +42,8 @@ struct DspIface {
 int dsp_iface_crash(DspIface *d) __asm__("FUN_081422c0");
 int dsp_iface_crash(DspIface *const d)
 {
-    register char *g __asm__("r9") = &nv_trace_guard;
-    register nv_trace *t __asm__("r10") = &nv_trace_obj;
-    nv_trace_print(NV_TRACE_GET(g, t), 3, "---> Crashing DSP... ");
+    nv_trace_print(nv_trace_get(), 3, "---> Crashing DSP... ");
     dsp_crash(d->dsp);
-    nv_trace_print(NV_TRACE_GET(g, t), 3, "Done\n");
+    nv_trace_print(nv_trace_get(), 3, "Done\n");
     return 0;
 }

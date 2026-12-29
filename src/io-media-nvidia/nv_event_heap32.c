@@ -10,7 +10,10 @@ struct it32 {
 
 void push_heap32(struct it32 first, int hole, int top, struct ev32 v, int c) __asm__("FUN_080b4da0");
 
-#define less32(x, y) ({ const struct ev32 *a_ = (x), *b_ = (y); a_->key > b_->key; })
+static inline int less32(const struct ev32 *a, const struct ev32 *b)
+{
+    return a->key > b->key;
+}
 
 void push_heap32(struct it32 first, int hole, int top, struct ev32 v, int c)
 {

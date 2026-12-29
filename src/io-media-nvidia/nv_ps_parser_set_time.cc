@@ -152,7 +152,7 @@ int CNvMpegPsParser::SetTime(long long t)
         __asm__ ("" : "=r" (z));
         long long t1 = t0;
         if (time > t1 + 200000) {
-            register long long ps __asm__("r6") = pos;
+            long long ps = pos;
             if (ps > p0) {
                 long long d = ps - p0;
                 long long e = time - t1;

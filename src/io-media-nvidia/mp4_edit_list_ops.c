@@ -63,7 +63,13 @@ int mp4_list_entry(void *list, u32 index, void **out) __asm__("FUN_081338a0");
 int mp4_list_create(void **out) __asm__("FUN_08133900");
 int mp4_list_count(void *list, u32 *out) __asm__("FUN_08133960");
 
-#define ENTRY_COUNT(self) ({ u32 c_ = 0; u32 r_; if (mp4_list_count((self)->entry_list, &c_)) r_ = 0; else r_ = c_; r_; })
+static inline u32 entry_count(Mp4Elst *self)
+{
+    u32 count = 0;
+    if (mp4_list_count(self->entry_list, &count))
+        return 0;
+    return count;
+}
 
 int elst_insert_segment(Mp4Elst *self, s32 track_start, u32 media_start, u64 duration, u32 rate) __asm__("FUN_0813a620");
 u32 elst_get_entry_count(Mp4Elst *self) __asm__("FUN_0813a7a0");
@@ -89,7 +95,7 @@ void elst_destroy(Mp4Elst *s)
         err = -2;
         goto bail;
     }
-    count = ENTRY_COUNT(self);
+    count = entry_count(self);
     for (i = 0; i < count; i++) {
         ElstEntry *p;
         err = mp4_list_entry(self->entry_list, i, (void **)&p);
@@ -183,7 +189,7 @@ int elst_get_effective_duration(Mp4Elst *self, u32 *out)
     u32 i;
     u32 total;
     err = 0;
-    count = ENTRY_COUNT(self);
+    count = entry_count(self);
     total = 0;
     for (i = 0; i < count; i++) {
         ElstEntry *p;
@@ -229,7 +235,7 @@ int elst_get_ind_segment_time(Mp4Elst *s, u32 index, u64 *movie_time, s64 *media
         err = -2;
         goto bail;
     }
-    count = ENTRY_COUNT(self);
+    count = entry_count(self);
     if (index > count) {
         err = -2;
         goto bail;
