@@ -16,6 +16,14 @@
 8073cc50 40 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_CTX_end -o2 --symdebug:none
 8073ced8 10 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_init -o2 --symdebug:none
 8073d060 3a0 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_rshift -o2 --symdebug:none
+80749f38 c src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_rotate_left -o2 --symdebug:none
+8074ba48 30 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_random_state_save -o2 --symdebug:none
+8074ba78 48 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_random_64 -o2 --symdebug:none
+8074bac0 4c src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_random_96 -o2 --symdebug:none
+8074c34c 28 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_xor_words_2 -o2 --symdebug:none
+8074c830 54 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_point_init -o2 --symdebug:none
+8074f2bc 18 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_fn_8074f2bc -o2 --symdebug:none
+8074f5e4 84 src/NvDspCodecs/dtcp/auth/dtcp_auth.c .text:_verify_certificate -o2 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
