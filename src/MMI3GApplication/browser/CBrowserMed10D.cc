@@ -32,18 +32,13 @@ private:
     Browser10Sub2 m_64;
 };
 
+#define VERIFY(condition, line) ((condition) || (hbAssertFailed(line, file083ae14c), 0))
+
 void Browser10Ctrl2::f083ae14c(const int *a)
 {
     CHBTrace trace(&trace083ae14c);
-    if (m_64.m_40 == 0) {
-        hbAssertFailed(2160, file083ae14c);
-        goto fail;
-    }
-    if (m_64.m_60 == 0) {
-        hbAssertFailed(2160, file083ae14c);
-    fail:
+    if (!VERIFY(m_64.m_40, 2160) || !VERIFY(m_64.m_60, 2160))
         return;
-    }
     pre083ae14c(a[3]);
     int v = m_64.m_60->m_284;
     if (v > 0) {

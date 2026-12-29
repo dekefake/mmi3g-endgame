@@ -31,35 +31,21 @@ Obj *create084233d4(Owner *self, int c) __asm__("FUN_084233d4");
 
 int createAll08423434(Owner *self, int a, int b, int c) __asm__("FUN_08423434");
 
+#define VERIFY(condition, line) ((condition) || (hbAssertFailed(line, sourceFile), 0))
+
 int createAll08423434(Owner *self, int a, int b, int c)
 {
     int result = 0;
     CHBTrace trace(&traceCreate);
-    if ((self->m_8 = create08423274(self, a, b)) == 0) {
-        hbAssertFailed(64, sourceFile);
-        goto fail;
+    if (VERIFY(self->m_8 = create08423274(self, a, b), 64)
+            && VERIFY(self->m_12 = create084232b4(self, c), 67)
+            && VERIFY(self->m_16 = create08423314(self, c), 70)
+            && VERIFY(self->m_20 = create08423374(self, c), 73)
+            && VERIFY(self->m_24 = create084233d4(self, c), 76)) {
+        result = 1;
+    } else {
+        trace.error(msgFail);
+        self->v4();
     }
-    if ((self->m_12 = create084232b4(self, c)) == 0) {
-        hbAssertFailed(67, sourceFile);
-        goto fail;
-    }
-    if ((self->m_16 = create08423314(self, c)) == 0) {
-        hbAssertFailed(70, sourceFile);
-        goto fail;
-    }
-    if ((self->m_20 = create08423374(self, c)) == 0) {
-        hbAssertFailed(73, sourceFile);
-        goto fail;
-    }
-    if ((self->m_24 = create084233d4(self, c)) == 0) {
-        hbAssertFailed(76, sourceFile);
-        goto fail;
-    }
-    result = 1;
-    goto done;
-fail:
-    trace.error(msgFail);
-    self->v4();
-done:
     return result;
 }
