@@ -27,6 +27,29 @@ typedef struct {
 } PictureState;
 
 typedef struct {
+    unsigned char *y;
+    unsigned char *cb;
+    unsigned char *cr;
+} PicturePlanes;
+
+typedef struct {
+    double *y;
+    double *cb;
+    double *cr;
+} SideBorder;
+
+typedef struct {
+    unsigned char *y;
+    unsigned char *cb;
+    unsigned char *cr;
+    unsigned char unknown_c;
+    unsigned char is_top;
+    unsigned char unknown_e;
+    unsigned char luma_lines;
+    unsigned char chroma_lines;
+} LineBorder;
+
+typedef struct {
     int poc;
     int buf_id;
     int frame_num;
@@ -44,11 +67,19 @@ struct H264Decoder {
     SequenceParameterSet *active_sps;
     unsigned char unknown_c[12];
     SequenceParameterSet *sps;
-    unsigned char unknown_1c[120];
+    unsigned char unknown_1c[44];
+    unsigned short picture_luma_stride;
+    unsigned char unknown_4a[2];
+    unsigned short picture_chroma_stride;
+    unsigned char unknown_4e[8];
+    unsigned short picture_height;
+    unsigned char unknown_58[60];
     short *coefficients;
     unsigned char unknown_98[96];
     void (*start_linked)(void *channel);
-    unsigned char unknown_fc[468];
+    unsigned char unknown_fc[296];
+    PicturePlanes *picture_planes;
+    unsigned char unknown_228[168];
     unsigned char *dst_y;
     unsigned char *dst_cb;
     unsigned char *dst_cr;
@@ -68,7 +99,10 @@ struct H264Decoder {
     void *dma[DMA_CHANNELS];
     unsigned char unknown_3ec[12];
     PocBufferId *poc_buf_id_map;
-    unsigned char unknown_3fc[84];
+    unsigned char unknown_3fc[4];
+    SideBorder side_border;
+    LineBorder line_border;
+    unsigned char unknown_420[48];
     PictureState *picture;
     unsigned char unknown_454[38];
     unsigned short luma_stride;

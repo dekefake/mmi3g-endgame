@@ -1623,6 +1623,8 @@
 80934e00 h264bp_deblock_edge_v
 809350a0 h264bp_deblock_edge_h
 80935380 h264bp_deblock_mb
+809367c0 h264bp_extend_lines
+80936b00 h264bp_extend_side
 80936e60 cal_event
 80936e68 cal_output_done
 80936e88 cal_input_done
