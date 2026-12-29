@@ -44,7 +44,7 @@ PNG_DEFINES = (["SETJMP_NOT_SUPPORTED", "NO_STDIO", "NO_FLOATING_POINT_SUPPORTED
                ["NO_READ_" + name for name in ("GAMMA", "BACKGROUND", "DITHER", "RGB_TO_GRAY", "INVERT", "PACKSWAP",
                                                "SWAP", "STRIP_ALPHA", "OPT_PLTE")])
 SECTIONS = " -fno-strict-aliasing -ffunction-sections -fdata-sections"
-PLAIN = "-fno-regmove -fno-omit-frame-pointer -fno-delayed-branch" + SECTIONS
+PLAIN = "-fno-regmove -fno-delayed-branch" + SECTIONS
 
 LIBS1A = ["usr/lib/libpal_core.so", "usr/lib/libparsercreator.so", "usr/lib/libsac.so", "usr/lib/libpdiparser.so",
           "usr/lib/libthirdparty_qdb_icu_3_5.so"]
@@ -143,7 +143,7 @@ def libraries(b, at):
 
     merge = "cp $in $out && $python -I tools/mergestr.py $out"
     for f in ZLIB_FILES:
-        b.cc("%s/%s.c" % (zlib, f), "-I%s -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop" % zlib + SECTIONS,
+        b.cc("%s/%s.c" % (zlib, f), "-I%s -Os -fno-crossjumping -fno-rerun-cse-after-loop" % zlib + SECTIONS,
              "sh4", output="zlib/" + f)
     for f in sum(JPEG_GROUPS, []):
         b.cc("%s/%s.c" % (jpeg, f), "-I%s/jpeg -I%s -Os %s %s" % (b.out, jpeg, PLAIN, names), "sh4", output="jpeg/" + f, cpu="-m4a")
