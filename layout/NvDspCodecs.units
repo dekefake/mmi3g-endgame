@@ -70,6 +70,11 @@
 80881398 1008 src/NvDspCodecs/dts/cinit_fir_32bands_nonperfect.c
 808823a0 1008 src/NvDspCodecs/dts/cinit_lfe_fir_64.c
 808833a8 1008 src/NvDspCodecs/dts/cinit_lfe_fir_128.c
+808843e0 72e0 src/NvDspCodecs/nvutils/cinit_src_48k_44k_coeffs.c
+8088b6c0 1cc0 src/NvDspCodecs/nvutils/cinit_src_48k_44k_shifts.c
+8088d380 1688 src/NvDspCodecs/ittiam/cinit_logo_y.c
+8088ea08 b48 src/NvDspCodecs/ittiam/cinit_logo_u.c
+8088f550 b48 src/NvDspCodecs/ittiam/cinit_logo_v.c
 80893460 40 src/NvDspCodecs/vc1/norm6_two_bit_table.c
 808934a0 80 src/NvDspCodecs/vc1/norm6_popcount.c
 80893520 f src/NvDspCodecs/vc1/mc_bicubic_filter.c
