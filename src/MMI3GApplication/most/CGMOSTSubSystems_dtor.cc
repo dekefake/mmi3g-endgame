@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CGMOSTDeviceD2Ev=0x0808f2b8 _ZN21CGMOSTSubSystemDeviceD1Ev=0x08de4a08 _ZTV21CGMOSTSubSystemDevice=0x09858464 _ZN12CGMOSTLogDevD2Ev=0x08c6ef34 _ZN21CGMOSTSubSystemLogDevD1Ev=0x08de4ac8 _ZTV21CGMOSTSubSystemLogDev=0x098584cc _ZN24CHBMOSTOverIPProxyLogDevD1Ev=0x08df2c88 _ZTV24CHBMOSTOverIPProxyLogDev=0x0985a87c */
+/* asmtree-syms: _ZN12CGMOSTDeviceD2Ev=0x0808f2b8 _ZN21CGMOSTSubSystemDeviceD1Ev=0x08de4a08 _ZTV21CGMOSTSubSystemDevice=0x09858464 _ZN12CGMOSTLogDevD2Ev=0x08c6ef34 _ZN21CGMOSTSubSystemLogDevD1Ev=0x08de4ac8 _ZTV21CGMOSTSubSystemLogDev=0x098584cc _ZN24CHBMOSTOverIPProxyLogDevD1Ev=0x08df2c88 _ZTV24CHBMOSTOverIPProxyLogDev=0x0985a87c _ZN21CGMOSTSubSystemLogDevC1Ev=0x08de4a98 _ZN12CGMOSTLogDevC2Eh=0x08c6ed74 _ZN24CHBMOSTOverIPProxyLogDevC1Eh=0x08df2c5c */
 #pragma interface
 
 class CGMOSTDevice {
@@ -12,6 +12,7 @@ private:
 
 class CGMOSTLogDev {
 public:
+    CGMOSTLogDev(unsigned char fblockId);
     virtual ~CGMOSTLogDev();
 
 private:
@@ -28,6 +29,7 @@ private:
 
 class CGMOSTSubSystemLogDev : public CGMOSTLogDev {
 public:
+    CGMOSTSubSystemLogDev();
     virtual ~CGMOSTSubSystemLogDev();
 
 private:
@@ -36,6 +38,7 @@ private:
 
 class CHBMOSTOverIPProxyLogDev : public CGMOSTLogDev {
 public:
+    CHBMOSTOverIPProxyLogDev(unsigned char fblockId);
     virtual ~CHBMOSTOverIPProxyLogDev();
 
 private:
@@ -55,4 +58,14 @@ CGMOSTSubSystemLogDev::~CGMOSTSubSystemLogDev()
 CHBMOSTOverIPProxyLogDev::~CHBMOSTOverIPProxyLogDev()
 {
     m_value92 = 0;
+}
+
+CGMOSTSubSystemLogDev::CGMOSTSubSystemLogDev()
+    : CGMOSTLogDev(255), m_value92(0)
+{
+}
+
+CHBMOSTOverIPProxyLogDev::CHBMOSTOverIPProxyLogDev(unsigned char fblockId)
+    : CGMOSTLogDev(fblockId), m_value92(0)
+{
 }

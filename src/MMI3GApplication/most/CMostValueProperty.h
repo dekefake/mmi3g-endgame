@@ -12,13 +12,11 @@ extern const CMostRange shortRange __asm__("d_09a6b9e8");
 class CHBParaTag : public CMostItem {
 public:
     CHBParaTag(int value, const CMostRange &range);
-    ~CHBParaTag();
 };
 
 class CMostShortItem : public CMostItem {
 public:
     CMostShortItem(int value, const CMostRange &range);
-    ~CMostShortItem();
 };
 
 class CHBParaBool {
@@ -44,13 +42,11 @@ extern const CMostRange ulongRange __asm__("d_09a6b9d8");
 class CMostLongItem : public CMostItem {
 public:
     CMostLongItem(int value, const CMostRange &range);
-    ~CMostLongItem();
 };
 
 class CMostULongItem : public CMostItem {
 public:
     CMostULongItem(int value, const CMostRange &range);
-    ~CMostULongItem();
 };
 
 class CHBParaString {

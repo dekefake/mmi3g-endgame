@@ -61,6 +61,7 @@ private:
 class CMostTelephoneFunction111 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction111();
+    ~CMostTelephoneFunction111();
     virtual void p0();
     virtual void c0();
 
@@ -93,6 +94,7 @@ private:
 class CMostTelephoneFunction115 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction115();
+    ~CMostTelephoneFunction115();
     virtual void p0();
     virtual void c0();
 
@@ -116,6 +118,7 @@ private:
 class CMostTelephoneFunction201 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction201();
+    ~CMostTelephoneFunction201();
     virtual void p0();
     virtual void c0();
 
@@ -177,6 +180,7 @@ private:
 class CMostTelephoneFunction262 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction262();
+    ~CMostTelephoneFunction262();
     virtual void p0();
     virtual void c0();
 
@@ -202,6 +206,7 @@ private:
 class CMostTelephoneFunction264 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction264();
+    ~CMostTelephoneFunction264();
     virtual void p0();
     virtual void c0();
 
@@ -297,6 +302,7 @@ private:
 class CMostTelephoneFunction501 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction501();
+    ~CMostTelephoneFunction501();
     virtual void p0();
     virtual void c0();
 
@@ -314,6 +320,7 @@ private:
 class CMostTelephoneFunction502 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction502();
+    ~CMostTelephoneFunction502();
     virtual void p0();
     virtual void c0();
 
@@ -331,6 +338,7 @@ private:
 class CMostTelephoneFunction503 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction503();
+    ~CMostTelephoneFunction503();
     virtual void p0();
     virtual void c0();
 
@@ -379,6 +387,7 @@ private:
 class CMostTelephoneFunction521 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction521();
+    ~CMostTelephoneFunction521();
     virtual void p0();
     virtual void c0();
 
@@ -424,6 +433,7 @@ private:
 class CMostTelephoneFunction600 : public CMostPropertyCtl {
 public:
     CMostTelephoneFunction600();
+    ~CMostTelephoneFunction600();
     virtual void p0();
     virtual void c0();
 

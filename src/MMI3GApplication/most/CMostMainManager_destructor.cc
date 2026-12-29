@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV16CMostMainManager=0x093d2b68 _ZN16CMostManagerBaseD2Ev=0x0805f9b4 _ZN16CMostMainManagerD1Ev=0x0805f8cc _ZN16CMostMainManagerD0Ev=0x0805f908 _ZdlPv=0x0807e414 _ZThn484_N16CMostMainManagerD1Ev=0x0805f8bc _ZThn484_N16CMostMainManagerD0Ev=0x0805f8f8 */
+/* asmtree-syms: _ZTV16CMostMainManager=0x093d2b68 _ZN16CMostManagerBaseD2Ev=0x0805f9b4 _ZN16CMostMainManagerD1Ev=0x0805f8cc _ZN16CMostMainManagerD0Ev=0x0805f908 _ZdlPv=0x0807e414 _ZThn484_N16CMostMainManagerD1Ev=0x0805f8bc _ZThn484_N16CMostMainManagerD0Ev=0x0805f8f8 _ZN16CMostMainManagerC1ER14CHBMOSTManager=0x0805f88c _ZN16CMostManagerBaseC2ER14CHBMOSTManager=0x0805f940 */
 #pragma interface
+
+class CHBMOSTManager;
 
 class CMostManagerPart {
 public:
@@ -49,16 +51,21 @@ public:
 
 class CMostManagerBase : public CMostManagerPart, public CMostListener {
 public:
-    CMostManagerBase();
+    CMostManagerBase(CHBMOSTManager &manager);
     virtual ~CMostManagerBase();
 };
 
 class CMostMainManager : public CMostManagerBase {
 public:
-    CMostMainManager();
+    CMostMainManager(CHBMOSTManager &manager);
     virtual ~CMostMainManager();
 };
 
 CMostMainManager::~CMostMainManager()
+{
+}
+
+CMostMainManager::CMostMainManager(CHBMOSTManager &manager)
+    : CMostManagerBase(manager)
 {
 }

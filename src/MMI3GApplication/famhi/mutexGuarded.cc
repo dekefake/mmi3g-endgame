@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
-/* asmtree-syms: _ZN9X09341720C1Ev=0x093416d0 _Znwj=0x0807e738 */
+/* asmtree-syms: _ZN18CGRouteSettingDataC1Ev=0x093416d0 _Znwj=0x0807e738 */
 int lockMutex(void *) __asm__("FUN_0804c770");
 int unlockMutex(void *) __asm__("FUN_0804bd28");
 struct MutexGuard {
@@ -121,15 +121,15 @@ void f09340f98(char **self)
     *(int *)(*self + 68) = *(int *)(*self + 72);
     *(int *)(*self + 72) = 0;
 }
-struct X09341720 {
-    X09341720();
+struct CGRouteSettingData {
+    CGRouteSettingData();
     char m[80];
 };
-void f09341720(X09341720 **self) __asm__("FUN_09341720");
-void f09341720(X09341720 **self)
+void f09341720(CGRouteSettingData **self) __asm__("FUN_09341720");
+void f09341720(CGRouteSettingData **self)
 {
     MutexGuard g(mtx09340f3c);
-    *self = new X09341720;
+    *self = new CGRouteSettingData;
 }
 void g09346e04(int, unsigned, char *) __asm__("FUN_08c861c4");
 void f09346e04(char *self, int a) __asm__("FUN_09346e04");

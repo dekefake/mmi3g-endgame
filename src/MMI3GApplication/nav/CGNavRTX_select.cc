@@ -208,3 +208,10 @@ void CGNavRTX::requestForward()
         onPosition(-1);
     }
 }
+
+void CGNavRTX::deselectAll()
+{
+    m_roadRanges.clear();
+    m_ranges.clear();
+    m_selectedLength = 0;
+}

@@ -3,6 +3,7 @@
 
 class SotVectorInfo {
 public:
+    SotVectorInfo();
     void update(const int *segment) __asm__("FUN_08f42f60");
     int isRestricted() const __asm__("FUN_08f3d144");
     int kind() const __asm__("FUN_08f3d154");

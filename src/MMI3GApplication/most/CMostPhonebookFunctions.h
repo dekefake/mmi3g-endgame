@@ -11,6 +11,7 @@ extern const CMostRange phonebookFunctionD00Item2Range __asm__("d_09d7d058");
 class CMostPhonebookFunction93 : public CMostPropertyCtl {
 public:
     CMostPhonebookFunction93();
+    ~CMostPhonebookFunction93();
     virtual void p0();
     virtual void c0();
 

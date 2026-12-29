@@ -8,6 +8,7 @@
 class CSpeechConnectState : public CMostPropertyCtl {
 public:
     CSpeechConnectState();
+    ~CSpeechConnectState();
     virtual void p0();
     virtual void c0();
 
@@ -20,6 +21,7 @@ private:
 class CSpeechDisconnectState : public CMostPropertyCtl {
 public:
     CSpeechDisconnectState();
+    ~CSpeechDisconnectState();
     virtual void p0();
     virtual void c0();
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c __udivsi3_i4=0x0804a33c _ZN11CSwdlTargetC1Ev=0x086df220 _ZN11CSwdlTargetC2Ev=0x086df27c _ZN11CSwdlTargetC1ERK12CASWDLStringiii=0x086df2d8 _ZTV11CSwdlTarget=0x095cdd18 _ZN15CSwdlFlashEventC1ERKS_=0x086eb6c4 _ZTV15CSwdlFlashEvent=0x095ceda8 _ZN12CSwdlSectorsC1ERKS_=0x080bbb08 _ZN15CSwdlDeviceLockC1EPv=0x086eb0e4 _ZN15CSwdlDeviceLockD1Ev=0x086eb108 _ZN11CFormatTextC1ERK9CHBStringiic=0x08c56fbc _ZN11CFormatTextD1Ev=0x08c57098 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c __udivsi3_i4=0x0804a33c _ZN11CSwdlTargetC1Ev=0x086df220 _ZN11CSwdlTargetC2Ev=0x086df27c _ZN11CSwdlTargetC1ERK12CASWDLStringiii=0x086df2d8 _ZTV11CSwdlTarget=0x095cdd18 _ZN15CSwdlFlashEventC1ERKS_=0x086eb6c4 _ZTV15CSwdlFlashEvent=0x095ceda8 _ZN12CSwdlSectorsC1ERKS_=0x080bbb08 _ZN15CSwdlDeviceLockC1EPv=0x086eb0e4 _ZN15CSwdlDeviceLockD1Ev=0x086eb108 _ZN11CFormatTextC1ERK9CHBStringiic=0x08c56fbc _ZN11CFormatTextD1Ev=0x08c57098 _ZN15CSwdlFlashEventD1Ev=0x086eb58c _ZN12CSwdlSectorsD1Ev=0x0804d504 */
 #include "CASWDLString.h"
 #include "libcImports.h"
 
@@ -40,6 +40,7 @@ CSwdlTarget::CSwdlTarget(const CASWDLString &name, int kind, int unit, int size)
 class CSwdlSectors {
 public:
     CSwdlSectors(const CSwdlSectors &sectors);
+    ~CSwdlSectors();
     int m_count;
     int m_capacity;
     int *m_data;
@@ -51,6 +52,7 @@ extern const char s_flashWorker[] __asm__("s_095cedf0");
 class CSwdlFlashEvent {
 public:
     CSwdlFlashEvent(const CSwdlFlashEvent &event);
+    ~CSwdlFlashEvent();
     virtual void run();
 
     int m_4;
@@ -207,4 +209,8 @@ void CSwdlFileTable::close(const void *entry)
     int index = m_files.find(name);
     if (index != -1)
         m_files.remove(index, index);
+}
+
+CSwdlFlashEvent::~CSwdlFlashEvent()
+{
 }

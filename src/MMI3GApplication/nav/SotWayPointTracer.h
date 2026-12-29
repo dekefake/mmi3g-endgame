@@ -76,6 +76,7 @@ private:
 
 class SotTimeSpan {
 public:
+    SotTimeSpan();
     void clear() __asm__("FUN_08f38140");
     void set(int first, int last) __asm__("FUN_08f38158");
     void begin(int time) __asm__("FUN_08f3816e");
@@ -127,6 +128,7 @@ private:
 
 class SotTrack {
 public:
+    SotTrack();
     void init(void *state) __asm__("FUN_08f38058");
     int load(const void *state) __asm__("FUN_08f3806c");
     void save(void *state) const __asm__("FUN_08f38084");
@@ -139,6 +141,8 @@ protected:
 class SotWayPointTracer : public SotTrack {
 public:
     enum { LengthLimit = 1, TimeLimit = 2 };
+
+    SotWayPointTracer();
 
     void init(SotTracerState *state) __asm__("FUN_08f36fc4");
     int load(const SotTracerState *state) __asm__("FUN_08f36dc4");

@@ -60,11 +60,13 @@ struct SotAcdListMemory {
     int m_isSorting;
 };
 
+class SotAcdCDConfig;
+
 class SotAcdList {
 public:
     enum { None = 0xffff, MaxEntries = SotAcdListMemory::MaxEntries, AlarmMargin = 600 };
 
-    explicit SotAcdList(int size);
+    explicit SotAcdList(const SotAcdCDConfig *config);
     void clear() __asm__("FUN_08f430d0");
     void init(SotAcdListMemory *memory) __asm__("FUN_08f43178");
     unsigned int count() const __asm__("FUN_08f3d014");
@@ -85,7 +87,7 @@ public:
 
 private:
     SotAcdListEntry *m_entries;
-    int m_size;
+    const SotAcdCDConfig *m_config;
     unsigned short m_count;
     unsigned short m_empty;
     unsigned short m_first;

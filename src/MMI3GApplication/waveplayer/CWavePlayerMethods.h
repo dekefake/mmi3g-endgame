@@ -8,7 +8,6 @@
 class CMostWordItem : public CMostItem {
 public:
     CMostWordItem(int value, const CMostRange &range);
-    ~CMostWordItem();
 };
 
 class CMostNotificationError {
@@ -58,6 +57,7 @@ extern const CMostRange voiceRange __asm__("d_09cdffd0");
 class CSrcActivityMethod : public CMostPropertyCtl {
 public:
     CSrcActivityMethod();
+    ~CSrcActivityMethod();
     virtual void p0();
     virtual void c0();
 

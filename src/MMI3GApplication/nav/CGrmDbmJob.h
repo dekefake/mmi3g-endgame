@@ -16,6 +16,7 @@ public:
     enum EState { Idle, Init, Running, Retry, Successful };
     enum { Pending = -2, StatusSuccessful = 4 };
 
+    CGrmDbmJob();
     virtual ~CGrmDbmJob();
     virtual void release();
     virtual int initJob();

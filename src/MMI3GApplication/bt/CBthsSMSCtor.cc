@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CBthsSMSBaseC2Ei=0x08fbcf4c _ZN15CBthsSMSTimeoutC1EP16CBthsSMSListener=0x08094968 _ZN14CBthsSMSConfigC1ERKS_=0x088303d0 _ZN14CBthsSMSConfigD1Ev=0x08830364 _ZN11CBthsSMSObjC2EPvRK14CBthsSMSConfig=0x0883080c _ZTV11CBthsSMSObj=0x0965f3ac */
+/* asmtree-syms: _ZN12CBthsSMSBaseC2Ei=0x08fbcf4c _ZN15CBthsSMSTimeoutC1EP16CBthsSMSListener=0x08094968 _ZN14CBthsSMSConfigC1ERKS_=0x088303d0 _ZN14CBthsSMSConfigD1Ev=0x08830364 _ZN11CBthsSMSObjC2EPvRK14CBthsSMSConfig=0x0883080c _ZTV11CBthsSMSObj=0x0965f3ac _ZN11CBthsSMSObjD1Ev=0x0882fcf8 _ZN12CBthsSMSBaseD2Ev=0x08fbce74 */
 #include "CHBString.h"
 
 class CBthsSMSBase {
 public:
     CBthsSMSBase(int a);
+    ~CBthsSMSBase();
     virtual void b0();
 };
 
@@ -33,6 +34,7 @@ struct CBthsSMSConfig {
 class CBthsSMSObj : public CBthsSMSBase, public CBthsSMSListener {
 public:
     CBthsSMSObj(void *hmi, const CBthsSMSConfig &config);
+    ~CBthsSMSObj();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -154,4 +156,8 @@ CBthsSMSObj::CBthsSMSObj(void *hmi, const CBthsSMSConfig &config)
     m_timeout = new CBthsSMSTimeout(this);
     if (config.m_name.length() != 0)
         apply(config);
+}
+
+CBthsSMSObj::~CBthsSMSObj()
+{
 }

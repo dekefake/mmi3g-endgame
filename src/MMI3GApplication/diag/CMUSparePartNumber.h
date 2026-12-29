@@ -129,6 +129,7 @@ private:
 class CReaderPointer {
 public:
     CReaderPointer(CMUSparePartNumberFileReader *reader);
+    ~CReaderPointer();
     CMUSparePartNumberFileReader *get() const __asm__("FUN_089545e4");
 
 private:
@@ -143,6 +144,7 @@ public:
 class CDiagResponsePointer {
 public:
     CDiagResponsePointer(CDiagResponse *response);
+    ~CDiagResponsePointer();
     CDiagResponse &operator*() const __asm__("FUN_08943f58");
 
 private:
@@ -163,11 +165,13 @@ private:
 class CSparePartNumberListener {
 public:
     CSparePartNumberListener();
+    ~CSparePartNumberListener();
 };
 
 class CSparePartNumbers {
 public:
     CSparePartNumbers();
+    ~CSparePartNumbers();
 
 protected:
     CHBString m_hardwareNumber;

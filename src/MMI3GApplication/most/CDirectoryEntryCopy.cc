@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CDirectoryEntryC1ERKS_=0x087220d8 _ZN9CHBBufferC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN7CFieldAC1Ev=0x08073e7c */
+/* asmtree-syms: _ZN15CDirectoryEntryC1ERKS_=0x087220d8 _ZN9CHBBufferC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN7CFieldAC1Ev=0x08073e7c _ZN15CDirectoryEntryC1Ev=0x08721e8c */
 
 extern char *const emptyString __asm__("d_09a31390");
 
@@ -50,6 +50,7 @@ private:
 
 class CDirectoryEntry {
 public:
+    CDirectoryEntry();
     CDirectoryEntry(const CDirectoryEntry &other);
 
 private:
@@ -82,4 +83,8 @@ private:
 CDirectoryEntry::CDirectoryEntry(const CDirectoryEntry &other)
 {
     *this = other;
+}
+
+CDirectoryEntry::CDirectoryEntry()
+{
 }

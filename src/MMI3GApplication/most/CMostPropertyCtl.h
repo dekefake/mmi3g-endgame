@@ -8,6 +8,7 @@ extern const CMostRange byteRange __asm__("d_09a6ba18");
 
 class CMostItem {
 public:
+    ~CMostItem();
     void reset() __asm__("FUN_0809e5c4");
 
     int m_0[6];
@@ -16,7 +17,6 @@ public:
 class CMostSource : public CMostItem {
 public:
     CMostSource(int value, const CMostRange &range);
-    ~CMostSource();
 };
 
 class CMostStringItem {
