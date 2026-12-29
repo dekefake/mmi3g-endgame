@@ -27,3 +27,17 @@ void CTmcGuardHandler::doUpdate(int value)
 {
     m_value = value;
 }
+
+class CTmcMessage {
+public:
+    CTmcMessage *add() __asm__("FUN_080f8278");
+
+    int m_0;
+    int m_count;
+};
+
+CTmcMessage *CTmcMessage::add()
+{
+    ++m_count;
+    return this;
+}
