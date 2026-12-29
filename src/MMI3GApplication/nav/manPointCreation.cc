@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-regmove -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN9CManPointC1ERK9SNavPointii=0x08295be4 _ZN12CRouteOptionC1Ev=0x0829b108 _ZN12CRouteOptionD1Ev=0x0829b0ec */
 #include "CRGRouteList.h"
 
