@@ -64,6 +64,19 @@
 8073ced8 BN_init
 8073cee8 BN_usub_in_place
 8073d060 BN_rshift
+8073d400 BN_div
+8073e904 BN_is_bit_set
+8073e93c bn_comb_index
+8073e9c4 BN_sqr
+8073eb28 BN_mod_sqr
+8073ef00 BN_mul
+8073f140 BN_clear
+8073f1b8 BN_set_bit
+8073f264 BN_reciprocal
+8073f3a0 BN_sub_word
+8073f560 BN_add_word
+8073f694 BN_div_recp
+8073fae8 BN_mod_mul_reciprocal
 80746d44 fn_80746d44
 8074ddec fn_8074ddec
 80759ca0 wma_version
@@ -877,6 +890,7 @@
 8081d1f0 SIO_ATTRS
 8081d240 var_8081d240
 8081d2d0 SEM_ATTRS
+80859750 comb_weights
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
