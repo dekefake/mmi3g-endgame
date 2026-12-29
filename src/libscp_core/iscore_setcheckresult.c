@@ -24,7 +24,7 @@ typedef struct ISCoreSc {
 } ISCoreSc;
 
 int CDispatcher_SendError2Router(void *d, const char *text);
-int StarRec_PAL_TimerStop(void *timer);
+int StarRec_PAL_TimerStop(void *timer, int id);
 int sNameListA_Find(void *list, const char *name, ScElem **out);
 int sISCore_SetMode(ISCoreSc *c, const char *name, unsigned int result);
 int sISCore_Finish(ISCoreSc *c);
@@ -62,9 +62,8 @@ int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result)
             elem->result = result;
             sISCore_SetMode(cc, n, result);
             if (--p->pending == 0) {
-                register int on __asm__ ("r5") = p->timerOn;
-                if (on > 0) {
-                    if (StarRec_PAL_TimerStop(p->timer) != 0) {
+                if (p->timerOn > 0) {
+                    if (StarRec_PAL_TimerStop(p->timer, p->timerOn) != 0) {
                         ret = 7;
                         CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): StarRec_PAL_TimerStop().");
                     } else {
