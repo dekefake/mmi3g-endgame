@@ -2106,7 +2106,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   virtual (`n22`), `new[]` plus `memset` init (`n23`, `-fno-optimize-sibling-calls`), flag setters and getter +
   vcall shapes (`n25`, `n27`-`n29`), a 20-byte guard local destroyed on both return paths (`n30`).
 
-## Round mmi-ctorexpr (branch-free constructors and destructors over the whole binary, `ctorexpr/`)
+## Round mmi-ctorexpr (branch-free constructors and destructors over the whole binary; since rewritten as classes)
 
 - Matched (790): `tools/genctorexpr.py` run on every still-asm function with a call, in 10 parallel chunks
   (`<seg0> <out.cc> addr...`, 40k candidates in under a minute). Among them the 37 view constructors of 94
