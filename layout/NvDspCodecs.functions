@@ -103,8 +103,10 @@
 8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
 8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
-807a2820 158 src/NvDspCodecs/dts/dts_bitstream.c .text:_dts_read_trailer -o2 --symdebug:none -mt -mh
-807a3874 cc src/NvDspCodecs/dts/dts_bitstream.c .text:_dts_read_info -o2 --symdebug:none -mt -mh
+807a2820 158 src/NvDspCodecs/dts/dts_bitstream.c .text=_dts_read_trailer -o2 --symdebug:none -mt -mh
+807a2978 efc src/NvDspCodecs/dts/dts_bitstream.c .gap=_dts_read_subframe -o2 --symdebug:none -mt -mh
+807a3874 cc src/NvDspCodecs/dts/dts_bitstream.c .text=_dts_read_info -o2 --symdebug:none -mt -mh
+807a3940 a48 src/NvDspCodecs/dts/dts_bitstream.c .gap=_dts_read_header -o2 --symdebug:none -mt -mh
 807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
 807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
 807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
@@ -156,6 +158,9 @@
 807b8bb4 104 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_free
 807b8cb8 20 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_encode
 807b8d50 58 src/NvDspCodecs/monitor/test_encoder.c .text:_testenc_random_size
+807b93c0 50c src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_synthesis -o2 --symdebug:none -mt -mh
+807b98cc 480 src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_synthesis_init -o2 --symdebug:none -mt -mh
+807b9d4c 85c src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_output -o2 --symdebug:none -mt -mh
 807ba5c0 11bc src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .text
 807bb780 194 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_init
 807bb914 6c src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_exit
