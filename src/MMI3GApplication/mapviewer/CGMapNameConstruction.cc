@@ -1,0 +1,17 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZTV9CGMapName=0x09a00e84 _ZN9CGMapNameD2Ev=0x0929fb34 */
+
+#pragma interface
+
+class CGMapName {
+public:
+    virtual ~CGMapName();
+
+private:
+    int m_4;
+};
+
+CGMapName::~CGMapName()
+{
+    m_4 = 0;
+}

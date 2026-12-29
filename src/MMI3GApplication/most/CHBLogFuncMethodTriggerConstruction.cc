@@ -1,0 +1,30 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZTV23CHBLogFuncMethodTrigger=0x09803c04 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN16CHBLogFuncMethodD2Ev=0x08c68e9c _ZN23CHBLogFuncMethodTriggerD2Ev=0x08c66190 */
+
+#pragma interface
+
+class CHBLogFuncMethod {
+public:
+    virtual ~CHBLogFuncMethod();
+
+    int m_4[107];
+};
+
+class CHBParaTag {
+public:
+    ~CHBParaTag();
+
+    int m_0;
+};
+
+class CHBLogFuncMethodTrigger : public CHBLogFuncMethod {
+public:
+    virtual ~CHBLogFuncMethodTrigger();
+
+private:
+    CHBParaTag m_432;
+};
+
+CHBLogFuncMethodTrigger::~CHBLogFuncMethodTrigger()
+{
+}
