@@ -183,7 +183,9 @@
 8074a710 29c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ec_key_from_words -o2 --symdebug:none
 8074a9ac 4a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074a9ac -o2 --symdebug:none
 8074ae54 2c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_sign_with_key -o2 --symdebug:none
-8074b114 398 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074b114 -o2 --symdebug:none
+8074b114 1b0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074b114 -o2 --symdebug:none
+8074b2c4 1a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_init_ctx_pool -o2 --symdebug:none
+8074b46c 40 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_RECP_CTX_set -o2 --symdebug:none
 8074b4ac 59c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_gap_8074b4ac -o2 --symdebug:none
 8074ba48 30 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_state_save -o2 --symdebug:none
 8074ba78 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_64 -o2 --symdebug:none

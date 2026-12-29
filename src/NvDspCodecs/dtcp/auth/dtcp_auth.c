@@ -202,8 +202,101 @@ int fn_8074e8c0(unsigned int handle, const Config *config)
     return ret;
 }
 
-void fn_8074ea68(void)
+int fn_8074ea68(unsigned int handle, const Callbacks *callbacks, int value, int mode)
 {
+    int i;
+
+    if (handle >= HANDLES) return 0;
+    if (mode != 1 && mode != 2) {
+        var_807fc418[handle] = 0;
+        return 0;
+    }
+    var_807fe3a8[handle] = 1;
+    if (mode == 2) var_807fe3a8[handle] = value;
+    var_807fe3d0[handle] = 0;
+    var_807fe3b8[handle] = 0;
+    send_functions[handle] = 0;
+    event_functions[handle] = 0;
+    var_807fe3c0[handle] = 0;
+    var_807fd3e8[handle] = 0;
+    var_807fdd40[handle] = 0;
+    var_807fdd38[handle] = 0;
+    var_807fdd28[handle] = 0;
+    var_807fdd20[handle] = 0;
+    var_807fc418[handle] = mode;
+    send_functions[handle] = callbacks->send;
+    var_80814de0[handle] = callbacks->queue;
+    var_807fe3b8[handle] = callbacks->start_timer;
+    var_807fe3c0[handle] = callbacks->stop_timer;
+    event_functions[handle] = callbacks->event;
+    var_807fe3d0[handle] = callbacks->unknown_14;
+    if (0 == callbacks->send || 0 == callbacks->queue || 0 == callbacks->start_timer || 0 == callbacks->stop_timer || 0 == callbacks->event || 0 == callbacks->unknown_14) return 0;
+    for (i = 0; i < SESSIONS; i++) {
+        sessions[handle][i].unknown_10c = 1;
+        sessions[handle][i].id = 0;
+        sessions[handle][i].timer_0 = 0;
+        sessions[handle][i].timer_1 = 0;
+        sessions[handle][i].timer_2 = 0;
+        sessions[handle][i].timer_3 = 0;
+        if (var_807fc418[handle] == 2) sessions[handle][i].unknown_1d8 = -1;
+    }
+    var_807fd3f0[handle] = 0;
+    var_807fe1b0[handle].unknown_0 = 0;
+    if (var_807fc418[handle] == 1) {
+        var_807fbd88[handle][1][2] = (Handler)fn_8073de40;
+        var_807fbd88[handle][1][13] = (Handler)fn_8073bef8;
+        var_807fbd88[handle][2][0] = (Handler)fn_8073dd38;
+        var_807fbd88[handle][2][2] = (Handler)fn_8073de40;
+        var_807fbd88[handle][4][3] = (Handler)fn_80741a40;
+        var_807fbd88[handle][4][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][4][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][6][5] = (Handler)fn_8073c220;
+        var_807fbd88[handle][6][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][6][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][7][4] = (Handler)fn_8074400c;
+        var_807fbd88[handle][7][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][9][7] = (Handler)fn_807445e0;
+        var_807fbd88[handle][9][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][9][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][11][11] = (Handler)fn_807452c8;
+        var_807fbd88[handle][11][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][11][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][12][10] = (Handler)fn_80744cec;
+        var_807fbd88[handle][12][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][13][8] = (Handler)fn_80745510;
+        var_807fbd88[handle][13][10] = (Handler)fn_80744cec;
+        var_807fbd88[handle][13][11] = (Handler)fn_807452c8;
+    } else {
+        var_807fbd88[handle][1][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][1][13] = (Handler)fn_80745570;
+        var_807fbd88[handle][3][1] = (Handler)fn_80745d74;
+        var_807fbd88[handle][3][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][3][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][4][3] = (Handler)fn_8073b708;
+        var_807fbd88[handle][4][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][4][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][5][0] = (Handler)fn_80745f18;
+        var_807fbd88[handle][5][2] = (Handler)fn_80746000;
+        var_807fbd88[handle][5][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][6][5] = (Handler)fn_8073b628;
+        var_807fbd88[handle][6][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][6][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][7][4] = (Handler)fn_80746578;
+        var_807fbd88[handle][7][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][8][6] = (Handler)fn_807468e0;
+        var_807fbd88[handle][8][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][10][9] = (Handler)fn_80746ea4;
+        var_807fbd88[handle][10][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][10][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][11][11] = (Handler)fn_807452c8;
+        var_807fbd88[handle][11][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][11][14] = (Handler)fn_80745570;
+        var_807fbd88[handle][12][10] = (Handler)fn_80744cec;
+        var_807fbd88[handle][12][12] = (Handler)fn_8074583c;
+        var_807fbd88[handle][13][10] = (Handler)fn_80744cec;
+        var_807fbd88[handle][13][12] = (Handler)fn_8074583c;
+    }
+    return 1;
 }
 
 int set_device_certificate(unsigned int handle, const void *a, const void *b, const void *c, const void *d, const BN_ULONG *key)

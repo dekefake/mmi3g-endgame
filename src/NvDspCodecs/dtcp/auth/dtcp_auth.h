@@ -44,7 +44,31 @@ extern Words5 random_state[HANDLES];
 
 extern int var_807fe3a8[HANDLES];
 extern void (*var_807fe3d0[HANDLES])(void);
-extern int (*const var_807fbd88[HANDLES][14][15])(unsigned int handle, Session *session, Received *received);
+typedef int (*Handler)(unsigned int handle, Session *session, const Received *received);
+
+typedef struct {
+    void (*send)(unsigned int handle, Message *message);
+    QueueCallback queue;
+    int (*start_timer)(unsigned int handle, int time, int timer);
+    int (*stop_timer)(unsigned int handle, int timer);
+    void (*event)(unsigned int handle, int event, int id, int value);
+    void (*unknown_14)(void);
+} Callbacks;
+
+#define STATES 14
+#define EVENTS 15
+
+extern Handler var_807fbd88[HANDLES][STATES][EVENTS];
+extern int var_807fdd20[HANDLES];
+extern BN_ULONG bn_storage[HANDLES][BN_CTX_POOL][BN_CTX_NUM][16];
+extern int var_80814688[40];
+extern int var_80814728[4];
+extern int var_80814738[128];
+extern int var_80814a38[64];
+extern int var_80814b38[64];
+extern int var_80814cb8[8];
+extern int var_80814db0[2];
+extern int var_80814db8[2];
 
 extern int fn_8073e5e0(unsigned int handle, const DeviceId *id, int *found);
 extern Session *fn_8074758c(unsigned int handle, int id);

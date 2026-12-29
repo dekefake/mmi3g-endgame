@@ -229,6 +229,45 @@ int ecdsa_sign_with_key(unsigned int handle, BN_ULONG *signature, const unsigned
 
 void fn_8074b114(void)
 {
+    memset(private_keys, 0, 16);
+    memset(var_80814688, 0, 160);
+    memset(var_80814728, 0, 16);
+    memset(var_80814738, 0, 512);
+    memset(slot_data, 0, 256);
+    memset(var_80814a38, 0, 256);
+    memset(var_80814b38, 0, 256);
+    memset(slot_numbers, 0, 128);
+    memset(var_80814cb8, 0, 32);
+    memset(slots, 0, 64);
+    memset((void *)var_80814d18, 0, 96);
+    memset((void *)var_80814d78, 0, 8);
+    memset(random_state, 0, 40);
+    memset(curve_orders, 0, 8);
+    memset(var_80814db0, 0, 8);
+    memset(var_80814db8, 0, 8);
+}
+
+void init_ctx_pool(unsigned int handle)
+{
+    int i, j;
+
+    memset(bn_storage[handle], 0, sizeof(bn_storage[handle]));
+    memset(ctx_pool[handle], 0, sizeof(ctx_pool[handle]));
+    for (i = 0; i < BN_CTX_POOL; i++) {
+        ctx_pool[handle][i].flags = BN_CTX_FREE;
+        for (j = 0; j < BN_CTX_NUM; j++) {
+            ctx_pool[handle][i].bn[j].d = bn_storage[handle][i][j];
+            ctx_pool[handle][i].bn[j].dmax = 16;
+        }
+    }
+}
+
+void BN_RECP_CTX_set(BN_RECP_CTX *recp, const BIGNUM *d)
+{
+    BN_copy(&recp->N, d);
+    bn_reset(&recp->Nr);
+    recp->num_bits = BN_num_bits(d);
+    recp->shift = 0;
 }
 
 void gap_8074b4ac(void)
