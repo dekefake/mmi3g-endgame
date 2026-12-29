@@ -15,18 +15,20 @@ long bt_nameState __asm__("d_083b69e0") = 0;
 int bt_stepName(int id)
 {
     struct bt_name_event ev;
-    long *sp = &bt_nameState;
+    long *sp;
+    int rc;
 
     StarRec_PAL_memset(&ev, 0, sizeof ev);
-    __asm__ volatile ("" : : "r" (sp));
+    sp = &bt_nameState;
     switch (*sp) {
     case 0:
-        if (bt_hciCommand(bt_entries[id].mode, bt_entries[id].b48, bt_entries[id].name, bt_entries[id].b70) == 0) {
+        rc = bt_hciCommand(bt_entries[id].mode, bt_entries[id].b48, bt_entries[id].name, bt_entries[id].b70);
+        if (rc == 0) {
             bt_entries[id].f8 = 0;
             *sp = 1;
         } else {
-            ev.type = 22;
             *sp = 0;
+            ev.type = 22;
             bt_entries[id].callback(&ev, bt_entries[id].ctx);
             bt_resetEntry(id);
         }

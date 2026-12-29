@@ -146,7 +146,8 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
                 s->cli.f12 = cli->f16;
                 s->cli.u.len = cli->u.len;
             }
-            if (smlc_SetCred(&s->cli) != 0) {
+            ret = smlc_SetCred(&s->cli);
+            if (ret != 0) {
                 ret = 1;
                 goto out;
             }
@@ -157,7 +158,8 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
                 s->srv.nonce = srv->u.n.nonce;
                 s->srv.len = srv->u.n.len;
             }
-            if (smlc_SetAuthResp(&s->srv) != 0) {
+            ret = smlc_SetAuthResp(&s->srv);
+            if (ret != 0) {
                 ret = 1;
                 goto out;
             }
@@ -167,6 +169,5 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
 out:
     if (ret != 0)
         smlc_Suspend();
-    __asm__ volatile ("" : : "X" (ret));
     return ret;
 }

@@ -56,8 +56,8 @@ int bt_stepRun(int id)
         if (bt_stepSend(bt_stepCur, data, len) == 5) {
             ev.type = 7;
             bt_entries[id].f8 = 0;
-            ret = 2;
             bt_entries[id].callback(&ev, bt_entries[id].ctx);
+            ret = 2;
             bt_step = 0;
             bt_resetEntry(id);
             break;
@@ -79,9 +79,8 @@ int bt_stepRun(int id)
     }
     if (fail) {
         ev.type = 6;
-        __asm__ volatile ("" : : "r" (ret));
-        ret = 2;
         bt_entries[id].callback(&ev, bt_entries[id].ctx);
+        ret = 2;
         bt_resetEntry(id);
         bt_step = 0;
         bt_stepList = 0;

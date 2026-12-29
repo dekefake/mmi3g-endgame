@@ -37,14 +37,13 @@ int bt_secModeSet(void *cb, unsigned char mode, void *arg)
     op->busy = 14;
     op->arg = arg;
     op->mode = mode;
-    bt_hciTmrA.f30 = cb;
     g = &bt_glob;
+    bt_hciTmrA.f30 = cb;
     if (mode == 4)
         g->f20d8 = 1;
     else
         g->f20d8 = 3;
     dl_append(&bt_hq1, &op->dl);
-    __asm__ volatile ("" : : "r" (mode));
     bt_hciKick();
     return 2;
 }

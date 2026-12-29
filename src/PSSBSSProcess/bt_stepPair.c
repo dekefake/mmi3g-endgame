@@ -16,8 +16,8 @@ int bt_pairState __asm__("d_083b69c4") = 0;
 int bt_stepPair(int id)
 {
     struct bt_step_event ev;
-    int ret = 1;
     int r;
+    int ret = 1;
 
     StarRec_PAL_memset(&ev, 0, sizeof ev);
     switch (bt_pairState) {
@@ -35,8 +35,8 @@ int bt_stepPair(int id)
             ev.f8 = bt_entries[id].f48;
             ev.mode = bt_entries[id].mode;
             bt_entries[id].f8 = 0;
-            ret = 2;
             bt_entries[id].callback(&ev, bt_entries[id].ctx);
+            ret = 2;
             bt_resetEntry(id);
             bt_pairState = r;
         } else
@@ -54,13 +54,12 @@ int bt_stepPair(int id)
             break;
         default:
             bt_pairState = 0;
-            __asm__ ("" : : "r" (ret), "r" (id));
         }
         ev.f8 = bt_entries[id].f48;
         ev.mode = bt_entries[id].mode;
         bt_entries[id].f8 = 0;
-        ret = 2;
         bt_entries[id].callback(&ev, bt_entries[id].ctx);
+        ret = 2;
         bt_resetEntry(id);
         bt_pairState = 0;
         break;
