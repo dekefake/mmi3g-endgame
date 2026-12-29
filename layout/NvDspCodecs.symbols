@@ -1131,6 +1131,8 @@
 808eeb80 h264mp_ref_list_reordering
 808ef108 h264mp_dec_ref_pic_marking
 808ef4a0 h264mp_slice_b
+808effa0 h264mp_pred_weight_table
+808f02e0 h264mp_show_bits
 808f037c h264mp_read_bits
 808f0484 h264mp_read_bit
 808f0518 h264mp_skip_bits
@@ -1165,8 +1167,10 @@
 80902058 h264mp_sei_pic_timing
 809021b8 h264mp_sei_payload
 809022a8 h264mp_parse_sei
+809024a0 h264mp_ceil_log2
 80902560 h264mp_parse_hrd
 80902768 h264mp_parse_vui
+80902d00 h264mp_byte_aligned
 809086e0 h264mp_ipcm_mb
 80908d20 h264mp_bufapi_num_alloc
 80908d28 h264mp_bufapi_init
@@ -1202,6 +1206,7 @@
 809275d0 h264bp_bufapi_version
 80927664 h264bp_bufapi_control
 80927bd8 h264bp_bufapi_alloc
+809284c0 h264bp_byte_aligned
 809288e0 h264bp_parse_aud
 8092897c h264bp_parse_sps
 8092942c h264bp_parse_pps
@@ -1407,6 +1412,7 @@
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block
 8099c080 h264mp_cavlc_intra_4x4_modes
+8099c120 h264bp_show_bits
 8099c1d8 h264bp_read_bits
 8099c2e0 h264bp_read_bit
 8099c370 h264bp_skip_bits
