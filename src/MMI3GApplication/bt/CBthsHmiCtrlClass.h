@@ -57,7 +57,7 @@ public:
     virtual int respMPYReplace(int result, int userData);
     virtual int respMPYConference(int result, int userData);
     virtual int respReadOperatorList(const SApiOperator *list, int count, int result, int userData);
-    virtual int respSmsReadStorages(int count, const SApiSmsStorage *storages, int result, int userData); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual int respSmsReadStorages(int count, const SApiSmsStorage *storages, int result, int userData); virtual void v53(); virtual void v54(); virtual int v55(int a, int b, int c, int d);
     virtual int eventHandsFreeMode(int mode);
     virtual int eventMicMuteState(int state);
     virtual int eventRegisterState(int state);
@@ -72,12 +72,12 @@ public:
     virtual int respSmsRead(const void *data, int count, int index, int status, int result, int userData);
     virtual void v74(); virtual int respSmsReadList(int storage, int count, const CBthsIntList &indices, const CBthsStringList &numbers, const CBthsStringList &texts, const SSmsStatusList &states, int result, int userData); virtual int eventSmsReceived(int index, int storage); virtual void v77();
     virtual int eventSmsDeleted(int storage, int count, const CBthsIntList &indices); virtual void v79(); virtual int eventSmsChanged(int storage, int count, const CBthsIntList &indices, const CBthsStringList &numbers, const CBthsStringList &texts, const SSmsStatusList &states); virtual int v81(int a, int b, int c);
-    virtual void v82(); virtual int respSmsSend(int index, int result, int userData); virtual void v84(); virtual void v85();
-    virtual void v86(); virtual void v87();
+    virtual int v82(int a, int b, int c); virtual int respSmsSend(int index, int result, int userData); virtual int v84(int a, int b, int c); virtual int v85(int a);
+    virtual int v86(CHBString s, int a, int b, int c); virtual int v87(CHBString s, int a);
     virtual int respSmsDelete(int result, int userData);
-    virtual void v89(); virtual void v90();
+    virtual int v89(int a, int b, int c); virtual int v90(int a, int b, int c, int d, int e);
     virtual int respSmsStatus(int result, int userData);
-    virtual void v92();
+    virtual int v92(int a, int b);
     virtual int respServiceCode(int result, int userData);
     virtual int respChangeUnlockCode(int result, int userData);
     virtual int respFacilityLock(const SApiFacilityLock *locks, int count, int result, int userData);
@@ -88,8 +88,8 @@ public:
     virtual int respCallWaiting(int result, int userData);
     virtual int eventCallWaiting(const SApiServiceState *states, int count); virtual int eventServiceData(int state, const CHBString *text);
     virtual int respCLIR(int service, int mode, int result, int userData);
-    virtual int eventCLIR(int state, int networkState); virtual void v105(); virtual void v106(); virtual void v107();
-    virtual int v108(int a, int b, int c); virtual void v109(); virtual void v110(); virtual void v111();
+    virtual int eventCLIR(int state, int networkState); virtual int v105(const void *p, int a, int b, int c); virtual void v106(); virtual void v107();
+    virtual int v108(int a, int b, int c); virtual int v109(int a, int b, int c, int d, int e, int f, int g); virtual void v110(); virtual void v111();
     virtual void v112(); virtual void v113(); virtual void v114();
     virtual int respPbkReadEntry(int book, int identifier, const void *entries, int count, int result, int userData);
     virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();

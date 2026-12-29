@@ -1,81 +1,40 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
-
-int name08825314(int o) __asm__("FUN_08825314");
+#include "CBthsHmiCtrlClass.h"
 
 extern const CHBTraceInfo trace88336ec __asm__("d_09cfd190");
 extern const char mA[] __asm__("s_0966176c");
 extern const char mB[] __asm__("s_09661790");
 extern const char mC[] __asm__("s_096617bc");
 
-typedef int (*Fn4)(char *, int, int, int);
+class CBthsSms33C : public CBthsSms {
+public:
+    void reply088336ec(const int *a) __asm__("FUN_088336ec");
+};
 
-void reply088336ec(char *self, int *a) __asm__("FUN_088336ec");
-void reply088336ec(char * const self, int * const a)
+void CBthsSms33C::reply088336ec(const int *a)
 {
     CHBTrace t(&trace88336ec);
     if (t.isEnabled(64))
-        t.debug(mA, name08825314(*(int *)(self + 64 + 12)));
+        t.debug(mA, m_ctrl->bthsId());
     switch (*a) {
-    case 0: {
-        char *sub = self + 64;
-        char *h = *(char **)(sub + 12);
-        int k = 0x134;
-        char *h0 = h;
-        char *pr = *(char **)(h0 + k);
-        if (pr) {
-            register char *vt __asm__("r0") = *(char **)pr;
-            k += 16;
-            Fn4 fn = (Fn4)*(int *)(vt + k);
-            char *q = self + 124;
-            register int g __asm__("r1") = 0x588;
-            char *h1 = h;
-            fn(pr, *(int *)(q + 12), 1, *(int *)(h1 + g));
-        }
+    case 0:
+        if (m_ctrl->m_access.api())
+            m_ctrl->m_access.api()->v81(m_7c[3], 1, m_ctrl->m_request.m_userData);
         break;
-    }
-    case 6: {
+    case 6:
         if (t.isEnabled(64))
-            t.debug(mB, name08825314(*(int *)(self + 64 + 12)));
-        char *sub = self + 64;
-        char *h = *(char **)(sub + 12);
-        int k = 0x134;
-        char *h0 = h;
-        char *pr = *(char **)(h0 + k);
-        if (pr) {
-            register char *vt __asm__("r0") = *(char **)pr;
-            k += 16;
-            Fn4 fn = (Fn4)*(int *)(vt + k);
-            char *q = self + 124;
-            register int g __asm__("r1") = 0x588;
-            char *h1 = h;
-            fn(pr, *(int *)(q + 12), 10, *(int *)(h1 + g));
-        }
+            t.debug(mB, m_ctrl->bthsId());
+        if (m_ctrl->m_access.api())
+            m_ctrl->m_access.api()->v81(m_7c[3], 10, m_ctrl->m_request.m_userData);
         break;
-    }
-    default: {
+    default:
         if (t.isEnabled(64))
-            t.debug(mC, name08825314(*(int *)(self + 64 + 12)), *a);
-        char *sub = self + 64;
-        char *h = *(char **)(sub + 12);
-        int k = 0x134;
-        char *h0 = h;
-        char *pr = *(char **)(h0 + k);
-        if (pr) {
-            register char *vt __asm__("r0") = *(char **)pr;
-            k += 16;
-            Fn4 fn = (Fn4)*(int *)(vt + k);
-            char *q = self + 124;
-            register int g __asm__("r1") = 0x588;
-            char *h1 = h;
-            fn(pr, *(int *)(q + 12), 9, *(int *)(h1 + g));
-        }
+            t.debug(mC, m_ctrl->bthsId(), *a);
+        if (m_ctrl->m_access.api())
+            m_ctrl->m_access.api()->v81(m_7c[3], 9, m_ctrl->m_request.m_userData);
         break;
     }
-    }
-    char *sub = self + 64;
-    char *g = *(char **)(sub + 12) + 0x57c;
-    *(int *)(g + 12) = 0;
-    *(int *)(g + 16) = -1;
+    m_ctrl->endRequest();
 }
