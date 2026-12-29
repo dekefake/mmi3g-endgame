@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse --param max-cse-path-length=3 */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include <stdarg.h>
 
 int StarRec_PAL_strlen(const char *s);

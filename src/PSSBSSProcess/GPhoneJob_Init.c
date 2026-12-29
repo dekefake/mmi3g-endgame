@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-optimize-sibling-calls -fno-defer-pop */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneJob {
     void *list;
     int state;

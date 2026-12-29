@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int CSet_UTF8_Decode(const char **p, unsigned int *cp);
 
 char *StarRec_UTF8_strncpy(char *dst, const char *src, unsigned int n)

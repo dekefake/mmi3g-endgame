@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include <pthread.h>
 #include <signal.h>
 #include <stdlib.h>
