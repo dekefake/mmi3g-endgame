@@ -1027,19 +1027,14 @@ Parked:
   data struct at +56, `send(m)`; a `short` parameter read from its frame slot after the call and one forwarded from a
   register are `const short a` both), `audio/proxyRequestAssign.cc` (`0906b8c0 0906b934 0906b9a8`, as `reqAV20A.cc` with
   the stack argument `const void *const`), `hb/CSPHMapViewerStubResponses.cc` and `hb/CSPHTmcStubResponses.cc` (`09062c5c 0906b1ac 0906b26c 0906b32c`),
-  `audio/assignOps.cc` (`09061b94 09061c0c`: `if (&o != this)`; `09063320 0906b168`: copy and swap) and
-  `audio/proxyCtorNosib.cc` (`09060984 09069560`: `CHBProxy(a, b, n, info(), &m_x, ...)`; the `add #12,r15` ahead of the
-  vptr store needs a member with an inline empty constructor).
+  `audio/assignOps.cc` (`09061b94 09061c0c`: `if (&o != this)`; `09063320 0906b168`: copy and swap).
 - `audio/recordCopy.cc` (`09061ae4 09063204 090618a8`: assignment, copy constructor and equality of one record): the
   words at +4/+8 are one `long long` member (copied load, load, store, load, store, store; compared as a pair).
   `audio/listCopyCtor.cc` (`09062f48 09063288 09063404`) instantiates `CHBList<T>(const CHBList &)` as
   `misc27/MiscAV27D.cc` does.
-- CHBProxy-style constructors: `tools/genproxyctor.py` (now also with a member that has an inline empty constructor,
-  which gives the `add #12,r15` ahead of the vptr store; `hb/proxyCtorEmptyMember.cc`, 28);
-  `C<Interface>ProxyConstructor.cc` (119) hold the constructors with attribute members and their factories. The
-  interface name of a proxy is the string its getter passes to `hbGetProxy` with the factory; `0906b7f8` by hand in
-  `audio/proxyCtorVptrMembers.cc`. `081ce800 081da7b4 08f5fbd8 09030758` (member constructors with constant arguments, a vptr member and a
-  2-aligned member at +166) by hand in `hb/proxyCtorArgMembers.cc`. Left: about 30 the parser rejects.
+- Proxy constructors: `C<Interface>ProxyConstructor.cc` holds the constructor with its attribute members and the
+  factory. The interface name is the string the proxy's getter passes to `hbGetProxy` together with the factory.
+  Members with an inline constructor (`CHBString`) are vptr stores, the others constructor calls after the base call.
 - `tools/genstubrequest.py` (`hb/stubRequestInst.cc`, 47): the stubs' request handlers with up to four requests,
   `CHBStubClient client(msg.m_id, 0, msg.sender()); if (msg.m_kind == 0x100) { switch (msg.m_id) { case 0: v5(msg data
   fields); break; ... } m_busy = 0; }`, a single request as `if (msg.m_id == 0)`, an arm guarded by
