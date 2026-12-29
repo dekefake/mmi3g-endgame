@@ -43,10 +43,8 @@ int loadRanges(int, CDiagBuffer *data)
             while (at < size) {
                 if ((short)(size - at) > 10) {
                     const unsigned char *entry = bytes + at;
-                    __asm__("" : "+r"(entry));
                     unsigned char high = *entry;
                     const unsigned char *second = entry;
-                    __asm__("" : "+r"(second), "+r"(entry));
                     entry += 6;
                     unsigned length = *entry;
                     unsigned id = *++second;

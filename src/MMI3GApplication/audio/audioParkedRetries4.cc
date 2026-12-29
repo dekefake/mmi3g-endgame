@@ -96,10 +96,7 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
                         __asm__("" : "+r"(v));
                         if (d09cf5a5c[j].a == v)
                             ok1 = 1;
-                        int nj = j;
-                        __asm__("" : "+r"(nj));
-                        j = (unsigned char)(nj + 1);
-                        __asm__("" : "+r"(j));
+                        j = (unsigned char)(j + 1);
                         if (j >= *cntp)
                             break;
                     } while (!ok1);
@@ -115,10 +112,7 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
                     __asm__("" : "+r"(v));
                     if (d09cf5a5c[j2].b == v)
                         ok2 = 1;
-                    int nj = j2;
-                    __asm__("" : "+r"(nj));
-                    j2 = (unsigned char)(nj + 1);
-                    __asm__("" : "+r"(j2));
+                    j2 = (unsigned char)(j2 + 1);
                     if (j2 >= d095d00a8)
                         break;
                 } while (!ok2);
