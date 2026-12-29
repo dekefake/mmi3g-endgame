@@ -52,22 +52,32 @@ int aac_tns_present(const AacTns *tns)
 
 int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables)
 {
-    AacTns *tns = &channel->tns;
+    const AacIcsInfo *ics;
+    int sfb_count;
+    AacTns *tns;
     AacTnsFilter *filter;
-    int windows, filter_bits, length_bits, order_bits;
-    int window, i, k;
-    int resolution, compress;
-    int coefficient_bits, shift;
-    short filters;
+    int length;
+    int window;
+    int filter_bits;
     int order;
-    int top, length, sfb_count;
+    int resolution;
+    int i;
+    int top;
+    int length_bits;
+    int coefficient_bits;
+    int order_bits;
+    int k;
+    int compress;
+    int windows;
+    int shift;
+    short filters;
 
-    tns->present = aac_get_bits(buffer, 1);
-    if (!tns->present) {
+    tns = &channel->tns;
+    ics = &channel->ics;
+    if ((tns->present = aac_get_bits(buffer, 1)) == 0) {
         return 0;
     }
-    sfb_count = channel->ics.sfb_count;
-    if (channel->ics.window_sequence != AAC_EIGHT_SHORT) {
+    if (ics->window_sequence != AAC_EIGHT_SHORT) {
         windows = 1;
         filter_bits = 2;
         length_bits = 6;
@@ -78,6 +88,7 @@ int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tab
         length_bits = 4;
         order_bits = 3;
     }
+    sfb_count = ics->sfb_count;
     for (window = 0; window < windows; window++) {
         filters = aac_get_bits(buffer, filter_bits);
         tns->filters[window] = filters;
@@ -94,6 +105,7 @@ int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tab
                     return AAC_ERROR_TNS_LENGTH;
                 }
                 order = aac_get_bits(buffer, order_bits);
+                filter->order = order;
                 if ((short)(order - AAC_TNS_MAX_ORDER) > 0) {
                     return AAC_ERROR_TNS_ORDER;
                 }
@@ -136,20 +148,25 @@ void aac_tns_dequantize(const AacTnsFilter *filter, int *output, const AacTables
 
 void aac_tns_parcor_to_lpc(const int *parcor, int *lpc, short *scale, int order)
 {
-    int forward[AAC_TNS_MAX_ORDER + 1];
+    int i;
     int backward[AAC_TNS_MAX_ORDER + 1];
-    int i, k, input, sum, overflow;
+    int overflow;
+    int forward[AAC_TNS_MAX_ORDER + 1];
+    int input;
+    int value;
+    int sum;
+    int k;
 
     *scale = 1;
     do {
-        for (i = 0; i <= AAC_TNS_MAX_ORDER; i++) {
+        for (i = AAC_TNS_MAX_ORDER; i >= 0; i--) {
             backward[i] = 0;
             forward[i] = 0;
         }
         overflow = 0;
-        input = 0x40000000 >> (*scale - 1);
+        sum = 0x40000000 >> (*scale - 1);
         for (i = 0; i <= order; i++) {
-            sum = input;
+            input = sum;
             for (k = 0; k < order; k++) {
                 forward[k] = sum;
                 sum = _sadd(sum, multiply_q31(parcor[k], backward[k]));
@@ -158,17 +175,16 @@ void aac_tns_parcor_to_lpc(const int *parcor, int *lpc, short *scale, int order)
                 }
             }
             for (k = order - 1; k >= 0; k--) {
-                backward[k + 1] = _sadd(backward[k], multiply_q31(parcor[k], forward[k]));
-                if (_abs(backward[k + 1]) == 0x7fffffff) {
+                value = _sadd(backward[k], multiply_q31(parcor[k], forward[k]));
+                backward[k + 1] = value;
+                if (_abs(value) == 0x7fffffff) {
                     overflow = 1;
                 }
             }
             backward[0] = input;
             lpc[i] = sum;
-            input = 0;
+            sum = 0;
         }
-        if (overflow) {
-            (*scale)++;
-        }
+        *scale += overflow == 1;
     } while (overflow);
 }

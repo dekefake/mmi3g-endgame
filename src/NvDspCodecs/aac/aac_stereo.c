@@ -93,7 +93,6 @@ void aac_scale_intensity(const int *in, int *out, int count, int shift, short sc
 void aac_apply_intensity(AacChannel **channels, const short *offsets, const short *lengths, int groups, short bands,
                          short common_window, const AacTables *tables)
 {
-    short inverted;
     const short *scale_factors;
     short scale_factor;
     short group;
@@ -122,9 +121,8 @@ void aac_apply_intensity(AacChannel **channels, const short *offsets, const shor
                     scale_factor = scale_factors[band];
                     exponent = scale_factor >> 2;
                     scale = tables->decode->pow2_quarter_q14[scale_factor & 3];
-                    inverted = common_window ? used[band] & mask : 0;
-                    if (inverted) {
-                        if (codebooks[band] != AAC_INTENSITY_OUT) {
+                    if (common_window && (used[band] & mask)) {
+                        if (codebooks[band] == AAC_INTENSITY_IN) {
                             scale = -scale;
                         }
                     } else {
