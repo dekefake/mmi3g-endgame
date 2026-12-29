@@ -85,11 +85,10 @@ private:
 
 int CGtmManager::deleteTours(const CTourListRequest *request, CTourListReply *reply)
 {
-    register CTourListReply *answer __asm__("r13") = reply;
-    __asm__("" : "+r"(answer));
-    unsigned int none = ((int)request & 2) >> 2;
+    CTourListReply *answer = reply;
     navTrace(guidedTourTrace, s_deleteRequest);
     update();
+    unsigned int none = ((int)request & 2) >> 2;
     unsigned int count = 0;
     int size = request->m_size;
     const char *data = request->m_data;
@@ -98,7 +97,7 @@ int CGtmManager::deleteTours(const CTourListRequest *request, CTourListReply *re
     char *result = answer->m_data;
     room = answer->m_size;
     readStream(data, size, &data, &count);
-    register char *to __asm__("r11") = result + 4;
+    char *to = result + 4;
     answer->m_size = 4;
     m_isDeleted = none;
     m_deletedCount = none;

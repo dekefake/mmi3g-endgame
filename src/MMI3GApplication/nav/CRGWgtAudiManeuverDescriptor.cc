@@ -627,7 +627,6 @@ void CRGWgtAudiManeuverDescriptor::setExit(CRGAudiManDescriptor &d, int right, i
     int i = t;
     if (mainRoad)
         i += 2;
-    __asm__("" : : "r"(t));
     d.setSymbol(rgExitSymbol[i]);
     unsigned char v = rgExitDirection[i];
     d.setDirection(v);

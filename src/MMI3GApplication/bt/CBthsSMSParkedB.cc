@@ -112,9 +112,9 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
     int t0 = 145;
     int type = t0;
     int st = m_14.m_14->m_d8;
-    if (st == 2) {
+    bool isOk = st == 2;
+    if (isOk) {
         CHBString num(m_14.m_14->m_bc);
-        __asm__("" : "+r"(st) : "r"(this), "r"(this), "r"(this), "r"(this));
         const char *s = num.c_str();
         if (s == 0 || *s != '+')
             type = 129;
@@ -221,7 +221,6 @@ int CBthsSMSParkedB::onSMSBufferState()
     int state = 0;
     State2c98 *s = m_14.state();
     int kcc = 0xcc;
-    __asm__("" : "+r"(kcc) : "r"(s));
     if (*(int *)((char *)s + kcc) == 2) {
         FolderList4764 lst(&s->m_74);
         int i = 0;
