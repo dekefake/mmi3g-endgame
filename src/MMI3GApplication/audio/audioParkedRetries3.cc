@@ -422,7 +422,6 @@ struct C086028bc {
 
 int C086028bc::f(void *a, char *b)
 {
-    register int ret __asm__("r13") = 0;
     CHBTrace t(&ti086028bc);
     S028bc s;
     register int z __asm__("r0") = 0;
@@ -430,6 +429,7 @@ int C086028bc::f(void *a, char *b)
     m_b4 = z;
     m_b8 = z;
     m_bc = z;
+    int ret = 0;
     int bad = (a == 0) || (b == 0);
     if (bad) {
         t.error(s086028bc_1);
