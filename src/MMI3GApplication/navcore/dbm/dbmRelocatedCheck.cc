@@ -87,101 +87,99 @@ int checkRelocatedData(SNavDatabase *data, int offset)
     if (!low || !high) {
         result = ERROR_RANGE;
         navTrace(traceNavError, s_noRange, result, 137);
-        goto failed;
-    }
-    if ((char *)data != low) {
-        result = ERROR_RANGE;
-        navTrace(traceNavError, s_badData, result, 144, data, low);
-        goto failed;
-    }
-    if (high - (char *)data != data->m_memory.m_tail.m_data - data->m_memory.m_head.m_data) {
-        result = ERROR_SIZE;
-        navTrace(traceNavError, s_badSize, result, 153);
-        goto failed;
-    }
-    if (isDataValid(data) <= 0 || relocationOffset(data, &expected) <= 0) {
-        result = ERROR_NOT_INITIALIZED;
-        navTrace(traceNavError, s_notInitialized, result, 160);
-        goto failed;
-    }
-    if (expected != offset) {
-        result = ERROR_OFFSET;
-        navTrace(traceNavError, s_badOffset, result, 167);
-        goto failed;
-    }
-    if (!offset)
-        return 0;
-    errorCount = 0;
-    end = low;
-    initRelocation(&step, &data->m_memory.m_head, &data->m_memory.m_tail, offset);
-    while ((block = nextRelocated(&step))) {
-        if (isOutside(data, (char *)block, step.m_offset)) {
-            result = ERROR_BLOCK_OUTSIDE;
-            navTrace(traceNavError, s_blockOutside, result, 189, block);
+    } else {
+        if ((char *)data != low) {
+            result = ERROR_RANGE;
+            navTrace(traceNavError, s_badData, result, 144, data, low);
             goto failed;
         }
-        if (isUnaligned((char *)block)) {
-            isDone = true;
-            break;
-        }
-        if (!block->m_memory) {
-            navTrace(traceNavError, s_memoryNull, -1, 203);
-            traceRelocated(s_memoryNullBlock, block, step.m_offset);
-            errorCount++;
-        }
-        if (block->m_memory + step.m_offset < end || block->m_size < 0 ||
-            block->m_memory + block->m_size + step.m_offset > data->m_memory.m_tail.m_data) {
-            navTrace(traceNavError, s_outOfOrder, -1, 211);
-            traceRelocated(s_outOfOrderBlock, block, step.m_offset);
-            errorCount++;
-        }
-        if (block->m_data) {
-            if (block->m_data < block->m_memory || block->m_data > block->m_memory + block->m_size) {
-                result = ERROR_DATA_OUTSIDE;
-                navTrace(traceNavError, s_dataOutside, -1, 221, relocate(block->m_data, step.m_offset));
-                traceRelocated(s_dataOutsideBlock, block, step.m_offset);
+        if (high - (char *)data != data->m_memory.m_tail.m_data - data->m_memory.m_head.m_data) {
+            result = ERROR_SIZE;
+            navTrace(traceNavError, s_badSize, result, 153);
+        } else if (isDataValid(data) <= 0 || relocationOffset(data, &expected) <= 0) {
+            result = ERROR_NOT_INITIALIZED;
+            navTrace(traceNavError, s_notInitialized, result, 160);
+        } else {
+            if (expected != offset) {
+                result = ERROR_OFFSET;
+                navTrace(traceNavError, s_badOffset, result, 167);
                 goto failed;
             }
-            if (isUnaligned(block->m_data + step.m_offset)) {
-                result = ERROR_DATA_UNALIGNED;
-                navTrace(traceNavError, s_dataUnaligned, -1, 230, relocate(block->m_data, step.m_offset));
-                traceRelocated(s_dataUnalignedBlock, block, step.m_offset);
-                goto failed;
+            if (!offset)
+                return 0;
+            errorCount = 0;
+            end = low;
+            initRelocation(&step, &data->m_memory.m_head, &data->m_memory.m_tail, offset);
+            while ((block = nextRelocated(&step))) {
+                if (isOutside(data, (char *)block, step.m_offset)) {
+                    result = ERROR_BLOCK_OUTSIDE;
+                    navTrace(traceNavError, s_blockOutside, result, 189, block);
+                    goto failed;
+                }
+                if (isUnaligned((char *)block)) {
+                    isDone = true;
+                    break;
+                }
+                if (!block->m_memory) {
+                    navTrace(traceNavError, s_memoryNull, -1, 203);
+                    traceRelocated(s_memoryNullBlock, block, step.m_offset);
+                    errorCount++;
+                }
+                if (block->m_memory + step.m_offset < end || block->m_size < 0 ||
+                    block->m_memory + block->m_size + step.m_offset > data->m_memory.m_tail.m_data) {
+                    navTrace(traceNavError, s_outOfOrder, -1, 211);
+                    traceRelocated(s_outOfOrderBlock, block, step.m_offset);
+                    errorCount++;
+                }
+                if (block->m_data) {
+                    if (block->m_data < block->m_memory || block->m_data > block->m_memory + block->m_size) {
+                        result = ERROR_DATA_OUTSIDE;
+                        navTrace(traceNavError, s_dataOutside, -1, 221, relocate(block->m_data, step.m_offset));
+                        traceRelocated(s_dataOutsideBlock, block, step.m_offset);
+                        goto failed;
+                    }
+                    if (isUnaligned(block->m_data + step.m_offset)) {
+                        result = ERROR_DATA_UNALIGNED;
+                        navTrace(traceNavError, s_dataUnaligned, -1, 230, relocate(block->m_data, step.m_offset));
+                        traceRelocated(s_dataUnalignedBlock, block, step.m_offset);
+                        goto failed;
+                    }
+                }
+                int crcError = checkRelocatedCrc(block, step.m_offset);
+                if (crcError) {
+                    navTrace(traceNavError, s_crcFailed, crcError, 239);
+                    traceRelocated(s_crcFailedBlock, block, step.m_offset);
+                    errorCount++;
+                }
+                char *next = (char *)block->m_next;
+                if (next) {
+                    if (next < data->m_memory.m_head.m_data || next > data->m_memory.m_tail.m_data) {
+                        result = ERROR_NEXT_OUTSIDE;
+                        navTrace(traceDbmWarning, s_nextOutside, relocate(next, step.m_offset));
+                        traceRelocated(s_nextOutsideBlock, block, step.m_offset);
+                        goto failed;
+                    }
+                    int shift = step.m_offset;
+                    if (isUnaligned(next)) {
+                        result = ERROR_NEXT_UNALIGNED;
+                        navTrace(traceDbmWarning, s_nextUnaligned, relocate(next, shift));
+                        traceRelocated(s_nextUnalignedBlock, block, step.m_offset);
+                        goto failed;
+                    }
+                }
+                end = block->m_memory + block->m_size + step.m_offset;
+            }
+            if (!isDone) {
+                if (!errorCount)
+                    return 0;
+                result = ERROR_OFFSET;
+                navTrace(traceNavError, s_errorsFound, result, 276, errorCount);
+            } else {
+                result = ERROR_BLOCK_UNALIGNED;
+                navTrace(traceNavError, s_blockUnaligned, result, 196, block);
             }
         }
-        int crcError = checkRelocatedCrc(block, step.m_offset);
-        if (crcError) {
-            navTrace(traceNavError, s_crcFailed, crcError, 239);
-            traceRelocated(s_crcFailedBlock, block, step.m_offset);
-            errorCount++;
-        }
-        char *next = (char *)block->m_next;
-        if (next) {
-            if (next < data->m_memory.m_head.m_data || next > data->m_memory.m_tail.m_data) {
-                result = ERROR_NEXT_OUTSIDE;
-                navTrace(traceDbmWarning, s_nextOutside, relocate(next, step.m_offset));
-                traceRelocated(s_nextOutsideBlock, block, step.m_offset);
-                goto failed;
-            }
-            int shift = step.m_offset;
-            if (isUnaligned(next)) {
-                result = ERROR_NEXT_UNALIGNED;
-                navTrace(traceDbmWarning, s_nextUnaligned, relocate(next, shift));
-                traceRelocated(s_nextUnalignedBlock, block, step.m_offset);
-                goto failed;
-            }
-        }
-        end = block->m_memory + block->m_size + step.m_offset;
     }
-    if (!isDone) {
-        if (!errorCount)
-            return 0;
-        result = ERROR_OFFSET;
-        navTrace(traceNavError, s_errorsFound, result, 276, errorCount);
-        goto failed;
-    }
-    result = ERROR_BLOCK_UNALIGNED;
-    navTrace(traceNavError, s_blockUnaligned, result, 196, block);
 failed:
     return result;
 }

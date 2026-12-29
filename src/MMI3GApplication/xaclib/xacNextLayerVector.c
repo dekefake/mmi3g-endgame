@@ -73,14 +73,8 @@ int xacNextLayerVector(SXacVectorReader *reader, unsigned *vector, char *directi
     if (!direction)
         return -1;
     globals = xacGlobals();
-    if (!globals)
-        goto invalid;
-    unused = (int)globals & 2;
-    state = (SXacGlobals *)((char *)globals + (unused >> 2));
-    if (!state) {
-    invalid:
+    if (!globals || !(unused = (int)globals & 2, state = (SXacGlobals *)((char *)globals + (unused >> 2))))
         return -1;
-    }
     xacLock(g_nextVectorLock);
     int isFailed = 0;
     if (reader->m_mark != xacCheckMark()) {
