@@ -245,9 +245,8 @@ section); nothing else of the file is read and there are no asm units. A gap tha
   start is referenced.
 - `.rodata` 0x82a8cd8, 2,496 bytes, and `.data` 0x82c5274, 100 bytes: the CSS key and cipher tables of
   `dvd_css_disc_key.cc`, `dvd_css_descramble.cc` and `dvd_css_crypt.cc`. They stay out of the repo.
-- `.gcc_except_table`, 226 spans, 2,389 bytes: tables of functions no source emits, mostly second copies of linkonce functions and
-  base destructors whose code the original linker dropped, and the padding between them. Open: a source that emits
-  the dropped copy gives its table, placed with `-lsda=<function>=<address>`.
+
+All `.gcc_except_table` entries are emitted from source (dropped-copy tables placed with `-lsda=<function>=<address>[:4]` and `-lsda-align`).
 
 ## C objects
 
