@@ -17915,3 +17915,4 @@ split src/MMI3GApplication/tvhi01/CPNADTelFactoryObjects.cc
 split src/MMI3GApplication/usb/CUsbDeviceListenerSPUSBSDCNotificationListenerObjects.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerPlayStatesConstruction.cc
 split src/MMI3GApplication/waveplayer/CWaveJobIndexMapEventReceiverConstruction.cc
+split src/MMI3GApplication/nav/SpeechPhraseObjects.cc
