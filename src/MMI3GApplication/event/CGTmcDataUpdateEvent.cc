@@ -15,6 +15,7 @@ template CHBDataEvent<CGTmcDataUpdateData>::~CHBDataEvent();
 class CGTmcDataUpdateEvent : public CHBDataEvent<CGTmcDataUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09d8ac50");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08d33d00");
 
     CGTmcDataUpdateEvent(const CGTmcDataUpdateData &data);
     virtual ~CGTmcDataUpdateEvent();
@@ -49,4 +50,9 @@ void CGTmcDataUpdateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGTmcDataUpdateEvent::deliver(CGTmcDataUpdateEvent *event, CHBEventListener<CGTmcDataUpdateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGTmcDataUpdateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

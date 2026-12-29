@@ -17,6 +17,7 @@ template CHBDataEvent<CAmpTrigger>::~CHBDataEvent();
 class CHBAudioManagementInternalEvent : public CHBDataEvent<CAmpTrigger> {
 public:
     static const CHBEventType s_type __asm__("d_09cd91bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08365468");
 
     CHBAudioManagementInternalEvent(const CAmpTrigger &data);
     virtual ~CHBAudioManagementInternalEvent();
@@ -51,4 +52,9 @@ void CHBAudioManagementInternalEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBAudioManagementInternalEvent::deliver(CHBAudioManagementInternalEvent *event, CHBEventListener<CHBAudioManagementInternalEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBAudioManagementInternalEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

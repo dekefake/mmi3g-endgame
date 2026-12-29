@@ -176,6 +176,7 @@ public:
 class CSPHBluetoothSAMsgEvent : public CHBDataEvent<CSPHBluetoothSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e7bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09094e84");
 
     CSPHBluetoothSAMsgEvent(const CSPHBluetoothSAMsgData &data);
     virtual ~CSPHBluetoothSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHBluetoothNotificationListener::CSPHBluetoothNotificationListener()
 CSPHBluetoothNotificationListener::~CSPHBluetoothNotificationListener()
 {
     leave(interfaceSPHBluetooth, this);
+}
+
+void CSPHBluetoothSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -24,6 +24,8 @@ public:
 class CPhonebookDownloadCtrlFSMEvent : public CHBDataEvent<CPhonebookDownloadCtrlFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d834fc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0921d528");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0921d544");
 
     CPhonebookDownloadCtrlFSMEvent(const CPhonebookDownloadCtrlFSMData &data);
     virtual ~CPhonebookDownloadCtrlFSMEvent();
@@ -66,4 +68,14 @@ CPhonebookDownloadCtrlFSMEventListener::CPhonebookDownloadCtrlFSMEventListener()
 
 CPhonebookDownloadCtrlFSMEventListener::~CPhonebookDownloadCtrlFSMEventListener()
 {
+}
+
+void CPhonebookDownloadCtrlFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CPhonebookDownloadCtrlFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

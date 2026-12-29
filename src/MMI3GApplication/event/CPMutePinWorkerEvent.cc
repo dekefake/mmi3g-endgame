@@ -15,6 +15,7 @@ template CHBDataEvent<CPMutePinWorkerData>::~CHBDataEvent();
 class CPMutePinWorkerEvent : public CHBDataEvent<CPMutePinWorkerData> {
 public:
     static const CHBEventType s_type __asm__("d_09cfb1d4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_087e4834");
 
     CPMutePinWorkerEvent(const CPMutePinWorkerData &data);
     virtual ~CPMutePinWorkerEvent();
@@ -49,4 +50,9 @@ void CPMutePinWorkerEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CPMutePinWorkerEvent::deliver(CPMutePinWorkerEvent *event, CHBEventListener<CPMutePinWorkerEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CPMutePinWorkerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

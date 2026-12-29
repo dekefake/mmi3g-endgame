@@ -20,6 +20,7 @@ template CHBDataEvent<CHBMhpMessageData>::~CHBDataEvent();
 class CHBExMOSTMessageEvent : public CHBDataEvent<CHBMhpMessageData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0fd70");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08dd49cc");
 
     CHBExMOSTMessageEvent(const CHBMhpMessageData &data);
     virtual ~CHBExMOSTMessageEvent();
@@ -54,4 +55,9 @@ void CHBExMOSTMessageEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBExMOSTMessageEvent::deliver(CHBExMOSTMessageEvent *event, CHBEventListener<CHBExMOSTMessageEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBExMOSTMessageEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

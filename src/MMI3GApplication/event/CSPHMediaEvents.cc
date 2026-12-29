@@ -176,6 +176,7 @@ public:
 class CSPHMediaSAMsgEvent : public CHBDataEvent<CSPHMediaSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f25c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090cca28");
 
     CSPHMediaSAMsgEvent(const CSPHMediaSARequest &data);
     virtual ~CSPHMediaSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHMediaNotificationListener::CSPHMediaNotificationListener()
 CSPHMediaNotificationListener::~CSPHMediaNotificationListener()
 {
     leave(interfaceSPHMedia, this);
+}
+
+void CSPHMediaSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

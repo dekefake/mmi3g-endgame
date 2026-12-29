@@ -15,6 +15,7 @@ template CHBDataEvent<CGSceneryAccessorUpdateData>::~CHBDataEvent();
 class CGSceneryAccessorUpdateEvent : public CHBDataEvent<CGSceneryAccessorUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0cbd0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08d129e0");
 
     CGSceneryAccessorUpdateEvent(const CGSceneryAccessorUpdateData &data);
     virtual ~CGSceneryAccessorUpdateEvent();
@@ -62,6 +63,7 @@ template CHBDataEvent<CGSceneryTileInvisibleData>::~CHBDataEvent();
 class CGSceneryTileInvisibleEvent : public CHBDataEvent<CGSceneryTileInvisibleData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0cbc0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_092a346c");
 
     CGSceneryTileInvisibleEvent(const CGSceneryTileInvisibleData &data);
     virtual ~CGSceneryTileInvisibleEvent();
@@ -109,6 +111,7 @@ template CHBDataEvent<CGSceneryDataUpdateData>::~CHBDataEvent();
 class CGSceneryDataUpdateEvent : public CHBDataEvent<CGSceneryDataUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0cbd4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08d33cc8");
 
     CGSceneryDataUpdateEvent(const CGSceneryDataUpdateData &data);
     virtual ~CGSceneryDataUpdateEvent();
@@ -143,4 +146,19 @@ void CGSceneryDataUpdateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGSceneryDataUpdateEvent::deliver(CGSceneryDataUpdateEvent *event, CHBEventListener<CGSceneryDataUpdateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGSceneryAccessorUpdateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGSceneryDataUpdateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGSceneryTileInvisibleEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

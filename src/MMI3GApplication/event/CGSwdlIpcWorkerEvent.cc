@@ -20,6 +20,8 @@ template CHBDataEvent<CGSwdlIpcWorkerNotificationData>::~CHBDataEvent();
 class CGSwdlIpcWorkerNotificationEvent : public CHBDataEvent<CGSwdlIpcWorkerNotificationData> {
 public:
     static const CHBEventType s_type __asm__("d_09d77fec");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08f9ea98");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08f9eb0c");
 
     CGSwdlIpcWorkerNotificationEvent(const CGSwdlIpcWorkerNotificationData &data);
     virtual ~CGSwdlIpcWorkerNotificationEvent();
@@ -54,4 +56,14 @@ void CGSwdlIpcWorkerNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGSwdlIpcWorkerNotificationEvent::deliver(CGSwdlIpcWorkerNotificationEvent *event, CHBEventListener<CGSwdlIpcWorkerNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGSwdlIpcWorkerNotificationEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGSwdlIpcWorkerNotificationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -176,6 +176,7 @@ public:
 class CSGNavNotificationEvent : public CHBDataEvent<CSGNavNotificationAttributes> {
 public:
     static const CHBEventType s_type __asm__("d_09a6cba8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08108c0c");
 
     CSGNavNotificationEvent();
     virtual ~CSGNavNotificationEvent();
@@ -221,4 +222,9 @@ CSGNavNotificationListener::CSGNavNotificationListener()
 CSGNavNotificationListener::~CSGNavNotificationListener()
 {
     leave(interfaceSGNav, this);
+}
+
+void CSGNavNotificationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

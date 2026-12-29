@@ -170,6 +170,7 @@ public:
 class CSPHTIMTunerSAMsgEvent : public CHBDataEvent<CSPHTIMTunerSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7fe3c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09112558");
 
     CSPHTIMTunerSAMsgEvent(const CSPHTIMTunerSAMsgData &data);
     virtual ~CSPHTIMTunerSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHTIMTunerNotificationListener::CSPHTIMTunerNotificationListener()
 CSPHTIMTunerNotificationListener::~CSPHTIMTunerNotificationListener()
 {
     leave(interfaceSPHTIMTuner, this);
+}
+
+void CSPHTIMTunerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

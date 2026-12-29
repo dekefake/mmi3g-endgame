@@ -28,6 +28,7 @@ public:
 class CHBTMCTunerRSPEvent : public CHBDataEvent<CHBTMCTunerRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a75e08");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081b3e74");
 
     CHBTMCTunerRSPEvent(const CHBTMCTunerRSPData &data);
     virtual ~CHBTMCTunerRSPEvent();
@@ -70,4 +71,9 @@ CHBTMCTunerRSPEventListener::CHBTMCTunerRSPEventListener()
 
 CHBTMCTunerRSPEventListener::~CHBTMCTunerRSPEventListener()
 {
+}
+
+void CHBTMCTunerRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

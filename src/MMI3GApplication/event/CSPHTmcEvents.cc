@@ -176,6 +176,7 @@ public:
 class CSPHTmcSAMsgEvent : public CHBDataEvent<CSPHTmcSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7de7c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09059fa0");
 
     CSPHTmcSAMsgEvent(const CSPHTmcSARequest &data);
     virtual ~CSPHTmcSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHTmcNotificationListener::CSPHTmcNotificationListener()
 CSPHTmcNotificationListener::~CSPHTmcNotificationListener()
 {
     leave(interfaceSPHTmc, this);
+}
+
+void CSPHTmcSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

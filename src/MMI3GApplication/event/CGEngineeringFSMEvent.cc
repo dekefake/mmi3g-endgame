@@ -24,6 +24,8 @@ public:
 class CGEngineeringFSMEvent : public CHBDataEvent<CGEngineeringFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8e88");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0834da14");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0834da30");
 
     CGEngineeringFSMEvent(const CGEngineeringFSMData &data);
     virtual ~CGEngineeringFSMEvent();
@@ -66,4 +68,14 @@ CGEngineeringFSMEventListener::CGEngineeringFSMEventListener()
 
 CGEngineeringFSMEventListener::~CGEngineeringFSMEventListener()
 {
+}
+
+void CGEngineeringFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGEngineeringFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

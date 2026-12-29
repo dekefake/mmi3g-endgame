@@ -20,6 +20,8 @@ template CHBDataEvent<CGMmeDSPMessage>::~CHBDataEvent();
 class CGMmeDSPIPCCommunicationWorkerEvent : public CHBDataEvent<CGMmeDSPMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09d7cdac");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08fe66e0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08fe6718");
 
     CGMmeDSPIPCCommunicationWorkerEvent(const CGMmeDSPMessage &data);
     virtual ~CGMmeDSPIPCCommunicationWorkerEvent();
@@ -72,6 +74,7 @@ template CHBDataEvent<CDSPWorkerState>::~CHBDataEvent();
 class CGMmeDSPIPCCommunicationWorkerReadyEvent : public CHBDataEvent<CDSPWorkerState> {
 public:
     static const CHBEventType s_type __asm__("d_09d7cda8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08fe66fc");
 
     CGMmeDSPIPCCommunicationWorkerReadyEvent(const CDSPWorkerState &data);
     virtual ~CGMmeDSPIPCCommunicationWorkerReadyEvent();
@@ -106,4 +109,19 @@ void CGMmeDSPIPCCommunicationWorkerReadyEvent::dispatch(CHBEventDispatcher *disp
 void CGMmeDSPIPCCommunicationWorkerReadyEvent::deliver(CGMmeDSPIPCCommunicationWorkerReadyEvent *event, CHBEventListener<CGMmeDSPIPCCommunicationWorkerReadyEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGMmeDSPIPCCommunicationWorkerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmeDSPIPCCommunicationWorkerReadyEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmeDSPIPCCommunicationWorkerEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

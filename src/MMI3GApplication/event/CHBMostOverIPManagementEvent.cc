@@ -29,6 +29,8 @@ public:
 class CHBMostOverIPManagementEvent : public CHBDataEvent<CMoipResourceRequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d1036c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182ae0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182b48");
 
     CHBMostOverIPManagementEvent(const CMoipResourceRequest &data);
     virtual ~CHBMostOverIPManagementEvent();
@@ -71,4 +73,14 @@ CHBMostOverIPManagementEventListener::CHBMostOverIPManagementEventListener()
 
 CHBMostOverIPManagementEventListener::~CHBMostOverIPManagementEventListener()
 {
+}
+
+void CHBMostOverIPManagementEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBMostOverIPManagementEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

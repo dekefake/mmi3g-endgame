@@ -15,6 +15,7 @@ template CHBDataEvent<IrcWorkerData>::~CHBDataEvent();
 class IrcWorkerEvent : public CHBDataEvent<IrcWorkerData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdeb2c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_084dbfdc");
 
     IrcWorkerEvent(const IrcWorkerData &data);
     virtual ~IrcWorkerEvent();
@@ -49,4 +50,9 @@ void IrcWorkerEvent::dispatch(CHBEventDispatcher *dispatcher)
 void IrcWorkerEvent::deliver(IrcWorkerEvent *event, CHBEventListener<IrcWorkerEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void IrcWorkerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -24,6 +24,8 @@ public:
 class CImportExportFSMEvent : public CHBDataEvent<CImportExportFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1474");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085a1d98");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085a1db4");
 
     CImportExportFSMEvent(const CImportExportFSMData &data);
     virtual ~CImportExportFSMEvent();
@@ -66,4 +68,14 @@ CImportExportFSMEventListener::CImportExportFSMEventListener()
 
 CImportExportFSMEventListener::~CImportExportFSMEventListener()
 {
+}
+
+void CImportExportFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CImportExportFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

@@ -20,6 +20,7 @@ template CHBDataEvent<CMcdRule>::~CHBDataEvent();
 class CGMcdRuleEvent : public CHBDataEvent<CMcdRule> {
 public:
     static const CHBEventType s_type __asm__("d_09cdc738");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d06f4");
 
     CGMcdRuleEvent(const CMcdRule &data);
     virtual ~CGMcdRuleEvent();
@@ -54,4 +55,9 @@ void CGMcdRuleEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGMcdRuleEvent::deliver(CGMcdRuleEvent *event, CHBEventListener<CGMcdRuleEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGMcdRuleEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

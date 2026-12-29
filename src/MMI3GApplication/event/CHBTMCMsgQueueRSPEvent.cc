@@ -28,6 +28,8 @@ public:
 class CHBTMCMsgQueueRSPEvent : public CHBDataEvent<CHBTMCMsgQueueRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a6c9e8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_080e9990");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_080e99ac");
 
     CHBTMCMsgQueueRSPEvent(const CHBTMCMsgQueueRSPData &data);
     virtual ~CHBTMCMsgQueueRSPEvent();
@@ -70,4 +72,14 @@ CHBTMCMsgQueueRSPEventListener::CHBTMCMsgQueueRSPEventListener()
 
 CHBTMCMsgQueueRSPEventListener::~CHBTMCMsgQueueRSPEventListener()
 {
+}
+
+void CHBTMCMsgQueueRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBTMCMsgQueueRSPEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

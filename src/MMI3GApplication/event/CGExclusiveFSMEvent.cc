@@ -24,6 +24,8 @@ public:
 class CGExclusiveFSMEvent : public CHBDataEvent<CGExclusiveFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8ea4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08351b24");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08351b40");
 
     CGExclusiveFSMEvent(const CGExclusiveFSMData &data);
     virtual ~CGExclusiveFSMEvent();
@@ -66,4 +68,14 @@ CGExclusiveFSMEventListener::CGExclusiveFSMEventListener()
 
 CGExclusiveFSMEventListener::~CGExclusiveFSMEventListener()
 {
+}
+
+void CGExclusiveFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGExclusiveFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

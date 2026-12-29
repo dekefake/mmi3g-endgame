@@ -248,6 +248,7 @@ public:
 class CSPHPersistenceSAMsgEvent : public CHBDataEvent<CSPHPersistenceSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f61c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090ea5d0");
 
     CSPHPersistenceSAMsgEvent(const CSPHPersistenceSARequest &data);
     virtual ~CSPHPersistenceSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHPersistenceSAMsgEventListener::CSPHPersistenceSAMsgEventListener()
 
 CSPHPersistenceSAMsgEventListener::~CSPHPersistenceSAMsgEventListener()
 {
+}
+
+void CSPHPersistenceSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

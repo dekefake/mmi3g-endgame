@@ -20,6 +20,8 @@ template CHBDataEvent<CSwdlHmiEventData>::~CHBDataEvent();
 class CASWDLProgessComponentEvent : public CHBDataEvent<CSwdlHmiEventData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce3504");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0861ca7c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0861cab4");
 
     CASWDLProgessComponentEvent(const CSwdlHmiEventData &data);
     virtual ~CASWDLProgessComponentEvent();
@@ -81,6 +83,7 @@ public:
 class CASWDLFileCopyEvent : public CHBDataEvent<CSwdlFlashNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09ce365c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0861ca98");
 
     CASWDLFileCopyEvent(const CSwdlFlashNotification &data);
     virtual ~CASWDLFileCopyEvent();
@@ -147,6 +150,8 @@ public:
 class CASWDLHintEvent : public CHBDataEvent<CASWDLHintData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce4838");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0860a218");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0860a250");
 
     CASWDLHintEvent();
     virtual ~CASWDLHintEvent();
@@ -216,6 +221,8 @@ public:
 class CASWDLUnusualEvent : public CHBDataEvent<CSWUnusualEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09ce4bd4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08686564");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08686580");
 
     CASWDLUnusualEvent();
     virtual ~CASWDLUnusualEvent();
@@ -328,6 +335,8 @@ template CHBDataEvent<CASWDLIllegalFscData>::~CHBDataEvent();
 class CASWDLIllegalFscEvent : public CHBDataEvent<CASWDLIllegalFscData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce4914");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0869bb4c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0869bb84");
 
     CASWDLIllegalFscEvent();
     virtual ~CASWDLIllegalFscEvent();
@@ -380,6 +389,8 @@ template CHBDataEvent<CASWDLSwEnabledData>::~CHBDataEvent();
 class CASWDLSwEnabledEvent : public CHBDataEvent<CASWDLSwEnabledData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce4918");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0869bb30");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0869bb68");
 
     CASWDLSwEnabledEvent();
     virtual ~CASWDLSwEnabledEvent();
@@ -432,6 +443,8 @@ template CHBDataEvent<CASWDLFileAccessData>::~CHBDataEvent();
 class CASWDLFileAccessEvent : public CHBDataEvent<CASWDLFileAccessData> {
 public:
     static const CHBEventType s_type __asm__("d_09cf58ac");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086a92f0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_086a930c");
 
     CASWDLFileAccessEvent();
     virtual ~CASWDLFileAccessEvent();
@@ -466,4 +479,69 @@ void CASWDLFileAccessEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CASWDLFileAccessEvent::deliver(CASWDLFileAccessEvent *event, CHBEventListener<CASWDLFileAccessEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CASWDLHintEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLHintEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CASWDLProgessComponentEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLFileCopyEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLProgessComponentEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CASWDLUnusualEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLUnusualEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CASWDLSwEnabledEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLIllegalFscEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLSwEnabledEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CASWDLIllegalFscEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CASWDLFileAccessEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CASWDLFileAccessEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

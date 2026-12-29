@@ -20,6 +20,8 @@ template CHBDataEvent<CDriveLoaderMessage>::~CHBDataEvent();
 class CGInternalDriveEvent : public CHBDataEvent<CDriveLoaderMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9f74");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083ce040");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083ce178");
 
     CGInternalDriveEvent(const CDriveLoaderMessage &data);
     virtual ~CGInternalDriveEvent();
@@ -54,4 +56,14 @@ void CGInternalDriveEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGInternalDriveEvent::deliver(CGInternalDriveEvent *event, CHBEventListener<CGInternalDriveEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGInternalDriveEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGInternalDriveEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

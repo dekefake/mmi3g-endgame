@@ -20,6 +20,8 @@ template CHBDataEvent<CQdbVersionEvent>::~CHBDataEvent();
 class CGQdbJobDbVersionEvent : public CHBDataEvent<CQdbVersionEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cdaad0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d5fb4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d6008");
 
     CGQdbJobDbVersionEvent(const CQdbVersionEvent &data);
     virtual ~CGQdbJobDbVersionEvent();
@@ -72,6 +74,8 @@ template CHBDataEvent<CGQdbJobSetLocaleData>::~CHBDataEvent();
 class CGQdbJobSetLocaleEvent : public CHBDataEvent<CGQdbJobSetLocaleData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdaafc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d5f98");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d5fec");
 
     CGQdbJobSetLocaleEvent(const CGQdbJobSetLocaleData &data);
     virtual ~CGQdbJobSetLocaleEvent();
@@ -124,6 +128,8 @@ template CHBDataEvent<CQdbBackupEvent>::~CHBDataEvent();
 class CGQdbJobBackupEvent : public CHBDataEvent<CQdbBackupEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cdab0c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d5f7c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d5fd0");
 
     CGQdbJobBackupEvent(const CQdbBackupEvent &data);
     virtual ~CGQdbJobBackupEvent();
@@ -158,4 +164,34 @@ void CGQdbJobBackupEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGQdbJobBackupEvent::deliver(CGQdbJobBackupEvent *event, CHBEventListener<CGQdbJobBackupEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGQdbJobBackupEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGQdbJobSetLocaleEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGQdbJobDbVersionEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGQdbJobBackupEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGQdbJobSetLocaleEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGQdbJobDbVersionEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

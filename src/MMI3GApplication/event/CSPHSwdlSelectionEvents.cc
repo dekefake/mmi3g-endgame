@@ -248,6 +248,7 @@ public:
 class CSPHSwdlSelectionSAMsgEvent : public CHBDataEvent<CSPHSwdlSelectionSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7fcfc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09107a70");
 
     CSPHSwdlSelectionSAMsgEvent(const CSPHSwdlSelectionSARequest &data);
     virtual ~CSPHSwdlSelectionSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHSwdlSelectionSAMsgEventListener::CSPHSwdlSelectionSAMsgEventListener()
 
 CSPHSwdlSelectionSAMsgEventListener::~CSPHSwdlSelectionSAMsgEventListener()
 {
+}
+
+void CSPHSwdlSelectionSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

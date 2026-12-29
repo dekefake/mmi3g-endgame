@@ -176,6 +176,7 @@ public:
 class CSPHVCardExchangeSAMsgEvent : public CHBDataEvent<CSPHVCardExchangeSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d800bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0911d35c");
 
     CSPHVCardExchangeSAMsgEvent(const CSPHVCardExchangeSARequest &data);
     virtual ~CSPHVCardExchangeSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHVCardExchangeNotificationListener::CSPHVCardExchangeNotificationListener()
 CSPHVCardExchangeNotificationListener::~CSPHVCardExchangeNotificationListener()
 {
     leave(interfaceSPHVCardExchange, this);
+}
+
+void CSPHVCardExchangeSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

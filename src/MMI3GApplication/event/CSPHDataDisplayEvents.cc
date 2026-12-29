@@ -176,6 +176,7 @@ public:
 class CSPHDataDisplaySAMsgEvent : public CHBDataEvent<CSPHDataDisplaySAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ef3c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090c1210");
 
     CSPHDataDisplaySAMsgEvent(const CSPHDataDisplaySAMsgData &data);
     virtual ~CSPHDataDisplaySAMsgEvent();
@@ -290,4 +291,9 @@ CSPHDataDisplayNotificationListener::CSPHDataDisplayNotificationListener()
 CSPHDataDisplayNotificationListener::~CSPHDataDisplayNotificationListener()
 {
     leave(interfaceSPHDataDisplay, this);
+}
+
+void CSPHDataDisplaySAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -24,6 +24,8 @@ public:
 class CGMmeGlobalOnOffFSMEvent : public CHBDataEvent<CGMmeGlobalOnOffFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cda0f0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d47fc");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d4818");
 
     CGMmeGlobalOnOffFSMEvent(const CGMmeGlobalOnOffFSMData &data);
     virtual ~CGMmeGlobalOnOffFSMEvent();
@@ -84,6 +86,8 @@ template CHBDataEvent<CGMmeJobEvent>::~CHBDataEvent();
 class CGMmeGlobalJobEvent : public CHBDataEvent<CGMmeJobEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cdaaf8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d8138");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d8180");
 
     CGMmeGlobalJobEvent(const CGMmeJobEvent &data);
     virtual ~CGMmeGlobalJobEvent();
@@ -118,4 +122,24 @@ void CGMmeGlobalJobEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGMmeGlobalJobEvent::deliver(CGMmeGlobalJobEvent *event, CHBEventListener<CGMmeGlobalJobEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGMmeGlobalOnOffFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmeGlobalOnOffFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGMmeGlobalJobEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmeGlobalJobEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

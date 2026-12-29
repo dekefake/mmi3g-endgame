@@ -176,6 +176,7 @@ public:
 class CSPHProfileManagerSAMsgEvent : public CHBDataEvent<CSPHProfileManagerSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f75c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090ef198");
 
     CSPHProfileManagerSAMsgEvent(const CSPHProfileManagerSAMsgData &data);
     virtual ~CSPHProfileManagerSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHProfileManagerNotificationListener::CSPHProfileManagerNotificationListener()
 CSPHProfileManagerNotificationListener::~CSPHProfileManagerNotificationListener()
 {
     leave(interfaceSPHProfileManager, this);
+}
+
+void CSPHProfileManagerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

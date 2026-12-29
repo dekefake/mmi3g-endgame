@@ -20,6 +20,8 @@ template CHBDataEvent<CNvidiaDSPMessage>::~CHBDataEvent();
 class CDTCPNvidiaDSPWorkerEvent : public CHBDataEvent<CNvidiaDSPMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09cf6b54");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0873cb58");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0873cb90");
 
     CDTCPNvidiaDSPWorkerEvent(const CNvidiaDSPMessage &data);
     virtual ~CDTCPNvidiaDSPWorkerEvent();
@@ -67,6 +69,7 @@ template CHBDataEvent<CDTCPNvidiaDSPWorkerReadyData>::~CHBDataEvent();
 class CDTCPNvidiaDSPWorkerReadyEvent : public CHBDataEvent<CDTCPNvidiaDSPWorkerReadyData> {
 public:
     static const CHBEventType s_type __asm__("d_09cf6b50");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0873cb74");
 
     CDTCPNvidiaDSPWorkerReadyEvent(const CDTCPNvidiaDSPWorkerReadyData &data);
     virtual ~CDTCPNvidiaDSPWorkerReadyEvent();
@@ -101,4 +104,19 @@ void CDTCPNvidiaDSPWorkerReadyEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CDTCPNvidiaDSPWorkerReadyEvent::deliver(CDTCPNvidiaDSPWorkerReadyEvent *event, CHBEventListener<CDTCPNvidiaDSPWorkerReadyEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CDTCPNvidiaDSPWorkerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDTCPNvidiaDSPWorkerReadyEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDTCPNvidiaDSPWorkerEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

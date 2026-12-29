@@ -15,6 +15,8 @@ template CHBDataEvent<CSWDLMountData>::~CHBDataEvent();
 class CSWDLMountEvent : public CHBDataEvent<CSWDLMountData> {
 public:
     static const CHBEventType s_type __asm__("d_09cf5910");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086a54ac");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_086a54c8");
 
     CSWDLMountEvent(const CSWDLMountData &data);
     virtual ~CSWDLMountEvent();
@@ -49,4 +51,14 @@ void CSWDLMountEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CSWDLMountEvent::deliver(CSWDLMountEvent *event, CHBEventListener<CSWDLMountEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CSWDLMountEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CSWDLMountEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

@@ -20,6 +20,8 @@ template CHBDataEvent<CHBLogFuncEvent>::~CHBDataEvent();
 class CHBLogDevInfoEvent : public CHBDataEvent<CHBLogFuncEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09a6b81c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182afc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182b64");
 
     CHBLogDevInfoEvent(const CHBLogFuncEvent &data);
     virtual ~CHBLogDevInfoEvent();
@@ -54,4 +56,14 @@ void CHBLogDevInfoEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBLogDevInfoEvent::deliver(CHBLogDevInfoEvent *event, CHBEventListener<CHBLogDevInfoEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBLogDevInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBLogDevInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

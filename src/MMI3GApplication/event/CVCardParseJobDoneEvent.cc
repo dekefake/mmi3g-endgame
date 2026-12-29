@@ -15,6 +15,7 @@ template CHBDataEvent<CVCardParseJobDoneData>::~CHBDataEvent();
 class CVCardParseJobDoneEvent : public CHBDataEvent<CVCardParseJobDoneData> {
 public:
     static const CHBEventType s_type __asm__("d_09d002b8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_088a0a84");
 
     CVCardParseJobDoneEvent(const CVCardParseJobDoneData &data);
     virtual ~CVCardParseJobDoneEvent();
@@ -49,4 +50,9 @@ void CVCardParseJobDoneEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CVCardParseJobDoneEvent::deliver(CVCardParseJobDoneEvent *event, CHBEventListener<CVCardParseJobDoneEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CVCardParseJobDoneEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

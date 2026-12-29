@@ -19,6 +19,8 @@ template CHBDataEvent<CWavePlayEvent>::~CHBDataEvent();
 class CHBWavePlayerStateEvent : public CHBDataEvent<CWavePlayEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfebc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08546af0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08546b0c");
 
     CHBWavePlayerStateEvent(const CWavePlayEvent &data);
     virtual ~CHBWavePlayerStateEvent();
@@ -53,4 +55,14 @@ void CHBWavePlayerStateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBWavePlayerStateEvent::deliver(CHBWavePlayerStateEvent *event, CHBEventListener<CHBWavePlayerStateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBWavePlayerStateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBWavePlayerStateEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

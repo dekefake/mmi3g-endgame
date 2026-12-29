@@ -19,6 +19,8 @@ template CHBDataEvent<CDVDTestResultNotification>::~CHBDataEvent();
 class CDiagDVDFinalResultEvent : public CHBDataEvent<CDVDTestResultNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1dc8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0790");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0a98");
 
     CDiagDVDFinalResultEvent(const CDVDTestResultNotification &data);
     virtual ~CDiagDVDFinalResultEvent();
@@ -70,6 +72,8 @@ template CHBDataEvent<CDVDTestProgressNotification>::~CHBDataEvent();
 class CDiagDVDProgressEvent : public CHBDataEvent<CDVDTestProgressNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1dcc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0774");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0ab4");
 
     CDiagDVDProgressEvent(const CDVDTestProgressNotification &data);
     virtual ~CDiagDVDProgressEvent();
@@ -121,6 +125,8 @@ template CHBDataEvent<CDVDTestRateNotification>::~CHBDataEvent();
 class CDiagDVDCurrentRateEvent : public CHBDataEvent<CDVDTestRateNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1dd0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0758");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e0ad0");
 
     CDiagDVDCurrentRateEvent(const CDVDTestRateNotification &data);
     virtual ~CDiagDVDCurrentRateEvent();
@@ -172,6 +178,7 @@ template CHBDataEvent<CDVDTestTimeoutNotification>::~CHBDataEvent();
 class CDiagDVDWatchdogEvent : public CHBDataEvent<CDVDTestTimeoutNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1dc4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e07ac");
 
     CDiagDVDWatchdogEvent(const CDVDTestTimeoutNotification &data);
     virtual ~CDiagDVDWatchdogEvent();
@@ -206,4 +213,39 @@ void CDiagDVDWatchdogEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CDiagDVDWatchdogEvent::deliver(CDiagDVDWatchdogEvent *event, CHBEventListener<CDiagDVDWatchdogEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CDiagDVDCurrentRateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDiagDVDProgressEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDiagDVDFinalResultEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDiagDVDWatchdogEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDiagDVDFinalResultEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CDiagDVDProgressEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CDiagDVDCurrentRateEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

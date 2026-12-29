@@ -248,6 +248,7 @@ public:
 class CSPHTelephonySAMsgEvent : public CHBDataEvent<CSPHTelephonySARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7fd9c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0910c880");
 
     CSPHTelephonySAMsgEvent(const CSPHTelephonySARequest &data);
     virtual ~CSPHTelephonySAMsgEvent();
@@ -290,4 +291,9 @@ CSPHTelephonySAMsgEventListener::CSPHTelephonySAMsgEventListener()
 
 CSPHTelephonySAMsgEventListener::~CSPHTelephonySAMsgEventListener()
 {
+}
+
+void CSPHTelephonySAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

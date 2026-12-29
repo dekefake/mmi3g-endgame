@@ -175,6 +175,7 @@ public:
 class CDSIShellSAMsgEvent : public CHBDataEvent<CDirectoryRange> {
 public:
     static const CHBEventType s_type __asm__("d_09cf6234");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08703e3c");
 
     CDSIShellSAMsgEvent(const CDirectoryRange &data);
     virtual ~CDSIShellSAMsgEvent();
@@ -289,4 +290,9 @@ CDSIShellNotificationListener::CDSIShellNotificationListener()
 CDSIShellNotificationListener::~CDSIShellNotificationListener()
 {
     leave(interfaceDSIShell, this);
+}
+
+void CDSIShellSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

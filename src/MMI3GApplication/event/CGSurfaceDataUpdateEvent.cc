@@ -15,6 +15,7 @@ template CHBDataEvent<CGSurfaceDataUpdateData>::~CHBDataEvent();
 class CGSurfaceDataUpdateEvent : public CHBDataEvent<CGSurfaceDataUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09d8ab50");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08d33ce4");
 
     CGSurfaceDataUpdateEvent(const CGSurfaceDataUpdateData &data);
     virtual ~CGSurfaceDataUpdateEvent();
@@ -49,4 +50,9 @@ void CGSurfaceDataUpdateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGSurfaceDataUpdateEvent::deliver(CGSurfaceDataUpdateEvent *event, CHBEventListener<CGSurfaceDataUpdateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGSurfaceDataUpdateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

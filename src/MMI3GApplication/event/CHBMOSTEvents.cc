@@ -20,6 +20,7 @@ template CHBDataEvent<CHBMOSTServiceEventData>::~CHBDataEvent();
 class CHBMOSTExtFBlockEvent : public CHBDataEvent<CHBMOSTServiceEventData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0fd6c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08dd4994");
 
     CHBMOSTExtFBlockEvent();
     virtual ~CHBMOSTExtFBlockEvent();
@@ -72,6 +73,7 @@ template CHBDataEvent<CHBMOSTErrorData>::~CHBDataEvent();
 class CHBMOSTErrorEvent : public CHBDataEvent<CHBMOSTErrorData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0fd74");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08dd4978");
 
     CHBMOSTErrorEvent();
     virtual ~CHBMOSTErrorEvent();
@@ -124,6 +126,7 @@ template CHBDataEvent<CHBMOSTData>::~CHBDataEvent();
 class CHBMOSTEvent : public CHBDataEvent<CHBMOSTData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0fd78");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08dd495c");
 
     CHBMOSTEvent();
     virtual ~CHBMOSTEvent();
@@ -158,4 +161,19 @@ void CHBMOSTEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBMOSTEvent::deliver(CHBMOSTEvent *event, CHBEventListener<CHBMOSTEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBMOSTEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBMOSTErrorEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBMOSTExtFBlockEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

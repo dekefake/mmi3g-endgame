@@ -15,6 +15,8 @@ template CHBDataEvent<CGAMFMTunerDevCtrlAbortData>::~CHBDataEvent();
 class CGAMFMTunerDevCtrlAbortEvent : public CHBDataEvent<CGAMFMTunerDevCtrlAbortData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd90a8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083457b4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083457d0");
 
     CGAMFMTunerDevCtrlAbortEvent(const CGAMFMTunerDevCtrlAbortData &data);
     virtual ~CGAMFMTunerDevCtrlAbortEvent();
@@ -49,4 +51,14 @@ void CGAMFMTunerDevCtrlAbortEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGAMFMTunerDevCtrlAbortEvent::deliver(CGAMFMTunerDevCtrlAbortEvent *event, CHBEventListener<CGAMFMTunerDevCtrlAbortEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGAMFMTunerDevCtrlAbortEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGAMFMTunerDevCtrlAbortEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

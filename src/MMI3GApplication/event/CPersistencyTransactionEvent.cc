@@ -20,6 +20,7 @@ template CHBDataEvent<CPersistencyTransactionData>::~CHBDataEvent();
 class CPersistencyTransactionEvent : public CHBDataEvent<CPersistencyTransactionData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdf4a0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08513edc");
 
     CPersistencyTransactionEvent(const CPersistencyTransactionData &data);
     virtual ~CPersistencyTransactionEvent();
@@ -54,4 +55,9 @@ void CPersistencyTransactionEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CPersistencyTransactionEvent::deliver(CPersistencyTransactionEvent *event, CHBEventListener<CPersistencyTransactionEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CPersistencyTransactionEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

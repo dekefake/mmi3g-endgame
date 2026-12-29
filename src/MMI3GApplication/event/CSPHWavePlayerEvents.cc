@@ -169,6 +169,7 @@ public:
 class CSPHWavePlayerSAMsgEvent : public CHBDataEvent<CSPHWavePlayerSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d8015c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0911ffd4");
 
     CSPHWavePlayerSAMsgEvent(const CSPHWavePlayerSAMsgData &data);
     virtual ~CSPHWavePlayerSAMsgEvent();
@@ -283,4 +284,9 @@ CSPHWavePlayerNotificationListener::CSPHWavePlayerNotificationListener()
 CSPHWavePlayerNotificationListener::~CSPHWavePlayerNotificationListener()
 {
     leave(interfaceSPHWavePlayer, this);
+}
+
+void CSPHWavePlayerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

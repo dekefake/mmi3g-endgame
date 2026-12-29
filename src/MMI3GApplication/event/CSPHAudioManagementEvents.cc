@@ -169,6 +169,7 @@ public:
 class CSPHAudioManagementSAMsgEvent : public CHBDataEvent<CSPHAudioManagementSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e71c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09093268");
 
     CSPHAudioManagementSAMsgEvent(const CSPHAudioManagementSAMsgData &data);
     virtual ~CSPHAudioManagementSAMsgEvent();
@@ -283,4 +284,9 @@ CSPHAudioManagementNotificationListener::CSPHAudioManagementNotificationListener
 CSPHAudioManagementNotificationListener::~CSPHAudioManagementNotificationListener()
 {
     leave(interfaceSPHAudioManagement, this);
+}
+
+void CSPHAudioManagementSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

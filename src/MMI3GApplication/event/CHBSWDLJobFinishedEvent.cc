@@ -20,6 +20,8 @@ template CHBDataEvent<CHBSWDLJobFinishedEventData>::~CHBDataEvent();
 class CHBSWDLJobFinishedEvent : public CHBDataEvent<CHBSWDLJobFinishedEventData> {
 public:
     static const CHBEventType s_type __asm__("d_09d77774");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086a9fd4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_086afd44");
 
     CHBSWDLJobFinishedEvent(const CHBSWDLJobFinishedEventData &data);
     virtual ~CHBSWDLJobFinishedEvent();
@@ -54,4 +56,14 @@ void CHBSWDLJobFinishedEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBSWDLJobFinishedEvent::deliver(CHBSWDLJobFinishedEvent *event, CHBEventListener<CHBSWDLJobFinishedEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBSWDLJobFinishedEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSWDLJobFinishedEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

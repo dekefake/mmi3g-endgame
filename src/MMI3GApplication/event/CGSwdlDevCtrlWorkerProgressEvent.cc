@@ -20,6 +20,7 @@ template CHBDataEvent<CSWDLProgressEventData>::~CHBDataEvent();
 class CGSwdlDevCtrlWorkerProgressNotificationEvent : public CHBDataEvent<CSWDLProgressEventData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce57ac");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086aa018");
 
     CGSwdlDevCtrlWorkerProgressNotificationEvent(const CSWDLProgressEventData &data);
     virtual ~CGSwdlDevCtrlWorkerProgressNotificationEvent();
@@ -54,4 +55,9 @@ void CGSwdlDevCtrlWorkerProgressNotificationEvent::dispatch(CHBEventDispatcher *
 void CGSwdlDevCtrlWorkerProgressNotificationEvent::deliver(CGSwdlDevCtrlWorkerProgressNotificationEvent *event, CHBEventListener<CGSwdlDevCtrlWorkerProgressNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGSwdlDevCtrlWorkerProgressNotificationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

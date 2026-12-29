@@ -242,6 +242,7 @@ public:
 class CSPHSwdlDeviceInfoSAMsgEvent : public CHBDataEvent<CSPHSwdlDeviceInfoSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7fb1c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09101290");
 
     CSPHSwdlDeviceInfoSAMsgEvent(const CSPHSwdlDeviceInfoSAMsgData &data);
     virtual ~CSPHSwdlDeviceInfoSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHSwdlDeviceInfoSAMsgEventListener::CSPHSwdlDeviceInfoSAMsgEventListener()
 
 CSPHSwdlDeviceInfoSAMsgEventListener::~CSPHSwdlDeviceInfoSAMsgEventListener()
 {
+}
+
+void CSPHSwdlDeviceInfoSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

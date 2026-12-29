@@ -20,6 +20,8 @@ template CHBDataEvent<CBrowserEfiData>::~CHBDataEvent();
 class CHBBrowserEfiEvent : public CHBDataEvent<CBrowserEfiData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98b0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f70");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083984e8");
 
     CHBBrowserEfiEvent(const CBrowserEfiData &data);
     virtual ~CHBBrowserEfiEvent();
@@ -71,6 +73,8 @@ template CHBDataEvent<CBrowserConfigureEfiData>::~CHBDataEvent();
 class CHBBrowserEfiConfigureStatusEvent : public CHBDataEvent<CBrowserConfigureEfiData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98b4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397cd0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398248");
 
     CHBBrowserEfiConfigureStatusEvent(const CBrowserConfigureEfiData &data);
     virtual ~CHBBrowserEfiConfigureStatusEvent();
@@ -105,4 +109,24 @@ void CHBBrowserEfiConfigureStatusEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBBrowserEfiConfigureStatusEvent::deliver(CHBBrowserEfiConfigureStatusEvent *event, CHBEventListener<CHBBrowserEfiConfigureStatusEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserEfiConfigureStatusEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserEfiEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserEfiConfigureStatusEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserEfiEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

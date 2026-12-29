@@ -20,6 +20,8 @@ template CHBDataEvent<CHBBrowserCanWindowOpenResponseData>::~CHBDataEvent();
 class CHBBrowserCanWindowOpenResponseEvent : public CHBDataEvent<CHBBrowserCanWindowOpenResponseData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98d0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c28");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083981a0");
 
     CHBBrowserCanWindowOpenResponseEvent(const CHBBrowserCanWindowOpenResponseData &data);
     virtual ~CHBBrowserCanWindowOpenResponseEvent();
@@ -54,4 +56,14 @@ void CHBBrowserCanWindowOpenResponseEvent::dispatch(CHBEventDispatcher *dispatch
 void CHBBrowserCanWindowOpenResponseEvent::deliver(CHBBrowserCanWindowOpenResponseEvent *event, CHBEventListener<CHBBrowserCanWindowOpenResponseEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserCanWindowOpenResponseEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserCanWindowOpenResponseEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

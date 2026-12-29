@@ -28,6 +28,8 @@ public:
 class CHBWPRouteGuidanceRSPEvent : public CHBDataEvent<CHBWPRouteGuidanceRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a76d2c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081f770c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081f7728");
 
     CHBWPRouteGuidanceRSPEvent(const CHBWPRouteGuidanceRSPData &data);
     virtual ~CHBWPRouteGuidanceRSPEvent();
@@ -70,4 +72,14 @@ CHBWPRouteGuidanceRSPEventListener::CHBWPRouteGuidanceRSPEventListener()
 
 CHBWPRouteGuidanceRSPEventListener::~CHBWPRouteGuidanceRSPEventListener()
 {
+}
+
+void CHBWPRouteGuidanceRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBWPRouteGuidanceRSPEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

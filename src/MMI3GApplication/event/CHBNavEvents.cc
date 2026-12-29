@@ -28,6 +28,7 @@ public:
 class CHBNavPositioningRSPEvent : public CHBDataEvent<CHBNavPositioningRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a76620");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e6ba4");
 
     CHBNavPositioningRSPEvent(const CHBNavPositioningRSPData &data);
     virtual ~CHBNavPositioningRSPEvent();
@@ -97,6 +98,8 @@ public:
 class CHBNavGRMCallBackEvent : public CHBDataEvent<SRouteMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09a7683c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081ec10c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081ec128");
 
     CHBNavGRMCallBackEvent(const SRouteMessage &data);
     virtual ~CHBNavGRMCallBackEvent();
@@ -165,6 +168,7 @@ public:
 class CHBNavRouteGuidanceRSPEvent : public CHBDataEvent<CHBNavRouteGuidanceRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a76918");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081ede4c");
 
     CHBNavRouteGuidanceRSPEvent(const CHBNavRouteGuidanceRSPData &data);
     virtual ~CHBNavRouteGuidanceRSPEvent();
@@ -233,6 +237,8 @@ public:
 class CHBNavDSMRSPEvent : public CHBDataEvent<CHBNavDSMRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a76a84");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081f38b8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081f38d4");
 
     CHBNavDSMRSPEvent(const CHBNavDSMRSPData &data);
     virtual ~CHBNavDSMRSPEvent();
@@ -302,6 +308,7 @@ public:
 class CHBNavSotRSPEvent : public CHBDataEvent<CNavServiceEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d1124c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e46c48");
 
     CHBNavSotRSPEvent(const CNavServiceEventId &data);
     virtual ~CHBNavSotRSPEvent();
@@ -371,6 +378,7 @@ public:
 class CHBNavPropRGStrRSPEvent : public CHBDataEvent<CNavRouteGuidanceEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d1125c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e47ce8");
 
     CHBNavPropRGStrRSPEvent(const CNavRouteGuidanceEventId &data);
     virtual ~CHBNavPropRGStrRSPEvent();
@@ -440,6 +448,7 @@ public:
 class CHBNavMMIRSPEvent : public CHBDataEvent<CNavControlEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11268");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e481e0");
 
     CHBNavMMIRSPEvent(const CNavControlEventId &data);
     virtual ~CHBNavMMIRSPEvent();
@@ -509,6 +518,7 @@ public:
 class CHBNavLIQueueEvent : public CHBDataEvent<CNavNewTripEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11250");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e486d8");
 
     CHBNavLIQueueEvent(const CNavNewTripEventId &data);
     virtual ~CHBNavLIQueueEvent();
@@ -578,6 +588,7 @@ public:
 class CHBNavICBRSPEvent : public CHBDataEvent<CNavOutputEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11260");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e48bd0");
 
     CHBNavICBRSPEvent(const CNavOutputEventId &data);
     virtual ~CHBNavICBRSPEvent();
@@ -647,6 +658,7 @@ public:
 class CHBNavGRMRSPEvent : public CHBDataEvent<CNavRouteDisplayEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11264");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e490c8");
 
     CHBNavGRMRSPEvent(const CNavRouteDisplayEventId &data);
     virtual ~CHBNavGRMRSPEvent();
@@ -716,6 +728,7 @@ public:
 class CHBNavGRMQueueEvent : public CHBDataEvent<CNavPositioningEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11254");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e495c0");
 
     CHBNavGRMQueueEvent(const CNavPositioningEventId &data);
     virtual ~CHBNavGRMQueueEvent();
@@ -785,6 +798,7 @@ public:
 class CHBNavDTIRSPEvent : public CHBDataEvent<CNavDistanceTimeEventId> {
 public:
     static const CHBEventType s_type __asm__("d_09d11258");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08e49ab8");
 
     CHBNavDTIRSPEvent(const CNavDistanceTimeEventId &data);
     virtual ~CHBNavDTIRSPEvent();
@@ -827,4 +841,74 @@ CHBNavDTIRSPEventListener::CHBNavDTIRSPEventListener()
 
 CHBNavDTIRSPEventListener::~CHBNavDTIRSPEventListener()
 {
+}
+
+void CHBNavPositioningRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavGRMCallBackEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavGRMCallBackEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBNavRouteGuidanceRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavDSMRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavDSMRSPEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBNavSotRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavPropRGStrRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavMMIRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavLIQueueEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavICBRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavGRMRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavGRMQueueEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavDTIRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

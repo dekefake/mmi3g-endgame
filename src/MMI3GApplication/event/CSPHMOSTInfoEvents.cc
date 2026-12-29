@@ -170,6 +170,7 @@ public:
 class CSPHMOSTInfoSAMsgEvent : public CHBDataEvent<CSPHMOSTInfoSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f39c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090d5c38");
 
     CSPHMOSTInfoSAMsgEvent(const CSPHMOSTInfoSAMsgData &data);
     virtual ~CSPHMOSTInfoSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHMOSTInfoNotificationListener::CSPHMOSTInfoNotificationListener()
 CSPHMOSTInfoNotificationListener::~CSPHMOSTInfoNotificationListener()
 {
     leave(interfaceSPHMOSTInfo, this);
+}
+
+void CSPHMOSTInfoSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

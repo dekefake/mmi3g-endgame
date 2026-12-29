@@ -19,6 +19,8 @@ template CHBDataEvent<CHBNavMapRSPData>::~CHBDataEvent();
 class CHBNavMapRSPEvent : public CHBDataEvent<CHBNavMapRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a76510");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e455c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e4594");
 
     CHBNavMapRSPEvent(const CHBNavMapRSPData &data);
     virtual ~CHBNavMapRSPEvent();
@@ -80,6 +82,8 @@ public:
 class CHBNavMapCallBackEvent : public CHBDataEvent<SMapIntersectionMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09a76514");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e4578");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e45b0");
 
     CHBNavMapCallBackEvent(const SMapIntersectionMessage &data);
     virtual ~CHBNavMapCallBackEvent();
@@ -149,6 +153,8 @@ public:
 class CHBNavMapRouteDisplayCallBackEvent : public CHBDataEvent<SMrdSegmentsMessage> {
 public:
     static const CHBEventType s_type __asm__("d_09a7655c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e5d34");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_081e5d50");
 
     CHBNavMapRouteDisplayCallBackEvent(const SMrdSegmentsMessage &data);
     virtual ~CHBNavMapRouteDisplayCallBackEvent();
@@ -191,4 +197,34 @@ CHBNavMapRouteDisplayCallBackEventListener::CHBNavMapRouteDisplayCallBackEventLi
 
 CHBNavMapRouteDisplayCallBackEventListener::~CHBNavMapRouteDisplayCallBackEventListener()
 {
+}
+
+void CHBNavMapRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavMapCallBackEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavMapRSPEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBNavMapCallBackEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBNavMapRouteDisplayCallBackEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBNavMapRouteDisplayCallBackEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

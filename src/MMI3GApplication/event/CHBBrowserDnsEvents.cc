@@ -20,6 +20,8 @@ template CHBDataEvent<CBrowserResolveResult>::~CHBDataEvent();
 class CHBBrowserDnsResponseEvent : public CHBDataEvent<CBrowserResolveResult> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98b8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398088");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398600");
 
     CHBBrowserDnsResponseEvent(const CBrowserResolveResult &data);
     virtual ~CHBBrowserDnsResponseEvent();
@@ -72,6 +74,8 @@ template CHBDataEvent<CBrowserResolveEvent>::~CHBDataEvent();
 class CHBBrowserDnsRequestEvent : public CHBDataEvent<CBrowserResolveEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839806c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083985e4");
 
     CHBBrowserDnsRequestEvent(const CBrowserResolveEvent &data);
     virtual ~CHBBrowserDnsRequestEvent();
@@ -106,4 +110,24 @@ void CHBBrowserDnsRequestEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBBrowserDnsRequestEvent::deliver(CHBBrowserDnsRequestEvent *event, CHBEventListener<CHBBrowserDnsRequestEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserDnsRequestEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserDnsResponseEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserDnsRequestEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserDnsResponseEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

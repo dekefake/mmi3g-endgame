@@ -28,6 +28,7 @@ public:
 class CHBSiriusDataRSPEvent : public CHBDataEvent<CHBSiriusDataRSPData> {
 public:
     static const CHBEventType s_type __asm__("d_09a75e38");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_081b5348");
 
     CHBSiriusDataRSPEvent(const CHBSiriusDataRSPData &data);
     virtual ~CHBSiriusDataRSPEvent();
@@ -70,4 +71,9 @@ CHBSiriusDataRSPEventListener::CHBSiriusDataRSPEventListener()
 
 CHBSiriusDataRSPEventListener::~CHBSiriusDataRSPEventListener()
 {
+}
+
+void CHBSiriusDataRSPEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

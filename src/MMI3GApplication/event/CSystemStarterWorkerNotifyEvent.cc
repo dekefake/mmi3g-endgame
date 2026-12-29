@@ -15,6 +15,7 @@ template CHBDataEvent<CSystemStarterWorkerData>::~CHBDataEvent();
 class CSystemStarterWorkerNotifyEvent : public CHBDataEvent<CSystemStarterWorkerData> {
 public:
     static const CHBEventType s_type __asm__("d_09d0269c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_088dd00c");
 
     CSystemStarterWorkerNotifyEvent(const CSystemStarterWorkerData &data);
     virtual ~CSystemStarterWorkerNotifyEvent();
@@ -49,4 +50,9 @@ void CSystemStarterWorkerNotifyEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CSystemStarterWorkerNotifyEvent::deliver(CSystemStarterWorkerNotifyEvent *event, CHBEventListener<CSystemStarterWorkerNotifyEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CSystemStarterWorkerNotifyEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

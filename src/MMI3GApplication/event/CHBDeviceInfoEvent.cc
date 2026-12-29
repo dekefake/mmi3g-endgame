@@ -20,6 +20,8 @@ template CHBDataEvent<CHBFunctionEvent>::~CHBDataEvent();
 class CHBDeviceInfoEvent : public CHBDataEvent<CHBFunctionEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09a6b948");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182b18");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08182b80");
 
     CHBDeviceInfoEvent(const CHBFunctionEvent &data);
     virtual ~CHBDeviceInfoEvent();
@@ -54,4 +56,14 @@ void CHBDeviceInfoEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBDeviceInfoEvent::deliver(CHBDeviceInfoEvent *event, CHBEventListener<CHBDeviceInfoEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBDeviceInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBDeviceInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

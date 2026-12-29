@@ -19,6 +19,8 @@ template CHBDataEvent<CBrowserReadEvent>::~CHBDataEvent();
 class CHBBrowserNetReadRequestEvent : public CHBDataEvent<CBrowserReadEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9874");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398130");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083986a8");
 
     CHBBrowserNetReadRequestEvent();
     virtual ~CHBBrowserNetReadRequestEvent();
@@ -53,4 +55,14 @@ void CHBBrowserNetReadRequestEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBBrowserNetReadRequestEvent::deliver(CHBBrowserNetReadRequestEvent *event, CHBEventListener<CHBBrowserNetReadRequestEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserNetReadRequestEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserNetReadRequestEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

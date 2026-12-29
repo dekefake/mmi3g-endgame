@@ -176,6 +176,7 @@ public:
 class CSPHDABTunerSAMsgEvent : public CHBDataEvent<CSPHDABTunerSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ee9c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090bd2e4");
 
     CSPHDABTunerSAMsgEvent(const CSPHDABTunerSAMsgData &data);
     virtual ~CSPHDABTunerSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHDABTunerNotificationListener::CSPHDABTunerNotificationListener()
 CSPHDABTunerNotificationListener::~CSPHDABTunerNotificationListener()
 {
     leave(interfaceSPHDABTuner, this);
+}
+
+void CSPHDABTunerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

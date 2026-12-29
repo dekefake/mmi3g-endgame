@@ -20,6 +20,8 @@ template CHBDataEvent<CHddPartitionDetails>::~CHBDataEvent();
 class CHddMgrAccessPartitionExtEvent : public CHBDataEvent<CHddPartitionDetails> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfa44");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e598");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e678");
 
     CHddMgrAccessPartitionExtEvent(const CHddPartitionDetails &data);
     virtual ~CHddMgrAccessPartitionExtEvent();
@@ -72,6 +74,8 @@ template CHBDataEvent<CHddPartitionList>::~CHBDataEvent();
 class CHddMgrAccessEvent : public CHBDataEvent<CHddPartitionList> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfa48");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e57c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e65c");
 
     CHddMgrAccessEvent(const CHddPartitionList &data);
     virtual ~CHddMgrAccessEvent();
@@ -119,6 +123,8 @@ template CHBDataEvent<CHddMgrInfoData>::~CHBDataEvent();
 class CHddMgrInfoEvent : public CHBDataEvent<CHddMgrInfoData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfafc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e560");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e640");
 
     CHddMgrInfoEvent(const CHddMgrInfoData &data);
     virtual ~CHddMgrInfoEvent();
@@ -171,6 +177,8 @@ template CHBDataEvent<CConnectionLostEvent>::~CHBDataEvent();
 class CHddMgrConnectionLostEvent : public CHBDataEvent<CConnectionLostEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfa38");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e5ec");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e6cc");
 
     CHddMgrConnectionLostEvent(const CConnectionLostEvent &data);
     virtual ~CHddMgrConnectionLostEvent();
@@ -205,4 +213,44 @@ void CHddMgrConnectionLostEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHddMgrConnectionLostEvent::deliver(CHddMgrConnectionLostEvent *event, CHBEventListener<CHddMgrConnectionLostEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHddMgrInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHddMgrAccessEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHddMgrAccessPartitionExtEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHddMgrConnectionLostEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHddMgrInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHddMgrAccessEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHddMgrAccessPartitionExtEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHddMgrConnectionLostEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

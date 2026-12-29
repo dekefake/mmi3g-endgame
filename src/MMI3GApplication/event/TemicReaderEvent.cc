@@ -20,6 +20,7 @@ template CHBDataEvent<CHBString>::~CHBDataEvent();
 class TemicReaderEvent : public CHBDataEvent<CHBString> {
 public:
     static const CHBEventType s_type __asm__("d_09d08ea4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_089ec988");
 
     TemicReaderEvent(const CHBString &data);
     virtual ~TemicReaderEvent();
@@ -54,4 +55,9 @@ void TemicReaderEvent::dispatch(CHBEventDispatcher *dispatcher)
 void TemicReaderEvent::deliver(TemicReaderEvent *event, CHBEventListener<TemicReaderEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void TemicReaderEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

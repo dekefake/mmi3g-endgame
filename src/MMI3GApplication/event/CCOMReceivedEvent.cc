@@ -20,6 +20,7 @@ template CHBDataEvent<CCOMData>::~CHBDataEvent();
 class CCOMReceivedEvent : public CHBDataEvent<CCOMData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce56f4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086bcc1c");
 
     CCOMReceivedEvent(const CCOMData &data);
     virtual ~CCOMReceivedEvent();
@@ -54,4 +55,9 @@ void CCOMReceivedEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CCOMReceivedEvent::deliver(CCOMReceivedEvent *event, CHBEventListener<CCOMReceivedEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CCOMReceivedEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

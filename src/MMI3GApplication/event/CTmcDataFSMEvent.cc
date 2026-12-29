@@ -24,6 +24,8 @@ public:
 class CTmcDataFSMEvent : public CHBDataEvent<CTmcDataFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09a6c974");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_080e5748");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_080e5764");
 
     CTmcDataFSMEvent(const CTmcDataFSMData &data);
     virtual ~CTmcDataFSMEvent();
@@ -66,4 +68,14 @@ CTmcDataFSMEventListener::CTmcDataFSMEventListener()
 
 CTmcDataFSMEventListener::~CTmcDataFSMEventListener()
 {
+}
+
+void CTmcDataFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CTmcDataFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

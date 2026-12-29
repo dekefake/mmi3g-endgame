@@ -24,6 +24,8 @@ public:
 class CTelephonyFSMEvent : public CHBDataEvent<CTelephonyFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d83518");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09221a94");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_09221ab0");
 
     CTelephonyFSMEvent(const CTelephonyFSMData &data);
     virtual ~CTelephonyFSMEvent();
@@ -66,4 +68,14 @@ CTelephonyFSMEventListener::CTelephonyFSMEventListener()
 
 CTelephonyFSMEventListener::~CTelephonyFSMEventListener()
 {
+}
+
+void CTelephonyFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CTelephonyFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

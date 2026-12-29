@@ -17,6 +17,8 @@ template CHBDataEvent<CVideoWatchdogNotification>::~CHBDataEvent();
 class CVideoWatchdogNotificationEvent : public CHBDataEvent<CVideoWatchdogNotification> {
 public:
     static const CHBEventType s_type __asm__("d_09cdbf68");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0842988c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_084298a8");
 
     CVideoWatchdogNotificationEvent(const CVideoWatchdogNotification &data);
     virtual ~CVideoWatchdogNotificationEvent();
@@ -51,4 +53,14 @@ void CVideoWatchdogNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CVideoWatchdogNotificationEvent::deliver(CVideoWatchdogNotificationEvent *event, CHBEventListener<CVideoWatchdogNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CVideoWatchdogNotificationEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CVideoWatchdogNotificationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

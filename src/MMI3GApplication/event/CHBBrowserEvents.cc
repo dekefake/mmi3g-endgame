@@ -19,6 +19,8 @@ template CHBDataEvent<CBrowserErrorData>::~CHBDataEvent();
 class CHBBrowserErrorEvent : public CHBDataEvent<CBrowserErrorData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98ac");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c98");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398210");
 
     CHBBrowserErrorEvent(const CBrowserErrorData &data);
     virtual ~CHBBrowserErrorEvent();
@@ -70,6 +72,8 @@ template CHBDataEvent<CBrowserSearchData>::~CHBDataEvent();
 class CHBBrowserSearchTextEvent : public CHBDataEvent<CBrowserSearchData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9858");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398114");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839868c");
 
     CHBBrowserSearchTextEvent(const CBrowserSearchData &data);
     virtual ~CHBBrowserSearchTextEvent();
@@ -121,6 +125,8 @@ template CHBDataEvent<CBrowserCertificateData>::~CHBDataEvent();
 class CHBBrowserRemoveAllCertificatesEvent : public CHBDataEvent<CBrowserCertificateData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd985c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398034");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083985ac");
 
     CHBBrowserRemoveAllCertificatesEvent(const CBrowserCertificateData &data);
     virtual ~CHBBrowserRemoveAllCertificatesEvent();
@@ -172,6 +178,8 @@ template CHBDataEvent<CBrowserAddCertificateData>::~CHBDataEvent();
 class CHBBrowserAddCertificateEvent : public CHBDataEvent<CBrowserAddCertificateData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98e0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398018");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398590");
 
     CHBBrowserAddCertificateEvent(const CBrowserAddCertificateData &data);
     virtual ~CHBBrowserAddCertificateEvent();
@@ -223,6 +231,8 @@ template CHBDataEvent<CBrowserModifyCookieData>::~CHBDataEvent();
 class CHBBrowserModifyCookieEvent : public CHBDataEvent<CBrowserModifyCookieData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9880");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397fc4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839853c");
 
     CHBBrowserModifyCookieEvent(const CBrowserModifyCookieData &data);
     virtual ~CHBBrowserModifyCookieEvent();
@@ -274,6 +284,8 @@ template CHBDataEvent<CBrowserDeleteCookieData>::~CHBDataEvent();
 class CHBBrowserDeleteCookieEvent : public CHBDataEvent<CBrowserDeleteCookieData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98c0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397fa8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398520");
 
     CHBBrowserDeleteCookieEvent(const CBrowserDeleteCookieData &data);
     virtual ~CHBBrowserDeleteCookieEvent();
@@ -325,6 +337,8 @@ template CHBDataEvent<CBrowserAddCookieData>::~CHBDataEvent();
 class CHBBrowserAddCookieEvent : public CHBDataEvent<CBrowserAddCookieData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98dc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f8c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398504");
 
     CHBBrowserAddCookieEvent(const CBrowserAddCookieData &data);
     virtual ~CHBBrowserAddCookieEvent();
@@ -376,6 +390,8 @@ template CHBDataEvent<CBrowserPanelData>::~CHBDataEvent();
 class CHBBrowserNewWindowEvent : public CHBDataEvent<CBrowserPanelData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd986c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397de8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398360");
 
     CHBBrowserNewWindowEvent(const CBrowserPanelData &data);
     virtual ~CHBBrowserNewWindowEvent();
@@ -428,6 +444,8 @@ template CHBDataEvent<CBrowserElementData>::~CHBDataEvent();
 class CHBBrowserMouseOverInfoEvent : public CHBDataEvent<CBrowserElementData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd987c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398050");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083985c8");
 
     CHBBrowserMouseOverInfoEvent(const CBrowserElementData &data);
     virtual ~CHBBrowserMouseOverInfoEvent();
@@ -479,6 +497,8 @@ template CHBDataEvent<CHBBrowserStoppedData>::~CHBDataEvent();
 class CHBBrowserStoppedEvent : public CHBDataEvent<CHBBrowserStoppedData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9850");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e58");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083983d0");
 
     CHBBrowserStoppedEvent();
     virtual ~CHBBrowserStoppedEvent();
@@ -530,6 +550,8 @@ template CHBDataEvent<CBrowserHistoryClearedData>::~CHBDataEvent();
 class CHBBrowserClearHistoryEvent : public CHBDataEvent<CBrowserHistoryClearedData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98cc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c44");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083981bc");
 
     CHBBrowserClearHistoryEvent();
     virtual ~CHBBrowserClearHistoryEvent();
@@ -581,6 +603,8 @@ template CHBDataEvent<CBrowserCacheDeletedData>::~CHBDataEvent();
 class CHBBrowserDeleteCacheEvent : public CHBDataEvent<CBrowserCacheDeletedData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98c4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c7c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083981f4");
 
     CHBBrowserDeleteCacheEvent();
     virtual ~CHBBrowserDeleteCacheEvent();
@@ -632,6 +656,8 @@ template CHBDataEvent<CBrowserLoadData>::~CHBDataEvent();
 class CHBBrowserTimerEvent : public CHBDataEvent<CBrowserLoadData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd984c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e74");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083983ec");
 
     CHBBrowserTimerEvent(const CBrowserLoadData &data);
     virtual ~CHBBrowserTimerEvent();
@@ -683,6 +709,8 @@ template CHBDataEvent<CBrowserPreferencesData>::~CHBDataEvent();
 class CHBBrowserSetPreferencesEvent : public CHBDataEvent<CBrowserPreferencesData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9854");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e3c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083983b4");
 
     CHBBrowserSetPreferencesEvent(const CBrowserPreferencesData &data);
     virtual ~CHBBrowserSetPreferencesEvent();
@@ -734,6 +762,8 @@ template CHBDataEvent<CBrowserInitData>::~CHBDataEvent();
 class CHBBrowserInitBrowserEvent : public CHBDataEvent<CBrowserInitData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9898");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d40");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083982b8");
 
     CHBBrowserInitBrowserEvent(const CBrowserInitData &data);
     virtual ~CHBBrowserInitBrowserEvent();
@@ -786,6 +816,8 @@ template CHBDataEvent<CBrowserMemoryErrorData>::~CHBDataEvent();
 class CHBBrowserErrorMessageEvent : public CHBDataEvent<CBrowserMemoryErrorData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98a8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397cb4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839822c");
 
     CHBBrowserErrorMessageEvent(const CBrowserMemoryErrorData &data);
     virtual ~CHBBrowserErrorMessageEvent();
@@ -838,6 +870,8 @@ template CHBDataEvent<CBrowserFocusElement>::~CHBDataEvent();
 class CHBBrowserLinkStateEvent : public CHBDataEvent<CBrowserFocusElement> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9884");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397dcc");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398344");
 
     CHBBrowserLinkStateEvent(const CBrowserFocusElement &data);
     virtual ~CHBBrowserLinkStateEvent();
@@ -890,6 +924,8 @@ template CHBDataEvent<CBrowserTextData>::~CHBDataEvent();
 class CHBBrowserHtmlSpellerEvent : public CHBDataEvent<CBrowserTextData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98a4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397cec");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398264");
 
     CHBBrowserHtmlSpellerEvent(const CBrowserTextData &data);
     virtual ~CHBBrowserHtmlSpellerEvent();
@@ -942,6 +978,8 @@ template CHBDataEvent<CBrowserOpenWindowData>::~CHBDataEvent();
 class CHBBrowserCanWindowOpenEvent : public CHBDataEvent<CBrowserOpenWindowData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98d4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c0c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398184");
 
     CHBBrowserCanWindowOpenEvent(const CBrowserOpenWindowData &data);
     virtual ~CHBBrowserCanWindowOpenEvent();
@@ -994,6 +1032,8 @@ template CHBDataEvent<CBrowserCookieDialogData>::~CHBDataEvent();
 class CHBBrowserAcceptCookieEvent : public CHBDataEvent<CBrowserCookieDialogData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98e4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397ffc");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398574");
 
     CHBBrowserAcceptCookieEvent(const CBrowserCookieDialogData &data);
     virtual ~CHBBrowserAcceptCookieEvent();
@@ -1046,6 +1086,8 @@ template CHBDataEvent<CBrowserLeaveSecureData>::~CHBDataEvent();
 class CHBBrowserAskWhenLeavingSecureConnEvent : public CHBDataEvent<CBrowserLeaveSecureData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98d8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083980f8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398670");
 
     CHBBrowserAskWhenLeavingSecureConnEvent(const CBrowserLeaveSecureData &data);
     virtual ~CHBBrowserAskWhenLeavingSecureConnEvent();
@@ -1098,6 +1140,8 @@ template CHBDataEvent<CBrowserHttpStatusData>::~CHBDataEvent();
 class CHBBrowserHttpStatusCodeEvent : public CHBDataEvent<CBrowserHttpStatusData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd989c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d24");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839829c");
 
     CHBBrowserHttpStatusCodeEvent(const CBrowserHttpStatusData &data);
     virtual ~CHBBrowserHttpStatusCodeEvent();
@@ -1149,6 +1193,8 @@ template CHBDataEvent<CBrowserFocusableData>::~CHBDataEvent();
 class CHBBrowserPageHasLinkEvent : public CHBDataEvent<CBrowserFocusableData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9864");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e20");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398398");
 
     CHBBrowserPageHasLinkEvent(const CBrowserFocusableData &data);
     virtual ~CHBBrowserPageHasLinkEvent();
@@ -1200,6 +1246,8 @@ template CHBDataEvent<CBrowserSecurityData>::~CHBDataEvent();
 class CHBBrowserPageHasFramesEvent : public CHBDataEvent<CBrowserSecurityData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9868");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e04");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839837c");
 
     CHBBrowserPageHasFramesEvent(const CBrowserSecurityData &data);
     virtual ~CHBBrowserPageHasFramesEvent();
@@ -1252,6 +1300,8 @@ template CHBDataEvent<CBrowserSetLocationData>::~CHBDataEvent();
 class CHBBrowserQuerySetLocationEvent : public CHBDataEvent<CBrowserSetLocationData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9860");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083980a4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839861c");
 
     CHBBrowserQuerySetLocationEvent(const CBrowserSetLocationData &data);
     virtual ~CHBBrowserQuerySetLocationEvent();
@@ -1304,6 +1354,8 @@ template CHBDataEvent<CBrowserLoginDialogData>::~CHBDataEvent();
 class CHBBrowserHttpLoginDialogEvent : public CHBDataEvent<CBrowserLoginDialogData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98a0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d08");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398280");
 
     CHBBrowserHttpLoginDialogEvent(const CBrowserLoginDialogData &data);
     virtual ~CHBBrowserHttpLoginDialogEvent();
@@ -1356,6 +1408,8 @@ template CHBDataEvent<CBrowserCertificateDialogData>::~CHBDataEvent();
 class CHBBrowserLoadUnsecurePageEvent : public CHBDataEvent<CBrowserCertificateDialogData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9888");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397db0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398328");
 
     CHBBrowserLoadUnsecurePageEvent(const CBrowserCertificateDialogData &data);
     virtual ~CHBBrowserLoadUnsecurePageEvent();
@@ -1408,6 +1462,8 @@ template CHBDataEvent<CBrowserAlertData>::~CHBDataEvent();
 class CHBBrowserJavaScriptAlertEvent : public CHBDataEvent<CBrowserAlertData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9894");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d5c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083982d4");
 
     CHBBrowserJavaScriptAlertEvent(const CBrowserAlertData &data);
     virtual ~CHBBrowserJavaScriptAlertEvent();
@@ -1460,6 +1516,8 @@ template CHBDataEvent<CBrowserConfirmDialogData>::~CHBDataEvent();
 class CHBBrowserJavaScriptConfirmEvent : public CHBDataEvent<CBrowserConfirmDialogData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9890");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d78");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083982f0");
 
     CHBBrowserJavaScriptConfirmEvent(const CBrowserConfirmDialogData &data);
     virtual ~CHBBrowserJavaScriptConfirmEvent();
@@ -1511,6 +1569,8 @@ template CHBDataEvent<CBrowserWindowClosedData>::~CHBDataEvent();
 class CHBBrowserCloseWindowEvent : public CHBDataEvent<CBrowserWindowClosedData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd98c8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397c60");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083981d8");
 
     CHBBrowserCloseWindowEvent(const CBrowserWindowClosedData &data);
     virtual ~CHBBrowserCloseWindowEvent();
@@ -1563,6 +1623,8 @@ template CHBDataEvent<CBrowserPromptDialogData>::~CHBDataEvent();
 class CHBBrowserScriptPromptEvent : public CHBDataEvent<CBrowserPromptDialogData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd988c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397d94");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839830c");
 
     CHBBrowserScriptPromptEvent(const CBrowserPromptDialogData &data);
     virtual ~CHBBrowserScriptPromptEvent();
@@ -1597,4 +1659,314 @@ void CHBBrowserScriptPromptEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBBrowserScriptPromptEvent::deliver(CHBBrowserScriptPromptEvent *event, CHBEventListener<CHBBrowserScriptPromptEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserCanWindowOpenEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserClearHistoryEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserCloseWindowEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserDeleteCacheEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserErrorEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserErrorMessageEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserHtmlSpellerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserHttpLoginDialogEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserHttpStatusCodeEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserInitBrowserEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserJavaScriptAlertEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserJavaScriptConfirmEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserScriptPromptEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserLoadUnsecurePageEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserLinkStateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserNewWindowEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserPageHasFramesEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserPageHasLinkEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserSetPreferencesEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserStoppedEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserTimerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserAddCookieEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserDeleteCookieEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserModifyCookieEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserAcceptCookieEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserAddCertificateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserRemoveAllCertificatesEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserMouseOverInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserQuerySetLocationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserAskWhenLeavingSecureConnEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserSearchTextEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserCanWindowOpenEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserClearHistoryEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserCloseWindowEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserDeleteCacheEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserErrorEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserErrorMessageEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserHtmlSpellerEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserHttpLoginDialogEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserHttpStatusCodeEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserInitBrowserEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserJavaScriptAlertEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserJavaScriptConfirmEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserScriptPromptEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserLoadUnsecurePageEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserLinkStateEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserNewWindowEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserPageHasFramesEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserPageHasLinkEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserSetPreferencesEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserStoppedEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserTimerEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserAddCookieEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserDeleteCookieEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserModifyCookieEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserAcceptCookieEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserAddCertificateEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserRemoveAllCertificatesEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserMouseOverInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserQuerySetLocationEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserAskWhenLeavingSecureConnEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserSearchTextEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

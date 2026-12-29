@@ -15,6 +15,8 @@ template CHBDataEvent<CBrowserMountJobMsgData>::~CHBDataEvent();
 class CBrowserMountJobMsgEvent : public CHBDataEvent<CBrowserMountJobMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09cfc738");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0881e78c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0881e7a8");
 
     CBrowserMountJobMsgEvent(const CBrowserMountJobMsgData &data);
     virtual ~CBrowserMountJobMsgEvent();
@@ -49,4 +51,14 @@ void CBrowserMountJobMsgEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CBrowserMountJobMsgEvent::deliver(CBrowserMountJobMsgEvent *event, CHBEventListener<CBrowserMountJobMsgEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CBrowserMountJobMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CBrowserMountJobMsgEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

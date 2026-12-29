@@ -15,6 +15,7 @@ template CHBDataEvent<CDABTunerIPCheckData>::~CHBDataEvent();
 class CDABTunerIPCheckEvent : public CHBDataEvent<CDABTunerIPCheckData> {
 public:
     static const CHBEventType s_type __asm__("d_09d00958");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_088aec84");
 
     CDABTunerIPCheckEvent(const CDABTunerIPCheckData &data);
     virtual ~CDABTunerIPCheckEvent();
@@ -49,4 +50,9 @@ void CDABTunerIPCheckEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CDABTunerIPCheckEvent::deliver(CDABTunerIPCheckEvent *event, CHBEventListener<CDABTunerIPCheckEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CDABTunerIPCheckEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

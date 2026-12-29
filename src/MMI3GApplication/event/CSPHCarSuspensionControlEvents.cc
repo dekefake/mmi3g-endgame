@@ -170,6 +170,7 @@ public:
 class CSPHCarSuspensionControlSAMsgEvent : public CHBDataEvent<CSPHCarSuspensionControlSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7edfc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090ba098");
 
     CSPHCarSuspensionControlSAMsgEvent(const CSPHCarSuspensionControlSAMsgData &data);
     virtual ~CSPHCarSuspensionControlSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHCarSuspensionControlNotificationListener::CSPHCarSuspensionControlNotificati
 CSPHCarSuspensionControlNotificationListener::~CSPHCarSuspensionControlNotificationListener()
 {
     leave(interfaceSPHCarSuspensionControl, this);
+}
+
+void CSPHCarSuspensionControlSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

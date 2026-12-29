@@ -19,6 +19,8 @@ template CHBDataEvent<CMlDeviceInfoQueryData>::~CHBDataEvent();
 class CMlDeviceInfoQueryEvent : public CHBDataEvent<CMlDeviceInfoQueryData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1d38");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085dccf8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085dd3bc");
 
     CMlDeviceInfoQueryEvent(const CMlDeviceInfoQueryData &data);
     virtual ~CMlDeviceInfoQueryEvent();
@@ -71,6 +73,8 @@ template CHBDataEvent<CMlDeviceInfoListeningData>::~CHBDataEvent();
 class CMlDeviceInfoListeningEvent : public CHBDataEvent<CMlDeviceInfoListeningData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1d3c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085dcd14");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085dd3a0");
 
     CMlDeviceInfoListeningEvent(const CMlDeviceInfoListeningData &data);
     virtual ~CMlDeviceInfoListeningEvent();
@@ -105,4 +109,24 @@ void CMlDeviceInfoListeningEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CMlDeviceInfoListeningEvent::deliver(CMlDeviceInfoListeningEvent *event, CHBEventListener<CMlDeviceInfoListeningEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CMlDeviceInfoQueryEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CMlDeviceInfoListeningEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CMlDeviceInfoListeningEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CMlDeviceInfoQueryEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

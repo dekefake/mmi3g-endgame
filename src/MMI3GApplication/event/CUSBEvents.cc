@@ -20,6 +20,7 @@ template CHBDataEvent<CUSBPowerData>::~CHBDataEvent();
 class CUSBPowerEvent : public CHBDataEvent<CUSBPowerData> {
 public:
     static const CHBEventType s_type __asm__("d_09d08c24");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_089bf928");
 
     CUSBPowerEvent(const CUSBPowerData &data);
     virtual ~CUSBPowerEvent();
@@ -72,6 +73,8 @@ template CHBDataEvent<CMediaLauncherEvent>::~CHBDataEvent();
 class CUSBSDCEvent : public CHBDataEvent<CMediaLauncherEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09d08c40");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_089bf90c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_089bf944");
 
     CUSBSDCEvent(const CMediaLauncherEvent &data);
     virtual ~CUSBSDCEvent();
@@ -106,4 +109,19 @@ void CUSBSDCEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CUSBSDCEvent::deliver(CUSBSDCEvent *event, CHBEventListener<CUSBSDCEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CUSBSDCEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CUSBPowerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CUSBSDCEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

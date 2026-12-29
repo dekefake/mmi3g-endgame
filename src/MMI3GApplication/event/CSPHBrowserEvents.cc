@@ -176,6 +176,7 @@ public:
 class CSPHBrowserSAMsgEvent : public CHBDataEvent<CSPHBrowserSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e85c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09099124");
 
     CSPHBrowserSAMsgEvent(const CSPHBrowserSAMsgData &data);
     virtual ~CSPHBrowserSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHBrowserNotificationListener::CSPHBrowserNotificationListener()
 CSPHBrowserNotificationListener::~CSPHBrowserNotificationListener()
 {
     leave(interfaceSPHBrowser, this);
+}
+
+void CSPHBrowserSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

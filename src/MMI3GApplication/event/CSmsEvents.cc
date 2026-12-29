@@ -24,6 +24,8 @@ public:
 class CSmsPresCntrlFSMEvent : public CHBDataEvent<CSmsPresCntrlFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d05fa0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08972b04");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08972b20");
 
     CSmsPresCntrlFSMEvent(const CSmsPresCntrlFSMData &data);
     virtual ~CSmsPresCntrlFSMEvent();
@@ -88,6 +90,8 @@ public:
 class CSmsGenOAIfFSMEvent : public CHBDataEvent<CSmsGenOAIfFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d05fbc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08973ba0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08973bbc");
 
     CSmsGenOAIfFSMEvent(const CSmsGenOAIfFSMData &data);
     virtual ~CSmsGenOAIfFSMEvent();
@@ -152,6 +156,8 @@ public:
 class CSmsPcGenFSMEvent : public CHBDataEvent<CSmsPcGenFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d05fd8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_089764a0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_089764bc");
 
     CSmsPcGenFSMEvent(const CSmsPcGenFSMData &data);
     virtual ~CSmsPcGenFSMEvent();
@@ -194,4 +200,34 @@ CSmsPcGenFSMEventListener::CSmsPcGenFSMEventListener()
 
 CSmsPcGenFSMEventListener::~CSmsPcGenFSMEventListener()
 {
+}
+
+void CSmsPresCntrlFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CSmsPresCntrlFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CSmsGenOAIfFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CSmsGenOAIfFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CSmsPcGenFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CSmsPcGenFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

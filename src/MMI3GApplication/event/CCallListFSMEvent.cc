@@ -24,6 +24,8 @@ public:
 class CCallListFSMEvent : public CHBDataEvent<CCallListFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d834e0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0921a800");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0921a81c");
 
     CCallListFSMEvent(const CCallListFSMData &data);
     virtual ~CCallListFSMEvent();
@@ -66,4 +68,14 @@ CCallListFSMEventListener::CCallListFSMEventListener()
 
 CCallListFSMEventListener::~CCallListFSMEventListener()
 {
+}
+
+void CCallListFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CCallListFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

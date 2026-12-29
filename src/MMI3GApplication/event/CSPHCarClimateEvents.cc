@@ -176,6 +176,7 @@ public:
 class CSPHCarClimateSAMsgEvent : public CHBDataEvent<CSPHCarClimateSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e99c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0909dc58");
 
     CSPHCarClimateSAMsgEvent(const CSPHCarClimateSARequest &data);
     virtual ~CSPHCarClimateSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHCarClimateNotificationListener::CSPHCarClimateNotificationListener()
 CSPHCarClimateNotificationListener::~CSPHCarClimateNotificationListener()
 {
     leave(interfaceSPHCarClimate, this);
+}
+
+void CSPHCarClimateSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

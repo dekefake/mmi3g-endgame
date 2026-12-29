@@ -176,6 +176,7 @@ public:
 class CSPHAddressbookSAMsgEvent : public CHBDataEvent<CSPHAddressbookSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7e5dc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0908a0f8");
 
     CSPHAddressbookSAMsgEvent(const CSPHAddressbookSARequest &data);
     virtual ~CSPHAddressbookSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHAddressbookNotificationListener::CSPHAddressbookNotificationListener()
 CSPHAddressbookNotificationListener::~CSPHAddressbookNotificationListener()
 {
     leave(interfaceSPHAddressbook, this);
+}
+
+void CSPHAddressbookSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -170,6 +170,7 @@ public:
 class CSPHCarLightSAMsgEvent : public CHBDataEvent<CSPHCarLightSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ec1c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090b16fc");
 
     CSPHCarLightSAMsgEvent(const CSPHCarLightSAMsgData &data);
     virtual ~CSPHCarLightSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHCarLightNotificationListener::CSPHCarLightNotificationListener()
 CSPHCarLightNotificationListener::~CSPHCarLightNotificationListener()
 {
     leave(interfaceSPHCarLight, this);
+}
+
+void CSPHCarLightSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

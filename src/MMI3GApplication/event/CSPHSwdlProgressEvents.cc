@@ -248,6 +248,7 @@ public:
 class CSPHSwdlProgressSAMsgEvent : public CHBDataEvent<CSPHSwdlProgressSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7fc5c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0910596c");
 
     CSPHSwdlProgressSAMsgEvent(const CSPHSwdlProgressSAMsgData &data);
     virtual ~CSPHSwdlProgressSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHSwdlProgressSAMsgEventListener::CSPHSwdlProgressSAMsgEventListener()
 
 CSPHSwdlProgressSAMsgEventListener::~CSPHSwdlProgressSAMsgEventListener()
 {
+}
+
+void CSPHSwdlProgressSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

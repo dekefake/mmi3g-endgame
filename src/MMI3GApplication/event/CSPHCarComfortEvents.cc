@@ -176,6 +176,7 @@ public:
 class CSPHCarComfortSAMsgEvent : public CHBDataEvent<CSPHCarComfortSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ea3c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090a4b74");
 
     CSPHCarComfortSAMsgEvent(const CSPHCarComfortSAMsgData &data);
     virtual ~CSPHCarComfortSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHCarComfortNotificationListener::CSPHCarComfortNotificationListener()
 CSPHCarComfortNotificationListener::~CSPHCarComfortNotificationListener()
 {
     leave(interfaceSPHCarComfort, this);
+}
+
+void CSPHCarComfortSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

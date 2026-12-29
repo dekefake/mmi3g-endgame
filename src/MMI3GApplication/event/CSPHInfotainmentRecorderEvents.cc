@@ -176,6 +176,7 @@ public:
 class CSPHInfotainmentRecorderSAMsgEvent : public CHBDataEvent<CSPHInfotainmentRecorderSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f11c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090c8cf4");
 
     CSPHInfotainmentRecorderSAMsgEvent(const CSPHInfotainmentRecorderSAMsgData &data);
     virtual ~CSPHInfotainmentRecorderSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHInfotainmentRecorderNotificationListener::CSPHInfotainmentRecorderNotificati
 CSPHInfotainmentRecorderNotificationListener::~CSPHInfotainmentRecorderNotificationListener()
 {
     leave(interfaceSPHInfotainmentRecorder, this);
+}
+
+void CSPHInfotainmentRecorderSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

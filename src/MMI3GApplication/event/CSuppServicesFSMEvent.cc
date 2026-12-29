@@ -24,6 +24,8 @@ public:
 class CSuppServicesFSMEvent : public CHBDataEvent<CSuppServicesFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d834c4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0921834c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_09218368");
 
     CSuppServicesFSMEvent(const CSuppServicesFSMData &data);
     virtual ~CSuppServicesFSMEvent();
@@ -66,4 +68,14 @@ CSuppServicesFSMEventListener::CSuppServicesFSMEventListener()
 
 CSuppServicesFSMEventListener::~CSuppServicesFSMEventListener()
 {
+}
+
+void CSuppServicesFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CSuppServicesFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

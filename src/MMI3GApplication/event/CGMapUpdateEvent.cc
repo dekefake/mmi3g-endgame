@@ -20,6 +20,7 @@ template CHBDataEvent<CGMapUpdateData>::~CHBDataEvent();
 class CGMapUpdateEvent : public CHBDataEvent<CGMapUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09a6cdf8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0810f754");
 
     CGMapUpdateEvent(const CGMapUpdateData &data);
     virtual ~CGMapUpdateEvent();
@@ -54,4 +55,9 @@ void CGMapUpdateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CGMapUpdateEvent::deliver(CGMapUpdateEvent *event, CHBEventListener<CGMapUpdateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CGMapUpdateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

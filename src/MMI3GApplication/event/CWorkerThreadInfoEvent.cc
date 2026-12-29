@@ -20,6 +20,8 @@ template CHBDataEvent<CWorkerThreadInfoData>::~CHBDataEvent();
 class CWorkerThreadInfoEvent : public CHBDataEvent<CWorkerThreadInfoData> {
 public:
     static const CHBEventType s_type __asm__("d_09ce1f6c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e4f90");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085e4fec");
 
     CWorkerThreadInfoEvent(const CWorkerThreadInfoData &data);
     virtual ~CWorkerThreadInfoEvent();
@@ -54,4 +56,14 @@ void CWorkerThreadInfoEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CWorkerThreadInfoEvent::deliver(CWorkerThreadInfoEvent *event, CHBEventListener<CWorkerThreadInfoEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CWorkerThreadInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CWorkerThreadInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

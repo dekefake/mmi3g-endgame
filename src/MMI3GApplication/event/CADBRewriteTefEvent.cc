@@ -15,6 +15,8 @@ template CHBDataEvent<CADBRewriteTefData>::~CHBDataEvent();
 class CADBRewriteTefEvent : public CHBDataEvent<CADBRewriteTefData> {
 public:
     static const CHBEventType s_type __asm__("d_09cff6cc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0887a6ec");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0887a708");
 
     CADBRewriteTefEvent();
     virtual ~CADBRewriteTefEvent();
@@ -49,4 +51,14 @@ void CADBRewriteTefEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CADBRewriteTefEvent::deliver(CADBRewriteTefEvent *event, CHBEventListener<CADBRewriteTefEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CADBRewriteTefEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CADBRewriteTefEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

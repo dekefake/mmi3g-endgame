@@ -29,6 +29,7 @@ public:
 class CGRPMTriggerEvent : public CHBDataEvent<CQueueTrigger> {
 public:
     static const CHBEventType s_type __asm__("d_09d7daf0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09042728");
 
     CGRPMTriggerEvent(const CQueueTrigger &data);
     virtual ~CGRPMTriggerEvent();
@@ -71,4 +72,9 @@ CGRPMTriggerEventListener::CGRPMTriggerEventListener()
 
 CGRPMTriggerEventListener::~CGRPMTriggerEventListener()
 {
+}
+
+void CGRPMTriggerEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

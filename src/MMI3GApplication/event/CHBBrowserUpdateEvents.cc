@@ -19,6 +19,8 @@ template CHBDataEvent<CBrowserScrollData>::~CHBDataEvent();
 class CHBBrowserUpdateScrollInfoEvent : public CHBDataEvent<CBrowserScrollData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9834");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397fe0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398558");
 
     CHBBrowserUpdateScrollInfoEvent(const CBrowserScrollData &data);
     virtual ~CHBBrowserUpdateScrollInfoEvent();
@@ -71,6 +73,8 @@ template CHBDataEvent<CBrowserButtonData>::~CHBDataEvent();
 class CHBBrowserUpdateWmlButtonsEvent : public CHBDataEvent<CBrowserButtonData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9820");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083980c0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398638");
 
     CHBBrowserUpdateWmlButtonsEvent(const CBrowserButtonData &data);
     virtual ~CHBBrowserUpdateWmlButtonsEvent();
@@ -122,6 +126,8 @@ template CHBDataEvent<CBrowserFocusData>::~CHBDataEvent();
 class CHBBrowserUpdateVisibleAreaHasLinksEvent : public CHBDataEvent<CBrowserFocusData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9824");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083980dc");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398654");
 
     CHBBrowserUpdateVisibleAreaHasLinksEvent(const CBrowserFocusData &data);
     virtual ~CHBBrowserUpdateVisibleAreaHasLinksEvent();
@@ -173,6 +179,8 @@ template CHBDataEvent<CBrowserSecureData>::~CHBDataEvent();
 class CHBBrowserUpdateConnectionTypeEvent : public CHBDataEvent<CBrowserSecureData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9844");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397eac");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398424");
 
     CHBBrowserUpdateConnectionTypeEvent(const CBrowserSecureData &data);
     virtual ~CHBBrowserUpdateConnectionTypeEvent();
@@ -224,6 +232,8 @@ template CHBDataEvent<CBrowserBackData>::~CHBDataEvent();
 class CHBBrowserUpdateForwardBtnEvent : public CHBDataEvent<CBrowserBackData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9840");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397ec8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398440");
 
     CHBBrowserUpdateForwardBtnEvent(const CBrowserBackData &data);
     virtual ~CHBBrowserUpdateForwardBtnEvent();
@@ -275,6 +285,8 @@ template CHBDataEvent<CBrowserForwardData>::~CHBDataEvent();
 class CHBBrowserUpdateBackBtnEvent : public CHBDataEvent<CBrowserForwardData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9848");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397e90");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398408");
 
     CHBBrowserUpdateBackBtnEvent(const CBrowserForwardData &data);
     virtual ~CHBBrowserUpdateBackBtnEvent();
@@ -326,6 +338,8 @@ template CHBDataEvent<CBrowserStopData>::~CHBDataEvent();
 class CHBBrowserUpdateReloadBtnEvent : public CHBDataEvent<CBrowserStopData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9838");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f00");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398478");
 
     CHBBrowserUpdateReloadBtnEvent(const CBrowserStopData &data);
     virtual ~CHBBrowserUpdateReloadBtnEvent();
@@ -377,6 +391,8 @@ template CHBDataEvent<CBrowserReloadData>::~CHBDataEvent();
 class CHBBrowserUpdateStopBtnEvent : public CHBDataEvent<CBrowserReloadData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9830");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f1c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08398494");
 
     CHBBrowserUpdateStopBtnEvent(const CBrowserReloadData &data);
     virtual ~CHBBrowserUpdateStopBtnEvent();
@@ -429,6 +445,8 @@ template CHBDataEvent<CBrowserUrlData>::~CHBDataEvent();
 class CHBBrowserUpdateUrlEvent : public CHBDataEvent<CBrowserUrlData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd9828");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f54");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083984cc");
 
     CHBBrowserUpdateUrlEvent(const CBrowserUrlData &data);
     virtual ~CHBBrowserUpdateUrlEvent();
@@ -481,6 +499,8 @@ template CHBDataEvent<CBrowserTitleData>::~CHBDataEvent();
 class CHBBrowserUpdateTitleEvent : public CHBDataEvent<CBrowserTitleData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd982c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397f38");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083984b0");
 
     CHBBrowserUpdateTitleEvent(const CBrowserTitleData &data);
     virtual ~CHBBrowserUpdateTitleEvent();
@@ -532,6 +552,8 @@ template CHBDataEvent<CBrowserUpdateData>::~CHBDataEvent();
 class CHBBrowserUpdatePageStateEvent : public CHBDataEvent<CBrowserUpdateData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd983c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08397ee4");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0839845c");
 
     CHBBrowserUpdatePageStateEvent(const CBrowserUpdateData &data);
     virtual ~CHBBrowserUpdatePageStateEvent();
@@ -566,4 +588,114 @@ void CHBBrowserUpdatePageStateEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBBrowserUpdatePageStateEvent::deliver(CHBBrowserUpdatePageStateEvent *event, CHBEventListener<CHBBrowserUpdatePageStateEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBBrowserUpdateBackBtnEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateConnectionTypeEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateForwardBtnEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdatePageStateEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateReloadBtnEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateStopBtnEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateTitleEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateUrlEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateScrollInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateWmlButtonsEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateVisibleAreaHasLinksEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBBrowserUpdateBackBtnEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateConnectionTypeEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateForwardBtnEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdatePageStateEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateReloadBtnEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateStopBtnEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateTitleEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateUrlEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateScrollInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateWmlButtonsEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CHBBrowserUpdateVisibleAreaHasLinksEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

@@ -24,6 +24,8 @@ public:
 class CBrowserFSMEvent : public CHBDataEvent<CBrowserFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cfc734");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0881a4a0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0881a4bc");
 
     CBrowserFSMEvent(const CBrowserFSMData &data);
     virtual ~CBrowserFSMEvent();
@@ -66,4 +68,14 @@ CBrowserFSMEventListener::CBrowserFSMEventListener()
 
 CBrowserFSMEventListener::~CBrowserFSMEventListener()
 {
+}
+
+void CBrowserFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CBrowserFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

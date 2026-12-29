@@ -176,6 +176,7 @@ public:
 class CSPHMapViewerSAMsgEvent : public CHBDataEvent<CSPHMapViewerSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7dddc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_09052c20");
 
     CSPHMapViewerSAMsgEvent(const CSPHMapViewerSARequest &data);
     virtual ~CSPHMapViewerSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHMapViewerNotificationListener::CSPHMapViewerNotificationListener()
 CSPHMapViewerNotificationListener::~CSPHMapViewerNotificationListener()
 {
     leave(interfaceSPHMapViewer, this);
+}
+
+void CSPHMapViewerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

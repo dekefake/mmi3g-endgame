@@ -20,6 +20,8 @@ template CHBDataEvent<CKeyPanelBuffer>::~CHBDataEvent();
 class CKeyPanelWorkerNotificationEvent : public CHBDataEvent<CKeyPanelBuffer> {
 public:
     static const CHBEventType s_type __asm__("d_09ce2b28");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_085fc5ec");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_085fc608");
 
     CKeyPanelWorkerNotificationEvent(const CKeyPanelBuffer &data);
     virtual ~CKeyPanelWorkerNotificationEvent();
@@ -54,4 +56,14 @@ void CKeyPanelWorkerNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CKeyPanelWorkerNotificationEvent::deliver(CKeyPanelWorkerNotificationEvent *event, CHBEventListener<CKeyPanelWorkerNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CKeyPanelWorkerNotificationEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CKeyPanelWorkerNotificationEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

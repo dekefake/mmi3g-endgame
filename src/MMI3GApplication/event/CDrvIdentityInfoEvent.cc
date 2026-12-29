@@ -20,6 +20,8 @@ template CHBDataEvent<CHddDriveIdentity>::~CHBDataEvent();
 class CDrvIdentityInfoEvent : public CHBDataEvent<CHddDriveIdentity> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfaf4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e608");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0852e6e8");
 
     CDrvIdentityInfoEvent(const CHddDriveIdentity &data);
     virtual ~CDrvIdentityInfoEvent();
@@ -54,4 +56,14 @@ void CDrvIdentityInfoEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CDrvIdentityInfoEvent::deliver(CDrvIdentityInfoEvent *event, CHBEventListener<CDrvIdentityInfoEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CDrvIdentityInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CDrvIdentityInfoEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

@@ -5,6 +5,7 @@
 
 class CHBEvent;
 class CHBEventDispatcher;
+class CHBEventReceiver;
 class CHBEventTarget;
 class CHBTraceStream;
 
@@ -27,6 +28,10 @@ public:
 };
 
 class CHBEventType {
+public:
+    void add(CHBEventReceiver *receiver) const __asm__("FUN_080765f8");
+    void remove(CHBEventReceiver *receiver) const __asm__("FUN_08076648");
+
 private:
     const char *m_name;
 };

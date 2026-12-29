@@ -170,6 +170,7 @@ public:
 class CSPHCarParkingSystemSAMsgEvent : public CHBDataEvent<CSPHCarParkingSystemSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7ecbc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090b42d0");
 
     CSPHCarParkingSystemSAMsgEvent(const CSPHCarParkingSystemSAMsgData &data);
     virtual ~CSPHCarParkingSystemSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHCarParkingSystemNotificationListener::CSPHCarParkingSystemNotificationListen
 CSPHCarParkingSystemNotificationListener::~CSPHCarParkingSystemNotificationListener()
 {
     leave(interfaceSPHCarParkingSystem, this);
+}
+
+void CSPHCarParkingSystemSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

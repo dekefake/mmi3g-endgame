@@ -152,6 +152,7 @@ public:
 class CSPHPowerManagementSAMsgEvent : public CHBDataEvent<CSPHPowerManagementSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f6bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090edcf8");
 
     CSPHPowerManagementSAMsgEvent(const CSPHPowerManagementSAMsgData &data);
     virtual ~CSPHPowerManagementSAMsgEvent();
@@ -266,4 +267,9 @@ CSPHPowerManagementNotificationListener::CSPHPowerManagementNotificationListener
 CSPHPowerManagementNotificationListener::~CSPHPowerManagementNotificationListener()
 {
     leave(interfaceSPHPowerManagement, this);
+}
+
+void CSPHPowerManagementSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

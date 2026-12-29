@@ -24,6 +24,8 @@ public:
 class CPOnOffFSMEvent : public CHBDataEvent<CPOnOffFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09d026d0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_088ebca8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_088ebcc4");
 
     CPOnOffFSMEvent(const CPOnOffFSMData &data);
     virtual ~CPOnOffFSMEvent();
@@ -66,4 +68,14 @@ CPOnOffFSMEventListener::CPOnOffFSMEventListener()
 
 CPOnOffFSMEventListener::~CPOnOffFSMEventListener()
 {
+}
+
+void CPOnOffFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CPOnOffFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

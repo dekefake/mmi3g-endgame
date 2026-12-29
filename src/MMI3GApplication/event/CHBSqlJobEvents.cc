@@ -20,6 +20,7 @@ template CHBDataEvent<CHBSqlJobChangeCollationSettingData>::~CHBDataEvent();
 class CHBSqlJobChangeCollationSettingEvent : public CHBDataEvent<CHBSqlJobChangeCollationSettingData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8b9c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f78");
 
     CHBSqlJobChangeCollationSettingEvent(const CHBSqlJobChangeCollationSettingData &data);
     virtual ~CHBSqlJobChangeCollationSettingEvent();
@@ -72,6 +73,7 @@ template CHBDataEvent<CHBSqlJobQueryData>::~CHBDataEvent();
 class CHBSqlJobQueryEvent : public CHBDataEvent<CHBSqlJobQueryData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8ba0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305e44");
 
     CHBSqlJobQueryEvent(const CHBSqlJobQueryData &data);
     virtual ~CHBSqlJobQueryEvent();
@@ -124,6 +126,7 @@ template CHBDataEvent<CHBSqlJobGetSchemaData>::~CHBDataEvent();
 class CHBSqlJobGetSchemaEvent : public CHBDataEvent<CHBSqlJobGetSchemaData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bb0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305e98");
 
     CHBSqlJobGetSchemaEvent(const CHBSqlJobGetSchemaData &data);
     virtual ~CHBSqlJobGetSchemaEvent();
@@ -176,6 +179,7 @@ template CHBDataEvent<CHBSqlJobGetMetadataData>::~CHBDataEvent();
 class CHBSqlJobGetMetadataEvent : public CHBDataEvent<CHBSqlJobGetMetadataData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bb4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f24");
 
     CHBSqlJobGetMetadataEvent(const CHBSqlJobGetMetadataData &data);
     virtual ~CHBSqlJobGetMetadataEvent();
@@ -228,6 +232,7 @@ template CHBDataEvent<CHBSqlJobExportDataData>::~CHBDataEvent();
 class CHBSqlJobExportDataEvent : public CHBDataEvent<CHBSqlJobExportDataData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bb8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305e7c");
 
     CHBSqlJobExportDataEvent(const CHBSqlJobExportDataData &data);
     virtual ~CHBSqlJobExportDataEvent();
@@ -280,6 +285,7 @@ template CHBDataEvent<CHBSqlJobExecuteWithoutTransactionData>::~CHBDataEvent();
 class CHBSqlJobExecuteWithoutTransactionEvent : public CHBDataEvent<CHBSqlJobExecuteWithoutTransactionData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bbc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305eec");
 
     CHBSqlJobExecuteWithoutTransactionEvent(const CHBSqlJobExecuteWithoutTransactionData &data);
     virtual ~CHBSqlJobExecuteWithoutTransactionEvent();
@@ -332,6 +338,7 @@ template CHBDataEvent<CHBSqlJobExecuteTransactionData>::~CHBDataEvent();
 class CHBSqlJobExecuteTransactionEvent : public CHBDataEvent<CHBSqlJobExecuteTransactionData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bc0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305eb4");
 
     CHBSqlJobExecuteTransactionEvent(const CHBSqlJobExecuteTransactionData &data);
     virtual ~CHBSqlJobExecuteTransactionEvent();
@@ -384,6 +391,7 @@ template CHBDataEvent<CHBSqlShutdownEvent>::~CHBDataEvent();
 class CHBSqlJobShutdownEvent : public CHBDataEvent<CHBSqlShutdownEvent> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8b98");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f94");
 
     CHBSqlJobShutdownEvent(const CHBSqlShutdownEvent &data);
     virtual ~CHBSqlJobShutdownEvent();
@@ -436,6 +444,7 @@ template CHBDataEvent<CHBSqlJobExecuteMultiTransactionData>::~CHBDataEvent();
 class CHBSqlJobExecuteMultiTransactionEvent : public CHBDataEvent<CHBSqlJobExecuteMultiTransactionData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bc4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305ed0");
 
     CHBSqlJobExecuteMultiTransactionEvent(const CHBSqlJobExecuteMultiTransactionData &data);
     virtual ~CHBSqlJobExecuteMultiTransactionEvent();
@@ -488,6 +497,7 @@ template CHBDataEvent<CHBSqlJobExecuteExplicitData>::~CHBDataEvent();
 class CHBSqlJobExecuteExplicitEvent : public CHBDataEvent<CHBSqlJobExecuteExplicitData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bc8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f5c");
 
     CHBSqlJobExecuteExplicitEvent(const CHBSqlJobExecuteExplicitData &data);
     virtual ~CHBSqlJobExecuteExplicitEvent();
@@ -540,6 +550,7 @@ template CHBDataEvent<CHBSqlJobExecuteBatchData>::~CHBDataEvent();
 class CHBSqlJobExecuteBatchEvent : public CHBDataEvent<CHBSqlJobExecuteBatchData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bdc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f08");
 
     CHBSqlJobExecuteBatchEvent(const CHBSqlJobExecuteBatchData &data);
     virtual ~CHBSqlJobExecuteBatchEvent();
@@ -592,6 +603,7 @@ template CHBDataEvent<CHBSqlJobCreateTableData>::~CHBDataEvent();
 class CHBSqlJobCreateTableEvent : public CHBDataEvent<CHBSqlJobCreateTableData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8be4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305e28");
 
     CHBSqlJobCreateTableEvent(const CHBSqlJobCreateTableData &data);
     virtual ~CHBSqlJobCreateTableEvent();
@@ -644,6 +656,7 @@ template CHBDataEvent<CHBSqlJobCloseDatabaseData>::~CHBDataEvent();
 class CHBSqlJobCloseDatabaseEvent : public CHBDataEvent<CHBSqlJobCloseDatabaseData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8be8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305e0c");
 
     CHBSqlJobCloseDatabaseEvent(const CHBSqlJobCloseDatabaseData &data);
     virtual ~CHBSqlJobCloseDatabaseEvent();
@@ -696,6 +709,7 @@ template CHBDataEvent<CHBSqlJobOpenDatabaseData>::~CHBDataEvent();
 class CHBSqlJobOpenDatabaseEvent : public CHBDataEvent<CHBSqlJobOpenDatabaseData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bec");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305df0");
 
     CHBSqlJobOpenDatabaseEvent(const CHBSqlJobOpenDatabaseData &data);
     virtual ~CHBSqlJobOpenDatabaseEvent();
@@ -800,6 +814,7 @@ template CHBDataEvent<CHBSqlJobAttachDetachData>::~CHBDataEvent();
 class CHBSqlJobAttachDetachEvent : public CHBDataEvent<CHBSqlJobAttachDetachData> {
 public:
     static const CHBEventType s_type __asm__("d_09cd8bf4");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08305f40");
 
     CHBSqlJobAttachDetachEvent(const CHBSqlJobAttachDetachData &data);
     virtual ~CHBSqlJobAttachDetachEvent();
@@ -834,4 +849,79 @@ void CHBSqlJobAttachDetachEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBSqlJobAttachDetachEvent::deliver(CHBSqlJobAttachDetachEvent *event, CHBEventListener<CHBSqlJobAttachDetachEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBSqlJobOpenDatabaseEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobCloseDatabaseEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobCreateTableEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobQueryEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExportDataEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobGetSchemaEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExecuteTransactionEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExecuteMultiTransactionEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExecuteWithoutTransactionEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExecuteBatchEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobGetMetadataEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobAttachDetachEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobExecuteExplicitEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobChangeCollationSettingEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBSqlJobShutdownEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -242,6 +242,7 @@ public:
 class CSPHKeyPanelSAMsgEvent : public CHBDataEvent<CSPHKeyPanelSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f1bc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090cb3fc");
 
     CSPHKeyPanelSAMsgEvent(const CSPHKeyPanelSAMsgData &data);
     virtual ~CSPHKeyPanelSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHKeyPanelSAMsgEventListener::CSPHKeyPanelSAMsgEventListener()
 
 CSPHKeyPanelSAMsgEventListener::~CSPHKeyPanelSAMsgEventListener()
 {
+}
+
+void CSPHKeyPanelSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

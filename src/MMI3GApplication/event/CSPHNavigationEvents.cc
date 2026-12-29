@@ -248,6 +248,7 @@ public:
 class CSPHNavigationSAMsgEvent : public CHBDataEvent<CSPHNavigationSARequest> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f43c");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090d77b0");
 
     CSPHNavigationSAMsgEvent(const CSPHNavigationSARequest &data);
     virtual ~CSPHNavigationSAMsgEvent();
@@ -290,4 +291,9 @@ CSPHNavigationSAMsgEventListener::CSPHNavigationSAMsgEventListener()
 
 CSPHNavigationSAMsgEventListener::~CSPHNavigationSAMsgEventListener()
 {
+}
+
+void CSPHNavigationSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

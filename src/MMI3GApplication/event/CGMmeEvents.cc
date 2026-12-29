@@ -29,6 +29,8 @@ public:
 class CGMmeRipReqEvent : public CHBDataEvent<CGMmeRipReqData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdaacc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d811c");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_083d819c");
 
     CGMmeRipReqEvent(const CGMmeRipReqData &data);
     virtual ~CGMmeRipReqEvent();
@@ -142,6 +144,8 @@ public:
 class CGMmePlaybackSkipFSMEvent : public CHBDataEvent<CGMmePlaybackSkipFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdb3fc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08400fb8");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_08400fd4");
 
     CGMmePlaybackSkipFSMEvent(const CGMmePlaybackSkipFSMData &data);
     virtual ~CGMmePlaybackSkipFSMEvent();
@@ -206,6 +210,8 @@ public:
 class CGMmePlaybackMainFSMEvent : public CHBDataEvent<CGMmePlaybackMainFSMData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdb418");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08403080");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_0840309c");
 
     CGMmePlaybackMainFSMEvent(const CGMmePlaybackMainFSMData &data);
     virtual ~CGMmePlaybackMainFSMEvent();
@@ -248,4 +254,34 @@ CGMmePlaybackMainFSMEventListener::CGMmePlaybackMainFSMEventListener()
 
 CGMmePlaybackMainFSMEventListener::~CGMmePlaybackMainFSMEventListener()
 {
+}
+
+void CGMmeRipReqEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmeRipReqEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGMmePlaybackSkipFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmePlaybackSkipFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
+}
+
+void CGMmePlaybackMainFSMEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CGMmePlaybackMainFSMEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

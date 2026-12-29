@@ -15,6 +15,8 @@ template CHBDataEvent<CHBDiagCommandData>::~CHBDataEvent();
 class CHBDiagCommandEvent : public CHBDataEvent<CHBDiagCommandData> {
 public:
     static const CHBEventType s_type __asm__("d_09cf5bc8");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_086f17b0");
+    static void removeReceiver(CHBEventReceiver *receiver) __asm__("FUN_086f17cc");
 
     CHBDiagCommandEvent(const CHBDiagCommandData &data);
     virtual ~CHBDiagCommandEvent();
@@ -49,4 +51,14 @@ void CHBDiagCommandEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBDiagCommandEvent::deliver(CHBDiagCommandEvent *event, CHBEventListener<CHBDiagCommandEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CHBDiagCommandEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
+}
+
+void CHBDiagCommandEvent::removeReceiver(CHBEventReceiver *receiver)
+{
+    s_type.remove(receiver);
 }

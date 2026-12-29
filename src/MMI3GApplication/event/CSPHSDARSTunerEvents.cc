@@ -242,6 +242,7 @@ public:
 class CSPHSDARSTunerSAMsgEvent : public CHBDataEvent<CSPHSDARSTunerSAMsgData> {
 public:
     static const CHBEventType s_type __asm__("d_09d7f7fc");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_090f22fc");
 
     CSPHSDARSTunerSAMsgEvent(const CSPHSDARSTunerSAMsgData &data);
     virtual ~CSPHSDARSTunerSAMsgEvent();
@@ -284,4 +285,9 @@ CSPHSDARSTunerSAMsgEventListener::CSPHSDARSTunerSAMsgEventListener()
 
 CSPHSDARSTunerSAMsgEventListener::~CSPHSDARSTunerSAMsgEventListener()
 {
+}
+
+void CSPHSDARSTunerSAMsgEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

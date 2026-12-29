@@ -20,6 +20,7 @@ template CHBDataEvent<CWorkerThreadResult>::~CHBDataEvent();
 class CPNavUpdateCtrlJobEvent : public CHBDataEvent<CWorkerThreadResult> {
 public:
     static const CHBEventType s_type __asm__("d_09ce0bd0");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_0856f964");
 
     CPNavUpdateCtrlJobEvent(const CWorkerThreadResult &data);
     virtual ~CPNavUpdateCtrlJobEvent();
@@ -54,4 +55,9 @@ void CPNavUpdateCtrlJobEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CPNavUpdateCtrlJobEvent::deliver(CPNavUpdateCtrlJobEvent *event, CHBEventListener<CPNavUpdateCtrlJobEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CPNavUpdateCtrlJobEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }

@@ -20,6 +20,7 @@ template CHBDataEvent<CNdrInfoData>::~CHBDataEvent();
 class CNdrInfoEvent : public CHBDataEvent<CNdrInfoData> {
 public:
     static const CHBEventType s_type __asm__("d_09cdfe28");
+    static void addReceiver(CHBEventReceiver *receiver) __asm__("FUN_08540f54");
 
     CNdrInfoEvent(const CNdrInfoData &data);
     virtual ~CNdrInfoEvent();
@@ -54,4 +55,9 @@ void CNdrInfoEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CNdrInfoEvent::deliver(CNdrInfoEvent *event, CHBEventListener<CNdrInfoEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+void CNdrInfoEvent::addReceiver(CHBEventReceiver *receiver)
+{
+    s_type.add(receiver);
 }
