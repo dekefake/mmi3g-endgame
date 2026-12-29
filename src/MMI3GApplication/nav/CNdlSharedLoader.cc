@@ -12,6 +12,11 @@ inline void *operator new(unsigned, void *place)
     return place;
 }
 
+class CNavTraceChannel {
+public:
+    void print(const char *format, ...) __asm__("FUN_08e832b0");
+};
+
 class CNdlHandleList {
 public:
     void append(const CNdlHandle &handle) __asm__("FUN_08236d34");
@@ -66,6 +71,7 @@ extern bool hasLockLoader __asm__("d_09bde1bc");
 extern CNdlSharedLoader *lockLoader __asm__("d_09bde228");
 extern bool hasUnlockLoader __asm__("d_09bde1b4");
 extern CNdlSharedLoader *unlockLoader __asm__("d_09bde224");
+extern CNavTraceChannel ndlTrace __asm__("d_09bf0020");
 extern const char s_ready[] __asm__("s_0942597c");
 extern const char s_waiting[] __asm__("s_09425994");
 
@@ -155,4 +161,9 @@ void CNdlHandleList::append(const CNdlHandle &handle)
             m_count++;
         }
     }
+}
+
+void CNdlSharedLoader::logState(const char *text)
+{
+    ndlTrace.print(text);
 }

@@ -8,17 +8,26 @@ public:
     unsigned m_id;
 };
 
+class CHBThreadQueue;
+
 class CHBThreadRegistry {
 public:
+    CHBThreadQueue *getThreadQueue() __asm__("FUN_08075f04");
     int detach(CHBThread *thread, unsigned id, int code) __asm__("FUN_08075eb0");
 };
 
 extern CHBThreadRegistry threadRegistry __asm__("d_09a6b4b0");
 
+CHBThreadQueue *componentRegistry() __asm__("FUN_08076a5c");
 void releaseThread(CHBThread *thread) __asm__("FUN_080765ac");
 
 void releaseThread(CHBThread *thread)
 {
     if (!threadRegistry.detach(thread, thread->m_id, 0))
         delete thread;
+}
+
+CHBThreadQueue *componentRegistry()
+{
+    return threadRegistry.getThreadQueue();
 }

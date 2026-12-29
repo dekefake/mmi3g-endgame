@@ -2,9 +2,14 @@
 #include "CGrmTask.h"
 #include "navTrace.h"
 
+class CJobSemaphore {
+public:
+    void post() __asm__("FUN_08e85ad8");
+};
+
 extern char taskTrace[] __asm__("d_09b0dac8");
 extern char taskWarningTrace[] __asm__("d_09b0dae8");
-extern char taskSignal[] __asm__("d_09b0dac0");
+extern CJobSemaphore taskSignal __asm__("d_09b0dac0");
 extern const char s_waitDatabase[] __asm__("s_0941c188");
 extern const char s_version[] __asm__("s_0941c448");
 extern const char s_notInitialized[] __asm__("s_0941c478");
@@ -14,11 +19,13 @@ int sleep(int milliseconds) __asm__("FUN_08e880d8");
 void databaseChanged() __asm__("FUN_08eac424");
 void suspendRoutes(CRouteManager *routes) __asm__("FUN_081fd4fa");
 int processRoutes(CRouteManager *routes, int tick) __asm__("FUN_081fff44");
-void waitForSignal(int milliseconds, void *signal) __asm__("FUN_08e85a60");
+void waitForSignal(int milliseconds, CJobSemaphore *signal) __asm__("FUN_08e85a60");
 const char *grmVersion() __asm__("FUN_0822826c");
 const char *grmBuildDate() __asm__("FUN_08228280");
 void acknowledgePowerState(int state) __asm__("FUN_08ec969c");
 int isPoweredDown() __asm__("FUN_08ec965c");
+
+void restartGuidance() __asm__("FUN_08208018");
 
 void CGrmTask::waitForDatabase(int wait)
 {
@@ -74,7 +81,7 @@ void CGrmTask::run()
         } else {
             available = 0;
         }
-        waitForSignal(timeout, taskSignal);
+        waitForSignal(timeout, &taskSignal);
         if ((tick & 7) == 0) {
             processRequests();
             waitForDatabase(wait);
@@ -95,4 +102,9 @@ void waitForPowerUp()
         count++;
         sleep(100);
     } while (isPoweredDown());
+}
+
+void restartGuidance()
+{
+    taskSignal.post();
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN7CMSKeyXC1Ev=0x091825b2 _ZN7CMSKeyXD1Ev=0x091825ec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN5CMsK2C1Ev=0x08773fc8 _ZN5CMsK2D1Ev=0x08773fec */
+/* asmtree-syms: _ZN7CMSKeyXC1Ev=0x091825b2 _ZN7CMSKeyXD1Ev=0x091825ec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN5CMsK2C1Ev=0x08773fc8 _ZN5CMsK2D1Ev=0x08773fec _ZGVZ9f0877f320vE8listener=0x09cf86f8 _ZGVZ9f0877f9ccjE8listener=0x09cf86f0 __tcf_0=0x0877f9b0 _ZZ9f0877f9ccjE8listener=0x09cf8728 _ZN18CMediaPresListenerD1Ev=0x0877b8b8 _ZN18CMediaPresListenerC1Ev=0x0877b894 __tcf_1=0x0877f304 _ZZ9f0877f320vE8listener=0x09cf8718 atexit=0x0804bfac */
 #include "CHBTrace.h"
 
 struct CMSKeyX {
@@ -198,11 +198,12 @@ void f087764a4(char *self, int *ev)
     h08776270(self, 3, &loc);
 }
 
-extern char gd09cf86f0 __asm__("d_09cf86f0");
-extern char go09cf8728[] __asm__("d_09cf8728");
-void c0877b894(void *o) __asm__("FUN_0877b894");
-int rx0804bfac(void (*fn)()) __asm__("FUN_0804bfac");
-void d0877f9b0() __asm__("FUN_0877f9b0");
+class CMediaPresListener {
+public:
+    CMediaPresListener();
+    ~CMediaPresListener();
+};
+
 void *g0918547c(const char *s) __asm__("FUN_0918547c");
 extern const char s095ede6c[] __asm__("s_095ede6c");
 void h09185c3c(void *o, void *k, int *v) __asm__("FUN_09185c3c");
@@ -212,29 +213,25 @@ int f0877f9cc(unsigned k) __asm__("FUN_0877f9cc");
 int f0877f9cc(unsigned k)
 {
     int v[4];
-    if (!gd09cf86f0) {
-        c0877b894(go09cf8728);
-        gd09cf86f0 = 1;
-        rx0804bfac(d0877f9b0);
-    }
+    static CMediaPresListener listener;
     void *o = g0918547c(s095ede6c);
     if (o) {
         switch (k) {
         case 0:
             v[0] = 0;
-            h09185c3c(o, go09cf8728, &v[0]);
+            h09185c3c(o, &listener, &v[0]);
             break;
         case 1:
             v[1] = 1;
-            h09185c3c(o, go09cf8728, &v[1]);
+            h09185c3c(o, &listener, &v[1]);
             break;
         case 2:
             v[2] = 2;
-            h09185c3c(o, go09cf8728, &v[2]);
+            h09185c3c(o, &listener, &v[2]);
             break;
         case 3:
             v[3] = 3;
-            h09185c3c(o, go09cf8728, &v[3]);
+            h09185c3c(o, &listener, &v[3]);
             break;
         }
         h091854c0(o);
@@ -243,24 +240,17 @@ int f0877f9cc(unsigned k)
 }
 
 extern const CHBTraceInfo t0877f320 __asm__("d_09cf8690");
-extern char gd09cf86f8 __asm__("d_09cf86f8");
-extern char go09cf8718[] __asm__("d_09cf8718");
 extern const char g09cf82c0[] __asm__("d_09cf82c0");
 extern const char g09cf82a0[] __asm__("d_09cf82a0");
 extern const char g09cf82b0[] __asm__("d_09cf82b0");
 extern const char g09cf8290[] __asm__("d_09cf8290");
-void d0877f304() __asm__("FUN_0877f304");
 int h09185960(void *o, void *k, long long id, int *a, int b, int c) __asm__("FUN_09185960");
 
 int f0877f320() __asm__("FUN_0877f320");
 int f0877f320()
 {
     CHBTrace trace(&t0877f320);
-    if (!gd09cf86f8) {
-        c0877b894(go09cf8718);
-        gd09cf86f8 = 1;
-        rx0804bfac(d0877f304);
-    }
+    static CMediaPresListener listener;
     int a = 0;
     int b = 0;
     int c = 0;
@@ -271,7 +261,7 @@ int f0877f320()
     if (o) {
         long long id = c;
         int one = 1;
-        h09185960(o, go09cf8718, id, &one, b, a);
+        h09185960(o, &listener, id, &one, b, a);
     }
     return 0;
 }

@@ -29,13 +29,6 @@ public:
     int call(int b, int unused, int d) __asm__("FUN_086e370c");
 };
 
-class CSwdlService_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08081b8c");
-};
-
-extern CSwdlService_3 g_CSwdlService_3 __asm__("d_09d0adb0");
-int forwardCSwdlService_3(void *unused, int b, int c, int d) __asm__("FUN_08c78558");
 int CSwdlHandle::invoke(int b, int c, int d)
 {
     return m_impl->invoke(b, c, d);
@@ -49,9 +42,4 @@ int CSwdlHandle_3::invoke(int b, int c, int d)
 int CSwdlWrap2::call(int b, int unused, int d)
 {
     return CSwdlService_2::invoke(b, 1, d);
-}
-
-int forwardCSwdlService_3(void *unused, int b, int c, int d)
-{
-    return g_CSwdlService_3.invoke(b, c, d);
 }

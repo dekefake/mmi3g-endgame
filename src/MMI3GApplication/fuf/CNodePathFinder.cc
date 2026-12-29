@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CNodeStepC1EP7CFDNodei=0x08e65668 _ZN9CNodeStepD1Ev=0x08e6565a _ZN10CArcCursorC1EP7CFDNode=0x08e6552c _ZN7CArcEndC1ERKS_=0x08e6577c _ZN7CArcEndD1Ev=0x08e5b1fc _ZN10CNode2PathC1EP7CFDNode=0x08e65ea8 _ZN10CNode2PathD1Ev=0x08e658d4 _ZN15CNodePathFinderC1EP8CPattern=0x08e65b54 _ZN15CNodePathFinderD1Ev=0x08e657bc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CNodeStepC1EP7CFDNodei=0x08e65668 _ZN9CNodeStepD1Ev=0x08e6565a _ZN10CArcCursorC1EP7CFDNode=0x08e6552c _ZN7CArcEndC1ERKS_=0x08e6577c _ZN7CArcEndD1Ev=0x08e5b1fc _ZN10CNode2PathC1EP7CFDNode=0x08e65ea8 _ZN10CNode2PathD1Ev=0x08e658d4 _ZN15CNodePathFinderC1EP8CPattern=0x08e65b54 _ZN15CNodePathFinderD1Ev=0x08e657bc _ZGVZ15getNumberedPathP9CNodePathiiE12numberedPath=0x09d11460 _ZGVZ11getNodePathP7CFDNodeE8nodePath=0x09d11458 __tcf_0=0x08e65760 _ZZ11getNodePathP7CFDNodeE8nodePath=0x09d11468 _ZN12SFeaturePathD1Ev=0x08e64414 _ZN12SFeaturePathC1Ei=0x08e71cc0 __tcf_1=0x08e655a8 _ZZ15getNumberedPathP9CNodePathiiE12numberedPath=0x09d11488 atexit=0x0804bfac */
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern "C" int atexit(void (*function)()) __asm__("FUN_0804bfac");
@@ -60,20 +60,14 @@ public:
 };
 
 struct SFeaturePath {
+    SFeaturePath(int depth);
+    ~SFeaturePath();
+
     int m_0[3];
     CNameList m_names;
     int m_depth;
 };
 
-void initializePath(SFeaturePath *path, int depth) __asm__("FUN_08e71cc0");
-void destroyNodePath() __asm__("FUN_08e65760");
-void destroyNumberedPath() __asm__("FUN_08e655a8");
-extern char isNodePathReady __asm__("d_09d11458");
-extern char isNumberedPathReady __asm__("d_09d11460");
-extern SFeaturePath nodePath __asm__("d_09d11468");
-extern CNameList nodePathNames __asm__("d_09d11474");
-extern SFeaturePath numberedPath __asm__("d_09d11488");
-extern CNameList numberedPathNames __asm__("d_09d11494");
 
 class CNodePath {
 public:
@@ -183,46 +177,38 @@ SFeaturePath *getNodePath(CFDNode *node)
 {
     if (!node)
         hbAssertFailed(372, sourceFileNode2Path);
-    if (!isNodePathReady) {
-        initializePath(&nodePath, -1);
-        isNodePathReady = 1;
-        atexit(destroyNodePath);
-    }
-    nodePathNames.resize(0, 0);
+    static SFeaturePath nodePath(-1);
+    nodePath.m_names.resize(0, 0);
     CFDNode *current = node;
     while (getNodeNumber(current) > 0) {
         CArcEnd end(current->m_end);
         const CHBString *name = end.getArc()->m_name;
-        nodePathNames.append(name);
+        nodePath.m_names.append(name);
         current = end.m_node;
     }
-    int amount = nodePathNames.count();
+    int amount = nodePath.m_names.count();
     for (int i = (amount >> 1) - 1; i >= 0; i--) {
-        const CHBString *name = nodePathNames[i];
-        nodePathNames[i] = nodePathNames[amount - i - 1];
-        nodePathNames[amount - i - 1] = name;
+        const CHBString *name = nodePath.m_names[i];
+        nodePath.m_names[i] = nodePath.m_names[amount - i - 1];
+        nodePath.m_names[amount - i - 1] = name;
     }
     return &nodePath;
 }
 
 SFeaturePath *getNumberedPath(CNodePath *path, int depth, int isNumbered)
 {
-    if (!isNumberedPathReady) {
-        initializePath(&numberedPath, -1);
-        isNumberedPathReady = 1;
-        atexit(destroyNumberedPath);
-    }
-    numberedPathNames.resize(0, 0);
+    static SFeaturePath numberedPath(-1);
+    numberedPath.m_names.resize(0, 0);
     numberedPath.m_depth = depth;
     CNodePath *current = path;
     while (current->m_arc) {
         const CHBString *name = current->m_arc->m_name;
-        numberedPathNames.append(name);
+        numberedPath.m_names.append(name);
         current = current->m_previous[0];
     }
     if (isNumbered) {
         if (depth == 1) {
-            if (numberedPathNames.count() == 1)
+            if (numberedPath.m_names.count() == 1)
                 numberedPath.m_depth = 0;
         }
     }
