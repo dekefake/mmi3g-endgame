@@ -31,7 +31,6 @@ split src/MMI3GApplication/mme/CGMmeRipReqData_copy.cc
 split src/MMI3GApplication/profilemanager/CProfileManagerCommandHandler_presCtrl.cc
 split src/MMI3GApplication/nav/dbmBlockPlace.cc
 split src/MMI3GApplication/nav/CRussianNumber_reset.cc
-split src/MMI3GApplication/leaf/goto.cc
 split src/MMI3GApplication/audio/AMBase_deletingDtor.cc
 split src/MMI3GApplication/video/CVideoManagementDevCtrlConfig_deletingDtor.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerTimer_deletingDtor.cc
@@ -25930,7 +25929,6 @@ split src/MMI3GApplication/most/CHBMOSTDispatcher_ctor.cc
 split src/MMI3GApplication/telephony/CSelectedParameters_copy.cc
 split src/MMI3GApplication/most/CSyncSourceMap_copy.cc
 split src/MMI3GApplication/tuner/CTunerBlockList_copy.cc
-split src/MMI3GApplication/nav/scoutSemaphore_destroy.cc
 split src/MMI3GApplication/nav/CSpeechGrammarLoader_ctor.cc
 split src/MMI3GApplication/nav/CVicinityDescription_ctor.cc
 split src/MMI3GApplication/nav/CSignPostText_ctor.cc
@@ -26863,6 +26861,18 @@ split src/MMI3GApplication/nav/CISPosTunnelPossibility.cc
 split src/MMI3GApplication/nav/CSNCSDTPStub.cc
 split src/MMI3GApplication/nav/CSNCTMCTunerStub.cc
 split src/MMI3GApplication/tuner/CDSIServiceAdapterMember36.cc
+split src/MMI3GApplication/audio/audioContext.cc
+split src/MMI3GApplication/fuf/CFeature_doFind.cc
+split src/MMI3GApplication/fuf/CPatternPartOwner_values.cc
+split src/MMI3GApplication/mapviewer/CGCityModelRendererVbo_tile.cc
+split src/MMI3GApplication/mme/CPMMEPlayerPresCtrl_requestSetEntry.cc
+split src/MMI3GApplication/nav/CGrmTask_main.cc
+split src/MMI3GApplication/nav/CGrmWayNumberPool_instance.cc
+split src/MMI3GApplication/nav/CRGRouteList_instance.cc
+split src/MMI3GApplication/nav/destinationQueue.cc
+split src/MMI3GApplication/nav/maneuverQueue.cc
+split src/MMI3GApplication/nav/navigationRunner.cc
+split src/MMI3GApplication/nav/speechJobs_instance.cc
 split src/MMI3GApplication/most/CNavDeviceMember25352_value380.cc
 split src/MMI3GApplication/most/CNavDeviceMember78804_value356.cc
 split src/MMI3GApplication/nav/CAsciiEncoding_conversion.cc

@@ -223,13 +223,6 @@ public:
 };
 
 int applyCAudioService_34(int stream, CAudioService_34 *obj, int c, int d) __asm__("FUN_0836d0bc");
-class ACTransition {
-public:
-    int store() __asm__("FUN_08383a00");
-};
-
-extern ACTransition g_CAudioService_35 __asm__("d_09cd95e0");
-int forwardCAudioService_35(void *unused, int b, int c, int d) __asm__("FUN_08384cac");
 class CSGAudioManagementClientProxy {
 public:
     int releaseProxy(int b, int c, int d) __asm__("FUN_0838db68");
@@ -419,11 +412,6 @@ int applyCAudioService_33(int stream, CAudioService_33 *obj, int c, int d)
 int applyCAudioService_34(int stream, CAudioService_34 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
-}
-
-int forwardCAudioService_35(void *unused, int b, int c, int d)
-{
-    return g_CAudioService_35.store();
 }
 
 int CAudioWrap::call(int unused, int c, int d)

@@ -3135,7 +3135,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - The firmware walks a pointer where ours recomputes it or uses an offset: `089f758c`, `0936623c`, `0936b02e`, `08ddacd0`.
 - Order of two address-taken temporaries: `087f36fc`, `08e6e9a4`, `08e717f4`.
 - Unused second object slot or saved register: `081553e0`, `08de27d8`, `082c2f7c`.
-- Function-local statics whose exit handlers are defined as wrappers in other sources: `08e5b154`, `08e70028`. Move the wrappers first.
 - `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
 
 - Parked from `leaf/calls.cc` and `leaf/calls_nosib.cc`: 0x8232520 (`CGtmTourDirectory` constructor: the 7240 literal is
