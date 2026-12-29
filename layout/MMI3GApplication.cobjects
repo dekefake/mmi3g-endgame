@@ -20767,3 +20767,15 @@ split src/MMI3GApplication/tmc/tmcMessageAndFilterHelpers.cc
 split src/MMI3GApplication/persistence/persistenceCacheAndStoreHelpers.cc
 split src/MMI3GApplication/audio/audioRoutingAndVolumeHelpers.cc
 split src/MMI3GApplication/telephony/telephonyCallAndNetworkHelpers.cc
+split src/MMI3GApplication/addressbook/addressbookEntryHelpers.cc
+split src/MMI3GApplication/dms/dmsQueryHelpers.cc
+split src/MMI3GApplication/tuner/tunerStationHelpers.cc
+split src/MMI3GApplication/browser/browserSessionHelpers.cc
+split src/MMI3GApplication/tvhi01/tvhi01ChannelHelpers.cc
+split src/MMI3GApplication/irc/ircCommandHelpers.cc
+split src/MMI3GApplication/dsi/dsiProxyHelpers.cc
+split src/MMI3GApplication/eng/engMenuHelpers.cc
+split src/MMI3GApplication/most/mostNalSyncHelpers.cc
+split src/MMI3GApplication/profilemanager/profileManagerHelpers.cc
+split src/MMI3GApplication/event/eventRegistrationHelpers.cc
+split src/MMI3GApplication/gcf/gcfApiSessionHelpers.cc
