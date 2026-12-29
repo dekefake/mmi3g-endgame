@@ -18,7 +18,6 @@ extern char d_097280e0[];
 extern char d_09a31390[];
 extern char d_09a50460[];
 extern char d_09a6b4c0[];
-extern char d_09ce33b4[];
 extern char d_09ce3638[];
 extern char d_09ce3c30[];
 extern char d_09ce4db0[];
@@ -31,7 +30,6 @@ extern char d_09d05b98[];
 extern char d_09d05bbc[];
 extern char d_09d07af4[];
 extern char d_09d07e18[];
-extern char s_095ab4e0[];
 extern char s_095b10e8[];
 extern char s_095c4e78[];
 extern char s_095cf794[];
@@ -51,9 +49,6 @@ int FUN_08644e1c();
 int FUN_0865d19c();
 int FUN_0865f0d8();
 int FUN_08660418();
-int FUN_086751f8();
-int FUN_08675274();
-int FUN_08681224();
 int FUN_086b15c0();
 int FUN_086b1d14();
 int FUN_0887ebf4();
@@ -87,7 +82,6 @@ void FUN_086dfa10_v() __asm__("FUN_086dfa10");
 void FUN_086eb0e4_v() __asm__("FUN_086eb0e4");
 void FUN_086eb108_v() __asm__("FUN_086eb108");
 void FUN_086ed11a_v() __asm__("FUN_086ed11a");
-void FUN_087260e8_v() __asm__("FUN_087260e8");
 void FUN_087307e0_v() __asm__("FUN_087307e0");
 void FUN_0874c62c_v() __asm__("FUN_0874c62c");
 void FUN_0874c7f8_v() __asm__("FUN_0874c7f8");
@@ -118,38 +112,6 @@ void FUN_0913af84_v() __asm__("FUN_0913af84");
 void FUN_091c78a4_v() __asm__("FUN_091c78a4");
 void FUN_091c7a8c_v() __asm__("FUN_091c7a8c");
 void FUN_091ca6b4_v() __asm__("FUN_091ca6b4");
-
-void f_0862ebf0(void *a0, void *a1, void *a2, void *a3, void *a4) __asm__("FUN_0862ebf0");
-void f_0862ebf0(void *a0, void *a1, void *a2, void *a3, void *a4)
-{
-    int fr[1];
-    int t1;
-    FUN_08079758_v((int)fr, (int)d_09ce33b4);
-    t1 = FUN_080796b0((int)fr, 64);
-    if ((t1 == 0))
-        goto L2;
-    FUN_08079b9c_v((int)fr, (int)s_095ab4e0, (F(a4, 0, int) + 17), (unsigned char)F(a3, 0, char), F(a1, 0, int), F(a2, 0, int));
-L2:
-    FUN_087260e8_v(a0, a1, a2, a3, a4);
-    FUN_0807970c_v((int)fr);
-}
-
-int f_08642794(void *a0, void *a1) __asm__("FUN_08642794");
-int f_08642794(void *a0, void *a1)
-{
-    int t2, t3, t4, t5, t6;
-    if ((F(a1, 436, int) == 0)) {
-        t6 = 1;
-        goto L2;
-    }
-    t2 = FUN_08681224();
-    t3 = FUN_086751f8(t2);
-    t4 = FUN_08675274(t2);
-    t5 = !(t3 == t4);
-    t6 = t5;
-L2:
-    return t6;
-}
 
 void f_08645034(void *a0, void *a1, void *a2) __asm__("FUN_08645034");
 void f_08645034(void *a0, void *a1, void *a2)

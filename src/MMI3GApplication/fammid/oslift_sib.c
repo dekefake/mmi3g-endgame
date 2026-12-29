@@ -1,8 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
-extern char d_09a334cc[];
-extern char s_094860d8[];
-extern char s_09486100[];
 extern char s_0948f2e8[];
 extern char s_0951aa94[];
 int FUN_0805e7a0();
@@ -12,31 +9,8 @@ int FUN_08094afc();
 int FUN_083907e4();
 void FUN_08084cfc_v() __asm__("FUN_08084cfc");
 void FUN_08094968_v() __asm__("FUN_08094968");
-void FUN_08094a38_v() __asm__("FUN_08094a38");
-void FUN_08094afc_v() __asm__("FUN_08094afc");
-void FUN_08304b30_v() __asm__("FUN_08304b30");
-void FUN_08304bd8_v() __asm__("FUN_08304bd8");
 void FUN_0839085c_v() __asm__("FUN_0839085c");
 void FUN_08390870_v() __asm__("FUN_08390870");
-void FUN_08e4d6b8_v() __asm__("FUN_08e4d6b8");
-
-void f_08304c3c(void *a0) __asm__("FUN_08304c3c");
-void f_08304c3c(void *a0)
-{
-    FUN_08094a38_v((a0 + 324));
-    if ((F(a0, 372, int) == 0))
-        goto L2;
-    F(a0, 376, int) = 2;
-    FUN_08304bd8_v(a0, 2, (int)s_094860d8);
-    return;
-L2:
-    FUN_08304bd8_v(a0, 2, (int)s_09486100);
-    FUN_08094afc_v((a0 + 340), 1000, 1);
-    FUN_08304b30_v(a0);
-    FUN_08094afc_v((a0 + 356), F((int)d_09a334cc, 0, int), 1);
-    F(a0, 372, int) = 2;
-    FUN_08e4d6b8_v(F(a0, 292, int));
-}
 
 void f_08345f64(void *a0) __asm__("FUN_08345f64");
 void f_08345f64(void *a0)

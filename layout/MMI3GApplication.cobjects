@@ -5476,6 +5476,7 @@ split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob.cc
 split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob_readBlocks.cc
 split src/MMI3GApplication/dvd/CPDiagDVDTest.cc
 split src/MMI3GApplication/dvd/driveRequests.c
+split src/MMI3GApplication/dvd/CGDriveImpl_reopen.cc
 split src/MMI3GApplication/keypanel/keyPanelConsoleCommands.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorker.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl.cc
@@ -11003,6 +11004,10 @@ split src/MMI3GApplication/tmc/tmcListUpdates.c
 split src/MMI3GApplication/tmc/CTmcSelectionList_next.cc
 split src/MMI3GApplication/tmc/CTmcSharedMemory_read.cc
 split src/MMI3GApplication/tmc/tmcServiceIdentifier.cc
+split src/MMI3GApplication/tmc/CTmcDataRequest_respond.cc
+split src/MMI3GApplication/tmc/CTmcRdsDriver_openResolver.cc
+split src/MMI3GApplication/tmc/CTmcSiriusDriver_checkMapping.cc
+split src/MMI3GApplication/tmc/ITmcDataActionHandler_post.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
@@ -12070,6 +12075,7 @@ split src/MMI3GApplication/hb/callForwards.c
 split src/MMI3GApplication/hb/serviceFactories.c
 split src/MMI3GApplication/hb/CHBIcuCollator_setStrength.cc
 split src/MMI3GApplication/hb/CHBMOSTDeviceProxy_accepts.cc
+split src/MMI3GApplication/hb/CHBFunctionPropDynamicArrayOfRecord_removeRecord.cc
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12111,6 +12117,7 @@ split src/MMI3GApplication/persistence/CPersistencyFileHeader_assign.cc
 split src/MMI3GApplication/persistence/CPersistencyClientEntry_read.cc
 split src/MMI3GApplication/persistence/CPersistencyDataSetIndex_clear.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_stop.cc
+split src/MMI3GApplication/persistence/CPersistencyFileCache_lowerBound.cc
 split src/MMI3GApplication/dsi/CDSIShellSA_notifications.cc
 split src/MMI3GApplication/dsi/CDSIStream_headerSize.cc
 split src/MMI3GApplication/media/CPIPodRefList_remove.cc
@@ -12155,6 +12162,7 @@ split src/MMI3GApplication/nav/CRGManeuverCalc_smallRoundabout.cc
 split src/MMI3GApplication/xaclib/xacFindNeighbours.c
 split src/MMI3GApplication/xaclib/xacGetMixName.cc
 split src/MMI3GApplication/xaclib/xacChecks.c
+split src/MMI3GApplication/xaclib/xacCheckMark.cc
 split src/MMI3GApplication/nav/navVectorIds.cc
 split src/MMI3GApplication/navcore/tmc/CTmcLocationDecoder_location.cc
 split src/MMI3GApplication/navcore/tmc/tmcChangeMapping.cc
@@ -12165,6 +12173,8 @@ split src/MMI3GApplication/navcore/tmc/CTmcEventCollector_hasSpace.cc
 split src/MMI3GApplication/navcore/tmc/CTmcEventDecoder_getRouteInformation.cc
 split src/MMI3GApplication/navcore/tmc/CTmcScoutTree_freeNode.cc
 split src/MMI3GApplication/navcore/tmc/tmcMarkCopied.cc
+split src/MMI3GApplication/navcore/tmc/tmcReadTable.cc
+split src/MMI3GApplication/navcore/tmc/tmcStartServices.cc
 split src/MMI3GApplication/isdb/COrionLoaders.cc
 split src/MMI3GApplication/car/CCarServicePresCtrl_ctor.cc
 split src/MMI3GApplication/car/COnOffFSMHandler_f23f4.cc
@@ -12200,6 +12210,10 @@ split src/MMI3GApplication/swdl/flashFileSteps.c
 split src/MMI3GApplication/swdl/otpCommands.c
 split src/MMI3GApplication/swdl/CASWDLClient_setModuleInfo.cc
 split src/MMI3GApplication/swdl/CSwdlFlashInfo_fpga.cc
+split src/MMI3GApplication/swdl/CACtrlSoftwareDownload_stopFileProcessing.cc
+split src/MMI3GApplication/swdl/CASWDLFileCopyManager_isHardwareSupported.cc
+split src/MMI3GApplication/swdl/CSPHSwdlProgressStub_setProgress.cc
+split src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_reportDiagnosis.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
@@ -12253,6 +12267,8 @@ split src/MMI3GApplication/mapviewer/CGMapViewerApp_handle.cc
 split src/MMI3GApplication/mapviewer/CGMapViewportListener_viewportChanged.cc
 split src/MMI3GApplication/mapviewer/CGSharedSurface_allocate.cc
 split src/MMI3GApplication/mapviewer/CNavLocation_setCountryAbbreviation.cc
+split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_get.cc
+split src/MMI3GApplication/mapviewer/CGMapViewerApp_handleTimerEvents.cc
 split src/MMI3GApplication/nav/CMostHandle_assign.cc
 split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
 split src/MMI3GApplication/nav/CNavRoadPosition_assign.cc
@@ -12386,6 +12402,27 @@ split src/MMI3GApplication/nav/announceRouteCalculation.cc
 split src/MMI3GApplication/nav/distanceX.cc
 split src/MMI3GApplication/nav/postCdmSemaphore.cc
 split src/MMI3GApplication/nav/wayDistance.cc
+split src/MMI3GApplication/nav/CGNavRouteMemory_capacity.cc
+split src/MMI3GApplication/nav/CGrmMostMsgHRIBase_writeRawNode.cc
+split src/MMI3GApplication/nav/CGrmTask_openRoutes.cc
+split src/MMI3GApplication/nav/CGrmTask_processRequests.cc
+split src/MMI3GApplication/nav/CHBFileStream_verifyChecksum.cc
+split src/MMI3GApplication/nav/CHRINodeSpecial_blockByLength.cc
+split src/MMI3GApplication/nav/CMostMsgStream_accessors.cc
+split src/MMI3GApplication/nav/CNavDeviceRouteCtrl_setActiveTrip.cc
+split src/MMI3GApplication/nav/CNavDeviceWPNavigationCtrl_handleWaypointImportCancel.cc
+split src/MMI3GApplication/nav/CNavDeviceWPNavigationCtrl_handleWaypointStore.cc
+split src/MMI3GApplication/nav/CNavRouteFromGRM_readRI_RouteInfoChanged.cc
+split src/MMI3GApplication/nav/CNavSubSysImpl_requestCancelShutDown.cc
+split src/MMI3GApplication/nav/CRGManeuver_hasSignPost.cc
+split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_readLI_ValueCountGet.cc
+split src/MMI3GApplication/nav/CSemaphore_lock.cc
+split src/MMI3GApplication/nav/CTMCTunerDevController_continueRing.cc
+split src/MMI3GApplication/nav/CWhereAmI_describeBehind.cc
+split src/MMI3GApplication/nav/LiPoiAh_requestStartMultiCriteriaSpeller.cc
+split src/MMI3GApplication/nav/SotFileWriter_open.cc
+split src/MMI3GApplication/nav/addResultWay.cc
+split src/MMI3GApplication/nav/closeDatabase.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
@@ -12399,6 +12436,7 @@ split src/MMI3GApplication/isdb/CGdbConvRoute_isForRawRoute.cc
 split src/MMI3GApplication/isdb/CISLitArea_accessors.cc
 split src/MMI3GApplication/isdb/CISLitIterator_getRangeText.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool_fillColumns.cc
+split src/MMI3GApplication/isdb/CISLitDatabaseIterator_getDisplayText.cc
 split src/MMI3GApplication/navcore/acbs/initializeNobss.c
 split src/MMI3GApplication/thunks/audio.cc
 split src/MMI3GApplication/thunks/browser.cc
