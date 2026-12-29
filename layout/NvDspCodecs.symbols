@@ -1625,7 +1625,9 @@
 8092942c h264bp_parse_pps
 809298e0 h264bp_finish_reference_marking
 80929918 h264bp_decode_nal
+80929bc0 h264bp_random_bytes
 80929c40 h264bp_init_default_list
+8092a060 h264bp_fill_default_list
 8092a8a0 h264bp_parse_slice_groups
 8092b018 h264bp_bit_length
 8092b1e0 h264bp_read_pcm_mb

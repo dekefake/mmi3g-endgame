@@ -66,7 +66,8 @@ typedef struct BufferPool {
 } BufferPool;
 
 typedef struct PictureBuffer {
-    unsigned char unknown_0[32];
+    unsigned char *luma;
+    unsigned char unknown_4[28];
     unsigned char is_short_term;
 #ifdef H264_MAIN
     unsigned char unknown_21[23];

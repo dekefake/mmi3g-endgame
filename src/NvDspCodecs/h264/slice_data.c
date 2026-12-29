@@ -10,7 +10,7 @@
 unsigned char h264bp_bit_length(unsigned value);
 void fn_8092a520(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
 void h264bp_init_default_list(H264Decoder *decoder);
-void fn_8092a060(H264Decoder *decoder);
+void h264bp_fill_default_list(H264Decoder *decoder);
 
 int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
 {
@@ -41,7 +41,7 @@ int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
     reordering = h264bp_read_bit(bits);
     if (decoder->slice_done || ((decoder->slice_type != decoder->slice->slice_type) & !decoder->slice_type_seen) ||
         slice->num_ref_idx_active[0] != decoder->num_ref_idx_active)
-        fn_8092a060(decoder);
+        h264bp_fill_default_list(decoder);
     if (decoder->slice_type_seen & decoder->slice_done)
         decoder->slice_done = 0;
     if (reordering) {
