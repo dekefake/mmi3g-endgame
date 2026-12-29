@@ -1,4 +1,23 @@
 # address size source section flags
+80703774 94 src/NvDspCodecs/wmv9/reference_frames.c .text:_swap_field_references 4.32 -o3 -ml3
+8070a168 7c src/NvDspCodecs/wmv9/picture_header.c .text:_set_bfraction 4.32 -o3 -ml3
+8070b36c 13c src/NvDspCodecs/wmv9/reference_frames.c .text:_copy_reference 4.32 -o3 -ml3
+8070b6f4 14 src/NvDspCodecs/wmv9/motion_vector.c .text:_median3 4.32 -o3 -ml3
+807154cc 10 src/NvDspCodecs/wmv9/decoder_state.c .text:_get_chroma_origin 4.32 -o3 -ml3
+807161b8 b0 src/NvDspCodecs/wmv9/predictions.c .text:_wait_predictions 4.32 -o3 -ml3
+80719ab4 40 src/NvDspCodecs/wmv9/motion_vector.c .text:_clip_mv_packed 4.32 -o3 -ml3
+8071cb28 44 src/NvDspCodecs/wmv9/decoder_close.c .text:_fn_8071cb28 4.32 -o3 -ml3
+8071cb6c 44 src/NvDspCodecs/wmv9/decoder_close.c .text:_fn_8071cb6c 4.32 -o3 -ml3
+807256cc 78 src/NvDspCodecs/wmv9/transform_type_tables.c .text:_select_transform_tables 4.32 -o3 -ml3
+8072ca04 80 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv_interlaced 4.32 -o3 -ml3
+8072d2d4 84 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv 4.32 -o3 -ml3
+8072db00 68 src/NvDspCodecs/wmv9/decoder_state.c .text:_select_scans 4.32 -o3 -ml3
+8072dc58 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_clear_decoder 4.32 -o3 -ml3
+80734bc0 34 src/NvDspCodecs/wmv9/decoder_state.c .text:_reset_macroblock_quantizer 4.32 -o3 -ml3
+807352a0 88 src/NvDspCodecs/wmv9/wmv_core_process.c .text:_wmv_core_process 4.32 -o3 -ml3
+80735360 64 src/NvDspCodecs/wmv9/range_expand.c .text:_expand_range 4.32 -o3 -ml3
+807353e0 34 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_init 4.32 -o3 -ml3
+80735414 24 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_clear 4.32 -o3 -ml3
 80735440 88 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_fn_80735440 -o2 --symdebug:none
 807354c8 354 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_dma_init -o2 --symdebug:none
 8073581c b4 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_get_channels -o2 --symdebug:none

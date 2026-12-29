@@ -1,0 +1,36 @@
+#include "wmv9_core.h"
+
+extern void *memset(void *to, int value, unsigned size);
+
+extern const unsigned char wmv9_scan_8x8_inter[], wmv9_scan_8x8_horiz[], wmv9_scan_8x8_vert[];
+extern const unsigned char wmv9_scan_8x4_inter[], wmv9_scan_4x8_inter[], wmv9_scan_4x4_inter[];
+
+int get_chroma_origin(Wmv9Decoder *decoder)
+{
+    return decoder->chroma_origin;
+}
+
+int clear_decoder(Wmv9Decoder *decoder)
+{
+    if (decoder)
+        memset(decoder, 0, sizeof *decoder);
+    return 0;
+}
+
+void select_scans(Wmv9Decoder *decoder)
+{
+    decoder->scan_horizontal = wmv9_scan_8x8_horiz;
+    decoder->scan_vertical = wmv9_scan_8x8_vert;
+    decoder->scan_8x4 = wmv9_scan_8x4_inter;
+    decoder->scan_4x8 = wmv9_scan_4x8_inter;
+    decoder->scan_4x4 = wmv9_scan_4x4_inter;
+    decoder->scan_inter = wmv9_scan_8x8_inter;
+}
+
+void reset_macroblock_quantizer(Wmv9Decoder *decoder)
+{
+    decoder->unknown_1321 = 0;
+    decoder->unknown_1322 = 0;
+    decoder->unknown_1552 = 0;
+    decoder->unknown_1323 = decoder->quantizer;
+}
