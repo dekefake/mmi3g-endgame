@@ -85,8 +85,6 @@ void *FUN_088e69c8(void *p) { return p; }
 void *FUN_0896e574(void *p) { return p; }
 void *FUN_089bf8fc(void *p) { return p; }
 void *FUN_089c443c(void *p) { return p; }
-void *FUN_089d5d24(void *p) { return p; }
-void *FUN_089ed7b4(void *p) { return p; }
 void *FUN_08d20450(void *p) { return p; }
 void *FUN_08d30c80(void *p) { return p; }
 void *FUN_08d5d0e8(void *p) { return p; }
@@ -125,12 +123,7 @@ void *FUN_08f5d564(void *p) { return p; }
 void *FUN_08f71b3c(void *p) { return p; }
 void *FUN_08f77a6c(void *p) { return p; }
 void *FUN_08f90000(void *p) { return p; }
-void *FUN_08fbbb88(void *p) { return p; }
-void *FUN_08fd1564(void *p) { return p; }
 void *FUN_09041958(void *p) { return p; }
-void *FUN_0904ea00(void *p) { return p; }
-void *FUN_0929c0b0(void *p) { return p; }
-void *FUN_0929c0c0(void *p) { return p; }
 void *FUN_092d1cc0(void *p) { return p; }
 void *FUN_09320fac(void *p) { return p; }
 void *FUN_09377ca0(void *p) { return p; }

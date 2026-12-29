@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 void *FUN_0808d77e(char *p) { return p + 4; }
-void *FUN_080bbae4(char *p) { return p + 12; }
 void *FUN_080d2ca4(char *p) { return p + 16; }
 void *FUN_080d2cb6(char *p) { return p + 24; }
 void *FUN_080d465c(char *p) { return p + 4; }
@@ -33,7 +32,6 @@ void *FUN_082273b8(char *p) { return p + 12; }
 void *FUN_082273ca(char *p) { return p + 24; }
 void *FUN_08228370(char *p) { return p + 12; }
 void *FUN_08228382(char *p) { return p + 24; }
-void *FUN_0822fb22(char *p) { return p + 4; }
 void *FUN_0822fc08(char *p) { return p + 4; }
 void *FUN_08230f20(char *p) { return p + 4; }
 void *FUN_08232d40(char *p) { return p + 4; }
@@ -42,15 +40,12 @@ void *FUN_0828c430(char *p) { return p + 20; }
 void *FUN_0828c442(char *p) { return p + 24; }
 void *FUN_082a4208(char *p) { return p + 48; }
 void *FUN_082a4480(char *p) { return p + 8; }
-void *FUN_082a44ae(char *p) { return p + 4; }
 void *FUN_082ad9b8(char *p) { return p + 20; }
 void *FUN_082ad9ca(char *p) { return p + 21; }
 void *FUN_082ad9dc(char *p) { return p + 21; }
 void *FUN_082bc7d4(char *p) { return p + 12; }
-void *FUN_082be308(char *p) { return p + 4; }
 void *FUN_082bf682(char *p) { return p + 88; }
 void *FUN_082cc8c0(char *p) { return p + 24; }
-void *FUN_082d1bd8(char *p) { return p + 4; }
 void *FUN_082e72cc(char *p) { return p + 8; }
 void *FUN_082e72de(char *p) { return p + 12; }
 void *FUN_082f1ef4(char *p) { return p + 8; }
@@ -84,16 +79,10 @@ void *FUN_085bfb4c(char *p) { return p + 4; }
 void *FUN_085bfb5e(char *p) { return p + 8; }
 void *FUN_085bfba0(char *p) { return p + 12; }
 void *FUN_085bfbb2(char *p) { return p + 16; }
-void *FUN_085c0924(char *p) { return p + 64; }
-void *FUN_085c0992(char *p) { return p + 36; }
 void *FUN_086e4128(char *p) { return p + 4; }
-void *FUN_086efc4c(char *p) { return p + 8; }
-void *FUN_086efc5e(char *p) { return p + 60; }
 void *FUN_086f4464(char *p) { return p + 4; }
 void *FUN_0874fdd8(char *p) { return p + 92; }
 void *FUN_0877b92e(char *p) { return p + 28; }
-void *FUN_08793164(char *p) { return p + 4; }
-void *FUN_08793176(char *p) { return p + 36; }
 void *FUN_08793626(char *p) { return p + 12; }
 void *FUN_08793638(char *p) { return p + 4; }
 void *FUN_0879392e(char *p) { return p + 20; }
@@ -112,10 +101,6 @@ void *FUN_088e69ea(char *p) { return p + 8; }
 void *FUN_088e69fc(char *p) { return p + 12; }
 void *FUN_088e6a0e(char *p) { return p + 16; }
 void *FUN_08968034(char *p) { return p + 36; }
-void *FUN_089d9f18(char *p) { return p + 32; }
-void *FUN_089db544(char *p) { return p + 32; }
-void *FUN_08c799ec(char *p) { return p + 8; }
-void *FUN_08c799fe(char *p) { return p + 16; }
 void *FUN_08d09430(char *p) { return p + 80; }
 void *FUN_08d0b424(char *p) { return p + 4; }
 void *FUN_08d0b436(char *p) { return p + 4; }
@@ -124,10 +109,6 @@ void *FUN_08d112ce(char *p) { return p + 4; }
 void *FUN_08d30710(char *p) { return p + 8; }
 void *FUN_08d30722(char *p) { return p + 56; }
 void *FUN_08d5d0d6(char *p) { return p + 16; }
-void *FUN_08da24e6(char *p) { return p + 48; }
-void *FUN_08e3939c(char *p) { return p + 12; }
-void *FUN_08e393ae(char *p) { return p + 16; }
-void *FUN_08e393c0(char *p) { return p + 16; }
 void *FUN_08e5b964(char *p) { return p + 80; }
 void *FUN_08e5b976(char *p) { return p + 84; }
 void *FUN_08e5b988(char *p) { return p + 88; }
@@ -135,8 +116,6 @@ void *FUN_08e5b99a(char *p) { return p + 92; }
 void *FUN_08e5db54(char *p) { return p + 76; }
 void *FUN_08e5ec3e(char *p) { return p + 44; }
 void *FUN_08e60896(char *p) { return p + 76; }
-void *FUN_08e7ca9c(char *p) { return p + 4; }
-void *FUN_08ee9cd8(char *p) { return p + 72; }
 void *FUN_08ee9e20(char *p) { return p + 4; }
 void *FUN_08f06904(char *p) { return p + 8; }
 void *FUN_08f18c60(char *p) { return p + 12; }
@@ -147,12 +126,6 @@ void *FUN_08f3ac00(char *p) { return p + 12; }
 void *FUN_08f3ac26(char *p) { return p + 16; }
 void *FUN_08f3d0de(char *p) { return p + 4; }
 void *FUN_08f3d0f0(char *p) { return p + 16; }
-void *FUN_08f517f8(char *p) { return p + 16; }
-void *FUN_08f5180a(char *p) { return p + 16; }
-void *FUN_08f589b0(char *p) { return p + 84; }
-void *FUN_08f589c2(char *p) { return p + 68; }
-void *FUN_08f59004(char *p) { return p + 36; }
-void *FUN_08f59016(char *p) { return p + 52; }
 void *FUN_08fe5d28(char *p) { return p + 8; }
 void *FUN_08ff9278(char *p) { return p + 92; }
 void *FUN_090046b0(char *p) { return p + 92; }
@@ -171,14 +144,6 @@ void *FUN_09203e70(char *p) { return p + 92; }
 void *FUN_0920a544(char *p) { return p + 92; }
 void *FUN_0920cd24(char *p) { return p + 92; }
 void *FUN_092168a8(char *p) { return p + 92; }
-void *FUN_0927dfe0(char *p) { return p + 8; }
-void *FUN_0927dff2(char *p) { return p + 8; }
-void *FUN_0927e028(char *p) { return p + 8; }
-void *FUN_0927e03a(char *p) { return p + 8; }
-void *FUN_0927e070(char *p) { return p + 8; }
-void *FUN_0927e082(char *p) { return p + 8; }
-void *FUN_09299d82(char *p) { return p + 36; }
-void *FUN_0929e4c6(char *p) { return p + 40; }
 void *FUN_0931ebfc(char *p) { return p + 20; }
 void *FUN_09326d70(char *p) { return p + 32; }
 void *FUN_09334d26(char *p) { return p + 16; }
