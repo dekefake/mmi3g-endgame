@@ -16,6 +16,25 @@
 80775094 98 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_pause_streams --symdebug:none -o3
 8077512c 9d4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_surround --symdebug:none -o3
 80775b00 14ec src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_stereo_lfe --symdebug:none -o3
+80779e00 84 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_input --symdebug:none -o3
+80779e84 c4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_is_playing --symdebug:none -o3
+80779f48 1b8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_hold_streams --symdebug:none -o3
+8077a100 d0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_writable_buffer --symdebug:none -o3
+8077a1d0 138 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_pin --symdebug:none -o3
+8077a308 44 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_last_frame --symdebug:none -o3
+8077a34c e0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_channel_mode --symdebug:none -o3
+8077a42c 154 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_buffer --symdebug:none -o3
+8077a580 80 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_delay_to_buffers --symdebug:none -o3
+8077a600 c4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_convert_mode --symdebug:none -o3
+8077a6c4 13c src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_encoder_queue --symdebug:none -o3
+8077a800 90 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_buffers --symdebug:none -o3
+8077a890 130 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_all_but_first --symdebug:none -o3
+8077a9c0 160 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_blend_to_silence --symdebug:none -o3
+8077ab20 1cc src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_blend_to_next --symdebug:none -o3
+8077acec 164 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_encoder_disconnect --symdebug:none -o3
+8077ae50 100 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_encoder_connect --symdebug:none -o3
+8077af50 74 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_config_has_source --symdebug:none -o3
+8077afe0 198 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_log
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message

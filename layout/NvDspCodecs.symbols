@@ -82,7 +82,7 @@
 8077acec encoder_disconnect
 8077ae50 encoder_connect
 8077af50 config_has_source
-8077afe0 fn_8077afe0
+8077afe0 dtcp_send_log
 8077b178 dtcp_log
 8077b3d8 dtcp_send_message
 8077b6fc dtcp_reject_message

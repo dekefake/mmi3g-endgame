@@ -62,7 +62,6 @@ extern void PRD_stop(PRD_Handle prd);
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
 extern int dtcp_send_reply(Dtcp *dtcp, unsigned short type, int size, int argument);
-extern int fn_8077afe0(Dtcp *dtcp, char *line);
 extern void fn_8077c3e8(Constants *constants, OtherConstants *other);
 extern int fn_80743b48(int instance, DtcpParams88 *params, int size, unsigned char *second, unsigned char *first);
 extern int fn_8074d000(int instance, AkeMessage *ake);
@@ -82,6 +81,24 @@ extern SEM_Obj var_8081cd84;
 
 char dtcp_log_line[164];
 int dtcp_log_length;
+
+int dtcp_send_log(Dtcp *dtcp, char *line)
+{
+    int result;
+
+    nv_cache_inv(&dtcp->shared->host_read, 4);
+    while (dtcp->shared->dsp_write == dtcp->shared->host_read) {
+        SEM_pend(&var_8081cd84, 10);
+        nv_cache_inv(&dtcp->shared->host_read, 4);
+    }
+    memcpy(&dtcp->shared->to_host[dtcp->shared->dsp_write], line, sizeof(DtcpMessage));
+    nv_cache_wbinv(&dtcp->shared->to_host[dtcp->shared->dsp_write], sizeof(DtcpMessage));
+    if (++dtcp->shared->dsp_write == DTCP_QUEUE_LENGTH)
+        dtcp->shared->dsp_write = 0;
+    nv_cache_wbinv(&dtcp->shared->dsp_write, 4);
+    result = dtcp_send_reply(dtcp, 255, sizeof(DtcpMessage), 0);
+    return result;
+}
 
 int dtcp_log(Dtcp *dtcp, int level, const char *text)
 {
@@ -104,13 +121,13 @@ int dtcp_log(Dtcp *dtcp, int level, const char *text)
     while (result == 0 && line[i] != 0) {
         if (dtcp_log_length == 163) {
             dtcp_log_line[dtcp_log_length] = 0;
-            result = fn_8077afe0(dtcp, dtcp_log_line);
+            result = dtcp_send_log(dtcp, dtcp_log_line);
             dtcp_log_length = 0;
         } else {
             dtcp_log_line[dtcp_log_length++] = line[i++];
             if (dtcp_log_line[dtcp_log_length - 1] == '\n') {
                 dtcp_log_line[dtcp_log_length] = 0;
-                result = fn_8077afe0(dtcp, dtcp_log_line);
+                result = dtcp_send_log(dtcp, dtcp_log_line);
                 dtcp_log_length = 0;
             }
         }

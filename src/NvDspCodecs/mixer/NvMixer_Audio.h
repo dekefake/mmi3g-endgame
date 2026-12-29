@@ -82,7 +82,7 @@ typedef struct {
     int channelMode;
     int channelCode;
     AvMixer *avMixer;
-    int paused;
+    unsigned paused;
 } AudioStream;
 
 typedef struct {

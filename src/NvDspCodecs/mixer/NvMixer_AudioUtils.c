@@ -383,15 +383,14 @@ void mixer_blend_to_next(unsigned short i)
 
 int mixer_mix_to_stereo(unsigned short i)
 {
-    unsigned frame;
+    unsigned frame, j, k;
     int left, right;
-    AudioStream *stream = &nvTIAMixer.RoutingTable[i].stream;
     short *from = nvTIAMixer.outputs[i].pcm;
     AudioFade *fade = &nvTIAMixer.RoutingTable[i].fade;
     short *to = fade->samples;
+    AudioStream *stream = &nvTIAMixer.RoutingTable[i].stream;
 
     if (nvTIAMixer.RoutingTable[i].matrixEncode == 1) {
-        unsigned j, k;
         int mode = stream->channelMode;
         int matrix = matrix_levels[1];
         int direct = matrix_levels[0];
@@ -479,8 +478,8 @@ int mixer_mix_to_stereo(unsigned short i)
             for (frame = 0; frame < MIXER_FRAMES; frame++) {
                 left = from[k] * direct - from[k + 2] * matrix;
                 right = from[k + 1] * direct + from[k + 2] * matrix;
-                to[j] = left >> LEVEL_SHIFT;
                 to[j + 1] = right >> LEVEL_SHIFT;
+                to[j] = left >> LEVEL_SHIFT;
                 j += 2;
                 k += 4;
             }
@@ -517,7 +516,6 @@ int mixer_mix_to_stereo(unsigned short i)
             }
         }
     } else {
-        unsigned j, k;
         int mode = stream->channelMode;
         int center = center_levels[2];
         int surround = surround_levels[2];
