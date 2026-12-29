@@ -133,6 +133,11 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - H.264: Baseline `4.32 -o2 -ml3 -mt -mi10`, Main `4.32 -o2 -ml3 -mt`. Exp-Golomb reads use a local `position` and `data`, `position` read after the marking `if`.
   Fields reached by `mvk offset; add base` are two-element arrays accessed as `[0]`. Stores in a call's delay slots stand before the call. Conditions joined
   with `&` and `|` avoid conditional loads. An empty gap function is inlined into its callers: give it a body.
+- AAC: 0x8093ee00 `4.32 -o2 -ml3 -mt`, 0x80984e00, 0x809b9d00 and the interface also `-ms2`. Unlike AC-3 its loops want indexes, `out[i * stride]` and
+  `window[63 - i]`, and one result computed and stored before the next. The order of `_smpy`'s operands shows. A `short` stride gives shifts and 16-bit
+  multiplies, an `int` one `mpyli`; an `ext` before a call means a wrong parameter type. `error = f(); return error;` differs from `return f();`.
+- `aac_interface.c` needs `-ms3 -mo`: `-ms3` makes its `switch` linear. Repeating `config->field[i]` instead of a local pointer closed `aac_channel_mask`.
+  `*p++ = count++` in a nested `if` gives reloads that a separate `count++` does not. Padding can also depend on the next function in the file.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -160,9 +165,9 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, then the sample loop has `n` in `a7` where the image has `a3`; 700 forms of the loop tried |
-| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 2,900 forms tried |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and about 60 of 125: the image addresses from PCM element 2 but loads 0 to 3 in order; 1,000 forms tried for 4 bands. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
+| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, only the last loop differs. All its operations are right, but the image pulls the `else` that stores 0 into the delay slots of the branch. Alone the loop compiles that way, in the whole function in no form tried. Three-argument `_extu` gives the image's mask and second byte |
+| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 6,700 forms tried, the last 3,800 without any gain: it needs another structure |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and 59 of 125: the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
@@ -191,6 +196,12 @@ Words that differ of the function's length, best draft:
 | `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
 | `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
+| `aac_decode_channel_pair`, `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 124 of 129 (a call through `b5`, not `a3`), 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
+| `aac_clear_side_info` | only loop padding, probably needs 0x80943f80 in the same file |
+| `aac_skip_bits`, `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move`, `aac_read_audio_specific_config`, `aac_control`, `aac_process`, `aac_alg_moved`, `aac_alg_alloc` | 28 of 39, 55 of 121 (the image walks pointers), 175 of 232, 63 of 114, 181 of 236, 178 of 189, 88 of 142, 98 of 139, 66 of 99 the same |
+| `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
+| `aac_tns_read`, `aac_tns_filter`, `aac_tns_parcor_to_lpc`, `aac_noise_read`, `aac_noise_reset_correlated` | registers and structure |
+| `aac_apply_mid_side`, `aac_headroom`, `aac_read_scale_factor`, `aac_shift`, `aac_read_stereo_mask` | drafts outside the tree: 5 of 92 words differ in the first (`a5` and `a7`), the others are further off |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
