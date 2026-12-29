@@ -58,8 +58,7 @@ void testSink2(CBTTestSelf *self)
 {
     CHBTrace trace(&trace_09d77318);
     trace.warning(msgNotDefined);
-    P2 p = { 0, 0 };
-    __asm__("" : : "m"(p));
+    const P2 p = { 0, 0 };
     self->m_8->s2(p, 89);
 }
 
@@ -68,8 +67,7 @@ void testSink3(CBTTestSelf *self)
 {
     CHBTrace trace(&trace_09d7730c);
     trace.warning(msgNotDefined);
-    P2 p = { 0, 0 };
-    __asm__("" : : "m"(p));
+    const P2 p = { 0, 0 };
     self->m_8->s3(p, 89);
 }
 
@@ -96,8 +94,7 @@ void testSink9(CBTTestSelf *self)
 {
     CHBTrace trace(&trace_09d772c4);
     trace.warning(msgNotDefined);
-    P2 p = { 0, 0 };
-    __asm__("" : : "m"(p));
+    const P2 p = { 0, 0 };
     self->m_8->s9(p, 89);
 }
 
