@@ -19280,3 +19280,7 @@ split src/MMI3GApplication/hb/CHBDeviceAndStarterHelpers.cc
 split src/MMI3GApplication/nav/CNavWayAndSensorHelpers.cc
 split src/MMI3GApplication/car/CCarViewNormalChecks.cc
 split src/MMI3GApplication/most/CHBIpcAndNalHelpers.cc
+split src/MMI3GApplication/nav/CGraIZAndTraceHelpers.cc
+split src/MMI3GApplication/nav/SotWayPointAndHistoryHelpers.cc
+split src/MMI3GApplication/nav/SotAcdAndLwdbHelpers.cc
+split src/MMI3GApplication/nav/CNavXacAndConsoleHelpers.cc
