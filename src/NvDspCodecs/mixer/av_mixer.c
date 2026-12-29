@@ -72,8 +72,8 @@ extern int codec_command_get_args(AvMixer *mixer, unsigned *command, unsigned *f
 extern int codec_post_command(AvCodec *codec, unsigned command, unsigned first, unsigned second);
 extern int codec_send_to_host(AvMixer *mixer, unsigned type, unsigned data, unsigned size);
 extern int fn_807b2eb0(AvMixer *mixer, unsigned command, unsigned first, unsigned second);
-extern void fn_807b3aa0(void);
-extern void fn_807b3ad8(void);
+extern void video_display_resume(void);
+extern void video_display_flush(void);
 
 AvSharedClock *av_shared_clock;
 
@@ -211,7 +211,7 @@ int av_mixer_message_handler(MesgHandler *mesgHandler, HostMessage *message)
             mixer->streams ^= AUDIO_STREAM;
         } else if (message->unknown_12 == VIDEO) {
             av_clock_set(mixer, 0);
-            fn_807b3aa0();
+            video_display_resume();
             mixer->video = 0;
             mixer->streams ^= VIDEO_STREAM;
         }
@@ -612,7 +612,7 @@ void fn_807a09a4(AvMixer *mixer, unsigned stream)
             if (mixer->videoReady == 1) {
                 ATM_setu(&mixer->videoWaiting, 1);
                 if (SEM_pend(mixer->videoSemaphore, 200) == 0)
-                    fn_807b3ad8();
+                    video_display_flush();
             }
         }
     }

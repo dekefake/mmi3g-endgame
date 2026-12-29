@@ -41,12 +41,15 @@
 8077b3d8 dtcp_send_message
 8077b844 dtcp_handle_message
 8077e1dc dtcp_task
+8077fa20 video_port_open
+8077fb5c video_port_control
 8077fce0 video_port_channel_create
 80780280 video_port_channel_delete
 80780570 video_port_exchange_frame
 807807ec video_port_set_params
 807808b8 video_port_configure
 807834f8 video_port_isr
+80783f78 video_port_first_line
 80784040 audio_decoder_task
 80784d68 codec_fetch_bitstream
 80785b4c audio_encoder_task
@@ -261,8 +264,10 @@
 807b32d0 video_display_open
 807b3780 video_display_fill_black
 807b3a20 video_display_close
-807b3aa0 fn_807b3aa0
-807b3ad8 fn_807b3ad8
+807b3a68 video_display_pause
+807b3aa0 video_display_resume
+807b3ad8 video_display_flush
+807b3b10 video_display_expand_pitch
 807b3dec video_display_queue_field
 807b4058 video_display_queue_by_scan_mode
 807b452c video_display_try_get_frame
@@ -333,6 +338,7 @@
 807c0c3c debug_status_init
 807c0cd4 debug_status_flush
 807c0f5c debug_status_update
+807c10c0 fn_807c10c0
 807c1240 debug_event_send
 807c12c0 heartbeat_reset
 807c1328 heartbeat_watch

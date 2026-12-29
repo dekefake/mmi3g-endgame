@@ -28,7 +28,7 @@ def main():
             word = placed[at // 4]
             if at in fixes:
                 fix = fixes.pop(at)
-                if fix.section and fix.section not in listed:
+                if fix.section and fix.section not in listed and not fix.section.startswith(".text:"):
                     raise SystemExit("%s: %s uses %s, which has no address in %s" % (source, name, fix.section, layout))
                 target = ticoff.unit_name(source, fix.section) if fix.section else fix.symbol[1:]
                 lines.append("\t.reloc ., %s, %s + %#x" % (RELOCS[fix.kind], target, fix.addend & 0xffffffff))
