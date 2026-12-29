@@ -72,7 +72,7 @@ static int sFbusTransport_SetMode(struct fbusTransport *t, struct fbusTransport_
         tmp = c->c;
     }
     {
-        register int a __asm__("r3") = c0->a;
+        int a = c0->a;
         t->x40 = tmp;
         t->x44 = 0;
         switch (a) {

@@ -26,8 +26,10 @@ int obapp_cliSend(struct obapp_cli *h, void *p, unsigned char c)
     struct obapp_cliReq r;
 
     obex_lock();
-    if (h == 0 || p == 0)
-        goto out;
+    if (h == 0 || p == 0) {
+        obex_unlock();
+        return ret;
+    }
     e = &obapp_pool2.e[h->slot];
     if (e->f520 & 4) {
         r.a = e->f0 + 0x63d;
@@ -36,7 +38,6 @@ int obapp_cliSend(struct obapp_cli *h, void *p, unsigned char c)
         r.c = c;
         ret = obapp_request(&r);
     }
-out:
     obex_unlock();
     return ret;
 }

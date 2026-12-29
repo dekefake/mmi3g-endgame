@@ -60,7 +60,7 @@ void BssPbap_WT_CB_Read(struct BssPbapCtx *ctx)
     int fail = 0;
     struct BssPbapInst *inst = 0;
     int len = 0;
-    register struct BssPbap *self __asm__ ("r10");
+    struct BssPbap *self;
     struct BssPbapMsg msg;
     register char *buf __asm__ ("r11");
     int rc;

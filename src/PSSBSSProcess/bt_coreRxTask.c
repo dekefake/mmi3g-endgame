@@ -54,7 +54,6 @@ void bt_coreRxTask(void)
     short h;
     struct bt_glob *g;
     struct bt_coreDone ev;
-    register int r3 __asm__("r3");
 
     bt_os_stopHw();
     while (bt_coreListB.next != &bt_coreListB) {
@@ -82,18 +81,17 @@ void bt_coreRxTask(void)
             if ((int)p == g->conn[i].fc && g->conn[i].f10 != 0)
                 goto next;
             p = (struct bt_coreTxPkt *)dl_removeHead(l);
-            __asm__ ("" : "=r" (r3));
-            __asm__ ("" : "+r" (p) : "r" (r3));
             h = bt_glob.conn[i].handle;
-            if (bt_glob.cfgA == (unsigned short)h)
+            if (bt_glob.cfgA == (unsigned short)h) {
                 h = 0x8f00;
-            else {
+                ev.h = h;
+            } else {
                 unsigned short b = bt_glob.cfgB;
 
                 if ((unsigned short)h == b)
                     h = 0x4f01;
+                ev.h = h;
             }
-            ev.h = h;
             ev.status = 0;
             ev.p = p;
             if (bt_coreTimer.f2c != 0)

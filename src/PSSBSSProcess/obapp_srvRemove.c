@@ -13,12 +13,13 @@ int obapp_srvRemove(struct obsrv *p)
     int ret = 18;
     struct obapp_ent2 *e;
     unsigned int i;
-    register struct obsrv *q __asm__("r1");
+    struct obsrv *q;
 
     obex_lock();
     if (p != 0) {
-        ret = 0;
-        if (obapp_pool2.init == 1) {
+        if (obapp_pool2.init != 1) {
+            ret = 0;
+        } else {
             e = &obapp_pool2.e[p->f0d];
             i = p->type;
             if (i > 6 || p->f0d != 0 || (q = e->h[i]) != p)

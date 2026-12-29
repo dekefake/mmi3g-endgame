@@ -20,19 +20,16 @@ int obex_srvAddHeader(struct obsrv *p, unsigned char id, void *data, unsigned sh
     } else {
         if (id == 0x46 || id == 0x4a || id == 0xcb || id == 0x4d || id == 0x4e || id == 0x50)
             goto fail;
-        if ((id & 0xc0) == 0) {
-            if (len & 1)
-                goto odd;
+        if ((id & 0xc0) != 0 || !(len & 1)) {
+            e = &obapp_pool2.e[p->f0d];
+            if (id != 0x48) {
+                ret = 0;
+                if (len <= obex_room(e))
+                    goto search;
+                goto out;
+            }
+            goto search;
         }
-        e = &obapp_pool2.e[p->f0d];
-        if (id != 0x48) {
-            ret = 0;
-            if (len <= obex_room(e))
-                goto search;
-            goto out;
-        }
-        goto search;
-odd:
         ret = 0;
         goto out;
 found:

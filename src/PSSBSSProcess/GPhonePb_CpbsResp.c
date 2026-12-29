@@ -47,6 +47,7 @@ int GPhonePb_CpbsResp(struct GPhonePb *p, char **line, int *status)
     char name[12];
     int id;
     int ret = GPhoneSrv_GetSignal(p->srv);
+
     if (GPhoneJob_GetState(&p->job) != 3)
         p->noJob = 1;
     else if (StarRec_PAL_strstr(p->job.cmd, "AT+CPBS=?") != 0) {
@@ -60,7 +61,8 @@ int GPhonePb_CpbsResp(struct GPhonePb *p, char **line, int *status)
             ret = 5;
         if (p->wantMask)
             p->mask = mask;
-        goto done;
+        GPhonePb_Done(p);
+        return ret;
     } else {
         int r;
         if (GPhoneParse_Char(line, status, '(') == 0) {
@@ -83,13 +85,13 @@ int GPhonePb_CpbsResp(struct GPhonePb *p, char **line, int *status)
                 p->valid = 1;
                 if (p->storage == 0)
                     ret = 3;
-                goto done;
+                GPhonePb_Done(p);
+                return ret;
             }
         }
         p->error = 1;
     }
     p->storage = 12;
-done:
     GPhonePb_Done(p);
     return ret;
 }

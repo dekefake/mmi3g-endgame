@@ -117,7 +117,7 @@ int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
                 ok = 0;
             }
             if (ok == 0)
-                goto out;
+                return 0;
             if (state != 0)
                 state = state->value;
             if (name != 0)
@@ -142,7 +142,7 @@ int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
             }
         }
         if (ok == 0)
-            goto out;
+            return 0;
         if (GRemote_onSendResp(s->grc, 0x91, list, 0) == 0) {
             if (s != 0)
                 CDispatcher_SendError2Router(s->owner,
@@ -150,7 +150,6 @@ int RcssMsgReceive_NetworkOperatorList(struct RcssSrv *s, struct RcssMsgIn *msg)
             ok = 0;
         }
     }
-out:
     if (ok != 0)
         return 3;
     return 0;

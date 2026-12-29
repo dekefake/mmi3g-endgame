@@ -173,11 +173,8 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
     case 0:
         if (at->grc->cfg.f7c != 0) {
             AT_Ok(at);
-            goto ok;
-        }
-        if (AT_cmdTable[cmd](at, &args) != 0)
+        } else if (AT_cmdTable[cmd](at, &args) != 0)
             goto fail;
-    ok:
         ret = 0;
     out:
         return ret;
