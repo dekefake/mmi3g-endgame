@@ -12,9 +12,9 @@ void NoiseModel_Subtract(struct SrecMean *mean, const int *in, int *out) __asm__
 void Decoder_Transform(struct SrecTransform *transform, const int *in, int *out, int *ready) __asm__("FUN_0810d7b0");
 int MeanBlock_GetF8(struct SrecTransform *transform) __asm__("FUN_0810d93c");
 void Row_Append(void *rows, const int *item) __asm__("FUN_0810eef0");
-void TtsUtil_1778(struct SrecVoices *voices) __asm__("FUN_080cc178");
+void Voices_ResetBest(struct SrecVoices *voices) __asm__("FUN_080cc178");
 void Voices_Score(struct SrecVoices *voices, const int *in) __asm__("FUN_080cca24");
-struct SrecCandidates *TtsUtil_1779(struct SrecVoices *voices) __asm__("FUN_080cc190");
+struct SrecCandidates *Voices_GetBest(struct SrecVoices *voices) __asm__("FUN_080cc190");
 void FrameRows_Append(int *rows, int count, const short *ids, const int *scores) __asm__("FUN_0810f08c");
 int Block_GetRow(int *block, int *count, short *ids, int *scores, int row, int max) __asm__("FUN_0810f128");
 void Srec_AdvanceFrame(struct SrecPhon *phon, struct SrecCandidates *candidates) __asm__("FUN_080c6880");
@@ -162,14 +162,14 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         }
         if (srec->level <= 3)
             break;
-        TtsUtil_1778(srec->voices);
+        Voices_ResetBest(srec->voices);
         if (word < 0) {
             Srec_013(srec->profile, 12, 0);
             Voices_Score(srec->voices, srec->f240);
             Srec_013(srec->profile, 12, 0);
-            candidates = TtsUtil_1779(srec->voices);
+            candidates = Voices_GetBest(srec->voices);
         } else {
-            candidates = TtsUtil_1779(srec->voices);
+            candidates = Voices_GetBest(srec->voices);
             word += srec->voices->first;
             candidates->count = candidates->nbest = 1;
             *candidates->ids = *candidates->bestIds = word;
@@ -190,7 +190,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
             Srec_GetStage(srec, 7, &record.size, &record.data);
             sink.write(sink.context, 7, &record, sink.user);
         }
-        candidates = TtsUtil_1779(srec->voices);
+        candidates = Voices_GetBest(srec->voices);
         if (candidates->count > 0 || candidates->nbest > 0) {
             if (srec->f620 & 32) {
                 Srec_013(srec->profile, 7, 0);

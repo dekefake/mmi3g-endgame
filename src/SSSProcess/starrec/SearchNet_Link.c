@@ -1,29 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-struct SearchNode {
-    int f0;
-    int code;
-    int f8;
-    int begin;
-    int end;
-};
-
-struct SearchArc {
-    int from;
-    int to;
-};
-
-struct SearchNet {
-    int count;
-    struct SearchNode *nodes;
-    int narcs;
-    struct SearchArc *arcs;
-    int f16;
-    int f20;
-    int f24;
-};
-
 struct SearchState {
     unsigned short arc;
     unsigned short code;
@@ -48,17 +25,12 @@ struct StarRecSpanSet {
     struct SearchArc *arcs;
 };
 
-struct SearchModels {
-    int f0[63];
-    struct SearchArc *words;
-};
-
 int searchNet_once = 0;
 
-void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct StarRecTree *tree,
+void SearchNet_Link(struct Decoder *decoder, struct StarRecNet *net, struct StarRecTree *tree,
                     struct StarRecSpanSet *set, struct SearchNet *search, int node, short base) __asm__("FUN_08102870");
 
-void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct StarRecTree *tree,
+void SearchNet_Link(struct Decoder *decoder, struct StarRecNet *net, struct StarRecTree *tree,
                     struct StarRecSpanSet *set, struct SearchNet *search, int node, short base)
 {
     struct StarRecNode *nodes = tree->nodes;
@@ -157,50 +129,50 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
         }
         tail = 0;
         for (i = 0; i < len; i++) {
-            snodes[count + i].f0 = narcs;
+            snodes[count + i].arcs = narcs;
             snodes[count + i].code = states[a + i].code;
             do {
-                snodes[count + i].begin = states[a + i].begin;
+                snodes[count + i].loop = states[a + i].begin;
                 to = states[a + i].end;
-                snodes[count + i].end = to;
+                snodes[count + i].skip = to;
             } while (searchNet_once != 0);
             b = states[a + i].arc;
             n = states[a + i + 1].arc - b;
             j = 0;
             if (n > 0) {
                 for (; j < n; j++) {
-                    sarcs[narcs + j].from = (from = pairs[b + j].from) + count;
-                    to = pairs[b + j].to;
-                    sarcs[narcs + j].to = to;
+                    sarcs[narcs + j].to = (from = pairs[b + j].to) + count;
+                    to = pairs[b + j].score;
+                    sarcs[narcs + j].score = to;
                 }
             } else {
                 from = i + 1;
             }
             if (from == len) {
-                snodes[count + i].f8 = nwords;
+                snodes[count + i].phone = nwords;
                 if (nwords > 1) {
-                    for (w = nwords - 1; w >= 0; w = net->tree->cands[w].end) {
-                        int id = net->tree->cands[w].rule;
-                        int entry = net->tree->cands[w].node;
-                        int rule = models->words[id].from;
+                    for (w = nwords - 1; w >= 0; w = net->tree->cands[w].next) {
+                        int id = net->tree->cands[w].phone;
+                        int entry = net->tree->cands[w].index;
+                        int rule = decoder->words[id].id;
 
                         if (rule >= net->nplain) {
                             int found = 0;
-                            int range = net->cands[rule - net->nplain].rule;
+                            int range = net->subrules[rule - net->nplain].rule;
 
                             if (net->hist != 0 && net->hist[range] != 0) {
                                 struct StarRecHist *hist = &net->hist[range][entry];
 
                                 while (!found && hist != 0) {
-                                    if (hist->count == 0) {
-                                        hist->count = base;
+                                    if (hist->id == 0) {
+                                        hist->id = base;
                                         found = 1;
-                                    } else if (hist->count == base) {
+                                    } else if (hist->id == base) {
                                         found = 1;
                                     } else {
-                                        if (hist->list == 0)
-                                            hist->list = internStarRec_PAL_calloc(1, sizeof(struct StarRecHist));
-                                        hist = hist->list;
+                                        if (hist->next == 0)
+                                            hist->next = internStarRec_PAL_calloc(1, sizeof(struct StarRecHist));
+                                        hist = hist->next;
                                     }
                                 }
                             }
@@ -211,7 +183,7 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                     if (n > 0)
                         n--;
                     else
-                        snodes[count + i].end = 0xfff;
+                        snodes[count + i].skip = 0xfff;
                 } else if (nlen > 1) {
                     if (next >= 0) {
                         if (i == len - 1) {
@@ -223,8 +195,8 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                         from += count;
                         n += nlen - 1;
                         for (; j < n; j++, k++) {
-                            sarcs[narcs + j].from = links[begin + k].from + from;
-                            sarcs[narcs + j].to = to;
+                            sarcs[narcs + j].to = links[begin + k].to + from;
+                            sarcs[narcs + j].score = to;
                         }
                     } else {
                         from = tail;
@@ -236,8 +208,8 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                         }
                         n += nlen - 1;
                         for (; j < n; j++) {
-                            sarcs[narcs + j].from = from++;
-                            sarcs[narcs + j].to = to;
+                            sarcs[narcs + j].to = from++;
+                            sarcs[narcs + j].score = to;
                         }
                     }
                 }
@@ -249,8 +221,8 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
     search->count = count;
     search->narcs = narcs;
     if (nlen == 0) {
-        if (nwords > 0 && snodes[start].f8 == 0)
-            snodes[start].f8 = -nwords;
+        if (nwords > 0 && snodes[start].phone == 0)
+            snodes[start].phone = -nwords;
         return;
     }
     node = nodes[node].child;
@@ -268,14 +240,14 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                 k = spans[next].begin;
                 if (k == nlen) {
                     if (i > count)
-                        sarcs[arc++].from = i;
+                        sarcs[arc++].to = i;
                 } else {
                     if (i == count)
                         k++;
                     for (; k < nlen; k++)
-                        sarcs[arc++].from = links[k].from + i;
+                        sarcs[arc++].to = links[k].to + i;
                 }
-                SearchNet_Link(models, net, tree, set, search, node, base);
+                SearchNet_Link(decoder, net, tree, set, search, node, base);
             }
         }
     } else {
@@ -294,13 +266,13 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                     else
                         tail = narcs++;
                     for (; m < refs; m++) {
-                        j = sarcs[tail].from;
-                        sarcs[tail].from = i;
+                        j = sarcs[tail].to;
+                        sarcs[tail].to = i;
                         tail = j;
                     }
                 } else {
                     for (; k < nlen; k++) {
-                        from = links[k].from + i;
+                        from = links[k].to + i;
                         m = 0;
                         if (i == count) {
                             count--;
@@ -309,13 +281,13 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                             tail = narcs++;
                         }
                         for (; m < refs; m++) {
-                            j = sarcs[tail].from;
-                            sarcs[tail].from = from;
+                            j = sarcs[tail].to;
+                            sarcs[tail].to = from;
                             tail = j;
                         }
                     }
                 }
-                SearchNet_Link(models, net, tree, set, search, node, base);
+                SearchNet_Link(decoder, net, tree, set, search, node, base);
             }
         }
     }

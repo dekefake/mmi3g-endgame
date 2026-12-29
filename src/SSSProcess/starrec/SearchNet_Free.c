@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "starrec/starrec.h"
-#include "starrec/searchnet.h"
+#include "starrec.h"
 
-void StarRecNet_FreeNames(struct SearchNet **search) __asm__("FUN_081026a8");
-
-void StarRecNet_FreeNames(struct SearchNet **search)
+void SearchNet_Free(struct SearchNet **search)
 {
     struct SearchNet *s = *search;
 

@@ -1,29 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-struct SearchNode {
-    int f0;
-    int code;
-    int f8;
-    int begin;
-    int end;
-};
-
-struct SearchArc {
-    int from;
-    int to;
-};
-
-struct SearchNet {
-    int count;
-    struct SearchNode *nodes;
-    int narcs;
-    struct SearchArc *arcs;
-    int f16;
-    int f20;
-    int f24;
-};
-
 struct StarRecSpanSet {
     int f0;
     struct StarRecSpan *spans;
@@ -35,15 +12,13 @@ struct StarRecSpanSet {
 
 extern int searchNet_once;
 
-void StarRecNet_FreeNames(void **names) __asm__("FUN_081026a8");
 void Phones_AddLength(struct StarRecTree *tree, struct StarRecSpanSet *spans, int *nodes, int *arcs)
     __asm__("FUN_081026ec");
-void SearchNet_Link(void *models, struct StarRecNet *net, struct StarRecTree *tree, struct StarRecSpanSet *spans,
+void SearchNet_Link(struct Decoder *decoder, struct StarRecNet *net, struct StarRecTree *tree, struct StarRecSpanSet *spans,
                     struct SearchNet *search, int node, int base) __asm__("FUN_08102870");
-int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet *spans) __asm__("FUN_08102fdc");
-void *internStarRec_PAL_realloc(void *p, int size);
+int StarRecNet_Build(struct Decoder *decoder, struct StarRecNet *net, struct StarRecSpanSet *spans) __asm__("FUN_08102fdc");
 
-int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet *set)
+int StarRecNet_Build(struct Decoder *decoder, struct StarRecNet *net, struct StarRecSpanSet *set)
 {
     struct StarRecTree *tree = net->tree;
     int err = 0;
@@ -67,10 +42,10 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
     int end;
     short pos;
 
-    StarRecNet_FreeNames(&net->f4);
-    net->f4 = internStarRec_PAL_calloc(1, sizeof(struct SearchNet));
-    search = net->f4;
-    if (net->f4 == 0)
+    SearchNet_Free(&net->search);
+    net->search = internStarRec_PAL_calloc(1, sizeof(struct SearchNet));
+    search = net->search;
+    if (net->search == 0)
         return 0xcc10;
     nodes = tree->nodes;
     syms = tree->syms;
@@ -78,7 +53,7 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
     spans = set->spans;
     header = set->header;
     links = set->arcs;
-    starts = net->f48;
+    starts = net->starts;
     nrules = net->nlocal + net->nglobal + net->nshared;
     rules = net->rules;
     count = 1;
@@ -100,14 +75,14 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
         if (sub != 0)
             search->narcs += StarRecNodes_GetLength(sub->root, sub->nodes, sub->marks, sub->syms, (struct StarRecSpans *)set);
     }
-    node->f8 = 0;
-    node->f0 = 0;
+    node->phone = 0;
+    node->arcs = 0;
     header++;
     node->code = *header++;
     do {
-        node->begin = header[0];
+        node->loop = header[0];
         end = header[1];
-        node->end = end;
+        node->skip = end;
     } while (searchNet_once != 0);
     search->count = 1;
     n = tree->root;
@@ -131,8 +106,8 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
             if (a == b) {
                 pos++;
                 if (search->count > 1) {
-                    arcs[narcs].from = search->count;
-                    arcs[narcs].to = end;
+                    arcs[narcs].to = search->count;
+                    arcs[narcs].score = end;
                     narcs++;
                 }
             } else {
@@ -140,12 +115,12 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
                 if (search->count == 1)
                     a++;
                 for (; a < b; a++) {
-                    arcs[narcs].from = links[a].from + search->count;
-                    arcs[narcs].to = end;
+                    arcs[narcs].to = links[a].to + search->count;
+                    arcs[narcs].score = end;
                     narcs++;
                 }
             }
-            SearchNet_Link(models, net, tree, set, search, n, pos);
+            SearchNet_Link(decoder, net, tree, set, search, n, pos);
         }
         n = nodes[n].next;
         if (n < 0) {

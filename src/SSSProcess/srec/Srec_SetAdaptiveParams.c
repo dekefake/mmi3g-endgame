@@ -8,7 +8,7 @@ void EncoderWbe11_1588(struct Segmenter *search, int f4, int f8, int f12) __asm_
 void NoiseModel_SetMean(struct SrecMean *mean, const int *values) __asm__("FUN_0810c8e4");
 int PartModel_GetF4(struct SrecPhase *phase) __asm__("FUN_0810b4cc");
 int ScoreBlock_GetValueCount(struct SrecScores *scores) __asm__("FUN_0810b924");
-void ScoreBlock_SetValues(struct SrecScores *scores, const int *values) __asm__("FUN_0810b954");
+void ScoreBlock_SetOld(struct SrecScores *scores, const int *values) __asm__("FUN_0810b954");
 void ScoreBlock_SetF20(struct SrecScores *scores, int value) __asm__("FUN_0810b9ac");
 int Srec_IsTrainingReady(struct Srec *srec) __asm__("FUN_080b8d28");
 int Srec_GetSaveSize(struct Srec *srec) __asm__("FUN_080b56a4");
@@ -57,7 +57,7 @@ int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
                 }
                 if (in->add == add && in->inv == inv && in->ptv == ptv) {
                     values = (const int *)(in + 1) + PartModel_GetF4(srec->phase);
-                    ScoreBlock_SetValues(srec->phase2, values);
+                    ScoreBlock_SetOld(srec->phase2, values);
                     ScoreBlock_SetF20(srec->phase2, in->f80);
                 } else {
                     StarRec_PAL_strcpy(srec->message, "File mismatch");

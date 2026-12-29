@@ -14,12 +14,12 @@ void StarRec_Free(struct SrecModelParams **params) __asm__("FUN_080fefe8");
 struct SrecPhon *Srec_CreatePhon(int *version, void *sizes, void *lexicon, void *models, int f52, int f56, int f60,
                                  int nstates, int f4576, int nframes, int *missing) __asm__("FUN_080c454c");
 void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
-void SAIPDevCBData_2415(struct SrecLexicon *lexicon, int value) __asm__("FUN_08104204");
+void StarRecNet_SetF84(struct SrecLexicon *lexicon, int value) __asm__("FUN_08104204");
 void *LexCols_Load(void *data) __asm__("FUN_08105564");
 void LexCols_Free(struct SrecText **columns) __asm__("FUN_08105518");
 unsigned short G2p_Create(struct Srec *srec, int *handle, int size) __asm__("FUN_08107ec0");
 unsigned short G2p_Free(int *handle) __asm__("FUN_08107d98");
-int TtsData_Load(void *data, struct SrecVoices *voices) __asm__("FUN_080cbf34");
+int Voices_Load(void *data, struct SrecVoices *voices) __asm__("FUN_080cbf34");
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped) __asm__("FUN_080b458c");
 
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
@@ -138,7 +138,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
             return 9;
         }
         srec->f1188[1] = 1;
-        SAIPDevCBData_2415(srec->lex->lexicon, srec->f1188[1]);
+        StarRecNet_SetF84(srec->lex->lexicon, srec->f1188[1]);
         if (params->parser) {
             srec->parser = LexCols_Load(params->parser);
             if (!srec->parser) {
@@ -162,7 +162,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
             }
         }
         if (params->prototypes) {
-            if (TtsData_Load(params->prototypes, srec->voices)) {
+            if (Voices_Load(params->prototypes, srec->voices)) {
                 StarRec_PAL_strcpy(srec->message, "error initializing prototypes");
                 G2p_Free(&srec->f264);
                 LexCols_Free(&srec->parser);

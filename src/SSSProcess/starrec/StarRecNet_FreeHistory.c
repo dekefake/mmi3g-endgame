@@ -1,17 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-struct StarRecHistItem {
-    int f0;
-    struct StarRecHistItem *next;
-};
-
 void StarRecNet_FreeHistory(struct StarRecNet *net)
 {
     int n = net->nlocal + net->nglobal + net->nshared;
     struct StarRecHist *hist;
     struct StarRecHist *h;
-    struct StarRecHistItem *item;
+    struct StarRecHist *item;
     int i;
     int j;
 
@@ -21,10 +16,10 @@ void StarRecNet_FreeHistory(struct StarRecNet *net)
                 hist = net->hist[i];
                 for (j = 0; j < net->ranges[i].count; j++) {
                     h = hist++;
-                    h->count = 0;
-                    while (h->list != 0) {
-                        item = h->list;
-                        h->list = item->next;
+                    h->id = 0;
+                    while (h->next != 0) {
+                        item = h->next;
+                        h->next = item->next;
                         internStarRec_PAL_free(item);
                     }
                 }

@@ -1,28 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct TreeNode {
-    int first;
-    int f4;
-    int child;
-    int next;
-};
+#include "net.h"
 
-struct WordTree {
-    int f0[3];
-    int nnodes;
-    struct TreeNode *nodes;
-    int f20;
-    int root;
-    int f28[2];
-    int *words;
-    int f40[2];
-    short *syms;
-};
-
-int StarRecTree_Find(struct WordTree *tree, int count, int *phones) __asm__("FUN_08104216");
-
-int StarRecTree_Find(struct WordTree *tree, int count, int *phones)
+int StarRecTree_Find(struct StarRecTree *tree, int count, int *phones)
 {
-    struct TreeNode *nodes = tree->nodes;
+    struct StarRecNode *nodes = tree->nodes;
     short *syms = tree->syms;
     int i = 0;
     int node;
@@ -33,7 +14,7 @@ int StarRecTree_Find(struct WordTree *tree, int count, int *phones)
     if (tree->nnodes > 0) {
         node = tree->root;
         while (node >= 0) {
-            pos = nodes[node].first;
+            pos = nodes[node].sym;
             sym = syms[pos];
             last = sym < 0;
             if (last)

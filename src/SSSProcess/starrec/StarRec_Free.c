@@ -12,17 +12,17 @@ void StarRec_Free(struct StarRec **handle)
         StarRecModel_Free(&rec->f4);
         StarRecSearch_Free(&rec->f28);
         StarRecDict_Free(&rec->dict);
-        StarRecFeat_Free(&rec->f12);
-        if (rec->model != 0) {
-            STARREC_FREE(rec->model->f24);
-            STARREC_FREE(rec->model->f20);
-            STARREC_FREE(rec->model->f28);
-            STARREC_FREE(rec->model->f32);
-            STARREC_FREE(rec->model->f40);
-            STARREC_FREE(rec->model->f36);
-            STARREC_FREE(rec->model->f44);
-            STARREC_FREE(rec->model->f48);
-            STARREC_FREE(rec->model);
+        DecoderInfo_Free(&rec->decoder);
+        if (rec->voices != 0) {
+            STARREC_FREE(rec->voices->f24);
+            STARREC_FREE(rec->voices->f20);
+            STARREC_FREE(rec->voices->f28);
+            STARREC_FREE(rec->voices->f32);
+            STARREC_FREE(rec->voices->squares);
+            STARREC_FREE(rec->voices->basis);
+            STARREC_FREE(rec->voices->offsets);
+            STARREC_FREE(rec->voices->linear);
+            STARREC_FREE(rec->voices);
         }
         STARREC_FREE(rec->f40);
         STARREC_FREE(rec->f44);

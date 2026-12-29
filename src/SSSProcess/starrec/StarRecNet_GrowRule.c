@@ -2,7 +2,6 @@
 #include "starrec.h"
 
 void *StarRec_PAL_memcpy(void *dst, const void *src, int size);
-int StarRecNet_GrowRule(struct StarRecNet *net, int rule, int count) __asm__("FUN_081034c0");
 
 int StarRecNet_GrowRule(struct StarRecNet *net, int rule, int count)
 {
@@ -20,7 +19,7 @@ int StarRecNet_GrowRule(struct StarRecNet *net, int rule, int count)
     void *scores;
     struct StarRecHist *hist;
 
-    if (net->ranges[rule].f4 != 0 && net->ranges[rule].count <= count) {
+    if (net->ranges[rule].growing != 0 && net->ranges[rule].count <= count) {
         old = net->ranges[rule].count;
         n = net->nlocal + net->nglobal + net->nshared;
         extra = count - old;
@@ -76,11 +75,11 @@ int StarRecNet_GrowRule(struct StarRecNet *net, int rule, int count)
             if (scores == 0) {
                 err = -1;
             } else {
-                if (net->rules[rule].scores != 0) {
-                    StarRec_PAL_memcpy(scores, net->rules[rule].scores, oldSlots * 4);
-                    STARREC_FREE(net->rules[rule].scores);
+                if (net->rules[rule].offsets != 0) {
+                    StarRec_PAL_memcpy(scores, net->rules[rule].offsets, oldSlots * 4);
+                    STARREC_FREE(net->rules[rule].offsets);
                 }
-                net->rules[rule].scores = scores;
+                net->rules[rule].offsets = scores;
                 net->rules[rule].nslots = newSize;
             }
             hist = internStarRec_PAL_calloc(newSize, 8);

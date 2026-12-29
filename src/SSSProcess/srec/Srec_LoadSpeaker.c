@@ -10,9 +10,9 @@ struct TtsVoice {
 void internStarRec_PAL_free(void *data);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-struct TtsVoice *TtsData_FindVoice(struct SrecVoices *voices, const char *name) __asm__("FUN_080cc0cc");
-int TtsUtil_GetF0(struct SrecVoices *voices) __asm__("FUN_080cc1a4");
-int TtsUtil_GetF8(struct SrecVoices *voices) __asm__("FUN_080cc1b4");
+struct TtsVoice *Voices_Find(struct SrecVoices *voices, const char *name) __asm__("FUN_080cc0cc");
+int Voices_GetCount(struct SrecVoices *voices) __asm__("FUN_080cc1a4");
+int Voices_GetWidth(struct SrecVoices *voices) __asm__("FUN_080cc1b4");
 int Srec_044(struct Srec *srec) __asm__("FUN_080b8daa");
 int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned char **data) __asm__("FUN_080b8fe8");
 
@@ -38,15 +38,15 @@ int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned 
     srec->speaker = 0;
     voices = srec->voices;
     if (!Srec_044(srec)) {
-        voice = TtsData_FindVoice(voices, name);
+        voice = Voices_Find(voices, name);
         if (!voice)
             return -1;
         own = 0;
     } else {
         own = 1;
     }
-    nmeans = TtsUtil_GetF0(voices);
-    nvalues = TtsUtil_GetF8(voices);
+    nmeans = Voices_GetCount(voices);
+    nvalues = Voices_GetWidth(voices);
     size = (nvalues * 4 + 8) * nmeans + 36;
     srec->speaker = to = internStarRec_PAL_calloc(size, 1);
     if (!to)

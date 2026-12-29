@@ -1,14 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-int StarRecCode_Find(const char *names, const char *name)
+int StarRecNet_FindWord(struct StarRecNet *net, const char *name)
 {
     int i;
     int found = -1;
     const char *item;
 
     for (i = 0;; i++) {
-        item = StarRecCode_GetName(names, i);
+        item = StarRecNet_GetWordName(net, i);
         if (StarRec_PAL_strcmp(name, item) == 0) {
             found = i;
             break;

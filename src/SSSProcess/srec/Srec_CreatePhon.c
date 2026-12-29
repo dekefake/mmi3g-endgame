@@ -5,9 +5,9 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
-struct SrecLexicon *Srec_LoadLexicon(void *data) __asm__("FUN_08103894");
+struct SrecLexicon *StarRecNet_Create(void *data) __asm__("FUN_08103894");
 struct SrecFeatures *SAIPDevCBData_2376(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
-struct SrecModels *Srec_LoadModels(void *data) __asm__("FUN_0810da0c");
+struct SrecModels *Decoder_Create(void *data) __asm__("FUN_0810da0c");
 const char *StarRecNet_GetRuleName(struct SrecLexicon *net, int rule) __asm__("FUN_0810430a");
 void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
 int srec_beams[13] = { 1, 1, 10, 10, 10, 10, 10, 10, 10, 5, 3, 10, 10 };
@@ -44,7 +44,7 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *le
     phon->f4576 = f4576;
     phon->nframes = nframes;
     phon->beams = srec_beams;
-    phon->lexicon = Srec_LoadLexicon(lexicon);
+    phon->lexicon = StarRecNet_Create(lexicon);
     if (!phon->lexicon) {
         Srec_FreePhon(&phon);
         return 0;
@@ -61,7 +61,7 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *le
     }
     n48 = features->f48;
     n44 = features->f44;
-    phon->models = Srec_LoadModels(models);
+    phon->models = Decoder_Create(models);
     if (!phon->models) {
         Srec_FreePhon(&phon);
         return 0;

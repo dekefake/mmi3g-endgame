@@ -1,13 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
+#include "voices.h"
 
-int Voice_FreeData(struct Voice **voice)
+int VoiceBest_Free(struct VoiceBest **best)
 {
-    struct Voice *p = *voice;
+    struct VoiceBest *p = *best;
 
     if (p == 0)
         return 0;
-    LIST_FREE(p->f8);
+    LIST_FREE(p->scores);
     LIST_FREE(p);
     return 0;
 }

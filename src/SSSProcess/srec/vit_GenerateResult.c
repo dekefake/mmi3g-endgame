@@ -13,7 +13,7 @@ struct bitarray *bitarray_new(unsigned int size);
 void bitarray_free(struct bitarray *bits);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_set(struct bitarray *bits, unsigned int index);
-const char *StarRecCode_GetName(struct SrecLexicon *lexicon, int code) __asm__("FUN_08103f58");
+const char *StarRecNet_GetWordName(struct SrecLexicon *lexicon, int code) __asm__("FUN_08103f58");
 int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
 void Srec_151(struct SrecPhon *phon, int link, int *rule, int *id, int *code, int *f4) __asm__("FUN_080ca884");
 int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
@@ -115,11 +115,11 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 found = Srec_130(link, phon);
                 link = nodes[found].phone;
                 Srec_151(phon, found, &rule, &modelId, &code, &f4);
-                name = StarRecCode_GetName(phon->lexicon, code);
+                name = StarRecNet_GetWordName(phon->lexicon, code);
                 length = StarRec_PAL_strlen(name);
             } else {
                 Srec_151(phon, link, &rule, &modelId, &code, &f4);
-                name = StarRecCode_GetName(phon->lexicon, code);
+                name = StarRecNet_GetWordName(phon->lexicon, code);
                 length = StarRec_PAL_strlen(name);
                 if (link > 1)
                     link = nodes[link - 2].phone;
@@ -168,7 +168,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         node = members->first;
                         while (members->bits->size > k) {
                             Srec_151(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
-                            otherName = StarRecCode_GetName(phon->lexicon, otherCode);
+                            otherName = StarRecNet_GetWordName(phon->lexicon, otherCode);
                             otherLength = StarRec_PAL_strlen(otherName);
                             if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                                 stats[segment].hits = stats[segment].hits + 1;
@@ -182,7 +182,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         }
                     } else {
                         Srec_151(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
-                        otherName = StarRecCode_GetName(phon->lexicon, otherCode);
+                        otherName = StarRecNet_GetWordName(phon->lexicon, otherCode);
                         otherLength = StarRec_PAL_strlen(otherName);
                         if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                             stats[segment].hits = stats[segment].hits + 1;

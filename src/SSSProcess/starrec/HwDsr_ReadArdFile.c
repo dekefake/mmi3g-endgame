@@ -13,27 +13,6 @@ struct StarRecRules {
     int f32;
 };
 
-struct StarRecSlms {
-    int f0;
-    int values[25];
-    int f104;
-    void *f108;
-    void *f112;
-    int f116;
-    void *f120;
-    void *f124;
-    int f128;
-    void *f132;
-    int f136;
-    void *f140;
-    void *f144;
-    int f148;
-    void *f152;
-    int f156;
-    int f160;
-    void *f164;
-};
-
 struct StarRecRef *StarRec_refs[64];
 int StarRec_refsReady = 0;
 
@@ -63,13 +42,13 @@ static inline int readLangSet(int fd, int size, void **out)
     return err;
 }
 
-static inline void setModel(struct StarRecModel **out, struct StarRecModel **model,
+static inline void setModel(struct VoicesData **out, struct VoicesData **model,
     enum StarRecError *err)
 {
-    int proto = (*model)->f36 != 0;
-    int gamat = (*model)->f40 != 0;
-    int mvec = (*model)->f44 != 0;
-    int offset = (*model)->f48 != 0;
+    int proto = (*model)->basis != 0;
+    int gamat = (*model)->squares != 0;
+    int mvec = (*model)->offsets != 0;
+    int offset = (*model)->linear != 0;
     int same = 0;
 
     if (proto == gamat && gamat == mvec && mvec == offset)
@@ -90,13 +69,13 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     struct StarRecHeader header;
     int *slmConfig;
     int *appConfig;
-    struct StarRecModel *model;
+    struct VoicesData *model;
     enum StarRecError err;
     struct StarRec *rec;
     struct StarRecLexicon *lexicon;
     struct StarRecRules *rules;
     struct StarRecDict *dict;
-    struct StarRecSlms *slms;
+    struct DecoderInfo *slms;
     struct StarRecHmm *hmm;
     int nstates;
     int ret;
@@ -105,8 +84,8 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     lexicon = internStarRec_PAL_calloc(1, sizeof(struct StarRecLexicon));
     rules = internStarRec_PAL_calloc(1, sizeof(struct StarRecRules));
     dict = internStarRec_PAL_calloc(1, sizeof(struct StarRecDict));
-    slms = internStarRec_PAL_calloc(1, sizeof(struct StarRecSlms));
-    model = internStarRec_PAL_calloc(1, sizeof(struct StarRecModel));
+    slms = internStarRec_PAL_calloc(1, sizeof(struct DecoderInfo));
+    model = internStarRec_PAL_calloc(1, sizeof(struct VoicesData));
     nstates = 0;
     if (rec == 0 || model == 0 || lexicon == 0 || rules == 0 || dict == 0 || slms == 0) {
         STARREC_FREE(model);
@@ -123,16 +102,16 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     model->f24 = 0;
     model->f28 = 0;
     model->f32 = 0;
-    model->f36 = 0;
-    model->f40 = 0;
-    model->f44 = 0;
-    model->f48 = 0;
+    model->basis = 0;
+    model->squares = 0;
+    model->offsets = 0;
+    model->linear = 0;
     rec->lexicon = lexicon;
     rec->f4 = rules;
     rec->dict = dict;
-    rec->f12 = slms;
+    rec->decoder = slms;
     rec->f28 = 0;
-    rec->model = 0;
+    rec->voices = 0;
     hmm = &lexicon->hmm;
     rec->f40 = 0;
     rec->f44 = 0;
@@ -217,8 +196,8 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
                     pos++;
                     pos++;
                     pos++;
-                    slms->f104 = data[pos++];
-                    slms->f116 = data[pos++];
+                    slms->ntopics = data[pos++];
+                    slms->nwords = data[pos++];
                     pos++;
                     slms->f128 = data[pos++];
                     slms->f136 = data[pos++];
@@ -232,15 +211,15 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
 
                             for (j = 0; j < 21; j++)
                                 pos++;
-                            slms->f156 = data[pos++];
+                            slms->firstWord = data[pos++];
                             slms->f160 = data[pos++];
                         }
                     } else {
                         int j;
 
                         for (j = 0; j < 21; j++)
-                            slms->values[4 + j] = 0;
-                        slms->f156 = -1;
+                            slms->scores[4 + j] = 0;
+                        slms->firstWord = -1;
                         slms->f160 = 0;
                     }
                     break;
@@ -266,27 +245,27 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_PTV_PROTO") == 0) {
             err = StarRecFile_Skip(fd);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_PTV_PROTO") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &model->f36);
-            model->f0 = header.count;
-            model->f52 = header.f16;
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&model->basis);
+            model->nbasis = header.count;
+            model->scales[0] = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_PTV_GAMAT") == 0) {
             err = StarRecFile_Skip(fd);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_PTV_GAMAT") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &model->f40);
-            model->f8 = header.count;
-            model->f56 = header.f16;
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&model->squares);
+            model->nsquares = header.count;
+            model->scales[1] = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_PTV_MVEC") == 0) {
             err = StarRecFile_Skip(fd);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_PTV_MVEC") == 0) {
-            err = StarRecFile_LoadShorts(fd, &header, &model->f44);
-            model->f12 = header.count;
-            model->f60 = header.f16;
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&model->offsets);
+            model->noffsets = header.count;
+            model->scales[2] = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_PTV_OFFSETPROD") == 0) {
             err = StarRecFile_Skip(fd);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_PTV_OFFSETPROD") == 0) {
-            err = StarRecFile_LoadShorts(fd, &header, &model->f48);
-            model->f16 = header.count;
-            model->f64 = header.f16;
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&model->linear);
+            model->nlinear = header.count;
+            model->scales[3] = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_BMATSTAOFFSET") == 0) {
             err = StarRecFile_LoadInts(fd, &header, &hmm->f20);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_RUL_RULES") == 0) {
@@ -318,34 +297,34 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         } else if (StarRec_PAL_strcmp(header.name, "DSR_G2P") == 0) {
             err = readLangSet(fd, header.count, &rec->f28);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_SUBSETSTRING") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &slms->f108);
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&slms->names);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_SLMS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f112);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->topics);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_WORDS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f120);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->words);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_LMD_WORDPROBS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f124);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->offsets);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_GROUPS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f132);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->ranges);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_PREDGROUP") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f140);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->ids);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_LMD_TRANSPROBS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f144);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->extra);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_FIRSTNODES") == 0) {
-            err = StarRecFile_LoadShorts(fd, &header, &slms->f152);
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&slms->symbols);
         } else if (StarRec_PAL_strcmp(header.name, "DSRREF_LMD_PSPHCONTEXTS") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &slms->f164);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&slms->tones);
         } else if (StarRec_PAL_strcmp(header.name, "SWREC_ID_DSR_INT_LMDCONFIG") == 0) {
             slmConfig = 0;
             err = StarRecFile_LoadInts(fd, &header, (void **)&slmConfig);
             if (err == STARREC_OK) {
                 unsigned int i;
 
-                slms->f0 = slmConfig[0];
+                slms->id = slmConfig[0];
                 for (i = 0; i < 25 && i < header.count - 1; i++)
-                    slms->values[i] = slmConfig[i + 1];
+                    slms->scores[i] = slmConfig[i + 1];
                 for (; i < 25; i++)
-                    slms->values[i] = 0;
+                    slms->scores[i] = 0;
             }
             STARREC_FREE(slmConfig);
         } else if (StarRec_PAL_strcmp(header.name, "SWREC_ID_DSR_INT_APPCONFIG") == 0) {
@@ -374,7 +353,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     else if (err != STARREC_OK)
         StarRecFile_Skip(fd);
     closefile(fd, path, "", 0);
-    setModel(&rec->model, &model, &err);
+    setModel(&rec->voices, &model, &err);
     ret = 0;
     if (err == STARREC_OK) {
         if (rec->lexicon == 0) {
@@ -391,7 +370,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
                 ret = 6;
             if (rec->dict == 0)
                 ret = 6;
-            if (rec->f12 == 0)
+            if (rec->decoder == 0)
                 ret = 6;
             if (rec->f28 == 0)
                 ret = 6;

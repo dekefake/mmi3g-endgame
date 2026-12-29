@@ -4,7 +4,7 @@
 int PartModel_GetF4(struct SrecPhase *phase) __asm__("FUN_0810b4cc");
 int *NoiseModel_GetMean(struct SrecMean *mean) __asm__("FUN_0810c8d4");
 int ScoreBlock_GetValueCount(struct SrecScores *scores) __asm__("FUN_0810b924");
-int *ScoreBlock_GetOld(struct SrecScores *scores) __asm__("FUN_0810b914");
+int *ScoreBlock_GetValues(struct SrecScores *scores) __asm__("FUN_0810b914");
 int ScoreBlock_GetF24(struct SrecScores *scores) __asm__("FUN_0810b93e");
 void EncoderWbe11_1589(struct Segmenter *search, int *f4, int *f8, int *f12) __asm__("FUN_080b266c");
 int ident_get(void *ident, const char *name, int *value, int *size);
@@ -36,7 +36,7 @@ int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data)
     if (count > 0) {
         int *list = to;
 
-        values = ScoreBlock_GetOld(srec->phase2);
+        values = ScoreBlock_GetValues(srec->phase2);
         for (i = 0; i < count; i++)
             list[i] = values[i];
     }

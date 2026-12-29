@@ -1,3 +1,8 @@
+#ifndef STARREC_STARRECFRONT_H
+#define STARREC_STARRECFRONT_H
+
+#include "voices.h"
+
 struct MelBank;
 
 struct StarRecFrontConfig {
@@ -14,15 +19,14 @@ struct StarRecFrontConfig {
 struct StarRecFront {
     struct StarRecFrontConfig config;
     void *means;
-    void *gamma;
+    int *gamma;
     int f40;
     int gammaScale;
-    void *kmb;
+    short *kmb;
     int kmbScale;
     int *lda;
     int *ldaSorted;
-    void *covar16;
-    void *covar8;
+    struct VoiceTables covar;
     int covarScale;
     int *itemClass;
     int *classItems;
@@ -35,3 +39,5 @@ struct StarRecFront {
 extern struct StarRecRef *StarRecFront_refs[64];
 
 void StarRecFront_Free(struct StarRecFront **handle) __asm__("FUN_080fe730");
+
+#endif

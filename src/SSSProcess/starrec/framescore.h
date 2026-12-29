@@ -9,5 +9,6 @@ struct FrameScore {
 };
 
 struct FrameScore *FrameScore_Create(void) __asm__("FUN_0810c504");
+int FrameScore_Free(struct FrameScore **handle) __asm__("FUN_0810c528");
 
 #endif

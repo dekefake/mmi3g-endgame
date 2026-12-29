@@ -1,44 +1,7 @@
+#include "rows.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-struct Row {
-    int count;
-    int cap;
-    int grow;
-    int width;
-    int *data;
-    struct Row *next;
-};
-
-struct Block {
-    int count;
-    int cap;
-    int id;
-    int width;
-    u8 *sizes;
-    short *keys;
-    int *values;
-    struct Block *next;
-};
-
-struct Triples {
-    int count;
-    int cap;
-    int id;
-    int f12;
-    int *a;
-    int *b;
-    int *c;
-    struct Triples *next;
-};
-
-struct Voice {
-    void *f0;
-    void *f4;
-    void *f8;
-    int id;
-    struct Voice *next;
-};
 
 struct PhoneEntry {
     int key;
@@ -51,8 +14,6 @@ struct TtsData {
     int mask;
     int *index;
     int *entries;
-    int f92[8];
-    struct Voice *voices;
 };
 
 struct TtsBuffers {
@@ -88,23 +49,6 @@ void TtsBuffers_Reset(struct TtsBuffers *buffers) __asm__("FUN_080d32d4");
 int Utf8_Read(u8 **text, int *code) __asm__("FUN_080d2340");
 extern const long long tts_memSize;
 float ExpFloat(float x) __asm__("FUN_0810e800");
-struct Row *Row_Free(struct Row **row) __asm__("FUN_0810ee08");
-struct Row *Row_Create(int cap, int grow, int width, struct Row *next) __asm__("FUN_0810ee48");
-void Row_FreeAll(struct Row **list) __asm__("FUN_0810eeb4");
-void Block_FreeAll(struct Block **list) __asm__("FUN_0810f050");
-void Triples_FreeAll(struct Triples **list) __asm__("FUN_0810f264");
-int Row_Append(struct Row *row, const int *item) __asm__("FUN_0810eef0");
-struct Block *Block_Free(struct Block **block) __asm__("FUN_0810ef78");
-struct Block *Block_Create(int cap, int id, int width, struct Block *next) __asm__("FUN_0810efc0");
-int Block_GetRow(struct Block *block, int *count, short *keys, int *values, int row, int max) __asm__("FUN_0810f128");
-void Triples_Free(struct Triples **triples) __asm__("FUN_0810f1a8");
-struct Triples *Triples_Create(int cap, int id, struct Triples *next) __asm__("FUN_0810f1e4");
-int Triples_Append(struct Triples *triples, int a, int b, int c) __asm__("FUN_0810f2a0");
-int Voice_Free(struct Voice **voice) __asm__("FUN_080cbb78");
-int Voice_FreeData(struct Voice **voice) __asm__("FUN_080cbbc4");
-struct Voice *TtsData_FindVoice(struct TtsData *data, int id) __asm__("FUN_080cc0cc");
-int TtsData_AddVoice(struct TtsData *data, struct Voice *voice) __asm__("FUN_080cc0ee");
-int TtsData_RemoveVoice(struct TtsData *data, int id) __asm__("FUN_080cc120");
 long long Tts_GetMemSize(void) __asm__("FUN_080cd2bc");
 long long Tts_GetHeapSize(void) __asm__("FUN_080cd2d4");
 int Tts_GetHandle(void *data, void **handle) __asm__("FUN_080cd2ec");
