@@ -7,18 +7,17 @@ struct L08329510 {
     int v;
 };
 void init08329510(char *r) __asm__("FUN_08328b84");
-void fill08329510(void *a, void *b, L08329510 *t) __asm__("FUN_08331bb0");
+void fill08329510(unsigned long long v, L08329510 *t) __asm__("FUN_08331bb0");
 void *get08329510(L08329510 *t) __asm__("FUN_0832c5e4");
 int conv08329510(void *p) __asm__("FUN_08328d28");
 void done08329510(char *r) __asm__("FUN_08328a90");
-void f08329510(char *r, void *a, void *b) __asm__("FUN_08329510");
-void f08329510(char *r0, void *a, void *b)
+void f08329510(char *r, unsigned long long v) __asm__("FUN_08329510");
+void f08329510(char *r, unsigned long long v)
 {
-    register char *r __asm__("r10") = r0;
     init08329510(r);
     *r = 5;
     L08329510 t;
-    fill08329510(a, b, &t);
+    fill08329510(v, &t);
     *(int *)(r + 4) = conv08329510(get08329510(&t));
     done08329510(r);
 }
@@ -29,18 +28,17 @@ struct L08329584 {
     int v;
 };
 void init08329584(char *r) __asm__("FUN_08328b84");
-void fill08329584(void *a, void *b, L08329584 *t) __asm__("FUN_08331c34");
+void fill08329584(long long v, L08329584 *t) __asm__("FUN_08331c34");
 void *get08329584(L08329584 *t) __asm__("FUN_0832c5e4");
 int conv08329584(void *p) __asm__("FUN_08328d28");
 void done08329584(char *r) __asm__("FUN_08328a90");
-void f08329584(char *r, void *a, void *b) __asm__("FUN_08329584");
-void f08329584(char *r0, void *a, void *b)
+void f08329584(char *r, long long v) __asm__("FUN_08329584");
+void f08329584(char *r, long long v)
 {
-    register char *r __asm__("r10") = r0;
     init08329584(r);
     *r = 6;
     L08329584 t;
-    fill08329584(a, b, &t);
+    fill08329584(v, &t);
     *(int *)(r + 4) = conv08329584(get08329584(&t));
     done08329584(r);
 }

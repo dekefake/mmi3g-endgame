@@ -13,25 +13,21 @@ int app083298cc(L083298cc *t, void *o) __asm__("FUN_0832b494");
 int f083298cc(char *self, void **o) __asm__("FUN_083298cc");
 int f083298cc(char *self, void **o)
 {
-    register unsigned i __asm__("r10") = 0;
     char *m = self + 4;
     unsigned n = cnt083298cc(get083298cc(m));
-    if (!(*(int (**)(void *, unsigned))((char *)*o + 28))(o, n))
-        goto out;
-    if (i >= n)
-        goto out;
-    int r;
-top:
-    {
-        L083298cc t;
-        at083298cc(get083298cc(m), i++, &t);
-        r = app083298cc(&t, o);
+    int r = (*(int (**)(void *, unsigned))((char *)*o + 28))(o, n);
+    unsigned i = 0;
+    if (r) {
+        while (i < n) {
+            {
+                L083298cc t;
+                at083298cc(get083298cc(m), i++, &t);
+                r = app083298cc(&t, o);
+            }
+            if (!r)
+                break;
+        }
     }
-    if (!r)
-        goto out;
-    if (i < n)
-        goto top;
-out:
     return 1;
 }
 
@@ -47,25 +43,21 @@ int app08329a74(L08329a74 *t, void *o) __asm__("FUN_08329e44");
 int f08329a74(char *self, void **o) __asm__("FUN_08329a74");
 int f08329a74(char *self, void **o)
 {
-    register unsigned i __asm__("r10") = 0;
     char *m = self + 4;
     unsigned n = cnt08329a74(get08329a74(m));
-    if (!(*(int (**)(void *, unsigned))((char *)*o + 28))(o, n))
-        goto out;
-    if (i >= n)
-        goto out;
-    int r;
-top:
-    {
-        L08329a74 t;
-        at08329a74(get08329a74(m), i++, &t);
-        r = app08329a74(&t, o);
+    int r = (*(int (**)(void *, unsigned))((char *)*o + 28))(o, n);
+    unsigned i = 0;
+    if (r) {
+        while (i < n) {
+            {
+                L08329a74 t;
+                at08329a74(get08329a74(m), i++, &t);
+                r = app08329a74(&t, o);
+            }
+            if (!r)
+                break;
+        }
     }
-    if (!r)
-        goto out;
-    if (i < n)
-        goto top;
-out:
     return 1;
 }
 
@@ -81,24 +73,20 @@ int app08329e44(L08329e44 *t, void *o) __asm__("FUN_08329b10");
 int f08329e44(char *self, void **o) __asm__("FUN_08329e44");
 int f08329e44(char *self, void **o)
 {
-    register unsigned i __asm__("r10") = 0;
     char *m = self + 4;
     unsigned n = cnt08329e44(get08329e44(m));
-    if (!(*(int (**)(void *, unsigned))((char *)*o + 28))(o, n))
-        goto out;
-    if (i >= n)
-        goto out;
-    int r;
-top:
-    {
-        L08329e44 t;
-        at08329e44(get08329e44(m), i++, &t);
-        r = app08329e44(&t, o);
+    int r = (*(int (**)(void *, unsigned))((char *)*o + 28))(o, n);
+    unsigned i = 0;
+    if (r) {
+        while (i < n) {
+            {
+                L08329e44 t;
+                at08329e44(get08329e44(m), i++, &t);
+                r = app08329e44(&t, o);
+            }
+            if (!r)
+                break;
+        }
     }
-    if (!r)
-        goto out;
-    if (i < n)
-        goto top;
-out:
     return 1;
 }
