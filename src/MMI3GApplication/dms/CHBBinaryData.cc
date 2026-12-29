@@ -64,24 +64,21 @@ bool CHBBinaryBuffer::insert(unsigned offset, const void *data, unsigned size)
 {
     if (!m_data)
         return false;
-    int count;
     if (offset >= m_size) {
+        int gap = offset - m_size;
         unsigned end = offset + size;
-        count = offset - m_size;
         if (!reserve(end))
             return false;
-        __asm__("" : : "r"(size));
-        if (count > 0)
-            memset(m_data + m_size, 0, count);
+        if (gap > 0)
+            memset(m_data + m_size, 0, gap);
         if (data)
             memcpy(m_data + offset, data, size);
         m_size = end;
     } else {
-        count = m_size - offset;
+        int count = m_size - offset;
         if (!reserve(m_size + size))
             return false;
         memmove(m_data + (offset + size), m_data + offset, count);
-        __asm__("" : "+r"(data));
         if (data)
             memcpy(m_data + offset, data, size);
         m_size += size;
