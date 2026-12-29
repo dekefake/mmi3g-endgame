@@ -8104,7 +8104,6 @@ split src/MMI3GApplication/most/function/CTIMTunerConstructors.cc
 split src/MMI3GApplication/most/function/CTMCTunerConstructors.cc
 split src/MMI3GApplication/most/function/CTVConstructors.cc
 split src/MMI3GApplication/most/function/CUsbSourceConstructors.cc
-split src/MMI3GApplication/leaf/padded/calls_cse.cc
 split src/MMI3GApplication/leaf/padded/goto.cc
 split src/MMI3GApplication/leaf/padded/goto_fp_cse.cc
 split src/MMI3GApplication/lift/liftedCallsNosib.cc
@@ -21926,3 +21925,6 @@ split src/MMI3GApplication/netfront/entry_retain.c
 split src/MMI3GApplication/netfront/dom_mark_handlers.c
 split src/MMI3GApplication/netfront/dom_node_values.c
 split src/MMI3GApplication/swdl/isRemovableMedium.cc
+split src/MMI3GApplication/browser/AllWindows_find.cc
+split src/MMI3GApplication/mapviewer/CGMapManeuverList_ctor.cc
+split src/MMI3GApplication/nav/setSearchStep.cc
