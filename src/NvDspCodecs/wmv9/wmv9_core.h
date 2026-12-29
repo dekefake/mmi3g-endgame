@@ -54,6 +54,30 @@ typedef struct {
 } Wmv9VlcTable;
 
 typedef struct {
+    int unknown_0[18];
+} Wmv9BlockVlc;
+
+typedef struct {
+    int unknown_0[10];
+} Wmv9IndexVlc;
+
+typedef struct {
+    char unknown_0[288];
+    Wmv9BlockVlc block_vlcs[7];
+    char unknown_792[1552];
+    Wmv9IndexVlc unknown_2344;
+    Wmv9IndexVlc unknown_2384;
+    Wmv9IndexVlc unknown_2424;
+    Wmv9IndexVlc unknown_2464;
+    Wmv9IndexVlc unknown_2504[2];
+    Wmv9IndexVlc unknown_2584;
+    Wmv9BlockVlc transform_type_high_rate;
+    Wmv9BlockVlc transform_type_medium_rate;
+    Wmv9BlockVlc transform_type_low_rate;
+    Wmv9BlockVlc unknown_2840;
+} Wmv9VlcSet;
+
+typedef struct {
     char unknown_0[60];
     unsigned char count;
 } Wmv9Blocks;
@@ -137,9 +161,13 @@ struct Wmv9Decoder {
     unsigned char unknown_1321;
     unsigned char unknown_1322;
     unsigned char unknown_1323;
-    char unknown_1324[12];
+    char unknown_1324[8];
+    signed char profile;
+    char unknown_1333[3];
     int bfraction_scale;
-    char unknown_1340[44];
+    char unknown_1340[16];
+    Wmv9BlockVlc *transform_type_vlc;
+    char unknown_1360[24];
     int bfraction_numerator;
     int bfraction_denominator;
     char unknown_1392[13];
@@ -163,7 +191,12 @@ struct Wmv9Decoder {
     int second_reference_v;
     char unknown_1500[12];
     unsigned char unknown_1512;
-    char unknown_1513[11];
+    char unknown_1513[1];
+    unsigned char has_picture_header;
+    char unknown_1515[1];
+    short expected_slice_row;
+    short slice_row;
+    char unknown_1520[4];
     int picture_type;
     char unknown_1528[8];
     unsigned char unknown_1536;
@@ -172,7 +205,10 @@ struct Wmv9Decoder {
     unsigned char unknown_1545;
     char unknown_1546[6];
     int unknown_1552;
-    char unknown_1556[2908];
+    char unknown_1556[2876];
+    void *fast_tables;
+    Wmv9VlcSet *vlc_set;
+    char unknown_4440[24];
     int unknown_4464;
     char unknown_4468[36];
 };

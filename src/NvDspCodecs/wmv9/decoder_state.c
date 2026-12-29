@@ -17,6 +17,24 @@ int clear_decoder(Wmv9Decoder *decoder)
     return 0;
 }
 
+int fn_8071cb28(Wmv9Decoder *decoder)
+{
+    int result = 0;
+
+    if (decoder)
+        result = clear_decoder(decoder);
+    return result;
+}
+
+int fn_8071cb6c(Wmv9Decoder *decoder)
+{
+    int result = 7;
+
+    if (decoder)
+        result = clear_decoder(decoder);
+    return result;
+}
+
 void select_scans(Wmv9Decoder *decoder)
 {
     decoder->scan_horizontal = wmv9_scan_8x8_horiz;
