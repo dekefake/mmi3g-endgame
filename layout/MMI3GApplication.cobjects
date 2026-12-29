@@ -828,6 +828,8 @@ split src/MMI3GApplication/tuner/CSGHDTunerStub.cc
 split src/MMI3GApplication/hb/dsiStubInst.cc
 split src/MMI3GApplication/bt/CSGDeviceDataStubResponses.cc
 split src/MMI3GApplication/bt/CSGObjectAccessDeviceStubResponses.cc
+split src/MMI3GApplication/bt/CSGObjectAccessApi_calls.cc
+split src/MMI3GApplication/bt/CSGObjectAccessApi_responses.cc
 split src/MMI3GApplication/bt/CSGTelephonyDevicePhoneStubResponses.cc
 split src/MMI3GApplication/bt/CSGTelephonyDeviceSMSStubResponses.cc
 split src/MMI3GApplication/bt/CSGTextToSpeechDeviceStubResponses.cc
@@ -1246,7 +1248,6 @@ split src/MMI3GApplication/bt/CBTListConv.cc
 split src/MMI3GApplication/bt/CBTListReserveVd.cc
 split src/MMI3GApplication/bt/CBTListInsertVd.cc
 split src/MMI3GApplication/bt/CBTListAssign.cc
-split src/MMI3GApplication/bt/CSGTelDevApiCallPlainInst.cc
 split src/MMI3GApplication/bt/CTelDevEnumValue2.cc
 split src/MMI3GApplication/bt/CBTProxyFwdInst.cc
 split src/MMI3GApplication/bt/CSmsFSMTriggers.cc
@@ -1338,8 +1339,6 @@ split src/MMI3GApplication/bt/CSGTelDevVCardApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevPhoneApiHandle.cc
 split src/MMI3GApplication/bt/CBTFactoryInst.cc
 split src/MMI3GApplication/bt/CSGTelDevApiCallArgInst.cc
-split src/MMI3GApplication/bt/CSGTelDevHandleInst.cc
-split src/MMI3GApplication/bt/CSGTelDevHandleInst2.cc
 split src/MMI3GApplication/bt/CGTelMainActionFwd.cc
 split src/MMI3GApplication/bt/CGTelMainActionFwd2.cc
 split src/MMI3GApplication/bt/CTelDevReqFwdInst.cc
@@ -2879,7 +2878,6 @@ split src/MMI3GApplication/bt/CBTBt17S.cc
 split src/MMI3GApplication/bt/CBTBt17T.cc
 split src/MMI3GApplication/bt/CBTBt17U.cc
 split src/MMI3GApplication/bt/CBTBt17V.cc
-split src/MMI3GApplication/bt/CBTBt19A.cc
 split src/MMI3GApplication/bt/CBTBt19B.cc
 split src/MMI3GApplication/bt/CBTBt19C.cc
 split src/MMI3GApplication/bt/CBTBt19D.cc
