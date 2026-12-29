@@ -29,7 +29,7 @@ asm with the C objects of `layout/multicored.cobjects`.
     - In `udp_receive`, `ntohl` #2 and #3 in both `MC_DEBUG` blocks cycle `r2`/`r3` instead of resetting `last_spill_reg = 0`
       before each `ntohl` call to get `r1`. Function-pointer / `extern __asm__("ntohl")` aliases break GCSE hoisting, adding
       pool entries and local `r0` allocations.
-- `0x08059ba0`-`0x0805a400` is libgcc, the `libgcc:<member>` lines of the cobjects list (`tools/libgcc34.sh`), padded by the assembler.
+- `0x08059ba0`-`0x0805a400` is libgcc, the `libgcc:<member>` lines of the cobjects list (`b.libgcc_member`), padded by the assembler.
   `__clz_tab`'s object has no code: its empty `.text` range puts it ahead of `libc.so.2`.
 
 ## Parked
