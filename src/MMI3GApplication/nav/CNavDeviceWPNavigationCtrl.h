@@ -80,6 +80,34 @@ struct CWaypointGuidance {
 
 void copyWaypoints(CWaypointPosition *destination, const CWaypointPosition *source, int count) __asm__("FUN_081df71c");
 
+struct SWPDistance {
+    SWPDistance(const SWPDistance &other);
+    ~SWPDistance();
+
+    int m_distance;
+    int m_isValid;
+    unsigned char m_unit;
+};
+
+struct SWPDistanceTime {
+    SWPDistanceTime(const SWPDistanceTime &other);
+    ~SWPDistanceTime();
+
+    unsigned short m_first;
+    short m_second;
+    short m_third;
+    short m_fourth;
+    unsigned char m_unit;
+};
+
+struct SWPWaypointInfo {
+    SWPWaypointInfo(const SWPWaypointInfo &other);
+    ~SWPWaypointInfo();
+
+    CHBString m_name;
+    CWaypointPosition m_position;
+};
+
 struct CSNCNavWPNavigationMessage;
 
 class CSNCNavWPNavigationProxy : public CHBRequestProxy {
@@ -112,7 +140,17 @@ public:
     const int &errorCode() const { return m_errorCode; }
     const int &errorInfo() const { return m_errorInfo; }
 
-    int m_20[114];
+    int m_20[25];
+    CSelectionCriteria m_destination;
+    int m_176[8];
+    SWPDistance m_arrival;
+    SWPDistance m_speed;
+    int m_232;
+    SWPWaypointInfo m_waypoint;
+    SWPWaypointInfo m_nextWaypoint;
+    SWPDistanceTime m_position;
+    SWPDistanceTime m_track;
+    int m_328[37];
     CMostHandle m_handle;
     unsigned char m_listState;
     int m_list[291];
@@ -145,6 +183,8 @@ public:
     void responseWaypointList(const CMostHandle &handle, unsigned char state, const int &list) __asm__("FUN_08e1fe94");
     void updateDestination(const CMostHandle &handle, const CSelectionCriteria &destination) __asm__("FUN_08e20218");
     void updateDescription(const CMostHandle &handle, const CHBString &name, const CWaypointDescription &description) __asm__("FUN_08e2037c");
+    void responseWaypointInfo(const CMostHandle &handle, const CHBString &name, const CWaypointPosition &position) __asm__("FUN_08e2037c");
+    void responseNextWaypointInfo(const CMostHandle &handle, const CHBString &name, const CWaypointPosition &position) __asm__("FUN_08e2044c");
 
 private:
     int m_0;
@@ -176,8 +216,8 @@ public:
     void requestWaypointSearch(const CMostHandle &handle) __asm__("FUN_081c7060");
     void requestWaypointList(const CMostHandle &handle) __asm__("FUN_081c7128");
     void updateDestination(const SNCUpdate &update) __asm__("FUN_081c5be0");
-    void updateWaypointPosition(const SNCUpdate &update) __asm__("FUN_081c6050");
-    void updateWaypointTrack(const SNCUpdate &update) __asm__("FUN_081c60f0");
+    void updateWaypointTrack(const SNCUpdate &update) __asm__("FUN_081c6050");
+    void updateWaypointPosition(const SNCUpdate &update) __asm__("FUN_081c60f0");
     void handleWaypointList(const SNCUpdate &update) __asm__("FUN_081c6190");
     void handleWaypointRename(const SNCUpdate &update) __asm__("FUN_081c61c8");
     void handleWaypointCount(const SNCUpdate &update) __asm__("FUN_081c6200");
@@ -185,11 +225,11 @@ public:
     void updateWaypointStatus(const SNCUpdate &update) __asm__("FUN_081c62a0");
     void updateNextWaypoint(const SNCUpdate &update) __asm__("FUN_081c6304");
     void updateWaypointCompass(const SNCUpdate &update) __asm__("FUN_081c6384");
-    void updateWaypointArrival(const SNCUpdate &update) __asm__("FUN_081c6404");
-    void updateWaypointSpeed(const SNCUpdate &update) __asm__("FUN_081c647c");
+    void updateWaypointSpeed(const SNCUpdate &update) __asm__("FUN_081c6404");
+    void updateWaypointArrival(const SNCUpdate &update) __asm__("FUN_081c647c");
     void updateWaypointAltitude(const SNCUpdate &update) __asm__("FUN_081c64f4");
-    void updateWaypointDescription(const SNCUpdate &update) __asm__("FUN_081c6564");
-    void updateWaypointFlags(const SNCUpdate &update) __asm__("FUN_081c65d0");
+    void updateWaypointInfo(const SNCUpdate &update) __asm__("FUN_081c6564");
+    void updateNextWaypointInfo(const SNCUpdate &update) __asm__("FUN_081c65d0");
     void handleWaypointDelete(const SNCUpdate &update) __asm__("FUN_081c6678");
     void handleWaypointStore(const SNCUpdate &update) __asm__("FUN_081c66a4");
     void handleWaypointDetail(const SNCUpdate &update) __asm__("FUN_081c66f8");

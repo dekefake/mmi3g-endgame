@@ -94,6 +94,16 @@ private:
     int m_4[3];
 };
 
+struct SNavVersion {
+    SNavVersion(const SNavVersion &other);
+    ~SNavVersion();
+
+    unsigned char m_major;
+    unsigned char m_minor;
+    unsigned char m_patch;
+    unsigned char m_build;
+};
+
 struct CSNCNavStatusControlMessage;
 
 class CSNCNavStatusControlProxy : public CHBRequestProxy {
@@ -112,10 +122,13 @@ public:
     char m_20[80];
     unsigned char m_selfTestResult;
     CNavVersionInfo m_version;
-    char m_132[148];
+    char m_132[144];
+    SNavVersion m_softwareVersion;
     unsigned char m_diskStatus;
     unsigned char m_diskInsertStatus;
-    char m_282[134];
+    char m_282[22];
+    CNavDatabaseVersion m_medium;
+    char m_316[100];
     CMostHandle m_handle;
     int m_428;
     CNavSpeechLanguage m_language;
@@ -181,7 +194,7 @@ public:
     void handleDatabaseLanguage(const SNCUpdate &update) __asm__("FUN_081ba7c4");
     void handleMetricSystem(const SNCUpdate &update) __asm__("FUN_081ba7f4");
     void handleCharacterSet(const SNCUpdate &update) __asm__("FUN_081ba834");
-    void updateDaylightSaving(const SNCUpdate &update) __asm__("FUN_081baed0");
+    void updateSoftwareVersion(const SNCUpdate &update) __asm__("FUN_081baed0");
     void updateTimeZone(const SNCUpdate &update) __asm__("FUN_081baf60");
     void updateDatabaseState(const SNCUpdate &update) __asm__("FUN_081bafa0");
     void updateDatabaseMedium(const SNCUpdate &update) __asm__("FUN_081bafe0");

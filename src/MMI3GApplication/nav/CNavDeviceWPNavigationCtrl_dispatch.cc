@@ -129,25 +129,25 @@ void CNavDeviceWPNavigationCtrl::onUpdate(const SNCUpdateEvent &event)
         updateWaypointCompass(update);
         break;
     case 0xc0000005:
-        updateWaypointSpeed(update);
+        updateWaypointArrival(update);
         break;
     case 0xc0000006:
-        updateWaypointArrival(update);
+        updateWaypointSpeed(update);
         break;
     case 0xc0000007:
         updateWaypointAltitude(update);
         break;
     case 0xc0000008:
-        updateWaypointDescription(update);
+        updateWaypointInfo(update);
         break;
     case 0xc0000009:
-        updateWaypointFlags(update);
+        updateNextWaypointInfo(update);
         break;
     case 0xc000000a:
-        updateWaypointTrack(update);
+        updateWaypointPosition(update);
         break;
     case 0xc000000b:
-        updateWaypointPosition(update);
+        updateWaypointTrack(update);
         break;
     case 0x8000000b:
         handleSendMOSTError(update);

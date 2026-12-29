@@ -94,6 +94,47 @@ struct CRouteDistanceEx {
     unsigned char m_valid;
 };
 
+struct SManeuverDistance {
+    SManeuverDistance(const SManeuverDistance &other);
+    ~SManeuverDistance();
+
+    int m_distance;
+    int m_isValid;
+    unsigned char m_unit;
+};
+
+struct SManeuverTrigger {
+    SManeuverTrigger(const SManeuverTrigger &other);
+    ~SManeuverTrigger();
+
+    unsigned char m_type;
+    unsigned char m_trigger;
+};
+
+struct SRouteSummary {
+    SRouteSummary(const SRouteSummary &other);
+    ~SRouteSummary();
+
+    int m_index;
+    int m_isValid;
+    unsigned short m_route;
+    unsigned short m_distance;
+};
+
+class CLaneList {
+private:
+    int m_0[12];
+};
+
+struct SLaneDescription {
+    SLaneDescription(const SLaneDescription &other);
+    ~SLaneDescription();
+
+    unsigned char m_type;
+    unsigned char m_position;
+    CLaneList m_lanes;
+};
+
 struct CSNCNavRouteGuidanceMessage;
 
 class CSNCNavRouteGuidanceProxy : public CHBRequestProxy {
@@ -124,9 +165,16 @@ public:
     const int &errorCode() const { return m_errorCode; }
     const int &errorInfo() const { return m_errorInfo; }
 
-    char m_20[156];
+    char m_20[80];
+    SManeuverDistance m_maneuverDistance;
+    char m_112[64];
     CLaneInfo m_lanes;
-    char m_184[192];
+    char m_184[20];
+    SManeuverTrigger m_maneuverTrigger;
+    char m_206[90];
+    SLaneDescription m_laneDescription;
+    char m_348[16];
+    SRouteSummary m_routeSummary;
     CTurnList m_turnList;
     char m_404[128];
     int m_waypointState;
@@ -149,6 +197,7 @@ class CNavExDeviceRouteGuidance {
 public:
     CNavExDeviceRouteGuidance(int instance);
     ~CNavExDeviceRouteGuidance();
+    void responseLR_LaneDescription(unsigned short type, unsigned char position, const CLaneList &lanes) __asm__("FUN_08e22bd0");
 
 private:
     int m_0;
@@ -171,18 +220,18 @@ public:
     void getWaypointInfo(const CMostHandle &handle) __asm__("FUN_081bce90");
     void getGuidanceVersion(const CMostHandle &handle) __asm__("FUN_081bcee0");
     short encodeDistance(int distance) __asm__("FUN_081bd72c");
-    void updateGuidanceState(const SNCUpdate &update) __asm__("FUN_081bd128");
+    void updateManeuverDistance(const SNCUpdate &update) __asm__("FUN_081bd128");
     void updateCurrentRoad(const SNCUpdate &update) __asm__("FUN_081bd1b0");
     void updateTurnToRoad(const SNCUpdate &update) __asm__("FUN_081bd1ec");
     void updateDestination(const SNCUpdate &update) __asm__("FUN_081bd228");
     void updateNextTurn(const SNCUpdate &update) __asm__("FUN_081bd264");
     void updateSignpost(const SNCUpdate &update) __asm__("FUN_081bd2a0");
     void updateExitNumber(const SNCUpdate &update) __asm__("FUN_081bd2e0");
-    void updateDistanceToTurn(const SNCUpdate &update) __asm__("FUN_081bd320");
+    void updateManeuverTrigger(const SNCUpdate &update) __asm__("FUN_081bd320");
     void updateGuidanceMode(const SNCUpdate &update) __asm__("FUN_081bd390");
-    void updateRecommendation(const SNCUpdate &update) __asm__("FUN_081bd3b8");
+    void updateLaneDescription(const SNCUpdate &update) __asm__("FUN_081bd3b8");
     void updateRouteState(const SNCUpdate &update) __asm__("FUN_081bd410");
-    void updateBargraph(const SNCUpdate &update) __asm__("FUN_081bd4b4");
+    void updateRouteSummary(const SNCUpdate &update) __asm__("FUN_081bd4b4");
     void updateTurnList() __asm__("FUN_081bd544");
     void updateTrafficOffset() __asm__("FUN_081bd5cc");
     void updateLaneInfo() __asm__("FUN_081bd628");

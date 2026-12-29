@@ -12402,6 +12402,12 @@ split src/MMI3GApplication/nav/CGSNavCtrl_routeRequests.cc
 split src/MMI3GApplication/nav/CGSNavHMI_sds.cc
 split src/MMI3GApplication/nav/CGSNavLocation_criteria.cc
 split src/MMI3GApplication/nav/navTopicStates.cc
+split src/MMI3GApplication/nav/CNavDevicePositioningCtrl_position.cc
+split src/MMI3GApplication/nav/CNavDeviceRouteCtrl_destination.cc
+split src/MMI3GApplication/nav/CNavDeviceRouteGuidanceCtrl_maneuver.cc
+split src/MMI3GApplication/nav/CNavDeviceSpeechOutputCtrl_output.cc
+split src/MMI3GApplication/nav/CNavDeviceStatusControlCtrl_versions.cc
+split src/MMI3GApplication/nav/CNavDeviceWPNavigationCtrl_updates.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
