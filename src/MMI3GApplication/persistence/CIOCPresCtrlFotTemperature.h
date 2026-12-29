@@ -46,6 +46,10 @@ public:
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891c6c0");
     virtual void requestReadInt(const long long &key);
     virtual void requestReadArray(const long long &key) __asm__("FUN_0891c958");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891c880");
+    void processConnected() __asm__("FUN_0891c800");
+    void processDisconnected() __asm__("FUN_0891c738");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_0891c794");
     virtual void onEvent();
     virtual void onMessage(CHBMessage *message);
 

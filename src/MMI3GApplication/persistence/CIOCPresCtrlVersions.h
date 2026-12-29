@@ -192,6 +192,10 @@ public:
     void requestReadString(const long long &key) __asm__("FUN_08903998");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08903a38");
     void requestReadArray(const long long &key) __asm__("FUN_08903ca8");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_08903bec");
+    void processConnected() __asm__("FUN_08903b6c");
+    void processDisconnected() __asm__("FUN_08903ab0");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08903b08");
 
 private:
     CSPHPersistenceStub *m_stub;
@@ -210,6 +214,10 @@ public:
     void requestReadString(const long long &key) __asm__("FUN_08904430");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_089044d0");
     void requestReadArray(const long long &key) __asm__("FUN_08904770");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_089046b4");
+    void processConnected() __asm__("FUN_08904634");
+    void processDisconnected() __asm__("FUN_08904548");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_089045a0");
 
 private:
     CSPHPersistenceStub *m_stub;
@@ -228,6 +236,10 @@ public:
     void requestReadString(const long long &key) __asm__("FUN_08904e74");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08904f14");
     void requestReadArray(const long long &key) __asm__("FUN_08905178");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0890557c");
+    void processConnected() __asm__("FUN_08904fe4");
+    void processDisconnected() __asm__("FUN_08904f8c");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_089054f0");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_08905348");
 
 private:
@@ -244,6 +256,10 @@ public:
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08919d9c");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08919fe0");
     void requestReadArray(const long long &key) __asm__("FUN_0891a14c");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891a9c4");
+    void processConnected() __asm__("FUN_0891a0b4");
+    void processDisconnected() __asm__("FUN_0891a058");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0891a948");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891a3f4");
 
 private:
@@ -265,6 +281,10 @@ public:
     void requestReadArray(const long long &key) __asm__("FUN_0891b55c");
     void requestReadBuffer(const long long &key) __asm__("FUN_0891bdc4");
     void requestReadString(const long long &key) __asm__("FUN_0891b164");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891bcfc");
+    void processConnected() __asm__("FUN_0891b4c4");
+    void processDisconnected() __asm__("FUN_0891b468");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0891bc80");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891b814");
 
 private:
@@ -288,6 +308,10 @@ public:
     void requestReadString(const long long &key) __asm__("FUN_0891d184");
     virtual void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891d224");
     virtual void requestReadArray(const long long &key) __asm__("FUN_0891d370");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891d99c");
+    void processConnected() __asm__("FUN_0891d2f4");
+    void processDisconnected() __asm__("FUN_0891d29c");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0891d8c8");
     virtual void onEvent();
     void requestReadBuffer(const long long &key) __asm__("FUN_0891da64");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891d554");
@@ -314,6 +338,10 @@ public:
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891e044");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891e288");
     void requestReadArray(const long long &key) __asm__("FUN_0891e598");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891f018");
+    void processConnected() __asm__("FUN_0891e358");
+    void processDisconnected() __asm__("FUN_0891e300");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0891ef9c");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891e770");
 
 private:
