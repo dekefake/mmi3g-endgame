@@ -14,6 +14,11 @@ public:
     static CSPSwdlClientClientBaseBroker *attach(const char *text, int value2) __asm__("FUN_086bfb68");
 };
 
+class CSPSwdlDevCtrlProxy {
+public:
+    static CSPSwdlDevCtrlProxy *attach(const char *text, int value2) __asm__("FUN_086c2c84");
+};
+
 class CSwdlDownloadModeList {
 public:
     virtual ~CSwdlDownloadModeList();
@@ -135,6 +140,7 @@ public:
 };
 
 void createProxy() __asm__("FUN_086bfd08");
+void createProxy2() __asm__("FUN_086c36d4");
 extern const CHBTraceInfo traceDtor __asm__("d_09ce5288");
 extern const CHBTraceInfo traceStopAllWork __asm__("d_09ce5324");
 extern const CHBTraceInfo traceDtorCASWDLStartAppList __asm__("d_09ce53c0");
@@ -145,6 +151,7 @@ extern const CHBTraceInfo traceOnFileClosed __asm__("d_09ce55c8");
 extern const CHBTraceInfo traceOnBlockExReceived __asm__("d_09ce55d4");
 extern const CHBTraceInfo traceOnDisconnected __asm__("d_09ce5634");
 extern const char sSPSwdlClient[] __asm__("s_095c69a8");
+extern const char sSPSwdlDevCtrl[] __asm__("s_095c6d20");
 extern const char sSWDLStartAppUnfinDL[] __asm__("s_095c7b8c");
 extern const char sStopAllWork[] __asm__("s_095c7bcc");
 extern const char sKillTimer[] __asm__("s_095c7bdc");
@@ -170,6 +177,11 @@ void set(CCOMProxyData *comProxyData, int value2, int value3)
 CSPSwdlClientClientBaseBroker *CSPSwdlClientClientBaseBroker::attach(const char *text, int value2)
 {
     return (CSPSwdlClientClientBaseBroker *)hbGetProxyMajor(sSPSwdlClient, text, createProxy, value2, 1);
+}
+
+CSPSwdlDevCtrlProxy *CSPSwdlDevCtrlProxy::attach(const char *text, int value2)
+{
+    return (CSPSwdlDevCtrlProxy *)hbGetProxyMajor(sSPSwdlDevCtrl, text, createProxy2, value2, 1);
 }
 
 CSwdlDownloadModeList::~CSwdlDownloadModeList()

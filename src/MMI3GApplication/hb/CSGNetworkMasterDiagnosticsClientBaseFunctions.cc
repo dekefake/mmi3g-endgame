@@ -43,15 +43,20 @@ public:
     CItemList m_itemList;
 };
 
-extern int g_value __asm__("d_09a27768");
+extern int g_value2 __asm__("d_09a27768");
+extern int g_value __asm__("d_09d8c474");
+extern const CHBTraceInfo traceBusStatus __asm__("d_09d8c4a8");
 extern const CHBTraceInfo traceSetTxGain __asm__("d_09d8c4f0");
 extern CHBTraceInfo g_traceInfo2 __asm__("d_09d8c64c");
 extern CHBTraceInfo g_traceInfo __asm__("d_09d8c658");
 extern CHBIpcDecoder g_ipcDecoder __asm__("d_09d8c664");
+extern const char sMSSNALBusStatusEndAllTXMhpConnections[] __asm__("s_09a19254");
 
+void mhpTransmitKillAll() __asm__("FUN_093b930c");
 void update(CHBPerformanceCheckData *performanceCheckData) __asm__("FUN_09244d08");
 void append(CHBPerformanceCheckData2 *performanceCheckData2, int value) __asm__("FUN_09244df0");
 int mostSetTxGain(int) __asm__("FUN_093719a8");
+int netServiceSetNetworkOn(int value) __asm__("FUN_09371ac0");
 int netServiceSyncInit(const char *text, CGNalStream *nalStream, CGNalStream *nalStream2) __asm__("FUN_09371fe8");
 int netServiceSyncDeinit(const char *text) __asm__("FUN_09372050");
 
@@ -76,11 +81,29 @@ int mostSetTxGain(int)
     return 0;
 }
 
+int netServiceSetNetworkOn(int value)
+{
+    CHBTrace trace(&traceBusStatus);
+    switch (value) {
+    case 0:
+        g_value = value;
+        break;
+    case 1:
+        if (!g_value) {
+            trace.info(sMSSNALBusStatusEndAllTXMhpConnections);
+            mhpTransmitKillAll();
+        }
+        g_value = value;
+        break;
+    }
+    return 0;
+}
+
 int netServiceSyncInit(const char *text, CGNalStream *nalStream, CGNalStream *nalStream2)
 {
     int result = 0;
     CHBTrace trace(&g_traceInfo);
-    if (g_value == g_ipcDecoder.writeInitResource(text, *nalStream, *nalStream2))
+    if (g_value2 == g_ipcDecoder.writeInitResource(text, *nalStream, *nalStream2))
         result = 2;
     return result;
 }
@@ -89,7 +112,7 @@ int netServiceSyncDeinit(const char *text)
 {
     int result = 0;
     CHBTrace trace(&g_traceInfo2);
-    if (g_value == g_ipcDecoder.writeFreeResource(text))
+    if (g_value2 == g_ipcDecoder.writeFreeResource(text))
         result = 2;
     return result;
 }

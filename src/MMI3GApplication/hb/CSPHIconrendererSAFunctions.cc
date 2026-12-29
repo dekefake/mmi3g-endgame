@@ -21,9 +21,19 @@ public:
     CHBDmsRowValues &operator=(CHBDmsRowValues &dmsRowValues) __asm__("FUN_08f5f184");
 };
 
+class CSGVCardClientBaseBroker {
+public:
+    static CSGVCardClientBaseBroker *attach(const char *text, CHBErrorMemoryListener *errorMemoryListener) __asm__("FUN_08fde04c");
+};
+
 class CHBErrorMemory {
 public:
     static CHBErrorMemory *attach(const char *text, CHBErrorMemoryListener *errorMemoryListener) __asm__("FUN_0902a3f0");
+};
+
+class CSGErrorMemoryCtrlClientBaseBroker {
+public:
+    static CSGErrorMemoryCtrlClientBaseBroker *attach(const char *text, CHBErrorMemoryListener *errorMemoryListener) __asm__("FUN_0902c568");
 };
 
 class CHBErrorMemoryListener {
@@ -76,8 +86,10 @@ public:
 };
 
 void createProxy() __asm__("FUN_08f5a734");
-void createProxy2() __asm__("FUN_0902a648");
-void createProxy3() __asm__("FUN_0902f108");
+void createProxy2() __asm__("FUN_08fde248");
+void createProxy3() __asm__("FUN_0902a648");
+void createProxy4() __asm__("FUN_0902c83c");
+void createProxy5() __asm__("FUN_0902f108");
 extern const char sSGErrorMemoryCtrlClient[] __asm__("d_0997cdf8");
 extern const CHBTraceInfo traceSetAllAttributeNotifications __asm__("d_09d7dd7c");
 extern const CHBTraceInfo traceSetAllAsyncResponseNotifications __asm__("d_09d7dd88");
@@ -86,7 +98,9 @@ extern const CHBTraceInfo traceSetAllAsyncResponseNotifications2 __asm__("d_09d7
 extern const CHBTraceInfo traceSetAllAttributeNotifications3 __asm__("d_09d7debc");
 extern const CHBTraceInfo traceSetAllAsyncResponseNotifications3 __asm__("d_09d7dec8");
 extern const char sHBDmsAdministration[] __asm__("s_0992ff84");
+extern const char sSGVCard[] __asm__("s_099700e8");
 extern const char sSGErrorMemoryApp[] __asm__("s_0997c704");
+extern const char sSGErrorMemoryCtrl[] __asm__("s_0997c9d4");
 extern const char sSettingAllAsyncResponseNotifications[] __asm__("s_09985e78");
 extern const char sSettingAllAttributeNotifications[] __asm__("s_09985ea8");
 extern const char sSettingAllAsyncResponseNotifications2[] __asm__("s_09986a14");
@@ -108,14 +122,24 @@ CHBDmsRowValues &CHBDmsRowValues::operator=(CHBDmsRowValues &dmsRowValues)
     return *this;
 }
 
+CSGVCardClientBaseBroker *CSGVCardClientBaseBroker::attach(const char *text, CHBErrorMemoryListener *errorMemoryListener)
+{
+    return (CSGVCardClientBaseBroker *)hbGetProxyMajor(sSGVCard, text, createProxy2, errorMemoryListener, 1);
+}
+
 CHBErrorMemory *CHBErrorMemory::attach(const char *text, CHBErrorMemoryListener *errorMemoryListener)
 {
-    return (CHBErrorMemory *)hbGetProxyMajor(sSGErrorMemoryApp, text, createProxy2, errorMemoryListener, 1);
+    return (CHBErrorMemory *)hbGetProxyMajor(sSGErrorMemoryApp, text, createProxy3, errorMemoryListener, 1);
+}
+
+CSGErrorMemoryCtrlClientBaseBroker *CSGErrorMemoryCtrlClientBaseBroker::attach(const char *text, CHBErrorMemoryListener *errorMemoryListener)
+{
+    return (CSGErrorMemoryCtrlClientBaseBroker *)hbGetProxyMajor(sSGErrorMemoryCtrl, text, createProxy4, errorMemoryListener, 1);
 }
 
 CErrorMemoryCtrlClient *CErrorMemoryCtrlClient::create(const char *text, CErrorMemoryApplication *errorMemoryApplication)
 {
-    return (CErrorMemoryCtrlClient *)hbGetProxyMajor(sSGErrorMemoryCtrlClient, text, createProxy3, errorMemoryApplication, 0);
+    return (CErrorMemoryCtrlClient *)hbGetProxyMajor(sSGErrorMemoryCtrlClient, text, createProxy5, errorMemoryApplication, 0);
 }
 
 void CSPHIconrendererSA::setAllAsyncResponseNotifications()

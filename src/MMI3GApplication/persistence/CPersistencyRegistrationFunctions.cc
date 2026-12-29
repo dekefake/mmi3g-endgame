@@ -61,6 +61,17 @@ class CHBByteStream : public CHBByteBuffer {
 public:
 };
 
+class CPersistencyFileIO {
+public:
+    static int writeData() __asm__("FUN_085196f0");
+    void *getcwd(CHBString *string) __asm__("FUN_08519b80");
+    void *getcwd2(CHBString *string) __asm__("FUN_08519bb0");
+
+    int m_pad[12];
+    CHBString m_string;
+    CHBString m_string2;
+};
+
 class CPersistencyCacheIterator {
 public:
     CPersistencyCacheIterator();
@@ -88,15 +99,20 @@ public:
     CPersistencySysCtrlConfig *m_persistencySysCtrlConfig;
 };
 
+class CPersistencyFileIOData {
+public:
+    int m_pad[256];
+};
+
+class CPersistencyFileIOData2 {
+public:
+    int m_pad[256];
+};
+
 class CPersistencyExportHandler {
 public:
     unsigned maximumSize() __asm__("FUN_08518b44");
     int convert(CHBByteStream &byteStream, CHBByteStream &byteStream2) __asm__("FUN_08518b84");
-};
-
-class CPersistencyFileIO {
-public:
-    static int writeData() __asm__("FUN_085196f0");
 };
 
 void runPersistencyFileIOWorker() __asm__("FUN_08516984");
@@ -116,6 +132,7 @@ extern const char sEncryptByteStream[] __asm__("s_0954b4d4");
 extern const char sWriteDataNewFormat[] __asm__("s_0954ba40");
 extern const char sSGPersistency[] __asm__("s_0954f59c");
 
+void *getcwd(void *, unsigned) __asm__("FUN_0804bdec");
 unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 void resize2(int, int, CPersistencyCacheIterator *) __asm__("FUN_0851d410");
@@ -182,6 +199,20 @@ int CPersistencyFileIO::writeData()
     CHBTrace trace(&traceFileIO);
     trace.info(sWriteDataNewFormat);
     return 1;
+}
+
+void *CPersistencyFileIO::getcwd(CHBString *string)
+{
+    m_string = *string;
+    CPersistencyFileIOData persistencyFileIOData;
+    return ::getcwd(&persistencyFileIOData, 1024);
+}
+
+void *CPersistencyFileIO::getcwd2(CHBString *string)
+{
+    m_string2 = *string;
+    CPersistencyFileIOData2 persistencyFileIOData2;
+    return ::getcwd(&persistencyFileIOData2, 1024);
 }
 
 void resize(int value)

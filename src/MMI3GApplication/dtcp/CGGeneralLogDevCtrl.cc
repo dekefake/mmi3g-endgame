@@ -57,6 +57,11 @@ public:
     static CGDTCPClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08451198");
 };
 
+class CSGDTCPSetupClientBaseBroker {
+public:
+    static CSGDTCPSetupClientBaseBroker *attach(const char *text, int value) __asm__("FUN_0848c8e4");
+};
+
 class CDTCPPersistentDataData {
 public:
     int m_pad[6];
@@ -64,10 +69,12 @@ public:
 };
 
 void createProxy() __asm__("FUN_08451438");
+void createProxy2() __asm__("FUN_0848cc40");
 extern const CHBTraceInfo traceCGGeneralLogDevCtrl __asm__("d_09cdc24c");
 extern const char sCGeneralLogDevCtrlSendDTCPStartProcASnk0x[] __asm__("s_09519da0");
 extern const char sCGGenLogDevCtrlSendDTCPStartProcASinkNotBusy[] __asm__("s_09519dd8");
 extern const char sGDTCP[] __asm__("s_0951bd70");
+extern const char sSGDTCPSetup[] __asm__("s_09523aa0");
 
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 void update(CDTCPPersistentDataData *dtcpPersistentDataData) __asm__("FUN_084420e4");
@@ -111,4 +118,9 @@ void update(CDTCPPersistentDataData *dtcpPersistentDataData)
 CGDTCPClientBaseBroker *CGDTCPClientBaseBroker::attach(const char *text, int value)
 {
     return (CGDTCPClientBaseBroker *)hbGetProxyMajor(sGDTCP, text, createProxy, value, 1);
+}
+
+CSGDTCPSetupClientBaseBroker *CSGDTCPSetupClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSGDTCPSetupClientBaseBroker *)hbGetProxyMajor(sSGDTCPSetup, text, createProxy2, value, 1);
 }

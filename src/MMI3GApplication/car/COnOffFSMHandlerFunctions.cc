@@ -117,12 +117,8 @@ public:
 
 class COnOffFSMHandlerData {
 public:
-    int m_value;
-    CStringList m_stringList;
-};
+    COnOffFSMHandlerData &operator=(COnOffFSMHandlerData &onOffFSMHandlerData) __asm__("FUN_088e532c");
 
-class COnOffFSMHandlerData2 {
-public:
     int m_value;
     CStringList m_stringList;
 };
@@ -161,7 +157,6 @@ void handle(int) __asm__("FUN_0876b968");
 void requestWorkerShutdown(int) __asm__("FUN_0876bb48");
 void requestFinalSystemShutdown(COnOffPresCtrl *) __asm__("FUN_088d9ef4");
 void traceTimerStop(int, int, int) __asm__("FUN_09027920");
-COnOffFSMHandlerData &operatorValue(COnOffFSMHandlerData *onOffFSMHandlerData, COnOffFSMHandlerData2 *onOffFSMHandlerData2) __asm__("FUN_088e532c");
 
 void COnOffFSMHandler::doInteraction()
 {
@@ -282,9 +277,9 @@ void COnOffFSMHandler::setDisableReclaim(int, int disableReclaim)
     }
 }
 
-COnOffFSMHandlerData &operatorValue(COnOffFSMHandlerData *onOffFSMHandlerData, COnOffFSMHandlerData2 *onOffFSMHandlerData2)
+COnOffFSMHandlerData &COnOffFSMHandlerData::operator=(COnOffFSMHandlerData &onOffFSMHandlerData)
 {
-    onOffFSMHandlerData->m_value = onOffFSMHandlerData2->m_value;
-    onOffFSMHandlerData->m_stringList = onOffFSMHandlerData2->m_stringList;
-    return *onOffFSMHandlerData;
+    m_value = onOffFSMHandlerData.m_value;
+    m_stringList = onOffFSMHandlerData.m_stringList;
+    return *this;
 }

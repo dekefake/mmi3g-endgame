@@ -22,12 +22,8 @@ public:
 
 class CSPHNavTraceCtrlData {
 public:
-    int m_value;
-    CHBString m_string;
-};
+    CSPHNavTraceCtrlData &operator=(CSPHNavTraceCtrlData &navTraceCtrlData) __asm__("FUN_08591fc0");
 
-class CSPHNavTraceCtrlData2 {
-public:
     int m_value;
     CHBString m_string;
 };
@@ -35,8 +31,6 @@ public:
 extern const CHBTraceInfo traceTraceRequest __asm__("d_09ce1244");
 extern const char sCSPHNavTraceCtrlRequestTrStopTraceRecording[] __asm__("s_09573730");
 extern const char sCSPHNavTraceCtrlRequestTrRestartGuidanceAfterReb[] __asm__("s_09573898");
-
-CSPHNavTraceCtrlData &operatorValue(CSPHNavTraceCtrlData *navTraceCtrlData, CSPHNavTraceCtrlData2 *navTraceCtrlData2) __asm__("FUN_08591fc0");
 
 void CSPHNavTraceCtrl::requestTrStopTraceRecording()
 {
@@ -54,9 +48,9 @@ void CSPHNavTraceCtrl::requestTrRestartGuidanceAfterReboot()
     m_traceFSM->trigger2();
 }
 
-CSPHNavTraceCtrlData &operatorValue(CSPHNavTraceCtrlData *navTraceCtrlData, CSPHNavTraceCtrlData2 *navTraceCtrlData2)
+CSPHNavTraceCtrlData &CSPHNavTraceCtrlData::operator=(CSPHNavTraceCtrlData &navTraceCtrlData)
 {
-    navTraceCtrlData->m_value = navTraceCtrlData2->m_value;
-    navTraceCtrlData->m_string = navTraceCtrlData2->m_string;
-    return *navTraceCtrlData;
+    m_value = navTraceCtrlData.m_value;
+    m_string = navTraceCtrlData.m_string;
+    return *this;
 }

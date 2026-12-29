@@ -172,7 +172,7 @@ int calcSectionSeed(unsigned value)
         if (!result2)
             break;
         addNameToChecksum(value2, result2);
-        result = result + 1;
+        result++;
     } while (1);
     addNameToChecksum(value2, getVersionSignature());
     return calcChecksum(value2, &value, 4);

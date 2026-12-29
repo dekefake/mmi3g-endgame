@@ -29,6 +29,15 @@ public:
     int m_pad;
 };
 
+class CHBDmsSqlServiceImplData {
+public:
+    CHBDmsSqlServiceImplData &operator=(CHBDmsSqlServiceImplData &dmsSqlServiceImplData) __asm__("FUN_0830f008");
+
+    CHBString m_string;
+    int m_value;
+    int m_value2;
+};
+
 extern const char sReplace[] __asm__("s_09486edc");
 
 void handle(CHBDmsSqlServiceImpl *, CHBDmsTableChange *) __asm__("FUN_0832d990");
@@ -54,6 +63,16 @@ void CHBDmsSqlServiceImpl::notifyTable(CHBDmsTableChange &dmsTableChange)
         handle(this, &dmsTableChange2);
     }
     v4(&dmsTableChange);
+}
+
+CHBDmsSqlServiceImplData &CHBDmsSqlServiceImplData::operator=(CHBDmsSqlServiceImplData &dmsSqlServiceImplData)
+{
+    if (this != &dmsSqlServiceImplData) {
+        m_string = dmsSqlServiceImplData.m_string;
+        m_value = dmsSqlServiceImplData.m_value;
+        m_value2 = dmsSqlServiceImplData.m_value2;
+    }
+    return *this;
 }
 
 void requestQuery(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo)

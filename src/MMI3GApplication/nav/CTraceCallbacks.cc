@@ -43,6 +43,24 @@ public:
     CFieldA &operator=(CUnsignedIntList &) __asm__("FUN_080d6bd4");
 };
 
+class CSGTmcDataClientProxyData {
+public:
+    CSGTmcDataClientProxyData &operator=(CSGTmcDataClientProxyData &tmcDataClientProxyData) __asm__("FUN_080f04e4");
+
+    int m_value;
+    CUnsignedIntList m_unsignedIntList;
+};
+
+class CSGTmcCmdCtrlClientBaseBroker {
+public:
+    static CSGTmcCmdCtrlClientBaseBroker *attach(const char *text, int value) __asm__("FUN_080f2af4");
+};
+
+class CSGNavClientBaseBroker {
+public:
+    static CSGNavClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08105ba8");
+};
+
 class CHBTraceCommand {
 public:
     void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
@@ -134,18 +152,6 @@ public:
     CValueStream &operator>>(const int &) __asm__("FUN_08062310");
 };
 
-class CSGTmcDataClientProxyData {
-public:
-    int m_value;
-    CUnsignedIntList m_unsignedIntList;
-};
-
-class CSGTmcDataClientProxyData2 {
-public:
-    int m_value;
-    CUnsignedIntList m_unsignedIntList;
-};
-
 class CGNavAppPersistentHandleData {
 public:
     int m_pad;
@@ -159,6 +165,8 @@ public:
 };
 
 void createProxy() __asm__("FUN_080f022c");
+void createProxy2() __asm__("FUN_080f2ee8");
+void createProxy3() __asm__("FUN_08107a04");
 extern const char sText2[] __asm__("d_093f2d0c");
 extern CHBTraceArg g_traceArg __asm__("d_09a6d320");
 extern CHBTraceCommand g_traceCommand __asm__("d_09a6d330");
@@ -169,6 +177,8 @@ extern const CHBTraceInfo traceTraceCallbacks __asm__("d_09a6dab0");
 extern const CHBTraceInfo traceConsole __asm__("d_09a6dac8");
 extern const CHBTraceInfo traceRRDummy __asm__("d_09a6dae0");
 extern const char sSGTmcDataClient[] __asm__("s_093e692c");
+extern const char sSGTmcCmdCtrl[] __asm__("s_093e6be4");
+extern const char sSGNav[] __asm__("s_093e886c");
 extern const char sNavAppCtrl[] __asm__("s_093ecbc8");
 extern const char sText[] __asm__("s_093ecbf0");
 extern const char sCallbackPOIEnterLocDesID[] __asm__("s_093f09d4");
@@ -185,7 +195,6 @@ void handle2(CSGNavAppProxy *) __asm__("FUN_08106848");
 int getPredefinedLocation(int, CNavLocation &) __asm__("FUN_08130020");
 CSTRconst *pfGetA() __asm__("FUN_0804d424");
 CHBOutputStream *isValid(CHBOutputStream *outputStream, CGMapWindowId *mapWindowId) __asm__("FUN_080d2c14");
-CSGTmcDataClientProxyData &operatorValue(CSGTmcDataClientProxyData *tmcDataClientProxyData, CSGTmcDataClientProxyData2 *tmcDataClientProxyData2) __asm__("FUN_080f04e4");
 void logText(CHBString &string) __asm__("FUN_081358f4");
 void getNav(CGNavAppPersistentHandleData *navAppPersistentHandleData, int, int value, int value2) __asm__("FUN_081371b8");
 int handle(int, CValueStream *valueStream) __asm__("FUN_0813aa20");
@@ -209,11 +218,21 @@ CSGTmcDataClientClientBaseBroker *CSGTmcDataClientClientBaseBroker::attach(const
     return (CSGTmcDataClientClientBaseBroker *)hbGetProxyMajor(sSGTmcDataClient, text, createProxy, value, 1);
 }
 
-CSGTmcDataClientProxyData &operatorValue(CSGTmcDataClientProxyData *tmcDataClientProxyData, CSGTmcDataClientProxyData2 *tmcDataClientProxyData2)
+CSGTmcDataClientProxyData &CSGTmcDataClientProxyData::operator=(CSGTmcDataClientProxyData &tmcDataClientProxyData)
 {
-    tmcDataClientProxyData->m_value = tmcDataClientProxyData2->m_value;
-    tmcDataClientProxyData->m_unsignedIntList = tmcDataClientProxyData2->m_unsignedIntList;
-    return *tmcDataClientProxyData;
+    m_value = tmcDataClientProxyData.m_value;
+    m_unsignedIntList = tmcDataClientProxyData.m_unsignedIntList;
+    return *this;
+}
+
+CSGTmcCmdCtrlClientBaseBroker *CSGTmcCmdCtrlClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSGTmcCmdCtrlClientBaseBroker *)hbGetProxyMajor(sSGTmcCmdCtrl, text, createProxy2, value, 1);
+}
+
+CSGNavClientBaseBroker *CSGNavClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSGNavClientBaseBroker *)hbGetProxyMajor(sSGNav, text, createProxy3, value, 1);
 }
 
 int CTraceCallbacks::releaseInstance()

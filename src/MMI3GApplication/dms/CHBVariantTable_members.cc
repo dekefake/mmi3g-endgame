@@ -1,4 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+class CHBVariantTableData {
+public:
+    CHBVariantTableData &operator=(CHBVariantTableData &variantTableData) __asm__("FUN_08327cc4");
+};
+
 class CHBVariantList {
 public:
     CHBVariantList &operator=(CHBVariantList &variantList) __asm__("FUN_083287dc");
@@ -17,18 +22,17 @@ public:
     int m_value2;
 };
 
-int handle(int, int) __asm__("FUN_08327c88");
+int handle(CHBVariantTableData *, CHBVariantTableData *) __asm__("FUN_08327c88");
 int handle2(CHBVariantList *, CHBVariantList *) __asm__("FUN_083287a0");
 CHBVariantColumn *at(const int *, unsigned) __asm__("FUN_08333ac8");
 void handle3(const int *) __asm__("FUN_08333cf4");
-int operatorValue(int value, int value2) __asm__("FUN_08327cc4");
 void release(CHBVariantColumnArrayData *variantColumnArrayData) __asm__("FUN_08333d24");
 
-int operatorValue(int value, int value2)
+CHBVariantTableData &CHBVariantTableData::operator=(CHBVariantTableData &variantTableData)
 {
-    if (value2 != value)
-        handle(value, value2);
-    return value;
+    if (&variantTableData != this)
+        handle(this, &variantTableData);
+    return *this;
 }
 
 CHBVariantList &CHBVariantList::operator=(CHBVariantList &variantList)

@@ -6,33 +6,27 @@ public:
     static CSGTmcWndCmdClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08d5f074");
 };
 
-class CStringList {
-public:
-    CStringList &operator=(CStringList &) __asm__("FUN_0832d5f8");
-};
-
 class CNavResult2IntListData {
 public:
+    CNavResult2IntListData &operator=(CNavResult2IntListData &navResult2IntListData) __asm__("FUN_08db3b60");
+
     int m_value;
     CHBString m_string;
 };
 
-class CNavResult2IntListData2 {
+class CSGMostSubsystemClientBaseBroker {
 public:
-    int m_value;
-    CHBString m_string;
+    static CSGMostSubsystemClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08dd3bc8");
 };
 
-class CNavResult2IntListData3 {
+class CHBSyncRoutingClientBaseBroker {
 public:
-    int m_value;
-    CStringList m_stringList;
+    static CHBSyncRoutingClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08de7b74");
 };
 
-class CNavResult2IntListData4 {
+class CHBNetBlockInformationClientBaseBroker {
 public:
-    int m_value;
-    CStringList m_stringList;
+    static CHBNetBlockInformationClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08dea1a4");
 };
 
 class CHBLoggerData {
@@ -42,13 +36,17 @@ public:
 };
 
 void createProxy() __asm__("FUN_08d5f498");
+void createProxy2() __asm__("FUN_08dd3d18");
+void createProxy3() __asm__("FUN_08de7edc");
+void createProxy4() __asm__("FUN_08dea418");
 extern const char sSGTmcWndCmd[] __asm__("s_0983bbe4");
+extern const char sSGMostSubsystem[] __asm__("s_098523c8");
+extern const char sHBSyncRouting[] __asm__("s_09858e48");
+extern const char sHBNetBlockInformation[] __asm__("s_098590f0");
 
 int handle(int, int, int, int) __asm__("FUN_0804c428");
 int hbClockTime(CHBLoggerData &) __asm__("FUN_080807f0");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
-CNavResult2IntListData &operatorValue(CNavResult2IntListData *navResult2IntListData, CNavResult2IntListData2 *navResult2IntListData2) __asm__("FUN_08db3b60");
-CNavResult2IntListData3 &operatorValue2(CNavResult2IntListData3 *navResult2IntListData3, CNavResult2IntListData4 *navResult2IntListData4) __asm__("FUN_08db4380");
 int navProcessId() __asm__("FUN_08df1770");
 
 CSGTmcWndCmdClientBaseBroker *CSGTmcWndCmdClientBaseBroker::attach(const char *text, int value)
@@ -56,18 +54,26 @@ CSGTmcWndCmdClientBaseBroker *CSGTmcWndCmdClientBaseBroker::attach(const char *t
     return (CSGTmcWndCmdClientBaseBroker *)hbGetProxyMajor(sSGTmcWndCmd, text, createProxy, value, 1);
 }
 
-CNavResult2IntListData &operatorValue(CNavResult2IntListData *navResult2IntListData, CNavResult2IntListData2 *navResult2IntListData2)
+CNavResult2IntListData &CNavResult2IntListData::operator=(CNavResult2IntListData &navResult2IntListData)
 {
-    navResult2IntListData->m_value = navResult2IntListData2->m_value;
-    navResult2IntListData->m_string = navResult2IntListData2->m_string;
-    return *navResult2IntListData;
+    m_value = navResult2IntListData.m_value;
+    m_string = navResult2IntListData.m_string;
+    return *this;
 }
 
-CNavResult2IntListData3 &operatorValue2(CNavResult2IntListData3 *navResult2IntListData3, CNavResult2IntListData4 *navResult2IntListData4)
+CSGMostSubsystemClientBaseBroker *CSGMostSubsystemClientBaseBroker::attach(const char *text, int value)
 {
-    navResult2IntListData3->m_value = navResult2IntListData4->m_value;
-    navResult2IntListData3->m_stringList = navResult2IntListData4->m_stringList;
-    return *navResult2IntListData3;
+    return (CSGMostSubsystemClientBaseBroker *)hbGetProxyMajor(sSGMostSubsystem, text, createProxy2, value, 1);
+}
+
+CHBSyncRoutingClientBaseBroker *CHBSyncRoutingClientBaseBroker::attach(const char *text, int value)
+{
+    return (CHBSyncRoutingClientBaseBroker *)hbGetProxyMajor(sHBSyncRouting, text, createProxy3, value, 1);
+}
+
+CHBNetBlockInformationClientBaseBroker *CHBNetBlockInformationClientBaseBroker::attach(const char *text, int value)
+{
+    return (CHBNetBlockInformationClientBaseBroker *)hbGetProxyMajor(sHBNetBlockInformation, text, createProxy4, value, 1);
 }
 
 int navProcessId()

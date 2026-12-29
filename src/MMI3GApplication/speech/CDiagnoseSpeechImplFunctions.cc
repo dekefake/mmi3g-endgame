@@ -87,7 +87,7 @@ int CDiagnoseSpeechImpl::storeClippingCounter(CHBStringList *stringList)
     CHBTrace trace(&traceStoreClippingCounter);
     while (result < stringList->m_value) {
         trace.info(sCDiagnoseSpeechImplStoreClippingCounter, stringList->at(result).c_str());
-        result = result + 1;
+        result++;
     }
     v13(stringList);
     return 1;

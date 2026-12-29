@@ -4,7 +4,6 @@
 
 #pragma interface
 
-class CGMapViewData;
 class CGMapWindowId;
 class IMapViewRegionListener;
 class SNavSegmentRange;
@@ -81,7 +80,7 @@ class CGMapView {
 public:
     void startPendingJob() __asm__("FUN_08d33d6c");
     void drawingFinished() __asm__("FUN_08d3ba7c");
-    void responseUpdate(CGMapWindowId *window, CGMapViewData *mapViewData) __asm__("FUN_08d33ff4");
+    void responseUpdate(CGMapWindowId *window, CSGMapWindow *mapWindow) __asm__("FUN_08d33ff4");
     void setRegionListener(IMapViewRegionListener *iMapViewRegionListener) __asm__("FUN_08d38e88");
     void responseSetVisible() __asm__("FUN_08d3bb98");
 
@@ -131,18 +130,6 @@ class CGMapObjectStateListData {
 public:
     int m_value;
     int m_value2;
-};
-
-class CGMapViewData {
-public:
-    int m_value;
-    int m_value2;
-    int m_value3;
-    int m_value4;
-    int m_value5;
-    int m_value6;
-    int m_value7;
-    int m_value8;
 };
 
 extern const CHBTraceInfo traceResponseSetVisible __asm__("d_09d0d2c4");
@@ -198,20 +185,20 @@ void CGMapViewParameters::append(int value)
     handle(&m_value, value);
 }
 
-void CGMapView::responseUpdate(CGMapWindowId *window, CGMapViewData *mapViewData)
+void CGMapView::responseUpdate(CGMapWindowId *window, CSGMapWindow *mapWindow)
 {
     CHBTrace trace(&traceResponseUpdate);
     trace.info(sWindow, window->isValid());
-    CSGMapWindow *mapWindow = &m_mapWindow;
-    mapWindow->m_value = mapViewData->m_value;
-    mapWindow->m_value2 = mapViewData->m_value2;
-    mapWindow->m_value3 = mapViewData->m_value3;
-    mapWindow->m_value4 = mapViewData->m_value4;
-    mapWindow->m_value5 = mapViewData->m_value5;
-    mapWindow->m_value6 = mapViewData->m_value6;
-    mapWindow->m_value7 = mapViewData->m_value7;
-    mapWindow->m_value8 = mapViewData->m_value8;
-    if (mapWindow->priority() == 0x7FFFFFFF)
+    CSGMapWindow *mapWindow2 = &m_mapWindow;
+    mapWindow2->m_value = mapWindow->m_value;
+    mapWindow2->m_value2 = mapWindow->m_value2;
+    mapWindow2->m_value3 = mapWindow->m_value3;
+    mapWindow2->m_value4 = mapWindow->m_value4;
+    mapWindow2->m_value5 = mapWindow->m_value5;
+    mapWindow2->m_value6 = mapWindow->m_value6;
+    mapWindow2->m_value7 = mapWindow->m_value7;
+    mapWindow2->m_value8 = mapWindow->m_value8;
+    if (mapWindow2->priority() == 0x7FFFFFFF)
         hbAssertFailed(648, sCGMapViewCpp);
     m_value2 = 1;
     startPendingJob();

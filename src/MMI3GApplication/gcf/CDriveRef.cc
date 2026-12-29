@@ -1,6 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
 
+class CDriveRefData {
+public:
+    CDriveRefData &operator=(CDriveRefData &driveRefData) __asm__("FUN_08f703a0");
+
+    CHBString m_string;
+};
+
 class CAmpBits {
 public:
     void set(int) __asm__("FUN_0809b566");
@@ -19,13 +26,11 @@ public:
     CChangeFlags m_changeFlags;
 };
 
-CHBString &operatorValue(CHBString *string, CHBString *string2) __asm__("FUN_08f703a0");
-
-CHBString &operatorValue(CHBString *string, CHBString *string2)
+CDriveRefData &CDriveRefData::operator=(CDriveRefData &driveRefData)
 {
-    if (string != string2)
-        *string = *string2;
-    return *string;
+    if (this != &driveRefData)
+        m_string = driveRefData.m_string;
+    return *this;
 }
 
 int CControlRequest::prepare()

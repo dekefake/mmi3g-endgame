@@ -30,6 +30,8 @@ public:
 
 class SDeviceData {
 public:
+    SDeviceData &operator=(SDeviceData &deviceData) __asm__("FUN_0918c5b8");
+
     int m_pad[6];
     int m_value;
 };
@@ -38,7 +40,6 @@ void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void resize2(int, int, CPIPodSortBCmpEntry *) __asm__("FUN_087c031c");
 void resize3(CMetaList *, int, CMetaItem *) __asm__("FUN_08f94268");
 void resize(int value) __asm__("FUN_087c039c");
-SDeviceData &operatorValue(SDeviceData *deviceData, SDeviceData *deviceData2) __asm__("FUN_0918c5b8");
 
 void resize(int value)
 {
@@ -52,11 +53,11 @@ void CMetaList::clear()
     resize3(this, 0, &metaItem);
 }
 
-SDeviceData &operatorValue(SDeviceData *deviceData, SDeviceData *deviceData2)
+SDeviceData &SDeviceData::operator=(SDeviceData &deviceData)
 {
-    if (deviceData2 != deviceData) {
-        copyMemory(deviceData, deviceData2, 24);
-        deviceData->m_value = deviceData2->m_value;
+    if (&deviceData != this) {
+        copyMemory(this, &deviceData, 24);
+        m_value = deviceData.m_value;
     }
-    return *deviceData;
+    return *this;
 }

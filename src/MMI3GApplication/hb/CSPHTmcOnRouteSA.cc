@@ -33,6 +33,16 @@ public:
     static CSPHIconrendererClientBaseBroker *attach(const char *text, int value) __asm__("FUN_0905ed28");
 };
 
+class CSPHTmcEngineeringClientBaseBroker {
+public:
+    static CSPHTmcEngineeringClientBaseBroker *attach(const char *text, int value) __asm__("FUN_0906d650");
+};
+
+class CDiagnoseSpeechServiceClientBaseBroker {
+public:
+    static CDiagnoseSpeechServiceClientBaseBroker *attach(const char *text, int value) __asm__("FUN_090878ac");
+};
+
 class CSPHCarClimateSA : public CDSIProxy {
 public:
     void setAllAttributeNotifications() __asm__("FUN_0909e4f4");
@@ -49,8 +59,32 @@ public:
     void setAllAttributeNotifications() __asm__("FUN_090d85b0");
 };
 
+class CSPHAMEngineeringClientBaseBroker {
+public:
+    static CSPHAMEngineeringClientBaseBroker *attach(const char *text, int value) __asm__("FUN_09129388");
+};
+
+class CSPHBtPresCtrlClientBaseBroker {
+public:
+    static CSPHBtPresCtrlClientBaseBroker *attach(const char *text, int value) __asm__("FUN_09139784");
+};
+
+class CSPHCarServiceClientBaseBroker {
+public:
+    static CSPHCarServiceClientBaseBroker *attach(const char *text, int value) __asm__("FUN_091622b8");
+};
+
 void createProxy() __asm__("FUN_0905f018");
+void createProxy2() __asm__("FUN_0906d8a0");
+void createProxy3() __asm__("FUN_09087b90");
+void createProxy4() __asm__("FUN_09129650");
+void createProxy5() __asm__("FUN_09139c3c");
+void createProxy6() __asm__("FUN_09162670");
 extern const char sSPHIconrenderer[] __asm__("d_0998b204");
+extern const char sSPHTmcEngineering[] __asm__("d_0998bebc");
+extern const char sDiagnoseSpeechService[] __asm__("d_0998ef8c");
+extern const char sSPHAMEngineering[] __asm__("d_099d1f60");
+extern const char sSPHBtPresCtrl[] __asm__("d_099d2de8");
 extern const CHBTraceInfo traceSetAllAttributeNotifications __asm__("d_09d7df5c");
 extern const CHBTraceInfo traceSetAllAsyncResponseNotifications __asm__("d_09d7df68");
 extern const CHBTraceInfo traceSetAllAttributeNotifications2 __asm__("d_09d7e9dc");
@@ -63,6 +97,7 @@ extern const char sSettingAllAttributeNotifications2[] __asm__("s_09997b34");
 extern const char sSettingAllAttributeNotifications3[] __asm__("s_0999af94");
 extern const char sSettingAllAsyncResponseNotifications2[] __asm__("s_099b233c");
 extern const char sSettingAllAttributeNotifications4[] __asm__("s_099b236c");
+extern const char sSPHCarService[] __asm__("s_099d4be8");
 
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 
@@ -84,6 +119,16 @@ void CSPHTmcOnRouteSA::setAllAttributeNotifications()
 CSPHIconrendererClientBaseBroker *CSPHIconrendererClientBaseBroker::attach(const char *text, int value)
 {
     return (CSPHIconrendererClientBaseBroker *)hbGetProxyMajor(sSPHIconrenderer, text, createProxy, value, 1);
+}
+
+CSPHTmcEngineeringClientBaseBroker *CSPHTmcEngineeringClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHTmcEngineeringClientBaseBroker *)hbGetProxyMajor(sSPHTmcEngineering, text, createProxy2, value, 1);
+}
+
+CDiagnoseSpeechServiceClientBaseBroker *CDiagnoseSpeechServiceClientBaseBroker::attach(const char *text, int value)
+{
+    return (CDiagnoseSpeechServiceClientBaseBroker *)hbGetProxyMajor(sDiagnoseSpeechService, text, createProxy3, value, 1);
 }
 
 void CSPHCarClimateSA::setAllAttributeNotifications()
@@ -291,4 +336,19 @@ void CSPHNavigationSA::setAllAttributeNotifications()
     v12(0xC0000038);
     v12(0xC0000039);
     v12(0xC000003A);
+}
+
+CSPHAMEngineeringClientBaseBroker *CSPHAMEngineeringClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHAMEngineeringClientBaseBroker *)hbGetProxyMajor(sSPHAMEngineering, text, createProxy4, value, 1);
+}
+
+CSPHBtPresCtrlClientBaseBroker *CSPHBtPresCtrlClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHBtPresCtrlClientBaseBroker *)hbGetProxyMajor(sSPHBtPresCtrl, text, createProxy5, value, 1);
+}
+
+CSPHCarServiceClientBaseBroker *CSPHCarServiceClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHCarServiceClientBaseBroker *)hbGetProxyMajor(sSPHCarService, text, createProxy6, value, 1);
 }

@@ -11,8 +11,9 @@ public:
 
 class CSPHSwdlSelectionCOMProxy {
 public:
-    void send() __asm__("FUN_086b9560");
-    void send2() __asm__("FUN_086b95d8");
+    void send(CHBString *string) __asm__("FUN_086b8f0c");
+    void send2() __asm__("FUN_086b9560");
+    void send3() __asm__("FUN_086b95d8");
 
     int m_pad[7];
     CCOMPeer m_comPeer;
@@ -32,11 +33,11 @@ public:
     int m_pad;
 };
 
-class CCOMStream {
+class CHBOutputStream {
 public:
 };
 
-class CHBOutputStream : public CCOMStream {
+class CCOMStream : public CHBOutputStream {
 public:
     int m_pad[10];
 };
@@ -44,15 +45,15 @@ public:
 CHBOutputStream &operator<<(CHBOutputStream &, CHBString &) __asm__("FUN_08077954");
 CCOMStream &operator<<(CCOMStream &, const int &) __asm__("FUN_086b6e76");
 
-void CSPHSwdlSelectionCOMProxy::send()
+void CSPHSwdlSelectionCOMProxy::send(CHBString *string)
 {
     CCOMConnection *connection2 = m_comPeer.connection();
     if (connection2) {
         CASWDLCheckedSocketStream swdlCheckedSocketStream(connection2, 0);
-        CHBOutputStream outputStream;
-        outputStream << m_string;
-        int value = 0x8000000F;
-        outputStream << value;
+        CCOMStream comStream;
+        comStream << m_string;
+        int value = 0x80000009;
+        comStream << value << *string;
         swdlCheckedSocketStream.send(0);
     }
 }
@@ -62,10 +63,23 @@ void CSPHSwdlSelectionCOMProxy::send2()
     CCOMConnection *connection2 = m_comPeer.connection();
     if (connection2) {
         CASWDLCheckedSocketStream swdlCheckedSocketStream(connection2, 0);
-        CHBOutputStream outputStream;
-        outputStream << m_string;
+        CCOMStream comStream;
+        comStream << m_string;
+        int value = 0x8000000F;
+        comStream << value;
+        swdlCheckedSocketStream.send(0);
+    }
+}
+
+void CSPHSwdlSelectionCOMProxy::send3()
+{
+    CCOMConnection *connection2 = m_comPeer.connection();
+    if (connection2) {
+        CASWDLCheckedSocketStream swdlCheckedSocketStream(connection2, 0);
+        CCOMStream comStream;
+        comStream << m_string;
         int value = 0x80000010;
-        outputStream << value;
+        comStream << value;
         swdlCheckedSocketStream.send(0);
     }
 }

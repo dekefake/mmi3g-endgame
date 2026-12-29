@@ -99,6 +99,14 @@ public:
     void trigger(const int &) __asm__("FUN_08406288");
 };
 
+class CGMmePlaybackImplData {
+public:
+    CGMmePlaybackImplData &operator=(CGMmePlaybackImplData &mmePlaybackImplData) __asm__("FUN_083fba10");
+
+    int m_value;
+    int m_value2;
+};
+
 class CGMmeDevCtrlData {
 public:
     CGMmeDevCtrl *m_mmeDevCtrl;
@@ -110,24 +118,12 @@ public:
     int m_pad[3];
 };
 
-class CGMmePlaybackImplData {
+class CGMmePlaybackImplData2 {
 public:
     int m_pad[7];
     CGMmePlaybackMainFSM m_mmePlaybackMainFSM;
     int m_pad2[89];
     CGMmePlaybackSkipFSM m_mmePlaybackSkipFSM;
-};
-
-class CGMmePlaybackImplData2 {
-public:
-    int m_value;
-    int m_value2;
-};
-
-class CGMmePlaybackImplData3 {
-public:
-    int m_value;
-    int m_value2;
 };
 
 void callback() __asm__("FUN_083d4350");
@@ -158,8 +154,7 @@ void handle3(CGMmeRipImplData *) __asm__("FUN_083e80a0");
 int assign(const int *, const int *) __asm__("FUN_083f1138");
 CHBDmsSqlClient *dmsSqlClient(CHBString &) __asm__("FUN_08f5b488");
 const char *readyStateName(int) __asm__("FUN_08f75968");
-void trigger(CGMmePlaybackImplData *mmePlaybackImplData, int value) __asm__("FUN_083f6808");
-CGMmePlaybackImplData2 &operatorValue(CGMmePlaybackImplData2 *mmePlaybackImplData2, CGMmePlaybackImplData3 *mmePlaybackImplData3) __asm__("FUN_083fba10");
+void trigger(CGMmePlaybackImplData2 *mmePlaybackImplData2, int value) __asm__("FUN_083f6808");
 
 void CGMmeDevCtrl::stopPolling()
 {
@@ -255,15 +250,15 @@ void CBrowseResponder::currentBrowseIdInvalid()
     sendError(0xC0000001);
 }
 
-void trigger(CGMmePlaybackImplData *mmePlaybackImplData, int value)
+void trigger(CGMmePlaybackImplData2 *mmePlaybackImplData2, int value)
 {
-    mmePlaybackImplData->m_mmePlaybackSkipFSM.abort();
-    mmePlaybackImplData->m_mmePlaybackMainFSM.trigger(value);
+    mmePlaybackImplData2->m_mmePlaybackSkipFSM.abort();
+    mmePlaybackImplData2->m_mmePlaybackMainFSM.trigger(value);
 }
 
-CGMmePlaybackImplData2 &operatorValue(CGMmePlaybackImplData2 *mmePlaybackImplData2, CGMmePlaybackImplData3 *mmePlaybackImplData3)
+CGMmePlaybackImplData &CGMmePlaybackImplData::operator=(CGMmePlaybackImplData &mmePlaybackImplData)
 {
-    mmePlaybackImplData2->m_value = mmePlaybackImplData3->m_value;
-    assign(&mmePlaybackImplData2->m_value2, &mmePlaybackImplData3->m_value2);
-    return *mmePlaybackImplData2;
+    m_value = mmePlaybackImplData.m_value;
+    assign(&m_value2, &mmePlaybackImplData.m_value2);
+    return *this;
 }

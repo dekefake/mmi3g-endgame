@@ -92,6 +92,14 @@ public:
     int getIndexOfLocationWhichHasNoCountryTranslated(CRoute &route, signed char &index) __asm__("FUN_08586940");
 };
 
+class CatalogFieldNData {
+public:
+    CatalogFieldNData &operator=(CatalogFieldNData &catalogFieldNData) __asm__("FUN_085907dc");
+
+    int m_value;
+    CHBString m_string;
+};
+
 class CHBTraceCommand {
 public:
     void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
@@ -127,18 +135,6 @@ class CTPNavPersistencyVectorData {
 public:
     int m_pad[6];
     int m_value;
-};
-
-class CatalogFieldNData {
-public:
-    int m_value;
-    CHBString m_string;
-};
-
-class CatalogFieldNData2 {
-public:
-    int m_value;
-    CHBString m_string;
 };
 
 class CGMapJVSymbolData {
@@ -187,7 +183,6 @@ void handle5(CPRouteTreeClientData2 *) __asm__("FUN_0856d68a");
 void handle2(CMapViewerApp *, const int &) __asm__("FUN_08dcaad8");
 void handle(CPRouteTreeClientData *routeTreeClientData, int value) __asm__("FUN_0856c790");
 void update(CTPNavPersistencyVectorData *tpNavPersistencyVectorData) __asm__("FUN_0856e7c4");
-CatalogFieldNData &operatorValue(CatalogFieldNData *catalogFieldNData, CatalogFieldNData2 *catalogFieldNData2) __asm__("FUN_085907dc");
 int start() __asm__("FUN_085944dc");
 
 CNavPosition &CNavPosition::operator=(CNavPosition &navPosition)
@@ -288,11 +283,11 @@ int CSPHNavPersistentRouteCtrl::getIndexOfLocationWhichHasNoCountryTranslated(CR
     return found;
 }
 
-CatalogFieldNData &operatorValue(CatalogFieldNData *catalogFieldNData, CatalogFieldNData2 *catalogFieldNData2)
+CatalogFieldNData &CatalogFieldNData::operator=(CatalogFieldNData &catalogFieldNData)
 {
-    catalogFieldNData->m_value = catalogFieldNData2->m_value;
-    catalogFieldNData->m_string = catalogFieldNData2->m_string;
-    return *catalogFieldNData;
+    m_value = catalogFieldNData.m_value;
+    m_string = catalogFieldNData.m_string;
+    return *this;
 }
 
 int start()

@@ -13,6 +13,9 @@ public:
 extern const CHBTraceInfo traceConversion __asm__("d_09d78128");
 extern const char sNTVHI01ConversionConvertSGTVKeyPanelStatusToMOTV[] __asm__("s_09951260");
 extern const char sNTVHI01ConversionConvertSGTVPresetFBlockToMOTVPr[] __asm__("s_09951628");
+extern const char sNTVHI01ConversionConvertMOTVPresetFBlockToSGTVPr[] __asm__("s_0995169c");
+
+int convertMOTVPresetFBlockToSGTVPresetFBlock(const unsigned char &presetKeyPanelFBlock) __asm__("FUN_08facd9c");
 
 int CNTVHI01Conversion::conversion()
 {
@@ -40,6 +43,25 @@ int CNTVHI01Conversion::conversion2()
             CHBTrace trace(&traceConversion);
             trace.info(sNTVHI01ConversionConvertSGTVPresetFBlockToMOTVPr, m_value);
         }
+    }
+    return result;
+}
+
+int convertMOTVPresetFBlockToSGTVPresetFBlock(const unsigned char &presetKeyPanelFBlock)
+{
+    int result = 255;
+    unsigned char result2 = presetKeyPanelFBlock;
+    switch (result2) {
+    case 0:
+        result = 0;
+        break;
+    case 1:
+        result = 1;
+        break;
+    default:
+        CHBTrace trace(&traceConversion);
+        trace.info(sNTVHI01ConversionConvertMOTVPresetFBlockToSGTVPr, presetKeyPanelFBlock);
+        break;
     }
     return result;
 }

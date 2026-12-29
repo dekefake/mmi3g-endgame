@@ -37,7 +37,7 @@ unsigned char CDisplayContext::contains(DisplayableID &displayableID)
                 result2 = 1;
                 break;
             }
-            result = result + 1;
+            result++;
         } while (result < m_value);
     }
     return result2;

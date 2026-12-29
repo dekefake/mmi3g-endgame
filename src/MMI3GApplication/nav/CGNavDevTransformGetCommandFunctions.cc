@@ -56,6 +56,14 @@ public:
     CNavExLogicalDevice *m_navExLogicalDevice;
 };
 
+class CGSNavCtrlData {
+public:
+    CGSNavCtrlData &operator=(CGSNavCtrlData &gsNavCtrlData) __asm__("FUN_08dbe694");
+
+    int m_value;
+    CHBString m_string;
+};
+
 class CStringList {
 public:
     CStringList &operator=(CStringList &) __asm__("FUN_0832d5f8");
@@ -110,6 +118,11 @@ public:
     static CSGMapAppClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08dca7e0");
 };
 
+class CSGRouteTreeExtensionProxy {
+public:
+    static CSGRouteTreeExtensionProxy *attach(const char *text, int value) __asm__("FUN_08dd27bc");
+};
+
 class CHBTimer {
 public:
     void start(int, int) __asm__("FUN_08094afc");
@@ -152,18 +165,6 @@ public:
     virtual void v4(int);
 };
 
-class CGSNavCtrlData {
-public:
-    int m_value;
-    CHBString m_string;
-};
-
-class CGSNavCtrlData2 {
-public:
-    int m_value;
-    CHBString m_string;
-};
-
 class CGSNavStreetLocationData {
 public:
     int m_pad[22];
@@ -173,6 +174,7 @@ public:
 };
 
 void createProxy() __asm__("FUN_08dcb714");
+void createProxy2() __asm__("FUN_08dd2d10");
 extern const CHBTraceInfo traceCGNavDevTransformGetCommand __asm__("d_09d0f8fc");
 extern const CHBTraceInfo traceOut __asm__("d_09d0f9e8");
 extern const CHBTraceInfo traceSPOut __asm__("d_09d0fa60");
@@ -186,6 +188,7 @@ extern const char sIncomplete[] __asm__("s_09851324");
 extern const char sOnCurrentCarPosGet[] __asm__("s_09851330");
 extern const char sOnLocationClear[] __asm__("s_098513a4");
 extern const char sSGMapApp[] __asm__("s_09851968");
+extern const char sSGRouteTreeExtension[] __asm__("s_098521dc");
 extern const char sCHBMOSTDiagnosticsReportNormalShutdown[] __asm__("s_098532c8");
 extern const char sCHBMOSTDiagnosticsReportRingBreakDiagInfoInfo0x[] __asm__("s_0985338c");
 
@@ -193,7 +196,6 @@ void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__(
 int handle2(int) __asm__("FUN_08dad354");
 int lastIndexOf(CSGNavMessageHandlerCNavDestinationImportList *, CNavDestinationImportSGNavMessageHandler *) __asm__("FUN_08dc3800");
 void handle(int, CGSNavDialogueBusyCommandListener *gsNavDialogueBusyCommandListener, int value) __asm__("FUN_08daee64");
-CGSNavCtrlData &operatorValue(CGSNavCtrlData *gsNavCtrlData, CGSNavCtrlData2 *gsNavCtrlData2) __asm__("FUN_08dbe694");
 void connectFiles(CGSNavStreetLocationData *gsNavStreetLocationData, int &value, CStringList &stringList) __asm__("FUN_08dc0afc");
 
 int CGNavDevTransformGetCommand::controller(CGNavDevTransformGetCommandData *navDevTransformGetCommandData)
@@ -222,11 +224,11 @@ void handle(int, CGSNavDialogueBusyCommandListener *gsNavDialogueBusyCommandList
         gsNavDialogueBusyCommandListener->v4(handle2(value));
 }
 
-CGSNavCtrlData &operatorValue(CGSNavCtrlData *gsNavCtrlData, CGSNavCtrlData2 *gsNavCtrlData2)
+CGSNavCtrlData &CGSNavCtrlData::operator=(CGSNavCtrlData &gsNavCtrlData)
 {
-    gsNavCtrlData->m_value = gsNavCtrlData2->m_value;
-    gsNavCtrlData->m_string = gsNavCtrlData2->m_string;
-    return *gsNavCtrlData;
+    m_value = gsNavCtrlData.m_value;
+    m_string = gsNavCtrlData.m_string;
+    return *this;
 }
 
 void connectFiles(CGSNavStreetLocationData *gsNavStreetLocationData, int &value, CStringList &stringList)
@@ -265,6 +267,11 @@ void CGSNavCurrentLD::onLocationClear()
 CSGMapAppClientBaseBroker *CSGMapAppClientBaseBroker::attach(const char *text, int value)
 {
     return (CSGMapAppClientBaseBroker *)hbGetProxyMajor(sSGMapApp, text, createProxy, value, 1);
+}
+
+CSGRouteTreeExtensionProxy *CSGRouteTreeExtensionProxy::attach(const char *text, int value)
+{
+    return (CSGRouteTreeExtensionProxy *)hbGetProxyMajor(sSGRouteTreeExtension, text, createProxy2, value, 1);
 }
 
 void CHBMOSTDiagnostics::reportNetBlockShutdown()

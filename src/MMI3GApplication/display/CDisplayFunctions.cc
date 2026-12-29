@@ -2,7 +2,6 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CDisplayC1ERi=0x085ef8f0 _ZN8CDisplayD1Ev=0x085ef9c0 */
 #include "CHBTrace.h"
 
-class CDisplayData;
 class DisplayableID;
 
 class CDisplay {
@@ -10,7 +9,7 @@ public:
     CDisplay(int &value);
     ~CDisplay();
     void update() __asm__("FUN_085ef8b8");
-    void set(CDisplayData *displayData) __asm__("FUN_085ef92c");
+    void set(CDisplay *display) __asm__("FUN_085ef92c");
     CDisplay *assignment(CDisplay *display) __asm__("FUN_085ef96c");
     int getID() __asm__("FUN_085ef9f8");
     void setBrightnessOffset(const int &value) __asm__("FUN_085efb1c");
@@ -29,15 +28,6 @@ public:
 class DisplayableID {
 public:
     int m_value;
-};
-
-class CDisplayData {
-public:
-    int m_value;
-    int m_value2;
-    int m_value3;
-    int m_value4;
-    int m_value5;
 };
 
 extern const CHBTraceInfo traceGetOverrideDisplayableID __asm__("d_09ce2670");
@@ -71,13 +61,13 @@ CDisplay::CDisplay(int &value)
     CHBTrace trace(&traceCtor);
 }
 
-void CDisplay::set(CDisplayData *displayData)
+void CDisplay::set(CDisplay *display)
 {
-    m_value = displayData->m_value;
-    m_value2 = displayData->m_value2;
-    m_value3 = displayData->m_value3;
-    m_value4 = displayData->m_value4;
-    m_value5 = displayData->m_value5;
+    m_value = display->m_value;
+    m_value2 = display->m_value2;
+    m_value3 = display->m_value3;
+    m_value4 = display->m_value4;
+    m_value5 = display->m_value5;
     CHBTrace trace(&traceCtor);
 }
 

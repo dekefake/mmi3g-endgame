@@ -278,11 +278,8 @@ int dump()
 
 void CGMapNamingTileCollection::clear()
 {
-    unsigned short result = 0;
-    while ((unsigned)m_value > (unsigned)result) {
-        remove(result);
-        result = result + 1;
-    }
+    for (unsigned short i = 0; (unsigned)m_value > (unsigned)i; i++)
+        remove(i);
     m_value = 0;
 }
 

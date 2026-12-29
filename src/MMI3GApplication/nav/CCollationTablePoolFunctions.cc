@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CGuidanceLockC1Ev=0x082c1e3c _ZN12CVisitorBaseD2Ev=0x08d85de0 _ZN8CVisitorD0Ev=0x08d85ec8 _ZTV13CGuidanceLock=0x094673b8 _ZTV8CVisitor=0x09845420 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CVisitorBaseD2Ev=0x08d85de0 _ZN8CVisitorD0Ev=0x08d85ec8 _ZTV8CVisitor=0x09845420 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -11,14 +11,6 @@ class CNavExDeviceMapRouteDisplayData;
 class SHouseCorner {
 public:
     void set(int value, int value2) __asm__("FUN_0827c3b8");
-};
-
-class CGuidanceLock {
-public:
-    CGuidanceLock();
-    virtual void v0();
-
-    int m_value;
 };
 
 class CPNavClient {
@@ -84,6 +76,12 @@ public:
     CMostProperty m_mostProperty;
 };
 
+class CGuidanceLockData {
+public:
+    int m_pad;
+    int m_value;
+};
+
 class CPNavClientListener {
 public:
     virtual void v0();
@@ -107,9 +105,8 @@ extern const char sMapPresCtrlNavUpdateNav[] __asm__("s_09561c14");
 extern const char sCHBNetworkMasterShadowSendFBlockIDsStatusSending[] __asm__("s_09853f94");
 extern const char sCNavExDeviceMapRouteDisplayResponseMRDSegmentCha[] __asm__("s_09864220");
 
-void handle4(SHouseCorner *, int, int, int, int) __asm__("FUN_0827c384");
-void handle6(const int *, const int &) __asm__("FUN_082c1cdc");
-void handle5(const int *) __asm__("FUN_082c1e18");
+void handle5(SHouseCorner *, int, int, int, int) __asm__("FUN_0827c384");
+int handle6(CGuidanceLockData *) __asm__("FUN_082c1ccc");
 CPNavClientListener *handle8(CPNavClientData *) __asm__("FUN_0856a55c");
 void handle7(CPNavClientData *, int, int) __asm__("FUN_0856d65e");
 void handle9(CPNavClientData *) __asm__("FUN_0856d68a");
@@ -118,22 +115,23 @@ void handle11() __asm__("FUN_08e46fa0");
 void handle12() __asm__("FUN_08e48040");
 void handle13() __asm__("FUN_08e49e10");
 int latinCompareExpanded3(int, const char *, const char *, int, const int &, int) __asm__("FUN_08e7f224");
-void handle(int, int value, int value2) __asm__("FUN_08e46fe8");
-void handle2(int, int value, int value2) __asm__("FUN_08e48088");
-void handle3(int, int value, int value2) __asm__("FUN_08e49e58");
+void handle(CGuidanceLockData *guidanceLockData, const int &value) __asm__("FUN_082c1cdc");
+void handle2(int, int value, int value2) __asm__("FUN_08e46fe8");
+void handle3(int, int value, int value2) __asm__("FUN_08e48088");
+void handle4(int, int value, int value2) __asm__("FUN_08e49e58");
 int latinCompareExpanded(int value, const char *text, const char *text2, int value2, const int &value3) __asm__("FUN_08e7f3c4");
 int latinCompareExpanded2(int value, const char *text, const char *text2, int value2, const int &value3) __asm__("FUN_08e7f3e4");
 
 void SHouseCorner::set(int value, int value2)
 {
-    handle4(this, value, value2, 0, 0);
+    handle5(this, value, value2, 0, 0);
 }
 
-CGuidanceLock::CGuidanceLock()
+void handle(CGuidanceLockData *guidanceLockData, const int &value)
 {
-    handle5(&m_value);
-    int value = 0;
-    handle6(&m_value, value);
+    int *result = &guidanceLockData->m_value;
+    for (unsigned i = 0; i < handle6(guidanceLockData); i++)
+        *result++ = value;
 }
 
 void CPNavClient::notify(int updateNav)
@@ -179,7 +177,7 @@ void CNavExDeviceMapRouteDisplay::responseMRD_SegmentChanged(CHBLogdevStream &lo
         trace.info(sCNavExDeviceMapRouteDisplayResponseMRDSegmentCha);
 }
 
-void handle(int, int value, int value2)
+void handle2(int, int value, int value2)
 {
     if (value == 1) {
         if (!value2)
@@ -187,7 +185,7 @@ void handle(int, int value, int value2)
     }
 }
 
-void handle2(int, int value, int value2)
+void handle3(int, int value, int value2)
 {
     if (value == 1) {
         if (!value2)
@@ -195,7 +193,7 @@ void handle2(int, int value, int value2)
     }
 }
 
-void handle3(int, int value, int value2)
+void handle4(int, int value, int value2)
 {
     if (value == 1) {
         if (!value2)

@@ -12,6 +12,14 @@ public:
     void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
 };
 
+class CDisplayManagementDevCtrlData {
+public:
+    CDisplayManagementDevCtrlData &operator=(CDisplayManagementDevCtrlData &displayManagementDevCtrlData) __asm__("FUN_085ec5a0");
+
+    int m_value;
+    int m_value2;
+};
+
 class CHBWorkerThread {
 public:
     CHBWorkerThread();
@@ -34,18 +42,6 @@ public:
     static CSGDisplayManagementClientBaseBroker *attach(const char *text, int value) __asm__("FUN_085f5418");
 };
 
-class CDisplayManagementDevCtrlData {
-public:
-    int m_value;
-    int m_value2;
-};
-
-class CDisplayManagementDevCtrlData2 {
-public:
-    int m_value;
-    int m_value2;
-};
-
 class CDisplayManagementDevCtrlCallback {
 public:
     static int setDebugParameters() __asm__("FUN_085e7180");
@@ -63,7 +59,6 @@ extern const char sSGDisplayManagement[] __asm__("s_0959a56c");
 
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 int assign(const int *, const int *) __asm__("FUN_085ec560");
-CDisplayManagementDevCtrlData &operatorValue(CDisplayManagementDevCtrlData *displayManagementDevCtrlData, CDisplayManagementDevCtrlData2 *displayManagementDevCtrlData2) __asm__("FUN_085ec5a0");
 
 int CDisplayManagementDevCtrlCallback::setDebugParameters()
 {
@@ -72,11 +67,11 @@ int CDisplayManagementDevCtrlCallback::setDebugParameters()
     return 0;
 }
 
-CDisplayManagementDevCtrlData &operatorValue(CDisplayManagementDevCtrlData *displayManagementDevCtrlData, CDisplayManagementDevCtrlData2 *displayManagementDevCtrlData2)
+CDisplayManagementDevCtrlData &CDisplayManagementDevCtrlData::operator=(CDisplayManagementDevCtrlData &displayManagementDevCtrlData)
 {
-    displayManagementDevCtrlData->m_value = displayManagementDevCtrlData2->m_value;
-    assign(&displayManagementDevCtrlData->m_value2, &displayManagementDevCtrlData2->m_value2);
-    return *displayManagementDevCtrlData;
+    m_value = displayManagementDevCtrlData.m_value;
+    assign(&m_value2, &displayManagementDevCtrlData.m_value2);
+    return *this;
 }
 
 CScreenshotThread::CScreenshotThread()

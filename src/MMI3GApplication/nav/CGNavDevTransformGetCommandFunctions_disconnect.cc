@@ -21,15 +21,6 @@ public:
     int m_pad[8];
 };
 
-class CSGRouteTreeExtensionProxy {
-public:
-    static CSGRouteTreeExtensionProxy *attach(const char *text, int value) __asm__("FUN_08dd27bc");
-};
-
-void createProxy() __asm__("FUN_08dd2d10");
-extern const char sSGRouteTreeExtension[] __asm__("s_098521dc");
-
-void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 int lastIndexOf(CSGNavMessageHandlerCNavRouteClientList *, CNavRouteClientSGNavMessageHandler *) __asm__("FUN_08dc7870");
 
 void CGSNavCurrentLDAppEvents::disconnect(unsigned value)
@@ -38,9 +29,4 @@ void CGSNavCurrentLDAppEvents::disconnect(unsigned value)
     int lastIndexOf2 = lastIndexOf(&m_navMessageHandlerCNavRouteClientList, &navRouteClientSGNavMessageHandler);
     if (lastIndexOf2 != -1)
         m_navMessageHandlerCNavRouteClientList.remove(lastIndexOf2, lastIndexOf2);
-}
-
-CSGRouteTreeExtensionProxy *CSGRouteTreeExtensionProxy::attach(const char *text, int value)
-{
-    return (CSGRouteTreeExtensionProxy *)hbGetProxyMajor(sSGRouteTreeExtension, text, createProxy, value, 1);
 }

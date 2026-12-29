@@ -55,7 +55,7 @@ int CGMapPoiLayer::setObjectStates(CGMapObjectStateList &mapObjectStateList)
                     }
                 }
             }
-            result = result + 1;
+            result++;
         } while (result < mapObjectStateList.m_value);
     }
     return result2;

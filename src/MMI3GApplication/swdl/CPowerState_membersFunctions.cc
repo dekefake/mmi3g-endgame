@@ -13,7 +13,8 @@ public:
 
 class CSPHSwdlDeviceInfoCOMProxy {
 public:
-    void send(CPersistenceIntArray *persistenceIntArray, CCOMByteList *comByteList) __asm__("FUN_086bc7e4");
+    void send(CHBString *string, CHBString *string2) __asm__("FUN_086bc46c");
+    void send2(CPersistenceIntArray *persistenceIntArray, CCOMByteList *comByteList) __asm__("FUN_086bc7e4");
 
     int m_pad[7];
     CCOMPeer m_comPeer;
@@ -33,11 +34,11 @@ public:
     int m_pad;
 };
 
-class CCOMStream {
+class CHBOutputStream {
 public:
 };
 
-class CHBOutputStream : public CCOMStream {
+class CCOMStream : public CHBOutputStream {
 public:
     int m_pad[10];
 };
@@ -75,18 +76,31 @@ public:
 CHBOutputStream &operator<<(CHBOutputStream &, CHBString &) __asm__("FUN_08077954");
 CCOMStream &operator<<(CCOMStream &, const int &) __asm__("FUN_086bb16e");
 
-void CSPHSwdlDeviceInfoCOMProxy::send(CPersistenceIntArray *persistenceIntArray, CCOMByteList *comByteList)
+void CSPHSwdlDeviceInfoCOMProxy::send(CHBString *string, CHBString *string2)
 {
     CCOMConnection *connection2 = m_comPeer.connection();
     if (connection2) {
         CASWDLCheckedSocketStream swdlCheckedSocketStream(connection2, 0);
-        CHBOutputStream outputStream;
-        outputStream << m_string;
+        CCOMStream comStream;
+        comStream << m_string;
+        int value = 0x8000000B;
+        comStream << value << *string << *string2;
+        swdlCheckedSocketStream.send(0);
+    }
+}
+
+void CSPHSwdlDeviceInfoCOMProxy::send2(CPersistenceIntArray *persistenceIntArray, CCOMByteList *comByteList)
+{
+    CCOMConnection *connection2 = m_comPeer.connection();
+    if (connection2) {
+        CASWDLCheckedSocketStream swdlCheckedSocketStream(connection2, 0);
+        CCOMStream comStream;
+        comStream << m_string;
         int value = 0x8000000A;
-        CCOMStream *comStream = &(outputStream << value);
+        CCOMStream *comStream2 = &(comStream << value);
         {
             CPersistenceIntArray persistenceIntArray2(*persistenceIntArray);
-            CCOMStream *write2 = &persistenceIntArray2.write(*comStream);
+            CCOMStream *write2 = &persistenceIntArray2.write(*comStream2);
             CCOMByteList comByteList2(*comByteList);
             comByteList2.write(*write2);
         }

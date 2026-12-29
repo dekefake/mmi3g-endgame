@@ -85,6 +85,21 @@ public:
     static CSPHSwdlDeviceInfoClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08720c2c");
 };
 
+class CSPHSwdlLoggingClientBaseBroker {
+public:
+    static CSPHSwdlLoggingClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08723b74");
+};
+
+class CSPHSwdlProgressClientBaseBroker {
+public:
+    static CSPHSwdlProgressClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08726998");
+};
+
+class CSPHSwdlSelectionClientBaseBroker {
+public:
+    static CSPHSwdlSelectionClientBaseBroker *attach(const char *text, int value) __asm__("FUN_0872bab4");
+};
+
 class CAmpBits {
 public:
     void set(int) __asm__("FUN_0809b566");
@@ -110,6 +125,9 @@ public:
 
 void runImageJob() __asm__("FUN_086dc1dc");
 void createProxy() __asm__("FUN_08721534");
+void createProxy2() __asm__("FUN_08724168");
+void createProxy3() __asm__("FUN_08726de4");
+void createProxy4() __asm__("FUN_0872c718");
 extern const CHBTraceInfo traceGetDisplaySelection __asm__("d_09ce5640");
 extern const CHBTraceInfo traceGenerateCriticalUnlock __asm__("d_09ce56d0");
 extern CSwdlMutex g_swdlMutex __asm__("d_09cf5908");
@@ -117,6 +135,9 @@ extern const char sDUInconsistentData[] __asm__("s_095cb574");
 extern const char sDUUsingDisplay[] __asm__("s_095cb58c");
 extern const char sGenerateCriticalUnlock[] __asm__("s_095cbc74");
 extern const char sSPHSwdlDeviceInfo[] __asm__("s_095d8ab4");
+extern const char sSPHSwdlLogging[] __asm__("s_095d8e10");
+extern const char sSPHSwdlProgress[] __asm__("s_095d9100");
+extern const char sSPHSwdlSelection[] __asm__("s_095d95ac");
 
 short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
@@ -183,6 +204,21 @@ void CMemoryRanges::clear()
 CSPHSwdlDeviceInfoClientBaseBroker *CSPHSwdlDeviceInfoClientBaseBroker::attach(const char *text, int value)
 {
     return (CSPHSwdlDeviceInfoClientBaseBroker *)hbGetProxyMajor(sSPHSwdlDeviceInfo, text, createProxy, value, 1);
+}
+
+CSPHSwdlLoggingClientBaseBroker *CSPHSwdlLoggingClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHSwdlLoggingClientBaseBroker *)hbGetProxyMajor(sSPHSwdlLogging, text, createProxy2, value, 1);
+}
+
+CSPHSwdlProgressClientBaseBroker *CSPHSwdlProgressClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHSwdlProgressClientBaseBroker *)hbGetProxyMajor(sSPHSwdlProgress, text, createProxy3, value, 1);
+}
+
+CSPHSwdlSelectionClientBaseBroker *CSPHSwdlSelectionClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSPHSwdlSelectionClientBaseBroker *)hbGetProxyMajor(sSPHSwdlSelection, text, createProxy4, value, 1);
 }
 
 int CRBLogApplicationRequest::prepare()

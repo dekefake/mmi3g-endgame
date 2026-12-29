@@ -12,6 +12,16 @@ public:
     unsigned short start(const char *text) __asm__("FUN_0839b3ac");
 };
 
+class CBrowserConnectionListData {
+public:
+    CBrowserConnectionListData &operator=(CBrowserConnectionListData &browserConnectionListData) __asm__("FUN_0839e754");
+
+    int m_value;
+    CHBString m_string;
+    int m_value2;
+    int m_value3;
+};
+
 class CHBEZPlusNetConnectJobBase {
 public:
     virtual ~CHBEZPlusNetConnectJobBase();
@@ -63,22 +73,6 @@ public:
     CBrowserDrawEventFSM m_browserDrawEventFSM;
 };
 
-class CBrowserConnectionListData {
-public:
-    int m_value;
-    CHBString m_string;
-    int m_value2;
-    int m_value3;
-};
-
-class CBrowserConnectionListData2 {
-public:
-    int m_value;
-    CHBString m_string;
-    int m_value2;
-    int m_value3;
-};
-
 class CHBEZUIObserverData {
 public:
     int m_value;
@@ -112,7 +106,6 @@ int handle2(int, int) __asm__("FUN_08049884");
 int close(int) __asm__("FUN_0804d12c");
 unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void handle(int, int) __asm__("FUN_08f64910");
-CBrowserConnectionListData &operatorValue(CBrowserConnectionListData *browserConnectionListData, CBrowserConnectionListData2 *browserConnectionListData2) __asm__("FUN_0839e754");
 
 unsigned short CBrowserWorkerContext::start(const char *text)
 {
@@ -120,13 +113,13 @@ unsigned short CBrowserWorkerContext::start(const char *text)
     return createThread(runBrowserThread, &browserWorkerContext, text);
 }
 
-CBrowserConnectionListData &operatorValue(CBrowserConnectionListData *browserConnectionListData, CBrowserConnectionListData2 *browserConnectionListData2)
+CBrowserConnectionListData &CBrowserConnectionListData::operator=(CBrowserConnectionListData &browserConnectionListData)
 {
-    browserConnectionListData->m_value = browserConnectionListData2->m_value;
-    browserConnectionListData->m_string = browserConnectionListData2->m_string;
-    browserConnectionListData->m_value2 = browserConnectionListData2->m_value2;
-    browserConnectionListData->m_value3 = browserConnectionListData2->m_value3;
-    return *browserConnectionListData;
+    m_value = browserConnectionListData.m_value;
+    m_string = browserConnectionListData.m_string;
+    m_value2 = browserConnectionListData.m_value2;
+    m_value3 = browserConnectionListData.m_value3;
+    return *this;
 }
 
 CHBEZPlusNetConnectJob::~CHBEZPlusNetConnectJob()

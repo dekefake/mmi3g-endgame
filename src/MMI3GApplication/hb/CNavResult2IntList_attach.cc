@@ -1,15 +1,20 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CSGMostSubsystemClientBaseBroker {
+class CStringList {
 public:
-    static CSGMostSubsystemClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08dd3bc8");
+    CStringList &operator=(CStringList &) __asm__("FUN_0832d5f8");
 };
 
-void createProxy() __asm__("FUN_08dd3d18");
-extern const char sSGMostSubsystem[] __asm__("s_098523c8");
+class CNavResult2IntListData {
+public:
+    CNavResult2IntListData &operator=(CNavResult2IntListData &navResult2IntListData) __asm__("FUN_08db4380");
 
-void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
+    int m_value;
+    CStringList m_stringList;
+};
 
-CSGMostSubsystemClientBaseBroker *CSGMostSubsystemClientBaseBroker::attach(const char *text, int value)
+CNavResult2IntListData &CNavResult2IntListData::operator=(CNavResult2IntListData &navResult2IntListData)
 {
-    return (CSGMostSubsystemClientBaseBroker *)hbGetProxyMajor(sSGMostSubsystem, text, createProxy, value, 1);
+    m_value = navResult2IntListData.m_value;
+    m_stringList = navResult2IntListData.m_stringList;
+    return *this;
 }

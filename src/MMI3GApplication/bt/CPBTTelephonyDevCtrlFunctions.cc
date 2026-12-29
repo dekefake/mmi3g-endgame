@@ -22,6 +22,11 @@ public:
     static CSGObjectAccessDeviceClientBaseBroker *attach(const char *text, int value) __asm__("FUN_084c87b0");
 };
 
+class CSGDeviceDataClientBaseBroker {
+public:
+    static CSGDeviceDataClientBaseBroker *attach(const char *text, int value) __asm__("FUN_084ceb08");
+};
+
 class CAddressbookEntry {
 public:
     void setDescription(CHBString &) __asm__("FUN_085bd3ac");
@@ -47,10 +52,12 @@ public:
 };
 
 void createProxy() __asm__("FUN_084c9020");
+void createProxy2() __asm__("FUN_084cf158");
 extern CEnumName g_enumName __asm__("d_09694094");
 extern const CHBTraceInfo traceOnActiveConnectionUpdate __asm__("d_09d00418");
 extern const char sStartOfInstance[] __asm__("s_09506f80");
 extern const char sSGObjectAccessDevice[] __asm__("s_0953c030");
+extern const char sSGDeviceData[] __asm__("s_0953c870");
 extern const char sCConManOnActiveConnectionUpdateMTelDevice[] __asm__("s_09693658");
 
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
@@ -69,6 +76,11 @@ void CPBTTelephonyDevCtrl::helperK(const unsigned char &value, int, int value2)
 CSGObjectAccessDeviceClientBaseBroker *CSGObjectAccessDeviceClientBaseBroker::attach(const char *text, int value)
 {
     return (CSGObjectAccessDeviceClientBaseBroker *)hbGetProxyMajor(sSGObjectAccessDevice, text, createProxy, value, 1);
+}
+
+CSGDeviceDataClientBaseBroker *CSGDeviceDataClientBaseBroker::attach(const char *text, int value)
+{
+    return (CSGDeviceDataClientBaseBroker *)hbGetProxyMajor(sSGDeviceData, text, createProxy2, value, 1);
 }
 
 void updateDescription(CAddressbookEntry &addressbookEntry)

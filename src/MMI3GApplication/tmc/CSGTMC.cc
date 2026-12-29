@@ -54,6 +54,26 @@ public:
     void requestMessages(CTmcMessageRequests &, CTmcDataListener *, int, int) __asm__("FUN_080de9d0");
 };
 
+class CGTmcShm2SGTmcDevCtrlDataBase {
+public:
+    CGTmcShm2SGTmcDevCtrlDataBase &operator=(const CGTmcShm2SGTmcDevCtrlDataBase &other)
+    {
+        m_value = other.m_value;
+        m_flag = other.m_flag;
+        return *this;
+    }
+
+    short m_value;
+    signed char m_flag;
+};
+
+class CGTmcShm2SGTmcDevCtrlData : public CGTmcShm2SGTmcDevCtrlDataBase {
+public:
+    CGTmcShm2SGTmcDevCtrlData &operator=(CGTmcShm2SGTmcDevCtrlData &tmcShm2SGTmcDevCtrlData) __asm__("FUN_080d72d0");
+
+    CHBString m_string;
+};
+
 class CSGTmcDataClient {
 public:
     void setTmcData_Refresh(int refresh) __asm__("FUN_080dd0a8");
@@ -180,6 +200,13 @@ void CGTmcShm2SGTmcDevCtrl::onReceptionUpdate(const int &val, const int &value)
         trace.debug(sOnTmcCmdCtrlOnRouteIdUpdateVal, val);
     if (value == 2)
         m_value = val;
+}
+
+CGTmcShm2SGTmcDevCtrlData &CGTmcShm2SGTmcDevCtrlData::operator=(CGTmcShm2SGTmcDevCtrlData &tmcShm2SGTmcDevCtrlData)
+{
+    CGTmcShm2SGTmcDevCtrlDataBase::operator=(tmcShm2SGTmcDevCtrlData);
+    m_string = tmcShm2SGTmcDevCtrlData.m_string;
+    return *this;
 }
 
 void CSGTmcDataClient::setTmcData_Refresh(int refresh)
