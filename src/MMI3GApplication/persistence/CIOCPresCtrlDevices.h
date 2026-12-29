@@ -110,6 +110,10 @@ public:
 
 class CIOCPresCtrlFront : public CIOCPresCtrlDevice {
 public:
+    void requestReadString(const long long &key) __asm__("FUN_08906a5c");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08906cc4");
+    void requestReadInt(const long long &key) __asm__("FUN_08906f5c");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08907920");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08905990");
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08905a08");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08905a80");
@@ -140,6 +144,9 @@ private:
 
 class CIOCPresCtrlGW : public CIOCPresCtrlDevice {
 public:
+    void requestReadBuffer(const long long &key) __asm__("FUN_08908afc");
+    void requestReadInt(const long long &key) __asm__("FUN_08908d50");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08909698");
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08907e74");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08907ef4");
     void requestReadString(const long long &key) __asm__("FUN_08907f6c");
@@ -170,6 +177,9 @@ private:
 
 class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice {
 public:
+    void requestReadBuffer(const long long &key) __asm__("FUN_0890abd4");
+    void requestReadInt(const long long &key) __asm__("FUN_0890b084");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0890bd28");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08909dc8");
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08909b80");
     void requestReadString(const long long &key) __asm__("FUN_08909bf8");
@@ -200,6 +210,9 @@ private:
 
 class CIOCPresCtrlLinDevices : public CIOCPresCtrlLin {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08918c40");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08918eb8");
+    void requestReadString(const long long &key) __asm__("FUN_089197b8");
     void requestReadInt(const long long &key) __asm__("FUN_08917f5c");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_089181d0");
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08917fe8");

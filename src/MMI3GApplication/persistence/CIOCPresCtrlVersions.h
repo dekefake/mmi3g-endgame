@@ -41,6 +41,7 @@ public:
     const CByteAttribute &major() const { return m_major; }
     const CByteAttribute &minor() const { return m_minor; }
     const CByteAttribute &patch() const { return m_patch; }
+    int send(int mode) __asm__("FUN_08c5ae20");
 
 private:
     int m_4[105];
@@ -183,6 +184,7 @@ private:
 
 class CIOCPresCtrlBatteryVoltage : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
+    void requestReadInt(const long long &key) __asm__("FUN_089037a4");
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0890371c");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_089038a8");
     void requestReadBuffer(const long long &key) __asm__("FUN_08903d40");
@@ -193,10 +195,14 @@ public:
 
 private:
     CSPHPersistenceStub *m_stub;
+    void *m_device;
+    int m_connected;
+    int m_voltage;
 };
 
 class CIOCPresCtrlAmiCable : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
+    void requestReadInt(const long long &key) __asm__("FUN_0890423c");
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_089041b4");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08904340");
     void requestReadBuffer(const long long &key) __asm__("FUN_08904808");
@@ -207,10 +213,14 @@ public:
 
 private:
     CSPHPersistenceStub *m_stub;
+    void *m_device;
+    int m_connected;
+    int m_cable;
 };
 
 class CIOCPresCtrlSWVersionInfoIOC : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
+    void requestReadBuffer(const long long &key) __asm__("FUN_08905060");
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08904c74");
     void requestReadInt(const long long &key) __asm__("FUN_08904cfc");
     void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08904d84");
@@ -223,6 +233,7 @@ public:
 private:
     CSPHPersistenceStub *m_stub;
     CVersionInfoDevice *m_device;
+    int m_connected;
 };
 
 class CIOCPresCtrlSWApplication : public CIOCPresCtrlVersion {
