@@ -1494,6 +1494,14 @@
 809c89a0 divx3_get_bit
 809c89dc divx3_get_bits
 809c8a30 divx3_show_bits
+809d1ac0 buf_num_alloc
+809d1ac8 buf_init
+809d1b68 buf_moved
+809d1b6c buf_alloc
+809d1be8 buf_free
+809d1c54 buf_version
+809d1c58 buf_unused
+809d1c60 buf_control
 809d2000 frame_pool_queue
 809d2078 frame_pool_reset
 809d20e0 frame_pool_release
@@ -1504,6 +1512,7 @@
 809d2374 frame_pool_next_queued
 809d23c0 frame_pool_add_reference
 809d2400 frame_pool_state
+809d24cc buf_default_params
 809d2500 h264mp_read_exp_golomb
 809d25a0 h264mp_deblock_params
 809d2a60 h264mp_luma_dc_dequant

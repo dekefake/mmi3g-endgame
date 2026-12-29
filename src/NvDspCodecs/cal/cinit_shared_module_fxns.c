@@ -1,11 +1,11 @@
 extern char L_809d2480[];
 extern char L_809d24a8[];
-extern void L_809d1b6c(void);
-extern void L_809d1c60(void);
-extern void L_809d1be8(void);
-extern void L_809d1ac8(void);
-extern void L_809d1ac0(void);
-extern void L_809d1c54(void);
+extern void buf_alloc(void);
+extern void buf_control(void);
+extern void buf_free(void);
+extern void buf_init(void);
+extern void buf_num_alloc(void);
+extern void buf_version(void);
 
 const struct {
     unsigned int size;
@@ -28,13 +28,13 @@ const struct {
     {
         .implementation_id = L_809d24a8,
         .activate = 0,
-        .alloc = L_809d1b6c,
-        .control = L_809d1c60,
+        .alloc = buf_alloc,
+        .control = buf_control,
         .deactivate = 0,
-        .free = L_809d1be8,
-        .init = L_809d1ac8,
+        .free = buf_free,
+        .init = buf_init,
         .moved = 0,
-        .num_alloc = L_809d1ac0,
-        .version = L_809d1c54,
+        .num_alloc = buf_num_alloc,
+        .version = buf_version,
     },
 };

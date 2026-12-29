@@ -531,6 +531,14 @@
 809c2840 8 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_num_alloc 4.32 -o3 -ml3
 809c2a4c 7c src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_alloc 4.32 -o3 -ml3
 809c2ac8 50 src/NvDspCodecs/ac3/ac3dec_alg.c .text:_ac3dec_alg_free 4.32 -o3 -ml3
+809d1ac0 8 src/NvDspCodecs/cal/buf_alg.c .text=_buf_num_alloc 4.32 -o2 -mt -ml3
+809d1ac8 a0 src/NvDspCodecs/cal/buf_alg.c .text=_buf_init 4.32 -o2 -mt -ml3
+809d1b68 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_moved 4.32 -o2 -mt -ml3
+809d1b6c 7c src/NvDspCodecs/cal/buf_alg.c .text=_buf_alloc 4.32 -o2 -mt -ml3
+809d1be8 6c src/NvDspCodecs/cal/buf_alg.c .text=_buf_free 4.32 -o2 -mt -ml3
+809d1c54 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_version 4.32 -o2 -mt -ml3
+809d1c58 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_unused 4.32 -o2 -mt -ml3
+809d1c60 384 src/NvDspCodecs/cal/buf_alg.c .text=_buf_control 4.32 -o2 -mt -ml3
 809d2000 78 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_queue 4.32 -o2 -mt -ml3
 809d2078 68 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_reset 4.32 -o2 -mt -ml3
 809d20e0 80 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_release 4.32 -o2 -mt -ml3
@@ -541,6 +549,7 @@
 809d2374 4c src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_next_queued 4.32 -o2 -mt -ml3
 809d23c0 40 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_add_reference 4.32 -o2 -mt -ml3
 809d2400 64 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_state 4.32 -o2 -mt -ml3
+809d24d4 24 src/NvDspCodecs/cal/buf_alg.c .switch 4.32 -o2 -mt -ml3
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
 809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
