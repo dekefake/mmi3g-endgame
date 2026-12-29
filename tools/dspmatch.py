@@ -10,10 +10,9 @@ import dspasm
 import ticoff
 import ticompile
 
-FLAGS = "-mv6400 -g --mem_model:data=far"
 ELF = "firmware/3gh-k0257/0257_6---5th_3_MU9308_efs-system_41/etc/NvDspCodecs.elf"
 FUNCTIONS = "layout/NvDspCodecs.functions"
-CGT = "out/build-hnav/NvDspCodecs/cgt"
+CGT = "out/build-hnav/NvDspCodecs/"
 MASKS = {"abs32": 0, "pcr21": ~(0x1fffff << 7), "low16": ~(0xffff << 7), "high16": ~(0xffff << 7),
          **{kind: ~(0x7fff << 8) for kind in ticoff.SCALES}}
 
@@ -95,9 +94,12 @@ def main():
     p.add_argument("--gap", action="append", default=[], help="function=size, besides the .gap= lines of the layout")
     p.add_argument("--show", action="store_true")
     p.add_argument("--elf", default=ELF)
-    p.add_argument("--cgt", default=CGT)
+    p.add_argument("--cgt")
     p.add_argument("--symbols", default="layout/NvDspCodecs.symbols")
     args = p.parse_args()
+    version, flags = ticompile.version(args.flags.split())
+    _, link, fixed = ticompile.COMPILERS[version]
+    args.cgt = args.cgt or CGT + link
     places = {n: int(a, 16) for n, a in (v.split("=") for v in args.at)}
     records = dspasm.records(open(args.elf, "rb").read())
     names = dict(dspasm.symbols(args.symbols))
@@ -107,7 +109,7 @@ def main():
         if args.whole:
             sizes.update(ticoff.gaps(FUNCTIONS, args.source))
         ticompile.compile(args.cgt, args.source, obj, sizes, [
-            *(FLAGS + ("" if args.whole else " -mo") + " " + args.flags).split(), "-i" + os.path.dirname(args.source), "-isrc/NvDspCodecs",
+            *(fixed + ("" if args.whole else " -mo")).split(), *flags, "-i" + os.path.dirname(args.source), "-isrc/NvDspCodecs",
             "-i" + args.cgt + "/include"])
         sections = ticoff.read(obj)
     starts = [n for n in places if n == ticoff.unit_name(args.source, ".text")]

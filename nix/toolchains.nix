@@ -436,4 +436,30 @@ rec {
     chmod -R u=rwX,go=rX cgt
     cp -r cgt/{bin,include,lib,man,LICENSE.txt,README.txt} $out
   '';
+  ti-cgt-c6000-4-32 = pkgs.runCommand "ti-cgt-c6000-4.32" {
+    src = (pkgs.requireFile {
+      name = "ti_cgt_c6000_4.32_setup_win32.exe";
+      sha256 = "233ee5600b02982fcd2da730f6e4c26e2f2bf4163919d6d4072866ce1057ccea";
+      message = ''
+        TI's C6000 compiler 4.32 is not in the store. Log in to TI, fill in the export form at
+        https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_4.32_setup_win32.exe&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/4.32
+        and add the file:
+          nix store add --mode flat --name ti_cgt_c6000_4.32_setup_win32.exe ti_cgt_c6000_4.32_setup_win32.exe
+        The build unpacks it without asking, so add it only if you accept TI's licence: license.txt in the file (7z x).
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.p7zip ];
+    wibo = pkgs.wibo.overrideAttrs { hardeningDisable = [ "all" ]; };
+    preferLocalBuild = true;
+    allowSubstitutes = false;
+  } ''
+    7z x -y -ocgt $src > /dev/null
+    mkdir -p $out/bin $out/libexec
+    cp cgt/bin/* $out/libexec
+    cp -r cgt/{include,lib,license.txt,readme.1st} $out
+    chmod -R u=rwX,go=rX $out
+    printf '#!%s\nexec %s -i TMP=/tmp %s "$@"\n' ${pkgs.runtimeShell} ${pkgs.coreutils}/bin/env \
+      "$wibo/bin/wibo $out/libexec/cl6x.exe" > $out/bin/cl6x
+    chmod 755 $out/bin/cl6x
+  '';
 }

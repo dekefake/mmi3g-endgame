@@ -6,6 +6,13 @@ import subprocess
 import sys
 import tempfile
 
+COMPILERS = {"5.1.0": ("ti-cgt-c6000", "cgt", "-mv6400 -g --mem_model:data=far"), "4.32": ("ti-cgt-c6000-4-32", "cgt-4.32", "-mv6400")}
+
+
+def version(flags):
+    chosen = [flag for flag in flags if flag in COMPILERS]
+    return chosen[0] if chosen else "5.1.0", [flag for flag in flags if flag not in COMPILERS]
+
 
 def first_packet(lines):
     head = []
@@ -46,7 +53,7 @@ def gapped(text, sizes):
 
 def compile(cgt, source, obj, sizes, flags):
     folder, stem = os.path.dirname(obj) or ".", os.path.splitext(os.path.basename(obj))[0]
-    with tempfile.TemporaryDirectory() as work:
+    with tempfile.TemporaryDirectory(prefix="ti", dir="/tmp") as work:
         command = [cgt + "/bin/cl6x", *flags, "-fr" + folder, "-ft" + work]
         if sizes:
             subprocess.run([*command, "-n", "-fs" + work, source], check=True)

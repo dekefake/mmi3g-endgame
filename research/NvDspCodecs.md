@@ -158,13 +158,16 @@ of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5
   `mp3dec_wrapper.c` match in 5, 12 and 1 functions against 17, 16 and 4 with 5.1.0.
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
-**CSL needs another one, probably 4.32.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release
-note gives CGT 4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. 5.1.0 and 5.1.11 with those flags make 70 of the library's 246
-functions, and a search of the image finds none of those (it skips functions under 8 words). In `IRQ_disable` they take the `.L`
-unit where the library has `.D`.
+**The other codecs: CGT 4.32**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. 23 of 33 functions
+tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3; none for DivX and MP3 yet. Callers need `-ml3` (far calls);
+`-o2` and `-o3` give the same code for these, and `split` in WMA needs `-mt`. Parts of the codecs are hand-written assembly. Test for a compiler:
+`int f(void) { return 3; }` loads the constant in the `.D` unit (`mvk .D1 3,a4`), which 5.1.0 to 7.4.24 do not do.
 
-**The other codecs do too**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. They load small constants
-in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does, nor does 5.3.0 with 24 option sets. Test for a candidate:
-`int f(void) { return 3; }`. Parts of them are hand-written assembly.
+- `4.32` among the flags in `layout/NvDspCodecs.functions` or `dspmatch.py --flags` selects it, e.g. `4.32 -o3 -ml3`. nVidia's files get worse with it.
+- It is a Windows program and runs under `wibo`, which gives the same objects as Wine. It does not take a temporary folder with a hyphen in its path.
+- A `switch` with a table gives relocation types from 0x4000 on, which `tools/ticoff.py` does not read yet.
+
+**CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
+5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
 
 TI's compiler, sources and libraries are under TI's licence and stay out of the repo.

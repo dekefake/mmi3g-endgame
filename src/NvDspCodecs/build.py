@@ -4,6 +4,7 @@ import sys
 
 sys.path.insert(0, "tools")
 import ticoff
+import ticompile
 
 out = "NvDspCodecs.elf"
 orig = "efs-system_41/etc/NvDspCodecs.elf"
@@ -14,7 +15,6 @@ UNITS = "layout/NvDspCodecs.units"
 FUNCTIONS = "layout/NvDspCodecs.functions"
 SYMBOLS = "layout/NvDspCodecs.symbols"
 CC = "$GCC_TIC6X/bin/tic6x-elf-gcc -march=c64x -mlittle-endian -ffreestanding"
-CL6X = "-mv6400 -g --mem_model:data=far"
 
 
 def unit(b, source, flags):
@@ -41,11 +41,16 @@ def functions(b, needs, section):
         if name.startswith(".text:"):
             split.add(source)
     headers = [path for path in b.files(b.folder) if path.endswith(".h")]
-    cgt = b.run("cgt", "nix build --out-link $out .#ti-cgt-c6000")
+    compilers = {}
     for source, (flags, names) in listed.items():
         stem = os.path.splitext(os.path.relpath(source, b.folder))[0]
+        version, flags = ticompile.version(flags)
+        if version not in compilers:
+            package, link, _ = ticompile.COMPILERS[version]
+            compilers[version] = b.run(link, "nix build --out-link $out .#" + package)
+        cgt = compilers[version]
         obj = b.run("ti/%s.obj" % stem, "$python tools/ticompile.py %s $in $out%s -- %s %s -i%s -i%s -i%s/include" % (
-            cgt, gaps.get(source, ""), CL6X, " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
+            cgt, gaps.get(source, ""), ticompile.COMPILERS[version][2], " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
                     source, needs=[cgt, *headers, *included(source)])
         placed = [(section(address), name) for address, name in names if section(address)]
         made = b.run(["units/%s.s" % name for _, name in placed],
