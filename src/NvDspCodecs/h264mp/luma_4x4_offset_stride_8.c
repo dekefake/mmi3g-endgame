@@ -1,0 +1,3 @@
+const unsigned char luma_4x4_offset_stride_8[16] = {
+     0,  1,  2,  3,  8,  9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27,
+};
