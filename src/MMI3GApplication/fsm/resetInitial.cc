@@ -17,7 +17,7 @@ public:
     int m_20[13];
     void resetInitial(int a1) __asm__("FUN_080e591c");
 };
-void F080e591c::resetInitial(int a1)
+void F080e591c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_080e591c);
     if (m_20[a1] != 12)
@@ -40,7 +40,6 @@ void F080e591c::resetInitial(int a1)
         hbErrorMsg(2124, c093e5230_080e591c, c093e5254_080e591c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083168f4 __asm__("d_09cd8b80");
@@ -149,7 +148,7 @@ public:
     int m_8[6];
     void resetInitial(int a1) __asm__("FUN_083bd908");
 };
-void F083bd908::resetInitial(int a1)
+void F083bd908::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_083bd908);
     if (m_8[a1] != 5)
@@ -169,7 +168,6 @@ void F083bd908::resetInitial(int a1)
         hbErrorMsg(544, c094f13fc_083bd908, c094f1418_083bd908);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083cb684 __asm__("d_09cd9e90");
@@ -184,7 +182,7 @@ public:
     int m_8[11];
     void resetInitial(int a1) __asm__("FUN_083cb684");
 };
-void F083cb684::resetInitial(int a1)
+void F083cb684::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_083cb684);
     if (m_8[a1] != 10)
@@ -207,7 +205,6 @@ void F083cb684::resetInitial(int a1)
         hbErrorMsg(856, c094f63b8_083cb684, c094f63cc_083cb684);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083d4a28 __asm__("d_09cda0e4");
@@ -249,7 +246,7 @@ public:
     int m_8[17];
     void resetInitial(int a1) __asm__("FUN_0841a27c");
 };
-void F0841a27c::resetInitial(int a1)
+void F0841a27c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0841a27c);
     if (m_8[a1] != 16)
@@ -308,7 +305,6 @@ void F0841a27c::resetInitial(int a1)
         hbErrorMsg(5919, c0950c9d0_0841a27c, c0950c9e8_0841a27c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a1e0c __asm__("d_09ce1468");
@@ -620,7 +616,7 @@ public:
     int m_20[16];
     void resetInitial(int a1) __asm__("FUN_0921852c");
 };
-void F0921852c::resetInitial(int a1)
+void F0921852c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921852c);
     if (m_20[a1] != 15)
@@ -662,7 +658,6 @@ void F0921852c::resetInitial(int a1)
         hbErrorMsg(1471, c099e3d98_0921852c, c099e3dc4_0921852c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0921aab4 __asm__("d_09d834d4");
@@ -678,7 +673,7 @@ public:
     int m_36[18];
     void resetInitial(int a1) __asm__("FUN_0921aab4");
 };
-void F0921aab4::resetInitial(int a1)
+void F0921aab4::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921aab4);
     if (m_36[a1] != 17)
@@ -730,7 +725,6 @@ void F0921aab4::resetInitial(int a1)
         hbErrorMsg(1935, c099e46b0_0921aab4, c099e46d8_0921aab4);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0921d5b8 __asm__("d_09d834f0");
@@ -746,7 +740,7 @@ public:
     int m_36[32];
     void resetInitial(int a1) __asm__("FUN_0921d5b8");
 };
-void F0921d5b8::resetInitial(int a1)
+void F0921d5b8::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921d5b8);
     if (m_36[a1] != 31)
@@ -799,6 +793,5 @@ void F0921d5b8::resetInitial(int a1)
         hbErrorMsg(3251, c099e5248_0921d5b8, c099e527c_0921d5b8);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
