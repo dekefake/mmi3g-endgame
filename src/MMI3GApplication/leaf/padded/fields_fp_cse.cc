@@ -13,7 +13,6 @@ extern char R_d_09725604[] __asm__("d_09725604"); void FUN_089dfa08(int a) { *(i
 int FUN_08e361f0(int a, int b) { int t1 = *(int *)(a + 8); *(int *)b = t1; return 1; }
 void FUN_08e5a094(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 extern char R_d_09d115ac[] __asm__("d_09d115ac"); int FUN_08e6ab04() { int t1 = *(int *)(int)R_d_09d115ac; return t1; }
-extern char R_d_09d11780[] __asm__("d_09d11780"); int FUN_08e73980() { return (int)R_d_09d11780; }
 int FUN_08e9c8ec(int a) { int t1 = *(int *)(a + 10144); return t1; }
 extern char R_d_09a5cbac[] __asm__("d_09a5cbac"); int FUN_08fd3818() { return (int)R_d_09a5cbac; }
 int FUN_0923be04(int a) { int t1 = *(int *)(a + 200); return t1; }
