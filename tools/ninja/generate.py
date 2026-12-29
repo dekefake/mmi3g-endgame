@@ -5,6 +5,7 @@ import sys
 
 import facts
 from component import Component, declare
+from helpers import helper_programs
 from writer import Writer, save
 
 IMAGES = {"ifs": "ifs-root/41/default/ifs-root.ifs", "efs": "efs-system/41/default/efs-system.efs"}
@@ -63,11 +64,13 @@ def main():
         if "differs" in component:
             kinds = {path.partition(":")[0].rstrip("+") for path in contents}
             differs += ["%s/%s=%s" % (settings["FW_MU"], IMAGES[kind], name) for kind in kinds]
+    helpers = helper_programs(ninja, out)
     ninja.build("phony", ["all"], built)
     ninja.build("phony", ["verify"], [name + "-verify" for name in verified])
     save(out + "/build.ninja", ninja.lines)
     save(out + "/components.mk", ["%s := %s" % (key, " ".join(words)) for key, words in (
-        ("COMPONENTS", names), ("ELSEWHERE", elsewhere), ("VERIFIED", verified), ("FW_FILES", ["%s=%s" % pair for pair in {**rebuilt, **added}.items()]),
+        ("COMPONENTS", names), ("ELSEWHERE", elsewhere), ("VERIFIED", verified), ("HELPERS", helpers),
+        ("FW_FILES", ["%s=%s" % pair for pair in {**rebuilt, **added}.items()]),
         ("FW_DIFFERS", sorted(differs)))])
 
 
