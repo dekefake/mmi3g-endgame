@@ -6,6 +6,7 @@ extern void wmapro_alg_moved(void);
 extern void wmapro_alg_num_alloc(void);
 extern void wmapro_process(void);
 extern void wmapro_control(void);
+extern void wmapro_get_version(void);
 
 const struct {
     unsigned int size;
@@ -39,6 +40,6 @@ const struct {
         .num_alloc = wmapro_alg_num_alloc,
         .process = wmapro_process,
         .xdm_control = wmapro_control,
-        .version = (void (*)(void))0x8001b7dcU,
+        .version = wmapro_get_version,
     },
 };
