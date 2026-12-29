@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHStartupResponsePayload {
-    int m_0[13];
+    char m_pad0[52];
     int m_52;
     int m_56;
 };
@@ -20,17 +20,17 @@ private:
 
 class CSPHStartupStub : public CHBStub {
 public:
-    void sendStartDomainResponse(const int &a, const int &b) __asm__("FUN_091b1570");
+    void responseStartDomain(const int &value1, const int &value2) __asm__("FUN_091b1570");
 };
 
-void CSPHStartupStub::sendStartDomainResponse(const int &a, const int &b)
+void CSPHStartupStub::responseStartDomain(const int &value1, const int &value2)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPHStartupResponse *message = new CSPHStartupResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_52 = a;
-        message->payload().m_56 = b;
+        message->payload().m_52 = value1;
+        message->payload().m_56 = value2;
         sendResponse(client, message);
     }
 }

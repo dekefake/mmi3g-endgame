@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPDiagSerResponsePayload {
-    int m_0;
+    char m_pad0[4];
     int m_4;
     int m_8;
 };
@@ -20,17 +20,17 @@ private:
 
 class CSPDiagSerStub : public CHBStub {
 public:
-    void sendResponse0(const int &a, const int &b) __asm__("FUN_085f3114");
+    void sendResponse0(const int &value1, const int &value2) __asm__("FUN_085f3114");
 };
 
-void CSPDiagSerStub::sendResponse0(const int &a, const int &b)
+void CSPDiagSerStub::sendResponse0(const int &value1, const int &value2)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPDiagSerResponse *message = new CSPDiagSerResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_4 = a;
-        message->payload().m_8 = b;
+        message->payload().m_4 = value1;
+        message->payload().m_8 = value2;
         sendResponse(client, message);
     }
 }

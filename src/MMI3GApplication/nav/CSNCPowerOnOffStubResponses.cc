@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSNCPowerOnOffResponsePayload {
-    int m_0[2];
+    char m_pad0[8];
 };
 
 class CSNCPowerOnOffResponse : public CHBStubMessage {

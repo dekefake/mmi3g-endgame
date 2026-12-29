@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHObexAuthenticationResponsePayload {
-    int m_0[3];
+    char m_pad0[12];
     int m_12;
 };
 
@@ -19,10 +19,10 @@ private:
 
 class CSPHObexAuthenticationStub : public CHBStub {
 public:
-    void sendIndAuthenticationResponse(const int &value) __asm__("FUN_09196d48");
+    void responseIndAuthentication(const int &value) __asm__("FUN_09196d48");
 };
 
-void CSPHObexAuthenticationStub::sendIndAuthenticationResponse(const int &value)
+void CSPHObexAuthenticationStub::responseIndAuthentication(const int &value)
 {
     int client = findClient(0x80000001);
     if (client >= 0) {

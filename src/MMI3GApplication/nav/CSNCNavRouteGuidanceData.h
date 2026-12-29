@@ -118,7 +118,7 @@ public:
     CNavValue81cfcf4 &operator=(const CNavValue81cfcf4 &other) __asm__("FUN_081cfd0e");
 
 private:
-    int m_0[2];
+    int m_0[4];
 };
 
 class CSNCNavRouteGuidanceData {

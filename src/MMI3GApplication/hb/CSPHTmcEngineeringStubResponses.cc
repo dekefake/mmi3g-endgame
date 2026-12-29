@@ -19,20 +19,9 @@ private:
 
 class CSPHTmcEngineeringStub : public CHBStub {
 public:
-    void sendResponse1(const int &value) __asm__("FUN_0906d204");
     void sendResponse0(const int &value) __asm__("FUN_0906d294");
+    void sendResponse1(const int &value) __asm__("FUN_0906d204");
 };
-
-void CSPHTmcEngineeringStub::sendResponse1(const int &value)
-{
-    int client = findClient(0x80000001);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPHTmcEngineeringResponse *message = new CSPHTmcEngineeringResponse(receiver, CHBStubMessage::Response, 0x80000001);
-        message->payload().m_4 = value;
-        sendResponse(client, message);
-    }
-}
 
 void CSPHTmcEngineeringStub::sendResponse0(const int &value)
 {
@@ -41,6 +30,17 @@ void CSPHTmcEngineeringStub::sendResponse0(const int &value)
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPHTmcEngineeringResponse *message = new CSPHTmcEngineeringResponse(receiver, CHBStubMessage::Response, 0x80000000);
         message->payload().m_0 = value;
+        sendResponse(client, message);
+    }
+}
+
+void CSPHTmcEngineeringStub::sendResponse1(const int &value)
+{
+    int client = findClient(0x80000001);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPHTmcEngineeringResponse *message = new CSPHTmcEngineeringResponse(receiver, CHBStubMessage::Response, 0x80000001);
+        message->payload().m_4 = value;
         sendResponse(client, message);
     }
 }

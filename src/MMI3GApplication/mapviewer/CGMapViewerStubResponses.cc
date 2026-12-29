@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CGMapViewerResponsePayload {
-    int m_0[17];
+    char m_pad0[68];
 };
 
 class CGMapViewerResponse : public CHBStubMessage {

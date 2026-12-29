@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPDiagDVDTestResponsePayload {
-    int m_0[8];
+    char m_pad0[32];
 };
 
 class CSPDiagDVDTestResponse : public CHBStubMessage {

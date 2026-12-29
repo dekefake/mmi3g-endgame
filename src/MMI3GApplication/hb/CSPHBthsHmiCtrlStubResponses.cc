@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHBthsHmiCtrlResponsePayload {
-    int m_0[10];
+    char m_pad0[40];
     int m_40;
 };
 

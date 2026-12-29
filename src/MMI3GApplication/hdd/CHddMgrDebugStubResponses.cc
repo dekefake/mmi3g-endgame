@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CHddMgrDebugResponsePayload {
-    int m_0;
+    char m_pad0[4];
     int m_4;
     int m_8;
     int m_12;
@@ -24,69 +24,69 @@ private:
 
 class CHddMgrDebugStub : public CHBStub {
 public:
-    void sendResponse4(const int &a, const int &b) __asm__("FUN_085378e8");
-    void sendResponse3(const int &a, const int &b) __asm__("FUN_08537988");
-    void sendResponse2(const int &a, const int &b) __asm__("FUN_08537a28");
-    void sendResponse0(const int &a, const int &b) __asm__("FUN_08537ac8");
-    void sendResponse1(const int &a, const int &b) __asm__("FUN_08537b68");
+    void sendResponse0(const int &value1, const int &value2) __asm__("FUN_08537ac8");
+    void sendResponse1(const int &value1, const int &value2) __asm__("FUN_08537b68");
+    void sendResponse2(const int &value1, const int &value2) __asm__("FUN_08537a28");
+    void sendResponse3(const int &value1, const int &value2) __asm__("FUN_08537988");
+    void sendResponse4(const int &value1, const int &value2) __asm__("FUN_085378e8");
 };
 
-void CHddMgrDebugStub::sendResponse4(const int &a, const int &b)
-{
-    int client = findClient(0x80000004);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000004);
-        message->payload().m_24 = a;
-        message->payload().m_8 = b;
-        sendResponse(client, message);
-    }
-}
-
-void CHddMgrDebugStub::sendResponse3(const int &a, const int &b)
-{
-    int client = findClient(0x80000003);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000003);
-        message->payload().m_20 = a;
-        message->payload().m_8 = b;
-        sendResponse(client, message);
-    }
-}
-
-void CHddMgrDebugStub::sendResponse2(const int &a, const int &b)
-{
-    int client = findClient(0x80000002);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000002);
-        message->payload().m_16 = a;
-        message->payload().m_8 = b;
-        sendResponse(client, message);
-    }
-}
-
-void CHddMgrDebugStub::sendResponse0(const int &a, const int &b)
+void CHddMgrDebugStub::sendResponse0(const int &value1, const int &value2)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_12 = a;
-        message->payload().m_8 = b;
+        message->payload().m_12 = value1;
+        message->payload().m_8 = value2;
         sendResponse(client, message);
     }
 }
 
-void CHddMgrDebugStub::sendResponse1(const int &a, const int &b)
+void CHddMgrDebugStub::sendResponse1(const int &value1, const int &value2)
 {
     int client = findClient(0x80000001);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000001);
-        message->payload().m_4 = a;
-        message->payload().m_8 = b;
+        message->payload().m_4 = value1;
+        message->payload().m_8 = value2;
+        sendResponse(client, message);
+    }
+}
+
+void CHddMgrDebugStub::sendResponse2(const int &value1, const int &value2)
+{
+    int client = findClient(0x80000002);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000002);
+        message->payload().m_16 = value1;
+        message->payload().m_8 = value2;
+        sendResponse(client, message);
+    }
+}
+
+void CHddMgrDebugStub::sendResponse3(const int &value1, const int &value2)
+{
+    int client = findClient(0x80000003);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000003);
+        message->payload().m_20 = value1;
+        message->payload().m_8 = value2;
+        sendResponse(client, message);
+    }
+}
+
+void CHddMgrDebugStub::sendResponse4(const int &value1, const int &value2)
+{
+    int client = findClient(0x80000004);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CHddMgrDebugResponse *message = new CHddMgrDebugResponse(receiver, CHBStubMessage::Response, 0x80000004);
+        message->payload().m_24 = value1;
+        message->payload().m_8 = value2;
         sendResponse(client, message);
     }
 }

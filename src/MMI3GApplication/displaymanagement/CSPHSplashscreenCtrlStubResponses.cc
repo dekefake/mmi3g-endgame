@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHSplashscreenCtrlResponsePayload {
-    int m_0;
+    char m_pad0[4];
 };
 
 class CSPHSplashscreenCtrlResponse : public CHBStubMessage {

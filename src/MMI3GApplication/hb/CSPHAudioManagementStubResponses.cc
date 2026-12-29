@@ -3,9 +3,9 @@
 #include "CHBStub.h"
 
 struct CSPHAudioManagementResponsePayload {
-    int m_0;
+    char m_pad0[4];
     int m_4;
-    int m_8[2];
+    char m_pad8[8];
 };
 
 class CSPHAudioManagementResponse : public CHBStubMessage {
@@ -20,13 +20,13 @@ private:
 
 class CSPHAudioManagementStub : public CHBStub {
 public:
-    void sendFadedInResponse(const int &value) __asm__("FUN_0913167c");
-    void sendStartConnectionResponse(const int &value) __asm__("FUN_091317ac");
-    void sendPauseConnectionResponse(const int &value) __asm__("FUN_0913183c");
-    void sendStopConnectionResponse(const int &value) __asm__("FUN_091318cc");
+    void responseFadedIn(const int &value) __asm__("FUN_0913167c");
+    void responseStopConnection(const int &value) __asm__("FUN_091318cc");
+    void responseStartConnection(const int &value) __asm__("FUN_091317ac");
+    void responsePauseConnection(const int &value) __asm__("FUN_0913183c");
 };
 
-void CSPHAudioManagementStub::sendFadedInResponse(const int &value)
+void CSPHAudioManagementStub::responseFadedIn(const int &value)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
@@ -37,7 +37,18 @@ void CSPHAudioManagementStub::sendFadedInResponse(const int &value)
     }
 }
 
-void CSPHAudioManagementStub::sendStartConnectionResponse(const int &value)
+void CSPHAudioManagementStub::responseStopConnection(const int &value)
+{
+    int client = findClient(0x80000002);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPHAudioManagementResponse *message = new CSPHAudioManagementResponse(receiver, CHBStubMessage::Response, 0x80000002);
+        message->payload().m_4 = value;
+        sendResponse(client, message);
+    }
+}
+
+void CSPHAudioManagementStub::responseStartConnection(const int &value)
 {
     int client = findClient(0x80000003);
     if (client >= 0) {
@@ -48,23 +59,12 @@ void CSPHAudioManagementStub::sendStartConnectionResponse(const int &value)
     }
 }
 
-void CSPHAudioManagementStub::sendPauseConnectionResponse(const int &value)
+void CSPHAudioManagementStub::responsePauseConnection(const int &value)
 {
     int client = findClient(0x80000004);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPHAudioManagementResponse *message = new CSPHAudioManagementResponse(receiver, CHBStubMessage::Response, 0x80000004);
-        message->payload().m_4 = value;
-        sendResponse(client, message);
-    }
-}
-
-void CSPHAudioManagementStub::sendStopConnectionResponse(const int &value)
-{
-    int client = findClient(0x80000002);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPHAudioManagementResponse *message = new CSPHAudioManagementResponse(receiver, CHBStubMessage::Response, 0x80000002);
         message->payload().m_4 = value;
         sendResponse(client, message);
     }

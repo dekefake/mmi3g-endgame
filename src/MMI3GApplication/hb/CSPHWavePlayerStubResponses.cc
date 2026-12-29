@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHWavePlayerResponsePayload {
-    int m_0[2];
+    char m_pad0[8];
     int m_8;
     int m_12;
 };
@@ -20,11 +20,11 @@ private:
 
 class CSPHWavePlayerStub : public CHBStub {
 public:
-    void sendAudioTriggerResponse(const int &value) __asm__("FUN_091c6288");
-    void sendSetPlayToneResponse(const int &value) __asm__("FUN_091c631c");
+    void responseAudioTrigger(const int &value) __asm__("FUN_091c6288");
+    void responseSetPlayTone(const int &value) __asm__("FUN_091c631c");
 };
 
-void CSPHWavePlayerStub::sendAudioTriggerResponse(const int &value)
+void CSPHWavePlayerStub::responseAudioTrigger(const int &value)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
@@ -35,7 +35,7 @@ void CSPHWavePlayerStub::sendAudioTriggerResponse(const int &value)
     }
 }
 
-void CSPHWavePlayerStub::sendSetPlayToneResponse(const int &value)
+void CSPHWavePlayerStub::responseSetPlayTone(const int &value)
 {
     int client = findClient(0x80000001);
     if (client >= 0) {

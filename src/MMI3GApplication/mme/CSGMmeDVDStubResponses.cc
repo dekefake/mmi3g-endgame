@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSGMmeDVDResponsePayload {
-    int m_0[47];
+    char m_pad0[188];
     int m_188;
 };
 
