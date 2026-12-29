@@ -9407,7 +9407,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewCommands_routeBrowser.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_configuration.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngineStaticInit.cc .bss=09d0b728 .ctors=09a2c78c .dtors=09a2f590
 split src/MMI3GApplication/mapviewer/CGGlobeRendererStaticInit.cc
-split src/MMI3GApplication/mapviewer/CGTileStaticInit.cc
+split src/MMI3GApplication/mapviewer/CGTileStaticInit.cc .bss=09d83890 .ctors=09a2d91c .dtors=09a30634
 split src/MMI3GApplication/mapviewer/CG25DRenderer2StaticInit.cc .bss=09d8a160 .ctors=09a2da04 .dtors=09a3071c
 split src/MMI3GApplication/mapviewer/CGMapTransitionProfileLinear_dtor.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteScroller.cc
@@ -10208,7 +10208,6 @@ split src/MMI3GApplication/mapviewer/CGMapDataDump.cc
 split src/MMI3GApplication/mapviewer/CGLayer_lists.cc
 split src/MMI3GApplication/mapviewer/CGLayer.cc
 split src/MMI3GApplication/mapviewer/CGLayer_isTileInDrawArea.cc
-split src/MMI3GApplication/mapviewer/CGEmptyTileLayer_description.cc
 split src/MMI3GApplication/mapviewer/CGLayerDescription.cc
 split src/MMI3GApplication/mapviewer/emptyTileBounds.cc
 split src/MMI3GApplication/mapviewer/nullPositionInit.cc
