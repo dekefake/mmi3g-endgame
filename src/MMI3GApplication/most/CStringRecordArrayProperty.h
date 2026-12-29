@@ -8,6 +8,10 @@ typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
 
 class CHBParameter {
+public:
+    ~CHBParameter();
+
+private:
     int m_0[6];
 };
 
@@ -24,6 +28,7 @@ public:
 class CHBParaString : public CHBParameter {
 public:
     CHBParaString(const CHBString &value, int maxLength, int p0, int p1, int p2, int flags);
+    ~CHBParaString();
 
 private:
     int m_24[6];
@@ -93,6 +98,7 @@ public:
 class CHBFunctionPropDynamicArrayOfRecord : public CHBFunctionBase, public CHBWindowSource {
 public:
     CHBFunctionPropDynamicArrayOfRecord();
+    virtual ~CHBFunctionPropDynamicArrayOfRecord();
 
     int m_144[53];
 };
@@ -103,6 +109,7 @@ extern const char ushortRange[] __asm__("d_09a6b9f8");
 class CStringRecordArrayProperty : public CHBFunctionPropDynamicArrayOfRecord {
 public:
     CStringRecordArrayProperty();
+    ~CStringRecordArrayProperty();
     virtual void createParameters(CHBFunctionRecord *record) __asm__("FUN_0923b010");
 
 private:

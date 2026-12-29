@@ -68,23 +68,6 @@ struct Skin {
     virtual int v63();
 };
 
-extern char x084fa8c0_d_09545220[] __asm__("d_09545220");
-extern char x084fa8c0_d_095452a4[] __asm__("d_095452a4");
-void x084fa8c0_FUN_0809b908(char *) __asm__("FUN_0809b908");
-void x084fa8c0_FUN_0809cfb4(char *) __asm__("FUN_0809cfb4");
-void x084fa8c0_FUN_080ab768(char *) __asm__("FUN_080ab768");
-void f084fa8c0(char *self) __asm__("FUN_084fa8c0");
-void f084fa8c0(char *self)
-{
-    *(char **)(self + 0) = x084fa8c0_d_09545220;
-    initPtr(self + 140, x084fa8c0_d_095452a4);
-    x084fa8c0_FUN_0809b908(self + 428);
-    x084fa8c0_FUN_0809cfb4(self + 404);
-    x084fa8c0_FUN_0809cfb4(self + 380);
-    x084fa8c0_FUN_0809cfb4(self + 356);
-    x084fa8c0_FUN_080ab768(self);
-}
-
 extern char x084fe46c_d_09545a60[] __asm__("d_09545a60");
 extern char x084fe46c_d_09a6ba18[] __asm__("d_09a6ba18");
 int x084fe46c_FUN_08c59114() __asm__("FUN_08c59114");
@@ -207,20 +190,6 @@ void f0854b9f0(char *self)
     *(int *)(self + 100) = 0;
     *(int *)(self + 104) = 0;
     *(int *)(self + 108) = 1;
-}
-
-extern char x08551928_d_0955a774[] __asm__("d_0955a774");
-extern char x08551928_d_0955a7f8[] __asm__("d_0955a7f8");
-void x08551928_FUN_0809cfb4(char *) __asm__("FUN_0809cfb4");
-void x08551928_FUN_080ab768(char *) __asm__("FUN_080ab768");
-void f08551928(char *self) __asm__("FUN_08551928");
-void f08551928(char *self)
-{
-    *(char **)(self + 0) = x08551928_d_0955a774;
-    initPtr(self + 140, x08551928_d_0955a7f8);
-    x08551928_FUN_0809cfb4(self + 380);
-    x08551928_FUN_0809cfb4(self + 356);
-    x08551928_FUN_080ab768(self);
 }
 
 extern char x085575bc_d_0955b730[] __asm__("d_0955b730");

@@ -777,23 +777,6 @@ void f09215f30(char *self)
     x09215f30_FUN_0809b69c(self + 412, 0, 0);
 }
 
-extern char x0923aedc_d_099eefb4[] __asm__("d_099eefb4");
-extern char x0923aedc_d_099ef038[] __asm__("d_099ef038");
-void x0923aedc_FUN_08c57098(char *) __asm__("FUN_08c57098");
-void x0923aedc_FUN_0809cfb4(char *) __asm__("FUN_0809cfb4");
-void x0923aedc_FUN_080ab768(char *) __asm__("FUN_080ab768");
-void f0923aedc(char *self) __asm__("FUN_0923aedc");
-void f0923aedc(char *self)
-{
-    *(char **)(self + 0) = x0923aedc_d_099eefb4;
-    initPtr(self + 140, x0923aedc_d_099ef038);
-    x0923aedc_FUN_08c57098(self + 428);
-    x0923aedc_FUN_0809cfb4(self + 404);
-    x0923aedc_FUN_0809cfb4(self + 380);
-    x0923aedc_FUN_0809cfb4(self + 356);
-    x0923aedc_FUN_080ab768(self);
-}
-
 extern char x0923f238_d_099ef8ac[] __asm__("d_099ef8ac");
 extern char x0923f238_d_099ef938[] __asm__("d_099ef938");
 extern char x0923f238_d_09a6b9a8[] __asm__("d_09a6b9a8");

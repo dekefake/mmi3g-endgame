@@ -15,7 +15,7 @@ private:
     int m_0[17];
 };
 
-extern const SMostWordRange rpmRequestRange __asm__("d_09d7dc0c");
+extern const CMostRange rpmRequestRange __asm__("d_09d7dc0c");
 extern const SMostByteRange rpmJobStateRange __asm__("d_09d7dbfc");
 extern const SMostWordRange rpmJobApplicationRange __asm__("d_09d7dbec");
 extern const SMostWordRange rpmReleaseAllRange __asm__("d_09d7dbdc");
@@ -25,15 +25,16 @@ extern const SMostLongRange fullLongRange __asm__("d_09a6b9d8");
 class CRPMRequestFunction : public CMostPropertyCtl {
 public:
     CRPMRequestFunction();
+    ~CRPMRequestFunction();
     virtual void p0();
     virtual void c0();
 
 private:
     CMostFlagField m_wait;
-    CMostLongField m_jobId;
+    CMostULongItem m_jobId;
     CHBRPMStreamField m_resources;
-    CMostWordField m_priority;
-    CMostWordField m_application;
+    CHBParaTag m_priority;
+    CHBParaTag m_application;
 };
 
 class CRPMReleaseFunction : public CMostPropertyCtl {

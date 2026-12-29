@@ -10,6 +10,7 @@ extern const CMostRange objectPushFunctionC11Item1Range __asm__("d_09d7d038");
 class CMostObjectPushFunctionC12 : public CMostPropertyCtl {
 public:
     CMostObjectPushFunctionC12();
+    ~CMostObjectPushFunctionC12();
     virtual void p0();
     virtual void c0();
 
@@ -22,6 +23,7 @@ private:
 class CMostObjectPushFunctionC11 : public CMostPropertyCtl {
 public:
     CMostObjectPushFunctionC11();
+    ~CMostObjectPushFunctionC11();
     virtual void p0();
     virtual void c0();
 
@@ -35,6 +37,7 @@ private:
 class CMostObjectPushFunctionC02 : public CMostPropertyCtl {
 public:
     CMostObjectPushFunctionC02();
+    ~CMostObjectPushFunctionC02();
     virtual void p0();
     virtual void c0();
 

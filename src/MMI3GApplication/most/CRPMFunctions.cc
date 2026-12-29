@@ -1,9 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZN14CMostFlagFieldC1Ei=0x0809e614 _ZN14CMostByteFieldC1EjRK14SMostByteRange=0x0809ca50 _ZN14CMostWordFieldC1EjRK14SMostWordRange=0x0809cc98 _ZN14CMostLongFieldC1EjRK14SMostLongRange=0x0809cf20 _ZN17CHBRPMStreamFieldC1Ev=0x0809b87c _ZTV19CRPMRequestFunction=0x09985410 _ZN19CRPMRequestFunctionC1Ev=0x0904d130 _ZTV19CRPMReleaseFunction=0x099854a8 _ZN19CRPMReleaseFunctionC1Ev=0x0904d52c _ZTV20CRPMJobStateFunction=0x09985540 _ZN20CRPMJobStateFunctionC1Ev=0x0904d830 _ZTV22CRPMReleaseAllFunction=0x099855b8 _ZN22CRPMReleaseAllFunctionC1Ev=0x0904db3c _ZTV27CRPMQueryAllocationFunction=0x09985650 _ZN27CRPMQueryAllocationFunctionC1Ev=0x0904ddd0 */
+/* asmtree-syms: _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZN14CMostFlagFieldC1Ei=0x0809e614 _ZN14CMostByteFieldC1EjRK14SMostByteRange=0x0809ca50 _ZN14CMostWordFieldC1EjRK14SMostWordRange=0x0809cc98 _ZN14CMostLongFieldC1EjRK14SMostLongRange=0x0809cf20 _ZN17CHBRPMStreamFieldC1Ev=0x0809b87c _ZTV19CRPMRequestFunction=0x09985410 _ZN19CRPMRequestFunctionC1Ev=0x0904d130 _ZTV19CRPMReleaseFunction=0x099854a8 _ZN19CRPMReleaseFunctionC1Ev=0x0904d52c _ZTV20CRPMJobStateFunction=0x09985540 _ZN20CRPMJobStateFunctionC1Ev=0x0904d830 _ZTV22CRPMReleaseAllFunction=0x099855b8 _ZN22CRPMReleaseAllFunctionC1Ev=0x0904db3c _ZTV27CRPMQueryAllocationFunction=0x09985650 _ZN27CRPMQueryAllocationFunctionC1Ev=0x0904ddd0 */
 #include "CRPMFunctions.h"
 
 CRPMRequestFunction::CRPMRequestFunction()
-    : m_wait(0), m_jobId(0, fullLongRange), m_priority(1, rpmRequestRange), m_application(1, rpmRequestRange)
+    : m_wait(0), m_jobId(0, ulongRange), m_priority(1, rpmRequestRange), m_application(1, rpmRequestRange)
 {
     m_valid = 1;
     m_instance = 0;

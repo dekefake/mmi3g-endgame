@@ -25,6 +25,7 @@ private:
 class CMostCommonFunction101 : public CMostPropertyCtl {
 public:
     CMostCommonFunction101();
+    ~CMostCommonFunction101();
     virtual void p0();
     virtual void c0();
 
@@ -57,6 +58,7 @@ private:
 class CMostCommonFunction105 : public CMostPropertyCtl {
 public:
     CMostCommonFunction105();
+    ~CMostCommonFunction105();
     virtual void p0();
     virtual void c0();
 
@@ -79,6 +81,7 @@ private:
 class CMostCommonFunctionFE1 : public CMostPropertyCtl {
 public:
     CMostCommonFunctionFE1();
+    ~CMostCommonFunctionFE1();
     virtual void p0();
     virtual void c0();
 
@@ -93,6 +96,7 @@ private:
 class CMostCommonFunctionFE2 : public CMostPropertyCtl {
 public:
     CMostCommonFunctionFE2();
+    ~CMostCommonFunctionFE2();
     virtual void p0();
     virtual void c0();
 
@@ -105,6 +109,7 @@ private:
 class CMostCommonFunctionFE3 : public CMostPropertyCtl {
 public:
     CMostCommonFunctionFE3();
+    ~CMostCommonFunctionFE3();
     virtual void p0();
     virtual void c0();
 
@@ -119,6 +124,7 @@ private:
 class CMostCommonFunctionFE4 : public CMostPropertyCtl {
 public:
     CMostCommonFunctionFE4();
+    ~CMostCommonFunctionFE4();
     virtual void p0();
     virtual void c0();
 

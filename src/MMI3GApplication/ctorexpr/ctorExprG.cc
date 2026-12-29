@@ -68,28 +68,6 @@ struct Skin {
     virtual int v63();
 };
 
-extern char x090155ec_d_0997aa54[] __asm__("d_0997aa54");
-extern char x090155ec_d_0997aad8[] __asm__("d_0997aad8");
-void x090155ec_FUN_0809cfb4(char *) __asm__("FUN_0809cfb4");
-void x090155ec_FUN_0809e644(char *) __asm__("FUN_0809e644");
-void x090155ec_FUN_08c57098(char *) __asm__("FUN_08c57098");
-void x090155ec_FUN_080ab768(char *) __asm__("FUN_080ab768");
-void f090155ec(char *self) __asm__("FUN_090155ec");
-void f090155ec(char *self)
-{
-    *(char **)(self + 0) = x090155ec_d_0997aa54;
-    initPtr(self + 140, x090155ec_d_0997aad8);
-    x090155ec_FUN_0809cfb4(self + 536);
-    x090155ec_FUN_0809e644(self + 516);
-    x090155ec_FUN_0809e644(self + 496);
-    x090155ec_FUN_08c57098(self + 448);
-    x090155ec_FUN_0809cfb4(self + 424);
-    x090155ec_FUN_0809cfb4(self + 400);
-    x090155ec_FUN_0809cfb4(self + 376);
-    x090155ec_FUN_0809e644(self + 356);
-    x090155ec_FUN_080ab768(self);
-}
-
 extern char x09023b44_d_0997beec[] __asm__("d_0997beec");
 extern char x09023b44_d_09a6ba18[] __asm__("d_09a6ba18");
 int x09023b44_FUN_08c59114() __asm__("FUN_08c59114");
@@ -259,25 +237,6 @@ void f09047034(char *self) __asm__("FUN_09047034");
 void f09047034(char *self)
 {
     x09047034_FUN_0904701c();
-}
-
-extern char x0904d28c_d_09985418[] __asm__("d_09985418");
-extern char x0904d28c_d_0998549c[] __asm__("d_0998549c");
-void x0904d28c_FUN_0809cfb4(char *) __asm__("FUN_0809cfb4");
-void x0904d28c_FUN_0809b908(char *) __asm__("FUN_0809b908");
-void x0904d28c_FUN_0809e644(char *) __asm__("FUN_0809e644");
-void x0904d28c_FUN_080ab768(char *) __asm__("FUN_080ab768");
-void f0904d28c(char *self) __asm__("FUN_0904d28c");
-void f0904d28c(char *self)
-{
-    *(char **)(self + 0) = x0904d28c_d_09985418;
-    initPtr(self + 140, x0904d28c_d_0998549c);
-    x0904d28c_FUN_0809cfb4(self + 492);
-    x0904d28c_FUN_0809cfb4(self + 468);
-    x0904d28c_FUN_0809b908(self + 400);
-    x0904d28c_FUN_0809cfb4(self + 376);
-    x0904d28c_FUN_0809e644(self + 356);
-    x0904d28c_FUN_080ab768(self);
 }
 
 extern char x0904f790_d_09985b40[] __asm__("d_09985b40");

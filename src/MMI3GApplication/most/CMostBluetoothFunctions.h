@@ -34,6 +34,7 @@ private:
 class CMostInquiryFunction : public CMostPropertyCtl {
 public:
     CMostInquiryFunction();
+    ~CMostInquiryFunction();
     virtual void p0();
     virtual void c0();
 
@@ -48,6 +49,7 @@ private:
 class CMostSetPasskeyFunction : public CMostPropertyCtl {
 public:
     CMostSetPasskeyFunction();
+    ~CMostSetPasskeyFunction();
     virtual void p0();
     virtual void c0();
 
@@ -83,6 +85,7 @@ private:
 class CMostConnectServiceFunction : public CMostPropertyCtl {
 public:
     CMostConnectServiceFunction();
+    ~CMostConnectServiceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -107,6 +110,7 @@ private:
 class CMostConnectDeviceFunction : public CMostPropertyCtl {
 public:
     CMostConnectDeviceFunction();
+    ~CMostConnectDeviceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -119,6 +123,7 @@ private:
 class CMostDisconnectDeviceFunction : public CMostPropertyCtl {
 public:
     CMostDisconnectDeviceFunction();
+    ~CMostDisconnectDeviceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -144,6 +149,7 @@ private:
 class CMostServiceResponseFunction : public CMostPropertyCtl {
 public:
     CMostServiceResponseFunction();
+    ~CMostServiceResponseFunction();
     virtual void p0();
     virtual void c0();
 
@@ -158,6 +164,7 @@ private:
 class CMostSetBluetoothEnableFunction : public CMostPropertyCtl {
 public:
     CMostSetBluetoothEnableFunction();
+    ~CMostSetBluetoothEnableFunction();
     virtual void p0();
     virtual void c0();
 
@@ -193,6 +200,7 @@ private:
 class CMostSetDeviceNameFunction : public CMostPropertyCtl {
 public:
     CMostSetDeviceNameFunction();
+    ~CMostSetDeviceNameFunction();
     virtual void p0();
     virtual void c0();
 
@@ -206,6 +214,7 @@ private:
 class CMostAddDeviceFunction : public CMostPropertyCtl {
 public:
     CMostAddDeviceFunction();
+    ~CMostAddDeviceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -218,6 +227,7 @@ private:
 class CMostSetDefaultDeviceFunction : public CMostPropertyCtl {
 public:
     CMostSetDefaultDeviceFunction();
+    ~CMostSetDefaultDeviceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -231,6 +241,7 @@ private:
 class CMostKickDefaultDeviceFunction : public CMostPropertyCtl {
 public:
     CMostKickDefaultDeviceFunction();
+    ~CMostKickDefaultDeviceFunction();
     virtual void p0();
     virtual void c0();
 
@@ -243,6 +254,7 @@ private:
 class CMostSetDeviceTrustFunction : public CMostPropertyCtl {
 public:
     CMostSetDeviceTrustFunction();
+    ~CMostSetDeviceTrustFunction();
     virtual void p0();
     virtual void c0();
 
@@ -267,6 +279,7 @@ private:
 class CMostConnectBTPhoneConnectorFunction : public CMostPropertyCtl {
 public:
     CMostConnectBTPhoneConnectorFunction();
+    ~CMostConnectBTPhoneConnectorFunction();
     virtual void p0();
     virtual void c0();
 
@@ -312,6 +325,7 @@ private:
 class CMostRemoveAuthenticationFunction : public CMostPropertyCtl {
 public:
     CMostRemoveAuthenticationFunction();
+    ~CMostRemoveAuthenticationFunction();
     virtual void p0();
     virtual void c0();
 

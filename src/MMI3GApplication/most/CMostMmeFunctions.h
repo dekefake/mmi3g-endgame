@@ -34,6 +34,7 @@ private:
 class CMostMmeFunction122 : public CMostPropertyCtl {
 public:
     CMostMmeFunction122();
+    ~CMostMmeFunction122();
     virtual void p0();
     virtual void c0();
 
@@ -73,6 +74,7 @@ private:
 class CMostMmeFunction125 : public CMostPropertyCtl {
 public:
     CMostMmeFunction125();
+    ~CMostMmeFunction125();
     virtual void p0();
     virtual void c0();
 
@@ -90,6 +92,7 @@ private:
 class CMostMmeFunction121 : public CMostPropertyCtl {
 public:
     CMostMmeFunction121();
+    ~CMostMmeFunction121();
     virtual void p0();
     virtual void c0();
 
