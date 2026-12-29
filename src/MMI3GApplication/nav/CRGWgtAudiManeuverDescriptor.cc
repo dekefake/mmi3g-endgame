@@ -619,7 +619,7 @@ extern const unsigned char rgExitMain[] __asm__("d_0947b994");
 
 void CRGWgtAudiManeuverDescriptor::setExit(CRGAudiManDescriptor &d, int right, int lanes, int mainRoad)
 {
-    register int t __asm__("r1");
+    int t;
     if (right)
         t = 1;
     else
@@ -627,7 +627,6 @@ void CRGWgtAudiManeuverDescriptor::setExit(CRGAudiManDescriptor &d, int right, i
     int i = t;
     if (mainRoad)
         i += 2;
-    __asm__("" : : "r"(t));
     d.setSymbol(rgExitSymbol[i]);
     unsigned char v = rgExitDirection[i];
     d.setDirection(v);

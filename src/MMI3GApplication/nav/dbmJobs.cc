@@ -316,7 +316,7 @@ void checkJobMemory(const char *name)
 
 int startScoutJob(const SScoutJob *job, SScoutQueue *queue)
 {
-    if (__builtin_expect(!job || !queue, 0)) {
+    if ((!job || !queue) != 0) {
         navTrace(xacTraceChannel, dbmStartVsvJobJobText, -1, 1111);
         return -1;
     }

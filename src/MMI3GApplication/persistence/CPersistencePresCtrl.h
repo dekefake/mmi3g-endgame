@@ -590,6 +590,7 @@ private:
     CIOCPresCtrlDevice *gateway() __asm__("FUN_088fd5dc");
     CIOCPresCtrlDevice *front() __asm__("FUN_088fd638");
     CIOCPresCtrlLin *lin() __asm__("FUN_088fd954");
+    CIOCPresCtrlVersion *processor() __asm__("FUN_088fddb4");
     CIOCPresCtrlVersion *hardwareVersionIOC() __asm__("FUN_088fde14");
     CIOCPresCtrlVersion *softwareVersionIOC() __asm__("FUN_088fde74");
 

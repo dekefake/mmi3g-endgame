@@ -360,7 +360,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   lowest slot, whatever the declaration order; scalars whose address is taken get theirs later, in argument
   evaluation order. When the two words of a `const &` argument sit above the scalar temporaries (`{36, 0}` at
   `@(12)`/`@(16)` above `0` and `3`), the argument is a `long long` temporary: `o->req(3, 36LL, &m, 0)`
-  (MMI3GApplication `eng/levelRequest.cc`).
+  (MMI3GApplication `persistence/CIOCPresCtrlAmiCable_processEvent.cc`).
 - **A `short` parameter stored to `@r15` at entry and reloaded with `mov.w`/`extu.w` at each use**: its address
   is taken by an inline that takes a reference, `template <class T> void nv_align(T &v, unsigned m) { v = (v + m) &
   ~m; }`; both masks are computed into locals before the first call when the original loads both fields before
@@ -499,10 +499,9 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (`mov.l r8,@(8,r14)` next to `mov r14,r8; add #4,r8` for the neighbouring field and the call): every access to a
   `BLKmode` local at a non-zero frame offset computes `&m` into a fresh pseudo. cse1 merges them, and gcse merges
   them across blocks; combine folds only the first use after the definition (the only one with a log link), and cse
-  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). So the direct store means
-  the unit has no gcse (`-fno-gcse`) and the store is the address's first use. Try the flag on a parked family
-  before reshaping the source (MMI3GApplication `audio/saRequestFlag.cc`, 18 functions parked through several
-  rounds).
+  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). The direct store
+  means the first fields belong to a base class: `struct Request : RequestHeader`, the header holding the client, type
+  and pointer (`hb/CSPH*SANotification.cc`, 44 functions). `-fno-gcse` gives the same bytes but was not the flag.
 - **Three words copied load, load, store, load, store, store** (`mov.l @r5,r1; mov.l @(8,r5),r2; mov.l r1,@r4;
   mov.l @(4,r5),r1; mov.l r2,@(8,r4); mov.l r1,@(4,r4)`): an `int` followed by a `long long` member, each assigned
   on its own; three `int` members or a 12-byte struct copy give other orders or a `__movstrSI12_i4` call
@@ -16872,3 +16871,50 @@ Most near misses came from what one cse block can see. It ends at a label and at
   `const char &`.
 - **A `const T &` argument that points at a zero on the stack**: the caller passes a literal (`assign(0)`).
 - **Classes with virtual functions defined in a `.cc`** need `#pragma interface`, or the file emits their vtables.
+### Getting rid of gotos, pins and empty asms (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **`goto warn; ... goto done;` after a search loop**: initialise a status, set it to 0 and `break` in the match, then `if (status != 0) trace.warning(...)`. gcse bypasses the test for every path on which the
+  status is a known constant, so no test is left in the code (`media/CExtMed7F.cc`).
+- **An assert followed by `goto fail`, sharing the failure path with other checks**: an assert that is an expression, `#define VERIFY(c, line) ((c) || (hbAssertFailed(line, file), 0))`, in one condition:
+  `if (VERIFY(m_a, 696) && VERIFY(m_b, 696) && isActive()) { ... } else { ... }`. Several asserts with the same line number are the sign of it (`bt/CGBluetoothDevCtrl.cc`).
+- **A ladder of `if (type == n) { ...; goto ok; }`**: an `if`/`else if` chain with empty arms; each value is a local of the arm that reads it (`hb/CSPH*SARequest.cc`).
+- **A shared `return -1` behind `{ r = n; goto out; }` arms**: two plain switches with a `return` per case (`hb/CSPH*IdConversion.cc`).
+- **A pinned pointer and a `do`/`while` over a list**: `for (int i = 0; i < m_list.count() && !found; i++)` with a list class and an inline `count()`. Reading `m_list.m_count` directly gives another base register.
+- **A pinned base register with an offset**: a getter that returns a reference, or a temporary bound to `const int &` when the types differ. An index pinned to be computed first is a table counted from 1 (`names[value - 1]`).
+- **A pin on r4 to r7 that nothing seems to use**: an argument of a call or trace is missing.
+- **`if (a) goto X; if (b) { X:` where `x == 4 || x == 6` gets folded into a range test**: the tests are calls of an inline predicate (`sub->isState(4) || sub->isState(6)`, `isNull(p) | isNull(q)`), whose results are not folded.
+- **A callee-saved register that is saved but never used**: a `bool` loop flag, `while (!isEnd) { if (size) ...; else isEnd = true; }`. The jumps are threaded past the flag, its register stays in the prologue
+  (`systemconfig/CTracePersistence.cc`).
+- **Nested tests whose failures all reach one shared tail**: `bool isDone = false;`, set at the end of the innermost block, and `if (!isDone) { ... }` after it (`media/CMedParkedC.cc`, `media/CMed9Trace2.cc`).
+- **`default` work shared by nested switches**: `break` everywhere and one `if (result) { ... }` on the status after the outer switch (`nav/convertPosition.cc`).
+- **`goto failed` behind every check of a lock/check/unlock function**: positive nesting. Plain checks are one `&&` chain, a check with a trace is `if (mark < 0) { trace } else if (...) { ... }`, the success path returns from the
+  innermost block and the failure code follows (`xaclib/xacNames.c`). A plain comparison next to a truth value in the chain gets folded (`movt`/`negc`); it has an `if` of its own (`xacGetPoiLinks`).
+- **A `goto` out of nested blocks**: a flag, set where the jump was, with `break` inside loops and switches, and `if (!isDone)` around what the jump skipped. The test disappears like the status test above.
+  A flag also stands for `!a && b` chains over many members (`dvd/CGMappingTable.cc`).
+- **`__builtin_expect(a && b, x)`**: `(a && b) != 0`.
+- **A pinned status that is 0 before a trace object**: declare it after the trace object, `CHBTrace trace(...); int isFound = 0;` (`misc24/TraceAV24A.cc`).
+
+### Turning offset casts into members (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **Who owns a function**: the assert file name and trace name it uses, the vtable slot that holds its address, and declarations with its address in other headers (`grep FUN_<address>`). `*SAEvent.cc` and `*Names.cc` give
+  the name of a request id.
+- **`add #124,r1; mov.l @(12,r1)` against `mov.w #136,r0; mov.l @(r0,r4)`**: the first reads the member by value, the second goes through a getter that returns a reference. An index into a member array adds the
+  offset another way than separate members do (`telephony/CPBTTelStartupHandler_resetStates.cc`).
+- **Attribute setters of a stub**: plain members, `if (m_states[n] != 2 || m_attributes.m_x != value) { ... }` (`hb/*StubSetters.cc`).
+- **`operator==` over many members**: `if (this == &other) return true; bool isEqual = m_a == other.m_a; if (isEqual) isEqual = m_b == other.m_b;` or one `&&` chain that sets a `bool`. A byte compare with
+  `signed char` temporaries is an `unsigned char` member; `& 0xffffff` on both sides is a 24 bit bit-field (`audio/tunerMediaValueEquality.cc`).
+- **Payload stores of request senders**: inline accessors `payload().values().data()`; `char` and `short` fields go through an inline setter that takes a `const char &`.
+- **Setters on a MOST function**: `m_x.set(value)` on a `CHBParaNumber` (24 bytes), `CHBParaBool` (20), `CHBParaStream` (68) or `CHBParaString` (48), then `m_mask.set(n)` on a `CHBParameterMask` (`*_setters.cc`). The
+  parameter has the type of the overload; where that differs, the value is converted in the call.
+- **Trace texts name the method**: `CIOCPresCtrlFront::requestReadInt key(%llx)` gives class, method and parameters; the second text of a copied method can still name the class it was copied from
+  (`persistence/CIOCPresCtrl*_unsupported.cc`).
+- **`extu.b` too much after an `||` of two compares**: the test is an `int`, not a `bool`. Put it in an inline function that returns `int`, or in an `int` local (`persistence/CIOCPresCtrl_readBuffer.cc`).
+- **Range test on a `long long` with other registers**: `key >= a && key <= b` and `case a: case b:` (or `case a ... b:`) give the same `addc` test with other registers. Try the `switch` when the methods next to it use one
+  (`persistence/CIOCPresCtrlLin_request.cc`).
+- **Direct call of a virtual method on `this`**: the original called it with its class name, `CIOCPresCtrlFront::processNextQueueElem()`.
+- **`const T *const` globals** load at another place than `const T *` ones: GCC may move the load of a constant (`logPrefix` in `persistence/CIOCPresCtrlLin_*.cc`).
+- **A class with virtual functions that is defined in a `.cc`** needs `#pragma interface`, or its vtable is emitted and the split step fails.
+- **Prototype and definition must have the same signature**: the firmware name belongs to the prototype. A definition with other parameter types is an overload without a name, which the build and `clscheck.py` drop
+  without a message. Compare the set of defined functions before and after a rewrite.
+- **`int ok1 = 0; if (ok0 && get(...)) ok1 = 1;` per argument**: `bool ok = true; ok = ok && message->getInt(name, &value);` per argument, then `if (!ok) status = 1;` (`bt/CSGObjectAccessApi_responses.cc`,
+  `bt/CSG*ApiHandle.cc`). The API classes derive from `gcf/CGcfApiBase.h`; the message id next to a call is a pointer to the `HandleResp_*` member that the callback object gets.

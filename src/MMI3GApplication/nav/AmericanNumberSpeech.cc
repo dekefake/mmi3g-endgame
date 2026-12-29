@@ -7,8 +7,8 @@ extern const char *const s_americanTeens[] __asm__("d_0946d760");
 extern const char *const s_americanFinalTeens[] __asm__("d_0946d788");
 extern const char *const s_americanTyEndings[] __asm__("d_0946d7b0");
 extern const char *const s_americanDyEndings[] __asm__("d_0946d7b8");
-extern const char *const s_americanOrdinals[] __asm__("d_0946d7bc");
-extern const char *const s_americanOrdinalStarts[] __asm__("d_0946d7ec");
+extern const char *const s_americanOrdinals[] __asm__("d_0946d7c0");
+extern const char *const s_americanOrdinalStarts[] __asm__("d_0946d7f0");
 
 extern const char hundredp[] __asm__("s_0946d248");
 extern const char hundred[] __asm__("s_0946d254");
@@ -101,11 +101,9 @@ int appendAmericanOrdinal(CSpeechText *text, short value, int isSplit)
 {
     if (value >= 1 && value <= 12) {
         if ((isSplit && value <= 3) != 0) {
-            register const char *const *starts __asm__("r0") = s_americanOrdinalStarts;
-            return appendText(text, starts[value]);
+            return appendText(text, s_americanOrdinalStarts[value - 1]);
         }
-        register const char *const *ordinals __asm__("r0") = s_americanOrdinals;
-        return appendText(text, ordinals[value]);
+        return appendText(text, s_americanOrdinals[value - 1]);
     }
     speechRangeError(text, zfsEngl, zfsEnglNth, value);
     return 0;

@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-class CBthsHmiCtrl26A {
-public:
-    int bthsId() const __asm__("FUN_08825314");
-
-    char m_0[0x134];
-    char *m_134;
-};
+#include "CBthsHmiCtrlClass.h"
 
 class CBthsPhonebook26A {
 public:
@@ -17,7 +10,7 @@ public:
 
 private:
     char m_0[0x4c];
-    CBthsHmiCtrl26A *m_hmi40;
+    CBthsHmiCtrl *m_hmi40;
 };
 
 extern const CHBTraceInfo trace08833c04 __asm__("d_09cfd1f0");
@@ -29,16 +22,8 @@ void CBthsPhonebook26A::f08833c04(const CHBString &s)
     if (trace.isEnabled(64))
         trace.debug(msg08833c04, m_hmi40->bthsId());
     int mode = 0x91;
-    if (((const char *const *)&s)[0][17] != '+')
+    if (s.c_str()[0] != '+')
         mode = 0x81;
-    char *h = (char *)m_hmi40;
-    register int k __asm__("r1") = 0x134;
-    char *proxy = *(char **)(h + k);
-    if (proxy) {
-        char *vt = *(char **)proxy;
-        k += 8;
-        vt += k;
-        CHBString str(s);
-        ((int (*)(char *, CHBString *, int))*(int *)(vt + 32))(proxy, &str, mode);
-    }
+    if (m_hmi40->m_access.api())
+        m_hmi40->m_access.api()->v87(s, mode);
 }

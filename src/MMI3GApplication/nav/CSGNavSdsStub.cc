@@ -84,6 +84,9 @@ public:
 private:
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     void send(int client, CSGNavSdsNotification *message) __asm__("FUN_0806f404");
+    void setCurrentLD(const CNavLocation &value) __asm__("FUN_08dcf5a4");
+    void setDestinationCount(const int &value) __asm__("FUN_08dcf604");
+    void setCallResult(int value) __asm__("FUN_08dcf6dc");
     void notify(unsigned id) __asm__("FUN_08dcf3bc");
     CSGNavSdsNotification *createAttribute(const CSGNavSdsClient &client) __asm__("FUN_08dceb88");
     void sendAttribute(int client, CSGNavSdsNotification *message) __asm__("FUN_0806ed8c");
@@ -216,4 +219,28 @@ void CSGNavSdsStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSGNavSdsStub::setCurrentLD(const CNavLocation &value)
+{
+    if (m_currentLDState != 2 || !(m_currentLD == value)) {
+        m_currentLD = value;
+        notify(0xc0000005);
+    }
+}
+
+void CSGNavSdsStub::setDestinationCount(const int &value)
+{
+    if (m_destinationCountState == 2 && m_destinationCount == value)
+        return;
+    m_destinationCount = value;
+    notify(0xc0000004);
+}
+
+void CSGNavSdsStub::setCallResult(int value)
+{
+    if (m_callResultState == 2 && m_callResult == value)
+        return;
+    m_callResult = value;
+    notify(0xc0000000);
 }

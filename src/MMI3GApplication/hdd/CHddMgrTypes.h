@@ -65,6 +65,7 @@ public:
 
 class CHddModes {
 public:
+    bool operator==(const CHddModes &other) const __asm__("FUN_08539a86");
     CHddModes(const CHddModes &modes);
     ~CHddModes();
     CHddModes &operator=(const CHddModes &modes) __asm__("FUN_08539a3a");

@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CSwdlFlashC1Ev=0x086de010 _ZN10CSwdlFlashD1Ev=0x086de0a0 strlen=0x0804cc08 memcmp=0x0804b44c memcpy=0x08049910 */
 #include "CASWDLString.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern "C" {
 unsigned strlen(const char *text);
@@ -52,9 +53,8 @@ unsigned fpgaVersion(unsigned address)
         return 0;
     }
     if (header[0] != '.' || header[1] != 'H' || header[2] != 'D' || header[3] != 'G') {
-        do {
-            trace.info(s_headerWrong, (unsigned char)header[3], (unsigned char)header[2], (unsigned char)header[1], (unsigned char)header[0]);
-        } while (0);
+        TRACE_INFO(trace, s_headerWrong, (unsigned char)header[3], (unsigned char)header[2], (unsigned char)header[1],
+            (unsigned char)header[0]);
         return 0;
     }
     unsigned offset = findMark(address, CASWDLString(s_revisionMark), CASWDLString(s_dataMark));
@@ -130,9 +130,8 @@ unsigned iocVersion(unsigned address)
         return 0;
     }
     if (signature[0] != (char)0xeb || signature[1] != 0x7e || signature[2] != (char)0xff || signature[3] != 0) {
-        do {
-            trace.info(s_signatureWrong, (unsigned char)signature[0], (unsigned char)signature[1], (unsigned char)signature[2], (unsigned char)signature[3]);
-        } while (0);
+        TRACE_INFO(trace, s_signatureWrong, (unsigned char)signature[0], (unsigned char)signature[1],
+            (unsigned char)signature[2], (unsigned char)signature[3]);
         return 0;
     }
     unsigned char version[4];
@@ -149,8 +148,6 @@ unsigned iocVersion(unsigned address)
         trace.info(s_typeFailed);
         return 0;
     }
-    do {
-        trace.info(s_typeVersion, version[0], version[1], version[2], version[3]);
-    } while (0);
+    TRACE_INFO(trace, s_typeVersion, version[0], version[1], version[2], version[3]);
     return (version[3] & 15) << 24 | version[2] << 16 | version[1] << 8 | version[0];
 }

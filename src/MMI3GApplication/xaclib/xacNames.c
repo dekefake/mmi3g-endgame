@@ -217,17 +217,14 @@ int xacIsNameInArea(unsigned name, unsigned area)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_areaLocked, name);
-        goto failed;
+    } else if (!xacCheckArea(name, area)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_areaChanged, name);
+        } else {
+            xacUnlock(g_areaLock, 961);
+            return 1;
+        }
     }
-    if (xacCheckArea(name, area))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_areaChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_areaLock, 961);
-    return 1;
-failed:
     xacUnlock(g_areaLock, 966);
     return 0;
 }
@@ -366,17 +363,14 @@ int xacGetNameInfo(unsigned name, SXacNameInfo *info)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_infoLocked, name);
-        goto failed;
+    } else if (!xacReadNameInfo(state, name, info)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_infoChanged, name);
+        } else {
+            xacUnlock(g_infoLock, 2385);
+            return 0;
+        }
     }
-    if (xacReadNameInfo(state, name, info))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_infoChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_infoLock, 2385);
-    return 0;
-failed:
     xacUnlock(g_infoLock, 2390);
     return -1;
 }
@@ -423,23 +417,20 @@ int xacGetNameLanguage(unsigned name, int *language)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_languageLocked, name);
-        goto failed;
+    } else if (!xacReadNameChunk(0, name, 1, &chunk)) {
+        index = xacNameIndex(name);
+        if (index < 0 || index >= chunk.m_count) {
+            xacTrace(s_languageBadName, name);
+        } else {
+            *language = xacLanguageOf(index, &chunk);
+            if (mark != xacCheckMark()) {
+                xacTrace(s_languageChanged, name);
+            } else {
+                xacUnlock(g_languageLock, 3410);
+                return 0;
+            }
+        }
     }
-    if (xacReadNameChunk(0, name, 1, &chunk))
-        goto failed;
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk.m_count) {
-        xacTrace(s_languageBadName, name);
-        goto failed;
-    }
-    *language = xacLanguageOf(index, &chunk);
-    if (mark != xacCheckMark()) {
-        xacTrace(s_languageChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_languageLock, 3410);
-    return 0;
-failed:
     xacUnlock(g_languageLock, 3415);
     return -1;
 }
@@ -472,17 +463,14 @@ int xacGetNameType(unsigned name, int *type)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_typeLocked, name);
-        goto failed;
+    } else if (!xacReadNameType(name, type)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_typeChanged, name);
+        } else {
+            xacUnlock(g_typeLock, 3348);
+            return 0;
+        }
     }
-    if (xacReadNameType(name, type))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_typeChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_typeLock, 3348);
-    return 0;
-failed:
     xacUnlock(g_typeLock, 3353);
     return -1;
 }
@@ -664,33 +652,30 @@ int xacGetFirstNameInArea(unsigned area, unsigned *name)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_firstLocked, area);
-        goto failed;
-    }
-    if (xacReadNameChunk(0, area, 9, &chunk))
-        goto failed;
-    areaIndex = xacNameIndex(area);
-    if (areaIndex < 0 || areaIndex >= chunk.m_count) {
-        xacTrace(s_firstBadArea, area);
-        goto failed;
-    }
-    kind = chunk.m_place & 0xf0000000;
-    if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
-        xacTrace(s_firstBadKind, chunk.m_place, area);
-        goto failed;
-    }
-    for (index = 0; index < chunk.m_count; index++) {
-        if (xacIsInArea(&chunk, index, areaIndex)) {
-            *name = xacNameId(chunk.m_place, chunk.m_layer, index);
-            break;
+    } else if (!xacReadNameChunk(0, area, 9, &chunk)) {
+        areaIndex = xacNameIndex(area);
+        if (areaIndex < 0 || areaIndex >= chunk.m_count) {
+            xacTrace(s_firstBadArea, area);
+        } else {
+            kind = chunk.m_place & 0xf0000000;
+            if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
+                xacTrace(s_firstBadKind, chunk.m_place, area);
+            } else {
+                for (index = 0; index < chunk.m_count; index++) {
+                    if (xacIsInArea(&chunk, index, areaIndex)) {
+                        *name = xacNameId(chunk.m_place, chunk.m_layer, index);
+                        break;
+                    }
+                }
+                if (mark != xacCheckMark()) {
+                    xacTrace(s_firstChanged, area);
+                } else {
+                    xacUnlock(g_firstLock, 4317);
+                    return 0;
+                }
+            }
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_firstChanged, area);
-        goto failed;
-    }
-    xacUnlock(g_firstLock, 4317);
-    return 0;
-failed:
     *name = XAC_NO_NAME;
     xacUnlock(g_firstLock, 4323);
     return -1;
@@ -713,33 +698,30 @@ int xacGetLastNameInArea(unsigned area, unsigned *name)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_lastLocked, area);
-        goto failed;
-    }
-    if (xacReadNameChunk(0, area, 9, &chunk))
-        goto failed;
-    areaIndex = xacNameIndex(area);
-    if (areaIndex < 0 || areaIndex >= chunk.m_count) {
-        xacTrace(s_lastBadArea, area);
-        goto failed;
-    }
-    kind = chunk.m_place & 0xf0000000;
-    if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
-        xacTrace(s_lastBadKind, chunk.m_place, area);
-        goto failed;
-    }
-    for (index = chunk.m_count - 1; index >= 0; index--) {
-        if (xacIsInArea(&chunk, index, areaIndex)) {
-            *name = xacNameId(chunk.m_place, chunk.m_layer, index);
-            break;
+    } else if (!xacReadNameChunk(0, area, 9, &chunk)) {
+        areaIndex = xacNameIndex(area);
+        if (areaIndex < 0 || areaIndex >= chunk.m_count) {
+            xacTrace(s_lastBadArea, area);
+        } else {
+            kind = chunk.m_place & 0xf0000000;
+            if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
+                xacTrace(s_lastBadKind, chunk.m_place, area);
+            } else {
+                for (index = chunk.m_count - 1; index >= 0; index--) {
+                    if (xacIsInArea(&chunk, index, areaIndex)) {
+                        *name = xacNameId(chunk.m_place, chunk.m_layer, index);
+                        break;
+                    }
+                }
+                if (mark != xacCheckMark()) {
+                    xacTrace(s_lastChanged, area);
+                } else {
+                    xacUnlock(g_lastLock, 4484);
+                    return 0;
+                }
+            }
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_lastChanged, area);
-        goto failed;
-    }
-    xacUnlock(g_lastLock, 4484);
-    return 0;
-failed:
     *name = XAC_NO_NAME;
     xacUnlock(g_lastLock, 4490);
     return -1;
@@ -763,40 +745,35 @@ int xacGetPreviousNameInArea(unsigned name, unsigned area, unsigned *previous)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_previousLocked, name);
-        goto failed;
-    }
-    if (xacReadNameChunk(0, name, 9, &chunk))
-        goto failed;
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk.m_count) {
-        xacTrace(s_previousBadName, name);
-        goto failed;
-    }
-    areaIndex = xacNameIndex(area);
-    if (areaIndex < 0 || areaIndex >= chunk.m_count) {
-        xacTrace(s_previousBadArea, area);
-        goto failed;
-    }
-    kind = chunk.m_place & 0xf0000000;
-    if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
-        xacTrace(s_previousBadKind, chunk.m_place, name);
-        goto failed;
-    }
-    if (xacNamePlace(name) != xacNamePlace(area))
-        goto failed;
-    for (i = index - 1; i >= 0; i--) {
-        if (xacIsInArea(&chunk, i, areaIndex)) {
-            *previous = xacNameId(chunk.m_place, chunk.m_layer, i);
-            break;
+    } else if (!xacReadNameChunk(0, name, 9, &chunk)) {
+        index = xacNameIndex(name);
+        if (index < 0 || index >= chunk.m_count) {
+            xacTrace(s_previousBadName, name);
+        } else {
+            areaIndex = xacNameIndex(area);
+            if (areaIndex < 0 || areaIndex >= chunk.m_count) {
+                xacTrace(s_previousBadArea, area);
+            } else {
+                kind = chunk.m_place & 0xf0000000;
+                if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
+                    xacTrace(s_previousBadKind, chunk.m_place, name);
+                } else if (xacNamePlace(name) == xacNamePlace(area)) {
+                    for (i = index - 1; i >= 0; i--) {
+                        if (xacIsInArea(&chunk, i, areaIndex)) {
+                            *previous = xacNameId(chunk.m_place, chunk.m_layer, i);
+                            break;
+                        }
+                    }
+                    if (mark != xacCheckMark()) {
+                        xacTrace(s_previousChanged, name);
+                    } else {
+                        xacUnlock(g_previousLock, 4664);
+                        return 0;
+                    }
+                }
+            }
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_previousChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_previousLock, 4664);
-    return 0;
-failed:
     *previous = XAC_NO_NAME;
     xacUnlock(g_previousLock, 4670);
     return -1;
@@ -820,40 +797,35 @@ int xacGetNextNameInArea(unsigned name, unsigned area, unsigned *next)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_nextLocked, name);
-        goto failed;
-    }
-    if (xacReadNameChunk(0, name, 9, &chunk))
-        goto failed;
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk.m_count) {
-        xacTrace(s_nextBadName, name);
-        goto failed;
-    }
-    areaIndex = xacNameIndex(area);
-    if (areaIndex < 0 || areaIndex >= chunk.m_count) {
-        xacTrace(s_nextBadArea, area);
-        goto failed;
-    }
-    kind = chunk.m_place & 0xf0000000;
-    if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
-        xacTrace(s_nextBadKind, chunk.m_place, name);
-        goto failed;
-    }
-    if (xacNamePlace(name) != xacNamePlace(area))
-        goto failed;
-    for (i = index + 1; i < chunk.m_count; i++) {
-        if (xacIsInArea(&chunk, i, areaIndex)) {
-            *next = xacNameId(chunk.m_place, chunk.m_layer, i);
-            break;
+    } else if (!xacReadNameChunk(0, name, 9, &chunk)) {
+        index = xacNameIndex(name);
+        if (index < 0 || index >= chunk.m_count) {
+            xacTrace(s_nextBadName, name);
+        } else {
+            areaIndex = xacNameIndex(area);
+            if (areaIndex < 0 || areaIndex >= chunk.m_count) {
+                xacTrace(s_nextBadArea, area);
+            } else {
+                kind = chunk.m_place & 0xf0000000;
+                if (kind != 0x80000000 && kind != 0 && kind != 0x90000000) {
+                    xacTrace(s_nextBadKind, chunk.m_place, name);
+                } else if (xacNamePlace(name) == xacNamePlace(area)) {
+                    for (i = index + 1; i < chunk.m_count; i++) {
+                        if (xacIsInArea(&chunk, i, areaIndex)) {
+                            *next = xacNameId(chunk.m_place, chunk.m_layer, i);
+                            break;
+                        }
+                    }
+                    if (mark != xacCheckMark()) {
+                        xacTrace(s_nextChanged, name);
+                    } else {
+                        xacUnlock(g_nextLock, 4857);
+                        return 0;
+                    }
+                }
+            }
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_nextChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_nextLock, 4857);
-    return 0;
-failed:
     *next = XAC_NO_NAME;
     xacUnlock(g_nextLock, 4863);
     return -1;
@@ -874,35 +846,42 @@ int xacGetMainName(unsigned name, unsigned *main)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_mainLocked, name);
-        goto failed;
-    }
-    if ((name & 0xc0000000) == 0x40000000 || (name & 0xc0000000) == 0xc0000000 || (name & 0xf0000000) == 0x10000000) {
-        *main = name;
     } else {
-        SXacNameEntry *entry;
-        if (xacReadNameChunk(0, name, 1, &chunk))
-            goto failed;
-        index = xacNameIndex(name);
-        if (index < 0 || index >= chunk.m_count) {
-            xacTrace(s_mainBadName, name);
-            goto failed;
-        }
-        entry = xacEntry(&chunk, index);
-        if (entry->m_flags >> 5 & 1) {
-            if (xacReadNameChunk(0, name, 9, &chunk))
-                goto failed;
-            index = xacAreaOf(&chunk, index);
-            *main = xacNameId(chunk.m_place, chunk.m_layer, index);
-        } else
+        int isFailed = 0;
+        if ((name & 0xc0000000) == 0x40000000 || (name & 0xc0000000) == 0xc0000000 || (name & 0xf0000000) == 0x10000000) {
             *main = name;
+        } else {
+            SXacNameEntry *entry;
+            if (xacReadNameChunk(0, name, 1, &chunk)) {
+                isFailed = 1;
+            } else {
+                index = xacNameIndex(name);
+                if (index < 0 || index >= chunk.m_count) {
+                    xacTrace(s_mainBadName, name);
+                    isFailed = 1;
+                } else {
+                    entry = xacEntry(&chunk, index);
+                    if (entry->m_flags >> 5 & 1) {
+                        if (xacReadNameChunk(0, name, 9, &chunk)) {
+                            isFailed = 1;
+                        } else {
+                            index = xacAreaOf(&chunk, index);
+                            *main = xacNameId(chunk.m_place, chunk.m_layer, index);
+                        }
+                    } else
+                        *main = name;
+                }
+            }
+        }
+        if (!isFailed) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_mainChanged, name);
+            } else {
+                xacUnlock(g_mainLock, 5062);
+                return 0;
+            }
+        }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_mainChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_mainLock, 5062);
-    return 0;
-failed:
     *main = XAC_NO_NAME;
     xacUnlock(g_mainLock, 5068);
     return -1;
@@ -927,22 +906,21 @@ int xacGetNextAliasName(unsigned name, unsigned *alias)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_aliasLocked, name);
-        goto failed;
+    } else {
+        block = xacReadAliasBlock(state, 0, name, 8);
+        if (!block) {
+            xacTrace(s_aliasNoBlock, name);
+        } else {
+            index = name & 15;
+            *alias = xacNamePlace(xacNamePlace(name)) | xacNameIndex(block->m_aliases[index]);
+            if (mark != xacCheckMark()) {
+                xacTrace(s_aliasChanged, name);
+            } else {
+                xacUnlock(g_aliasLock, 5134);
+                return 0;
+            }
+        }
     }
-    block = xacReadAliasBlock(state, 0, name, 8);
-    if (!block) {
-        xacTrace(s_aliasNoBlock, name);
-        goto failed;
-    }
-    index = name & 15;
-    *alias = xacNamePlace(xacNamePlace(name)) | xacNameIndex(block->m_aliases[index]);
-    if (mark != xacCheckMark()) {
-        xacTrace(s_aliasChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_aliasLock, 5134);
-    return 0;
-failed:
     *alias = XAC_NO_NAME;
     xacUnlock(g_aliasLock, 5140);
     return -1;
@@ -961,21 +939,16 @@ int xacGetNameRange(unsigned name, unsigned *range)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_rangeLocked, name);
-        goto failed;
+    } else if (!xacReadNameChunk(0, name, 1, &chunk) && chunk.m_count) {
+        range[0] = xacNamePlace(name) | xacNameIndex(0);
+        range[1] = xacNamePlace(name) | xacNameIndex(chunk.m_count - 1);
+        if (mark != xacCheckMark()) {
+            xacTrace(s_rangeChanged, name);
+        } else {
+            xacUnlock(g_rangeLock, 5193);
+            return 0;
+        }
     }
-    if (xacReadNameChunk(0, name, 1, &chunk))
-        goto failed;
-    if (!chunk.m_count)
-        goto failed;
-    range[0] = xacNamePlace(name) | xacNameIndex(0);
-    range[1] = xacNamePlace(name) | xacNameIndex(chunk.m_count - 1);
-    if (mark != xacCheckMark()) {
-        xacTrace(s_rangeChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_rangeLock, 5193);
-    return 0;
-failed:
     range[0] = XAC_NO_NAME;
     range[1] = XAC_NO_NAME;
     xacUnlock(g_rangeLock, 5201);

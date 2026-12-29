@@ -152,26 +152,28 @@ int xacReadTmcLocationName(const char *table, unsigned location, char *name, uns
     unsigned offset;
     int result = -1;
 
+    int isDone = 0;
     if (table) {
         if (!name || !size)
-            goto done;
-        *name = 0;
-        result = 0;
-        if (location) {
-            location--;
-            if ((unsigned)table[0] <= 5) {
-                result = copyPlain(table, location, name, size);
-            } else if ((unsigned char)(table[0] - 16) <= 15) {
-                offset = readLong((const unsigned *)(table + 8));
-                if (offset)
-                    result = copyPacked(table + offset, location, name, size);
-                else
+            isDone = 1;
+        if (!isDone) {
+            *name = 0;
+            result = 0;
+            if (location) {
+                location--;
+                if ((unsigned)table[0] <= 5) {
+                    result = copyPlain(table, location, name, size);
+                } else if ((unsigned char)(table[0] - 16) <= 15) {
+                    offset = readLong((const unsigned *)(table + 8));
+                    if (offset)
+                        result = copyPacked(table + offset, location, name, size);
+                    else
+                        result = -1;
+                } else {
                     result = -1;
-            } else {
-                result = -1;
+                }
             }
         }
     }
-done:
     return result;
 }

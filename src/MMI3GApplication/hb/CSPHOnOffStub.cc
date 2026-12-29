@@ -11,12 +11,14 @@ struct CHBStubClientList {
 };
 
 struct CSPHOnOffState {
+    bool operator==(const CSPHOnOffState &other) const __asm__("FUN_0876d098");
     CSPHOnOffState &operator=(const CSPHOnOffState &other) __asm__("FUN_0876d064");
 
     int m_0[4];
 };
 
 struct CSPHOnOffData {
+    bool operator==(const CSPHOnOffData &other) const __asm__("FUN_088cb49c");
     CSPHOnOffData &operator=(const CSPHOnOffData &other) __asm__("FUN_08444368");
 
     int m_0[4];
@@ -41,6 +43,12 @@ struct CSPHOnOffMessage {
 
 class CSPHOnOffStub {
 public:
+    void setWakeup(const CSPHOnOffData &value) __asm__("FUN_09217cb8");
+    void setPower(const CSPHOnOffData &value) __asm__("FUN_09217d18");
+    void setState(const CSPHOnOffState &value) __asm__("FUN_09217e14");
+    void setStandby(int value) __asm__("FUN_09217c40");
+    void setShutdown(int value) __asm__("FUN_09217c7c");
+    void setReason(const int &value) __asm__("FUN_09217d78");
     void sendAttribute(unsigned id) __asm__("FUN_092179e0");
 
 private:
@@ -127,4 +135,52 @@ void CSPHOnOffStub::sendAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSPHOnOffStub::setWakeup(const CSPHOnOffData &value)
+{
+    if (m_validity[4] != 2 || !(m_attributes.m_wakeup == value)) {
+        m_attributes.m_wakeup = value;
+        sendAttribute(0xc0000004);
+    }
+}
+
+void CSPHOnOffStub::setPower(const CSPHOnOffData &value)
+{
+    if (m_validity[3] != 2 || !(m_attributes.m_power == value)) {
+        m_attributes.m_power = value;
+        sendAttribute(0xc0000003);
+    }
+}
+
+void CSPHOnOffStub::setState(const CSPHOnOffState &value)
+{
+    if (m_validity[0] != 2 || !(m_attributes.m_state == value)) {
+        m_attributes.m_state = value;
+        sendAttribute(0xc0000001);
+    }
+}
+
+void CSPHOnOffStub::setStandby(int value)
+{
+    if (m_validity[6] == 2 && m_attributes.m_standby == value)
+        return;
+    m_attributes.m_standby = value;
+    sendAttribute(0xc0000006);
+}
+
+void CSPHOnOffStub::setShutdown(int value)
+{
+    if (m_validity[5] == 2 && m_attributes.m_shutdown == value)
+        return;
+    m_attributes.m_shutdown = value;
+    sendAttribute(0xc0000005);
+}
+
+void CSPHOnOffStub::setReason(const int &value)
+{
+    if (m_validity[2] == 2 && m_attributes.m_reason == value)
+        return;
+    m_attributes.m_reason = value;
+    sendAttribute(0xc0000002);
 }

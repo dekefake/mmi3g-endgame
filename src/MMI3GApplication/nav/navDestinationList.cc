@@ -102,7 +102,7 @@ int isChunkInDestinations(const SDestinationList *list, short chunk, int count)
 
 void printDestinationList(const SDestinationList *list, char *buffer, int size, const char *name)
 {
-    if (__builtin_expect(!list || !buffer, 0)) {
+    if ((!list || !buffer) != 0) {
         navTrace(xacTraceChannel, dbmDestPrintListDestText, -1, 1040);
         return;
     }

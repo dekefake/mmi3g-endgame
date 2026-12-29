@@ -105,8 +105,8 @@ void CPhoneApiUssd::HandleEvnt_PhoneEvUssd(CBSSArgs *msg)
 {
     CHBTrace trace(&trace_ussd);
     trace.info(msg_ussd);
-    register int err __asm__("r10") = 0;
     CHBString data;
+    int err = 0;
     int dcs = err;
     int state = err;
     int ok0 = 0;

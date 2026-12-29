@@ -260,17 +260,14 @@ int xacGetNoTurns(unsigned from, int direction, int size, int *vectorCount, int 
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_turnLocked, from, direction);
-        goto failed;
+    } else if (!readNoTurns(from, direction, size, vectorCount, pairCount, vectors, starts, pairs, regions)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_turnChanged, from, direction);
+        } else {
+            xacUnlock(g_turnLock, 2331);
+            return 0;
+        }
     }
-    if (readNoTurns(from, direction, size, vectorCount, pairCount, vectors, starts, pairs, regions))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_turnChanged, from, direction);
-        goto failed;
-    }
-    xacUnlock(g_turnLock, 2331);
-    return 0;
-failed:
     xacUnlock(g_turnLock, 2336);
     return -1;
 }

@@ -24,6 +24,12 @@ struct SNCNavPositioningAttributeMessage {
 
 class CSNCNavPositioningStub : public CSNCNavStubBase {
 public:
+    void set200(const CNavValue81d5a9c &value) __asm__("FUN_08e547c8");
+    void set192(const CNavValue81d59d4 &value) __asm__("FUN_08e54864");
+    void set156(const CNavValue8defe44 &value) __asm__("FUN_08e548c4");
+    void set288(int value) __asm__("FUN_08e54720");
+    void set240(int value) __asm__("FUN_08e5478c");
+    void set198(unsigned char value) __asm__("FUN_08e54828");
     void notify(unsigned id) __asm__("FUN_08e543cc");
 
 private:
@@ -131,4 +137,52 @@ void CSNCNavPositioningStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavPositioningStub::set200(const CNavValue81d5a9c &value)
+{
+    if (m_states[4] != VALID || !(m_200 == value)) {
+        m_200 = value;
+        notify(0xc0000004);
+    }
+}
+
+void CSNCNavPositioningStub::set192(const CNavValue81d59d4 &value)
+{
+    if (m_states[2] != VALID || !(m_192 == value)) {
+        m_192 = value;
+        notify(0xc0000002);
+    }
+}
+
+void CSNCNavPositioningStub::set156(const CNavValue8defe44 &value)
+{
+    if (m_states[1] != VALID || !(m_156 == value)) {
+        m_156 = value;
+        notify(0xc0000001);
+    }
+}
+
+void CSNCNavPositioningStub::set288(int value)
+{
+    if (m_states[7] == VALID && m_288 == value)
+        return;
+    m_288 = value;
+    notify(0xc0000007);
+}
+
+void CSNCNavPositioningStub::set240(int value)
+{
+    if (m_states[5] == VALID && m_240 == value)
+        return;
+    m_240 = value;
+    notify(0xc0000005);
+}
+
+void CSNCNavPositioningStub::set198(unsigned char value)
+{
+    if (m_states[3] == VALID && m_198 == value)
+        return;
+    m_198 = value;
+    notify(0xc0000003);
 }

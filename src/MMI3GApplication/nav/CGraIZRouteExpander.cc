@@ -107,54 +107,59 @@ int CGraIZRouteExpander::expand(CGraIZRoute *route, const CGraIZArea *const area
     m_firstWay = 0;
     m_lastWay = 0;
     m_count = 0;
+    bool isFailed = false;
     if (m_vectors) {
         int position = route->position();
         int way = from;
         if (!findWay(route, from)) {
-            if (route->seek(position))
-                goto failed;
-            way = route->previous();
-            while (((way != 0) & (from != way)) != 0)
-                way = route->previous();
-        }
-        if (!way)
-            goto failed;
-        while (way && (m_isStartInside = isInside(area, way, 1)))
-            way = route->previous();
-        if (!way)
-            way = route->next();
-        m_firstWay = way;
-        while (way && (m_isInside = isInside(area, way, 0))) {
-            if (m_count < m_capacity - 1) {
-                if (way == to)
-                    isFound = 1;
-                append(way);
-                way = route->next();
+            if (route->seek(position)) {
+                isFailed = true;
             } else {
-                isFull = 1;
-                break;
+                way = route->previous();
+                while (((way != 0) & (from != way)) != 0)
+                    way = route->previous();
             }
         }
-        isComplete = isEither(isFound != 0, to != way) ? isFound : 1;
-        if (!isNot(isComplete) && !isFull) {
-            if (way)
-                append(way);
-            m_lastWay = way;
-        } else {
-            if (m_isFailed)
-                result = 6;
-            else if (!isComplete)
-                result = 8;
-            else
-                result = 1;
+        if (!isFailed) {
+            if (!way) {
+                isFailed = true;
+            } else {
+                while (way && (m_isStartInside = isInside(area, way, 1)))
+                    way = route->previous();
+                if (!way)
+                    way = route->next();
+                m_firstWay = way;
+                while (way && (m_isInside = isInside(area, way, 0))) {
+                    if (m_count < m_capacity - 1) {
+                        if (way == to)
+                            isFound = 1;
+                        append(way);
+                        way = route->next();
+                    } else {
+                        isFull = 1;
+                        break;
+                    }
+                }
+                isComplete = isEither(isFound != 0, to != way) ? isFound : 1;
+                if (!isNot(isComplete) && !isFull) {
+                    if (way)
+                        append(way);
+                    m_lastWay = way;
+                } else {
+                    if (m_isFailed)
+                        result = 6;
+                    else if (!isComplete)
+                        result = 8;
+                    else
+                        result = 1;
+                }
+                return result;
+            }
         }
-        goto done;
-failed:
         result = 7;
     } else {
         result = 1;
     }
-done:
     return result;
 }
 

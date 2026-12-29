@@ -204,7 +204,7 @@ bool CHBDeviceAdmin::setInstance(const unsigned short address, int instanceId)
 void CHBDeviceAdmin::processMessage(const CHBMOSTMessage &message)
 {
     int found = 0;
-    register unsigned char instance __asm__("r2") = message.m_data.m_header.instance();
+    const unsigned char &instance = message.m_data.m_header.instance();
     unsigned instanceId = instance;
     int isAny = instanceId == 0;
     int isAll = instanceId == ALL_INSTANCES;
@@ -250,7 +250,7 @@ void CHBDeviceAdmin::processMessage(const CHBMOSTMessage &message)
             }
         }
     } else {
-        register unsigned short value __asm__("r2") = message.m_data.m_header.fblock() << 8 | instance;
+        unsigned short value = message.m_data.m_header.fblock() << 8 | instance;
         unsigned short key = value;
         int index = m_devices.indexOf(key);
         if (index != -1) {

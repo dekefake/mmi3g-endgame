@@ -185,8 +185,8 @@ int CtemicBthsApi::getErrorCode(GCFStruct *gcf)
 int CtemicBthsApi::getCallid(unsigned *callid, GCFStruct *gcf)
 {
     int result = 1;
-    register int zero __asm__("r0") = 0;
-    int *value = (int *)zero;
+    int err = 0;
+    int *value = 0;
     CHBTrace trace(&traceGetCallid);
     if (!callid) {
         trace.error(sGetCallidNoCallid);
@@ -195,7 +195,7 @@ int CtemicBthsApi::getCallid(unsigned *callid, GCFStruct *gcf)
         trace.error(sGetCallidGcfStructIsNull);
         result = 0;
         *callid = 0xffff;
-    } else if (GCFStruct_GetInteger(gcf, sCallId, &value)) {
+    } else if ((err = GCFStruct_GetInteger(gcf, sCallId, &value))) {
         trace.error(sGetCallidNotAbleToGetValue);
         result = 0;
         *callid = 0xffff;

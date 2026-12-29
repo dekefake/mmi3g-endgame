@@ -156,7 +156,7 @@ void scoutReadLeads(int isStart)
     if (s_rootLabel->m_depth > 2 && s_regionMode != REGION_MODE_CLOSED) {
         int level = (int)s_rootLabel->m_roadClass > s_highestClass ? s_currentClass : s_highestClass;
         int local = 0;
-        if (__builtin_expect(s_isLocalOpened && !level, 0) && hasOption(s_rootLabel->m_options, LABEL_LOCAL))
+        if (((s_isLocalOpened && !level) != 0) && hasOption(s_rootLabel->m_options, LABEL_LOCAL))
             level = 1;
         if (s_keepsClass && level < (int)s_rootLabel->m_roadClass)
             level = (short)s_rootLabel->m_roadClass;
@@ -220,7 +220,7 @@ void scoutReadLeads(int isStart)
         return;
     int local = 0;
     int level = (int)s_rootLabel->m_roadClass > s_highestClass ? s_currentClass : s_highestClass;
-    if (__builtin_expect(s_isLocalOpened && !level, 0) && hasOption(s_rootLabel->m_options, LABEL_LOCAL))
+    if (((s_isLocalOpened && !level) != 0) && hasOption(s_rootLabel->m_options, LABEL_LOCAL))
         level = 1;
     if (s_keepsClass && level < (int)s_rootLabel->m_roadClass)
         level = (short)s_rootLabel->m_roadClass;

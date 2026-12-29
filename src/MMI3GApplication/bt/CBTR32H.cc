@@ -14,7 +14,7 @@ void mode0897c6b8(char *self, const int *p, const int *q)
 {
     CHBTrace t(&trace897c6b8);
     int l4, l8, l12;
-    register int k __asm__("r0") = 0x88;
+    int k = 0x88;
     if (*(int *)(self + k) == 2) {
         if (t.isEnabled(64))
             t.debug(m897c6b8a, *p + 17, *q);

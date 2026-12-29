@@ -3,6 +3,7 @@
 #pragma interface
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceQdbMgmt __asm__("d_09d775d0");
 extern const CHBTraceInfo traceQdbBackup __asm__("d_09d775c4");
@@ -296,9 +297,7 @@ int CGQdbApi::connect(int mode)
     }
     m_hdl = qdb_connect(m_name.c_str(), mode);
     if (!m_hdl) {
-        do {
-            trace.error(msgQdbConnFail, m_name.c_str(), connectionModeName(mode), *__get_errno_ptr());
-        } while (0);
+        TRACE_ERROR(trace, msgQdbConnFail, m_name.c_str(), connectionModeName(mode), *__get_errno_ptr());
         return 1;
     }
     trace.info(msgQdbConnOk, m_name.c_str(), connectionModeName(mode));

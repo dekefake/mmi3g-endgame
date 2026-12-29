@@ -104,8 +104,8 @@ void scoutPassCosts(ScoutLabel *label)
             break;
         case SCOUT_LABEL_TRAFFIC: {
             ScoutTraffic *const traffic = (ScoutTraffic *)branch;
-            register const int known __asm__("r3") = traffic->m_cost;
-            register const int cost __asm__("r2") =
+            const int known = traffic->m_cost;
+            const int cost =
                 label->m_reserved40 + label->m_costOffset + label->m_cost + traffic->m_costOffset;
 
             if ((s_regionMode != MODE_JOINED) & (cost < known)) {

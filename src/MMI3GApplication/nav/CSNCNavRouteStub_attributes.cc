@@ -18,6 +18,7 @@ struct SNCNavRouteAttributeMessage {
 
 class CSNCNavRouteStub : public CSNCNavStubBase {
 public:
+    void set108(const CNavValue81d2a6c &value) __asm__("FUN_08e53990");
     void notify(unsigned id) __asm__("FUN_08e537f8");
 
 private:
@@ -64,5 +65,13 @@ void CSNCNavRouteStub::notify(unsigned id)
             sendAttribute(target, message);
         }
         break;
+    }
+}
+
+void CSNCNavRouteStub::set108(const CNavValue81d2a6c &value)
+{
+    if (m_states[0] != VALID || !(m_108 == value)) {
+        m_108 = value;
+        notify(0xc0000000);
     }
 }

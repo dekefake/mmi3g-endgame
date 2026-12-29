@@ -46,31 +46,28 @@ static inline short xacFindParent(unsigned name, unsigned *parent)
     unsigned type;
     if (!parent) {
         xacAssertFailed(0, XAC_SOURCE_FILE, 4144);
-        goto failed;
+    } else {
+        type = name & 0xf0000000;
+        if (type != 0x80000000 && type != 0 && type != 0x90000000) {
+            xacTrace(s_wrongType, name);
+            *parent = XAC_NO_NAME;
+        } else if (!xacReadNameChunk(0, name, 9, &chunk)) {
+            index = xacNameIndex(name);
+            if (index < 0 || index >= chunk.m_count) {
+                xacTrace(s_wrongNumber, name);
+            } else {
+                entry = chunk.m_entries + index;
+                area = xacAreaOf(&chunk, index);
+                if (xacIsMain(entry))
+                    *parent = xacNameId(chunk.m_type, chunk.m_chunk, area);
+                else {
+                    area = xacAreaOf(&chunk, area);
+                    *parent = xacNameId(chunk.m_type, chunk.m_chunk, area);
+                }
+                return 0;
+            }
+        }
     }
-    type = name & 0xf0000000;
-    if (type != 0x80000000 && type != 0 && type != 0x90000000) {
-        xacTrace(s_wrongType, name);
-        *parent = XAC_NO_NAME;
-        goto failed;
-    }
-    if (xacReadNameChunk(0, name, 9, &chunk))
-        goto failed;
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk.m_count) {
-        xacTrace(s_wrongNumber, name);
-        goto failed;
-    }
-    entry = chunk.m_entries + index;
-    area = xacAreaOf(&chunk, index);
-    if (xacIsMain(entry))
-        *parent = xacNameId(chunk.m_type, chunk.m_chunk, area);
-    else {
-        area = xacAreaOf(&chunk, area);
-        *parent = xacNameId(chunk.m_type, chunk.m_chunk, area);
-    }
-    return 0;
-failed:
     return -1;
 }
 
@@ -84,17 +81,14 @@ int xacGetParentName(unsigned name, unsigned *parent)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_locked, name);
-        goto failed;
+    } else if (!xacFindParent(name, parent)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_changed, name);
+        } else {
+            xacUnlock(g_areaLock, 4235);
+            return 0;
+        }
     }
-    if (xacFindParent(name, parent))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_changed, name);
-        goto failed;
-    }
-    xacUnlock(g_areaLock, 4235);
-    return 0;
-failed:
     xacUnlock(g_areaLock, 4240);
     return -1;
 }

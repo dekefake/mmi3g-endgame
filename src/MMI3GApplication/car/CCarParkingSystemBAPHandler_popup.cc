@@ -106,24 +106,24 @@ void CCarParkingSystemBAPHandler::sendCancelPopup(int a, const int &v)
     CHBTrace trace(&traceCancelPopup);
     logPopup(0, sCancelPopupName, statusReceived);
     trace.info(sCancelPopupInfo, v);
-    if (enabled != 1)
-        goto end;
-    currentPopup = 0;
-    if (isChimeReady() && (checkA(1) || askChime(1) || checkC(1) || checkD(1))) {
-        cancelChime(1);
-        displayStatus = 0;
-        popupFlag = 0;
-        if (isChimeAvailable()) {
-            hideChime(1);
-            return;
+    const bool isEnabled = enabled == 1;
+    if (isEnabled) {
+        currentPopup = 0;
+        if (isChimeReady() && (checkA(1) || askChime(1) || checkC(1) || checkD(1))) {
+            cancelChime(1);
+            displayStatus = 0;
+            popupFlag = 0;
+            if (isChimeAvailable()) {
+                hideChime(1);
+                return;
+            }
+        }
+        if (isChimeAvailable() && (checkA(2) || askChime(2) || checkC(2) || checkD(2) || checkE())) {
+            hideChime(2);
+            displayStatus = 0;
+            popupFlag = 0;
         }
     }
-    if (isChimeAvailable() && (checkA(2) || askChime(2) || checkC(2) || checkD(2) || checkE())) {
-        hideChime(2);
-        displayStatus = 0;
-        popupFlag = 0;
-    }
-end:;
 }
 
 void CCarParkingSystemBAPHandler::sendShowPopup(const int &v)

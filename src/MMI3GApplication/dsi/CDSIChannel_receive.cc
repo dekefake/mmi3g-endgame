@@ -94,9 +94,7 @@ int CDSIChannel::receive(CDSIStream *stream)
         char index = stream->index();
         int count = stream->count();
         if (trace.isEnabled(64)) {
-            do {
-                trace.debug(s_receivingPart, stream->type(), stream->instance(), stream->packetType(), stream->serial(), stream->index(), stream->count(), stream->time(), m_number);
-            } while (0);
+            trace.debug(s_receivingPart, stream->type(), stream->instance(), stream->packetType(), stream->serial(), stream->index(), stream->count(), stream->time(), m_number);
         }
         if (index <= 0) {
             trace.info(s_indexInvalid, index);
@@ -152,9 +150,7 @@ int CDSIChannel::receive(CDSIStream *stream)
             stream = packet;
         }
     } else if (trace.isEnabled(64)) {
-        do {
-            trace.debug(s_receiving, stream->type(), stream->instance(), stream->packetType(), stream->serial(), m_number);
-        } while (0);
+        trace.debug(s_receiving, stream->type(), stream->instance(), stream->packetType(), stream->serial(), m_number);
     }
     for (int i = 0; i < m_adapters.count(); i++) {
         CDSIServiceAdapter *adapter = m_adapters[i];

@@ -131,26 +131,18 @@ int xacGetPoiType(unsigned poi, short *type)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_typeLocked);
-        goto failed;
+    } else if ((poi & 0xc0000000) == 0xc0000000) {
+        if (type && !xacReadPoiChunk(poi, 16, &chunk) && xacIsPoiVersion(chunk.m_version) &&
+            !xacReadPoiRecord(xacNameIndex(poi), &chunk, &record, 0)) {
+            *type = record.m_type;
+            if (mark != xacCheckMark()) {
+                xacTrace(s_typeChanged);
+            } else {
+                xacUnlock(g_typeLock, 1484);
+                return 0;
+            }
+        }
     }
-    if ((poi & 0xc0000000) != 0xc0000000)
-        goto failed;
-    if (!type)
-        goto failed;
-    if (xacReadPoiChunk(poi, 16, &chunk))
-        goto failed;
-    if (!xacIsPoiVersion(chunk.m_version))
-        goto failed;
-    if (xacReadPoiRecord(xacNameIndex(poi), &chunk, &record, 0))
-        goto failed;
-    *type = record.m_type;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_typeChanged);
-        goto failed;
-    }
-    xacUnlock(g_typeLock, 1484);
-    return 0;
-failed:
     xacUnlock(g_typeLock, 1489);
     return -1;
 }
@@ -165,25 +157,17 @@ int xacGetPoiData(unsigned poi, void *data)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_dataLocked);
-        goto failed;
+    } else if ((poi & 0xc0000000) == 0xc0000000) {
+        if (data && !xacReadPoiChunk(poi, 16, &chunk) && xacIsPoiVersion(chunk.m_version) &&
+            !xacReadPoiData((poi & 0x30000000) >> 28, xacNameIndex(poi), &chunk, data, 0, 0)) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_dataChanged);
+            } else {
+                xacUnlock(g_dataLock, 1423);
+                return 0;
+            }
+        }
     }
-    if ((poi & 0xc0000000) != 0xc0000000)
-        goto failed;
-    if (!data)
-        goto failed;
-    if (xacReadPoiChunk(poi, 16, &chunk))
-        goto failed;
-    if (!xacIsPoiVersion(chunk.m_version))
-        goto failed;
-    if (xacReadPoiData((poi & 0x30000000) >> 28, xacNameIndex(poi), &chunk, data, 0, 0))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_dataChanged);
-        goto failed;
-    }
-    xacUnlock(g_dataLock, 1423);
-    return 0;
-failed:
     xacUnlock(g_dataLock, 1428);
     return -1;
 }

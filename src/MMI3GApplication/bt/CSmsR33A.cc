@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+#pragma interface
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo trace8971c34 __asm__("d_09d05e80");
@@ -9,13 +10,16 @@ struct Ent8971c34 {
     char sub[28];
 };
 
-typedef void (*Vf8971c34)(char *, char *);
+struct Sink8971c34 {
+    virtual int v0(const char *list);
+    int send(const char *list) { return v0(list); }
+};
 
 int *at8971c34(char *l, int i) __asm__("FUN_08073230");
 void ctor8971c34(Ent8971c34 *e) __asm__("FUN_08962dec");
 void dtor8971c34(char *s) __asm__("FUN_08962d38");
 void add8971c34(char *o, Ent8971c34 *e) __asm__("FUN_08971c18");
-char **tgt8971c34(void *o) __asm__("FUN_08968046");
+Sink8971c34 *tgt8971c34(void *o) __asm__("FUN_08968046");
 
 class CSmsR33A {
 public:
@@ -43,8 +47,6 @@ void CSmsR33A::f08971c34()
             add8971c34(s + 104, &e);
             dtor8971c34(e.sub);
         }
-        char **t = tgt8971c34(m_8);
-        register Vf8971c34 fn __asm__("r0") = *(Vf8971c34 *)*t;
-        fn((char *)t, s + 104);
+        tgt8971c34(m_8)->v0(s + 104);
     }
 }

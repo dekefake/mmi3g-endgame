@@ -4,6 +4,7 @@
 #pragma interface
 
 class CHBString;
+template <class T> class CHBList;
 
 struct CBSSMessageId {
     int id;
@@ -15,6 +16,7 @@ public:
     virtual ~CBSSHandleT();
     int checkStr(const char *name, const CHBString &a) __asm__("FUN_08f71680");
     int checkInt(const char *name, const int &a) __asm__("FUN_08f716c8");
+    int checkIntList(const char *name, const CHBList<int> &a) __asm__("FUN_08f717a8");
 };
 
 class CBSSArgs {

@@ -124,9 +124,7 @@ int CSwdlImageList::read()
             image.m_isHidden = isHidden;
             if (image.m_kind != 8 && known.indexOf(image.m_name.text()) == -1) {
                 if (trace.isEnabled(64)) {
-                    do {
-                        trace.debug(s_imageAdded, image.m_name.c_str(), image.m_address, image.m_size, image.m_kind, isHidden);
-                    } while (0);
+                    trace.debug(s_imageAdded, image.m_name.c_str(), image.m_address, image.m_size, image.m_kind, isHidden);
                 }
                 append(image);
                 known.append(image.m_name.text());

@@ -29,7 +29,7 @@ extern const char dbmMmpCrcUpdateAreaText[] __asm__("s_09887e4c");
 
 int initArea(char *start, char *end, SMemoryBlock *head, SMemoryBlock *tail, int size, int kind)
 {
-    if (__builtin_expect(!head || !tail, 0)) {
+    if ((!head || !tail) != 0) {
         navTrace(navInfo, memblpInitAreaHeadOrText, head, tail);
         return -1;
     }

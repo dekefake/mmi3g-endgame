@@ -163,10 +163,10 @@ extern E81d4 *fn084381c0(void *, int) __asm__("FUN_084381c0");
 
 extern "C" int FUN_084381d4(char *self, unsigned short *arg)
 {
-    register int found __asm__("r8") = 0;
-    register int i __asm__("r11") = 0;
+    int found = 0;
     CHBTrace t(&ti084381d4);
-    register int *lp0 __asm__("r1") = (int *)(self + 0x188);
+    int *lp0 = (int *)(self + 0x188);
+    int i = 0;
     int *lp = lp0;
     if (found < *lp0) {
         do {
@@ -237,7 +237,7 @@ extern "C" void FUN_089bc650(char *self, int *key, int *p2, Src6650 *src)
             t.error(s089bc650_1);
         }
     }
-    register int k __asm__("r0") = 0x80;
+    int k = 0x80;
     if (*(int *)(self + k) == 1) {
         fn089bac04(self, key, p2, &val);
     } else {

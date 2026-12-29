@@ -70,27 +70,22 @@ void ExtMed7Ev::f085d8600(const unsigned *ev)
         trace.debug(textA085d8600, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 9, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 9, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v19(msg, status);
 }
 
@@ -110,27 +105,22 @@ void ExtMed7Ev::f085d887c(const unsigned *ev)
         trace.debug(textA085d887c, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 7, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 7, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v17(msg, status);
 }
 
@@ -150,27 +140,22 @@ void ExtMed7Ev::f085d89c8(const unsigned *ev)
         trace.debug(textA085d89c8, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 6, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 6, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v16(msg, status);
 }
 
@@ -190,27 +175,22 @@ void ExtMed7Ev::f085d8b14(const unsigned *ev)
         trace.debug(textA085d8b14, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 5, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 5, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v15(msg, status);
 }
 
@@ -230,27 +210,22 @@ void ExtMed7Ev::f085d8c60(const unsigned *ev)
         trace.debug(textA085d8c60, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 4, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 4, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v14(msg, status);
 }
 
@@ -270,27 +245,22 @@ void ExtMed7Ev::f085d8dac(const unsigned *ev)
         trace.debug(textA085d8dac, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 2, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 2, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v13(msg, status);
 }
 
@@ -311,28 +281,23 @@ void ExtMed7Ev::f085d84a0(const unsigned *ev)
         trace.debug(textA085d84a0, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 10, msg + 3, 601);
+                msg[2] = len085d8600(msg + 3);
+                trace.info(textC085d84a0, msg + 3);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 10, msg + 3, 601);
-        msg[2] = len085d8600(msg + 3);
-        trace.info(textC085d84a0, msg + 3);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v20(msg, status);
 }
 
@@ -352,25 +317,20 @@ void ExtMed7Ev::f085d874c(const unsigned *ev)
         trace.debug(textA085d874c, hi, *ev & 0xffff, *ev);
     if ((msg[0] & 0xffff) != 0) {
         int idx = find085d8600(m_156, &hi);
-        int i;
-        int *list;
         if (idx != -1) {
-            list = sub085d8600(m_156, idx);
-            for (i = 0; i < *list; i++) {
-                if (msg[0] == item085d8600(list, i)[1])
-                    goto found;
+            int *list = sub085d8600(m_156, idx);
+            for (int i = 0; i < *list; i++) {
+                if (msg[0] == item085d8600(list, i)[1]) {
+                copy085d8600(this, item085d8600(list, i) + 8, msg + 3, 41);
+                status = 0;
+                    break;
+                }
             }
         }
-        goto warn;
-    found:
-        copy085d8600(this, item085d8600(list, i) + 8, msg + 3, 41);
+    } else {
         status = 0;
-        goto done;
     }
-    status = 0;
-    goto done;
-warn:
-    trace.warning(textB085d8600);
-done:
+    if (status != 0)
+        trace.warning(textB085d8600);
     m_8->v18(msg, status);
 }

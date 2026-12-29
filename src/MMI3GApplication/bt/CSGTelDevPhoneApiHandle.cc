@@ -1,127 +1,158 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CArg_084ac4e4C1Ev=0x084ac4e4 _ZN13CArg_084ac4e4D1Ev=0x084ac50c _ZN13CArg_084ac52cC1Ev=0x084ac52c _ZN13CArg_084ac52cD1Ev=0x084ac554 _ZN13CArg_084ac68cC1Ev=0x084ac68c _ZN13CArg_084ac68cD1Ev=0x084ac6b4 _ZN13CArg_084acae4C1Ev=0x084acae4 _ZN13CArg_084acae4D1Ev=0x084acb0c _ZN13CArg_084acda0C1Ev=0x084acda0 _ZN13CArg_084acda0D1Ev=0x084acdc8 _ZN13CArg_084ad300C1Ev=0x084ad300 _ZN13CArg_084ad300D1Ev=0x084ad328 _ZN13CArg_084ad938C1Ev=0x084ad938 _ZN13CArg_084ad938D1Ev=0x084ad960 _ZN13CArg_084ada88C1Ev=0x084ada88 _ZN13CArg_084ada88D1Ev=0x084adab0 _ZN13CArg_084af038C1Ev=0x084af038 _ZN13CArg_084af038D1Ev=0x084af060 _ZN13CArg_084af72cC1Ev=0x084af72c _ZN13CArg_084af72cD1Ev=0x084af754 _ZN13CArg_084af774C1Ev=0x084af774 _ZN13CArg_084af774D1Ev=0x084af79c _ZN13CArg_084af9f4C1Ev=0x084af9f4 _ZN13CArg_084af9f4D1Ev=0x084ad5e8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN7CHBListI9CHBStringED1Ev=0x0804d4b0 _ZN23CSGTelDevPhoneTempStateC1Ev=0x084ac4e4 _ZN23CSGTelDevPhoneTempStateD1Ev=0x084ac50c _ZN20CSGTelDevPhoneResultC1Ev=0x084ac52c _ZN20CSGTelDevPhoneResultD1Ev=0x084ac554 _ZN27CSGTelDevPhoneLocalSimStateC1Ev=0x084ac68c _ZN27CSGTelDevPhoneLocalSimStateD1Ev=0x084ac6b4 _ZN20CSGTelDevPhoneStatusC1Ev=0x084ac8b8 _ZN20CSGTelDevPhoneStatusD1Ev=0x084ac8e0 _ZN18CSGTelDevPhoneModeC1Ev=0x084acae4 _ZN18CSGTelDevPhoneModeD1Ev=0x084acb0c _ZN20CSGTelDevPhoneReasonC1Ev=0x084acda0 _ZN20CSGTelDevPhoneReasonD1Ev=0x084acdc8 _ZN26CSGTelDevPhoneReleaseCauseC1Ev=0x084ad300 _ZN26CSGTelDevPhoneReleaseCauseD1Ev=0x084ad328 _ZN25CSGTelDevPhoneFeatureListC1Ev=0x084b3dac _ZN25CSGTelDevPhoneFeatureListD1Ev=0x084b3e2c _ZN28CSGTelDevPhoneMobileStandardC1Ev=0x084ad938 _ZN28CSGTelDevPhoneMobileStandardD1Ev=0x084ad960 _ZN23CSGTelDevPhoneMuteStateC1Ev=0x084ada88 _ZN23CSGTelDevPhoneMuteStateD1Ev=0x084adab0 _ZN27CSGTelDevPhoneRegisterStateC1Ev=0x084ae200 _ZN27CSGTelDevPhoneRegisterStateD1Ev=0x084ae228 _ZN30CSGTelDevPhoneGetHandsfreeModeC1Ev=0x084af038 _ZN30CSGTelDevPhoneGetHandsfreeModeD1Ev=0x084af060 _ZN23CSGTelDevPhoneLockStateC1Ev=0x084af72c _ZN23CSGTelDevPhoneLockStateD1Ev=0x084af754 _ZN18CSGTelDevPhoneTypeC1Ev=0x084af9f4 _ZN18CSGTelDevPhoneTypeD1Ev=0x084ad5e8 _ZN19CSGTelDevPhoneClassC1Ev=0x084af774 _ZN19CSGTelDevPhoneClassD1Ev=0x084af79c */
+#pragma interface
+
 #include "CHBTrace.h"
-#include "CHBString.h"
-#include "CTelDevApi.h"
+#include "CGcfMessage.h"
 
-class CArg_084ac4e4 {
+class CSGTelDevPhoneTempState : public CGcfEnum {
 public:
-    CArg_084ac4e4();
-    ~CArg_084ac4e4();
-    int value() __asm__("FUN_084ac574");
+    CSGTelDevPhoneTempState();
+    virtual ~CSGTelDevPhoneTempState();
+    int value() const __asm__("FUN_084ac574");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084ac52c {
+class CSGTelDevPhoneResult : public CGcfEnum {
 public:
-    CArg_084ac52c();
-    ~CArg_084ac52c();
-    int value() __asm__("FUN_084ac584");
+    CSGTelDevPhoneResult();
+    virtual ~CSGTelDevPhoneResult();
+    int value() const __asm__("FUN_084ac584");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084ac68c {
+class CSGTelDevPhoneLocalSimState : public CGcfEnum {
 public:
-    CArg_084ac68c();
-    ~CArg_084ac68c();
-    int value() __asm__("FUN_084ac6d4");
+    CSGTelDevPhoneLocalSimState();
+    virtual ~CSGTelDevPhoneLocalSimState();
+    int value() const __asm__("FUN_084ac6d4");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084acae4 {
+class CSGTelDevPhoneStatus : public CGcfEnum {
 public:
-    CArg_084acae4();
-    ~CArg_084acae4();
-    int value() __asm__("FUN_084acb2c");
+    CSGTelDevPhoneStatus();
+    virtual ~CSGTelDevPhoneStatus();
+    int value() const __asm__("FUN_084ac900");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084acda0 {
+class CSGTelDevPhoneMode : public CGcfEnum {
 public:
-    CArg_084acda0();
-    ~CArg_084acda0();
-    int value() __asm__("FUN_084acde8");
+    CSGTelDevPhoneMode();
+    virtual ~CSGTelDevPhoneMode();
+    int value() const __asm__("FUN_084acb2c");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084ad300 {
+class CSGTelDevPhoneReason : public CGcfEnum {
 public:
-    CArg_084ad300();
-    ~CArg_084ad300();
-    int value() __asm__("FUN_084ad348");
+    CSGTelDevPhoneReason();
+    virtual ~CSGTelDevPhoneReason();
+    int value() const __asm__("FUN_084acde8");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084ad938 {
+class CSGTelDevPhoneReleaseCause : public CGcfEnum {
 public:
-    CArg_084ad938();
-    ~CArg_084ad938();
-    int value() __asm__("FUN_084ad980");
+    CSGTelDevPhoneReleaseCause();
+    virtual ~CSGTelDevPhoneReleaseCause();
+    int value() const __asm__("FUN_084ad348");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084ada88 {
+class CSGTelDevPhoneFeatureList : public CGcfStringList {
 public:
-    CArg_084ada88();
-    ~CArg_084ada88();
-    int value() __asm__("FUN_084adad0");
+    CSGTelDevPhoneFeatureList();
+    virtual ~CSGTelDevPhoneFeatureList();
+    const CHBList<int> &value() const __asm__("FUN_084b5d24");
 
 private:
-    char m_0[12];
+    int m_4[10];
 };
 
-class CArg_084af038 {
+class CSGTelDevPhoneMobileStandard : public CGcfEnum {
 public:
-    CArg_084af038();
-    ~CArg_084af038();
-    int value() __asm__("FUN_084af080");
+    CSGTelDevPhoneMobileStandard();
+    virtual ~CSGTelDevPhoneMobileStandard();
+    int value() const __asm__("FUN_084ad980");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084af72c {
+class CSGTelDevPhoneMuteState : public CGcfEnum {
 public:
-    CArg_084af72c();
-    ~CArg_084af72c();
-    int value() __asm__("FUN_084af7bc");
+    CSGTelDevPhoneMuteState();
+    virtual ~CSGTelDevPhoneMuteState();
+    int value() const __asm__("FUN_084adad0");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084af774 {
+class CSGTelDevPhoneRegisterState : public CGcfEnum {
 public:
-    CArg_084af774();
-    ~CArg_084af774();
-    int value() __asm__("FUN_084af7cc");
+    CSGTelDevPhoneRegisterState();
+    virtual ~CSGTelDevPhoneRegisterState();
+    int value() const __asm__("FUN_084ae248");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084af9f4 {
+class CSGTelDevPhoneGetHandsfreeMode : public CGcfEnum {
 public:
-    CArg_084af9f4();
-    ~CArg_084af9f4();
-    int value() __asm__("FUN_084afa1c");
+    CSGTelDevPhoneGetHandsfreeMode();
+    virtual ~CSGTelDevPhoneGetHandsfreeMode();
+    int value() const __asm__("FUN_084af080");
 
 private:
-    char m_0[12];
+    int m_4[2];
+};
+
+class CSGTelDevPhoneLockState : public CGcfEnum {
+public:
+    CSGTelDevPhoneLockState();
+    virtual ~CSGTelDevPhoneLockState();
+    int value() const __asm__("FUN_084af7bc");
+
+private:
+    int m_4[2];
+};
+
+class CSGTelDevPhoneType : public CGcfEnum {
+public:
+    CSGTelDevPhoneType();
+    virtual ~CSGTelDevPhoneType();
+    int value() const __asm__("FUN_084afa1c");
+
+private:
+    int m_4[2];
+};
+
+class CSGTelDevPhoneClass : public CGcfEnum {
+public:
+    CSGTelDevPhoneClass();
+    virtual ~CSGTelDevPhoneClass();
+    int value() const __asm__("FUN_084af7cc");
+
+private:
+    int m_4[2];
 };
 
 class CSGTelDevPhoneApi {
@@ -131,795 +162,821 @@ public:
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void Resp_GetTempState(const int &, const int &, int, int);
-    virtual void Resp_GetLocalSIMState(const int &, const int &, int, int);
-    virtual void Resp_GetPINCount(const int &, const int &, int, int);
-    virtual void s8();
-    virtual void Resp_GetHFPVersion(const int &, const int &, int, int);
-    virtual void Resp_GetNetworkOperator(const CHBString &, const CHBString &, const CHBString &, const int &, const int &, int, int);
-    virtual void Resp_GetTemperature(const int &, const int &, int, int);
-    virtual void Resp_SelectNetworkOperator(const int &, const int &, int, int);
+    virtual void Resp_GetTempState(const int &tempState, const int &result, int status, int cookie);
+    virtual void Resp_GetLocalSIMState(const int &localSimState, const int &result, int status, int cookie);
+    virtual void Resp_GetPINCount(const int &pinCount, const int &result, int status, int cookie);
+    virtual void Resp_DiagAntenna(const int &antennaStatus, const int &result, int status, int cookie);
+    virtual void Resp_GetHFPVersion(const int &hfpVersion, const int &result, int status, int cookie);
+    virtual void Resp_GetNetworkOperator(const CHBString &code, const CHBString &name, const CHBString &shortName, const int &mode, const int &result, int status, int cookie);
+    virtual void Resp_GetTemperature(const int &temperature, const int &result, int status, int cookie);
+    virtual void Resp_SelectNetworkOperator(const int &result, const int &reason, int status, int cookie);
     virtual void s13();
     virtual void s14();
-    virtual void Resp_GetDriverInfo(const CHBString &, const CHBString &, const int &, int, int);
-    virtual void Resp_ReadRingtoneProperties(const int &, const int &, const int &, const int &, const int &, int, int);
+    virtual void Resp_GetDriverInfo(const CHBString &name, const CHBString &version, const int &result, int status, int cookie);
+    virtual void Resp_ReadRingtoneProperties(const int &minIndex, const int &maxIndex, const int &minVolume, const int &maxVolume, const int &result, int status, int cookie);
     virtual void s17();
-    virtual void s18();
+    virtual void Resp_ReadEmergencyNumbers(const int &count, const CHBList<CHBString> &numberList, const int &result, int status, int cookie);
     virtual void s19();
-    virtual void Resp_GetExtendedReleaseCause(const int &, const int &, int, int);
-    virtual void s21();
+    virtual void Resp_GetExtendedReleaseCause(const int &releaseCause, const int &result, int status, int cookie);
+    virtual void Resp_GetSupportedFeatures(const CHBList<int> &featureList, const int &result, int status, int cookie);
     virtual void s22();
     virtual void s23();
     virtual void s24();
     virtual void s25();
-    virtual void Resp_ReadIMEI(const CHBString &, const int &, int, int);
+    virtual void Resp_ReadIMEI(const CHBString &imei, const int &result, int status, int cookie);
     virtual void s27();
-    virtual void Resp_GetMobileStandard(const int &, const int &, int, int);
-    virtual void Resp_GetMuteState(const int &, const int &, int, int);
+    virtual void Resp_GetMobileStandard(const int &mobileStandard, const int &result, int status, int cookie);
+    virtual void Resp_GetMuteState(const int &muteState, const int &result, int status, int cookie);
     virtual void s30();
     virtual void s31();
     virtual void s32();
-    virtual void Resp_ReadProductionData(const CHBString &, const int &, int, int);
-    virtual void Resp_Dial(const int &, const int &, const int &, int, int);
-    virtual void Resp_Hangup(const int &, const int &, int, int);
-    virtual void Resp_HangupAll(const int &, const int &, int, int);
-    virtual void s37();
-    virtual void Resp_Accept(const int &, const int &, int, int);
-    virtual void Resp_MemoryDial(const int &, const int &, const int &, int, int);
-    virtual void Resp_Hold(const int &, const int &, int, int);
-    virtual void Resp_Resume(const int &, const int &, int, int);
-    virtual void Resp_RH_Hold(const int &, const int &, int, int);
-    virtual void Resp_RH_Accept(const int &, const int &, int, int);
-    virtual void Resp_RH_Reject(const int &, const int &, int, int);
-    virtual void Resp_MPY_Swap(const int &, const int &, int, int);
-    virtual void Resp_MPY_Conference(const int &, const int &, int, int);
-    virtual void Resp_MPY_Reject(const int &, const int &, int, int);
-    virtual void Resp_MPY_Replace(const int &, const int &, int, int);
-    virtual void Resp_MPY_Select(const int &, const int &, int, int);
-    virtual void Resp_MPY_CallTransfer(const int &, const int &, int, int);
-    virtual void Resp_GetHandsfree(const int &, const int &, int, int);
+    virtual void Resp_ReadProductionData(const CHBString &data, const int &result, int status, int cookie);
+    virtual void Resp_Dial(const int &callId, const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_Hangup(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_HangupAll(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_GetRegisterState(const int &registerState, const int &result, int status, int cookie);
+    virtual void Resp_Accept(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MemoryDial(const int &callId, const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_Hold(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_Resume(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_RH_Hold(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_RH_Accept(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_RH_Reject(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_Swap(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_Conference(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_Reject(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_Replace(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_Select(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_MPY_CallTransfer(const int &result, const int &reason, int status, int cookie);
+    virtual void Resp_GetHandsfree(const int &mode, const int &result, int status, int cookie);
     virtual void s52();
     virtual void s53();
     virtual void s54();
     virtual void s55();
-    virtual void Resp_PhoneEvNetworkoperator(const CHBString &, const CHBString &, const CHBString &, const int &, int);
+    virtual void Evnt_PhoneEvNetworkoperator(const CHBString &code, const CHBString &name, const CHBString &shortName, const int &mode, int status);
     virtual void s57();
     virtual void s58();
     virtual void s59();
     virtual void s60();
     virtual void s61();
     virtual void s62();
-    virtual void Resp_PhoneEvFacilityLock(const int &, const int &, const int &, int);
-    void HandleResp_GetTempState(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ac594");
-    void HandleResp_GetLocalSIMState(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ac6e4");
-    void HandleResp_GetPINCount(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ac7dc");
-    void HandleResp_GetHFPVersion(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aca08");
-    void HandleResp_GetNetworkOperator(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084acb3c");
-    void HandleResp_GetTemperature(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084accc4");
-    void HandleResp_SelectNetworkOperator(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084acdf8");
-    void HandleResp_GetDriverInfo(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084acff4");
-    void HandleResp_ReadRingtoneProperties(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ad10c");
-    void HandleResp_GetExtendedReleaseCause(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ad358");
-    void HandleResp_ReadIMEI(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ad780");
-    void HandleResp_GetMobileStandard(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ad990");
-    void HandleResp_GetMuteState(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084adae0");
-    void HandleResp_ReadProductionData(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084addfc");
-    void HandleResp_Dial(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084adee8");
-    void HandleResp_Hangup(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae010");
-    void HandleResp_HangupAll(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae108");
-    void HandleResp_Accept(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae350");
-    void HandleResp_MemoryDial(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae448");
-    void HandleResp_Hold(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae570");
-    void HandleResp_Resume(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae668");
-    void HandleResp_RH_Hold(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae760");
-    void HandleResp_RH_Accept(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae858");
-    void HandleResp_RH_Reject(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084ae950");
-    void HandleResp_MPY_Swap(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aea48");
-    void HandleResp_MPY_Conference(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aeb40");
-    void HandleResp_MPY_Reject(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aec38");
-    void HandleResp_MPY_Replace(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aed38");
-    void HandleResp_MPY_Select(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aee38");
-    void HandleResp_MPY_CallTransfer(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084aef38");
-    void HandleResp_GetHandsfree(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084af090");
-    void HandleEvnt_PhoneEvNetworkoperator(CBSSArgs *msg) __asm__("FUN_084af484");
-    void HandleEvnt_PhoneEvFacilityLock(CBSSArgs *msg) __asm__("FUN_084afa2c");
+    virtual void Evnt_PhoneEvFacilityLock(const int &lockState, const int &type, const int &serviceClass, int status);
+    void HandleResp_GetTempState(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ac594");
+    void HandleResp_GetLocalSIMState(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ac6e4");
+    void HandleResp_GetPINCount(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ac7dc");
+    void HandleResp_DiagAntenna(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ac910");
+    void HandleResp_GetHFPVersion(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aca08");
+    void HandleResp_GetNetworkOperator(CGcfMessage *message, int status, int cookie) __asm__("FUN_084acb3c");
+    void HandleResp_GetTemperature(CGcfMessage *message, int status, int cookie) __asm__("FUN_084accc4");
+    void HandleResp_SelectNetworkOperator(CGcfMessage *message, int status, int cookie) __asm__("FUN_084acdf8");
+    void HandleResp_GetDriverInfo(CGcfMessage *message, int status, int cookie) __asm__("FUN_084acff4");
+    void HandleResp_ReadRingtoneProperties(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ad10c");
+    void HandleResp_ReadEmergencyNumbers(CGcfMessage *message, int status, int cookie) __asm__("FUN_084b09f0");
+    void HandleResp_GetExtendedReleaseCause(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ad358");
+    void HandleResp_GetSupportedFeatures(CGcfMessage *message, int status, int cookie) __asm__("FUN_084b5e40");
+    void HandleResp_ReadIMEI(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ad780");
+    void HandleResp_GetMobileStandard(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ad990");
+    void HandleResp_GetMuteState(CGcfMessage *message, int status, int cookie) __asm__("FUN_084adae0");
+    void HandleResp_ReadProductionData(CGcfMessage *message, int status, int cookie) __asm__("FUN_084addfc");
+    void HandleResp_Dial(CGcfMessage *message, int status, int cookie) __asm__("FUN_084adee8");
+    void HandleResp_Hangup(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae010");
+    void HandleResp_HangupAll(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae108");
+    void HandleResp_GetRegisterState(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae258");
+    void HandleResp_Accept(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae350");
+    void HandleResp_MemoryDial(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae448");
+    void HandleResp_Hold(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae570");
+    void HandleResp_Resume(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae668");
+    void HandleResp_RH_Hold(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae760");
+    void HandleResp_RH_Accept(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae858");
+    void HandleResp_RH_Reject(CGcfMessage *message, int status, int cookie) __asm__("FUN_084ae950");
+    void HandleResp_MPY_Swap(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aea48");
+    void HandleResp_MPY_Conference(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aeb40");
+    void HandleResp_MPY_Reject(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aec38");
+    void HandleResp_MPY_Replace(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aed38");
+    void HandleResp_MPY_Select(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aee38");
+    void HandleResp_MPY_CallTransfer(CGcfMessage *message, int status, int cookie) __asm__("FUN_084aef38");
+    void HandleResp_GetHandsfree(CGcfMessage *message, int status, int cookie) __asm__("FUN_084af090");
+    void HandleEvnt_PhoneEvNetworkoperator(CGcfMessage *message) __asm__("FUN_084af484");
+    void HandleEvnt_PhoneEvFacilityLock(CGcfMessage *message) __asm__("FUN_084afa2c");
 };
 
-extern const CHBTraceInfo trace_GetTempState __asm__("d_09cde22c");
-extern const char msg_GetTempState[] __asm__("s_09532318");
-extern const char name_09532358[] __asm__("s_09532358");
-extern const char name_09532364[] __asm__("s_09532364");
-extern const CHBTraceInfo trace_GetLocalSIMState __asm__("d_09cde214");
-extern const char msg_GetLocalSIMState[] __asm__("s_0953236c");
-extern const char name_095323b0[] __asm__("s_095323b0");
-extern const CHBTraceInfo trace_GetPINCount __asm__("d_09cde1fc");
-extern const char msg_GetPINCount[] __asm__("s_095323c0");
-extern const char name_09532400[] __asm__("s_09532400");
-extern const CHBTraceInfo trace_GetHFPVersion __asm__("d_09cde1cc");
-extern const char msg_GetHFPVersion[] __asm__("s_09532454");
-extern const char name_09532494[] __asm__("s_09532494");
-extern const CHBTraceInfo trace_GetNetworkOperator __asm__("d_09cde1b4");
-extern const char msg_GetNetworkOperator[] __asm__("s_095324a0");
-extern const char name_095324e4[] __asm__("s_095324e4");
-extern const char name_095324ec[] __asm__("s_095324ec");
-extern const char name_095324f4[] __asm__("s_095324f4");
-extern const char name_09532500[] __asm__("s_09532500");
-extern const CHBTraceInfo trace_GetTemperature __asm__("d_09cde19c");
-extern const char msg_GetTemperature[] __asm__("s_09532508");
-extern const char name_09532548[] __asm__("s_09532548");
-extern const CHBTraceInfo trace_SelectNetworkOperator __asm__("d_09cde184");
-extern const char msg_SelectNetworkOperator[] __asm__("s_09532554");
-extern const char name_0953259c[] __asm__("s_0953259c");
-extern const CHBTraceInfo trace_GetDriverInfo __asm__("d_09cde13c");
-extern const char msg_GetDriverInfo[] __asm__("s_095325ec");
-extern const char name_0953262c[] __asm__("s_0953262c");
-extern const CHBTraceInfo trace_ReadRingtoneProperties __asm__("d_09cde124");
-extern const char msg_ReadRingtoneProperties[] __asm__("s_09532634");
-extern const char name_0953267c[] __asm__("s_0953267c");
-extern const char name_09532688[] __asm__("s_09532688");
-extern const char name_09532694[] __asm__("s_09532694");
-extern const char name_095326a0[] __asm__("s_095326a0");
-extern const CHBTraceInfo trace_GetExtendedReleaseCause __asm__("d_09cde0c4");
-extern const char msg_GetExtendedReleaseCause[] __asm__("s_095326ec");
-extern const char name_09532738[] __asm__("s_09532738");
-extern const CHBTraceInfo trace_ReadIMEI __asm__("d_09cde034");
-extern const char msg_ReadIMEI[] __asm__("s_09532844");
-extern const char name_09532880[] __asm__("s_09532880");
-extern const CHBTraceInfo trace_GetMobileStandard __asm__("d_09cde004");
-extern const char msg_GetMobileStandard[] __asm__("s_095328c0");
-extern const char name_09532904[] __asm__("s_09532904");
-extern const CHBTraceInfo trace_GetMuteState __asm__("d_09cddfec");
-extern const char msg_GetMuteState[] __asm__("s_09532914");
-extern const char name_09532954[] __asm__("s_09532954");
-extern const CHBTraceInfo trace_ReadProductionData __asm__("d_09cddf8c");
-extern const char msg_ReadProductionData[] __asm__("s_09532a28");
-extern const char name_09532a6c[] __asm__("s_09532a6c");
-extern const CHBTraceInfo trace_Dial __asm__("d_09cddf74");
-extern const char msg_Dial[] __asm__("s_09532a74");
-extern const char name_09532aac[] __asm__("s_09532aac");
-extern const CHBTraceInfo trace_Hangup __asm__("d_09cddf5c");
-extern const char msg_Hangup[] __asm__("s_09532ab4");
-extern const CHBTraceInfo trace_HangupAll __asm__("d_09cddf44");
-extern const char msg_HangupAll[] __asm__("s_09532aec");
-extern const CHBTraceInfo trace_Accept __asm__("d_09cddf14");
-extern const char msg_Accept[] __asm__("s_09532b7c");
-extern const CHBTraceInfo trace_MemoryDial __asm__("d_09cddefc");
-extern const char msg_MemoryDial[] __asm__("s_09532bb4");
-extern const CHBTraceInfo trace_Hold __asm__("d_09cddee4");
-extern const char msg_Hold[] __asm__("s_09532bf0");
-extern const CHBTraceInfo trace_Resume __asm__("d_09cddecc");
-extern const char msg_Resume[] __asm__("s_09532c28");
-extern const CHBTraceInfo trace_RH_Hold __asm__("d_09cddeb4");
-extern const char msg_RH_Hold[] __asm__("s_09532c60");
-extern const CHBTraceInfo trace_RH_Accept __asm__("d_09cdde9c");
-extern const char msg_RH_Accept[] __asm__("s_09532c9c");
-extern const CHBTraceInfo trace_RH_Reject __asm__("d_09cdde84");
-extern const char msg_RH_Reject[] __asm__("s_09532cd8");
-extern const CHBTraceInfo trace_MPY_Swap __asm__("d_09cdde6c");
-extern const char msg_MPY_Swap[] __asm__("s_09532d14");
-extern const CHBTraceInfo trace_MPY_Conference __asm__("d_09cdde54");
-extern const char msg_MPY_Conference[] __asm__("s_09532d50");
-extern const CHBTraceInfo trace_MPY_Reject __asm__("d_09cdde3c");
-extern const char msg_MPY_Reject[] __asm__("s_09532d90");
-extern const CHBTraceInfo trace_MPY_Replace __asm__("d_09cdde24");
-extern const char msg_MPY_Replace[] __asm__("s_09532dcc");
-extern const CHBTraceInfo trace_MPY_Select __asm__("d_09cdde0c");
-extern const char msg_MPY_Select[] __asm__("s_09532e0c");
-extern const CHBTraceInfo trace_MPY_CallTransfer __asm__("d_09cdddf4");
-extern const char msg_MPY_CallTransfer[] __asm__("s_09532e48");
-extern const CHBTraceInfo trace_GetHandsfree __asm__("d_09cddddc");
-extern const char msg_GetHandsfree[] __asm__("s_09532e8c");
-extern const CHBTraceInfo trace_PhoneEvNetworkoperator __asm__("d_09cddd94");
-extern const char msg_PhoneEvNetworkoperator[] __asm__("s_09532fb0");
-extern const CHBTraceInfo trace_PhoneEvFacilityLock __asm__("d_09cddd40");
-extern const char msg_PhoneEvFacilityLock[] __asm__("s_095330bc");
-extern const char name_095330f0[] __asm__("s_095330f0");
-extern const char name_095330fc[] __asm__("s_095330fc");
-extern const char name_09533088[] __asm__("s_09533088");
+extern const CHBTraceInfo traceRespGetTempState __asm__("d_09cde22c");
+extern const char textRespGetTempState[] __asm__("s_09532318");
+extern const CHBTraceInfo traceRespGetLocalSIMState __asm__("d_09cde214");
+extern const char textRespGetLocalSIMState[] __asm__("s_0953236c");
+extern const CHBTraceInfo traceRespGetPINCount __asm__("d_09cde1fc");
+extern const char textRespGetPINCount[] __asm__("s_095323c0");
+extern const CHBTraceInfo traceRespDiagAntenna __asm__("d_09cde1e4");
+extern const char textRespDiagAntenna[] __asm__("s_0953240c");
+extern const CHBTraceInfo traceRespGetHFPVersion __asm__("d_09cde1cc");
+extern const char textRespGetHFPVersion[] __asm__("s_09532454");
+extern const CHBTraceInfo traceRespGetNetworkOperator __asm__("d_09cde1b4");
+extern const char textRespGetNetworkOperator[] __asm__("s_095324a0");
+extern const CHBTraceInfo traceRespGetTemperature __asm__("d_09cde19c");
+extern const char textRespGetTemperature[] __asm__("s_09532508");
+extern const CHBTraceInfo traceRespSelectNetworkOperator __asm__("d_09cde184");
+extern const char textRespSelectNetworkOperator[] __asm__("s_09532554");
+extern const CHBTraceInfo traceRespGetDriverInfo __asm__("d_09cde13c");
+extern const char textRespGetDriverInfo[] __asm__("s_095325ec");
+extern const CHBTraceInfo traceRespReadRingtoneProperties __asm__("d_09cde124");
+extern const char textRespReadRingtoneProperties[] __asm__("s_09532634");
+extern const CHBTraceInfo traceRespReadEmergencyNumbers __asm__("d_09cde0f4");
+extern const char textRespReadEmergencyNumbers[] __asm__("s_09533624");
+extern const CHBTraceInfo traceRespGetExtendedReleaseCause __asm__("d_09cde0c4");
+extern const char textRespGetExtendedReleaseCause[] __asm__("s_095326ec");
+extern const CHBTraceInfo traceRespGetSupportedFeatures __asm__("d_09cde0ac");
+extern const char textRespGetSupportedFeatures[] __asm__("s_09534424");
+extern const CHBTraceInfo traceRespReadIMEI __asm__("d_09cde034");
+extern const char textRespReadIMEI[] __asm__("s_09532844");
+extern const CHBTraceInfo traceRespGetMobileStandard __asm__("d_09cde004");
+extern const char textRespGetMobileStandard[] __asm__("s_095328c0");
+extern const CHBTraceInfo traceRespGetMuteState __asm__("d_09cddfec");
+extern const char textRespGetMuteState[] __asm__("s_09532914");
+extern const CHBTraceInfo traceRespReadProductionData __asm__("d_09cddf8c");
+extern const char textRespReadProductionData[] __asm__("s_09532a28");
+extern const CHBTraceInfo traceRespDial __asm__("d_09cddf74");
+extern const char textRespDial[] __asm__("s_09532a74");
+extern const CHBTraceInfo traceRespHangup __asm__("d_09cddf5c");
+extern const char textRespHangup[] __asm__("s_09532ab4");
+extern const CHBTraceInfo traceRespHangupAll __asm__("d_09cddf44");
+extern const char textRespHangupAll[] __asm__("s_09532aec");
+extern const CHBTraceInfo traceRespGetRegisterState __asm__("d_09cddf2c");
+extern const char textRespGetRegisterState[] __asm__("s_09532b28");
+extern const CHBTraceInfo traceRespAccept __asm__("d_09cddf14");
+extern const char textRespAccept[] __asm__("s_09532b7c");
+extern const CHBTraceInfo traceRespMemoryDial __asm__("d_09cddefc");
+extern const char textRespMemoryDial[] __asm__("s_09532bb4");
+extern const CHBTraceInfo traceRespHold __asm__("d_09cddee4");
+extern const char textRespHold[] __asm__("s_09532bf0");
+extern const CHBTraceInfo traceRespResume __asm__("d_09cddecc");
+extern const char textRespResume[] __asm__("s_09532c28");
+extern const CHBTraceInfo traceRespRHHold __asm__("d_09cddeb4");
+extern const char textRespRHHold[] __asm__("s_09532c60");
+extern const CHBTraceInfo traceRespRHAccept __asm__("d_09cdde9c");
+extern const char textRespRHAccept[] __asm__("s_09532c9c");
+extern const CHBTraceInfo traceRespRHReject __asm__("d_09cdde84");
+extern const char textRespRHReject[] __asm__("s_09532cd8");
+extern const CHBTraceInfo traceRespMPYSwap __asm__("d_09cdde6c");
+extern const char textRespMPYSwap[] __asm__("s_09532d14");
+extern const CHBTraceInfo traceRespMPYConference __asm__("d_09cdde54");
+extern const char textRespMPYConference[] __asm__("s_09532d50");
+extern const CHBTraceInfo traceRespMPYReject __asm__("d_09cdde3c");
+extern const char textRespMPYReject[] __asm__("s_09532d90");
+extern const CHBTraceInfo traceRespMPYReplace __asm__("d_09cdde24");
+extern const char textRespMPYReplace[] __asm__("s_09532dcc");
+extern const CHBTraceInfo traceRespMPYSelect __asm__("d_09cdde0c");
+extern const char textRespMPYSelect[] __asm__("s_09532e0c");
+extern const CHBTraceInfo traceRespMPYCallTransfer __asm__("d_09cdddf4");
+extern const char textRespMPYCallTransfer[] __asm__("s_09532e48");
+extern const CHBTraceInfo traceRespGetHandsfree __asm__("d_09cddddc");
+extern const char textRespGetHandsfree[] __asm__("s_09532e8c");
+extern const CHBTraceInfo traceEvntPhoneEvNetworkoperator __asm__("d_09cddd94");
+extern const char textEvntPhoneEvNetworkoperator[] __asm__("s_09532fb0");
+extern const CHBTraceInfo traceEvntPhoneEvFacilityLock __asm__("d_09cddd40");
+extern const char textEvntPhoneEvFacilityLock[] __asm__("s_095330bc");
+extern const char nameTempState[] __asm__("s_09532358");
+extern const char nameResult[] __asm__("s_09532364");
+extern const char nameLocalSimState[] __asm__("s_095323b0");
+extern const char namePinCount[] __asm__("s_09532400");
+extern const char nameStatus[] __asm__("s_0953244c");
+extern const char nameHfpVersion[] __asm__("s_09532494");
+extern const char nameCode[] __asm__("s_095324e4");
+extern const char nameName[] __asm__("s_095324ec");
+extern const char nameShortName[] __asm__("s_095324f4");
+extern const char nameMode[] __asm__("s_09532500");
+extern const char nameTemperature[] __asm__("s_09532548");
+extern const char nameReason[] __asm__("s_0953259c");
+extern const char nameVersion[] __asm__("s_0953262c");
+extern const char nameMinIndex[] __asm__("s_0953267c");
+extern const char nameMaxIndex[] __asm__("s_09532688");
+extern const char nameMinVolume[] __asm__("s_09532694");
+extern const char nameMaxVolume[] __asm__("s_095326a0");
+extern const char nameCount[] __asm__("s_0953366c");
+extern const char nameNumberList[] __asm__("s_09533674");
+extern const char nameReleaseCause[] __asm__("s_09532738");
+extern const char nameFeatureList[] __asm__("s_09534414");
+extern const char nameImei[] __asm__("s_09532880");
+extern const char nameMobileStandard[] __asm__("s_09532904");
+extern const char nameMuteState[] __asm__("s_09532954");
+extern const char nameData[] __asm__("s_09532a6c");
+extern const char nameCallId[] __asm__("s_09532aac");
+extern const char nameRegisterState[] __asm__("s_09532b6c");
+extern const char nameLockState[] __asm__("s_095330f0");
+extern const char nameType[] __asm__("s_095330fc");
+extern const char nameClass[] __asm__("s_09533088");
 
-void CSGTelDevPhoneApi::HandleResp_GetTempState(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetTempState(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetTempState);
-    trace.info(msg_GetTempState, gcf);
-    CArg_084ac4e4 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532358, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetTempState);
+    trace.info(textRespGetTempState, status);
+    CSGTelDevPhoneTempState tempState;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameTempState, &tempState);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetTempState(a0.value(), a1.value(), gcf, x);
+    Resp_GetTempState(tempState.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetLocalSIMState(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetLocalSIMState(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetLocalSIMState);
-    trace.info(msg_GetLocalSIMState, gcf);
-    CArg_084ac68c a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_095323b0, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetLocalSIMState);
+    trace.info(textRespGetLocalSIMState, status);
+    CSGTelDevPhoneLocalSimState localSimState;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameLocalSimState, &localSimState);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetLocalSIMState(a0.value(), a1.value(), gcf, x);
+    Resp_GetLocalSIMState(localSimState.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetPINCount(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetPINCount(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetPINCount);
-    trace.info(msg_GetPINCount, gcf);
-    int v0 = 0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_09532400, &v0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetPINCount);
+    trace.info(textRespGetPINCount, status);
+    int pinCount = 0;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(namePinCount, &pinCount);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetPINCount(v0, a0.value(), gcf, x);
+    Resp_GetPINCount(pinCount, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetHFPVersion(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_DiagAntenna(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetHFPVersion);
-    trace.info(msg_GetHFPVersion, gcf);
-    int v0 = 0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_09532494, &v0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespDiagAntenna);
+    trace.info(textRespDiagAntenna, status);
+    CSGTelDevPhoneStatus antennaStatus;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameStatus, &antennaStatus);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetHFPVersion(v0, a0.value(), gcf, x);
+    Resp_DiagAntenna(antennaStatus.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetNetworkOperator(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetHFPVersion(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetNetworkOperator);
-    trace.info(msg_GetNetworkOperator, gcf);
-    CHBString s0;
-    CHBString s1;
-    CHBString s2;
-    CArg_084acae4 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getString(name_095324e4, &s0))
-            ok0 = 1;
-        int ok1 = 0;
-        if (ok0 && msg->getString(name_095324ec, &s1))
-            ok1 = 1;
-        int ok2 = 0;
-        if (ok1 && msg->getString(name_095324f4, &s2))
-            ok2 = 1;
-        int ok3 = 0;
-        if (ok2 && msg->getArg(name_09532500, &a0))
-            ok3 = 1;
-        int good3 = ok3 != 0;
-        if (!good3 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetHFPVersion);
+    trace.info(textRespGetHFPVersion, status);
+    int hfpVersion = 0;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameHfpVersion, &hfpVersion);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetNetworkOperator(s0, s1, s2, a0.value(), a1.value(), gcf, x);
+    Resp_GetHFPVersion(hfpVersion, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetTemperature(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetNetworkOperator(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetTemperature);
-    trace.info(msg_GetTemperature, gcf);
-    int v0 = 0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_09532548, &v0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetNetworkOperator);
+    trace.info(textRespGetNetworkOperator, status);
+    CHBString code;
+    CHBString name;
+    CHBString shortName;
+    CSGTelDevPhoneMode mode;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getString(nameCode, &code);
+        ok = ok && message->getString(nameName, &name);
+        ok = ok && message->getString(nameShortName, &shortName);
+        ok = ok && message->getEnum(nameMode, &mode);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetTemperature(v0, a0.value(), gcf, x);
+    Resp_GetNetworkOperator(code, name, shortName, mode.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_SelectNetworkOperator(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetTemperature(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_SelectNetworkOperator);
-    trace.info(msg_SelectNetworkOperator, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetTemperature);
+    trace.info(textRespGetTemperature, status);
+    int temperature = 0;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameTemperature, &temperature);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_SelectNetworkOperator(a0.value(), a1.value(), gcf, x);
+    Resp_GetTemperature(temperature, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetDriverInfo(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_SelectNetworkOperator(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetDriverInfo);
-    trace.info(msg_GetDriverInfo, gcf);
-    CHBString s0;
-    CHBString s1;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getString(name_095324ec, &s0))
-            ok0 = 1;
-        int ok1 = 0;
-        if (ok0 && msg->getString(name_0953262c, &s1))
-            ok1 = 1;
-        int good1 = ok1 != 0;
-        if (!good1 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespSelectNetworkOperator);
+    trace.info(textRespSelectNetworkOperator, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetDriverInfo(s0, s1, a0.value(), gcf, x);
+    Resp_SelectNetworkOperator(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_ReadRingtoneProperties(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetDriverInfo(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_ReadRingtoneProperties);
-    trace.info(msg_ReadRingtoneProperties, gcf);
-    int v0 = 0;
-    int v1 = 0;
-    int v2 = 0;
-    int v3 = 0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_0953267c, &v0))
-            ok0 = 1;
-        int ok1 = 0;
-        if (ok0 && msg->getInt(name_09532688, &v1))
-            ok1 = 1;
-        int ok2 = 0;
-        if (ok1 && msg->getInt(name_09532694, &v2))
-            ok2 = 1;
-        int ok3 = 0;
-        if (ok2 && msg->getInt(name_095326a0, &v3))
-            ok3 = 1;
-        int good3 = ok3 != 0;
-        if (!good3 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetDriverInfo);
+    trace.info(textRespGetDriverInfo, status);
+    CHBString name;
+    CHBString version;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getString(nameName, &name);
+        ok = ok && message->getString(nameVersion, &version);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_ReadRingtoneProperties(v0, v1, v2, v3, a0.value(), gcf, x);
+    Resp_GetDriverInfo(name, version, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetExtendedReleaseCause(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_ReadRingtoneProperties(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetExtendedReleaseCause);
-    trace.info(msg_GetExtendedReleaseCause, gcf);
-    CArg_084ad300 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532738, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespReadRingtoneProperties);
+    trace.info(textRespReadRingtoneProperties, status);
+    int minIndex = 0;
+    int maxIndex = 0;
+    int minVolume = 0;
+    int maxVolume = 0;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameMinIndex, &minIndex);
+        ok = ok && message->getInt(nameMaxIndex, &maxIndex);
+        ok = ok && message->getInt(nameMinVolume, &minVolume);
+        ok = ok && message->getInt(nameMaxVolume, &maxVolume);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetExtendedReleaseCause(a0.value(), a1.value(), gcf, x);
+    Resp_ReadRingtoneProperties(minIndex, maxIndex, minVolume, maxVolume, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_ReadIMEI(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_ReadEmergencyNumbers(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_ReadIMEI);
-    trace.info(msg_ReadIMEI, gcf);
-    CHBString s0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getString(name_09532880, &s0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespReadEmergencyNumbers);
+    trace.info(textRespReadEmergencyNumbers, status);
+    int count = 0;
+    CHBList<CHBString> numberList;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameCount, &count);
+        ok = ok && message->getStringList(nameNumberList, &numberList);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_ReadIMEI(s0, a0.value(), gcf, x);
+    Resp_ReadEmergencyNumbers(count, numberList, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetMobileStandard(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetExtendedReleaseCause(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetMobileStandard);
-    trace.info(msg_GetMobileStandard, gcf);
-    CArg_084ad938 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532904, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetExtendedReleaseCause);
+    trace.info(textRespGetExtendedReleaseCause, status);
+    CSGTelDevPhoneReleaseCause releaseCause;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameReleaseCause, &releaseCause);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetMobileStandard(a0.value(), a1.value(), gcf, x);
+    Resp_GetExtendedReleaseCause(releaseCause.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetMuteState(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetSupportedFeatures(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetMuteState);
-    trace.info(msg_GetMuteState, gcf);
-    CArg_084ada88 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532954, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetSupportedFeatures);
+    trace.info(textRespGetSupportedFeatures, status);
+    CSGTelDevPhoneFeatureList featureList;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getIdentList(nameFeatureList, &featureList);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetMuteState(a0.value(), a1.value(), gcf, x);
+    Resp_GetSupportedFeatures(featureList.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_ReadProductionData(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_ReadIMEI(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_ReadProductionData);
-    trace.info(msg_ReadProductionData, gcf);
-    CHBString s0;
-    CArg_084ac52c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getString(name_09532a6c, &s0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespReadIMEI);
+    trace.info(textRespReadIMEI, status);
+    CHBString imei;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getString(nameImei, &imei);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_ReadProductionData(s0, a0.value(), gcf, x);
+    Resp_ReadIMEI(imei, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_Dial(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetMobileStandard(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_Dial);
-    trace.info(msg_Dial, gcf);
-    int v0 = 0;
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_09532aac, &v0))
-            ok0 = 1;
-        int ok1 = 0;
-        if (ok0 && msg->getArg(name_09532364, &a0))
-            ok1 = 1;
-        int good1 = ok1 != 0;
-        if (!good1 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetMobileStandard);
+    trace.info(textRespGetMobileStandard, status);
+    CSGTelDevPhoneMobileStandard mobileStandard;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameMobileStandard, &mobileStandard);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_Dial(v0, a0.value(), a1.value(), gcf, x);
+    Resp_GetMobileStandard(mobileStandard.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_Hangup(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetMuteState(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_Hangup);
-    trace.info(msg_Hangup, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetMuteState);
+    trace.info(textRespGetMuteState, status);
+    CSGTelDevPhoneMuteState muteState;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameMuteState, &muteState);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_Hangup(a0.value(), a1.value(), gcf, x);
+    Resp_GetMuteState(muteState.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_HangupAll(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_ReadProductionData(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_HangupAll);
-    trace.info(msg_HangupAll, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespReadProductionData);
+    trace.info(textRespReadProductionData, status);
+    CHBString data;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getString(nameData, &data);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_HangupAll(a0.value(), a1.value(), gcf, x);
+    Resp_ReadProductionData(data, result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_Accept(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_Dial(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_Accept);
-    trace.info(msg_Accept, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespDial);
+    trace.info(textRespDial, status);
+    int callId = 0;
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameCallId, &callId);
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_Accept(a0.value(), a1.value(), gcf, x);
+    Resp_Dial(callId, result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MemoryDial(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_Hangup(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MemoryDial);
-    trace.info(msg_MemoryDial, gcf);
-    int v0 = 0;
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_09532aac, &v0))
-            ok0 = 1;
-        int ok1 = 0;
-        if (ok0 && msg->getArg(name_09532364, &a0))
-            ok1 = 1;
-        int good1 = ok1 != 0;
-        if (!good1 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespHangup);
+    trace.info(textRespHangup, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MemoryDial(v0, a0.value(), a1.value(), gcf, x);
+    Resp_Hangup(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_Hold(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_HangupAll(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_Hold);
-    trace.info(msg_Hold, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespHangupAll);
+    trace.info(textRespHangupAll, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_Hold(a0.value(), a1.value(), gcf, x);
+    Resp_HangupAll(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_Resume(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_GetRegisterState(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_Resume);
-    trace.info(msg_Resume, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetRegisterState);
+    trace.info(textRespGetRegisterState, status);
+    CSGTelDevPhoneRegisterState registerState;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameRegisterState, &registerState);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_Resume(a0.value(), a1.value(), gcf, x);
+    Resp_GetRegisterState(registerState.value(), result.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_RH_Hold(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_Accept(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_RH_Hold);
-    trace.info(msg_RH_Hold, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespAccept);
+    trace.info(textRespAccept, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_RH_Hold(a0.value(), a1.value(), gcf, x);
+    Resp_Accept(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_RH_Accept(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_MemoryDial(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_RH_Accept);
-    trace.info(msg_RH_Accept, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespMemoryDial);
+    trace.info(textRespMemoryDial, status);
+    int callId = 0;
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameCallId, &callId);
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_RH_Accept(a0.value(), a1.value(), gcf, x);
+    Resp_MemoryDial(callId, result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_RH_Reject(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_Hold(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_RH_Reject);
-    trace.info(msg_RH_Reject, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespHold);
+    trace.info(textRespHold, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_RH_Reject(a0.value(), a1.value(), gcf, x);
+    Resp_Hold(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_Swap(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_Resume(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_Swap);
-    trace.info(msg_MPY_Swap, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespResume);
+    trace.info(textRespResume, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_Swap(a0.value(), a1.value(), gcf, x);
+    Resp_Resume(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_Conference(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_RH_Hold(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_Conference);
-    trace.info(msg_MPY_Conference, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespRHHold);
+    trace.info(textRespRHHold, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_Conference(a0.value(), a1.value(), gcf, x);
+    Resp_RH_Hold(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_Reject(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_RH_Accept(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_Reject);
-    trace.info(msg_MPY_Reject, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespRHAccept);
+    trace.info(textRespRHAccept, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_Reject(a0.value(), a1.value(), gcf, x);
+    Resp_RH_Accept(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_Replace(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_RH_Reject(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_Replace);
-    trace.info(msg_MPY_Replace, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespRHReject);
+    trace.info(textRespRHReject, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_Replace(a0.value(), a1.value(), gcf, x);
+    Resp_RH_Reject(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_Select(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_MPY_Swap(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_Select);
-    trace.info(msg_MPY_Select, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespMPYSwap);
+    trace.info(textRespMPYSwap, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_Select(a0.value(), a1.value(), gcf, x);
+    Resp_MPY_Swap(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_MPY_CallTransfer(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_MPY_Conference(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_MPY_CallTransfer);
-    trace.info(msg_MPY_CallTransfer, gcf);
-    CArg_084ac52c a0;
-    CArg_084acda0 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532364, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0953259c, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespMPYConference);
+    trace.info(textRespMPYConference, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_MPY_CallTransfer(a0.value(), a1.value(), gcf, x);
+    Resp_MPY_Conference(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleResp_GetHandsfree(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevPhoneApi::HandleResp_MPY_Reject(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetHandsfree);
-    trace.info(msg_GetHandsfree, gcf);
-    CArg_084af038 a0;
-    CArg_084ac52c a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09532500, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_09532364, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespMPYReject);
+    trace.info(textRespMPYReject, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetHandsfree(a0.value(), a1.value(), gcf, x);
+    Resp_MPY_Reject(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleEvnt_PhoneEvNetworkoperator(CBSSArgs *msg)
+void CSGTelDevPhoneApi::HandleResp_MPY_Replace(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_PhoneEvNetworkoperator);
-    trace.info(msg_PhoneEvNetworkoperator);
-    int gcf = 0;
-    CHBString s0;
-    CHBString s1;
-    CHBString s2;
-    CArg_084acae4 a0;
-    int ok0 = 0;
-    if (msg->getString(name_095324e4, &s0))
-        ok0 = 1;
-    int ok1 = 0;
-    if (ok0 && msg->getString(name_095324ec, &s1))
-        ok1 = 1;
-    int ok2 = 0;
-    if (ok1 && msg->getString(name_095324f4, &s2))
-        ok2 = 1;
-    int good2 = ok2 != 0;
-    if (!good2 || !msg->getArg(name_09532500, &a0))
-        gcf = 1;
-    Resp_PhoneEvNetworkoperator(s0, s1, s2, a0.value(), gcf);
+    CHBTrace trace(&traceRespMPYReplace);
+    trace.info(textRespMPYReplace, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
+    }
+    Resp_MPY_Replace(result.value(), reason.value(), status, cookie);
 }
 
-void CSGTelDevPhoneApi::HandleEvnt_PhoneEvFacilityLock(CBSSArgs *msg)
+void CSGTelDevPhoneApi::HandleResp_MPY_Select(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_PhoneEvFacilityLock);
-    trace.info(msg_PhoneEvFacilityLock);
-    int gcf = 0;
-    CArg_084af72c a0;
-    CArg_084af9f4 a1;
-    CArg_084af774 a2;
-    int ok0 = 0;
-    if (msg->getArg(name_095330f0, &a0))
-        ok0 = 1;
-    int ok1 = 0;
-    if (ok0 && msg->getArg(name_095330fc, &a1))
-        ok1 = 1;
-    int good1 = ok1 != 0;
-    if (!good1 || !msg->getArg(name_09533088, &a2))
-        gcf = 1;
-    Resp_PhoneEvFacilityLock(a0.value(), a1.value(), a2.value(), gcf);
+    CHBTrace trace(&traceRespMPYSelect);
+    trace.info(textRespMPYSelect, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
+    }
+    Resp_MPY_Select(result.value(), reason.value(), status, cookie);
+}
+
+void CSGTelDevPhoneApi::HandleResp_MPY_CallTransfer(CGcfMessage *message, int status, int cookie)
+{
+    CHBTrace trace(&traceRespMPYCallTransfer);
+    trace.info(textRespMPYCallTransfer, status);
+    CSGTelDevPhoneResult result;
+    CSGTelDevPhoneReason reason;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameResult, &result);
+        ok = ok && message->getEnum(nameReason, &reason);
+        if (!ok)
+            status = 1;
+    }
+    Resp_MPY_CallTransfer(result.value(), reason.value(), status, cookie);
+}
+
+void CSGTelDevPhoneApi::HandleResp_GetHandsfree(CGcfMessage *message, int status, int cookie)
+{
+    CHBTrace trace(&traceRespGetHandsfree);
+    trace.info(textRespGetHandsfree, status);
+    CSGTelDevPhoneGetHandsfreeMode mode;
+    CSGTelDevPhoneResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameMode, &mode);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
+    }
+    Resp_GetHandsfree(mode.value(), result.value(), status, cookie);
+}
+
+void CSGTelDevPhoneApi::HandleEvnt_PhoneEvNetworkoperator(CGcfMessage *message)
+{
+    CHBTrace trace(&traceEvntPhoneEvNetworkoperator);
+    trace.info(textEvntPhoneEvNetworkoperator);
+    int status = 0;
+    CHBString code;
+    CHBString name;
+    CHBString shortName;
+    CSGTelDevPhoneMode mode;
+    bool ok = true;
+    ok = ok && message->getString(nameCode, &code);
+    ok = ok && message->getString(nameName, &name);
+    ok = ok && message->getString(nameShortName, &shortName);
+    ok = ok && message->getEnum(nameMode, &mode);
+    if (!ok)
+        status = 1;
+    Evnt_PhoneEvNetworkoperator(code, name, shortName, mode.value(), status);
+}
+
+void CSGTelDevPhoneApi::HandleEvnt_PhoneEvFacilityLock(CGcfMessage *message)
+{
+    CHBTrace trace(&traceEvntPhoneEvFacilityLock);
+    trace.info(textEvntPhoneEvFacilityLock);
+    int status = 0;
+    CSGTelDevPhoneLockState lockState;
+    CSGTelDevPhoneType type;
+    CSGTelDevPhoneClass serviceClass;
+    bool ok = true;
+    ok = ok && message->getEnum(nameLockState, &lockState);
+    ok = ok && message->getEnum(nameType, &type);
+    ok = ok && message->getEnum(nameClass, &serviceClass);
+    if (!ok)
+        status = 1;
+    Evnt_PhoneEvFacilityLock(lockState.value(), type.value(), serviceClass.value(), status);
 }

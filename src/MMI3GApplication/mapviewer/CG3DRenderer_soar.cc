@@ -26,6 +26,7 @@ int CG3DRenderer::makeDrawArraysFromSoar(SG3DTile *tile, int isFast)
     int containerY = y / count;
     int result = 1;
     trace.info(textContainer, level, x, y, containerX, containerY, m_meshSource);
+    bool isDone = false;
     if ((level < 0 || x < 0 || containerX || y < 0 || containerY || !m_meshSource) != 0) {
         hbAssertFailed(4980, fileCG3DRenderer);
     } else {
@@ -87,11 +88,12 @@ int CG3DRenderer::makeDrawArraysFromSoar(SG3DTile *tile, int isFast)
         trace.info(textGenerated, vertexCount, (int)tile->m_position.m_x, (int)tile->m_position.m_y);
         if (vertexCount) {
             tile->m_28 = vertexCount;
-            goto done;
+            isDone = true;
+        } else {
+            result = 0;
         }
-        result = 0;
     }
-    tile->m_28 = noVertices;
-done:
+    if (!isDone)
+        tile->m_28 = noVertices;
     return result;
 }

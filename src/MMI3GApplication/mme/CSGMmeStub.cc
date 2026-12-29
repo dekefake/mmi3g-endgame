@@ -3,11 +3,13 @@
 #include "CHBStub.h"
 
 struct CMmeAttribute0 {
+    bool operator==(const CMmeAttribute0 &other) const __asm__("FUN_08464dc4");
     CMmeAttribute0 &operator=(const CMmeAttribute0 &v) __asm__("FUN_08464d0c");
     char m_0[36];
 };
 
 struct CHBString {
+    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
     CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
     char m_0[4];
 };
@@ -83,6 +85,8 @@ public:
     void response0(const int &value0, const int &value1, const long long &value2) __asm__("FUN_08465204");
     void response1(const int &value0, const long long &value1, const int &value2, const int &value3, const int &value4, const CMmeResponse1Value5 &value5)
         __asm__("FUN_084652b8");
+    void setAttribute2(const CHBString &value) __asm__("FUN_0846557c");
+    void setAttribute0(const CMmeAttribute0 &value) __asm__("FUN_08465614");
     void notifyAttribute(unsigned id) __asm__("FUN_08465398");
 
     const int &attribute1() const { return m_attribute1; }
@@ -288,5 +292,21 @@ void CSGMmeStub::notifyAttribute(unsigned id)
             sendAttribute(client, msg);
         }
         break;
+    }
+}
+
+void CSGMmeStub::setAttribute2(const CHBString &value)
+{
+    if (m_attributeState[3] != 2 || !(m_attribute2 == value)) {
+        m_attribute2 = value;
+        notifyAttribute(0xc0000002);
+    }
+}
+
+void CSGMmeStub::setAttribute0(const CMmeAttribute0 &value)
+{
+    if (m_attributeState[1] != 2 || !(m_attribute0 == value)) {
+        m_attribute0 = value;
+        notifyAttribute(0xc0000000);
     }
 }

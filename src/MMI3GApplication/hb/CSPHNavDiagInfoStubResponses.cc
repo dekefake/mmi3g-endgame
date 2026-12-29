@@ -1,0 +1,34 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN23CSPHNavDiagInfoResponsenwEj=0x0807e738 _ZN23CSPHNavDiagInfoResponseC1ERK10CHBProcessij=0x09069cb0 */
+#include "CHBStub.h"
+
+struct CSPHNavDiagInfoResponsePayload {
+    int m_0[6];
+    int m_24;
+};
+
+class CSPHNavDiagInfoResponse : public CHBStubMessage {
+public:
+    CSPHNavDiagInfoResponse(const CHBProcess &receiver, int type, unsigned id);
+    void *operator new(unsigned size) throw();
+    CSPHNavDiagInfoResponsePayload &payload() { return m_payload; }
+
+private:
+    CSPHNavDiagInfoResponsePayload m_payload;
+};
+
+class CSPHNavDiagInfoStub : public CHBStub {
+public:
+    void sendResponse1(const int &value) __asm__("FUN_09068dd0");
+};
+
+void CSPHNavDiagInfoStub::sendResponse1(const int &value)
+{
+    int client = findClient(0x80000001);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPHNavDiagInfoResponse *message = new CSPHNavDiagInfoResponse(receiver, CHBStubMessage::Response, 0x80000001);
+        message->payload().m_24 = value;
+        sendResponse(client, message);
+    }
+}

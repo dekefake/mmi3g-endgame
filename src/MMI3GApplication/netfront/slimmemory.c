@@ -46,6 +46,7 @@ int compareMemory(const void *a, const void *b, int length)
 {
     const unsigned char *p = a, *q = b;
 
+    int isDone = 0;
     if (length > 4) {
         while ((int)p & 3) {
             if (*p != *q)
@@ -60,14 +61,15 @@ int compareMemory(const void *a, const void *b, int length)
             while (n > 0) {
                 if (*v != *w) {
                     length = 4;
-                    goto rest;
+                    isDone = 1;
+                    break;
                 }
                 v++;
                 w++;
                 n--;
             }
-            length &= 3;
-rest:
+            if (!isDone)
+                length &= 3;
             p = (const unsigned char *)v;
             q = (const unsigned char *)w;
         }

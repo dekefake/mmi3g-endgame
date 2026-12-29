@@ -21,6 +21,7 @@ class CGMapViewerStub : public CHBStub {
 public:
     enum { NumberOfAttributes = 3 };
 
+    void setState(int value) __asm__("FUN_08d241cc");
     void sendAttribute(unsigned id) __asm__("FUN_08d24068");
 
 private:
@@ -66,4 +67,12 @@ void CGMapViewerStub::sendAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CGMapViewerStub::setState(int value)
+{
+    if (m_states[0] == 2 && m_attributes.m_state == value)
+        return;
+    m_attributes.m_state = value;
+    sendAttribute(0xc0000000);
 }

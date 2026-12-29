@@ -364,14 +364,14 @@ int CHBFontManager::createFont(CHBString families, unsigned size, int style)
             names.append(family);
             from = to + 1;
         }
-        int index;
+        int index = -1;
         for (int i = 0; i < names.count(); i++) {
             index = m_familyNames.indexOf(names[i]);
             if (index != -1)
-                goto found;
+                break;
         }
-        index = 0;
-    found:
+        if (index == -1)
+            index = 0;
         CHBFontFamily *entry = m_families[index];
         int position = entry->m_styles.indexOf(style);
         if (position != -1)

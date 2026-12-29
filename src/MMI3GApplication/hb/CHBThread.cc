@@ -371,16 +371,19 @@ int CHBSemaphore::wait(int timeout)
         err = pthread_mutex_lock(&m_mutex);
         if (err != 0)
             goto done;
+        bool isDone = false;
         while (m_count == 0) {
             m_waiting++;
             if (hbTimeoutAt(deadline, 0x6000) || (err = *__get_errno_ptr()) == 0)
                 err = pthread_cond_wait(&m_cond, &m_mutex);
             m_waiting--;
-            if (err != 0)
-                goto unlock;
+            if (err != 0) {
+                isDone = true;
+                break;
+            }
         }
-        m_count--;
-    unlock:
+        if (!isDone)
+            m_count--;
         int result = err;
         int rc = pthread_mutex_unlock(&m_mutex);
         if (rc != 0) {

@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CASWDownloadCtrlDataContainerClient.h"
 #include "CSWDLDevCtrlProgress.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo tiFormatDisk __asm__("d_09ce315c");
 extern const CHBTraceInfo tiRequestUserInput __asm__("d_09ce3168");
@@ -178,9 +179,7 @@ void CSWDLDevCtrlProgress::formatDisk(const CHBString &device)
     int result = statvfs64(path.c_str(), &info);
     if (result != 0) {
         hbAssert(1372, sCSWDLDevCtrlProgressCpp);
-        do {
-            trace.error(sDinitStatvfs64Failed, path.c_str(), result, *__get_errno_ptr());
-        } while (0);
+        TRACE_ERROR(trace, sDinitStatvfs64Failed, path.c_str(), result, *__get_errno_ptr());
         return;
     }
     if (_stricmp(info.m_type, sQnx4) != 0 && _stricmp(info.m_type, sQnx6) != 0) {

@@ -92,7 +92,7 @@ void cancelLoading()
             XAC_TRACE(unexpectedCdJobStateText, -1, 1618, state > 0);
             isDone = 1;
         }
-        if (isDone != 1 && __builtin_expect(count % 201 == 0 && count > 200, 0)) {
+        if (isDone != 1 && ((count % 201 == 0 && count > 200) != 0)) {
             navTrace(navInfo, repeatingCancelAfterSec100JobText, time, state);
             cancelCdJob(1);
         }

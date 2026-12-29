@@ -281,6 +281,7 @@ int CLim::getRequest()
 {
     int result = m_hasRequest;
     if (!m_isStarting) {
+        bool isDone = false;
         if (!result && navQueue_count(m_requestQueue)) {
             SLimHeader header;
             unsigned size;
@@ -297,12 +298,13 @@ int CLim::getRequest()
                 }
                 if (isRead) {
                     result = 1;
-                    goto done;
+                    isDone = true;
                 }
             }
-            navTrace(&limTrace, 0, s_noRequest);
-            result = 0;
-        done:;
+            if (!isDone) {
+                navTrace(&limTrace, 0, s_noRequest);
+                result = 0;
+            }
         }
     }
     return result;

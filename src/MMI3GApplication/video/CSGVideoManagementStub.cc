@@ -3,6 +3,7 @@
 #include "CHBStub.h"
 
 struct CVideoManagementAttribute1 {
+    bool operator==(const CVideoManagementAttribute1 &other) const __asm__("FUN_0847d354");
     CVideoManagementAttribute1 &operator=(const CVideoManagementAttribute1 &v) __asm__("FUN_0847d2a0");
     char m_0[16];
 };
@@ -58,6 +59,7 @@ public:
         __asm__("FUN_0847d5bc");
     void response2(const unsigned char &value0, const unsigned char &value1, const int &value2, const int &value3)
         __asm__("FUN_0847d67c");
+    void setAttribute1(const CVideoManagementAttribute1 &value) __asm__("FUN_0847d80c");
     void notifyAttribute(unsigned id) __asm__("FUN_0847d73c");
 
     const int &attribute0() const { return m_attribute0; }
@@ -163,5 +165,13 @@ void CSGVideoManagementStub::notifyAttribute(unsigned id)
             sendAttribute(client, msg);
         }
         break;
+    }
+}
+
+void CSGVideoManagementStub::setAttribute1(const CVideoManagementAttribute1 &value)
+{
+    if (m_attributeState[1] != 2 || !(m_attribute1 == value)) {
+        m_attribute1 = value;
+        notifyAttribute(0xc0000001);
     }
 }

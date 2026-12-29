@@ -55,14 +55,14 @@ void assert0890e690(int line, const char *file) __asm__("FUN_08084cfc");
 void *copy0890e690(void *d, const void *s, unsigned n) __asm__("FUN_08049910");
 void f0890e690(char *dst, char *src, int n) __asm__("FUN_0890e690");
 
+static inline int isNull(const void *pointer)
+{
+    return pointer == 0;
+}
+
 void f0890e690(char *dst, char *src, int n)
 {
-    int a = dst == 0;
-    int b = src == 0;
-    if (a | b)
-        goto bad;
-    if (n < 0) {
-    bad:
+    if (isNull(dst) | isNull(src) || n < 0) {
         assert0890e690(51, file0890e690);
         return;
     }

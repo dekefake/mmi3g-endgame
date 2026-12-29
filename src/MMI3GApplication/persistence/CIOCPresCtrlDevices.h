@@ -108,8 +108,22 @@ public:
     CPersistenceAccess *access() __asm__("FUN_08754e7c");
 };
 
-class CIOCPresCtrlFront : public CIOCPresCtrlDevice {
+class CIOCPresCtrlFront : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
+    void requestReadString(const long long &key) __asm__("FUN_08906a5c");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08906cc4");
+    void requestReadInt(const long long &key) __asm__("FUN_08906f5c");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08907920");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08905990");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08905a08");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08905a80");
+    void requestReadArray(const long long &key) __asm__("FUN_08905bdc");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_089075e4");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_089076dc");
+    void processConnected() __asm__("FUN_0890756c");
+    void processDisconnected() __asm__("FUN_08905af8");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_0890748c");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_089073c4");
     void processReadString(const long long &key, int queued) __asm__("FUN_089068ec");
     void processReadBuffer(const long long &key, int queued) __asm__("FUN_08906b14");
     void processReadInt(const long long &key, int queued) __asm__("FUN_08906d84");
@@ -122,9 +136,10 @@ private:
     int isBusy() const { return m_busy; }
     int isConnected() const { return m_connected; }
     void startTimer(int milliseconds) __asm__("FUN_08905b74");
+    void stopTimer() __asm__("FUN_08905b9c");
     void enqueue(const SIOCRequest &request) __asm__("FUN_0890686c");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     CFrontDevice *m_device;
     long long m_key;
@@ -132,10 +147,25 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
-class CIOCPresCtrlGW : public CIOCPresCtrlDevice {
+class CIOCPresCtrlGW : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
+    void requestReadBuffer(const long long &key) __asm__("FUN_08908afc");
+    void requestReadInt(const long long &key) __asm__("FUN_08908d50");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08909698");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08907e74");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08907ef4");
+    void requestReadString(const long long &key) __asm__("FUN_08907f6c");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08908000");
+    void requestReadArray(const long long &key) __asm__("FUN_0890813c");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0890935c");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_08909454");
+    void processConnected() __asm__("FUN_089092e4");
+    void processDisconnected() __asm__("FUN_08908078");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08909204");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0890913c");
     void processReadBuffer(const long long &key, int queued) __asm__("FUN_08908948");
     void processReadInt(const long long &key, int queued) __asm__("FUN_08908bbc");
     void processWriteString(const long long &key, int queued) __asm__("FUN_08908e08");
@@ -147,9 +177,10 @@ private:
     int isBusy() const { return m_busy; }
     int isConnected() const { return m_connected; }
     void startTimer(int milliseconds) __asm__("FUN_089080d4");
+    void stopTimer() __asm__("FUN_089080fc");
     void enqueue(const SIOCRequest &request) __asm__("FUN_089088c8");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     CGatewayDevice *m_device;
     long long m_key;
@@ -157,10 +188,25 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
-class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice {
+class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
+    void requestReadBuffer(const long long &key) __asm__("FUN_0890abd4");
+    void requestReadInt(const long long &key) __asm__("FUN_0890b084");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0890bd28");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08909dc8");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08909b80");
+    void requestReadString(const long long &key) __asm__("FUN_08909bf8");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08909c8c");
+    void requestReadArray(const long long &key) __asm__("FUN_08909e5c");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0890ba18");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_0890bae4");
+    void processConnected() __asm__("FUN_0890b9a0");
+    void processDisconnected() __asm__("FUN_08909d04");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_0890b8c0");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_0890b7f8");
     void processReadBuffer(const long long &key, int queued) __asm__("FUN_0890aa40");
     void processReadInt(const long long &key, int queued) __asm__("FUN_0890ac98");
     void processWriteInt(const long long &key, int value, int queued) __asm__("FUN_0890b14c");
@@ -172,9 +218,10 @@ private:
     int isBusy() const { return m_busy; }
     int isConnected() const { return m_connected; }
     void startTimer(int milliseconds) __asm__("FUN_08909d60");
+    void stopTimer() __asm__("FUN_08909d88");
     void enqueue(const SIOCRequest &request) __asm__("FUN_0890a9cc");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     COnOffDevice *m_device;
     long long m_key;
@@ -182,10 +229,24 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
 class CIOCPresCtrlLinDevices : public CIOCPresCtrlLin {
 public:
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08918c40");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08918eb8");
+    void requestReadString(const long long &key) __asm__("FUN_089197b8");
+    void requestReadInt(const long long &key) __asm__("FUN_08917f5c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_089181d0");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08917fe8");
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08918068");
+    void requestReadArray(const long long &key) __asm__("FUN_0891826c");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_08919490");
+    void processConnected() __asm__("FUN_08919414");
+    void processDisconnected() __asm__("FUN_089180e8");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08919330");
+    void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_08919270");
     void processWriteInt(const long long &key, int value, int queued) __asm__("FUN_08918a8c");
     void processReadBufferLin(const long long &key, int queued) __asm__("FUN_08918d08");
     void processReadStringLin(const long long &key, int queued) __asm__("FUN_08918f9c");
@@ -236,8 +297,18 @@ private:
 
 class CIOCPresCtrlPersistence : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
+    void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0890c260");
+    void requestReadArray(const long long &key) __asm__("FUN_0890e298");
+    void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_08916b20");
+    void processDisconnected() __asm__("FUN_0890c2d8");
+    void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08916a34");
     void processConnected() __asm__("FUN_08915580");
     void requestReadString(const long long &key) __asm__("FUN_08912e2c");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08915640");
+    void requestReadInt(const long long &key) __asm__("FUN_0891541c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08913fac");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08914768");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_089132b4");
     void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_08916864");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_089157b4");
     void processWriteInt(const long long &key, const int &value, const int queued) __asm__("FUN_08910d9c");

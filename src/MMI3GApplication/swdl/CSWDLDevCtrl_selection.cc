@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CSWDLDevCtrl.h"
 #include "CSwdlFile.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo tiSelectFile __asm__("d_09ce3228");
 extern const CHBTraceInfo tiDeviceConnected __asm__("d_09ce324c");
@@ -131,10 +132,8 @@ int CSWDLDevCtrl::setSelectionForFile(const CHBString &line)
             }
         }
     }
-    do {
-        trace.error(sSetSelectionForFileFailed, device, instance, module, index, language,
-                    type, state, version, release);
-    } while (0);
+    TRACE_ERROR(trace, sSetSelectionForFileFailed, device, instance, module, index, language, type, state, version,
+        release);
     return 0;
 }
 

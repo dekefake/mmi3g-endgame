@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo s_startTrace __asm__("d_09cf5d90");
 extern const char s_notFound[] __asm__("s_095d33b4");
@@ -36,18 +37,14 @@ void CDSIComponents::start(const short *type, const int *instance, const CHBStri
     }
     CHBString own(component->version());
     if (version == CHBString(s_anyVersion)) {
-        do {
-            trace.error(s_matchDisabled, component->name(), *instance, own.c_str(), version.c_str());
-        } while (0);
+        trace.error(s_matchDisabled, component->name(), *instance, own.c_str(), version.c_str());
     } else if (own != version) {
         int major = 0, minor = 0, generation = 0, release = 0, build = 0;
         sscanf(version.c_str(), s_versionFormat, &major, &minor, &generation, &release, &build);
         int ownMajor = 0, ownMinor = 0, ownGeneration = 0, ownRelease = 0, ownBuild = 0;
         sscanf(own.c_str(), s_versionFormat, &ownMajor, &ownMinor, &ownGeneration, &ownRelease, &ownBuild);
         if (major != ownMajor || generation != ownGeneration || release != ownRelease) {
-            do {
-                trace.error(s_matchFailed, component->name(), *instance, own.c_str(), version.c_str());
-            } while (0);
+            TRACE_ERROR(trace, s_matchFailed, component->name(), *instance, own.c_str(), version.c_str());
             return;
         }
         if (minor != ownMinor || build != ownBuild)

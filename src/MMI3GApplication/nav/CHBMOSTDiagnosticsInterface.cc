@@ -189,3 +189,83 @@ void CHBMOSTDiagnosticsProxy::handleMessage(const CHBMOSTDiagnosticsMessage &mes
     }
     dispatch(attribute, id, type, message.m_sequence);
 }
+
+void CHBMOSTDiagnosticsStub::setLockState(int value)
+{
+    if (m_lockStateState == 2 && m_attributes.m_lockState == value)
+        return;
+    m_attributes.m_lockState = value;
+    sendAttribute(ATTRIBUTE_LOCK_STATE);
+}
+
+void CHBMOSTDiagnosticsStub::setLastError(const CHBMOSTErrorEntry &value)
+{
+    if (m_lastErrorState != 2 || !(m_attributes.m_lastError == value)) {
+        m_attributes.m_lastError = value;
+        sendAttribute(ATTRIBUTE_LAST_ERROR);
+    }
+}
+
+void CHBMOSTDiagnosticsStub::setStatistics(const CHBMOSTStatistics &value)
+{
+    if (m_statisticsState != 2 || !(m_attributes.m_statistics == value)) {
+        m_attributes.m_statistics = value;
+        sendAttribute(ATTRIBUTE_STATISTICS);
+    }
+}
+
+void CHBMOSTDiagnosticsStub::setWakeupReason(int value)
+{
+    if (m_wakeupReasonState == 2 && m_attributes.m_wakeupReason == value)
+        return;
+    m_attributes.m_wakeupReason = value;
+    sendAttribute(ATTRIBUTE_WAKEUP_REASON);
+}
+
+void CHBMOSTDiagnosticsStub::setConfiguration(int value)
+{
+    if (m_configurationState == 2 && m_attributes.m_configuration == value)
+        return;
+    m_attributes.m_configuration = value;
+    sendAttribute(ATTRIBUTE_CONFIGURATION);
+}
+
+void CHBMOSTDiagnosticsStub::setPosition(unsigned char value)
+{
+    if (m_positionState == 2 && m_attributes.m_position == value)
+        return;
+    m_attributes.m_position = value;
+    sendAttribute(ATTRIBUTE_POSITION);
+}
+
+void CHBMOSTDiagnosticsStub::setResetCount(int value)
+{
+    if (m_resetCountState == 2 && m_attributes.m_resetCount == value)
+        return;
+    m_attributes.m_resetCount = value;
+    sendAttribute(ATTRIBUTE_RESET_COUNT);
+}
+
+void CHBMOSTDiagnosticsStub::setRingBreak(int value)
+{
+    if (m_ringBreakState == 2 && m_attributes.m_ringBreak == value)
+        return;
+    m_attributes.m_ringBreak = value;
+    sendAttribute(ATTRIBUTE_RING_BREAK);
+}
+
+void CHBMOSTDiagnosticsStub::setErrorCount(int value)
+{
+    if (m_errorCountState == 2 && m_attributes.m_errorCount == value)
+        return;
+    m_attributes.m_errorCount = value;
+    sendAttribute(ATTRIBUTE_ERROR_COUNT);
+}
+
+void CHBMOSTDiagnosticsStub::setNetworkState(int value)
+{
+    if (m_networkStateState == 2 && m_attributes.m_networkState == value)
+        return;
+    m_attributes.m_networkState = value;
+    sendAttribute(ATTRIBUTE_NETWORK_STATE);
+}

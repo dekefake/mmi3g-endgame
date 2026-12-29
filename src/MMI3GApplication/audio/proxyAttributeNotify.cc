@@ -921,7 +921,7 @@ void P0906ba1c::handleMessage(const N0906ba1c &m)
                 {
                 const char *d = (const char *)&m.d();
                 m_224 = m.d().a;
-                register unsigned int off __asm__("r0") = 0xfc;
+                unsigned int off = 0xfc;
                 m_420.a = *(const int *)(d + off);
                 off += 4;
                 m_420.b = *(const int *)(d + off);
@@ -931,7 +931,7 @@ void P0906ba1c::handleMessage(const N0906ba1c &m)
                 {
                 const char *d = (const char *)&m.d();
                 m_224 = m.d().a;
-                register unsigned int off __asm__("r0") = 0xfc;
+                unsigned int off = 0xfc;
                 m_420.a = *(const int *)(d + off);
                 off += 4;
                 m_420.b = *(const int *)(d + off);
@@ -941,7 +941,7 @@ void P0906ba1c::handleMessage(const N0906ba1c &m)
                 {
                 const char *d = (const char *)&m.d();
                 m_224 = m.d().a;
-                register unsigned int off __asm__("r0") = 0xfc;
+                unsigned int off = 0xfc;
                 m_420.a = *(const int *)(d + off);
                 off += 4;
                 m_420.b = *(const int *)(d + off);
@@ -1006,7 +1006,7 @@ void P09072230::handleMessage(const N09072230 &m)
             case 0x80000000: {
                 const D09072230 &d = m.d;
                 m_120.a = d.a;
-                register unsigned int off __asm__("r0") = 0xc4;
+                unsigned int off = 0xc4;
                 m_120.s.w = *(const int *)((const char *)&d + off);
                 off += 4;
                 m_120.s.x = *(const int *)((const char *)&d + off);

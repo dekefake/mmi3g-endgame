@@ -15,23 +15,20 @@ int xacGetNextHouse(SXacHouse *house)
     xacLock(g_nextHouseMutex);
     if (house->m_mark != xacCheckMark()) {
         xacTrace(s_nextStale, house->m_name);
-        goto failed;
+    } else if (!xacRefreshHouse(house)) {
+        house->m_next = house->m_base + house->m_nextOffset;
+        house->m_end = house->m_base + house->m_endOffset;
+        if (!xacParseHouse(house)) {
+            house->m_nextOffset = house->m_next - house->m_base;
+            house->m_endOffset = house->m_end - house->m_base;
+            if (house->m_mark != xacCheckMark()) {
+                xacTrace(s_nextChanged, house->m_name);
+            } else {
+                xacUnlock(g_nextHouseMutex, 603);
+                return 0;
+            }
+        }
     }
-    if (xacRefreshHouse(house))
-        goto failed;
-    house->m_next = house->m_base + house->m_nextOffset;
-    house->m_end = house->m_base + house->m_endOffset;
-    if (xacParseHouse(house))
-        goto failed;
-    house->m_nextOffset = house->m_next - house->m_base;
-    house->m_endOffset = house->m_end - house->m_base;
-    if (house->m_mark != xacCheckMark()) {
-        xacTrace(s_nextChanged, house->m_name);
-        goto failed;
-    }
-    xacUnlock(g_nextHouseMutex, 603);
-    return 0;
-failed:
     xacUnlock(g_nextHouseMutex, 608);
     return -1;
 }

@@ -62,9 +62,7 @@ int convertSatellites(int, int kind, CDiagTelegram *request, CDiagTelegram **ans
                     best[3].m_id = 0;
                     best[3].m_level = 0;
                     for (unsigned char i = 0; i < 16; i++) {
-                        do {
-                            trace.info(s_satellite, i, table->m_ids[i], table->m_levels[i]);
-                        } while (0);
+                        trace.info(s_satellite, i, table->m_ids[i], table->m_levels[i]);
                         if (!table->m_levels[i])
                             continue;
                         if (best[0].m_level <= table->m_levels[i]) {

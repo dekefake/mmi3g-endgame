@@ -121,7 +121,7 @@ int cancelDatabaseJob(short level)
         XAC_TRACE(acdbmJobCancelIllegalCancelText, -1, 194, level);
     initDatabaseJob(&job);
     navCoreLock();
-    if (navJob.m_status == JOB_STARTED || __builtin_expect(navJob.m_status == JOB_RUNNING && level > 1, 1)) {
+    if (navJob.m_status == JOB_STARTED || ((navJob.m_status == JOB_RUNNING && level > 1) != 0)) {
         if (isNavJobActive == 1) {
             navJob.m_status = JOB_CANCELED;
         } else {

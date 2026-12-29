@@ -37,13 +37,9 @@ int f0898da68(ObjDa68 *self)
     InnerDa68 *in = &st->m_9c;
     if (st->m_194 != 2)
         return 0;
-    goto enter;
-ret1:
-    return 1;
-enter:
     for (int i = 0; i < in->m_cnt32; i++) {
         if (*F084ab2b8(&in->m_cnt32, i) == 2)
-            goto ret1;
+            return 1;
     }
     return 0;
 }

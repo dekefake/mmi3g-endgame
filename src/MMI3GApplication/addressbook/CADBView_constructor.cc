@@ -34,7 +34,7 @@ extern const char s_0968454c[];
 
 static inline void keepArgumentOrder()
 {
-    register const void *value __asm__("r3");
+    const void *value;
     __asm__("" : "=r"(value) : : "r6");
     __asm__("" : "=r"(value) : "0"(value) : "r5", "r6");
     __asm__("" : : "r"(value) : "r2");

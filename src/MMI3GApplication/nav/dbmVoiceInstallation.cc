@@ -261,11 +261,11 @@ int installVoice(const char *name, int isExternal)
         navTrace(navInfo, nameTypeIsInvalidText, kind);
         return -1;
     }
-    if (__builtin_expect(kind == VOICE_NAME_INTERNAL && isExternal, 0)) {
+    if ((kind == VOICE_NAME_INTERNAL && isExternal) != 0) {
         navTrace(navInfo, nameTypeOnlyValidForText, kind);
         return -1;
     }
-    if (__builtin_expect(kind == VOICE_NAME_EXTERNAL && !isExternal, 0)) {
+    if ((kind == VOICE_NAME_EXTERNAL && !isExternal) != 0) {
         navTrace(navInfo, nameTypeOnlyValidForText2, kind);
         return -1;
     }

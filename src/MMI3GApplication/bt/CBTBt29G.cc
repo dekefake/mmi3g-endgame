@@ -1,22 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
-
-struct HmiGate29G {
-    int m_0[3];
-    int busy;
-    int id;
-};
-
-class CBthsHmiCtrl29G {
-public:
-    int bthsId() const __asm__("FUN_08825314");
-
-    char m_0[0x134];
-    char *m_134;
-    char m_138[0x57c - 0x138];
-    HmiGate29G gate;
-};
+#include "CBthsHmiCtrlClass.h"
 
 class CBthsPhonebook29G {
 public:
@@ -28,7 +13,7 @@ private:
     char m_0[48];
     char m_30[16];
     char m_40[12];
-    CBthsHmiCtrl29G *m_hmi40;
+    CBthsHmiCtrl *m_hmi40;
     char m_50[124 - 80];
     int m_7c[3];
     int m_count;
@@ -55,20 +40,9 @@ int CBthsPhonebook29G::f08833650(int a)
     CHBTrace trace(&trace08833650);
     if (trace.isEnabled(64))
         trace.debug(msg08833650, m_hmi40->bthsId());
-    char *c = (char *)this + 124;
-    int n = ++*(int *)(c + 12);
-    char *b = c - 60;
-    CBthsHmiCtrl29G *hmi = *(CBthsHmiCtrl29G **)(b + 12);
-    register int k __asm__("r1") = 0x134;
-    char *proxy = *(char **)((char *)hmi + k);
-    if (proxy) {
-        register char *vt __asm__("r0") = *(char **)proxy;
-        k += 20;
-        register void (*fn)(char *, int, int, int) __asm__("r3") = (void (*)(char *, int, int, int))*(int *)(vt + k);
-        register int g __asm__("r1") = 0x588;
-        register char *h __asm__("r0") = (char *)hmi;
-        fn(proxy, n, 1, *(int *)(h + g));
-    }
+    m_count++;
+    if (m_hmi40->m_access.api())
+        m_hmi40->m_access.api()->v82(m_count, 1, m_hmi40->m_request.m_userData);
     return 1;
 }
 

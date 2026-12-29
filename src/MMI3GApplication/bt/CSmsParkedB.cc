@@ -156,19 +156,21 @@ void C0898e36c::f0898e36c()
     CHBTrace trace(&trace_e36c);
     int kb4 = 0xb4;
     trace.info(msg_e36c_1, m_4c.c_str(), ((SubB4_e36c *)((char *)m_2c + kb4))->m_4.c_str());
+    bool isDone = false;
     if (F0813706c(&((SubB4_e36c *)((char *)m_2c + kb4))->m_4, &m_4c) != 0) {
         m_4c = ((SubB4_e36c *)((char *)m_2c + kb4))->m_4;
         State14_e36c *s14 = m_14;
         if (s14->m_188 == 2) {
             char *p = (char *)s14 + 120;
             if (*(int *)(p + 16) == 0)
-                goto done;
+                isDone = true;
         }
-        trace.info(msg_e36c_2);
-        m_40.m_8 = 1;
-        F0897bd24(this, 0, CHBString());
+        if (!isDone) {
+            trace.info(msg_e36c_2);
+            m_40.m_8 = 1;
+            F0897bd24(this, 0, CHBString());
+        }
     }
-done:
     ;
 }
 
@@ -179,6 +181,8 @@ extern const char msg_8694_3[] __asm__("s_096fcc54");
 extern const char msg_8694_4[] __asm__("s_096fcc90");
 
 struct ModeSub8694 {
+    bool isMode(int mode) const { return m_4 == mode; }
+
     int m_0;
     int m_4;
 };
@@ -215,11 +219,7 @@ void C08988694::setState(int st)
         break;
     case 2: {
         ModeSub8694 *sub = &m_40.m_3c->m_6c;
-        int m = sub->m_4;
-        if (m == 2)
-            goto ign2;
-        if (m == 3) {
-        ign2:
+        if (sub->isMode(2) || sub->isMode(3)) {
             trace.info(msg_8694_2);
         } else {
             v4(st);

@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: __fpscr_values=0x09a61230 */
 #include "CGNavMapAppStub.h"
 
 void CGNavMapAppStub::notify(unsigned id)
@@ -366,4 +367,180 @@ void CGNavMapAppStub::notify(unsigned id)
         break;
     }
     }
+}
+
+void CGNavMapAppStub::setAttribute616(const CGNavMapAppAttributeO &value)
+{
+    if (m_states[35] != NAV_STATE_VALID || !(m_attribute616 == value)) {
+        m_attribute616 = value;
+        notify(0xc0000023);
+    }
+}
+
+void CGNavMapAppStub::setAttribute532(const CGNavMapAppAttributeM &value)
+{
+    if (m_states[31] != NAV_STATE_VALID || !(m_attribute532 == value)) {
+        m_attribute532 = value;
+        notify(0xc0000005);
+    }
+}
+
+void CGNavMapAppStub::setAttribute512(const CGNavMapAppAttributeL &value)
+{
+    if (m_states[30] != NAV_STATE_VALID || !(m_attribute512 == value)) {
+        m_attribute512 = value;
+        notify(0xc0000019);
+    }
+}
+
+void CGNavMapAppStub::setAttribute388(const CGNavMapAppAttributeJ &value)
+{
+    if (m_states[24] != NAV_STATE_VALID || !(m_attribute388 == value)) {
+        m_attribute388 = value;
+        notify(0xc0000012);
+    }
+}
+
+void CGNavMapAppStub::setAttribute368(const CGNavMapAppAttributeJ &value)
+{
+    if (m_states[23] != NAV_STATE_VALID || !(m_attribute368 == value)) {
+        m_attribute368 = value;
+        notify(0xc000000d);
+    }
+}
+
+void CGNavMapAppStub::setAttribute564(const CGNavMapAppAttributeN &value)
+{
+    if (m_states[34] != NAV_STATE_VALID || !(m_attribute564 == value)) {
+        m_attribute564 = value;
+        notify(0xc0000022);
+    }
+}
+
+void CGNavMapAppStub::setValue560(int value)
+{
+    if (m_states[33] == NAV_STATE_VALID && m_value560 == value)
+        return;
+    m_value560 = value;
+    notify(0xc000001e);
+}
+
+void CGNavMapAppStub::setValue556(const int &value)
+{
+    if (m_states[32] == NAV_STATE_VALID && m_value556 == value)
+        return;
+    m_value556 = value;
+    notify(0xc0000014);
+}
+
+void CGNavMapAppStub::setValue504(const int &value)
+{
+    if (m_states[28] == NAV_STATE_VALID && m_value504 == value)
+        return;
+    m_value504 = value;
+    notify(0xc0000016);
+}
+
+void CGNavMapAppStub::setValue408(int value)
+{
+    if (m_states[25] == NAV_STATE_VALID && m_value408 == value)
+        return;
+    m_value408 = value;
+    notify(0xc000000f);
+}
+
+void CGNavMapAppStub::setValue364(int value)
+{
+    if (m_states[22] == NAV_STATE_VALID && m_value364 == value)
+        return;
+    m_value364 = value;
+    notify(0xc0000010);
+}
+
+void CGNavMapAppStub::setValue172(int value)
+{
+    if (m_states[19] == NAV_STATE_VALID && m_value172 == value)
+        return;
+    m_value172 = value;
+    notify(0xc000000a);
+}
+
+void CGNavMapAppStub::setValue148(int value)
+{
+    if (m_states[15] == NAV_STATE_VALID && m_value148 == value)
+        return;
+    m_value148 = value;
+    notify(0xc0000020);
+}
+
+void CGNavMapAppStub::setValue144(const int &value)
+{
+    if (m_states[14] == NAV_STATE_VALID && m_value144 == value)
+        return;
+    m_value144 = value;
+    notify(0xc0000001);
+}
+
+void CGNavMapAppStub::setValue140(int value)
+{
+    if (m_states[13] == NAV_STATE_VALID && m_value140 == value)
+        return;
+    m_value140 = value;
+    notify(0xc0000008);
+}
+
+void CGNavMapAppStub::setValue104(const int &value)
+{
+    if (m_states[10] == NAV_STATE_VALID && m_value104 == value)
+        return;
+    m_value104 = value;
+    notify(0xc000001a);
+}
+
+void CGNavMapAppStub::setValue100(const int &value)
+{
+    if (m_states[9] == NAV_STATE_VALID && m_value100 == value)
+        return;
+    m_value100 = value;
+    notify(0xc000001c);
+}
+
+void CGNavMapAppStub::setValue96(const int &value)
+{
+    if (m_states[8] == NAV_STATE_VALID && m_value96 == value)
+        return;
+    m_value96 = value;
+    notify(0xc0000021);
+}
+
+void CGNavMapAppStub::setValue12(int value)
+{
+    if (m_states[3] == NAV_STATE_VALID && m_value12 == value)
+        return;
+    m_value12 = value;
+    notify(0xc0000004);
+}
+
+void CGNavMapAppStub::setValue8(const int &value)
+{
+    if (m_states[2] == NAV_STATE_VALID && m_value8 == value)
+        return;
+    m_value8 = value;
+    notify(0xc0000013);
+}
+
+void CGNavMapAppStub::setValue0(int value)
+{
+    if (m_states[0] == NAV_STATE_VALID && m_value0 == value)
+        return;
+    m_value0 = value;
+    notify(0xc0000000);
+}
+
+void CGNavMapAppStub::setFactor508(float value)
+{
+    if (m_states[29] == NAV_STATE_VALID && m_factor508 == value)
+        return;
+    m_factor508 = value;
+    notify(0xc0000015);
 }

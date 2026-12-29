@@ -42,6 +42,7 @@ int appendSwedishNumber(CSpeechText *text, int isFinal, int value, int isJoined)
     }
     const char *words;
     const char *finalWords = 0;
+    bool isDone = false;
     switch (tens) {
     case 1:
         appendText(text, isFinal ? s_swedishFinalTeens[ones] : s_swedishTeens[ones]);
@@ -72,23 +73,25 @@ int appendSwedishNumber(CSpeechText *text, int isFinal, int value, int isJoined)
         words = nit;
         break;
     default:
-        goto ones;
+        isDone = true;
+        break;
     }
-    if ((finalWords && isFinal) != 0) {
-        if (ones == 0) {
-            appendText(text, finalWords);
-            goto end;
+    if (!isDone) {
+        if ((finalWords && isFinal) != 0) {
+            if (ones == 0) {
+                appendText(text, finalWords);
+                goto end;
+            }
+        }
+        appendText(text, words);
+        if (!finalWords) {
+            if ((isFinal && ones == 0) != 0) {
+                appendText(text, tiop);
+                goto end;
+            }
+            appendText(text, tio);
         }
     }
-    appendText(text, words);
-    if (!finalWords) {
-        if ((isFinal && ones == 0) != 0) {
-            appendText(text, tiop);
-            goto end;
-        }
-        appendText(text, tio);
-    }
-ones:
     if ((ones == 0 && value != 0) == 0)
         appendText(text, isFinal ? s_swedishFinalDigits[ones] : s_swedishDigits[ones]);
 end:

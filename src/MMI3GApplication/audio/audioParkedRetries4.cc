@@ -32,12 +32,11 @@ int C08429c48::f(int a)
     if (!m_8c) {
         if (d095d00b4) {
             if (fn08429858(m_54)) {
-                unsigned short *p90 = &m_90;
                 fn084298a8(this);
+                unsigned short *p90 = &m_90;
                 void *p4 = m_54;
                 int v8 = fn08429868(m_54);
                 int r = fn08429bf8(&p4, &v8, &d095d00ac, s08429c48_1);
-                __asm__("" : "+r"(p90) : "r"(r));
                 *p90 = r;
                 if (r != 0x7fff) {
                     m_8c = 1;
@@ -87,17 +86,17 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
     CHBTrace t(&ti0842a0f4);
     if (i < *list) {
         do {
-            register int ok1 __asm__("r12") = 0;
+            int ok1 = 0;
             if (!d095d00b0) {
-                register unsigned char *cntp __asm__("r11") = &d095d00a8;
-                register unsigned int j __asm__("r8") = 0;
+                unsigned char *cntp = &d095d00a8;
+                unsigned int j = 0;
                 if ((unsigned)ok1 < *cntp) {
                     do {
                         register int v __asm__("r3") = fn0842a0bc(list, i)[0];
                         __asm__("" : "+r"(v));
                         if (d09cf5a5c[j].a == v)
                             ok1 = 1;
-                        register int nj __asm__("r1") = j;
+                        int nj = j;
                         __asm__("" : "+r"(nj));
                         j = (unsigned char)(nj + 1);
                         __asm__("" : "+r"(j));
@@ -108,15 +107,15 @@ extern "C" int FUN_0842a0f4(void *self, int *list)
             } else {
                 ok1 = 1;
             }
-            register int ok2 __asm__("r11") = 0;
-            register unsigned int j2 __asm__("r8") = 0;
+            int ok2 = 0;
+            unsigned int j2 = 0;
             if ((unsigned)ok2 < d095d00a8) {
                 do {
                     register int v __asm__("r3") = fn0842a0bc(list, i)[1];
                     __asm__("" : "+r"(v));
                     if (d09cf5a5c[j2].b == v)
                         ok2 = 1;
-                    register int nj __asm__("r1") = j2;
+                    int nj = j2;
                     __asm__("" : "+r"(nj));
                     j2 = (unsigned char)(nj + 1);
                     __asm__("" : "+r"(j2));
@@ -319,7 +318,7 @@ extern "C" int FUN_08431884(void *self, const unsigned char *a)
     int ok = 1;
     L1884 list = fn08434560(a);
     if (list.count) {
-        register int i __asm__("r11") = 0;
+        int i = 0;
         if (i < list.count) {
             do {
                 unsigned char a4 = a[4];

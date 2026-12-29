@@ -50,9 +50,7 @@ CASWDLString CSwdlIniFile::newestVersion(const CASWDLString &module, const CSwdl
     unsigned newest = 0;
     do {
         int number = device.m_index;
-        do {
-            findSection(section, module, device.name(), number, type, name);
-        } while (0);
+        findSection(section, module, device.name(), number, type, name);
         assignText(version, read(section, CASWDLString(s_versionKey)));
         if (!version.isEmpty()) {
             unsigned number = 0;

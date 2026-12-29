@@ -43,18 +43,18 @@ void CRouteManager::checkRouteAfterInterDestination()
     CRoute *route = m_routes.route(ROUTE_ACTIVE);
     if (!route)
         return;
-    register DescribeRoute describe __asm__("r8") = describeRoute;
+    DescribeRoute describe = describeRoute;
     if (!describe(route)->isActive())
         return;
     unsigned char target = describe(route)->target();
-    register int isDone __asm__("r11") = 0;
+    int isDone = 0;
     int alternative = describe(route)->alternative();
     unsigned char index = describe(route)->index() + 1;
     unsigned char last = tripSegmentCount(target) - 1;
     if (index > last)
         return;
     do {
-        register CRoute *next __asm__("r12") = m_routes.subRoute(target, index);
+        CRoute *next = m_routes.subRoute(target, index);
         if (!next) {
             isDone = 1;
         } else {
@@ -62,7 +62,7 @@ void CRouteManager::checkRouteAfterInterDestination()
             SRouteName to;
             int time;
             int distance;
-            register DescribeRoute describe __asm__("r8") = describeRoute;
+            const DescribeRoute &describe = describeRoute;
             int destinationTime = describe(next)->destinationTime();
             if (describe(route)->destination(&to, &from, &distance, &time) && destinationTime != time && time) {
                 int wanted = 1;
@@ -71,8 +71,8 @@ void CRouteManager::checkRouteAfterInterDestination()
                 int none = (int)next & 2;
                 if (wanted | (none >> 2)) {
                     int handle = next->handle();
-                    CRouteRemaining *job = &m_remaining;
                     int mode = *(const bool *)((const char *)&isAlways + 4 + (((((int)next & 2) >> 2) - 1) << 2)) ? 2 : 1;
+                    CRouteRemaining *job = &m_remaining;
                     if (job->m_database->prepare(target, alternative, index - 1, last)
                         && startScout(job, mode, handle, index, last, time, to, from)) {
                         logMessage(routeLogInfo, textStarted, handle, index, destinationTime, time);

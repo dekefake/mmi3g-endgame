@@ -36,7 +36,7 @@ void ctor85d1a3c(Raw85d1a3c *self)
     base85d1a3c(self);
     self->m_vptr = vtbl85d1a3c0;
     self->m_vptr20 = vtbl85d1a3c1;
-    register int k __asm__("r0") = 128;
+    int k = 128;
     *(char **)((char *)self + k) = vtbl85d1a3c2;
     k += 4;
     *(char **)((char *)self + k) = vtbl85d1a3c3;

@@ -1,17 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
-
-class CBthsHmiR30 {
-public:
-    int bthsId() const __asm__("FUN_08825314");
-};
+#include "CBthsHmiCtrlClass.h"
 
 class CBthsR30I {
 public:
     int f08837624(int a, int u1, int u2, int s0) __asm__("FUN_08837624");
     int f08838c90() __asm__("FUN_08838c90");
-    int f08834cec(int a, int u1, int u2, int s0) __asm__("FUN_08834cec");
     int f08836db8(int a) __asm__("FUN_08836db8");
     int f08838e7c(int a) __asm__("FUN_08838e7c");
     int f0883d15c(int a) __asm__("FUN_0883d15c");
@@ -21,7 +16,7 @@ private:
     char m_38[0x13c - 56];
     int m_13c[10];
     char m_164[0x300 - 0x13c - 40];
-    CBthsHmiR30 *m_hmi;
+    CBthsHmiCtrl *m_hmi;
 };
 
 extern const CHBTraceInfo trace08837624 __asm__("d_09cfd6a0");
@@ -74,23 +69,21 @@ extern const char msg08834cec[] __asm__("s_09661d7c");
 void sub08834cecA(char *o, int *p) __asm__("FUN_0806bec8");
 int sub08834cecB(char *o, int a) __asm__("FUN_08832168");
 
-int CBthsR30I::f08834cec(int a, int u1, int u2, int s0)
+struct CBthsSms30I : CBthsSms {
+    int f08834cec(int a, int u1, int u2, int s0) __asm__("FUN_08834cec");
+};
+
+int CBthsSms30I::f08834cec(int a, int u1, int u2, int s0)
 {
     CHBTrace trace(&trace08834cec);
     if (trace.isEnabled(64))
-        trace.debug(msg08834cec, (*(CBthsHmiR30 **)((char *)this + 64 + 12))->bthsId());
-    *(int *)((char *)this + 124 + 16) = a;
+        trace.debug(msg08834cec, m_ctrl->bthsId());
+    m_7c[4] = a;
     int x = a;
     sub08834cecA((char *)this + 108, &x);
     sub08834cecB((char *)this + 20, a);
-    char *hmi = *(char **)((char *)this + 64 + 12);
-    register int k __asm__("r1") = 0x134;
-    char *proxy = *(char **)(hmi + k);
-    if (proxy) {
-        register char *vt __asm__("r0") = *(char **)proxy;
-        k += 60;
-        ((int (*)(char *, int, int))*(int *)(vt + k))(proxy, 1, s0);
-    }
+    if (m_ctrl->m_access.api())
+        m_ctrl->m_access.api()->v92(1, s0);
     return 1;
 }
 
@@ -106,14 +99,8 @@ int CBthsR30I::f08836db8(int a)
         trace.debug(msg08836db8, m_hmi->bthsId());
     char buf[24];
     copy08836db8(buf, data08836db8, 24);
-    char *hmi = (char *)m_hmi;
-    register int k __asm__("r1") = 0x134;
-    char *proxy = *(char **)(hmi + k);
-    if (proxy) {
-        register char *vt __asm__("r0");
-        k += 112;
-        ((int (*)(char *, char *, int, int, int))*(int *)((vt = *(char **)proxy) + k))(proxy, buf, 6, 1, a);
-    }
+    if (m_hmi->m_access.api())
+        m_hmi->m_access.api()->v105(buf, 6, 1, a);
     return 1;
 }
 
@@ -132,16 +119,9 @@ int CBthsR30I::f08838e7c(int a)
     } else {
         if (trace.isEnabled(64))
             trace.debug(msgB08838e7c, m_hmi->bthsId());
-        char *b = (char *)this + 0x2fc;
-        char *hmi = *(char **)(b + 4);
-        register int g1 __asm__("r1") = 0x134;
-        register char *h1 __asm__("r0") = hmi;
-        char *proxy = *(char **)(h1 + g1);
-        if (proxy)
-            ((int (*)(char *, int, int))*(int *)(*(char **)proxy + 0x268))(proxy, 4, *(int *)(hmi + 0x588));
-        int *g = (int *)(*(char **)(b + 4) + 0x57c);
-        g[3] = 0;
-        g[4] = -1;
+        if (m_hmi->m_access.api())
+            m_hmi->m_access.api()->v154(4, m_hmi->m_request.m_userData);
+        m_hmi->endRequest();
     }
     return 1;
 }

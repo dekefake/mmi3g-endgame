@@ -92,6 +92,7 @@ private:
 class CSGTelephonyDevicePhoneStub : public CHBStub {
 public:
     void sendError(unsigned id) __asm__("FUN_084d3fb4");
+    void setAttribute13(const int &value) __asm__("FUN_084d6eac");
     void notifyAttribute(unsigned id) __asm__("FUN_084d6994");
 
     const int &attribute0() const { return m_attribute0; }
@@ -653,4 +654,12 @@ void CSGTelephonyDevicePhoneStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGTelephonyDevicePhoneStub::setAttribute13(const int &value)
+{
+    if (m_attributeState[13] == 2 && m_attribute13 == value)
+        return;
+    m_attribute13 = value;
+    notifyAttribute(0xc000000d);
 }

@@ -194,6 +194,8 @@ public:
         __asm__("FUN_08525d78");
     void responseSetProfileDataOfProfile(const CHBString &roleName, const unsigned char &profile,
                                          const unsigned char &setId, const int &success) __asm__("FUN_08525f08");
+    void setState(int value) __asm__("FUN_085262f0");
+    void setProfile(unsigned char value) __asm__("FUN_0852632c");
     void sendAttributeTo(unsigned id) __asm__("FUN_085261d8");
 
 private:

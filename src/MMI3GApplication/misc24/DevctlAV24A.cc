@@ -13,12 +13,11 @@ int errno08430e54(char *) __asm__("FUN_08082e10");
 int f08430e54(char *self) __asm__("FUN_08430e54");
 int f08430e54(char *self)
 {
-    int ok = 0;
-    __asm__("" : "+r"(ok));
     CHBTrace t(&ti08430e54);
     t.info(fmt1_08430e54);
     int v = 0;
     devctl08430e54(self, 0x80040507, &v, 4, 0, tmo08430e54);
+    int ok = 0;
     int e = errno08430e54(self);
     t.info(fmt2_08430e54, e);
     switch (e) {

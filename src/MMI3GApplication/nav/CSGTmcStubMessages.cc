@@ -42,6 +42,7 @@ private:
 
 class CTmcCountryName {
 public:
+    bool operator==(const CTmcCountryName &other) const __asm__("FUN_080f16bc");
     CTmcCountryName();
     CTmcCountryName &operator=(const CTmcCountryName &other) __asm__("FUN_080f1678");
 
@@ -120,6 +121,9 @@ private:
 
 class CSGTmcWindowStub : public CHBStub {
 public:
+    void setIsActive(char value) __asm__("FUN_080edd58");
+    void setSources(int value) __asm__("FUN_080ede4c");
+    void setCountry(unsigned short value) __asm__("FUN_080edee4");
     void sendAttributes(unsigned id) __asm__("FUN_080edacc");
 
 private:
@@ -218,6 +222,12 @@ void CSGTmcWindowStub::sendAttributes(unsigned id)
 
 class CSGTmcCmdCtrlStub : public CHBStub {
 public:
+    void setCountry(const CTmcCountryName &value) __asm__("FUN_080f2518");
+    void set52(char value) __asm__("FUN_080f2370");
+    void set48(int value) __asm__("FUN_080f23ac");
+    void set44(int value) __asm__("FUN_080f23e8");
+    void setSourceCount(int value) __asm__("FUN_080f24dc");
+    void setIsActive(char value) __asm__("FUN_080f2574");
     void sendAttributes(unsigned id) __asm__("FUN_080f2070");
 
 private:
@@ -360,4 +370,76 @@ void CSGTmcDataStub::responseGetDetails(const CTmcMessageRequests &requests, con
         data.m_clientId = clientId;
         sendResponse(client, answer);
     }
+}
+
+void CSGTmcCmdCtrlStub::setCountry(const CTmcCountryName &value)
+{
+    if (m_states[1] != 2 || !(m_attributes.m_country == value)) {
+        m_attributes.m_country = value;
+        sendAttributes(0xc0000001);
+    }
+}
+
+void CSGTmcCmdCtrlStub::set52(char value)
+{
+    if (m_states[8] == 2 && m_attributes.m_52 == value)
+        return;
+    m_attributes.m_52 = value;
+    sendAttributes(0xc0000008);
+}
+
+void CSGTmcCmdCtrlStub::set48(int value)
+{
+    if (m_states[7] == 2 && m_attributes.m_48 == value)
+        return;
+    m_attributes.m_48 = value;
+    sendAttributes(0xc0000007);
+}
+
+void CSGTmcCmdCtrlStub::set44(int value)
+{
+    if (m_states[6] == 2 && m_attributes.m_44 == value)
+        return;
+    m_attributes.m_44 = value;
+    sendAttributes(0xc0000006);
+}
+
+void CSGTmcCmdCtrlStub::setSourceCount(int value)
+{
+    if (m_states[2] == 2 && m_attributes.m_sourceCount == value)
+        return;
+    m_attributes.m_sourceCount = value;
+    sendAttributes(0xc0000002);
+}
+
+void CSGTmcCmdCtrlStub::setIsActive(char value)
+{
+    if (m_states[0] == 2 && m_attributes.m_isActive == value)
+        return;
+    m_attributes.m_isActive = value;
+    sendAttributes(0xc0000000);
+}
+
+void CSGTmcWindowStub::setIsActive(char value)
+{
+    if (m_states[7] == 2 && m_attributes.m_isActive == value)
+        return;
+    m_attributes.m_isActive = value;
+    sendAttributes(0xc0000007);
+}
+
+void CSGTmcWindowStub::setSources(int value)
+{
+    if (m_states[3] == 2 && m_attributes.m_sources == value)
+        return;
+    m_attributes.m_sources = value;
+    sendAttributes(0xc0000003);
+}
+
+void CSGTmcWindowStub::setCountry(unsigned short value)
+{
+    if (m_states[1] == 2 && m_attributes.m_country == value)
+        return;
+    m_attributes.m_country = value;
+    sendAttributes(0xc0000001);
 }

@@ -11,7 +11,7 @@ void f0842f22c(char *self, const int *a)
 {
     CHBTrace t(&ti0842f22c);
     t.info(fmt0842f22c, *a + 17);
-    register int k __asm__("r0") = 0x80;
+    int k = 0x80;
     if (*(int *)(self + k))
         g0842f22c(self + 0x380, a);
 }

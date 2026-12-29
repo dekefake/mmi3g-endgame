@@ -47,6 +47,13 @@ public:
 
 class CGNavRTXStub : public CHBStub {
 public:
+    void setValue856(const int &value) __asm__("FUN_0817fac8");
+    void setValue756(int value) __asm__("FUN_0817fb3c");
+    void setValue16(int value) __asm__("FUN_0817fba8");
+    void setValue12(int value) __asm__("FUN_0817fbe4");
+    void setValue8(int value) __asm__("FUN_0817fc20");
+    void setValue4(const int &value) __asm__("FUN_0817fc5c");
+    void setValue0(const int &value) __asm__("FUN_0817fc9c");
     void notify(unsigned id) __asm__("FUN_0817f78c");
 
 private:

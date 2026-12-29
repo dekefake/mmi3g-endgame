@@ -14,7 +14,7 @@ extern const char acdbmL3gruppenInfosInfopPtrText[] __asm__("s_0987fa44");
 extern const char acdbmGetBoundrectOfFeText[] __asm__("s_0987fc58");
 
 #define XAC_ASSERT(condition, line) \
-    if (__builtin_expect(condition, 0)) \
+    if ((condition) != 0) \
         ; \
     else \
         navAssert(0, qPlatformMostdevCollectNavsubsystemText, line)
@@ -41,7 +41,7 @@ int hasXacBlock(unsigned int index)
 int getXacGroups(int *groups)
 {
     int result = findXacGroups();
-    if (__builtin_expect(groups && result, 1)) {
+    if ((groups && result) != 0) {
         *groups = result;
         return 0;
     }
@@ -72,7 +72,7 @@ int xacGetLayerBox(int chunk, int layer, int *left, int *top, int *right, int *b
 {
     XAC_ASSERT(left && top && right && bottom, 1293);
     XAC_ASSERT((unsigned short)(layer - 1) <= 3, 1294);
-    if (__builtin_expect(!left || !top || !right || !bottom, 0)) {
+    if ((!left || !top || !right || !bottom) != 0) {
         navTrace(xacTraceChannel, acdbmGetBoundrectOfFeText, -1, 1298);
         return -1;
     }

@@ -21,16 +21,20 @@ CHBParameter *CHBParameterMask::first(CHBParameterList *parameters)
     int index = -1;
     int count = 0;
     const unsigned char *data = m_data;
+    bool isFound = false;
     if (data) {
         for (;;) {
             unsigned char bits = *data;
             for (int i = 0; i <= 7; i++, count++) {
-                if (bit(i) & bits && count < m_size)
-                    goto found;
+                if (bit(i) & bits && count < m_size) {
+                    isFound = true;
+                    break;
+                }
             }
+            if (isFound)
+                break;
             data++;
         }
-found:
         index = count;
     }
     if (index < parameters->count() && index >= 0)

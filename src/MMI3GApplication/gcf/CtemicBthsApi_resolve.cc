@@ -20,11 +20,12 @@ void CtemicBthsApi::onAddressBookResolve(BTHSAPI_CB_IF *callback, GCFStruct *gcf
             trace.error(sOnAddressBookResolveGcfStructIsNull);
         else {
             CBthsStringList numbers;
-            register int zero __asm__("r0") = 0;
-            GCFFV *list = (GCFFV *)zero;
-            unsigned count = zero;
+            int err = 0;
+            GCFFV *list = 0;
+            unsigned count = 0;
             unsigned i = 0;
-            if (GCFStruct_GetNextFV4Name(gcf->params, sNumberList, &list)) {
+            err = GCFStruct_GetNextFV4Name(gcf->params, sNumberList, &list);
+            if (err) {
                 trace.error(sOnAddressBookResolveNotAbleToParseForNumberlist);
                 return;
             }

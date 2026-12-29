@@ -81,17 +81,13 @@ void CDSIServiceAdapter::processStream(CDSIStream *stream)
         if (m_isMeasuring && currentException(&s_exceptionMap) == -1) {
             int duration = elapsedTime(start);
             int size = stream->size();
-            do {
-                recordCall(1, type, size, duration);
-            } while (0);
+            recordCall(1, type, size, duration);
         }
     }
     if (currentException(&s_exceptionMap) != -1) {
         int exception = currentException(&s_exceptionMap);
         CHBString text;
-        do {
-            text.format(s_exception, name(), exception, -1, type);
-        } while (0);
+        text.format(s_exception, name(), exception, -1, type);
         clearException(&s_exceptionMap);
         sendException(-1, text, type);
         if (currentException(&s_exceptionMap) != -1)

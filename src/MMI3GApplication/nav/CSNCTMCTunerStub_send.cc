@@ -54,6 +54,7 @@ private:
 
 class CSNCTMCTunerStub {
 public:
+    void setStatus(unsigned short value) __asm__("FUN_081b2d40");
     void sendAttribute(unsigned id) __asm__("FUN_081b2b2c");
 
 private:
@@ -139,4 +140,10 @@ void CSNCTMCTunerStub::sendAttribute(unsigned id)
         break;
     }
     }
+}
+
+void CSNCTMCTunerStub::setStatus(unsigned short value)
+{
+    m_attributes.m_status = value;
+    sendAttribute(0xc0000005);
 }

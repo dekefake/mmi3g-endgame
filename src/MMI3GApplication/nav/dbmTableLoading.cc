@@ -132,7 +132,7 @@ extern const char tmcAreaGCText[] __asm__("s_098862bc");
 
 void dumpPriorityList(const STmcPriorityList *list, int mandatory, int optional, char *buffer, int size, const char *text)
 {
-    if (__builtin_expect(!buffer || !size, 0) || __builtin_expect(!list || !buffer, 0) || !buffer)
+    if (((!buffer || !size) != 0) || __builtin_expect(!list || !buffer, 0) || !buffer)
         return;
     navTrace(navInfo, startOfTMCPrioListText, text);
     for (int i = 0; i < list->m_count; i++) {
@@ -247,7 +247,7 @@ int loadGlobalTables()
             return -1;
         }
         const char *file = getNextFile(&directory);
-        if (__builtin_expect(!pass && file, 0))
+        if ((!pass && file) != 0)
             printText(name, sizeof(name), globalTltText, xacHeader->m_name);
         while (file) {
             if (pass <= 0 || strnicmp(file, name, strlen(name))) {
@@ -418,7 +418,7 @@ int loadTable(short table, short country, const char *name, int parts)
             count++;
         }
     }
-    if (__builtin_expect(!count || !total, 1)) {
+    if ((!count || !total) != 0) {
         if (!(parts & (PART_LOCATIONS | PART_POSITIONS)))
             return 0;
         if (NAV_BIT(parts, 2) && NAV_BIT(getTableParts(table, country), 1)) {
@@ -465,7 +465,7 @@ int loadTable(short table, short country, const char *name, int parts)
                 ranges[j] = ranges[j + 1];
         }
     }
-    for (i = 0; __builtin_expect(result >= 0 && i < count, 1); i++) {
+    for (i = 0; ((result >= 0 && i < count) != 0); i++) {
         const char *data = loadAreaFile(TABLE_AREA, &navDatabase->m_transfer, name, ranges[i].m_offset, ranges[i].m_size);
         if (data) {
             int size = data - navDatabase->m_transfer.m_memory;

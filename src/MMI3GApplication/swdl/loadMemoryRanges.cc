@@ -42,10 +42,10 @@ int loadRanges(int, CDiagBuffer *data)
             unsigned at = 0;
             while (at < size) {
                 if ((short)(size - at) > 10) {
-                    register const unsigned char *entry __asm__("r2") = bytes + at;
+                    const unsigned char *entry = bytes + at;
                     __asm__("" : "+r"(entry));
-                    register unsigned char high __asm__("r3") = *entry;
-                    register const unsigned char *second __asm__("r1") = entry;
+                    unsigned char high = *entry;
+                    const unsigned char *second = entry;
                     __asm__("" : "+r"(second), "+r"(entry));
                     entry += 6;
                     unsigned length = *entry;
@@ -53,7 +53,7 @@ int loadRanges(int, CDiagBuffer *data)
                     entry--;
                     length |= *entry-- << 8;
                     register unsigned top __asm__("r1") = *entry--;
-                    register unsigned last __asm__("r2") = *entry;
+                    unsigned last = *entry;
                     last <<= 8;
                     top |= last;
                     top <<= 16;

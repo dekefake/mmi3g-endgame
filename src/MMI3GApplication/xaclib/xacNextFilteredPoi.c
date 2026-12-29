@@ -148,6 +148,7 @@ unsigned xacNextFilteredPoi(int step, unsigned poi, SXacPoiSearch *search, SXacP
             goto failed;
     }
     kind = search->m_kind;
+    int isDone = 0;
     for (;;) {
         if (step > 0)
             index++;
@@ -183,8 +184,10 @@ unsigned xacNextFilteredPoi(int step, unsigned poi, SXacPoiSearch *search, SXacP
                 continue;
         if (!xacIsNameId(search->m_name))
             break;
-        if ((poi & 0xf0000000) == 0xd0000000)
-            goto stopped;
+        if ((poi & 0xf0000000) == 0xd0000000) {
+            isDone = 1;
+            break;
+        }
         if ((poi & 0xf0000000) == 0xc0000000) {
             if ((search->m_name & 0xf0000000) == 0x80000000) {
                 if (target->m_name == search->m_name)
@@ -207,13 +210,14 @@ unsigned xacNextFilteredPoi(int step, unsigned poi, SXacPoiSearch *search, SXacP
         }
         break;
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_filterChanged);
-        goto failed;
+    if (!isDone) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_filterChanged);
+            goto failed;
+        }
+        xacUnlock(g_filterLock, 596);
+        return xacNamePlace(poi) | xacNameIndex(index);
     }
-    xacUnlock(g_filterLock, 596);
-    return xacNamePlace(poi) | xacNameIndex(index);
-stopped:
     xacTrace(s_filterStopped);
 failed:
     xacUnlock(g_filterLock, 601);

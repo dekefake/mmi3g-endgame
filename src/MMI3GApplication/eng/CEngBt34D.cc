@@ -10,8 +10,8 @@ void f0892c5a0(char *self, char *ev)
     case 0x80000002u: {
         int *c = (int *)(self + 124);
         if (c[4] == 1) {
-            register char *o __asm__("r2") = (char *)c[2];
-            register int k __asm__("r0") = 0x244;
+            char *o = (char *)c[2];
+            int k = 0x244;
             s[15] = *(int *)(o + k);
             k += 16;
             int v = *(int *)(o + k);
@@ -40,8 +40,8 @@ void f0892c5a0(char *self, char *ev)
     case 0x80000000u: {
         int *c = (int *)(self + 124);
         if (c[5] == 1) {
-            register char *o __asm__("r2") = (char *)c[2];
-            register int k __asm__("r0") = 0x23c;
+            char *o = (char *)c[2];
+            int k = 0x23c;
             s[15] = *(int *)(o + k);
             k += 16;
             int v = *(int *)(o + k);

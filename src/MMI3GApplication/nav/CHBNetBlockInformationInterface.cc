@@ -141,3 +141,19 @@ void CHBNetBlockInformationProxy::handleMessage(const CHBNetBlockInformationMess
     }
     dispatch(attribute, id, type, message.m_sequence);
 }
+
+void CHBNetBlockInformationStub::setNodeCount(unsigned char value)
+{
+    if (m_nodeCountState == 2 && m_attributes.m_nodeCount == value)
+        return;
+    m_attributes.m_nodeCount = value;
+    sendAttribute(ATTRIBUTE_NODE_COUNT);
+}
+
+void CHBNetBlockInformationStub::setConfiguration(const int &value)
+{
+    if (m_configurationState == 2 && m_attributes.m_configuration == value)
+        return;
+    m_attributes.m_configuration = value;
+    sendAttribute(ATTRIBUTE_CONFIGURATION);
+}

@@ -177,3 +177,11 @@ void CHBSyncRoutingProxy::handleMessage(const CHBSyncRoutingMessage &message)
     }
     dispatch(attribute, id, type, message.m_sequence);
 }
+
+void CHBSyncRoutingStub::setBoundary(unsigned char value)
+{
+    if (m_boundaryState == 2 && m_attributes.m_boundary == value)
+        return;
+    m_attributes.m_boundary = value;
+    sendAttribute(ATTRIBUTE_BOUNDARY);
+}

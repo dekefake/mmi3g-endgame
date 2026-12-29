@@ -256,3 +256,43 @@ void CHddMgrStub::sendAttribute(unsigned id)
         break;
     }
 }
+
+void CHddMgrStub::setModes(const CHddModes &value)
+{
+    if (m_modesValid != 2 || !(m_modes == value)) {
+        m_modes = value;
+        sendAttribute(0xc0000007);
+    }
+}
+
+void CHddMgrStub::setSelfTest(int value)
+{
+    if (m_selfTestValid == 2 && m_selfTest == value)
+        return;
+    m_selfTest = value;
+    sendAttribute(0xc0000006);
+}
+
+void CHddMgrStub::setDriveStatus(int value)
+{
+    if (m_driveStatusValid == 2 && m_driveStatus == value)
+        return;
+    m_driveStatus = value;
+    sendAttribute(0xc0000005);
+}
+
+void CHddMgrStub::setPowerMode(const int &value)
+{
+    if (m_powerModeValid == 2 && m_powerMode == value)
+        return;
+    m_powerMode = value;
+    sendAttribute(0xc0000000);
+}
+
+void CHddMgrStub::setDriveState(const int &value)
+{
+    if (m_driveStateValid == 2 && m_driveState == value)
+        return;
+    m_driveState = value;
+    sendAttribute(0xc0000002);
+}

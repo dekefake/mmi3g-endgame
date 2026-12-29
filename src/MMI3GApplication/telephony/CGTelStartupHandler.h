@@ -44,17 +44,17 @@ class CGTelStartupHandler {
 public:
     virtual ~CGTelStartupHandler();
     virtual void vf8();
-    virtual void vfc();
+    virtual void vfc() __asm__("FUN_0841608c");
     virtual void vf10();
-    virtual void vf14();
+    virtual void vf14() __asm__("FUN_08416144");
     virtual void vf18();
     virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
+    virtual void vf20() __asm__("FUN_0841621c");
+    virtual void vf24() __asm__("FUN_08416298");
     virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
+    virtual void vf2c() __asm__("FUN_0841635c");
+    virtual void vf30() __asm__("FUN_084163d8");
+    virtual void vf34() __asm__("FUN_08416434");
     virtual void vf38();
     virtual void vf3c();
     virtual void vf40();
@@ -73,8 +73,10 @@ public:
     virtual void vf74();
     virtual void vf78();
     virtual void handleLockState() __asm__("FUN_08415bdc");
-    virtual void vf80();
-    virtual void resetStates();
+    virtual void resetCallStates() __asm__("FUN_08415d6c");
+    virtual void resetStates() __asm__("FUN_08415e78");
+    virtual void resetLockState() __asm__("FUN_08415fe0");
+    virtual void resetSimCardStates() __asm__("FUN_08416014");
 
 protected:
     CTelephonyStubAccess *m_stub;

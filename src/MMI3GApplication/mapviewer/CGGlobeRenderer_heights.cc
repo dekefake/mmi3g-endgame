@@ -2,6 +2,7 @@
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CGGlobeRenderer.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceCellAt __asm__("d_09d89c34");
 extern const char textCell[] __asm__("s_09a094f0");
@@ -9,9 +10,8 @@ extern const char textCell[] __asm__("s_09a094f0");
 void CGGlobeRenderer::cellAt(int &x, int &y, const SGGlobeVector &position, int level) const
 {
     CHBTrace trace(&traceCellAt);
-    do {
-        trace.info(textCell, x, y, position.x(), position.y(), level, m_heightArea.x(), m_heightArea.y(), m_heightArea.width(), m_heightArea.height());
-    } while (0);
+    TRACE_INFO(trace, textCell, x, y, position.x(), position.y(), level, m_heightArea.x(), m_heightArea.y(),
+        m_heightArea.width(), m_heightArea.height());
     double width;
     double height;
     int shift = -level;

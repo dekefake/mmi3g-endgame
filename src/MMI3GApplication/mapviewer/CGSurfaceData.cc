@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN28CGSurfaceDataResponseHandlerC1EP13CGSurfaceData=0x093483e8 _ZTV28CGSurfaceDataResponseHandler=0x09a13224 __movstrSI12_i4=0x0804d180 */
 #include "CGSurfaceData.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceCheckTileLimit __asm__("d_09d8ab6c");
 extern const CHBTraceInfo traceCancelRequests __asm__("d_09d8ab78");
@@ -15,9 +16,7 @@ bool CGSurfaceData::checkTileLimit()
 {
     CHBTrace trace(&traceCheckTileLimit);
     bool fits = m_tiles.count() < m_tileLimit;
-    do {
-        trace.info(s_tileLimit, m_tileLimit, m_tiles.count(), !fits);
-    } while (0);
+    TRACE_INFO(trace, s_tileLimit, m_tileLimit, m_tiles.count(), !fits);
     return fits;
 }
 

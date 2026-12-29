@@ -3,6 +3,7 @@
 #include "CHBStub.h"
 
 struct CAMFMTunerEngineeringAttribute0 {
+    bool operator==(const CAMFMTunerEngineeringAttribute0 &other) const __asm__("FUN_08f6c8b8");
     CAMFMTunerEngineeringAttribute0 &operator=(const CAMFMTunerEngineeringAttribute0 &v) __asm__("FUN_08f6c884");
     char m_0[32];
 };
@@ -44,6 +45,7 @@ class CSGAMFMTunerEngineeringStub : public CHBStub {
 public:
     void response6(const unsigned char &value0, const int &value1) __asm__("FUN_084446b4");
     void response4(const unsigned char &value0, const int &value1) __asm__("FUN_084447f4");
+    void setAttribute0(const CAMFMTunerEngineeringAttribute0 &value) __asm__("FUN_08444c20");
     void notifyAttribute(unsigned id) __asm__("FUN_08444b14");
 
     const CAMFMTunerEngineeringAttribute0 &attribute0() const { return m_attribute0; }
@@ -103,5 +105,13 @@ void CSGAMFMTunerEngineeringStub::notifyAttribute(unsigned id)
             sendAttribute(client, msg);
         }
         break;
+    }
+}
+
+void CSGAMFMTunerEngineeringStub::setAttribute0(const CAMFMTunerEngineeringAttribute0 &value)
+{
+    if (m_attributeState[0] != 2 || !(m_attribute0 == value)) {
+        m_attribute0 = value;
+        notifyAttribute(0xc0000000);
     }
 }

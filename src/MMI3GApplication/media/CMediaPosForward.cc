@@ -48,12 +48,12 @@ void Owner::f(const int &a, const int &b)
         Tmp *tp = &t;
         __asm__("" : "+r"(tp));
         tmpCtor(tp);
-        register int p0 __asm__("r1") = m_pos.m_p[0];
+        int p0 = m_pos.m_p[0];
         register int p1 __asm__("r2") = m_pos.m_p[1];
         t.m_p[0] = p0;
         register int p2 __asm__("r1") = m_pos.m_p[2];
         t.m_p[1] = p1;
-        register int p3 __asm__("r2") = m_pos.m_p[3];
+        int p3 = m_pos.m_p[3];
         t.m_p[2] = p2;
         t.m_p[3] = p3;
         t.m_a = a;

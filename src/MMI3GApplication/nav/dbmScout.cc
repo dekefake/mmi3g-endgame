@@ -477,7 +477,7 @@ inline int isDestinationFar()
     int limit = getMaximumSteps();
     int start = getSingleChunk(&scoutDestinations.m_lists[0]);
     int target = getSingleChunk(&scoutDestinations.m_lists[1]);
-    if (__builtin_expect(start == -1 || target == -1, 0))
+    if ((start == -1 || target == -1) != 0)
         return 0;
     if (limit < getChunkSteps(start, target, limit))
         return 1;
@@ -488,7 +488,7 @@ inline int isWalkMissing()
 {
     int start = getSingleChunk(&scoutDestinations.m_lists[0]);
     int target = getSingleChunk(&scoutDestinations.m_lists[1]);
-    if (__builtin_expect(start == -1 || target == -1, 0))
+    if ((start == -1 || target == -1) != 0)
         return 0;
     int steps = countChunkSteps(start, target);
     if (steps <= MAX_STEPS) {

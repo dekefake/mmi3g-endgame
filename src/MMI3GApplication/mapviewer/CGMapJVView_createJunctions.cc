@@ -104,8 +104,6 @@ void CGMapJVView::createJunctions()
         }
         scene--;
         previous(junction);
-        while (0)
-            ;
     }
     m_listener->setAvailableManeuvers(parts);
 }

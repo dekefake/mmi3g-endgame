@@ -121,12 +121,12 @@ void Ctemicmicrophoneapi::onSendMuteSwitch(CtemicmicrophoneapiListener *listener
                                            CtemicscpCallback *callback)
 {
     CHBTrace trace(&traceModeMicPreProcessing);
-    register int zero __asm__("r0") = 0;
-    char *error = (char *)zero;
+    int err = 0;
+    char *error = 0;
     int failed = 0;
     if (!gcf)
         failed = 1;
-    else if (GCFStruct_GetIdentifier(gcf, sSaipError, &error))
+    else if ((err = GCFStruct_GetIdentifier(gcf, sSaipError, &error)))
         failed = 1;
     else if (StarRec_PAL_strcmp(sSaipOk, error)) {
         StarRec_PAL_strcmp(sSaipErr, error);
@@ -140,12 +140,12 @@ void Ctemicmicrophoneapi::onModeMicPreProcessing(CtemicmicrophoneapiListener *li
                                                  CtemicscpCallback *callback)
 {
     CHBTrace trace(&traceModeMicPreProcessing);
-    register int zero __asm__("r0") = 0;
-    char *error = (char *)zero;
+    int err = 0;
+    char *error = 0;
     int failed = 0;
     if (!gcf)
         failed = 1;
-    else if (GCFStruct_GetIdentifier(gcf, sError, &error))
+    else if ((err = GCFStruct_GetIdentifier(gcf, sError, &error)))
         failed = 1;
     else if (StarRec_PAL_strcmp(sAudioMatrixErrorNone, error)) {
         StarRec_PAL_strcmp(sAudioMatrixErrorDefault, error);
@@ -159,9 +159,9 @@ void Ctemicmicrophoneapi::onMicClippingStatistic(CtemicmicrophoneapiListener *li
                                                  CtemicscpCallback *callback)
 {
     CHBTrace trace(&traceModeMicPreProcessing);
-    register int zero __asm__("r0") = 0;
-    char *error = (char *)zero;
-    char *param = (char *)zero;
+    int err = 0;
+    char *error = 0;
+    char *param = 0;
     CHBString rest;
     CHBString token;
     CHBStringIterator it;
@@ -171,7 +171,7 @@ void Ctemicmicrophoneapi::onMicClippingStatistic(CtemicmicrophoneapiListener *li
     int failed = 0;
     if (!gcf)
         failed = 1;
-    else if (GCFStruct_GetString(gcf, sSseParam, &param))
+    else if ((err = GCFStruct_GetString(gcf, sSseParam, &param)))
         failed = 1;
     else if (GCFStruct_GetIdentifier(gcf, sSaipError, &error))
         failed = 1;

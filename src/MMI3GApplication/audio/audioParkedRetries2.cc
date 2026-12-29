@@ -21,7 +21,7 @@ void f089bad70(char *self)
     while (i >= 0) {
         char *list = self + 0x23fc;
         Item089bad70 *it = *at089bad70(list, i);
-        register int k __asm__("r0") = 0x80;
+        int k = 0x80;
         if (*(int *)(self + k) != 1)
             break;
         use089bad70(self, &it->a, &it->b, &it->c);
@@ -84,43 +84,46 @@ void f08426984(char *self, char *a)
 extern int sprintf08430c2c(char *, const char *, ...) __asm__("FUN_0804bf58");
 extern char buf08430c2c[] __asm__("s_09a377e8");
 extern const char fmt08430c2c[] __asm__("s_09514554");
+static inline short get(const short &v) { return v; }
+struct P08430c2c {
+    short c, d;
+    short gc() const { return c; }
+    short gd() const { return d; }
+    const short &rc() const { return c; }
+    const short &rd() const { return d; }
+};
 struct S08430c2c {
     short a, b;
-    unsigned short c_raw;
-    short d;
+    short c, d;
 };
-char *f08430c2c(S08430c2c *s) __asm__("FUN_08430c2c");
-char *f08430c2c(S08430c2c *s)
+char *f08430c2c(const S08430c2c &s) __asm__("FUN_08430c2c");
+char *f08430c2c(const S08430c2c &s)
 {
-    int a = s->a;
-    int b = s->b;
-    register char *p __asm__("r1") = (char *)s + 4;
-    int c = *(short *)p;
-    sprintf08430c2c(buf08430c2c, fmt08430c2c, a, b, c, s->d);
+    sprintf08430c2c(buf08430c2c, fmt08430c2c, s.a, s.b, s.c, s.d);
     return buf08430c2c;
 }
 
 extern const CHBTraceInfo ti08432cb4 __asm__("d_09cdbf90");
 extern const char s08432cb4[] __asm__("s_09515f14");
-extern int f08427090_cb(unsigned char, unsigned char, unsigned char *) __asm__("FUN_08427090");
+extern int f08427090_cb(unsigned char, unsigned char, unsigned char &) __asm__("FUN_08427090");
 extern int f08432bcc_cb(char *, unsigned char) __asm__("FUN_08432bcc");
-int f08432cb4(char *self, const unsigned char *a, const unsigned char *b, unsigned char *out, int flag) __asm__("FUN_08432cb4");
-int f08432cb4(char *self, const unsigned char *a, const unsigned char *b, unsigned char *out, int flag)
+int f08432cb4(char *self, const unsigned char &a, const unsigned char &b, unsigned char &out, int flag) __asm__("FUN_08432cb4");
+int f08432cb4(char *self, const unsigned char &a, const unsigned char &b, unsigned char &out, int flag)
 {
-    register int ok __asm__("r8") = 0;
     CHBTrace t(&ti08432cb4);
-    t.info(s08432cb4, *a, *b);
-    *out = ok;
+    t.info(s08432cb4, a, b);
+    int ok = false;
+    out = 0;
     do {
-        ok = f08427090_cb(*a, *b, out);
+        ok = f08427090_cb(a, b, out);
         if (!ok)
             break;
         if (flag)
-            ok = f08432bcc_cb(self, *out);
+            ok = f08432bcc_cb(self, out);
         if (ok)
             break;
-        (*out)++;
-    } while (*out != 0);
+        out++;
+    } while (out != 0);
     return ok;
 }
 
@@ -260,24 +263,23 @@ C0842ab90::C0842ab90(int a, int b, int c)
 extern const char s08432d60_1[] __asm__("s_09515f50");
 extern const char s08432d60_2[] __asm__("s_09515fa8");
 extern const char s08432d60_3[] __asm__("s_09516018");
-extern void clr08432d60(char *, int, const unsigned char *) __asm__("FUN_08066840");
+extern void clr08432d60(char *, int, const unsigned char &) __asm__("FUN_08066840");
 extern int find08432d60(char *, int, int, int *) __asm__("FUN_08431994");
 extern void rem08432d60(char *, int, int) __asm__("FUN_08412a04");
 extern void fin08432d60(char *) __asm__("FUN_084317c8");
 int f08432d60(char *self, int a, int b) __asm__("FUN_08432d60");
 int f08432d60(char *self, int a, int b)
 {
-    register int ret __asm__("r9") = 0;
     CHBTrace t(&ti08432cb4);
     char *list = self + 24;
     t.info(s08432d60_1, a, b, *(int *)(self + 24));
+    int ret = false;
     if (*(int *)(self + 24)) {
         if (b == 255) {
-            unsigned char z = ret;
-            clr08432d60(list, 0, &z);
+            clr08432d60(list, 0, 0);
             ret = 1;
         } else {
-            int idx = ret;
+            int idx = 0;
             if (find08432d60(self, a, b, &idx)) {
                 rem08432d60(list, idx, idx);
                 ret = 1;
@@ -300,32 +302,32 @@ struct E0843aac4 {
     unsigned short m_0;
     unsigned short m_2;
 };
-extern int assign0843aac4(char *, const int *) __asm__("FUN_084385d0");
-extern E0843aac4 *at0843aac4(char *, int) __asm__("FUN_08437f84");
-extern void fin0843aac4(char *) __asm__("FUN_0843a49c");
-void f0843aac4(char *self, const int *a) __asm__("FUN_0843aac4");
-void f0843aac4(char *self, const int *a)
+struct List0843aac4 {
+    int m_count;
+    int m_pad[3];
+    int count() const { return m_count; }
+    List0843aac4 &operator=(const List0843aac4 &o) __asm__("FUN_084385d0");
+    E0843aac4 &at(int i) const __asm__("FUN_08437f84");
+};
+struct C0843aac4 {
+    char m_pad[0x144];
+    List0843aac4 m_list;
+    int m_154;
+    void f(const List0843aac4 &a) __asm__("FUN_0843aac4");
+};
+extern void fin0843aac4(void *) __asm__("FUN_0843a49c");
+void C0843aac4::f(const List0843aac4 &a)
 {
-    register int z __asm__("r9") = 0;
-    register int i __asm__("r11") = 0;
     CHBTrace t(&ti0843aac4);
-    t.info(s0843aac4_1, *a);
-    register int k __asm__("r0") = 0x154;
-    *(int *)(self + k) = z;
-    char *l = self + 0x144;
-    assign0843aac4(l, a);
-    if (z < *(int *)l) {
-        register char *lp __asm__("r9");
-        do {
-            lp = (char *)0x144;
-            lp += (int)self;
-            unsigned short v1 = at0843aac4(lp, i)->m_2;
-            unsigned short v0 = at0843aac4(lp, i)->m_0;
-            t.info(s0843aac4_2, i, v1, v0);
-            i++;
-        } while (i < *(int *)lp);
+    t.info(s0843aac4_1, a.m_count);
+    m_154 = 0;
+    m_list = a;
+    for (int i = 0; i < m_list.count(); i++) {
+        unsigned short y = m_list.at(i).m_2;
+        unsigned short x = m_list.at(i).m_0;
+        t.info(s0843aac4_2, i, y, x);
     }
-    fin0843aac4(self);
+    fin0843aac4(this);
 }
 
 extern const CHBTraceInfo ti0843df00 __asm__("d_09cdc24c");
@@ -528,8 +530,8 @@ extern void err08431350(void *, int) __asm__("FUN_084353fc");
 int f08431350(char *self, void *a, int b) __asm__("FUN_08431350");
 int f08431350(char *self, void *a, int b)
 {
-    register int ok __asm__("r9") = 0;
     CHBTrace t(&ti08432cb4);
+    int ok = 0;
     int mask = 1 << b;
     char *o = self + 12;
     devctl0843(o, 0x80040502, &mask, 4, ok, tmoA4);
@@ -577,7 +579,7 @@ extern int assign08431558(void *, const R08431558 &) __asm__("FUN_08430cac");
 int f08431558(char *self, int a, void *out) __asm__("FUN_08431558");
 int f08431558(char *self, int a, void *out)
 {
-    register int ok __asm__("r9") = 0;
+    int ok = 0;
     CHBTrace t(&ti08432cb4);
     M08430f14 m = { 0, 0 };
     devctl0843((m.a = a, self + 12), 0xc0080505, &m, 8, ok, tmoA4);
@@ -596,7 +598,7 @@ int f08431558(char *self, int a, void *out)
     if (ok) {
     body:
         t.info(s2_1558, *(int *)((char *)&t + 16));
-        register char *fp __asm__("r5") = (char *)&t;
+        char *fp = (char *)&t;
         R08431558 r = mk08431558(self, (M08430f14 *)(fp + 12));
         assign08431558(out, r);
     }

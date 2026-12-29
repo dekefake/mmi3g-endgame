@@ -69,6 +69,8 @@ public:
     void response1(const int &value0, const int &value1, const CMmeRipResponse1Value2 &value2)
         __asm__("FUN_0845b3fc");
     void response0(const int &value0, const CMmeRipResponse0Value1 &value1) __asm__("FUN_0845b4bc");
+    void setAttribute4(const int &value) __asm__("FUN_0845b7f0");
+    void setAttribute3(const int &value) __asm__("FUN_0845b82c");
     void notifyAttribute(unsigned id) __asm__("FUN_0845b56c");
 
     const CMmeRipAttribute0 &attribute0() const { return m_attribute0; }
@@ -224,4 +226,20 @@ void CSGMmeRipStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGMmeRipStub::setAttribute4(const int &value)
+{
+    if (m_attributeState[4] == 2 && m_attribute4 == value)
+        return;
+    m_attribute4 = value;
+    notifyAttribute(0xc0000004);
+}
+
+void CSGMmeRipStub::setAttribute3(const int &value)
+{
+    if (m_attributeState[3] == 2 && m_attribute3 == value)
+        return;
+    m_attribute3 = value;
+    notifyAttribute(0xc0000003);
 }

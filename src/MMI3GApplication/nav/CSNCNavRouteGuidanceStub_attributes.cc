@@ -36,6 +36,10 @@ struct SNCNavRouteGuidanceAttributeMessage {
 
 class CSNCNavRouteGuidanceStub : public CSNCNavStubBase {
 public:
+    void set364(unsigned char value) __asm__("FUN_08e51af4");
+    void set360(int value) __asm__("FUN_08e51b30");
+    void set358(unsigned char value) __asm__("FUN_08e51b6c");
+    void set356(unsigned short value) __asm__("FUN_08e51ba8");
     void notify(unsigned id) __asm__("FUN_08e512dc");
 
 private:
@@ -263,4 +267,36 @@ void CSNCNavRouteGuidanceStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavRouteGuidanceStub::set364(unsigned char value)
+{
+    if (m_states[14] == VALID && m_364 == value)
+        return;
+    m_364 = value;
+    notify(0xc000000d);
+}
+
+void CSNCNavRouteGuidanceStub::set360(int value)
+{
+    if (m_states[13] == VALID && m_360 == value)
+        return;
+    m_360 = value;
+    notify(0xc000000c);
+}
+
+void CSNCNavRouteGuidanceStub::set358(unsigned char value)
+{
+    if (m_states[12] == VALID && m_358 == value)
+        return;
+    m_358 = value;
+    notify(0xc000000b);
+}
+
+void CSNCNavRouteGuidanceStub::set356(unsigned short value)
+{
+    if (m_states[11] == VALID && m_356 == value)
+        return;
+    m_356 = value;
+    notify(0xc000000a);
 }

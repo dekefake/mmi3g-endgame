@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 #include "navNumberSpeech.h"
 
-extern const char *const s_turkishOrdinals[] __asm__("d_0946ee58");
+extern const char *const s_turkishOrdinals[] __asm__("d_0946ee5c");
 extern const char *const s_turkishDigits[] __asm__("d_0946edec");
 extern const char *const s_turkishFinalDigits[] __asm__("d_0946ee14");
-extern const char *const s_turkishHundreds[] __asm__("d_0946ee34");
+extern const char *const s_turkishHundreds[] __asm__("d_0946ee38");
 extern const char *const s_turkishTens[] __asm__("d_0946ed9c");
 extern const char *const s_turkishFinalTens[] __asm__("d_0946edc4");
 extern const char moduleName[] __asm__("s_0946eb0c");
@@ -32,8 +32,7 @@ int appendTurkishNumber(CSpeechText *text, int isFinal, int value)
         if (hundreds == 1)
             appendText(text, text->m_isFinal ? finalYuez : yuez);
         else {
-            register const char *const *words __asm__("r0") = s_turkishHundreds;
-            appendText(text, words[hundreds]);
+            appendText(text, s_turkishHundreds[hundreds - 1]);
         }
     }
     if (value == 0) {
@@ -54,8 +53,7 @@ int appendTurkishOrdinal(CSpeechText *text, short value, int isFirst)
     if ((value == 1 && isFirst) != 0)
         return appendText(text, ilk);
     if (value >= 1 && value <= 12) {
-        register const char *const *ordinals __asm__("r0") = s_turkishOrdinals;
-        return appendText(text, ordinals[value]);
+        return appendText(text, s_turkishOrdinals[value - 1]);
     }
     speechRangeError(text, moduleName, ordinalFunction, value);
     return 0;

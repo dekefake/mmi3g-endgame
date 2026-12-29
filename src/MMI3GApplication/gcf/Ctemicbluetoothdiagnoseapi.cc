@@ -60,17 +60,18 @@ void Ctemicbluetoothdiagnoseapi::mapGCFMessageToApi(CtemicscpapiListener *api, c
 
 int Ctemicbluetoothdiagnoseapi::onOpen(CtemicscpCallback *cookie, int mode)
 {
-    register int zero __asm__("r0") = 0;
+    int err = 0;
     int ok = 1;
     CHBString cmd;
-    GCFFV *list = (GCFFV *)zero;
+    GCFFV *list = 0;
     char modeName[200];
     hbMemset(modeName, 0, sizeof(modeName));
     CHBTrace trace(&traceBluetoothDiagnoseApi);
     cmd = CHBString(sBssDiagOpen);
     GCFStruct *gcf = createGCFStruct(cmd.c_str());
     if (gcf) {
-        if (GCFStruct_InitListFV(&list, sParamList)) {
+        err = GCFStruct_InitListFV(&list, sParamList);
+        if (err) {
             ok = 0;
             list = 0;
         }
@@ -109,16 +110,17 @@ void Ctemicbluetoothdiagnoseapi::respExecute(CtemicbluetoothdiagnoseapiListener 
     CHBStringList names(0);
     CHBStringList values(0);
     CHBString value;
-    register int zero __asm__("r0") = 0;
-    GCFFV *nameList = (GCFFV *)zero;
-    GCFFV *valueList = (GCFFV *)zero;
-    unsigned valueCount = zero;
-    unsigned nameCount = zero;
+    int err = 0;
+    GCFFV *nameList = 0;
+    GCFFV *valueList = 0;
+    unsigned valueCount = 0;
+    unsigned nameCount = 0;
     unsigned i = 0;
     CHBTrace trace(&traceBluetoothDiagnoseApi);
     if (gcf) {
         rc = getErrorCode(gcf);
-        if (GCFStruct_GetNextFV4Name(gcf->params, sNameList, &nameList))
+        err = GCFStruct_GetNextFV4Name(gcf->params, sNameList, &nameList);
+        if (err)
             rc = 5;
         if (GCFStruct_GetNextFV4Name(gcf->params, sValueList, &valueList))
             rc = 5;

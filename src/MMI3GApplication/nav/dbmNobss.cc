@@ -93,7 +93,7 @@ extern const char acdbmCheckMemoryFailedText[] __asm__("s_09894244");
 
 void getNobssArea(char **start, char **end)
 {
-    if (__builtin_expect(!start || !end, 0)) {
+    if ((!start || !end) != 0) {
         navTrace(xacTraceChannel, dbmGetDbmNobssAreaText, -1, 480);
         return;
     }
@@ -185,9 +185,7 @@ int getFreeMemory(int *total)
         }
         block = next;
     }
-    do {
-        navTrace(*(const CNavTraceChannel *)0, coresizeText, largest, sum, count);
-    } while (0);
+    navTrace(*(const CNavTraceChannel *)0, coresizeText, largest, sum, count);
     if (total)
         *total = sum;
     return largest;
@@ -233,7 +231,7 @@ void initMemoryManager()
     initGlobalArea();
     int isRelocated = checkRelocation((char *)navDatabase, &relocation);
     int isValid = checkMagic((const int *)navDatabase);
-    if (__builtin_expect(isValid > 0 && isRelocated > 0, 1) && !navCoreConfig->m_isCheckDisabled) {
+    if (((isValid > 0 && isRelocated > 0) != 0) && !navCoreConfig->m_isCheckDisabled) {
         if (!relocation)
             return;
         navTrace(navInfo, initNobssMemoryManagerRelocationText, relocation);
@@ -382,7 +380,7 @@ failed:
     }
     if (isFinal)
         navCoreUnlock();
-    if (__builtin_expect(mode == REPAIR_MEMORY && !isFinal, 0))
+    if ((mode == REPAIR_MEMORY && !isFinal) != 0)
         loadDatabaseHeader();
     return result;
 }

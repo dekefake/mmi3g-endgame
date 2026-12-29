@@ -129,7 +129,7 @@ int writeTexts(char *buffer, unsigned int size, unsigned int *position, const SM
     MOST_ASSERT(position, 0x21c);
     unsigned int length = 4;
     unsigned int count = 0;
-    while (__builtin_expect(texts->m_entries[count].m_id && count < SMostTexts::MAX_ENTRIES, 1)) {
+    while ((texts->m_entries[count].m_id && count < SMostTexts::MAX_ENTRIES) != 0) {
         length += strlen(texts->m_entries[count].m_text) + 5;
         count++;
     }

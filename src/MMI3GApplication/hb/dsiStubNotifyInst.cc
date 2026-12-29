@@ -131,6 +131,7 @@ struct M091c94e8 {
     int m_56;
 };
 struct C091c94e8 {
+    void set108(const int &value) __asm__("FUN_091c955c");
     void f(unsigned id) __asm__("FUN_091c94e8");
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     M091c94e8 *make(CL091c94e8 &c) __asm__("FUN_091c9418");
@@ -186,3 +187,8 @@ void C091cd168::f(unsigned id)
     }
 }
 
+void C091c94e8::set108(const int &value)
+{
+    m_108 = value;
+    f(0xc0000000);
+}

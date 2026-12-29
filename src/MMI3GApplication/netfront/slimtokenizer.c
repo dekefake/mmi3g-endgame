@@ -139,6 +139,7 @@ int nextWordOutsideSet(Tokenizer *t, const unsigned char *set)
     const unsigned char *start = t->rest;
     int length = t->restLength;
     const unsigned char *p, *s;
+    int found = 0;
 
 skip:
     while (length > 0) {
@@ -158,12 +159,15 @@ skip:
     }
     while (length > 0) {
         for (s = set; *s; s++)
-            if (*p == *s)
-                goto end;
+            if (*p == *s) {
+                found = 1;
+                break;
+            }
+        if (found)
+            break;
         p++;
         length--;
     }
-end:
     t->rest = p;
     t->restLength = length;
     t->token = start;
@@ -244,12 +248,13 @@ int splitSet(Tokenizer *t, const unsigned char *set, int mode)
         for (s = set; *s; s++)
             if (*p == *s) {
                 found = 1;
-                goto end;
+                break;
             }
+        if (found)
+            break;
         p++;
         length--;
     }
-end:
     splitFirst(t, p, length, found, 1, mode);
     return found;
 }

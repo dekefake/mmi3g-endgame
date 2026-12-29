@@ -39,7 +39,7 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
     traceTiming(reorderTiming, startGarbageCollectionText);
     time = getFineTime();
     ticks = getScoutTicks();
-    if (__builtin_expect(block && size > 0, 1)) {
+    if ((block && size > 0) != 0) {
         previous = getFreeSpace(block->m_previous);
         if (previous > 0) {
             gap = getFreeSpace(block);
@@ -55,7 +55,7 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
         }
         size = -1;
     }
-    if (__builtin_expect(!block && size, 0)) {
+    if ((!block && size) != 0) {
         if (size < 0)
             size = 0;
         for (block = &navDatabase->m_memory.m_head; block; block = block->m_next) {
@@ -87,12 +87,12 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
         }
     }
     current = &navDatabase->m_memory.m_tail;
-    while (__builtin_expect(current && current != block, 1)) {
+    while ((current && current != block) != 0) {
         current = current->m_previous;
-        if (__builtin_expect(!current || current == block, 0))
+        if ((!current || current == block) != 0)
             break;
         gap = getFreeSpace(current);
-        if (__builtin_expect(size > 0 && gap >= size, 0))
+        if ((size > 0 && gap >= size) != 0)
             goto end;
         if (gap > 0) {
             lockNdl(upperLock);
@@ -109,20 +109,20 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
             }
         }
     }
-    if (__builtin_expect(!block || !size, 0))
+    if ((!block || !size) != 0)
         goto end;
     if (!current) {
         XAC_TRACE(memNotFoundInSpecialText, -1, 311);
         goto end;
     }
     current = &navDatabase->m_memory.m_head;
-    while (__builtin_expect(current && current != block, 1)) {
+    while ((current && current != block) != 0) {
         SMemoryBlock *last = current;
         current = current->m_next;
         if (!current)
             break;
         gap = getFreeSpace(last);
-        if (__builtin_expect(size > 0 && gap >= size, 0))
+        if ((size > 0 && gap >= size) != 0)
             goto end;
         if (gap > 0) {
             lockNdl(lowerLock);
