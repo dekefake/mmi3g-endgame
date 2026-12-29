@@ -1278,7 +1278,6 @@ split src/MMI3GApplication/bt/CBTStateConv.cc
 split src/MMI3GApplication/bt/CBthsPhonebookState.cc
 split src/MMI3GApplication/bt/CBTRecOps.cc
 split src/MMI3GApplication/bt/CBTFwdSelf.cc
-split src/MMI3GApplication/bt/CBTHandleChain.cc
 split src/MMI3GApplication/bt/CBTDevReq.cc
 split src/MMI3GApplication/bt/CBTDevCb.cc
 split src/MMI3GApplication/bt/CBTPostMsg.cc
@@ -1334,11 +1333,12 @@ split src/MMI3GApplication/bt/CSGBluetoothApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevVersionInfoApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevSWUpdateApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevDeviceDataApiHandle.cc
+split src/MMI3GApplication/bt/CSGTelDevDialUpApiHandle.cc
+split src/MMI3GApplication/bt/CSGTextToSpeechApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevSMSApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevVCardApiHandle.cc
 split src/MMI3GApplication/bt/CSGTelDevPhoneApiHandle.cc
 split src/MMI3GApplication/bt/CBTFactoryInst.cc
-split src/MMI3GApplication/bt/CSGTelDevApiCallArgInst.cc
 split src/MMI3GApplication/bt/CGTelMainActionFwd.cc
 split src/MMI3GApplication/bt/CGTelMainActionFwd2.cc
 split src/MMI3GApplication/bt/CTelDevReqFwdInst.cc

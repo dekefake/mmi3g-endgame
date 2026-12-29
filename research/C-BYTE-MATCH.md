@@ -16896,3 +16896,5 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **A class with virtual functions that is defined in a `.cc`** needs `#pragma interface`, or its vtable is emitted and the split step fails.
 - **Prototype and definition must have the same signature**: the firmware name belongs to the prototype. A definition with other parameter types is an overload without a name, which the build and `clscheck.py` drop
   without a message. Compare the set of defined functions before and after a rewrite.
+- **`int ok1 = 0; if (ok0 && get(...)) ok1 = 1;` per argument**: `bool ok = true; ok = ok && message->getInt(name, &value);` per argument, then `if (!ok) status = 1;` (`bt/CSGObjectAccessApi_responses.cc`,
+  `bt/CSG*ApiHandle.cc`). The API classes derive from `gcf/CGcfApiBase.h`; the message id next to a call is a pointer to the `HandleResp_*` member that the callback object gets.

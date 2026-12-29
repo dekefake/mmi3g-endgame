@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "CTelDevApi.h"
+#include "CHBList.h"
 
 class CMsg_0849eeb8 {
 public:
@@ -65,6 +66,7 @@ private:
 class CSGTelDevVCardApi {
 public:
     int Call_SetDevGroup(const int & a, int b) __asm__("FUN_084a04f0");
+    int Call_Send(const CHBList<int> &objectId, int b) __asm__("FUN_084a03a8");
 
 private:
     CBSSHandleT *lookup(const char *name) __asm__("FUN_08f71c00");
@@ -203,6 +205,12 @@ extern const CBSSMessageId id_SetDevGroup_084be834 __asm__("d_09538d48");
 extern const char name_SetDevGroup_084be834[] __asm__("s_09538d50");
 extern const char arg_SetDevGroup_084be834[] __asm__("s_09538d60");
 
+extern const CHBTraceInfo trace_Send_084a03a8 __asm__("d_09cddad0");
+extern const char msg_Send_084a03a8[] __asm__("s_0952c418");
+extern const CBSSMessageId id_Send_084a03a8 __asm__("d_0952c438");
+extern const char name_Send_084a03a8[] __asm__("s_0952c440");
+extern const char arg_Send_084a03a8[] __asm__("s_0952c448");
+
 int CSGTelDevDialUpApi::Call_GetGPRSContext(const CHBString & a, int b)
 {
     CHBTrace trace(&trace_GetGPRSContext_0849eed4);
@@ -223,6 +231,19 @@ int CSGTelDevDialUpApi::Call_CloseConnection(const CHBString & a, int b)
     CMsg_0849eeb8 msg(this, id_CloseConnection_0849ef90);
     CBSSHandleT *handle = lookup(name_CloseConnection_0849ef90);
     if (handle != 0 && handle->checkStr(arg_CloseConnection_0849ef90, a) == 0) {
+        delete handle;
+        handle = 0;
+    }
+    return send(handle, b, &msg);
+}
+
+int CSGTelDevVCardApi::Call_Send(const CHBList<int> &objectId, int b)
+{
+    CHBTrace trace(&trace_Send_084a03a8);
+    trace.info(msg_Send_084a03a8);
+    CMsg_084a038c msg(this, id_Send_084a03a8);
+    CBSSHandleT *handle = lookup(name_Send_084a03a8);
+    if (handle != 0 && handle->checkIntList(arg_Send_084a03a8, objectId) == 0) {
         delete handle;
         handle = 0;
     }

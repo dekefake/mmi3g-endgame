@@ -1,37 +1,51 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CArg_0848164cC1Ev=0x0848164c _ZN13CArg_0848164cD1Ev=0x08481674 _ZN13CArg_08481be4C1Ev=0x08481be4 _ZN13CArg_08481be4D1Ev=0x08481c0c _ZN13CArg_08481d18C1Ev=0x08481d18 _ZN13CArg_08481d18D1Ev=0x08481d40 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN7CHBListIiEC1Ev=0x08099b5c _ZN7CHBListIiED1Ev=0x080728e0 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN7CHBListI9CHBStringED1Ev=0x0804d4b0 _ZN17CSGBluetoothErrorC1Ev=0x0848164c _ZN17CSGBluetoothErrorD1Ev=0x08481674 _ZN22CSGBluetoothEnableListC1Ev=0x08482a00 _ZN22CSGBluetoothEnableListD1Ev=0x084828e0 _ZN18CSGBluetoothReasonC1Ev=0x08481be4 _ZN18CSGBluetoothReasonD1Ev=0x08481c0c _ZN36CSGBluetoothBssGapPairingErrorReasonC1Ev=0x08481d18 _ZN36CSGBluetoothBssGapPairingErrorReasonD1Ev=0x08481d40 */
+#pragma interface
+
 #include "CHBTrace.h"
-#include "CHBString.h"
-#include "CTelDevApi.h"
+#include "CGcfMessage.h"
 
-class CArg_0848164c {
+template <> CHBList<int>::CHBList();
+template <> CHBList<int>::~CHBList();
+
+class CSGBluetoothError : public CGcfEnum {
 public:
-    CArg_0848164c();
-    ~CArg_0848164c();
-    int value() __asm__("FUN_08481694");
+    CSGBluetoothError();
+    virtual ~CSGBluetoothError();
+    int value() const __asm__("FUN_08481694");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_08481be4 {
+class CSGBluetoothEnableList : public CGcfStringList {
 public:
-    CArg_08481be4();
-    ~CArg_08481be4();
-    int value() __asm__("FUN_08481c2c");
+    CSGBluetoothEnableList();
+    virtual ~CSGBluetoothEnableList();
+    const CHBList<int> &value() const __asm__("FUN_08482d4c");
 
 private:
-    char m_0[12];
+    int m_4[10];
 };
 
-class CArg_08481d18 {
+class CSGBluetoothReason : public CGcfEnum {
 public:
-    CArg_08481d18();
-    ~CArg_08481d18();
-    int value() __asm__("FUN_08481d60");
+    CSGBluetoothReason();
+    virtual ~CSGBluetoothReason();
+    int value() const __asm__("FUN_08481c2c");
 
 private:
-    char m_0[12];
+    int m_4[2];
+};
+
+class CSGBluetoothBssGapPairingErrorReason : public CGcfEnum {
+public:
+    CSGBluetoothBssGapPairingErrorReason();
+    virtual ~CSGBluetoothBssGapPairingErrorReason();
+    int value() const __asm__("FUN_08481d60");
+
+private:
+    int m_4[2];
 };
 
 class CSGBluetoothApi {
@@ -43,78 +57,145 @@ public:
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void s7();
-    virtual void s8();
+    virtual void Resp_BSS_GAP_ConnectionHistoryGet(const CHBList<CHBString> &addressList, const CHBList<CHBString> &serviceList, const int &error, int status, int cookie);
+    virtual void Resp_BSS_GAP_ServiceListGet(const CHBList<CHBString> &serviceList, const CHBList<CHBString> &profileList, const CHBList<int> &versionList, const int &error, int status, int cookie);
     virtual void s9();
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
-    virtual void Resp_BSS_GAP_SendHCICommand(const CHBString &, const int &, int, int);
+    virtual void Resp_BSS_GAP_SupportedServicesGet(const CHBList<int> &enableList, const CHBList<CHBString> &serviceList, const int &error, int status, int cookie);
+    virtual void Resp_BSS_GAP_SendHCICommand(const CHBString &hciResult, const int &error, int status, int cookie);
     virtual void s15();
-    virtual void Resp_BssGapDeviceDisconnected(const CHBString &, const int &, int);
-    virtual void Resp_BssGapPairingError(const CHBString &, const int &, int);
-    void HandleResp_BSS_GAP_SendHCICommand(CBSSArgs *msg, int gcf, int x) __asm__("FUN_08481aac");
-    void HandleEvnt_BssGapDeviceDisconnected(CBSSArgs *msg) __asm__("FUN_08481c3c");
-    void HandleEvnt_BssGapPairingError(CBSSArgs *msg) __asm__("FUN_08481d70");
+    virtual void Evnt_BssGapDeviceDisconnected(const CHBString &address, const int &reason, int status);
+    virtual void Evnt_BssGapPairingError(const CHBString &address, const int &reason, int status);
+    void HandleResp_BSS_GAP_ConnectionHistoryGet(CGcfMessage *message, int status, int cookie) __asm__("FUN_08481ff8");
+    void HandleResp_BSS_GAP_ServiceListGet(CGcfMessage *message, int status, int cookie) __asm__("FUN_08482114");
+    void HandleResp_BSS_GAP_SupportedServicesGet(CGcfMessage *message, int status, int cookie) __asm__("FUN_08482dc8");
+    void HandleResp_BSS_GAP_SendHCICommand(CGcfMessage *message, int status, int cookie) __asm__("FUN_08481aac");
+    void HandleEvnt_BssGapDeviceDisconnected(CGcfMessage *message) __asm__("FUN_08481c3c");
+    void HandleEvnt_BssGapPairingError(CGcfMessage *message) __asm__("FUN_08481d70");
 };
 
-extern const CHBTraceInfo trace_BSS_GAP_SendHCICommand __asm__("d_09cdc9d4");
-extern const char msg_BSS_GAP_SendHCICommand[] __asm__("s_0951f604");
-extern const char name_0951f64c[] __asm__("s_0951f64c");
-extern const char name_0951f48c[] __asm__("s_0951f48c");
-extern const CHBTraceInfo trace_BssGapDeviceDisconnected __asm__("d_09cdc9bc");
-extern const char msg_BssGapDeviceDisconnected[] __asm__("s_0951f68c");
-extern const char name_0951f6c4[] __asm__("s_0951f6c4");
-extern const char name_0951f6cc[] __asm__("s_0951f6cc");
-extern const CHBTraceInfo trace_BssGapPairingError __asm__("d_09cdc9b0");
-extern const char msg_BssGapPairingError[] __asm__("s_0951f6d4");
+extern const CHBTraceInfo traceRespBSSGAPConnectionHistoryGet __asm__("d_09cdca7c");
+extern const char textRespBSSGAPConnectionHistoryGet[] __asm__("s_0951f7c4");
+extern const CHBTraceInfo traceRespBSSGAPServiceListGet __asm__("d_09cdca64");
+extern const char textRespBSSGAPServiceListGet[] __asm__("s_0951f830");
+extern const CHBTraceInfo traceRespBSSGAPSupportedServicesGet __asm__("d_09cdc9ec");
+extern const char textRespBSSGAPSupportedServicesGet[] __asm__("s_0951fbb8");
+extern const CHBTraceInfo traceRespBSSGAPSendHCICommand __asm__("d_09cdc9d4");
+extern const char textRespBSSGAPSendHCICommand[] __asm__("s_0951f604");
+extern const CHBTraceInfo traceEvntBssGapDeviceDisconnected __asm__("d_09cdc9bc");
+extern const char textEvntBssGapDeviceDisconnected[] __asm__("s_0951f68c");
+extern const CHBTraceInfo traceEvntBssGapPairingError __asm__("d_09cdc9b0");
+extern const char textEvntBssGapPairingError[] __asm__("s_0951f6d4");
+extern const char nameAddressList[] __asm__("s_0951f810");
+extern const char nameServiceList[] __asm__("s_0951f820");
+extern const char nameError[] __asm__("s_0951f48c");
+extern const char nameProfileList[] __asm__("s_0951f878");
+extern const char nameVersionList[] __asm__("s_0951f888");
+extern const char nameEnableList[] __asm__("s_0951fc04");
+extern const char nameHciResult[] __asm__("s_0951f64c");
+extern const char nameAddress[] __asm__("s_0951f6c4");
+extern const char nameReason[] __asm__("s_0951f6cc");
 
-void CSGBluetoothApi::HandleResp_BSS_GAP_SendHCICommand(CBSSArgs *msg, int gcf, int x)
+void CSGBluetoothApi::HandleResp_BSS_GAP_ConnectionHistoryGet(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_BSS_GAP_SendHCICommand);
-    trace.info(msg_BSS_GAP_SendHCICommand, gcf);
-    CHBString s0;
-    CArg_0848164c a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getString(name_0951f64c, &s0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0951f48c, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespBSSGAPConnectionHistoryGet);
+    trace.info(textRespBSSGAPConnectionHistoryGet, status);
+    CHBList<CHBString> addressList;
+    CHBList<CHBString> serviceList;
+    CSGBluetoothError error;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getStringList(nameAddressList, &addressList);
+        ok = ok && message->getStringList(nameServiceList, &serviceList);
+        ok = ok && message->getEnum(nameError, &error);
+        if (!ok)
+            status = 1;
     }
-    Resp_BSS_GAP_SendHCICommand(s0, a0.value(), gcf, x);
+    Resp_BSS_GAP_ConnectionHistoryGet(addressList, serviceList, error.value(), status, cookie);
 }
 
-void CSGBluetoothApi::HandleEvnt_BssGapDeviceDisconnected(CBSSArgs *msg)
+void CSGBluetoothApi::HandleResp_BSS_GAP_ServiceListGet(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_BssGapDeviceDisconnected);
-    trace.info(msg_BssGapDeviceDisconnected);
-    int gcf = 0;
-    CHBString s0;
-    CArg_08481be4 a0;
-    int ok0 = 0;
-    if (msg->getString(name_0951f6c4, &s0))
-        ok0 = 1;
-    int good0 = ok0 != 0;
-    if (!good0 || !msg->getArg(name_0951f6cc, &a0))
-        gcf = 1;
-    Resp_BssGapDeviceDisconnected(s0, a0.value(), gcf);
+    CHBTrace trace(&traceRespBSSGAPServiceListGet);
+    trace.info(textRespBSSGAPServiceListGet, status);
+    CHBList<CHBString> serviceList;
+    CHBList<CHBString> profileList;
+    CHBList<int> versionList;
+    CSGBluetoothError error;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getStringList(nameServiceList, &serviceList);
+        ok = ok && message->getStringList(nameProfileList, &profileList);
+        ok = ok && message->getIntList(nameVersionList, &versionList);
+        ok = ok && message->getEnum(nameError, &error);
+        if (!ok)
+            status = 1;
+    }
+    Resp_BSS_GAP_ServiceListGet(serviceList, profileList, versionList, error.value(), status, cookie);
 }
 
-void CSGBluetoothApi::HandleEvnt_BssGapPairingError(CBSSArgs *msg)
+void CSGBluetoothApi::HandleResp_BSS_GAP_SupportedServicesGet(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_BssGapPairingError);
-    trace.info(msg_BssGapPairingError);
-    int gcf = 0;
-    CHBString s0;
-    CArg_08481d18 a0;
-    int ok0 = 0;
-    if (msg->getString(name_0951f6c4, &s0))
-        ok0 = 1;
-    int good0 = ok0 != 0;
-    if (!good0 || !msg->getArg(name_0951f6cc, &a0))
-        gcf = 1;
-    Resp_BssGapPairingError(s0, a0.value(), gcf);
+    CHBTrace trace(&traceRespBSSGAPSupportedServicesGet);
+    trace.info(textRespBSSGAPSupportedServicesGet, status);
+    CSGBluetoothEnableList enableList;
+    CHBList<CHBString> serviceList;
+    CSGBluetoothError error;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getIdentList(nameEnableList, &enableList);
+        ok = ok && message->getStringList(nameServiceList, &serviceList);
+        ok = ok && message->getEnum(nameError, &error);
+        if (!ok)
+            status = 1;
+    }
+    Resp_BSS_GAP_SupportedServicesGet(enableList.value(), serviceList, error.value(), status, cookie);
+}
+
+void CSGBluetoothApi::HandleResp_BSS_GAP_SendHCICommand(CGcfMessage *message, int status, int cookie)
+{
+    CHBTrace trace(&traceRespBSSGAPSendHCICommand);
+    trace.info(textRespBSSGAPSendHCICommand, status);
+    CHBString hciResult;
+    CSGBluetoothError error;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getString(nameHciResult, &hciResult);
+        ok = ok && message->getEnum(nameError, &error);
+        if (!ok)
+            status = 1;
+    }
+    Resp_BSS_GAP_SendHCICommand(hciResult, error.value(), status, cookie);
+}
+
+void CSGBluetoothApi::HandleEvnt_BssGapDeviceDisconnected(CGcfMessage *message)
+{
+    CHBTrace trace(&traceEvntBssGapDeviceDisconnected);
+    trace.info(textEvntBssGapDeviceDisconnected);
+    int status = 0;
+    CHBString address;
+    CSGBluetoothReason reason;
+    bool ok = true;
+    ok = ok && message->getString(nameAddress, &address);
+    ok = ok && message->getEnum(nameReason, &reason);
+    if (!ok)
+        status = 1;
+    Evnt_BssGapDeviceDisconnected(address, reason.value(), status);
+}
+
+void CSGBluetoothApi::HandleEvnt_BssGapPairingError(CGcfMessage *message)
+{
+    CHBTrace trace(&traceEvntBssGapPairingError);
+    trace.info(textEvntBssGapPairingError);
+    int status = 0;
+    CHBString address;
+    CSGBluetoothBssGapPairingErrorReason reason;
+    bool ok = true;
+    ok = ok && message->getString(nameAddress, &address);
+    ok = ok && message->getEnum(nameReason, &reason);
+    if (!ok)
+        status = 1;
+    Evnt_BssGapPairingError(address, reason.value(), status);
 }
