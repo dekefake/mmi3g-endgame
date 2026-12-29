@@ -141,6 +141,10 @@
 80989400 e44 src/NvDspCodecs/aac/aac_section_tables.c
 8098a248 f64 src/NvDspCodecs/aac/aac_decode_tables.c
 8098b1b0 25e8 src/NvDspCodecs/aac/aac_filterbank_tables.c
+8099f800 17c0 src/NvDspCodecs/mp3enc/mp3enc_quantizer_tables.c
+809a0fc0 3f6 src/NvDspCodecs/mp3enc/mp3enc_filterbank_tables.c
+809a13b8 16e0 src/NvDspCodecs/mp3enc/mp3enc_huffman_tables.c
+809a2a98 188 src/NvDspCodecs/mp3enc/mp3enc_rate_tables.c
 809b1e00 8ac src/NvDspCodecs/mp3dec/mp3dec_layer3_tables.c
 809b26b0 5ec src/NvDspCodecs/mp3dec/mp3dec_layer2_tables.c
 809b2ca0 8da src/NvDspCodecs/mp3dec/mp3dec_synthesis_tables.c
@@ -302,4 +306,5 @@
 809d7de0 1f src/NvDspCodecs/wmv9/wmv9_mr_inter_delta_level_last.c
 809d7e00 21 src/NvDspCodecs/wmv9/wmv9_mr_inter_delta_run_notlast.c
 809d7e28 5 src/NvDspCodecs/wmv9/wmv9_mr_inter_delta_run_last.c
+809da840 e2 src/NvDspCodecs/bios/sts_format_strings.c
 # address size source flags
