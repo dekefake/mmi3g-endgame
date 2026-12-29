@@ -5475,6 +5475,7 @@ split src/MMI3GApplication/dvd/CFileIO.cc
 split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob.cc
 split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob_readBlocks.cc
 split src/MMI3GApplication/dvd/CPDiagDVDTest.cc
+split src/MMI3GApplication/dvd/driveConsoleCommands.cc
 split src/MMI3GApplication/keypanel/keyPanelConsoleCommands.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorker.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl.cc
@@ -11754,6 +11755,8 @@ split src/MMI3GApplication/browser/CHBEZUIObserver_openTextEditor.cc
 split src/MMI3GApplication/browser/CBrowserHeaderList_count.cc
 split src/MMI3GApplication/browser/CHBFontFusionProvider_stop.cc
 split src/MMI3GApplication/browser/CBrowserMediaMgr_medium.cc
+split src/MMI3GApplication/browser/CHBEZWorkerThread_restartBrowser.cc
+split src/MMI3GApplication/browser/CHBFontFusionProvider_start.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_onOffEvent.cc
 split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsClientBaseMessage.cc
 split src/MMI3GApplication/hb/CSGBrowserClientBaseMessage.cc
@@ -12155,6 +12158,7 @@ split src/MMI3GApplication/tuner/CDABTunerPresCtrl_process.cc
 split src/MMI3GApplication/tuner/CSDARSTunerPresCtrl_startListNotifications.cc
 split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrl_requestStationUpdate.cc
 split src/MMI3GApplication/tuner/CDABTunerPresCtrl_convertUserAppType.cc
+split src/MMI3GApplication/tuner/CEngineeringDevice_findSession.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_initLvm.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_finishFinalize.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_ctor.cc
@@ -12197,6 +12201,11 @@ split src/MMI3GApplication/mme/CDSyncListHandling_ctor.cc
 split src/MMI3GApplication/mme/CGMmeRipImpl_resume.cc
 split src/MMI3GApplication/mme/CQdbJobBackup_execute.cc
 split src/MMI3GApplication/mme/ripFolderModeName.cc
+split src/MMI3GApplication/mme/CSGMmeDBProxyConsole_backup.cc
+split src/MMI3GApplication/mme/CSGMmeInternalProxyConsole.cc
+split src/MMI3GApplication/mme/CSGMmeProxyConsole_global.cc
+split src/MMI3GApplication/mme/CSGMmeRipProxyConsole_requests.cc
+split src/MMI3GApplication/mme/setZoneRoleNameConsole.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_playLoop.cc
 split src/MMI3GApplication/nav/appendPortugueseNumber.cc
 split src/MMI3GApplication/swdl/CASWDLMountWorker_run.cc
@@ -12492,6 +12501,7 @@ split src/MMI3GApplication/nav/CGSignPostItem_itemType.cc
 split src/MMI3GApplication/nav/CNavCountry_assign.cc
 split src/MMI3GApplication/nav/CNavLocation_append.cc
 split src/MMI3GApplication/nav/CNavRouteOption_stream.cc
+split src/MMI3GApplication/nav/CSPHNavAudiNG3Impl_segmentationStatus.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc

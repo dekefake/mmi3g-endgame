@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CHBEZPlusDNSC1Ej=0x083c3eb8 _ZN12CHBEZPlusDNSD0Ev=0x083c4004 _ZN12CHBEZPlusDNSD1Ev=0x083c3f74 _ZN15CBrowserDnsSlotC1Ev=0x083c3ea0 _ZN20CBrowserResolveEventC1ERKjRK9CHBString=0x083a585c _ZN20CBrowserResolveEventD1Ev=0x083a5878 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1EPKcj=0x08078018 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CHBEZPlusDNS=0x094f3cf0 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 _Znaj=0x0807e760 */
+/* asmtree-syms: _ZTV12CHBEZPlusDNS=0x094f3cf0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _Znaj=0x0807e760 _ZN15CBrowserDnsSlotC1Ev=0x083c3ea0 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CHBEZPlusDNSC1Ej=0x083c3eb8 _ZN9CHBStringD1Ev=0x08077774 _ZdaPv=0x0807e79c _ZN12CHBEZPlusDNSD1Ev=0x083c3f74 _ZN12CHBEZPlusDNSD0Ev=0x083c4004 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKcj=0x08078018 _ZN9CHBStringC1EPKc=0x08078040 _ZN20CBrowserResolveEventC1ERKjRK9CHBString=0x083a585c _ZN20CBrowserResolveEventD1Ev=0x083a5878 */
 #define CHBSTRING_SIZED_CTOR
 #include "CHBEZPlusDNS.h"
 
@@ -12,6 +12,8 @@ extern const char s_resolving[] __asm__("s_094f3db8");
 extern const char s_complete[] __asm__("s_094f3dd8");
 extern const char s_fault[] __asm__("s_094f3df8");
 extern const char s_address[] __asm__("s_094f3e14");
+extern const char s_resolved[] __asm__("s_094f3e3c");
+extern const char s_mismatch[] __asm__("s_094f3e70");
 extern const char s_resolve[] __asm__("s_094f3eb0");
 
 extern const CHBTraceInfo traceDns __asm__("d_09cd9bac");
@@ -73,10 +75,10 @@ int CHBEZPlusDNS::isResolved(int ticket)
 {
     CHBTrace trace(&traceDnsResult);
     switch (m_slots[ticket].m_state) {
-    case 1:
+    case DNS_PENDING:
         trace.info(s_resolving);
         return -3;
-    case 2:
+    case DNS_RESOLVED:
         trace.info(s_complete);
         return 0;
     default:
@@ -151,5 +153,53 @@ int CHBEZPlusDNS::requestResolve(const char *host, int length)
     m_slots[ticket].m_state = 1;
     CBrowserResolveEvent event(ticket, CHBString(host));
     event.post();
+    return ticket;
+}
+
+void CHBEZPlusDNS::resolved(int ticket, const CHBString &host, unsigned address)
+{
+    CHBTrace trace(&traceDnsResult);
+    trace.info(s_resolved, ticket, host.c_str(), address);
+    if (m_slots[ticket].m_state == DNS_PENDING) {
+        if (host == m_slots[ticket].m_name) {
+            m_slots[ticket].m_address = address;
+            m_slots[ticket].m_state = DNS_RESOLVED;
+        } else {
+            trace.info(s_mismatch, ticket, host.c_str(), m_slots[ticket].m_name.c_str());
+        }
+    }
+}
+
+int openDns(int, int, CHBEZPlusDNS **dns) __asm__("FUN_083c4388");
+int openDns(int, int, CHBEZPlusDNS **dns)
+{
+    if (!dns) {
+        hbAssertFailed(228, s_file);
+        return -1;
+    }
+    *dns = dnsInstance;
+    dnsInstance->initialize();
+    return 0;
+}
+
+int isHostResolved(CHBEZPlusDNS *dns, int ticket) __asm__("FUN_083c4470");
+int isHostResolved(CHBEZPlusDNS *dns, int ticket)
+{
+    int isResolved = 0;
+    if (!dns)
+        hbAssertFailed(334, s_file);
+    else
+        isResolved = dns->isResolved(ticket);
+    return isResolved;
+}
+
+int resolveHost(CHBEZPlusDNS *dns, const char *host, int length) __asm__("FUN_083c4780");
+int resolveHost(CHBEZPlusDNS *dns, const char *host, int length)
+{
+    int ticket = 0;
+    if (!dns)
+        hbAssertFailed(309, s_file);
+    else
+        ticket = dns->requestResolve(host, length);
     return ticket;
 }
