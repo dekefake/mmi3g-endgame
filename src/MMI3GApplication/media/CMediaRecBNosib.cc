@@ -32,17 +32,12 @@ void f08774414(int *self)
 
 struct Rec0877499c {
     int m_0[3];
-    int m_value;
-    int m_zero;
+    long long m_value;
 };
 
 void f0877499c(char *self, int a, const int *p)
 {
-    Rec0877499c *x = (Rec0877499c *)(self + 0x19fc);
-    register int v __asm__("r1") = *p;
-    register int z __asm__("r2") = 0;
-    x->m_zero = z;
-    x->m_value = v;
+    ((Rec0877499c *)(self + 0x19fc))->m_value = (unsigned)*p;
 }
 
 int f0877dfd0(char *self, unsigned n)

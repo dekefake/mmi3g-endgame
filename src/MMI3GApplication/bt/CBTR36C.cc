@@ -16,10 +16,10 @@ void f0897b18c(char *self, int *msg) __asm__("FUN_0897b18c");
 void f0897b18c(char *self, int *msg)
 {
     CHBTrace t(&trace0897b18c);
-    register int id __asm__("r6") = msg[6];
+    int id = msg[6];
     int v = msg[7];
     if (id != 0x202) {
-        t.error(mA);
+        t.error(mA, id);
     } else {
         if (v == (int)0xc0000000) {
             char *q = self + 0xfc;

@@ -31,7 +31,7 @@ void f088310cc(char *self)
 extern const CHBTraceInfo i08831190 __asm__("d_09cfd058");
 extern const char m_08831190[] __asm__("s_096606b8");
 void a08831190(char *, int, int) __asm__("FUN_086b2a78");
-void b08831190(char *) __asm__("FUN_086b19c4");
+void b08831190(char *, unsigned) __asm__("FUN_086b19c4");
 void c08831190(int, int, unsigned) __asm__("FUN_0882ffe4");
 void d08831190(char *, int) __asm__("FUN_086b1aec");
 
@@ -44,13 +44,13 @@ void f08831190(char *self, unsigned n)
     register unsigned left __asm__("r2") = p[3];
     p[5] = n;
     if (left < n) {
-        register unsigned v __asm__("r5") = p[2];
+        unsigned v = p[2];
         v -= left;
         p[2] = v;
         if (p[9] == 1)
             a08831190(self, p[1], 1);
         else
-            b08831190(self);
+            b08831190(self, v);
     } else {
         p[3] = left - n;
         p[4] = p[4] - n;

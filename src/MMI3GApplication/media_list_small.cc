@@ -126,9 +126,8 @@ void FUN_0876e708(MediaList *self, const long long &fid)
     ItemList *l = &self->m_items;
     for (int i = 0; i < l->count; i++) {
         MediaItem &e = l->at(i);
-        register long long id __asm__("r6") = e.fid;
-        if (id == fid) {
-            log.printf(s_095e60d4);
+        if (e.fid == fid) {
+            log.printf(s_095e60d4, e.fid);
             int z = 0;
             e.state = 4;
             e.flags = z;

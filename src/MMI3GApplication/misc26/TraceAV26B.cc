@@ -18,9 +18,9 @@ void f089baa24(char *self, unsigned *a, int b, int c, int d, int e, int *f)
     CHBTrace t(&ti089baa24);
     if (*f == 1) {
         char *m = self + 0x10c;
-        register unsigned n __asm__("r6") = *a;
+        unsigned n = *a;
         if (n > *(unsigned *)m) {
-            t.info(fi089baa24);
+            t.info(fi089baa24, n);
             X089baa24 x;
             char *o = self + 0x88;
             char *vp = *(char **)o;
