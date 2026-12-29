@@ -13,6 +13,7 @@
 class CNavLanguageCode {
 public:
     CNavLanguageCode();
+    CNavLanguageCode(unsigned char language, unsigned char region, unsigned short variant);
     virtual ~CNavLanguageCode();
     void get(unsigned char &language, unsigned char &region, unsigned short &variant) const __asm__("FUN_08e3c038");
 
@@ -26,9 +27,16 @@ class CNavLanguageList {
 public:
     CNavLanguageList(int capacity);
     virtual ~CNavLanguageList();
+    int count() const __asm__("FUN_08e3b7b8");
 
 private:
     int m_4[11];
+};
+
+class CNavLanguageListRingSp : public CNavLanguageList {
+public:
+    CNavLanguageListRingSp(const void *data);
+    virtual ~CNavLanguageListRingSp();
 };
 
 class CNavCharacterSetList {
@@ -344,6 +352,10 @@ public:
     virtual void v34();
     virtual void v35();
     virtual void v36();
+    void reportError(const CHBMessageAddress &client, unsigned request, int code, int detail)
+    {
+        sendError(client, request, code, detail);
+    }
     unsigned char stateOfOperation() const { return m_stateOfOperation; }
 
 private:

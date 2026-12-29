@@ -111,6 +111,15 @@ private:
     int m_4[4];
 };
 
+class CNavTrailDescription {
+public:
+    CNavTrailDescription(const void *data);
+    ~CNavTrailDescription();
+
+private:
+    int m_0[5];
+};
+
 class CSNCNavTrailMgtStub {
 public:
     CSNCNavTrailMgtStub();
@@ -123,7 +132,7 @@ public:
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void v10();
+    virtual void trailStoreResult(const CHBMessageAddress &client, const CNavTrailDescription &trail);
     virtual void v11();
     virtual void v12();
     virtual void v13();

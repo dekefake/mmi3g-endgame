@@ -6,6 +6,7 @@
 class CNavStringList {
 public:
     CNavStringList();
+    CNavStringList(int capacity);
     CNavStringList(const CNavStringList &other);
     ~CNavStringList();
 
