@@ -234,6 +234,7 @@
 80765370 104 src/NvDspCodecs/mpeg4/mpeg4_vol_start.c .text=_mpeg4_require_vol_start 4.32 -o2 -ml3 -mi10
 80766df4 e4 src/NvDspCodecs/mpeg4/mpeg4_frame.c .text:_mpeg4_prepare_frame 4.32 -o2 -ml3 -mi10
 80766fe8 5c src/NvDspCodecs/mpeg4/mpeg4_frame.c .text:_mpeg4_decode_macroblocks 4.32 -o2 -ml3 -mi10
+80768c00 c0 src/NvDspCodecs/mpeg4/mpeg4_coded_size.c .text:_mpeg4_read_coded_size 4.32 -o2 -ml3 -mi10
 807694fc 5c src/NvDspCodecs/mpeg4/mpeg4_control.c .text:_mpeg4_set_command 4.32 -o2 -ml3 -mi10
 80769d30 18 src/NvDspCodecs/mpeg4/mpeg4_control.c .text:_mpeg4_set_output_width 4.32 -o2 -ml3 -mi10
 8076a400 54 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_mpeg4_skip_bits 4.32 -o2 -ml3 -mi10
@@ -512,6 +513,7 @@
 8096e8c0 f0 src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_reset_vectors 4.32 -o2 -ml3 -mi10
 80980de0 b4 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_resync_marker_follows 4.32 -o2 -ml3 -mi10
 80983400 3c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_restore_vector_row 4.32 -o2 -ml3 -mi10
+80983440 5c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_copy_rows 4.32 -o2 -ml3 -mi10
 80984220 160 src/NvDspCodecs/mpeg4/mpeg4_block_positions.c .text:_mpeg4_next_block_row 4.32 -o2 -ml3 -mi10
 80984ae0 10c src/NvDspCodecs/mpeg4/mpeg4_macroblock.c .text:_mpeg4_decode_partitioned_p_macroblock 4.32 -o2 -ml3 -mi10
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh

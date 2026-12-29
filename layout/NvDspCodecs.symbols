@@ -205,6 +205,7 @@
 80766c98 mpeg4_reset_block_positions
 80766df4 mpeg4_prepare_frame
 80766fe8 mpeg4_decode_macroblocks
+80768c00 mpeg4_read_coded_size
 807692b4 mpeg4_process
 807694fc mpeg4_set_command
 80769d30 mpeg4_set_output_width

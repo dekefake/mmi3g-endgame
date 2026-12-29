@@ -59,12 +59,19 @@ typedef struct Mpeg4Frame {
     char unknown_3c[4];
 } Mpeg4Frame;
 
-typedef struct Mpeg4Display {
-    char unknown_0[116];
+typedef struct Mpeg4Planes {
     void *luma;
     void *cb;
     void *cr;
-} Mpeg4Display;
+} Mpeg4Planes;
+
+typedef struct Mpeg4StreamCopy {
+    int enabled;
+    char unknown_4[96];
+    void *source[2];
+    void *data[2];
+    unsigned length[2];
+} Mpeg4StreamCopy;
 
 typedef struct Mpeg4MacroblockState {
     unsigned char cbp;
@@ -81,7 +88,10 @@ typedef struct Mpeg4MacroblockState {
 typedef struct Mpeg4Tables {
     char unknown_0[40];
     void *coefficients;
-    char unknown_2c[44];
+    char unknown_2c[8];
+    void *intra_tree;
+    void *inter_tree;
+    char unknown_3c[28];
     int size_88;
     int size_92;
     int size_96;
@@ -104,7 +114,8 @@ typedef struct Mpeg4Decoder {
     unsigned char block_last;
     unsigned char next_quant;
     unsigned char block_chroma;
-    char unknown_e[2];
+    unsigned char intra;
+    char unknown_f[1];
     unsigned short mb_width;
     unsigned short block_stride;
     unsigned short padded_width;
@@ -112,16 +123,18 @@ typedef struct Mpeg4Decoder {
     unsigned short coded_width;
     unsigned short coded_height;
     unsigned short luma_stride;
-    char unknown_1e[2];
+    unsigned short luma_height;
     unsigned short chroma_stride;
-    char unknown_22[10];
+    unsigned short chroma_height;
+    char unknown_24[8];
     Mpeg4Frame *current;
     Mpeg4Frame *previous;
-    char unknown_34[4];
+    int unknown_34;
     short *coefficients;
     char unknown_3c[8];
     Mpeg4Stream *stream;
-    char unknown_48[8];
+    unsigned luma_size;
+    unsigned picture_size;
     int *mv_table;
     short *store_84[2];
     short *store_92;
@@ -140,7 +153,7 @@ typedef struct Mpeg4Decoder {
     unsigned char last_coding_type;
     unsigned char coding_type;
     unsigned short mb_height;
-    char unknown_10c[1];
+    unsigned char flag_268;
     unsigned char resync_length;
     char unknown_10e[4];
     signed char flag_274;
@@ -194,11 +207,26 @@ typedef struct Mpeg4Decoder {
     int state_4288;
     char unknown_10c4[4];
     int coefficient_count[2];
-    char unknown_10d0[80];
-    Mpeg4Display display;
-    char unknown_11a0[252];
+    char unknown_10d0[40];
+    Mpeg4StreamCopy stream_copy;
+    void (*invalidate_cache)(void *data, int size);
+    void *find_start_code;
+    char unknown_117c[24];
+    Mpeg4Planes display;
+    char unknown_11a0[248];
+    unsigned char flag_4760;
+    unsigned char flag_4761;
+    unsigned char flag_4762;
+    char unknown_129b[1];
     unsigned stream_size;
-    char unknown_12a0[144];
+    char unknown_12a0[12];
+    unsigned short status;
+    unsigned short error;
+    char unknown_12b0[2];
+    unsigned short unknown_12b2;
+    jmp_buf header_env;
+    char unknown_12ec[64];
+    int flag_4908;
     int last_row;
     char unknown_1334[48];
 } Mpeg4Decoder;
@@ -215,16 +243,20 @@ typedef struct Mpeg4Params {
     int max_width;
     char unknown_c[8];
     unsigned short padded_width;
-    char unknown_16[2];
+    char unknown_16[10];
+    int header_size;
+    int header;
 } Mpeg4Params;
 
 unsigned mpeg4_get_bit(Mpeg4Bits *bits, int *env);
 unsigned mpeg4_get_bits(Mpeg4Bits *bits, int *env, int count);
 unsigned mpeg4_show_bits(Mpeg4Bits *bits, int count);
 void mpeg4_skip_bits(Mpeg4Bits *bits, int count, int *env);
+int mpeg4_parse_size(Mpeg4Bits *bits, unsigned * restrict width, unsigned * restrict height, int *env);
 int mpeg4_skip_stuffing(Mpeg4Bits *bits, int *env);
 void mpeg4_skip_user_data(Mpeg4Bits *bits, int *env);
 void mpeg4_parse_video_signal_type(Mpeg4Bits *bits, int *env);
+int mpeg4_setjmp(int *env);
 void mpeg4_longjmp(int *env, int code);
 void mpeg4_clear_macroblock_info(Mpeg4Decoder *decoder);
 int decoder_dma_wait(int channel);
