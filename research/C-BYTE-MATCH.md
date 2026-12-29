@@ -16972,3 +16972,8 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **A `short` parameter stored to the frame and read back while the next one stays in its register**: `const short` parameters handed to inline setters that take `const short &` (`CGDTCPDebugRequest::send`).
 - **The address of a local kept in a call-saved register from its construction to its use**: its constructor is an inline one that calls an init function with `this` (`formatBlockValue`).
 - **A lifted function that matches as C but not when written out**: compile the lifted text as C++ first, then replace one access at a time; the step that breaks it names the shape.
+
+- **Member copies `L0 S0 L4 S4` where the scalars of ours come out in another schedule**: the members are one-word structs, not `int`s (`CArcEnd`).
+- **A short `memset` on a member stays a call where ours stores inline**: the member is a `char` array of its own class, cleared by an inline method (`m_16.clear()`), so the known alignment is gone (`CSwdlMuInfo`).
+- **`r0` avoided for an address after a call through a function pointer member**: the pointer returns `int`, not `void` (`CVCardParser::reset`).
+- **`mov.l rN,@(0,rM)` instead of `@rM` in a run of field stores**: the fields are direct members addressed as `this + large offset`; a sub-object with its own inline method gives `@rM` (`CLwtNameList::reset`).
