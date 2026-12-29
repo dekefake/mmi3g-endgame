@@ -527,7 +527,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **`add #N,r15` right after a call, ahead of plain stores**, where ours leaves the pop to the epilogue's `mov
   r14,r15`: the statements after the call belong to an inlined function. Expanding an inlined body flushes the
   pending stack adjustment even when the body is empty: a member with an inline empty constructor after a base
-  constructor call (MMI3GApplication `audio/proxyCtorNosib.cc`, 149 proxy constructors), an inline `setOwn(c, v, m)`
+  constructor call (MMI3GApplication `C<Interface>ProxyConstructor.cc`), an inline `setOwn(c, v, m)`
   after the base `set(...)` call (`audio/recordSet.cc`).
 - **A self-assignment test's operand order is the source's**: `cmp/eq r4,r5` is `if (&o != this)`, `cmp/eq r5,r4`
   `if (this != &o)`.

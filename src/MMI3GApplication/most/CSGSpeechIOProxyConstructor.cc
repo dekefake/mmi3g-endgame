@@ -1,0 +1,33 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN16CSGSpeechIOProxyC1Eii=0x089c8368 _ZTV16CSGSpeechIOProxy=0x0971d6a4 */
+
+void *operator new(unsigned size) throw();
+
+const int *attributeInfo() __asm__("FUN_089c8320");
+
+class CHBClient {
+public:
+    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
+    virtual ~CHBClient();
+
+private:
+    char m_4[96];
+};
+
+class CSGSpeechIOProxy : public CHBClient {
+public:
+    CSGSpeechIOProxy(int a, int b);
+    virtual ~CSGSpeechIOProxy();
+};
+
+CSGSpeechIOProxy::CSGSpeechIOProxy(int a, int b)
+    : CHBClient(a, b, 0, attributeInfo(), 0, 0)
+{
+}
+
+CSGSpeechIOProxy *createCSGSpeechIOProxy(int a, int b) __asm__("FUN_089c83b4");
+
+CSGSpeechIOProxy *createCSGSpeechIOProxy(int a, int b)
+{
+    return new CSGSpeechIOProxy(a, b);
+}
