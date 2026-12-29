@@ -22,7 +22,7 @@ let
         make -j$NIX_BUILD_CORES ${lib.concatStringsSep " " products}
       '';
       installPhase = ''
-        install -Dm755 gas/as-new $out/gas/as-new
+        if [ -e gas/as-new ]; then install -Dm755 gas/as-new $out/gas/as-new; fi
         if [ -e ld/ld-new ]; then install -Dm755 ld/ld-new $out/ld/ld-new; cp -r ld/ldscripts $out/ld/ldscripts; fi
         for f in ar nm-new objcopy objdump readelf size strings strip-new; do
           if [ -e binutils/$f ]; then install -Dm755 binutils/$f $out/binutils/$f; fi
@@ -90,10 +90,6 @@ let
       (gnu "gcc/gcc-3.4.4/gcc-core-3.4.4.tar.bz2" "a390ca6123fe71c665f4422e124ced31efbbe98dd08e8f8d171caeba892ab472")
       (gnu "gcc/gcc-3.4.4/gcc-g++-3.4.4.tar.bz2" "82168edea44b36e5f0fa7012733b2bc22b56a6a4c6575844de953cd2ee4a4628")
     ];
-    "3.4.6" = [
-      (gnu "gcc/gcc-3.4.6/gcc-core-3.4.6.tar.bz2" "3aab171d86e5a6c14cb9de35467a0472a7d5ef1d5b79a1df72ca533f8e82a133")
-      (gnu "gcc/gcc-3.4.6/gcc-g++-3.4.6.tar.bz2" "f186937402752d25317adf2832b0b1d316334e158ae380471ab62509e4ea90b1")
-    ];
   };
   gcc34 = ver: gcc {
     inherit ver;
@@ -139,7 +135,11 @@ rec {
     target = "sh-elf";
     products = [ "all-gas" ];
   };
-  binutils-2_15 = binutils { ver = "2.15"; sha256 = "7b99deeba79e362b724db923d5b7afd46a4d38e922ada4054eae99b80dc9aa93"; };
+  binutils-2_15 = binutils {
+    ver = "2.15";
+    sha256 = "7b99deeba79e362b724db923d5b7afd46a4d38e922ada4054eae99b80dc9aa93";
+    products = [ "all-ld" ];
+  };
   binutils-2_16_1 = binutils { ver = "2.16.1"; sha256 = "d78a6ff982ab2f73721706e7bfd3285ac647804664e7ea4786e66d01f91c56c5"; };
   binutils-2_17 = binutils { ver = "2.17"; sha256 = "b8b6363121a99aaf0309d0a6f63a18c203ddbb34f53683c9a56d568be2b6a549"; };
 
@@ -200,7 +200,6 @@ rec {
     srcs = [ gcc295src ];
     patches = [
       ../patches/gcc/gcc-2.95.3-host-obstack-lvalue.patch
-      ../patches/gcc/gcc-2.95.3-sh-qnx-init-section.patch
       ../patches/gcc/qnx-nto/gcc-2.95.3-version.patch
       ../patches/gcc/qnx-nto/gcc-2.95.3-sh-udivsi3-i4-clobber-r2.patch
     ];
@@ -224,7 +223,6 @@ rec {
     buildPhase = builtins.replaceStrings [ "--disable-threads" "gcc_cv_as_leb128=yes" ]
       [ "--disable-threads --enable-sjlj-exceptions" "gcc_cv_as_leb128=no" ] o.buildPhase;
   });
-  gcc-3_4_6 = gcc34 "3.4.6";
 
   qnx-target = pkgs.runCommand "qnx-target" { } ''
     inc=$out/usr/include

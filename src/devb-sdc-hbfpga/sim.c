@@ -25,8 +25,6 @@ typedef struct {
     uint32_t write_protect;
 } sdc_devinfo_t;
 
-extern sdc_ext_t sdc_ext;
-
 int sdc_detach(void)
 {
     if (sdc_ext.hba[0] != NULL)

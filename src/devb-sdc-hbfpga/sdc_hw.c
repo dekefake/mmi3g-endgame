@@ -457,7 +457,7 @@ int sdcSendCmdHw(sdc_t *sdc, sdc_cmd_t *cmd, int quiet)
     regs->ctrl.b.dt_run = 1;
     struct timespec ts = { 0, 0 };
     ts.tv_sec = time(NULL) + 2;
-    while ((r = pthread_mutex_lock(&sdc_event.mutex)) == EAGAIN)
+    while ((r = pthread_mutex_lock(&sdc_ext.cmd_event.mutex)) == EAGAIN)
         ;
     if (r != 0) {
         LOG_ERROR("%s: pthread_mutex_lock(): %s", __FUNCTION__, strerror(errno));
@@ -465,33 +465,33 @@ int sdcSendCmdHw(sdc_t *sdc, sdc_cmd_t *cmd, int quiet)
         return -1;
     }
     sdcCmdRdy_Enable(regs);
-    sdc_event.state = 0;
+    sdc_ext.cmd_event.state = 0;
     regs->ctrl.b.cmd_start = 1;
-    while (sdc_event.state == 0) {
-        while ((r = pthread_cond_timedwait(&sdc_event.cond, &sdc_event.mutex, &ts)) == EAGAIN)
+    while (sdc_ext.cmd_event.state == 0) {
+        while ((r = pthread_cond_timedwait(&sdc_ext.cmd_event.cond, &sdc_ext.cmd_event.mutex, &ts)) == EAGAIN)
             ;
         if (r != 0) {
             if (r == ETIMEDOUT) {
                 LOG_ERROR("%s: Timeout while waiting for CmdRdy", __FUNCTION__);
                 sdcDumpCmd(cmd);
-                pthread_mutex_unlock(&sdc_event.mutex);
+                pthread_mutex_unlock(&sdc_ext.cmd_event.mutex);
                 LOG_ERROR("%s: !!! fatal error SDCard interrupt timed out !!!", __FUNCTION__);
                 sdcReinitCard(sdc);
                 return -1;
             } else {
                 LOG_ERROR("%s: pthread_mutex_unlock(): %s", __FUNCTION__, strerror(errno));
                 sdcDumpCmd(cmd);
-                pthread_mutex_unlock(&sdc_event.mutex);
+                pthread_mutex_unlock(&sdc_ext.cmd_event.mutex);
                 return -1;
             }
         }
     }
-    if (pthread_mutex_unlock(&sdc_event.mutex) != 0) {
+    if (pthread_mutex_unlock(&sdc_ext.cmd_event.mutex) != 0) {
         LOG_ERROR("%s: pthread_mutex_unlock(): %s", __FUNCTION__, strerror(errno));
         sdcDumpCmd(cmd);
         return -1;
     }
-    if (sdc_event.state < 0) {
+    if (sdc_ext.cmd_event.state < 0) {
         LOG_ERROR("%s:command aborted due to card removal", __FUNCTION__);
         return -1;
     }

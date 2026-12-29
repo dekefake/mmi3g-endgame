@@ -11,24 +11,21 @@ asm with the C objects of `layout/multicored.cobjects`.
   address from its `__asm__("FUN_<address>")` declaration.
 - `MC_DEBUG(level, scope, ...)` is the debug macro (`mc_verbosity > level && (mc_scope & scope)`). Some unconditional
   prints are a `do {} while (0)` macro too (`MC_PRINT`): it pops the stack arguments before the next statement.
-- The `struct in_addr` reads of `0x08055700`, `0x08057600`, `0x08058c60` and `0x08058f40` are `movua.l`. The repo's compiler
+- The `struct in_addr` reads of `0x08057600` and `0x08058f40` are `movua.l`. The repo's compiler
   models it as `sign_extract:SI`, which cse and combine fold to `mov.l`; upstream GCC has `(unspec:SI [(mem:BLK)])`. With a
-  diagnostic build that uses the unspec form plain C gives the firmware's `movua.l`, so the four cannot match before
-  `patches/gcc/gcc-3.4.4-sh4a-movua.patch` changes.
-- `udp_send` and `udp_receive` (`src/multicored/udp_message.c`) match byte for byte with that diagnostic build. The file is
-  not linked; its functions belong in `udp.c` once the pattern changes.
-  - With the repo compiler, `const volatile` packed reads (`U_VOL`) get `udp_send` to 16/368 hw and `udp_receive` to 8/688 hw,
-    both exact size and schedule. Remaining diffs are purely `reload` spill-register selection caused by `combine` refusing to
-    fold volatile `movua` into `r4`, so `movua` never emits `RELOAD_FOR_OUTPUT (R0_REGS)`:
-    - In `udp_send`, `r0` never enters `used_spill_regs`, so the three in-loop `mc_print` calls and the loop `0xff` reload take
-      `r1` instead of `r0`. Forcing `r0` into `used_spill_regs` via 7 live dummy `"=r"` outputs across the loop `0xff` reload
-      fixes all 16 loop hw, but any `STMT_EXPR` inside `mc_print(...)` arguments triggers `calls.c` `precompute_arguments`
-      before `add #-12, r15` (shifting the stack adjust and leaving `b1`'s `0xff` reload at `r0` instead of `r1`, 20/368 hw).
-      Spilling `t->flags` or `mc_scope` outside `MC_DEBUG` via 7-10 dummy `"=r"` outputs fails to trigger a zero-cost `R0_REGS`
-      reload.
+  diagnostic build that uses the unspec form plain C gives the firmware's `movua.l`.
+- `udp_receive` (`src/multicored/udp_message.c`) matches byte for byte with that diagnostic build. The file is
+  not linked; its function belongs in `udp.c` once it matches or the pattern changes.
+  - With the repo compiler, `const volatile` packed reads (`U_VOL`) get `udp_receive` to 8/688 hw, exact size and schedule.
+    Remaining diffs are purely `reload` spill-register selection caused by `combine` refusing to fold volatile `movua` into `r4`,
+    so `movua` never emits `RELOAD_FOR_OUTPUT (R0_REGS)`:
     - In `udp_receive`, `ntohl` #2 and #3 in both `MC_DEBUG` blocks cycle `r2`/`r3` instead of resetting `last_spill_reg = 0`
       before each `ntohl` call to get `r1`. Function-pointer / `extern __asm__("ntohl")` aliases break GCSE hoisting, adding
-      pool entries and local `r0` allocations.
+      pool entries and local `r0` allocations. Ruled out: `STMT_EXPR` / `static __inline__` wrappers (including 8-dummy
+      `r0`-occupancy) inside `mc_print` stack args trigger `calls.c` `precompute_arguments`, moving `add #-20, r15` past
+      `ntohl` and spilling `config`/`sock`; pure C comma expressions overlapping `ntohl` return values with `U_VOL` force
+      `RELOAD_FOR_OUTPUT (R0_REGS)` and turn `ntohl #3` to `r1`, but `local-alloc` ignores `qty_phys_copy_sugg = {r4}`
+      since `r4` is outside `R0_REGS`, adding `mov r0, r1; mov r1, r4`.
 - `0x08059ba0`-`0x0805a400` is libgcc, the `libgcc:<member>` lines of the cobjects list (`b.libgcc_member`), padded by the assembler.
   `__clz_tab`'s object has no code: its empty `.text` range puts it ahead of `libc.so.2`.
 
@@ -36,12 +33,9 @@ asm with the C objects of `layout/multicored.cobjects`.
 
 Halfwords that differ in brackets.
 
-- `listener_receive` `08057600` (33 with the diagnostic build; 37/512 with the repo compiler using `U_VOL` and caching the
-  loop's first `U_VOL` into a local passed to `ntohl #1`): hits the same `ntohl` #2/#3 `r2`/`r3` vs `r1` `last_spill_reg`
-  blocker at `080577f0`/`080577f8`, plus the `client`/`new` (`r11`/`r12`) and `dev->timeout`/`MC_DEBUG` `bbro` order.
-  Ruled out: declaration orders, initialisers, `if (config != NULL && sock != NULL)` wrapper, swapping `client->len`/`f18`
-  and `==` operands.
-- `addr_trace_add` `08055700` (298 with the diagnostic build; 292/400 with the repo compiler): outer `while` loop rotates
-  `strcmp` ahead of `p->name[0] == 0` and keeps `ifa` in `r14` instead of spilling `ifa` to `@r15` and keeping `addr` in
-  `r14` and `&net_masks[i]` in `r13`. Ruled out: `for`/`if+do-while`/`while`/`goto` loop shapes, reusing vs local temp for
-  `new->addr`, boosting `addr` ref count via empty `asm`, non-volatile `unaligned_ret32_hold`, `volatile ifa`.
+- `listener_receive` `08057600` (8/512 hw at exact size 1024 in unlinked `src/multicored/listener_receive.c`; was 37/512):
+  `__builtin_expect(dev->timeout != NULL, 0)` fixes `dev->timeout`/`MC_DEBUG` `bbro` order, `(volatile client_addr_t *)client`
+  fixes the `client->len`/`f18` store order, and one dummy output across `trace->dest` unswaps `r1`/`r2` in the loop.
+  The 8 remaining halfwords (`080577e6`–`08057802`) are solely the same `ntohl` #2/#3 `r2`/`r3` vs `r1` `last_spill_reg`
+  blocker as `udp_receive` (`STMT_EXPR`/inline wrappers trigger `precompute_arguments`, comma-expression overlaps add
+  `mov r0, r1; mov r1, r4`, `extern __asm__("ntohl")` aliases hoist to `r14`).

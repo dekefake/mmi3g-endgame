@@ -253,7 +253,7 @@ typedef struct {
     uint32_t reserved9c;
 } sdc_t;
 
-extern sdc_event_t sdc_event;
+extern sdc_ext_t sdc_ext;
 
 void sdcDumpRegs(const char *name, sdc_regs_t *regs);
 void sdcDelay(int ms);

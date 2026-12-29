@@ -27,10 +27,10 @@ const char *sdc_vend_id(sdc_t *sdc)
 
 char *sdc_prod_rev(sdc_t *sdc)
 {
-    static char rev[4];
+    static char rev[5];
 
     ASSERT(sdc != NULL);
-    snprintf(rev, sizeof(rev), "%d.%d", sdc->info.rev >> 4, sdc->info.rev & 0xf);
+    snprintf(rev, sizeof(rev) - 1, "%d.%d", sdc->info.rev >> 4, sdc->info.rev & 0xf);
     return rev;
 }
 
