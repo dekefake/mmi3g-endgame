@@ -497,7 +497,7 @@ void codec_output_audio(Codec *codec)
     float step = 0.3f;
 
     if (codec->resample) {
-        fn_807996ac(codec->output, codec->output_bytes, codec->pcm_write, &produced, resampler);
+        src_process(codec->output, codec->output_bytes, codec->pcm_write, &produced, resampler);
         codec->pcm_write += produced;
         codec->pcm_bytes += produced;
         if (codec->pcm_write > codec->pcm + codec->pcm_size) {

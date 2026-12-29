@@ -4,14 +4,15 @@ import argparse
 import os
 import re
 import struct
-import subprocess
 import tempfile
 
 import dspasm
 import ticoff
+import ticompile
 
 FLAGS = "-mv6400 -g --mem_model:data=far"
 ELF = "firmware/3gh-k0257/0257_6---5th_3_MU9308_efs-system_41/etc/NvDspCodecs.elf"
+FUNCTIONS = "layout/NvDspCodecs.functions"
 CGT = "out/build-hnav/NvDspCodecs/cgt"
 MASKS = {"abs32": 0, "pcr21": ~(0x1fffff << 7), "low16": ~(0xffff << 7), "high16": ~(0xffff << 7),
          **{kind: ~(0x7fff << 8) for kind in ticoff.SCALES}}
@@ -91,6 +92,7 @@ def main():
     p.add_argument("--at", action="append", default=[])
     p.add_argument("--flags", default="")
     p.add_argument("--whole", action="store_true", help="the file's .text as one section, as nVidia built it")
+    p.add_argument("--gap", action="append", default=[], help="function=size, besides the .gap= lines of the layout")
     p.add_argument("--show", action="store_true")
     p.add_argument("--elf", default=ELF)
     p.add_argument("--cgt", default=CGT)
@@ -100,10 +102,14 @@ def main():
     records = dspasm.records(open(args.elf, "rb").read())
     names = dict(dspasm.symbols(args.symbols))
     with tempfile.TemporaryDirectory() as work:
-        subprocess.run([args.cgt + "/bin/cl6x", *(FLAGS + ("" if args.whole else " -mo") + " " + args.flags).split(), "-i" + os.path.dirname(args.source),
-                        "-isrc/NvDspCodecs", "-i" + args.cgt + "/include", "-c", "-fr" + work, "-ft" + work, args.source], check=True)
-        stem = os.path.splitext(os.path.basename(args.source))[0]
-        sections = ticoff.read("%s/%s.obj" % (work, stem))
+        obj = "%s/%s.obj" % (work, os.path.splitext(os.path.basename(args.source))[0])
+        sizes = {"_" + n: int(s, 16) for n, s in (g.split("=") for g in args.gap)}
+        if args.whole:
+            sizes.update(ticoff.gaps(FUNCTIONS, args.source))
+        ticompile.compile(args.cgt, args.source, obj, sizes, [
+            *(FLAGS + ("" if args.whole else " -mo") + " " + args.flags).split(), "-i" + os.path.dirname(args.source), "-isrc/NvDspCodecs",
+            "-i" + args.cgt + "/include"])
+        sections = ticoff.read(obj)
     starts = [n for n in places if n == ticoff.unit_name(args.source, ".text")]
     known = {name: a for a, name in names.items()}
     base = places[starts[0]] if starts else next((known[s.name[7:]] - s.start for s in sections
@@ -115,6 +121,8 @@ def main():
             continue
         if "=" in section.name:
             if base is None:
+                continue
+            if section.name[len(".text="):] in sizes:
                 continue
             places[ticoff.unit_name(args.source, section.name)] = base + section.start
         name, size = ticoff.unit_name(args.source, section.name), trimmed(section)

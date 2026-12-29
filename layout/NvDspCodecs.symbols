@@ -212,6 +212,7 @@
 807968a4 transfer_scheduler_kick
 8079694c transfer_scheduler_run
 80797258 transfer_scheduler_update_status
+807974c0 src_linear_process
 807978f0 src_linear_open
 80797c18 src_create
 80797c64 src_polyphase_open
@@ -222,7 +223,7 @@
 8079886c src_filter_4ch
 80798d80 src_filter_5ch
 807991c8 src_filter_6ch
-807996ac fn_807996ac
+807996ac src_process
 80799ac0 src_open
 80799bc0 audio_mixer_init
 80799c0c audio_mixer_exit

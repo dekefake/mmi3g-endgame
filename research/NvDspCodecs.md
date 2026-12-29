@@ -36,6 +36,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   address is uninitialized memory only defines its symbol.
 - `.text=_name` lists one function cut out of the whole-file compile, for a file with functions that do not match yet: its `|| nop 1`
   pads are those of the whole file, as long as everything before it has the right length. `dspmatch.py --whole` prints these lines.
+- `.gap=_name` gives the original size of a function that does not match yet: `tools/ticompile.py` replaces its body in the compiler's assembly by
+  a gap of that size, so everything after it keeps its place and pads and can be listed as `.text=`. The image takes the function itself
+  from the firmware file. Its draft stays in the source, because the compiler uses what it knows of a callee's registers in the callers; without a
+  draft an empty function will do. `dspmatch.py --whole` reads these lines, `--gap name=size` tries one.
 - `dspmatch.py` masks call targets and addresses: a wrong callee or variable shows only in the image build. A `.switch` table
   refers to offsets in its function, so it can be listed only with that function.
 - `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
@@ -111,14 +115,16 @@ Words that differ of the function's length, best draft:
 | `ac3dec_setup`, `ac3dec_process` | not tried; `ac3dec_create`, `_delete`, `_init` wait for the whole file |
 | `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
-| 0x807974c0 (linear converter), `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft. The converter's other functions wait for the whole file |
-| `mixer_mix_to_stereo` | registers and order of the level loads and alias checks. Its draft stays in `NvMixer_AudioUtils.c` at exactly the original length (one loop stores right before left): the file's other functions match only then |
+| `src_linear_process`, `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft |
+| `mixer_mix_to_stereo` | registers and order of the level loads and alias checks |
 | `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
 | `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
 | `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
 | `dts_read_header`, 0x807b9d4c (PCM output) | 70 of 658, 106 of 535 instructions: `mpysu` where the image has `mpyu`, register sides |
 | `dts_read_subframe`, `dts_read_samples`, 0x807b93c0 (synthesis), 0x807b98cc (tables) | structure close, registers and spills not |
 | `dts_dequantize` | one draft only. `dts_decode_frame` matches and waits for it and `dts_read_samples` |
+| `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
+| SBC encoder core (0x809a2c80-0x809a5590, `-o2 -mt -mh`) | `sbcenc_calculate_bits` 24 of 789 (`b17` and `b18` swapped) after 700 forms; analysis, matrix and packing in drafts or not written |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 

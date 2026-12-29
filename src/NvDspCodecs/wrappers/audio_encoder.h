@@ -27,10 +27,10 @@ typedef struct {
 typedef struct {
     int size;
     int extendedError;
-    int bytesConsumed;
     int bytesGenerated;
+    int bytesConsumed;
     int unknown_16;
-    int unknown_20;
+    int error;
 } IAUDENC_OutArgs;
 
 typedef struct {

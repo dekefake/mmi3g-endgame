@@ -261,7 +261,7 @@ extern int mixer_get_buffer(AudioChannel *channel, AudioBuffer **buffer);
 extern void mixer_clear_buffers(AudioChannel **channels, U32 count);
 extern void mixer_clear_all_but_first(AudioChannel **channels, U32 count);
 extern int encoder_disconnect(AudioChannel *channel);
-extern void fn_807996ac(void *input, U32 size, void *output, U32 *produced, SampleRateConverter *converter);
+extern void src_process(void *input, U32 size, void *output, U32 *produced, SampleRateConverter *converter);
 
 extern int av_audio_flush(Codec *codec);
 extern int av_video_flush(Codec *codec);
