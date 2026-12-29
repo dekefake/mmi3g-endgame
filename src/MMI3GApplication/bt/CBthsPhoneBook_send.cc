@@ -19,15 +19,15 @@ void CBthsPhoneBook::sendEntries()
         switch (m_activeFunction) {
         case 1:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRead(1, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookView(1, m_ctrl->m_request.m_userData);
             break;
         case 2:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookReadNext(1, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookWindow(1, m_ctrl->m_request.m_userData);
             break;
         case 3:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRemove(1, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookReadDetails(1, m_ctrl->m_request.m_userData);
             break;
         case 4:
             if (m_ctrl->m_access.api())
@@ -70,15 +70,15 @@ void CBthsPhoneBook::sendList(unsigned mode, const SABViewEntryList &entries, in
         switch (m_activeFunction) {
         case 1:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRead(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookView(result, m_ctrl->m_request.m_userData);
             break;
         case 2:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookReadNext(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookWindow(result, m_ctrl->m_request.m_userData);
             break;
         case 3:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRemove(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookReadDetails(result, m_ctrl->m_request.m_userData);
             break;
         case 4:
             if (m_ctrl->m_access.api())
@@ -117,15 +117,15 @@ void CBthsPhoneBook::sendList(unsigned mode, const SABViewEntryList &entries, in
         switch (m_activeFunction) {
         case 1:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRead(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookView(result, m_ctrl->m_request.m_userData);
             break;
         case 2:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookReadNext(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookWindow(result, m_ctrl->m_request.m_userData);
             break;
         case 3:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRemove(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookReadDetails(result, m_ctrl->m_request.m_userData);
             break;
         case 4:
             if (m_ctrl->m_access.api())
@@ -164,15 +164,15 @@ void CBthsPhoneBook::sendList(unsigned mode, const SABViewEntryList &entries, in
         switch (m_activeFunction) {
         case 1:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRead(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookView(result, m_ctrl->m_request.m_userData);
             break;
         case 2:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookReadNext(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookWindow(result, m_ctrl->m_request.m_userData);
             break;
         case 3:
             if (m_ctrl->m_access.api())
-                m_ctrl->m_access.api()->respAddressBookRemove(result, m_ctrl->m_request.m_userData);
+                m_ctrl->m_access.api()->respAddressBookReadDetails(result, m_ctrl->m_request.m_userData);
             break;
         case 4:
             if (m_ctrl->m_access.api())

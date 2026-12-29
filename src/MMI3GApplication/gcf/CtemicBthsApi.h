@@ -317,7 +317,7 @@ public:
     virtual int onReadOperatorList(int maxCount, CtemicGcfRef *ref);
     virtual int onGetStates(CtemicGcfRef *ref);
     virtual int onGetMissedCalls(int reset, CtemicGcfRef *ref);
-    virtual void slot31();
+    virtual int onGetSourceSelection(CtemicGcfRef *ref);
     virtual void slot32();
     virtual int onSWDLGetFile(CtemicGcfRef *ref);
     virtual int onSWDLReadFile(int size, CtemicGcfRef *ref);
@@ -510,7 +510,7 @@ public:
     virtual int respCLIR(int service, int mode, int result, CtemicGcfRef *ref) __asm__("FUN_08fc5168");
     virtual int eventCLIR(int state, int networkState) __asm__("FUN_08fbd63c");
     virtual int respPbkGetBooks(const int *books, int count, int result, CtemicGcfRef *ref) __asm__("FUN_08fc57a4");
-    virtual void slot106() __asm__("FUN_08fc59e0");
+    virtual int respPbkLock(int result, CtemicGcfRef *ref) __asm__("FUN_08fc59e0");
     virtual int respPbkIndentification(int book, int identifier, int editable, int result,
                                        CtemicGcfRef *ref) __asm__("FUN_08fc5b34");
     virtual void slot108() __asm__("FUN_08fbd65c");
@@ -550,19 +550,19 @@ public:
     virtual void slot137() __asm__("FUN_08fbd8da");
     virtual int reqAudio(int on, CtemicscpCallback *callback) __asm__("FUN_08fc9088");
     virtual int reqVersion(CtemicscpCallback *callback) __asm__("FUN_08fc9258");
-    virtual int respAddressBookRead(int result, CtemicGcfRef *ref) __asm__("FUN_08fc7c88");
+    virtual int respAddressBookView(int result, CtemicGcfRef *ref) __asm__("FUN_08fc7c88");
     virtual int respAddressBookView(int entryId, int hash, int book, CHBString firstName, CHBString lastName,
                                     int result, CtemicGcfRef *ref) __asm__("FUN_08fc7d20");
     virtual int respAddressBookView(int entryId, int book, CHBString info, int result,
                                     CtemicGcfRef *ref) __asm__("FUN_08fc7e94");
-    virtual int respAddressBookReadNext(int result, CtemicGcfRef *ref) __asm__("FUN_08fc80d8");
-    virtual int respAddressBookRemove(int result, CtemicGcfRef *ref) __asm__("FUN_08fc8238");
+    virtual int respAddressBookWindow(int result, CtemicGcfRef *ref) __asm__("FUN_08fc80d8");
+    virtual int respAddressBookReadDetails(int result, CtemicGcfRef *ref) __asm__("FUN_08fc8238");
     virtual int respAddressBookReadDetails(int id, int crc, int storage, CHBString firstName, CHBString lastName,
                                            int count, const CBthsStringList &numbers, const CBthsIntList &types,
                                            const SCategoryLists &categories, int result,
                                            CtemicGcfRef *ref) __asm__("FUN_08fcb564");
     virtual int respAddressBookSearchSpeller(const char *name, int result, CtemicGcfRef *ref) __asm__("FUN_08fc83e8");
-    virtual void slot147() __asm__("FUN_08fc85b0");
+    virtual int respAddressBookDeleteEntry(int result, CtemicGcfRef *ref) __asm__("FUN_08fc85b0");
     virtual int respAddressBookCreateEntry(int entry, int result, CtemicGcfRef *ref) __asm__("FUN_08fc8648");
     virtual int respAddressBookUpdateEntry(int result, CtemicGcfRef *ref) __asm__("FUN_08fc8720");
     virtual int respAddressBookGetProfiles(int result, CtemicGcfRef *ref) __asm__("FUN_08fc8b60");

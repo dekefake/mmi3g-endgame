@@ -26,7 +26,7 @@ void CBthsPhonebook24A::f0883852c()
     if (trace.isEnabled(64))
         trace.debug(msg0883852c, m_hmi->bthsId());
     if (m_hmi->m_access.api())
-        m_hmi->m_access.api()->respAddressBookRead(4, m_hmi->m_request.m_userData);
+        m_hmi->m_access.api()->respAddressBookView(4, m_hmi->m_request.m_userData);
     m_164 = 0;
     m_hmi->endRequest();
 }
@@ -37,7 +37,7 @@ void CBthsPhonebook24A::f088385e0()
     if (trace.isEnabled(64))
         trace.debug(msg088385e0, m_hmi->bthsId());
     if (m_hmi->m_access.api())
-        m_hmi->m_access.api()->respAddressBookReadNext(4, m_hmi->m_request.m_userData);
+        m_hmi->m_access.api()->respAddressBookWindow(4, m_hmi->m_request.m_userData);
     m_164 = 0;
     m_hmi->endRequest();
 }

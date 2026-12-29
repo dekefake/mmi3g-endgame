@@ -10,14 +10,20 @@ extern const CHBTraceInfo traceLevel2 __asm__("d_09d78f44");
 extern const CHBTraceInfo traceLevel4 __asm__("d_09d78f2c");
 extern const CHBTraceInfo traceLevel7 __asm__("d_09d78f08");
 extern const CHBTraceInfo traceLevel8 __asm__("d_09d78efc");
+extern const CHBTraceInfo traceLevel3 __asm__("d_09d78f38");
+extern const CHBTraceInfo traceDataLevel __asm__("d_09d78f20");
+extern const CHBTraceInfo traceLevel6 __asm__("d_09d78f14");
+extern const CHBTraceInfo tracePerformance __asm__("d_09d78ef0");
 extern const CHBTraceInfo traceMemory __asm__("d_09d78ee4");
 
 extern unsigned char outputLevel __asm__("d_09a5cbb9");
 extern unsigned char scopeMask __asm__("d_09a5cbba");
+extern unsigned char dataLevel __asm__("d_09a5cbbc");
 extern unsigned char eventMask __asm__("d_09a5cbbb");
 extern unsigned char performanceLevel __asm__("d_09a5cbbd");
 extern unsigned char isOutputLevelChanged __asm__("d_09a5cb79");
 extern unsigned char isScopeMaskChanged __asm__("d_09a5cb7a");
+extern unsigned char isDataLevelChanged __asm__("d_09a5cb7c");
 extern unsigned char isEventMaskChanged __asm__("d_09a5cb7b");
 extern unsigned char isPerformanceLevelChanged __asm__("d_09a5cb7d");
 
@@ -27,6 +33,10 @@ void updateLevel2() __asm__("FUN_08fd4e1c");
 void updateLevel4() __asm__("FUN_08fd4ebc");
 void updateLevel7() __asm__("FUN_08fd4fb0");
 void updateLevel8() __asm__("FUN_08fd5004");
+void updateLevel3() __asm__("FUN_08fd4e6c");
+void updateDataLevel() __asm__("FUN_08fd4f10");
+void updateLevel6() __asm__("FUN_08fd4f60");
+void updatePerformance() __asm__("FUN_08fd5058");
 void updateMemory() __asm__("FUN_08fd50a8");
 
 void updateTraceMode()
@@ -89,5 +99,41 @@ void updateMemory()
     if (trace.isEnabled(TRACE_LEVEL_INFO)) {
         performanceLevel = 2;
         isPerformanceLevelChanged = 2;
+    }
+}
+
+void updateLevel3()
+{
+    CHBTrace trace(&traceLevel3);
+    if (trace.isEnabled(TRACE_LEVEL_INFO)) {
+        scopeMask = 1;
+        isScopeMaskChanged = 1;
+    }
+}
+
+void updateDataLevel()
+{
+    CHBTrace trace(&traceDataLevel);
+    if (trace.isEnabled(TRACE_LEVEL_INFO)) {
+        dataLevel = 1;
+        isDataLevelChanged = 1;
+    }
+}
+
+void updateLevel6()
+{
+    CHBTrace trace(&traceLevel6);
+    if (trace.isEnabled(TRACE_LEVEL_INFO)) {
+        eventMask = 1;
+        isEventMaskChanged = 1;
+    }
+}
+
+void updatePerformance()
+{
+    CHBTrace trace(&tracePerformance);
+    if (trace.isEnabled(TRACE_LEVEL_INFO)) {
+        performanceLevel = 1;
+        isPerformanceLevelChanged = 1;
     }
 }
