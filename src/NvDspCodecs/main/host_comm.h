@@ -1,6 +1,7 @@
 #ifndef MAIN_HOST_COMM_H
 #define MAIN_HOST_COMM_H
 
+#include "debug_status.h"
 #include "host_queue.h"
 
 #define HOST_QUEUE_COUNT 4
@@ -31,6 +32,5 @@ typedef struct {
 extern HostCommArea host_comm;
 extern HostQueueMemory host_queue_memory[HOST_QUEUE_COUNT];
 extern unsigned char transfer_scheduler_status[];
-extern unsigned char codec_status[];
 
 #endif

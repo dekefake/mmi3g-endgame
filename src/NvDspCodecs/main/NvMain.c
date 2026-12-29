@@ -114,7 +114,7 @@ void host_comm_init(void)
     host_comm.queues[2].messages = host_queues[2].messages;
     host_comm.queues[3].messages = host_queues[3].messages;
     host_comm.magic = HOST_COMM_MAGIC;
-    host_comm.codec_status = codec_status;
+    host_comm.codec_status = &codec_status;
     nv_cache_wbinv((unsigned)&host_comm, sizeof(HostCommArea));
 }
 

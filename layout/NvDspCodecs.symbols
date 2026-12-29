@@ -408,6 +408,7 @@
 807d05c0 MCBSP_reset
 807d0760 aac_alg_alloc
 807d0aa0 _pproc_fge
+807d0c40 fn_807d0c40
 807d0de0 DAT_copy2d
 807d0f80 _CSL_init
 807d1120 mpeg2_alg_init
@@ -628,6 +629,7 @@
 8081c4f8 mcbsp_md_fxns
 8081cb34 var_8081cb34
 8081cb88 var_8081cb88
+8081cd48 var_8081cd48
 8081cd84 var_8081cd84
 8081cf84 mcasp_codec_md_fxns
 8081d2a8 var_8081d2a8
@@ -807,8 +809,10 @@
 809720e0 mp3dec_version
 80972598 mp3dec_codec_control
 809729e4 mp3dec_codec_process
+80977260 fn_80977260
 80978020 MEM_alloc
 809786c0 MEM_free
+80978c60 fn_80978c60
 80979180 KNL_saveIsrFrame
 80979230 KNL_switch
 80979720 KNL_check
@@ -818,6 +822,7 @@
 80979cf8 PRD_tick
 80979d24 PRD_start
 80979d88 PRD_stop
+80979ea0 fn_80979ea0
 8097a1a0 fn_8097a1a0
 8097a1cc fn_8097a1cc
 8097a56c ATM_setu
@@ -966,5 +971,6 @@
 809d8cb0 heap_video
 809d8cb4 heap_shared
 809d8cb8 heap_bitstream
+809d8d80 var_809d8d80
 809d8e50 audio_port_is_video
 809da6e0 vector_headroom
