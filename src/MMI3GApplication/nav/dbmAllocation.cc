@@ -122,7 +122,7 @@ char *allocateMemory(SMemoryBlock *block, int size, int wanted)
     }
     for (int attempt = 0; attempt <= 2; attempt++) {
         int free = 0;
-        if (__builtin_expect(attempt == 1 && wanted < 0, 0))
+        if (attempt == 1 && wanted < 0)
             continue;
         switch (attempt) {
         case 1:
@@ -140,7 +140,7 @@ char *allocateMemory(SMemoryBlock *block, int size, int wanted)
             if (next) {
                 int space = getFreeSpace(current);
                 free += space;
-                if (__builtin_expect(wanted > 0 && space >= wanted, 0))
+                if ((wanted > 0 && space >= wanted) != 0)
                     return insertBlockBehind(block, wanted, current);
                 if (space > best) {
                     best = space;
@@ -180,7 +180,7 @@ char *resizeBlock(SMemoryBlock *block, int minimum, int maximum)
         dumpMemoryBlock(reallocateFailedText, block);
         return 0;
     }
-    if (__builtin_expect(maximum > 0 && size > maximum, 0))
+    if ((maximum > 0 && size > maximum) != 0)
         size = maximum;
     block->m_size = size;
     block->m_state = MEMORY_CHANGED;

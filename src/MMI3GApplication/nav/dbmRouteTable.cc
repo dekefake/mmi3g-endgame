@@ -257,7 +257,7 @@ int getRouteVector(SRouteTable *table, int index, unsigned int *id, const char *
         navTrace(xacTraceChannel, ltGetVectorHandlePtrText, -1, 702);
         return -1;
     }
-    if (__builtin_expect(!id || !data || !size, 0)) {
+    if ((!id || !data || !size) != 0) {
         navTrace(xacTraceChannel, ltGetVectorTwidDataText, -1, 708);
         return -1;
     }
@@ -295,7 +295,7 @@ int getRouteChunk(SRouteTable *table, int index, short *chunk, short *layer)
         navTrace(xacTraceChannel, ltGetFeAndLayerText, -1, 774);
         return -1;
     }
-    if (__builtin_expect(!chunk || !layer, 0)) {
+    if ((!chunk || !layer) != 0) {
         navTrace(xacTraceChannel, ltGetFeAndLayerText2, -1, 780);
         return -1;
     }

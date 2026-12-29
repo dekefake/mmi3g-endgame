@@ -10,7 +10,7 @@ extern const char dbmAddEntryToTmcText[] __asm__("s_09885338");
 
 int getFirstTable(const STmcPriorityList *list, unsigned int *index, STmcTableRequest *request)
 {
-    if (__builtin_expect(!list || !index || !request, 0)) {
+    if ((!list || !index || !request) != 0) {
         navTrace(xacTraceChannel, dbmGetFirstTmcPrioText, -1, 48);
         return -1;
     }
@@ -23,7 +23,7 @@ int getFirstTable(const STmcPriorityList *list, unsigned int *index, STmcTableRe
 
 int getLastTable(const STmcPriorityList *list, unsigned int *index, STmcTableRequest *request)
 {
-    if (__builtin_expect(!list || !index || !request, 0)) {
+    if ((!list || !index || !request) != 0) {
         navTrace(xacTraceChannel, dbmGetLastTmcPrioText, -1, 77);
         return -1;
     }
@@ -36,7 +36,7 @@ int getLastTable(const STmcPriorityList *list, unsigned int *index, STmcTableReq
 
 int getNextTable(const STmcPriorityList *list, unsigned int *index, STmcTableRequest *request)
 {
-    if (__builtin_expect(!list || !index || !request, 0)) {
+    if ((!list || !index || !request) != 0) {
         navTrace(xacTraceChannel, dbmGetNextTmcPrioText, -1, 109);
         return -1;
     }
@@ -51,7 +51,7 @@ int getNextTable(const STmcPriorityList *list, unsigned int *index, STmcTableReq
 
 int getPreviousTable(const STmcPriorityList *list, unsigned int *index, STmcTableRequest *request)
 {
-    if (__builtin_expect(!list || !index || !request, 0)) {
+    if ((!list || !index || !request) != 0) {
         navTrace(xacTraceChannel, dbmGetReverseNextTmcText, -1, 139);
         return -1;
     }
@@ -88,7 +88,7 @@ int hasTable(const STmcPriorityList *list, int country, int table, int parts)
 
 int dbmJobAdd(STmcPriorityList *list, const STmcTableRequest *request)
 {
-    if (__builtin_expect(!list || !request, 0)) {
+    if ((!list || !request) != 0) {
         navTrace(xacTraceChannel, dbmAddEntryToTmcText, -1, 343);
         return -1;
     }

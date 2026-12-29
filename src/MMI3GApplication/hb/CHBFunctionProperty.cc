@@ -56,14 +56,16 @@ int CHBFunctionProperty::canCreateSTATUSMessage()
 int CHBFunctionProperty::checkStatusValid()
 {
     int result = 1;
+    bool isInvalid = false;
     for (int i = 0; i < m_statusParams.count(); i++) {
         if (!m_statusParams.at(i)->isValid()) {
             result = 0;
-            goto done;
+            isInvalid = true;
+            break;
         }
     }
-    m_196 = 1;
-done:
+    if (!isInvalid)
+        m_196 = 1;
     return result;
 }
 

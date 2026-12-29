@@ -35,7 +35,7 @@ int initChunkList(SChunkList *list, int count, const short *chunks)
         XAC_TRACE(tooMuchFesInFelistText, -1, 143, count);
         count = MAX_CHUNKS;
     }
-    if (__builtin_expect(!list || !chunks, 0)) {
+    if ((!list || !chunks) != 0) {
         navTrace(xacTraceChannel, dbmFeListInitWithText, -1, 148);
         return -1;
     }
@@ -90,7 +90,7 @@ int isChunkListed(const SChunkList *list, short chunk)
 int hasSameChunks(const SChunkList *first, const SChunkList *second)
 {
     SListIndex i;
-    if (__builtin_expect(!first || !second, 0))
+    if ((!first || !second) != 0)
         return -1;
     if (first->m_count != second->m_count)
         return 0;

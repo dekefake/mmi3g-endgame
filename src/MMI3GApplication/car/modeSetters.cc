@@ -70,7 +70,8 @@ void applyModeLevel(SModeOwner *self, const int &mode)
     int level;
     switch (mode) {
     case 0:
-        goto done;
+        level = 0;
+        break;
     case 4:
         level = 1;
         break;
@@ -104,9 +105,10 @@ void applyModeLevel(SModeOwner *self, const int &mode)
     default:
         return;
     }
-    setModeLevel(resolveTarget(self->handle), level);
-    commitTarget(resolveTarget(self->handle), 0, 1);
-done:;
+    if (level != 0) {
+        setModeLevel(resolveTarget(self->handle), level);
+        commitTarget(resolveTarget(self->handle), 0, 1);
+    }
 }
 
 void applyModeC(SModeOwner *self, const int &mode)

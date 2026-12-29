@@ -6,25 +6,28 @@ int CLwtBlockTable::add(int block)
     const unsigned short hash = getHash(block);
     int result = 0;
     short index = m_hashes[hash];
+    bool isFound = false;
     while (index != -1) {
         SBlock &entry = m_blocks[index];
         if (entry.m_id == block) {
             entry.m_flags |= 1;
             result = 1;
-            goto done;
+            isFound = true;
+            break;
         }
         index = entry.m_next;
     }
-    if (m_amount < BlockAmount) {
-        SBlock &entry = m_blocks[m_amount];
-        entry.m_id = block;
-        entry.m_flags = 1;
-        m_collisions += m_hashes[hash] != -1;
-        entry.m_next = m_hashes[hash];
-        m_hashes[hash] = m_amount;
-        m_amount++;
-        result = 1;
+    if (!isFound) {
+        if (m_amount < BlockAmount) {
+            SBlock &entry = m_blocks[m_amount];
+            entry.m_id = block;
+            entry.m_flags = 1;
+            m_collisions += m_hashes[hash] != -1;
+            entry.m_next = m_hashes[hash];
+            m_hashes[hash] = m_amount;
+            m_amount++;
+            result = 1;
+        }
     }
-done:
     return result;
 }

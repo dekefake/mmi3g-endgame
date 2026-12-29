@@ -204,7 +204,7 @@ int getLoadedSize(int chunk, short layer, int parts)
     int size;
     if (xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYER_BLOCK && xacChunks[chunk].m_records[XAC_STREET].m_part == layer)
         size = getPartSize(parts, PART_STREETS, &xacChunks[chunk].m_records[XAC_STREET]);
-    else if (__builtin_expect(xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYERS_BLOCK && layer == 1, 0))
+    else if ((xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYERS_BLOCK && layer == 1) != 0)
         size = getPartSize(parts, PART_STREETS, &xacChunks[chunk].m_records[XAC_STREET]);
     else
         size = getPartSize(parts, PART_STREETS, 0);
@@ -239,7 +239,7 @@ int unloadChunkParts(int chunk, short layer, int parts)
     }
     if (xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYER_BLOCK && xacChunks[chunk].m_records[XAC_STREET].m_part == layer)
         unloadRecord(&parts, PART_STREETS, &xacChunks[chunk].m_records[XAC_STREET], chunk, layer);
-    else if (__builtin_expect(xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYERS_BLOCK && layer == 1, 0))
+    else if ((xacChunks[chunk].m_records[XAC_STREET].m_kind == LAYERS_BLOCK && layer == 1) != 0)
         unloadRecord(&parts, PART_STREETS, &xacChunks[chunk].m_records[XAC_STREET], chunk, layer);
     else
         unloadRecord(&parts, PART_STREETS, 0, chunk, layer);

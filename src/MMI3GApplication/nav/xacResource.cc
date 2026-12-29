@@ -84,7 +84,7 @@ int compareXacKeys(const void *first, const void *second)
 {
     unsigned short left = 0;
     unsigned short right;
-    if (__builtin_expect(!first || !second, 0)) {
+    if ((!first || !second) != 0) {
         left = 0;
         right = 1;
         navTrace(xacTraceChannel, nrcpCompareArg1Arg2PtrText, -1, 501);
@@ -149,13 +149,13 @@ int readXacText(const SXacResource *resource, unsigned short key, char *buffer, 
     int length = getXacTextLength(entry);
     if (length < 0)
         return length;
-    if (__builtin_expect(!resource || !buffer, 0)) {
+    if ((!resource || !buffer) != 0) {
         navTrace(xacTraceChannel, nrcpGetStringInternBlkText, -1, 1052);
         return -1;
     }
     const char *text = resource->m_entries + getXacOffset(entry->m_offset);
     int copied;
-    if (__builtin_expect(!first || !second, 0)) {
+    if ((!first || !second) != 0) {
         if (length > (short)size)
             length = (short)size;
         strncpy(buffer, text, length);
@@ -199,7 +199,7 @@ int readXacName(const char *data, char *name, unsigned int size)
 {
     unsigned short depth;
     SXacResource resource;
-    if (__builtin_expect(!name || size <= 1, 0))
+    if ((!name || size <= 1) != 0)
         return -1;
     lockXacResource(&nameLock);
     depth = 1;

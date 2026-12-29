@@ -163,21 +163,20 @@ int passManeuvers(CRGMultipleManeuverCalc *const self, int index)
         deleteManeuver(self, 1);
         while (isManeuverActive(maneuver) && !isLastManeuver(maneuver) && index >= maneuver->m_endIndex)
             deleteManeuver(self, 1);
-        goto done;
-    }
-    if (!isWaiting(maneuver))
-        return 1;
-    {
-        while (index > maneuver->m_index) {
-            maneuver->m_length -= segmentLength(self->m_route, maneuver->m_index);
-            maneuver->m_index++;
+    } else {
+        if (!isWaiting(maneuver))
+            return 1;
+        {
+            while (index > maneuver->m_index) {
+                maneuver->m_length -= segmentLength(self->m_route, maneuver->m_index);
+                maneuver->m_index++;
+            }
+            if (maneuver->m_passed < maneuver->m_index)
+                maneuver->m_passed = maneuver->m_index;
+            if (maneuver->m_passed > maneuver->m_endIndex || maneuver->m_length <= 0)
+                maneuver->m_state = 0;
         }
-        if (maneuver->m_passed < maneuver->m_index)
-            maneuver->m_passed = maneuver->m_index;
-        if (maneuver->m_passed > maneuver->m_endIndex || maneuver->m_length <= 0)
-            maneuver->m_state = 0;
     }
-done:
     return 1;
 }
 

@@ -44,7 +44,8 @@ int formatXacText(const char *text, char *buffer, unsigned int size, unsigned sh
 {
     short indexes[LETTERS];
     SXacTerm terms[MAX_TERMS];
-    if (__builtin_expect(!variables || !text, 0) || !buffer) {
+    const bool isMissing = !variables || !text;
+    if (isMissing || !buffer) {
         navTrace(xacTraceChannel, getVarStringVariablesTxtText, -1, NULL_LINE);
         return -1;
     }

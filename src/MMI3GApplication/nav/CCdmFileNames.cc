@@ -21,14 +21,14 @@ void CCdmDatabaseFiles::setIniFile(const char *iniFile)
 
 const char *CCdmDatabaseFiles::getName(long index)
 {
-    if (__builtin_expect(!m_count || index < 0, 0) || m_count <= index)
+    if (((!m_count || index < 0) != 0) || m_count <= index)
         return 0;
     return m_files[index].m_name;
 }
 
 int CCdmDatabaseFiles::getSize(long index)
 {
-    if (__builtin_expect(!m_count || index < 0, 0) || m_count <= index)
+    if (((!m_count || index < 0) != 0) || m_count <= index)
         return -1;
     return m_files[index].m_size;
 }

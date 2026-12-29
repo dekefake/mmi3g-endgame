@@ -127,7 +127,7 @@ int releaseUnusedGroups(unsigned int flags, int group)
 
 const SXacChunk *getChunk(short chunk)
 {
-    if (__builtin_expect(!isXacLoaded || chunk < 0, 0) || xacHeader->m_chunkCount <= chunk)
+    if (((!isXacLoaded || chunk < 0) != 0) || xacHeader->m_chunkCount <= chunk)
         return 0;
     return &xacChunks[chunk];
 }

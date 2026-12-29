@@ -47,7 +47,7 @@ void setFallbackLevel(SFallbackRoute *route, int chunk, char level)
     if (!route)
         return;
     SMemoryBlock *block = route->m_block;
-    if (__builtin_expect(block && chunk >= 0, 1) && chunk < block->m_size)
+    if (((block && chunk >= 0) != 0) && chunk < block->m_size)
 {
         char *data = block->m_data;
         data[chunk] = level;

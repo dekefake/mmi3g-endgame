@@ -363,7 +363,7 @@ static inline int searchLinear(SCdmDriver *driver, SCdmDirectoryIterator *iterat
     const SCdmNavDbFile *entries = (const SCdmNavDbFile *)(getNavDbHeader(entry->m_index)
         + getNavDbFilesOffset(entry->m_index));
     const SCdmNavDbFile *current = entries + position;
-    while (__builtin_expect(position >= 0 && position < count, 1)) {
+    while ((position >= 0 && position < count) != 0) {
         char text[24];
         getNavDbFileText(current, text, sizeof(text));
         if (isCdmDebugEnabled)

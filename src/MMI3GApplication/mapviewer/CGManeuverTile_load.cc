@@ -202,7 +202,7 @@ int CGManeuverTile::load(CGArrayReader &reader, const CGManeuver *maneuvers, uns
         case Header: {
             reader.readUnsigned();
             const int kind = reader.readUnsignedShort();
-            if (__builtin_expect(kind != 0 && kind != 9, 0))
+            if ((kind != 0 && kind != 9) != 0)
                 isValid = 0;
             chunks = reader.readUnsignedShort() + 1;
             m_48 = reader.readInt();

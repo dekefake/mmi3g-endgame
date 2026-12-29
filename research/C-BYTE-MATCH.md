@@ -16862,3 +16862,8 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **A pinned pointer and a `do`/`while` over a list**: `for (int i = 0; i < m_list.count() && !found; i++)` with a list class and an inline `count()`. Reading `m_list.m_count` directly gives another base register.
 - **A pinned base register with an offset**: a getter that returns a reference, or a temporary bound to `const int &` when the types differ. An index pinned to be computed first is a table counted from 1 (`names[value - 1]`).
 - **A pin on r4 to r7 that nothing seems to use**: an argument of a call or trace is missing.
+- **`if (a) goto X; if (b) { X:` where `x == 4 || x == 6` gets folded into a range test**: the tests are calls of an inline predicate (`sub->isState(4) || sub->isState(6)`, `isNull(p) | isNull(q)`), whose results are not folded.
+- **A callee-saved register that is saved but never used**: a `bool` loop flag, `while (!isEnd) { if (size) ...; else isEnd = true; }`. The jumps are threaded past the flag, its register stays in the prologue
+  (`systemconfig/CTracePersistence.cc`).
+- **Nested tests whose failures all reach one shared tail**: `bool isDone = false;`, set at the end of the innermost block, and `if (!isDone) { ... }` after it (`media/CMedParkedC.cc`, `media/CMed9Trace2.cc`).
+- **`default` work shared by nested switches**: `break` everywhere and one `if (result) { ... }` on the status after the outer switch (`nav/convertPosition.cc`).

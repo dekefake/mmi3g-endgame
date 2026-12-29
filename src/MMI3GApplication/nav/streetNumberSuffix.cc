@@ -14,17 +14,20 @@ const char *streetNumber(const char *name, short length)
     short position = 9;
     numberSuffix[position] = 0;
     short i = length - 1;
+    bool isFound = false;
     while (i >= 0) {
         if (isEither((unsigned char)(name[i] - 'A') <= 25, (unsigned char)(name[i] - 'a') <= 25))
             numberSuffix[--position] = name[i];
-        if (name[i] >= '0' && name[i] <= '9')
-            goto found;
+        if (name[i] >= '0' && name[i] <= '9') {
+            isFound = true;
+            break;
+        }
         if (!position)
             break;
         i--;
     }
-    return 0;
-found:
+    if (!isFound)
+        return 0;
     if (!numberSuffix[position])
         return 0;
     return &numberSuffix[position];

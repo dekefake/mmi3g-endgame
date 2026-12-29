@@ -62,7 +62,7 @@ int CNavCriteriaList::pack(char *buffer, unsigned int size) const
 CNavParameterView *CNavCriteriaList::add(unsigned int size)
 {
     CNavParameterView view;
-    if (__builtin_expect(m_views.isEmpty(), 0))
+    if (m_views.isEmpty())
         view.init(m_data, size);
     else
         view.init(m_views.getLast()->getEnd(), size);

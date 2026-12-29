@@ -45,11 +45,10 @@ int S090e9efc::f(P090e9efc *p)
         p->get0(&m.m_8);
         if (lockStatus(&lock090e9efc) != -1)
             return 0;
-        goto ok;
+    } else {
+        trace.error(msg090e9efc, name(), v);
+        return 0;
     }
-    trace.error(msg090e9efc, name(), v);
-    return 0;
-ok:
     m.send();
     return 1;
 }

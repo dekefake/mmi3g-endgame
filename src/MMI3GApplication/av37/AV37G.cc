@@ -25,21 +25,25 @@ int f086022c8(char *self, CHBString *key)
         t.debug(fmt1_086022c8, key->c_str(), key->length());
     key->truncate(40);
     int i = 0;
+    bool isFound = false;
     do {
         s = *at086022c8(self + 0x128, i);
         s.truncate(40);
         unsigned n = (unsigned)s.length() >= (unsigned)key->length() ? s.length() : key->length();
         if (t.isEnabled(64))
             t.debug(fmt2_086022c8, s.c_str(), n, i);
-        if (!cmp086022c8(s.c_str(), key->c_str(), n))
-            goto found;
+        if (!cmp086022c8(s.c_str(), key->c_str(), n)) {
+            isFound = true;
+            break;
+        }
         i++;
     } while (i <= 9);
-    if (t.isEnabled(64))
-        t.debug(fmt3_086022c8, key->c_str());
-    shift086022c8(self + 0x128, 9, 9);
-    put086022c8(self + 0x128, 0, 1, key);
-found:
+    if (!isFound) {
+        if (t.isEnabled(64))
+            t.debug(fmt3_086022c8, key->c_str());
+        shift086022c8(self + 0x128, 9, 9);
+        put086022c8(self + 0x128, 0, 1, key);
+    }
     (*(Fn086022c8 *)(*(char **)self + 28))(self, self + 0x128);
     unlock086022c8(self + 0x118);
     return 1;

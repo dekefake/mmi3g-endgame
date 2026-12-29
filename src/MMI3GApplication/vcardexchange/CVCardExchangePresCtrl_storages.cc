@@ -66,7 +66,7 @@ void CVCardExchangePresCtrl::onMcdRuleListUpdate(const CMcdRuleList &rules, cons
                 m_usbPath = emptyString;
             }
         }
-        if (__builtin_expect(isActive(sdCardLeftState()) != isPresent(sdCardLeft), 0)) {
+        if (isActive(sdCardLeftState()) != isPresent(sdCardLeft)) {
             if (sdCardLeft > -1) {
                 CSPHVCardExchangeStub::setSdCardLeftState(2);
                 const CHBString &mountPath = rules[sdCardLeft].m_mountPath;
@@ -84,7 +84,7 @@ void CVCardExchangePresCtrl::onMcdRuleListUpdate(const CMcdRuleList &rules, cons
                 m_sdCardLeftPath = emptyString;
             }
         }
-        if (__builtin_expect(isActive(sdCardRightState()) != isPresent(sdCardRight), 0)) {
+        if (isActive(sdCardRightState()) != isPresent(sdCardRight)) {
             if (sdCardRight > -1) {
                 CSPHVCardExchangeStub::setSdCardRightState(2);
                 const CHBString &mountPath = rules[sdCardRight].m_mountPath;

@@ -102,14 +102,17 @@ int formatWayName(const SNameLanguages *languages, char *text, int size, unsigne
         }
     }
     if (separator) {
+        bool isSame = false;
         const char *first = text;
         const char *second = part;
         for (;;) {
             char left = *first++;
             char right = *second++;
             if (!left) {
-                if (!right)
-                    goto done;
+                if (!right) {
+                    isSame = true;
+                    break;
+                }
                 if (right == ' ') {
                     memmove(text, part, strlen(part) + 1);
                     return 0;
@@ -124,7 +127,7 @@ int formatWayName(const SNameLanguages *languages, char *text, int size, unsigne
             if (right != left)
                 break;
         }
-        if (separator) {
+        if (!isSame && separator) {
             char *end = text + strlen(text);
             char character;
             while ((character = *separator)) {
@@ -133,6 +136,5 @@ int formatWayName(const SNameLanguages *languages, char *text, int size, unsigne
             }
         }
     }
-done:
     return 0;
 }

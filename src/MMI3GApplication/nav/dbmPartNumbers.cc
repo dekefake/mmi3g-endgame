@@ -81,7 +81,7 @@ int selectPartNumber(int chunk)
     int count;
     int number = 0;
     navTrace(navInfo, selectDbPartNumberForText, getChunkName(chunk), chunk);
-    if (__builtin_expect(!isXacLoaded || chunk < 0, 0) || xacHeader->m_chunkCount <= chunk) {
+    if (((!isXacLoaded || chunk < 0) != 0) || xacHeader->m_chunkCount <= chunk) {
         navTrace(xacTraceChannel, dbPartNumberErrorInText, -1, 143);
         return 0;
     }

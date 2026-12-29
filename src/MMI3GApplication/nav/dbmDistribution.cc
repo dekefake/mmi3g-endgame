@@ -135,7 +135,7 @@ inline int isUsed(const SMemoryBlock *block)
 int isOverviewLoaded(const SMemoryBlock *blocks, const SMemoryBlock *source, int size)
 {
     int count = 0;
-    if (__builtin_expect(!blocks || !source, 0)) {
+    if ((!blocks || !source) != 0) {
         navTrace(navWarning, dbmIsGlobalChunkLoadedText, blocks, source);
         return 0;
     }
@@ -175,7 +175,8 @@ SMemoryBlock *getBorderTable(int index)
 {
     SMemoryBlock *table = 0;
     SMemoryBlock *tables = getBorderTables();
-    if (__builtin_expect(tables && index >= 0, 1) && index < MAX_TABLES)
+    const bool isUsable = tables && index >= 0;
+    if (isUsable && index < MAX_TABLES)
         table = &tables[index];
     return table;
 }
@@ -193,7 +194,8 @@ SMemoryBlock *getPositionTable(int index)
 {
     SMemoryBlock *table = 0;
     SMemoryBlock *tables = getPositionTables();
-    if (__builtin_expect(tables && index >= 0, 1) && index < MAX_TABLES)
+    const bool isUsable = tables && index >= 0;
+    if (isUsable && index < MAX_TABLES)
         table = &tables[index];
     return table;
 }
@@ -211,7 +213,8 @@ SMemoryBlock *getLocationTable(int index)
 {
     SMemoryBlock *table = 0;
     SMemoryBlock *tables = getLocationTables();
-    if (__builtin_expect(tables && index >= 0, 1) && index < MAX_TABLES)
+    const bool isUsable = tables && index >= 0;
+    if (isUsable && index < MAX_TABLES)
         table = &tables[index];
     return table;
 }
@@ -640,7 +643,7 @@ int startDistribution(SDistribution *distribution, int parts, short group, short
     distribution->m_group = group;
     distribution->m_parts = parts;
     distribution->m_isProtected = isChunkProtected(chunk);
-    if (chunk >= 0 && __builtin_expect(chunk < xacHeader->m_chunkCount && layer > 0, 0) && layer <= 4)
+    if (chunk >= 0 && ((chunk < xacHeader->m_chunkCount) & (layer > 0)) && layer <= 4)
         distribution->m_range = &xacChunks[chunk].m_ranges[layer];
     if (group >= 0 && group < MAX_GROUPS)
         distribution->m_places = &xacHeader->m_places[group];

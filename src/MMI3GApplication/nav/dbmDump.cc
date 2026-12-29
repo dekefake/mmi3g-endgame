@@ -87,7 +87,7 @@ void writeDump(int kind, int value)
         writeDumpText(dBDText);
         dumpColumn = 0;
     }
-    if (isDumpPending && !__builtin_expect(!hasNext && kind != 2, 1)) {
+    if (isDumpPending && !((!hasNext && kind != 2) != 0)) {
         if (dumpValue >= 1 && dumpValue <= 6) {
             writeDumpText(emptyText, (char)(dumpValue + 39));
             dumpColumn++;
@@ -106,7 +106,7 @@ void writeDump(int kind, int value)
                 dumpValue /= 80;
                 count++;
             } while (dumpValue);
-            if (__builtin_expect(hasNext && count <= 2, 0) && next == 1) {
+            if (hasNext && count <= 2 && next == 1) {
                 text[0] = count + 37;
                 isDumpPending = 0;
             } else {

@@ -238,7 +238,7 @@ int executeDatabaseJob()
                 position = navJob.m_start;
                 chunk = navJob.m_chunk;
                 copyChunkList(&list, &navJob.m_chunks);
-                if (__builtin_expect(chunk != -1 && isForced >= 0, 1)) {
+                if ((chunk != -1 && isForced >= 0) != 0) {
                     initChunkList(&list);
                     chunk = findChunksOfPosition(position, &list, isForced);
                 }

@@ -104,7 +104,7 @@ int loadSecondLayer(int type, int chunk)
     if (type)
         kind = 'V';
     int result = -1;
-    if (!(__builtin_expect(!isXacLoaded || chunk < 0, 0) || xacHeader->m_chunkCount <= chunk))
+    if (!(((!isXacLoaded || chunk < 0) != 0) || xacHeader->m_chunkCount <= chunk))
         result = 0;
     if (result) {
         XAC_TRACE(loadLayer2FeNemText, result, 487, chunk);
@@ -117,7 +117,7 @@ int loadSecondLayer(int type, int chunk)
     neighbours = 0;
     navTrace(navInfo, loadLayer2GroupFromText, type == 0 ? bLKText : type == 1 ? l1VText : errText, chunk);
     do {
-        if (__builtin_expect(!isXacLoaded || chunk < 0, 0))
+        if ((!isXacLoaded || chunk < 0) != 0)
             error = -1;
         if (xacHeader->m_chunkCount <= chunk)
             error = -2;
