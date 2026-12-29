@@ -878,7 +878,7 @@
 809284e0 b4 src/NvDspCodecs/h264/output_rows.c .text 4.32 -o2 -ml3 -mt -mi10
 809288e0 94 src/NvDspCodecs/h264/nal.c .text=_h264bp_parse_aud 4.32 -o2 -ml3 -mt -mi10
 80928974 8 src/NvDspCodecs/h264/nal.c .text=_h264bp_nal_stub 4.32 -o2 -ml3 -mt -mi10
-8092897c aa8 src/NvDspCodecs/h264/nal.c .gap=_h264bp_parse_sps 4.32 -o2 -ml3 -mt -mi10
+8092897c aa8 src/NvDspCodecs/h264/nal.c .text=_h264bp_parse_sps 4.32 -o2 -ml3 -mt -mi10
 80929424 8 src/NvDspCodecs/h264/nal.c .text=_h264bp_parse_sps_extension 4.32 -o2 -ml3 -mt -mi10
 8092942c 4b4 src/NvDspCodecs/h264/nal.c .gap=_h264bp_parse_pps 4.32 -o2 -ml3 -mt -mi10
 809298e0 38 src/NvDspCodecs/h264/nal.c .text=_h264bp_finish_reference_marking 4.32 -o2 -ml3 -mt -mi10

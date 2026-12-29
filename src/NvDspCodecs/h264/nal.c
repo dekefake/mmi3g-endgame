@@ -84,7 +84,7 @@ int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet
     h264bp_read_bit(bits);
     h264bp_read_bits(bits, 4);
     level_idc = h264bp_read_bits(bits, 8);
-    if (profile_idc != 66 && constraint_set0_flag != 1)
+    if (!(profile_idc == 66 || constraint_set0_flag == 1))
         SPS_ERROR(ERROR_UNSUPPORTED_FEATURE);
 
     position = bits->position;
@@ -108,12 +108,12 @@ int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet
         SPS_ERROR(ERROR_POC_TYPE);
     sps->num_ref_frames_in_pic_order_cnt_cycle = 1;
     if (sps->pic_order_cnt_type == 0) {
-        int log2_max_lsb = (unsigned char)NEXT_UE() + 4;
+        unsigned char log2_max_lsb_minus4 = NEXT_UE();
 
-        sps->log2_max_pic_order_cnt_lsb = log2_max_lsb;
-        if ((unsigned char)log2_max_lsb > 16)
+        sps->log2_max_pic_order_cnt_lsb = log2_max_lsb_minus4 + 4;
+        if (sps->log2_max_pic_order_cnt_lsb > 16)
             SPS_ERROR(ERROR_INVALID_PARAMETER_SET);
-        sps->max_pic_order_cnt_lsb = 1 << log2_max_lsb;
+        sps->max_pic_order_cnt_lsb = 1 << (log2_max_lsb_minus4 + 4);
     } else if (sps->pic_order_cnt_type == 1) {
         sps->delta_pic_order_always_zero_flag = h264bp_read_bit(bits);
         position = bits->position;
