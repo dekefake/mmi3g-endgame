@@ -163,9 +163,9 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, then the sample loop has `n` in `a7` where the image has `a3`; 700 forms of the loop tried |
-| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 2,900 forms tried |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and about 60 of 125: the image addresses from PCM element 2 but loads 0 to 3 in order; 1,000 forms tried for 4 bands. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
+| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, only the last loop differs. All its operations are right, but the image pulls the `else` that stores 0 into the delay slots of the branch. Alone the loop compiles that way, in the whole function in no form tried. Three-argument `_extu` gives the image's mask and second byte |
+| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 6,700 forms tried, the last 3,800 without any gain: it needs another structure |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and 59 of 125: the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
