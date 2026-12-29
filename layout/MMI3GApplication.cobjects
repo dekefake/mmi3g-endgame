@@ -86,7 +86,6 @@ split src/MMI3GApplication/hydra/CGHydraHelpers.cc
 split src/MMI3GApplication/nav/coordinateDistanceX.cc
 split src/MMI3GApplication/lwt/lwtLitHelpers.cc
 split src/MMI3GApplication/isdb/CISLitCheck.cc
-split src/MMI3GApplication/leaf/os/oslift_nosib.c
 split src/MMI3GApplication/leaf/os/oslift_nosib_nofp.c
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase_message.cc
@@ -21247,6 +21246,7 @@ split src/MMI3GApplication/dvd/CGDriveTray_retract.cc
 split src/MMI3GApplication/browser/CBrowserFontAndFileHelpers.cc
 split src/MMI3GApplication/dtcp/CDtcpPropertyNotifiers.cc
 split src/MMI3GApplication/dtcp/CGDTCPDSPComm_transferSeed.cc
+split src/MMI3GApplication/dtcp/CGDTCPDebugRequest_send.cc
 split src/MMI3GApplication/nav/TStaticStringOps.cc
 split src/MMI3GApplication/nav/CNavStaticArrayOps.cc
 split src/MMI3GApplication/nav/CNavVoicePhraseTables.cc
@@ -21552,6 +21552,7 @@ split src/MMI3GApplication/mapviewer/CGMapRotator_create.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleImageInitializer_outline.cc
 split src/MMI3GApplication/mapviewer/CGOpenGLEntry_assign.cc
 split src/MMI3GApplication/mapviewer/CGTextureAreaList_waste.cc
+split src/MMI3GApplication/mapviewer/CGMapObjectList_copy.cc
 split src/MMI3GApplication/media/CMediaFieldAccessors.cc
 split src/MMI3GApplication/mme/CMmeFieldAccessors.cc
 split src/MMI3GApplication/mme/mmeValueRecords.cc
@@ -21660,6 +21661,9 @@ split src/MMI3GApplication/nav/mostPageActions.cc
 split src/MMI3GApplication/nav/mostRouteActions.cc
 split src/MMI3GApplication/nav/navSmallQueries.cc
 split src/MMI3GApplication/nav/sensorValues.cc
+split src/MMI3GApplication/nav/CGNavDevLICheckLastSM_ctor.cc
+split src/MMI3GApplication/nav/formatBlockValue.cc
+split src/MMI3GApplication/nav/isStreetReady.cc
 split src/MMI3GApplication/ndr/CNdrFieldAccessors.cc
 split src/MMI3GApplication/persistence/CPersistenceFieldAccessors.cc
 split src/MMI3GApplication/persistence/persistenceValueRecords.cc
