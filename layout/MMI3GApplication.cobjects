@@ -21526,3 +21526,9 @@ split src/MMI3GApplication/netfront/style_records.c
 split src/MMI3GApplication/netfront/transfer_objects.c
 split src/MMI3GApplication/netfront/transfer_records.c
 split src/MMI3GApplication/netfront/view_objects.c
+split src/MMI3GApplication/netfront/widget_objects.c
+split src/MMI3GApplication/netfront/widget_records.c
+split src/MMI3GApplication/netfront/window_objects.c
+split src/MMI3GApplication/netfront/xml_objects.c
+split src/MMI3GApplication/netfront/xml_records.c
+split src/MMI3GApplication/netfront/xml_state.c
