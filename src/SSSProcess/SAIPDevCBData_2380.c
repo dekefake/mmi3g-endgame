@@ -1,20 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/starrec.h"
 
-int internStarRec_PAL_free();
-int FUN_08100e08();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
-void FUN_08100e08_v() __asm__("FUN_08100e08");
+void StarRecRules_FreeSlots(struct StarRecRule *rules, int index) __asm__("FUN_08100e50");
 
-void SAIPDevCBData_2380(int a0, int a1) __asm__("FUN_08100e50");
-
-void SAIPDevCBData_2380(int a0, int a1)
+void StarRecRules_FreeSlots(struct StarRecRule *rules, int index)
 {
-    int t2;
-    t2 = ((a1 * 28) + a0);
-    if (F(((a1 * 28) + a0), 20, int) == 0)
+    if (rules[index].slots == 0)
         return;
-    FUN_08100e08_v(a0);
-    FUN_08049454_v(F(t2, 20, int));
-    F(t2, 20, int) = 0;
+    StarRecRules_ReleaseSlots(rules, index);
+    internStarRec_PAL_free(rules[index].slots);
+    rules[index].slots = 0;
 }

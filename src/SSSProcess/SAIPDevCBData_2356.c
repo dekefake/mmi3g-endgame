@@ -1,20 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/starrec.h"
+#include "starrec/starrecfile.h"
 
-extern struct StarRecFile *StarRecFile_slots[64];
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void StarRecFile_Close(int slot) __asm__("FUN_080ffd28");
 
-void SAIPDevCBData_2356(int a0) __asm__("FUN_080ffd28");
-
-void SAIPDevCBData_2356(int a0)
+void StarRecFile_Close(int slot)
 {
-    int t1;
-    t1 = F(((a0 << 2) + (int)StarRecFile_slots), 0, int);
-    if (F(((a0 << 2) + (int)StarRecFile_slots), 0, int) != 0) {
-        FUN_08049454_v(F(t1, 8, int));
-        F(F(((a0 << 2) + (int)StarRecFile_slots), 0, int), 8, int) = 0;
+    if (StarRecFile_slots[slot] != 0) {
+        internStarRec_PAL_free(StarRecFile_slots[slot]->buf);
+        StarRecFile_slots[slot]->buf = 0;
     }
-    FUN_08049454_v(F(((a0 << 2) + (int)StarRecFile_slots), 0, int));
-    F(((a0 << 2) + (int)StarRecFile_slots), 0, int) = 0;
+    internStarRec_PAL_free(StarRecFile_slots[slot]);
+    StarRecFile_slots[slot] = 0;
 }

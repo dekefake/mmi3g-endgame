@@ -1,24 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/starrecfile.h"
 
-extern struct StarRecFile *StarRecFile_slots[64];
-int SAIPDevCBData_2357(int a0, int a1) __asm__("FUN_080ffd68");
+int StarRecFile_Check(int slot, int open) __asm__("FUN_080ffd68");
 
-int SAIPDevCBData_2357(int a0, int a1)
+int StarRecFile_Check(int slot, int open)
 {
-    int t3;
-    if (!(a0 >= 0)) {
-        t3 = 5;
-        return t3;
-    }
-    if (a0 > 63) {
-        t3 = 5;
-        return t3;
-    }
-    if (a1 != 0 && F(((int)StarRecFile_slots + (a0 << 2)), 0, int) == 0) {
-        t3 = 5;
-        return t3;
-    }
-    t3 = 0;
-    return t3;
+    if (slot < 0)
+        return 5;
+    if (slot > 63)
+        return 5;
+    if (open != 0 && StarRecFile_slots[slot] == 0)
+        return 5;
+    return 0;
 }

@@ -1,33 +1,18 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int GCFStruct_GetString();
-int GCFStruct_GetIdentifier();
-int FUN_0809ae5c();
+int SaipEventLists_RemoveElem(struct SaipEventLists *lists, struct GCFStruct *gcf) __asm__("FUN_0809b368");
 
-int SAIPSrc_1277(int a0, int a1) __asm__("FUN_0809b368");
-
-int SAIPSrc_1277(int a0, int a1)
+int SaipEventLists_RemoveElem(struct SaipEventLists *lists, struct GCFStruct *gcf)
 {
-    int fr[2];
-    int t3, t4, t7, t8;
-    F((int)fr, 4, int) = 0;
-    F((int)fr, 0, int) = 0;
-    if (a0 == 0 || a1 == 0) {
-        t8 = 3;
-        return t8;
-    }
-    t3 = GCFStruct_GetIdentifier(a1, (int)"event_trigger", (int)fr);
-    if (t3 != 0) {
-        t8 = 3;
-        return t8;
-    }
-    t4 = GCFStruct_GetString(a1, (int)"evnt_dest_addr", ((int)fr + 4));
-    if (t4 != 0) {
-        t8 = 3;
-        return t8;
-    }
-    t7 = FUN_0809ae5c(a0, F((int)fr, 0, int), F((int)fr, 4, int));
-    t8 = t7;
-    return t8;
+    const char *dest = 0;
+    const char *trigger = 0;
+
+    if (lists == 0 || gcf == 0)
+        return 3;
+    if (GCFStruct_GetIdentifier(gcf, "event_trigger", &trigger) != 0)
+        return 3;
+    if (GCFStruct_GetString(gcf, "evnt_dest_addr", &dest) != 0)
+        return 3;
+    return SaipEventLists_Remove(lists, trigger, dest);
 }

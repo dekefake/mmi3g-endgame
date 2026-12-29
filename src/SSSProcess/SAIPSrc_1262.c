@@ -1,17 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int SAIPSrc_1262(int a0, int a1) __asm__("FUN_0809ab12");
+int SAIPSrc_SetF8(struct SAIPSrcData *src, int value) __asm__("FUN_0809ab12");
 
-int SAIPSrc_1262(int a0, int a1)
+int SAIPSrc_SetF8(struct SAIPSrcData *src, int value)
 {
-    int t1;
-    t1 = 1;
-    if (a0 == 0)
-        t1 = 4;
-    else if (a1 <= 0)
-        t1 = 4;
+    int ret = 1;
+
+    if (src == 0)
+        ret = 4;
+    else if (value <= 0)
+        ret = 4;
     else
-        F(a0, 8, int) = a1;
-    return t1;
+        src->f8 = value;
+    return ret;
 }

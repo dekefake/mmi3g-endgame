@@ -1,14 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int internStarRec_PAL_free();
+void internStarRec_PAL_free(void *p);
 
-void Prompt_764(int a0) __asm__("FUN_0806d7a0");
+void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 
-void Prompt_764(int a0)
+void SS_FreePath(char *path)
 {
-    if (a0 == 0)
+    if (path == 0)
         return;
-    internStarRec_PAL_free();
-    return;
+    internStarRec_PAL_free(path);
 }

@@ -1,22 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "prompter/prompter.h"
 
-int CDispatcher_SendError2Router();
-int FUN_08053e3c();
+int prompterSendPrompterMessage(struct PromptInst *inst, int id) __asm__("FUN_08053e3c");
 
-void Prompt_696(int a0) __asm__("FUN_08061bfc");
+void playerFinished_CB(struct PromptInst *inst) __asm__("FUN_08061bfc");
 
-void Prompt_696(int a0)
+void playerFinished_CB(struct PromptInst *inst)
 {
-    int t2;
-    if (a0 == 0)
+    if (inst == 0 || inst->cdispatcher == 0)
         return;
-    if (F(a0, 0, int) == 0)
-        return;
-    t2 = FUN_08053e3c(a0, 1);
-    if (t2 == 1)
-        return;
-    CDispatcher_SendError2Router(F(a0, 0, int), (int)
-        "prompt: playerFinished_CB(), prompterSendPrompterMessage() failed");
-    return;
+    if (prompterSendPrompterMessage(inst, 1) != 1)
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerFinished_CB(), prompterSendPrompterMessage() failed");
 }

@@ -1,43 +1,30 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int StarRec_PAL_SemaSignal();
-int FUN_0809466c();
+void cbRefPacketPlayed(struct Saip *saip) __asm__("FUN_080950c0");
 
-void SAIP_1179(int a0) __asm__("FUN_080950c0");
-
-void SAIP_1179(int a0)
+void cbRefPacketPlayed(struct Saip *saip)
 {
-    int t2, t3;
-    if (a0 == 0)
+    if (saip == 0)
         return;
-    if (F(a0, 88, int) != 1)
+    if (saip->f88[0] != 1)
         return;
-    t2 = F(a0, 84, int);
-    if (F(a0, 84, int) == 0)
+    if (saip->sema84 == 0)
         return;
-    t3 = StarRec_PAL_SemaSignal(t2);
-    if (t3 == 0)
-        return;
-    FUN_0809466c(a0, (int)"cbRefPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
-    return;
+    if (StarRec_PAL_SemaSignal(saip->sema84) != 0)
+        SAIP_SendError(saip, "cbRefPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
 }
 
-void SAIP_1180(int a0) __asm__("FUN_0809510c");
+void cbAudioPacketPlayed(struct Saip *saip) __asm__("FUN_0809510c");
 
-void SAIP_1180(int a0)
+void cbAudioPacketPlayed(struct Saip *saip)
 {
-    int t2, t3;
-    if (a0 == 0)
+    if (saip == 0)
         return;
-    if (F(a0, 88, int) != 1)
+    if (saip->f88[0] != 1)
         return;
-    t2 = F(a0, 80, int);
-    if (F(a0, 80, int) == 0)
+    if (saip->sema80 == 0)
         return;
-    t3 = StarRec_PAL_SemaSignal(t2);
-    if (t3 == 0)
-        return;
-    FUN_0809466c(a0, (int)"cbAudioPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
-    return;
+    if (StarRec_PAL_SemaSignal(saip->sema80) != 0)
+        SAIP_SendError(saip, "cbAudioPacketPlayed(): StarRec_PAL_SemaSignal() failed.");
 }

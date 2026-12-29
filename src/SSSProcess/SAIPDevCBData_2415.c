@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "srec/srec.h"
 
-void SAIPDevCBData_2415(int a0, int a1) __asm__("FUN_08104204");
+void SrecLexicon_SetF84(struct SrecLexicon *lexicon, int value) __asm__("FUN_08104204");
 
-void SAIPDevCBData_2415(int a0, int a1)
+void SrecLexicon_SetF84(struct SrecLexicon *lexicon, int value)
 {
-    F(a0, 84, int) = a1;
+    lexicon->f84[0] = value;
 }
