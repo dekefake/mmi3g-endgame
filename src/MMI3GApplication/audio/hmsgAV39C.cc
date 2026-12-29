@@ -178,7 +178,7 @@ void S39C::f0910a584(unsigned p)
         m->put(n);
         if (lockStatus(&lock39C) != -1)
             goto fail;
-        for (register int i __asm__("r11") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             m->putp((int *)at0806c590(list, i));
             if (lockStatus(&lock39C) != -1)
                 goto fail;

@@ -202,7 +202,7 @@ void S38A::f(unsigned p)
         char *y = sub().m_y + 124;
         int t = *(int *)(y + 48);
         char *list = y - 4;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock38A) != -1)
             goto fail;

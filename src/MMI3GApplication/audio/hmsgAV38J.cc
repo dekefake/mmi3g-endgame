@@ -241,7 +241,7 @@ void S38J::f090f66f4(unsigned p)
         int k = 204;
         int t = *(int *)(y0 + k);
         char *list = y0 + 116;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock38J) != -1)
             goto fail;

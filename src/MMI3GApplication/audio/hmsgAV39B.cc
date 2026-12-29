@@ -111,7 +111,7 @@ void S39B::f090cfb80(unsigned p)
         m->put(n);
         if (lockStatus(&lock39B) != -1)
             goto fail;
-        for (register int i __asm__("r11") = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             h090ceb94char(m, at0877793c(list, i));
             if (lockStatus(&lock39B) != -1)
                 goto fail;

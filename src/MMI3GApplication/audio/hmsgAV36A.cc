@@ -209,18 +209,16 @@ extern const char msgA090ca150[] __asm__("s_099acebc");
 extern const char msgB090ca150[] __asm__("s_099acef8");
 extern const char msgC090ca150[] __asm__("s_099acf30");
 
-void S36A::f5(unsigned p0)
+void S36A::f5(unsigned p)
 {
-    register unsigned p __asm__("r10") = p0;
-    S36A *self = this;
     CHBTrace trace(&trace090ca150);
-    Sub *sbp = &self->sub();
+    Sub *sbp = &sub();
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(951, file090ca150);
     char *vt = *(char **)this;
-    int v = (*(Vf *)(vt + 72))(self, p);
-    M36A *m = new M36A(56, self->op0(), 0, 0, counter(), v);
+    int v = (*(Vf *)(vt + 72))(this, p);
+    M36A *m = new M36A(56, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(960, file090ca150);
     if (p == 0xc0000000) {
@@ -238,10 +236,10 @@ void S36A::f5(unsigned p0)
             if (lockStatus(&lock36A) != -1)
                 goto fail;
         }
-        m->put(self->conv(t));
+        m->put(conv(t));
         if (lockStatus(&lock36A) != -1)
             goto fail;
-        trace.info(msgA090ca150, self->name(), 1, self->conv(t));
+        trace.info(msgA090ca150, name(), 1, conv(t));
         goto ok;
     } else if (p == 0xc0000001) {
         int two = 2;
@@ -259,19 +257,19 @@ void S36A::f5(unsigned p0)
             if (lockStatus(&lock36A) != -1)
                 goto fail;
         }
-        m->put(self->conv(t));
+        m->put(conv(t));
         if (lockStatus(&lock36A) != -1)
             goto fail;
-        trace.info(msgB090ca150, self->name(), 2, self->conv(t));
+        trace.info(msgB090ca150, name(), 2, conv(t));
         goto ok;
     } else {
-        trace.error(msgC090ca150, self->name(), p);
+        trace.error(msgC090ca150, name(), p);
         goto done;
     }
 ok:
     if (!m)
         hbAssertFailed(1029, file090ca150);
-    if (!self->send(m))
+    if (!send(m))
         hbAssertFailed(1031, file090ca150);
     return;
 fail:
@@ -342,7 +340,7 @@ void S36A::f6(unsigned p)
         char *y = sb.m_y + 64;
         int t = *(int *)(y + 60);
         char *list = y + 40;
-        register int n __asm__("r10") = *(int *)list;
+        int n = *(int *)list;
         m->put(n);
         if (lockStatus(&lock36A) != -1)
             goto fail;
