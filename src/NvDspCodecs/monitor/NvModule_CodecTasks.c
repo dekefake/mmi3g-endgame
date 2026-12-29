@@ -204,22 +204,26 @@ void codec_fetch_bitstream(Codec *codec, int wanted)
             type = codec->packet_type;
             left = codec->packet_left;
         }
-        size = left > wanted - total ? wanted - total : left;
+        size = wanted - total < left ? wanted - total : left;
 
         if (type == PACKET_DATA) {
-            if (codec->has_size_events == 1 && (codec->packet_left == 0 || codec->out_of_size_events == 1)) {
-                if (!QUE_empty(codec->free_size_events)) {
-                    size_event = QUE_get(codec->free_size_events);
-                    size_event->size = left;
-                    QUE_put(codec->size_events, size_event);
-                    codec->out_of_size_events = 0;
-                } else {
-                    codec->out_of_size_events = 1;
-                    codec->packet_left = left;
-                    break;
+            if (codec->has_size_events == 1) {
+                if (codec->packet_left == 0 || codec->out_of_size_events == 1) {
+                    if (!QUE_empty(codec->free_size_events)) {
+                        size_event = QUE_get(codec->free_size_events);
+                        size_event->size = left;
+                        QUE_put(codec->size_events, size_event);
+                        codec->out_of_size_events = 0;
+                    } else {
+                        codec->out_of_size_events = 1;
+                        codec->packet_left = left;
+                        break;
+                    }
                 }
             }
             transfer_channel_read(codec->channel, codec->read + codec->bytes_left, size);
+            if (size == 0) {
+            }
             total += size;
             if (codec->packet_left == 0)
                 md5_init(&codec->md5);

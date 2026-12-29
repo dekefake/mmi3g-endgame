@@ -33,6 +33,7 @@
 80783cdc 24c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_start
 80783f28 50 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_stop
 80784040 d28 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_decoder_task
+80784d68 81c src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_fetch_bitstream
 80785584 6c src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_fn_80785584
 807855f0 114 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_stream_reset
 80785704 120 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_decoder_flush
