@@ -5,6 +5,7 @@
 
 enum {
     TS_OK = 0,
+    TS_ERROR = 1,
     TS_TIMEOUT = 4
 };
 
@@ -13,6 +14,12 @@ extern int ts_semaphore_pend(SEM_Obj *pSem, unsigned timeout);
 extern int ts_semaphore_post(SEM_Obj *pSem);
 extern unsigned ts_interrupts_disable(void);
 extern void ts_interrupts_restore(unsigned state);
+
+extern Ptr ts_mem_alloc(unsigned segment, unsigned size, unsigned align);
+extern void ts_mem_free(unsigned segment, Ptr address, unsigned size);
+extern void ts_memcpy(const void *from, void *to, unsigned size);
+extern void ts_cache_inv(void *address, unsigned size);
+extern void ts_cache_wbinv(void *address, unsigned size);
 
 extern unsigned ts_time_get(void);
 extern unsigned ts_time_elapsed(unsigned start);
