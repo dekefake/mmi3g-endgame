@@ -18,8 +18,8 @@ HEnt *hash_find(HTab *h0, const char *s);
 
 HEnt *hash_find(HTab *h0, const char *s)
 {
-    register HTab *h __asm__("r10") = h0;
-    register unsigned int idx __asm__("r9");
+    HTab *h = h0;
+    unsigned int idx;
     register unsigned int step __asm__("r11");
     HEnt *e;
     unsigned char st;
@@ -33,7 +33,7 @@ HEnt *hash_find(HTab *h0, const char *s)
         step = hash_string((const unsigned char *)s, h->b) + 1;
         do {
             register unsigned int t __asm__("r7") = idx + step;
-            register unsigned int n __asm__("r3") = h->n;
+            unsigned int n = h->n;
             idx = t;
             idx -= t / n * n;
             e = &h->tab[idx];

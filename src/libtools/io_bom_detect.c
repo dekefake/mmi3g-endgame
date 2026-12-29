@@ -38,14 +38,14 @@ unsigned int io_bom_detect(IoD *h, int flag);
 
 unsigned int io_bom_detect(IoD *h0, int flag)
 {
-    register IoD *h __asm__("r8") = h0;
-    register unsigned int rc __asm__("r10") = 1;
+    IoD *h = h0;
+    unsigned int rc = 1;
     char buf[4];
     int got;
     int extra = 0;
     int k;
     register int e __asm__("r2");
-    register int z __asm__("r1");
+    int z;
     int save;
     IoBuf *b;
 

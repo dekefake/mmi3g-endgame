@@ -2,9 +2,9 @@ int utf8_put(unsigned int c, char **p, int *avail);
 
 int utf8_put(unsigned int c, char **p, int *avail)
 {
-    register int shift __asm__("r3") = 0;
+    int shift = 0;
     unsigned int lead = 0;
-    register int rc __asm__("r8") = 0;
+    int rc = 0;
     register unsigned int mask __asm__("r9") = 0xff;
     int start;
 
