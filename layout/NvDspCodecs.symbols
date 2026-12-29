@@ -1,3 +1,4 @@
 # address name
 0001ec00 interrupt_vectors
+804815cc trc_mask
 807d9c60 clamped_norm

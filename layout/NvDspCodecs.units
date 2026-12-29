@@ -1,4 +1,10 @@
 # address size source flags
+0001e980 200 src/NvDspCodecs/bios/sys_trace_buf.c
+0001f484 80 src/NvDspCodecs/bios/sts_objects.c
+0001f614 30 src/NvDspCodecs/bios/log_objects.c
+80481550 34 src/NvDspCodecs/bios/gbl_fill_table.c
+80481584 32 src/NvDspCodecs/bios/bios_args.c
+804815c8 c src/NvDspCodecs/bios/trc_data.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c
