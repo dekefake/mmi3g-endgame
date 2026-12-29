@@ -20752,3 +20752,16 @@ split src/MMI3GApplication/sms/CSmsPresCntrlActionHandler_methods.cc
 split src/MMI3GApplication/nav/CGNavDevEtcAndAfaMethods.cc
 split src/MMI3GApplication/nav/CGSNavDialogueDtorExtra.cc
 split src/MMI3GApplication/mme/CMmeAndNavCleanDestructors.cc
+split src/MMI3GApplication/hb/CHBMapValueAt.cc
+split src/MMI3GApplication/nav/CGNavAppPersistentStreams.cc
+split src/MMI3GApplication/audio/CAudioPersistencyMapper_ctor.cc
+split src/MMI3GApplication/media/CMediaKeyReleasedOps.cc
+split src/MMI3GApplication/hb/CHBServiceEventOps.cc
+split src/MMI3GApplication/car/COnOffOwnerLifecycle.cc
+split src/MMI3GApplication/fuf/CPerformanceCheckObject.cc
+split src/MMI3GApplication/nav/CGNavDevMachineLifecycle.cc
+split src/MMI3GApplication/swdl/CSwdlReadersAndLifecycle.cc
+split src/MMI3GApplication/nav/CNavSpeechAndTripCtors.cc
+split src/MMI3GApplication/fuf/CFufObjectLifecycle.cc
+split src/MMI3GApplication/hb/CMiscCleanLifecycles.cc
+split src/MMI3GApplication/hb/CHBChainedPairStreams.cc
