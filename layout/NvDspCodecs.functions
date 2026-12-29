@@ -33,11 +33,18 @@
 807c59d4 98 src/NvDspCodecs/drivers/board.c .text:_video_port1_pins_init
 807c5a6c 134 src/NvDspCodecs/drivers/board.c .text:_mcasp0_clock_present
 807c5ba0 134 src/NvDspCodecs/drivers/board.c .text:_video_port1_clock_present
+807c5e20 60 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_idle
+807c5f4c e8 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_write_word_start
+807c6034 34 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_read_word_finish
+807c6068 1ec src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_start
+807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
+807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
 807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
 807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
 807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
+8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const

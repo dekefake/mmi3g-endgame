@@ -79,6 +79,8 @@
 80795de8 transfer_scheduler_channel_delete
 80796478 transfer_scheduler_channel_set_callback
 807965e0 transfer_scheduler_channel_find
+807967b4 fn_807967b4
+8079682c fn_8079682c
 8079694c transfer_scheduler_run
 80797258 transfer_scheduler_update_status
 80797c18 src_create
@@ -286,6 +288,10 @@
 807c38c8 nv_cache_wbinv
 807c3ab0 nv_caches_enable
 807c3b5c host_interrupt_init
+807c3d6c fn_807c3d6c
+807c3dec fn_807c3dec
+807c3e24 fn_807c3e24
+807c3e5c fn_807c3e5c
 807c3f54 pci_interrupt_dispatcher
 807c4060 host_comm_init
 807c4344 edma_interrupt
@@ -309,8 +315,10 @@
 807c5ba0 video_port1_clock_present
 807c5cd4 board_select_audio_port
 807c5d6c board_init
+807c5e20 pci_transfer_idle
 807c5e80 pci_read_word_start
 807c5f4c pci_write_word_start
+807c6034 pci_read_word_finish
 807c6068 pci_transfer_start
 807c6254 pci_transfer_finish
 807c6348 pci_transfer_hook_interrupts
@@ -573,6 +581,7 @@
 807d9680 PCI_dspIntReqClear
 807d96c0 aac_alg_control
 807d9720 _negll
+807d9760 fn_807d9760
 807d97a0 mp3_alg_control
 807d97e0 fn_807d97e0
 807d9840 MCBSP_getXmtEventId
