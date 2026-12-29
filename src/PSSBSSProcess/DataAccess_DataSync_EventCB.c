@@ -45,7 +45,7 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m) __asm__("FUN_080b85a4
 
 void dsCallback(struct DSEvent *evt, struct DataAccess *m)
 {
-    register int ret __asm__("r10") = 0;
+    int ret = 0;
     const char *str = "DA_RESULT_OK";
     char buf[100];
     unsigned int code;
@@ -62,7 +62,6 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
                 code = evt->code;
             else
                 code = 200;
-            ret = 1;
             StarRec_PAL_sprintf(buf, "dsCallback(), handle event: type=[%02d] StatusCode=[%d]", evt->type, code);
             CDispatcher_SendInfo2Router(m->owner, buf);
             str = "DA_RESULT_NOT_SUPPORTED";
@@ -83,6 +82,7 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
                 ret = 1;
                 break;
             case 1:
+                ret = 1;
                 break;
             case 2:
                 str = "DA_RESULT_ABORTED";
@@ -105,5 +105,4 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
         m->sync->pendingReq = 0;
         m->sync->pendingArg = 0;
     }
-    __asm__ ("" : : "r"(ret));
 }
