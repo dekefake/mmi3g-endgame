@@ -11,6 +11,9 @@
 #include "conn.h"
 #include "mc_log.h"
 
+typedef struct { uint32_t v; } __attribute__((packed)) un32_t;
+#define U_VOL(p) (((const volatile un32_t *)(p))->v)
+
 typedef struct announce {
     int type;
     char name[32];
@@ -57,6 +60,57 @@ int udp_fail(mc_config_t *config, conn_socket_t *sock, const char *text)
     sock->flags |= 0x40;
     config->overrun |= 0x40;
     return -1;
+}
+
+int udp_send(conn_socket_t *sock, struct sockaddr_in *address, const char *text, int size)
+{
+    addr_trace_t *t = addr_traces;
+    int ret = -1;
+    int sent = 0;
+    struct sockaddr_in *to;
+
+    if (sock != NULL && sock->fd >= 0) {
+        if (address != NULL) {
+            to = sockaddr_inet((struct sockaddr *)address);
+            if (mc_verbosity > 0 && (mc_scope & 0x40000)) {
+                const void *p_ = &to->sin_addr.s_addr;
+                uint32_t d0, d1, d2, d3, d4, d5, d6, d7;
+                __asm__ ("" : "=r" (d0), "=r" (d1), "=r" (d2), "=r" (d3), "=r" (d4), "=r" (d5), "=r" (d6), "=r" (d7) : "r" (ntohl), "r" (p_));
+                __asm__ ("" : "+r" (to) : "r" (d0), "r" (d1), "r" (d2), "r" (d3), "r" (d4), "r" (d5), "r" (d6));
+                uint32_t _a1 = U_VOL(p_);
+                __asm__ ("" : "+r" (to) : "r" (d7));
+                mc_print(0x40000, "udp: sending to %d.%d.%d.%d, port %d, fd %d\n", ntohl(_a1) >> 24,
+                         (ntohl(U_VOL(p_)) & 0xff0000) >> 16, (ntohl(U_VOL(p_)) & 0xff00) >> 8,
+                         ntohl(U_VOL(p_)) & 0xff, ntohs(to->sin_port), sock->fd);
+            }
+            ret = sendto(sock->fd, text, size, 0, (struct sockaddr *)to, sizeof(*to));
+            if (ret < 0)
+                mc_print(0, "udp: %s\n", strerror(errno));
+        } else if (sock->priv != NULL) {
+            to = sockaddr_inet(sock->priv);
+            for (; t != NULL; t = t->next) {
+                MC_DEBUG(1, 0x40000, "udp: checking %s, flags %08x, nmask %08x\n", t->name, t->flags, t->dest);
+                if ((t->flags & 7) == 3) {
+                    to->sin_addr.s_addr = ~t->dest | t->addr;
+                    MC_DEBUG(0, 0x40000, "udp: sending to %d.%d.%d.%d, port %d\n", ntohl(U_VOL(&to->sin_addr.s_addr)) >> 24,
+                             (ntohl(U_VOL(&to->sin_addr.s_addr)) & 0xff0000) >> 16,
+                             (ntohl(U_VOL(&to->sin_addr.s_addr)) & 0xff00) >> 8, ntohl(U_VOL(&to->sin_addr.s_addr)) & 0xff,
+                             ntohs(to->sin_port));
+                    ret = sendto(sock->fd, text, size, 0, (struct sockaddr *)to, sizeof(*to));
+                    if (ret < 0)
+                        mc_print(0, "udp: %s\n", strerror(errno));
+                    else
+                        sent++;
+                }
+            }
+            if (sent > 0)
+                ret = sent;
+        } else {
+            mc_print(0, "udp: socket was not properly initialised\n");
+            return -1;
+        }
+    }
+    return ret;
 }
 
 int udp_activate(mc_config_t *config, conn_socket_t *sock)

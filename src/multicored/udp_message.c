@@ -24,49 +24,6 @@ int udp_send(conn_socket_t *sock, struct sockaddr_in *address, const char *text,
 int udp_fail(mc_config_t *config, conn_socket_t *sock, const char *text) __asm__("FUN_08058c00");
 int udp_receive(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_08058f40");
 
-int udp_send(conn_socket_t *sock, struct sockaddr_in *address, const char *text, int size)
-{
-    addr_trace_t *t = addr_traces;
-    int ret = -1;
-    int sent = 0;
-    struct sockaddr_in *to;
-
-    if (sock != NULL && sock->fd >= 0) {
-        if (address != NULL) {
-            to = sockaddr_inet((struct sockaddr *)address);
-            MC_DEBUG(0, 0x40000, "udp: sending to %d.%d.%d.%d, port %d, fd %d\n", ntohl(to->sin_addr.s_addr) >> 24,
-                     (ntohl(to->sin_addr.s_addr) & 0xff0000) >> 16, (ntohl(to->sin_addr.s_addr) & 0xff00) >> 8,
-                     ntohl(to->sin_addr.s_addr) & 0xff, ntohs(to->sin_port), sock->fd);
-            ret = sendto(sock->fd, text, size, 0, (struct sockaddr *)to, sizeof(*to));
-            if (ret < 0)
-                mc_print(0, "udp: %s\n", strerror(errno));
-        } else if (sock->priv != NULL) {
-            to = sockaddr_inet(sock->priv);
-            for (; t != NULL; t = t->next) {
-                MC_DEBUG(1, 0x40000, "udp: checking %s, flags %08x, nmask %08x\n", t->name, t->flags, t->dest);
-                if ((t->flags & 7) == 3) {
-                    to->sin_addr.s_addr = ~t->dest | t->addr;
-                    MC_DEBUG(0, 0x40000, "udp: sending to %d.%d.%d.%d, port %d\n", ntohl(to->sin_addr.s_addr) >> 24,
-                             (ntohl(to->sin_addr.s_addr) & 0xff0000) >> 16,
-                             (ntohl(to->sin_addr.s_addr) & 0xff00) >> 8, ntohl(to->sin_addr.s_addr) & 0xff,
-                             ntohs(to->sin_port));
-                    ret = sendto(sock->fd, text, size, 0, (struct sockaddr *)to, sizeof(*to));
-                    if (ret < 0)
-                        mc_print(0, "udp: %s\n", strerror(errno));
-                    else
-                        sent++;
-                }
-            }
-            if (sent > 0)
-                ret = sent;
-        } else {
-            mc_print(0, "udp: socket was not properly initialised\n");
-            return -1;
-        }
-    }
-    return ret;
-}
-
 int udp_receive(mc_config_t *config, conn_socket_t *sock)
 {
     char text[0x200];
