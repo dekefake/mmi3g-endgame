@@ -1,32 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-struct SMostByteRange;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_byteRange=0x084fd494 _GLOBAL__I_byteRange=0x084fd478 _Z41__static_initialization_and_destruction_0ii=0x084fd3b8 _ZN17CHBParaNumberInfoC1Ehh=0x0809c160 _ZN17CHBParaNumberInfoD1Ev=0x0809c4cc byteRange=0x09cdef80 byteRange2=0x09cdef70 byteRange3=0x09cdef60 byteRange4=0x09cdef50 */
+#include "CHBParaNumberInfo.h"
 
-void initRange(SMostByteRange *range, int min, int max) __asm__("FUN_0809c160");
-void destroyRange(void *range) __asm__("FUN_0809c4cc");
-
-extern SMostByteRange sByteRange1 __asm__("d_09cdef80");
-extern SMostByteRange sByteRange2 __asm__("d_09cdef70");
-extern SMostByteRange sByteRange3 __asm__("d_09cdef60");
-extern SMostByteRange sByteRange4 __asm__("d_09cdef50");
-
-void initializeAudioSourceRanges(int initialize, int priority) __asm__("FUN_084fd3b8");
-
-void initializeAudioSourceRanges(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange1, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange2, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange3, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange4, 0, 2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange1);
-}
+CHBParaNumberInfo byteRange((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange2((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange3((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange4((unsigned char)0, (unsigned char)2);

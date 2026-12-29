@@ -1,228 +1,75 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_initTrace=0x08fa0394 _GLOBAL__I_initTrace=0x08fa0378 _Z41__static_initialization_and_destruction_0ii=0x08f9fd60 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CHBStringD1Ev=0x08077774 cleanupTrace=0x09d77914 continueJobTrace=0x09d778c0 diagParserTrace=0x09d77a10 emptyString=0x09d778b0 executeTrace=0x09d778cc getIOCMemTypeTrace=0x09d778d8 initTrace=0x09d77a40 notifySWDLPreprocessingIOCFinishedTrace=0x09d778e4 pauseJobTrace=0x09d778b4 processEventTrace=0x09d77a34 processIPCMessageTrace=0x09d77a28 readyForCDTrace=0x09d7795c sendActivateModuleTrace=0x09d77980 sendECUResetTrace=0x09d7798c sendKWPStringTrace=0x09d77a1c sendReadDownloadStatusTrace=0x09d779ec sendRequestDownloadTrace=0x09d779bc sendRequestOurDCXIdTrace=0x09d779e0 sendRequestOurDeviceNameTrace=0x09d779c8 sendRequestOurHWZGSTrace=0x09d779d4 sendResponseToActivateNewModuleTrace=0x09d77944 sendResponseToCheckPartNumberTrace=0x09d77908 sendResponseToCheckRoutineTrace=0x09d77950 sendResponseToGetDiscInfoTrace=0x09d77920 sendResponseToInitDownloadFromDiscTrace=0x09d7792c sendResponseToWriteFingerprintTrace=0x09d77938 sendStartProgrammingSessionTrace=0x09d779f8 sendTransferDataTrace=0x09d779a4 sendTransferExitTrace=0x09d77998 sendWriteDownloadStatusTrace=0x09d77974 sendWriteFingerprintTrace=0x09d77968 startEraseTrace=0x09d779b0 startIOCDownloadTrace=0x09d778f0 startIOCPreprocessTrace=0x09d778fc writeDataTrace=0x09d77a04 */
+#include "CHBTraceInfo.h"
 #include "CHBString.h"
-#include "CHBTrace.h"
 
-inline void *operator new(unsigned, void *place) throw()
-{
-    return place;
-}
+extern const char initTraceName[] __asm__("s_09949210");
+extern const char processEventTraceName[] __asm__("s_0994923c");
+extern const char processIPCMessageTraceName[] __asm__("s_09949270");
+extern const char sendKWPStringTraceName[] __asm__("s_099492ac");
+extern const char diagParserTraceName[] __asm__("s_099492e4");
+extern const char writeDataTraceName[] __asm__("s_09949318");
+extern const char sendStartProgrammingSessionTraceName[] __asm__("s_0994934c");
+extern const char sendReadDownloadStatusTraceName[] __asm__("s_09949390");
+extern const char sendRequestOurDCXIdTraceName[] __asm__("s_099493d0");
+extern const char sendRequestOurHWZGSTraceName[] __asm__("s_0994940c");
+extern const char sendRequestOurDeviceNameTraceName[] __asm__("s_09949448");
+extern const char sendRequestDownloadTraceName[] __asm__("s_09949488");
+extern const char startEraseTraceName[] __asm__("s_099494c4");
+extern const char sendTransferDataTraceName[] __asm__("s_099494f8");
+extern const char sendTransferExitTraceName[] __asm__("s_09949530");
+extern const char sendECUResetTraceName[] __asm__("s_09949568");
+extern const char sendActivateModuleTraceName[] __asm__("s_0994959c");
+extern const char sendWriteDownloadStatusTraceName[] __asm__("s_099495d8");
+extern const char sendWriteFingerprintTraceName[] __asm__("s_09949618");
+extern const char readyForCDTraceName[] __asm__("s_09949654");
+extern const char sendResponseToCheckRoutineTraceName[] __asm__("s_09949688");
+extern const char sendResponseToActivateNewModuleTraceName[] __asm__("s_099496cc");
+extern const char sendResponseToWriteFingerprintTraceName[] __asm__("s_09949714");
+extern const char sendResponseToInitDownloadFromDiscTraceName[] __asm__("s_0994975c");
+extern const char sendResponseToGetDiscInfoTraceName[] __asm__("s_099497a8");
+extern const char cleanupTraceName[] __asm__("s_099497ec");
+extern const char sendResponseToCheckPartNumberTraceName[] __asm__("s_0994981c");
+extern const char startIOCPreprocessTraceName[] __asm__("s_09949864");
+extern const char startIOCDownloadTraceName[] __asm__("s_099498a0");
+extern const char notifySWDLPreprocessingIOCFinishedTraceName[] __asm__("s_099498d8");
+extern const char getIOCMemTypeTraceName[] __asm__("s_09949924");
+extern const char executeTraceName[] __asm__("s_0994995c");
+extern const char continueJobTraceName[] __asm__("s_0994998c");
+extern const char pauseJobTraceName[] __asm__("s_099499c0");
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void destroyString(CHBString *string) __asm__("FUN_08077774");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const CHBTraceInfo traceInit __asm__("d_09d77a40");
-extern const char textInit[] __asm__("s_09949210");
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09d77a34");
-extern const char textProcessEvent[] __asm__("s_0994923c");
-extern const CHBTraceInfo traceProcessIPCMessage __asm__("d_09d77a28");
-extern const char textProcessIPCMessage[] __asm__("s_09949270");
-extern const CHBTraceInfo traceSendKWPString __asm__("d_09d77a1c");
-extern const char textSendKWPString[] __asm__("s_099492ac");
-extern const CHBTraceInfo traceDiagParser __asm__("d_09d77a10");
-extern const char textDiagParser[] __asm__("s_099492e4");
-extern const CHBTraceInfo traceWriteData __asm__("d_09d77a04");
-extern const char textWriteData[] __asm__("s_09949318");
-extern const CHBTraceInfo traceSendStartProgrammingSession __asm__("d_09d779f8");
-extern const char textSendStartProgrammingSession[] __asm__("s_0994934c");
-extern const CHBTraceInfo traceSendReadDownloadStatus __asm__("d_09d779ec");
-extern const char textSendReadDownloadStatus[] __asm__("s_09949390");
-extern const CHBTraceInfo traceSendRequestOurDCXId __asm__("d_09d779e0");
-extern const char textSendRequestOurDCXId[] __asm__("s_099493d0");
-extern const CHBTraceInfo traceSendRequestOurHWZGS __asm__("d_09d779d4");
-extern const char textSendRequestOurHWZGS[] __asm__("s_0994940c");
-extern const CHBTraceInfo traceSendRequestOurDeviceName __asm__("d_09d779c8");
-extern const char textSendRequestOurDeviceName[] __asm__("s_09949448");
-extern const CHBTraceInfo traceSendRequestDownload __asm__("d_09d779bc");
-extern const char textSendRequestDownload[] __asm__("s_09949488");
-extern const CHBTraceInfo traceStartErase __asm__("d_09d779b0");
-extern const char textStartErase[] __asm__("s_099494c4");
-extern const CHBTraceInfo traceSendTransferData __asm__("d_09d779a4");
-extern const char textSendTransferData[] __asm__("s_099494f8");
-extern const CHBTraceInfo traceSendTransferExit __asm__("d_09d77998");
-extern const char textSendTransferExit[] __asm__("s_09949530");
-extern const CHBTraceInfo traceSendECUReset __asm__("d_09d7798c");
-extern const char textSendECUReset[] __asm__("s_09949568");
-extern const CHBTraceInfo traceSendActivateModule __asm__("d_09d77980");
-extern const char textSendActivateModule[] __asm__("s_0994959c");
-extern const CHBTraceInfo traceSendWriteDownloadStatus __asm__("d_09d77974");
-extern const char textSendWriteDownloadStatus[] __asm__("s_099495d8");
-extern const CHBTraceInfo traceSendWriteFingerprint __asm__("d_09d77968");
-extern const char textSendWriteFingerprint[] __asm__("s_09949618");
-extern const CHBTraceInfo traceReadyForCD __asm__("d_09d7795c");
-extern const char textReadyForCD[] __asm__("s_09949654");
-extern const CHBTraceInfo traceSendResponseToCheckRoutine __asm__("d_09d77950");
-extern const char textSendResponseToCheckRoutine[] __asm__("s_09949688");
-extern const CHBTraceInfo traceSendResponseToActivateNewModule __asm__("d_09d77944");
-extern const char textSendResponseToActivateNewModule[] __asm__("s_099496cc");
-extern const CHBTraceInfo traceSendResponseToWriteFingerprint __asm__("d_09d77938");
-extern const char textSendResponseToWriteFingerprint[] __asm__("s_09949714");
-extern const CHBTraceInfo traceSendResponseToInitDownloadFromDisc __asm__("d_09d7792c");
-extern const char textSendResponseToInitDownloadFromDisc[] __asm__("s_0994975c");
-extern const CHBTraceInfo traceSendResponseToGetDiscInfo __asm__("d_09d77920");
-extern const char textSendResponseToGetDiscInfo[] __asm__("s_099497a8");
-extern const CHBTraceInfo traceCleanup __asm__("d_09d77914");
-extern const char textCleanup[] __asm__("s_099497ec");
-extern const CHBTraceInfo traceSendResponseToCheckPartNumber __asm__("d_09d77908");
-extern const char textSendResponseToCheckPartNumber[] __asm__("s_0994981c");
-extern const CHBTraceInfo traceStartIOCPreprocess __asm__("d_09d778fc");
-extern const char textStartIOCPreprocess[] __asm__("s_09949864");
-extern const CHBTraceInfo traceStartIOCDownload __asm__("d_09d778f0");
-extern const char textStartIOCDownload[] __asm__("s_099498a0");
-extern const CHBTraceInfo traceNotifySWDLPreprocessingIOCFinished __asm__("d_09d778e4");
-extern const char textNotifySWDLPreprocessingIOCFinished[] __asm__("s_099498d8");
-extern const CHBTraceInfo traceGetIOCMemType __asm__("d_09d778d8");
-extern const char textGetIOCMemType[] __asm__("s_09949924");
-extern const CHBTraceInfo traceExecute __asm__("d_09d778cc");
-extern const char textExecute[] __asm__("s_0994995c");
-extern const CHBTraceInfo traceContinueJob __asm__("d_09d778c0");
-extern const char textContinueJob[] __asm__("s_0994998c");
-extern const CHBTraceInfo tracePauseJob __asm__("d_09d778b4");
-extern const char textPauseJob[] __asm__("s_099499c0");
-extern CHBString defaultString __asm__("d_09d778b0");
-
-void staticInitHBJobDU(int initialize, int priority) __asm__("FUN_08f9fd60");
-
-void staticInitHBJobDU(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceInit, textInit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessIPCMessage, textProcessIPCMessage);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendKWPString, textSendKWPString);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDiagParser, textDiagParser);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceWriteData, textWriteData);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendStartProgrammingSession, textSendStartProgrammingSession);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendReadDownloadStatus, textSendReadDownloadStatus);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendRequestOurDCXId, textSendRequestOurDCXId);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendRequestOurHWZGS, textSendRequestOurHWZGS);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendRequestOurDeviceName, textSendRequestOurDeviceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendRequestDownload, textSendRequestDownload);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStartErase, textStartErase);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendTransferData, textSendTransferData);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendTransferExit, textSendTransferExit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendECUReset, textSendECUReset);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendActivateModule, textSendActivateModule);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendWriteDownloadStatus, textSendWriteDownloadStatus);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendWriteFingerprint, textSendWriteFingerprint);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadyForCD, textReadyForCD);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToCheckRoutine, textSendResponseToCheckRoutine);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToActivateNewModule, textSendResponseToActivateNewModule);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToWriteFingerprint, textSendResponseToWriteFingerprint);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToInitDownloadFromDisc, textSendResponseToInitDownloadFromDisc);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToGetDiscInfo, textSendResponseToGetDiscInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCleanup, textCleanup);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSendResponseToCheckPartNumber, textSendResponseToCheckPartNumber);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStartIOCPreprocess, textStartIOCPreprocess);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStartIOCDownload, textStartIOCDownload);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceNotifySWDLPreprocessingIOCFinished, textNotifySWDLPreprocessingIOCFinished);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetIOCMemType, textGetIOCMemType);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceExecute, textExecute);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceContinueJob, textContinueJob);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&tracePauseJob, textPauseJob);
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&defaultString) CHBString;
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyString(&defaultString);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&tracePauseJob);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceContinueJob);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceExecute);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetIOCMemType);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceNotifySWDLPreprocessingIOCFinished);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStartIOCDownload);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStartIOCPreprocess);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToCheckPartNumber);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCleanup);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToGetDiscInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToInitDownloadFromDisc);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToWriteFingerprint);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToActivateNewModule);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendResponseToCheckRoutine);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadyForCD);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendWriteFingerprint);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendWriteDownloadStatus);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendActivateModule);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendECUReset);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendTransferExit);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendTransferData);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStartErase);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendRequestDownload);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendRequestOurDeviceName);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendRequestOurHWZGS);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendRequestOurDCXId);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendReadDownloadStatus);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendStartProgrammingSession);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceWriteData);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDiagParser);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSendKWPString);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessIPCMessage);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceInit);
-}
+CHBTraceInfo initTrace(initTraceName);
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo processIPCMessageTrace(processIPCMessageTraceName);
+CHBTraceInfo sendKWPStringTrace(sendKWPStringTraceName);
+CHBTraceInfo diagParserTrace(diagParserTraceName);
+CHBTraceInfo writeDataTrace(writeDataTraceName);
+CHBTraceInfo sendStartProgrammingSessionTrace(sendStartProgrammingSessionTraceName);
+CHBTraceInfo sendReadDownloadStatusTrace(sendReadDownloadStatusTraceName);
+CHBTraceInfo sendRequestOurDCXIdTrace(sendRequestOurDCXIdTraceName);
+CHBTraceInfo sendRequestOurHWZGSTrace(sendRequestOurHWZGSTraceName);
+CHBTraceInfo sendRequestOurDeviceNameTrace(sendRequestOurDeviceNameTraceName);
+CHBTraceInfo sendRequestDownloadTrace(sendRequestDownloadTraceName);
+CHBTraceInfo startEraseTrace(startEraseTraceName);
+CHBTraceInfo sendTransferDataTrace(sendTransferDataTraceName);
+CHBTraceInfo sendTransferExitTrace(sendTransferExitTraceName);
+CHBTraceInfo sendECUResetTrace(sendECUResetTraceName);
+CHBTraceInfo sendActivateModuleTrace(sendActivateModuleTraceName);
+CHBTraceInfo sendWriteDownloadStatusTrace(sendWriteDownloadStatusTraceName);
+CHBTraceInfo sendWriteFingerprintTrace(sendWriteFingerprintTraceName);
+CHBTraceInfo readyForCDTrace(readyForCDTraceName);
+CHBTraceInfo sendResponseToCheckRoutineTrace(sendResponseToCheckRoutineTraceName);
+CHBTraceInfo sendResponseToActivateNewModuleTrace(sendResponseToActivateNewModuleTraceName);
+CHBTraceInfo sendResponseToWriteFingerprintTrace(sendResponseToWriteFingerprintTraceName);
+CHBTraceInfo sendResponseToInitDownloadFromDiscTrace(sendResponseToInitDownloadFromDiscTraceName);
+CHBTraceInfo sendResponseToGetDiscInfoTrace(sendResponseToGetDiscInfoTraceName);
+CHBTraceInfo cleanupTrace(cleanupTraceName);
+CHBTraceInfo sendResponseToCheckPartNumberTrace(sendResponseToCheckPartNumberTraceName);
+CHBTraceInfo startIOCPreprocessTrace(startIOCPreprocessTraceName);
+CHBTraceInfo startIOCDownloadTrace(startIOCDownloadTraceName);
+CHBTraceInfo notifySWDLPreprocessingIOCFinishedTrace(notifySWDLPreprocessingIOCFinishedTraceName);
+CHBTraceInfo getIOCMemTypeTrace(getIOCMemTypeTraceName);
+CHBTraceInfo executeTrace(executeTraceName);
+CHBTraceInfo continueJobTrace(continueJobTraceName);
+CHBTraceInfo pauseJobTrace(pauseJobTraceName);
+CHBString emptyString;

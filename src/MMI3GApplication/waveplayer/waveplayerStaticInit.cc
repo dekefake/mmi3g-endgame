@@ -3,8 +3,6 @@
 
 extern CInterfaceVersion obj1Version __asm__("d_09cdfeb6");
 extern const CInterfaceVersion gDefaultInterfaceVersion __asm__("d_09a6b5e8");
-extern CInterfaceVersion obj1Version2 __asm__("d_09cdff12");
-extern CInterfaceVersion obj1Version3 __asm__("d_09cdffca");
 
 extern CInterfaceVersion obj1Version7 __asm__("d_09cdfeb0");
 extern CHBTraceInfo cGWavePlayerSyncSourceDevImplCGWavePlayerSyncSouTrace __asm__("d_09cdfea4");
@@ -21,8 +19,6 @@ extern CHBTraceInfo waveplayerGenericCHBGWavePlayerAudioioTrace __asm__("d_09cdf
 extern const char waveplayerGenericCHBGWavePlayerAudioioName[] __asm__("s_095590dc");
 
 void initializeModule1(int initialize, int priority) __asm__("FUN_0854b438");
-void initializeModule2(int initialize, int priority) __asm__("FUN_0854eb58");
-void initializeModule3(int initialize, int priority) __asm__("FUN_08551778");
 
 void initializeCGWavePlayerSyncSourceDevImplCGWavePlayerSyncSou(int initialize, int priority) __asm__("FUN_0854b2f4");
 
@@ -34,22 +30,6 @@ void initializeModule1(int initialize, int priority)
         construct(obj1Version, gDefaultInterfaceVersion);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(obj1Version);
-}
-
-void initializeModule2(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(obj1Version2, gDefaultInterfaceVersion);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(obj1Version2);
-}
-
-void initializeModule3(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(obj1Version3, gDefaultInterfaceVersion);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(obj1Version3);
 }
 
 void initializeCGWavePlayerSyncSourceDevImplCGWavePlayerSyncSou(int initialize, int priority)

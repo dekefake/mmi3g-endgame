@@ -1,83 +1,18 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_byteRange=0x081fb5d8 _GLOBAL__I_byteRange=0x081fb5bc _Z41__static_initialization_and_destruction_0ii=0x081fb37c _ZN17CHBParaNumberInfoC1Ehh=0x0809c160 _ZN17CHBParaNumberInfoD1Ev=0x0809c4cc byteRange=0x09a76e00 byteRange10=0x09a76d70 byteRange11=0x09a76d60 byteRange12=0x09a76d50 byteRange13=0x09a76d40 byteRange14=0x09a76d30 byteRange2=0x09a76df0 byteRange3=0x09a76de0 byteRange4=0x09a76dd0 byteRange5=0x09a76dc0 byteRange6=0x09a76db0 byteRange7=0x09a76da0 byteRange8=0x09a76d90 byteRange9=0x09a76d80 */
+#include "CHBParaNumberInfo.h"
 
-class CHBParaNumberInfo;
-
-void constructByteRange(CHBParaNumberInfo *range, int min, int max) __asm__("FUN_0809c160");
-void destroyRange(CHBParaNumberInfo *range) __asm__("FUN_0809c4cc");
-
-extern CHBParaNumberInfo byteRange1 __asm__("d_09a76e00");
-extern CHBParaNumberInfo byteRange2 __asm__("d_09a76df0");
-extern CHBParaNumberInfo byteRange3 __asm__("d_09a76de0");
-extern CHBParaNumberInfo byteRange4 __asm__("d_09a76dd0");
-extern CHBParaNumberInfo byteRange5 __asm__("d_09a76dc0");
-extern CHBParaNumberInfo byteRange6 __asm__("d_09a76db0");
-extern CHBParaNumberInfo byteRange7 __asm__("d_09a76da0");
-extern CHBParaNumberInfo byteRange8 __asm__("d_09a76d90");
-extern CHBParaNumberInfo byteRange9 __asm__("d_09a76d80");
-extern CHBParaNumberInfo byteRange10 __asm__("d_09a76d70");
-extern CHBParaNumberInfo byteRange11 __asm__("d_09a76d60");
-extern CHBParaNumberInfo byteRange12 __asm__("d_09a76d50");
-extern CHBParaNumberInfo byteRange13 __asm__("d_09a76d40");
-extern CHBParaNumberInfo byteRange14 __asm__("d_09a76d30");
-
-void staticInitSDARSTmcLogDevRanges(int initialize, int priority) __asm__("FUN_081fb37c");
-
-void staticInitSDARSTmcLogDevRanges(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange1, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange2, 0, 15);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange3, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange4, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange5, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange6, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange7, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange8, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange9, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange10, 0, 100);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange11, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange12, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange13, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructByteRange(&byteRange14, 0, 4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&byteRange1);
-}
+CHBParaNumberInfo byteRange((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange2((unsigned char)0, (unsigned char)15);
+CHBParaNumberInfo byteRange3((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange4((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange5((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange6((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange7((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange8((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange9((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange10((unsigned char)0, (unsigned char)100);
+CHBParaNumberInfo byteRange11((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange12((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange13((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange14((unsigned char)0, (unsigned char)4);

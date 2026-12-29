@@ -1,0 +1,21 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x0879a8dc _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x0879a8c0 _Z41__static_initialization_and_destruction_0ii=0x0879a740 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cDDAControl_CPMMEPlayerCDDACtrl_CPMMEPlayerCDDACtrlTrace=0x09cf9154 tMMEQueryExecutor_releaseAllTrace=0x09cf9184 tMMEQueryExecutor_releaseTrace=0x09cf9190 tMMEQueryExecutor_selectTrace=0x09cf91a8 tMMEQueryExecutor_valuesChangedTrace=0x09cf919c tPMMEDMSListener_selectTrace=0x09cf916c tPMMEDMSListener_stateChangedTrace=0x09cf9178 tPMMEDMSListener_valuesChangedTrace=0x09cf9160 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_095fe154");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_095fe18c");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_095fe1cc");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_095fe204");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_095fe240");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_095fe28c");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_095fe2d0");
+extern const char cDDAControl_CPMMEPlayerCDDACtrl_CPMMEPlayerCDDACtrlTraceName[] __asm__("s_095fe31c");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cDDAControl_CPMMEPlayerCDDACtrl_CPMMEPlayerCDDACtrlTrace(cDDAControl_CPMMEPlayerCDDACtrl_CPMMEPlayerCDDACtrlTraceName);

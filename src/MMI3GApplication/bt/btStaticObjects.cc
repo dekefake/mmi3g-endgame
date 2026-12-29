@@ -552,20 +552,6 @@ extern CHBTraceInfo handleEvntDdAuthenticationRequiredTrace __asm__("d_09cde2a4"
 extern const char handleEvntDdAuthenticationRequiredTraceName[] __asm__("s_095396dc");
 void initializeCallStatics5(int initialize, int priority) __asm__("FUN_084c07e0");
 
-extern CHBTraceInfo callbacksCSGTelDevVersionInfoTrace __asm__("d_09cde3f8");
-extern const char callbacksCSGTelDevVersionInfoTraceName[] __asm__("s_09539bb4");
-extern CHBTraceCommand versioninfoINITPROXYCommand __asm__("d_09cde3dc");
-CHBTraceCommandHandler onVersioninfoINITPROXYCommand __asm__("FUN_084c2150");
-extern const char versioninfoINITPROXYCommandName[] __asm__("s_09539bf8");
-extern const char versioninfoINITPROXYCommandDescription[] __asm__("s_09539c30");
-extern CHBTraceCommandParameter versioninfoINITPROXYRoleParameter __asm__("d_09cde3cc");
-extern const char versioninfoINITPROXYRoleParameterName[] __asm__("s_09539c88");
-extern CHBTraceCommand versioninfoGetVersionListCommand __asm__("d_09cde3b0");
-CHBTraceCommandHandler onVersioninfoGetVersionListCommand __asm__("FUN_084c2004");
-extern const char versioninfoGetVersionListCommandName[] __asm__("s_09539c90");
-extern const char versioninfoGetVersionListCommandDescription[] __asm__("s_09539cd0");
-void initializeCallbacksStatics(int initialize, int priority) __asm__("FUN_084c22bc");
-
 void initializeGMmePlaybackMainFSMStatics(int initialize, int priority)
 {
     if (int now = priority == 0xffff && initialize == 1)
@@ -1666,24 +1652,4 @@ void initializeCallStatics5(int initialize, int priority)
         destroy(handleRespSetDevGroupTrace);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(callSetDevGroupTrace);
-}
-
-void initializeCallbacksStatics(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(callbacksCSGTelDevVersionInfoTrace, callbacksCSGTelDevVersionInfoTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(versioninfoINITPROXYCommand, onVersioninfoINITPROXYCommand, versioninfoINITPROXYCommandName, versioninfoINITPROXYCommandDescription);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(versioninfoINITPROXYRoleParameter, versioninfoINITPROXYCommand, versioninfoINITPROXYRoleParameterName, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(versioninfoGetVersionListCommand, onVersioninfoGetVersionListCommand, versioninfoGetVersionListCommandName, versioninfoGetVersionListCommandDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(versioninfoGetVersionListCommand);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(versioninfoINITPROXYRoleParameter);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(versioninfoINITPROXYCommand);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(callbacksCSGTelDevVersionInfoTrace);
 }

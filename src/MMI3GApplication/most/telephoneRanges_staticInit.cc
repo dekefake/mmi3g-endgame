@@ -1,403 +1,82 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-struct SMostByteRange;
-struct SMostWordRange;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_byteRange=0x08513194 _GLOBAL__I_byteRange=0x08513178 _Z41__static_initialization_and_destruction_0ii=0x08512518 _ZN17CHBParaNumberInfoC1Ehh=0x0809c160 _ZN17CHBParaNumberInfoC1Ett=0x0809c2f0 _ZN17CHBParaNumberInfoD1Ev=0x0809c4cc byteRange=0x09cdf460 byteRange10=0x09cdf3d0 byteRange11=0x09cdf3c0 byteRange12=0x09cdf3b0 byteRange13=0x09cdf3a0 byteRange14=0x09cdf390 byteRange15=0x09cdf380 byteRange16=0x09cdf370 byteRange17=0x09cdf360 byteRange18=0x09cdf350 byteRange19=0x09cdf340 byteRange2=0x09cdf450 byteRange20=0x09cdf330 byteRange21=0x09cdf320 byteRange22=0x09cdf310 byteRange23=0x09cdf300 byteRange24=0x09cdf2e0 byteRange25=0x09cdf2d0 byteRange26=0x09cdf2c0 byteRange27=0x09cdf2b0 byteRange28=0x09cdf280 byteRange29=0x09cdf270 byteRange3=0x09cdf440 byteRange30=0x09cdf240 byteRange31=0x09cdf230 byteRange32=0x09cdf220 byteRange33=0x09cdf210 byteRange34=0x09cdf200 byteRange35=0x09cdf1f0 byteRange36=0x09cdf1e0 byteRange37=0x09cdf1d0 byteRange38=0x09cdf1a0 byteRange39=0x09cdf180 byteRange4=0x09cdf430 byteRange40=0x09cdf170 byteRange41=0x09cdf160 byteRange42=0x09cdf150 byteRange43=0x09cdf140 byteRange44=0x09cdf130 byteRange45=0x09cdf120 byteRange46=0x09cdf110 byteRange47=0x09cdf100 byteRange48=0x09cdf0f0 byteRange49=0x09cdf0e0 byteRange5=0x09cdf420 byteRange50=0x09cdf0d0 byteRange51=0x09cdf0c0 byteRange52=0x09cdf0b0 byteRange53=0x09cdf090 byteRange54=0x09cdf080 byteRange55=0x09cdf070 byteRange56=0x09cdf060 byteRange57=0x09cdf040 byteRange58=0x09cdf030 byteRange59=0x09cdf020 byteRange6=0x09cdf410 byteRange60=0x09cdf010 byteRange61=0x09cdf000 byteRange62=0x09cdeff0 byteRange63=0x09cdefe0 byteRange64=0x09cdefd0 byteRange65=0x09cdefc0 byteRange66=0x09cdefb0 byteRange67=0x09cdefa0 byteRange68=0x09cdef90 byteRange7=0x09cdf400 byteRange8=0x09cdf3f0 byteRange9=0x09cdf3e0 wordRange=0x09cdf2f0 wordRange10=0x09cdf050 wordRange2=0x09cdf2a0 wordRange3=0x09cdf290 wordRange4=0x09cdf260 wordRange5=0x09cdf250 wordRange6=0x09cdf1c0 wordRange7=0x09cdf1b0 wordRange8=0x09cdf190 wordRange9=0x09cdf0a0 */
+#include "CHBParaNumberInfo.h"
 
-void initRange(SMostByteRange *range, int min, int max) __asm__("FUN_0809c160");
-void initRange(SMostWordRange *range, int min, int max) __asm__("FUN_0809c2f0");
-void destroyRange(void *range) __asm__("FUN_0809c4cc");
-
-extern SMostByteRange sByteRange1 __asm__("d_09cdf460");
-extern SMostByteRange sByteRange2 __asm__("d_09cdf450");
-extern SMostByteRange sByteRange3 __asm__("d_09cdf440");
-extern SMostByteRange sByteRange4 __asm__("d_09cdf430");
-extern SMostByteRange sByteRange5 __asm__("d_09cdf420");
-extern SMostByteRange sByteRange6 __asm__("d_09cdf410");
-extern SMostByteRange sByteRange7 __asm__("d_09cdf400");
-extern SMostByteRange sByteRange8 __asm__("d_09cdf3f0");
-extern SMostByteRange sByteRange9 __asm__("d_09cdf3e0");
-extern SMostByteRange sByteRange10 __asm__("d_09cdf3d0");
-extern SMostByteRange sByteRange11 __asm__("d_09cdf3c0");
-extern SMostByteRange sByteRange12 __asm__("d_09cdf3b0");
-extern SMostByteRange sByteRange13 __asm__("d_09cdf3a0");
-extern SMostByteRange sByteRange14 __asm__("d_09cdf390");
-extern SMostByteRange sByteRange15 __asm__("d_09cdf380");
-extern SMostByteRange sByteRange16 __asm__("d_09cdf370");
-extern SMostByteRange sByteRange17 __asm__("d_09cdf360");
-extern SMostByteRange sByteRange18 __asm__("d_09cdf350");
-extern SMostByteRange sByteRange19 __asm__("d_09cdf340");
-extern SMostByteRange sByteRange20 __asm__("d_09cdf330");
-extern SMostByteRange sByteRange21 __asm__("d_09cdf320");
-extern SMostByteRange sByteRange22 __asm__("d_09cdf310");
-extern SMostByteRange sByteRange23 __asm__("d_09cdf300");
-extern SMostWordRange sWordRange1 __asm__("d_09cdf2f0");
-extern SMostByteRange sByteRange24 __asm__("d_09cdf2e0");
-extern SMostByteRange sByteRange25 __asm__("d_09cdf2d0");
-extern SMostByteRange sByteRange26 __asm__("d_09cdf2c0");
-extern SMostByteRange sByteRange27 __asm__("d_09cdf2b0");
-extern SMostWordRange sWordRange2 __asm__("d_09cdf2a0");
-extern SMostWordRange sWordRange3 __asm__("d_09cdf290");
-extern SMostByteRange sByteRange28 __asm__("d_09cdf280");
-extern SMostByteRange sByteRange29 __asm__("d_09cdf270");
-extern SMostWordRange sWordRange4 __asm__("d_09cdf260");
-extern SMostWordRange sWordRange5 __asm__("d_09cdf250");
-extern SMostByteRange sByteRange30 __asm__("d_09cdf240");
-extern SMostByteRange sByteRange31 __asm__("d_09cdf230");
-extern SMostByteRange sByteRange32 __asm__("d_09cdf220");
-extern SMostByteRange sByteRange33 __asm__("d_09cdf210");
-extern SMostByteRange sByteRange34 __asm__("d_09cdf200");
-extern SMostByteRange sByteRange35 __asm__("d_09cdf1f0");
-extern SMostByteRange sByteRange36 __asm__("d_09cdf1e0");
-extern SMostByteRange sByteRange37 __asm__("d_09cdf1d0");
-extern SMostWordRange sWordRange6 __asm__("d_09cdf1c0");
-extern SMostWordRange sWordRange7 __asm__("d_09cdf1b0");
-extern SMostByteRange sByteRange38 __asm__("d_09cdf1a0");
-extern SMostWordRange sWordRange8 __asm__("d_09cdf190");
-extern SMostByteRange sByteRange39 __asm__("d_09cdf180");
-extern SMostByteRange sByteRange40 __asm__("d_09cdf170");
-extern SMostByteRange sByteRange41 __asm__("d_09cdf160");
-extern SMostByteRange sByteRange42 __asm__("d_09cdf150");
-extern SMostByteRange sByteRange43 __asm__("d_09cdf140");
-extern SMostByteRange sByteRange44 __asm__("d_09cdf130");
-extern SMostByteRange sByteRange45 __asm__("d_09cdf120");
-extern SMostByteRange sByteRange46 __asm__("d_09cdf110");
-extern SMostByteRange sByteRange47 __asm__("d_09cdf100");
-extern SMostByteRange sByteRange48 __asm__("d_09cdf0f0");
-extern SMostByteRange sByteRange49 __asm__("d_09cdf0e0");
-extern SMostByteRange sByteRange50 __asm__("d_09cdf0d0");
-extern SMostByteRange sByteRange51 __asm__("d_09cdf0c0");
-extern SMostByteRange sByteRange52 __asm__("d_09cdf0b0");
-extern SMostWordRange sWordRange9 __asm__("d_09cdf0a0");
-extern SMostByteRange sByteRange53 __asm__("d_09cdf090");
-extern SMostByteRange sByteRange54 __asm__("d_09cdf080");
-extern SMostByteRange sByteRange55 __asm__("d_09cdf070");
-extern SMostByteRange sByteRange56 __asm__("d_09cdf060");
-extern SMostWordRange sWordRange10 __asm__("d_09cdf050");
-extern SMostByteRange sByteRange57 __asm__("d_09cdf040");
-extern SMostByteRange sByteRange58 __asm__("d_09cdf030");
-extern SMostByteRange sByteRange59 __asm__("d_09cdf020");
-extern SMostByteRange sByteRange60 __asm__("d_09cdf010");
-extern SMostByteRange sByteRange61 __asm__("d_09cdf000");
-extern SMostByteRange sByteRange62 __asm__("d_09cdeff0");
-extern SMostByteRange sByteRange63 __asm__("d_09cdefe0");
-extern SMostByteRange sByteRange64 __asm__("d_09cdefd0");
-extern SMostByteRange sByteRange65 __asm__("d_09cdefc0");
-extern SMostByteRange sByteRange66 __asm__("d_09cdefb0");
-extern SMostByteRange sByteRange67 __asm__("d_09cdefa0");
-extern SMostByteRange sByteRange68 __asm__("d_09cdef90");
-
-void staticInitTelephoneRanges(int initialize, int priority) __asm__("FUN_08512518");
-void staticInitTelephoneRanges(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange1, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange2, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange3, 0, 7);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange4, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange5, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange6, 0, 11);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange7, 0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange8, 1, 30);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange9, 0, 8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange10, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange11, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange12, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange13, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange14, 0, 7);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange15, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange16, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange17, 0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange18, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange19, 0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange20, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange21, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange22, 0, 18);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange23, 0, 99);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange1, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange24, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange25, 0, 18);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange26, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange27, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange2, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange3, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange28, 0, 31);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange29, 0, 12);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange4, 1999, 65535);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange5, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange30, 0, 23);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange31, 0, 59);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange32, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange33, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange34, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange35, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange36, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange37, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange6, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange7, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange38, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange8, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange39, 0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange40, 0, 127);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange41, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange42, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange43, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange44, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange45, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange46, 0, 15);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange47, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange48, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange49, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange50, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange51, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange52, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange9, 0, 6);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange53, 0, 8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange54, 0, 30);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange55, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange56, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sWordRange10, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange57, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange58, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange59, 0, 5);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange60, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange61, 0, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange62, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange63, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange64, 0, 255);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange65, 0, 4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange66, 0, 3);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange67, 0, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initRange(&sByteRange68, 0, 7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange68);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange67);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange66);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange65);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange64);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange63);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange62);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange61);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange60);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange59);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange58);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange57);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange56);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange55);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange54);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange53);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange52);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange51);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange50);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange49);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange48);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange47);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange46);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange45);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange44);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange43);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange42);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange41);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange40);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange39);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange38);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange37);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange36);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange35);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange34);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange33);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange32);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange31);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange30);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange29);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange28);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange27);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange26);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange25);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange24);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sWordRange1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange23);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange22);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange21);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange20);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange19);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange18);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange17);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange16);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange15);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRange(&sByteRange1);
-}
+CHBParaNumberInfo byteRange((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange2((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange3((unsigned char)0, (unsigned char)7);
+CHBParaNumberInfo byteRange4((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange5((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange6((unsigned char)0, (unsigned char)11);
+CHBParaNumberInfo byteRange7((unsigned char)0, (unsigned char)1);
+CHBParaNumberInfo byteRange8((unsigned char)1, (unsigned char)30);
+CHBParaNumberInfo byteRange9((unsigned char)0, (unsigned char)8);
+CHBParaNumberInfo byteRange10((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange11((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange12((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange13((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange14((unsigned char)0, (unsigned char)7);
+CHBParaNumberInfo byteRange15((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange16((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange17((unsigned char)0, (unsigned char)1);
+CHBParaNumberInfo byteRange18((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange19((unsigned char)0, (unsigned char)1);
+CHBParaNumberInfo byteRange20((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange21((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange22((unsigned char)0, (unsigned char)18);
+CHBParaNumberInfo byteRange23((unsigned char)0, (unsigned char)99);
+CHBParaNumberInfo wordRange((unsigned short)0, (unsigned short)2);
+CHBParaNumberInfo byteRange24((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange25((unsigned char)0, (unsigned char)18);
+CHBParaNumberInfo byteRange26((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange27((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo wordRange2((unsigned short)0, (unsigned short)2);
+CHBParaNumberInfo wordRange3((unsigned short)0, (unsigned short)3);
+CHBParaNumberInfo byteRange28((unsigned char)0, (unsigned char)31);
+CHBParaNumberInfo byteRange29((unsigned char)0, (unsigned char)12);
+CHBParaNumberInfo wordRange4((unsigned short)1999, (unsigned short)65535);
+CHBParaNumberInfo wordRange5((unsigned short)0, (unsigned short)4);
+CHBParaNumberInfo byteRange30((unsigned char)0, (unsigned char)23);
+CHBParaNumberInfo byteRange31((unsigned char)0, (unsigned char)59);
+CHBParaNumberInfo byteRange32((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange33((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange34((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange35((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange36((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange37((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo wordRange6((unsigned short)0, (unsigned short)3);
+CHBParaNumberInfo wordRange7((unsigned short)0, (unsigned short)5);
+CHBParaNumberInfo byteRange38((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo wordRange8((unsigned short)0, (unsigned short)2);
+CHBParaNumberInfo byteRange39((unsigned char)0, (unsigned char)1);
+CHBParaNumberInfo byteRange40((unsigned char)0, (unsigned char)127);
+CHBParaNumberInfo byteRange41((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange42((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange43((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange44((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange45((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange46((unsigned char)0, (unsigned char)15);
+CHBParaNumberInfo byteRange47((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange48((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange49((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange50((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange51((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange52((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo wordRange9((unsigned short)0, (unsigned short)6);
+CHBParaNumberInfo byteRange53((unsigned char)0, (unsigned char)8);
+CHBParaNumberInfo byteRange54((unsigned char)0, (unsigned char)30);
+CHBParaNumberInfo byteRange55((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange56((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo wordRange10((unsigned short)0, (unsigned short)3);
+CHBParaNumberInfo byteRange57((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange58((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange59((unsigned char)0, (unsigned char)5);
+CHBParaNumberInfo byteRange60((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange61((unsigned char)0, (unsigned char)2);
+CHBParaNumberInfo byteRange62((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange63((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange64((unsigned char)0, (unsigned char)255);
+CHBParaNumberInfo byteRange65((unsigned char)0, (unsigned char)4);
+CHBParaNumberInfo byteRange66((unsigned char)0, (unsigned char)3);
+CHBParaNumberInfo byteRange67((unsigned char)0, (unsigned char)1);
+CHBParaNumberInfo byteRange68((unsigned char)0, (unsigned char)7);
