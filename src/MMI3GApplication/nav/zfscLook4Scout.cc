@@ -91,89 +91,89 @@ int zfsc_look4scout(const char *caller)
     const char *reason = s_comError;
     int error = -2;
     const SScoutBreak *order;
-    if (readBasket(&scoutBasket))
-        goto failed;
-    if (scoutBasket.m_state == 13) {
-        reason = s_notRunning;
-        error = -3;
-        if (zfsc_scout_running())
-            return 0;
-        goto failed;
-    }
-    if (scoutBasket.m_number != (order = &scoutBreak)->m_number)
-        return -1;
-    logEvent(scoutLog, s_ready);
-    if (!zfsc_scout_done()) {
-        int isDone = setScoutDone(s_look4scout);
-        reason = s_setDoneFailed;
-        error = -4;
-        if (!isDone)
-            goto failed;
-    }
-    if (activeScout() == 24) {
-        int medium;
-        unsigned int twid;
-        if (scoutBasket.m_state != 11 || scoutBasket.m_number != scoutBreak.m_number || !(twid = firstTwid(scoutBreak.m_way, 0))
-            || (medium = mediumOf(twid >> 16)) == -1)
-            medium = databaseManager()->m_medium;
-        int isFull = isFullNet(medium) > 0;
-        if (databaseState() > 3)
-            setDatabaseState(1);
-        if (scoutBasket.m_state != 11) {
-            resetScout(s_look4scout);
-            errorCount++;
-            if (isRequestIgnored != 3)
-                setDatabaseState(4);
-            reason = s_scoutError;
-            error = -5;
-            goto rejected;
-        }
-        if (isFull) {
-            rgTrace(&traceInfo, s_fullNet);
-            setDatabaseState(0);
-            if (!isMediumKnown())
-                databasePart = -1;
-        }
-        if (wayStatus(order->m_way) == 1) {
-            isRouteNew++;
-            errorCount = 0;
+    if (!readBasket(&scoutBasket)) {
+        if (scoutBasket.m_state == 13) {
+            reason = s_notRunning;
+            error = -3;
+            if (zfsc_scout_running())
+                return 0;
         } else {
-            resetScout(s_look4scout);
-            rgTrace(&traceSpeech, s_wayStatus, caller, 1, wayStatus(scoutBreak.m_way));
-            dumpError(&traceInfo, s_scError, &scoutBreak, 52);
-            errorCount++;
-            return -10;
+            if (scoutBasket.m_number != (order = &scoutBreak)->m_number)
+                return -1;
+            logEvent(scoutLog, s_ready);
+            int isDone = 1;
+            if (!zfsc_scout_done()) {
+                isDone = setScoutDone(s_look4scout);
+                reason = s_setDoneFailed;
+                error = -4;
+            }
+            if (isDone) {
+                if (activeScout() == 24) {
+                    int medium;
+                    unsigned int twid;
+                    if (scoutBasket.m_state != 11 || scoutBasket.m_number != scoutBreak.m_number || !(twid = firstTwid(scoutBreak.m_way, 0))
+                        || (medium = mediumOf(twid >> 16)) == -1)
+                        medium = databaseManager()->m_medium;
+                    int isFull = isFullNet(medium) > 0;
+                    if (databaseState() > 3)
+                        setDatabaseState(1);
+                    if (scoutBasket.m_state != 11) {
+                        resetScout(s_look4scout);
+                        errorCount++;
+                        if (isRequestIgnored != 3)
+                            setDatabaseState(4);
+                        reason = s_scoutError;
+                        error = -5;
+                        goto rejected;
+                    }
+                    if (isFull) {
+                        rgTrace(&traceInfo, s_fullNet);
+                        setDatabaseState(0);
+                        if (!isMediumKnown())
+                            databasePart = -1;
+                    }
+                    if (wayStatus(order->m_way) == 1) {
+                        isRouteNew++;
+                        errorCount = 0;
+                    } else {
+                        resetScout(s_look4scout);
+                        rgTrace(&traceSpeech, s_wayStatus, caller, 1, wayStatus(scoutBreak.m_way));
+                        dumpError(&traceInfo, s_scError, &scoutBreak, 52);
+                        errorCount++;
+                        return -10;
+                    }
+                } else {
+                    if (scoutBasket.m_state != 11) {
+                        resetScout(s_look4scout);
+                        reason = s_scoutError;
+                        error = -6;
+                        goto rejected;
+                    }
+                    if (wayStatus(scoutBreak.m_way) != 1) {
+                        resetScout(s_look4scout);
+                        rgTrace(&traceSpeech, s_wayInvalid, caller, 2);
+                        return -11;
+                    }
+                    if (!zfsc_scout_isextra(activeScout())) {
+                        isRouteNew++;
+                        errorCount = 0;
+                    }
+                    if (databaseState() > 3)
+                        setDatabaseState(1);
+                }
+                if ((wayFlags(scoutBreak.m_way) >> 1) & 1) {
+                    rgTrace(&traceInfo, s_warnings, activeScoutName());
+                    startSpeech();
+                } else {
+                    rgTrace(&traceInfo, s_scoutOk);
+                }
+                return 0;
+            rejected:
+                rgTrace(&traceWarning, s_failed, caller, activeScoutName(), reason, error);
+                return error;
+            }
         }
-    } else {
-        if (scoutBasket.m_state != 11) {
-            resetScout(s_look4scout);
-            reason = s_scoutError;
-            error = -6;
-            goto rejected;
-        }
-        if (wayStatus(scoutBreak.m_way) != 1) {
-            resetScout(s_look4scout);
-            rgTrace(&traceSpeech, s_wayInvalid, caller, 2);
-            return -11;
-        }
-        if (!zfsc_scout_isextra(activeScout())) {
-            isRouteNew++;
-            errorCount = 0;
-        }
-        if (databaseState() > 3)
-            setDatabaseState(1);
     }
-    if ((wayFlags(scoutBreak.m_way) >> 1) & 1) {
-        rgTrace(&traceInfo, s_warnings, activeScoutName());
-        startSpeech();
-    } else {
-        rgTrace(&traceInfo, s_scoutOk);
-    }
-    return 0;
-rejected:
-    rgTrace(&traceWarning, s_failed, caller, activeScoutName(), reason, error);
-    return error;
-failed:
     rgTrace(&traceInput, s_failed, caller, activeScoutName(), reason, error);
     return error;
 }
