@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7hc_MsgEEC1Ej=FUN_0824b100,_ZN8hc_QueueI7hc_MsgEED1Ev=FUN_0824b280,_ZN9hc_WorkerD1Ev=FUN_0824b3c0,_ZN9hc_WorkerD0Ev=FUN_0824b480 -lsda=FUN_0824b100=0837ef0f,FUN_0824b280=0837ef19,FUN_0824b3c0=0837ef27,FUN_0824b480=0837ef2d */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7hc_MsgEEC1Ej=FUN_0824b100,_ZN8hc_QueueI7hc_MsgEED1Ev=FUN_0824b280,_ZN9hc_WorkerD1Ev=FUN_0824b3c0,_ZN9hc_WorkerD0Ev=FUN_0824b480 -lsda=FUN_0824b100=0837ef0f,FUN_0824b280=0837ef19,_Z7_mq_newI9hc_WorkerEvPv=0837ef21,FUN_0824b3c0=0837ef27,FUN_0824b480=0837ef2d */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 _ZdlPv=0x08045420 _ZN9hc_ThreadD2Ev=0x08167780 */
 inline void *operator new(unsigned, void *p) throw() { return p; }
 

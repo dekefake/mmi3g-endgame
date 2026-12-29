@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_Z13nv_socket_newv=0837c68c,_ZN9CNvSocketD2Ev=0837c692,_ZN9CNvSocketD1Ev=0837c698,_ZN9CNvSocketD0Ev=0837c69e,_ZN15INvRefCountImplD1Ev=0837c6a4,_ZN15INvRefCountImplD0Ev=0837c6aa */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _Znwj=0x08045c60 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
@@ -161,3 +161,8 @@ CNvSocket::CNvSocket() : fd(-1)
 CNvSocket::~CNvSocket()
 {
 }
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct nv_sock_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void nv_sock_rc_fn(void *p) { new (p) T; }
+template void nv_sock_rc_fn<nv_sock_rc>(void *);

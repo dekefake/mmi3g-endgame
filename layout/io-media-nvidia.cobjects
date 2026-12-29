@@ -302,7 +302,7 @@
 080a3b40 src/io-media-nvidia/nv_obj_start.cc .gcc_except_table=0837aa34 .rodata=082a5fb0
 080a3f20 src/io-media-nvidia/nv_obj_stop.cc .gcc_except_table=0837aa3c
 080a40a0 src/io-media-nvidia/nv_obj_mixer_set.cc .gcc_except_table=0837aa42
-080a4d20 src/io-media-nvidia/nv_obj_routes_set.cc .gcc_except_table=0837aa66 .rodata=082a6014
+080a4d20 src/io-media-nvidia/nv_obj_routes_set.cc .rodata=082a6014
 080a53a0 src/io-media-nvidia/nv_mixer_map.c
 080a5580 src/io-media-nvidia/nv_mixer_set_insert.cc
 080a5640 src/io-media-nvidia/nv_mixer_iface.cc
@@ -463,7 +463,7 @@
 080c6e20 src/io-media-nvidia/str_vec_alloc_copy.cc .gcc_except_table=0837b330
 080c6f60 src/io-media-nvidia/nv_dvd_obj_get.cc
 080c6fc0 src/io-media-nvidia/nv_css_obj.cc .gcc_except_table=0837b340
-080c7640 src/io-media-nvidia/dvd_open_path.cc .gcc_except_table=0837b36c
+080c7640 src/io-media-nvidia/dvd_open_path.cc
 080c7b00 src/io-media-nvidia/dvd_close.cc
 080c7b40 src/io-media-nvidia/dvd_region.cc .rodata=082a8980
 080c7d20 src/io-media-nvidia/dvd_drive_ops.cc
@@ -482,13 +482,13 @@
 080c9a60 src/io-media-nvidia/dvd_auth.cc
 080c9be0 src/io-media-nvidia/dvd_css_unlock.cc .gcc_except_table=0837b38f .rodata=082a8b30
 080ca220 src/io-media-nvidia/dvd_atapi_close.cc
-080ca2a0 src/io-media-nvidia/dvd_atapi_status.cc .gcc_except_table=0837b395
+080ca2a0 src/io-media-nvidia/dvd_atapi_status.cc
 080ca3e0 src/io-media-nvidia/dvd_atapi_reset.cc
 080ca460 src/io-media-nvidia/dvd_tcf.c
 080ca600 src/io-media-nvidia/dvd_css_disc_key.cc
 080ca6e0 src/io-media-nvidia/dvd_css_descramble.cc
 080ca820 src/io-media-nvidia/dvd_css_crypt.cc
-080cada0 src/io-media-nvidia/nv_file_audio_ctor.cc .gcc_except_table=0837b3bc
+080cada0 src/io-media-nvidia/nv_file_audio_ctor.cc
 080cba60 src/io-media-nvidia/nv_file_audio_dtor.cc .gcc_except_table=0837b3f1
 080cc7c0 src/io-media-nvidia/nv_file_audio_open.cc .gcc_except_table=0837b42d .rodata=082a97b8
 080ccbe0 src/io-media-nvidia/nv_file_audio_close.cc .gcc_except_table=0837b433
@@ -1400,7 +1400,7 @@
 0816cf60 src/io-media-nvidia/nv_ptr_vector.cc
 0816d3c0 src/io-media-nvidia/nv_spy_queue_put.cc
 0816d520 src/io-media-nvidia/nv_spy_worker_dtor.cc
-0816d8a0 src/io-media-nvidia/nv_socket_ctor.cc .gcc_except_table=0837c68c .rodata=082b65a4
+0816d8a0 src/io-media-nvidia/nv_socket_ctor.cc .rodata=082b65a4
 0816dde0 src/io-media-nvidia/nv_socket.cc
 0816e1a0 src/io-media-nvidia/nv_socket_linger.cc
 0816e1e0 src/io-media-nvidia/nv_socket_opts.cc
@@ -1417,7 +1417,7 @@
 0816ff40 src/io-media-nvidia/nv_obj_create.cc
 08170040 src/io-media-nvidia/nv_fs_get.cc .bss=0838239c
 081700a0 src/io-media-nvidia/nv_fs_open_qnx.cc .gcc_except_table=0837c6b0 .rodata=082b69e8
-08170720 src/io-media-nvidia/nv_file_handle_qnx.cc .gcc_except_table=0837c6b8
+08170720 src/io-media-nvidia/nv_file_handle_qnx.cc
 08171180 src/io-media-nvidia/nv_file_seek.cc
 08171340 src/io-media-nvidia/nv_file_read_buf.cc .rodata=082b6aa0
 08171540 src/io-media-nvidia/nv_file_read.cc
@@ -1426,7 +1426,7 @@
 08171740 src/io-media-nvidia/nv_fs_ref.cc
 08171900 src/io-media-nvidia/nv_fs_thunks.cc
 081719e0 src/io-media-nvidia/nv_fs_open.cc .gcc_except_table=0837c70a .rodata=082b6f78
-08171e20 src/io-media-nvidia/nv_file_handle_linux.cc .gcc_except_table=0837c710
+08171e20 src/io-media-nvidia/nv_file_handle_linux.cc
 081725e0 src/io-media-nvidia/nv_file_stdio.cc
 08172780 src/io-media-nvidia/nv_file_stdio_read.cc
 08172960 src/io-media-nvidia/nv_file_stdio_thunks.cc
@@ -1491,7 +1491,7 @@
 0817b7a0 src/io-media-nvidia/nvti_audio_mgr_dtor.cc
 0817b980 src/io-media-nvidia/nvti_audio_mgr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN12CNvAudioNVTID1Ev=FUN_0817b980 -lsda=FUN_0817b980=0837c926 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 0817bb60 src/io-media-nvidia/nvti_audio_tree.cc
-0817c0e0 src/io-media-nvidia/nvti_atapi_ctor.cc .gcc_except_table=0837c990 .rodata=082b7898
+0817c0e0 src/io-media-nvidia/nvti_atapi_ctor.cc .rodata=082b7898
 0817c800 src/io-media-nvidia/nvti_atapi_open.cc .rodata=082b78fc
 0817cda0 src/io-media-nvidia/nvti_atapi_decrypt.cc .rodata=082b79e4
 0817cf20 src/io-media-nvidia/nvti_atapi_disable.cc .rodata=082b7a50
