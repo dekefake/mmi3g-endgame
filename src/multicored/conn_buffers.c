@@ -5,10 +5,9 @@
 #include "mc_log.h"
 #include "sbuff.h"
 
-conn_buffers_t *conn_buffers_init(int size, int count) __asm__("FUN_0804a3e0");
-int conn_buffers_advance(conn_buffers_t *buffers) __asm__("FUN_0804a580");
+conn_buffers_t *conn_buffers_init(int size, int count);
+int conn_buffers_advance(conn_buffers_t *buffers);
 
-extern unsigned short mc_config_flags __asm__("d_08060294");
 
 conn_buffers_t *conn_buffers_init(int size, int count)
 {
@@ -62,12 +61,12 @@ int conn_buffers_advance(conn_buffers_t *buffers)
                 if (buffers->sock->next->used != 0)
                     buffers->sock = buffers->sock->next;
             }
-            if (mc_config_flags & 0x20)
-                mc_config_flags ^= 0x20;
+            if (mc_state.flags & 0x20)
+                mc_state.flags ^= 0x20;
             if (buffers->sock->next->used == 0) {
                 do {
                     buffers->sock = buffers->sock->next;
-                    if (!(mc_config_flags & 2))
+                    if (!(mc_state.flags & 2))
                         buffers->file = buffers->sock;
                     if (buffers->sock == buffers->out->first)
                         break;

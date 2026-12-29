@@ -7,11 +7,11 @@
 #include "conn.h"
 #include "mc_log.h"
 
-void clock_time_after(struct timespec *ts, unsigned int nsec) __asm__("FUN_080439a0");
-int multicons_switch(multicons_t *mc, char channel, buffer_t *buf) __asm__("FUN_08047700");
-void *send_loop(void *arg) __asm__("FUN_08043a40");
+void clock_time_after(struct timespec *ts, unsigned int nsec);
+int multicons_switch(multicons_t *mc, char channel, buffer_t *buf);
+void *send_loop(void *arg);
 
-extern sigset_t signal_block_mask __asm__("d_080603bc");
+extern sigset_t mc_blocked_sigs;
 
 void *send_loop(void *arg)
 {
@@ -27,9 +27,9 @@ void *send_loop(void *arg)
     int i;
     int count;
 
-    pthread_sigmask(SIG_SETMASK, &signal_block_mask, NULL);
+    pthread_sigmask(SIG_SETMASK, &mc_blocked_sigs, NULL);
     pthread_getschedparam(config->send_thread, &ret, &param);
-    if (mc_features & 0x20) {
+    if (g_feature_flags & 0x20) {
         param.sched_priority += 2;
         pthread_setschedparam(pthread_self(), SCHED_RR, &param);
     } else {
@@ -40,7 +40,7 @@ void *send_loop(void *arg)
     clock_time_after(&ts, 500000000);
     pthread_mutex_lock(&config->mutex);
     MC_DEBUG(2, 4, "SendLoop() entering loop..\n");
-    while (!mc_exiting) {
+    while (!g_terminating) {
         MC_DEBUG(1, 4, "interval %d.%d\n", ts.tv_sec, ts.tv_nsec);
         ret = pthread_cond_timedwait(&config->cond, &config->mutex, &ts);
         if (ret != 0) {

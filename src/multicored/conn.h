@@ -147,29 +147,26 @@ typedef struct mc_config {
     int f20;
     pthread_t send_thread;
     pthread_t log_thread;
-    int f2c[2];
+    pthread_t process_thread;
+    int f30;
     conn_t *conns[4];
     unsigned int nconns;
-    int f48;
-    int nodelay;
-    unsigned int features;
-    int f54[37];
-    unsigned int signals;
-    int exiting;
-    int ff0[20];
-    char f140[3];
-    unsigned char overrun;
 } mc_config_t;
 
-extern mc_config_t mc_config __asm__("d_08060278");
-extern unsigned int mc_signals __asm__("d_08060360");
-extern int mc_exiting __asm__("d_08060364");
-extern pthread_mutex_t mc_conn_mutex __asm__("d_0806028c");
-extern int mc_nodelay __asm__("d_080602c4");
-extern unsigned int mc_features __asm__("d_080602c8");
+extern mc_config_t mc_state;
+extern unsigned int mc_log_size;
+extern int mc_nodelay;
+extern unsigned int g_feature_flags;
+extern char mc_version[4];
+extern unsigned int g_net_mask_list[4];
+extern char tty_path[0x80];
+extern unsigned int event_flags;
+extern int g_terminating;
+extern int g_disable_proc_info;
+extern const char *g_root_path;
 
-int conn_write(conn_t *conn, const void *data, int size) __asm__("FUN_0804a720");
-int conn_close(conn_t *conn, int flag) __asm__("FUN_0804a640");
-int conn_trigger(conn_t *conn, int events) __asm__("FUN_0804aa60");
+int conn_write(conn_t *conn, const void *data, int size);
+int conn_close(conn_t *conn, int flag);
+int conn_trigger(conn_t *conn, int events);
 
 #endif

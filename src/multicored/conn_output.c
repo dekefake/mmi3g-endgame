@@ -6,12 +6,10 @@
 #include "conn.h"
 #include "mc_log.h"
 
-int sloop_wr_check(void *loop, unsigned int fd, int mode) __asm__("FUN_08056a00");
-int conn_buffers_advance(conn_buffers_t *buffers) __asm__("FUN_0804a580");
-void conn_write_version(conn_t *conn) __asm__("FUN_0804a920");
+int sloop_wr_check(void *loop, unsigned int fd, int mode);
+int conn_buffers_advance(conn_buffers_t *buffers);
+void conn_write_version(conn_t *conn);
 
-extern pthread_cond_t mc_cond __asm__("d_08060284");
-extern unsigned short mc_config_flags __asm__("d_08060294");
 
 int conn_close(conn_t *conn, int flag)
 {
@@ -21,13 +19,13 @@ int conn_close(conn_t *conn, int flag)
         conn->sock->flags ^= 1;
     }
     conn->sock->flags |= 0x40;
-    ((mc_config_t *)conn->poll)->overrun |= 0x40;
+    ((unsigned char *)conn->poll)[0x143] |= 0x40;
     if (conn->flags & 0x800)
-        pthread_cond_signal(&mc_cond);
-    if (mc_signals & 1)
-        mc_signals ^= 1;
-    if (mc_signals & 8)
-        mc_signals ^= 8;
+        pthread_cond_signal(&mc_state.cond);
+    if (event_flags & 1)
+        event_flags ^= 1;
+    if (event_flags & 8)
+        event_flags ^= 8;
     return 0;
 }
 
@@ -83,9 +81,9 @@ void conn_write_version(conn_t *conn)
     buf[1] = 'I';
     mc_timestamp(buf + 2, &len);
     len += snprintf(buf + len, sizeof(buf) - len, "version %d.%d.%s", 4, 1, "d");
-    for (; i < mc_config.nconns; i++) {
-        len += snprintf(buf + len, sizeof(buf) - len, ", conn %d: used buffs %d", i, mc_config.conns[i]->used);
-        if (mc_config.conns[i]->overrun_in == 1)
+    for (; i < mc_state.nconns; i++) {
+        len += snprintf(buf + len, sizeof(buf) - len, ", conn %d: used buffs %d", i, mc_state.conns[i]->used);
+        if (mc_state.conns[i]->overrun_in == 1)
             len += snprintf(buf + len, sizeof(buf) - len, " OVERRUN");
     }
     len += snprintf(buf + len, sizeof(buf) - len, "\n");
@@ -106,8 +104,8 @@ int conn_trigger(conn_t *conn, int events)
                 conn->events ^= 0x8000;
             }
             conn->state = 1;
-            if (mc_config_flags & 0x1000) {
-                mc_config_flags ^= 0x1000;
+            if (mc_state.flags & 0x1000) {
+                mc_state.flags ^= 0x1000;
                 conn_write_version(conn);
             }
         } else {
@@ -116,7 +114,7 @@ int conn_trigger(conn_t *conn, int events)
                 conn->flags |= 8;
         }
         if (events == 0)
-            ret = pthread_cond_signal(&mc_cond);
+            ret = pthread_cond_signal(&mc_state.cond);
     }
     return ret;
 }

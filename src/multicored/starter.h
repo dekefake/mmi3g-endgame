@@ -46,19 +46,19 @@ typedef struct starter_ctl {
     starter_t *first;
 } starter_ctl_t;
 
-extern starter_ctl_t starters __asm__("d_08060400");
+extern starter_ctl_t mc_starter_state;
 
-starter_t *starter_create(starter_t *st) __asm__("FUN_0804dd60");
-int starter_ctl_init(starter_ctl_t *cfg) __asm__("FUN_0804de20");
-void starter_free(starter_t *st) __asm__("FUN_0804dea0");
-void starter_dump(void) __asm__("FUN_0804e0a0");
-starter_t *starter_find(const char *name, int *pos) __asm__("FUN_0804e1c0");
-void starter_sort(void) __asm__("FUN_0804e2e0");
-char *starter_command(int pid) __asm__("FUN_0804e520");
-char *starter_getenv(const char *name, int *len, char **env) __asm__("FUN_0804e580");
-int starter_expand(char **argv) __asm__("FUN_0804e640");
-int starter_run_dyna(starter_t *st) __asm__("FUN_0804e8a0");
-int starter_run(starter_t *st) __asm__("FUN_0804ecc0");
-int starter_start_pending(void) __asm__("FUN_0804f080");
+starter_t *starter_create(starter_t *st);
+int starter_ctl_init(starter_ctl_t *cfg);
+void starter_free(starter_t *st);
+void starter_dump(void);
+starter_t *starter_find(const char *name, int *pos);
+void starter_sort(void);
+char *starter_command(int pid);
+char *starter_getenv(const char *name, int *len, char **env);
+int starter_expand(char **argv);
+int starter_run_dyna(starter_t *st);
+int starter_run(starter_t *st);
+int starter_start_pending(void);
 
 #endif

@@ -1,24 +1,27 @@
 #include <arpa/inet.h>
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "conn.h"
 #include "mc_log.h"
 #include "sbuff.h"
 
-int multicons_init(conn_t *conn, multicons_t *mc) __asm__("FUN_08046ea0");
-buffer_t *multicons_input_buffer(conn_t *conn) __asm__("FUN_08046fc0");
-void multicons_flush(conn_t *conn, const char *data) __asm__("FUN_08047140");
-void multicons_set_level(conn_t *conn) __asm__("FUN_08047360");
-int multicons_select(conn_t *conn, char channel) __asm__("FUN_08047440");
-int multicons_write(conn_t *conn, const char *data, int size, char channel) __asm__("FUN_080474a0");
-int multicons_write_packet(conn_t *conn, const char *data, int size, int id) __asm__("FUN_080475c0");
-int multicons_putc(conn_t *conn, char c, char channel) __asm__("FUN_08047640");
-int multicons_switch(multicons_t *mc, char channel, buffer_t *buf) __asm__("FUN_08047700");
-multifile_t *multifile_init(multifile_t *mf) __asm__("FUN_080477c0");
-int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf) __asm__("FUN_08047820");
-void multicons_set_state(multicons_t *mc, unsigned int level) __asm__("FUN_08047fc0");
-int notify_channel(conn_t *conn, int channel, void *ocb) __asm__("FUN_08053600");
+int multicons_init(conn_t *conn, multicons_t *mc);
+buffer_t *multicons_input_buffer(conn_t *conn);
+void multicons_flush(conn_t *conn, const char *data);
+void multicons_set_level(conn_t *conn);
+int multicons_select(conn_t *conn, char channel);
+int multicons_write(conn_t *conn, const char *data, int size, char channel);
+int multicons_write_packet(conn_t *conn, const char *data, int size, int id);
+int multicons_putc(conn_t *conn, char c, char channel);
+int multicons_switch(multicons_t *mc, char channel, buffer_t *buf);
+multifile_t *multifile_init(multifile_t *mf);
+int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf);
+int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf);
+int conn_demux(conn_t *conn, const char *data, int size);
+void multicons_set_state(multicons_t *mc, unsigned int level);
+int notify_channel(conn_t *conn, int channel, void *ocb);
 
 int multicons_init(conn_t *conn, multicons_t *mc)
 {
@@ -379,6 +382,236 @@ int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf)
         mc->escaped = 0;
     }
     return out - esc;
+}
+
+int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf)
+{
+    unsigned int n = 0;
+    multicons_t *mc;
+    multifile_t *mf;
+    int len;
+    int written;
+
+    if (data == NULL || buf == NULL || size <= 0 || conn == NULL)
+        return 0;
+    mc = conn->multicons;
+    if (mc != NULL) {
+        mf = conn->multifile;
+        if (mf != NULL) {
+            while (n < size) {
+                switch (mf->state) {
+                case 0:
+                    mf->channel = data[n++];
+                    mf->state = 1;
+                    mf->offset = 0;
+                    break;
+                case 1:
+                    mf->length = (unsigned char)data[n++];
+                    mf->state = 2;
+                    break;
+                case 2:
+                    len = mf->length - mf->offset > size - n ? size - n : mf->length - mf->offset;
+                    if (conn->buffers->out->first->used == 0)
+                        conn->buffers->out->first->channel = mf->channel;
+                    if (multicons_switch(mc, mf->channel, buf) == 0)
+                        return n;
+                    written = multicons_fill(mc, data + n, len, buf);
+                    n += written;
+                    mf->offset += written;
+                    if (written < len)
+                        return n;
+                    if (mf->offset == mf->length)
+                        mf->state = 0;
+                    break;
+                default:
+                    mf->state = 0;
+                    break;
+                }
+            }
+            return n;
+        }
+    }
+    return 0;
+}
+
+static inline int channel_valid(unsigned char c)
+{
+    return (c >= 'A' && c <= 'z') || (c >= '0' && c <= '9');
+}
+
+int conn_demux(conn_t *conn, const char *data, int size)
+{
+    multicons_t *mc;
+    const unsigned char *p = data;
+    const char *start = data;
+    int i = 0;
+    int state;
+    char c;
+
+    if (conn == NULL)
+        return size;
+    mc = conn->multicons;
+    while (i < size) {
+        i++;
+        state = mc->f28;
+        if (state == 0) {
+            if (mc->escape == *p) {
+                mc->f28 = 1;
+                multicons_flush(conn, start);
+                start = ++p;
+                continue;
+            }
+            mc->nbytes++;
+            p++;
+            continue;
+        }
+        if (state == 1) {
+            switch (*p) {
+            case '#':
+                mc->f28 = 5;
+                start = ++p;
+                break;
+            case '!':
+                mc->f28 = 4;
+                start = ++p;
+                break;
+            case '\\':
+                mc->f28 = 2;
+                multicons_flush(conn, start);
+                mc->number = 0;
+                mc->digits = 0;
+                p++;
+                break;
+            case 0xe5:
+                mc->f28 = 0;
+                mc->nbytes++;
+                p++;
+                break;
+            default:
+                if (channel_valid(*p)) {
+                    multicons_flush(conn, start);
+                    mc->f28 = 0;
+                    mc->in_channel = *p;
+                    if (mc->channels[*p].buffer == NULL)
+                        multicons_flush(conn, start);
+                } else {
+                    mc->f28 = 0;
+                    mc->f38++;
+                }
+                start = ++p;
+                continue;
+            }
+            continue;
+        }
+        if (state == 5) {
+            mc->f28 = 0;
+            start = ++p;
+            continue;
+        }
+        if (state == 4) {
+            switch (*p) {
+            case '*':
+                multicons_putc(conn, '#', '!');
+            case '#':
+                mc->f28 = 0;
+                start = ++p;
+                continue;
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+                if (*p == (unsigned char)mc->f1c)
+                    multicons_putc(conn, *p, '#');
+                else
+                    mc->f1c = *p;
+                mc->f28 = 0;
+                break;
+            case 'a':
+                if (mc->state & 1) {
+                    mc->state ^= 1;
+                    multicons_set_level(conn);
+                }
+                mc->f28 = 0;
+                break;
+            case 'b':
+                if (mc->state & 2) {
+                    mc->state ^= 2;
+                    multicons_set_level(conn);
+                }
+                mc->f28 = 0;
+                break;
+            case 'c':
+                if (mc->state & 4) {
+                    mc->state ^= 4;
+                    multicons_set_level(conn);
+                }
+                mc->f28 = 0;
+                break;
+            case 'A':
+                mc->state |= 1;
+                multicons_set_level(conn);
+                mc->f28 = 0;
+                break;
+            case 'B':
+                mc->state |= 2;
+                multicons_set_level(conn);
+                mc->f28 = 0;
+                break;
+            case 'C':
+                mc->state |= 4;
+                multicons_set_level(conn);
+                mc->f28 = 0;
+                break;
+            case 'D':
+            case 'E':
+            case 'F':
+            case 'G':
+            case 'H':
+                fprintf(stderr, "invalid debuglevel switch %c\n", *p);
+                mc->f28 = 0;
+                break;
+            default:
+                mc->f28 = 0;
+                break;
+            }
+        }
+        if (mc->f28 == 2) {
+            mc->digits++;
+            if (*p < '0' || *p > '9') {
+                mc->f28 = 0;
+                mc->f38++;
+                start = ++p;
+                continue;
+            }
+            mc->number = mc->number * 10 + *p - '0';
+            if (mc->digits > 2) {
+                c = mc->number;
+                if ((unsigned int)mc->number > 0xff) {
+                    fprintf(stderr, "multicored: wrong number value in state DS_NUMBER\n");
+                } else {
+                    mc->nbytes = 1;
+                    mc->f28 = 0;
+                    multicons_flush(conn, &c);
+                }
+                start = ++p;
+            } else {
+                p++;
+            }
+        } else {
+            mc->f28 = 0;
+            mc->f38++;
+            start = ++p;
+            continue;
+        }
+    }
+    if (mc->nbytes > 0)
+        multicons_flush(conn, start);
+    MC_DEBUG(3, 0x40, "decodeBuff: %d bytes processed\n", size);
+    return size;
 }
 
 void multicons_set_state(multicons_t *mc, unsigned int level)

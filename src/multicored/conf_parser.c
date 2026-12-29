@@ -6,7 +6,7 @@
 #include "conf_parser.h"
 #include "mc_log.h"
 
-int conf_options(conf_parser_t *p, const char *text, int size) __asm__("FUN_08044580");
+int conf_options(conf_parser_t *p, const char *text, int size);
 
 int conf_options(conf_parser_t *p, const char *text, int size)
 {
@@ -272,11 +272,11 @@ void conf_parser_commit(conf_parser_t *p)
 {
     starter_t *e;
 
-    if (starters.first == NULL) {
-        starters.first = p->current;
+    if (mc_starter_state.first == NULL) {
+        mc_starter_state.first = p->current;
         return;
     }
-    for (e = starters.first; e->next != NULL; e = e->next)
+    for (e = mc_starter_state.first; e->next != NULL; e = e->next)
         ;
     e->next = p->current;
 }

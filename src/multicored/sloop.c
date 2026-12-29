@@ -8,8 +8,10 @@
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include "addr_trace.h"
 #include "conn.h"
 #include "mc_log.h"
+#include "starter.h"
 
 typedef struct sloop {
     int f0[32];
@@ -36,35 +38,30 @@ typedef struct sloop {
     int period;
 } sloop_t;
 
-extern int sloop_pid __asm__("d_080606b8");
-extern pthread_t sloop_thread __asm__("d_080606bc");
-extern int sloop_signals __asm__("d_080606c0");
+unsigned int mc_sloop_signal_time;
+unsigned int net_poll_time;
+addr_trace_t *mc_net_traces;
+int mc_daemon_pid;
+pthread_t mc_loop_thread;
+int pending_signals;
 
-int sloop_add(sloop_t *loop, conn_socket_t *sock) __asm__("FUN_08056300");
-int sloop_wr_check(sloop_t *loop, unsigned int fd, int mode) __asm__("FUN_08056a00");
-void sloop_cleanup(sloop_t *loop) __asm__("FUN_08056b20");
-void sloop_dump_set(char c, fd_set *set) __asm__("FUN_08056c60");
-void *sloop_run(void *arg) __asm__("FUN_08056d40");
-int sloop_start(sloop_t *loop, int threaded) __asm__("FUN_08057580");
+int sloop_add(sloop_t *loop, conn_socket_t *sock);
+int sloop_wr_check(sloop_t *loop, unsigned int fd, int mode);
+void sloop_cleanup(sloop_t *loop);
+void sloop_dump_set(char c, fd_set *set);
+void *sloop_run(void *arg);
+int sloop_start(sloop_t *loop, int threaded);
 
-int sloop_check(sloop_t *loop) __asm__("FUN_080564a0");
-int sloop_check_net(void) __asm__("FUN_08055a20");
-int addr_trace_clear(void) __asm__("FUN_080555e0");
-int conn_open_sockets(mc_config_t *config) __asm__("FUN_0804b360");
-extern int mc_console_std __asm__("d_08060054");
-extern int signal_last __asm__("d_080603d0");
-extern unsigned int sloop_signal_time __asm__("d_080606ac");
-extern unsigned int sloop_net_time __asm__("d_080606b0");
-extern pthread_cond_t log_cond __asm__("d_080604f0");
-extern pthread_mutex_t log_mutex __asm__("d_080604f8");
-extern struct {
-    int f0[6];
-    unsigned int next;
-} sloop_poll __asm__("d_08060440");
+int sloop_check(sloop_t *loop);
+int sloop_check_net(void);
+int addr_trace_clear(void);
+int conn_open_sockets(mc_config_t *config);
+extern int mc_use_stderr;
+extern int mc_caught_signal;
 
-void *net_entities_init(void) __asm__("FUN_08058880");
-int conn_socket_expire(void) __asm__("FUN_08056040");
-sloop_t *sloop_init(sloop_t *loop, unsigned char max) __asm__("FUN_080560e0");
+void *net_entities_init(void);
+int conn_socket_timeout(void);
+sloop_t *sloop_init(sloop_t *loop, unsigned char max);
 
 sloop_t *sloop_init(sloop_t *loop, unsigned char max)
 {
@@ -72,8 +69,8 @@ sloop_t *sloop_init(sloop_t *loop, unsigned char max)
     int allocated = 0;
 
     net_entities_init();
-    sloop_signals = 0;
-    sloop_pid = getpid();
+    pending_signals = 0;
+    mc_daemon_pid = getpid();
     if (loop == NULL) {
         sl = malloc(sizeof(*sl));
         if (sl == NULL)
@@ -121,7 +118,7 @@ sloop_t *sloop_init(sloop_t *loop, unsigned char max)
     sl->f1cc = 0;
     sl->period = 500000;
     sl->flags = 0;
-    sl->timeout = (int (*)(mc_config_t *, unsigned int))conn_socket_expire;
+    sl->timeout = (int (*)(mc_config_t *, unsigned int))conn_socket_timeout;
     return sl;
 }
 
@@ -278,8 +275,8 @@ end:
         if ((loop->flags & 0x40) && !failed)
             loop->flags ^= 0x40;
     } else {
-        if (mc_signals & 8)
-            mc_signals ^= 8;
+        if (event_flags & 8)
+            event_flags ^= 8;
         goto done;
     }
 done:
@@ -295,7 +292,7 @@ int sloop_wr_check(sloop_t *loop, unsigned int fd, int mode)
     if (mode != 0) {
         FD_SET(fd, &loop->wanted);
         loop->flags |= 0x20;
-        SignalKill_r(0, sloop_pid, sloop_thread, 21, 0, 0);
+        SignalKill_r(0, mc_daemon_pid, mc_loop_thread, 21, 0, 0);
     } else {
         if (FD_ISSET(fd, &loop->wanted))
             FD_CLR(fd, &loop->wanted);
@@ -334,7 +331,7 @@ void sloop_dump_set(char c, fd_set *set)
     char text[33];
     unsigned int i = 0;
 
-    if (!(mc_scope & 4))
+    if (!(mc_scope_bits & 4))
         return;
     for (; i < 32; i++) {
         if (FD_ISSET(i, set))
@@ -343,7 +340,7 @@ void sloop_dump_set(char c, fd_set *set)
             text[i] = '.';
     }
     text[i] = '\0';
-    MC_DEBUG(2, 4, "%c:%s flags 0x%08x\n", c, text, mc_signals);
+    MC_DEBUG(2, 4, "%c:%s flags 0x%08x\n", c, text, event_flags);
 }
 
 void *sloop_run(void *arg)
@@ -361,10 +358,10 @@ void *sloop_run(void *arg)
 
     if (loop == NULL)
         return NULL;
-    sloop_signal_time = 0;
-    sloop_net_time = 0;
+    mc_sloop_signal_time = 0;
+    net_poll_time = 0;
     pthread_getschedparam(pthread_self(), &policy, &param);
-    if (mc_features & 0x20) {
+    if (g_feature_flags & 0x20) {
         param.sched_priority += 2;
         pthread_setschedparam(pthread_self(), SCHED_RR, &param);
     } else {
@@ -374,16 +371,16 @@ void *sloop_run(void *arg)
     memset(buf, 0, sizeof(buf));
     loop->flags |= 1;
     mc_print(0, "sloop active\n");
-    if (mc_features & 3)
-        mc_signals |= 0x6000;
+    if (g_feature_flags & 3)
+        event_flags |= 0x6000;
     do {
         now = mc_time_ms();
-        if ((mc_signals & 0xe) != 0xe && now - sloop_net_time > 499) {
-            sloop_net_time = now;
+        if ((event_flags & 0xe) != 0xe && now - net_poll_time > 499) {
+            net_poll_time = now;
             if (sloop_check_net() > 0) {
                 loop->flags |= 0x40;
-                if (mc_features & 3)
-                    mc_signals |= 0x6000;
+                if (g_feature_flags & 3)
+                    event_flags |= 0x6000;
             }
         }
         FD_ZERO(&loop->readable);
@@ -394,9 +391,9 @@ void *sloop_run(void *arg)
             nfds = sloop_check(loop);
             if (nfds != 0 && loop->f144 != nfds)
                 loop->f144 = nfds;
-            if (mc_signals & 0x10) {
-                mc_signals ^= 0x10;
-                conn_open_sockets(&mc_config);
+            if (event_flags & 0x10) {
+                event_flags ^= 0x10;
+                conn_open_sockets(&mc_state);
             }
         }
         n = loop->f144;
@@ -407,19 +404,19 @@ void *sloop_run(void *arg)
             sloop_dump_set('O', &loop->readable);
         }
         sloop_dump_set('I', &loop->readable);
-        ms = loop->timeout(&mc_config, now);
+        ms = loop->timeout(&mc_state, now);
         if ((unsigned int)ms <= 500) {
             tv.tv_sec = 0;
             tv.tv_usec = ms * 1000;
         } else {
             ms = 500 - ms;
-            if (mc_signals >> 14 & 1) {
-                if (sloop_poll.next <= now) {
+            if (event_flags >> 14 & 1) {
+                if (mc_starter_state.next_start <= now) {
                     tv.tv_sec = 0;
                     tv.tv_usec = 1000;
-                } else if (sloop_poll.next - now < (unsigned int)ms) {
+                } else if (mc_starter_state.next_start - now < (unsigned int)ms) {
                     tv.tv_sec = 0;
-                    tv.tv_usec = (sloop_poll.next - now) * 1000;
+                    tv.tv_usec = (mc_starter_state.next_start - now) * 1000;
                 } else {
                     tv.tv_sec = 0;
                     tv.tv_usec = ms;
@@ -429,7 +426,7 @@ void *sloop_run(void *arg)
                 tv.tv_usec = 500000;
             }
         }
-        MC_DEBUG(1, 4, "sloop: nfds %02d, timeout usec %09d, flags 0x%02x (%d), g_flags 0x%08x\n", n, tv.tv_usec, loop->flags, loop->flags & 0x20, mc_signals);
+        MC_DEBUG(1, 4, "sloop: nfds %02d, timeout usec %09d, flags 0x%02x (%d), g_flags 0x%08x\n", n, tv.tv_usec, loop->flags, loop->flags & 0x20, event_flags);
         if (loop->flags & 0x20) {
             n = select(n, &loop->readable, &loop->writable, NULL, &tv);
         } else {
@@ -457,14 +454,14 @@ void *sloop_run(void *arg)
                 }
             }
         } else {
-            MC_DEBUG(2, 4, "sloop: %d, last signal %d, %s\n", n, signal_last, strerror(errno));
+            MC_DEBUG(2, 4, "sloop: %d, last signal %d, %s\n", n, mc_caught_signal, strerror(errno));
             if (n < 0 && errno == EBADF) {
                 mc_print(0, "INVALID descriptor in set, closing all sockets\n");
-                pthread_mutex_lock(&mc_conn_mutex);
+                pthread_mutex_lock(&mc_state.mutex);
                 sloop_cleanup(loop);
                 loop->flags = 0x40;
                 addr_trace_clear();
-                pthread_mutex_unlock(&mc_conn_mutex);
+                pthread_mutex_unlock(&mc_state.mutex);
                 delay(100);
                 continue;
             }
@@ -473,15 +470,15 @@ void *sloop_run(void *arg)
                     loop->sockets[i]->timeout((struct mc_config *)loop, loop->sockets[i], now);
             }
         }
-        if ((mc_features & 3) && now - sloop_signal_time > 999) {
-            mc_signals |= 0x2000;
-            if (pthread_mutex_trylock(&log_mutex) == 0) {
-                pthread_mutex_unlock(&log_mutex);
-                pthread_cond_signal(&log_cond);
+        if ((g_feature_flags & 3) && now - mc_sloop_signal_time > 999) {
+            event_flags |= 0x2000;
+            if (pthread_mutex_trylock(&mc_starter_state.mutex) == 0) {
+                pthread_mutex_unlock(&mc_starter_state.mutex);
+                pthread_cond_signal(&mc_starter_state.cond);
             }
         }
-    } while (!(loop->flags & 8) && !mc_exiting);
-    mc_console_std = 1;
+    } while (!(loop->flags & 8) && !g_terminating);
+    mc_use_stderr = 1;
     sloop_cleanup(loop);
     loop->flags ^= 1;
     return NULL;
@@ -493,7 +490,7 @@ int sloop_start(sloop_t *loop, int threaded)
 
     if (loop == NULL)
         return -1;
-    sloop_thread = pthread_self();
+    mc_loop_thread = pthread_self();
     if (threaded) {
         ret = pthread_create(&loop->thread, &loop->attr, sloop_run, loop);
         if (ret != 0)

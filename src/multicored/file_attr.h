@@ -26,17 +26,17 @@ typedef struct file_conn {
     pthread_mutex_t mutex;
 } file_conn_t;
 
-file_attr_t *io_attr_calloc(void) __asm__("FUN_08053fc0");
-int io_attr_init(file_attr_t *attr, const char *name, int mode) __asm__("FUN_08054060");
-void resmgr_lists_init(file_conn_t *conn) __asm__("FUN_08054140");
-void io_attr_free(file_attr_t *attr) __asm__("FUN_080541c0");
-int attr_list_lock(file_conn_t *conn) __asm__("FUN_08054260");
-int attr_list_unlock(file_conn_t *conn) __asm__("FUN_08054280");
-int list_add_sub(file_conn_t *conn, file_attr_t *dir, file_attr_t *attr) __asm__("FUN_080542a0");
-file_attr_t *attr_list_find(file_conn_t *conn, const char *name, unsigned int *mode, int *err) __asm__("FUN_08054400");
-int attr_list_remove(file_conn_t *conn, file_attr_t *attr) __asm__("FUN_08054600");
-int attr_list_count(file_attr_t *dir) __asm__("FUN_08054740");
-int attr_list_fsize(file_attr_t *attr, int *blocks) __asm__("FUN_08054780");
-int attr_list_read(file_attr_t *dir, char *buf, int *size, int count, long long *offset) __asm__("FUN_08054820");
+file_attr_t *io_attr_calloc(void);
+int io_attr_init(file_attr_t *attr, const char *name, int mode);
+void resmgr_lists_init(file_conn_t *conn);
+void io_attr_free(file_attr_t *attr);
+int attr_list_lock(file_conn_t *conn);
+int attr_list_unlock(file_conn_t *conn);
+int list_add_sub(file_conn_t *conn, file_attr_t *dir, file_attr_t *attr);
+file_attr_t *attr_list_find(file_conn_t *conn, const char *name, unsigned int *mode, int *err);
+int attr_list_remove(file_conn_t *conn, file_attr_t *attr);
+int attr_list_count(file_attr_t *dir);
+int attr_list_fsize(file_attr_t *attr, int *blocks);
+int attr_list_read(file_attr_t *dir, char *buf, int *size, int count, long long *offset);
 
 #endif

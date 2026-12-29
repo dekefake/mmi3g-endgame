@@ -1,13 +1,23 @@
 #include <ctype.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <process.h>
 #include <pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/neutrino.h>
+#include <unistd.h>
 #include "conn.h"
 #include "mc_log.h"
 #include "starter.h"
 #include "file_watch.h"
 
 extern char **environ;
+
+unsigned long long mc_time_ns(void);
+conn_socket_t *conn_socket_init(conn_socket_t *sock, unsigned char closing, int (*receive)(mc_config_t *, conn_socket_t *));
+conn_socket_t *device_socket_create(const char *path, int (*receive)(mc_config_t *, conn_socket_t *));
 
 starter_t *starter_create(starter_t *st)
 {
@@ -100,7 +110,7 @@ void starter_free(starter_t *st)
 
 void starter_dump(void)
 {
-    starter_t *st = starters.first;
+    starter_t *st = mc_starter_state.first;
     int i;
 
     mc_print(0, "-- current process starter list --\n");
@@ -127,7 +137,7 @@ starter_t *starter_find(const char *name, int *pos)
     int i;
 
     if (name != NULL && pos != NULL) {
-        st = starters.first;
+        st = mc_starter_state.first;
         *pos = 0;
         while (st != NULL) {
             if (st->names != NULL) {
@@ -156,13 +166,13 @@ void starter_sort(void)
     int n = 0;
     int i;
 
-    st = starters.first;
+    st = mc_starter_state.first;
     prev = st;
     MC_DEBUG(3, 0x10, "-- sorting--\n");
     while (st != NULL) {
         if (st->argv == NULL) {
-            if (starters.first == st) {
-                starters.first = st->next;
+            if (mc_starter_state.first == st) {
+                mc_starter_state.first = st->next;
             } else {
                 prev->next = st->next;
                 starter_free(st);
@@ -196,7 +206,7 @@ void starter_sort(void)
             n++;
         }
     }
-    for (st = starters.first; st != NULL; st = st->next) {
+    for (st = mc_starter_state.first; st != NULL; st = st->next) {
         if (st->flags & 0x2008) {
             for (i = 0; st->after[i] != NULL; i++) {
                 if (*st->after[i] == '\0')
@@ -213,7 +223,7 @@ char *starter_command(int pid)
     starter_t *st;
     char *command = NULL;
 
-    for (st = starters.first; st != NULL; st = st->next) {
+    for (st = mc_starter_state.first; st != NULL; st = st->next) {
         if (st->pid == pid) {
             command = st->argv[0];
             break;
@@ -309,13 +319,182 @@ int starter_expand(char **argv)
     return 0;
 }
 
+conn_socket_t *device_socket_create(const char *path, int (*receive)(mc_config_t *, conn_socket_t *))
+{
+    conn_socket_t *sock = NULL;
+    int fd;
+
+    if (path != NULL) {
+        fd = open(path, O_RDWR);
+        if (fd >= 0) {
+            sock = conn_socket_init(NULL, 0, receive);
+            if (sock == NULL) {
+                close(fd);
+                return NULL;
+            }
+            sock->fd = fd;
+            sock->flags |= 1;
+        }
+    }
+    return sock;
+}
+
+int starter_run_dyna(starter_t *st)
+{
+    char line[0x200];
+    int len = 0;
+    int i;
+    int pid;
+    int fd;
+
+    if (st == NULL)
+        return -1;
+    if (st->console != NULL) {
+        MC_DEBUG(0, 8, "console for dyna process already set, freeing it\n");
+        free(st->console);
+    }
+    st->console = malloc(0x40);
+    if (st->console == NULL) {
+        MC_DEBUG(0, 8, "out of memory\n");
+        return -1;
+    }
+    if (st->flags & 0x2000000) {
+        st->flags ^= 0x2000000;
+        if (starter_expand(st->argv) < 0)
+            return -1;
+    }
+    len += snprintf(line + len, sizeof(line) - len, "starting (flags 0x%08x) %s", st->flags, st->argv[0]);
+    for (i = 1; st->argv[i] != NULL; i++)
+        if (st->argv[i] != NULL)
+            len += snprintf(line + len, sizeof(line) - len, " %s", st->argv[i]);
+    line[len++] = '\n';
+    line[len] = '\0';
+    mc_print(0, line);
+    pid = vfork();
+    if (pid == -1) {
+        mc_print(0, "starting %s FAILED: %s\n", st->argv[0], strerror(errno));
+        return -1;
+    }
+    if (pid == 0) {
+        snprintf(st->console, 0x40, "%s/dyna/%08x", g_root_path, getpid());
+        fd = open(st->console, O_RDWR);
+        if (fd < 0)
+            _exit(-1);
+        if (dup2(fd, 0) != 0) {
+            perror("dup 0");
+            _exit(-1);
+        }
+        if (dup2(fd, 1) != 1) {
+            perror("dup 1");
+            _exit(-1);
+        }
+        if (dup2(fd, 2) != 2) {
+            perror("dup 2");
+            _exit(-1);
+        }
+        close(fd);
+        if (st->cwd != NULL)
+            chdir(st->cwd);
+        if (execve(st->argv[0], st->argv, st->env) == -1) {
+            perror("execve");
+            _exit(-1);
+        }
+    } else {
+        st->pid = pid;
+        st->flags |= 0x1100;
+        if (st->flags & 0x10) {
+            st->clock_id = ClockId_r(pid, 0);
+            if (st->clock_id < 0) {
+                mc_print(0, "FAILED to get ClockID: %s\n", strerror(st->clock_id & 0x0fffffff));
+                st->flags ^= 0x10;
+                return -1;
+            }
+            ClockTime_r(st->clock_id, NULL, &st->start_cpu_time);
+            st->launch_time = mc_time_ns();
+            mc_print(0, "%s, pid %d, clock_id %d\n", st->argv[0], st->pid, st->clock_id);
+        }
+    }
+    return 0;
+}
+
+int starter_run(starter_t *st)
+{
+    int fd;
+    char line[0x200];
+    int len = 0;
+    int i;
+    int pid;
+
+    if (st == NULL)
+        return -1;
+    if (st->flags & 0x2000000) {
+        st->flags ^= 0x2000000;
+        if (starter_expand(st->argv) < 0)
+            return -1;
+    }
+    fd = open(st->console, O_RDWR);
+    if (fd < 0) {
+        MC_PRINT(0, "opening console for %s, \"%s\" FAILED: %s\n", st->argv[0], st->console, strerror(errno));
+        st->flags |= 0x1000;
+        return -1;
+    }
+    len += snprintf(line + len, sizeof(line) - len, "starting (flags 0x%08x) %s", st->flags, st->argv[0]);
+    for (i = 1; st->argv[i] != NULL; i++)
+        if (st->argv[i] != NULL)
+            len += snprintf(line + len, sizeof(line) - len, " %s", st->argv[i]);
+    line[len++] = '\n';
+    line[len] = '\0';
+    mc_print(0, line);
+    pid = vfork();
+    if (pid == -1) {
+        MC_PRINT(0, "starting %s, \"%s\" FAILED: %s\n", st->argv[0], st->console, strerror(errno));
+        st->flags |= 0x1000;
+        close(fd);
+        return -1;
+    }
+    if (pid == 0) {
+        if (dup2(fd, 0) != 0) {
+            perror("dup 0");
+            _exit(-1);
+        }
+        if (dup2(fd, 1) != 1) {
+            perror("dup 1");
+            _exit(-1);
+        }
+        if (dup2(fd, 2) != 2) {
+            perror("dup 2");
+            _exit(-1);
+        }
+        close(fd);
+        if (st->cwd != NULL)
+            chdir(st->cwd);
+        if (execve(st->argv[0], st->argv, st->env) == -1) {
+            perror("execve");
+            _exit(-1);
+        }
+    } else {
+        MC_DEBUG(1, 8, "-- started %s (pid=%d, fd=%d, %s) --\n", st->argv[0], pid, fd, st->console);
+        st->pid = pid;
+        st->flags |= 0x1100;
+        if (st->flags & 0x10) {
+            st->clock_id = ClockId_r(pid, 0);
+            if (st->clock_id < 0) {
+                mc_print(0, "FAILED to get ClockID: %s\n", strerror(st->clock_id & 0x0fffffff));
+                st->flags ^= 0x10;
+                return -1;
+            }
+        }
+    }
+    return 0;
+}
+
 static inline int starter_blocked(starter_t *st)
 {
-    if ((mc_signals & 1) != 1)
+    if ((event_flags & 1) != 1)
         return 1;
-    if ((st->flags & 0x40000000) && !(mc_signals & 4))
+    if ((st->flags & 0x40000000) && !(event_flags & 4))
         return 1;
-    if ((st->flags & 0x80000000) && !(mc_signals & 8))
+    if ((st->flags & 0x80000000) && !(event_flags & 8))
         return 1;
     return 0;
 }
@@ -327,7 +506,7 @@ int starter_start_pending(void)
     unsigned int now = mc_time_ms();
     starter_t *st;
 
-    for (st = starters.first; st != NULL; st = st->next) {
+    for (st = mc_starter_state.first; st != NULL; st = st->next) {
         if (!(st->flags & 0x140)) {
             MC_DEBUG(1, 0x10, "    flags %08x, %s\n", st->flags, st->argv[0]);
             if (st->flags & 0x1000) {
@@ -354,7 +533,7 @@ int starter_start_pending(void)
             if (st->flags & 0x40000) {
                 if (st->console != NULL) {
                     if (starter_run(st) != 0) {
-                        mc_signals |= 0x4000;
+                        event_flags |= 0x4000;
                         st->flags |= 0x800000;
                     }
                 } else if (starter_run_dyna(st) != 0) {
@@ -366,7 +545,7 @@ int starter_start_pending(void)
             }
         }
     }
-    if (next != 0xffffffff && now < next && (next < starters.next_start || starters.next_start <= now))
-        starters.next_start = next;
+    if (next != 0xffffffff && now < next && (next < mc_starter_state.next_start || mc_starter_state.next_start <= now))
+        mc_starter_state.next_start = next;
     return pending;
 }

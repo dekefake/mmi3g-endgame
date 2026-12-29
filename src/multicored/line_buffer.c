@@ -4,10 +4,11 @@
 #include "line_buffer.h"
 #include "mc_log.h"
 
-extern line_buffer_t *line_buffers __asm__("d_08060058");
+line_buffer_t *line_buffers;
+void *sources;
 
-int source_write(void *conn, const char *data, int size, int source, int prio, int wait) __asm__("FUN_08045f40");
-const char *process_name(int id) __asm__("FUN_0804e520");
+int fill_outbuff(void *conn, const char *data, int size, int source, int prio, int wait);
+const char *starter_command(int id);
 
 int line_buffer_init(void)
 {
@@ -21,7 +22,7 @@ int line_buffer_flush(void *conn, line_buffer_t *line)
 
     if (line != NULL && line->len != 0) {
         len = line->len;
-        source_write(conn, line->text, len, 0x44, 5, 0);
+        fill_outbuff(conn, line->text, len, 0x44, 5, 0);
         line->len = 0;
         if (line->flags & 1)
             line->flags ^= 1;
@@ -65,7 +66,7 @@ int line_buffer_name(void *conn, line_buffer_t *line)
 
     if (line == NULL || (line->flags & 2))
         return 0;
-    name = process_name(line->id);
+    name = starter_command(line->id);
     if (name == NULL)
         return 0;
     line->len = snprintf(line->text, sizeof(line->text), "%08x|%s|\n", line->id, name);

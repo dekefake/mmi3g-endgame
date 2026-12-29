@@ -6,8 +6,8 @@
 #include "file_attr.h"
 #include "mc_log.h"
 
-file_attr_t *isodd_open(const char *path, int sflag, file_attr_t *dir, int *err) __asm__("FUN_0804f600");
-int io_open(resmgr_context_t *ctp, io_open_t *msg, file_attr_t *handle, void *extra) __asm__("FUN_08050120");
+file_attr_t *isodd_open(const char *path, int sflag, file_attr_t *dir, int *err);
+int io_open(resmgr_context_t *ctp, io_open_t *msg, file_attr_t *handle, void *extra);
 
 int io_open(resmgr_context_t *ctp, io_open_t *msg, file_attr_t *handle, void *extra)
 {
