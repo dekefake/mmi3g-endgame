@@ -18,25 +18,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_3 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836a95c");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_4 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836a980");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_5 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836aa70");
 private:
     int m_pad[6];
     int m_field;
@@ -50,25 +34,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_7 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836ab84");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_8 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836aba8");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_9 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836ac98");
 private:
     int m_pad[6];
     int m_field;
@@ -82,25 +50,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_11 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836adac");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_12 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836add0");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_13 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836aec0");
 private:
     int m_pad[6];
     int m_field;
@@ -114,25 +66,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_15 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836afd4");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_16 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836aff8");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_17 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b0e8");
 private:
     int m_pad[6];
     int m_field;
@@ -146,25 +82,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_19 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b1fc");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_20 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836b220");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_21 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b310");
 private:
     int m_pad[6];
     int m_field;
@@ -178,25 +98,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_23 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b424");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_24 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836b448");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_25 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b538");
 private:
     int m_pad[6];
     int m_field;
@@ -210,25 +114,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_27 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b64c");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_28 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836b670");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_29 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b760");
 private:
     int m_pad[6];
     int m_field;
@@ -242,25 +130,9 @@ private:
     int m_field;
 };
 
-class CAudioStreamable_31 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b874");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 class CAudioStreamable_32 {
 public:
     void *transfer(void *stream, int c, int d) __asm__("FUN_0836b898");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CAudioStreamable_33 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0836b988");
 private:
     int m_pad[6];
     int m_field;
@@ -319,21 +191,9 @@ void *CAudioStreamable_2::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_3::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_4::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_5::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -343,21 +203,9 @@ void *CAudioStreamable_6::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_7::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_8::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_9::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -367,21 +215,9 @@ void *CAudioStreamable_10::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_11::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_12::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_13::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -391,21 +227,9 @@ void *CAudioStreamable_14::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_15::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_16::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_17::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -415,21 +239,9 @@ void *CAudioStreamable_18::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_19::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_20::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_21::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -439,21 +251,9 @@ void *CAudioStreamable_22::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_23::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_24::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_25::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -463,21 +263,9 @@ void *CAudioStreamable_26::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_27::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_28::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_29::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 
@@ -487,21 +275,9 @@ void *CAudioStreamable_30::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CAudioStreamable_31::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
-    return stream;
-}
-
 void *CAudioStreamable_32::transfer(void *stream, int c, int d)
 {
     streamOpAudio_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CAudioStreamable_33::transfer(void *stream, int c, int d)
-{
-    streamOpAudio(stream, &m_field, c, d);
     return stream;
 }
 

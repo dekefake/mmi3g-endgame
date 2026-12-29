@@ -10,16 +10,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_0824d4c8");
 };
 
-class CTmcMessageStore {
-public:
-    int collect(int b) __asm__("FUN_08d65468");
-};
-
-class CTmcWrap_2 : public CTmcMessageStore {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_0825d2c0");
-};
-
 int calleeTmc(int a, int b, int c, int d) __asm__("FUN_08260280");
 int wrapTmc(int unused, int b, int c, int d) __asm__("FUN_08260304");
 int calleeTmc_2(int a, int b, int c, int d) __asm__("FUN_08260280");
@@ -38,11 +28,6 @@ int wrapTmc_4(int unused, int b, int c, int d) __asm__("FUN_08264b74");
 int CTmcWrap::call(int unused, int c, int d)
 {
     return CTmcService_3::invoke(1, c, d);
-}
-
-int CTmcWrap_2::call(int unused, int c, int d)
-{
-    return CTmcMessageStore::collect(1);
 }
 
 int wrapTmc(int unused, int b, int c, int d)

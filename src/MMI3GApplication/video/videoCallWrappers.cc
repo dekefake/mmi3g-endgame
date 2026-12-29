@@ -6,12 +6,12 @@ public:
 };
 
 int applyCVideoService(int stream, CVideoService *obj, int c, int d) __asm__("FUN_0842d584");
-class CVideoService_2 {
+class SProfileItem {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0842d5a0");
 };
 
-int applyCVideoService_2(int stream, CVideoService_2 *obj, int c, int d) __asm__("FUN_0842d5c0");
+int applyCVideoService_2(int stream, SProfileItem *obj, int c, int d) __asm__("FUN_0842d5c0");
 class CVideoService_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0842d5dc");
@@ -99,7 +99,7 @@ int applyCVideoService(int stream, CVideoService *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int applyCVideoService_2(int stream, CVideoService_2 *obj, int c, int d)
+int applyCVideoService_2(int stream, SProfileItem *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
 }

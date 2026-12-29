@@ -57,9 +57,9 @@ public:
     char m_data0[8];
 };
 
-class CNavNosibForwarder_25 {
+class CGSNavInfoPathAttribute {
 public:
-    void forward7() __asm__("FUN_08db8a90");
+    void noop() __asm__("FUN_08db8a90");
 
     char m_data0[8];
 };
@@ -70,7 +70,7 @@ public:
     void forward8() __asm__("FUN_08dbefc8");
 
     char m_unused0[8];
-    CNavNosibForwarder_25 m_8;
+    CGSNavInfoPathAttribute m_8;
     CSNavDialoguePositionBase m_16;
     CNavNosibForwarder_27 m_24;
     CSNavDialogueCurrentLDBase m_32;
@@ -109,7 +109,7 @@ CDlgAppDataBase::~CDlgAppDataBase()
     m_32.noop();
     m_24.forward5();
     m_16.forward7();
-    m_8.forward7();
+    m_8.noop();
     forward8();
 }
 

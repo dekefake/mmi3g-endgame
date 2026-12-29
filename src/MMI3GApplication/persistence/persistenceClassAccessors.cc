@@ -33,15 +33,6 @@ private:
     int m_0;
 };
 
-class SPersistenceData_2 {
-public:
-    SPersistenceData_2 *self() __asm__("FUN_08518e34");
-
-private:
-    int m_pad0[5];
-    int m_20;
-};
-
 class CPersistencyCacheIteratorBase {
 public:
     void set0(int value) __asm__("FUN_08518ea0");
@@ -107,11 +98,6 @@ void CPersistencyTransactionEvent::set0(int value)
 int CPersistencyTransactionEvent::get0() const
 {
     return m_0;
-}
-
-SPersistenceData_2 *SPersistenceData_2::self()
-{
-    return this;
 }
 
 void CPersistencyCacheIteratorBase::set0(int value)

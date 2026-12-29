@@ -61,7 +61,10 @@ public:
     CEventRecord8Field4();
     ~CEventRecord8Field4();
 
-    char m_data0[16];
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 class CEventRecord8Field5 {
@@ -141,6 +144,11 @@ CSGDeviceDataRequest2::CSGDeviceDataRequest2(CHBInputStream &stream)
 }
 
 CEventRecord8Field3::CEventRecord8Field3()
+    : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+CEventRecord8Field4::CEventRecord8Field4()
     : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }

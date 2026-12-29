@@ -60,36 +60,6 @@ public:
     CarClimateStubValueD &forward(const CarClimateStubValueD &other) __asm__("FUN_09144720");
 };
 
-class CarComfortStubValueJ {
-public:
-    CarComfortStubValueJ &operator=(const CarComfortStubValueJ &other) __asm__("FUN_0914b750");
-};
-
-class CCarForwarder_7 : public CarComfortStubValueJ {
-public:
-    CarComfortStubValueJ &forward(const CarComfortStubValueJ &other) __asm__("FUN_0914b774");
-};
-
-class CarComfortStubValueK {
-public:
-    CarComfortStubValueK &operator=(const CarComfortStubValueK &other) __asm__("FUN_0914b7e4");
-};
-
-class CCarForwarder_8 : public CarComfortStubValueK {
-public:
-    CarComfortStubValueK &forward(const CarComfortStubValueK &other) __asm__("FUN_0914b800");
-};
-
-class SSPHCarKombiArgument1 {
-public:
-    SSPHCarKombiArgument1 &operator=(const SSPHCarKombiArgument1 &other) __asm__("FUN_09154984");
-};
-
-class CCarForwarder_9 : public SSPHCarKombiArgument1 {
-public:
-    SSPHCarKombiArgument1 &forward(const SSPHCarKombiArgument1 &other) __asm__("FUN_091549a8");
-};
-
 class CarKombiStubValueE {
 public:
     CarKombiStubValueE &operator=(const CarKombiStubValueE &other) __asm__("FUN_09154b6c");
@@ -108,16 +78,6 @@ public:
 class CCarForwarder_13 : public CarKombiStubValueF {
 public:
     CarKombiStubValueF &forward(const CarKombiStubValueF &other) __asm__("FUN_09154c9c");
-};
-
-class CSPHCarKombiRequestValue {
-public:
-    CSPHCarKombiRequestValue &operator=(const CSPHCarKombiRequestValue &other) __asm__("FUN_09154d98");
-};
-
-class CCarForwarder_14 : public CSPHCarKombiRequestValue {
-public:
-    CSPHCarKombiRequestValue &forward(const CSPHCarKombiRequestValue &other) __asm__("FUN_09154ddc");
 };
 
 class CarKombiStubValueG {
@@ -189,21 +149,6 @@ CarClimateStubValueD &CCarForwarder_6::forward(const CarClimateStubValueD &other
     return CarClimateStubValueD::operator=(other);
 }
 
-CarComfortStubValueJ &CCarForwarder_7::forward(const CarComfortStubValueJ &other)
-{
-    return CarComfortStubValueJ::operator=(other);
-}
-
-CarComfortStubValueK &CCarForwarder_8::forward(const CarComfortStubValueK &other)
-{
-    return CarComfortStubValueK::operator=(other);
-}
-
-SSPHCarKombiArgument1 &CCarForwarder_9::forward(const SSPHCarKombiArgument1 &other)
-{
-    return SSPHCarKombiArgument1::operator=(other);
-}
-
 CarKombiStubValueE &CCarForwarder_12::forward(const CarKombiStubValueE &other)
 {
     return CarKombiStubValueE::operator=(other);
@@ -212,11 +157,6 @@ CarKombiStubValueE &CCarForwarder_12::forward(const CarKombiStubValueE &other)
 CarKombiStubValueF &CCarForwarder_13::forward(const CarKombiStubValueF &other)
 {
     return CarKombiStubValueF::operator=(other);
-}
-
-CSPHCarKombiRequestValue &CCarForwarder_14::forward(const CSPHCarKombiRequestValue &other)
-{
-    return CSPHCarKombiRequestValue::operator=(other);
 }
 
 CarKombiStubValueG &CCarForwarder_15::forward(const CarKombiStubValueG &other)

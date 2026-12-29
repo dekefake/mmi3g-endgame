@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CarComfortStubValueK;
+
 class CSaBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_0914b774");
@@ -10,14 +12,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090a9214");
 };
 
-class CSaBase_2 {
+class DoorLockingComfort {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0914b800");
+    CarComfortStubValueK &forward(const CarComfortStubValueK &other) __asm__("FUN_0914b800");
 };
 
-class CSaForwarder_2 : public CSaBase_2 {
+class CSaForwarder_2 : public DoorLockingComfort {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_090a9228");
+    CarComfortStubValueK &forward(const CarComfortStubValueK &other) __asm__("FUN_090a9228");
 };
 
 class E08732c08 {
@@ -64,9 +66,9 @@ int CSaForwarder::forward(int b, int c, int d)
     return CSaBase::call(b, c, d);
 }
 
-int CSaForwarder_2::forward(int b, int c, int d)
+CarComfortStubValueK &CSaForwarder_2::forward(const CarComfortStubValueK &other)
 {
-    return CSaBase_2::call(b, c, d);
+    return DoorLockingComfort::forward(other);
 }
 
 int CSaForwarder_6::forward(int b, int c, int d)

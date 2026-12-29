@@ -271,21 +271,6 @@ private:
     CTurnList m_param;
 };
 
-class SRouteSummary {
-public:
-    SRouteSummary &operator=(const SRouteSummary &other) __asm__("FUN_081cfdd0");
-    int m_0;
-};
-
-class CNavProperty_18 {
-public:
-    int notify(int id) __asm__("FUN_08e512dc");
-    int update(const SRouteSummary &value) __asm__("FUN_08e51a94");
-private:
-    int m_pad[93];
-    SRouteSummary m_param;
-};
-
 class CNavParam_19 {
 public:
     CNavParam_19 &set(int b, int c, int d) __asm__("FUN_081d115c");
@@ -607,12 +592,6 @@ int CNavProperty_17::update(const CTurnList &value)
 {
     m_param = value;
     return notify(-1073741808);
-}
-
-int CNavProperty_18::update(const SRouteSummary &value)
-{
-    m_param = value;
-    return notify(-1073741809);
 }
 
 int CNavProperty_19::update(int b, int c, int d)

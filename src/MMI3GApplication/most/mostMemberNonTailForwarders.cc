@@ -389,14 +389,6 @@ private:
     CHBParaTag m_member;
 };
 
-class CMostMemberDelegate_60 {
-public:
-    unsigned short invoke() __asm__("FUN_08fefac0");
-
-private:
-    int m_pad[89];
-    CHBParaTag m_member;
-};
 int CMostMemberDelegate::invoke(int b, int c, int d)
 {
     return m_member.invoke(b, c, d);
@@ -598,11 +590,6 @@ unsigned short CMostMemberDelegate_58::invoke()
 }
 
 unsigned short CMostMemberDelegate_59::invoke()
-{
-    return m_member.value();
-}
-
-unsigned short CMostMemberDelegate_60::invoke()
 {
     return m_member.value();
 }
