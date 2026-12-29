@@ -23,10 +23,9 @@ int bt_dlcAlloc(unsigned char m, unsigned char dlci, struct bt_ch *c, unsigned c
             ret = 0;
         } else if (dlci == ((struct bt_ch *)bt_glob.dlc[m][i - 1].ch)->f53) {
             ret = 5;
-            goto chk;
+            break;
         }
     }
-chk:
     if (ret == 0) {
         if (c->f54 & 2) {
             bt_timerStop(c->tmr, 1);
