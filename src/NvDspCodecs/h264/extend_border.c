@@ -1,5 +1,11 @@
 #include "h264_deblock.h"
 
+#ifdef H264_MAIN
+#define LINE_DMA 25
+#else
+#define LINE_DMA 23
+#endif
+
 void fn_807d9a00(void *channel, unsigned short lines);
 void fn_807d9a60(void *channel, short index);
 void decoder_dma_start(void *channel, void *from, void *to, unsigned count);
@@ -40,7 +46,7 @@ void H264(extend_lines)(H264Decoder *decoder)
     border_y = border->y;
     border_cb = border->cb;
     border_cr = border->cr;
-    in_channel = decoder->dma[23];
+    in_channel = decoder->dma[LINE_DMA];
     decoder_dma_start(in_channel, src_y, border_y, decoder->picture_luma_stride >> 2);
     decoder_dma_start(in_channel, src_cb, border_cb, decoder->picture_chroma_stride >> 2);
     decoder_dma_start(in_channel, src_cr, border_cr, decoder->picture_chroma_stride >> 2);
@@ -58,7 +64,7 @@ void H264(extend_lines)(H264Decoder *decoder)
     }
     border_y = decoder->line_border.y;
     border_cb = decoder->line_border.cb;
-    out_channel = decoder->dma[24];
+    out_channel = decoder->dma[LINE_DMA + 1];
     border_cr = decoder->line_border.cr;
     fn_807d9a60(out_channel, -decoder->picture_luma_stride);
     fn_807d9a00(out_channel, border->luma_lines);

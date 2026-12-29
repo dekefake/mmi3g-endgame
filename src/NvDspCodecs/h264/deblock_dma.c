@@ -37,7 +37,9 @@ void H264(deblock_fetch_row)(DeblockDma *dma, H264Decoder *decoder, signed char 
     unsigned short luma_stride, chroma_stride, edge_stride, chroma_edge_stride;
     unsigned char rows;
     unsigned char kind;
+#ifndef H264_MAIN
     unsigned char lines;
+#endif
     unsigned short size;
     int step;
 
@@ -65,6 +67,7 @@ void H264(deblock_fetch_row)(DeblockDma *dma, H264Decoder *decoder, signed char 
     decoder_dma_start(channel, src_cb, dst_cb, chroma_edge_stride >> 2);
     decoder_dma_start(channel, src_cr, dst_cr, chroma_edge_stride >> 2);
 
+#ifndef H264_MAIN
     step = dma->mb_step[mode];
     to = decoder->row_nonzero[side];
     lines = dma->mb_lines[mode];
@@ -81,11 +84,16 @@ void H264(deblock_fetch_row)(DeblockDma *dma, H264Decoder *decoder, signed char 
     channel = decoder->dma[2 + side];
     dma->mb += step;
     decoder_dma_start(channel, from, to, size >> 2);
+#endif
 
     channel = decoder->dma[2 + side];
     if (field) {
         from = dma->ref;
+#ifdef H264_MAIN
+        step = dma->ref_bytes[mode];
+#else
         step = dma->ref_step[mode];
+#endif
         size = dma->ref_bytes[mode];
         dma->ref += step;
         to = decoder->row_ref[side];
@@ -103,18 +111,30 @@ void H264(deblock_fetch_row)(DeblockDma *dma, H264Decoder *decoder, signed char 
 
 void H264(deblock_copy_edge)(DeblockDma *dma, H264Decoder *decoder, int side, int mode, int field)
 {
-    unsigned char rows = dma->rows[1 - field];
-    unsigned short src_stride = dma->luma_edge_stride[0] >> 2;
-    unsigned short chroma_dst_stride = dma->chroma_edge_stride[mode] >> 2;
-    unsigned short dst_stride = dma->luma_edge_stride[mode] >> 2;
-    unsigned * restrict src_cb = dma->edge_cb[side];
-    unsigned * restrict src = dma->edge_y[side];
-    unsigned * restrict dst = decoder->top_y[1 - side];
-    unsigned * restrict dst_cb = decoder->top_cb[1 - side];
-    unsigned short chroma_src_stride = dma->chroma_edge_stride[0] >> 2;
-    unsigned * restrict src_cr = dma->edge_cr[side];
-    unsigned * restrict dst_cr = decoder->top_cr[1 - side];
+    unsigned short dst_stride;
+    unsigned * restrict src_cb;
+    unsigned * restrict src;
+    unsigned *dst_cb;
+    unsigned short src_stride;
+    unsigned * restrict src_cr;
+    unsigned * restrict dst_cr;
+    unsigned * restrict dst;
     int i;
+    unsigned char rows;
+    unsigned short chroma_dst_stride;
+    unsigned short chroma_src_stride;
+
+    chroma_src_stride = dma->chroma_edge_stride[0] >> 2;
+    rows = dma->rows[1 - field];
+    chroma_dst_stride = dma->chroma_edge_stride[mode] >> 2;
+    src_stride = dma->luma_edge_stride[0] >> 2;
+    dst_stride = dma->luma_edge_stride[mode] >> 2;
+    src = dma->edge_y[side];
+    src_cb = dma->edge_cb[side];
+    dst = decoder->top_y[1 - side];
+    src_cr = dma->edge_cr[side];
+    dst_cb = decoder->top_cb[1 - side];
+    dst_cr = decoder->top_cr[1 - side];
 
 #pragma UNROLL(4)
 #pragma MUST_ITERATE(, , 4)
@@ -128,63 +148,7 @@ void H264(deblock_copy_edge)(DeblockDma *dma, H264Decoder *decoder, int side, in
         *dst_cr = *src_cr;
         src_cb += chroma_src_stride;
         dst_cb += chroma_dst_stride;
-        src_cr += chroma_src_stride;
         dst_cr += chroma_dst_stride;
+        src_cr += chroma_src_stride;
     }
-}
-
-void H264(deblock_fetch_edge)(DeblockDma *dma, H264Decoder *decoder, signed char side, signed char mode, signed char field,
-                              ReferenceWindow *window)
-{
-    unsigned char slot = window->slot;
-    unsigned char *work_y = window->work_y[slot];
-    unsigned char rows = dma->rows[field];
-    unsigned short chroma_stride = dma->chroma_stride;
-    unsigned char *src_cr = window->src_cr;
-    int chroma_step = dma->chroma_step[mode];
-    unsigned char *src_y = window->src_y;
-    unsigned char *work_cr = window->work_cr[slot];
-    unsigned short luma_stride = dma->luma_stride;
-    unsigned char *src_cb = window->src_cb;
-    unsigned char *work_cb = window->work_cb[slot];
-    int luma_step = dma->luma_step[mode];
-    unsigned short edge_stride = dma->luma_edge_stride[mode];
-    void *channel = window->channel;
-    unsigned short chroma_edge_stride = dma->chroma_edge_stride[mode];
-
-    window->src_y = src_y + luma_step;
-    window->src_cb = src_cb + chroma_step;
-    window->src_cr = src_cr + chroma_step;
-    fn_807d9a00(channel, rows);
-    fn_807d9a60(channel, luma_stride - edge_stride);
-    decoder_dma_start(channel, src_y, work_y, edge_stride >> 2);
-    fn_807d9a00(channel, rows >> 1);
-    fn_807d9a60(channel, chroma_stride - chroma_edge_stride);
-    decoder_dma_start(channel, src_cb, work_cb, chroma_edge_stride >> 2);
-    decoder_dma_start(channel, src_cr, work_cr, chroma_edge_stride >> 2);
-}
-
-void H264(deblock_set_row)(DeblockRow *row, ReferenceWindow *window, int mb_count, unsigned short mb_y)
-{
-    if (mb_count == window->width_in_mbs) {
-        row->luma_width = mb_count * 16;
-        row->chroma_width = mb_count * 8;
-        row->luma_bytes = mb_count * 16;
-        row->chroma_bytes = mb_count * 8;
-        row->unknown_a = 1;
-        row->unknown_b = 1;
-    } else {
-        row->luma_width = mb_count * 16 + 4;
-        row->chroma_width = mb_count * 8 + 4;
-        row->luma_bytes = mb_count * 16 + row->last * 4 - row->first * 4;
-        row->chroma_bytes = mb_count * 8 + row->last * 4 - row->first * 4;
-        if (row->first == 1) {
-            row->luma_offset = 4;
-            row->chroma_offset = 4;
-        }
-    }
-    row->unknown_8 = 1;
-    row->unknown_9 = 1;
-    row->luma_lines = ((mb_y == window->last_mb_y) - (mb_y == 0) + 4) * 4;
-    row->chroma_lines = row->luma_lines >> 1;
 }

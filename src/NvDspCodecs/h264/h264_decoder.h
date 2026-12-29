@@ -42,9 +42,14 @@ typedef struct {
     unsigned char *y;
     unsigned char *cb;
     unsigned char *cr;
+#ifdef H264_MAIN
+    unsigned char is_top;
+    unsigned char unknown_d[2];
+#else
     unsigned char unknown_c;
     unsigned char is_top;
     unsigned char unknown_e;
+#endif
     unsigned char luma_lines;
     unsigned char chroma_lines;
 } LineBorder;

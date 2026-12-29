@@ -1440,9 +1440,15 @@
 808f0484 h264mp_read_bit
 808f0518 h264mp_skip_bits
 808f0580 h264mp_cabac_init_engine
+808f16c0 h264mp_extend_lines
 808f2dc0 h264mp_deblock_edge_v
 808f3340 h264mp_deblock_edge_h
 808f3620 h264mp_deblock_mb
+808f3b00 h264mp_deblock_put_edge
+808f3c74 h264mp_deblock_fetch_row
+808f3f40 h264mp_deblock_copy_edge
+808f43e0 h264mp_deblock_fetch_edge
+808f4590 h264mp_deblock_set_row
 808f4f60 h264mp_default_params
 808f4fac h264mp_idma2_init
 808f5008 h264mp_idma2_get_channels

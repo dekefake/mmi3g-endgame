@@ -22,18 +22,25 @@ typedef struct {
     unsigned *edge_cr[2];
     unsigned char unknown_54[2];
     unsigned char rows[2];
+#ifdef H264_MAIN
+    unsigned char unknown_58[4];
+#endif
     unsigned char *motion;
     unsigned char *ref;
     unsigned short motion_step[3];
+#ifndef H264_MAIN
     unsigned short ref_step[2];
+#endif
     unsigned short ref_bytes[2];
     unsigned short motion_bytes[3];
+#ifndef H264_MAIN
     unsigned char unknown_74[16];
     unsigned char mb_lines[2];
     unsigned char *mb;
     unsigned char *nonzero;
     unsigned short mb_step[2];
     unsigned short mb_bytes[2];
+#endif
 } DeblockDma;
 
 typedef struct {
@@ -43,15 +50,33 @@ typedef struct {
     unsigned char *src_y;
     unsigned char *src_cb;
     unsigned char *src_cr;
+#ifdef H264_MAIN
+    unsigned char unknown_34[36];
+    unsigned short margin_lines;
+    unsigned short luma_margin;
+    unsigned short chroma_margin;
+    unsigned char unknown_5e[12];
+    unsigned short width_in_mbs;
+    unsigned char unknown_6c[7];
+#else
     unsigned char unknown_34[48];
     unsigned short width_in_mbs;
     unsigned char unknown_66[5];
+#endif
     unsigned char slot;
     void *channel;
     unsigned char unknown_70[8];
     unsigned char *work_y[3];
     unsigned char *work_cb[3];
     unsigned char *work_cr[3];
+#ifdef H264_MAIN
+    unsigned char rows[2];
+    unsigned char unknown_a6[2];
+    int luma_step[2];
+    int chroma_step[2];
+    unsigned short luma_edge_stride[2];
+    unsigned short chroma_edge_stride[2];
+#endif
 } ReferenceWindow;
 
 typedef struct {
