@@ -254,6 +254,7 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+809a5c00 24c src/NvDspCodecs/sbcenc/sbcenc_codec.c .text -o2 --symdebug:none
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o3
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
