@@ -1,3 +1,6 @@
+#define MCASP_MD_PAUSE 0x81
+#define MCASP_MD_RESUME 0x82
+#define MCASP_MD_SET_TRANSMIT_HOOK 0x83
 #include "mcasp_md.h"
 
 #define CHANNEL_RCV 0
@@ -252,7 +255,7 @@ int mcasp_md_bind_dev(McaspPort **device, int id, McaspDevParams *dev_params)
         return IOM_EBADARGS;
     }
     port = &mcasp_md_ports[id];
-    in_use = fn_8097a56c(&port->in_use, 1);
+    in_use = ATM_setu(&port->in_use, 1);
     if (in_use) {
         return IOM_EALLOC;
     }
@@ -265,7 +268,7 @@ int mcasp_md_bind_dev(McaspPort **device, int id, McaspDevParams *dev_params)
     attrs.intr_mask = params->edma_intr_mask;
     attrs.cc_mask = 1;
     attrs.arg = 0;
-    fn_8097a840(edma_irq, EDMA_intDispatcher, -1, &attrs);
+    HWI_dispatchPlug(edma_irq, EDMA_intDispatcher, -1, &attrs);
     port->hclk = params->hclk;
     port->clk = params->clk;
     port->fsync = params->fsync;
@@ -290,22 +293,45 @@ int mcasp_md_bind_dev(McaspPort **device, int id, McaspDevParams *dev_params)
         } else {
             xmt_irq = 6;
         }
-        IRQ_map(fn_807d98c0(port->mcasp), xmt_irq);
-        IRQ_map(fn_807d9860(port->mcasp), rcv_irq);
+        IRQ_map(MCASP_getXmtEventId(port->mcasp), xmt_irq);
+        IRQ_map(MCASP_getRcvEventId(port->mcasp), rcv_irq);
         attrs.intr_mask = params->rcv_intr_mask;
         attrs.cc_mask = 1;
         attrs.arg = (void *)CHANNEL_RCV;
-        fn_8097a840(rcv_irq, mcasp_error_isr, -1, &attrs);
+        HWI_dispatchPlug(rcv_irq, mcasp_error_isr, -1, &attrs);
         attrs.intr_mask = params->xmt_intr_mask;
         attrs.cc_mask = 1;
         attrs.arg = (void *)CHANNEL_XMT;
-        fn_8097a840(xmt_irq, mcasp_error_isr, -1, &attrs);
+        HWI_dispatchPlug(xmt_irq, mcasp_error_isr, -1, &attrs);
     } else {
         port->error_callback.handler = 0;
     }
     mcasp_md_silence = 0;
     mcasp_md_discard = 0;
     *device = port;
+    return IOM_COMPLETED;
+}
+
+int mcasp_md_control_chan(McaspChannel *chan, unsigned cmd, int arg)
+{
+    McaspChannel *channel = chan;
+    int csr;
+
+    if (cmd == MCASP_MD_PAUSE) {
+        channel->paused = 1;
+        csr = HWI_disable();
+        if (channel->submit_count > 0) {
+            EDMA_link(channel->edma, channel->loop_table);
+        }
+        HWI_restore(csr);
+    } else if (cmd == MCASP_MD_RESUME && channel->paused == 1) {
+        channel->paused = 0;
+        if (channel->submit_count > 0 && !channel->abort_packet) {
+            EDMA_link(channel->edma, channel->tables[channel->write_index ^ 1]);
+        }
+    } else if (cmd == MCASP_MD_SET_TRANSMIT_HOOK) {
+        channel->transmit_hook = (void (*)(void))arg;
+    }
     return IOM_COMPLETED;
 }
 
@@ -335,7 +361,7 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
         channel = &port->channels[CHANNEL_XMT];
         channel->mode = CHANNEL_XMT;
     }
-    in_use = fn_8097a56c(&channel->in_use, 1);
+    in_use = ATM_setu(&channel->in_use, 1);
     if (in_use) {
         return IOM_EALLOC;
     }
@@ -374,9 +400,9 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
         return IOM_EALLOC;
     }
     if (channel->mode == CHANNEL_RCV) {
-        data_address = fn_807d9b20(port->mcasp);
+        data_address = MCASP_getRbufAddr(port->mcasp);
     } else {
-        data_address = fn_807d99a0(port->mcasp);
+        data_address = MCASP_getXbufAddr(port->mcasp);
     }
     if (channel->mode == CHANNEL_RCV) {
         loop.src = data_address;
@@ -408,7 +434,7 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
     IRQ_enable(IRQ_EVT_EDMAINT);
     EDMA_enableChannel(channel->edma);
     if (channel->mode == CHANNEL_RCV) {
-        in_use = fn_8097a56c(&port->started, 1);
+        in_use = ATM_setu(&port->started, 1);
         if (port->hclk == MCASP_MD_CLOCK_RCV) {
             MCASP_enableHclk(port->mcasp, MCASP_RCV);
             while (!MCASP_BIT(port->mcasp, MCASP_GBLCTL, GBLCTL_RHCLKRST))
@@ -446,7 +472,7 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
                 ;
         }
     } else {
-        in_use = fn_8097a56c(&port->started, 1);
+        in_use = ATM_setu(&port->started, 1);
         if (port->hclk == MCASP_MD_CLOCK_XMT) {
             MCASP_enableHclk(port->mcasp, MCASP_XMT);
             while (!MCASP_BIT(port->mcasp, MCASP_GBLCTL, GBLCTL_XHCLKRST))
@@ -495,7 +521,7 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
                 }
                 MCASP_SET(port->mcasp, MCASP_RINTCTL, INTCTL_CKFAIL, 1);
             }
-            IRQ_enable(fn_807d9860(port->mcasp));
+            IRQ_enable(MCASP_getRcvEventId(port->mcasp));
         }
     } else {
         if (port->error_callback.handler) {
@@ -506,7 +532,7 @@ int mcasp_md_create_chan(McaspChannel **chan, McaspPort *device, char *name, int
                 }
                 MCASP_SET(port->mcasp, MCASP_XINTCTL, INTCTL_CKFAIL, 1);
             }
-            IRQ_enable(fn_807d98c0(port->mcasp));
+            IRQ_enable(MCASP_getXmtEventId(port->mcasp));
         }
     }
     *chan = channel;
@@ -520,7 +546,7 @@ int mcasp_md_delete_chan(McaspChannel *chan)
 
     mcasp_free_channel(channel, FREE_ALL);
     if (channel->mode == CHANNEL_RCV) {
-        fn_807d97e0(port->mcasp);
+        MCASP_resetRcv(port->mcasp);
     } else {
         MCASP_resetXmt(port->mcasp);
     }
@@ -589,6 +615,6 @@ int mcasp_md_unbind_dev(McaspPort *device)
     McaspPort *port = device;
 
     port->in_use = 0;
-    fn_807d8300(port->mcasp);
+    MCASP_close(port->mcasp);
     return IOM_COMPLETED;
 }

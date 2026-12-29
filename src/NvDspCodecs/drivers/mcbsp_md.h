@@ -53,7 +53,7 @@ extern IOM_Fxns mcbsp_md_fxns;
 
 extern int mcbsp_md_bind_dev(McbspPort **device, int id, McbspDevParams *dev_params);
 extern int mcbsp_md_unbind_dev(McbspPort *device);
-extern int fn_8097ae80();
+extern int IOM_mdNotImpl();
 extern int mcbsp_md_create_chan(McbspChannel **chan, McbspPort *device, char *name, int mode,
                                 McbspChanParams *chan_params, IOM_TiomCallback callback, void *callback_arg);
 extern int mcbsp_md_delete_chan(McbspChannel *chan);

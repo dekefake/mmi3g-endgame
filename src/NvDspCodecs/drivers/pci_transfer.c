@@ -20,7 +20,7 @@ static unsigned pci_mode;
 
 static int pci_transfer_idle(void)
 {
-    if (PCI_xfrTest() == 0 && fn_807d9760() == 0) {
+    if (PCI_xfrTest() == 0 && PCI_curByteCntGet() == 0) {
         return 1;
     } else {
         return 0;

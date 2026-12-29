@@ -26,8 +26,12 @@
 #define CLOCK_SAMPLE_PERIOD 10
 #define CLOCK_MIN_CHANGES 10
 
+#define CACHE_EMIFA_CE20 0x01848200
+#define CACHE_EMIFA_CE21 0x01848204
+
 extern far void fn_807d9600(void);
 extern far void _CSL_init(int config);
+extern far void CACHE_enableCaching(unsigned mar);
 
 void board_csl_init(void)
 {
@@ -141,4 +145,39 @@ int video_port1_clock_present(void)
     } else {
         return 0;
     }
+}
+extern near int audio_port_is_video;
+
+void board_select_audio_port(void)
+{
+    unsigned percfg = 0;
+    int level = -1;
+    int previous = 0;
+    int changes = 0;
+    int present = 0;
+
+    video_port1_pins_init();
+    if (video_port1_clock_present()) {
+        audio_port_is_video = 1;
+    } else {
+        mcasp0_pins_init();
+        if (mcasp0_clock_present()) {
+            audio_port_is_video = 0;
+        } else {
+        }
+    }
+}
+
+void board_init(void)
+{
+    unsigned percfg;
+
+    board_csl_init();
+    PCFGLOCK_WRITE = PCFGLOCK_KEY;
+    PERCFG_WRITE = PERCFG_ALL;
+    percfg = PERCFG;
+    audio_port_is_video = 1;
+    board_delay_loops(PERCFG_SETTLE_LOOPS);
+    CACHE_enableCaching(CACHE_EMIFA_CE20);
+    CACHE_enableCaching(CACHE_EMIFA_CE21);
 }

@@ -81,12 +81,12 @@ extern far void MCASP_enableClk(MCASP_Handle handle, unsigned direction);
 extern far void MCASP_enableSers(MCASP_Handle handle, unsigned direction);
 extern far void MCASP_enableSm(MCASP_Handle handle, unsigned direction);
 extern far void MCASP_enableFsync(MCASP_Handle handle, unsigned direction);
-extern far void fn_807d8300(MCASP_Handle handle);
-extern far void fn_807d97e0(MCASP_Handle handle);
-extern far unsigned fn_807d9860(MCASP_Handle handle);
-extern far unsigned fn_807d98c0(MCASP_Handle handle);
-extern far unsigned fn_807d99a0(MCASP_Handle handle);
+extern far void MCASP_close(MCASP_Handle handle);
+extern far void MCASP_resetRcv(MCASP_Handle handle);
+extern far unsigned MCASP_getRcvEventId(MCASP_Handle handle);
+extern far unsigned MCASP_getXmtEventId(MCASP_Handle handle);
+extern far unsigned MCASP_getXbufAddr(MCASP_Handle handle);
 extern far unsigned fn_807d99c0(MCASP_Handle handle);
-extern far unsigned fn_807d9b20(MCASP_Handle handle);
+extern far unsigned MCASP_getRbufAddr(MCASP_Handle handle);
 
 #endif

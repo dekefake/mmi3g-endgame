@@ -1,51 +1,17 @@
 # address size source section flags
-80791f00 64 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_queue_get --mem_model:code=far
-80791f64 7c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_queue_put --mem_model:code=far
-80791fe0 f8 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_free_channel --mem_model:code=far
-807920d8 300 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_complete_packet --mem_model:code=far
-807923d8 178 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_receive_done --mem_model:code=far
-80792550 240 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_transmit_done --mem_model:code=far
-80792790 480 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_error_isr --mem_model:code=far
-80792c10 22c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_load_packet --mem_model:code=far
-80792e3c 49c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_bind_dev --mem_model:code=far
-80793484 11b0 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_create_chan --mem_model:code=far
-80794634 a4 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_delete_chan --mem_model:code=far
-807946d8 3f0 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_submit_chan --mem_model:code=far
-80794ac8 58 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_unbind_dev --mem_model:code=far
-807ad900 f8 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_free_channel
-807ad9f8 d8 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_complete_packet
-807adad0 ec src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_receive_done
-807adbbc ec src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_transmit_done
-807adca8 228 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_load_packet
-807aded0 7c8 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_md_bind_dev
-807ae698 734 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_md_create_chan
-807aedcc d0 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_md_delete_chan
-807aee9c c0 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_md_submit_chan
-807aef5c 58 src/NvDspCodecs/drivers/mcbsp_md.c .text:_mcbsp_md_unbind_dev
-807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
-807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
-807c57c0 38 src/NvDspCodecs/drivers/board.c .text:_board_csl_init
-807c57f8 70 src/NvDspCodecs/drivers/board.c .text:_board_delay_loops
-807c5868 34 src/NvDspCodecs/drivers/board.c .text:_board_delay
-807c589c 24 src/NvDspCodecs/drivers/board.c .text:_board_write_register
-807c58c0 50 src/NvDspCodecs/drivers/board.c .text:_board_read_pin
-807c5910 c4 src/NvDspCodecs/drivers/board.c .text:_mcasp0_pins_init
-807c59d4 98 src/NvDspCodecs/drivers/board.c .text:_video_port1_pins_init
-807c5a6c 134 src/NvDspCodecs/drivers/board.c .text:_mcasp0_clock_present
-807c5ba0 134 src/NvDspCodecs/drivers/board.c .text:_video_port1_clock_present
+80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
+807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
+807c57c0 660 src/NvDspCodecs/drivers/board.c .text
 807c5e20 60 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_idle
 807c5f4c e8 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_write_word_start
 807c6034 34 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_read_word_finish
 807c6068 1ec src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_start
 807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
 807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
-807c63a0 2d4 src/NvDspCodecs/drivers/mcasp_codec_md.c .text:_mcasp_codec_md_bind_dev --mem_model:code=far
-807c6674 14c src/NvDspCodecs/drivers/mcasp_codec_md.c .text:_mcasp_codec_md_create_chan --mem_model:code=far
-807c67c0 a4 src/NvDspCodecs/drivers/mcasp_codec_md.c .text:_mcasp_codec_md_control_chan --mem_model:code=far
-807c6864 88 src/NvDspCodecs/drivers/mcasp_codec_md.c .text:_mcasp_codec_init --mem_model:code=far
-807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
-807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
-807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far

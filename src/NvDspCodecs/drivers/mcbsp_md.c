@@ -20,7 +20,7 @@ enum { FREE_NOTHING_ALLOCATED = 1, FREE_TCC, FREE_LOOP_TABLE, FREE_TABLES, FREE_
 static McbspPort mcbsp_md_port;
 static int mcbsp_md_edma_events[2][2] = {{13, 12}, {15, 14}};
 IOM_Fxns mcbsp_md_fxns = {
-    mcbsp_md_bind_dev,    mcbsp_md_unbind_dev,  fn_8097ae80,
+    mcbsp_md_bind_dev,    mcbsp_md_unbind_dev,  IOM_mdNotImpl,
     mcbsp_md_create_chan, mcbsp_md_delete_chan, mcbsp_md_submit_chan,
 };
 
@@ -136,7 +136,7 @@ int mcbsp_md_bind_dev(McbspPort **device, int id, McbspDevParams *dev_params)
         return IOM_EBADARGS;
     }
     port = &mcbsp_md_port;
-    in_use = fn_8097a56c(&port->in_use, 1);
+    in_use = ATM_setu(&port->in_use, 1);
     if (in_use) {
         return IOM_EALLOC;
     }
@@ -149,7 +149,7 @@ int mcbsp_md_bind_dev(McbspPort **device, int id, McbspDevParams *dev_params)
     attrs.intr_mask = params->edma_intr_mask;
     attrs.cc_mask = 1;
     attrs.arg = 0;
-    fn_8097a840(params->edma_irq, EDMA_intDispatcher, -1, &attrs);
+    HWI_dispatchPlug(params->edma_irq, EDMA_intDispatcher, -1, &attrs);
     port->unknown_c = 0;
     port->device = id;
     port->mcbsp = MCBSP_open(id, MCBSP_OPEN_RESET);
@@ -212,7 +212,7 @@ int mcbsp_md_create_chan(McbspChannel **chan, McbspPort *device, char *name, int
         channel = &port->channels[CHANNEL_XMT];
         channel->mode = CHANNEL_XMT;
     }
-    in_use = fn_8097a56c(&channel->in_use, 1);
+    in_use = ATM_setu(&channel->in_use, 1);
     if (in_use) {
         return IOM_EALLOC;
     }
@@ -244,9 +244,9 @@ int mcbsp_md_create_chan(McbspChannel **chan, McbspPort *device, char *name, int
         return IOM_EALLOC;
     }
     if (channel->mode == CHANNEL_RCV) {
-        data_address = fn_807d99e0(port->mcbsp);
+        data_address = MCBSP_getRcvAddr(port->mcbsp);
     } else {
-        data_address = fn_807d98a0(port->mcbsp);
+        data_address = MCBSP_getXmtAddr(port->mcbsp);
     }
     if (channel->mode == CHANNEL_RCV) {
         loop.src = data_address;

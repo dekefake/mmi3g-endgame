@@ -50,7 +50,7 @@ extern far MCBSP_Handle MCBSP_open(int device, unsigned flags);
 extern far void MCBSP_close(MCBSP_Handle handle);
 extern far unsigned MCBSP_getRcvEventId(MCBSP_Handle handle);
 extern far unsigned MCBSP_getXmtEventId(MCBSP_Handle handle);
-extern far unsigned fn_807d98a0(MCBSP_Handle handle);
-extern far unsigned fn_807d99e0(MCBSP_Handle handle);
+extern far unsigned MCBSP_getXmtAddr(MCBSP_Handle handle);
+extern far unsigned MCBSP_getRcvAddr(MCBSP_Handle handle);
 
 #endif

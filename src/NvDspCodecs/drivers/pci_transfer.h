@@ -19,7 +19,7 @@ extern far void PCI_xfrStart(unsigned mode);
 extern far unsigned PCI_xfrTest(void);
 extern far void PCI_xfrFlush(void);
 extern far void PCI_xfrByteCntSet(unsigned count);
-extern far unsigned fn_807d9760(void);
+extern far unsigned PCI_curByteCntGet(void);
 
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);

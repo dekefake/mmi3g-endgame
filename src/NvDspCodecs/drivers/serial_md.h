@@ -66,8 +66,8 @@ extern far void IRQ_enable(unsigned event);
 extern far void IRQ_clear(unsigned event);
 extern far void CACHE_clean(int region, void *address, unsigned words);
 extern far void CACHE_flush(int region, void *address, unsigned words);
-extern unsigned fn_8097a56c(unsigned *address, unsigned value);
-extern void fn_8097a840(int vector, void (*handler)(), int stack, HWI_Attrs *attrs);
+extern unsigned ATM_setu(unsigned *address, unsigned value);
+extern void HWI_dispatchPlug(int vector, void (*handler)(), int stack, HWI_Attrs *attrs);
 extern void fn_8079fc24(void *arg);
 
 #endif

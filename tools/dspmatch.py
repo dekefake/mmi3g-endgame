@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dspmatch.py [--at function=address]... [--flags "..."] [--show] <source.c>: compile with TI's compiler, compare with the image"""
+"""dspmatch.py [--at function=address]... [--flags "..."] [--whole] [--show] <source.c>: compile with TI's compiler, compare with the image"""
 import argparse
 import os
 import re
@@ -10,10 +10,11 @@ import tempfile
 import dspasm
 import ticoff
 
-FLAGS = "-mv6400 -g --mem_model:data=far -mo"
+FLAGS = "-mv6400 -g --mem_model:data=far"
 ELF = "firmware/3gh-k0257/0257_6---5th_3_MU9308_efs-system_41/etc/NvDspCodecs.elf"
 CGT = "out/build-hnav/NvDspCodecs/cgt"
-MASKS = {"abs32": 0, "pcr21": ~(0x1fffff << 7), "low16": ~(0xffff << 7), "high16": ~(0xffff << 7)}
+MASKS = {"abs32": 0, "pcr21": ~(0x1fffff << 7), "low16": ~(0xffff << 7), "high16": ~(0xffff << 7),
+         **{kind: ~(0x7fff << 8) for kind in ticoff.SCALES}}
 
 
 def trimmed(section):
@@ -67,6 +68,8 @@ def targets(section, address, have):
         if r.kind == "low16":
             low.setdefault((key, r.addend & 0xffff), []).append(value)
             continue
+        if r.kind in ticoff.SCALES:
+            value += ticoff.STATIC_BASE
         if r.kind == "high16":
             lows = low.get((key, r.addend & 0xffff))
             if not lows:
@@ -87,6 +90,7 @@ def main():
     p.add_argument("source")
     p.add_argument("--at", action="append", default=[])
     p.add_argument("--flags", default="")
+    p.add_argument("--whole", action="store_true", help="the file's .text as one section, as nVidia built it")
     p.add_argument("--show", action="store_true")
     p.add_argument("--elf", default=ELF)
     p.add_argument("--cgt", default=CGT)
@@ -96,7 +100,7 @@ def main():
     records = dspasm.records(open(args.elf, "rb").read())
     names = dict(dspasm.symbols(args.symbols))
     with tempfile.TemporaryDirectory() as work:
-        subprocess.run([args.cgt + "/bin/cl6x", *(FLAGS + " " + args.flags).split(), "-i" + os.path.dirname(args.source),
+        subprocess.run([args.cgt + "/bin/cl6x", *(FLAGS + ("" if args.whole else " -mo") + " " + args.flags).split(), "-i" + os.path.dirname(args.source),
                         "-isrc/NvDspCodecs", "-i" + args.cgt + "/include", "-c", "-fr" + work, "-ft" + work, args.source], check=True)
         stem = os.path.splitext(os.path.basename(args.source))[0]
         sections = ticoff.read("%s/%s.obj" % (work, stem))
