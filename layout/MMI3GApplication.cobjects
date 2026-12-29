@@ -9000,6 +9000,11 @@ split src/MMI3GApplication/netfront/event_forwarders.c
 split src/MMI3GApplication/netfront/ui_request_shims.c
 split src/MMI3GApplication/netfront/browser_cache_ops.c
 split src/MMI3GApplication/netfront/pagedstore_cursor.c
+split src/MMI3GApplication/netfront/render_items.c
+split src/MMI3GApplication/netfront/dom_bindings.c
+split src/MMI3GApplication/netfront/box_builders.c
+split src/MMI3GApplication/netfront/transfer_queue.c
+split src/MMI3GApplication/netfront/memory_alloc.c
 split src/MMI3GApplication/famhi2/oslift_nosib.c
 split src/MMI3GApplication/swdl/swdlDisplayHelpers.cc
 split src/MMI3GApplication/car/diagSetters5.cc
