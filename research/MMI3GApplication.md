@@ -3137,3 +3137,11 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - Unused second object slot or saved register: `081553e0`, `08de27d8`, `082c2f7c`.
 - Function-local statics whose exit handlers are defined as wrappers in other sources: `08e5b154`, `08e70028`. Move the wrappers first.
 - `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
+
+- Parked from `leaf/calls.cc` and `leaf/calls_nosib.cc`: 0x8232520 (`CGtmTourDirectory` constructor: the 7240 literal is
+  loaded before the two directory pointers are stored; three statement orders tried), 0x88e47b0 (`~COnOffFSM`: ours keeps
+  `this + 24` and `this + 40` in r11/r12 from the vptr stores for the base destructors; with a label in between, such as a
+  member array, the registers are right but its loop is too much).
+- Static initialisers left as generated pairs in `leaf/calls.cc`: 0x8cfde94 (r9/r10 swapped), 0x926ba98 and 0x92a0284 (one
+  literal load earlier), 0x930c01c (register order), 0x8236c18 and 0x931ea58 (only a shared static, so GCC names the entry
+  points after the file), 0x92ec3ec (its `.bss` holds a texture shared with other sources).

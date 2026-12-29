@@ -324,6 +324,16 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **A last call that the original does not tail-call** (`jsr` and the epilogue where ours ends in `jmp`, in a unit
   whose other functions do tail-call): its result went into a dead local the sibcall pass still sees, `int ok = 1;
   ok &= b->Add(...);` (`int ok = b->Add(...)` alone is dropped first and still tail-calls). ndr `CWheelPolarity::Save`.
+  In a constructor or destructor the same `jsr` means that a base or a member has a destructor, even an empty inline
+  one or a declared one of a polymorphic base; where the original does tail-call, declare the base with another
+  virtual function and no destructor. A callee that returns its pointer in a small class by value (`CGImagePtr
+  load(...)`, `return load(...)`) also keeps `jsr`, with the address in `r0`.
+- **A base subobject at a non-zero offset constructed before the vptr store**: an object without virtual functions
+  is a base class, not a member (a member is constructed after the store). The polymorphic base still gets offset 0
+  when it is declared second, but is then constructed second (nav `CGNavDevLaneInfos`).
+- **A `.ctors` entry that points at a function with no `(1, 65535)` pair**: a static initialiser whose objects have
+  no destructor. It is a source with the plain definitions (`int version = getVersion();`), last definition at the
+  lowest address.
 - **A global object loaded ahead of the arguments and copied to `r4`** (`mov.l @rG,r2` first, `mov r2,r4` at the
   call) where ours loads it straight into `r4` in the delay slot: the object came through an inline accessor or a
   pointer local (`senTrace(senTracer(), ...)`), whose result is a pseudo of its own (ndr NavLibs DR traces).
