@@ -20,26 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08082d10");
 };
 
-class CHbNosibBase_3 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_081c47a0");
-};
-
-class CHbNosibForwarder_4 : public CHbNosibBase_3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_081c47f8");
-};
-
-class L08419c5c {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08419c5c");
-};
-
-class CHbNosibForwarder_5 : public L08419c5c {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08419d10");
-};
-
 class E0860ca4c {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08609ae0");
@@ -63,16 +43,6 @@ public:
 class CSPHSwdlLoggingClientBase : public CSPHSwdlLoggingClientBaseBase {
 public:
     void forward(int b, int c, int d) __asm__("FUN_08722c10");
-};
-
-class L088c8680 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_088c8680");
-};
-
-class CHbNosibForwarder_10 : public L088c8680 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_088c8d40");
 };
 
 class CHbNosibBase_5 {
@@ -100,15 +70,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_089bd7d4");
 };
 
-class CHbNosibBase_9 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_093b4144");
-};
-
-class CHbNosibForwarder_16 : public CHbNosibBase_9 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_093b4244");
-};
 void CHbNosibForwarder::forward(int b, int c, int d)
 {
     CHbNosibBase::call(b, c, d);
@@ -117,16 +78,6 @@ void CHbNosibForwarder::forward(int b, int c, int d)
 void CHbNosibForwarder_2::forward(int b, int c, int d)
 {
     CHbNosibBase_2::call(b, c, d);
-}
-
-void CHbNosibForwarder_4::forward(int b, int c, int d)
-{
-    CHbNosibBase_3::call(b, c, d);
-}
-
-void CHbNosibForwarder_5::forward(int b, int c, int d)
-{
-    L08419c5c::destroy(b, c, d);
 }
 
 void CHbNosibForwarder_8::forward(int b, int c, int d)
@@ -144,11 +95,6 @@ void CSPHSwdlLoggingClientBase::forward(int b, int c, int d)
     CSPHSwdlLoggingClientBaseBase::call(b, c, d);
 }
 
-void CHbNosibForwarder_10::forward(int b, int c, int d)
-{
-    L088c8680::destroy(b, c, d);
-}
-
 void CHbNosibForwarder_11::forward(int b, int c, int d)
 {
     CHbNosibBase_5::call(b, c, d);
@@ -162,9 +108,4 @@ void CHbNosibForwarder_12::forward(int b, int c, int d)
 void UPD_ID_informationRipEvent::forward(int b, int c, int d)
 {
     CSPHSwdlLoggingClientBaseBase::call(b, c, d);
-}
-
-void CHbNosibForwarder_16::forward(int b, int c, int d)
-{
-    CHbNosibBase_9::call(b, c, d);
 }

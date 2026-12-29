@@ -14,26 +14,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0804d400");
 };
 
-class CSGBluetoothText {
-public:
-    int equals(int b) __asm__("FUN_0806d7e8");
-};
-
-class CSwdlForwarder : public CSGBluetoothText {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08609cf4");
-};
-
-class CSwdlBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0813706c");
-};
-
-class CSwdlForwarder_2 : public CSwdlBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08609d08");
-};
-
 class CHBStringOrder {
 public:
     int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
@@ -82,16 +62,6 @@ public:
 int CSwdlMessage::forward(int b, int c, int d)
 {
     return CSwdlBase::call(b, c, d);
-}
-
-int CSwdlForwarder::forward(int b, int c, int d)
-{
-    return CSGBluetoothText::equals(b);
-}
-
-int CSwdlForwarder_2::forward(int b, int c, int d)
-{
-    return CSwdlBase_3::call(b, c, d);
 }
 
 int CSwdlForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)

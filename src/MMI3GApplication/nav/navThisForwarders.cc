@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CSWNamedVersion;
-
 class CWayPosition;
 
 class CNavBase {
@@ -282,16 +280,6 @@ public:
 class CNavForwarder_59 : public CNavBase_59 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08303d44");
-};
-
-class CSWVersionMap {
-public:
-    const CSWNamedVersion &at(int index) const __asm__("FUN_0860f648");
-};
-
-class CNavForwarder_61 : public CSWVersionMap {
-public:
-    const CSWNamedVersion &forward(int index) __asm__("FUN_0868a854");
 };
 
 class CNavBase_62 {
@@ -825,11 +813,6 @@ int CNavForwarder_58::forward(int b, int c, int d)
 int CNavForwarder_59::forward(int b, int c, int d)
 {
     return CNavBase_59::call(b, c, d);
-}
-
-const CSWNamedVersion &CNavForwarder_61::forward(int index)
-{
-    return at(index);
 }
 
 int CGNavDevRGAlternativSM::forward(int b, int c, int d)
