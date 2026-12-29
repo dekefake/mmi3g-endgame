@@ -498,9 +498,9 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   `--defsym` symbols in reverse command-line order. `e_flags` is the merge of the objects' inferred ISAs; the QNX
   libgcc object needs `--isa=sh3e` to give the firmware's SH3E.
 
-## 4. QNX runtime objects (`tools/qnxsdk.sh`)
+## 4. QNX runtime objects
 
-Builds assemble the runtime objects from `$sdk`, the directory `tools/qnxsdk.sh` prints: the GCC runtime pieces of
+Builds assemble the runtime objects (`b.crt`, `b.lib1func`, `b.slog`) from the repo: the GCC runtime pieces of
 `qnx/libgcc/`, QNX's `crt1`, `crti`, `crtn`, `crtbegin`, `crtend` from `qnx/crt/` and `slog-nopic` and
 `slog-1.17-nopic` from `qnx/slog/` (gas orders local symbols by first reference, so labels stay where they are). The
 objects must stay identical in every variant the builds use.
@@ -540,7 +540,7 @@ in `.data` and no `.bss`: `slog-mux.s` (`patches/openqnx/slog-6.3-mux.patch`, th
 PSP3's libgcc.a (vdev-flexgps, a static GCC 3.4.4 link) takes `__divdi3_i4`/`__udivdi3_i4` from QNX's
 `config/sh/divdi.c`, which only the 3.3 branch tree has: `$GCC_3_4_4_SJLJ` `-O2 -fno-delayed-branch` with the QNX
 headers gives it byte for byte; `__udivmoddi4` and `__clz_tab` are GCC 3.4.4's own `libgcc2.c` with ndr's recipe.
-`tools/libgcc34.sh` compiles any member of that libgcc: `<address> libgcc34:<member>` in the cobjects list (`movstr_i4`,
+`b.libgcc_member` compiles any member of that libgcc: `<address> libgcc34:<member>` in the cobjects list (`movstr_i4`,
 `sdivsi3_i4`, `udivsi3_i4`, `set_fpscr .data=<__fpscr_values>`, `divdi`, `udivmoddi4`, `clz .rodata=<__clz_tab>`). The block at
 the end of the small GCC 3.4.4 binaries is these members; `movstr_i4` starts 8 bytes ahead of `__movstr_i4_even`.
 Its libsupc++.a is PIC and lost the functions and variables nothing references in that link (`set_terminate`,
@@ -2141,8 +2141,7 @@ shared library), `src/dev-irc` or `src/srv-hddmgr` (a Harman program), `src/dev-
 (still partly in asm). Compiler, flags and object order go in `build.py`, or in `layout/<name>.*` or a line of the source
 when it reads them from there; nothing depends on environment variables. `b.qnx_info` and `b.mkifs_strip` take the
 placement of `orig` from `layout/<fw>.place`. Only a build that names a file under `firmware/` waits for
-`make firmware hnav`; the others build from the repo alone. A component without a `build.py` still has its steps
-in `build.sh`.
+`make firmware hnav`; the others build from the repo alone.
 
 Shared libraries: `-shared -soname`, a version script for the exports (`local: *` hides everything else, including
 libgcc's symbols), and one stub per `DT_NEEDED` built from the firmware copy (`sostub.py --sizes-from layout/so/sdk<N>.sizes layout/so/<library>`;
@@ -2469,7 +2468,7 @@ reloc section (`.rela.data`, `.rela.data.rel.local`), created in `check_relocs` 
 objects then keep GCC's `.data.rel*` under that one name (libtools' `@fixtypes`). A unit's `.text` is aligned
 to its start address up to 32 bytes, so a unit at an 8-byte boundary raises the output `.text` alignment and moves
 it off the original's start; `textalign 2` in the link description caps it. A unit built with other flags (a non-PIC tail, say) takes a
-`cflags <object> <flags>` line, which build.sh appends to the default `-fPIC`; a later flag overrides an earlier one, and
+`cflags <object> <flags>` line, which the build appends to the default `-fPIC`; a later flag overrides an earlier one, and
 `-gcc=3.4` there builds the object with GCC 3.4.4 (libhybrid's non-PIC client tail). A GOT symbol of a real
 object, such as slog's `_slogfd`, needs a `got <address> =<name>` line. A `name <symbol> <address>` line gives the
 address of a symbol still in asm, so one source serves two firmwares (libhybrid). `.dynstr` follows the order in which ld
@@ -2639,10 +2638,10 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Closing in on the last shifts**: compare the symbol addresses of the new link with the reference and look only at where the difference
   changes; each step is one missing or surplus object. `--defsym <name>=<address>` for names not yet defined lets the link run before
   all of it is in source.
-- **lib1funcs members** come padded in some binaries and unpadded in others: `lib1funcs_asflags` in `tools/qnxlink.sh`.
+- **lib1funcs members** come padded in some binaries and unpadded in others: `asflags` of `b.lib1func`.
 - **Sources grouped by topic** (dev-mv2trace: 619 functions from 63 files alternate in 400 runs): the files stay as they are.
   `tools/regroup.py` cuts GCC's `-ffunction-sections` output into functions, strings and variables and writes them out again
-  in the order of `src/<name>/objects.txt`, as normal assembly for a normal link; `tools/hbsrc.sh` is the build part. Every
+  in the order of `src/<name>/objects.txt`, as normal assembly for a normal link; `b.regroup` is the build part. Every
   string and table is defined in a source, `extern const char x[] __asm__("d_<address>") = "..."` where it was only declared.
   A new `object` starts where a string comes a second time or a byte-aligned variable is on a word boundary. `ref` lines are
   for imports only dropped functions referred to, `+` for a thunk behind a function in the same section.

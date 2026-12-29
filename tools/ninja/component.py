@@ -8,8 +8,8 @@ from cobjects import CObjects
 from cxxrt import CxxRuntime
 from harman import Harman, cflags
 from openqnx import OpenQNX
-from pinned import Pinned
-from placed import Placed
+from pinning import Pinned
+from placing import Placed
 from runtime import ABS, CRT, Runtime
 from sss import SpeechLibrary
 
@@ -93,7 +93,7 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
 
     def source(self, name):
         name = os.path.expandvars(name)
-        return name if name.startswith(("/", "src/", "qnx/", "out/", ".cache/", "layout/")) else self.folder + "/" + name
+        return name if name.startswith(("/", "src/", "sdcard/", "qnx/", "out/", ".cache/", "layout/")) else self.folder + "/" + name
 
     def sources(self, folder="", deep=True):
         found = glob("%s/%s*.c*" % (self.source(folder).rstrip("/"), "**/" if deep else ""), recursive=True)

@@ -234,7 +234,7 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   known. All data stays in B.
 - Link-time libraries: stubs from the lists in `layout/so`. The firmware's libasound is newer than the one the binary
   was linked against: it defines libgcc helpers that libc also has and references `strcat` and `__movstr_i4_odd`,
-  which would move them into the libasound block of `.dynstr`. `build.sh` drops both from the list for its stub.
+  which would move them into the libasound block of `.dynstr`. `build.py` drops both from the list for its stub.
 
 ## Read from the firmware file
 
@@ -343,7 +343,7 @@ section); nothing else of the file is read and there are no asm units. A gap tha
 - NV media C++ (`media_*.cc`): virtual thunks match as plain functions, `return f(p + *(int *)(*(char **)p - 16),
   ...)`; Release needs nested ifs (`if (r == 0) if (o) o->vt->del(o);`), `&&` goes branch-free; a union read
   through a sub-struct pointer orders a store before a load (type-correct stand-in for `-fno-strict-aliasing`). For
-  real libstdc++ headers use `-nostdinc`, the QNX defines and relative `-I.cache/qnx-target/usr/include/c++/3.3.5` (plus its `sh-unknown-nto-qnx6.3.0` and `usr/include`); build.sh resolves them from the root.
+  real libstdc++ headers use `-nostdinc`, the QNX defines and relative `-I.cache/qnx-target/usr/include/c++/3.3.5` (plus its `sh-unknown-nto-qnx6.3.0` and `usr/include`); build.py resolves them from the root.
 - NV audio DSP C++ (`dtsdec_ops.cc`, `ac3dec_ops.cc`, `aacdec_data.cc`): an anonymous union with `int` on a field
   keeps its load after unrelated stack or zero stores; a fresh `q = &m->priv` after a loop recomputes the base like
   the original; duplicated calls on two paths (one ending in `goto done`) give the original's cross-jump;
@@ -376,7 +376,7 @@ section); nothing else of the file is read and there are no asm units. A gap tha
 - Under q3.3 an `if (p->obj)` priv test matches either with `int r = 0;` before `NvVidPriv *p` or as the plain
   return form, depending on the function.
 - Mangled names the C++ calls or emits (base ctors like `_ZN7CThreadC2EPKcii`, vtables) don't resolve through
-  `asmtree-syms` in build.sh: alias them to layout names with `__asm__(".set _ZN7CThreadC2EPKcii, FUN_08166c80")`
+  `asmtree-syms` in build.py: alias them to layout names with `__asm__(".set _ZN7CThreadC2EPKcii, FUN_08166c80")`
   (`enc_audio_source_queue.cc`). Constructors that only match as real C++ are written out of class, `X::X() :
   Base(...) { ... }`, with a virtual dtor.
 - Audio decoder base (`nv_adec_*.cc`): real nested sub-structs give the base-pointer choices: dsp block 0xbc (h
@@ -957,7 +957,7 @@ section); nothing else of the file is read and there are no asm units. A gap tha
 ## NVMA fifo, RGB surfaces and display layers (0x814b960 on)
 
 - q3.3 C++, mostly with `-fno-strict-aliasing`. The atomic increment in `FUN_0814bb00` is SH-4A `movli.l`/`movco.l`,
-  written as inline asm with `.short 0x0163`/`.short 0x0173` because build.sh assembles for plain SH-4. Ops pointers
+  written as inline asm with `.short 0x0163`/`.short 0x0173` because build.py assembles for plain SH-4. Ops pointers
   whose result is ignored return `void`; `b | (a << 16)` operand order matters.
 
 ## NVMA vmix, decoder RPC and RM memory (0x814db60 on)
@@ -1317,7 +1317,7 @@ section); nothing else of the file is read and there are no asm units. A gap tha
 
 - STL vector code (`_M_insert_aux`, element copies, `operator=`, `_M_allocate_and_copy`) from the SDK headers with
   per-file element type names, explicitly instantiated and bound to `FUN_` labels. Nothrow callees (POD element copies)
-  are explicit specializations with `__attribute__((nothrow))`, or extra SjLj regions appear. With `-nopad`, build.sh
+  are explicit specializations with `__attribute__((nothrow))`, or extra SjLj regions appear. With `-nopad`, build.py
   appends `.p2align 5` to each `.gnu.linkonce.t.*` section so the gaps between template functions are nop-filled.
 - `nv_ps_demux_open.cc` (SjLj `FUN_081ce820`): matched cleanly with multiple inheritance (`psdo_demux : psdo_base, psdo_state`), `psdo_head` sub-struct at `0x40`, `arg = a;` first in `psdo_state::Init(int a)`, `__builtin_memset(params, ...)` in `Open`, and `AllocBuf()`/`PostOpen()` inline helpers on `psdo_state`.
 

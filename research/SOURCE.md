@@ -187,8 +187,6 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 - A step declares every file it writes. When the names are only known after it has run, it writes them into a folder
   nothing else writes to and declares that folder and a list file; deleting a single file in there by hand goes unnoticed.
 - Only add a helper to `tools/ninja/` when two components need it.
-- A component not converted yet has `build.sh <outdir> <fw>` for all its steps and its facts in `build.mk`
-  (`<name>.out := ...`, plus `<name>.deps`, the other folders it reads). It runs as one step.
 
 Check a new `build.py` with `make <name>-verify <fw>`, a second `make <name> <fw>` (`no work to do`), and a changed source or
 layout file, which should rebuild only what reads it.

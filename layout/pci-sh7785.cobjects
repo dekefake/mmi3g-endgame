@@ -10,7 +10,7 @@
 080439c0 src/pci-sh7785/check_range.c .rodata=0804f830 -O2 -fomit-frame-pointer
 08044300 src/pci-sh7785/pci_free_irq.c .rodata=0804f98c -O2 -fomit-frame-pointer
 08044be0 src/pci-sh7785/alloc_resource.c .rodata=0804fa90 -O2 -fomit-frame-pointer
-08044020 src/pci-sh7785/pci_free_resource.c .rodata=0804f910 -O2 -fomit-frame-pointer
+08044020 src/pci-sh7785/pci_free_resource.c .rodata=0804f910 -O2 -fomit-frame-pointer -add-symbol=s_0804f940=.rodata:0x30,global,object
 08043ba0 src/pci-sh7785/pci_alloc_resource.c .rodata=0804f870 -O2 -fomit-frame-pointer
 08046e40 src/pci-sh7785/lookups.c -O2 -fomit-frame-pointer
 08046f60 src/pci-sh7785/irq_probe.c -O2 -fomit-frame-pointer
@@ -30,6 +30,7 @@
 0804db00 src/pci-sh7785/pcic.c .rodata=08050b54 -O2 -fomit-frame-pointer
 080474c0 src/pci-sh7785/detach_device.c .rodata=08050000 -O2 -fomit-frame-pointer
 0804a660 src/pci-sh7785/main.c .rodata=08050318 -O2 -fomit-frame-pointer
+08047a80 src/pci-sh7785/io_msg.c .rodata=08050078 -O2 -fomit-frame-pointer
 0804e960 libgcc34:movstr_i4
 0804e9c0 libgcc34:sdivsi3_i4
 0804e9d0 libgcc34:set_fpscr .data=080520d8

@@ -85,7 +85,7 @@ def jar(args):
         for d, _, fs in os.walk(root):
             for f in fs:
                 rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")
-                if root == SRC and (f.endswith(".java") or rel.startswith("META-INF/") or rel in ("build.mk", "build.sh", "build.py")):
+                if root == SRC and (f.endswith(".java") or rel.startswith("META-INF/") or rel == "build.py"):
                     continue
                 files[rel] = os.path.join(d, f)
     dirs = sorted({"/".join(n.split("/")[:i]) + "/" for n in files for i in range(1, n.count("/") + 1)})

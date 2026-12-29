@@ -26,9 +26,18 @@ recipe.
   local `fn_`, `q_ = &slave->fmt`, `((volatile i2c_dev_t *)dev)->hdl`, `slave->addr` through `asm ("" : "=r"(w) : "0"(v))`
   and `q_` through `const volatile` packed pointer. Every instruction, schedule and delay slot matches; only `fn_` gets
   `r2` instead of `r1` (`mov.l @(4,r8), r2` and `jsr @r2`). Cause: `call_valuei` sets `qty_phys_sugg[fn_] = {r0}` in
-  `local-alloc.c`, so `fn_` takes `r0` in pass 1, forcing the `pref R0_REGS` `movua` pseudos into `r1`, which then forces
+  `local-alloc.c`, so `fn_` takes `r0` in pass 1, forcing the `pref R0_REGS` `movua` pseudos into `r1` (`r5`/`r6` are
+  outside `R0_REGS`, so `local_alloc` ignores `qty_phys_copy_sugg` and picks `REG_ALLOC_ORDER[0]` = `r1`), which then forces
   `reload` to reallocate `fn_` from `r0` to `r2` (in the unspec compiler, `combine` folds `movua` directly into `r5`/`r6`,
-  leaving `r1` free). `devctl_send` and `devctl_sendrecv` hit the same indirect-call `jsr @r1` blocker (and
-  `devctl_sendrecv` has a second `jsr @r1` on `dev->mfuncs.recv`). Ruled out: `fn_` in `if`/`else` before `.L15`
-  (crossjumped before `local_alloc`), `asm` ties/`+r` on `fn_` (`fn_` still gets `r0` in `local_alloc`), volatile/non-volatile
-  `asm` and statement orders on `fn_`, `q_`, `hdl`, `addr`, `fmt`.
+  leaving `r1` free). Ruled out: `fn_` in `if`/`else` before `.L15` (crossjumped before `local_alloc`), `asm` ties/`+r` on
+  `fn_` (`+r` still allocates `fn_` to `r0` in `local_alloc`; splitting `=r(fn2_):"0"(fn_)` still leaves `fn2_` as the
+  `call_valuei` operand in `local_alloc` where it takes `r0`), interleaving `fn_` between `movua` and `asm("=r":"0")`,
+  loading `fn_` after `movua` (gives `jsr @r0`, 9 hw), volatile/non-volatile `asm` and statement orders on `fn_`, `q_`,
+  `hdl`, `addr`, `fmt`.
+- Carrying the same read forms over gets `devctl_send` (`0x08046340`) to 2 of 464 halfwords (same `set_slave_addr` `r2` vs
+  `r1` at `0x080463e4`/`0x080463f2`) and `devctl_sendrecv` (`0x080466e0`) to 6 of 592 halfwords (`umax` inputs via `const
+  volatile`, `set_slave_addr` via the same `fn_`/`q_`/`w0`/`const volatile` pattern, `if (recv_len)` cached with `=r:"0"`
+  inside the `if`, `sp_ = &hdr->stop` via `const volatile`, `rfn_ = dev->mfuncs.recv`, and one `asm ("" : : "r" (dev))`
+  before `return` to unswap `dev`/`ctp` in `r13`/`r14`). The 6 remaining halfwords are `set_slave_addr` `r2` vs `r1`
+  (`0x080467d8`/`0x080467e6`), `recv` `r3` vs `r1` (`0x0804680c`/`0x0804681a`), and `0x08046800..0x08046802` (`r1` vs `r0`
+  for `&hdr->recv_len` base).

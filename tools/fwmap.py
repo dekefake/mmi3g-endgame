@@ -3,12 +3,12 @@
 firmware files and writes the address map: 'run <start> <end> <shift>' for ranges found in both, 'point <from> <to>'
 for functions that differ but whose address is known, 'asm <address>' for functions no C source of ours matches, and
 the F and R records (as in layout/*.bodies) of the target's own code. `apply` writes a source tree with every address
-translated, its layouts under the same names; an address without a counterpart gets a leading f."""
+translated, its layouts under the same names; a file that stays the same is not written, others in the tree are removed.
+An address without a counterpart gets a leading f."""
 import argparse
 import bisect
 import os
 import re
-import shutil
 import struct
 import sys
 
@@ -381,47 +381,68 @@ def load_map(path):
     return Map(runs, points), asm, extra
 
 
-def apply(args):
-    m, asm, extra = load_map(args.map)
-    root, name = os.path.abspath(args.root), args.name
-    low = min(int(p[1], 16) for p in map(str.split, open(args.map)) if p[:1] == ["run"])
+class Translation:
+    def __init__(self, path):
+        self.map, self.asm, self.extra = load_map(path)
+        self.low = self.map.starts[0]
 
-    def to(h, find=m.at):
-        a = find(int(h, 16))
+    def to(self, h, find=None):
+        a = (find or self.map.at)(int(h, 16))
         return "f" + h[-7:] if a is None else "%08x" % a
 
-    def source(t):
-        t = NAME.sub(lambda r: r.group(1) + "_" + to(r.group(2), m.at if r.group(1) == "FUN" else m.bound), t)
+    def source(self, t):
+        m = self.map
+        t = NAME.sub(lambda r: r.group(1) + "_" + self.to(r.group(2), m.at if r.group(1) == "FUN" else m.bound), t)
         t = DECLIT.sub(lambda r: str(m.at(int(r.group(1))) or r.group(1)), t)
-        return HEXLIT.sub(lambda r: "0x" + to(r.group(1).rjust(8, "0")) if int(r.group(1), 16) >= low else r.group(0), t)
+        return HEXLIT.sub(lambda r: "0x" + self.to(r.group(1).rjust(8, "0")) if int(r.group(1), 16) >= self.low else r.group(0), t)
 
-    shutil.rmtree(args.tree, ignore_errors=True)
-    os.makedirs(os.path.join(args.tree, "src"))
-    os.makedirs(os.path.join(args.tree, "layout"))
-    for d in os.listdir(root):
-        if d not in ("src", "layout", "out", ".git"):
-            os.symlink(os.path.join(root, d), os.path.join(args.tree, d))
-    for d in ("src", "layout"):
-        for f in os.listdir(os.path.join(root, d)):
-            if f != name and not f.startswith(name + "."):
-                os.symlink(os.path.join(root, d, f), os.path.join(args.tree, d, f))
-    base = os.path.join(root, "src", name)
-    for at, _, files in os.walk(base):
-        to_dir = os.path.join(args.tree, "src", name, os.path.relpath(at, base))
-        os.makedirs(to_dir, exist_ok=True)
-        for f in files:
-            path = os.path.join(to_dir, f)
-            with open(os.path.join(at, f), encoding="latin-1", newline="") as i, \
-                    open(path, "w", encoding="latin-1", newline="") as o:
-                o.write(source(i.read()))
-            shutil.copymode(os.path.join(at, f), path)
+    def line(self, line, find=None):
+        return self.source(BARE.sub(lambda r: self.to(r.group(1), find), line))
+
+    def cobjects(self, lines):
+        out = []
+        for line in lines:
+            p = line.split()
+            if p and re.fullmatch("[0-9a-f]{8}", p[0]) and (int(p[0], 16) in self.asm or self.map.at(int(p[0], 16)) is None):
+                continue
+            out.append(self.line(line))
+        return out
+
+    def pinned(self, lines):
+        out = []
+        for line in lines:
+            r = re.match("#: patch FUN_([0-9a-f]{8})", line)
+            if r and (int(r.group(1), 16) in self.asm or self.map.at(int(r.group(1), 16)) is None):
+                sys.exit("FUN_%s of the .pinned list differs in the other firmware" % r.group(1))
+            out.append(re.sub("^f0000000", "00000000", self.line(line)))
+        return out
+
+
+def apply(args):
+    t = Translation(args.map)
+    m, asm, extra = t.map, t.asm, t.extra
+    root, name = os.path.abspath(args.root), args.name
+    written = set()
+
+    def save(path, text):
+        path = os.path.join(args.tree, path)
+        written.add(path)
+        data = text.encode("latin-1")
+        if not os.path.exists(path) or open(path, "rb").read() != data:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path + ".new", "wb") as f:
+                f.write(data)
+            os.replace(path + ".new", path)
 
     def layout(ext):
         return open(os.path.join(root, "layout", name + ext))
 
     def write(ext, lines):
-        with open(os.path.join(args.tree, "layout", name + ext), "w") as f:
-            f.writelines(lines)
+        save("layout/" + name + ext, "".join(lines))
+
+    for path in open(args.sources).read().split():
+        with open(os.path.join(root, path), encoding="latin-1", newline="") as i:
+            save(path, t.source(i.read()))
 
     out, live = [], True
     for line in layout(".bodies"):
@@ -430,7 +451,7 @@ def apply(args):
         if p[0] == "F":
             live = a is not None and int(p[1], 16) not in m.points
             if live:
-                n = "FUN_%08x" % a if p[2] == "FUN_" + p[1] else source(p[2])
+                n = "FUN_%08x" % a if p[2] == "FUN_" + p[1] else t.source(p[2])
                 out.append("F %08x %s\n" % (a, n))
         elif a is not None and m.at(int(p[2], 16) - 1) == a + int(p[2], 16) - 1 - int(p[1], 16):
             if not live:
@@ -438,29 +459,17 @@ def apply(args):
                 live = True
             out.append("R %08x %08x\n" % (a, a + int(p[2], 16) - int(p[1], 16)))
     write(".bodies", out + extra)
-    out = []
-    for line in layout(".cobjects"):
-        p = line.split()
-        if p and re.fullmatch("[0-9a-f]{8}", p[0]) and (int(p[0], 16) in asm or m.at(int(p[0], 16)) is None):
-            continue
-        out.append(source(BARE.sub(lambda r: to(r.group(1)), line)))
-    write(".cobjects", out)
+    write(".cobjects", t.cobjects(layout(".cobjects")))
     for ext in (".link", ".placement", ".extern", ".jpegsyms"):
-        out = []
-        for line in layout(ext):
-            find = m.bound if re.match("(section|object) |#", line) else m.at
-            out.append(source(BARE.sub(lambda r: to(r.group(1), find), line)))
+        out = [t.line(line, m.bound if re.match("(section|object) |#", line) else m.at) for line in layout(ext)]
         write(ext, [line for line in out if not re.match(r"(import|gcname) \S+ f", line)])
-    pinned = os.path.join(root, "layout", name + ".pinned")
-    if os.path.exists(pinned):
-        out = []
-        for line in open(pinned):
-            r = re.match("#: patch FUN_([0-9a-f]{8})", line)
-            if r and (int(r.group(1), 16) in asm or m.at(int(r.group(1), 16)) is None):
-                sys.exit("%s: FUN_%s differs in %s" % (pinned, r.group(1), args.map))
-            out.append(re.sub("^f0000000", "00000000", source(BARE.sub(lambda r: to(r.group(1)), line))))
-        write(".pinned", out)
-    write(".asm", ["%s\n" % to("%08x" % a) for a in sorted(asm)])
+    if os.path.exists(os.path.join(root, "layout", name + ".pinned")):
+        write(".pinned", t.pinned(layout(".pinned")))
+    write(".asm", ["%s\n" % t.to("%08x" % a) for a in sorted(asm)])
+    for at, _, files in os.walk(args.tree):
+        for f in files:
+            if os.path.join(at, f) not in written:
+                os.remove(os.path.join(at, f))
 
 
 def main():
@@ -477,6 +486,7 @@ def main():
     a.add_argument("root")
     a.add_argument("name")
     a.add_argument("tree")
+    a.add_argument("sources", help="file with the paths of the sources to translate, below <root>")
     args = ap.parse_args()
     (derive if args.cmd == "derive" else apply)(args)
 

@@ -1,50 +1,14 @@
 #!/usr/bin/env python3
 import os
-import re
 import shlex
 import sys
-from glob import glob
 
 import facts
-from component import Component, declare, python_tool
+from component import Component, declare
 from writer import Writer, save
 
-TOOLCHAIN = ["flake.nix", "flake.lock"] + sorted(sum(map(glob, ("nix/*", "qnx/libgcc/*", "qnx/crt/*", "qnx/slog/*")), []))
 IMAGES = {"ifs": "ifs-root/41/default/ifs-root.ifs", "efs": "efs-system/41/default/efs-system.efs"}
 FOLDERS = {"ifs-root_41/": "ifs:", "efs-system_41/": "efs:"}
-
-
-def files(path, out):
-    if path.startswith(out + "/") or os.path.isfile(path):
-        return [path]
-    found = sorted(os.path.join(folder, name) for folder, _, names in os.walk(path) for name in names)
-    if not found:
-        raise SystemExit(path + ": no such source")
-    return found
-
-
-def script_tools(script):
-    found, todo = [], [script]
-    while todo:
-        for tool in sorted(set(re.findall(r"tools/[\w.-]*\w", open(todo.pop()).read()))):
-            if tool not in found and os.path.isfile(tool):
-                found += [t for t in python_tool(tool) if t not in found]
-                if tool.endswith(".sh"):
-                    todo.append(tool)
-    return found
-
-
-def script_edge(ninja, fw, component, out, outputs, firmware):
-    name, folder = component["name"], component["folder"]
-    script = folder + "/build.sh"
-    tools = script_tools(script)
-    inputs = [f for path in [folder] + component.get("deps", "").split() for f in files(path, out)]
-    inputs += sorted(glob("layout/%s.*" % name)) + sorted(glob("layout/so/*")) + tools + TOOLCHAIN
-    if "tools/fw.sh" in tools:
-        inputs += ["layout/%s.fw" % fw, "layout/%s.place" % fw]
-    reads = any("firmware/" in open(path).read() for path in [script] + tools)
-    ninja.build("script", outputs, [], list(dict.fromkeys(inputs)), firmware[:1] if reads else [],
-                script=script, dir="%s/%s" % (out, name), fw=fw)
 
 
 def packed_files(component, fw, place):
@@ -65,7 +29,6 @@ def main():
     ninja = Writer()
     ninja.variable("builddir", out)
     declare(ninja)
-    ninja.rule("script", "$script $$PWD/$dir $fw")
     ninja.rule("verify", "tools/verify.sh $in $orig $reason")
     ninja.rule("unpack", 'tools/unpack_fw.sh "$${FW_PKG:-$$PWD/$link}" $$PWD/firmware $fw', keep=True,
                generator="1", description="unpack firmware/" + os.path.dirname(settings["FW_TREE"]))
@@ -85,13 +48,10 @@ def main():
             raise SystemExit("%s: packed by two components: %s" % (name, " ".join(twice)))
         contents = {**own, **files}
         outputs += [o for o in dict.fromkeys(contents.values()) if o not in outputs and not o.startswith("src/")]
-        if "build" in component:
-            component["build"](Component(ninja, folder, place, fw, settings, places.get(orig.partition("/")[2])))
-            missing = [o for o in outputs if o not in ninja.outputs]
-            if missing:
-                raise SystemExit("%s/build.py does not build %s" % (folder, " ".join(missing)))
-        else:
-            script_edge(ninja, fw, component, out, outputs, firmware)
+        component["build"](Component(ninja, folder, place, fw, settings, places.get(orig.partition("/")[2])))
+        missing = [o for o in outputs if o not in ninja.outputs]
+        if missing:
+            raise SystemExit("%s/build.py does not build %s" % (folder, " ".join(missing)))
         ninja.build("phony", [name], outputs)
         built += outputs
         if orig:

@@ -56,7 +56,7 @@ jobs:
             .cache/src
             .cache/mbedtls
             .cache/aasdk
-          key: sources-${{ matrix.fw }}-${{ hashFiles('src/*/build.sh', 'src/*/build.py', 'tools/aa_deps.sh') }}
+          key: sources-${{ matrix.fw }}-${{ hashFiles('src/*/build.sh', 'tools/aa_deps.sh') }}
           restore-keys: |
             sources-${{ matrix.fw }}-
             sources-
