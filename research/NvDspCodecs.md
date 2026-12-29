@@ -34,6 +34,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   adds `-mo` (a section per function). Some functions match only in the whole file: the assembler pads a packet with `|| nop 1` depending on
   its position. The names of the functions inside a `.text` come from `layout/NvDspCodecs.symbols`. `.const` and `.switch` sections are listed the same way, and a `.far` one whose
   address is uninitialized memory only defines its symbol.
+- `.text=_name` lists one function cut out of the whole-file compile, for a file with functions that do not match yet: its `|| nop 1`
+  pads are those of the whole file, as long as everything before it has the right length. `dspmatch.py --whole` prints these lines.
+- `dspmatch.py` masks call targets and addresses: a wrong callee or variable shows only in the image build. A `.switch` table
+  refers to offsets in its function, so it can be listed only with that function.
 - `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
   `layout/NvDspCodecs.symbols` or of other units. nVidia's functions are only 4-byte aligned, and a branch offset counts from its 32-byte
   fetch packet, so it moves the offsets to the function's real address, as a linker does.
@@ -57,6 +61,21 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   A conversion elsewhere in the function does it too: an address passed as a pointer where the called function takes `unsigned`.
 - Nested `if` differs from `a && b`. `a = b = x` loads the value once, two statements load it twice. A stray `nop 1` after a store at the end of a
   block marks a loop boundary, for example `do { ... } while (0)` over several lines.
+- These pairs differ too, try both: `0 == f()` and `f() == 0`; `x ? 1 : 0`, `x == 0 ? 0 : 1` and an `if`; `i++, n++` and `n++, i++`;
+  a call with and without a prototype. A `const void *` parameter copied to a local pointer differs from a typed parameter.
+- A loop test that is duplicated in our code and not in the image goes away when the counter or limit is a struct member.
+- `if (0)` and an empty extra `case` leave code. A `switch` of 5 or more cases is a binary search.
+- Two small tables next to each other without 8-byte alignment were one struct.
+
+### Optimized files
+
+- Not all code is unoptimized. The sample rate converter is `-o2` without `-g` (`-o2 --symdebug:none` in the list: it cancels the build's
+  `-g`), as are the SBC encoder (0x809a2c80), DTS (0x807a2820-0x807a43a0, 0x807a9260-0x807aaa80), the outer layer of WMV9 (0x807354c8-0x807376f4,
+  with data=far) and the DTCP library (0x807376f4-0x8074f680): functions tried in each match. `ac3dec_wrapper.c` is `-o3`, which also reorders
+  functions; `most_frames.c` is `-o2`.
+- `#pragma UNROLL(n)` and `MUST_ITERATE` steer loops, intrinsics stay visible. A size put in a local before an unrelated store, or a value
+  loaded early and used late, shows in the registers.
+- `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
 
@@ -65,6 +84,23 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   `host_queue_write`, and casts did not help. With `host_queue_read` taking an `unsigned` address case 27 gets the order case 28 has, so a
   conversion before case 27 is probably missing. Not tried: the queue argument, `SEM_pend`, `codec_slot_*`.
 
+Words that differ of the function's length, best draft:
+
+| Functions | Differs |
+|---|---|
+| `video_port_channel_create`, `video_port_channel_delete` | 49 of 360, 56 of 186; `video_port_exchange_frame` and `video_port_first_line` match once the whole file does |
+| `codec_fetch_bitstream`, `video_decoder_task` | 29 of 519, 31 of 1013 |
+| `testenc_task`, `testenc_read_file` | 6 of 385, 3 of 30 |
+| `dtcp_task`, `most_unpack_frames` | about 76 of 1493; not close. `dtcp_handle_message`, `dtcp_send_event` wait for the whole file |
+| `wmadec_process`, `wmaprodec_process` | 29 of 436, about 28 |
+| `dtsadec_process`, `sbcenc_process`, `mp3enc_process` | not close; `dtsadec_setup` waits for the whole file |
+| `ac3dec_setup`, `ac3dec_process` | not tried; `ac3dec_create`, `_delete`, `_init` wait for the whole file |
+| `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
+| `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
+| 0x807974c0 (linear converter), `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft. The converter's other functions wait for the whole file |
+
+`fn_8077c3e8` and 0x8077c9d8 stay assembly from the firmware file for good: they hold DTCP keys.
+
 ## Which TI compiler
 
 **nVidia's code: CGT 5.1.0.** TI gives it out after a login and an export form; `nix/toolchains.nix` (`ti-cgt-c6000`) has the address and
@@ -72,11 +108,15 @@ the hash, and the setup is in `SOURCE.md`. 5.1.11 makes the same code for the fu
 of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5.1.11 and 10 for 6.0.x.
 
 - 6.0.7, 6.0.16, 6.0.31, 6.1.10, 6.1.23 and 7.4.24 do not match, in 78 C forms and with every option tried.
-- 12 functions of DSP/BIOS 5.33.05 are in the image.
+- DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **CSL needs another one, probably 4.32.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release
 note gives CGT 4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. 5.1.0 and 5.1.11 with those flags make 70 of the library's 246
 functions, and a search of the image finds none of those (it skips functions under 8 words). In `IRQ_disable` they take the `.L`
-unit where the library has `.D`. The codec libraries prefer `.D` as well.
+unit where the library has `.D`.
+
+**The other codecs do too**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. They load small constants
+in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does. Test for a candidate:
+`int f(void) { return 3; }`. Parts of them are hand-written assembly.
 
 TI's compiler, sources and libraries are under TI's licence and stay out of the repo.
