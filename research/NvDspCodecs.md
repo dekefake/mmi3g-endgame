@@ -40,6 +40,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   a gap of that size, so everything after it keeps its place and pads and can be listed as `.text=`. The image takes the function itself
   from the firmware file. Its draft stays in the source, because the compiler uses what it knows of a callee's registers in the callers; without a
   draft an empty function will do. `dspmatch.py --whole` reads these lines, `--gap name=size` tries one.
+- A gap has the alignment of its draft: if the original starts on a 32-byte boundary after a padded function, the draft needs an
+  aligned loop too, or everything behind it moves. Until it has one, list the padded function before it as a gap as well.
 - `dspmatch.py` masks call targets and addresses: a wrong callee or variable shows only in the image build. A `.switch` table
   refers to offsets in its function, so it can be listed only with that function.
 - `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
