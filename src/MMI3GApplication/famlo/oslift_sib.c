@@ -46,7 +46,6 @@ int FUN_082a7330();
 int FUN_082a7aac();
 int FUN_082bca26();
 int FUN_08ccaefc();
-int FUN_08d2b088();
 int FUN_08d2b620();
 int FUN_08d2bc10();
 int FUN_08d2bda0();
@@ -224,17 +223,6 @@ void f_08123018(void *a0, void *a1)
         goto L2;
     F(a0, 772, int) = 1;
     FUN_08d2bda0(F(a0, 756, int), (a0 + 740), a1);
-    return;
-L2:
-    ;
-}
-
-void f_0812324c(void *a0, void *a1) __asm__("FUN_0812324c");
-void f_0812324c(void *a0, void *a1)
-{
-    if (((unsigned)(F(a0, 60, int) - 2) > (unsigned)1))
-        goto L2;
-    FUN_08d2b088(F(a0, 620, int), a1);
     return;
 L2:
     ;

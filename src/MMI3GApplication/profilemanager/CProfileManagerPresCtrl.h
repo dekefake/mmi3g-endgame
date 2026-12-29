@@ -122,6 +122,10 @@ public:
     void downloadFinished(const int &result, const int &a, const int &b, const int &unchanged)
         __asm__("FUN_0919f42c");
     void downloadToProfileResult(const int &result, const int &error) __asm__("FUN_0919f58c");
+    void moveHomeProfileResult(const int &result) __asm__("FUN_0919efe0");
+    void deleteProfilesResult(const int &result) __asm__("FUN_0919f078");
+    void savePinResult(const int &result) __asm__("FUN_0919f1a8");
+    void selectActiveProfileResult(const int &result) __asm__("FUN_0919f2d8");
     void newDeviceConnected(const CHBString &name) __asm__("FUN_0919f630");
     void setMaximumCacheSize(unsigned size) __asm__("FUN_0919fa48");
     void setMaximumTopDestEntries(unsigned count) __asm__("FUN_0919fa84");
@@ -160,6 +164,9 @@ public:
     virtual void p0();
     void deviceConnectedResult(const int &error, const unsigned &simIdNew, const unsigned &meIdNew,
                                const unsigned &simIdOld, const unsigned &meIdOld) __asm__("FUN_091cd0a4");
+    void lockDatabaseResult(const int &result) __asm__("FUN_091cd014");
+    void downloadFinishedResult(const int &result) __asm__("FUN_091ccf84");
+    void deviceDisconnectedResult(const int &result) __asm__("FUN_091ccef4");
     void profileIdentResult(const int &result, const CProfileIdentList &idents) __asm__("FUN_091cd210");
 
 private:
@@ -352,6 +359,7 @@ public:
         __asm__("FUN_08892e84");
     void switchToExistingProfile() __asm__("FUN_08892f3c");
     void requestDownloadFinished(const int &meDevicePid, const int &simDevicePid) __asm__("FUN_088930f8");
+    void finalizeLockDatabase(const int &result) __asm__("FUN_08893048");
     void requestDeviceHashcode(int devicePid) __asm__("FUN_08893184");
     void meHashcodeReceived(const CHBString &hashcode) __asm__("FUN_08893200");
     void simHashcodeReceived(const CHBString &hashcode) __asm__("FUN_088978b4");

@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fdelayed-branch */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 extern char d_093cb064[];
-extern char d_093d3fc8[];
 extern char d_093d4820[];
 extern char d_093d5238[];
 extern char d_093d5ec0[];
@@ -104,9 +103,6 @@ extern char d_099faa08[];
 extern char d_099faea8[];
 extern char d_099fc878[];
 extern char d_099fc8ac[];
-extern char d_09a00044[];
-extern char d_09a000b4[];
-extern char d_09a00120[];
 extern char d_09a01334[];
 extern char d_09a0138c[];
 extern char d_09a070a0[];
@@ -116,7 +112,6 @@ extern char d_09a0a340[];
 extern char d_09a0dcec[];
 extern char d_09a0dd4c[];
 extern char d_09a0f97c[];
-extern char d_09a11834[];
 extern char d_09a1358c[];
 extern char d_09a168d4[];
 extern char d_09a16d38[];
@@ -131,10 +126,7 @@ extern char d_09a24a0c[];
 extern char d_09a25320[];
 extern char d_09a254ec[];
 extern char d_09a259e0[];
-extern char d_09a25ed0[];
 extern char d_09a26758[];
-extern char d_09a26ea8[];
-extern char d_09a31264[];
 extern char d_09a31278[];
 extern char d_09a31390[];
 extern char d_09a31868[];
@@ -147,7 +139,6 @@ extern char d_09a32fe4[];
 extern char d_09a38440[];
 extern char d_09a39508[];
 extern char d_09a3950c[];
-extern char d_09a5af6c[];
 extern char d_09a5b6a4[];
 extern char d_09a5bbc8[];
 extern char d_09a5bbcc[];
@@ -195,7 +186,6 @@ extern char d_09c90960[];
 extern char d_09cb7b1c[];
 extern char d_09cb7b34[];
 extern char d_09cb7b44[];
-extern char d_09cb7b54[];
 extern char d_09cb7e50[];
 extern char d_09cb8704[];
 extern char d_09cd1158[];
@@ -226,11 +216,6 @@ extern char d_09d8d7e4[];
 extern char d_09d95778[];
 extern char d_09da3c1c[];
 extern char d_09da3c20[];
-extern char d_09da9eac[];
-extern char d_09da9fbc[];
-extern char d_09daa0a4[];
-extern char d_09daa4b0[];
-extern char d_09daa4ca[];
 extern char s_093d39a4[];
 extern char s_093d39fc[];
 extern char s_093d4648[];
@@ -267,8 +252,6 @@ extern char s_0945c4e0[];
 extern char s_0945cc3c[];
 extern char s_094610f8[];
 extern char s_09461100[];
-extern char s_09461ca4[];
-extern char s_09461cc4[];
 extern char s_09461d00[];
 extern char s_09461d0c[];
 extern char s_09461d20[];
@@ -322,7 +305,6 @@ extern char s_09885490[];
 extern char s_09887afc[];
 extern char s_098884e4[];
 extern char s_0988856c[];
-extern char s_098885f4[];
 extern char s_09888678[];
 extern char s_098886fc[];
 extern char s_09888890[];
@@ -360,7 +342,6 @@ extern char s_0991c3e0[];
 extern char s_0991ca10[];
 extern char s_0991e374[];
 extern char s_0991e9fc[];
-extern char s_09922a1c[];
 extern char s_09924bf0[];
 extern char s_09925130[];
 extern char s_099259a8[];
@@ -378,7 +359,6 @@ int FUN_08048cd0();
 int FUN_0804945c();
 int FUN_08049910();
 int FUN_08049ab4();
-int FUN_08049e50();
 int FUN_0804a128();
 int FUN_0804a17c();
 int FUN_0804a764();
@@ -488,7 +468,6 @@ int FUN_081cc294();
 int FUN_081ce594();
 int FUN_081d2fb4();
 int FUN_081fac68();
-int FUN_081fbdb8();
 int FUN_08202d6c();
 int FUN_0820341c();
 int FUN_08203bb8();
@@ -536,7 +515,6 @@ int FUN_0825f360();
 int FUN_082617f4();
 int FUN_08261828();
 int FUN_082655cc();
-int FUN_082667b8();
 int FUN_082674fc();
 int FUN_08267764();
 int FUN_0826f088();
@@ -550,7 +528,6 @@ int FUN_0827c708();
 int FUN_0827d720();
 int FUN_0827d910();
 int FUN_0827d974();
-int FUN_0827e02c();
 int FUN_08281d90();
 int FUN_0828b5a4();
 int FUN_0829a3ec();
@@ -563,7 +540,6 @@ int FUN_0829d4bc();
 int FUN_082a186c();
 int FUN_082a677c();
 int FUN_082a6ab8();
-int FUN_082aba08();
 int FUN_082ac808();
 int FUN_082acc64();
 int FUN_082acca4();
@@ -597,8 +573,6 @@ int FUN_083d8138();
 int FUN_083e1f08();
 int FUN_083e24c8();
 int FUN_083e26d4();
-int FUN_083eab34();
-int FUN_083eacb0();
 int FUN_08409428();
 int FUN_08442348();
 int FUN_08444368();
@@ -627,8 +601,6 @@ int FUN_08609c70();
 int FUN_08609dd0();
 int FUN_08613e98();
 int FUN_08615998();
-int FUN_08615c38();
-int FUN_08617f14();
 int FUN_08639988();
 int FUN_0866a398();
 int FUN_086751b8();
@@ -697,7 +669,6 @@ int FUN_08c78c64();
 int FUN_08c79174();
 int FUN_08c7b8a0();
 int FUN_08c7d244();
-int FUN_08c861c4();
 int FUN_08ccb6cc();
 int FUN_08cd01ec();
 int FUN_08d112f0();
@@ -708,7 +679,6 @@ int FUN_08da8678();
 int FUN_08da90c8();
 int FUN_08ddad20();
 int FUN_08ddb2f8();
-int FUN_08df01a0();
 int FUN_08df0564();
 int FUN_08df073c();
 int FUN_08df0924();
@@ -731,9 +701,7 @@ int FUN_08e18a6c();
 int FUN_08e18ac8();
 int FUN_08e3ac4c();
 int FUN_08e3edd4();
-int FUN_08e3ee64();
 int FUN_08e460b8();
-int FUN_08e4a5dc();
 int FUN_08e4bca8();
 int FUN_08e56214();
 int FUN_08e5a194();
@@ -850,8 +818,6 @@ int FUN_08edb6a0();
 int FUN_08edb75e();
 int FUN_08ede47c();
 int FUN_08edec44();
-int FUN_08ee3adc();
-int FUN_08ee3b10();
 int FUN_08ee3ef8();
 int FUN_08ee3fa0();
 int FUN_08ee589c();
@@ -860,7 +826,6 @@ int FUN_08f04f4c();
 int FUN_08f04f6c();
 int FUN_08f060a4();
 int FUN_08f0c568();
-int FUN_08f16f24();
 int FUN_08f30260();
 int FUN_08f36d0c();
 int FUN_08f42e84();
@@ -876,7 +841,6 @@ int FUN_08fd95cc();
 int FUN_08fe5d94();
 int FUN_08fe9228();
 int FUN_0902a480();
-int FUN_09045600();
 int FUN_09047328();
 int FUN_09180da4();
 int FUN_091825cc();
@@ -890,8 +854,6 @@ int FUN_091fa95c();
 int FUN_091fcf86();
 int FUN_091fcfd6();
 int FUN_091fda24();
-int FUN_0920a56a();
-int FUN_0920a592();
 int FUN_09211bd0();
 int FUN_09211c10();
 int FUN_09211c50();
@@ -920,19 +882,7 @@ int FUN_09381f84();
 int FUN_09383e84();
 int FUN_093a48d0();
 int FUN_093b1d34();
-int FUN_093b6eb8();
-int FUN_093b6fb0();
-int FUN_093b7818();
-int FUN_093b859c();
-int FUN_093b8748();
-int FUN_093b886c();
-int FUN_093b9ab0();
-int FUN_093b9f0c();
-int FUN_093bc72c();
 int FUN_093bd140();
-int FUN_093c8aec();
-int FUN_093c8e7c();
-int FUN_093c9454();
 void FUN_08049910_v() __asm__("FUN_08049910");
 void FUN_0804d468_v() __asm__("FUN_0804d468");
 void FUN_0804d4b0_v() __asm__("FUN_0804d4b0");
@@ -980,7 +930,6 @@ void FUN_080b7730_v() __asm__("FUN_080b7730");
 void FUN_080d4360_v() __asm__("FUN_080d4360");
 void FUN_080d45d4_v() __asm__("FUN_080d45d4");
 void FUN_080f17bc_v() __asm__("FUN_080f17bc");
-void FUN_080f2b84_v() __asm__("FUN_080f2b84");
 void FUN_080f98c8_v() __asm__("FUN_080f98c8");
 void FUN_08108b10_v() __asm__("FUN_08108b10");
 void FUN_08178e4c_v() __asm__("FUN_08178e4c");
@@ -1165,9 +1114,7 @@ void FUN_08fb5f3c_v() __asm__("FUN_08fb5f3c");
 void FUN_08fd50f8_v() __asm__("FUN_08fd50f8");
 void FUN_08fe92a0_v() __asm__("FUN_08fe92a0");
 void FUN_09028f34_v() __asm__("FUN_09028f34");
-void FUN_09046694_v() __asm__("FUN_09046694");
 void FUN_09046df0_v() __asm__("FUN_09046df0");
-void FUN_09047480_v() __asm__("FUN_09047480");
 void FUN_09049d94_v() __asm__("FUN_09049d94");
 void FUN_0904b9fc_v() __asm__("FUN_0904b9fc");
 void FUN_0904bbe0_v() __asm__("FUN_0904bbe0");
@@ -1177,12 +1124,8 @@ void FUN_0904c150_v() __asm__("FUN_0904c150");
 void FUN_0904c320_v() __asm__("FUN_0904c320");
 void FUN_0904c4f0_v() __asm__("FUN_0904c4f0");
 void FUN_0904ca20_v() __asm__("FUN_0904ca20");
-void FUN_0906b550_v() __asm__("FUN_0906b550");
 void FUN_092447cc_v() __asm__("FUN_092447cc");
 void FUN_09294000_v() __asm__("FUN_09294000");
-void FUN_09294064_v() __asm__("FUN_09294064");
-void FUN_09294748_v() __asm__("FUN_09294748");
-void FUN_0929fb34_v() __asm__("FUN_0929fb34");
 void FUN_092a9d44_v() __asm__("FUN_092a9d44");
 void FUN_092aff80_v() __asm__("FUN_092aff80");
 void FUN_092ecd44_v() __asm__("FUN_092ecd44");
@@ -1201,7 +1144,6 @@ void FUN_093280a0_v() __asm__("FUN_093280a0");
 void FUN_09328278_v() __asm__("FUN_09328278");
 void FUN_09334e60_v() __asm__("FUN_09334e60");
 void FUN_0933ad8c_v() __asm__("FUN_0933ad8c");
-void FUN_093459c0_v() __asm__("FUN_093459c0");
 void FUN_0934916c_v() __asm__("FUN_0934916c");
 void FUN_0936a418_v() __asm__("FUN_0936a418");
 void FUN_09371818_v() __asm__("FUN_09371818");
@@ -1214,11 +1156,6 @@ void FUN_093a578c_v() __asm__("FUN_093a578c");
 void FUN_093a6db8_v() __asm__("FUN_093a6db8");
 void FUN_093a7ba8_v() __asm__("FUN_093a7ba8");
 void FUN_093ac7f4_v() __asm__("FUN_093ac7f4");
-void FUN_093b8f94_v() __asm__("FUN_093b8f94");
-void FUN_093c35fc_v() __asm__("FUN_093c35fc");
-void FUN_093c3dfc_v() __asm__("FUN_093c3dfc");
-void FUN_093c4e50_v() __asm__("FUN_093c4e50");
-void FUN_093c91dc_v() __asm__("FUN_093c91dc");
 
 void f_0804d95c(int a0) __asm__("FUN_0804d95c");
 void f_0804d95c(int a0)
@@ -2603,16 +2540,6 @@ int f_082618f4(void)
     return FUN_082655cc(t3);
 }
 
-int f_08266744(int a0, int a1) __asm__("FUN_08266744");
-int f_08266744(int a0, int a1)
-{
-    if (!(a1 >= 0))
-        goto L2;
-    return FUN_082667b8(F(a0, 0, int), a1);
-L2:
-    return -1;
-}
-
 int f_08267778(int a0, int a1, int a2, int a3) __asm__("FUN_08267778");
 int f_08267778(int a0, int a1, int a2, int a3)
 {
@@ -2926,13 +2853,6 @@ L5:
     return FUN_082ac808(a0, a1);
 L6:
     return t5;
-}
-
-int f_082aca90(int a0, int a1, int a2, int a3) __asm__("FUN_082aca90");
-int f_082aca90(int a0, int a1, int a2, int a3)
-{
-    FUN_08e832b0_v((int)d_09cb7b54, (int)s_09461ca4, a1, a2, a3);
-    return FUN_082aba08(2, (int)s_09461cc4);
 }
 
 int f_082aceb0(int a0) __asm__("FUN_082aceb0");
@@ -3312,14 +3232,6 @@ int f_082f9604(int a0)
     int t3;
     t3 = ((int (*)())F(F(a0, 0, int), 144, int))();
     return FUN_08e5a4b0(a0, F((int)d_09a32fe0, 0, int), F(((int)d_09a32fe4 + (t3 << 2)), 0, int));
-}
-
-int f_08303f4c(int a0, int a1) __asm__("FUN_08303f4c");
-int f_08303f4c(int a0, int a1)
-{
-    int t1;
-    t1 = FUN_08ea44f4(((unsigned)a1 >> 16));
-    return FUN_0827e02c(t1);
 }
 
 void f_08318824(int a0) __asm__("FUN_08318824");
@@ -3736,16 +3648,6 @@ L2:
     return FUN_083e26d4();
 }
 
-int f_083eae64(int a0) __asm__("FUN_083eae64");
-int f_083eae64(int a0)
-{
-    if ((F(a0, 68, int) == 0))
-        goto L2;
-    return FUN_083eab34(a0);
-L2:
-    return FUN_083eacb0();
-}
-
 void f_083eb638(int a0) __asm__("FUN_083eb638");
 void f_083eb638(int a0)
 {
@@ -4143,19 +4045,6 @@ L2:
     return FUN_086ed104((a0 + 1512), 1000, -1);
 L4:
     return FUN_08615998(a0);
-}
-
-int f_08618694(int a0) __asm__("FUN_08618694");
-int f_08618694(int a0)
-{
-    int t1;
-    t1 = FUN_08617f14(a0);
-    if ((t1 == 0))
-        goto L2;
-    return FUN_08615c38(a0);
-L2:
-    F(a0, 1548, int) = (F(a0, 1548, int) + 1);
-    return FUN_086ed104((a0 + 1416), 1000, 1);
 }
 
 int f_08634e04(int a0) __asm__("FUN_08634e04");
@@ -5084,31 +4973,6 @@ L4:
     return FUN_0807e414(a0);
 }
 
-void f_0893c898(int a0) __asm__("FUN_0893c898");
-void f_0893c898(int a0)
-{
-    int t1, t4, t5;
-    t1 = F(a0, 176, int);
-    if ((F(a0, 176, int) == 0))
-        goto L2;
-    FUN_0906b550_v(t1, -1073741823, (a0 + 100));
-    FUN_0906b550_v(F(a0, 176, int), -1073741824, (a0 + 100));
-    FUN_0906b550_v(F(a0, 176, int), -1073741819, (a0 + 100));
-L2:
-    t4 = F(a0, 180, int);
-    if ((F(a0, 180, int) == 0))
-        goto L4;
-    FUN_080f2b84_v(t4, -1073741817, (a0 + 144));
-L4:
-    t5 = F(a0, 184, int);
-    if ((F(a0, 184, int) == 0))
-        goto L6;
-    FUN_08e4a5dc(t5, -1073741822, (a0 + 160));
-    return;
-L6:
-    ;
-}
-
 void f_089549e8(int a0) __asm__("FUN_089549e8");
 void f_089549e8(int a0)
 {
@@ -5137,21 +5001,6 @@ void f_089552c8(int a0)
     if ((F(a0, 0, int) == 0))
         goto L2;
     FUN_08084cfc(177, (int)s_096e70c4);
-    return;
-L2:
-    ;
-}
-
-void f_089563d0(int a0) __asm__("FUN_089563d0");
-void f_089563d0(int a0)
-{
-    int t3, t5;
-    if (!(F(a0, 744, int) == 1))
-        goto L2;
-    t3 = FUN_0920a56a(F(a0, 728, int));
-    FUN_08c5d65c_v(t3);
-    t5 = FUN_0920a592(F(a0, 728, int));
-    FUN_08c5d65c_v(t5);
     return;
 L2:
     ;
@@ -5747,18 +5596,6 @@ L2:
     return FUN_08ddad20(t1);
 }
 
-int f_08df0478(int a0, int a1) __asm__("FUN_08df0478");
-int f_08df0478(int a0, int a1)
-{
-    int t1;
-    t1 = 0;
-    if ((a1 == 0))
-        goto L2;
-    t1 = 1;
-L2:
-    return FUN_08df01a0(a0, t1);
-}
-
 int f_08df07ac(int a0, int a1) __asm__("FUN_08df07ac");
 int f_08df07ac(int a0, int a1)
 {
@@ -5954,12 +5791,6 @@ int f_08e2d3a4(int a0)
     t2 = FUN_081a8c04(F(a0, 144, int));
     FUN_0818b304(t2);
     return FUN_08c65774(t2, 2);
-}
-
-int f_08e3102c(int a0, int a1) __asm__("FUN_08e3102c");
-int f_08e3102c(int a0, int a1)
-{
-    return FUN_08e3ee64(a0, (a1 & -(a1 >= 0)));
 }
 
 int f_08e3ac84(int a0, int a1) __asm__("FUN_08e3ac84");
@@ -6980,23 +6811,6 @@ L2:
     F(a0, 24, char) = 3;
 }
 
-int f_08eae5c0(int a0, int a1) __asm__("FUN_08eae5c0");
-int f_08eae5c0(int a0, int a1)
-{
-    int t1;
-    if (!(a0 == 0))
-        goto L2;
-    return FUN_08e832b0((int)d_09a5b6a4, (int)s_098885f4, -1, 283);
-L2:
-    F(a0, 20, int) = a1;
-    t1 = F(a0, 24, char);
-    if ((F(a0, 24, char) == 3))
-        goto L4;
-    F(a0, 24, char) = 0;
-L4:
-    return t1;
-}
-
 int f_08eae600(int a0) __asm__("FUN_08eae600");
 int f_08eae600(int a0)
 {
@@ -7652,23 +7466,6 @@ void f_08edf264(int a0, int a1, int a2)
     if (((unsigned)(unsigned short)(F(a0, 4096, short) - a1) > (unsigned)99))
         goto L2;
     FUN_0937d2f0((a0 + 1448), a2);
-    return;
-L2:
-    ;
-}
-
-int f_08ee3b10(int a0, int a1) __asm__("FUN_08ee3b10");
-int f_08ee3b10(int a0, int a1)
-{
-    return FUN_08ee3adc(a0, -a1);
-}
-
-void f_08ee3ecc(int a0, int a1) __asm__("FUN_08ee3ecc");
-void f_08ee3ecc(int a0, int a1)
-{
-    if ((F(a0, 172, int) >= (360 - a1)))
-        goto L2;
-    FUN_08ee3b10((a0 + 124), a1);
     return;
 L2:
     ;
@@ -8559,21 +8356,6 @@ L4:
     return FUN_0852bd44();
 }
 
-void f_0904750c(int a0, int a1) __asm__("FUN_0904750c");
-void f_0904750c(int a0, int a1)
-{
-    int t1, t3;
-    if ((a1 == 0))
-        goto L2;
-    t1 = FUN_09045600(a1);
-    FUN_09046694_v(a0, t1, 1);
-    t3 = FUN_09045600(a1);
-    FUN_09047480_v(a0, t3, 0);
-    return;
-L2:
-    ;
-}
-
 void f_0904768c(int a0, int a1, int a2) __asm__("FUN_0904768c");
 void f_0904768c(int a0, int a1, int a2)
 {
@@ -9279,12 +9061,6 @@ int f_0931f7a4(int a0, int a1)
     FUN_08084cfc_v(32, (int)s_09a0de74);
 L2:
     return FUN_0931f788(a0);
-}
-
-int f_093208bc(int a0, int a1) __asm__("FUN_093208bc");
-int f_093208bc(int a0, int a1)
-{
-    return FUN_08049e50(5, F(((a1 << 2) + a0), 44, int), F(((a1 << 2) + a0), 56, int));
 }
 
 int f_09321198(int a0, int a1, int a2) __asm__("FUN_09321198");
