@@ -40,7 +40,7 @@ void h264bp_skip_mb(H264Decoder *decoder, MacroblockInfo *mb, int *motion_out, i
     mode = decoder->one_reference ? 1 : 2;
     reference = decoder->ref_lists[0][0];
     motion->ref_idx = 0;
-    motion->unknown_6 = reference->unknown_22;
+    motion->unknown_6 = reference->buf_id;
     motion->unknown_7 = reference->marking;
 
     fn_8098ec60(decoder, mb, motion_out, unknown, motion, 0, 4, 0, 1, 255, mode);

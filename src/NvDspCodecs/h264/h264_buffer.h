@@ -77,8 +77,10 @@ typedef struct PictureBuffer {
     unsigned char unknown_49;
 #else
     unsigned char marking;
-    unsigned char unknown_22;
-    unsigned char unknown_23[9];
+    unsigned char buf_id;
+    unsigned char unknown_23;
+    struct BlockMotion *motion;
+    unsigned char unknown_28[4];
     int pic_num;
     int frame_num;
     unsigned char unknown_34[12];

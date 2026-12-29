@@ -10,9 +10,9 @@
 void *memcpy(void *target, const void *source, unsigned size);
 void fn_8091d040(H264Decoder *decoder);
 void fn_80920b18(BufferPool *pool, unsigned char count);
-void fn_809268d0(int commands, int format, unsigned char count, BufferPool **pool, H264Decoder *decoder);
-int fn_80925ca0(H264Decoder *decoder);
-void fn_80926ab4(int references, unsigned char count, unsigned short width, unsigned short height, BufferPool *pool, H264Decoder *decoder, int *error_env);
+int h264bp_create_buffer_pool(int commands, int format, unsigned char count, BufferPool **pool, H264Decoder *decoder);
+int h264bp_init_state(H264Decoder *decoder);
+int h264bp_attach_motion(int references, unsigned char count, unsigned short width, unsigned short height, BufferPool *pool, H264Decoder *decoder, int *error_env);
 int h264bp_max_dpb_frames(const SequenceParameterSet *sps, int *error_env);
 
 int h264bp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc, PictureParameterSet *pps)
@@ -55,10 +55,10 @@ int h264bp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
             fn_80920b18(decoder->buffers, decoder->num_buffers);
             h264bp_flush_output(decoder);
         }
-        fn_809268d0(1, 19, decoder->num_buffers, &decoder->buffers, decoder);
-        if (fn_80925ca0(decoder))
+        h264bp_create_buffer_pool(1, 19, decoder->num_buffers, &decoder->buffers, decoder);
+        if (h264bp_init_state(decoder))
             h264bp_error(47, decoder);
-        fn_80926ab4(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, decoder->buffers, decoder, decoder->error_env);
+        h264bp_attach_motion(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, decoder->buffers, decoder, decoder->error_env);
         decoder->picture_started = 1;
         format->width_in_mbs = sps->width_in_mbs;
         format->level_idc = sps->level_idc;

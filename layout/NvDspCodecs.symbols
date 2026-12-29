@@ -1589,6 +1589,9 @@
 809251d0 h264bp_control
 80925390 h264bp_alg_control
 80925644 h264bp_alloc
+80925ca0 h264bp_init_state
+809268d0 h264bp_create_buffer_pool
+80926ab4 h264bp_attach_motion
 80926ce0 h264bp_strip_trailing_bits
 80926d8c h264bp_next_nal_unit
 80926e84 h264bp_nal_unit_length
