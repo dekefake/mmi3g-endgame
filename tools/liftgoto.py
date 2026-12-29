@@ -14,7 +14,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import liftstraight  # noqa: E402
 from liftstraight import VARIANTS, flags_for, functions, same, sections, use_c, use_nodelay  # noqa: E402
 
-REG = r"r(\d+)"
 DELAYED = ("bra", "bt.s", "bf.s", "jsr", "jmp", "rts", "bsr", "braf", "bsrf")
 SIZES = {"l": "int", "w": "short", "b": "signed char"}
 

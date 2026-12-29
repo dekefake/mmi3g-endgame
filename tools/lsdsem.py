@@ -954,34 +954,3 @@ def bisimilar(x, y):
 
 def sem_equal(body_a, body_b, header, owner):
     return bisimilar(sem_blocks(body_a, header, owner), sem_blocks(body_b, header, owner))
-
-
-def sem_canon(body, header, owner):
-    st = lsd.cfg_canon(body, header, structured=True)
-    if not isinstance(st, list) or not st or not isinstance(st[0], tuple):
-        return body
-    blocks = [Block(c, s, h) for c, s, h in st]
-    wtypes = {}
-    simulate(blocks, header, owner, wtypes)
-    stmts = simulate(blocks, header, owner, wtypes)
-    stmts = [[unarg(norm(st)) for st in ss] for ss in stmts]
-    caps = {st[1]: st[3] for ss in stmts for st in ss
-            if st[0] == "put" and "cap@" in st[1] and st[2] == ("var", "p0") and st[3][0] == "var" and st[3][1].startswith("p")}
-    for fld, val in caps.items():
-        stmts = [[subst_node(st, ("get", fld, ("var", "p0")), val) for st in ss] for ss in stmts]
-    stmts = fold(stmts, set(), {k for k, b in enumerate(blocks) if b.handlers},
-                 " static " not in " " + header and header.split("(")[0].split()[-1] != owner.replace("/", "."))
-    stmts = [[norm(st) for st in ss] for ss in stmts]
-    sink_consts(blocks, stmts)
-    pairs = boolean_returns(blocks, stmts)
-    out = []
-    for k, (b, ss) in enumerate(pairs):
-        out.append("B%d: %s -> %s %s" % (k, "; ".join(render(s) for s in ss), b.succ, b.handlers))
-    text = "\n".join(out)
-    names = {}
-    for w in re.findall(r"\b(?:w[dpu]\d+|t\d+|s\d+_\d+)\b", text):
-        names.setdefault(w, "v%d" % len(names))
-    text = re.sub(r"\b(?:w[dpu]\d+|t\d+|s\d+_\d+)\b", lambda m: names[m.group(0)], text)
-    text = re.sub(r"\(newobj (\S+) \d+ \d+ \d+\)", r"(newobj \1)", text)
-    text = text.replace("lookupswitch", "switch").replace("tableswitch", "switch")
-    return text.split("\n")

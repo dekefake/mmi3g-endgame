@@ -1055,11 +1055,6 @@ def methods_of(lines):
     return out
 
 
-def method_diffs(a, b):
-    ma, mb = methods_of(a), methods_of(b)
-    return [m for m in sorted(set(ma) | set(mb)) if ma.get(m) != mb.get(m)]
-
-
 INVERT = {"ifne": "ifeq", "ifge": "iflt", "ifle": "ifgt", "if_icmpne": "if_icmpeq", "if_icmpge": "if_icmplt",
           "if_icmple": "if_icmpgt", "if_acmpne": "if_acmpeq", "ifnonnull": "ifnull"}
 ENDS = ("return", "areturn", "ireturn", "lreturn", "freturn", "dreturn", "athrow", "ret")
@@ -1357,13 +1352,6 @@ def cfg_canon(body, header="", structured=False):
     for w in re.findall(r"\bw[dpu]\d+\b", text):
         names.setdefault(w, "v%d" % len(names))
     return re.sub(r"\bw[dpu]\d+\b", lambda m: names[m.group(0)], text).split("\n")
-
-
-def cfg_equal(a, b):
-    ma, mb = methods_of(a), methods_of(b)
-    if set(ma) != set(mb):
-        return False
-    return all(ma[m] == mb[m] or cfg_canon(ma[m], m) == cfg_canon(mb[m], m) for m in ma)
 
 
 SYNTHETIC = re.compile(r"\b(?:class|array)\$[\w$]*;$|\bclass\$\(java\.lang\.String\)|\baccess\$\w*\(|\b(?:this|val)\$\w*;$| cap@\w+;$")

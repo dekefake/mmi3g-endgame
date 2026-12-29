@@ -6,7 +6,7 @@ import sys
 
 import jar2jxe
 from unicorn import UC_HOOK_CODE
-from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2
+from unicorn.arm_const import UC_ARM_REG_R1, UC_ARM_REG_R2
 
 WRITER = 0x10015E20 - 0x10000000
 BEGIN = 0x10015F84 - 0x10000000
