@@ -47,7 +47,7 @@ public:
     int state() const __asm__("FUN_08301156");
     void setLoaded(int isLoaded) __asm__("FUN_083010d4");
     void setState(int state) __asm__("FUN_08301168");
-    int allocateEntries(unsigned size) __asm__("FUN_08303d58");
+    int allocateEntries(int size) __asm__("FUN_08303d58");
     int entriesOffset() const __asm__("FUN_08301104");
     unsigned entriesSize() const __asm__("FUN_08301114");
     void *entriesBuffer() const __asm__("FUN_08301124");

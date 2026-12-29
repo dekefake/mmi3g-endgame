@@ -196,6 +196,7 @@ public:
     void speakGreeting(const char *command) __asm__("FUN_08301730");
     const char *deviceName() const __asm__("FUN_083007d0");
     int close() __asm__("FUN_083007e4");
+    int isBusy() const __asm__("FUN_082f2054");
     void cancelSpeech(int level) __asm__("FUN_082f21c4");
     int speakWords(const char *words, int priority) __asm__("FUN_082f2464");
     const char *languageName(int id) const __asm__("FUN_08302678");
