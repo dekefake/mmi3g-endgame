@@ -81,7 +81,6 @@
 80846b28 9cd4 src/NvDspCodecs/wma/wma_vlc_tables.c
 80850800 e68 src/NvDspCodecs/wma/wma_math_tables.c
 80851668 37c src/NvDspCodecs/wma/wma_mdct_tables.c
-808519e8 64 src/NvDspCodecs/wma/wma_version_string.c
 80851a50 18 src/NvDspCodecs/vc1/vc1_intfr_non4mv_mbmode_vlc_0.c
 80851a68 20 src/NvDspCodecs/vc1/vc1_intfr_non4mv_mbmode_vlc_1.c
 80851a88 24 src/NvDspCodecs/vc1/vc1_intfr_non4mv_mbmode_vlc_2.c
