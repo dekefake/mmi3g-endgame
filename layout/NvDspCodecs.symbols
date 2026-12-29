@@ -281,6 +281,8 @@
 807a1434 mpeg2dec_create
 807a1618 mpeg2dec_delete
 807a1800 mpeg2dec_process
+807a2820 dts_read_trailer
+807a3874 dts_read_info
 807a43a0 wmadec_init
 807a44f0 wmadec_exit
 807a455c wmadec_setup
@@ -313,9 +315,13 @@
 807a8fcc ac3dec_swap_bytes
 807a90a4 ac3dec_exit
 807a9104 ac3dec_init
-807a942c fn_807a942c
-807a9774 fn_807a9774
-807a97c4 fn_807a97c4
+807a9260 dts_init
+807a942c dts_free
+807a95ec dts_alloc
+807a9774 dts_reset
+807a97c4 dts_num_alloc
+807a97cc dts_huffman
+807aaa00 dts_clear_history
 807aaa80 testdec_init
 807aab08 testdec_exit
 807aab54 testdec_message_handler
@@ -397,6 +403,7 @@
 807b6018 dtsadec_create
 807b624c dtsadec_delete
 807b639c dtsadec_process
+807b6ab0 dts_channel_layout
 807b6ec0 divxvdec_init
 807b7038 divxvdec_exit
 807b7094 divxvdec_setup
@@ -410,6 +417,7 @@
 807b8bb4 testenc_free
 807b8cd8 testenc_read_file
 807b8da8 testenc_task
+807b98cc fn_807b98cc
 807ba5c0 aaclcdec_init
 807ba74c aaclcdec_exit
 807ba7a8 aaclcdec_setup
@@ -553,6 +561,7 @@
 807cae60 _pproc_fwp
 807cb1c0 DAT_open
 807cb500 fputs
+807cb9d0 fn_807cb9d0
 807cbbd8 dio_idle
 807cbd1c dio_issue
 807cbddc dio_ready
@@ -644,6 +653,8 @@
 807d3580 scom_create
 807d36a0 write
 807d37a0 lseek
+807d38c4 fn_807d38c4
+807d3984 fn_807d3984
 807d39a0 ltoa
 807d3aa0 mpeg2_dma_get_channels
 807d3ba0 close

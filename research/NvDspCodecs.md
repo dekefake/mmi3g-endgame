@@ -86,6 +86,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   nested struct or an array. A pointer declared inside the outer loop fixes nested copy loops.
 - The compiler knows which registers a callee in the same file uses: compile a caller with its real callees above it.
 - `(int)p + 80` is `mvk`/`add`, `(char *)p + 80` is `addk`. The operand order of a product decides `mpylh` or `mpyhl`.
+- DTS needs `-mt -mh` as well: without them even functions of plain assignments differ. It uses one variable per bitstream word, `_extu(word, l, r)`
+  for fixed fields and `_extur` with a stepped shift for variable ones, and multiplies as
+  `_sadd(_sadd(_mpyhslu(a, b), _mpyhslu(b, a)) >> 16, _mpyh(a, b)) << 1`. `restrict` helps its filter and output loops only.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -113,6 +116,9 @@ Words that differ of the function's length, best draft:
 | `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
 | `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
 | `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
+| `dts_read_header`, 0x807b9d4c (PCM output) | 70 of 658, 106 of 535 instructions: `mpysu` where the image has `mpyu`, register sides |
+| `dts_read_subframe`, `dts_read_samples`, 0x807b93c0 (synthesis), 0x807b98cc (tables) | structure close, registers and spills not |
+| `dts_dequantize` | one draft only. `dts_decode_frame` matches and waits for it and `dts_read_samples` |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
