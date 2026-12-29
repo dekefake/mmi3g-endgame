@@ -82,29 +82,6 @@ CNavRefHolderB1 getNavRefHolderB(char *self)
     return CNavRefHolderB1(self + 168);
 }
 
-extern char gSGNavSmVtable[] __asm__("d_09563944");
-void destroySGNavSmBase(int *self) __asm__("FUN_08150df8");
-void destroySGNavSm(int *self) __asm__("FUN_0856f578");
-void destroySGNavSm(int *self)
-{
-    self[0] = (int)gSGNavSmVtable;
-    self[2] = (int)gSGNavSmVtable + 48;
-    self[3] = (int)gSGNavSmVtable + 76;
-    destroySGNavSmBase(self);
-}
-
-extern char gNavOnOffSmVtable[] __asm__("d_09563874");
-void destroyNavOnOffSmBase(int *self) __asm__("FUN_08145098");
-void destroyNavOnOffSm(int *self) __asm__("FUN_0856f2f8");
-void destroyNavOnOffSm(int *self)
-{
-    self[0] = (int)gNavOnOffSmVtable;
-    self[2] = (int)gNavOnOffSmVtable + 76;
-    self[3] = (int)gNavOnOffSmVtable + 104;
-    self[7] = (int)gNavOnOffSmVtable + 124;
-    destroyNavOnOffSmBase(self);
-}
-
 extern char gNavPoiSmVt0[] __asm__("d_09563bc0");
 extern char gNavPoiSmVt2[] __asm__("d_09563c5c");
 extern char gNavPoiSmVt3[] __asm__("d_09563cb4");
