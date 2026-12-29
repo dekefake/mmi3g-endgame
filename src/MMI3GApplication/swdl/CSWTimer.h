@@ -25,7 +25,7 @@ public:
     virtual ~CSWTimer();
     virtual void start(int milliseconds, int count) __asm__("FUN_086ed104");
     virtual void stop() __asm__("FUN_086ed11a");
-    virtual void v4();
+    virtual int isActive();
     virtual bool matches(const CSWTimer *timer) const __asm__("FUN_086ed146");
     unsigned remaining() const __asm__("FUN_086ed15c");
     CHBString name() const __asm__("FUN_086ed188");

@@ -18,6 +18,7 @@ public:
     ~CSWLogList();
     int count() const;
     const CSWLogPtr<T> &at(int index) const;
+    CSWLogPtr<T> &operator[](int index);
     void append(const CSWLogPtr<T> &object);
     void removeAll();
     void shrink();

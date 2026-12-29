@@ -12177,6 +12177,14 @@ split src/MMI3GApplication/swdl/IASWDLDeviceInfo_summaryState.cc
 split src/MMI3GApplication/swdl/CSWDLDevCtrlProgress_startFeedbackTimer.cc
 split src/MMI3GApplication/swdl/CSPHSwdlProgressStub_setConnectionInfo.cc
 split src/MMI3GApplication/swdl/CCOMReceiver_accessors.cc
+split src/MMI3GApplication/swdl/CASWDLLogPostConditionData_states.cc
+split src/MMI3GApplication/swdl/CASWDLLogPreConditionData_modules.cc
+split src/MMI3GApplication/swdl/CASWDLProcessTimerEvent_stop.cc
+split src/MMI3GApplication/swdl/deviceNames.cc
+split src/MMI3GApplication/swdl/flashLocks.cc
+split src/MMI3GApplication/swdl/flashSteps.cc
+split src/MMI3GApplication/swdl/iniScannerBuffers.cc
+split src/MMI3GApplication/swdl/pendingDevices.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
