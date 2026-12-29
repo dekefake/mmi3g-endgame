@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CHBWindowTimerC1Ei=0x08096ad8 _ZN8CHBTimerC1Ei=0x08094968 strcmp=0x0804bcd4 */
+/* asmtree-syms: _ZN14CHBWindowTimerC1Ei=0x08096ad8 _ZN8CHBTimerC1Ei=0x08094968 */
 class SData;
 class SData2;
 class CHBParameterList;
@@ -17,11 +17,6 @@ public:
 
     int m_0;
     CHBTimer m_4;
-};
-
-class CHbBase_11 {
-public:
-    int call(SData *data, SData2 *object, int value) __asm__("FUN_0809af58");
 };
 
 class CHBFieldBitset {
@@ -74,11 +69,6 @@ int hbAssertFailed2() __asm__("FUN_0809e438");
 CHBWindowTimer::CHBWindowTimer(int value)
     : m_0(0), m_4(value)
 {
-}
-
-int CHbBase_11::call(SData *data, SData2 *object, int value)
-{
-    return strcmp(data->m_0, object->m_0);
 }
 
 int query(int value, int value2, SData3 *object)

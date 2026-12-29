@@ -5,7 +5,8 @@ class CDiagServiceKey {
 public:
     CDiagServiceKey(int, int);
 
-    char m_data0[8];
+    int m_0;
+    signed char m_4;
 };
 
 class CDiagRequest {
@@ -22,6 +23,11 @@ public:
     CDiagServiceKey m_0;
     CDiagRequest m_8;
 };
+
+CDiagServiceKey::CDiagServiceKey(int a, int b)
+    : m_0(a), m_4(b)
+{
+}
 
 SDiagItem21::SDiagItem21()
     : m_0(0, 0), m_8(0, 0, 0)
