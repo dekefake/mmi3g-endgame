@@ -34,7 +34,6 @@ int f08900e1c(char *self, int mode)
     } L;
     t.warning(w1_08900e1c, mode ? wa_08900e1c : wb_08900e1c);
     char *s1 = *(char **)(self + 20) + 108;
-    __asm__("" : "+r"(s1));
     if (!*(int *)s1) {
         if (!mode) {
             step08900e1c(self);

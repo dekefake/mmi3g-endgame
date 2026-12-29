@@ -335,7 +335,6 @@ void f0911ac50(char *self, char *p)
             hbAssertFailed(1788, file0911ac50);
         g0911ac50_17(s->m_56);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t09120a64 __asm__("0x09d80178");
