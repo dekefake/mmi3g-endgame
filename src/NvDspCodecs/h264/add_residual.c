@@ -15,8 +15,8 @@ int H264(add_residual)(H264Decoder *decoder, ResidualMb *mb, signed char index)
 {
     short *coefficients = decoder->coefficients + index * 384;
     unsigned char *dst_y = decoder->dst_y;
-    int luma_stride = decoder->luma_stride;
-    int chroma_stride = decoder->chroma_stride;
+    int luma_stride = decoder->batch_luma_stride;
+    int chroma_stride = decoder->batch_chroma_stride;
     unsigned char *dst_cb = decoder->dst_cb;
     unsigned char *dst_cr = decoder->dst_cr;
 

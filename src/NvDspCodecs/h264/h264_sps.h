@@ -47,9 +47,34 @@ typedef struct {
 } VuiParameters;
 
 typedef struct {
-    unsigned char unknown_0;
+    unsigned char seq_parameter_set_id;
     unsigned char valid;
-    unsigned char unknown_2[1082];
+    unsigned short width_in_mbs;
+    unsigned short height_in_mbs;
+    unsigned short unknown_6;
+    unsigned short max_mb_addr;
+    unsigned short total_mbs;
+    unsigned char unknown_c[16];
+    unsigned char mb_addr_length;
+    unsigned char mb_adaptive_frame_field_flag;
+    unsigned char profile_idc;
+    unsigned char level_idc;
+    unsigned char unknown_20[3];
+    unsigned char log2_max_frame_num;
+    unsigned short max_frame_num_mask;
+    unsigned char pic_order_cnt_type;
+    unsigned char log2_max_pic_order_cnt_lsb;
+    int max_pic_order_cnt_lsb;
+    unsigned char num_ref_frames_in_pic_order_cnt_cycle;
+    unsigned char delta_pic_order_always_zero_flag;
+    int offset_for_non_ref_pic;
+    int offset_for_top_to_bottom_field;
+    int offset_for_ref_frame[255];
+    unsigned char num_ref_frames;
+    unsigned char gaps_in_frame_num_value_allowed_flag;
+    unsigned char frame_mbs_only_flag;
+    unsigned char direct_8x8_inference_flag;
+    unsigned char vui_parameters_present_flag;
     VuiParameters vui;
 } SequenceParameterSet;
 

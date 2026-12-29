@@ -5,13 +5,13 @@ struct H264Decoder {
     unsigned char unknown_c[12];
     SequenceParameterSet *sps;
     unsigned char unknown_1c[44];
-    unsigned short picture_luma_stride;
+    unsigned short luma_stride;
     unsigned char unknown_4a[2];
-    unsigned short picture_chroma_stride;
+    unsigned short chroma_stride;
     unsigned char unknown_4e[16];
-    unsigned short picture_height;
+    unsigned short pic_height;
     unsigned char unknown_60[656];
-    PicturePlanes *picture_planes;
+    FrameState *frame;
     unsigned char unknown_2f4[268];
     unsigned *top_y[2];
     unsigned *top_cb[2];
@@ -23,7 +23,7 @@ struct H264Decoder {
     unsigned char pic_struct;
     unsigned char unknown_441[31];
     void *dma[DMA_CHANNELS];
-    void (*start_linked)(void *channel);
+    void (*start_dma)(void *handle);
     unsigned char unknown_4d8[48];
     PocBufferId *poc_buf_id_map;
     unsigned char unknown_50c[16];

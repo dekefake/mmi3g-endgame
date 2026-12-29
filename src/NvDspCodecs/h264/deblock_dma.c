@@ -106,7 +106,7 @@ void H264(deblock_fetch_row)(DeblockDma *dma, H264Decoder *decoder, signed char 
     from = dma->motion;
     dma->motion += step;
     decoder_dma_start(channel, from, to, size >> 2);
-    decoder->start_linked(channel);
+    decoder->start_dma(channel);
 }
 
 void H264(deblock_copy_edge)(DeblockDma *dma, H264Decoder *decoder, int side, int mode, int field)
