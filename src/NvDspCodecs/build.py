@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 
 sys.path.insert(0, "tools")
@@ -22,6 +23,14 @@ def unit(b, source, flags):
     return b.run("units/%s.s" % stem, "$python tools/dspunit.py $in $out " + stem, asm)
 
 
+def included(source):
+    found = []
+    for name in re.findall(r'^#include "(.+\.c)"', open(source).read(), re.M):
+        path = os.path.normpath(os.path.join(os.path.dirname(source), name))
+        found += [path, *included(path)]
+    return found
+
+
 def functions(b, needs, section):
     listed, split, gaps = {}, set(), {}
     for address, size, source, name, *flags in b.words(FUNCTIONS):
@@ -37,7 +46,7 @@ def functions(b, needs, section):
         stem = os.path.splitext(os.path.relpath(source, b.folder))[0]
         obj = b.run("ti/%s.obj" % stem, "$python tools/ticompile.py %s $in $out%s -- %s %s -i%s -i%s -i%s/include" % (
             cgt, gaps.get(source, ""), CL6X, " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
-                    source, needs=[cgt, *headers])
+                    source, needs=[cgt, *headers, *included(source)])
         placed = [(section(address), name) for address, name in names if section(address)]
         made = b.run(["units/%s.s" % name for _, name in placed],
                      "$python tools/dspcoff.py %s %s $in $outdir/units" % (FUNCTIONS, source), obj, needs=[FUNCTIONS])
