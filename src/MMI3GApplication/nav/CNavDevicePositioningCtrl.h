@@ -137,6 +137,7 @@ struct CPositionDescription {
 struct SNavGpsAccuracy {
     SNavGpsAccuracy(const SNavGpsAccuracy &other);
     ~SNavGpsAccuracy();
+    SNavGpsAccuracy &operator=(const SNavGpsAccuracy &other) __asm__("FUN_081d59f6");
 
     unsigned char m_fix;
     unsigned char m_visible;

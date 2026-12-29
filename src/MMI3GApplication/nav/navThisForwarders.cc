@@ -32,16 +32,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_081b6400");
 };
 
-class CNavBase_10 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_081d59f6");
-};
-
-class CNavForwarder_10 : public CNavBase_10 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_081d5a2c");
-};
-
 class CNavBase_20 {
 public:
     int call(int b, int c, int d) __asm__("FUN_081ed4a8");
@@ -90,16 +80,6 @@ public:
 class CNavForwarder_25 : public SWayRecord {
 public:
     int forward(char *isForward) __asm__("FUN_0820f284");
-};
-
-class CNavBase_31 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0821dd68");
-};
-
-class CNavForwarder_30 : public CNavBase_31 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0821ddf4");
 };
 
 class CNavBase_33 {
@@ -270,16 +250,6 @@ public:
 class CNavForwarder_58 : public CNavBase_58 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_082edff0");
-};
-
-class CNavBase_59 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08303d20");
-};
-
-class CNavForwarder_59 : public CNavBase_59 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08303d44");
 };
 
 class CNavBase_62 {
@@ -630,16 +600,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f2da88");
 };
 
-class CNavTreeReader {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08f3e984");
-};
-
-class CNavForwarder_111 : public CNavTreeReader {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f43d90");
-};
-
 class CNavBase_118 {
 public:
     int call(int b, int c, int d) __asm__("FUN_082523e4");
@@ -665,11 +625,6 @@ int CNavForwarder_3::forward(int b, int c, int d)
     return CNavBase_3::call(b, c, d);
 }
 
-int CNavForwarder_10::forward(int b, int c, int d)
-{
-    return CNavBase_10::call(b, c, d);
-}
-
 int CNavForwarder_20::forward(int b, int c, int d)
 {
     return CNavBase_20::call(b, c, d);
@@ -693,11 +648,6 @@ int CNavForwarder_23::forward(int b, int c, int d)
 int CNavForwarder_25::forward(char *isForward)
 {
     return isDirected(isForward);
-}
-
-int CNavForwarder_30::forward(int b, int c, int d)
-{
-    return CNavBase_31::call(b, c, d);
 }
 
 int CNavForwarder_32::forward(int b, int c, int d)
@@ -783,11 +733,6 @@ unsigned int CNavForwarder_57::forward()
 int CNavForwarder_58::forward(int b, int c, int d)
 {
     return CNavBase_58::call(b, c, d);
-}
-
-int CNavForwarder_59::forward(int b, int c, int d)
-{
-    return CNavBase_59::call(b, c, d);
 }
 
 int CGNavDevRGAlternativSM::forward(int b, int c, int d)
@@ -998,11 +943,6 @@ int CNavForwarder_108::forward(int b, int c, int d)
 int CNavForwarder_109::forward(int b, int c, int d)
 {
     return CNavBase_117::call(b, c, d);
-}
-
-int CNavForwarder_111::forward(int b, int c, int d)
-{
-    return CNavTreeReader::construct(b, c, d);
 }
 
 int CNavForwarder_112::forward(int b, int c, int d)

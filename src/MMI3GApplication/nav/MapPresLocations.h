@@ -79,13 +79,32 @@ private:
     int m_0[8];
 };
 
+class CTargetPoiKeyList {
+public:
+    CTargetPoiKeyList();
+
+private:
+    int m_0;
+};
+
+class CNavManeuverPoiData {
+public:
+    CNavManeuverPoiData();
+
+private:
+    int m_0;
+};
+
 class CMapLocationsWaypointSet {
 public:
     CMapLocationsWaypointSet();
     ~CMapLocationsWaypointSet();
 
 private:
-    int m_0[41];
+    CTargetPoiKeyList m_0;
+    int m_4[10];
+    CNavManeuverPoiData m_44;
+    int m_48[29];
 };
 
 class CMapLocationsPosition {

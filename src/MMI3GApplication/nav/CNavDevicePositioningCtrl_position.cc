@@ -2,6 +2,11 @@
 /* asmtree-syms: _ZN12CNavPositionC1Ev=0x08e388b8 _ZN12CNavPositionD1Ev=0x08e38900 _ZN15SNavGpsAccuracyC1ERKS_=0x081d5a2c _ZN15SNavGpsAccuracyD1Ev=0x081d5a40 */
 #include "CNavDevicePositioningCtrl.h"
 
+SNavGpsAccuracy::SNavGpsAccuracy(const SNavGpsAccuracy &other)
+{
+    *this = other;
+}
+
 void CNavDevicePositioningCtrl::handlePositionSet(const SNCUpdate &)
 {
     const CWgsPosition &source = m_proxy->m_wgsPosition;

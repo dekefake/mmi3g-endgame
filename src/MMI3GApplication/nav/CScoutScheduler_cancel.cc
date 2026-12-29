@@ -9,6 +9,7 @@ public:
     virtual void vf0c(int id);
 };
 
+CScout *scoutEngine() __asm__("FUN_0821dd68");
 int resultId(SScoutResult *result) __asm__("FUN_081fd2e0");
 
 class CScoutScheduler {
@@ -16,6 +17,11 @@ public:
     CScout *currentScout() __asm__("FUN_0821ddf4");
     void cancel(SScoutResult *result) __asm__("FUN_081fd774");
 };
+
+CScout *CScoutScheduler::currentScout()
+{
+    return scoutEngine();
+}
 
 void CScoutScheduler::cancel(SScoutResult *result)
 {
