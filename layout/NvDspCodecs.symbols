@@ -155,6 +155,11 @@
 807ac62c wmvdec_create
 807acb88 wmvdec_delete
 807acd70 wmvdec_process
+807ad900 mcbsp_free_channel
+807ad9f8 mcbsp_complete_packet
+807adad0 mcbsp_receive_done
+807adbbc mcbsp_transmit_done
+807adca8 mcbsp_load_packet
 807aded0 mcbsp_md_bind_dev
 807ae698 mcbsp_md_create_chan
 807aedcc mcbsp_md_delete_chan
@@ -564,11 +569,13 @@
 807d9840 MCBSP_getXmtEventId
 807d9860 fn_807d9860
 807d9880 MCBSP_getRcvEventId
+807d98a0 fn_807d98a0
 807d98c0 fn_807d98c0
 807d9900 EDMA_link
 807d9960 MCASP_resetXmt
 807d99a0 fn_807d99a0
 807d99c0 fn_807d99c0
+807d99e0 fn_807d99e0
 807d9aa0 IRQ_enable
 807d9ac0 PCI_xfrTest
 807d9b00 IRQ_clear
@@ -579,6 +586,7 @@
 807d9c40 _trunc
 807d9c60 clamped_norm
 8081bf20 mcasp_md_fxns
+8081c4f8 mcbsp_md_fxns
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -778,6 +786,7 @@
 8097aca0 HWI_disable
 8097acb8 HWI_enable
 8097accc HWI_restore
+8097ae80 fn_8097ae80
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual

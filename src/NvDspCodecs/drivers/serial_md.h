@@ -61,11 +61,11 @@ typedef struct {
 extern int HWI_disable(void);
 extern void HWI_enable(void);
 extern void HWI_restore(int csr);
-extern void IRQ_map(unsigned event, unsigned vector);
-extern void IRQ_enable(unsigned event);
-extern void IRQ_clear(unsigned event);
-extern void CACHE_clean(int region, void *address, unsigned words);
-extern void CACHE_flush(int region, void *address, unsigned words);
+extern far void IRQ_map(unsigned event, unsigned vector);
+extern far void IRQ_enable(unsigned event);
+extern far void IRQ_clear(unsigned event);
+extern far void CACHE_clean(int region, void *address, unsigned words);
+extern far void CACHE_flush(int region, void *address, unsigned words);
 extern unsigned fn_8097a56c(unsigned *address, unsigned value);
 extern void fn_8097a840(int vector, void (*handler)(), int stack, HWI_Attrs *attrs);
 extern void fn_8079fc24(void *arg);

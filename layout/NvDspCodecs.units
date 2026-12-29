@@ -332,7 +332,6 @@
 8085cbb0 40 src/NvDspCodecs/md5/md5_shifts.c
 8085cbf0 18 src/NvDspCodecs/mixer/mcbsp_codec_dev_params.c
 8085cc08 18 src/NvDspCodecs/mixer/mcbsp_codec_edma_config.c
-8085ccc0 18 src/NvDspCodecs/mixer/mcbsp_edma_config.c
 8085cd28 12b6 src/NvDspCodecs/transfer/transfer_channel_strings.c
 8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
 8085e4d5 42c src/NvDspCodecs/transfer/transfer_scheduler_strings.c
@@ -459,8 +458,6 @@
 808928d8 38 src/NvDspCodecs/mp3/cinit_mp3enc_fxns.c
 80892910 30 src/NvDspCodecs/mp3/cinit_mp3enc_ialg_fxns.c
 80892940 20 src/NvDspCodecs/mp3/cinit_mp3enc_default_params.c
-808929e8 18 src/NvDspCodecs/drivers/cinit_mcbsp_md_edma_events.c
-80892a00 20 src/NvDspCodecs/drivers/cinit_mcbsp_md_fxns.c
 80892a70 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_params.c
 80892a90 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_fxns.c
 80892ab0 40 src/NvDspCodecs/drivers/cinit_mcbsp_config.c
