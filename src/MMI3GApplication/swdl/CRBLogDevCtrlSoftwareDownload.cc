@@ -2,24 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CSWStringC1EPKc=0x08609af8 _ZN9CSWStringC1ERK9CHBString=0x08609b1c _ZN9CSWStringD1Ev=0x08609ae0 _Znwj=0x0807e738 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CSWDataBufferC1Eii=0x086e4058 _ZN13CSWDataBufferC1ERKS_=0x086e4084 _ZN13CSWDataBufferD1Ev=0x086e40b8 _ZN17CMostRegistryLockD1Ev=0x08075598 _ZN12CRBLogFblockC1EhjPvS0_=0x0876734c _ZN18CSGOnOffClientBaseC2EPv=0x08769b10 _ZN26CSGMostSubsystemClientBaseC2EPv=0x08dd3444 _ZN19CRBLogMessageClientC2Ev=0x08182f60 _ZN22CRBLogSoftwareDownloadC2Ev=0x086c7848 _ZN18CHBClient_093d6fb8C2Ev=0x0808adb8 _ZTV29CRBLogDevCtrlSoftwareDownload=0x095be500 _ZN29CRBLogDevCtrlSoftwareDownloadC1EP21CRBLogDownloadHandlerj=0x0869aa48 _ZN12CRBLogFblockC1ERKhjPvS2_=0x0876734c */
 #include "CRBLogDevCtrlSoftwareDownload.h"
 #include "CASWDownloadCtrlDataContainerCore.h"
-#include "CMostFblockRegistry.h"
-
-class CSWDataList {
-public:
-    int count() const __asm__("FUN_0866c7fc");
-};
-
-class CSWDataBuffer {
-public:
-    CSWDataBuffer(int size, int capacity);
-    CSWDataBuffer(const CSWDataBuffer &other);
-    ~CSWDataBuffer();
-    bool assign(const CSWDataList &data) __asm__("FUN_086e438c");
-    bool copyTo(CSWDataList &data) const __asm__("FUN_086e43f0");
-
-private:
-    int m_0[6];
-};
+#include "CRBLogFblock.h"
 
 class CSWNotificationData {
 public:
@@ -34,116 +17,6 @@ class CSWNotification {
 public:
     char m_0[20];
     CSWNotificationData m_data;
-};
-
-class CRBLogReply {
-public:
-    void setReceiver(int receiver) __asm__("FUN_08099c64");
-    void setRequest(int request) __asm__("FUN_08099cbe");
-    int send() __asm__("FUN_08099b1a");
-
-private:
-    int m_0;
-};
-
-class CRBLogBlockAttribute {
-public:
-    const CHBString &name() const __asm__("FUN_0875ddf4");
-    int device() const __asm__("FUN_0875de10");
-    int number() const __asm__("FUN_0875de2c");
-    int size() const __asm__("FUN_0875de48");
-    int offset() const __asm__("FUN_0875de64");
-    int flags() const __asm__("FUN_0875de80");
-    const CSWDataBuffer &data() const __asm__("FUN_0875de9c");
-
-private:
-    char m_0[972];
-};
-
-class CRBLogFileReply : public CRBLogReply {
-public:
-    bool setName(const CHBString &name) __asm__("FUN_0875e380");
-    bool setError(unsigned short error) __asm__("FUN_0875e3d8");
-    int setIdle(int idle) __asm__("FUN_0875e430");
-
-private:
-    char m_4[1732];
-};
-
-class CRBLogTextReply : public CRBLogReply {
-public:
-    bool setError(unsigned short error) __asm__("FUN_0875ee64");
-
-private:
-    char m_4[424];
-};
-
-class CRBLogDataReply : public CRBLogReply {
-public:
-    bool setError(unsigned short error) __asm__("FUN_0875f24c");
-    bool setData(const CSWDataBuffer &data) __asm__("FUN_0875f2a4");
-
-private:
-    char m_4[540];
-};
-
-class CRBLogBlockReply : public CRBLogReply {
-public:
-    bool setKind(unsigned char kind) __asm__("FUN_0875f658");
-    bool setOffset(int offset) __asm__("FUN_0875f6b0");
-    bool setData(const CSWDataBuffer &data) __asm__("FUN_0875f708");
-
-private:
-    char m_4[920];
-};
-
-class CRBLogModuleAttribute {
-public:
-    const CHBString &name() const __asm__("FUN_0875fd14");
-    const CHBString &device() const __asm__("FUN_0875fd30");
-    int number() const __asm__("FUN_0875fd4c");
-    const CHBString &version() const __asm__("FUN_0875fd68");
-    const CHBString &state() const __asm__("FUN_0875fd84");
-
-private:
-    char m_0[1232];
-};
-
-class CRBLogApplicationAttribute {
-public:
-    const CHBString &name() const __asm__("FUN_087604d8");
-    const CHBString &device() const __asm__("FUN_087604f4");
-    int number() const __asm__("FUN_08760510");
-    const CHBString &version() const __asm__("FUN_0876052c");
-
-private:
-    char m_0[620];
-};
-
-class CRBLogResultAttribute {
-public:
-    const CHBString &name() const __asm__("FUN_087609e4");
-    const CHBString &device() const __asm__("FUN_08760a00");
-    int number() const __asm__("FUN_08760a1c");
-    int result() const __asm__("FUN_08760a38");
-
-private:
-    char m_0[1928];
-};
-
-class CRBLogFblock : public CMostFblock {
-public:
-    CRBLogFblock(const unsigned char &id, unsigned instance, void *device, void *client);
-
-    char m_0[1080];
-    CRBLogBlockAttribute m_block;
-    CRBLogFileReply m_file;
-    CRBLogTextReply m_text;
-    CRBLogDataReply m_data;
-    CRBLogBlockReply m_blockReply;
-    CRBLogModuleAttribute m_module;
-    CRBLogApplicationAttribute m_application;
-    CRBLogResultAttribute m_result;
 };
 
 CRBLogFblock *getRBLogFblock(unsigned instance, void *device, int reserved) __asm__("FUN_0869a73c");
