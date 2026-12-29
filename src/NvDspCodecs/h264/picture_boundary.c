@@ -111,8 +111,6 @@ int H264(frames_for_level)(int level)
 }
 #endif
 
-#define CLIP(value, low, high) ((high) < ((value) < (low) ? (low) : (value)) ? (high) : ((value) < (low) ? (low) : (value)))
-
 int H264(sps_changed)(const SequenceFormat *format, const SequenceParameterSet *sps)
 {
     return format->width_in_mbs != sps->width_in_mbs || format->level_idc != sps->level_idc ||
@@ -128,7 +126,8 @@ int H264(max_dpb_frames)(const SequenceParameterSet *sps, H264Decoder *decoder)
     int size = 3110400;
     int frames;
 
-    level = CLIP(level, 30, 30);
+    level = level < 30 ? 30 : level;
+    level = 30 < level ? 30 : level;
     switch (level) {
     case 10:
     case 11:
@@ -151,7 +150,9 @@ int H264(max_dpb_frames)(const SequenceParameterSet *sps, H264Decoder *decoder)
         break;
     }
     frames = size / (sps->width_in_mbs * sps->height_in_mbs) / 384;
-    return frames < 16 ? frames : 16;
+    if (frames >= 16)
+        frames = 16;
+    return frames;
 }
 
 void H264(wrap_frame_nums)(H264Decoder *decoder)

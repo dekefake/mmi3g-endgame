@@ -671,7 +671,7 @@
 8091e220 1cc src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_renumber_pending 4.32 -o2 -ml3 -mt -mi10
 8091e3ec 78 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_frames_for_level 4.32 -o2 -ml3 -mt -mi10
 8091e464 a8 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_sps_changed 4.32 -o2 -ml3 -mt -mi10
-8091e50c 164 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_max_dpb_frames 4.32 -o2 -ml3 -mt -mi10
+8091e50c 164 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_max_dpb_frames 4.32 -o2 -ml3 -mt -mi10
 8091e670 118 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_wrap_frame_nums 4.32 -o2 -ml3 -mt -mi10
 8091e788 2e0 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_output_next 4.32 -o2 -ml3 -mt -mi10
 8091ea68 280 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_flush_output 4.32 -o2 -ml3 -mt -mi10
