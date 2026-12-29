@@ -9,7 +9,7 @@ extern void cal_moved(void);
 extern void cal_num_alloc(void);
 extern void cal_process(void);
 extern void cal_control(void);
-extern void L_80938cdc(void);
+extern void cal_set_functions(void);
 extern void cal_version(void);
 
 const struct {
@@ -46,7 +46,7 @@ const struct {
         .process = cal_process,
         .xdm_control = cal_control,
         .codec = {
-            L_80938cdc,
+            cal_set_functions,
             cal_version,
         },
     },

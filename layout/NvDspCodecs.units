@@ -267,7 +267,6 @@
 8085c840 64 src/NvDspCodecs/aac/aac_version_string.c
 8085c8a8 10 src/NvDspCodecs/aac/aac_pow2_quarter_q27.c
 8085c8b8 64 src/NvDspCodecs/mpeg2/mpeg2_version_string.c
-8085c920 64 src/NvDspCodecs/wmapro/wmapro_version_string.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
