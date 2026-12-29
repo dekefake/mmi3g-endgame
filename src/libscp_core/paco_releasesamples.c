@@ -44,11 +44,9 @@ int PaCo_ReleaseSamples(PaCo *paco, unsigned int *samples, void *x)
 
 int PaCo_ReleaseSamplesForChannel(PaCo *paco, unsigned int amount, unsigned int channel, void *x)
 {
-    register int ret __asm__ ("r9");
+    int ret = 0;
 
-    if (paco == NULL || amount == 0 || channel == 0 || channel > paco->channels) {
-        ret = 2;
-    } else if (x != NULL ? paco->cb != NULL : paco->cb == NULL) {
+    if (paco == NULL || amount == 0 || channel == 0 || channel > paco->channels || (x != NULL ? paco->cb != NULL : paco->cb == NULL)) {
         ret = 2;
     } else {
         ret = 7;
