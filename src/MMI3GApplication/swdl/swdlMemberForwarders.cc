@@ -225,21 +225,6 @@ private:
     CSwdlTarget_20 m_target;
 };
 
-class CSwdlTarget_22 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086939c8");
-    char m_0;
-};
-
-class CSwdlForwarder_22 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086939fc");
-
-private:
-    int m_pad;
-    CSwdlTarget_22 m_target;
-};
-
 class CSwdlTarget_23 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08694574");
@@ -360,21 +345,6 @@ private:
     CSwdlTarget_31 m_target;
 };
 
-class CSwdlTarget_33 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086967a0");
-    char m_0;
-};
-
-class CSwdlForwarder_33 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086967d4");
-
-private:
-    int m_pad;
-    CSwdlTarget_33 m_target;
-};
-
 class CSwdlTarget_34 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08697358");
@@ -448,22 +418,6 @@ public:
 private:
     int m_pad;
     CSwdlTarget_39 m_target;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_0;
-};
-
-class CSwdlForwarder_40 {
-public:
-    CHBString &invoke(const CHBString &other) __asm__("FUN_086a5514");
-
-private:
-    int m_pad[19];
-    CHBString m_target;
 };
 
 class CTmcIdList {
@@ -557,11 +511,6 @@ int CSwdlForwarder_20::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_22::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSwdlForwarder_23::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -602,11 +551,6 @@ int CSwdlForwarder_31::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSwdlForwarder_33::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSwdlForwarder_34::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -630,11 +574,6 @@ int CSwdlForwarder_38::invoke(int b, int c, int d)
 int CSwdlForwarder_39::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-CHBString &CSwdlForwarder_40::invoke(const CHBString &other)
-{
-    return m_target.operator=(other);
 }
 
 int &CSwdlForwarder_42::invoke(int index)

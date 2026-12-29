@@ -170,22 +170,6 @@ private:
     CNavTarget_15 m_target;
 };
 
-class SotInitBuffer {
-public:
-    void initFrom(const void *source) __asm__("FUN_08f3bf78");
-
-    char m_0;
-};
-
-class SotNavigation_2 {
-public:
-    void invoke(const void *source) __asm__("FUN_082baf88");
-
-private:
-    int m_pad[205];
-    SotInitBuffer m_target;
-};
-
 class CNavTarget_20 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082e8b58");
@@ -344,11 +328,6 @@ int CNavForwarder_14::init(int b, int c, int d)
 int SotNavigation::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-void SotNavigation_2::invoke(const void *source)
-{
-    m_target.initFrom(source);
 }
 
 int CNavForwarder_21::invoke(int b, int c, int d)

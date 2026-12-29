@@ -38,16 +38,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_080529b8");
 };
 
-class CHbBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0804d890");
-};
-
-class CHbForwarder_5 : public CHbBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_080529cc");
-};
-
 class CHbBase_6 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0804d8a8");
@@ -128,16 +118,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08342ef0");
 };
 
-class CHbBase_17 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0843982a");
-};
-
-class CHbForwarder_17 : public CHbBase_17 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08439888");
-};
-
 class CNavGeoPosition {
 public:
     CNavGeoPosition &operator=(const CNavGeoPosition &other) __asm__("FUN_08340678");
@@ -161,11 +141,6 @@ public:
 class CHbForwarder_20 : public CHBStringOrder {
 public:
     int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0861f6f4");
-};
-
-class CHbForwarder_21 : public CHBStringOrder {
-public:
-    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0868ae8c");
 };
 
 class CHbForwarder_22 : public CHBStringOrder {
@@ -234,24 +209,9 @@ public:
     void forward() __asm__("FUN_08d8eba8");
 };
 
-class CHbDtorObj_4 : public CGNavDevMachine {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08d931a4");
-};
-
 class CHbDtorObj_5 : public CGNavDevMachine {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08d95764");
-};
-
-class CHbBase_27 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e77ff4");
-};
-
-class CHbForwarder_31 : public CHbBase_27 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e7800c");
 };
 
 class CHbBase_31 {
@@ -367,16 +327,6 @@ public:
 class CHbForwarder_50 : public CHbBase_36 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090b0a80");
-};
-
-class E090c7bb0 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_090c7b18");
-};
-
-class CHbForwarder_52 : public E090c7bb0 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090c7c20");
 };
 
 class CatalogFieldQ {
@@ -563,11 +513,6 @@ int CHbForwarder_4::forward(int b, int c, int d)
     return CHbBase_4::call(b, c, d);
 }
 
-int CHbForwarder_5::forward(int b, int c, int d)
-{
-    return CHbBase_5::call(b, c, d);
-}
-
 int CHbForwarder_6::forward(int b, int c, int d)
 {
     return CHbBase_6::call(b, c, d);
@@ -608,11 +553,6 @@ int CHbForwarder_15::forward(int b, int c, int d)
     return CHbBase_15::call(b, c, d);
 }
 
-int CHbForwarder_17::forward(int b, int c, int d)
-{
-    return CHbBase_17::call(b, c, d);
-}
-
 CNavGeoPosition &CHbForwarder_18::forward(const CNavGeoPosition &other)
 {
     return CNavGeoPosition::operator=(other);
@@ -624,11 +564,6 @@ int CHbForwarder_19::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry
 }
 
 int CHbForwarder_20::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
-{
-    return compare(a, b);
-}
-
-int CHbForwarder_21::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
     return compare(a, b);
 }
@@ -673,19 +608,9 @@ void CHbDtorObj_3_2::forward()
     vf38();
 }
 
-int CHbDtorObj_4::forward(int b, int c, int d)
-{
-    return CGNavDevMachine::onConnected(b, c, d);
-}
-
 int CHbDtorObj_5::forward(int b, int c, int d)
 {
     return CGNavDevMachine::onConnected(b, c, d);
-}
-
-int CHbForwarder_31::forward(int b, int c, int d)
-{
-    return CHbBase_27::call(b, c, d);
 }
 
 int CHbForwarder_35::forward(int b, int c, int d)
@@ -746,11 +671,6 @@ CSPHCarKombiRequestValue &CHbForwarder_49::forward(const CSPHCarKombiRequestValu
 int CHbForwarder_50::forward(int b, int c, int d)
 {
     return CHbBase_36::call(b, c, d);
-}
-
-int CHbForwarder_52::forward(int b, int c, int d)
-{
-    return E090c7bb0::construct(b, c, d);
 }
 
 int CHbForwarder_54::forward(int b, int c, int d)

@@ -27,16 +27,6 @@ public:
     const CMostFunctionEntry &forward(int index) __asm__("FUN_0808ee64");
 };
 
-class CMostBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0808ef7c");
-};
-
-class CMostForwarder_3 : public CMostBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0808efb4");
-};
-
 class CMostBase_4 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0808efc8");
@@ -135,11 +125,6 @@ int CMostForwarder::forward(int b, int c, int d)
 const CMostFunctionEntry &CMostForwarder_2::forward(int index)
 {
     return at(index);
-}
-
-int CMostForwarder_3::forward(int b, int c, int d)
-{
-    return CMostBase_3::call(b, c, d);
 }
 
 int CMostForwarder_4::forward(int b, int c, int d)

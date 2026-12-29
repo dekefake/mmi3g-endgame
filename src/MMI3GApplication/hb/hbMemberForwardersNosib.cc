@@ -45,21 +45,6 @@ private:
     CHBSqlStringList m_target;
 };
 
-class E0834af14 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08348198");
-    char m_0;
-};
-
-class CHbNosibForwarder_4 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_0834854c");
-
-private:
-    int m_pad;
-    E0834af14 m_target;
-};
-
 class E08de364c {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08de2b70");
@@ -86,11 +71,6 @@ void CHbNosibForwarder_2::destroy(int b, int c, int d)
 }
 
 void CHbNosibForwarder_3::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CHbNosibForwarder_4::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

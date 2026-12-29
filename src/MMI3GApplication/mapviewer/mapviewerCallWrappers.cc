@@ -65,16 +65,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08d5e00c");
 };
 
-class CMapviewerService_7 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_092a48d4");
-};
-
-class CMapviewerWrap_5 : public CMapviewerService_7 {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_092a48f8");
-};
-
 class CMapviewerDispatch : public IMapviewerSelfVoid {
 public:
     void dispatch(int b, int c, int d) __asm__("FUN_093302de");
@@ -122,11 +112,6 @@ int CMapviewerWrap_3::call(int unused, int c, int d)
 int CMapviewerWrap_4::call(int unused, int c, int d)
 {
     return CMapviewerService_6::invoke(32, c, d);
-}
-
-int CMapviewerWrap_5::call(int unused, int c, int d)
-{
-    return CMapviewerService_7::invoke(0, c, d);
 }
 
 void CMapviewerDispatch::dispatch(int b, int c, int d)

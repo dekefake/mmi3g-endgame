@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-struct SGMapScrollPoint;
-
 class CMapviewerTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_080773ac");
@@ -49,39 +47,8 @@ private:
 
 class CGMap2DProxy {
 public:
-    int request17(int b, int c, int d) __asm__("FUN_08d2b29c");
-    void request43() __asm__("FUN_08d2b9f8");
-    void setRegion(const int &value) __asm__("FUN_08d2b898");
-    void request9() __asm__("FUN_08d2b0f8");
     int request8() __asm__("FUN_08d2b0d0");
     char m_0;
-};
-
-class CMapviewerForwarder_2 {
-public:
-    int request17(int b, int c, int d) __asm__("FUN_08122cc0");
-
-private:
-    int m_pad[189];
-    CGMap2DProxy *m_target;
-};
-
-class CMapviewerForwarder_3 {
-public:
-    void request43() __asm__("FUN_08122dd8");
-
-private:
-    int m_pad[189];
-    CGMap2DProxy *m_target;
-};
-
-class CMapviewerForwarder_5 {
-public:
-    void invoke(const int &value) __asm__("FUN_08122e70");
-
-private:
-    int m_pad[189];
-    CGMap2DProxy *m_target;
 };
 
 class CGMap2DCtrl {
@@ -91,31 +58,6 @@ public:
 private:
     int m_pad[155];
     CGMap2DProxy *m_target;
-};
-
-class CGMap2DCtrl_2 {
-public:
-    void request9() __asm__("FUN_08124cc4");
-
-private:
-    int m_pad[155];
-    CGMap2DProxy *m_target;
-};
-
-class CGMapScrollClient {
-public:
-    void scroll(const SGMapScrollPoint &point) __asm__("FUN_08d2bce8");
-
-    char m_0;
-};
-
-class CGMap2DCtrl_3 {
-public:
-    void invoke(const SGMapScrollPoint &point) __asm__("FUN_08124cfc");
-
-private:
-    int m_pad[155];
-    CGMapScrollClient *m_target;
 };
 
 class CGMapJVProxy {
@@ -192,34 +134,9 @@ int CGMapRgsCtrl::request3(int b, int c, int d)
     return m_target->request3(b, c, d);
 }
 
-int CMapviewerForwarder_2::request17(int b, int c, int d)
-{
-    return m_target->request17(b, c, d);
-}
-
-void CMapviewerForwarder_3::request43()
-{
-    m_target->request43();
-}
-
-void CMapviewerForwarder_5::invoke(const int &value)
-{
-    m_target->setRegion(value);
-}
-
 int CGMap2DCtrl::request8(int b, int c, int d)
 {
     return m_target->request8();
-}
-
-void CGMap2DCtrl_2::request9()
-{
-    m_target->request9();
-}
-
-void CGMap2DCtrl_3::invoke(const SGMapScrollPoint &point)
-{
-    m_target->scroll(point);
 }
 
 int CGMapJctCtrl::request2(int b, int c, int d)

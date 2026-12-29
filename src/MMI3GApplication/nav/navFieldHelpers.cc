@@ -130,12 +130,6 @@ struct SNavState_25 {
     signed char m_0;
 };
 
-struct SNavTypedField_14 {
-    short get1784() const __asm__("FUN_082d1c12");
-    int m_pad0[446];
-    short m_1784;
-};
-
 struct SNavState_29 {
     void assign() __asm__("FUN_082e9b1c");
     signed char m_0;
@@ -416,11 +410,6 @@ void SNavState_23::assign(int b)
 void SNavState_25::assign()
 {
     m_0 = 0;
-}
-
-short SNavTypedField_14::get1784() const
-{
-    return m_1784;
 }
 
 void SNavState_29::assign()

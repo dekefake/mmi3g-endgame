@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12SNavRecord_6C1Ev=0x08228294 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN14CNavDtorObj_11D1Ev=0x08d9fbbc _ZN15CNavDevRTSMBaseD2Ev=0x08d84820 _ZN6SData8C1Ev=0x08228300 _ZTV14CNavDtorObj_11=0x0984c168 _ZdlPv=0x0807e414 memset=0x0804b7cc strlen=0x0804cc08 */
+/* asmtree-syms: _ZN12SNavRecord_6C1Ev=0x08228294 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN6SData8C1Ev=0x08228300 _ZdlPv=0x0807e414 memset=0x0804b7cc strlen=0x0804cc08 */
 #pragma interface
 
 class CHBOutputStream;
@@ -49,16 +49,6 @@ public:
     CHBString m_128;
     int m_132;
     int m_136;
-};
-
-class CNavDevRTSMBase {
-public:
-    virtual ~CNavDevRTSMBase();
-};
-
-class CNavDtorObj_11 : public CNavDevRTSMBase {
-public:
-    virtual ~CNavDtorObj_11();
 };
 
 class CNavRISegmentInfoList {
@@ -188,10 +178,6 @@ CHBInputStream &operator>>(CHBInputStream &stream, SData9 &value)
     stream >> value.m_132;
     stream >> value.m_136;
     return stream;
-}
-
-CNavDtorObj_11::~CNavDtorObj_11()
-{
 }
 
 int setNavigationStartTime(int delay)

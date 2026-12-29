@@ -8,9 +8,19 @@ public:
 class CLaneSetManeuverRecord : public CRGLaneSignData {
 public:
     int forward() __asm__("FUN_082d1830");
+    short get1784() const __asm__("FUN_082d1c12");
+
+private:
+    int m_pad0[446];
+    short m_1784;
 };
 
 int CLaneSetManeuverRecord::forward()
 {
     return get796();
+}
+
+short CLaneSetManeuverRecord::get1784() const
+{
+    return m_1784;
 }

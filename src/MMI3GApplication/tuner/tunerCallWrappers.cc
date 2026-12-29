@@ -72,16 +72,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_09082700");
 };
 
-class CDSIAccessProxy {
-public:
-    int releaseProxy(int b, int c, int d) __asm__("FUN_09088be8");
-};
-
-class CTunerWrap_8 : public CDSIAccessProxy {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_09088c38");
-};
-
 class CTunerService_2 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0918a98c");
@@ -132,11 +122,6 @@ int CTunerWrap_6::call(int unused, int c, int d)
 int CTunerWrap_7::call(int unused, int c, int d)
 {
     return CSPHUsbDeviceInfoProxy::releaseProxy(0, c, d);
-}
-
-int CTunerWrap_8::call(int unused, int c, int d)
-{
-    return CDSIAccessProxy::releaseProxy(0, c, d);
 }
 
 int applyCTunerService_2(int stream, CTunerService_2 *obj, int c, int d)

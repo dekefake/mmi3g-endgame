@@ -475,7 +475,6 @@ private:
 
 class SMapviewerData_30 {
 public:
-    void set576(int value) __asm__("FUN_0931b518");
     void set588(int value) __asm__("FUN_0931b56c");
     void set592(int value) __asm__("FUN_0931b580");
 
@@ -1117,11 +1116,6 @@ int CG25DRenderer2::set4024()
 {
     m_4024 = 1;
     return 4024;
-}
-
-void SMapviewerData_30::set576(int value)
-{
-    m_576 = value;
 }
 
 void SMapviewerData_30::set588(int value)

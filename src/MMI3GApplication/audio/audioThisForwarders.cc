@@ -10,36 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0807cb98");
 };
 
-class CAudioBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08439662");
-};
-
-class CAudioForwarder_4 : public CAudioBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_084396a0");
-};
-
-class CAudioBase_4 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0915496c");
-};
-
-class CAudioForwarder_7 : public CAudioBase_4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad5dc");
-};
-
-class CAudioRecordD {
-public:
-    void opD() __asm__("FUN_09154d70");
-};
-
-class CAudioForwarder_11 : public CAudioRecordD {
-public:
-    void forward() __asm__("FUN_090ad62c");
-};
-
 class Attribute12 {
 public:
     Attribute12 &operator=(const Attribute12 &other) __asm__("FUN_091a9f8c");
@@ -72,21 +42,6 @@ public:
 int CAudioForwarder::forward(int b, int c, int d)
 {
     return CAudioBase::call(b, c, d);
-}
-
-int CAudioForwarder_4::forward(int b, int c, int d)
-{
-    return CAudioBase_3::call(b, c, d);
-}
-
-int CAudioForwarder_7::forward(int b, int c, int d)
-{
-    return CAudioBase_4::call(b, c, d);
-}
-
-void CAudioForwarder_11::forward()
-{
-    opD();
 }
 
 Attribute12 &CAudioForwarder_17::forward(const Attribute12 &other)

@@ -40,6 +40,7 @@ public:
     SData *controller() __asm__("FUN_08d6889c");
     int controller2() __asm__("FUN_08d95d80");
     void onConnected5(int value, int value2, int value3) __asm__("FUN_08d9f640");
+    int value() const __asm__("FUN_08d91b30");
 
     char m_unused4[48];
     int m_52;
@@ -192,4 +193,9 @@ void CGNavDevMachine::onConnected5(int value, int value2, int value3)
 {
     onConnected(value, value2, value3);
     vf3c(1);
+}
+
+int CGNavDevMachine::value() const
+{
+    return 100;
 }

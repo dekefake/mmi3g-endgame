@@ -52,11 +52,6 @@ public:
     int compare(const char *const &a, const char *const &b) const __asm__("FUN_08073e10");
 };
 
-class CMapviewerForwarder_10 : public CHBNameOrder {
-public:
-    int forward(const char *const &a, const char *const &b) __asm__("FUN_080740bc");
-};
-
 class CMapviewerForwarder_11 : public CHBNameOrder {
 public:
     int forward(const char *const &a, const char *const &b) __asm__("FUN_08074144");
@@ -205,11 +200,6 @@ int CMapviewerForwarder_6::forward(int b, int c, int d)
 const CGTmcMessageIdEntry &CMapviewerForwarder_8::forward(int index)
 {
     return at(index);
-}
-
-int CMapviewerForwarder_10::forward(const char *const &a, const char *const &b)
-{
-    return compare(a, b);
 }
 
 int CMapviewerForwarder_11::forward(const char *const &a, const char *const &b)

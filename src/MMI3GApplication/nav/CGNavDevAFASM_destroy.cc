@@ -18,10 +18,13 @@ private:
 class CGNavDevAFASM : public CGNavDevMachine {
 public:
     virtual ~CGNavDevAFASM();
+    int value() const __asm__("FUN_08d7a234");
+    int get28() const __asm__("FUN_08d7a2b4");
 
 private:
     int m_20;
-    int m_24[2];
+    int m_24;
+    int m_28;
     CObject *m_32;
 };
 
@@ -29,4 +32,14 @@ CGNavDevAFASM::~CGNavDevAFASM()
 {
     m_20 = 0;
     delete m_32;
+}
+
+int CGNavDevAFASM::value() const
+{
+    return 100;
+}
+
+int CGNavDevAFASM::get28() const
+{
+    return m_28;
 }

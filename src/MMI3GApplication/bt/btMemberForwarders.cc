@@ -185,66 +185,6 @@ private:
     CBtTarget_13 m_target;
 };
 
-class CBtTarget_14 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_092197b4");
-    char m_0;
-};
-
-class CBtForwarder_12 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08983998");
-
-private:
-    int m_pad[4];
-    CBtTarget_14 m_target;
-};
-
-class CBtTarget_15 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_09219914");
-    char m_0;
-};
-
-class CBtForwarder_13 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08983a00");
-
-private:
-    int m_pad[4];
-    CBtTarget_15 m_target;
-};
-
-class CBtTarget_16 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_09219650");
-    char m_0;
-};
-
-class CBtForwarder_14 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08983a18");
-
-private:
-    int m_pad[4];
-    CBtTarget_16 m_target;
-};
-
-class CBtTarget_17 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0921a30c");
-    char m_0;
-};
-
-class CBtForwarder_15 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08983a84");
-
-private:
-    int m_pad[4];
-    CBtTarget_17 m_target;
-};
-
 class CBtTarget_18 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0921a1bc");
@@ -324,26 +264,6 @@ int CObj_084befa0::invoke(int b, int c, int d)
 }
 
 int CBtForwarder_11::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CBtForwarder_12::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CBtForwarder_13::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CBtForwarder_14::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CBtForwarder_15::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
