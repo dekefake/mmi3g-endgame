@@ -31,9 +31,8 @@ unsigned xacReadNameId(const char *data) __asm__("FUN_0827f870");
 int xacGetNumber(unsigned name) __asm__("FUN_082827ec");
 int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names) __asm__("FUN_082802e0");
 
-int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
+static int readAreaNames(const SXacFormat *format, int isById, unsigned id, int number, SXacAreaNames *names)
 {
-    SXacFormat format;
     const char *data;
     const char *entry;
     const char *second;
@@ -51,17 +50,11 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
     unsigned area;
     unsigned low;
 
-    xacLock(g_areaNamesLock);
-    if (xacGetFormat(&format)) {
-        xacUnlock(g_areaNamesLock, 2166);
-        return -1;
-    }
     data = xacAreaNameChunk();
-    length = -1;
     if (!names)
-        goto done;
+        return -1;
     if (!data)
-        goto done;
+        return -1;
     limit = xacReadLong(data + 16);
     limit += 20;
     version = XAC_SIZE(data + 20);
@@ -72,11 +65,10 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
         length = xacReadLong(data + 26);
     if (offset + length > limit) {
         xacTrace(s_areaTableSize, limit, offset, length);
-        length = -1;
-        goto done;
+        return -1;
     }
     unused = version & 2;
-    nameBits = (unsigned char *)&format + (unused >> 2) + 4;
+    nameBits = (const unsigned char *)format + (unused >> 2) + 4;
     size = *nameBits <= 32 ? 4 : 5;
     data += offset;
     __asm__("" : "+r"(data) : "r"(offset));
@@ -84,10 +76,9 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
         count = (unsigned char)*data;
         if (length < count * 4 + 8) {
             xacTrace(s_badAreaEnd);
-            length = -1;
-            goto done;
+            return -1;
         }
-        __asm__("" : "=r"(areaBits) : "0"(&format.m_bits[3]));
+        __asm__("" : "=r"(areaBits) : "0"(&format->m_bits[3]));
         value = xacReadLong(data + 4);
         if (*areaBits == 10) {
             area = (short)((value & 0x3ff00000) >> 20);
@@ -103,8 +94,7 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
             low = value & 0x3fffff;
         } else {
             xacTrace(s_badAreaBits);
-            length = -1;
-            goto done;
+            return -1;
         }
         unsigned full = (area & 0x3ff) << 18 | (low & 0x3ffff);
         if ((isById != 0) & (full == id))
@@ -124,8 +114,7 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
                     low = value & 0x3ffff;
                 } else {
                     xacTrace(s_badAreaBits);
-                    length = -1;
-                    goto done;
+                    return -1;
                 }
                 value = (code & 0xfff) << 16 | (low & 0xffff) | 0x80000000;
             } else {
@@ -143,8 +132,7 @@ int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
         length = length - size * count - 8;
         data += size * count + 8;
     }
-    length = -2;
-    goto done;
+    return -2;
 found:
     count = (unsigned char)*data;
     if (count > 16) {
@@ -162,7 +150,7 @@ found:
     for (i = 0; i < 16; i++) {
         if (i < count) {
             const unsigned char *lastBits;
-            __asm__("" : "=r"(lastBits) : "0"(&format.m_bits[2]));
+            __asm__("" : "=r"(lastBits) : "0"(&format->m_bits[2]));
             if (*lastBits <= 32)
                 names->m_names[i] = xacReadLong(second);
             else
@@ -173,9 +161,20 @@ found:
         second += size;
         entry += size;
     }
-    length = 0;
-done:
-    length = (short)length;
+    return 0;
+}
+
+int xacGetAreaNames(int isById, unsigned id, int number, SXacAreaNames *names)
+{
+    SXacFormat format;
+    int length;
+
+    xacLock(g_areaNamesLock);
+    if (xacGetFormat(&format)) {
+        xacUnlock(g_areaNamesLock, 2166);
+        return -1;
+    }
+    length = (short)readAreaNames(&format, isById, id, number, names);
     xacUnlock(g_areaNamesLock, 2172);
     return length;
 }
