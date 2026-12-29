@@ -300,8 +300,7 @@ static __inline char *putInt(char *buf, int value, int left, char pad, int width
                     *p = GCFString_Digits[-(n % 10)];
                     p--;
                 } else {
-                    char ch = GCFString_Digits[n % 10];
-                    asm ("" : : "r" (ch));
+                    unsigned short ch = GCFString_Digits[n % 10];
                     *p = ch;
                     p--;
                 }
