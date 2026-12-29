@@ -10,7 +10,6 @@ extern char R_d_093f6cbc[] __asm__("d_093f6cbc"); void FUN_0813ad28(int a) { *(i
 extern char R_d_093fa41c[] __asm__("d_093fa41c"); void FUN_08146fec(int a) { *(int *)a = (int)R_d_093fa41c; }
 extern char R_d_09a31390[] __asm__("d_09a31390"); void FUN_081da55c(int a) { *(short *)(a + 2) = 0; *(short *)((a + 2) + 2) = 0; *(int *)(a + 8) = (int)R_d_09a31390; *(short *)a = 0; }
 void FUN_0821d3a4(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 12) = 9999; *(int *)(a + 8) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 0; *(int *)(a + 40) = 0; }
-extern char R_d_09425130[] __asm__("d_09425130"); void FUN_08231d50(int a) { *(int *)a = (int)R_d_09425130; *(int *)(a + 40) = 0; *(int *)(a + 56) = 0; *(int *)((a + 64) + 12) = 0; }
 extern char R_d_0946aa04[] __asm__("d_0946aa04"); void FUN_082d2048(int a) { *(int *)a = (int)R_d_0946aa04; }
 void FUN_08956222(int a) { *(int *)a = 0; *(signed char *)(a + 4) = 0; }
 int FUN_0896b12c(int a) { int t1 = *(int *)(a + 192); return t1; }
