@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.3 -Os -fno-strict-aliasing -fno-delayed-branch */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 int FUN_08a3fb24();
-int FUN_08a47a60();
 int FUN_08a7bf30();
 int FUN_08a7ec78();
 int FUN_08a968e8();
@@ -27,16 +26,6 @@ void f_08a1e608(void *a0)
     ((void (*)())t1)();
 L2:
     ;
-}
-
-int f_08a41074(void *a0, void *a1, int a2, void *a3) __asm__("FUN_08a41074");
-int f_08a41074(void *a0, void *a1, int a2, void *a3)
-{
-    if ((((F(a3, 76792, int) >> a2) & 1) == 0))
-        goto L2;
-    return FUN_08a47a60(a3, (1 << a2), a1);
-L2:
-    return 1;
 }
 
 void f_08a723b0(void *a0) __asm__("FUN_08a723b0");
