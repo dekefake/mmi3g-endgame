@@ -42,7 +42,7 @@ enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 1
 #define AAC_SHORT_BANDS 16
 
 typedef struct {
-    int mask_present;
+    short mask_present;
     int used[49];
 } AacStereo;
 

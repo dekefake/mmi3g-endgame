@@ -1383,6 +1383,7 @@
 80941778 aac_tns_dequantize
 809418e0 aac_tns_parcor_to_lpc
 80941dfc aac_tns_apply
+80942540 aac_round_samples
 80942628 aac_read_long_spectrum
 809428d8 aac_read_long_sections
 80942a7c aac_read_long_scale_factors
