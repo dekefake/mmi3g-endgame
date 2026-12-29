@@ -36,6 +36,7 @@
 80774400 mpeg2_alg_moved
 80774404 mpeg2_alg_deactivate
 80774408 mpeg2_alg_activate
+80774d60 fn_80774d60
 8077b178 dtcp_log
 8077b3d8 dtcp_send_message
 8077b844 dtcp_handle_message
@@ -70,6 +71,7 @@
 80794d08 transfer_scheduler_channel_create
 80795de8 transfer_scheduler_channel_delete
 80796478 transfer_scheduler_channel_set_callback
+807964e8 fn_807964e8
 807965e0 transfer_scheduler_channel_find
 8079694c transfer_scheduler_run
 80797258 transfer_scheduler_update_status
@@ -170,6 +172,7 @@
 807b2ce0 codec_send_reply
 807b2d2c codec_command_queue_create
 807b2e30 codec_command_queue_free
+807b2eb0 codec_command_post
 807b2ef8 codec_send_to_host
 807b2fe4 codec_command_put
 807b30c4 codec_command_get
@@ -562,6 +565,10 @@
 807d9c20 mpeg2_alg_num_alloc
 807d9c40 _trunc
 807d9c60 clamped_norm
+80817788 var_80817788
+8081c148 var_8081c148
+8081cd48 var_8081cd48
+8081cd84 var_8081cd84
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -738,8 +745,11 @@
 809720e0 mp3dec_version
 80972598 mp3dec_codec_control
 809729e4 mp3dec_codec_process
+80977260 fn_80977260
 80978020 MEM_alloc
+80978604 fn_80978604
 809786c0 MEM_free
+80978c60 fn_80978c60
 80979180 KNL_saveIsrFrame
 80979230 KNL_switch
 80979720 KNL_check
@@ -759,6 +769,8 @@
 8097aca0 HWI_disable
 8097acb8 HWI_enable
 8097accc HWI_restore
+8097ad80 fn_8097ad80
+8097aee0 fn_8097aee0
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
