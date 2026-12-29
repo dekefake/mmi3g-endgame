@@ -70,6 +70,11 @@ split src/MMI3GApplication/leaf/ns3/sdefn_fields.cc
 split src/MMI3GApplication/leaf/ns3/s33n_calls.c
 split src/MMI3GApplication/leaf/ns3/s33n_fields.c
 split src/MMI3GApplication/leaf/os/oslift_g33.c
+split src/MMI3GApplication/nav/wayFlags.cc
+split src/MMI3GApplication/tmc/tmcCreateRdsDriver.cc
+split src/MMI3GApplication/navcore/dbm/nextFeOfGroup.cc
+split src/MMI3GApplication/nav/announceRemember.cc
+split src/MMI3GApplication/nav/navHelpers.cc
 split src/MMI3GApplication/netfront/pagedstore_append.c
 split src/MMI3GApplication/netfront/composition_flags.c
 split src/MMI3GApplication/netfront/transfer_filter.c
