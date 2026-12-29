@@ -49,14 +49,14 @@ typedef struct {
 } TSK_Attrs;
 
 extern HWI_Attrs var_8081d2a8;
-extern TSK_Attrs var_8081cd48;
+extern TSK_Attrs TSK_ATTRS;
 extern unsigned char var_0001f5c8[];
 extern unsigned char var_0001f5f4[];
 extern unsigned heap_shared;
 extern unsigned heap_streams;
 
 extern void HWI_dispatchPlug(int vector, void (*handler)(), int stack, HWI_Attrs *attrs);
-extern TSK_Handle fn_80977260(void (*function)(), TSK_Attrs *attrs, ...);
+extern TSK_Handle TSK_create(void (*function)(), TSK_Attrs *attrs, ...);
 extern far void EDMA_intDispatcher(void);
 extern far void PCI_intDisable(unsigned event);
 extern far void IRQ_enable(unsigned event);
@@ -128,7 +128,7 @@ void main(void)
     HWI_Attrs hwi_attrs = var_8081d2a8;
     int retVal = 0;
     TSK_Handle handle;
-    TSK_Attrs attrs = var_8081cd48;
+    TSK_Attrs attrs = TSK_ATTRS;
     unsigned i = 0;
     unsigned j = 0;
     unsigned *word;
@@ -167,14 +167,14 @@ void main(void)
     attrs.priority = MONITOR_PRIORITY;
     attrs.name = "MONITOR_TSK";
     attrs.stacksize = TASK_STACK_SIZE;
-    handle = fn_80977260(monitor_task, &attrs, &host_queues[0], &host_queues[1]);
+    handle = TSK_create(monitor_task, &attrs, &host_queues[0], &host_queues[1]);
 #line 391
     assert(handle != 0);
     av_shared_clock_init();
     attrs.priority = AUDIO_PLAYBACK_PRIORITY;
     attrs.name = "AMIXERPLAYBACK_TSK";
     attrs.stacksize = TASK_STACK_SIZE;
-    handle = fn_80977260(audio_playback_task, &attrs);
+    handle = TSK_create(audio_playback_task, &attrs);
 #line 399
     assert(handle != 0);
     host_comm_init();

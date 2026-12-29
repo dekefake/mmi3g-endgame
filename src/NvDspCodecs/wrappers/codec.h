@@ -55,8 +55,8 @@ typedef struct {
     unsigned unknown_16[2];
 } CodecStatus;
 
-typedef struct CodecTask {
-    int (*message_handler)(struct CodecTask *task, HostMessage *message);
+typedef struct {
+    int (*handler)();
     TSK_Handle handle;
     void *host_queue;
     SEM_Handle semaphore;
@@ -86,6 +86,11 @@ typedef struct {
     QUE_Elem link;
     unsigned unknown_8[2];
 } CodecEvent;
+
+typedef struct {
+    QUE_Elem link;
+    unsigned size;
+} CodecFrameSize;
 
 typedef struct {
     unsigned unknown_0[3];
@@ -120,7 +125,7 @@ typedef struct Codec {
     unsigned char *read_pointer;
     unsigned unknown_124;
     long long unknown_128;
-    unsigned bytes_left;
+    unsigned inBufRemaining;
     unsigned unknown_140;
     unsigned low_water_mark;
     unsigned high_water_mark;
@@ -129,14 +134,14 @@ typedef struct Codec {
     int (*create)(struct Codec *codec);
     int (*delete)(struct Codec *codec);
     int (*process)(struct Codec *codec, unsigned *consumed);
-    unsigned unknown_172;
+    int (*encode)(struct Codec *codec, unsigned *produced, unsigned *consumed);
     int (*needs_data)(struct Codec *codec);
     CodecEvent *events;
     QUE_Handle free_events;
     QUE_Handle pending_events;
     unsigned events_created;
     unsigned unknown_196;
-    void *frame_sizes;
+    CodecFrameSize *frame_sizes;
     QUE_Handle free_frame_sizes;
     QUE_Handle pending_frame_sizes;
     unsigned frame_sizes_created;
@@ -151,7 +156,7 @@ typedef struct Codec {
     unsigned unknown_360[2];
     DmaChannels dma_channels;
     unsigned created;
-    unsigned unknown_384;
+    float unknown_384;
     unsigned unknown_388;
     unsigned unknown_392;
     AudioInput *inputs[5];
@@ -186,14 +191,14 @@ extern unsigned heap_bitstream;
 
 extern void *nv_mem_calloc(int heap, unsigned size, unsigned align);
 extern int nv_mem_free(int heap, void *address, unsigned size);
-extern int MEM_free(int segment, void *address, unsigned size);
+extern int MEM_free(unsigned segment, void *address, unsigned size);
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
 extern void debug_status_update(CodecStatus *status);
 
 #define codec_status_set(codec, value) \
     { \
-        (codec)->task.status.bytes_left = (codec)->bytes_left; \
+        (codec)->task.status.bytes_left = (codec)->inBufRemaining; \
         (codec)->task.status.step = value; \
         debug_status_update(&(codec)->task.status); \
     }

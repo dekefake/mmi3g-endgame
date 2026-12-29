@@ -19,15 +19,17 @@
 
 typedef struct {
     int unknown_0;
-    int bit_rate;
+    int bitrate;
     int sample_rate;
     unsigned short channels;
     unsigned short bits;
     int unknown_16;
     int max_speed;
-    int unknown_24[2];
+    int block_align;
+    int encode_options;
     int unknown_32;
-    int unknown_36[2];
+    int codec_tag;
+    int channel_mask;
 } AudioFormat;
 
 typedef struct {
@@ -44,8 +46,8 @@ extern int memtab_alloc(IALG_MemRec *memtab, unsigned short count, int heap);
 extern int memtab_free(IALG_MemRec *memtab, unsigned short count, int heap);
 extern int SEM_pend(SEM_Handle semaphore, unsigned timeout);
 
-extern int fn_80799ac0(PcmFormat *in, PcmFormat *out, void *rate_converter);
-extern void fn_8079fd80(Codec *codec, unsigned consumed);
+extern int src_open(PcmFormat *in, PcmFormat *out, void *rate_converter);
+extern void av_audio_set_start_pts(Codec *codec, unsigned consumed);
 extern void fn_80779f48(AudioInput **inputs, int unknown_388, unsigned short *count);
 extern void fn_8077a600(unsigned channel_mask, void *unknown_52);
 extern void fn_807747ec(void *stream, int count);

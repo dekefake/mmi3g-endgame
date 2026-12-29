@@ -34,12 +34,12 @@ typedef struct {
     unsigned long long video_pts;
 } AvMixerClock;
 
-extern TSK_Attrs var_8081cd48;
+extern TSK_Attrs TSK_ATTRS;
 extern TSK_Handle var_809d8d80;
 extern unsigned var_8081cd84[];
-extern TSK_Handle fn_80977260(void (*function)(void), TSK_Attrs *attrs, ...);
+extern TSK_Handle TSK_create(void (*function)(void), TSK_Attrs *attrs, ...);
 extern void fn_80978c60(TSK_Handle task);
-extern void fn_80979ea0(TSK_Handle task, TSK_Stat *status);
+extern void TSK_stat(TSK_Handle task, TSK_Stat *status);
 extern unsigned short SEM_pend(SEM_Handle semaphore, unsigned timeout);
 extern int host_queue_write(void *queue, HostMessage *message);
 extern void ts_cache_wbinv(void *address, unsigned size);
@@ -59,7 +59,7 @@ int heartbeat_init(CodecTask **task)
     *task = nv_mem_calloc(heap_audio, sizeof(CodecTask), 4);
     if (*task == 0)
         return 1;
-    (*task)->message_handler = heartbeat_message_handler;
+    (*task)->handler = heartbeat_message_handler;
     return 0;
 }
 
@@ -72,7 +72,7 @@ int heartbeat_exit(CodecTask *task)
 int heartbeat_message_handler(CodecTask *task, HostMessage *message)
 {
     unsigned type = message->type;
-    TSK_Attrs attrs = var_8081cd48;
+    TSK_Attrs attrs = TSK_ATTRS;
 
     task->cookie = message->cookie;
     task->sequence = message->sequence;
@@ -88,7 +88,7 @@ int heartbeat_message_handler(CodecTask *task, HostMessage *message)
         attrs.name = "HEARTBEAT_TSK";
         attrs.stacksize = HEARTBEAT_STACK_SIZE;
         memset(heartbeat_counters, 0, sizeof(heartbeat_counters));
-        task->handle = fn_80977260(heartbeat_check_task, &attrs);
+        task->handle = TSK_create(heartbeat_check_task, &attrs);
         if (task->handle) {
             type = HEARTBEAT_STARTED;
             return codec_send_to_host(task, type, 0, 0);
@@ -189,7 +189,7 @@ void debug_status_update(CodecStatus *status)
     TSK_Stat task;
     unsigned index = status->index;
 
-    fn_80979ea0(var_809d8d80, &task);
+    TSK_stat(var_809d8d80, &task);
     codec_status.codecs[index].step = status->step;
     codec_status.codecs[index].unknown_4 = status->unknown_8;
     codec_status.codecs[index].bytes_left = status->bytes_left;

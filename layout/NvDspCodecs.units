@@ -335,7 +335,6 @@
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
 8085f492 51 src/NvDspCodecs/transfer/transfer_scheduler_timer_strings.c
 8085f4e3 47 src/NvDspCodecs/monitor/test_decoder_strings.c
-8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
 8085f56b 3f src/NvDspCodecs/mixer/av_mixer_strings.c
 8085f5aa 36 src/NvDspCodecs/monitor/test_encoder_strings.c
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c

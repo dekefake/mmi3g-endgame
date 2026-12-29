@@ -27,7 +27,7 @@ typedef struct {
     unsigned block_size;
 } PcmDecoder;
 
-extern void fn_807a00b4(Codec *codec);
+extern void av_audio_clock_reset(Codec *codec);
 extern void fn_807d0c40(void *in, void *out, unsigned frames, unsigned channels, short *state);
 
 int pcmdec_setup(Codec *codec);
@@ -42,7 +42,7 @@ int pcmdec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_audio, sizeof(PcmDecoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     decoder->codec.format = nv_mem_calloc(heap_shared, sizeof(PcmStreamFormat), SHARED_ALIGN);
     decoder->codec.format_size = sizeof(PcmStreamFormat);
     *codec = &decoder->codec;
@@ -115,7 +115,7 @@ int pcmdec_create(Codec *codec)
         out_format.bits = MIXER_BITS;
         out_format.channels = decoder->channels;
         out_format.sample_rate = MIXER_RATE;
-        if (0 == fn_80799ac0(&in_format, &out_format, rate_converter))
+        if (0 == src_open(&in_format, &out_format, rate_converter))
             codec->convert_rate = 1;
     }
     decoder->block_size = PCM_FRAMES * decoder->channels * decoder->bits >> 3;
@@ -197,7 +197,7 @@ int pcmdec_process(Codec *codec, unsigned *consumed)
     unsigned ticks;
 
     if (codec->flush == 0) {
-        if (codec->bytes_left >= decoder->block_size) {
+        if (codec->inBufRemaining >= decoder->block_size) {
             if (decoder->bits != 16)
                 pcmdec_convert(codec);
             else if (decoder->byte_order == PCM_BIG_ENDIAN)
@@ -221,16 +221,16 @@ int pcmdec_process(Codec *codec, unsigned *consumed)
                     fn_807747ec(input->stream, 1);
                 }
                 codec->output_block_size = input->channels << 10;
-                fn_8079fd80(codec, decoder->block_size);
+                av_audio_set_start_pts(codec, decoder->block_size);
                 fn_807864dc(codec);
             } else {
                 ticks = PCM_FRAMES * 1000 / decoder->sample_rate;
                 SEM_pend(var_8081cd84, ticks);
-                fn_807a00b4(codec);
+                av_audio_clock_reset(codec);
             }
             *consumed = decoder->block_size;
         } else {
-            *consumed = codec->bytes_left;
+            *consumed = codec->inBufRemaining;
         }
     } else {
         *consumed = 0;

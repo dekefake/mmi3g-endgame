@@ -32,7 +32,7 @@ int mpeg2_scan_picture(Codec *codec, unsigned *consumed)
     data = codec->read_pointer + codec->unknown_476;
     old_state = codec->unknown_468;
     word = codec->unknown_480;
-    for (position = codec->unknown_476; position < codec->bytes_left; position++) {
+    for (position = codec->unknown_476; position < codec->inBufRemaining; position++) {
         word = (word << 8) + *data++;
         if (IS_START_CODE(word)) {
             if (codec->unknown_468 == 0 && word == MPEG2_PICTURE_START) {
@@ -66,7 +66,7 @@ int mpeg2_needs_data(Codec *codec)
 
     data = codec->read_pointer + codec->unknown_488;
     word = codec->unknown_492;
-    for (position = codec->unknown_488; position < codec->bytes_left; position++) {
+    for (position = codec->unknown_488; position < codec->inBufRemaining; position++) {
         word = (word << 8) + *data++;
         if (IS_START_CODE(word)) {
             if (codec->unknown_484 == 0 && word == MPEG2_PICTURE_START) {
@@ -110,7 +110,7 @@ int mpeg2_parse_sequence_header(Codec *codec)
     unsigned word;
     int result;
 
-    result = mpeg2_find_start_code(codec->read_pointer, codec->bytes_left, MPEG2_SEQUENCE_START, &data);
+    result = mpeg2_find_start_code(codec->read_pointer, codec->inBufRemaining, MPEG2_SEQUENCE_START, &data);
     if (result)
         return 1;
     stream->mpeg2 = 0;
@@ -159,12 +159,12 @@ int mpeg2_parse_picture_header(Codec *codec, Mpeg2PictureHeader *header)
     Mpeg2Stream *stream = (Mpeg2Stream *)codec;
     unsigned char *data;
 
-    if (mpeg2_find_start_code(codec->read_pointer, codec->bytes_left, MPEG2_PICTURE_START, &data) == 1)
+    if (mpeg2_find_start_code(codec->read_pointer, codec->inBufRemaining, MPEG2_PICTURE_START, &data) == 1)
         return 1;
     data++;
     header->type = (*data >> 3) & 7;
     if (stream->mpeg2) {
-        if (mpeg2_find_start_code(data, codec->bytes_left - (data - codec->read_pointer), MPEG2_EXTENSION_START, &data) == 1)
+        if (mpeg2_find_start_code(data, codec->inBufRemaining - (data - codec->read_pointer), MPEG2_EXTENSION_START, &data) == 1)
             return 1;
         if ((*data >> 4) != 8)
             return 1;
@@ -181,7 +181,7 @@ int mpeg2_parse_gop_header(Codec *codec, Mpeg2GopHeader *header)
 {
     unsigned char *data;
 
-    if (mpeg2_find_start_code(codec->read_pointer, codec->bytes_left, MPEG2_GOP_START, &data) == 1)
+    if (mpeg2_find_start_code(codec->read_pointer, codec->inBufRemaining, MPEG2_GOP_START, &data) == 1)
         return 1;
     data += 3;
     header->closed = *data & 0x40;

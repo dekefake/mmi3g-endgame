@@ -1,7 +1,5 @@
 #include "audio_codec.h"
 
-#define MP3_RESET 3
-
 typedef struct {
     int size;
     int unknown_4[6];
@@ -75,7 +73,7 @@ typedef struct {
 extern IMP3DEC_Fxns var_8081cb34;
 extern IMP3DEC_Params var_8081cb88;
 
-extern void fn_807a00b4(Codec *codec);
+extern void av_audio_clock_reset(Codec *codec);
 
 int mp3dec_setup(Codec *codec);
 int mp3dec_process(Codec *codec, unsigned *consumed);
@@ -88,7 +86,7 @@ int mp3dec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_audio, sizeof(Mp3Decoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     *codec = &decoder->codec;
     (*codec)->type = 0x400;
     (*codec)->setup = mp3dec_setup;
@@ -214,12 +212,12 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
         dynamic_params.size = sizeof(dynamic_params);
         status.size = sizeof(status);
         decoder->in.bufs[0] = codec->read_pointer;
-        if (codec->bytes_left > decoder->in_size) {
+        if (codec->inBufRemaining > decoder->in_size) {
             decoder->in.bufSizes[0] = decoder->in_size;
             in_args.numBytes = decoder->in_size;
         } else {
-            decoder->in.bufSizes[0] = codec->bytes_left;
-            in_args.numBytes = codec->bytes_left;
+            decoder->in.bufSizes[0] = codec->inBufRemaining;
+            in_args.numBytes = codec->inBufRemaining;
         }
         decoder->out.bufs[0] = codec->output_buffer;
         codec_status_set(codec, 14);
@@ -240,7 +238,7 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
                 out_format.bits = MIXER_BITS;
                 out_format.channels = status.numChannels;
                 out_format.sample_rate = MIXER_RATE;
-                if (0 == fn_80799ac0(&in_format, &out_format, rate_converter))
+                if (0 == src_open(&in_format, &out_format, rate_converter))
                     codec->convert_rate = 1;
             }
             decoder->first = 0;
@@ -248,9 +246,9 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
         *consumed = out_args.bytesConsumed;
         if (out_args.bytesConsumed == 0 || failed)
             *consumed = in_args.numBytes;
-        fn_8079fd80(codec, *consumed);
+        av_audio_set_start_pts(codec, *consumed);
         if (failed) {
-            result = handle->fxns->control(handle, MP3_RESET, 0, &status);
+            result = handle->fxns->control(handle, XDM_RESET, 0, &status);
             return 1;
         }
         if (status.numSamples > 0) {
@@ -273,7 +271,7 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
             } else {
                 ticks = status.numSamples * 1000 / status.sampleRate;
                 SEM_pend(var_8081cd84, ticks);
-                fn_807a00b4(codec);
+                av_audio_clock_reset(codec);
             }
         }
     } else {
