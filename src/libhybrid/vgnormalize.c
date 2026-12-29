@@ -62,12 +62,24 @@ static const int vgiInvLengthTable[][3] = {
     { -262, 101449728, 199796736 }
 };
 
+static __inline__ VGIVec vgiShift(int x, int n, int y)
+{
+    VGIVec t;
+
+    x >>= -n;
+    y >>= -n;
+    t.x = x;
+    t.y = y;
+    return t;
+}
+
 VGIVec vgiNormalize(int x, int y)
 {
     VGIVec o;
     int one = 0x4000;
     int d = x * x + y * y;
-    int s;
+    int s, r;
+    const int *k;
 
     if (d == 0) {
         o.x = 0;
@@ -81,30 +93,25 @@ VGIVec vgiNormalize(int x, int y)
         d >>= 12;
         s = 13;
     }
-    {
-        const int *k = vgiNormTable[(d - one) >> 11];
-        int r = k[0];
-
-        r = (r * d + k[1]) >> 14;
-        r = (r * d + k[2]) >> 14;
-        {
-            VGIVec t;
-            register int a __asm__("r2") = r * x;
-            int n = -s;
-            int b = r * y;
-
-            t.x = a >> -n;
-            t.y = b >> -n;
-            o = t;
-        }
-    }
+    k = vgiNormTable[(d - one) >> 11];
+    r = k[0];
+    r = (r * d + k[1]) >> 14;
+    r = (r * d + k[2]) >> 14;
+    o = vgiShift(r * x, -s, r * y);
     return o;
+}
+
+static __inline__ int hgPositive(int x)
+{
+    return x & ~(x >> 31);
 }
 
 int vgiInvLength(VGIScaled v)
 {
     int one = 0x4000;
     int d = v.x * v.x + v.y * v.y;
+    int r;
+    const int *k;
 
     if (d == 0)
         return 0;
@@ -114,18 +121,9 @@ int vgiInvLength(VGIScaled v)
         d >>= 12;
         v.e++;
     }
-    {
-        const int *k = vgiInvLengthTable[(d - one) >> 11];
-        register int r __asm__("r7") = k[0];
-
-        r = (r * d + k[1]) >> 14;
-        r = (r * d + k[2]) >> 14;
-        {
-            int n = -v.e;
-
-            r <<= n & ~(n >> 31);
-            n = v.e;
-            return r >> (n & ~(n >> 31));
-        }
-    }
+    k = vgiInvLengthTable[(d - one) >> 11];
+    r = k[0];
+    r = (r * d + k[1]) >> 14;
+    r = (r * d + k[2]) >> 14;
+    return (r << hgPositive(-v.e)) >> hgPositive(v.e);
 }

@@ -1,87 +1,84 @@
-#define hgLeadingZeros(v, n, t) \
-    n = 0; \
-    if (v <= 0xffff) \
-        n = 16; \
-    else \
-        v >>= 16; \
-    if (v <= 0xff) \
-        n += 8; \
-    else \
-        v >>= 8; \
-    if (v <= 15) \
-        n += 4; \
-    else \
-        v >>= 4; \
-    if (v <= 3) \
-        n += 2; \
-    else \
-        v >>= 2; \
-    v = -v; \
-    t = 2; \
-    t = (int)t >> -v; \
-    n += t
+static __inline__ int hgExponent(unsigned x)
+{
+    return (x + x) >> 24;
+}
+
+static __inline__ unsigned hgMantissa(unsigned x)
+{
+    return (0x7fffff & x) | 0x800000;
+}
+
+static __inline__ int hgLeadingZeros(unsigned x)
+{
+    int n = 0;
+
+    if (x <= 0xffff)
+        n = 16;
+    else
+        x >>= 16;
+    if (x <= 0xff)
+        n += 8;
+    else
+        x >>= 8;
+    if (x <= 15)
+        n += 4;
+    else
+        x >>= 4;
+    if (x <= 3)
+        n += 2;
+    else
+        x >>= 2;
+    n += 2 >> x;
+    return n;
+}
+
+static __inline__ int hgLessEqual(unsigned a, unsigned b)
+{
+    return a <= b;
+}
+
+static __inline__ unsigned hgMakeFloat(int e, unsigned m)
+{
+    return (e << 23) | (m & 0x7fffff);
+}
+
+static __inline__ int hgOffset(int s)
+{
+    s += 8;
+    return s;
+}
 
 unsigned hgFrac(unsigned x)
 {
-    register unsigned t __asm__("r1") = x + x;
-    int e = t;
-    register unsigned v __asm__("r2");
+    int e, n, s, t;
     unsigned m;
-    int n;
-    unsigned q;
 
-    e = (unsigned)e >> 24;
-    if (e > 0x95)
+    e = hgExponent(x);
+    if (e > 149)
         return 0;
     if (e <= 126) {
-        t = 0x80000000u;
-        if (t >= x)
+        if (hgLessEqual(x, 0x80000000u))
             return x;
         if (e <= 102)
             return 0x3f800000;
-        t = 0x7fffff & x;
-        t |= 0x800000;
-        t <<= 8;
-        v = e;
-        v -= 127;
-        t <<= v;
-        v = 0x80000000u;
-        x = v;
-        x -= t;
-        v = x;
-        hgLeadingZeros(v, n, t);
+        x = 0x80000000u - ((hgMantissa(x) << 8) << (e - 127));
+        n = hgLeadingZeros(x);
         e = 127 - n;
         t = -n;
         m = x;
-        v = t;
-        v += 8;
-        q = m;
-        if ((int)v < 0)
-            q <<= -v;
+        s = hgOffset(t);
+        if (s < 0)
+            m <<= -s;
         else
-            q = x >> v;
-        t = e;
-        t <<= 23;
-        v = 0x7fffff;
-        v &= q;
-        return t | v;
+            m = x >> s;
+        return hgMakeFloat(e, m);
     }
-    t = e;
-    t -= 126;
-    m = x;
-    m <<= t;
+    m = x << (e - 126);
     if ((int)x < 0)
         m = -m;
     m &= 0xfffffe;
     if (m == 0)
         return 0;
-    v = m;
-    hgLeadingZeros(v, e, t);
-    e -= 8;
-    t = 126 - e;
-    v = m;
-    v <<= e;
-    t <<= 23;
-    v &= 0x7fffff;
-    return t | v;
+    e = hgLeadingZeros(m) - 8;
+    return hgMakeFloat(126 - e, m << e);
 }
