@@ -137,7 +137,8 @@ int checkArrival(int isSilent)
     switch (destination.m_phase) {
     case 0:
         rgTrace(&traceSpeech, s_noPhase);
-    case 1:
+    case 1: {
+        bool isArrived = false;
         if (optimizerState() > 11) {
             if (isTargetManeuver(maneuvers.m_current) ||
                 (maneuvers.m_next->m_turn == 23 && maneuvers.m_next->m_phase == 4 && !hasNoPoint(&targetPoint) &&
@@ -181,16 +182,16 @@ int checkArrival(int isSilent)
                 if (length > 49) {
                     if (matchRoad == 12 && matchPosition.m_twid == routeList()->streetId(currentElement)) {
                         if (announcementDistance + 20 < length)
-                            goto arrived;
+                            isArrived = true;
                     } else if (length > 80) {
                         if (announcementDistance + 40 < length)
-                            goto arrived;
+                            isArrived = true;
                     } else {
                         if (announcementDistance + 20 < length)
-                            goto arrived;
+                            isArrived = true;
                     }
                 } else {
-                    goto arrived;
+                    isArrived = true;
                 }
             }
         } else {
@@ -203,13 +204,17 @@ int checkArrival(int isSilent)
                     measureTarget(&currentPoint, &heading, &distance);
                     if (distance >= 0) {
                         rgTrace(&traceInfo, s_isTargetVector, currentTwid, currentDirection);
-                        goto arrived;
+                        isArrived = true;
+                    } else {
+                        rgTrace(&traceInfo, s_noData);
                     }
-                    rgTrace(&traceInfo, s_noData);
                 }
             }
         }
+        if (isArrived)
+            goto arrived;
         return 0;
+    }
     case 2:
         if (optimizerState() > 11 && destination.m_kind == 6 && routeDistance < routeList()->endDistance() + 200 &&
             (!isOffroadLate || maneuvers.m_current->m_turn == 3)) {
