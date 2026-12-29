@@ -106,6 +106,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   `_sadd(_sadd(_mpyhslu(a, b), _mpyhslu(b, a)) >> 16, _mpyh(a, b)) << 1`. `restrict` helps its filter and output loops only.
 - An `unsigned` count in the struct turns `cmpgtu limit, i` into `cmpltu i, limit`. A local `end` read before the loop makes it count down. The same
   function can compile differently behind other functions: compare it in its real file.
+- WMA Pro (4.32) needs `-o2 -ml3 -mt`; `-o3` makes the same code but reorders the functions of a file. Unused parameters still reserve registers.
+  Minimum is `a < b ? a : b`, not an `if`; `acc = acc << 8; acc |= *p++;` is two statements; sizes are `sizeof(type)`, not a literal.
+- A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -144,6 +147,11 @@ Words that differ of the function's length, best draft:
 | `fn_8074c080`, `fn_8074d000` | saved registers: retry once `fn_8074758c`, `fn_80745aa0` and `fn_8074cd10` match |
 | `next_content_block`, `init_slots`, `init_ctx_pool`, `fn_8074c9ac`, `fn_8074e8c0`, `fn_8074cd10`, `fn_8074ea68`, `BN_div_word` | not close |
 | `fn_8074b4ac`, `fn_8074c940`, `fn_8074d2e0`, `fn_8074ddec` | empty; the last two not started |
+| WMA Pro 0x809e38a4, 0x800168f0 | only a `\|\| nop 1` pad, which depends on the neighbours in the file |
+| WMA Pro 0x80018568, 0x80015600, 0x8001a76c, 0x800189c0, 0x800165b4, 0x8001bda0 | 4 to 9 words: registers, operand order, in the last one store order |
+| WMA Pro 0x809e3c48, 0x8001b584, 0x800182a0, 0x8001834c, 0x80012c20, 0x800184c0, 0x809e37a0 | 15 to 25 words: registers |
+| WMA Pro 0x80015bb4, 0x809e1a60 | the compiler regroups the 32x32 multiply |
+| WMA Pro 0x800107ec, 0x80015184, 0x80018bdc | need `fn_807d5be0`, `wmapro_control` (0x80014fa0, 169 words off) and 0x80018400 (55) in the same file first |
 
 `fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
 
