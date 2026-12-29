@@ -42,14 +42,14 @@ E56d *f0879d924(Cls56d *self, const long long *key) __asm__("FUN_0879d924");
 
 E56d *f0879d924(Cls56d *self, const long long *key)
 {
+    E56d *res;
     Hold56d *h = self->m_3c;
     if (h->m_f8 == 2) {
         L56d *list = &h->m_list;
         for (int i = 0; i < list->m_count; i++)
             if (at0879d924(list, i)->m_key == *key) {
-                E56d *r = at0879d924(list, i);
-                __asm__("" : "+r"(r));
-                return r;
+                res = at0879d924(list, i);
+                goto done;
             }
     }
     static E56d empty;
@@ -64,5 +64,7 @@ E56d *f0879d924(Cls56d *self, const long long *key)
     empty.m_14 = s0879d924;
     empty.m_18 = s0879d924;
     empty.m_1c = 0;
-    return &empty;
+    res = &empty;
+done:
+    return res;
 }
