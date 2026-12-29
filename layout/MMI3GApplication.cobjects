@@ -7809,7 +7809,6 @@ split src/MMI3GApplication/famlo/famlo_zu.cc
 split src/MMI3GApplication/famlo/famlo_zt.cc
 split src/MMI3GApplication/famlo/famlo_zs.cc
 split src/MMI3GApplication/famlo/famlo_zs2.cc
-split src/MMI3GApplication/famlo/oslift_nosib.c
 split src/MMI3GApplication/famlo/oslift_sib.c
 split src/MMI3GApplication/hydra/CHeapLock_ctor.cc
 split src/MMI3GApplication/hydra/CGHydraInterfaceStub_createAttribute.cc
@@ -12670,6 +12669,8 @@ split src/MMI3GApplication/nav/CSNCNavPositioningImpl_readCarPosDisplay.cc
 split src/MMI3GApplication/nav/appendRoadPrefix.cc
 split src/MMI3GApplication/nav/kdv_clearCarriers.cc
 split src/MMI3GApplication/nav/slotQueue_initialize.cc
+split src/MMI3GApplication/nav/CSNCNavMapRouteDisplayStub_sendSegments.cc
+split src/MMI3GApplication/nav/CGNavRouteMemoryImpl_convertSegmentId.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
@@ -13020,6 +13021,7 @@ split src/MMI3GApplication/netfront/window_extra.c
 split src/MMI3GApplication/netfront/codec_open.c
 split src/MMI3GApplication/netfront/dispatch_steps.c
 split src/MMI3GApplication/netfront/scroll_state.c
+split src/MMI3GApplication/netfront/closeOpenItem.c
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c

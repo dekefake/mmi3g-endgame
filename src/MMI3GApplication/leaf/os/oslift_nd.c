@@ -10,7 +10,6 @@ int FUN_08a5fb6c();
 int FUN_08a5fb80();
 int FUN_08a5fc48();
 int FUN_08a5fc7c();
-int FUN_08a6c694();
 int FUN_08b03f08();
 int FUN_08b04d18();
 int FUN_08b2c980();
@@ -138,46 +137,6 @@ L2:
     t8 = t7;
 L3:
     return t8;
-}
-
-int f_08b06fa8(int a0, int a1, int a2) __asm__("FUN_08b06fa8");
-int f_08b06fa8(int a0, int a1, int a2)
-{
-    int t2, t4, t9, t12, t13, t15, t16, t17, t18, t21;
-    if ((F(a0, 36, int) == 0))
-        goto L9;
-    t2 = a1;
-    t4 = a2;
-    t9 = a0;
-L1:
-    if ((t2 == 0))
-        goto L9;
-    t12 = FUN_08b04d18(F(F(t9, 0, int), 4, int), t2);
-    t13 = F((t12 + F(F(F(t9, 0, int), 4, int), 16, short)), 36, int);
-    t15 = (t12 + F(F(F(t9, 0, int), 4, int), 16, short));
-    t16 = (32 & F((t12 + F(F(F(t9, 0, int), 4, int), 16, short)), 36, int));
-    t17 = F(F(t9, 0, int), 4, int);
-    if (!((32 & F((t12 + F(F(F(t9, 0, int), 4, int), 16, short)), 36, int)) == 0))
-        goto L5;
-    t18 = F(t15, 28, int);
-    F(t15, 36, int) = (t13 | 32);
-    F(t15, 32, int) = (t4 - t18);
-    if (!(t2 == F(t9, 36, int)))
-        goto L6;
-    F(t9, 36, int) = t16;
-    goto L6;
-L5:
-    t21 = FUN_08a6c694(t17, t2);
-    t2 = t21;
-    goto L1;
-L6:
-    if ((t2 == 0))
-        goto L9;
-    if ((F(t9, 36, int) == 0))
-        goto L9;
-    return FUN_08a6c694(F(F(t9, 0, int), 4, int), t2);
-L9:
-    return 0;
 }
 
 int f_08b2c980(int a0, int a1) __asm__("FUN_08b2c980");
