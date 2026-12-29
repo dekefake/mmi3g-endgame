@@ -6888,6 +6888,7 @@ split src/MMI3GApplication/nav/CRouteManager.cc
 split src/MMI3GApplication/nav/CRouteManager_deviation.cc
 split src/MMI3GApplication/nav/CRouteManager_getDeviationCalculation.cc
 split src/MMI3GApplication/nav/CRouteManager_getRoutes.cc
+split src/MMI3GApplication/nav/CRouteManager_trailRoutes.cc
 split src/MMI3GApplication/nav/CRouteManager_getNewRouteSectionEntered.cc
 split src/MMI3GApplication/nav/CRouteManager_getNextDestination.cc
 split src/MMI3GApplication/nav/CRouteManager_interDestination.cc
@@ -25873,6 +25874,7 @@ split src/MMI3GApplication/mme/SLastMode_copy.cc
 split src/MMI3GApplication/bt/SABEntry_copy.cc
 split src/MMI3GApplication/car/CDSIRequest_ctor.cc
 split src/MMI3GApplication/car/CDeviceEvent_dtor.cc
+split src/MMI3GApplication/car/CDeviceEventData_dtor.cc
 split src/MMI3GApplication/hb/CSwdlSignal.cc
 split src/MMI3GApplication/hb/CHBThreadBase_dtor.cc
 split src/MMI3GApplication/mapviewer/CGCityTileList_dtor.cc

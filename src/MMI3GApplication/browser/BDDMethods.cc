@@ -38,3 +38,8 @@ void BDD::vf18(SBDDValue *value)
 {
     value->m_0 = doVf18(value);
 }
+
+int BDD::doVf18(SBDDValue *value)
+{
+    return value->m_0;
+}
