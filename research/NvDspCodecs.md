@@ -28,21 +28,35 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 ## C functions
 
 - `layout/NvDspCodecs.functions`: `address size source section [flags]`, sorted by address, compiled by TI's CGT 5.1.0 with
-  `-mv6400 -g --mem_model:data=far -mo` (no `-o`: nVidia's code is not optimized, every variable lives on the stack).
-  `-mo` gives each function its own section, `.text:_name`. `.const` and `.switch` sections are listed the same way, and a `.far` one whose
+  `-mv6400 -g --mem_model:data=far` (no `-o`: nVidia's code is not optimized, every variable lives on the stack). The two McASP
+  drivers need `--mem_model:code=far` as well.
+- A file whose functions all match is listed once, as `.text`. Until then its functions are listed one by one as `.text:_name`, which
+  adds `-mo` (a section per function). Some functions match only in the whole file: the assembler pads a packet with `|| nop 1` depending on
+  its position. The names of the functions inside a `.text` come from `layout/NvDspCodecs.symbols`. `.const` and `.switch` sections are listed the same way, and a `.far` one whose
   address is uninitialized memory only defines its symbol.
 - `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
   `layout/NvDspCodecs.symbols` or of other units. nVidia's functions are only 4-byte aligned, and a branch offset counts from its 32-byte
   fetch packet, so it moves the offsets to the function's real address, as a linker does.
 - `python3 tools/dspmatch.py <source.c>` compiles a file, finds each function in the image, prints its layout line and the address of
   everything it uses, or the differences (`--at name=address` for a function that does not match yet or is there twice). It needs
-  one build first, for the compiler and the firmware.
+  one build first, for the compiler and the firmware. `--whole` compares the file's `.text` as one section
+  (`--at <file>_text=address` to see where it differs).
+- A `near` variable is addressed from `b14`, which is 0x809d8a60 (`STATIC_BASE` in `tools/ticoff.py`).
+- A file's initialized variables make its `.cinit` section, which can be listed as well and replaces the `cinit_*.c` tables.
 - `assert` is the one of TI's `assert.h`. Its texts hold the original file name and line, so name the source like the original,
   begin it with `#line 1 "<name>"` and put the asserts on their lines. The strings of a file are one `.const` section in source order: with every
   assert of the file in place it can be listed and replaces the `*_strings.c` file, also while some functions do not match yet.
 - The linker sorted the files by size, and a file's functions are together in source order.
 - Source shapes: `if (c < n) n = c;` matches where `if (n > c) n = c;` and `?:` do not, the operand order of a comparison shows. A
   parameter reloaded from the stack right before a call is converted there, `unsigned` to `int` for example.
+- A braced `if`/`else` body ends with a debug boundary (`nop 2` before the branch); an unbraced one has the branch in the delay slots.
+  Statements from one macro have no boundary between them. `x = x ^ 1` matches where `x ^= 1` does not. Register fields are written
+  `(x & ~mask) | ((value << shift) & mask)`.
+
+### Parked
+
+- `pci_read_word_start` (0x807c5e80, `drivers/pci_transfer.c`): 4 of 51 words, `b4` and `b5` are swapped where the size 4 is stored. About 40
+  variants of types, casts, struct layout, prototypes and grouping made no difference.
 
 ## Which TI compiler
 

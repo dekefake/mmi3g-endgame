@@ -15,11 +15,29 @@
 8077d2a8 150 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_stop_timer
 8077d7a8 cc src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_set_key
 8077d874 968 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_process
-807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
-807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
-807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
-807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
-807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
+807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
+807c57c0 660 src/NvDspCodecs/drivers/board.c .text
+807c5e20 60 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_idle
+807c5f4c e8 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_write_word_start
+807c6034 34 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_read_word_finish
+807c6068 1ec src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_start
+807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
+807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
+807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far
+8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
+8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
+8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
+8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
+8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
+8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
+80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
+80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
