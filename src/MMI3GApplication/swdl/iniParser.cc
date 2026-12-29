@@ -15,6 +15,8 @@ typedef CSwdlIniToken YYSTYPE;
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" unsigned __stackavail(void);
 
+#define alloca(size) ((((size) + 3 & ~3) < __stackavail()) ? __builtin_alloca(size) : 0)
+
 extern const char emptyText[] __asm__("d_095cfac0");
 extern const char stackOverflow[] __asm__("d_095cfac4");
 extern const char parseError[] __asm__("d_095cfadc");
@@ -27,8 +29,6 @@ extern const short yypact[] __asm__("d_095cfaa0");
 extern const short yypgoto[] __asm__("d_095cf918");
 extern const short yytable[] __asm__("d_095cf96c");
 extern const short yycheck[] __asm__("d_095cf982");
-extern const int emptyWord[] __asm__("d_095cfac0");
-extern const int overflowWord[] __asm__("d_095cfac4");
 
 enum { YYINITDEPTH = 200, YYMAXDEPTH = 10000 };
 enum { YYFINAL = 15, YYFLAG = 32768, YYLAST = 10, YYNTBASE = 9, YYEMPTY = -2, YYEOF = 0, YYTERROR = 1 };
@@ -84,29 +84,9 @@ yysetstate:
         yystacksize *= 2;
         if (yystacksize > YYMAXDEPTH)
             yystacksize = YYMAXDEPTH;
-        register int hold __asm__("r8");
-        unsigned bytes = yystacksize * sizeof(*yyssp);
-        {
-            unsigned left = __stackavail();
-            register const int *word __asm__("r7") = emptyWord;
-            hold = *word;
-            if (bytes < left) {
-                *(int *)word = hold;
-                yyss = (short *)__builtin_alloca(bytes);
-            } else
-                yyss = 0;
-        }
+        yyss = (short *)alloca(yystacksize * sizeof(*yyssp));
         memcpy((char *)yyss, (char *)yyss1, size * (unsigned)sizeof(*yyssp));
-        unsigned valueBytes = yystacksize * sizeof(*yyvsp);
-        {
-            unsigned left = __stackavail();
-            hold = overflowWord[0];
-            if (valueBytes < left) {
-                *(int *)overflowWord = hold;
-                yyvs = (YYSTYPE *)__builtin_alloca(valueBytes);
-            } else
-                yyvs = 0;
-        }
+        yyvs = (YYSTYPE *)alloca(yystacksize * sizeof(*yyvsp));
         memcpy((char *)yyvs, (char *)yyvs1, size * (unsigned)sizeof(*yyvsp));
         yyssp = yyss + size - 1;
         yyvsp = yyvs + size - 1;
