@@ -14,7 +14,6 @@ void f098f468(char *self, int *a, int b) __asm__("FUN_0898f468");
 static inline int eqv(int v, int c)
 {
     int r = v == c;
-    __asm__("" : "+r"(r));
     return r;
 }
 
@@ -25,7 +24,6 @@ void f098f468(char *self, int *a, int b)
         char *i = *(char **)(self + 44);
         int o = 0x4bc;
         register int k __asm__("r0") = 0x224;
-        __asm__("" : "+r"(o), "+r"(k));
         char *sub = *(char **)(i + o + 56);
         *(int *)(sub + k) = 63;
         k -= 4;
@@ -47,7 +45,6 @@ void f098f468(char *self, int *a, int b)
         char *i = *(char **)(self + 44);
         int o = 0x4bc;
         register int k __asm__("r0") = 0x224;
-        __asm__("" : "+r"(o), "+r"(k));
         char *sub = *(char **)(i + o + 56);
         *(int *)(sub + k) = b;
         t.info(mD, b);

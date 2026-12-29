@@ -69,7 +69,6 @@ void f0897b514(char *self, Msg44D *m)
         if (code == 0x80000004) {
             int k = 0xfc;
             char *q = *(char **)(self + k);
-            __asm__("" : "+r"(k));
             k -= 4;
             int r = *(int *)(q + k);
             *(CHBString *)(self + 0x108) = s1_0897b514;

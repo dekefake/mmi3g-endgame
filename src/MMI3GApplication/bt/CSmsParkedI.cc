@@ -60,7 +60,6 @@ void C0898ab74::requestDeleteAll(const int &id)
         F08989b28(m_70);
         F091420a4(this, 0xc0000001U);
         QAb74 *q = &m_1cc;
-        __asm__("" : "+r"(q));
         q->push(MsgAb74(6, 0));
         F08989204(this);
         break;
@@ -79,7 +78,6 @@ void C0898ab74::requestDeleteAll(const int &id)
         F091b5760(m_17c.m_28->m_e58, 0);
         F091b5724(m_17c.m_28->m_e58, 0);
         unsigned long q = 0x1cc;
-        __asm__("" : "+r"(q));
         q += (unsigned long)this;
         ((QAb74 *)q)->push(MsgAb74(7, 0));
         F08989204(this);

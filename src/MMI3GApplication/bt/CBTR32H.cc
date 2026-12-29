@@ -57,7 +57,6 @@ void mode0897d3a4(char *self)
     CHBTrace t(&trace897d3a4);
     int l4, l8;
     char *mq = self + 124;
-    __asm__("" : "+r"(mq));
     int m = *(int *)mq;
     if (m == 1) {
         t.info(m897d3a4a);
@@ -162,7 +161,6 @@ int setup0898a944(char *self)
     int l12, l16, l20;
     char L[8];
     char *mq = *(char **)(a + 40) + 108;
-    __asm__("" : "+r"(mq));
     if (*(int *)(mq + 4) == 3) {
         r = 1;
         char *b = self + 0x1cc;

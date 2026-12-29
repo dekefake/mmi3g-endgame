@@ -85,7 +85,6 @@ int CBthsR30I::f08834cec(int a, int u1, int u2, int s0)
     sub08834cecB((char *)this + 20, a);
     char *hmi = *(char **)((char *)this + 64 + 12);
     register int k __asm__("r1") = 0x134;
-    __asm__("" : "+r"(k));
     char *proxy = *(char **)(hmi + k);
     if (proxy) {
         register char *vt __asm__("r0") = *(char **)proxy;

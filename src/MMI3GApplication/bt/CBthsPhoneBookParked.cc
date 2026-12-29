@@ -204,7 +204,6 @@ int CBthsPbParked::onPbkReadProperty(int type, int reqId)
     }
     register char *h __asm__("r0") = (char *)m_hmi;
     register int k __asm__("r1") = 0x134;
-    __asm__("" : "+r"(k));
     CProxy6e60 *p = *(CProxy6e60 **)(h + k);
     if (p != 0)
         p->v109(type, valid, 1, count, max, status, reqId);
@@ -254,7 +253,6 @@ void CBthsPbParked::onActiveProfileUpdate(const int *a)
     if (trace.isEnabled(64))
         trace.debug(msg_8ac8a, m_hmi->bthsId(), *a);
     int k0 = 0x134;
-    __asm__("" : "+r"(k0));
     int cur = *(int *)((char *)this + k0);
     int v = *a;
     if (cur != v) {

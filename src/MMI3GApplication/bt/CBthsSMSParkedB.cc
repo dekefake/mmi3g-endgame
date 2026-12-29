@@ -159,18 +159,15 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
                 trace.debug(msg_2c98b, m_40.m_hmi->bthsId());
             register char *h __asm__("r0") = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
-            __asm__("" : "+r"(k));
             char *p = *(char **)(h + k);
             if (p != 0) {
                 k += 8;
                 char *vt = *(char **)p + k;
-                __asm__("" : "+r"(vt));
                 (*(VFn2c98 *)(vt + 28))(p, CHBString(msg_2c98c), type, 1, reqId);
             }
         } else {
             register char *h __asm__("r0") = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
-            __asm__("" : "+r"(k));
             char *p = *(char **)(h + k);
             if (p != 0) {
                 k += 8;
@@ -182,7 +179,6 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
             trace.debug(msg_2c98d, m_40.m_hmi->bthsId());
         register char *h __asm__("r0") = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *p = *(char **)(h + k);
         if (p != 0) {
             k += 8;
@@ -190,7 +186,6 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
             (*(VFn2c98 *)(vt + 28))(p, CHBString(msg_2c98c), 145, 1, reqId);
         }
     }
-    __asm__("" : : "m"(type));
     return 1;
 }
 
@@ -215,14 +210,12 @@ int CBthsSMSParkedB::onGetSmsSettings(int reqId)
                 trace.debug(msg_2c98b, m_40.m_hmi->bthsId());
             register char *h __asm__("r0") = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
-            __asm__("" : "+r"(k));
             CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
             if (p != 0)
                 p->v90(fl, a, b, 4, reqId);
         } else {
             register char *h __asm__("r0") = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
-            __asm__("" : "+r"(k));
             CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
             if (p != 0)
                 p->v90(fl, a, b, 1, reqId);
@@ -232,7 +225,6 @@ int CBthsSMSParkedB::onGetSmsSettings(int reqId)
             trace.debug(msg_3040c, m_40.m_hmi->bthsId());
         register char *h __asm__("r0") = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         CSmsProxy3040 *p = *(CSmsProxy3040 **)(h + k);
         if (p != 0)
             p->v90(0, 0, 0, 4, reqId);
@@ -267,7 +259,6 @@ void CBthsSMSParkedB::onSMStoragesUpdate(const StorageList45d4 *lst, const int *
                 if (lst->at(i)->m_4 < lst->at(i)->m_6) {
                     register char *h __asm__("r0") = (char *)m_40.m_hmi;
                     register int k __asm__("r1") = 0x134;
-                    __asm__("" : "+r"(k));
                     char *p = *(char **)(h + k);
                     if (p != 0) {
                         register char *vt __asm__("r0") = *(char **)p;
@@ -279,7 +270,6 @@ void CBthsSMSParkedB::onSMStoragesUpdate(const StorageList45d4 *lst, const int *
                 } else {
                     register char *h __asm__("r0") = (char *)m_40.m_hmi;
                     register int k __asm__("r1") = 0x134;
-                    __asm__("" : "+r"(k));
                     char *p = *(char **)(h + k);
                     if (p != 0) {
                         register char *vt __asm__("r0") = *(char **)p;
@@ -322,7 +312,6 @@ int CBthsSMSParkedB::onSMSBufferState()
                 state = 0;
             } else if (sub->m_14->m_d4 == 2) {
                 int kb8 = 0xb8;
-                __asm__("" : "+r"(kb8));
                 state = (*(int *)((char *)sub->m_14 + kb8) != 0) ? 2 : 1;
             } else {
                 status = 4;
@@ -341,7 +330,6 @@ int CBthsSMSParkedB::onSMSBufferState()
     }
     char *h = (char *)m_40.m_hmi;
     register int k __asm__("r1") = 0x134;
-    __asm__("" : "+r"(k));
     char *p = *(char **)(h + k);
     if (p != 0) {
         register char *vt __asm__("r0") = *(char **)p;

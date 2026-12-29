@@ -158,7 +158,6 @@ public:
 static inline List18e4 *listAt18e4(void *p)
 {
     register unsigned long k __asm__("r10") = 0x154;
-    __asm__("" : "+r"(k));
     k += (unsigned long)p;
     return (List18e4 *)k;
 }
@@ -181,14 +180,12 @@ void CBths18e4::f088318e4()
             F086b2a78(self, ((Blk18e4 *)((char *)self + 0x1bc))->m_idx, 1);
         } else {
             int k = 0x150;
-            __asm__("" : "+r"(k));
             F0882fe88(*(void **)((char *)self + k), 0);
             F086b1fa4(self);
             self->v37();
         }
     } else {
         int k = 0x150;
-        __asm__("" : "+r"(k));
         F0882fe88(*(void **)((char *)self + k), 0);
         F086b1fa4(self);
         self->v37();

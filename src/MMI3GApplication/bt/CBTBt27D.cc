@@ -124,7 +124,6 @@ void f088301f0(char *self, const int *a)
             (*(void (**)(char *, int))(*(char **)o + 124 + 36))(o, 0x80);
         } else {
             unsigned *c = (unsigned *)(self + 112);
-            __asm__("" : "+r"(c));
             unsigned k = (*c)++;
             if (k > 20) {
                 t.error(m2_088301f0);

@@ -50,7 +50,6 @@ void C089707ec::execJob()
     CHBTrace trace(&trace_07ec);
     int next = 5;
     register Ctx07ec *(*getCtx)(void *) __asm__("r10") = F08968034;
-    __asm__("" : "+r"(getCtx));
     Job07ec *job = getCtx(m_8)->m_11c;
     if (job == 0) {
         job = F0896e5ec(F0896e7a4());
@@ -169,7 +168,6 @@ void C0897d8b4::setTelMode(int mode)
     m_4bc.m_38->m_22c = mode;
     F08988694(m_d04, 1);
     Sub6c_d8b4 *sub = &m_6c;
-    __asm__("" : "+r"(sub));
     int sp = sub->m_4;
     switch (mode) {
     case 0:

@@ -22,7 +22,6 @@ void reply08833478(char *self, int a)
     if (a != 0x205) {
         char *h = *(char **)(sub + 12);
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *pr = *(char **)(h + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;

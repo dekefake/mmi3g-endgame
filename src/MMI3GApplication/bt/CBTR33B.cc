@@ -51,10 +51,8 @@ void send08834f10(char *self, int *a, int *c)
     pl.append(y);
     if (*c == 2 && *a == 1) {
         char *sub = sf + 64;
-        __asm__("" : "+r"(sub));
         char *h = *(char **)(sub + 12);
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *pr = *(char **)(h + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;

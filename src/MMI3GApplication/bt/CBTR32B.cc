@@ -134,7 +134,6 @@ void mode0897cc0c(char *self, const int *p)
     CHBTrace t(&trace897cc0c);
     t.info(m897cc0ca, *p);
     char *sb = self + 108;
-    __asm__("" : "+r"(sb));
     if (((int *)sb)[1] == 3) {
         int w = 0;
         switch (*p) {

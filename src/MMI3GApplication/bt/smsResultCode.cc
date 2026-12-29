@@ -38,7 +38,6 @@ int f0898fc60(char *self, const int *code)
         break;
     }
     St0898fc60 *st = (St0898fc60 *)(*(char **)(self + 44) + 108);
-    __asm__("" : "+r"(st));
     if (st->m_4 == 3)
         if (r) {
             trace.info(m5_0898fc60, r);
