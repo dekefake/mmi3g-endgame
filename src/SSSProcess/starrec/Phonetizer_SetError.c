@@ -1,15 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct Phonetizer {
-    char f0[824];
-    char message[260];
-};
+#include "../srec/srec.h"
 
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strncpy(char *dst, const char *src, int size);
 char *StarRec_PAL_strncat(char *dst, const char *src, int size);
-void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, const char *caller) __asm__("FUN_0810a234");
 
-void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, const char *caller)
+void Phonetizer_SetError(struct Srec *srec, unsigned short err, const char *caller)
 {
     const char *text = "";
 
@@ -77,8 +73,8 @@ void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, cons
     } else if ((err & 0x7f00) == 0x5000) {
         text = "Unknown CART error!";
     }
-    StarRec_PAL_strncpy(phonetizer->message, text, 257 - StarRec_PAL_strlen(phonetizer->message));
-    StarRec_PAL_strncat(phonetizer->message, ": ", 257 - StarRec_PAL_strlen(phonetizer->message));
-    StarRec_PAL_strncat(phonetizer->message, caller, 257 - StarRec_PAL_strlen(phonetizer->message));
-    phonetizer->message[256] = 0;
+    StarRec_PAL_strncpy(srec->message, text, 257 - StarRec_PAL_strlen(srec->message));
+    StarRec_PAL_strncat(srec->message, ": ", 257 - StarRec_PAL_strlen(srec->message));
+    StarRec_PAL_strncat(srec->message, caller, 257 - StarRec_PAL_strlen(srec->message));
+    srec->message[256] = 0;
 }

@@ -1,21 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct PenaltyTable {
-    int f0;
-    int f4;
-    int f8;
-    int max;
-    unsigned char *data;
-    int *index;
-};
+#include "scoretable.h"
 
-void Features_AddPenalties(int phone, struct PenaltyTable *table, int count, short *values, int *scores)
-    __asm__("FUN_0810d4e0");
-
-void Features_AddPenalties(int phone, struct PenaltyTable *table, int count, short *values, int *scores)
+void Features_AddPenalties(int phone, struct ScoreTable *table, int count, short *values, int *scores)
 {
     int *index;
-    unsigned char *data = table->data;
-    int max = table->max;
+    unsigned char *data = table->runs;
+    int max = table->maxScore;
     int i;
     int pos;
     int last;
@@ -28,7 +18,7 @@ void Features_AddPenalties(int phone, struct PenaltyTable *table, int count, sho
         for (i = 0; i < count; i++)
             scores[i] += max;
     } else {
-        index = table->index;
+        index = table->offsets;
         for (i = 0; i < count; i++) {
             pos = index[values[i]];
             last = index[values[i] + 1] - 1;
@@ -50,8 +40,8 @@ void Features_AddPenalties(int phone, struct PenaltyTable *table, int count, sho
                 pos++;
             }
             scores[i] += penalty << 4;
-            if (scores[i] > table->max)
-                scores[i] = table->max;
+            if (scores[i] > table->maxScore)
+                scores[i] = table->maxScore;
         }
     }
 }

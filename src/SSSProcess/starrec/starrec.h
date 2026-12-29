@@ -76,7 +76,6 @@ int StarRecFile_Read(int slot, void *data, int type, int type2, int (*read)(int 
     __asm__("FUN_08100150");
 int StarRecPhone_Parse(const char *text, int *len) __asm__("FUN_08100a00");
 void StarRecModel_Free(void *p) __asm__("FUN_08105690");
-int StarRecSearch_Free(void *p) __asm__("FUN_08107c88");
 void StarRec_GetParam(const char *text, const char *name, const char *end, char *out) __asm__("FUN_080fe5e8");
 int StarRec_IsConv(const char *text) __asm__("FUN_080fe680");
 int StarRecRef_Release(struct StarRecRef **refs, void *owner) __asm__("FUN_080fe6bc");

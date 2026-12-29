@@ -4,19 +4,15 @@
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int Srec_001(const unsigned char *data) __asm__("FUN_080b3308");
 int Srec_048(const unsigned char *data, const char *magic, int *size, int *swapped) __asm__("FUN_080b93a0");
-void StarRecNet_ResetRule(struct SrecLexicon *net, int rule) __asm__("FUN_08103e18");
-struct SrecRuleTree *StarRecTree_Create(int size) __asm__("FUN_08100e88");
-void StarRecTree_Add(struct SrecRuleTree *tree, int count, int *phones, int index) __asm__("FUN_08100f74");
-int StarRecTree_Finish(struct SrecRuleTree *tree) __asm__("FUN_081014a0");
 int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data) __asm__("FUN_080be3bc");
 
 int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
 {
-    struct SrecLexicon *net = srec->lex->lexicon;
-    struct SrecGroup *groups;
-    struct SrecRule *rules;
-    struct SrecRuleSize *sizes;
-    struct SrecRuleTree *tree;
+    struct StarRecNet *net = srec->lex->net;
+    struct StarRecName *groups;
+    struct StarRecRule *rules;
+    struct StarRecRange *sizes;
+    struct StarRecTree *tree;
     int word;
     int total;
     int first;
@@ -66,9 +62,9 @@ int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
     size = size - value;
     pos = 0;
     error = -5;
-    groups = net->groups;
+    groups = net->names;
     rules = net->rules;
-    sizes = net->sizes;
+    sizes = net->ranges;
     flags = net->flags;
     index = 0;
     k = 0;
@@ -162,11 +158,11 @@ int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
                     if (value > n)
                         pos += (value - n) * 2;
                     StarRecTree_Add(tree, n, phones, word);
-                    flags[sizes[rule].flags + word] |= 2;
+                    flags[sizes[rule].first + word] |= 2;
                 }
             }
         }
-        tree->f52 = tree->f64 + (total - first) + 1;
+        tree->maxLinks = tree->f64 + (total - first) + 1;
         result = StarRecTree_Finish(tree);
         switch (result) {
         case 0:

@@ -1,40 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "cart.h"
-
-struct LangName {
-    char name[20];
-    char variant[20];
-};
-
-struct Trigram {
-    short count;
-    unsigned char *chars;
-    int *scores;
-};
-
-struct LangModel {
-    unsigned short count;
-    unsigned short *chars;
-    int *scores;
-    unsigned short numTrigrams;
-    unsigned char *trigramChars;
-    int *trigramScores;
-    struct Trigram *trigrams;
-};
-
-struct LangSet {
-    int num;
-    struct LangName *names;
-    int namesSize;
-    int numNames;
-    struct LexiconModel *carts;
-    int cartsSize;
-    int numCarts;
-    struct LangModel *models;
-    int modelsSize;
-    int numModels;
-    int disabled;
-};
+#include "pnet.h"
 
 extern int trace_steps;
 extern int Lex_log;
@@ -45,13 +10,10 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int DynBuf_SetCount(void *data, int *size, int *count, int itemSize, int n, int spare, const char *caller)
     __asm__("FUN_081079c8");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
-int PNet_SameText(const char *a, const char *b, int max) __asm__("FUN_08108488");
 int NetFile_ReadItems(int fd, int swap, int size, void *data, int count) __asm__("FUN_08108a44");
 int NetFile_LoadItems(int fd, int swap, int size, void *data, const char *caller) __asm__("FUN_08108ac4");
 int NetFile_ReadText(int fd, int swap, char *text, int size) __asm__("FUN_08108b34");
 int NetFile_SameTag(const char *a, const char *b) __asm__("FUN_08108b58");
-int LangSet_Free(struct LangSet **set) __asm__("FUN_08107c88");
-int LangSet_Read(int fd, int size, struct LangSet **out) __asm__("FUN_08108b70");
 
 static inline unsigned short LangSet_Create(struct LangSet **out)
 {

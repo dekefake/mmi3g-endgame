@@ -1,88 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct PNetPhase {
-    int next;
-    int begin;
-    int end;
-    int length;
-    int name;
-    int nameEnd;
-    int kind;
-    int udp;
-    int f32;
-    int exact;
-    int filter;
-    double scores[10];
-    short mask;
-    int convert;
-    int nested;
-    int child;
-};
-
-struct PNetNode {
-    int f0[21];
-};
-
-struct PNetText {
-    void *langs;
-    int nlangs;
-    int f8;
-    char *phonetics;
-    int phoneticsUsed;
-    int phoneticsSize;
-    int *alts;
-    int altSize;
-    int altCount;
-    struct PNetNode *nodes;
-    int nodesSize;
-    int count;
-    struct PNetPhase *phases;
-    int numPhases;
-    int phasesSize;
-    char *word;
-    int wordLen;
-    int wordSize;
-    unsigned short *text;
-    int textLen;
-    int textSize;
-    int *supports;
-    int f88[7];
-    double scores[10];
-    int language;
-    unsigned short mask;
-    double threshold;
-    int f212;
-    const char *name;
-    int pos;
-    int f224[4];
-    int compound;
-    int f244[5];
-    char message[516];
-    int quotes;
-};
+#include "lexfind.h"
+#include "../srec/srec.h"
 
 struct Normalization {
     int f0;
     int *supports;
-};
-
-struct Phonetizer {
-    int f0[66];
-    struct PNetText *net;
-    int f268[203];
-    void *speller;
-    void *lexicon;
-};
-
-struct PhonetizerEx {
-    int f0[66];
-    struct PNetText *net;
-    int f268[204];
-    void *lexicon;
-    struct Normalization *norm;
-    int f1092[15];
-    int spellShort;
-    int quotes;
-    int spellUpper;
 };
 
 extern int trace_steps;
@@ -91,33 +13,10 @@ extern int pnet_once;
 extern void *Lex_log;
 
 int StarRec_PAL_printf(const char *format, ...);
-int StarRec_PAL_strlen(const char *s);
+int DynBuf_Grow(void *data, int *size, int need, const char *caller) __asm__("FUN_08107a58");
 int UniConv_Normalization_Copy(struct Normalization *norm, const char *text, char *out, int size, int mode);
 int UC_NORMSUPPORT_LNOC(struct Normalization *norm, int index);
 int UCS2_To_UTF8(const unsigned short *text, char *out, int size);
-void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
-int DynBuf_AddItem(void *data, int *size, int *count, int itemSize, int step, const char *caller)
-    __asm__("FUN_0810793c");
-int DynBuf_SetCount(void *data, int *size, int *count, int itemSize, int n, int spare, const char *caller)
-    __asm__("FUN_081079c8");
-int DynBuf_Grow(void *data, int *size, int need, const char *caller) __asm__("FUN_08107a58");
-int DynBuf_InitString(char **data, int *size, int *used, int step, const char *caller) __asm__("FUN_08107b44");
-int LexFind_GetText(void *find, const char *text, int *found, unsigned short *left, unsigned short *right,
-    int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
-int PNet_AddNode(struct PNetText *net) __asm__("FUN_081080e4");
-unsigned short PNet_GetBit(int bit) __asm__("FUN_0810835c");
-int PNet_NextPath(struct PNetText *net, int first, int *more) __asm__("FUN_081086b0");
-void PNetPhase_Init(struct PNetPhase *phase) __asm__("FUN_08108a1c");
-int PNet_ToUtf8(const unsigned short *text, int begin, int end) __asm__("FUN_0810947c");
-int PNet_ScoreLanguages(struct PNetText *net, int first, int end) __asm__("FUN_081094d0");
-int PNet_AddPhases(struct PhonetizerEx *self, struct PNetText *net, int index, int end, int node, int next,
-    int level) __asm__("FUN_08109a2c");
-int PNet_LookUp(struct PhonetizerEx *self, struct PNetText *net, struct PNetPhase *first, struct PNetPhase *last,
-    int *result) __asm__("FUN_08109fb4");
-void Phonetizer_SetError(struct PhonetizerEx *self, unsigned short err, const char *caller) __asm__("FUN_0810a234");
-
-unsigned short Phonetizer_Start(struct PhonetizerEx *self, const char *text, const char *name, int compound,
-    int *more) __asm__("FUN_0810a508");
 
 static inline int readUtf8(const char **in, unsigned int *out)
 {
@@ -178,7 +77,7 @@ static inline unsigned short toUcs2(const char *text, unsigned short **out, int 
     return err;
 }
 
-static inline unsigned short buildPhases(struct PhonetizerEx *self, struct PNetText *net)
+static inline unsigned short buildPhases(struct Srec *srec, struct PNet *net)
 {
     const char *pos = net->word;
     int index = 0;
@@ -202,8 +101,8 @@ static inline unsigned short buildPhases(struct PhonetizerEx *self, struct PNetT
         if (*pos == 0) {
             support = 0;
         } else {
-            support = self->norm->supports[index];
-            kind = UC_NORMSUPPORT_LNOC(self->norm, index);
+            support = srec->normalization->supports[index];
+            kind = UC_NORMSUPPORT_LNOC(srec->normalization, index);
         }
         c = pos[0];
         d = pos[1];
@@ -230,7 +129,7 @@ static inline unsigned short buildPhases(struct PhonetizerEx *self, struct PNetT
             phase->end = net->textLen;
             phase->next = -1;
             phase->length = 1;
-            if (kind == 3 && self->quotes == 0)
+            if (kind == 3 && srec->quotes == 0)
                 phase->kind = 0;
             phase->udp = 0;
             phase->convert = 1;
@@ -279,18 +178,18 @@ done:
     return err;
 }
 
-static inline unsigned short estimateLanguages(struct PhonetizerEx *self, struct PNetText *net)
+static inline unsigned short estimateLanguages(struct Srec *srec, struct PNet *net)
 {
     int err;
 
-    if (self == 0)
+    if (srec == 0)
         err = 0xd3dd;
     else
         err = PNet_ScoreLanguages(net, 0, -1);
     return err;
 }
 
-static inline unsigned short lookUpPhases(struct PhonetizerEx *self, struct PNetText *net, int whole)
+static inline unsigned short lookUpPhases(struct Srec *srec, struct PNet *net, int whole)
 {
     int count = net->numPhases;
     struct PNetPhase *phases = net->phases;
@@ -309,7 +208,7 @@ static inline unsigned short lookUpPhases(struct PhonetizerEx *self, struct PNet
                     ok = ok && (phases[i].kind == 1 || phases[i].kind == 2);
             }
             if (ok) {
-                err = PNet_LookUp(self, net, &phases[index], &phases[last], &found);
+                err = PNet_LookUp(srec, net, &phases[index], &phases[last], &found);
                 if (err != 0)
                     goto done;
                 if (found)
@@ -322,7 +221,7 @@ done:
     return err;
 }
 
-static inline int checkSpelled(struct PhonetizerEx *self, struct PNetText *net, struct PNetPhase *phase,
+static inline int checkSpelled(struct Srec *srec, struct PNet *net, struct PNetPhase *phase,
     int *spelled, int *convert)
 {
     int ret = 0;
@@ -369,11 +268,11 @@ static inline int checkSpelled(struct PhonetizerEx *self, struct PNetText *net, 
             if (all) {
                 *convert = 0;
                 *spelled = 1;
-            } else if (self->spellShort != 0 && phase->length <= 4) {
+            } else if (srec->spellShort != 0 && phase->length <= 4) {
                 *convert = 1;
                 *spelled = 1;
             }
-        } else if (phase->kind == 3 || (self->spellUpper != 0 && phase->kind == 1)) {
+        } else if (phase->kind == 3 || (srec->spellUpper != 0 && phase->kind == 1)) {
             *convert = 0;
             *spelled = 1;
         } else if (pnet_once == 0) {
@@ -393,7 +292,7 @@ static inline int checkSpelled(struct PhonetizerEx *self, struct PNetText *net, 
                 key = "rds%unk%d";
                 break;
             }
-            ret = LexFind_GetText(self->lexicon, key, &found, 0, 0, 0, 0);
+            ret = LexFind_GetText(srec->find, key, &found, 0, 0, 0, 0);
             if (ret != 0)
                 return ret;
             if (found)
@@ -403,7 +302,7 @@ static inline int checkSpelled(struct PhonetizerEx *self, struct PNetText *net, 
     return ret;
 }
 
-static inline unsigned short spellPhases(struct PhonetizerEx *self, struct PNetText *net)
+static inline unsigned short spellPhases(struct Srec *srec, struct PNet *net)
 {
     struct PNetPhase **phases = &net->phases;
     int *phasesSize = &net->phasesSize;
@@ -419,7 +318,7 @@ static inline unsigned short spellPhases(struct PhonetizerEx *self, struct PNetT
     do {
         struct PNetPhase *phase = &(*phases)[index];
 
-        err = (unsigned short)checkSpelled(self, net, phase, &spelled, &convert);
+        err = (unsigned short)checkSpelled(srec, net, phase, &spelled, &convert);
         if (err != 0)
             goto done;
         if (spelled) {
@@ -478,7 +377,7 @@ static inline unsigned short spellPhases(struct PhonetizerEx *self, struct PNetT
                 item->exact = 1;
                 item->filter = 1;
                 item->f32 = 1;
-                err = PNet_LookUp(self, net, item, item, 0);
+                err = PNet_LookUp(srec, net, item, item, 0);
                 if (err != 0)
                     goto done;
             }
@@ -491,7 +390,7 @@ done:
     return err;
 }
 
-static inline unsigned short chooseLanguage(struct PNetText *net)
+static inline unsigned short chooseLanguage(struct PNet *net)
 {
     struct PNetPhase *phases = net->phases;
     int order[10];
@@ -558,7 +457,7 @@ static inline unsigned short chooseLanguage(struct PNetText *net)
     return 0;
 }
 
-static inline unsigned short buildLattice(struct PhonetizerEx *const self, struct PNetText *const net)
+static inline unsigned short buildLattice(struct Srec *const srec, struct PNet *const net)
 {
     int err;
     int node;
@@ -579,13 +478,13 @@ static inline unsigned short buildLattice(struct PhonetizerEx *const self, struc
     if (err != 0)
         goto done;
     next = net->count - 1;
-    err = PNet_AddPhases(self, net, 0, -1, node, next, 0);
+    err = PNet_AddPhases(srec, net, 0, -1, node, next, 0);
 done:
     return err;
 }
 
-static inline unsigned short start(struct PhonetizerEx *const self, struct PNetText *const net, const char *text,
-    const char *name, int compound, int *more)
+static inline unsigned short start(struct Srec *const srec, struct PNet *const net, const char *text,
+    int max, int compound, int *more)
 {
     int running = 1;
     int first = 1;
@@ -600,12 +499,12 @@ static inline unsigned short start(struct PhonetizerEx *const self, struct PNetT
     err = 21424;
     if (text == 0)
         goto done;
-    net->name = name;
+    net->max = max;
     if (Lex_log != 0)
         Lex_Trace("%s\n", text);
     for (;;) {
         if (*size > 0) {
-            rc = UniConv_Normalization_Copy(self->norm, text, *word, *size, 1);
+            rc = UniConv_Normalization_Copy(srec->normalization, text, *word, *size, 1);
             if (rc != 1409)
                 break;
         }
@@ -623,30 +522,30 @@ static inline unsigned short start(struct PhonetizerEx *const self, struct PNetT
     }
     net->word = *word;
     net->wordLen = StarRec_PAL_strlen(*word);
-    net->supports = self->norm->supports;
+    net->supports = srec->normalization->supports;
     err = toUcs2(net->word, &net->text, &net->textLen, &net->textSize);
     if (err != 0)
         goto done;
     if (trace_calls)
         StarRec_PAL_printf("InitPhoneticTranscriptionOfGraphemicString: %s\n", "Unicode conversion done!");
     while (running) {
-        err = buildPhases(self, net);
+        err = buildPhases(srec, net);
         if (err != 0)
             goto done;
         if (trace_calls)
             StarRec_PAL_printf("InitPhoneticTranscriptionOfGraphemicString: %s\n", "g2p_BuildPhaseSequence done!");
-        err = estimateLanguages(self, net);
+        err = estimateLanguages(srec, net);
         if (err != 0)
             goto done;
         if (trace_calls)
             StarRec_PAL_printf("InitPhoneticTranscriptionOfGraphemicString: %s\n", "g2p_EstimateLanguageOfPhases done!");
-        err = lookUpPhases(self, net, first);
+        err = lookUpPhases(srec, net, first);
         if (err != 0)
             goto done;
         if (trace_calls)
             StarRec_PAL_printf("InitPhoneticTranscriptionOfGraphemicString: %s\n",
                 "g2p_LookupUDPAndRestructurePhaseNet done!");
-        err = spellPhases(self, net);
+        err = spellPhases(srec, net);
         if (err != 0)
             goto done;
         if (trace_calls)
@@ -655,7 +554,7 @@ static inline unsigned short start(struct PhonetizerEx *const self, struct PNetT
         err = chooseLanguage(net);
         if (err != 0)
             goto done;
-        err = buildLattice(self, net);
+        err = buildLattice(srec, net);
         if (err != 0)
             goto done;
         if (trace_steps)
@@ -681,10 +580,10 @@ done:
     return err;
 }
 
-unsigned short Phonetizer_Start(struct PhonetizerEx *self, const char *text, const char *name, int compound, int *more)
+unsigned short Phonetizer_Start(struct Srec *srec, const char *text, int max, int compound, int *more)
 {
-    unsigned short err = start(self, self->net, text, name, compound, more);
+    unsigned short err = start(srec, srec->pnet, text, max, compound, more);
 
-    Phonetizer_SetError(self, err, self->net->message);
+    Phonetizer_SetError(srec, err, srec->pnet->message);
     return err;
 }

@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
+#include "langset.h"
 
 struct StarRecRules {
     int f0;
@@ -23,11 +24,10 @@ int StarRecRef_Open(const char *name, const char *path, const char *mode, int *f
 int StarRecFile_Open(int fd, struct StarRecHeader *header) __asm__("FUN_080ffda0");
 int StarRecFile_End(int fd) __asm__("FUN_08100290");
 int StarRecFile_Skip(int fd) __asm__("FUN_08100468");
-int LangSet_Read(int fd, int size, void **out) __asm__("FUN_08108b70");
 int HwDsr_ReadArdFile(const char *name, const char *path, const char *mode, struct StarRec **out)
     __asm__("FUN_080ff0cc");
 
-static inline int readLangSet(int fd, int size, void **out)
+static inline int readLangSet(int fd, int size, struct LangSet **out)
 {
     int err = LangSet_Read(fd, size, out);
 
@@ -110,7 +110,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     rec->f4 = rules;
     rec->dict = dict;
     rec->decoder = slms;
-    rec->f28 = 0;
+    rec->langs = 0;
     rec->voices = 0;
     hmm = &lexicon->hmm;
     rec->f40 = 0;
@@ -295,7 +295,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LEX_RULENAMES") == 0) {
             err = StarRecFile_LoadBytes(fd, &header, (void **)&dict->text);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_G2P") == 0) {
-            err = readLangSet(fd, header.count, &rec->f28);
+            err = readLangSet(fd, header.count, &rec->langs);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_SUBSETSTRING") == 0) {
             err = StarRecFile_LoadBytes(fd, &header, (void **)&slms->names);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LMD_SLMS") == 0) {
@@ -372,7 +372,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
                 ret = 6;
             if (rec->decoder == 0)
                 ret = 6;
-            if (rec->f28 == 0)
+            if (rec->langs == 0)
                 ret = 6;
         }
     } else if (err == STARREC_ERROR_MEMORY) {

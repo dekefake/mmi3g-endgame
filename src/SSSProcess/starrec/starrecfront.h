@@ -1,9 +1,8 @@
 #ifndef STARREC_STARRECFRONT_H
 #define STARREC_STARRECFRONT_H
 
+#include "confnet.h"
 #include "voices.h"
-
-struct MelBank;
 
 struct StarRecFrontConfig {
     int f0;
@@ -18,7 +17,7 @@ struct StarRecFrontConfig {
 
 struct StarRecFront {
     struct StarRecFrontConfig config;
-    void *means;
+    int *means;
     int *gamma;
     int f40;
     int gammaScale;
@@ -30,8 +29,8 @@ struct StarRecFront {
     int covarScale;
     int *itemClass;
     int *classItems;
-    struct MelBank *banks[3];
-    void *dct;
+    struct ConfNet *confidence[3];
+    int *dct;
     int dctScale;
     char language[256];
 };

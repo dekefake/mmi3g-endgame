@@ -7,12 +7,8 @@ int sseSetParam(void *sse, int id, int value) __asm__("sseSetParam");
 int sseProcess(void *sse, struct SrecSignal *signal, const short **input, int f12,
                const short **input2) __asm__("sseProcess");
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-int DataBuf_GetCount(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
-int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
-int DataBuf_Write(struct SrecPcm *pcm, const short *samples, int count) __asm__("FUN_0810ce2e");
-void Srec_004(int f716, const short *samples, int count) __asm__("FUN_080b3560");
-void Srec_ComputeFeatures(int f196, const short *samples, struct SrecFeature *features) __asm__("FUN_0810d29c");
-int Srec_ProcessFeatures(struct Srec *srec, struct SrecFeature *features, int last) __asm__("FUN_080b76e4");
+void Srec_004(struct SrecPcmFile *file, const short *samples, int count) __asm__("FUN_080b3560");
+int Srec_ProcessFeatures(struct Srec *srec, struct Features *features, int last) __asm__("FUN_080b76e4");
 int Srec_ProcessInput(struct Srec *srec, int last) __asm__("FUN_080b6d48");
 
 int Srec_ProcessInput(struct Srec *srec, int last)
@@ -107,7 +103,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
                 DataBuf_Skip(session->pcm, size);
             written = DataBuf_Write(session->pcm, *srec->signal->samples, size);
         }
-        Srec_004(srec->f716, *srec->signal->samples, size);
+        Srec_004(srec->clearedFile, *srec->signal->samples, size);
         if (srec->sink.write) {
             char *data;
             struct SrecRecord record;
@@ -128,7 +124,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
             record.data = srec->f720;
             sink.write(sink.context, 10, &record, sink.user);
         }
-        Srec_ComputeFeatures(srec->f196, *srec->signal->samples, srec->features);
+        Srec_ComputeFeatures(srec->filter, *srec->signal->samples, srec->features);
         error = Srec_ProcessFeatures(srec, srec->features, last);
         if (error)
             return error;

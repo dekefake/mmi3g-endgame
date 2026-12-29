@@ -4,7 +4,7 @@
 int StarRec_PAL_sprintf(char *dest, const char *format, ...);
 char *StarRec_PAL_strncpy(char *dest, const char *src, unsigned int size);
 
-char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
+const char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
 {
     int total = net->f12;
     int n;

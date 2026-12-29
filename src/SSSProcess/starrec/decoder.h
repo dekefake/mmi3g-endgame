@@ -65,7 +65,7 @@ struct Decoder {
     int useRules;
     int nwords;
     struct DecoderWord *words;
-    char *silent;
+    unsigned char *silent;
     int *offsets;
     int f264;
     struct DecoderRange *ranges;

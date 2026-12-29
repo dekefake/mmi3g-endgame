@@ -11,8 +11,8 @@ struct DsrSrec {
 };
 
 int LexFind_Open(void *find, void *config, char *message, int size, int a, int count, char *names, int width, int *active) __asm__("FUN_081067b8");
-char *UdpList_GetNames(void *udp, int width) __asm__("FUN_0810a148");
-int UdpList_GetCount(void *udp) __asm__("FUN_0810a1d4");
+char *LangSet_GetNames(void *udp, int width) __asm__("FUN_0810a148");
+int LangSet_GetCount(void *udp) __asm__("FUN_0810a1d4");
 int Udp_TraceActivated(void *srec, int count) __asm__("FUN_0810a1e4");
 void Udp_FreeNames(void *names) __asm__("FUN_0810a218");
 int DsrF_OpenLexicon(int handle) __asm__("FUN_080b1b94");
@@ -27,11 +27,11 @@ int DsrF_OpenLexicon(int handle)
 
     if (ret == 0) {
         udp = ((struct DsrSrec *)DSR_handles[handle]->srec)->udp;
-        names = UdpList_GetNames(udp, 10);
+        names = LangSet_GetNames(udp, 10);
         if (names == 0)
             return 9;
         err = LexFind_Open(((struct DsrSrec *)DSR_handles[handle]->srec)->lexicon, DSR_handles[handle]->config, DSR_handles[handle]->message, 257,
-                           ((struct DsrSrec *)DSR_handles[handle]->srec)->f600, UdpList_GetCount(udp), names, 10, &active);
+                           ((struct DsrSrec *)DSR_handles[handle]->srec)->f600, LangSet_GetCount(udp), names, 10, &active);
         Udp_FreeNames(names);
         if (err == 0)
             err = Udp_TraceActivated(DSR_handles[handle]->srec, active);

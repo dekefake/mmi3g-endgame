@@ -20,7 +20,8 @@ struct SegFrame {
 
 struct Segmenter {
     int nframes;
-    int f4[2];
+    unsigned int size;
+    char *data;
     struct SegFrame *frames;
     struct SegFrame *read;
     struct SegFrame *current;
@@ -81,8 +82,12 @@ struct Segmenter {
     int f224;
 };
 
+int seg_DeInit(struct Segmenter **seg) __asm__("FUN_080b24dc");
+int seg_Init(struct Segmenter **seg, unsigned int count, unsigned int size, int minSpeech) __asm__("FUN_080b2520");
 struct SegFrame *seg_RingNext(struct SegFrame *frame, struct Segmenter *seg, int n) __asm__("FUN_080b2478");
 struct SegFrame *seg_RingPrev(struct SegFrame *frame, struct Segmenter *seg, int n) __asm__("FUN_080b24b0");
+void seg_ItemEvaluate(struct SegFrame *frame, struct Segmenter *seg) __asm__("FUN_080b2a00");
+int seg_GrobFein(struct Segmenter *seg, int *energy, int *values) __asm__("FUN_080b2e38");
 int seg_SetWordPause(struct Segmenter *seg, int pause) __asm__("FUN_080b2684");
 void seg_SetF224(struct Segmenter *seg, int value) __asm__("FUN_080b2712");
 int seg_ResetUtterance(struct Segmenter *seg) __asm__("FUN_080b2742");

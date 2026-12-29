@@ -2,16 +2,15 @@
 #include "srec.h"
 
 int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-int Triples_Append(void *triples, int f4, int f8, int f12) __asm__("FUN_0810f2a0");
 int Srec_CollectTriples(struct SrecPhon *phon, void *triples, int state) __asm__("FUN_080cb2a0");
 
 int Srec_CollectTriples(struct SrecPhon *phon, void *triples, int state)
 {
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecModels *models = phon->models;
-    unsigned char *classes = lexicon->classes;
-    struct SrecModel *list = models->models;
-    struct SrecNode *nodes = lexicon->net->nodes;
+    struct StarRecNet *net = phon->net;
+    struct Decoder *decoder = phon->decoder;
+    unsigned char *classes = net->states;
+    struct DecoderWord *list = decoder->words;
+    struct StarRecCand *nodes = net->tree->cands;
     int nstates = phon->nstates;
     int pos;
     int node;

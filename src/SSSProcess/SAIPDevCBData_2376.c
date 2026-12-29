@@ -21,12 +21,12 @@ struct SrecFeatures *SrecFeatures_Create(struct SrecSizes *sizes)
     features->f0[7] = sizes->f20[3];
     features->f0[8] = sizes->f20[4];
     features->f0[9] = sizes->f20[5];
-    features->f48 = sizes->f20[8];
-    features->f52 = sizes->f20[9];
-    features->f56 = sizes->f20[10];
-    features->f64 = sizes->f20[12];
-    features->f44 = sizes->f20[7];
+    features->table.count = sizes->f20[8];
+    features->table.f8 = sizes->f20[9];
+    features->table.maxScore = sizes->f20[10];
+    features->table.offsets = sizes->offsets;
+    features->table.f0 = sizes->f20[7];
     features->f0[10] = sizes->f20[6];
-    features->f60 = sizes->f20[11];
+    features->table.runs = sizes->runs;
     return features;
 }

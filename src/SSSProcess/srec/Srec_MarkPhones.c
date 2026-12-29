@@ -18,7 +18,7 @@ void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *s
     int to;
     int more;
     int j;
-    struct SrecItem *item;
+    struct StarRecHist *item;
 
     for (i = start; i < end; i++) {
         any = 0;
@@ -27,13 +27,13 @@ void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *s
                 any = 1;
                 more = (unsigned short)~symbols[i++];
                 index = (unsigned short)~symbols[i];
-                rule = phon->lexicon->subrules[index].rule;
-                to = phon->lexicon->subrules[index].last;
-                from = phon->lexicon->subrules[index].first;
-                item = phon->lexicon->items[rule];
+                rule = phon->net->subrules[index].rule;
+                to = phon->net->subrules[index].last;
+                from = phon->net->subrules[index].first;
+                item = phon->net->hist[rule];
                 if (item) {
                     if (to == -1)
-                        to = phon->lexicon->sizes[rule].count;
+                        to = phon->net->ranges[rule].count;
                     if (subrule > -1 && more) {
                         item += subrule;
                         while (item) {
@@ -48,7 +48,7 @@ void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *s
                         if (from == to)
                             to++;
                         for (j = from; j < to; j++) {
-                            item = phon->lexicon->items[rule];
+                            item = phon->net->hist[rule];
                             item += j;
                             while (item) {
                                 id = item->id;

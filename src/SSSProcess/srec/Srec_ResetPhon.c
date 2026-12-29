@@ -5,7 +5,6 @@ void internStarRec_PAL_free(void *data);
 void bitarray_free(struct bitarray *bits);
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
 void Srec_136(struct SrecPhon *phon, unsigned char *flags, int f8, int f12, int f16) __asm__("FUN_080c3b7c");
-void Decoder_Shift(struct SrecModels *models, int count) __asm__("FUN_0810d94c");
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
 
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
@@ -23,7 +22,7 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
     int nnodes;
 
     phon->f0 = nframes;
-    nnodes = phon->lexicon->tree->nnodes;
+    nnodes = phon->net->search->count;
     index = phon->index;
     nextIndex = phon->nextIndex;
     for (i = 0; i < nnodes; i++) {
@@ -59,15 +58,15 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
         paths->f44[i] = 0xffff;
     for (k = 0; k < 100; k++)
         paths->f844[k] = 0xffff;
-    StarRec_PAL_memset(phon->history.f28, 0, phon->lexicon->tree->nodes[1].arcs + 1);
+    StarRec_PAL_memset(phon->history.f28, 0, phon->net->search->nodes[1].arcs + 1);
     Srec_136(phon, phon->history.f28, 1, 0, -1);
-    for (j = 0; j < phon->lexicon->tree->nodes[1].arcs + 1; j++) {
+    for (j = 0; j < phon->net->search->nodes[1].arcs + 1; j++) {
         phon->history.f32[j] = phon->history.f28[j];
         phon->history.f40[j] = phon->history.f36[j];
     }
     phon->history.nphones = 0;
-    for (i = 0; i < phon->lexicon->tree->nnodes; i++) {
-        if (phon->lexicon->tree->nodes[i].phone > 0)
+    for (i = 0; i < phon->net->search->count; i++) {
+        if (phon->net->search->nodes[i].phone > 0)
             phon->history.nphones++;
     }
     if (phon->buffer->f8) {
@@ -89,7 +88,7 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
         internStarRec_PAL_free(phon->buffer->blocks);
         phon->buffer->blocks = 0;
     }
-    Decoder_Shift(phon->models, nframes);
+    Decoder_Shift(phon->decoder, nframes);
     phon->history.f56 = 0;
     return 0;
 }

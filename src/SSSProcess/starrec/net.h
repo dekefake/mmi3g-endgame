@@ -159,12 +159,12 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict) __asm__("FUN_0810
 void StarRecNet_ResetRules(struct StarRecNet *net, int shared) __asm__("FUN_08103ccc");
 void StarRecNet_ResetRule(struct StarRecNet *net, int rule) __asm__("FUN_08103e18");
 void StarRecNet_FindRule(struct StarRecNet *net, const char *name, int *rule, int *kind) __asm__("FUN_08103eb8");
-char *StarRecNet_GetWordName(struct StarRecNet *net, int word) __asm__("FUN_08103f58");
+const char *StarRecNet_GetWordName(struct StarRecNet *net, int word) __asm__("FUN_08103f58");
 int StarRecNet_GetState(struct StarRecNet *net, int word) __asm__("FUN_081040ec");
 int StarRecNet_FindWord(struct StarRecNet *net, const char *name) __asm__("FUN_08104184");
 int StarRecNet_HasFlag(struct StarRecNet *net, int bit) __asm__("FUN_081041ec");
 void StarRecNet_SetF84(struct StarRecNet *net, int value) __asm__("FUN_08104204");
 int StarRecTree_Find(struct StarRecTree *tree, int count, int *phones) __asm__("FUN_08104216");
-char *StarRecNet_GetRuleName(struct StarRecNet *net, int rule) __asm__("FUN_0810430a");
+const char *StarRecNet_GetRuleName(struct StarRecNet *net, int rule) __asm__("FUN_0810430a");
 
 #endif

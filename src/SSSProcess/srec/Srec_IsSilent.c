@@ -3,15 +3,14 @@
 
 int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
 int bitarray_tst(struct bitarray *bits, unsigned int index);
-int Decoder_HasArc(struct SrecModels *models, int from, int to) __asm__("FUN_0810dbc8");
 int Srec_IsSilent(struct SrecPhon *phon) __asm__("FUN_080c73c8");
 
 int Srec_IsSilent(struct SrecPhon *phon)
 {
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecModels *models = phon->models;
-    unsigned char *classes = lexicon->classes;
-    struct SrecModel *model = models->models;
+    struct StarRecNet *net = phon->net;
+    struct Decoder *decoder = phon->decoder;
+    unsigned char *classes = net->states;
+    struct DecoderWord *model = decoder->words;
     int nstates = phon->nstates;
     int pos;
     int phone;
@@ -22,7 +21,7 @@ int Srec_IsSilent(struct SrecPhon *phon)
     struct SrecTrace *trace = &phon->trace;
     struct SrecFrames *frames = &phon->frames;
     struct SrecNodeSet *sets = phon->buffer->sets;
-    struct SrecNode *nodes = lexicon->net->nodes;
+    struct StarRecCand *nodes = net->tree->cands;
     int next;
     int node;
     struct bitarray *bits;
@@ -70,14 +69,14 @@ int Srec_IsSilent(struct SrecPhon *phon)
                     next = nodes[next].next;
                     id = model[phone].id;
                     class = next >= 0 ? classes[id] : 4;
-                    if (Decoder_HasArc(models, phone, 0))
+                    if (Decoder_HasArc(decoder, phone, 0))
                         return 1;
                 }
             }
         } else {
             if (link > 1)
                 phone = nodes[link - 2].phone;
-            if (Decoder_HasArc(models, phone, 0))
+            if (Decoder_HasArc(decoder, phone, 0))
                 return 1;
         }
     }

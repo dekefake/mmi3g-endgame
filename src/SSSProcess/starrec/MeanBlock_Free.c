@@ -1,13 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-void MemBlock_FreePair(struct MemBlock **handle, void **extra)
+void MeanBlock_Free(struct MeanBlock **handle, int **extra)
 {
-    struct MemBlock *block = *handle;
+    struct MeanBlock *block = *handle;
 
     if (block != 0) {
-        SIG_FREE(block->f16);
-        SIG_FREE(block->f24);
+        SIG_FREE(block->means);
+        SIG_FREE(block->old);
         SIG_FREE(*handle);
     }
     if (extra != 0)

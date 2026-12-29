@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "segment.h"
 
-void seg_ProcessFrame(struct SegFrame *frame, struct Segmenter *seg) __asm__("FUN_080b2a00");
-
-void seg_ProcessFrame(struct SegFrame *frame, struct Segmenter *seg)
+void seg_ItemEvaluate(struct SegFrame *frame, struct Segmenter *seg)
 {
     struct SegFrame *current;
     int i;

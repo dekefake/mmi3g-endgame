@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-void NoiseModel_Free(struct NoiseModel **handle, void **extra)
+void NoiseModel_Free(struct NoiseModel **handle, int **extra)
 {
     struct NoiseModel *model = handle != 0 ? *handle : 0;
 

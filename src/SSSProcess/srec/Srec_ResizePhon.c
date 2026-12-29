@@ -82,7 +82,7 @@ int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576)
         Srec_FreePhon(&phon);
         return 0xc510;
     }
-    StarRec_PAL_memset(phon->history.f36, 0, (phon->lexicon->tree->nodes[1].arcs + 1) * sizeof(int));
+    StarRec_PAL_memset(phon->history.f36, 0, (phon->net->search->nodes[1].arcs + 1) * sizeof(int));
     if (nstates != old) {
         phon->nstates = 0;
         lists = (struct SrecTrace *)&phon->history;

@@ -1,19 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "confnet.h"
+
 #define MAX_HIDDEN 10
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define ROUND_DIV(a, b) ((a) >= 0 ? ((a) + (b) / 2) / (b) : ((a) - (b) / 2) / (b))
 #define ROUND_SHIFT(a, n) (((a) >= 0 ? (a) + (1 << ((n) - 1)) : (a) - (1 << ((n) - 1))) / (1 << (n)))
 
-struct ConfNet {
-    int count;
-    int *weights;
-};
-
-int ConfNet_Sigmoid(int x) __asm__("FUN_0810c9e0");
-int Confidence_Compute(struct ConfNet *net, int *values, int frames) __asm__("FUN_0810caa0");
-
-int Confidence_Compute(struct ConfNet *net, int *values, int frames)
+int ConfNet_Compute(struct ConfNet *net, struct ConfValues *values, int frames)
 {
     int hidden[MAX_HIDDEN];
     int score;
@@ -31,17 +25,17 @@ int Confidence_Compute(struct ConfNet *net, int *values, int frames)
     for (i = 0; i < MAX_HIDDEN; i++)
         hidden[i] = 0;
     scale = scales;
-    score = MIN(*scale * values[0], frames - 1);
+    score = MIN(*scale * values->hits, frames - 1);
     scale++;
-    delta = MIN(*scale * 137, values[1]);
+    delta = MIN(*scale * 137, values->average);
     scale++;
-    length = MIN(*scale, values[2]);
+    length = MIN(*scale, values->length);
     scale++;
     limit = *scale * 137;
-    if (-limit >= MIN(limit, values[3]))
+    if (-limit >= MIN(limit, values->offset))
         diff = -limit;
     else
-        diff = MIN(limit, values[3]);
+        diff = MIN(limit, values->offset);
     for (i = 0; i < net->count; i++) {
         scale = scales;
         sum = *weight++;

@@ -7,7 +7,7 @@ const char **Srec_GetLanguage(struct Srec *srec) __asm__("FUN_080bf79c");
 
 const char **Srec_GetLanguage(struct Srec *srec)
 {
-    const char **name = (const char **)srec->f1180;
+    const char **name = (const char **)srec->strings;
     unsigned int language;
 
     *name = 0;
