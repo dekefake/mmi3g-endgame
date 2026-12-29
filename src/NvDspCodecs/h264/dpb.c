@@ -1,5 +1,8 @@
 #include "h264_dpb.h"
 #include "h264_error.h"
+#ifndef H264_MAIN
+#include "h264_conceal.h"
+#endif
 
 int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
 {
@@ -90,12 +93,12 @@ void H264(sliding_window)(DpbManager *manager, BufferPool *pool, unsigned frame_
     int i;
     BufferStatus status;
     unsigned char num_gaps = manager->num_gaps;
-    unsigned char release = 1;
+    int release = 1;
 
     if (manager->num_st_ref_bufs + manager->num_lt_ref_bufs + num_gaps == num_ref_frames) {
         unsigned char expired = 1;
 
-        if (!(manager->num_st_ref_bufs || num_gaps))
+        if (!manager->num_st_ref_bufs && !num_gaps)
             H264(error)(ERROR_DPB_MANAGER, manager->decoder);
         node = manager->st_head;
         if (manager->num_st_ref_bufs > 1) {
@@ -591,3 +594,297 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
         H264(insert_lt_node)(manager, node, lt_idx, field);
     }
 }
+
+#ifndef H264_MAIN
+int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames,
+                         int frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
+                         unsigned char buf_id, unsigned char field)
+{
+    DpbInfo *node;
+    int i;
+    BufferStatus status;
+    unsigned char num_gaps = manager->num_gaps;
+    unsigned char inserted = 0;
+    int release = 1;
+
+    if (!marking->adaptive) {
+        if (manager->num_st_ref_bufs + manager->num_lt_ref_bufs + num_gaps == num_ref_frames) {
+            unsigned char expired = 1;
+
+            if (!manager->num_st_ref_bufs && !num_gaps)
+                H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+            node = manager->st_head;
+            if (manager->num_st_ref_bufs > 1) {
+                if (node->frame_num == frame_num)
+                    expired = 0;
+                for (i = 1; i < manager->num_st_ref_bufs - 1; i++) {
+                    if (node == NULL)
+                        H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+                    if (node->frame_num == frame_num)
+                        expired = 0;
+                    node = node->prev_short;
+                }
+                if (node->prev_short->prev_short != NULL)
+                    H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+                if (expired) {
+                    if (num_gaps)
+                        release = H264(delete_gap_frm_sliding)(manager, node->prev_short->frame_num);
+                    if (release) {
+                        manager->num_st_ref_bufs--;
+                        node->prev_short->used_as_ref = UNUSED_FOR_REF;
+                        node->prev_short->top.reference_info = UNUSED_FOR_REF;
+                        node->prev_short->bottom.reference_info = UNUSED_FOR_REF;
+                        pool->state->params->in->buf_id = node->prev_short->buf_id;
+                        pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+                        node->prev_short->picture = NULL;
+                        node->prev_short = NULL;
+                    }
+                }
+            } else if (manager->num_st_ref_bufs) {
+                release = H264(delete_gap_frm_sliding)(manager, node->frame_num);
+                if (node->frame_num != frame_num && release) {
+                    manager->num_st_ref_bufs--;
+                    node->used_as_ref = UNUSED_FOR_REF;
+                    node->top.reference_info = UNUSED_FOR_REF;
+                    node->bottom.reference_info = UNUSED_FOR_REF;
+                    pool->state->params->in->buf_id = node->buf_id;
+                    pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+                    node->picture = NULL;
+                }
+            } else {
+                release = H264(delete_gap_frm_sliding)(manager, INVALID_FRAME_NUM);
+                if (release)
+                    H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+            }
+        }
+    } else {
+        for (i = 0; i < marking->count; i++) {
+            int pic_num;
+            MmcoCommand *command = &marking->commands[i];
+
+            switch (command->operation) {
+            case 1:
+                pic_num = frame_num;
+                if (field)
+                    pic_num = 2 * pic_num + 1;
+                pic_num = pic_num - command->difference_of_pic_nums - 1;
+                if (manager->num_st_ref_bufs)
+                    H264(delete_st_node_or_make_lt)(manager, pool, pic_num, NO_LONG_TERM_INDEX, field);
+                else
+                    H264(delete_gap_frm_mmco)(manager, pic_num);
+                break;
+            case 2:
+                if (H264(delete_lt_node)(manager, pool, command->long_term_idx, field, NULL))
+                    H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+                break;
+            case 3:
+                if (manager->num_st_ref_bufs) {
+                    pic_num = frame_num;
+                if (field)
+                    pic_num = 2 * pic_num + 1;
+                pic_num = pic_num - command->difference_of_pic_nums - 1;
+                    H264(delete_st_node_or_make_lt)(manager, pool, pic_num, command->long_term_idx, field);
+                }
+                break;
+            case 4: {
+                int num_lt = manager->num_lt_ref_bufs;
+                unsigned max_idx = command->max_long_term_idx;
+                unsigned old_max = manager->max_long_term_idx_plus1;
+
+                if (num_lt != 0 && max_idx < old_max) {
+                    DpbInfo *previous = manager->lt_head;
+                    DpbInfo *next = previous->prev_long;
+                    int kept;
+                    int count;
+
+                    if (previous->lt_idx < max_idx) {
+                        kept = 1;
+                        for (count = num_lt; count > 1; count--) {
+                            if (next->lt_idx >= max_idx)
+                                break;
+                            previous = next;
+                            next = next->prev_long;
+                            kept++;
+                        }
+                        previous->prev_long = NULL;
+                    } else {
+                        kept = 0;
+                        manager->lt_head = NULL;
+                    }
+                    if (kept < (int)num_lt) {
+                        manager->num_lt_ref_bufs = kept;
+                        if (kept == 0)
+                            next = previous;
+                        for (count = num_lt - kept; count; count--) {
+                            next->picture = NULL;
+                            next->lt_idx = NO_LONG_TERM_INDEX;
+                            next->used_as_ref = UNUSED_FOR_REF;
+                            next->top.reference_info = UNUSED_FOR_REF;
+                            next->bottom.reference_info = UNUSED_FOR_REF;
+                            pool->state->params->in->buf_id = next->buf_id;
+                            pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+                            previous = next;
+                            next = next->prev_long;
+                            previous->prev_long = NULL;
+                        }
+                    }
+                }
+                manager->max_long_term_idx_plus1 = max_idx;
+                break;
+            }
+            case 6: {
+                int long_term_idx = command->long_term_idx;
+
+                H264(sliding_window)(manager, pool, frame_num, num_ref_frames);
+                H264(insert_st_node)(manager, picture, buf_id, frame_num);
+                H264(delete_st_node_or_make_lt)(manager, pool, frame_num, long_term_idx, field);
+                inserted = 1;
+                break;
+            }
+            }
+            if (command->operation == 5 || command->operation == 8) {
+                H264(reset_ref_bufs)(manager, pool);
+                frame_num = 0;
+            }
+        }
+    }
+    if (!inserted) {
+        H264(sliding_window)(manager, pool, frame_num, num_ref_frames);
+        H264(insert_st_node)(manager, picture, buf_id, frame_num);
+    }
+    return 0;
+}
+
+int fn_809220bc(int unused, unsigned value, int second, int third, int *out)
+{
+    out[0] = 0;
+    out[1] = (unsigned short)value;
+    out[2] = second;
+    out[3] = third;
+    return 0;
+}
+
+#define SET_RECORD(n, bytes) (records[n].size = (bytes), records[n].alignment = 4, records[n].space = 2, records[n].attributes = 0)
+#define ALIGN(p) ((p) += ((int)(p) & 3) ? 4 - ((int)(p) & 3) : 0)
+#define PLACE(field, bytes) (field = ALIGN(base), base += (bytes))
+
+int h264bp_layout_conceal_buffers(MemoryRecord *records, unsigned char *base, ConcealBuffers *buffers, int mode)
+{
+    ConcealWork *work = &buffers->work;
+    int total = 0;
+
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(37, 2048);
+        SET_RECORD(40, 2048);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(buffers->luma[0], 2048);
+        PLACE(buffers->luma[1], 2048);
+    }
+    total += 4096;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(38, 512);
+        SET_RECORD(41, 512);
+        SET_RECORD(39, 512);
+        SET_RECORD(42, 512);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->cb[0], 512);
+        PLACE(work->cb[1], 512);
+        PLACE(work->cr[0], 512);
+        PLACE(work->cr[1], 512);
+    }
+    total += 2048;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(47, 3072);
+        SET_RECORD(48, 3072);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->unknown_40[0], 3072);
+        PLACE(work->unknown_40[1], 3072);
+    }
+    total += 6144;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(49, 576);
+        SET_RECORD(50, 576);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->unknown_38[0], 576);
+        PLACE(work->unknown_38[1], 576);
+    }
+    total += 1152;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(51, 384);
+        SET_RECORD(52, 384);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->unknown_30[0], 384);
+        PLACE(work->unknown_30[1], 384);
+    }
+    total += 768;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(43, 8192);
+        SET_RECORD(44, 8192);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->unknown_20[0], 8192);
+        PLACE(work->unknown_20[1], 8192);
+    }
+    total += 16384;
+    if (mode == CONCEAL_GET_SIZES) {
+        SET_RECORD(45, 512);
+        SET_RECORD(46, 512);
+    } else if (mode == CONCEAL_ASSIGN) {
+        PLACE(work->unknown_28[0], 512);
+        ALIGN(base);
+        work->unknown_28[1] = base;
+    }
+    total += 1024;
+    return total;
+}
+
+int h264bp_conceal_records(MemoryRecord *records, unsigned used)
+{
+    unsigned total;
+
+    records[CONCEAL_RECORD].size = 76;
+    records[CONCEAL_RECORD].alignment = 128;
+    records[CONCEAL_RECORD].space = 17;
+    records[CONCEAL_RECORD].attributes = 1;
+    total = h264bp_layout_conceal_buffers(NULL, NULL, NULL, 0);
+    return used < total ? total - used : 0;
+}
+
+void h264bp_conceal_picture(H264Decoder *decoder)
+{
+    IDMA2_Params params;
+
+    if (NULL != decoder->ref_lists[0]) {
+        PictureBuffer *reference = decoder->ref_lists[0][0];
+        BlockMotion *motion = decoder->current.motion;
+        void *unknown_218 = decoder->unknown_218;
+        int *frame_luma_counts = decoder->frame_luma_counts;
+        const unsigned short *slice_map = decoder->slice_map;
+        unsigned char num_references = decoder->slice->num_ref_idx_active[0];
+
+        decoder->conceal->work.start_dma = decoder->start_dma;
+        params.elemType = 2;
+        params.xType = 2;
+        params.dstFrameIndex = 0;
+        params.dstElementIndex = 0;
+        params.srcElementIndex = 0;
+        params.srcFrameIndex = 0;
+        decoder_dma_configure(decoder->dma[5], &params);
+        decoder_dma_configure(decoder->dma[6], &params);
+        h264bp_conceal_frame(decoder->pic_width, decoder->pic_height, slice_map, &decoder->current, motion, unknown_218,
+                             frame_luma_counts, reference, num_references, decoder);
+        params.xType = 0;
+        decoder_dma_configure(decoder->dma[5], &params);
+        decoder_dma_configure(decoder->dma[6], &params);
+        fn_807d9a00(decoder->dma[5], 1);
+        fn_807d9a20(decoder->dma[5], 0);
+        fn_807d9a00(decoder->dma[6], 1);
+        fn_807d9a20(decoder->dma[6], 0);
+    }
+}
+
+int h264bp_init_conceal_buffers(MemoryRecord *records, H264Decoder *decoder)
+{
+    decoder->conceal = records[CONCEAL_RECORD].base;
+    return h264bp_layout_conceal_buffers(NULL, records[23].base, decoder->conceal, CONCEAL_ASSIGN);
+}
+#endif

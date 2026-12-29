@@ -51,7 +51,8 @@ typedef struct {
     unsigned short chroma_offset;
     unsigned char unknown_20;
     unsigned char marking;
-    unsigned char unknown_22[6];
+    unsigned char unknown_22[2];
+    struct BlockMotion *motion;
     int poc;
     unsigned char unknown_2c[4];
     int frame_num;
@@ -145,6 +146,7 @@ struct MacroblockInfo;
 struct BlockMotion;
 struct DeblockInfo;
 struct CodecTables;
+struct ConcealBuffers;
 struct PictureBuffer;
 
 #ifdef H264_MAIN
@@ -196,9 +198,10 @@ struct H264Decoder {
     unsigned short *slice_map;
     unsigned char unknown_78[4];
     short coefficient_count;
-    unsigned char unknown_7e[6];
+    unsigned char unknown_7e[2];
+    unsigned char *coefficient_bytes;
     int coefficient_position;
-    unsigned char unknown_88[12];
+    unsigned char *row_planes[3];
     short *coefficients;
     unsigned char unknown_98[4];
     int unknown_9c;
@@ -223,11 +226,12 @@ struct H264Decoder {
     int poc_offset;
     int max_poc;
     struct DeblockInfo *deblock_infos;
-    unsigned char unknown_210[12];
+    unsigned char unknown_210[8];
+    void *unknown_218;
     int *frame_luma_counts;
     struct BufferPool *buffers;
     FrameState *frame;
-    unsigned char unknown_228[76];
+    FrameState current;
     unsigned short slice_number;
     unsigned char unknown_276;
     unsigned char buf_id;
@@ -240,7 +244,11 @@ struct H264Decoder {
     struct DpbManager *dpb;
     struct RefPicMarking *marking;
     struct MacroblockInfo *mb_infos;
-    unsigned char unknown_2a8[72];
+    unsigned char unknown_2a8[40];
+    unsigned char *mb_luma;
+    unsigned char *mb_cb;
+    unsigned char *mb_cr;
+    unsigned char unknown_2dc[20];
     struct BlockMotion *batch_motion;
     void *intra_modes[2];
     unsigned char unknown_2fc[100];
@@ -268,7 +276,9 @@ struct H264Decoder {
     unsigned char picture_started;
     unsigned char unknown_421[3];
     SequenceFormat format;
-    unsigned char unknown_434[12];
+    unsigned char **pcm_samples;
+    unsigned char pcm_index;
+    unsigned char unknown_439[7];
     unsigned char *decoded_mbs;
     unsigned short mb_count;
     unsigned char unknown_446[10];
@@ -281,7 +291,9 @@ struct H264Decoder {
     unsigned char unknown_475;
     short first_mb_x;
     short first_mb_y;
-    unsigned char unknown_47a[18];
+    unsigned short mb_luma_stride;
+    unsigned short mb_chroma_stride;
+    unsigned char unknown_47e[14];
     int (*next_mb)(H264Decoder *decoder, unsigned short mb_addr, struct MacroblockInfo *mb, int first);
     const unsigned char *slice_group_map;
     NalBuffer *nal;
@@ -302,7 +314,8 @@ struct H264Decoder {
     unsigned char mid_frame;
     unsigned char unknown_547[21];
     int frame_type;
-    unsigned char unknown_560[12];
+    unsigned char unknown_560[8];
+    struct ConcealBuffers *conceal;
     DisplayState display;
     int output_format;
     int frame_rate;
