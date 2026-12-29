@@ -33,6 +33,15 @@ split src/MMI3GApplication/nav/dbmBlockPlace.cc
 split src/MMI3GApplication/nav/CRussianNumber_reset.cc
 split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
+split src/MMI3GApplication/audio/AMBase_deletingDtor.cc
+split src/MMI3GApplication/video/CVideoManagementDevCtrlConfig_deletingDtor.cc
+split src/MMI3GApplication/waveplayer/CGWavePlayerTimer_deletingDtor.cc
+split src/MMI3GApplication/mme/CDiagDVDTestExecuteJob_deletingDtor.cc
+split src/MMI3GApplication/mme/CPMMEMediaRecorderCINH_deletingDtor.cc
+split src/MMI3GApplication/mme/CPMMEPlayerWorker_deletingDtor.cc
+split src/MMI3GApplication/bt/CBthsConverter_deletingDtor.cc
+split src/MMI3GApplication/bt/CPhonePart4_deletingDtor.cc
+split src/MMI3GApplication/telephony/CSGTelephonyClientBase_deletingDtor.cc
 split src/MMI3GApplication/dtcp/CGGenLogDevCtrl_dtor.cc
 split src/MMI3GApplication/bt/CPBluetoothFactory_ctor.cc
 split src/MMI3GApplication/swdl/CSwdlTimerProcess_dtor.cc
