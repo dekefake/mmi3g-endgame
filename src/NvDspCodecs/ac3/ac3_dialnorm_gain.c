@@ -14,7 +14,7 @@ void ac3_dialnorm_gain(int compression, int dialnorm, Ac3Headroom *state, Ac3Gai
         if (m != 0x7fffffff)
             mantissa = _sadd(_mpyhir(m, mantissa), _mpyhslu(mantissa, m) >> 15);
     }
-    mantissa = _mpylir(output->unknown_48, mantissa) * 2;
+    mantissa = _mpylir(output->scale, mantissa) * 2;
     shift = clamped_norm(mantissa, 32);
     mantissa <<= shift;
     exponent -= shift;

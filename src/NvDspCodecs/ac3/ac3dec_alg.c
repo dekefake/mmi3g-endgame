@@ -1,4 +1,4 @@
-#include "ac3_xdm.h"
+#include "ac3_decode.h"
 
 enum { IALG_DARAM0 };
 enum { IALG_SCRATCH, IALG_PERSIST, IALG_WRITEONCE };
@@ -16,7 +16,6 @@ extern void ac3_state_reset(Ac3State *state, Ac3Tables *tables);
 extern Ac3Message ac3_find_sync(Ac3Message message);
 extern Ac3Message ac3_parse_header(Ac3Message message, Ac3State *state);
 extern Ac3Message ac3_check_crc(Ac3Message message, Ac3State *state);
-extern Ac3Message ac3dec_decode_frame(Ac3State *state, void *coefficients, Ac3Config *config);
 
 char *ac3dec_version(void *handle, char *text)
 {
@@ -53,23 +52,23 @@ int ac3dec_alg_init(void *handle, const IALG_MemRec *records, void *parent, cons
     ac3_tables_init(decoder->tables);
     ac3_state_reset(decoder->state, decoder->tables);
     decoder->config.size = ac3dec_default_params.config.size;
-    decoder->config.unknown_4 = ac3dec_default_params.config.unknown_4;
-    decoder->config.unknown_8 = ac3dec_default_params.config.unknown_8;
+    decoder->config.input = ac3dec_default_params.config.input;
+    decoder->config.input_bit = ac3dec_default_params.config.input_bit;
     decoder->config.unknown_a = ac3dec_default_params.config.unknown_a;
     decoder->config.unknown_c = ac3dec_default_params.config.unknown_c;
-    decoder->config.unknown_10 = ac3dec_default_params.config.unknown_10;
-    decoder->config.unknown_14 = ac3dec_default_params.config.unknown_14;
-    decoder->config.unknown_10 = ac3dec_default_params.config.unknown_10;
-    decoder->config.unknown_14 = ac3dec_default_params.config.unknown_14;
+    decoder->config.samples = ac3dec_default_params.config.samples;
+    decoder->config.strides = ac3dec_default_params.config.strides;
+    decoder->config.samples = ac3dec_default_params.config.samples;
+    decoder->config.strides = ac3dec_default_params.config.strides;
     decoder->config.unknown_18 = ac3dec_default_params.config.unknown_18;
-    decoder->config.unknown_1c = ac3dec_default_params.config.unknown_1c;
-    decoder->config.unknown_1e = ac3dec_default_params.config.unknown_1e;
+    decoder->config.flags = ac3dec_default_params.config.flags;
+    decoder->config.block = ac3dec_default_params.config.block;
     decoder->config.unknown_20 = ac3dec_default_params.config.unknown_20;
     decoder->config.unknown_28 = ac3dec_default_params.config.unknown_28;
     decoder->config.unknown_30 = ac3dec_default_params.config.unknown_30;
-    decoder->config.unknown_38 = ac3dec_default_params.config.unknown_38;
+    decoder->config.max_repeats = ac3dec_default_params.config.max_repeats;
     decoder->config.unknown_3c = ac3dec_default_params.config.unknown_3c;
-    decoder->config.unknown_40 = ac3dec_default_params.config.unknown_40;
+    decoder->config.downmix_coefficients = ac3dec_default_params.config.downmix_coefficients;
     decoder->config.output_24_bits = ac3dec_default_params.config.output_24_bits;
     return IALG_EOK;
 }
@@ -155,42 +154,42 @@ int ac3dec_codec_control(void *handle, int command, Ac3DynamicParams *params, Ac
         break;
     case XDM_SETPARAMS:
         decoder->config.size = params->info.config->size;
-        decoder->config.unknown_4 = params->info.config->unknown_4;
-        decoder->config.unknown_8 = params->info.config->unknown_8;
+        decoder->config.input = params->info.config->input;
+        decoder->config.input_bit = params->info.config->input_bit;
         decoder->config.unknown_a = params->info.config->unknown_a;
         decoder->config.unknown_c = params->info.config->unknown_c;
-        decoder->config.unknown_10 = params->info.config->unknown_10;
-        decoder->config.unknown_14 = params->info.config->unknown_14;
+        decoder->config.samples = params->info.config->samples;
+        decoder->config.strides = params->info.config->strides;
         decoder->config.unknown_18 = params->info.config->unknown_18;
-        decoder->config.unknown_1c = params->info.config->unknown_1c;
-        decoder->config.unknown_1e = params->info.config->unknown_1e;
+        decoder->config.flags = params->info.config->flags;
+        decoder->config.block = params->info.config->block;
         decoder->config.unknown_20 = params->info.config->unknown_20;
         decoder->config.unknown_28 = params->info.config->unknown_28;
         decoder->config.unknown_30 = params->info.config->unknown_30;
-        decoder->config.unknown_38 = params->info.config->unknown_38;
+        decoder->config.max_repeats = params->info.config->max_repeats;
         decoder->config.unknown_3c = params->info.config->unknown_3c;
-        decoder->config.unknown_40 = params->info.config->unknown_40;
+        decoder->config.downmix_coefficients = params->info.config->downmix_coefficients;
         decoder->config.output_24_bits = params->info.config->output_24_bits;
         decoder->stream_id = status->stream_id;
         result = IALG_EOK;
         break;
     case XDM_GETPARAMS:
         info->config->size = decoder->config.size;
-        info->config->unknown_4 = decoder->config.unknown_4;
-        info->config->unknown_8 = decoder->config.unknown_8;
+        info->config->input = decoder->config.input;
+        info->config->input_bit = decoder->config.input_bit;
         info->config->unknown_a = decoder->config.unknown_a;
         info->config->unknown_c = decoder->config.unknown_c;
-        info->config->unknown_10 = decoder->config.unknown_10;
-        info->config->unknown_14 = decoder->config.unknown_14;
+        info->config->samples = decoder->config.samples;
+        info->config->strides = decoder->config.strides;
         info->config->unknown_18 = decoder->config.unknown_18;
-        info->config->unknown_1c = decoder->config.unknown_1c;
-        info->config->unknown_1e = decoder->config.unknown_1e;
+        info->config->flags = decoder->config.flags;
+        info->config->block = decoder->config.block;
         info->config->unknown_20 = decoder->config.unknown_20;
         info->config->unknown_28 = decoder->config.unknown_28;
         info->config->unknown_30 = decoder->config.unknown_30;
-        info->config->unknown_38 = decoder->config.unknown_38;
+        info->config->max_repeats = decoder->config.max_repeats;
         info->config->unknown_3c = decoder->config.unknown_3c;
-        info->config->unknown_40 = decoder->config.unknown_40;
+        info->config->downmix_coefficients = decoder->config.downmix_coefficients;
         info->config->output_24_bits = decoder->config.output_24_bits;
         result = IALG_EOK;
         break;
@@ -200,19 +199,19 @@ int ac3dec_codec_control(void *handle, int command, Ac3DynamicParams *params, Ac
         break;
     case XDM_SETDEFAULT:
         decoder->config.size = ac3dec_default_params.config.size;
-        decoder->config.unknown_8 = ac3dec_default_params.config.unknown_8;
+        decoder->config.input_bit = ac3dec_default_params.config.input_bit;
         decoder->config.unknown_a = ac3dec_default_params.config.unknown_a;
         decoder->config.unknown_c = ac3dec_default_params.config.unknown_c;
-        decoder->config.unknown_10 = ac3dec_default_params.config.unknown_10;
-        decoder->config.unknown_14 = ac3dec_default_params.config.unknown_14;
-        decoder->config.unknown_14 = ac3dec_default_params.config.unknown_14;
+        decoder->config.samples = ac3dec_default_params.config.samples;
+        decoder->config.strides = ac3dec_default_params.config.strides;
+        decoder->config.strides = ac3dec_default_params.config.strides;
         decoder->config.unknown_18 = ac3dec_default_params.config.unknown_18;
-        decoder->config.unknown_1c = ac3dec_default_params.config.unknown_1c;
-        decoder->config.unknown_1e = ac3dec_default_params.config.unknown_1e;
+        decoder->config.flags = ac3dec_default_params.config.flags;
+        decoder->config.block = ac3dec_default_params.config.block;
         decoder->config.unknown_20 = ac3dec_default_params.config.unknown_20;
         decoder->config.unknown_28 = ac3dec_default_params.config.unknown_28;
         decoder->config.unknown_30 = ac3dec_default_params.config.unknown_30;
-        decoder->config.unknown_38 = ac3dec_default_params.config.unknown_38;
+        decoder->config.max_repeats = ac3dec_default_params.config.max_repeats;
         decoder->config.output_24_bits = ac3dec_default_params.config.output_24_bits;
     case XDM_FLUSH:
         result = IALG_EOK;
@@ -277,7 +276,7 @@ int ac3dec_codec_process(void *handle, void *in, void *out, Ac3InArgs *in_args, 
     if (decoder->started == 0)
         decoder->started = 1;
     stream->id = decoder->stream_id;
-    message = ac3dec_decode_frame(decoder->state, decoder->coefficients, &decoder->config);
+    message = ac3dec_decode_frame(decoder->state, decoder->coefficients, decoder->config);
     out_args->extended_error = message.status;
     frame->status = message.status;
     out_args->bytes_consumed = in_args->num_bytes;

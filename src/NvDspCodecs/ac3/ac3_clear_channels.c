@@ -1,6 +1,6 @@
-#include "ac3_xdm.h"
+#include "ac3_decode.h"
 
-void ac3_clear_channels(const short *present, int *samples[6])
+void ac3_clear_channels(const short *present, int *samples[6], short count)
 {
     int channel, i;
 

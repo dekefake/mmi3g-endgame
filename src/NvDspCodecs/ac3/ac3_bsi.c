@@ -117,20 +117,21 @@ void ac3_read_bsi(Ac3State *state)
     Ac3DeltaState *delta = &state->unknown_300;
     Ac3Counters *counters = &state->unknown_490;
     double *cleared = (double *)delta->unknown_8;
+    const Ac3Config *config = (const Ac3Config *)state->config;
     const short *input;
     short bsid = bsi->bsid;
     short nchans;
     int i;
 
-    if (block->unknown_0 == 0) {
-        input = state->input;
+    if (block->number == 0) {
+        input = config->input;
         stream->start = input;
         stream->next = input;
-        stream->bit = state->input_bit;
+        stream->bit = config->input_bit;
         stream->word = *input;
         ac3_parse_bsi(stream, bsi, &state->sync, xbsi, block, state->tables);
-        state->unknown_7e = 0;
-        state->unknown_82 = 0;
+        state->gain.unknown_16 = 0;
+        state->gain.unknown_1a = 0;
         delta->unknown_2 = 7;
         delta->unknown_6 = 0;
         for (i = 0; i < 4; i++)

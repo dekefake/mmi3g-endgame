@@ -1526,6 +1526,7 @@
 809d6120 c_int00
 809d61e0 MEM_init
 809d62a0 TSK_init
+809d6360 ac3_start_block
 809d6920 ac3dec_decode_frame
 809d7420 var_809d7420
 809d7e40 ac3_parse_header

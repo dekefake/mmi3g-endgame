@@ -90,21 +90,21 @@ typedef struct {
 
 typedef struct {
     short size;
-    int unknown_4;
-    short unknown_8;
+    const short *input;
+    short input_bit;
     short unknown_a;
     short unknown_c;
-    int unknown_10;
-    int unknown_14;
-    int unknown_18;
-    short unknown_1c;
-    short unknown_1e;
+    int **samples;
+    short *strides;
+    short *unknown_18;
+    short flags;
+    short block;
     double unknown_20;
     double unknown_28;
     double unknown_30;
-    short unknown_38;
+    short max_repeats;
     int unknown_3c;
-    int unknown_40;
+    const double *downmix_coefficients;
     short unknown_44;
     short output_24_bits;
 } Ac3Config;
@@ -114,7 +114,11 @@ typedef struct {
 } Ac3Stream;
 
 typedef struct {
-    char unknown_0[36];
+    char unknown_0[22];
+    short unknown_16;
+    short unknown_18;
+    short unknown_1a;
+    char unknown_1c[8];
     short exponent;
     int mantissa;
 } Ac3Gain;
@@ -152,12 +156,12 @@ typedef struct {
 } Ac3CouplingCoordinates;
 
 typedef struct {
-    short unknown_0;
+    short number;
     short unknown_2[2];
-    short unknown_6;
+    short repeats;
     short unknown_8;
     short karaoke;
-    short unknown_c[12];
+    int downmix_coefficients[6];
     short unknown_24;
     short unknown_26[6];
     short dialnorm[6];
@@ -165,15 +169,22 @@ typedef struct {
 
 typedef struct {
     short downmix;
-    short unknown_2[2];
-    short unknown_6;
-    short unknown_8;
-    short unknown_a[26];
+    short lfe;
+    short channels;
+    short previous_downmix;
+    short previous_channels;
+    int *samples[6];
+    short strides[6];
+    short unknown_30[6];
+    short unknown_3c;
     short unknown_3e;
     short unknown_40;
     short preferred_downmix;
-    short unknown_44[2];
-    short unknown_48;
+    unsigned short unknown_44;
+    unsigned short unknown_46;
+    short scale;
+    int unknown_4c;
+    short output_24_bits;
 } Ac3OutputMode;
 
 typedef struct {
@@ -280,27 +291,27 @@ typedef struct {
     Ac3SyncInfo sync;
     Ac3Bsi bsi;
     Ac3ExtendedBsi xbsi;
-    char unknown_68[22];
-    short unknown_7e;
-    short unknown_80;
-    short unknown_82;
-    char unknown_84[636];
+    Ac3Gain gain;
+    char unknown_94[620];
     Ac3DeltaState unknown_300;
     char unknown_32a[358];
     Ac3Counters unknown_490;
     char unknown_4cc[244];
     Ac3Bitstream bitstream;
-    char unknown_5d0[256];
+    char unknown_5d0[100];
+    char unknown_634[144];
+    short present[6];
     Ac3BlockState block;
-    char unknown_70e[114];
+    char unknown_710[112];
     Ac3OutputMode output;
-    char unknown_7ca[3090];
-    const short *input;
-    short input_bit;
-    char unknown_13e2[62];
+    char unknown_7d4[3068];
+    const Ac3Config *source_config;
+    int unknown_13d4;
+    int config[18];
     Ac3Header header;
     Ac3Stream stream;
-    int unknown_1438[770];
+    short unknown_1436[5];
+    int overlap[6][128];
     void *coefficients;
     short error;
     Ac3Tables *tables;
