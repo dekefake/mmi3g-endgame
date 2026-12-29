@@ -77,6 +77,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `mvk .S`/`mvkh` loads a symbol's address, `mvk .L 0`/`mvkh` a plain constant.
 - Consecutive `.cinit` records in address order show which functions share a file.
 - `if (0)` and an empty extra `case` leave code. A `switch` of 5 or more cases is a binary search.
+- An `if` with an empty body emits nothing but changes registers, also far away; in the original these were probably debug checks compiled out.
+  When a few registers are left, search sets of them. The conditions in our sources are guesses.
+- A statement without effect after another one (`continue;`, `(void)0;`) gives a real `nop 1`.
 - Two small tables next to each other without 8-byte alignment were one struct.
 
 ### Optimized files
@@ -114,16 +117,12 @@ Words that differ of the function's length, best draft:
 
 | Functions | Differs |
 |---|---|
-| `video_port_channel_create`, `video_port_channel_delete` | 49 of 360, 56 of 186; `video_port_exchange_frame` and `video_port_first_line` match once the whole file does |
-| `codec_fetch_bitstream`, `video_decoder_task` | 29 of 519, 31 of 1013 |
-| `testenc_task`, `testenc_read_file` | 6 of 385, 3 of 30 |
-| `dtcp_task`, `most_unpack_frames` | about 76 of 1493; not close. `dtcp_handle_message`, `dtcp_send_event` wait for the whole file |
-| `wmadec_process`, `wmaprodec_process` | 29 of 436, about 28 |
-| `dtsadec_process`, `sbcenc_process`, `mp3enc_process` | not close; `dtsadec_setup` waits for the whole file |
-| `ac3dec_setup`, `ac3dec_process` | not tried; `ac3dec_create`, `_delete`, `_init` wait for the whole file |
-| `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
+| `dtcp_task`, `monitor_task`, `wmaprodec_process` | 2 of 1491 (`b4` for `b5` in case 4004), about 9 (registers in case 27 and in the second `transfer_scheduler_channel_create` call), about 6 (first product of `output_bytes`). 400, 4000 and 5000 sets of empty `if`s tried |
+| `most_unpack_frames` | compare with `-o3 --symdebug:none`: only that inlines `most_stereo_byte` and `most_surround_byte`; `a4` and `a5` swapped in the two 512-sample loops. The file stays `-o2`, which its other functions need: `-o3` orders and pads them differently |
+| `ac3dec_setup`, `ac3dec_process` | not close: the stack layout of `ac3dec_setup` agrees, 6000 statement orders tried; `ac3dec_process` is a first draft of 830 instructions for 818 |
+| `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. 690 statement orders tried |
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
-| `src_linear_process`, `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft |
+| `src_linear_process`, `src_process` | not close; the image loads `taps` in `src_process` only after the test for the linear path. 75 and 45 more forms tried |
 | `mixer_mix_to_stereo` | registers and order of the level loads and alias checks |
 | `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 207 (`a6` and `a7` swapped in the copy loop), 18 of 144 (`b7` and `b9`), 19 of 321 (pointer updates at the end of a row) |
 | `wmv_control`, `wmv_process` | 109 of 177, 126 of 171: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 410 forms and 75 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
@@ -136,7 +135,6 @@ Words that differ of the function's length, best draft:
 | `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | about 30 of 104 and 60 of 125: the image takes PCM element 2 as the base, the draft element 0. All 24 statement orders, index forms and parameter types tried for 4 bands |
 | `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
 | `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
-| `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
 `fn_8077c3e8` and 0x8077c9d8 stay assembly from the firmware file for good: they hold DTCP keys.
