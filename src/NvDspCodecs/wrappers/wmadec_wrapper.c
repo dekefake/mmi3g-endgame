@@ -109,8 +109,8 @@ extern WmaProParams var_8081d0cc;
 int wmadec_setup(Codec *codec);
 int wmadec_create(Codec *codec);
 int wmadec_delete(Codec *codec);
-extern int wmadec_process(Codec *codec, unsigned *consumed);
-extern int wmaprodec_process(Codec *codec, unsigned *consumed);
+int wmadec_process(Codec *codec, unsigned *consumed);
+int wmaprodec_process(Codec *codec, unsigned *consumed);
 
 int wmadec_init(Codec **codec)
 {
@@ -277,6 +277,199 @@ int wmadec_delete(Codec *codec)
         if (result) {
             return 1;
         }
+    }
+    return 0;
+}
+
+int wmadec_process(Codec *codec, unsigned *consumed)
+{
+    WmaDecoder *decoder = (WmaDecoder *)codec;
+    IAUDDEC_Obj *handle = decoder->handle;
+    IAUDDEC_Status status;
+    int result;
+    unsigned short i;
+    AudioInput *input;
+    PcmFormat in_format;
+    PcmFormat out_format;
+    IAUDDEC_InArgs in_args;
+    IAUDDEC_OutArgs out_args;
+    IAUDDEC_DynamicParams dynamic_params;
+    void *rate_converter = codec->rate_converter;
+    unsigned ticks = 20;
+
+    if (!codec->flush) {
+        in_args.size = sizeof(in_args);
+        out_args.size = sizeof(out_args);
+        dynamic_params.size = sizeof(dynamic_params);
+        status.size = sizeof(status);
+        decoder->in.bufs[0] = codec->read_pointer;
+        if (codec->inBufRemaining > decoder->in_size) {
+            decoder->in.bufSizes[0] = decoder->in_size;
+            in_args.numBytes = decoder->in_size;
+        } else {
+            decoder->in.bufSizes[0] = codec->inBufRemaining;
+            in_args.numBytes = codec->inBufRemaining;
+        }
+        if (decoder->block_remaining < decoder->in.bufSizes[0]) {
+            decoder->in.bufSizes[0] = decoder->block_remaining;
+        }
+        decoder->out.bufs[0] = codec->output_buffer;
+        if (decoder->block_remaining == 0) {
+        }
+        result = handle->fxns->process(handle, &decoder->in, &decoder->out, &in_args, &out_args);
+        result = handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
+        if (decoder->first && result == 0) {
+            if (status.sampleRate != MIXER_RATE) {
+                in_format.unknown_0 = 1;
+                in_format.bits = status.bitsPerSample;
+                in_format.channels = status.numChannels;
+                in_format.sample_rate = status.sampleRate;
+                out_format.unknown_0 = 1;
+                out_format.bits = MIXER_BITS;
+                out_format.channels = status.numChannels;
+                out_format.sample_rate = MIXER_RATE;
+                if (0 == src_open(&in_format, &out_format, rate_converter)) {
+                    codec->convert_rate = 1;
+                }
+            }
+            decoder->first = 0;
+        }
+        *consumed = out_args.bytesConsumed;
+        if (status.numSamples) {
+            mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
+            if (codec->input_count) {
+                for (i = 0; i < codec->input_count; i++) {
+                    codec->inputs[i]->playback = codec->playback;
+                    input = codec->inputs[i];
+                    input->channels = status.numChannels;
+                    if (input->channels == 1)
+                        input->channel_mask = 2;
+                    else
+                        input->channel_mask = 4;
+                    if (*consumed) {
+                    }
+                    if (out_args.extendedError) {
+                    }
+                    mixer_convert_mode(input->channel_mask, input->unknown_52);
+                    mixer_store_atomic(input->stream, 1);
+                }
+                codec->output_block_size = input->channels << 10;
+                codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
+                av_audio_set_start_pts(codec, *consumed);
+                fn_807864dc(codec);
+            } else {
+                ticks = status.numSamples * 1000 / status.sampleRate;
+                SEM_pend(var_8081cd84, ticks);
+            }
+        }
+        decoder->block_remaining -= out_args.bytesConsumed;
+        if (*consumed) {
+        }
+        if (!decoder->block_remaining) {
+            decoder->block_remaining = decoder->block_size;
+        }
+    } else {
+        result = handle->fxns->control(handle, XDM_RESET, 0, &status);
+        *consumed = 0;
+        if (codec->read_pointer == 0) {
+        }
+        codec->flush = 0;
+    }
+    return 0;
+}
+
+int wmaprodec_process(Codec *codec, unsigned *consumed)
+{
+    WmaDecoder *decoder = (WmaDecoder *)codec;
+    IAUDDEC_Obj *handle = decoder->handle;
+    IAUDDEC_Status status;
+    int result;
+    unsigned short i;
+    AudioInput *input;
+    PcmFormat in_format;
+    PcmFormat out_format;
+    IAUDDEC_InArgs in_args;
+    IAUDDEC_OutArgs out_args;
+    IAUDDEC_DynamicParams dynamic_params;
+    void *rate_converter = codec->rate_converter;
+    int ticks = 20;
+
+    if (!codec->flush) {
+        *consumed = 0;
+        in_args.size = sizeof(in_args);
+        out_args.size = sizeof(out_args);
+        dynamic_params.size = sizeof(dynamic_params);
+        status.size = sizeof(status);
+        if (codec->inBufRemaining > decoder->block_size) {
+            decoder->in.bufSizes[0] = decoder->block_size;
+            in_args.numBytes = decoder->block_size;
+        } else {
+            decoder->in.bufSizes[0] = codec->inBufRemaining;
+            in_args.numBytes = codec->inBufRemaining;
+        }
+        decoder->block_remaining = decoder->block_size;
+        if (decoder->block_remaining == decoder->block_size) {
+            handle->fxns->process(handle, 0, 0, &in_args, 0);
+            decoder->in.bufs[0] = codec->read_pointer;
+        }
+        while (decoder->block_remaining) {
+            decoder->out.bufs[0] = codec->output_buffer;
+            result = handle->fxns->process(handle, &decoder->in, &decoder->out, &in_args, &out_args);
+            result = handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
+            if (decoder->first && result == 0) {
+                if (status.sampleRate != MIXER_RATE) {
+                    if (codec->input_count) {
+                    }
+                    in_format.unknown_0 = 1;
+                    in_format.bits = status.bitsPerSample;
+                    in_format.channels = status.numChannels;
+                    in_format.sample_rate = status.sampleRate;
+                    out_format.unknown_0 = 1;
+                    out_format.bits = MIXER_BITS;
+                    if (codec->read_pointer == 0) {
+                    }
+                    out_format.channels = status.numChannels;
+                    out_format.sample_rate = MIXER_RATE;
+                    if (input->channels == 1) {
+                    }
+                    if (0 == src_open(&in_format, &out_format, rate_converter)) {
+                        codec->convert_rate = 1;
+                    }
+                }
+                decoder->first = 0;
+            }
+            *consumed += out_args.bytesConsumed;
+            decoder->block_remaining -= out_args.bytesConsumed;
+            if (status.numSamples) {
+                mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
+                if (codec->input_count) {
+                    for (i = 0; i < codec->input_count; i++) {
+                        codec->inputs[i]->playback = codec->playback;
+                        input = codec->inputs[i];
+                        input->channels = status.numChannels;
+                        if (input->channels == 1)
+                            input->channel_mask = 2;
+                        else if (input->channels == 2)
+                            input->channel_mask = 4;
+                        else if (input->channels == 6)
+                            input->channel_mask = 15;
+                        mixer_convert_mode(input->channel_mask, input->unknown_52);
+                        mixer_store_atomic(input->stream, 1);
+                    }
+                    codec->output_block_size = input->channels << 10;
+                    codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
+                    av_audio_set_start_pts(codec, *consumed);
+                    fn_807864dc(codec);
+                } else {
+                    ticks = status.numSamples * 1000 / status.sampleRate;
+                    SEM_pend(var_8081cd84, ticks);
+                }
+            }
+        }
+    } else {
+        result = handle->fxns->control(handle, XDM_RESET, 0, &status);
+        *consumed = 0;
+        codec->flush = 0;
     }
     return 0;
 }

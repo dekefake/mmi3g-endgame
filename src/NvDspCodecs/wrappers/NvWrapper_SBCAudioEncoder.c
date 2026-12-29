@@ -13,7 +13,7 @@ extern void sbcenc_fill_fxns(IAUDENC_Fxns *fxns, SbcEncoderParams *params);
 
 int sbcenc_setup(Codec *codec);
 int sbcenc_create(Codec *codec);
-int sbcenc_process(Codec *codec, unsigned *produced, unsigned *consumed);
+int sbcenc_process(Codec *codec, unsigned *consumed, unsigned *produced);
 int sbcenc_delete(Codec *codec);
 
 int sbcenc_init(Codec **codec)
@@ -185,5 +185,34 @@ int sbcenc_delete(Codec *codec)
         return 1;
     nv_mem_free(heap_audio, codec->buffer, codec->buffer_size);
     nv_mem_free(heap_bitstream, codec->output_buffer, codec->output_buffer_size);
+    return 0;
+}
+
+int sbcenc_process(Codec *codec, unsigned *consumed, unsigned *produced)
+{
+    AudioEncoder *encoder = (AudioEncoder *)codec;
+    IAUDENC_Obj *handle = encoder->handle;
+    IAUDENC_Status status;
+    IAUDENC_InArgs in_args;
+    IAUDENC_OutArgs out_args;
+    IAUDENC_DynamicParams dynamic_params;
+
+    in_args.size = sizeof(in_args);
+    out_args.size = sizeof(out_args);
+    dynamic_params.size = sizeof(dynamic_params);
+    status.size = sizeof(status);
+    encoder->in.bufs[0] = codec->read_pointer;
+    encoder->out.bufs[0] = codec->unknown_440;
+    encoder->in.bufSizes[0] = 0x1000;
+    encoder->out.bufSizes[0] = (unsigned char *)codec->output_buffer + codec->output_buffer_size - (unsigned char *)codec->unknown_440;
+    if (handle->fxns->process(handle, &encoder->in, &encoder->out, &in_args, &out_args)) {
+    }
+    handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
+    if (out_args.extendedError) {
+    }
+    *consumed = out_args.bytesConsumed;
+    *produced = out_args.bytesGenerated;
+    if (out_args.unknown_16)
+        return 1;
     return 0;
 }

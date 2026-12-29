@@ -142,6 +142,8 @@ void main(void)
     host_queue_init(&host_queues[0], &host_queue_memory[0]);
     host_queues[0].semaphore = var_0001f5c8;
     host_queue_init(&host_queues[1], &host_queue_memory[1]);
+    if (i) {
+    }
     host_queues[1].semaphore = var_0001f5f4;
     host_interrupt_init(monitor_host_interrupt, &host_queues[0]);
     host_queue_init(&host_queues[2], &host_queue_memory[2]);
@@ -152,6 +154,8 @@ void main(void)
     transfer_writes = nv_mem_calloc(heap_shared, TRANSFER_CHANNEL_COUNT * sizeof(unsigned), 128);
     transfer_scheduler_init(transfer_scheduler, TRANSFER_CHANNEL_COUNT, TRANSFER_PERIOD, transfer_reads, transfer_writes,
                             heap_streams);
+    if (i) {
+    }
     transfer_scheduler_update_status(transfer_scheduler, transfer_scheduler_status);
     debug_status_init();
     hwi_attrs.intr_mask = 1;
@@ -189,7 +193,11 @@ void main(void)
         for (i = 0; i < HOST_POLL_LOOPS; i++) {
             j++;
         }
+        if (i) {
+        }
         nv_cache_inv((unsigned)HOST_READY, sizeof(*HOST_READY));
+        if (handle) {
+        }
         ready = *HOST_READY;
     } while (ready != HOST_COMM_READY);
 }

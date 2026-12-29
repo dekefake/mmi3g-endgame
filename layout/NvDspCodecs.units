@@ -247,9 +247,6 @@
 8085aaf0 8 src/NvDspCodecs/mp3/mp3dec_pow2_quarter_q14.c
 8085ae35 3 src/NvDspCodecs/bios/abort_msg_format.c
 8085b120 c src/NvDspCodecs/ac3/ac3dec_sample_rates.c
-8085b168 140 src/NvDspCodecs/wrappers/ac3dec_setup_memtab.c
-8085b2a8 140 src/NvDspCodecs/wrappers/ac3dec_delete_memtab.c
-8085b3e8 7 src/NvDspCodecs/wrappers/ac3dec_name.c
 8085b921 4 src/NvDspCodecs/bios/mem_module_name.c
 8085c218 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength.c
 8085c238 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength_x4.c
@@ -277,11 +274,9 @@
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
-8085f5cc 14 src/NvDspCodecs/monitor/test_encoder_strings.c
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c
 8085f5e9 21 src/NvDspCodecs/bios/printf_digits.c
 8085f60a 87 src/NvDspCodecs/bios/sys_error_strings.c
-8085f69b 8 src/NvDspCodecs/wrappers/dtsadec_name.c
 8085f6a8 108 src/NvDspCodecs/dts/cinit_scale_factor_quant6.c
 8085f7b0 208 src/NvDspCodecs/dts/cinit_scale_factor_quant7.c
 8085f9b8 208 src/NvDspCodecs/dts/cinit_lossy_quant_d.c

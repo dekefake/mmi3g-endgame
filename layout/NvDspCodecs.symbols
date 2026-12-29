@@ -2,8 +2,12 @@
 0001ec00 interrupt_vectors
 0001ee00 int4_isr
 0001f080 int5_isr
+0001f5c8 var_0001f5c8
+0001f5f4 var_0001f5f4
 0001f62c var_0001f62c
 80000000 host_comm
+80002000 host_queue_memory
+80008400 transfer_scheduler_status
 80008a28 codec_status
 80014fa0 wmapro_control
 800153a0 wmapro_process
@@ -569,7 +573,9 @@
 807b8294 testenc_message_handler
 807b8918 testenc_alloc
 807b8bb4 testenc_free
+807b8cb8 testenc_encode
 807b8cd8 testenc_read_file
+807b8d50 testenc_random_size
 807b8da8 testenc_task
 807b93c0 dts_synthesis
 807b98cc dts_synthesis_init
@@ -769,6 +775,7 @@
 807d0420 mpeg2_alg_control
 807d05c0 MCBSP_reset
 807d0760 aac_alg_alloc
+807d0900 fn_807d0900
 807d0aa0 _pproc_fge
 807d0c40 fn_807d0c40
 807d0de0 DAT_copy2d
@@ -962,6 +969,7 @@
 807d9440 IRQ_globalDisable
 807d9460 aac_alg_num_alloc
 807d9480 PCI_xfrByteCntSet
+807d94c0 fn_807d94c0
 807d9520 IRQ_globalRestore
 807d95a0 _nop
 807d95c0 abort
@@ -1058,6 +1066,8 @@
 80817788 var_80817788
 80819900 dtcp_object
 80819f08 var_80819f08
+8081a150 input_file
+8081a158 encoded_block
 8081a990 nvTIAMixer
 8081b4a4 var_8081b4a4
 8081bc64 var_8081bc64

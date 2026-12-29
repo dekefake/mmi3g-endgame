@@ -1,7 +1,12 @@
 #line 1 "NvModule_Monitor.c"
 #include <assert.h>
+#include "transfer/NvTransferScheduler.h"
 #include "monitor.h"
 
+#define FOREVER ((unsigned)-1)
+#define CODEC_TYPE_MASK 0x3f00
+#define MESSAGE_ERROR 0x40
+#define MESSAGE_REPLY 0x80
 #define HOST_HEAP_SIZE 3584
 #define CACHE_LINE 128
 #define IALG_EXTERNAL 17
@@ -9,6 +14,30 @@
 
 typedef MesgHandler *CodecHandler;
 typedef MesgHandler *MixerHandler;
+
+typedef struct {
+    unsigned short type;
+    unsigned short sequence;
+    unsigned channel;
+    unsigned unknown_8;
+    unsigned unknown_12;
+    unsigned unknown_16;
+    unsigned unknown_20;
+    unsigned cookie;
+    unsigned unknown_28;
+    unsigned unknown_32;
+    unsigned unknown_36;
+    unsigned unknown_40[2];
+} SchedulerRequest;
+
+typedef struct {
+    unsigned short type;
+    unsigned short sequence;
+    unsigned cookie;
+    volatile U32 *write;
+    volatile U32 *read;
+    unsigned unknown_16[8];
+} SchedulerReply;
 
 enum {
     CODEC_PCMDEC = 0x100,
@@ -34,16 +63,34 @@ enum {
     CODEC_HEARTBEAT = 0x1700
 };
 
+enum {
+    MESSAGE_OPEN = 0,
+    MESSAGE_CLOSE = 1,
+    MESSAGE_OPEN_INPUT = 27,
+    MESSAGE_OPEN_OUTPUT = 28,
+    MESSAGE_CLOSE_CHANNEL = 30,
+    MESSAGE_GET_VERSION = 38,
+    MESSAGE_HEARTBEAT_RESET = 253
+};
+
+extern NVTIMon *pNVTIMon;
 extern int heap_system;
 extern int heap_internal;
 extern int heap_shared;
 extern int heap_bitstream;
+extern HostQueue var_80819870[4];
+extern NVTS var_80817788;
+extern NVTS_CHANNEL *var_8081c9b8[];
+
 extern Ptr MEM_alloc(int segment, unsigned size, unsigned align);
 extern Ptr MEM_valloc(int segment, unsigned size, unsigned align, char value);
 extern int MEM_free(int segment, Ptr address, unsigned size);
 extern void fn_8097a6c0(Ptr semaphore);
 extern void *memset(void *to, int value, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
+extern int host_queue_read(HostQueue *queue, HostMessage *message);
+extern int host_queue_write(HostQueue *queue, HostMessage *message);
+extern void heartbeat_reset(void);
 
 extern int audio_mixer_init(void);
 extern int dtcp_init(void);
@@ -113,6 +160,161 @@ int monitor_free(NVTIMon *monitor)
     if (status != 1)
         return 1;
     return status;
+}
+
+void monitor_task(void)
+{
+    int result = 0;
+    MesgHandler *mesgHandler = 0;
+    unsigned short index;
+    int running = 0;
+    int status = 0;
+    HostMessage reply;
+    HostMessage message;
+    SchedulerReply schedulerReply;
+    SchedulerRequest *request;
+    unsigned inputCreated = 0;
+    unsigned outputCreated = 0;
+    unsigned half, limit, unknown_36, unknown_32, unknown_28;
+    NVTS_CHANNEL *channel;
+
+    result = monitor_alloc(&pNVTIMon);
+    running = 1;
+    while (running) {
+        if (host_queue_read(&var_80819870[0], &message)) {
+            SEM_pend(var_80819870[0].semaphore, FOREVER);
+            continue;
+        }
+        reply.cookie = message.cookie;
+        reply.sequence = message.sequence;
+        reply.handle = message.handle;
+        status = 0;
+        switch (message.type & 0xff) {
+        case MESSAGE_OPEN:
+            if (codec_slot_find_free(pNVTIMon, &index) == 0) {
+                if (codec_init_by_type(&pNVTIMon->pRegMesgHandlers[index], message.type & CODEC_TYPE_MASK)) {
+                    status = MESSAGE_ERROR | MESSAGE_OPEN;
+                    break;
+                }
+                mesgHandler = pNVTIMon->pRegMesgHandlers[index];
+                mesgHandler->RegIndex = index;
+                mesgHandler->hostQueue = &var_80819870[1];
+                codec_slot_register(pNVTIMon, mesgHandler, 0);
+                result = mesgHandler->handleMessage(mesgHandler, &message);
+                if (result)
+                    status = MESSAGE_ERROR | MESSAGE_OPEN;
+            } else {
+                status = MESSAGE_ERROR | MESSAGE_OPEN;
+            }
+            break;
+        case MESSAGE_GET_VERSION:
+            reply.type = MESSAGE_REPLY | MESSAGE_GET_VERSION;
+            reply.value = 1005;
+            host_queue_write(&var_80819870[1], &reply);
+            break;
+        case 2: case 3: case 4: case 5: case 7: case 8: case 9: case 11: case 14: case 15:
+        case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26:
+        case 29: case 33: case 34: case 35:
+            index = message.handle;
+            if (codec_slot_lookup(pNVTIMon, index, &mesgHandler)) {
+                status = 13;
+                break;
+            }
+            result = mesgHandler->handleMessage(mesgHandler, &message);
+            if (result)
+                status = (message.type & 0xff) | MESSAGE_ERROR;
+            break;
+        case MESSAGE_CLOSE:
+            index = message.handle;
+            if (codec_slot_lookup(pNVTIMon, index, &mesgHandler)) {
+                status = 13;
+                break;
+            }
+            result = mesgHandler->handleMessage(mesgHandler, &message);
+            if (result) {
+                status = MESSAGE_ERROR | MESSAGE_CLOSE;
+                break;
+            }
+            codec_slot_unregister(pNVTIMon, mesgHandler);
+            if (codec_exit_by_type(mesgHandler, message.type & CODEC_TYPE_MASK)) {
+                status = MESSAGE_ERROR | MESSAGE_CLOSE;
+                break;
+            }
+            reply.type = (message.type & CODEC_TYPE_MASK) | MESSAGE_REPLY | MESSAGE_CLOSE;
+            host_queue_write(&var_80819870[1], &reply);
+            break;
+        case MESSAGE_OPEN_INPUT:
+            request = (SchedulerRequest *)&message;
+            if (half == 0) {
+            }
+            half = request->unknown_16 / 2;
+            limit = request->unknown_16 - 1024;
+            unknown_36 = request->unknown_36;
+            unknown_32 = request->unknown_32;
+            unknown_28 = request->unknown_28;
+            if (0 == transfer_scheduler_channel_create(&var_80817788, 0, unknown_28, request->unknown_16, request->unknown_20,
+                                                  request->unknown_12, &schedulerReply.read,
+                                                  &schedulerReply.write, 0, (void *)1, half, limit, unknown_36, unknown_32,
+                                                  &var_8081c9b8[request->channel & 0x7fffffff],
+                                                  request->channel & 0x7fffffff, request->cookie)) {
+                schedulerReply.type = (request->type & CODEC_TYPE_MASK) | MESSAGE_REPLY | MESSAGE_OPEN_INPUT;
+                schedulerReply.sequence = request->sequence;
+                schedulerReply.cookie = request->cookie;
+                host_queue_write(&var_80819870[3], (HostMessage *)&schedulerReply);
+                if (0 == inputCreated && 0 == outputCreated)
+                    transfer_scheduler_kick(&var_80817788);
+                inputCreated = 1;
+            }
+            break;
+        case MESSAGE_OPEN_OUTPUT:
+            request = (SchedulerRequest *)&message;
+            half = request->unknown_20 / 2;
+            limit = request->unknown_20 - 1024;
+            unknown_36 = request->unknown_36;
+            unknown_32 = request->unknown_32;
+            unknown_28 = request->unknown_28;
+            if (0 == transfer_scheduler_channel_create(&var_80817788, 1, unknown_28, request->unknown_16, request->unknown_20,
+                                                  request->unknown_12, &schedulerReply.read,
+                                                  &schedulerReply.write, 0, (void *)1, half, limit, unknown_36, unknown_32,
+                                                  &var_8081c9b8[request->channel & 0x7fffffff],
+                                                  request->channel & 0x7fffffff, request->cookie)) {
+                schedulerReply.type = (request->type & CODEC_TYPE_MASK) | MESSAGE_REPLY | MESSAGE_OPEN_INPUT;
+                schedulerReply.sequence = request->sequence;
+                schedulerReply.cookie = request->cookie;
+                host_queue_write(&var_80819870[3], (HostMessage *)&schedulerReply);
+                if (0 == inputCreated && 0 == outputCreated)
+                    transfer_scheduler_kick(&var_80817788);
+                outputCreated = 1;
+            }
+            break;
+        case MESSAGE_CLOSE_CHANNEL:
+            request = (SchedulerRequest *)&message;
+            channel = transfer_scheduler_channel_find(&var_80817788, request->channel & 0x7fffffff);
+            if (channel) {
+                if (0 == transfer_scheduler_channel_delete(channel)) {
+                    schedulerReply.type = (request->type & CODEC_TYPE_MASK) | MESSAGE_REPLY | MESSAGE_CLOSE_CHANNEL;
+                    schedulerReply.sequence = request->sequence;
+                    schedulerReply.cookie = request->cookie;
+                    host_queue_write(&var_80819870[3], (HostMessage *)&schedulerReply);
+                    break;
+                }
+                if (status == 13) {
+                }
+            }
+            status = MESSAGE_ERROR | MESSAGE_CLOSE_CHANNEL;
+            break;
+        case MESSAGE_HEARTBEAT_RESET:
+            heartbeat_reset();
+            break;
+        default:
+            status = 76;
+        }
+        if (status & MESSAGE_ERROR) {
+            reply.type = (message.type & CODEC_TYPE_MASK) | status;
+            host_queue_write(&var_80819870[1], &reply);
+        }
+    }
+    monitor_free(pNVTIMon);
 }
 
 void fn_807a68d8(void)
