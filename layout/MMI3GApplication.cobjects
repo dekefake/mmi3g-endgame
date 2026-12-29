@@ -12587,6 +12587,16 @@ split src/MMI3GApplication/netfront/record_nodes.c
 split src/MMI3GApplication/netfront/record_reset.c
 split src/MMI3GApplication/netfront/table_layout_ops.c
 split src/MMI3GApplication/netfront/text_insert.c
+split src/MMI3GApplication/netfront/box_attributes.c
+split src/MMI3GApplication/netfront/cipher_setup.c
+split src/MMI3GApplication/netfront/css_values.c
+split src/MMI3GApplication/netfront/element_events.c
+split src/MMI3GApplication/netfront/frame_origins.c
+split src/MMI3GApplication/netfront/layout_hooks.c
+split src/MMI3GApplication/netfront/loader_objects.c
+split src/MMI3GApplication/netfront/response_states.c
+split src/MMI3GApplication/netfront/ssl_states.c
+split src/MMI3GApplication/netfront/text_slots.c
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c
