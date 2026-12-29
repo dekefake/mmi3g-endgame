@@ -43,7 +43,7 @@ struct DownloadManager {
 	int waiting;
 	int limit;
 	int (*start)();
-	int f24;
+	void (*notify)();
 	int f28;
 };
 

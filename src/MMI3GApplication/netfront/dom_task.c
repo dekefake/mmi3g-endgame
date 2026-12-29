@@ -53,3 +53,19 @@ void dom_task_finish_all(DomDocument *document, int result)
         task = next;
     }
 }
+
+struct domNodeEntry { char p[128]; int **data; };
+struct domNodeData { int **inner; unsigned flags; };
+
+int domFindNode(void *a0, void *a1, struct domNodeEntry **out) __asm__("FUN_08a968e8");
+int domNodeValue(void *a0, void *a1) __asm__("FUN_08a99f68");
+int domNodeValue(void *a0, void *a1)
+{
+    struct domNodeEntry *node;
+    if (domFindNode(a0, a1, &node)) {
+        struct domNodeData **d = (struct domNodeData **)node->data;
+        if (d && !((*d)->flags & 0x100000))
+            return (*(*d)->inner)[7];
+    }
+    return 0;
+}

@@ -476,3 +476,154 @@ int box_has_ancestor(BoxTree *tree, int top, int box, int type)
             return 0;
     }
 }
+
+int box_new_table_body(BoxTree *tree, int flags) __asm__("FUN_08acfce8");
+int box_new_caption(BoxTree *tree) __asm__("FUN_08acfd58");
+int box_new_row_group(BoxTree *tree, int flags) __asm__("FUN_08acfda4");
+int box_new_row(BoxTree *tree, int flags) __asm__("FUN_08acfe10");
+int box_new_cell_box(BoxTree *tree, int flags) __asm__("FUN_08acfe78");
+int box_new_column(BoxTree *tree, int span) __asm__("FUN_08acfee4");
+int box_new_column_group(BoxTree *tree, int a, int flags) __asm__("FUN_08acff58");
+int box_new_inline(BoxTree *tree, int style) __asm__("FUN_08acffe4");
+int box_new_inline_style(BoxTree *tree) __asm__("FUN_08ad0b94");
+int box_new_line_marker(BoxTree *tree, int style, int width) __asm__("FUN_08ad0838");
+int box_new_text(BoxTree *tree, int run) __asm__("FUN_08ad08a0");
+int box_new_inline_block(BoxTree *tree) __asm__("FUN_08ad0aac");
+int box_new_replaced(BoxTree *tree, int run, int image) __asm__("FUN_08ad0330");
+int box_new_float_anchor(BoxTree *tree, int kind) __asm__("FUN_08ad04a8");
+int box_new_absolute_anchor(BoxTree *tree) __asm__("FUN_08ad0500");
+
+int box_add_line_marker(BoxTree *tree, int parent, int before, int style, int width) __asm__("FUN_08ab26d8");
+
+int box_add_table_body(BoxTree *tree, int parent, int before, int flags)
+{
+    int box = box_new_table_body(tree, flags);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    tree->flags |= 0x10000;
+    return box;
+}
+
+int box_add_caption(BoxTree *tree, int parent, int before)
+{
+    int box = box_new_caption(tree);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    tree->flags |= 0x10000;
+    return box;
+}
+
+int box_add_row_group(BoxTree *tree, int parent, int before, int flags)
+{
+    int box = box_new_row_group(tree, flags);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_row(BoxTree *tree, int parent, int before, int flags)
+{
+    int box = box_new_row(tree, flags);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_cell(BoxTree *tree, int parent, int before, int flags)
+{
+    int box = box_new_cell_box(tree, flags);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    tree->flags |= 0x10000;
+    return box;
+}
+
+int box_add_column_group(BoxTree *tree, int parent, int before, int a, int flags)
+{
+    int box = box_new_column_group(tree, a, flags);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_column(BoxTree *tree, int parent, int before, int span)
+{
+    int box = box_new_column(tree, span);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_inline(BoxTree *tree, int parent, int before)
+{
+    int style = box_new_inline_style(tree);
+    int box;
+    if (!style)
+        return 0;
+    box = box_new_inline(tree, style);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_line_marker(BoxTree *tree, int parent, int before, int style, int width)
+{
+    int box = box_new_line_marker(tree, style, width);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_text(BoxTree *tree, int parent, int before, int run)
+{
+    int box = box_new_text(tree, run);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_inline_block(BoxTree *tree, int parent, int before)
+{
+    int box = box_new_inline_block(tree);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_replaced(BoxTree *tree, int parent, int before, int run, int image)
+{
+    int box = box_new_replaced(tree, run, image);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_float_anchor(BoxTree *tree, int parent, int before, int kind)
+{
+    int box = box_new_float_anchor(tree, kind);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}
+
+int box_add_absolute_anchor(BoxTree *tree, int parent, int before)
+{
+    int box = box_new_absolute_anchor(tree);
+    if (!box)
+        return 0;
+    box_insert(tree, parent, before, box);
+    return box;
+}

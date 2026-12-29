@@ -83,7 +83,9 @@ struct Browser {
 	int f12a34;
 	char pad_12a38[0x164];
 	int minTimeout;
-	char pad_12ba0[0x108];
+	char pad_12ba0[0x58];
+	int statusMask;
+	char pad_12bfc[0xac];
 	int f12ca8;
 	int f12cac;
 	char pad_12cb0[0x40];
