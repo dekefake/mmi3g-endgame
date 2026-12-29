@@ -20778,7 +20778,6 @@ split src/MMI3GApplication/diag/CDiagConfigEntryFactories.cc
 split src/MMI3GApplication/hydra/CHydraArrayResets.cc
 split src/MMI3GApplication/hb/CHBProxyRequestDispatch.cc
 split src/MMI3GApplication/hb/CHBArrayAllocAndReset.cc
-split src/MMI3GApplication/hb/CHBSortedListInsertUnique.cc
 split src/MMI3GApplication/hb/CHBIntrusiveQueuePop.cc
 split src/MMI3GApplication/hb/CHBPairAssignments.cc
 split src/MMI3GApplication/hb/CHBListCopyCtors.cc

@@ -194,25 +194,6 @@ void CHBArrayContainer_7::clear()
     m_default.resetDefault();
 }
 
-struct CHBArrayElem_8 {
-    virtual ~CHBArrayElem_8();
-    void resetDefault() __asm__("FUN_092a322c");
-    char m_data[32];
-};
-struct CHBArrayContainer_8 {
-    int m_count;
-    int m_capacity;
-    CHBArrayElem_8 *m_items;
-    CHBArrayElem_8 m_default;
-    void clear() __asm__("FUN_0927f848");
-};
-void CHBArrayContainer_8::clear()
-{
-    delete[] m_items;
-    m_items = 0;
-    m_default.resetDefault();
-}
-
 struct CHBAllocArrayBase {
     int m_count;
     int m_capacity;

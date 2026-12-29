@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc _ZdlPv=0x0807e414 __fpscr_values=0x09a61230 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN21CGMapSizeInfoObserverC2Ev=0x0925a1e0 _ZN21CGMapSizeInfoObserverD2Ev=0x0925a1f8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN19CGMapViewportCameraC1Ev=0x08d30aa4 _ZN19CGMapViewportCameraC1ERKS_=0x08d30ae8 _ZTV20CGMapViewportHandler=0x09a166c0 _ZN11CHBValueSetIP23CGMapViewportControllerED1Ev=0x0935ca78 _ZN20CGMapViewportHandlerD1Ev=0x0935cfe0 _ZN20CGMapViewportHandlerD0Ev=0x0935cf24 _ZN20CGMapViewportHandlerC1EP21CGMapViewportListenerRK27CGMapViewportControllerList=0x0935cb88 _ZN11CHBValueSetIP23CGMapViewportControllerE6insertERKS1_=0x0935ce94 _ZN11CHBValueSetIP23CGMapViewportControllerEC1Eii=0x0935cc9c _ZThn16_N20CGMapViewportHandlerD1Ev=0x0935cfd4 _ZThn16_N20CGMapViewportHandlerD0Ev=0x0935cf18 _ZThn16_N20CGMapViewportHandler21notifyMapSizeInfoDataERK17CGMapSizeInfoData=0x0935cac4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc _ZdlPv=0x0807e414 __fpscr_values=0x09a61230 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN21CGMapSizeInfoObserverC2Ev=0x0925a1e0 _ZN21CGMapSizeInfoObserverD2Ev=0x0925a1f8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN19CGMapViewportCameraC1Ev=0x08d30aa4 _ZN19CGMapViewportCameraC1ERKS_=0x08d30ae8 _ZTV20CGMapViewportHandler=0x09a166c0 _ZN11CHBValueSetIP23CGMapViewportControllerED1Ev=0x0935ca78 _ZN7CHBListIP23CGMapViewportControllerED2Ev=0x0935ca50 _ZN20CGMapViewportHandlerD1Ev=0x0935cfe0 _ZN20CGMapViewportHandlerD0Ev=0x0935cf24 _ZN20CGMapViewportHandlerC1EP21CGMapViewportListenerRK27CGMapViewportControllerList=0x0935cb88 _ZN11CHBValueSetIP23CGMapViewportControllerE6insertERKS1_=0x0935ce94 _ZN11CHBValueSetIP23CGMapViewportControllerEC1Eii=0x0935cc9c _ZThn16_N20CGMapViewportHandlerD1Ev=0x0935cfd4 _ZThn16_N20CGMapViewportHandlerD0Ev=0x0935cf18 _ZThn16_N20CGMapViewportHandler21notifyMapSizeInfoDataERK17CGMapSizeInfoData=0x0935cac4 */
 #include "CGMapViewportHandler.h"
 #include "CHBTrace.h"
 
@@ -21,6 +21,12 @@ template <class T> struct CHBValueSet : CHBList<T> {
     int m_allowsDuplicates;
     int m_compare;
 };
+
+template <> CHBList<CGMapViewportController *>::~CHBList();
+
+template <> CHBValueSet<CGMapViewportController *>::~CHBValueSet()
+{
+}
 
 CGMapViewportHandler::CGMapViewportHandler(CGMapViewportListener *listener,
                                            const CGMapViewportControllerList &controllers)
