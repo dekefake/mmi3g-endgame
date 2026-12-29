@@ -8,8 +8,6 @@ void copyLitText(void *, const char *, int) __asm__("FUN_08cd01ec");
 
 void CLwtNameTable::setFormat(const char *text)
 {
-    if (text) {
+    if (text)
         copyLitText(this, text, 120);
-        return;
-    }
 }

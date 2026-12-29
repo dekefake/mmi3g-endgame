@@ -320,10 +320,8 @@ void CMapRenderer::setTexturePool(CMapTexturePool *mapTexturePool)
     if (value)
         handle(value, mapTexturePool);
     int value2 = m_value2;
-    if (value2) {
+    if (value2)
         handle(value2, m_mapTexturePool);
-        return;
-    }
 }
 
 int CGGRVSyncJob::execute()

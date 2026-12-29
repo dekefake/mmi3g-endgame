@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CGRouteTreeDumperC1Ev=0x08d85e2c _ZN17CGRouteTreeDumperD1Ev=0x08d85e84 _ZN21CGRouteDistanceFinderC1Ei=0x08d863e4 _ZTV17CGRouteTreeDumper=0x09845420 _ZTV21CGRouteDistanceFinder=0x09845760 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN21CGRouteTreeDumperBaseD2Ev=0x08d85de0 _ZN17CGRouteTreeDumperC1Ev=0x08d85e2c _ZN17CGRouteTreeDumperD1Ev=0x08d85e84 _ZN21CGRouteDistanceFinderC1Ei=0x08d863e4 _ZTV17CGRouteTreeDumper=0x09845420 _ZTV21CGRouteDistanceFinder=0x09845760 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -81,7 +81,13 @@ public:
     void initializeVariables() __asm__("FUN_08d70770");
 };
 
-class CGRouteTreeDumper {
+class CGRouteTreeDumperBase {
+public:
+    virtual ~CGRouteTreeDumperBase();
+
+};
+
+class CGRouteTreeDumper : public CGRouteTreeDumperBase {
 public:
     CGRouteTreeDumper();
     virtual ~CGRouteTreeDumper();
@@ -229,9 +235,8 @@ extern const char sUPDTNODEAbortCommandCGNavDevRTUpdateNodeCommand[] __asm__("s_
 extern const char sReceivedErrorLIValueDetailGet[] __asm__("s_09848590");
 extern const char sAbortCommandCGNavDevDetailGetCommand[] __asm__("s_098485b4");
 
-void handle3(CGNavDevSegmentId *, const int &, const int &, const int &, const int &) __asm__("FUN_08339874");
+void handle2(CGNavDevSegmentId *, const int &, const int &, const int &, const int &) __asm__("FUN_08339874");
 void handle(CGMostRouteSectionEntryListener *) __asm__("FUN_08d84a70");
-void handle2(CGRouteTreeDumper *) __asm__("FUN_08d85de0");
 void reset(CGNavDevMachine *navDevMachine) __asm__("FUN_08d688b0");
 void onConnected(CGNavDevMachine *navDevMachine) __asm__("FUN_08d6b50c");
 void update(CGMostRouteSectionEntryListener *mostRouteSectionEntryListener) __asm__("FUN_08d6b568");
@@ -290,10 +295,7 @@ CGRouteTreeDumper::CGRouteTreeDumper()
 
 CGRouteTreeDumper::~CGRouteTreeDumper()
 {
-    {
-        CHBTrace trace(&tracePrinting);
-    }
-    handle2(this);
+    CHBTrace trace(&tracePrinting);
 }
 
 CGRouteDistanceFinder::CGRouteDistanceFinder(int distance)
@@ -316,7 +318,7 @@ CGNavDevSegmentId &navDevSegmentId(CGNavDevSegmentId &navDevSegmentId, CGSegment
     int value3;
     int value4;
     segmentId.get(value2, value3, value4, value);
-    handle3(&navDevSegmentId, value2, value3, value4, value);
+    handle2(&navDevSegmentId, value2, value3, value4, value);
     return navDevSegmentId;
 }
 

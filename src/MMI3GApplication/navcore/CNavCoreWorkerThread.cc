@@ -56,7 +56,7 @@ int currentMilliseconds()
 int CNavCoreWorkerThread::execute()
 {
     int result;
-    while (!!m_value) {
+    while (m_value) {
         handle2(this);
         int result2 = v5();
         handle3(this);

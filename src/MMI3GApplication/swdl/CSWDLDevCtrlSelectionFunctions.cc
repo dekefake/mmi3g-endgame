@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
+/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
 #pragma interface
 
 class CASWDLFileCopy;
+class CASWDLFileCopyInfoVector;
 class CIntList;
 class CSwdlErrorMemoryListenerListener;
 class CSwdlString;
@@ -31,13 +32,24 @@ public:
     void responseGetMedia(CIntList &) __asm__("FUN_08630f74");
 };
 
+class CHBStringList {
+public:
+    CHBString &at(unsigned short) __asm__("FUN_0806c590");
+    int value() const { return m_value; }
+
+    int m_value;
+};
+
 class CSWDLDevCtrlSelection {
 public:
     static void responseStartDomain(int, const int &startDomain, const int &value) __asm__("FUN_0860be28");
+    int isRepairAllowed() __asm__("FUN_0860d210");
     void responseGetMedia() __asm__("FUN_08612864");
 
     int m_pad[10];
     CSPHSwdlSelectionStubDebug m_swdlSelectionStubDebug;
+    int m_pad2[377];
+    CHBStringList m_stringList;
 };
 
 class CIntList {
@@ -181,6 +193,14 @@ public:
     virtual int v10();
 };
 
+class CSwdlTocListData {
+public:
+    CASWDLFileCopy **m_value;
+    CASWDLFileCopyInfoVector *m_swdlFileCopyInfoVector;
+    int m_value2;
+    int m_value3;
+};
+
 class CSWDLDevCtrl {
 public:
     void finishDownload() __asm__("FUN_0862bfbc");
@@ -192,6 +212,7 @@ public:
 };
 
 void createProxy() __asm__("FUN_086087b0");
+void runFileCopyThread() __asm__("FUN_08644b80");
 void callback() __asm__("FUN_08644bd4");
 void callback2() __asm__("FUN_08644c10");
 extern const CHBTraceInfo traceTrigger __asm__("d_09cd9a2c");
@@ -206,17 +227,20 @@ extern const char sCBrowserDrawEventFSMCpp[] __asm__("s_094f13fc");
 extern const char sInitializingBrowserDrawEventFSM[] __asm__("s_094f1428");
 extern const char sSPSwdlConfig[] __asm__("s_095a4f5c");
 extern const char sResponseStartDomain[] __asm__("s_095a5c9c");
+extern const char sUserSwdlTrue[] __asm__("s_095a5f54");
 extern const char sRequestSetRelease[] __asm__("s_095adf50");
 extern const char sResponseUpdateDlError0x[] __asm__("s_095adfd0");
 extern const char sRequestSetNfsServer[] __asm__("s_095ae0dc");
 extern const char sTestMDLog[] __asm__("s_095ae888");
 
+void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
 unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 CSwdlEventMessage *createEventMessage(CSwdlMessageKey &) __asm__("FUN_08614a1c");
 int handle(int, CSwdlDevCtrl *) __asm__("FUN_0872e2f0");
 int update(CSwdlErrorMemoryListenerData *swdlErrorMemoryListenerData) __asm__("FUN_0804d5dc");
+unsigned short startCopyThread(CASWDLFileCopy *&value, CASWDLFileCopyInfoVector &swdlFileCopyInfoVector, int value2, int value3, const char *text) __asm__("FUN_086434c4");
 unsigned short startCheckThread(CASWDLFileCopy *&value, const char *text) __asm__("FUN_08643518");
 unsigned short startRemountThread(CASWDLFileCopy *&value, const char *text) __asm__("FUN_08643540");
 
@@ -251,6 +275,24 @@ void CSWDLDevCtrlSelection::responseStartDomain(int, const int &startDomain, con
 {
     CHBTrace trace(&traceTrace);
     trace.info(sResponseStartDomain, startDomain, value);
+}
+
+int CSWDLDevCtrlSelection::isRepairAllowed()
+{
+    unsigned short result = 0;
+    while (result < m_stringList.value()) {
+        CHBString *string = &m_stringList.at(result);
+        bool result2;
+        {
+            CHBString string2(sUserSwdlTrue);
+            result2 = *string == string2;
+        }
+        unsigned short result3 = result;
+        if (result2)
+            return 1;
+        result = result3 + 1;
+    }
+    return 0;
 }
 
 void CSWDLDevCtrlSelection::responseGetMedia()
@@ -317,6 +359,17 @@ int CSwdlLimitedLifetime::isRebootAllowed()
 {
     CHBTrace trace(&traceGetRebootCounter);
     return m_value;
+}
+
+unsigned short startCopyThread(CASWDLFileCopy *&value, CASWDLFileCopyInfoVector &swdlFileCopyInfoVector, int value2, int value3, const char *text)
+{
+    CSwdlTocListData swdlTocListData;
+    hbMemset(&swdlTocListData, 0, 16);
+    swdlTocListData.m_value = &value;
+    swdlTocListData.m_swdlFileCopyInfoVector = &swdlFileCopyInfoVector;
+    swdlTocListData.m_value2 = value2;
+    swdlTocListData.m_value3 = value3;
+    return createThread(runFileCopyThread, &swdlTocListData, text);
 }
 
 unsigned short startCheckThread(CASWDLFileCopy *&value, const char *text)

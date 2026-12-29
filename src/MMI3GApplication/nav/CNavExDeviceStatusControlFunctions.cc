@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZTV21CNavRISegmentInfoList=0x0986906c */
+/* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZTV21CNavRISegmentInfoList=0x0986906c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -119,6 +119,12 @@ public:
     ~CHBRecordColumn();
 };
 
+class CNavRingIdList : public CHBRecordColumn {
+public:
+    CNavRingIdList(int);
+    CNavRingIdList();
+};
+
 class CNavRISegmentInfo {
 public:
     void handle() __asm__("FUN_08e36110");
@@ -130,16 +136,28 @@ public:
     int m_value3;
 };
 
+class CNavRISegmentInfoEntry : public CNavRISegmentInfo {
+public:
+    CNavRISegmentInfoEntry();
+};
+
 class CNavRISegmentInfoList {
 public:
+    CNavRISegmentInfoList();
     virtual ~CNavRISegmentInfoList();
     void removeAll() __asm__("FUN_08e351a0");
 
     CHBString m_string;
-    int m_pad[7];
-    CHBRecordColumn m_recordColumn;
-    int m_pad2[3];
-    CNavRISegmentInfo m_navRISegmentInfo;
+    int m_value;
+    int m_value2;
+    int m_value3;
+    int m_value4;
+    int m_value5;
+    int m_value6;
+    int m_value7;
+    CNavRingIdList m_navRingIdList;
+    int m_pad[3];
+    CNavRISegmentInfoEntry m_navRISegmentInfoEntry;
 };
 
 class CHBByteReader {
@@ -185,9 +203,11 @@ extern const CHBTraceInfo traceReadValString __asm__("d_09d10298");
 extern const CHBTraceInfo traceSetNavDatabaseLanguage __asm__("d_09d10868");
 extern const CHBTraceInfo traceSetNavUserInterfaceLanguage __asm__("d_09d10874");
 extern const CHBTraceInfo traceDestructor __asm__("d_09d11030");
+extern const CHBTraceInfo traceConstructor __asm__("d_09d1103c");
 extern const CHBTraceInfo traceGetWGS84 __asm__("d_09d11064");
 extern const char sDSOnWaitAfterNCETimeout[] __asm__("s_098551e8");
 extern const char sDSTriggerDiagConfignotOk[] __asm__("s_098552d0");
+extern const char sCNavRISegmentInfoListConstructor[] __asm__("s_098690f0");
 extern const char sCNavRISegmentInfoListDestructor[] __asm__("s_098691bc");
 extern const char sCNavRISegmentInfoGetWGS84EHRIInfoIdWGS84Position[] __asm__("s_09869538");
 
@@ -279,10 +299,8 @@ void CNavExDevicePositioning::send(CNavExDevicePositioningData2 *navExDevicePosi
     handle17(mostProperty, navExDevicePositioningData2->m_flag6);
     handle18(mostProperty, navExDevicePositioningData2->m_flag7);
     handle19(mostProperty, navExDevicePositioningData2->m_flag8);
-    if (handle20(mostProperty, navExDevicePositioningData2->m_flag9)) {
+    if (handle20(mostProperty, navExDevicePositioningData2->m_flag9))
         mostProperty->send();
-        return;
-    }
 }
 
 void CNavExLogdevSpeechOutput::get(CNavLanguageCode *navLanguageCode)
@@ -299,6 +317,20 @@ void CNavWaypointDescription::clear()
     set(0, 0, -1, 0, 0, 65535, 16384);
 }
 
+CNavRISegmentInfoList::CNavRISegmentInfoList()
+    : m_value(0), m_value2(0), m_value3(0), m_value4(0), m_value5(0), m_value6(0), m_value7(0), m_navRingIdList(8)
+{
+    CHBTrace trace(&traceConstructor);
+    trace.info(sCNavRISegmentInfoListConstructor);
+    m_value = -1;
+    m_value2 = -1;
+    m_value5 = -1;
+    m_value3 = 0;
+    m_value4 = 0;
+    m_value6 = 0;
+    m_value7 = 0;
+}
+
 CNavRISegmentInfoList::~CNavRISegmentInfoList()
 {
     {
@@ -306,7 +338,7 @@ CNavRISegmentInfoList::~CNavRISegmentInfoList()
         trace.info(sCNavRISegmentInfoListDestructor);
         removeAll();
     }
-    m_navRISegmentInfo.handle();
+    m_navRISegmentInfoEntry.handle();
 }
 
 int CNavRISegmentInfo::getWGS84(int &value, int &value2)

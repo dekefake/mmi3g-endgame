@@ -1,12 +1,122 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CZoomPositionC1Ev=0x081db950 _ZN21SWPTrackpointGuidanceC1Ev=0x081de51c _ZN21SWPTrackpointGuidanceD1Ev=0x081de568 _ZN15SWPWaypointInfoC1Ev=0x081de748 _ZN15SWPWaypointInfoD1Ev=0x081de768 */
+#pragma interface
+
 class CAddressName;
 class CHRISegmentId;
 class CNavRequester;
 class CSelectionCriteria;
 class CSignPostText;
+class CWPNavigationFromRGWPData;
+class CZoomPosition;
 class SDirectory;
+class SNavCoreMessage;
 class SNavOrderKey;
+class SWPTrackpointGuidance;
+class SWPWaypointInfo;
 class SXacReader;
+
+class CSNCNavMapImplListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5(CZoomPosition *);
+};
+
+class CSNCNavMapImplBase {
+public:
+    virtual void update();
+
+    int m_pad[4];
+};
+
+class CSNCNavMapImpl : public CSNCNavMapImplBase, public CSNCNavMapImplListener {
+public:
+    void readPositionToManeuver(SNavCoreMessage *navCoreMessage) __asm__("FUN_081e47d0");
+};
+
+class CZoomPosition {
+public:
+    CZoomPosition();
+
+    short m_value;
+    int m_value2;
+    short m_value3;
+    int m_value4;
+    signed char m_flag;
+    signed char m_flag2;
+};
+
+class SNavCoreMessage {
+public:
+    int m_pad[3];
+    int m_value;
+    int m_value2;
+    int m_value3;
+    int m_value4;
+    int m_value5;
+    int m_value6;
+};
+
+class CWPNavigationFromRGWP {
+public:
+    void readWaypointInfo(SNavCoreMessage *) __asm__("FUN_081f7838");
+    void readNextWaypointInfo(SNavCoreMessage *) __asm__("FUN_081f7870");
+    void readTrackpointGuidanceInfo(SNavCoreMessage *navCoreMessage) __asm__("FUN_081f7968");
+
+    int m_pad[12];
+    CWPNavigationFromRGWPData *m_wpNavigationFromRGWPData;
+};
+
+class CGtmDirAccessListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(SWPTrackpointGuidance *);
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12(SWPWaypointInfo *);
+    virtual void v13(SWPWaypointInfo *);
+};
+
+class CWPNavigationFromRGWPDataBase {
+public:
+    virtual void update();
+
+    int m_pad[4];
+};
+
+class CWPNavigationFromRGWPData : public CWPNavigationFromRGWPDataBase, public CGtmDirAccessListener {
+public:
+};
+
+class SWPWaypointInfo {
+public:
+    SWPWaypointInfo();
+    ~SWPWaypointInfo();
+
+    int m_pad[9];
+};
+
+class SWPTrackpointGuidance {
+public:
+    SWPTrackpointGuidance();
+    ~SWPTrackpointGuidance();
+
+    int m_value;
+    int m_value2;
+    int m_value3;
+};
 
 class CReorderResult {
 public:
@@ -39,9 +149,18 @@ public:
 
 class CGtmDirAccess {
 public:
+    bool readNext(void *, int, int &, int &) __asm__("FUN_082335cc");
     int closeDir() __asm__("FUN_08233300");
+    bool readFirst(void *value, int value2, int &value3, int &value4) __asm__("FUN_082337b4");
 
     SDirectory *m_directory;
+    int m_pad;
+    int m_value;
+};
+
+class CRouteTrace {
+public:
+    void print(const char *, ...) __asm__("FUN_08e832b0");
 };
 
 class CDirectionFilter {
@@ -49,12 +168,17 @@ public:
     unsigned m_value;
 };
 
+extern CRouteTrace g_routeTrace __asm__("d_09bde0d4");
+extern const char sCGtmDirAccessGetFirstDirItemDirNotOpen[] __asm__("s_09425880");
+
+void handle10(SDirectory *) __asm__("FUN_08049b5c");
 int closedir(SDirectory *) __asm__("FUN_0804cee0");
-void handle5() __asm__("FUN_081e5494");
+void handle5(CZoomPosition *) __asm__("FUN_081db9b8");
+void handle6() __asm__("FUN_081e5494");
 int storeIntersectionMessage3(unsigned short, int, unsigned short, const void *, int) __asm__("FUN_081e563c");
-void handle6() __asm__("FUN_081e81a0");
-void handle7() __asm__("FUN_081eefc0");
-void handle8() __asm__("FUN_081f80ac");
+void handle7() __asm__("FUN_081e81a0");
+void handle8() __asm__("FUN_081eefc0");
+void handle9() __asm__("FUN_081f80ac");
 int xacScanFarTree(unsigned, int, short, short, int, void *, void *, CDirectionFilter &, unsigned) __asm__("FUN_08270158");
 void handle(int, int value, int value2) __asm__("FUN_081e54dc");
 int storeIntersectionMessage(int value, unsigned short value2, void *value3, int value4) __asm__("FUN_081e56e0");
@@ -65,13 +189,26 @@ void handle4(int, int value, int value2) __asm__("FUN_081f80f4");
 int xacReadTree(unsigned value, int value2, short value3, short value4, int value5, SXacReader *xacReader, CDirectionFilter *directionFilter, unsigned value6) __asm__("FUN_0827040c");
 int searchSegments(unsigned value, int value2, short value3, short value4, void *value5, CDirectionFilter *directionFilter, CDirectionFilter *directionFilter2, unsigned value6) __asm__("FUN_08270438");
 
+void CSNCNavMapImpl::readPositionToManeuver(SNavCoreMessage *navCoreMessage)
+{
+    CZoomPosition zoomPosition;
+    int value = navCoreMessage->m_value3;
+    zoomPosition.m_value = navCoreMessage->m_value;
+    zoomPosition.m_value2 = navCoreMessage->m_value2;
+    zoomPosition.m_value3 = value;
+    int value2 = navCoreMessage->m_value5;
+    zoomPosition.m_value4 = navCoreMessage->m_value4;
+    zoomPosition.m_flag = value2;
+    zoomPosition.m_flag2 = navCoreMessage->m_value6;
+    v5(&zoomPosition);
+    handle5(&zoomPosition);
+}
+
 void handle(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle5();
-            return;
-        }
+        if (!value2)
+            handle6();
     }
 }
 
@@ -88,30 +225,48 @@ int storeIntersectionMessage2(int value, unsigned short value2, void *value3, in
 void handle2(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle6();
-            return;
-        }
+        if (!value2)
+            handle7();
     }
 }
 
 void handle3(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle7();
-            return;
-        }
+        if (!value2)
+            handle8();
     }
+}
+
+void CWPNavigationFromRGWP::readWaypointInfo(SNavCoreMessage *)
+{
+    SWPWaypointInfo wpWaypointInfo;
+    CWPNavigationFromRGWPData *wpNavigationFromRGWPData = m_wpNavigationFromRGWPData;
+    wpNavigationFromRGWPData->v12(&wpWaypointInfo);
+}
+
+void CWPNavigationFromRGWP::readNextWaypointInfo(SNavCoreMessage *)
+{
+    SWPWaypointInfo wpWaypointInfo;
+    CWPNavigationFromRGWPData *wpNavigationFromRGWPData = m_wpNavigationFromRGWPData;
+    wpNavigationFromRGWPData->v13(&wpWaypointInfo);
+}
+
+void CWPNavigationFromRGWP::readTrackpointGuidanceInfo(SNavCoreMessage *navCoreMessage)
+{
+    SWPTrackpointGuidance wpTrackpointGuidance;
+    CWPNavigationFromRGWPData *wpNavigationFromRGWPData = m_wpNavigationFromRGWPData;
+    wpTrackpointGuidance.m_value = navCoreMessage->m_value;
+    wpTrackpointGuidance.m_value2 = navCoreMessage->m_value2;
+    wpTrackpointGuidance.m_value3 = navCoreMessage->m_value3;
+    wpNavigationFromRGWPData->v4(&wpTrackpointGuidance);
 }
 
 void handle4(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle8();
-            return;
-        }
+        if (!value2)
+            handle9();
     }
 }
 
@@ -138,6 +293,19 @@ int CGtmDirAccess::closeDir()
         m_directory = 0;
     }
     return 0;
+}
+
+bool CGtmDirAccess::readFirst(void *value, int value2, int &value3, int &value4)
+{
+    bool result = 0;
+    SDirectory *directory = m_directory;
+    if (directory) {
+        handle10(directory);
+        result = readNext(value, value2, value3, value4);
+    } else {
+        g_routeTrace.print(sCGtmDirAccessGetFirstDirItemDirNotOpen, &m_value);
+    }
+    return result;
 }
 
 int xacReadTree(unsigned value, int value2, short value3, short value4, int value5, SXacReader *xacReader, CDirectionFilter *directionFilter, unsigned value6)

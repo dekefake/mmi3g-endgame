@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CHBBinaryPtrD1Ev=0x083221e0 _ZN12CHBBinaryPtrC1EP15CHBBinaryBuffer=0x0832253c _ZN5CDateC1Ehhh=0x0832a8e2 _ZN16CHBVariantColumnC1Ev=0x0832b36c */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CHBBinaryPtrD1Ev=0x083221e0 _ZN12CHBBinaryPtrC1EP15CHBBinaryBuffer=0x0832253c _ZN19CHBVariantTableItemC1EPv=0x08327244 _ZN15CHBVariantEntryD2Ev=0x08327254 _ZN13CHBVariantRowD2Ev=0x083275a2 _ZN14CHBVariantNodeC1EPv=0x083286bc _ZN5CDateC1Ehhh=0x0832a8e2 _ZN16CHBVariantColumnC1Ev=0x0832b36c */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -44,8 +44,21 @@ public:
     virtual int v7(const char *);
 };
 
+class CHBVariantEntry {
+public:
+    ~CHBVariantEntry();
+};
+
+class CHBVariantTableItem : public CHBVariantEntry {
+public:
+    CHBVariantTableItem(void *);
+
+    int m_pad;
+};
+
 class CHBVariantRow {
 public:
+    ~CHBVariantRow();
     void release() __asm__("FUN_0831cea0");
     void retain() __asm__("FUN_0831cec8");
 
@@ -61,6 +74,12 @@ class CHBVariantValue {
 public:
     signed char m_flag;
     int m_pad;
+};
+
+class CHBVariantNode : public CHBVariantRow {
+public:
+    CHBVariantNode(void *);
+
 };
 
 class CDateTime {
@@ -143,6 +162,8 @@ public:
 };
 
 extern const CHBTraceInfo traceTrigger __asm__("d_09cd8b74");
+extern void *g_value __asm__("d_09cd8c58");
+extern void *g_value2 __asm__("d_09cd8c60");
 extern CHBBinaryBuffer *g_binaryBuffer __asm__("d_09cd8c98");
 extern const char sCHBGDmsSqlFSMCpp[] __asm__("s_09487728");
 extern const char sInitializingHBGDmsSqlFSM[] __asm__("s_0948774c");
@@ -151,16 +172,20 @@ extern const char sRollback[] __asm__("s_094889cc");
 
 int stat(const char *, SFileInfo *) __asm__("FUN_0804c55c");
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
-CHBVariantRow *at(const int *, int) __asm__("FUN_0832777c");
-void handle(const int *) __asm__("FUN_08327934");
-void handle3(void *) __asm__("FUN_08327b68");
-void handle2(void *) __asm__("FUN_08327c28");
-void handle4(CHBBinaryData *) __asm__("FUN_0832c7ac");
+void handle5(int, CHBVariantNode *) __asm__("FUN_0831ceec");
+void handle(int, CHBVariantTableItem *) __asm__("FUN_0832738c");
+CHBVariantRow *at(const int *, unsigned) __asm__("FUN_0832777c");
+void handle2(const int *) __asm__("FUN_08327934");
+void handle4(void *) __asm__("FUN_08327b68");
+void handle3(void *) __asm__("FUN_08327c28");
+void handle6(CHBBinaryData *) __asm__("FUN_0832c7ac");
 void resize3(int, int, CHBVariantColumn *) __asm__("FUN_08333c78");
+void update(int value) __asm__("FUN_083273c4");
 void release(CHBVariantMapData *variantMapData) __asm__("FUN_08327970");
 CHBVariantTableData *set(CHBVariantTableData *variantTableData, CHBVariantTableData2 *variantTableData2) __asm__("FUN_08327c88");
 void resize(CHBVariantValueList *variantValueList) __asm__("FUN_0832836c");
 CHBVariantListData *retain(CHBVariantListData *variantListData, CHBVariantListData2 *variantListData2) __asm__("FUN_083287a0");
+void update2(int value) __asm__("FUN_08328800");
 int hbFileSize(const char *text) __asm__("FUN_08331a58");
 void resize2(int value) __asm__("FUN_08333cf4");
 
@@ -186,19 +211,25 @@ void CHBSqlTransaction::rollback()
     sqlTransactionListener->v7(sRollback);
 }
 
+void update(int value)
+{
+    CHBVariantTableItem variantTableItem(g_value);
+    handle(value, &variantTableItem);
+}
+
 void release(CHBVariantMapData *variantMapData)
 {
-    for (int i = 0; !((unsigned)i >= (unsigned)variantMapData->m_value); i++)
+    for (unsigned i = 0; i < (unsigned)variantMapData->m_value; i++)
         at(&variantMapData->m_value2, i)->release();
-    handle(&variantMapData->m_value2);
+    handle2(&variantMapData->m_value2);
     variantMapData->m_value = 0;
 }
 
 CHBVariantTableData *set(CHBVariantTableData *variantTableData, CHBVariantTableData2 *variantTableData2)
 {
-    handle2(&variantTableData->m_value);
-    variantTableData->m_value = variantTableData2->m_value;
     handle3(&variantTableData->m_value);
+    variantTableData->m_value = variantTableData2->m_value;
+    handle4(&variantTableData->m_value);
     return variantTableData;
 }
 
@@ -217,6 +248,12 @@ CHBVariantListData *retain(CHBVariantListData *variantListData, CHBVariantListDa
     return variantListData;
 }
 
+void update2(int value)
+{
+    CHBVariantNode variantNode(g_value2);
+    handle5(value, &variantNode);
+}
+
 void CSmsTime::setDate(unsigned char value, unsigned char value2, unsigned char value3)
 {
     CDate date(value, value2, value3);
@@ -225,7 +262,7 @@ void CSmsTime::setDate(unsigned char value, unsigned char value2, unsigned char 
 
 void CHBBinaryData::clear()
 {
-    handle4(this);
+    handle6(this);
     {
         CHBBinaryPtr binaryPtr(g_binaryBuffer);
         m_value = binaryPtr.m_value;

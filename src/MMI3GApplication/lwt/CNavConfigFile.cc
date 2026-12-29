@@ -47,9 +47,13 @@ public:
 
 class CLwtDirAccess {
 public:
+    int getNextDirItem(void *, unsigned, int &, int &) __asm__("FUN_08f20118");
     int closeDir() __asm__("FUN_08f20054");
+    int getFirstDirItem(void *value, unsigned value2, int &value3, int &value4) __asm__("FUN_08f20364");
 
     SDirectory *m_directory;
+    int m_pad;
+    int m_value;
 };
 
 class CLwtSDSFileHeader {
@@ -77,10 +81,14 @@ public:
 };
 
 extern const char sLWT[] __asm__("d_0991e668");
+extern char g_data[] __asm__("d_09d5e734");
+extern const char sCLwtDirAccessGetFirstDirItemDirNotOpen[] __asm__("s_0992194c");
 
+void handle(SDirectory *) __asm__("FUN_08049b5c");
 int closedir(SDirectory *) __asm__("FUN_0804cee0");
 void getWayEnd(const void *, const void *, const int &, const short &) __asm__("FUN_0827c708");
 int copyLitText(void *, const char *, int) __asm__("FUN_08cd01ec");
+void lwtTrace(void *, const char *, ...) __asm__("FUN_08f0c568");
 
 void CNavConfigFile::constructLinearizer(const char *)
 {
@@ -120,6 +128,19 @@ int CLwtDirAccess::closeDir()
         m_directory = 0;
     }
     return 0;
+}
+
+int CLwtDirAccess::getFirstDirItem(void *value, unsigned value2, int &value3, int &value4)
+{
+    int result = 0;
+    SDirectory *directory = m_directory;
+    if (directory) {
+        handle(directory);
+        result = getNextDirItem(value, value2, value3, value4);
+    } else {
+        lwtTrace(g_data, sCLwtDirAccessGetFirstDirItemDirNotOpen, &m_value);
+    }
+    return result;
 }
 
 int CLwtSDSFileHeader::setLanguage(const char *text)

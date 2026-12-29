@@ -2,9 +2,17 @@
 class CPagerClientData;
 class SNameCache;
 
+class SotAcdSotChunkInfoData {
+public:
+    int m_pad[4];
+};
+
 class SotAcdSotChunkInfo {
 public:
     void moveChunk(int value, int value2) __asm__("FUN_08f43e18");
+
+    int m_pad[3];
+    SotAcdSotChunkInfoData m_sotAcdSotChunkInfoData[1];
 };
 
 class CLwtAddressDetail {
@@ -19,11 +27,6 @@ public:
 class CRouteTrace {
 public:
     void print(const char *, ...) __asm__("FUN_08e832b0");
-};
-
-class SotAcdSotChunkInfoData {
-public:
-    int m_pad[4];
 };
 
 class CPagerClientData {
@@ -52,7 +55,7 @@ void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 int formatText(void *, const char *, ...) __asm__("FUN_0804bf58");
 int xacCompareNames(CStreamDataData *, CStreamDataData2 *) __asm__("FUN_08277cd4");
 int writeString(void *, unsigned, unsigned &, int, const char *) __asm__("FUN_08e9d8fc");
-void handle(void *, void *) __asm__("FUN_08f43da4");
+void handle(SotAcdSotChunkInfoData *, SotAcdSotChunkInfoData *) __asm__("FUN_08f43da4");
 int getDistinctParent(SNameCache *, int, void *, int) __asm__("FUN_0938fdbc");
 int writeText(void *value, unsigned value2, unsigned &value3, const char *text) __asm__("FUN_08e9da00");
 int append(CLwtAddressDetail *lwtAddressDetail, int value, const unsigned &value2, void *value3) __asm__("FUN_0938a26c");
@@ -65,12 +68,12 @@ int writeText(void *value, unsigned value2, unsigned &value3, const char *text)
 
 void SotAcdSotChunkInfo::moveChunk(int value, int value2)
 {
-    void *result = ((unsigned)value << 4) + this + 12;
-    SotAcdSotChunkInfoData sotAcdSotChunkInfoData;
-    copyMemory(&sotAcdSotChunkInfoData, result, 16);
-    void *result2 = ((unsigned)value2 << 4) + this + 12;
-    handle(result, result2);
-    handle(result2, &sotAcdSotChunkInfoData);
+    SotAcdSotChunkInfoData *sotAcdSotChunkInfoData = &m_sotAcdSotChunkInfoData[(unsigned)value];
+    SotAcdSotChunkInfoData sotAcdSotChunkInfoData2;
+    copyMemory(&sotAcdSotChunkInfoData2, sotAcdSotChunkInfoData, 16);
+    SotAcdSotChunkInfoData *sotAcdSotChunkInfoData3 = &m_sotAcdSotChunkInfoData[(unsigned)value2];
+    handle(sotAcdSotChunkInfoData, sotAcdSotChunkInfoData3);
+    handle(sotAcdSotChunkInfoData3, &sotAcdSotChunkInfoData2);
 }
 
 int append(CLwtAddressDetail *lwtAddressDetail, int value, const unsigned &value2, void *value3)

@@ -79,9 +79,9 @@ void update3(CHBLogFuncBase *logFuncBase) __asm__("FUN_08c6bd9c");
 void update(CHBLogFuncBase *logFuncBase)
 {
     logFuncBase->reset();
-    for (int i = 0; !(i >= logFuncBase->m_parameterRecords.value()); i++) {
+    for (int i = 0; i < logFuncBase->m_parameterRecords.value(); i++) {
         CHBParameterArray parameterArray(logFuncBase->m_parameterRecords.at(i).m_parameterArray);
-        for (int j = 1; !(j >= parameterArray.value()); j++)
+        for (int j = 1; j < parameterArray.value(); j++)
             parameterArray.at(j)->update();
     }
 }
@@ -89,9 +89,9 @@ void update(CHBLogFuncBase *logFuncBase)
 void update2(CHBLogFuncBase *logFuncBase)
 {
     logFuncBase->reset();
-    for (int i = 0; !(i >= logFuncBase->m_parameterRecords.value()); i++) {
+    for (int i = 0; i < logFuncBase->m_parameterRecords.value(); i++) {
         CHBParameterArray parameterArray(logFuncBase->m_parameterRecords.at(i).m_parameterArray);
-        for (int j = 1; !(j >= parameterArray.value()); j++)
+        for (int j = 1; j < parameterArray.value(); j++)
             parameterArray.at(j)->update();
     }
 }
@@ -111,9 +111,9 @@ void sendChannelErrorByte(CHBLogFuncMotherDataChannel *logFuncMotherDataChannel,
 void update3(CHBLogFuncBase *logFuncBase)
 {
     logFuncBase->reset();
-    for (int i = 0; !(i >= logFuncBase->m_parameterRecords.value()); i++) {
+    for (int i = 0; i < logFuncBase->m_parameterRecords.value(); i++) {
         CHBParameterArray parameterArray(logFuncBase->m_parameterRecords.at(i).m_parameterArray);
-        for (int j = 1; !(j >= parameterArray.value()); j++)
+        for (int j = 1; j < parameterArray.value(); j++)
             parameterArray.at(j)->update();
     }
 }

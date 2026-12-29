@@ -141,6 +141,11 @@ public:
     SMemoryBlock m_memoryBlock;
 };
 
+class CCrossingAreaData2 {
+public:
+    int m_pad[8];
+};
+
 class CISPosIo {
 public:
     void clear() __asm__("FUN_08ee1dd4");
@@ -161,7 +166,7 @@ extern CSensorChannel g_sensorChannel4 __asm__("d_09d2ab18");
 extern CSensorChannel g_sensorChannel3 __asm__("d_09d2ab28");
 extern CSensorChannel g_sensorChannel2 __asm__("d_09d2ab38");
 extern CSensorChannel g_sensorChannel __asm__("d_09d2ab48");
-extern char g_data2[] __asm__("d_09d329f4");
+extern CCrossingAreaData2 g_crossingAreaData2[] __asm__("d_09d329f4");
 extern int g_value2 __asm__("d_09d32c9c");
 extern const char sFileQPlatformMostdevCollectNavsubsystemSrcNavCor[] __asm__("s_09918dc0");
 extern const char sPdrToManyFilesInDirectory[] __asm__("s_09919adc");
@@ -301,7 +306,7 @@ int addRouteFile(const char *text, int, int, int value)
         g_routeTrace2.print(sPdrToManyFilesInDirectory, result, value);
         result2 = -3;
     } else {
-        hbStrncpy(((unsigned)result << 5) + g_data2, text, 32);
+        hbStrncpy(&g_crossingAreaData2[(unsigned)result], text, 32);
         result2 = 0;
         g_value2++;
     }

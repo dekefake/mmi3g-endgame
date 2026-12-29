@@ -87,7 +87,7 @@ void handle2(SFufState *, const int &, const int &) __asm__("FUN_08e6f238");
 
 CBranchNode::~CBranchNode()
 {
-    for (int i = 0; !(i >= m_patternCommandList.m_value); i++) {
+    for (int i = 0; i < m_patternCommandList.m_value; i++) {
         CBranchNodeListener *branchNodeListener = *m_patternCommandList.at(i);
         if (branchNodeListener)
             branchNodeListener->v1();

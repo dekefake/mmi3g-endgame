@@ -44,7 +44,7 @@ public:
     int m_value;
 };
 
-CHBVariant *at(const int *, int) __asm__("FUN_08328140");
+CHBVariant *at(const int *, unsigned) __asm__("FUN_08328140");
 void handle(const int *) __asm__("FUN_0832836c");
 int get(CFDCurvePreparationData *fdCurvePreparationData) __asm__("FUN_082f9fcc");
 int get2(CFDLeaveMotorwayPreparationData *fdLeaveMotorwayPreparationData) __asm__("FUN_082fadc0");
@@ -79,7 +79,7 @@ int get5(CFDRoadNetworkFollowVeryLongStatusData *fdRoadNetworkFollowVeryLongStat
 
 void CHBVariantListData::clear()
 {
-    for (int i = 0; !((unsigned)i >= (unsigned)m_value); i++)
+    for (unsigned i = 0; i < (unsigned)m_value; i++)
         at(&m_value2, i)->release();
     handle(&m_value2);
     m_value = 0;

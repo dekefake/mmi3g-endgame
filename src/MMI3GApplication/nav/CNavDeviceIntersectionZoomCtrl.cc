@@ -1,7 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CNavTrailIdC1ERS_=0x08e59574 _ZN11CNavTrailIdD1Ev=0x08e59598 */
+#pragma interface
+
 class CGrmMostMsgMRDData2;
 class CGrmMostMsgRouteInfoData2;
+class CHBMessageAddress;
 class CMostHandle;
 class CMostMsgStreamData;
 class CNavDeviceNavTrailMgtCtrlData;
@@ -9,6 +12,7 @@ class CNetworkLong;
 class CSNCNavIntersectionZoomProxy;
 class CSNCNavNavTrailMgtProxy;
 class CZoomFormat;
+class SNavCoreMessage;
 class SNavCoreTrailId;
 class SNavDataQueue;
 
@@ -74,6 +78,72 @@ public:
     int m_pad[5];
 };
 
+class CSNCNavRouteImplListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27(CHBMessageAddress *, const short *);
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39(CHBMessageAddress *, const short *);
+};
+
+class CSNCNavRouteImplBase {
+public:
+    virtual void update();
+
+    int m_pad[4];
+};
+
+class CSNCNavRouteImpl : public CSNCNavRouteImplBase, public CSNCNavRouteImplListener {
+public:
+    void convertId(SNavCoreTrailId *navCoreTrailId, CNavTrailId &navTrailId) __asm__("FUN_081e957c");
+    void readStartGuidance(SNavCoreMessage *navCoreMessage, CHBMessageAddress &messageAddress) __asm__("FUN_081e9634");
+    void readChangeRouteOptions(SNavCoreMessage *navCoreMessage, CHBMessageAddress &messageAddress) __asm__("FUN_081e96c4");
+};
+
+class SNavCoreMessage {
+public:
+    int m_pad[2];
+    int m_value;
+    int m_pad2;
+    int m_value2;
+};
+
 class CMostMsgStream {
 public:
     void replaceNetworkLong(CNetworkLong &networkLong, unsigned value) __asm__("FUN_082045b4");
@@ -105,6 +175,18 @@ public:
 class CRouteTrace {
 public:
     void print(const char *, ...) __asm__("FUN_08e832b0");
+};
+
+class CGrmSendOption {
+public:
+    bool appendSigned(int value, const char *text) __asm__("FUN_08e7cec4");
+    bool appendUnsigned(unsigned value, const char *text) __asm__("FUN_08e7cf70");
+    bool appendLong(int value, const char *text) __asm__("FUN_08e7d01c");
+
+    int m_pad;
+    int m_value;
+    int m_pad2[63];
+    unsigned m_value2;
 };
 
 class CGrmSendOptionData {
@@ -139,17 +221,12 @@ public:
     int m_value2;
 };
 
-class CSNCNavRouteImpl {
-public:
-    void convertId(SNavCoreTrailId *navCoreTrailId, CNavTrailId &navTrailId) __asm__("FUN_081e957c");
-};
-
 extern CRouteTrace g_routeTrace __asm__("d_09b9e6ec");
 extern const char sCGrmMostMsgHRIBaseUpdateListSizeNoPositionOfList[] __asm__("s_0941b9c0");
 
 void handle5(CZoomFormat *) __asm__("FUN_081db9c8");
 void handle14(CZoomFormat *) __asm__("FUN_081db9fc");
-int *handle29(const int *, int) __asm__("FUN_08202040");
+int *handle29(const int *, unsigned) __asm__("FUN_08202040");
 int handle30(int, int, const int &, int) __asm__("FUN_082040f4");
 int writeLongValue(void *, unsigned, const unsigned &, CNetworkLong &) __asm__("FUN_082044f0");
 void handle28() __asm__("FUN_08208018");
@@ -178,6 +255,9 @@ int handle24(int) __asm__("FUN_08e0ad48");
 int handle25(int) __asm__("FUN_08e0ad64");
 int handle26(int) __asm__("FUN_08e0ad80");
 int handle27(const int *) __asm__("FUN_08e11310");
+bool appendSigned(int, const char *, void *, unsigned, const unsigned &) __asm__("FUN_08e7ce48");
+bool appendUnsigned(unsigned, const char *, void *, unsigned, const unsigned &) __asm__("FUN_08e7cef4");
+bool appendLong(int, const char *, void *, unsigned, const unsigned &) __asm__("FUN_08e7cfa0");
 int writeShort2(void *, int, const int &, unsigned char) __asm__("FUN_08e9d3fc");
 int writeInt(void *, int, const int &, int) __asm__("FUN_08e9d578");
 void hriQueue_handle(SNavDataQueue *, int value, int, int, const void *, unsigned) __asm__("FUN_081fcdc8");
@@ -241,24 +321,32 @@ void CSNCNavRouteImpl::convertId(SNavCoreTrailId *navCoreTrailId, CNavTrailId &n
     navTrailId2.convert(navCoreTrailId);
 }
 
+void CSNCNavRouteImpl::readStartGuidance(SNavCoreMessage *navCoreMessage, CHBMessageAddress &messageAddress)
+{
+    short value = navCoreMessage->m_value;
+    v27(&messageAddress, &value);
+}
+
+void CSNCNavRouteImpl::readChangeRouteOptions(SNavCoreMessage *navCoreMessage, CHBMessageAddress &messageAddress)
+{
+    short value = navCoreMessage->m_value2;
+    v39(&messageAddress, &value);
+}
+
 void hriQueue_handle(SNavDataQueue *, int value, int, int, const void *, unsigned)
 {
-    if (value == 1) {
+    if (value == 1)
         handle28();
-        return;
-    }
 }
 
 int *update(CGrmSendOptionData *grmSendOptionData)
 {
-    int result = 0;
-    int *result2;
-    do {
-        result2 = handle29(&grmSendOptionData->m_value, result);
-        *result2 = 0;
-        result = result + 1;
-    } while (!((unsigned)result > (unsigned)7));
-    return result2;
+    int *result;
+    for (unsigned i = 0; i < 8; i++) {
+        result = handle29(&grmSendOptionData->m_value, i);
+        *result = 0;
+    }
+    return result;
 }
 
 int set(CGrmMostMsgRouteInfoData *grmMostMsgRouteInfoData, int value, int value2)
@@ -285,9 +373,22 @@ void CGrmMostMsgHRIBase::setFieldCount(int value)
     if (value2) {
         int value3 = 0;
         writeInt(value2, 4, value3, value);
-        return;
     } else {
         g_routeTrace.print(sCGrmMostMsgHRIBaseUpdateListSizeNoPositionOfList);
-        return;
     }
+}
+
+bool CGrmSendOption::appendSigned(int value, const char *text)
+{
+    return ::appendSigned(value, text, &m_value, 256, m_value2);
+}
+
+bool CGrmSendOption::appendUnsigned(unsigned value, const char *text)
+{
+    return ::appendUnsigned(value, text, &m_value, 256, m_value2);
+}
+
+bool CGrmSendOption::appendLong(int value, const char *text)
+{
+    return ::appendLong(value, text, &m_value, 256, m_value2);
 }

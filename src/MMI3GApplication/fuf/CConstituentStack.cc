@@ -48,7 +48,7 @@ void handle(CConstituentStack *) __asm__("FUN_08e5f3b0");
 
 CConstituentStack::~CConstituentStack()
 {
-    while (!!m_value) {
+    while (m_value) {
         last().release();
         pop();
     }
@@ -57,7 +57,7 @@ CConstituentStack::~CConstituentStack()
 
 CConstituentStates::~CConstituentStates()
 {
-    while (!!m_value) {
+    while (m_value) {
         last().release();
         pop();
     }

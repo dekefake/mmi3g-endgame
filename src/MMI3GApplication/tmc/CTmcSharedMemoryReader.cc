@@ -51,6 +51,11 @@ public:
     void append(const int *) __asm__("FUN_0805f580");
 };
 
+class CTmcSharedMemory {
+public:
+    int readOnRoute(unsigned, const int &) __asm__("FUN_080fb0ec");
+};
+
 class CGMapSettingsListenerListData {
 public:
     int m_pad;
@@ -61,6 +66,12 @@ class CGTmcRouteFilterData {
 public:
     int m_pad;
     CItemList m_itemList;
+};
+
+class CGTmcRouteFilterData2 {
+public:
+    int m_pad[5];
+    CTmcSharedMemory *m_tmcSharedMemory;
 };
 
 class CTmcLog {
@@ -76,6 +87,7 @@ extern const char sInc[] __asm__("s_093e746c");
 
 void resize(CGMapSettingsListenerListData *mapSettingsListenerListData) __asm__("FUN_080f9904");
 void append(CGTmcRouteFilterData *tmcRouteFilterData, int value) __asm__("FUN_080f99c8");
+int readOnRoute(CGTmcRouteFilterData2 *tmcRouteFilterData2, const unsigned &value) __asm__("FUN_080f9a58");
 
 void CTmcStorageIdUpdate::append(unsigned value)
 {
@@ -100,7 +112,7 @@ void CTmcSharedMemoryReader::inserted(int inc, CHBString &string)
 
 void resize(CGMapSettingsListenerListData *mapSettingsListenerListData)
 {
-    for (int i = 0; !(i >= mapSettingsListenerListData->m_mapViewConfigurationList.m_value); i++) {
+    for (int i = 0; i < mapSettingsListenerListData->m_mapViewConfigurationList.m_value; i++) {
         CElement *element = mapSettingsListenerListData->m_mapViewConfigurationList.at(i);
         if (element)
             element->v1();
@@ -112,6 +124,17 @@ void resize(CGMapSettingsListenerListData *mapSettingsListenerListData)
 void append(CGTmcRouteFilterData *tmcRouteFilterData, int value)
 {
     tmcRouteFilterData->m_itemList.append(&value);
+}
+
+int readOnRoute(CGTmcRouteFilterData2 *tmcRouteFilterData2, const unsigned &value)
+{
+    CTmcSharedMemory *tmcSharedMemory = tmcRouteFilterData2->m_tmcSharedMemory;
+    if (tmcSharedMemory) {
+        int value2 = 0;
+        tmcSharedMemory->readOnRoute(value, value2);
+        return value2;
+    }
+    return 0;
 }
 
 void CTmcLog::write(CHBString &string)

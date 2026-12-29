@@ -87,6 +87,7 @@ extern CSensorChannel g_sensorChannel __asm__("d_09d6fc28");
 extern const char sPD0022BaseE00120071207[] __asm__("s_0992455c");
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
+int tmcCountMessages(void *, int &, int &, int &, int &, int) __asm__("FUN_082508b0");
 unsigned handle8(int, int, int, int) __asm__("FUN_08258f50");
 int xacGetCountry2(const int &, const int &) __asm__("FUN_08285cb4");
 int xacFindCountry(const int &, const char *) __asm__("FUN_082863f8");
@@ -99,6 +100,7 @@ const int *handle5(void *, const int &) __asm__("FUN_08f3819e");
 int handle6() __asm__("FUN_08f3e500");
 int write(CTmcTraceStream *tmcTraceStream) __asm__("FUN_08f339a8");
 int update(int value) __asm__("FUN_08f3e600");
+int readCounters(void *value, int &value2, int &value3, int &value4, int &value5) __asm__("FUN_08f475dc");
 unsigned eventKey(int value, int value2, int value3, int value4) __asm__("FUN_08f4763c");
 int xacGetCountry(const char *text) __asm__("FUN_08f48f88");
 
@@ -154,6 +156,11 @@ void SotLogTelegram::add(unsigned value)
         cdmTraceValue.set(value);
         result = m_cdmTraceValues.append(&cdmTraceValue);
     }
+}
+
+int readCounters(void *value, int &value2, int &value3, int &value4, int &value5)
+{
+    return tmcCountMessages(value, value2, value3, value4, value5, 1);
 }
 
 unsigned eventKey(int value, int value2, int value3, int value4)

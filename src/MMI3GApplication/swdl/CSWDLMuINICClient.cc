@@ -204,7 +204,7 @@ CSwdlStartApplicationList::~CSwdlStartApplicationList()
 void CSwdlStateManager::continueUpdate()
 {
     CHBTrace trace(&traceDumpStates);
-    for (int i = 0; !(i >= m_swStateMap.m_value); i++) {
+    for (int i = 0; i < m_swStateMap.m_value; i++) {
         if (trace.isEnabled(64))
             trace.debug(sCASWDLManagerStatesDumpStates, m_swStateMap.key(i), m_swStateMap.value(i));
     }

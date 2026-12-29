@@ -93,11 +93,9 @@ void CGDriveImpl::setDriveSpeed(const int &value, const int &value2, const int &
     if (value4 == 2) {
         int result = value4;
         m_driveIf.notifySelect(result);
-        return;
     } else {
         m_value2 = 0;
         handle(&m_value, value, value2, value3);
-        return;
     }
 }
 
@@ -107,13 +105,11 @@ void updateDriveEnabled(CGDriveImplData *driveImplData)
     if (value == 2) {
         int result = value;
         driveImplData->m_driveIf.notifySelect(result);
-        return;
     } else {
         driveImplData->m_value2 = 0;
         handle2(&driveImplData->m_value);
         int value2 = 1;
         driveImplData->m_driveIf.updateDriveEnabled(value2);
-        return;
     }
 }
 
@@ -123,12 +119,10 @@ void updateDriveEnabled2(CGDriveImplData2 *driveImplData2)
     if (value == 2) {
         int result = value;
         driveImplData2->m_driveIf.notifySelect(result);
-        return;
     } else {
         driveImplData2->m_value2 = 0;
         handle3(&driveImplData2->m_value);
         int value2 = 0;
         driveImplData2->m_driveIf.updateDriveEnabled(value2);
-        return;
     }
 }

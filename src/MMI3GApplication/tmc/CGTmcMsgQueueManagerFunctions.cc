@@ -7,9 +7,7 @@ void onTmcMsgQueueEvent(CTmcMsgQueue *, int value, int value2) __asm__("FUN_080e
 void onTmcMsgQueueEvent(CTmcMsgQueue *, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle();
-            return;
-        }
     }
 }

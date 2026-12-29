@@ -25,13 +25,17 @@ public:
     int handle13(int value) __asm__("FUN_08fbc1f0");
     int update6() __asm__("FUN_08fbc21a");
     int handle14(int value) __asm__("FUN_08fbc2ac");
-    int handle15(int, int, int value) __asm__("FUN_08fbc368");
-    int handle16(int, int, int value) __asm__("FUN_08fbc440");
-    int handle17(int, int, int value) __asm__("FUN_08fbc494");
-    int handle18(int, int, int value) __asm__("FUN_08fbc5c4");
-    int handle19(int, int, int value) __asm__("FUN_08fbc5ee");
-    int handle20(int, int, int value) __asm__("FUN_08fbc7c8");
-    int handle21(int, int, int value) __asm__("FUN_08fbcb3e");
+    int handle15(int, int, int, int, int value) __asm__("FUN_08fbc33e");
+    int handle16(int, int, int value) __asm__("FUN_08fbc368");
+    int handle17(int, int, int value) __asm__("FUN_08fbc440");
+    int handle18(int, int, int value) __asm__("FUN_08fbc494");
+    int handle19(int, int, int value) __asm__("FUN_08fbc5c4");
+    int handle20(int, int, int value) __asm__("FUN_08fbc5ee");
+    int handle21(int, int, int, int value) __asm__("FUN_08fbc72a");
+    int handle22(int, int, int value) __asm__("FUN_08fbc7c8");
+    int handle23(int, int, int, int value) __asm__("FUN_08fbc828");
+    int handle24(int, int, int, int value) __asm__("FUN_08fbcb14");
+    int handle25(int, int, int value) __asm__("FUN_08fbcb3e");
 
     int m_pad[6];
     int m_value;
@@ -132,8 +136,8 @@ public:
     virtual int v88(int, int);
     virtual void v89();
     virtual void v90();
-    virtual void v91();
-    virtual void v92();
+    virtual int v91(int, int);
+    virtual int v92(int, int);
     virtual void v93();
     virtual void v94();
     virtual void v95();
@@ -172,7 +176,7 @@ public:
     virtual void v128();
     virtual void v129();
     virtual void v130();
-    virtual void v131();
+    virtual int v131(int, int);
     virtual void v132();
     virtual void v133();
     virtual int v134(int, int);
@@ -181,7 +185,7 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual void v140();
+    virtual int v140(int, int);
     virtual void v141();
     virtual void v142();
     virtual int v143(int, int);
@@ -399,12 +403,12 @@ int CASWDLBthsUpdate::handle14(int value)
     return 1;
 }
 
-int CASWDLBthsUpdate::handle15(int, int, int value)
+int CASWDLBthsUpdate::handle15(int, int, int, int, int value)
 {
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
         if (swdlBthsUpdateListener)
-            swdlBthsUpdateListener->v143(2, value);
+            swdlBthsUpdateListener->v140(2, value);
     }
     return 1;
 }
@@ -414,7 +418,7 @@ int CASWDLBthsUpdate::handle16(int, int, int value)
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
         if (swdlBthsUpdateListener)
-            swdlBthsUpdateListener->v147(2, value);
+            swdlBthsUpdateListener->v143(2, value);
     }
     return 1;
 }
@@ -424,7 +428,7 @@ int CASWDLBthsUpdate::handle17(int, int, int value)
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
         if (swdlBthsUpdateListener)
-            swdlBthsUpdateListener->v153(2, value);
+            swdlBthsUpdateListener->v147(2, value);
     }
     return 1;
 }
@@ -434,7 +438,7 @@ int CASWDLBthsUpdate::handle18(int, int, int value)
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
         if (swdlBthsUpdateListener)
-            swdlBthsUpdateListener->v72(2, value);
+            swdlBthsUpdateListener->v153(2, value);
     }
     return 1;
 }
@@ -454,12 +458,52 @@ int CASWDLBthsUpdate::handle20(int, int, int value)
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
         if (swdlBthsUpdateListener)
+            swdlBthsUpdateListener->v72(2, value);
+    }
+    return 1;
+}
+
+int CASWDLBthsUpdate::handle21(int, int, int, int value)
+{
+    if (m_value) {
+        CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
+        if (swdlBthsUpdateListener)
+            swdlBthsUpdateListener->v92(2, value);
+    }
+    return 1;
+}
+
+int CASWDLBthsUpdate::handle22(int, int, int value)
+{
+    if (m_value) {
+        CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
+        if (swdlBthsUpdateListener)
             swdlBthsUpdateListener->v88(2, value);
     }
     return 1;
 }
 
-int CASWDLBthsUpdate::handle21(int, int, int value)
+int CASWDLBthsUpdate::handle23(int, int, int, int value)
+{
+    if (m_value) {
+        CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
+        if (swdlBthsUpdateListener)
+            swdlBthsUpdateListener->v91(2, value);
+    }
+    return 1;
+}
+
+int CASWDLBthsUpdate::handle24(int, int, int, int value)
+{
+    if (m_value) {
+        CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;
+        if (swdlBthsUpdateListener)
+            swdlBthsUpdateListener->v131(2, value);
+    }
+    return 1;
+}
+
+int CASWDLBthsUpdate::handle25(int, int, int value)
 {
     if (m_value) {
         CASWDLBthsUpdateListener *swdlBthsUpdateListener = m_swdlBthsUpdateListener;

@@ -60,7 +60,7 @@ void CGHydraInterfaceStub::notifyAttribute(SGNavigableRange *navigableRange)
 {
     if (m_value2 == 2) {
         bool result = m_navigableRange == *navigableRange;
-        if (!!result)
+        if (result)
             return;
     }
     copyMemory(&m_navigableRange, navigableRange, 40);
@@ -71,7 +71,7 @@ void CGHydraInterfaceStub::notifyAttribute2(CGLayerInfoList *layerInfoList)
 {
     if (m_value == 2) {
         int result = handle(&m_layerInfoList, layerInfoList);
-        if (!!result)
+        if (result)
             return;
     }
     m_layerInfoList = *layerInfoList;
@@ -86,8 +86,6 @@ int hasReferences(CGLitControllerData *litControllerData)
 CHeapReference::~CHeapReference()
 {
     CNdlDatabase *ndlDatabase = m_ndlDatabase;
-    if (ndlDatabase) {
+    if (ndlDatabase)
         ndlDatabase->unlock();
-        return;
-    }
 }

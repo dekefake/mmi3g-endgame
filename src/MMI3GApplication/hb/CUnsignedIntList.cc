@@ -11,6 +11,7 @@ class CHBLogDevBase;
 class CHBLogDevKey;
 class CHBProxyBase;
 class CHBStringList;
+class CHBThreadAddress;
 class CHBThreadContextHandover;
 class CHBTraceChannel;
 class CHBTraceEnvironment;
@@ -129,15 +130,25 @@ public:
     CHBTraceConfig *m_traceConfig;
 };
 
+class CUnsignedIntListData3 {
+public:
+    CHBThreadContextHandover *m_threadContextHandover;
+    int m_value;
+    const int *m_value2;
+    CHBThreadAddress *m_threadAddress;
+    CHBTraceConfig *m_traceConfig;
+};
+
 void callback() __asm__("FUN_08069e4c");
 void callback2() __asm__("FUN_08069e90");
+void callback3() __asm__("FUN_08069ed0");
 extern char g_data[] __asm__("d_093d2c98");
 extern int g_value __asm__("d_09a31820");
 extern const CHBTraceInfo traceRequestSetSubnetCommunicationState __asm__("d_09a6aecc");
 extern const char sCHBMOSTServiceBrokerImplRequestSetSubnetCommunic[] __asm__("s_093d3024");
 
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
-int handle2(CHBLogDevRegistry *, const unsigned short &, void *const &) __asm__("FUN_080677c4");
+int handle2(CHBLogDevRegistry *, const unsigned short &, CHBLogDevBase *const &) __asm__("FUN_080677c4");
 void resize(CHBInterfaceWatchList *, int, CHBInterfaceWatch *) __asm__("FUN_080708f0");
 CHBProxyBase *handle3(const char *, const int &) __asm__("FUN_08071b64");
 void hbTraceEvent(int, const void *, unsigned) __asm__("FUN_0807f834");
@@ -145,6 +156,7 @@ unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_08083
 const int *handle(CHBRegistryProvider *) __asm__("FUN_080856bc");
 unsigned short hbStartWatchdog(CHBErrorReceiver &errorReceiver, CHBListIntHandover &listIntHandover, const int &value, const char *text) __asm__("FUN_080693a8");
 unsigned short hbStartTrace(CHBThreadContextHandover &threadContextHandover, CHBTraceEnvironment &traceEnvironment, CHBTraceConfig &traceConfig, const char *text) __asm__("FUN_080693f8");
+unsigned short hbStartService(CHBThreadContextHandover &threadContextHandover, int value, const int &value2, CHBThreadAddress &threadAddress, CHBTraceConfig &traceConfig, const char *text) __asm__("FUN_08069448");
 void read(CHBEventThread *eventThread) __asm__("FUN_0806d04c");
 void findRoles(CHBString &string, CHBStringList &stringList) __asm__("FUN_0806d688");
 void hbRunComponentHook(const int &value) __asm__("FUN_0806ff70");
@@ -194,9 +206,21 @@ unsigned short hbStartTrace(CHBThreadContextHandover &threadContextHandover, CHB
     return createThread(callback2, &unsignedIntListData2, text);
 }
 
+unsigned short hbStartService(CHBThreadContextHandover &threadContextHandover, int value, const int &value2, CHBThreadAddress &threadAddress, CHBTraceConfig &traceConfig, const char *text)
+{
+    CUnsignedIntListData3 unsignedIntListData3;
+    hbMemset(&unsignedIntListData3, 0, 20);
+    unsignedIntListData3.m_threadContextHandover = &threadContextHandover;
+    unsignedIntListData3.m_value = value;
+    unsignedIntListData3.m_value2 = &value2;
+    unsignedIntListData3.m_threadAddress = &threadAddress;
+    unsignedIntListData3.m_traceConfig = &traceConfig;
+    return createThread(callback3, &unsignedIntListData3, text);
+}
+
 void read(CHBEventThread *eventThread)
 {
-    while (eventThread->m_value && !!eventThread->m_traceChannel->m_value) {
+    while (eventThread->m_value && eventThread->m_traceChannel->m_value) {
         eventThread->run();
         eventThread->m_traceChannel->read(2000);
     }

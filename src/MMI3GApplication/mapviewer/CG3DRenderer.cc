@@ -49,7 +49,7 @@ void CG3DRenderer::resetTiles()
     int result = 187;
     if (m_value != 1)
         result = result - 11;
-    for (int i = 0; !(i >= result); i++)
+    for (int i = 0; i < result; i++)
         reset(m_cG3DTileList.at(i));
 }
 

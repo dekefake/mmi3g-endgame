@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN13CG3DRectangleC1ER11CScreenRect=0x08d0b6cc */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -14,6 +14,8 @@ class CGGlobeRendererData;
 class CGGlobeRendererListener;
 class CGTileSize;
 class CHBTraceArg;
+class CSGRendererImageList;
+class CScreenRect;
 class CScreenSize;
 
 class CHBTraceRecorder {
@@ -42,12 +44,33 @@ public:
     int m_value2;
 };
 
+class CG3DRectangle {
+public:
+    CG3DRectangle(CScreenRect &);
+    CG3DRectangle();
+    void unite(const CG3DRectangle &) __asm__("FUN_08d0cfbc");
+
+    int m_pad[4];
+};
+
 class CG2DRenderer {
 public:
     void wakeup() __asm__("FUN_09313184");
+    void handle(int value, int value2, int value3) __asm__("FUN_0931330c");
+    void unite(CScreenRect *screenRect) __asm__("FUN_09313334");
 
-    int m_pad[1011];
+    int m_pad[111];
     int m_value;
+    int m_pad2[883];
+    CG3DRectangle m_cG3DRectangle;
+    int m_pad3[12];
+    int m_value2;
+    int m_value3;
+};
+
+class CGGRImageInstanceGroup {
+public:
+    int isDrawn() __asm__("FUN_0931ebec");
 };
 
 class CGRenderer {
@@ -67,8 +90,13 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6(CGGlobeRendererData2 *);
+    static int isDrawn(int, CGGRImageInstanceGroup *grImageInstanceGroup) __asm__("FUN_0931b334");
     static void handle(int, CGGlobeRendererListener *globeRendererListener) __asm__("FUN_0931b644");
     void set(CGGlobeRendererData *globeRendererData) __asm__("FUN_0931b688");
+    void removeImage(int value) __asm__("FUN_0931cef4");
+
+    int m_pad[112];
+    CSGRendererImageList *m_rendererImageList;
 };
 
 class CGGlobeRendererData {
@@ -377,8 +405,10 @@ extern const char sInitializing25DRenderer[] __asm__("s_09a0c068");
 
 short createThread2(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
-int handle(int) __asm__("FUN_0931e0b4");
-void handle2(int) __asm__("FUN_0931e138");
+void removeImage(CSGRendererImageList *, const int *) __asm__("FUN_092ff7fc");
+int handle2(int) __asm__("FUN_0931e0b4");
+void handle3(int) __asm__("FUN_0931e138");
+void handle(const int *, int, int, int, int) __asm__("FUN_093215d4");
 int handleMapViewer3GSetLightSrcDir() __asm__("FUN_092e23fc");
 int enter(CHBRunnable *runnable) __asm__("FUN_0931e15c");
 short createThread(int value, const char *text) __asm__("FUN_0931e1bc");
@@ -423,7 +453,24 @@ void CG25DRenderer2::init()
 void CG2DRenderer::wakeup()
 {
     CHBTrace trace(&traceWakeup);
-    m_value = 1;
+    m_value2 = 1;
+}
+
+void CG2DRenderer::handle(int value, int value2, int value3)
+{
+    ::handle(&m_value3, value, value2, value3, m_value);
+}
+
+void CG2DRenderer::unite(CScreenRect *screenRect)
+{
+    m_cG3DRectangle.unite(CG3DRectangle(*screenRect));
+}
+
+int CGGlobeRenderer::isDrawn(int, CGGRImageInstanceGroup *grImageInstanceGroup)
+{
+    if (grImageInstanceGroup)
+        return grImageInstanceGroup->isDrawn();
+    return 1;
 }
 
 void CGRenderer::setImageInstanceGroupType(int groups)
@@ -451,17 +498,22 @@ void CGGlobeRenderer::set(CGGlobeRendererData *globeRendererData)
     globeRendererData->m_value2 -= value;
 }
 
+void CGGlobeRenderer::removeImage(int value)
+{
+    ::removeImage(m_rendererImageList, &value);
+}
+
 int enter(CHBRunnable *runnable)
 {
     int result;
     do {
         runnable->leave();
         runnable->m_semaphore.wait(-1);
-        result = handle(runnable->m_value);
-        while (!!result) {
+        result = handle2(runnable->m_value);
+        while (result) {
             runnable->enter();
-            handle2(runnable->m_value);
-            result = handle(runnable->m_value);
+            handle3(runnable->m_value);
+            result = handle2(runnable->m_value);
         }
     } while (!runnable->m_value2);
     return result;

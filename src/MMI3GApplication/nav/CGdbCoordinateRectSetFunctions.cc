@@ -47,26 +47,21 @@ void getId(CGdbTile *gdbTile, void *value)
 {
     if (value) {
         formatText(value, sKachel, gdbTile->getId());
-        return;
     }
 }
 
 void CHydraPool::destroy()
 {
     void *value = m_value;
-    if (value) {
+    if (value)
         convert(value);
-        return;
-    }
 }
 
 void update(CGdbCoordinateRectSetData *gdbCoordinateRectSetData)
 {
     void *value = gdbCoordinateRectSetData->m_value;
-    if (value) {
+    if (value)
         convert(value);
-        return;
-    }
 }
 
 int CGdbCluster::tileCount()

@@ -288,7 +288,7 @@ void clearWindow(SWindow &window)
         result = window.m_windowListener;
         window.m_value = 0;
         result->v3(&window);
-    } while (!!window.m_value);
+    } while (window.m_value);
 }
 
 CManeuverCollectorData2 *set(CManeuverCollectorData2 *maneuverCollectorData2, CManeuverCollectorData3 *maneuverCollectorData3)

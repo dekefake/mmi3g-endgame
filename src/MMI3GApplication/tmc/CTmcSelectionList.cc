@@ -49,16 +49,12 @@ int CTmcRouteWriteLock::unlock()
 
 void tmcSdtpReceived(int, int value)
 {
-    if (value == 1) {
+    if (value == 1)
         handle();
-        return;
-    }
 }
 
 void tmcRdsReceived(int, int value)
 {
-    if (value == 1) {
+    if (value == 1)
         handle();
-        return;
-    }
 }

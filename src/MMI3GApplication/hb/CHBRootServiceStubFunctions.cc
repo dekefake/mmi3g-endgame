@@ -110,7 +110,7 @@ unsigned short startDeviceThread(int value, const char *text)
 int dispatch(CHBPOSIXInterfaceData *posixInterfaceData)
 {
     int result;
-    while (!!posixInterfaceData->m_value)
+    while (posixInterfaceData->m_value)
         result = posixInterfaceData->m_posixInterface->dispatch();
     return result;
 }

@@ -10,7 +10,13 @@ class CHBDmsSqlClient;
 
 class CGMmeDevCtrl {
 public:
+    void stopPolling() __asm__("FUN_083d2ff0");
     short startEventWorker(CHBString &string, const char *text) __asm__("FUN_083d3d74");
+
+    int m_pad[352];
+    unsigned short m_value;
+    int m_pad2[20];
+    int m_value2;
 };
 
 class CGMmeRipImpl {
@@ -125,12 +131,15 @@ public:
 };
 
 void callback() __asm__("FUN_083d4350");
+extern const CHBTraceInfo traceHandlePollingWorker __asm__("d_09cda0b4");
 extern const CHBTraceInfo traceSetState __asm__("d_09cda27c");
 extern const CHBTraceInfo traceRequestsQueue __asm__("d_09cda2a0");
 extern const CHBTraceInfo traceGeneral __asm__("d_09cdab94");
 extern const CHBTraceInfo traceRequestDvd __asm__("d_09cdaddc");
 extern const CHBTraceInfo traceUpdateBrowse __asm__("d_09cdae58");
 extern CHBString g_string __asm__("d_09d76acc");
+extern const char sGlobalStoppedPollingWorkerReadyState[] __asm__("s_094f8944");
+extern const char sGlobalPollingWorkerAlreadyStoppedReadyState[] __asm__("s_094f8974");
 extern const char sAbortState[] __asm__("s_094fa1b0");
 extern const char sSendRipReqEventSendInternalRipRequestEventQueueS[] __asm__("s_094fa5f8");
 extern const char sSendRipReqEventNoRipRequestEventQueueIsEmpty[] __asm__("s_094fa63c");
@@ -142,13 +151,28 @@ extern const char sZoneCapabilities[] __asm__("s_09502d78");
 extern const char sZoneCurrentBrowseIdINVALID[] __asm__("s_09502dc0");
 
 short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
+int hbCancelThread(unsigned short) __asm__("FUN_080836a4");
 void handle2(CGMmeRipImplData *) __asm__("FUN_083d9ef0");
 void handle(CGMmeRipImplData *, int, int) __asm__("FUN_083e8064");
 void handle3(CGMmeRipImplData *) __asm__("FUN_083e80a0");
 int assign(const int *, const int *) __asm__("FUN_083f1138");
 CHBDmsSqlClient *dmsSqlClient(CHBString &) __asm__("FUN_08f5b488");
+const char *readyStateName(int) __asm__("FUN_08f75968");
 void trigger(CGMmePlaybackImplData *mmePlaybackImplData, int value) __asm__("FUN_083f6808");
 CGMmePlaybackImplData2 &operatorValue(CGMmePlaybackImplData2 *mmePlaybackImplData2, CGMmePlaybackImplData3 *mmePlaybackImplData3) __asm__("FUN_083fba10");
+
+void CGMmeDevCtrl::stopPolling()
+{
+    CHBTrace trace(&traceHandlePollingWorker);
+    unsigned short value = m_value;
+    if (value != 32767) {
+        hbCancelThread(value);
+        m_value = 32767;
+        if (trace.isEnabled(64))
+            trace.debug(sGlobalStoppedPollingWorkerReadyState, readyStateName(m_value2));
+    } else if (trace.isEnabled(32))
+        trace.notice(sGlobalPollingWorkerAlreadyStoppedReadyState, readyStateName(m_value2));
+}
 
 short CGMmeDevCtrl::startEventWorker(CHBString &string, const char *text)
 {

@@ -230,7 +230,7 @@ void CProcessTimer::stopTimeoutTimer(int value)
 
 int handle(int, const int &value, int value2, int &value3)
 {
-    for (int i = 0; !(i >= value); i++) {
+    for (int i = 0; i < value; i++) {
         CASWDLProcessTimerEventListener *swdlProcessTimerEventListener = *handle3(value, i);
         if (swdlProcessTimerEventListener->v5(value2)) {
             int result = 1;

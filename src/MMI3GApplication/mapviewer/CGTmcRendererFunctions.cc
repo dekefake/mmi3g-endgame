@@ -110,7 +110,7 @@ CGTmcRenderer::~CGTmcRenderer()
 
 void CGMapHydraClient::sendRequests()
 {
-    for (int i = 0; !(i >= m_mapViewConfigurationList.value()); i++) {
+    for (int i = 0; i < m_mapViewConfigurationList.value(); i++) {
         CElement *element = m_mapViewConfigurationList.at(i);
         element->v0(m_value);
     }

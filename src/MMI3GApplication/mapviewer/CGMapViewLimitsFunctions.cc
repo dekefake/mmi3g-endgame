@@ -4,6 +4,8 @@
 
 #pragma interface
 
+class CGMapViewData;
+class CGMapWindowId;
 class IMapViewRegionListener;
 class SNavSegmentRange;
 
@@ -61,9 +63,25 @@ public:
     int m_value;
 };
 
+class CSGMapWindow {
+public:
+    int priority() __asm__("FUN_080d2c94");
+
+    int m_value;
+    int m_value2;
+    int m_value3;
+    int m_value4;
+    int m_value5;
+    int m_value6;
+    int m_value7;
+    int m_value8;
+};
+
 class CGMapView {
 public:
+    void startPendingJob() __asm__("FUN_08d33d6c");
     void drawingFinished() __asm__("FUN_08d3ba7c");
+    void responseUpdate(CGMapWindowId *window, CGMapViewData *mapViewData) __asm__("FUN_08d33ff4");
     void setRegionListener(IMapViewRegionListener *iMapViewRegionListener) __asm__("FUN_08d38e88");
     void responseSetVisible() __asm__("FUN_08d3bb98");
 
@@ -71,6 +89,15 @@ public:
     int m_value;
     int m_pad2;
     CGGRTileList m_grTileList;
+    int m_pad3[29];
+    int m_value2;
+    int m_pad4[108];
+    CSGMapWindow m_mapWindow;
+};
+
+class CGMapWindowId {
+public:
+    int isValid() __asm__("FUN_080d2bde");
 };
 
 class CNavSelectionRangeBase {
@@ -100,7 +127,21 @@ public:
     int m_value2;
 };
 
+class CGMapViewData {
+public:
+    int m_value;
+    int m_value2;
+    int m_value3;
+    int m_value4;
+    int m_value5;
+    int m_value6;
+    int m_value7;
+    int m_value8;
+};
+
 extern const CHBTraceInfo traceResponseSetVisible __asm__("d_09d0d2c4");
+extern const CHBTraceInfo traceResponseUpdate __asm__("d_09d0d30c");
+extern const char sWindow[] __asm__("s_09833bc0");
 extern const char sCGMapViewCpp[] __asm__("s_09833bcc");
 
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
@@ -149,6 +190,25 @@ void resize(int value)
 void CGMapViewParameters::append(int value)
 {
     handle(&m_value, value);
+}
+
+void CGMapView::responseUpdate(CGMapWindowId *window, CGMapViewData *mapViewData)
+{
+    CHBTrace trace(&traceResponseUpdate);
+    trace.info(sWindow, window->isValid());
+    CSGMapWindow *mapWindow = &m_mapWindow;
+    mapWindow->m_value = mapViewData->m_value;
+    mapWindow->m_value2 = mapViewData->m_value2;
+    mapWindow->m_value3 = mapViewData->m_value3;
+    mapWindow->m_value4 = mapViewData->m_value4;
+    mapWindow->m_value5 = mapViewData->m_value5;
+    mapWindow->m_value6 = mapViewData->m_value6;
+    mapWindow->m_value7 = mapViewData->m_value7;
+    mapWindow->m_value8 = mapViewData->m_value8;
+    if (mapWindow->priority() == 0x7FFFFFFF)
+        hbAssertFailed(648, sCGMapViewCpp);
+    m_value2 = 1;
+    startPendingJob();
 }
 
 void CGMapView::setRegionListener(IMapViewRegionListener *iMapViewRegionListener)

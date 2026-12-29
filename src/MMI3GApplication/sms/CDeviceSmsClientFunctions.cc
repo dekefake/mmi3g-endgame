@@ -27,7 +27,7 @@ void apply158(void *value, void *value2)
 void apply618(void *value, CStorageList *storageList)
 {
     CHBTrace trace(&traceStartDownload);
-    for (int i = 0; !(i >= storageList->m_value); i++)
+    for (int i = 0; i < storageList->m_value; i++)
         trace.info(sStartingDownloadOfStorage, storageList->at(i));
     handle2(value, storageList);
 }

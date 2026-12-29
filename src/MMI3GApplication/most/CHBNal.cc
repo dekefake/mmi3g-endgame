@@ -37,8 +37,6 @@ CSGNetworkMasterDiagnosticsClientBaseBroker *CSGNetworkMasterDiagnosticsClientBa
 
 void CHBIpcDecoder::onSent(int, void *value, unsigned short)
 {
-    if (value) {
+    if (value)
         hbFree(value);
-        return;
-    }
 }

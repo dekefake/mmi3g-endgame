@@ -61,10 +61,8 @@ void requestShutdown() __asm__("FUN_08ec993c");
 
 void receiveCallback(int, int value)
 {
-    if (value == 1) {
+    if (value == 1)
         handle();
-        return;
-    }
 }
 
 unsigned usedSources()

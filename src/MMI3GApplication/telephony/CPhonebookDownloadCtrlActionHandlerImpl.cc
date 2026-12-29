@@ -15,8 +15,33 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3(CTelPhonebookStorageTHBVector *);
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27(const int *);
     void notifyIgnoredDownload() __asm__("FUN_0899eb44");
     void notifyIgnoredAbort() __asm__("FUN_0899eb88");
+    void notifyDownloadAbort() __asm__("FUN_0899ebcc");
     void updateDMSTable() __asm__("FUN_0899edbc");
     void setDLRunningFlag(const int &flag) __asm__("FUN_0899ef10");
     void downloadDC() __asm__("FUN_0899f760");
@@ -68,6 +93,7 @@ extern const CHBTraceInfo traceEarlyCallStackDownload __asm__("d_09d0777c");
 extern const CHBTraceInfo traceNotifyIgnoredAbort __asm__("d_09d077a0");
 extern const CHBTraceInfo traceNotifyIgnoredDownload __asm__("d_09d077ac");
 extern const CHBTraceInfo traceUpdateDMSTable __asm__("d_09d077b8");
+extern const CHBTraceInfo traceNotifyDownloadAbort __asm__("d_09d07818");
 extern const char sSettingDlRunningFlagTo[] __asm__("s_0970b700");
 extern const char sDownloadLD[] __asm__("s_0970ba58");
 
@@ -85,6 +111,18 @@ void CPhonebookDownloadCtrlActionHandlerImpl::notifyIgnoredAbort()
     CHBTrace trace(&traceNotifyIgnoredAbort);
     int value = 0;
     m_phonebookDownloadCtrl->responseAbort(value);
+}
+
+void CPhonebookDownloadCtrlActionHandlerImpl::notifyDownloadAbort()
+{
+    CHBTrace trace(&traceNotifyDownloadAbort);
+    int value = 0;
+    v27(&value);
+    int value2 = 2;
+    m_phonebookDownloadCtrl->responseDownload(value2);
+    CPhonebookDownloadCtrl *phonebookDownloadCtrl = m_phonebookDownloadCtrl;
+    int value3 = 0;
+    phonebookDownloadCtrl->responseAbort(value3);
 }
 
 void CPhonebookDownloadCtrlActionHandlerImpl::updateDMSTable()

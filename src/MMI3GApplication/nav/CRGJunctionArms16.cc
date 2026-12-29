@@ -135,7 +135,7 @@ void finishSpeech()
     int result2;
     do {
         result2 = handle();
-        if (!!result2)
+        if (result2)
             return;
         result = result - 1;
         result2 = navSleep(10);

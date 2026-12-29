@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN35CDatabaseAccessRequestReadIntSetJobD1Ev=0x08902c9c _ZN35CDatabaseAccessRequestReadIntSetJobD0Ev=0x08902ce0 _ZTV35CDatabaseAccessRequestReadIntSetJob=0x096bcb80 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN35CDatabaseAccessRequestReadIntSetJobD1Ev=0x08902c9c _ZN35CDatabaseAccessRequestReadIntSetJobD0Ev=0x08902ce0 _ZN38CDatabaseAccessRequestReadStringSetJobD1Ev=0x08902d94 _ZN38CDatabaseAccessRequestReadStringSetJobD0Ev=0x08902dd8 _ZN39CDatabaseAccessRequestReadIntSetJobBaseD2Ev=0x08c78064 _ZTV35CDatabaseAccessRequestReadIntSetJob=0x096bcb80 _ZTV38CDatabaseAccessRequestReadStringSetJob=0x096bcbb8 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -24,9 +24,19 @@ public:
     void enterDiagnoseMode() __asm__("FUN_08900dd8");
 };
 
-class CDatabaseAccessRequestReadIntSetJob {
+class CDatabaseAccessRequestReadIntSetJobBase {
+public:
+    virtual ~CDatabaseAccessRequestReadIntSetJobBase();
+};
+
+class CDatabaseAccessRequestReadIntSetJob : public CDatabaseAccessRequestReadIntSetJobBase {
 public:
     virtual ~CDatabaseAccessRequestReadIntSetJob();
+};
+
+class CDatabaseAccessRequestReadStringSetJob : public CDatabaseAccessRequestReadIntSetJobBase {
+public:
+    virtual ~CDatabaseAccessRequestReadStringSetJob();
 };
 
 class CIOCPresCtrlBatteryVoltage {
@@ -156,6 +166,7 @@ public:
 
 extern const CHBTraceInfo traceCopyRamToFlash __asm__("d_09d03260");
 extern const CHBTraceInfo traceEnterDiagnoseMode __asm__("d_09d03284");
+extern const CHBTraceInfo traceDtor2 __asm__("d_09d03460");
 extern const CHBTraceInfo traceDtor __asm__("d_09d034a8");
 extern const CHBTraceInfo traceProcessDisconnected __asm__("d_09d034f0");
 extern const CHBTraceInfo traceProcessDisconnected2 __asm__("d_09d03580");
@@ -184,10 +195,9 @@ extern const char sCIOCPresCtrlGWHandleNewToSendEntryElemMIocId[] __asm__("s_096
 extern const char sCIOCPresCtrlGWHandleNewToSendEntryElemMMostOpTyp[] __asm__("s_096c05a8");
 
 int rename(const char *, const char *) __asm__("FUN_0804a534");
-CIOCPresCtrlBatteryVoltageListener *handle2(int) __asm__("FUN_08754f1c");
-CIOCPresCtrlAmiCableListener *handle3(int) __asm__("FUN_08754f30");
-void handle4(const int *, SIOCRequest *) __asm__("FUN_08906850");
-void handle(CDatabaseAccessRequestReadIntSetJob *) __asm__("FUN_08c78064");
+CIOCPresCtrlBatteryVoltageListener *handle(int) __asm__("FUN_08754f1c");
+CIOCPresCtrlAmiCableListener *handle2(int) __asm__("FUN_08754f30");
+void handle3(const int *, SIOCRequest *) __asm__("FUN_08906850");
 
 void CDatabaseAccessPresCtrl::copyToFlash()
 {
@@ -205,17 +215,19 @@ void CDatabaseAccessPresCtrl::enterDiagnoseMode()
 
 CDatabaseAccessRequestReadIntSetJob::~CDatabaseAccessRequestReadIntSetJob()
 {
-    {
-        CHBTrace trace(&traceDtor);
-    }
-    handle(this);
+    CHBTrace trace(&traceDtor);
+}
+
+CDatabaseAccessRequestReadStringSetJob::~CDatabaseAccessRequestReadStringSetJob()
+{
+    CHBTrace trace(&traceDtor2);
 }
 
 void CIOCPresCtrlBatteryVoltage::processDisconnected()
 {
     CHBTrace trace(&traceProcessDisconnected);
     trace.info(sDISCONNECTED);
-    CIOCPresCtrlBatteryVoltageListener *iocPresCtrlBatteryVoltageListener = handle2(m_value);
+    CIOCPresCtrlBatteryVoltageListener *iocPresCtrlBatteryVoltageListener = handle(m_value);
     iocPresCtrlBatteryVoltageListener->v3();
     m_value2 = 0;
 }
@@ -224,7 +236,7 @@ void CIOCPresCtrlAmiCable::processDisconnected()
 {
     CHBTrace trace(&traceProcessDisconnected2);
     trace.info(sDISCONNECTED2);
-    CIOCPresCtrlAmiCableListener *iocPresCtrlAmiCableListener = handle3(m_value);
+    CIOCPresCtrlAmiCableListener *iocPresCtrlAmiCableListener = handle2(m_value);
     iocPresCtrlAmiCableListener->v3();
     m_value2 = 0;
 }
@@ -262,7 +274,7 @@ void CIOCPresCtrlFront::enqueue(SIOCRequest &mSh4Id)
     trace.info(sCIOCPresCtrlFrontHandleNewToSendEntryElemMSh4IdX, mSh4Id.m_value, mSh4Id.m_value2);
     trace.info(sCIOCPresCtrlFrontHandleNewToSendEntryElemMIocId, mSh4Id.m_value3);
     trace.info(sCIOCPresCtrlFrontHandleNewToSendEntryElemMMostOp, mSh4Id.m_value4);
-    handle4(&m_value, &mSh4Id);
+    handle3(&m_value, &mSh4Id);
 }
 
 void CIOCPresCtrlGW::processDisconnected()
@@ -281,5 +293,5 @@ void CIOCPresCtrlGW::enqueue(SIOCRequest &mSh4Id)
     trace.info(sCIOCPresCtrlGWHandleNewToSendEntryElemMSh4IdX, mSh4Id.m_value, mSh4Id.m_value2);
     trace.info(sCIOCPresCtrlGWHandleNewToSendEntryElemMIocId, mSh4Id.m_value3);
     trace.info(sCIOCPresCtrlGWHandleNewToSendEntryElemMMostOpTyp, mSh4Id.m_value4);
-    handle4(&m_value, &mSh4Id);
+    handle3(&m_value, &mSh4Id);
 }

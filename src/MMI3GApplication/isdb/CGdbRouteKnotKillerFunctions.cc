@@ -70,10 +70,8 @@ unsigned short CGdbRouteKnotKiller::getEnd(TGdbRouteContentLine *tGdbRouteConten
 CHeapObjectPointer::~CHeapObjectPointer()
 {
     CNdlDatabase *ndlDatabase = m_ndlDatabase;
-    if (ndlDatabase) {
+    if (ndlDatabase)
         ndlDatabase->unlock();
-        return;
-    }
 }
 
 void CNdlTableLock::release()
@@ -99,7 +97,7 @@ int CISLitIterator::setFeatures(CISLitFeature *isLitFeature, short value)
 
 int CISLitColumns::isAttribute()
 {
-    return (unsigned)11 >= (unsigned)(m_value - 7);
+    return 11 >= (unsigned)(m_value - 7);
 }
 
 signed char toLowerCase(int value)

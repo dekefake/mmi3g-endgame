@@ -143,7 +143,7 @@ void CPersistencyRegistration::sendStorePersistencyRequests(CPersistencyClientCo
 {
     CHBTrace trace(&traceRegistration);
     trace.info(sCPersistencyRegistrationSendStorePersistencyRequ, m_mapViewConfigurationList.m_value);
-    for (int i = 0; !(i >= m_mapViewConfigurationList.m_value); i++) {
+    for (int i = 0; i < m_mapViewConfigurationList.m_value; i++) {
         CElement *element = m_mapViewConfigurationList.at(i);
         if (element)
             element->sendStorePersistencyRequests(persistencyClientConsumer, &persistencyResponse);

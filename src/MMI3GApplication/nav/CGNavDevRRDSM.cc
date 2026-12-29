@@ -374,7 +374,7 @@ void CGNavDevStateMachineIterator::next()
             navDevRouteList = m_navDevRouteList;
             result3 = m_value + 1;
             m_value = result3;
-        } while (!(result3 >= navDevRouteList->m_value));
+        } while (result3 < navDevRouteList->m_value);
     }
 }
 

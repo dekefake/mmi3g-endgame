@@ -4,7 +4,11 @@
 
 #pragma interface
 
+class CDABComponent;
+class CDABDataService;
+class CDABEnsemble;
 class CDABFMQuality;
+class CDABService;
 class CHBTraceArg;
 
 class CHBTraceCommand {
@@ -15,6 +19,56 @@ public:
 class CDabClient {
 public:
     void setUpdateMode(const int &) __asm__("FUN_0916a5f0");
+};
+
+class CDABEnsembleDABList {
+public:
+    CDABEnsemble *at(int) __asm__("FUN_088b25c8");
+
+    int m_value;
+};
+
+class CDABServiceDABList {
+public:
+    CDABService *at(int) __asm__("FUN_088b2524");
+
+    int m_value;
+};
+
+class CDABComponentDABList {
+public:
+    CDABComponent *at(int) __asm__("FUN_088b2368");
+
+    int m_value;
+};
+
+class CDABDataServiceDABList {
+public:
+    CDABDataService *at(int) __asm__("FUN_088b2198");
+
+    int m_value;
+};
+
+class CDABTunerPresCtrl {
+public:
+    void printEnsemble(int, CDABEnsemble &) __asm__("FUN_088ae44c");
+    void printService(int, CDABService &) __asm__("FUN_088ae4cc");
+    void printComponent(int, CDABComponent &) __asm__("FUN_088ae550");
+    void printDataService(int, CDABDataService &) __asm__("FUN_088b155c");
+    static int callBackRequestSeekService() __asm__("FUN_088b1874");
+    void printDataServiceList() __asm__("FUN_088b21d0");
+    void printComponentList() __asm__("FUN_088b23a0");
+    void printServiceList() __asm__("FUN_088b255c");
+    void printEnsembleList() __asm__("FUN_088b2600");
+
+    int m_pad[54];
+    CDABEnsembleDABList m_dabEnsembleDABList;
+    int m_pad2[6];
+    CDABServiceDABList m_dabServiceDABList;
+    int m_pad3[11];
+    CDABComponentDABList m_dabComponentDABList;
+    int m_pad4[9];
+    CDABDataServiceDABList m_dabDataServiceDABList;
 };
 
 class CDABMOTInfoDABList {
@@ -75,15 +129,14 @@ public:
     int m_value2;
 };
 
-class CDABTunerPresCtrl {
-public:
-    static int callBackRequestSeekService() __asm__("FUN_088b1874");
-};
-
 extern CDabClient *g_dabClient __asm__("d_09a50254");
 extern CHBTraceArg g_traceArg __asm__("d_09d004cc");
 extern CHBTraceCommand g_traceCommand __asm__("d_09d004dc");
 extern const CHBTraceInfo traceCallBackRequestSeekService __asm__("d_09d00550");
+extern const CHBTraceInfo tracePrintDataServiceList __asm__("d_09d0058c");
+extern const CHBTraceInfo tracePrintComponentList __asm__("d_09d00598");
+extern const CHBTraceInfo tracePrintServiceList __asm__("d_09d005a4");
+extern const CHBTraceInfo tracePrintEnsembleList __asm__("d_09d005b0");
 extern const CHBTraceInfo traceDestructor __asm__("d_09d00968");
 extern const CHBTraceInfo traceConstructor __asm__("d_09d00974");
 extern const char sCallBackRequestSeekServiceSeekServiceMode[] __asm__("s_096950c4");
@@ -105,6 +158,50 @@ int CDABTunerPresCtrl::callBackRequestSeekService()
         g_dabClient->setUpdateMode(result);
     }
     return 0;
+}
+
+void CDABTunerPresCtrl::printDataServiceList()
+{
+    CHBTrace trace(&tracePrintDataServiceList);
+    CDABDataServiceDABList *dabDataServiceDABList = &m_dabDataServiceDABList;
+    for (int i = 0; i < dabDataServiceDABList->m_value; i++) {
+        int result = i;
+        CDABDataService *dabDataService = dabDataServiceDABList->at(i);
+        printDataService(result, *dabDataService);
+    }
+}
+
+void CDABTunerPresCtrl::printComponentList()
+{
+    CHBTrace trace(&tracePrintComponentList);
+    CDABComponentDABList *dabComponentDABList = &m_dabComponentDABList;
+    for (int i = 0; i < dabComponentDABList->m_value; i++) {
+        int result = i;
+        CDABComponent *dabComponent = dabComponentDABList->at(i);
+        printComponent(result, *dabComponent);
+    }
+}
+
+void CDABTunerPresCtrl::printServiceList()
+{
+    CHBTrace trace(&tracePrintServiceList);
+    CDABServiceDABList *dabServiceDABList = &m_dabServiceDABList;
+    for (int i = 0; i < dabServiceDABList->m_value; i++) {
+        int result = i;
+        CDABService *dabService = dabServiceDABList->at(i);
+        printService(result, *dabService);
+    }
+}
+
+void CDABTunerPresCtrl::printEnsembleList()
+{
+    CHBTrace trace(&tracePrintEnsembleList);
+    CDABEnsembleDABList *dabEnsembleDABList = &m_dabEnsembleDABList;
+    for (int i = 0; i < dabEnsembleDABList->m_value; i++) {
+        int result = i;
+        CDABEnsemble *dabEnsemble = dabEnsembleDABList->at(i);
+        printEnsemble(result, *dabEnsemble);
+    }
 }
 
 void CDABMOTInfoDABList::clear()

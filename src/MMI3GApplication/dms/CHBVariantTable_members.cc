@@ -19,7 +19,7 @@ public:
 
 int handle(int, int) __asm__("FUN_08327c88");
 int handle2(CHBVariantList *, CHBVariantList *) __asm__("FUN_083287a0");
-CHBVariantColumn *at(const int *, int) __asm__("FUN_08333ac8");
+CHBVariantColumn *at(const int *, unsigned) __asm__("FUN_08333ac8");
 void handle3(const int *) __asm__("FUN_08333cf4");
 int operatorValue(int value, int value2) __asm__("FUN_08327cc4");
 void release(CHBVariantColumnArrayData *variantColumnArrayData) __asm__("FUN_08333d24");
@@ -40,7 +40,7 @@ CHBVariantList &CHBVariantList::operator=(CHBVariantList &variantList)
 
 void release(CHBVariantColumnArrayData *variantColumnArrayData)
 {
-    for (int i = 0; !((unsigned)i >= (unsigned)variantColumnArrayData->m_value); i++)
+    for (unsigned i = 0; i < (unsigned)variantColumnArrayData->m_value; i++)
         at(&variantColumnArrayData->m_value2, i)->release();
     handle3(&variantColumnArrayData->m_value2);
     variantColumnArrayData->m_value = 0;

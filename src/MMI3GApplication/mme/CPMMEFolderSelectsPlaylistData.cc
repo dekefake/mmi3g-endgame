@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN15CPMutePinWorkerC1EPKci=0x087ed290 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV15CPMutePinWorker=0x09634714 */
+#include "CHBString.h"
 #include "CHBTrace.h"
 
 #pragma interface
@@ -31,16 +32,37 @@ public:
     int m_value;
 };
 
+class CPMMEBaseDBLCtrl {
+public:
+    static void selectResult(int, const int &value) __asm__("FUN_087d2658");
+    void getSQLTrackSession(int, int, int, int, int, int, CHBString *string) __asm__("FUN_087d2794");
+
+    int m_pad[65];
+    int m_value;
+    int m_value2;
+};
+
+class CHBWorkerThread {
+public:
+    CHBWorkerThread();
+    virtual void v0();
+
+    int m_pad[10];
+};
+
 class CIODevice {
 public:
+    CIODevice();
+    int open(const char *, int) __asm__("FUN_0807ff70");
     int read(void *, int, int) __asm__("FUN_0808008c");
 };
 
-class CPMutePinWorker {
+class CPMutePinWorker : public CHBWorkerThread {
 public:
+    CPMutePinWorker(const char *text, int);
     int read() __asm__("FUN_087ed4a0");
 
-    int m_pad[12];
+    const char *m_name;
     CIODevice m_ioDevice;
 };
 
@@ -120,11 +142,6 @@ public:
     virtual void v3();
 };
 
-class CPMMEBaseDBLCtrl {
-public:
-    static void selectResult(int, const int &value) __asm__("FUN_087d2658");
-};
-
 class CPMMEFolderSelectsPlaylistData {
 public:
     static int getList() __asm__("FUN_087d6834");
@@ -145,6 +162,7 @@ public:
 
 extern const CHBTraceInfo traceGetFolderForSetTrack __asm__("d_09cfa228");
 extern const CHBTraceInfo traceValuesChanged __asm__("d_09cfa30c");
+extern const CHBTraceInfo traceGetSQLTrackSession __asm__("d_09cfa5ac");
 extern const CHBTraceInfo traceSelectResult __asm__("d_09cfa600");
 extern const CHBTraceInfo traceGetListCount __asm__("d_09cfa6b8");
 extern const CHBTraceInfo traceGetList __asm__("d_09cfa6c4");
@@ -152,14 +170,19 @@ extern const CHBTraceInfo traceGetListCount2 __asm__("d_09cfa70c");
 extern const CHBTraceInfo traceGetList2 __asm__("d_09cfa718");
 extern const CHBTraceInfo traceGetListCount3 __asm__("d_09cfa8f8");
 extern const CHBTraceInfo traceGetList3 __asm__("d_09cfa904");
+extern const CHBTraceInfo traceTor __asm__("d_09cfb1d8");
 extern const char sListHandlingDSyncLibraryUpdateTriggeringEntriesC[] __asm__("s_09624d60");
 extern const char sSelectResultError[] __asm__("s_096280cc");
+extern const char sReturnDummySqlString[] __asm__("s_096281b0");
+extern const char sSelectFidFromLibraryWhereFtype5AndMsidD[] __asm__("s_096281c8");
 extern const char sGetListIsNotAllowedInThisContext[] __asm__("s_0962a260");
 extern const char sGetListCountIsNotAllowedInThisContext[] __asm__("s_0962a288");
 extern const char sGetListIsNotAllowedInThisContext2[] __asm__("s_0962a754");
 extern const char sGetListCountIsNotAllowedInThisContext2[] __asm__("s_0962a77c");
 extern const char sGetListIsNotAllowedInThisContext3[] __asm__("s_0962bde0");
 extern const char sGetListCountIsNotAllowedInThisContext3[] __asm__("s_0962be08");
+extern const char sOpeningForReading[] __asm__("s_0963476c");
+extern const char sOpenSysRegsChannelIsError[] __asm__("s_09634784");
 
 CPMutePinWorkerListener *handle3(void *) __asm__("FUN_087ed468");
 void handle(CPMMEPlayerDBLCtrlPairData *mmePlayerDBLCtrlPairData, const int &value) __asm__("FUN_087c2c58");
@@ -205,6 +228,13 @@ void CPMMEBaseDBLCtrl::selectResult(int, const int &value)
         trace.warning(sSelectResultError);
 }
 
+void CPMMEBaseDBLCtrl::getSQLTrackSession(int, int, int, int, int, int, CHBString *string)
+{
+    CHBTrace trace(&traceGetSQLTrackSession);
+    trace.info(sReturnDummySqlString);
+    string->format(sSelectFidFromLibraryWhereFtype5AndMsidD, m_value, m_value2);
+}
+
 int CPMMEFolderSelectsPlaylistData::getList()
 {
     CHBTrace trace(&traceGetList);
@@ -245,6 +275,15 @@ int CPMMEFolderSelectsNormal::getListCount()
     CHBTrace trace(&traceGetListCount3);
     trace.warning(sGetListCountIsNotAllowedInThisContext3);
     return 0;
+}
+
+CPMutePinWorker::CPMutePinWorker(const char *text, int)
+    : m_name(text)
+{
+    CHBTrace trace(&traceTor);
+    trace.info(sOpeningForReading, m_name);
+    if (!m_ioDevice.open(m_name, 1))
+        trace.error(sOpenSysRegsChannelIsError);
 }
 
 int CPMutePinWorker::read()

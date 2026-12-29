@@ -13,49 +13,39 @@ void handle5(int, int value, int value2) __asm__("FUN_08e49960");
 void handle(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle6();
-            return;
-        }
     }
 }
 
 void handle2(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle7();
-            return;
-        }
     }
 }
 
 void handle3(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle8();
-            return;
-        }
     }
 }
 
 void handle4(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle9();
-            return;
-        }
     }
 }
 
 void handle5(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
+        if (!value2)
             handle10();
-            return;
-        }
     }
 }

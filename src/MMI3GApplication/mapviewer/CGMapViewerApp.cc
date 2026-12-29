@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CGMapRouteRangeListD2Ev=0x08111a68 _ZN18CGMapRouteCardListD2Ev=0x08111ac0 _ZN14CNavRoadRangesC1ERS_=0x08112630 _ZN19CNavSelectionRangesC1ERS_=0x0811280c */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CGMapRouteRangeListD2Ev=0x08111a68 _ZN18CGMapRouteCardListD2Ev=0x08111ac0 _ZN14CNavRoadRangesC1ERS_=0x08112630 _ZN19CNavSelectionRangesC1ERS_=0x0811280c _ZN19CGMapRouteCardEntryC1Ei=0x08d65e1c _ZN15CGMapRouteRangeD2Ev=0x08d65ef4 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -8,6 +8,7 @@ class CElement;
 class CGMap2DCtrl;
 class CGMapGeoPosition;
 class CGMapRouteCardList;
+class CGMapRouteRange;
 class CGMapRouteRangeList;
 class CGMapViewConfigurationList;
 class CGMapViewerAppListener;
@@ -17,6 +18,7 @@ class CGMapViewerApp {
 public:
     void requestRouteCards(CGMapRouteCardList &) __asm__("FUN_08117974");
     void requestRouteRanges(CGMapRouteRangeList &) __asm__("FUN_08118000");
+    void requestRouteRange(CGMapRouteRange &) __asm__("FUN_08118418");
     void requestMap_ZoomIn() __asm__("FUN_0810fb78");
     void requestMap_ZoomOut() __asm__("FUN_0810fbdc");
     void setRotation(const short &value) __asm__("FUN_0810fcbc");
@@ -102,6 +104,18 @@ public:
     int m_pad[19];
 };
 
+class CGMapRouteRange {
+public:
+    ~CGMapRouteRange();
+};
+
+class CGMapRouteCardEntry : public CGMapRouteRange {
+public:
+    CGMapRouteCardEntry(int);
+
+    int m_pad[16];
+};
+
 extern char g_data[] __asm__("d_093e9330");
 extern char g_data2[] __asm__("d_093e95b0");
 extern char g_data3[] __asm__("d_093e95fc");
@@ -122,6 +136,7 @@ void handle2(CGMap2DCtrl *) __asm__("FUN_08122dd8");
 void handle3(CGMapViewerContext *, int) __asm__("FUN_08122edc");
 void handleRoutes(CGMapViewerApp *mapViewerApp, CNavRoadRanges *navRoadRanges) __asm__("FUN_08117d1c");
 void handleRanges(CGMapViewerApp *mapViewerApp, CNavSelectionRanges *navSelectionRanges) __asm__("FUN_081183dc");
+void handleCards(CGMapViewerApp *mapViewerApp, int value) __asm__("FUN_081184f4");
 
 void CGMapViewerApp::requestMap_ZoomIn()
 {
@@ -221,10 +236,8 @@ void CGMapViewerApp::refreshScreen(const unsigned char &value, int value2)
         if (!mapViewConfigurationList->at(result)->m_value)
             handle3(m_mapViewConfigurationList->at(value)->m_mapViewerContext, value2);
         int value3 = m_mapViewConfigurationList->at(value)->m_value;
-        if (value3 == 5) {
+        if (value3 == 5)
             m_mapViewConfigurationList->at(value)->m_mapViewerContext->refreshScreen(value2);
-            return;
-        }
     }
 }
 
@@ -241,5 +254,13 @@ void handleRanges(CGMapViewerApp *mapViewerApp, CNavSelectionRanges *navSelectio
     if (mapViewerApp) {
         CNavSelectionRanges navSelectionRanges2(*navSelectionRanges);
         mapViewerApp->requestRouteRanges(navSelectionRanges2);
+    }
+}
+
+void handleCards(CGMapViewerApp *mapViewerApp, int value)
+{
+    if (mapViewerApp) {
+        CGMapRouteCardEntry mapRouteCardEntry(value);
+        mapViewerApp->requestRouteRange(mapRouteCardEntry);
     }
 }

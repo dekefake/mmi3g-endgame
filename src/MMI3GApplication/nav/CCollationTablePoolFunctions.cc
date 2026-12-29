@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CGuidanceLockC1Ev=0x082c1e3c _ZN8CVisitorD0Ev=0x08d85ec8 _ZTV13CGuidanceLock=0x094673b8 _ZTV8CVisitor=0x09845420 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CGuidanceLockC1Ev=0x082c1e3c _ZN12CVisitorBaseD2Ev=0x08d85de0 _ZN8CVisitorD0Ev=0x08d85ec8 _ZTV13CGuidanceLock=0x094673b8 _ZTV8CVisitor=0x09845420 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -29,7 +29,12 @@ public:
     int m_value;
 };
 
-class CVisitor {
+class CVisitorBase {
+public:
+    virtual ~CVisitorBase();
+};
+
+class CVisitor : public CVisitorBase {
 public:
     virtual ~CVisitor();
 };
@@ -108,11 +113,10 @@ void handle5(const int *) __asm__("FUN_082c1e18");
 CPNavClientListener *handle8(CPNavClientData *) __asm__("FUN_0856a55c");
 void handle7(CPNavClientData *, int, int) __asm__("FUN_0856d65e");
 void handle9(CPNavClientData *) __asm__("FUN_0856d68a");
-void handle10(CVisitor *) __asm__("FUN_08d85de0");
-int handle11(CMostProperty *, CHBLogdevStream *) __asm__("FUN_08e15a34");
-void handle12() __asm__("FUN_08e46fa0");
-void handle13() __asm__("FUN_08e48040");
-void handle14() __asm__("FUN_08e49e10");
+int handle10(CMostProperty *, CHBLogdevStream *) __asm__("FUN_08e15a34");
+void handle11() __asm__("FUN_08e46fa0");
+void handle12() __asm__("FUN_08e48040");
+void handle13() __asm__("FUN_08e49e10");
 int latinCompareExpanded3(int, const char *, const char *, int, const int &, int) __asm__("FUN_08e7f224");
 void handle(int, int value, int value2) __asm__("FUN_08e46fe8");
 void handle2(int, int value, int value2) __asm__("FUN_08e48088");
@@ -148,10 +152,7 @@ void CPNavClient::notify(int updateNav)
 
 CVisitor::~CVisitor()
 {
-    {
-        CHBTrace trace(&tracePrinting);
-    }
-    handle10(this);
+    CHBTrace trace(&tracePrinting);
 }
 
 bool CNavSectionInfo::getWayChangeBoundingBox(int &value, int &value2, int &value3, int &value4)
@@ -172,7 +173,7 @@ void CNavExDeviceMapRouteDisplay::responseMRD_SegmentChanged(CHBLogdevStream &lo
 {
     CHBTrace trace(&traceResponseMRDSegmentChanged);
     CMostProperty *mostProperty = &m_navExDeviceMapRouteDisplayData->m_mostProperty;
-    if (handle11(mostProperty, &logdevStream))
+    if (handle10(mostProperty, &logdevStream))
         mostProperty->send();
     else
         trace.info(sCNavExDeviceMapRouteDisplayResponseMRDSegmentCha);
@@ -181,30 +182,24 @@ void CNavExDeviceMapRouteDisplay::responseMRD_SegmentChanged(CHBLogdevStream &lo
 void handle(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle12();
-            return;
-        }
+        if (!value2)
+            handle11();
     }
 }
 
 void handle2(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle13();
-            return;
-        }
+        if (!value2)
+            handle12();
     }
 }
 
 void handle3(int, int value, int value2)
 {
     if (value == 1) {
-        if (!value2) {
-            handle14();
-            return;
-        }
+        if (!value2)
+            handle13();
     }
 }
 
