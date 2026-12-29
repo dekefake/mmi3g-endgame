@@ -1,4 +1,21 @@
 # address size source flags
+809cb940 20 src/NvDspCodecs/mpeg2/motion_type_info.c
+809cb960 18 src/NvDspCodecs/mpeg2/mb_type_p_vlc.c
+809cb978 18 src/NvDspCodecs/mpeg2/mb_type_b_vlc.c
+809cb9a8 120 src/NvDspCodecs/mpeg2/cbp_vlc.c
+809cbac8 44 src/NvDspCodecs/mpeg2/motion_code_tree.c
+809cbb10 4 src/NvDspCodecs/mpeg2/dmvector_tree.c
+809cbe78 20 src/NvDspCodecs/mpeg2/non_linear_quantizer_scale.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
+809cbed8 2 src/NvDspCodecs/mpeg2/field_parity_delta.c
+809cbee0 40 src/NvDspCodecs/mpeg2/alternate_scan.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
+809cbf60 40 src/NvDspCodecs/mpeg2/zigzag_to_alternate_scan.c
+809cbfa0 80 src/NvDspCodecs/mpeg2/aan_idct_scale.c
+809cc020 78 src/NvDspCodecs/mpeg2/frame_rate_table.c
+809cc098 8 src/NvDspCodecs/mpeg2/aspect_ratio_table.c
+809cc0a0 280 src/NvDspCodecs/mpeg2/dct_vlc0_len.c
+809cc320 280 src/NvDspCodecs/mpeg2/dct_vlc1_len.c
+809cc5a0 480 src/NvDspCodecs/mpeg2/dct_vlc0_sym.c
+809cca20 480 src/NvDspCodecs/mpeg2/dct_vlc1_sym.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c
