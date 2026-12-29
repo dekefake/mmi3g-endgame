@@ -338,6 +338,7 @@ int sorge_fuer_so_und_route(int mode)
         else
             solution = movePosition(mode, 0);
         updateSolution();
+        bool isScoutForced = false;
         switch (solution) {
         case SOLUTION_ERROR:
         case SOLUTION_HELP:
@@ -433,7 +434,8 @@ int sorge_fuer_so_und_route(int mode)
             if (optimizerState() == 7) {
                 if (isScoutIdle()) {
                     requestScout(s_offroad, SCOUT_OFFROAD);
-                    goto scout;
+                    isScoutForced = true;
+                    break;
                 }
                 if (same_class(20))
                     break;
@@ -482,7 +484,7 @@ int sorge_fuer_so_und_route(int mode)
             }
             break;
         }
-        if (isSolutionTraced) {
+        if (!isScoutForced && isSolutionTraced) {
             if (solution == SOLUTION_WAIT) {
                 if (!solutionState) {
                     solutionState = 1;
@@ -497,8 +499,7 @@ int sorge_fuer_so_und_route(int mode)
                 solutionState = 0;
             }
         }
-        if ((optimizerState() == 12 && isScoutWanted()) || activeScout() == SCOUT_OFFROAD) {
-        scout:
+        if (isScoutForced || (optimizerState() == 12 && isScoutWanted()) || activeScout() == SCOUT_OFFROAD) {
             waitCount = 0;
             int isNeeded = 0;
             int twid = 0;
