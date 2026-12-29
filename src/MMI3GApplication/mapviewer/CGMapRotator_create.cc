@@ -1,25 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZTV12CGMapRotator=0x09a16e44 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN12CGMapRotatorC1EP12CGRotatedMap=0x0935ec7c */
 #pragma interface
 
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
+
 void *operator new(unsigned size) throw();
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual void v0();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_data[4];
-};
 
 struct CGRotatedMap {
     int m_0[9844];
@@ -29,7 +15,7 @@ struct CGRotatedMap {
 class CGMapRotator : public CHBTimerListener {
 public:
     CGMapRotator(CGRotatedMap *map);
-    virtual void v0();
+    virtual void processEvent(const CHBTimerEvent &event);
 
 private:
     CGRotatedMap *m_map;

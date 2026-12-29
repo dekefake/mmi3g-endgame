@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CHBString6D1Ev=0x08077774 _ZN11CNavEntriesC1Ev=0x08dafa70 _ZN12CNavEntries2D2Ev=0x08598cf8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavLocation2D1Ev=0x080ff20c _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CSNavServiceDataC1Ev=0x08dae910 _ZN17CNavDialogueDataBD1Ev=0x08dafe2c _ZN17CNavDialogueDataCD1Ev=0x08db0468 _ZN17CNavDialogueDataED1Ev=0x08db1240 _ZN17CNavDialogueDataGD1Ev=0x08dafaf0 _ZN24CGNavAppPersistentRoutesC1EiRK9CHBStringP5SData=0x08da9dcc _ZN6SData2C2Ev=0x08dae724 _ZN6SData3C1Ev=0x08dafa88 _ZN6SData4C1Ev=0x08dafabc _ZN6SData5C1Ev=0x08dafdfc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV16CSNavServiceData=0x0984f1dc _ZTV24CGNavAppPersistentRoutes=0x0984dfc4 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 extern const char hbEmptyString[] __asm__("d_09a31390");
 
@@ -26,9 +29,7 @@ public:
 class SData2 {
 public:
     SData2();
-    ~SData2();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~SData2();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -36,17 +37,6 @@ public:
     virtual void vf18();
     virtual void vf1c();
     virtual void vf20();
-
-    char m_unused4[12];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
 
     char m_unused4[12];
 };
@@ -60,14 +50,6 @@ class CNavInitObj_8 {
 public:
     CNavInitObj_8(int);
     ~CNavInitObj_8();
-
-    char m_data0[16];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *);
-    ~CHBTimer();
 
     char m_data0[16];
 };
@@ -271,8 +253,7 @@ public:
 
 class SData {
 public:
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~SData();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10(CGNavAppPersistentRoutes *);

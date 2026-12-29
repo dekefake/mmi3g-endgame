@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CNavTimerEvent;
+class CHBTimerEvent;
 
 class CHBLogdevStream {
 public:
@@ -21,7 +21,7 @@ public:
     void readRing() __asm__("FUN_081ee384");
     void checkMessages() __asm__("FUN_081ee570");
     void checkRingSpeicher() __asm__("FUN_081ee68c");
-    void onTimer(const CNavTimerEvent &event) __asm__("FUN_081ee6b0");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_081ee6b0");
 };
 
 void CHBLogdevStream::empty()
@@ -35,7 +35,7 @@ void CSNCNavRouteGuidanceImpl::checkRingSpeicher()
     readRing();
 }
 
-void CSNCNavRouteGuidanceImpl::onTimer(const CNavTimerEvent &event)
+void CSNCNavRouteGuidanceImpl::processEvent(const CHBTimerEvent &event)
 {
     checkMessages();
 }

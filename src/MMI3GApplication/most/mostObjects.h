@@ -6,7 +6,7 @@
 #include "../object/CDiagnosisProperty.h"
 #include "../object/CEntryBase.h"
 #include "../object/CGMmeMostDevConfig.h"
-#include "../object/CHBEventReceiver.h"
+#include "CHBEventReceiver.h"
 #include "../object/CHBFunctionProperty.h"
 #include "../object/CHBLogDevBase.h"
 #include "../object/CHBLogFuncProperty.h"

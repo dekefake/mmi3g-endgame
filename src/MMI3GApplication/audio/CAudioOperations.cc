@@ -1,12 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11AMGuardItemD1Ev=0x0837cf8c _ZN15SAudioItem1ItemD1Ev=0x0807cc68 _ZdlPv=0x0807e414 .LC0=0x09464c84 .LC1=0x09464c94 */
+
+#include "CHBTimer.h"
+
 class AMGuard;
 class AMGuardItem;
 class CAmpLCTimerListener;
 class CAmpLCTimerListenerData;
 class CAmpLCTimerListenerItem;
 class CGTelAudioHandler;
-class CHBTimer;
 class CSGTelephonyProxy;
 class CSpeechJob;
 class CSpeechRequest;
@@ -59,18 +61,12 @@ public:
     CAmpLCTimerListenerItem *m_16;
 };
 
-class CHBTimer {
-public:
-    bool operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-};
-
 class CAmpLCTimerListenerItem {
 public:
     int TimeoutMissingFadeInTimer() __asm__("FUN_0836f608");
 
     int m_0[13];
     CHBTimer m_52;
-    int m_56[3];
     int m_68;
 };
 

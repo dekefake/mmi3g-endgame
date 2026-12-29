@@ -1,30 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimernwEj=0x0807e738 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBObjectC2Ev=0x08075388 _ZN13CMlDeviceInfoC1Ev=0x085ddf48 _ZN17CMlDeviceInfoStubC2Ev=0x085f7f08 _ZN15CMlReadListenerC2Ev=0x085dd7dc _ZN16CMlQueryListenerC2Ev=0x085dd800 _ZN11CMlQueryJobC1EPKci=0x08c77d14 _ZTV13CMlDeviceInfo=0x09592590 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBObjectC2Ev=0x08075388 _ZN13CMlDeviceInfoC1Ev=0x085ddf48 _ZN17CMlDeviceInfoStubC2Ev=0x085f7f08 _ZN15CMlReadListenerC2Ev=0x085dd7dc _ZN16CMlQueryListenerC2Ev=0x085dd800 _ZN11CMlQueryJobC1EPKci=0x08c77d14 _ZTV13CMlDeviceInfo=0x09592590 */
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
-
-class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    void *operator new(unsigned size) throw();
-    void start(int milliseconds, int repeat) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
 
 class CHBObject {
 public:

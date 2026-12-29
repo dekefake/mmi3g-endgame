@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16COnOffFSMHandler=0x096aab30 _ZN13COnOffFSMBaseD2Ev=0x088ebc1c _ZN18CPersistenceClientD2Ev=0x0871a394 _ZN23CPersistencySysListenerD2Ev=0x09030e70 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN10CPOnOffFSMD1Ev=0x088ebed0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN16CPersistenceDataD1Ev=0x0835cd58 _ZN9CIODeviceD1Ev=0x0807ff4c _ZN16COnOffFSMHandlerD0Ev=0x088e4640 _ZN16COnOffFSMHandlerD1Ev=0x088e47b0 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class COnOffFSMBase
 {
@@ -79,13 +82,6 @@ public:
     int m_4[3];
 };
 
-class CHBTimerListener
-{
-public:
-    virtual ~CHBTimerListener();
-    int m_4[3];
-};
-
 class CSPHPersistenceProxy
 {
 public:
@@ -116,13 +112,6 @@ class CPOnOffFSM
 public:
     ~CPOnOffFSM();
     int m_0[82];
-};
-
-class CHBTimer
-{
-public:
-    ~CHBTimer();
-    int m_0[4];
 };
 
 class CPersistenceData

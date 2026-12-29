@@ -9,7 +9,7 @@
 #include "CGPointerList.h"
 #include "CHeapManagement.h"
 #include "CHBStringList.h"
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
 #include "CHBTimerListener.h"
 
 class CGFileResource;

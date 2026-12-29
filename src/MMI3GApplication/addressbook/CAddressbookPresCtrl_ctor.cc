@@ -4,7 +4,8 @@
 #include "CADBSpeller.h"
 #include "CADBView.h"
 #include "CAddressbookEntry.h"
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 void *operator new(unsigned size) throw();
 
@@ -356,16 +357,6 @@ private:
     int m_4[3];
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void expired();
-
-private:
-    int m_4[3];
-};
-
 class CAddressbookTEFWriter {
 public:
     CAddressbookTEFWriter(CAddressbookTEFListener *listener, const CHBString &query, const CHBString &database);
@@ -414,6 +405,7 @@ class CAddressbookPresCtrl : public CPresCtrl,
 public:
     CAddressbookPresCtrl();
     virtual ~CAddressbookPresCtrl();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void v42();
     virtual void v43();
     virtual void v44();
@@ -431,7 +423,6 @@ public:
     virtual void v56();
     virtual void v57();
     virtual void v58();
-    virtual void v59();
 
 private:
     CAddressbookPresCtrl *self() __asm__("FUN_08879db4");

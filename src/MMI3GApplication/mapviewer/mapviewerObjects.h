@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CGSegmentId.h"
-#include "../object/CHBEventReceiver.h"
+#include "CHBEventReceiver.h"
 #include "../object/CHBRecordColumn.h"
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"

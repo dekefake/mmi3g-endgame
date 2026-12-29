@@ -1,15 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN1PD1Ev=0x08094ab4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 */
+
+#include "CHBTimer.h"
+
 void operator delete(void *);
-struct P {
-    ~P();
-};
 struct O {
     virtual ~O();
 };
 struct E1 {
     int a;
-    P *p;
+    CHBTimer *p;
 };
 struct E2 {
     int a;
@@ -27,7 +27,7 @@ void f0843f990(char *self)
     *(int *)self = (int)vt;
     int i;
     for (i = 0; i < *(int *)(self + 4); i++) {
-        P *p = at1(self + 4, i)->p;
+        CHBTimer *p = at1(self + 4, i)->p;
         if (p)
             delete p;
     }

@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CGSwdlProgressBaseC1Esii=0x086edbe4 _ZTV18CGSwdlProgressBase=0x095cf7c0 _ZN16CSwdlProgressKeyC1Ehcti=0x086ddb28 _ZN16CSwdlProgressKeyD1Ev=0x086ddb7c _ZN11CSwdlTargetC2Ev=0x086df220 _ZN17CSwdlStoredTargetC1EPKv=0x086daca4 _ZTV17CSwdlStoredTarget=0x095cc558 _ZN11CTimerEventC2Ev=0x09088af4 _ZN13CTimerHandlerC2Ev=0x0808581c _ZN15CProcessMembersC1Ev=0x0861e648 _ZN12CProcessListC1Ev=0x0861e6cc _ZN23CSwdlProcessTimerEventsC1Ev=0x086ea830 _ZTV23CSwdlProcessTimerEvents=0x095cec5c _ZN12CTimerThreadC2Ev=0x08c781e8 _ZN16CSwdlTimerWorkerC1EPvPKv=0x086ed264 _ZTV16CSwdlTimerWorker=0x095cf3a0 _ZN14CSwdlTimerDataC1EPKv=0x086ed220 _ZN14CSwdlDeviceJobC1EPvRK9CHBString=0x086dbc90 _ZTV14CSwdlDeviceJob=0x095cc5e4 _ZN8CSwdlJobC2Ei=0x086ddecc _ZN10CSwdlQueueC1Ev=0x080642b0 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CGSwdlProgressBaseC1Esii=0x086edbe4 _ZTV18CGSwdlProgressBase=0x095cf7c0 _ZN16CSwdlProgressKeyC1Ehcti=0x086ddb28 _ZN16CSwdlProgressKeyD1Ev=0x086ddb7c _ZN11CSwdlTargetC2Ev=0x086df220 _ZN17CSwdlStoredTargetC1EPKv=0x086daca4 _ZTV17CSwdlStoredTarget=0x095cc558 _ZN11CTimerEventC2Ev=0x09088af4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN15CProcessMembersC1Ev=0x0861e648 _ZN12CProcessListC1Ev=0x0861e6cc _ZN23CSwdlProcessTimerEventsC1Ev=0x086ea830 _ZTV23CSwdlProcessTimerEvents=0x095cec5c _ZN12CTimerThreadC2Ev=0x08c781e8 _ZN16CSwdlTimerWorkerC1EPvPKv=0x086ed264 _ZTV16CSwdlTimerWorker=0x095cf3a0 _ZN14CSwdlTimerDataC1EPKv=0x086ed220 _ZN14CSwdlDeviceJobC1EPvRK9CHBString=0x086dbc90 _ZTV14CSwdlDeviceJob=0x095cc5e4 _ZN8CSwdlJobC2Ei=0x086ddecc _ZN10CSwdlQueueC1Ev=0x080642b0 */
 #include "CASWDLString.h"
 #include "CHBTrace.h"
 #include "libcImports.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -21,8 +22,7 @@ public:
 
 class CSwdlProgressReceiver {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual ~CSwdlProgressReceiver();
     virtual void v2();
     virtual void report();
 };
@@ -111,8 +111,7 @@ int CSwdlStoredTarget::load(const void *source)
 class CTimerEvent {
 public:
     CTimerEvent();
-    virtual void e0();
-    virtual void e1();
+    virtual ~CTimerEvent();
     virtual void e2();
     virtual void e3();
     virtual void e4();
@@ -123,13 +122,6 @@ public:
     virtual void e9();
     virtual void e10();
     virtual void e11();
-};
-
-class CTimerHandler {
-public:
-    CTimerHandler();
-    virtual void timeout();
-    int m_4[3];
 };
 
 class CProcessMembers {
@@ -144,10 +136,9 @@ public:
     int m_0[4];
 };
 
-class CSwdlProcessTimerEvents : public CTimerEvent, public CTimerHandler {
+class CSwdlProcessTimerEvents : public CTimerEvent, public CHBTimerListener {
 public:
     CSwdlProcessTimerEvents();
-    virtual void e0();
     int m_14;
     int m_18;
     int m_1c;

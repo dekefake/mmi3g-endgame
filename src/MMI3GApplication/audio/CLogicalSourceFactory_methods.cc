@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CAudioBaseAC1Ei=0x08383a68 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN23CGResourcePrioManagerLCC1Ei=0x08388474 _ZTV11CAudioBaseA=0x094e2c10 _ZTV23CGResourcePrioManagerLC=0x094e44d4 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CAudioMixer;
 class CAudioVector;
@@ -41,20 +43,11 @@ public:
 class CMostEventClient {
 public:
     CMostEventClient();
-    ~CMostEventClient();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CMostEventClient();
     virtual void vf08();
     virtual void vf0c();
 
     char m_unused4[12];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void vf00();
 };
 
 class CGResourcePrioManagerLC : public CMostEventClient, public CHBTimerListener {

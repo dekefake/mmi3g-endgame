@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -51,15 +52,6 @@ extern const char stateAntennaDiagnosticsIdle_44[] __asm__("s_09490cc0");
 extern const char stateAntennaDiagnosticsRunning_45[] __asm__("s_09490cdc");
 extern const char textUserEnableEngineering[] __asm__("s_094913e0");
 extern const char textReset[] __asm__("s_09491400");
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-
-private:
-    int m_0;
-};
 
 class CGEngineeringFSMActionHandler {
 public:
@@ -144,7 +136,6 @@ private:
     int m_state;
     int m_isProcessing;
     CHBTimer m_80;
-    int m_pad84[3];
     int m_96;
     int m_100;
     int m_104;

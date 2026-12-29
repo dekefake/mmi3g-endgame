@@ -11,7 +11,8 @@
 #include "CSPHPersistenceClientBase.h"
 #include "CSPHSDARSTunerClientBase.h"
 #include "CSGTmcCmdCtrlClientBase.h"
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CByteList {
 public:
@@ -135,16 +136,6 @@ public:
 
 private:
     int m_data[26];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_data[3];
 };
 
 class CTmcDataServiceBase {

@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CMmeObjectD1Ev=0x083f66b8 _ZN11CMmeObject2D1Ev=0x083ff988 _ZN15CGMmeZoneBrowseD1Ev=0x083f09a8 _ZN16CGMmeZoneDevCtrlD0Ev=0x083efd78 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN18CFolderMmeListenerD2Ev=0x08466704 _ZN18CGMmeDvdControllerD1Ev=0x083f2d60 _ZN21CGMmeBrowseControllerD1Ev=0x083f5610 _ZN22CGMmeZoneEventReceiverD2Ev=0x083efd34 _ZN7CMmeApiD1Ev=0x08f95c60 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBStringD1Ev=0x08077774 _ZTV16CGMmeZoneDevCtrl=0x09501d30 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CFolderMmeListener;
 class CGMmeBrowseController;
@@ -11,10 +14,8 @@ class CHBString;
 class CMmeApi;
 class CMmeObject2;
 class CMmeObject;
-class CHBTimer;
 class CHBObject;
 class CGMmeZoneEventReceiver;
-class CHBTimerListener;
 class CGMmeZoneDevCtrl;
 class CSGMmeProxy;
 
@@ -82,13 +83,6 @@ public:
     int m_0;
 };
 
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    int m_0;
-};
-
 class CHBObject : public CGMmeDevCtrl {
 public:
     ~CHBObject();
@@ -99,14 +93,6 @@ public:
 class CGMmeZoneEventReceiver {
 public:
     virtual ~CGMmeZoneEventReceiver();
-    virtual void vf08();
-
-    int m_pad4[3];
-};
-
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
     virtual void vf08();
 
     int m_pad4[3];

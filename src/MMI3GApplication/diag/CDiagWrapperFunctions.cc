@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -14,11 +15,6 @@ public:
 class CRBDiagBlockTable {
 public:
     void append(const int *) __asm__("FUN_093a5d3c");
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CRBDiagAsyncSection {

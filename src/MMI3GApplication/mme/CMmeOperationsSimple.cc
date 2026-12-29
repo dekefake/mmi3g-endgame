@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 .LC0=0x094f9948 .LC1=0x094f99ac .LC2=0x094f99d0 .LC3=0x09502d98 .LC4=0x095049dc .LC5=0x09504a20 .LC6=0x09593484 .LC7=0x095dab44 .LC8=0x095e5f1c .LC9=0x095f0610 .LC10=0x095f3274 .LC11=0x0960d718 .LC12=0x096107f8 .LC13=0x09610818 .LC14=0x09610838 .LC15=0x09610858 .LC16=0x09610878 .LC17=0x09610898 .LC18=0x099715d8 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class CBrowseResponder;
 class CBrowseResponderCount;
@@ -15,7 +16,6 @@ class CGMmeGlobalOnOffFSMResult;
 class CGMmeGlobalOnOffFSMResult2;
 class CGMmeMostDev;
 class CGMmePlaybackIf;
-class CHBTimer;
 class CHBTraceArg;
 class CHBTraceCommand;
 class CMMEDSyncAutoplay;
@@ -171,12 +171,6 @@ class CPMediaListCtrlData {
 public:
     int m_0[5];
     CHBTimer *m_20;
-};
-
-class CHBTimer {
-public:
-    bool operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CPMediaListCtrl {

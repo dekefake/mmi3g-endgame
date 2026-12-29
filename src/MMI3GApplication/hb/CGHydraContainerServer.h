@@ -3,6 +3,8 @@
 
 #pragma interface
 #include "CHBString.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -231,20 +233,6 @@ public:
     virtual int getContainer(int client, unsigned id, CHydraContainer *container);
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
-class CHydraTimer {
-public:
-    ~CHydraTimer();
-    void start(int interval, int once) __asm__("FUN_08094afc");
-
-private:
-    int m_data[4];
-};
-
 class CHBObject {
 public:
     CHBObject();
@@ -268,6 +256,7 @@ public:
     static void release(int address) __asm__("FUN_080b6ffc");
     unsigned size() const { return m_size; }
     int base() const { return m_base; }
+
 
 private:
     int m_0[3];
@@ -310,17 +299,17 @@ public:
     void deregisterController(CHydraController *controller) __asm__("FUN_080af888");
     void startResourceCheckTimer() __asm__("FUN_080af90c");
     int containerHeap() const { return m_656[1]; }
-    const CHydraPool &pool() const { return *reinterpret_cast<const CHydraPool *>(m_636); }
+    const CHydraPool &pool() const { return *reinterpret_cast<const CHydraPool *>(&m_heapBaseHint - 3); }
 
 private:
-    int m_636[4];
+    unsigned m_heapBaseHint;
     CHydraMemory *m_memory;
     int m_656[3];
     CHydraController *m_controllers[14];
     int m_containerRequests[14];
     int m_singleRequests[14];
     int m_836[8];
-    CHydraTimer m_resourceTimer;
+    CHBTimer m_resourceTimer;
     int m_mode;
     unsigned short m_language;
 };

@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CHBEventReceiver.h"
 
 class CGGdbRawRouteReference {
 public:
@@ -22,12 +23,6 @@ class CGHydraInterfaceEvent : public CHydraInterfaceEventBase {
 public:
     CGHydraInterfaceEvent();
     virtual ~CGHydraInterfaceEvent();
-};
-
-class CHBEventReceiver {
-public:
-    CHBEventReceiver();
-    virtual ~CHBEventReceiver();
 };
 
 class CGHydraInterfaceListener : public CHBEventReceiver {

@@ -1,22 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
 
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+
 void *operator new(unsigned size) throw();
-
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    void start(int interval, int count) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
 
 class CExploreHandler {
 public:

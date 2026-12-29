@@ -8,6 +8,7 @@
 #include "CGManeuverTile.h"
 #include "CGMapJVRenderer.h"
 #include "CHBList.h"
+#include "CHBTimerListener.h"
 
 class CHBClient;
 class CGeoPosition;
@@ -223,7 +224,7 @@ public:
 
     void setDemoIndex(int index) __asm__("FUN_080c2e4c");
     virtual void onMessage(CHBMessage *message) __asm__("FUN_080c1f04");
-    void processEvent(CHBTimerEvent *event) __asm__("FUN_080c0cd0");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_080c0cd0");
     void selectSign(unsigned short maneuver) __asm__("FUN_080c0db4");
 
 private:

@@ -2,7 +2,7 @@
 #define MMEOBJECTS_H
 
 #pragma interface
-#include "../object/CHBEventReceiver.h"
+#include "CHBEventReceiver.h"
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"
 #include "../object/CPlaylistEntryList.h"

@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN22CCarClimateCDEFHandler18resetClimateActiveEv=0x08847090 _ZN21CCarClimateBAPHandler18resetClimateActiveEv=0x0884d434 _ZN12CCarChimeLog23processStatusTireChangeEi=0x088548f4 _ZN12CCarChimeLog25processStatusAcceptValuesEi=0x0885493c _ZN15CCarHandlerBase10startTimerEi=0x08857574 _ZN15CCarHandlerBase9stopTimerEv=0x088575c0 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN27CCarDriverAssistanceStorageC1EP14CCarPresCtrl20=0x0885bf60 _ZN20CCarKombiCDEFHandler19sendInspectionResetERK7SKombi4=0x0885e380 _ZN20CCarKombiCDEFHandler21processStatusOelstandEi=0x0885f2f0 _ZN12CKombiSwitch8testFlagEi=0x08861d10 _ZN12CCarLightLog27processStatusBordcomputerOkEi=0x08862edc _ZN12CCarLightLog18processStatusSiaOkEi=0x08862f24 _ZN12CLightSender8hasSavedEv=0x088692b0 _ZN28CCarParkingSystemCDEFHandler14sendSetAPSMuteEPKi=0x0886cc20 _ZN28CCarParkingSystemCDEFHandler15sendCancelPopupEPKiS1_=0x0886d358 _ZN28CCarParkingSystemCDEFHandler14sendQueuePopupEv=0x0886d3d8 _ZN28CCarParkingSystemCDEFHandler19processStatusPark44Ei=0x0886d658 _ZN28CCarParkingSystemCDEFHandler19processStatusPark40Ei=0x0886d708 _ZN27CCarParkingSystemBAPHandler16sendInitialVisOnEPKh=0x0886f2d4 _ZN27CCarParkingSystemBAPHandler11hideDisplayEv=0x088701a8 _ZN10CKeyHolder9needsSyncEv=0x0887a840 _ZN12CAdbCarProxy17sendLockTEFResultERKi=0x0887be60 _ZN12CAdbCarProxy21sendAllVoiceTagResultERKiRK12CServiceList=0x0887db9c _ZN12CCarKeyQueue8queueKeyEPvPKv=0x08883740 _ZN7CDomain11preRegisterEv=0x088de32c _ZN7CDomain10getPackageEi=0x088de5c0 _ZN7CDomainD0Ev=0x088de6c4 _ZN7CDomainD1Ev=0x088de768 _ZN7CDomainD2Ev=0x088de804 _ZN7CDomainC2Ev=0x088de8a0 _ZN16COnOffFSMHandler17enterDisplaySleepEv=0x088e1edc _ZN16COnOffFSMHandler22stopTransportModeTimerEv=0x088e2288 _ZN16COnOffFSMHandler13doPersistenceEv=0x088e2b0c _ZN11CSystemInfoC1Ev=0x088e6d20 _ZN20CSystemStarterWorkerC1Ev=0x088eb7c8 _ZN14CNaviSubSystemC2EPKc=0x08df6444 _ZN19CNetworkMasterOwner12createDeviceEP20CNetworkMasterConfig=0x092105e0 _ZTV15CCarHandlerBase=0x0966f0dc _ZTV27CCarDriverAssistanceStorage=0x096713cc _ZTV7CDomain=0x096aa424 _ZTV20CSystemStarterWorker=0x096b0590 _ZTV14CNaviSubSystem=0x0985bfb8 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTimerC1EPv=0x08094968 _ZN13COnOffServiceC2Ev=0x080b44a4 _ZN14CTimerListenerC2Ev=0x0808581c _ZN18CCarListenerBaseDAC2EP14CCarPresCtrl20=0x0885c6b0 _ZN7CIdListC1Ev=0x08099b5c _ZN7CIdListD1Ev=0x080728e0 _ZN12CSwdlFlagMapC1Ev=0x0865e05c _ZN12CSwdlFlagMapD1Ev=0x0865d8d0 _ZN16CPackageListenerD2Ev=0x088d77b0 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN45CSNavOnOffShutDownServiceNotificationListenerC2Ev=0x08e4573c _ZN29CPDeviceAudiNetworkMasterImplC1EP20CNetworkMasterConfig=0x092118a8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN22CCarClimateCDEFHandler18resetClimateActiveEv=0x08847090 _ZN21CCarClimateBAPHandler18resetClimateActiveEv=0x0884d434 _ZN12CCarChimeLog23processStatusTireChangeEi=0x088548f4 _ZN12CCarChimeLog25processStatusAcceptValuesEi=0x0885493c _ZN15CCarHandlerBase10startTimerEi=0x08857574 _ZN15CCarHandlerBase9stopTimerEv=0x088575c0 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN27CCarDriverAssistanceStorageC1EP14CCarPresCtrl20=0x0885bf60 _ZN20CCarKombiCDEFHandler19sendInspectionResetERK7SKombi4=0x0885e380 _ZN20CCarKombiCDEFHandler21processStatusOelstandEi=0x0885f2f0 _ZN12CKombiSwitch8testFlagEi=0x08861d10 _ZN12CCarLightLog27processStatusBordcomputerOkEi=0x08862edc _ZN12CCarLightLog18processStatusSiaOkEi=0x08862f24 _ZN12CLightSender8hasSavedEv=0x088692b0 _ZN28CCarParkingSystemCDEFHandler14sendSetAPSMuteEPKi=0x0886cc20 _ZN28CCarParkingSystemCDEFHandler15sendCancelPopupEPKiS1_=0x0886d358 _ZN28CCarParkingSystemCDEFHandler14sendQueuePopupEv=0x0886d3d8 _ZN28CCarParkingSystemCDEFHandler19processStatusPark44Ei=0x0886d658 _ZN28CCarParkingSystemCDEFHandler19processStatusPark40Ei=0x0886d708 _ZN27CCarParkingSystemBAPHandler16sendInitialVisOnEPKh=0x0886f2d4 _ZN27CCarParkingSystemBAPHandler11hideDisplayEv=0x088701a8 _ZN10CKeyHolder9needsSyncEv=0x0887a840 _ZN12CAdbCarProxy17sendLockTEFResultERKi=0x0887be60 _ZN12CAdbCarProxy21sendAllVoiceTagResultERKiRK12CServiceList=0x0887db9c _ZN12CCarKeyQueue8queueKeyEPvPKv=0x08883740 _ZN7CDomain11preRegisterEv=0x088de32c _ZN7CDomain10getPackageEi=0x088de5c0 _ZN7CDomainD0Ev=0x088de6c4 _ZN7CDomainD1Ev=0x088de768 _ZN7CDomainD2Ev=0x088de804 _ZN7CDomainC2Ev=0x088de8a0 _ZN16COnOffFSMHandler17enterDisplaySleepEv=0x088e1edc _ZN16COnOffFSMHandler22stopTransportModeTimerEv=0x088e2288 _ZN16COnOffFSMHandler13doPersistenceEv=0x088e2b0c _ZN11CSystemInfoC1Ev=0x088e6d20 _ZN20CSystemStarterWorkerC1Ev=0x088eb7c8 _ZN14CNaviSubSystemC2EPKc=0x08df6444 _ZN19CNetworkMasterOwner12createDeviceEP20CNetworkMasterConfig=0x092105e0 _ZTV15CCarHandlerBase=0x0966f0dc _ZTV27CCarDriverAssistanceStorage=0x096713cc _ZTV7CDomain=0x096aa424 _ZTV20CSystemStarterWorker=0x096b0590 _ZTV14CNaviSubSystem=0x0985bfb8 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13COnOffServiceC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CCarListenerBaseDAC2EP14CCarPresCtrl20=0x0885c6b0 _ZN7CIdListC1Ev=0x08099b5c _ZN7CIdListD1Ev=0x080728e0 _ZN12CSwdlFlagMapC1Ev=0x0865e05c _ZN12CSwdlFlagMapD1Ev=0x0865d8d0 _ZN16CPackageListenerD2Ev=0x088d77b0 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN45CSNavOnOffShutDownServiceNotificationListenerC2Ev=0x08e4573c _ZN29CPDeviceAudiNetworkMasterImplC1EP20CNetworkMasterConfig=0x092118a8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 typedef unsigned int size_t;
 
@@ -32,20 +35,11 @@ public:
     const char *c_str() const { return m_data + 17; }
 };
 
-class CHBTimer {
-    int m_data[4];
-public:
-    CHBTimer(void *listener) __asm__("FUN_08094968");
-    void start(int ms, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-};
-
 class COnOffService {
     int m_base[3];
 public:
     COnOffService();
-    virtual void v0();
-    virtual void v1();
+    virtual ~COnOffService();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -80,13 +74,6 @@ public:
     virtual void v33();
     virtual void v34();
 };
-class CTimerListener {
-    int m_listener[3];
-public:
-    CTimerListener();
-    virtual void onTimer();
-};
-
 extern const CHBTraceInfo traceClimateCdef __asm__("d_09cfd90c");
 extern const CHBTraceInfo traceClimateBap __asm__("d_09cfdab4");
 extern int g_climateActive __asm__("d_09a3bad4");
@@ -141,7 +128,7 @@ void CCarChimeLog::processStatusAcceptValues(int error) {
 extern const CHBTraceInfo traceStartTimer __asm__("d_09cfe0f8");
 extern const CHBTraceInfo traceStopTimer __asm__("d_09cfe104");
 
-class CCarHandlerBase : public COnOffService, public CTimerListener {
+class CCarHandlerBase : public COnOffService, public CHBTimerListener {
     void *m_owner;
     int m_state;
     CHBTimer *m_timer;
@@ -167,7 +154,7 @@ void CCarHandlerBase::stopTimer() {
 
 CCarHandlerBase::CCarHandlerBase(void *owner)
     : m_owner(owner), m_state(0), m_timer(0) {
-    m_timer = new CHBTimer(static_cast<CTimerListener *>(this));
+    m_timer = new CHBTimer(static_cast<CHBTimerListener *>(this));
 }
 
 struct CCarPresCtrl20;
@@ -244,8 +231,7 @@ void CCarKombiCDEFHandler::processStatusOelstand(int error) {
 }
 
 struct CFlagSink {
-    virtual void v0();
-    virtual void v1();
+    virtual ~CFlagSink();
     virtual void v2();
     virtual void v3();
     virtual void v4();

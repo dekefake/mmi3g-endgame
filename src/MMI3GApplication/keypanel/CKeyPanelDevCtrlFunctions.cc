@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CKeyPanelWorkerC1Ev=0x085fc024 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
-class CHBTimer;
 class CKeyPanelDevCtrlData;
 
 class CKeyPanelDevCtrl {
@@ -11,12 +11,6 @@ public:
 
     int m_pad[118];
     CHBTimer *m_timer;
-};
-
-class CHBTimer {
-public:
-    int operator==(CHBTimer &) __asm__("FUN_080949b0");
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CHBWorkerThread {

@@ -1,12 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11StorageListD1Ev=0x084bea9c _ZN12CCallListFSMD1Ev=0x0921ae28 _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CSuppServicesFSMC1Ei=0x09218948 _ZN8CTelListI20TelSuppServiceStatusEC1Ev=0x0899b150 _ZN25CSuppServicesFSMMember144C1Ev=0x0899b168 _ZN25CSuppServicesFSMMember160C1Ev=0x0899b180 _ZN8CTelListI20TelCallForwardReasonEC1Ev=0x0899b198 _ZN19CCallListFSMMemberBD1Ev=0x089901cc _ZN19CTelephonyEntryListC1Ev=0x084a85ac _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN25CCallListFSMSecondaryBaseD2Ev=0x0921ace8 _ZN25CPhonebookDownloadCtrlFSMD1Ev=0x0921d8b0 _ZN29CSuppServicesFSMEventListenerC2Ev=0x09218728 _ZN38CPhonebookDownloadCtrlFSMSecondaryBaseD2Ev=0x0921d784 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CCallListFSM=0x099e44a4 _ZTV16CSuppServicesFSM=0x099e3c10 _ZTV25CPhonebookDownloadCtrlFSM=0x099e4f74 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CSuppServicesFSMEventListener {
 public:
     CSuppServicesFSMEventListener();
     ~CSuppServicesFSMEventListener();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
 
     char m_unused4[12];
 };
@@ -100,29 +103,13 @@ public:
     CPersistenceIntArray m_272;
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-
-    char m_unused4[12];
-};
-
 class CCallListFSMSecondaryBase {
 public:
     ~CCallListFSMSecondaryBase();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
     void baseCleanupA() __asm__("FUN_0921a81c");
 
     char m_unused4[96];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    char m_data0[20];
 };
 
 class CCallListFSMMemberB {
@@ -142,10 +129,14 @@ public:
 class CCallListFSM : public CHBTimerListener, public CCallListFSMSecondaryBase {
 public:
     virtual ~CCallListFSM();
+    virtual void vf04();
 
     CHBTimer m_116;
+    int m_132;
     CHBTimer m_136;
+    int m_152;
     CHBTimer m_156;
+    int m_172;
     char m_unused176[8];
     CCallListFSMMemberB m_184;
     CHBString m_212;
@@ -154,7 +145,7 @@ public:
 class CPhonebookDownloadCtrlFSMSecondaryBase {
 public:
     ~CPhonebookDownloadCtrlFSMSecondaryBase();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
     void baseCleanupA2() __asm__("FUN_0921d544");
 
     char m_unused4[152];
@@ -170,8 +161,10 @@ public:
 class CPhonebookDownloadCtrlFSM : public CHBTimerListener, public CPhonebookDownloadCtrlFSMSecondaryBase {
 public:
     virtual ~CPhonebookDownloadCtrlFSM();
+    virtual void vf04();
 
     CHBTimer m_172;
+    int m_188;
     CHBString m_192;
     StorageList m_212;
 };

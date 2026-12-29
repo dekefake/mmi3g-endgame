@@ -3,6 +3,8 @@
 #pragma interface
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 void *operator new(unsigned size) throw();
 
@@ -30,8 +32,7 @@ private:
 class CSPHNavigation {
 public:
     CSPHNavigation();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CSPHNavigation();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -237,7 +238,6 @@ public:
     virtual void vf330();
     virtual void vf334();
     virtual void vf338();
-    virtual void vf33c();
 
 private:
     int m_4[469];
@@ -246,8 +246,7 @@ private:
 class CPresCtrl {
 public:
     CPresCtrl();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CPresCtrl();
 
 private:
     int m_4[4];
@@ -256,8 +255,7 @@ private:
 class CNavAppListener {
 public:
     CNavAppListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CNavAppListener();
     virtual void vf08();
 
 private:
@@ -267,8 +265,7 @@ private:
 class CSGNavListener {
 public:
     CSGNavListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CSGNavListener();
     virtual void vf08();
 
 private:
@@ -278,8 +275,7 @@ private:
 class CDtcStatusStub {
 public:
     CDtcStatusStub();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CDtcStatusStub();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -293,8 +289,7 @@ private:
 class CNavVoiceListener {
 public:
     CNavVoiceListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CNavVoiceListener();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -309,22 +304,10 @@ private:
     int m_4[28];
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-
-private:
-    int m_4[3];
-};
-
 class CNavPersistenceListener {
 public:
     CNavPersistenceListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CNavPersistenceListener();
     virtual void vf08();
 
 private:
@@ -333,8 +316,7 @@ private:
 
 class CErrorMemoryNotifier {
 public:
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CErrorMemoryNotifier();
     virtual void vf08();
     virtual void vf0c();
 
@@ -344,8 +326,7 @@ private:
 
 class CErrorMemoryClient {
 public:
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CErrorMemoryClient();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -367,8 +348,7 @@ public:
 class CErrorMemoryListener {
 public:
     CErrorMemoryListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CErrorMemoryListener();
     virtual void vf08();
 
 private:
@@ -495,14 +475,6 @@ private:
     int m_0[7];
 };
 
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_0[4];
-};
-
 class CManeuverDistanceData {
 public:
     CManeuverDistanceData();
@@ -560,8 +532,7 @@ class CLiPoiFSM;
 class CNavSpeller {
 public:
     CNavSpeller(CSPHNavAudiNG3Impl *presenter, CNavAppCtrl *app, CNavDevCtrl *device);
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CNavSpeller();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -654,6 +625,7 @@ class CSPHNavAudiNG3Impl : public CSPHNavigation,
                            public CErrorMemoryListener {
 public:
     CSPHNavAudiNG3Impl();
+    virtual void processEvent(const CHBTimerEvent &event);
     void setGuidanceState(const int &state) __asm__("FUN_08571050");
     void setNavigationState(const int &state) __asm__("FUN_0870fff0");
 

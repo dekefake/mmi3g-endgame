@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CCarServicePresCtrlD1Ev=0x08874014 _ZN19CCarServicePresCtrlD0Ev=0x08873d70 _ZTV19CCarServicePresCtrl=0x0967c628 _ZdlPv=0x0807e414 _ZN12CCarPresCtrlD2Ev=0x080753b4 _ZN15CCarServiceBaseD2Ev=0x09160af0 _ZN14CCarServiceTwoD2Ev=0x0871d830 _ZN16CCarServiceThreeD2Ev=0x0871a394 _ZN15CCarServiceFourD2Ev=0x080b43a4 _ZN15CCarServiceFiveD2Ev=0x080857fc _ZN14CCarServiceSixD2Ev=0x08708800 _ZN16CCarServiceSevenD2Ev=0x091b7830 _ZThn508_N19CCarServicePresCtrlD1Ev=0x08873f98 _ZThn492_N19CCarServicePresCtrlD1Ev=0x08873fa8 _ZThn476_N19CCarServicePresCtrlD1Ev=0x08873fb8 _ZThn460_N19CCarServicePresCtrlD1Ev=0x08873fc8 _ZThn444_N19CCarServicePresCtrlD1Ev=0x08873fd8 _ZThn432_N19CCarServicePresCtrlD1Ev=0x08873fe8 _ZThn416_N19CCarServicePresCtrlD1Ev=0x08873ff8 _ZThn20_N19CCarServicePresCtrlD1Ev=0x08874008 _ZThn508_N19CCarServicePresCtrlD0Ev=0x08873cf4 _ZThn492_N19CCarServicePresCtrlD0Ev=0x08873d04 _ZThn476_N19CCarServicePresCtrlD0Ev=0x08873d14 _ZThn460_N19CCarServicePresCtrlD0Ev=0x08873d24 _ZThn444_N19CCarServicePresCtrlD0Ev=0x08873d34 _ZThn432_N19CCarServicePresCtrlD0Ev=0x08873d44 _ZThn416_N19CCarServicePresCtrlD0Ev=0x08873d54 _ZThn20_N19CCarServicePresCtrlD0Ev=0x08873d64 */
+/* asmtree-syms: _ZN19CCarServicePresCtrlD1Ev=0x08874014 _ZN19CCarServicePresCtrlD0Ev=0x08873d70 _ZTV19CCarServicePresCtrl=0x0967c628 _ZdlPv=0x0807e414 _ZN12CCarPresCtrlD2Ev=0x080753b4 _ZN15CCarServiceBaseD2Ev=0x09160af0 _ZN14CCarServiceTwoD2Ev=0x0871d830 _ZN16CCarServiceThreeD2Ev=0x0871a394 _ZN15CCarServiceFourD2Ev=0x080b43a4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN14CCarServiceSixD2Ev=0x08708800 _ZN16CCarServiceSevenD2Ev=0x091b7830 _ZThn508_N19CCarServicePresCtrlD1Ev=0x08873f98 _ZThn492_N19CCarServicePresCtrlD1Ev=0x08873fa8 _ZThn476_N19CCarServicePresCtrlD1Ev=0x08873fb8 _ZThn460_N19CCarServicePresCtrlD1Ev=0x08873fc8 _ZThn444_N19CCarServicePresCtrlD1Ev=0x08873fd8 _ZThn432_N19CCarServicePresCtrlD1Ev=0x08873fe8 _ZThn416_N19CCarServicePresCtrlD1Ev=0x08873ff8 _ZThn20_N19CCarServicePresCtrlD1Ev=0x08874008 _ZThn508_N19CCarServicePresCtrlD0Ev=0x08873cf4 _ZThn492_N19CCarServicePresCtrlD0Ev=0x08873d04 _ZThn476_N19CCarServicePresCtrlD0Ev=0x08873d14 _ZThn460_N19CCarServicePresCtrlD0Ev=0x08873d24 _ZThn444_N19CCarServicePresCtrlD0Ev=0x08873d34 _ZThn432_N19CCarServicePresCtrlD0Ev=0x08873d44 _ZThn416_N19CCarServicePresCtrlD0Ev=0x08873d54 _ZThn20_N19CCarServicePresCtrlD0Ev=0x08873d64 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 extern const char persistenceName[] __asm__("s_0967cd58");
 void removeListener(char *target, void *listener) __asm__("FUN_08c6e32c");
@@ -111,13 +113,6 @@ public:
     char m_pad[12];
 };
 
-class CCarServiceFive {
-public:
-    virtual ~CCarServiceFive();
-    virtual void f0();
-    char m_pad[12];
-};
-
 class CCarServiceSix;
 class CCarSpeedSource {
 public:
@@ -148,7 +143,7 @@ public:
 void releasePresCtrl(const char *name) __asm__("FUN_08719578");
 
 class CCarServicePresCtrl : public CCarPresCtrl, public CCarServiceBase, public CCarServiceTwo, public CCarServiceThree,
-                            public CCarServiceFour, public CCarServiceFive, public CCarServiceSix,
+                            public CCarServiceFour, public CHBTimerListener, public CCarServiceSix,
                             public CCarServiceSeven {
 public:
     virtual ~CCarServicePresCtrl();

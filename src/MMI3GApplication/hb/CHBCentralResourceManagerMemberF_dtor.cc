@@ -1,18 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV32CHBCentralResourceManagerMemberF=0x09984af8 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN12CRPMTimerMapD1Ev=0x0843f790 _ZN20CRPMTimerListenerMapD1Ev=0x0904af54 _ZN32CHBCentralResourceManagerMemberFD1Ev=0x0904b124 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBTimer
-{
-public:
-    ~CHBTimer();
-};
-
-class CHBTimerListener
-{
-public:
-    virtual ~CHBTimerListener();
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 struct SRPMTimerEntry {
     int m_0;

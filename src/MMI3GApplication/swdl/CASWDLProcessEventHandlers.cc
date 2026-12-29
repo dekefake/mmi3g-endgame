@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN20CASWDLEventProcessorC2Ev=0x086c76ac _ZN20CASWDLEventProcessorD2Ev=0x086c76c4 _ZN16CHBEventListenerD1Ev=0x080757a0 _ZN22CSwdlPreCondV0ListDataD1Ev=0x0868db8c _ZN22CSwdlPreCondV1ListDataD1Ev=0x0868f690 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN20CASWDLEventProcessorC2Ev=0x086c76ac _ZN20CASWDLEventProcessorD2Ev=0x086c76c4 _ZN16CHBEventReceiverD1Ev=0x080757a0 _ZN22CSwdlPreCondV0ListDataD1Ev=0x0868db8c _ZN22CSwdlPreCondV1ListDataD1Ev=0x0868f690 */
 #pragma interface
+
+#include "CHBEventReceiver.h"
 
 class CSwdlPreCondV0ListData {
 public:
@@ -38,11 +40,6 @@ private:
 
 extern char vtablePreCondV0[] __asm__("d_095bdff8");
 extern char vtablePreCondV1[] __asm__("d_095be0ec");
-
-class CHBEventListener {
-public:
-    ~CHBEventListener();
-};
 
 class CASWDLEventProcessor {
 public:
@@ -133,19 +130,19 @@ void CSwdlPreCondV1DataWrapper::destroyBase()
 void CASWDLDownloadEventClient::destroyBase()
 {
     *(char **)this = vtableDownloadEventClient;
-    ((CHBEventListener *)this)->CHBEventListener::~CHBEventListener();
+    ((CHBEventReceiver *)this)->CHBEventReceiver::~CHBEventReceiver();
 }
 
 void CASWDLFileAccessEventClient::destroyBase()
 {
     *(char **)this = vtableFileAccessEventClient;
-    ((CHBEventListener *)this)->CHBEventListener::~CHBEventListener();
+    ((CHBEventReceiver *)this)->CHBEventReceiver::~CHBEventReceiver();
 }
 
 void CASWDLGpsEventClient::destroyBase()
 {
     *(char **)this = vtableGpsEventClient;
-    ((CHBEventListener *)this)->CHBEventListener::~CHBEventListener();
+    ((CHBEventReceiver *)this)->CHBEventReceiver::~CHBEventReceiver();
 }
 
 void CASWDLProcessMmiControlEventObj::construct(int handler)

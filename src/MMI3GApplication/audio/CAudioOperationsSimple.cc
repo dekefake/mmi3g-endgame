@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x094660bc .LC1=0x09494a84 .LC2=0x094974c0 .LC3=0x094a501c .LC4=0x094e084c .LC5=0x094e2924 .LC6=0x094e2ea0 .LC7=0x094e2e5c .LC8=0x094e2e30 .LC9=0x094e2dc0 .LC10=0x094e36c4 .LC11=0x094e3a58 .LC12=0x094e3a78 .LC13=0x09936848 .LC14=0x09936b78 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class ACCtx;
 class CAmpLC;
@@ -16,7 +17,6 @@ class CAudioVector;
 class CAudioVectorItem;
 class CGTelAudioHandler;
 class CGTelAudioHandlerData;
-class CHBTimer;
 class CRequestActionHandlerBaseEventReceiver;
 class CSpeechRequestObject;
 class CStatePendingAudioSettings;
@@ -152,11 +152,6 @@ class CGTelAudioHandlerData {
 public:
     int m_0[5];
     CHBTimer *m_20;
-};
-
-class CHBTimer {
-public:
-    bool operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
 };
 
 class CGTelAudioHandler {

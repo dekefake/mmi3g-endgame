@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN16CMapviewerObjectD0Ev=0x08121c80 _ZN17CMapviewerObject2D0Ev=0x081251b4 _ZN17CMapviewerObject3D0Ev=0x08125b6c _ZN17CMapviewerObject4D0Ev=0x085571a8 _ZN17CMapviewerObject5D0Ev=0x093648c8 _ZN20CGCarPositionDataDelD0Ev=0x08d208a4 _ZN21CMapviewerObjectBase0D2Ev=0x0804d544 _ZN21CMapviewerObjectBase1D2Ev=0x08121c44 _ZN21CMapviewerObjectBase2D2Ev=0x08121c00 _ZN21CMapviewerObjectBase3D2Ev=0x08d233c4 _ZN22CMapviewerObject2Base0D2Ev=0x0804d544 _ZN22CMapviewerObject2Base1D2Ev=0x08125178 _ZN22CMapviewerObject2Base2D2Ev=0x081250f4 _ZN22CMapviewerObject2Base3D2Ev=0x08d24f2c _ZN22CMapviewerObject3Base0D2Ev=0x0804d544 _ZN22CMapviewerObject3Base1D2Ev=0x08125b10 _ZN22CMapviewerObject3Base2D2Ev=0x081259e8 _ZN22CMapviewerObject3Base3D2Ev=0x08125a00 _ZN22CMapviewerObject3Base4D2Ev=0x08125a30 _ZN22CMapviewerObject3Base5D2Ev=0x08d2768c _ZN22CMapviewerObject4Base0D2Ev=0x08d5bfe4 _ZN22CMapviewerObject5Base0D2Ev=0x093c77b8 _ZN24CMapviewerObject2Member0D1Ev=0x080c0a0c _ZN24CMapviewerObject3Member0D1Ev=0x080c0a0c _ZN24CMapviewerObject5Member0D1Ev=0x09363004 _ZN24CMapviewerObject5Member1D1Ev=0x0936a1c4 _ZN24CMapviewerObject5Member2D1Ev=0x093648b0 _ZN24CMapviewerObject5Member3D1Ev=0x09323aec _ZN24CMapviewerObject5Member4D1Ev=0x09362f80 _ZN24CMapviewerObject5Member5D1Ev=0x08084844 _ZN24CMapviewerObject5Member6D1Ev=0x08d12eec _ZN24CMapviewerObject5Member7D1Ev=0x08d12ff8 _ZN25CGCarPositionDataDelBase0D2Ev=0x08d20be4 _ZN25CGCarPositionDataDelBase1D2Ev=0x080857fc _ZN27CGCarPositionDataDelMember0D1Ev=0x08094ab4 _ZTV16CMapviewerObject=0x093ebb58 _ZTV17CMapviewerObject2=0x093ebe1c _ZTV17CMapviewerObject3=0x093ebeb4 _ZTV17CMapviewerObject4=0x0955b6c0 _ZTV17CMapviewerObject5=0x09a177a8 _ZTV20CGCarPositionDataDel=0x098324f4 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN16CMapviewerObjectD0Ev=0x08121c80 _ZN17CMapviewerObject2D0Ev=0x081251b4 _ZN17CMapviewerObject3D0Ev=0x08125b6c _ZN17CMapviewerObject4D0Ev=0x085571a8 _ZN17CMapviewerObject5D0Ev=0x093648c8 _ZN20CGCarPositionDataDelD0Ev=0x08d208a4 _ZN21CMapviewerObjectBase0D2Ev=0x0804d544 _ZN21CMapviewerObjectBase1D2Ev=0x08121c44 _ZN21CMapviewerObjectBase2D2Ev=0x08121c00 _ZN21CMapviewerObjectBase3D2Ev=0x08d233c4 _ZN22CMapviewerObject2Base0D2Ev=0x0804d544 _ZN22CMapviewerObject2Base1D2Ev=0x08125178 _ZN22CMapviewerObject2Base2D2Ev=0x081250f4 _ZN22CMapviewerObject2Base3D2Ev=0x08d24f2c _ZN22CMapviewerObject3Base0D2Ev=0x0804d544 _ZN22CMapviewerObject3Base1D2Ev=0x08125b10 _ZN22CMapviewerObject3Base2D2Ev=0x081259e8 _ZN22CMapviewerObject3Base3D2Ev=0x08125a00 _ZN22CMapviewerObject3Base4D2Ev=0x08125a30 _ZN22CMapviewerObject3Base5D2Ev=0x08d2768c _ZN22CMapviewerObject4Base0D2Ev=0x08d5bfe4 _ZN22CMapviewerObject5Base0D2Ev=0x093c77b8 _ZN24CMapviewerObject2Member0D1Ev=0x080c0a0c _ZN24CMapviewerObject3Member0D1Ev=0x080c0a0c _ZN24CMapviewerObject5Member0D1Ev=0x09363004 _ZN24CMapviewerObject5Member1D1Ev=0x0936a1c4 _ZN24CMapviewerObject5Member2D1Ev=0x093648b0 _ZN24CMapviewerObject5Member3D1Ev=0x09323aec _ZN24CMapviewerObject5Member4D1Ev=0x09362f80 _ZN24CMapviewerObject5Member5D1Ev=0x08084844 _ZN24CMapviewerObject5Member6D1Ev=0x08d12eec _ZN24CMapviewerObject5Member7D1Ev=0x08d12ff8 _ZN25CGCarPositionDataDelBase0D2Ev=0x08d20be4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV16CMapviewerObject=0x093ebb58 _ZTV17CMapviewerObject2=0x093ebe1c _ZTV17CMapviewerObject3=0x093ebeb4 _ZTV17CMapviewerObject4=0x0955b6c0 _ZTV17CMapviewerObject5=0x09a177a8 _ZTV20CGCarPositionDataDel=0x098324f4 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CMapviewerObjectBase0 {
 public:
@@ -187,13 +190,6 @@ public:
     int m_pad[6];
 };
 
-class CGCarPositionDataDelBase1 {
-public:
-    virtual ~CGCarPositionDataDelBase1();
-    virtual void v0();
-    int m_pad[3];
-};
-
 class CGCarPositionDataDelBase2 {
 public:
     virtual void v0();
@@ -204,18 +200,12 @@ public:
     virtual void v0();
 };
 
-class CGCarPositionDataDelMember0 {
-public:
-    ~CGCarPositionDataDelMember0();
-    int m_0;
-};
-
-class CGCarPositionDataDel : public CGCarPositionDataDelBase0, public CGCarPositionDataDelBase1, public CGCarPositionDataDelBase2, public CGCarPositionDataDelBase3 {
+class CGCarPositionDataDel : public CGCarPositionDataDelBase0, public CHBTimerListener, public CGCarPositionDataDelBase2, public CGCarPositionDataDelBase3 {
 public:
     virtual ~CGCarPositionDataDel();
 private:
     int m_pad0[21];
-    CGCarPositionDataDelMember0 m_off136;
+    CHBTimer m_off136;
 };
 
 CGCarPositionDataDel::~CGCarPositionDataDel() {}

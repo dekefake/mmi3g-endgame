@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN25CGSceneryMaterialMapEntryC1ER17CGSceneryMaterialRi=0x0936b454 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class CGSceneryMaterial;
 class CGSurfaceTexture;
@@ -25,11 +26,6 @@ class CGMapViewportHandler {
 public:
     void update(int, int) __asm__("FUN_0935c650");
     void processTimerEvent() __asm__("FUN_0935ca10");
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CGMapDrawTimer {

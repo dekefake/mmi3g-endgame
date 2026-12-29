@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -105,11 +106,6 @@ public:
     void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
 };
 
-class CHBTimer {
-public:
-    void start(int, int) __asm__("FUN_08094afc");
-};
-
 class CPRouteTreeClientData {
 public:
     int m_pad[12];
@@ -141,7 +137,6 @@ class CGMapJVSymbolData {
 public:
     int m_pad[4];
     CHBTimer m_timer;
-    int m_pad2[3];
     int m_value;
     int m_value2;
     int m_value3;

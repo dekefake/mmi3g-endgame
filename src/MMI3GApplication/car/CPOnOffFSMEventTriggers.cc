@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -30,15 +31,6 @@ extern const char textDisplayTurnStateReady[] __asm__("s_096b0c70");
 extern const char stateShutdown_PowerDownDelay_58[] __asm__("s_096b0904");
 extern const char textStopPersistenceTimer[] __asm__("s_096b0c8c");
 extern const char stateShutdown_Persistence_Shutdown_15[] __asm__("s_096b08ac");
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-
-private:
-    int m_0;
-};
 
 class CPOnOffFSMActionHandler {
 public:

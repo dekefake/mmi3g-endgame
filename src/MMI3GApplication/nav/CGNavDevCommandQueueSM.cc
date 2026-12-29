@@ -19,7 +19,7 @@ CGNavDevCommandQueueSM::CGNavDevCommandQueueSM(CGNavDevCtrl *controller, const C
     CGNavDevMachine::setState(STATE_DISCONNECTED);
 }
 
-void CGNavDevCommandQueueSM::processTimer(const CNavTimerEvent &event)
+void CGNavDevCommandQueueSM::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceNavigationTopicCommandQueue);
     if (*event.m_timer == m_timer) {

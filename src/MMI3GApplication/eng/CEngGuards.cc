@@ -1,8 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBTimer.h"
+
 class CEngineeringReturnCallback;
 class CEngineeringReturnCallbackPtr;
 class CEngineeringReturnCallbackPtrItem;
-class CHBTimer;
 class CIOCPresCtrlFront;
 
 class CIOCPresCtrlFront {
@@ -12,12 +14,6 @@ public:
 
     int m_0[33];
     CHBTimer *m_132;
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
 };
 
 class CEngineeringReturnCallbackPtr {

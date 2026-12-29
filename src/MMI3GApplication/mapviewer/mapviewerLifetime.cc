@@ -1,13 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CMapInfoListD1Ev=0x08112394 _ZN13CGMapViewCtrlD2Ev=0x0804d544 _ZN16CGMapNameHitListD1Ev=0x081117ac _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16MapviewerObject2C2Ev=0x092683b4 _ZN16MapviewerObject3C1Ev=0x0925a714 _ZN17CMapviewerObject2C1Ev=0x09267868 _ZN21CMapViewerFeatureCtrlD1Ev=0x0811ee9c _ZN22CSGNavAppEventListenerD2Ev=0x08108b10 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBObjectD2Ev=0x080753b4 _ZdlPv=0x0807e414 _ZTV21CMapViewerFeatureCtrl=0x093eb6e4 _ZTV17CMapviewerObject2=0x099fa620 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CGMapNameHitList;
 class CGMapViewCtrl;
 class CHBMutexPair;
 class CHBObject;
-class CHBTimer;
-class CHBTimerListener;
 class CMapInfoList;
 class CSGNavAppEventListener;
 class CMapViewerFeatureCtrl;
@@ -45,19 +46,6 @@ public:
     int m_pad4[4];
 };
 
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *);
-
-    int m_0;
-};
-
-class CHBTimerListener {
-public:
-    virtual void vf00();
-    CHBTimerListener();
-};
-
 class CMapInfoList {
 public:
     ~CMapInfoList();
@@ -67,7 +55,7 @@ public:
 
 class CSGNavAppEventListener {
 public:
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
     ~CSGNavAppEventListener();
 };
 
@@ -103,12 +91,10 @@ public:
     CMapviewerObject2();
     virtual ~CMapviewerObject2();
 
-    int m_pad8[3];
     int m_20;
     MapviewerObject3 m_24;
     int m_pad28[3];
     CHBTimer m_40;
-    int m_pad44[3];
     int m_56;
     int m_60;
     CHBMutexPair m_64;

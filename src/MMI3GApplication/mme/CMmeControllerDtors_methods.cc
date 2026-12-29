@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN17CMmeObjectMember0D1Ev=0x08403344 _ZN17CMmeObjectMember1D1Ev=0x084011b8 _ZN29CPlaybackMainFSMSecondaryBaseD2Ev=0x08403294 _ZN29CPlaybackSkipFSMSecondaryBaseD2Ev=0x08401114 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV17CMmeObjectMember0=0x09505cfc _ZTV17CMmeObjectMember1=0x09505740 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class SData2;
 class CGMmeZoneNotifyEvent;
@@ -24,28 +27,12 @@ public:
     SData3 m_20;
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-
-    char m_unused4[12];
-};
-
 class CPlaybackSkipFSMSecondaryBase {
 public:
     ~CPlaybackSkipFSMSecondaryBase();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
 
     char m_unused4[64];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    char m_data0[20];
 };
 
 class CHBString {
@@ -58,8 +45,10 @@ public:
 class CMmeObjectMember1 : public CHBTimerListener, public CPlaybackSkipFSMSecondaryBase {
 public:
     virtual ~CMmeObjectMember1();
+    virtual void vf04();
 
     CHBTimer m_84;
+    int m_100;
     char m_unused104[28];
     CHBString m_132;
 };
@@ -67,7 +56,7 @@ public:
 class CPlaybackMainFSMSecondaryBase {
 public:
     ~CPlaybackMainFSMSecondaryBase();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
 
     char m_unused4[164];
 };
@@ -75,15 +64,18 @@ public:
 class CMmeObjectMember0 : public CHBTimerListener, public CPlaybackMainFSMSecondaryBase {
 public:
     virtual ~CMmeObjectMember0();
+    virtual void vf04();
 
     CHBTimer m_184;
+    int m_200;
     CHBTimer m_204;
+    int m_220;
     CHBTimer m_224;
 };
 
 class SData {
 public:
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void vf04();
     virtual void vf08();
     virtual void vf0c();

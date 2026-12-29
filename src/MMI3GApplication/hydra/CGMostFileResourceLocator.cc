@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN18CMostEventReceiverC2Ev=0x080b44a4 _ZN18CMostEventReceiverD2Ev=0x080b43a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN25CGMostFileResourceLocatorC1EP27CGFileResourceAdministrator=0x080b4708 _ZN25CGMostFileResourceLocatorD1Ev=0x080b4444 _ZN25CGMostFileResourceLocatorD0Ev=0x080b43cc _ZTV25CGMostFileResourceLocator=0x093ddd0c _ZN12CGMostStreamC1ERKS_=0x0807d454 _ZN14CBlockIteratorC1EPKvj=0x080b625e _ZN9CHBStringC1EPKcj=0x08078018 _ZN12CGMostStreamD1Ev=0x0807d524 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn16_N25CGMostFileResourceLocatorD1Ev=0x080b4438 _ZThn16_N25CGMostFileResourceLocatorD0Ev=0x080b43c0 _ZThn16_N25CGMostFileResourceLocator12processEventEP13CHBTimerEvent=0x080b4f24 */
+/* asmtree-syms: _ZN18CMostEventReceiverC2Ev=0x080b44a4 _ZN18CMostEventReceiverD2Ev=0x080b43a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN25CGMostFileResourceLocatorC1EP27CGFileResourceAdministrator=0x080b4708 _ZN25CGMostFileResourceLocatorD1Ev=0x080b4444 _ZN25CGMostFileResourceLocatorD0Ev=0x080b43cc _ZTV25CGMostFileResourceLocator=0x093ddd0c _ZN12CGMostStreamC1ERKS_=0x0807d454 _ZN14CBlockIteratorC1EPKvj=0x080b625e _ZN9CHBStringC1EPKcj=0x08078018 _ZN12CGMostStreamD1Ev=0x0807d524 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn16_N25CGMostFileResourceLocatorD1Ev=0x080b4438 _ZThn16_N25CGMostFileResourceLocatorD0Ev=0x080b43c0 _ZThn16_N25CGMostFileResourceLocator12processEventERK13CHBTimerEvent=0x080b4f24 */
 #define CHBSTRING_SIZED_CTOR
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGMostFileResourceLocator.h"
@@ -174,7 +174,7 @@ void CGMostFileResourceLocator::processEvent(CGMostEvent *event)
     }
 }
 
-void CGMostFileResourceLocator::processEvent(CHBTimerEvent *event)
+void CGMostFileResourceLocator::processEvent(const CHBTimerEvent &event)
 {
     CGnTraceScope trace(&traceProcessTimer);
     if (!m_namePattern.isEmpty()) {

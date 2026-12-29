@@ -1,13 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CNavObject4D1Ev=0x08da5414 _ZN11CNavObject4D2Ev=0x08da548c _ZN13CGMapViewCtrlD2Ev=0x0804d544 _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN16CGMapTrafficAreaD1Ev=0x0811175c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CSNavServiceDataD1Ev=0x08dae7c4 _ZN17CNavCommandObjectD2Ev=0x08dae6fc _ZN17CNavObject4MemberD1Ev=0x0856cc1c _ZN26CSGTMCNotificationListenerD2Ev=0x08da5120 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBObjectD2Ev=0x080753b4 _ZTV11CNavObject4=0x0984d858 _ZTV16CSNavServiceData=0x0984f1dc _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CGMapTrafficArea;
 class CGMapViewCtrl;
 class CHBObject;
 class CHBRecordColumn;
-class CHBTimer;
-class CHBTimerListener;
 class CNavCommandObject;
 class CNavObject4;
 class CNavObject4Interface;
@@ -91,24 +92,9 @@ public:
     int m_4[3];
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf08();
-
-    int m_4[3];
-};
-
 class CSNavServiceDataInterface {
 public:
     virtual void vf00();
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    int m_0;
 };
 
 class CHBRecordColumn {

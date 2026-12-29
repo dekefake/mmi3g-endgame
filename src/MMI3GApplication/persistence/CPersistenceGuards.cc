@@ -1,10 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 */
+
+#include "CHBTimer.h"
+
 void *operator new(unsigned size) throw();
 
 class CGPersistenceHelper;
 class CGPersistenceHelperItem;
-class CHBTimer;
 class CIOCPresCtrlGW;
 class CIOCPresCtrlOnOff;
 class CIRCPresCtrl;
@@ -99,12 +101,6 @@ public:
 
     int m_0[33];
     CHBTimer *m_132;
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
 };
 
 class CIOCPresCtrlOnOff {

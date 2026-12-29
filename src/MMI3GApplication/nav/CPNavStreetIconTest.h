@@ -2,22 +2,13 @@
 #define CPNAVSTREETICONTEST_H
 
 #pragma interface
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"
 #include "CHBString.h"
+#include "CHBTimerListener.h"
 
 class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(CHBTimerEvent *event) = 0;
-
-private:
-    int m_4[3];
-};
 
 struct SNavSignIcon {
     int m_kind;

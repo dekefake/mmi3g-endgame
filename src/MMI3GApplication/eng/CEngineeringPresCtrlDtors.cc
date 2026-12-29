@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CDTCPTimerD1Ev=0x08094ab4 _ZN16CGEngineeringFSMD0Ev=0x0834dbdc _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN27CGEngineeringFSMPrimaryBaseD2Ev=0x080857fc _ZN28CEngineeringAccessPresCtrlTvD0Ev=0x08945298 _ZN29CEngineeringAccessPresCtrlHddD0Ev=0x08931ee8 _ZN29CEngineeringAccessPresCtrlHddD1Ev=0x08931f94 _ZN29CEngineeringAccessPresCtrlSdsD0Ev=0x08935e30 _ZN29CEngineeringAccessPresCtrlSdsD1Ev=0x08935edc _ZN29CGEngineeringFSMSecondaryBaseD2Ev=0x0834dbb0 _ZN32CEngineeringAccessPresCtrlConfigD0Ev=0x0893bf98 _ZN35CEngineeringAccessPresCtrlRadioUnitD0Ev=0x0894bc88 _ZN37CEngineeringAccessPresCtrlAddressbookD0Ev=0x08938380 _ZN39CEngineeringAccessPresCtrlTvPrimaryBaseD2Ev=0x08953a78 _ZN40CEngineeringAccessPresCtrlHddPrimaryBaseD2Ev=0x08953a78 _ZN40CEngineeringAccessPresCtrlSdsPrimaryBaseD2Ev=0x08953a78 _ZN41CEngineeringAccessPresCtrlHddTertiaryBaseD2Ev=0x0852ceb8 _ZN41CEngineeringAccessPresCtrlSdsTertiaryBaseD2Ev=0x09085a0c _ZN41CEngineeringAccessPresCtrlTvSecondaryBaseD2Ev=0x091c1dc8 _ZN42CEngineeringAccessPresCtrlHddSecondaryBaseD2Ev=0x090810b0 _ZN42CEngineeringAccessPresCtrlSdsSecondaryBaseD2Ev=0x0871a394 _ZN43CEngineeringAccessPresCtrlConfigPrimaryBaseD2Ev=0x08953a78 _ZN45CEngineeringAccessPresCtrlConfigSecondaryBaseD2Ev=0x0871a394 _ZN46CEngineeringAccessPresCtrlRadioUnitPrimaryBaseD2Ev=0x08953a78 _ZN47CEngineeringAccessPresCtrlRadioUnitTertiaryBaseD2Ev=0x0808addc _ZN48CEngineeringAccessPresCtrlAddressbookPrimaryBaseD2Ev=0x08953a78 _ZN48CEngineeringAccessPresCtrlRadioUnitSecondaryBaseD2Ev=0x080b43a4 _ZN50CEngineeringAccessPresCtrlAddressbookSecondaryBaseD2Ev=0x091d322c _ZN9CHBStringD1Ev=0x08077774 _ZTV16CGEngineeringFSM=0x09490c34 _ZTV28CEngineeringAccessPresCtrlTv=0x096e1500 _ZTV29CEngineeringAccessPresCtrlHdd=0x096d7ebc _ZTV29CEngineeringAccessPresCtrlSds=0x096d9574 _ZTV32CEngineeringAccessPresCtrlConfig=0x096dcd44 _ZTV35CEngineeringAccessPresCtrlRadioUnit=0x096e3aac _ZTV37CEngineeringAccessPresCtrlAddressbook=0x096da874 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN8CHBTimerD1Ev=0x08094ab4 _ZN16CGEngineeringFSMD0Ev=0x0834dbdc _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN28CEngineeringAccessPresCtrlTvD0Ev=0x08945298 _ZN29CEngineeringAccessPresCtrlHddD0Ev=0x08931ee8 _ZN29CEngineeringAccessPresCtrlHddD1Ev=0x08931f94 _ZN29CEngineeringAccessPresCtrlSdsD0Ev=0x08935e30 _ZN29CEngineeringAccessPresCtrlSdsD1Ev=0x08935edc _ZN29CGEngineeringFSMSecondaryBaseD2Ev=0x0834dbb0 _ZN32CEngineeringAccessPresCtrlConfigD0Ev=0x0893bf98 _ZN35CEngineeringAccessPresCtrlRadioUnitD0Ev=0x0894bc88 _ZN37CEngineeringAccessPresCtrlAddressbookD0Ev=0x08938380 _ZN39CEngineeringAccessPresCtrlTvPrimaryBaseD2Ev=0x08953a78 _ZN40CEngineeringAccessPresCtrlHddPrimaryBaseD2Ev=0x08953a78 _ZN40CEngineeringAccessPresCtrlSdsPrimaryBaseD2Ev=0x08953a78 _ZN41CEngineeringAccessPresCtrlHddTertiaryBaseD2Ev=0x0852ceb8 _ZN41CEngineeringAccessPresCtrlSdsTertiaryBaseD2Ev=0x09085a0c _ZN41CEngineeringAccessPresCtrlTvSecondaryBaseD2Ev=0x091c1dc8 _ZN42CEngineeringAccessPresCtrlHddSecondaryBaseD2Ev=0x090810b0 _ZN42CEngineeringAccessPresCtrlSdsSecondaryBaseD2Ev=0x0871a394 _ZN43CEngineeringAccessPresCtrlConfigPrimaryBaseD2Ev=0x08953a78 _ZN45CEngineeringAccessPresCtrlConfigSecondaryBaseD2Ev=0x0871a394 _ZN46CEngineeringAccessPresCtrlRadioUnitPrimaryBaseD2Ev=0x08953a78 _ZN47CEngineeringAccessPresCtrlRadioUnitTertiaryBaseD2Ev=0x0808addc _ZN48CEngineeringAccessPresCtrlAddressbookPrimaryBaseD2Ev=0x08953a78 _ZN48CEngineeringAccessPresCtrlRadioUnitSecondaryBaseD2Ev=0x080b43a4 _ZN50CEngineeringAccessPresCtrlAddressbookSecondaryBaseD2Ev=0x091d322c _ZN9CHBStringD1Ev=0x08077774 _ZTV16CGEngineeringFSM=0x09490c34 _ZTV28CEngineeringAccessPresCtrlTv=0x096e1500 _ZTV29CEngineeringAccessPresCtrlHdd=0x096d7ebc _ZTV29CEngineeringAccessPresCtrlSds=0x096d9574 _ZTV32CEngineeringAccessPresCtrlConfig=0x096dcd44 _ZTV35CEngineeringAccessPresCtrlRadioUnit=0x096e3aac _ZTV37CEngineeringAccessPresCtrlAddressbook=0x096da874 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 extern const char s_sym_096d7f6c[] __asm__("s_096d7f6c");
 extern const char s_sym_096d7f74[] __asm__("s_096d7f74");
@@ -18,32 +21,19 @@ void unregister_09080c60(const char *name) __asm__("FUN_09080c60");
 void unregister_09084fa8(const char *name) __asm__("FUN_09084fa8");
 void unregister_091c0f34(const char *name) __asm__("FUN_091c0f34");
 void unregister_091d2c60(const char *name) __asm__("FUN_091d2c60");
-class CGEngineeringFSMPrimaryBase {
-public:
-    virtual ~CGEngineeringFSMPrimaryBase();
-    virtual void slotA();
-    virtual void slotB();
-    int m_pad[3];
-};
-
 class CGEngineeringFSMSecondaryBase {
 public:
     virtual ~CGEngineeringFSMSecondaryBase();
     void baseCleanupA() __asm__("FUN_0834da30");
 };
 
-class CDTCPTimer {
-public:
-    ~CDTCPTimer();
-    int m_data;
-};
-
-class CGEngineeringFSM : public CGEngineeringFSMPrimaryBase, public CGEngineeringFSMSecondaryBase {
+class CGEngineeringFSM : public CHBTimerListener, public CGEngineeringFSMSecondaryBase {
 public:
     virtual ~CGEngineeringFSM();
+    virtual void slotB();
 private:
     int m_padA[15];
-    CDTCPTimer m_fieldA;
+    CHBTimer m_fieldA;
 };
 
 CGEngineeringFSM::~CGEngineeringFSM()
@@ -54,7 +44,7 @@ CGEngineeringFSM::~CGEngineeringFSM()
 class CEngineeringAccessPresCtrlHddPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlHddPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -72,7 +62,7 @@ public:
 class CEngineeringAccessPresCtrlHddSecondaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlHddSecondaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     int m_pad[3];
 };
 
@@ -106,7 +96,7 @@ CEngineeringAccessPresCtrlHdd::~CEngineeringAccessPresCtrlHdd()
 class CEngineeringAccessPresCtrlSdsPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlSdsPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -124,7 +114,7 @@ public:
 class CEngineeringAccessPresCtrlSdsSecondaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlSdsSecondaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     int m_pad[3];
 };
 
@@ -158,7 +148,7 @@ CEngineeringAccessPresCtrlSds::~CEngineeringAccessPresCtrlSds()
 class CEngineeringAccessPresCtrlAddressbookPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlAddressbookPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -191,7 +181,7 @@ CEngineeringAccessPresCtrlAddressbook::~CEngineeringAccessPresCtrlAddressbook()
 class CEngineeringAccessPresCtrlConfigPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlConfigPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -225,7 +215,7 @@ CEngineeringAccessPresCtrlConfig::~CEngineeringAccessPresCtrlConfig()
 class CEngineeringAccessPresCtrlTvPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlTvPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -259,7 +249,7 @@ CEngineeringAccessPresCtrlTv::~CEngineeringAccessPresCtrlTv()
 class CEngineeringAccessPresCtrlRadioUnitPrimaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlRadioUnitPrimaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void slotB();
     virtual void slotC();
     virtual void slotD();
@@ -277,7 +267,7 @@ public:
 class CEngineeringAccessPresCtrlRadioUnitSecondaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlRadioUnitSecondaryBase();
-    virtual void slotA();
+    virtual void processEvent(const CHBTimerEvent &event);
     int m_pad[3];
 };
 

@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-
-    int m_0;
-};
+#include "CHBTimer.h"
 
 class CGCarPositionData {
 public:
@@ -14,7 +9,7 @@ public:
 private:
     int m_0[34];
     CHBTimer m_136;
-    int m_140[7];
+    int m_152[4];
     int m_168;
 };
 

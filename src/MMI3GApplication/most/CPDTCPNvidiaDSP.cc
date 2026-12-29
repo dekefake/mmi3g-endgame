@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV28CPDTCPCommunicationNvidiaDSP=0x095db45c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN28CPDTCPCommunicationNvidiaDSPC1EP15CMmeDeviceAudioP19CMostDeviceRegistry=0x0873dd98 _ZN18CDTCPCommunicationC2Ev=0x0873d864 _ZN17CDSPMessageSourceC2Ev=0x0873d888 _ZN17CMostInfoListenerC2Ev=0x08182f60 _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN14CTimerListenerC2Ev=0x0808581c _ZN14CNvidiaChannelC1Ev=0x08739e14 _ZN12CDSPSessionsC1Ev=0x0873dcc4 _ZN11CDSPDevicesC1Ev=0x0873dd80 */
+/* asmtree-syms: _ZTV28CPDTCPCommunicationNvidiaDSP=0x095db45c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN28CPDTCPCommunicationNvidiaDSPC1EP15CMmeDeviceAudioP19CMostDeviceRegistry=0x0873dd98 _ZN18CDTCPCommunicationC2Ev=0x0873d864 _ZN17CDSPMessageSourceC2Ev=0x0873d888 _ZN17CMostInfoListenerC2Ev=0x08182f60 _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN14CNvidiaChannelC1Ev=0x08739e14 _ZN12CDSPSessionsC1Ev=0x0873dcc4 _ZN11CDSPDevicesC1Ev=0x0873dd80 */
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
 
 extern const CHBTraceInfo constructorInfo __asm__("d_09cf6b44");
 extern const char openedText[] __asm__("d_095dbf20");
@@ -46,15 +47,6 @@ public:
     CMostEventClient();
     virtual ~CMostEventClient();
     virtual void v2();
-
-private:
-    int m_4[3];
-};
-
-class CTimerListener {
-public:
-    CTimerListener();
-    virtual ~CTimerListener();
 
 private:
     int m_4[3];
@@ -109,7 +101,7 @@ void setCommunication(CDTCPCommunication *communication) __asm__("FUN_0873cb58")
 void setMessageSource(CDSPMessageSource *source) __asm__("FUN_0873cb74");
 short startWorker(const char *name) __asm__("FUN_0873d944");
 
-class CPDTCPCommunicationNvidiaDSP : public CDTCPCommunication, public CDSPMessageSource, public CMostInfoListener, public CMostEventClient, public CTimerListener {
+class CPDTCPCommunicationNvidiaDSP : public CDTCPCommunication, public CDSPMessageSource, public CMostInfoListener, public CMostEventClient, public CHBTimerListener {
 public:
     CPDTCPCommunicationNvidiaDSP(CMmeDeviceAudio *audio, CMostDeviceRegistry *registry);
     virtual void onParamsLoaded();

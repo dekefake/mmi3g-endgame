@@ -3,6 +3,8 @@
 #pragma interface
 
 #include "CProfileManagerCommand.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 void *operator new(unsigned size) throw();
 
@@ -84,7 +86,6 @@ public:
     virtual void v38();
     virtual void v39();
     virtual void v40();
-    virtual void v41();
 
 private:
     int m_4[4];
@@ -493,26 +494,6 @@ public:
     virtual ~CPersistenceClient();
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(unsigned milliseconds, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
 class CProfileManagerJob {
 public:
     virtual void run();
@@ -571,6 +552,7 @@ public:
 
     CProfileManagerPresCtrl();
     virtual ~CProfileManagerPresCtrl();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void valuesChanged(CHBDmsSqlView *view);
 
 private:

@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBTimer.h"
 
 class CHBLogDevBase;
 class CHBRemoveRequestEntry;
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-
-    int m_0;
-};
 
 class CHBLogFuncBase {
 public:
@@ -18,13 +13,10 @@ public:
 
     int m_0[16];
     CHBTimer m_64;
-    int m_68[3];
     CHBTimer m_80;
-    int m_84[3];
     CHBTimer m_96;
-    int m_100[3];
     CHBTimer m_112;
-    int m_116[14];
+    int m_128[11];
     CHBLogDevBase *m_device;
     int m_176[8];
     CHBTimer m_208;

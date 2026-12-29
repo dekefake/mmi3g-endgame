@@ -1,21 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CHBLogFuncBaseC1EP16CHBLogFuncConfig=0x08c6db48 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBTimerHandlerC2Ev=0x0808581c _ZN17CHBLogFuncPart192C1Ev=0x08c6db28 _ZN8CHBTimerC1EP15CHBTimerHandler=0x08094968 _ZTV14CHBLogFuncBase=0x09804b38 */
+/* asmtree-syms: _ZN14CHBLogFuncBaseC1EP16CHBLogFuncConfig=0x08c6db48 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN17CHBLogFuncPart192C1Ev=0x08c6db28 _ZTV14CHBLogFuncBase=0x09804b38 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
 
-class CHBTimerHandler {
-public:
-    CHBTimerHandler();
-    virtual void vf00();
-
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerHandler *handler);
-
-    int m_0[4];
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CHBMemoryStream {
 public:
@@ -33,7 +21,7 @@ public:
 
 struct CHBLogFuncConfig;
 
-class CHBLogFuncBase : public CHBTimerHandler {
+class CHBLogFuncBase : public CHBTimerListener {
 public:
     CHBLogFuncBase(CHBLogFuncConfig *config);
 

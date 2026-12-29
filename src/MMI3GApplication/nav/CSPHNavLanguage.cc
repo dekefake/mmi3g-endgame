@@ -345,7 +345,7 @@ void CSPHNavLanguage::onLanguageUpdate(const CHBString &language, const int &sta
     }
 }
 
-void CSPHNavLanguage::processEvent(const CNavTimerEvent &event)
+void CSPHNavLanguage::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceSpeaker);
     if (*event.m_timer == m_retryTimer) {

@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBEventListenerD1Ev=0x080757a0 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBEventReceiverD1Ev=0x080757a0 */
 #include "CHBString.h"
-
-class CHBEventListener {
-public:
-    ~CHBEventListener();
-};
+#include "CHBEventReceiver.h"
 
 class CSwdlCurrentDevicesSubInit {
 public:
@@ -65,5 +61,5 @@ void CSwdlStringWrapperDtor::destroy()
 void CSwdlMostEventClientDtor::destroyBase()
 {
     m_vtable = vtableMostEventClient;
-    ((CHBEventListener *)this)->CHBEventListener::~CHBEventListener();
+    ((CHBEventReceiver *)this)->CHBEventReceiver::~CHBEventReceiver();
 }

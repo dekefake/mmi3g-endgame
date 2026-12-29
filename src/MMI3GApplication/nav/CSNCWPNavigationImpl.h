@@ -6,6 +6,7 @@
 #include "CHBTimer.h"
 #include "CHBTrace.h"
 #include "CNavCoreRingSpeicher.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -230,13 +231,6 @@ struct SWPDistanceTimeResult : public SNavCoreMessage {
     SWPDistanceTimePayload m_payload;
 };
 
-class CWPNavigationTimerListener;
-
-class CNavGuidanceTimer : public CHBTimer {
-public:
-    CNavGuidanceTimer(CWPNavigationTimerListener *listener);
-    ~CNavGuidanceTimer();
-};
 
 class CWPNavigationReceiver {
 public:
@@ -248,21 +242,11 @@ private:
     int m_4[3];
 };
 
-class CWPNavigationTimerListener {
-public:
-    CWPNavigationTimerListener();
-    virtual ~CWPNavigationTimerListener();
-    virtual void onTimer(const CNavTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CWPNavigationFromRGWP : public CWPNavigationReceiver, public CWPNavigationTimerListener {
+class CWPNavigationFromRGWP : public CWPNavigationReceiver, public CHBTimerListener {
 public:
     CWPNavigationFromRGWP(CSNCWPNavigationImpl *impl);
     virtual ~CWPNavigationFromRGWP();
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081f7c8c");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081f7c8c");
 
 private:
     void traceEnter() __asm__("FUN_081f770c");
@@ -279,7 +263,7 @@ private:
     void readDistanceTimeToFinalWaypoint(const SNavCoreMessage *message) __asm__("FUN_081f7908");
     void readTrackpointGuidanceInfo(const SNavCoreMessage *message) __asm__("FUN_081f7968");
 
-    CNavGuidanceTimer m_timer;
+    CHBTimer m_timer;
     CSNCWPNavigationImpl *m_impl;
 };
 

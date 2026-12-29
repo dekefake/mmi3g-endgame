@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBEventReceiver.h"
+
 class CSGDriveControlClientBase {
 public:
     virtual ~CSGDriveControlClientBase();
@@ -41,11 +43,6 @@ public:
 class CDriveImplData2 : public CSGDriveControlClientBase, public CHBSecondaryInterface {
 public:
     virtual ~CDriveImplData2();
-};
-
-class CHBEventReceiver {
-public:
-    virtual ~CHBEventReceiver();
 };
 
 class CGInternalDriveListener : public CHBEventReceiver {

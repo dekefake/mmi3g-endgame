@@ -895,11 +895,6 @@ public:
     int m_flagsResult;
 };
 
-struct CHBTimerEvent {
-    char m_0[20];
-    CHBTimer *m_timer;
-};
-
 class CRouteList;
 
 struct CScrollSettings {
@@ -1294,7 +1289,7 @@ public:
     void onLocationsUpdate(int change) __asm__("FUN_08568020");
     void onLocationsChange(const CLocationsChange &change) __asm__("FUN_08568254");
     void updateMetricSystem(int metricSystem) __asm__("FUN_08566a6c");
-    void onTimer(const CHBTimerEvent &event) __asm__("FUN_08562714");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_08562714");
     static int runScrollTest() __asm__("FUN_085628bc");
 
 private:

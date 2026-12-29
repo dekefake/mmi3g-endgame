@@ -358,7 +358,7 @@ void CPNavDBChecker::responseCheckSignature(int isSignatureValid, const CHBStrin
     }
 }
 
-void CPNavDBChecker::processEvent(const CNavTimerEvent &event)
+void CPNavDBChecker::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceChecker);
     if (*event.m_timer == m_lvmTimer) {

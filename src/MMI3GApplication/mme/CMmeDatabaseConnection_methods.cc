@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBStringListC1Ei=0x0806c468 _ZN16CDmsViewListenerC2Ev=0x08f95724 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN21CMediaCopyStatusEventC1ERK16CMediaCopyStatus=0x083e30a8 _ZN22CMmeDatabaseConnectionC1Ei=0x083e2660 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV21CMediaCopyStatusEvent=0x094fdb1c _ZTV22CMmeDatabaseConnection=0x094fd850 memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class SData2;
 class CMediaCopyStatus;
@@ -9,9 +12,7 @@ class CMmeEvent;
 class CDmsViewListener {
 public:
     CDmsViewListener();
-    ~CDmsViewListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CDmsViewListener();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -29,29 +30,12 @@ public:
     char m_unused4[4];
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void vf00();
-
-    char m_unused4[12];
-};
-
 class CHBStringList {
 public:
     CHBStringList(int);
     ~CHBStringList();
 
     char m_data0[16];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *);
-    ~CHBTimer();
-
-    char m_data[4];
 };
 
 class CMmeDatabaseConnection : public CDmsViewListener, public CHBTimerListener {
@@ -97,8 +81,7 @@ public:
 
 class SData {
 public:
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~SData();
     virtual void vf08();
     virtual void vf0c();
 

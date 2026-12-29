@@ -3,15 +3,15 @@
 
 #pragma interface
 
+#include "CHBEventReceiver.h"
+
 struct CHBTimerEvent;
 
-class CHBTimerListener {
+class CHBTimerListener : public CHBEventReceiver {
 public:
     CHBTimerListener();
     virtual ~CHBTimerListener();
-    virtual void processEvent(CHBTimerEvent *event);
-
-    int m_4[3];
+    virtual void processEvent(const CHBTimerEvent &event) = 0;
 };
 
 #endif

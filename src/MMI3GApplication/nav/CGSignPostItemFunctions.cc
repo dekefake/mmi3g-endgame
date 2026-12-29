@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN19CGSignPostItemEntryC1EiP9CHBString=0x08336944 _ZN19CGSignPostItemEntryD1Ev=0x083369b8 _ZN16CNavLocationNameC1Ev=0x085647e4 _ZN18CGNavDevDetailInfoC1Ev=0x08d88174 _ZN23CGNavAppRecentRouteListC1Ev=0x08da9b94 _ZN24CGNavAppPoiOnRouteSMItemD2Ev=0x08da9c28 _ZN25CHBNetBlockRequestElementC1Ev=0x08dd7888 _ZN15CNavTripSegmentC1Ev=0x08e31aa0 _ZN22CNavTripDefinitionNodeD2Ev=0x08e31ae4 _ZN13CInfoXMessageC1EiiR6CValue=0x08f51510 _ZN11CNdrMessageD2Ev=0x08f51538 _ZN6CValueD1Ev=0x08f51b00 _ZN6CValueC1EPKv=0x08f533f0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -106,12 +107,6 @@ public:
     int m_pad[2];
     CHBString m_string;
     int m_pad2[2];
-};
-
-class CHBTimer {
-public:
-    int operator==(CHBTimer &) __asm__("FUN_080949b0");
-    void stop() __asm__("FUN_08094a38");
 };
 
 class COnOff {

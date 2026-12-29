@@ -6,6 +6,7 @@
 #include "CBlockIterator.h"
 #include "CGGdbRouteController.h"
 #include "CGMostFileResourceLocator.h"
+#include "CHBTimerListener.h"
 
 class CMostArrayPosition {
 public:
@@ -294,7 +295,7 @@ public:
     CGGdbMostRouteProvider(CGGdbRouteController *controller, unsigned char navId);
     virtual ~CGGdbMostRouteProvider();
     virtual void processEvent(CGMostEvent *event) __asm__("FUN_08c9b974");
-    virtual void processEvent(CHBTimerEvent *event) __asm__("FUN_08c9b06c");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_08c9b06c");
     virtual bool requestSetPositionUpdateFrequency(unsigned interval) __asm__("FUN_08c98f68");
 
     static bool create(CGGdbMostRouteProvider *&provider, CGGdbRouteController *controller, unsigned char navId)

@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CGMapScaleInfoD1Ev=0x0810f67c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN13CGMapViewInfoC1ERKiRK9CHBString=0x0810f720 _ZN9CHBStringD1Ev=0x08077774 _ZN13CGMapViewInfoD1Ev=0x0810f73c _ZN9CDmsOrderC1Ev=0x0810f770 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CGMapCommandD1Ev=0x0810f9ac _ZN15CGMapObjectFlagC1ERKiS1_=0x08110bcc _ZN15CGMapObjectFlagC1Ev=0x08110c10 _ZN17CGMapManeuverViewC1ERKiS1_=0x08110c60 _ZN12CGMapPoiInfoD1Ev=0x08110c84 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN16CGMapTrafficAreaD1Ev=0x0811175c _ZN16CGMapNameHitListD1Ev=0x081117ac _ZN18CGMapPickedObjectsD1Ev=0x08111804 _ZN21CMapManeuverViewsDataD1Ev=0x081119e4 _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN18CGMapManeuverViewsD1Ev=0x08111a3c _ZN24CNavMapAppAttributeHBaseC2Ev=0x08110c24 _ZN21CGNavMapAppAttributeHC1Ev=0x08111bec _ZN16CGMapRouteStatesD1Ev=0x08111dd8 _ZN11CGMapCameraD1Ev=0x0810f6c2 _ZN16CGMapCameraStateD1Ev=0x08111e34 _ZN12CNavSignpostD1Ev=0x08052a70 _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN25CGNavMapAppAttributeAItemC1Ev=0x08112930 _ZTV22CMapViewerCommandQueue=0x093e90e0 _ZN26CMapViewerCommandQueueDataD1Ev=0x08112a8c _ZN8CHBTimerD1Ev=0x08094ab4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN22CMapViewerCommandQueueD1Ev=0x08112ae4 _ZN12CMapTypeZoomD1Ev=0x081135f0 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16SMapviewerItem15C1Ev=0x081160e4 _ZTV17CGMapCommandQueue=0x093e90e0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN20CMapCommandQueueDataC1Ev=0x081160fc _ZN17CGMapCommandQueueC1EP14CGMapViewerAppi=0x0811611c _ZN16SMapviewerItem64C1Ev=0x0811cb8c _ZN12CMapTypeZoomC1Ev=0x08121244 _ZN10CNavGeoPosC1Ev=0x08340410 _ZN16CGMapTrafficAreaC1Ev=0x08d65b54 */
 #include "CHBString.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -56,22 +58,6 @@ public:
     CMostPayload m_20;
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *timerListener);
-    ~CHBTimer();
-
-    int m_0;
-};
-
 class CMapCommandQueueData {
 public:
     CMapCommandQueueData();
@@ -86,7 +72,6 @@ public:
 
     CGMapViewerApp *m_16;
     CHBTimer m_20;
-    int m_24[3];
     CMapCommandQueueData m_36;
     int m_40[13];
     int m_92;
@@ -269,7 +254,6 @@ public:
 
     int m_16;
     CHBTimer m_20;
-    int m_24[3];
     CMapViewerCommandQueueData m_36;
 };
 
