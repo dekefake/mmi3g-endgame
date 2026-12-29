@@ -48,7 +48,6 @@ split src/MMI3GApplication/eng/CEngineeringAccessPresCtrl_dtor.cc
 split src/MMI3GApplication/nav/CSignPostTextBase_ctor.cc
 split src/MMI3GApplication/event/CSPHDataDisplaySAMsgData_copy.cc
 split src/MMI3GApplication/mapviewer/CGSceneryMeshes_ctor.cc
-split src/MMI3GApplication/leaf/nd/fields.cc
 split src/MMI3GApplication/leaf/nd/goto.cc
 split src/MMI3GApplication/netfront/window_graphics_close.c
 split src/MMI3GApplication/netfront/transfer_flags.c
@@ -8458,6 +8457,7 @@ split src/MMI3GApplication/netfront/transfer_queue.c
 split src/MMI3GApplication/netfront/memory_alloc.c
 split src/MMI3GApplication/netfront/dom_tree_ops.c
 split src/MMI3GApplication/netfront/dom_attr_ops.c
+split src/MMI3GApplication/netfront/dom_keyword_name.c
 split src/MMI3GApplication/netfront/html_parser_ops.c
 split src/MMI3GApplication/netfront/layout_pass_hooks.c
 split src/MMI3GApplication/netfront/layout_box_hooks.c
@@ -12226,6 +12226,7 @@ split src/MMI3GApplication/netfront/css_view.c
 split src/MMI3GApplication/netfront/event_queue.c
 split src/MMI3GApplication/netfront/form_mark.c
 split src/MMI3GApplication/netfront/image_reader.c
+split src/MMI3GApplication/netfront/image_init.c
 split src/MMI3GApplication/netfront/mime_action_find.c
 split src/MMI3GApplication/netfront/painter_init.c
 split src/MMI3GApplication/netfront/png_calls.c
