@@ -42,6 +42,7 @@ int CScoutVignette::isExcluded(int state, const CScoutSegment *segment)
     int ids[32];
     int kinds[32];
     short count;
+    bool isMissing = true;
     if (!readNameIds(segment->m_way, 2, 32, &count, ids, kinds)) {
         for (int i = 0; i < count; i++) {
             CWayName name;
@@ -52,13 +53,14 @@ int CScoutVignette::isExcluded(int state, const CScoutSegment *segment)
                         return 1;
                     }
                 } else if (!strncmp(name.m_text, s_federal, 5) && m_mode == 2) {
-                    goto found;
+                    isMissing = false;
+                    break;
                 }
             }
         }
     }
-    return 0;
-found:
+    if (isMissing)
+        return 0;
     hasVignetteWays = true;
     return 1;
 }

@@ -26,6 +26,7 @@ struct CSPHKeyPanelSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
@@ -33,13 +34,25 @@ struct CSPHKeyPanelSAEvent {
     }
     void put(const Key &value) __asm__("FUN_090cb950");
     void putInt32(int value) __asm__("FUN_08700a80");
+    bool writeInt32(int value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const Encoder &value) __asm__("FUN_090cb9c8");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHKeyPanelSAAttributes {
     char m_0[100];
@@ -97,39 +110,34 @@ void CSPHKeyPanelSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(572, sourceFile);
     CSPHKeyPanelSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_keyValid;
-        event->put(attributes()->m_key);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(keyUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_key) && event->writeInt32(flag(valid)))
+            trace.info(keyUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_encoderValid;
-        event->put(attributes()->m_encoder);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(encoderUpdate, name(), 2, flag(valid));
+        if (event->write(attributes()->m_encoder) && event->writeInt32(flag(valid)))
+            trace.info(encoderUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(630, sourceFile);
-    if (!send(event))
-        hbAssertFailed(632, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(630, sourceFile);
+        if (!send(event))
+            hbAssertFailed(632, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(639, sourceFile);
-done:
     if (event)
         event->destroy();
 }

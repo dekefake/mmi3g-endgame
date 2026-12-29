@@ -103,8 +103,10 @@ static inline short copyPacked(const char *data, unsigned index, char *name, uns
         data += second;
         for (; skip; skip--) {
             data = xacSkipString(tree, data);
-            if (!data)
-                goto failedFirst;
+            if (!data) {
+                xacTrace(s_stringDecode);
+                return -1;
+            }
         }
         if (!xacDecodeString(tree, data, 0, 0, name, size))
             return -1;
@@ -127,22 +129,21 @@ static inline short copyPacked(const char *data, unsigned index, char *name, uns
         prefix = 0;
         for (; skip; skip--) {
             data = xacDecodeString(tree, data, prefix, 0, name, size);
-            if (!data)
-                goto failedSecond;
+            if (!data) {
+                xacTrace(s_stringDecode);
+                return -1;
+            }
             prefix = (unsigned char)*data++;
         }
         if (!xacDecodeString(tree, data, prefix, 0, name, size))
             return -1;
         return 0;
     }
-    goto end;
-failedFirst:
+    return status;
     xacTrace(s_stringDecode);
     return -1;
-failedSecond:
     xacTrace(s_stringDecode);
     return -1;
-end:
     return status;
 }
 

@@ -73,49 +73,51 @@ int xacStartPoiSearch(unsigned kind, int group, int count, unsigned name, const 
 
     XAC_ASSERT(search, 244);
     xacLock(g_searchLock);
-    if (!search)
-        goto failed;
-    if (kind > 3)
-        goto failed;
-    if (group < 0)
-        goto failed;
-    if (count < -1 || count == 0)
-        goto failed;
-    if (count > 256)
-        goto failed;
-    if (kind == 0)
-        poi = (group & 0xfff) << 16 | 0xc000ffff;
-    else if (kind == 1)
-        poi = (group & 0xfff) << 16 | 0xd000ffff;
-    else if (kind == 2)
-        poi = (group & 0x3ff) << 18 | 0xe003ffff;
-    else
-        poi = XAC_NO_NAME;
-    if (xacReadPoiChunk(poi, 16, &chunk))
-        goto failed;
-    if (!xacIsPoiVersion(chunk.m_version))
-        goto failed;
-    xacUnlock(g_searchLock, 270);
-    search->m_version = chunk.m_version;
-    search->m_kind = kind;
-    search->m_group = group;
-    search->m_count = count;
-    if (kind == 1 || kind == 3)
-        search->m_name = XAC_NO_NAME;
-    else
-        search->m_name = name;
-    search->m_area = 0;
-    if (xacIsNameId(name))
-        search->m_area = xacGetNameArea(name);
-    if (place) {
-        search->m_place = *place;
-        search->m_radius = radius;
-    } else {
-        search->m_place = g_noPlace;
-        search->m_radius = 0;
+    int isFailed = 0;
+    if (search) {
+        if (kind <= 3) {
+            if (group >= 0) {
+                if (count < -1 || count == 0)
+                    isFailed = 1;
+                if (!isFailed) {
+                    if (count <= 256) {
+                        if (kind == 0)
+                            poi = (group & 0xfff) << 16 | 0xc000ffff;
+                        else if (kind == 1)
+                            poi = (group & 0xfff) << 16 | 0xd000ffff;
+                        else if (kind == 2)
+                            poi = (group & 0x3ff) << 18 | 0xe003ffff;
+                        else
+                            poi = XAC_NO_NAME;
+                        if (!xacReadPoiChunk(poi, 16, &chunk)) {
+                            if (xacIsPoiVersion(chunk.m_version)) {
+                                xacUnlock(g_searchLock, 270);
+                                search->m_version = chunk.m_version;
+                                search->m_kind = kind;
+                                search->m_group = group;
+                                search->m_count = count;
+                                if (kind == 1 || kind == 3)
+                                    search->m_name = XAC_NO_NAME;
+                                else
+                                    search->m_name = name;
+                                search->m_area = 0;
+                                if (xacIsNameId(name))
+                                    search->m_area = xacGetNameArea(name);
+                                if (place) {
+                                    search->m_place = *place;
+                                    search->m_radius = radius;
+                                } else {
+                                    search->m_place = g_noPlace;
+                                    search->m_radius = 0;
+                                }
+                                return 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    return 0;
-failed:
     xacUnlock(g_searchLock, 301);
     return -1;
 }

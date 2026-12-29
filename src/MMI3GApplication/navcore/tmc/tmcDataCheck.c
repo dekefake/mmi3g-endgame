@@ -19,13 +19,8 @@ extern const char s_noMemory[] __asm__("s_09428284");
 void *allocate(unsigned count, unsigned size) __asm__("FUN_0805e840");
 void release(void *data) __asm__("FUN_0805e7a0");
 
-int tmcCheckData(TmcData *data)
+static int checkLists(TmcData *data, unsigned char *bits, unsigned size)
 {
-    unsigned limit;
-    unsigned size;
-    unsigned char *bits;
-    int result;
-    int code;
     unsigned total;
     unsigned used;
     unsigned last;
@@ -36,6 +31,102 @@ int tmcCheckData(TmcData *data)
     unsigned char mask;
     unsigned byte;
     int failed;
+
+    total = 0;
+    used = 0;
+    last = 0;
+    next = data->m_free;
+    while (next) {
+        total++;
+        if (next >= data->m_maxMessages) {
+            tmcTrace(&tmcTraceEvent, s_wrongHandle, next);
+            return -5;
+        }
+        byte = next / 8;
+        mask = 1 << (next & 7);
+        if (byte >= size) {
+            tmcTrace(&tmcTraceEvent, s_wrongIndex, next);
+            return -20;
+        }
+        if (bits[byte] & mask) {
+            tmcTrace(&tmcTraceEvent, s_linkedTwice, next);
+            return -6;
+        }
+        bits[byte] |= mask;
+        last = next;
+        next = data->m_messages[next].m_next;
+    }
+    if (last != data->m_lastFree) {
+        tmcTrace(&tmcTraceEvent, s_lastFree, last, data->m_lastFree);
+        return -22;
+    }
+    entry = data->m_channels;
+    for (channel = 0; channel < TMC_MAX_CHANNELS; channel++, entry++) {
+        const unsigned short *lists = entry->m_lists;
+        __asm__("" : "+r"(channel) : "r"(channel));
+        for (list = 0; list < TMC_MAX_LISTS; list++) {
+            next = *lists++;
+            while (next) {
+                total++;
+                used++;
+                if (next >= data->m_maxMessages) {
+                    tmcTrace(&tmcTraceEvent, s_wrongHandle, next);
+                    return -7;
+                }
+                byte = next / 8;
+                mask = 1 << (next & 7);
+                if (byte >= size) {
+                    tmcTrace(&tmcTraceEvent, s_wrongIndex, next);
+                    return -21;
+                }
+                if (bits[byte] & mask) {
+                    tmcTrace(&tmcTraceEvent, s_linkedTwice, next);
+                    return -8;
+                }
+                bits[byte] |= mask;
+                next = data->m_messages[next].m_next;
+            }
+        }
+    }
+    if (data->m_used != used) {
+        tmcTrace(&tmcTraceEvent, s_usedCount, used, data->m_used);
+        return -9;
+    }
+    failed = 0;
+    for (byte = 0; byte < size; byte++) {
+        if (bits[byte] != 255) {
+            unsigned char value = bits[byte];
+            unsigned char expected;
+            if (byte == 0)
+                expected = 254;
+            else if ((data->m_maxMessages & 7) && byte + 1 == size)
+                expected = (1 << (data->m_maxMessages & 7)) - 1;
+            else
+                expected = 255;
+            value = expected ^ value;
+            if (value) {
+                tmcTrace(&tmcTraceEvent, s_notLinked, byte * 8, value);
+                failed = -10;
+            }
+        }
+    }
+    if (failed) {
+        return failed;
+    }
+    if (data->m_maxMessages - 1 != total) {
+        tmcTrace(&tmcTraceEvent, s_totalCount, total, data->m_maxMessages - 1);
+        return -11;
+    }
+    tmcTrace(&tmcTraceInfo, s_checked);
+    return 0;
+}
+
+int tmcCheckData(TmcData *data)
+{
+    unsigned limit;
+    unsigned size;
+    unsigned char *bits;
+    int result;
 
     tmcTrace(&tmcTraceInfo, s_start);
     if (!data) {
@@ -54,105 +145,7 @@ int tmcCheckData(TmcData *data)
     size = (limit + 7) / 8;
     bits = allocate(1, size);
     if (bits) {
-        total = 0;
-        used = 0;
-        last = 0;
-        next = data->m_free;
-        while (next) {
-            total++;
-            if (next >= data->m_maxMessages) {
-                tmcTrace(&tmcTraceEvent, s_wrongHandle, next);
-                code = -5;
-                goto done;
-            }
-            byte = next / 8;
-            mask = 1 << (next & 7);
-            if (byte >= size) {
-                tmcTrace(&tmcTraceEvent, s_wrongIndex, next);
-                code = -20;
-                goto done;
-            }
-            if (bits[byte] & mask) {
-                tmcTrace(&tmcTraceEvent, s_linkedTwice, next);
-                code = -6;
-                goto done;
-            }
-            bits[byte] |= mask;
-            last = next;
-            next = data->m_messages[next].m_next;
-        }
-        if (last != data->m_lastFree) {
-            tmcTrace(&tmcTraceEvent, s_lastFree, last, data->m_lastFree);
-            code = -22;
-            goto done;
-        }
-        entry = data->m_channels;
-        for (channel = 0; channel < TMC_MAX_CHANNELS; channel++, entry++) {
-            const unsigned short *lists = entry->m_lists;
-            __asm__("" : "+r"(channel) : "r"(channel));
-            for (list = 0; list < TMC_MAX_LISTS; list++) {
-                next = *lists++;
-                while (next) {
-                    total++;
-                    used++;
-                    if (next >= data->m_maxMessages) {
-                        tmcTrace(&tmcTraceEvent, s_wrongHandle, next);
-                        code = -7;
-                        goto done;
-                    }
-                    byte = next / 8;
-                    mask = 1 << (next & 7);
-                    if (byte >= size) {
-                        tmcTrace(&tmcTraceEvent, s_wrongIndex, next);
-                        code = -21;
-                        goto done;
-                    }
-                    if (bits[byte] & mask) {
-                        tmcTrace(&tmcTraceEvent, s_linkedTwice, next);
-                        code = -8;
-                        goto done;
-                    }
-                    bits[byte] |= mask;
-                    next = data->m_messages[next].m_next;
-                }
-            }
-        }
-        if (data->m_used != used) {
-            tmcTrace(&tmcTraceEvent, s_usedCount, used, data->m_used);
-            code = -9;
-            goto done;
-        }
-        failed = 0;
-        for (byte = 0; byte < size; byte++) {
-            if (bits[byte] != 255) {
-                unsigned char value = bits[byte];
-                unsigned char expected;
-                if (byte == 0)
-                    expected = 254;
-                else if ((data->m_maxMessages & 7) && byte + 1 == size)
-                    expected = (1 << (data->m_maxMessages & 7)) - 1;
-                else
-                    expected = 255;
-                value = expected ^ value;
-                if (value) {
-                    tmcTrace(&tmcTraceEvent, s_notLinked, byte * 8, value);
-                    failed = -10;
-                }
-            }
-        }
-        if (failed) {
-            code = failed;
-            goto done;
-        }
-        if (data->m_maxMessages - 1 != total) {
-            tmcTrace(&tmcTraceEvent, s_totalCount, total, data->m_maxMessages - 1);
-            code = -11;
-            goto done;
-        }
-        tmcTrace(&tmcTraceInfo, s_checked);
-        code = 0;
-    done:
-        result = code;
+        result = checkLists(data, bits, size);
         release(bits);
     } else {
         tmcTrace(&tmcTraceError, s_noMemory);

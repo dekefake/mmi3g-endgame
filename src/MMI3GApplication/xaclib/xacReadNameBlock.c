@@ -158,7 +158,7 @@ SXacNameBlock *xacReadNameBlock(SXacGlobals *state, SXacNameChunk *chunk, unsign
     block = xacGetNameBlock(cache, name);
     if (!block) {
         xacTrace(s_noBlock, name);
-        goto failed;
+        return 0;
     }
     parts &= ~block->m_parts;
     if (parts & 0x1c8)
@@ -173,8 +173,10 @@ SXacNameBlock *xacReadNameBlock(SXacGlobals *state, SXacNameChunk *chunk, unsign
         block->m_count = count;
         for (i = 0; i < count; i++, entry++) {
             if (xacHasPart(parts, 1) || xacHasPart(parts, 2)) {
-                if (readKind(entry->m_type, chunk, &block->m_languages[i], &block->m_types[i]))
-                    goto badType;
+                if (readKind(entry->m_type, chunk, &block->m_languages[i], &block->m_types[i])) {
+                    xacTrace(s_badType, name);
+                    return 0;
+                }
                 block->m_parts |= 6;
             }
             if (xacHasPart(parts, 3))
@@ -295,7 +297,6 @@ SXacNameBlock *xacReadNameBlock(SXacGlobals *state, SXacNameChunk *chunk, unsign
 badText:
     xacTrace(s_badText, name);
     return 0;
-badType:
     xacTrace(s_badType, name);
 failed:
     return 0;

@@ -70,27 +70,48 @@ struct CSPHSMSSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const SMSSettings &value) __asm__("FUN_090f5c6c");
     void put(const SMStoragesItem &value) __asm__("FUN_090f5860");
     void put(const SMListItem &value) __asm__("FUN_090f59a8");
     void put(const ReadSMDetailsValue2 &value) __asm__("FUN_090f5b00");
     void put(const ReadStatusReportDetailsValue2 &value) __asm__("FUN_090f5cec");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHSMSSAAttributes {
     char m_0[100];
@@ -162,175 +183,148 @@ void CSPHSMSSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1486, sourceFile);
     CSPHSMSSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(readSMDetailsResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_readSMDetailsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->write(attributes()->m_readSMDetailsValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(setSMStatusReadResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(sendTextSMResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(storeTextSMResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(deleteSMResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(deleteAllSMResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(setCenterNumberResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(setValidityPeriodResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(setDeliveryReportResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000009) {
         trace.info(setStoreSMOnSendResponse, name(), 2009);
         event->setType(4, 2009);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(readStatusReportDetailsResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_readStatusReportDetailsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->write(attributes()->m_readStatusReportDetailsValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_sMIndicationValid;
-        event->writeInt32(attributes()->m_sMIndication);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMIndicationUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_sMIndication) && event->writeInt32(flag(valid)))
+            trace.info(sMIndicationUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_sMSSettingsValid;
-        event->put(attributes()->m_sMSSettings);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMSSettingsUpdate, name(), 2, flag(valid));
+        if (event->write(attributes()->m_sMSSettings) && event->writeInt32(flag(valid)))
+            trace.info(sMSSettingsUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_sMStoragesValid;
         const SMStoragesList &list = attributes()->m_sMStorages;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMStoragesUpdate, name(), 3, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(sMStoragesUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_sMListValid;
         const SMList &list = attributes()->m_sMList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMListUpdate, name(), 4, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(sMListUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_sMOverflowIndicationValid;
-        event->writeBool(attributes()->m_sMOverflowIndication);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMOverflowIndicationUpdate, name(), 5, flag(valid));
+        if (event->writeBool(attributes()->m_sMOverflowIndication) && event->writeInt32(flag(valid)))
+            trace.info(sMOverflowIndicationUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 7);
         int valid = attributes()->m_sMCenterNumberValid;
-        event->putString(attributes()->m_sMCenterNumber);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMCenterNumberUpdate, name(), 7, flag(valid));
+        if (event->writeString(attributes()->m_sMCenterNumber) && event->writeInt32(flag(valid)))
+            trace.info(sMCenterNumberUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 6);
         int valid = attributes()->m_sMSConnectedValid;
-        event->writeBool(attributes()->m_sMSConnected);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sMSConnectedUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_sMSConnected) && event->writeInt32(flag(valid)))
+            trace.info(sMSConnectedUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1788, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1790, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1788, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1790, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1797, sourceFile);
-done:
     if (event)
         event->destroy();
 }

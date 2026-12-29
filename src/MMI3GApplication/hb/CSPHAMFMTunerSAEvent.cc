@@ -84,26 +84,42 @@ struct CSPHAMFMTunerSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const SelectedStation &value) __asm__("FUN_09090f6c");
     void put(const WavebandInfoListItem &value) __asm__("FUN_09091178");
     void put(const RadioText &value) __asm__("FUN_090910e4");
     void put(const AdditionalStationInfo &value) __asm__("FUN_0909121c");
     void put(const HDPSDInfo &value) __asm__("FUN_09091c18");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHAMFMTunerSAAttributes {
     char m_0[100];
@@ -190,207 +206,184 @@ void CSPHAMFMTunerSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1591, sourceFile);
     CSPHAMFMTunerSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000003) {
         trace.info(tuneWavebandStatusResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_tuneWavebandStatusResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_tuneWavebandStatusResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(tuneFrequencyStepsStatusResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_tuneFrequencyStepsStatusResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_tuneFrequencyStepsStatusResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(selectStationStatusResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_selectStationStatusResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_selectStationStatusResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(seekStationStatusResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_seekStationStatusResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_seekStationStatusResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(autostoreStatusResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_autostoreStatusResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_autostoreStatusResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_selectedStationValid;
-        event->put(attributes()->m_selectedStation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(selectedStationUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_selectedStation) && event->writeInt32(flag(valid)))
+            trace.info(selectedStationUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 2);
         int valid = attributes()->m_stationListValid;
         const StationList &list = attributes()->m_stationList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(stationListUpdate, name(), 2, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(stationListUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 3);
         int valid = attributes()->m_stationListMWValid;
         const StationListMWList &list = attributes()->m_stationListMW;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeInt32(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt32(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(stationListMWUpdate, name(), 3, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(stationListMWUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 4);
         int valid = attributes()->m_stationListLWValid;
         const StationListLWList &list = attributes()->m_stationListLW;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeInt32(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt32(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(stationListLWUpdate, name(), 4, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(stationListLWUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 5);
         int valid = attributes()->m_wavebandInfoListValid;
         const WavebandInfoList &list = attributes()->m_wavebandInfoList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(wavebandInfoListUpdate, name(), 5, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(wavebandInfoListUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 6);
         int valid = attributes()->m_radioTextValid;
-        event->put(attributes()->m_radioText);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(radioTextUpdate, name(), 6, flag(valid));
+        if (event->write(attributes()->m_radioText) && event->writeInt32(flag(valid)))
+            trace.info(radioTextUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 7);
         int valid = attributes()->m_aFSwitchStatusValid;
-        event->writeBool(attributes()->m_aFSwitchStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aFSwitchStatusUpdate, name(), 7, flag(valid));
+        if (event->writeBool(attributes()->m_aFSwitchStatus) && event->writeInt32(flag(valid)))
+            trace.info(aFSwitchStatusUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 8);
         int valid = attributes()->m_rEGSwitchStatusValid;
-        event->writeInt32(attributes()->m_rEGSwitchStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rEGSwitchStatusUpdate, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_rEGSwitchStatus) && event->writeInt32(flag(valid)))
+            trace.info(rEGSwitchStatusUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 9);
         int valid = attributes()->m_linkingUsageStatusValid;
-        event->writeInt32(attributes()->m_linkingUsageStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(linkingUsageStatusUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_linkingUsageStatus) && event->writeInt32(flag(valid)))
+            trace.info(linkingUsageStatusUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 10);
         int valid = attributes()->m_detectedDeviceValid;
-        event->writeInt32(attributes()->m_detectedDevice);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(detectedDeviceUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_detectedDevice) && event->writeInt32(flag(valid)))
+            trace.info(detectedDeviceUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 12);
         int valid = attributes()->m_hDModeValid;
-        event->writeInt32(attributes()->m_hDMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(hDModeUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_hDMode) && event->writeInt32(flag(valid)))
+            trace.info(hDModeUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 11);
         int valid = attributes()->m_additionalStationInfoValid;
-        event->put(attributes()->m_additionalStationInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(additionalStationInfoUpdate, name(), 11, flag(valid));
+        if (event->write(attributes()->m_additionalStationInfo) && event->writeInt32(flag(valid)))
+            trace.info(additionalStationInfoUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_hDPSDInfoValid;
-        event->put(attributes()->m_hDPSDInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(hDPSDInfoUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_hDPSDInfo) && event->writeInt32(flag(valid)))
+            trace.info(hDPSDInfoUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1927, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1929, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1927, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1929, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1936, sourceFile);
-done:
     if (event)
         event->destroy();
 }

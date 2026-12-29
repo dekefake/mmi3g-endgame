@@ -21068,7 +21068,6 @@ split src/MMI3GApplication/most/CMostPairKeyLookups.cc
 split src/MMI3GApplication/mapviewer/CGMapToggleSetters.cc
 split src/MMI3GApplication/lwt/CLwtRefHelpers.cc
 split src/MMI3GApplication/dms/CDmsStreamAndValues.cc
-split src/MMI3GApplication/dms/CDmsEventCtorsNoSib.cc
 split src/MMI3GApplication/dms/CDmsRequestAllocators.cc
 split src/MMI3GApplication/mme/CMmeRipRequests.cc
 split src/MMI3GApplication/mme/CMmePlaybackAndProxy.cc

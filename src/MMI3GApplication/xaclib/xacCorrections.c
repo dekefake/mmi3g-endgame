@@ -52,78 +52,89 @@ int xacNextBlock(SXacBlockReader *reader, short *block)
     data = reader->m_data;
     size = reader->m_size;
     vector = reader->m_vector;
-    if (size <= 0)
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_readerChangedBefore, vector, mode, data, size);
-        goto failed;
-    }
-    group = xacGetVectorGroup(vector >> 16);
-    if (group < 0)
-        goto failed;
-    kind = (unsigned char)(((unsigned char)*data & 0xc0) >> 6);
-    if (mode < kind)
-        goto failed;
-    switch (kind) {
-    case 0:
-        if (size <= 4)
-            goto failed;
-        data++;
-        number = *data++ << 8;
-        number |= (unsigned char)*data++;
-        data += 2;
-        size -= 5;
-        break;
-    case 1:
-        part = (unsigned char)*data & 63;
-        if (part < 63) {
-            number = part + reader->m_block;
-            data++;
-            size--;
+    int isFailed = 0;
+    if (size > 0) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_readerChangedBefore, vector, mode, data, size);
         } else {
-            if (size <= 2)
-                goto failed;
-            data++;
-            number = *data++ << 8;
-            number |= (unsigned char)*data++;
-            size -= 3;
+            group = xacGetVectorGroup(vector >> 16);
+            if (group >= 0) {
+                kind = (unsigned char)(((unsigned char)*data & 0xc0) >> 6);
+                if (mode >= kind) {
+                    switch (kind) {
+                    case 0:
+                        if (size <= 4) {
+                            isFailed = 1;
+                            break;
+                        }
+                        data++;
+                        number = *data++ << 8;
+                        number |= (unsigned char)*data++;
+                        data += 2;
+                        size -= 5;
+                        break;
+                    case 1:
+                        part = (unsigned char)*data & 63;
+                        if (part < 63) {
+                            number = part + reader->m_block;
+                            data++;
+                            size--;
+                        } else {
+                            if (size <= 2) {
+                                isFailed = 1;
+                                break;
+                            }
+                            data++;
+                            number = *data++ << 8;
+                            number |= (unsigned char)*data++;
+                            size -= 3;
+                        }
+                        reader->m_block = number;
+                        break;
+                    default:
+                        part = *data & 63;
+                        if (part < 63) {
+                            if (size <= 0) {
+                                isFailed = 1;
+                                break;
+                            }
+                            number = part + reader->m_block;
+                            data++;
+                            size--;
+                        } else {
+                            if (size <= 2) {
+                                isFailed = 1;
+                                break;
+                            }
+                            data++;
+                            number = *data++ << 8;
+                            number |= (unsigned char)*data++;
+                            size -= 3;
+                        }
+                        reader->m_block = number;
+                        break;
+                    }
+                    if (!isFailed) {
+                        xacGetGroupBlock(group, 1, 0, &first);
+                        number += first;
+                        *block = number;
+                        reader->m_data = data;
+                        reader->m_size = size;
+                        if (size > 0) {
+                            if (kind != (*data & 0xc0) >> 6)
+                                reader->m_block = 0;
+                        }
+                        if (mark != xacCheckMark()) {
+                            xacTrace(s_readerChanged, vector, mode, data, size);
+                        } else {
+                            xacUnlock(g_blockLock, 535);
+                            return 0;
+                        }
+                    }
+                }
+            }
         }
-        reader->m_block = number;
-        break;
-    default:
-        part = *data & 63;
-        if (part < 63) {
-            if (size <= 0)
-                goto failed;
-            number = part + reader->m_block;
-            data++;
-            size--;
-        } else {
-            if (size <= 2)
-                goto failed;
-            data++;
-            number = *data++ << 8;
-            number |= (unsigned char)*data++;
-            size -= 3;
-        }
-        reader->m_block = number;
-        break;
     }
-    xacGetGroupBlock(group, 1, 0, &first);
-    number += first;
-    *block = number;
-    reader->m_data = data;
-    reader->m_size = size;
-    if (size > 0)
-        if (kind != (*data & 0xc0) >> 6)
-            reader->m_block = 0;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_readerChanged, vector, mode, data, size);
-        goto failed;
-    }
-    xacUnlock(g_blockLock, 535);
-    return 0;
-failed:
     xacUnlock(g_blockLock, 540);
     return -1;
 }

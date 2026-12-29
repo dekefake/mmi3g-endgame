@@ -52,25 +52,41 @@ struct CSPHCarParkingSystemSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ParkingSystemCapabilities &value) __asm__("FUN_090b52e4");
     void put(const DistanceValuesFront &value) __asm__("FUN_090b539c");
     void put(const DistanceValuesRear &value) __asm__("FUN_090b5424");
     void put(const RVCInfo &value) __asm__("FUN_090b54ac");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarParkingSystemSAAttributes {
     char m_0[100];
@@ -159,203 +175,152 @@ void CSPHCarParkingSystemSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1241, sourceFile);
     CSPHCarParkingSystemSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(cancelPopupResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(acknowledgePopupResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(cancelPopupSvcResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result2))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(acknowledgePopupSvcResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result2))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_parkingSystemCapabilitiesValid;
-        event->put(attributes()->m_parkingSystemCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(parkingSystemCapabilitiesUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_parkingSystemCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(parkingSystemCapabilitiesUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_aPSDefaultParkingModeValid;
-        event->writeInt32(attributes()->m_aPSDefaultParkingMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSDefaultParkingModeUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_aPSDefaultParkingMode) && event->writeInt32(flag(valid)))
+            trace.info(aPSDefaultParkingModeUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_aPSFrequenceFrontValid;
-        event->writeInt32(attributes()->m_aPSFrequenceFront);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSFrequenceFrontUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_aPSFrequenceFront) && event->writeInt32(flag(valid)))
+            trace.info(aPSFrequenceFrontUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_aPSFrequenceRearValid;
-        event->writeInt32(attributes()->m_aPSFrequenceRear);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSFrequenceRearUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_aPSFrequenceRear) && event->writeInt32(flag(valid)))
+            trace.info(aPSFrequenceRearUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_aPSVolumeFrontValid;
-        event->writeInt32(attributes()->m_aPSVolumeFront);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSVolumeFrontUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_aPSVolumeFront) && event->writeInt32(flag(valid)))
+            trace.info(aPSVolumeFrontUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_aPSVolumeRearValid;
-        event->writeInt32(attributes()->m_aPSVolumeRear);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSVolumeRearUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_aPSVolumeRear) && event->writeInt32(flag(valid)))
+            trace.info(aPSVolumeRearUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 7);
         int valid = attributes()->m_trailerHitchedValid;
-        event->writeBool(attributes()->m_trailerHitched);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(trailerHitchedUpdate, name(), 7, flag(valid));
+        if (event->writeBool(attributes()->m_trailerHitched) && event->writeInt32(flag(valid)))
+            trace.info(trailerHitchedUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 8);
         int valid = attributes()->m_distanceValuesFrontValid;
-        event->put(attributes()->m_distanceValuesFront);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(distanceValuesFrontUpdate, name(), 8, flag(valid));
+        if (event->write(attributes()->m_distanceValuesFront) && event->writeInt32(flag(valid)))
+            trace.info(distanceValuesFrontUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 9);
         int valid = attributes()->m_distanceValuesRearValid;
-        event->put(attributes()->m_distanceValuesRear);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(distanceValuesRearUpdate, name(), 9, flag(valid));
+        if (event->write(attributes()->m_distanceValuesRear) && event->writeInt32(flag(valid)))
+            trace.info(distanceValuesRearUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 10);
         int valid = attributes()->m_aPSMuteValid;
-        event->writeBool(attributes()->m_aPSMute);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aPSMuteUpdate, name(), 10, flag(valid));
+        if (event->writeBool(attributes()->m_aPSMute) && event->writeInt32(flag(valid)))
+            trace.info(aPSMuteUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_rVCDefaultParkingModeValid;
-        event->writeInt32(attributes()->m_rVCDefaultParkingMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rVCDefaultParkingModeUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_rVCDefaultParkingMode) && event->writeInt32(flag(valid)))
+            trace.info(rVCDefaultParkingModeUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 12);
         int valid = attributes()->m_rVCParkingModeValid;
-        event->writeInt32(attributes()->m_rVCParkingMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rVCParkingModeUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_rVCParkingMode) && event->writeInt32(flag(valid)))
+            trace.info(rVCParkingModeUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_rVCInfoValid;
-        event->put(attributes()->m_rVCInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rVCInfoUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_rVCInfo) && event->writeInt32(flag(valid)))
+            trace.info(rVCInfoUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 14);
         int valid = attributes()->m_activeOpsRvcModeValid;
-        event->writeInt32(attributes()->m_activeOpsRvcMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeOpsRvcModeUpdate, name(), 14, flag(valid));
+        if (event->writeInt32(attributes()->m_activeOpsRvcMode) && event->writeInt32(flag(valid)))
+            trace.info(activeOpsRvcModeUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 15);
         int valid = attributes()->m_activeSvcModeValid;
-        event->writeInt32(attributes()->m_activeSvcMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeSvcModeUpdate, name(), 15, flag(valid));
+        if (event->writeInt32(attributes()->m_activeSvcMode) && event->writeInt32(flag(valid)))
+            trace.info(activeSvcModeUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 16);
         int valid = attributes()->m_svcRvcActivateSequenceValid;
-        event->writeInt32(attributes()->m_svcRvcActivateSequence);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(svcRvcActivateSequenceUpdate, name(), 16, flag(valid));
+        if (event->writeInt32(attributes()->m_svcRvcActivateSequence) && event->writeInt32(flag(valid)))
+            trace.info(svcRvcActivateSequenceUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1573, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1575, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1573, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1575, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1582, sourceFile);
-done:
     if (event)
         event->destroy();
 }

@@ -22,20 +22,32 @@ struct CSPHObexAuthenticationSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHObexAuthenticationSAAttributes {
     char m_0[100];
@@ -94,37 +106,32 @@ void CSPHObexAuthenticationSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(445, sourceFile);
     CSPHObexAuthenticationSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(authenticationRequiredResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_authenticationRequiredResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_authenticationRequiredValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_authenticationRequiredValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_authenticationRequiredResult) &&
+              event->writeBool(attributes()->m_authenticationRequiredValue2) &&
+              event->writeString(attributes()->m_authenticationRequiredValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(indAuthenticationResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeBool(attributes()->m_indAuthenticationResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeBool(attributes()->m_indAuthenticationResult))
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(505, sourceFile);
-    if (!send(event))
-        hbAssertFailed(507, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(505, sourceFile);
+        if (!send(event))
+            hbAssertFailed(507, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(514, sourceFile);
-done:
     if (event)
         event->destroy();
 }

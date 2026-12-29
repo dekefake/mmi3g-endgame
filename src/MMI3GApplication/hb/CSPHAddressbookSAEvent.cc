@@ -92,27 +92,52 @@ struct CSPHAddressbookSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const InsertEntryValue2 &value) __asm__("FUN_0908d2d8");
     void put(const ViewValue1Item &value) __asm__("FUN_0908c1e8");
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ResolvePhoneNumbersResultItem &value) __asm__("FUN_0908c438");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHAddressbookSAAttributes {
     char m_0[100];
@@ -191,140 +216,127 @@ void CSPHAddressbookSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(2489, sourceFile);
     CSPHAddressbookSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000001) {
         trace.info(insertEntryResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_insertEntryValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_insertEntryResult) && event->write(attributes()->m_insertEntryValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(getEntryResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_insertEntryValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_insertEntryResult) && event->write(attributes()->m_insertEntryValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(updateEntryResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_insertEntryValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_insertEntryResult) && event->write(attributes()->m_insertEntryValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(deleteEntryResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(deleteAllResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(viewResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        const ViewValue1List &list = attributes()->m_viewValue1;
-        int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
+            const ViewValue1List &list = attributes()->m_viewValue1;
+            int count = list.count();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
+            }
         }
     } else if (id == 0x80000007) {
         trace.info(invalidDataResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_invalidDataResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_invalidDataResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(spellerResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
             const ViewValue1List &list = attributes()->m_viewValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_spellerValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_spellerValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_spellerValue1) &&
+                                         event->writeString(attributes()->m_spellerValue2) &&
+                                         event->writeString(attributes()->m_spellerValue3) &&
+                                         event->writeBool(attributes()->m_spellerValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(getAllVoiceTagsResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        const GetAllVoiceTagsValue1List &list = attributes()->m_getAllVoiceTagsValue1;
-        int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->putInt64(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
+            const GetAllVoiceTagsValue1List &list = attributes()->m_getAllVoiceTagsValue1;
+            int count = list.count();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt64(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
+            }
         }
     } else if (id == 0x80000009) {
         trace.info(deleteVoiceTagsResponse, name(), 2009);
         event->setType(4, 2009);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(lockTEFResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(getEntriesOfListResponse, name(), 2011);
         event->setType(4, 2011);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        const ViewValue1List &list = attributes()->m_viewValue1;
-        int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
+            const ViewValue1List &list = attributes()->m_viewValue1;
+            int count = list.count();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
+            }
         }
     } else if (id == 0x8000000c) {
         trace.info(resolvePhoneNumbersResponse, name(), 2012);
@@ -332,195 +344,172 @@ void CSPHAddressbookSA::onEvent(unsigned id)
         {
             const ResolvePhoneNumbersResultList &list = attributes()->m_resolvePhoneNumbersResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000d) {
         trace.info(viewResult2ndResponse, name(), 2013);
         event->setType(4, 2013);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        const ViewValue1List &list = attributes()->m_viewValue1;
-        int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
+            const ViewValue1List &list = attributes()->m_viewValue1;
+            int count = list.count();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
+            }
         }
     } else if (id == 0x8000000e) {
         trace.info(spellerResult2ndResponse, name(), 2014);
         event->setType(4, 2014);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!event->writeInt32(attributes()->m_insertEntryResult)) {
+            result = EVENT_FAILED;
+        } else {
             const ViewValue1List &list = attributes()->m_viewValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_spellerValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_spellerValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_spellerValue1) &&
+                                         event->writeString(attributes()->m_spellerValue2) &&
+                                         event->writeString(attributes()->m_spellerValue3) &&
+                                         event->writeBool(attributes()->m_spellerValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000f) {
         trace.info(deleteCustomerDataResponse, name(), 2015);
         event->setType(4, 2015);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000010) {
         trace.info(resetToFactorySettingsResponse, name(), 2016);
         event->setType(4, 2016);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000011) {
         trace.info(setSortOrderResponse, name(), 2017);
         event->setType(4, 2017);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000012) {
         trace.info(createBackupFileResponse, name(), 2018);
         event->setType(4, 2018);
-        event->putString(attributes()->m_createBackupFileResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_createBackupFileValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_createBackupFileResult) &&
+              event->writeBool(attributes()->m_createBackupFileValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000013) {
         trace.info(importBackupFileResponse, name(), 2019);
         event->setType(4, 2019);
-        event->putString(attributes()->m_createBackupFileResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_createBackupFileValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_createBackupFileResult) &&
+              event->writeBool(attributes()->m_createBackupFileValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000014) {
         trace.info(getListOfEntryIDsResponse, name(), 2020);
         event->setType(4, 2020);
         const GetListOfEntryIDsResultList &list = attributes()->m_getListOfEntryIDsResult;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->putInt64(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt64(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
     } else if (id == 0x80000015) {
         trace.info(getEntireEntriesOfListResponse, name(), 2021);
         event->setType(4, 2021);
         const GetEntireEntriesOfListResultList &list = attributes()->m_getEntireEntriesOfListResult;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
     } else if (id == 0x80000016) {
         trace.info(deleteAllOppResponse, name(), 2022);
         event->setType(4, 2022);
-        event->writeInt32(attributes()->m_insertEntryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_insertEntryResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_newEntryAvailableValid;
-        event->writeBool(attributes()->m_newEntryAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(newEntryAvailableUpdate, name(), 1, flag(valid));
+        if (event->writeBool(attributes()->m_newEntryAvailable) && event->writeInt32(flag(valid)))
+            trace.info(newEntryAvailableUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_viewSizeValid;
-        event->writeInt32(attributes()->m_viewSize);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewSizeUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_viewSize) && event->writeInt32(flag(valid)))
+            trace.info(viewSizeUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_viewSize2ndValid;
-        event->writeInt32(attributes()->m_viewSize2nd);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewSize2ndUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_viewSize2nd) && event->writeInt32(flag(valid)))
+            trace.info(viewSize2ndUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_newTopDestinationEntryAvailableValid;
-        event->writeBool(attributes()->m_newTopDestinationEntryAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(newTopDestinationEntryAvailableUpdate, name(), 4, flag(valid));
+        if (event->writeBool(attributes()->m_newTopDestinationEntryAvailable) && event->writeInt32(flag(valid)))
+            trace.info(newTopDestinationEntryAvailableUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_adbStateValid;
-        event->writeInt32(attributes()->m_adbState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(adbStateUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_adbState) && event->writeInt32(flag(valid)))
+            trace.info(adbStateUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(3063, sourceFile);
-    if (!send(event))
-        hbAssertFailed(3065, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(3063, sourceFile);
+        if (!send(event))
+            hbAssertFailed(3065, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(3072, sourceFile);
-done:
     if (event)
         event->destroy();
 }

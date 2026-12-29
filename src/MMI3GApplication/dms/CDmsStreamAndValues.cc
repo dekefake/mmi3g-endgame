@@ -350,32 +350,19 @@ int CDmsArchiveList::readRecordList(IDmsArchiveStream *stream)
 {
     unsigned n;
     int ok = stream->readCount(&n);
-    if (!ok)
-        goto out;
-    {
+    if (ok) {
         void *list = dmsCreateRecordList(1, 1);
-        unsigned i = 0;
-        if (i >= n)
-            goto end;
-top:
-        {
+        for (unsigned i = 0; ok && i < n; i++) {
             CDmsRecordItem item;
             ok = dmsRecordItemRead(&item, stream);
             if (ok)
                 dmsRecordListAdd(list, &item);
         }
-        i++;
-        if (!ok)
-            goto out;
-        if (i < n)
-            goto top;
-end:
         if (ok) {
             CDmsRecordHandle handle(list);
             dmsSetRecordHandle(this, &handle);
         }
     }
-out:
     return ok;
 }
 
@@ -383,32 +370,19 @@ int CDmsArchiveList::readGroupList(IDmsArchiveStream *stream)
 {
     unsigned n;
     int ok = stream->readCount(&n);
-    if (!ok)
-        goto out;
-    {
+    if (ok) {
         void *list = dmsCreateGroupList(1, 1);
-        unsigned i = 0;
-        if (i >= n)
-            goto end;
-top:
-        {
+        for (unsigned i = 0; ok && i < n; i++) {
             CDmsGroupItem item;
             ok = dmsGroupItemRead(&item, stream);
             if (ok)
                 dmsGroupListAdd(list, &item);
         }
-        i++;
-        if (!ok)
-            goto out;
-        if (i < n)
-            goto top;
-end:
         if (ok) {
             CDmsGroupHandle handle(list);
             dmsSetGroupHandle(this, &handle);
         }
     }
-out:
     return ok;
 }
 
@@ -416,32 +390,19 @@ int CDmsArchiveList::readEntryList(IDmsArchiveStream *stream)
 {
     unsigned n;
     int ok = stream->readCount(&n);
-    if (!ok)
-        goto out;
-    {
+    if (ok) {
         void *list = dmsCreateEntryList(1, 1);
-        unsigned i = 0;
-        if (i >= n)
-            goto end;
-top:
-        {
+        for (unsigned i = 0; ok && i < n; i++) {
             CDmsEntryItem item;
             ok = dmsEntryItemRead(&item, stream);
             if (ok)
                 dmsEntryListAdd(list, &item);
         }
-        i++;
-        if (!ok)
-            goto out;
-        if (i < n)
-            goto top;
-end:
         if (ok) {
             CDmsEntryHandle handle(list);
             dmsSetEntryHandle(this, &handle);
         }
     }
-out:
     return ok;
 }
 

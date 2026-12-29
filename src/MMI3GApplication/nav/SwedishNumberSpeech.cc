@@ -43,10 +43,12 @@ int appendSwedishNumber(CSpeechText *text, int isFinal, int value, int isJoined)
     const char *words;
     const char *finalWords = 0;
     bool isDone = false;
+    bool isDone2 = false;
     switch (tens) {
     case 1:
         appendText(text, isFinal ? s_swedishFinalTeens[ones] : s_swedishTeens[ones]);
-        goto end;
+        isDone2 = true;
+        break;
     case 2:
         words = ones != 0 ? tjugo : tjugo2;
         finalWords = tjugop;
@@ -76,25 +78,29 @@ int appendSwedishNumber(CSpeechText *text, int isFinal, int value, int isJoined)
         isDone = true;
         break;
     }
-    if (!isDone) {
-        if ((finalWords && isFinal) != 0) {
-            if (ones == 0) {
-                appendText(text, finalWords);
-                goto end;
+    if (!isDone2) {
+        if (!isDone) {
+            if ((finalWords && isFinal) != 0) {
+                if (ones == 0) {
+                    appendText(text, finalWords);
+                    isDone2 = true;
+                }
+            }
+            if (!isDone2) {
+                appendText(text, words);
+                if (!finalWords) {
+                    if ((isFinal && ones == 0) != 0) {
+                        appendText(text, tiop);
+                        isDone2 = true;
+                    }
+                    if (!isDone2)
+                        appendText(text, tio);
+                }
             }
         }
-        appendText(text, words);
-        if (!finalWords) {
-            if ((isFinal && ones == 0) != 0) {
-                appendText(text, tiop);
-                goto end;
-            }
-            appendText(text, tio);
-        }
+        if (!isDone2 && (ones == 0 && value != 0) == 0)
+            appendText(text, isFinal ? s_swedishFinalDigits[ones] : s_swedishDigits[ones]);
     }
-    if ((ones == 0 && value != 0) == 0)
-        appendText(text, isFinal ? s_swedishFinalDigits[ones] : s_swedishDigits[ones]);
-end:
     int isOpen = isFinal == 0;
     int isAlone = isJoined == 0;
     if (isOpen & isAlone)

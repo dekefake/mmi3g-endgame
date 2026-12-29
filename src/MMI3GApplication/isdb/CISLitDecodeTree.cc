@@ -504,6 +504,7 @@ const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *tex
             cursor = prefix;
             buffer[4] = 0;
             const char *position = (const char *)buffer;
+            bool isDone = false;
             for (;;) {
                 char expected = *position;
                 if (!expected)
@@ -517,7 +518,8 @@ const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *tex
                         *characters = expected;
                     }
                     prefix = cursor;
-                    goto next;
+                    isDone = true;
+                    break;
                 }
                 if (expected == character) {
                     cursor++;
@@ -537,11 +539,12 @@ const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *tex
                 }
                 position++;
             }
-            if (hasMask(code, 7))
-                code = findCode(code);
-            else
-                code = 0;
-        next:;
+            if (!isDone) {
+                if (hasMask(code, 7))
+                    code = findCode(code);
+                else
+                    code = 0;
+            }
         }
         if (!isMatched)
             return 0;

@@ -21,18 +21,25 @@ struct CSPHPhonoConvSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
 
 struct CSPHPhonoConvSAAttributes {
     char m_0[100];
@@ -94,17 +101,10 @@ void CSPHPhonoConvSA::onEvent(unsigned id)
     if (id == 0x80000000) {
         trace.info(kanjiToPinYinResultResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_kanjiToPinYinResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_kanjiToPinYinResultValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_kanjiToPinYinResultValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_kanjiToPinYinResultValue4);
-        if (lockStatus(&saLock) != -1)
+        if (!(event->writeString(attributes()->m_kanjiToPinYinResultResult) &&
+              event->writeString(attributes()->m_kanjiToPinYinResultValue2) &&
+              event->writeString(attributes()->m_kanjiToPinYinResultValue3) &&
+              event->writeString(attributes()->m_kanjiToPinYinResultValue4)))
             goto fail;
     } else {
         trace.error(unknownEvent, name(), id);

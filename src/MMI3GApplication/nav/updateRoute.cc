@@ -861,6 +861,7 @@ int updateRoute()
                 rgTrace(&traceError, s_noStreetStart);
         }
         int isPredicted = 0;
+        bool isDone = false;
         if (!isScenicRoute(currentOptions()) && isRouteTwid(&targetVectors, startTwid, startDirection)) {
             if (positionMode == 4) {
                 rgTrace(&traceInfo, s_noWayAtTarget);
@@ -874,25 +875,29 @@ int updateRoute()
                     return 0;
                 }
                 SSegmentPosition position;
-                if (targetDistance(laneSender()) > 135 && targetDistance(laneSender()) <= 224
-                    && !querySegment(startTwid, startDirection, &position)) {
-                    if (!(position.m_part.m_attributes & 24)
-                        && isRouteTwid(&targetVectors, startTwid, 1 - startDirection)) {
+                if (targetDistance(laneSender()) > 135 && targetDistance(laneSender()) <= 224 &&
+                    !querySegment(startTwid, startDirection, &position)) {
+                    if (!(position.m_part.m_attributes & 24) &&
+                        isRouteTwid(&targetVectors, startTwid, 1 - startDirection)) {
                         clearBlockedWays();
                         blockWay(startTwid | (startDirection == 1));
                         blockWay(startTwid | (startDirection == 0));
                         setOptimizerState(s_turnRoute, 2);
-                        goto started;
+                        isDone = true;
                     }
-                    if (position.m_part.m_direction + ((position.m_part.m_attributes >> 3) & 3) == 2) {
-                        isPredicted = 1;
-                        rgTrace(&traceInfo, s_forcePrediction, isPredicted);
-                        goto started;
+                    if (!isDone) {
+                        if (position.m_part.m_direction + ((position.m_part.m_attributes >> 3) & 3) == 2) {
+                            isPredicted = 1;
+                            rgTrace(&traceInfo, s_forcePrediction, isPredicted);
+                            isDone = true;
+                        }
                     }
                 }
-                clearBlockedWays();
-                blockWay(startTwid | (startDirection == 1));
-                setOptimizerState(s_bypassScout, 2);
+                if (!isDone) {
+                    clearBlockedWays();
+                    blockWay(startTwid | (startDirection == 1));
+                    setOptimizerState(s_bypassScout, 2);
+                }
             } else if (positionMode == 3) {
                 if (startOffroad()) {
                     rgTrace(&traceInfo, s_arrows2);
@@ -904,7 +909,6 @@ int updateRoute()
                 rgTrace(&traceInfo, s_waitForStreet);
             }
         }
-    started:
         if (optimizerState() == 0 && setTargetVector(-2)) {
             rgTrace(&traceSpeech, s_noTargetVector);
             setOffroadSymbol(s_noTargetVector, 1);

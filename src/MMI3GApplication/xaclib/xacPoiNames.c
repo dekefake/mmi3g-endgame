@@ -61,40 +61,40 @@ unsigned xacSearchPoiName(int kind, int group, const char *name, int mode)
         return XAC_NO_NAME;
     xacLock(g_nameLock);
     mark = xacCheckMark();
+    int isFailed = 0;
     if (mark < 0) {
         xacTrace(s_nameLocked, name);
-        goto failed;
-    }
-    if (xacReadNameChunk(state, xacLastPoi(kind, group), 1, &chunk))
-        goto failed;
-    if (chunk.m_version > 7) {
-        int isFound = 0;
-        int type;
-        best.m_name = XAC_NO_NAME;
-        for (type = 0; type <= 256; type++) {
-            if (!xacSearchTypedName(state, xacFirstPoi(kind, group), name, mode, type, &found)) {
-                if (!isFound || xacCompareBegin(found.m_text, best.m_text) < 0)
-                    memcpy(&best, &found, sizeof(best));
-                isFound = 1;
+    } else if (!xacReadNameChunk(state, xacLastPoi(kind, group), 1, &chunk)) {
+        if (chunk.m_version > 7) {
+            int isFound = 0;
+            int type;
+            best.m_name = XAC_NO_NAME;
+            for (type = 0; type <= 256; type++) {
+                if (!xacSearchTypedName(state, xacFirstPoi(kind, group), name, mode, type, &found)) {
+                    if (!isFound || xacCompareBegin(found.m_text, best.m_text) < 0)
+                        memcpy(&best, &found, sizeof(best));
+                    isFound = 1;
+                }
+            }
+            switch (isFound) {
+            case 0:
+                isFailed = 1;
+                break;
+            default:
+                break;
+            }
+        } else if (xacSearchName(state, xacFirstPoi(kind, group), name, mode, &best)) {
+            isFailed = 1;
+        }
+        if (!isFailed) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_nameChanged, group, kind, name);
+            } else {
+                xacUnlock(g_nameLock, 1158);
+                return best.m_name;
             }
         }
-        switch (isFound) {
-        case 0:
-            goto failed;
-        default:
-            break;
-        }
-    } else {
-        if (xacSearchName(state, xacFirstPoi(kind, group), name, mode, &best))
-            goto failed;
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_nameChanged, group, kind, name);
-        goto failed;
-    }
-    xacUnlock(g_nameLock, 1158);
-    return best.m_name;
-failed:
     xacUnlock(g_nameLock, 1163);
     return XAC_NO_NAME;
 }
@@ -116,48 +116,54 @@ unsigned xacSearchPoiNameAndType(int type, int kind, int group, const char *name
         return XAC_NO_NAME;
     xacLock(g_nameTypeLock);
     mark = xacCheckMark();
+    int isFailed2 = 0;
     if (mark < 0) {
         xacTrace(s_nameTypeLocked, type, group, kind, name);
-        goto failed;
-    }
-    if (xacReadNameChunk(state, xacLastPoi(kind, group), 17, &chunk))
-        goto failed;
-    if (chunk.m_version > 7) {
-        if (!xacSearchTypedName(state, xacFirstPoi(kind, group), name, length, type, &best))
-            goto check;
-        goto failed;
-    } else {
-        if (xacSearchName(state, xacFirstPoi(kind, group), name, length, &best))
-            goto failed;
-    }
-check:
-    if (mark != xacCheckMark()) {
-        xacTrace(s_nameTypeChanged, type, group, kind, name);
-        goto failed;
-    }
-    xacUnlock(g_nameTypeLock, 1232);
-    if (chunk.m_version <= 7) {
-        unsigned poi = best.m_name;
-        for (;;) {
-            if (xacGetPoiType(poi, &found))
-                goto failed;
-            if (found > type)
-                goto failed;
-            if (found == type) {
-                if (xacGetPoiText(poi, text))
-                    goto failed;
-                if (xacCompareBegin(text, name) >= 0) {
-                    best.m_name = poi;
-                    break;
+    } else if (!xacReadNameChunk(state, xacLastPoi(kind, group), 17, &chunk)) {
+        if (chunk.m_version > 7) {
+            if (!(!xacSearchTypedName(state, xacFirstPoi(kind, group), name, length, type, &best)))
+                isFailed2 = 1;
+        } else if (xacSearchName(state, xacFirstPoi(kind, group), name, length, &best)) {
+            isFailed2 = 1;
+        }
+        if (!isFailed2) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_nameTypeChanged, type, group, kind, name);
+            } else {
+                xacUnlock(g_nameTypeLock, 1232);
+                if (chunk.m_version <= 7) {
+                    unsigned poi = best.m_name;
+                    for (;;) {
+                        if (xacGetPoiType(poi, &found)) {
+                            isFailed2 = 1;
+                            break;
+                        }
+                        if (found > type) {
+                            isFailed2 = 1;
+                            break;
+                        }
+                        if (found == type) {
+                            if (xacGetPoiText(poi, text)) {
+                                isFailed2 = 1;
+                                break;
+                            }
+                            if (xacCompareBegin(text, name) >= 0) {
+                                best.m_name = poi;
+                                break;
+                            }
+                        }
+                        poi++;
+                        if (xacNameIndex(poi) >= chunk.m_count) {
+                            isFailed2 = 1;
+                            break;
+                        }
+                    }
                 }
+                if (!isFailed2)
+                    return best.m_name;
             }
-            poi++;
-            if (xacNameIndex(poi) >= chunk.m_count)
-                goto failed;
         }
     }
-    return best.m_name;
-failed:
     xacUnlock(g_nameTypeLock, 1269);
     return XAC_NO_NAME;
 }

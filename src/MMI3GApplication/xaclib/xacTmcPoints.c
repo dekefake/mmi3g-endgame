@@ -41,43 +41,50 @@ int xacGetTmcPoints(unsigned country, unsigned table, unsigned location, void *i
     int mark;
 
     xacLock(g_pointLock);
-    if (country > 15)
-        goto failed;
-    if (table > 63)
-        goto failed;
-    if (location > 0xffff)
-        goto failed;
-    mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_pointLocked, country, table);
-        goto failed;
-    }
-    data = xacFindTmcTable(country, table);
-    if (!data)
-        goto failed;
-    if (info)
-        if (xacReadTmcInfo(data + 24, location, info))
-            goto failed;
-    if (first || second) {
-        if (first)
-            *first = g_noPlace;
-        if (second)
-            *second = g_noPlace;
-        if (xacReadTmcPoints(data + 24, 16, location, first, second)) {
-            data = xacFindTmcPoints(country, table);
-            if (!data)
-                goto failed;
-            if (xacReadTmcPoints(data + 24, 16, location, first, second))
-                goto failed;
+    int isFailed = 0;
+    if (country <= 15) {
+        if (table <= 63) {
+            if (location <= 0xffff) {
+                mark = xacCheckMark();
+                if (mark < 0) {
+                    xacTrace(s_pointLocked, country, table);
+                } else {
+                    data = xacFindTmcTable(country, table);
+                    if (data) {
+                        if (info) {
+                            if (xacReadTmcInfo(data + 24, location, info))
+                                isFailed = 1;
+                        }
+                        if (!isFailed) {
+                            if (first || second) {
+                                if (first)
+                                    *first = g_noPlace;
+                                if (second)
+                                    *second = g_noPlace;
+                                if (xacReadTmcPoints(data + 24, 16, location, first, second)) {
+                                    data = xacFindTmcPoints(country, table);
+                                    if (!data)
+                                        isFailed = 1;
+                                    if (!isFailed) {
+                                        if (xacReadTmcPoints(data + 24, 16, location, first, second))
+                                            isFailed = 1;
+                                    }
+                                }
+                            }
+                            if (!isFailed) {
+                                if (mark != xacCheckMark()) {
+                                    xacTrace(s_pointChanged, country, table);
+                                } else {
+                                    xacUnlock(g_pointLock, 3533);
+                                    return 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_pointChanged, country, table);
-        goto failed;
-    }
-    xacUnlock(g_pointLock, 3533);
-    return 0;
-failed:
     xacUnlock(g_pointLock, 3538);
     return -1;
 }

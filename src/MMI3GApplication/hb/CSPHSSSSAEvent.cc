@@ -32,20 +32,32 @@ struct CSPHSSSSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHSSSSAAttributes {
     char m_0[100];
@@ -106,58 +118,56 @@ void CSPHSSSSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(492, sourceFile);
     CSPHSSSSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(gcfCommandResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_gcfCommandResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeString(attributes()->m_gcfCommandResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(setLanguageResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_setLanguageResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_setLanguageResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_gcfStateValid;
-        event->writeInt32(attributes()->m_gcfState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(gcfStateUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_gcfState) && event->writeInt32(flag(valid)))
+            trace.info(gcfStateUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_availableLanguagesValid;
         const AvailableLanguagesList &list = attributes()->m_availableLanguages;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->putString(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeString(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(availableLanguagesUpdate, name(), 2, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(availableLanguagesUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(586, sourceFile);
-    if (!send(event))
-        hbAssertFailed(588, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(586, sourceFile);
+        if (!send(event))
+            hbAssertFailed(588, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(595, sourceFile);
-done:
     if (event)
         event->destroy();
 }

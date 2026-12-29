@@ -42,6 +42,7 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
 {
     short count;
     int position;
+    int isDone = 0;
 
     count = tables ? 0 : -1;
     XAC_ASSERT(links, 2080);
@@ -105,7 +106,7 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
             count = 1;
             if (size < count) {
                 xacTrace(s_linksTooSmall, index);
-                goto failed;
+                return -1;
             }
             links[count - 1] = place << 16 | (low & 0x7ffe);
             if (kind <= 1)
@@ -122,8 +123,10 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
                     XAC_READ_PACKED(low, in, bits & 3);
                     bits >>= 2;
                     count++;
-                    if (size < count)
-                        goto full;
+                    if (size < count) {
+                        isDone = 1;
+                        break;
+                    }
                     links[count - 1] = place << 16 | (low & 0x7ffe);
                     if (kind <= 1)
                         links[count - 1] += tables->m_firstLetters << 16;
@@ -167,7 +170,7 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
             count = 1;
             if (size < count) {
                 xacTrace(s_linksTooSmall, index);
-                goto failed;
+                return -1;
             }
             links[count - 1] = place << 16 | (low & 0x7ffe);
             if (kind <= 1)
@@ -184,8 +187,10 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
                     XAC_READ_PACKED(low, in, bits & 1);
                     bits >>= 1;
                     count++;
-                    if (size < count)
-                        goto full;
+                    if (size < count) {
+                        isDone = 1;
+                        break;
+                    }
                     links[count - 1] = place << 16 | (low & 0x7ffe);
                     if (kind <= 1)
                         links[count - 1] += tables->m_firstLetters << 16;
@@ -197,7 +202,7 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
 
         if (size <= 0) {
             xacTrace(s_linksTooSmall, index);
-            goto failed;
+            return -1;
         }
         data++;
         const char *in = data;
@@ -211,8 +216,10 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
             short i;
             offset += 2;
             for (i = 0; i < linkCount; i++) {
-                if (i >= size)
-                    goto full;
+                if (i >= size) {
+                    isDone = 1;
+                    break;
+                }
                 links[i] = xacReadLong(tables->m_parts80.m_data + offset);
                 if (kind <= 1)
                     links[i] += tables->m_firstLetters << 16;
@@ -224,10 +231,10 @@ static inline short readLinks(unsigned kind, int index, SXacPoiTables *tables, u
                 links[0] += tables->m_firstLetters << 16;
         }
     } else {
-        goto failed;
+        return -1;
     }
-    return 0;
-full:
+    if (!isDone)
+        return 0;
     return 1;
 failed:
     return -1;

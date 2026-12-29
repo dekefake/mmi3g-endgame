@@ -39,6 +39,7 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
     traceTiming(reorderTiming, startGarbageCollectionText);
     time = getFineTime();
     ticks = getScoutTicks();
+    bool isDone = false;
     if ((block && size > 0) != 0) {
         previous = getFreeSpace(block->m_previous);
         if (previous > 0) {
@@ -50,96 +51,112 @@ void collectMemoryGarbage(SMemoryBlock *block, int size, const char *reason)
                 unlockNdl(joinLock, 180);
                 total = block->m_size;
                 if (error >= 0)
-                    goto end;
+                    isDone = true;
             }
         }
-        size = -1;
+        if (!isDone)
+            size = -1;
     }
-    if ((!block && size) != 0) {
-        if (size < 0)
-            size = 0;
-        for (block = &navDatabase->m_memory.m_head; block; block = block->m_next) {
-            gap = getFreeSpace(block);
-            if (gap > 0)
-                break;
+    if (!isDone) {
+        if ((!block && size) != 0) {
+            if (size < 0)
+                size = 0;
+            for (block = &navDatabase->m_memory.m_head; block; block = block->m_next) {
+                gap = getFreeSpace(block);
+                if (gap > 0)
+                    break;
+            }
+            if (!block)
+                isDone = true;
+            if (!isDone) {
+                if (size > 0) {
+                    gap = 0;
+                    current = block;
+                    do {
+                        SMemoryBlock *next = current->m_next;
+                        previous = gap;
+                        if (next) {
+                            gap = getFreeSpace(current);
+                            if (previous + gap >= size) {
+                                lockNdl(searchLock);
+                                int error = autoMove(current, current->m_memory + gap);
+                                unlockNdl(searchLock, 232);
+                                total += current->m_size;
+                                if (error >= 0) {
+                                    isDone = true;
+                                    break;
+                                }
+                            }
+                        }
+                        current = next;
+                    } while (current);
+                }
+            }
         }
-        if (!block)
-            goto end;
-        if (size > 0) {
-            gap = 0;
-            current = block;
-            do {
-                SMemoryBlock *next = current->m_next;
-                previous = gap;
-                if (next) {
-                    gap = getFreeSpace(current);
-                    if (previous + gap >= size) {
-                        lockNdl(searchLock);
-                        int error = autoMove(current, current->m_memory + gap);
-                        unlockNdl(searchLock, 232);
-                        total += current->m_size;
-                        if (error >= 0)
-                            goto end;
+        if (!isDone) {
+            current = &navDatabase->m_memory.m_tail;
+            while ((current && current != block) != 0) {
+                current = current->m_previous;
+                if ((!current || current == block) != 0)
+                    break;
+                gap = getFreeSpace(current);
+                if ((size > 0 && gap >= size) != 0) {
+                    isDone = true;
+                    break;
+                }
+                if (gap > 0) {
+                    lockNdl(upperLock);
+                    autoMove(current, current->m_memory + gap);
+                    unlockNdl(upperLock, 267);
+                    total += current->m_size;
+                    moved += current->m_size;
+                    if (moved > MOVE_LIMIT) {
+                        moved = 0;
+                        if (isPowerDown(4) && getLoadError(0)) {
+                            navTrace(navInfo, garbageCollectionStoppedPowerDownText);
+                            isDone = true;
+                            break;
+                        }
                     }
                 }
-                current = next;
-            } while (current);
-        }
-    }
-    current = &navDatabase->m_memory.m_tail;
-    while ((current && current != block) != 0) {
-        current = current->m_previous;
-        if ((!current || current == block) != 0)
-            break;
-        gap = getFreeSpace(current);
-        if ((size > 0 && gap >= size) != 0)
-            goto end;
-        if (gap > 0) {
-            lockNdl(upperLock);
-            autoMove(current, current->m_memory + gap);
-            unlockNdl(upperLock, 267);
-            total += current->m_size;
-            moved += current->m_size;
-            if (moved > MOVE_LIMIT) {
-                moved = 0;
-                if (isPowerDown(4) && getLoadError(0)) {
-                    navTrace(navInfo, garbageCollectionStoppedPowerDownText);
-                    goto end;
+            }
+            if (!isDone) {
+                if (!((!block || !size) != 0)) {
+                    if (!current) {
+                        XAC_TRACE(memNotFoundInSpecialText, -1, 311);
+                    } else {
+                        current = &navDatabase->m_memory.m_head;
+                        while ((current && current != block) != 0) {
+                            SMemoryBlock *last = current;
+                            current = current->m_next;
+                            if (!current)
+                                break;
+                            gap = getFreeSpace(last);
+                            if ((size > 0 && gap >= size) != 0) {
+                                isDone = true;
+                                break;
+                            }
+                            if (gap > 0) {
+                                lockNdl(lowerLock);
+                                autoMove(current, current->m_memory - gap);
+                                unlockNdl(lowerLock, 336);
+                                total += current->m_size;
+                                moved += current->m_size;
+                                if (moved > MOVE_LIMIT) {
+                                    moved = 0;
+                                    if (isPowerDown(4) && getLoadError(0)) {
+                                        navTrace(navInfo, garbageCollectionStoppedPowerDownText);
+                                        isDone = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
-    if ((!block || !size) != 0)
-        goto end;
-    if (!current) {
-        XAC_TRACE(memNotFoundInSpecialText, -1, 311);
-        goto end;
-    }
-    current = &navDatabase->m_memory.m_head;
-    while ((current && current != block) != 0) {
-        SMemoryBlock *last = current;
-        current = current->m_next;
-        if (!current)
-            break;
-        gap = getFreeSpace(last);
-        if ((size > 0 && gap >= size) != 0)
-            goto end;
-        if (gap > 0) {
-            lockNdl(lowerLock);
-            autoMove(current, current->m_memory - gap);
-            unlockNdl(lowerLock, 336);
-            total += current->m_size;
-            moved += current->m_size;
-            if (moved > MOVE_LIMIT) {
-                moved = 0;
-                if (isPowerDown(4) && getLoadError(0)) {
-                    navTrace(navInfo, garbageCollectionStoppedPowerDownText);
-                    goto end;
-                }
-            }
-        }
-    }
-end:
     ticks = getScoutTicks() - ticks;
     time = getFineTime() - time;
     traceTiming(reorderTiming, endGarbageCollectionText);

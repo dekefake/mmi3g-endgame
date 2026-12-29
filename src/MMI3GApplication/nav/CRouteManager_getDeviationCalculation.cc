@@ -106,7 +106,7 @@ int CRouteManager::getDeviationCalculation(const SDeviationRequest &request)
         }
         if (!changed) {
             if (!hasCleared)
-                goto done;
+                return isStarted;
         }
     } while (0);
     if (flags.isSet(DEVIATION_PREVIEW)) {

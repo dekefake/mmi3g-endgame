@@ -99,17 +99,20 @@ int appendMexicanNumber(CSpeechText *text, int isFinal, int value, int isCountin
             }
         }
     }
+    bool isDone2 = false;
     switch (tens) {
     case 0:
         break;
     case 1:
         appendText(text, isFinal ? s_mexicanFinalTeens[ones] : s_mexicanTeens[ones]);
-        goto end;
+        isDone2 = true;
+        break;
     case 2:
         if (ones == 0) {
             appendText(text, vein);
             appendText(text, text->m_isFinal ? tep : te);
-            goto end;
+            isDone2 = true;
+            break;
         }
         appendText(text, veinTy);
         break;
@@ -117,16 +120,18 @@ int appendMexicanNumber(CSpeechText *text, int isFinal, int value, int isCountin
         appendText(text, s_mexicanTens[tens]);
         if ((ones == 0 && isFinal) != 0) {
             appendText(text, tap);
-            goto end;
+            isDone2 = true;
+            break;
         }
         if (ones == 0) {
             appendText(text, ta);
-            goto end;
+            isDone2 = true;
+            break;
         }
         appendText(text, tay);
         break;
     }
-    if ((ones == 0 && value != 0) == 0) {
+    if (!isDone2 && (ones == 0 && value != 0) == 0) {
         bool isDone = false;
         if (!isCounting) {
             if (ones == 1) {
@@ -138,7 +143,6 @@ int appendMexicanNumber(CSpeechText *text, int isFinal, int value, int isCountin
             words = isFinal ? s_mexicanFinalDigits[ones] : s_mexicanDigits[ones];
         appendText(text, words);
     }
-end:
     if (!isFinal)
         appendText(text, pnz);
     return 1;

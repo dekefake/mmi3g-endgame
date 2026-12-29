@@ -82,108 +82,120 @@ int xacNextLayerVector(SXacVectorReader *reader, unsigned *vector, char *directi
         return -1;
     }
     xacLock(g_nextVectorLock);
+    int isFailed = 0;
     if (reader->m_mark != xacCheckMark()) {
         xacTrace(s_locked, reader->m_vector, reader->m_direction, reader->m_data, reader->m_size);
-        goto failed;
-    }
-    if (reader->m_remaining-- <= 0)
-        goto failed;
-    position = reader->m_position;
-    order = reader->m_direction;
-    if (position >= 0)
-        index = reader->m_index;
-    else {
-        const char *data;
-        int group;
-        int offset;
-        unsigned short first;
-        int size = reader->m_size;
-        data = reader->m_data;
-        if (size <= 4)
-            goto failed;
-        if ((unsigned char)(((unsigned char)data[0] & 0xc0) >> 6))
-            goto failed;
-        position = (unsigned char)data[0] & 63;
-        group = (unsigned short)(data[1] << 8) | (unsigned char)data[2];
-        currentDirection = (char)(((unsigned char)data[3] & 0x80) >> 7);
-        offset = ((unsigned char)data[3] & 63) << 8;
-        offset |= (unsigned char)data[4];
-        offset <<= 1;
-        if (order == 1)
-            data += 5;
-        else
-            data -= 5;
-        reader->m_data = data;
-        reader->m_size -= 5;
-        first = reader->m_first;
-        current = (unsigned short)(group + first) << 16 | (offset & 0x7ffe);
-        for (index = 0; index < position; index++) {
-            register int count __asm__("r1");
-            short i;
-            short best;
-            short limit;
-            reader->m_vectors[index].m_vector = current;
-            reader->m_vectors[index].m_direction = currentDirection;
-            if (xacReadVectorInfo(state, current, currentDirection, 0, &info, 7, 0))
-                goto failed;
-            count = info.m_count;
-            __asm__("" : "+r"(count));
-            best = 99;
-            i = 0;
-            if (count <= 0)
-                goto failed;
-            limit = count;
-            do {
-                if (info.m_next[i].m_id != current) {
-                    int kind = info.m_next[i].m_class;
-                    if (kind < best) {
-                        best = kind;
-                        next = info.m_next[i].m_id;
-                        nextDirection = info.m_next[i].m_direction;
+    } else if (reader->m_remaining-- > 0) {
+        position = reader->m_position;
+        order = reader->m_direction;
+        if (position >= 0) {
+            index = reader->m_index;
+        } else {
+            const char *data;
+            int group;
+            int offset;
+            unsigned short first;
+            int size = reader->m_size;
+            data = reader->m_data;
+            if (size <= 4)
+                isFailed = 1;
+            if (!isFailed) {
+                if ((unsigned char)(((unsigned char)data[0] & 0xc0) >> 6))
+                    isFailed = 1;
+                if (!isFailed) {
+                    position = (unsigned char)data[0] & 63;
+                    group = (unsigned short)(data[1] << 8) | (unsigned char)data[2];
+                    currentDirection = (char)(((unsigned char)data[3] & 0x80) >> 7);
+                    offset = ((unsigned char)data[3] & 63) << 8;
+                    offset |= (unsigned char)data[4];
+                    offset <<= 1;
+                    if (order == 1)
+                        data += 5;
+                    else
+                        data -= 5;
+                    reader->m_data = data;
+                    reader->m_size -= 5;
+                    first = reader->m_first;
+                    current = (unsigned short)(group + first) << 16 | (offset & 0x7ffe);
+                    for (index = 0; index < position; index++) {
+                        register int count __asm__("r1");
+                        short i;
+                        short best;
+                        short limit;
+                        reader->m_vectors[index].m_vector = current;
+                        reader->m_vectors[index].m_direction = currentDirection;
+                        if (xacReadVectorInfo(state, current, currentDirection, 0, &info, 7, 0)) {
+                            isFailed = 1;
+                            break;
+                        }
+                        count = info.m_count;
+                        __asm__("" : "+r"(count));
+                        best = 99;
+                        i = 0;
+                        if (count <= 0) {
+                            isFailed = 1;
+                            break;
+                        }
+                        limit = count;
+                        do {
+                            if (info.m_next[i].m_id != current) {
+                                int kind = info.m_next[i].m_class;
+                                if (kind < best) {
+                                    best = kind;
+                                    next = info.m_next[i].m_id;
+                                    nextDirection = info.m_next[i].m_direction;
+                                }
+                            }
+                            i++;
+                        } while (limit > i);
+                        __asm__("" : : "r"(position), "r"(position), "r"(position), "r"(current));
+                        if (best == 99) {
+                            isFailed = 1;
+                            break;
+                        }
+                        current = next;
+                        currentDirection = nextDirection;
+                    }
+                    if (!isFailed) {
+                        reader->m_vectors[position].m_vector = current;
+                        reader->m_vectors[position].m_direction = currentDirection;
+                        reader->m_position = position;
+                        if (order == 1)
+                            reader->m_index = 0;
+                        else
+                            reader->m_index = position;
+                        index = reader->m_index;
                     }
                 }
-                i++;
-            } while (limit > i);
-            __asm__("" : : "r"(position), "r"(position), "r"(position), "r"(current));
-            if (best == 99)
-                goto failed;
-            current = next;
-            currentDirection = nextDirection;
+            }
         }
-        reader->m_vectors[position].m_vector = current;
-        reader->m_vectors[position].m_direction = currentDirection;
-        reader->m_position = position;
-        if (order == 1)
-            reader->m_index = 0;
-        else
-            reader->m_index = position;
-        index = reader->m_index;
+        if (!isFailed) {
+            found = reader->m_vectors[index].m_vector;
+            foundDirection = reader->m_vectors[index].m_direction;
+            if (found) {
+                if (order == 1) {
+                    index++;
+                } else {
+                    index--;
+                    if (foundDirection == 1)
+                        foundDirection = 0;
+                    else
+                        foundDirection = 1;
+                }
+                position--;
+                reader->m_position = position;
+                reader->m_index = index;
+                *vector = found;
+                *direction = foundDirection;
+                if (reader->m_mark != xacCheckMark()) {
+                    xacTrace(s_changed, reader->m_vector, reader->m_direction, reader->m_data, reader->m_size);
+                } else {
+                    xacUnlock(g_nextVectorLock, 830);
+                    return 0;
+                }
+            }
+        }
     }
-    found = reader->m_vectors[index].m_vector;
-    foundDirection = reader->m_vectors[index].m_direction;
-    if (!found)
-        goto failed;
-    if (order == 1)
-        index++;
-    else {
-        index--;
-        if (foundDirection == 1)
-            foundDirection = 0;
-        else
-            foundDirection = 1;
-    }
-    position--;
-    reader->m_position = position;
-    reader->m_index = index;
-    *vector = found;
-    *direction = foundDirection;
-    if (reader->m_mark != xacCheckMark()) {
-        xacTrace(s_changed, reader->m_vector, reader->m_direction, reader->m_data, reader->m_size);
-        goto failed;
-    }
-    xacUnlock(g_nextVectorLock, 830);
-    return 0;
-failed:
     xacUnlock(g_nextVectorLock, 835);
     return -1;
 }

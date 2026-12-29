@@ -23,20 +23,32 @@ struct CSPHIconrendererSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const RenderingInformationForRoadIconValue2 &value) __asm__("FUN_09051944");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHIconrendererSAAttributes {
     char m_0[108];
@@ -92,40 +104,36 @@ void CSPHIconrendererSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(598, sourceFile);
     CSPHIconrendererSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(resourceIdForTMCEventIconResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(resourceIdForPOIIconResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(renderingInformationForRoadIconResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_renderingInformationForRoadIconValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_resourceIdForTMCEventIconResult) &&
+              event->write(attributes()->m_renderingInformationForRoadIconValue2)))
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(665, sourceFile);
-    if (!send(event))
-        hbAssertFailed(667, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(665, sourceFile);
+        if (!send(event))
+            hbAssertFailed(667, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(674, sourceFile);
-done:
     if (event)
         event->destroy();
 }

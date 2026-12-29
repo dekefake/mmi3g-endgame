@@ -30,19 +30,26 @@ struct CSPHStartupSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHStartupSAAttributes {
     char m_0[100];
@@ -125,158 +132,117 @@ void CSPHStartupSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(567, sourceFile);
     CSPHStartupSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(startDomainResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_startDomainResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_startDomainValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_startDomainResult) &&
+              event->writeInt32(attributes()->m_startDomainValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 1);
         int valid = attributes()->m_domainStatus_RootValid;
-        event->writeInt32(attributes()->m_domainStatus_Root);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_RootUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Root) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_RootUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 2);
         int valid = attributes()->m_domainStatus_TunerValid;
-        event->writeInt32(attributes()->m_domainStatus_Tuner);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_TunerUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Tuner) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_TunerUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 3);
         int valid = attributes()->m_domainStatus_MediaValid;
-        event->writeInt32(attributes()->m_domainStatus_Media);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_MediaUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Media) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_MediaUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 4);
         int valid = attributes()->m_domainStatus_AddressbookValid;
-        event->writeInt32(attributes()->m_domainStatus_Addressbook);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_AddressbookUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Addressbook) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_AddressbookUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 5);
         int valid = attributes()->m_domainStatus_PhoneValid;
-        event->writeInt32(attributes()->m_domainStatus_Phone);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_PhoneUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Phone) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_PhoneUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 6);
         int valid = attributes()->m_domainStatus_NavValid;
-        event->writeInt32(attributes()->m_domainStatus_Nav);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_NavUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Nav) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_NavUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 7);
         int valid = attributes()->m_domainStatus_InfoValid;
-        event->writeInt32(attributes()->m_domainStatus_Info);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_InfoUpdate, name(), 7, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Info) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_InfoUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 8);
         int valid = attributes()->m_domainStatus_CarValid;
-        event->writeInt32(attributes()->m_domainStatus_Car);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_CarUpdate, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Car) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_CarUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 9);
         int valid = attributes()->m_domainStatus_AudioValid;
-        event->writeInt32(attributes()->m_domainStatus_Audio);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_AudioUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_Audio) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_AudioUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 10);
         int valid = attributes()->m_domainStatus_SDSValid;
-        event->writeInt32(attributes()->m_domainStatus_SDS);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_SDSUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_SDS) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_SDSUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 11);
         int valid = attributes()->m_domainStatus_SWDLValid;
-        event->writeInt32(attributes()->m_domainStatus_SWDL);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_SWDLUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_SWDL) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_SWDLUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 12);
         int valid = attributes()->m_domainStatus_EarlyAppsValid;
-        event->writeInt32(attributes()->m_domainStatus_EarlyApps);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_EarlyAppsUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_EarlyApps) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_EarlyAppsUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_domainStatus_PostStartupValid;
-        event->writeInt32(attributes()->m_domainStatus_PostStartup);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(domainStatus_PostStartupUpdate, name(), 13, flag(valid));
+        if (event->writeInt32(attributes()->m_domainStatus_PostStartup) && event->writeInt32(flag(valid)))
+            trace.info(domainStatus_PostStartupUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(820, sourceFile);
-    if (!send(event))
-        hbAssertFailed(822, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(820, sourceFile);
+        if (!send(event))
+            hbAssertFailed(822, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(829, sourceFile);
-done:
     if (event)
         event->destroy();
 }

@@ -82,6 +82,7 @@ int mountTargetDisc(int disc, int target, int hasBuffer)
     }
     navTrace(navInfo, cdmStartJobMountCurrentText, USER_DATABASE, target, size);
     int error = startMounting(USER_DATABASE, target, buffer, size, disc, setSignal, &mountSignal);
+    bool isDone = false;
     if (error) {
         if ((short)error)
             XAC_TRACE(dbmMountAsTargetDiscText6, (short)error, 1239, error);
@@ -93,12 +94,14 @@ int mountTargetDisc(int disc, int target, int hasBuffer)
             case MOUNT_READY:
                 error = 0;
                 navTrace(navInfo, mountingReadyUsedSec100TicksText, getMountTime() - start);
-                goto end;
+                isDone = true;
+                break;
             case MOUNT_FAILED:
                 error = jobError;
                 if ((short)error)
                     XAC_TRACE(dbmMountAsTargetDiscText7, (short)error, 1264, error);
-                goto end;
+                isDone = true;
+                break;
             case MOUNT_QUEUED:
             case MOUNT_STARTED:
             case MOUNT_RUNNING:
@@ -115,11 +118,13 @@ int mountTargetDisc(int disc, int target, int hasBuffer)
             case MOUNT_IDLE:
                 error = -1;
                 XAC_TRACE(unexpectedCdJobStateText, -1, 1298, state);
-                goto end;
+                isDone = true;
+                break;
             }
+            if (isDone)
+                break;
         }
     }
-end:
     if (hasBuffer == 1)
         unlinkBlock(block);
     return (short)error;

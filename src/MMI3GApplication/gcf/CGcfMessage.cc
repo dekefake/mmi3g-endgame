@@ -215,12 +215,15 @@ int CGcfMessage::makeIntList(GCFFV **fv, const char *name, const CHBList<int> &l
 {
     if (GCFStruct_InitListFV(fv, name) != 0)
         return 0;
+    bool isValid = true;
     for (int i = 0; i < list.count(); i++) {
-        if (GCFStruct_AppendIntListFV(*fv, list[i]) != 0)
-            goto fail;
+        if (GCFStruct_AppendIntListFV(*fv, list[i]) != 0) {
+            isValid = false;
+            break;
+        }
     }
-    return 1;
-fail:
+    if (isValid)
+        return 1;
     GCFStruct_FreeFV(*fv);
     return 0;
 }
@@ -242,12 +245,15 @@ int CGcfMessage::makeStringList(GCFFV **fv, const char *name, const CHBList<CHBS
 {
     if (GCFStruct_InitListFV(fv, name) != 0)
         return 0;
+    bool isValid = true;
     for (int i = 0; i < list.count(); i++) {
-        if (GCFStruct_AppendStringListFV(*fv, list[i].c_str()) != 0)
-            goto fail;
+        if (GCFStruct_AppendStringListFV(*fv, list[i].c_str()) != 0) {
+            isValid = false;
+            break;
+        }
     }
-    return 1;
-fail:
+    if (isValid)
+        return 1;
     GCFStruct_FreeFV(*fv);
     return 0;
 }

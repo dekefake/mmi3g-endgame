@@ -40,21 +40,38 @@ struct CSPHBrowserSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void put(const AvailableMediaListItem &value) __asm__("FUN_09099f4c");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHBrowserSAAttributes {
     char m_0[100];
@@ -128,119 +145,97 @@ void CSPHBrowserSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1019, sourceFile);
     CSPHBrowserSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(updatePreferenceResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_updatePreferenceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_updatePreferenceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_updatePreferenceValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_updatePreferenceResult) &&
+              event->writeInt32(attributes()->m_updatePreferenceValue2) &&
+              event->writeString(attributes()->m_updatePreferenceValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(startBrowserResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_startBrowserResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_startBrowserResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(updateButtonStateResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_updateButtonStateResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_updateButtonStateValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_updateButtonStateResult) &&
+              event->writeInt32(attributes()->m_updateButtonStateValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(updateErrorResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_updateErrorResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_updateErrorResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_browserStateValid;
-        event->writeInt32(attributes()->m_browserState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browserStateUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_browserState) && event->writeInt32(flag(valid)))
+            trace.info(browserStateUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_pageTitleValid;
-        event->putString(attributes()->m_pageTitle);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(pageTitleUpdate, name(), 2, flag(valid));
+        if (event->writeString(attributes()->m_pageTitle) && event->writeInt32(flag(valid)))
+            trace.info(pageTitleUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_activeUrlValid;
-        event->putString(attributes()->m_activeUrl);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeUrlUpdate, name(), 3, flag(valid));
+        if (event->writeString(attributes()->m_activeUrl) && event->writeInt32(flag(valid)))
+            trace.info(activeUrlUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_zoomFactorValid;
-        event->writeInt32(attributes()->m_zoomFactor);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(zoomFactorUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_zoomFactor) && event->writeInt32(flag(valid)))
+            trace.info(zoomFactorUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 6);
         int valid = attributes()->m_currMediumValid;
-        event->writeInt32(attributes()->m_currMedium);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currMediumUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_currMedium) && event->writeInt32(flag(valid)))
+            trace.info(currMediumUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 5);
         int valid = attributes()->m_availableMediaListValid;
         const AvailableMediaList &list = attributes()->m_availableMediaList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(availableMediaListUpdate, name(), 5, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(availableMediaListUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1216, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1218, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1216, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1218, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1225, sourceFile);
-done:
     if (event)
         event->destroy();
 }

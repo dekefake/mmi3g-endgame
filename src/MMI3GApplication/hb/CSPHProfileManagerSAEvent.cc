@@ -49,25 +49,50 @@ struct CSPHProfileManagerSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ProfileInfoItem &value) __asm__("FUN_090f0b50");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHProfileManagerSAAttributes {
     char m_0[100];
@@ -152,225 +177,171 @@ void CSPHProfileManagerSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1073, sourceFile);
     CSPHProfileManagerSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(newDeviceConnectedResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_newDeviceConnectedResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeString(attributes()->m_newDeviceConnectedResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(downloadToProfileResultResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_downloadToProfileResultValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_downloadToProfileResultResult) &&
+              event->writeInt32(attributes()->m_downloadToProfileResultValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000009) {
         trace.info(restartDownloadResultResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_downloadToProfileResultValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_downloadToProfileResultResult) &&
+              event->writeInt32(attributes()->m_downloadToProfileResultValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(downloadFinishedResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_downloadFinishedValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_downloadFinishedValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_downloadFinishedValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_downloadToProfileResultResult) &&
+              event->writeInt64(attributes()->m_downloadFinishedValue2) &&
+              event->writeInt64(attributes()->m_downloadFinishedValue3) &&
+              event->writeInt64(attributes()->m_downloadFinishedValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(deviceReconnectResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt64(attributes()->m_deviceReconnectResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_newDeviceConnectedResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_downloadToProfileResultValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_deviceReconnectResult) &&
+              event->writeString(attributes()->m_newDeviceConnectedResult) &&
+              event->writeInt32(attributes()->m_downloadToProfileResultValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(selectActiveProfileResultResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(setPINresultResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(savePINresultResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(setProfileNameResultResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(deleteProfilesResultResponse, name(), 2009);
         event->setType(4, 2009);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(moveHomeProfileResultResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeInt32(attributes()->m_downloadToProfileResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_downloadToProfileResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(entryMeterResultResponse, name(), 2011);
         event->setType(4, 2011);
-        event->writeInt64(attributes()->m_entryMeterResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_entryMeterResultValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_entryMeterResultValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_entryMeterResultResult) &&
+              event->writeInt64(attributes()->m_entryMeterResultValue2) &&
+              event->writeInt64(attributes()->m_entryMeterResultValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_activeProfileValid;
-        event->writeInt64(attributes()->m_activeProfile);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeProfileUpdate, name(), 1, flag(valid));
+        if (event->writeInt64(attributes()->m_activeProfile) && event->writeInt32(flag(valid)))
+            trace.info(activeProfileUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_homeProfileValid;
-        event->writeInt64(attributes()->m_homeProfile);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(homeProfileUpdate, name(), 2, flag(valid));
+        if (event->writeInt64(attributes()->m_homeProfile) && event->writeInt32(flag(valid)))
+            trace.info(homeProfileUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_profileInfoValid;
         const ProfileInfoList &list = attributes()->m_profileInfo;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(profileInfoUpdate, name(), 3, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(profileInfoUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_downloadCountValid;
-        event->writeInt64(attributes()->m_downloadCount);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(downloadCountUpdate, name(), 4, flag(valid));
+        if (event->writeInt64(attributes()->m_downloadCount) && event->writeInt32(flag(valid)))
+            trace.info(downloadCountUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_deviceConnectedValid;
-        event->writeBool(attributes()->m_deviceConnected);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(deviceConnectedUpdate, name(), 5, flag(valid));
+        if (event->writeBool(attributes()->m_deviceConnected) && event->writeInt32(flag(valid)))
+            trace.info(deviceConnectedUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_downloadActiveValid;
-        event->writeBool(attributes()->m_downloadActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(downloadActiveUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_downloadActive) && event->writeInt32(flag(valid)))
+            trace.info(downloadActiveUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 7);
         int valid = attributes()->m_maxLocalEntriesValid;
-        event->writeInt64(attributes()->m_maxLocalEntries);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(maxLocalEntriesUpdate, name(), 7, flag(valid));
+        if (event->writeInt64(attributes()->m_maxLocalEntries) && event->writeInt32(flag(valid)))
+            trace.info(maxLocalEntriesUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 8);
         int valid = attributes()->m_maxPhoneEntriesValid;
-        event->writeInt64(attributes()->m_maxPhoneEntries);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(maxPhoneEntriesUpdate, name(), 8, flag(valid));
+        if (event->writeInt64(attributes()->m_maxPhoneEntries) && event->writeInt32(flag(valid)))
+            trace.info(maxPhoneEntriesUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 9);
         int valid = attributes()->m_maxTopDestEntriesValid;
-        event->writeInt64(attributes()->m_maxTopDestEntries);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(maxTopDestEntriesUpdate, name(), 9, flag(valid));
+        if (event->writeInt64(attributes()->m_maxTopDestEntries) && event->writeInt32(flag(valid)))
+            trace.info(maxTopDestEntriesUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 10);
         int valid = attributes()->m_maxPhoneCacheSizeValid;
-        event->writeInt64(attributes()->m_maxPhoneCacheSize);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(maxPhoneCacheSizeUpdate, name(), 10, flag(valid));
+        if (event->writeInt64(attributes()->m_maxPhoneCacheSize) && event->writeInt32(flag(valid)))
+            trace.info(maxPhoneCacheSizeUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1460, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1462, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1460, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1462, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1469, sourceFile);
-done:
     if (event)
         event->destroy();
 }

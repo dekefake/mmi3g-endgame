@@ -24,21 +24,32 @@ struct CSPHAudioManagementSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHAudioManagementSAAttributes {
     char m_0[100];
@@ -98,80 +109,62 @@ void CSPHAudioManagementSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(628, sourceFile);
     CSPHAudioManagementSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000002) {
         trace.info(stopConnectionResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(pauseConnectionResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(startConnectionResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(errorConnectionResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_errorConnectionValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_errorConnectionValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(fadedInResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_result))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(responseActiveConnectionResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(responseActiveEntertainmentConnectionResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_aMAvailableValid;
-        event->writeBool(attributes()->m_aMAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aMAvailableUpdate, name(), 1, flag(valid));
+        if (event->writeBool(attributes()->m_aMAvailable) && event->writeInt32(flag(valid)))
+            trace.info(aMAvailableUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(771, sourceFile);
-    if (!send(event))
-        hbAssertFailed(773, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(771, sourceFile);
+        if (!send(event))
+            hbAssertFailed(773, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(780, sourceFile);
-done:
     if (event)
         event->destroy();
 }
