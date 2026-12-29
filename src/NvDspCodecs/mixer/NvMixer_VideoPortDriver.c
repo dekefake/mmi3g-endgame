@@ -42,7 +42,7 @@ extern Ptr MEM_alloc(int segment, unsigned size, unsigned align);
 extern int MEM_free(int segment, Ptr address, unsigned size);
 extern Ptr QUE_get(QUE_Elem *queue);
 extern void QUE_put(QUE_Elem *queue, Ptr elem);
-extern Ptr fn_8097a260(int count, SEM_Attrs *attrs);
+extern Ptr SEM_create(int count, SEM_Attrs *attrs);
 extern void fn_8097aee0(Ptr sem);
 extern int SEM_pend(Ptr sem, unsigned timeout);
 extern void SEM_post(Ptr sem);
@@ -186,7 +186,7 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
         QUE_new(&chan->qFree);
         QUE_new(&chan->qOut);
         attrs.name = "VPORT_CHANNEL_SEM";
-        chan->sem = fn_8097a260(0, &attrs);
+        chan->sem = SEM_create(0, &attrs);
         chan->callback = callback;
         chan->unknown_3376 = -1;
         chan->underrun = 0;

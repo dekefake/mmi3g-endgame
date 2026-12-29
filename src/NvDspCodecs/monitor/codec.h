@@ -267,8 +267,8 @@ extern int av_audio_flush(Codec *codec);
 extern int av_video_flush(Codec *codec);
 extern void fn_807a08c8(Codec *codec, int value);
 extern void fn_807a0940(Codec *codec, int value);
-extern int fn_807b3a68(void);
-extern int fn_807b3aa0(void);
+extern int video_display_pause(void);
+extern int video_display_resume(void);
 
 extern int codec_post_command(Codec *codec, U32 command, U32 argument, U32 value);
 extern int codec_send_reply(Codec *codec, U32 reply, U32 status, U32 value);

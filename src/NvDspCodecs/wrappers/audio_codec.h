@@ -19,15 +19,17 @@
 
 typedef struct {
     int unknown_0;
-    unsigned bitrate;
+    int bitrate;
     int sample_rate;
     unsigned short channels;
     unsigned short bits;
     int unknown_16;
     int max_speed;
-    int unknown_24[2];
+    int block_align;
+    int encode_options;
     int unknown_32;
-    int unknown_36[2];
+    int codec_tag;
+    int channel_mask;
 } AudioFormat;
 
 typedef struct {

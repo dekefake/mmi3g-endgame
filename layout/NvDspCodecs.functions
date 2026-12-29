@@ -44,6 +44,8 @@
 80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
 8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
 8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
+807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
+807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
 807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
 807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
 807a5ed0 60 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_free
@@ -60,9 +62,15 @@
 807a723c 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_slot_lookup
 807a72a4 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_init_by_type
 807a7580 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_exit_by_type
+807a7964 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_channel_layout --symdebug:none -o3
+807a8fcc d8 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_swap_bytes --symdebug:none -o3
+807a90a4 60 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text:_ac3dec_exit --symdebug:none -o3
 807aaa80 1754 src/NvDspCodecs/monitor/test_decoder.c .text
+807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807aefc0 96c src/NvDspCodecs/dtcp/most_frames.c .text -o2 --symdebug:none
+807b0620 1638 src/NvDspCodecs/wrappers/h264bpdec.c .text
+807b1c60 1588 src/NvDspCodecs/wrappers/codec.c .text
 807b3200 14ec src/NvDspCodecs/mixer/NvMixer_Video.c .text
 807b4700 1450 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .text
 807b5b60 178 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text:_dtsadec_init
@@ -111,6 +119,8 @@
 8081ad6c 4 src/NvDspCodecs/wrappers/divxvdec_wrapper.c .far
 8081b6f0 1a4 src/NvDspCodecs/mixer/NvMixer_Video.c .far
 8081b894 4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .far
+8081bd1c 4 src/NvDspCodecs/wrappers/h264bpdec.c .far
+8081be3c 4 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .far
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081bf40 2 src/NvDspCodecs/drivers/mcasp_md_init.c .far
 8081bf44 4 src/NvDspCodecs/mixer/av_mixer.c .far
@@ -121,14 +131,18 @@
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
+8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
 8085b3f0 2a1 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .const
 8085b698 289 src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .const
+8085bbb0 287 src/NvDspCodecs/wrappers/wmadec_wrapper.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const
 8085ca48 5d src/NvDspCodecs/mixer/NvMixer_Video.c .const
+8085caa8 5c src/NvDspCodecs/wrappers/mpeg2dec.c .const
 8085cb04 5c src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .const
 8085cbb0 40 src/NvDspCodecs/md5/md5.c .const
 8085cbf0 30 src/NvDspCodecs/drivers/mcbsp_codec_md.c .const
@@ -141,6 +155,7 @@
 8085f001 14e src/NvDspCodecs/monitor/NvUtils_Scom.c .const
 8085f231 d5 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+8085f3b2 76 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .const
 8085f492 51 src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .const
 8085f4e3 47 src/NvDspCodecs/monitor/test_decoder.c .const
 8085f56b 3f src/NvDspCodecs/mixer/av_mixer.c .const
@@ -153,5 +168,6 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
+809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o3
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch

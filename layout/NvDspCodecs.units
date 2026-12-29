@@ -263,9 +263,6 @@
 8085b928 140 src/NvDspCodecs/wrappers/sbcdec_setup_memtab.c
 8085ba68 140 src/NvDspCodecs/wrappers/sbcdec_delete_memtab.c
 8085bba8 7 src/NvDspCodecs/wrappers/sbcdec_name.c
-8085bbb0 140 src/NvDspCodecs/wrappers/wmadec_create_memtab.c
-8085bcf0 140 src/NvDspCodecs/wrappers/wmadec_delete_memtab.c
-8085be30 7 src/NvDspCodecs/wrappers/wmadec_name.c
 8085be38 140 src/NvDspCodecs/wrappers/mp3dec_setup_memtab.c
 8085bf78 140 src/NvDspCodecs/wrappers/mp3dec_delete_memtab.c
 8085c0b8 7 src/NvDspCodecs/wrappers/mp3dec_name.c
@@ -293,12 +290,6 @@
 8085c8a8 10 src/NvDspCodecs/aac/aac_pow2_quarter_q27.c
 8085c8b8 64 src/NvDspCodecs/mpeg2/mpeg2_version_string.c
 8085c920 64 src/NvDspCodecs/wmapro/wmapro_version_string.c
-8085c984 18 src/NvDspCodecs/wrappers/h264bpdec_dynamic_params.c
-8085c99c 3c src/NvDspCodecs/wrappers/h264bpdec_dma_functions.c
-8085c9d8 a src/NvDspCodecs/wrappers/h264bpdec_name.c
-8085caa8 18 src/NvDspCodecs/wrappers/mpeg2dec_dynamic_params.c
-8085cac0 3c src/NvDspCodecs/wrappers/mpeg2dec_dma_functions.c
-8085cafc 8 src/NvDspCodecs/wrappers/mpeg2dec_name.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
 8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
@@ -306,7 +297,6 @@
 8085ebd1 e src/NvDspCodecs/monitor/heartbeat_task_name.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f164 cd src/NvDspCodecs/main/main_strings.c
-8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
 8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
 8085f5cc 14 src/NvDspCodecs/monitor/test_encoder_strings.c

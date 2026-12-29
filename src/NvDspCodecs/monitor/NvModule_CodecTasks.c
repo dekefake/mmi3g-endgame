@@ -583,7 +583,7 @@ void video_decoder_task(Codec *codec)
         if (QUE_empty(base->commands)) {
             if ((codec->data_needed == 0 && codec->bytes_left <= codec->threshold) || mixer->rate == 0.0f) {
                 if (mixer->rate == 0.0f)
-                    fn_807b3a68();
+                    video_display_pause();
                 CODEC_STEP(codec, STEP_WAIT_COMMAND);
                 SEM_pend(base->semaphore, 1000);
                 CODEC_STEP(codec, STEP_COMMAND);
@@ -696,7 +696,7 @@ void video_decoder_task(Codec *codec)
                 CODEC_COMMAND(codec, 6);
                 break;
             case COMMAND_37:
-                fn_807b3aa0();
+                video_display_resume();
                 break;
             case COMMAND_WAKE:
                 CODEC_COMMAND(codec, 2);

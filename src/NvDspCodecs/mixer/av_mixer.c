@@ -71,7 +71,7 @@ extern int codec_command_queue_free(AvMixer *mixer, int length, unsigned heap);
 extern int codec_command_get_args(AvMixer *mixer, unsigned *command, unsigned *first, unsigned *second);
 extern int codec_post_command(AvCodec *codec, unsigned command, unsigned first, unsigned second);
 extern int codec_send_to_host(AvMixer *mixer, unsigned type, unsigned data, unsigned size);
-extern int fn_807b2eb0(AvMixer *mixer, unsigned command, unsigned first, unsigned second);
+extern int codec_command_post(AvMixer *mixer, unsigned command, unsigned first, unsigned second);
 extern void video_display_resume(void);
 extern void video_display_flush(void);
 
@@ -189,7 +189,7 @@ int av_mixer_message_handler(MesgHandler *mesgHandler, HostMessage *message)
         av_mixer_send_reply((AvMixer *)mesgHandler, 0x84, 0, 0);
         return 0;
     case MESSAGE_SET_RATE:
-        fn_807b2eb0((AvMixer *)mesgHandler, 25, message->value, 0);
+        codec_command_post((AvMixer *)mesgHandler, 25, message->value, 0);
         return 0;
     case MESSAGE_FLUSH:
         mixer->flushRequested = 1;
