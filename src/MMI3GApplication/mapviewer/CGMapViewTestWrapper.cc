@@ -6,7 +6,7 @@
 
 extern const CHBTraceInfo traceTimeNeeded __asm__("d_09d0f20c");
 extern const char s_timeNeeded[] __asm__("s_098389f8");
-extern CGMapViewJumpStatistics jumpStatistics __asm__("d_09d8bcfc");
+extern CGMapStatistics mapStatistics __asm__("d_09d8bb40");
 
 enum { TIMER_INTERVAL = 5000, ENDLESS = -1 };
 
@@ -50,7 +50,7 @@ void CGMapViewTestWrapper::testJump(int jumps)
     m_isJumpTest = 1;
     m_jumps = jumps;
     m_zoom = m_view->zoomLevels()[0];
-    jumpStatistics.m_count = 0;
+    mapStatistics.setActive(0);
     if (m_view->zoomLevels().count() > 0) {
         if (m_view->zoomLevels()[m_zoomIndex] == m_view->zoom())
             doJumpStep();

@@ -39,6 +39,9 @@ public:
 class CHBString {
 public:
     bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
+
+private:
+    char *m_data;
 };
 
 class CMmePlaybackAttribute13 {
@@ -62,10 +65,8 @@ public:
     CHBString m_4;
 };
 
-extern CHBString s_folderTempTablesValue4 __asm__("d_09cf9dc8");
-extern CHBString s_folderTempTablesValue3 __asm__("d_09cf9dcc");
-extern CHBString s_folderTempTablesValue2 __asm__("d_09cf9dd0");
-extern CHBString s_folderTempTablesValue __asm__("d_09cf9dd4");
+extern CHBString s_folderViews[2] __asm__("d_09cf9dc8");
+extern CHBString s_trackViews[2] __asm__("d_09cf9dd0");
 
 bool CPMMETracksessionManager::isIPod()
 {
@@ -89,12 +90,16 @@ int CPIPodSkipFolder::isAborted()
 
 const CHBString &CFolderTempTables::trackTempTable() const
 {
-    return m_0 == 1 ? s_folderTempTablesValue : s_folderTempTablesValue2;
+    if (m_0 == 1)
+        return s_trackViews[1];
+    return s_trackViews[0];
 }
 
 const CHBString &CFolderTempTables::folderTempTable() const
 {
-    return m_0 == 1 ? s_folderTempTablesValue3 : s_folderTempTablesValue4;
+    if (m_0 == 1)
+        return s_folderViews[1];
+    return s_folderViews[0];
 }
 
 const char *CMmePlaybackAttribute13::value()

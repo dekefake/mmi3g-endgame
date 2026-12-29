@@ -35,7 +35,9 @@ public:
     }
     void clear() __asm__("FUN_0935b84c");
     void setView(CGMapViewImpl *view) { m_view = view; }
+    CGMapViewImpl *view() const { return m_view; }
     void setActive(int isActive) { m_isActive = isActive; }
+    int isActive() const { return m_isActive; }
     void print(int all, int from, int to, const char *title) __asm__("FUN_0935be14");
     void start();
     void stop();

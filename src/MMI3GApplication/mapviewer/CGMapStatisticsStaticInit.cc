@@ -1,33 +1,19 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_exportThreadInfoTrace=0x0935c2fc _GLOBAL__I_exportThreadInfoTrace=0x0935c2e0 _Z41__static_initialization_and_destruction_0ii=0x0935c210 _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CGMapStatisticsC1Ev=0x0935c144 _ZN15CGMapStatisticsD1Ev=0x0935b7f4 exportThreadInfoTrace=0x09d8bd20 mapStatistics=0x09d8bb40 */
+#include "CGSharedStatics.h"
+#include "CHBTraceInfo.h"
 
-class CGMapStatistics;
+class CGMapStatistics {
+public:
+    CGMapStatistics();
+    ~CGMapStatistics();
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructStatistics(CGMapStatistics *statistics) __asm__("FUN_0935c144");
-void destroyStatistics(CGMapStatistics *statistics) __asm__("FUN_0935b7f4");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+private:
+    int m_data[120];
+};
 
-extern const CHBTraceInfo traceExportThreadInfo __asm__("d_09d8bd20");
-extern const char textExportThreadInfo[] __asm__("s_09a16684");
-extern CGMapStatistics mapStatistics __asm__("d_09d8bb40");
+extern const char exportThreadInfoTraceName[] __asm__("s_09a16684");
 
-void staticInitGMapStatistics(int initialize, int priority) __asm__("FUN_0935c210");
-
-void staticInitGMapStatistics(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceExportThreadInfo, textExportThreadInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructStatistics(&mapStatistics);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyStatistics(&mapStatistics);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceExportThreadInfo);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo exportThreadInfoTrace(exportThreadInfoTraceName);
+CGMapStatistics mapStatistics;
