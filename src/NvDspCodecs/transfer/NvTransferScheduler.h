@@ -155,7 +155,7 @@ extern U32 ts_channel_weight(NVTS_CHANNEL *pChannel);
 extern U32 ts_channel_time_left(NVTS_CHANNEL *pChannel);
 extern int ts_channel_transfer_start(NVTS_CHANNEL *pChannel);
 extern int ts_channel_transfer_finish(NVTS_CHANNEL *pChannel);
-extern int transfer_channel_write(NVTS_CHANNEL *sch, U32 data, U32 length);
+extern int transfer_channel_write(NVTS_CHANNEL *sch, U8 *data, U32 length);
 extern int transfer_channel_write_word(NVTS_CHANNEL *sch, U32 word);
 extern int transfer_channel_space_available(NVTS_CHANNEL *sch, U32 *space);
 extern int transfer_channel_wait_space(NVTS_CHANNEL *sch, U32 length, U32 timeout);
@@ -163,7 +163,7 @@ extern int transfer_channel_request_space(NVTS_CHANNEL *sch, U32 length);
 extern int transfer_channel_request_space_timed(NVTS_CHANNEL *sch, U32 length, U32 timeOut);
 extern int transfer_channel_wait_contiguous(NVTS_CHANNEL *sch, U32 length, U32 timeout, U32 filler, U32 last);
 extern int transfer_channel_align(NVTS_CHANNEL *sch, U32 sizeAlign, U32 timeout, U32 filler);
-extern int transfer_channel_read(NVTS_CHANNEL *sch, U32 data, U32 length);
+extern int transfer_channel_read(NVTS_CHANNEL *sch, U8 *data, U32 length);
 extern int transfer_channel_bytes_available(NVTS_CHANNEL *sch, U32 *length);
 extern int transfer_channel_wait(NVTS_CHANNEL *sch, U32 length, U32 timeout);
 extern int transfer_channel_request_untimed(NVTS_CHANNEL *sch, U32 length);
@@ -174,8 +174,8 @@ extern void transfer_channel_update_status(NVTS_CHANNEL *pChannel, NVTS_CHANNEL_
 
 extern int transfer_scheduler_init(NVTS *pNvTS, int number_of_channels, int period, U32 *remote_reads, U32 *remote_writes, U32 segment);
 extern int transfer_scheduler_channel_at(NVTS *pNvTS, int index, NVTS_CHANNEL **pSCH);
-extern int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, U32 local_size, U32 remote_size, U32 remote_base, volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback, void *callback_context, U32 low_level, U32 high_level, U32 max_delay, U32 burst_size, NVTS_CHANNEL **pSCH, U32 id, U32 unknown_200);
-extern int transfer_scheduler_channel_create_same_size(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, U32 size, U32 remote_base, volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback, void *callback_context, U32 low_level, U32 high_level, U32 max_delay, U32 burst_size, NVTS_CHANNEL **pSCH, U32 id, U32 unknown_200);
+extern int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, int local_size, int remote_size, U32 remote_base, volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback, void *callback_context, U32 low_level, U32 high_level, U32 max_delay, U32 burst_size, NVTS_CHANNEL **pSCH, U32 id, U32 unknown_200);
+extern int transfer_scheduler_channel_create_same_size(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, int size, U32 remote_base, volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback, void *callback_context, U32 low_level, U32 high_level, U32 max_delay, U32 burst_size, NVTS_CHANNEL **pSCH, U32 id, U32 unknown_200);
 extern int transfer_scheduler_channel_delete(NVTS_CHANNEL *sch);
 extern int transfer_scheduler_channel_configure(NVTS_CHANNEL *sch, U32 priority, U32 max_delay, U32 burst_size, U32 low_level, U32 high_level);
 extern int transfer_scheduler_channel_set_callback(NVTS_CHANNEL *sch, void *free_queue, void *ready_queue);

@@ -531,24 +531,24 @@ int ts_channel_transfer_finish(NVTS_CHANNEL *pChannel)
 }
 
 #line 835
-int transfer_channel_write(NVTS_CHANNEL *sch, U32 data, U32 length)
+int transfer_channel_write(NVTS_CHANNEL *sch, U8 *data, U32 length)
 {
-    U32 part;
+    int part;
 
     assert(sch != 0);
     assert(sch->NvTsBuffType == NVTS_CBT_PUSH_BUFFER);
     if (ts_buffer_space(&sch->producer.local) >= length) {
         if (sch->producer.local.size <= sch->producer.local.write + length) {
             part = sch->producer.local.size - sch->producer.local.write;
-            ts_memcpy((void *)data, (void *)(sch->producer.local.write + sch->producer.local.base), part);
+            ts_memcpy(data, (void *)(sch->producer.local.write + sch->producer.local.base), part);
             sch->producer.local.write = 0;
             do {
-                data = (U32)((U8 *)data + part);
+                data += part;
                 length -= part;
             } while (0);
         }
         if (length) {
-            ts_memcpy((void *)data, (void *)(sch->producer.local.write + sch->producer.local.base), length);
+            ts_memcpy(data, (void *)(sch->producer.local.write + sch->producer.local.base), length);
             sch->producer.local.write += length;
             length = 0;
         }
@@ -560,7 +560,7 @@ int transfer_channel_write(NVTS_CHANNEL *sch, U32 data, U32 length)
 
 int transfer_channel_write_word(NVTS_CHANNEL *sch, U32 word)
 {
-    return transfer_channel_write(sch, (U32)&word, sizeof(word));
+    return transfer_channel_write(sch, (U8 *)&word, sizeof(word));
 }
 
 #line 878
@@ -648,13 +648,13 @@ int transfer_channel_wait_contiguous(NVTS_CHANNEL *sch, U32 length, U32 timeout,
                 part = 4 - part;
             fillLength &= ~3;
             if (part)
-                status = transfer_channel_write(sch, (U32)((U8 *)&filler + (4 - part)), part);
+                status = transfer_channel_write(sch, (U8 *)&filler + (4 - part), part);
             while (fillLength != 0 && status == TS_OK) {
-                status = transfer_channel_write(sch, (U32)&filler, sizeof(filler));
+                status = transfer_channel_write(sch, (U8 *)&filler, sizeof(filler));
                 fillLength -= sizeof(U32);
             }
             if (status == TS_OK)
-                status = transfer_channel_write(sch, (U32)&last, sizeof(last));
+                status = transfer_channel_write(sch, (U8 *)&last, sizeof(last));
         }
     }
     if (status == TS_OK)
@@ -682,10 +682,10 @@ int transfer_channel_align(NVTS_CHANNEL *sch, U32 sizeAlign, U32 timeout, U32 fi
             part = 4 - part;
             fillLength &= ~3;
             if (status == TS_OK)
-                status = transfer_channel_write(sch, (U32)((U8 *)&filler + (4 - part)), part);
+                status = transfer_channel_write(sch, (U8 *)&filler + (4 - part), part);
         }
         while (fillLength != 0 && status == TS_OK) {
-            status = transfer_channel_write(sch, (U32)&filler, sizeof(filler));
+            status = transfer_channel_write(sch, (U8 *)&filler, sizeof(filler));
             fillLength -= sizeof(U32);
         }
     }
@@ -693,24 +693,24 @@ int transfer_channel_align(NVTS_CHANNEL *sch, U32 sizeAlign, U32 timeout, U32 fi
 }
 
 #line 1062
-int transfer_channel_read(NVTS_CHANNEL *sch, U32 data, U32 length)
+int transfer_channel_read(NVTS_CHANNEL *sch, U8 *data, U32 length)
 {
-    U32 part;
+    int part;
 
     assert(sch != 0);
     assert(sch->NvTsBuffType == NVTS_CBT_CACHE_BUFFER);
     if (ts_buffer_level(&sch->consumer.local) >= length) {
         if (sch->consumer.local.size <= sch->consumer.local.read + length) {
             part = sch->consumer.local.size - sch->consumer.local.read;
-            ts_memcpy((void *)(sch->consumer.local.read + sch->consumer.local.base), (void *)data, part);
+            ts_memcpy((void *)(sch->consumer.local.read + sch->consumer.local.base), data, part);
             sch->consumer.local.read = 0;
             do {
-                data = (U32)((U8 *)data + part);
+                data += part;
                 length -= part;
             } while (0);
         }
         if (length) {
-            ts_memcpy((void *)(sch->consumer.local.read + sch->consumer.local.base), (void *)data, length);
+            ts_memcpy((void *)(sch->consumer.local.read + sch->consumer.local.base), data, length);
             sch->consumer.local.read += length;
             length = 0;
         }

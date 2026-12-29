@@ -43,7 +43,7 @@ int transfer_scheduler_channel_at(NVTS *pNvTS, int index, NVTS_CHANNEL **pSCH)
     }
 }
 
-int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, U32 local_size, U32 remote_size,
+int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, int local_size, int remote_size,
                                       U32 remote_base, volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback,
                                       void *callback_context, U32 low_level, U32 high_level, U32 max_delay, U32 burst_size,
 #line 111
@@ -54,8 +54,8 @@ int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 pr
     int limit;
     U32 state;
     U32 buffer = 0;
-    U32 size = remote_size;
-    U32 other_size = local_size;
+    int size = remote_size;
+    int other_size = local_size;
 
     assert(pNvTS != 0);
     assert(pSCH != 0);
@@ -181,7 +181,7 @@ int transfer_scheduler_channel_create(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 pr
     return TS_OK;
 }
 
-int transfer_scheduler_channel_create_same_size(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, U32 size, U32 remote_base,
+int transfer_scheduler_channel_create_same_size(NVTS *pNvTS, NVTS_BUFFER_TYPE type, U32 priority, int size, U32 remote_base,
                                                 volatile U32 **pRead, volatile U32 **pWrite, NVTS_CALLBACK callback,
                                                 void *callback_context, U32 low_level, U32 high_level, U32 max_delay,
                                                 U32 burst_size, NVTS_CHANNEL **pSCH, U32 id, U32 unknown_200)
