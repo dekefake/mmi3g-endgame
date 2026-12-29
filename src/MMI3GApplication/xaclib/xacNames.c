@@ -508,6 +508,14 @@ int xacCompareRanks(const unsigned char *a, const unsigned char *b)
     return a[3] > b[3];
 }
 
+static inline int xacIsPathKind(unsigned kind)
+{
+    if (kind != 0 && kind != 0x80000000 && kind != 0x10000000)
+        if (kind != 0x90000000)
+            return 0;
+    return 1;
+}
+
 int xacGetNamePath(unsigned name, SXacNamePath *path)
 {
     SXacNameInfo info;
@@ -521,34 +529,31 @@ int xacGetNamePath(unsigned name, SXacNamePath *path)
         return -1;
     }
     kind = name & 0xf0000000;
-    if (kind != 0 && kind != 0x80000000 && kind != 0x10000000)
-        if (kind != 0x90000000)
-            goto failed;
-    if (xacGetNameInfo(name, &info))
-        goto failed;
-    for (i = 0; i < 16; i++)
-        path->m_parts[i] = info.m_parts[i];
-    path->m_names[0].m_name = name;
-    path->m_names[0].m_type = info.m_type;
-    path->m_names[0].m_language = info.m_language;
-    if (xacNameText(name, path->m_names[0].m_text))
-        goto failed;
-    count = 1;
-    if ((name & 0xf0000000) != 0x10000000) {
-        for (; count < 11; count++) {
-            if (xacGetHigherArea(name, &area))
-                goto failed;
-            if (!xacIsNameId(area))
-                break;
-            if (xacGetShortInfo(area, &path->m_names[count]))
-                goto failed;
-            if ((unsigned)path->m_names[count].m_type > 9)
-                goto failed;
-            name = area;
+    if (xacIsPathKind(kind) && !xacGetNameInfo(name, &info)) {
+        for (i = 0; i < 16; i++)
+            path->m_parts[i] = info.m_parts[i];
+        path->m_names[0].m_name = name;
+        path->m_names[0].m_type = info.m_type;
+        path->m_names[0].m_language = info.m_language;
+        if (!xacNameText(name, path->m_names[0].m_text)) {
+            count = 1;
+            if ((name & 0xf0000000) != 0x10000000) {
+                for (; count < 11; count++) {
+                    if (xacGetHigherArea(name, &area))
+                        goto failed;
+                    if (!xacIsNameId(area))
+                        break;
+                    if (xacGetShortInfo(area, &path->m_names[count]))
+                        goto failed;
+                    if ((unsigned)path->m_names[count].m_type > 9)
+                        goto failed;
+                    name = area;
+                }
+            }
+            path->m_count = count;
+            return 0;
         }
     }
-    path->m_count = count;
-    return 0;
 failed:
     path->m_count = 0;
     path->m_parts[0] = -1;
