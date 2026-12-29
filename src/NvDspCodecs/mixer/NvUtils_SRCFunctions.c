@@ -11,6 +11,54 @@ void src_filter_4ch(int taps, const short *in, int offset, short *out);
 void src_filter_5ch(int taps, const short *in, int offset, short *out);
 void src_filter_6ch(int taps, const short *in, int offset, short *out);
 
+int src_linear_process(const short *in, unsigned bytes, short *out, unsigned *pWritten, Src *p)
+{
+    unsigned frames, n, last, i, j, ch;
+    frames = bytes / p->frameIn;
+    p->written = 0;
+    while (frames) {
+        n = p->in.uSampleRate - p->inPos + 1;
+        if (frames < n)
+            n = frames;
+        ch = p->uChannels;
+        memcpy(p->history + p->inPos * ch, in, n * ch * p->bytesIn);
+        p->inPos += n;
+        in += n * ch;
+        last = ((unsigned long long)(p->inPos - 1) * p->out.uSampleRate) / p->in.uSampleRate;
+        for (i = p->outPos; i < last; i++) {
+            int shift, pos, frac, inv, nf, ni;
+            unsigned i0, i1;
+            shift = _norm(i);
+            pos = _sshl(i, shift);
+            pos = _sadd(_sadd(_mpyhslu(p->step, pos), _mpyhslu(pos, p->step)) >> 16, _mpyh(pos, p->step));
+            pos = _sshvr(pos * 2, shift + p->shift - 15);
+            i0 = (unsigned)pos >> 13;
+            i1 = (unsigned)(pos + 8191) >> 13;
+            frac = (pos << 18) & 0x7fffffff;
+            inv = 0x7fffffff - frac;
+            nf = _norm(frac);
+            ni = _norm(inv);
+            frac = _sshl(frac, nf);
+            inv = _sshl(inv, ni);
+            for (j = 0; j < p->uChannels; j++) {
+                *out++ = _sadd(_sshvr(_mpylir(p->history[i1 * ch + p->map[j]], frac), nf),
+                               _sshvr(_mpylir(p->history[i0 * ch + p->map[j]], inv), ni)) >>
+                         16;
+            }
+        }
+        p->written += (last - p->outPos) * ch * 2;
+        p->inPos = p->inPos % (p->in.uSampleRate + 1);
+        if (p->inPos == 0) {
+            memcpy(p->history, p->history + p->in.uSampleRate * ch, ch * p->bytesIn);
+            p->inPos = 1;
+        }
+        p->outPos = last % p->out.uSampleRate;
+        frames -= n;
+    }
+    *pWritten = p->written;
+    return 0;
+}
+
 int src_linear_open(const SrcFormat *in, const SrcFormat *out, Src *p)
 {
     unsigned i;
@@ -295,6 +343,59 @@ void src_filter_6ch(int taps, const short *in, int offset, short *out)
     *y++ = _ext(sum[3], 0, 16);
     *y++ = _ext(sum[4], 0, 16);
     *y++ = _ext(sum[5], 0, 16);
+}
+
+int src_process(unsigned char *in, unsigned bytes, short *out, unsigned *pWritten, Src *p)
+{
+    unsigned frame, taps, need, count, q, r;
+    frame = (p->in.uBitsPerSample >> 3) * p->uChannels;
+    taps = p->taps;
+    count = 0;
+    if (p->in.uSampleRate)
+        return src_linear_process((const short *)in, bytes, out, pWritten, p);
+    need = taps * frame;
+    while (bytes) {
+        if (p->space > bytes) {
+            memcpy(p->data + p->used, in, bytes);
+            p->used += bytes;
+            p->space -= bytes;
+            bytes = 0;
+        } else {
+            unsigned n = p->space;
+            memcpy(p->data + p->used, in, n);
+            p->used += n;
+            in += n;
+            bytes -= n;
+            p->space = 0;
+        }
+        if (p->used > need) {
+            q = p->index * p->up / p->down;
+            r = p->index * p->up % p->down;
+            while (p->data - p->buffer + p->used > (q + taps) * frame) {
+                p->filter(p->taps, (const short *)(p->buffer + q * frame), r * p->taps, out);
+                p->index++;
+                q = (int)(p->index * p->up) / p->down;
+                r = p->index * p->up - q * p->down;
+                out += p->uChannels;
+                count++;
+            }
+            if (p->index == p->out.uSampleRate) {
+                memcpy(p->buffer, p->buffer + p->in.uSampleRate * frame, taps * frame);
+                p->index = 0;
+                p->start = 0;
+                p->data = p->buffer;
+                p->used = need;
+                p->space = p->bufferSize - need;
+            } else {
+                unsigned d = q - p->start;
+                p->start = q;
+                p->data = p->buffer + q * frame;
+                p->used -= d * frame;
+            }
+        }
+    }
+    *pWritten = count * frame;
+    return 0;
 }
 
 int src_open(const SrcFormat *in, const SrcFormat *out, Src *p)

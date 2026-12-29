@@ -19,6 +19,11 @@
         asm("\tnop\n" PARALLEL_NOPS_##parallel "\t.loop " #nops "\n\tnop\n\t.endloop"); \
     }
 
+#define bn_ctx_free(ctx) \
+    { \
+        if (ctx) (ctx)->flags = 0x8000; \
+    }
+
 #define bn_set_word(a, w) \
     { \
         (a)->neg = 0; \

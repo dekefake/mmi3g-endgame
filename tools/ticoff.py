@@ -94,8 +94,16 @@ def moved(section, size, address):
     return found
 
 
-def functions(path):
+def lines(path):
     for line in open(path):
         if line.strip() and not line.startswith("#"):
             address, size, source, section, *flags = line.split()
             yield int(address, 16), int(size, 16), source, section, flags
+
+
+def functions(path):
+    return [line for line in lines(path) if not line[3].startswith(".gap=")]
+
+
+def gaps(path, source):
+    return {section[len(".gap="):]: size for _, size, name, section, _ in lines(path) if name == source and section.startswith(".gap=")}

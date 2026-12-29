@@ -1,15 +1,10 @@
 #line 1 "NvMixer_Audio.c"
 #include <assert.h>
-#include "NvMixer_Audio.h"
+#include "NvMixer_AudioUtils.h"
 
 extern QUE_Handle QUE_create(Ptr attrs);
-extern Ptr QUE_get(QUE_Handle queue);
-extern void QUE_put(QUE_Handle queue, Ptr elem);
 extern SEM_Handle SEM_create(int count, SEM_Attrs *attrs);
-extern void SEM_post(SEM_Handle sem);
 extern LCK_Handle LCK_create(Ptr attrs);
-extern int LCK_pend(LCK_Handle lock, unsigned timeout);
-extern void LCK_post(LCK_Handle lock);
 extern SIO_Handle SIO_create(String name, int mode, unsigned size, SIO_Attrs *attrs);
 extern int SIO_delete(SIO_Handle stream);
 extern int SIO_issue(SIO_Handle stream, Ptr buffer, unsigned size, unsigned arg);
@@ -18,8 +13,6 @@ extern TSK_Handle TSK_create(void (*fxn)(), TSK_Attrs *attrs, ...);
 extern void SYS_abort(String format, ...);
 extern far void CACHE_clean(int region, Ptr address, unsigned words);
 
-extern Ptr nv_mem_calloc(unsigned segment, unsigned size, unsigned align);
-extern void nv_memset(Ptr to, int value, unsigned size);
 extern void nv_cache_inv(Ptr address, unsigned size);
 extern int codec_send_to_host(AudioCodec *codec, unsigned message, unsigned param1, unsigned param2);
 extern int codec_command_put(AudioCodec *codec, unsigned command, unsigned param1, unsigned param2);
@@ -27,25 +20,7 @@ extern int debug_status_update(int *status);
 
 #define DEBUG_STAGE(mixer, stage) { (mixer)->debugStage = stage; debug_status_update(&(mixer)->debugStatus); }
 
-extern int fn_80774440(unsigned short pin, int *index);
-extern int fn_807744f0(unsigned short pin, int *index);
-extern int fn_807745d8(void);
-extern int fn_807748c0(unsigned pin, unsigned value);
-extern int fn_80774b24(unsigned short pin, unsigned short delay);
-extern int fn_80774e1c(unsigned route, short *pcm, unsigned short sampleRate);
-extern int fn_80774f40(AudioStream *stream, AudioBuffer *buffer);
-extern int fn_80779e00(unsigned short route);
-extern int fn_80779f48(AudioStream **streams, int input, unsigned short *count);
-extern int fn_8077a100(AudioStream *stream, AudioBuffer **buffer);
-extern int fn_8077a308(short *history, short *pcm, unsigned short sampleRate);
-extern int fn_8077a34c(unsigned char rate, int *value);
-extern unsigned short fn_8077a580(unsigned short delayMs);
-extern int fn_8077a600(int value, int *info);
-extern int fn_8077a9c0(unsigned short route);
-extern int fn_8077ab20(unsigned short route);
-extern int fn_8077af50(int input, unsigned route);
 extern int dtcp_process(int output, short *pcm, AudioOutputHeader *header, AudioOutputHeader *infoFrame);
-extern int av_audio_get_action(int clock);
 extern int most_pack_frames(PlaybackBlock *block);
 extern int most_unpack_frames(unsigned char *info, Ptr capture, short *pcm, int input, int enabled);
 extern int fn_807c0cfc(unsigned size);
@@ -103,9 +78,9 @@ void audio_mixer_send_reply(AudioCodec *codec, unsigned message, unsigned param1
 
 int audio_mixer_message_handler(AudioCodec *codec, HostMessage *message)
 {
-    codec->messageParam = message->unknown_10;
+    codec->messageParam = message->cookie;
     codec->messageId = message->sequence;
-    switch (message->id) {
+    switch (message->type) {
     case 0xc800:
         audio_mixer_send_reply(codec, 0x80, 0, 0);
         return 0;
@@ -118,13 +93,13 @@ int audio_mixer_message_handler(AudioCodec *codec, HostMessage *message)
         audio_mixer_send_reply(codec, 0x94, 0, 0);
         return 0;
     case 0x8817:
-        codec_command_put(codec, 0x17, message->param1, message->param2);
+        codec_command_put(codec, 0x17, message->value, message->unknown_12);
         return 0;
     case 0x8823:
-        codec_command_put(codec, 0x23, message->param1, message->param2);
+        codec_command_put(codec, 0x23, message->value, message->unknown_12);
         return 0;
     case 0x8811:
-        codec_command_put(codec, 0x11, message->param1, message->param2);
+        codec_command_put(codec, 0x11, message->value, message->unknown_12);
         return 0;
     case 0x8813:
         return 0;
@@ -189,13 +164,13 @@ int audio_mixer_create(AudioStream *stream, unsigned short count)
     stream->fullBuffers = QUE_create(0);
     stream->emptySem = SEM_create(0, &attrs);
     stream->unknown_0c = 0;
-    stream->unknown_20 = 0;
-    stream->unknown_24 = 0;
-    stream->unknown_2c = 0;
+    stream->owner = 0;
+    stream->lastOwner = 0;
+    stream->initialDelay = 0;
     stream->delay = 0;
-    stream->unknown_30 = 4;
-    stream->unknown_3c = 0;
-    fn_8077a600(4, &stream->unknown_34);
+    stream->channelMode = MODE_2_0;
+    stream->paused = 0;
+    mixer_convert_mode(MODE_2_0, &stream->channelCode);
     for (i = 0; i < count; i++) {
         qObj = nv_mem_calloc(heap_audio, sizeof(AudioBuffer), 4);
 #line 307
@@ -220,18 +195,18 @@ int audio_mixer_setup(void)
 
     nv_memset(&nvTIAMixer, 0, sizeof(NvTIAMixer));
     nvTIAMixer.delayMs = 150;
-    nvTIAMixer.buffersPerStream = fn_8077a580(nvTIAMixer.delayMs);
+    nvTIAMixer.buffersPerStream = mixer_delay_to_buffers(nvTIAMixer.delayMs);
     for (i = 0; i < MIXER_ROUTES; i++) {
-        nvTIAMixer.RoutingTable[i].silence = nv_mem_calloc(heap_audio, MIXER_BLOCK_SIZE, 128);
-        nvTIAMixer.RoutingTable[i].clearSilence = 0;
+        nvTIAMixer.RoutingTable[i].fade.samples = nv_mem_calloc(heap_audio, MIXER_BLOCK_SIZE, 128);
+        nvTIAMixer.RoutingTable[i].fade.clear = 0;
         nvTIAMixer.RoutingTable[i].state = 2;
-        nvTIAMixer.RoutingTable[i].unknown_44 = audio_mixer_route_defaults[i].unknown_00;
-        nvTIAMixer.RoutingTable[i].sampleRate = audio_mixer_route_defaults[i].sampleRate;
-        nvTIAMixer.RoutingTable[i].unknown_64 = 0;
+        nvTIAMixer.RoutingTable[i].pin = audio_mixer_route_defaults[i].pin;
+        nvTIAMixer.RoutingTable[i].fade.channels = audio_mixer_route_defaults[i].channels;
+        nvTIAMixer.RoutingTable[i].matrixEncode = 0;
         if (i >= MIXER_OUTPUTS) {
-            nvTIAMixer.RoutingTable[i].unknown_70 = 1;
+            nvTIAMixer.RoutingTable[i].encoderSpeed = 1;
             nvTIAMixer.RoutingTable[i].EncoderConnected = 0;
-            nvTIAMixer.RoutingTable[i].unknown_6c = 0;
+            nvTIAMixer.RoutingTable[i].encoderRunning = 0;
             nvTIAMixer.RoutingTable[i].encoderQueue = QUE_create(0);
             nvTIAMixer.RoutingTable[i].encoderSem = 0;
         }
@@ -276,18 +251,18 @@ int audio_mixer_next_buffer(unsigned short route)
 
     LCK_pend(nvTIAMixer.lock, SYS_FOREVER);
     stream = &nvTIAMixer.RoutingTable[route].stream;
-    silence = nvTIAMixer.RoutingTable[route].silence;
-    if (stream->unknown_3c == 1) {
+    silence = nvTIAMixer.RoutingTable[route].fade.samples;
+    if (stream->paused == 1) {
         timing = 1;
     } else {
-        timing = av_audio_get_action(stream->clock);
+        timing = av_audio_get_action(stream->avMixer);
     }
     while (!done) {
         if (QUE_empty(stream->fullBuffers)) {
             if (nvTIAMixer.RoutingTable[route].state != 2) {
-                fn_8077a9c0(route);
+                mixer_blend_to_silence(route);
                 nvTIAMixer.RoutingTable[route].state = 2;
-                nvTIAMixer.RoutingTable[route].clearSilence = 1;
+                nvTIAMixer.RoutingTable[route].fade.clear = 1;
             }
             nvTIAMixer.outputs[route].pcm = silence;
             done = 1;
@@ -302,25 +277,25 @@ int audio_mixer_next_buffer(unsigned short route)
                 buffer = QUE_get(stream->fullBuffers);
                 buffer->unknown_10 = 0;
                 stream->playing = buffer;
-                if (buffer->unknown_14 == 1)
-                    fn_80774e1c(route, buffer->pcmBuf, stream->sampleRate);
-                buffer->unknown_14 = 0;
+                if (buffer->rampDown == 1)
+                    mixer_ramp_down(route, buffer->pcmBuf, stream->channels);
+                buffer->rampDown = 0;
                 nvTIAMixer.outputs[route].pcm = buffer->pcmBuf;
-                nvTIAMixer.outputs[route].info = stream->unknown_34;
-                if (stream->sampleRate != nvTIAMixer.RoutingTable[route].sampleRate || route == 0) {
-                    fn_80779e00(route);
+                nvTIAMixer.outputs[route].channelCode = stream->channelCode;
+                if (stream->channels != nvTIAMixer.RoutingTable[route].fade.channels || route == 0) {
+                    mixer_mix_input(route);
                     nvTIAMixer.outputs[route].pcm = silence;
                 }
                 if (nvTIAMixer.RoutingTable[route].state != 1) {
-                    fn_8077ab20(route);
+                    mixer_blend_to_next(route);
                     nvTIAMixer.RoutingTable[route].state = 1;
                 }
                 done = 1;
             } else if (timing == 1) {
                 if (nvTIAMixer.RoutingTable[route].state != 2) {
-                    fn_8077a9c0(route);
+                    mixer_blend_to_silence(route);
                     nvTIAMixer.RoutingTable[route].state = 2;
-                    nvTIAMixer.RoutingTable[route].clearSilence = 1;
+                    nvTIAMixer.RoutingTable[route].fade.clear = 1;
                 }
                 nvTIAMixer.outputs[route].pcm = silence;
                 done = 1;
@@ -332,9 +307,9 @@ int audio_mixer_next_buffer(unsigned short route)
         } else {
             stream->delay--;
             if (nvTIAMixer.RoutingTable[route].state != 2) {
-                fn_8077a9c0(route);
+                mixer_blend_to_silence(route);
                 nvTIAMixer.RoutingTable[route].state = 2;
-                nvTIAMixer.RoutingTable[route].clearSilence = 1;
+                nvTIAMixer.RoutingTable[route].fade.clear = 1;
             }
             nvTIAMixer.outputs[route].pcm = silence;
             done = 1;
@@ -385,7 +360,7 @@ void audio_playback_task(void)
     audio_mixer_setup();
     mixer->debugStatus = fn_807c0cfc(2048);
     *nvTIAMixer.status = audio_mixer_default_status;
-    fn_807745d8();
+    mixer_switch_sources();
     attrs.priority = 15;
     attrs.name = "AMIXERCAPTURE_TASK";
     handle = TSK_create(audio_capture_task, &attrs, 0);
@@ -397,7 +372,7 @@ void audio_playback_task(void)
             if (nvTIAMixer.outputEnabled[i] == 1) {
                 if (var_80819f08[i + 1] == 1)
                     dtcp_process(i + 1, nvTIAMixer.outputs[i].pcm, nvTIAMixer.headers[i], nvTIAMixer.infoFrames[i]);
-                audio_output_header_fill(nvTIAMixer.headers[i], nvTIAMixer.infoFrames[i], nvTIAMixer.outputs[i].info, 0);
+                audio_output_header_fill(nvTIAMixer.headers[i], nvTIAMixer.infoFrames[i], nvTIAMixer.outputs[i].channelCode, 0);
             } else {
                 nv_memset(nvTIAMixer.headers[i], 0, sizeof(AudioOutputHeader));
                 nv_memset(nvTIAMixer.infoFrames[i], 0, sizeof(AudioOutputHeader));
@@ -422,7 +397,7 @@ void audio_playback_task(void)
             stream = &nvTIAMixer.RoutingTable[i].stream;
             if (stream->playing) {
                 audio_playback_clocks.valid[i] = 1;
-                audio_playback_clocks.clocks[i] = stream->clock;
+                audio_playback_clocks.clocks[i] = stream->avMixer;
             } else {
                 audio_playback_clocks.valid[i] = 0;
                 audio_playback_clocks.clocks[i] = 0;
@@ -439,16 +414,16 @@ void audio_playback_task(void)
         SIO_issue(audio_playback_stream, buffer, MIXER_PCM_BUFFER_SIZE, (unsigned)&audio_playback_clocks);
         for (i = 0; i < MIXER_OUTPUTS; i++) {
             stream = &nvTIAMixer.RoutingTable[i].stream;
-            fn_8077a308(nvTIAMixer.RoutingTable[i].unknown_54, nvTIAMixer.outputs[i].pcm, nvTIAMixer.RoutingTable[i].sampleRate);
+            mixer_get_last_frame(nvTIAMixer.RoutingTable[i].fade.last, nvTIAMixer.outputs[i].pcm, nvTIAMixer.RoutingTable[i].fade.channels);
             if (stream->playing) {
                 stream->playing->unknown_10 = 0;
                 QUE_put(stream->emptyBuffers, stream->playing);
                 SEM_post(stream->emptySem);
             }
             stream->playing = 0;
-            if (nvTIAMixer.RoutingTable[i].clearSilence == 1) {
-                nv_memset(nvTIAMixer.RoutingTable[i].silence, 0, MIXER_BLOCK_SIZE);
-                nvTIAMixer.RoutingTable[i].clearSilence = 0;
+            if (nvTIAMixer.RoutingTable[i].fade.clear == 1) {
+                nv_memset(nvTIAMixer.RoutingTable[i].fade.samples, 0, MIXER_BLOCK_SIZE);
+                nvTIAMixer.RoutingTable[i].fade.clear = 0;
             }
         }
     }
@@ -478,7 +453,7 @@ void audio_capture_task(void)
     unsigned delay;
     unsigned value;
     int refresh = 0;
-    int index;
+    unsigned index;
 
     while (1) {
         while (!QUE_empty(mixer->pendingCommands)) {
@@ -493,20 +468,20 @@ void audio_capture_task(void)
             case 35:
                 pin = command->param1;
                 value = command->param2;
-                fn_807748c0(pin, value);
+                mixer_set_matrix_encode(pin, value);
                 break;
             case 17:
                 pin = command->param1;
                 delay = (unsigned short)command->param2;
-                buffers = fn_8077a580(delay);
-                fn_80774b24(pin, buffers);
+                buffers = mixer_delay_to_buffers(delay);
+                mixer_set_delay(pin, buffers);
                 break;
             case 23:
                 if ((command->param1 >> 16 & 0xff) == 0) {
-                    fn_80774440(command->param1 & 0xff, &index);
+                    mixer_translate_pin(command->param1 & 0xff, &index);
                     nvTIAMixer.outputEnabled[index] = command->param2;
                 } else {
-                    fn_807744f0(command->param1 & 0xff, &index);
+                    mixer_translate_capture_id(command->param1 & 0xff, &index);
                     nvTIAMixer.inputEnabled[index] = command->param2;
                 }
                 break;
@@ -520,28 +495,28 @@ void audio_capture_task(void)
         DEBUG_STAGE(mixer, 11);
         for (i = 0; i < MIXER_OUTPUTS; i++) {
             input = inputs[i];
-            fn_80779f48(targets[i], input, &counts[i]);
+            mixer_hold_streams(targets[i], input, &counts[i]);
             if (counts[i]) {
                 for (j = 0; j < counts[i]; j++) {
                     target = targets[i][j];
-                    target->sampleRate = 2;
-                    fn_8077a100(target, &output);
+                    target->channels = 2;
+                    mixer_get_writable_buffer(target, &output);
                     most_unpack_frames(&output->unknown_18, capture, output->pcmBuf, input, nvTIAMixer.inputEnabled[i]);
-                    fn_8077a34c(output->unknown_19, &target->unknown_30);
+                    mixer_get_channel_mode(output->unknown_19, &target->channelMode);
                     output->unknown_10 = 0;
-                    fn_80774f40(target, output);
+                    mixer_queue_buffer(target, output);
                 }
             }
         }
         for (i = MIXER_OUTPUTS; i < MIXER_ROUTES; i++) {
-            input = nvTIAMixer.RoutingTable[i].unknown_00;
+            input = nvTIAMixer.RoutingTable[i].source;
             stream = &nvTIAMixer.RoutingTable[i].stream;
             if (!QUE_empty(stream->fullBuffers)) {
                 LCK_pend(nvTIAMixer.lock, SYS_FOREVER);
-                if (nvTIAMixer.RoutingTable[i].EncoderConnected == 1 && nvTIAMixer.RoutingTable[i].unknown_6c == 1) {
+                if (nvTIAMixer.RoutingTable[i].EncoderConnected == 1 && nvTIAMixer.RoutingTable[i].encoderRunning == 1) {
                     encoderQueue = nvTIAMixer.RoutingTable[i].encoderQueue;
                     encoderSem = nvTIAMixer.RoutingTable[i].encoderSem;
-                    count = nvTIAMixer.RoutingTable[i].unknown_70;
+                    count = nvTIAMixer.RoutingTable[i].encoderSpeed;
                     do {
                         buffer = QUE_get(stream->fullBuffers);
                         QUE_put(encoderQueue, buffer);
@@ -557,12 +532,12 @@ void audio_capture_task(void)
                 LCK_post(nvTIAMixer.lock);
             }
             if (refresh == 1 && input != 0) {
-                if (0 == fn_8077af50(input, i)) {
+                if (0 == config_has_source(input, i)) {
                     if (nvTIAMixer.RoutingTable[i].EncoderConnected == 1) {
-                        if (!QUE_empty(nvTIAMixer.RoutingTable[i].unknown_7c)) {
-                            command = QUE_get(nvTIAMixer.RoutingTable[i].unknown_7c);
+                        if (!QUE_empty(nvTIAMixer.RoutingTable[i].freeCommands)) {
+                            command = QUE_get(nvTIAMixer.RoutingTable[i].freeCommands);
                             command->command = 9;
-                            QUE_put(nvTIAMixer.RoutingTable[i].unknown_80, command);
+                            QUE_put(nvTIAMixer.RoutingTable[i].pendingCommands, command);
                         }
                         SEM_post(nvTIAMixer.RoutingTable[i].encoderSem);
                     }
@@ -571,7 +546,7 @@ void audio_capture_task(void)
         }
         SIO_issue(audio_capture_stream, capture, MIXER_PCM_BUFFER_SIZE, 1);
         if (refresh == 1) {
-            fn_807745d8();
+            mixer_switch_sources();
             refresh = 0;
         }
     }

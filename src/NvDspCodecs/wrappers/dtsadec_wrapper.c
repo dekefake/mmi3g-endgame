@@ -1,5 +1,7 @@
 #include "audio_codec.h"
 
+#define DTS_LFE 0x10000
+
 typedef struct {
     Codec codec;
     void *handle;
@@ -16,9 +18,9 @@ typedef struct {
     int sample_rate;
 } DtsDecoder;
 
-extern unsigned fn_807a97c4(void);
-extern int fn_807a942c(void *handle, IALG_MemRec *memtab);
-extern void fn_807a9774(void *handle);
+extern unsigned dts_num_alloc(void);
+extern int dts_free(void *handle, IALG_MemRec *memtab);
+extern void dts_reset(void *handle);
 
 int dtsadec_setup(Codec *codec);
 int dtsadec_create(Codec *codec);
@@ -78,7 +80,7 @@ int dtsadec_create(Codec *codec)
             codec->convert_rate = 1;
     }
     decoder->first = 1;
-    fn_807a9774(decoder->handle);
+    dts_reset(decoder->handle);
     return 0;
 }
 
@@ -89,9 +91,9 @@ int dtsadec_delete(Codec *codec)
     short count;
     IALG_MemRec *memtab;
 
-    count = fn_807a97c4();
+    count = dts_num_alloc();
     memtab = nv_mem_calloc(heap_audio, count * sizeof(IALG_MemRec), 4);
-    count = fn_807a942c(decoder->handle, memtab);
+    count = dts_free(decoder->handle, memtab);
     if (count <= 0)
         return 1;
     status = memtab_free(memtab, count, heap_audio);
@@ -101,5 +103,82 @@ int dtsadec_delete(Codec *codec)
     codec_event_pool_free(codec, CODEC_EVENTS, heap_audio);
     codec_audio_buffers_free(codec, heap_audio);
     codec_base_free(codec, heap_audio);
+    return 0;
+}
+
+int dts_channel_layout(int mode, int *channels, int *layout)
+{
+    switch (mode) {
+    case 0:
+        *channels = 1;
+        *layout = 2;
+        break;
+    case DTS_LFE | 0:
+        *channels = 2;
+        *layout = 3;
+        break;
+    case 1:
+        *channels = 2;
+        *layout = 4;
+        break;
+    case DTS_LFE | 1:
+        *channels = 3;
+        *layout = 5;
+        break;
+    case 2:
+    case 3:
+    case 4:
+        *channels = 2;
+        *layout = 4;
+        break;
+    case DTS_LFE | 2:
+    case DTS_LFE | 3:
+    case DTS_LFE | 4:
+        *channels = 3;
+        *layout = 5;
+        break;
+    case 5:
+        *channels = 3;
+        *layout = 10;
+        break;
+    case DTS_LFE | 5:
+        *channels = 4;
+        *layout = 11;
+        break;
+    case 6:
+        *channels = 3;
+        *layout = 6;
+        break;
+    case DTS_LFE | 6:
+        *channels = 4;
+        *layout = 7;
+        break;
+    case 7:
+        *channels = 4;
+        *layout = 12;
+        break;
+    case DTS_LFE | 7:
+        *channels = 5;
+        *layout = 13;
+        break;
+    case 8:
+        *channels = 4;
+        *layout = 8;
+        break;
+    case DTS_LFE | 8:
+        *channels = 5;
+        *layout = 9;
+        break;
+    case 9:
+        *channels = 5;
+        *layout = 14;
+        break;
+    case DTS_LFE | 9:
+        *channels = 6;
+        *layout = 15;
+        break;
+    default:
+        break;
+    }
     return 0;
 }

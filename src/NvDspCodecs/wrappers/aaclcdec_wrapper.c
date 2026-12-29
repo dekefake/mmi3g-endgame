@@ -199,7 +199,7 @@ int aaclcdec_process(Codec *codec, unsigned *consumed)
         }
         av_audio_set_start_pts(codec, *consumed);
         if (status.numSamples) {
-            fn_80779f48(codec->inputs, codec->unknown_388, &codec->input_count);
+            mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
             if (codec->input_count) {
                 for (i = 0; i < codec->input_count; i++) {
                     codec->inputs[i]->playback = codec->playback;
@@ -211,8 +211,8 @@ int aaclcdec_process(Codec *codec, unsigned *consumed)
                         input->channel_mask = 4;
                     else if (input->channels == 6)
                         input->channel_mask = 15;
-                    fn_8077a600(input->channel_mask, input->unknown_52);
-                    fn_807747ec(input->stream, 1);
+                    mixer_convert_mode(input->channel_mask, input->unknown_52);
+                    mixer_store_atomic(input->stream, 1);
                 }
                 codec->output_block_size = input->channels << 10;
                 codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
