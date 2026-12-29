@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
-int SAIPDevCBData_Trace(struct SAIPDevCBData *d, const char *msg) __asm__("FUN_080f9248");
-
 int SAIPDevCBData_Trace(struct SAIPDevCBData *d, const char *msg)
 {
     int ret;

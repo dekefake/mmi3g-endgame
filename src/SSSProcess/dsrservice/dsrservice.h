@@ -146,7 +146,7 @@ int GCFStruct_CreateRespHeader(struct DsrMessage *msg, void **response);
 int GCFStruct_AppendStringFV(void *msg, const char *name, const char *value);
 int GCFStruct_FreeGCFStruct(void *msg);
 int SSDsr_SetErrorMsg(struct SSDsr *dsr, const char *prefix, const char *msg) __asm__("FUN_080e6480");
-int SSDsr_WriteFrame(void *vqv, int type, void *data) __asm__("FUN_080f2750");
+int RecogFile_Write(void *vqv, int type, void *data) __asm__("FUN_080f2750");
 int SSDsr_AbortRecog(struct SSDsr *dsr) __asm__("FUN_080e963c");
 int SSDsr_SendEvent2Router(struct SSDsr *dsr, const char *name) __asm__("FUN_080e8954");
 int SSDsr_SendClosed(struct SSDsr *dsr) __asm__("FUN_080e8a28");

@@ -10,7 +10,7 @@ void StarRecRules_ReleaseSlots(struct StarRecRule *rules, int rule)
     if (slot != 0) {
         for (i = 0; i < n; i++) {
             if (slot[i].used != 0)
-                DsrPhase_2619(&slot[i]);
+                GrammarNames_Free(&slot[i]);
         }
     }
 }

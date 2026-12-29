@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts/stts.h"
 
-int STTS_CheckHandle(void *handle, struct Stts *stts) __asm__("FUN_080dd196");
-
 int STTS_CheckHandle(void *handle, struct Stts *stts)
 {
     struct SttsEngine *engine = handle;

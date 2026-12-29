@@ -4,7 +4,7 @@
 void Acelp_UnpackFrame(const unsigned char *p, unsigned short *index) __asm__("FUN_080dad38");
 void Acelp_Copy(const int *src, int *dst, int count) __asm__("FUN_081119e4");
 int Lsf_Decode(const unsigned short *index, int *lsp, AcelpDecoder *state) __asm__("FUN_08112208");
-int Acelp_DecodeLag(unsigned int index, int *lag, int *frac) __asm__("FUN_08111978");
+void Acelp_DecodeLag(unsigned int index, int *lag, int *frac) __asm__("FUN_08111978");
 void Acelp_DecodeRelativeLag(int prev, unsigned int index, int *lag, int *frac) __asm__("FUN_081119aa");
 void Lsp_ToLpc(const int *lsp, const int *last, int subframe, int *lpc) __asm__("FUN_0811250c");
 void Acelp_AdaptiveExcitation(int *exc, int lag, int frac, int gain) __asm__("FUN_08111a04");

@@ -109,7 +109,7 @@ char DSR_dslk[257] = "";
 int DSR_noiseReduction = 0;
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-void DsrParam_2435(void) __asm__("FUN_08105230");
+void DsrParam_InitMutex(void) __asm__("FUN_08105230");
 void DsrParam_Lock(void) __asm__("FUN_08105284");
 void DsrParam_Unlock(void) __asm__("FUN_081052a0");
 long long Tts_GetMemSize(void) __asm__("FUN_080cd2bc");
@@ -135,7 +135,7 @@ int DsrF_Initialize(void)
     struct Dsr *dsr = 0;
     int failed = 0;
 
-    DsrParam_2435();
+    DsrParam_InitMutex();
     DsrParam_Lock();
     if (DSR_initialized == 0) {
         const char *license;

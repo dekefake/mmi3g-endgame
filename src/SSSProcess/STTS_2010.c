@@ -3,8 +3,6 @@
 
 int SVOX_GetSynthModifInt(void *engine, void *channel, int id, int *value);
 
-int Svox_GetSpeed(struct Svox *svox, int *value) __asm__("FUN_080e2c64");
-
 int Svox_GetSpeed(struct Svox *svox, int *value)
 {
     int ret = 0;
@@ -14,8 +12,6 @@ int Svox_GetSpeed(struct Svox *svox, int *value)
     return ret;
 }
 
-int Svox_GetVolume(struct Svox *svox, int *value) __asm__("FUN_080e2ca0");
-
 int Svox_GetVolume(struct Svox *svox, int *value)
 {
     int ret = 0;
@@ -24,8 +20,6 @@ int Svox_GetVolume(struct Svox *svox, int *value)
         ret = 1;
     return ret;
 }
-
-int Svox_GetPitch(struct Svox *svox, int *value) __asm__("FUN_080e2cdc");
 
 int Svox_GetPitch(struct Svox *svox, int *value)
 {

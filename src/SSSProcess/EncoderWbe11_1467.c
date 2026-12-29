@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres/gdmres.h"
 
-void *GdmResPool_Get(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a79d8");
-
 void *GdmResPool_Get(struct GdmRes *res, struct GdmResPool *pool)
 {
     struct GdmResItem *item;

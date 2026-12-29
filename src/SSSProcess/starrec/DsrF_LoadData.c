@@ -68,7 +68,7 @@ int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, int s
     __asm__("FUN_080aae50");
 int License_GetMaxWords(void *data) __asm__("FUN_080cd378");
 void Text_Invert(char *text, int size, const char *source) __asm__("FUN_080a8d7c");
-int SearchTask_Create(void *a, void *b, void *task, void *c, int count, const char *(*text)(void *srec, int index), void *srec)
+int SearchTask_LoadGrammar(void *a, void *b, void *task, void *c, int count, const char *(*text)(void *srec, int index), void *srec)
     __asm__("FUN_080b2224");
 int DsrF_LoadData(int handle, int *nwords) __asm__("FUN_080ab304");
 
@@ -159,7 +159,7 @@ int DsrF_LoadData(int handle, int *nwords)
         struct DsrSrec *srec = DSR_handles[handle]->srec;
 
         if (srec->model->f48 != 0) {
-            if (SearchTask_Create(srec->model->f48, srec->model->f52, DSR_handles[handle]->search, srec->model->f40,
+            if (SearchTask_LoadGrammar(srec->model->f48, srec->model->f52, DSR_handles[handle]->search, srec->model->f40,
                                   Srec_GetPhoneCount(srec), Srec_GetWordText, srec) != 0) {
                 int err = Srec_FreeData(DSR_handles[handle]->srec);
 

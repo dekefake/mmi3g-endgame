@@ -1,37 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
-
-struct LexiconEntry {
-    int f0[18];
-};
-
-struct Lexicon {
-    int f0[3];
-    void *f12;
-    int f16[2];
-    void *f24;
-    int f28[2];
-    void *f36;
-    int f40[2];
-    void *f48;
-    int f52[2];
-    void *f60;
-    int f64[2];
-    void *f72;
-    int f76[4];
-    void *f92;
-    int f96[2];
-    void *f104;
-    int f108[30];
-    struct LexiconEntry *entries;
-    int entrySize;
-    int entryCount;
-};
+#include "lexicon.h"
 
 extern void *Lex_log;
-
-void LexiconEntry_Free(struct LexiconEntry *entry) __asm__("FUN_08112d44");
-int Lexicon_Free(struct Lexicon **handle) __asm__("FUN_08107d98");
 
 int Lexicon_Free(struct Lexicon **handle)
 {

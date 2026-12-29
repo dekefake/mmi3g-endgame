@@ -3,8 +3,6 @@
 
 int SAIPDbgData_ClearRequests(struct SAIPDbgData *dbg) __asm__("FUN_0809a144");
 
-int SAIP_ResetDbgModes(struct Saip *saip) __asm__("FUN_080985e4");
-
 int SAIP_ResetDbgModes(struct Saip *saip)
 {
     int ret = 3;

@@ -54,13 +54,13 @@ int Srec_009(void **file, const char *name, int *size, void **data) __asm__("FUN
 int HwDsr_ReadBrdFile(void *data, const char *name, void *ident, struct Srec *srec) __asm__("FUN_080fe7d4");
 int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0,
                       int *flag8) __asm__("FUN_080c0068");
-void DsrPhase_2550(struct SrecPcm **pcm) __asm__("FUN_0810cfac");
+void DataBuf_Free(struct SrecPcm **pcm) __asm__("FUN_0810cfac");
 int DataBuf_Alloc(int size, struct SrecPcm **out) __asm__("FUN_0810cfdc");
 int sseInit(struct SseConfig *config, void **sse, struct SrecSignal **signal);
 int Analysis_Create(int size, int *analysis, struct SrecFeature **features) __asm__("FUN_0810d0fc");
 int Feat_Create(void **f204, void **f208, int rate, int size, int high) __asm__("FUN_0810eba4");
 int RpsTable_Create(struct SrecFrame **table, void *info) __asm__("FUN_0810e6e0");
-int DsrPhase_2582(void *f204) __asm__("FUN_0810e7ec");
+int RpsState_GetSize(void *f204) __asm__("FUN_0810e7ec");
 int seg_Init(struct Segmenter **seg, int count, unsigned int blockSize, int blocks) __asm__("FUN_080b2520");
 int PartModel_Create(struct SrecPhase **phase, int **map, struct PartInfo *info) __asm__("FUN_0810b19c");
 int NoiseModel_Create(struct SrecMean **mean, int **extra, int size, int input) __asm__("FUN_0810c6f0");
@@ -157,7 +157,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int failed;
 
         if (session->pcm)
-            DsrPhase_2550(&session->pcm);
+            DataBuf_Free(&session->pcm);
         failed = DataBuf_Alloc(srec->frameSize * 32 + 2, &session->pcm);
         srec->f16 = 256;
         session->rest = 0;
@@ -246,7 +246,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         if (!failed)
             failed = RpsTable_Create(&srec->f212, srec->f204);
         if (!failed)
-            failed = seg_Init(&srec->search, 500, DsrPhase_2582(srec->f204) * sizeof(int), srec->nframes);
+            failed = seg_Init(&srec->search, 500, RpsState_GetSize(srec->f204) * sizeof(int), srec->nframes);
         if (!failed) {
             srec->search->step = (srec->frameSize * 1000 + rate / 2) / rate;
             srec->search->speechLimit = srec->search->step * 2 + 1;

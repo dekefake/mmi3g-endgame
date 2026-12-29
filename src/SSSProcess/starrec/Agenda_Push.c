@@ -1,20 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct AgendaItem {
-    int f0[8];
-    int f32;
-};
-
-struct AgendaChart {
-    struct AgendaEntry *entries;
-    int count;
-    int pos;
-    int size;
-};
-
 void *StarRec_PAL_memmove(void *dest, const void *src, int size);
-void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, int from, int to) __asm__("FUN_081131f8");
 
 #define AGENDA_WRAP(pos, size) \
     do { \
@@ -24,7 +11,7 @@ void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, 
             (pos) += (size); \
     } while (0)
 
-void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, int from, int to)
+void Agenda_Push(struct Chart *chart, int score, struct ChartEntry *item, int from, int to)
 {
     char text[32];
     int range;
@@ -33,49 +20,49 @@ void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, 
     int pos;
     int mid;
 
-    if (chart->count == chart->size) {
-        struct AgendaEntry *entries = internStarRec_PAL_calloc(chart->count + 64, sizeof(struct AgendaEntry));
+    if (chart->agenda.count == chart->agenda.size) {
+        struct AgendaEntry *entries = internStarRec_PAL_calloc(chart->agenda.count + 64, sizeof(struct AgendaEntry));
 
         if (entries != 0) {
             struct AgendaEntry *out = entries + 64;
-            struct AgendaEntry *in = chart->entries + chart->pos;
-            int left = chart->size - chart->pos;
+            struct AgendaEntry *in = chart->agenda.entries + chart->agenda.pos;
+            int left = chart->agenda.size - chart->agenda.pos;
 
             while (left-- != 0) {
-                out->f4 = in->f4;
-                out->f0 = in->f0;
-                out->f8 = in->f8;
+                out->entry = in->entry;
+                out->score = in->score;
+                out->span = in->span;
                 out++;
                 in++;
             }
-            in = chart->entries;
-            left = chart->pos;
+            in = chart->agenda.entries;
+            left = chart->agenda.pos;
             while (left-- != 0) {
-                out->f4 = in->f4;
-                out->f0 = in->f0;
-                out->f8 = in->f8;
+                out->entry = in->entry;
+                out->score = in->score;
+                out->span = in->span;
                 in++;
                 out++;
             }
-            chart->size += 64;
-            internStarRec_PAL_free(chart->entries);
-            chart->entries = entries;
-            chart->pos = 64;
+            chart->agenda.size += 64;
+            internStarRec_PAL_free(chart->agenda.entries);
+            chart->agenda.entries = entries;
+            chart->agenda.pos = 64;
         } else {
-            int last = chart->pos - 1;
+            int last = chart->agenda.pos - 1;
 
-            AGENDA_WRAP(last, chart->size);
-            if (chart->entries[last].f0 <= score)
+            AGENDA_WRAP(last, chart->agenda.size);
+            if (chart->agenda.entries[last].score <= score)
                 return;
-            chart->count--;
+            chart->agenda.count--;
         }
     }
-    if (chart->count != 0) {
-        if (chart->entries[chart->pos].f0 > score) {
+    if (chart->agenda.count != 0) {
+        if (chart->agenda.entries[chart->agenda.pos].score > score) {
             low = 0;
         } else {
             low = 0;
-            n = chart->count;
+            n = chart->agenda.count;
             range = to - from;
             do {
                 struct AgendaEntry *entry;
@@ -84,11 +71,11 @@ void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, 
                 int at;
 
                 mid = n / 2 + low;
-                at = mid + chart->pos;
-                AGENDA_WRAP(at, chart->size);
-                entry = chart->entries;
-                width = ((int)entry[at].f8 & 255) - ((int)entry[at].f8 >> 8 & 255);
-                if (score < entry[at].f0 || (score == entry[at].f0 && (range > width || item->f32 != -3))) {
+                at = mid + chart->agenda.pos;
+                AGENDA_WRAP(at, chart->agenda.size);
+                entry = chart->agenda.entries;
+                width = ((int)entry[at].span & 255) - ((int)entry[at].span >> 8 & 255);
+                if (score < entry[at].score || (score == entry[at].score && (range > width || item->score != -3))) {
                     n = mid - low;
                 } else {
                     n = n + low - mid - 1;
@@ -96,36 +83,36 @@ void Agenda_Push(struct AgendaChart *chart, int score, struct AgendaItem *item, 
                 }
             } while (n > 0);
         }
-        pos = chart->pos + low;
-        AGENDA_WRAP(pos, chart->size);
+        pos = chart->agenda.pos + low;
+        AGENDA_WRAP(pos, chart->agenda.size);
         if (low == 0) {
-            pos = chart->pos - 1;
-            AGENDA_WRAP(pos, chart->size);
-            chart->pos = pos;
+            pos = chart->agenda.pos - 1;
+            AGENDA_WRAP(pos, chart->agenda.size);
+            chart->agenda.pos = pos;
         } else {
-            int end = chart->pos + chart->count;
+            int end = chart->agenda.pos + chart->agenda.count;
 
-            AGENDA_WRAP(end, chart->size);
+            AGENDA_WRAP(end, chart->agenda.size);
             if (pos < end) {
-                StarRec_PAL_memmove(chart->entries + pos + 1, chart->entries + pos,
+                StarRec_PAL_memmove(chart->agenda.entries + pos + 1, chart->agenda.entries + pos,
                                     (end - pos) * sizeof(struct AgendaEntry));
             } else if (pos > end) {
-                StarRec_PAL_memmove(chart->entries + 1, chart->entries, end * sizeof(struct AgendaEntry));
-                StarRec_PAL_memmove(chart->entries, chart->entries + chart->size - 1,
+                StarRec_PAL_memmove(chart->agenda.entries + 1, chart->agenda.entries, end * sizeof(struct AgendaEntry));
+                StarRec_PAL_memmove(chart->agenda.entries, chart->agenda.entries + chart->agenda.size - 1,
                                     sizeof(struct AgendaEntry));
-                StarRec_PAL_memmove(chart->entries + pos + 1, chart->entries + pos,
-                                    (chart->size - pos - 1) * sizeof(struct AgendaEntry));
+                StarRec_PAL_memmove(chart->agenda.entries + pos + 1, chart->agenda.entries + pos,
+                                    (chart->agenda.size - pos - 1) * sizeof(struct AgendaEntry));
             }
         }
     } else {
-        pos = chart->pos;
+        pos = chart->agenda.pos;
     }
     {
-        struct AgendaEntry *entry = &chart->entries[pos];
+        struct AgendaEntry *entry = &chart->agenda.entries[pos];
 
-        entry->f0 = score;
-        entry->f4 = item;
-        entry->f8 = (unsigned char)from << 8 | (unsigned char)to;
+        entry->score = score;
+        entry->entry = item;
+        entry->span = (unsigned char)from << 8 | (unsigned char)to;
     }
-    chart->count++;
+    chart->agenda.count++;
 }

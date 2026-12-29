@@ -3,8 +3,6 @@
 
 int AmxSvcComp_AddExOutputChannel(void *amx, const char *name, void *cb, void *cbData, void **chan) __asm__("FUN_0806fb24");
 
-int SAIPDevCBData_AddAmxChannel(struct SAIPDevCBData *d, void *cb, void **out, void *amx) __asm__("FUN_080f91d8");
-
 int SAIPDevCBData_AddAmxChannel(struct SAIPDevCBData *d, void *cb, void **out, void *amx)
 {
     int ret = 1;

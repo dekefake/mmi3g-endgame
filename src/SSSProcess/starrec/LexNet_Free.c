@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
-
-struct LexNetNode {
-    int f0[14];
-};
+#include "cart.h"
 
 struct LexNetWord {
     int f0;
@@ -19,7 +16,7 @@ struct LexNet {
     int f0;
     void *data;
     int f8[2];
-    struct LexNetNode *nodes;
+    struct LexiconModel *nodes;
     int nodeSize;
     int nodeCount;
     struct LexNetWord *words;
@@ -27,7 +24,6 @@ struct LexNet {
     int wordCount;
 };
 
-void LexNetNode_Free(struct LexNetNode *node) __asm__("FUN_08112e60");
 int LexNet_Free(struct LexNet **handle) __asm__("FUN_08107c88");
 
 int LexNet_Free(struct LexNet **handle)
@@ -38,7 +34,7 @@ int LexNet_Free(struct LexNet **handle)
     if (net != 0) {
         if (net->nodes != 0) {
             for (i = 0; i < net->nodeCount; i++)
-                LexNetNode_Free(&net->nodes[i]);
+                LexiconModel_Free(&net->nodes[i]);
         }
         if (net->words != 0) {
             for (i = 0; i < net->wordCount; i++) {

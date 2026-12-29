@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip/saipmodule.h"
 
-int SAIPDbgData_ModeListGetNext(struct SAIPDbgData *dbg, struct GCFStruct **gcf) __asm__("FUN_0809a35c");
-
 int SAIPDbgData_ModeListGetNext(struct SAIPDbgData *dbg, struct GCFStruct **gcf)
 {
     int ret = 1;

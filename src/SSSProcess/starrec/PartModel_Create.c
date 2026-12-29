@@ -17,8 +17,8 @@ int PartModel_Create(struct PartModel **handle, int **map, struct FeatInfo *info
             return 0xa510;
         }
     }
-    model->ids = internStarRec_PAL_calloc(1, 820);
-    if (model->ids == 0) {
+    model->table = internStarRec_PAL_calloc(1, 820);
+    if (model->table == 0) {
         PartModel_Free(handle, map);
         return 0xa510;
     }

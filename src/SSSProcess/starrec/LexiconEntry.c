@@ -51,19 +51,19 @@ int LexiconEntry_Load(struct LexiconModel *model, int size, struct LexiconEntry 
     return err;
 }
 
-void LexNetNode_Free(struct LexNetNode *node)
+void LexiconModel_Free(struct LexiconModel *model)
 {
-    if (node != 0) {
-        internStarRec_PAL_free(node->f52);
-        node->f52 = 0;
-        internStarRec_PAL_free(node->f48);
-        node->f48 = 0;
-        internStarRec_PAL_free(node->f44);
-        node->f44 = 0;
-        internStarRec_PAL_free(node->f36);
-        node->f36 = 0;
-        internStarRec_PAL_free(node->f40);
-        node->f40 = 0;
+    if (model != 0) {
+        internStarRec_PAL_free(model->symbols);
+        model->symbols = 0;
+        internStarRec_PAL_free(model->offsets);
+        model->offsets = 0;
+        internStarRec_PAL_free(model->ranges);
+        model->ranges = 0;
+        internStarRec_PAL_free(model->roots);
+        model->roots = 0;
+        internStarRec_PAL_free(model->nodes);
+        model->nodes = 0;
     }
 }
 

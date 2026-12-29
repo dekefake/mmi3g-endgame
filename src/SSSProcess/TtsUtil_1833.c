@@ -22,8 +22,6 @@ int WideText_CompareMapped2(const unsigned int *a, const unsigned int *b)
     return WideText_CompareMapped(a, b, 2);
 }
 
-void Spellm_ResetList(struct Spellm *spellm) __asm__("FUN_080d32d4");
-
 void Spellm_ResetList(struct Spellm *spellm)
 {
     spellm->f788 = 0;

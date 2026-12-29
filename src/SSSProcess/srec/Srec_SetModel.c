@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int DsrPhase_2619(struct SrecSlot *slot) __asm__("FUN_081103f4");
+int GrammarNames_Free(struct SrecSlot *slot) __asm__("FUN_081103f4");
 int StarRecRules_FreeWord(struct SrecRuleTree *tree, int index) __asm__("FUN_08101af4");
 
 int Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054");
@@ -26,7 +26,7 @@ int Srec_SetModel(struct Srec *srec, int rule, int word)
         index = word - groups[rule].first;
         offset = sizes[rule].flags + index;
         if (srec->lex->lexicon->flags[offset] & 2) {
-            DsrPhase_2619(&entry->slots[index]);
+            GrammarNames_Free(&entry->slots[index]);
             err = StarRecRules_FreeWord(entry->tree, index);
             switch (err) {
             case 0:

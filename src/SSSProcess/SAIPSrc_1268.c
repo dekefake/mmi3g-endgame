@@ -2,9 +2,6 @@
 #include "saip/saipmodule.h"
 
 int SaipEventLists_Append(struct SaipEventLists *lists, struct SaipEvent *event, const char *trigger)
-    __asm__("FUN_0809ad50");
-
-int SaipEventLists_Append(struct SaipEventLists *lists, struct SaipEvent *event, const char *trigger)
 {
     int ret = 1;
 

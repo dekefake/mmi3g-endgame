@@ -5,12 +5,12 @@ int StarRecNet_HasFlag(struct SrecLexicon *net, int bit) __asm__("FUN_081041ec")
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
 void Srec_GetStage(struct Srec *srec, int stage, unsigned short *size, void **data) __asm__("FUN_080c0364");
 void Phase_Compute(struct SrecPhase *phase, const int *values, int *out) __asm__("FUN_0810b230");
-int DsrPhase_GetF4(struct SrecPhase *phase) __asm__("FUN_0810b4cc");
+int PartModel_GetF4(struct SrecPhase *phase) __asm__("FUN_0810b4cc");
 int Srec_114(int type) __asm__("FUN_080c1064");
 void NoiseModel_Update(struct SrecMean *mean, const int *in) __asm__("FUN_0810c79c");
 void NoiseModel_Subtract(struct SrecMean *mean, const int *in, int *out) __asm__("FUN_0810c858");
 void Decoder_Transform(struct SrecTransform *transform, const int *in, int *out, int *ready) __asm__("FUN_0810d7b0");
-int DsrPhase_GetF8(struct SrecTransform *transform) __asm__("FUN_0810d93c");
+int MeanBlock_GetF8(struct SrecTransform *transform) __asm__("FUN_0810d93c");
 void Row_Append(void *rows, const int *item) __asm__("FUN_0810eef0");
 void TtsUtil_1778(struct SrecVoices *voices) __asm__("FUN_080cc178");
 void Voices_Score(struct SrecVoices *voices, const int *in) __asm__("FUN_080cca24");
@@ -88,7 +88,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
     case 1:
         if (session->f80.print) {
             int *values = srec->f224;
-            int count = DsrPhase_GetF4(srec->phase) + 1;
+            int count = PartModel_GetF4(srec->phase) + 1;
             int line[33];
 
             line[0] = frame->state;
@@ -124,7 +124,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         }
         if (session->f92.print) {
             int *values = srec->f232;
-            int count = DsrPhase_GetF4(srec->phase) + 1;
+            int count = PartModel_GetF4(srec->phase) + 1;
             int line[33];
 
             line[0] = frame->state;
@@ -153,7 +153,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
             sink.write(sink.context, 5, &record, sink.user);
         }
         if (session->f104.print)
-            session->f104.print(session->f104.context, session->f104.user, srec->f240, DsrPhase_GetF8(srec->transform),
+            session->f104.print(session->f104.context, session->f104.user, srec->f240, MeanBlock_GetF8(srec->transform),
                                 Srec_114(2));
         if (srec->f620 & 16) {
             Srec_013(srec->profile, 7, 0);

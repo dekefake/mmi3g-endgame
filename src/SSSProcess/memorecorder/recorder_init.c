@@ -8,18 +8,6 @@ struct sRecorderCall {
     void *fn;
 };
 
-int sRecorder_CBCheckConsistency() __asm__("FUN_08089148");
-int sRecorder_CBStart() __asm__("FUN_080898a4");
-int sRecorder_CBPause() __asm__("FUN_0808a534");
-int sRecorder_CBContinue() __asm__("FUN_0808a6e0");
-int sRecorder_CBStop() __asm__("FUN_0808a884");
-int sRecorder_CBAbort() __asm__("FUN_0808aa2c");
-int sRecorder_CBWait() __asm__("FUN_0808ac04");
-int sRecorder_CBGetState() __asm__("FUN_0808ad80");
-int sRecorder_CBDeleteMemo() __asm__("FUN_0808af30");
-int sRecorder_CBGetMemos() __asm__("FUN_0808b6c8");
-int sRecorder_CBGetVersion() __asm__("FUN_0808bdf8");
-
 struct sRecorderCall recorder_calls[12] = {
     { "Recorder_CheckConsistency", "",
         "rec_error:[REC_ERROR_NONE,                                              "

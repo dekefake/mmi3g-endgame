@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int DsrPhase_2616(struct SrecTraining *training) __asm__("FUN_08110278");
-int DsrPhase_2622(struct SrecUtterance *utterance, int rule) __asm__("FUN_08110528");
-void DsrPhase_2625(struct SrecTraining *training, int rule) __asm__("FUN_08110848");
+int GrammarList_CheckF44(struct SrecTraining *training) __asm__("FUN_08110278");
+int Grammar_HasRule(struct SrecUtterance *utterance, int rule) __asm__("FUN_08110528");
+void GrammarList_SetRule(struct SrecTraining *training, int rule) __asm__("FUN_08110848");
 int Srec_054(struct Srec *srec, int rule) __asm__("FUN_080ba434");
 int Srec_TrainUtterance(struct Srec *srec) __asm__("FUN_080b9b24");
-int Training_CheckRule(struct SrecTraining *training, int rule, int f540, int f536, int f532,
+int GrammarList_Select(struct SrecTraining *training, int rule, int f540, int f536, int f532,
                        int first) __asm__("FUN_08110578");
 int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int **results) __asm__("FUN_080ba6e8");
 
@@ -50,7 +50,7 @@ int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int
         if (entry >= 0)
             srec->lex->models->rules[voice] = ~entry;
         if (!error && !srec->f568)
-            srec->f568 = DsrPhase_2616(training);
+            srec->f568 = GrammarList_CheckF44(training);
         srec->results = result;
         training->utterance = utterance;
         i++;
@@ -66,7 +66,7 @@ int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int
                 srec->results = srec->results->next;
                 training->utterance = training->utterance->next;
             }
-            state = DsrPhase_2622(training->utterance, rule);
+            state = Grammar_HasRule(training->utterance, rule);
             if (state != 1)
                 error = Srec_054(srec, rule);
             srec->results = result;
@@ -80,13 +80,13 @@ int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int
     training->utterance = utterance;
     srec->lex->models->f244 = 0;
     if (!error) {
-        first = Training_CheckRule(srec->training, rule, srec->f540, srec->f536, srec->f532, 1);
+        first = GrammarList_Select(srec->training, rule, srec->f540, srec->f536, srec->f532, 1);
         if (first && !srec->f540) {
             first = failed;
             *value = training->utterance->f36;
         }
-        DsrPhase_2625(srec->training, rule);
-        second = Training_CheckRule(srec->training, rule, srec->f540, srec->f536, srec->f532, 0);
+        GrammarList_SetRule(srec->training, rule);
+        second = GrammarList_Select(srec->training, rule, srec->f540, srec->f536, srec->f532, 0);
         if (training->nresults <= 1) {
             if (failed == first)
                 return failed;

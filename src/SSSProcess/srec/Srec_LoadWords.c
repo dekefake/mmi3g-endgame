@@ -13,7 +13,7 @@ int Srec_061(struct Srec *srec, int kind, int rule, int count) __asm__("FUN_080b
 int Srec_CheckAlternatives(struct Srec *srec, int rule, int first, int last) __asm__("FUN_080baf20");
 int Srec_070(struct Srec *srec, int kind, int rule) __asm__("FUN_080bcca8");
 void Srec_071(struct Srec *srec, int rule) __asm__("FUN_080bcdcc");
-void DsrPhase_2619(struct SrecSlot *slot) __asm__("FUN_081103f4");
+void GrammarNames_Free(struct SrecSlot *slot) __asm__("FUN_081103f4");
 void Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054");
 int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace,
                    int word) __asm__("FUN_080bd30c");
@@ -187,7 +187,7 @@ int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int r
         StarRecRules_ReleaseSlots(rules, rule);
         Srec_071(srec, rule);
     } else {
-        DsrPhase_2619(slots + word);
+        GrammarNames_Free(slots + word);
         Srec_SetModel(srec, rule, word);
         Srec_070(srec, 2, rule);
     }

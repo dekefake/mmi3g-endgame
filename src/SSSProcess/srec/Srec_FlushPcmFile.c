@@ -6,8 +6,8 @@ char *StarRec_PAL_strcat(char *to, const char *from);
 int StarRec_PAL_fclose(void *file);
 unsigned int StarRec_PAL_fwrite(const void *data, int size, int count, void *file);
 void internStarRec_PAL_free(void *data);
-void DsrPhase_2550(void **buffer) __asm__("FUN_0810cfac");
-int DsrPhase_2549(void *buffer) __asm__("FUN_0810cf84");
+void DataBuf_Free(void **buffer) __asm__("FUN_0810cfac");
+int DataBuf_GetCount(void *buffer) __asm__("FUN_0810cf84");
 int DataBuf_Read(void *buffer, short *data, int count) __asm__("FUN_0810ced0");
 int DataBuf_Skip(void *buffer, int count) __asm__("FUN_0810cf58");
 int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm) __asm__("FUN_080b35a4");
@@ -23,12 +23,12 @@ int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)
             StarRec_PAL_strcpy(srec + 824, "PCM Buffer overflow for PCM file ");
             StarRec_PAL_strcat(srec + 824, pcm->name);
             StarRec_PAL_fclose(pcm->file);
-            DsrPhase_2550(&pcm->buffer);
+            DataBuf_Free(&pcm->buffer);
             internStarRec_PAL_free(pcm);
             pcm = 0;
             return 21;
         }
-        count = DsrPhase_2549(pcm->buffer);
+        count = DataBuf_GetCount(pcm->buffer);
         if (count > 0) {
             if (DataBuf_Read(pcm->buffer, data, count))
                 return 21;

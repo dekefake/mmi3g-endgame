@@ -2,7 +2,7 @@
 #include "srec.h"
 
 void internStarRec_PAL_free(void *data);
-void DsrPhase_2550(struct SrecPcm **pcm) __asm__("FUN_0810cfac");
+void DataBuf_Free(struct SrecPcm **pcm) __asm__("FUN_0810cfac");
 int Srec_003(struct Srec *srec, const char *name, int *file) __asm__("FUN_080b33a8");
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
 void Row_FreeAll(void **rows) __asm__("FUN_0810eeb4");
@@ -27,7 +27,7 @@ void Srec_Free(struct Srec **handle)
     internStarRec_PAL_free(session->delayBuffer);
     session->delayBuffer = 0;
     session->delayed = 0;
-    DsrPhase_2550(&session->pcm);
+    DataBuf_Free(&session->pcm);
     Srec_003(srec, "", &srec->files[0]);
     Srec_003(srec, "", &srec->files[1]);
     Srec_003(srec, "", &srec->f716);

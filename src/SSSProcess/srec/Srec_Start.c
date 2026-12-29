@@ -13,7 +13,7 @@ void TtsTab_SetF52(struct Segmenter *search, int value) __asm__("FUN_080b26d8");
 void TtsTab_1595(struct Segmenter *search, int value) __asm__("FUN_080b26e8");
 void TtsTab_1596(struct Segmenter *search, int value) __asm__("FUN_080b26fc");
 void TtsTab_SetF48(struct Segmenter *search, int value) __asm__("FUN_080b26c8");
-int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
+int DataBuf_GetCount(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
 int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
 void Row_FreeAll(void **rows) __asm__("FUN_0810eeb4");
 void *Row_Create(int count, int first, int size, void *rows) __asm__("FUN_0810ee48");
@@ -22,11 +22,11 @@ void *Block_Free(void **blocks) __asm__("FUN_0810ef78");
 void *Block_Create(int count, int first, int size, void *blocks) __asm__("FUN_0810efc0");
 void Triples_FreeAll(void **triples) __asm__("FUN_0810f264");
 void *Triples_Create(int count, int first, void *triples) __asm__("FUN_0810f1e4");
-int DsrPhase_GetF8(struct SrecTransform *transform) __asm__("FUN_0810d93c");
-int DsrPhase_2518(struct SrecPhase *phase) __asm__("FUN_0810b4ae");
-int DsrPhase_2558(struct SrecTransform *transform) __asm__("FUN_0810d674");
+int MeanBlock_GetF8(struct SrecTransform *transform) __asm__("FUN_0810d93c");
+int PartModel_ResetIds(struct SrecPhase *phase) __asm__("FUN_0810b4ae");
+int MeanBlock_Reset(struct SrecTransform *transform) __asm__("FUN_0810d674");
 void GrammarList_Free(struct SrecTraining **training) __asm__("FUN_081102a8");
-struct SrecTraining *DsrPhase_2611(int count) __asm__("FUN_081100b4");
+struct SrecTraining *GrammarList_Create(int count) __asm__("FUN_081100b4");
 int Grammar_Add(struct SrecTraining *training, int frames) __asm__("FUN_081100f8");
 int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576) __asm__("FUN_080c535c");
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
@@ -81,7 +81,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
         internStarRec_PAL_free(srec->samples);
         srec->samples = 0;
     }
-    DataBuf_Skip(session->pcm, DsrPhase_2549(session->pcm));
+    DataBuf_Skip(session->pcm, DataBuf_GetCount(session->pcm));
     srec->f568 = 0;
     srec->f1196 = f1196;
     if (srec->f672 == 0)
@@ -103,7 +103,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
         srec->f620 |= srec->f632 & 176;
     if (!error && (srec->f620 & 16)) {
         Row_FreeAll(&srec->rows);
-        srec->rows = Row_Create(nframes, 0, DsrPhase_GetF8(srec->transform), srec->rows);
+        srec->rows = Row_Create(nframes, 0, MeanBlock_GetF8(srec->transform), srec->rows);
         if (!srec->rows)
             error = 16;
     }
@@ -142,9 +142,9 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
         srec->level = level;
     }
     if (!error)
-        error = DsrPhase_2518(srec->phase);
+        error = PartModel_ResetIds(srec->phase);
     if (!error)
-        error = DsrPhase_2558(srec->transform);
+        error = MeanBlock_Reset(srec->transform);
     if (error)
         return error;
     if (srec->nstates != phon->nstates || srec->nframes != phon->nframes || srec->f1168 != phon->f4576) {
@@ -170,7 +170,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     }
     if (training) {
         if (!srec->training) {
-            srec->training = DsrPhase_2611(phon->lexicon->nrules);
+            srec->training = GrammarList_Create(phon->lexicon->nrules);
             if (!srec->training)
                 return 16;
             srec->f564 = 0;

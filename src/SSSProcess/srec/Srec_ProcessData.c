@@ -3,7 +3,7 @@
 
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
+int DataBuf_GetCount(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
 int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
 int DataBuf_Write(struct SrecPcm *pcm, const short *samples, int count) __asm__("FUN_0810ce2e");
 void Srec_004(int f716, const short *samples, int count) __asm__("FUN_080b3560");
@@ -24,7 +24,7 @@ int Srec_ProcessData(struct Srec *srec, int last)
         int count = srec->frameSize;
 
         if (srec->f628) {
-            int room = session->pcm->size - DsrPhase_2549(session->pcm);
+            int room = session->pcm->size - DataBuf_GetCount(session->pcm);
             int written;
 
             if (room < count)

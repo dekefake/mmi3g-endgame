@@ -3,8 +3,6 @@
 
 int SaipEventLists_RemoveElem(struct SaipEventLists *lists, struct GCFStruct *gcf) __asm__("FUN_0809b368");
 
-int SAIP_AddEvent(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_080989a4");
-
 int SAIP_AddEvent(struct Saip *saip, struct GCFStruct *gcf)
 {
     int ret = 5;
@@ -19,8 +17,6 @@ int SAIP_AddEvent(struct Saip *saip, struct GCFStruct *gcf)
     }
     return ret;
 }
-
-int SAIP_RemoveEvent(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_080989f0");
 
 int SAIP_RemoveEvent(struct Saip *saip, struct GCFStruct *gcf)
 {

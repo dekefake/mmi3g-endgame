@@ -1,49 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct RuleSymbols {
-    int id;
-    unsigned int count;
-    unsigned int symbols[1];
-};
-
-struct RuleEntry {
-    unsigned int *symbol;
-    struct RuleSymbols *rule;
-    int key;
-    int f12[2];
-    int weight;
-    struct RuleEntry *left;
-    struct RuleEntry *right;
-    int score;
-};
-
 int chartRule_once = 0;
 
-void Chart_Insert(struct Chart *chart, int rest, struct RuleEntry *entry, int from, int to) __asm__("FUN_081131f8");
-void Chart_AddRule(struct Chart *chart, int from, int to, struct RuleSymbols *rule, unsigned int *symbol,
-                   struct RuleEntry *left, struct RuleEntry *right, int score) __asm__("FUN_0810f2d4");
-
-void Chart_AddRule(struct Chart *chart, int from, int to, struct RuleSymbols *rule, unsigned int *symbol,
-                   struct RuleEntry *left, struct RuleEntry *right, int score)
+void Chart_AddRule(struct Chart *chart, int from, int to, struct ChartRule *rule, unsigned int *symbol,
+                   struct ChartEntry *left, struct ChartEntry *right, int score)
 {
     char text[32];
-    struct RuleEntry *entry;
+    struct ChartEntry *entry;
     int leftWeight;
     int rest;
 
     if (symbol != 0) {
-        while ((unsigned int)(symbol - &rule->count) <= rule->count && ((*symbol >> 22) & 1) != 0)
+        while ((unsigned int)(symbol - (unsigned int *)&rule->count) <= rule->count && ((*symbol >> 22) & 1) != 0)
             symbol++;
         if (symbol != 0) {
-            if ((unsigned int)(symbol - &rule->count) > rule->count)
+            if ((unsigned int)(symbol - (unsigned int *)&rule->count) > rule->count)
                 symbol = 0;
         }
     }
-    if (Chart_Find(chart, from, to, (int)rule, (int *)symbol, (int)left, (int)right) != 0)
+    if (Chart_Find(chart, from, to, rule, symbol, left, right) != 0)
         return;
     do {
-        entry = (struct RuleEntry *)Chart_AddEntry(chart, from, to);
+        entry = Chart_AddEntry(chart, from, to);
         if (chart->error != 0)
             return;
     } while (chartRule_once);
@@ -60,5 +39,5 @@ void Chart_AddRule(struct Chart *chart, int from, int to, struct RuleSymbols *ru
         rest = entry->left->score;
     if (entry->right != 0)
         rest += entry->right->score;
-    Chart_Insert(chart, Chart_GetRest(chart, from, to, rest), entry, from, to);
+    Agenda_Push(chart, Chart_GetRest(chart, from, to, rest), entry, from, to);
 }

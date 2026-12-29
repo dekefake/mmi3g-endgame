@@ -1,27 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
-
-struct ScoreInfo {
-    int count;
-    int f4;
-    int width;
-    int f12[17];
-    int nvalues;
-    int f84;
-    int hasValues;
-};
-
-struct ScoreBlock {
-    struct ScoreInfo *info;
-    int *sums;
-    int *scores;
-    int *values;
-    int *old;
-    int f20[7];
-};
+#include "scoreblock.h"
 
 int ScoreBlock_Reset(struct ScoreBlock *block, const int *values) __asm__("FUN_0810b530");
-struct ScoreBlock *ScoreBlock_Create(struct ScoreInfo *info, const int *values) __asm__("FUN_0810b858");
 
 struct ScoreBlock *ScoreBlock_Create(struct ScoreInfo *info, const int *values)
 {
