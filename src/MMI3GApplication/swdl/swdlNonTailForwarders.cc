@@ -10,16 +10,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0866d93c");
 };
 
-class CSwdlNosibBase_2 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_086bcd8c");
-};
-
-class CSwdlNosibForwarder_2 : public CSwdlNosibBase_2 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_086bcdf4");
-};
-
 class CSwdlNosibBase_4 {
 public:
     void call(int b, int c, int d) __asm__("FUN_086ef2c8");
@@ -42,11 +32,6 @@ public:
 void CSwdlNosibForwarder::forward(int b, int c, int d)
 {
     CSwdlNosibBase::call(b, c, d);
-}
-
-void CSwdlNosibForwarder_2::forward(int b, int c, int d)
-{
-    CSwdlNosibBase_2::call(b, c, d);
 }
 
 void CSwdlNosibForwarder_4::forward(int b, int c, int d)

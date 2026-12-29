@@ -20,16 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08082d10");
 };
 
-class CHBProxySubscriptionCopy {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_080934d0");
-};
-
-class CHbNosibForwarder_3 : public CHBProxySubscriptionCopy {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_080934f8");
-};
-
 class CHbNosibBase_3 {
 public:
     void call(int b, int c, int d) __asm__("FUN_081c47a0");
@@ -65,12 +55,12 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_086ec494");
 };
 
-class CHbNosibBase_4 {
+class CSPHSwdlLoggingClientBaseBase {
 public:
     void call(int b, int c, int d) __asm__("FUN_08070064");
 };
 
-class CSPHSwdlLoggingClientBase : public CHbNosibBase_4 {
+class CSPHSwdlLoggingClientBase : public CSPHSwdlLoggingClientBaseBase {
 public:
     void forward(int b, int c, int d) __asm__("FUN_08722c10");
 };
@@ -105,7 +95,7 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_088dec98");
 };
 
-class UPD_ID_informationRipEvent : public CHbNosibBase_4 {
+class UPD_ID_informationRipEvent : public CSPHSwdlLoggingClientBaseBase {
 public:
     void forward(int b, int c, int d) __asm__("FUN_089bd7d4");
 };
@@ -127,11 +117,6 @@ void CHbNosibForwarder::forward(int b, int c, int d)
 void CHbNosibForwarder_2::forward(int b, int c, int d)
 {
     CHbNosibBase_2::call(b, c, d);
-}
-
-void CHbNosibForwarder_3::forward(int b, int c, int d)
-{
-    CHBProxySubscriptionCopy::destroy(b, c, d);
 }
 
 void CHbNosibForwarder_4::forward(int b, int c, int d)
@@ -156,7 +141,7 @@ void CHbNosibForwarder_9::forward(int b, int c, int d)
 
 void CSPHSwdlLoggingClientBase::forward(int b, int c, int d)
 {
-    CHbNosibBase_4::call(b, c, d);
+    CSPHSwdlLoggingClientBaseBase::call(b, c, d);
 }
 
 void CHbNosibForwarder_10::forward(int b, int c, int d)
@@ -176,7 +161,7 @@ void CHbNosibForwarder_12::forward(int b, int c, int d)
 
 void UPD_ID_informationRipEvent::forward(int b, int c, int d)
 {
-    CHbNosibBase_4::call(b, c, d);
+    CSPHSwdlLoggingClientBaseBase::call(b, c, d);
 }
 
 void CHbNosibForwarder_16::forward(int b, int c, int d)

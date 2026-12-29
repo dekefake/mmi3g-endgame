@@ -59,15 +59,6 @@ public:
     void noop() __asm__("FUN_08110c76");
 };
 
-class SMapviewerData_4 {
-public:
-    SMapviewerData_4 *self() __asm__("FUN_0811e52c");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class CGMapCompassZoom {
 public:
     void set28(int value) __asm__("FUN_08121c18");
@@ -712,11 +703,6 @@ CGMapViewInfo *CGMapViewInfo::self()
 
 void CGMapPoiInfo::noop()
 {
-}
-
-SMapviewerData_4 *SMapviewerData_4::self()
-{
-    return this;
 }
 
 void CGMapCompassZoom::set28(int value)

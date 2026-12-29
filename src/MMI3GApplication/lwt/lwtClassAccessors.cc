@@ -117,11 +117,6 @@ private:
     int m_12;
 };
 
-class SLwtData_6 {
-public:
-    SLwtData_6 *self() __asm__("FUN_08f1aa40");
-};
-
 class SLwtAttribute {
 public:
     int get4456() const __asm__("FUN_08f1aa70");
@@ -416,11 +411,6 @@ int CLwtSDSGetListInfo::get4() const
 void *CLwtSDSGetListInfo::addr12()
 {
     return &m_12;
-}
-
-SLwtData_6 *SLwtData_6::self()
-{
-    return this;
 }
 
 int SLwtAttribute::get4456() const

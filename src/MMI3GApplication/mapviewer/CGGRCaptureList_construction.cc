@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN15CGGRCaptureListC1Ev=0x092a4910 _ZN16CMapviewerWrap_5C1Ev=0x092a48f8 _ZN17CAreaStyleContextC2Ev=0x0926b6d0 _ZN18CGMapStyleDatabaseC2Ev=0x08d12918 _ZN29CMapPlacedTargetEventReceiverC2Ev=0x092a357c _ZN30CMapPlacedTargetEventReceiver2C2Ev=0x092a35a0 _ZN30CMapPlacedTargetEventReceiver3C2Ev=0x092a35c4 _ZN5SDataC1Ev=0x092a34b4 _ZN8CHBMutexC1Ev=0x08081b74 _ZTV15CGGRCaptureList=0x09a01394 */
+/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN15CGGRCaptureListC1Ev=0x092a4910 _ZN23CGGRCaptureListMember72C1Ev=0x092a48f8 _ZN17CAreaStyleContextC2Ev=0x0926b6d0 _ZN18CGMapStyleDatabaseC2Ev=0x08d12918 _ZN29CMapPlacedTargetEventReceiverC2Ev=0x092a357c _ZN30CMapPlacedTargetEventReceiver2C2Ev=0x092a35a0 _ZN30CMapPlacedTargetEventReceiver3C2Ev=0x092a35c4 _ZN5SDataC1Ev=0x092a34b4 _ZN8CHBMutexC1Ev=0x08081b74 _ZTV15CGGRCaptureList=0x09a01394 */
 #pragma interface
 
 class CGMapStyleDatabase {
@@ -62,10 +62,10 @@ public:
     char m_unused4[12];
 };
 
-class CMapviewerWrap_5 {
+class CGGRCaptureListMember72 {
 public:
-    CMapviewerWrap_5();
-    ~CMapviewerWrap_5();
+    CGGRCaptureListMember72();
+    ~CGGRCaptureListMember72();
 
     char m_data0[52];
 };
@@ -98,7 +98,7 @@ class CGGRCaptureList : public CGMapStyleDatabase, public CAreaStyleContext, pub
 public:
     CGGRCaptureList();
 
-    CMapviewerWrap_5 m_72;
+    CGGRCaptureListMember72 m_72;
     SData m_124;
     CBthsIntList m_160;
     CBthsIntList m_176;

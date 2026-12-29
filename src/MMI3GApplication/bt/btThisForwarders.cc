@@ -20,15 +20,6 @@ public:
     CFieldB &forward(const CFieldB &other) __asm__("FUN_087367ac");
 };
 
-class CUssdMessage {
-public:
-    CUssdMessage &operator=(const CUssdMessage &other) __asm__("FUN_08f7c156");
-};
-
-class CBtForwarder_9 : public CUssdMessage {
-public:
-    CUssdMessage &forward(const CUssdMessage &other) __asm__("FUN_08f7c190");
-};
 int CBtForwarder::forward(int b, int c, int d)
 {
     return CBtBase::call(b, c, d);
@@ -37,9 +28,4 @@ int CBtForwarder::forward(int b, int c, int d)
 CFieldB &CBtForwarder_2::forward(const CFieldB &other)
 {
     return CFieldB::operator=(other);
-}
-
-CUssdMessage &CBtForwarder_9::forward(const CUssdMessage &other)
-{
-    return CUssdMessage::operator=(other);
 }

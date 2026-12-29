@@ -40,15 +40,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0911c5d8");
 };
 
-class SMSStubValueA {
-public:
-    SMSStubValueA &operator=(const SMSStubValueA &other) __asm__("FUN_091a5ea8");
-};
-
-class CSaForwarder_9 : public SMSStubValueA {
-public:
-    SMSStubValueA &forward(const SMSStubValueA &other) __asm__("FUN_091a5ec8");
-};
 int CSaForwarder::forward(int b, int c, int d)
 {
     return CSaBase::call(b, c, d);
@@ -67,9 +58,4 @@ int CSaForwarder_7::forward(int b, int c, int d)
 int CSaForwarder_8::forward(int b, int c, int d)
 {
     return X0906abd4::construct(b, c, d);
-}
-
-SMSStubValueA &CSaForwarder_9::forward(const SMSStubValueA &other)
-{
-    return SMSStubValueA::operator=(other);
 }

@@ -5,8 +5,6 @@ class CMostProperty;
 
 struct CSyncSourceEntry;
 
-class CMostFunctionEntry;
-
 class CMostBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080668dc");
@@ -15,16 +13,6 @@ public:
 class CMostForwarder : public CMostBase {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08066914");
-};
-
-class CMostFunctionMap {
-public:
-    const CMostFunctionEntry &at(int index) const __asm__("FUN_0808ee14");
-};
-
-class CMostForwarder_2 : public CMostFunctionMap {
-public:
-    const CMostFunctionEntry &forward(int index) __asm__("FUN_0808ee64");
 };
 
 class CMostBase_4 {
@@ -120,11 +108,6 @@ public:
 int CMostForwarder::forward(int b, int c, int d)
 {
     return CMostBase::call(b, c, d);
-}
-
-const CMostFunctionEntry &CMostForwarder_2::forward(int index)
-{
-    return at(index);
 }
 
 int CMostForwarder_4::forward(int b, int c, int d)

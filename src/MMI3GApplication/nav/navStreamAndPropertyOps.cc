@@ -48,88 +48,6 @@ private:
     int m_field;
 };
 
-class CNavStreamable_3 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856d8fc");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_4 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856d920");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_5 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856da04");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_6 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856da28");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_7 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856db0c");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_8 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856db30");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_9 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856dc14");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-class CNavStreamable_10 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856dc38");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-void *streamOpNav_3(void *stream, void *field, int c, int d) __asm__("FUN_0805ed94");
-class CNavStreamable_11 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856dd14");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
-void *streamOpNav_4(void *stream, void *field, int c, int d) __asm__("FUN_0805edb2");
-class CNavStreamable_12 {
-public:
-    void *transfer(void *stream, int c, int d) __asm__("FUN_0856dd38");
-private:
-    int m_pad[6];
-    int m_field;
-};
-
 struct SNavStringPair {
     SNavStringPair &operator=(const SNavStringPair &other) __asm__("FUN_08db3a2c");
     CHBString m_text;
@@ -194,21 +112,6 @@ public:
 private:
     int m_pad[35];
     CNavParam_13 m_param;
-};
-
-class CTurnList {
-public:
-    CTurnList &operator=(const CTurnList &other) __asm__("FUN_081cfe5c");
-    int m_0;
-};
-
-class CNavProperty_17 {
-public:
-    int notify(int id) __asm__("FUN_08e512dc");
-    int update(const CTurnList &value) __asm__("FUN_08e51a64");
-private:
-    int m_pad[96];
-    CTurnList m_param;
 };
 
 class CNavParam_19 {
@@ -398,66 +301,6 @@ void *CNavStreamable_2::transfer(void *stream, int c, int d)
     return stream;
 }
 
-void *CNavStreamable_3::transfer(void *stream, int c, int d)
-{
-    streamOpNav(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_4::transfer(void *stream, int c, int d)
-{
-    streamOpNav_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_5::transfer(void *stream, int c, int d)
-{
-    streamOpNav(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_6::transfer(void *stream, int c, int d)
-{
-    streamOpNav_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_7::transfer(void *stream, int c, int d)
-{
-    streamOpNav(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_8::transfer(void *stream, int c, int d)
-{
-    streamOpNav_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_9::transfer(void *stream, int c, int d)
-{
-    streamOpNav(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_10::transfer(void *stream, int c, int d)
-{
-    streamOpNav_2(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_11::transfer(void *stream, int c, int d)
-{
-    streamOpNav_3(stream, &m_field, c, d);
-    return stream;
-}
-
-void *CNavStreamable_12::transfer(void *stream, int c, int d)
-{
-    streamOpNav_4(stream, &m_field, c, d);
-    return stream;
-}
-
 SNavStringPair &SNavStringPair::operator=(const SNavStringPair &other)
 {
     m_text = other.m_text;
@@ -487,12 +330,6 @@ int CNavProperty_13::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741822);
-}
-
-int CNavProperty_17::update(const CTurnList &value)
-{
-    m_param = value;
-    return notify(-1073741808);
 }
 
 int CNavProperty_19::update(int b, int c, int d)

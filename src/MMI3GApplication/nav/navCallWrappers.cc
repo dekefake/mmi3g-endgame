@@ -75,72 +75,12 @@ public:
 };
 
 int applyCNavService_76(int stream, CNavService_76 *obj, int c, int d) __asm__("FUN_0856df64");
-class CNavService_77 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856d8fc");
-};
-
-int applyCNavService_77(int stream, CNavService_77 *obj, int c, int d) __asm__("FUN_0856dfb0");
-class CNavService_78 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856da04");
-};
-
-int applyCNavService_78(int stream, CNavService_78 *obj, int c, int d) __asm__("FUN_0856dffc");
-class CNavService_79 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856db0c");
-};
-
-int applyCNavService_79(int stream, CNavService_79 *obj, int c, int d) __asm__("FUN_0856e048");
-class CNavService_80 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856dc14");
-};
-
-int applyCNavService_80(int stream, CNavService_80 *obj, int c, int d) __asm__("FUN_0856e094");
-class CNavService_81 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856dd14");
-};
-
-int applyCNavService_81(int stream, CNavService_81 *obj, int c, int d) __asm__("FUN_0856e0e0");
 class CNavService_82 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0856d818");
 };
 
 int applyCNavService_82(int stream, CNavService_82 *obj, int c, int d) __asm__("FUN_0856e4e8");
-class CNavService_83 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856d920");
-};
-
-int applyCNavService_83(int stream, CNavService_83 *obj, int c, int d) __asm__("FUN_0856e504");
-class CNavService_84 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856da28");
-};
-
-int applyCNavService_84(int stream, CNavService_84 *obj, int c, int d) __asm__("FUN_0856e520");
-class CNavService_85 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856db30");
-};
-
-int applyCNavService_85(int stream, CNavService_85 *obj, int c, int d) __asm__("FUN_0856e53c");
-class CNavService_86 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856dc38");
-};
-
-int applyCNavService_86(int stream, CNavService_86 *obj, int c, int d) __asm__("FUN_0856e558");
-class CNavService_87 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0856dd38");
-};
-
-int applyCNavService_87(int stream, CNavService_87 *obj, int c, int d) __asm__("FUN_0856e574");
 class CNavService_89 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e45974");
@@ -308,57 +248,7 @@ int applyCNavService_76(int stream, CNavService_76 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int applyCNavService_77(int stream, CNavService_77 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_78(int stream, CNavService_78 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_79(int stream, CNavService_79 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_80(int stream, CNavService_80 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_81(int stream, CNavService_81 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
 int applyCNavService_82(int stream, CNavService_82 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_83(int stream, CNavService_83 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_84(int stream, CNavService_84 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_85(int stream, CNavService_85 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_86(int stream, CNavService_86 *obj, int c, int d)
-{
-    return obj->invoke(stream, c, d);
-}
-
-int applyCNavService_87(int stream, CNavService_87 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
 }

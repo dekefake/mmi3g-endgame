@@ -845,11 +845,6 @@ public:
     void noop() __asm__("FUN_08965874");
 };
 
-class SHbData_15 {
-public:
-    SHbData_15 *self() __asm__("FUN_0896e574");
-};
-
 class R089a0224 {
 public:
     void noop() __asm__("FUN_08980ecc");
@@ -1184,15 +1179,6 @@ public:
 class SHbData_27 {
 public:
     int value() const __asm__("FUN_09373740");
-};
-
-class SHbData_28 {
-public:
-    SHbData_28 *self() __asm__("FUN_093a5ed0");
-
-private:
-    int m_pad0[4];
-    int m_16;
 };
 
 class C093a652c {
@@ -1909,11 +1895,6 @@ void C08965884::noop()
 {
 }
 
-SHbData_15 *SHbData_15::self()
-{
-    return this;
-}
-
 void R089a0224::noop()
 {
 }
@@ -2202,11 +2183,6 @@ int SHbData_25::value() const
 int SHbData_27::value() const
 {
     return 0;
-}
-
-SHbData_28 *SHbData_28::self()
-{
-    return this;
 }
 
 void C093a652c::noop()

@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CAudioForwarder_7C1Ev=0x090ad5dc _ZN29CSPHCarKombiSARequestMember24C1Ev=0x090ad5f0 _ZN29CSPHCarKombiSARequestMember28C1Ev=0x090ad604 _ZN29CSPHCarKombiSARequestMember40C1Ev=0x090ad618 _ZN18CAudioForwarder_11C1Ev=0x090ad62c _ZN30CSPHCarKombiSARequestMember152C1Ev=0x090ad640 _ZN20SAudioStringHolder13C1Ev=0x090ad654 _ZN21CSPHCarKombiSARequestC1Ev=0x090ad66c */
+/* asmtree-syms: _ZN28CSPHCarKombiSARequestMember8C1Ev=0x090ad5dc _ZN29CSPHCarKombiSARequestMember24C1Ev=0x090ad5f0 _ZN29CSPHCarKombiSARequestMember28C1Ev=0x090ad604 _ZN29CSPHCarKombiSARequestMember40C1Ev=0x090ad618 _ZN30CSPHCarKombiSARequestMember104C1Ev=0x090ad62c _ZN30CSPHCarKombiSARequestMember152C1Ev=0x090ad640 _ZN20SAudioStringHolder13C1Ev=0x090ad654 _ZN21CSPHCarKombiSARequestC1Ev=0x090ad66c */
 
-class CAudioForwarder_7 {
+class CSPHCarKombiSARequestMember8 {
 public:
-    CAudioForwarder_7();
-    ~CAudioForwarder_7();
+    CSPHCarKombiSARequestMember8();
+    ~CSPHCarKombiSARequestMember8();
 
     char m_data0[16];
 };
@@ -33,10 +33,10 @@ public:
     char m_data0[64];
 };
 
-class CAudioForwarder_11 {
+class CSPHCarKombiSARequestMember104 {
 public:
-    CAudioForwarder_11();
-    ~CAudioForwarder_11();
+    CSPHCarKombiSARequestMember104();
+    ~CSPHCarKombiSARequestMember104();
 
     char m_data0[48];
 };
@@ -62,11 +62,11 @@ public:
     CSPHCarKombiSARequest();
 
     char m_unused0[8];
-    CAudioForwarder_7 m_8;
+    CSPHCarKombiSARequestMember8 m_8;
     CSPHCarKombiSARequestMember24 m_24;
     CSPHCarKombiSARequestMember28 m_28;
     CSPHCarKombiSARequestMember40 m_40;
-    CAudioForwarder_11 m_104;
+    CSPHCarKombiSARequestMember104 m_104;
     CSPHCarKombiSARequestMember152 m_152;
     SAudioStringHolder13 m_204;
 };

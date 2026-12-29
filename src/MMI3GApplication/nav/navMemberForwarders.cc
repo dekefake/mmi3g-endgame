@@ -1,8 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CHRISegmentId;
-class CDestinationListMsg;
-
 class CNodeListMsg;
 
 class CNavTarget {
@@ -49,22 +46,6 @@ public:
 private:
     int m_pad[36377];
     CHRITrailSet m_target;
-};
-
-class CHRIGuidedTourSet {
-public:
-    void destinations(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_08215154");
-
-    char m_0;
-};
-
-class CNavForwarder_7 {
-public:
-    void invoke(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_082184dc");
-
-private:
-    int m_pad[36697];
-    CHRIGuidedTourSet m_target;
 };
 
 class CWaySigns {
@@ -186,11 +167,6 @@ int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
 void CNavForwarder_5::invoke(int selection, CNodeListMsg *message)
 {
     m_target.collect(selection, message);
-}
-
-void CNavForwarder_7::invoke(const CHRISegmentId &id, int selection, CDestinationListMsg *message)
-{
-    m_target.destinations(id, selection, message);
 }
 
 void CNavForwarder_9::invoke(int x, int y, int z)
