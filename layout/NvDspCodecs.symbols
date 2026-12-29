@@ -1467,6 +1467,8 @@
 809aa778 mp3enc_alg_control
 809aa780 mp3enc_alg_activate
 809aeb00 fn_809aeb00
+809aecc0 ac3_get_bits
+809aed64 ac3_get_high_bits
 809aee00 fn_809aee00
 809b8300 divx3_mc_copy
 809b83e0 divx3_mc_half_v
@@ -1514,6 +1516,8 @@
 809c89a0 divx3_get_bit
 809c89dc divx3_get_bits
 809c8a30 divx3_show_bits
+809d0560 ac3_parse_bsi
+809d0d9c ac3_read_bsi
 809d2500 h264mp_read_exp_golomb
 809d25a0 h264mp_deblock_params
 809d2a60 h264mp_luma_dc_dequant
@@ -1537,6 +1541,8 @@
 809d8d80 var_809d8d80
 809d8e50 audio_port_is_video
 809d8e58 wmv_dma_channels
+809d94a4 ac3_delta_bit_alloc
+809d9940 ac3_align_channels
 809d9f80 ac3_check_crc
 809da1e0 ac3_dialnorm_gain
 809da3c0 ac3_scale_mantissas

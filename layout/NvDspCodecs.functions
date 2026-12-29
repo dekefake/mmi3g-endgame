@@ -519,11 +519,16 @@
 809c31f8 d0 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_codec_process 4.32 -o2 -ml3
 809c32e0 480 src/NvDspCodecs/ac3/ac3_clear_overlap.c .text 4.32 -o2 -ml3
 809c3760 a4 src/NvDspCodecs/ac3/ac3_state_reset.c .text 4.32 -o2 -ml3 -ms2
+809d0560 83c src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_parse_bsi 4.32 -o2 -ml3
+809d0d9c 2c4 src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_read_bsi 4.32 -o2 -ml3
+809d7e40 420 src/NvDspCodecs/ac3/ac3_parse_header.c .gap=_ac3_parse_header 4.32 -o2 -ml3 -ms2
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
+809d94a4 11c src/NvDspCodecs/ac3/ac3_delta_bit_alloc.c .gap=_ac3_delta_bit_alloc 4.32 -o2 -ml3
 809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
+809d9940 340 src/NvDspCodecs/ac3/ac3_align_channels.c .gap=_ac3_align_channels 4.32 -o2 -ml3
 809d9f80 260 src/NvDspCodecs/ac3/ac3_check_crc.c .text 4.32 -o2 -ml3
 809da1e0 1e0 src/NvDspCodecs/ac3/ac3_dialnorm_gain.c .text 4.32 -o2 -ml3
 809da3c0 120 src/NvDspCodecs/ac3/ac3_scale_mantissas.c .text 4.32 -o2 -ml3

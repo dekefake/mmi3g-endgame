@@ -10,7 +10,7 @@ Ac3Message ac3_check_crc(Ac3Message message, Ac3State *state)
     short crc = message.status;
     short length = frame->length;
     const short *table = tables->table.crc16_table;
-    short words = tables->table.frame_size[state->fscod * 38 + state->frmsizecod];
+    short words = tables->table.frame_size[state->sync.fscod * 38 + state->sync.frmsizecod];
 
     if (state->byte_swapped == 1) {
         state->byte_swapped = 0;

@@ -26,7 +26,7 @@ extern const short ac3_hearing_threshold[];
 extern const unsigned char ac3_bap_table[];
 extern const short ac3_band_ends[];
 extern const short ac3_cpl_start_band[];
-extern const char ac3_high_bit_masks[];
+extern const unsigned short ac3_high_bit_masks[];
 extern const short var_808582b0[];
 extern const signed char ac3_dialnorm_exp[];
 extern const short ac3_frame_size[];

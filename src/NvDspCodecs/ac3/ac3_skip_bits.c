@@ -1,6 +1,6 @@
 #include "ac3_bitstream.h"
 
-int ac3_skip_bits(int count, Ac3Bitstream *stream)
+int ac3_skip_bits(short count, Ac3Bitstream *stream)
 {
     short words;
 

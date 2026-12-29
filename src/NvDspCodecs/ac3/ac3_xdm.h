@@ -52,7 +52,7 @@ typedef struct {
     const unsigned char *bap_table;
     const short *band_ends;
     const short *cpl_start_band;
-    const void *high_bit_masks;
+    const unsigned short *high_bit_masks;
     const short *unknown_82;
     const signed char *dialnorm_exp;
     const short *frame_size;
@@ -152,37 +152,157 @@ typedef struct {
 } Ac3CouplingCoordinates;
 
 typedef struct {
-    short unknown_0[3];
+    short unknown_0;
+    short unknown_2[2];
     short unknown_6;
     short unknown_8;
-    short unknown_a[20];
+    short karaoke;
+    short unknown_c[12];
+    short unknown_24;
+    short unknown_26[6];
     short dialnorm[6];
 } Ac3BlockState;
 
 typedef struct {
-    short unknown_0[3];
+    short downmix;
+    short unknown_2[2];
     short unknown_6;
     short unknown_8;
     short unknown_a[26];
     short unknown_3e;
-    short unknown_40[4];
+    short unknown_40;
+    short preferred_downmix;
+    short unknown_44[2];
     short unknown_48;
 } Ac3OutputMode;
 
 typedef struct {
-    short unknown_0;
-    short unknown_2;
+    short syncword;
+    short crc1;
     short fscod;
     short frmsizecod;
-    char unknown_8[1736];
+} Ac3SyncInfo;
+
+typedef struct {
+    short bsid;
+    short bsmod;
+    short acmod;
+    short cmixlev;
+    short surmixlev;
+    short dsurmod;
+    short lfeon;
+    short dialnorm;
+    short compre;
+    short compr;
+    short langcode;
+    short langcod;
+    short audprodie;
+    short mixlevel;
+    short roomtyp;
+    short dialnorm2;
+    short compr2e;
+    short compr2;
+    short langcod2e;
+    short langcod2;
+    short audprodi2e;
+    short mixlevel2;
+    short roomtyp2;
+    short copyrightb;
+    short origbs;
+    short timecod1e;
+    short timecod1;
+    short timecod2e;
+    short timecod2;
+    short addbsie;
+    short addbsil;
+    short nfchans;
+    short nchans;
+} Ac3Bsi;
+
+typedef struct {
+    short xbsi1e;
+    short dmixmod;
+    short ltrtcmixlev;
+    short ltrtsurmixlev;
+    short lorocmixlev;
+    short lorosurmixlev;
+    short xbsi2e;
+    short dsurexmod;
+    short dheadphonmod;
+    short adconvtyp;
+    short xbsi2;
+    short encinfo;
+    short xbsi1_valid;
+    short dsurexmod_valid;
+    short dheadphonmod_valid;
+} Ac3ExtendedBsi;
+
+typedef struct {
+    const short *start;
+    const short *next;
+    short bit;
+    short word;
+    short unknown_c;
+    short unknown_e;
+} Ac3Bitstream;
+
+typedef struct {
+    short size;
+    short format;
+    short frame_size;
+    short five_eighths_frame_size;
+    short mode;
+    short dialnorm;
+    short langcod;
+    short production;
+    short extension1;
+    short extension2;
+} Ac3Header;
+
+typedef struct {
+    short unknown_0;
+    short unknown_2;
+    short unknown_4;
+    short unknown_6;
+    short unknown_8[16];
+    short unknown_28;
+} Ac3DeltaState;
+
+typedef struct {
+    short unknown_0;
+    char unknown_2[48];
+    short unknown_32;
+    int unknown_34;
+    int unknown_38;
+} Ac3Counters;
+
+typedef struct {
+    Ac3SyncInfo sync;
+    Ac3Bsi bsi;
+    Ac3ExtendedBsi xbsi;
+    char unknown_68[22];
+    short unknown_7e;
+    short unknown_80;
+    short unknown_82;
+    char unknown_84[636];
+    Ac3DeltaState unknown_300;
+    char unknown_32a[358];
+    Ac3Counters unknown_490;
+    char unknown_4cc[244];
+    Ac3Bitstream bitstream;
+    char unknown_5d0[256];
     Ac3BlockState block;
     char unknown_70e[114];
     Ac3OutputMode output;
-    char unknown_7ca[3178];
+    char unknown_7ca[3090];
+    const short *input;
+    short input_bit;
+    char unknown_13e2[62];
+    Ac3Header header;
     Ac3Stream stream;
     int unknown_1438[770];
     void *coefficients;
-    int unknown_2044;
+    short error;
     Ac3Tables *tables;
     int byte_swapped;
 } Ac3State;
