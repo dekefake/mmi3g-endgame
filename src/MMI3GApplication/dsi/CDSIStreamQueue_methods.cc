@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CDSIDeviceFuncsC1Ev=0x08701dfc iofunc_func_init=0x0804c834 */
 
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-    char m_data[4];
-};
+#include "CHBMutex.h"
 
 class CDSIStreamQueue {
 public:
@@ -16,7 +10,7 @@ public:
     char m_unused0[56];
     int m_56;
     char m_unused60[8];
-    CHBMutex m_68;
+    CHBMutexPair m_68;
 };
 
 class SData {

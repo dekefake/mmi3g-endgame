@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CNavGeoPositionC1ERKiS1_=0x080c0750 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN16CGISZoomViewportC2EP13CGISZoomProxy=0x08125fb4 _ZN16CGMapUpdateEventC1Eihii=0x08126c52 _ZN16CGMapUpdateEventD1Ev=0x08126c6c _ZN15CNavGeoPositionC1ERS_=0x08340424 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN16CGMapTrafficAreaC1Ei12CTmcPositioni=0x08d65bc8 _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZTV16CGISZoomViewport=0x093ebf3c _ZGVZ28getNavSubSystemConfigurationvE6config=0x09a758e4 __tcf_0=0x08181df0 _ZZ28getNavSubSystemConfigurationvE6config=0x09a758ec _ZN23CNavSubSystemBaseConfigD1Ev=0x08181d70 _ZN23CNavSubSystemBaseConfigC1ERK9CHBString=0x08181c90 atexit=0x0804bfac */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 #pragma interface
 
@@ -124,12 +125,6 @@ public:
 
     CScreenRect m_screenRect;
     CGISZoomProxy *m_isZoomProxy;
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 class CNavGeoPosition {

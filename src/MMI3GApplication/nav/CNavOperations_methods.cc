@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: SchedYield=0x08049f14 _ZN10CHbObject7D0Ev=0x0856d5b8 _ZN15CHbObject7Base0D2Ev=0x08da548c _ZN16CGMapTrafficAreaD1Ev=0x0811175c _ZN29CGMapTrafficControllerMemberAD1Ev=0x0856cc1c _ZTV10CHbObject7=0x09562bf0 _ZdlPv=0x0807e414 getpid=0x0804968c pthread_getspecific=0x080491a0 pthread_self=0x0804c3f0 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class CHRISegmentId;
 class SData3;
@@ -83,12 +85,6 @@ public:
     virtual void vf10();
     virtual void vf14();
     virtual void vf18();
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 extern CHBMutex g_hBMutex __asm__("d_09d13174");

@@ -5,21 +5,10 @@
 
 #include "CWaveSetUp.h"
 #include "CHBString.h"
+#include "CHBMutex.h"
 
 enum { PLAY_SILENCE, PLAY_ONCE, PLAY_LOOP_BEGIN, PLAY_LOOP_BODY, PLAY_LOOP_END, PLAY_END, PLAY_INIT };
 enum { INDEX_SYNTHESIZER = 255 };
-
-class CHBMutex {
-public:
-    CHBMutex(int count, int shared);
-    ~CHBMutex();
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-private:
-    int m_0;
-    int m_4;
-};
 
 enum { STREAM_CLOSED, STREAM_FILL, STREAM_MEMORY, STREAM_BUFFER, STREAM_FILE };
 
@@ -273,9 +262,9 @@ private:
     int m_open;
     SWaveLimits m_limits;
     int m_continuous;
-    CHBMutex m_setUpMutex;
-    CHBMutex m_deviceMutex;
-    CHBMutex m_threadMutex;
+    CHBMutexPair m_setUpMutex;
+    CHBMutexPair m_deviceMutex;
+    CHBMutexPair m_threadMutex;
     CHBWaveStream m_loopBegin;
     CHBWaveStream m_loopBody;
     CHBWaveStream m_loopEnd;

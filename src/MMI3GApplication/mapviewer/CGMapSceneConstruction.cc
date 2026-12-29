@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairD1Ev=0x080847ec _ZN13CMapSceneDataD1Ev=0x09288f40 _ZN19CGMapNameCollectionD1Ev=0x09281ad8 _ZN25CGMapNamingTileCollectionD1Ev=0x092a2d28 _ZN10CGMapSceneD1Ev=0x092a04d0 */
+
+#include "CHBMutex.h"
 
 class CGMapNameCollection {
 public:
@@ -11,13 +13,6 @@ public:
 class CGMapNamingTileCollection {
 public:
     ~CGMapNamingTileCollection();
-
-    int m_0;
-};
-
-class CHBMutexPair {
-public:
-    ~CHBMutexPair();
 
     int m_0;
 };

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN11CGIrcDeviceC1EPKc=0x09029620 _ZN11CGIrcDeviceD1Ev=0x09028914 _ZN18CGIrcStatusMessageC1Ev=0x09028948 */
 #include "CGIrcFileIOStream.h"
 

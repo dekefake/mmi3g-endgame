@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBMutex.h"
+
 struct CHBChannel;
 struct CHBThreadInfo;
 class CHBRunnable;
@@ -27,17 +29,6 @@ class CHBEvent : public CHBSemaphore {
 public:
     CHBEvent(int signalled, int shared);
     ~CHBEvent();
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 struct CHBThreadSettings {

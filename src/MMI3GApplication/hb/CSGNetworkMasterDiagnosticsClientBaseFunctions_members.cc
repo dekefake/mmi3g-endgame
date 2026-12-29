@@ -1,9 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-};
+
+#include "CHBMutex.h"
 
 class CHBWindowIdList {
 public:
@@ -12,7 +9,7 @@ public:
 
 extern int g_value __asm__("d_09a27768");
 extern CHBWindowIdList g_windowIdList __asm__("d_09d8c478");
-extern CHBMutex g_mutex __asm__("d_09d8c488");
+extern CHBMutexPair g_mutex __asm__("d_09d8c488");
 extern char g_data[] __asm__("d_09d8c664");
 
 int handle(void *, int, int) __asm__("FUN_093c7b48");

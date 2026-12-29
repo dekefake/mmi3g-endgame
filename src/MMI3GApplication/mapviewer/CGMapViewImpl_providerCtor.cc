@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CGProviderC2EP13CGProviderMapP15CGRouteListenerRK16CGProviderConfig=0x0933e3cc _ZN11CScreenRectC1Ev=0x080bbd60 _ZN13CGMapDataDumpC1Ev=0x09263adc _ZN13CGMapViewImplC1EP16CGMapViewContextRK16CGProviderConfig=0x0926253c _ZN14CGHydraWrapperC1EP13CGMapDataDump=0x092675c0 _ZN16CGMapViewPart812C1Ev=0x09267868 _ZN17CGMapDataProviderC1EP14CGHydraWrapperP16CGMapViewPart812P13CGMapDataDump=0x09263868 _ZN8CHBMutexC1Eii=0x080847d8 _ZTV13CGMapViewImpl=0x099f90f0 */
+/* asmtree-syms: _ZN10CGProviderC2EP13CGProviderMapP15CGRouteListenerRK16CGProviderConfig=0x0933e3cc _ZN11CScreenRectC1Ev=0x080bbd60 _ZN13CGMapDataDumpC1Ev=0x09263adc _ZN13CGMapViewImplC1EP16CGMapViewContextRK16CGProviderConfig=0x0926253c _ZN14CGHydraWrapperC1EP13CGMapDataDump=0x092675c0 _ZN16CGMapViewPart812C1Ev=0x09267868 _ZN17CGMapDataProviderC1EP14CGHydraWrapperP16CGMapViewPart812P13CGMapDataDump=0x09263868 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZTV13CGMapViewImpl=0x099f90f0 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class CGRouteListener;
 struct CGProviderConfig;
@@ -81,13 +83,6 @@ public:
     int m_0[4];
 };
 
-class CHBMutex {
-public:
-    CHBMutex(int count, int shared);
-
-    int m_0[2];
-};
-
 class CGMapViewImpl : public CGProvider, public CGMapViewListener {
 public:
     CGMapViewImpl(CGMapViewContext *context, const CGProviderConfig &config);
@@ -100,7 +95,7 @@ private:
     CGMapViewContext *m_context;
     CScreenRect m_rect;
     int m_1676;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
 };
 
 CGMapViewImpl::CGMapViewImpl(CGMapViewContext *context, const CGProviderConfig &config)

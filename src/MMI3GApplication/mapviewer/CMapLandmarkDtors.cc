@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CTmcIdListD1Ev=0x0804d504 _ZN15CMapSymbolCacheD0Ev=0x09267d14 _ZN20CGLandmarkIconsStoreD0Ev=0x092a5ce8 _ZN20CGLandmarkIconsStoreD1Ev=0x092a5df0 _ZN27CGLandmarkIconsStoreMemberAD1Ev=0x092a48bc _ZN27CGLandmarkIconsStoreMemberBD1Ev=0x092a34e0 _ZN28CMapSymbolCacheSecondaryBaseD2Ev=0x09267ce8 _ZN31CGLandmarkIconsStorePrimaryBaseD2Ev=0x08d12930 _ZN31CGLandmarkIconsStoreQuinaryBaseD2Ev=0x092a355c _ZN32CGLandmarkIconsStoreTertiaryBaseD2Ev=0x092a351c _ZN33CGLandmarkIconsStoreSecondaryBaseD2Ev=0x0926b700 _ZN34CGLandmarkIconsStoreQuaternaryBaseD2Ev=0x092a353c _ZN8CHBMutexD1Ev=0x08081b8c _ZTV15CMapSymbolCache=0x099fa6c8 _ZTV20CGLandmarkIconsStore=0x09a01394 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBMutex.h"
+
 class CMapSymbolCachePrimaryBase {
 public:
     virtual void slotA();
@@ -77,12 +80,6 @@ public:
 class CTmcIdList {
 public:
     ~CTmcIdList();
-    int m_data;
-};
-
-class CHBMutex {
-public:
-    ~CHBMutex();
     int m_data;
 };
 

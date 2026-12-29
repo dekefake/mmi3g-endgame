@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBEZPlusWaveD0Ev=0x083c12bc _ZN13CHBEZPlusWaveD1Ev=0x083c1334 _ZN12CHBEZPlusNet19udpCanReadWritePeerEii=0x083c509c _ZN16CBrowserPresCtrl13currentMediumEv=0x088225c4 _ZN9CHBThreadD1Ev=0x08c779a4 _ZN16CHBBrFileLogging5closeEv=0x08f6efb8 _ZNK15CBrowserHeaders5countEv=0x08f6f574 _ZN18CBrowserFilterListaSERKS_=0x08f6f780 _ZN11CGFIFOQueue6createEv=0x08f77110 _ZTV13CHBEZPlusWave=0x094f27a8 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN18SBrowserStringOwn1D1Ev=0x083c7218 _ZN8CHBMutexD1Ev=0x08081b8c _ZN13CHBThreadBaseD2Ev=0x08c77e18 _ZN11CGFIFOQueueC1Ev=0x08f770ac */
 #pragma interface
+
+#include "CHBMutex.h"
 
 typedef unsigned int size_t;
 
@@ -99,12 +101,6 @@ class CHBThreadBase {
     int m_data[4];
 public:
     ~CHBThreadBase();
-};
-
-class CHBMutex {
-    int m_data[2];
-public:
-    ~CHBMutex();
 };
 
 struct CHBThreadRunner {

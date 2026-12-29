@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CSwdlFlashAccessD1Ev=0x086e3144 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZTV16CSwdlFlashAccess=0x095ce68c */
 #pragma interface
 
+#include "CHBMutex.h"
+
 class CSwdlMutex;
 
 class CSwdlFlashAccess {
@@ -24,11 +26,6 @@ public:
     int m_pad[2];
 };
 
-class CHBMutex {
-public:
-    void unlock() __asm__("FUN_0807c6cc");
-};
-
 class CSwdlFlashAccessData {
 public:
     int m_pad[3];
@@ -41,8 +38,8 @@ public:
     int m_value;
 };
 
-extern CHBMutex g_mutex2 __asm__("d_09cf587c");
-extern CHBMutex g_mutex __asm__("d_09cf5884");
+extern CHBMutexPair g_mutex2 __asm__("d_09cf587c");
+extern CHBMutexPair g_mutex __asm__("d_09cf5884");
 extern CSwdlMutex g_swdlMutex __asm__("d_09cf588c");
 
 int handle(void *, int) __asm__("FUN_086e2cc0");

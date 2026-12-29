@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairD1Ev=0x080847ec _ZN15CGMapStyleCacheD1Ev=0x08d1d674 */
-class CHBMutexPair {
-public:
-    ~CHBMutexPair();
 
-private:
-    int m_0[2];
-};
+#include "CHBMutex.h"
 
 class CGMapStyleCache {
 public:

@@ -4,8 +4,8 @@
 #include "CGTmcGeometry.h"
 #include "CHBTrace.h"
 
-int lockMutex(CHBMutex *mutex) __asm__("FUN_0804c770");
-int unlockMutex(CHBMutex *mutex) __asm__("FUN_0804bd28");
+int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
+int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");
 
 extern const CHBTraceInfo traceFindRoads __asm__("d_09d8ad64");
 extern const char s_events[] __asm__("s_09a13f98");

@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN12CHBSemaphoreD1Ev=0x0807fc44 _ZN14CHBTimerServerD1Ev=0x0806c8cc _ZN18CHBTimerServerBaseD2Ev=0x08069fd4 _ZN8CHBMutexD1Ev=0x08081b8c _ZTV14CHBTimerServer=0x093d4624 _ZdlPv=0x0807e414 */
 #pragma interface
 
+#include "CHBMutex.h"
+
 class CHBTimerServerBase {
 public:
     virtual ~CHBTimerServerBase();
@@ -14,13 +16,6 @@ public:
     ~CHBSemaphore();
 
     int m_0[8];
-};
-
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-    int m_0[2];
 };
 
 class CHBTimerServer : public CHBTimerServerBase {

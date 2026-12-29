@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CGSurfaceTextureIteratorC1EjP16CGSurfaceTexture=0x09348aec _ZN24CGSurfaceTextureIteratorD1Ev=0x09348b02 _ZN8CHBMutexD1Ev=0x08081b8c _ZN20CGSurfaceRequestListD1Ev=0x08d1325c _ZN25CGSurfaceTextureContainerD1Ev=0x09348c48 */
+
+#include "CHBMutex.h"
 
 class CGSurfaceTexture;
 
 class CGSurfaceRequestList {
 public:
     ~CGSurfaceRequestList();
-
-    int m_0;
-};
-
-class CHBMutex {
-public:
-    ~CHBMutex();
 
     int m_0;
 };

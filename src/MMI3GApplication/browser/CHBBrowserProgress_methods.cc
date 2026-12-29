@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11Browser7TmpC1EP9CHBStringP5SDataP6SData2P6SData3=0x083a5c14 _ZN12Browser7BaseC2Ei=0x083a6ab4 _ZN13CBrowserStateC1ERKS_=0x08f66750 _ZN15CBrowserInitMsgC1EiRKiS1_S1_RK13CBrowserStateRK16CBrowserFontListRK23CBrowserScrollbarConfigS1_S1_S1_S1_S1_S1_=0x083a6584 _ZN16CBrowserFontListC1ERKS_=0x08f6f5f4 _ZN16CBrowserTextDataC1ERKiRK9CHBStringS4_S4_iS1_=0x083a52fc _ZN22CBrowserOpenWindowDataC1ERKiRK9CHBStringS1_S1_=0x083a5d00 _ZN23CBrowserScrollbarConfigC1ERKS_=0x08f66b20 _ZN24CBrowserCookieDialogDataC1ERKiP9CHBStringS3_=0x083a6030 _ZN29CBrowserCertificateDialogDataC1ERKiRKjRK9CHBStringS6_S6_=0x083a4c68 _ZN3BDDD0Ev=0x083a8248 _ZN6SData4C1Ev=0x083a7848 _ZN8BMsg61acC1EiRKiRK9CHBStringRKj=0x083a61ac _ZN8BMsg64a8C1EiiP13CBrowserStateP9Browser7G=0x083a64a8 _ZN8CBDDBaseD2Ev=0x08c7c0c8 _ZN8CHBMutexC1Ev=0x08081b74 _ZN9Browser7GC1ERKS_=0x08f668c4 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV15CBrowserInitMsg=0x094eb0f4 _ZTV3BDD=0x094eb574 _ZTV8BMsg61ac=0x094eb094 _ZTV8BMsg64a8=0x094eb0e4 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class SData;
 class SData2;
@@ -142,14 +144,6 @@ public:
     int m_820;
     int m_824;
     int m_828;
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-
-    char m_data0[8];
 };
 
 class SData4 {

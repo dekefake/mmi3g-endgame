@@ -4,28 +4,20 @@
 #pragma interface
 
 #include "CGSyncMutex.h"
+#include "CHBMutex.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
-class CHBMutex {
-public:
-    CHBMutex(int recursive, int shared);
-    ~CHBMutex();
-
-private:
-    int m_0[2];
-};
-
-int lockMutex(CHBMutex *mutex) __asm__("FUN_0804c770");
-int unlockMutex(CHBMutex *mutex) __asm__("FUN_0804bd28");
+int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
+int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");
 
 class CGMutexLock {
 public:
-    CGMutexLock(CHBMutex *mutex) : m_mutex(mutex) { lockMutex(m_mutex); }
+    CGMutexLock(CHBMutexPair *mutex) : m_mutex(mutex) { lockMutex(m_mutex); }
     ~CGMutexLock() { unlockMutex(m_mutex); }
 
 private:
-    CHBMutex *m_mutex;
+    CHBMutexPair *m_mutex;
 };
 
 struct CGSurfacePoint {
@@ -465,7 +457,7 @@ private:
         return 1;
     }
 
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
     CGSurfaceHydra *m_hydra;
     CGSurfaceRequestList m_requests;
     CGSurfaceTileList m_area;

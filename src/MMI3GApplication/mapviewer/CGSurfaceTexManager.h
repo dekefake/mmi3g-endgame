@@ -53,7 +53,7 @@ private:
 
     unsigned m_memoryLimit;
     CGSurfaceTextureContainer *m_textures;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
     CGSurfaceAreaMap m_updatedAreas;
 };
 

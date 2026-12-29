@@ -2,12 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 #include "CIODevice.h"
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-};
+#include "CHBMutex.h"
 
 class CHBMutexGuard {
 public:

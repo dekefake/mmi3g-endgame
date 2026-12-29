@@ -1,15 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV11CGFIFOQueue=0x09934a64 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN14SBrowserRecordC1Ev=0x08f77094 _ZN11CGFIFOQueueC1Ev=0x08f770ac _Znwj=0x0807e738 */
 #pragma interface
 
-void *operator new(unsigned) throw();
+#include "CHBMutex.h"
 
-class CHBMutexPair
-{
-public:
-    CHBMutexPair(int first, int second);
-    int m_0[2];
-};
+void *operator new(unsigned) throw();
 
 class SBrowserRecord
 {

@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CPOSIXInterface.h"
+#include "CHBMutex.h"
 
 union CPOSIXReceiver {
     struct {
@@ -47,15 +48,6 @@ private:
     };
 
     Items *m_items;
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 class CPOSIXDevice {

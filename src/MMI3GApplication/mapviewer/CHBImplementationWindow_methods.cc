@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN13CHBWindowBaseD2Ev=0x09243fb4 _ZN19SMapviewerRecord_10C1Ev=0x09244090 _ZN20CHBMaskedAlphaStreamC2Ei=0x09243f88 _ZN20CHBNibbleAlphaStreamC1Ei=0x09243ef4 _ZN21CGMapStyleImageReaderC1ERK15CGMapStyleImageiiiiii=0x092446ec _ZN23CHBImplementationWindowD1Ev=0x09243f3c _ZN5SDataC1Ev=0x092440f8 _ZTV20CHBNibbleAlphaStream=0x099f0500 _ZTV23CHBImplementationWindow=0x099f0500 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class CGMapStyleImage;
 class CHBBitmapImplementation;
@@ -37,14 +39,6 @@ public:
     ~SMapviewerRecord_10();
 
     char m_data0[16];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int, int);
-    ~CHBMutexPair();
-
-    char m_data[4];
 };
 
 class SData {

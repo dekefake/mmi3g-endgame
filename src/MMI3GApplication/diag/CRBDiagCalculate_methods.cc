@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11SDiagItem18C1Ev=0x093a6c94 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN29CRBDiagInputQueueItemMember20C1Ev=0x093a5658 _ZN14CRBDiagRequestC2Eiii=0x093a6d78 _ZN15SDiagSortedMap7C1Ev=0x093a7d18 _ZN21CRBDiagInputQueueItemC1Ev=0x093a58c0 _ZN25CRBDiagExecInfoObjectDataC1Ev=0x093a5640 _ZN28CDiagParameterObjectBaseItemC1Ev=0x093a7d30 _ZTV11SDiagItem18=0x09a249e4 _ZTV21CRBDiagInputQueueItem=0x09a248dc rand=0x0804ae9c */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class SData;
 class SData2;
@@ -19,14 +21,6 @@ public:
     ~CRBDiagInputQueueItemMember20();
 
     char m_data0[12];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int, int);
-    ~CHBMutexPair();
-
-    char m_data[4];
 };
 
 class CRBDiagInputQueueItem {

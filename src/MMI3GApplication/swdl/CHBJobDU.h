@@ -3,6 +3,7 @@
 
 #include "CHBIpcBase.h"
 #include "CHBSWDLJobBase.h"
+#include "CHBMutex.h"
 
 #pragma interface
 
@@ -31,18 +32,9 @@ private:
     int m_running;
 };
 
-class CHBMutex {
-public:
-    CHBMutex(int recursive, int locked);
-    ~CHBMutex();
-
-private:
-    int m_0[4];
-};
-
 class CHBMutexLock {
 public:
-    CHBMutexLock(CHBMutex *mutex);
+    CHBMutexLock(CHBMutexPair *mutex);
     ~CHBMutexLock();
 
 private:
@@ -79,7 +71,7 @@ private:
     int m_transferPending;
     int m_392;
     CHBTimer m_timer;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
 };
 
 #endif

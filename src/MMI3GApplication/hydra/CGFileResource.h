@@ -5,18 +5,10 @@
 
 #include "CHBString.h"
 #include "CGnTrace.h"
+#include "CHBMutex.h"
 
 class CGFileResourceAdministrator;
 class CGFileResourceTask;
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int recursive, int shared);
-    ~CHBMutexPair();
-
-    int m_count;
-    unsigned m_owner;
-};
 
 int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
 int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN14CtemicscpMutexD1Ev=0x08084844 _ZN15CHBWindowIdListC2Ev=0x08096f74 _ZN35CHBFunctionPropDynamicArrayOfRecordC2Ev=0x080a4f94 _ZN17CWindowControllerC1Ev=0x0923b8c0 _ZN14CHBIpcProtocolD1Ev=0x093ca460 _ZTV17CWindowController=0x099ef0f8 */
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 #pragma interface
 
@@ -81,11 +82,6 @@ public:
     CWindowController();
 };
 
-class CHBMutexPair {
-public:
-    ~CHBMutexPair();
-};
-
 class CtemicscpMutex {
 public:
     ~CtemicscpMutex();
@@ -102,7 +98,6 @@ public:
 
     int m_pad[2];
     CHBMutexPair m_mutexPair;
-    int m_pad2;
     int m_value;
     int m_value2;
     int m_pad3;

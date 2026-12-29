@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV23CHBThreadWatchdogClient=0x093d7eec _ZN25CThreadWatchdogClientBaseC2Ev=0x0809664c _ZN23CHBThreadWatchdogClientC1EP9CHBThreadi=0x08095c0c _ZN8CHBMutexD1Ev=0x08081b8c _ZN7CHBWDogD1Ev=0x080963f0 _ZN11SMostItem21C1Ev=0x08096dd4 */
 
 #pragma interface
 
+#include "CHBMutex.h"
+
 class CHBThread;
-
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-    int m_0;
-};
 
 class CThreadWatchdogClientBase {
 public:
@@ -34,7 +29,7 @@ public:
     int m_0;
     int m_4;
     CHBMutex m_8;
-    int m_12[7];
+    int m_16[6];
     int m_40;
 };
 

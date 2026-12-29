@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBMutexD1Ev=0x08081b8c _ZN15CBrowserMemPoolC1Ev=0x083a7884 _ZN15CBrowserMemPoolD1Ev=0x083a78c8 _ZN16CBrowserObserverC1Ev=0x083a7b88 _ZN16CBrowserObserverD1Ev=0x083a7bbc _ZN17CBrowserBlockListC1Ev=0x083a7848 _ZN17CBrowserBlockListD1Ev=0x083a786c _ZN17CBrowserQueueListC1Ev=0x083a7b4c _ZN17CBrowserQueueListD1Ev=0x083a7b70 _ZN20CBrowserObserverListC1Ev=0x083acbcc _ZN20CBrowserObserverListD1Ev=0x083acc08 */
-class CHBMutex {
-public:
-    ~CHBMutex();
 
-private:
-    int m_0[2];
-};
+#include "CHBMutex.h"
 
 class CBrowserQueueList {
 public:

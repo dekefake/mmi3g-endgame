@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 extern const CHBTraceInfo writeParametersTrace __asm__("d_09a6ba64");
 extern const CHBTraceInfo timerStatusTrace __asm__("d_09a6b8c0");
@@ -43,12 +44,6 @@ private:
 class CHBMethod {
 public:
     void write(CMostPayload *payload, const CHBParameterList *parameters) __asm__("FUN_0809ede8");
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 extern CHBMutex timerMutex __asm__("d_09a6b89c");

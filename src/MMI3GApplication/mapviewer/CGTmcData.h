@@ -5,6 +5,7 @@
 
 #include "CSGTmcCmdCtrlClientBase.h"
 #include "CGTmcEvent.h"
+#include "CHBMutex.h"
 
 class CHBString;
 class CGTmcTile;
@@ -118,15 +119,6 @@ struct CGTmcTextList {
     void clear() { resize(0, CGTmcChangeQueue()); }
 
     int m_0[9];
-};
-
-class CHBMutex {
-public:
-    CHBMutex(int recursive, int shared);
-    ~CHBMutex();
-
-private:
-    int m_0[2];
 };
 
 class CGTmcObserver {
@@ -281,7 +273,7 @@ private:
     int m_version;
     CGTmcSignList m_signs;
     CGTmcTextList m_descriptions;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
     CGTmcObserver *m_observer;
     CGTmcStorage *m_storage;
     CGTmcService *m_service;

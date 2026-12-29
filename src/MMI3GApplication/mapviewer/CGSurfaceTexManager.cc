@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN24CGSurfaceTextureIteratorD1Ev=0x09348b02 _ZN8CHBMutexD1Ev=0x080847ec _ZN16CGSurfaceAreaMapD1Ev=0x093603b8 _ZTV19CGSurfaceTexManager=0x09a172f4 _ZN19CGSurfaceTexManagerD1Ev=0x093604b4 _ZN19CGSurfaceTexManagerD0Ev=0x093603d0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN24CGSurfaceTextureIteratorD1Ev=0x09348b02 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN16CGSurfaceAreaMapD1Ev=0x093603b8 _ZTV19CGSurfaceTexManager=0x09a172f4 _ZN19CGSurfaceTexManagerD1Ev=0x093604b4 _ZN19CGSurfaceTexManagerD0Ev=0x093603d0 */
 #include "CGSurfaceTexManager.h"
 #include "CHBTrace.h"
 

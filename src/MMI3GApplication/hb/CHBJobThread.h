@@ -4,17 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
-};
+#include "CHBMutex.h"
 
 struct CHBJobId {
     CHBJobId() : m_queue(0), m_number(0) {}

@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN20SMapviewerNosibPartAD1Ev=0x080847ec _ZN20SMapviewerNosibPartBD1Ev=0x0804d504 _ZN24SMapviewerNosibCompositeD1Ev=0x08d5e024 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN26SMapviewerNosibComposite_3C1Ev=0x092fa930 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CHBMutexPairD1Ev=0x080847ec _ZN20SMapviewerNosibPartBD1Ev=0x0804d504 _ZN24SMapviewerNosibCompositeD1Ev=0x08d5e024 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN26SMapviewerNosibComposite_3C1Ev=0x092fa930 */
+
+#include "CHBMutex.h"
 
 struct SMapviewerNosibProxyReq {
     int m_pad[73];
@@ -13,14 +15,13 @@ public:
     void sendCmd26(int value) __asm__("FUN_08d2b594");
 };
 
-struct SMapviewerNosibPartA { ~SMapviewerNosibPartA(); int m_0; };
 struct SMapviewerNosibPartB { ~SMapviewerNosibPartB(); int m_0; };
 
 struct SMapviewerNosibComposite {
     ~SMapviewerNosibComposite();
     SMapviewerNosibPartB m_0;
     int m_pad1[3];
-    SMapviewerNosibPartA m_16;
+    CHBMutexPair m_16;
 };
 
 struct CScreenRect { CScreenRect(); int m_0; };

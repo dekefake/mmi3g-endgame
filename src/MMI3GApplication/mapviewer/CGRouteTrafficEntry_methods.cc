@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGRouteManeuverC1Ev=0x09342678 _ZN15CGRouteSettingsC1Ev=0x09341720 _ZN19CGRouteTrafficEntryC1Ei=0x09342318 _ZN19CGRouteTrafficRangeC1Ev=0x08d313d4 _ZN20CGSurfaceRequestListC1Ev=0x08d1323c _ZN25CGSurfaceTextureContainerC1Ev=0x09348c78 _ZN28CGSurfaceDataResponseHandlerC1Ev=0x0934842c _ZN8CHBMutexC1Ev=0x08081b74 _ZTV28CGSurfaceDataResponseHandler=0x09a13224 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class CGRouteSettings {
 public:
@@ -60,14 +62,6 @@ public:
     ~CGSurfaceRequestList();
 
     char m_data0[24];
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-
-    char m_data[4];
 };
 
 class CGSurfaceTextureContainer {

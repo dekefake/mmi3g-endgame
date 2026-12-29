@@ -7,6 +7,7 @@
 #include "CBluetoothFblock.h"
 #include "CTemicBTConnectionList.h"
 #include "CtemicbluetoothDeviceInfo.h"
+#include "CHBMutex.h"
 
 typedef struct _iobuf FILE;
 
@@ -240,17 +241,6 @@ public:
 
 private:
     char m_4[12];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int a, int b);
-    ~CHBMutexPair();
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-private:
-    int m_0[2];
 };
 
 class CtemicbluetoothmostdeviceCtrl : public CMostSubSystem,

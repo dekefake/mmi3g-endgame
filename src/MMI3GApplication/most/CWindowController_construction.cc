@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN14CHBIpcProtocolC1Ev=0x093ca540 _ZN14CMostInitObj_5C1Ev=0x093ca504 _ZN14CtemicscpMutexC1Eii=0x08084800 */
 
-class CHBMutexPair {
-public:
-    CHBMutexPair(int, int);
-    ~CHBMutexPair();
-
-    char m_data0[8];
-};
+#include "CHBMutex.h"
 
 class CtemicscpMutex {
 public:

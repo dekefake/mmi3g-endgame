@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZGVZ12initSwdlOncePPcE5mutex=0x09d0ada8 _ZN15CSwdlLogStringAC1Ev=0x08609ac0 _ZN15CSwdlLogStringAD1Ev=0x08609ae0 _ZN15CSwdlSocketCrcAC1Ei=0x086c4c4c _ZN15CSwdlSocketCrcAD1Ev=0x086c4c74 _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZZ12initSwdlOncePPcE5mutex=0x09d0adb0 __tcf_0=0x08c78558 atexit=0x0804bfac */
 #pragma interface
+
+#include "CHBMutex.h"
 
 struct CSwdlLogStringA {
     CSwdlLogStringA();
@@ -91,14 +93,6 @@ void CSwdlCheckedSocket::send() {
         valid = 0;
     len = 0;
 }
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-};
 
 extern int d_09a583c0 __asm__("d_09a583c0");
 void swdlInitEnv(char *s) __asm__("FUN_0804bb4c");
