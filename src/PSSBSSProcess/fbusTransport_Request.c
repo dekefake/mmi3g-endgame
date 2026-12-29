@@ -64,6 +64,7 @@ static int sFbusTransport_SetMode(struct fbusTransport *t, struct fbusTransport_
 {
     struct FbusPhonet_req req;
     int tmp;
+    int a;
 
     t->x20 = 2;
     {
@@ -71,29 +72,27 @@ static int sFbusTransport_SetMode(struct fbusTransport *t, struct fbusTransport_
         t->x3c = c->b;
         tmp = c->c;
     }
-    {
-        int a = c0->a;
-        t->x40 = tmp;
-        t->x44 = 0;
-        switch (a) {
-        case 1:
-            t->mode = 6;
-            break;
-        case 2:
-            t->mode = 5;
-            break;
-        case 4:
-            t->mode = 1;
-            break;
-        case 8:
-            t->mode = 3;
-            break;
-        case 16:
-            t->mode = 2;
-            break;
-        default:
-            return 3;
-        }
+    a = c0->a;
+    t->x40 = tmp;
+    t->x44 = 0;
+    switch (a) {
+    case 1:
+        t->mode = 6;
+        break;
+    case 2:
+        t->mode = 5;
+        break;
+    case 4:
+        t->mode = 1;
+        break;
+    case 8:
+        t->mode = 3;
+        break;
+    case 16:
+        t->mode = 2;
+        break;
+    default:
+        return 3;
     }
     req.type = 3;
     req.mode = t->mode;

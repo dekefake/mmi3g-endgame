@@ -37,13 +37,7 @@ int obex_srvClose(struct obsrv *p)
                         int off;
                         __asm__ volatile ("" : "+r"(fn));
                         off = 0x158;
-                        {
-                            struct obapp_ent2 *e5 = e;
-                            {
-                                int flag = 1;
-                                ret = fn(base + off, e5, flag);
-                            }
-                        }
+                        ret = fn(base + off, e, 1);
                         if (ret == 0) {
                             e->st.mode = 0;
                             p->hs.f24 = 0;

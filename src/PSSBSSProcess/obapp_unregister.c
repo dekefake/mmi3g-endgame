@@ -30,10 +30,7 @@ int obapp_unregister(struct obapp_h *h)
                         if (e->owner == h)
                             goto out;
                     }
-                    {
-                        unsigned char x = h->idx;
-                        *(struct obapp_h **)((char *)e + 0x678 + x * 4) = 0;
-                    }
+                    *(struct obapp_h **)((char *)e + 0x678 + h->idx * 4) = 0;
                     for (i = 0; i < h->nitem; i++)
                         obex_serverRemoveReq(e, h->item[i]);
                     if (--e->used != 0) {

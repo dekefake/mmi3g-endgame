@@ -20,15 +20,12 @@ int MergePlugin_PhonebookCheck(int pbId0)
 
     if (GCFStrArray_Init(&names) == 0 && GCFStrArray_Init(&values) == 0 && GCFStrArray_Init(&types) == 0) {
         __asm__ ("" : : "r" (busy));
+        if (GCFStrArray_Add(names, "ID") == 0 && GCFStrArray_AddByInteger(values, pbId) == 0
+            && GCFStrArray_Add(types, "NUMERIC") == 0)
         {
-            const char *idStr = "ID";
-            if (GCFStrArray_Add(names, idStr) == 0 && GCFStrArray_AddByInteger(values, pbId) == 0
-                && GCFStrArray_Add(types, "NUMERIC") == 0)
-            {
-                ret = 1;
-                if (MtagPlugin_SelectInt("sys_merge_phonebooks", idStr, names, values, types, &id) == 0)
-                    ret = 0;
-            }
+            ret = 1;
+            if (MtagPlugin_SelectInt("sys_merge_phonebooks", "ID", names, values, types, &id) == 0)
+                ret = 0;
         }
     }
     if (names != 0 && GCFStrArray_DeInit(&names) != 0)

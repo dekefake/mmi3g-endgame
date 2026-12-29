@@ -9,12 +9,11 @@ void bt_muxRxResume(unsigned char m) __asm__("FUN_081f60ac");
 
 void bt_muxRxResume(unsigned char m)
 {
+    struct dl *q;
+
     bt_glob.mux[m].flags &= ~0x40;
     bt_timerStop(bt_glob.mux[m].tmr, 1);
-    {
-        struct dl *q = &bt_glob.mux[m].rxPend;
-
-        if (q->next != q)
-            bt_muxL2Event(m, dl_pop(q));
-    }
+    q = &bt_glob.mux[m].rxPend;
+    if (q->next != q)
+        bt_muxL2Event(m, dl_pop(q));
 }

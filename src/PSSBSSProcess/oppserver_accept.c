@@ -9,15 +9,11 @@ static inline int oppserver_listen(struct oppserver *self, const char *const add
     struct oppserver_msg msg;
 
 chk1:
-    {
-        SCP_CHECK_SELF(self, 440, return 0)
-    }
+    SCP_CHECK_SELF(self, 440, return 0)
     if (oppserver_busy)
         goto chk1;
 chk2:
-    {
-        SCP_CHECK_STR(address, 441, scp_msgAddrNull, scp_msgAddrEmpty, return 0)
-    }
+    SCP_CHECK_STR(address, 441, scp_msgAddrNull, scp_msgAddrEmpty, return 0)
     if (oppserver_busy)
         goto chk2;
     msg.arg = (int)address;
@@ -40,22 +36,16 @@ int oppserver_accept(const char *const address, oppserver_cb connected, void *co
     struct oppserver *self;
 
 chk3:
-    {
-        SCP_CHECK_STR(address, 167, scp_msgAddrNull, scp_msgAddrEmpty, return 2)
-    }
+    SCP_CHECK_STR(address, 167, scp_msgAddrNull, scp_msgAddrEmpty, return 2)
     if (oppserver_busy)
         goto chk3;
 chk4:
-    {
-        SCP_CHECK_PTR(connected, 168, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == acceptCb\".\n", return 2)
-    }
+    SCP_CHECK_PTR(connected, 168, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == acceptCb\".\n", return 2)
     if (oppserver_busy)
         goto chk4;
 chk5:
-    {
-        SCP_CHECK_PTR(disconnected, 169, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == disconnectCb\".\n",
-            return 2)
-    }
+    SCP_CHECK_PTR(disconnected, 169, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == disconnectCb\".\n",
+        return 2)
     if (oppserver_busy)
         goto chk5;
     bt_strToAddr(address);

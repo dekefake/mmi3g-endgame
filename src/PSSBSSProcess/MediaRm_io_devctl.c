@@ -335,76 +335,70 @@ int MediaRm_io_devctl(struct resmgr_context *ctp, io_devctl_t *msg, struct Media
                             case 0x40010565:
                             case 0x40010566:
                             case 0x40010567:
-                                {
-                                    if (m->state != 1)
-                                        status = 89;
-                                    else if (m->handle == -1)
-                                        status = 89;
-                                    else if ((p = DATA) == 0)
+                                if (m->state != 1)
+                                    status = 89;
+                                else if (m->handle == -1)
+                                    status = 89;
+                                else if ((p = DATA) == 0)
+                                    status = 14;
+                                else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    status = 14;
+                                else {
+                                    dev->avail &= ~16;
+                                    if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
                                         status = 14;
-                                    else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    else if (MediaRm_GetInfoString(m, msg->i.dcmd, &str) != 0)
                                         status = 14;
-                                    else {
-                                        dev->avail &= ~16;
-                                        if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
-                                            status = 14;
-                                        else if (MediaRm_GetInfoString(m, msg->i.dcmd, &str) != 0)
-                                            status = 14;
-                                        else if (str == 0) {
-                                            *(char *)p = 0;
-                                            nbytes = 1;
-                                            ret_val = 1;
-                                        } else {
-                                            n = StarRec_PAL_strlen(str) + 1 < (unsigned int)msg->i.nbytes ? StarRec_PAL_strlen(str) + 1 : (unsigned int)msg->i.nbytes;
-                                            StarRec_PAL_strncpy((char *)p, str, n);
-                                            ((char *)p)[n - 1] = 0;
-                                            nbytes = n;
-                                            ret_val = StarRec_PAL_strlen(str) + 1;
-                                        }
+                                    else if (str == 0) {
+                                        *(char *)p = 0;
+                                        nbytes = 1;
+                                        ret_val = 1;
+                                    } else {
+                                        n = StarRec_PAL_strlen(str) + 1 < (unsigned int)msg->i.nbytes ? StarRec_PAL_strlen(str) + 1 : (unsigned int)msg->i.nbytes;
+                                        StarRec_PAL_strncpy((char *)p, str, n);
+                                        ((char *)p)[n - 1] = 0;
+                                        nbytes = n;
+                                        ret_val = StarRec_PAL_strlen(str) + 1;
                                     }
                                 }
                                 break;
                             case 0x40040568:
                             case 0x40040569:
-                                {
-                                    if (m->state != 1)
-                                        status = 89;
-                                    else if (m->handle == -1)
-                                        status = 89;
-                                    else if ((p = DATA) == 0)
+                                if (m->state != 1)
+                                    status = 89;
+                                else if (m->handle == -1)
+                                    status = 89;
+                                else if ((p = DATA) == 0)
+                                    status = 14;
+                                else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    status = 14;
+                                else {
+                                    dev->avail &= ~16;
+                                    if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
                                         status = 14;
-                                    else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    else if (MediaRm_GetInfoTrack(m, msg->i.dcmd, p) != 0)
                                         status = 14;
-                                    else {
-                                        dev->avail &= ~16;
-                                        if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
-                                            status = 14;
-                                        else if (MediaRm_GetInfoTrack(m, msg->i.dcmd, p) != 0)
-                                            status = 14;
-                                        else
-                                            nbytes = 4;
-                                    }
+                                    else
+                                        nbytes = 4;
                                 }
                                 break;
                             case 0x4008056e:
-                                {
-                                    if (m->state != 1)
-                                        status = 89;
-                                    else if (m->handle == -1)
-                                        status = 89;
-                                    else if ((q = DATA) == 0)
+                                if (m->state != 1)
+                                    status = 89;
+                                else if (m->handle == -1)
+                                    status = 89;
+                                else if ((q = DATA) == 0)
+                                    status = 14;
+                                else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    status = 14;
+                                else {
+                                    dev->avail &= ~32;
+                                    if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
                                         status = 14;
-                                    else if (StarRec_PAL_MutexWait(dev->mutex) != 0)
+                                    else if (MediaRm_GetInfoTime(m, q) != 0)
                                         status = 14;
-                                    else {
-                                        dev->avail &= ~32;
-                                        if (StarRec_PAL_MutexSignal(dev->mutex) != 0)
-                                            status = 14;
-                                        else if (MediaRm_GetInfoTime(m, q) != 0)
-                                            status = 14;
-                                        else
-                                            nbytes = 8;
-                                    }
+                                    else
+                                        nbytes = 8;
                                 }
                                 break;
                             case 0xc0080579:

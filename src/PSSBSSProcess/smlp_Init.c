@@ -30,6 +30,7 @@ int smlp_Init(void *h) __asm__("FUN_080b1c30");
 int smlp_Init(void *h)
 {
     struct smlp *s = 0;
+    int *t;
 
     if (h == 0)
         return 4;
@@ -48,12 +49,10 @@ int smlp_Init(void *h)
         s->state = one;
     }
     s->self = s;
-    {
-        int *t = (int *)((char *)s + 0x14fc);
-        t[12] = 0;
-        t[14] = 0;
-        t[15] = 0;
-    }
+    t = (int *)((char *)s + 0x14fc);
+    t[12] = 0;
+    t[14] = 0;
+    t[15] = 0;
     s->fd = 0;
     s->arg = 0;
     s->len = 0;

@@ -92,10 +92,7 @@ void smlc_OnEvent(void *arg)
                     d->part->off = 0;
                     d->part->left = 0;
                     d->data = (char *)smlc.user + smlc.userSent;
-                    {
-                        unsigned short sent = smlc.userSent;
-                        d->len = smlc.userLen - sent;
-                    }
+                    d->len = smlc.userLen - smlc.userSent;
                     d->flags &= ~0x40;
                     return;
                 }

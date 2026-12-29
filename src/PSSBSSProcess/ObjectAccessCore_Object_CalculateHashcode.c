@@ -60,6 +60,7 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
     int ret = 1;
     int i;
     int v;
+    char *p;
 
     arrays.items = 0;
     count = 0;
@@ -72,11 +73,9 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
     ncol = 0;
     res = 0;
     ds = 0;
-    {
-        char *p = num;
-        p[0] = oa_emptySql[0];
-        memset(p + 1, 0, sizeof(num) - 1);
-    }
+    p = num;
+    p[0] = oa_emptySql[0];
+    memset(p + 1, 0, sizeof(num) - 1);
     if (core == 0)
         ret = 4;
     else if (core->f4 == 0)

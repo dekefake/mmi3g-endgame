@@ -27,64 +27,63 @@ int irmc_ctl(struct bt_ioh *h, struct irmc_req *r)
     int ret = 1;
     struct obsrv **c;
     unsigned char addr[8];
+    struct irmc_req *r2;
 
     if (h == 0)
         return -1;
     if (r == 0)
         return -1;
     c = h->handler;
-    {
-        struct irmc_req *r2 = r;
-        switch (r->op) {
-        case 0:
-            if (bt_parseAddr((const char *)r->a, addr) != 0 || obsrv_connect(*c, addr) != 0)
-                ret = -1;
-            break;
-        case 1:
-            if (obsrv_disconnect(*c) != 0)
-                ret = -1;
-            break;
-        case 2:
-            if (obsrv_put3(*c, r->a, r2->b, r2->c) != 0)
-                ret = -1;
-            break;
-        case 3:
-            if (obsrv_resume(*c) != 0)
-                ret = -1;
-            break;
-        case 4:
-            if (obsrv_put4(*c, r->a, r2->b, r2->c, 0) != 0)
-                ret = -1;
-            break;
-        case 5:
-            if (obsrv_setPath(*c, (const char *)r->a) != 0)
-                ret = -1;
-            break;
-        case 6:
-            if (obsrv_abort(*c) != 0)
-                ret = -1;
-            break;
-        case 7:
-            if (obsrv_pullPb(*c, r->a, &r2->b) != 0)
-                ret = -1;
-            break;
-        case 8:
-            if (obsrv_pullList(*c, r->a, &r2->b) != 0)
-                ret = -1;
-            break;
-        case 9:
-            if (obsrv_pullVcard(*c, r->a, &r2->b) != 0)
-                ret = -1;
-            break;
-        case 10:
-            if (obsrv_getPath(*c, r->a) != 0)
-                ret = -1;
-            break;
-        case 11:
-            if (obsrv_pullEntry(*c, r->a, r2->b) != 0)
-                ret = -1;
-            break;
-        }
+    r2 = r;
+    switch (r->op) {
+    case 0:
+        if (bt_parseAddr((const char *)r->a, addr) != 0 || obsrv_connect(*c, addr) != 0)
+            ret = -1;
+        break;
+    case 1:
+        if (obsrv_disconnect(*c) != 0)
+            ret = -1;
+        break;
+    case 2:
+        if (obsrv_put3(*c, r->a, r2->b, r2->c) != 0)
+            ret = -1;
+        break;
+    case 3:
+        if (obsrv_resume(*c) != 0)
+            ret = -1;
+        break;
+    case 4:
+        if (obsrv_put4(*c, r->a, r2->b, r2->c, 0) != 0)
+            ret = -1;
+        break;
+    case 5:
+        if (obsrv_setPath(*c, (const char *)r->a) != 0)
+            ret = -1;
+        break;
+    case 6:
+        if (obsrv_abort(*c) != 0)
+            ret = -1;
+        break;
+    case 7:
+        if (obsrv_pullPb(*c, r->a, &r2->b) != 0)
+            ret = -1;
+        break;
+    case 8:
+        if (obsrv_pullList(*c, r->a, &r2->b) != 0)
+            ret = -1;
+        break;
+    case 9:
+        if (obsrv_pullVcard(*c, r->a, &r2->b) != 0)
+            ret = -1;
+        break;
+    case 10:
+        if (obsrv_getPath(*c, r->a) != 0)
+            ret = -1;
+        break;
+    case 11:
+        if (obsrv_pullEntry(*c, r->a, r2->b) != 0)
+            ret = -1;
+        break;
     }
     return ret;
 }

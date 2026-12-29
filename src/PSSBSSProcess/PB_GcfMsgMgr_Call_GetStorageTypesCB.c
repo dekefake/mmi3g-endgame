@@ -192,10 +192,10 @@ static int sPhonebook_DAGetPhoneBooks(struct Phonebook *const pb, int service, i
 static int sPhonebook_GetStorageTypes(struct Phonebook *const pb, int *const pStorageTypes)
 {
     int ret = 1;
-    int found;
+    unsigned char found;
     unsigned int i;
-    int queried = 0;
     int *pPhonebooks = 0;
+    int queried = 0;
     unsigned int numPhonebooks = 0;
     unsigned int j;
     unsigned int k;
@@ -203,36 +203,19 @@ static int sPhonebook_GetStorageTypes(struct Phonebook *const pb, int *const pSt
     int type;
 
     if (pb == 0) {
-        register int v __asm__ ("r2") = 5;
-        __asm__ ("" : "+r" (v));
-        ret = v;
+        ret = 5;
     } else {
         StarRec_PAL_memset(pb->pbAvail, 0, sizeof(pb->pbAvail));
         for (k = 0; k < 7; k++)
             if (pb->support[k][6] == 1)
                 pStorageTypes[k] = 1;
-        {
-            unsigned int z = 0;
-            i = z;
-        }
+        i = 0;
         for (; i < pb->numStorages; i++) {
-            {
-                register int z __asm__ ("r1");
-                __asm__ volatile ("" : "=z" (z));
-            }
             if (Phonebook_GetControlMode(pb) != 2) {
-                {
-                    int v = 3;
-                    ret = v;
-                }
                 i = pb->numStorages;
+                ret = 3;
                 CDispatcher_SendError2Router(pb->owner, "sPhonebook_GetStorageTypes(), phonebook is not in OPEN mode.");
             } else {
-                {
-                    register int z __asm__ ("r1");
-                    __asm__ volatile ("" : "=z" (z));
-                }
-                __asm__ volatile ("" : "=r" (found));
                 long *list = pb->storageList;
                 found = 0;
                 switch (list[i]) {

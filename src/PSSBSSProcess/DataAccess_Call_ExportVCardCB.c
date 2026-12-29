@@ -105,16 +105,14 @@ void DataAccess_Call_ExportVCardCB(void *arg, int status)
 check:
                     {
                         register int zero __asm__ ("r1") = 0;
-                        int ko = 0x154;
-                        int ks = 0x130;
                         struct DA_Instance *inst;
                         struct DA_oppObj *o;
 
                         response = zero;
                         result = "DA_RESULT_OK";
                         inst = ctx->inst;
-                        o = *(struct DA_oppObj **)((char *)inst + ko);
-                        DA_vcExport_CheckSendVCardBuf(inst, o, &o->parser, *(const char **)((char *)inst + ks), send,
+                        o = *(struct DA_oppObj **)((char *)inst + 0x154);
+                        DA_vcExport_CheckSendVCardBuf(inst, o, &o->parser, *(const char **)((char *)inst + 0x130), send,
                                                       &response);
                     }
                     if (response == 0)

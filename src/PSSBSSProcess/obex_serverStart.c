@@ -35,8 +35,7 @@ int obex_serverStart(struct obex *o, void *cb, unsigned char mode)
                     (&o->f298)[i] = 0;
                 o->f294 = -1;
                 o->ch.flags |= 2;
-                void (*cb)(struct obex *, int) = obex_serverEvent;
-                o->ch.cb = cb;
+                o->ch.cb = obex_serverEvent;
                 ret = 0;
                 obex_chReset(&o->ch);
             }

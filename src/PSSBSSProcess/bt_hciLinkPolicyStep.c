@@ -18,15 +18,14 @@ void bt_hciLinkPolicyStep(unsigned char step) __asm__("FUN_081ece24");
 
 void bt_hciLinkPolicyStep(unsigned char step)
 {
+    struct bt_glob *g;
+
     switch (step) {
     case 1:
         bt_hciTmrA.cb = bt_hciCmdComplete;
         bt_hciTmrEv = 14;
-        {
-            struct bt_glob *g = &bt_glob;
-
-            le16_put(&g->f63, g->f20ee);
-        }
+        g = &bt_glob;
+        le16_put(&g->f63, g->f20ee);
         bt_hciSend(0x80f, 2);
         return;
     case 3:

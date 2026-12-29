@@ -15,6 +15,7 @@ int bt_scoConnRequest(unsigned char ev, unsigned char *p)
     struct bt_sco *s;
     int fail;
     struct bt_lnk *k;
+    char *b;
 
     for (i = 0; i < 7; i++) {
         l = &bt_glob.lnk[i];
@@ -33,10 +34,8 @@ int bt_scoConnRequest(unsigned char ev, unsigned char *p)
             struct bt_glob *g = &bt_glob;
 
             if (g->cur != 0 && ((struct bt_hciCmd *)g->cur)->op == 27) {
-                {
-                    char *b = (char *)&bt_glob.tmrCb - 32;
-                    *(void **)(b + 32) = 0;
-                }
+                b = (char *)&bt_glob.tmrCb - 32;
+                *(void **)(b + 32) = 0;
                 g->cur = 0;
                 g->scoLnk = l;
                 g->scoHandle = s->handle;

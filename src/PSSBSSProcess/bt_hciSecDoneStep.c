@@ -23,6 +23,8 @@ void bt_hciSecDoneStep(unsigned char step) __asm__("FUN_081f3680");
 
 void bt_hciSecDoneStep(unsigned char step)
 {
+    struct bt_glob *g;
+
     ((struct bt_secReq *)bt_glob.cur)->busy = 0;
     switch (step) {
     case 3:
@@ -34,16 +36,13 @@ void bt_hciSecDoneStep(unsigned char step)
         bt_glob.f31 = 0xf2;
         break;
     }
-    {
-        struct bt_glob *g = &bt_glob;
-
-        if (bt_hciTmrA.f2c != 0)
-            bt_lnkNotify42(((struct bt_secReq *)g->cur)->lnk);
-        else {
-            ((struct bt_secReq *)g->cur)->lnk->f78 |= 2;
-            ((struct bt_secReq *)g->cur)->lnk->f7a = 0;
-            bt_lnkSecRun(((struct bt_secReq *)g->cur)->lnk);
-        }
+    g = &bt_glob;
+    if (bt_hciTmrA.f2c != 0)
+        bt_lnkNotify42(((struct bt_secReq *)g->cur)->lnk);
+    else {
+        ((struct bt_secReq *)g->cur)->lnk->f78 |= 2;
+        ((struct bt_secReq *)g->cur)->lnk->f7a = 0;
+        bt_lnkSecRun(((struct bt_secReq *)g->cur)->lnk);
     }
 out:
     bt_hciClear();

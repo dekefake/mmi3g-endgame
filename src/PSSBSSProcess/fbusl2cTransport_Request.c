@@ -69,14 +69,13 @@ static int sFbusl2cTransport_SetMode(struct fbusl2cTransport *t, struct fbusl2cT
 {
     struct FbusPhonet_req req;
     int tmp;
+    struct fbusl2cTransport_cfg *c;
 
     t->x20 = 2;
-    {
-        struct fbusl2cTransport_cfg *c = &r->cfg;
-        tmp = r->cfg.a;
-        t->x3c = c->b;
-        t->x40 = c->c;
-    }
+    c = &r->cfg;
+    tmp = r->cfg.a;
+    t->x3c = c->b;
+    t->x40 = c->c;
     t->x44 = 0;
     switch (tmp) {
     case 1:

@@ -223,14 +223,12 @@ void bt_l2chEvent(struct bt_l2ch *c, unsigned int ev)
 {
     int r;
     unsigned short why;
+    struct bt_lnk *l;
 
     if (c->cid == 0)
         return;
-    {
-        struct bt_lnk *l = c->lnk;
-
-        bt_glob.ev.lnk = l;
-    }
+    l = c->lnk;
+    bt_glob.ev.lnk = l;
     bt_glob.ev.reg = c->reg;
     switch (ev) {
     case 16:

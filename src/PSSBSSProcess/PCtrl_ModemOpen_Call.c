@@ -75,18 +75,16 @@ int PCtrl_ModemOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct P
     char writeName[64];
     struct ModemOpen_resp resp;
     int ret = 1;
+    char *w;
 
     memset(&sc, 0, sizeof(sc));
     name[0] = str_empty[0];
     memset(name + 1, 0, sizeof(name) - 1);
     readName[0] = str_empty[0];
     memset(readName + 1, 0, sizeof(readName) - 1);
-    {
-        char *w = writeName;
-
-        *w = str_empty[0];
-        memset(w + 1, 0, sizeof(writeName) - 1);
-    }
+    w = writeName;
+    *w = str_empty[0];
+    memset(w + 1, 0, sizeof(writeName) - 1);
     if (p != 0) {
         if (pInstData == 0)
             CDispatcher_SendError2Router(p->owner, "PCtrl_ModemOpen_Call(), invalid parameter \"pInstData\".");

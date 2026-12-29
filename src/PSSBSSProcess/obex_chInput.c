@@ -16,6 +16,7 @@ void obex_chInput(struct obex *o, unsigned char *data, unsigned short len)
     unsigned char k;
     unsigned char b;
     unsigned short l;
+    unsigned char *need;
 
     if (c->f24 == 0)
         return;
@@ -94,21 +95,19 @@ void obex_chInput(struct obex *o, unsigned char *data, unsigned short len)
                     return;
                 break;
             case 4:
-                {
-                    unsigned char *need = &c->f25;
-                    c->f23 = c->f0;
-                    k = 1;
-                    switch (c->f0 & 0xc0) {
-                    case 0x00:
-                    case 0x40:
-                        k = 2;
-                        break;
-                    case 0xc0:
-                        k = 4;
-                        break;
-                    }
-                    *need = k;
+                need = &c->f25;
+                c->f23 = c->f0;
+                k = 1;
+                switch (c->f0 & 0xc0) {
+                case 0x00:
+                case 0x40:
+                    k = 2;
+                    break;
+                case 0xc0:
+                    k = 4;
+                    break;
                 }
+                *need = k;
                 c->f24 = 5;
                 c->f12 += c->f25 + 1;
                 goto next;
