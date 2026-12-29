@@ -496,60 +496,77 @@ static inline int32_t sbcenc_mul(int32_t a, int32_t b)
 	return t << 1;
 }
 
-static inline int32_t sbcenc_mul4(int32_t a, int32_t b, int32_t c, int32_t d, const int32_t *cosine)
-{
-	int32_t t = sbcenc_mul(a, cosine[1]);
-
-	t = _sadd(t, sbcenc_mul(b, cosine[3]));
-	t = _sadd(t, sbcenc_mul(c, cosine[9]));
-	return _sadd(t, sbcenc_mul(d, cosine[11]));
-}
-
 void sbcenc_matrix_8_subbands(struct sbc_encoder_state *state)
 {
 	int32_t *Y = state->Y;
 	int32_t *S = state->S;
-	int32_t a, b, c, d;
-	int32_t t0, t1, t2, t3, t4, t5;
-	int32_t even0, even1, even2, even3;
-	int32_t odd0, odd1, odd2, odd3;
+	int32_t t0, t1, t2, t3, t4, t5, p0, p1, q0, q1;
+	int32_t e0, e1, e2, e3;
+	int32_t m0, m1, m2, m3;
+	int32_t a0, b0, c0, d0, a1, b1, c1, d1;
+	int32_t o;
 	int i;
 
-	a = _sadd(Y[1], Y[7]);
-	b = _sadd(Y[3], Y[5]);
-	c = SUB(Y[9], Y[15]);
-	d = SUB(Y[11], Y[13]);
-	odd0 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[0]);
-	odd1 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[1]);
-	odd2 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[2]);
-	odd3 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[3]);
+	a0 = sbcenc_add(Y[0], Y[8]);
+	c0 = Y[4];
+	b0 = sbcenc_add(Y[2], Y[6]);
+	d0 = SUB(Y[10], Y[14]);
+	a1 = sbcenc_add(Y[1], Y[7]);
+	b1 = sbcenc_add(Y[3], Y[5]);
+	d1 = SUB(Y[11], Y[13]);
+	c1 = SUB(Y[9], Y[15]);
 
-	a = _sadd(Y[0], Y[8]);
-	b = _sadd(Y[2], Y[6]);
-	c = Y[4];
-	d = SUB(Y[10], Y[14]);
-	t0 = sbcenc_mul(c, sbc_cos_matrix_8[0][4]);
-	t1 = sbcenc_mul(a, sbc_cos_matrix_8[0][0]);
-	t2 = sbcenc_mul(b, sbc_cos_matrix_8[0][2]);
-	t3 = sbcenc_mul(d, sbc_cos_matrix_8[0][10]);
-	t4 = sbcenc_mul(b, sbc_cos_matrix_8[0][10]);
-	t5 = sbcenc_mul(d, sbc_cos_matrix_8[0][2]);
-	even0 = _sadd(_sadd(t0, t1), _sadd(t2, t3));
-	even1 = _sadd(SUB(t0, t1), SUB(t4, t5));
-	even2 = SUB(SUB(t0, t1), SUB(t4, t5));
-	even3 = SUB(_sadd(t0, t1), _sadd(t2, t3));
-
-	S[0] = _sadd(even0, odd0);
-	S[7] = SUB(even0, odd0);
-	S[1] = _sadd(even1, odd1);
-	S[6] = SUB(even1, odd1);
-	S[2] = _sadd(even2, odd2);
-	S[5] = SUB(even2, odd2);
-	S[3] = _sadd(even3, odd3);
-	S[4] = SUB(even3, odd3);
+	t0 = sbcenc_mul(c0, sbc_cos_matrix_8[0][4]);
 
 	for (i = 0; i < 16; i++)
 		Y[i] = 0;
+
+	t1 = sbcenc_mul(a0, sbc_cos_matrix_8[0][0]);
+	p0 = sbcenc_add(t0, t1);
+	p1 = SUB(t0, t1);
+	t2 = sbcenc_mul(b0, sbc_cos_matrix_8[0][2]);
+	t3 = sbcenc_mul(d0, sbc_cos_matrix_8[0][10]);
+	q0 = sbcenc_add(t2, t3);
+	t4 = sbcenc_mul(b0, sbc_cos_matrix_8[0][10]);
+	t5 = sbcenc_mul(d0, sbc_cos_matrix_8[0][2]);
+	q1 = SUB(t4, t5);
+
+	e0 = sbcenc_add(p0, q0);
+
+	m0 = sbcenc_mul(a1, sbc_cos_matrix_8[0][1]);
+	m1 = sbcenc_mul(b1, sbc_cos_matrix_8[0][3]);
+	m2 = sbcenc_mul(c1, sbc_cos_matrix_8[0][9]);
+	m3 = sbcenc_mul(d1, sbc_cos_matrix_8[0][11]);
+	o = sbcenc_add(sbcenc_add(sbcenc_add(m0, m1), m2), m3);
+	S[0] = sbcenc_add(e0, o);
+	S[7] = SUB(e0, o);
+
+	e1 = sbcenc_add(p1, q1);
+	m0 = sbcenc_mul(a1, sbc_cos_matrix_8[1][1]);
+	m1 = sbcenc_mul(b1, sbc_cos_matrix_8[1][3]);
+	m2 = sbcenc_mul(c1, sbc_cos_matrix_8[1][9]);
+	m3 = sbcenc_mul(d1, sbc_cos_matrix_8[1][11]);
+	o = sbcenc_add(sbcenc_add(sbcenc_add(m0, m1), m2), m3);
+	S[1] = sbcenc_add(e1, o);
+	S[6] = SUB(e1, o);
+
+	e2 = SUB(p1, q1);
+	m0 = sbcenc_mul(a1, sbc_cos_matrix_8[2][1]);
+	m1 = sbcenc_mul(b1, sbc_cos_matrix_8[2][3]);
+	m2 = sbcenc_mul(c1, sbc_cos_matrix_8[2][9]);
+	m3 = sbcenc_mul(d1, sbc_cos_matrix_8[2][11]);
+	o = sbcenc_add(sbcenc_add(sbcenc_add(m0, m1), m2), m3);
+	S[2] = sbcenc_add(e2, o);
+	S[5] = SUB(e2, o);
+
+	e3 = SUB(p0, q0);
+	m0 = sbcenc_mul(a1, sbc_cos_matrix_8[3][1]);
+	m1 = sbcenc_mul(b1, sbc_cos_matrix_8[3][3]);
+	m2 = sbcenc_mul(c1, sbc_cos_matrix_8[3][9]);
+	m3 = sbcenc_mul(d1, sbc_cos_matrix_8[3][11]);
+	o = sbcenc_add(sbcenc_add(sbcenc_add(m0, m1), m2), m3);
+	S[3] = sbcenc_add(e3, o);
+	S[4] = SUB(e3, o);
 }
 
 void sbcenc_matrix_4_subbands(struct sbc_encoder_state *state)
