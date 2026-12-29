@@ -18262,3 +18262,5 @@ split src/MMI3GApplication/swdl/swdlObjectDestructors.cc
 split src/MMI3GApplication/hb/serviceBaseDestructors.cc
 split src/MMI3GApplication/hb/serviceObjectDestructors.cc
 split src/MMI3GApplication/xac/xacServiceDestructors.cc
+split src/MMI3GApplication/nav/CMostStreamFieldAdapters.cc
+split src/MMI3GApplication/event/CHBStreamPayloadConstructors.cc
