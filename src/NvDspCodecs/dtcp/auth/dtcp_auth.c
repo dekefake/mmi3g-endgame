@@ -1,6 +1,4 @@
 #include "dtcp_auth.h"
-#include "../bn/dtcp_core.c"
-#include "../bn/bn_lib.c"
 
 BN_ULONG rotate_left(BN_ULONG x, int n)
 {
@@ -45,13 +43,6 @@ void xor_words_2(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
 {
     r[0] = a[0] ^ b[0];
     r[1] = a[1] ^ b[1];
-}
-
-int BN_mod_sub_quick(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m)
-{
-    BN_sub(r, a, b);
-    if (r->neg) BN_add(r, r, m);
-    return 1;
 }
 
 void point_init(Point *point)

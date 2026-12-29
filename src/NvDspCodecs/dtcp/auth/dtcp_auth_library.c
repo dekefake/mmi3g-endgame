@@ -1,0 +1,7 @@
+#include "../bn/dtcp_core.c"
+#include "../bn/bn_lib.c"
+#include "dtcp_auth.h"
+#include "bn_mod.c"
+#include "ec_point.c"
+#include "message.c"
+#include "dtcp_auth.c"
