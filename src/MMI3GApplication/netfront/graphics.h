@@ -7,11 +7,19 @@ typedef struct GraphicsDevice GraphicsDevice;
 typedef struct Graphics Graphics;
 
 struct GraphicsOps {
-	char pad_0[0x38];
+	char pad_0[0x24];
+	int (*op24)();
+	char pad_28[0x4];
+	void (*op2c)();
+	int (*op30)();
+	int (*op34)();
 	int (*open)();
-	char pad_3c[0x4];
+	void (*op3c)();
 	void (*drawBitmap)();
-	char pad_44[0x10];
+	char pad_44[0x4];
+	void (*op48)();
+	void (*op4c)();
+	void (*op50)();
 	int (*copy)();
 	void (*fillRect)();
 	void (*tileImage)();
@@ -20,7 +28,8 @@ struct GraphicsOps {
 	void (*endClip)();
 	char pad_6c[0x8];
 	void (*setFont)();
-	char pad_78[0x8];
+	void (*op78)();
+	void (*op7c)();
 	int (*op80)();
 	int (*op84)();
 	void (*op88)();
@@ -40,11 +49,13 @@ struct GraphicsOps {
 	void (*opdc)();
 	void (*ope0)();
 	void (*ope4)();
-	char pad_e8[0x4];
+	void (*ope8)();
 	void (*opec)();
 	char pad_f0[0x4];
 	void (*opf4)();
 	void (*opf8)();
+	char pad_fc[0x4];
+	void (*op100)();
 };
 
 struct Rect {

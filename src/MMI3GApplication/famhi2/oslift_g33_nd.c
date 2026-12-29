@@ -29,28 +29,6 @@ L2:
     ;
 }
 
-int f_08a3f39a(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) __asm__("FUN_08a3f39a");
-int f_08a3f39a(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
-{
-    int t4;
-    t4 = ((int (*)())F(F(F(a0, 5936, int), 128, int), 36, int))(F(a0, 5944, int), a1, a2, a3, a4, a5);
-    return t4;
-}
-
-int f_08a3f432(void *a0, void *a1, void *a2, void *a3, void *a4) __asm__("FUN_08a3f432");
-int f_08a3f432(void *a0, void *a1, void *a2, void *a3, void *a4)
-{
-    int t4;
-    t4 = ((int (*)())F(F(F(a0, 5936, int), 128, int), 52, int))(F(a0, 5944, int), a1, a2, a3, a4);
-    return t4;
-}
-
-void f_08a3fb4a(void *a0, void *a1, void *a2, void *a3, void *a4) __asm__("FUN_08a3fb4a");
-void f_08a3fb4a(void *a0, void *a1, void *a2, void *a3, void *a4)
-{
-    ((void (*)())F(F(F(a0, 5936, int), 128, int), 124, int))(F(a0, 5944, int), a1, a2, a3, a4);
-}
-
 int f_08a41074(void *a0, void *a1, int a2, void *a3) __asm__("FUN_08a41074");
 int f_08a41074(void *a0, void *a1, int a2, void *a3)
 {

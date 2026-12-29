@@ -31,6 +31,18 @@ void GraphicsOpA4(Graphics *g, int a, int b) __asm__("FUN_08a3fe86");
 void GraphicsOpC8(Graphics *g, int a, int b, int c, int d) __asm__("FUN_08a3ffe6");
 void GraphicsOpCC(Graphics *g, int a, int b, int c, int d) __asm__("FUN_08a40014");
 void GraphicsOpEC(Graphics *g, int a, int b, int c, int d, int e, int f) __asm__("FUN_08a4006a");
+int GraphicsOp24(Graphics *g, int a, int b, int c, int d, int e) __asm__("FUN_08a3f39a");
+void GraphicsOp2C(Graphics *g, int a, int b, int c) __asm__("FUN_08a3f3ea");
+int GraphicsOp30(Graphics *g, int a, int b, int c) __asm__("FUN_08a3f40e");
+int GraphicsOp34(Graphics *g, int a, int b, int c, int d) __asm__("FUN_08a3f432");
+void GraphicsOp3C(Graphics *g, int a, int b, int c) __asm__("FUN_08a3f4c4");
+void GraphicsOp78(Graphics *g, int a, int b, int c) __asm__("FUN_08a3fb24");
+void GraphicsOp7C(Graphics *g, int a, int b, int c, int d) __asm__("FUN_08a3fb4a");
+void GraphicsOp48(Graphics *g, int a, int b, int c) __asm__("FUN_08a3fb76");
+void GraphicsOp4C(Graphics *g, int a, int b, int c) __asm__("FUN_08a3fb9c");
+void GraphicsOp50(Graphics *g, int a, int b, int c) __asm__("FUN_08a3fbc2");
+void GraphicsOpE8(Graphics *g, int a, int b, int c) __asm__("FUN_08a40042");
+void GraphicsOp100(Graphics *g, int a, int b, int c) __asm__("FUN_08a400a0");
 int SlimStrlen() __asm__("FUN_08a69288");
 int RectSet() __asm__("FUN_08aeeb24");
 void RectCopy() __asm__("FUN_08aeeb60");
@@ -255,4 +267,65 @@ void GraphicsOpCC(Graphics *g, int a, int b, int c, int d)
 void GraphicsOpEC(Graphics *g, int a, int b, int c, int d, int e, int f)
 {
 	g->device->ops->opec(a, b, c, d, e, f);
+}
+
+int GraphicsOp24(Graphics *g, int a, int b, int c, int d, int e)
+{
+	return g->device->ops->op24(g->context, a, b, c, d, e);
+}
+
+void GraphicsOp2C(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op2c(g->context, a, b, c);
+}
+
+int GraphicsOp30(Graphics *g, int a, int b, int c)
+{
+	return g->device->ops->op30(g->context, a, b, c);
+}
+
+int GraphicsOp34(Graphics *g, int a, int b, int c, int d)
+{
+	return g->device->ops->op34(g->context, a, b, c, d);
+}
+
+void GraphicsOp3C(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op3c(g->context, a, b, c);
+}
+
+void GraphicsOp78(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op78(g->context, a, b, c);
+}
+
+void GraphicsOp7C(Graphics *g, int a, int b, int c, int d)
+{
+	g->device->ops->op7c(g->context, a, b, c, d);
+}
+
+void GraphicsOp48(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op48(g->context, a, b, c);
+}
+
+void GraphicsOp4C(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op4c(g->context, a, b, c);
+}
+
+void GraphicsOp50(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->op50(g->context, a, b, c);
+}
+
+void GraphicsOpE8(Graphics *g, int a, int b, int c)
+{
+	g->device->ops->ope8(g->context, a, b, c);
+}
+
+void GraphicsOp100(Graphics *g, int a, int b, int c)
+{
+	if (g->device->ops->op100)
+		g->device->ops->op100(g->context, a, b, c);
 }
