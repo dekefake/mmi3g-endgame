@@ -1,7 +1,15 @@
 # address size source section flags
+8079c260 11c src/NvDspCodecs/md5/md5.c .text:_md5_encode
+8079c37c cc src/NvDspCodecs/md5/md5.c .text:_md5_decode
+8079c448 2030 src/NvDspCodecs/md5/md5.c .text:_md5_transform
+8079e478 90 src/NvDspCodecs/md5/md5.c .text:_md5_init
+8079e6e4 f4 src/NvDspCodecs/md5/md5.c .text:_md5_final
+8079e7d8 60 src/NvDspCodecs/md5/md5.c .text:_md5_digest
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
 807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
 807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
 807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
+8085cbb0 40 src/NvDspCodecs/md5/md5.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const

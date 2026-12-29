@@ -329,7 +329,6 @@
 8085cb58 8 src/NvDspCodecs/wrappers/mp4vdec_name.c
 8085cb68 20 src/NvDspCodecs/dtcp/m6_round_rotations.c
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
-8085cbb0 40 src/NvDspCodecs/md5/md5_shifts.c
 8085cbf0 18 src/NvDspCodecs/mixer/mcbsp_codec_dev_params.c
 8085cc08 18 src/NvDspCodecs/mixer/mcbsp_codec_edma_config.c
 8085cca8 18 src/NvDspCodecs/mixer/mcasp_edma_config.c
