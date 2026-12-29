@@ -73,6 +73,10 @@
 80844728 2d0 src/NvDspCodecs/divx3/divx3_mb_intra_vlc.c
 808449f8 910 src/NvDspCodecs/divx3/divx3_mb_inter_vlc.c
 80845308 c src/NvDspCodecs/divx3/divx3_mc_half_funcs.c
+80845328 1800 src/NvDspCodecs/wma/wma_fft_twiddles.c
+80846b28 9cd4 src/NvDspCodecs/wma/wma_vlc_tables.c
+80850800 e68 src/NvDspCodecs/wma/wma_math_tables.c
+80851668 37c src/NvDspCodecs/wma/wma_mdct_tables.c
 808519e8 64 src/NvDspCodecs/wma/wma_version_string.c
 80851e50 200 src/NvDspCodecs/vc1/vc1_interlaced_cbpcy_vlc_0.c
 80852050 200 src/NvDspCodecs/vc1/vc1_interlaced_cbpcy_vlc_1.c
