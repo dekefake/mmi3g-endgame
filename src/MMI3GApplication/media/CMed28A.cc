@@ -52,13 +52,11 @@ struct Fwd087b9b00 {
     void f(int a) __asm__("FUN_087b9b00");
 };
 
-int fn0918d7c0(int a, int b, int c, int d) __asm__("FUN_0918d7c0");
+void fn0918d7c0(int a, unsigned long long b, int d) __asm__("FUN_0918d7c0");
 
 void Fwd087b9b00::f(int a)
 {
-    int x = m_418;
-    __asm__("" : "+r"(x));
-    fn0918d7c0(m_468, x, 0, a);
+    fn0918d7c0(m_468, (unsigned)m_418, a);
 }
 
 class Obj087d0b0c {

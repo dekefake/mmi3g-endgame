@@ -44,18 +44,22 @@ int f0898da68(ObjDa68 *self)
     return 0;
 }
 
+static inline const InnerDa68 &getInnerDa68(const StateDa68 *st, int &state)
+{
+    state = st->m_194;
+    return st->m_9c;
+}
+
 int f0897e8a8(ObjDa68 *self) __asm__("FUN_0897e8a8");
 int f0897e8a8(ObjDa68 *self)
 {
-    StateDa68 *st = self->m_4e4->m_14;
-    register unsigned long ip __asm__("r9") = 0x9c;
-    ip += (unsigned long)st;
-    InnerDa68 *in = (InnerDa68 *)ip;
-    if (st->m_194 != 2)
+    int state;
+    const InnerDa68 &in = getInnerDa68(self->m_4e4->m_14, state);
+    if (state != 2)
         return 0;
     int cnt = 0;
-    for (int i = 0; i < in->m_cnt16; i++) {
-        if (*F084ab284(&in->m_cnt16, i) != 0)
+    for (int i = 0; i < in.m_cnt16; i++) {
+        if (*F084ab284((void *)&in.m_cnt16, i) != 0)
             cnt++;
     }
     return cnt;
