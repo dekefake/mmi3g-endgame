@@ -257,6 +257,13 @@
 807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_decode_header 4.32 -o3 -ml3
 80770608 260 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_frame 4.32 -o3 -ml3
 80770868 128 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_buffer_records 4.32 -o3 -ml3
+80772ee0 444 src/NvDspCodecs/mpeg2/mpeg2_records.c .text 4.32 -o3 -ml3
+807739a0 10 src/NvDspCodecs/mpeg2/mpeg2_more_bits.c .text 4.32 -o3 -ml3
+807739c0 20 src/NvDspCodecs/mpeg2/mpeg2_table_record.c .text 4.32 -o3 -ml3
+807739e0 68 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .text=_mpeg2_table_records 4.32 -o3 -ml3
+80773a48 1a4 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .gap=_mpeg2_init_tables 4.32 -o3 -ml3
+80773c00 1a4 src/NvDspCodecs/mpeg2/mpeg2_memory.c .text 4.32 -o3 -ml3
+80774240 d8 src/NvDspCodecs/mpeg2/mpeg2_finish_field.c .text 4.32 -o3 -ml3
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
 807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
 807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
@@ -430,13 +437,17 @@
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
 807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 807d3580 10c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_create
+807d3aa0 ec src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_get_channels 4.32 -o3 -ml3
 807d44a0 f0 src/NvDspCodecs/drivers/mcasp_md_init.c .text
 807d5760 bc src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_open
+807d5a60 b0 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_init 4.32 -o3 -ml3
+807d5d60 ac src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_change_channels 4.32 -o3 -ml3
 807d5fa0 a8 src/NvDspCodecs/drivers/mcbsp_md_init.c .text
 807d6ca0 94 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_delete
 807d7b00 80 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_get
 807d8000 6c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_put
 807d9120 28 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_init
+807d9bc0 8 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_get_channel_count 4.32 -o3 -ml3
 80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
 80817780 2180 src/NvDspCodecs/main/NvMain.c .far
 8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far

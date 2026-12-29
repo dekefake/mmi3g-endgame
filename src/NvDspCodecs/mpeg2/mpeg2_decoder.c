@@ -70,7 +70,7 @@ int mpeg2_video_picture_end(Mpeg2Decoder *decoder, Mpeg2Output *output)
         mpeg2_longjmp(decoder, 2);
     } else if (bits->position < bits->size && mpeg2_show_bits(bits, 32) == SEQUENCE_END_CODE) {
         mpeg2_skip_bits(bits, 32, decoder);
-        mpeg2_flush(decoder);
+        mpeg2_output_last_frame(decoder);
         output->consumed = (bits->position + 7) >> 3;
         memset(decoder->sequence_info, 0, 20);
         memset(decoder->user_data_info, 0, 20);
@@ -635,13 +635,14 @@ void mpeg2_start_input(Mpeg2Decoder *decoder, const unsigned *data, unsigned siz
     params.unknown_0 = 2;
     for (i = 0; i < 12; i++)
         decoder_dma_configure(decoder->dma.channel[i], &params);
+    decoder->unknown_55b = 0;
     decoder->block_planes[0] = decoder->block_buffer;
     decoder->block_planes[1] = decoder->block_buffer + 3072;
-    decoder->block_planes[2] = decoder->block_buffer + 3072 + 768;
-    decoder->unknown_55b = 0;
+    decoder->block_planes[2] = decoder->block_planes[1] + 768;
     decoder->unknown_556 = 0;
-    decoder->unknown_554 = 0;
+    decoder->unknown_55b = 0;
     decoder->unknown_4e8 = decoder->unknown_4e4;
+    decoder->unknown_554 = 0;
     memset(decoder->coefficients, 0, 9216);
 }
 
@@ -724,7 +725,7 @@ void mpeg2_library_version(Mpeg2Handle *handle, char *output)
     *output = character;
 }
 
-unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, IALG_MemRec *memory)
+unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memory)
 {
     Mpeg2BufferObject *object = memory[0].base;
     Mpeg2FrameMemory *frames;
@@ -751,7 +752,7 @@ unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, IALG_MemRec *memory)
     decoder->buffers->object->state->count = 3;
     decoder->buffers->functions->algInit(decoder->buffers, &memory[record - 1], 0, decoder->buffers->object);
     record += decoder->buffers->functions->algNumAlloc();
-    mpeg2_reset(decoder);
+    mpeg2_start_sequence(decoder);
     return record - 1;
 }
 
@@ -786,7 +787,7 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
     manager->functions->algControl(manager, 3, &status);
     picture = &display->frame->picture;
     if (display->frame) {
-        short index = display->index;
+        unsigned short index = display->index;
 
         mpeg2_display_frame(picture->planes.luma, picture->planes.cb, picture->planes.cr, decoder->horizontal_size, decoder->vertical_size);
         decode->index = index;
@@ -798,7 +799,7 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
 
                 decoder->flush = 0;
                 decoder->buffers->functions->algControl(decoder->buffers, 10, &flushed);
-                mpeg2_reset(decoder);
+                mpeg2_start_sequence(decoder);
                 decoder->display_state = 3;
                 decoder->flush = 0;
                 decoder->second_field = 0;
@@ -832,14 +833,14 @@ int mpeg2_get_frame(Mpeg2Handle *handle, Mpeg2DisplayFrame *output)
         output->planes.cb = picture->planes.cb;
         output->planes.cr = picture->planes.cr;
         output->picture_coding_type = picture->picture_coding_type;
-        output->unknown_8 = picture->unknown_15;
-        output->unknown_4 = picture->unknown_24;
+        output->interlaced = picture->interlaced;
+        output->output_limit = picture->output_limit;
         output->unknown_0 = picture->unknown_28;
-        output->unknown_2c = picture->unknown_34;
-        output->unknown_30 = picture->unknown_38;
+        output->top_field_first = picture->top_field_first;
+        output->repeat_first_field = picture->repeat_first_field;
         output->corrupt = picture->status.corrupt;
-        output->unknown_18 = picture->unknown_20;
-        output->unknown_1a = picture->unknown_1c;
+        output->display_height = picture->display_height;
+        output->display_width = picture->display_width;
         output->luma_stride = decoder->horizontal_size;
         output->chroma_stride = decoder->horizontal_size >> 1;
     }
@@ -869,7 +870,7 @@ int mpeg2_decode_header(Mpeg2Handle *handle, Mpeg2Input *input, Mpeg2Output *out
         return 8192;
     }
     if (error != 0 && error != 255 && decoding)
-        mpeg2_finish_error(decoder, error, output);
+        mpeg2_report_error(decoder, error, &output->consumed);
     return error;
 }
 
@@ -899,7 +900,7 @@ int mpeg2_decode_frame(Mpeg2Handle *handle, Mpeg2Input *input, Mpeg2Output *outp
         return 8192;
     }
     if (error != 0 && error != 255) {
-        mpeg2_finish_error(decoder, error, output);
+        mpeg2_report_error(decoder, error, &output->consumed);
         if (decoder->field_pending)
             error |= 128;
     }
