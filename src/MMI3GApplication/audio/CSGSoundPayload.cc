@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CSGSoundPayloadC1ERKS_=0x08396b6c _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 */
+/* asmtree-syms: _ZN15CSGSoundPayloadC1ERKS_=0x08396b6c _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 _ZN15CSGSoundPayloadC1Ev=0x08396a44 */
 #include "CSGSoundPayload.h"
 
 CSGSoundPayload::CSGSoundPayload(const CSGSoundPayload &other)
@@ -37,4 +37,8 @@ CSGSoundPayload::CSGSoundPayload(const CSGSoundPayload &other)
     m_level1 = other.m_level1;
     m_level2 = other.m_level2;
     m_level3 = other.m_level3;
+}
+
+CSGSoundPayload::CSGSoundPayload()
+{
 }

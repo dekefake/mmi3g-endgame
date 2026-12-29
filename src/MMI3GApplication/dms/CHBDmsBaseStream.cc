@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: strlen=0x0804cc08 memcpy=0x08049910 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN7CHBListIcE6insertEiiPKc=0x0832be38 _ZThn4_N16CHBDmsBaseStream5writeEh=0x0832b894 _ZThn4_N16CHBDmsBaseStream5writeEf=0x0832b9dc _ZThn4_N16CHBDmsBaseStream5writeEd=0x0832ba08 _ZThn4_N16CHBDmsBaseStream5writeEiPKv=0x0832ba38 _ZThn4_N16CHBDmsBaseStream5writeERK9CHBString=0x0832ba90 */
+/* asmtree-syms: strlen=0x0804cc08 memcpy=0x08049910 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN7CHBListIcE6insertEiiPKc=0x0832be38 _ZThn4_N16CHBDmsBaseStream5writeEh=0x0832b894 _ZThn4_N16CHBDmsBaseStream5writeEf=0x0832b9dc _ZThn4_N16CHBDmsBaseStream5writeEd=0x0832ba08 _ZThn4_N16CHBDmsBaseStream5writeEiPKv=0x0832ba38 _ZThn4_N16CHBDmsBaseStream5writeERK9CHBString=0x0832ba90 _ZN16CHBDmsBaseStreamC1Ejj=0x0832b580 _ZTV16CHBDmsBaseStream=0x09489690 _ZN16CHBBinaryBuilderC1Ejj=0x0832c410 */
 #include "CHBDmsBaseStream.h"
 #include "CHBList.h"
 
@@ -176,3 +176,8 @@ int CHBDmsBaseStream::readString(CHBString &value, int length)
 }
 
 template void CHBList<char>::insert(int index, int n, const char *values);
+
+CHBDmsBaseStream::CHBDmsBaseStream(unsigned capacity, unsigned increment)
+    : m_size(0), m_builder(capacity, increment), m_position(0)
+{
+}

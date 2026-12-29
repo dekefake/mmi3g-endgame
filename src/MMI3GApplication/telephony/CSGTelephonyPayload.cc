@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN21CTelephonyAttribute19C1Ev=0x08085636 _ZN21CTelephonyAttribute10C1Ev=0x08f7e2e8 _ZN21CTelephonyAttribute15C1Ev=0x08073e7c _ZN21CTelephonyAttribute20C1Ev=0x0846b924 _ZN21CTelephonyAttribute21C1Ev=0x08414084 _ZN21CTelephonyAttribute23C1Ev=0x0846b9c0 _ZN21CTelephonyAttribute27C1Ev=0x08414b24 _ZN19CSGTelephonyPayloadC1ERKS_=0x08471580 memcpy=0x08049910 */
+/* asmtree-syms: _ZN21CTelephonyAttribute19C1Ev=0x08085636 _ZN21CTelephonyAttribute10C1Ev=0x08f7e2e8 _ZN21CTelephonyAttribute15C1Ev=0x08073e7c _ZN21CTelephonyAttribute20C1Ev=0x0846b924 _ZN21CTelephonyAttribute21C1Ev=0x08414084 _ZN21CTelephonyAttribute23C1Ev=0x0846b9c0 _ZN21CTelephonyAttribute27C1Ev=0x08414b24 _ZN19CSGTelephonyPayloadC1ERKS_=0x08471580 memcpy=0x08049910 _ZN19CSGTelephonyPayloadC1Ev=0x084710e4 */
 #include "CHBString.h"
 
 struct CTelephonyAttribute19 {
@@ -55,6 +55,7 @@ struct CTelephonyDuration {
 
 class CSGTelephonyPayload {
 public:
+    CSGTelephonyPayload();
     CSGTelephonyPayload(const CSGTelephonyPayload &payload);
 
 private:
@@ -172,4 +173,8 @@ CSGTelephonyPayload::CSGTelephonyPayload(const CSGTelephonyPayload &payload)
     m_response14 = payload.m_response14;
     m_response16 = payload.m_response16;
     m_response17 = payload.m_response17;
+}
+
+CSGTelephonyPayload::CSGTelephonyPayload()
+{
 }

@@ -449,6 +449,8 @@ public:
 
 private:
     struct SRecord {
+        SRecord();
+
         int m_index;
         int m_id;
         int m_8[261];

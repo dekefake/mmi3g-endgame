@@ -1,0 +1,7 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN19CGNavAppMessageDataC1Ev=0x08179444 _ZN18CGNavAppAttributeAC1Ev=0x0814d510 _ZN18CGNavAppAttributeBC1Ev=0x0833d098 _ZN18CGNavAppAttributeGC1Ev=0x08141658 _ZN18CGNavAppAttributeIC1Ev=0x08345418 _ZN18CGNavAppAttributeJC1Ev=0x08340e70 _ZN18CGNavAppAttributeKC1Ev=0x080fe408 _ZN18CGNavAppAttributeDC1Ev=0x08343ed8 _ZN18CGNavAppAttributeFC1Ev=0x08146ebc _ZN18CGNavAppAttributeHC1Ev=0x0833eed4 _ZN18CGNavAppAttributePC1Ev=0x0833fb94 _ZN18CGNavAppAttributeLC1Ev=0x08335684 _ZN18CGNavAppAttributeMC1Ev=0x080c1658 _ZN18CGNavAppAttributeNC1Ev=0x0816d8e4 _ZN18CGNavAppAttributeOC1Ev=0x08345548 _ZN18CGNavAppAttributeQC1Ev=0x08339182 _ZN18CGNavAppAttributeRC1Ev=0x0833922a _ZN18CGNavAppAttributeSC1Ev=0x0813bdbc _ZN18CGNavAppAttributeTC1Ev=0x0833c870 _ZN18CGNavAppAttributeUC1Ev=0x0833c740 _ZN18CGNavAppAttributeVC1Ev=0x08339e40 _ZN18CGNavAppAttributeWC1Ev=0x08131134 _ZN18CGNavAppAttributeXC1Ev=0x08132e50 _ZN18CGNavAppAttributeCC1Ev=0x08073e7c _ZN18CGNavAppAttributeYC1Ev=0x0807dd08 */
+#include "CGNavAppStub.h"
+
+CGNavAppMessageData::CGNavAppMessageData()
+{
+}

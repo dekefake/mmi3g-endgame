@@ -123,6 +123,7 @@ private:
 
 class CSNCNavRouteGuidanceData {
 public:
+    CSNCNavRouteGuidanceData();
     CSNCNavRouteGuidanceData(const CSNCNavRouteGuidanceData &other);
 
     CNavValue81cfb9c m_0;

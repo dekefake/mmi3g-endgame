@@ -53,6 +53,7 @@ struct CSoundAttribute15 {
 
 class CSGSoundPayload {
 public:
+    CSGSoundPayload();
     CSGSoundPayload(const CSGSoundPayload &other);
 
     const CSoundAttribute0 &attribute0() const { return m_attribute0; }

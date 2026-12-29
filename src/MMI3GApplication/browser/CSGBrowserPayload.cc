@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CBrowserVersionC1Ev=0x08c7aa10 _ZN13CBrowserStateC1Ev=0x08f663c4 _ZN18CBrowserFilterListC1Ev=0x08f6f5c0 _ZN18CBrowserEntryStateC1Ev=0x08f66aa0 _ZN17CBrowserSelectionC1Ev=0x08f66838 _ZN17CSGBrowserPayloadC1ER12CValueStream=0x08f6be34 */
+/* asmtree-syms: _ZN15CBrowserVersionC1Ev=0x08c7aa10 _ZN13CBrowserStateC1Ev=0x08f663c4 _ZN18CBrowserFilterListC1Ev=0x08f6f5c0 _ZN18CBrowserEntryStateC1Ev=0x08f66aa0 _ZN17CBrowserSelectionC1Ev=0x08f66838 _ZN17CSGBrowserPayloadC1ER12CValueStream=0x08f6be34 _ZN17CSGBrowserPayloadC1Ev=0x08f6ba00 */
 #include "CBrowserState.h"
 
 struct CBrowserVersion {
@@ -23,6 +23,7 @@ struct CBrowserSelection {
 };
 
 struct CSGBrowserPayload {
+    CSGBrowserPayload();
     CSGBrowserPayload(CValueStream &stream);
 
     CBrowserVersion m_0;
@@ -73,4 +74,8 @@ CValueStream &operator>>(CValueStream &stream, CSGBrowserPayload &payload) __asm
 CSGBrowserPayload::CSGBrowserPayload(CValueStream &stream)
 {
     stream >> *this;
+}
+
+CSGBrowserPayload::CSGBrowserPayload()
+{
 }

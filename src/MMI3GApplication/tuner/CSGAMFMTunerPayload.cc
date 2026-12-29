@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN20CAMFMTunerAttribute0C1Ev=0x08445f14 _ZN20CAMFMTunerAttribute3C1Ev=0x08446330 _ZN21CAMFMTunerAttribute19C1Ev=0x08446828 _ZN20CAMFMTunerAttribute8C1Ev=0x08446000 _ZN21CAMFMTunerAttribute10C1Ev=0x08445d98 _ZN21CAMFMTunerAttribute13C1Ev=0x08f6cbb0 _ZN21CAMFMTunerAttribute15C1Ev=0x08f6ca14 _ZN21CAMFMTunerAttribute11C1Ev=0x08f6ca2c _ZN19CSGAMFMTunerPayloadC1ERKS_=0x08448410 memcpy=0x08049910 */
+/* asmtree-syms: _ZN20CAMFMTunerAttribute0C1Ev=0x08445f14 _ZN20CAMFMTunerAttribute3C1Ev=0x08446330 _ZN21CAMFMTunerAttribute19C1Ev=0x08446828 _ZN20CAMFMTunerAttribute8C1Ev=0x08446000 _ZN21CAMFMTunerAttribute10C1Ev=0x08445d98 _ZN21CAMFMTunerAttribute13C1Ev=0x08f6cbb0 _ZN21CAMFMTunerAttribute15C1Ev=0x08f6ca14 _ZN21CAMFMTunerAttribute11C1Ev=0x08f6ca2c _ZN19CSGAMFMTunerPayloadC1ERKS_=0x08448410 memcpy=0x08049910 _ZN19CSGAMFMTunerPayloadC1Ev=0x08448130 */
 #include "CHBString.h"
 
 struct CAMFMTunerAttribute0 {
@@ -51,6 +51,7 @@ struct CAMFMTunerAttribute11 {
 
 class CSGAMFMTunerPayload {
 public:
+    CSGAMFMTunerPayload();
     CSGAMFMTunerPayload(const CSGAMFMTunerPayload &payload);
 
 private:
@@ -104,4 +105,8 @@ CSGAMFMTunerPayload::CSGAMFMTunerPayload(const CSGAMFMTunerPayload &payload)
     m_attribute17 = payload.m_attribute17;
     m_attribute11 = payload.m_attribute11;
     m_attribute18 = payload.m_attribute18;
+}
+
+CSGAMFMTunerPayload::CSGAMFMTunerPayload()
+{
 }

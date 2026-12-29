@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CSGNavClientBaseC2EPv=0x080fb98c _ZTV15CGTmcNavDevCtrl=0x093e750c _ZN15CGTmcNavDevCtrlC2Ei=0x080f90e4 _ZN21CTmcReferencePositionC1Eii=0x08ca8360 */
+/* asmtree-syms: _ZN16CSGNavClientBaseC2EPv=0x080fb98c _ZTV15CGTmcNavDevCtrl=0x093e750c _ZN15CGTmcNavDevCtrlC2Ei=0x080f90e4 _ZN21CTmcReferencePositionC1Eii=0x08ca8360 _ZN15CGTmcNavDevCtrlD1Ev=0x080f907c _ZN16CSGNavClientBaseD2Ev=0x080fb9f8 */
 #include "CGTmcNavDevCtrl.h"
 
 int absolute(int value) __asm__("FUN_0804cdac");
@@ -64,4 +64,8 @@ void CGTmcNavDevCtrl::onRouteDistanceUpdate(const int &distance, const int &stat
             m_routeDistance = distance;
         }
     }
+}
+
+CGTmcNavDevCtrl::~CGTmcNavDevCtrl()
+{
 }

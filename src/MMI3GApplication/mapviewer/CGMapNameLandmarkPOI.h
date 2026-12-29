@@ -21,6 +21,7 @@ public:
 
 class CGMapNameLandmarkPOI : public CGMapNameIcon {
 public:
+    CGMapNameLandmarkPOI();
     virtual ~CGMapNameLandmarkPOI();
     virtual void draw(CGMapNameDrawContext *context, int pass, int isAll, void *target) __asm__("FUN_0929d420");
     virtual void release(CGMapNameDrawContext *context) __asm__("FUN_0929d71c");

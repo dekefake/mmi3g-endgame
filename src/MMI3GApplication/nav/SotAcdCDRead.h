@@ -46,6 +46,7 @@ public:
     };
     enum { MaxIndexSize = 0x3b000, MaxChunkSize = 8192, ExternalChunk = 64, SectorSize = 2048, Alignment = 512 };
 
+    explicit SotAcdCDRead(const SotAcdCDConfig *config);
     static void swapBytes(char *data, int size) __asm__("FUN_08f4410e");
     char *align(char *address) const __asm__("FUN_08f44198");
     void init(SotAcdMemory *memory) __asm__("FUN_08f441bc");

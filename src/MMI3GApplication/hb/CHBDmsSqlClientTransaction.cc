@@ -612,3 +612,7 @@ void CHBDmsSqlClientTransaction::bind(const CHBVariant &value)
         m_bindings.addRow(builder.list());
     }
 }
+
+CHBDmsTransactionStep::~CHBDmsTransactionStep()
+{
+}

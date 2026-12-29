@@ -464,6 +464,7 @@ class CHBInputStream;
 
 class CGNavAppMessageData {
 public:
+    CGNavAppMessageData();
     CGNavAppMessageData(CHBInputStream &stream);
     CGNavAppMessageData(const CGNavAppMessageData &other);
     ~CGNavAppMessageData();

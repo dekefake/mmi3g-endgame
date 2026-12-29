@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN24CMapWatchdogListenerBaseD2Ev=0x08d5bfe4 _ZN20CMapWatchdogListenerD1Ev=0x08557174 _ZTV20CMapWatchdogListener=0x0955b6c0 _ZN20CMapPresentationBaseD2Ev=0x08d45134 _ZN16CMapPresentationD1Ev=0x08557688 _ZTV16CMapPresentation=0x0955b728 */
+/* asmtree-syms: _ZN24CMapWatchdogListenerBaseD2Ev=0x08d5bfe4 _ZN20CMapWatchdogListenerD1Ev=0x08557174 _ZTV20CMapWatchdogListener=0x0955b6c0 _ZN20CMapPresentationBaseD2Ev=0x08d45134 _ZN16CMapPresentationD1Ev=0x08557688 _ZTV16CMapPresentation=0x0955b728 _ZN16CMapPresentationC1EP16IGMapViewFactory=0x085575bc _ZN20CMapPresentationBaseC2EP16IGMapViewFactory=0x08d44824 */
 #pragma interface
 
 class CMapWatchdogListenerBase {
@@ -15,8 +15,11 @@ public:
     virtual void notify0();
 };
 
+class IGMapViewFactory;
+
 class CMapPresentationBase {
 public:
+    CMapPresentationBase(IGMapViewFactory *factory);
     virtual ~CMapPresentationBase();
 
 private:
@@ -104,6 +107,7 @@ public:
 
 class CMapPresentation : public CMapPresentationBase, public IMapPresentation1, public IMapPresentation2, public IMapPresentation3, public IMapPresentation4, public IMapPresentation5, public IMapPresentation6, public IMapPresentation7 {
 public:
+    CMapPresentation(IGMapViewFactory *factory);
     virtual ~CMapPresentation();
     virtual void handle0();
     virtual void handle1();
@@ -234,5 +238,10 @@ CMapWatchdogListener::~CMapWatchdogListener()
 }
 
 CMapPresentation::~CMapPresentation()
+{
+}
+
+CMapPresentation::CMapPresentation(IGMapViewFactory *factory)
+    : CMapPresentationBase(factory)
 {
 }
