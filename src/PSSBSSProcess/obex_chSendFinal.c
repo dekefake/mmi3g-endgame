@@ -1,6 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obex.h"
 
+int obex_xfer(struct obex *o, unsigned char op) __asm__("FUN_081e465c");
 int obex_chSendFinal(struct obex *o, unsigned char op, unsigned char kind) __asm__("FUN_081e4a64");
 
 int obex_chSendFinal(struct obex *o, unsigned char op, unsigned char kind)
@@ -9,6 +10,5 @@ int obex_chSendFinal(struct obex *o, unsigned char op, unsigned char kind)
 
     c->f20 = kind;
     c->f22 = op;
-    __asm__ volatile ("" : : "r" (op));
-    return obex_run(o);
+    return obex_xfer(o, op);
 }

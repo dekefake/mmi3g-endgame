@@ -22,7 +22,7 @@ void GsmSia_UrcCscs(struct GsmSia *d, char **p, int *status)
     cs[0] = empty[0];
     memset(&cs[1], 0, 9);
     if (GPhoneParse_Char(p, status, '(') != 0) {
-        do {
+        while (1) {
             more = GPhoneParse_QuotedString(p, status, cs, 10, ',');
             if (StarRec_PAL_strcmp("GSM", cs) == 0)
                 GPhoneFlags_SetBit(d->flags, 24, 1);
@@ -30,10 +30,10 @@ void GsmSia_UrcCscs(struct GsmSia *d, char **p, int *status)
                 GPhoneFlags_SetBit(d->flags, 25, 1);
             else if (StarRec_PAL_strcmp("UTF-8", cs) == 0)
                 GPhoneFlags_SetBit(d->flags, 26, 1);
-        } while (more == 1);
+            if (more != 1)
+                return;
+        }
     } else {
-        register char sep __asm__ ("r1") = 0;
-
-        GPhoneParse_QuotedString(p, status, cs, 10, sep);
+        GPhoneParse_QuotedString(p, status, cs, 10, 0);
     }
 }
