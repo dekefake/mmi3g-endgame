@@ -164,30 +164,28 @@ static inline List18e4 *listAt18e4(void *p)
 
 void CBths18e4::f088318e4()
 {
-    register CBths18e4 *self __asm__("r8") = this;
-    __asm__("" : "+r"(self));
     CHBTrace trace(&trace_18e4);
-    if (*(int *)((char *)self + 0x1dc) != 0) {
-        F086b1a1c(self);
-    } else if (((List18e4 *)((char *)self + 0x154))->m_count > 0) {
+    if (*(int *)((char *)this + 0x1dc) != 0) {
+        F086b1a1c(this);
+    } else if (((List18e4 *)((char *)this + 0x154))->m_count > 0) {
         List18e4 *lst;
-        while (((Blk18e4 *)((char *)self + 0x1bc))->m_idx < (unsigned int)(lst = listAt18e4(self))->m_count &&
-               lst->at(((Blk18e4 *)((char *)self + 0x1bc))->m_idx)->m_18 == 0)
-            ((Blk18e4 *)((char *)self + 0x1bc))->m_idx++;
+        while (((Blk18e4 *)((char *)this + 0x1bc))->m_idx < (unsigned int)(lst = listAt18e4(this))->m_count &&
+               lst->at(((Blk18e4 *)((char *)this + 0x1bc))->m_idx)->m_18 == 0)
+            ((Blk18e4 *)((char *)this + 0x1bc))->m_idx++;
         unsigned int n = lst->m_count;
-        if (((Blk18e4 *)((char *)self + 0x1bc))->m_idx < n) {
-            ((Blk18e4 *)((char *)self + 0x1bc))->m_8 = 0;
-            F086b2a78(self, ((Blk18e4 *)((char *)self + 0x1bc))->m_idx, 1);
+        if (((Blk18e4 *)((char *)this + 0x1bc))->m_idx < n) {
+            ((Blk18e4 *)((char *)this + 0x1bc))->m_8 = 0;
+            F086b2a78(this, ((Blk18e4 *)((char *)this + 0x1bc))->m_idx, 1);
         } else {
             int k = 0x150;
-            F0882fe88(*(void **)((char *)self + k), 0);
-            F086b1fa4(self);
-            self->v37();
+            F0882fe88(*(void **)((char *)this + k), 0);
+            F086b1fa4(this);
+            v37();
         }
     } else {
         int k = 0x150;
-        F0882fe88(*(void **)((char *)self + k), 0);
-        F086b1fa4(self);
-        self->v37();
+        F0882fe88(*(void **)((char *)this + k), 0);
+        F086b1fa4(this);
+        v37();
     }
 }
