@@ -85,13 +85,13 @@ extern const CHBTraceInfo ti0842e230 __asm__("d_09cdbf08");
 extern const char fmt1_0842e230[] __asm__("s_09512cc4");
 extern const char fmt2_0842e230[] __asm__("s_09512cf8");
 extern const char fmt3_0842e230[] __asm__("s_09512d40");
-char *g0_0842e230() __asm__("FUN_0842e0b0");
-char *g1_0842e230() __asm__("FUN_0842e0c2");
-char *g2_0842e230() __asm__("FUN_0842e0d4");
-char *g3_0842e230() __asm__("FUN_0842e0e8");
-char *g4_0842e230() __asm__("FUN_0842e0fc");
-char *g5_0842e230() __asm__("FUN_0842e110");
-char *g8_0842e230() __asm__("FUN_0842e124");
+char *g0_0842e230(char *) __asm__("FUN_0842e0b0");
+char *g1_0842e230(char *) __asm__("FUN_0842e0c2");
+char *g2_0842e230(char *) __asm__("FUN_0842e0d4");
+char *g3_0842e230(char *) __asm__("FUN_0842e0e8");
+char *g4_0842e230(char *) __asm__("FUN_0842e0fc");
+char *g5_0842e230(char *) __asm__("FUN_0842e110");
+char *g8_0842e230(char *) __asm__("FUN_0842e124");
 int as0842e230(char *, char *) __asm__("FUN_0842d1cc");
 const char *nm0842e230(int *) __asm__("FUN_08426b00");
 
@@ -101,29 +101,29 @@ int f0842e230(char *self, int *key, char *dst)
     int ok = 1;
     CHBTrace t(&ti0842e230);
     t.info(fmt1_0842e230);
-    register int c4 __asm__("r4") = *(int *)(self + 4);
-    if (c4) {
+    char *m = *(char **)(self + 4);
+    if (m) {
         switch (*key) {
         case 0:
-            as0842e230(dst, g0_0842e230() + 24);
+            as0842e230(dst, g0_0842e230(m) + 24);
             break;
         case 1:
-            as0842e230(dst, g1_0842e230() + 24);
+            as0842e230(dst, g1_0842e230(m) + 24);
             break;
         case 2:
-            as0842e230(dst, g2_0842e230() + 24);
+            as0842e230(dst, g2_0842e230(m) + 24);
             break;
         case 3:
-            as0842e230(dst, g3_0842e230() + 24);
+            as0842e230(dst, g3_0842e230(m) + 24);
             break;
         case 4:
-            as0842e230(dst, g4_0842e230() + 24);
+            as0842e230(dst, g4_0842e230(m) + 24);
             break;
         case 5:
-            as0842e230(dst, g5_0842e230() + 24);
+            as0842e230(dst, g5_0842e230(m) + 24);
             break;
         case 8:
-            as0842e230(dst, g8_0842e230() + 24);
+            as0842e230(dst, g8_0842e230(m) + 24);
             break;
         default:
             ok = 0;
