@@ -17,6 +17,8 @@ extern CMemoryInitializer memoryInitializer __asm__("d_09a6b565");
 void handle() __asm__("FUN_0807e26c");
 
 void staticInitHBMemory(int initialize, int priority) __asm__("FUN_0807e7d4");
+void constructStatics() __asm__("FUN_0807e870");
+void destroyStatics() __asm__("FUN_0807e88c");
 
 void staticInitHBMemory(int initialize, int priority)
 {
@@ -28,4 +30,14 @@ void staticInitHBMemory(int initialize, int priority)
         constructInitializer(&memoryInitializer, handle);
     if (int now = priority == 0xffff && initialize == 0)
         destroyInitializer(&memoryInitializer);
+}
+
+void constructStatics()
+{
+    staticInitHBMemory(1, 0xffff);
+}
+
+void destroyStatics()
+{
+    staticInitHBMemory(0, 0xffff);
 }

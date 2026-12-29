@@ -37,6 +37,8 @@ extern const char textLandFC[] __asm__("s_099fd75c");
 extern const char textUnknown[] __asm__("s_099fd764");
 
 void staticInitGMapStyleArea(int initialize, int priority) __asm__("FUN_0927dce4");
+void constructStatics() __asm__("FUN_0927deb8");
+void destroyStatics() __asm__("FUN_0927ded4");
 
 void staticInitGMapStyleArea(int initialize, int priority)
 {
@@ -77,4 +79,14 @@ void staticInitGMapStyleArea(int initialize, int priority)
         traceInfoFini(&traceIsVisibleForScale);
     if (int now = priority == 0xffff && initialize == 0)
         traceInfoFini(&traceSomethingChanged);
+}
+
+void constructStatics()
+{
+    staticInitGMapStyleArea(1, 0xffff);
+}
+
+void destroyStatics()
+{
+    staticInitGMapStyleArea(0, 0xffff);
 }

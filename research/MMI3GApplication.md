@@ -3137,14 +3137,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - Unused second object slot or saved register: `081553e0`, `08de27d8`, `082c2f7c`.
 - `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
 
-- Parked from `leaf/calls.cc` and `leaf/calls_nosib.cc`: 0x8232520 (`CGtmTourDirectory` constructor: the 7240 literal is
-  loaded before the two directory pointers are stored; three statement orders tried), 0x88e47b0 (`~COnOffFSM`: ours keeps
-  `this + 24` and `this + 40` in r11/r12 from the vptr stores for the base destructors; with a label in between, such as a
-  member array, the registers are right but its loop is too much).
-- Static initialisers left as generated pairs in `leaf/calls.cc`: 0x8cfde94 (r9/r10 swapped), 0x926ba98 and 0x92a0284 (one
-  literal load earlier), 0x930c01c (register order), 0x8236c18 and 0x931ea58 (only a shared static, so GCC names the entry
-  points after the file), 0x92ec3ec (its `.bss` holds a texture shared with other sources).
-
 ## Gotos that stay in `xaclib/` and `navcore/`
 
 - Most likely in the original: shared unlock, release and teardown exits (`failed:`, `done:`), breaks out of two loops (`found:`) and shared `switch` tails; the components are built with `-fno-crossjumping`, so repeated tails would stay repeated.
@@ -3155,11 +3147,10 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - `navcore/dbm/dbmRelocatedCheck.cc`: `else if` drops two delay slots, direct returns drop `r9` across `navTrace`.
 - `navcore/tmc/tmcScoutJobs.c`, `tmcPosition.c`, `xaclib/xacGetPoiLinks.c`: direct returns and flags both differ.
 
-- `08bbae64`: the end of the loop is merged differently.
+## Static initialisers that stay written out, with `constructStatics` and `destroyStatics`
 
-- Static initialisers left as generated wrappers in `leaf/calls.cc` (`leaf/calls_nosib.cc` is deleted; `08232520`, `088e47b0`, `08cfde94`, `0930c01c`, `08236c18`, `0931ea58` are all converted):
-  - `08059f9c` (`hb/CHBSystemConfigStaticInit.cc`, wrapper `0805dc24`): its `.bss` span `09a6178c..09a6401c` straddles the shared weak static `CGNullPoint<int>::null` at `09a64004` (`proxyConfigs` below, `version3`/`version`/`stringSlotTA` above); `splitfuncs.py` drops `.gnu.linkonce.b.*`, so one object's `.bss` span would overlap `09a64004`.
-  - `0807e7d4` (`hb/CHBMemoryStaticInit.cc`, wrappers `0807e870`, `0807e88c`): firmware placed dynamically-initialised `memoryHooks` (`09a313f4`) in `.data` while the remaining globals live in `.bss` (`09a641bc..`); GCC 3.4.4 puts all of them in `.bss`.
-  - `0926ba98` (`mapviewer/CGMapStyleConfigurationHolderStaticInit.cc`, wrappers `0926bbb0`, `0926bbcc`) and `092a0284` (`mapviewer/CGMapNameStaticInit.cc`, wrappers `092a036c`, `092a0388`): plain `SGMapNameLetter[N]` matches the destruction loop (`mov.l end,r1; mov.l base,r2`) but emits a top-tested construction loop (`cmp/eq #-1,r0; bt`) instead of bottom-tested; a wrapper struct matches the bottom-tested construction loop, but its inlined destructor swaps the two literal loads (`mov.l base,r2; mov.l end,r1`).
-  - `0927dce4` (`mapviewer/CGMapStyleAreaStaticInit.cc`, wrappers `0927deb8`, `0927ded4`): same `.data`/`.bss` split as `0807e7d4` — dynamically-initialised `areaStyleHashes` (`09a5f1c4`) is in `.data` while the remaining objects are in `.bss` (`09d85880..`).
-  - `092ec3ec` (`mapviewer/CGGlobeRendererStaticInit.cc`, wrappers `092ecb88`, `092ecba4`): its `.bss` span `09d89a98..09d89ce8` straddles `_ZGVZ9binaryLogdE4base` (`09d89aa8`) and the shared weak static `CGGlobeTexture<int>::null` (`09d89ab0`), with `viewDistance` (`09d89a98`) below and the trace/command objects (`09d89ad0..09d89ce8`) above.
+- `08059f9c` (`hb/CHBSystemConfigStaticInit.cc`, wrapper `0805dc24`): its `.bss` span `09a6178c..09a6401c` straddles the shared weak static `CGNullPoint<int>::null` at `09a64004` (`proxyConfigs` below, `version3`/`version`/`stringSlotTA` above); `splitfuncs.py` drops `.gnu.linkonce.b.*`, so one object's `.bss` span would overlap `09a64004`.
+- `0807e7d4` (`hb/CHBMemoryStaticInit.cc`, wrappers `0807e870`, `0807e88c`): firmware placed dynamically-initialised `memoryHooks` (`09a313f4`) in `.data` while the remaining globals live in `.bss` (`09a641bc..`); GCC 3.4.4 puts all of them in `.bss`.
+- `0926ba98` (`mapviewer/CGMapStyleConfigurationHolderStaticInit.cc`, wrappers `0926bbb0`, `0926bbcc`) and `092a0284` (`mapviewer/CGMapNameStaticInit.cc`, wrappers `092a036c`, `092a0388`): plain `SGMapNameLetter[N]` matches the destruction loop (`mov.l end,r1; mov.l base,r2`) but emits a top-tested construction loop (`cmp/eq #-1,r0; bt`) instead of bottom-tested; a wrapper struct matches the bottom-tested construction loop, but its inlined destructor swaps the two literal loads (`mov.l base,r2; mov.l end,r1`).
+- `0927dce4` (`mapviewer/CGMapStyleAreaStaticInit.cc`, wrappers `0927deb8`, `0927ded4`): same `.data`/`.bss` split as `0807e7d4` — dynamically-initialised `areaStyleHashes` (`09a5f1c4`) is in `.data` while the remaining objects are in `.bss` (`09d85880..`).
+- `092ec3ec` (`mapviewer/CGGlobeRendererStaticInit.cc`, wrappers `092ecb88`, `092ecba4`): its `.bss` span `09d89a98..09d89ce8` straddles `_ZGVZ9binaryLogdE4base` (`09d89aa8`) and the shared weak static `CGGlobeTexture<int>::null` (`09d89ab0`), with `viewDistance` (`09d89a98`) below and the trace/command objects (`09d89ad0..09d89ce8`) above.

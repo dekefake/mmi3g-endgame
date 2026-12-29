@@ -28,6 +28,8 @@ void destroyMutex(CHBMutex *mutex) __asm__("FUN_080847ec");
 void destroyTraceInfo(CHBTraceInfo *info) __asm__("FUN_08079644");
 
 void initializeMapStyleConfigurationHolder(int initialize, int priority) __asm__("FUN_0926ba98");
+void constructStatics() __asm__("FUN_0926bbb0");
+void destroyStatics() __asm__("FUN_0926bbcc");
 
 void initializeMapStyleConfigurationHolder(int initialize, int priority)
 {
@@ -52,4 +54,14 @@ void initializeMapStyleConfigurationHolder(int initialize, int priority)
         destroyTraceInfo(&traceReleasePixelBuffer);
     if (int now = priority == 0xffff && initialize == 0)
         destroyTraceInfo(&traceGetPixelBuffer);
+}
+
+void constructStatics()
+{
+    initializeMapStyleConfigurationHolder(1, 0xffff);
+}
+
+void destroyStatics()
+{
+    initializeMapStyleConfigurationHolder(0, 0xffff);
 }

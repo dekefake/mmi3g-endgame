@@ -118,6 +118,8 @@ extern long long globeTextureCount __asm__("d_09d89a90");
 extern CGGlobeTexture globeTexture __asm__("d_09d89ab0");
 
 void staticInitGlobeRenderer(int initialize, int priority) __asm__("FUN_092ec3ec");
+void constructStatics() __asm__("FUN_092ecb88");
+void destroyStatics() __asm__("FUN_092ecba4");
 
 void staticInitGlobeRenderer(int initialize, int priority)
 {
@@ -281,4 +283,14 @@ void staticInitGlobeRenderer(int initialize, int priority)
         traceInfoFini(&traceCGGlobeRendererDoRender);
     if (int now = priority == 0xffff && initialize == 0)
         traceInfoFini(&traceCGGlobeRendererDoNaming);
+}
+
+void constructStatics()
+{
+    staticInitGlobeRenderer(1, 0xffff);
+}
+
+void destroyStatics()
+{
+    staticInitGlobeRenderer(0, 0xffff);
 }
