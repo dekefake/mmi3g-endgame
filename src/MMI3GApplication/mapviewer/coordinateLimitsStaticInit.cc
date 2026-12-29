@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.3 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Flt=0x09a61148 _Dbl=0x09a611e8 _LDbl=0x09a61100 __fpscr_values=0x09a61230 */
 struct SFloatLimits {
     char m_0[40];
@@ -10,9 +10,9 @@ struct SDoubleLimits {
     double m_maximum;
 };
 
-extern "C" const SFloatLimits _Flt;
-extern "C" const SDoubleLimits _Dbl;
-extern "C" const SDoubleLimits _LDbl;
+extern "C" SFloatLimits _Flt;
+extern "C" SDoubleLimits _Dbl;
+extern "C" SDoubleLimits _LDbl;
 
 extern float maximumFloat __asm__("d_09d0d208");
 extern float minimumFloat __asm__("d_09d0d20c");
