@@ -1592,6 +1592,7 @@
 80926ce0 h264bp_strip_trailing_bits
 80926d8c h264bp_next_nal_unit
 80926e84 h264bp_nal_unit_length
+80926ec0 h264bp_trim_trailing_zeros
 80926f84 h264bp_find_start_code
 80927014 fn_80927014
 80927480 h264bp_bufapi_num_alloc
@@ -1624,8 +1625,11 @@
 8092942c h264bp_parse_pps
 809298e0 h264bp_finish_reference_marking
 80929918 h264bp_decode_nal
+80929c40 h264bp_init_default_list
 8092a8a0 h264bp_parse_slice_groups
 8092b018 h264bp_bit_length
+8092b1e0 h264bp_read_pcm_mb
+8092b474 h264bp_copy_pcm_mb
 8092b580 h264bp_sei_buffering_period
 8092b78c h264bp_sei_recovery_point
 8092b858 h264bp_sei_pic_timing
@@ -1634,7 +1638,12 @@
 8092bca0 h264bp_ceil_log2
 8092bd20 h264bp_parse_hrd
 8092bf28 h264bp_parse_vui
+8092cb20 h264bp_init_output_window
 8092cf14 h264bp_copy_row_pairs
+8092cf7c h264bp_copy_from_picture
+8092cfc4 h264bp_copy_to_picture
+8092d020 h264bp_copy_block_rows
+8092d068 h264bp_average_chroma
 8092d2b4 h264bp_bufapi_fxns
 8092d304 h264bp_bufapi_params
 8092db9c h264bp_buffer_count_error

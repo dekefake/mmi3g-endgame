@@ -84,6 +84,8 @@ typedef struct PictureBuffer {
     unsigned char picture_type;
 #endif
     unsigned char long_term_frame_idx;
+    unsigned char long_term_pic_num;
+    unsigned char unknown_43[9];
 } PictureBuffer;
 
 #endif

@@ -106,7 +106,7 @@ typedef struct {
 
 typedef struct {
     unsigned *data;
-    int length;
+    unsigned length;
 } NalBuffer;
 
 typedef struct {
@@ -251,7 +251,11 @@ struct H264Decoder {
     unsigned char unknown_2dc[20];
     struct BlockMotion *batch_motion;
     void *intra_modes[2];
-    unsigned char unknown_2fc[100];
+    int *edge_luma[2];
+    int *edge_cb[2];
+    int *edge_cr[2];
+    unsigned char *output_lines[9];
+    unsigned char unknown_338[40];
     SeiState *sei;
     unsigned char pic_struct;
     unsigned char unknown_365;

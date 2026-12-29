@@ -269,7 +269,7 @@ int h264bp_decode_nal(H264Decoder *decoder)
     int size, result;
 
     bits->data = decoder->nal->data;
-    size = decoder->nal->length << 3;
+    size = (int)decoder->nal->length << 3;
     bits->size = size;
     bits->position = 0;
     if (!bits->data)

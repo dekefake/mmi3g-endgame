@@ -9,7 +9,7 @@
 
 unsigned char h264bp_bit_length(unsigned value);
 void fn_8092a520(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
-void fn_80929c40(H264Decoder *decoder);
+void h264bp_init_default_list(H264Decoder *decoder);
 void fn_8092a060(H264Decoder *decoder);
 
 int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
@@ -151,7 +151,7 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
         fn_8092a520(decoder, pps, slice);
     }
     if (decoder->ref_lists[0] == NULL) {
-        fn_80929c40(decoder);
+        h264bp_init_default_list(decoder);
         if (decoder->slice->default_list_size)
             decoder->ref_lists[0] = decoder->dpb->default_list[0];
     }
