@@ -16,7 +16,9 @@ public:
     int m_14;
     unsigned short m_functionId;
     int m_opTypes;
-    int m_20[50];
+    int m_20[26];
+    CHBLogFuncConfig *m_config;
+    int m_8c[23];
     int m_e8;
     CMostFieldList m_setFields;
     int m_114[5];

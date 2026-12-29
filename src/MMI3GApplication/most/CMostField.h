@@ -59,6 +59,7 @@ public:
 class CMostLongField : public CMostField {
 public:
     CMostLongField(unsigned value, const SMostLongRange &range);
+    ~CMostLongField();
     int m_10[2];
 };
 

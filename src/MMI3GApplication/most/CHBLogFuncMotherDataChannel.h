@@ -42,6 +42,7 @@ public:
 
 class CHBLogFuncMotherDataChannel : public CHBLogFuncProperty {
 public:
+    CHBLogFuncMotherDataChannel();
     CHBLogFuncMotherDataChannel(CHBLogFuncConfig *config);
     virtual ~CHBLogFuncMotherDataChannel();
     virtual void reset();

@@ -8299,9 +8299,15 @@ split src/MMI3GApplication/ctorexpr/ctorExprB.cc
 split src/MMI3GApplication/ctorexpr/ctorExprC.cc
 split src/MMI3GApplication/ctorexpr/ctorExprD.cc
 split src/MMI3GApplication/ctorexpr/ctorExprE.cc
-split src/MMI3GApplication/ctorexpr/ctorExprF.cc
 split src/MMI3GApplication/ctorexpr/ctorExprG.cc
 split src/MMI3GApplication/ctorexpr/ctorExprH.cc
+split src/MMI3GApplication/most/CHBFunctionArrayWindowConstructors.cc
+split src/MMI3GApplication/most/CHBLogFuncDataChannelConstructors.cc
+split src/MMI3GApplication/most/CHBMOSTConfigManager_defaultConfig.cc
+split src/MMI3GApplication/most/CCarClimateDestructors.cc
+split src/MMI3GApplication/mme/CMmePlayerArrayDestructors.cc
+split src/MMI3GApplication/most/CMostRecordDestructors.cc
+split src/MMI3GApplication/most/function/CAmplifierConstructors.cc
 split src/MMI3GApplication/nav/CNavigationPropertyConstructors.cc
 split src/MMI3GApplication/most/CHBFunctionPropertyConstructors.cc
 split src/MMI3GApplication/most/CMostBluetoothDestructors.cc
@@ -9662,7 +9668,6 @@ split src/MMI3GApplication/most/CHBLogFuncPropRecord.cc
 split src/MMI3GApplication/most/CHBLogFuncPropSingle.cc
 split src/MMI3GApplication/most/CHBLogFuncPropUnclassified.cc
 split src/MMI3GApplication/most/CMostAmpLevelProperties.cc
-split src/MMI3GApplication/most/CMostSequenceLevels.cc
 split src/MMI3GApplication/swdl/CSPHSwdlSelectionStubDebugRequests.cc
 split src/MMI3GApplication/swdl/CSPHSwdlLoggingStubDebug.cc
 split src/MMI3GApplication/swdl/CSPHSwdlDeviceInfoStubDebug.cc
