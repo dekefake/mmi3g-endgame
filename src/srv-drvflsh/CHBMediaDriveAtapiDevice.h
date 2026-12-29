@@ -1,7 +1,6 @@
 #ifndef CHBMEDIADRIVEATAPIDEVICE_H
 #define CHBMEDIADRIVEATAPIDEVICE_H
 
-#include <devctl.h>
 #include <sys/dcmd_cam.h>
 #include "CHBMediaDriveString.h"
 
