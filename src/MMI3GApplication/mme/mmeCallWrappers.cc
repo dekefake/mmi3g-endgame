@@ -37,11 +37,6 @@ private:
     CMmeService_7 *m_impl;
 };
 
-int forwardCMmeService(void *unused, int b, int c, int d)
-{
-    return g_CMmeService.invoke(b, c, d);
-}
-
 int applyCMmeService_4(int stream, CMmeService_4 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);

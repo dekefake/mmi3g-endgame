@@ -69,11 +69,6 @@ int applyCAudioService_18(int stream, CAudioService_18 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-int forwardCAudioService_35(void *unused, int b, int c, int d)
-{
-    return g_CAudioService_35.store();
-}
-
 int CAudioWrap::call(int unused, int c, int d)
 {
     return CSGAudioManagementClientProxy::releaseProxy(0, c, d);
