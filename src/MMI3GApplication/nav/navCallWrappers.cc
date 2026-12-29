@@ -54,13 +54,6 @@ public:
     virtual void vf54(int b, int c, int d);
 };
 
-class CNavService {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_081b0388");
-};
-
-extern CNavService g_CNavService __asm__("d_09a6db8c");
-int forwardCNavService(void *unused, int b, int c, int d) __asm__("FUN_081524dc");
 class CNavService_2 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e46434");
@@ -1121,11 +1114,6 @@ public:
 
 extern CNavService_122 g_CNavService_122 __asm__("d_09d8ea70");
 int forwardCNavService_122(void *unused, int b, int c, int d) __asm__("FUN_09382dd4");
-int forwardCNavService(void *unused, int b, int c, int d)
-{
-    return g_CNavService.invoke(b, c, d);
-}
-
 int forwardCNavService_2(void *unused, int b, int c, int d)
 {
     return g_CNavService_2.invoke(b, c, d);

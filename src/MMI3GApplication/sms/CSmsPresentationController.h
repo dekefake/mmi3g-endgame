@@ -184,6 +184,7 @@ private:
 class CSmsObject {
 public:
     CSmsObject();
+    CSmsObject(const CSmsObject &other);
     int m_objectId;
     int m_index;
     int m_status;

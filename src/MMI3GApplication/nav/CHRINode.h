@@ -346,6 +346,7 @@ class CTrailInfo;
 
 class CHRINodeTrail : public CHRIGroupNode {
 public:
+    CHRINodeTrail();
     CHRINodeTrail(const CNTMTrail &trail);
     CHRINodeTrail(const CHRINodeTrail &other);
     virtual ~CHRINodeTrail();

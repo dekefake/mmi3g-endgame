@@ -16949,3 +16949,11 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **A loop counter kept apart from a value that is also 0**: `short i = 0;` at the top and `for (i = 0; ...)` again (`CProcessCh5::reconstruct`).
 - **`x & (e - 1)` with `e` from a compare**: `if (rc == 0 || rc == 5) { if (rc == 5) rc = 0; ... }` (`io_bom_detect`).
 - **A local copy of a parameter**: use the parameters directly, all of them at once; a single one may not match (`vgiRadialSpan`).
+
+- **A block that returns from a loop sits before the loop (`bra` over `mov #1,r0; bra end`)**: a plain `return` inside the loop, which GCC moves out; no `goto`. With two guards in front, write them as two
+  `if`s, not `||` (`signerHas`).
+- **A copy constructor whose loads and stores are the same but scheduled differently**: a member is a class with its own copy constructor, not a scalar (`CDiagParameter`: `CDiagByteOrder m_order`).
+- **An assert called with `jsr` and then the epilogue, while the other branch ends in `jmp`**: two separate tests, `if (!p) assertFailed(..); if (p) p->finish();`; jump threading removes the second one after the
+  sibling-call pass (`loadFinished`).
+- **The null-checked upcast of `this` repeated at each call, with the proxy member reloaded after it**: an inline member that takes the base pointer (`void add(int id, CListener *l) { set(m_proxy, id, l); }`).
+- **Two callee-saved registers swapped in a "find, else ask and cache" function**: put the result of `find()` in a local declared before the flag that is returned (`CHBGWavePlayer::isValidIndex`).
