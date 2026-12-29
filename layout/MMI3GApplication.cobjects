@@ -3785,8 +3785,6 @@ split src/MMI3GApplication/fam9/fam9_g_genctorconst.cc
 split src/MMI3GApplication/fam9/fam9_g_genfactaddr.cc
 split src/MMI3GApplication/fam9/fam9_g_genlocalstatic.cc
 split src/MMI3GApplication/fam9/fam9_g_genproxyctor.cc
-split src/MMI3GApplication/fam9/fam9_g_gensphsetter2.cc
-split src/MMI3GApplication/fam9/fam9_g_gensphsetterobj.cc
 split src/MMI3GApplication/hb/guardSetterObj.cc
 split src/MMI3GApplication/hb/stateNotify.cc
 split src/MMI3GApplication/hb/stateGuardHandlers.cc
@@ -12546,3 +12544,10 @@ split src/MMI3GApplication/tmc/tmcServiceEvents.cc
 split src/MMI3GApplication/tuner/tunerServiceEvents.cc
 split src/MMI3GApplication/vcardexchange/vcardexchangeServiceEvents.cc
 split src/MMI3GApplication/waveplayer/waveplayerServiceEvents.cc
+split src/MMI3GApplication/audio/audioStubAttributes.cc
+split src/MMI3GApplication/bt/btStubAttributes.cc
+split src/MMI3GApplication/mme/mmeStubAttributes.cc
+split src/MMI3GApplication/persistence/persistenceStubAttributes.cc
+split src/MMI3GApplication/swdl/swdlStubAttributes.cc
+split src/MMI3GApplication/telephony/telephonyStubAttributes.cc
+split src/MMI3GApplication/tuner/tunerStubAttributes.cc

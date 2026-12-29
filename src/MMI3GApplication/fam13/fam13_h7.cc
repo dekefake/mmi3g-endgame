@@ -30,16 +30,6 @@ int f08764fa4(char *self)
     return r;
 }
 
-void g0872b0e8(char *, int) __asm__("FUN_0872ac94");
-void f0872b0e8(char *self, char a) __asm__("FUN_0872b0e8");
-void f0872b0e8(char *self, char a)
-{
-    if (*(int *)(self + 0x138) != 2 || *(char *)(self + 0x104) != a) {
-        *(char *)(self + 0x104) = a;
-        g0872b0e8(self, 0xc000000c);
-    }
-}
-
 int c0876d064(char *, char *) __asm__("FUN_08c7c580");
 char *f0876d064(char *d, char *s) __asm__("FUN_0876d064");
 char *f0876d064(char *d, char *s)
