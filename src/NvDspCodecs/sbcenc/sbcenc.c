@@ -154,9 +154,9 @@ void sbcenc_calculate_bits(const struct sbc_frame *frame, int (*bits)[8], uint8_
 		}
 
 	} else if (mode == STEREO || mode == JOINT_STEREO) {
-		int bitneed[2][8], loudness, max_bitneed, bitcount, slicecount, bitslice;
+		int bitneed[2][8], max_bitneed, bitcount, slicecount, bitslice;
 		int ch, sb;
-		int need, mask, limit;
+		int need, mask, limit, loudness;
 
 		if (frame->allocation_method == SNR) {
 			for (ch = 0; ch < 2; ch++) {
