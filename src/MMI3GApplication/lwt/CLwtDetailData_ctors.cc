@@ -3,8 +3,15 @@
 struct CDetailHeadBase {
     CDetailHeadBase(int value);
 
-    int m_0;
+    short m_0;
+    short m_2;
 };
+
+CDetailHeadBase::CDetailHeadBase(int value)
+{
+    m_0 = value;
+    m_2 = 0;
+}
 
 struct CLwtTimesDetailData : CDetailHeadBase {
     CLwtTimesDetailData(int value, int value4);

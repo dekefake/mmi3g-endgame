@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN12CBTSDPRecordC1ERKS_=0x0848923c _ZN15CNadTemperatureC1ERKS_=0x087367ac */
 class CBTSDPRecord {
 public:
+    CBTSDPRecord(const CBTSDPRecord &other);
     CBTSDPRecord &operator=(const CBTSDPRecord &other) __asm__("FUN_0848921e");
 
 private:
@@ -9,9 +11,10 @@ private:
     int m_4;
 };
 
-class CFieldB {
+class CNadTemperature {
 public:
-    CFieldB &operator=(const CFieldB &other) __asm__("FUN_0873678e");
+    CNadTemperature(const CNadTemperature &other);
+    CNadTemperature &operator=(const CNadTemperature &other) __asm__("FUN_0873678e");
 
 private:
     short m_0;
@@ -125,6 +128,11 @@ int CHBThreadAddress::operator!=(const CHBThreadAddress &other) const
     return (*this == other) ^ 1;
 }
 
+CBTSDPRecord::CBTSDPRecord(const CBTSDPRecord &other)
+{
+    *this = other;
+}
+
 CBTSDPRecord &CBTSDPRecord::operator=(const CBTSDPRecord &other)
 {
     if (&other != this) {
@@ -134,7 +142,12 @@ CBTSDPRecord &CBTSDPRecord::operator=(const CBTSDPRecord &other)
     return *this;
 }
 
-CFieldB &CFieldB::operator=(const CFieldB &other)
+CNadTemperature::CNadTemperature(const CNadTemperature &other)
+{
+    *this = other;
+}
+
+CNadTemperature &CNadTemperature::operator=(const CNadTemperature &other)
 {
     if (&other != this) {
         m_0 = other.m_0;

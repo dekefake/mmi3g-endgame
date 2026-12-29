@@ -194,6 +194,7 @@ public:
     void notify(const int &events) __asm__("FUN_08c75604");
     int reply(const CHBDeviceRequestId &id, const void *data, unsigned size, int result) __asm__("FUN_08c75724");
     int replyError(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c75870");
+    int replyDevctlError(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c7592c");
     int readData(const CHBDeviceRequestId &id, void *data, unsigned size) __asm__("FUN_08c75cc0");
 
 private:

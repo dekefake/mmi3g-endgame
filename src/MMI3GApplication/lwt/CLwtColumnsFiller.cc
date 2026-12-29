@@ -18,8 +18,12 @@ public:
     int operator()(CRequestItem *item) __asm__("FUN_08f0ee04");
 
 private:
-    CLwtColumnsFiller *m_filler;
+    const CLwtColumnsFiller *m_filler;
 };
+
+CLwtColumnsVisitor::CLwtColumnsVisitor(const CLwtColumnsFiller &filler) : m_filler(&filler)
+{
+}
 
 CLimIterator findItem(CLimIterator first, CLimIterator last, CLwtColumnsVisitor visitor) __asm__("FUN_08f0fcc0");
 

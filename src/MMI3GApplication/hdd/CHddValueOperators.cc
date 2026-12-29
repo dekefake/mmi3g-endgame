@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN18CHddTimingSettingsC1ERKS_=0x08539960 _ZN9CHddModesC1ERKS_=0x08539a64 */
 class CHddTemperature {
 public:
     CHddTemperature &operator=(const CHddTemperature &other) __asm__("FUN_085393c0");
@@ -31,6 +32,7 @@ private:
 
 class CHddTimingSettings {
 public:
+    CHddTimingSettings(const CHddTimingSettings &other);
     CHddTimingSettings &operator=(const CHddTimingSettings &other) __asm__("FUN_08539934");
 
 private:
@@ -42,9 +44,10 @@ private:
     int m_20;
 };
 
-class SHddSettings {
+class CHddModes {
 public:
-    SHddSettings &operator=(const SHddSettings &other) __asm__("FUN_08539a3a");
+    CHddModes(const CHddModes &other);
+    CHddModes &operator=(const CHddModes &other) __asm__("FUN_08539a3a");
 
 private:
     int m_0;
@@ -84,6 +87,11 @@ CHddSmartAttribute &CHddSmartAttribute::operator=(const CHddSmartAttribute &othe
     return *this;
 }
 
+CHddTimingSettings::CHddTimingSettings(const CHddTimingSettings &other)
+{
+    *this = other;
+}
+
 CHddTimingSettings &CHddTimingSettings::operator=(const CHddTimingSettings &other)
 {
     if (&other != this) {
@@ -97,7 +105,12 @@ CHddTimingSettings &CHddTimingSettings::operator=(const CHddTimingSettings &othe
     return *this;
 }
 
-SHddSettings &SHddSettings::operator=(const SHddSettings &other)
+CHddModes::CHddModes(const CHddModes &other)
+{
+    *this = other;
+}
+
+CHddModes &CHddModes::operator=(const CHddModes &other)
 {
     if (&other != this) {
         m_0 = other.m_0;

@@ -15,7 +15,12 @@ public:
     void release() __asm__("FUN_08e71574");
 };
 
-class CUnifyStatisticsItem {
+class CUnifyStatisticsItemBase {
+public:
+    void destroy() __asm__("FUN_08e75b14");
+};
+
+class CUnifyStatisticsItem : public CUnifyStatisticsItemBase {
 public:
     ~CUnifyStatisticsItem();
 };
@@ -34,6 +39,11 @@ void CStringNames::release()
         delete s_stringNamesValue;
         s_stringNamesValue = 0;
     }
+}
+
+CUnifyStatisticsItem::~CUnifyStatisticsItem()
+{
+    CUnifyStatisticsItemBase::destroy();
 }
 
 void CUnifyStatistics::release()

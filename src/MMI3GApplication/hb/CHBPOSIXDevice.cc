@@ -273,6 +273,11 @@ int CHBPOSIXDevice::replyError(const CHBDeviceRequestId &id, int code)
     return status;
 }
 
+int CHBPOSIXDevice::replyDevctlError(const CHBDeviceRequestId &id, int error)
+{
+    return replyError(id, error);
+}
+
 void CHBPOSIXDevice::onEvent(CHBDeviceEvent *event)
 {
     if (event->m_deviceId != m_deviceId)
