@@ -18,11 +18,17 @@ extern const char waveplayerGenericCHBGWavePlayerDataioName[] __asm__("s_095590a
 extern CHBTraceInfo waveplayerGenericCHBGWavePlayerAudioioTrace __asm__("d_09cdfedc");
 extern const char waveplayerGenericCHBGWavePlayerAudioioName[] __asm__("s_095590dc");
 
+extern CInterfaceVersion obj1Version19 __asm__("d_09cdffc4");
+extern CHBTraceInfo waveplayerGenericStateEngineBaseTrace __asm__("d_09cdffb8");
+extern const char waveplayerGenericStateEngineBaseName[] __asm__("s_0955a724");
+
 void initializeModule1(int initialize, int priority) __asm__("FUN_0854b438");
 
 void initializeCGWavePlayerSyncSourceDevImplCGWavePlayerSyncSou(int initialize, int priority) __asm__("FUN_0854b2f4");
 
 void initializeWaveplayerGenericCHBGWavePlayerCHBGWavePlayer(int initialize, int priority) __asm__("FUN_0854e8d4");
+
+void initializeWaveplayerGenericStateEngineBase(int initialize, int priority) __asm__("FUN_085515f0");
 
 void initializeModule1(int initialize, int priority)
 {
@@ -66,4 +72,16 @@ void initializeWaveplayerGenericCHBGWavePlayerCHBGWavePlayer(int initialize, int
         destroy(waveplayerGenericCHBGWavePlayerCHBGWavePlayerTrace);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(obj1Version10);
+}
+
+void initializeWaveplayerGenericStateEngineBase(int initialize, int priority)
+{
+    if (int now = priority == 0xffff && initialize == 1)
+        construct(obj1Version19, gDefaultInterfaceVersion);
+    if (int now = priority == 0xffff && initialize == 1)
+        construct(waveplayerGenericStateEngineBaseTrace, waveplayerGenericStateEngineBaseName);
+    if (int now = priority == 0xffff && initialize == 0)
+        destroy(waveplayerGenericStateEngineBaseTrace);
+    if (int now = priority == 0xffff && initialize == 0)
+        destroy(obj1Version19);
 }

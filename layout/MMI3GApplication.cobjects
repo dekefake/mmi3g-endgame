@@ -23044,7 +23044,6 @@ split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
 085504d4 src/MMI3GApplication/waveplayer/StateEngine_PlayStaticInit.cc .bss=09cdff7c .ctors=09a2ba78 .dtors=09a2e888
 08550b80 src/MMI3GApplication/waveplayer/StateEngine_ReqPlayStaticInit.cc .bss=09cdff90 .ctors=09a2ba7c .dtors=09a2e88c
 08551098 src/MMI3GApplication/waveplayer/StateEngine_StopStaticInit.cc .bss=09cdffa4 .ctors=09a2ba80 .dtors=09a2e890
-085515f0 src/MMI3GApplication/waveplayer/StateEngine_BaseStaticInit.cc .bss=09cdffb8 .ctors=09a2ba84 .dtors=09a2e894
 08553ed0 src/MMI3GApplication/timemanager/timemanagerStaticInit.cc .bss=09ce0080 .ctors=09a2ba90 .dtors=09a2e8a0
 08557078 src/MMI3GApplication/mapviewer/CPMapBasicHighSelectorStaticInit.cc .bss=09ce0158 .ctors=09a2baa8 .dtors=09a2e8b8
 08558964 src/MMI3GApplication/mapviewer/CGNaviSubSystemStaticInit.cc .bss=09ce022c .ctors=09a2bab8 .dtors=09a2e8c4
