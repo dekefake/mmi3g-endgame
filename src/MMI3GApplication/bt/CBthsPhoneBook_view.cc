@@ -23,7 +23,7 @@ void CBthsPhoneBook::responseViewResult(const int &res, const SABViewEntryList &
     if (res) {
         trace.error(msgViewFailed, m_ctrl->bthsId(), res);
         if (m_ctrl->m_access.api())
-            m_ctrl->m_access.api()->respAddressBookRead(12, m_ctrl->m_request.m_userData);
+            m_ctrl->m_access.api()->respAddressBookView(12, m_ctrl->m_request.m_userData);
     } else {
         unsigned count = entries.count();
         if (m_activeFunction == 1 || m_activeFunction == 2) {

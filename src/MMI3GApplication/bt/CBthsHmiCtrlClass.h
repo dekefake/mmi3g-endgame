@@ -99,8 +99,8 @@ public:
     virtual int respPbkDelete(int book, int identifier, int result, int userData); virtual void v133(); virtual void v134(); virtual void v135();
     virtual void v136(); virtual void v137();
     virtual int eventSwitchAudio(int on, int reason);
-    virtual void v139(); virtual int respAddressBookRead(int result, int userData); virtual void v141(); virtual void v142(); virtual int respAddressBookReadNext(int result, int userData);
-    virtual int respAddressBookRemove(int result, int userData); virtual void v145(); virtual int respAddressBookSpeller(const char *text, int result, int userData); virtual int v147(int result, int userData); virtual int respAddressBookCreateEntry(int entry, int result, int userData);
+    virtual void v139(); virtual int respAddressBookView(int result, int userData); virtual void v141(); virtual void v142(); virtual int respAddressBookWindow(int result, int userData);
+    virtual int respAddressBookReadDetails(int result, int userData); virtual void v145(); virtual int respAddressBookSpeller(const char *text, int result, int userData); virtual int v147(int result, int userData); virtual int respAddressBookCreateEntry(int entry, int result, int userData);
     virtual int respAddressBookUpdateEntry(int result, int userData); virtual int respAddressBookGetProfiles(int result, int userData); virtual void v151(); virtual void v152(); virtual int respAddressBookSetProfile(int result, int userData);
     virtual int v154(int result, int userData); virtual int respAddressBookResolve(int count, const CBthsStringList &numbers, const CBthsStringList &names, int result, int userData); virtual int eventAddressBookEntryId(int id, int crc); virtual int eventAddressBookName(int id, int crc, int storage, const CHBString &firstName, const CHBString &lastName); virtual int eventAddressBookOverview(int id, int storage, const CHBString &name);
     virtual int eventAddressBookEntry(int id, int crc, int storage, const CHBString &firstName, const CHBString &lastName, int count, const CBthsStringList &numbers, const CBthsIntList &types, const SCategoryLists &categories); virtual void v160();
