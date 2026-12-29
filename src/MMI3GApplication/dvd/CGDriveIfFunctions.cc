@@ -30,7 +30,7 @@ public:
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void v18();
+    virtual void v18(const int *, const int *);
     virtual void v19(const int *);
     virtual void v20(const int *);
     virtual void v21(const int *);
@@ -42,6 +42,7 @@ public:
     void updateLoaderState(CGDriveIfData2 *driveIfData2) __asm__("FUN_083caeb4");
     void updatePickupInformation(CGDriveIfData3 *driveIfData3) __asm__("FUN_083caf3c");
     void updateDriveEnabled(const int &value) __asm__("FUN_083cafc4");
+    void notifyError(const int &errorType, const int &errorReason) __asm__("FUN_083cb028");
     void notifyEject(const int &errorReason) __asm__("FUN_083cb0c4");
     void notifyAbort(const int &errorReason) __asm__("FUN_083cb144");
     void notifyInsert(const int &errorReason) __asm__("FUN_083cb1c4");
@@ -112,6 +113,8 @@ extern const char sUpdatePickupInformationCalledWithParams[] __asm__("s_094f60ac
 extern const char sPickupInfoSlotPos[] __asm__("s_094f60d8");
 extern const char sPickupInfoDiscType[] __asm__("s_094f60f4");
 extern const char sUpdateDriveEnabled[] __asm__("s_094f6110");
+extern const char sNotifyErrorCalledWithParams[] __asm__("s_094f6128");
+extern const char sErrorType[] __asm__("s_094f6148");
 extern const char sErrorReason[] __asm__("s_094f6158");
 extern const char sNotifyEjectCalledWithParams[] __asm__("s_094f616c");
 extern const char sNotifyAbortCalledWithParams[] __asm__("s_094f618c");
@@ -124,7 +127,8 @@ const char *driveTypeName(int) __asm__("FUN_08f70428");
 const char *discTypeName(int) __asm__("FUN_08f70480");
 const char *loaderStateName(int) __asm__("FUN_08f704cc");
 const char *driveStateName(int) __asm__("FUN_08f70568");
-int handle3(int) __asm__("FUN_08f70644");
+int handle3(int) __asm__("FUN_08f70618");
+int handle4(int) __asm__("FUN_08f70644");
 
 void CGDriveIf::requestEnableDrive()
 {
@@ -200,12 +204,23 @@ void CGDriveIf::updateDriveEnabled(const int &value)
     v10(value);
 }
 
+void CGDriveIf::notifyError(const int &errorType, const int &errorReason)
+{
+    CHBTrace trace(&traceNotify);
+    if (trace.isEnabled(8)) {
+        trace.info(sNotifyErrorCalledWithParams);
+        trace.info(sErrorType, handle3(errorType));
+        trace.info(sErrorReason, handle4(errorReason));
+    }
+    v18(&errorType, &errorReason);
+}
+
 void CGDriveIf::notifyEject(const int &errorReason)
 {
     CHBTrace trace(&traceNotify);
     if (trace.isEnabled(8)) {
         trace.info(sNotifyEjectCalledWithParams);
-        trace.info(sErrorReason, handle3(errorReason));
+        trace.info(sErrorReason, handle4(errorReason));
     }
     v20(&errorReason);
 }
@@ -215,7 +230,7 @@ void CGDriveIf::notifyAbort(const int &errorReason)
     CHBTrace trace(&traceNotify);
     if (trace.isEnabled(8)) {
         trace.info(sNotifyAbortCalledWithParams);
-        trace.info(sErrorReason, handle3(errorReason));
+        trace.info(sErrorReason, handle4(errorReason));
     }
     v22(&errorReason);
 }
@@ -225,7 +240,7 @@ void CGDriveIf::notifyInsert(const int &errorReason)
     CHBTrace trace(&traceNotify);
     if (trace.isEnabled(8)) {
         trace.info(sNotifyInsertCalledWithParams);
-        trace.info(sErrorReason, handle3(errorReason));
+        trace.info(sErrorReason, handle4(errorReason));
     }
     v19(&errorReason);
 }
@@ -235,7 +250,7 @@ void CGDriveIf::notifySelect(const int &errorReason)
     CHBTrace trace(&traceNotify);
     if (trace.isEnabled(8)) {
         trace.info(sNotifySelectCalledWithParams);
-        trace.info(sErrorReason, handle3(errorReason));
+        trace.info(sErrorReason, handle4(errorReason));
     }
     v21(&errorReason);
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN22CHBEZPlusNetConnectJobD1Ev=0x083a2398 _ZTV22CHBEZPlusNetConnectJob=0x094e9df0 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN22CHBEZPlusNetConnectJobD1Ev=0x083a2398 _ZN22CHBEZPlusNetConnectJobD0Ev=0x083a23f0 _ZTV22CHBEZPlusNetConnectJob=0x094e9df0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

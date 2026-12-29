@@ -4,16 +4,27 @@
 
 #pragma interface
 
+class CG25DNamingCtrlData2;
 class CG25DNamingCtrlListener2;
 class CG25DNamingCtrlListener;
-class CG25DRenderer2Data;
 class CGGRResetBufferJobListener2;
 class CGGRResetBufferJobListener;
 class CGGlobeRendererData2;
 class CGGlobeRendererData;
 class CGGlobeRendererListener;
 class CGTileSize;
+class CHBTraceArg;
 class CScreenSize;
+
+class CHBTraceRecorder {
+public:
+    void setResult(CHBTraceArg &, int) __asm__("FUN_0807c330");
+};
+
+class CHBTraceCommand : public CHBTraceRecorder {
+public:
+    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
+};
 
 class CG25DRenderer2 {
 public:
@@ -130,10 +141,10 @@ public:
     int m_pad[6];
     int m_value;
     CG25DNamingCtrlListener *m_cG25DNamingCtrlListener;
-    CG25DRenderer2Data *m_cG25DRenderer2Data;
+    CG25DNamingCtrlData2 *m_cG25DNamingCtrlData2;
 };
 
-class CG25DRenderer2Data {
+class CG25DNamingCtrlData2 {
 public:
     int m_pad[2];
     CGRenderTarget m_renderTarget;
@@ -210,7 +221,7 @@ public:
     virtual void v66(int);
 };
 
-class CG25DNamingCtrlData2 {
+class CG25DNamingCtrlData3 {
 public:
     int m_pad[6];
     CG25DNamingCtrlListener2 *m_cG25DNamingCtrlListener2;
@@ -344,6 +355,16 @@ public:
 void callback() __asm__("FUN_0931e278");
 extern const char sCG25DRenderer2Cpp[] __asm__("d_09a0c034");
 extern const char sTypeOfImageInstanceGroups[] __asm__("d_09a0d994");
+extern int g_value3 __asm__("d_09a5f634");
+extern int g_value2 __asm__("d_09a5f638");
+extern int g_value __asm__("d_09a5f63c");
+extern CHBTraceArg g_traceArg6 __asm__("d_09d89b1c");
+extern CHBTraceArg g_traceArg5 __asm__("d_09d89b24");
+extern CHBTraceArg g_traceArg4 __asm__("d_09d89b2c");
+extern CHBTraceArg g_traceArg3 __asm__("d_09d89b34");
+extern CHBTraceArg g_traceArg2 __asm__("d_09d89b44");
+extern CHBTraceArg g_traceArg __asm__("d_09d89b54");
+extern CHBTraceCommand g_traceCommand __asm__("d_09d89b64");
 extern const CHBTraceInfo traceInit __asm__("d_09d8a234");
 extern const CHBTraceInfo traceWakeup __asm__("d_09d8a444");
 extern const CHBTraceInfo traceSetImageInstanceGroupType __asm__("d_09d8a5ac");
@@ -358,12 +379,30 @@ short createThread2(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 int handle(int) __asm__("FUN_0931e0b4");
 void handle2(int) __asm__("FUN_0931e138");
+int handleMapViewer3GSetLightSrcDir() __asm__("FUN_092e23fc");
 int enter(CHBRunnable *runnable) __asm__("FUN_0931e15c");
 short createThread(int value, const char *text) __asm__("FUN_0931e1bc");
 void unlock(CG25DNamingCtrlData *cG25DNamingCtrlData) __asm__("FUN_0932753c");
-void update(CG25DNamingCtrlData2 *cG25DNamingCtrlData2) __asm__("FUN_093276ac");
+void update(CG25DNamingCtrlData3 *cG25DNamingCtrlData3) __asm__("FUN_093276ac");
 void update2(CGGRResetBufferJobData *grResetBufferJobData) __asm__("FUN_0932780c");
 void update3(CGGRResetBufferJobData2 *grResetBufferJobData2) __asm__("FUN_09327b40");
+
+int handleMapViewer3GSetLightSrcDir()
+{
+    int value;
+    g_traceCommand.getArg(g_traceArg, value);
+    int value2;
+    g_traceCommand.getArg(g_traceArg2, value2);
+    int value3;
+    g_traceCommand.getArg(g_traceArg3, value3);
+    g_traceCommand.setResult(g_traceArg4, g_value);
+    g_traceCommand.setResult(g_traceArg5, g_value2);
+    g_traceCommand.setResult(g_traceArg6, g_value3);
+    g_value = value;
+    g_value2 = value2;
+    g_value3 = value3;
+    return 0;
+}
 
 void CG25DRenderer2::init()
 {
@@ -444,16 +483,16 @@ void CGTexTileRenderer::setTileSize(CGTileSize &tileSize)
 void unlock(CG25DNamingCtrlData *cG25DNamingCtrlData)
 {
     CHBTrace trace(&g_traceInfo);
-    cG25DNamingCtrlData->m_cG25DRenderer2Data->m_renderTarget.lock();
+    cG25DNamingCtrlData->m_cG25DNamingCtrlData2->m_renderTarget.lock();
     CG25DNamingCtrlListener *cG25DNamingCtrlListener = cG25DNamingCtrlData->m_cG25DNamingCtrlListener;
     cG25DNamingCtrlListener->v66(cG25DNamingCtrlData->m_value);
-    cG25DNamingCtrlData->m_cG25DRenderer2Data->m_renderTarget.unlock();
+    cG25DNamingCtrlData->m_cG25DNamingCtrlData2->m_renderTarget.unlock();
 }
 
-void update(CG25DNamingCtrlData2 *cG25DNamingCtrlData2)
+void update(CG25DNamingCtrlData3 *cG25DNamingCtrlData3)
 {
     CHBTrace trace(&g_traceInfo2);
-    CG25DNamingCtrlListener2 *cG25DNamingCtrlListener = cG25DNamingCtrlData2->m_cG25DNamingCtrlListener2;
+    CG25DNamingCtrlListener2 *cG25DNamingCtrlListener = cG25DNamingCtrlData3->m_cG25DNamingCtrlListener2;
     cG25DNamingCtrlListener->v47();
 }
 

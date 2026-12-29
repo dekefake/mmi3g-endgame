@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CDSIChannelD1Ev=0x086ff1ec _ZN11CDSIChannelD2Ev=0x086ff260 _ZN11CDSIChannelC2Ei=0x086ff700 _ZTV11CDSIChannel=0x095d55ec */
+/* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN11CDSIChannelD1Ev=0x086ff1ec _ZN11CDSIChannelD2Ev=0x086ff260 _ZN11CDSIChannelC2Ei=0x086ff700 _ZTV11CDSIChannel=0x095d55ec */
 #include "CHBTrace.h"
 
 #pragma interface

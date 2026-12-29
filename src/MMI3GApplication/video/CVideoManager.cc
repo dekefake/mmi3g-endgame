@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CVideoFocusNotifierC1ER16CVideoStubAccess=0x0842e138 _ZN34CVideoManagementDevCtrlPersistencyD1Ev=0x0842e170 _ZTV19CVideoFocusNotifier=0x09512b6c _ZTV34CVideoManagementDevCtrlPersistency=0x09512b6c */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN19CVideoFocusNotifierC1ER16CVideoStubAccess=0x0842e138 _ZN34CVideoManagementDevCtrlPersistencyD1Ev=0x0842e170 _ZN34CVideoManagementDevCtrlPersistencyD0Ev=0x0842e1b0 _ZTV19CVideoFocusNotifier=0x09512b6c _ZTV34CVideoManagementDevCtrlPersistency=0x09512b6c */
 #include "CHBTrace.h"
 
 #pragma interface

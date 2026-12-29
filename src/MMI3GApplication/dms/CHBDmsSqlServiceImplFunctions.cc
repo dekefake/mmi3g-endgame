@@ -33,6 +33,9 @@ extern const char sReplace[] __asm__("s_09486edc");
 
 void handle(CHBDmsSqlServiceImpl *, CHBDmsTableChange *) __asm__("FUN_0832d990");
 void requestQuery(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo) __asm__("FUN_083138bc");
+void requestQuery2(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value) __asm__("FUN_083138e4");
+void requestQuery3(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value) __asm__("FUN_08313904");
+void requestQuery4(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value) __asm__("FUN_08313924");
 
 int CHBDmsSqlServiceImpl::hasReplacement(CHBString &string)
 {
@@ -57,4 +60,19 @@ void requestQuery(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *
 {
     int value = 1;
     dmsSqlServiceImpl->requestQuery(*dmsStatementInfo, 4711, 2, value);
+}
+
+void requestQuery2(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value)
+{
+    dmsSqlServiceImpl->requestQuery(*dmsStatementInfo, 4721, 1, value);
+}
+
+void requestQuery3(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value)
+{
+    dmsSqlServiceImpl->requestQuery(*dmsStatementInfo, 4711, 1, value);
+}
+
+void requestQuery4(CHBDmsSqlServiceImpl *dmsSqlServiceImpl, CHBDmsStatementInfo *dmsStatementInfo, const int &value)
+{
+    dmsSqlServiceImpl->requestQuery(*dmsStatementInfo, 4711, 1, value);
 }

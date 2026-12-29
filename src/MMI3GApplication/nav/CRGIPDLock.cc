@@ -138,14 +138,14 @@ public:
     int m_value;
 };
 
-class CTtiFormatterData {
+class CManeuverCollectorData4 {
 public:
     int m_value;
     int m_value2;
     int m_value3;
 };
 
-class CTtiFormatterData2 {
+class CManeuverCollectorData5 {
 public:
     int m_pad[9];
     int m_value;
@@ -156,7 +156,7 @@ public:
 };
 
 extern const char sZLF[] __asm__("d_09461cd8");
-extern CTtiFormatterData g_ttiFormatterData __asm__("d_09cafd18");
+extern CManeuverCollectorData4 g_maneuverCollectorData4 __asm__("d_09cafd18");
 extern CSensorChannel g_sensorChannel7 __asm__("d_09cb7b24");
 extern CSensorChannel g_sensorChannel6 __asm__("d_09cb7b34");
 extern CRouteTrace g_routeTrace __asm__("d_09cb7b44");
@@ -167,7 +167,7 @@ extern CSensorChannel g_sensorChannel2 __asm__("d_09cb7b84");
 extern CSensorChannel g_sensorChannel __asm__("d_09cb7b94");
 extern signed char g_value2 __asm__("d_09cb7ba4");
 extern int g_value __asm__("d_09cb8914");
-extern CTtiFormatterData2 g_ttiFormatterData2 __asm__("d_09cb8d9c");
+extern CManeuverCollectorData5 g_maneuverCollectorData5 __asm__("d_09cb8d9c");
 extern const char sATTRIPDNotAvailable[] __asm__("s_0945ba24");
 extern const char sCRGDataPoolClearDisplayData[] __asm__("s_09461258");
 
@@ -231,9 +231,9 @@ int copyMemory2(CRGIPD *rgipd, void *value)
 int resetElements()
 {
     zfso_reset();
-    g_ttiFormatterData.m_value = 0;
-    g_ttiFormatterData.m_value2 = 0;
-    g_ttiFormatterData.m_value3 = 0;
+    g_maneuverCollectorData4.m_value = 0;
+    g_maneuverCollectorData4.m_value2 = 0;
+    g_maneuverCollectorData4.m_value3 = 0;
     return 0;
 }
 
@@ -260,11 +260,11 @@ void resetSpeech()
     g_routeTrace.print(sCRGDataPoolClearDisplayData);
     clearDisplay(displayData());
     CManeuverCollectorData maneuverCollectorData;
-    copyMemory3(&maneuverCollectorData, &g_ttiFormatterData2, 312);
-    hbMemset(&g_ttiFormatterData2, 0, 312);
-    g_ttiFormatterData2.m_value = maneuverCollectorData.m_value;
-    g_ttiFormatterData2.m_value3 = maneuverCollectorData.m_value2;
-    g_ttiFormatterData2.m_value2 = -1;
+    copyMemory3(&maneuverCollectorData, &g_maneuverCollectorData5, 312);
+    hbMemset(&g_maneuverCollectorData5, 0, 312);
+    g_maneuverCollectorData5.m_value = maneuverCollectorData.m_value;
+    g_maneuverCollectorData5.m_value3 = maneuverCollectorData.m_value2;
+    g_maneuverCollectorData5.m_value2 = -1;
     startSpeech();
 }
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CIconrendererDeviceC1Ev=0x0855c650 _ZN19CIconrendererDeviceD1Ev=0x0855c6b8 _ZN14CDevctlHandlerC2Ev=0x08c75030 _ZN14CDevctlHandlerD2Ev=0x08c75048 _ZTV19CIconrendererDevice=0x0955c870 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN19CIconrendererDeviceC1Ev=0x0855c650 _ZN19CIconrendererDeviceD1Ev=0x0855c6b8 _ZN19CIconrendererDeviceD0Ev=0x0855c720 _ZN14CDevctlHandlerC2Ev=0x08c75030 _ZN14CDevctlHandlerD2Ev=0x08c75048 _ZTV19CIconrendererDevice=0x0955c870 */
 #include "CHBTrace.h"
 
 #pragma interface

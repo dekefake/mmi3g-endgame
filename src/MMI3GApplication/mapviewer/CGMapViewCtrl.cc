@@ -6,22 +6,40 @@
 #pragma interface
 
 class CGISZoomProxy;
+class CGMapJVViewListener2;
 class CGMapJVViewListener;
 class CGMapObjectInfoListListener;
 class CGMapTrafficAreaListener;
 class CGMapUpdateEvent;
 class CHBInputStream;
+class CHBTraceArg;
 class CNavSubSystemConfiguration;
+
+class CHBTraceCommand {
+public:
+    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
+};
 
 class CGMapJVView {
 public:
+    void setDistanceToNextManeuver(CHBString &) __asm__("FUN_080c07f0");
+    void setVisible(int visible, int value) __asm__("FUN_080c08cc");
     void setRouteInfoData(int value) __asm__("FUN_080c0d30");
 
-    int m_pad[419];
+    int m_pad[418];
     CGMapJVViewListener *m_mapJVViewListener;
+    CGMapJVViewListener2 *m_mapJVViewListener2;
 };
 
 class CGMapJVViewListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(int, int);
+};
+
+class CGMapJVViewListener2 {
 public:
     virtual void v0();
     virtual void v1();
@@ -137,12 +155,17 @@ public:
 
 void createProxy() __asm__("FUN_080d1ce4");
 void callback() __asm__("FUN_08181df0");
+extern CGMapJVView *g_mapJVView __asm__("d_09a31900");
 extern CNavSubSystemConfiguration *g_navSubSystemConfiguration __asm__("d_09a328dc");
+extern CHBTraceArg g_traceArg __asm__("d_09a6c620");
+extern CHBTraceCommand g_traceCommand __asm__("d_09a6c630");
 extern const CHBTraceInfo traceSetRouteInfoData __asm__("d_09a6c64c");
+extern const CHBTraceInfo traceSetVisible __asm__("d_09a6c67c");
 extern const CHBTraceInfo traceRequestEB __asm__("d_09a6dc5c");
 extern CHBMutex g_mutex __asm__("d_09a758d8");
 extern signed char g_value __asm__("d_09a758e4");
 extern char g_data[] __asm__("d_09a758ec");
+extern const char sVisible[] __asm__("s_093e14a4");
 extern const char sGMapWindowManager[] __asm__("s_093e21e0");
 extern const char sRTXRequestEBSetByIndexSelectByIndexCurrentlyNotS[] __asm__("s_0940002c");
 extern const char sNavSubSystemBaseConfiguration[] __asm__("s_094027c8");
@@ -152,14 +175,34 @@ void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__(
 void handle(CGMapTransformedObjectList *, int, CGMapObjectInfo *) __asm__("FUN_0811f020");
 void handle2(void *, CHBString *) __asm__("FUN_08181c90");
 CHBInputStream &operator>>(CHBInputStream &, CNavLocation &) __asm__("FUN_08344a24");
+int handleMapViewerJVDistanceToNextManeuver() __asm__("FUN_080c0878");
 int read(CGMapTrafficAreaData *mapTrafficAreaData, CSWDataBuffer *swDataBuffer) __asm__("FUN_0811171c");
 int remove(CGMapObjectInfoListData *mapObjectInfoListData, CHBInputStream *inputStream) __asm__("FUN_08112484");
 CNavSubSystemConfiguration *getNavSubSystemConfiguration() __asm__("FUN_08181e0c");
 
+int handleMapViewerJVDistanceToNextManeuver()
+{
+    CHBString string;
+    g_traceCommand.getArg(g_traceArg, string);
+    CGMapJVView *mapJVView = g_mapJVView;
+    if (mapJVView)
+        mapJVView->setDistanceToNextManeuver(string);
+    return 0;
+}
+
+void CGMapJVView::setVisible(int visible, int value)
+{
+    CHBTrace trace(&traceSetVisible);
+    trace.info(sVisible, visible);
+    CGMapJVViewListener *mapJVViewListener = m_mapJVViewListener;
+    if (mapJVViewListener)
+        mapJVViewListener->v3(visible, value);
+}
+
 void CGMapJVView::setRouteInfoData(int value)
 {
     CHBTrace trace(&traceSetRouteInfoData);
-    CGMapJVViewListener *mapJVViewListener = m_mapJVViewListener;
+    CGMapJVViewListener2 *mapJVViewListener = m_mapJVViewListener2;
     if (mapJVViewListener)
         mapJVViewListener->v2(value);
 }

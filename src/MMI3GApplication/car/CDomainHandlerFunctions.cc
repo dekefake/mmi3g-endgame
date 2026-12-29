@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN14CDomainHandlerD1Ev=0x088ded00 _ZN14CDomainHandlerC1EP12SDomainOwner=0x088deda0 _ZTV14CDomainHandler=0x096aa7cc */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN14CDomainHandlerD0Ev=0x088decb0 _ZN14CDomainHandlerD1Ev=0x088ded00 _ZN14CDomainHandlerC1EP12SDomainOwner=0x088deda0 _ZTV14CDomainHandler=0x096aa7cc */
 #include "CHBTrace.h"
 
 #pragma interface

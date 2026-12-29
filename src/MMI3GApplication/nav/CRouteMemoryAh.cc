@@ -9,6 +9,7 @@ class CRouteMemoryAhListener;
 class CRouteMemoryAh {
 public:
     void requestRM_RemoveAllRoutes(const int &value) __asm__("FUN_0859d110");
+    void responseRmRouteAddResult(const int &value, const int &value2) __asm__("FUN_0859d1f0");
     void responseRmRouteDeleteResult(const int &value) __asm__("FUN_0859d264");
     void responseRmRouteDeleteAllResult(const int &value) __asm__("FUN_0859d2cc");
     void responseRmRouteRenameResult(const int &resultCode) __asm__("FUN_0859d334");
@@ -203,7 +204,7 @@ public:
     virtual void v180();
     virtual void v181();
     virtual void v182();
-    virtual void v183();
+    virtual void v183(const int *, const int *);
     virtual void v184(const int *);
     virtual void v185(const int *);
     virtual void v186();
@@ -213,6 +214,7 @@ public:
 extern const CHBTraceInfo traceRouteMemoryAhRsp __asm__("d_09ce13fc");
 extern const CHBTraceInfo traceRouteMemoryAhReq __asm__("d_09ce1408");
 extern const char sRouteMemoryAhRequestRMRemoveAllRoutes[] __asm__("s_09576c04");
+extern const char sRouteMemoryAhResponseRmRouteAddResultResultCodeR[] __asm__("s_09576c70");
 extern const char sRouteMemoryAhResponseRmRouteDeleteResultResultCo[] __asm__("s_09576cb8");
 extern const char sRouteMemoryAhResponseRmRouteDeleteAllResultResul[] __asm__("s_09576cf4");
 extern const char sRouteMemoryAhResponseRmRouteRenameResultResultCo[] __asm__("s_09576d34");
@@ -225,6 +227,15 @@ void CRouteMemoryAh::requestRM_RemoveAllRoutes(const int &value)
     if (trace.isEnabled(64))
         trace.debug(sRouteMemoryAhRequestRMRemoveAllRoutes);
     handle(value, m_value);
+}
+
+void CRouteMemoryAh::responseRmRouteAddResult(const int &value, const int &value2)
+{
+    CHBTrace trace(&traceRouteMemoryAhRsp);
+    if (trace.isEnabled(64))
+        trace.debug(sRouteMemoryAhResponseRmRouteAddResultResultCodeR, value, value2);
+    CRouteMemoryAhListener *routeMemoryAhListener = m_routeMemoryAhListener;
+    routeMemoryAhListener->v183(&value, &value2);
 }
 
 void CRouteMemoryAh::responseRmRouteDeleteResult(const int &value)

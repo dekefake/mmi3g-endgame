@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN17CGRouteTreeDumperC1Ev=0x08d85e2c _ZN17CGRouteTreeDumperD1Ev=0x08d85e84 _ZN21CGRouteDistanceFinderC1Ei=0x08d863e4 _ZTV17CGRouteTreeDumper=0x09845420 _ZTV21CGRouteDistanceFinder=0x09845760 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CGRouteTreeDumperC1Ev=0x08d85e2c _ZN17CGRouteTreeDumperD1Ev=0x08d85e84 _ZN21CGRouteDistanceFinderC1Ei=0x08d863e4 _ZTV17CGRouteTreeDumper=0x09845420 _ZTV21CGRouteDistanceFinder=0x09845760 */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -61,6 +61,19 @@ public:
     CGNavDevCtrl *controller() __asm__("FUN_08d6889c");
     void reset() __asm__("FUN_08d848f8");
     void onConnected() __asm__("FUN_08d84a5c");
+};
+
+class CNavRISegmentInfoList {
+public:
+    bool getManeuverPosition(int, int &, int &, int &, int &) __asm__("FUN_08e35920");
+};
+
+class CGMostRouteSectionEntry {
+public:
+    bool boundingBox(int &value, int &value2, int &value3, int &value4) __asm__("FUN_08d6b444");
+
+    int m_pad[6];
+    CNavRISegmentInfoList m_navRISegmentInfoList;
 };
 
 class CGNavDevRTSM : public CGNavDevMachine {
@@ -233,6 +246,11 @@ void reset(CGNavDevMachine *navDevMachine)
     navDevMachine->v15(2);
     navDevMachine->v44();
     navDevMachine->reset();
+}
+
+bool CGMostRouteSectionEntry::boundingBox(int &value, int &value2, int &value3, int &value4)
+{
+    return m_navRISegmentInfoList.getManeuverPosition(22, value, value2, value3, value4);
 }
 
 void onConnected(CGNavDevMachine *navDevMachine)

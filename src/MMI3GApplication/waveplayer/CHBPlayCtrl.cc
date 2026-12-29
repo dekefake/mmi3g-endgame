@@ -36,22 +36,25 @@ public:
     int m_value2;
 };
 
+class CPDTCPParamsProvider {
+public:
+    void dTCPFile() __asm__("FUN_089b9bd0");
+    void requestResetDataChangeInfo() __asm__("FUN_089b9bfc");
+    static int testCallback() __asm__("FUN_089b9de8");
+    static int readAdjustData() __asm__("FUN_089ba180");
+};
+
 class CDTCPAdjustData {
 public:
     void dumpKey() __asm__("FUN_089b9cc0");
     int readAdjustData() __asm__("FUN_089b9e2c");
 };
 
-class CPDTCPParamsProvider {
-public:
-    static int testCallback() __asm__("FUN_089b9de8");
-    static int readAdjustData() __asm__("FUN_089ba180");
-};
-
 extern CDTCPAdjustData *g_dtcpAdjustData __asm__("d_09a504a8");
 extern const CHBTraceInfo traceCHBPlayCtrl __asm__("d_09cdfec8");
 extern const CHBTraceInfo traceTestCallback __asm__("d_09d089bc");
 extern const CHBTraceInfo traceReadAdjustData __asm__("d_09d089d4");
+extern const CHBTraceInfo traceRequestResetDataChangeInfo __asm__("d_09d089ec");
 extern const char sCHBPlayCtrlExecuteNoHWInstance[] __asm__("s_0955710c");
 extern const char sCHBPlayCtrlCancelAbort[] __asm__("s_09557138");
 extern const char sCHBPlayCtrlCancelNoHWInstance[] __asm__("s_09557158");
@@ -81,6 +84,12 @@ void CHBPlayCtrl::cancel()
     } else {
         trace.error(sCHBPlayCtrlCancelNoHWInstance);
     }
+}
+
+void CPDTCPParamsProvider::requestResetDataChangeInfo()
+{
+    CHBTrace trace(&traceRequestResetDataChangeInfo);
+    dTCPFile();
 }
 
 int CPDTCPParamsProvider::testCallback()

@@ -130,8 +130,12 @@ public:
     virtual void v25();
     virtual void v26();
     virtual void v27(int);
+    void sendKindTo4(int, const int &, const int &, const int &, const int &) __asm__("FUN_08845368");
     static void sendSwitchAUXHeater(int, int value) __asm__("FUN_0884397c");
     void sendSwitchAUXTimerStatus(int value) __asm__("FUN_08843dc0");
+    void sendKindTo(const int &value, const int &value2, const int &value3, const int &value4) __asm__("FUN_088469ec");
+    void sendKindTo2(const int &value, const int &value2, const int &value3, const int &value4) __asm__("FUN_08846a48");
+    void sendKindTo3(const int &value, const int &value2, const int &value3, const int &value4) __asm__("FUN_08846a70");
 };
 
 class CCarClimateBAPHandler {
@@ -452,6 +456,21 @@ void CCarClimateCDEFHandler::sendSwitchAUXTimerStatus(int value)
 {
     CHBTrace trace(&traceSendSwitchAUXTimerStatus);
     v27(value);
+}
+
+void CCarClimateCDEFHandler::sendKindTo(const int &value, const int &value2, const int &value3, const int &value4)
+{
+    sendKindTo4(1, value, value2, value3, value4);
+}
+
+void CCarClimateCDEFHandler::sendKindTo2(const int &value, const int &value2, const int &value3, const int &value4)
+{
+    sendKindTo4(2, value, value2, value3, value4);
+}
+
+void CCarClimateCDEFHandler::sendKindTo3(const int &value, const int &value2, const int &value3, const int &value4)
+{
+    sendKindTo4(3, value, value2, value3, value4);
 }
 
 void CCarClimateBAPHandler::processConnected()

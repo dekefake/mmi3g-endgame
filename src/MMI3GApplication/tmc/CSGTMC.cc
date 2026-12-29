@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN23CGTmcCentralBuilderBaseD2Ev=0x080deedc _ZN11CTmcWindowsD1Ev=0x080df50c _ZN19CGTmcCentralBuilderD1Ev=0x080df600 _ZN23CTmcWindowConfigurationD1Ev=0x080f3fde _ZN14CTmcSourceItemC1Ev=0x080f7fb2 _ZTV25CGTmcCentralBuilder4SGTmc=0x093e3ba8 _ZTV19CGTmcCentralBuilder=0x093e3cfc */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN23CGTmcCentralBuilderBaseD2Ev=0x080deedc _ZN11CTmcWindowsD1Ev=0x080df50c _ZN19CGTmcCentralBuilderD0Ev=0x080df564 _ZN19CGTmcCentralBuilderD1Ev=0x080df600 _ZN23CTmcWindowConfigurationD1Ev=0x080f3fde _ZN14CTmcSourceItemC1Ev=0x080f7fb2 _ZTV25CGTmcCentralBuilder4SGTmc=0x093e3ba8 _ZTV19CGTmcCentralBuilder=0x093e3cfc */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

@@ -5,6 +5,7 @@
 class CGMap2DRouteList;
 class CGMapPerformanceDisplay;
 class CGMapView;
+class CHBTraceArg;
 
 class CGMap2DStub {
 public:
@@ -49,7 +50,15 @@ public:
     int m_value;
 };
 
+class CHBTraceCommand {
+public:
+    void getArg(CHBTraceArg &, const unsigned &) __asm__("FUN_0807c07c");
+};
+
 extern const char sText[] __asm__("d_0983511c");
+extern CHBTraceArg g_traceArg2 __asm__("d_09d0d464");
+extern CHBTraceArg g_traceArg __asm__("d_09d0d474");
+extern CHBTraceCommand g_traceCommand __asm__("d_09d0d484");
 extern const CHBTraceInfo traceSetVisibleRoutes __asm__("d_09d0ed40");
 extern const CHBTraceInfo traceSetDrawjobdone __asm__("d_09d0ed64");
 extern const CHBTraceInfo traceSetOrientation __asm__("d_09d0ed70");
@@ -73,6 +82,8 @@ void set3(CGMapViewImpl *, const int &) __asm__("FUN_08d2a5d8");
 void set2(CGMapViewImpl *, int) __asm__("FUN_08d2a654");
 void set(CGMapViewImpl *, int) __asm__("FUN_08d2a690");
 void handle(CGMapView *, int) __asm__("FUN_08d3a410");
+void setDrawOption(unsigned, unsigned) __asm__("FUN_092d8fcc");
+int handleMapViewerVRAMUsageSetColor() __asm__("FUN_08d44298");
 
 void CGMapViewImpl::requestSetMapViewtype(const int &viewtype)
 {
@@ -135,4 +146,14 @@ void CGMapViewImpl::requestSetCitymodelVisible(const int &value)
     CGMapPerformanceDisplay *mapPerformanceDisplay = m_mapPerformanceDisplay;
     if (mapPerformanceDisplay)
         mapPerformanceDisplay->setVisible(value);
+}
+
+int handleMapViewerVRAMUsageSetColor()
+{
+    unsigned value;
+    g_traceCommand.getArg(g_traceArg, value);
+    unsigned value2;
+    g_traceCommand.getArg(g_traceArg2, value2);
+    setDrawOption(value, value2);
+    return 0;
 }

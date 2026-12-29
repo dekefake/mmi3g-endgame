@@ -12,10 +12,12 @@ public:
 
 class CTVNormAreaAdapter {
 public:
+    void requestSetTVNormAreaSubList(int value) __asm__("FUN_08fa98c4");
     void requestGetTVNormList() __asm__("FUN_08fa9930");
 
-    int m_pad[4];
+    int m_pad[3];
     CMostErrorProperty *m_mostErrorProperty;
+    CMostErrorProperty *m_mostErrorProperty2;
 };
 
 class CMostErrorProperty {
@@ -41,11 +43,14 @@ extern const CHBTraceInfo traceRequest __asm__("d_09d7808c");
 extern const CHBTraceInfo traceRequest2 __asm__("d_09d78104");
 extern const CHBTraceInfo traceConversion __asm__("d_09d78128");
 extern const char sCTVHI01ManagerInitManager[] __asm__("s_0994dab4");
+extern const char sCTVNormAreaAdapterRequestSetTVNormAreaSubList[] __asm__("s_0994f208");
 extern const char sCTVNormAreaAdapterRequestGetTVNormList[] __asm__("s_0994f23c");
 extern const char sCTuneAdapterRequestStopTuneTo[] __asm__("s_09950298");
 extern const char sNTVHI01ConversionConvertSGModeToMOModeConversion[] __asm__("s_09950ebc");
 
-int handle2(CMostErrorProperty *) __asm__("FUN_090229ac");
+int handle2(CMostErrorProperty *, int) __asm__("FUN_08fa9780");
+int handle3(CMostErrorProperty *) __asm__("FUN_090216c4");
+int handle4(CMostErrorProperty *) __asm__("FUN_090229ac");
 void handle(CTVHI01Manager *) __asm__("FUN_093a5318");
 int convertSGModeToMOMode(const int &sGMode) __asm__("FUN_08fac464");
 
@@ -56,12 +61,21 @@ void CTVHI01Manager::initManager()
     handle(this);
 }
 
+void CTVNormAreaAdapter::requestSetTVNormAreaSubList(int value)
+{
+    CHBTrace trace(&traceRequest);
+    trace.info(sCTVNormAreaAdapterRequestSetTVNormAreaSubList);
+    handle2(m_mostErrorProperty, value);
+    handle3(m_mostErrorProperty);
+    m_mostErrorProperty->notify(0);
+}
+
 void CTVNormAreaAdapter::requestGetTVNormList()
 {
     CHBTrace trace(&traceRequest);
     trace.info(sCTVNormAreaAdapterRequestGetTVNormList);
-    handle2(m_mostErrorProperty);
-    m_mostErrorProperty->notify(1);
+    handle4(m_mostErrorProperty2);
+    m_mostErrorProperty2->notify(1);
 }
 
 void CTuneAdapter::requestStopTuneTo()

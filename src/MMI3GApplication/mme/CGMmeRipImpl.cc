@@ -18,10 +18,13 @@ public:
     const char *abortStateName(int) __asm__("FUN_083d8814");
     void checkAndExecuteRequest() __asm__("FUN_083dd714");
     void setAbortState(int value) __asm__("FUN_083d886c");
+    void postCheckRequests() __asm__("FUN_083d9f10");
     void onRequestAdded() __asm__("FUN_083dd7e0");
 
-    int m_pad[141];
+    int m_pad[75];
     int m_value;
+    int m_pad2[65];
+    int m_value2;
 };
 
 class CMmeDatabaseConnection {
@@ -96,6 +99,11 @@ public:
     CHBString *m_string;
 };
 
+class CGMmeRipImplData {
+public:
+    int m_pad[3];
+};
+
 class CGMmePlaybackImplData {
 public:
     int m_pad[7];
@@ -124,6 +132,8 @@ extern const CHBTraceInfo traceRequestDvd __asm__("d_09cdaddc");
 extern const CHBTraceInfo traceUpdateBrowse __asm__("d_09cdae58");
 extern CHBString g_string __asm__("d_09d76acc");
 extern const char sAbortState[] __asm__("s_094fa1b0");
+extern const char sSendRipReqEventSendInternalRipRequestEventQueueS[] __asm__("s_094fa5f8");
+extern const char sSendRipReqEventNoRipRequestEventQueueIsEmpty[] __asm__("s_094fa63c");
 extern const char sGlobalRipInternalRipRequestEvent[] __asm__("s_094fbf80");
 extern const char sIncreasedNumberOfKeptSubfoldersToForDirectory[] __asm__("s_095017f4");
 extern const char sZoneRequestSubtitle[] __asm__("s_09502510");
@@ -132,6 +142,9 @@ extern const char sZoneCapabilities[] __asm__("s_09502d78");
 extern const char sZoneCurrentBrowseIdINVALID[] __asm__("s_09502dc0");
 
 short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
+void handle2(CGMmeRipImplData *) __asm__("FUN_083d9ef0");
+void handle(CGMmeRipImplData *, int, int) __asm__("FUN_083e8064");
+void handle3(CGMmeRipImplData *) __asm__("FUN_083e80a0");
 int assign(const int *, const int *) __asm__("FUN_083f1138");
 CHBDmsSqlClient *dmsSqlClient(CHBString &) __asm__("FUN_08f5b488");
 void trigger(CGMmePlaybackImplData *mmePlaybackImplData, int value) __asm__("FUN_083f6808");
@@ -148,8 +161,23 @@ short CGMmeDevCtrl::startEventWorker(CHBString &string, const char *text)
 void CGMmeRipImpl::setAbortState(int value)
 {
     CHBTrace trace(&traceSetState);
-    trace.info(sAbortState, abortStateName(m_value), abortStateName(value));
-    m_value = value;
+    trace.info(sAbortState, abortStateName(m_value2), abortStateName(value));
+    m_value2 = value;
+}
+
+void CGMmeRipImpl::postCheckRequests()
+{
+    CHBTrace trace(&traceRequestsQueue);
+    int queueSize = m_value;
+    if (queueSize > 0) {
+        trace.info(sSendRipReqEventSendInternalRipRequestEventQueueS, queueSize);
+        CGMmeRipImplData mmeRipImplData;
+        handle(&mmeRipImplData, 0, 0);
+        handle2(&mmeRipImplData);
+        handle3(&mmeRipImplData);
+    } else {
+        trace.info(sSendRipReqEventNoRipRequestEventQueueIsEmpty);
+    }
 }
 
 void CGMmeRipImpl::onRequestAdded()

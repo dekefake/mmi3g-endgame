@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 */
+/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -53,6 +53,16 @@ public:
     int m_pad[4];
 };
 
+class CPersistenceData {
+public:
+    CPersistenceData();
+};
+
+class CHBByteList {
+public:
+    CHBByteList();
+};
+
 class CSPSwdlDevCtrlDebug {
 public:
     void requestIsDataModule(int, int) __asm__("FUN_0862d7b8");
@@ -61,9 +71,23 @@ public:
 
 class CSwdlDevCtrl {
 public:
+    CSwdlDevCtrl(int value);
     void responseIsDataModule(int value, int value2) __asm__("FUN_08623c90");
 
-    int m_pad[124];
+    int m_pad[2];
+    CHBString m_string;
+    CHBString m_string2;
+    int m_pad2[4];
+    CHBString m_string3;
+    CHBString m_string4;
+    CHBString m_string5;
+    CHBString m_string6;
+    CHBString m_string7;
+    CPersistenceData m_persistenceData;
+    int m_pad3[3];
+    CHBString m_string8;
+    CHBByteList m_byteList;
+    int m_pad4[105];
     CSPSwdlDevCtrlDebug m_swdlDevCtrlDebug;
 };
 
@@ -81,6 +105,32 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
+};
+
+class CSPHSWDownloadStubDebug {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18(const int *, CHBString *);
+    void requestSetRelease(CHBString &release) __asm__("FUN_086340a0");
+    void responseUpdateDlError(const int &updateDlError, CHBString *string) __asm__("FUN_086341a4");
+    static void requestSetNfsServer(int, CHBString *nfsServer) __asm__("FUN_08634368");
 };
 
 class CAWriteFFSDataTarget {
@@ -136,12 +186,6 @@ public:
     void finishDownload() __asm__("FUN_0862bfbc");
 };
 
-class CSPHSWDownloadStubDebug {
-public:
-    void requestSetRelease(CHBString &release) __asm__("FUN_086340a0");
-    static void requestSetNfsServer(int, CHBString *nfsServer) __asm__("FUN_08634368");
-};
-
 class CASWDLTestMD {
 public:
     void log(CAWriteFFSDataTarget &writeFFSDataTarget, CSwdlString &log) __asm__("FUN_08635098");
@@ -155,6 +199,7 @@ extern const CHBTraceInfo traceTrace __asm__("d_09ce3138");
 extern const CHBTraceInfo traceStartMostUpdate __asm__("d_09ce3258");
 extern const CHBTraceInfo traceRequestSetNfsServer __asm__("d_09ce3414");
 extern const CHBTraceInfo traceRequestSetRelease __asm__("d_09ce3450");
+extern const CHBTraceInfo traceResponseUpdateDlErrorDebug __asm__("d_09ce3498");
 extern const CHBTraceInfo traceTrace2 __asm__("d_09ce34ec");
 extern const CHBTraceInfo traceGetRebootCounter __asm__("d_09ce3544");
 extern const char sCBrowserDrawEventFSMCpp[] __asm__("s_094f13fc");
@@ -162,6 +207,7 @@ extern const char sInitializingBrowserDrawEventFSM[] __asm__("s_094f1428");
 extern const char sSPSwdlConfig[] __asm__("s_095a4f5c");
 extern const char sResponseStartDomain[] __asm__("s_095a5c9c");
 extern const char sRequestSetRelease[] __asm__("s_095adf50");
+extern const char sResponseUpdateDlError0x[] __asm__("s_095adfd0");
 extern const char sRequestSetNfsServer[] __asm__("s_095ae0dc");
 extern const char sTestMDLog[] __asm__("s_095ae888");
 
@@ -169,6 +215,7 @@ unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_08083
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 CSwdlEventMessage *createEventMessage(CSwdlMessageKey &) __asm__("FUN_08614a1c");
+int handle(int, CSwdlDevCtrl *) __asm__("FUN_0872e2f0");
 int update(CSwdlErrorMemoryListenerData *swdlErrorMemoryListenerData) __asm__("FUN_0804d5dc");
 unsigned short startCheckThread(CASWDLFileCopy *&value, const char *text) __asm__("FUN_08643518");
 unsigned short startRemountThread(CASWDLFileCopy *&value, const char *text) __asm__("FUN_08643540");
@@ -243,6 +290,14 @@ void CSPHSWDownloadStubDebug::requestSetRelease(CHBString &release)
         trace.debug(sRequestSetRelease, release.c_str());
 }
 
+void CSPHSWDownloadStubDebug::responseUpdateDlError(const int &updateDlError, CHBString *string)
+{
+    CHBTrace trace(&traceResponseUpdateDlErrorDebug);
+    if (trace.isEnabled(64))
+        trace.debug(sResponseUpdateDlError0x, updateDlError, string->c_str());
+    v18(&updateDlError, string);
+}
+
 void CSPHSWDownloadStubDebug::requestSetNfsServer(int, CHBString *nfsServer)
 {
     CHBTrace trace(&traceRequestSetNfsServer);
@@ -274,4 +329,9 @@ unsigned short startRemountThread(CASWDLFileCopy *&value, const char *text)
 {
     CASWDLFileCopy **result = &value;
     return createThread(callback2, &result, text);
+}
+
+CSwdlDevCtrl::CSwdlDevCtrl(int value)
+{
+    handle(value, this);
 }

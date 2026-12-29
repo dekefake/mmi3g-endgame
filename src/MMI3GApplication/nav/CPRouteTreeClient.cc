@@ -102,6 +102,27 @@ public:
     void start(int, int) __asm__("FUN_08094afc");
 };
 
+class CPRouteTreeClientData {
+public:
+    int m_pad[12];
+    int m_value;
+};
+
+class CPRouteTreeClientListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+
+    int m_value;
+};
+
+class CPRouteTreeClientData2 {
+public:
+    int m_pad[3];
+};
+
 class CTPNavPersistencyVectorData {
 public:
     int m_pad[6];
@@ -120,7 +141,7 @@ public:
     CHBString m_string;
 };
 
-class CNavPositionData {
+class CGMapJVSymbolData {
 public:
     int m_pad[4];
     CHBTimer m_timer;
@@ -142,7 +163,7 @@ public:
 };
 
 extern const char sText[] __asm__("d_095747dc");
-extern CNavPositionData *g_navPositionData __asm__("d_09a37bb4");
+extern CGMapJVSymbolData *g_mapJVSymbolData __asm__("d_09a37bb4");
 extern const CHBTraceInfo traceCallbacks __asm__("d_09ce0434");
 extern const CHBTraceInfo traceOnDataSetGeneral __asm__("d_09ce075c");
 extern const CHBTraceInfo traceNotifySegmentDescriptionList __asm__("d_09ce084c");
@@ -160,7 +181,11 @@ extern const char sCSPHNavPersistentRouteCtrlGetIndexOfLocationWhic2[] __asm__("
 int scanText(const char *, const char *, ...) __asm__("FUN_0804b4d8");
 int assign(CGMapJVSymbol *, CGMapJVSymbol *) __asm__("FUN_083401f4");
 int assign2(CNavSignpost *, CNavSignpost *) __asm__("FUN_08341418");
-void handle(CMapViewerApp *, const int &) __asm__("FUN_08dcaad8");
+CPRouteTreeClientListener *handle4(CPRouteTreeClientData2 *) __asm__("FUN_0856a55c");
+void handle3(CPRouteTreeClientData2 *, int, int) __asm__("FUN_0856d64c");
+void handle5(CPRouteTreeClientData2 *) __asm__("FUN_0856d68a");
+void handle2(CMapViewerApp *, const int &) __asm__("FUN_08dcaad8");
+void handle(CPRouteTreeClientData *routeTreeClientData, int value) __asm__("FUN_0856c790");
 void update(CTPNavPersistencyVectorData *tpNavPersistencyVectorData) __asm__("FUN_0856e7c4");
 CatalogFieldNData &operatorValue(CatalogFieldNData *catalogFieldNData, CatalogFieldNData2 *catalogFieldNData2) __asm__("FUN_085907dc");
 int start() __asm__("FUN_085944dc");
@@ -200,7 +225,7 @@ int CSPHMapViewerAudiNG3Impl::callbacks()
     CHBTrace trace(&traceCallbacks);
     CMapViewerApp *find2 = CMapViewerApp::find(sMapViewerApp);
     int value = 1;
-    handle(find2, value);
+    handle2(find2, value);
     return 0;
 }
 
@@ -223,6 +248,18 @@ void CPRouteTreeClient::notify_SegmentDescriptionList(int, const int &value)
     CHBTrace trace(&traceNotifySegmentDescriptionList);
     if (trace.isEnabled(64))
         trace.debug(sMapPresCtrlRTNotifySegmentDescriptionListSize, value);
+}
+
+void handle(CPRouteTreeClientData *routeTreeClientData, int value)
+{
+    if (routeTreeClientData->m_value) {
+        CPRouteTreeClientData2 routeTreeClientData2;
+        handle3(&routeTreeClientData2, 0, value);
+        CPRouteTreeClientListener *routeTreeClientListener = handle4(&routeTreeClientData2);
+        routeTreeClientListener->m_value = routeTreeClientData->m_value;
+        routeTreeClientListener->v3();
+        handle5(&routeTreeClientData2);
+    }
 }
 
 void update(CTPNavPersistencyVectorData *tpNavPersistencyVectorData)
@@ -260,15 +297,15 @@ CatalogFieldNData &operatorValue(CatalogFieldNData *catalogFieldNData, CatalogFi
 
 int start()
 {
-    if (g_navPositionData) {
+    if (g_mapJVSymbolData) {
         CHBString string;
         g_traceCommand.getArg(g_traceArg, string);
         int value;
         scanText(string.c_str(), sText, &value);
-        g_navPositionData->m_value3 = 0;
-        g_navPositionData->m_value = 0;
-        g_navPositionData->m_value2 = 2;
-        g_navPositionData->m_timer.start(value, 1);
+        g_mapJVSymbolData->m_value3 = 0;
+        g_mapJVSymbolData->m_value = 0;
+        g_mapJVSymbolData->m_value2 = 2;
+        g_mapJVSymbolData->m_timer.start(value, 1);
     }
     return 1;
 }

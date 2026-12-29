@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CSwdlFlashAccessD1Ev=0x086e3144 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZTV16CSwdlFlashAccess=0x095ce68c */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN16CSwdlFlashAccessD1Ev=0x086e3144 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZTV16CSwdlFlashAccess=0x095ce68c */
 #pragma interface
 
 class CSwdlMutex;

@@ -1,10 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #pragma interface
 
+class CLimDetailGetData;
 class CLimJobTable;
-class SDistribution;
+class SDistributionData;
 class SLimJob;
 class SLimMostRequest;
+class SMostTextIterator;
+class SMostTextList;
 class SNavLock;
 class UInt32;
 
@@ -17,11 +20,23 @@ public:
     int m_value2;
 };
 
+class SDistribution {
+public:
+    int m_pad[5];
+    SDistributionData *m_distributionData;
+};
+
 class SMemoryBlock {
 public:
     int m_pad;
     int m_value;
     int m_value2;
+};
+
+class SDistributionData {
+public:
+    int m_pad[8];
+    SMemoryBlock m_memoryBlock;
 };
 
 class CKdvPool {
@@ -69,10 +84,12 @@ public:
 class CLimDescriptions {
 public:
     int getAmount() __asm__("FUN_08efe2bc");
+    int add(CLimDetailGetData *, unsigned short, int, int) __asm__("FUN_0938c050");
 };
 
 class CLimDetailGet : public CLimFunction {
 public:
+    void addNumber(unsigned short value, int) __asm__("FUN_08f018dc");
     int sendResult() __asm__("FUN_08f01e50");
 
     CLimDescriptions m_limDescriptions;
@@ -113,7 +130,12 @@ public:
     unsigned char m_flag4;
 };
 
-class CRequestItemData {
+class CLimDetailGetData {
+public:
+    int m_pad[4];
+};
+
+class CCrossingAreaData {
 public:
     int m_pad[3578];
     SMemoryBlock m_memoryBlock;
@@ -125,7 +147,8 @@ public:
 };
 
 extern char g_data[] __asm__("d_09917a44");
-extern CRequestItemData *g_requestItemData __asm__("d_09a5be94");
+extern const char sText[] __asm__("d_0991cdcc");
+extern CCrossingAreaData *g_crossingAreaData __asm__("d_09a5be94");
 extern short g_value __asm__("d_09a5bea4");
 extern CKdvPool *g_kdvPool __asm__("d_09a5bfa0");
 extern SNavLock g_navLock __asm__("d_09d2976c");
@@ -145,6 +168,7 @@ extern const char sPdrToManyFilesInDirectory[] __asm__("s_09919adc");
 
 void *hbStrncpy(void *, const char *, unsigned) __asm__("FUN_0804b1ac");
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
+int formatText(void *, const char *, ...) __asm__("FUN_0804bf58");
 int readNameLevel(unsigned, const int &) __asm__("FUN_0827a0f0");
 int readHigherArea(unsigned, const unsigned &) __asm__("FUN_0827a864");
 int lockWays(SNavLock *, int) __asm__("FUN_08e890c4");
@@ -153,18 +177,22 @@ int readTag(int, int, const int &, int &) __asm__("FUN_08e9eefc");
 void closeBlock(SMemoryBlock *) __asm__("FUN_08eae668");
 int unlinkBlock(SMemoryBlock *) __asm__("FUN_08eae978");
 void separateHead(SMemoryBlock *, SMemoryBlock *, int, int) __asm__("FUN_08eaed40");
+int distributeRecord2(SDistribution *, SMemoryBlock *, const int &, SMemoryBlock *, int) __asm__("FUN_08eb87f4");
 void readArea(const short &, const int &, const int &) __asm__("FUN_08ec1d3c");
 void putArea(int, int, int) __asm__("FUN_08ec1e9c");
 CKdvPool *createKdvPool() __asm__("FUN_08ed5c9c");
 CISPosMainObj *getPosition() __asm__("FUN_08ee8698");
+int mostReadTexts(SMostTextList *, SMostTextIterator *, int, int, const char *) __asm__("FUN_08ef5340");
 void handle(CLimDetailGet *) __asm__("FUN_08f01dd8");
 void handle2(CLimPoiCategories *, const int &) __asm__("FUN_08f09b94");
+int distributeRecord(SDistribution *distribution, SMemoryBlock *memoryBlock, const int &value) __asm__("FUN_08eb9068");
 int finishDistribution(SDistribution *, SMemoryBlock *memoryBlock) __asm__("FUN_08eb9e6c");
 int getXacOffset(CNavCoreMutexData *navCoreMutexData) __asm__("FUN_08ec1bb0");
 void startChunkChanged(int value) __asm__("FUN_08ec1ff0");
 int newWayId() __asm__("FUN_08ecc20c");
 void setup() __asm__("FUN_08ee710c");
 int isStreetValid(unsigned value) __asm__("FUN_08ef3090");
+int mostCollectTexts(SMostTextList *mostTextList, SMostTextIterator *mostTextIterator, int value, int value2) __asm__("FUN_08ef569c");
 int addRouteFile(const char *text, int, int, int value) __asm__("FUN_08ef6694");
 int startWithJob(CLimFunction *limFunction, SLimMostRequest *limMostRequest, CLimFilter *limFilter) __asm__("FUN_08f04160");
 
@@ -175,6 +203,11 @@ int CRequestItem::getKind(int &value)
     return readTag(value2, m_value, result, value);
 }
 
+int distributeRecord(SDistribution *distribution, SMemoryBlock *memoryBlock, const int &value)
+{
+    return distributeRecord2(distribution, memoryBlock, value, &distribution->m_distributionData->m_memoryBlock, 64);
+}
+
 int finishDistribution(SDistribution *, SMemoryBlock *memoryBlock)
 {
     if (memoryBlock->m_value) {
@@ -182,7 +215,7 @@ int finishDistribution(SDistribution *, SMemoryBlock *memoryBlock)
         if (value > 0)
             separateHead(memoryBlock, 0, 0, value);
     }
-    closeBlock(&g_requestItemData->m_memoryBlock);
+    closeBlock(&g_crossingAreaData->m_memoryBlock);
     unlinkBlock(memoryBlock);
     return 0;
 }
@@ -255,6 +288,11 @@ int isStreetValid(unsigned value)
     return value2;
 }
 
+int mostCollectTexts(SMostTextList *mostTextList, SMostTextIterator *mostTextIterator, int value, int value2)
+{
+    return mostReadTexts(mostTextList, mostTextIterator, value, value2, 0);
+}
+
 int addRouteFile(const char *text, int, int, int value)
 {
     int result = g_value2;
@@ -268,6 +306,13 @@ int addRouteFile(const char *text, int, int, int value)
         g_value2++;
     }
     return result2;
+}
+
+void CLimDetailGet::addNumber(unsigned short value, int)
+{
+    CLimDetailGetData limDetailGetData;
+    formatText(&limDetailGetData, sText);
+    m_limDescriptions.add(&limDetailGetData, value, 0, 1);
 }
 
 int CLimDetailGet::sendResult()

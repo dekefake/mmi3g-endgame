@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CtemicSACJobC1Ev=0x089ecfd0 _ZN20CHBMOSTConfigManagerC1Ev=0x08c590d4 _ZN6CHBJobC2Ev=0x08c78038 _ZTV12CtemicSACJob=0x09727acc _ZTV20CHBMOSTConfigManager=0x09801bfc */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CtemicSACJobC1Ev=0x089ecfd0 _ZN20CHBMOSTConfigManagerD1Ev=0x08c5906c _ZN20CHBMOSTConfigManagerC1Ev=0x08c590d4 _ZN6CHBJobC2Ev=0x08c78038 _ZTV12CtemicSACJob=0x09727acc _ZTV20CHBMOSTConfigManager=0x09801bfc */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -36,7 +36,7 @@ public:
 class CHBMOSTConfigManager {
 public:
     CHBMOSTConfigManager();
-    virtual void v0();
+    virtual ~CHBMOSTConfigManager();
 
     int m_value;
 };
@@ -57,8 +57,9 @@ public:
 extern const CHBTraceInfo traceCtemicSACJob __asm__("d_09d08e8c");
 extern CHBMOSTConfigManagerInstance g_mostConfigManagerInstance __asm__("d_09d0a818");
 
-void handle(const int *, int, int) __asm__("FUN_08c590ac");
-void handle2(const int *, CCarHandlerBase *const &) __asm__("FUN_08c6f030");
+void handle(const int *) __asm__("FUN_08c59008");
+void handle2(const int *, int, int) __asm__("FUN_08c590ac");
+void handle3(const int *, CCarHandlerBase *const &) __asm__("FUN_08c6f030");
 
 CBluetoothAddress &CBluetoothAddress::operator=(CBluetoothAddress &bluetoothAddress)
 {
@@ -75,14 +76,21 @@ CtemicSACJob::CtemicSACJob()
     CHBTrace trace(&traceCtemicSACJob);
 }
 
+CHBMOSTConfigManager::~CHBMOSTConfigManager()
+{
+    CHBMOSTConfigManager *value = 0;
+    g_mostConfigManagerInstance.set(&value);
+    handle(&m_value);
+}
+
 CHBMOSTConfigManager::CHBMOSTConfigManager()
 {
-    handle(&m_value, 0, 10);
+    handle2(&m_value, 0, 10);
     CHBMOSTConfigManager *mostConfigManager = this;
     g_mostConfigManagerInstance.set(&mostConfigManager);
 }
 
 void CCarComfortModel::removeClient(CCarHandlerBase *carHandlerBase)
 {
-    handle2(&m_value, carHandlerBase);
+    handle3(&m_value, carHandlerBase);
 }

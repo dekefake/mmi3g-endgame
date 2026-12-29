@@ -1,6 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN22CNavSelectionRangeBaseC2EP16SNavSegmentRangeiiii=0x08338950 _ZN18CNavSelectionRangeC1ER16SNavSegmentRangeiiiiiiiiii=0x08d65eac _ZTV18CNavSelectionRange=0x0983cde4 */
 #include "CHBTrace.h"
+
+#pragma interface
+
+class IMapViewRegionListener;
+class SNavSegmentRange;
 
 class CGMapObjectFilter {
 public:
@@ -48,25 +53,38 @@ public:
     int m_value;
 };
 
+class CGGRTileList {
+public:
+    void insert(int, int, IMapViewRegionListener *const *) __asm__("FUN_0805f480");
+    int value() const { return m_value; }
+
+    int m_value;
+};
+
 class CGMapView {
 public:
     void drawingFinished() __asm__("FUN_08d3ba7c");
+    void setRegionListener(IMapViewRegionListener *iMapViewRegionListener) __asm__("FUN_08d38e88");
     void responseSetVisible() __asm__("FUN_08d3bb98");
 
     int m_pad[9910];
     int m_value;
+    int m_pad2;
+    CGGRTileList m_grTileList;
 };
 
-class CNavSegmentCard {
+class CNavSelectionRangeBase {
 public:
-    CNavSegmentCard &operator=(CNavSegmentCard &) __asm__("FUN_0815d168");
+    CNavSelectionRangeBase(SNavSegmentRange *, int, int, int, int);
+    CNavSelectionRangeBase();
+    virtual void v0();
 
-    int m_pad[10];
+    int m_pad[9];
 };
 
-class CNavSelectionRange : public CNavSegmentCard {
+class CNavSelectionRange : public CNavSelectionRangeBase {
 public:
-    CNavSelectionRange &operator=(CNavSelectionRange &navSelectionRange) __asm__("FUN_08d65f90");
+    CNavSelectionRange(SNavSegmentRange &navSegmentRange, int value, int value2, int value3, int value4, int value5, int value6, int value7, int value8, int value9, int value10);
 
     int m_value;
     int m_value2;
@@ -133,6 +151,14 @@ void CGMapViewParameters::append(int value)
     handle(&m_value, value);
 }
 
+void CGMapView::setRegionListener(IMapViewRegionListener *iMapViewRegionListener)
+{
+    if (iMapViewRegionListener) {
+        IMapViewRegionListener *iMapViewRegionListener2 = iMapViewRegionListener;
+        m_grTileList.insert(m_grTileList.value(), 1, &iMapViewRegionListener2);
+    }
+}
+
 void CGMapView::responseSetVisible()
 {
     CHBTrace trace(&traceResponseSetVisible);
@@ -141,16 +167,13 @@ void CGMapView::responseSetVisible()
     drawingFinished();
 }
 
-CNavSelectionRange &CNavSelectionRange::operator=(CNavSelectionRange &navSelectionRange)
+CNavSelectionRange::CNavSelectionRange(SNavSegmentRange &navSegmentRange, int value, int value2, int value3, int value4, int value5, int value6, int value7, int value8, int value9, int value10)
+    : CNavSelectionRangeBase(&navSegmentRange, value, value2, value3, value5)
 {
-    if (this != &navSelectionRange) {
-        m_value = navSelectionRange.m_value;
-        m_value2 = navSelectionRange.m_value2;
-        m_value3 = navSelectionRange.m_value3;
-        m_value4 = navSelectionRange.m_value4;
-        m_value5 = navSelectionRange.m_value5;
-        m_value6 = navSelectionRange.m_value6;
-        CNavSegmentCard::operator=(navSelectionRange);
-    }
-    return *this;
+    m_value = value4;
+    m_value2 = value8;
+    m_value3 = value9;
+    m_value4 = value10;
+    m_value5 = value6;
+    m_value6 = value7;
 }

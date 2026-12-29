@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN18CBrowserActivationD1Ev=0x0881f290 _ZN22CBrowserMediumLanguageD1Ev=0x0881f6a8 _ZN14CBrowserConfigC1Ev=0x0882383c _ZN16CBrowserMountJobC1Ei=0x0882457c _ZN16CBrowserMountJobD1Ev=0x088245f4 _ZN6CHBJobC2Ev=0x08c78038 _ZTV18CBrowserActivation=0x0965758c _ZTV22CBrowserMediumLanguage=0x096577d8 _ZTV14CBrowserConfig=0x096587dc _ZTV16CBrowserMountJob=0x09658c0c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN18CBrowserActivationD1Ev=0x0881f290 _ZN22CBrowserMediumLanguageD1Ev=0x0881f6a8 _ZN22CBrowserMediumLanguageD0Ev=0x0881f700 _ZN14CBrowserConfigC1Ev=0x0882383c _ZN16CBrowserMountJobC1Ei=0x0882457c _ZN16CBrowserMountJobD1Ev=0x088245f4 _ZN16CBrowserMountJobD0Ev=0x08824658 _ZN6CHBJobC2Ev=0x08c78038 _ZTV18CBrowserActivation=0x0965758c _ZTV22CBrowserMediumLanguage=0x096577d8 _ZTV14CBrowserConfig=0x096587dc _ZTV16CBrowserMountJob=0x09658c0c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

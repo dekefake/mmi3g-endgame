@@ -4,17 +4,27 @@
 
 #pragma interface
 
+class CAmpTargetSoundRange;
+
 class CAmpLC {
 public:
     int sendAudioSettings() __asm__("FUN_08382d58");
     void statusMixerLevel() __asm__("FUN_0836dd28");
     void statusInputGainOffset() __asm__("FUN_0836dd90");
     static void sendChannelEvent(int, const unsigned char &value) __asm__("FUN_08382190");
+    void sendSurround(int value, int lev, unsigned char mod) __asm__("FUN_083832fc");
 
-    int m_pad[51];
+    int m_pad[28];
+    CAmpTargetSoundRange *m_ampTargetSoundRange;
+    int m_pad2[22];
     int m_value;
     int m_value2;
     int m_value3;
+};
+
+class CAmpTargetSoundRange {
+public:
+    int get(int, int) __asm__("FUN_08c5c738");
 };
 
 class CAmpTrigger {
@@ -35,10 +45,16 @@ public:
 
 extern const CHBTraceInfo traceFromAmp __asm__("d_09cd91a4");
 extern const CHBTraceInfo traceToSC __asm__("d_09cd9574");
+extern const CHBTraceInfo traceToAmp __asm__("d_09cd9580");
 extern const char sCAmpLCStatusMixerLevelIgnoreStatus[] __asm__("s_094973a0");
 extern const char sICAmpLCSendChannelEvent[] __asm__("s_094e2514");
+extern const char sSendSurroundSettingsOnLevMod[] __asm__("s_094e2854");
 
 CAmpTarget *ampTarget(CAmpTrigger *) __asm__("FUN_0836a484");
+int handle4(CAmpTargetSoundRange *) __asm__("FUN_08371e84");
+int handle(CAmpTargetSoundRange *, int) __asm__("FUN_083827e0");
+int handle2(CAmpTargetSoundRange *, int) __asm__("FUN_08382838");
+int handle3(CAmpTargetSoundRange *, unsigned char) __asm__("FUN_08382890");
 
 void CAmpLC::statusMixerLevel()
 {
@@ -66,4 +82,15 @@ void CAmpLC::sendChannelEvent(int, const unsigned char &value)
     CAmpTrigger ampTrigger(2, value, 0);
     CAmpTarget *ampTarget2 = ampTarget(&ampTrigger);
     ampTarget2->v3();
+}
+
+void CAmpLC::sendSurround(int value, int lev, unsigned char mod)
+{
+    CHBTrace trace(&traceToAmp);
+    trace.info(sSendSurroundSettingsOnLevMod, value, lev, mod);
+    handle(m_ampTargetSoundRange, value);
+    handle2(m_ampTargetSoundRange, lev);
+    handle3(m_ampTargetSoundRange, mod);
+    handle4(m_ampTargetSoundRange);
+    m_ampTargetSoundRange->get(2, -1);
 }

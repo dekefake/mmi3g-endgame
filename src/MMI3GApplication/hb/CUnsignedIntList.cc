@@ -43,6 +43,7 @@ public:
 class CHBLogDevRegistry {
 public:
     void addLocal(unsigned short value, CHBLogDevBase *logDevBase) __asm__("FUN_08066e1c");
+    void add(unsigned short value, CHBLogDevBase *logDevBase) __asm__("FUN_08067800");
 
     int m_pad[7];
     CHBLogDevs m_logDevs;
@@ -136,8 +137,9 @@ extern const CHBTraceInfo traceRequestSetSubnetCommunicationState __asm__("d_09a
 extern const char sCHBMOSTServiceBrokerImplRequestSetSubnetCommunic[] __asm__("s_093d3024");
 
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
+int handle2(CHBLogDevRegistry *, const unsigned short &, void *const &) __asm__("FUN_080677c4");
 void resize(CHBInterfaceWatchList *, int, CHBInterfaceWatch *) __asm__("FUN_080708f0");
-CHBProxyBase *handle2(const char *, const int &) __asm__("FUN_08071b64");
+CHBProxyBase *handle3(const char *, const int &) __asm__("FUN_08071b64");
 void hbTraceEvent(int, const void *, unsigned) __asm__("FUN_0807f834");
 unsigned short createThread(void (*)(), void *, const char *) __asm__("FUN_080834e8");
 const int *handle(CHBRegistryProvider *) __asm__("FUN_080856bc");
@@ -165,6 +167,11 @@ void CHBLogDevRegistry::addLocal(unsigned short value, CHBLogDevBase *logDevBase
 {
     CHBLogDevKey logDevKey(value, &logDevBase);
     m_logDevs.insert(logDevKey);
+}
+
+void CHBLogDevRegistry::add(unsigned short value, CHBLogDevBase *logDevBase)
+{
+    handle2(this, value, logDevBase);
 }
 
 unsigned short hbStartWatchdog(CHBErrorReceiver &errorReceiver, CHBListIntHandover &listIntHandover, const int &value, const char *text)
@@ -224,7 +231,7 @@ void hbClearWatches(CHBInterfaceWatchList &interfaceWatchList)
 CHBProxyBase *hbFindProxy(const char *text)
 {
     int value = 0;
-    return handle2(text, value);
+    return handle3(text, value);
 }
 
 void CHBComponentList::insert(int value, CHBComponent *component)

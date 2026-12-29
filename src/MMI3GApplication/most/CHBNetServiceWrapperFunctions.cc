@@ -13,6 +13,7 @@ public:
     int addFBlock(const unsigned char &value, const unsigned char &value2) __asm__("FUN_08ddea20");
     int removeFBlock(const unsigned char &value, const unsigned char &value2) __asm__("FUN_08ddea90");
     void getNodeDelay() __asm__("FUN_08ddec18");
+    void readErrorCounters(void *value) __asm__("FUN_08ddecd8");
     void startLightDetection() __asm__("FUN_08dded28");
 
     int m_pad[20];
@@ -58,10 +59,12 @@ extern const char sCHBNetServiceWrapperProcessEventNewDeviceID0x[] __asm__("s_09
 extern const char sCHBNetServiceWrapperAddFBlock[] __asm__("s_09855de8");
 extern const char sCHBNetServiceWrapperRemoveFBlock[] __asm__("s_09855e1c");
 extern const char sCHBNetServiceWrapperGetNodeDelayNodeDelay0x[] __asm__("s_09855ee0");
+extern const char sCHBNetServiceWrapperGetInicVersionInfoFailedUseI[] __asm__("s_09855f50");
 extern const char sCHBNetServiceWrapperGetInicNetOnTimeFailed[] __asm__("s_09855fb4");
 
+int handle4(void *) __asm__("FUN_093715c0");
 int handle3() __asm__("FUN_09371600");
-int handle4() __asm__("FUN_093719d8");
+int handle5() __asm__("FUN_093719d8");
 int handle(unsigned char, unsigned char) __asm__("FUN_09371b34");
 int handle2(unsigned char, unsigned char) __asm__("FUN_09371ba4");
 
@@ -103,9 +106,16 @@ void CHBNetServiceWrapper::getNodeDelay()
     trace.info(sCHBNetServiceWrapperGetNodeDelayNodeDelay0x, value);
 }
 
+void CHBNetServiceWrapper::readErrorCounters(void *value)
+{
+    CHBTrace trace(&traceGetActivities);
+    if (handle4(value))
+        trace.error(sCHBNetServiceWrapperGetInicVersionInfoFailedUseI);
+}
+
 void CHBNetServiceWrapper::startLightDetection()
 {
     CHBTrace trace(&traceGetActivities);
-    if (handle4())
+    if (handle5())
         trace.error(sCHBNetServiceWrapperGetInicNetOnTimeFailed);
 }

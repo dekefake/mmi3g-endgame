@@ -4,11 +4,14 @@
 
 #pragma interface
 
+class CElement;
 class CGMap2DCtrl;
 class CGMapGeoPosition;
 class CGMapRouteCardList;
 class CGMapRouteRangeList;
+class CGMapViewConfigurationList;
 class CGMapViewerAppListener;
+class CGMapViewerContext;
 
 class CGMapViewerApp {
 public:
@@ -23,8 +26,10 @@ public:
     void scrolling2(const unsigned short &value, const unsigned short &value2) __asm__("FUN_081104b0");
     void requestMap_StopScrollToDirection() __asm__("FUN_08110540");
     void requestMap_StopScrollAlongRoute() __asm__("FUN_08110708");
+    void refreshScreen(const unsigned char &value, int value2) __asm__("FUN_081130d8");
 
-    int m_pad[1078];
+    int m_pad[1077];
+    CGMapViewConfigurationList *m_mapViewConfigurationList;
     CGMapViewerAppListener *m_mapViewerAppListener;
     int m_pad2[7];
     CGMap2DCtrl *m_map2DCtrl;
@@ -49,10 +54,28 @@ public:
     void setHotPoint(const unsigned short &, const unsigned short &) __asm__("FUN_08122e10");
 };
 
+class CGMapViewConfigurationList {
+public:
+    CElement *const &at(unsigned char) __asm__("FUN_0805f3e4");
+
+    int m_value;
+};
+
 class CGMapGeoPosition {
 public:
     int m_value;
     int m_value2;
+};
+
+class CElement {
+public:
+    int m_value;
+    CGMapViewerContext *m_mapViewerContext;
+};
+
+class CGMapViewerContext {
+public:
+    void refreshScreen(int) __asm__("FUN_08121ad8");
 };
 
 class CGMapRouteCardList {
@@ -96,6 +119,7 @@ extern const char sCGMapViewerAppRequestMapStopScrollAlongRoute[] __asm__("s_093
 
 void handle(CGMap2DCtrl *) __asm__("FUN_08122cc0");
 void handle2(CGMap2DCtrl *) __asm__("FUN_08122dd8");
+void handle3(CGMapViewerContext *, int) __asm__("FUN_08122edc");
 void handleRoutes(CGMapViewerApp *mapViewerApp, CNavRoadRanges *navRoadRanges) __asm__("FUN_08117d1c");
 void handleRanges(CGMapViewerApp *mapViewerApp, CNavSelectionRanges *navSelectionRanges) __asm__("FUN_081183dc");
 
@@ -187,6 +211,21 @@ void CGMapViewerApp::requestMap_StopScrollAlongRoute()
     CGMap2DCtrl *map2DCtrl = m_map2DCtrl;
     if (map2DCtrl)
         handle2(map2DCtrl);
+}
+
+void CGMapViewerApp::refreshScreen(const unsigned char &value, int value2)
+{
+    CGMapViewConfigurationList *mapViewConfigurationList = m_mapViewConfigurationList;
+    unsigned char result = value;
+    if ((unsigned)result < (unsigned)(unsigned char)mapViewConfigurationList->m_value) {
+        if (!mapViewConfigurationList->at(result)->m_value)
+            handle3(m_mapViewConfigurationList->at(value)->m_mapViewerContext, value2);
+        int value3 = m_mapViewConfigurationList->at(value)->m_value;
+        if (value3 == 5) {
+            m_mapViewConfigurationList->at(value)->m_mapViewerContext->refreshScreen(value2);
+            return;
+        }
+    }
 }
 
 void handleRoutes(CGMapViewerApp *mapViewerApp, CNavRoadRanges *navRoadRanges)
