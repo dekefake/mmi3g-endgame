@@ -136,6 +136,11 @@ int CBthsSMSParkedB::onGetSmsc(int reqId)
     return 1;
 }
 
+static inline int valueOf(const int &value)
+{
+    return value;
+}
+
 int CBthsSMSParkedB::onGetSmsSettings(int reqId)
 {
     CHBTrace trace(&trace_3040);
@@ -144,15 +149,15 @@ int CBthsSMSParkedB::onGetSmsSettings(int reqId)
     int a = 0;
     int b = 0;
     int st = m_14.m_14->m_c8;
-    if (st == 2) {
+    bool isOk = st == 2;
+    if (isOk) {
         S3040Data d(&m_14.m_14->m_68);
         if (d.m_4 == 1)
             a = 1;
         if (d.m_8 == 1)
             b = 1;
         unsigned char fl = d.m_0;
-        __asm__("" : "+r"(st) : "r"(this), "r"(this), "r"(this), "r"(this));
-        if (st != 2) {
+        if (valueOf(st) != 2) {
             if (trace.isEnabled(64))
                 trace.debug(msg_2c98b, m_40.m_hmi->bthsId());
             if (m_40.m_hmi->m_access.api())
