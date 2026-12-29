@@ -524,6 +524,9 @@
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
+809d9f80 260 src/NvDspCodecs/ac3/ac3_check_crc.c .text 4.32 -o2 -ml3
+809da1e0 1e0 src/NvDspCodecs/ac3/ac3_dialnorm_gain.c .text 4.32 -o2 -ml3
+809da3c0 120 src/NvDspCodecs/ac3/ac3_scale_mantissas.c .text 4.32 -o2 -ml3
 809da600 e0 src/NvDspCodecs/ac3/ac3_find_sync.c .gap=_ac3_find_sync 4.32 -o2 -ml3 -ms2
 809da7c0 64 src/NvDspCodecs/ac3/ac3_clear_channels.c .text 4.32 -o2 -ml3
 809da940 c0 src/NvDspCodecs/ac3/ac3_rematrix.c .gap=_ac3_rematrix 4.32 -o2 -ml3 -ms2

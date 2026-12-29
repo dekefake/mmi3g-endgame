@@ -38,9 +38,9 @@ extern const int ac3_ext_mix_levels[];
 extern const char var_80858468[];
 extern const int var_8081ad70[];
 extern const int ac3_dialnorm_mant[];
-extern const char var_80858508[];
-extern const char var_80858578[];
-extern const char var_80858620[];
+extern const int var_80858508[][7];
+extern const int var_80858578[];
+extern const int var_80858620[];
 extern const char var_808586a0[];
 extern const char var_80858780[];
 extern const char ac3_fft128_twiddles[];
@@ -52,7 +52,7 @@ extern const short ac3_fullband_channels[];
 extern const short ac3_front_channels[];
 extern const short ac3_surround_channels[];
 extern const short ac3_channel_map[];
-extern const unsigned short ac3_crc16_table[];
+extern const short ac3_crc16_table[];
 extern const int var_80858f60[];
 
 void ac3_tables_init(Ac3Tables *tables)

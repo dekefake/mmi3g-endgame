@@ -1466,6 +1466,8 @@
 809aa774 mp3enc_alg_deactivate
 809aa778 mp3enc_alg_control
 809aa780 mp3enc_alg_activate
+809aeb00 fn_809aeb00
+809aee00 fn_809aee00
 809b8300 divx3_mc_copy
 809b83e0 divx3_mc_half_v
 809b8640 divx3_mc_half_h
@@ -1536,6 +1538,8 @@
 809d8e50 audio_port_is_video
 809d8e58 wmv_dma_channels
 809d9f80 ac3_check_crc
+809da1e0 ac3_dialnorm_gain
+809da3c0 ac3_scale_mantissas
 809da600 ac3_find_sync
 809da6e0 vector_headroom
 809da7c0 ac3_clear_channels

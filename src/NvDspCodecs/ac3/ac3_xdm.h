@@ -64,9 +64,9 @@ typedef struct {
     const void *unknown_90;
     const int *cos_quarter_pi;
     const int *dialnorm_mant;
-    const void *unknown_93;
-    const void *unknown_94;
-    const void *unknown_95;
+    const int (*unknown_93)[7];
+    const int *unknown_94;
+    const int *unknown_95;
     const void *unknown_96;
     const void *unknown_97;
     const void *fft128_twiddles;
@@ -78,7 +78,7 @@ typedef struct {
     const short *front_channels;
     const short *surround_channels;
     const short *channel_map;
-    const unsigned short *crc16_table;
+    const short *crc16_table;
     const int *table_sizes;
 } Ac3TablePointers;
 
@@ -114,6 +114,44 @@ typedef struct {
 } Ac3Stream;
 
 typedef struct {
+    char unknown_0[36];
+    short exponent;
+    int mantissa;
+} Ac3Gain;
+
+typedef struct {
+    char unknown_0[122];
+    short headroom[6];
+} Ac3Headroom;
+
+typedef struct {
+    char unknown_0[16];
+    const int *mantissas;
+    short unknown_14;
+    short start;
+    short end;
+    short unknown_1a;
+    short unknown_1c;
+    int *cplco_mantissas;
+    short *cplco_exponents;
+} Ac3Channel;
+
+typedef struct {
+    short unknown_0[8];
+    short start;
+    short end;
+} Ac3Coupling;
+
+typedef struct {
+    short unknown_0;
+    short unknown_2;
+    short unknown_4;
+    short unknown_6[19];
+    int mantissas[18];
+    short exponents[18];
+} Ac3CouplingCoordinates;
+
+typedef struct {
     short unknown_0[3];
     short unknown_6;
     short unknown_8;
@@ -125,14 +163,22 @@ typedef struct {
     short unknown_0[3];
     short unknown_6;
     short unknown_8;
+    short unknown_a[26];
+    short unknown_3e;
+    short unknown_40[4];
+    short unknown_48;
 } Ac3OutputMode;
 
 typedef struct {
-    char unknown_0[1744];
+    short unknown_0;
+    short unknown_2;
+    short fscod;
+    short frmsizecod;
+    char unknown_8[1736];
     Ac3BlockState block;
     char unknown_70e[114];
     Ac3OutputMode output;
-    char unknown_78a[3242];
+    char unknown_7ca[3178];
     Ac3Stream stream;
     int unknown_1438[770];
     void *coefficients;
