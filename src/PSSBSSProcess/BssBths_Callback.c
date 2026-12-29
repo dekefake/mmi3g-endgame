@@ -381,17 +381,13 @@ int BssBths_Callback(struct BssBthsEvent *ev0, void *p)
                 {
                     register unsigned long pbc __asm__("r8") = 0xbc;
                     void (*fn)(void *);
-                    __asm__ volatile ("" : "+r"(pbc));
                     fn = internStarRec_PAL_free;
-                    __asm__ ("" : "+r"(pbc) : "r"(fn));
                     pbc += (unsigned long)inst;
                     fn(*(char **)(pbc + 40));
                     {
                         register int o120 __asm__("r0") = 0x120;
                         register int z __asm__("r2");
-                        __asm__ ("" : "+r"(o120));
                         z = 0;
-                        __asm__ ("" : "+r"(z) : "r"(o120));
                         *(char **)(pbc + 40) = (char *)z;
                         *(int *)((char *)inst + o120) = z;
                     }

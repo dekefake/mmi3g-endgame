@@ -37,7 +37,7 @@ int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFSt
 int HspGwResult_FromString(const char *s, int *value) __asm__("FUN_08102b40");
 int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811da40");
 int sRcCtrl_BSSHSPConnect_callDataComposeFunc(void *gcf, char **address) __asm__("FUN_0811db24");
-int sRcCtrl_BSSHSPConnect_respDataDecompFunc(void *gcf, struct HspConnect_resp *resp) __asm__("FUN_0811db60");
+int sRcCtrl_BSSHSPConnect_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_0811db60");
 
 int RcCtrl_BSSHSPConnect_Call(struct RcCtrl *rc, struct RcData *pRcData)
 {
@@ -98,22 +98,20 @@ int sRcCtrl_BSSHSPConnect_callDataComposeFunc(void *gcf, char **address)
     return ret;
 }
 
-int sRcCtrl_BSSHSPConnect_respDataDecompFunc(void *gcf, struct HspConnect_resp *arg)
+int sRcCtrl_BSSHSPConnect_respDataDecompFunc(void *gcf, void *arg)
 {
-    register struct HspConnect_resp *resp asm ("r8") = arg;
+    struct HspConnect_resp *resp = arg;
     int *handle = 0;
     int ret = 0;
     const char *ident = 0;
-    int busy;
 
-    asm ("" : "=r" (busy));
     if (gcf == 0)
         ret = 2;
     else if (resp == 0)
         ret = 2;
     else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0
              || HspGwResult_FromString(ident, &resp->result) != 0
-             || ({ int r_ = GCFStruct_GetInteger(gcf, "handle", &handle); asm volatile ("" : : "r" (busy)); r_; }) != 0)
+             || GCFStruct_GetInteger(gcf, "handle", &handle) != 0)
         ret = 1;
     else
         resp->handle = *handle;

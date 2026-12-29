@@ -10,17 +10,16 @@ int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatc
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
 int MCtrl_GetStreamRoleString(int role, const char **out) __asm__("FUN_081fb940");
-int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, struct A2dpAccept_req *req) __asm__("FUN_0822bc04");
+int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822bc04");
 
-int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, struct A2dpAccept_req *req)
+int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, void *pData)
 {
+    struct A2dpAccept_req *req = pData;
     int ret = 0;
     const char *role = 0;
-    register int busy asm ("r11");
-
-    asm ("" : "=r" (busy));
-
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -43,6 +42,5 @@ int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, struct A2dpAccept_req *r
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpAccept_callDataComposeFunc(), function call GCFStruct_AppendIntFV(audioConf) failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

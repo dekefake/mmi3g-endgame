@@ -68,7 +68,6 @@ void MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *arg, int status)
     if (d->m != 0) {
         if (status == 1) {
             register int b __asm__("r2"), c __asm__("r3");
-            __asm__ ("" : "=r" (b), "=r" (c));
             if (sMCtrl_GetInstByGapHandle(d->m, d->handle, &inst, &which) != 0) {
                 CDispatcher_SendError2Router(d->m->owner,
                     "MCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), sMCtrl_GetInstByGapHandle() failed.");

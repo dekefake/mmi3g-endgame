@@ -20,9 +20,6 @@ int sDD_DASelectModel_callDataComposeFunc(void *pCallGCFStruct, void *pData)
 {
     struct DDReq *pReq = pData;
     int ret = 0;
-    register int busy asm ("r12");
-
-    asm ("" : "=r" (busy));
     if (pReq == 0)
         ret = 2;
     else if (pCallGCFStruct == 0) {
@@ -37,8 +34,8 @@ int sDD_DASelectModel_callDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DASelectModel_callDataComposeFunc(), GCFStruct_AppendIdentFV(model) failed.");
-    } else if (({ int r_ = GCFStruct_AppendIntFV(pCallGCFStruct, "version",
-        pReq->info->version); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_AppendIntFV(pCallGCFStruct, "version",
+        pReq->info->version) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DASelectModel_callDataComposeFunc(), GCFStruct_AppendIntFV(version) failed.");

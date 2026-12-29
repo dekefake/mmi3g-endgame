@@ -18,7 +18,6 @@ int MergePlugin_PhonebookCheck(int pbId0)
     int id = 0;
     int ret = 0;
 
-    __asm__ ("" : "=r" (busy));
     if (GCFStrArray_Init(&names) == 0 && GCFStrArray_Init(&values) == 0 && GCFStrArray_Init(&types) == 0) {
         __asm__ ("" : : "r" (busy));
         {

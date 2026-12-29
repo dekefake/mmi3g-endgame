@@ -36,7 +36,6 @@ int mpega_frame_bytes(unsigned char *h)
             p = 144000 * bitrate;
     } else
         p = 12000 * bitrate;
-    __asm__("" : "+r"(sr) : "r"(p));
     n = (long long)p / sr;
     if (h[2] & 2)
         n++;

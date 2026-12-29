@@ -10,14 +10,12 @@
 static inline uint32_t r01(const void *p)
 {
     uint32_t v = ((const un32_t *)p)->v;
-    __asm__ ("" : "+r" (v));
     return v;
 }
 
 static inline uint32_t r01v(const void *p)
 {
     uint32_t v = ((const volatile un32_t *)p)->v;
-    __asm__ ("" : "+r" (v));
     return v;
 }
 

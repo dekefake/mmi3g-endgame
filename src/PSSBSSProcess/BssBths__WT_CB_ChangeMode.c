@@ -63,9 +63,7 @@ void BssBths__WT_CB_ChangeMode(struct bssbths_wt *wt)
         {
             void *a = inst->modeA;
             fn = _io_write;
-            __asm__ ("" : "+r"(a) : "r"(fn));
             msg.a = a;
-            __asm__ ("" : "+r"(arr) : "r"(a));
         }
         io = arr[id - 1].io;
         if (fn(io, &msg, 0) != 1) {

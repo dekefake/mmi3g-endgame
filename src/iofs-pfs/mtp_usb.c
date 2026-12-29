@@ -248,7 +248,6 @@ static int usb_send_op(struct mtp_transport *t, struct mtp_op *op)
 
 	if (op == NULL)
 		return 24;
-	asm ("" : "=r" (busy));
 	hr = op->get_code(op, &code);
 	MTP_CHK(hr);
 	hr = op->get_nparams(op, &nparams);

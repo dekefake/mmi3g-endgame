@@ -54,7 +54,6 @@ rx:
     } else {
         fbus_SendError(m, "fbus_handleBtRx(): Invalid transport event.");
     }
-    __asm__ volatile ("" : : "r" (len));
     if (MsgQueue_GetStatus(inst->queue, status) != 0) {
         fbus_SendError(m, "fbus_handleBtRx(): MsgQueue_GetStatus() failed.");
     } else if (status[0] < status[2]) {

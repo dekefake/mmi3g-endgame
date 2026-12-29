@@ -28,7 +28,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetSimServiceResultID(const char *s, int *out) __asm__("FUN_08149844");
-int sPCtrl_SIMServiceConnect_respDataDecompFunc(void *gcf, struct SimServiceConnect_resp *resp) __asm__("FUN_08146854");
+int sPCtrl_SIMServiceConnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08146854");
 int PCtrl_SimServiceConnect_Call(struct PCtrl *p, void *pInstData) __asm__("FUN_0814676c");
 
 int PCtrl_SimServiceConnect_Call(struct PCtrl *p, void *pInstData)
@@ -72,14 +72,15 @@ int PCtrl_SimServiceConnect_Call(struct PCtrl *p, void *pInstData)
     return ret;
 }
 
-int sPCtrl_SIMServiceConnect_respDataDecompFunc(void *gcf, struct SimServiceConnect_resp *resp)
+int sPCtrl_SIMServiceConnect_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SimServiceConnect_resp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -94,6 +95,5 @@ int sPCtrl_SIMServiceConnect_respDataDecompFunc(void *gcf, struct SimServiceConn
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_SIMServiceConnect_respDataDecompFunc(), function call PCtrl_GetSIMServiceResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

@@ -94,7 +94,6 @@ int DB_RecordOp(struct DB_Record *rec)
                     h->pSyncMlObject->open = 0;
                 }
                 if (rec[0].opt & 1) {
-                    __asm__ ("" : : "r" (data));
                     ret = 0xd5;
                 } else if (rec[0].opt & 2)
                     CDispatcher_SendError2Router(h->owner,

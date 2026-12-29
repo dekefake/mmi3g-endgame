@@ -19,9 +19,7 @@ int BssHspgw_TimeoutRead(struct BssHspgwInst *inst, void *gcf)
             register int rv __asm__("r0") = BssHspgw_RespondCall(c, 6, "error", "READ_ERROR_NONE");
             register void *z __asm__("r2") = 0;
             register int r __asm__("r8");
-            __asm__ ("" : "+r"(rv) : "r"(z));
             r = rv;
-            __asm__ ("" : "+r"(z) : "r"(r));
             ret = r;
             c->entry[6] = z;
         }

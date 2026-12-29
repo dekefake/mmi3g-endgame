@@ -38,17 +38,16 @@ int ISCore_SetCheckResult(ISCoreSc *c, const char *name, unsigned int result)
     ISCoreSc *cc = c;
     register const char *n __asm__ ("r11") = name;
 
-    ret = 1;
     if (cc == NULL) {
+        ret = 1;
     } else if (n == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): invalid parameter.");
+        ret = 1;
     } else if (*n == 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (result > 3) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (StarRec_PAL_MutexWait(cc->mutex) != 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_SetCheckResult(): StarRec_PAL_MutexWait() failed.");

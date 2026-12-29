@@ -16,18 +16,17 @@ void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_mal
 void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 
-int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, struct VCard_readResp *pResp) __asm__("FUN_0804f560");
+int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_0804f560");
 
-int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, struct VCard_readResp *pResp)
+int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct VCard_readResp *pResp = pData;
     int ret = 0;
     unsigned int len;
-    int busy;
     const char *ident = 0;
     const char *data = 0;
     int *order = 0;
 
-    asm ("" : "=r" (busy));
     if (pResp == 0)
         ret = 2;
     else if (pResp->owner == 0)
@@ -67,6 +66,5 @@ int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, struct VCard_read
             }
         }
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

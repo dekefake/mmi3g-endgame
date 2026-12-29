@@ -12,17 +12,17 @@ struct DDResp {
     int result;
 };
 
-int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp) __asm__("FUN_08087e3c");
+int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08087e3c");
 
-int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp)
+int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct DDResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
-    if (pResp == 0 || pResp->inst == 0)
+    if (pResp == 0)
+        ret = 2;
+    else if (pResp->inst == 0)
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
@@ -37,6 +37,5 @@ int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct DDRe
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sDD_PhoneRegisterEvents_respDataDecompFunc(), DD_PhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

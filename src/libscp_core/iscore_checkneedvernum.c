@@ -28,17 +28,16 @@ int ISCore_CheckNeedVerNum(ISCoreCv *c, const char *name, unsigned char kind, un
     const char *n = name;
     ISCoreCv *cc = c;
 
-    ret = 1;
     if (cc == NULL) {
+        ret = 1;
     } else if (name == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckNeedVerNum(): invalid parameter.");
+        ret = 1;
     } else if (*name == 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckNeedVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (out == NULL) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckNeedVerNum(): invalid parameter.");
-        __asm__ ("" : "+r" (ret));
         ret = 1;
     } else if (StarRec_PAL_MutexWait(cc->mutex) != 0) {
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckNeedVerNum(): StarRec_PAL_MutexWait() failed.");

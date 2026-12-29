@@ -14,24 +14,26 @@ int sDmlMgr_IdentifyModel_respDataDecompFunc(void *gcf, void *arg)
 {
     struct DmlMgr_identifyResp *resp = arg;
     int ret = 0;
-    int busy;
     const char *result = 0;
     const char *vendor = 0;
     const char *model = 0;
     const char *version = 0;
 
-    asm ("" : "=r" (busy));
     if (gcf == 0)
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, "result", &result) != 0
-             || GCFStruct_GetIdentifier(gcf, "vendor", &vendor) != 0
-             || GCFStruct_GetIdentifier(gcf, "model", &model) != 0
-             || GCFStruct_GetIdentifier(gcf, "version", &version) != 0
-             || Result_fromStr(result, &resp->result) != 0
-             || (resp->result == 0 && DmlMgr_SetModelInfo(resp->deviceData, vendor, model, version) == 0))
+    else if (GCFStruct_GetIdentifier(gcf, "result", &result) != 0)
         ret = 1;
-    asm volatile ("" : : "r" (busy));
-    return ret;
+    else if (GCFStruct_GetIdentifier(gcf, "vendor", &vendor) != 0)
+        ret = 1;
+    else if (GCFStruct_GetIdentifier(gcf, "model", &model) != 0)
+        ret = 1;
+    else if (GCFStruct_GetIdentifier(gcf, "version", &version) != 0)
+        ret = 1;
+    else if (Result_fromStr(result, &resp->result) != 0)
+        ret = 1;
+    else if ((resp->result == 0 && DmlMgr_SetModelInfo(resp->deviceData, vendor, model, version) == 0))
+        ret = 1;
+return ret;
 }

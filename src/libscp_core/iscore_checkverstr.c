@@ -62,7 +62,6 @@ int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *ou
     unsigned char patch = 0;
     unsigned char *ppatch = &patch;
 
-    __asm__ ("" : "+r" (ret));
     if (cc == NULL) {
         ret = 1;
     } else if (name == NULL) {
@@ -143,7 +142,6 @@ int ISCore_CheckDefVerStr(CvCore *c, const char *name, const char *ver, int *out
     unsigned char patch = 0;
     unsigned char *ppatch = &patch;
 
-    __asm__("" : "+r"(ret));
     if (cc == NULL) {
         ret = 1;
     } else if (name == NULL) {

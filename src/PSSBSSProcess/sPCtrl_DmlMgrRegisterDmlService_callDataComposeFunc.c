@@ -8,27 +8,25 @@ struct DmlMgrRegisterDmlService_req {
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_ResultToValue(const char *name, int *out) __asm__("FUN_08149764");
-int sPCtrl_DmlMgrRegisterDmlService_callDataComposeFunc(void *gcf, struct DmlMgrRegisterDmlService_req *req)
+int sPCtrl_DmlMgrRegisterDmlService_callDataComposeFunc(void *gcf, void *req)
     __asm__("FUN_08146d7c");
 int sPCtrl_DmlMgrRegisterDmlService_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_08146de8");
 
-int sPCtrl_DmlMgrRegisterDmlService_callDataComposeFunc(void *gcf, struct DmlMgrRegisterDmlService_req *arg)
+int sPCtrl_DmlMgrRegisterDmlService_callDataComposeFunc(void *gcf, void *arg)
 {
-    register struct DmlMgrRegisterDmlService_req *req asm("r8") = arg;
+    struct DmlMgrRegisterDmlService_req *req = arg;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, "address", req->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0
-             || GCFStruct_AppendStringFV(gcf, "syscall", req->pSysCall) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->pBTAddress) != 0)
         ret = 1;
-    asm volatile ("" : : "r" (busy));
-    return ret;
+    else if (GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "syscall", req->pSysCall) != 0)
+        ret = 1;
+return ret;
 }
 
 int sPCtrl_DmlMgrRegisterDmlService_respDataDecompFunc(void *gcf, int *resp)

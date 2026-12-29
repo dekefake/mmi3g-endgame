@@ -17,7 +17,7 @@ int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__(
 int MCtrl_GetBssA2dpResultID(const char *s, int *out) __asm__("FUN_081fb850");
 int MCtrl_GetBssA2dpReasonID(const char *s, int *out) __asm__("FUN_081fb86c");
 int sMCtrl_BssA2dpReopenAccept_callDataComposeFunc(void *gcf, struct A2dpReopenAccept_req *req) __asm__("FUN_0822c6b0");
-int sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(void *gcf, struct A2dpReopenAccept_resp *resp) __asm__("FUN_0822c718");
+int sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822c718");
 
 int sMCtrl_BssA2dpReopenAccept_callDataComposeFunc(void *gcf, struct A2dpReopenAccept_req *req)
 {
@@ -37,15 +37,16 @@ int sMCtrl_BssA2dpReopenAccept_callDataComposeFunc(void *gcf, struct A2dpReopenA
     return ret;
 }
 
-int sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(void *gcf, struct A2dpReopenAccept_resp *resp)
+int sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct A2dpReopenAccept_resp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
     const char *reason = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -68,6 +69,5 @@ int sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(void *gcf, struct A2dpReopenAc
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpReopenAccept_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

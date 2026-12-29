@@ -12,17 +12,17 @@ struct SMSResp {
     int result;
 };
 
-int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct SMSResp *pResp) __asm__("FUN_08095ce8");
+int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08095ce8");
 
-int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct SMSResp *pResp)
+int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct SMSResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
-    if (pResp == 0 || pResp->inst == 0)
+    if (pResp == 0)
+        ret = 2;
+    else if (pResp->inst == 0)
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
@@ -37,6 +37,5 @@ int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, struct SMS
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sSMS_PhoneRegisterEvents_respDataDecompFunc(), SMS_PhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

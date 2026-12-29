@@ -36,7 +36,7 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int MediaRm_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_08231114");
 int MediaRm_BssAvrcpSetPlayerSetting_Call(struct MediaRm *m, int attr, int value) __asm__("FUN_08230d6c");
 int sMediaRm_BssAvrcpSetPlayerSetting_callDataCompFunc(void *gcf, struct SetPlayerSetting_req *req) __asm__("FUN_08230e60");
-int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, struct SetPlayerSetting_resp *resp) __asm__("FUN_08230f6c");
+int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08230f6c");
 
 int MediaRm_BssAvrcpSetPlayerSetting_Call(struct MediaRm *m, int attr, int value)
 {
@@ -130,14 +130,11 @@ int sMediaRm_BssAvrcpSetPlayerSetting_callDataCompFunc(void *gcf, struct SetPlay
     return ret;
 }
 
-int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, struct SetPlayerSetting_resp *resp)
+int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SetPlayerSetting_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -153,6 +150,5 @@ int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, struct SetPl
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(), function call MediaRm_GetBssAvrcpResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

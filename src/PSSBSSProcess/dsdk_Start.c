@@ -69,7 +69,7 @@ int dsdk_Start(struct dsdk *d, const char *name, const int *mode)
 
     if (d == 0 || name == 0)
         return 2;
-    { register int k __asm__ ("r8"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (e) : "r" (k)); }
+    { register int k __asm__ ("r8"); __asm__ ("" : "+r" (e) : "r" (k)); }
     if (d->busy != 0)
         ret = 0;
     else {

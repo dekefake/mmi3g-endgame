@@ -25,7 +25,7 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int BssOpp_fromStr(const char *s, int *out) __asm__("FUN_0804fdd4");
-int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, struct BssOppOpen_resp *pResp)
+int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, void *pData)
     __asm__("FUN_0804e4cc");
 int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle) __asm__("FUN_0804e3ec");
 
@@ -73,13 +73,11 @@ int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle)
     return ret;
 }
 
-int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, struct BssOppOpen_resp *pResp)
+int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct BssOppOpen_resp *pResp = pData;
     int *handle = 0;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -102,7 +100,6 @@ int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, struct BssOppOpen
             "sVcard_BssOppOpen_respDataDecompFunc(), GCFStruct_GetInteger(handle) failed.");
     } else {
         pResp->handle = *handle;
-        asm volatile ("" : : "r" (busy));
-    }
+}
     return ret;
 }

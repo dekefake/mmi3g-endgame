@@ -269,7 +269,6 @@ static __inline__ int hwgIsNegative(int x)
 {
     int z = 0;
 
-    __asm__ ("" : "+r" (z));
     return z > x;
 }
 
@@ -324,7 +323,6 @@ void HWGDrawable_drawSelf(HWGDrawable *d, float opacity, float x, float y)
     void *r;
     HWGRenderState s;
 
-    __asm__ ("" : "=f" (z));
     c = d->context;
     r = HWGContextImpl_getRenderer(c);
     if (d->mesh != 0) {
@@ -346,10 +344,6 @@ void HWGDrawable_drawSelf(HWGDrawable *d, float opacity, float x, float y)
         } else
             argb = -1;
         c->funcs->setColor(r, argb);
-        __asm__ volatile ("");
-        __asm__ volatile ("");
-        __asm__ volatile ("");
-        __asm__ volatile ("");
         __asm__ volatile ("");
         __asm__ volatile ("");
         __asm__ volatile ("");

@@ -63,7 +63,7 @@ unsigned long AT_strtoul(const char *nptr, char **endptr, unsigned int base)
             }
         }
     }
-    __asm__ ("" : "=r" (max) : "0" (0xffffff));
+    max = 0xffffff;
     cutoff = max / base;
     lim = 25;
     __asm__ ("" : "=r" (mask) : "0" (~0x40), "r" (max));

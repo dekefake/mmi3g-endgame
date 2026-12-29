@@ -15,17 +15,18 @@ int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__(
 int PhoneCtrl_fromStr(const char *s, int *out) __asm__("FUN_0808a194");
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 
-int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, struct DD_instPropsResp *resp) __asm__("FUN_08088ba0");
+int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08088ba0");
 
-int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, struct DD_instPropsResp *resp)
+int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct DD_instPropsResp *resp = pData;
     int ret = 0;
-    int busy;
     const char *address = 0;
     const char *ident = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->m == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->m == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -45,7 +46,6 @@ int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, struct DD_i
             "sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(), GCFStruct_GetString(address) failed.");
     } else {
         StarRec_PAL_strncpy(resp->address, address, 17);
-        asm volatile ("" : : "r" (busy));
-    }
+}
     return ret;
 }

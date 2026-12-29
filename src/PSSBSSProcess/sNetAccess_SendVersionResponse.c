@@ -96,7 +96,6 @@ int sNetAccess_SendVersionResponse(void *handle, void *gcf, const char *result)
                     v = "02.002";
                     __asm__ ("" : : "r" (err));
                     __asm__ ("" : : "r" (err));
-                    __asm__ ("" : : "r" (err));
                 }
                 r = GCFStruct_AppendStringListFV(list, v);
             } else

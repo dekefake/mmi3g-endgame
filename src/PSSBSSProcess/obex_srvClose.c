@@ -30,7 +30,6 @@ int obex_srvClose(struct obsrv *p)
                 {
                     register char *base __asm__("r4") = e->f0;
                     if (n > 1) {
-                        __asm__ volatile ("" : : "r"(p)); __asm__ volatile ("" : : "r"(p));
                         p->hs.f24 = 0;
                         ret = 0;
                     } else {
@@ -38,13 +37,10 @@ int obex_srvClose(struct obsrv *p)
                         register int off __asm__("r1");
                         __asm__ volatile ("" : "+r"(fn));
                         off = 0x158;
-                        __asm__ ("" : "+r"(e) : "r"(off));
                         {
                             register struct obapp_ent2 *e5 __asm__("r5") = e;
-                            __asm__ volatile ("" : "+r"(e5));
                             {
                                 register int flag __asm__("r6") = 1;
-                                __asm__ ("" : "+r"(off) : "r"(flag));
                                 ret = fn(base + off, e5, flag);
                             }
                         }

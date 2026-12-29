@@ -40,7 +40,6 @@ static int sPCtrl_GetInstByGapHandle(struct PCtrl *pc, int gapHandle, struct PCt
 
     if (ppInst != 0) {
         register int a __asm__("r1"), b __asm__("r2");
-        __asm__ ("" : "=r" (a), "=r" (b));
         *ppInst = 0;
         __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (pc->count));
         for (; i < pc->count; i++) {

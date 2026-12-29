@@ -424,7 +424,6 @@ void mm_text_swap(const unsigned char *src, void *dst, int len, unsigned fcc)
     int i;
     int swap;
 
-    __asm__ volatile ("" : "=r" (keep));
     if (fcc == FCC("TX2T") || fcc == FCC("TXT2") || fcc == FCC("2TXT")) {
         unsigned short *d = dst;
         const volatile unsigned char *p = src;

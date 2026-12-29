@@ -17,9 +17,6 @@ int sDD_BssFbusOpen_respDataDecompFunc(void *pRespGCFStruct, void *pData)
     struct DDResp *pResp = pData;
     int *handle = 0;
     int ret = 0;
-    register int busy asm ("r11");
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -36,8 +33,8 @@ int sDD_BssFbusOpen_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         ret = 1;
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_BssFbusOpen_respDataDecompFunc(), DD_BssFbusResultID() failed.");
-    } else if (({ int r_ = GCFStruct_GetInteger(pRespGCFStruct, "handle",
-        &handle); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "handle",
+        &handle) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_BssFbusOpen_respDataDecompFunc(), GCFStruct_GetInteger() failed.");

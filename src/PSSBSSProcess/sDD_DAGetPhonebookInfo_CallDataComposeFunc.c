@@ -22,9 +22,6 @@ int sDD_DAGetPhonebookInfo_CallDataComposeFunc(void *pCallGCFStruct, void *pData
 {
     struct DDReq *pReq = pData;
     int ret = 0;
-    register int busy asm ("r12");
-
-    asm ("" : "=r" (busy));
     if (pReq == 0)
         ret = 2;
     else if (pCallGCFStruct == 0) {
@@ -43,8 +40,8 @@ int sDD_DAGetPhonebookInfo_CallDataComposeFunc(void *pCallGCFStruct, void *pData
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAGetPhonebookInfo_CallDataComposeFunc(), GCFStruct_AppendIntFV(version) failed.");
-    } else if (({ int r_ = GCFStruct_AppendIdentFV(pCallGCFStruct, "service",
-        pReq->service); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "service",
+        pReq->service) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAGetPhonebookInfo_CallDataComposeFunc(), GCFStruct_AppendIdentFV(service) failed.");

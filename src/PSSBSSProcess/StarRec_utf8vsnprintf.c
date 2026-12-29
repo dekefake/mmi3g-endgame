@@ -225,7 +225,6 @@ int StarRec_utf8vsnprintf(char *buf, int len, const unsigned char *format, va_li
                 case '%':
                     if (size > 1) {
                         *buf++ = c;
-                        __asm__ ("" : : "r" (buf));
                         size--;
                     } else {
                         ret = 1;
