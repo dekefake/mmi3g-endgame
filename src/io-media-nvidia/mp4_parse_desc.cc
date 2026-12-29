@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: s_082b2fb4=0x082b2fb4 s_082b2fd0=0x082b2fd0 */
 typedef unsigned u32;
 
 struct Mp4Stream {

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _Znaj=0x08044fdc _ZdaPv=0x08045984 atexit=0x08045b1c strcmp=0x08045a50 */
+/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdaPv(void *p);

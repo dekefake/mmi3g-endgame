@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
-/* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 fopen=0x08045930 fclose=0x08045990 open=0x08045d38 close=0x08045e10 _ZN16CNvFileHandleQnxC1EPKci=0x08170940 strcat=0x080455a0 strerror=0x080450b4 __get_errno_ptr=0x08045684 _Znaj=0x08044fdc atexit=0x08045b1c _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 _ZN18CNvFileHandleLinuxC1EPKcP4FILEi=0x08171f20 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
+/* asmtree-syms: fopen=0x08045930 fclose=0x08045990 open=0x08045d38 close=0x08045e10 _ZN16CNvFileHandleQnxC1EPKci=0x08170940 strcat=0x080455a0 strerror=0x080450b4 __get_errno_ptr=0x08045684 _Znaj=0x08044fdc atexit=0x08045b1c _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 _ZN18CNvFileHandleLinuxC1EPKcP4FILEi=0x08171f20 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern const char nv_rc_expr[] __asm__("nv_file_linux_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_file_linux_assert_fmt");
 extern const char nv_rc_file[] __asm__("nv_file_linux_rc_file");

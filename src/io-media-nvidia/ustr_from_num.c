@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: sprintf=0x08045aec _ZNSs12_M_leak_hardEv=0x08045af8 _ZNSs7reserveEj=0x0804551c _ZNSs7replaceEjjPKcj=0x080454ec _ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_jc=0x080451b0 */
+/* asmtree-syms: sprintf=0x08045aec */
 typedef unsigned short uchar16;
 struct ustr {
     uchar16 *p;

@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: fprintf=0x0804557c */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
 extern const char s_fmt[] __asm__("nv_threading_classes_fmt");

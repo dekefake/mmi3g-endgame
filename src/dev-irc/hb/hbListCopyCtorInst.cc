@@ -1,4 +1,4 @@
-/* asmtree-syms: _Znaj=0x0806a498 _ZdaPv=0x0806a4d4 _Z10hbListCopyIsEvPT_PKS0_i=0x08047dac _ZN7CHBListIsEC1ERKS0_=0x08065248 */
+/* asmtree-syms: _Znaj=0x0806a498 _Z10hbListCopyIsEvPT_PKS0_i=0x08047dac _ZN7CHBListIsEC1ERKS0_=0x08065248 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"
 

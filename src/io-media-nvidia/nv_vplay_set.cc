@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: memcpy=0x0804524c strcpy=0x08044fb8 */
+/* asmtree-syms: strcpy=0x08044fb8 */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" char *strcpy(char *d, const char *s);
 

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: "{"=0x082b3064 "}"=0x082b3068 _Ctype=0x083805a0 */
+/* asmtree-syms: _Ctype=0x083805a0 */
 typedef unsigned u32;
 typedef unsigned char u8;
 

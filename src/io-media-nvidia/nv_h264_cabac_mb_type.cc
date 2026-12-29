@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-gcse */
-/* asmtree-syms: memset=0x08045954 */
 extern "C" void *memset(void *, int, unsigned int);
 
 struct ga_mb {

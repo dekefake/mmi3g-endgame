@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __divdi3=0x08045630 */
 struct nv_adec_dsp {
     char pad0[12];
     int caps;

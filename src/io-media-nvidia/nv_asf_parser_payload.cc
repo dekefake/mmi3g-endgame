@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __udivdi3=0x08045bac */
 static inline bool NV_FAILED(int r) { return r < 0; }
 
 struct NvAsfStream;

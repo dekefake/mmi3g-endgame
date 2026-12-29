@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: "object descriptor media header"=0x082bc1f0 */
+/* asmtree-syms: descriptor media */
 typedef unsigned u32;
 typedef unsigned char u8;
 

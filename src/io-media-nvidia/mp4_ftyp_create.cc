@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: "JPEG 2000 file type atom"=0x082b30bc */
+/* asmtree-syms: 2000 file type */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;

@@ -1,5 +1,4 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 */
 struct dbg {
     char pad[0x38];
     int verbose;

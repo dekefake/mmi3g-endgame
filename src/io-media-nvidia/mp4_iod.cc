@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: "MP4InitialObjectDescriptor"=0x082b2f54 */
 typedef unsigned u32;
 
 struct Mp4Desc {

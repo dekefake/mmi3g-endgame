@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: calloc=0x08045510 free=0x08045e64 */
 extern "C" void *calloc(unsigned int n, unsigned int size);
 extern "C" void free(void *p);
 

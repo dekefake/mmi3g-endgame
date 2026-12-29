@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 __fixdfdi=0x08045b10 __divdi3_i4=0x08045630 */
+/* asmtree-syms: __divdi3_i4=0x08045630 */
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 

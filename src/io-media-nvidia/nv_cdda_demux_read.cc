@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c fprintf=0x0804557c __divdi3_i4=0x08045630 __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c fprintf=0x0804557c __divdi3_i4=0x08045630 */
 struct nv_trace {
     int x0;
     int x4;
