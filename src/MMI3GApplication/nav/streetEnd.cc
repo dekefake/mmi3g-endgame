@@ -36,6 +36,7 @@ CStreetSpot findStreetEnd(void *unused, CRGRouteList *list, int first)
     short passed = 0;
     int wasJunction = isJunction(list, first);
     int index = first;
+    bool isFound = false;
     while (!list->isEnd(index)) {
         if (passed > 30)
             break;
@@ -45,7 +46,8 @@ CStreetSpot findStreetEnd(void *unused, CRGRouteList *list, int first)
             break;
         if (!wasJunction && isJunction(list, index) && junctions) {
             index = previous(index, first);
-            goto found;
+            isFound = true;
+            break;
         }
         wasJunction = isJunction(list, index) != 0;
         if (wasJunction) {
@@ -53,16 +55,17 @@ CStreetSpot findStreetEnd(void *unused, CRGRouteList *list, int first)
         } else if (isPassable(list, index)) {
             passed++;
         } else {
-            goto found;
+            isFound = true;
+            break;
         }
         index++;
     }
-    if (index > first) {
+    if (!isFound && index > first) {
         index--;
-        if (list->isSkipped(index)) {
-found:
-            return streetAt(list, index);
-        }
+        if (list->isSkipped(index))
+            isFound = true;
     }
+    if (isFound)
+        return streetAt(list, index);
     return CStreetSpot();
 }

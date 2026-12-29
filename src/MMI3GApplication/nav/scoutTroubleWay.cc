@@ -35,7 +35,7 @@ void expandTroubleWay(int from, int way)
 {
     traceMessage(s_expandWay, from, way);
     CTroubleWay info;
-    int next;
+    int next = 0;
     if (readTroubleWay(way & 0xffff7ffe, (way & 1) ^ 1, &info)) {
         next = way;
     } else {
@@ -45,13 +45,15 @@ void expandTroubleWay(int from, int way)
             int found = -1;
             for (int i = 0; i < info.m_linkCount; i++) {
                 if (info.m_links[i].m_way != info.m_way && (info.m_links[i].m_flags & 7) == type) {
-                    if (found != -1)
-                        goto failed;
+                    if (found != -1) {
+                        found = -1;
+                        break;
+                    }
                     found = i;
                 }
             }
             if (found == -1)
-                goto failed;
+                break;
             way = info.m_links[found].getId();
             if (readTroubleWay(info.m_links[found].m_way, info.m_links[found].m_isReverse, &info) == -1) {
                 next = way & 0xffff7ffe;
@@ -60,13 +62,12 @@ void expandTroubleWay(int from, int way)
                 break;
             }
             if (++count > 9999)
-                goto failed;
+                break;
         }
     }
     if (next) {
         addTroubleWay(next);
     } else {
-    failed:
         SCOUT_ERROR(s_expandError, 50, 1047);
     }
 }

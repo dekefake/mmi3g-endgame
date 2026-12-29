@@ -34,18 +34,17 @@ int selectStartVector()
         return 5;
     startTwid = startSearch.m_vectors[0].m_twid;
     startDirection = startSearch.m_vectors[0].m_direction;
-    if (solutionCount > 1 && optimizerState()) {
-        int twid = routeTwid(routeList(), currentElement);
-        if (startSearch.m_vectors[0].m_direction == 1 ? (startSearch.m_vectors[0].m_twid | 1) == twid
-                                                      : startSearch.m_vectors[0].m_twid == twid) {
-            startTwid = startSearch.m_vectors[1].m_twid;
-            startDirection = startSearch.m_vectors[1].m_direction;
-            rgTrace(&traceInfo, s_secondBest, startTwid, startDirection);
-            goto read;
-        }
+    int twid;
+    if (solutionCount > 1 && optimizerState()
+        && ((twid = routeTwid(routeList(), currentElement)),
+            startSearch.m_vectors[0].m_direction == 1 ? (startSearch.m_vectors[0].m_twid | 1) == twid
+                                                      : startSearch.m_vectors[0].m_twid == twid)) {
+        startTwid = startSearch.m_vectors[1].m_twid;
+        startDirection = startSearch.m_vectors[1].m_direction;
+        rgTrace(&traceInfo, s_secondBest, startTwid, startDirection);
+    } else {
+        rgTrace(&traceInfo, s_best, startTwid, startDirection);
     }
-    rgTrace(&traceInfo, s_best, startTwid, startDirection);
-read:
     readCurrentSegment(startTwid);
     return 0;
 }
