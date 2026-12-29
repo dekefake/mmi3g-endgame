@@ -159,7 +159,7 @@ int dts_read_subframe(DtsDecoderCore *core, short *error)
             lfe[k] = (int)(fn_807d38c4(bits, 8) << 24) >> 1;
         scale = dts_scale_factors_7[fn_807d38c4(bits, 8)];
         for (i = 8; i < k; i++)
-            lfe[i] = FIXED_MULTIPLY(lfe[i], FIXED_MULTIPLY(scale, 0x047ae147));
+            lfe[i] = FIXED_MULTIPLY(lfe[i], FIXED_MULTIPLY(0x047ae147, scale));
         frame->lfe_count = k - 8;
     }
     return 0;
