@@ -713,6 +713,7 @@
 807c8fe0 ecvt
 807c9400 _printfi
 807c9800 _getarg_diouxp
+807c9be0 fn_807c9be0
 807c9fc0 _fcpy
 807ca3a0 aac_alg_init
 807ca760 _pconv_e
@@ -1533,6 +1534,7 @@
 809d7420 var_809d7420
 809d7460 ac3_bit_allocation
 809d7e40 ac3_parse_header
+809d8260 ac3_imdct_fft
 809d8c98 heap_system
 809d8c9c heap_internal
 809d8ca0 heap_mixer

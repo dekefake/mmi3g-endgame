@@ -14,6 +14,8 @@ void fn_809be960(Ac3State *state, void *coefficients, int **channels, short *unk
 short fn_809ac060(int channel, Ac3OutputMode *output, int (*overlap)[128], void *coefficients, int **channels, short unknown_26,
                   short *dialnorm, const void *table);
 void fn_809ad6e0(void *coefficients, int *samples, short exponent, short output_24_bits);
+void ac3_imdct_fft(int blksw, int *restrict samples, short *exponent, int *restrict scratch, const Ac3Tables *tables);
+void fn_807c9be0(const void *twiddles, int count, int *input, int *output);
 void ac3_interleave(int *samples, int *scratch);
 void ac3_clear_channels(const short *present, int *samples[6], short count);
 void ac3_clear_overlap(int (*overlap)[128]);
