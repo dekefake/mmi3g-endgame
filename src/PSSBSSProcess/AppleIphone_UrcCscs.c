@@ -31,15 +31,16 @@ void AppleIphone_UrcCscs(struct AppleIphone *h, char **line, int *status) __asm_
 void AppleIphone_UrcCscs(struct AppleIphone *h, char **line, int *status)
 {
     char cs[10];
-    register int sep __asm__ ("r12") = 0;
+    int sep;
     int more;
     int *model;
 
     cs[0] = empty[0];
     memset(&cs[1], 0, 9);
+    sep = 0;
     model = GPhoneSrv_GetModel(h->srv);
     if (GPhoneParse_Char(line, status, '(') != 0) {
-        do {
+        while (1) {
             more = GPhoneParse_QuotedString(line, status, cs, 10, ',');
             if (StarRec_PAL_strcmp("GSM", cs) == 0)
                 GPhoneFlags_SetBit(h->flags, 24, 1);
@@ -49,13 +50,15 @@ void AppleIphone_UrcCscs(struct AppleIphone *h, char **line, int *status)
                 GPhoneFlags_SetBit(h->flags, 27, 1);
             else if (StarRec_PAL_strcmp("UTF8", cs) == 0)
                 GPhoneFlags_SetBit(h->flags, 26, 1);
-        } while (more == 1);
-        if (model[0] == 9 && model[1] == 1 && model[2] == 4) {
-            GPhoneFlags_SetBit(h->flags, 26, 0);
-            GPhoneFlags_SetBit(h->flags, 27, 0);
-            GPhoneFlags_SetBit(h->flags, 25, 0);
+            if (more != 1) {
+                if (model[0] == 9 && model[1] == 1 && model[2] == 4) {
+                    GPhoneFlags_SetBit(h->flags, 26, 0);
+                    GPhoneFlags_SetBit(h->flags, 27, 0);
+                    GPhoneFlags_SetBit(h->flags, 25, 0);
+                }
+                return;
+            }
         }
-        return;
     }
     GPhoneParse_QuotedString(line, status, cs, 10, sep);
     if (StarRec_PAL_strcmp("GSM", cs) == 0)

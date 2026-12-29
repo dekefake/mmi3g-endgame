@@ -37,9 +37,8 @@ void Iphone_UrcCscs(struct Iphone *h, char **line, int *status)
     int sep = 0;
     int more;
 
-    __asm__ ("" : "+r" (sep));
     if (GPhoneParse_Char(line, status, '(') != 0) {
-        do {
+        while (1) {
             more = GPhoneParse_QuotedString(line, status, cs, 10, ',');
             if (StarRec_PAL_strcmp("GSM", cs) == 0)
                 GPhoneFlags_SetBit(h->flags, 24, 1);
@@ -49,8 +48,9 @@ void Iphone_UrcCscs(struct Iphone *h, char **line, int *status)
                 GPhoneFlags_SetBit(h->flags, 27, 1);
             else if (StarRec_PAL_strcmp("UTF8", cs) == 0)
                 GPhoneFlags_SetBit(h->flags, 26, 1);
-        } while (more == 1);
-        return;
+            if (more != 1)
+                return;
+        }
     }
     GPhoneParse_QuotedString(line, status, cs, 10, sep);
     if (GPhoneSrv_GetType(h->srv)->forceGsm == 0 && StarRec_PAL_strcmp("GSM", cs) == 0)

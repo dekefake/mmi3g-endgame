@@ -18,13 +18,15 @@ void Psc_UrcCscs(struct Psc *d, char **p, int *status)
     cs[0] = empty[0];
     memset(&cs[1], 0, 9);
     if (GPhoneParse_Char(p, status, '(') != 0) {
-        do {
+        while (1) {
             more = GPhoneParse_QuotedString(p, status, cs, 10, ',');
             if (StarRec_PAL_strcmp("UCS2", cs) == 0)
                 return;
-        } while (more == 1);
+            if (more != 1)
+                return;
+        }
     } else {
-        register char sep __asm__ ("r1") = 0;
+        char sep = 0;
         GPhoneParse_QuotedString(p, status, cs, 10, sep);
     }
 }
