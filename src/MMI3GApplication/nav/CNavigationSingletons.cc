@@ -210,6 +210,10 @@ public:
     CLaneSetManeuverRecord2();
     ~CLaneSetManeuverRecord2() {}
     static CLaneSetManeuverRecord2 &instance();
+
+private:
+    int m_0;
+    int m_4;
 };
 
 class CRGRingWriter {
@@ -944,5 +948,10 @@ CPageMainDialog &CPageMainDialog::instance()
 }
 
 CCdmJobManager2::~CCdmJobManager2()
+{
+}
+
+CLaneSetManeuverRecord2::CLaneSetManeuverRecord2()
+    : m_0(0), m_4(0)
 {
 }

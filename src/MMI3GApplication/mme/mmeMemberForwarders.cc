@@ -60,20 +60,6 @@ private:
     CMmeTarget_3 m_target;
 };
 
-class CMmeTarget_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_087888f8");
-    char m_0;
-};
-
-class CMmeForwarder_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0878a794");
-
-private:
-    int m_pad[167];
-    CMmeTarget_4 m_target;
-};
 int CMmeForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -90,11 +76,6 @@ int CPIPodCtrl::invoke(int b, int c, int d)
 }
 
 int CMmeForwarder_3::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CMmeForwarder_4::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

@@ -1144,11 +1144,6 @@ public:
     void noop() __asm__("FUN_0914483e");
 };
 
-class SHbRecord_6 {
-public:
-    void noop() __asm__("FUN_09154290");
-};
-
 class Attribute296 {
 public:
     void noop() __asm__("FUN_09154ed6");
@@ -2284,10 +2279,6 @@ void X090a3584::noop()
 }
 
 void Attribute516::noop()
-{
-}
-
-void SHbRecord_6::noop()
 {
 }
 

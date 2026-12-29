@@ -276,21 +276,6 @@ private:
     CHbTarget_11 m_target;
 };
 
-class CHbTarget_15 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_093b3928");
-    char m_0;
-};
-
-class CHbForwarder_29 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_093b408c");
-
-private:
-    int m_pad[10];
-    CHbTarget_15 *m_target;
-};
-
 int CHbForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -399,9 +384,4 @@ int CHbForwarder_25::init(int b, int c, int d)
 int CHbDtorObj_7::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-int CHbForwarder_29::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
 }

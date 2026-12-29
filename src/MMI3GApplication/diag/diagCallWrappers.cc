@@ -54,42 +54,6 @@ private:
     CDiagService_3 *m_impl;
 };
 
-class CDiagService_5 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd8f44");
-};
-
-class CDiagHandle_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd8fb8");
-private:
-    CDiagService_5 *m_impl;
-};
-
-class CDiagService_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd8fd0");
-};
-
-class CDiagHandle_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd9038");
-private:
-    CDiagService_6 *m_impl;
-};
-
-class CDiagService_7 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd9050");
-};
-
-class CDiagHandle_5 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd90bc");
-private:
-    CDiagService_7 *m_impl;
-};
-
 class CDiagService_8 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0902ad4c");
@@ -134,21 +98,6 @@ int applyCDiagService_2(int stream, CDiagService_2 *obj, int c, int d)
 }
 
 int CDiagHandle::invoke(int b, int c, int d)
-{
-    return m_impl->invoke(b, c, d);
-}
-
-int CDiagHandle_3::invoke(int b, int c, int d)
-{
-    return m_impl->invoke(b, c, d);
-}
-
-int CDiagHandle_4::invoke(int b, int c, int d)
-{
-    return m_impl->invoke(b, c, d);
-}
-
-int CDiagHandle_5::invoke(int b, int c, int d)
 {
     return m_impl->invoke(b, c, d);
 }

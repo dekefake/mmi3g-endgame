@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CDiagClient;
+
 class CDiagClientEntry;
 class CDiagConfigEntryData;
 class CDiagConfigItem;
@@ -104,6 +106,17 @@ public:
     unsigned localValue(int id) __asm__("FUN_08fd7cec");
     void setLocalValue(int id, int value) __asm__("FUN_08fd7d7c");
     void setLocalBytes(int id, unsigned char *bytes, unsigned short size) __asm__("FUN_08fd81a4");
+    int registerClient(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int isLocal) __asm__("FUN_08fd8fb8");
+    int get(int scope, int id, int subIndex, CDiagParameters *parameters, int type, CDiagClient *client) __asm__("FUN_08fd9038");
+    int set(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int type) __asm__("FUN_08fd90bc");
+    int clear(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd89a8");
+    int deactivateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8ac0");
+    int activateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8b44");
+    int closeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8bc8");
+    int openFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8c4c");
+    int writeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8cd0");
+    int readFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8d50");
+    int requestFileSize(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8dd0");
 
     CDiagWrapperData *m_0;
 };
@@ -115,6 +128,17 @@ public:
     unsigned localValue(int id) __asm__("FUN_08fd7cac");
     void setLocalValue(int id, int value) __asm__("FUN_08fd7d40");
     void setHandler(int id, unsigned char *context, unsigned short operation) __asm__("FUN_08fd80f8");
+    int registerClient(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int isLocal) __asm__("FUN_08fd8f44");
+    int get(int scope, int id, int subIndex, CDiagParameters *parameters, int type, CDiagClient *client) __asm__("FUN_08fd8fd0");
+    int set(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int type) __asm__("FUN_08fd9050");
+    int clear(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd893c");
+    int deactivateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8a54");
+    int activateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8ad8");
+    int closeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8b5c");
+    int openFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8be0");
+    int writeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8c64");
+    int readFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8ce8");
+    int requestFileSize(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client) __asm__("FUN_08fd8d68");
 };
 
 signed char CDiagParameter::int8() const
@@ -205,4 +229,59 @@ int CDiagConfigEntry::start()
 unsigned char CDiagNextLayer::receive(CDiagDataBlocks *blocks, const CRBDiagServiceKey &key, int code)
 {
     return m_0->receive(blocks, key, code);
+}
+
+int CDiagWrapper::registerClient(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int isLocal)
+{
+    return m_0->registerClient(scope, id, subIndex, parameters, client, isLocal);
+}
+
+int CDiagWrapper::get(int scope, int id, int subIndex, CDiagParameters *parameters, int type, CDiagClient *client)
+{
+    return m_0->get(scope, id, subIndex, parameters, type, client);
+}
+
+int CDiagWrapper::set(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client, int type)
+{
+    return m_0->set(scope, id, subIndex, parameters, client, type);
+}
+
+int CDiagWrapper::clear(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->clear(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::deactivateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->deactivateErrorCode(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::activateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->activateErrorCode(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::closeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->closeFile(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::openFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->openFile(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::writeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->writeFile(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::readFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->readFile(scope, id, subIndex, parameters, client);
+}
+
+int CDiagWrapper::requestFileSize(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+{
+    return m_0->requestFileSize(scope, id, subIndex, parameters, client);
 }

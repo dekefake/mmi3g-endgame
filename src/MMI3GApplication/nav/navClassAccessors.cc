@@ -1106,17 +1106,6 @@ private:
     int m_40;
 };
 
-class SNavData_50 {
-public:
-    void *addr40() __asm__("FUN_08235f60");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_pad1[8];
-    int m_40;
-};
-
 class SNavRecord_7 {
 public:
     void noop() __asm__("FUN_08236bf4");
@@ -2417,15 +2406,6 @@ private:
     int m_28;
 };
 
-class SNavData_121 {
-public:
-    int get32() const __asm__("FUN_08e325fc");
-
-private:
-    int m_pad0[8];
-    int m_32;
-};
-
 class SNavData_122 {
 public:
     int get40() const __asm__("FUN_08e33564");
@@ -3256,17 +3236,6 @@ private:
 class SNavData_188 {
 public:
     SNavData_188 *self() __asm__("FUN_08f3ca9c");
-};
-
-class SNavRecord_31 {
-public:
-    void *addr16() __asm__("FUN_08f3d0f0");
-
-private:
-    int m_0;
-    int m_pad0[2];
-    int m_12;
-    int m_16;
 };
 
 class SNavData_190 {
@@ -4427,11 +4396,6 @@ void CNdlManagerBase::noop()
 {
 }
 
-void *SNavData_50::addr40()
-{
-    return &m_40;
-}
-
 void SNavRecord_7::noop()
 {
 }
@@ -5518,11 +5482,6 @@ int SNavData_120::get28() const
     return m_28;
 }
 
-int SNavData_121::get32() const
-{
-    return m_32;
-}
-
 int SNavData_122::get40() const
 {
     return m_40;
@@ -6407,11 +6366,6 @@ void CPositionReliability::noop()
 SNavData_188 *SNavData_188::self()
 {
     return this;
-}
-
-void *SNavRecord_31::addr16()
-{
-    return &m_16;
 }
 
 int SNavData_190::value() const

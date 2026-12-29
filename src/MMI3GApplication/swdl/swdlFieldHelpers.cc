@@ -35,11 +35,6 @@ struct SSwdlSlot_6 {
     int m_0;
 };
 
-struct SSwdlSlot_7 {
-    int take() __asm__("FUN_08692ac4");
-    int m_0;
-};
-
 struct SSwdlSlot_8 {
     int take() __asm__("FUN_08692b14");
     int m_0;
@@ -111,13 +106,6 @@ void SSwdlState::assign()
 }
 
 int SSwdlSlot_6::take()
-{
-    int prev = m_0;
-    m_0 = 0;
-    return prev;
-}
-
-int SSwdlSlot_7::take()
 {
     int prev = m_0;
     m_0 = 0;
