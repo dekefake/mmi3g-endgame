@@ -13,7 +13,25 @@ unsigned StarRec_PAL_strlen(const char *text) __asm__("FUN_08048f00");
 int GCFStruct_GetListLength(GCFFV *list, int *length) __asm__("FUN_0804d27c");
 }
 
-int parseHexByte(unsigned char *value, const char *text) __asm__("FUN_09229704");
+int parseHexByte(unsigned char *out, const unsigned char *s) __asm__("FUN_09229704");
+int parseHexByte(unsigned char *out, const unsigned char *s)
+{
+    if (((out != 0) & (s != 0)) == 0)
+        return 0;
+    *out = 0;
+    for (; *s; s++) {
+        *out = *out * 16;
+        if (*s >= '0' && *s <= '9')
+            *out = *out + *s - '0';
+        else if (*s >= 'a' && *s <= 'f')
+            *out = *out + *s - 'a' + 10;
+        else if (*s >= 'A' && *s <= 'F')
+            *out = *out + *s - 'A' + 10;
+        else if (*s != 'x')
+            return 0;
+    }
+    return 1;
+}
 
 extern const char sData[] __asm__("s_099e86fc");
 
@@ -42,12 +60,12 @@ int respHistory(CGapListener *listener, int rc, void *cookie, GCFStruct *gcf)
                 strcpy(name, fv->value);
                 entry->m_name = name;
                 fv = fv->next;
-                if (!parseHexByte(&entry->m_type, fv->value)) {
+                if (!parseHexByte(&entry->m_type, (const unsigned char *)fv->value)) {
                     rc = 1;
                     break;
                 }
                 fv = fv->next;
-                if (!parseHexByte(&entry->m_value, fv->value)) {
+                if (!parseHexByte(&entry->m_value, (const unsigned char *)fv->value)) {
                     rc = 1;
                     break;
                 }
