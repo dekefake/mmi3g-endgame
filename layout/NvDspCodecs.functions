@@ -1,4 +1,7 @@
 # address size source section flags
+800140f4 a4 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_start 4.32 -o2 -ml3 -mt
+80014198 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_reset 4.32 -o2 -ml3 -mt
+800142ac 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_packet_remains 4.32 -o2 -ml3 -mt
 80015c00 2ec src/NvDspCodecs/wmapro/wmapro_util.c .text 4.32 -o2 -ml3 -mt
 800161a0 13c src/NvDspCodecs/wmapro/wmapro_scale.c .text 4.32 -o2 -ml3 -mt
 80016400 48 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_free 4.32 -o2 -ml3 -mt
@@ -525,3 +528,5 @@
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
+809e3960 19c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_peek 4.32 -o2 -ml3 -mt
+809e3afc 34 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_is_finished 4.32 -o2 -ml3 -mt

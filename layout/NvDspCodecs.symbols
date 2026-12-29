@@ -9,6 +9,15 @@
 80002000 host_queue_memory
 80008400 transfer_scheduler_status
 80008a28 codec_status
+80014000 wmapro_bits_truncate
+800140f4 wmapro_bits_start
+80014198 wmapro_bits_reset
+800141e4 wmapro_bits_next_packet
+800142ac wmapro_bits_packet_remains
+800142f8 wmapro_bits_refill
+800144f0 wmapro_bits_ensure
+80014658 wmapro_bits_get_one
+8001474c wmapro_bits_available
 80014fa0 wmapro_control
 800153a0 wmapro_process
 80015c00 wmapro_frame_size
@@ -33,6 +42,7 @@
 8001b60c wmapro_check_memory
 8001b6a8 wmapro_open
 8001b7dc wmapro_get_version
+8001bda0 wmapro_bits_init
 80481400 var_80481400
 80481420 var_80481420
 80481440 var_80481440
@@ -1125,6 +1135,7 @@
 80859960 var_80859960
 80859988 var_80859988
 808599cc sha1_init
+8085cce0 var_8085cce0
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -1522,3 +1533,11 @@
 809d8e50 audio_port_is_video
 809d8e58 wmv_dma_channels
 809da6e0 vector_headroom
+809de554 fn_809de554
+809e37a0 wmapro_bits_append_partial
+809e38a4 wmapro_bits_peek_four
+809e3960 wmapro_bits_peek
+809e3afc wmapro_bits_is_finished
+809e3b30 wmapro_bits_get
+809e3c48 wmapro_bits_skip
+809e5020 fn_809e5020
