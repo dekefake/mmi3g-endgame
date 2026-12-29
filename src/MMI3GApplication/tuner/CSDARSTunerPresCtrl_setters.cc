@@ -62,6 +62,35 @@ int COperatingModeProperty::setStation(unsigned char station)
     return isChanged;
 }
 
+class CFrequencyProperty {
+public:
+    int setRight(unsigned short frequency) __asm__("FUN_08955fcc");
+    int setLeft(unsigned short frequency) __asm__("FUN_0895600c");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_right;
+    CHBParaNumber m_left;
+};
+
+int CFrequencyProperty::setRight(unsigned short frequency)
+{
+    int isSet = m_right.set(frequency);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CFrequencyProperty::setLeft(unsigned short frequency)
+{
+    int isSet = m_left.set(frequency);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
 class CDebugCommandProperty {
 public:
     int setSystem(unsigned char system) __asm__("FUN_0895604c");

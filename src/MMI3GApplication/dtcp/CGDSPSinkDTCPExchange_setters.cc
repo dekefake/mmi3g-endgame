@@ -83,6 +83,25 @@ int CDTCPSinkStatus::setPacket(const CHBMessageStream &packet)
     return isChanged;
 }
 
+class CDTCPSinkCipherStatus {
+public:
+    int setSinkNumber(unsigned char number) __asm__("FUN_0873ca88");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_sinkNumber;
+};
+
+int CDTCPSinkCipherStatus::setSinkNumber(unsigned char number)
+{
+    int isSet = m_sinkNumber.set(number);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
 class CDTCPSourceSyncDataInfo {
 public:
     int setSourceCount(unsigned char count) __asm__("FUN_09004ac4");

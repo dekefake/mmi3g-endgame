@@ -5,6 +5,84 @@
 
 #pragma interface
 
+class CNavExDatabaseLanguageLogdevFunction {
+public:
+    int setLanguage(unsigned char language) __asm__("FUN_08d77210");
+    int setRegion(unsigned char region) __asm__("FUN_08d77250");
+    int setVariant(unsigned short variant) __asm__("FUN_08d77290");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_language;
+    CHBParaNumber m_region;
+    CHBParaNumber m_variant;
+};
+
+int CNavExDatabaseLanguageLogdevFunction::setLanguage(unsigned char language)
+{
+    int isSet = m_language.set(language);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExDatabaseLanguageLogdevFunction::setRegion(unsigned char region)
+{
+    int isSet = m_region.set(region);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExDatabaseLanguageLogdevFunction::setVariant(unsigned short variant)
+{
+    int isSet = m_variant.set(variant);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
+class CNavExSpeechLanguageLogdevFunction {
+public:
+    int setLanguage(unsigned char language) __asm__("FUN_08da05e4");
+    int setRegion(unsigned char region) __asm__("FUN_08da0624");
+    int setVariant(unsigned short variant) __asm__("FUN_08da0664");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_language;
+    CHBParaNumber m_region;
+    CHBParaNumber m_variant;
+};
+
+int CNavExSpeechLanguageLogdevFunction::setLanguage(unsigned char language)
+{
+    int isSet = m_language.set(language);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExSpeechLanguageLogdevFunction::setRegion(unsigned char region)
+{
+    int isSet = m_region.set(region);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExSpeechLanguageLogdevFunction::setVariant(unsigned short variant)
+{
+    int isSet = m_variant.set(variant);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
 class CNavExTrackpointDataLogdevFunction {
 public:
     int setStart(unsigned start) __asm__("FUN_08e26f2c");
@@ -346,6 +424,194 @@ int CNavExTrailDeleteLogdevFunction::setSegment(const CHBMessageStream &segment)
     return isChanged;
 }
 
+class CNavExUserInterfaceLanguageLogdevFunction {
+public:
+    int setLanguage(unsigned char language) __asm__("FUN_08e28fdc");
+    int setRegion(unsigned char region) __asm__("FUN_08e2901c");
+    int setVariant(unsigned short variant) __asm__("FUN_08e2905c");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_language;
+    CHBParaNumber m_region;
+    CHBParaNumber m_variant;
+};
+
+int CNavExUserInterfaceLanguageLogdevFunction::setLanguage(unsigned char language)
+{
+    int isSet = m_language.set(language);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExUserInterfaceLanguageLogdevFunction::setRegion(unsigned char region)
+{
+    int isSet = m_region.set(region);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExUserInterfaceLanguageLogdevFunction::setVariant(unsigned short variant)
+{
+    int isSet = m_variant.set(variant);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
+class CNavExDateTimeLogdevFunction {
+public:
+    int setMask(unsigned short mask) __asm__("FUN_08e290dc");
+    int setYear(unsigned short year) __asm__("FUN_08e2911c");
+    int setMonth(unsigned char month) __asm__("FUN_08e2915c");
+    int setDay(unsigned char day) __asm__("FUN_08e2919c");
+    int setHour(unsigned char hour) __asm__("FUN_08e291dc");
+    int setMinute(unsigned char minute) __asm__("FUN_08e2921c");
+    int setSecond(unsigned char second) __asm__("FUN_08e2925c");
+    int setZoneHours(signed char hours) __asm__("FUN_08e2929c");
+    int setZoneMinutes(signed char minutes) __asm__("FUN_08e292dc");
+    int setDstHours(signed char hours) __asm__("FUN_08e2931c");
+    int setDstMinutes(signed char minutes) __asm__("FUN_08e2935c");
+    int setOffsetHours(signed char hours) __asm__("FUN_08e2939c");
+    int setOffsetMinutes(signed char minutes) __asm__("FUN_08e293dc");
+    int setSource(unsigned char source) __asm__("FUN_08e2941c");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_maskValue;
+    CHBParaNumber m_year;
+    CHBParaNumber m_month;
+    CHBParaNumber m_day;
+    CHBParaNumber m_hour;
+    CHBParaNumber m_minute;
+    CHBParaNumber m_second;
+    CHBParaNumber m_zoneHours;
+    CHBParaNumber m_zoneMinutes;
+    CHBParaNumber m_dstHours;
+    CHBParaNumber m_dstMinutes;
+    CHBParaNumber m_offsetHours;
+    CHBParaNumber m_offsetMinutes;
+    CHBParaNumber m_source;
+};
+
+int CNavExDateTimeLogdevFunction::setMask(unsigned short mask)
+{
+    int isSet = m_maskValue.set(mask);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setYear(unsigned short year)
+{
+    int isSet = m_year.set(year);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setMonth(unsigned char month)
+{
+    int isSet = m_month.set(month);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setDay(unsigned char day)
+{
+    int isSet = m_day.set(day);
+    if (isSet)
+        m_mask.set(3);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setHour(unsigned char hour)
+{
+    int isSet = m_hour.set(hour);
+    if (isSet)
+        m_mask.set(4);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setMinute(unsigned char minute)
+{
+    int isSet = m_minute.set(minute);
+    if (isSet)
+        m_mask.set(5);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setSecond(unsigned char second)
+{
+    int isSet = m_second.set(second);
+    if (isSet)
+        m_mask.set(6);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setZoneHours(signed char hours)
+{
+    int isSet = m_zoneHours.set(hours);
+    if (isSet)
+        m_mask.set(7);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setZoneMinutes(signed char minutes)
+{
+    int isSet = m_zoneMinutes.set(minutes);
+    if (isSet)
+        m_mask.set(8);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setDstHours(signed char hours)
+{
+    int isSet = m_dstHours.set(hours);
+    if (isSet)
+        m_mask.set(9);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setDstMinutes(signed char minutes)
+{
+    int isSet = m_dstMinutes.set(minutes);
+    if (isSet)
+        m_mask.set(10);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setOffsetHours(signed char hours)
+{
+    int isSet = m_offsetHours.set(hours);
+    if (isSet)
+        m_mask.set(11);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setOffsetMinutes(signed char minutes)
+{
+    int isSet = m_offsetMinutes.set(minutes);
+    if (isSet)
+        m_mask.set(12);
+    return isSet;
+}
+
+int CNavExDateTimeLogdevFunction::setSource(unsigned char source)
+{
+    int isSet = m_source.set(source);
+    if (isSet)
+        m_mask.set(13);
+    return isSet;
+}
+
 class CNavExPreloadDatabaseLogdevFunction {
 public:
     int setCriteria(const CHBMessageStream &criteria) __asm__("FUN_08e2945c");
@@ -363,6 +629,64 @@ int CNavExPreloadDatabaseLogdevFunction::setCriteria(const CHBMessageStream &cri
     if (!m_mask.isSet(0) && isChanged)
         m_mask.set(0);
     return isChanged;
+}
+
+class CNavExVersionInfoLogdevFunction {
+public:
+    int setVersions(const CHBMessageStream &versions) __asm__("FUN_08e294b4");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaStream m_versions;
+};
+
+int CNavExVersionInfoLogdevFunction::setVersions(const CHBMessageStream &versions)
+{
+    int isSet = m_versions.setValueStream(&versions);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+class CNavExSpeechSpeakersLogdevFunction {
+public:
+    int setLanguage(unsigned char language) __asm__("FUN_08e2a990");
+    int setRegion(unsigned char region) __asm__("FUN_08e2a9d0");
+    int setVariant(unsigned short variant) __asm__("FUN_08e2aa10");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_language;
+    CHBParaNumber m_region;
+    CHBParaNumber m_variant;
+};
+
+int CNavExSpeechSpeakersLogdevFunction::setLanguage(unsigned char language)
+{
+    int isSet = m_language.set(language);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExSpeechSpeakersLogdevFunction::setRegion(unsigned char region)
+{
+    int isSet = m_region.set(region);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExSpeechSpeakersLogdevFunction::setVariant(unsigned short variant)
+{
+    int isSet = m_variant.set(variant);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
 }
 
 class CNavExNewTripLogdevFunction {
@@ -459,6 +783,65 @@ int CNavExTripVisibilityLogdevFunction::setVisible(int visible)
     if (!m_mask.isSet(1) && isChanged)
         m_mask.set(1);
     return isChanged;
+}
+
+class CNavExPositionSettingLogdevFunction {
+public:
+    int setMask(unsigned short mask) __asm__("FUN_08e2d13c");
+    int setLongitude(int longitude) __asm__("FUN_08e2d17c");
+    int setLatitude(int latitude) __asm__("FUN_08e2d1bc");
+    int setDirection(unsigned char direction) __asm__("FUN_08e2d1fc");
+    int setHeight(short height) __asm__("FUN_08e2d23c");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_maskValue;
+    CHBParaNumber m_longitude;
+    CHBParaNumber m_latitude;
+    CHBParaNumber m_direction;
+    CHBParaNumber m_height;
+};
+
+int CNavExPositionSettingLogdevFunction::setMask(unsigned short mask)
+{
+    int isSet = m_maskValue.set(mask);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CNavExPositionSettingLogdevFunction::setLongitude(int longitude)
+{
+    int isSet = m_longitude.set(longitude);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CNavExPositionSettingLogdevFunction::setLatitude(int latitude)
+{
+    int isSet = m_latitude.set(latitude);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
+int CNavExPositionSettingLogdevFunction::setDirection(unsigned char direction)
+{
+    int isSet = m_direction.set(direction);
+    if (isSet)
+        m_mask.set(3);
+    return isSet;
+}
+
+int CNavExPositionSettingLogdevFunction::setHeight(short height)
+{
+    int isSet = m_height.set(height);
+    if (isSet)
+        m_mask.set(4);
+    return isSet;
 }
 
 class CNavExSpeechPrepareListLogdevFunction {

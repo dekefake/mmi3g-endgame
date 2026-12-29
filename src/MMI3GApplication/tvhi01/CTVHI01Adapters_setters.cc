@@ -4,6 +4,35 @@
 
 #pragma interface
 
+class CTVEpgDetailsProperty {
+public:
+    int setProgramId(unsigned id) __asm__("FUN_08fa75a0");
+    int setStationType(unsigned char type) __asm__("FUN_08fa75e0");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_programId;
+    CHBParaNumber m_stationType;
+};
+
+int CTVEpgDetailsProperty::setProgramId(unsigned id)
+{
+    int isSet = m_programId.set(id);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CTVEpgDetailsProperty::setStationType(unsigned char type)
+{
+    int isSet = m_stationType.set(type);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
 class CTVTuneToMethod {
 public:
     int setProgramId(unsigned id) __asm__("FUN_08fab048");

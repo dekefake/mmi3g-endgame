@@ -2191,6 +2191,16 @@ split src/MMI3GApplication/thunks/CASWDLMmiSystemAdapterTargetForwards.cc
 split src/MMI3GApplication/thunks/CSwdlDevCtrlForwards.cc
 split src/MMI3GApplication/hb/hbAttrSetInst.cc
 split src/MMI3GApplication/hb/hbAttrSetInst2.cc
+split src/MMI3GApplication/audio/CAmpLCInit_setters.cc
+split src/MMI3GApplication/audio/CAmpLCMixerStart_setters.cc
+split src/MMI3GApplication/audio/CAmpLC_fromAmp_setters.cc
+split src/MMI3GApplication/audio/CGAudioManagementFiles_setters.cc
+split src/MMI3GApplication/car/CCarClimateCDEFHandler_sendKindTo_setters.cc
+split src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_errorVersion_setters.cc
+split src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_init_setters.cc
+split src/MMI3GApplication/display/CDisplayManagementDevCtrl_setters.cc
+split src/MMI3GApplication/eng/CHBLogDevRemoteAccess_setters.cc
+split src/MMI3GApplication/most/CRemoteAccessDevImplError_setters.cc
 split src/MMI3GApplication/bt/CGBluetoothDevCtrlServices_setters.cc
 split src/MMI3GApplication/bt/CGTelCallHandler_setters.cc
 split src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchange_setters.cc
@@ -3616,7 +3626,6 @@ split src/MMI3GApplication/av47/F61.cc
 split src/MMI3GApplication/av47/F62.cc
 split src/MMI3GApplication/av47/F63.cc
 split src/MMI3GApplication/av47/F64.cc
-split src/MMI3GApplication/av47/F66.cc
 split src/MMI3GApplication/av47/F67.cc
 split src/MMI3GApplication/av47/F71.cc
 split src/MMI3GApplication/av47/F72.cc
@@ -3629,7 +3638,6 @@ split src/MMI3GApplication/av47/F78.cc
 split src/MMI3GApplication/av47/F79.cc
 split src/MMI3GApplication/av47/F80.cc
 split src/MMI3GApplication/av47/F81.cc
-split src/MMI3GApplication/av47/F82.cc
 split src/MMI3GApplication/av47/F83.cc
 split src/MMI3GApplication/fam1/G1.cc
 split src/MMI3GApplication/fam1/G4.cc

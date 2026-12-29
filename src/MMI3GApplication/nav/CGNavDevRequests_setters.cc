@@ -71,6 +71,44 @@ int CGNavDevStartGuidance::setRouteHandle(unsigned short routeHandle)
     return isChanged;
 }
 
+class CGNavDevSpeechSpeaker {
+public:
+    int setSpeaker(unsigned char speaker) __asm__("FUN_08d78720");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_speaker;
+};
+
+int CGNavDevSpeechSpeaker::setSpeaker(unsigned char speaker)
+{
+    int isSet = m_speaker.set(speaker);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+class CGNavDevGuidanceMode {
+public:
+    int setMode(unsigned char mode) __asm__("FUN_08d79f68");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_mode;
+};
+
+int CGNavDevGuidanceMode::setMode(unsigned char mode)
+{
+    int isSet = m_mode.set(mode);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
 class CGNavDevVoiceAdvice {
 public:
     int setAdvice(int advice) __asm__("FUN_08d79fa8");

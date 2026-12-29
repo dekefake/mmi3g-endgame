@@ -7,6 +7,64 @@
 
 #pragma interface
 
+class CDABAnnouncementFilter {
+public:
+    int setFilter(unsigned short filter) __asm__("FUN_088ad048");
+    int setMask(unsigned short mask) __asm__("FUN_088ad088");
+    int setActive(unsigned short active) __asm__("FUN_088ad0c8");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_filter;
+    CHBParaNumber m_maskValue;
+    CHBParaNumber m_active;
+};
+
+int CDABAnnouncementFilter::setFilter(unsigned short filter)
+{
+    int isSet = m_filter.set(filter);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
+int CDABAnnouncementFilter::setMask(unsigned short mask)
+{
+    int isSet = m_maskValue.set(mask);
+    if (isSet)
+        m_mask.set(1);
+    return isSet;
+}
+
+int CDABAnnouncementFilter::setActive(unsigned short active)
+{
+    int isSet = m_active.set(active);
+    if (isSet)
+        m_mask.set(2);
+    return isSet;
+}
+
+class CDABAbortAnnouncement {
+public:
+    int setType(unsigned short type) __asm__("FUN_088ad108");
+
+private:
+    char m_0[376];
+    CHBParameterMask m_mask;
+    char m_388[36];
+    CHBParaNumber m_type;
+};
+
+int CDABAbortAnnouncement::setType(unsigned short type)
+{
+    int isSet = m_type.set(type);
+    if (isSet)
+        m_mask.set(0);
+    return isSet;
+}
+
 class CDABDRC {
 public:
     int setActive(int active) __asm__("FUN_088ad148");
