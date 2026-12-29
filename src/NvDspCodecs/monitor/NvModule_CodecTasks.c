@@ -33,10 +33,10 @@ void audio_decoder_task(Codec *codec)
 
         if (QUE_empty(base->commands)) {
             if (codec->bytes_left <= codec->threshold || mixer->rate == 0.0f) {
-                fn_80779f48(codec->outputs, codec->unknown_388, &codec->output_count);
+                mixer_hold_streams(codec->outputs, codec->unknown_388, &codec->output_count);
                 if (mixer->rate == 0.0f)
-                    fn_80775094(codec->outputs, codec->unknown_388, &codec->output_count);
-                fn_80774d60(codec->outputs, codec->unknown_388, &codec->output_count);
+                    mixer_pause_streams(codec->outputs, codec->unknown_388, &codec->output_count);
+                mixer_release_streams(codec->outputs, codec->unknown_388, &codec->output_count);
                 CODEC_STEP(codec, STEP_WAIT_COMMAND);
                 SEM_pend(base->semaphore, 1000);
                 CODEC_STEP(codec, STEP_COMMAND);
@@ -143,14 +143,14 @@ void audio_decoder_task(Codec *codec)
             codec->threshold = codec->low_water;
             codec->flush = 0;
             codec->end_of_stream = 0;
-            fn_80779f48(codec->outputs, codec->unknown_388, &codec->output_count);
+            mixer_hold_streams(codec->outputs, codec->unknown_388, &codec->output_count);
             for (i = 0; i < codec->output_count; i++) {
                 CODEC_STEP(codec, STEP_WAIT_BUFFER);
-                fn_8077a100(codec->outputs[i], &buffer);
+                mixer_get_writable_buffer(codec->outputs[i], &buffer);
                 CODEC_STEP(codec, STEP_BUFFER);
                 memset(buffer->data, 0, codec->audio_buffer_size);
                 buffer->last = 1;
-                fn_80774f40(codec->outputs[i], buffer);
+                mixer_queue_buffer(codec->outputs[i], buffer);
             }
             codec_stream_reset(codec);
             av_audio_flush(codec);
@@ -310,11 +310,11 @@ void audio_decoder_flush(Codec *codec)
 {
     AvMixer *mixer = codec->mixer;
 
-    fn_80779f48(codec->outputs, codec->unknown_388, &codec->output_count);
+    mixer_hold_streams(codec->outputs, codec->unknown_388, &codec->output_count);
     if (mixer->rate == 0.0f || codec->state == CODEC_STATE_FLUSHED)
-        fn_8077a800(codec->outputs, codec->output_count);
+        mixer_clear_buffers(codec->outputs, codec->output_count);
     else
-        fn_8077a890(codec->outputs, codec->output_count);
+        mixer_clear_all_but_first(codec->outputs, codec->output_count);
     transfer_channel_flush(codec->channel);
     codec_stream_reset(codec);
     av_audio_flush(codec);
@@ -331,16 +331,16 @@ int audio_encoder_collect_input(Codec *codec)
         codec->read = codec->buffer;
         while (more) {
             if (codec->buffer_size - codec->bytes_left > codec->audio_buffer_size) {
-                if (fn_8077a42c(codec->input, &buffer) == 0) {
+                if (mixer_get_buffer(codec->input, &buffer) == 0) {
                     memcpy(codec->read + codec->bytes_left, buffer->data, codec->audio_buffer_size);
                     codec->bytes_left += codec->audio_buffer_size;
                     if (buffer->last == 1) {
                         codec->end_of_stream = 1;
                         more = 0;
-                        fn_80774800(codec->input, 0);
+                        mixer_set_running(codec->input, 0);
                     }
                     buffer->last = 0;
-                    fn_80774f60(codec->input, buffer);
+                    mixer_put_buffer(codec->input, buffer);
                 } else {
                     more = 0;
                 }
@@ -380,7 +380,7 @@ void audio_encoder_task(Codec *codec)
     codec->threshold = codec->low_water;
     SEM_pend(base->semaphore, SYS_FOREVER);
     heartbeat_watch(base->stream_id);
-    fn_80774800(codec->input, 1);
+    mixer_set_running(codec->input, 1);
 
     while (1) {
         heartbeat_beat(base->stream_id);
@@ -400,12 +400,12 @@ void audio_encoder_task(Codec *codec)
                 codec->end_of_stream = 1;
                 codec->bytes_left = 0;
                 codec->output_bytes = 0;
-                fn_8077acec(codec->input);
+                encoder_disconnect(codec->input);
                 transfer_channel_flush(codec->channel);
                 codec_send_reply(codec, REPLY_STOPPED, 0, 0);
             } else if (command == COMMAND_END) {
                 codec->end_of_stream = 1;
-                fn_8077acec(codec->input);
+                encoder_disconnect(codec->input);
             }
         }
 
@@ -521,23 +521,23 @@ void codec_output_audio(Codec *codec)
                 rate = codec->mixer->rate;
                 if (rate == 1.0f || rate == 0.0f || muted == 0) {
                     CODEC_STEP(codec, STEP_WAIT_BUFFER);
-                    fn_8077a100(codec->outputs[i], &buffer);
+                    mixer_get_writable_buffer(codec->outputs[i], &buffer);
                     CODEC_STEP(codec, STEP_BUFFER);
                     if (rate < 0.0f || rate > 1.0f)
-                        fn_80774bdc(buffer->data, pcm, codec->audio_buffer_size >> 1, step);
+                        mixer_scale_samples(buffer->data, pcm, codec->audio_buffer_size >> 1, step);
                     else
                         memcpy(buffer->data, pcm, codec->audio_buffer_size);
                     buffer->last = 0;
-                    fn_80774f40(codec->outputs[i], buffer);
+                    mixer_queue_buffer(codec->outputs[i], buffer);
                 } else if (rate == 2.0f) {
                     if (skip_buffer == 0) {
                         memset(pcm, 0, codec->audio_buffer_size);
                         CODEC_STEP(codec, STEP_WAIT_BUFFER);
-                        fn_8077a100(codec->outputs[i], &buffer);
+                        mixer_get_writable_buffer(codec->outputs[i], &buffer);
                         CODEC_STEP(codec, STEP_BUFFER);
                         memcpy(buffer->data, pcm, codec->audio_buffer_size);
                         buffer->last = 0;
-                        fn_80774f40(codec->outputs[i], buffer);
+                        mixer_queue_buffer(codec->outputs[i], buffer);
                     }
                     skip_buffer = 1 - skip_buffer;
                 } else if (rate > 0.0f || rate < 1.0f) {
@@ -545,11 +545,11 @@ void codec_output_audio(Codec *codec)
                     memset(pcm, 0, codec->audio_buffer_size);
                     for (j = 0; j < repeat; j++) {
                         CODEC_STEP(codec, STEP_WAIT_BUFFER);
-                        fn_8077a100(codec->outputs[i], &buffer);
+                        mixer_get_writable_buffer(codec->outputs[i], &buffer);
                         CODEC_STEP(codec, STEP_BUFFER);
                         memcpy(buffer->data, pcm, codec->audio_buffer_size);
                         buffer->last = 0;
-                        fn_80774f40(codec->outputs[i], buffer);
+                        mixer_queue_buffer(codec->outputs[i], buffer);
                     }
                 }
             }

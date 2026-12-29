@@ -252,7 +252,7 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
             return 1;
         }
         if (status.numSamples > 0) {
-            fn_80779f48(codec->inputs, codec->unknown_388, &codec->input_count);
+            mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
             if (codec->input_count) {
                 for (i = 0; i < codec->input_count; i++) {
                     codec->inputs[i]->playback = codec->playback;
@@ -262,8 +262,8 @@ int mp3dec_process(Codec *codec, unsigned *consumed)
                         input->channel_mask = 2;
                     else
                         input->channel_mask = 4;
-                    fn_8077a600(input->channel_mask, input->unknown_52);
-                    fn_807747ec(input->stream, 1);
+                    mixer_convert_mode(input->channel_mask, input->unknown_52);
+                    mixer_store_atomic(input->stream, 1);
                 }
                 codec->output_block_size = input->channels << 10;
                 codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);

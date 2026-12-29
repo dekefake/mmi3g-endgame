@@ -76,10 +76,11 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 
 - Not all code is unoptimized. The sample rate converter is `-o2` without `-g` (`-o2 --symdebug:none` in the list: it cancels the build's
   `-g`), as are the SBC encoder (0x809a2c80), DTS (0x807a2820-0x807a43a0, 0x807a9260-0x807aaa80), the outer layer of WMV9 (0x807354c8-0x807376f4,
-  with data=far) and the DTCP library (0x807376f4-0x8074f680): functions tried in each match. `ac3dec_wrapper.c` is `-o3`, which also reorders
-  functions; `most_frames.c` is `-o2`.
+  with data=far) and the DTCP library (0x807376f4-0x8074f680): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
+  functions in descending name order with callees pulled in front, so the names have to sort that way; `most_frames.c` is `-o2`.
 - `#pragma UNROLL(n)` and `MUST_ITERATE` steer loops, intrinsics stay visible. A size put in a local before an unrelated store, or a value
   loaded early and used late, shows in the registers.
+- Fields of different types get separate zero constants. Levels copied into locals before a loop avoid extra loop versions.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -103,6 +104,7 @@ Words that differ of the function's length, best draft:
 | `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
 | 0x807974c0 (linear converter), `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft. The converter's other functions wait for the whole file |
+| `mixer_mix_to_stereo` | registers and order of the level loads and alias checks. Its draft stays in `NvMixer_AudioUtils.c` at exactly the original length (one loop stores right before left): the file's other functions match only then |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 

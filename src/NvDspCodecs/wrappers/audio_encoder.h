@@ -90,9 +90,9 @@ extern void QUE_put(QUE_Handle queue, void *element);
 extern QUE_Handle QUE_create(void *attrs);
 extern SEM_Handle SEM_create(int count, SEM_Attrs *attrs);
 extern unsigned fn_807c0cfc(unsigned type);
-extern int fn_8077ae50(unsigned unknown_392, SEM_Handle semaphore, QUE_Handle free_commands, QUE_Handle pending_commands);
-extern void fn_80774800(unsigned unknown_392, int unknown_1);
-extern void fn_807749a8(unsigned unknown_392, int max_speed);
-extern void fn_8077acec(unsigned unknown_392);
+extern int encoder_connect(unsigned unknown_392, SEM_Handle semaphore, QUE_Handle free_commands, QUE_Handle pending_commands);
+extern void mixer_set_running(unsigned unknown_392, int unknown_1);
+extern void mixer_set_encoder_max_speed(unsigned unknown_392, int max_speed);
+extern void encoder_disconnect(unsigned unknown_392);
 
 #endif
