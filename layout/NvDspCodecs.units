@@ -254,9 +254,6 @@
 8085aae0 5 src/NvDspCodecs/mp3/mp3dec_xing_tag.c
 8085aae8 5 src/NvDspCodecs/mp3/mp3dec_info_tag.c
 8085aaf0 8 src/NvDspCodecs/mp3/mp3dec_pow2_quarter_q14.c
-8085aaf8 140 src/NvDspCodecs/wrappers/mp3enc_setup_memtab.c
-8085ac38 140 src/NvDspCodecs/wrappers/mp3enc_delete_memtab.c
-8085ad78 bd src/NvDspCodecs/wrappers/mp3enc_wrapper_strings.c
 8085ae35 3 src/NvDspCodecs/bios/abort_msg_format.c
 8085b120 c src/NvDspCodecs/ac3/ac3dec_sample_rates.c
 8085b168 140 src/NvDspCodecs/wrappers/ac3dec_setup_memtab.c
