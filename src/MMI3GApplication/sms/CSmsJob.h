@@ -50,6 +50,8 @@ public:
     ~CSmsJobList();
     CSmsJob *&operator[](int i) __asm__("FUN_0896cb8c");
     CSmsJob *const &operator[](int i) const __asm__("FUN_0896d278");
+    CSmsJob *&first() __asm__("FUN_0896cbc0");
+    void removeFirst() __asm__("FUN_0896ca54");
     void invalidate() __asm__("FUN_0896e584");
     int count() const { return m_count; }
     void reset() { m_default = 0; }
@@ -95,6 +97,7 @@ private:
 class CSmsBatchJob : public CSmsJob {
 public:
     CSmsBatchJob(int request, CSmsDeviceListener *listener, const CSmsJobList &jobs);
+    virtual ~CSmsBatchJob();
     virtual void addJob(CSmsJob *job) = 0;
     int jobCount() __asm__("FUN_0896ca6e");
 

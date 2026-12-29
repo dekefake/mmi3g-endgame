@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV12CSmsBatchJob=0x096ef268 _ZTV7CSmsJob=0x096efc10 _ZN7CSmsJobC2EiiiiP18CSmsDeviceListener=0x0896e960 _ZN7CSmsJobC1EiiiiP18CSmsDeviceListener=0x0896e9a4 _ZN12CSmsBatchJobC2EiP18CSmsDeviceListenerRK11CSmsJobList=0x0896cb24 _ZN11CSmsJobListC1ERKS_=0x0896cad8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV12CSmsBatchJob=0x096ef268 _ZTV7CSmsJob=0x096efc10 _ZN7CSmsJobC2EiiiiP18CSmsDeviceListener=0x0896e960 _ZN7CSmsJobC1EiiiiP18CSmsDeviceListener=0x0896e9a4 _ZN7CSmsJobD2Ev=0x0896e9e8 _ZN12CSmsBatchJobC2EiP18CSmsDeviceListenerRK11CSmsJobList=0x0896cb24 _ZN12CSmsBatchJobD0Ev=0x0896cbd8 _ZN12CSmsBatchJobD1Ev=0x0896cc48 _ZN12CSmsBatchJobD2Ev=0x0896ccb0 _ZN11CSmsJobListC1ERKS_=0x0896cad8 _ZN11CSmsJobListD1Ev=0x08967e58 _ZdlPv=0x0807e414 */
 #include "CSmsJob.h"
 
 extern const CHBTraceInfo traceInvalidate __asm__("d_09d05c10");
@@ -34,6 +34,14 @@ CSmsBatchJob::CSmsBatchJob(int request, CSmsDeviceListener *listener, const CSms
 {
     CHBTrace trace(&traceBatchJob);
     m_jobs.reset();
+}
+
+CSmsBatchJob::~CSmsBatchJob()
+{
+    while (m_jobs.count() > 0) {
+        delete m_jobs.first();
+        m_jobs.removeFirst();
+    }
 }
 
 void CSmsStatusJob::finish()

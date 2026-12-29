@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN20CGTextureInitializerC2Ev=0x092a60fc _ZN27CGNamingTexturedInitializerC1EP19CGNamingImageLoaderRK15SGNamingTextureRK11CScreenSize=0x09270a44 _ZTV27CGNamingTexturedInitializer=0x099fc164 _ZN12CGNamingTextC2Ev=0x0927def0 _ZTV18CGNamingTextBufferILj10EE=0x099fd784 _ZTV18CGNamingTextBufferILj50EE=0x099fd79c _ZTV18CGNamingTextBufferILj80EE=0x099fd76c _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CGMapStyleImageD1Ev=0x08c74f10 _ZN11CGPRFEngineC1Ev=0x08cfc1a0 _ZN11CGNameColorC1Ej=0x08cf939e _Z18insertImageTextureRK15CGMapStyleImageiPhiijji=0x08d1e9c0 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN20CGTextureInitializerC2Ev=0x092a60fc _ZN20CGTextureInitializerD2Ev=0x092a6114 _ZN27CGNamingTexturedInitializerC1EP19CGNamingImageLoaderRK15SGNamingTextureRK11CScreenSize=0x09270a44 _ZN27CGNamingTexturedInitializerD1Ev=0x09270a98 _ZN27CGNamingTexturedInitializerD0Ev=0x09270af4 _ZTV27CGNamingTexturedInitializer=0x099fc164 _ZdlPv=0x0807e414 _ZN12CGNamingTextC2Ev=0x0927def0 _ZTV18CGNamingTextBufferILj10EE=0x099fd784 _ZTV18CGNamingTextBufferILj50EE=0x099fd79c _ZTV18CGNamingTextBufferILj80EE=0x099fd76c _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CGMapStyleImageD1Ev=0x08c74f10 _ZN11CGPRFEngineC1Ev=0x08cfc1a0 _ZN11CGNameColorC1Ej=0x08cf939e _Z18insertImageTextureRK15CGMapStyleImageiPhiijji=0x08d1e9c0 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
 #include "CGNamingTexturedInitializer.h"
 
 extern const char initializerFile[] __asm__("s_099fc178");
@@ -12,6 +12,19 @@ CGNamingTexturedInitializer::CGNamingTexturedInitializer(CGNamingImageLoader *lo
                                                          const CScreenSize &size)
     : m_loader(loader), m_texture(texture), m_size(size), m_images(0), m_text(0)
 {
+}
+
+CGNamingTexturedInitializer::~CGNamingTexturedInitializer()
+{
+    if (m_text) {
+        m_text->destroy();
+        m_text = 0;
+    }
+    while (m_images) {
+        SGNamingImage *next = m_images->m_next;
+        delete m_images;
+        m_images = next;
+    }
 }
 
 void CGNamingTexturedInitializer::setText(const CGNamingText &text)

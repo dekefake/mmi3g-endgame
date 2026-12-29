@@ -71,7 +71,6 @@ split src/MMI3GApplication/leaf/ns3/s33n_calls.c
 split src/MMI3GApplication/leaf/ns3/s33n_fields.c
 split src/MMI3GApplication/leaf/os/oslift_g33.c
 split src/MMI3GApplication/leaf/os/oslift_g33_nd.c
-split src/MMI3GApplication/leaf/os/oslift_g33_nosib.c
 split src/MMI3GApplication/leaf/os/oslift_nd.c
 split src/MMI3GApplication/leaf/os/oslift_nd_nosib.c
 split src/MMI3GApplication/leaf/os/oslift_nofp.c
