@@ -1708,9 +1708,17 @@
 80944a6c aac_noise_reset
 80944aac aac_noise_reset_correlated
 80944b04 aac_noise_apply
+80944e60 aac_pre_twiddle
+80945034 aac_twiddle_input
+8094506c aac_shift
+8094520c aac_headroom
+809452e0 aac_post_twiddle
+80945470 aac_transform_short
+80945518 aac_transform_long
 80945600 aac_read_stereo_mask
 809457c8 aac_apply_mid_side
 80945a9c aac_apply_intensity
+80945c80 aac_fft
 80946000 aac_tns_filter_order12
 80946340 aac_is_long_block
 80946350 aac_ics_init
