@@ -245,6 +245,8 @@ void monitor_task(void)
             break;
         case MESSAGE_OPEN_INPUT:
             request = (SchedulerRequest *)&message;
+            if (half == 0) {
+            }
             half = request->unknown_16 / 2;
             limit = request->unknown_16 - 1024;
             unknown_36 = request->unknown_36;
@@ -295,6 +297,8 @@ void monitor_task(void)
                     schedulerReply.cookie = request->cookie;
                     host_queue_write(&var_80819870[3], (HostMessage *)&schedulerReply);
                     break;
+                }
+                if (status == 13) {
                 }
             }
             status = MESSAGE_ERROR | MESSAGE_CLOSE_CHANNEL;
