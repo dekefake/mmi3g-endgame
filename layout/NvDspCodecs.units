@@ -224,7 +224,6 @@
 80859068 10 src/NvDspCodecs/ac3/ac3_front_channels.c
 80859078 10 src/NvDspCodecs/ac3/ac3_surround_channels.c
 80859088 60 src/NvDspCodecs/ac3/ac3_channel_map.c
-808590e8 64 src/NvDspCodecs/ac3/ac3dec_version_string.c
 80859150 10 src/NvDspCodecs/dtcp/dtcp_top_byte_masks.c
 8085a368 100 src/NvDspCodecs/h264mp/cabac_range_lps.c
 8085a468 40 src/NvDspCodecs/h264mp/cabac_trans_idx_lps.c
