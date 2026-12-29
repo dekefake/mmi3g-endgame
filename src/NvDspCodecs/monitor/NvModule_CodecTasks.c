@@ -570,12 +570,12 @@ void video_decoder_task(Codec *codec)
     CodecBase *base = (CodecBase *)codec;
     AvMixer *mixer;
     U32 ticks = 100;
-    U32 size = 0x10000;
+    int size = 0x10000;
     U32 consumed = 0;
     U32 frames = 0;
     U32 draining = 0;
     U32 command;
-    U32 available;
+    int available;
 
     SEM_pend(base->semaphore, SYS_FOREVER);
     heartbeat_watch(base->stream_id);
@@ -731,6 +731,8 @@ void video_decoder_task(Codec *codec)
             CODEC_STEP(codec, STEP_PROCESSED);
             frames++;
             codec->read += consumed;
+            if (codec->read > codec->buffer + codec->buffer_size) {
+            }
             codec->bytes_left -= consumed;
             codec->position += consumed;
             codec->processed = 1;

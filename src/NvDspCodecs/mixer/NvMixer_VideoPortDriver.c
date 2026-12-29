@@ -201,6 +201,8 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
         chan->dropping = 0;
         chan->clock = clock;
         chan->paused = 0;
+        if (chan->unknown_40) {
+        }
         for (i = 0; i < 3 && status == IOM_COMPLETED; i++) {
             if ((chan->edma[i] = EDMA_open(chan->edma_events[i], 1)) == 0 ||
                 (chan->reload[i * 4] = EDMA_allocTable(-1)) == 0 ||
