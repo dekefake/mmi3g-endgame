@@ -20758,3 +20758,5 @@ split src/MMI3GApplication/diag/diagConfigAndBufferHelpers.cc
 split src/MMI3GApplication/event/eventFactoryAndDispatchHelpers.cc
 split src/MMI3GApplication/car/carDomainAndForwardHelpers.cc
 split src/MMI3GApplication/most/mostPropertyAndNalHelpers.cc
+split src/MMI3GApplication/swdl/swdlDeviceAndPackageHelpers.cc
+split src/MMI3GApplication/hb/presCtrlDispatchHelpers.cc
