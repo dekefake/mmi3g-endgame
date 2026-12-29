@@ -56,10 +56,10 @@ void CGWavePlayerDevImpl::processHWEvent(SMOSTMessage *msg)
     if (event.instanceId() == m_instanceId) {
         switch (event.kind()) {
         case HW_FINISHED:
-            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processHWStopped(msg);
+            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processWavePlayFinish(msg);
             break;
         case HW_STARTED:
-            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processHWStarted(msg);
+            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processWavePlayStarted(msg);
             break;
         case HW_ABORTED:
             if (!triggerSendPlayToHW())
@@ -67,7 +67,7 @@ void CGWavePlayerDevImpl::processHWEvent(SMOSTMessage *msg)
             break;
         case HW_DEVICE_ERROR:
             trace.warning(sDeviceError, m_instanceId, event.instanceId());
-            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processHWStopped(msg);
+            ((CGWavePlayerPlayStates *)m_stateMachine.current())->processWavePlayFinish(msg);
             break;
         case HW_RESTARTED:
             break;
