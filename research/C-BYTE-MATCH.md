@@ -16887,8 +16887,9 @@ Most near misses came from what one cse block can see. It ends at a label and at
 ## Member offsets and copies in GCC 3.4 `-Os` C++ (MMI3GApplication)
 
 - **An address built as base + offset** tells whether a member is nested: for an `int` at `n`, a base of `n & ~60` is
-  the compiler splitting a plain member's offset (`self + 64`, then `@(48)`); any other base is a nested struct at
-  that offset, reached through a reference to it when several fields use the same base register.
+  the compiler splitting a plain member's offset (`self + 64`, then `@(48)`), and so is `((n + 4) & ~60) - 4` for
+  offsets above 127; any other base is a nested struct at that offset, reached through a reference to it when several
+  fields use the same base register.
 - **A by-value `char` parameter stored to the stack and read back**: it is passed on to an inline setter taking
   `const char &`.
 - **A `const T &` argument that points at a zero on the stack**: the caller passes a literal (`assign(0)`).
@@ -17024,3 +17025,18 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **A call by address becomes `jsr` where ours branches directly (or the other way round)**: a `bool` or `unsigned char` return value has to be converted, so the call is not a tail call. A constructor with members or bases that have destructors ends in `jsr` as well.
 - **Two addresses of one callee in the same function**: the source calls it through two classes; one class shares the address.
 - **A static initialiser's variables end on a half word and the next object starts right there** (a `CHBTraceInfo` and a `CInterfaceVersion`, 18 bytes): the assembler pads `.bss` to 4 bytes. Put `-nopad` on the source's cflags line (`waveplayer/StateEngine_BaseStaticInit.cc`).
+
+### Workarounds that hid an invented class (MMI3GApplication)
+
+Most pins and empty asm left at the end sat in functions written against a made-up class while a header already declared the real one. Take the trace table entry and the callees' addresses (`grep FUN_<address>`) first.
+
+- **A far field loaded through `r0` while the pointer to its object is formed as base + displacement**: the pointer is a plain member (`m_phone->m_phoneFSM`), the field goes through an accessor that returns a reference
+  (`retryCounter()`). An owner reloaded in one block and reused in the next is a local in the second (`responseGetPINCount`).
+- **State loaded before the address of its value is computed**: one getter with an out-parameter, `const T &result(int &state) const` (`onStoreEvent` in `mme/CPMMEPlayerPresCtrl.h`).
+- **A temporary filled again for each call while the flag stays in a register**: the flag is a `bool` passed as `const int &`.
+- **A value that skips `r1` around a virtual call**: a call through a cast function pointer hides that the temporary of a `const int &` argument is stored after the vtable load. Declare the virtual functions, in the base class,
+  with the members in the derived one: that changes what the scheduler may move (`bt/CSmsBt44E.cc`).
+- **`movt; movt; or; tst` for `a <= x && x <= b` or `x == c`**: inline functions that return `int`, joined with `|`, the range written as `(unsigned)(x - a) <= b - a` (`bt/CBTR36B.cc`).
+- **A return value set to -1 in a delay slot, with a jump that skips an empty return**: `int result = f(); if (result >= 0) { ...; result = -1; if (complete) goto next; } return result;` (`buildNavDbFileName`).
+- **Big-endian bytes read backwards**: two `unsigned short` halves joined with `+`, `low = (*p << 8) + low;`, then `low | high << 16` (`swdl/loadMemoryRanges.cc`).
+- **`__stackavail` in a bison parser**: QNX's `alloca` macro, `((size + 3 & ~3) < __stackavail()) ? __builtin_alloca(size) : 0`; the rest is bison's skeleton unchanged (`swdl/iniParser.cc`).
