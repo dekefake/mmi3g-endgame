@@ -8,7 +8,6 @@ static inline int ed_gthr_() { return &pthread_create != 0; }
 #include <vector>
 
 typedef std::basic_string<unsigned short> nv_ustr;
-template<> void nv_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 
 struct CNvUnicode {
     nv_ustr s;
