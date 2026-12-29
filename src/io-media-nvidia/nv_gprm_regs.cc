@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN5CGprmC2EP8sr_title=0837f3cc,_ZN5CGprmC1EP8sr_title=0837f3d6,_ZN5CGprmD1Ev=0837f3e0,_ZN5CGprmD0Ev=0837f3e8 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN5CGprmC2EP8sr_title=0837f3cc:4,_ZN5CGprmC1EP8sr_title=0837f3d6,_ZN5CGprmD1Ev=0837f3e0,_ZN5CGprmD0Ev=0837f3e8 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 struct sr_lock {
     int d[2];

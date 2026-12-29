@@ -48,7 +48,8 @@ def main():
             if fn not in bind:
                 raise SystemExit("%s: no LSDA symbol given for %s" % (args.asm, fn))
             to = bind[fn]
-            line = line.replace(w.group(0), "d_" + to if re.fullmatch("[0-9a-f]{8}", to) else to)
+            addr = to.split(":", 1)[0]
+            line = line.replace(w.group(0), "d_" + addr if re.fullmatch("[0-9a-f]{8}", addr) else to)
             seen[fn] = w.group(0)
         out.append(line)
     if args.orig and set(seen) != set(bind):
@@ -67,13 +68,16 @@ def main():
         raise SystemExit("%s: no LSDA word in %s" % (args.asm, " ".join(sorted(set(bind) - set(seen)))))
     open(args.asm, "w").writelines(out)
     for fn, to in bind.items():
-        if re.fullmatch("[0-9a-f]{8}", to):
+        addr, _, mod = to.partition(":")
+        if re.fullmatch("[0-9a-f]{8}", addr):
             align, body = tables[seen[fn]]
+            if mod == "4" and not align:
+                align = ["\t.align 2\n"]
             body = [re.sub(r"(\.long\s+)(\S+)", lambda m: m.group(1) + alias.get(m.group(2), m.group(2)), l) for l in body]
-            with open(os.path.join(args.outdir, "v_%s.s" % to), "w") as f:
+            with open(os.path.join(args.outdir, "v_%s.s" % addr), "w") as f:
                 f.write('\t.section\t.gcc_except_table,"aw",@progbits\n' + "".join(align))
-                f.write("\t.global\td_%s\n\t.hidden\td_%s\nd_%s:\n" % (to, to, to) + "".join(body))
-            print(to)
+                f.write("\t.global\td_%s\n\t.hidden\td_%s\nd_%s:\n" % (addr, addr, addr) + "".join(body))
+            print(addr)
 
 
 if __name__ == "__main__":

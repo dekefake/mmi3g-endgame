@@ -16,15 +16,19 @@ ALIGN_TEXT = r"printf '\t.text\n\t.p2align 5\n' >> $out"
 
 def compiled(b, unit, exports):
     name, gcc = "c/" + unit.name, listed.option(unit, "gcc", "3.3")
-    flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" and not b.pinned_list() else []), *unit.flags]
+    lsda_align = "-lsda-align" in unit.flags
+    flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" and not b.pinned_list() else []),
+             *(flag for flag in unit.flags if flag != "-lsda-align")]
     asm = listed.compiled(b, unit, name + ".cc.s", gcc, " ".join(LIBGCC if flag == "-libgcc" else flag for flag in flags))
-    edits, tables = ["cp $in $out"], []
+    head = r"""{ printf '\t.section\t.gcc_except_table,"aw",@progbits\n\t.align 2\n'; cat $in; } > $out"""
+    edits, tables = [head if lsda_align else "cp $in $out"], []
     if "linkonce" in unit.options:
         edits.append("$python -I tools/drop_linkonce.py $out '%s'" % listed.option(unit, "linkonce"))
     if "lsda" in unit.options:
         bind = listed.option(unit, "lsda")
         edits.append("$python -I tools/bind_lsda.py --orig $in $out '%s' %s/c > /dev/null" % (bind, b.out))
-        tables = [to for _, to in (pair.split("=") for pair in bind.split(",")) if listed.address(to)]
+        tables = [to.split(":", 1)[0] for _, to in (pair.split("=") for pair in bind.split(","))
+                  if listed.address(to.split(":", 1)[0])]
     if "nopad" in unit.options and gcc == "q3.3":
         edits += [ALIGN] if b.pinned_list() else [ALIGN, ALIGN_TEXT]
     edits.append("$python -I tools/hide.py %s $out $as %s" % (exports, listed.isa(unit)))
