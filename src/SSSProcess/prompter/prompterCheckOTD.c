@@ -242,7 +242,7 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
     int i;
 
     if (inst != 0 && inst->cdispatcher != 0) {
-        if (inst->f16 == 0) {
+        if (inst->decoders == 0) {
             CDispatcher_SendError2Router(inst->cdispatcher,
                 "prompterCheckPromptFile: Passed parameter pPromptInstHdl->pDecoderLinkedListhdl invalid");
         } else if (inst->params == 0) {
@@ -271,7 +271,7 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
                 "prompterCheckPromptFile: SS_GetPromptPath() subdir failed");
         } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", name, &path) != 1) {
             CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckPromptFile: SS_GetPromptPath() failed");
-        } else if (StarRec_LL_getFirst((void *)inst->f16, &decoder) != 0) {
+        } else if (StarRec_LL_getFirst((void *)inst->decoders, &decoder) != 0) {
             CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckPromptFile: StarRec_LL_getFirst() failed");
             decoder = 0;
         } else {
@@ -294,7 +294,7 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
                     }
                 }
                 decoder = 0;
-                err = StarRec_LL_getNext((void *)inst->f16, &decoder);
+                err = StarRec_LL_getNext((void *)inst->decoders, &decoder);
                 if (err != 0 && err != 3) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterCheckPromptFile: StarRec_LL_getFirst() failed");

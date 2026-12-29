@@ -12,7 +12,7 @@ int SAIPSrcData_SendToSRC(struct SAIPSrcData *src, short *data, int cnt, int *fl
     else if (dbg == 0)
         ret = 4;
     else {
-        if (StarRec_CC_InputData(src->cc, data, flag) != 0)
+        if (StarRec_CC_InputData(src->ccChannel, data, flag) != 0)
             ret = 9;
         SAIPDbgData_Dump(dbg, 1, cnt * 2, data, "DEVICE", src->f20);
     }

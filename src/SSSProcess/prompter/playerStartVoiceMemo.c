@@ -24,7 +24,7 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
         CDispatcher_SendError2Router(inst->cdispatcher,
             "playerPlayVoiceMemo(), invalid parameter pPromptInstHdl->pPromptShutdownMutex !");
         ret = 1;
-    } else if ((void *)inst->f16 == 0) {
+    } else if ((void *)inst->decoders == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "playerPlayVoiceMemo(), invalid parameter pPromptInstHdl->pDecoderLinkedListhdl !");
         ret = 1;
@@ -40,7 +40,7 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
             isPcm = 1;
         } else
             decoder = decName;
-        if (StarRec_LL_getFirst((void *)inst->f16, &name) != 0) {
+        if (StarRec_LL_getFirst((void *)inst->decoders, &name) != 0) {
             CDispatcher_SendError2Router(inst->cdispatcher, "playerPlayVoiceMemo(), StarRec_LL_getFirst() failed");
             ret = 4;
         } else {
@@ -50,7 +50,7 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
                     found = 1;
                 } else {
                     name = 0;
-                    err = StarRec_LL_getNext((void *)inst->f16, &name);
+                    err = StarRec_LL_getNext((void *)inst->decoders, &name);
                     if (err != 0 && err != 3) {
                         ret = 4;
                         CDispatcher_SendError2Router(inst->cdispatcher,
@@ -73,7 +73,7 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
                         "playerPlayVoiceMemo(), playerPlayerDecoderInit() failed !");
                     ret = 4;
                 } else {
-                    dec->f4 = (char *)decoder;
+                    dec->decoder = decoder;
                     if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                         ret = 4;
                         CDispatcher_SendError2Router(inst->cdispatcher,
@@ -97,13 +97,13 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
                                 ret = 4;
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "playerPlayVoiceMemo(), playerStartDecode() failed !");
-                                inst->job = 0;
+                                inst->activeDecoder = 0;
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "playerPlayVoiceMemo(), StarRec_PAL_MutexSignal() failed");
                                 }
                             } else {
-                                inst->job = dec->f4;
+                                inst->activeDecoder = dec->decoder;
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "playerPlayVoiceMemo(), StarRec_PAL_MutexSignal() failed");
@@ -117,12 +117,12 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
                                     dec->f44 = 0;
                                     ret = 4;
                                 }
-                                if (inst->job != 0) {
+                                if (inst->activeDecoder != 0) {
                                     if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "playerPlayVoiceMemo(), StarRec_PAL_MutexWait() failed");
                                     }
-                                    inst->job = 0;
+                                    inst->activeDecoder = 0;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "playerPlayVoiceMemo(), StarRec_PAL_MutexSignal() failed");
@@ -155,7 +155,7 @@ static inline int playerPlayVoiceMemo(struct PromptInst *inst, const char *decNa
                     }
                 }
             } else if (listError == 0) {
-                if (StarRec_LL_isEmpty((void *)inst->f16, &empty) != 0) {
+                if (StarRec_LL_isEmpty((void *)inst->decoders, &empty) != 0) {
                     ret = 4;
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "playerPlayVoiceMemo(),  StarRec_LL_isEmpty() failed !");

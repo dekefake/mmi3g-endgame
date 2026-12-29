@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
+#include "../starrec/pdb.h"
 
 int StarRec_PAL_fclose(void *file);
-int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
 
 int SSDsr_Finish(struct SSDsr *dsr)

@@ -13,7 +13,7 @@ int SttsConfig_GetVoiceFile(struct SttsConfig *config, struct DynString *name)
     } else if (dynstring_reset(name) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "voice", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "voice", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

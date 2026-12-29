@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
-
-int StarRec_Pdb_GetPartOfPDBlock(char *block, int part, char **data, unsigned int *size) __asm__("FUN_080a4d40");
+#include "starrec/pdb.h"
 
 void AudioMatrix_TraceMsg(struct AmxMatrix *m, const char *name, AmxTraceFn cb, char *body) __asm__("FUN_080f3528");
 
@@ -26,7 +25,7 @@ void AudioMatrix_TraceMsg(struct AmxMatrix *m, const char *name, AmxTraceFn cb, 
     h = (struct AmxMsg *)(body - sizeof(struct AmxMsg));
     switch (h->type) {
     case 1:
-        if (StarRec_Pdb_GetPartOfPDBlock(body, 1, &data, &size) != 0)
+        if (StarRec_Pdb_GetPartOfPDBlock(body, 1, &data, (unsigned short *)&size) != 0)
             err = 2;
         else
             n = size * 2;

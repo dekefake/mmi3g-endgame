@@ -21,7 +21,7 @@ struct SaipCcConfig {
 };
 
 int sseCreate(void **sse, char *msg);
-int sseInitialize(struct SaipSseTable *table, void *sse, void **result, char *msg);
+int sseInitialize(struct SaipSseTable *table, void *sse, struct SseResult **result, char *msg);
 int sseGetParam(void *sse, int id, int *value);
 int sseSetData(void *sse, int id, int channel, int size, const void *data);
 void *StarRec_PAL_fopen(const char *path, const char *mode);

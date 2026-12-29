@@ -141,7 +141,7 @@ static inline int prompterCreatePromptInstance(struct PromptComp *comp, struct P
         CDispatcher_SendError2Router(comp->cdispatcher, "prompterCreatePromptInstance: fpStatHdrSetFrameSize() failed");
         ret = 9;
     } else {
-        if ((inst->modeSwitchCbSet = comp->f44) == 1) {
+        if ((inst->modeSwitchCbSet = comp->abortByMode) == 1) {
             if (inst->channel->setModeSwitchCb(inst->channel, (int)cbprompter_PreAMXModeSwitch, (int)inst, 0, 0) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterCreatePromptInstance: fpSetModeSwitchCb() failed");
@@ -426,7 +426,7 @@ static inline int prompterCreatePromptInstanceFromSubConfig(struct PromptComp *c
                         "prompterCreatePromptInstanceFromSubConfig: fpStatHdrSetFrameSize() failed");
                     ret = 9;
                 } else {
-                    if ((inst->modeSwitchCbSet = comp->f44) == 1) {
+                    if ((inst->modeSwitchCbSet = comp->abortByMode) == 1) {
                         if (inst->channel->setModeSwitchCb(inst->channel, (int)cbprompter_PreAMXModeSwitch, (int)inst,
                                 0, 0) != 0) {
                             CDispatcher_SendError2Router(comp->cdispatcher,
@@ -541,11 +541,11 @@ int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr)
         CDispatcher_SendError2Router(comp->cdispatcher,
             "prompterSetPromptInstancesInComp: Invalid parameter pPromptCompHdl->pDecoderLinkedListhdl !");
         ret = 6;
-    } else if (comp->f4 == 0) {
+    } else if (comp->decoderMgr == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher,
             "prompterSetPromptInstancesInComp: Invalid parameter pPromptCompHdl->pDecoderMgr !");
         ret = 6;
-    } else if (comp->f12 == 0) {
+    } else if (comp->svcComp == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher,
             "prompterSetPromptInstancesInComp: Invalid parameter pPromptCompHdl->pAMXCompHandle !");
         ret = 6;

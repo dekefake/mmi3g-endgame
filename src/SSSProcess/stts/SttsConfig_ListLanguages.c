@@ -48,7 +48,7 @@ int SttsConfig_ListLanguages(struct SttsConfig *config, char *list, int size)
             ret = 1;
             continue;
         }
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &length);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "Lang", &value, &length);
         if (err == 0) {
             ret = SttsConfig_GetSynthesizer(config, 0, &type);
             if (ret == 0) {

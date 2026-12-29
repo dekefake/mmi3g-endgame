@@ -1,21 +1,17 @@
+#include "../codecmgr/decodermgr.h"
+
 typedef struct {
     char *str;
     unsigned int len;
 } dynstring_t;
 
-struct DecoderName {
-    const char *name;
-    int f4;
-    int f8;
-};
-
 struct PrompterParams {
     const char *svcName;
-    int f4;
+    const char *f4;
     const char *f8;
     const char *recorderName;
     int f16;
-    struct DecoderName *decoders;
+    struct DecoderDef *decoders;
 };
 
 struct GCFFv {
@@ -70,7 +66,7 @@ struct PromptInst {
     void *thread;
     void *queue;
     struct PrompterParams *params;
-    int f16;
+    void *decoders;
     void *markers;
     void *domains;
     void *aoWindowSema;
@@ -91,11 +87,11 @@ struct PromptInst {
     struct GCFStruct *abortRespGcf;
     struct GCFStruct *f92;
     struct GCFFv *otdConfig;
-    void *f100;
-    void *job;
-    void *ttsDecoder;
+    void *decoderMgr;
+    const char *activeDecoder;
+    const char *ttsDecoder;
     const char *name;
-    int f116;
+    const char *decoder;
     const char *runningDomain;
     int f124;
     struct PromptText *texts128;
@@ -142,17 +138,17 @@ struct PromptInst {
 
 struct PromptComp {
     void *cdispatcher;
-    void *f4;
-    int f8;
-    void *f12;
+    struct DecoderMgr *decoderMgr;
+    char *ttsDecoder;
+    void *svcComp;
     void *systemcalls;
     void *decoders;
     void *instances;
-    void *f28;
-    void *f32;
-    void *f36;
+    int sendInfo;
+    int blockSize;
+    int sampleRate;
     int aoWindows;
-    int f44;
+    int abortByMode;
     struct PrompterParams *params;
 };
 

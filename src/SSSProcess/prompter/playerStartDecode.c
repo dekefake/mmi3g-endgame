@@ -2,14 +2,7 @@
 #include "player.h"
 
 int StarRec_PAL_GetEndianess(void);
-int StarRec_DecoderMgr_SetParam(void *mgr, const char *decoder, const char *name,
-                                const char *value) __asm__("FUN_0809e9a0");
-int StarRec_DecoderMgr_Open(void *mgr, const char *decoder, void *io, void *cb, void *cbData) __asm__("FUN_0809e800");
-int StarRec_DecoderMgr_Decode(void *mgr, const char *decoder, void *in) __asm__("FUN_0809e850");
-int StarRec_DecoderMgr_CheckHeader(void *mgr, const char *decoder) __asm__("FUN_0809e898");
-int StarRec_DecoderMgr_Stop(void *mgr, const char *decoder) __asm__("FUN_0809e920");
-int StarRec_DecoderMgr_Close(void *mgr, const char *decoder) __asm__("FUN_0809e960");
-void playerDecoderCb(void *arg, void *io, int event) __asm__("FUN_08062438");
+void playerDecoderCb(void *arg, void *io, unsigned int event) __asm__("FUN_08062438");
 
 static inline int playerCheckWaveHeader(void *mgr, const char *decoder)
 {
@@ -20,10 +13,10 @@ static inline int playerCheckWaveHeader(void *mgr, const char *decoder)
     } else if (decoder == 0) {
         ret = 1;
     } else if (StarRec_PAL_strcmp(decoder, "wav") == 0) {
-        if (StarRec_DecoderMgr_CheckHeader(mgr, decoder) != 0)
+        if (StarRec_DecoderMgr_ReadHeader(mgr, decoder) != 0)
             ret = 4;
     } else if (StarRec_PAL_strcmp(decoder, "ans") == 0) {
-        if (StarRec_DecoderMgr_CheckHeader(mgr, decoder) != 0)
+        if (StarRec_DecoderMgr_ReadHeader(mgr, decoder) != 0)
             ret = 4;
     }
     return ret;
@@ -37,7 +30,7 @@ int playerStartDecode(void *in, void *amx, struct PlayDec *dec)
         ret = 1;
     } else if (amx == 0) {
         ret = 1;
-    } else if (dec == 0 || dec->decoderMgr == 0 || dec->f4 == 0) {
+    } else if (dec == 0 || dec->decoderMgr == 0 || dec->decoder == 0) {
         ret = 1;
     } else if (dec->aoWindowSema == 0) {
         ret = 1;
@@ -46,11 +39,11 @@ int playerStartDecode(void *in, void *amx, struct PlayDec *dec)
     } else {
         if (dec->f32 != 0 || dec->f36 != 0) {
             if (StarRec_PAL_GetEndianess() == 1) {
-                if (StarRec_DecoderMgr_SetParam(dec->decoderMgr, dec->f4, "Mode", "DisableMemswap") != 0)
+                if (StarRec_DecoderMgr_SetParam(dec->decoderMgr, dec->decoder, "Mode", "DisableMemswap") != 0)
                     ret = 4;
             }
         }
-        if (StarRec_DecoderMgr_Open(dec->decoderMgr, dec->f4, amx, playerDecoderCb, dec) != 0) {
+        if (StarRec_DecoderMgr_Prepare(dec->decoderMgr, dec->decoder, amx, playerDecoderCb, dec) != 0) {
             ret = 4;
             StarRec_PAL_SemaWait(dec->aoWindowSema);
             playerReleaseAmxBuffer(&amx, dec);
@@ -62,21 +55,21 @@ int playerStartDecode(void *in, void *amx, struct PlayDec *dec)
             ret = 0;
         } else {
             if (dec->f32 == 0 && dec->f36 == 0) {
-                if (playerCheckWaveHeader(dec->decoderMgr, dec->f4) != 0)
+                if (playerCheckWaveHeader(dec->decoderMgr, dec->decoder) != 0)
                     ret = 4;
             }
-            if (StarRec_DecoderMgr_Decode(dec->decoderMgr, dec->f4, in) != 0) {
+            if (StarRec_DecoderMgr_Decode(dec->decoderMgr, dec->decoder, in) != 0) {
                 if (dec->f44 == 1)
                     ret = 4;
             } else if (dec->f44 != 1) {
-                if (StarRec_DecoderMgr_Close(dec->decoderMgr, dec->f4) != 0)
+                if (StarRec_DecoderMgr_Finish(dec->decoderMgr, dec->decoder) != 0)
                     ret = 4;
             } else {
                 ret = 0;
             }
             if (ret != 0) {
                 if (dec->f44 != 1)
-                    StarRec_DecoderMgr_Stop(dec->decoderMgr, dec->f4);
+                    StarRec_DecoderMgr_Abort(dec->decoderMgr, dec->decoder);
                 else
                     ret = 0;
             }

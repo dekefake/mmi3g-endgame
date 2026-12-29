@@ -11,7 +11,7 @@ int SttsConfig_GetVoiceDir(struct SttsConfig *config, struct DynString *dir)
     if (config == 0 || dir == 0 || dynstring_reset(dir) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "voice_dir", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "voice_dir", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

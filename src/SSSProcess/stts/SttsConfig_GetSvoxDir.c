@@ -13,7 +13,7 @@ int SttsConfig_GetSvoxDir(struct SttsConfig *config, struct DynString *dir, int 
     } else if (dynstring_reset(dir) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueStringElem(config->mgr, config->voice->name, "svox_dir", elem, &value, &size);
+        err = ConfigMgr_GetValueStringElem(config->mgr, config->voice->text, "svox_dir", elem, &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

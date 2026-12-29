@@ -21,7 +21,7 @@ static inline int playerPlayPreProcTTS(struct PromptInst *inst, struct PreProcTT
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayPreProcTTS(), invalid parameter pPromptInstHdl->pPromptShutdownMutex !");
         ret = 1;
-    } else if (inst->f116 == 0) {
+    } else if (inst->decoder == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayPreProcTTS(), invalid parameter pPromptInstHdl->pTTSDecoderName !");
         ret = 1;
@@ -31,7 +31,7 @@ static inline int playerPlayPreProcTTS(struct PromptInst *inst, struct PreProcTT
         ret = 1;
     } else {
         for (; inst->params->decoders[i].name != 0 && found != 1; i++) {
-            if (StarRec_PAL_strcmp(inst->params->decoders[i].name, inst->f116) == 0) {
+            if (StarRec_PAL_strcmp(inst->params->decoders[i].name, inst->decoder) == 0) {
                 found = 1;
                 if (StarRec_IoMemInit(&io, data.data, data.len, data.len, 0, 2) != 0) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
@@ -43,7 +43,7 @@ static inline int playerPlayPreProcTTS(struct PromptInst *inst, struct PreProcTT
                             "prompt: playerPlayPreProcTTS(), playerPlayerDecoderInit() failed !");
                         ret = 4;
                     } else {
-                        dec->f4 = inst->ttsDecoder;
+                        dec->decoder = inst->ttsDecoder;
                         if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                             if (dec->f40 == 1) {
                                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
@@ -65,13 +65,13 @@ static inline int playerPlayPreProcTTS(struct PromptInst *inst, struct PreProcTT
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerPlayPreProcTTS(), playerStartDecode() failed !");
                                     ret = 4;
-                                    inst->job = 0;
+                                    inst->activeDecoder = 0;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayPreProcTTS(), StarRec_PAL_MutexSignal() failed");
                                     }
                                 } else {
-                                    inst->job = dec->f4;
+                                    inst->activeDecoder = dec->decoder;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayPreProcTTS(), StarRec_PAL_MutexSignal() failed");
@@ -85,12 +85,12 @@ static inline int playerPlayPreProcTTS(struct PromptInst *inst, struct PreProcTT
                                         dec->f44 = 0;
                                         ret = 4;
                                     }
-                                    if (inst->job != 0) {
+                                    if (inst->activeDecoder != 0) {
                                         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "prompt: playerPlayPreProcTTS(), StarRec_PAL_MutexWait() failed");
                                         }
-                                        inst->job = 0;
+                                        inst->activeDecoder = 0;
                                         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "prompt: playerPlayPreProcTTS(), StarRec_PAL_MutexSignal() failed");

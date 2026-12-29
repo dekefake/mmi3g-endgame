@@ -77,7 +77,7 @@ int SAIP_InitHandle(struct Saip **out, void *cdispatcher, void *configMgr, struc
             saip->sseMutex = 0;
             saip->pdb = 0;
             saip->f48 = 0;
-            saip->f56[0] = 0;
+            saip->f56 = 0;
             saip->sema80 = 0;
             saip->sema84 = 0;
             saip->f32[1] = 1;

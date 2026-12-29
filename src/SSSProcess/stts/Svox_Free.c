@@ -80,14 +80,14 @@ static __inline__ int Svox_CloseAll(struct SvoxEngine *engine)
     return err;
 }
 
-int Svox_Free(struct SttsItem *item, void **svox)
+int Svox_Free(struct SttsConfig *config, void **svox)
 {
     struct SvoxEngine **engine = (struct SvoxEngine **)svox;
     int ret = 0;
     void *buffers = 0;
     struct DynString *name = 0;
 
-    if (engine == 0 || item == 0) {
+    if (engine == 0 || config == 0) {
         ret = 1;
     } else {
         if (*engine != 0) {
@@ -127,7 +127,7 @@ int Svox_Free(struct SttsItem *item, void **svox)
             internStarRec_PAL_free(*engine);
             *engine = 0;
         }
-        if (dynstring_init(&name) != 0 || SttsConfig_GetDll((struct SttsConfig *)item, name) != 0)
+        if (dynstring_init(&name) != 0 || SttsConfig_GetDll(config, name) != 0)
             ret = 1;
         if (name != 0)
             dynstring_deInit(&name);

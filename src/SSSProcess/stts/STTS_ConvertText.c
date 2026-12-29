@@ -127,7 +127,7 @@ int STTS_ConvertText(struct Stts *stts, const char *text, struct DynString *out)
                                     } else {
                                         phonemes = value;
                                     }
-                                    SttsConfig_Translate(stts->queue, alphabet, stts->f572);
+                                    SttsConfig_Translate(stts->config, alphabet, stts->f572);
                                     switch (stts->type) {
                                     case STTS_TYPE_SVOX:
                                         if (Tag_AppendPhoneme(out, stts->f572, phonemes, body) != 0)

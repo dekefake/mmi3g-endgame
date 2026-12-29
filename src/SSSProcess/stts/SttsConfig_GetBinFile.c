@@ -11,7 +11,7 @@ int SttsConfig_GetBinFile(struct SttsConfig *config, struct DynString *name, int
         ret = 1;
     } else if (dynstring_reset(name) != 0) {
         ret = 1;
-    } else if (ConfigMgr_GetValueStringElem(config->mgr, config->voice->name, "bin_file", elem, &value, &size) != 0) {
+    } else if (ConfigMgr_GetValueStringElem(config->mgr, config->voice->text, "bin_file", elem, &value, &size) != 0) {
         ret = 1;
     } else if (dynstring_nappend(name, value, size) != 0) {
         ret = 1;

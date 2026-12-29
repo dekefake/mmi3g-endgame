@@ -10,7 +10,7 @@ int STTS_FindVoiceName(struct SttsEngine *engine, const char **pos, char *voice,
     *voice = 0;
     STTS_ReadOption("Lang", lang, (const char *)pos);
     STTS_ReadOption("Gender", gender, (const char *)pos);
-    ret = SttsConfig_FindVoice((struct SttsConfig *)engine->item, voice, size, lang, gender);
+    ret = SttsConfig_FindVoice(engine->config, voice, size, lang, gender);
     if (ret != 0) {
     }
     return ret;

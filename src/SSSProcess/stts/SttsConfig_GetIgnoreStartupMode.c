@@ -8,7 +8,7 @@ int SttsConfig_GetIgnoreStartupMode(struct SttsConfig *config, int *value)
     if (config == 0 || value == 0)
         ret = 1;
     else
-        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->name, "ignore_startup_mode", 0, 0, 1, 0, value);
+        ConfigMgr_GetValueIntegerElemDef(config->mgr, config->voice->text, "ignore_startup_mode", 0, 0, 1, 0, value);
     return ret;
 }
 

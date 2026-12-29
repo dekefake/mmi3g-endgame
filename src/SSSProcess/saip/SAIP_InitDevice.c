@@ -26,10 +26,6 @@ int SAIPDevCBData_GetFrameSize(struct SAIPDevCBData *d, int *v) __asm__("FUN_080
 int SAIPDevCBData_GetSampleRate(struct SAIPDevCBData *d, int *v) __asm__("FUN_080f90b2");
 int SAIPDevCBData_GetSampleSize(struct SAIPDevCBData *d, int *v) __asm__("FUN_080f9396");
 int SAIPDevCBData_AddSrc(struct SAIPDevCBData *d, void *src) __asm__("FUN_080f9278");
-int SAIPSrc_SetF0(struct SAIPSrcData *d, int v) __asm__("FUN_0809aa7e");
-int SAIPSrc_SetF4(struct SAIPSrcData *d, int v) __asm__("FUN_0809aac8");
-int SAIPSrc_SetF20(struct SAIPSrcData *d, int v) __asm__("FUN_0809aba8");
-int SAIPSrc_SetF8(struct SAIPSrcData *d, int v) __asm__("FUN_0809ab12");
 int StarRec_CC_ChannelConfig_Normal(struct ChannelConfig *config);
 int StarRec_CC_ChannelAdd(void *cc, int *channel, struct ChannelConfig *config);
 
@@ -87,7 +83,7 @@ static inline int SAIP_CreateSrcChannel(struct SAIPDevCBData *cb, unsigned short
                                 if (sampleSize > 0)
                                     config.sampleSize = sampleSize;
                                 config.sampleRate = sampleRate;
-                                ret = SAIPSrc_SetF8(*out, frameSize);
+                                ret = SAIPSrcData_SetF8(*out, frameSize);
                                 if (ret == 1) {
                                     if (link == 0)
                                         config.f16 = 1;
@@ -103,9 +99,9 @@ static inline int SAIP_CreateSrcChannel(struct SAIPDevCBData *cb, unsigned short
                                         if (StarRec_CC_ChannelAdd(cc, &channel, &config) != 0)
                                             ret = 9;
                                         else {
-                                            ret = SAIPSrc_SetF0(*out, channel);
+                                            ret = SAIPSrcData_SetCCChannel(*out, (void *)channel);
                                             if (ret == 1)
-                                                ret = SAIPSrc_SetF4(*out, channelNo);
+                                                ret = SAIPSrcData_SetChannelNo(*out, channelNo);
                                             if (link != 0 && channels[link - 1] == 0)
                                                 channels[link - 1] = channel;
                                         }
@@ -235,7 +231,7 @@ int SAIP_InitDevice(struct Saip *saip, unsigned int no, short **bufs, unsigned i
                                 break;
                             }
                             if (ret == 1) {
-                                if (SAIPSrc_SetF20(src, k + 1) != 1)
+                                if (SAIPSrcData_SetF20(src, k + 1) != 1)
                                     ret = 3;
                             }
                         }

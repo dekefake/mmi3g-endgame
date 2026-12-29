@@ -120,7 +120,7 @@ struct SSDsr {
     int monitorWrite;
     struct DsrComponent *params;
     struct DsrGrammar *grammars;
-    void *pdb;
+    struct Pdb *pdb;
 };
 
 void internStarRec_PAL_free(void *p);

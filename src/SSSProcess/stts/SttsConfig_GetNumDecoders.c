@@ -10,7 +10,7 @@ int SttsConfig_GetNumDecoders(struct SttsConfig *config, int *count)
         ret = 1;
     } else {
         *count = 0;
-        err = ConfigMgr_GetNumValueElems(config->mgr, config->voice->name, "decoder", count);
+        err = ConfigMgr_GetNumValueElems(config->mgr, config->voice->text, "decoder", count);
         if (err != 0 && err != 9)
             ret = 1;
     }

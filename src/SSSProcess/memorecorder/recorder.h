@@ -1,3 +1,6 @@
+#include "../starrec/pdb.h"
+#include "../codecmgr/encodermgr.h"
+
 struct GCFStruct {
     int type;
     int f4[2];
@@ -88,7 +91,7 @@ struct sRecorder {
     struct sRecorderParams *params;
     void *matrix;
     struct sRecorderAmx *amx;
-    void *encoderMgr;
+    struct EncoderMgr *encoderMgr;
     enum sRecorderState state;
     enum sRecorderState stateSaved;
     void *mutex;
@@ -217,18 +220,6 @@ int seg_SetWordPause(struct sSeg *seg, int count) __asm__("FUN_080b2684");
 int seg_ResetUtterance(struct sSeg *seg) __asm__("FUN_080b2742");
 void **seg_RingNext(void **pos, struct sSeg *seg, int count) __asm__("FUN_080b2478");
 void seg_ItemEvaluate(struct sSegItem *item, struct sSeg *seg) __asm__("FUN_080b2a00");
-int StarRec_Pdb_GetPartOfPDBlock(void *block, int type, void *part, unsigned short *size) __asm__("FUN_080a4d40");
-int StarRec_EncoderMgr_Init(void **mgr) __asm__("FUN_0809ebe0");
-int StarRec_EncoderMgr_Add(void *mgr, const char *name, void *ops, void *param) __asm__("FUN_0809ec60");
-int StarRec_EncoderMgr_DeInit(void **mgr) __asm__("FUN_0809ef04");
-int StarRec_EncoderMgr_SetParam(void *mgr, const char *encoder, const char *name,
-                                const char *value) __asm__("FUN_0809eea4");
-int StarRec_EncoderMgr_Prepare(void *mgr, const char *name, void *file, void (*callback)(void *param, void *src,
-                                                                                         unsigned int type), void *arg) __asm__("FUN_0809ed4c");
-int StarRec_EncoderMgr_WriteHeader(void *mgr, const char *name) __asm__("FUN_0809ede4");
-int StarRec_EncoderMgr_Encode(void *mgr, const char *name, void *src) __asm__("FUN_0809ed9c");
-int StarRec_EncoderMgr_Finish(void *mgr, const char *name) __asm__("FUN_0809ee64");
-int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 
 int ConfigMgr_GetValueString(void *mgr, const char *prefix, const char *key, const char **value, unsigned int *len);
 int ConfigMgr_SetValueString(void *mgr, const char *prefix, const char *key, const char *value);

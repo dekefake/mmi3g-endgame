@@ -60,7 +60,7 @@ int SSDsrEnroll_CtrlRsetCb(void *data)
         StarRec_PAL_MutexWait(enroll->mutex);
         if (enroll->number >= 0) {
             StarRec_PAL_MutexSignal(enroll->mutex);
-            if (enroll->source != 0 && enroll->extension != 0)
+            if (enroll->encoderMgr != 0 && enroll->extension != 0)
                 SSDsrEnroll_StorePattern(enroll, enroll->number, enroll->rulename);
         } else
             StarRec_PAL_MutexSignal(enroll->mutex);

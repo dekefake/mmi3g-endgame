@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
+#include "../codecmgr/encodermgr.h"
 
 int StarRec_PAL_MutexDeInit(void **m);
 int StarRec_PAL_SemaDeInit(void **s);
 int SSDsr_Destroy(void **dsr) __asm__("FUN_080e6d44");
-int SAIPSrc_Destroy(void **source) __asm__("FUN_0809ef04");
 
 int SSDsrEnroll_Destroy(struct SSDsrEnroll **handle) __asm__("FUN_0806582c");
 
@@ -23,7 +23,7 @@ int SSDsrEnroll_Destroy(struct SSDsrEnroll **handle)
     }
     if (enroll->number >= 0) {
         StarRec_PAL_MutexSignal(enroll->mutex);
-        if (enroll->source != 0 && enroll->extension != 0)
+        if (enroll->encoderMgr != 0 && enroll->extension != 0)
             SSDsrEnroll_StorePattern(enroll, enroll->number, enroll->rulename);
     } else {
         StarRec_PAL_MutexSignal(enroll->mutex);
@@ -58,7 +58,7 @@ int SSDsrEnroll_Destroy(struct SSDsrEnroll **handle)
         StarRec_PAL_MutexDeInit(&enroll->f76);
     if (enroll->f80 != 0)
         StarRec_PAL_MutexDeInit(&enroll->f80);
-    SAIPSrc_Destroy(&enroll->source);
+    StarRec_EncoderMgr_DeInit(&enroll->encoderMgr);
     if (enroll->enrollRule != 0) {
         internStarRec_PAL_free(enroll->enrollRule);
         enroll->enrollRule = 0;

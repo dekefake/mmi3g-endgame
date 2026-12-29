@@ -8,7 +8,7 @@ int STTS_Fail(int error, const char *text, struct Stts **stts) __asm__("FUN_080d
 int STTS_Fail(int error, const char *text, struct Stts **stts)
 {
     if (stts != 0 && *stts != 0)
-        STTS_Release((struct SttsEngine *)(*stts)->f0[0], *stts);
+        STTS_Release((*stts)->engine, *stts);
     *stts = 0;
     return error;
 }

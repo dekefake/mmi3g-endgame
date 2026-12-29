@@ -3,7 +3,6 @@
 
 int prompterSendPrompterMessage(struct PromptInst *inst, int id) __asm__("FUN_08053e3c");
 int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e94");
-int StarRec_DecoderMgr_Abort(void *mgr, void *job) __asm__("FUN_0809e920");
 int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *value, dynstring_t **name,
                                    dynstring_t **path) __asm__("FUN_0805433c");
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
@@ -26,7 +25,7 @@ static inline int prompterReset(struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompterReset: Invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 6;
-    } else if (inst->f100 == 0) {
+    } else if (inst->decoderMgr == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: Invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 6;
     } else {
@@ -70,8 +69,8 @@ static inline int prompterReset(struct PromptInst *inst)
                 ret = 9;
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: prompterSendPrompterMessage() failed");
             }
-            if (inst->aborted == 0 && inst->job != 0) {
-                rc = StarRec_DecoderMgr_Abort(inst->f100, inst->job);
+            if (inst->aborted == 0 && inst->activeDecoder != 0) {
+                rc = StarRec_DecoderMgr_Abort(inst->decoderMgr, inst->activeDecoder);
                 if (rc != 0 && rc != 2) {
                     ret = 9;
                     CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_DecoderMgr_Abort() failed");

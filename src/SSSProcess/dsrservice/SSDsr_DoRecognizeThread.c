@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
+#include "../starrec/pdb.h"
 
 struct WaveHeader {
     char riff[4];
@@ -38,7 +39,6 @@ int StarRec_PAL_fwrite(const void *buf, unsigned int size, unsigned int n, void 
 int StarRec_PAL_GetEndianess(void);
 void StarRec_PAL_msleep(int ms);
 const char *AudioMatrix_GetErrorText(unsigned int err) __asm__("FUN_080f78c0");
-int StarRec_Pdb_Process(void *pdb, void *msg, int more) __asm__("FUN_080a4c74");
 int RecogFile_Close(void **file) __asm__("FUN_080f2484");
 int RecogFile_Read(void *file, int *type, void **data) __asm__("FUN_080f2790");
 int SSDsr_DoRecognizeThread(struct SSDsr *dsr) __asm__("FUN_080f08f4");

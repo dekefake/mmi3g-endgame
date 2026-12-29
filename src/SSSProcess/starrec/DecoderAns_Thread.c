@@ -14,7 +14,6 @@ int StarRec_ANS_Decoder_DeInit(void **decoder);
 int StarRec_ANS_Decoder_Reset(void *decoder);
 unsigned int StarRec_ANS_Decoder_GetMaxInputDataBlockSize(void *decoder);
 int StarRec_ANS_Decoder_Decode(void *decoder, const void *packet, unsigned int size, short **samples, unsigned int *count);
-int DecoderANS_FireCallback(struct DecoderAns *codec, void **msg, int event) __asm__("FUN_080a1088");
 void *DecoderAns_Thread(void *arg) __asm__("FUN_080a11c0");
 
 void *DecoderAns_Thread(void *arg)
@@ -77,9 +76,9 @@ void *DecoderAns_Thread(void *arg)
                     flush = 1;
                     phase = 5;
                     if (data != 0)
-                        DecoderANS_FireCallback(codec, &data, 3);
+                        DecoderAns_FireCallback(codec, &data, 3);
                     else if (msg != 0)
-                        DecoderANS_FireCallback(codec, &msg, 3);
+                        DecoderAns_FireCallback(codec, &msg, 3);
                 }
                 switch (phase) {
                 case 0:
@@ -121,13 +120,13 @@ void *DecoderAns_Thread(void *arg)
                             }
                             break;
                         case 5:
-                            if (DecoderANS_FireCallback(codec, &data, 0) != 0)
+                            if (DecoderAns_FireCallback(codec, &data, 0) != 0)
                                 ret = 10;
                             else
                                 phase = 0;
                             break;
                         default:
-                            if (DecoderANS_FireCallback(codec, &data, 5) != 0) {
+                            if (DecoderAns_FireCallback(codec, &data, 5) != 0) {
                                 ret = 10;
                             } else if (StarRec_PAL_MutexWait(codec->mutex) != 0) {
                                 ret = 10;
@@ -244,7 +243,7 @@ void *DecoderAns_Thread(void *arg)
                                 }
                                 break;
                             case 5:
-                                if (DecoderANS_FireCallback(codec, &codec->output, 1) != 0)
+                                if (DecoderAns_FireCallback(codec, &codec->output, 1) != 0)
                                     ret = 10;
                                 else if (StarRec_PAL_SemaWait(codec->sema) != 0)
                                     ret = 10;
@@ -252,7 +251,7 @@ void *DecoderAns_Thread(void *arg)
                                     phase = 0;
                                 break;
                             default:
-                                if (DecoderANS_FireCallback(codec, &data, 5) != 0) {
+                                if (DecoderAns_FireCallback(codec, &data, 5) != 0) {
                                     ret = 10;
                                 } else if (StarRec_PAL_MutexWait(codec->mutex) != 0) {
                                     ret = 10;
@@ -328,9 +327,9 @@ void *DecoderAns_Thread(void *arg)
         codec->threaded = 0;
         if (ret != 0) {
             if (msg != 0)
-                DecoderANS_FireCallback(codec, &msg, 5);
+                DecoderAns_FireCallback(codec, &msg, 5);
             else
-                DecoderANS_FireCallback(codec, 0, 5);
+                DecoderAns_FireCallback(codec, 0, 5);
         }
     }
     return 0;

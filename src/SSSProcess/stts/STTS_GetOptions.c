@@ -77,7 +77,7 @@ int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, in
             } else if (SttsOption_Match(name = "SampleRate", &pos) == 0) {
                 ret = STTS_GetSampleRate(stts, &rate);
                 if (ret == 0)
-                    StarRec_PAL_sprintf(option, "%s=%i", name, stts->f0[4]);
+                    StarRec_PAL_sprintf(option, "%s=%i", name, stts->sampleRate);
             } else if (SttsOption_Match(name = "BytesPerSample", &pos) == 0) {
                 ret = STTS_GetSampleSize(stts, &bytes);
                 if (ret == 0)

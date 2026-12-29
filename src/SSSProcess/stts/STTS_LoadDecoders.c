@@ -6,7 +6,7 @@ int STTS_LoadDecoders(struct SttsEngine *engine, int a, int b)
     int ret = 0;
 
     if (engine != 0)
-        ret = SttsConfig_LoadDecoders((struct SttsConfig *)engine->item, a, b);
+        ret = SttsConfig_LoadDecoders(engine->config, a, b);
     return ret;
 }
 

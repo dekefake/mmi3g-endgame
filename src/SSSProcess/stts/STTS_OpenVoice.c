@@ -6,8 +6,6 @@ int Svox_Open(void *engine, struct SttsConfig *config, struct DynString *voice, 
     void *write, void *close, void *data, struct Svox **out, void *channelData) __asm__("FUN_080e2530");
 int SttsText_Load(const char *path, void *map) __asm__("FUN_080dd7f0");
 int STTS_InitDecoders(struct Stts *stts) __asm__("FUN_080dcd74");
-int STTS_CheckLang(void *queue, const char *lang) __asm__("FUN_080df5f4");
-int STTS_CheckVoice(void *queue, const char *name) __asm__("FUN_080df58c");
 int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080de3f0");
 
 int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stts)
@@ -18,20 +16,20 @@ int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stt
 
     if (STTS_CheckEngine(engine) != 0)
         ret = 3;
-    else if (STTS_PutSamples(stts, (void *)name, (void *)stts->f1112[0], &stts->type) == 6)
+    else if (STTS_GetSynthesizer(stts, name, stts->str, &stts->type) == 6)
         ret = 4;
-    else if (STTS_CheckLang(stts->queue, *(char **)stts->f1112[0]) != 0 || StarRec_PAL_strlen(name) > 511u
-        || STTS_CheckVoice(stts->queue, name) != 0 || SttsConfig_GetLang(stts->queue, stts->lang) != 0)
+    else if (STTS_CheckLang(stts->config, stts->str->text) != 0 || StarRec_PAL_strlen(name) > 511u
+        || STTS_CheckVoice(stts->config, name) != 0 || SttsConfig_GetLang(stts->config, stts->lang) != 0)
         ret = 1;
-    stts->f0[1] = 193;
-    stts->f0[3] = 0;
-    stts->f0[2] = 0;
-    stts->f1112[1] = 0;
-    stts->f1112[2] = 0;
+    stts->magic = 193;
+    stts->callback = 0;
+    stts->callbackArg = 0;
+    stts->decoderMgr = 0;
+    stts->decoderName = 0;
     stts->f28 = 0;
     stts->f32 = 0;
     stts->voice[0] = 0;
-    stts->f1112[3] = 0;
+    stts->blockSize = 0;
     StarRec_PAL_memset(stts->f572, 0, 512);
     if (ret == 0) {
         if (stts->type == STTS_TYPE_SVOX) {
@@ -43,21 +41,21 @@ int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stt
                 ret = 1;
             } else if (dynstring_init(&file) != 0) {
                 ret = 1;
-            } else if (Svox_Open(engine->svox, stts->queue, (struct DynString *)stts->f1112[0], dir, Svox_OutputCallback,
-                           0, 0, stts, &stts->svox, &stts->f0[4]) != 0) {
+            } else if (Svox_Open(engine->svox, stts->config, stts->str, dir, Svox_OutputCallback,
+                           0, 0, stts, &stts->svox, &stts->sampleRate) != 0) {
                 ret = 1;
             } else if ((ret = STTS_InitDecoders(stts)) != 0) {
                 ret = 1;
             } else {
-                stts->f0[5] = STTS_TYPE_SVOX;
-                if (SttsConfig_GetSpeed(stts->queue, &speed, 20, 500, 100) == 0)
+                stts->sampleSize = STTS_TYPE_SVOX;
+                if (SttsConfig_GetSpeed(stts->config, &speed, 20, 500, 100) == 0)
                     STTS_SetSpeedInRange(stts, speed, 20, 500, "svox4");
-                if (SttsConfig_GetVolume(stts->queue, &volume, 0, 100, 100) == 0)
+                if (SttsConfig_GetVolume(stts->config, &volume, 0, 100, 100) == 0)
                     STTS_SetVolumeInRange(stts, volume, 0, 100, "svox4");
-                if (SttsConfig_GetPitch(stts->queue, &pitch, 50, 200, 100) == 0)
+                if (SttsConfig_GetPitch(stts->config, &pitch, 50, 200, 100) == 0)
                     STTS_SetPitchInRange(stts, pitch, 50, 200, "svox4");
-                if (SttsConfig_GetPhonemeMapFile(stts->queue, (struct DynString *)stts->f1112[0]) == 0) {
-                    if (SttsText_Load(*(char **)stts->f1112[0], stts->f556) != 0) {
+                if (SttsConfig_GetPhonemeMapFile(stts->config, stts->str) == 0) {
+                    if (SttsText_Load(stts->str->text, stts->f556) != 0) {
                         StarRec_PAL_printf("STTS Warning: ");
                         StarRec_PAL_printf("Could not load Pho_Map!");
                         StarRec_PAL_printf("\n");

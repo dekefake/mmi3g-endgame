@@ -6,17 +6,17 @@ int SAIP_InitPdb(struct Saip *saip)
     int err = 0;
     int ret = 1;
     int blockSize = 0;
-    void *pdb = 0;
+    struct Pdb *pdb = 0;
     int res = 0;
-    struct SaipPdbInit init;
+    struct PdbInit init;
 
     if (saip == 0) {
         ret = 5;
     } else if (saip->pdb == 0) {
         if (saip->sse != 0 && saip->sseResult != 0) {
-            init.f8 = -1;
+            init.dsr = -1;
             init.sse = saip->sse;
-            init.sseResult = saip->sseResult;
+            init.result = saip->sseResult;
             if (StarRec_Pdb_Init(&pdb, &init) != 0) {
                 SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_Init() failed.");
                 ret = 3;

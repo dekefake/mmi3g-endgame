@@ -13,7 +13,7 @@ int playerPlayerDecoderDeInit(struct PlayDec **dec)
         d->channel = 0;
         d->decoderMgr = 0;
         d->fragmentSema = 0;
-        d->f4 = 0;
+        d->decoder = 0;
         d->inst = 0;
         d->f32 = 0;
         d->f36 = 0;

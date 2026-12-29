@@ -9,9 +9,9 @@ int SSDsrEnroll_SendRespMsgOfGetPromptWait(struct SSDsrEnroll *enroll, struct GC
 int StarRec_IoFileClose(void **file);
 int StarRec_IoMemClose(void **file);
 int StarRec_PAL_SemaSignal(void *sema);
-void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason) __asm__("FUN_0806d184");
+void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, unsigned int reason) __asm__("FUN_0806d184");
 
-void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason)
+void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, unsigned int reason)
 {
     struct SSDsrEnroll *enroll;
 

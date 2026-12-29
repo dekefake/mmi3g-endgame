@@ -8,7 +8,6 @@ int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **val
 int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *key, int **value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
-int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
 static inline int prompterSendTTSSetParamDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
@@ -78,7 +77,7 @@ int prompterTTSSetParamDomain(void *arg, struct GCFStruct *gcf)
                     "prompterTTSSetParamDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSSetParamDomain: Invalid prompt instance");
-            } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, param, value) != 0) {
+            } else if (StarRec_DecoderMgr_SetParam(inst->decoderMgr, inst->ttsDecoder, param, value) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterTTSSetParamDomain: StarRec_DecoderMgr_SetParam() failed.");
             } else {

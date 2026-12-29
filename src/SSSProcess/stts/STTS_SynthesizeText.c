@@ -59,8 +59,8 @@ int STTS_SynthesizeText(const char *text, void *handle, struct Stts *stts, void 
     err = STTS_CheckHandle(handle, stts);
     if (err != 0)
         return 4;
-    stts->f0[3] = (int)callback;
-    stts->f0[2] = (int)arg;
+    stts->callback = callback;
+    stts->callbackArg = arg;
     len = StarRec_PAL_strlen(text);
     if (len == 0)
         return 0;

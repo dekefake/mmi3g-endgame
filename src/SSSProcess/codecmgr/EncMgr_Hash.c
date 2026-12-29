@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "encodermgr.h"
 
-int EncMgr_Hash(const char *name) __asm__("FUN_0809eafc");
-
 int EncMgr_Hash(const char *name)
 {
     int hash = 0;

@@ -1,6 +1,8 @@
 #ifndef SAIPMODULE_H
 #define SAIPMODULE_H
 
+#include "../starrec/pdb.h"
+
 struct SaipEventLists;
 struct SAIPConfData;
 
@@ -61,10 +63,11 @@ struct Saip {
     void *sseMutex;
     unsigned int state;
     int f32[3];
-    void *pdb;
+    struct Pdb *pdb;
     int f48;
     int stop;
-    int f56[2];
+    int f56;
+    int firstPcktFlag;
     dynstring_t *sseError;
     void *amxData;
     struct SaipAmxCtrl *amxCtrl;
@@ -73,7 +76,7 @@ struct Saip {
     void *sema84;
     int f88[5];
     void *sse;
-    void *sseResult;
+    struct SseResult *sseResult;
     short **dataBufs;
     unsigned int dataCnt;
     short **refBufs;
@@ -117,11 +120,11 @@ struct SAIPDbgData {
 };
 
 struct SAIPSrcData {
-    void *cc;
-    int f4;
+    void *ccChannel;
+    int channelNo;
     int f8;
     struct SAIPSrcData *next;
-    int channelNo;
+    int no;
     int f20;
     int f24;
 };
@@ -159,8 +162,8 @@ int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 unsigned int StarRec_PAL_strlen(const char *s);
 int StarRec_CC_FinalErrorString(void *cc, const char **msg);
 int StarRec_CC_Deinit(void *cc);
-int StarRec_CC_InputData(void *cc, short *data, int *flag);
-int sseDeInit(void **sse, void **result);
+int StarRec_CC_InputData(void *channel, short *data, int *flag);
+int sseDeInit(void **sse, struct SseResult **result);
 int sseGetErrorMessage(void *sse, char *msg);
 int sseSetDataString(void *sse, const char *id, const char *data);
 int sseDeRegisterCallback(void *sse, int id);
@@ -285,7 +288,7 @@ int SAIPDbgData_FreeRequests(struct SAIPDbgData *res) __asm__("FUN_08099e88");
 int SAIPDbgData_DeRegisterCallbacks(struct SAIPDbgData *res, void *sse) __asm__("FUN_0809a390");
 int SAIPDbgData_Reset(struct SAIPDbgData *res, void *sse) __asm__("FUN_0809a3fc");
 
-int SAIPSrcData_Init(struct SAIPSrcData **out, int channelNo, int f24, void *cc) __asm__("FUN_0809a98c");
+int SAIPSrcData_Init(struct SAIPSrcData **out, int no, int f24, void *cc) __asm__("FUN_0809a98c");
 int SAIPSrcData_DeInitList(struct SAIPSrcData **list) __asm__("FUN_0809a9e4");
 int SAIPSrcData_Append(struct SAIPSrcData *list, struct SAIPSrcData *src) __asm__("FUN_0809aa4a");
 int SAIPSrcData_SendToSRC(struct SAIPSrcData *src, short *data, int cnt, int *flag, void *dbg) __asm__("FUN_0809ab30");
@@ -295,7 +298,6 @@ int SaipEventLists_Clear(struct SaipEventLists *lists, unsigned int no) __asm__(
 int SaipEventLists_Init(struct SaipEventLists **out, void *a, void *b) __asm__("FUN_0809b1b0");
 int SaipEventLists_DeInit(struct SaipEventLists **lists) __asm__("FUN_0809b1fc");
 
-int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int AmxSvcComp_RemoveInputChannel(void *amx, struct SaipAmxCtrl *ctrl) __asm__("FUN_0806fa08");
 int SAIPDevData_DevDataListFree(void **list, void *amx) __asm__("FUN_080f8750");
 int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_08093890");
@@ -306,16 +308,6 @@ void *SAIP_SyncThread(void *arg) __asm__("FUN_08095158");
 void SAIP_AmxPreModeSwitchCB(void *data, const char *mode) __asm__("FUN_080986c4");
 int AmxSvcComp_AddInputChannel(void *amx, const char *name, struct SaipAmxCtrl **ctrl) __asm__("FUN_0806f9a0");
 int SAIPDevData_DevDataListInit(void **list, const char *name) __asm__("FUN_080f8320");
-struct SaipPdbInit {
-    void *sse;
-    void *sseResult;
-    int f8;
-};
-
-int StarRec_Pdb_Init(void **pdb, struct SaipPdbInit *init) __asm__("FUN_080a49a4");
-int StarRec_Pdb_Reset(void *pdb) __asm__("FUN_080a4a30");
-int StarRec_Pdb_SetParam(void *pdb, int id, unsigned short value) __asm__("FUN_080a4a5c");
-int StarRec_Pdb_GetBlockSize(void *pdb, int *size) __asm__("FUN_080a4b1c");
 int SAIP_SetOperationMode(struct Saip *saip, unsigned int mode) __asm__("FUN_0809425a");
 int SAIP_ResetDbgStatus(struct Saip *saip) __asm__("FUN_080982d0");
 int SAIPDevData_DevDataListDeInit(void **list, void *amx) __asm__("FUN_080f86e4");
@@ -350,5 +342,12 @@ int SaipEventLists_Add(struct SaipEventLists *lists, struct GCFStruct *gcf) __as
 int SaipEventLists_SetCycleTime(struct SaipEventLists *lists, struct SaipEvent *event, int time) __asm__("FUN_0809ac68");
 int SaipEventLists_Append(struct SaipEventLists *lists, struct SaipEvent *event, const char *trigger) __asm__("FUN_0809ad50");
 int SAIPDevData_StartPALDevices(void *list) __asm__("FUN_080f7cf4");
+int SAIPSrcData_GetNext(struct SAIPSrcData *src, struct SAIPSrcData **next) __asm__("FUN_0809aa24");
+int SAIPSrcData_SetCCChannel(struct SAIPSrcData *src, void *channel) __asm__("FUN_0809aa7e");
+int SAIPSrcData_GetCCChannel(struct SAIPSrcData *src, void **channel) __asm__("FUN_0809aaa2");
+int SAIPSrcData_SetChannelNo(struct SAIPSrcData *src, int channelNo) __asm__("FUN_0809aac8");
+int SAIPSrcData_GetChannelNo(struct SAIPSrcData *src, int *channelNo) __asm__("FUN_0809aaec");
+int SAIPSrcData_SetF8(struct SAIPSrcData *src, int value) __asm__("FUN_0809ab12");
+int SAIPSrcData_SetF20(struct SAIPSrcData *src, int value) __asm__("FUN_0809aba8");
 
 #endif

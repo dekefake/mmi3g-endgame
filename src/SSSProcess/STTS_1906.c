@@ -6,8 +6,8 @@ int STTS_CheckHandle(void *handle, struct Stts *stts)
     struct SttsEngine *engine = handle;
     int ret = 0;
 
-    if (stts == 0 || (struct SttsEngine *)stts->f0[0] != engine
-        || engine->magic != 193 || stts->f0[1] != 193)
+    if (stts == 0 || stts->engine != engine
+        || engine->magic != 193 || stts->magic != 193)
         ret = 3;
     return ret;
 }

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int STTS_CreateEngine(const char *name, int type, struct SttsEngine **out)
+int STTS_CreateEngine(const char *name, struct DecoderDef *decoders, struct SttsEngine **out)
 {
     int ret = 0;
     struct SttsEngine *engine = 0;
@@ -21,19 +21,19 @@ int STTS_CreateEngine(const char *name, int type, struct SttsEngine **out)
                 ret = 1;
             } else {
                 StarRec_PAL_sprintf(engine->name, name);
-                engine->type = type;
+                engine->decoders = decoders;
                 engine->f1052 = 0;
                 engine->buffer = 0;
                 engine->voice = 0;
                 engine->text = 0;
                 ret = 1;
                 if (dynstring_init(&engine->voice) == 0 && dynstring_init(&engine->text) == 0) {
-                    ret = STTS_LoadConfig(&engine->config, name);
+                    ret = STTS_LoadConfig(&engine->configMgr, name);
                     if (ret != 0) {
                         ret = 1;
-                    } else if (SttsItem_Create(&engine->item, engine->config, engine->type) != 0) {
+                    } else if (SttsConfig_Create(&engine->config, engine->configMgr, engine->decoders) != 0) {
                         ret = 1;
-                    } else if (SttsConfig_GetBufferSize(engine->config, &engine->bufferSize) != 0) {
+                    } else if (SttsConfig_GetBufferSize(engine->configMgr, &engine->bufferSize) != 0) {
                         ret = 1;
                     } else if (StarRec_PAL_MutexInit(&engine->mutex) != 0) {
                         ret = 1;

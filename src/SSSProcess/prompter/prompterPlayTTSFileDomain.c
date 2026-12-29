@@ -10,7 +10,6 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
                                 const char *value) __asm__("FUN_0805b004");
 int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, const void *data, unsigned int len,
                                      struct GCFStruct *gcf) __asm__("FUN_08056e98");
-int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
 static inline int prompterSendPlayTTSFileDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
@@ -100,7 +99,7 @@ int prompterPlayTTSFileDomain(void *arg, struct GCFStruct *gcf)
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterPlayTTSFileDomain: StarRec_PAL_MutexSignal() failed");
-                    } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, "Mode", type) != 0) {
+                    } else if (StarRec_DecoderMgr_SetParam(inst->decoderMgr, inst->ttsDecoder, "Mode", type) != 0) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterPlayTTSFileDomain: StarRec_DecoderMgr_SetParam() failed.");
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {

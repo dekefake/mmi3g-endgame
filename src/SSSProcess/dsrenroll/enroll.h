@@ -4,11 +4,7 @@ struct GCFStruct {
     int type;
 };
 
-struct EncoderConfig {
-    const char *name;
-    void *ops;
-    void *param;
-};
+struct EncoderDef;
 
 struct SSDsrEnrollConfig {
     const char *svcName;
@@ -16,7 +12,7 @@ struct SSDsrEnrollConfig {
     const char *patternListName;
     void *f12[2];
     const char *callname;
-    struct EncoderConfig *encoders;
+    struct EncoderDef *encoders;
 };
 
 struct SSDsrEnroll {
@@ -29,7 +25,7 @@ struct SSDsrEnroll {
     char *patternname;
     char *extension;
     char *lastPattern;
-    void *source;
+    struct EncoderMgr *encoderMgr;
     int f40;
     int number;
     char *rulename;
