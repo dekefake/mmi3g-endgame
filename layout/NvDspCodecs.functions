@@ -744,6 +744,11 @@
 808f037c 108 src/NvDspCodecs/h264mp/bitstream_mp.c .gap=_h264mp_read_bits 4.32 -o2 -ml3 -mt
 808f0484 94 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_read_bit 4.32 -o2 -ml3 -mt
 808f0518 60 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_skip_bits 4.32 -o2 -ml3 -mt
+808f16c0 328 src/NvDspCodecs/h264mp/extend_border_mp.c .text 4.32 -o2 -ml3 -mt
+808f3b00 174 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_put_edge 4.32 -o2 -ml3 -mt
+808f3f40 258 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_copy_edge 4.32 -o2 -ml3 -mt
+808f43e0 1b0 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_fetch_edge 4.32 -o2 -ml3 -mt
+808f4590 f8 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_set_row 4.32 -o2 -ml3 -mt
 808f4f60 1ac src/NvDspCodecs/h264mp/dma_mp.c .text 4.32 -o2 -ml3 -mt
 808f54a0 b8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_version 4.32 -o2 -ml3 -mt
 808f5558 120 src/NvDspCodecs/h264mp/alg_mp.c .gap=_h264mp_register_sections 4.32 -o2 -ml3 -mt
@@ -899,6 +904,14 @@
 8092d308 64 src/NvDspCodecs/h264/alg.c .const 4.32 -o2 -ml3 -mt -mi10
 8092db38 64 src/NvDspCodecs/h264/bufapi.c .const 4.32 -o2 -ml3 -mt -mi10
 8092dc4c 20 src/NvDspCodecs/h264/nal.c .switch 4.32 -o2 -ml3 -mt -mi10
+80930040 158 src/NvDspCodecs/h264/add_residual.c .text 4.32 -o2 -ml3 -mt -mi10
+80931e20 174 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_put_edge 4.32 -o2 -ml3 -mt -mi10
+80931f94 390 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_fetch_row 4.32 -o2 -ml3 -mt -mi10
+80932324 13c src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_copy_edge 4.32 -o2 -ml3 -mt -mi10
+80932460 198 src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_fetch_edge 4.32 -o2 -ml3 -mt -mi10
+809325f8 cc src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_set_row 4.32 -o2 -ml3 -mt -mi10
+809367c0 340 src/NvDspCodecs/h264/extend_border.c .text 4.32 -o2 -ml3 -mt -mi10
+80936b00 360 src/NvDspCodecs/h264/extend_side.c .gap=_h264bp_extend_side 4.32 -o2 -ml3 -mt -mi10
 80936e60 8 src/NvDspCodecs/cal/cal.c .text=_cal_event 4.32 -o2 -ml3
 80936e68 20 src/NvDspCodecs/cal/cal.c .text=_cal_output_done 4.32 -o2 -ml3
 80936e88 4c src/NvDspCodecs/cal/cal.c .text=_cal_input_done 4.32 -o2 -ml3

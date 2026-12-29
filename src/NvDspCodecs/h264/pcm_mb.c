@@ -57,12 +57,12 @@ void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index)
 
 void h264bp_copy_pcm_mb(H264Decoder *decoder)
 {
-    unsigned char *luma = decoder->mb_luma;
-    unsigned char *cb = decoder->mb_cb;
-    unsigned char *cr = decoder->mb_cr;
+    unsigned char *luma = decoder->dst_y;
+    unsigned char *cb = decoder->dst_cb;
+    unsigned char *cr = decoder->dst_cr;
     unsigned char *source = decoder->pcm_samples[decoder->pcm_index];
 
-    h264bp_copy_block(source, luma, 16, 16, 16, decoder->mb_luma_stride);
-    h264bp_copy_block(source + 256, cb, 8, 8, 8, decoder->mb_chroma_stride);
-    h264bp_copy_block(source + 320, cr, 8, 8, 8, decoder->mb_chroma_stride);
+    h264bp_copy_block(source, luma, 16, 16, 16, decoder->batch_luma_stride);
+    h264bp_copy_block(source + 256, cb, 8, 8, 8, decoder->batch_chroma_stride);
+    h264bp_copy_block(source + 320, cr, 8, 8, 8, decoder->batch_chroma_stride);
 }

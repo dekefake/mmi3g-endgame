@@ -130,8 +130,8 @@ int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet
         decoder->luma_rows = decoder->pic_height + luma_pad;
         decoder->chroma_stride = (decoder->pic_width >> 1) + 16;
         decoder->chroma_rows = (decoder->pic_height >> 1) + chroma_pad;
-        decoder->luma_pad = 20 << (1 - frame_mbs_only_flag);
-        decoder->chroma_pad = 8 << (1 - frame_mbs_only_flag);
+        decoder->line_border.luma_pad = 20 << (1 - frame_mbs_only_flag);
+        decoder->line_border.chroma_pad = 8 << (1 - frame_mbs_only_flag);
         decoder->width_in_mbs = sps->width_in_mbs;
         decoder->height_in_mbs = sps->height_in_mbs;
         if (decoder->pic_width > decoder->max_width || decoder->pic_height > decoder->max_height)
