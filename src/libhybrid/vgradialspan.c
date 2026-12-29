@@ -152,21 +152,13 @@ static __inline__ int vgiSame(float ax, float ay, float bx, float by)
     return ax == bx && ay == by;
 }
 
-int vgiRadialSpan(VGIRampState *st, VGIRampCoord *out, int x, int count, int y, const VGIVec *centerArg, const VGIVec *focusArg,
-    const VGIColor16 *ramp, float radiusArg, const float *mArg)
+int vgiRadialSpan(VGIRampState *st, VGIRampCoord *out, int x, int count, int y, const VGIVec *center, const VGIVec *focus,
+    const VGIColor16 *ramp, float radius, const float *m)
 {
     float ax, ay, bx, by, cx, cy;
     float ox, oy, fx, fy;
-    float radius;
-    const VGIVec *focus;
-    register const VGIVec *center __asm__ ("r2");
-    const float *m;
 
-    center = centerArg;
-    focus = focusArg;
-    radius = radiusArg;
-    m = mArg;
-    if (hgLessEqual(radiusArg, 0.0f)) {
+    if (hgLessEqual(radius, 0.0f)) {
         const VGIColor16 *color = ramp;
         int i;
 
@@ -269,7 +261,7 @@ int vgiRadialSpan(VGIRampState *st, VGIRampCoord *out, int x, int count, int y, 
         float sy;
         register float px __asm__ ("fr3");
         register float py __asm__ ("fr2");
-        register float sx __asm__ ("fr14");
+        float sx = 0.0f;
         float e0, e1;
         float u, qc, qb;
         int i;
@@ -326,14 +318,10 @@ int vgiRadialSpan(VGIRampState *st, VGIRampCoord *out, int x, int count, int y, 
         x3 = 2.0f * (rad * fy);
         y1 = -x3;
         c1 = rad * ff;
-        uu = ay * fxy;
-        uu += ax * xx;
-        vu = by * fxy;
-        vu += bx * xx;
-        uv = ax * fxy;
-        uv += ay * yy;
-        vv = bx * fxy;
-        vv += by * yy;
+        uu = ay * fxy + ax * xx;
+        vu = by * fxy + bx * xx;
+        uv = ax * fxy + ay * yy;
+        vv = bx * fxy + by * yy;
         x4 = (ax * nx + ay * fy) * rad;
         u0 = -x4;
         rad *= bx * nx + by * fy;
