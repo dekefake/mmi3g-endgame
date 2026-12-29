@@ -10,21 +10,21 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0807e3b0");
 };
 
-class CPersistenceBase_2 {
+class CPersistencyFileHeader {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08518df0");
+    CPersistencyFileHeader &operator=(const CPersistencyFileHeader &header) __asm__("FUN_08518df0");
 };
 
-class CPersistenceForwarder_2 : public CPersistenceBase_2 {
+class CPersistenceForwarder_2 : public CPersistencyFileHeader {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0851fc54");
+    CPersistencyFileHeader &forward(const CPersistencyFileHeader &header) __asm__("FUN_0851fc54");
 };
 int CPersistenceForwarder::forward(int b, int c, int d)
 {
     return CPersistenceBase::call(b, c, d);
 }
 
-int CPersistenceForwarder_2::forward(int b, int c, int d)
+CPersistencyFileHeader &CPersistenceForwarder_2::forward(const CPersistencyFileHeader &header)
 {
-    return CPersistenceBase_2::call(b, c, d);
+    return CPersistencyFileHeader::operator=(header);
 }

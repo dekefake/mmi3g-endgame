@@ -16,16 +16,16 @@ public:
     CSNCNavPositioningProxy *m_168;
 };
 
-class CMostForwarder_7 {
+class CSimulationProperty {
 public:
-    int invoke(const CMostHandle *) __asm__("FUN_08dfc62c");
+    int getInt32() __asm__("FUN_08dfc62c");
 
     char m_data[4];
 };
 
-class CMostForwarder_6 {
+class CConvertPositionProperty {
 public:
-    int invoke2(const CMostHandle *) __asm__("FUN_08dfbd38");
+    int payload() __asm__("FUN_08dfbd38");
 
     char m_data0[1104];
 };
@@ -33,8 +33,8 @@ public:
 class SData {
 public:
     char m_unused0[16036];
-    CMostForwarder_6 m_16036;
-    CMostForwarder_7 m_17140;
+    CConvertPositionProperty m_16036;
+    CSimulationProperty m_17140;
 };
 
 class CSNCNavPositioningProxy {
@@ -104,13 +104,13 @@ int getNavigationFblock2(int value3, int value, int value2) __asm__("FUN_081c4c3
 
 void CNavDevicePositioningCtrl::setSimulation(const CMostHandle &handle)
 {
-    int result = m_164->m_17140.invoke(&handle);
+    int result = m_164->m_17140.getInt32();
     m_168->searchPosition(handle, result);
 }
 
 void CNavDevicePositioningCtrl::convertPosition(const CMostHandle &handle)
 {
-    int result = m_164->m_16036.invoke2(&handle);
+    int result = m_164->m_16036.payload();
     sendNavHdrObjMsg_2(m_168, &handle, result);
 }
 

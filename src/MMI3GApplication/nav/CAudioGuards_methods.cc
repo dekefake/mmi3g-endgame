@@ -56,9 +56,9 @@ public:
     virtual int vf08();
 };
 
-class SNavState_30 {
+class CManeuverSlotMember696 {
 public:
-    void assign() __asm__("FUN_082e9dd2");
+    void reset() __asm__("FUN_082e9dd2");
 
     char m_data[4];
 };
@@ -78,7 +78,7 @@ public:
     SData9 m_4;
     short m_692;
     char m_unused694[2];
-    SNavState_30 m_696;
+    CManeuverSlotMember696 m_696;
 };
 
 class IManeuverScreen {
@@ -267,7 +267,7 @@ CLaneSetData::CLaneSetData()
 
 int CManeuverSlot::clear4()
 {
-    m_696.assign();
+    m_696.reset();
     m_4.update2();
     m_692 = 0;
     return 692;

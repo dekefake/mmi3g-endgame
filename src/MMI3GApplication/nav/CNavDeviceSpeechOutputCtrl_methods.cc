@@ -28,16 +28,16 @@ public:
     char m_data0[41404];
 };
 
-class CMostMemberDelegate_36 {
+class CSpeakerProperty {
 public:
-    int invoke() __asm__("FUN_08e0765c");
+    int getUint8() __asm__("FUN_08e0765c");
 
     char m_data0[380];
 };
 
-class CMostMemberDelegate_37 {
+class COutputProperty {
 public:
-    int invoke2(const CMostHandle *) __asm__("FUN_08e07940");
+    int getUint8() __asm__("FUN_08e07940");
 
     char m_data[4];
 };
@@ -45,8 +45,8 @@ public:
 class SData {
 public:
     CMostDeviceRegistry m_0;
-    CMostMemberDelegate_36 m_41404;
-    CMostMemberDelegate_37 m_41784;
+    CSpeakerProperty m_41404;
+    COutputProperty m_41784;
 };
 
 class CSNCNavSpeechOutputProxy {
@@ -63,12 +63,12 @@ void CNavDeviceSpeechOutputCtrl::doOnDisconnected()
 
 void CNavDeviceSpeechOutputCtrl::setSpeaker()
 {
-    int result = m_164->m_41404.invoke();
+    int result = m_164->m_41404.getUint8();
     m_168->sendRequest2(result);
 }
 
 void CNavDeviceSpeechOutputCtrl::startOutput(const CMostHandle &handle)
 {
-    int result = m_164->m_41784.invoke2(&handle);
+    int result = m_164->m_41784.getUint8();
     sendNavHdrByteMsg_2(m_168, &handle, result);
 }

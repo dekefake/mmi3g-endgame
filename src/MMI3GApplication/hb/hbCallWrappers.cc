@@ -133,16 +133,16 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08f5f1f8");
 };
 
-class CHbService_13 {
+class CDiagWrapper {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fd84d4");
+    int removeEntry(int b, int c, int d) __asm__("FUN_08fd84d4");
 };
 
 class CHbHandle {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08fd8524");
 private:
-    CHbService_13 *m_impl;
+    CDiagWrapper *m_impl;
 };
 
 class CHbService_14 {
@@ -303,7 +303,7 @@ int CHbWrap_2::call(int unused, int c, int d)
 
 int CHbHandle::invoke(int b, int c, int d)
 {
-    return m_impl->invoke(b, c, d);
+    return m_impl->removeEntry(b, c, d);
 }
 
 int applyCHbService_14(int stream, CHbService_14 *obj, int c, int d)

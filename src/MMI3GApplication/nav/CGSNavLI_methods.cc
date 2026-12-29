@@ -102,9 +102,9 @@ public:
     char m_data0[8];
 };
 
-class CNavInitObj_29 {
+class CGSNavProxyReference {
 public:
-    void reset03() __asm__("FUN_08dbf088");
+    void reset() __asm__("FUN_08dbf088");
 
     char m_data0[4];
 };
@@ -127,7 +127,7 @@ public:
     CGSNavHmiTrigger m_32;
     CNavInitObj_25 m_36;
     CGSNavCurrentLDDataMember44 m_44;
-    CNavInitObj_29 m_52;
+    CGSNavProxyReference m_52;
     CNavInitObj_30 m_56;
 };
 
@@ -269,7 +269,7 @@ CSNavDialoguePositionBase::CSNavDialoguePositionBase()
 
 CGSNavCurrentLDData::CGSNavCurrentLDData()
 {
-    m_52.reset03();
+    m_52.reset();
     m_56.reset04();
 }
 

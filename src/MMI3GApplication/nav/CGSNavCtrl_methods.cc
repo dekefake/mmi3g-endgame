@@ -110,9 +110,9 @@ public:
     char m_data0[4];
 };
 
-class CNavInitObj_29_2 {
+class CGSNavProxyReference {
 public:
-    void reset02() __asm__("FUN_08dbf088");
+    void reset() __asm__("FUN_08dbf088");
 
     char m_data[4];
 };
@@ -130,7 +130,7 @@ public:
     CGSNavAppAccessDataMember48 m_48;
     CNavInitObj_20 m_56;
     CNavInitObj_24 m_64;
-    CNavInitObj_29_2 m_68;
+    CGSNavProxyReference m_68;
 };
 
 class CNavInitObj_30 {
@@ -239,7 +239,7 @@ SData5 &SData5::operator=(const SData5 &other)
 CGSNavAppAccessData::CGSNavAppAccessData()
 {
     m_64.reset0();
-    m_68.reset02();
+    m_68.reset();
 }
 
 CGSNavFileData::CGSNavFileData()

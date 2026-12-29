@@ -10,14 +10,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0870792c");
 };
 
-class CCarBase_2 {
+class CEncoderEvent {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08707966");
+    CEncoderEvent &operator=(const CEncoderEvent &other) __asm__("FUN_08707966");
 };
 
-class CCarForwarder_2 : public CCarBase_2 {
+class CCarForwarder_2 : public CEncoderEvent {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08707990");
+    CEncoderEvent &forward(const CEncoderEvent &other) __asm__("FUN_08707990");
 };
 
 class CCarBase_3 {
@@ -30,143 +30,143 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0887d24c");
 };
 
-class CCarBase_4 {
+class CarClimateStubValueE {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0914458e");
+    CarClimateStubValueE &operator=(const CarClimateStubValueE &other) __asm__("FUN_0914458e");
 };
 
-class CCarForwarder_4 : public CCarBase_4 {
+class CCarForwarder_4 : public CarClimateStubValueE {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091445c0");
+    CarClimateStubValueE &forward(const CarClimateStubValueE &other) __asm__("FUN_091445c0");
 };
 
-class CCarBase_5 {
+class CarClimateStubValueH {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09144654");
+    CarClimateStubValueH &operator=(const CarClimateStubValueH &other) __asm__("FUN_09144654");
 };
 
-class CCarForwarder_5 : public CCarBase_5 {
+class CCarForwarder_5 : public CarClimateStubValueH {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0914467c");
+    CarClimateStubValueH &forward(const CarClimateStubValueH &other) __asm__("FUN_0914467c");
 };
 
-class CCarBase_6 {
+class CarClimateStubValueD {
 public:
-    int call(int b, int c, int d) __asm__("FUN_091446fa");
+    CarClimateStubValueD &operator=(const CarClimateStubValueD &other) __asm__("FUN_091446fa");
 };
 
-class CCarForwarder_6 : public CCarBase_6 {
+class CCarForwarder_6 : public CarClimateStubValueD {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09144720");
+    CarClimateStubValueD &forward(const CarClimateStubValueD &other) __asm__("FUN_09144720");
 };
 
-class CCarBase_7 {
+class CarComfortStubValueJ {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0914b750");
+    CarComfortStubValueJ &operator=(const CarComfortStubValueJ &other) __asm__("FUN_0914b750");
 };
 
-class CCarForwarder_7 : public CCarBase_7 {
+class CCarForwarder_7 : public CarComfortStubValueJ {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0914b774");
+    CarComfortStubValueJ &forward(const CarComfortStubValueJ &other) __asm__("FUN_0914b774");
 };
 
-class CCarBase_8 {
+class CarComfortStubValueK {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0914b7e4");
+    CarComfortStubValueK &operator=(const CarComfortStubValueK &other) __asm__("FUN_0914b7e4");
 };
 
-class CCarForwarder_8 : public CCarBase_8 {
+class CCarForwarder_8 : public CarComfortStubValueK {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0914b800");
+    CarComfortStubValueK &forward(const CarComfortStubValueK &other) __asm__("FUN_0914b800");
 };
 
-class CCarBase_9 {
+class SSPHCarKombiArgument1 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154984");
+    SSPHCarKombiArgument1 &operator=(const SSPHCarKombiArgument1 &other) __asm__("FUN_09154984");
 };
 
-class CCarForwarder_9 : public CCarBase_9 {
+class CCarForwarder_9 : public SSPHCarKombiArgument1 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_091549a8");
+    SSPHCarKombiArgument1 &forward(const SSPHCarKombiArgument1 &other) __asm__("FUN_091549a8");
 };
 
-class CCarBase_12 {
+class CarKombiStubValueE {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154b6c");
+    CarKombiStubValueE &operator=(const CarKombiStubValueE &other) __asm__("FUN_09154b6c");
 };
 
-class CCarForwarder_12 : public CCarBase_12 {
+class CCarForwarder_12 : public CarKombiStubValueE {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09154b9c");
+    CarKombiStubValueE &forward(const CarKombiStubValueE &other) __asm__("FUN_09154b9c");
 };
 
-class CCarBase_13 {
+class CarKombiStubValueF {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154c46");
+    CarKombiStubValueF &operator=(const CarKombiStubValueF &other) __asm__("FUN_09154c46");
 };
 
-class CCarForwarder_13 : public CCarBase_13 {
+class CCarForwarder_13 : public CarKombiStubValueF {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09154c9c");
+    CarKombiStubValueF &forward(const CarKombiStubValueF &other) __asm__("FUN_09154c9c");
 };
 
-class CCarBase_14 {
+class CSPHCarKombiRequestValue {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154d98");
+    CSPHCarKombiRequestValue &operator=(const CSPHCarKombiRequestValue &other) __asm__("FUN_09154d98");
 };
 
-class CCarForwarder_14 : public CCarBase_14 {
+class CCarForwarder_14 : public CSPHCarKombiRequestValue {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09154ddc");
+    CSPHCarKombiRequestValue &forward(const CSPHCarKombiRequestValue &other) __asm__("FUN_09154ddc");
 };
 
-class CCarBase_15 {
+class CarKombiStubValueG {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154e16");
+    CarKombiStubValueG &operator=(const CarKombiStubValueG &other) __asm__("FUN_09154e16");
 };
 
-class CCarForwarder_15 : public CCarBase_15 {
+class CCarForwarder_15 : public CarKombiStubValueG {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09154e40");
+    CarKombiStubValueG &forward(const CarKombiStubValueG &other) __asm__("FUN_09154e40");
 };
 
-class CCarBase_16 {
+class CarKombiStubValueJ {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09154fea");
+    CarKombiStubValueJ &operator=(const CarKombiStubValueJ &other) __asm__("FUN_09154fea");
 };
 
-class CCarForwarder_16 : public CCarBase_16 {
+class CCarForwarder_16 : public CarKombiStubValueJ {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09155030");
+    CarKombiStubValueJ &forward(const CarKombiStubValueJ &other) __asm__("FUN_09155030");
 };
 
-class CCarBase_17 {
+class CarLightStubValueA {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09159d40");
+    CarLightStubValueA &operator=(const CarLightStubValueA &other) __asm__("FUN_09159d40");
 };
 
-class CCarForwarder_17 : public CCarBase_17 {
+class CCarForwarder_17 : public CarLightStubValueA {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09159d6c");
+    CarLightStubValueA &forward(const CarLightStubValueA &other) __asm__("FUN_09159d6c");
 };
 
-class CCarBase_18 {
+class CarLightStubValueB {
 public:
-    int call(int b, int c, int d) __asm__("FUN_09159dfc");
+    CarLightStubValueB &operator=(const CarLightStubValueB &other) __asm__("FUN_09159dfc");
 };
 
-class CCarForwarder_18 : public CCarBase_18 {
+class CCarForwarder_18 : public CarLightStubValueB {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_09159e30");
+    CarLightStubValueB &forward(const CarLightStubValueB &other) __asm__("FUN_09159e30");
 };
 int CCarForwarder::forward(int b, int c, int d)
 {
     return CCarBase::call(b, c, d);
 }
 
-int CCarForwarder_2::forward(int b, int c, int d)
+CEncoderEvent &CCarForwarder_2::forward(const CEncoderEvent &other)
 {
-    return CCarBase_2::call(b, c, d);
+    return CEncoderEvent::operator=(other);
 }
 
 int CCarForwarder_3::forward(int b, int c, int d)
@@ -174,67 +174,67 @@ int CCarForwarder_3::forward(int b, int c, int d)
     return CCarBase_3::call(b, c, d);
 }
 
-int CCarForwarder_4::forward(int b, int c, int d)
+CarClimateStubValueE &CCarForwarder_4::forward(const CarClimateStubValueE &other)
 {
-    return CCarBase_4::call(b, c, d);
+    return CarClimateStubValueE::operator=(other);
 }
 
-int CCarForwarder_5::forward(int b, int c, int d)
+CarClimateStubValueH &CCarForwarder_5::forward(const CarClimateStubValueH &other)
 {
-    return CCarBase_5::call(b, c, d);
+    return CarClimateStubValueH::operator=(other);
 }
 
-int CCarForwarder_6::forward(int b, int c, int d)
+CarClimateStubValueD &CCarForwarder_6::forward(const CarClimateStubValueD &other)
 {
-    return CCarBase_6::call(b, c, d);
+    return CarClimateStubValueD::operator=(other);
 }
 
-int CCarForwarder_7::forward(int b, int c, int d)
+CarComfortStubValueJ &CCarForwarder_7::forward(const CarComfortStubValueJ &other)
 {
-    return CCarBase_7::call(b, c, d);
+    return CarComfortStubValueJ::operator=(other);
 }
 
-int CCarForwarder_8::forward(int b, int c, int d)
+CarComfortStubValueK &CCarForwarder_8::forward(const CarComfortStubValueK &other)
 {
-    return CCarBase_8::call(b, c, d);
+    return CarComfortStubValueK::operator=(other);
 }
 
-int CCarForwarder_9::forward(int b, int c, int d)
+SSPHCarKombiArgument1 &CCarForwarder_9::forward(const SSPHCarKombiArgument1 &other)
 {
-    return CCarBase_9::call(b, c, d);
+    return SSPHCarKombiArgument1::operator=(other);
 }
 
-int CCarForwarder_12::forward(int b, int c, int d)
+CarKombiStubValueE &CCarForwarder_12::forward(const CarKombiStubValueE &other)
 {
-    return CCarBase_12::call(b, c, d);
+    return CarKombiStubValueE::operator=(other);
 }
 
-int CCarForwarder_13::forward(int b, int c, int d)
+CarKombiStubValueF &CCarForwarder_13::forward(const CarKombiStubValueF &other)
 {
-    return CCarBase_13::call(b, c, d);
+    return CarKombiStubValueF::operator=(other);
 }
 
-int CCarForwarder_14::forward(int b, int c, int d)
+CSPHCarKombiRequestValue &CCarForwarder_14::forward(const CSPHCarKombiRequestValue &other)
 {
-    return CCarBase_14::call(b, c, d);
+    return CSPHCarKombiRequestValue::operator=(other);
 }
 
-int CCarForwarder_15::forward(int b, int c, int d)
+CarKombiStubValueG &CCarForwarder_15::forward(const CarKombiStubValueG &other)
 {
-    return CCarBase_15::call(b, c, d);
+    return CarKombiStubValueG::operator=(other);
 }
 
-int CCarForwarder_16::forward(int b, int c, int d)
+CarKombiStubValueJ &CCarForwarder_16::forward(const CarKombiStubValueJ &other)
 {
-    return CCarBase_16::call(b, c, d);
+    return CarKombiStubValueJ::operator=(other);
 }
 
-int CCarForwarder_17::forward(int b, int c, int d)
+CarLightStubValueA &CCarForwarder_17::forward(const CarLightStubValueA &other)
 {
-    return CCarBase_17::call(b, c, d);
+    return CarLightStubValueA::operator=(other);
 }
 
-int CCarForwarder_18::forward(int b, int c, int d)
+CarLightStubValueB &CCarForwarder_18::forward(const CarLightStubValueB &other)
 {
-    return CCarBase_18::call(b, c, d);
+    return CarLightStubValueB::operator=(other);
 }

@@ -101,12 +101,12 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_0872bae4");
 };
 
-class CMostService_2 {
+class CHBLogDevBase {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08c6f5f0");
+    int sendNotificationToAll(int b) __asm__("FUN_08c6f5f0");
 };
 
-class CMostWrap_3 : public CMostService_2 {
+class CMostWrap_3 : public CHBLogDevBase {
 public:
     int call(int unused, int c, int d) __asm__("FUN_08c6f78c");
 };
@@ -303,7 +303,7 @@ int CMostWrap_2::call(int unused, int c, int d)
 
 int CMostWrap_3::call(int unused, int c, int d)
 {
-    return CMostService_2::invoke(0, c, d);
+    return CHBLogDevBase::sendNotificationToAll(0);
 }
 
 void CMostDispatch_2::dispatch(int b, int c, int d)

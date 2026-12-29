@@ -15,16 +15,16 @@ public:
     char m_data0[4];
 };
 
-class CNavNosibForwarder_33 {
+class CDlgPoiDataBaseMember16 {
 public:
-    void forward() __asm__("FUN_08dc1f18");
+    void noop() __asm__("FUN_08dc1f18");
 
     char m_data0[8];
 };
 
-class CNavNosibForwarder_21 {
+class CSNavDialogueCurrentLDBase {
 public:
-    void forward2() __asm__("FUN_08db88e0");
+    void noop() __asm__("FUN_08db88e0");
 
     char m_data0[8];
 };
@@ -35,8 +35,8 @@ public:
     void forward3() __asm__("FUN_08db88a8");
 
     char m_unused0[8];
-    CNavNosibForwarder_21 m_8;
-    CNavNosibForwarder_33 m_16;
+    CSNavDialogueCurrentLDBase m_8;
+    CDlgPoiDataBaseMember16 m_16;
     SNavStringHolder7 m_24;
     CGSNavFileData m_28;
 };
@@ -45,7 +45,7 @@ CDlgPoiDataBase::~CDlgPoiDataBase()
 {
     m_28.reset0();
     m_24.reset02();
-    m_16.forward();
-    m_8.forward2();
+    m_16.noop();
+    m_8.noop();
     forward3();
 }

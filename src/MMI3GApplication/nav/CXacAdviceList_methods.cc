@@ -15,9 +15,9 @@ public:
     char m_data0[8];
 };
 
-class SNavState_11 {
+class CManeuverRouteMember228 {
 public:
-    void assign() __asm__("FUN_08286814");
+    void reset() __asm__("FUN_08286814");
 
     char m_data0[2];
 };
@@ -32,7 +32,7 @@ public:
     CManeuverJob m_12;
     CTwid m_212;
     CTwid m_220;
-    SNavState_11 m_228;
+    CManeuverRouteMember228 m_228;
     short m_230;
     short m_232;
     char m_unused234[2];
@@ -81,7 +81,7 @@ int countLanes(SData *lanes, int value)
 CManeuverRoute::CManeuverRoute()
     : m_0(0), m_4(0), m_8(0)
 {
-    m_228.assign();
+    m_228.reset();
     m_230 = 0;
     m_232 = -1;
     m_236 = 0;

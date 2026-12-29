@@ -48,9 +48,9 @@ public:
     SData3 m_40;
 };
 
-class SNavRecord_6 {
+class CRouteStartMember40 {
 public:
-    int reset02() __asm__("FUN_082282ac");
+    int reset() __asm__("FUN_082282ac");
 
     char m_data0[12];
 };
@@ -66,11 +66,11 @@ class CRouteStart {
 public:
     void clear() __asm__("FUN_0822b638");
 
-    SNavRecord_6 m_0;
+    CRouteStartMember40 m_0;
     CManeuverPoint m_12;
     CManeuverPoint m_24;
     int m_36;
-    SNavRecord_6 m_40;
+    CRouteStartMember40 m_40;
 };
 
 class CWay {
@@ -87,9 +87,9 @@ public:
     CRouteStart m_128;
 };
 
-class CNavForwarder_8 {
+class CHRIWayMember128 {
 public:
-    int invoke() __asm__("FUN_082283cc");
+    int reset() __asm__("FUN_082283cc");
 
     char m_data[4];
 };
@@ -101,7 +101,7 @@ public:
     char m_unused0[20];
     char m_20[16];
     char m_unused36[92];
-    CNavForwarder_8 m_128;
+    CHRIWayMember128 m_128;
 };
 
 class CNavCoordinate {
@@ -189,16 +189,16 @@ void CWay::setLength(int length, int direction)
 void CHRIWay::setDestinationInfo(const SGrmDestinationInfo &info)
 {
     memcpy(m_20, &info, 16);
-    m_128.invoke();
+    m_128.reset();
 }
 
 void CRouteStart::clear()
 {
-    m_0.reset02();
+    m_0.reset();
     m_12.clear2();
     m_24.clear2();
     m_36 = 0;
-    m_40.reset02();
+    m_40.reset();
 }
 
 CRouteSection::CRouteSection()

@@ -15,30 +15,30 @@ public:
     char m_data0[4];
 };
 
-class CNavNosibForwarder_20 {
+class CDlgPoiDataBase {
 public:
-    void forward() __asm__("FUN_08db88a8");
+    void forward3() __asm__("FUN_08db88a8");
 
     char m_data0[8];
 };
 
-class CNavNosibForwarder_29 {
+class CDlgAppDataBaseMember48 {
 public:
-    void forward2() __asm__("FUN_08dbf070");
+    void noop() __asm__("FUN_08dbf070");
 
     char m_data0[8];
 };
 
-class CNavNosibForwarder_28 {
+class CDlgAppDataBaseMember40 {
 public:
-    void forward3() __asm__("FUN_08dbf038");
+    void noop() __asm__("FUN_08dbf038");
 
     char m_data0[8];
 };
 
-class CNavNosibForwarder_21 {
+class CSNavDialogueCurrentLDBase {
 public:
-    void forward4() __asm__("FUN_08db88e0");
+    void noop() __asm__("FUN_08db88e0");
 
     char m_data0[8];
 };
@@ -50,9 +50,9 @@ public:
     char m_data0[8];
 };
 
-class CNavNosibForwarder_10 {
+class CSNavDialoguePositionBase {
 public:
-    void forward6() __asm__("FUN_08db8678");
+    void forward7() __asm__("FUN_08db8678");
 
     char m_data0[8];
 };
@@ -71,12 +71,12 @@ public:
 
     char m_unused0[8];
     CNavNosibForwarder_25 m_8;
-    CNavNosibForwarder_10 m_16;
+    CSNavDialoguePositionBase m_16;
     CNavNosibForwarder_27 m_24;
-    CNavNosibForwarder_21 m_32;
-    CNavNosibForwarder_28 m_40;
-    CNavNosibForwarder_29 m_48;
-    CNavNosibForwarder_20 m_56;
+    CSNavDialogueCurrentLDBase m_32;
+    CDlgAppDataBaseMember40 m_40;
+    CDlgAppDataBaseMember48 m_48;
+    CDlgPoiDataBase m_56;
     SNavStringHolder7 m_64;
     CGSNavAppAccessData m_68;
 };
@@ -95,7 +95,7 @@ public:
 
     char m_unused0[8];
     CGSNavFileData m_8;
-    CNavNosibForwarder_20 m_12;
+    CDlgPoiDataBase m_12;
     SNavStringHolder7 m_20;
 };
 
@@ -103,12 +103,12 @@ CDlgAppDataBase::~CDlgAppDataBase()
 {
     m_68.reset0();
     m_64.reset02();
-    m_56.forward();
-    m_48.forward2();
-    m_40.forward3();
-    m_32.forward4();
+    m_56.forward3();
+    m_48.noop();
+    m_40.noop();
+    m_32.noop();
     m_24.forward5();
-    m_16.forward6();
+    m_16.forward7();
     m_8.forward7();
     forward8();
 }
@@ -116,7 +116,7 @@ CDlgAppDataBase::~CDlgAppDataBase()
 CDlgDbidDataBase::~CDlgDbidDataBase()
 {
     m_20.reset02();
-    m_12.forward();
+    m_12.forward3();
     m_8.reset03();
     forward9();
 }

@@ -14,12 +14,12 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0804d400");
 };
 
-class CSwdlBase_2 {
+class CSGBluetoothText {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0806d7e8");
+    int equals(int b) __asm__("FUN_0806d7e8");
 };
 
-class CSwdlForwarder : public CSwdlBase_2 {
+class CSwdlForwarder : public CSGBluetoothText {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08609cf4");
 };
@@ -79,22 +79,18 @@ public:
     int forward(const CSwdlString &a, const CSwdlString &b) __asm__("FUN_086ec6d4");
 };
 
-class CSwdlBase_7 {
+class CHBDate {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08c7cb88");
+    int isValid() __asm__("FUN_08c7cb88");
+    int isState() __asm__("FUN_08c7cbf4");
 };
 
-class CSwdlForwarder_9 : public CSwdlBase_7 {
+class CSwdlForwarder_9 : public CHBDate {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08c7cc54");
 };
 
-class CSwdlBase_8 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08c7cbf4");
-};
-
-class CSwdlForwarder_10 : public CSwdlBase_8 {
+class CSwdlForwarder_10 : public CHBDate {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08c7cc68");
 };
@@ -106,7 +102,7 @@ int CSwdlMessage::forward(int b, int c, int d)
 
 int CSwdlForwarder::forward(int b, int c, int d)
 {
-    return CSwdlBase_2::call(b, c, d);
+    return CSGBluetoothText::equals(b);
 }
 
 int CSwdlForwarder_2::forward(int b, int c, int d)
@@ -146,10 +142,10 @@ int CSwdlForwarder_8::forward(const CSwdlString &a, const CSwdlString &b)
 
 int CSwdlForwarder_9::forward(int b, int c, int d)
 {
-    return CSwdlBase_7::call(b, c, d);
+    return CHBDate::isValid();
 }
 
 int CSwdlForwarder_10::forward(int b, int c, int d)
 {
-    return CSwdlBase_8::call(b, c, d);
+    return CHBDate::isState();
 }

@@ -1,15 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CLwtService_2 {
+class CLwtColumnsFiller {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f0ec78");
+    int fill(int b) __asm__("FUN_08f0ec78");
 };
 
 class CLwtHandle {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08f0ee04");
 private:
-    CLwtService_2 *m_impl;
+    CLwtColumnsFiller *m_impl;
 };
 
 class CLwtService_4 {
@@ -24,7 +24,7 @@ public:
 
 int CLwtHandle::invoke(int b, int c, int d)
 {
-    return m_impl->invoke(b, c, d);
+    return m_impl->fill(b);
 }
 
 int CLwtWrap2::call(int b, int unused, int d)

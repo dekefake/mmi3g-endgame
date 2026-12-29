@@ -46,44 +46,44 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_081cbedc");
 };
 
-class CNavBase_6 {
+class CNavParam20 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081cfc14");
+    CNavParam20 &operator=(const CNavParam20 &other) __asm__("FUN_081cfc14");
 };
 
-class CNavForwarder_6 : public CNavBase_6 {
+class CNavForwarder_6 : public CNavParam20 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081cfc34");
+    CNavParam20 &forward(const CNavParam20 &other) __asm__("FUN_081cfc34");
 };
 
-class CNavBase_7 {
+class SRouteSummaryTimeData {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081cfd64");
+    SRouteSummaryTimeData &operator=(const SRouteSummaryTimeData &other) __asm__("FUN_081cfd64");
 };
 
-class CNavForwarder_7 : public CNavBase_7 {
+class CNavForwarder_7 : public SRouteSummaryTimeData {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081cfd90");
+    SRouteSummaryTimeData &forward(const SRouteSummaryTimeData &other) __asm__("FUN_081cfd90");
 };
 
-class CNavBase_8 {
+class SRouteSummary {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081cfdd0");
+    SRouteSummary &operator=(const SRouteSummary &other) __asm__("FUN_081cfdd0");
 };
 
-class CNavForwarder_8 : public CNavBase_8 {
+class CNavForwarder_8 : public SRouteSummary {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081cfe04");
+    SRouteSummary &forward(const SRouteSummary &other) __asm__("FUN_081cfe04");
 };
 
-class CNavBase_9 {
+class CNavRouteValue {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081d2a8a");
+    CNavRouteValue &operator=(const CNavRouteValue &other) __asm__("FUN_081d2a8a");
 };
 
-class CNavForwarder_9 : public CNavBase_9 {
+class CNavForwarder_9 : public CNavRouteValue {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081d2ab8");
+    CNavRouteValue &forward(const CNavRouteValue &other) __asm__("FUN_081d2ab8");
 };
 
 class CNavBase_10 {
@@ -96,44 +96,44 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_081d5a2c");
 };
 
-class CNavBase_11 {
+class CTrackpointGuidance {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de532");
+    CTrackpointGuidance &operator=(const CTrackpointGuidance &other) __asm__("FUN_081de532");
 };
 
-class CNavForwarder_11 : public CNavBase_11 {
+class CNavForwarder_11 : public CTrackpointGuidance {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de554");
+    CTrackpointGuidance &forward(const CTrackpointGuidance &other) __asm__("FUN_081de554");
 };
 
-class CNavBase_12 {
+class CDistanceToGo {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de58a");
+    CDistanceToGo &operator=(const CDistanceToGo &other) __asm__("FUN_081de58a");
 };
 
-class CNavForwarder_12 : public CNavBase_12 {
+class CNavForwarder_12 : public CDistanceToGo {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de5a8");
+    CDistanceToGo &forward(const CDistanceToGo &other) __asm__("FUN_081de5a8");
 };
 
-class CNavBase_13 {
+class CTimedLength {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de5e4");
+    CTimedLength &operator=(const CTimedLength &other) __asm__("FUN_081de5e4");
 };
 
-class CNavForwarder_13 : public CNavBase_13 {
+class CNavForwarder_13 : public CTimedLength {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de608");
+    CTimedLength &forward(const CTimedLength &other) __asm__("FUN_081de608");
 };
 
-class CNavBase_14 {
+class CRouteCounters {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de642");
+    CRouteCounters &operator=(const CRouteCounters &other) __asm__("FUN_081de642");
 };
 
-class CNavForwarder_14 : public CNavBase_14 {
+class CNavForwarder_14 : public CRouteCounters {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de668");
+    CRouteCounters &forward(const CRouteCounters &other) __asm__("FUN_081de668");
 };
 
 class SNavProxyEntry {
@@ -146,24 +146,24 @@ public:
     SNavProxyEntry &forward(const SNavProxyEntry &other) __asm__("FUN_081de6cc");
 };
 
-class CNavBase_16 {
+class CWaypointDirection {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de704");
+    CWaypointDirection &operator=(const CWaypointDirection &other) __asm__("FUN_081de704");
 };
 
-class CNavForwarder_16 : public CNavBase_16 {
+class CNavForwarder_16 : public CWaypointDirection {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de724");
+    CWaypointDirection &forward(const CWaypointDirection &other) __asm__("FUN_081de724");
 };
 
-class CNavBase_17 {
+class CWaypointDistanceTime {
 public:
-    int call(int b, int c, int d) __asm__("FUN_081de844");
+    CWaypointDistanceTime &operator=(const CWaypointDistanceTime &other) __asm__("FUN_081de844");
 };
 
-class CNavForwarder_17 : public CNavBase_17 {
+class CNavForwarder_17 : public CWaypointDistanceTime {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_081de884");
+    CWaypointDistanceTime &forward(const CWaypointDistanceTime &other) __asm__("FUN_081de884");
 };
 
 class CNavBase_18 {
@@ -486,14 +486,14 @@ public:
     int forward() __asm__("FUN_082d1830");
 };
 
-class CNavBase_54 {
+class CRGLaneSignDataElementMember8 {
 public:
-    int call(int b, int c, int d) __asm__("FUN_082d1844");
+    int get12() const __asm__("FUN_082d1844");
 };
 
-class CNavForwarder_54 : public CNavBase_54 {
+class CNavForwarder_54 : public CRGLaneSignDataElementMember8 {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_082d1854");
+    int forward() __asm__("FUN_082d1854");
 };
 
 class CNavBase_55 {
@@ -569,6 +569,7 @@ public:
 class CGNavDevMachine {
 public:
     int onConnected(int b, int c, int d) __asm__("FUN_08d84a5c");
+    int processEvent(int b) __asm__("FUN_08d84a14");
 };
 
 class CGNavDevRGSM : public CGNavDevMachine {
@@ -606,12 +607,7 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d985d8");
 };
 
-class CNavBase_63 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08d84a14");
-};
-
-class CGNavDevCommandQueueSM : public CNavBase_63 {
+class CGNavDevCommandQueueSM : public CGNavDevMachine {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08d9fd28");
 };
@@ -641,122 +637,122 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08dbbeb4");
 };
 
-class CNavBase_64 {
+class CNavWayPointFilter {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e30dcc");
+    int readFromStream(int b) __asm__("FUN_08e30dcc");
 };
 
-class CWaypointFilter : public CNavBase_64 {
+class CWaypointFilter : public CNavWayPointFilter {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e30e98");
 };
 
-class CNavBase_65 {
+class CNavTrackpoint {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e313d4");
+    int readFromStream(int b) __asm__("FUN_08e313d4");
 };
 
-class CNavValue8e310a8 : public CNavBase_65 {
+class CNavValue8e310a8 : public CNavTrackpoint {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e31470");
 };
 
-class CNavBase_66 {
+class CNavSpeakerList {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e32f50");
+    int readFromStream(int b) __asm__("FUN_08e32f50");
 };
 
-class CNavSpeakerListRingSp : public CNavBase_66 {
+class CNavSpeakerListRingSp : public CNavSpeakerList {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e330f4");
 };
 
-class CNavBase_67 {
+class CNavSignPostList {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e33b7c");
+    int readFromStream(int b) __asm__("FUN_08e33b7c");
 };
 
-class CNavSignpost : public CNavBase_67 {
+class CNavSignpost : public CNavSignPostList {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e33c94");
 };
 
-class CNavBase_68 {
+class CNavRISegmentDescriptionList {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e377fc");
+    int readFromStream(int b) __asm__("FUN_08e377fc");
 };
 
-class CNavSectionInfos : public CNavBase_68 {
+class CNavSectionInfos : public CNavRISegmentDescriptionList {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e378e0");
 };
 
-class CNavBase_69 {
+class CNavRoadSegment {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e37b1c");
+    int readFromStream(int b) __asm__("FUN_08e37b1c");
 };
 
-class CNavSegmentDescription : public CNavBase_69 {
+class CNavSegmentDescription : public CNavRoadSegment {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e37b84");
 };
 
-class CNavBase_70 {
+class CNavMapRouteDisplayInfo {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e39320");
+    int readFromStream(int b) __asm__("FUN_08e39320");
 };
 
-class CNavRouteDisplayInfo : public CNavBase_70 {
+class CNavRouteDisplayInfo : public CNavMapRouteDisplayInfo {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e39350");
 };
 
-class CNavBase_71 {
+class CNavLocationCriteria {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e3b3a4");
+    int parseSelection(int b) __asm__("FUN_08e3b3a4");
 };
 
-class CNavLISelectionOptionVector : public CNavBase_71 {
+class CNavLISelectionOptionVector : public CNavLocationCriteria {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e3b49c");
 };
 
-class CNavBase_72 {
+class CLISelectionCriterion {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e3b6d4");
+    int readFromStream(int b) __asm__("FUN_08e3b6d4");
 };
 
-class CNavLISelectionOption : public CNavBase_72 {
+class CNavLISelectionOption : public CLISelectionCriterion {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e3b758");
 };
 
-class CNavBase_73 {
+class CNavLanguageList {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e3bdfc");
+    int readFromStream(int b) __asm__("FUN_08e3bdfc");
 };
 
-class CNavSpeechLanguages : public CNavBase_73 {
+class CNavSpeechLanguages : public CNavLanguageList {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e3bf04");
 };
 
-class CNavBase_74 {
+class CNavLanguageCode {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e3c078");
+    int readFromStream(int b) __asm__("FUN_08e3c078");
 };
 
-class CNavSpeechLanguage : public CNavBase_74 {
+class CNavSpeechLanguage : public CNavLanguageCode {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e3c11c");
 };
 
-class CNavBase_75 {
+class CNavDeviationLength {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e3de64");
+    int readFromStream(int b) __asm__("FUN_08e3de64");
 };
 
-class CNavDeviationRequest : public CNavBase_75 {
+class CNavDeviationRequest : public CNavDeviationLength {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e3df0c");
 };
@@ -781,47 +777,47 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e3ea14");
 };
 
-class CNavBase_78 {
+class CNavRingDispatcher {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08e478bc");
+    int dispatch() __asm__("FUN_08e478bc");
 };
 
-class X08e46d84 : public CNavBase_78 {
+class X08e46d84 : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e46c70");
 };
 
-class X08e47e24 : public CNavBase_78 {
+class X08e47e24 : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e47d10");
 };
 
-class X08e4831c : public CNavBase_78 {
+class X08e4831c : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e48208");
 };
 
-class X08e48814 : public CNavBase_78 {
+class X08e48814 : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e48700");
 };
 
-class X08e48d0c : public CNavBase_78 {
+class X08e48d0c : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e48bf8");
 };
 
-class X08e49204 : public CNavBase_78 {
+class X08e49204 : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e490f0");
 };
 
-class X08e496fc : public CNavBase_78 {
+class X08e496fc : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e495e8");
 };
 
-class X08e49bf4 : public CNavBase_78 {
+class X08e49bf4 : public CNavRingDispatcher {
 public:
     int forward(int b, int c, int d) __asm__("FUN_08e49ae0");
 };
@@ -1283,24 +1279,24 @@ int CNavForwarder_4::forward(int b, int c, int d)
     return CNavBase_4::call(b, c, d);
 }
 
-int CNavForwarder_6::forward(int b, int c, int d)
+CNavParam20 &CNavForwarder_6::forward(const CNavParam20 &other)
 {
-    return CNavBase_6::call(b, c, d);
+    return CNavParam20::operator=(other);
 }
 
-int CNavForwarder_7::forward(int b, int c, int d)
+SRouteSummaryTimeData &CNavForwarder_7::forward(const SRouteSummaryTimeData &other)
 {
-    return CNavBase_7::call(b, c, d);
+    return SRouteSummaryTimeData::operator=(other);
 }
 
-int CNavForwarder_8::forward(int b, int c, int d)
+SRouteSummary &CNavForwarder_8::forward(const SRouteSummary &other)
 {
-    return CNavBase_8::call(b, c, d);
+    return SRouteSummary::operator=(other);
 }
 
-int CNavForwarder_9::forward(int b, int c, int d)
+CNavRouteValue &CNavForwarder_9::forward(const CNavRouteValue &other)
 {
-    return CNavBase_9::call(b, c, d);
+    return CNavRouteValue::operator=(other);
 }
 
 int CNavForwarder_10::forward(int b, int c, int d)
@@ -1308,24 +1304,24 @@ int CNavForwarder_10::forward(int b, int c, int d)
     return CNavBase_10::call(b, c, d);
 }
 
-int CNavForwarder_11::forward(int b, int c, int d)
+CTrackpointGuidance &CNavForwarder_11::forward(const CTrackpointGuidance &other)
 {
-    return CNavBase_11::call(b, c, d);
+    return CTrackpointGuidance::operator=(other);
 }
 
-int CNavForwarder_12::forward(int b, int c, int d)
+CDistanceToGo &CNavForwarder_12::forward(const CDistanceToGo &other)
 {
-    return CNavBase_12::call(b, c, d);
+    return CDistanceToGo::operator=(other);
 }
 
-int CNavForwarder_13::forward(int b, int c, int d)
+CTimedLength &CNavForwarder_13::forward(const CTimedLength &other)
 {
-    return CNavBase_13::call(b, c, d);
+    return CTimedLength::operator=(other);
 }
 
-int CNavForwarder_14::forward(int b, int c, int d)
+CRouteCounters &CNavForwarder_14::forward(const CRouteCounters &other)
 {
-    return CNavBase_14::call(b, c, d);
+    return CRouteCounters::operator=(other);
 }
 
 SNavProxyEntry &CNavForwarder_15::forward(const SNavProxyEntry &other)
@@ -1333,14 +1329,14 @@ SNavProxyEntry &CNavForwarder_15::forward(const SNavProxyEntry &other)
     return assignWaypoint(other);
 }
 
-int CNavForwarder_16::forward(int b, int c, int d)
+CWaypointDirection &CNavForwarder_16::forward(const CWaypointDirection &other)
 {
-    return CNavBase_16::call(b, c, d);
+    return CWaypointDirection::operator=(other);
 }
 
-int CNavForwarder_17::forward(int b, int c, int d)
+CWaypointDistanceTime &CNavForwarder_17::forward(const CWaypointDistanceTime &other)
 {
-    return CNavBase_17::call(b, c, d);
+    return CWaypointDistanceTime::operator=(other);
 }
 
 int CNavForwarder_18::forward(int b, int c, int d)
@@ -1503,9 +1499,9 @@ int CNavForwarder_53::forward()
     return get796();
 }
 
-int CNavForwarder_54::forward(int b, int c, int d)
+int CNavForwarder_54::forward()
 {
-    return CNavBase_54::call(b, c, d);
+    return get12();
 }
 
 int CNavForwarder_55::forward(int b, int c, int d)
@@ -1580,7 +1576,7 @@ int CGNavDevLISM::forward(int b, int c, int d)
 
 int CGNavDevCommandQueueSM::forward(int b, int c, int d)
 {
-    return CNavBase_63::call(b, c, d);
+    return CGNavDevMachine::processEvent(b);
 }
 
 int CNavForwarder_63::forward(int b, int c, int d)
@@ -1605,62 +1601,62 @@ int CNavForwarder_66::forward(int b, int c, int d)
 
 int CWaypointFilter::forward(int b, int c, int d)
 {
-    return CNavBase_64::call(b, c, d);
+    return CNavWayPointFilter::readFromStream(b);
 }
 
 int CNavValue8e310a8::forward(int b, int c, int d)
 {
-    return CNavBase_65::call(b, c, d);
+    return CNavTrackpoint::readFromStream(b);
 }
 
 int CNavSpeakerListRingSp::forward(int b, int c, int d)
 {
-    return CNavBase_66::call(b, c, d);
+    return CNavSpeakerList::readFromStream(b);
 }
 
 int CNavSignpost::forward(int b, int c, int d)
 {
-    return CNavBase_67::call(b, c, d);
+    return CNavSignPostList::readFromStream(b);
 }
 
 int CNavSectionInfos::forward(int b, int c, int d)
 {
-    return CNavBase_68::call(b, c, d);
+    return CNavRISegmentDescriptionList::readFromStream(b);
 }
 
 int CNavSegmentDescription::forward(int b, int c, int d)
 {
-    return CNavBase_69::call(b, c, d);
+    return CNavRoadSegment::readFromStream(b);
 }
 
 int CNavRouteDisplayInfo::forward(int b, int c, int d)
 {
-    return CNavBase_70::call(b, c, d);
+    return CNavMapRouteDisplayInfo::readFromStream(b);
 }
 
 int CNavLISelectionOptionVector::forward(int b, int c, int d)
 {
-    return CNavBase_71::call(b, c, d);
+    return CNavLocationCriteria::parseSelection(b);
 }
 
 int CNavLISelectionOption::forward(int b, int c, int d)
 {
-    return CNavBase_72::call(b, c, d);
+    return CLISelectionCriterion::readFromStream(b);
 }
 
 int CNavSpeechLanguages::forward(int b, int c, int d)
 {
-    return CNavBase_73::call(b, c, d);
+    return CNavLanguageList::readFromStream(b);
 }
 
 int CNavSpeechLanguage::forward(int b, int c, int d)
 {
-    return CNavBase_74::call(b, c, d);
+    return CNavLanguageCode::readFromStream(b);
 }
 
 int CNavDeviationRequest::forward(int b, int c, int d)
 {
-    return CNavBase_75::call(b, c, d);
+    return CNavDeviationLength::readFromStream(b);
 }
 
 int CNavForwarder_67::forward(CHBInputStream &stream)
@@ -1675,42 +1671,42 @@ int CNavDateTime::forward(int b, int c, int d)
 
 int X08e46d84::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e47e24::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e4831c::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e48814::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e48d0c::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e49204::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e496fc::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int X08e49bf4::forward(int b, int c, int d)
 {
-    return CNavBase_78::call(b, c, d);
+    return CNavRingDispatcher::dispatch();
 }
 
 int CNavForwarder_69::forward(int b, int c, int d)

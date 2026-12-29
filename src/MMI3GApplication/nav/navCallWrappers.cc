@@ -61,12 +61,12 @@ public:
 
 extern CNavService_4 g_CNavService_4 __asm__("d_09ac44a0");
 int forwardCNavService_4(void *unused, int b, int c, int d) __asm__("FUN_081fcc50");
-class CNavService_5 {
+class CHRIDirectoryNode {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08218c60");
+    int clearNodes(int b) __asm__("FUN_08218c60");
 };
 
-class CNavWrap : public CNavService_5 {
+class CNavWrap : public CHRIDirectoryNode {
 public:
     int call(int unused, int c, int d) __asm__("FUN_081fd6f4");
 };
@@ -415,12 +415,12 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08ecccdc");
 };
 
-class CNavService_108 {
+class CRoute {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ecccf4");
+    int seek(int b) __asm__("FUN_08ecccf4");
 };
 
-class CNavWrap_12 : public CNavService_108 {
+class CNavWrap_12 : public CRoute {
 public:
     int call(int unused, int c, int d) __asm__("FUN_08eccd10");
 };
@@ -485,12 +485,12 @@ public:
     void dispatch(int b, int c, int d) __asm__("FUN_08ee9cc4");
 };
 
-class CNavService_114 {
+class CSensorPhalanx {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_09377cb0");
+    int encodeCalibration(int b, int c) __asm__("FUN_09377cb0");
 };
 
-class CNavWrap2_3 : public CNavService_114 {
+class CNavWrap2_3 : public CSensorPhalanx {
 public:
     int call(int b, int unused, int d) __asm__("FUN_08eef3b0");
 };
@@ -528,7 +528,7 @@ int forwardCNavService_4(void *unused, int b, int c, int d)
 
 int CNavWrap::call(int unused, int c, int d)
 {
-    return CNavService_5::invoke(8, c, d);
+    return CHRIDirectoryNode::clearNodes(8);
 }
 
 int wrapNav(int unused, int b, int c, int d)
@@ -848,7 +848,7 @@ int CNavWrap_11::call(int unused, int c, int d)
 
 int CNavWrap_12::call(int unused, int c, int d)
 {
-    return CNavService_108::invoke(-1, c, d);
+    return CRoute::seek(-1);
 }
 
 int CNavWrap2_2::call(int b, int unused, int d)
@@ -903,7 +903,7 @@ void CNavDispatch_12::dispatch(int b, int c, int d)
 
 int CNavWrap2_3::call(int b, int unused, int d)
 {
-    return CNavService_114::invoke(b, 0, d);
+    return CSensorPhalanx::encodeCalibration(b, 0);
 }
 
 int CNavWrap2_4::call(int b, int unused, int d)

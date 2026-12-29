@@ -220,19 +220,20 @@ private:
     SotInitBuffer m_target;
 };
 
-class CNavTarget_17 {
+class CTmcWayListenerMember1008 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbc3c");
+    int get4() const __asm__("FUN_082bbc3c");
+
     char m_0;
 };
 
 class CNavForwarder_17 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbe4c");
+    int invoke() __asm__("FUN_082bbe4c");
 
 private:
     int m_pad[252];
-    CNavTarget_17 m_target;
+    CTmcWayListenerMember1008 m_target;
 };
 
 class CRouteWay {
@@ -458,9 +459,9 @@ void SotNavigation_2::invoke(const void *source)
     m_target.initFrom(source);
 }
 
-int CNavForwarder_17::invoke(int b, int c, int d)
+int CNavForwarder_17::invoke()
 {
-    return m_target.invoke(b, c, d);
+    return m_target.get4();
 }
 
 int CNavForwarder_18::invoke()

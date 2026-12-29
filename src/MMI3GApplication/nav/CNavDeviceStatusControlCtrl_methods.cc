@@ -31,37 +31,37 @@ public:
     char m_data0[7900];
 };
 
-class CMostMemberDelegate_15 {
+class CCharacterSetProperty {
 public:
-    int invoke(const CMostHandle *) __asm__("FUN_08df7a80");
+    int getUint8() __asm__("FUN_08df7a80");
 
     char m_data0[756];
 };
 
-class CMostMemberDelegate_16 {
+class CMetricSystemProperty {
 public:
-    int invoke2(const CMostHandle *) __asm__("FUN_08df7e34");
+    int getUint8() __asm__("FUN_08df7e34");
 
     char m_data0[1140];
 };
 
-class CMostMemberDelegate_17 {
+class CDatabaseInfoProperty {
 public:
-    int invoke3(const CMostHandle *) __asm__("FUN_08df85bc");
+    int getUint8() __asm__("FUN_08df85bc");
 
     char m_data0[1056];
 };
 
-class CMostMemberDelegate_18 {
+class CSelfTestProperty {
 public:
-    int invoke4(const CMostHandle *) __asm__("FUN_08df8bb4");
+    int getUint8() __asm__("FUN_08df8bb4");
 
     char m_data0[66580];
 };
 
-class CMostForwarder_33 {
+class CDatabaseUpdateProperty {
 public:
-    int invoke5(const CMostHandle *) __asm__("FUN_08e187f0");
+    int getValue() __asm__("FUN_08e187f0");
 
     char m_data[4];
 };
@@ -69,11 +69,11 @@ public:
 class SData {
 public:
     CMostDeviceRegistry m_0;
-    CMostMemberDelegate_15 m_7900;
-    CMostMemberDelegate_16 m_8656;
-    CMostMemberDelegate_17 m_9796;
-    CMostMemberDelegate_18 m_10852;
-    CMostForwarder_33 m_77432;
+    CCharacterSetProperty m_7900;
+    CMetricSystemProperty m_8656;
+    CDatabaseInfoProperty m_9796;
+    CSelfTestProperty m_10852;
+    CDatabaseUpdateProperty m_77432;
 };
 
 class CSNCNavStatusControlProxy {
@@ -93,30 +93,30 @@ void CNavDeviceStatusControlCtrl::doOnDisconnected()
 
 void CNavDeviceStatusControlCtrl::setCharacterSet(const CMostHandle &handle)
 {
-    int result = m_164->m_7900.invoke(&handle);
+    int result = m_164->m_7900.getUint8();
     m_168->sendRequest3(result);
 }
 
 void CNavDeviceStatusControlCtrl::setMetricSystem(const CMostHandle &handle)
 {
-    int result = m_164->m_8656.invoke2(&handle);
+    int result = m_164->m_8656.getUint8();
     m_168->sendRequest4(result);
 }
 
 void CNavDeviceStatusControlCtrl::getDatabaseInfo(const CMostHandle &handle)
 {
-    int result = m_164->m_9796.invoke3(&handle);
+    int result = m_164->m_9796.getUint8();
     sendNavHdrByteMsg_1(m_168, &handle, result);
 }
 
 void CNavDeviceStatusControlCtrl::startSelfTest(const CMostHandle &handle)
 {
-    int result = m_164->m_10852.invoke4(&handle);
+    int result = m_164->m_10852.getUint8();
     sendNavHdrByteMsg_0(m_168, &handle, result);
 }
 
 void CNavDeviceStatusControlCtrl::startDatabaseUpdate(const CMostHandle &handle)
 {
-    int result = m_164->m_77432.invoke5(&handle);
+    int result = m_164->m_77432.getValue();
     sendNavHdrObjMsg_1(m_168, &handle, result);
 }

@@ -107,24 +107,24 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d0a9fc");
 };
 
-class CMapviewerBase_9 {
+class CGCameraParameters {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08d31550");
+    CGCameraParameters &operator=(const CGCameraParameters &other) __asm__("FUN_08d31550");
 };
 
-class CMapviewerForwarder_16 : public CMapviewerBase_9 {
+class CMapviewerForwarder_16 : public CGCameraParameters {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08d31594");
+    CGCameraParameters &forward(const CGCameraParameters &other) __asm__("FUN_08d31594");
 };
 
-class CMapviewerBase_10 {
+class CScreenRect {
 public:
-    int call(int b, int c, int d) __asm__("FUN_080bbd40");
+    CScreenRect &operator=(const CScreenRect &other) __asm__("FUN_080bbd40");
 };
 
-class CMapviewerForwarder_17 : public CMapviewerBase_10 {
+class CMapviewerForwarder_17 : public CScreenRect {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08d5d1c0");
+    CScreenRect &forward(const CScreenRect &other) __asm__("FUN_08d5d1c0");
 };
 
 class CGMapWindowInfo {
@@ -261,14 +261,14 @@ int CMapviewerForwarder_15::forward(int b, int c, int d)
     return CMapviewerBase_8::call(b, c, d);
 }
 
-int CMapviewerForwarder_16::forward(int b, int c, int d)
+CGCameraParameters &CMapviewerForwarder_16::forward(const CGCameraParameters &other)
 {
-    return CMapviewerBase_9::call(b, c, d);
+    return CGCameraParameters::operator=(other);
 }
 
-int CMapviewerForwarder_17::forward(int b, int c, int d)
+CScreenRect &CMapviewerForwarder_17::forward(const CScreenRect &other)
 {
-    return CMapviewerBase_10::call(b, c, d);
+    return CScreenRect::operator=(other);
 }
 
 int CMapviewerForwarder_18::forward(int b, int c, int d)

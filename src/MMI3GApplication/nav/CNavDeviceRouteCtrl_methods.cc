@@ -19,9 +19,9 @@ public:
     CSNCNavRouteProxy *m_168;
 };
 
-class CMostMemberDelegate_29 {
+class CRouteCriteriaProperty {
 public:
-    int invoke() __asm__("FUN_08e04e74");
+    int getUint8() __asm__("FUN_08e04e74");
 
     char m_data0[32764];
 };
@@ -75,7 +75,7 @@ public:
     CMostMemberDelegate_19 m_23304;
     CMostMemberDelegate_21 m_25352;
     CMostMemberDelegate_28 m_33512;
-    CMostMemberDelegate_29 m_34980;
+    CRouteCriteriaProperty m_34980;
     CMostMemberDelegate_54 m_67744;
     CMostMemberDelegate_55 m_68148;
     CMostForwarder_37 m_80160;
@@ -95,7 +95,7 @@ int sendNavHdrExtObjMsg_0(CSNCNavRouteProxy *, const CMostHandle *, int) __asm__
 
 void CNavDeviceRouteCtrl::setRouteCriteria()
 {
-    int result = m_164->m_34980.invoke();
+    int result = m_164->m_34980.getUint8();
     m_168->progressNotification(result);
 }
 
