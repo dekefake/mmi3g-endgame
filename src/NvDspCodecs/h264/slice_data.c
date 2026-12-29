@@ -8,7 +8,7 @@
 #define READ_SE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
 
 unsigned char h264bp_bit_length(unsigned value);
-void fn_8092a520(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
+void h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
 void h264bp_init_default_list(H264Decoder *decoder);
 void h264bp_fill_default_list(H264Decoder *decoder);
 
@@ -95,7 +95,7 @@ int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
         width = decoder->width_in_mbs;
         size = height * width / rate + (height * width % rate != 0) + 1;
         slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, h264bp_bit_length(size));
-        fn_8092a520(decoder, pps, slice);
+        h264bp_update_slice_group_map(decoder, pps, slice);
     }
     h264bp_decode_p_mbs(decoder, slice, first_mb);
     return 0;
@@ -148,7 +148,7 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
 
         size = height * width / rate + (height * width % rate != 0) + 1;
         slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, h264bp_bit_length(size));
-        fn_8092a520(decoder, pps, slice);
+        h264bp_update_slice_group_map(decoder, pps, slice);
     }
     if (decoder->ref_lists[0] == NULL) {
         h264bp_init_default_list(decoder);
