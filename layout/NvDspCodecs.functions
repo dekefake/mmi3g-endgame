@@ -16,6 +16,12 @@
 8073cc50 40 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_CTX_end -o2 --symdebug:none
 8073ced8 10 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_init -o2 --symdebug:none
 8073d060 3a0 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_rshift -o2 --symdebug:none
+8073fca0 ac src/NvDspCodecs/dtcp/bn/ec_point.c .text:_BN_lshift1 -o3 --symdebug:none
+807401c0 8c src/NvDspCodecs/dtcp/bn/ec_point.c .text:_ec_point_is_infinity -o3 --symdebug:none
+80740e34 18 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_BN_CTX_free -o3 --symdebug:none
+80740e4c 14 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_bn_slot_free -o3 --symdebug:none
+807410d4 30 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_fn_807410d4 -o3 --symdebug:none
+80741da4 a0 src/NvDspCodecs/dtcp/bn/ec_point.c .text:_BN_nnmod -o3 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
