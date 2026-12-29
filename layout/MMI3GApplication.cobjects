@@ -10061,6 +10061,8 @@ split src/MMI3GApplication/navcore/kdv/kdvNameTwids.cc
 split src/MMI3GApplication/navcore/kdv/CKdvMetaArrayPos_invalidate.cc
 split src/MMI3GApplication/navcore/kdv/CKdvMetaArrayPos_isAfterLast.cc
 split src/MMI3GApplication/navcore/kdv/CKdvMetaArrayPos_isLastIndex.cc
+split src/MMI3GApplication/navcore/kdv/kdvWayAccess.cc
+split src/MMI3GApplication/navcore/kdv/kdvWayPosition.cc
 split src/MMI3GApplication/navcore/dbm/dbmCorridorLoader.cc
 split src/MMI3GApplication/navcore/dbm/dbmCorridorRoute.cc
 split src/MMI3GApplication/navcore/dbm/dbmCorridorUpdate.cc
@@ -10126,6 +10128,7 @@ split src/MMI3GApplication/navcore/mmi/mmiNamesOfCity.cc
 split src/MMI3GApplication/navcore/mmi/mmiCityPath.cc
 split src/MMI3GApplication/navcore/mmi/mmiNearestAreaName.cc
 split src/MMI3GApplication/navcore/mmi/mmiNearestWayName.cc
+split src/MMI3GApplication/navcore/mmi/mmiRouteNames.cc
 split src/MMI3GApplication/navcore/names/countryCapitals.cc
 split src/MMI3GApplication/navcore/names/navNote.cc
 split src/MMI3GApplication/navcore/names/navNoteText.cc
@@ -11140,6 +11143,8 @@ split src/MMI3GApplication/navcore/dbm/dbmFileScan.cc
 split src/MMI3GApplication/navcore/dbm/checkBlockCrc.cc
 split src/MMI3GApplication/navcore/dbm/isExternalDiscInserted.cc
 split src/MMI3GApplication/navcore/dbm/isRouteReady.cc
+split src/MMI3GApplication/navcore/dbm/dbmAccess.cc
+split src/MMI3GApplication/navcore/dbm/dbmChunkLists.cc
 split src/MMI3GApplication/xaclib/xacMixSteps.c
 split src/MMI3GApplication/xaclib/xacGetNameKind.c
 split src/MMI3GApplication/xaclib/xacInitLists.c
@@ -12357,6 +12362,8 @@ split src/MMI3GApplication/nav/CNavExDeviceRoute_responses.cc
 split src/MMI3GApplication/nav/CNavExDeviceTrailManagement_responses.cc
 split src/MMI3GApplication/nav/CNavExDeviceWPNavigation_responses.cc
 split src/MMI3GApplication/nav/navMessageWriting.cc
+split src/MMI3GApplication/nav/CLimIdList.cc
+split src/MMI3GApplication/nav/navBusyFlags.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
