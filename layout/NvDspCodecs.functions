@@ -1,4 +1,21 @@
 # address size source section flags
+80737720 3f30 src/NvDspCodecs/dtcp/bn/dtcp_core.c .text -o2 --symdebug:none
+8073b708 28 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_fn_8073b708 -o2 --symdebug:none
+8073bef8 8 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_fn_8073bef8 -o2 --symdebug:none
+8073c070 3c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_xor_words_3 -o2 --symdebug:none
+8073c220 28 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_fn_8073c220 -o2 --symdebug:none
+8073c450 4c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_err_put -o2 --symdebug:none
+8073c4e0 94 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_CTX_get -o2 --symdebug:none
+8073c574 4c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_CTX_get_pair -o2 --symdebug:none
+8073c5c0 17c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_bin2bn -o2 --symdebug:none
+8073c73c c4 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_bn_from_words_5 -o2 --symdebug:none
+8073c800 18 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_zero -o2 --symdebug:none
+8073ca04 16c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_cmp -o2 --symdebug:none
+8073cb70 1c src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_set_word -o2 --symdebug:none
+8073cb8c c4 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_copy -o2 --symdebug:none
+8073cc50 40 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_CTX_end -o2 --symdebug:none
+8073ced8 10 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_init -o2 --symdebug:none
+8073d060 3a0 src/NvDspCodecs/dtcp/bn/bn_lib.c .text:_BN_rshift -o2 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
 8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_send_message
 8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_reject_message
@@ -151,6 +168,7 @@
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+80859160 100 src/NvDspCodecs/dtcp/bn/dtcp_core.c .const -o2 --symdebug:none
 808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
