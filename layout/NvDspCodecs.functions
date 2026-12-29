@@ -58,6 +58,35 @@
 8001b5ec 20 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_alloc 4.32 -o2 -ml3 -mt
 8001b60c 9c src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_check_memory 4.32 -o2 -ml3 -mt
 8001b7dc c4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_get_version 4.32 -o2 -ml3 -mt
+80703774 94 src/NvDspCodecs/wmv9/reference_frames.c .text:_swap_field_references 4.32 -o2 -ml3 -mt
+80708c20 224 src/NvDspCodecs/wmv9/slice_header.c .text:_read_slice_header 4.32 -o2 -ml3 -mt
+8070a168 7c src/NvDspCodecs/wmv9/picture_header.c .text:_set_bfraction 4.32 -o2 -ml3 -mt
+8070b36c 13c src/NvDspCodecs/wmv9/reference_frames.c .text:_copy_reference 4.32 -o2 -ml3 -mt
+8070b6f4 14 src/NvDspCodecs/wmv9/motion_vector.c .text:_median3 4.32 -o2 -ml3 -mt
+80710cec 100 src/NvDspCodecs/wmv9/macroblock_quantizer.c .text:_read_macroblock_quantizer 4.32 -o2 -ml3 -mt
+807154cc 10 src/NvDspCodecs/wmv9/decoder_state.c .text:_get_chroma_origin 4.32 -o2 -ml3 -mt
+807161b8 b0 src/NvDspCodecs/wmv9/predictions.c .text:_wait_predictions 4.32 -o2 -ml3 -mt
+80719ab4 40 src/NvDspCodecs/wmv9/motion_vector.c .text:_clip_mv_packed 4.32 -o2 -ml3 -mt
+80719b50 120 src/NvDspCodecs/wmv9/pad_planes.c .text:_pad_planes 4.32 -o2 -ml3 -mt
+8071cb28 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_fn_8071cb28 4.32 -o2 -ml3 -mt
+8071cb6c 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_fn_8071cb6c 4.32 -o2 -ml3 -mt
+807214fc e0 src/NvDspCodecs/wmv9/videoC6x.c .text:_reduce_range 4.32 -o2 -ml3 -mt -mh
+807215dc 5c src/NvDspCodecs/wmv9/videoC6x.c .text:_copy_doubles 4.32 -o2 -ml3 -mt -mh
+8072176c 58 src/NvDspCodecs/wmv9/videoC6x.c .text:_copy_rows 4.32 -o2 -ml3 -mt -mh
+8072567c 50 src/NvDspCodecs/wmv9/transform_type_tables.c .text:_select_transform_type_vlc 4.32 -o2 -ml3 -mt
+807256cc 78 src/NvDspCodecs/wmv9/transform_type_tables.c .text:_select_transform_tables 4.32 -o2 -ml3 -mt
+8072ca04 80 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv_interlaced 4.32 -o2 -ml3 -mt
+8072d2d4 84 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv 4.32 -o2 -ml3 -mt
+8072d8fc 204 src/NvDspCodecs/wmv9/vlc_set.c .text:_clear_vlc_set 4.32 -o2 -ml3 -mt
+8072db00 68 src/NvDspCodecs/wmv9/decoder_state.c .text:_select_scans 4.32 -o2 -ml3 -mt
+8072dc58 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_clear_decoder 4.32 -o2 -ml3 -mt
+8072dc9c cc src/NvDspCodecs/wmv9/decoder_state.c .text:_reset_picture_state 4.32 -o2 -ml3 -mt
+80734bc0 34 src/NvDspCodecs/wmv9/decoder_state.c .text:_reset_macroblock_quantizer 4.32 -o2 -ml3 -mt
+80735040 250 src/NvDspCodecs/wmv9/ac_tables.c .text:_init_ac_tables 4.32 -o2 -ml3 -mt
+807352a0 88 src/NvDspCodecs/wmv9/wmv_core_process.c .text:_wmv_core_process 4.32 -o2 -ml3 -mt
+80735360 64 src/NvDspCodecs/wmv9/range_expand.c .text:_expand_range 4.32 -o2 -ml3
+807353e0 34 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_init 4.32 -o2 -ml3 -mt
+80735414 24 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_clear 4.32 -o2 -ml3 -mt
 80735440 88 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_fn_80735440 -o2 --symdebug:none
 807354c8 354 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_dma_init -o2 --symdebug:none
 8073581c b4 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_get_channels -o2 --symdebug:none
@@ -541,6 +570,7 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+8090e5c0 88 src/NvDspCodecs/wmv9/block_decode.c .text:_fn_8090e5c0 4.32 -o2 -ml3 -mt
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
