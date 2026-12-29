@@ -57,6 +57,7 @@ split src/MMI3GApplication/malloc/malloc_trace.c
 split src/MMI3GApplication/hb/notifySetterCalls.cc
 split src/MMI3GApplication/hb/assertOwnerSet.cc
 split src/MMI3GApplication/hb/listRefAdd.cc
+split src/MMI3GApplication/hb/hbGuardHelpers.cc
 split src/MMI3GApplication/dms/sqlResultCtors.cc
 split src/MMI3GApplication/hb/stringRecordCopy.cc
 split src/MMI3GApplication/hb/callHelpers.cc
@@ -4013,6 +4014,7 @@ split src/MMI3GApplication/most/CGRPMCtrlQuery.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPWorkerExecute.cc
 split src/MMI3GApplication/most/CPResourcePrioManagerDevImplDtor.cc
 split src/MMI3GApplication/most/mostTraceHelpers.cc
+split src/MMI3GApplication/most/propSelectionWrite.cc
 split src/MMI3GApplication/most/CPSyncChannelSRMDeallocate.cc
 split src/MMI3GApplication/most/CGSyncSourceSRM.cc
 split src/MMI3GApplication/most/CSyncSourceResourceDescriptor.cc
@@ -7759,6 +7761,9 @@ split src/MMI3GApplication/famlo/oslift_sib.c
 split src/MMI3GApplication/famlo/oslift_nosib_nofp.c
 split src/MMI3GApplication/navcore/tmc/tmcMessageFlags.c
 split src/MMI3GApplication/nav/maneuverFlags.cc
+split src/MMI3GApplication/nav/navCoreLogHelpers.c
+split src/MMI3GApplication/nav/predictedVector.c
+split src/MMI3GApplication/nav/navHelperMethods.cc
 split src/MMI3GApplication/famlo/oslift2_nosib.c
 split src/MMI3GApplication/famlo/oslift2_sib.c
 split src/MMI3GApplication/famr1/fam19_e.cc
@@ -7871,6 +7876,7 @@ split src/MMI3GApplication/fammid/fammid_x.cc
 split src/MMI3GApplication/fammid/fammid_y.cc
 split src/MMI3GApplication/fammid/fammid_z.cc
 split src/MMI3GApplication/dms/sqlAttachRead.cc
+split src/MMI3GApplication/dms/dmsDispatchHelpers.cc
 split src/MMI3GApplication/mme/ripDispatch.cc
 split src/MMI3GApplication/fammid/oslift_nosib.c
 split src/MMI3GApplication/fammid/oslift_nosib_cse.c
@@ -10525,6 +10531,7 @@ split src/MMI3GApplication/xac/CXacFe_blocks.cc
 split src/MMI3GApplication/xac/CXacBuffer_resize.cc
 split src/MMI3GApplication/xac/CXacFe.cc
 split src/MMI3GApplication/xac/XacMorton.cc
+split src/MMI3GApplication/xac/xacStateSet.cc
 split src/MMI3GApplication/trail/CTrailTile.cc
 split src/MMI3GApplication/terrain/CSoarTerrain.cc
 split src/MMI3GApplication/terrain/CSoarTerrainAccessor.cc
