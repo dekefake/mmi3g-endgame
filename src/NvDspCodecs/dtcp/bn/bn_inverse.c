@@ -1,5 +1,13 @@
 #include "ec.h"
 
+int BN_nnmod(unsigned int handle, BIGNUM *r, const BIGNUM *m, const BIGNUM *d, BN_CTX *ctx)
+{
+    if (!BN_div(handle, 0, r, m, d, ctx)) return 0;
+    if (!r->neg) return 1;
+    (d->neg ? BN_sub : BN_add)(r, r, d);
+    return 1;
+}
+
 void BN_uadd_in_place(BIGNUM *r, const BIGNUM *b)
 {
     int i;
@@ -62,7 +70,7 @@ void BN_rshift1_in_place(BIGNUM *a)
     if (a->d[a->top - 1] == 0) a->top--;
 }
 
-BIGNUM *BN_mod_inverse(int handle, BIGNUM *in, const BIGNUM *a, const BIGNUM *n, BN_CTX *ctx)
+BIGNUM *BN_mod_inverse(unsigned int handle, BIGNUM *in, const BIGNUM *a, const BIGNUM *n, BN_CTX *ctx)
 {
     BIGNUM *A, *B, *X, *Y, *M, *D, *T, *R = 0;
     BIGNUM *ret = 0;
@@ -81,7 +89,7 @@ BIGNUM *BN_mod_inverse(int handle, BIGNUM *in, const BIGNUM *a, const BIGNUM *n,
     R = in;
     if (R == 0) goto err;
     BN_one(X);
-    BN_zero(Y);
+    bn_zero(Y);
     BN_copy(B, a);
     BN_copy(A, n);
     A->neg = 0;
@@ -130,9 +138,9 @@ BIGNUM *BN_mod_inverse(int handle, BIGNUM *in, const BIGNUM *a, const BIGNUM *n,
                     BN_sub(M, A, T);
                     BN_add(D, T, B);
                     if (BN_ucmp(A, D) < 0) {
-                        BN_set_word(D, 2);
+                        bn_set_word(D, 2);
                     } else {
-                        BN_set_word(D, 3);
+                        bn_set_word(D, 3);
                         BN_sub(M, M, B);
                     }
                 }
@@ -176,6 +184,6 @@ BIGNUM *BN_mod_inverse(int handle, BIGNUM *in, const BIGNUM *a, const BIGNUM *n,
     }
     ret = R;
 err:
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }

@@ -31,7 +31,7 @@ int BN_mod_sub_quick(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *
     return 1;
 }
 
-int BN_mod_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m, BN_CTX *ctx)
+int BN_mod_mul(unsigned int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m, BN_CTX *ctx)
 {
     BIGNUM *t;
     int ret = 0;
@@ -57,4 +57,4 @@ int BN_mod_add_quick(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *
     return 1;
 }
 
-ASM_GAP_PACKET(8074c780, 3, 39)
+GAP_STUB(fn_8074c780, 3)

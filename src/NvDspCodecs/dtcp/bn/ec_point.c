@@ -23,13 +23,13 @@ void BN_lshift1(BIGNUM *r, const BIGNUM *a)
     }
 }
 
-int BN_mod_sub(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m, BN_CTX *ctx)
+int BN_mod_sub(unsigned int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m, BN_CTX *ctx)
 {
     BN_sub(r, a, b);
     return BN_nnmod(handle, r, r, m, ctx);
 }
 
-int ec_point_dbl(int handle, ECPoint *r, const ECPoint *a, BN_CTX *ctx)
+int ec_point_dbl(unsigned int handle, ECPoint *r, const ECPoint *a, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3, *t4, *t5, *t6;
     int ret = 0;
@@ -43,7 +43,7 @@ int ec_point_dbl(int handle, ECPoint *r, const ECPoint *a, BN_CTX *ctx)
     t5 = BN_CTX_get(handle, ctx);
     t6 = BN_CTX_get(handle, ctx);
     if (t6 == 0) {
-        BN_CTX_end(ctx);
+        bn_ctx_end(ctx);
         return 0;
     }
     BN_mod_sqr(handle, t5, a->x, curves[handle].p, ctx);
@@ -65,7 +65,7 @@ int ec_point_dbl(int handle, ECPoint *r, const ECPoint *a, BN_CTX *ctx)
     BN_mod_mul_reciprocal(handle, t6, t5, t1, curves[handle].p_recp, ctx);
     ret = BN_mod_sub(handle, r->y, t6, t3, curves[handle].p, ctx);
     BN_copy(r->x, t4);
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }
 
@@ -75,7 +75,7 @@ int ec_point_is_infinity(const ECPoint *a)
     return 0;
 }
 
-int ec_point_add(int handle, ECPoint *r, const ECPoint *a, const ECPoint *b, BN_CTX *ctx)
+int ec_point_add(unsigned int handle, ECPoint *r, const ECPoint *a, const ECPoint *b, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3, *t4, *t5, *t6, *t7, *t8, *t9, *t10;
     int ret = 0;
@@ -105,7 +105,7 @@ int ec_point_add(int handle, ECPoint *r, const ECPoint *a, const ECPoint *b, BN_
     t9 = BN_CTX_get(handle, ctx);
     t10 = BN_CTX_get(handle, ctx);
     if (t10 == 0) {
-        BN_CTX_end(ctx);
+        bn_ctx_end(ctx);
         return 0;
     }
     BN_copy(t1, a->x);
@@ -131,11 +131,11 @@ int ec_point_add(int handle, ECPoint *r, const ECPoint *a, const ECPoint *b, BN_
     BN_mod_sub(handle, t3, t2, t4, curves[handle].p, ctx);
     ret = BN_mod_mul_reciprocal(handle, r->y, t3, curve_half[handle], curves[handle].p_recp, ctx);
     BN_copy(r->x, t9);
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }
 
-int ec_point_to_affine(int handle, ECAffinePoint *r, const ECPoint *a, BN_CTX *ctx)
+int ec_point_to_affine(unsigned int handle, ECAffinePoint *r, const ECPoint *a, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3;
     int ret = 0;
@@ -145,7 +145,7 @@ int ec_point_to_affine(int handle, ECAffinePoint *r, const ECPoint *a, BN_CTX *c
     t2 = BN_CTX_get(handle, ctx);
     t3 = BN_CTX_get(handle, ctx);
     if (t3 == 0) {
-        BN_CTX_end(ctx);
+        bn_ctx_end(ctx);
         return 0;
     }
     if (!BN_mod_inverse(handle, t1, a->z, curves[handle].p, ctx)) goto err;
@@ -154,11 +154,11 @@ int ec_point_to_affine(int handle, ECAffinePoint *r, const ECPoint *a, BN_CTX *c
     BN_mod_mul_reciprocal(handle, t3, t1, t2, curves[handle].p_recp, ctx);
     ret = BN_mod_mul_reciprocal(handle, r->y, a->y, t3, curves[handle].p_recp, ctx);
 err:
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }
 
-int ec_mul_base(int handle, ECAffinePoint *r, const BIGNUM *k, BN_CTX *ctx)
+int ec_mul_base(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, BN_CTX *ctx)
 {
     ECPoint t;
     int ret;
@@ -191,7 +191,7 @@ int ec_mul_base(int handle, ECAffinePoint *r, const BIGNUM *k, BN_CTX *ctx)
         }
         ec_point_to_affine(handle, r, &t, ctx);
     }
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }
 
@@ -210,10 +210,11 @@ int BN_bn2bin(const BIGNUM *a, unsigned char *to)
 
 void bn_to_words_5(const BIGNUM *a, BN_ULONG *w)
 {
-    unsigned char b[20] = {0};
+    unsigned char b[20];
     unsigned char *p = b;
     int i;
 
+    memcpy(b, var_80859988, sizeof(b));
     BN_bn2bin(a, b + 20 - BN_num_bytes(a));
     for (i = 0; i < 5; i++) {
         w[i] = p[3] | (p[2] << 8) | (p[1] << 16) | (p[0] << 24);
@@ -226,20 +227,7 @@ void BN_CTX_free(BN_CTX *ctx)
     if (ctx) ctx->flags = 0x8000;
 }
 
-void bn_slot_free(BNSlot *slot)
+void bn_slot_free(BufferSlot *slot)
 {
     if (slot) slot->flags = 0x8000;
-}
-
-void fn_807410d4(int handle, unsigned int *w)
-{
-    *w = ((var_80814dc8[handle] << 8) | var_80814dd8[handle]) << 8;
-}
-
-int BN_nnmod(int handle, BIGNUM *r, const BIGNUM *m, const BIGNUM *d, BN_CTX *ctx)
-{
-    if (!BN_div(handle, 0, r, m, d, ctx)) return 0;
-    if (!r->neg) return 1;
-    (d->neg ? BN_sub : BN_add)(r, r, d);
-    return 1;
 }

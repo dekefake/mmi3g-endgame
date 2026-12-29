@@ -4,7 +4,7 @@ void fn_80747680(void)
 {
 }
 
-int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx)
+int ec_affine_dbl(unsigned int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx)
 {
     BIGNUM *slope, *x, *y, *t, *u;
     int ret;
@@ -38,7 +38,7 @@ int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_C
     return ret;
 }
 
-int fn_80747e70(int handle, ECAffinePoint *r, const ECAffinePoint *point, const BIGNUM *k, BN_CTX *point_ctx)
+int fn_80747e70(unsigned int handle, ECAffinePoint *r, const ECAffinePoint *point, const BIGNUM *k, BN_CTX *point_ctx)
 {
     ECAffinePoint twice, thrice;
     ECPoint single, dbl, sum;
@@ -77,7 +77,7 @@ int fn_80747e70(int handle, ECAffinePoint *r, const ECAffinePoint *point, const 
     return ret;
 }
 
-int fn_80748170(int handle, BN_ULONG *r, const BN_ULONG *k, const BN_ULONG *point)
+int fn_80748170(unsigned int handle, BN_ULONG *r, const BN_ULONG *k, const BN_ULONG *point)
 {
     BN_CTX *point_ctx, *ctx;
     BIGNUM *n;
@@ -104,7 +104,7 @@ int fn_80748170(int handle, BN_ULONG *r, const BN_ULONG *k, const BN_ULONG *poin
     return ret;
 }
 
-int jacobian_get(int handle, ECJacobianPoint *point, BN_CTX *ctx)
+int jacobian_get(unsigned int handle, ECJacobianPoint *point, BN_CTX *ctx)
 {
     point->x = BN_CTX_get(handle, ctx);
     point->y = BN_CTX_get(handle, ctx);
@@ -113,7 +113,7 @@ int jacobian_get(int handle, ECJacobianPoint *point, BN_CTX *ctx)
     return point->z != 0;
 }
 
-void affine_to_jacobian(int handle, ECJacobianPoint *r, const ECAffinePoint *point)
+void affine_to_jacobian(unsigned int handle, ECJacobianPoint *r, const ECAffinePoint *point)
 {
     BIGNUM *z;
 
@@ -124,7 +124,7 @@ void affine_to_jacobian(int handle, ECJacobianPoint *r, const ECAffinePoint *poi
     bn_set_word(z, 1);
 }
 
-int ec_jacobian_dbl(int handle, ECJacobianPoint *r, const ECJacobianPoint *point, BN_CTX *ctx)
+int ec_jacobian_dbl(unsigned int handle, ECJacobianPoint *r, const ECJacobianPoint *point, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3, *t4, *t5, *t6, *t7, *t8, *t9;
     int ret;
@@ -172,7 +172,7 @@ int affine_is_zero(const ECAffinePoint *point)
     return BN_is_zero(point->x) && BN_is_zero(point->y);
 }
 
-int ec_jacobian_add(int handle, ECJacobianPoint *r, const ECJacobianPoint *a, const ECJacobianPoint *b, BN_CTX *ctx)
+int ec_jacobian_add(unsigned int handle, ECJacobianPoint *r, const ECJacobianPoint *a, const ECJacobianPoint *b, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3, *t4, *t5, *t6, *t7, *t8, *t9, *t10, *t11;
     int ret = 0;
@@ -239,7 +239,7 @@ int ec_jacobian_add(int handle, ECJacobianPoint *r, const ECJacobianPoint *a, co
     return ret;
 }
 
-int jacobian_to_affine(int handle, ECAffinePoint *r, const ECJacobianPoint *point, BN_CTX *ctx)
+int jacobian_to_affine(unsigned int handle, ECAffinePoint *r, const ECJacobianPoint *point, BN_CTX *ctx)
 {
     BIGNUM *inverse, *square, *cube;
     int ret = 0;
@@ -262,7 +262,7 @@ err:
     return ret;
 }
 
-int ec_jacobian_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *point_ctx)
+int ec_jacobian_mul(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *point_ctx)
 {
     signed char naf[NAF_DIGITS];
     BN_CTX *ctx;
@@ -320,7 +320,7 @@ int ec_jacobian_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffin
     return ret;
 }
 
-int ec_mul_binary(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a, BN_CTX *point_ctx)
+int ec_mul_binary(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a, BN_CTX *point_ctx)
 {
     BN_CTX *ctx;
     ECPoint sum, point;
@@ -361,7 +361,7 @@ int ec_mul_binary(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffineP
     return ret;
 }
 
-int ec_affine_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *ctx)
+int ec_affine_mul(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *ctx)
 {
     int i, ret = 1;
 
@@ -378,7 +378,7 @@ int ec_affine_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffineP
     return ret;
 }
 
-int ec_affine_mul_naf(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *point_ctx)
+int ec_affine_mul_naf(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *point, BN_CTX *point_ctx)
 {
     signed char naf[NAF_DIGITS];
     BN_CTX *ctx;

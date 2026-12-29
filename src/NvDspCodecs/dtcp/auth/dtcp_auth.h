@@ -1,7 +1,7 @@
 #ifndef DTCP_AUTH_H
 #define DTCP_AUTH_H
 
-#include "../bn/ec.h"
+#include "../bn/exchange.h"
 
 #define HANDLES 2
 #define CONTENT_KEYS 4
@@ -9,40 +9,17 @@
 #define SIGNATURE_SIZE 40
 #define CERTIFICATE_BODY 48
 
-#define PARALLEL_NOPS_1 "||\tnop\n"
-#define PARALLEL_NOPS_2 PARALLEL_NOPS_1 PARALLEL_NOPS_1
-#define PARALLEL_NOPS_3 PARALLEL_NOPS_2 PARALLEL_NOPS_1
-#define PARALLEL_NOPS_4 PARALLEL_NOPS_2 PARALLEL_NOPS_2
-#define PARALLEL_NOPS_5 PARALLEL_NOPS_4 PARALLEL_NOPS_1
-#define ASM_GAP_PACKET(address, parallel, nops) \
-    void gap_##address(void) \
-    { \
-        asm("\tnop\n" PARALLEL_NOPS_##parallel "\t.loop " #nops "\n\tnop\n\t.endloop"); \
-    }
-
-#define bn_ctx_free(ctx) \
-    { \
-        if (ctx) (ctx)->flags = 0x8000; \
-    }
-
-#define bn_set_word(a, w) \
-    { \
-        (a)->neg = 0; \
-        (a)->top = 1; \
-        (a)->d[0] = (w); \
-    }
-
 typedef struct {
-    BN_ULONG w[2];
-} Block;
+    Block block;
+    Block counter;
+    Words3 keys[3];
+    int odd;
+    int state;
+    int active;
+    int unknown_40;
+} ContentStream;
 
-typedef struct {
-    BN_ULONG w[5];
-} Hash;
-
-typedef struct {
-    BN_ULONG w[3];
-} Words3;
+#define content_streams ((ContentStream (*)[CONTENT_KEYS])var_807fdda0)
 
 typedef struct {
     BIGNUM x;
@@ -57,35 +34,31 @@ typedef struct {
     BIGNUM *az4;
 } ECJacobianPoint;
 
-typedef struct {
-    BN_ULONG header[2];
-    BN_ULONG unknown_8[32];
-    int length;
-    int type;
-    int id;
-} Message;
-
-typedef struct {
-    int unknown_0;
-    int unknown_4;
-    int unknown_8[16];
-} Config;
-
-extern Message var_807fdbf8[HANDLES];
-extern Config var_807fd348[HANDLES];
-extern int (*var_807fe3b0[HANDLES])(int handle, Message *message);
-
-extern int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx);
-extern void *var_807fd3e0[HANDLES];
-extern const void *var_807fd3d0[HANDLES];
+extern const Words3 var_80814d18[HANDLES][CONTENT_KEYS];
+extern const unsigned int var_80814d78[HANDLES];
+extern const int var_80859960[5];
 extern const signed char var_80859768[NAF_DIGITS];
 extern const signed char var_808598b8[NAF_DIGITS];
-extern Hash random_state[HANDLES];
+extern int var_807fdd38[HANDLES];
+extern Words5 random_state[HANDLES];
 
-extern int fn_80747060(int handle, int timeout, int timer, Exchange *exchange);
-extern void fn_80745934(int handle, Hash *r);
-extern void reset_exchange(int handle, Exchange *exchange);
-extern int fn_80743b48(unsigned int handle, const unsigned char *data, int size, const unsigned char *signature, const void *key);
-extern void fn_8074bcc0(int handle, int id);
+extern int ec_affine_dbl(unsigned int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx);
+extern int fn_8074b4ac(unsigned int handle, const void *a, const void *b, const void *c, const void *d);
+
+static inline void bn_reset(BIGNUM *a)
+{
+    a->neg = 0;
+    a->top = 0;
+    a->d[0] = 0;
+}
+
+#define PARALLEL_NOPS_3 "||\tnop\n||\tnop\n||\tnop\n"
+#define PARALLEL_NOPS_4 PARALLEL_NOPS_3 "||\tnop\n"
+#define PARALLEL_NOPS_5 PARALLEL_NOPS_4 "||\tnop\n"
+#define GAP_STUB(name, parallel) \
+    void name(void) \
+    { \
+        asm("\tnop\n" PARALLEL_NOPS_##parallel); \
+    }
 
 #endif
