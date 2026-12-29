@@ -155,6 +155,9 @@
 807a8e24 ac3dec_delete
 807a90a4 ac3dec_exit
 807a9104 ac3dec_init
+807a942c fn_807a942c
+807a9774 fn_807a9774
+807a97c4 fn_807a97c4
 807aaa80 testdec_init
 807aab08 testdec_exit
 807aab54 testdec_message_handler
