@@ -54,13 +54,8 @@ between `libsocket.so.2` and `libc.so.2` (`@SOCKET`, `@LIBC`); the slog object b
 ## devb-sdc-hbfpga
 
 Harman's SD card block driver on io-blk/CAM (`usr/bin/devb-sdc-hbfpga`), GCC 3.4.4 `-m4a`, 174 functions behind the
-asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). `_pcidma_setup_fpga` is left
-(`movua.l`, `research/devb-sdc-hbfpga.md`).
-
-## dev-i2c-hbfpga
-
-Harman's FPGA I2C resource manager, GCC 3.4.4 `-m4a` C. Four functions with unaligned loads wait for a `movua.l`
-pattern in the compiler patch that cse and combine leave alone (`research/dev-i2c-hbfpga.md`).
+asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). All of them are in C: what is left is a plain link
+without the stock file, like `src/dev-i2c-hbfpga/build.py` (`research/devb-sdc-hbfpga.md`).
 
 ## Out of scope
 
