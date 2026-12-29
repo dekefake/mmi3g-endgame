@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV9CNdrMutex=0x0992f188 _ZN9CNdrMutexC1EPKc=0x08f5687c _ZN9CNdrMutexC1Ei=0x08f568e0 _ZN9CNdrMutexD1Ev=0x08f56968 _ZN9CNdrMutexD0Ev=0x08f569bc _ZdlPv=0x0807e414 pthread_mutex_init=0x0804cbb4 pthread_mutexattr_init=0x0804c444 pthread_mutexattr_settype=0x0804b9fc pthread_mutex_destroy=0x0804c6c8 pthread_mutex_unlock=0x0804bd28 strerror=0x080491bc pthread_mutex_lock=0x0804c770 TimerTimeout_r=0x0804b484 pthread_mutex_trylock=0x0804c94c pthread_self=0x0804c3f0 */
 #include "CNdrMutex.h"
 #include "ndrTrace.h"

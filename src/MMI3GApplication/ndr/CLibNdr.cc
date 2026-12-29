@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: _ZTVN3Ndr7CLibNdrE=0x0992e764 _ZTVN3Ndr11INdrChannelE=0x0992e738 _ZN3Ndr7CLibNdrC1Ev=0x08f53998 _ZN3Ndr7CLibNdrD1Ev=0x08f53a1c _ZN3Ndr7CLibNdrD0Ev=0x08f53abc _ZN3Ndr11INdrChannelD2Ev=0x08f5394c _ZN9CNdrMutexC1EPKc=0x08f5687c _ZN9CNdrMutexD1Ev=0x08f56968 _ZTV13CInfoXMessage=0x0992e528 _ZN13CInfoXMessageC1Ev=0x08f514c0 _ZN13CInfoXMessageD1Ev=0x08f51538 _ZdlPv=0x0807e414 _ZN3Ndr10CLibSocketC1Ev=0x08f54120 _ZN3Ndr10CLibResMgrC1Ev=0x08f55844 _Znwj=0x0807e738 memcpy=0x08049910 strtok_r=0x08048f70 strncmp=0x0804b0cc strlen=0x0804cc08 inet_addr=0x0804a940 */
 #include "CLibNdr.h"
 #include "CLibResMgr.h"
