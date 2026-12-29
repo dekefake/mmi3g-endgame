@@ -4748,6 +4748,7 @@ split src/MMI3GApplication/nav/CWhereAmISearch.cc
 split src/MMI3GApplication/nav/CWhereAmICandidates.cc
 split src/MMI3GApplication/nav/CNavRectangle.cc
 split src/MMI3GApplication/nav/CNavResultCommand.cc
+split src/MMI3GApplication/nav/CNavEventCallback.cc
 split src/MMI3GApplication/nav/CNavResultRangeList.cc
 split src/MMI3GApplication/nav/CGrmTask.cc
 split src/MMI3GApplication/nav/CGrmRouteCalculate.cc
@@ -7003,6 +7004,7 @@ split src/MMI3GApplication/diaghmi/CDiagHMIMethodImpl_stored.cc
 split src/MMI3GApplication/diaghmi/CDiagHMIMethodImpl_requests.cc
 split src/MMI3GApplication/diaghmi/TDiagPersistenceAgent.cc
 split src/MMI3GApplication/diaghmi/TDiagPersistenceAgent_responses.cc
+split src/MMI3GApplication/diaghmi/TDiagPersistenceAgent_respond.cc
 split src/MMI3GApplication/diaghmi/SPersistenceResponse.cc
 split src/MMI3GApplication/dialup/CDialUpClient_requestOpenConnectionGPRS.cc
 split src/MMI3GApplication/dialup/CDialupPresCtrl_connect.cc
