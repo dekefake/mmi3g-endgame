@@ -1,88 +1,108 @@
 #include "dtcp_core.h"
 
-static inline unsigned int next_byte(const unsigned int **data, int *shift, int *left)
-{
-    unsigned int byte = (**data >> *shift) & 0xff;
-
-    if (*shift == 0) {
-        (*data)++;
-        *shift = 24;
-    } else {
-        *shift -= 8;
+#define NEXT_BYTE(byte, data, shift, left) \
+    { \
+        byte = (*(data) >> (shift)) & 0xff; \
+        (left)--; \
+        if ((shift) == 0) { \
+            (data)++; \
+            (shift) = 24; \
+        } else { \
+            (shift) -= 8; \
+        } \
     }
-    (*left)--;
-    return byte;
-}
-
-static inline void next_id(DeviceId *id, const unsigned int **data, int *shift, int *left)
-{
-    int i;
-
-    id->w[0] = next_byte(data, shift, left);
-    id->w[1] = 0;
-    for (i = 24; i >= 0; i -= 8) id->w[1] |= next_byte(data, shift, left) << i;
-}
 
 int check_revoked_ranges(DeviceId id, int count, const unsigned int **data, int *shift, int *left)
 {
     int valid = 1;
-    DeviceId first, last;
-    unsigned int length;
+    int j, length, low, high;
+    unsigned int byte;
+    const unsigned int *p;
+    DeviceId first, base, last;
 
+    if (count == 0) return 1;
+    p = *data;
     while (count > 0) {
-        next_id(&first, data, shift, left);
-        length = next_byte(data, shift, left) << 8;
-        length |= next_byte(data, shift, left);
+        first.w[1] = 0;
+        NEXT_BYTE(byte, p, *shift, *left)
+        first.w[0] = byte;
+        for (j = 0; j < 4; j++) {
+            NEXT_BYTE(byte, p, *shift, *left)
+            first.w[1] |= byte << (24 - 8 * j);
+        }
+        NEXT_BYTE(byte, p, *shift, *left)
+        length = byte << 8;
+        NEXT_BYTE(byte, p, *shift, *left)
+        length |= byte;
         if (compare_ids(id, first) != -1) {
-            last = first;
-            bn_add_words_16((BN_ULONG *)last.w, (BN_ULONG *)first.w, &length, 1);
+            base = first;
+            low = (base.w[1] & 0xffff) + length;
+            high = ((unsigned int)base.w[1] >> 16) + (low >> 16);
+            last.w[1] = ((base.w[1] & 0xffff0000) + (low & 0xffff0000)) | (low & 0xffff);
+            last.w[0] = base.w[0] + (high >> 16);
             if (compare_ids(id, last) != 1) valid = 0;
         }
         count--;
     }
+    *data = p;
     return valid;
 }
 
 int check_revoked_ids(DeviceId id, int count, const unsigned int **data, int *shift, int *left)
 {
     int valid = 1;
+    int j;
+    unsigned int byte;
+    const unsigned int *p;
     DeviceId revoked;
 
+    if (count == 0) return 1;
+    p = *data;
     while (count > 0) {
-        next_id(&revoked, data, shift, left);
-        count--;
+        revoked.w[1] = 0;
+        NEXT_BYTE(byte, p, *shift, *left)
+        revoked.w[0] = byte;
+        for (j = 0; j < 4; j++) {
+            NEXT_BYTE(byte, p, *shift, *left)
+            revoked.w[1] |= byte << (24 - 8 * j);
+        }
         if (compare_ids(id, revoked) == 0) {
             valid = 0;
-            count = 0;
+            break;
         }
+        count--;
     }
+    *data = p;
     return valid;
 }
 
 int check_revocation_list(int handle, DeviceId id, int *valid)
 {
-    int shift = 8;
-    int left;
-    const unsigned int *data = revocation_lists[handle] + 2;
-    unsigned int size = *data >> 16;
-    unsigned int byte;
+    const unsigned int *data;
+    int shift, left, count;
+    unsigned int size, byte;
 
+    shift = 8;
+    data = revocation_lists[handle] + 2;
+    size = *data >> 16;
+    left = size - 42;
     if (size == 0) {
         *valid = 1;
         return 1;
     }
-    left = size - 42;
     while (left > 0) {
-        byte = next_byte(&data, &shift, &left);
-        switch (byte >> 5) {
+        NEXT_BYTE(byte, data, shift, left)
+        count = byte & 0x1f;
+        byte = (byte >> 5) & 7;
+        switch (byte) {
         case 0:
-            if (!check_revoked_ids(id, byte & 0x1f, &data, &shift, &left)) {
+            if (!check_revoked_ids(id, count, &data, &shift, &left)) {
                 *valid = 0;
                 return 1;
             }
             break;
         case 1:
-            if (!check_revoked_ranges(id, byte & 0x1f, &data, &shift, &left)) {
+            if (!check_revoked_ranges(id, count, &data, &shift, &left)) {
                 *valid = 0;
                 return 1;
             }
