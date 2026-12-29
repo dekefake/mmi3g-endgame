@@ -103,9 +103,7 @@ void S36A::f2(unsigned p)
         hbAssertFailed(429, file090e9ac4);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M36A *m = new M36A(63, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(63, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(438, file090e9ac4);
     if (p == 0x80000000) {
@@ -141,7 +139,6 @@ fail:
 done:
     if (m)
         m->v1();
-    __asm__ volatile("" : : "r"(n0));
 }
 
 extern const CHBTraceInfo trace090e859c __asm__("d_09d7f4e0");
