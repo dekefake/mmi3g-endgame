@@ -1,11 +1,11 @@
-extern const char D_80851c40[];
-extern const char D_80851c60[];
-extern const char D_80851c78[];
-extern const char D_80851c98[];
-extern const char D_80851cb8[];
-extern const char D_80851ce0[];
-extern const char D_80851d00[];
-extern const char D_80851d18[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_0[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_1[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_2[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_3[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_4[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_5[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_6[];
+extern const char vc1_field_mixed_mv_mbmode_vlc_7[];
 
 const struct {
     unsigned int size;
@@ -15,13 +15,13 @@ const struct {
     32U,
     0x8081bbf8U,
     {
-        D_80851c40,
-        D_80851c60,
-        D_80851c78,
-        D_80851c98,
-        D_80851cb8,
-        D_80851ce0,
-        D_80851d00,
-        D_80851d18,
+        vc1_field_mixed_mv_mbmode_vlc_0,
+        vc1_field_mixed_mv_mbmode_vlc_1,
+        vc1_field_mixed_mv_mbmode_vlc_2,
+        vc1_field_mixed_mv_mbmode_vlc_3,
+        vc1_field_mixed_mv_mbmode_vlc_4,
+        vc1_field_mixed_mv_mbmode_vlc_5,
+        vc1_field_mixed_mv_mbmode_vlc_6,
+        vc1_field_mixed_mv_mbmode_vlc_7,
     },
 };

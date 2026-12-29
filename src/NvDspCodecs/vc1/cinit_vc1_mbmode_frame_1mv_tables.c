@@ -1,7 +1,7 @@
-extern const char D_80851a50[];
-extern const char D_80851a68[];
-extern const char D_80851a88[];
-extern const char D_80851ab0[];
+extern const char vc1_intfr_non4mv_mbmode_vlc_0[];
+extern const char vc1_intfr_non4mv_mbmode_vlc_1[];
+extern const char vc1_intfr_non4mv_mbmode_vlc_2[];
+extern const char vc1_intfr_non4mv_mbmode_vlc_3[];
 
 const struct {
     unsigned int size;
@@ -11,9 +11,9 @@ const struct {
     16U,
     0x8081bbb8U,
     {
-        D_80851a50,
-        D_80851a68,
-        D_80851a88,
-        D_80851ab0,
+        vc1_intfr_non4mv_mbmode_vlc_0,
+        vc1_intfr_non4mv_mbmode_vlc_1,
+        vc1_intfr_non4mv_mbmode_vlc_2,
+        vc1_intfr_non4mv_mbmode_vlc_3,
     },
 };

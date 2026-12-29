@@ -1,0 +1,3 @@
+const unsigned short vc1_field_1mv_mbmode_vlc_6[6] = {
+    0x0109, 0x0219, 0x0301, 0x0411, 0x0508, 0x0500,
+};
