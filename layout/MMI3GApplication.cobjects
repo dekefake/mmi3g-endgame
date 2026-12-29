@@ -7713,7 +7713,6 @@ split src/MMI3GApplication/famhi/famhi_l4.cc
 split src/MMI3GApplication/famhi/famhi_l5.cc
 split src/MMI3GApplication/famhi/famhi_l6.cc
 split src/MMI3GApplication/famhi/famhi_p.cc
-split src/MMI3GApplication/famhi/famhi_q.cc
 split src/MMI3GApplication/famhi/famhi_s.cc
 split src/MMI3GApplication/famhi/famhi_u.cc
 split src/MMI3GApplication/famhi/famhi_v.cc
@@ -7725,7 +7724,6 @@ split src/MMI3GApplication/famhi/famhi_zg.cc
 split src/MMI3GApplication/famhi/famhi_zh.cc
 split src/MMI3GApplication/famhi/famhi_zj.cc
 split src/MMI3GApplication/famhi/famhi_zl.cc
-split src/MMI3GApplication/famhi/famhi_zo.cc
 split src/MMI3GApplication/famhi/famhi_zr.cc
 split src/MMI3GApplication/famhi/famhi_zt.cc
 split src/MMI3GApplication/famhi/famhi_zv.cc
@@ -9027,8 +9025,6 @@ split src/MMI3GApplication/fam20/fam20_tw5_hb_hbListTwins.cc
 split src/MMI3GApplication/fam20/fam20_tw5_hb_hbTwins.cc
 split src/MMI3GApplication/fam20/fam20_tw5_media_CMed9Nosib.cc
 split src/MMI3GApplication/fam20/fam20_tw5_sa_msgPayloadNosib.cc
-split src/MMI3GApplication/famhi2/dtormembers_fp_1.cc
-split src/MMI3GApplication/famhi2/dtormembers_fp.cc
 split src/MMI3GApplication/famhi2/famhi2_c1.cc
 split src/MMI3GApplication/famhi2/famhi2_c2.cc
 split src/MMI3GApplication/famhi2/famhi2_ra.cc
@@ -9111,7 +9107,6 @@ split src/MMI3GApplication/famhi2/famhi2_vc4.cc
 split src/MMI3GApplication/famhi2/famhi2_vc5.cc
 split src/MMI3GApplication/famhi2/famhi2_nw.cc
 split src/MMI3GApplication/famhi2/famhi2_nw2.cc
-split src/MMI3GApplication/famr3/dtormembers_fp.cc
 split src/MMI3GApplication/famr3/famr3_a.cc
 split src/MMI3GApplication/famr3/famr3_b.cc
 split src/MMI3GApplication/famr3/famr3_c.cc
@@ -9156,18 +9151,6 @@ split src/MMI3GApplication/famr3/famr3_y3.cc
 split src/MMI3GApplication/famr3/famr3_y4.cc
 split src/MMI3GApplication/famr3/famr3_y5.cc
 split src/MMI3GApplication/famr3/famr3_y6.cc
-split src/MMI3GApplication/famr3/famr3_vdn2c.cc
-split src/MMI3GApplication/famr3/famr3_vdn2d.cc
-split src/MMI3GApplication/famr3/famr3_vdn3c.cc
-split src/MMI3GApplication/famr3/famr3_vdn3d.cc
-split src/MMI3GApplication/famr3/famr3_vdn4c.cc
-split src/MMI3GApplication/famr3/famr3_vdn4d.cc
-split src/MMI3GApplication/famr3/famr3_vdn5c.cc
-split src/MMI3GApplication/famr3/famr3_vdn5d.cc
-split src/MMI3GApplication/famr3/famr3_vdn7c.cc
-split src/MMI3GApplication/famr3/famr3_vdn7d.cc
-split src/MMI3GApplication/famr3/famr3_vdn8c.cc
-split src/MMI3GApplication/famr3/famr3_vdn8d.cc
 split src/MMI3GApplication/famr3/famr3_vl2.cc
 split src/MMI3GApplication/famr3/famr3_vl3.cc
 split src/MMI3GApplication/famr3/famr3_vl4.cc
@@ -9203,9 +9186,6 @@ split src/MMI3GApplication/famr7/oslift_nosib.c
 split src/MMI3GApplication/famr7/famr7_k.cc
 split src/MMI3GApplication/famr7/famr7_m.cc
 split src/MMI3GApplication/famr7/famr7_o.cc
-split src/MMI3GApplication/famr7/listDtorDeleting.cc
-split src/MMI3GApplication/famr7/listRelease.cc
-split src/MMI3GApplication/famr7/listDtorComplete.cc
 split src/MMI3GApplication/famr7/famr7_q.cc
 split src/MMI3GApplication/famr7/famr7_r.cc
 split src/MMI3GApplication/famr7/famr7_s.cc
@@ -18010,3 +17990,11 @@ split src/MMI3GApplication/car/CCarParkingSystemBAPHandlerSetters.cc
 split src/MMI3GApplication/car/CCarDriverAssistanceBAPHandlerSetters.cc
 split src/MMI3GApplication/car/CCarPresCtrlDestructors.cc
 split src/MMI3GApplication/addressbook/CAddressbookPresCtrlSpellerActions.cc
+split src/MMI3GApplication/most/CMostArrayDestructors.cc
+split src/MMI3GApplication/most/CTelephoneRecordListDestructors.cc
+split src/MMI3GApplication/most/CMostPropertyCtlDestructors.cc
+split src/MMI3GApplication/nav/CHBMOSTDiagnosticsDestructor.cc
+split src/MMI3GApplication/lwt/CLwtPoiRouteGeoSearcherDestructor.cc
+split src/MMI3GApplication/audio/CAudioClientChannelDestructor.cc
+split src/MMI3GApplication/tuner/CTIMTunerFblockDestructor.cc
+split src/MMI3GApplication/mapviewer/CGMapViewImplDestructor.cc
