@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CHBDmsAdministrationProxyC1Eii=0x08f5a6cc _ZTV25CHBDmsAdministrationProxy=0x0992ff68 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CHBDmsAdministrationProxyC1Eii=0x08f5a6cc _ZTV25CHBDmsAdministrationProxy=0x0992ff68 */
 #include "CHBString.h"
+
+void *operator new(unsigned size) throw();
 
 const int *administrationAttributeInfo() __asm__("FUN_08f5a670");
 
@@ -40,4 +42,10 @@ private:
 CHBDmsAdministrationProxy::CHBDmsAdministrationProxy(int a, int b)
     : CHBClient(a, b, 26, administrationAttributeInfo(), &m_104, &m_108)
 {
+}
+
+CHBDmsAdministrationProxy *createCHBDmsAdministrationProxy(int a, int b) __asm__("FUN_08f5a734");
+CHBDmsAdministrationProxy *createCHBDmsAdministrationProxy(int a, int b)
+{
+    return new CHBDmsAdministrationProxy(a, b);
 }

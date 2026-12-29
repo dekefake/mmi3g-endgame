@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN17CSPHDialupRequestC1ER14CHBInputStream=0x09179a08 _ZN17CSPHDialupRequestD1Ev=0x091799a4 _ZTV22CSPHDialupRequestEvent=0x099d6108 _ZN22CSPHDialupRequestEventD1Ev=0x09179aa0 _ZN22CSPHDialupRequestEventD0Ev=0x09179ad0 _ZN22CSPHDialupRequestEventC1ER14CHBInputStream=0x09179a68 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN18CSPHDialupResponseC1ERKS_=0x091796a0 _ZN18CSPHDialupResponseC1ER14CHBInputStream=0x09179684 _ZTV23CSPHDialupResponseEvent=0x099d60c0 _ZN23CSPHDialupResponseEventD1Ev=0x0917976c _ZN23CSPHDialupResponseEventD0Ev=0x0917978c _ZN23CSPHDialupResponseEventC1Eiii=0x091796d4 _ZN23CSPHDialupResponseEventC1EiRKS_=0x091796f8 _ZN23CSPHDialupResponseEventC1ER14CHBInputStream=0x09179734 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN17CSPHDialupRequestC1ER14CHBInputStream=0x09179a08 _ZN17CSPHDialupRequestD1Ev=0x091799a4 _ZTV22CSPHDialupRequestEvent=0x099d6108 _ZN22CSPHDialupRequestEventD1Ev=0x09179aa0 _ZN22CSPHDialupRequestEventD0Ev=0x09179ad0 _ZN22CSPHDialupRequestEventC1ER14CHBInputStream=0x09179a68 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN18CSPHDialupResponseC1ERKS_=0x091796a0 _ZN18CSPHDialupResponseC1ER14CHBInputStream=0x09179684 _ZTV23CSPHDialupResponseEvent=0x099d60c0 _ZN23CSPHDialupResponseEventD1Ev=0x0917976c _ZN23CSPHDialupResponseEventD0Ev=0x0917978c _ZN23CSPHDialupResponseEventC1Eiii=0x091796d4 _ZN23CSPHDialupResponseEventC1EiRKS_=0x091796f8 _ZN23CSPHDialupResponseEventC1ER14CHBInputStream=0x09179734 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CSPHDialupRequest {
 public:
@@ -141,4 +143,22 @@ CHBOutputStream &CSPHDialupResponseEvent::write(CHBOutputStream &stream) const
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCSPHDialupResponseEvent(CHBInputStream &stream) __asm__("FUN_0917985c");
+CHBEvent *createCSPHDialupResponseEvent(CHBInputStream &stream)
+{
+    return new CSPHDialupResponseEvent(stream);
+}
+
+CHBEvent *createCSPHDialupResponseEvent(const CSPHDialupResponseEvent &other, int proxy) __asm__("FUN_09179894");
+CHBEvent *createCSPHDialupResponseEvent(const CSPHDialupResponseEvent &other, int proxy)
+{
+    return new CSPHDialupResponseEvent(proxy, other);
+}
+
+CHBEvent *createCSPHDialupRequestEvent(CHBInputStream &stream) __asm__("FUN_09179bac");
+CHBEvent *createCSPHDialupRequestEvent(CHBInputStream &stream)
+{
+    return new CSPHDialupRequestEvent(stream);
 }

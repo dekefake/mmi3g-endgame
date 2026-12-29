@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN11SwdlObject4C2Ev=0x086dad4c _ZN12CPhoneView12D1Ev=0x0875f844 _ZN16CMostPropertyCtlD2Ev=0x080ab768 _ZN18CSGOnOffClientBaseC2EPKc=0x08769b10 _ZN31CASWDLMmiSystemAdapterTargetDelC1Ei=0x086d7ba0 _ZdlPv=0x0807e414 _ZTV12CPhoneView12=0x095e4188 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 .LC0=0x095cbf08 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN11SwdlObject4C2Ev=0x086dad4c _ZN12CPhoneView12D1Ev=0x0875f844 _ZN16CMostPropertyCtlD2Ev=0x080ab768 _ZN18CSGOnOffClientBaseC2EPKc=0x08769b10 _ZN31CASWDLMmiSystemAdapterTargetDelC1Ei=0x086d7ba0 _ZdlPv=0x0807e414 _ZTV12CPhoneView12=0x095e4188 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 .LC0=0x095cbf08 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CSwdlString;
 class COnOffAdapter;
@@ -212,4 +214,10 @@ CASWDLMmiSystemAdapterTargetDel::CASWDLMmiSystemAdapterTargetDel(int value2)
     m_72 = 0;
     m_80 = 0;
     setNotification(-1073741822, 1);
+}
+
+SwdlObject4 *createCASWDLMmiSystemAdapterTargetDel(int value2) __asm__("FUN_086b3728");
+SwdlObject4 *createCASWDLMmiSystemAdapterTargetDel(int value2)
+{
+    return new CASWDLMmiSystemAdapterTargetDel(value2);
 }

@@ -320,3 +320,9 @@ CSmsPresentationController::CSmsPresentationController()
     CSmsShutdownClient::setState(0);
     clear();
 }
+
+CSmsPresentationController *createCSmsPresentationController() __asm__("FUN_0804fcd8");
+CSmsPresentationController *createCSmsPresentationController()
+{
+    return new CSmsPresentationController;
+}

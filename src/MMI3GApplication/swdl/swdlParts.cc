@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CSwdlClientC1EPi=0x086550bc _ZN14CNavStringListC1Ev=0x080642b0 _ZN19CSPHSwdlLoggingStubC2Ev=0x08631864 _ZN19CSWDLDevCtrlLoggingC1Ev=0x08622000 _ZN23CSPSwdlClientClientBaseC2Ei=0x086bf4d8 _ZN9CHBObjectC2Ev=0x08075388 _ZTV19CSWDLDevCtrlLogging=0x095a84a8 _ZTV11CSwdlClient=0x095b25a0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN11CSwdlClientC1EPi=0x086550bc _ZN14CNavStringListC1Ev=0x080642b0 _ZN19CSPHSwdlLoggingStubC2Ev=0x08631864 _ZN19CSWDLDevCtrlLoggingC1Ev=0x08622000 _ZN23CSPSwdlClientClientBaseC2Ei=0x086bf4d8 _ZN9CHBObjectC2Ev=0x08075388 _ZTV19CSWDLDevCtrlLogging=0x095a84a8 _ZTV11CSwdlClient=0x095b25a0 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBObject;
 class CNavStringList;
@@ -101,4 +103,10 @@ CSWDLDevCtrlLogging::CSWDLDevCtrlLogging()
 CSwdlClient::CSwdlClient(int *data)
     : CSPSwdlClientClientBase(*data + 17)
 {
+}
+
+CSWDLDevCtrlLogging *createCSWDLDevCtrlLogging() __asm__("FUN_0804f7ac");
+CSWDLDevCtrlLogging *createCSWDLDevCtrlLogging()
+{
+    return new CSWDLDevCtrlLogging;
 }

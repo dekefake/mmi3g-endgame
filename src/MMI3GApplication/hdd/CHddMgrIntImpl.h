@@ -242,6 +242,7 @@ private:
     CHddMgrIntStub m_stub;
     CHddStateMachine m_stateMachine;
     CHddMgrIntClient m_client;
+    int m_reserved[21];
 };
 
 #endif

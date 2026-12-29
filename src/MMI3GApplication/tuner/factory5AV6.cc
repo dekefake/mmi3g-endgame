@@ -315,4 +315,3 @@ int create091cf014(X091cf014 *a, const int *p)
     t->m_v = p[1];
     return a->reg(t);
 }
-

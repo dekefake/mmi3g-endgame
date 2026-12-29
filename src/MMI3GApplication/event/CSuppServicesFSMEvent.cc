@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZTV12CHBDataEventI20CSuppServicesFSMDataE=0x099e43c4 _ZN12CHBDataEventI20CSuppServicesFSMDataEC2ERKS0_=0x09219e98 _ZN12CHBDataEventI20CSuppServicesFSMDataED2Ev=0x09219ec8 _ZN12CHBDataEventI20CSuppServicesFSMDataED1Ev=0x0921a490 _ZN12CHBDataEventI20CSuppServicesFSMDataED0Ev=0x0921a4b0 _ZTV21CSuppServicesFSMEvent=0x099e43a8 _ZN21CSuppServicesFSMEventC1ERK20CSuppServicesFSMData=0x09219ee8 _ZN21CSuppServicesFSMEventD1Ev=0x0921a568 _ZN21CSuppServicesFSMEventD0Ev=0x0921a588 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSuppServicesFSMEventListener=0x099e43e0 _ZN29CSuppServicesFSMEventListenerC2Ev=0x09218728 _ZN29CSuppServicesFSMEventListenerD2Ev=0x09218708 _ZN29CSuppServicesFSMEventListenerD1Ev=0x0921874c _ZN29CSuppServicesFSMEventListenerD0Ev=0x0921876c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV12CHBDataEventI20CSuppServicesFSMDataE=0x099e43c4 _ZN12CHBDataEventI20CSuppServicesFSMDataEC2ERKS0_=0x09219e98 _ZN12CHBDataEventI20CSuppServicesFSMDataED2Ev=0x09219ec8 _ZN12CHBDataEventI20CSuppServicesFSMDataED1Ev=0x0921a490 _ZN12CHBDataEventI20CSuppServicesFSMDataED0Ev=0x0921a4b0 _ZTV21CSuppServicesFSMEvent=0x099e43a8 _ZN21CSuppServicesFSMEventC1ERK20CSuppServicesFSMData=0x09219ee8 _ZN21CSuppServicesFSMEventD1Ev=0x0921a568 _ZN21CSuppServicesFSMEventD0Ev=0x0921a588 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN16CHBEventReceiverD2Ev=0x080757a0 _ZTV29CSuppServicesFSMEventListener=0x099e43e0 _ZN29CSuppServicesFSMEventListenerC2Ev=0x09218728 _ZN29CSuppServicesFSMEventListenerD2Ev=0x09218708 _ZN29CSuppServicesFSMEventListenerD1Ev=0x0921874c _ZN29CSuppServicesFSMEventListenerD0Ev=0x0921876c */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 struct CSuppServicesFSMData {
     int m_value;
@@ -78,4 +80,10 @@ void CSuppServicesFSMEvent::addReceiver(CHBEventReceiver *receiver)
 void CSuppServicesFSMEvent::removeReceiver(CHBEventReceiver *receiver)
 {
     s_type.remove(receiver);
+}
+
+CHBEvent *createCSuppServicesFSMEvent(const CSuppServicesFSMData &data) __asm__("FUN_09219f0c");
+CHBEvent *createCSuppServicesFSMEvent(const CSuppServicesFSMData &data)
+{
+    return new CSuppServicesFSMEvent(data);
 }

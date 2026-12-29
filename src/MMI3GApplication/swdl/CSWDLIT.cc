@@ -6,6 +6,8 @@
 #include "CSWDLITClient.h"
 #include "CSWFile.h"
 
+void *operator new(unsigned size) throw();
+
 class CSGTelephonyDevicePhoneNotificationEvent {
 public:
     int m_0[6];
@@ -145,4 +147,10 @@ void CSWDLIT::processEvent(const CSGTelephonyDevicePhoneNotificationEvent &event
         const int &state = m_phone->hardwareStatus(result);
         onHardwareStatusUpdate(state, result);
     }
+}
+
+CSWDLIT *createCSWDLIT() __asm__("FUN_0804f860");
+CSWDLIT *createCSWDLIT()
+{
+    return new CSWDLIT;
 }

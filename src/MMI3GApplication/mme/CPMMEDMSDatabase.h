@@ -104,6 +104,7 @@ private:
     CDMSTableList m_tables;
     CDMSStatementList m_statementList;
     CDMSStatements m_statements;
+    int m_reserved[8];
 };
 
 #endif

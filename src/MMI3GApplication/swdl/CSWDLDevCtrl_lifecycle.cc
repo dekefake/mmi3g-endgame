@@ -157,3 +157,9 @@ CSWDLDevCtrl::~CSWDLDevCtrl()
     unsubscribeVersionEvents();
     instanceCount--;
 }
+
+CSWDLDevCtrl *createCSWDLDevCtrl() __asm__("FUN_0804f6c4");
+CSWDLDevCtrl *createCSWDLDevCtrl()
+{
+    return new CSWDLDevCtrl(0);
+}

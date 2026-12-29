@@ -455,4 +455,3 @@ T091c3a60 *create091c3a60(void *x, const int *p)
 {
     return new T091c3a60(p + 2, 514, *p);
 }
-

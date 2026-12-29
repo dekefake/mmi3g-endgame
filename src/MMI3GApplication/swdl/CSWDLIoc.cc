@@ -3,6 +3,8 @@
 #include "CSWDLIoc.h"
 #include "CASWDownloadCtrlDataContainerCore.h"
 
+void *operator new(unsigned size) throw();
+
 extern const char s_name[] __asm__("s_095c4090");
 extern const char s_variant[] __asm__("s_095c4098");
 extern const char s_plus[] __asm__("d_095c40a0");
@@ -18,4 +20,10 @@ CSWDLIoc::CSWDLIoc()
     int swVersion = container->iocSwVersion();
     m_client = new CSWDLIocClient(name, hwVersion, swVersion);
     container->setIocName(name);
+}
+
+CSWDLIoc *createCSWDLIoc() __asm__("FUN_0804f890");
+CSWDLIoc *createCSWDLIoc()
+{
+    return new CSWDLIoc;
 }

@@ -162,6 +162,7 @@ private:
     ENavTraceStatus m_traceStatus;
     CNavSegmentId m_segmentId2;
     CNavVersionInfo m_versionInfo;
+    int m_reserved[3];
 };
 
 #endif

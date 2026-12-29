@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN15CScoutModeNamesC1EP10SValueNamei=0x082b654c _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN17CGNavDevRecordingC1EP12CGNavDevCtrl=0x08d8ea40 _ZN13CGNavDevSDSSMC1EP12CGNavDevCtrl=0x08d92db0 _ZTV17CGNavDevRecording=0x09848628 _ZTV13CGNavDevSDSSM=0x098494a8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN15CScoutModeNamesC1EP10SValueNamei=0x082b654c _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN17CGNavDevRecordingC1EP12CGNavDevCtrl=0x08d8ea40 _ZN13CGNavDevSDSSMC1EP12CGNavDevCtrl=0x08d92db0 _ZTV17CGNavDevRecording=0x09848628 _ZTV13CGNavDevSDSSM=0x098494a8 */
 #include "CHBString.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CGNavDevCtrl;
 class SValueName;
@@ -91,4 +93,20 @@ CGNavDevRecording::CGNavDevRecording(CGNavDevCtrl *navDevCtrl)
 CGNavDevSDSSM::CGNavDevSDSSM(CGNavDevCtrl *navDevCtrl)
     : CGNavDevMachine(CHBString(sCGNavDevSDSSM), navDevCtrl)
 {
+}
+
+class CGNavDevStateMachineFactory {
+public:
+    CGNavDevSDSSM *createSDSSM(CGNavDevCtrl *navDevCtrl) __asm__("FUN_08d7bca0");
+    CGNavDevRecording *createRecording(CGNavDevCtrl *navDevCtrl) __asm__("FUN_08d7bdf0");
+};
+
+CGNavDevSDSSM *CGNavDevStateMachineFactory::createSDSSM(CGNavDevCtrl *navDevCtrl)
+{
+    return new CGNavDevSDSSM(navDevCtrl);
+}
+
+CGNavDevRecording *CGNavDevStateMachineFactory::createRecording(CGNavDevCtrl *navDevCtrl)
+{
+    return new CGNavDevRecording(navDevCtrl);
 }

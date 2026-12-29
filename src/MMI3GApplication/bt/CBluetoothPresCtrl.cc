@@ -3,6 +3,8 @@
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
 
+void *operator new(unsigned size) throw();
+
 enum { JOB_INQUIRY = 1 };
 enum { ERROR_GENERAL = 3 };
 enum { BT_TARGET_ON = 0, BT_TARGET_OFF = 1, BT_TARGET_ON_PERSIST = 2, BT_TARGET_OFF_PERSIST = 3 };
@@ -4380,4 +4382,10 @@ void CBluetoothPresCtrl::informationPairingComplete(const CBTDevice &device)
 CSGBluetooth *CBluetoothPresCtrl::getBluetooth()
 {
     return m_bluetooth;
+}
+
+C_09638914_480 *createCBluetoothPresCtrl() __asm__("FUN_0804f3ac");
+C_09638914_480 *createCBluetoothPresCtrl()
+{
+    return new CBluetoothPresCtrl;
 }

@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CPNADTelFactoryC1Ev=0x084230b4 _ZN18CGTelephonyDevCtrlC2EP15CPNADTelFactory=0x08419684 _ZN19CSGNADTelephonyStubC2Ev=0x08469d10 _ZN6ObjectC1Ev=0x08422f20 _ZTV6Object=0x0950e6d8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CPNADTelFactoryC1Ev=0x084230b4 _ZN18CGTelephonyDevCtrlC2EP15CPNADTelFactory=0x08419684 _ZN19CSGNADTelephonyStubC2Ev=0x08469d10 _ZN6ObjectC1Ev=0x08422f20 _ZTV6Object=0x0950e6d8 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class MiscObject2;
 class MiscObject3;
@@ -180,9 +182,18 @@ public:
 
     int m_pad768[33];
     CPNADTelFactory m_900;
+
+private:
+    int m_reserved[6];
 };
 
 Object::Object()
     : CGTelephonyDevCtrl(&m_900)
 {
+}
+
+Object *createObject() __asm__("FUN_0804f694");
+Object *createObject()
+{
+    return new Object;
 }

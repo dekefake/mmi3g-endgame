@@ -611,9 +611,12 @@ history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.p
   (`XResponseEvent` in `event/XEvents.cc`), the method name from the `SPHx::RPST_*` table behind `XIdConversion` and
   `XNames`, or from an `UPD_ID_response*` trace in a `processEvent` of that interface; without either it is
   `sendResponseN`.
-- `hb/factoryInst.cc` (`tools/genfactory.py`): the `T *create(args) { return new T(args); }` factories (class
-  `operator new(unsigned) throw()` mapped to 0x807e738, an incoming-argument `int` constructor); about 340 candidates
-  remain, mostly factories that return a base sub-object (`mov #N,r0` null path, `add #N,r0`).
+- Factories (`X *createX(args) { return new X(args); }`) stand next to the class they create, with the constructor's
+  parameter types; `hb/factoryInst.cc` and `hb/factoryInst2.cc` (`tools/genfactory.py`) hold those whose constructor has
+  no real class name yet or whose class does not match with the allocated size. A factory that returns a base sub-object
+  returns that base class. The size in `new` is the size of the class: an event of 60 bytes without data members has an
+  empty payload member, and the last member of a proxy is its array of attribute versions. A one-argument event factory
+  takes the event's payload and is called by the `send` function 0x38 behind it (`createX(data)->send()`).
 - These files are generated from the asm and match function by function; delete a function from them when it is matched
   by hand elsewhere (duplicate symbol).
 - `CSGObjectAccessDevice` (`media/CSGObjectAccessDeviceResp.cc`, `Req.cc`, `Empty.cc`; `tools/genobjaccessresp.py`,

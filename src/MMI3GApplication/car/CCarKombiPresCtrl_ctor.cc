@@ -156,3 +156,9 @@ CCarKombiPresCtrl::~CCarKombiPresCtrl()
         CSPHPersistenceProxy::release(sPersistencePresCtrl);
     }
 }
+
+CCarKombiPresCtrl *createCCarKombiPresCtrl() __asm__("FUN_0804e16c");
+CCarKombiPresCtrl *createCCarKombiPresCtrl()
+{
+    return new CCarKombiPresCtrl;
+}

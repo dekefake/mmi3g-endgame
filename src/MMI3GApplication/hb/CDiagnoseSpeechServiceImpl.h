@@ -119,4 +119,5 @@ private:
     int m_120;
     M124 m_124;
     M134 m_134;
+    int m_reserved[6];
 };

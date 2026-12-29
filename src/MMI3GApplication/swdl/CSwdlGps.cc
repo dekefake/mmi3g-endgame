@@ -5,6 +5,8 @@
 #include "CHBTrace.h"
 #include "CSwdlGpsClient.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo s_traceTimer __asm__("d_09ce4c54");
 extern const char s_name[] __asm__("s_095c26fc");
 extern const char s_device[] __asm__("s_095c2620");
@@ -57,4 +59,10 @@ void CSwdlGps::onTimer(const CSWTimer *timer)
         }
         reset();
     }
+}
+
+CSwdlGps *createCSwdlGps() __asm__("FUN_0804f830");
+CSwdlGps *createCSwdlGps()
+{
+    return new CSwdlGps;
 }

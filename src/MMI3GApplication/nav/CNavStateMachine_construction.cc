@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13SNavListCopy2C1ERKS_=0x0856a410 _ZN15CGNavAppOnOffSMC2Eiii=0x08144dc0 _ZN16CGMapTrafficAreaC1Ev=0x08d65b54 _ZN5SDataC1ERKS_=0x0856a3b4 _ZN6SData2C2Ev=0x08da559c _ZN6SData3C1Ev=0x0856cbc8 _ZN6SData4C1Ev=0x0856cc74 _ZN6SData5C1Eiii=0x0856ef08 _ZTV6SData4=0x09562bf0 _ZTV6SData5=0x0956386c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13SNavListCopy2C1ERKS_=0x0856a410 _ZN15CGNavAppOnOffSMC2Eiii=0x08144dc0 _ZN16CGMapTrafficAreaC1Ev=0x08d65b54 _ZN5SDataC1ERKS_=0x0856a3b4 _ZN6SData2C2Ev=0x08da559c _ZN6SData3C1Ev=0x0856cbc8 _ZN6SData4C1Ev=0x0856cc74 _ZN6SData5C1Eiii=0x0856ef08 _ZTV6SData4=0x09562bf0 _ZTV6SData5=0x0956386c */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class SData {
 public:
@@ -86,6 +88,9 @@ public:
 
     SData3 m_128;
     CGMapTrafficArea m_168;
+
+private:
+    int m_reserved[6];
 };
 
 class CGNavAppOnOffSM {
@@ -153,4 +158,10 @@ SData4::SData4()
 SData5::SData5(int value, int value2, int value3)
     : CGNavAppOnOffSM(value, value2, value3)
 {
+}
+
+CHBInterface2 *createSData4() __asm__("FUN_0855f004");
+CHBInterface2 *createSData4()
+{
+    return new SData4;
 }

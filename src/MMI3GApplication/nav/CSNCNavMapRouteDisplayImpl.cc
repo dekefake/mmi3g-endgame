@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN26CSNCNavMapRouteDisplayImplC1Ev=0x081e634c _ZTV26CSNCNavMapRouteDisplayImpl=0x094114b4 _ZN10CMrdObjectC2Ev=0x08075388 _ZN26CSNCNavMapRouteDisplayStubC2Ev=0x08e56088 _ZN14CMrdRingReaderC2Ev=0x08e45ecc _ZN17CMrdEventReceiverC2Ev=0x081e60f4 _ZN21CNavPositionConverterC1ERK11CNavMapArea=0x08e59574 _ZN21CNavPositionConverterD1Ev=0x08e59598 _ZThn172_N26CSNCNavMapRouteDisplayImpl12processEventERK9CMrdEvent=0x081e5e30 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN26CSNCNavMapRouteDisplayImplC1Ev=0x081e634c _ZTV26CSNCNavMapRouteDisplayImpl=0x094114b4 _ZN10CMrdObjectC2Ev=0x08075388 _ZN26CSNCNavMapRouteDisplayStubC2Ev=0x08e56088 _ZN14CMrdRingReaderC2Ev=0x08e45ecc _ZN17CMrdEventReceiverC2Ev=0x081e60f4 _ZN21CNavPositionConverterC1ERK11CNavMapArea=0x08e59574 _ZN21CNavPositionConverterD1Ev=0x08e59598 _ZThn172_N26CSNCNavMapRouteDisplayImpl12processEventERK9CMrdEvent=0x081e5e30 */
 #include "CSNCNavMapRouteDisplayImpl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceProcessEvent __asm__("d_09a76540");
 extern const CHBTraceInfo traceReadRingSpeicher __asm__("d_09a76534");
@@ -135,4 +137,10 @@ void CSNCNavMapRouteDisplayImpl::requestGetSegments(const CHBMessageAddress &cli
     isStored = storeDataInRingspeicher(&message, messageSize(&message, payload));
     if (!isStored)
         reportError(client, REQUEST_GET_SEGMENTS, ERROR_NOT_AVAILABLE, 0);
+}
+
+CSNCNavMapRouteDisplayImpl *createCSNCNavMapRouteDisplayImpl() __asm__("FUN_0804eb60");
+CSNCNavMapRouteDisplayImpl *createCSNCNavMapRouteDisplayImpl()
+{
+    return new CSNCNavMapRouteDisplayImpl;
 }

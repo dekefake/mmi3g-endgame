@@ -294,4 +294,3 @@ int create091c37cc(X091c37cc *a, const int *p)
     t->m_v = p[1];
     return a->reg(t);
 }
-

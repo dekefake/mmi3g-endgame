@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN27CHBSWDLJobFinishedEventDataC1ERKS_=0x08f9db00 _ZN27CHBSWDLJobFinishedEventDataD1Ev=0x08f9db34 _ZTV12CHBDataEventI27CHBSWDLJobFinishedEventDataE=0x09948728 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataEC2ERKS0_=0x08f9e430 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED2Ev=0x08f9e2fc _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED1Ev=0x08f9e5a0 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED0Ev=0x08f9e5d0 _ZTV23CHBSWDLJobFinishedEvent=0x0994870c _ZN23CHBSWDLJobFinishedEventC1ERK27CHBSWDLJobFinishedEventData=0x08f9e468 _ZN23CHBSWDLJobFinishedEventD1Ev=0x08f9e744 _ZN23CHBSWDLJobFinishedEventD0Ev=0x08f9e764 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN27CHBSWDLJobFinishedEventDataC1ERKS_=0x08f9db00 _ZN27CHBSWDLJobFinishedEventDataD1Ev=0x08f9db34 _ZTV12CHBDataEventI27CHBSWDLJobFinishedEventDataE=0x09948728 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataEC2ERKS0_=0x08f9e430 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED2Ev=0x08f9e2fc _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED1Ev=0x08f9e5a0 _ZN12CHBDataEventI27CHBSWDLJobFinishedEventDataED0Ev=0x08f9e5d0 _ZTV23CHBSWDLJobFinishedEvent=0x0994870c _ZN23CHBSWDLJobFinishedEventC1ERK27CHBSWDLJobFinishedEventData=0x08f9e468 _ZN23CHBSWDLJobFinishedEventD1Ev=0x08f9e744 _ZN23CHBSWDLJobFinishedEventD0Ev=0x08f9e764 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBSWDLJobFinishedEventData {
 public:
@@ -66,4 +68,10 @@ void CHBSWDLJobFinishedEvent::addReceiver(CHBEventReceiver *receiver)
 void CHBSWDLJobFinishedEvent::removeReceiver(CHBEventReceiver *receiver)
 {
     s_type.remove(receiver);
+}
+
+CHBEvent *createCHBSWDLJobFinishedEvent(const CHBSWDLJobFinishedEventData &data) __asm__("FUN_08f9e48c");
+CHBEvent *createCHBSWDLJobFinishedEvent(const CHBSWDLJobFinishedEventData &data)
+{
+    return new CHBSWDLJobFinishedEvent(data);
 }

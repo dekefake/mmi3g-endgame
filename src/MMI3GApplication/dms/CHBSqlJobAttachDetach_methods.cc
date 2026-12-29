@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10SDmsRecordC1Ev=0x08321fa0 _ZN12CBthsIntListC1Ev=0x08073e7c _ZN12CHBSqlSchemaC1Ev=0x08324248 _ZN13CHBBinaryDataC1Ev=0x0832c774 _ZN14CNavStringListC1Ev=0x080642b0 _ZN15CHBVariantEntryD1Ev=0x08327254 _ZN17CHBVariantMapBaseD1Ev=0x08327404 _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZN21CHBSqlJobAttachDetachC1EiiiRK9CHBStringS2_=0x083217a4 _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN6SData6C1Ev=0x08324228 _ZN6SData7C1Ei=0x083275b0 _ZN6SData8C1Eii=0x08327670 _ZN6SData9C1Ei=0x08327fa4 _ZN7SData10C1Eii=0x08328040 _ZN9CHBSqlJobC2Eiii=0x08321cc0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV17CHBVariantMapBase=0x09489414 _ZTV21CHBSqlJobAttachDetach=0x09488928 _ZTV25CHBSqlSerializedRecordset=0x09488a10 _ZTV6SData8=0x09489400 _ZTV7SData10=0x09489474 _ZdlPv=0x0807e414 atomic_add=0x0804992c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN10SDmsRecordC1Ev=0x08321fa0 _ZN12CBthsIntListC1Ev=0x08073e7c _ZN12CHBSqlSchemaC1Ev=0x08324248 _ZN13CHBBinaryDataC1Ev=0x0832c774 _ZN14CNavStringListC1Ev=0x080642b0 _ZN15CHBVariantEntryD1Ev=0x08327254 _ZN17CHBVariantMapBaseD1Ev=0x08327404 _ZN20CVariantColumnObjectC2Ev=0x0832b27c _ZN21CHBSqlJobAttachDetachC1EiiiRK9CHBStringS2_=0x083217a4 _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN6SData6C1Ev=0x08324228 _ZN6SData7C1Ei=0x083275b0 _ZN6SData8C1Eii=0x08327670 _ZN6SData9C1Ei=0x08327fa4 _ZN7SData10C1Eii=0x08328040 _ZN9CHBSqlJobC2Eiii=0x08321cc0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV17CHBVariantMapBase=0x09489414 _ZTV21CHBSqlJobAttachDetach=0x09488928 _ZTV25CHBSqlSerializedRecordset=0x09488a10 _ZTV6SData8=0x09489400 _ZTV7SData10=0x09489474 _ZdlPv=0x0807e414 atomic_add=0x0804992c */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class SData3;
 class CHBOutputStream;
@@ -193,6 +195,9 @@ public:
     int m_16;
     int m_20;
     SData7 m_24;
+
+private:
+    int m_reserved[3];
 };
 
 class CDmsContainerRef {
@@ -227,6 +232,9 @@ public:
     int m_16;
     int m_20;
     SData9 m_24;
+
+private:
+    int m_reserved[4];
 };
 
 class CHBSqlSerializedRecordsetMember {
@@ -319,4 +327,16 @@ int CDmsOptionTable::find(const CHBString &name, CDmsListItemB &value)
 SData10::SData10(int value, int value2)
     : m_8(0), m_12(value), m_16(value), m_20(value2), m_24(value)
 {
+}
+
+SData8 *createSData8(int value, int value2) __asm__("FUN_083276b8");
+SData8 *createSData8(int value, int value2)
+{
+    return new SData8(value, value2);
+}
+
+SData10 *createSData10(int value, int value2) __asm__("FUN_08328088");
+SData10 *createSData10(int value, int value2)
+{
+    return new SData10(value, value2);
 }

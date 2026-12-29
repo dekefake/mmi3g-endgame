@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN14CSPHDialupStubC2Ev=0x09179008 _ZN14CSPHDialupStubD2Ev=0x09179034 _ZN14CHBDebugClientC2Ev=0x08075388 _ZN14CHBDebugClientD2Ev=0x080753b4 _ZN16CTelephonyClientC2EPKc=0x087307e0 _ZN16CTelephonyClientD2Ev=0x0873084c _ZN13CDialUpClientC2EPKc=0x08fdcd0c _ZN13CDialUpClientD2Ev=0x08fdcd78 _ZTV15CDialupPresCtrl=0x096a0cd0 _ZN15CDialupPresCtrlC1Ev=0x088cb894 _ZN15CDialupPresCtrlD1Ev=0x088cbb9c _ZN15CDialupPresCtrlD0Ev=0x088cbc84 _ZThn172_N15CDialupPresCtrlD1Ev=0x088cbb54 _ZThn156_N15CDialupPresCtrlD1Ev=0x088cbb64 _ZThn144_N15CDialupPresCtrlD1Ev=0x088cbb74 _ZThn128_N15CDialupPresCtrlD1Ev=0x088cbb84 _ZThn108_N15CDialupPresCtrlD1Ev=0x088cbb90 _ZThn172_N15CDialupPresCtrlD0Ev=0x088cbc3c _ZThn156_N15CDialupPresCtrlD0Ev=0x088cbc4c _ZThn144_N15CDialupPresCtrlD0Ev=0x088cbc5c _ZThn128_N15CDialupPresCtrlD0Ev=0x088cbc6c _ZThn108_N15CDialupPresCtrlD0Ev=0x088cbc78 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN14CSPHDialupStubC2Ev=0x09179008 _ZN14CSPHDialupStubD2Ev=0x09179034 _ZN14CHBDebugClientC2Ev=0x08075388 _ZN14CHBDebugClientD2Ev=0x080753b4 _ZN16CTelephonyClientC2EPKc=0x087307e0 _ZN16CTelephonyClientD2Ev=0x0873084c _ZN13CDialUpClientC2EPKc=0x08fdcd0c _ZN13CDialUpClientD2Ev=0x08fdcd78 _ZTV15CDialupPresCtrl=0x096a0cd0 _ZN15CDialupPresCtrlC1Ev=0x088cb894 _ZN15CDialupPresCtrlD1Ev=0x088cbb9c _ZN15CDialupPresCtrlD0Ev=0x088cbc84 _ZThn172_N15CDialupPresCtrlD1Ev=0x088cbb54 _ZThn156_N15CDialupPresCtrlD1Ev=0x088cbb64 _ZThn144_N15CDialupPresCtrlD1Ev=0x088cbb74 _ZThn128_N15CDialupPresCtrlD1Ev=0x088cbb84 _ZThn108_N15CDialupPresCtrlD1Ev=0x088cbb90 _ZThn172_N15CDialupPresCtrlD0Ev=0x088cbc3c _ZThn156_N15CDialupPresCtrlD0Ev=0x088cbc4c _ZThn144_N15CDialupPresCtrlD0Ev=0x088cbc5c _ZThn128_N15CDialupPresCtrlD0Ev=0x088cbc6c _ZThn108_N15CDialupPresCtrlD0Ev=0x088cbc78 */
 #include "CDialupPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceConstructor __asm__("d_09d01590");
 extern const char textStarted[] __asm__("s_096a1014");
@@ -17,4 +19,10 @@ CDialupPresCtrl::CDialupPresCtrl() : CTelephonyClient(telephonyName), CDialUpCli
 CDialupPresCtrl::~CDialupPresCtrl()
 {
     instance = 0;
+}
+
+CHBDebugClient *createCDialupPresCtrl() __asm__("FUN_08050644");
+CHBDebugClient *createCDialupPresCtrl()
+{
+    return new CDialupPresCtrl;
 }

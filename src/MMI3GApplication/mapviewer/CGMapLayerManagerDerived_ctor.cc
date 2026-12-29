@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN21CGMapLayerManagerImplC2ERK12CMapInitInfoi=0x08d5c0e4 _ZTV24CGMapLayerManagerDerived=0x0955b6c0 _ZN24CGMapLayerManagerDerivedC1Ev=0x08557130 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CGMapLayerManagerImplC2ERK12CMapInitInfoi=0x08d5c0e4 _ZTV24CGMapLayerManagerDerived=0x0955b6c0 _ZN24CGMapLayerManagerDerivedC1Ev=0x08557130 */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 struct CMapInitInfo {
     CMapInitInfo()
@@ -36,9 +38,18 @@ public:
 class CGMapLayerManagerDerived : public CGMapLayerManagerImpl {
 public:
     CGMapLayerManagerDerived();
+
+private:
+    int m_reserved[19];
 };
 
 CGMapLayerManagerDerived::CGMapLayerManagerDerived()
     : CGMapLayerManagerImpl(CMapInitInfo(), 0)
 {
+}
+
+CGMapLayerManagerBase108 *createCGMapLayerManagerDerived() __asm__("FUN_0804eed0");
+CGMapLayerManagerBase108 *createCGMapLayerManagerDerived()
+{
+    return new CGMapLayerManagerDerived;
 }

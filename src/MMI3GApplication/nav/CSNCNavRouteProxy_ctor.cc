@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1Eii=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1Eii=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c */
 #include "CHBString.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -116,9 +118,16 @@ private:
     CHBString m_2680;
     CHBByteBuffer m_2684;
     CNavValue81b030c m_2708;
+    int m_reserved[4];
 };
 
 CSNCNavRouteProxy::CSNCNavRouteProxy(int client, int server)
     : CHBProxy(client, server, 39, requestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSNCNavRouteProxy *createCSNCNavRouteProxy(int client, int server) __asm__("FUN_081d35bc");
+CSNCNavRouteProxy *createCSNCNavRouteProxy(int client, int server)
+{
+    return new CSNCNavRouteProxy(client, server);
 }

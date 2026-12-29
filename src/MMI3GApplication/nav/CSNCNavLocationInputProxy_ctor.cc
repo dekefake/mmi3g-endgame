@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavLocationInputProxy=0x0940f250 _ZN25CSNCNavLocationInputProxyC1Eii=0x081d86d4 _ZN16CNavValue81d7c70C1Ev=0x081d7c70 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3b37cC1Ei=0x08e3b37c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN16CNavValue8e3a194C1Ev=0x08e3a194 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavLocationInputProxy=0x0940f250 _ZN25CSNCNavLocationInputProxyC1Eii=0x081d86d4 _ZN16CNavValue81d7c70C1Ev=0x081d7c70 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3b37cC1Ei=0x08e3b37c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN16CNavValue8e3a194C1Ev=0x08e3a194 */
 #include "CHBString.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -108,4 +110,10 @@ private:
 CSNCNavLocationInputProxy::CSNCNavLocationInputProxy(int client, int server)
     : CHBProxy(client, server, 29, requestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSNCNavLocationInputProxy *createCSNCNavLocationInputProxy(int client, int server) __asm__("FUN_081d87f4");
+CSNCNavLocationInputProxy *createCSNCNavLocationInputProxy(int client, int server)
+{
+    return new CSNCNavLocationInputProxy(client, server);
 }

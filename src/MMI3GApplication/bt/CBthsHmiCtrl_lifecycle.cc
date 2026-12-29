@@ -4,6 +4,8 @@
 
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 class CBthsHandler;
 
 CBthsHandler *bthsHandler(void *owner) __asm__("FUN_088251b8") __attribute__((const));
@@ -325,4 +327,10 @@ CBthsHmiCtrl::~CBthsHmiCtrl()
     delete m_updater;
     delete m_timer;
     delete m_serviceTimer;
+}
+
+CPresCtrlBase *createCBthsHmiCtrl() __asm__("FUN_0804f4ac");
+CPresCtrlBase *createCBthsHmiCtrl()
+{
+    return new CBthsHmiCtrl;
 }

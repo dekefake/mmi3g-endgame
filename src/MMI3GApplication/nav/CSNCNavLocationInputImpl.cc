@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9SNavOrderC1EiRK17CHBMessageAddress=0x08e46c10 _ZN9SNavOrderD1Ev=0x08e46c2c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN24CSNCNavLocationInputImplC1Ev=0x081e1fac _ZTV24CSNCNavLocationInputImpl=0x0940fd28 _ZN20CLocationInputObjectC2Ev=0x08075388 _ZN24CSNCNavLocationInputStubC2Ev=0x08e54e18 _ZN24CLocationInputRingReaderC2Ev=0x08e45ecc _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN16SValueListStatusC1Ev=0x081d7c70 _ZN16SValueListStatusD1Ev=0x081d7c58 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9SNavOrderC1EiRK17CHBMessageAddress=0x08e46c10 _ZN9SNavOrderD1Ev=0x08e46c2c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN24CSNCNavLocationInputImplC1Ev=0x081e1fac _ZTV24CSNCNavLocationInputImpl=0x0940fd28 _ZN20CLocationInputObjectC2Ev=0x08075388 _ZN24CSNCNavLocationInputStubC2Ev=0x08e54e18 _ZN24CLocationInputRingReaderC2Ev=0x08e45ecc _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN16SValueListStatusC1Ev=0x081d7c70 _ZN16SValueListStatusD1Ev=0x081d7c58 */
 #include "CNavDataQueue.h"
 #include "CSNCNavLocationInputImpl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceStoreData __asm__("d_09a76418");
 extern const char textStoreError[] __asm__("s_0940fe38");
@@ -61,4 +63,10 @@ void CSNCNavLocationInputImpl::finishRequest(const CHBMessageAddress &client, in
             reportError(client, request, ERROR_BUSY, 1);
         }
     }
+}
+
+CSNCNavLocationInputImpl *createCSNCNavLocationInputImpl() __asm__("FUN_0804e804");
+CSNCNavLocationInputImpl *createCSNCNavLocationInputImpl()
+{
+    return new CSNCNavLocationInputImpl;
 }

@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHCarComfortProxyC1Eii=0x0914f0c0 _ZTV19CSPHCarComfortProxy=0x099d3e78 _ZN12Attribute100C1Ev=0x0914b02c _ZN12Attribute180C1Ev=0x0914b0f0 _ZN12Attribute212C1Ev=0x0914b23c _ZN12Attribute252C1Ev=0x0914b300 _ZN12Attribute276C1Ev=0x0914b3a4 _ZN12Attribute300C1Ev=0x0914b448 _ZN12Attribute324C1Ev=0x0914b580 _ZN12Attribute344C1Ev=0x0914b4ec _ZN12Attribute368C1Ev=0x0914b614 _ZN12Attribute440C1Ev=0x0914b738 _ZN12Attribute464C1Ev=0x0914b7d0 _ZN12Attribute472C1Ev=0x0914b848 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHCarComfortProxyC1Eii=0x0914f0c0 _ZTV19CSPHCarComfortProxy=0x099d3e78 _ZN12Attribute100C1Ev=0x0914b02c _ZN12Attribute180C1Ev=0x0914b0f0 _ZN12Attribute212C1Ev=0x0914b23c _ZN12Attribute252C1Ev=0x0914b300 _ZN12Attribute276C1Ev=0x0914b3a4 _ZN12Attribute300C1Ev=0x0914b448 _ZN12Attribute324C1Ev=0x0914b580 _ZN12Attribute344C1Ev=0x0914b4ec _ZN12Attribute368C1Ev=0x0914b614 _ZN12Attribute440C1Ev=0x0914b738 _ZN12Attribute464C1Ev=0x0914b7d0 _ZN12Attribute472C1Ev=0x0914b848 */
+
+void *operator new(unsigned size) throw();
 
 const int *attributeInfo() __asm__("FUN_0914f068");
 
@@ -103,10 +105,16 @@ private:
     Attribute464 m_464;
     Attribute472 m_472;
     char m_476[44];
-    int m_520;
+    int m_520[37];
 };
 
 CSPHCarComfortProxy::CSPHCarComfortProxy(int a, int b)
-    : CHBClient(a, b, 64, attributeInfo(), &m_520, 0)
+    : CHBClient(a, b, 64, attributeInfo(), m_520, 0)
 {
+}
+
+CSPHCarComfortProxy *createCSPHCarComfortProxy(int a, int b) __asm__("FUN_0914f1e4");
+CSPHCarComfortProxy *createCSPHCarComfortProxy(int a, int b)
+{
+    return new CSPHCarComfortProxy(a, b);
 }

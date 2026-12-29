@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CHBSocketStreamD2Ev=0x08c76fb8 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN18CSGOnOffClientBaseD2Ev=0x08769b7c _ZN22CRBLogSoftwareDownloadD2Ev=0x086c786c _ZN22CSPHSwdlDeviceInfoStubC2Ev=0x086325b8 _ZN22CSWDLDevCtrlDeviceInfoC1Ev=0x0862356c _ZN23CSwdlVersionEventClientC2Ev=0x0860cbc0 _ZN24CHBServiceStatusListenerD2Ev=0x0808addc _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN26CSGMostSubsystemClientBaseD2Ev=0x08dd34b0 _ZN29CRBLogDevCtrlSoftwareDownloadD1Ev=0x0869a98c _ZN9CHBObjectC2Ev=0x08075388 _ZdlPv=0x0807e414 _ZTV22CSWDLDevCtrlDeviceInfo=0x095a85dc _ZTV29CRBLogDevCtrlSoftwareDownload=0x095be500 _ZTV25CASWDLCheckedSocketStream=0x095c677c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CHBSocketStreamD2Ev=0x08c76fb8 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN18CSGOnOffClientBaseD2Ev=0x08769b7c _ZN22CRBLogSoftwareDownloadD2Ev=0x086c786c _ZN22CSPHSwdlDeviceInfoStubC2Ev=0x086325b8 _ZN22CSWDLDevCtrlDeviceInfoC1Ev=0x0862356c _ZN23CSwdlVersionEventClientC2Ev=0x0860cbc0 _ZN24CHBServiceStatusListenerD2Ev=0x0808addc _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN26CSGMostSubsystemClientBaseD2Ev=0x08dd34b0 _ZN29CRBLogDevCtrlSoftwareDownloadD1Ev=0x0869a98c _ZN9CHBObjectC2Ev=0x08075388 _ZdlPv=0x0807e414 _ZTV22CSWDLDevCtrlDeviceInfo=0x095a85dc _ZTV29CRBLogDevCtrlSoftwareDownload=0x095be500 _ZTV25CASWDLCheckedSocketStream=0x095c677c */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class SwdlObject6;
 class SwdlObject7;
@@ -408,4 +410,10 @@ CASWDLCheckedSocketStream::~CASWDLCheckedSocketStream()
         opDeleteArr(value);
         m_16 = 0;
     }
+}
+
+CSWDLDevCtrlDeviceInfo *createCSWDLDevCtrlDeviceInfo() __asm__("FUN_0804f77c");
+CSWDLDevCtrlDeviceInfo *createCSWDLDevCtrlDeviceInfo()
+{
+    return new CSWDLDevCtrlDeviceInfo;
 }

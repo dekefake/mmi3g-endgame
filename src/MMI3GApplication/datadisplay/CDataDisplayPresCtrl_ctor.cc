@@ -404,3 +404,9 @@ void CDataDisplayPresCtrl::processResetMembers()
     m_2e0 = 0;
     m_2db = 0;
 }
+
+CDataDisplayPresCtrl *createCDataDisplayPresCtrl() __asm__("FUN_0804df90");
+CDataDisplayPresCtrl *createCDataDisplayPresCtrl()
+{
+    return new CDataDisplayPresCtrl;
+}

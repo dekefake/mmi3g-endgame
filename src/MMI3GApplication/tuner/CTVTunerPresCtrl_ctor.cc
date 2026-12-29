@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/lmgr */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CTVEpgDataVectorC1Ev=0x0847516c _ZN16CTVTunerPresCtrlC1Ev=0x089b0478 _ZTV16CTVTunerPresCtrl=0x09713f78 _ZN13CTVTunerProxyC2Ev=0x091bef64 _ZN16CTVTunerListenerC2Ev=0x08478ef4 _ZN24CVideoManagementListenerC2Ev=0x0847e948 _ZN17CTVTunerSubSystemC2Ev=0x08fbae8c _ZN12CPersistenceC2Ev=0x08527134 _ZN18CPersistenceClientC2Ev=0x0871a370 _ZN13CPresCtrlBaseC2Ev=0x08075388 gf_dev_attach=0x08049cc8 gf_display_attach=0x0804ae80 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CTVEpgDataVectorC1Ev=0x0847516c _ZN16CTVTunerPresCtrlC1Ev=0x089b0478 _ZTV16CTVTunerPresCtrl=0x09713f78 _ZN13CTVTunerProxyC2Ev=0x091bef64 _ZN16CTVTunerListenerC2Ev=0x08478ef4 _ZN24CVideoManagementListenerC2Ev=0x0847e948 _ZN17CTVTunerSubSystemC2Ev=0x08fbae8c _ZN12CPersistenceC2Ev=0x08527134 _ZN18CPersistenceClientC2Ev=0x0871a370 _ZN13CPresCtrlBaseC2Ev=0x08075388 gf_dev_attach=0x08049cc8 gf_display_attach=0x0804ae80 */
 #include "CTVTunerPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 struct gf_display_info_t {
     int m_0[2];
@@ -122,4 +124,10 @@ CTVTunerPresCtrl::CTVTunerPresCtrl()
     trace.info(s_09714960, lmgrUpdateVfb(AUX2_DISPLAYABLE));
     trace.info(s_09714998, lmgrRegisterDisplayable(VIDEOTEXT_DISPLAYABLE, m_width, m_height, 1));
     trace.info(s_097149e0, lmgrUpdateVfb(VIDEOTEXT_DISPLAYABLE));
+}
+
+CPresCtrlBase *createCTVTunerPresCtrl() __asm__("FUN_0804dadc");
+CPresCtrlBase *createCTVTunerPresCtrl()
+{
+    return new CTVTunerPresCtrl;
 }

@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN14CtemicscpMutexC1Eii=0x08084800 _ZN14CtemicscpMutexD1Ev=0x08084844 _ZN17CHBMOSTDeviceStubC2Ev=0x08c55ea4 _ZN17CHBMOSTDeviceStubD2Ev=0x08c55ed0 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN12CMostSessionC1EPvS0_=0x089eda80 _ZN22CtemicphoneserviceStubC2Ev=0x089ea2f4 _ZN22CtemicphoneserviceStubD2Ev=0x089ea320 _ZTV22Ctemicphoneserviceimpl=0x09725014 _ZN22CtemicphoneserviceimplC1Ev=0x089df0b8 _ZN22CtemicphoneserviceimplD1Ev=0x089def4c _ZN22CtemicphoneserviceimplD0Ev=0x089dedb0 _ZN22Ctemicphoneserviceimpl12processEventEv=0x089deca0 _ZThn236_N22Ctemicphoneserviceimpl12processEventEv=0x089dec90 _ZThn108_N22CtemicphoneserviceimplD1Ev=0x089def40 _ZThn108_N22CtemicphoneserviceimplD0Ev=0x089deda4 _ZThn216_N22CtemicphoneserviceimplD1Ev=0x089def30 _ZThn216_N22CtemicphoneserviceimplD0Ev=0x089ded94 _ZThn236_N22CtemicphoneserviceimplD1Ev=0x089def20 _ZThn236_N22CtemicphoneserviceimplD0Ev=0x089ded84 _ZN21CtemicphoneListReaderC1EPKcS1_=0x09232c70 _ZN24CtemicphoneServiceReaderC1EPKciS1_=0x09234a94 _ZN12CPhoneWriterC1EPKcjP22Ctemicphoneserviceimpli=0x089e9b1c */
 #include "Ctemicphoneserviceimpl.h"
 
+void *operator new(unsigned size) throw();
+
 const char *connectionName() __asm__("FUN_0897a7b0");
 int readerPriority() __asm__("FUN_0897a7c4");
 extern const char readerThread[] __asm__("s_09725200");
@@ -178,4 +180,10 @@ Ctemicphoneserviceimpl::~Ctemicphoneserviceimpl()
         delete m_timer;
         m_timer = 0;
     }
+}
+
+CHBObject *createCtemicphoneserviceimpl() __asm__("FUN_0804fb8c");
+CHBObject *createCtemicphoneserviceimpl()
+{
+    return new Ctemicphoneserviceimpl;
 }

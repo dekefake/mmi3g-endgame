@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CSGTVHI01ProxyC1EPKcS1_=0x08478698 _ZTV14CSGTVHI01Proxy=0x0951ddc8 _ZN8CHBProxyC2EPKcS1_iPKvPiS4_=0x080936c8 _ZN10CTVStationC1Ev=0x08474750 _ZN14CTVStationInfoC1Ev=0x08475090 _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN14CTVStationListC1Ev=0x08424b64 _ZN12CTVEventListC1Ev=0x0847516c _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN16CTVTeletextStateC1Ev=0x08474888 _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN13CTVSignalInfoC1Ev=0x08474aec _ZN14CTVVersionInfoC1Ev=0x084754dc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CSGTVHI01ProxyC1EPKcS1_=0x08478698 _ZTV14CSGTVHI01Proxy=0x0951ddc8 _ZN8CHBProxyC2EPKcS1_iPKvPiS4_=0x080936c8 _ZN10CTVStationC1Ev=0x08474750 _ZN14CTVStationInfoC1Ev=0x08475090 _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN14CTVStationListC1Ev=0x08424b64 _ZN12CTVEventListC1Ev=0x0847516c _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN16CTVTeletextStateC1Ev=0x08474888 _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN13CTVSignalInfoC1Ev=0x08474aec _ZN14CTVVersionInfoC1Ev=0x084754dc */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -113,9 +115,16 @@ private:
     CTVVersionInfo m_versionInfo;
     int m_attributeStates[24];
     int m_responseIds[1];
+    int m_reserved[1];
 };
 
 CSGTVHI01Proxy::CSGTVHI01Proxy(const char *interface, const char *name)
     : CHBProxy(interface, name, 66, info(), m_attributeStates, m_responseIds)
 {
+}
+
+CSGTVHI01Proxy *createCSGTVHI01Proxy(const char *interface, const char *name) __asm__("FUN_084787a4");
+CSGTVHI01Proxy *createCSGTVHI01Proxy(const char *interface, const char *name)
+{
+    return new CSGTVHI01Proxy(interface, name);
 }

@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV13CHBMMIStorage=0x093d2ac8 _ZN13CHBMMIStorageC1Ev=0x0805eb68 _ZTV18CHBTraceChannelQNX=0x093d4818 _ZN18CHBTraceChannelQNXC1EPv=0x0806d0c8 _ZN15CHBTraceChannelC2EPv=0x08079540 _ZN8CHBMutexC1Ev=0x0807ff34 _ZTV23CHBServiceResponseEvent=0x093d4a48 _ZN23CHBServiceResponseEventC2ERKS_S1_=0x0806e6e0 _ZN23CHBServiceResponseEventC1ERKS_S1_=0x0806e730 _ZN12CHBEventBaseC2ERKS_S1_=0x080722d8 memcpy=0x08049910 _ZTV10CHBMessage=0x093d4ab4 _ZN10CHBMessageC1EPK14SHBMessageAddri=0x0806fb94 _ZTV26CHBServiceRequestEventBase=0x093d5004 _ZN26CHBServiceRequestEventBaseC2EPK10CHBAddressPK11CHBClientId=0x08073828 _ZN26CHBServiceRequestEventBaseC1EPK10CHBAddress=0x0807377c _ZN15CHBServiceEventC2EPK10CHBAddress=0x08076084 _ZN15CHBServiceEventC2EPK10CHBAddressPK11CHBClientId=0x08076060 _ZN10CHBAddressC1ERKS_=0x08072692 _ZN10CHBAddressC1EPKS_=0x0807264c _ZN11CHBClientIdC1ERKS_=0x08073d42 _ZN11CHBClientIdC1EPK10CHBAddress=0x08073cf8 _ZTV19CHBVariantTableBase=0x09489464 _ZN19CHBVariantTableBaseC1ERKS_=0x08327bc8 _ZN19CHBVariantTableBaseC1Ev=0x08327ce8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV13CHBMMIStorage=0x093d2ac8 _ZN13CHBMMIStorageC1Ev=0x0805eb68 _ZTV18CHBTraceChannelQNX=0x093d4818 _ZN18CHBTraceChannelQNXC1EPv=0x0806d0c8 _ZN15CHBTraceChannelC2EPv=0x08079540 _ZN8CHBMutexC1Ev=0x0807ff34 _ZTV23CHBServiceResponseEvent=0x093d4a48 _ZN23CHBServiceResponseEventC2ERKS_S1_=0x0806e6e0 _ZN23CHBServiceResponseEventC1ERKS_S1_=0x0806e730 _ZN12CHBEventBaseC2ERKS_S1_=0x080722d8 memcpy=0x08049910 _ZTV10CHBMessage=0x093d4ab4 _ZN10CHBMessageC1EPK14SHBMessageAddri=0x0806fb94 _ZTV26CHBServiceRequestEventBase=0x093d5004 _ZN26CHBServiceRequestEventBaseC2EPK10CHBAddressPK11CHBClientId=0x08073828 _ZN26CHBServiceRequestEventBaseC1EPK10CHBAddress=0x0807377c _ZN15CHBServiceEventC2EPK10CHBAddress=0x08076084 _ZN15CHBServiceEventC2EPK10CHBAddressPK11CHBClientId=0x08076060 _ZN10CHBAddressC1ERKS_=0x08072692 _ZN10CHBAddressC1EPKS_=0x0807264c _ZN11CHBClientIdC1ERKS_=0x08073d42 _ZN11CHBClientIdC1EPK10CHBAddress=0x08073cf8 _ZTV19CHBVariantTableBase=0x09489464 _ZN19CHBVariantTableBaseC1ERKS_=0x08327bc8 _ZN19CHBVariantTableBaseC1Ev=0x08327ce8 */
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 extern "C" void *memcpy(void *dst, const void *src, unsigned int n);
 
@@ -166,3 +168,8 @@ CHBVariantTableBase::CHBVariantTableBase()
     m_impl.clear();
 }
 
+CHBServiceResponseEvent *createCHBServiceResponseEvent(const CHBServiceResponseEvent &b, const CHBServiceResponseEvent &a) __asm__("FUN_0806ea80");
+CHBServiceResponseEvent *createCHBServiceResponseEvent(const CHBServiceResponseEvent &b, const CHBServiceResponseEvent &a)
+{
+    return new CHBServiceResponseEvent(a, b);
+}

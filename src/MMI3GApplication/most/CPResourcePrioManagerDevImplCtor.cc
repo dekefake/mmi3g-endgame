@@ -4,6 +4,8 @@
 
 #pragma interface
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo prioInfo __asm__("d_09cf6c78");
 extern const char subsystemName[] __asm__("d_095df250");
 extern const char resourceManagerName[] __asm__("d_095df2f8");
@@ -297,4 +299,10 @@ CPResourcePrioManagerDevImpl::CPResourcePrioManagerDevImpl(int attributes)
         hbAssertFailed(133, sourceFile);
         trace.error(noRoutingText);
     }
+}
+
+CPResourcePrioManagerDevImpl *createCPResourcePrioManagerDevImpl() __asm__("FUN_0804e264");
+CPResourcePrioManagerDevImpl *createCPResourcePrioManagerDevImpl()
+{
+    return new CPResourcePrioManagerDevImpl(1);
 }

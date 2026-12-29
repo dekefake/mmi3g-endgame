@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN14CtemicscpMutexC1Eii=0x08084800 _ZN14CtemicscpMutexD1Ev=0x08084844 _ZN17CHBMOSTDeviceStubC2Ev=0x08c55ea4 _ZN17CHBMOSTDeviceStubD2Ev=0x08c55ed0 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN12CMostSessionC1EPvS0_=0x089eda80 _ZN26CtemicphonebookserviceStubC2Ev=0x089dd260 _ZN26CtemicphonebookserviceStubD2Ev=0x089dd28c _ZTV26Ctemicphonebookserviceimpl=0x09723e0c _ZN26CtemicphonebookserviceimplC1Ev=0x089db140 _ZN26CtemicphonebookserviceimplD1Ev=0x089db0a4 _ZN26CtemicphonebookserviceimplD0Ev=0x089dafd4 _ZN26Ctemicphonebookserviceimpl12processEventEv=0x089daec4 _ZThn236_N26Ctemicphonebookserviceimpl12processEventEv=0x089daeb4 _ZThn108_N26CtemicphonebookserviceimplD1Ev=0x089db098 _ZThn108_N26CtemicphonebookserviceimplD0Ev=0x089dafc8 _ZThn216_N26CtemicphonebookserviceimplD1Ev=0x089db088 _ZThn216_N26CtemicphonebookserviceimplD0Ev=0x089dafb8 _ZThn236_N26CtemicphonebookserviceimplD1Ev=0x089db078 _ZThn236_N26CtemicphonebookserviceimplD0Ev=0x089dafa8 _ZN25CtemicphonebookListReaderC1EPKcS1_=0x0922f9e4 _ZN28CtemicphonebookServiceReaderC1EPKciS1_=0x09230724 _ZN16CPhonebookWriterC1EPKcjP26Ctemicphonebookserviceimpl=0x089dcf14 */
 #include "Ctemicphonebookserviceimpl.h"
 
+void *operator new(unsigned size) throw();
+
 const char *connectionName() __asm__("FUN_0897a800");
 int readerPriority() __asm__("FUN_0897a814");
 extern const char readerThread[] __asm__("s_09724080");
@@ -164,4 +166,10 @@ Ctemicphonebookserviceimpl::Ctemicphonebookserviceimpl()
 Ctemicphonebookserviceimpl::~Ctemicphonebookserviceimpl()
 {
     delete m_reader;
+}
+
+CHBObject *createCtemicphonebookserviceimpl() __asm__("FUN_0804fae8");
+CHBObject *createCtemicphonebookserviceimpl()
+{
+    return new Ctemicphonebookserviceimpl;
 }

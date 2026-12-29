@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPAdbEngineeringRequestC1ER14CHBInputStream=0x091220f8 _ZN24CSPAdbEngineeringRequestD1Ev=0x091220ac _ZTV29CSPAdbEngineeringRequestEvent=0x099d17f8 _ZN29CSPAdbEngineeringRequestEventD1Ev=0x09122188 _ZN29CSPAdbEngineeringRequestEventD0Ev=0x091221b8 _ZN29CSPAdbEngineeringRequestEventC1ER14CHBInputStream=0x09122150 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN25CSPAdbEngineeringResponseC1ERKS_=0x09121d90 _ZN25CSPAdbEngineeringResponseC1ER14CHBInputStream=0x09121d74 _ZTV30CSPAdbEngineeringResponseEvent=0x099d17a8 _ZN30CSPAdbEngineeringResponseEventD1Ev=0x09121e74 _ZN30CSPAdbEngineeringResponseEventD0Ev=0x09121e94 _ZN30CSPAdbEngineeringResponseEventC1Eiii=0x09121ddc _ZN30CSPAdbEngineeringResponseEventC1EiRKS_=0x09121e00 _ZN30CSPAdbEngineeringResponseEventC1ER14CHBInputStream=0x09121e3c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN24CSPAdbEngineeringRequestC1ER14CHBInputStream=0x091220f8 _ZN24CSPAdbEngineeringRequestD1Ev=0x091220ac _ZTV29CSPAdbEngineeringRequestEvent=0x099d17f8 _ZN29CSPAdbEngineeringRequestEventD1Ev=0x09122188 _ZN29CSPAdbEngineeringRequestEventD0Ev=0x091221b8 _ZN29CSPAdbEngineeringRequestEventC1ER14CHBInputStream=0x09122150 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN25CSPAdbEngineeringResponseC1ERKS_=0x09121d90 _ZN25CSPAdbEngineeringResponseC1ER14CHBInputStream=0x09121d74 _ZTV30CSPAdbEngineeringResponseEvent=0x099d17a8 _ZN30CSPAdbEngineeringResponseEventD1Ev=0x09121e74 _ZN30CSPAdbEngineeringResponseEventD0Ev=0x09121e94 _ZN30CSPAdbEngineeringResponseEventC1Eiii=0x09121ddc _ZN30CSPAdbEngineeringResponseEventC1EiRKS_=0x09121e00 _ZN30CSPAdbEngineeringResponseEventC1ER14CHBInputStream=0x09121e3c */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CSPAdbEngineeringRequest {
 public:
@@ -141,4 +143,22 @@ CHBOutputStream &CSPAdbEngineeringResponseEvent::write(CHBOutputStream &stream) 
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCSPAdbEngineeringResponseEvent(CHBInputStream &stream) __asm__("FUN_09121f64");
+CHBEvent *createCSPAdbEngineeringResponseEvent(CHBInputStream &stream)
+{
+    return new CSPAdbEngineeringResponseEvent(stream);
+}
+
+CHBEvent *createCSPAdbEngineeringResponseEvent(const CSPAdbEngineeringResponseEvent &other, int proxy) __asm__("FUN_09121f9c");
+CHBEvent *createCSPAdbEngineeringResponseEvent(const CSPAdbEngineeringResponseEvent &other, int proxy)
+{
+    return new CSPAdbEngineeringResponseEvent(proxy, other);
+}
+
+CHBEvent *createCSPAdbEngineeringRequestEvent(CHBInputStream &stream) __asm__("FUN_09122294");
+CHBEvent *createCSPAdbEngineeringRequestEvent(CHBInputStream &stream)
+{
+    return new CSPAdbEngineeringRequestEvent(stream);
 }

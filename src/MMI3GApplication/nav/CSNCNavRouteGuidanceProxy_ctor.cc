@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavRouteGuidanceProxy=0x0940eb60 _ZN25CSNCNavRouteGuidanceProxyC1Eii=0x081d0ad0 _ZN16CNavValue81cfb9cC1Ev=0x081cfb9c _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81cfeb8C1Ev=0x081cfeb8 _ZN16CNavValue81cfbfeC1Ev=0x081cfbfe _ZN16CNavValue8e33658C1Ei=0x08e33658 _ZN16CNavValue81cfcbcC1Ev=0x081cfcbc _ZN16CNavValue81cfd48C1Ev=0x081cfd48 _ZN16CNavValue81cfdb2C1Ev=0x081cfdb2 _ZN16CNavValue81cfe28C1Ev=0x081cfe28 _ZN16CNavValue81cff18C1Ev=0x081cff18 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue81cfc56C1Ev=0x081cfc56 _ZN16CNavValue81cfcf4C1Ev=0x081cfcf4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavRouteGuidanceProxy=0x0940eb60 _ZN25CSNCNavRouteGuidanceProxyC1Eii=0x081d0ad0 _ZN16CNavValue81cfb9cC1Ev=0x081cfb9c _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81cfeb8C1Ev=0x081cfeb8 _ZN16CNavValue81cfbfeC1Ev=0x081cfbfe _ZN16CNavValue8e33658C1Ei=0x08e33658 _ZN16CNavValue81cfcbcC1Ev=0x081cfcbc _ZN16CNavValue81cfd48C1Ev=0x081cfd48 _ZN16CNavValue81cfdb2C1Ev=0x081cfdb2 _ZN16CNavValue81cfe28C1Ev=0x081cfe28 _ZN16CNavValue81cff18C1Ev=0x081cff18 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue81cfc56C1Ev=0x081cfc56 _ZN16CNavValue81cfcf4C1Ev=0x081cfcf4 */
 #include "CHBString.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -152,9 +154,16 @@ private:
     CNavValue81cfc56 m_578;
     char m_pad586[14];
     CNavValue81cfcf4 m_600;
+    int m_reserved[2];
 };
 
 CSNCNavRouteGuidanceProxy::CSNCNavRouteGuidanceProxy(int client, int server)
     : CHBProxy(client, server, 30, requestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSNCNavRouteGuidanceProxy *createCSNCNavRouteGuidanceProxy(int client, int server) __asm__("FUN_081d0c38");
+CSNCNavRouteGuidanceProxy *createCSNCNavRouteGuidanceProxy(int client, int server)
+{
+    return new CSNCNavRouteGuidanceProxy(client, server);
 }

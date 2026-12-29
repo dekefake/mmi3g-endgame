@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN19CWindowRequestEventC1ERKS_=0x092452d8 _ZN19CWindowRequestEventD1Ev=0x0924535c _ZTV12CHBDataEventI19CWindowRequestEventE=0x099ef0dc _ZN12CHBDataEventI19CWindowRequestEventEC2ERKS0_=0x0923b4fc _ZN12CHBDataEventI19CWindowRequestEventED2Ev=0x0923b4cc _ZN12CHBDataEventI19CWindowRequestEventED1Ev=0x0923b690 _ZN12CHBDataEventI19CWindowRequestEventED0Ev=0x0923b6c0 _ZTV19CHBMotherArrayEvent=0x099ef0c0 _ZN19CHBMotherArrayEventC1ERK19CWindowRequestEvent=0x0923b534 _ZN19CHBMotherArrayEventD1Ev=0x0923b7f8 _ZN19CHBMotherArrayEventD0Ev=0x0923b818 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN19CWindowRequestEventC1ERKS_=0x092452d8 _ZN19CWindowRequestEventD1Ev=0x0924535c _ZTV12CHBDataEventI19CWindowRequestEventE=0x099ef0dc _ZN12CHBDataEventI19CWindowRequestEventEC2ERKS0_=0x0923b4fc _ZN12CHBDataEventI19CWindowRequestEventED2Ev=0x0923b4cc _ZN12CHBDataEventI19CWindowRequestEventED1Ev=0x0923b690 _ZN12CHBDataEventI19CWindowRequestEventED0Ev=0x0923b6c0 _ZTV19CHBMotherArrayEvent=0x099ef0c0 _ZN19CHBMotherArrayEventC1ERK19CWindowRequestEvent=0x0923b534 _ZN19CHBMotherArrayEventD1Ev=0x0923b7f8 _ZN19CHBMotherArrayEventD0Ev=0x0923b818 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CWindowRequestEvent {
 public:
@@ -54,4 +56,10 @@ void CHBMotherArrayEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CHBMotherArrayEvent::deliver(CHBMotherArrayEvent *event, CHBEventListener<CHBMotherArrayEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+CHBEvent *createCHBMotherArrayEvent(const CWindowRequestEvent &data) __asm__("FUN_0923b558");
+CHBEvent *createCHBMotherArrayEvent(const CWindowRequestEvent &data)
+{
+    return new CHBMotherArrayEvent(data);
 }

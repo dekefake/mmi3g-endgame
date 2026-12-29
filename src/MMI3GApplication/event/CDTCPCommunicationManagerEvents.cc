@@ -1,8 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV37CDTCPCommunicationManagerRequestEvent=0x0998e648 _ZN37CDTCPCommunicationManagerRequestEventD1Ev=0x09080068 _ZN37CDTCPCommunicationManagerRequestEventD0Ev=0x09080088 _ZN37CDTCPCommunicationManagerRequestEventC1ER14CHBInputStream=0x09080044 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN33CDTCPCommunicationManagerResponseC1ERKS_=0x0907fd40 _ZN33CDTCPCommunicationManagerResponseC1ER14CHBInputStream=0x0907fd24 _ZTV38CDTCPCommunicationManagerResponseEvent=0x0998e5f0 _ZN38CDTCPCommunicationManagerResponseEventD1Ev=0x0907fe0c _ZN38CDTCPCommunicationManagerResponseEventD0Ev=0x0907fe2c _ZN38CDTCPCommunicationManagerResponseEventC1Eiii=0x0907fd74 _ZN38CDTCPCommunicationManagerResponseEventC1EiRKS_=0x0907fd98 _ZN38CDTCPCommunicationManagerResponseEventC1ER14CHBInputStream=0x0907fdd4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV37CDTCPCommunicationManagerRequestEvent=0x0998e648 _ZN37CDTCPCommunicationManagerRequestEventD1Ev=0x09080068 _ZN37CDTCPCommunicationManagerRequestEventD0Ev=0x09080088 _ZN37CDTCPCommunicationManagerRequestEventC1ER14CHBInputStream=0x09080044 _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN33CDTCPCommunicationManagerResponseC1ERKS_=0x0907fd40 _ZN33CDTCPCommunicationManagerResponseC1ER14CHBInputStream=0x0907fd24 _ZTV38CDTCPCommunicationManagerResponseEvent=0x0998e5f0 _ZN38CDTCPCommunicationManagerResponseEventD1Ev=0x0907fe0c _ZN38CDTCPCommunicationManagerResponseEventD0Ev=0x0907fe2c _ZN38CDTCPCommunicationManagerResponseEventC1Eiii=0x0907fd74 _ZN38CDTCPCommunicationManagerResponseEventC1EiRKS_=0x0907fd98 _ZN38CDTCPCommunicationManagerResponseEventC1ER14CHBInputStream=0x0907fdd4 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
+
+class CDTCPCommunicationManagerRequest {
+};
 
 class CDTCPCommunicationManagerRequestEvent : public CHBServiceRequestEvent {
 public:
@@ -15,6 +20,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_090800dc");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_09080110");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_090800f0");
+
+private:
+    CDTCPCommunicationManagerRequest m_request;
 };
 
 CDTCPCommunicationManagerRequestEvent::CDTCPCommunicationManagerRequestEvent(CHBInputStream &stream)
@@ -124,4 +132,22 @@ CHBOutputStream &CDTCPCommunicationManagerResponseEvent::write(CHBOutputStream &
     CHBServiceResponseEvent::write(stream);
     stream << m_response;
     return stream;
+}
+
+CHBEvent *createCDTCPCommunicationManagerResponseEvent(CHBInputStream &stream) __asm__("FUN_0907fefc");
+CHBEvent *createCDTCPCommunicationManagerResponseEvent(CHBInputStream &stream)
+{
+    return new CDTCPCommunicationManagerResponseEvent(stream);
+}
+
+CHBEvent *createCDTCPCommunicationManagerResponseEvent(const CDTCPCommunicationManagerResponseEvent &other, int proxy) __asm__("FUN_0907ff34");
+CHBEvent *createCDTCPCommunicationManagerResponseEvent(const CDTCPCommunicationManagerResponseEvent &other, int proxy)
+{
+    return new CDTCPCommunicationManagerResponseEvent(proxy, other);
+}
+
+CHBEvent *createCDTCPCommunicationManagerRequestEvent(CHBInputStream &stream) __asm__("FUN_09080130");
+CHBEvent *createCDTCPCommunicationManagerRequestEvent(CHBInputStream &stream)
+{
+    return new CDTCPCommunicationManagerRequestEvent(stream);
 }

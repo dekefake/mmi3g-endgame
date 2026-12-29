@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN13CUSBPowerDataC1ERKS_=0x089c33c8 _ZN13CUSBPowerDataD1Ev=0x089c3468 _ZTV12CHBDataEventI13CUSBPowerDataE=0x0971c9b4 _ZN12CHBDataEventI13CUSBPowerDataEC2ERKS0_=0x089c2fe4 _ZN12CHBDataEventI13CUSBPowerDataED2Ev=0x089c2fb4 _ZN12CHBDataEventI13CUSBPowerDataED1Ev=0x089c31fc _ZN12CHBDataEventI13CUSBPowerDataED0Ev=0x089c322c _ZTV14CUSBPowerEvent=0x0971c998 _ZN14CUSBPowerEventC1ERK13CUSBPowerData=0x089c301c _ZN14CUSBPowerEventD1Ev=0x089c32c8 _ZN14CUSBPowerEventD0Ev=0x089c32e8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN19CMediaLauncherEventC1ERKS_=0x089c4654 _ZN19CMediaLauncherEventD1Ev=0x089c4514 _ZTV12CHBDataEventI19CMediaLauncherEventE=0x0971cc3c _ZN12CHBDataEventI19CMediaLauncherEventEC2ERKS0_=0x089c3ffc _ZN12CHBDataEventI19CMediaLauncherEventED2Ev=0x089c3fcc _ZN12CHBDataEventI19CMediaLauncherEventED1Ev=0x089c4270 _ZN12CHBDataEventI19CMediaLauncherEventED0Ev=0x089c42a0 _ZTV12CUSBSDCEvent=0x0971cc20 _ZN12CUSBSDCEventC1ERK19CMediaLauncherEvent=0x089c4034 _ZN12CUSBSDCEventD1Ev=0x089c433c _ZN12CUSBSDCEventD0Ev=0x089c435c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN13CUSBPowerDataC1ERKS_=0x089c33c8 _ZN13CUSBPowerDataD1Ev=0x089c3468 _ZTV12CHBDataEventI13CUSBPowerDataE=0x0971c9b4 _ZN12CHBDataEventI13CUSBPowerDataEC2ERKS0_=0x089c2fe4 _ZN12CHBDataEventI13CUSBPowerDataED2Ev=0x089c2fb4 _ZN12CHBDataEventI13CUSBPowerDataED1Ev=0x089c31fc _ZN12CHBDataEventI13CUSBPowerDataED0Ev=0x089c322c _ZTV14CUSBPowerEvent=0x0971c998 _ZN14CUSBPowerEventC1ERK13CUSBPowerData=0x089c301c _ZN14CUSBPowerEventD1Ev=0x089c32c8 _ZN14CUSBPowerEventD0Ev=0x089c32e8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 _ZN19CMediaLauncherEventC1ERKS_=0x089c4654 _ZN19CMediaLauncherEventD1Ev=0x089c4514 _ZTV12CHBDataEventI19CMediaLauncherEventE=0x0971cc3c _ZN12CHBDataEventI19CMediaLauncherEventEC2ERKS0_=0x089c3ffc _ZN12CHBDataEventI19CMediaLauncherEventED2Ev=0x089c3fcc _ZN12CHBDataEventI19CMediaLauncherEventED1Ev=0x089c4270 _ZN12CHBDataEventI19CMediaLauncherEventED0Ev=0x089c42a0 _ZTV12CUSBSDCEvent=0x0971cc20 _ZN12CUSBSDCEventC1ERK19CMediaLauncherEvent=0x089c4034 _ZN12CUSBSDCEventD1Ev=0x089c433c _ZN12CUSBSDCEventD0Ev=0x089c435c */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CUSBPowerData {
 public:
@@ -124,4 +126,16 @@ void CUSBPowerEvent::addReceiver(CHBEventReceiver *receiver)
 void CUSBSDCEvent::removeReceiver(CHBEventReceiver *receiver)
 {
     s_type.remove(receiver);
+}
+
+CHBEvent *createCUSBPowerEvent(const CUSBPowerData &data) __asm__("FUN_089c3040");
+CHBEvent *createCUSBPowerEvent(const CUSBPowerData &data)
+{
+    return new CUSBPowerEvent(data);
+}
+
+CHBEvent *createCUSBSDCEvent(const CMediaLauncherEvent &data) __asm__("FUN_089c4058");
+CHBEvent *createCUSBSDCEvent(const CMediaLauncherEvent &data)
+{
+    return new CUSBSDCEvent(data);
 }

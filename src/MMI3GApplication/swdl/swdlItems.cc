@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHbObject8C1Ei=0x086d7884 _ZN11SwdlObject4C2Ev=0x086dace8 _ZN15CHBSocketStreamC2Ev=0x08c76f58 _ZN18CSGOnOffClientBaseC2EPKc=0x08769b10 _ZN25CASWDLCheckedSocketStreamC1EP11SwdlObject7i=0x086be548 _ZTV25CASWDLCheckedSocketStream=0x095c677c _ZTV10CHbObject8=0x095cbad4 .LC0=0x095cbbfc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN10CHbObject8C1Ei=0x086d7884 _ZN11SwdlObject4C2Ev=0x086dace8 _ZN15CHBSocketStreamC2Ev=0x08c76f58 _ZN18CSGOnOffClientBaseC2EPKc=0x08769b10 _ZN25CASWDLCheckedSocketStreamC1EP11SwdlObject7i=0x086be548 _ZTV25CASWDLCheckedSocketStream=0x095c677c _ZTV10CHbObject8=0x095cbad4 .LC0=0x095cbbfc */
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class SwdlObject2;
 class SwdlObject3;
@@ -160,4 +162,10 @@ CHbObject8::CHbObject8(int value2)
     : CSGOnOffClientBase("OnOffDevCtrl")
 {
     m_32 = value2;
+}
+
+CHbObject8 *createCHbObject8(int value2) __asm__("FUN_086b36f0");
+CHbObject8 *createCHbObject8(int value2)
+{
+    return new CHbObject8(value2);
 }

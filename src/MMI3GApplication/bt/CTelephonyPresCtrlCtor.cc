@@ -3,6 +3,8 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo telephonyCtorTrace __asm__("d_09d06374");
 extern const char nameIOController[] __asm__("s_096f70c0");
 extern const char nameBluetoothPresCtrl[] __asm__("s_096f70d0");
@@ -623,4 +625,10 @@ CTelephonyPresCtrl::CTelephonyPresCtrl()
     registerClient(2, 1, 3, context);
     m_4088.start(90000, startupTimerMode);
     telephonyPresCtrl = this;
+}
+
+CHBDeviceBase *createCTelephonyPresCtrl() __asm__("FUN_0804f444");
+CHBDeviceBase *createCTelephonyPresCtrl()
+{
+    return new CTelephonyPresCtrl;
 }

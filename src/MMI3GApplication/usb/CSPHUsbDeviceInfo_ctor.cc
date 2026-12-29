@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CSPHUsbDeviceInfoC1Ev=0x085df9e8 _ZN21CSPHUsbDeviceInfoStubC2Ev=0x085f9b98 _ZN9CHBObjectC2Ev=0x08075388 _ZTV17CSPHUsbDeviceInfo=0x09592f60 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CSPHUsbDeviceInfoC1Ev=0x085df9e8 _ZN21CSPHUsbDeviceInfoStubC2Ev=0x085f9b98 _ZN9CHBObjectC2Ev=0x08075388 _ZTV17CSPHUsbDeviceInfo=0x09592f60 */
+
+void *operator new(unsigned size) throw();
 class CSPHUsbDeviceInfoStub {
 public:
     CSPHUsbDeviceInfoStub();
@@ -34,4 +36,10 @@ public:
 
 CSPHUsbDeviceInfo::CSPHUsbDeviceInfo()
 {
+}
+
+CHBObject *createCSPHUsbDeviceInfo() __asm__("FUN_0804f348");
+CHBObject *createCSPHUsbDeviceInfo()
+{
+    return new CSPHUsbDeviceInfo;
 }

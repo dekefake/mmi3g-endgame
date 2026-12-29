@@ -398,6 +398,9 @@ class CPDMSDevCtrl : public CSPDMSDevCtrlBase {
 public:
     CPDMSDevCtrl();
     virtual ~CPDMSDevCtrl();
+
+private:
+    int m_reserved[110];
 };
 
 #endif

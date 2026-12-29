@@ -1,8 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV23CSGSpeechIORequestEvent=0x0971d794 _ZN23CSGSpeechIORequestEventD1Ev=0x089c8af0 _ZN23CSGSpeechIORequestEventD0Ev=0x089c8b10 _ZN23CSGSpeechIORequestEventC1ER14CHBInputStream=0x089c8acc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV24CSGSpeechIOResponseEvent=0x0971d748 _ZN24CSGSpeechIOResponseEventD1Ev=0x089c88bc _ZN24CSGSpeechIOResponseEventD0Ev=0x089c88dc _ZN24CSGSpeechIOResponseEventC1Eiii=0x089c8850 _ZN24CSGSpeechIOResponseEventC1EiRKS_=0x089c8874 _ZN24CSGSpeechIOResponseEventC1ER14CHBInputStream=0x089c8898 _ZN33CSGSpeechIONotificationAttributesC1Ev=0x089c85d4 _ZN33CSGSpeechIONotificationAttributesD1Ev=0x089c85ee _ZTV12CHBDataEventI33CSGSpeechIONotificationAttributesE=0x0971d6e4 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesEC2Ev=0x089c8600 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED2Ev=0x089c8630 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED1Ev=0x089c8684 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED0Ev=0x089c86b4 _ZTV28CSGSpeechIONotificationEvent=0x0971d700 _ZN28CSGSpeechIONotificationEventC1Ev=0x089c8660 _ZN28CSGSpeechIONotificationEventD1Ev=0x089c86ec _ZN28CSGSpeechIONotificationEventD0Ev=0x089c870c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV23CSGSpeechIORequestEvent=0x0971d794 _ZN23CSGSpeechIORequestEventD1Ev=0x089c8af0 _ZN23CSGSpeechIORequestEventD0Ev=0x089c8b10 _ZN23CSGSpeechIORequestEventC1ER14CHBInputStream=0x089c8acc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV24CSGSpeechIOResponseEvent=0x0971d748 _ZN24CSGSpeechIOResponseEventD1Ev=0x089c88bc _ZN24CSGSpeechIOResponseEventD0Ev=0x089c88dc _ZN24CSGSpeechIOResponseEventC1Eiii=0x089c8850 _ZN24CSGSpeechIOResponseEventC1EiRKS_=0x089c8874 _ZN24CSGSpeechIOResponseEventC1ER14CHBInputStream=0x089c8898 _ZN33CSGSpeechIONotificationAttributesC1Ev=0x089c85d4 _ZN33CSGSpeechIONotificationAttributesD1Ev=0x089c85ee _ZTV12CHBDataEventI33CSGSpeechIONotificationAttributesE=0x0971d6e4 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesEC2Ev=0x089c8600 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED2Ev=0x089c8630 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED1Ev=0x089c8684 _ZN12CHBDataEventI33CSGSpeechIONotificationAttributesED0Ev=0x089c86b4 _ZTV28CSGSpeechIONotificationEvent=0x0971d700 _ZN28CSGSpeechIONotificationEventC1Ev=0x089c8660 _ZN28CSGSpeechIONotificationEventD1Ev=0x089c86ec _ZN28CSGSpeechIONotificationEventD0Ev=0x089c870c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
+
+class CSGSpeechIORequest {
+};
 
 class CSGSpeechIORequestEvent : public CHBServiceRequestEvent {
 public:
@@ -15,6 +20,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_089c8b64");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_089c8b98");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_089c8b78");
+
+private:
+    CSGSpeechIORequest m_request;
 };
 
 CSGSpeechIORequestEvent::CSGSpeechIORequestEvent(CHBInputStream &stream)
@@ -50,6 +58,9 @@ CHBOutputStream &CSGSpeechIORequestEvent::write(CHBOutputStream &stream) const
     return stream;
 }
 
+class CSGSpeechIOResponse {
+};
+
 class CSGSpeechIOResponseEvent : public CHBServiceResponseEvent {
 public:
     static const CHBEventType s_type __asm__("d_09d08cb8");
@@ -63,6 +74,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_089c8930");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_089c8964");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_089c8944");
+
+private:
+    CSGSpeechIOResponse m_response;
 };
 
 CSGSpeechIOResponseEvent::CSGSpeechIOResponseEvent(int proxy, int type, int id)
@@ -158,4 +172,28 @@ void CSGSpeechIONotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CSGSpeechIONotificationEvent::deliver(CSGSpeechIONotificationEvent *event, CHBEventListener<CSGSpeechIONotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+CHBEvent *createCSGSpeechIONotificationEvent() __asm__("FUN_089c82f0");
+CHBEvent *createCSGSpeechIONotificationEvent()
+{
+    return new CSGSpeechIONotificationEvent;
+}
+
+CHBEvent *createCSGSpeechIOResponseEvent(CHBInputStream &stream) __asm__("FUN_089c8984");
+CHBEvent *createCSGSpeechIOResponseEvent(CHBInputStream &stream)
+{
+    return new CSGSpeechIOResponseEvent(stream);
+}
+
+CHBEvent *createCSGSpeechIOResponseEvent(const CSGSpeechIOResponseEvent &other, int proxy) __asm__("FUN_089c89bc");
+CHBEvent *createCSGSpeechIOResponseEvent(const CSGSpeechIOResponseEvent &other, int proxy)
+{
+    return new CSGSpeechIOResponseEvent(proxy, other);
+}
+
+CHBEvent *createCSGSpeechIORequestEvent(CHBInputStream &stream) __asm__("FUN_089c8bb8");
+CHBEvent *createCSGSpeechIORequestEvent(CHBInputStream &stream)
+{
+    return new CSGSpeechIORequestEvent(stream);
 }

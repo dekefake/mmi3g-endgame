@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CSPHDABTunerProxyC1Eii=0x0916aae0 _ZTV17CSPHDABTunerProxy=0x099d52a4 _ZN12Attribute100C1Ev=0x0907605c _ZN12Attribute116C1Ev=0x09076a28 _ZN12Attribute152C1Ev=0x09076118 _ZN12Attribute180C1Ev=0x090766f4 _ZN12Attribute188C1Ev=0x09168164 _ZN12Attribute216C1Ev=0x091683e8 _ZN12Attribute264C1Ev=0x09168184 _ZN12Attribute304C1Ev=0x09168770 _ZN12Attribute364C1Ev=0x091681a4 _ZN12Attribute384C1Ev=0x090765d0 _ZN12Attribute436C1Ev=0x090767d8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CSPHDABTunerProxyC1Eii=0x0916aae0 _ZTV17CSPHDABTunerProxy=0x099d52a4 _ZN12Attribute100C1Ev=0x0907605c _ZN12Attribute116C1Ev=0x09076a28 _ZN12Attribute152C1Ev=0x09076118 _ZN12Attribute180C1Ev=0x090766f4 _ZN12Attribute188C1Ev=0x09168164 _ZN12Attribute216C1Ev=0x091683e8 _ZN12Attribute264C1Ev=0x09168184 _ZN12Attribute304C1Ev=0x09168770 _ZN12Attribute364C1Ev=0x091681a4 _ZN12Attribute384C1Ev=0x090765d0 _ZN12Attribute436C1Ev=0x090767d8 */
 #include "CHBString.h"
+
+void *operator new(unsigned size) throw();
 
 const int *attributeInfo() __asm__("FUN_0916a87c");
 
@@ -99,10 +101,16 @@ private:
     CHBString m_480;
     int m_484;
     char m_488[84];
-    int m_572;
+    int m_572[8];
 };
 
 CSPHDABTunerProxy::CSPHDABTunerProxy(int a, int b)
-    : CHBClient(a, b, 37, attributeInfo(), &m_484, &m_572)
+    : CHBClient(a, b, 37, attributeInfo(), &m_484, m_572)
 {
+}
+
+CSPHDABTunerProxy *createCSPHDABTunerProxy(int a, int b) __asm__("FUN_0916abfc");
+CSPHDABTunerProxy *createCSPHDABTunerProxy(int a, int b)
+{
+    return new CSPHDABTunerProxy(a, b);
 }

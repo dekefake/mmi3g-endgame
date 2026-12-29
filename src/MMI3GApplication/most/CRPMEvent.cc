@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV9CRPMEvent=0x099853bc _ZN9CRPMEventC2Ev=0x0904cd4c _ZN9CRPMEventC1Ev=0x0904cd9c _ZN9CRPMEventC1ERKS_=0x0904ce7c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV9CRPMEvent=0x099853bc _ZN9CRPMEventC2Ev=0x0904cd4c _ZN9CRPMEventC1Ev=0x0904cd9c _ZN9CRPMEventC1ERKS_=0x0904ce7c */
 #include "CRPMEvent.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo eventInfo __asm__("d_09d7dbb8");
 extern const char eventFile[] __asm__("d_099853d0");
@@ -84,4 +86,10 @@ int CRPMEventCompare::operator()(CRPMEvent *const &left, CRPMEvent *const &right
         if (!result)
             hbAssertFailed(168, eventFile);
     return result;
+}
+
+CRPMEvent *createCRPMEvent(const CRPMEvent &other) __asm__("FUN_0904cf10");
+CRPMEvent *createCRPMEvent(const CRPMEvent &other)
+{
+    return new CRPMEvent(other);
 }

@@ -1597,8 +1597,6 @@ split src/MMI3GApplication/audio/CAMDevCtrlReq.cc
 split src/MMI3GApplication/audio/CAMDevCtrlFlags.cc
 split src/MMI3GApplication/audio/CAudioMixerAV6.cc
 split src/MMI3GApplication/audio/staticEvTimeAV6.cc
-split src/MMI3GApplication/tuner/factoryAV6.cc
-split src/MMI3GApplication/tuner/factory2AV6.cc
 split src/MMI3GApplication/tuner/factory3AV6.cc
 split src/MMI3GApplication/tuner/factory4AV6.cc
 split src/MMI3GApplication/tuner/factory5AV6.cc
