@@ -57,6 +57,8 @@ struct T0879b554 {
 int pend0879b554(int a) __asm__("FUN_087ae70c");
 void sink0879b554(void *o, const long long &v) __asm__("FUN_087956f8");
 
+static inline const int &stateOf(const Q0879b554 *o) { return *(const int *)((const char *)o + 0x20c); }
+
 struct C0879b554 {
     char m_pad0[8];
     Q0879b554 *m_8;
@@ -100,8 +102,7 @@ void C0879b554::f()
             m_8->v14((char *)this + 0x5cc);
         } else {
             if (trace.isEnabled(64)) {
-                register int k20c __asm__("r0") = 0x20c;
-                const char *str = *(int *)((char *)m_8 + k20c) == 2 ? s0879b554c : s0879b554d;
+                const char *str = stateOf(m_8) == 2 ? s0879b554c : s0879b554d;
                 trace.debug(s0879b554e, m_5bc.m_16, m_5bc.m_24, str);
             }
             long long tmp = m_5bc.m_16;

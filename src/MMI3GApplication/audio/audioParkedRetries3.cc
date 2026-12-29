@@ -42,29 +42,25 @@ extern int f084271bc(int *, unsigned char) __asm__("FUN_084271bc");
 int f08431fc4(char *self, const unsigned char *a, unsigned char *out) __asm__("FUN_08431fc4");
 int f08431fc4(char *self, const unsigned char *a, unsigned char *out)
 {
-    register int ret __asm__("r11") = 0;
     CHBTrace t(&ti08431fc4);
     t.info(s1_1fc4, a[4], a[5]);
-    unsigned char ch = ret;
+    int ret = 0;
+    unsigned char ch = 0;
     int k = 8;
     if (f08431ca4(self, a, &k, &ch)) {
-        *out = ret;
-        int done = 0;
-        unsigned char i = 0;
-        do {
+        *out = 0;
+        bool done = false;
+        for (unsigned char i = 0; i < 10 && !done; i++) {
             int k2 = 8;
             if (f084271bc(&k2, i)) {
                 if (ch == i) {
-                    done = 1;
+                    done = true;
                     ret = 1;
                 } else {
                     (*out)++;
                 }
             }
-            i++;
-            if (i > 9)
-                break;
-        } while (!done);
+        }
     } else {
         t.error(s2_1fc4);
     }

@@ -13,15 +13,15 @@ struct E08427138 {
 extern const E08427138 tab08427138[] __asm__("d_09cf5a5c");
 
 int f08427138(unsigned idx, unsigned char *p, unsigned char *q) __asm__("FUN_08427138");
-int f08427138(unsigned idx, unsigned char *p, unsigned char *q)
+int f08427138(unsigned idx, unsigned char &p, unsigned char &q)
 {
-    register int ok __asm__("r9") = 0;
+    int ok = 0;
     CHBTrace t(&ti08427138);
     t.info(fmt08427138, idx);
     if (cnt08427138 > idx) {
         ok = 1;
-        *p = tab08427138[idx].a;
-        *q = tab08427138[idx].b;
+        p = tab08427138[idx].a;
+        q = tab08427138[idx].b;
     }
     return ok;
 }
