@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CNameProviderC1Ev=0x08301d1c _ZN16CNavDatabaseLoadC2EiP6SData3=0x08ebbac8 _ZN6SData3C1Ev=0x08235e5c _ZTV13CNameProvider=0x09484e40 */
+/* asmtree-syms: _ZN13CNameProviderC1Ev=0x08301d1c _ZN16CNavDatabaseLoadC2EiP6SData3=0x08ebbac8 _ZN6SData3C1Ev=0x08235e5c _ZTV13CNameProvider=0x09484e40 _ZN13CPhonemeTableD1Ev=0x08303d44 */
 #pragma interface
 
 class SData3;
@@ -32,6 +32,7 @@ public:
 
 class CPhonemeTable {
 public:
+    ~CPhonemeTable();
     void releaseEntries() __asm__("FUN_08303cf8");
     int opDeleteArr() __asm__("FUN_08303cd0");
 };
@@ -97,6 +98,11 @@ int stepBNav_5(CPhonemeTable *phonemeTable)
 {
     phonemeTable->releaseEntries();
     return phonemeTable->opDeleteArr();
+}
+
+CPhonemeTable::~CPhonemeTable()
+{
+    stepBNav_5(this);
 }
 
 void onGuidanceStopped(SData4 *component, int reason)

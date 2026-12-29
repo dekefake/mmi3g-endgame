@@ -2,65 +2,31 @@
 
 #include "CHBString.h"
 
-class SData;
-class SData2;
-class SData3;
-class SData4;
-class SData5;
 class CNavContainer;
-
-class CNavTarget_26 {
-public:
-    CHBString *invoke(SData *data, SData2 *object, SData3 *object2, SData4 *object3, SData5 *object4) __asm__("FUN_08e34cf8");
-
-    char m_unused0[4];
-    CHBString m_4;
-    int m_8;
-    int m_12;
-    int m_16;
-    int m_20;
-};
 
 class CNavRISegmentInfoList {
 public:
     int getContainer(int, CNavContainer &) __asm__("FUN_08e355bc");
     int getContainer2(CNavContainer *navContainer) __asm__("FUN_08e35610");
     int getContainer3(CNavContainer *navContainer) __asm__("FUN_08e356a0");
-};
+    void status(CHBString &street, int &distance, int &remainingDistance, int &status, int &isExpandable) const __asm__("FUN_08e34cf8");
 
-class SData {
-public:
-    CHBString m_0;
-};
-
-class SData2 {
-public:
+private:
     int m_0;
+    CHBString m_street;
+    int m_distance;
+    int m_remainingDistance;
+    int m_status;
+    int m_isExpandable;
 };
 
-class SData3 {
-public:
-    int m_0;
-};
-
-class SData4 {
-public:
-    int m_0;
-};
-
-class SData5 {
-public:
-    int m_0;
-};
-
-CHBString *CNavTarget_26::invoke(SData *data, SData2 *object, SData3 *object2, SData4 *object3, SData5 *object4)
+void CNavRISegmentInfoList::status(CHBString &street, int &distance, int &remainingDistance, int &status, int &isExpandable) const
 {
-    CHBString *text = &(data->m_0 = m_4);
-    object->m_0 = m_8;
-    object2->m_0 = m_12;
-    object3->m_0 = m_16;
-    object4->m_0 = m_20;
-    return text;
+    street = m_street;
+    distance = m_distance;
+    remainingDistance = m_remainingDistance;
+    status = m_status;
+    isExpandable = m_isExpandable;
 }
 
 int CNavRISegmentInfoList::getContainer2(CNavContainer *navContainer)

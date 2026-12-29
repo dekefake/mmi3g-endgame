@@ -5010,6 +5010,7 @@ split src/MMI3GApplication/nav/CGSNavCurrentLD.cc
 split src/MMI3GApplication/nav/CGSNavCurrentLD_responses.cc
 split src/MMI3GApplication/nav/CGSNavCurrentLD_requests.cc
 split src/MMI3GApplication/nav/CGSNavLI.cc
+split src/MMI3GApplication/nav/CGSNavLocation_ctors.cc
 split src/MMI3GApplication/nav/CGSNavLIFilter.cc
 split src/MMI3GApplication/nav/CGSNavLocationFilters.cc
 split src/MMI3GApplication/nav/CGSNavLI_results.cc
@@ -5918,6 +5919,7 @@ split src/MMI3GApplication/nav/MapPresCtrl_events.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrlObject.cc
 split src/MMI3GApplication/nav/MapPresCtrlObject.cc
 split src/MMI3GApplication/nav/MapPresLocations.cc
+split src/MMI3GApplication/nav/CMapLocationsWaypointSet_ctor.cc
 split src/MMI3GApplication/nav/MapPresScrollSettings.cc
 split src/MMI3GApplication/nav/CMapScrollSettings.cc
 split src/MMI3GApplication/nav/CSPHNavLanguageObject.cc
@@ -6886,6 +6888,7 @@ split src/MMI3GApplication/nav/CRouteManager.cc
 split src/MMI3GApplication/nav/CRouteManager_deviation.cc
 split src/MMI3GApplication/nav/CRouteManager_getDeviationCalculation.cc
 split src/MMI3GApplication/nav/CRouteManager_getRoutes.cc
+split src/MMI3GApplication/nav/CRouteManager_trailRoutes.cc
 split src/MMI3GApplication/nav/CRouteManager_getNewRouteSectionEntered.cc
 split src/MMI3GApplication/nav/CRouteManager_getNextDestination.cc
 split src/MMI3GApplication/nav/CRouteManager_interDestination.cc
@@ -15091,6 +15094,7 @@ split src/MMI3GApplication/most/CSyncSubRequestMethods.cc
 split src/MMI3GApplication/most/CtemicbluetoothDeviceInfoMethods.cc
 split src/MMI3GApplication/nav/CBitReaderMethods.cc
 split src/MMI3GApplication/nav/CCrossingEntryMethods.cc
+split src/MMI3GApplication/nav/CCrossingEntry_angleTo.cc
 split src/MMI3GApplication/nav/CFeatureBuilderMethods.cc
 split src/MMI3GApplication/nav/CGAppMonSlaveListMethods.cc
 split src/MMI3GApplication/nav/CGAppMonSlaveMethods.cc
@@ -21684,6 +21688,7 @@ split src/MMI3GApplication/nav/navParameterFormats.cc
 split src/MMI3GApplication/nav/navParameterTexts.cc
 split src/MMI3GApplication/nav/navPayloadReaders.cc
 split src/MMI3GApplication/nav/navSemaphore_destroy.cc
+split src/MMI3GApplication/nav/CNavSemaphore_dtor.cc
 split src/MMI3GApplication/nav/scoutWayStream_hasData.cc
 split src/MMI3GApplication/nav/speechMessage_end.cc
 split src/MMI3GApplication/nav/xacQueries.cc
@@ -25869,6 +25874,7 @@ split src/MMI3GApplication/mme/SLastMode_copy.cc
 split src/MMI3GApplication/bt/SABEntry_copy.cc
 split src/MMI3GApplication/car/CDSIRequest_ctor.cc
 split src/MMI3GApplication/car/CDeviceEvent_dtor.cc
+split src/MMI3GApplication/car/CDeviceEventData_dtor.cc
 split src/MMI3GApplication/hb/CSwdlSignal.cc
 split src/MMI3GApplication/hb/CHBThreadBase_dtor.cc
 split src/MMI3GApplication/mapviewer/CGCityTileList_dtor.cc

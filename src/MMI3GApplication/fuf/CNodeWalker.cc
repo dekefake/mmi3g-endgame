@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN11CFeatureRefC1EP12CFeatureNode=0x08e5ac24 _ZN11CFeatureRefC1ERKS_=0x08e5e69c _ZN10CArcCursorC1EP16CConstituentNode=0x08e6552c _ZN16CFDGraphIteratorC1EP16CConstituentNode=0x08e6ece8 _ZN16CFDGraphIteratorD1Ev=0x08e6eaf4 */
+/* asmtree-syms: _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN11CFeatureRefC1EP12CFeatureNode=0x08e5ac24 _ZN11CFeatureRefC1ERKS_=0x08e5e69c _ZN10CArcCursorC1EP16CConstituentNode=0x08e6552c _ZN16CFDGraphIteratorC1EP16CConstituentNode=0x08e6ece8 _ZN16CFDGraphIteratorD1Ev=0x08e6eaf4 _ZN9CNodeListC1Ev=0x08e6c330 */
 #include "CPatternType.h"
 
 extern const char sourceFileCombiner[] __asm__("s_0986e3d0");
 
 class CNodeList {
 public:
+    CNodeList();
     int count() const { return m_count; }
     void resize(int count, CConstituentNode *const &fill) __asm__("FUN_08e6ca8c");
     void append(CConstituentNode *const &node) __asm__("FUN_08e68164");
@@ -14,7 +15,9 @@ public:
 
 private:
     int m_count;
-    int m_4[3];
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 extern CNodeList visitedNodes __asm__("d_09d11520");
@@ -58,6 +61,10 @@ int isRestrictable(CConstituentNode *node) __asm__("FUN_08e6c3e4");
 void setNodeType(CConstituentNode *node, const CFeatureRef &type) __asm__("FUN_08e6dec8");
 int visitNodes(CConstituentNode *node, NodeCheck check) __asm__("FUN_08e6caf8");
 CFeatureRef restrictNode(CConstituentNode *node, const CFeatureRef &value) __asm__("FUN_08e6cc1c");
+
+CNodeList::CNodeList() : m_count(0), m_4(0), m_8(0), m_12(0)
+{
+}
 
 int visitNodes(CConstituentNode *node, NodeCheck check)
 {

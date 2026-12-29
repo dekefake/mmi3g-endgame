@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
-/* asmtree-syms: _ZTV14CItemOwnerList=0x0957c024 _ZN14COwnedItemListD1Ev=0x085b0350 _ZN14CItemOwnerListD0Ev=0x085b0658 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV14CItemOwnerList=0x0957c024 _ZN14COwnedItemListD1Ev=0x085b0350 _ZN14CItemOwnerListD0Ev=0x085b0658 _ZdlPv=0x0807e414 _ZN14CHBPointerListD2Ev=0x0805f374 */
 #pragma interface
 
 class COwnedItem
@@ -8,7 +8,13 @@ public:
     virtual ~COwnedItem();
 };
 
-class COwnedItemList
+class CHBPointerList
+{
+public:
+    ~CHBPointerList();
+};
+
+class COwnedItemList : public CHBPointerList
 {
 public:
     ~COwnedItemList();
@@ -23,6 +29,10 @@ public:
     virtual ~CItemOwnerList();
     COwnedItemList m_items;
 };
+
+COwnedItemList::~COwnedItemList()
+{
+}
 
 CItemOwnerList::~CItemOwnerList()
 {

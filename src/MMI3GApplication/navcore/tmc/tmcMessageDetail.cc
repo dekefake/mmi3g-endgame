@@ -41,6 +41,12 @@ typedef struct TmcDetailJob {
     int m_data[63];
 } TmcDetailJob;
 
+extern TmcJobQueue tmcMainQueue __asm__("d_09c906c0");
+
+CTmcEventDecoder::CTmcEventDecoder() : m_queue(&tmcMainQueue)
+{
+}
+
 static inline bool hasPart(const unsigned parts, const unsigned part)
 {
     return (parts & part) != 0;

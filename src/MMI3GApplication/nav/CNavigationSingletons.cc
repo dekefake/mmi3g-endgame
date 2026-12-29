@@ -478,11 +478,21 @@ public:
     static CXacHnrSource &instance();
 };
 
+struct SotMutex {
+    int m_0;
+};
+
+int createMutex(SotMutex *mutex) __asm__("FUN_08e88e3c");
+
 class CPageMainDialog {
 public:
     CPageMainDialog();
     ~CPageMainDialog();
     static CPageMainDialog &instance();
+    void set(int value) __asm__("FUN_09398298");
+
+    int m_0;
+    SotMutex m_mutex;
 };
 
 CGNavRouteMemoryContainer &CGNavRouteMemoryContainer::instance()
@@ -939,6 +949,12 @@ CXacHnrSource &CXacHnrSource::instance()
 {
     static CXacHnrSource object;
     return object;
+}
+
+CPageMainDialog::CPageMainDialog()
+{
+    createMutex(&m_mutex);
+    set(0);
 }
 
 CPageMainDialog &CPageMainDialog::instance()

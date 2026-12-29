@@ -50,16 +50,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e882d8");
 };
 
-class CHBMutexPair {
-public:
-    void release() __asm__("FUN_08095ec8");
-};
-
-class CNavcoreForwarder_8 : public CHBMutexPair {
-public:
-    void forward() __asm__("FUN_08e88454");
-};
-
 class CNavcoreBase_11 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08e94fbc");
@@ -92,11 +82,6 @@ int CNavcoreForwarder_6::forward(int b, int c, int d)
 int CNavcoreForwarder_7::forward(int b, int c, int d)
 {
     return CNavcoreBase_7::call(b, c, d);
-}
-
-void CNavcoreForwarder_8::forward()
-{
-    release();
 }
 
 int CNavcoreForwarder_11::forward(int b, int c, int d)

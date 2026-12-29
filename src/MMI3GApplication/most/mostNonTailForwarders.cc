@@ -20,16 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08744c80");
 };
 
-class CMostNosibBase_3 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_08744c80");
-};
-
-class CMostNosibForwarder_4 : public CMostNosibBase_3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08744cb0");
-};
-
 class CDTCPJobList {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_0805f374");
@@ -48,11 +38,6 @@ void CMostNosibForwarder::forward(int b, int c, int d)
 void CMostNosibForwarder_3::forward(int b, int c, int d)
 {
     CMostNosibBase_2::call(b, c, d);
-}
-
-void CMostNosibForwarder_4::forward(int b, int c, int d)
-{
-    CMostNosibBase_3::call(b, c, d);
 }
 
 void CMostNosibForwarder_5::forward(int b, int c, int d)

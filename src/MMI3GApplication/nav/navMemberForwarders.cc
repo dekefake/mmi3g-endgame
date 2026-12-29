@@ -32,22 +32,6 @@ private:
     CNavTarget_4 m_target;
 };
 
-class CHRITrailSet {
-public:
-    void collect(int selection, CNodeListMsg *message) __asm__("FUN_0821603c");
-
-    char m_0;
-};
-
-class CNavForwarder_5 {
-public:
-    void invoke(int selection, CNodeListMsg *message) __asm__("FUN_082184a4");
-
-private:
-    int m_pad[36377];
-    CHRITrailSet m_target;
-};
-
 class CWaySigns {
 public:
     void set(int x, int y, int z) __asm__("FUN_0822973a");
@@ -162,11 +146,6 @@ int CNavForwarder::invoke(int b, int c, int d)
 int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-void CNavForwarder_5::invoke(int selection, CNodeListMsg *message)
-{
-    m_target.collect(selection, message);
 }
 
 void CNavForwarder_9::invoke(int x, int y, int z)

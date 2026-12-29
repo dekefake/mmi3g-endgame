@@ -207,15 +207,6 @@ private:
     int m_0;
 };
 
-class SBrowserData_6 {
-public:
-    int get0_2() const __asm__("FUN_083a870c");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class SBrowserData_7 {
 public:
     SBrowserData_7 *self() __asm__("FUN_083aa7a4");
@@ -463,11 +454,6 @@ void CBrowserAddCookieData::set0(int value)
 void CBrowserAddCertificateData::set0(int value)
 {
     m_0 = value;
-}
-
-int SBrowserData_6::get0_2() const
-{
-    return m_0;
 }
 
 SBrowserData_7 *SBrowserData_7::self()
