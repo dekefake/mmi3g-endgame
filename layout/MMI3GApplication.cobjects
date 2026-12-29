@@ -12162,6 +12162,7 @@ split src/MMI3GApplication/netfront/browser_page.c
 split src/MMI3GApplication/netfront/shell_dispatch.c
 split src/MMI3GApplication/netfront/shell_prompts.c
 split src/MMI3GApplication/netfront/shell_proxy.c
+split src/MMI3GApplication/netfront/shell_timer_remove.c
 split src/MMI3GApplication/netfront/shell_script.c
 split src/MMI3GApplication/netfront/thread_slots.c
 split src/MMI3GApplication/netfront/graphicsdevice.c
@@ -15130,6 +15131,7 @@ split src/MMI3GApplication/nav/CHBIStreamMOSTReadMethods.cc
 split src/MMI3GApplication/nav/CHBLogDeviceRegistryMethods.cc
 split src/MMI3GApplication/nav/CHBLogdevStreamMethods.cc
 split src/MMI3GApplication/nav/CHBMOSTMsgDispatcherMethods.cc
+split src/MMI3GApplication/nav/CHBMOSTMsgDispatcher_isFiltered.cc
 split src/MMI3GApplication/nav/CHBProxyBaseMethods.cc
 split src/MMI3GApplication/nav/CHBSyncJobMapMethods.cc
 split src/MMI3GApplication/nav/CHRISegmentIdMethods.cc
@@ -15827,6 +15829,7 @@ split src/MMI3GApplication/mapviewer/CGAreaConstruction.cc
 split src/MMI3GApplication/mapviewer/CGAreaUpdateEventConstruction.cc
 split src/MMI3GApplication/mapviewer/CGArrayReaderConstruction.cc
 split src/MMI3GApplication/mapviewer/CGCityLandUseMaterialsConstruction.cc
+split src/MMI3GApplication/mapviewer/CGCityLandUseMaterial_assign.cc
 split src/MMI3GApplication/mapviewer/CGCityTilesConstruction.cc
 split src/MMI3GApplication/mapviewer/CGDrawBaseConstruction.cc
 split src/MMI3GApplication/mapviewer/CGGMemBufferListConstruction.cc
@@ -25024,6 +25027,7 @@ split src/MMI3GApplication/mapviewer/CGMapStyleTableOperations.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImplOperations.cc
 split src/MMI3GApplication/mapviewer/CGMapViewOperations.cc
 split src/MMI3GApplication/mapviewer/CGSceneryMaterialLifetime.cc
+split src/MMI3GApplication/mapviewer/CGSceneryMaterialColors_ctor.cc
 split src/MMI3GApplication/mapviewer/mapviewerActions.cc
 split src/MMI3GApplication/mapviewer/mapviewerLifetime.cc
 split src/MMI3GApplication/mapviewer/mapviewerOperations.cc
