@@ -17749,3 +17749,9 @@ split src/MMI3GApplication/nav/CSPHNavigationSAMessageConstructors.cc
 split src/MMI3GApplication/nav/CNavEntryForwarding.cc
 split src/MMI3GApplication/nav/CLimOperations.cc
 split src/MMI3GApplication/tuner/CTunerValueConstructors.cc
+split src/MMI3GApplication/mme/CMmeStateForwarding.cc
+split src/MMI3GApplication/nav/CNavEntryAccessors.cc
+split src/MMI3GApplication/nav/CHBStringGuards.cc
+split src/MMI3GApplication/nav/CNavSubSysImplOperations.cc
+split src/MMI3GApplication/tuner/CTVHI01Manager.cc
+split src/MMI3GApplication/tuner/CTVHI01ManagerNoTailCalls.cc
