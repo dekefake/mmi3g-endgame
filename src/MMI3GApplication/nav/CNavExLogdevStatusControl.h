@@ -23,6 +23,11 @@ public:
     virtual ~CNavExLogdevStatusControl();
     void setNav_UserInterfaceLanguage(const CNavLanguage &language) __asm__("FUN_08e294f4");
     void setNav_DatabaseLanguage(const CNavLanguage &language) __asm__("FUN_08e295c4");
+    void sendGetNav_DiskInfoWithIdNavCDLabel() __asm__("FUN_08e29688");
+    void sendGetNav_DiskInfoWithIdAlternateNavCDLabel() __asm__("FUN_08e29704");
+    void sendGetNav_DiskInfoWithIdOtherNavCDLabel() __asm__("FUN_08e29780");
+    void sendGetNav_DiskInfoWithIdNavDBMapBoundCoords() __asm__("FUN_08e297fc");
+    void sendGetNav_DiskInfoWithIdNavVersionDescription() __asm__("FUN_08e29878");
     void setNav_DateTime(const CNavDateTime &dateTime) __asm__("FUN_08e298f4");
     void setNav_VersionInfo(const CNavVersionSet &versions) __asm__("FUN_08e29b4c");
     void requestNav_PreloadDatabase(const CNavWritable &criteria, int mode) __asm__("FUN_08e29a90");
@@ -32,6 +37,7 @@ public:
     int responseNav_ChangedDiskInfo(CNavDiskList &disks, int &changedId) __asm__("FUN_08e2a108");
     int responseNav_DateTime(CNavDateTime &dateTime) __asm__("FUN_08e2a1e8");
     int responseNav_VersionInfo(CNavSoftwareVersion &version) __asm__("FUN_08e2a318");
+    int responseNav_DiagnosisStart(unsigned short session, CHBString &result, int isLast) __asm__("FUN_08e2a3bc");
     int responseNav_DatabaseLanguage(CNavLanguage &language, unsigned char &state) __asm__("FUN_08e29e60");
 
 private:

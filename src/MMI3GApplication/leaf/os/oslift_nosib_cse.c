@@ -17,7 +17,6 @@ extern char d_09cfecc4[];
 extern char d_09cfee98[];
 extern char d_09d026a0[];
 extern char d_09d055f4[];
-extern char d_09d117ac[];
 extern char d_09d836c0[];
 extern char d_09d836d0[];
 extern char d_09d836e0[];
@@ -32,7 +31,6 @@ extern char s_096eb004[];
 extern char s_096eb01c[];
 extern char s_096eb07c[];
 extern char s_096eb188[];
-extern char s_0986efc0[];
 extern char s_0994cb9c[];
 extern char s_09a18f64[];
 int FUN_080491bc();
@@ -51,7 +49,6 @@ int FUN_082870e8();
 int FUN_0829ad48();
 int FUN_084407dc();
 int FUN_088eb924();
-int FUN_08e76b08();
 int FUN_091e44de();
 int FUN_091e4506();
 int FUN_09383010();
@@ -264,40 +261,6 @@ L5:
     FUN_0807970c_v((int)fr);
 }
 
-int f_08e76b20(void) __asm__("FUN_08e76b20");
-int f_08e76b20(void)
-{
-    int t2, t6;
-    if ((F((int)d_09d117ac, 0, int) == 0))
-        goto L2;
-    t2 = FUN_08e76b08((int)d_09d117ac);
-    if ((F(F(t2, 0, int), 12, int) == 2))
-        goto L3;
-L2:
-    FUN_08084cfc_v(147, (int)s_0986efc0);
-L3:
-    t6 = FUN_08e76b08((int)d_09d117ac);
-    F(F(t6, 0, int), 12, int) = 1;
-    return t6;
-}
-
-int f_08e76b70(void) __asm__("FUN_08e76b70");
-int f_08e76b70(void)
-{
-    int t2, t6;
-    if ((F((int)d_09d117ac, 0, int) == 0))
-        goto L2;
-    t2 = FUN_08e76b08((int)d_09d117ac);
-    if ((F(F(t2, 0, int), 12, int) == 1))
-        goto L3;
-L2:
-    FUN_08084cfc_v(140, (int)s_0986efc0);
-L3:
-    t6 = FUN_08e76b08((int)d_09d117ac);
-    F(F(t6, 0, int), 12, int) = 2;
-    return t6;
-}
-
 void f_08fa5190(void) __asm__("FUN_08fa5190");
 void f_08fa5190(void)
 {
@@ -399,40 +362,3 @@ L2:
     return t3;
 }
 
-int f_08e7ffc2(int a0, int a1) __asm__("FUN_08e7ffc2");
-int f_08e7ffc2(int a0, int a1)
-{
-    int t1, t2, t4, t5;
-    t5 = 0;
-    if ((a1 == 0))
-        goto L4;
-    t1 = ((unsigned char)F(a1, 0, char) - 97);
-    t2 = (unsigned char)F(a1, 0, char);
-    t4 = t2;
-    if (((unsigned)(unsigned char)t1 > (unsigned)25))
-        goto L3;
-    t4 = (32 ^ t2);
-L3:
-    t5 = (unsigned char)t4;
-L4:
-    return t5;
-}
-
-int f_08e7ff96(int a0, int a1) __asm__("FUN_08e7ff96");
-int f_08e7ff96(int a0, int a1)
-{
-    int t1, t2, t4, t5;
-    t5 = 0;
-    if ((a1 == 0))
-        goto L4;
-    t1 = ((unsigned char)F(a1, 0, char) - 65);
-    t2 = (unsigned char)F(a1, 0, char);
-    t4 = t2;
-    if (((unsigned)(unsigned char)t1 > (unsigned)25))
-        goto L3;
-    t4 = (32 | t2);
-L3:
-    t5 = (unsigned char)t4;
-L4:
-    return t5;
-}

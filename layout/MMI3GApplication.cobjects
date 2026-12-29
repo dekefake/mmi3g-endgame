@@ -8772,10 +8772,15 @@ split src/MMI3GApplication/gps/CSentenceReader.cc
 split src/MMI3GApplication/gps/CUbxNavMessages.cc
 split src/MMI3GApplication/gps/CTextEncoding_compare.cc
 split src/MMI3GApplication/gps/unicodeCodes.c
+split src/MMI3GApplication/gps/letterCase.cc
 split src/MMI3GApplication/fuf/CPatBranchNode.cc
 split src/MMI3GApplication/fuf/CPatternRef.cc
 split src/MMI3GApplication/fuf/CConstituentNode.cc
 split src/MMI3GApplication/fuf/fufPatternLists.cc
+split src/MMI3GApplication/fuf/frozenNodeStates.cc
+split src/MMI3GApplication/fuf/nodeMarks.cc
+split src/MMI3GApplication/fuf/pathCommands.cc
+split src/MMI3GApplication/fuf/typeBits.cc
 split src/MMI3GApplication/hb/tmcFilterListInsert.cc
 split src/MMI3GApplication/hb/CHBDirectoryEntryStream.cc
 split src/MMI3GApplication/hb/CHBEventCreatorStaticInit.cc
@@ -12364,6 +12369,10 @@ split src/MMI3GApplication/nav/CNavExDeviceWPNavigation_responses.cc
 split src/MMI3GApplication/nav/navMessageWriting.cc
 split src/MMI3GApplication/nav/CLimIdList.cc
 split src/MMI3GApplication/nav/navBusyFlags.cc
+split src/MMI3GApplication/nav/CGrammarConverter_access.cc
+split src/MMI3GApplication/nav/CNavExLogdevPositioning_vicinity.cc
+split src/MMI3GApplication/nav/CNavExLogdevRoute_deviations.cc
+split src/MMI3GApplication/nav/CNavExLogdevStatusControl_diskInfo.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
