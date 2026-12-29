@@ -1,7 +1,0 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
-int f08879e10() __asm__("FUN_08879e10");
-int f08879e10()
-{
-    return 10000;
-}
