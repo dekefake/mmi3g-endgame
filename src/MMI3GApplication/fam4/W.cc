@@ -7,7 +7,6 @@ void f086ce97c(char *self, int *out)
 {
     char *b = self + 64;
     char *q = *(char **)(b + 28) + 2880;
-    __asm__("" : "+r"(q));
     *out = g086ce97c(q + 448);
 }
 
@@ -17,6 +16,5 @@ void f086cf1b8(char *self, int *out)
 {
     char *b = self + 64;
     char *q = *(char **)(b + 28) + 1864;
-    __asm__("" : "+r"(q));
     *out = g086cf1b8(q + 424);
 }

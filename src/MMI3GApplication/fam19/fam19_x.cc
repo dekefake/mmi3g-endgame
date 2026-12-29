@@ -14,7 +14,6 @@ void f080efb24(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv080efb24(self, at080efb24(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd080efb24(self, i, o);
         }
@@ -34,7 +33,6 @@ void f0832f258(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv0832f258(self, at0832f258(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd0832f258(self, i, o);
         }
@@ -54,7 +52,6 @@ void f08455b9c(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv08455b9c(self, at08455b9c(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd08455b9c(self, i, o);
         }
@@ -74,7 +71,6 @@ void f084c8394(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv084c8394(self, at084c8394(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd084c8394(self, i, o);
         }
@@ -94,7 +90,6 @@ void f085244ac(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv085244ac(self, at085244ac(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd085244ac(self, i, o);
         }
@@ -114,7 +109,6 @@ void f0852917c(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv0852917c(self, at0852917c(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd0852917c(self, i, o);
         }
@@ -134,7 +128,6 @@ void f08537c08(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv08537c08(self, at08537c08(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd08537c08(self, i, o);
         }
@@ -154,7 +147,6 @@ void f085f31b4(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv085f31b4(self, at085f31b4(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd085f31b4(self, i, o);
         }
@@ -174,7 +166,6 @@ void f0896923c(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv0896923c(self, at0896923c(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd0896923c(self, i, o);
         }
@@ -194,7 +185,6 @@ void f089c9384(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv089c9384(self, at089c9384(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd089c9384(self, i, o);
         }
@@ -214,7 +204,6 @@ void f08dd3834(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv08dd3834(self, at08dd3834(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd08dd3834(self, i, o);
         }
@@ -234,7 +223,6 @@ void f08e44d74(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv08e44d74(self, at08e44d74(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd08e44d74(self, i, o);
         }
@@ -254,7 +242,6 @@ void f0902a040(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv0902a040(self, at0902a040(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd0902a040(self, i, o);
         }
@@ -274,7 +261,6 @@ void f091d2864(char *self, unsigned int key)
         if (i >= 0) {
             char *o = conv091d2864(self, at091d2864(self + 16, i));
             int *p = (int *)(self + 108);
-            __asm__ volatile ("" : "+r"(p));
             *(int *)(o + 56) = *p;
             upd091d2864(self, i, o);
         }

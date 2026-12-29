@@ -9,7 +9,6 @@ char *f08ad0d08(char *self, char *k)
 {
     char *o = h08ad0d08(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
@@ -28,7 +27,6 @@ char *f08ad0e1c(char *self, char *k)
 {
     char *o = h08ad0e1c(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
@@ -47,7 +45,6 @@ char *f08ad0f30(char *self, char *k)
 {
     char *o = h08ad0f30(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
@@ -66,7 +63,6 @@ char *f08ad1044(char *self, char *k)
 {
     char *o = h08ad1044(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
@@ -85,7 +81,6 @@ char *f08ad1158(char *self, char *k)
 {
     char *o = h08ad1158(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
@@ -104,7 +99,6 @@ char *f08ad126c(char *self, char *k)
 {
     char *o = h08ad126c(self, k);
     char *q = self;
-    __asm__("" : "+r"(q));
     q += 16;
     char *p = o + *(short *)q;
     __asm__("" : "+r"(p));
