@@ -3,36 +3,28 @@
 unsigned hgFloatMul(unsigned a, unsigned b)
 {
     unsigned s = a ^ b;
-    unsigned ma = a << 8;
-    unsigned k = 0x80000000u;
-    register unsigned mb __asm__("r1");
-    unsigned hi;
-    int eb;
-    unsigned n;
-    int pos;
+    unsigned ma = (a << 8) | 0x80000000u;
+    unsigned mb = (b << 8) | 0x80000000u;
+    unsigned hi, n;
+    int e, eb;
 
-    ma |= k;
-    mb = b << 8;
-    mb |= k;
     hgMulHigh(hi, ma, mb);
-    a = (a + a) >> 24;
-    if (a == 0)
-        a = -256;
+    e = (a + a) >> 24;
+    if (e == 0)
+        e = -256;
     b += b;
     if (b != 0)
         eb = b >> 24;
     else
         eb = -256;
-    a += eb;
-    a -= 127;
+    e += eb - 127;
     n = hi >> 31;
-    a += n;
+    e += n;
     hi = (hi << (2 - n)) >> 9;
-    hi |= a << 23;
-    if ((int)a > 254)
+    hi |= e << 23;
+    if (e > 254)
         hi = 0x7f7fffff;
-    hi |= 0x80000000u & s;
-    pos = (int)a > 0;
-    hi &= -pos;
+    hi |= s & 0x80000000u;
+    hi &= -(e > 0);
     return hi;
 }
