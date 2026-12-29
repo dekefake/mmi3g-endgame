@@ -20756,3 +20756,5 @@ split src/MMI3GApplication/navcore/tmc/tmcStorageAndSortHelpers.cc
 split src/MMI3GApplication/navcore/cdm/cdmAndAcbsHelpers.cc
 split src/MMI3GApplication/diag/diagConfigAndBufferHelpers.cc
 split src/MMI3GApplication/event/eventFactoryAndDispatchHelpers.cc
+split src/MMI3GApplication/car/carDomainAndForwardHelpers.cc
+split src/MMI3GApplication/most/mostPropertyAndNalHelpers.cc
