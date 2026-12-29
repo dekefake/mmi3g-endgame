@@ -10,12 +10,10 @@ struct DDReq {
 
 int sDD_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct, void *pData) __asm__("FUN_08089388");
 
-int sDD_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct0, void *pData)
+int sDD_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct, void *pData)
 {
-    register void *pCallGCFStruct __asm__("r10") = pCallGCFStruct0;
     struct DDReq *pReq = pData;
     int ret = 0;
-    register int busy asm ("r11");
 
     const char *str = 0;
 
@@ -29,8 +27,8 @@ int sDD_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct0, void *pData)
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAFlowControl_CallDataComposeFunc(), DD_GetDAFlowControlString() failed.");
-    } else if (({ int r_ = GCFStruct_AppendStringFV(pCallGCFStruct, "fc_state",
-        str); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "fc_state",
+        str) != 0) {
         ret = 1;
         CDispatcher_SendError2Router(pReq->owner,
             "sDD_DAFlowControl_CallDataComposeFunc(), GCFStruct_AppendIdentFV(fc_state) failed.");
