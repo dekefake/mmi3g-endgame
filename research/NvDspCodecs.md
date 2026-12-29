@@ -93,6 +93,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - DTS needs `-mt -mh` as well: without them even functions of plain assignments differ. It uses one variable per bitstream word, `_extu(word, l, r)`
   for fixed fields and `_extur` with a stepped shift for variable ones, and multiplies as
   `_sadd(_sadd(_mpyhslu(a, b), _mpyhslu(b, a)) >> 16, _mpyh(a, b)) << 1`. `restrict` helps its filter and output loops only.
+- An `unsigned` count in the struct turns `cmpgtu limit, i` into `cmpltu i, limit`. A local `end` read before the loop makes it count down. The same
+  function can compile differently behind other functions: compare it in its real file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -120,9 +122,9 @@ Words that differ of the function's length, best draft:
 | `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
 | `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
 | `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
-| `dts_read_header`, 0x807b9d4c (PCM output) | 70 of 658, 106 of 535 instructions: `mpysu` where the image has `mpyu`, register sides |
-| `dts_read_subframe`, `dts_read_samples`, 0x807b93c0 (synthesis), 0x807b98cc (tables) | structure close, registers and spills not |
-| `dts_dequantize` | one draft only. `dts_decode_frame` matches and waits for it and `dts_read_samples` |
+| `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
+| `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
+| `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
 | `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
 | SBC encoder core (0x809a2c80-0x809a5590, `-o2 -mt -mh`) | `sbcenc_calculate_bits` 24 of 789 (`b17` and `b18` swapped) after 700 forms; analysis, matrix and packing in drafts or not written |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
