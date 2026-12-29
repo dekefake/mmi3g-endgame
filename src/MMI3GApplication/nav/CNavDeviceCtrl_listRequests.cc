@@ -4,10 +4,26 @@ class CMostHandle;
 struct SNavReleaseList;
 struct SNavZoomStart;
 
+class CHBParaString {
+public:
+    const SNavReleaseList *getValue() const __asm__("FUN_08c57118");
+
+    char m_0;
+};
+
 class CNavReleaseListMessage {
 public:
     const SNavReleaseList *get();
+
+private:
+    int m_pad[89];
+    CHBParaString m_target;
 };
+
+const SNavReleaseList *CNavReleaseListMessage::get()
+{
+    return m_target.getValue();
+}
 
 class CNavZoomStartMessage {
 public:

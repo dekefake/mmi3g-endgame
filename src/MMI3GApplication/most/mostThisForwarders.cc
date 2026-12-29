@@ -1,10 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class SData;
-class CMostProperty;
-
-struct CSyncSourceEntry;
-
 class CMostBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080668dc");
@@ -36,16 +31,6 @@ public:
     void forward(int n) __asm__("FUN_08c57bf4");
 };
 
-class CSyncSourceMap {
-public:
-    const CSyncSourceEntry &operator[](int index) const __asm__("FUN_0874b424");
-};
-
-class CMostForwarder_8 : public CSyncSourceMap {
-public:
-    const CSyncSourceEntry &forward(int index) __asm__("FUN_09034054");
-};
-
 class CHBCentralResourceManager {
 public:
     int findJob(int b) __asm__("FUN_09046bdc");
@@ -54,31 +39,6 @@ public:
 class CGCRM : public CHBCentralResourceManager {
 public:
     int forward(int b, int c, int d) __asm__("FUN_09046cd4");
-};
-
-class CPDeviceAudiNetworkMasterImpl {
-public:
-    int call(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211b94");
-};
-
-class CMostForwarder_9 : public CPDeviceAudiNetworkMasterImpl {
-public:
-    int forward(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211bd0");
-};
-
-class CMostForwarder_10 : public CPDeviceAudiNetworkMasterImpl {
-public:
-    int forward(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c10");
-};
-
-class CMostForwarder_11 : public CPDeviceAudiNetworkMasterImpl {
-public:
-    int forward(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c50");
-};
-
-class CMostForwarder_12 : public CPDeviceAudiNetworkMasterImpl {
-public:
-    int forward(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c90");
 };
 
 class CHBFunctionMethod {
@@ -120,34 +80,9 @@ void CMostForwarder_7::forward(int n)
     truncate(n);
 }
 
-const CSyncSourceEntry &CMostForwarder_8::forward(int index)
-{
-    return operator[](index);
-}
-
 int CGCRM::forward(int b, int c, int d)
 {
     return CHBCentralResourceManager::findJob(b);
-}
-
-int CMostForwarder_9::forward(SData *data, CMostProperty *mostProperty, int value)
-{
-    return call(data, mostProperty, value);
-}
-
-int CMostForwarder_10::forward(SData *data, CMostProperty *mostProperty, int value)
-{
-    return call(data, mostProperty, value);
-}
-
-int CMostForwarder_11::forward(SData *data, CMostProperty *mostProperty, int value)
-{
-    return call(data, mostProperty, value);
-}
-
-int CMostForwarder_12::forward(SData *data, CMostProperty *mostProperty, int value)
-{
-    return call(data, mostProperty, value);
 }
 
 int CHBFunctionMoveArrayWindow::forward(int b, int c, int d)
