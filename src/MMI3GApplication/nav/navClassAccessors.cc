@@ -410,7 +410,6 @@ private:
 
 class SNavData_10 {
 public:
-    void *addr1664() __asm__("FUN_081faca2");
     int value() const __asm__("FUN_081facf2");
 
 private:
@@ -2834,11 +2833,6 @@ void CHBWPRouteGuidanceRSPData::reset0()
 void CHBWPRouteGuidanceRSPData::reset0_2()
 {
     m_0 = 0;
-}
-
-void *SNavData_10::addr1664()
-{
-    return &m_1664;
 }
 
 int SNavData_10::value() const

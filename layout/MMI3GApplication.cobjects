@@ -15093,6 +15093,7 @@ split src/MMI3GApplication/most/CSyncSubRequestMethods.cc
 split src/MMI3GApplication/most/CtemicbluetoothDeviceInfoMethods.cc
 split src/MMI3GApplication/nav/CBitReaderMethods.cc
 split src/MMI3GApplication/nav/CCrossingEntryMethods.cc
+split src/MMI3GApplication/nav/CCrossingEntry_angleTo.cc
 split src/MMI3GApplication/nav/CFeatureBuilderMethods.cc
 split src/MMI3GApplication/nav/CGAppMonSlaveListMethods.cc
 split src/MMI3GApplication/nav/CGAppMonSlaveMethods.cc

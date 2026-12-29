@@ -28,6 +28,8 @@ class CSdarsDevice
 {
 public:
     CSdarsConfigProperty *config() __asm__("FUN_081faca2");
+    int m_0[416];
+    CSdarsConfigProperty m_config;
 };
 
 class CSNCSDTPStubData
@@ -52,6 +54,11 @@ public:
     int m_4[42];
     CSdarsDevice *m_device;
 };
+
+CSdarsConfigProperty *CSdarsDevice::config()
+{
+    return &m_config;
+}
 
 void CSDARSTmcEventBroker::processConfigState()
 {

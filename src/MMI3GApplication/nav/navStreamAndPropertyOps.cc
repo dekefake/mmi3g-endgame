@@ -78,21 +78,6 @@ int chainNav_17(int a, int b, int c, int d) __asm__("FUN_08ed68a8");
 int stepANav_11(int a, int b, int c, int d) __asm__("FUN_08f3c968");
 int stepBNav_18(int v) __asm__("FUN_09382ed8");
 int chainNav_18(int a, int b, int c, int d) __asm__("FUN_08f3c9b8");
-class CNavParam_29 {
-public:
-    CNavParam_29 &set(int b, int c, int d) __asm__("FUN_08e88e3c");
-    int m_0;
-};
-
-class CNavProperty_29 {
-public:
-    int notify(int id) __asm__("FUN_09398298");
-    int update(int b, int c, int d) __asm__("FUN_093982d0");
-private:
-    int m_pad;
-    CNavParam_29 m_param;
-};
-
 int chainNav(int a, int b, int c, int d)
 {
     return stepBNav(stepANav(a, b, c, d));
@@ -207,10 +192,4 @@ int chainNav_17(int a, int b, int c, int d)
 int chainNav_18(int a, int b, int c, int d)
 {
     return stepBNav_18(stepANav_11(a, b, c, d));
-}
-
-int CNavProperty_29::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(0);
 }
