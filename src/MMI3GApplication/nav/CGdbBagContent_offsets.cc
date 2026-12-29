@@ -21,7 +21,7 @@ void CGdbBagContent::setElements(char *data)
     if (data) {
         int diff = data - reinterpret_cast<char *>(this);
         if (!(diff > ContentSize && diff < SectionLimit))
-            CGCHECK(2, &elementsInfo, 114, belowCondition, (wrongText); __asm__ volatile (""); __asm__ volatile (""));
+            CGCHECK(2, &elementsInfo, 114, belowCondition, (wrongText));
         m_elementOffset = diff;
     } else {
         if (!data)
@@ -36,7 +36,7 @@ void CGdbBagContent::setStrings(char *data)
     if (data) {
         int diff = data - reinterpret_cast<char *>(this);
         if (!(diff > ContentSize && diff < SectionLimit))
-            CGCHECK(2, &paintOrderInfo, 133, belowCondition, (invalidText); __asm__ volatile (""); __asm__ volatile (""));
+            CGCHECK(2, &paintOrderInfo, 133, belowCondition, (invalidText));
         m_texts.m_paintOrderOffset = diff;
     } else {
         if (!data)
@@ -51,7 +51,7 @@ void CGdbBagContent::setAdditionalNames(char *data)
     if (data) {
         int diff = data - reinterpret_cast<char *>(this);
         if (!(diff > ContentSize && diff < SectionLimit))
-            CGCHECK(2, &namesInfo, 152, belowCondition, (calculatedText); __asm__ volatile (""); __asm__ volatile (""));
+            CGCHECK(2, &namesInfo, 152, belowCondition, (calculatedText));
         m_texts.m_nameOffset = diff;
     } else {
         if (!data)

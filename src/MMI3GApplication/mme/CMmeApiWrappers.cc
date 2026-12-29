@@ -1861,7 +1861,7 @@ int CMmeApiW::shutdown()
     return result;
 }
 
-int CMmeApiW::metadataSet(unsigned long long fid, mme_metadata_fields_t *fields)
+int CMmeApiW::metadataSet(unsigned long long fid, mme_metadata_fields_t * const fields)
 {
     CHBTrace trace(&trace_09d77624);
     int result = 0;
@@ -1886,7 +1886,6 @@ int CMmeApiW::metadataSet(unsigned long long fid, mme_metadata_fields_t *fields)
     trace.info(fmtMetaDate, lblReleaseDate, fields->year, fields->month, fields->day);
     trace.info(fmtMetaInt, lblTrackNum, fields->track);
     trace.info(fmtMetaInt, lblDiscNum, fields->disc);
-    __asm__ volatile("" : : "r"(fields));
     return result;
 }
 

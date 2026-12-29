@@ -94,7 +94,6 @@ void CSmsF::f0897135c()
     }
     if (ok) {
         const int *s = &getDev(m_8)->m_14->sms;
-        __asm__("" : "+r"(s));
         if (*s == 0)
             trace.info(msgNoSms);
         trace.info(msgConnected);

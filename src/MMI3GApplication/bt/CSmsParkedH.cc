@@ -129,7 +129,6 @@ void C08988a18::getSimStatus(int &a, int &b, int &mc, int &rc, int &ld)
     rc = 0;
     ld = 0;
     Sub6c_8a18 *sub = &m_17c.m_28->m_6c;
-    __asm__("" : "+r"(sub));
     switch (sub->m_4) {
     case 3: {
         int z = 0;

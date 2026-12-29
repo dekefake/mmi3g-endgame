@@ -471,11 +471,9 @@ static inline int isNegative(int value) { return value < 0; }
 
 static inline unsigned char getByte(unsigned long long code, int shift) { return code >> shift; }
 
-const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *text, short *characters, int size) const
+const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *text, short * const characters, int size) const
 {
     *characters = 0;
-    short *output = characters;
-    __asm__("" : "+r"(output));
     int isInvalid = isMissing(prefix) | isMissing(text);
     if (isInvalid)
         return (const unsigned char *)text;
@@ -514,9 +512,9 @@ const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *tex
                 if (!character || (isPresent(end) & isAtEnd(cursor, end))) {
                     if (isType(m_encoding, EncodingUtf8) & isNegative(expected)) {
                         const unsigned char *data = (const unsigned char *)position;
-                        *output = decodeUtf8(&data);
+                        *characters = decodeUtf8(&data);
                     } else {
-                        *output = expected;
+                        *characters = expected;
                     }
                     prefix = cursor;
                     goto next;

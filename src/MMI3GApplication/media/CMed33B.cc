@@ -90,7 +90,6 @@ void C0879c25c::f(const E0879c25c &ev)
                 if (*(int *)(o8 + k0x204) == 2)
                     if (st == 4) {
                         char *q = o8 + 120;
-                        __asm__("" : "+r"(q));
                         if (*(int *)q == 11) {
                             trace.info(s0879c25cd);
                             break;

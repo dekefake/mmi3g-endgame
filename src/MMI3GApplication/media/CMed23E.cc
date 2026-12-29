@@ -37,7 +37,6 @@ void fn087bcccc(char *self, Ev087bcccc *ev)
     case 0xc0000004: {
         long long key = *(unsigned *)(self + 0x418);
         char *cur = self + 0x37c;
-        __asm__("" : "+r"(cur));
         long long r = look087bcccc(self, &key);
         int ne = *(long long *)(cur + 20) != r;
         if (ne) {
@@ -58,7 +57,6 @@ void fn087bcccc(char *self, Ev087bcccc *ev)
         if ((x == 2) & (y == 1)) {
             trace.info(m087bccccb);
             char *zb = self + 0x3bc;
-            __asm__("" : "+r"(zb));
             *(long long *)(zb + 24) = 0;
             *(long long *)(zb + 32) = 0;
             *(long long *)(zb + 40) = 0;

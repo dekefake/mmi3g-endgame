@@ -21,7 +21,7 @@ void g09113530_1(char *o, char *) __asm__("FUN_091b8eec");
 void g09113530_2(char *o, char *) __asm__("FUN_091b8f28");
 
 void f09113530(char *self, char *p) __asm__("FUN_09113530");
-void f09113530(char *self, char *p)
+void f09113530(char *self, char *const p)
 {
     CHBTrace trace(&t09113530);
     if (chkH(self, p + 20))
@@ -49,7 +49,6 @@ void f09113530(char *self, char *p)
             hbAssertFailed(876, file09113530);
         g09113530_2(s->m_56, p + 44);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t0911584c __asm__("0x09d7fef8");
@@ -137,7 +136,7 @@ void g09117c5c_0(char *o, unsigned short) __asm__("FUN_091bdc48");
 void g09117c5c_1(char *o, unsigned short) __asm__("FUN_091bdc80");
 
 void f09117c5c(char *self, char *p) __asm__("FUN_09117c5c");
-void f09117c5c(char *self, char *p)
+void f09117c5c(char *self, char *const p)
 {
     CHBTrace trace(&t09117c5c);
     if (chkH(self, p + 20))
@@ -158,7 +157,6 @@ void f09117c5c(char *self, char *p)
             hbAssertFailed(427, file09117c5c);
         g09117c5c_1(s->m_56, *(unsigned short *)(p + 30));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t0911ac50 __asm__("0x09d80038");
@@ -335,7 +333,6 @@ void f0911ac50(char *self, char *p)
             hbAssertFailed(1788, file0911ac50);
         g0911ac50_17(s->m_56);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t09120a64 __asm__("0x09d80178");
@@ -348,7 +345,7 @@ void g09120a64_1(char *o, char *) __asm__("FUN_091c696c");
 void g09120a64_2(char *o, char *) __asm__("FUN_091c69a0");
 
 void f09120a64(char *self, char *p) __asm__("FUN_09120a64");
-void f09120a64(char *self, char *p)
+void f09120a64(char *self, char *const p)
 {
     CHBTrace trace(&t09120a64);
     if (chkH(self, p + 20))
@@ -376,7 +373,6 @@ void f09120a64(char *self, char *p)
             hbAssertFailed(444, file09120a64);
         g09120a64_2(s->m_56, p + 36);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t0905d484 __asm__("0x09d7df38");

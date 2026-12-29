@@ -56,7 +56,6 @@ void CCarSuspensionControlCDEFHandler::processStatusVierCLProfil(int error)
             int profile = toProfile(propByte(m_model->vierCLProfil() + 0x1a8));
             m_service->updateAirSuspensionActiveProfile(profile);
             int k = 0x104;
-            __asm__("" : "+r"(k));
             trace.info(s_0967e6a0, suspensionProfileString(*(int *)((char *)m_service + k)));
         }
     }

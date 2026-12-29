@@ -22,7 +22,6 @@ void f0897e654(char *self)
     int st = fld(p, 0x25c);
     int on = fld(p, 0x98);
     St0897e654 *st0 = (St0897e654 *)(self + 108);
-    __asm__("" : "+r"(st0));
     if (st0->m_4 == 3)
         if (st == 2)
             if (count0897e5f4(self) > 0)

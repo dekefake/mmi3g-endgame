@@ -14,7 +14,6 @@ static inline int valueOf(const int &value)
 void CGMapViewerApp::updateRouteZoomability(int isZoomable)
 {
     CGMapViewerApp *self = this;
-    __asm__("" : "+r"(self));
     CHBTrace trace(&traceCGMapViewerAppDbgMsg);
     if (isZoomable != self->m_isRouteZoomable && self->m_position) {
         CHBList<CGMapFeature> features;

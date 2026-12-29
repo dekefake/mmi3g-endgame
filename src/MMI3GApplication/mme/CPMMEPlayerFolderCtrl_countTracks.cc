@@ -36,7 +36,6 @@ void CPMMEPlayerFolderCtrl::vcCountTracks(CMediaResultSet *result)
         }
 
         register char *base __asm__("r10") = (char *)1084;
-        __asm__("" : "+r"(base));
         base += (int)this;
         if ((*(CMediaResultSet **)(base + 60))->rowCount() != 0) {
             (*(CMediaResultSet **)(base + 60))->row(0, row);
@@ -59,7 +58,6 @@ void CPMMEPlayerFolderCtrl::vcCountTracks(CMediaResultSet *result)
             trace.info(sZeroTracks);
         }
 
-        __asm__("" : : "r"(this));
         bool updateTs = ((unsigned long long)m_mediumID > 0 && (m_responses->contentFilter() == 0 || lastEntry(m_path).type != 5)) ||
                         ((m_syncOptions & syncOptionPlaylists) >= syncOptionPlaylists && lastEntry(m_path).type == 5);
         if (updateTs)

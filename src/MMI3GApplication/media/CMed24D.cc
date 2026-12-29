@@ -404,7 +404,6 @@ void Cls087a1418::f(ResultSet *rs)
     g(m_18c);
     if (m_f0 == 1) {
         char *q = (char *)&m_sub;
-        __asm__("" : "+r"(q));
         *(int *)(q + 32) = *(int *)(q + 24);
         m_obj->v18(0xc0000005);
         m_obj->v7(*m_obj->v34());
@@ -728,12 +727,10 @@ static inline int cnt087b30f0(L12087b30f0 *l) { return l->m_count; }
 void fn087b30f0(char *self0, int *p, ResultSet *rs)
 {
     register char *self __asm__("r12") = self0;
-    __asm__("" : "+r"(self));
     CHBTrace trace(&trace087b30f0);
     trace.warning(s087b30f0a);
     long long key = 0;
     int bad = *p != 0;
-    __asm__("" : "+r"(bad));
     if (bad)
         trace.error(s087b30f0b);
     else if (rs->count()) {

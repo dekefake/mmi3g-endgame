@@ -76,7 +76,6 @@ void f09093eb4(char *self, char *p)
             hbAssertFailed(520, file09093eb4);
         g09093eb4_5(s->m_56, p + 48);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t09091768 __asm__("0x09d7e698");
@@ -105,7 +104,7 @@ void g09091768_9(char *o, int, char *, unsigned short) __asm__("FUN_0912bf54");
 void g09091768_10(char *o, char *) __asm__("FUN_0912bfa0");
 
 void f09091768(char *self, char *p) __asm__("FUN_09091768");
-void f09091768(char *self, char *p)
+void f09091768(char * const self, char * const p)
 {
     CHBTrace trace(&t09091768);
     char *q = p + 20;
@@ -190,7 +189,6 @@ void f09091768(char *self, char *p)
             hbAssertFailed(1412, file09091768);
         g09091768_10(s->m_56, q + 60);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090bef48 __asm__("0x09d7eeb8");
@@ -219,7 +217,7 @@ void g090bef48_9(char *o, unsigned short) __asm__("FUN_0916a80c");
 void g090bef48_10(char *o, char *) __asm__("FUN_0916a844");
 
 void f090bef48(char *self, char *p) __asm__("FUN_090bef48");
-void f090bef48(char *self, char *p)
+void f090bef48(char * const self, char * const p)
 {
     CHBTrace trace(&t090bef48);
     char *q = p + 20;
@@ -304,7 +302,6 @@ void f090bef48(char *self, char *p)
             hbAssertFailed(1622, file090bef48);
         g090bef48_10(s->m_56, q + 80);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090b2abc __asm__("0x09d7ec38");
@@ -445,7 +442,6 @@ void f090b2abc(char *self, char *p)
             hbAssertFailed(871, file090b2abc);
         g090b2abc_13(s->m_56, *(int *)(q + 60));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090c2450 __asm__("0x09d7ef58");
@@ -480,7 +476,7 @@ void g090c2450_12(char *o, char *, int, int, int) __asm__("FUN_09172440");
 void g090c2450_13(char *o, char *) __asm__("FUN_09172490");
 
 void f090c2450(char *self, char *p) __asm__("FUN_090c2450");
-void f090c2450(char *self, char *p)
+void f090c2450(char * const self, char * const p)
 {
     CHBTrace trace(&t090c2450);
     char *q = p + 20;
@@ -586,7 +582,6 @@ void f090c2450(char *self, char *p)
             hbAssertFailed(852, file090c2450);
         g090c2450_13(s->m_56, q + 96);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090ab598 __asm__("0x09d7eaf8");
@@ -736,7 +731,6 @@ void f090ab598(char *self, char *p)
             hbAssertFailed(1019, file090ab598);
         g090ab598_14(s->m_56, *(int *)(q + 64));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090af654 __asm__("0x09d7eb98");
@@ -913,7 +907,6 @@ void f090af654(char *self, char *p)
             hbAssertFailed(2279, file090af654);
         g090af654_17(s->m_56, q + 204);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090a74d0 __asm__("0x09d7ea58");
@@ -1153,7 +1146,6 @@ void f090a74d0(char *self, char *p)
             hbAssertFailed(2315, file090a74d0);
         g090a74d0_24(s->m_56, q + 116);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t091047a0 __asm__("0x09d7fbd8");
@@ -1172,7 +1164,7 @@ int g091047a0_4(char *o, char *) __asm__("FUN_08723dc0");
 int g091047a0_5(char *o, char *, unsigned short) __asm__("FUN_08723e08");
 
 void f091047a0(char *self, char *p) __asm__("FUN_091047a0");
-void f091047a0(char *self, char *p)
+void f091047a0(char * const self, char * const p)
 {
     CHBTrace trace(&t091047a0);
     if (chkH(self, p + 20))
@@ -1220,7 +1212,6 @@ void f091047a0(char *self, char *p)
             hbAssertFailed(490, file091047a0);
         g091047a0_5(s->m_56, self + 148, *(unsigned short *)(p + 40));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t0909a3f8 __asm__("0x09d7e878");
@@ -1414,7 +1405,6 @@ void f0909a3f8(char *self, char *p)
             hbAssertFailed(841, file0909a3f8);
         g0909a3f8_19(s->m_56, *(int *)(q + 80));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090a0db8 __asm__("0x09d7e9b8");
@@ -1807,7 +1797,6 @@ void f090a0db8(char *self, char *p)
             hbAssertFailed(2260, file090a0db8);
         g090a0db8_41(s->m_56, *(int *)(q + 256));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t090fa2b4 __asm__("0x09d7f958");
@@ -1896,7 +1885,7 @@ void g090fa2b4_39(char *o, char *, unsigned short) __asm__("FUN_091ad8c4");
 void g090fa2b4_40(char *o, char *, unsigned short) __asm__("FUN_091ad918");
 
 void f090fa2b4(char *self, char *p) __asm__("FUN_090fa2b4");
-void f090fa2b4(char *self, char *p)
+void f090fa2b4(char * const self, char * const p)
 {
     CHBTrace trace(&t090fa2b4);
     char *q = p + 20;
@@ -2191,5 +2180,4 @@ void f090fa2b4(char *self, char *p)
             hbAssertFailed(2160, file090fa2b4);
         g090fa2b4_40(s->m_56, q + 272, *(unsigned short *)(q + 276));
     }
-    __asm__ volatile("" : : "r"(p));
 }

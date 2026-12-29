@@ -149,9 +149,8 @@ int mostSendSpeakers(SMostOwner *owner, SMostEvent *event, int isAnswer)
         spoken = languages;
         navTrace(level, s_language, language->m_name);
         asm("" : : "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken));
-        char high = language->m_country[0];
+        unsigned char high = language->m_country[0];
         unsigned char low = language->m_country[1];
-        asm("" : "+r"(high));
         int value = high << 24 | low << 16 | language->m_countryCode;
         int amount = getLanguages(spoken, 16);
         if (amount > 0) {

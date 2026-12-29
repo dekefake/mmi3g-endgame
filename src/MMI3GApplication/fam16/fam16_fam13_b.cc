@@ -10,7 +10,6 @@ void f0853e410(char *self) __asm__("FUN_0853e410");
 void f0853e410(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0853e410;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0853e410;
     void *r = b0853e410(self);
     u0853e410(r, *(int *)(self + 136));

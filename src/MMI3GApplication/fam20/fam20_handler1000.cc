@@ -19,7 +19,7 @@ void g0870476c_0(char *o, short, int, char *) __asm__("FUN_08705a4c");
 void g0870476c_1(char *o, short, int) __asm__("FUN_08705aa8");
 
 void f0870476c(char *self, char *p) __asm__("FUN_0870476c");
-void f0870476c(char *self, char *p)
+void f0870476c(char * const self, char * const p)
 {
     CHBTrace trace(&t0870476c);
     char *q = p + 20;
@@ -41,5 +41,4 @@ void f0870476c(char *self, char *p)
             hbAssertFailed(395, file0870476c);
         g0870476c_1(s->m_56, *(short *)(p + 40), *(int *)(q + 24));
     }
-    __asm__ volatile("" : : "r"(p));
 }

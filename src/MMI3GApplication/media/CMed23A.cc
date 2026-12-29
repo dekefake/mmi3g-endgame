@@ -27,8 +27,7 @@ void fn08778994(char *self, Lst08778994 *l, int arg)
     CHBTrace trace(&trace08778994);
     if (*(int *)(self + 0x1ae0)) {
         char *q = self + 20;
-        __asm__("" : "+r"(q));
-        int k = 0xbc; __asm__("" : "+r"(k)); if (*(int *)(q + k) && (k += 16, *(int *)(q + k)) == 1) {
+        int k = 0xbc; if (*(int *)(q + k) && (k += 16, *(int *)(q + k)) == 1) {
             pre08778994(self + 0x33c, l);
             unsigned n = *(unsigned *)l;
             for (unsigned i = 0; i < n;) {

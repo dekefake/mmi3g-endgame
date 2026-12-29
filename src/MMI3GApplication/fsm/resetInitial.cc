@@ -17,7 +17,7 @@ public:
     int m_20[13];
     void resetInitial(int a1) __asm__("FUN_080e591c");
 };
-void F080e591c::resetInitial(int a1)
+void F080e591c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_080e591c);
     if (m_20[a1] != 12)
@@ -40,7 +40,6 @@ void F080e591c::resetInitial(int a1)
         hbErrorMsg(2124, c093e5230_080e591c, c093e5254_080e591c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083168f4 __asm__("d_09cd8b80");
@@ -68,7 +67,6 @@ void F083168f4::resetInitial(int a1)
         hbErrorMsg(1057, c09487728_083168f4, c0948773c_083168f4);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0834ca78 __asm__("d_09cd8e64");
@@ -100,7 +98,6 @@ void F0834ca78::resetInitial(int a1)
         hbErrorMsg(845, c094909a4_0834ca78, c094909b8_0834ca78);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_08351b98 __asm__("d_09cd8e98");
@@ -138,7 +135,6 @@ void F08351b98::resetInitial(int a1)
         hbErrorMsg(2149, c09491678_08351b98, c094916a0_08351b98);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083bd908 __asm__("d_09cd9a38");
@@ -152,7 +148,7 @@ public:
     int m_8[6];
     void resetInitial(int a1) __asm__("FUN_083bd908");
 };
-void F083bd908::resetInitial(int a1)
+void F083bd908::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_083bd908);
     if (m_8[a1] != 5)
@@ -172,7 +168,6 @@ void F083bd908::resetInitial(int a1)
         hbErrorMsg(544, c094f13fc_083bd908, c094f1418_083bd908);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083cb684 __asm__("d_09cd9e90");
@@ -187,7 +182,7 @@ public:
     int m_8[11];
     void resetInitial(int a1) __asm__("FUN_083cb684");
 };
-void F083cb684::resetInitial(int a1)
+void F083cb684::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_083cb684);
     if (m_8[a1] != 10)
@@ -210,7 +205,6 @@ void F083cb684::resetInitial(int a1)
         hbErrorMsg(856, c094f63b8_083cb684, c094f63cc_083cb684);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_083d4a28 __asm__("d_09cda0e4");
@@ -238,7 +232,6 @@ void F083d4a28::resetInitial(int a1)
         hbErrorMsg(931, c094f8f88_083d4a28, c094f8fb4_083d4a28);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0841a27c __asm__("d_09cdb528");
@@ -253,7 +246,7 @@ public:
     int m_8[17];
     void resetInitial(int a1) __asm__("FUN_0841a27c");
 };
-void F0841a27c::resetInitial(int a1)
+void F0841a27c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0841a27c);
     if (m_8[a1] != 16)
@@ -312,7 +305,6 @@ void F0841a27c::resetInitial(int a1)
         hbErrorMsg(5919, c0950c9d0_0841a27c, c0950c9e8_0841a27c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a1e0c __asm__("d_09ce1468");
@@ -349,7 +341,6 @@ void F085a1e0c::resetInitial(int a1)
         hbErrorMsg(888, c095785f4_085a1e0c, c09578620_085a1e0c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a3404 __asm__("d_09ce1484");
@@ -377,7 +368,6 @@ void F085a3404::resetInitial(int a1)
         hbErrorMsg(664, c09578b1c_085a3404, c09578b34_085a3404);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a40b4 __asm__("d_09ce149c");
@@ -411,7 +401,6 @@ void F085a40b4::resetInitial(int a1)
         hbErrorMsg(3448, c095794dc_085a40b4, c095794ec_085a40b4);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a8abc __asm__("d_09ce14b4");
@@ -442,7 +431,6 @@ void F085a8abc::resetInitial(int a1)
         hbErrorMsg(685, c09579cb4_085a8abc, c09579cc8_085a8abc);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085a97c0 __asm__("d_09ce14cc");
@@ -473,7 +461,6 @@ void F085a97c0::resetInitial(int a1)
         hbErrorMsg(585, c0957a05c_085a97c0, c0957a068_085a97c0);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_085aa58c __asm__("d_09ce14e4");
@@ -504,7 +491,6 @@ void F085aa58c::resetInitial(int a1)
         hbErrorMsg(1000, c0957a48c_085aa58c, c0957a49c_085aa58c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_088ebd1c __asm__("d_09d026c4");
@@ -616,7 +602,6 @@ void F08976534::resetInitial(int a1)
         hbErrorMsg(3183, c096f2930_08976534, c096f2958_08976534);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0921852c __asm__("d_09d834b8");
@@ -631,7 +616,7 @@ public:
     int m_20[16];
     void resetInitial(int a1) __asm__("FUN_0921852c");
 };
-void F0921852c::resetInitial(int a1)
+void F0921852c::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921852c);
     if (m_20[a1] != 15)
@@ -673,7 +658,6 @@ void F0921852c::resetInitial(int a1)
         hbErrorMsg(1471, c099e3d98_0921852c, c099e3dc4_0921852c);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0921aab4 __asm__("d_09d834d4");
@@ -689,7 +673,7 @@ public:
     int m_36[18];
     void resetInitial(int a1) __asm__("FUN_0921aab4");
 };
-void F0921aab4::resetInitial(int a1)
+void F0921aab4::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921aab4);
     if (m_36[a1] != 17)
@@ -741,7 +725,6 @@ void F0921aab4::resetInitial(int a1)
         hbErrorMsg(1935, c099e46b0_0921aab4, c099e46d8_0921aab4);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 
 extern const CHBTraceInfo ti_0921d5b8 __asm__("d_09d834f0");
@@ -757,7 +740,7 @@ public:
     int m_36[32];
     void resetInitial(int a1) __asm__("FUN_0921d5b8");
 };
-void F0921d5b8::resetInitial(int a1)
+void F0921d5b8::resetInitial(const int a1)
 {
     CHBTrace trace(&ti_0921d5b8);
     if (m_36[a1] != 31)
@@ -810,6 +793,5 @@ void F0921d5b8::resetInitial(int a1)
         hbErrorMsg(3251, c099e5248_0921d5b8, c099e527c_0921d5b8);
         break;
     }
-    __asm__ volatile ("" : : "r"(a1));
 }
 

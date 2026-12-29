@@ -85,7 +85,6 @@ int CGtmManager::importTour(int request)
         message.m_request = request;
         message.m_type = 0xe93;
         register int zero __asm__("r1") = 0;
-        __asm__("" : "+r"(zero));
         message.m_value = zero;
         if (ring && writeRing(ring, &message, sizeof(message), 0) == 0)
             result = 1;

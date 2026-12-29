@@ -43,7 +43,6 @@ extern "C" int FUN_0860dae0(char *self)
             }
             i++;
             lp = (int *)(self + 0x610);
-            __asm__("" : "+r"(lp));
         } while (i < *lp);
     }
     return 0;
@@ -62,7 +61,6 @@ extern "C" int FUN_0860dbf8(char *self)
                 if (it != fn0806a164(s)) {
                     Sdae0 sub = fn080792ec(s, &it);
                     int ok = fn0860d8b0(fn0807923c(&sub, *(int *)(sub.p + 12) - 1), lp) ^ 1;
-                    __asm__("" : "+r"(ok));
                     if (ok) {
                         return 1;
                     }
@@ -70,9 +68,7 @@ extern "C" int FUN_0860dbf8(char *self)
             }
             i++;
             lp = (int *)(self + 0x610);
-            __asm__("" : "+r"(lp));
             int n = *lp;
-            __asm__("" : "+r"(n) : : "memory");
             if (i >= n)
                 break;
         } while (1);
@@ -135,7 +131,6 @@ extern "C" int FUN_08439034(char *self, int arg)
             }
             i++;
             lp = (int *)(self + 0x188);
-            __asm__("" : "+r"(lp));
             if (i >= *lp)
                 break;
         } while (!found);

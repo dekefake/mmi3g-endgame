@@ -6,7 +6,7 @@ void callC(char *o, int id, int start) __asm__("FUN_0919e278");
 void callD(char *o, int id, int start) __asm__("FUN_091b52e8");
 
 void f08836898(char *a) __asm__("FUN_08836898");
-void f08836898(char *a)
+void f08836898(char * const a)
 {
     callA(a, 0xc0000001, 0);
     callA(a, 0xc0000002, 0);
@@ -22,20 +22,11 @@ void f08836898(char *a)
     callD(a + 28, 0xc0000002, 0);
     callD(a + 28, 0xc0000003, 0);
     callB(a + 56, 0xc0000000, 0);
-    register int off __asm__("r3") = 0xfc;
-    off += (int)a;
-    char *s = (char *)off;
-    int x = 0;
-    __asm__("" : "+r"(x));
-    int z = 0;
-    __asm__("" : "+r"(z));
-    *(int *)(s + 20) = x;
-    *(int *)(s + 24) = x;
-    *(int *)(s + 32) = x;
-    *(int *)(s + 36) = x;
-    int y = 0;
-    __asm__("" : "+r"(y));
-    *(int *)(s + 44) = z;
-    *(int *)(s + 40) = y;
+    char *s = a + 0xfc;
+    *(int *)(s + 20) = 0;
+    *(int *)(s + 24) = 0;
+    *(int *)(s + 32) = 0;
+    *(int *)(s + 36) = 0;
+    *(long long *)(s + 40) = 0;
     *(int *)(s + 28) = 50;
 }

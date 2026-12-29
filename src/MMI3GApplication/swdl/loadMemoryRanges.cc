@@ -55,9 +55,7 @@ int loadRanges(int, CDiagBuffer *data)
                     register unsigned top __asm__("r1") = *entry--;
                     register unsigned last __asm__("r2") = *entry;
                     last <<= 8;
-                    __asm__("" : "+r"(last));
                     top |= last;
-                    __asm__("" : "+r"(top));
                     top <<= 16;
                     __asm__("" : "+r"(top));
                     length |= top;

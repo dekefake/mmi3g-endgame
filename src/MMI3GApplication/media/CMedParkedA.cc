@@ -354,7 +354,7 @@ struct Ctrl35c8 {
     int m_pad[6];
     Listener35c8 *m_listener;
 };
-void Ctrl35c8::handleB(const char *a, const Pair35c8 *b, void *c)
+void Ctrl35c8::handleB(const char * const a, const Pair35c8 * const b, void * const c)
 {
     if (*a == 0 && b->m_0 == 0 && b->m_2 == 0) {
         if (m_listener)
@@ -367,9 +367,8 @@ void Ctrl35c8::handleB(const char *a, const Pair35c8 *b, void *c)
                 m_listener->onBEnd();
         }
     }
-    __asm__ volatile("" : : "r"(b));
 }
-void Ctrl35c8::handleA(const char *a, const Pair35c8 *b, void *c)
+void Ctrl35c8::handleA(const char * const a, const Pair35c8 * const b, void * const c)
 {
     if (*a == 0 && b->m_0 == 0 && b->m_2 == 0) {
         if (m_listener)
@@ -382,7 +381,6 @@ void Ctrl35c8::handleA(const char *a, const Pair35c8 *b, void *c)
                 m_listener->onAEnd();
         }
     }
-    __asm__ volatile("" : : "r"(b));
 }
 
 extern const CHBTraceInfo ti_bce8 __asm__("d_09cf9244");

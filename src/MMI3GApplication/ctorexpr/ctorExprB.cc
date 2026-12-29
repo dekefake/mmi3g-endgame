@@ -3028,7 +3028,7 @@ void f0833eed4(char *self) __asm__("FUN_0833eed4");
 void f0833eed4(char *self)
 {
     x0833eed4_FUN_0833ed5c();
-    { int k = 128; __asm__("" : "+r"(k)); *(char * *)(self + k) = x0833eed4_d_09a31390; }
+    { int k = 128; *(char * *)(self + k) = x0833eed4_d_09a31390; }
     *(int *)(self + 132) = 0;
     x0833eed4_FUN_081536f8(self);
 }

@@ -70,7 +70,6 @@ void ctor8787640(Raw8787640 *self, int a)
     self->m_116 = 0;
     self->m_120 = 0;
     int k = 128;
-    __asm__("" : "+r"(k));
     *(char **)((char *)self + k) = vtbl8787640b;
     self->m_132 = 0;
     self->m_136 = 0;

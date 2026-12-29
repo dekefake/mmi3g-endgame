@@ -49,7 +49,6 @@ void readPartitionInfo(const CHddDevicePartition &device, CHddPartitionInfo &inf
         info.m_space.m_valid = 1;
         info.m_space.m_name = device.m_name;
         register int offset __asm__("r6") = 252;
-        __asm__("" : "+r"(offset));
         offset += (int)&device;
         const int *sizes = (const int *)offset;
         info.m_space.m_blockSize = sizes[6];

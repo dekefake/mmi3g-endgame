@@ -35,7 +35,7 @@ void d089b8604(char *self, int v) __asm__("FUN_089b7d10");
 void e089b8604(char *self, K8604M *m) __asm__("FUN_089b7f80");
 
 void f089b8604(char *self, K8604M *m) __asm__("FUN_089b8604");
-void f089b8604(char *self, K8604M *m)
+void f089b8604(char * const self, K8604M * const m)
 {
     CHBTrace trace(&ti089b8604);
     unsigned z, a;
@@ -75,20 +75,16 @@ void f089b8604(char *self, K8604M *m)
         const S8604 &s = m->m_s;
         const T8604 &t = m->m_s.m_t;
         trace.warning(f14_089b8604, t.get(), s.m_b, s.m_c, *(int *)(self + 124 + 60));
-        __asm__ volatile("" : : "r"(m));
         break;
     }
     case 10:
         trace.error(f10_089b8604, m->m_s.m_t.get(), *(int *)(self + 124 + 60));
-        __asm__ volatile("" : : "r"(m));
         break;
     case 8:
         trace.error(f8_089b8604, m->m_s.m_t.get(), *(int *)(self + 124 + 60));
-        __asm__ volatile("" : : "r"(m));
         break;
     case 9:
         trace.error(f9_089b8604, m->m_s.m_t.get(), *(int *)(self + 124 + 60));
-        __asm__ volatile("" : : "r"(m));
         break;
     case 6:
         break;
@@ -96,5 +92,4 @@ void f089b8604(char *self, K8604M *m)
         trace.error(fd_089b8604, k);
         break;
     }
-    __asm__ volatile("" : : "r"(self));
 }

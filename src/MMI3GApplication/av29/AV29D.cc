@@ -84,7 +84,7 @@ void h6814(char *o, unsigned short a) __asm__("FUN_09195150");
 void i6814(char *o, unsigned char a) __asm__("FUN_09195188");
 
 void f090d6814(char *self, char *p) __asm__("FUN_090d6814");
-void f090d6814(char *self, char *p)
+void f090d6814(char *self, char *const p)
 {
     CHBTrace trace(&t6814);
     if (chk6828(self, p + 20))
@@ -113,7 +113,6 @@ void f090d6814(char *self, char *p)
             hbAssertFailed(529, file6814);
         i6814(s->m_56, *(unsigned char *)(p + 38));
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo t3724 __asm__("d_09d7f818");
@@ -124,7 +123,7 @@ void g3724(char *o, char *a, unsigned char b) __asm__("FUN_0871b8f8");
 void h3724(char *o, char *a) __asm__("FUN_0871b93c");
 
 void f090f3724(char *self, char *p) __asm__("FUN_090f3724");
-void f090f3724(char *self, char *p)
+void f090f3724(char *self, char *const p)
 {
     CHBTrace trace(&t3724);
     if (chk6828(self, p + 20))
@@ -146,7 +145,6 @@ void f090f3724(char *self, char *p)
             hbAssertFailed(1119, file3724);
         h3724(s->m_56, p + 36);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo te628 __asm__("d_09d7f6d8");
@@ -159,13 +157,12 @@ void hE628(char *o) __asm__("FUN_0919d3fc");
 void iE628(char *o) __asm__("FUN_0919d424");
 
 void f090ee628(char *self, char *p) __asm__("FUN_090ee628");
-void f090ee628(char *self, char *p)
+void f090ee628(char *self, char *const p)
 {
     CHBTrace trace(&te628);
     if (chk6828(self, p + 20))
         return;
-    register int code __asm__("r5") = *(short *)(p + 22);
-    __asm__("" : "+r"(code));
+    short code = *(short *)(p + 22);
     Sub6828 *s;
     if (code == 1000) {
         int n = name6828(self);
@@ -189,7 +186,6 @@ void f090ee628(char *self, char *p)
             hbAssertFailed(414, fileE628);
         iE628(s->m_56);
     }
-    __asm__ volatile("" : : "r"(p));
 }
 
 extern const CHBTraceInfo tca98 __asm__("d_09d7e918");

@@ -31,13 +31,11 @@ extern const char m8834f10[] __asm__("s_09661da0");
 extern const char lit8834f10[] __asm__("s_09661458");
 
 void send08834f10(char *self, int *a, int *c) __asm__("FUN_08834f10");
-void send08834f10(char *self, int *a, int *c)
+void send08834f10(char * const self, int *a, int *c)
 {
-    register char *sf __asm__("r12") = self;
-    __asm__("" : "+r"(sf));
     CHBTrace t(&trace8834f10);
     if (t.isEnabled(64))
-        t.debug(m8834f10, name08825314(*(int *)(sf + 64 + 12)));
+        t.debug(m8834f10, name08825314(*(int *)(self + 64 + 12)));
     SList sl;
     PLst pl;
     SBuf sb;
@@ -50,11 +48,9 @@ void send08834f10(char *self, int *a, int *c)
     int y = 1;
     pl.append(y);
     if (*c == 2 && *a == 1) {
-        char *sub = sf + 64;
-        __asm__("" : "+r"(sub));
+        char *sub = self + 64;
         char *h = *(char **)(sub + 12);
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *pr = *(char **)(h + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
@@ -62,5 +58,4 @@ void send08834f10(char *self, int *a, int *c)
             ((int (*)(char *, int, int, PLst *))*(int *)(vt + k))(pr, 0, 0, &pl);
         }
     }
-    __asm__("" : : "r"(sf));
 }

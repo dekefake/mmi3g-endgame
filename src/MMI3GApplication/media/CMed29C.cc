@@ -43,7 +43,6 @@ void f0877d520(char *self, int *msg)
         trace.info(s0877d520a);
         {
             int *p = (int *)(*(char **)(self + 0x8f0) + 124);
-            __asm__("" : "+r"(p));
             int v = *p;
             if (trace.isEnabled(64))
                 trace.debug(s0877d520b, n0877d520a(v));

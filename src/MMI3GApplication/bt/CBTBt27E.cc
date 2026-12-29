@@ -58,7 +58,6 @@ void CBthsPhonebook27E::f08836990()
     if (trace.isEnabled(64))
         trace.debug(m1_08836990, m_hmi->bthsId());
     char *b = (char *)this + 84;
-    __asm__("" : "+r"(b));
     char *s = *(char **)(b + 20);
     int *u = (int *)(s + 124);
     int w = u[13];
