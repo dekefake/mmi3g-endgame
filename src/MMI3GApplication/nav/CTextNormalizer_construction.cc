@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CNavObject_11C1Ev=0x08277a60 _ZN13CNavObject_12C1Ev=0x08277a78 _ZN15CTextNormalizerC1Eii=0x08277a90 _ZN15CTmcDataAdapterC1Ei=0x08277a48 */
+/* asmtree-syms: _ZN23CTextNormalizerMember20C1Ev=0x08277a60 _ZN15CTextComparisonC1Ev=0x08277a78 _ZN15CTextNormalizerC1Eii=0x08277a90 _ZN15CTmcDataAdapterC1Ei=0x08277a48 */
 class SData;
 
-class CNavObject_12 {
+class CTextComparison {
 public:
-    CNavObject_12();
+    CTextComparison();
 
     char m_data0[4];
 };
@@ -16,9 +16,9 @@ public:
     char m_data0[8];
 };
 
-class CNavObject_11 {
+class CTextNormalizerMember20 {
 public:
-    CNavObject_11();
+    CTextNormalizerMember20();
 
     char m_data0[4];
 };
@@ -29,9 +29,9 @@ public:
 
     int m_0;
     int m_4;
-    CNavObject_12 m_8;
+    CTextComparison m_8;
     CTmcDataAdapter m_12;
-    CNavObject_11 m_20;
+    CTextNormalizerMember20 m_20;
     CTmcDataAdapter *m_24;
     SData *m_28;
 };

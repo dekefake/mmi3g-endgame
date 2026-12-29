@@ -16,51 +16,6 @@ private:
     CNavParam m_param;
 };
 
-class CNavParam_3 {
-public:
-    CNavParam_3 &set(int b, int c, int d) __asm__("FUN_081153c4");
-    int m_0;
-};
-
-class CNavProperty_3 {
-public:
-    int notify(int id) __asm__("FUN_08166e70");
-    int update(int b, int c, int d) __asm__("FUN_081680e0");
-private:
-    int m_pad[47];
-    CNavParam_3 m_param;
-};
-
-class CNavParam_4 {
-public:
-    CNavParam_4 &set(int b, int c, int d) __asm__("FUN_081153c4");
-    int m_0;
-};
-
-class CNavProperty_4 {
-public:
-    int notify(int id) __asm__("FUN_08166e70");
-    int update(int b, int c, int d) __asm__("FUN_08168110");
-private:
-    int m_pad[43];
-    CNavParam_4 m_param;
-};
-
-class CNavParam_5 {
-public:
-    CNavParam_5 &set(int b, int c, int d) __asm__("FUN_0811695c");
-    int m_0;
-};
-
-class CNavProperty_5 {
-public:
-    int notify(int id) __asm__("FUN_08166e70");
-    int update(int b, int c, int d) __asm__("FUN_08168140");
-private:
-    int m_pad[36];
-    CNavParam_5 m_param;
-};
-
 class CNavParam_6 {
 public:
     CNavParam_6 &set(int b, int c, int d) __asm__("FUN_081b2aec");
@@ -494,24 +449,6 @@ int CNavProperty::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741815);
-}
-
-int CNavProperty_3::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741822);
-}
-
-int CNavProperty_4::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741801);
-}
-
-int CNavProperty_5::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741818);
 }
 
 int CNavProperty_6::update(int b, int c, int d)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -fno-optimize-sibling-calls -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CBaseA67ccC2Ev=0x0808581c _ZN10CBaseB67ccC2Ev=0x089767a8 _ZN10CMem104_67C1EPv=0x08094968 _ZN9C089767ccC1EPv=0x089767cc _ZTV9C089767cc=0x096f2518 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CBaseA67ccC2Ev=0x0808581c _ZN10CBaseB67ccC2Ev=0x089767a8 _ZN8CHBTimerC1EPv=0x08094968 _ZN9C089767ccC1EPv=0x089767cc _ZTV9C089767cc=0x096f2518 */
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo trace_75c8 __asm__("d_09d0699c");
@@ -68,9 +68,9 @@ public:
     char m_b[12];
 };
 
-struct CMem104_67 {
+struct CHBTimer {
     int m[4];
-    CMem104_67(void *p);
+    CHBTimer(void *p);
 };
 
 class C089767cc : public CBaseA67cc, public CBaseB67cc {
@@ -81,7 +81,7 @@ public:
     int m_t[54];
     int m_fc;
     int m_100;
-    CMem104_67 m_104;
+    CHBTimer m_104;
     int m_114;
 };
 

@@ -17,9 +17,11 @@ private:
     CBtTarget m_target;
 };
 
-class CBtTarget_2 {
+class CHBString {
 public:
+    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
     int invoke(int b, int c, int d) __asm__("FUN_080641d0");
+
     char m_0;
 };
 
@@ -29,7 +31,7 @@ public:
 
 private:
     int m_pad[92];
-    CBtTarget_2 m_target;
+    CHBString m_target;
 };
 
 class SBtItem6Member {
@@ -256,13 +258,6 @@ public:
 private:
     int m_pad[4];
     CBtTarget_18 m_target;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_0;
 };
 
 class CBtForwarder_17 {

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CAudioForwarder_7C1Ev=0x090ad5dc _ZN17CAudioForwarder_8C1Ev=0x090ad5f0 _ZN17CAudioForwarder_9C1Ev=0x090ad604 _ZN18CAudioForwarder_10C1Ev=0x090ad618 _ZN18CAudioForwarder_11C1Ev=0x090ad62c _ZN18CAudioForwarder_12C1Ev=0x090ad640 _ZN20SAudioStringHolder13C1Ev=0x090ad654 _ZN21CSPHCarKombiSARequestC1Ev=0x090ad66c */
+/* asmtree-syms: _ZN17CAudioForwarder_7C1Ev=0x090ad5dc _ZN29CSPHCarKombiSARequestMember24C1Ev=0x090ad5f0 _ZN29CSPHCarKombiSARequestMember28C1Ev=0x090ad604 _ZN29CSPHCarKombiSARequestMember40C1Ev=0x090ad618 _ZN18CAudioForwarder_11C1Ev=0x090ad62c _ZN30CSPHCarKombiSARequestMember152C1Ev=0x090ad640 _ZN20SAudioStringHolder13C1Ev=0x090ad654 _ZN21CSPHCarKombiSARequestC1Ev=0x090ad66c */
 
 class CAudioForwarder_7 {
 public:
@@ -9,26 +9,26 @@ public:
     char m_data0[16];
 };
 
-class CAudioForwarder_8 {
+class CSPHCarKombiSARequestMember24 {
 public:
-    CAudioForwarder_8();
-    ~CAudioForwarder_8();
+    CSPHCarKombiSARequestMember24();
+    ~CSPHCarKombiSARequestMember24();
 
     char m_data0[4];
 };
 
-class CAudioForwarder_9 {
+class CSPHCarKombiSARequestMember28 {
 public:
-    CAudioForwarder_9();
-    ~CAudioForwarder_9();
+    CSPHCarKombiSARequestMember28();
+    ~CSPHCarKombiSARequestMember28();
 
     char m_data0[12];
 };
 
-class CAudioForwarder_10 {
+class CSPHCarKombiSARequestMember40 {
 public:
-    CAudioForwarder_10();
-    ~CAudioForwarder_10();
+    CSPHCarKombiSARequestMember40();
+    ~CSPHCarKombiSARequestMember40();
 
     char m_data0[64];
 };
@@ -41,10 +41,10 @@ public:
     char m_data0[48];
 };
 
-class CAudioForwarder_12 {
+class CSPHCarKombiSARequestMember152 {
 public:
-    CAudioForwarder_12();
-    ~CAudioForwarder_12();
+    CSPHCarKombiSARequestMember152();
+    ~CSPHCarKombiSARequestMember152();
 
     char m_data0[52];
 };
@@ -63,11 +63,11 @@ public:
 
     char m_unused0[8];
     CAudioForwarder_7 m_8;
-    CAudioForwarder_8 m_24;
-    CAudioForwarder_9 m_28;
-    CAudioForwarder_10 m_40;
+    CSPHCarKombiSARequestMember24 m_24;
+    CSPHCarKombiSARequestMember28 m_28;
+    CSPHCarKombiSARequestMember40 m_40;
     CAudioForwarder_11 m_104;
-    CAudioForwarder_12 m_152;
+    CSPHCarKombiSARequestMember152 m_152;
     SAudioStringHolder13 m_204;
 };
 

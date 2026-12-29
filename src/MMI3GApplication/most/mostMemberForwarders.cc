@@ -26,15 +26,6 @@ public:
     char m_0;
 };
 
-class CMostForwarder_2 {
-public:
-    const CHBString &invoke() __asm__("FUN_0875e6d8");
-
-private:
-    int m_pad[101];
-    CHBParaString m_target;
-};
-
 class CMostForwarder_3 {
 public:
     const CHBString &invoke() __asm__("FUN_0875e988");
@@ -60,47 +51,11 @@ public:
     char m_0;
 };
 
-class CMostForwarder_6 {
-public:
-    const CMostPayload &invoke() __asm__("FUN_08dfbd38");
-
-private:
-    int m_pad[89];
-    CNavExLogdevParameter m_target;
-};
-
 class CHBParaNumber {
 public:
     int getInt32() __asm__("FUN_0809d630");
 
     char m_0;
-};
-
-class CMostForwarder_7 {
-public:
-    int invoke() __asm__("FUN_08dfc62c");
-
-private:
-    int m_pad[83];
-    CHBParaNumber m_target;
-};
-
-class CMostForwarder_9 {
-public:
-    int invoke() __asm__("FUN_08e0a5d8");
-
-private:
-    int m_pad[113];
-    CHBParaNumber m_target;
-};
-
-class CMostForwarder_10 {
-public:
-    int invoke() __asm__("FUN_08e0a5f4");
-
-private:
-    int m_pad[119];
-    CHBParaNumber m_target;
 };
 
 class CMostForwarder_11 {
@@ -154,24 +109,6 @@ public:
 
 private:
     int m_pad[155];
-    CHBParaNumber m_target;
-};
-
-class CMostForwarder_17 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e0aca0");
-
-private:
-    int m_pad[107];
-    CMostTarget m_target;
-};
-
-class CMostForwarder_18 {
-public:
-    int invoke() __asm__("FUN_08e0acbc");
-
-private:
-    int m_pad[113];
     CHBParaNumber m_target;
 };
 
@@ -283,27 +220,9 @@ private:
     CMostTarget m_target;
 };
 
-class CMostForwarder_31 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e100d4");
-
-private:
-    int m_pad[95];
-    CMostTarget m_target;
-};
-
 class CMostForwarder_32 {
 public:
     const CHBString &invoke() __asm__("FUN_08e14af4");
-
-private:
-    int m_pad[89];
-    CHBParaString m_target;
-};
-
-class CMostForwarder_33 {
-public:
-    const CHBString &invoke() __asm__("FUN_08e187f0");
 
 private:
     int m_pad[89];
@@ -317,24 +236,6 @@ public:
 private:
     int m_pad[89];
     CNavExLogdevParameter m_target;
-};
-
-class CMostForwarder_35 {
-public:
-    const CHBString &invoke() __asm__("FUN_08e18e60");
-
-private:
-    int m_pad[101];
-    CHBParaString m_target;
-};
-
-class CMostForwarder_36 {
-public:
-    const CHBString &invoke() __asm__("FUN_08e19214");
-
-private:
-    int m_pad[101];
-    CHBParaString m_target;
 };
 
 class CMostForwarder_37 {
@@ -400,11 +301,6 @@ int CMostForwarder::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-const CHBString &CMostForwarder_2::invoke()
-{
-    return m_target.getValue();
-}
-
 const CHBString &CMostForwarder_3::invoke()
 {
     return m_target.getValue();
@@ -413,26 +309,6 @@ const CHBString &CMostForwarder_3::invoke()
 const CHBString &CMostForwarder_4::invoke()
 {
     return m_target.getValue();
-}
-
-const CMostPayload &CMostForwarder_6::invoke()
-{
-    return m_target.payload();
-}
-
-int CMostForwarder_7::invoke()
-{
-    return m_target.getInt32();
-}
-
-int CMostForwarder_9::invoke()
-{
-    return m_target.getInt32();
-}
-
-int CMostForwarder_10::invoke()
-{
-    return m_target.getInt32();
 }
 
 int CMostForwarder_11::invoke()
@@ -461,16 +337,6 @@ int CMostForwarder_15::invoke()
 }
 
 int CMostForwarder_16::invoke()
-{
-    return m_target.getInt32();
-}
-
-int CMostForwarder_17::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CMostForwarder_18::invoke()
 {
     return m_target.getInt32();
 }
@@ -535,17 +401,7 @@ int CMostForwarder_30::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CMostForwarder_31::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 const CHBString &CMostForwarder_32::invoke()
-{
-    return m_target.getValue();
-}
-
-const CHBString &CMostForwarder_33::invoke()
 {
     return m_target.getValue();
 }
@@ -553,16 +409,6 @@ const CHBString &CMostForwarder_33::invoke()
 const CMostPayload &CMostForwarder_34::invoke()
 {
     return m_target.payload();
-}
-
-const CHBString &CMostForwarder_35::invoke()
-{
-    return m_target.getValue();
-}
-
-const CHBString &CMostForwarder_36::invoke()
-{
-    return m_target.getValue();
 }
 
 const CMostPayload &CMostForwarder_37::invoke()

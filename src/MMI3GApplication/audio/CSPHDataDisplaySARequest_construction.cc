@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN16SSaStringHolder1C1Ev=0x090c1570 _ZN16SSaStringHolder2C1Ev=0x090c1588 _ZN16SSaStringHolder3C1Ev=0x090c15a0 _ZN16SSaStringHolder4C1Ev=0x090c15b8 _ZN16SSaStringHolder5C1Ev=0x090c15d0 _ZN16SSaStringHolder6C1Ev=0x090c15e8 _ZN16SSaStringHolder7C1Ev=0x090c1600 _ZN16SSaStringHolder8C1Ev=0x090c1618 _ZN18CAudioForwarder_13C1Ev=0x090c2f0c _ZN24CSPHDataDisplaySARequestC1Ev=0x090c2f20 */
+/* asmtree-syms: _ZN16SSaStringHolder1C1Ev=0x090c1570 _ZN16SSaStringHolder2C1Ev=0x090c1588 _ZN16SSaStringHolder3C1Ev=0x090c15a0 _ZN16SSaStringHolder4C1Ev=0x090c15b8 _ZN16SSaStringHolder5C1Ev=0x090c15d0 _ZN16SSaStringHolder6C1Ev=0x090c15e8 _ZN16SSaStringHolder7C1Ev=0x090c1600 _ZN16SSaStringHolder8C1Ev=0x090c1618 _ZN32CSPHDataDisplaySARequestMember20C1Ev=0x090c2f0c _ZN24CSPHDataDisplaySARequestC1Ev=0x090c2f20 */
 
-class CAudioForwarder_13 {
+class CSPHDataDisplaySARequestMember20 {
 public:
-    CAudioForwarder_13();
-    ~CAudioForwarder_13();
+    CSPHDataDisplaySARequestMember20();
+    ~CSPHDataDisplaySARequestMember20();
 
     char m_data0[20];
 };
@@ -78,7 +78,7 @@ public:
     CSPHDataDisplaySARequest();
 
     char m_unused0[20];
-    CAudioForwarder_13 m_20;
+    CSPHDataDisplaySARequestMember20 m_20;
     SSaStringHolder1 m_40;
     SSaStringHolder2 m_44;
     SSaStringHolder3 m_48;

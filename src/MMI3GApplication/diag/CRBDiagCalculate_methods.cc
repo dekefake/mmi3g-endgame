@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11SDiagItem18C1Ev=0x093a6c94 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN13SDiagRecord_2C1Ev=0x093a5658 _ZN14CRBDiagRequestC2Eiii=0x093a6d78 _ZN15SDiagSortedMap7C1Ev=0x093a7d18 _ZN21CRBDiagInputQueueItemC1Ev=0x093a58c0 _ZN25CRBDiagExecInfoObjectDataC1Ev=0x093a5640 _ZN28CDiagParameterObjectBaseItemC1Ev=0x093a7d30 _ZTV11SDiagItem18=0x09a249e4 _ZTV21CRBDiagInputQueueItem=0x09a248dc rand=0x0804ae9c */
+/* asmtree-syms: _ZN11SDiagItem18C1Ev=0x093a6c94 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN29CRBDiagInputQueueItemMember20C1Ev=0x093a5658 _ZN14CRBDiagRequestC2Eiii=0x093a6d78 _ZN15SDiagSortedMap7C1Ev=0x093a7d18 _ZN21CRBDiagInputQueueItemC1Ev=0x093a58c0 _ZN25CRBDiagExecInfoObjectDataC1Ev=0x093a5640 _ZN28CDiagParameterObjectBaseItemC1Ev=0x093a7d30 _ZTV11SDiagItem18=0x09a249e4 _ZTV21CRBDiagInputQueueItem=0x09a248dc rand=0x0804ae9c */
 #pragma interface
 
 class SData;
@@ -13,10 +13,10 @@ public:
     char m_data0[16];
 };
 
-class SDiagRecord_2 {
+class CRBDiagInputQueueItemMember20 {
 public:
-    SDiagRecord_2();
-    ~SDiagRecord_2();
+    CRBDiagInputQueueItemMember20();
+    ~CRBDiagInputQueueItemMember20();
 
     char m_data0[12];
 };
@@ -35,7 +35,7 @@ public:
     virtual void vf00();
 
     CRBDiagExecInfoObjectData m_4;
-    SDiagRecord_2 m_20;
+    CRBDiagInputQueueItemMember20 m_20;
     CHBMutexPair m_32;
 };
 

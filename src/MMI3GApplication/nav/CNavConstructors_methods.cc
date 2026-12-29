@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13SNavRecord_11C1Ev=0x082e9dbc _ZN15CLaneSetObject3C1Ev=0x082be0d4 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CManeuverOptionsC1Ev=0x082a4ed8 _ZN24CLaneSetIManeuverScreen3C1Ev=0x082be0f8 _ZTV24CLaneSetIManeuverScreen3=0x09466cf4 */
+/* asmtree-syms: _ZN28CLaneSetObject2BaseMember696C1Ev=0x082e9dbc _ZN15CLaneSetObject3C1Ev=0x082be0d4 _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CManeuverOptionsC1Ev=0x082a4ed8 _ZN24CLaneSetIManeuverScreen3C1Ev=0x082be0f8 _ZTV24CLaneSetIManeuverScreen3=0x09466cf4 */
 #pragma interface
 
 class IManeuverScreen {
@@ -17,10 +17,10 @@ public:
     char m_data0[688];
 };
 
-class SNavRecord_11 {
+class CLaneSetObject2BaseMember696 {
 public:
-    SNavRecord_11();
-    ~SNavRecord_11();
+    CLaneSetObject2BaseMember696();
+    ~CLaneSetObject2BaseMember696();
 
     char m_data0[12];
 };
@@ -40,7 +40,7 @@ public:
     CLaneSetObject3 m_4;
     short m_692;
     char m_unused694[2];
-    SNavRecord_11 m_696;
+    CLaneSetObject2BaseMember696 m_696;
     CManeuverOptions m_708;
 };
 

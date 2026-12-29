@@ -77,6 +77,7 @@ private:
 class CGSNavProxyReference {
 public:
     CSGNavLiPoiProxy *&proxy() __asm__("FUN_08dbf26c");
+    void reset() __asm__("FUN_08dbf088");
 
 private:
     CSGNavLiPoiProxy **m_proxy;

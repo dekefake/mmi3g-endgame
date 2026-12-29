@@ -95,29 +95,11 @@ public:
     void noop() __asm__("FUN_08e6565a");
 };
 
-class SFufRecord_6 {
-public:
-    void set8(int value) __asm__("FUN_08e65698");
-    int get8() const __asm__("FUN_08e656a8");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
 class SFufData_5 {
 public:
     int get0() const __asm__("FUN_08e67ef4");
     int get0_2() const __asm__("FUN_08e67f04");
     int get0_3() const __asm__("FUN_08e67f44");
-
-private:
-    int m_0;
-};
-
-class SFufData_6 {
-public:
-    int get0() const __asm__("FUN_08e69cd0");
 
 private:
     int m_0;
@@ -203,11 +185,6 @@ public:
     int value() const __asm__("FUN_08e72f6c");
 };
 
-class SFufData_10 {
-public:
-    SFufData_10 *self() __asm__("FUN_08e76018");
-};
-
 class CFufInterface_3 {
 public:
     int value() const __asm__("FUN_08e76270");
@@ -288,16 +265,6 @@ void SFufPairEntry::noop()
 {
 }
 
-void SFufRecord_6::set8(int value)
-{
-    m_8 = value;
-}
-
-int SFufRecord_6::get8() const
-{
-    return m_8;
-}
-
 int SFufData_5::get0() const
 {
     return m_0;
@@ -309,11 +276,6 @@ int SFufData_5::get0_2() const
 }
 
 int SFufData_5::get0_3() const
-{
-    return m_0;
-}
-
-int SFufData_6::get0() const
 {
     return m_0;
 }
@@ -390,11 +352,6 @@ int CTypeMap::get0() const
 int CFufInterface_2::value() const
 {
     return 0;
-}
-
-SFufData_10 *SFufData_10::self()
-{
-    return this;
 }
 
 int CFufInterface_3::value() const

@@ -82,9 +82,9 @@ struct CEventRecord2Field4 {
     CEventRecord2Field4 &operator=(const CEventRecord2Field4 &) __asm__("FUN_0810da94");
     char m_[4];
 };
-struct W0810edf0_36 {
+struct CHBString {
     CValueBase v;
-    W0810edf0_36 &operator=(const W0810edf0_36 &) __asm__("FUN_080641d0");
+    CHBString &operator=(const CHBString &) __asm__("FUN_080641d0");
 };
 struct CEventRecord2 {
     CEventRecord2(const CEventRecord2 &o);
@@ -92,7 +92,7 @@ struct CEventRecord2 {
     CEventRecord2Field1 m_4;
     short m_32;
     char m_pad34[2];
-    W0810edf0_36 m_36;
+    CHBString m_36;
     int m_40;
     CEventRecord2Field2 m_44;
     CEventRecord2Field3 m_64;
@@ -221,25 +221,13 @@ struct CEventRecord5Field2 {
     CEventRecord5Field2 &operator=(const CEventRecord5Field2 &) __asm__("FUN_08468290");
     char m_[24];
 };
-struct W08469734_56 {
-    CValueBase v;
-    W08469734_56 &operator=(const W08469734_56 &) __asm__("FUN_080641d0");
-};
-struct W08469734_60 {
-    CValueBase v;
-    W08469734_60 &operator=(const W08469734_60 &) __asm__("FUN_080641d0");
-};
-struct W08469734_64 {
-    CValueBase v;
-    W08469734_64 &operator=(const W08469734_64 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord5 {
     CEventRecord5(const CEventRecord5 &o);
     CEventRecord5Field1 m_0;
     CEventRecord5Field2 m_32;
-    W08469734_56 m_56;
-    W08469734_60 m_60;
-    W08469734_64 m_64;
+    CHBString m_56;
+    CHBString m_60;
+    CHBString m_64;
 };
 
 CEventRecord5::CEventRecord5(const CEventRecord5 &o)
@@ -276,10 +264,6 @@ struct CEventRecord6Field5 {
     CEventRecord6Field5 &operator=(const CEventRecord6Field5 &) __asm__("FUN_08489fe8");
     char m_[20];
 };
-struct W0848bd40_120 {
-    CValueBase v;
-    W0848bd40_120 &operator=(const W0848bd40_120 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord6 {
     CEventRecord6(const CEventRecord6 &o);
     int m_0;
@@ -290,7 +274,7 @@ struct CEventRecord6 {
     CEventRecord6Field4 m_76;
     int m_96;
     CEventRecord6Field5 m_100;
-    W0848bd40_120 m_120;
+    CHBString m_120;
     int m_124;
 };
 
@@ -323,51 +307,27 @@ struct CEventRecord7Field3 {
     CEventRecord7Field3 &operator=(const CEventRecord7Field3 &) __asm__("FUN_084c602c");
     char m_[4];
 };
-struct W084ca06c_28 {
-    CValueBase v;
-    W084ca06c_28 &operator=(const W084ca06c_28 &) __asm__("FUN_080641d0");
-};
-struct W084ca06c_56 {
-    CValueBase v;
-    W084ca06c_56 &operator=(const W084ca06c_56 &) __asm__("FUN_080641d0");
-};
-struct W084ca06c_60 {
-    CValueBase v;
-    W084ca06c_60 &operator=(const W084ca06c_60 &) __asm__("FUN_080641d0");
-};
-struct W084ca06c_88 {
-    CValueBase v;
-    W084ca06c_88 &operator=(const W084ca06c_88 &) __asm__("FUN_080641d0");
-};
-struct W084ca06c_92 {
-    CValueBase v;
-    W084ca06c_92 &operator=(const W084ca06c_92 &) __asm__("FUN_080641d0");
-};
-struct W084ca06c_120 {
-    CValueBase v;
-    W084ca06c_120 &operator=(const W084ca06c_120 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord7 {
     CEventRecord7(const CEventRecord7 &o);
     int m_0;
     int m_4;
     int m_8;
     CEventRecord7Field1 m_12;
-    W084ca06c_28 m_28;
+    CHBString m_28;
     int m_32;
     int m_36;
     CEventRecord7Field1 m_40;
-    W084ca06c_56 m_56;
-    W084ca06c_60 m_60;
+    CHBString m_56;
+    CHBString m_60;
     int m_64;
     int m_68;
     CEventRecord7Field1 m_72;
-    W084ca06c_88 m_88;
-    W084ca06c_92 m_92;
+    CHBString m_88;
+    CHBString m_92;
     int m_96;
     int m_100;
     CEventRecord7Field1 m_104;
-    W084ca06c_120 m_120;
+    CHBString m_120;
     int m_124;
     int m_128;
     CEventRecord7Field1 m_132;
@@ -513,10 +473,6 @@ struct CEventRecord9Field4 {
     CEventRecord9Field4 &operator=(const CEventRecord9Field4 &) __asm__("FUN_084d12f4");
     char m_[16];
 };
-struct W084d28cc_168 {
-    CValueBase v;
-    W084d28cc_168 &operator=(const W084d28cc_168 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord9 {
     CEventRecord9(const CEventRecord9 &o);
     int m_0;
@@ -540,7 +496,7 @@ struct CEventRecord9 {
     int m_156;
     int m_160;
     int m_164;
-    W084d28cc_168 m_168;
+    CHBString m_168;
     int m_172;
 };
 
@@ -606,26 +562,6 @@ struct CEventRecord10Field7 {
     CEventRecord10Field7 &operator=(const CEventRecord10Field7 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W084da014_404 {
-    CValueBase v;
-    W084da014_404 &operator=(const W084da014_404 &) __asm__("FUN_080641d0");
-};
-struct W084da014_416 {
-    CValueBase v;
-    W084da014_416 &operator=(const W084da014_416 &) __asm__("FUN_080641d0");
-};
-struct W084da014_428 {
-    CValueBase v;
-    W084da014_428 &operator=(const W084da014_428 &) __asm__("FUN_080641d0");
-};
-struct W084da014_440 {
-    CValueBase v;
-    W084da014_440 &operator=(const W084da014_440 &) __asm__("FUN_080641d0");
-};
-struct W084da014_444 {
-    CValueBase v;
-    W084da014_444 &operator=(const W084da014_444 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord10 {
     CEventRecord10(const CEventRecord10 &o);
     int m_0;
@@ -663,17 +599,17 @@ struct CEventRecord10 {
     int m_392;
     int m_396;
     int m_400;
-    W084da014_404 m_404;
+    CHBString m_404;
     int m_408;
     int m_412;
-    W084da014_416 m_416;
+    CHBString m_416;
     int m_420;
     int m_424;
-    W084da014_428 m_428;
+    CHBString m_428;
     int m_432;
     int m_436;
-    W084da014_440 m_440;
-    W084da014_444 m_444;
+    CHBString m_440;
+    CHBString m_444;
     int m_448;
 };
 
@@ -738,10 +674,6 @@ struct CEventRecord11Field2 {
     CEventRecord11Field2 &operator=(const CEventRecord11Field2 &) __asm__("FUN_0807d6b4");
     char m_[24];
 };
-struct W08526748_16 {
-    CValueBase v;
-    W08526748_16 &operator=(const W08526748_16 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord11 {
     CEventRecord11(const CEventRecord11 &o);
     int m_0;
@@ -749,7 +681,7 @@ struct CEventRecord11 {
     char m_pad5[3];
     int m_8;
     int m_12;
-    W08526748_16 m_16;
+    CHBString m_16;
     char m_20;
     char m_21;
     CEventRecord11Field1 m_22;
@@ -943,14 +875,6 @@ struct CEventRecord14Field3 {
     CEventRecord14Field3 &operator=(const CEventRecord14Field3 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W0871a878_40 {
-    CValueBase v;
-    W0871a878_40 &operator=(const W0871a878_40 &) __asm__("FUN_080641d0");
-};
-struct W0871a878_92 {
-    CValueBase v;
-    W0871a878_92 &operator=(const W0871a878_92 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord14 {
     CEventRecord14(const CEventRecord14 &o);
     int m_0;
@@ -959,11 +883,11 @@ struct CEventRecord14 {
     int m_16;
     int m_20;
     CEventRecord14Field1 m_24;
-    W0871a878_40 m_40;
+    CHBString m_40;
     CEventRecord14Field2 m_44;
     CEventRecord14Field2 m_60;
     CEventRecord14Field3 m_76;
-    W0871a878_92 m_92;
+    CHBString m_92;
 };
 
 CEventRecord14::CEventRecord14(const CEventRecord14 &o)
@@ -996,22 +920,6 @@ struct CEventRecord15Field3 {
     CEventRecord15Field3 &operator=(const CEventRecord15Field3 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W08727b20_80 {
-    CValueBase v;
-    W08727b20_80 &operator=(const W08727b20_80 &) __asm__("FUN_080641d0");
-};
-struct W08727b20_92 {
-    CValueBase v;
-    W08727b20_92 &operator=(const W08727b20_92 &) __asm__("FUN_080641d0");
-};
-struct W08727b20_100 {
-    CValueBase v;
-    W08727b20_100 &operator=(const W08727b20_100 &) __asm__("FUN_080641d0");
-};
-struct W08727b20_116 {
-    CValueBase v;
-    W08727b20_116 &operator=(const W08727b20_116 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord15 {
     CEventRecord15(const CEventRecord15 &o);
     CEventRecord15Field1 m_0;
@@ -1024,18 +932,18 @@ struct CEventRecord15 {
     int m_72;
     char m_76;
     char m_pad77[3];
-    W08727b20_80 m_80;
+    CHBString m_80;
     int m_84;
     char m_88;
     char m_pad89[3];
-    W08727b20_92 m_92;
+    CHBString m_92;
     int m_96;
-    W08727b20_100 m_100;
+    CHBString m_100;
     char m_104;
     char m_pad105[3];
     int m_108;
     int m_112;
-    W08727b20_116 m_116;
+    CHBString m_116;
 };
 
 CEventRecord15::CEventRecord15(const CEventRecord15 &o)
@@ -1081,18 +989,6 @@ struct CEventRecord16Field4 {
     CEventRecord16Field4 &operator=(const CEventRecord16Field4 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W0872fd38_172 {
-    CValueBase v;
-    W0872fd38_172 &operator=(const W0872fd38_172 &) __asm__("FUN_080641d0");
-};
-struct W0872fd38_176 {
-    CValueBase v;
-    W0872fd38_176 &operator=(const W0872fd38_176 &) __asm__("FUN_080641d0");
-};
-struct W0872fd38_188 {
-    CValueBase v;
-    W0872fd38_188 &operator=(const W0872fd38_188 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord16 {
     CEventRecord16(const CEventRecord16 &o);
     CEventRecord16Field1 m_0;
@@ -1103,11 +999,11 @@ struct CEventRecord16 {
     CEventRecord16Field4 m_148;
     int m_164;
     int m_168;
-    W0872fd38_172 m_172;
-    W0872fd38_176 m_176;
+    CHBString m_172;
+    CHBString m_176;
     int m_180;
     int m_184;
-    W0872fd38_188 m_188;
+    CHBString m_188;
 };
 
 CEventRecord16::CEventRecord16(const CEventRecord16 &o)
@@ -1137,19 +1033,11 @@ struct CEventRecord17Field2 {
     CEventRecord17Field2 &operator=(const CEventRecord17Field2 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W08738b68_8 {
-    CValueBase v;
-    W08738b68_8 &operator=(const W08738b68_8 &) __asm__("FUN_080641d0");
-};
-struct W08738b68_12 {
-    CValueBase v;
-    W08738b68_12 &operator=(const W08738b68_12 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord17 {
     CEventRecord17(const CEventRecord17 &o);
     CEventRecord17Field1 m_0;
-    W08738b68_8 m_8;
-    W08738b68_12 m_12;
+    CHBString m_8;
+    CHBString m_12;
     int m_16;
     int m_20;
     int m_24;
@@ -1222,29 +1110,17 @@ struct CEventRecord19Field1 {
     CEventRecord19Field1 &operator=(const CEventRecord19Field1 &) __asm__("FUN_0895ddfc");
     char m_[4];
 };
-struct W0895eaa4_8 {
-    CValueBase v;
-    W0895eaa4_8 &operator=(const W0895eaa4_8 &) __asm__("FUN_080641d0");
-};
-struct W0895eaa4_28 {
-    CValueBase v;
-    W0895eaa4_28 &operator=(const W0895eaa4_28 &) __asm__("FUN_080641d0");
-};
-struct W0895eaa4_32 {
-    CValueBase v;
-    W0895eaa4_32 &operator=(const W0895eaa4_32 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord19 {
     CEventRecord19(const CEventRecord19 &o);
     int m_0;
     int m_4;
-    W0895eaa4_8 m_8;
+    CHBString m_8;
     int m_12;
     int m_16;
     int m_20;
     int m_24;
-    W0895eaa4_28 m_28;
-    W0895eaa4_32 m_32;
+    CHBString m_28;
+    CHBString m_32;
     CEventRecord19Field1 m_36;
 };
 
@@ -1326,30 +1202,6 @@ struct CEventRecord22Field2 {
     CEventRecord22Field2 &operator=(const CEventRecord22Field2 &) __asm__("FUN_080b1208");
     char m_[16];
 };
-struct W08dd1090_96 {
-    CValueBase v;
-    W08dd1090_96 &operator=(const W08dd1090_96 &) __asm__("FUN_080641d0");
-};
-struct W08dd1090_100 {
-    CValueBase v;
-    W08dd1090_100 &operator=(const W08dd1090_100 &) __asm__("FUN_080641d0");
-};
-struct W08dd1090_112 {
-    CValueBase v;
-    W08dd1090_112 &operator=(const W08dd1090_112 &) __asm__("FUN_080641d0");
-};
-struct W08dd1090_116 {
-    CValueBase v;
-    W08dd1090_116 &operator=(const W08dd1090_116 &) __asm__("FUN_080641d0");
-};
-struct W08dd1090_124 {
-    CValueBase v;
-    W08dd1090_124 &operator=(const W08dd1090_124 &) __asm__("FUN_080641d0");
-};
-struct W08dd1090_132 {
-    CValueBase v;
-    W08dd1090_132 &operator=(const W08dd1090_132 &) __asm__("FUN_080641d0");
-};
 struct CEventRecord22 {
     CEventRecord22(const CEventRecord22 &o);
     int m_0;
@@ -1362,16 +1214,16 @@ struct CEventRecord22 {
     CEventRecord22Field2 m_60;
     CEventRecord22Field2 m_76;
     int m_92;
-    W08dd1090_96 m_96;
-    W08dd1090_100 m_100;
+    CHBString m_96;
+    CHBString m_100;
     int m_104;
     int m_108;
-    W08dd1090_112 m_112;
-    W08dd1090_116 m_116;
+    CHBString m_112;
+    CHBString m_116;
     int m_120;
-    W08dd1090_124 m_124;
+    CHBString m_124;
     int m_128;
-    W08dd1090_132 m_132;
+    CHBString m_132;
     int m_136;
     int m_140;
     int m_144;

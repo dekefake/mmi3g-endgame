@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11StorageListD1Ev=0x084bea9c _ZN12CCallListFSMD1Ev=0x0921ae28 _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CSuppServicesFSMC1Ei=0x09218948 _ZN16STelephonyRecordC1Ev=0x0899b150 _ZN18STelephonyRecord_2C1Ev=0x0899b168 _ZN18STelephonyRecord_3C1Ev=0x0899b180 _ZN18STelephonyRecord_4C1Ev=0x0899b198 _ZN19CCallListFSMMemberBD1Ev=0x089901cc _ZN19CTelephonyEntryListC1Ev=0x084a85ac _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN25CCallListFSMSecondaryBaseD2Ev=0x0921ace8 _ZN25CPhonebookDownloadCtrlFSMD1Ev=0x0921d8b0 _ZN29CSuppServicesFSMEventListenerC2Ev=0x09218728 _ZN38CPhonebookDownloadCtrlFSMSecondaryBaseD2Ev=0x0921d784 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CCallListFSM=0x099e44a4 _ZTV16CSuppServicesFSM=0x099e3c10 _ZTV25CPhonebookDownloadCtrlFSM=0x099e4f74 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN11StorageListD1Ev=0x084bea9c _ZN12CCallListFSMD1Ev=0x0921ae28 _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CSuppServicesFSMC1Ei=0x09218948 _ZN16STelephonyRecordC1Ev=0x0899b150 _ZN25CSuppServicesFSMMember144C1Ev=0x0899b168 _ZN25CSuppServicesFSMMember160C1Ev=0x0899b180 _ZN18STelephonyRecord_4C1Ev=0x0899b198 _ZN19CCallListFSMMemberBD1Ev=0x089901cc _ZN19CTelephonyEntryListC1Ev=0x084a85ac _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN25CCallListFSMSecondaryBaseD2Ev=0x0921ace8 _ZN25CPhonebookDownloadCtrlFSMD1Ev=0x0921d8b0 _ZN29CSuppServicesFSMEventListenerC2Ev=0x09218728 _ZN38CPhonebookDownloadCtrlFSMSecondaryBaseD2Ev=0x0921d784 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CCallListFSM=0x099e44a4 _ZTV16CSuppServicesFSM=0x099e3c10 _ZTV25CPhonebookDownloadCtrlFSM=0x099e4f74 _ZdlPv=0x0807e414 */
 #pragma interface
 
 class CSuppServicesFSMEventListener {
@@ -27,18 +27,18 @@ public:
     char m_data0[16];
 };
 
-class STelephonyRecord_2 {
+class CSuppServicesFSMMember144 {
 public:
-    STelephonyRecord_2();
-    ~STelephonyRecord_2();
+    CSuppServicesFSMMember144();
+    ~CSuppServicesFSMMember144();
 
     char m_data0[16];
 };
 
-class STelephonyRecord_3 {
+class CSuppServicesFSMMember160 {
 public:
-    STelephonyRecord_3();
-    ~STelephonyRecord_3();
+    CSuppServicesFSMMember160();
+    ~CSuppServicesFSMMember160();
 
     char m_data0[16];
 };
@@ -94,8 +94,8 @@ public:
     char m_unused96[16];
     STelephonyRecord m_112;
     CTelephonyEntryList m_128;
-    STelephonyRecord_2 m_144;
-    STelephonyRecord_3 m_160;
+    CSuppServicesFSMMember144 m_144;
+    CSuppServicesFSMMember160 m_160;
     STelephonyRecord_4 m_176;
     CNavStringList m_192;
     CPersistenceIntArray m_208;
