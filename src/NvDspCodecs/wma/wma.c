@@ -395,7 +395,7 @@ int wma_process(IALG_Obj *handle, XDM_BufDesc *in, XDM_BufDesc *out, IAUDDEC_InA
     if (out_args->size == sizeof(WmaOutArgs)) {
         results->unknown_10 = 0;
         results->unknown_c = codec->unknown_94;
-        if (codec->state->decoder->unknown_1a4 == 0) {
+        if (codec->state->decoder->state == 0) {
             results->unknown_10 = 1;
         }
         results->result = codec->state->result;

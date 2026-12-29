@@ -223,6 +223,17 @@
 8074f3e4 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f3e4 -o2 --symdebug:none
 8074f440 1a4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f440 -o2 --symdebug:none
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
+80755440 6c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_bit_reader 4.32 -o2 -ml3 -mt
+807554ac 148 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_reset 4.32 -o2 -ml3 -mt
+807555f4 120 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_add_packet 4.32 -o2 -ml3 -mt
+80755714 70 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_decoder_clear 4.32 -o2 -ml3 -mt
+8075590c 8c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_allocate_subframes 4.32 -o2 -ml3 -mt
+80755998 a0 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_place_samples 4.32 -o2 -ml3 -mt
+80756074 120 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_get_samples 4.32 -o2 -ml3 -mt
+807563b0 dc src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_add_subframe 4.32 -o2 -ml3 -mt
+80756960 238 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_tables 4.32 -o2 -ml3 -mt
+80756b98 c0 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_read_frame_size 4.32 -o2 -ml3 -mt
+80757920 f8 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_read_channels 4.32 -o2 -ml3 -mt
 80759740 300 src/NvDspCodecs/wma/wma.c .text=_wma_set_tables 4.32 -o2 -ml3 -mt
 80759a40 34 src/NvDspCodecs/wma/wma.c .text=_wma_table_addresses 4.32 -o2 -ml3 -mt
 80759a74 64 src/NvDspCodecs/wma/wma.c .text=_wma_table_records 4.32 -o2 -ml3 -mt

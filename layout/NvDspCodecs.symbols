@@ -190,6 +190,17 @@
 8074f288 set_revocation_list
 8074f300 next_content_block
 8074f5e4 verify_certificate
+80755440 wma_select_bit_reader
+807554ac wma_decoder_reset
+807555f4 wma_decoder_add_packet
+80755714 wma_decoder_clear
+8075590c wma_allocate_subframes
+80755998 wma_place_samples
+80756074 wma_get_samples
+807563b0 wma_add_subframe
+80756960 wma_select_tables
+80756b98 wma_read_frame_size
+80757920 wma_read_channels
 80759740 wma_set_tables
 80759a40 wma_table_addresses
 80759a74 wma_table_records
@@ -215,6 +226,7 @@
 8075f6c0 wma_state_init
 8075f760 wma_tables_init
 8075f810 wma_decode
+80761080 wma_read_coefficients
 807692b4 mpeg4_process
 8076b6d8 mpeg4_control
 8076caa0 mpeg4_alg_moved
