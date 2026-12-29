@@ -9,42 +9,42 @@
 
 #define PROCMGR_DAEMON_FLAGS 6
 
-extern const char s_seed_mem[] __asm__("s_0804f800");
-extern const char s_no_bridge[] __asm__("s_0804feb0");
-extern const char *pci_progname __asm__("d_080520a0");
-extern uint32_t pci_host_class __asm__("d_080520a4");
-extern unsigned pci_reset_delay __asm__("d_08052098");
-extern int pci_multi __asm__("d_0805209c");
-extern char *pci_cfg_file __asm__("d_08052438");
-extern int pci_opt_x __asm__("d_08052440");
-extern int pci_no_assign __asm__("d_08052444");
-extern int pci_opt_h __asm__("d_08052448");
-extern int pci_opt_b __asm__("d_0805244c");
-extern int pci_nbridges __asm__("d_08052454");
-extern int pci_mech __asm__("d_08052460");
-extern int pci_r64 __asm__("d_08052464");
-extern uint8_t pci_r6a __asm__("d_0805246a");
-extern uint8_t pci_r6b __asm__("d_0805246b");
-extern uint8_t pci_r6c __asm__("d_0805246c");
-extern int pci_scan_buses __asm__("d_08052470");
-extern int pci_version __asm__("d_0805247c");
-extern int pci_r80 __asm__("d_08052480");
-extern uint64_t pci_cpu_base __asm__("d_08052488");
-extern uint64_t pci_cpu_limit __asm__("d_08052490");
-extern int pci_rcc __asm__("d_080524cc");
-extern rsrc_alloc_t *pci_ranges __asm__("d_080524d8");
-extern resmgr_io_funcs_t pci_io_funcs __asm__("d_08052544");
+extern const char s_seed_mem[];
+extern const char s_no_bridge[];
+extern const char *pci_progname;
+extern uint32_t pci_host_class;
+extern unsigned pci_reset_delay;
+extern int pci_multi;
+extern char *pci_cfg_file;
+extern int pci_no_enable;
+extern int pci_no_assign;
+extern int pci_opt_h;
+extern int pci_opt_b;
+extern int pci_nbridges;
+extern int pci_mech;
+extern int pci_r64;
+extern uint8_t pci_cardbus_bus;
+extern uint8_t pci_r6b;
+extern uint8_t pci_r6c;
+extern int pci_nbuses;
+extern int pci_version;
+extern int pci_hardware;
+extern uint64_t pci_cpu_base;
+extern uint64_t pci_cpu_limit;
+extern struct pci_devinfo *pci_devices_tail;
+extern rsrc_alloc_t *pci_ranges;
+extern resmgr_io_funcs_t pci_io_funcs;
 
-extern char *get_build_info(char *buf, int len) __asm__("FUN_08042840");
-extern int load_module(const char *opts, const char *name) __asm__("FUN_0804a3c0");
-extern void *PCI_OcbCalloc(resmgr_context_t *ctp, iofunc_attr_t *attr) __asm__("FUN_08047940");
-extern void PCI_OcbFree(iofunc_ocb_t *ocb) __asm__("FUN_080479e0");
-extern int pci_message(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_T *ocb) __asm__("FUN_08047a80");
-extern void pci_signal(int signo) __asm__("FUN_0804a560");
-extern void pci_resmgr_loop(resmgr_context_t *ctp) __asm__("FUN_0804a600");
-extern void dump_devices(void) __asm__("FUN_08046d00");
-extern int find_host_bridge(uint32_t class) __asm__("FUN_08046a60");
-extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn) __asm__("FUN_080459a0");
+extern char *hb_version(char *buf, size_t len);
+extern int load_module(const char *opts, const char *name);
+extern void *PCI_OcbCalloc(resmgr_context_t *ctp, iofunc_attr_t *attr);
+extern void PCI_OcbFree(iofunc_ocb_t *ocb);
+extern int PCI_IoMsg(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_T *ocb);
+extern void pci_signal(int signo);
+extern void pci_resmgr_loop(resmgr_context_t *ctp);
+extern void dump_devices(void);
+extern int find_host_bridge(uint32_t class);
+extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn);
 
 static void find_ranges(void)
 {
@@ -159,7 +159,7 @@ static int find_bridges(void)
 	int pri = 0, sec = 0;
 	uint32_t sub = 0;
 
-	for (bus = 0; bus < pci_scan_buses; bus++) {
+	for (bus = 0; bus < pci_nbuses; bus++) {
 		for (dev = 0; dev < 32; dev++) {
 			nfunc = 1;
 			for (func = 0; func < nfunc; func++) {
@@ -208,11 +208,11 @@ static int find_bridges(void)
 					br->sec = sec;
 					br->sub = sub;
 					__asm__("" : "+r"(sub));
-					if ((int)sub >= pci_scan_buses) {
-						pci_scan_buses = sub + 2;
+					if ((int)sub >= pci_nbuses) {
+						pci_nbuses = sub + 2;
 						if (pci_verbose > 2)
 							pci_slogf(SLOGC_PCI, _SLOG_INFO, "%s: scan_buses set to %d",
-								  __FUNCTION__, pci_scan_buses);
+								  __FUNCTION__, pci_nbuses);
 					}
 					for (pp = &pci_bridges; *pp; pp = &(*pp)->next)
 						continue;
@@ -250,7 +250,7 @@ static int scan_all(void)
 		pci_slogf(SLOGC_PCI, _SLOG_ERROR, "%s: No host bridges found", __FUNCTION__);
 		return -1;
 	}
-	for (bus = 0; bus < pci_scan_buses; bus++) {
+	for (bus = 0; bus < pci_nbuses; bus++) {
 		for (dev = 0; dev < 32; dev++) {
 			nfunc = 1;
 			for (func = 0; func < nfunc; func++) {
@@ -559,15 +559,15 @@ static int PCI_Startup(void)
 	int i, n;
 
 	pci_version = 0x210;
-	pci_r80 = 0;
+	pci_hardware = 0;
 	pci_last_bus = 0;
-	pci_r6a = 0;
+	pci_cardbus_bus = 0;
 	pci_max_bus = 0;
 	pci_mech = 0;
 	pci_r64 = 0;
 	pci_r6c = 0xff;
 	pci_r6b = 0xff;
-	pci_rcc = 0;
+	pci_devices_tail = NULL;
 	pci_devices = NULL;
 	io = mem = pref = 0;
 	pci_nwindows = 0;
@@ -694,9 +694,9 @@ int main(int argc, char **argv)
 	resmgr_context_t *ctp;
 
 	pci_hw = NULL;
-	pci_scan_buses = 1;
+	pci_nbuses = 1;
 	pci_cfg_file = NULL;
-	get_build_info(info, sizeof(info));
+	hb_version(info, sizeof(info));
 	pci_slogf(SLOGC_PCI, _SLOG_INFO, "%s: %s", argv[0], info);
 	if (ThreadCtl(_NTO_TCTL_IO, 0) == -1) {
 		pci_slogf(SLOGC_PCI, _SLOG_ERROR, "%s ThreadCtl", pci_progname);
@@ -720,7 +720,7 @@ int main(int argc, char **argv)
 			pci_opt_b = 1;
 			break;
 		case 'b':
-			pci_scan_buses = atoi(optarg);
+			pci_nbuses = atoi(optarg);
 			break;
 		case 'c':
 			pci_cfg_file = optarg;
@@ -745,7 +745,7 @@ int main(int argc, char **argv)
 			pci_reset_delay = atoi(optarg);
 			break;
 		case 'x':
-			pci_opt_x = 1;
+			pci_no_enable = 1;
 			break;
 		default:
 			pci_slogf(SLOGC_PCI, _SLOG_WARNING, "%s unknown option", pci_progname);
@@ -767,7 +767,7 @@ int main(int argc, char **argv)
 	iofunc_attr_init(&attr, S_IFCHR | 0600, 0, 0);
 	attr.mount = &mount;
 	iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs, _RESMGR_IO_NFUNCS, &pci_io_funcs);
-	pci_io_funcs.msg = pci_message;
+	pci_io_funcs.msg = PCI_IoMsg;
 	if (resmgr_attach(dpp, &rattr, "/dev/pci", _FTYPE_ANY, 0, &connect_funcs, &pci_io_funcs, &attr) == -1) {
 		pci_slogf(SLOGC_PCI, _SLOG_ERROR, "resmgr_pathname_attach failed");
 		exit(1);

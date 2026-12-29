@@ -11,23 +11,24 @@
 #include "server.h"
 #include "sh7785.h"
 
-extern char *pci_cfg_file __asm__("d_08052438");
-extern int sh7785_alt_map __asm__("d_080525b0");
-extern int load_config(const char *file) __asm__("FUN_08042400");
+extern char *pci_cfg_file;
+char *sh7785_opts[] = { NULL };
+extern int load_config(const char *file);
 int detect_cpu(void);
 int seed_resources(void);
 extern int pci_default_board;
-extern unsigned pci_reset_delay __asm__("d_08052098");
-extern int pci_pcicr __asm__("d_0805229c");
-extern int pci_pciltm __asm__("d_08052298");
+extern unsigned pci_reset_delay;
+extern int pci_pcicr;
+extern int pci_pciltm;
 extern const char pcicr_bits[];
 char *bitmask_snprintf(unsigned long val, const char *p, char *buf, size_t buflen);
-extern char *const sh7785_opts[] __asm__("d_080525b4");
-extern int sh7785_scan(struct sh7785 *h) __asm__("FUN_0804dd80");
+int sh7785_alt_map = 0;
+extern int sh7785_scan(struct sh7785 *h);
 int sh7785_probe(void *hdl);
 int errmon_start(struct sh7785 *h);
 void errmon_stop(struct sh7785 *h);
-extern int pci_irq[16][8] __asm__("d_080525fc");
+int pci_irq[16][8];
+int pci_irq_level[16][8];
 
 int sh7785_setup(struct sh7785 *h)
 {
@@ -411,3 +412,18 @@ int sh7785_hook_1c(void *hdl)
 {
 	return 0;
 }
+
+void *pci_entry[12] = {
+	(void *)9,
+	sh7785_init,
+	sh7785_shutdown,
+	sh7785_fast_b2b,
+	sh7785_read,
+	sh7785_write,
+	sh7785_hook_18,
+	sh7785_hook_1c,
+	sh7785_irq,
+	sh7785_xlate,
+	NULL,
+	NULL,
+};

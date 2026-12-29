@@ -53,21 +53,21 @@ struct pci_bridge {
     uint32_t class;
 };
 
-extern int pci_slogf(int code, int severity, const char *fmt, ...) __asm__("FUN_08042980");
+extern int pci_slogf(int code, int severity, const char *fmt, ...);
 extern struct pci_bus *find_bus(uint8_t bus);
 
-extern int pci_verbose __asm__("d_0805243c");
-extern struct pci_bridge *pci_bridges __asm__("d_08052450");
-extern struct pci_bus *pci_root __asm__("d_080524d0");
-extern uint8_t pci_last_bus __asm__("d_08052468");
-extern uint8_t pci_max_bus __asm__("d_08052469");
-extern const struct pci_resv pci_resv_default __asm__("d_0804f664");
-extern char pci_rsrc_name[] __asm__("d_080524e0");
-extern int make_name(unsigned flags, uint8_t bus) __asm__("make_name");
-extern uint64_t pci_mem_base __asm__("d_08052498");
-extern uint64_t pci_mem_limit __asm__("d_080524a0");
-extern uint64_t pci_io_base __asm__("d_080524b8");
-extern uint64_t pci_io_limit __asm__("d_080524c0");
+extern int pci_verbose;
+extern struct pci_bridge *pci_bridges;
+extern struct pci_bus *pci_root;
+extern uint8_t pci_last_bus;
+extern uint8_t pci_max_bus;
+extern const struct pci_resv pci_resv_default;
+extern char pci_rsrc_name[];
+extern int make_name(unsigned flags, uint8_t bus);
+extern uint64_t pci_mem_base;
+extern uint64_t pci_mem_limit;
+extern uint64_t pci_io_base;
+extern uint64_t pci_io_limit;
 
 struct pci_res {
     uint64_t addr;
@@ -107,8 +107,8 @@ struct pci_devinfo {
     uint16_t pm_ctl;
 };
 
-extern const char s_failed[] __asm__("s_0804f870");
-extern const char s_header_type[] __asm__("s_0804f940");
+extern const char s_failed[];
+extern const char s_header_type[];
 
 struct pci_hw_funcs {
     void *r00;
@@ -134,7 +134,7 @@ struct pci_window {
 };
 
 
-extern struct pci_devinfo *pci_devices __asm__("d_080524c8");
+extern struct pci_devinfo *pci_devices;
 
 struct pci_ocb {
     uint8_t r00[0x18];
@@ -143,12 +143,12 @@ struct pci_ocb {
     struct pci_devinfo *devs[20];
 };
 
-extern struct pci_hw *pci_hw __asm__("d_080525f8");
-extern void *pci_hw_handle __asm__("d_080524dc");
-extern int pci_nwindows __asm__("d_08052478");
-extern struct pci_window *pci_windows __asm__("d_080524d4");
-extern uint64_t pci_io_alloc_base __asm__("d_080524a8");
-extern uint64_t pci_io_alloc_limit __asm__("d_080524b0");
+extern struct pci_hw *pci_hw;
+extern void *pci_hw_handle;
+extern int pci_nwindows;
+extern struct pci_window *pci_windows;
+extern uint64_t pci_io_alloc_base;
+extern uint64_t pci_io_alloc_limit;
 
 extern int PCI_read_config8(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, void *buf);
 extern int PCI_read_config16(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, void *buf);
@@ -156,6 +156,6 @@ extern int PCI_read_config32(uint8_t bus, uint8_t devfn, unsigned offset, unsign
 extern int PCI_write_config8(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, const void *buf);
 extern int PCI_write_config16(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, const void *buf);
 extern int PCI_write_config32(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, const void *buf);
-extern struct pci_bus *alloc_bus(uint8_t pri, uint8_t sec) __asm__("FUN_08043480");
-extern int reserve_resource(uint64_t start, uint64_t end, unsigned flags, uint8_t bus) __asm__("reserve_resource");
-extern int check_range(uint64_t addr, uint64_t size, unsigned flags, uint8_t bus) __asm__("check_range");
+extern struct pci_bus *alloc_bus(uint8_t pri, uint8_t sec);
+extern int reserve_resource(uint64_t start, uint64_t end, unsigned flags, uint8_t bus);
+extern int check_range(uint64_t addr, uint64_t size, unsigned flags, uint8_t bus);

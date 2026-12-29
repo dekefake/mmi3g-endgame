@@ -100,3 +100,4 @@
 - `ndr`: navigation dead reckoning server
 - `PSSBSSProcess`: phone and Bluetooth services process
 - `SSSProcess`: speech recognition and text-to-speech process
+- `pci-sh7785`: SH7785 PCI bus server

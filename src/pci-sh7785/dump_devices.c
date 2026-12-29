@@ -1,6 +1,6 @@
 #include "server.h"
 
-extern int pci_nbuses __asm__("d_08052470");
+extern int pci_nbuses;
 
 void dump_devices(void)
 {

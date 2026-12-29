@@ -1,6 +1,6 @@
 #include "server.h"
 
-const char s_bus_devfn_dword[] __asm__("s_0804f9e8") = "%s: Bus %x - Devfn %x - dword %x";
+const char s_bus_devfn_dword[] = "%s: Bus %x - Devfn %x - dword %x";
 const char s_bus_devfunc[] = "%s: bus %d - devfunc %x";
 const char s_configure_bridge[] = "configure_bridge";
 

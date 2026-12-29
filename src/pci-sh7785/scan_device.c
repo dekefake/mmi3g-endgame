@@ -1,10 +1,10 @@
 #include "server.h"
 #include <sys/rsrcdbmgr.h>
 
-extern struct pci_devinfo *pci_last_device __asm__("d_080524cc");
-extern int pci_ndevices __asm__("d_08052460");
-extern uint8_t pci_cur_bus __asm__("d_0805246a");
-extern int pci_force_other __asm__("d_0805244c");
+extern struct pci_devinfo *pci_devices_tail;
+extern int pci_mech;
+extern uint8_t pci_cardbus_bus;
+extern int pci_opt_b;
 extern int scan_windows(uint8_t bus, uint8_t devfn, struct pci_devinfo *dev);
 
 static inline void setup_cardbus_bridge(uint8_t bus, uint8_t devfn, struct pci_devinfo *dev)
@@ -12,7 +12,7 @@ static inline void setup_cardbus_bridge(uint8_t bus, uint8_t devfn, struct pci_d
 	uint8_t pin;
 	uint32_t dw;
 	struct pci_bus *b, *p;
-	uint8_t cur = pci_cur_bus;
+	uint8_t cur = pci_cardbus_bus;
 
 	PCI_read_config32(bus, devfn, 0x18, 1, &dw);
 	dw = (((dw & ~0xff) | bus) & ~0xff00 | cur << 8) & ~0xff0000 | cur << 16;
@@ -138,13 +138,13 @@ int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn)
 		pci_slogf(SLOGC_PCI, _SLOG_INFO, "Vendor %x Device %x Index %d ClassCode %x", vendor, device, index, dw);
 	if (dev->class == 0x60700) {
 		if (func <= 1) {
-			if (bus != 0 && pci_cur_bus == 0)
+			if (bus != 0 && pci_cardbus_bus == 0)
 				secbus = bus + func + 1;
-			if (pci_cur_bus)
-				pci_cur_bus++;
+			if (pci_cardbus_bus)
+				pci_cardbus_bus++;
 			else
-				pci_cur_bus = secbus;
-			pci_max_bus = pci_cur_bus;
+				pci_cardbus_bus = secbus;
+			pci_max_bus = pci_cardbus_bus;
 		}
 	}
 	if ((b = find_bus(secbus)) == NULL && (b = alloc_bus(bus, secbus)) == NULL) {
@@ -160,12 +160,12 @@ int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn)
 		b->dev = dev;
 	if (pci_devices == NULL) {
 		pci_devices = dev;
-		pci_last_device = dev;
+		pci_devices_tail = dev;
 	} else {
-		pci_last_device->next = dev;
-		pci_last_device = dev;
+		pci_devices_tail->next = dev;
+		pci_devices_tail = dev;
 	}
-	pci_ndevices++;
+	pci_mech++;
 	resv->ndevs++;
 	PCI_read_config8(bus, devfn, 0xe, 1, &hdr);
 	dev->hdr_type = hdr;
@@ -202,7 +202,7 @@ int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn)
 	}
 	if (cls == 0xb0000)
 		return 0;
-	if ((hdr & 0x7f) || (cls == 0x60000 && sub != 0x500 && (pci_force_other == 0 || sub != 0x8000)))
+	if ((hdr & 0x7f) || (cls == 0x60000 && sub != 0x500 && (pci_opt_b == 0 || sub != 0x8000)))
 		return 0;
 	if (cls == 0x60000 && sub == 0x8000)
 		pci_slogf(SLOGC_PCI, _SLOG_INFO, "Forcing enumeration of bridge type OTHER : %d", bus);
