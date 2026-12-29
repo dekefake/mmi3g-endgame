@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN11CGRGSParser12createSymbolEPK11CRGSElementiR10CRGSSymbol=0x080cf77c _ZN10CRGSSymbolC1Ev=0x080cf588 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CGRGSParser.h"
 #include "CHBTrace.h"

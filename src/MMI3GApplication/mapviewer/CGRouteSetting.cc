@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CGRouteSegmentC2Eiiiiii=0x093411e4 _ZN22CGSelectedRouteSegmentC1Eiiiiii=0x0934121c _ZN20CGRouteSettingHolderD1Ev=0x09341474 _ZN18CGRouteSegmentListD1Ev=0x09341378 _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #include "CGRouteSetting.h"
 

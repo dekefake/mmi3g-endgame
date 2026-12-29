@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memset=0x0804b7cc _ZN14CSpeechRequestC1Ev=0x082ba9c8 _ZN14CSpeechMessageC1Ev=0x082ba998 strlen=0x0804cc08 */
 #include "rgTrace.h"
 

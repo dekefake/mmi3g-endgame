@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN12CGControllerC2EP13CGHydraServer=0x0924669c _ZN12CGControllerD2Ev=0x092466b0 _ZN17CGAtlasControllerC1EP13CGHydraServer=0x08c8d6cc _ZN17CGAtlasControllerD1Ev=0x08c8d604 _ZN17CGAtlasControllerD0Ev=0x08c8d534 _ZTV17CGAtlasController=0x0980ae10 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN7CHBListIyEC1Ev=0x083f97a4 _ZN7CHBListIyED1Ev=0x080afab8 _ZN7CHBListIyE6insertEiiPKy=0x083fb7c4 _ZN7CHBListI17SGSingleContainerEixEi=0x08c8d774 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGAtlasTasks.h"

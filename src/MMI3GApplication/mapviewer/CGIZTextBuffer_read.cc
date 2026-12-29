@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN10CGManeuverC1Ev=0x08d572c4 _ZN10CGTileDataC1EPKvi=0x08d2f8f0 _ZN17CGManeuverElementC1Eihh=0x0833f9b8 _ZN17CGManeuverElementD1Ev=0x0833fa22 strstr=0x0804ae2c strlen=0x0804cc08 sscanf=0x0804b4d8 strchr=0x0804ce00 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 typedef __SIZE_TYPE__ size_t;
 extern "C" {

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CSecDriverC1Ev=0x082f2b04 _ZN12CSecJobQueueC1EP7CSecJobj=0x082f2ab4 _ZN12CSpeechQueueC1EP19CSpeechAnnouncementj=0x082f2adc _ZN14CSecBufferTextC1EPcj=0x082f66a4 _ZN19CAnnouncementSourceC2Ev=0x082f9248 _ZN8CSecTextC1Ev=0x08e7cad4 _ZN9CSecTimerC1Ev=0x082f2954 _ZTV10CSecDriver=0x0947d7b0 strchr=0x0804ce00 strlen=0x0804cc08 */
 #include "CSecDriver.h"
 #include "CSpeechQueue.h"

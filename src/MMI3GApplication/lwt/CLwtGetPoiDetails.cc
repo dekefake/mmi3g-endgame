@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN17CLwtPhonemeReaderC1EP22CISLitDatabaseIteratorRK14CISLitLocation=0x08f1a848 __movstrSI12_i4=0x0804d180 memcpy=0x08049910 sscanf=0x0804b4d8 */
 #include "CLwtGetPoiDetails.h"
 #include "CLwtGetDetails.h"

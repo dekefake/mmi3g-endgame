@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN18CHBLogDevKindEntryC1ERKhRKP13CHBLogDevBase=0x0808da40 _ZN18CHBLogDevKindEntryD1Ev=0x0808da56 _ZN17CHBLogDevRegistryD1Ev=0x0808de88 _ZN19CHBLogDevPendingMapD1Ev=0x0808dabc _ZN16CHBLogDevKindMapD1Ev=0x0808db2c _ZN19CHBLogDevAddressMapD1Ev=0x0808de70 */
 #include "CHBLogDevRegistry.h"
 

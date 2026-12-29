@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CSwdlStringC1ERK9CHBString=0x08609b1c _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN7CHBListI9CHBStringE6appendERKS0_=0x08064d54 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN7CHBListI9CHBStringED1Ev=0x0804d4b0 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN17CSwdlDeviceVectorC1EPv=0x0865807c _ZN17CSwdlModuleVectorC1Eii=0x08644dac _ZN17CSwdlModuleVectorD1Ev=0x086435c4 _ZN11CSwdlModuleC1ERK11CSwdlStringhii=0x086df2d8 _ZN11CSwdlModuleD1Ev=0x086df378 _ZN11CSwdlDeviceC1ERK11CSwdlStringS2_S2_ih=0x0865afc0 _ZN11CSwdlDeviceD1Ev=0x0865af10 */
 #include "CASWDLFileCopyManager.h"
 

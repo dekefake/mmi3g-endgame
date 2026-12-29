@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
 /* asmtree-syms: _ZTV12CNdrTelegram=0x0992f5c8 _ZN12CNdrTelegramC1Eiii=0x08f579ac _ZN12CNdrTelegramC1EiiiRK6CValue=0x08f57a38 _ZN12CNdrTelegramC1ERKS_=0x08f57c58 _ZN12CNdrTelegramC1EiPKc=0x08f57c80 _ZN12CNdrTelegramD1Ev=0x08f57ca4 _ZN12CNdrTelegramD0Ev=0x08f57ce0 _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #include "CNdrTelegram.h"
 #include "ndrTrace.h"

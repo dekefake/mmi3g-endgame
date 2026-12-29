@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN16CHBLogFuncConfigC1Ejijjjijijijijijijjji=0x08c6d1f4 _ZN16CHBLogFuncConfigC1ERKS_=0x08c6d298 _ZTV16CHBLogFuncConfig=0x09804b28 */
 #include "CHBLogFuncBase.h"
 

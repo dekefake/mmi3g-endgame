@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN12CLwtNameListC1Ev=0x08f1f4cc _ZN12CLwtNameListD1Ev=0x08f1f56c _ZN14SLwtNameResultC1Ev=0x08301d88 _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN13CLwtTextQueryC1EPKciPv=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c _ZN12CLwtCriteriaC1Ev=0x08ea0e10 _ZN12CLwtCriteriaD1Ev=0x08203350 _ZN12CLwtTextItemC1EPKc=0x08e9d280 _ZN16CLwtPositionItemC1Eii=0x08e9d2a8 memcpy=0x08049910 sprintf=0x0804bf58 strstr=0x0804ae2c strncmp=0x0804b0cc */
 #include "CLwtManager.h"
 #include "CISLitText.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN17CGNamingTransformC1Ev=0x08d59844 _ZN14CGNamingMatrixC1Ev=0x093c6644 _ZTV14CGNamingCamera=0x09a0ea84 _ZTV18CGNamingFlatCamera=0x09a0eaa0 _ZTV25CGNamingPerspectiveCamera=0x09a0eabc s_namingFlags=0x09a5f700 */
 #include "CG25DNamingCtrl.h"
 

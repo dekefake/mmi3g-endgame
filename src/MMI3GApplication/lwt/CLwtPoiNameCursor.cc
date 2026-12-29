@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZTV17CLwtPoiNameCursor=0x0992288c _ZN22CLwtPoiCategorieCursorC2Ev=0x08f1bcfc _ZN22CLwtPoiCategorieCursorD2Ev=0x08f1bd14 _ZN17CLwtPoiNameCursorC1EP17CLwtPoiResultList=0x08f25688 */
 #include "CLwtPoiNameCursor.h"
 

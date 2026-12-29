@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -qnx -O1 */
 #include "qdb_client.h"
 
 typedef long long i64;

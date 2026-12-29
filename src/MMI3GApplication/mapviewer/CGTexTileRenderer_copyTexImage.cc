@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 glBindTexture=0x0804c1a4 glCopyTexImage2D=0x08049d00 glCopyTexSubImage2D=0x0804aa90 glEnableClientState=0x080499d4 glDisableClientState=0x0804c658 glEnable=0x0804c1f8 glDisable=0x08049ff4 glTexCoordPointer=0x08048c44 glVertexPointer=0x0804b5b8 glDrawArrays=0x08049e50 _ZZNK17CGTexTileRenderer12copyTexImageEjiiiiE6format=0x09d8a6d0 _ZGVZNK17CGTexTileRenderer12copyTexImageEjiiiiE6format=0x09d8a6c0 */
 #include "CGTexTileRenderer.h"
 #include "CHBString.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-cse-skip-blocks -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-cse-skip-blocks -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN22CGGRFramebufferBackendC2Ei=0x0933015c _ZTV30CGGR25DFramebufferBackendFixed=0x09a0f0a8 _ZN30CGGR25DFramebufferBackendFixed19s_defaultLineDrawerE=0x09a0f194 _ZN30CGGR25DFramebufferBackendFixedC1Ev=0x0932a318 _ZN9CGMatrix4C1Ev=0x093c6644 _ZN19CGGRPerspectiveClipC1Ev=0x09328cf8 _ZN15CGMapProjectionC1ERK16CGProjectionSizef=0x09334efc */
 extern const char backendFile[] __asm__("s_09a0f170");
 #define POINTBUFFER_FILE backendFile

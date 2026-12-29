@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
 /* asmtree-syms: _ZN14CSGMapWindowIdC1Ei=0x080d2bce _ZN14CGMapLayerAreaC1ERK12CSGMapExtentS2_=0x080bc2a0 _ZN16CGMapLayerWindowC1EiiiRK12CSGMapExtent=0x08d5d1d4 */
 #include "CGMapLayerWindow.h"
 

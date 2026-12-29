@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CHBDmsClientRegistry=0x099306ec _ZN20CHBDmsClientRegistryD1Ev=0x08f6050c _ZN20CHBDmsClientRegistryD0Ev=0x08f604b0 _ZN16CHBDmsClientListD1Ev=0x08f60498 _ZN20CHBDmsClientRegistryC1Ev=0x08f60638 _ZN14CHBThreadLocalI20CHBDmsClientRegistryE3setERKPS0_=0x08063b48 */
 #pragma interface
 #include "CHBString.h"

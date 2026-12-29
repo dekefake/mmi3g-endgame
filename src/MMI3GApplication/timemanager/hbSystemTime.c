@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-gcse */
+/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-strict-aliasing -fno-gcse -fno-rerun-cse-after-loop */
 
 enum { SYSTEM_TIME_VERSION = 1, ERROR_IO = 5 };
 

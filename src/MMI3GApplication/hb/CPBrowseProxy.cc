@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CPBrowseProxyC1Eii=0x0872c61c _ZTV13CPBrowseProxy=0x095d9574 _ZN12BrowseFieldAC1Ev=0x0860a714 _ZN11CStringListC1Ev=0x08099b5c _ZN12BrowseFieldBC1Ev=0x08728158 _ZN11CHBPairListC1Ev=0x080642b0 _ZN8CIntListC1Ev=0x08085636 _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 */
 
 class BrowseFieldA {

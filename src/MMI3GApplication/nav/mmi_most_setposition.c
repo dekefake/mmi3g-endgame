@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: memcpy=0x08049910 abs=0x0804cdac strcmp=0x0804bcd4 __movstrSI12_i4=0x0804d180 atoi=0x0804c9d8 */
 #include "mmiMostJob.h"
 #include "mmiMostLocin.h"

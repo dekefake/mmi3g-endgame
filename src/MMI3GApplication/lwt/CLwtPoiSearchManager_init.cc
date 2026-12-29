@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN15CLwtPoiDatabaseC1EPv=0x08f2a158 _ZN12CISLitParserD1Ev=0x0822c41c _ZN19CLwtPoiTypeSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27b00 _ZN18CLwtPoiResultEntryC1Ev=0x08f1fddc _ZN24CLwtPoiAttributeSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27ce8 _ZN24CLwtPoiAttributeSearcherD1Ev=0x08f27d20 _ZN17CLwtPoiResultListC1EP18CLwtPoiResultEntryPS1_tt=0x08f2b7b4 _ZN17CLwtPoiResultListD1Ev=0x08f2b7e0 memcpy=0x08049910 _ZN23CLwtPoiRouteGeoSearcherC1EP16CISLitSearchPoolP15CLwtPoiDatabaseP9CRouteWayRK14SLwtPoiRequest=0x08f268bc _ZN23CLwtPoiRouteGeoSearcherD1Ev=0x08f26910 _ZN20CLwtPoiRouteSearcherC1EP16CISLitSearchPoolP15CLwtPoiDatabaseP9CRouteWayRK14SLwtPoiRequest=0x08f26b9c _ZN20CLwtPoiRouteSearcherD1Ev=0x08f26bd8 */
 #pragma interface
 

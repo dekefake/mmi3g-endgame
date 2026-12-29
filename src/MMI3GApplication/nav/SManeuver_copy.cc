@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 _ZN17SManeuverJunctionC1ERKS_=0x082a6f40 _ZN13SManeuverTurnC1ERKS_=0x082a6e60 _ZN16SManeuverVectorsC1ERKS_=0x082c4fec _ZN20SManeuverNextVectorsC1ERKS_=0x082c5038 */
 inline void *operator new(__SIZE_TYPE__, void *place)
 {

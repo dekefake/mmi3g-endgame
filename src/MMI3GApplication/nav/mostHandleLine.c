@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-defer-pop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: .rodata=0x09a2029c __movstrSI12_i4=0x0804d180 __sdivsi3_i4=0x08048e3c memcpy=0x08049910 memset=0x0804b7cc strcpy=0x08048cd0 strlen=0x0804cc08 */
 #include "mmiMostOrder.h"
 

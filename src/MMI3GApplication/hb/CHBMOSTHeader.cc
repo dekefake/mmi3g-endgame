@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBMOSTHeaderC1Ettthh=0x0808d18c _ZN13CHBMOSTHeaderC1Etttht=0x0808d130 _ZN13CHBMOSTHeaderC1Ethhtht=0x0808d18c _ZN9CHBStringC1Ej=0x08079034 _ZN9CHBStringD1Ev=0x08077774 */
 #define CHBSTRING_CAPACITY_CTOR
 #include "CHBMOSTMessage.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN19CLwtPoiResultHandleC1ENS_5StateE=0x08f1c19a _ZN19CLwtPoiResultHandleC1EP17CLwtPoiResultListNS_5StateEit=0x08f1c1b4 */
 #pragma interface
 

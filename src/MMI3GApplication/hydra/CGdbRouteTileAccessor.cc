@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN18CRouteTileAccessorC2Ev=0x093c2ef8 _ZTV21CGdbRouteTileAccessor=0x099f3cd8 _ZN21CGdbRouteTileAccessorC1EPKvPK16CGdbTileElementsPK21CGdbRouteTileElementsPK16SGdbRouteContent=0x0924d734 abs=0x0804cdac */
 #include "CGdbRouteTileAccessor.h"
 

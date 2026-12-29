@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc _ZN14CSensorPhalanxC1Ev=0x09378f90 _ZTV14CSensorPhalanx=0x09a1ab64 _ZN21CSensorTelegramSourceC1Ev=0x093822b4 _ZN10CSensorGpsC1EP12CSensorWheel=0x093800a4 _ZN12CSensorWheelC1Ev=0x09374dfc _ZN18CSensorGyroQualityC1Ev=0x09381dd4 _ZN18CSensorWheelMotionC1Ev=0x093818e0 _ZN17CSensorStandstillC1Ev=0x0938183c _ZN11CGyroKalmanC1Ev=0x0937b8ac _ZN14CSensorConsoleC1Ev=0x09378f34 _ZN11CSensorLineC1Ev=0x09376278 _ZN18CSensorCorrelationC1Ev=0x09380fb0 */
 #include "CSensorPhalanx.h"
 

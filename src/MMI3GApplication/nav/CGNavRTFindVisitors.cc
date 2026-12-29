@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN18CGNavRTFindCurrent5visitEP11CGNavRTNode=0x08d86450 _ZN18CGNavRTFindSegment5visitEP11CGNavRTNode=0x08d867c0 _ZN19CGNavRTFindDistance11visitLevel3EP11CGNavRTNode=0x08d86cb4 _ZN19CGNavRTFindDistance11visitLevelXEP11CGNavRTNode=0x08d86bec _ZN21CGNavRTFindLevelXList11visitLevelXEP11CGNavRTNode=0x08d8634c _ZN27CGNavRTFindExpandableTrails5visitEP11CGNavRTNode=0x08d86574 _ZN28CGNavRTFindExpandableCurrent5visitEP11CGNavRTNode=0x08d86694 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGNavRTVisitors.h"
 

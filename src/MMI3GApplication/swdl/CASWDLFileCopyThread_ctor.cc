@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN18CAGetFFSDataTargetC1Ev=0x086e6200 _ZN18CSwdlSortedStringsC1Ei=0x0860f324 _ZN20CASWDLFileCopyThreadC1EP14CASWDLFileCopyRK24CASWDLFileCopyInfoVectorPiS5_=0x0863d618 _ZN24CASWDLFileCopyInfoVectorC1ERKS_=0x0863d5f4 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZTV20CASWDLFileCopyThread=0x095afd0c */
 #include "CASWDLFileCopyThread.h"
 

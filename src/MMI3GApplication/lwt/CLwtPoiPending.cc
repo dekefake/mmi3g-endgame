@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CLwtPoiPendingC1Ev=0x08f2c444 _ZN14CLwtPoiPendingC1ERK18CLwtPoiResultEntry=0x08f2c554 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 #include "CLwtPoiPendingSet.h"
 

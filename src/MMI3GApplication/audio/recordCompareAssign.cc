@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int cmpStr(const char *a, const char *b) __asm__("FUN_0806d7e8");
 int eq09077900(const char *a, const char *b) __asm__("FUN_09077900");
 int eq09077900(const char *a, const char *b)

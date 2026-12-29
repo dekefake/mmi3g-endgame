@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int ssGetValue(void *table, int source, int feature) __asm__("FUN_083780a8");
 
 void amGetPair(char *self, int source, int f1, short *v1, int f2, short *v2) __asm__("FUN_0837cdb4");

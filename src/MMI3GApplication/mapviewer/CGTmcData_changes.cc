@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CGTmcEventC1Ev=0x093499d4 _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN22CGTmcEventLocationListD1Ev=0x093499ac _ZN19CGTmcEventPointListD1Ev=0x08d12e04 _ZN15CGTmcEventEntryC1ERKjRKP14CGTmcEventItem=0x0934a578 _ZN15CGTmcEventEntryD1Ev=0x0934a58e __movstrSI12_i4=0x0804d180 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN16CGTmcTileUseListC1Ev=0x09332988 _ZN16CGTmcTileUseListD1Ev=0x093329fc _ZN10CGTmcEventC2Ev=0x093499d4 _ZN15CGTmcEventLinksC1Ev=0x0934c718 _ZN15CGTmcEventLinksD1Ev=0x0934c6c4 _ZN14CGTmcEventLinkC1ERK18CGTmcEventLocationRKj=0x0934a4f0 _ZN14CGTmcEventLinkD1Ev=0x0934a518 */
 #include "CGTmcData.h"
 #include "CHBTrace.h"

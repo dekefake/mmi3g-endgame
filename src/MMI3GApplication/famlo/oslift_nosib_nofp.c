@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fdelayed-branch -fno-optimize-sibling-calls -fomit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fdelayed-branch -fomit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 void FUN_080b675c_v() __asm__("FUN_080b675c");
 

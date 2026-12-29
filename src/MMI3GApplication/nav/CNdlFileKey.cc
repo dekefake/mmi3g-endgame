@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN11CNdlFileKeyC1EPKciiitx=0x08237960 _ZN11CNdlFileKeyC1EPKviiitx=0x08237404 _ZN11CNdlFileKeyC1Ev=0x08237300 memcpy=0x08049910 memset=0x0804b7cc */
 #include "CNavTrace.h"
 #include "CNdlFileKey.h"

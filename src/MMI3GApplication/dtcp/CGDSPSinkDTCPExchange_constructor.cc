@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV21CGDSPSinkDTCPExchange=0x09971538 _ZN21CGDSPSinkDTCPExchangeC1EPvP17CDTCPSourceFblockPK18CGMmeMostDevConfig=0x08fe84c8 _ZN18CDSPMessageHandlerC2Ev=0x08fe83c0 _ZN22CDSPWorkerStateHandlerC2Ev=0x08fe83e4 _ZN22CDTCPDeviceInfoHandlerC2Ev=0x08182f60 _ZN16CHBLogDevHandlerC2Ev=0x080b44a4 _ZN18CDTCPTimerListenerC2Ev=0x0808581c _ZN24CGMmeDSPCommunicationIPCC1EPKci=0x08fe908c _ZN10CDTCPTimerC1EP18CDTCPTimerListener=0x08094968 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CGDSPSinkDTCPExchange.h"
 

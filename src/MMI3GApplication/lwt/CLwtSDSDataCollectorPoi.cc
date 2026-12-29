@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN24CLwtSDSDataCollectorBaseC2Ev=0x08f20780 _ZN24CLwtSDSDataCollectorBaseD2Ev=0x08f207a4 _ZTV23CLwtSDSDataCollectorPoi=0x09921f10 _ZN23CLwtSDSDataCollectorPoiC1EP13CISLitColumnsP16CISLitSearchPoolP22CISLitDatabaseIteratorP23CLwtPoiCategorieSpelleriiii=0x08f22224 _ZN23CLwtSDSDataCollectorPoiD1Ev=0x08f22318 _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN15CLwtListRequestC1Ev=0x08f1ed6c _ZN15CLwtListRequestD1Ev=0x08f1edbc __movstrSI12_i4=0x0804d180 strlen=0x0804cc08 */
 #include "CLwtSDSDataCollectorPoi.h"
 #include "lwtTracing.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti */
 /* asmtree-syms: memcpy=0x08049910 longjmp=0x08049cac */
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" void longjmp(int *context, int error);

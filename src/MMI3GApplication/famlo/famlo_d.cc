@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
 /* asmtree-syms: _ZN9A0804d990C1Ev=0x089c5d28 _ZN9B0804d990C1EP9A0804d990=0x08553dac _Znwj=0x0807e738 _ZN9A0804ddd0C1Ev=0x08556228 _ZN9B0804ddd0C1EP9A0804ddd0=0x0805f88c _Znwj=0x0807e738 _ZN9A0804e700C1Ev=0x0855ef48 _ZN9B0804e700C1EP9A0804e700=0x08119ce0 _Znwj=0x0807e738 _ZN9A0804edfcC1Ev=0x085578cc _ZN9B0804edfcC1EP9A0804edfc=0x085575bc _Znwj=0x0807e738 _ZN9A0804ee74C1Ev=0x08556e7c _ZN9B0804ee74C1EP9A0804ee74=0x080ba75c _Znwj=0x0807e738 _ZN9A0804efb8C1Ev=0x08558d4c _ZN9B0804efb8C1EP9A0804efb8=0x080d3018 _Znwj=0x0807e738 _ZN9A0804f0bcC1Ev=0x0804f098 _ZN9B0804f0bcC1EP9A0804f0bc=0x080d58bc _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 class A0804d990 {

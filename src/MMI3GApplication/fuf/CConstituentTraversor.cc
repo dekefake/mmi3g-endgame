@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN12CSortedStepsC1EPFiRK14STraversalStepS2_Ei=0x08e5f6cc _ZN12CSortedStepsD1Ev=0x08e5f5dc _ZN21CConstituentTraversorC1EP16CConstituentNodePK16STraversalSource=0x08e60620 _Znwj=0x0807e738 __movstrSI12_i4=0x0804d180 memcpy=0x08049910 _ZN14STraversalStepC1Ev=0x08e5ebd0 _ZN14STraversalStepC1EP16CConstituentNodeS1_S1_=0x08e5ebe6 _ZN15STraversalStateC1EiP8CUnifierP16CConstituentNodeS3_=0x08e5ec12 _ZN14CTraversalListC1Ev=0x08e5f39c _ZN10CStepQueueC1Ev=0x08e5f3d8 _ZN13CStateHistoryC1ERP16CConstituentNodeR10STraversalR10CStepQueue=0x08e5ec2a _ZN16CConstituentNodeC1Ev=0x08e727a8 _ZN8CUnifierC1EP16CConstituentNodeS1_=0x08e61218 */
 extern "C" void *memcpy(void *target, const void *source, unsigned size);
 void *operator new(unsigned size) throw();

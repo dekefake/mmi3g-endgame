@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN21x09201e64_Td_09a31390D1Ev=0x08077774 _ZN21x09202e9c_Td_09a31390D1Ev=0x08077774 _ZN21x09206a64_Td_09a31390D1Ev=0x08077774 */
 struct Skin {
     virtual int v0();

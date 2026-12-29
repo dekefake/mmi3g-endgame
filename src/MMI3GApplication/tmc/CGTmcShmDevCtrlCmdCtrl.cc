@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN25CGTmcShmDevCtrlDataClientnwEj=0x0807e738 _ZN25CGTmcShmDevCtrlDataClientC1ERK9CHBStringP16CGTmcDataHandlerP16CTmcSharedMemory=0x080e2d6c _ZN15CTmcClientEntryC1ERK9CHBStringi=0x080e2094 _ZN15CTmcClientEntryD1Ev=0x080e20d4 */
 #include "CGTmcShmDevCtrlCmdCtrl.h"
 #include "CGTmcShmDevCtrlDataClient.h"

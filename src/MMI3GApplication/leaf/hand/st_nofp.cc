@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -fdelayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -fdelayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R_d_093dc65c[] __asm__("d_093dc65c"); void V4_FUN_08075b40(int, int, int, int) __asm__("FUN_08075b40"); struct S080b0e54_a { int f0; char p4[16]; int f20; }; struct S080b0e54_b { int f0; }; void FUN_080b0e54(S080b0e54_a *a, S080b0e54_b *b, int c, int d) { V4_FUN_08075b40((int)a, (int)b, c, d); a->f0 = (int)R_d_093dc65c; int t2 = b->f0; a->f20 = t2; }
 extern char R_d_093dc694[] __asm__("d_093dc694"); void V4_FUN_08075b40(int, int, int, int) __asm__("FUN_08075b40"); struct S080b0f44_a { int f0; char p4[16]; int f20; }; struct S080b0f44_b { int f0; }; void FUN_080b0f44(S080b0f44_a *a, S080b0f44_b *b, int c, int d) { V4_FUN_08075b40((int)a, (int)b, c, d); a->f0 = (int)R_d_093dc694; int t2 = b->f0; a->f20 = t2; }

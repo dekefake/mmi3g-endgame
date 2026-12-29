@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: strncmp=0x0804b0cc strcmp=0x0804bcd4 _ZN15CManeuverResultC1Ev=0x0828b9c8 _ZN15CManeuverResultD1Ev=0x082c4844 _ZN8CSecTextC1Ev=0x08e7cad4 _ZGVZ17executeSecCommandPKcE6answer=0x09cd88e8 _ZZ17executeSecCommandPKcE6answer=0x09cd88f0 */
 #include "CManeuverResult.h"
 #include "CSecDriver.h"

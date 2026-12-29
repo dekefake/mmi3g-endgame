@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-cse-skip-blocks */
 /* asmtree-syms: memcpy=0x08049910 strlen=0x0804cc08 strncmp=0x0804b0cc */
 extern void *memcpy(void *to, const void *from, unsigned int size);
 extern unsigned int strlen(const char *text);

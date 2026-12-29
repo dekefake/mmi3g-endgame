@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* asmtree-cflags: -gcc=2.95 -O1 */
 #include "graph.h"
 
 int iom_graph_attach(int fd, const char *name)

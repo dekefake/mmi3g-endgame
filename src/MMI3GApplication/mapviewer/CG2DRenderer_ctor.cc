@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CG2DRenderer=0x09a0cba0 _ZN12CG2DRendererC1EP14CGImageFactoryPvP8CGAGLQnxS2_iiiiP12CGSurfaceQnxS6_S6_PK7CHBListIiES6_if=0x093179dc _ZN19CGGlobeRendererBaseC2EP14CGImageFactoryP8CGAGLQnxPviP12CGSurfaceQnxS6_S6_PK7CHBListIiES6_=0x0931c1c8 _ZN13CG2DTransformC1Ev=0x08d59844 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CGGlobeSurfacesC1Ev=0x092b2fbc _ZN15CGGlobeTileListC1Ev=0x092d2da8 _ZN12CGSurfaceQnxC1Ev=0x08d0678c _ZN11CGSyncMutexC1Ev=0x08081b74 _ZN12CG2DGroupMapC1Ev=0x0930b458 _ZN19CGGlobeBufferedRectC1Ev=0x093c76f4 _ZN15CG2DOverlayListC1Ei=0x09307b4c _ZN10SG2DBoundsC1Ev=0x08d0b728 _ZN15CG2DNamingTilesC1Ei=0x093c2cf4 _ZN10CG2DBufferC1EPv=0x09321084 _ZN15CG2DScrollStateC1Ev=0x09314c78 */
 #include "CG2DRenderer.h"
 

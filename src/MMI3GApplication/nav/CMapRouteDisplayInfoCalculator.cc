@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks -fno-cse-follow-jumps */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks -fno-cse-follow-jumps -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN16CRouteCorridorIdC1EPiPcS1_=0x0822e12c _ZN16CRouteCorridorIdD1Ev=0x0822e180 */
 class CHRIWay;
 class CEngineListener;

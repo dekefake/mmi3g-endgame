@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _Znaj=0x0807e760 memset=0x0804b7cc _ZN10CBitMatrixC1Ei=0x08e76418 _ZN8CArcListC1Ev=0x08e727a8 _ZN8CArcListC1ERKS_=0x08e7281c _ZN11CArcMatcherC1EiiPK8CArcList=0x08e76a1c _Znwj=0x0807e738 */
 void *operator new(unsigned size) throw();
 void *operator new[](unsigned size) throw();

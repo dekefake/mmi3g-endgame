@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 memcpy=0x08049910 _ZN16CSurfaceAccessorC2Ev=0x093c2d2c _ZN16CSurfaceAccessorD2Ev=0x093c2d48 _ZTV21CAtlasSurfaceAccessor=0x099f1e50 _ZN21CAtlasSurfaceAccessorC1ERK28SAtlasSurfaceContainerHeader=0x0924718c _ZN21CAtlasSurfaceAccessorD1Ev=0x09247250 _ZN21CAtlasSurfaceAccessorD0Ev=0x0924726c */
 #include "CAtlasSurfaceAccessor.h"
 

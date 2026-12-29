@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strncpy=0x0804b1ac __movstrSI12_i4=0x0804d180 _ZN12CGrmNodeInfoC1ERK13CHRISegmentId=0x0822246c _ZN12CGrmNodeInfoD1Ev=0x08205634 _ZN14CNavCoordinateC1ERKS_=0x08208230 _ZN14CNavCoordinateC1ERK9SNavPoint=0x08208290 */
 #include "CGrmMostMsg.h"
 #include "CHRINode.h"

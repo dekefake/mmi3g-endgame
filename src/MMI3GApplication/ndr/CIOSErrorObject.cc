@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -falign-loops=1 -falign-labels=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
 /* asmtree-syms: _ZTV15CIOSErrorObject=0x0992f7f4 _ZN15CIOSErrorObjectC1Ev=0x08f58a24 _ZN15CIOSErrorObjectD1Ev=0x08f58a6c _ZN15CIOSErrorObjectD0Ev=0x08f58a9c _ZN10CIOSObjectC2EiPKcS1_S1_=0x08f5956c _ZN10CIOSObjectD2Ev=0x08f592c0 _ZN6CValueC1El=0x08f535d0 _ZN6CValueD1Ev=0x08f51b00 _ZdlPv=0x0807e414 */
 #include "CIOSObject.h"
 #include "ndrTrace.h"

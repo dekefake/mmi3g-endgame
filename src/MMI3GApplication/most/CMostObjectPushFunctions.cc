@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV26CMostObjectPushFunctionC12=0x099771b8 _ZN26CMostObjectPushFunctionC12C1Ev=0x09006ce8 _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN9CHBStringD1Ev=0x08077774 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN15CMostStringItemC1Ei=0x0809b8c0 _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZN15CMostStringItemC1Ev=0x0809b87c _ZTV26CMostObjectPushFunctionC11=0x09977250 _ZN26CMostObjectPushFunctionC11C1Ev=0x09006ff8 _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZTV26CMostObjectPushFunctionC02=0x09977380 _ZN26CMostObjectPushFunctionC02C1Ev=0x09007424 _ZTV26CMostObjectPushFunctionC01=0x09977418 _ZN26CMostObjectPushFunctionC01C1Ev=0x090077a8 */
 #include "CMostObjectPushFunctions.h"
 

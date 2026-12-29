@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 /* asmtree-syms: _ZN9CWayQueryC1Eiii=0x0821289c _ZN9CWayQueryD1Ev=0x082128e0 _ZN9CRouteJobC1ERS_=0x081ffe50 */
 #include "CGrmRouteGuidance.h"
 #include "CHRINode.h"

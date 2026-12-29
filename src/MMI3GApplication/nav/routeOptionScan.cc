@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CRouteOptionC1EP8SProfile=0x0829b108 _ZN12CRouteOptionD1Ev=0x0829b0ec _ZN11CSignVectorC1Ei=0x082c2638 _ZN11CSignVectorD1Ev=0x0828c6e4 memset=0x0804b7cc */
 #pragma interface
 #include "rgTrace.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV26CMostMicrophoneFunction113=0x0997690c _ZN26CMostMicrophoneFunction113C1Ev=0x09003240 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZN9CHBStringD1Ev=0x08077774 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZTV26CMostMicrophoneFunctionC00=0x09976984 _ZN26CMostMicrophoneFunctionC00C1Ev=0x090034fc _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZTV26CMostMicrophoneFunctionC21=0x09976a1c _ZN26CMostMicrophoneFunctionC21C1Ev=0x09003794 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZN13CMostLongItemC1EiRK10CMostRange=0x0809cdf4 */
 #include "CMostMicrophoneFunctions.h"
 

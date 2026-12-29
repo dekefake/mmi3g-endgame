@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CGTileIndicesC1Ev=0x08099b5c _ZN13CGTileIndicesD1Ev=0x080728e0 _ZN12CGTilePlacesC1Ev=0x08d12aa8 _ZN12CGTilePlacesD1Ev=0x08d12e04 ceilf=0x0804c594 */
 #include "CGTexTileRenderer.h"
 #include "CHBTrace.h"

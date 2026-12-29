@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern const char s_rpDeviationcalculatestart[] __asm__("s_0941adcc");
 extern const char s_riGetrouteinfoStart[] __asm__("s_0941adec");
 extern const char s_riGetrouteinfoResult[] __asm__("s_0941adb0");

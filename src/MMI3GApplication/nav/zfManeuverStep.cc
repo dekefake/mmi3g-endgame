@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZN13SManeuverCopyC1ERK9SManeuver=0x082c56fc _ZN13SManeuverCopyD1Ev=0x082c4844 _ZN12SWayPositionC1Ev=0x082866dc */
 #include "navManeuvers.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CSWStringC1EPKc=0x08609af8 _ZN9CSWStringD1Ev=0x08609ae0 _Znwj=0x0807e738 _ZN14CHBServiceBaseC2Ev=0x08075388 _ZN17CSPSwdlClientStubC2Ev=0x086bf72c _ZN8CSWDLIocC1Ev=0x086afb48 _ZTV8CSWDLIoc=0x095c4058 _ZN14CSWDLIocClientC1ERK9CSWStringii=0x086d5e60 */
 #include "CSWDLIoc.h"
 #include "CASWDownloadCtrlDataContainerCore.h"

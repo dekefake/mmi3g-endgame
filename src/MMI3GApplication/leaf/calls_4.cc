@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R_FUN_08088800[] __asm__("FUN_08088800"); extern char R_s_093d6cd0[] __asm__("s_093d6cd0"); int F5_FUN_08094160(int, int, int, int, int) __asm__("FUN_08094160"); int FUN_08088570(int a, int b) { int t1 = F5_FUN_08094160((int)R_s_093d6cd0, a, (int)R_FUN_08088800, b, 1); return t1; }
 extern char R_FUN_0808a58c[] __asm__("FUN_0808a58c"); extern char R_s_093d6f20[] __asm__("s_093d6f20"); int F5_FUN_08094160(int, int, int, int, int) __asm__("FUN_08094160"); int FUN_08089fec(int a, int b) { int t1 = F5_FUN_08094160((int)R_s_093d6f20, a, (int)R_FUN_0808a58c, b, 1); return t1; }

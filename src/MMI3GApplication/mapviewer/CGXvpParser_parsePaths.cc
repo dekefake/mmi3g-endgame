@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN14CGXvpBitReaderC1EPKvi=0x08d5e29c _ZN14CGXvpBitReaderD1Ev=0x08d5e2b4 _ZN7CHBListI11CGXvpVertexE7reserveEi=0x08d5d3a0 _ZN7CHBListIPvEixEi=0x0805f3e4 */
 #include "CGXvpParser.h"
 

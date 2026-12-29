@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 _ZN15CLwtEntryDetailC2Ei=0x08f1e55c _ZN17CLwtDetailsWriterC1Ev=0x0938ad8c _ZN18CLwtPositionDetailC1Ei=0x0938ab90 _ZTV18CLwtPositionDetail=0x09a1f38c _ZN11CDetailHeadC1Ei=0x0938ab6c _ZN15CLwtTimesDetailC1Ei=0x0938a904 _ZN14CLwtTypeDetailC1Ei=0x0938ab10 _ZN14CLwtFlagDetailC1Ei=0x0938aa50 _ZN17CLwtAddressDetailC1Ei=0x0938aa00 _ZN14CLwtPairDetailC1Ei=0x0938aab0 _ZN14CLwtWaysDetailC1Ei=0x0938ac3c _ZN14CLwtMarkDetailC1Ei=0x0938acac _ZN14CLwtAreaDetailC1Ei=0x0938ad1c _ZN20CLwtIdentifierDetailC1Ei=0x0938a960 _ZN14CLwtNameDetailC1Ei=0x0938a9b0 */
 #pragma interface
 

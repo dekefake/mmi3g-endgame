@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -Iqnx/include -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -Iqnx/include */
 /* asmtree-syms: memset=0x0804b7cc _ZN17CHBPOSIXInterfaceC1EPKcjPK17CHBPOSIXFunctionsP14CHBPOSIXDevice=0x08c76c1c dispatch_create=0x0804c1c0 iofunc_func_init=0x0804c834 iofunc_attr_init=0x08049520 resmgr_attach=0x08049948 resmgr_detach=0x0804c0e0 dispatch_context_alloc=0x0804b318 dispatch_context_free=0x0804bc64 dispatch_destroy=0x0804aca4 dispatch_block=0x0804d2b4 dispatch_handler=0x08048d5c iofunc_time_update=0x08048fe0 */
 #include "CHBPOSIXDevice.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10VB0850e754D2Ev=0x08c603d4 _ZTV9V0850e754=0x09547134 _ZN9V0850e754D0Ev=0x0850e754 _ZN10VB0850e914D2Ev=0x08c603d4 _ZTV9V0850e914=0x09545efc _ZN9V0850e914D0Ev=0x0850e914 _ZN10VB0850ead4D2Ev=0x08c603d4 _ZTV9V0850ead4=0x095468c0 _ZN9V0850ead4D0Ev=0x0850ead4 _ZN10VB0850f79cD2Ev=0x08c603d4 _ZTV9V0850f79c=0x09546074 _ZN9V0850f79cD0Ev=0x0850f79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN2PLD1Ev=0x0805f374 _ZdlPv=0x0807e414 */
 struct O {
     virtual ~O();

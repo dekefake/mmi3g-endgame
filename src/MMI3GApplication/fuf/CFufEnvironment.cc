@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN11CFeatureRefC1EP12CFeatureNode=0x08e5ac24 _ZN8CTypeMapC1Ev=0x08e72488 _ZN12CNodeMarkSetC1Ei=0x08e722cc _ZN8CTopTypeC1Ev=0x08e743b0 _ZN11CBottomTypeC1Ev=0x08e746a0 _ZN8CAnyTypeC1Ev=0x08e7575c _ZN9CNoneTypeC1Ev=0x08e74fac _ZN10CNamedTypeC1EPK9CHBString=0x08e74bc0 _ZN15CFufEnvironmentC1Ev=0x08e724dc _ZN11CFeatureRefD1Ev=0x08e5a73c _ZN8CTypeMapD1Ev=0x08e723a0 _ZN12CNodeMarkSetD1Ev=0x08e72208 _ZN15CFufEnvironmentD1Ev=0x08e723c8 */
 void *operator new(unsigned size) throw();
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN12CUnifiedTypeD1Ev=0x08e5a73c _ZN13CPatternValueD1Ev=0x08e60970 _ZN16SUnifierPositionC1EP16CConstituentNodeS1_=0x08e60884 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CConstituentNode.h"

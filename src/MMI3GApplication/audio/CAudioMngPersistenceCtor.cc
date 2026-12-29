@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fcheck-new -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fcheck-new -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CAudioMngPersistenceC1Ev=0x08369044 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZTV20CAudioMngPersistence=0x09496654 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBObjectC2Ev=0x08075388 _ZN25CAudioPersistencyListenerC2Ev=0x08368a68 _ZN23CAudioPersistencyClientC2ERK9CHBStringP25CAudioPersistencyListener=0x0836b9d0 _ZN25CPersistencySysCtrlClientC1ERK9CHBStringP35CPersistencySysCtrlClientDataMapper=0x08523eb4 _ZN17CPersistenceValueC1Ei=0x08369014 */
 #pragma interface
 #include "CHBString.h"

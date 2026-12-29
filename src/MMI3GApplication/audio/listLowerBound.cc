@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN9F08438f44C1ERKS_=0x08438f34 _ZN9F0843972cC1ERKS_=0x08439654 _ZN9F08439910C1ERKS_=0x0843981c _ZN9F0843fc74C1ERKS_=0x0843fc64 _ZN9F0843fd74C1ERKS_=0x0843fd64 */
 
 struct F08438f44 {

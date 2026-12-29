@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -fno-implicit-templates */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-implicit-templates */
 /* asmtree-syms: _ZN9CHBXimRunIhE4nextEv=0x09242568 _ZN9CHBXimRunIhE4skipEj=0x092425b4 _ZN9CHBXimRunIjE4nextEv=0x092427d0 _ZN9CHBXimRunIjE4skipEj=0x09242818 _ZN9CHBXimRunItE4nextEv=0x09242a34 _ZN9CHBXimRunItE4skipEj=0x09242a88 _ZN17CHBXimColorStreamIhE4readEPjj=0x09242608 _ZN17CHBXimColorStreamIjE4readEPjj=0x0924286c _ZN17CHBXimColorStreamItE4readEPjj=0x09242ae4 _ZN17CHBXimColorStreamIhEC1EPKh=0x09242448 _ZN17CHBXimColorStreamIjEC1EPKj=0x092426b0 _ZN17CHBXimColorStreamItEC1EPKt=0x09242914 _ZN14CHBColorStreamC2Ev=0x09244718 _ZTV17CHBXimColorStreamIhE=0x099f01f8 _ZTV17CHBXimColorStreamIjE=0x099f0210 _ZTV17CHBXimColorStreamItE=0x099f0228 */
 #include "CHBXimStreams.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9S08e27a64C1Ei=0x0807d454 _ZN9S08e27a64D1Ev=0x0807d524 _ZN9S08e27b00C1Ei=0x0807d454 _ZN9S08e27b00D1Ev=0x0807d524 _ZN9S08e27d1cC1Ei=0x0807d454 _ZN9S08e27d1cD1Ev=0x0807d524 _ZN9S08e28a34C1Ei=0x0807d454 _ZN9S08e28a34D1Ev=0x0807d524 _ZN9S08e28ad0C1Ei=0x0807d454 _ZN9S08e28ad0D1Ev=0x0807d524 _ZN9S08e28b6cC1Ei=0x0807d454 _ZN9S08e28b6cD1Ev=0x0807d524 _ZN9S08e28c08C1Ei=0x0807d454 _ZN9S08e28c08D1Ev=0x0807d524 _ZN9S08e2b10cC1Ei=0x0807d454 _ZN9S08e2b10cD1Ev=0x0807d524 _ZN9S08e2bfc4C1Ei=0x0807d454 _ZN9S08e2bfc4D1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 struct S08e27a64 {

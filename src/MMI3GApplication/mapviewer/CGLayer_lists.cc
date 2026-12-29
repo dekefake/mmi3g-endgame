@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _Z10hbListCopyI11TGReferenceI6CGTileEEvPT_PKS3_i=0x0926480c _Z10hbListCopyI18SGContainerElementEvPT_PKS1_i=0x08c87f28 _ZN7CHBListI11TGReferenceI6CGTileEEC1ERKS3_=0x09264cb0 _ZN7CHBListI11TGReferenceI6CGTileEE7squeezeEv=0x092648a4 _ZN7CHBListI11TGReferenceI6CGTileEE7reserveEi=0x09265060 _ZN7CHBListI11TGReferenceI6CGTileEE6resizeEiRKS2_=0x09265118 _ZN7CHBListI11TGReferenceI6CGTileEE6insertEiiPKS2_=0x09265748 _ZN7CHBListI11TGReferenceI6CGTileEE6removeEii=0x092661f0 _ZN7CHBListI18SGContainerElementE7squeezeEv=0x09264fd8 */
 #include "CGCollector.h"
 #include "CGHydraInterface.h"

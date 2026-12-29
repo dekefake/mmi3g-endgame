@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CSWStringC1Ev=0x08609ac0 _ZN9CSWStringC1EPKc=0x08609af8 _ZN9CSWStringD1Ev=0x08609ae0 _ZN14CSWFileRequestC1ERKS_=0x0869b010 _ZN14CSWFileRequestD1Ev=0x086d03bc _ZN14CSWFileRequestC1EiRK9CHBStringii=0x086d0314 _ZN14CSWFileRequestC1Eiiiiii=0x086d0374 _ZTV14CSWFileRequest=0x095c952c */
 #include "CASWDLFSFileAccess.h"
 #include "CHBTrace.h"

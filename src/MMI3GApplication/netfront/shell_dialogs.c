@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 /* asmtree-syms: memcpy=0x08049910 */
 #include "shell.h"
 

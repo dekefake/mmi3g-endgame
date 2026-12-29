@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN14CBlockIteratorC1EPKvj=0x080b625e memset=0x0804b7cc _ZN12CGdbRefTableC1EP22CHeapObjectBasePointerccit=0x08cb5a44 _ZTV12CGdbRefTable=0x0982098c */
 #include "CGdbRefTable.h"
 #include "CBlockIterator.h"

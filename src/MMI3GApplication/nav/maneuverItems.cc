@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN15IManeuverScreenC2Ev=0x082bc770 _ZN16CManeuverWidgetsC1Ev=0x082bcf94 _ZN14CPackedSymbolsC1Ev=0x082bc2c8 _ZN13SPackedSymbolC1Ev=0x082bc1c0 _ZN13CSpeechTargetC1Ev=0x0828a594 _ZN14CSpeechMessageC1Ev=0x082ba998 _ZN14CManeuverLanesC1Ev=0x082a4eb4 _ZTV15CManeuverScreen=0x09466a90 _ZN15CManeuverScreenC1Ev=0x082bcfd0 */
 #pragma interface
 #include "rgTrace.h"

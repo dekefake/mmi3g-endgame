@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CGSegmentIdD1Ev=0x081b0388 _ZN16CGNavDevWaypointC1Ev=0x08339326 _ZN17CGNavDevSegmentIdC1Ev=0x083397bc _ZN18CGNavDevTrackpointC1Ev=0x08e310a8 _ZN18CGNavDevTrackpointD1Ev=0x08e310dc _ZN22CGNavDevTrackpointModeC1Eiiii=0x08335ba0 _ZN26CGNavDevDistanceToBaselineC1Ev=0x0833922a _ZN26CGNavDevDistanceToBaselineD1Ev=0x08339242 _ZN27CGNavDevDirectionToWaypointC1Ev=0x08339182 _ZN27CGNavDevDirectionToWaypointD1Ev=0x08339198 _ZN30CGNavDevTrailMemoryUtilizationC1Ev=0x083393e4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGNavDevCtrl.h"
 #include "CGNavDevWPSM.h"

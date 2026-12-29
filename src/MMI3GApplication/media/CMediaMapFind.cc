@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 struct V { V &operator=(const V &o) __asm__("FUN_08327cc4"); int m; };
 struct E { int m_key; V m_value; };
 struct L { int indexOf(const int &key) __asm__("FUN_087cb658"); E &operator[](int i) __asm__("FUN_087cb4b0"); };

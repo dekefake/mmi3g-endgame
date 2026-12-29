@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Z16hbListLowerBoundIj13CValueCompareIjEEiPKT_iRS3_T0_=0x0935ccc4 _Z16hbListLowerBoundI16CGSurfaceTexture11CKeyCompareIS0_EEiPKT_iRS4_T0_=0x0936063c _Z16hbListLowerBoundI22CGCityModelVertexRange11CKeyCompareIS0_EEiPKT_iRS4_T0_=0x09364c74 _Z16hbListLowerBoundI16CGCityModelLevel11CKeyCompareIS0_EEiPKT_iRS4_T0_=0x09365c94 _Z16hbListLowerBoundI13CGBufferEntry11CKeyCompareIS0_EEiPKT_iRS4_T0_=0x093c4144 _Z16hbListLowerBoundI15CGMapStyleEntry11CKeyCompareIS0_EEiPKT_iRS4_T0_=0x092747ac */
 #include "CHBSortedList.h"
 

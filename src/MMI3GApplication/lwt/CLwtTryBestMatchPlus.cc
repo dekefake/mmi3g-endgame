@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN20CLwtTryBestMatchPlusC1Ev=0x08f10130 _ZN20CLwtTryBestMatchPlusD1Ev=0x08f101d0 _ZN20CLwtTryBestMatchPlusD0Ev=0x08f10260 _ZTV20CLwtTryBestMatchPlus=0x0991eccc _ZN11CLwtJobBaseC2Ev=0x08f0d8fc _ZN11CLwtJobBaseD2Ev=0x08f0d940 _ZN25CLwtBestMatchInstancePoolC1Ev=0x08f13fec _ZN25CLwtBestMatchInstancePoolD1Ev=0x08f100e8 _ZN14SLwtNameResultC1Ev=0x08301d88 _ZN17CAbbreviationListC1EPv=0x09384128 _ZN17CAbbreviationListD1Ev=0x09384228 _ZN14CInputExpanderC1Ev=0x093850a8 _ZN14CInputExpanderD1Ev=0x093850e4 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CLwtTryBestMatchPlus.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHRIGroupNodeC2Ev=0x08214ba4 _ZN13CHRIGroupNodeD2Ev=0x08214bd0 _ZTV17CHRIDirectoryNode=0x0941f8d0 _ZN8CHRITripC1Ev=0x0821356c _ZN15CHRINodeSpecialC1Ev=0x08216af0 _ZN15CHRINodeSpecialD1Ev=0x081fd36c _ZN12CHRITrailSetC1Ev=0x08216828 _ZN12CHRITrailSetD1Ev=0x08215e90 _ZN15CHRIPendingNodeC1Ev=0x082143e0 _ZN15CHRIPendingNodeD1Ev=0x08214404 _ZN17CHRIGuidedTourSetC1Ev=0x08214d80 _ZN17CHRIGuidedTourSetD1Ev=0x08214e44 _ZN16CHRIChangeStatusC1Ev=0x08218f4c _ZdlPv=0x0807e414 _ZN17CHRIDirectoryNodeC1Ev=0x08217e80 _ZN17CHRIDirectoryNodeD0Ev=0x08218eb0 */
 #include "CHRINode.h"
 #include "navTrace.h"

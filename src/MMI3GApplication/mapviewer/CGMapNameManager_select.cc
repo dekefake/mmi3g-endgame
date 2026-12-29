@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN20CGMapObjectSelectionC1Ev=0x08d32a78 _ZN20CGMapObjectSelectionC1ERKS_=0x08d328bc _ZN16CGMapNameHitListD1Ev=0x081117ac _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 _ZN7CHBListIP9CGMapNameEixEi=0x0805f3e4 */
 #define MAPNAME_FILE "s_099fe8b0"
 #include "CGMapNameHit.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV8CGGRTile=0x09a06b5c _ZN8CGGRTileD1Ev=0x092cf6bc _ZN8CGGRTileD0Ev=0x092cf51c _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _ZN12CGGRTileDataD1Ev=0x0925a654 _ZN13CGGRStripListD1Ev=0x092f314c */
 #include "CGGRTile.h"
 #include "CHBString.h"

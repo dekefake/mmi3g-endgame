@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN15CGGRPointBufferI10CGGRPointFE7reserveEi=0x0932d310 __fpscr_values=0x09a61230 */
 extern const char backendFile[] __asm__("s_09a0f294");
 #define POINTBUFFER_FILE backendFile

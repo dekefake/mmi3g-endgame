@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: open=0x0804cc5c close=0x0804d12c read=0x0804af98 write=0x0804a72c mkdir=0x0804d110 __get_errno_ptr=0x0804acc0 */
 enum { NameSize = 256, StoreFailed = -2, CreateFlags = 0x302, CreateMode = 0x180 };
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rtti -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rtti -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZN19CTmcLocationVisitorC1Ev=0x0825dd44 */
 #pragma interface
 #include "CTmcLocationDecoder.h"

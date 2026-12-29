@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CBrowserPictureC1ERK9CHBString=0x08f8d004 _ZN15CBrowserPictureD1Ev=0x08f8d2ec _ZN17CBrowserScrollbarC2Ev=0x08f8d490 _ZN17CBrowserScrollbarD2Ev=0x08f8d4a8 _ZN23CBrowserScrollbarConfigC1ERKS_=0x08f66b20 _ZN23CBrowserScrollbarConfigD1Ev=0x08f66b5c _ZN24CHBBrowserVScrollbarAudiC1EP13CHBEZPlusWaveiiRK23CBrowserScrollbarConfig=0x083c7d24 _ZN24CHBBrowserVScrollbarAudiD0Ev=0x083c7b24 _ZN24CHBBrowserVScrollbarAudiD1Ev=0x083c7a80 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV24CHBBrowserVScrollbarAudi=0x094f5088 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 _Znaj=0x0807e760 _ZN24CHBBrowserVScrollbarAudi6updateEiiiii=0x083c8180 __sdivsi3_i4=0x08048e3c */
 #include "CHBBrowserVScrollbarAudi.h"
 

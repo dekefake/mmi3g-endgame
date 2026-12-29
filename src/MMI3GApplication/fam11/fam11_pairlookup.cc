@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9R0865f2b8C1ERKiS1_=0x8121294 _ZN9R0865f2b8D1Ev=0x81135f0 _ZN9R0865fdb0C1ERKiS1_=0x865bdf4 _ZN9R0865fdb0D1Ev=0x865be0a _ZN9R086610c8C1ERKiS1_=0x865bdac _ZN9R086610c8D1Ev=0x865bdc2 */
 struct R0865f2b8 {
     char m[8];

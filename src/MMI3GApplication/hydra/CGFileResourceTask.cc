@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN6CGTaskC2Ev=0x080b3c50 _ZN6CGTaskD2Ev=0x080b3c60 _ZN18CGFileResourceTaskC1EP14CGFileResourcei=0x080b5180 _ZN18CGFileResourceTaskD1Ev=0x080b51b0 _ZN18CGFileResourceTaskD0Ev=0x080b51cc _ZTV18CGFileResourceTask=0x093de3d0 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CGFileResourceTask.h"
 #include "CGFileResource.h"

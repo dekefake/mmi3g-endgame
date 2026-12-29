@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14CNavCoordinateC1Ev=0x0820827c _ZN13CBlockMessageC1Eiiii=0x08ed6608 */
 #include "../navcore/kdv/CBlockMessage.h"
 #include "CHRINode.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strncmp=0x0804b0cc strncpy=0x0804b1ac _ZN13CHRISegmentIdC1Eisiicii=0x08213d9a _ZN13CHRISegmentIdC2Eisiicii=0x08213d6c */
 #include "CHRISegmentId.h"
 

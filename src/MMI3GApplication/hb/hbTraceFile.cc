@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 open=0x0804cc5c write=0x0804a72c close=0x0804d12c sprintf=0x0804bf58 strlen=0x0804cc08 strcpy=0x08048cd0 strcat=0x0804a8ec printf=0x08048fc4 ThreadCtl=0x0804bfe4 __tls=0x0804a908 */
 #include "CHBString.h"
 

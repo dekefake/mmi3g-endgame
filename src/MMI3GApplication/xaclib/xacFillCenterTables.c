@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fstrict-aliasing -fno-optimize-sibling-calls -fno-cse-follow-jumps -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-cse-follow-jumps -fno-cse-skip-blocks -fno-rerun-cse-after-loop */
 
 #include "xacEndian.h"
 #include "xacNameTables.h"

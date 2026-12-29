@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf -Isrc/MMI3GApplication/bt */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf -Isrc/MMI3GApplication/bt */
 /* asmtree-syms: _ZN12CCallListFSMC1EP19CCallListFSMContext=0x0921aeb8 _ZN15CHBEventHandlerC2Ev=0x0808581c _ZN20CCallListFSMTriggersC2Ev=0x0921ad08 _ZN8CHBTimerC1EP15CHBEventHandler=0x08094968 _ZN13CReleaseCauseC1Ev=0x0921a7dc _ZTV12CCallListFSM=0x099e44a4 */
 #include "CCallListFSM.h"
 

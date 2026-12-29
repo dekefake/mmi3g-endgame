@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBDateC1Ev=0x08c7cc34 _ZN7CHBDateC1Ethh=0x08c7c680 _ZN7CHBTimeC1Ehhhj=0x08c7c69a _ZN14CHBDateAndTimeC1Ey=0x08c7c59c __udivdi3_i4=0x0804c428 */
 #include "CHBTrace.h"
 #include "CHBDateAndTime.h"

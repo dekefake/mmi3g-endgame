@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV21CGMapAxisParallelRect=0x09833974 _ZTV16CGMapRotatedRect=0x098339bc _ZN13CGMapRectBaseC2Ev=0x08d36008 _ZN13CGMapRectBaseD2Ev=0x08d36020 _ZN21CGMapAxisParallelRectC1Ev=0x08d36ed8 _ZN16CGMapRotatedRectC1ERK21CGMapAxisParallelRect=0x08d38188 */
 #pragma interface
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN16CFeatureSequenceC1Ev=0x08e5c2f8 _ZN16CFeatureSequenceD1Ev=0x08e5cb9c _ZN15CFeaturePointerC1ERK16CFeatureSequence=0x08e5c164 _ZN15CFeaturePointerD1Ev=0x08e5c180 */
 #include "CPatternType.h"
 

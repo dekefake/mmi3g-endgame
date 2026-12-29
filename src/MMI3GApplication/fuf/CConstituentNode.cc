@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN10CFufObjectC2Ev=0x08084be0 _ZN10CFufObjectD2Ev=0x08084bf8 _ZTV16CConstituentNode=0x0986d908 _ZN16CConstituentNodeC2EPS_S0_iiP15CFufEnvironment=0x08e62300 _ZN16CConstituentNodeD0Ev=0x08e623fc _ZN17CConstituentLevelC1ERKiS1_=0x08121294 _ZN17CConstituentLevelD1Ev=0x081135f0 _ZN7CHBListIP16CConstituentNodeEC1Ev=0x08e62178 _ZN7CHBListIP16CConstituentNodeED1Ev=0x08e62270 _ZN7CHBListIP16CConstituentNodeEixEi=0x08e61428 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CConstituentNode.h"

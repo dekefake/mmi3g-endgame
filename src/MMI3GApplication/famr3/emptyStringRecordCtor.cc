@@ -32,5 +32,5 @@ struct T {
 T::T()
 {
 }
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN1AC1Ev=0x080642b0 _ZN2BtC1Ev=0x08099b5c _ZN1CC1Ev=0x08073e7c _ZTV1T=0x09985d10 _ZN1TC2Ev=0x085ad8d8 _ZN1TC1Ev=0x085bc214 */

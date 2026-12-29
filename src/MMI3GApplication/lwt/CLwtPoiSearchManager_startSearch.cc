@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/lwt */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/lwt */
 /* asmtree-syms: memcpy=0x08049910 _ZN18CLwtPoiGeoSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f27ee8 _ZN18CLwtPoiGeoSearcherD1Ev=0x08f27f44 _ZN19CLwtPoiAreaSearcherC1EPvP16CISLitSearchPoolP15CLwtPoiDatabase=0x08f281a8 _ZN19CLwtPoiAreaSearcherD1Ev=0x08f281e8 */
 #pragma interface
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZN15CCdmTraceValuesC1Ev=0x08e94b40 _ZN14CCdmTraceEntryC2Ei=0x08e94ad8 _ZN15CCdmTraceRecordC1EPKc=0x08e94d20 _ZTV15CCdmTraceRecord=0x09924668 _ZN15CTmcTraceStreamC1EPvPcj=0x08269228 _ZN12CCdmTraceEndC1Eiii=0x08f3431c _ZN12CCdmTraceEndD1Ev=0x08e94c34 */
 #pragma interface
 #include "cdmTraceRecord.h"

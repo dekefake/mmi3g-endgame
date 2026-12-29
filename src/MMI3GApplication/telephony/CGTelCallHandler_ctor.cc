@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CGTelCallHandler=0x09508f88 _ZN20CNameResolveReceiverC2Ev=0x08472ee0 _ZN14CTelCallStatesC1Ei=0x0840ee74 _ZN20CTelMultipartyStatesC1Ei=0x0840eea4 _ZN14CTelStringListC1Ei=0x0806c468 _ZN16CTelDurationListC1Ei=0x08069378 _ZN17CTelResolveStatesC1Ei=0x0840eed4 _ZN16CTelCallInfoListC1Ei=0x08f7e2c8 _ZN12CTelByteListC1Ev=0x08085636 _ZN12CTelByteListC1Ei=0x081b5dbc _ZN9CHBStringC1EPKc=0x08078040 _ZN12CTelCallInfoC1Ev=0x08f7de78 _ZN12CTelCallInfoD1Ev=0x08f7dea8 _ZN16CGTelCallHandlerC1EP22CTelephoneFblockAccessP20CTelephonyStubAccess=0x08412d04 */
 #include "CGTelCallHandler.h"
 

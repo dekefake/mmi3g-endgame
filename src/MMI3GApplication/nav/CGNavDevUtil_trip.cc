@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CNavGeoPosC1Ev=0x08340410 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN12CNavTripItemC1Ev=0x08e394b8 _ZN12CNavTripItemD1Ev=0x08e393e8 _ZN16CNavTripItemDataC1ERKS_=0x08e3ef74 _ZN16CNavTripItemDataC1Ev=0x08e3ecec _ZN16CNavTripItemDataD1Ev=0x08e3ed6c _ZN17CNavTripSegmentIdC1ERK9CHBString=0x081b0558 _ZN17CNavTripSegmentIdC1Ev=0x081b030c _ZN17CNavTripSegmentIdD1Ev=0x081b0388 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGNavDevRequests.h"
 

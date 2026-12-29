@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: .rodata=0x099fb1b8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c sprintf=0x0804bf58 memset=0x0804b7cc __fpscr_values=0x09a61230 _ZN14CGMapStylePath3setEPKcj=0x08d1c220 _ZN14CGMapStylePath7setHashEij=0x08d1c288 _ZN9CHBStringC1Ej=0x08079034 _ZN9CHBStringD1Ev=0x08077774 _ZN18SGModelStreamColorC1Ei=0x08cf939e _ZNK20CGMapStyleProperties4dataERK14CGMapStylePathPPKjPj=0x08d1db96 _ZNK20CGMapStyleProperties10colorValueERK14CGMapStylePathP15CGMapStyleColor=0x08d1dbd0 _ZNK20CGMapStyleProperties5wordsERK14CGMapStylePathPPKj=0x08d1cb7e */
 #define CHBSTRING_CAPACITY_CTOR
 #include "CGMapStyleHandler.h"

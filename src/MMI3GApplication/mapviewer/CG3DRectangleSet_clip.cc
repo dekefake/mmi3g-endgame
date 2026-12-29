@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN7CHBListI13CG3DRectangleEixEi=0x08d0b970 _ZN7CHBListI13CG3DRectangleE6removeEii=0x08d0badc _ZN16CG3DRectangleSet3addERK13CG3DRectangle=0x08d0cb90 */
 #include "CG3DRectangleSet.h"
 

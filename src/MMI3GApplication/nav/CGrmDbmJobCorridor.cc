@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN16CFindTripSegmentC1Eiii=0x0821289c _ZN16CFindTripSegmentD1Ev=0x082128e0 _ZN17CAssignWayToRouteC1Eiiii=0x082129a4 _ZN17CAssignWayToRouteD1Ev=0x082129ec atomic_clr_value=0x08049e6c atomic_set_value=0x0804b36c */
 #pragma interface
 #include "CGrmDbmJob.h"

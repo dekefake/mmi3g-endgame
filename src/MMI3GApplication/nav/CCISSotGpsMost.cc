@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12SNavPositionC1Ev=0x08f3e364 _ZN14SotMessageBaseC2Ev=0x08f37284 _ZN20CPositionReliabilityC1EPKi=0x08f3b9be _ZN14CCISSotGpsMostC1Ev=0x08f3ba0c _ZN8SotTimerC1Ev=0x08f3ab7c _ZTV14CCISSotGpsMost=0x099256f8 memset=0x0804b7cc __fpscr_values=0x09a61230 */
 #include "SotTrace.h"
 #include "CCISSotGpsMost.h"

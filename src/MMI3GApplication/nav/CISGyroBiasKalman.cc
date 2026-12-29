@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN17CISGyroBiasKalmanC1Ev=0x0937a514 _ZN7CKalmanILi5EEC2Ev=0x0937a44c _ZTV17CISGyroBiasKalman=0x09a1b61c _ZN7CKalmanILi5EE7predictEi=0x0937b084 _ZN7CKalmanILi5EE7correctEiff=0x0937ab24 absolute=0x08049f68 _ZThn464_N17CISGyroBiasKalman4loadER17CSensorDataReader=0x0937a844 */
 #include "CISGyroBiasKalman.h"
 #include "CSensorPhalanx.h"

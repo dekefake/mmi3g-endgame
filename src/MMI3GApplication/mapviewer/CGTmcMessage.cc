@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CGTmcEventListC1Ei=0x0806b5d4 _ZN12CGTmcMessageC1ERK11CGTmcTileIdPKtiii=0x09349b4c _ZN16CGTmcMessageHeadC1Ev=0x09349948 _ZN15CGTmcMessageKeyC1Ev=0x0934c668 */
 #include "CGTmcMessage.h"
 

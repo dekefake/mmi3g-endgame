@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN20ILwtSDSDataCollectorC2Ev=0x08f2070c _ZTV28CLwtSDSDataCollectorStrTiles=0x09921a64 _ZN28CLwtSDSDataCollectorStrTilesC1ERK12SLwtPositionPKcii=0x08f20be0 _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN19CLwtSDSOptionStringC1EPKccci=0x08f204fc _ZN19CLwtSDSOptionStringD1Ev=0x08f2056c __movstrSI12_i4=0x0804d180 __sdivsi3_i4=0x08048e3c memset=0x0804b7cc strlen=0x0804cc08 */
 #include "CLwtSDSDataCollectorStrTiles.h"
 #include "CLwtSDSOptionString.h"

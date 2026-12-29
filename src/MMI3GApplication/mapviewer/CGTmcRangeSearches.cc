@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CGTmcRowRangeC1ERKS_=0x0923b4b4 _ZN13CGTmcRowRangeD1Ev=0x0808b128 _Z16hbListLowerBoundI13CGTmcRowRangei19CGCompareTmcRowKeysEiPKT_iRKT0_T1_=0x093497ac _Z16hbListUpperBoundI13CGTmcRowRangei19CGCompareTmcRowKeysEiPKT_iRKT0_T1_=0x0934983c _Z16hbListUpperBoundI16CGTmcMessageItem20CGCompareTmcMessagesEiPKT_iRS3_T0_=0x0934d9c4 */
 #include "CHBSortedList.h"
 

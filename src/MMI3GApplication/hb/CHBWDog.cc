@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZN7CHBWDogC1EP10CHBChanneliP23CHBThreadWatchdogClientij=0x08096354 sigemptyset=0x08049184 sigaddset=0x0804a208 sigaction=0x0804b580 pthread_kill=0x0804aef0 SignalProcmask_r=0x0804c8f8 pthread_getschedparam=0x0804a4fc pthread_setschedparam=0x0804aba8 */
 #include "CHBThread.h"
 

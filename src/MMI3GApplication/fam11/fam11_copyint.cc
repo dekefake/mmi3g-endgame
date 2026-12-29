@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9A0861da08C1ERKS_=0x8078b38 _ZN9S0861da08C2ERK9A0861da08RKi=0x0861da08 _ZN9A0861da48C1ERKS_=0x8078b38 _ZN9S0861da48C2ERK9A0861da48RKi=0x0861da48 _ZN9A0864cff4C1ERKS_=0x8609b84 _ZN9S0864cff4C2ERK9A0864cff4RKi=0x0864cff4 */
 struct A0861da08 {
     char m[4];

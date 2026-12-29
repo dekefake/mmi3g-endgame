@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN15SotAcdListEntryC1Ev=0x08f3cfd8 _ZN7AcdTrip5startEP13SotNavigation=0x08f3d214 _ZN7AcdTrip7publishEv=0x08f3da24 */
 #include "SotNavigation.h"
 

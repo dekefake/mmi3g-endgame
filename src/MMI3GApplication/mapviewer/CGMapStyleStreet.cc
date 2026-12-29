@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CGMapStyleStreetC1EP17CGMapPointContextPKcii=0x092698f4 _ZN10CGMapStyleC2EP17CGMapPointContext=0x0926b9c8 _ZN16CGMapStyleStreet14acquireTextureEP17SGMapPointDrawing=0x0926a390 _ZN16CGMapStyleStreet14releaseTextureEP17SGMapPointDrawing=0x0926a2cc _ZN16CGMapStyleStreet8nameSizeEPKiR14SGMapStyleSizePii=0x0926a96c _ZTV16CGMapStyleStreet=0x099fadfc _ZN15CGMapStyleImageD1Ev=0x08c74f10 _ZN26CGMapStyleImageInitializerC1EP17CGMapPointContextR17CGMapStyleTextureRK14SGMapStyleSize=0x09270a44 _ZN17CGMapStyleTextureC1Ei=0x092afae4 */
 #include "CGMapStyleStreet.h"
 

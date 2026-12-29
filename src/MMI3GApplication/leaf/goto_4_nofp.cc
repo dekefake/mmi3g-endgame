@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop */
 extern "C" {
 int FUN_08c90594(int r4, int r5) { int r0, r1, r2, t; r4 += 36; r0 = 0; r2 = 1; L8c9059a:; r1 = *(signed char *)(r4); r4 += 1; r1 = (unsigned char)r1; t = r1 == r5; if (t) goto L8c905aa; r0 += 1; t = r0 > r2; if (!t) goto L8c9059a; r0 = -1; L8c905aa:;  return r0; }
 extern char R_FUN_08ca8340[] __asm__("FUN_08ca8340"); void C5v_FUN_08ca8340(int, int, int, int, int) __asm__("FUN_08ca8340"); void FUN_08ca8360(int r4, int r5, int r6, int r7) { int r0, r1, t, o0; r1 = 0; o0 = r1; r1 = (int)R_FUN_08ca8340; r7 = 0; C5v_FUN_08ca8340(r4, r5, r6, r7, o0);  return; }

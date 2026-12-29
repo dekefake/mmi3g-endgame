@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN2T1C1Ev=0x0922be68 _ZN2T1D1Ev=0x0922bec0 _ZN2T2C1Ev=0x0922c250 _ZN2T2D1Ev=0x0922c2a8 _ZN2T3C1Ev=0x0922b688 _ZN2T3D1Ev=0x0922b6e0 _ZN2T4C1Ev=0x0922b9ac _ZN2T4D1Ev=0x0922ba04 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 */
 class T1 {
 public:

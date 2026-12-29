@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN13CISLitColumnsC1Ev=0x08ccdc4c _ZN14SLwtNameResultC1Ev=0x08301d88 _ZN14CLwtSpellCharsC1Ev=0x08f1a1dc _ZN14CLwtSpellCharsD1Ev=0x08f1a208 _ZN13CLwtTextQueryC1EPKciPv=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c memset=0x0804b7cc memcpy=0x08049910 */
 #include "CLwtCountryDetails.h"
 #include "CLwtNameList.h"

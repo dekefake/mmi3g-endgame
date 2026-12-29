@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CPIPodSortBCmpC1ERKS_=0x087bd320 _ZN14CPIPodSortCCmpC1ERKS_=0x087bf24c _ZN12CPIPodInner3C1Ev=0x087b8a6c _ZN9CHBStringD1Ev=0x08077774 _ZN11CPIPodPair3C1ERKxRK12CPIPodInner3=0x087ba804 _ZN11CPIPodPair3D1Ev=0x087ba7c0 _ZN9CPIPodKeyC1ERKiRK9CPIPodBuf=0x087bce14 _ZN9CPIPodKeyD1Ev=0x087bce34 _ZN7CHBListI9CPIPodKeyED2Ev=0x087bce44 _ZN7CHBListI9CPIPodKeyE6removeEii=0x087bf364 _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 */
 #include "CHBList.h"
 #include "CHBString.h"

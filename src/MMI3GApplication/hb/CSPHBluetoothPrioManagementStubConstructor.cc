@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN31CSPHBluetoothPrioManagementStubC1Ev=0x0913b360 _ZTV31CSPHBluetoothPrioManagementStub=0x099d3008 _ZN14SBTPrioDevicesC1Ev=0x0913b1a4 */
 #include "CHBString.h"
 

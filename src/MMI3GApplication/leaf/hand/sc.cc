@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -fdelayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -fdelayed-branch -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R_d_093d4abc[] __asm__("d_093d4abc"); void V4_FUN_08073828(int, int, int, int) __asm__("FUN_08073828"); struct S0806fb50_a { int f0; char p4[36]; int f40; int f44; int f48; int f52; }; void FUN_0806fb50(S0806fb50_a *a, int b, int c, int d, int s0) { V4_FUN_08073828((int)a, b, (b + 8), d); a->f44 = c; a->f0 = (int)R_d_093d4abc; a->f48 = d; a->f40 = s0; a->f52 = 0; asm volatile("" :: "r"(c)); }
 void V4_FUN_08153ee0(int, int, int, int) __asm__("FUN_08153ee0"); struct S0815cf9c_a { char p0[268]; int f268; }; int FUN_0815cf9c(S0815cf9c_a *a, int b, int c, int d) { V4_FUN_08153ee0((int)a, b, c, d); a->f268 = b; asm volatile("" :: "r"(a)); return 268; }

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _Znwj=0x0807e738 Delete_InputStream=0x080496fc DeleteT2K=0x0804a2e8 FF_Delete_sfntClass=0x0804c524 tsi_DeleteMemhandler=0x08049504 FF_CM_Flush=0x08049aec _LSin=0x0804c32c tsi_NewMemhandler=0x0804c690 New_InputStream3=0x0804af44 FF_FontTypeFromStream=0x0804a010 FF_New_sfntClass=0x08048c98 NewT2K=0x0804b0b0 T2K_SetNameString=0x0804a924 T2K_NewTransformation=0x0804b8c8 tsi_SHAPET_BOLD_GLYPH=0x0804b2e0 tsi_SHAPET_BOLD_METRICS=0x0804cfdc memset=0x0804b7cc */
 #include "CHBFontFusionProvider.h"
 

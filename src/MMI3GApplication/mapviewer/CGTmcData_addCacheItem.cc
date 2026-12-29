@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CGTmcEventEntryC1ERKjRKP14CGTmcEventItem=0x0934a578 _ZN15CGTmcEventEntryD1Ev=0x0934a58e _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN16CGTmcStreetTableC1Ev=0x0931bf28 _ZN16CGTmcStreetTableD1Ev=0x0931beb8 _ZN14CGTmcStreetMapC1Ev=0x0934d6d4 _ZN14CGTmcStreetMapD1Ev=0x0934c410 _ZN14CGTmcTextEntryC1ERK12CGTmcTileUseRK14CGTmcStreetMap=0x0934e8b4 _ZN14CGTmcTextEntryD1Ev=0x0934c428 _ZN16CGTmcStreetEntryC1ERKjRKP12CGTmcStreets=0x09349f86 _ZN16CGTmcStreetEntryD1Ev=0x09349f9c */
 #include "CGTmcData.h"
 #include "CHBTrace.h"

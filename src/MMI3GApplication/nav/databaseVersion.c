@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 int readDatabaseKind(int database, int *kind) __asm__("FUN_08279f2c");
 int readDatabaseText(int database, char *text) __asm__("FUN_08279de8");
 int parseDatabaseText(const char *text, int *result) __asm__("FUN_08e7e2c4");

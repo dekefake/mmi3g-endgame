@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
 extern "C" {
 extern char R_d_093cb038[] __asm__("d_093cb038"); void V4_FUN_0804d544(int, int, int, int) __asm__("FUN_0804d544"); void FUN_0804d590(int a, int b, int c, int d) { *(int *)a = (int)R_d_093cb038; V4_FUN_0804d544(a, b, c, d); }
 extern char R_d_093cb0b8[] __asm__("d_093cb0b8"); void V4_FUN_0807105c(int, int, int, int) __asm__("FUN_0807105c"); void FUN_0804d660(int a, int b, int c, int d) { *(int *)a = (int)R_d_093cb0b8; V4_FUN_0807105c(a, b, c, d); }

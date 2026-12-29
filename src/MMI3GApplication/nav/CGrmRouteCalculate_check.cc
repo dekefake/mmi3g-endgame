@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN16CFindTripSegmentC1Eiii=0x0821289c _ZN16CFindTripSegmentD1Ev=0x082128e0 _ZN25CAssignRouteToTripSegmentC1EP18CRouteCalculateJobi=0x08212acc _ZN25CAssignRouteToTripSegmentD1Ev=0x08212b08 _ZN10CStartInfoC1Eii=0x08ed65d0 */
 #pragma interface
 #include "CGrmWayNumberPool.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CIOCPresCtrlVersionC2Ev=0x08075388 _ZN13CLogDevClientC2Ev=0x080b44a4 _ZN23CIOCPresCtrlHWVersionMUC1EP19CSPHPersistenceStub=0x0891d4e8 _ZTV23CIOCPresCtrlHWVersionMU=0x096cc6fc */
 #include "CIOCPresCtrlVersions.h"
 

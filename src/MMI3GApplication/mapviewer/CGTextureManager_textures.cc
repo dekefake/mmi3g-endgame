@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CGTextureCornersC1ERK13SGTextureArea=0x092afc00 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13SGTextureAreaC1ERK17SGTexturePositionRK13SGTextureSize=0x080bc2a0 _ZN11CHBMapEntryIi13SGTexturePageEaSERKS1_=0x092b1d28 stderr=0x09a61720 fprintf=0x0804a7f0 __tls=0x0804a908 SyncMutexLock_r=0x0804aeb8 SyncMutexUnlock_r=0x0804a8d0 _ZN17CGTextureAreaListC1Ev=0x092afd1c _ZN17CGTextureAreaListD1Ev=0x092afbd0 _ZN11CHBMapEntryIi13SGTexturePageEC1ERKiRKS0_=0x092b0224 _ZN11CHBMapEntryIi13SGTexturePageED1Ev=0x092afbe8 _ZNK7CHBListI11CHBMapEntryIi13SGTexturePageEEixEi=0x092afe6c */
 #pragma interface
 #include "CGGMemTracker.h"

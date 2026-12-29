@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN6SPointC1ERKS_=0x082c30bc _ZN8SHeadingC1Ev=0x0828af44 _ZN8SWayTreeC1Ev=0x082951a4 _ZN8SWayTreeD1Ev=0x0829475c */
 extern const char x0947bb54[] __asm__("s_0947bb54");
 extern const char x0947bb18[] __asm__("s_0947bb18");

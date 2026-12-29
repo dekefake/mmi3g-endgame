@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
 /* asmtree-syms: _ZN10CMostTrailC1Ev=0x093a10f4 _ZN10CMostTrailD1Ev=0x093a11a0 __movstrSI12_i4=0x0804d180 memcpy=0x08049910 memset=0x0804b7cc strncpy=0x0804b1ac */
 #pragma interface
 #include "mmiMostTrip.h"

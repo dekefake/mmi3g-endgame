@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CLogDevEventClientC2Ev=0x080b44a4 _ZN19CLogDevTimerManagerC1EP20CLogDevTimerListener=0x0843f8bc _ZTV19CGGeneralLogDevCtrl=0x09519c1c _ZN19CGGeneralLogDevCtrlC1EtP19CDTCPLogDevListeneriji=0x0843e6c4 */
 #include "CGGeneralLogDevCtrl.h"
 

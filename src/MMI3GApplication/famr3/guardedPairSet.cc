@@ -28,5 +28,5 @@ void T::set1(int a, int b, int c)
     m140.set(a, b);
     m15c.set(a, c);
 }
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN5GuardC1Ei=0x086eb0e4 _ZN5GuardD1Ev=0x086eb108 */

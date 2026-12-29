@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __get_errno_ptr=0x0804acc0 close=0x0804d12c devctl=0x0804acdc memcpy=0x08049910 open=0x0804cc5c strerror=0x080491bc strlen=0x0804cc08 write=0x0804a72c ThreadCtl=0x0804bfe4 InterruptAttachEvent=0x0804d1f0 InterruptUnmask=0x080498f4 usleep=0x08049638 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "HBNalSys.h"
 #include "CHBTrace.h"

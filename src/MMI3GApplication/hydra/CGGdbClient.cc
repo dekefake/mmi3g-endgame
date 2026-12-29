@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN16CGdbTileAccessorC1EPKvS1_=0x0924b6b4 _ZN21CGdbRouteTileAccessorC1EPKvS1_S1_S1_=0x0924d734 _ZN17CGdbRouteAccessorC1EPKv=0x0924f074 _Znwj=0x0807e738 _ZN23CGdbTileAccessorFactory6createERK17SGSingleContainerPv=0x09245bd8 _ZN28CGdbRouteTileAccessorFactory6createERK17SGSingleContainerPv=0x09245c24 _ZN24CGdbRouteAccessorFactory6createERK17SGSingleContainerPv=0x09245c7c _ZTV23CGdbTileAccessorFactory=0x099f0c00 _ZTV28CGdbRouteTileAccessorFactory=0x099f0c14 _ZTV24CGdbRouteAccessorFactory=0x099f0c28 */
 #include "CGClientAccessorFactories.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN7CHBListI11CPIPodRef12EixEi=0x08788850 _ZN7CHBListI11CPIPodRef12E6removeEii=0x08788a10 _ZN7CHBListI11CPIPodRef12E6appendERKS0_=0x08788edc */
 #include "CPMediaPlayerPresCtrlDefaultImpl.h"
 

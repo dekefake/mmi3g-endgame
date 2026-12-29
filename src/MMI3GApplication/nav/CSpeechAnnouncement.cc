@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CSpeechAnnouncementC1Ev=0x082f1968 _ZN23CSpeechAnnouncementBaseC2Ev=0x082f1638 _ZTV19CSpeechAnnouncement=0x0947c588 memset=0x0804b7cc strcpy=0x08048cd0 strlen=0x0804cc08 strncpy=0x0804b1ac */
 #include "CSpeechAnnouncement.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __tls=0x0804a908 SyncMutexLock_r=0x0804aeb8 SyncMutexUnlock_r=0x0804a8d0 __fpscr_values=0x09a61230 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN19CGTmcEventPointListC1Ev=0x08d12aa8 _ZN19CGTmcEventPointListD1Ev=0x08d12e04 _ZN13CGTmcLineListC1Ei=0x0933311c _ZN13CGTmcLineListD1Ev=0x09333070 _ZN9CGTmcLineC1Ev=0x09333100 _ZN9CGTmcLineD1Ev=0x09333058 _ZN11CGTmcBoundsC1Ev=0x08d0b728 _ZN16CGDrawObjectListC1Ev=0x092d2da8 _ZN16CGDrawObjectListD1Ev=0x08d33c3c ceilf=0x0804c594 */
 #include "CGTmcRenderer.h"
 #include "CGTmcRoad.h"

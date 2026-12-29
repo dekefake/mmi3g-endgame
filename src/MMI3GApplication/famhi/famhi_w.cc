@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9S08e29c90C1Ei=0x0807d454 _ZN9S08e29c90D1Ev=0x0807d524 _ZN9S08e29dccC1Ei=0x0807d454 _ZN9S08e29dccD1Ev=0x0807d524 _ZN9S08e29f08C1Ei=0x0807d454 _ZN9S08e29f08D1Ev=0x0807d524 _ZN9S08e29f9cC1Ei=0x0807d454 _ZN9S08e29f9cD1Ev=0x0807d524 _ZN9S08e2ac3cC1Ei=0x0807d454 _ZN9S08e2ac3cD1Ev=0x0807d524 _ZN9S08e2d6b8C1Ei=0x0807d454 _ZN9S08e2d6b8D1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 struct S08e29c90 {

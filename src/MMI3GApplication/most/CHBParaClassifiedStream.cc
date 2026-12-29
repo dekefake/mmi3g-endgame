@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1Ei=0x0807dc60 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN23CHBParaClassifiedStream7recoverEv=0x08c7d678 _ZN23CHBParaClassifiedStream13writeToStreamEP9CHBStream=0x08c7d0b8 _ZN23CHBParaClassifiedStream14readFromStreamEP9CHBStreami=0x08c7d564 _ZN23CHBParaClassifiedStream14validateStreamEP9CHBStream=0x08c7d428 _ZN23CHBParaClassifiedStream14setValueStreamEPK16CHBMessageStream=0x08c7d258 */
 #include "CHBParaClassifiedStream.h"
 

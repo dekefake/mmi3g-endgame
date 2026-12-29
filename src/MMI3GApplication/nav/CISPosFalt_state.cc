@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CISPosFaltC1Ev=0x08ee4e08 _ZN16CISPosPHGeometryC1Ev=0x08eec2e4 _ZN16CISPosMatchValueC1Ev=0x08ee3bf8 _ZN16CISPosMatchValueC2Ev=0x08ee3bf8 _ZN23CISPosTunnelPossibilityC1Ev=0x08eeb510 _ZN20CISPosFrcPossibilityC1Ev=0x08ee3c18 _ZN23CISPosOnewayPossibilityC1Ev=0x08ee3c3c _ZN24CISPosParkingPossibilityC1Ev=0x08ee3c60 _ZN28CISPosRestingAreaPossibilityC1Ev=0x08ee3c84 _ZN22CISPosSpeedPossibilityC1Ev=0x08eebfe8 _ZN26CISPosAutoRoutePossibilityC1Ev=0x08ee3ca8 _ZN22CISPosUturnPossibilityC1Ev=0x08ee3ccc _ZN21CISPosRoadPossibilityC1Ev=0x08eec180 memset=0x0804b7cc __fpscr_values=0x09a61230 __movstrSI12_i4=0x0804d180 */
 #include "CISPos.h"
 

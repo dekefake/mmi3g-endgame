@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/gps -Isrc/MMI3GApplication/hb -fcheck-new -fno-builtin-labs */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/gps -Isrc/MMI3GApplication/hb -fno-builtin */
 /* asmtree-syms: memcpy=0x08049910 labs=0x08049574 __sdivsi3_i4=0x08048e3c _ZN15CUbxMonHardwareC1EPKhi=0x08e7911c _ZN15CUbxMonHardwareD1Ev=0x08e7b16c _ZN15CUbxNavPositionC1EPKhi=0x08e789b4 _ZN15CUbxNavPositionD1Ev=0x08e7b28c _ZN15CUbxNavDilutionC1EPKhi=0x08e78b38 _ZN15CUbxNavDilutionD1Ev=0x08e7b364 _ZN15CUbxNavSolutionC1EPKhi=0x08e78c10 _ZN15CUbxNavSolutionD1Ev=0x08e7b410 _ZN11CUbxNavTimeC1EPKhi=0x08e78d04 _ZN11CUbxNavTimeD1Ev=0x08e7b4ac _ZN15CUbxNavVelocityC1EPKhi=0x08e78e30 _ZN15CUbxNavVelocityD1Ev=0x08e7b6fc _ZN17CUbxNavSatellitesC1EPKhi=0x08e78fcc _ZN17CUbxNavSatellitesD1Ev=0x08e7b808 */
 #include "CGpsReceiver.h"
 

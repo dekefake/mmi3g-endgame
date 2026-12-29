@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN14CISLitLocationC1Ev=0x0822c3c6 memcpy=0x08049910 sscanf=0x0804b4d8 __fpscr_values=0x09a61230 _ZN23CLitCharacterStatisticsC1EP22CISLitDatabaseIterator=0x092541d0 */
 #include "CLitCharacterStatistics.h"
 #include "CLwtSpellChars.h"

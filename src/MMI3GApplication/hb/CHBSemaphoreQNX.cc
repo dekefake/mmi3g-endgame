@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memset=0x0804b7cc _ZN12CHBSemaphoreC1ERVijii=0x0807fbd8 _ZN12CHBSemaphoreD1Ev=0x0807fc44 */
 extern "C" void *memset(void *to, int value, unsigned size);
 int semWait(int *semaphore) __asm__("FUN_08049da8");

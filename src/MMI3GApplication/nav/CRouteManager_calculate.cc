@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN20CMemCalcRoutePointerC1EP23CGrmPrepareMemCalcRoute=0x081fd4a0 _ZN20CMemCalcRoutePointerC1ERS_=0x081ffe50 _ZN20CMemCalcRoutePointerD1Ev=0x081fd4b0 _ZN14CNavCoordinateC1Ev=0x0820827c */
 #pragma interface
 #include "CGrmCommunication.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: pthread_mutexattr_init=0x0804c444 pthread_mutexattr_setrecursive=0x0804c4ec pthread_mutexattr_setpshared=0x0804bb30 pthread_mutex_init=0x0804cbb4 pthread_mutex_lock=0x0804c770 pthread_mutex_trylock=0x0804c94c pthread_mutexattr_destroy=0x08049a0c TimerTimeout_r=0x0804b484 */
 struct CHBMutexHandle;
 

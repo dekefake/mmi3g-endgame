@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN22CSPHDiagHMIMethodsStubD2Ev=0x09176aa8 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN13CMethodQueuesD1Ev=0x088c8d58 _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV18CDiagHMIMethodImpl=0x0969f694 _ZN18CDiagHMIMethodImplD1Ev=0x088c8e40 _ZN18CDiagHMIMethodImplD0Ev=0x088c8d7c _ZThn108_N18CDiagHMIMethodImplD1Ev=0x088c8e34 _ZThn108_N18CDiagHMIMethodImplD0Ev=0x088c8d70 */
 #include "CDiagHMIMethodImpl.h"
 

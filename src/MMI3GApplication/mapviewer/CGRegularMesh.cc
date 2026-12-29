@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZN11CGMeshIndexC1ERK14CGMeshPositioni=0x09352406 _ZN16CGMeshIndexCacheC1ERK14CGMeshPositioni=0x09353534 _ZN7CHBListI11CGMeshIndexEC1Ev=0x092fa520 _ZN7CHBListI11CGMeshIndexEixEi=0x092f9658 _ZNK7CHBListI11CGMeshIndexEixEi=0x092fa7c4 _ZN7CHBListI11CGMeshIndexE6resizeEiRKS0_=0x09300868 __sdivsi3_i4=0x08048e3c __fpscr_values=0x09a61230 _ZdaPv=0x0807e79c _ZN11CGMeshIndexC1Ev=0x093523f0 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGRegularMesh.h"

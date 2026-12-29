@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN16CSegmentNameTextC1Ev=0x08e7cad4 _ZTV16CSegmentNameText=0x0986f5cc _ZNK16CSegmentNameTextcvPKcEv=0x08e7ca9c _ZN14CPositionTraceC1EPci=0x08229968 _ZN10CTextTraceC1EPc=0x08ea05ec */
 #include "CGrmMostMsg.h"
 #include "navTrace.h"

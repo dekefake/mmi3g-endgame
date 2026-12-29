@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14CNavCoordinateC1ERKS_=0x08208230 convertCoordinates=0x08e81000 __movstrSI12_i4=0x0804d180 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN14CNavCoordinateC1ERK9SNavPoint=0x08208290 _ZN14CNavPointValueC1Eii=0x08e9d2a8 _ZN13CNavPointPairC1Eii=0x082081d8 */
 #include "CNavCoordinate.h"
 

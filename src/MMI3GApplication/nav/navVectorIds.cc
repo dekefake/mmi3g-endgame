@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 int isVectorValid(int vector) __asm__("FUN_08282790");
 int readTree(int tree, int node, int size, short *count, int *vectors, int *directions) __asm__("FUN_08274558");
 void clearIds(void *list) __asm__("FUN_0828e404");

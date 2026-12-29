@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN19CLwtSDSOptionStringC1EPKccci=0x08f204fc _ZN19CLwtSDSOptionStringD1Ev=0x08f2056c opendir=0x0804ba88 readdir=0x08049f4c closedir=0x0804cee0 fopen=0x0804b778 fclose=0x0804b98c feof=0x08049be8 fgetc=0x0804bf04 fseek=0x0804ab8c memset=0x0804b7cc */
 #include "CLwtSDSFileIO.h"
 #include "CLwtSDSFileHeader.h"

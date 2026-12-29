@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CAdbGetEntryActionC1EP20CAddressbookPresCtrlx=0x08879f24 _ZN21CAdbDeleteEntryActionC1EP20CAddressbookPresCtrlx=0x08879f9c _ZN20CAdbViewWindowActionC1EP20CAddressbookPresCtrlxi=0x0887a1d4 _ZN23CAdbViewWindow2ndActionC1EP20CAddressbookPresCtrlxi=0x0887a200 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 

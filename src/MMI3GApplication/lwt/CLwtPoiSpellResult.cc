@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN17CLwtPoiNameCursorC1EP17CLwtPoiResultList=0x08f25688 _ZN17CLwtPoiNameCursorD1Ev=0x08f256c4 _ZN15CLwtSpellSearchC1Ev=0x0939142c _ZN15CLwtSpellSearchD1Ev=0x0939144e */
 #include "CLwtPoiSpellResult.h"
 #include "CLwtLitAccess.h"

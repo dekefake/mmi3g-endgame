@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV15CGGlobeRenderer=0x09a0925c _ZN15CGGlobeRendererC1EP14CGImageFactoryP8CGAGLQnxPviP12CGSurfaceQnxS6_S6_PK7CHBListIiES6_=0x092e54f8 _ZN19CGGlobeRendererBaseC2EP14CGImageFactoryP8CGAGLQnxPviP12CGSurfaceQnxS6_S6_PK7CHBListIiES6_=0x0931c1c8 _ZN15CGGlobeSurfacesC1Ev=0x092b2fbc _ZN10CGGlobeIdsC1Ev=0x08073e7c _ZN11CScreenRectC1Ev=0x080bbd60 _ZN13CGGlobeCameraC1ERK12SGGlobePointf=0x09334efc _ZN17CGGlobeVertexListC1Ev=0x081231d0 _ZN17SGGlobeHeightAreaC1ERK13SGGlobeVectorRK13SGGlobeExtent=0x092e54c8 _ZN15CGGlobeTileListC1Ev=0x092d2da8 _ZN16SGGlobeRectStateC1Ev=0x0931bb18 _ZN13SGGlobeTargetC1Ev=0x08d0678c _ZN13SGGlobeLayersC1Ev=0x092e478c _ZN13CGGlobeBufferC1Ej=0x093c2cf4 */
 #include "CGGlobeRenderer.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN22CGGRFramebufferBackendC2Ei=0x0933015c _ZN22CGGRFramebufferBackendD2Ev=0x093301bc _ZdlPv=0x0807e414 _ZTV29CGGR2DFramebufferBackendFixed=0x09a0f2b8 _ZN29CGGR2DFramebufferBackendFixed13s_lineDrawersE=0x09a0f370 _ZN29CGGR2DFramebufferBackendFixedC1Ev=0x0932e36c _ZN29CGGR2DFramebufferBackendFixedD1Ev=0x0932e330 _ZN29CGGR2DFramebufferBackendFixedD0Ev=0x0932e2ec __fpscr_values=0x09a61230 */
 extern const char backendFile[] __asm__("s_09a0f390");
 #define POINTBUFFER_FILE backendFile

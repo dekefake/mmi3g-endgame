@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 _ZN15CHBTraceVersionC1ERKS_=0x08084d7e _ZN13CHBStringListC1Ev=0x080642b0 _ZN9CHBTracerC1EP20CHBTraceInfoRegistryP23CHBTraceCommandRegistry=0x0807a324 _Znaj=0x0807e760 _ZdaPv=0x0807e79c __sdivsi3_i4=0x08048e3c strlen=0x0804cc08 strcpy=0x08048cd0 memset=0x0804b7cc sscanf=0x0804b4d8 fprintf=0x0804a7f0 */
 #include "CHBString.h"
 #include "CHBTraceStream.h"

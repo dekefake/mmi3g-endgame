@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-builtin */
 /* asmtree-syms: _Znaj=0x0807e760 _ZN7CHBListI9E09079598EC1Ei=0x09079598 memset=0x0804b7cc */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"

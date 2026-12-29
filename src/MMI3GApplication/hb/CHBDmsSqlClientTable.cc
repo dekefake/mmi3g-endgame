@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBDmsFacadeBaseC2Ev=0x08f6017c _ZN16CHBDmsFacadeBaseD2Ev=0x08f601a0 _ZN20CHBDmsSqlClientViewsC1Ei=0x08f5b8d0 _ZN20CHBDmsSqlClientViewsD1Ev=0x0805f374 _ZN17CHBDmsTableStatesC1Ei=0x08f5ccd8 _ZN17CHBDmsTableStatesD1Ev=0x08f5cc80 _ZTV20CHBDmsSqlClientTable=0x099302e8 _ZN20CHBDmsSqlClientTableC1ERK9CHBString=0x08f5cd48 _ZN20CHBDmsSqlClientTableD1Ev=0x08f5cf98 _ZN20CHBDmsSqlClientTableD0Ev=0x08f5cee4 */
 #include "CHBDmsSqlClientFacadeTypes.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin -fno-loop-optimize */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-loop-optimize */
 /* asmtree-syms: printf=0x08048fc4 pread64=0x0804b040 devctl=0x0804acdc strerror=0x080491bc pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 cache_init=0x093c2a80 __udivdi3_i4=0x0804c428 __udivsi3_i4=0x0804a33c */
 enum { MinBlockSize = 256, MinBlocks = 8, BoundarySize = 0x10000, ReadDirect = 0x8018020f };
 enum { InvalidateInline = 0x40000000, InvalidateSnooped = 0x10000000 };

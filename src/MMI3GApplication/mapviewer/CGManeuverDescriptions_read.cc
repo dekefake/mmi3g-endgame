@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CGArrayReaderC1EPKvj=0x08d2f8f0 _ZN21CGManeuverDescriptionC1Ev=0x08d2fb2c _ZN21CGManeuverDescriptionD1Ev=0x085742ec _ZN17CGManeuverElementC1E18EManeuverEventTypehh=0x0833f9b8 _ZN17CGManeuverElementD1Ev=0x0833fa22 _ZN14CGSignPostTextC1EiRK9CHBString=0x08340b54 sprintf=0x0804bf58 */
 #include "CGArrayReader.h"
 #include "CGManeuverDescription.h"

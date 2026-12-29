@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN19CLocationItemReaderC1EP20SLocationDescriptioni=0x08f2877c _ZN12CLimIteratorD1Ev=0x0820ed16 _ZN10CTextValueC1EPKc=0x08e9d280 _ZN12CNetworkLongC1ERKi=0x08204580 _ZN13CPositionItemC1Ev=0x0820ec38 _ZN16CAliasByLanguageC1Ev=0x08f28adc _ZN12CAliasByTextC1Ev=0x08f28b0c _ZN15CCrossingSearchC1Ev=0x08ef37c8 _ZN13CVectorLookupD1Ev=0x08272068 strlen=0x0804cc08 strcpy=0x08048cd0 strcmp=0x0804bcd4 */
 #pragma interface
 

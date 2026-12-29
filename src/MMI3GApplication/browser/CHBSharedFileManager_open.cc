@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CHBSmartSharedMemRefC1EP17CHBSmartSharedMem=0x083c67d4 _ZN20CHBSmartSharedMemRefD1Ev=0x083c67f8 _ZN7CHBListI20CHBSmartSharedMemRefE6appendERKS0_=0x083c6e4c _ZN7CHBListI20CHBSmartSharedMemRefEixEi=0x083c6aec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 fopen=0x0804b778 fseek=0x0804ab8c ftell=0x0804b8ac fread=0x0804b5d4 fclose=0x0804b98c */
 #define CHBSTRING_IMPL
 #include "CHBSharedFileManager.h"
