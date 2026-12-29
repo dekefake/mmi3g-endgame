@@ -32,23 +32,39 @@ struct CSPHDataDisplaySAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putByte(char value) __asm__("FUN_090c11b8");
-    template <class T> void writeByte(const T &value) { putByte(value); }
+    template <class T> bool writeByte(const T &value)
+    {
+        putByte(value);
+        return isWritten();
+    }
     void put(const CombiVersion &value) __asm__("FUN_090c1eb0");
     void put(const StateLineFrame &value) __asm__("FUN_090c2004");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHDataDisplaySAAttributes {
     char m_0[100];
@@ -119,95 +135,74 @@ void CSPHDataDisplaySA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1059, sourceFile);
     CSPHDataDisplaySAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(frameStateResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_frameStateResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_frameStateResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_combiStateValid;
-        event->writeInt32(attributes()->m_combiState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(combiStateUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_combiState) && event->writeInt32(flag(valid)))
+            trace.info(combiStateUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_combiVersionValid;
-        event->put(attributes()->m_combiVersion);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(combiVersionUpdate, name(), 2, flag(valid));
+        if (event->write(attributes()->m_combiVersion) && event->writeInt32(flag(valid)))
+            trace.info(combiVersionUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_numOfStateLinesValid;
-        event->writeByte(attributes()->m_numOfStateLines);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(numOfStateLinesUpdate, name(), 3, flag(valid));
+        if (event->writeByte(attributes()->m_numOfStateLines) && event->writeInt32(flag(valid)))
+            trace.info(numOfStateLinesUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 4);
         int valid = attributes()->m_numOfListLinesValid;
-        event->writeByte(attributes()->m_numOfListLines);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(numOfListLinesUpdate, name(), 4, flag(valid));
+        if (event->writeByte(attributes()->m_numOfListLines) && event->writeInt32(flag(valid)))
+            trace.info(numOfListLinesUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 5);
         int valid = attributes()->m_stateLineFrameValid;
-        event->put(attributes()->m_stateLineFrame);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(stateLineFrameUpdate, name(), 5, flag(valid));
+        if (event->write(attributes()->m_stateLineFrame) && event->writeInt32(flag(valid)))
+            trace.info(stateLineFrameUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 6);
         int valid = attributes()->m_listFrameValid;
-        event->put(attributes()->m_listFrame);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(listFrameUpdate, name(), 6, flag(valid));
+        if (event->write(attributes()->m_listFrame) && event->writeInt32(flag(valid)))
+            trace.info(listFrameUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 7);
         int valid = attributes()->m_routeGuidanceFrameValid;
-        event->put(attributes()->m_routeGuidanceFrame);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(routeGuidanceFrameUpdate, name(), 7, flag(valid));
+        if (event->write(attributes()->m_routeGuidanceFrame) && event->writeInt32(flag(valid)))
+            trace.info(routeGuidanceFrameUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1211, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1213, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1211, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1213, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1220, sourceFile);
-done:
     if (event)
         event->destroy();
 }

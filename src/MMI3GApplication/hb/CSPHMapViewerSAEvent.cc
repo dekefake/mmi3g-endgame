@@ -156,21 +156,52 @@ struct CSPHMapViewerSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    bool writeInt32Value(int value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putFloat(float value) __asm__("FUN_09052b6c");
-    template <class T> void writeFloat(const T &value) { putFloat(value); }
+    template <class T> bool writeFloat(const T &value)
+    {
+        putFloat(value);
+        return isWritten();
+    }
     void putInt16(short value) __asm__("FUN_08703dcc");
-    void writeInt16(const short &value) { putInt16(value); }
+    bool writeInt16Value(short value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
+    bool writeInt16(const short &value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void put(const GetInfoForPositionResultItem &value) __asm__("FUN_090554b8");
     void put(const ViewScreenViewPortItem &value) __asm__("FUN_090551e4");
     void put(const MapPosition &value) __asm__("FUN_090552dc");
@@ -179,12 +210,19 @@ struct CSPHMapViewerSAEvent {
     void put(const RBInfoOfSelectedSegments &value) __asm__("FUN_09054fe8");
     void put(const AvailableRoutesItem &value) __asm__("FUN_0905561c");
     void put(const ViewPort &value) __asm__("FUN_0905569c");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHMapViewerSAAttributes {
     char m_0[100];
@@ -306,421 +344,373 @@ void CSPHMapViewerSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(2691, sourceFile);
     CSPHMapViewerSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000001) {
         trace.info(getNumberOfPOIsResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt64(attributes()->m_getNumberOfPOIsResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt64(attributes()->m_getNumberOfPOIsResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(unpackPOIContainerResultResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeBool(attributes()->m_unpackPOIContainerResultResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeBool(attributes()->m_unpackPOIContainerResultResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(configureFlagsResponse, name(), 2002);
         event->setType(4, 2002);
         const ConfigureFlagsResultList &list = attributes()->m_configureFlagsResult;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeInt64(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt64(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
     } else if (id == 0x80000003) {
         trace.info(showLandmarkResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeFloat(attributes()->m_showLandmarkResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeFloat(attributes()->m_showLandmarkResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(getInfoForPositionResponse, name(), 2004);
         event->setType(4, 2004);
         const GetInfoForPositionResultList &list = attributes()->m_getInfoForPositionResult;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
     } else if (id == 0xc0000002) {
         event->setType(2, 1);
         int valid = attributes()->m_readyValid;
-        event->writeBool(attributes()->m_ready);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(readyUpdate, name(), 1, flag(valid));
+        if (event->writeBool(attributes()->m_ready) && event->writeInt32Value(flag(valid)))
+            trace.info(readyUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 2);
         int valid = attributes()->m_currentViewIndexValid;
-        event->putInt16(attributes()->m_currentViewIndex);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currentViewIndexUpdate, name(), 2, flag(valid));
+        if (event->writeInt16Value(attributes()->m_currentViewIndex) && event->writeInt32Value(flag(valid)))
+            trace.info(currentViewIndexUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 3);
         int valid = attributes()->m_currentViewTypeValid;
-        event->writeInt32(attributes()->m_currentViewType);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currentViewTypeUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_currentViewType) && event->writeInt32Value(flag(valid)))
+            trace.info(currentViewTypeUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 4);
         int valid = attributes()->m_dayNightViewValid;
-        event->writeBool(attributes()->m_dayNightView);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(dayNightViewUpdate, name(), 4, flag(valid));
+        if (event->writeBool(attributes()->m_dayNightView) && event->writeInt32Value(flag(valid)))
+            trace.info(dayNightViewUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000017) {
         event->setType(2, 5);
         int valid = attributes()->m_viewConfiguredListValid;
         const ViewConfiguredListList &list = attributes()->m_viewConfiguredList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            short value = list.at(i);
-            event->writeInt16(value);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                short value = list.at(i);
+                if (!event->writeInt16(value)) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewConfiguredListUpdate, name(), 5, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(viewConfiguredListUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 6);
         int valid = attributes()->m_viewScreenViewPortValid;
         const ViewScreenViewPortList &list = attributes()->m_viewScreenViewPort;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewScreenViewPortUpdate, name(), 6, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(viewScreenViewPortUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 7);
         int valid = attributes()->m_viewVisibleValid;
         const ViewVisibleList &list = attributes()->m_viewVisible;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeBool(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeBool(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewVisibleUpdate, name(), 7, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(viewVisibleUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 8);
         int valid = attributes()->m_viewFreezeValid;
         const ViewFreezeList &list = attributes()->m_viewFreeze;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeBool(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeBool(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewFreezeUpdate, name(), 8, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(viewFreezeUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 9);
         int valid = attributes()->m_zoomLevelValid;
-        event->writeFloat(attributes()->m_zoomLevel);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(zoomLevelUpdate, name(), 9, flag(valid));
+        if (event->writeFloat(attributes()->m_zoomLevel) && event->writeInt32Value(flag(valid)))
+            trace.info(zoomLevelUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 10);
         int valid = attributes()->m_zoomListValid;
         const ZoomListList &list = attributes()->m_zoomList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeFloat(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeFloat(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(zoomListUpdate, name(), 10, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(zoomListUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_zoomListIndexValid;
-        event->writeInt32(attributes()->m_zoomListIndex);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(zoomListIndexUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_zoomListIndex) && event->writeInt32Value(flag(valid)))
+            trace.info(zoomListIndexUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 12);
         int valid = attributes()->m_mapRotationValid;
-        event->writeInt16(attributes()->m_mapRotation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mapRotationUpdate, name(), 12, flag(valid));
+        if (event->writeInt16(attributes()->m_mapRotation) && event->writeInt32Value(flag(valid)))
+            trace.info(mapRotationUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 13);
         int valid = attributes()->m_mapPositionValid;
-        event->put(attributes()->m_mapPosition);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mapPositionUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_mapPosition) && event->writeInt32Value(flag(valid)))
+            trace.info(mapPositionUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 14);
         int valid = attributes()->m_mapOrientationValid;
-        event->writeInt32(attributes()->m_mapOrientation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mapOrientationUpdate, name(), 14, flag(valid));
+        if (event->writeInt32(attributes()->m_mapOrientation) && event->writeInt32Value(flag(valid)))
+            trace.info(mapOrientationUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 15);
         int valid = attributes()->m_carPositionValid;
-        event->put(attributes()->m_carPosition);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(carPositionUpdate, name(), 15, flag(valid));
+        if (event->write(attributes()->m_carPosition) && event->writeInt32Value(flag(valid)))
+            trace.info(carPositionUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 16);
         int valid = attributes()->m_tmcVisibleValid;
-        event->writeBool(attributes()->m_tmcVisible);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tmcVisibleUpdate, name(), 16, flag(valid));
+        if (event->writeBool(attributes()->m_tmcVisible) && event->writeInt32Value(flag(valid)))
+            trace.info(tmcVisibleUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 17);
         int valid = attributes()->m_poiVisibleValid;
         const PoiVisibleList &list = attributes()->m_poiVisible;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(poiVisibleUpdate, name(), 17, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(poiVisibleUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 18);
         int valid = attributes()->m_autoZoomEnabledValid;
-        event->writeBool(attributes()->m_autoZoomEnabled);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(autoZoomEnabledUpdate, name(), 18, flag(valid));
+        if (event->writeBool(attributes()->m_autoZoomEnabled) && event->writeInt32Value(flag(valid)))
+            trace.info(autoZoomEnabledUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 19);
         int valid = attributes()->m_manoeuvreZoomEnabledValid;
-        event->writeBool(attributes()->m_manoeuvreZoomEnabled);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(manoeuvreZoomEnabledUpdate, name(), 19, flag(valid));
+        if (event->writeBool(attributes()->m_manoeuvreZoomEnabled) && event->writeInt32Value(flag(valid)))
+            trace.info(manoeuvreZoomEnabledUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 20);
         int valid = attributes()->m_zoomEngineStateValid;
-        event->writeInt32(attributes()->m_zoomEngineState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(zoomEngineStateUpdate, name(), 20, flag(valid));
+        if (event->writeInt32(attributes()->m_zoomEngineState) && event->writeInt32Value(flag(valid)))
+            trace.info(zoomEngineStateUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 21);
         int valid = attributes()->m_recommendedZoomValid;
-        event->writeFloat(attributes()->m_recommendedZoom);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(recommendedZoomUpdate, name(), 21, flag(valid));
+        if (event->writeFloat(attributes()->m_recommendedZoom) && event->writeInt32Value(flag(valid)))
+            trace.info(recommendedZoomUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 22);
         int valid = attributes()->m_manoeuvreViewsAvailableValid;
         const ManoeuvreViewsAvailableList &list = attributes()->m_manoeuvreViewsAvailable;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            short value = list.at(i);
-            event->writeInt16(value);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                short value = list.at(i);
+                if (!event->writeInt16(value)) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(manoeuvreViewsAvailableUpdate, name(), 22, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(manoeuvreViewsAvailableUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 23);
         int valid = attributes()->m_manoeuvreViewActiveValid;
-        event->writeInt32(attributes()->m_manoeuvreViewActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(manoeuvreViewActiveUpdate, name(), 23, flag(valid));
+        if (event->writeInt32(attributes()->m_manoeuvreViewActive) && event->writeInt32Value(flag(valid)))
+            trace.info(manoeuvreViewActiveUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 24);
         int valid = attributes()->m_type3DValid;
-        event->writeInt32(attributes()->m_type3D);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(type3DUpdate, name(), 24, flag(valid));
+        if (event->writeInt32(attributes()->m_type3D) && event->writeInt32Value(flag(valid)))
+            trace.info(type3DUpdate, name(), 24, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000018) {
         event->setType(2, 25);
         int valid = attributes()->m_rBInfoOfSelectedSegmentsValid;
-        event->put(attributes()->m_rBInfoOfSelectedSegments);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rBInfoOfSelectedSegmentsUpdate, name(), 25, flag(valid));
+        if (event->write(attributes()->m_rBInfoOfSelectedSegments) && event->writeInt32Value(flag(valid)))
+            trace.info(rBInfoOfSelectedSegmentsUpdate, name(), 25, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000019) {
         event->setType(2, 26);
         int valid = attributes()->m_mapModeValid;
-        event->writeInt32(attributes()->m_mapMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mapModeUpdate, name(), 26, flag(valid));
+        if (event->writeInt32(attributes()->m_mapMode) && event->writeInt32Value(flag(valid)))
+            trace.info(mapModeUpdate, name(), 26, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001a) {
         event->setType(2, 27);
         int valid = attributes()->m_selectedPoiValid;
-        event->put(attributes()->m_selectedPoi);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(selectedPoiUpdate, name(), 27, flag(valid));
+        if (event->write(attributes()->m_selectedPoi) && event->writeInt32Value(flag(valid)))
+            trace.info(selectedPoiUpdate, name(), 27, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001b) {
         event->setType(2, 28);
         int valid = attributes()->m_speedAndFlowVisibleValid;
-        event->writeBool(attributes()->m_speedAndFlowVisible);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(speedAndFlowVisibleUpdate, name(), 28, flag(valid));
+        if (event->writeBool(attributes()->m_speedAndFlowVisible) && event->writeInt32Value(flag(valid)))
+            trace.info(speedAndFlowVisibleUpdate, name(), 28, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001c) {
         event->setType(2, 29);
         int valid = attributes()->m_availableRoutesValid;
         const AvailableRoutesList &list = attributes()->m_availableRoutes;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(availableRoutesUpdate, name(), 29, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32Value(flag(valid)))
+            trace.info(availableRoutesUpdate, name(), 29, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001d) {
         event->setType(2, 30);
         int valid = attributes()->m_viewPortValid;
-        event->put(attributes()->m_viewPort);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewPortUpdate, name(), 30, flag(valid));
+        if (event->write(attributes()->m_viewPort) && event->writeInt32Value(flag(valid)))
+            trace.info(viewPortUpdate, name(), 30, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(3359, sourceFile);
-    if (!send(event))
-        hbAssertFailed(3361, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(3359, sourceFile);
+        if (!send(event))
+            hbAssertFailed(3361, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(3368, sourceFile);
-done:
     if (event)
         event->destroy();
 }

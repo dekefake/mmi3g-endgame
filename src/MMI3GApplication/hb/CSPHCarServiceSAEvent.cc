@@ -65,26 +65,47 @@ struct CSPHCarServiceSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putInt16(short value) __asm__("FUN_08703dcc");
+    bool writeInt16(short value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void put(const OilLevelLarge &value) __asm__("FUN_090b826c");
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ClampSignal &value) __asm__("FUN_090b83b0");
     void put(const Brightness &value) __asm__("FUN_090b8438");
     void put(const ServiceCapabilities &value) __asm__("FUN_090b84a8");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarServiceSAAttributes {
     char m_0[100];
@@ -188,279 +209,210 @@ void CSPHCarServiceSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1243, sourceFile);
     CSPHCarServiceSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_switchOffStateValid;
-        event->writeInt32(attributes()->m_switchOffState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(switchOffStateUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_switchOffState) && event->writeInt32(flag(valid)))
+            trace.info(switchOffStateUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 2);
         int valid = attributes()->m_batteryChargeStateValid;
-        event->putInt16(attributes()->m_batteryChargeState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(batteryChargeStateUpdate, name(), 2, flag(valid));
+        if (event->writeInt16(attributes()->m_batteryChargeState) && event->writeInt32(flag(valid)))
+            trace.info(batteryChargeStateUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 3);
         int valid = attributes()->m_vINValid;
         {
             const VINList &list = attributes()->m_vIN;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                const short &value = list.at(i);
-                event->putInt16(value);
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    const short &value = list.at(i);
+                    if (!event->writeInt16(value)) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(vINUpdate, name(), 3, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(vINUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 4);
         int valid = attributes()->m_oilLevelLargeValid;
-        event->put(attributes()->m_oilLevelLarge);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(oilLevelLargeUpdate, name(), 4, flag(valid));
+        if (event->write(attributes()->m_oilLevelLarge) && event->writeInt32(flag(valid)))
+            trace.info(oilLevelLargeUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 5);
         int valid = attributes()->m_oilLevelSmallValid;
-        event->writeInt32(attributes()->m_oilLevelSmall);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(oilLevelSmallUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_oilLevelSmall) && event->writeInt32(flag(valid)))
+            trace.info(oilLevelSmallUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 6);
         int valid = attributes()->m_oilLevelSourceValid;
-        event->writeBool(attributes()->m_oilLevelSource);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(oilLevelSourceUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_oilLevelSource) && event->writeInt32(flag(valid)))
+            trace.info(oilLevelSourceUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 7);
         int valid = attributes()->m_clampSignalValid;
-        event->put(attributes()->m_clampSignal);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clampSignalUpdate, name(), 7, flag(valid));
+        if (event->write(attributes()->m_clampSignal) && event->writeInt32(flag(valid)))
+            trace.info(clampSignalUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 8);
         int valid = attributes()->m_brightnessValid;
-        event->put(attributes()->m_brightness);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(brightnessUpdate, name(), 8, flag(valid));
+        if (event->write(attributes()->m_brightness) && event->writeInt32(flag(valid)))
+            trace.info(brightnessUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 9);
         int valid = attributes()->m_fuelWarningValid;
-        event->writeBool(attributes()->m_fuelWarning);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(fuelWarningUpdate, name(), 9, flag(valid));
+        if (event->writeBool(attributes()->m_fuelWarning) && event->writeInt32(flag(valid)))
+            trace.info(fuelWarningUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 10);
         int valid = attributes()->m_motorDataStopFlagValid;
-        event->writeBool(attributes()->m_motorDataStopFlag);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(motorDataStopFlagUpdate, name(), 10, flag(valid));
+        if (event->writeBool(attributes()->m_motorDataStopFlag) && event->writeInt32(flag(valid)))
+            trace.info(motorDataStopFlagUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 11);
         int valid = attributes()->m_velocityValid;
-        event->putInt32(attributes()->m_velocity);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(velocityUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_velocity) && event->writeInt32(flag(valid)))
+            trace.info(velocityUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 12);
         int valid = attributes()->m_revolutionValid;
-        event->putInt32(attributes()->m_revolution);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(revolutionUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_revolution) && event->writeInt32(flag(valid)))
+            trace.info(revolutionUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 13);
         int valid = attributes()->m_audioParkingSystemActiveValid;
-        event->writeBool(attributes()->m_audioParkingSystemActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(audioParkingSystemActiveUpdate, name(), 13, flag(valid));
+        if (event->writeBool(attributes()->m_audioParkingSystemActive) && event->writeInt32(flag(valid)))
+            trace.info(audioParkingSystemActiveUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 14);
         int valid = attributes()->m_serviceCapabilitiesValid;
-        event->put(attributes()->m_serviceCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(serviceCapabilitiesUpdate, name(), 14, flag(valid));
+        if (event->write(attributes()->m_serviceCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(serviceCapabilitiesUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 15);
         int valid = attributes()->m_displayTurnMechStatusValid;
-        event->writeInt32(attributes()->m_displayTurnMechStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(displayTurnMechStatusUpdate, name(), 15, flag(valid));
+        if (event->writeInt32(attributes()->m_displayTurnMechStatus) && event->writeInt32(flag(valid)))
+            trace.info(displayTurnMechStatusUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 16);
         int valid = attributes()->m_tVVelocityThresholdValid;
-        event->writeBool(attributes()->m_tVVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tVVelocityThresholdUpdate, name(), 16, flag(valid));
+        if (event->writeBool(attributes()->m_tVVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(tVVelocityThresholdUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 17);
         int valid = attributes()->m_carVelocityThresholdValid;
-        event->writeBool(attributes()->m_carVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(carVelocityThresholdUpdate, name(), 17, flag(valid));
+        if (event->writeBool(attributes()->m_carVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(carVelocityThresholdUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 18);
         int valid = attributes()->m_externLightActiveValid;
-        event->writeBool(attributes()->m_externLightActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(externLightActiveUpdate, name(), 18, flag(valid));
+        if (event->writeBool(attributes()->m_externLightActive) && event->writeInt32(flag(valid)))
+            trace.info(externLightActiveUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 19);
         int valid = attributes()->m_displayTurnMechDiagStateValid;
-        event->writeBool(attributes()->m_displayTurnMechDiagState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(displayTurnMechDiagStateUpdate, name(), 19, flag(valid));
+        if (event->writeBool(attributes()->m_displayTurnMechDiagState) && event->writeInt32(flag(valid)))
+            trace.info(displayTurnMechDiagStateUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 20);
         int valid = attributes()->m_movingIsActiveValid;
-        event->writeBool(attributes()->m_movingIsActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(movingIsActiveUpdate, name(), 20, flag(valid));
+        if (event->writeBool(attributes()->m_movingIsActive) && event->writeInt32(flag(valid)))
+            trace.info(movingIsActiveUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 21);
         int valid = attributes()->m_hDDVelocityThresholdValid;
-        event->writeBool(attributes()->m_hDDVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(hDDVelocityThresholdUpdate, name(), 21, flag(valid));
+        if (event->writeBool(attributes()->m_hDDVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(hDDVelocityThresholdUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 22);
         int valid = attributes()->m_browserSlidesShowVelocityThresholdValid;
-        event->writeBool(attributes()->m_browserSlidesShowVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browserSlidesShowVelocityThresholdUpdate, name(), 22, flag(valid));
+        if (event->writeBool(attributes()->m_browserSlidesShowVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(browserSlidesShowVelocityThresholdUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 23);
         int valid = attributes()->m_browserBordBookShowVelocityThresholdValid;
-        event->writeBool(attributes()->m_browserBordBookShowVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browserBordBookShowVelocityThresholdUpdate, name(), 23, flag(valid));
+        if (event->writeBool(attributes()->m_browserBordBookShowVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(browserBordBookShowVelocityThresholdUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000017) {
         event->setType(2, 24);
         int valid = attributes()->m_browserTravelAgentVelocityThresholdValid;
-        event->writeBool(attributes()->m_browserTravelAgentVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browserTravelAgentVelocityThresholdUpdate, name(), 24, flag(valid));
+        if (event->writeBool(attributes()->m_browserTravelAgentVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(browserTravelAgentVelocityThresholdUpdate, name(), 24, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000018) {
         event->setType(2, 25);
         int valid = attributes()->m_browseWebVelocityThresholdValid;
-        event->writeBool(attributes()->m_browseWebVelocityThreshold);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browseWebVelocityThresholdUpdate, name(), 25, flag(valid));
+        if (event->writeBool(attributes()->m_browseWebVelocityThreshold) && event->writeInt32(flag(valid)))
+            trace.info(browseWebVelocityThresholdUpdate, name(), 25, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1679, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1681, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1679, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1681, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1688, sourceFile);
-done:
     if (event)
         event->destroy();
 }

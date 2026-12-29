@@ -122,31 +122,64 @@ struct CSPHSwdlSelectionSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void putInt16(unsigned char value) __asm__("FUN_08703dcc");
     void putInt16(short value) __asm__("FUN_08703dcc");
-    template <class T> void writeInt16(const T &value) { putInt16(value); }
+    template <class T> bool writeInt16(const T &value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void putByte(char value) __asm__("FUN_090c11b8");
-    template <class T> void writeByte(const T &value) { putByte(value); }
+    template <class T> bool writeByte(const T &value)
+    {
+        putByte(value);
+        return isWritten();
+    }
     void put(const LameClientsItem &value) __asm__("FUN_09109318");
     void put(const ConfigCheck &value) __asm__("FUN_0910a450");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHSwdlSelectionSAAttributes {
     char m_0[100];
@@ -251,157 +284,160 @@ static inline CSPHSwdlSelectionSAEvent *createEvent(int session, const short &id
     return event;
 }
 
-#define CHECK_LOCK()                 \
-    if (lockStatus(&saLock) == -1) { \
-    } else                           \
-        goto fail
-
 void CSPHSwdlSelectionSA::onEvent(unsigned id)
 {
     CHBTrace trace(&eventTrace);
     if (!m_attributes)
         hbAssertFailed(1611, sourceFile);
     CSPHSwdlSelectionSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(getMediaResponse, name(), 2000);
         event->setType(4, 2000);
         {
             const ResultList &list = attributes()->m_result;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                event->writeInt32(list.at(i));
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000009) {
         trace.info(storeNfsIpAddressResponse, name(), 2001);
         event->setType(4, 2001);
-        event->putString(attributes()->m_storeNfsIpAddressResult);
-        CHECK_LOCK();
+        if (!event->writeString(attributes()->m_storeNfsIpAddressResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(setMediumResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_setMediumResult);
-        CHECK_LOCK();
-        event->putString(attributes()->m_result2);
-        CHECK_LOCK();
-        {
+        if (!(event->writeInt32(attributes()->m_setMediumResult) && event->writeString(attributes()->m_result2))) {
+            result = EVENT_FAILED;
+        } else {
             const SetMediumValue3List &list = attributes()->m_setMediumValue3;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000002) {
         trace.info(setReleaseResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_setReleaseResult);
-        CHECK_LOCK();
-        event->putString(attributes()->m_result2);
-        CHECK_LOCK();
+        if (!(event->writeInt32(attributes()->m_setReleaseResult) && event->writeString(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(getUserDefinedAllowedResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeBool(attributes()->m_getUserDefinedAllowedResult);
-        CHECK_LOCK();
+        if (!event->writeBool(attributes()->m_getUserDefinedAllowedResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(setTargetLanguageResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt16(attributes()->m_setTargetLanguageResult);
-        CHECK_LOCK();
+        if (!event->writeInt16(attributes()->m_setTargetLanguageResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(getIncompatibleDevicesResponse, name(), 2006);
         event->setType(4, 2006);
         {
             const GetIncompatibleDevicesResultList &list = attributes()->m_getIncompatibleDevicesResult;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        {
+        if (result == EVENT_WRITTEN) {
             const GetIncompatibleDevicesValue2List &list = attributes()->m_getIncompatibleDevicesValue2;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000007) {
         trace.info(checkConsistencyResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_checkConsistencyResult);
-        CHECK_LOCK();
+        if (!event->writeInt32(attributes()->m_checkConsistencyResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(startVersionUploadResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeBool(attributes()->m_startVersionUploadResult);
-        CHECK_LOCK();
+        if (!event->writeBool(attributes()->m_startVersionUploadResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(encryptFileResponse, name(), 2009);
         event->setType(4, 2009);
-        event->putString(attributes()->m_result3);
-        CHECK_LOCK();
-        event->writeInt32(attributes()->m_result4);
-        CHECK_LOCK();
+        if (!(event->writeString(attributes()->m_result3) && event->writeInt32(attributes()->m_result4)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(checkSignatureResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeBool(attributes()->m_checkSignatureResult);
-        CHECK_LOCK();
-        event->putString(attributes()->m_checkSignatureValue2);
-        CHECK_LOCK();
+        if (!(event->writeBool(attributes()->m_checkSignatureResult) &&
+              event->writeString(attributes()->m_checkSignatureValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000c) {
         trace.info(getPublicKeyResponse, name(), 2011);
         event->setType(4, 2011);
         {
             const GetPublicKeyResultList &list = attributes()->m_getPublicKeyResult;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                const short &value = list.at(i);
-                event->putInt16(value);
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    const short &value = list.at(i);
+                    if (!event->writeInt16(value)) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeBool(attributes()->m_getPublicKeyValue2);
-        CHECK_LOCK();
+        if (result == EVENT_WRITTEN && !event->writeBool(attributes()->m_getPublicKeyValue2))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000e) {
         trace.info(checkSingleFscResponse, name(), 2012);
         event->setType(4, 2012);
-        event->writeInt32(attributes()->m_checkSingleFscResult);
-        CHECK_LOCK();
-        event->writeInt32(attributes()->m_checkSingleFscValue2);
-        CHECK_LOCK();
+        if (!(event->writeInt32(attributes()->m_checkSingleFscResult) &&
+              event->writeInt32(attributes()->m_checkSingleFscValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000d) {
         trace.info(decryptFileResponse, name(), 2013);
         event->setType(4, 2013);
-        event->putString(attributes()->m_result3);
-        CHECK_LOCK();
-        event->writeInt32(attributes()->m_result4);
-        CHECK_LOCK();
+        if (!(event->writeString(attributes()->m_result3) && event->writeInt32(attributes()->m_result4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(checkConsistencyExResponse, name(), 2014);
         event->setType(4, 2014);
-        event->writeInt32(attributes()->m_checkConsistencyExResult);
-        CHECK_LOCK();
-        event->writeBool(attributes()->m_checkConsistencyExValue2);
-        CHECK_LOCK();
-        event->putString(attributes()->m_checkConsistencyExValue3);
-        CHECK_LOCK();
-        event->writeInt32(attributes()->m_checkConsistencyExValue4);
-        CHECK_LOCK();
+        if (!(event->writeInt32(attributes()->m_checkConsistencyExResult) &&
+              event->writeBool(attributes()->m_checkConsistencyExValue2) &&
+              event->writeString(attributes()->m_checkConsistencyExValue3) &&
+              event->writeInt32(attributes()->m_checkConsistencyExValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000f) {
         trace.info(abortSetMediumResponse, name(), 2015);
         event->setType(4, 2015);
@@ -414,159 +450,165 @@ void CSPHSwdlSelectionSA::onEvent(unsigned id)
         {
             const ResultList &list = attributes()->m_result;
             int count = list.count();
-            event->writeInt32(count);
-            CHECK_LOCK();
-            for (int i = 0; i < count; ++i) {
-                event->writeInt32(list.at(i));
-                CHECK_LOCK();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000012) {
         trace.info(setFinalizeTargetResponse, name(), 2018);
         event->setType(4, 2018);
-        event->writeInt32(attributes()->m_setFinalizeTargetResult);
-        CHECK_LOCK();
-        event->writeInt64(attributes()->m_setFinalizeTargetValue2);
-        CHECK_LOCK();
-        event->writeInt64(attributes()->m_setFinalizeTargetValue3);
-        CHECK_LOCK();
-        event->writeInt64(attributes()->m_setFinalizeTargetValue4);
-        CHECK_LOCK();
+        if (!(event->writeInt32(attributes()->m_setFinalizeTargetResult) &&
+              event->writeInt64(attributes()->m_setFinalizeTargetValue2) &&
+              event->writeInt64(attributes()->m_setFinalizeTargetValue3) &&
+              event->writeInt64(attributes()->m_setFinalizeTargetValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_lameClientsValid;
         const LameClientsList &list = attributes()->m_lameClients;
         int count = list.count();
-        event->writeInt32(count);
-        CHECK_LOCK();
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            CHECK_LOCK();
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(lameClientsUpdate, name(), 1, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(lameClientsUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_softwareEnablingValid;
         const SoftwareEnablingList &list = attributes()->m_softwareEnabling;
         int count = list.count();
-        event->writeInt32(count);
-        CHECK_LOCK();
-        for (int i = 0; i < count; ++i) {
-            event->writeInt32(list.at(i));
-            CHECK_LOCK();
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt32(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(softwareEnablingUpdate, name(), 2, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(softwareEnablingUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_illegalFSCsValid;
         const IllegalFSCsList &list = attributes()->m_illegalFSCs;
         int count = list.count();
-        event->writeInt32(count);
-        CHECK_LOCK();
-        for (int i = 0; i < count; ++i) {
-            event->writeInt32(list.at(i));
-            CHECK_LOCK();
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt32(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(illegalFSCsUpdate, name(), 3, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(illegalFSCsUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 4);
         int valid = attributes()->m_areFSCsSignedValid;
-        event->writeBool(attributes()->m_areFSCsSigned);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(areFSCsSignedUpdate, name(), 4, flag(valid));
+        if (event->writeBool(attributes()->m_areFSCsSigned) && event->writeInt32(flag(valid)))
+            trace.info(areFSCsSignedUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 5);
         int valid = attributes()->m_limitedLifetimeValid;
-        event->writeBool(attributes()->m_limitedLifetime);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(limitedLifetimeUpdate, name(), 5, flag(valid));
+        if (event->writeBool(attributes()->m_limitedLifetime) && event->writeInt32(flag(valid)))
+            trace.info(limitedLifetimeUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 6);
         int valid = attributes()->m_engineeringValid;
-        event->writeBool(attributes()->m_engineering);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(engineeringUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_engineering) && event->writeInt32(flag(valid)))
+            trace.info(engineeringUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 7);
         int valid = attributes()->m_userSwdlValid;
-        event->writeBool(attributes()->m_userSwdl);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(userSwdlUpdate, name(), 7, flag(valid));
+        if (event->writeBool(attributes()->m_userSwdl) && event->writeInt32(flag(valid)))
+            trace.info(userSwdlUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 8);
         int valid = attributes()->m_ringNotOKValid;
-        event->writeBool(attributes()->m_ringNotOK);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(ringNotOKUpdate, name(), 8, flag(valid));
+        if (event->writeBool(attributes()->m_ringNotOK) && event->writeInt32(flag(valid)))
+            trace.info(ringNotOKUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 9);
         int valid = attributes()->m_endDownloadValid;
-        event->writeBool(attributes()->m_endDownload);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(endDownloadUpdate, name(), 9, flag(valid));
+        if (event->writeBool(attributes()->m_endDownload) && event->writeInt32(flag(valid)))
+            trace.info(endDownloadUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 10);
         int valid = attributes()->m_configCheckValid;
-        event->put(attributes()->m_configCheck);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(configCheckUpdate, name(), 10, flag(valid));
+        if (event->write(attributes()->m_configCheck) && event->writeInt32(flag(valid)))
+            trace.info(configCheckUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 11);
         int valid = attributes()->m_configPrepareValid;
-        event->putString(attributes()->m_configPrepare);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(configPrepareUpdate, name(), 11, flag(valid));
+        if (event->writeString(attributes()->m_configPrepare) && event->writeInt32(flag(valid)))
+            trace.info(configPrepareUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 12);
         int valid = attributes()->m_configFinalizeValid;
-        event->put(attributes()->m_configFinalize);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(configFinalizeUpdate, name(), 12, flag(valid));
+        if (event->write(attributes()->m_configFinalize) && event->writeInt32(flag(valid)))
+            trace.info(configFinalizeUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_insertedSDCardsValid;
-        event->writeByte(attributes()->m_insertedSDCards);
-        CHECK_LOCK();
-        event->putInt32(flag(valid));
-        CHECK_LOCK();
-        trace.info(insertedSDCardsUpdate, name(), 13, flag(valid));
+        if (event->writeByte(attributes()->m_insertedSDCards) && event->writeInt32(flag(valid)))
+            trace.info(insertedSDCardsUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(2230, sourceFile);
-    if (!send(event))
-        hbAssertFailed(2232, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(2230, sourceFile);
+        if (!send(event))
+            hbAssertFailed(2232, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(2239, sourceFile);
-done:
     if (event)
         event->destroy();
 }

@@ -100,30 +100,46 @@ struct CSPHCarClimateSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const AUXTimer1 &value) __asm__("FUN_090a07a0");
     void put(const ACConfiguration &value) __asm__("FUN_090a04b8");
     void put(const ACCapabilities &value) __asm__("FUN_090a03a4");
     void put(const ACTempMetrics &value) __asm__("FUN_090a0534");
     void put(const ACAirVolumeFrontLeft &value) __asm__("FUN_090a05cc");
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ACSetupInfo &value) __asm__("FUN_090a08c0");
     void put(const AUXHeaterCapabilities &value) __asm__("FUN_090a0648");
     void put(const SEATCapabilities &value) __asm__("FUN_090a0838");
     void put(const ACRequestPopupMode &value) __asm__("FUN_090a094c");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarClimateSAAttributes {
     char m_0[100];
@@ -274,508 +290,357 @@ void CSPHCarClimateSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(2776, sourceFile);
     CSPHCarClimateSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(responseAUXTimerResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_responseAUXTimerResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_responseAUXTimerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_responseAUXTimerResult) &&
+              event->write(attributes()->m_responseAUXTimerValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(requestPopupResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_requestPopupResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_requestPopupResult) &&
+              event->writeInt32(attributes()->m_requestPopupValue2) &&
+              event->writeInt32(attributes()->m_requestPopupValue3) &&
+              event->writeInt32(attributes()->m_requestPopupValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(cancelPopupResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_requestPopupResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_requestPopupValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_requestPopupResult) &&
+              event->writeInt32(attributes()->m_requestPopupValue2) &&
+              event->writeInt32(attributes()->m_requestPopupValue3) &&
+              event->writeInt32(attributes()->m_requestPopupValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000021) {
         event->setType(2, 1);
         int valid = attributes()->m_aCConfigurationValid;
-        event->put(attributes()->m_aCConfiguration);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCConfigurationUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_aCConfiguration) && event->writeInt32(flag(valid)))
+            trace.info(aCConfigurationUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 2);
         int valid = attributes()->m_aCCapabilitiesValid;
-        event->put(attributes()->m_aCCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCCapabilitiesUpdate, name(), 2, flag(valid));
+        if (event->write(attributes()->m_aCCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(aCCapabilitiesUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 3);
         int valid = attributes()->m_aCTempFrontLeftValid;
-        event->writeInt32(attributes()->m_aCTempFrontLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempFrontLeftUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_aCTempFrontLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCTempFrontLeftUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 4);
         int valid = attributes()->m_aCTempFrontRightValid;
-        event->writeInt32(attributes()->m_aCTempFrontRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempFrontRightUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_aCTempFrontRight) && event->writeInt32(flag(valid)))
+            trace.info(aCTempFrontRightUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 5);
         int valid = attributes()->m_aCTempRearLeftValid;
-        event->writeInt32(attributes()->m_aCTempRearLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempRearLeftUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_aCTempRearLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCTempRearLeftUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 6);
         int valid = attributes()->m_aCTempRearRightValid;
-        event->writeInt32(attributes()->m_aCTempRearRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempRearRightUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_aCTempRearRight) && event->writeInt32(flag(valid)))
+            trace.info(aCTempRearRightUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 7);
         int valid = attributes()->m_aCTempMetricsValid;
-        event->put(attributes()->m_aCTempMetrics);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempMetricsUpdate, name(), 7, flag(valid));
+        if (event->write(attributes()->m_aCTempMetrics) && event->writeInt32(flag(valid)))
+            trace.info(aCTempMetricsUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 8);
         int valid = attributes()->m_aCAirDistributionFrontLeftValid;
-        event->writeInt32(attributes()->m_aCAirDistributionFrontLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirDistributionFrontLeftUpdate, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_aCAirDistributionFrontLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCAirDistributionFrontLeftUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 9);
         int valid = attributes()->m_aCAirDistributionFrontRightValid;
-        event->writeInt32(attributes()->m_aCAirDistributionFrontRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirDistributionFrontRightUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_aCAirDistributionFrontRight) && event->writeInt32(flag(valid)))
+            trace.info(aCAirDistributionFrontRightUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 10);
         int valid = attributes()->m_aCAirDistributionRearLeftValid;
-        event->writeInt32(attributes()->m_aCAirDistributionRearLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirDistributionRearLeftUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_aCAirDistributionRearLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCAirDistributionRearLeftUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_aCAirDistributionRearRightValid;
-        event->writeInt32(attributes()->m_aCAirDistributionRearRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirDistributionRearRightUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_aCAirDistributionRearRight) && event->writeInt32(flag(valid)))
+            trace.info(aCAirDistributionRearRightUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 12);
         int valid = attributes()->m_aCAirVolumeFrontLeftValid;
-        event->put(attributes()->m_aCAirVolumeFrontLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirVolumeFrontLeftUpdate, name(), 12, flag(valid));
+        if (event->write(attributes()->m_aCAirVolumeFrontLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCAirVolumeFrontLeftUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 13);
         int valid = attributes()->m_aCAirVolumeFrontRightValid;
-        event->put(attributes()->m_aCAirVolumeFrontRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirVolumeFrontRightUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_aCAirVolumeFrontRight) && event->writeInt32(flag(valid)))
+            trace.info(aCAirVolumeFrontRightUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 14);
         int valid = attributes()->m_aCAirVolumeRearLeftValid;
-        event->put(attributes()->m_aCAirVolumeRearLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirVolumeRearLeftUpdate, name(), 14, flag(valid));
+        if (event->write(attributes()->m_aCAirVolumeRearLeft) && event->writeInt32(flag(valid)))
+            trace.info(aCAirVolumeRearLeftUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 15);
         int valid = attributes()->m_aCAirVolumeRearRightValid;
-        event->put(attributes()->m_aCAirVolumeRearRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAirVolumeRearRightUpdate, name(), 15, flag(valid));
+        if (event->write(attributes()->m_aCAirVolumeRearRight) && event->writeInt32(flag(valid)))
+            trace.info(aCAirVolumeRearRightUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 16);
         int valid = attributes()->m_aCEconValid;
-        event->writeBool(attributes()->m_aCEcon);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCEconUpdate, name(), 16, flag(valid));
+        if (event->writeBool(attributes()->m_aCEcon) && event->writeInt32(flag(valid)))
+            trace.info(aCEconUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 17);
         int valid = attributes()->m_aCAircirculationValid;
-        event->writeBool(attributes()->m_aCAircirculation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCAircirculationUpdate, name(), 17, flag(valid));
+        if (event->writeBool(attributes()->m_aCAircirculation) && event->writeInt32(flag(valid)))
+            trace.info(aCAircirculationUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 18);
         int valid = attributes()->m_aCMiddleExhaustionValid;
-        event->writeInt32(attributes()->m_aCMiddleExhaustion);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCMiddleExhaustionUpdate, name(), 18, flag(valid));
+        if (event->writeInt32(attributes()->m_aCMiddleExhaustion) && event->writeInt32(flag(valid)))
+            trace.info(aCMiddleExhaustionUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 19);
         int valid = attributes()->m_aCIndirectAirVentilationValid;
-        event->writeBool(attributes()->m_aCIndirectAirVentilation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCIndirectAirVentilationUpdate, name(), 19, flag(valid));
+        if (event->writeBool(attributes()->m_aCIndirectAirVentilation) && event->writeInt32(flag(valid)))
+            trace.info(aCIndirectAirVentilationUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 20);
         int valid = attributes()->m_aCSolarValid;
-        event->writeBool(attributes()->m_aCSolar);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCSolarUpdate, name(), 20, flag(valid));
+        if (event->writeBool(attributes()->m_aCSolar) && event->writeInt32(flag(valid)))
+            trace.info(aCSolarUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000023) {
         event->setType(2, 21);
         int valid = attributes()->m_aCSyncModeValid;
-        event->writeInt32(attributes()->m_aCSyncMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCSyncModeUpdate, name(), 21, flag(valid));
+        if (event->writeInt32(attributes()->m_aCSyncMode) && event->writeInt32(flag(valid)))
+            trace.info(aCSyncModeUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000022) {
         event->setType(2, 22);
         int valid = attributes()->m_aCSetupInfoValid;
-        event->put(attributes()->m_aCSetupInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCSetupInfoUpdate, name(), 22, flag(valid));
+        if (event->write(attributes()->m_aCSetupInfo) && event->writeInt32(flag(valid)))
+            trace.info(aCSetupInfoUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 23);
         int valid = attributes()->m_aUXHeaterCapabilitiesValid;
-        event->put(attributes()->m_aUXHeaterCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXHeaterCapabilitiesUpdate, name(), 23, flag(valid));
+        if (event->write(attributes()->m_aUXHeaterCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(aUXHeaterCapabilitiesUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000024) {
         event->setType(2, 24);
         int valid = attributes()->m_aUXAuxHeaterValid;
-        event->writeBool(attributes()->m_aUXAuxHeater);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXAuxHeaterUpdate, name(), 24, flag(valid));
+        if (event->writeBool(attributes()->m_aUXAuxHeater) && event->writeInt32(flag(valid)))
+            trace.info(aUXAuxHeaterUpdate, name(), 24, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000025) {
         event->setType(2, 25);
         int valid = attributes()->m_aUXVentilationValid;
-        event->writeBool(attributes()->m_aUXVentilation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXVentilationUpdate, name(), 25, flag(valid));
+        if (event->writeBool(attributes()->m_aUXVentilation) && event->writeInt32(flag(valid)))
+            trace.info(aUXVentilationUpdate, name(), 25, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000026) {
         event->setType(2, 26);
         int valid = attributes()->m_aUXEnginePreHeaterValid;
-        event->writeBool(attributes()->m_aUXEnginePreHeater);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXEnginePreHeaterUpdate, name(), 26, flag(valid));
+        if (event->writeBool(attributes()->m_aUXEnginePreHeater) && event->writeInt32(flag(valid)))
+            trace.info(aUXEnginePreHeaterUpdate, name(), 26, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 27);
         int valid = attributes()->m_aUXHeaterValid;
-        event->writeInt32(attributes()->m_aUXHeater);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXHeaterUpdate, name(), 27, flag(valid));
+        if (event->writeInt32(attributes()->m_aUXHeater) && event->writeInt32(flag(valid)))
+            trace.info(aUXHeaterUpdate, name(), 27, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 28);
         int valid = attributes()->m_aUXQuickheaterValid;
-        event->writeInt32(attributes()->m_aUXQuickheater);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXQuickheaterUpdate, name(), 28, flag(valid));
+        if (event->writeInt32(attributes()->m_aUXQuickheater) && event->writeInt32(flag(valid)))
+            trace.info(aUXQuickheaterUpdate, name(), 28, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000017) {
         event->setType(2, 29);
         int valid = attributes()->m_aUXOperationTimeValid;
-        event->writeInt32(attributes()->m_aUXOperationTime);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXOperationTimeUpdate, name(), 29, flag(valid));
+        if (event->writeInt32(attributes()->m_aUXOperationTime) && event->writeInt32(flag(valid)))
+            trace.info(aUXOperationTimeUpdate, name(), 29, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000018) {
         event->setType(2, 30);
         int valid = attributes()->m_aUXTimerStatusValid;
-        event->writeInt32(attributes()->m_aUXTimerStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXTimerStatusUpdate, name(), 30, flag(valid));
+        if (event->writeInt32(attributes()->m_aUXTimerStatus) && event->writeInt32(flag(valid)))
+            trace.info(aUXTimerStatusUpdate, name(), 30, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 31);
         int valid = attributes()->m_sEATCapabilitiesValid;
-        event->put(attributes()->m_sEATCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATCapabilitiesUpdate, name(), 31, flag(valid));
+        if (event->write(attributes()->m_sEATCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(sEATCapabilitiesUpdate, name(), 31, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000019) {
         event->setType(2, 32);
         int valid = attributes()->m_sEATHeaterFrontLeftValid;
-        event->writeInt32(attributes()->m_sEATHeaterFrontLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATHeaterFrontLeftUpdate, name(), 32, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATHeaterFrontLeft) && event->writeInt32(flag(valid)))
+            trace.info(sEATHeaterFrontLeftUpdate, name(), 32, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001a) {
         event->setType(2, 33);
         int valid = attributes()->m_sEATHeaterFrontRightValid;
-        event->writeInt32(attributes()->m_sEATHeaterFrontRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATHeaterFrontRightUpdate, name(), 33, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATHeaterFrontRight) && event->writeInt32(flag(valid)))
+            trace.info(sEATHeaterFrontRightUpdate, name(), 33, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001b) {
         event->setType(2, 34);
         int valid = attributes()->m_sEATHeaterRearLeftValid;
-        event->writeInt32(attributes()->m_sEATHeaterRearLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATHeaterRearLeftUpdate, name(), 34, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATHeaterRearLeft) && event->writeInt32(flag(valid)))
+            trace.info(sEATHeaterRearLeftUpdate, name(), 34, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001c) {
         event->setType(2, 35);
         int valid = attributes()->m_sEATHeaterRearRightValid;
-        event->writeInt32(attributes()->m_sEATHeaterRearRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATHeaterRearRightUpdate, name(), 35, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATHeaterRearRight) && event->writeInt32(flag(valid)))
+            trace.info(sEATHeaterRearRightUpdate, name(), 35, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001d) {
         event->setType(2, 36);
         int valid = attributes()->m_sEATVentilationFrontLeftValid;
-        event->writeInt32(attributes()->m_sEATVentilationFrontLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATVentilationFrontLeftUpdate, name(), 36, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATVentilationFrontLeft) && event->writeInt32(flag(valid)))
+            trace.info(sEATVentilationFrontLeftUpdate, name(), 36, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001e) {
         event->setType(2, 37);
         int valid = attributes()->m_sEATVentilationFrontRightValid;
-        event->writeInt32(attributes()->m_sEATVentilationFrontRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATVentilationFrontRightUpdate, name(), 37, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATVentilationFrontRight) && event->writeInt32(flag(valid)))
+            trace.info(sEATVentilationFrontRightUpdate, name(), 37, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001f) {
         event->setType(2, 38);
         int valid = attributes()->m_sEATVentilationRearLeftValid;
-        event->writeInt32(attributes()->m_sEATVentilationRearLeft);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATVentilationRearLeftUpdate, name(), 38, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATVentilationRearLeft) && event->writeInt32(flag(valid)))
+            trace.info(sEATVentilationRearLeftUpdate, name(), 38, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000020) {
         event->setType(2, 39);
         int valid = attributes()->m_sEATVentilationRearRightValid;
-        event->writeInt32(attributes()->m_sEATVentilationRearRight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sEATVentilationRearRightUpdate, name(), 39, flag(valid));
+        if (event->writeInt32(attributes()->m_sEATVentilationRearRight) && event->writeInt32(flag(valid)))
+            trace.info(sEATVentilationRearRightUpdate, name(), 39, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000027) {
         event->setType(2, 40);
         int valid = attributes()->m_aUXTimer1Valid;
-        event->put(attributes()->m_aUXTimer1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXTimer1Update, name(), 40, flag(valid));
+        if (event->write(attributes()->m_aUXTimer1) && event->writeInt32(flag(valid)))
+            trace.info(aUXTimer1Update, name(), 40, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000028) {
         event->setType(2, 41);
         int valid = attributes()->m_aUXTimer2Valid;
-        event->put(attributes()->m_aUXTimer2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXTimer2Update, name(), 41, flag(valid));
+        if (event->write(attributes()->m_aUXTimer2) && event->writeInt32(flag(valid)))
+            trace.info(aUXTimer2Update, name(), 41, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000029) {
         event->setType(2, 42);
         int valid = attributes()->m_aUXTimer3Valid;
-        event->put(attributes()->m_aUXTimer3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aUXTimer3Update, name(), 42, flag(valid));
+        if (event->write(attributes()->m_aUXTimer3) && event->writeInt32(flag(valid)))
+            trace.info(aUXTimer3Update, name(), 42, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002a) {
         event->setType(2, 43);
         int valid = attributes()->m_aCRequestPopupModeValid;
-        event->put(attributes()->m_aCRequestPopupMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCRequestPopupModeUpdate, name(), 43, flag(valid));
+        if (event->write(attributes()->m_aCRequestPopupMode) && event->writeInt32(flag(valid)))
+            trace.info(aCRequestPopupModeUpdate, name(), 43, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002b) {
         event->setType(2, 44);
         int valid = attributes()->m_aCStgONOffStateValid;
-        event->writeBool(attributes()->m_aCStgONOffState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCStgONOffStateUpdate, name(), 44, flag(valid));
+        if (event->writeBool(attributes()->m_aCStgONOffState) && event->writeInt32(flag(valid)))
+            trace.info(aCStgONOffStateUpdate, name(), 44, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002c) {
         event->setType(2, 45);
         int valid = attributes()->m_aCTempMetricsRearValid;
-        event->put(attributes()->m_aCTempMetricsRear);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aCTempMetricsRearUpdate, name(), 45, flag(valid));
+        if (event->write(attributes()->m_aCTempMetricsRear) && event->writeInt32(flag(valid)))
+            trace.info(aCTempMetricsRearUpdate, name(), 45, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(3595, sourceFile);
-    if (!send(event))
-        hbAssertFailed(3597, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(3595, sourceFile);
+        if (!send(event))
+            hbAssertFailed(3597, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(3604, sourceFile);
-done:
     if (event)
         event->destroy();
 }

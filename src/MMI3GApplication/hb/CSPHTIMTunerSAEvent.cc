@@ -55,24 +55,36 @@ struct CSPHTIMTunerSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const TIMMessageItem &value) __asm__("FUN_09112d80");
     void put(const TIMTimerItem &value) __asm__("FUN_09112f68");
     void put(const TIMStatus &value) __asm__("FUN_09113004");
     void put(const TIMMemoUsage &value) __asm__("FUN_09113070");
     void put(const TIMRecordingSettings &value) __asm__("FUN_091130e0");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHTIMTunerSAAttributes {
     char m_0[100];
@@ -140,103 +152,95 @@ void CSPHTIMTunerSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(955, sourceFile);
     CSPHTIMTunerSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(playbackResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_playbackResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_playbackResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_tIMMessageListValid;
         {
             const TIMMessageList &list = attributes()->m_tIMMessageList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMMessageListUpdate, name(), 1, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(tIMMessageListUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 2);
         int valid = attributes()->m_tIMTimerListValid;
         {
             const TIMTimerList &list = attributes()->m_tIMTimerList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMTimerListUpdate, name(), 2, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(tIMTimerListUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 3);
         int valid = attributes()->m_tIMStatusValid;
-        event->put(attributes()->m_tIMStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMStatusUpdate, name(), 3, flag(valid));
+        if (event->write(attributes()->m_tIMStatus) && event->writeInt32(flag(valid)))
+            trace.info(tIMStatusUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_tIMMemoUsageValid;
-        event->put(attributes()->m_tIMMemoUsage);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMMemoUsageUpdate, name(), 4, flag(valid));
+        if (event->write(attributes()->m_tIMMemoUsage) && event->writeInt32(flag(valid)))
+            trace.info(tIMMemoUsageUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_tIMAvailableValid;
-        event->writeInt32(attributes()->m_tIMAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMAvailableUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_tIMAvailable) && event->writeInt32(flag(valid)))
+            trace.info(tIMAvailableUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_tIMRecordingSettingsValid;
-        event->put(attributes()->m_tIMRecordingSettings);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tIMRecordingSettingsUpdate, name(), 6, flag(valid));
+        if (event->write(attributes()->m_tIMRecordingSettings) && event->writeInt32(flag(valid)))
+            trace.info(tIMRecordingSettingsUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1111, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1113, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1111, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1113, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1120, sourceFile);
-done:
     if (event)
         event->destroy();
 }

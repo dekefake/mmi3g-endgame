@@ -17,19 +17,30 @@ struct CSPHPowerManagementSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    bool writeInt32Value(int value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
 
 struct CSPHPowerManagementSAAttributes {
     char m_0[100];
@@ -88,11 +99,7 @@ void CSPHPowerManagementSA::onEvent(unsigned id)
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_powerManagementStateValid;
-        event->writeInt32(attributes()->m_powerManagementState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
+        if (!(event->writeInt32(attributes()->m_powerManagementState) && event->writeInt32Value(flag(valid))))
             goto fail;
         trace.info(powerManagementStateUpdate, name(), 1, flag(valid));
     } else {

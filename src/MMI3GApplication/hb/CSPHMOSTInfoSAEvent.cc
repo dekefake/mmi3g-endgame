@@ -42,22 +42,38 @@ struct CSPHMOSTInfoSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putInt16(short value) __asm__("FUN_08703dcc");
-    void writeInt16(const short &value) { putInt16(value); }
+    template <class T> bool writeInt16(const T &value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void put(const DeviceInfoData &value) __asm__("FUN_090d63a4");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHMOSTInfoSAAttributes {
     char m_0[100];
@@ -127,113 +143,92 @@ void CSPHMOSTInfoSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(612, sourceFile);
     CSPHMOSTInfoSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(deviceInfoResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_deviceInfoResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_deviceInfoValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt16(attributes()->m_deviceInfoValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_deviceInfoValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_deviceInfoResult) &&
+              event->writeInt32(attributes()->m_deviceInfoValue2) &&
+              event->writeInt16(attributes()->m_deviceInfoValue3) &&
+              event->writeInt32(attributes()->m_deviceInfoValue4))) {
+            result = EVENT_FAILED;
+        } else {
             const DeviceInfoValue5List &list = attributes()->m_deviceInfoValue5;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                short value = list.at(i);
-                event->writeInt16(value);
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    short value = list.at(i);
+                    if (!event->writeInt16(value)) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000001) {
         trace.info(fBlockListResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_deviceInfoResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_deviceInfoValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_deviceInfoResult) &&
+              event->writeInt32(attributes()->m_deviceInfoValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const FBlockListValue3List &list = attributes()->m_fBlockListValue3;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000002) {
         trace.info(groupAddressResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_deviceInfoResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt16(attributes()->m_deviceInfoValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_deviceInfoValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_groupAddressValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_deviceInfoResult) &&
+              event->writeInt16(attributes()->m_deviceInfoValue3) &&
+              event->writeInt32(attributes()->m_deviceInfoValue2) &&
+              event->writeInt32(attributes()->m_groupAddressValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_mostNodeCountValid;
-        event->writeInt16(attributes()->m_mostNodeCount);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mostNodeCountUpdate, name(), 1, flag(valid));
+        if (event->writeInt16(attributes()->m_mostNodeCount) && event->writeInt32(flag(valid)))
+            trace.info(mostNodeCountUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_mostCommunicationStateValid;
-        event->writeInt32(attributes()->m_mostCommunicationState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mostCommunicationStateUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_mostCommunicationState) && event->writeInt32(flag(valid)))
+            trace.info(mostCommunicationStateUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_deviceInfoDataValid;
-        event->put(attributes()->m_deviceInfoData);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(deviceInfoDataUpdate, name(), 3, flag(valid));
+        if (event->write(attributes()->m_deviceInfoData) && event->writeInt32(flag(valid)))
+            trace.info(deviceInfoDataUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(789, sourceFile);
-    if (!send(event))
-        hbAssertFailed(791, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(789, sourceFile);
+        if (!send(event))
+            hbAssertFailed(791, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(798, sourceFile);
-done:
     if (event)
         event->destroy();
 }

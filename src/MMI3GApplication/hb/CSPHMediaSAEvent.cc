@@ -144,18 +144,36 @@ struct CSPHMediaSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const ActiveMedia &value) __asm__("FUN_090cec8c");
     void put(const PlaybackFolderItem &value) __asm__("FUN_090ceb94");
     void put(const MediaListItem &value) __asm__("FUN_090ce75c");
@@ -165,12 +183,19 @@ struct CSPHMediaSAEvent {
     void put(const PlaybackModeListItem &value) __asm__("FUN_090ce3c4");
     void put(const AudioStreamListItem &value) __asm__("FUN_090ce44c");
     void put(const DetailInfoResult &value) __asm__("FUN_090ce858");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHMediaSAAttributes {
     char m_0[100];
@@ -288,397 +313,342 @@ void CSPHMediaSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(2566, sourceFile);
     CSPHMediaSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(listResponse, name(), 2004);
         event->setType(4, 2004);
         {
             const ListResultList &list = attributes()->m_listResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_listValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_listValue2))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(cmdBlockedResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_cmdBlockedResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_cmdBlockedResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(ratingResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt64(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_ratingValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_result) && event->writeInt64(attributes()->m_ratingValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(detailInfoResponse, name(), 2005);
         event->setType(4, 2005);
-        event->put(attributes()->m_detailInfoResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->write(attributes()->m_detailInfoResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(fullyQualifiedNameResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt64(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_fullyQualifiedNameValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_result) &&
+              event->writeString(attributes()->m_fullyQualifiedNameValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(tempPMLRequestResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt64(attributes()->m_tempPMLRequestResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt64(attributes()->m_tempPMLRequestResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(resetFactorySettingsResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_resetFactorySettingsResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_resetFactorySettingsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_resetFactorySettingsResult) &&
+              event->writeBool(attributes()->m_resetFactorySettingsValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(dvdEventResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_dvdEventResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_dvdEventResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 10);
         int valid = attributes()->m_browseModeValid;
-        event->writeInt32(attributes()->m_browseMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browseModeUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_browseMode) && event->writeInt32(flag(valid)))
+            trace.info(browseModeUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_contentFilterValid;
-        event->writeBool(attributes()->m_contentFilter);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(contentFilterUpdate, name(), 11, flag(valid));
+        if (event->writeBool(attributes()->m_contentFilter) && event->writeInt32(flag(valid)))
+            trace.info(contentFilterUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 12);
         int valid = attributes()->m_loaderStateValid;
-        event->writeInt32(attributes()->m_loaderState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(loaderStateUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_loaderState) && event->writeInt32(flag(valid)))
+            trace.info(loaderStateUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 13);
         int valid = attributes()->m_playbackStateValid;
-        event->writeInt32(attributes()->m_playbackState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playbackStateUpdate, name(), 13, flag(valid));
+        if (event->writeInt32(attributes()->m_playbackState) && event->writeInt32(flag(valid)))
+            trace.info(playbackStateUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 14);
         int valid = attributes()->m_activeMediaValid;
-        event->put(attributes()->m_activeMedia);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeMediaUpdate, name(), 14, flag(valid));
+        if (event->write(attributes()->m_activeMedia) && event->writeInt32(flag(valid)))
+            trace.info(activeMediaUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 15);
         int valid = attributes()->m_playbackFolderValid;
         const PlaybackFolderList &list = attributes()->m_playbackFolder;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playbackFolderUpdate, name(), 15, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(playbackFolderUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 16);
         int valid = attributes()->m_browseFolderValid;
         const BrowseFolderList &list = attributes()->m_browseFolder;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(browseFolderUpdate, name(), 16, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(browseFolderUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 17);
         int valid = attributes()->m_mediaListValid;
         const MediaList &list = attributes()->m_mediaList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(mediaListUpdate, name(), 17, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(mediaListUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 19);
         int valid = attributes()->m_deviceListValid;
         const DeviceList &list = attributes()->m_deviceList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(deviceListUpdate, name(), 19, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(deviceListUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 18);
         int valid = attributes()->m_capabilitiesValid;
-        event->put(attributes()->m_capabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(capabilitiesUpdate, name(), 18, flag(valid));
+        if (event->write(attributes()->m_capabilities) && event->writeInt32(flag(valid)))
+            trace.info(capabilitiesUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 20);
         int valid = attributes()->m_playPositionValid;
-        event->put(attributes()->m_playPosition);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playPositionUpdate, name(), 20, flag(valid));
+        if (event->write(attributes()->m_playPosition) && event->writeInt32(flag(valid)))
+            trace.info(playPositionUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 8);
         int valid = attributes()->m_playbackModeListValid;
         const PlaybackModeList &list = attributes()->m_playbackModeList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playbackModeListUpdate, name(), 8, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(playbackModeListUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 9);
         int valid = attributes()->m_playbackModeValid;
-        event->writeInt32(attributes()->m_playbackMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playbackModeUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_playbackMode) && event->writeInt32(flag(valid)))
+            trace.info(playbackModeUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 21);
         int valid = attributes()->m_listSizeValid;
-        event->writeInt64(attributes()->m_listSize);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(listSizeUpdate, name(), 21, flag(valid));
+        if (event->writeInt64(attributes()->m_listSize) && event->writeInt32(flag(valid)))
+            trace.info(listSizeUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 22);
         int valid = attributes()->m_activeVideoAngleValid;
-        event->writeInt64(attributes()->m_activeVideoAngle);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeVideoAngleUpdate, name(), 22, flag(valid));
+        if (event->writeInt64(attributes()->m_activeVideoAngle) && event->writeInt32(flag(valid)))
+            trace.info(activeVideoAngleUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 7);
         int valid = attributes()->m_numVideoAnglesValid;
-        event->writeInt64(attributes()->m_numVideoAngles);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(numVideoAnglesUpdate, name(), 7, flag(valid));
+        if (event->writeInt64(attributes()->m_numVideoAngles) && event->writeInt32(flag(valid)))
+            trace.info(numVideoAnglesUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 23);
         int valid = attributes()->m_audioStreamListValid;
         const AudioStreamList &list = attributes()->m_audioStreamList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(audioStreamListUpdate, name(), 23, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(audioStreamListUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 24);
         int valid = attributes()->m_activeAudioStreamValid;
-        event->writeInt64(attributes()->m_activeAudioStream);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeAudioStreamUpdate, name(), 24, flag(valid));
+        if (event->writeInt64(attributes()->m_activeAudioStream) && event->writeInt32(flag(valid)))
+            trace.info(activeAudioStreamUpdate, name(), 24, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 25);
         int valid = attributes()->m_subtitleListValid;
         const SubtitleList &list = attributes()->m_subtitleList;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->writeInt64(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeInt64(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(subtitleListUpdate, name(), 25, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(subtitleListUpdate, name(), 25, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 26);
         int valid = attributes()->m_activeSubtitleValid;
-        event->writeInt64(attributes()->m_activeSubtitle);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeSubtitleUpdate, name(), 26, flag(valid));
+        if (event->writeInt64(attributes()->m_activeSubtitle) && event->writeInt32(flag(valid)))
+            trace.info(activeSubtitleUpdate, name(), 26, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 6);
         int valid = attributes()->m_preferredLanguageValid;
-        event->putString(attributes()->m_preferredLanguage);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(preferredLanguageUpdate, name(), 6, flag(valid));
+        if (event->writeString(attributes()->m_preferredLanguage) && event->writeInt32(flag(valid)))
+            trace.info(preferredLanguageUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 5);
         int valid = attributes()->m_cmdBlockingMaskValid;
-        event->writeInt32(attributes()->m_cmdBlockingMask);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(cmdBlockingMaskUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_cmdBlockingMask) && event->writeInt32(flag(valid)))
+            trace.info(cmdBlockingMaskUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 4);
         int valid = attributes()->m_videoNormValid;
-        event->writeInt32(attributes()->m_videoNorm);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(videoNormUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_videoNorm) && event->writeInt32(flag(valid)))
+            trace.info(videoNormUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000017) {
         event->setType(2, 3);
         int valid = attributes()->m_videoFormatValid;
-        event->writeInt64(attributes()->m_videoFormat);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(videoFormatUpdate, name(), 3, flag(valid));
+        if (event->writeInt64(attributes()->m_videoFormat) && event->writeInt32(flag(valid)))
+            trace.info(videoFormatUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000018) {
         event->setType(2, 2);
         int valid = attributes()->m_parentalMLValid;
-        event->writeInt64(attributes()->m_parentalML);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(parentalMLUpdate, name(), 2, flag(valid));
+        if (event->writeInt64(attributes()->m_parentalML) && event->writeInt32(flag(valid)))
+            trace.info(parentalMLUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000019) {
         event->setType(2, 1);
         int valid = attributes()->m_syncedFilesSinceActivationValid;
-        event->writeInt64(attributes()->m_syncedFilesSinceActivation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(syncedFilesSinceActivationUpdate, name(), 1, flag(valid));
+        if (event->writeInt64(attributes()->m_syncedFilesSinceActivation) && event->writeInt32(flag(valid)))
+            trace.info(syncedFilesSinceActivationUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(3206, sourceFile);
-    if (!send(event))
-        hbAssertFailed(3208, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(3206, sourceFile);
+        if (!send(event))
+            hbAssertFailed(3208, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(3215, sourceFile);
-done:
     if (event)
         event->destroy();
 }

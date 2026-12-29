@@ -60,25 +60,51 @@ struct CSPHSwdlProgressSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt16(short value) __asm__("FUN_08703dcc");
+    bool writeInt16(short value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void putByte(char value) __asm__("FUN_090c11b8");
-    template <class T> void writeByte(const T &value) { putByte(value); }
+    template <class T> bool writeByte(const T &value)
+    {
+        putByte(value);
+        return isWritten();
+    }
     void put(const GeneralProgress &value) __asm__("FUN_091062d8");
     void put(const DevicesOverviewProgressItem &value) __asm__("FUN_091063b4");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHSwdlProgressSAAttributes {
     char m_0[100];
@@ -161,157 +187,127 @@ void CSPHSwdlProgressSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(733, sourceFile);
     CSPHSwdlProgressSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(getStaticProgressDetailsResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_getStaticProgressDetailsResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getStaticProgressDetailsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt16(attributes()->m_getStaticProgressDetailsValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getStaticProgressDetailsValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_getStaticProgressDetailsResult) &&
+              event->writeInt32(attributes()->m_getStaticProgressDetailsValue2) &&
+              event->writeInt16(attributes()->m_getStaticProgressDetailsValue3) &&
+              event->writeString(attributes()->m_getStaticProgressDetailsValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(getDynamicProgressDetailsResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_getDynamicProgressDetailsResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeByte(attributes()->m_getDynamicProgressDetailsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getDynamicProgressDetailsValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_getDynamicProgressDetailsResult) &&
+              event->writeByte(attributes()->m_getDynamicProgressDetailsValue2) &&
+              event->writeString(attributes()->m_getDynamicProgressDetailsValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(indicatePopUpResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeByte(attributes()->m_indicatePopUpValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_indicatePopUpValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_indicatePopUpValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_indicatePopUpValue6);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeString(attributes()->m_result2) &&
+              event->writeByte(attributes()->m_indicatePopUpValue3) &&
+              event->writeInt32(attributes()->m_indicatePopUpValue4) &&
+              event->writeInt32(attributes()->m_indicatePopUpValue5) &&
+              event->writeString(attributes()->m_indicatePopUpValue6)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(indicateDismissPopUpResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeString(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_generalProgressValid;
-        event->put(attributes()->m_generalProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(generalProgressUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_generalProgress) && event->writeInt32(flag(valid)))
+            trace.info(generalProgressUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_devicesOverviewProgressValid;
         const DevicesOverviewProgressList &list = attributes()->m_devicesOverviewProgress;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->write(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(devicesOverviewProgressUpdate, name(), 2, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(devicesOverviewProgressUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_triggerPanelValid;
-        event->writeInt32(attributes()->m_triggerPanel);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(triggerPanelUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_triggerPanel) && event->writeInt32(flag(valid)))
+            trace.info(triggerPanelUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_lostDevicesValid;
         const LostDevicesList &list = attributes()->m_lostDevices;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->putString(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeString(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(lostDevicesUpdate, name(), 4, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(lostDevicesUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_overviewStatusValid;
-        event->writeInt32(attributes()->m_overviewStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(overviewStatusUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_overviewStatus) && event->writeInt32(flag(valid)))
+            trace.info(overviewStatusUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_activeDevicesValid;
         const ActiveDevicesList &list = attributes()->m_activeDevices;
         int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->putString(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(count)) {
+            result = EVENT_FAILED;
+        } else {
+            for (int i = 0; i < count; ++i) {
+                if (!event->writeString(list.at(i))) {
+                    result = EVENT_FAILED;
+                    break;
+                }
+            }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeDevicesUpdate, name(), 6, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(activeDevicesUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(990, sourceFile);
-    if (!send(event))
-        hbAssertFailed(992, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(990, sourceFile);
+        if (!send(event))
+            hbAssertFailed(992, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(999, sourceFile);
-done:
     if (event)
         event->destroy();
 }

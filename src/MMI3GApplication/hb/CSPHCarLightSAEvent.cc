@@ -40,6 +40,7 @@ struct CSPHCarLightSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
@@ -47,16 +48,31 @@ struct CSPHCarLightSAEvent {
     }
     void put(const ATTRINTLIGHTCAPABILITIES &value) __asm__("FUN_090b2610");
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const ATTREXTLIGHTCAPABILITIES &value) __asm__("FUN_090b2568");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarLightSAAttributes {
     char m_0[100];
@@ -142,179 +158,132 @@ void CSPHCarLightSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1019, sourceFile);
     CSPHCarLightSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc000000d) {
         event->setType(2, 1);
         int valid = attributes()->m_aTTRINTLIGHTCAPABILITIESValid;
-        event->put(attributes()->m_aTTRINTLIGHTCAPABILITIES);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTCAPABILITIESUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_aTTRINTLIGHTCAPABILITIES) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTCAPABILITIESUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 2);
         int valid = attributes()->m_aTTRINTLIGHTACTIVEPROFILEValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTACTIVEPROFILE);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTACTIVEPROFILEUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTACTIVEPROFILE) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTACTIVEPROFILEUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 3);
         int valid = attributes()->m_aTTRINTLIGHTSTANDARDValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTSTANDARD);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTSTANDARDUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTSTANDARD) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTSTANDARDUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 4);
         int valid = attributes()->m_aTTRINTLIGHTHIGHWAYValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTHIGHWAY);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTHIGHWAYUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTHIGHWAY) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTHIGHWAYUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 5);
         int valid = attributes()->m_aTTRINTLIGHTCITYValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTCITY);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTCITYUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTCITY) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTCITYUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 6);
         int valid = attributes()->m_aTTRINTLIGHTCOCKPITValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTCOCKPIT);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTCOCKPITUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTCOCKPIT) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTCOCKPITUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 7);
         int valid = attributes()->m_aTTRINTLIGHTFONDValid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTFOND);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTFONDUpdate, name(), 7, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTFOND) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTFONDUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 8);
         int valid = attributes()->m_aTTRINTLIGHTADDON1Valid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTADDON1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTADDON1Update, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTADDON1) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTADDON1Update, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 9);
         int valid = attributes()->m_aTTRINTLIGHTADDON2Valid;
-        event->writeInt32(attributes()->m_aTTRINTLIGHTADDON2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTRINTLIGHTADDON2Update, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTRINTLIGHTADDON2) && event->writeInt32(flag(valid)))
+            trace.info(aTTRINTLIGHTADDON2Update, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 10);
         int valid = attributes()->m_aTTREXTLIGHTCAPABILITIESValid;
-        event->put(attributes()->m_aTTREXTLIGHTCAPABILITIES);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTCAPABILITIESUpdate, name(), 10, flag(valid));
+        if (event->write(attributes()->m_aTTREXTLIGHTCAPABILITIES) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTCAPABILITIESUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 11);
         int valid = attributes()->m_aTTREXTLIGHTCOMINGHOMEValid;
-        event->writeInt32(attributes()->m_aTTREXTLIGHTCOMINGHOME);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTCOMINGHOMEUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTREXTLIGHTCOMINGHOME) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTCOMINGHOMEUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 12);
         int valid = attributes()->m_aTTREXTLIGHTLEAVINGHOMEValid;
-        event->writeBool(attributes()->m_aTTREXTLIGHTLEAVINGHOME);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTLEAVINGHOMEUpdate, name(), 12, flag(valid));
+        if (event->writeBool(attributes()->m_aTTREXTLIGHTLEAVINGHOME) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTLEAVINGHOMEUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 13);
         int valid = attributes()->m_aTTREXTLIGHTSWITCHONSENSITIVITYValid;
-        event->writeInt32(attributes()->m_aTTREXTLIGHTSWITCHONSENSITIVITY);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTSWITCHONSENSITIVITYUpdate, name(), 13, flag(valid));
+        if (event->writeInt32(attributes()->m_aTTREXTLIGHTSWITCHONSENSITIVITY) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTSWITCHONSENSITIVITYUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 14);
         int valid = attributes()->m_aTTREXTLIGHTFULLBEAMValid;
-        event->writeBool(attributes()->m_aTTREXTLIGHTFULLBEAM);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTFULLBEAMUpdate, name(), 14, flag(valid));
+        if (event->writeBool(attributes()->m_aTTREXTLIGHTFULLBEAM) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTFULLBEAMUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 15);
         int valid = attributes()->m_aTTREXTLIGHTDAYLIGHTValid;
-        event->writeBool(attributes()->m_aTTREXTLIGHTDAYLIGHT);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTDAYLIGHTUpdate, name(), 15, flag(valid));
+        if (event->writeBool(attributes()->m_aTTREXTLIGHTDAYLIGHT) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTDAYLIGHTUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 16);
         int valid = attributes()->m_aTTREXTLIGHTTOURISTLIGHTValid;
-        event->writeBool(attributes()->m_aTTREXTLIGHTTOURISTLIGHT);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(aTTREXTLIGHTTOURISTLIGHTUpdate, name(), 16, flag(valid));
+        if (event->writeBool(attributes()->m_aTTREXTLIGHTTOURISTLIGHT) && event->writeInt32(flag(valid)))
+            trace.info(aTTREXTLIGHTTOURISTLIGHTUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1301, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1303, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1301, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1303, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1310, sourceFile);
-done:
     if (event)
         event->destroy();
 }

@@ -16972,3 +16972,9 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **A `short` parameter stored to the frame and read back while the next one stays in its register**: `const short` parameters handed to inline setters that take `const short &` (`CGDTCPDebugRequest::send`).
 - **The address of a local kept in a call-saved register from its construction to its use**: its constructor is an inline one that calls an init function with `this` (`formatBlockValue`).
 - **A lifted function that matches as C but not when written out**: compile the lifted text as C++ first, then replace one access at a time; the step that breaks it names the shape.
+
+- **`write(x); if (status() != -1) goto fail;` after every write, one shared failure block and a second exit for an unknown id**: write methods that return `bool` (`put(value); return isWritten();`) in `&&` chains, and a
+  result `enum { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN }` tested after the `if`/`else if` chain. The success value must not be 0, or it shares a register with `i = 0` of the loops. A loop sets the result and breaks, and what
+  follows it tests the result again (`hb/CSPH*SAEvent.cc`).
+- **`mov #0,rN ... mov #1,rN; extu.b; tst` left behind by such a chain**: an argument is converted to the `const T &` parameter, and its temporary keeps the condition from being split. Make the method a template on the
+  argument type. With only one known id the address of the status is hoisted into the failure block, which a result variable prevents (`hb/CSPHPhonoConvSAEvent.cc`).

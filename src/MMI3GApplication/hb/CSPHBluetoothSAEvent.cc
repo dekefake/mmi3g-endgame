@@ -92,29 +92,50 @@ struct CSPHBluetoothSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const DiscoveredDevices &value) __asm__("FUN_09097400");
     void put(const TranslateItem &value) __asm__("FUN_09096464");
     void put(const TrustedDevicesItem &value) __asm__("FUN_09096560");
     void put(const PasskeyState &value) __asm__("FUN_09096664");
     void put(const ServiceRequestState &value) __asm__("FUN_09096750");
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void put(const IncomingServiceRequest &value) __asm__("FUN_09096814");
     void put(const MasterRoleRequestError &value) __asm__("FUN_090968d0");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHBluetoothSAAttributes {
     char m_0[100];
@@ -201,299 +222,236 @@ void CSPHBluetoothSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1601, sourceFile);
     CSPHBluetoothSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000001) {
         trace.info(connectServiceResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_connectServiceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_connectServiceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_connectServiceResult) &&
+              event->writeString(attributes()->m_connectServiceValue2) &&
+              event->writeInt32(attributes()->m_connectServiceValue3) &&
+              event->writeInt32(attributes()->m_connectServiceValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(abortConnectServiceResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(disconnectServiceResponse, name(), 2002);
         event->setType(4, 2002);
-        event->putString(attributes()->m_connectServiceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_connectServiceResult) &&
+              event->writeInt32(attributes()->m_connectServiceValue3) &&
+              event->writeInt32(attributes()->m_connectServiceValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(getServicesResponse, name(), 2003);
         event->setType(4, 2003);
-        event->putString(attributes()->m_connectServiceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_connectServiceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeString(attributes()->m_connectServiceResult) &&
+              event->writeString(attributes()->m_connectServiceValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const GetServicesValue1List &list = attributes()->m_getServicesValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(inquiryResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_inquiryResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_inquiryResult) &&
+              event->writeInt32(attributes()->m_connectServiceValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(abortInquiryResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(passkeyResponseResponse, name(), 2006);
         event->setType(4, 2006);
-        event->putString(attributes()->m_connectServiceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_connectServiceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_connectServiceResult) &&
+              event->writeString(attributes()->m_connectServiceValue2) &&
+              event->writeInt32(attributes()->m_connectServiceValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(removeAuthenticationResponse, name(), 2007);
         event->setType(4, 2007);
-        event->putString(attributes()->m_connectServiceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_connectServiceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_connectServiceResult) &&
+              event->writeString(attributes()->m_connectServiceValue2) &&
+              event->writeInt32(attributes()->m_connectServiceValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(switchBTStateResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(reconnectAbortResponse, name(), 2009);
         event->setType(4, 2009);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x80000009) {
         trace.info(reconnectContinueResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(restoreFactorySettingsResponse, name(), 2011);
         event->setType(4, 2011);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000c) {
         trace.info(acceptIncomingServiceRequestResponse, name(), 2012);
         event->setType(4, 2012);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000d) {
         trace.info(setCurrentSDPRecordResponse, name(), 2013);
         event->setType(4, 2013);
-        event->writeInt32(attributes()->m_connectServiceValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_connectServiceValue4))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 1);
         int valid = attributes()->m_accessibleModeValid;
-        event->writeInt32(attributes()->m_accessibleMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(accessibleModeUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_accessibleMode) && event->writeInt32(flag(valid)))
+            trace.info(accessibleModeUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 2);
         int valid = attributes()->m_bTStateValid;
-        event->writeInt32(attributes()->m_bTState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bTStateUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_bTState) && event->writeInt32(flag(valid)))
+            trace.info(bTStateUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 3);
         int valid = attributes()->m_discoveredDevicesValid;
-        event->put(attributes()->m_discoveredDevices);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(discoveredDevicesUpdate, name(), 3, flag(valid));
+        if (event->write(attributes()->m_discoveredDevices) && event->writeInt32(flag(valid)))
+            trace.info(discoveredDevicesUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 4);
         int valid = attributes()->m_translateValid;
         {
             const TranslateList &list = attributes()->m_translate;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(translateUpdate, name(), 4, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(translateUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 5);
         int valid = attributes()->m_trustedDevicesValid;
         {
             const TrustedDevicesList &list = attributes()->m_trustedDevices;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(trustedDevicesUpdate, name(), 5, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(trustedDevicesUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 6);
         int valid = attributes()->m_passkeyStateValid;
-        event->put(attributes()->m_passkeyState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(passkeyStateUpdate, name(), 6, flag(valid));
+        if (event->write(attributes()->m_passkeyState) && event->writeInt32(flag(valid)))
+            trace.info(passkeyStateUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 7);
         int valid = attributes()->m_serviceRequestStateValid;
-        event->put(attributes()->m_serviceRequestState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(serviceRequestStateUpdate, name(), 7, flag(valid));
+        if (event->write(attributes()->m_serviceRequestState) && event->writeInt32(flag(valid)))
+            trace.info(serviceRequestStateUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 8);
         int valid = attributes()->m_userFriendlyNameValid;
-        event->putString(attributes()->m_userFriendlyName);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(userFriendlyNameUpdate, name(), 8, flag(valid));
+        if (event->writeString(attributes()->m_userFriendlyName) && event->writeInt32(flag(valid)))
+            trace.info(userFriendlyNameUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 9);
         int valid = attributes()->m_reconnectIndicatorValid;
-        event->writeInt64(attributes()->m_reconnectIndicator);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(reconnectIndicatorUpdate, name(), 9, flag(valid));
+        if (event->writeInt64(attributes()->m_reconnectIndicator) && event->writeInt32(flag(valid)))
+            trace.info(reconnectIndicatorUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 10);
         int valid = attributes()->m_incomingServiceRequestValid;
-        event->put(attributes()->m_incomingServiceRequest);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(incomingServiceRequestUpdate, name(), 10, flag(valid));
+        if (event->write(attributes()->m_incomingServiceRequest) && event->writeInt32(flag(valid)))
+            trace.info(incomingServiceRequestUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_supportedBTProfilesValid;
-        event->writeInt64(attributes()->m_supportedBTProfiles);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(supportedBTProfilesUpdate, name(), 11, flag(valid));
+        if (event->writeInt64(attributes()->m_supportedBTProfiles) && event->writeInt32(flag(valid)))
+            trace.info(supportedBTProfilesUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 12);
         int valid = attributes()->m_currentSDPRecordValid;
-        event->writeInt64(attributes()->m_currentSDPRecord);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currentSDPRecordUpdate, name(), 12, flag(valid));
+        if (event->writeInt64(attributes()->m_currentSDPRecord) && event->writeInt32(flag(valid)))
+            trace.info(currentSDPRecordUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_masterRoleRequestErrorValid;
-        event->put(attributes()->m_masterRoleRequestError);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(masterRoleRequestErrorUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_masterRoleRequestError) && event->writeInt32(flag(valid)))
+            trace.info(masterRoleRequestErrorUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(2100, sourceFile);
-    if (!send(event))
-        hbAssertFailed(2102, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(2100, sourceFile);
+        if (!send(event))
+            hbAssertFailed(2102, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(2109, sourceFile);
-done:
     if (event)
         event->destroy();
 }

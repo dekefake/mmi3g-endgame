@@ -25,19 +25,26 @@ struct CSPHDisplayManagementSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHDisplayManagementSAAttributes {
     char m_0[100];
@@ -102,103 +109,66 @@ void CSPHDisplayManagementSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1132, sourceFile);
     CSPHDisplayManagementSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000002) {
         trace.info(getExtentsResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getExtentsValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getExtentsValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_getExtentsValue2) &&
+              event->writeInt32(attributes()->m_getExtentsValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(activeContextResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_activeContextResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_activeContextResult) && event->writeInt32(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(fadeStartedResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(fadeCompleteResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_result2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(getDisplayPowerResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_result2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getDisplayPowerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result2) && event->writeInt32(attributes()->m_getDisplayPowerValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(getBrightnessResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getBrightnessValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_getBrightnessValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(getContrastResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getContrastValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_getContrastValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(getColorResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getColorValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_getColorValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(getTintResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_result);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getTintValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_result) && event->writeInt32(attributes()->m_getTintValue2)))
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1316, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1318, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1316, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1318, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1325, sourceFile);
-done:
     if (event)
         event->destroy();
 }

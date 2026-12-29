@@ -286,26 +286,54 @@ struct CSPHNavigationSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void put(const SoPosPositionDescription &value) __asm__("FUN_090dfe88");
     void put(const RgCurrentRoute &value) __asm__("FUN_090e01b4");
     void put(const LiGetStateResult &value) __asm__("FUN_090df9bc");
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const LiValueListResult &value) __asm__("FUN_090dfdd0");
     void putInt16(short value) __asm__("FUN_08703dcc");
+    bool writeInt16(short value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
     void put(const LiTryBestMatchValue2 &value) __asm__("FUN_090dffc0");
     void put(const DmLastDestinationsItem &value) __asm__("FUN_090dcab0");
     void putAlternate(const DmLastDestinationsItem &value) __asm__("FUN_090dc8f8");
+    bool writeAlternate(const DmLastDestinationsItem &value)
+    {
+        putAlternate(value);
+        return isWritten();
+    }
     void put(const RgCurrentRouteOptions &value) __asm__("FUN_090dcc54");
     void put(const RgLaneRecommendationItem &value) __asm__("FUN_090dcd58");
     void put(const RgDestinationInfoItem &value) __asm__("FUN_090dd4dc");
@@ -321,12 +349,19 @@ struct CSPHNavigationSAEvent {
     void put(const RgTurnItem &value) __asm__("FUN_090df87c");
     void put(const DistanceToNextManeuver &value) __asm__("FUN_090dd79c");
     void put(const CurrentSegmentIdItem &value) __asm__("FUN_090dc9a0");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHNavigationSAAttributes {
     char m_0[100];
@@ -564,1180 +599,963 @@ void CSPHNavigationSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(6381, sourceFile);
     CSPHNavigationSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000004) {
         trace.info(dmLastDestinationsGetResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt64(attributes()->m_dmLastDestinationsGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_dmLastDestinationsGetValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_dmLastDestinationsGetResult) &&
+              event->write(attributes()->m_dmLastDestinationsGetValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(dmRecentRoutesGetResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt64(attributes()->m_dmLastDestinationsGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_dmRecentRoutesGetValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_dmLastDestinationsGetResult) &&
+              event->write(attributes()->m_dmRecentRoutesGetValue1)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(dmResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt64(attributes()->m_dmLastDestinationsGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_dmValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_dmLastDestinationsGetResult) &&
+              event->writeInt64(attributes()->m_dmValue1)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(liGetStateResponse, name(), 2004);
         event->setType(4, 2004);
-        event->put(attributes()->m_liGetStateResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->write(attributes()->m_liGetStateResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(liResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt64(attributes()->m_liResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt64(attributes()->m_liResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(lispUpdateSpellerResponse, name(), 2006);
         event->setType(4, 2006);
-        event->putString(attributes()->m_lispUpdateSpellerResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_lispUpdateSpellerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_lispUpdateSpellerValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_lispUpdateSpellerValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_lispUpdateSpellerValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_lispUpdateSpellerValue6);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_lispUpdateSpellerValue7);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_lispUpdateSpellerValue8);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_lispUpdateSpellerValue9);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_liResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_lispUpdateSpellerResult) &&
+              event->writeInt32(attributes()->m_lispUpdateSpellerValue2) &&
+              event->writeBool(attributes()->m_lispUpdateSpellerValue3) &&
+              event->writeBool(attributes()->m_lispUpdateSpellerValue4) &&
+              event->writeString(attributes()->m_lispUpdateSpellerValue5) &&
+              event->writeInt32(attributes()->m_lispUpdateSpellerValue6) &&
+              event->writeInt32(attributes()->m_lispUpdateSpellerValue7) &&
+              event->writeBool(attributes()->m_lispUpdateSpellerValue8) &&
+              event->writeBool(attributes()->m_lispUpdateSpellerValue9) &&
+              event->writeInt64(attributes()->m_liResult)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(liCurrentStateResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeBool(attributes()->m_liCurrentStateResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_liCurrentStateValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_liCurrentStateValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_liCurrentStateValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_liCurrentStateValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeBool(attributes()->m_liCurrentStateResult) &&
+              event->write(attributes()->m_liCurrentStateValue2) &&
+              event->writeBool(attributes()->m_liCurrentStateValue3) &&
+              event->writeBool(attributes()->m_liCurrentStateValue4) &&
+              event->writeBool(attributes()->m_liCurrentStateValue5))) {
+            result = EVENT_FAILED;
+        } else {
             const RrdCalculationInfoList &list = attributes()->m_liCurrentStateValue6;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_liResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt64(attributes()->m_liResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(liValueListResponse, name(), 2008);
         event->setType(4, 2008);
-        event->put(attributes()->m_liValueListResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_liValueListValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->write(attributes()->m_liValueListResult) && event->writeInt64(attributes()->m_liValueListValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(poiGetDetailsResponse, name(), 2009);
         event->setType(4, 2009);
-        event->put(attributes()->m_poiGetDetailsResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->write(attributes()->m_poiGetDetailsResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000c) {
         trace.info(poiValueListResponse, name(), 2010);
         event->setType(4, 2010);
-        event->put(attributes()->m_liValueListResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_liValueListValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->write(attributes()->m_liValueListResult) && event->writeInt64(attributes()->m_liValueListValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000009) {
         trace.info(sdsFileFromDBIDGetResponse, name(), 2011);
         event->setType(4, 2011);
-        event->putString(attributes()->m_sdsFileFromDBIDGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsFileFromDBIDGetValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_sdsFileFromDBIDGetResult) &&
+              event->writeInt32(attributes()->m_sdsFileFromDBIDGetValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(sdsFileInfoResponse, name(), 2012);
         event->setType(4, 2012);
         {
             const NavMediaList &list = attributes()->m_sdsFileInfoResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        {
+        if (result == EVENT_WRITTEN) {
             const NavMediaList &list = attributes()->m_sdsFileInfoValue2;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_sdsFileInfoValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_sdsFileInfoValue3))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(sdsFileStatusResponse, name(), 2013);
         event->setType(4, 2013);
-        event->putString(attributes()->m_sdsFileFromDBIDGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsFileStatusValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsFileStatusValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsFileStatusValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_sdsFileFromDBIDGetResult) &&
+              event->writeInt32(attributes()->m_sdsFileStatusValue1) &&
+              event->writeInt32(attributes()->m_sdsFileStatusValue2) &&
+              event->writeInt32(attributes()->m_sdsFileStatusValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000e) {
         trace.info(sdsSetPoiModeResponse, name(), 2014);
         event->setType(4, 2014);
     } else if (id == 0x8000000f) {
         trace.info(sdsSetDestinationResponse, name(), 2015);
         event->setType(4, 2015);
-        event->putString(attributes()->m_sdsFileFromDBIDGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsSetDestinationValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsFileFromDBIDGetValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_sdsFileFromDBIDGetResult) &&
+              event->writeInt32(attributes()->m_sdsSetDestinationValue1) &&
+              event->writeInt32(attributes()->m_sdsFileFromDBIDGetValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000010) {
         trace.info(sdsSetPoiAttributeResponse, name(), 2016);
         event->setType(4, 2016);
-        event->writeInt32(attributes()->m_sdsSetPoiAttributeResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_sdsSetPoiAttributeResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000d) {
         trace.info(soSatellitesResponse, name(), 2017);
         event->setType(4, 2017);
-        event->writeInt64(attributes()->m_soSatellitesResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_soSatellitesValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt64(attributes()->m_soSatellitesResult) &&
+              event->writeInt64(attributes()->m_soSatellitesValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000011) {
         trace.info(liGetLocationDescriptionTransformResponse, name(), 2018);
         event->setType(4, 2018);
-        event->put(attributes()->m_liGetLocationDescriptionTransformResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->write(attributes()->m_liGetLocationDescriptionTransformResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000012) {
         trace.info(rmMakeRoutePersistentResponse, name(), 2019);
         event->setType(4, 2019);
-        event->writeInt64(attributes()->m_rmMakeRoutePersistentResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt64(attributes()->m_rmMakeRoutePersistentResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000013) {
         trace.info(liTryBestMatchResponse, name(), 2020);
         event->setType(4, 2020);
-        event->putInt16(attributes()->m_liTryBestMatchResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_liTryBestMatchValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt16(attributes()->m_liTryBestMatchResult) &&
+              event->write(attributes()->m_liTryBestMatchValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000014) {
         trace.info(etcGetCountryAbbreviationResponse, name(), 2021);
         event->setType(4, 2021);
-        event->putString(attributes()->m_etcGetCountryAbbreviationResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_liResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_etcGetCountryAbbreviationResult) &&
+              event->writeInt64(attributes()->m_liResult)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000015) {
         trace.info(sdsPoiShortcutSetResponse, name(), 2022);
         event->setType(4, 2022);
-        event->writeInt32(attributes()->m_sdsPoiShortcutSetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsSetPoiAttributeResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_sdsPoiShortcutSetResult) &&
+              event->writeInt32(attributes()->m_sdsSetPoiAttributeResult)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000016) {
         trace.info(trStartTraceRecordingResponse, name(), 2023);
         event->setType(4, 2023);
-        event->writeInt32(attributes()->m_trStartTraceRecordingResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_trStartTraceRecordingValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trStartTraceRecordingResult) &&
+              event->writeInt64(attributes()->m_trStartTraceRecordingValue2) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000017) {
         trace.info(trStopTraceRecordingResponse, name(), 2024);
         event->setType(4, 2024);
-        event->writeInt32(attributes()->m_trStopTraceRecordingResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_trStartTraceRecordingValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trStopTraceRecordingResult) &&
+              event->writeInt64(attributes()->m_trStartTraceRecordingValue2) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000018) {
         trace.info(trStoreTraceResponse, name(), 2025);
         event->setType(4, 2025);
-        event->writeInt32(attributes()->m_trStoreTraceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_trStoreTraceValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trStoreTraceResult) &&
+              event->writeInt64(attributes()->m_trStoreTraceValue2) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000019) {
         trace.info(trRenameTraceResponse, name(), 2026);
         event->setType(4, 2026);
-        event->writeInt32(attributes()->m_trRenameTraceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trRenameTraceResult) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001a) {
         trace.info(trDeleteTraceResponse, name(), 2027);
         event->setType(4, 2027);
-        event->writeInt32(attributes()->m_trDeleteTraceResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trDeleteTraceResult) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001b) {
         trace.info(trDeleteAllTracesResponse, name(), 2028);
         event->setType(4, 2028);
-        event->writeInt32(attributes()->m_trDeleteAllTracesResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_trStartTraceRecordingValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_trDeleteAllTracesResult) &&
+              event->writeInt32(attributes()->m_trStartTraceRecordingValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001c) {
         trace.info(trRestartGuidanceAfterRebootResponse, name(), 2029);
         event->setType(4, 2029);
-        event->writeInt32(attributes()->m_trRestartGuidanceAfterRebootResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_trRestartGuidanceAfterRebootResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001d) {
         trace.info(rmRouteAddResponse, name(), 2030);
         event->setType(4, 2030);
-        event->writeInt32(attributes()->m_rmRouteAddResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_rmRouteAddValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_rmRouteAddResult) &&
+              event->writeInt64(attributes()->m_rmRouteAddValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001e) {
         trace.info(rmRouteDeleteResponse, name(), 2031);
         event->setType(4, 2031);
-        event->writeInt32(attributes()->m_rmRouteDeleteResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_rmRouteDeleteResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000001f) {
         trace.info(rmRouteDeleteAllResponse, name(), 2032);
         event->setType(4, 2032);
-        event->writeInt32(attributes()->m_rmRouteDeleteAllResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_rmRouteDeleteAllResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000020) {
         trace.info(rmRouteGetResponse, name(), 2033);
         event->setType(4, 2033);
-        event->writeInt32(attributes()->m_rmRouteGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->put(attributes()->m_dmRecentRoutesGetValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_rmRouteGetResult) &&
+              event->write(attributes()->m_dmRecentRoutesGetValue1)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000021) {
         trace.info(rmRouteRenameResponse, name(), 2034);
         event->setType(4, 2034);
-        event->writeInt32(attributes()->m_rmRouteRenameResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_rmRouteRenameResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000022) {
         trace.info(sdsNaviDestinationDataTypeGetResponse, name(), 2035);
         event->setType(4, 2035);
-        event->writeInt32(attributes()->m_sdsNaviDestinationDataTypeGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_sdsNaviDestinationDataTypeGetResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000023) {
         trace.info(rgSetRouteGuidanceModeResponse, name(), 2000);
         event->setType(4, 2000);
     } else if (id == 0x80000024) {
         trace.info(updateCreateExportFileResponse, name(), 2036);
         event->setType(4, 2036);
-        event->writeInt32(attributes()->m_updateCreateExportFileResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_updateCreateExportFileValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_updateCreateExportFileResult) &&
+              event->writeBool(attributes()->m_updateCreateExportFileValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000025) {
         trace.info(updateImportFileResponse, name(), 2037);
         event->setType(4, 2037);
-        event->writeInt32(attributes()->m_updateCreateExportFileResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_updateCreateExportFileValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_updateCreateExportFileResult) &&
+              event->writeBool(attributes()->m_updateCreateExportFileValue2)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000026) {
         trace.info(languageSpellableCharactersResponse, name(), 2038);
         event->setType(4, 2038);
-        event->putString(attributes()->m_languageSpellableCharactersResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeString(attributes()->m_languageSpellableCharactersResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000027) {
         trace.info(rgNotPossibleResponse, name(), 2039);
         event->setType(4, 2039);
     } else if (id == 0x80000028) {
         trace.info(sdsScriptFileGetResponse, name(), 2040);
         event->setType(4, 2040);
-        event->writeInt32(attributes()->m_sdsPoiShortcutSetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_sdsFileFromDBIDGetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_sdsPoiShortcutSetResult) &&
+              event->writeString(attributes()->m_sdsFileFromDBIDGetResult)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000029) {
         trace.info(sdsDestinationGetResponse, name(), 2041);
         event->setType(4, 2041);
-        event->writeInt32(attributes()->m_sdsPoiShortcutSetResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_sdsDestinationGetValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_sdsDestinationGetValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_sdsDestinationGetValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_sdsPoiShortcutSetResult) &&
+              event->writeInt32(attributes()->m_sdsDestinationGetValue1) &&
+              event->writeString(attributes()->m_sdsDestinationGetValue2) &&
+              event->writeString(attributes()->m_sdsDestinationGetValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 1);
         int valid = attributes()->m_afaModeValid;
-        event->writeInt32(attributes()->m_afaMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(afaModeUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_afaMode) && event->writeInt32(flag(valid)))
+            trace.info(afaModeUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 2);
         int valid = attributes()->m_afaSpeakingValid;
-        event->writeBool(attributes()->m_afaSpeaking);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(afaSpeakingUpdate, name(), 2, flag(valid));
+        if (event->writeBool(attributes()->m_afaSpeaking) && event->writeInt32(flag(valid)))
+            trace.info(afaSpeakingUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 3);
         int valid = attributes()->m_diskDatabaseAccessValid;
-        event->writeBool(attributes()->m_diskDatabaseAccess);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(diskDatabaseAccessUpdate, name(), 3, flag(valid));
+        if (event->writeBool(attributes()->m_diskDatabaseAccess) && event->writeInt32(flag(valid)))
+            trace.info(diskDatabaseAccessUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 4);
         int valid = attributes()->m_etcDemoModeStateValid;
-        event->writeBool(attributes()->m_etcDemoModeState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcDemoModeStateUpdate, name(), 4, flag(valid));
+        if (event->writeBool(attributes()->m_etcDemoModeState) && event->writeInt32(flag(valid)))
+            trace.info(etcDemoModeStateUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 5);
         int valid = attributes()->m_etcLanguageLoadProgressValid;
-        event->writeInt64(attributes()->m_etcLanguageLoadProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcLanguageLoadProgressUpdate, name(), 5, flag(valid));
+        if (event->writeInt64(attributes()->m_etcLanguageLoadProgress) && event->writeInt32(flag(valid)))
+            trace.info(etcLanguageLoadProgressUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 6);
         int valid = attributes()->m_etcLanguageLoadStatusValid;
-        event->writeInt32(attributes()->m_etcLanguageLoadStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcLanguageLoadStatusUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_etcLanguageLoadStatus) && event->writeInt32(flag(valid)))
+            trace.info(etcLanguageLoadStatusUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 7);
         int valid = attributes()->m_etcMetricSystemValid;
-        event->writeInt32(attributes()->m_etcMetricSystem);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcMetricSystemUpdate, name(), 7, flag(valid));
+        if (event->writeInt32(attributes()->m_etcMetricSystem) && event->writeInt32(flag(valid)))
+            trace.info(etcMetricSystemUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 8);
         int valid = attributes()->m_dmLastDestinationsListValid;
         {
             const DmLastDestinationsList &list = attributes()->m_dmLastDestinationsList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(dmLastDestinationsListUpdate, name(), 8, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(dmLastDestinationsListUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 9);
         int valid = attributes()->m_dmRecentRoutesListValid;
         {
             const DmLastDestinationsList &list = attributes()->m_dmRecentRoutesList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putAlternate(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeAlternate(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(dmRecentRoutesListUpdate, name(), 9, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(dmRecentRoutesListUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 10);
         int valid = attributes()->m_lispIsSpellerActiveValid;
-        event->writeBool(attributes()->m_lispIsSpellerActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(lispIsSpellerActiveUpdate, name(), 10, flag(valid));
+        if (event->writeBool(attributes()->m_lispIsSpellerActive) && event->writeInt32(flag(valid)))
+            trace.info(lispIsSpellerActiveUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 11);
         int valid = attributes()->m_rgActiveValid;
-        event->writeBool(attributes()->m_rgActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgActiveUpdate, name(), 11, flag(valid));
+        if (event->writeBool(attributes()->m_rgActive) && event->writeInt32(flag(valid)))
+            trace.info(rgActiveUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 12);
         int valid = attributes()->m_rgAirDistanceToNextDestinationValid;
-        event->writeInt64(attributes()->m_rgAirDistanceToNextDestination);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgAirDistanceToNextDestinationUpdate, name(), 12, flag(valid));
+        if (event->writeInt64(attributes()->m_rgAirDistanceToNextDestination) && event->writeInt32(flag(valid)))
+            trace.info(rgAirDistanceToNextDestinationUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 13);
         int valid = attributes()->m_rgCurrentRouteValid;
-        event->put(attributes()->m_rgCurrentRoute);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgCurrentRouteUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_rgCurrentRoute) && event->writeInt32(flag(valid)))
+            trace.info(rgCurrentRouteUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 14);
         int valid = attributes()->m_rgCurrentRouteOptionsValid;
-        event->put(attributes()->m_rgCurrentRouteOptions);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgCurrentRouteOptionsUpdate, name(), 14, flag(valid));
+        if (event->write(attributes()->m_rgCurrentRouteOptions) && event->writeInt32(flag(valid)))
+            trace.info(rgCurrentRouteOptionsUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 15);
         int valid = attributes()->m_rgCurrentStreetValid;
-        event->putString(attributes()->m_rgCurrentStreet);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgCurrentStreetUpdate, name(), 15, flag(valid));
+        if (event->writeString(attributes()->m_rgCurrentStreet) && event->writeInt32(flag(valid)))
+            trace.info(rgCurrentStreetUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 16);
         int valid = attributes()->m_rgDirectionToNextDestinationValid;
-        event->putInt16(attributes()->m_rgDirectionToNextDestination);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgDirectionToNextDestinationUpdate, name(), 16, flag(valid));
+        if (event->writeInt16(attributes()->m_rgDirectionToNextDestination) && event->writeInt32(flag(valid)))
+            trace.info(rgDirectionToNextDestinationUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 17);
         int valid = attributes()->m_rgDistanceToNextDestinationValid;
-        event->writeInt64(attributes()->m_rgDistanceToNextDestination);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgDistanceToNextDestinationUpdate, name(), 17, flag(valid));
+        if (event->writeInt64(attributes()->m_rgDistanceToNextDestination) && event->writeInt32(flag(valid)))
+            trace.info(rgDistanceToNextDestinationUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 18);
         int valid = attributes()->m_rgLaneRecommendationValid;
         {
             const RgLaneRecommendationList &list = attributes()->m_rgLaneRecommendation;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgLaneRecommendationUpdate, name(), 18, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgLaneRecommendationUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 19);
         int valid = attributes()->m_rgStoppedValid;
-        event->writeBool(attributes()->m_rgStopped);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgStoppedUpdate, name(), 19, flag(valid));
+        if (event->writeBool(attributes()->m_rgStopped) && event->writeInt32(flag(valid)))
+            trace.info(rgStoppedUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 20);
         int valid = attributes()->m_rgTimeToNextDestinationValid;
-        event->writeInt64(attributes()->m_rgTimeToNextDestination);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgTimeToNextDestinationUpdate, name(), 20, flag(valid));
+        if (event->writeInt64(attributes()->m_rgTimeToNextDestination) && event->writeInt32(flag(valid)))
+            trace.info(rgTimeToNextDestinationUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 21);
         int valid = attributes()->m_rgTurnToStreetValid;
-        event->putString(attributes()->m_rgTurnToStreet);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgTurnToStreetUpdate, name(), 21, flag(valid));
+        if (event->writeString(attributes()->m_rgTurnToStreet) && event->writeInt32(flag(valid)))
+            trace.info(rgTurnToStreetUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 22);
         int valid = attributes()->m_rgUnfulfilledRouteOptionsValid;
-        event->put(attributes()->m_rgUnfulfilledRouteOptions);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgUnfulfilledRouteOptionsUpdate, name(), 22, flag(valid));
+        if (event->write(attributes()->m_rgUnfulfilledRouteOptions) && event->writeInt32(flag(valid)))
+            trace.info(rgUnfulfilledRouteOptionsUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001f) {
         event->setType(2, 23);
         int valid = attributes()->m_rgDestinationInfoValid;
         {
             const RgDestinationInfoList &list = attributes()->m_rgDestinationInfo;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgDestinationInfoUpdate, name(), 23, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgDestinationInfoUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000020) {
         event->setType(2, 24);
         int valid = attributes()->m_rgStreetListValid;
         {
             const RgDestinationInfoList &list = attributes()->m_rgStreetList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgStreetListUpdate, name(), 24, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgStreetListUpdate, name(), 24, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000021) {
         event->setType(2, 25);
         int valid = attributes()->m_rgPoiInfoValid;
         {
             const RgPoiInfoList &list = attributes()->m_rgPoiInfo;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgPoiInfoUpdate, name(), 25, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgPoiInfoUpdate, name(), 25, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000018) {
         event->setType(2, 26);
         int valid = attributes()->m_rgNextManeuverValid;
         {
             const RgNextManeuverList &list = attributes()->m_rgNextManeuver;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgNextManeuverUpdate, name(), 26, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgNextManeuverUpdate, name(), 26, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001d) {
         event->setType(2, 27);
         int valid = attributes()->m_rgBlockActiveValid;
-        event->writeBool(attributes()->m_rgBlockActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgBlockActiveUpdate, name(), 27, flag(valid));
+        if (event->writeBool(attributes()->m_rgBlockActive) && event->writeInt32(flag(valid)))
+            trace.info(rgBlockActiveUpdate, name(), 27, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000017) {
         event->setType(2, 28);
         int valid = attributes()->m_soPosPositionValid;
-        event->put(attributes()->m_soPosPosition);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(soPosPositionUpdate, name(), 28, flag(valid));
+        if (event->write(attributes()->m_soPosPosition) && event->writeInt32(flag(valid)))
+            trace.info(soPosPositionUpdate, name(), 28, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 29);
         int valid = attributes()->m_soPosPositionDescriptionValid;
-        event->put(attributes()->m_soPosPositionDescription);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(soPosPositionDescriptionUpdate, name(), 29, flag(valid));
+        if (event->write(attributes()->m_soPosPositionDescription) && event->writeInt32(flag(valid)))
+            trace.info(soPosPositionDescriptionUpdate, name(), 29, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000019) {
         event->setType(2, 30);
         int valid = attributes()->m_sdsCallStatusValid;
-        event->writeInt32(attributes()->m_sdsCallStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sdsCallStatusUpdate, name(), 30, flag(valid));
+        if (event->writeInt32(attributes()->m_sdsCallStatus) && event->writeInt32(flag(valid)))
+            trace.info(sdsCallStatusUpdate, name(), 30, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001a) {
         event->setType(2, 31);
         int valid = attributes()->m_rrdActiveValid;
-        event->writeBool(attributes()->m_rrdActive);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rrdActiveUpdate, name(), 31, flag(valid));
+        if (event->writeBool(attributes()->m_rrdActive) && event->writeInt32(flag(valid)))
+            trace.info(rrdActiveUpdate, name(), 31, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001b) {
         event->setType(2, 32);
         int valid = attributes()->m_rrdCalculationInfoValid;
         {
             const RrdCalculationInfoList &list = attributes()->m_rrdCalculationInfo;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rrdCalculationInfoUpdate, name(), 32, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rrdCalculationInfoUpdate, name(), 32, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001c) {
         event->setType(2, 33);
         int valid = attributes()->m_soHeightValid;
-        event->writeInt32(attributes()->m_soHeight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(soHeightUpdate, name(), 33, flag(valid));
+        if (event->writeInt32(attributes()->m_soHeight) && event->writeInt32(flag(valid)))
+            trace.info(soHeightUpdate, name(), 33, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000001e) {
         event->setType(2, 34);
         int valid = attributes()->m_etcVersionInfoValid;
-        event->put(attributes()->m_etcVersionInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcVersionInfoUpdate, name(), 34, flag(valid));
+        if (event->write(attributes()->m_etcVersionInfo) && event->writeInt32(flag(valid)))
+            trace.info(etcVersionInfoUpdate, name(), 34, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000022) {
         event->setType(2, 35);
         int valid = attributes()->m_rgiStringValid;
         {
             const RgiStringList &list = attributes()->m_rgiString;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                const short &value = list.at(i);
-                event->putInt16(value);
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    const short &value = list.at(i);
+                    if (!event->writeInt16(value)) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgiStringUpdate, name(), 35, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgiStringUpdate, name(), 35, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000023) {
         event->setType(2, 36);
         int valid = attributes()->m_afaRequestAudioValid;
-        event->writeBool(attributes()->m_afaRequestAudio);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(afaRequestAudioUpdate, name(), 36, flag(valid));
+        if (event->writeBool(attributes()->m_afaRequestAudio) && event->writeInt32(flag(valid)))
+            trace.info(afaRequestAudioUpdate, name(), 36, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000024) {
         event->setType(2, 37);
         int valid = attributes()->m_rgDetailedStreetListValid;
         {
             const RgDestinationInfoList &list = attributes()->m_rgDetailedStreetList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgDetailedStreetListUpdate, name(), 37, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgDetailedStreetListUpdate, name(), 37, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000025) {
         event->setType(2, 38);
         int valid = attributes()->m_rmPersistentRouteValid;
-        event->put(attributes()->m_rmPersistentRoute);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rmPersistentRouteUpdate, name(), 38, flag(valid));
+        if (event->write(attributes()->m_rmPersistentRoute) && event->writeInt32(flag(valid)))
+            trace.info(rmPersistentRouteUpdate, name(), 38, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000026) {
         event->setType(2, 39);
         int valid = attributes()->m_rgTimeAfaToDestinationValid;
-        event->writeInt64(attributes()->m_rgTimeAfaToDestination);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgTimeAfaToDestinationUpdate, name(), 39, flag(valid));
+        if (event->writeInt64(attributes()->m_rgTimeAfaToDestination) && event->writeInt32(flag(valid)))
+            trace.info(rgTimeAfaToDestinationUpdate, name(), 39, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000027) {
         event->setType(2, 40);
         int valid = attributes()->m_etcSensorDataReplayRouteValid;
-        event->put(attributes()->m_etcSensorDataReplayRoute);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcSensorDataReplayRouteUpdate, name(), 40, flag(valid));
+        if (event->write(attributes()->m_etcSensorDataReplayRoute) && event->writeInt32(flag(valid)))
+            trace.info(etcSensorDataReplayRouteUpdate, name(), 40, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000028) {
         event->setType(2, 41);
         int valid = attributes()->m_etcSensorDataReplayGuidanceValid;
-        event->writeBool(attributes()->m_etcSensorDataReplayGuidance);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcSensorDataReplayGuidanceUpdate, name(), 41, flag(valid));
+        if (event->writeBool(attributes()->m_etcSensorDataReplayGuidance) && event->writeInt32(flag(valid)))
+            trace.info(etcSensorDataReplayGuidanceUpdate, name(), 41, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000029) {
         event->setType(2, 42);
         int valid = attributes()->m_rgCalculatedRoutesValid;
         {
             const RgCalculatedRoutesList &list = attributes()->m_rgCalculatedRoutes;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgCalculatedRoutesUpdate, name(), 42, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgCalculatedRoutesUpdate, name(), 42, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002a) {
         event->setType(2, 43);
         int valid = attributes()->m_rgRouteCostChangeInformationValid;
-        event->put(attributes()->m_rgRouteCostChangeInformation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgRouteCostChangeInformationUpdate, name(), 43, flag(valid));
+        if (event->write(attributes()->m_rgRouteCostChangeInformation) && event->writeInt32(flag(valid)))
+            trace.info(rgRouteCostChangeInformationUpdate, name(), 43, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002b) {
         event->setType(2, 44);
         int valid = attributes()->m_soPosPositionCountryAbbreviationValid;
-        event->putString(attributes()->m_soPosPositionCountryAbbreviation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(soPosPositionCountryAbbreviationUpdate, name(), 44, flag(valid));
+        if (event->writeString(attributes()->m_soPosPositionCountryAbbreviation) && event->writeInt32(flag(valid)))
+            trace.info(soPosPositionCountryAbbreviationUpdate, name(), 44, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002c) {
         event->setType(2, 45);
         int valid = attributes()->m_trMemoryUtilizationValid;
-        event->put(attributes()->m_trMemoryUtilization);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(trMemoryUtilizationUpdate, name(), 45, flag(valid));
+        if (event->write(attributes()->m_trMemoryUtilization) && event->writeInt32(flag(valid)))
+            trace.info(trMemoryUtilizationUpdate, name(), 45, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002d) {
         event->setType(2, 46);
         int valid = attributes()->m_trOperatingModeValid;
-        event->writeInt32(attributes()->m_trOperatingMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(trOperatingModeUpdate, name(), 46, flag(valid));
+        if (event->writeInt32(attributes()->m_trOperatingMode) && event->writeInt32(flag(valid)))
+            trace.info(trOperatingModeUpdate, name(), 46, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002e) {
         event->setType(2, 47);
         int valid = attributes()->m_trTraceListValid;
         {
             const TrTraceList &list = attributes()->m_trTraceList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(trTraceListUpdate, name(), 47, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(trTraceListUpdate, name(), 47, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000002f) {
         event->setType(2, 48);
         int valid = attributes()->m_rmRouteListValid;
         {
             const RmRouteList &list = attributes()->m_rmRouteList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rmRouteListUpdate, name(), 48, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rmRouteListUpdate, name(), 48, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000030) {
         event->setType(2, 49);
         int valid = attributes()->m_rgRouteCalculationStateValid;
-        event->writeInt32(attributes()->m_rgRouteCalculationState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgRouteCalculationStateUpdate, name(), 49, flag(valid));
+        if (event->writeInt32(attributes()->m_rgRouteCalculationState) && event->writeInt32(flag(valid)))
+            trace.info(rgRouteCalculationStateUpdate, name(), 49, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000031) {
         event->setType(2, 50);
         int valid = attributes()->m_liIsStreetNameFirstAvailableValid;
-        event->writeBool(attributes()->m_liIsStreetNameFirstAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(liIsStreetNameFirstAvailableUpdate, name(), 50, flag(valid));
+        if (event->writeBool(attributes()->m_liIsStreetNameFirstAvailable) && event->writeInt32(flag(valid)))
+            trace.info(liIsStreetNameFirstAvailableUpdate, name(), 50, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000032) {
         event->setType(2, 52);
         int valid = attributes()->m_navstateOfOperationValid;
-        event->writeInt32(attributes()->m_navstateOfOperation);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(navstateOfOperationUpdate, name(), 52, flag(valid));
+        if (event->writeInt32(attributes()->m_navstateOfOperation) && event->writeInt32(flag(valid)))
+            trace.info(navstateOfOperationUpdate, name(), 52, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000033) {
         event->setType(2, 53);
         int valid = attributes()->m_navMediaValid;
         {
             const NavMediaList &list = attributes()->m_navMedia;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(navMediaUpdate, name(), 53, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(navMediaUpdate, name(), 53, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000034) {
         event->setType(2, 55);
         int valid = attributes()->m_availableLanguagesValid;
         {
             const NavMediaList &list = attributes()->m_availableLanguages;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(availableLanguagesUpdate, name(), 55, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(availableLanguagesUpdate, name(), 55, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000035) {
         event->setType(2, 56);
         int valid = attributes()->m_languageValid;
-        event->putString(attributes()->m_language);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(languageUpdate, name(), 56, flag(valid));
+        if (event->writeString(attributes()->m_language) && event->writeInt32(flag(valid)))
+            trace.info(languageUpdate, name(), 56, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000036) {
         event->setType(2, 51);
         int valid = attributes()->m_liIsStreetNameInCityAvailableValid;
-        event->writeBool(attributes()->m_liIsStreetNameInCityAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(liIsStreetNameInCityAvailableUpdate, name(), 51, flag(valid));
+        if (event->writeBool(attributes()->m_liIsStreetNameInCityAvailable) && event->writeInt32(flag(valid)))
+            trace.info(liIsStreetNameInCityAvailableUpdate, name(), 51, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000037) {
         event->setType(2, 54);
         int valid = attributes()->m_rgTurnListValid;
         {
             const RgTurnList &list = attributes()->m_rgTurnList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(rgTurnListUpdate, name(), 54, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(rgTurnListUpdate, name(), 54, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000038) {
         event->setType(2, 57);
         int valid = attributes()->m_distanceToNextManeuverValid;
-        event->put(attributes()->m_distanceToNextManeuver);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(distanceToNextManeuverUpdate, name(), 57, flag(valid));
+        if (event->write(attributes()->m_distanceToNextManeuver) && event->writeInt32(flag(valid)))
+            trace.info(distanceToNextManeuverUpdate, name(), 57, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000039) {
         event->setType(2, 58);
         int valid = attributes()->m_etcConfigBaseValid;
-        event->putString(attributes()->m_etcConfigBase);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcConfigBaseUpdate, name(), 58, flag(valid));
+        if (event->writeString(attributes()->m_etcConfigBase) && event->writeInt32(flag(valid)))
+            trace.info(etcConfigBaseUpdate, name(), 58, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000003a) {
         event->setType(2, 59);
         int valid = attributes()->m_currentSegmentIdListValid;
         {
             const CurrentSegmentIdList &list = attributes()->m_currentSegmentIdList;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currentSegmentIdListUpdate, name(), 59, flag(valid));
+        if (result == EVENT_WRITTEN && event->writeInt32(flag(valid)))
+            trace.info(currentSegmentIdListUpdate, name(), 59, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(8287, sourceFile);
-    if (!send(event))
-        hbAssertFailed(8289, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(8287, sourceFile);
+        if (!send(event))
+            hbAssertFailed(8289, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(8296, sourceFile);
-done:
     if (event)
         event->destroy();
 }
