@@ -17742,3 +17742,10 @@ split src/MMI3GApplication/tuner/CTunerEntryOperations.cc
 split src/MMI3GApplication/tuner/CTunerConstructorsMethodsNoTailCalls.cc
 split src/MMI3GApplication/video/CVideoOperationsSimple.cc
 split src/MMI3GApplication/waveplayer/CWaveplayerOperationsMembers.cc
+split src/MMI3GApplication/bt/CBtDataOperations.cc
+split src/MMI3GApplication/dms/CDmsConstructorsSimple.cc
+split src/MMI3GApplication/hb/CHbStateGuards.cc
+split src/MMI3GApplication/nav/CSPHNavigationSAMessageConstructors.cc
+split src/MMI3GApplication/nav/CNavEntryForwarding.cc
+split src/MMI3GApplication/nav/CLimOperations.cc
+split src/MMI3GApplication/tuner/CTunerValueConstructors.cc
