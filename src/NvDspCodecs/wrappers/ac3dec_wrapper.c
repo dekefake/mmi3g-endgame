@@ -7,6 +7,11 @@
 #define AC3_MAX_FRAME_WORDS 1920
 #define AC3_MIN_SKIP 20
 #define AC3_FRAME_BUFFER_SIZE 3844
+#define AC3_HEADER_SIZE 20
+#define AC3_CHANNELS 6
+#define AC3_BLOCKS 6
+#define AC3_BLOCK_SAMPLES 256
+#define AC3_FRAME_MILLISAMPLES 1536000
 
 #define IALG_PERSIST 1
 
@@ -51,8 +56,38 @@ typedef struct {
     int unknown_4;
     int unknown_8[9];
     XDM_AlgBufInfo bufInfo;
-    int unknown_180[113];
+    int unknown_180[109];
+    short unknown_616;
+    short error;
+    void *data;
+    short unknown_624[4];
 } Ac3Status;
+
+typedef struct {
+    int size;
+    int numBytes;
+} Ac3InArgs;
+
+typedef struct {
+    int size;
+    int unknown_4[4];
+    short error;
+    short unknown_22;
+} Ac3OutArgs;
+
+typedef struct {
+    short sync_word;
+    short mode;
+    short frame_words;
+    short first_words;
+} Ac3FrameInfo;
+
+typedef struct {
+    short size;
+    void *data;
+    short unknown_8[3];
+    short words;
+} Ac3Buffer;
 
 struct Ac3Handle;
 
@@ -88,9 +123,9 @@ typedef struct {
     int first;
     int unknown_592[4];
     void *frame_buffer;
-    int unknown_612[6];
-    int unknown_636[3];
-    int unknown_648[3];
+    int *channel_data[AC3_CHANNELS];
+    short unknown_636[AC3_CHANNELS];
+    short unknown_648[AC3_CHANNELS];
     unsigned short channels;
     unsigned short bits;
     int sample_rate;
@@ -98,8 +133,12 @@ typedef struct {
 } Ac3Decoder;
 
 extern Ac3Fxns var_8081b100;
+extern int var_8081b4a8[16][AC3_CHANNELS];
 extern int var_8081b628;
 extern double var_8081b630[4][6];
+extern int var_8085b120[4];
+
+extern int av_audio_clock_reset(Codec *codec);
 
 int ac3dec_setup(Codec *codec);
 int ac3dec_create(Codec *codec);
@@ -320,6 +359,223 @@ int ac3dec_setup(Codec *codec)
 
 int ac3dec_process(Codec *codec, unsigned *consumed)
 {
+    Ac3Decoder *decoder = (Ac3Decoder *)codec;
+    Ac3Handle *handle = decoder->handle;
+    void *rate_converter = codec->rate_converter;
+    unsigned char *input = codec->read_pointer;
+    unsigned available = codec->inBufRemaining;
+    int *output = codec->output_buffer;
+    short *frame = decoder->frame_buffer;
+    int channels;
+    int channel_mask;
+    int lfe;
+    Ac3Setup setup;
+    Ac3Buffer header;
+    Ac3Buffer data;
+    Ac3DynamicParams dynamic_params;
+    Ac3Status status;
+    Ac3InArgs in_args;
+    Ac3OutArgs out_args;
+    PcmFormat in_format;
+    PcmFormat out_format;
+    short samples[AC3_CHANNELS];
+    Ac3FrameInfo *info;
+    AudioInput *stream;
+    unsigned char *start = input;
+    int found = 0;
+    unsigned mode;
+    unsigned rate;
+    unsigned block;
+    unsigned short i;
+    int sample;
+    int channel;
+    int *from;
+    short *to;
+
+    if (codec->flush == 0) {
+        in_args.size = sizeof(in_args);
+        out_args.size = sizeof(out_args);
+        dynamic_params.size = sizeof(dynamic_params);
+        status.size = sizeof(status);
+        status.unknown_4 = sizeof(status);
+        while (available > 5) {
+            if (input[0] == 0x0b && input[1] == 0x77) {
+                if (input[4] >> 6 != 3) {
+                    found = 1;
+                    start = input;
+                    break;
+                }
+            } else if (input[0] == 0x77 && input[1] == 0x0b) {
+                if (input[5] >> 6 != 3) {
+                    found = 1;
+                    start = input;
+                    break;
+                }
+            }
+            input++;
+            available--;
+        }
+        if (available < AC3_HEADER_SIZE || found == 0) {
+            *consumed = codec->inBufRemaining;
+            return 0;
+        }
+        *consumed = codec->inBufRemaining - available;
+        memcpy(frame, start, AC3_HEADER_SIZE);
+        decoder->in.bufs[0] = (unsigned char *)frame;
+        if (available > decoder->in_size) {
+            decoder->in.bufSizes[0] = decoder->in_size;
+            in_args.numBytes = decoder->in_size;
+        } else {
+            decoder->in.bufSizes[0] = available;
+            in_args.numBytes = available;
+        }
+        decoder->out.bufs[0] = (unsigned char *)output;
+        header.size = 6;
+        header.data = frame;
+        header.unknown_8[0] = 0;
+        header.unknown_8[1] = 0;
+        header.unknown_8[2] = 0;
+        header.words = AC3_HEADER_SIZE;
+        status.data = &header;
+        handle->fxns->control(handle, 263, &dynamic_params, &status);
+        if (status.unknown_624[0]) {
+            *consumed += AC3_MIN_SKIP;
+            return 1;
+        }
+        if (handle->fxns->control(handle, 256, &dynamic_params, &status)) {
+            *consumed += AC3_MIN_SKIP;
+            return 1;
+        }
+        info = status.data;
+        if (ac3dec_check_frame_size(codec, consumed, available, info->frame_words, status.error))
+            return 1;
+        mode = info->mode & 15;
+        rate = (info->mode >> 14) & 3;
+        ac3dec_channel_layout(mode, &channels, &lfe, &channel_mask);
+        if (decoder->channels != channels && decoder->first == 1) {
+            in_format.unknown_0 = 1;
+            in_format.bits = decoder->bits;
+            in_format.channels = channels;
+            in_format.sample_rate = decoder->sample_rate;
+            out_format.unknown_0 = 1;
+            out_format.bits = MIXER_BITS;
+            out_format.channels = channels;
+            out_format.sample_rate = MIXER_RATE;
+            if (0 == src_open(&in_format, &out_format, rate_converter))
+                codec->convert_rate = 1;
+            decoder->channels = channels;
+        }
+        decoder->first = 0;
+        *consumed += info->frame_words * 2;
+        av_audio_set_start_pts(codec, *consumed);
+        mixer_hold_streams(codec->inputs, codec->unknown_388, &codec->input_count);
+        if (codec->input_count == 0) {
+            SEM_pend(var_8081cd84, AC3_FRAME_MILLISAMPLES / var_8085b120[rate]);
+            av_audio_clock_reset(codec);
+            return 0;
+        }
+        for (i = 0; i < codec->input_count; i++)
+            codec->inputs[i]->playback = codec->playback;
+        memcpy(frame + AC3_HEADER_SIZE / 2, start + AC3_HEADER_SIZE, (info->frame_words - AC3_HEADER_SIZE / 2) * 2);
+        for (block = 0; block < AC3_BLOCKS; block++) {
+            if (block == 0) {
+                data.size = 6;
+                data.data = frame + 1;
+                data.unknown_8[0] = 0;
+                data.unknown_8[1] = 0;
+                data.unknown_8[2] = 0;
+                data.words = info->first_words;
+                status.data = &data;
+                handle->fxns->control(handle, 257, &dynamic_params, &status);
+                if (status.error)
+                    status.unknown_624[2] = -1;
+            } else if (block == 2) {
+                data.size = 6;
+                data.data = frame + info->first_words + 1;
+                data.unknown_8[0] = 0;
+                data.unknown_8[1] = 0;
+                data.unknown_8[2] = 0;
+                data.words = info->frame_words - info->first_words - 1;
+                status.data = &data;
+                handle->fxns->control(handle, 257, &dynamic_params, &status);
+                if (status.error)
+                    status.unknown_624[2] = -1;
+            }
+            for (channel = 0; channel < AC3_CHANNELS; channel++) {
+                decoder->channel_data[channel] = output + channel;
+                decoder->unknown_636[channel] = AC3_CHANNELS;
+                decoder->unknown_648[channel] = 0;
+            }
+            setup.size = 17;
+            setup.unknown_4 = (int)frame;
+            setup.unknown_8[0] = 0;
+            setup.unknown_8[1] = 0;
+            setup.unknown_8[2] = 0;
+            setup.unknown_16 = (int)decoder->channel_data;
+            setup.unknown_20 = decoder->unknown_636;
+            setup.unknown_24 = decoder->unknown_648;
+            setup.unknown_28 = 0x2000 | mode;
+            setup.unknown_30 = block;
+            setup.unknown_32[0] = 1.0;
+            setup.unknown_32[1] = 1.0;
+            setup.unknown_32[2] = 1.0;
+            setup.unknown_56 = 0;
+            setup.unknown_60 = 0;
+            setup.coeffs = var_8081b630[var_8081b628];
+            setup.unknown_68 = 0;
+            setup.unknown_70 = 0;
+            status.data = &setup;
+            dynamic_params.setup = &setup;
+            dynamic_params.unknown_12[1] = var_8085b120[rate];
+            dynamic_params.unknown_12[0] = var_8085b120[rate] / 96.0 * info->frame_words;
+            dynamic_params.unknown_12[2] = channels;
+            dynamic_params.unknown_12[3] = lfe;
+            dynamic_params.unknown_12[4] = 1;
+            dynamic_params.unknown_12[5] = 0;
+            dynamic_params.unknown_12[6] = 0;
+            dynamic_params.unknown_12[7] = AC3_BLOCK_SAMPLES;
+            dynamic_params.unknown_12[8] = MIXER_BITS;
+            if (handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status))
+                return 1;
+            if (handle->fxns->control(handle, XDM_SETPARAMS, &dynamic_params, &status))
+                return 1;
+            codec_status_set(codec, 14);
+            in_args.numBytes = available;
+            handle->fxns->process(handle, &decoder->in, &decoder->out, &in_args, &out_args);
+            handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
+            codec_status_set(codec, 15);
+            if (out_args.error == 0 || out_args.error >= 0) {
+                to = (short *)decoder->channel_data[0];
+                from = decoder->channel_data[0];
+                for (sample = 0; sample < AC3_BLOCK_SAMPLES; sample++) {
+                    samples[0] = from[0];
+                    samples[1] = from[1];
+                    samples[2] = from[2];
+                    samples[3] = from[3];
+                    samples[4] = from[4];
+                    samples[5] = from[5];
+                    from += AC3_CHANNELS;
+                    for (channel = 0; channel < channels; channel++)
+                        *to++ = samples[var_8081b4a8[mode][channel]];
+                }
+                for (i = 0; i < codec->input_count; i++) {
+                    stream = codec->inputs[i];
+                    stream->channels = channels;
+                    stream->channel_mask = channel_mask;
+                    mixer_convert_mode(stream->channel_mask, stream->unknown_52);
+                    mixer_store_atomic(stream->stream, 1);
+                }
+                codec->output_block_size = channels << 10;
+                codec->output_bytes = channels << 9;
+                fn_807864dc(codec);
+            } else {
+                return 0;
+            }
+        }
+    } else {
+        *consumed = 0;
+        codec->flush = 0;
+    }
     return 0;
 }
 
