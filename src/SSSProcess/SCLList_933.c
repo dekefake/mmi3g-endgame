@@ -1,17 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/msg.h"
 
-int internStarRec_PAL_malloc();
+struct SPMMsgString *SPMMsg_NewString(void) __asm__("FUN_080817bc");
 
-int SCLList_933(void) __asm__("FUN_080817bc");
-
-int SCLList_933(void)
+struct SPMMsgString *SPMMsg_NewString(void)
 {
-    int t1;
-    t1 = internStarRec_PAL_malloc(8);
-    if (t1 != 0) {
-        F(t1, 4, int) = 0;
-        F(t1, 0, int) = 0;
+    struct SPMMsgString *s = internStarRec_PAL_malloc(sizeof(*s));
+
+    if (s != 0) {
+        s->next = 0;
+        s->str = 0;
     }
-    return t1;
+    return s;
 }

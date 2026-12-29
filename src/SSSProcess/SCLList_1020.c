@@ -1,38 +1,37 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/scl.h"
 
-int internStarRec_PAL_calloc();
+int SCL_SetIndex(struct SCL *scl, int *index, int count) __asm__("FUN_080847f4");
 
-int SCLList_1020(int a0, int a1, int a2) __asm__("FUN_080847f4");
-
-int SCLList_1020(int a0, int a1, int a2)
+int SCL_SetIndex(struct SCL *scl, int *index, int count)
 {
-    int t3, t4, t7;
-    t7 = 1;
-    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = internStarRec_PAL_calloc(1, 12)) == 0) {
-        t7 = 0;
+    struct SCLData *buf;
+    int ret = 1;
+
+    if (scl == 0 || index == 0 || count == 0 || (buf = internStarRec_PAL_calloc(1, sizeof(*buf))) == 0) {
+        ret = 0;
     } else {
-        F(t3, 4, int) = a2;
-        F(t3, 8, int) = 4;
-        t4 = F(a0, 8, int);
-        F(t3, 0, int) = a1;
-        F(a0, 16, int) = t3;
-        F(a0, 8, int) = (t4 + (a2 << 2));
+        buf->size = count;
+        buf->elemSize = 4;
+        buf->data = (char *)index;
+        scl->pattern = buf;
+        scl->f8 += count * 4;
     }
-    return t7;
+    return ret;
 }
 
-int SCLList_1021(int a0, int a1, int a2) __asm__("FUN_08084854");
+int SCL_GetInfo(struct SCL *scl, char **data, int *size) __asm__("FUN_08084854");
 
-int SCLList_1021(int a0, int a1, int a2)
+int SCL_GetInfo(struct SCL *scl, char **data, int *size)
 {
-    int t3, t8;
-    t8 = 1;
-    if (a0 == 0 || a1 == 0 || a2 == 0 || (t3 = F(a0, 12, int)) == 0) {
-        t8 = 0;
+    struct SCLData *buf;
+    int ret = 1;
+
+    if (scl == 0 || data == 0 || size == 0 || (buf = scl->data) == 0) {
+        ret = 0;
     } else {
-        F(a1, 0, int) = F(t3, 0, int);
-        F(a2, 0, int) = F(t3, 4, int);
+        *data = buf->data;
+        *size = buf->size;
     }
-    return t8;
+    return ret;
 }

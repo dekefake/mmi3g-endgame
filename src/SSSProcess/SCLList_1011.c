@@ -1,79 +1,79 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/scl.h"
 
-int StarRec_PAL_strlen();
-int internStarRec_PAL_calloc();
-int StarRec_PAL_memcpy();
+int SCL_SetTitle(struct SCL *scl, const char *title) __asm__("FUN_08084500");
 
-int SCLList_1011(int a0, int a1) __asm__("FUN_08084500");
-
-int SCLList_1011(int a0, int a1)
+int SCL_SetTitle(struct SCL *scl, const char *title)
 {
-    int t3, t8;
-    t8 = 1;
-    if (a0 == 0 || a1 == 0 || (t3 = StarRec_PAL_strlen(a1)) == 0
-        || (F(a0, 36, int) = internStarRec_PAL_calloc((t3 + 1), 1)) == 0) {
-        t8 = 0;
+    int len;
+    int ret = 1;
+
+    if (scl == 0 || title == 0 || (len = StarRec_PAL_strlen(title)) == 0
+        || (scl->title = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
+        ret = 0;
     } else {
-        StarRec_PAL_memcpy(F(a0, 36, int), a1, t3);
-        F((t3 + F(a0, 36, int)), 0, char) = 0;
-        F(a0, 8, int) = ((F(a0, 8, int) + t3) + 1);
+        StarRec_PAL_memcpy(scl->title, title, len);
+        scl->title[len] = 0;
+        scl->f8 += len + 1;
     }
-    return t8;
+    return ret;
 }
 
-int SCLList_1012(int a0, int a1) __asm__("FUN_0808457c");
+int SCL_SetConvertColumn(struct SCL *scl, const char *column) __asm__("FUN_0808457c");
 
-int SCLList_1012(int a0, int a1)
+int SCL_SetConvertColumn(struct SCL *scl, const char *column)
 {
-    int t3, t8;
-    t8 = 1;
-    if (a0 == 0 || a1 == 0 || (t3 = StarRec_PAL_strlen(a1)) == 0
-        || (F(a0, 44, int) = internStarRec_PAL_calloc((t3 + 1), 1)) == 0) {
-        t8 = 0;
+    int len;
+    int ret = 1;
+
+    if (scl == 0 || column == 0 || (len = StarRec_PAL_strlen(column)) == 0
+        || (scl->collation = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
+        ret = 0;
     } else {
-        StarRec_PAL_memcpy(F(a0, 44, int), a1, t3);
-        F((t3 + F(a0, 44, int)), 0, char) = 0;
-        F(a0, 8, int) = ((F(a0, 8, int) + t3) + 1);
+        StarRec_PAL_memcpy(scl->collation, column, len);
+        scl->collation[len] = 0;
+        scl->f8 += len + 1;
     }
-    return t8;
+    return ret;
 }
 
-int SCLList_1013(int a0, int a1) __asm__("FUN_080845f8");
+int SCL_SetLanguage(struct SCL *scl, const char *language) __asm__("FUN_080845f8");
 
-int SCLList_1013(int a0, int a1)
+int SCL_SetLanguage(struct SCL *scl, const char *language)
 {
-    int t3, t8;
-    t8 = 1;
-    if (a0 == 0 || a1 == 0 || (t3 = StarRec_PAL_strlen(a1)) == 0
-        || (F(a0, 40, int) = internStarRec_PAL_calloc((t3 + 1), 1)) == 0) {
-        t8 = 0;
+    int len;
+    int ret = 1;
+
+    if (scl == 0 || language == 0 || (len = StarRec_PAL_strlen(language)) == 0
+        || (scl->language = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
+        ret = 0;
     } else {
-        StarRec_PAL_memcpy(F(a0, 40, int), a1, t3);
-        F((t3 + F(a0, 40, int)), 0, char) = 0;
-        F(a0, 8, int) = ((F(a0, 8, int) + t3) + 1);
+        StarRec_PAL_memcpy(scl->language, language, len);
+        scl->language[len] = 0;
+        scl->f8 += len + 1;
     }
-    return t8;
+    return ret;
 }
 
-int SCLList_1014(int a0, int a1) __asm__("FUN_08084674");
+int SCL_SetCountry(struct SCL *scl, const char *country) __asm__("FUN_08084674");
 
-int SCLList_1014(int a0, int a1)
+int SCL_SetCountry(struct SCL *scl, const char *country)
 {
-    int t1, t6;
-    t6 = 1;
-    if (a0 == 0)
-        t6 = 0;
-    else if (a1 != 0) {
-        if ((t1 = StarRec_PAL_strlen(a1)) == 0
-            || (F(a0, 52, int) = internStarRec_PAL_calloc((t1 + 1), 1)) == 0)
-            t6 = 0;
+    int len;
+    int ret = 1;
+
+    if (scl == 0)
+        ret = 0;
+    else if (country != 0) {
+        if ((len = StarRec_PAL_strlen(country)) == 0
+            || (scl->f52 = internStarRec_PAL_calloc(len + 1, 1)) == 0)
+            ret = 0;
         else {
-            StarRec_PAL_memcpy(F(a0, 52, int), a1, t1);
-            F((t1 + F(a0, 52, int)), 0, char) = 0;
-            F(a0, 8, int) = ((F(a0, 8, int) + t1) + 1);
+            StarRec_PAL_memcpy(scl->f52, country, len);
+            scl->f52[len] = 0;
+            scl->f8 += len + 1;
         }
     } else
-        F(a0, 52, int) = 0;
-    return t6;
+        scl->f52 = 0;
+    return ret;
 }

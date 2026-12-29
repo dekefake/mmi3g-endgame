@@ -1,19 +1,20 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/spm.h"
 
-int CDispatcher_SendError2Router();
-int FUN_080758a8();
-int FUN_08077bb4();
+int SPMConvertSetAbortFlag(void *converter, int flag) __asm__("FUN_080758a8");
+int SPMConvertSetAbort(void *converter) __asm__("FUN_08077bb4");
 
-int SPM_AbortConvertListWaitCB(int a0, int a1) __asm__("FUN_08072524");
+int SPM_AbortConvertListWaitCB(struct SPM *spm, struct GCFStruct *msg) __asm__("FUN_08072524");
 
-int SPM_AbortConvertListWaitCB(int a0, int a1)
+int SPM_AbortConvertListWaitCB(struct SPM *spm, struct GCFStruct *msg)
 {
-    if (a0 == 0 || a1 == 0)
+    if (spm == 0 || msg == 0)
         return 1;
-    if (FUN_080758a8(F(a0, 12, int), 1) != 1)
-        CDispatcher_SendError2Router(F(a0, 0, int), (int)"SPM_AbortConvertListWaitCB: SPMConvertSetAbortFlag() failed");
-    else if (FUN_08077bb4(F(a0, 12, int)) != 1)
-        CDispatcher_SendError2Router(F(a0, 0, int), (int)"SPM_AbortConvertListWaitCB: SPMConvertSetAbort() failed");
+    if (SPMConvertSetAbortFlag(spm->converter, 1) != 1)
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_AbortConvertListWaitCB: SPMConvertSetAbortFlag() failed");
+    else if (SPMConvertSetAbort(spm->converter) != 1)
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_AbortConvertListWaitCB: SPMConvertSetAbort() failed");
     return 0;
 }

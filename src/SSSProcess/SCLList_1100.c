@@ -1,26 +1,22 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saop/saop.h"
 
-int StarRec_PAL_MutexWait();
-int StarRec_PAL_MutexSignal();
+int SaopChain_GetName(struct SaopChain *chain, const char **name) __asm__("FUN_08090854");
 
-int SCLList_1100(int a0, int a1) __asm__("FUN_08090854");
-
-int SCLList_1100(int a0, int a1)
+int SaopChain_GetName(struct SaopChain *chain, const char **name)
 {
-    int t6, t8;
-    t8 = 0;
-    if (a0 == 0)
-        t8 = 3;
-    else if (a1 == 0 || F(a1, 0, int) != 0)
-        t8 = 1;
-    else if (F(a0, 12, int) == 0 || F(a0, 0, int) == 0 || StarRec_PAL_MutexWait(F(a0, 0, int)) != 0)
-        t8 = 7;
+    int ret = 0;
+
+    if (chain == 0)
+        ret = 3;
+    else if (name == 0 || *name != 0)
+        ret = 1;
+    else if (chain->name == 0 || chain->mutex == 0 || StarRec_PAL_MutexWait(chain->mutex) != 0)
+        ret = 7;
     else {
-        t6 = F(a0, 0, int);
-        F(a1, 0, int) = F(F(a0, 12, int), 0, int);
-        if (StarRec_PAL_MutexSignal(t6) != 0)
-            t8 = 7;
+        *name = chain->name->str;
+        if (StarRec_PAL_MutexSignal(chain->mutex) != 0)
+            ret = 7;
     }
-    return t8;
+    return ret;
 }

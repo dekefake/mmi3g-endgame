@@ -1,19 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/spm.h"
 
-int GCFCreator_Create();
+int GCFCreator_Create(struct GCFStruct *gcf, char **msg);
 
-int Matcher_905(int a0, int a1) __asm__("FUN_0807f968");
+int SPMMatchCreateMsgFromGCFStruct(struct GCFStruct *gcf, char **msg) __asm__("FUN_0807f968");
 
-int Matcher_905(int a0, int a1)
+int SPMMatchCreateMsgFromGCFStruct(struct GCFStruct *gcf, char **msg)
 {
-    int t3, t4, t5;
-    if (a0 == 0 || a1 == 0) {
-        t5 = 0;
-        return t5;
-    }
-    t3 = GCFCreator_Create();
-    t4 = (t3 == 0);
-    t5 = t4;
-    return t5;
+    if (gcf == 0 || msg == 0)
+        return 0;
+    return GCFCreator_Create(gcf, msg) == 0;
 }

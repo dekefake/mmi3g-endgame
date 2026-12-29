@@ -1,28 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/match.h"
 
-int SPMResult_913(int a0, int a1) __asm__("FUN_08080958");
+int SPMMatchGetResBuffer(struct SPMMatcher *matcher, void **buffer) __asm__("FUN_08080958");
 
-int SPMResult_913(int a0, int a1)
+int SPMMatchGetResBuffer(struct SPMMatcher *matcher, void **buffer)
 {
-    int t6;
-    t6 = 1;
-    if (a0 == 0 || a1 == 0)
-        t6 = 0;
+    int ret = 1;
+
+    if (matcher == 0 || buffer == 0)
+        ret = 0;
     else
-        F(a1, 0, int) = F(a0, 76, int);
-    return t6;
+        *buffer = matcher->result;
+    return ret;
 }
 
-int SPMResult_914(int a0, int a1) __asm__("FUN_08080980");
+int SPMMatch_SetCompareFunct(struct SPMMatcher *matcher, void *compare) __asm__("FUN_08080980");
 
-int SPMResult_914(int a0, int a1)
+int SPMMatch_SetCompareFunct(struct SPMMatcher *matcher, void *compare)
 {
-    int t4;
-    t4 = 1;
-    if (a0 == 0 || a1 == 0)
-        t4 = 0;
+    int ret = 1;
+
+    if (matcher == 0 || compare == 0)
+        ret = 0;
     else
-        F(a0, 104, int) = a1;
-    return t4;
+        matcher->compare = compare;
+    return ret;
 }

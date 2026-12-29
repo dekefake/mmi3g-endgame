@@ -1,12 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "spm/match.h"
 
-int FUN_080792e0();
+int SPMMatch_FindConfig(struct SPMMatcher *matcher, const char *name, struct SPMMultiListConfig ***config)
+    __asm__("FUN_080792e0");
 
-void SPMCheck_872(int a0, int a1) __asm__("FUN_0807933c");
+int SPMSCLBuffCheckElem(struct SPMMatcher *matcher, const char *name) __asm__("FUN_0807933c");
 
-void SPMCheck_872(int a0, int a1)
+int SPMSCLBuffCheckElem(struct SPMMatcher *matcher, const char *name)
 {
-    int fr[1];
-    FUN_080792e0(a0, a1, (int)fr);
+    struct SPMMultiListConfig **config;
+
+    return SPMMatch_FindConfig(matcher, name, &config);
 }

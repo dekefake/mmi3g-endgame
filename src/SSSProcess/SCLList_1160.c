@@ -1,17 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "saip/saipmodule.h"
 
-int SCLList_1160(int a0, int a1) __asm__("FUN_08094234");
+int SAIP_GetName(struct Saip *saip, const char **name) __asm__("FUN_08094234");
 
-int SCLList_1160(int a0, int a1)
+int SAIP_GetName(struct Saip *saip, const char **name)
 {
-    int t2;
-    t2 = 1;
-    if (a0 == 0)
-        t2 = 5;
-    else if (a1 == 0)
-        t2 = 4;
+    int ret = 1;
+
+    if (saip == 0)
+        ret = 5;
+    else if (name == 0)
+        ret = 4;
     else
-        F(a1, 0, int) = F(a0, 8, int);
-    return t2;
+        *name = saip->name;
+    return ret;
 }
