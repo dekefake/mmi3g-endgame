@@ -52,6 +52,28 @@ typedef struct {
 } FrameState;
 
 typedef struct {
+    double *y;
+    double *cb;
+    double *cr;
+} SideBorder;
+
+typedef struct {
+    unsigned char *y;
+    unsigned char *cb;
+    unsigned char *cr;
+#ifdef H264_MAIN
+    unsigned char is_top;
+    unsigned char unknown_d[2];
+#else
+    unsigned char unknown_c;
+    unsigned char is_top;
+    unsigned char unknown_e;
+#endif
+    unsigned char luma_pad;
+    unsigned char chroma_pad;
+} LineBorder;
+
+typedef struct {
     int poc;
     int buf_id;
     int frame_num;
@@ -165,10 +187,22 @@ struct H264Decoder {
     struct DpbManager *dpb;
     struct RefPicMarking *marking;
     struct MacroblockInfo *mb_infos;
-    unsigned char unknown_2a8[72];
+    unsigned char unknown_2a8[40];
+    unsigned char *dst_y;
+    unsigned char *dst_cb;
+    unsigned char *dst_cr;
+    unsigned char unknown_2dc[20];
     struct BlockMotion *batch_motion;
     void *intra_modes[2];
-    unsigned char unknown_2fc[100];
+    unsigned *top_y[2];
+    unsigned *top_cb[2];
+    unsigned *top_cr[2];
+    unsigned char unknown_314[36];
+    void *row_motion[2];
+    void *row_ref[2];
+    unsigned char unknown_348[8];
+    void *row_mb[2];
+    void *row_nonzero[2];
     SeiState *sei;
     unsigned char pic_struct;
     unsigned char unknown_365;
@@ -183,10 +217,9 @@ struct H264Decoder {
     int *error_env;
     unsigned char unknown_3f0[8];
     PocBufferId *poc_buf_id_map;
-    unsigned char unknown_3fc[31];
-    unsigned char luma_pad;
-    unsigned char chroma_pad;
-    unsigned char unknown_41d[3];
+    unsigned char unknown_3fc[4];
+    SideBorder side_border;
+    LineBorder line_border;
     unsigned char picture_started;
     unsigned char unknown_421[31];
     unsigned char *decoded_mbs;
@@ -201,7 +234,9 @@ struct H264Decoder {
     unsigned char unknown_475;
     short first_mb_x;
     short first_mb_y;
-    unsigned char unknown_47a[18];
+    unsigned short batch_luma_stride;
+    unsigned short batch_chroma_stride;
+    unsigned char unknown_47e[14];
     int (*next_mb)(H264Decoder *decoder, unsigned short mb_addr, struct MacroblockInfo *mb, int first);
     const unsigned char *slice_group_map;
     unsigned char unknown_494[4];
