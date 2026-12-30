@@ -198,7 +198,7 @@ public:
     void finished() __asm__("FUN_08883070");
 
 private:
-    int m_4[9];
+    int m_4[8];
 };
 
 class CHBJob {

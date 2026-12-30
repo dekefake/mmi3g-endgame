@@ -2,13 +2,9 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN7CGGRJobD2Ev=0x0931f7ec _ZN7CGGRJobD1Ev=0x0931f874 _ZN7CGGRJobD0Ev=0x0931f8fc _ZTV7CGGRJob=0x09a0dd44 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBSemaphore.h"
 
 #pragma interface
-
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-};
 
 class CGGRJob {
 public:

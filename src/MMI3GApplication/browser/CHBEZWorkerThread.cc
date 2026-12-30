@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN22CHBEZWorkerThreadEntryC1Ev=0x083a4194 _ZN22CHBEZWorkerThreadEntryD1Ev=0x083a41a2 */
 #include "CHBTrace.h"
+#include "CHBSemaphore.h"
 
 #pragma interface
 
@@ -18,11 +19,6 @@ public:
     int m_pad;
 };
 
-class CHBSemaphore {
-public:
-    int wait(int) __asm__("FUN_080804bc");
-};
-
 class CHBEZWorkerThread : public CHBRunnable {
 public:
     void deleteBrowser(bool) __asm__("FUN_083aec7c");
@@ -30,7 +26,6 @@ public:
     int wait() __asm__("FUN_08c7839c");
 
     CHBSemaphore m_semaphore;
-    int m_pad[7];
     int m_value;
     int m_pad2[43];
     int m_value2;

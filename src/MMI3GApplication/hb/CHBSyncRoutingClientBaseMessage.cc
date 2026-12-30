@@ -1,14 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBSyncRoutingClientBase.h"
-
-struct CHBMessage {
-    enum { RESPONSE = 0x200, RESPONSE_ERROR, ATTRIBUTE, ATTRIBUTE_ERROR, REQUEST_REJECTED, REQUEST_FAILED };
-
-    int m_0[6];
-    int m_type;
-    int m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 enum { STATE_VALID = 2 };
 
@@ -26,8 +18,8 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
     m_24 = sequence;
     int state;
     switch (type) {
-    case CHBMessage::ATTRIBUTE:
-    case CHBMessage::ATTRIBUTE_ERROR:
+    case CHBMessage::Attribute:
+    case CHBMessage::AttributeError:
         switch (static_cast<unsigned>(id)) {
         case 0xc0000000:
             state = m_broker->m_availableChannelsState;
@@ -39,8 +31,8 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
             break;
         }
         break;
-    case CHBMessage::REQUEST_REJECTED:
-    case CHBMessage::REQUEST_FAILED:
+    case CHBMessage::RequestRejected:
+    case CHBMessage::RequestCancelled:
         switch (static_cast<unsigned>(id)) {
         case 2:
             requestAllocationTableFailed(type);
@@ -56,12 +48,12 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
             break;
         }
         break;
-    case CHBMessage::RESPONSE:
-    case CHBMessage::RESPONSE_ERROR:
+    case CHBMessage::Response:
+    case CHBMessage::RequestError:
         bool isHandled = false;
         switch (static_cast<unsigned>(id)) {
         case 0x80000002:
-            if (type == CHBMessage::RESPONSE) {
+            if (type == CHBMessage::Response) {
                 bool isValid = true;
                 int startState = m_broker->m_startState;
                 const unsigned char &start = m_broker->m_start;
@@ -76,7 +68,7 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
             }
             break;
         case 0x80000003:
-            if (type == CHBMessage::RESPONSE) {
+            if (type == CHBMessage::Response) {
                 bool isValid = true;
                 int countState = m_broker->m_countState;
                 const unsigned char &count = m_broker->m_count;
@@ -88,7 +80,7 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
             }
             break;
         case 0x80000001:
-            if (type == CHBMessage::RESPONSE) {
+            if (type == CHBMessage::Response) {
                 bool isValid = true;
                 int handleState = m_broker->m_handleState;
                 const CHBString &handle = m_broker->m_handle;
@@ -106,7 +98,7 @@ void CHBSyncRoutingClientBase::onMessage(CHBMessage *message)
             }
             break;
         case 0x80000000:
-            if (type == CHBMessage::RESPONSE) {
+            if (type == CHBMessage::Response) {
                 bool isValid = true;
                 int handleState = m_broker->m_handleState;
                 const CHBString &handle = m_broker->m_handle;

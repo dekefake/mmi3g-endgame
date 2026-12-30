@@ -1,19 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
+
+#include "CHBSemaphore.h"
 
 class CHBJobThread;
-class CHBSemaphore;
 class CHBRunnable;
 
 class CHBJobThread {
 public:
     int next() __asm__("FUN_08c77b2c");
-};
-
-class CHBSemaphore {
-public:
-    int wait(int) __asm__("FUN_080804bc");
-
-    int m_0;
 };
 
 class CHBRunnable {
@@ -23,7 +17,6 @@ public:
 
     int m_pad0[2];
     CHBSemaphore m_8;
-    int m_pad12[7];
     CHBJobThread *m_40;
     int m_44;
 };

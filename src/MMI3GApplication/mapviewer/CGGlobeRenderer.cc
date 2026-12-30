@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1ER12CScreenPointR11CScreenSize=0x080bc2a0 _ZN13CG3DRectangleC1ER11CScreenRect=0x08d0b6cc */
 #include "CHBTrace.h"
+#include "CHBSemaphore.h"
 
 #pragma interface
 
@@ -148,11 +149,6 @@ public:
     int m_value2;
 };
 
-class CHBSemaphore {
-public:
-    int wait(int) __asm__("FUN_080804bc");
-};
-
 class CHBRunnable {
 public:
     void leave() __asm__("FUN_08082f7e");
@@ -160,7 +156,6 @@ public:
 
     int m_pad[2];
     CHBSemaphore m_semaphore;
-    int m_pad2[7];
     int m_value;
     int m_value2;
 };

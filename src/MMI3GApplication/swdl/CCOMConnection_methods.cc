@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBJobQueueC1Ev=0x08c77db0 _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN14CtemicscpMutexC1Eii=0x08084800 _ZN21CCOMConnectionWorker2C1EP5SData=0x08c7784c _ZTV21CCOMConnectionWorker2=0x09806300 atomic_add_value=0x0804b1c8 */
 #pragma interface
+
+#include "CHBSemaphore.h"
 
 class SData;
 class SData3;
@@ -48,13 +50,6 @@ public:
     int m_4;
     int m_8;
     int m_12;
-};
-
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-
-    char m_data[4];
 };
 
 class CPersistencyFileIO {

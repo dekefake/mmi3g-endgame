@@ -5,6 +5,7 @@
 
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBMessage.h"
 
 class CPersistencyVersion {
 public:
@@ -22,15 +23,6 @@ public:
 private:
     int m_0[4];
     int m_size;
-};
-
-class CHBMessage {
-public:
-    const unsigned &updateId() const { return m_updateId; }
-
-private:
-    int m_0[7];
-    unsigned m_updateId;
 };
 
 class CPersistencyProxyListener {

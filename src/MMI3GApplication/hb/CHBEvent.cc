@@ -2,8 +2,6 @@
 /* asmtree-syms: _ZN8CHBEventC1Eii=0x08084800 memcpy=0x08049910 */
 #include "CHBThread.h"
 
-extern const CHBSemaphoreData emptySemaphore __asm__("d_093d5ec0");
-
 inline int initialCount(int signalled)
 {
     if (signalled != 0)
@@ -13,7 +11,6 @@ inline int initialCount(int signalled)
 
 CHBEvent::CHBEvent(int signalled, int shared)
 {
-    m_data = emptySemaphore;
     create(initialCount(signalled), 1, shared);
 }
 
