@@ -5,24 +5,26 @@
 #ifndef H264_MAIN
 void H264(prepare_output)(H264Decoder *decoder)
 {
-    FrameState *frame = decoder->display.ready_frame;
-    unsigned short width = frame->width;
-    unsigned short stride = decoder->output.stride;
+    PictureSize *size = &((DisplayPicture *)decoder->display.ready_frame)->size;
+    FrameState *out = &decoder->display.output_frame;
+    unsigned short width, stride;
 
-    decoder->output_format = decoder->requested_format;
-    if (stride == 0)
+    decoder->output_format = decoder->settings.requested_format;
+    width = size->width;
+    stride = decoder->settings.output.stride;
+    if (!decoder->settings.output.stride)
         stride = width;
-    else if (stride < width)
-        width = stride;
-    decoder->display.output_frame.width = width;
-    decoder->display.output_frame.height = frame->height;
-    decoder->display.output_frame.luma_stride = stride;
-    decoder->display.output_frame.chroma_stride = stride >> 1;
-    decoder->display.output_frame.luma_rows = frame->height;
-    decoder->display.output_frame.chroma_rows = frame->height;
-    decoder->display.output_frame.luma = decoder->output.planes[0];
-    decoder->display.output_frame.cb = decoder->output.planes[1];
-    decoder->display.output_frame.cr = decoder->output.planes[2];
+    else
+        width = stride < width ? stride : width;
+    out->width = width;
+    out->height = size->height;
+    out->luma_stride = stride;
+    out->luma_rows = size->height;
+    out->chroma_stride = stride >> 1;
+    out->chroma_rows = size->height;
+    out->luma = decoder->settings.output.luma;
+    out->cb = decoder->settings.output.cb;
+    out->cr = decoder->settings.output.cr;
 }
 
 int H264(count_ready)(H264Decoder *decoder)
@@ -202,8 +204,8 @@ void H264(output_next)(H264Decoder *decoder)
     signed char delay = decoder->output_delay;
     int i, lowest, id = -1, index = -1;
 
-    if (decoder->max_output_delay)
-        delay = decoder->max_output_delay;
+    if (decoder->settings.max_output_delay)
+        delay = decoder->settings.max_output_delay;
     if (decoder->num_pending >= delay) {
         pool = decoder->buffers;
         lowest = 0x7fffffff;
