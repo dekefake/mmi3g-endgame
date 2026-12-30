@@ -41,7 +41,7 @@ void fn_8098ef40(unsigned char width, int mv_x, unsigned char height, int mv_y, 
 int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, int index, BlockMotion *motion_out, BlockMotion *above)
 {
     Bitstream *bits = decoder->bits;
-    unsigned *data = bits->data;
+    unsigned *data;
     const unsigned char *num_parts_table = decoder->tables->mb_num_parts;
     unsigned mb_type = mb->mb_type;
     signed char ref_idx[4];
@@ -56,6 +56,7 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
 
     mb->mb_mode = mb_type;
     sub_mb = (mb_type == PRED_8X8) | (mb_type == PRED_8X8_REF0);
+    data = bits->data;
     if (sub_mb) {
         position = bits->position;
         for (i = 0; i < 4; i++) {
