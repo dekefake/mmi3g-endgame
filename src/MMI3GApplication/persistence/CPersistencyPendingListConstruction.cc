@@ -4,21 +4,13 @@
 #pragma interface
 
 #include "CHBEventReceiver.h"
+#include "CGPointerListBase.h"
 
 class CPersistencySysCtrl;
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
 
 class CPersistencyPendingList : public CGPointerListBase {
 public:
     CPersistencyPendingList();
-
-    int m_12;
 };
 
 class CPersistencyTransactionConsumerBase : public CHBEventReceiver {
@@ -46,5 +38,5 @@ CPersistencyTransactionConsumer::CPersistencyTransactionConsumer(CPersistencySys
 
 CPersistencyPendingList::CPersistencyPendingList()
 {
-    m_12 = 0;
+    m_default = 0;
 }

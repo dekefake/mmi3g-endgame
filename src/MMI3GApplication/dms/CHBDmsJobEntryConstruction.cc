@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CGPointerListBase.h"
 
 class CHBDmsJobId;
 
@@ -25,13 +26,6 @@ class CDmsTraceOutputBase {
 public:
     CDmsTraceOutputBase();
     virtual ~CDmsTraceOutputBase();
-};
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
 };
 
 class CHBDmsJobEntry : public CHBString {
@@ -63,8 +57,6 @@ public:
 class CHBDmsSqlBatch : public CGPointerListBase {
 public:
     CHBDmsSqlBatch();
-
-    int m_12;
 };
 
 class CHBDmsTableMap : public CDmsTableMapBase {
@@ -123,7 +115,7 @@ CHBSqlFunctionEntry::~CHBSqlFunctionEntry()
 
 CHBDmsSqlBatch::CHBDmsSqlBatch()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 CHBDmsJobMap::~CHBDmsJobMap()

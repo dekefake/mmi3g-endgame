@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CListenerRegistryC1Ev=0x08389578 _ZN17CListenerRegistryD1Ev=0x083895f4 _ZTV14CAudioListener=0x094e51dc _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CAudioListenerC1EPvRK9CHBString=0x0838978c _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CClientListC1Ev=0x0838bef0 */
 #include "CHBString.h"
+#include "CGPointerListBase.h"
 
 #pragma interface
 
@@ -13,18 +14,9 @@ public:
     CHBString m_8;
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
-
 class CClientList : public CGPointerListBase {
 public:
     CClientList();
-
-    int m_12;
 };
 
 class CListenerRegistry {
@@ -54,5 +46,5 @@ CAudioListener::CAudioListener(void *value, const CHBString &string)
 
 CClientList::CClientList()
 {
-    m_12 = 0;
+    m_default = 0;
 }

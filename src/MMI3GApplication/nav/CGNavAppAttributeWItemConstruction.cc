@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CNavLocationDetailsC1Ev=0x08345418 _ZN22CGNavAppAttributeWItemC1Ev=0x08131118 _ZN19CNavLocationDetailsC1ERKS_=0x083453cc _ZN19CNavLastDestinationC1ERKjRK19CNavLocationDetails=0x08131154 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN23CNavAppStateMachineListC1Ev=0x0813118c _ZN9CNavRouteC1Ev=0x0833eed4 _ZN22CNavNumberedRoutesItemC1Ev=0x08132e34 */
+
+#include "CGPointerListBase.h"
 
 class CNavLocationDetails {
 public:
@@ -17,18 +19,9 @@ public:
     CNavLocationDetails m_4;
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
-
 class CNavAppStateMachineList : public CGPointerListBase {
 public:
     CNavAppStateMachineList();
-
-    int m_12;
 };
 
 class CNavLastDestination {
@@ -66,7 +59,7 @@ CNavLastDestination::CNavLastDestination(const unsigned int &value, const CNavLo
 
 CNavAppStateMachineList::CNavAppStateMachineList()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 CNavNumberedRoutesItem::CNavNumberedRoutesItem()

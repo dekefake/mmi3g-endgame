@@ -2,19 +2,11 @@
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN26CHBMOSTServiceEntryRefListC1Ev=0x08085978 _ZN11CHBByteListD2Ev=0x0808588c _ZN17CHBSortedByteListD1Ev=0x080859e8 */
 
 #include "CHBByteList.h"
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CHBMOSTServiceEntryRefList : public CGPointerListBase {
 public:
     CHBMOSTServiceEntryRefList();
-
-    int m_12;
 };
 
 class CHBSortedByteList : public CHBByteList {
@@ -24,7 +16,7 @@ public:
 
 CHBMOSTServiceEntryRefList::CHBMOSTServiceEntryRefList()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 CHBSortedByteList::~CHBSortedByteList()

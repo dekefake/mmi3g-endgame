@@ -4,19 +4,11 @@
 #pragma interface
 
 #include "CHBStubBase.h"
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CLaneFigureData : public CGPointerListBase {
 public:
     CLaneFigureData();
-
-    int m_12;
 };
 
 class CTmcWndServiceBase : public CHBStubBase {
@@ -29,7 +21,7 @@ extern const char textSGTmcWindowClient[] __asm__("s_0983bb08");
 
 CLaneFigureData::CLaneFigureData()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 CTmcWndServiceBase::CTmcWndServiceBase()

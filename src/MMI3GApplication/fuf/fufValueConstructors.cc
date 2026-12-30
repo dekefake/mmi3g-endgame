@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10SFufRecordC1Ev=0x08e5b1d8 _ZN12SFufRecord_5C1Ev=0x08e6557e _ZN13SFufPairEntryC1ERKiS1_=0x08e65644 _ZN15SFufPairEntry_5C1ERKiS1_=0x08e6edc4 _ZN15SFufPairEntry_6C1ERKiS1_=0x08e6f238 _ZN18SFufShortPairEntryC1ERKsRKi=0x08e6f3de _ZN13SFufRecord_10C1Ev=0x08e76a04 _ZN13SFufRecord_11C1Ev=0x08e77bd8 _ZN15SFufPairEntry_9C1ERKiS1_=0x08e77f90 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CFufInitObjC1Ev=0x09244d48 */
+
+#include "CGPointerListBase.h"
 
 struct SFufRecord {
     SFufRecord();
@@ -66,16 +68,9 @@ struct SFufPairEntry_9 {
     int m_value;
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-    int m_base[3];
-};
-
 class CFufInitObj : public CGPointerListBase {
 public:
     CFufInitObj();
-    int m_12;
 };
 SFufRecord::SFufRecord() : m_0(0), m_4(0), m_8(0)
 {
@@ -113,6 +108,7 @@ SFufPairEntry_9::SFufPairEntry_9(const int &key, const int &value) : m_key(key),
 {
 }
 
-CFufInitObj::CFufInitObj() : m_12(0)
+CFufInitObj::CFufInitObj()
 {
+    m_default = 0;
 }

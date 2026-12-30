@@ -1,18 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN15CHBNumberColumnC1Ev=0x08098974 _ZN11SMostItem24C1Ev=0x08099828 */
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CHBNumberColumn : public CGPointerListBase {
 public:
     CHBNumberColumn();
-
-    int m_12;
 };
 
 class SMostItem24 {
@@ -25,7 +18,7 @@ public:
 
 CHBNumberColumn::CHBNumberColumn()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 SMostItem24::SMostItem24()
