@@ -1472,6 +1472,7 @@
 808f56cc h264mp_moved
 808f56d0 h264mp_init
 808f56f8 h264mp_free
+808f5768 h264mp_get_frame
 808f5c18 h264mp_process
 808f5d00 h264mp_control
 808f5f14 h264mp_deactivate
