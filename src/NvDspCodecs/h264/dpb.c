@@ -311,6 +311,7 @@ int H264(update_default_index_list)(DpbManager *manager)
     return 0;
 }
 
+#line 1000
 void H264(reset_ref_bufs)(DpbManager *manager, BufferPool *pool)
 {
     int i;
@@ -450,6 +451,9 @@ void H264(insert_lt_node)(DpbManager *manager, DpbInfo *node, unsigned lt_idx, u
         manager->num_lt_ref_bufs++;
 }
 
+#ifndef H264_MAIN
+#line 9990
+#endif
 void H264(init_ref_bufs)(DpbManager *manager)
 {
     int i;

@@ -834,11 +834,11 @@
 809201e4 388 src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt -mi10
 8092056c 2fc src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_gap_frm_mmco 4.32 -o2 -ml3 -mt -mi10
 80920868 a8 src/NvDspCodecs/h264/dpb.c .text=_h264bp_update_default_index_list 4.32 -o2 -ml3 -mt -mi10
-80920910 208 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_reset_ref_bufs 4.32 -o2 -ml3 -mt -mi10
+80920910 208 src/NvDspCodecs/h264/dpb.c .text=_h264bp_reset_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80920b18 f0 src/NvDspCodecs/h264/dpb.c .text=_h264bp_release_pics_in_dpb 4.32 -o2 -ml3 -mt -mi10
 80920c08 1b4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_st_node 4.32 -o2 -ml3 -mt -mi10
 80920dbc 264 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_lt_node 4.32 -o2 -ml3 -mt -mi10
-80921020 214 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
+80921020 214 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
 809214f8 38c src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
 80921884 838 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
