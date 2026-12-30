@@ -777,9 +777,7 @@
 808f5f18 324 src/NvDspCodecs/h264mp/alg_mp.c .gap=_h264mp_alg_control 4.32 -o2 -ml3 -mt
 808f623c 94 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_alloc 4.32 -o2 -ml3 -mt
 808f62d0 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_activate 4.32 -o2 -ml3 -mt
-808f62e0 118 src/NvDspCodecs/h264mp/nal_units_mp.c .gap=_h264mp_strip_trailing_bits 4.32 -o2 -ml3 -mt
-808f63f8 f0 src/NvDspCodecs/h264mp/nal_units_mp.c .gap=_h264mp_next_nal_unit 4.32 -o2 -ml3 -mt
-808f64e8 28 src/NvDspCodecs/h264mp/nal_units_mp.c .text=_fn_808f64e8 4.32 -o2 -ml3 -mt
+808f62e0 230 src/NvDspCodecs/h264mp/nal_units_mp.c .text 4.32 -o2 -ml3 -mt
 808f6520 100 src/NvDspCodecs/h264mp/start_code_mp.c .text 4.32 -o2 -ml3 -mt
 808f6b60 94 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_aud 4.32 -o2 -ml3 -mt
 808f6bf4 c src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_nal_stub 4.32 -o2 -ml3 -mt
