@@ -2,7 +2,7 @@
 
 ## 2005
 
-- Android Auto puts its sidebar on the driver's side
+- Android Auto detects left- or right-hand drive automatically
 
 ## 2004
 
