@@ -1019,7 +1019,7 @@
 809449c0 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_used 4.32 -o2 -ml3 -mt
 80944a18 54 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_correlated 4.32 -o2 -ml3 -mt
 80944a6c 40 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset 4.32 -o2 -ml3 -mt
-80944aac 58 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
+80944aac 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
 80944e60 1d4 src/NvDspCodecs/aac/aac_transform.c .gap=_aac_pre_twiddle 4.32 -o2 -ml3 -mt
 80945034 38 src/NvDspCodecs/aac/aac_transform.c .text=_aac_twiddle_input 4.32 -o2 -ml3 -mt
 8094506c 1a0 src/NvDspCodecs/aac/aac_transform.c .gap=_aac_shift 4.32 -o2 -ml3 -mt

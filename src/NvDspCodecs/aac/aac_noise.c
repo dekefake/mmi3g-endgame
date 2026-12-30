@@ -7,10 +7,10 @@
 
 void aac_noise_set_correlated(AacChannel *channel, short group, short band)
 {
-    AacNoise *noise = &channel->noise;
+    AacNoiseCorrelation *correlation = channel->correlation;
     short index = add16(shl16(group, 4), band);
 
-    noise->correlated[shr16(index, 3)] |= shl16(1, index & 7);
+    correlation->correlated[shr16(index, 3)] |= shl16(1, index & 7);
 }
 
 void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
@@ -44,10 +44,10 @@ short aac_noise_is_used(const AacChannel *channel, short group, short band)
 
 short aac_noise_is_correlated(const AacChannel *channel, short group, short band)
 {
-    const AacNoise *noise = &channel->noise;
+    const AacNoiseCorrelation *correlation = channel->correlation;
     short index = add16(shl16(group, 4), band);
 
-    return shr16(noise->correlated[shr16(index, 3)], index & 7) & 1;
+    return shr16(correlation->correlated[shr16(index, 3)], index & 7) & 1;
 }
 
 void aac_noise_reset(AacChannel *channel)
@@ -64,10 +64,10 @@ void aac_noise_reset(AacChannel *channel)
 
 void aac_noise_reset_correlated(AacChannel *channel)
 {
-    AacNoise *noise = &channel->noise;
+    AacNoiseCorrelation *correlation = channel->correlation;
     int i;
 
     for (i = 0; i < 16; i++) {
-        noise->correlated[i] = 0;
+        correlation->correlated[i] = 0;
     }
 }
