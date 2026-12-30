@@ -21,6 +21,8 @@ typedef struct CodecTables {
     const unsigned char *cbp[2];
     unsigned char unknown_8c[24];
     void *scans[3];
+    unsigned char unknown_b0[8];
+    const unsigned char *intra_pred_err_code;
 } CodecTables;
 
 typedef struct BlockMotion {
@@ -47,8 +49,8 @@ typedef struct MacroblockInfo {
     unsigned char unknown_7;
     unsigned short above_mask;
     unsigned short left_mask;
-    unsigned short unknown_c;
-    unsigned short unknown_e;
+    unsigned short luma_blocks;
+    unsigned short chroma_blocks;
     MacroblockPosition position;
     unsigned char use_predicted_mode[16];
     unsigned char intra_4x4_pred_mode[16];

@@ -118,8 +118,8 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
         memset(decoder->luma_counts + x * 4, 0, 16);
         memset(above + x, 0, 4);
         decoder->chroma_counts[0] = 0;
-        mb->unknown_c = 0;
-        mb->unknown_e = 0;
+        mb->luma_blocks = 0;
+        mb->chroma_blocks = 0;
     } else {
         h264bp_cavlc_residual(decoder, mb, number, start);
     }

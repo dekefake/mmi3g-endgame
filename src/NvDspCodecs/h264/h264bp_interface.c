@@ -154,8 +154,8 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
         if (!mid_frame)
             h264bp_decode_nal(decoder);
         else
-            fn_80927014((H264Decoder *)decoder->slice, out);
-        if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5)) {
+            fn_80927014(decoder, out);
+        if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 5u | decoder->nal_unit_type == 1)) {
             int types = decoder->frame->coding_types;
 
             if (types & 4)
@@ -164,10 +164,8 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
                 out->frame_type = 1;
             else if (!(types & 1))
                 out->frame_type = -1;
-            else if (decoder->nal_unit_type == 5)
-                out->frame_type = 3;
             else
-                out->frame_type = 0;
+                out->frame_type = decoder->nal_unit_type == 5 ? 3 : 0;
         } else {
             out->frame_type = -1;
         }
