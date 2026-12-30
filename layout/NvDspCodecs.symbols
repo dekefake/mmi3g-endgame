@@ -1552,6 +1552,7 @@
 80902d00 h264mp_byte_aligned
 80902d20 h264mp_step_output_rows
 80903120 fn_80903120
+80904ce0 fn_80904ce0
 809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
 80908c38 h264mp_copy_pcm_mb
@@ -2022,6 +2023,9 @@
 8097de24 h264mp_cabac_mb_qp_delta
 8097df60 h264mp_cabac_mb_type
 8097e418 h264mp_cabac_coded_block_pattern
+8097e640 fn_8097e640
+8097f278 fn_8097f278
+8097fda4 fn_8097fda4
 80980220 h264mp_cabac_intra_4x4_modes
 80980320 h264mp_cabac_intra_mb_type
 80980510 h264mp_cabac_intra_chroma_mode
@@ -2111,6 +2115,9 @@
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block
+8099b1a0 fn_8099b1a0
+8099b368 fn_8099b368
+8099bc90 fn_8099bc90
 8099c080 h264mp_cavlc_intra_4x4_modes
 8099c120 h264bp_show_bits
 8099c1d8 h264bp_read_bits

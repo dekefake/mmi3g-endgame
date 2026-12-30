@@ -17,6 +17,13 @@ typedef struct {
 } CabacEngine;
 
 typedef struct {
+    short mv[4];
+    signed char ref_frame[2];
+    unsigned char col_ref_pic_idx;
+    unsigned char pic_type;
+} MvPred;
+
+typedef struct {
     unsigned short width_in_mbs;
     unsigned short height_in_mbs;
     unsigned char frame_mbs_only_flag;
@@ -86,7 +93,8 @@ struct H264Decoder {
     unsigned char (*left_mv_ctx)[4];
     unsigned char sub_mb_num;
     unsigned char is_b_slice;
-    unsigned char unknown_be[22];
+    unsigned char unknown_be[10];
+    MvPred default_mv_pred;
     unsigned short *slice_map;
     unsigned char *unknown_d8;
     unsigned char unknown_dc[4];
@@ -118,9 +126,12 @@ struct H264Decoder {
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;
     unsigned char *unknown_1e4;
-    unsigned char unknown_1e8[154];
+    unsigned char unknown_1e8[152];
+    unsigned char slice_type;
+    unsigned char slice_type_seen;
     unsigned char picture_done;
-    unsigned char unknown_283[5];
+    unsigned char unknown_283;
+    int marking_bits;
     unsigned char slice_done;
     unsigned char unknown_289[3];
     unsigned char *unknown_28c;
@@ -144,9 +155,12 @@ struct H264Decoder {
     unsigned char *unknown_35c;
     unsigned char *unknown_360;
     unsigned char *unknown_364;
-    unsigned char unknown_368[4];
+    unsigned char *unknown_368;
     unsigned char *unknown_36c;
-    unsigned char unknown_370[16];
+    void (*parse_inter_mb)();
+    void (*mv_pred_ref_tfr)();
+    int (*parse_inter_slice)();
+    void (*get_mb_info)();
     struct DpbManager *dpb;
     struct RefPicMarking *marking;
     unsigned char *unknown_388;
@@ -225,7 +239,9 @@ struct H264Decoder {
     unsigned char unknown_55c[20];
     PictureState *picture;
     int *unknown_574;
-    unsigned char unknown_578[8];
+    unsigned char unknown_578[2];
+    unsigned short mv_2mb[2];
+    unsigned char unknown_57e[2];
     int unknown_580;
     int unknown_584;
     unsigned char unknown_588[4];
@@ -243,6 +259,7 @@ struct H264Decoder {
     unsigned char unknown_5b9[39];
     struct MainDisplayState *display;
     int frame_rate;
-    unsigned char unknown_5e8[4];
+    unsigned char num_ref_idx_active;
+    unsigned char unknown_5e9[3];
     int *unknown_5ec;
 };

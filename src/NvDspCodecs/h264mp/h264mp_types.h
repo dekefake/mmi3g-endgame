@@ -44,7 +44,7 @@ typedef struct MainSliceHeader {
     int idr_pic_id;
     unsigned short first_mb_in_slice;
     unsigned short frame_num;
-    unsigned char unknown_18;
+    unsigned char mbaff_frame_flag;
     unsigned char field_pic_flag;
     unsigned char bottom_field_flag;
     unsigned char slice_type;

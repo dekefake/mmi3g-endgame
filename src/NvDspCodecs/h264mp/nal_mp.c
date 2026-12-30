@@ -62,10 +62,10 @@ int h264mp_parse_sps(H264Decoder *decoder, Bitstream *bits)
     if (id & 0xe0)
         h264mp_error(MP_ERROR_INVALID_PARAMETER_SET, decoder);
     sps = &decoder->sps[id];
-    sps->valid = 0;
-    sps->profile_idc = profile_idc;
     sps->level_idc = level_idc;
     sps->seq_parameter_set_id = id;
+    sps->profile_idc = profile_idc;
+    sps->valid = 0;
 
     sps->log2_max_frame_num = MP_UE() + 4;
     if (sps->log2_max_frame_num > 16)
