@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV35CMostTunerArrayf15LogFuncPropRecord=0x0954185c _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN20CHBLogFuncPropRecordD2Ev=0x08186f80 _ZN35CMostTunerArrayf15LogFuncPropRecordD0Ev=0x084e1184 _ZdlPv=0x0807e414 _ZTV36CMostTunerArrayf15LogFuncPropRecord2=0x095428b8 _ZN36CMostTunerArrayf15LogFuncPropRecord2D0Ev=0x084e5e14 */
 
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostConnection;
 
@@ -10,13 +12,6 @@ public:
     virtual ~CHBLogFuncPropRecord();
 
     int m_4[33];
-};
-
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
 };
 
 class CMostDevice {
@@ -31,9 +26,7 @@ public:
     CMostConnection *m_136;
     int m_140[72];
     CHBParaTag m_428;
-    int m_432[5];
     CHBParaTag m_452;
-    int m_456[5];
     CHBParaTag m_476;
 };
 
@@ -44,9 +37,7 @@ public:
     CMostConnection *m_136;
     int m_140[72];
     CHBParaTag m_428;
-    int m_432[5];
     CHBParaTag m_452;
-    int m_456[5];
     CHBParaTag m_476;
 };
 

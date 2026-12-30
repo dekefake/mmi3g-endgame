@@ -1,12 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memset=0x0804b7cc _ZN19CIOCPersistenceBaseC2Ev=0x08075388 _ZN17CIOLogDevConsumerC2Ev=0x080b44a4 _ZN17CIOCTimerListenerC2Ev=0x0808581c _ZN14CIOCSwitchDataC1Ev=0x0890e250 _ZN11CIOCRequestC1Ev=0x08905b54 _ZN12CIOCDataListC1Ev=0x0835cd10 _ZN9CIOCDelayC1EP17CIOCTimerListener=0x08094968 _ZTV17CIOCPresCtrlOnOff=0x096c2fd8 _ZN17CIOCPresCtrlOnOffC1EPv=0x0890f9c8 */
+/* asmtree-syms: memset=0x0804b7cc _ZN19CIOCPersistenceBaseC2Ev=0x08075388 _ZN17CIOLogDevConsumerC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN14CIOCSwitchDataC1Ev=0x0890e250 _ZN11CIOCRequestC1Ev=0x08905b54 _ZN12CIOCDataListC1Ev=0x0835cd10 _ZN9CIOCDelayC1EP16CHBTimerListener=0x08094968 _ZTV17CIOCPresCtrlOnOff=0x096c2fd8 _ZN17CIOCPresCtrlOnOffC1EPv=0x0890f9c8 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CIOCPersistenceBase {
 public:
     CIOCPersistenceBase();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CIOCPersistenceBase();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -26,15 +27,6 @@ public:
     virtual void onEvent();
     virtual void vf04();
     virtual void vf08();
-
-private:
-    int m_4[3];
-};
-
-class CIOCTimerListener {
-public:
-    CIOCTimerListener();
-    virtual void onTimeout();
 
 private:
     int m_4[3];
@@ -66,7 +58,7 @@ private:
 
 class CIOCDelay {
 public:
-    CIOCDelay(CIOCTimerListener *listener);
+    CIOCDelay(CHBTimerListener *listener);
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
 
 private:
@@ -86,12 +78,11 @@ struct CIOCFlags {
 
 void *createIOLogDev(int instance, CIOLogDevConsumer *consumer, int options) __asm__("FUN_084dff14");
 
-class CIOCPresCtrlOnOff : public CIOCPersistenceBase, public CIOLogDevConsumer, public CIOCTimerListener {
+class CIOCPresCtrlOnOff : public CIOCPersistenceBase, public CIOLogDevConsumer, public CHBTimerListener {
 public:
     CIOCPresCtrlOnOff(void *context);
-    virtual void vf00();
     virtual void onEvent();
-    virtual void onTimeout();
+    virtual void processEvent(const CHBTimerEvent &event);
 
 private:
     void load() __asm__("FUN_0890e76c");

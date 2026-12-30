@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CMapScrollMapper=0x09562d3c _ZN14CMapScrollModeD1Ev=0x0856dcb8 _ZN16CMapScrollSpeed3D1Ev=0x0856dbb4 _ZN16CMapScrollSpeed2D1Ev=0x0856daac _ZN16CMapScrollSpeed1D1Ev=0x0856d9a4 _ZN21CPersistentNavOptionsD1Ev=0x0856d89c _ZN19CMapScrollFrameRateD1Ev=0x0856d794 _ZN35CPersistencySysCtrlClientDataMapperD2Ev=0x085237d8 _ZN16CMapScrollMapperD1Ev=0x0856dde4 _ZN16CMapScrollMapperD0Ev=0x0856de60 _ZdlPv=0x0807e414 _ZTV25CMapScrollFrameRateObject=0x09562d60 _ZN29CMapScrollFrameRateObjectDataD1Ev=0x08dad32c _ZN9CHBObjectD2Ev=0x080753b4 _ZN25CMapScrollFrameRateObjectD1Ev=0x0856e820 _ZN25CMapScrollFrameRateObjectD0Ev=0x0856e850 */
 
 #pragma interface
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CMapScrollFrameRate {
 public:

@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20SPHDisplayManagement=0x096a1d70 _ZN9CHBObjectD2Ev=0x080753b4 _ZN25CSPHDisplayManagementStubD2Ev=0x0917a528 _ZN24CSPHSplashscreenCtrlStubD2Ev=0x088d3730 _ZN31CSPHDisplayMgmtInternalCtrlStubD2Ev=0x088d26bc _ZN30CSGDisplayManagementClientBaseD2Ev=0x09081330 _ZN18CPersistenceClientD2Ev=0x0871a394 _ZN20SPHDisplayManagementD0Ev=0x088cd0cc _ZN20SPHDisplayManagementD1Ev=0x088ccf68 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 .LC0=0x096a2180 */
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 #pragma interface
-
-class CHBObject
-{
-public:
-    virtual ~CHBObject();
-    int m_4[4];
-};
 
 class CSPHDisplayManagementStub
 {

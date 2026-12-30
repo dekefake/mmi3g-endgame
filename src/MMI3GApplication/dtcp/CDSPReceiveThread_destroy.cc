@@ -3,20 +3,14 @@
 #pragma interface
 
 #include "CGMmeDSPCommunicationIPC.h"
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[11];
-};
+#include "CHBWorkerThread.h"
 
 class CDSPReceiveThread : public CHBWorkerThread {
 public:
     virtual ~CDSPReceiveThread();
 
 private:
+    int m_44;
     CGMmeDSPCommunicationIPC m_ipc;
 };
 

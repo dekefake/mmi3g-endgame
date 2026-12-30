@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN19CCarServicePresCtrlC1Ev=0x08874414 _ZTV19CCarServicePresCtrl=0x0967c628 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CCarPresCtrlC2Ev=0x08075388 _ZN15CCarServiceBaseC2Ev=0x09160b68 _ZN19CSPHOnOffClientBaseC2EPKc=0x0871d7c4 _ZN20CPersistenceListenerC2Ev=0x0871a370 _ZN17CCarModelListenerC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN17CCarSpeedListenerC2Ev=0x087087dc _ZN16CCarServiceStateC2Ev=0x091b780c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
 
@@ -133,14 +134,6 @@ public:
 class CCarSpeedSource {
 public:
     void request(unsigned id, CCarSpeedListener *listener) __asm__("FUN_087081d8");
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_0[4];
 };
 
 CCarUnitModel *connectUnits(int instance, CCarModelListener *listener, int flags) __asm__("FUN_087ea540");

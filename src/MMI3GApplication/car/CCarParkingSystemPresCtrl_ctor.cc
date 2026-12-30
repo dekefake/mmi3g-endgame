@@ -1,19 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN12CCarPresCtrlC2Ev=0x08075388 _ZN16CCarPresListenerC2Ev=0x0915cc90 _ZN25CCarParkingSystemPresCtrlC1Ev=0x0886b148 _ZTV25CCarParkingSystemPresCtrl=0x09677b00 _ZN27CCarParkingSystemBAPHandlerC1EP16CCarPresListenerP28CCarParkingSystemCDEFHandler=0x088719b4 _ZN28CCarParkingSystemCDEFHandlerC1EP16CCarPresListenerP27CCarParkingSystemBAPHandler=0x0886e2f4 _ZN22CCarSideViewBAPHandlerC1EP16CCarPresListener=0x0886c75c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN9CHBObjectC2Ev=0x08075388 _ZN16CCarPresListenerC2Ev=0x0915cc90 _ZN25CCarParkingSystemPresCtrlC1Ev=0x0886b148 _ZTV25CCarParkingSystemPresCtrl=0x09677b00 _ZN27CCarParkingSystemBAPHandlerC1EP16CCarPresListenerP28CCarParkingSystemCDEFHandler=0x088719b4 _ZN28CCarParkingSystemCDEFHandlerC1EP16CCarPresListenerP27CCarParkingSystemBAPHandler=0x0886e2f4 _ZN22CCarSideViewBAPHandlerC1EP16CCarPresListener=0x0886c75c */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo traceCtor __asm__("d_09cfec88");
 extern const char sourceFile[] __asm__("s_09677bf4");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void *operator new(unsigned int size) throw();
-
-class CCarPresCtrl {
-public:
-    CCarPresCtrl();
-    virtual ~CCarPresCtrl();
-    char m_pad[16];
-};
 
 class CCarPresListener {
 public:
@@ -45,7 +39,7 @@ public:
     char m_pad[40];
 };
 
-class CCarParkingSystemPresCtrl : public CCarPresCtrl, public CCarPresListener {
+class CCarParkingSystemPresCtrl : public CHBObject, public CCarPresListener {
 public:
     CCarParkingSystemPresCtrl();
     virtual ~CCarParkingSystemPresCtrl();

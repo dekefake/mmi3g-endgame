@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CScreenshotThreadC1Ev=0x085efed8 _ZN17CScreenshotThreadD1Ev=0x085eff30 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZTV17CScreenshotThread=0x095995b8 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #pragma interface
 
@@ -18,14 +19,6 @@ public:
 
     int m_value;
     int m_value2;
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-
-    int m_pad[10];
 };
 
 class CScreenshotThread : public CHBWorkerThread {

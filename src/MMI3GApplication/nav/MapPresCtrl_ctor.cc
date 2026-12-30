@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN17CMapServiceObjectC2Ev=0x09062728 _ZN20CMapLocationListenerC2Ev=0x08075388 _ZN23CSGMapViewerAppInt2BaseC2EPKc=0x08dc9234 _ZN16CMapInfoListenerC2Ev=0x09070ca4 _ZN17CMapScrollHandlerC2Ev=0x08d2d144 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN14CEventReceiverC2Ev=0x08562f04 _ZN14MapPresCtrl_RTC1EP14CEventReceiver=0x0856c120 _ZN15MapPresCtrl_NavC1EP14CEventReceiver=0x0856a070 _ZN18MapPresCtrl_ScreenC1EP14CEventReceiverRK9CHBString=0x0856916c _ZN11CScreenAreaC1Ev=0x08d663f4 _ZN12CUpdateTimerC1EP16CHBTimerListener=0x08094968 _ZN14CManoeuvreViewC1Ev=0x08560a48 _ZN15CViewFreezeListC1Ei=0x08562f74 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV11MapPresCtrl=0x0955d708 _ZN11MapPresCtrlC1Ev=0x08562fdc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CMapServiceObjectC2Ev=0x09062728 _ZN20CMapLocationListenerC2Ev=0x08075388 _ZN23CSGMapViewerAppInt2BaseC2EPKc=0x08dc9234 _ZN16CMapInfoListenerC2Ev=0x09070ca4 _ZN17CMapScrollHandlerC2Ev=0x08d2d144 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN14CEventReceiverC2Ev=0x08562f04 _ZN14MapPresCtrl_RTC1EP14CEventReceiver=0x0856c120 _ZN15MapPresCtrl_NavC1EP14CEventReceiver=0x0856a070 _ZN18MapPresCtrl_ScreenC1EP14CEventReceiverRK9CHBString=0x0856916c _ZN11CScreenAreaC1Ev=0x08d663f4 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN14CManoeuvreViewC1Ev=0x08560a48 _ZN15CViewFreezeListC1Ei=0x08562f74 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV11MapPresCtrl=0x0955d708 _ZN11MapPresCtrlC1Ev=0x08562fdc */
 #pragma interface
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
 
@@ -156,14 +157,6 @@ public:
     int m_height;
 };
 
-class CUpdateTimer {
-public:
-    CUpdateTimer(CHBTimerListener *listener);
-
-private:
-    int m_0[4];
-};
-
 class CManoeuvreView {
 public:
     CManoeuvreView();
@@ -211,10 +204,10 @@ private:
     MapPresCtrl_Screen m_screen;
     int m_viewIndices[6];
     CScreenArea m_viewPort;
-    CUpdateTimer m_scrollTimer;
-    CUpdateTimer m_positionTimer;
+    CHBTimer m_scrollTimer;
+    CHBTimer m_positionTimer;
     int m_rotationState;
-    CUpdateTimer m_rotationTimer;
+    CHBTimer m_rotationTimer;
     short m_rotation;
     char m_1862[2];
     unsigned short m_locationIndex;

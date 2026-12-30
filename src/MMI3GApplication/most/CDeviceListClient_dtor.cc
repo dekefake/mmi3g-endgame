@@ -1,9 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV17CDeviceListClient=0x095df950 _ZN21CDeviceListClientBaseD2Ev=0x09041644 _ZN22CDeviceListClientBase4D2Ev=0x08de84dc _ZN23CDeviceListClientBase20D2Ev=0x080857fc _ZN11CHBByteListD1Ev=0x0808588c _ZN16CDeviceListQueueD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CDeviceListClientD1Ev=0x08749cb8 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZTV17CDeviceListClient=0x095df950 _ZN21CDeviceListClientBaseD2Ev=0x09041644 _ZN22CDeviceListClientBase4D2Ev=0x08de84dc _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN11CHBByteListD1Ev=0x0808588c _ZN8CHBTimerD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CDeviceListClientD1Ev=0x08749cb8 _ZdaPv=0x0807e79c */
 #pragma interface
 
 #include "CHBMemoryStream.h"
 #include "CHBByteList.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CDeviceListClientRoot0 {
 public:
@@ -72,22 +74,7 @@ private:
     int m_4[4];
 };
 
-class CDeviceListClientBase20 : public CDeviceListClientRoot20 {
-public:
-    CDeviceListClientBase20();
-    ~CDeviceListClientBase20();
-};
-
-class CDeviceListQueue {
-public:
-    CDeviceListQueue();
-    ~CDeviceListQueue();
-
-private:
-    int m_0;
-};
-
-class CDeviceListClient : public CDeviceListClientBase, public CDeviceListClientBase4, public CDeviceListClientBase20 {
+class CDeviceListClient : public CDeviceListClientBase, public CDeviceListClientBase4, public CHBTimerListener {
 public:
     CDeviceListClient();
     virtual void c_0();
@@ -95,15 +82,16 @@ public:
     void operator delete(void *object) __asm__("FUN_0807e414");
 
 private:
+    int m_pad;
     char *m_40;
     char m_44[4];
     int m_48;
     char m_52[8];
     CHBByteList m_60;
-    CDeviceListQueue m_76;
-    char m_80[32];
+    CHBTimer m_76;
+    char m_92[20];
     CHBMemoryStream m_112;
-    CDeviceListQueue m_136;
+    CHBTimer m_136;
 };
 
 CDeviceListClient::~CDeviceListClient()

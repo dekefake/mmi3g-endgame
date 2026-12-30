@@ -1,19 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CTunerObjectC2Ev=0x08075388 _ZN14CTVHI01ServiceC2Ev=0x084267b8 _ZN24CAudioManagementListenerC2Ev=0x08391a80 _ZN14CDSIDeviceInfoC1ERKS_=0x086ef56c _ZTV14CTVHI01DevCtrl=0x0950f320 _ZN14CTVHI01DevCtrlC1ERK14CDSIDeviceInfo=0x08424dc8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN14CTVHI01ServiceC2Ev=0x084267b8 _ZN24CAudioManagementListenerC2Ev=0x08391a80 _ZN14CDSIDeviceInfoC1ERKS_=0x086ef56c _ZTV14CTVHI01DevCtrl=0x0950f320 _ZN14CTVHI01DevCtrlC1ERK14CDSIDeviceInfo=0x08424dc8 */
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo traceTVHI01DevCtrl __asm__("d_09cdb924");
 extern const char roleAudioManagementDevCtrl[] __asm__("s_0950f4dc");
-
-class CTunerObject {
-public:
-    CTunerObject();
-    virtual ~CTunerObject();
-    virtual void processEvent();
-
-private:
-    int m_4[4];
-};
 
 class CTVHI01Service {
 public:
@@ -118,7 +109,7 @@ private:
     int m_0;
 };
 
-class CTVHI01DevCtrl : public CTunerObject, public CTVHI01Service, public CAudioManagementListener {
+class CTVHI01DevCtrl : public CHBObject, public CTVHI01Service, public CAudioManagementListener {
 public:
     CTVHI01DevCtrl(const CDSIDeviceInfo &info);
     virtual ~CTVHI01DevCtrl();

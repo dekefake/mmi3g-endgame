@@ -1,9 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGTmcShmDevCtrlD1Ev=0x080d3104 _ZN16CSGTmcWndCmdStubD2Ev=0x080ed654 _ZN16CTmcDataListenerD2Ev=0x080d2f20 _ZN9CHBObjectD2Ev=0x080753b4 _ZdlPv=0x0807e414 _ZTV15CGTmcShmDevCtrl=0x093e2370 */
 #pragma interface
 
+#include "CHBObject.h"
+
 class CSGTmcWndCmdStub;
-class CHBObject;
 class CTmcDataListener;
 class CGTmcShmDevCtrl;
 class TmcObject2;
@@ -36,13 +37,6 @@ public:
     virtual void vf60();
 
     int m_pad4[46];
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_pad4[4];
 };
 
 class CTmcDataListener {

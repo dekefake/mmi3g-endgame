@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CIOCPresCtrl=0x096b9838 _ZN9CHBObjectC2Ev=0x08075388 _ZN12CIOCPresCtrlC1Ei=0x088fd0d8 */
 
 #pragma interface
 
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CIOCPresCtrl : public CHBObject {
 public:

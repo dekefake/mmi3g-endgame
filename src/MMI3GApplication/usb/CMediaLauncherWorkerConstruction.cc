@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20CMediaLauncherWorker=0x0971cd54 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN20CMediaLauncherWorkerD1Ev=0x089c4a08 */
 
 #pragma interface
 
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-    int m_4[10];
-};
+#include "CHBWorkerThread.h"
 
 class CMediaLauncherWorker : public CHBWorkerThread {
 public:

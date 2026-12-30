@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CMoipTransportD1Ev=0x08df61dc _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN28CHBMostOverIPEventSerializerD0Ev=0x08df4058 _ZTV28CHBMostOverIPEventSerializer=0x0985aff4 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBWorkerThread.h"
 
 class CQuery {
 public:
@@ -11,14 +13,6 @@ public:
 class CMoipTransport {
 public:
     ~CMoipTransport();
-};
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[10];
 };
 
 class CHBMostOverIPEventSerializer : public CHBWorkerThread {

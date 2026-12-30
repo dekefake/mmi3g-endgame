@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN14CDiagnosisStubC2Ev=0x0902da20 _ZN14CDiagnosisStubD2Ev=0x0902da4c _ZN15CDtcEnvironmentC1Ei=0x08c7aa24 _ZN15CDtcEnvironmentC1Ev=0x08c7aa10 _ZN15CDtcEnvironmentD1Ev=0x08c7aa60 _ZN15CRegistryChangeC1ERKS_=0x080896d8 _ZN15CRegistryChangeD1Ev=0x08089688 _ZN17CDtcCollectorStubC2Ev=0x091963a4 _ZN17CDtcCollectorStubD2Ev=0x091963d0 _ZN19CErrorMemoryAppStubC2Ev=0x0902aad8 _ZN19CErrorMemoryAppStubD2Ev=0x0902aafc _ZN20CErrorMemoryListenerC2Ev=0x08071044 _ZN20CErrorMemoryListenerD2Ev=0x0807105c _ZN20CMostControlListenerC2Ev=0x08088cd0 _ZN20CMostControlListenerD2Ev=0x08088cf4 _ZN26CMostServiceBrokerListenerC2Ev=0x0808adb8 _ZN26CMostServiceBrokerListenerD2Ev=0x0808addc _ZN29CSPHNetworkMasterDtcCollectorC1Ev=0x0888edb0 _ZN29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e750 _ZN29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8ec _ZN7CHBListIhE6appendERKh=0x08066ae0 _ZN7CHBListIhE6resizeEiRKh=0x08066840 _ZN7CHBListIhEC1Ev=0x08085636 _ZN7CHBListIhED1Ev=0x0808588c _ZN7CHBListIhEixEi=0x08085ef4 _ZN7CHBListIiE6appendERKi=0x0806bec8 _ZN7CHBListIiEC1Ev=0x08073e7c _ZN7CHBListIiED1Ev=0x0804d504 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CPresCtrlC2Ev=0x08075388 _ZN9CPresCtrlD2Ev=0x080753b4 _ZNK7CHBListIhE4findERKh=0x08346f6c _ZTV29CSPHNetworkMasterDtcCollector=0x09686818 _ZdlPv=0x0807e414 _ZThn272_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e890 _ZThn256_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8a0 _ZThn252_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8b0 _ZThn236_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8c0 _ZThn216_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8d0 _ZThn108_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8e0 _ZThn272_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e6f4 _ZThn256_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e704 _ZThn252_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e714 _ZThn236_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e724 _ZThn216_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e734 _ZThn108_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e744 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CDiagnosisStubC2Ev=0x0902da20 _ZN14CDiagnosisStubD2Ev=0x0902da4c _ZN15CDtcEnvironmentC1Ei=0x08c7aa24 _ZN15CDtcEnvironmentC1Ev=0x08c7aa10 _ZN15CDtcEnvironmentD1Ev=0x08c7aa60 _ZN15CRegistryChangeC1ERKS_=0x080896d8 _ZN15CRegistryChangeD1Ev=0x08089688 _ZN17CDtcCollectorStubC2Ev=0x091963a4 _ZN17CDtcCollectorStubD2Ev=0x091963d0 _ZN19CErrorMemoryAppStubC2Ev=0x0902aad8 _ZN19CErrorMemoryAppStubD2Ev=0x0902aafc _ZN20CErrorMemoryListenerC2Ev=0x08071044 _ZN20CErrorMemoryListenerD2Ev=0x0807105c _ZN20CMostControlListenerC2Ev=0x08088cd0 _ZN20CMostControlListenerD2Ev=0x08088cf4 _ZN26CMostServiceBrokerListenerC2Ev=0x0808adb8 _ZN26CMostServiceBrokerListenerD2Ev=0x0808addc _ZN29CSPHNetworkMasterDtcCollectorC1Ev=0x0888edb0 _ZN29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e750 _ZN29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8ec _ZN7CHBListIhE6appendERKh=0x08066ae0 _ZN7CHBListIhE6resizeEiRKh=0x08066840 _ZN7CHBListIhEC1Ev=0x08085636 _ZN7CHBListIhED1Ev=0x0808588c _ZN7CHBListIhEixEi=0x08085ef4 _ZN7CHBListIiE6appendERKi=0x0806bec8 _ZN7CHBListIiEC1Ev=0x08073e7c _ZN7CHBListIiED1Ev=0x0804d504 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZNK7CHBListIhE4findERKh=0x08346f6c _ZTV29CSPHNetworkMasterDtcCollector=0x09686818 _ZdlPv=0x0807e414 _ZThn272_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e890 _ZThn256_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8a0 _ZThn252_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8b0 _ZThn236_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8c0 _ZThn216_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8d0 _ZThn108_N29CSPHNetworkMasterDtcCollectorD1Ev=0x0888e8e0 _ZThn272_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e6f4 _ZThn256_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e704 _ZThn252_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e714 _ZThn236_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e724 _ZThn216_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e734 _ZThn108_N29CSPHNetworkMasterDtcCollectorD0Ev=0x0888e744 */
 #pragma interface
 
 #include "CHBTrace.h"
 #include "CDtcEnvironment.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
@@ -112,15 +113,6 @@ private:
     int m_4[26];
 };
 
-class CPresCtrl {
-public:
-    CPresCtrl();
-    virtual ~CPresCtrl();
-
-private:
-    int m_4[4];
-};
-
 class CErrorMemoryAppStub {
 public:
     CErrorMemoryAppStub();
@@ -161,7 +153,7 @@ private:
 
 class CSPHNetworkMasterDtcCollector : public CDtcCollectorStub,
                                       public CDiagnosisStub,
-                                      public CPresCtrl,
+                                      public CHBObject,
                                       public CErrorMemoryAppStub,
                                       public CErrorMemoryListener,
                                       public CMostControlListener,
@@ -298,8 +290,8 @@ void CSPHNetworkMasterDtcCollector::communicationStateEvent(const CHBEvent &even
     }
 }
 
-CPresCtrl *createCSPHNetworkMasterDtcCollector() __asm__("FUN_0804df28");
-CPresCtrl *createCSPHNetworkMasterDtcCollector()
+CHBObject *createCSPHNetworkMasterDtcCollector() __asm__("FUN_0804df28");
+CHBObject *createCSPHNetworkMasterDtcCollector()
 {
     return new CSPHNetworkMasterDtcCollector;
 }

@@ -1,14 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN12CCarPresCtrlD2Ev=0x080753b4 _ZN17CCarLightListenerD2Ev=0x0915a08c _ZN17CCarLightPresCtrlD1Ev=0x0886636c _ZN17CCarLightPresCtrlD0Ev=0x088663e8 _ZThn20_N17CCarLightPresCtrlD1Ev=0x08866360 _ZThn20_N17CCarLightPresCtrlD0Ev=0x088663dc _ZTV17CCarLightPresCtrl=0x096757c4 _ZN29CCarSuspensionControlListenerD2Ev=0x09163a20 _ZN29CCarSuspensionControlPresCtrlD1Ev=0x08875398 _ZN29CCarSuspensionControlPresCtrlD0Ev=0x08875414 _ZThn20_N29CCarSuspensionControlPresCtrlD1Ev=0x0887538c _ZThn20_N29CCarSuspensionControlPresCtrlD0Ev=0x08875408 _ZTV29CCarSuspensionControlPresCtrl=0x0967dbb4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBObjectD2Ev=0x080753b4 _ZN17CCarLightListenerD2Ev=0x0915a08c _ZN17CCarLightPresCtrlD1Ev=0x0886636c _ZN17CCarLightPresCtrlD0Ev=0x088663e8 _ZThn20_N17CCarLightPresCtrlD1Ev=0x08866360 _ZThn20_N17CCarLightPresCtrlD0Ev=0x088663dc _ZTV17CCarLightPresCtrl=0x096757c4 _ZN29CCarSuspensionControlListenerD2Ev=0x09163a20 _ZN29CCarSuspensionControlPresCtrlD1Ev=0x08875398 _ZN29CCarSuspensionControlPresCtrlD0Ev=0x08875414 _ZThn20_N29CCarSuspensionControlPresCtrlD1Ev=0x0887538c _ZThn20_N29CCarSuspensionControlPresCtrlD0Ev=0x08875408 _ZTV29CCarSuspensionControlPresCtrl=0x0967dbb4 */
 #pragma interface
 
-class CCarPresCtrl {
-public:
-    virtual ~CCarPresCtrl();
-
-private:
-    char m_pad[16];
-};
+#include "CHBObject.h"
 
 class CCarLightListener {
 public:
@@ -25,7 +19,7 @@ public:
     virtual ~CCarDomainHandler();
 };
 
-class CCarLightPresCtrl : public CCarPresCtrl, public CCarLightListener {
+class CCarLightPresCtrl : public CHBObject, public CCarLightListener {
 public:
     virtual void k0();
     virtual void k1();
@@ -58,7 +52,7 @@ CCarLightPresCtrl::~CCarLightPresCtrl()
     m_cdef = 0;
 }
 
-class CCarSuspensionControlPresCtrl : public CCarPresCtrl, public CCarSuspensionControlListener {
+class CCarSuspensionControlPresCtrl : public CHBObject, public CCarSuspensionControlListener {
 public:
     virtual void k0();
     virtual void k1();

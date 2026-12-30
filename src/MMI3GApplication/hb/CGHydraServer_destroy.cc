@@ -5,6 +5,7 @@
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
 #include "CHBStringList.h"
+#include "CHBObject.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -55,30 +56,6 @@ enum { CGTRACE_WARNING = 2, CGTRACE_START = 16, CGTRACE_CALL = 32, CGTRACE_CHANG
             entry.log arguments;                                                                                       \
         }                                                                                                              \
     } while (0)
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-
-private:
-    int m_4[4];
-};
 
 class CHydraServerStub {
 public:
@@ -191,6 +168,22 @@ static inline void releaseHydra()
 class CGHydraServer : public CHBObject, public CHydraServerStub, public CHBTimerListener {
 public:
     virtual ~CGHydraServer();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2c();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3c();
+    virtual void vf40();
+    virtual void vf44();
 
 private:
     int m_648;

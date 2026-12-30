@@ -1,13 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CTemicBTPresCtrl=0x097230d8 _ZN9CHBObjectD2Ev=0x080753b4 _ZN23CMostNotificationClientD2Ev=0x08c55ed0 _ZN16CTemicBTPresCtrlD1Ev=0x089d74a8 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBObject
-{
-public:
-    virtual ~CHBObject();
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CMostNotificationClient
 {

@@ -14,7 +14,7 @@ extern const char sShortcutForEmptyFileCloseFilesAnd[] __asm__("s_095b07b4");
 
 int closeFile(int file) __asm__("FUN_086e8aac");
 
-int CASWDLFileCopyThread::execute()
+int CASWDLFileCopyThread::run()
 {
     CHBTrace trace(&traceFileCopyThread);
     if (m_copy->m_finished) {

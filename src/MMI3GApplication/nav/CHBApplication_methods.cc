@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBIOStreamC1Ev=0x08095a50 _ZN13CHBErrorEventC1EiiP5SData=0x0809272c _ZN14CHBEventObjectC2Ev=0x08076060 _ZN16CGrammarFileBaseC2Ev=0x0809b444 _ZN21CMostStringItemObjectC2Ev=0x0809b3e0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV11CHBIOStream=0x093d7eac _ZTV13CHBErrorEvent=0x093d7808 atomic_sub=0x0804bb68 memset=0x0804b7cc */
 #pragma interface
+
+#include "CHBTimer.h"
 
 class SData;
 class CHBProxyMux;
@@ -32,12 +34,6 @@ public:
     char m_unused22[2];
     int m_24;
     int m_28;
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CGrammarFileBase {

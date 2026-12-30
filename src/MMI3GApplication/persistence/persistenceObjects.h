@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "CHBString.h"
-#include "../object/CHBWorkerThread.h"
+#include "CHBWorkerThread.h"
 #include "CHBMemoryStream.h"
 
 class CPersistencyTransactionConsumerBase {

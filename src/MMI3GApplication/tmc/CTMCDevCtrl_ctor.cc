@@ -1,16 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV19CTMCConfigListener=0x0984d8b0 _ZTV18CTMCConfigListener=0x0984d8b0 _ZTV11CTMCDevCtrl=0x0984d858 _ZN9CHBObjectC2Ev=0x08075388 _ZN13CGMapViewCtrlC2Eii=0x0811e550 _ZN26CSGTMCNotificationListenerC2Ev=0x08da50fc _ZN15CTMCServiceListC1Ev=0x0856cbc8 _ZN16CGMapTrafficAreaC1Ev=0x08d65b54 _ZN11CTMCDevCtrlC1Ev=0x08da559c .LC0=0x0984d8c4 */
 #pragma interface
 
-class CHBString;
+#include "CHBObject.h"
 
-class CHBObject
-{
-public:
-    CHBObject();
-    virtual ~CHBObject();
-    int m_4[4];
-};
+class CHBString;
 
 class CGMapViewCtrl
 {

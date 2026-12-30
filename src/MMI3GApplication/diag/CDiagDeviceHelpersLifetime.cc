@@ -1,36 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN13CGDriveIfBaseC2Ev=0x0844b9a0 _ZN16CCDCDriveDevCtrlC1Ev=0x085f05e8 _ZN25CSGDriveControlClientBaseC2EPKc=0x08449074 _ZN9CHBObjectC2Ev=0x08075388 _ZTV16CCDCDriveDevCtrl=0x095999d8 .LC0=0x09599b18 */
 #pragma interface
 
+#include "CHBObject.h"
+
 void *operator new(unsigned size) throw();
 
-class CHBObject;
 class CGDriveIfBase;
 class CGDriveControlProxy;
 class DiagObject2;
 class DiagObject3;
 class CSGDriveControlClientBase;
 class CCDCDriveDevCtrl;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    CHBObject();
-
-    int m_pad4[4];
-};
 
 class CGDriveIfBase {
 public:
@@ -116,6 +97,18 @@ class CCDCDriveDevCtrl : public CHBObject, public CGDriveIfBase, public CSGDrive
 public:
     CCDCDriveDevCtrl();
     virtual ~CCDCDriveDevCtrl();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2c();
+    virtual void vf30();
+    virtual void vf34();
 
     int m_pad292[2];
     int m_300;

@@ -5,6 +5,7 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 enum EMediaLauncherSync {
     MEDIA_LAUNCHER_SYNC = 5
@@ -101,19 +102,6 @@ private:
     volatile int m_stopped;
     int m_18[3];
     CHBString m_name;
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-    virtual void w2();
-    virtual void w3();
-    virtual void w4();
-    virtual int run() = 0;
-
-private:
-    int m_4[10];
 };
 
 struct CFileSet {

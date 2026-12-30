@@ -55,8 +55,10 @@ class CHBWorkerThread : public CHBWorkerBase {
 public:
     CHBWorkerThread();
     virtual ~CHBWorkerThread();
-    virtual int execute();
-    virtual void stop();
+    virtual int execute() __asm__("FUN_08c7839c");
+    virtual void stop() __asm__("FUN_08c78408");
+    virtual int v4() __asm__("FUN_08c783ec");
+    virtual int run() = 0;
 
 private:
     CHBSemaphore m_event;

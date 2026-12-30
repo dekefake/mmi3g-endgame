@@ -1,5 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 #include "CHBString.h"
+#include "CHBParaTag.h"
 
 class CHBMemoryStream;
 
@@ -36,13 +37,6 @@ public:
 class CGNavDevDistanceValue {
 public:
     unsigned short value() const __asm__("FUN_0809d3e4");
-
-    int m_0;
-};
-
-class CHBParaTag {
-public:
-    unsigned short currentValue() __asm__("FUN_0809d2a8");
 
     int m_0;
 };
@@ -100,9 +94,7 @@ public:
 
     int m_0[83];
     CHBParaTag m_mask;
-    int m_336[5];
     CHBParaTag m_year;
-    int m_360[5];
     CAmpParameter m_month;
     int m_384[5];
     CAmpParameter m_day;
@@ -170,7 +162,6 @@ public:
 
     int m_0[83];
     CHBParaTag m_mask;
-    int m_336[5];
     CGMostDistanceValue m_longitude;
     int m_360[5];
     CGMostDistanceValue m_latitude;
@@ -197,7 +188,6 @@ public:
 
     int m_0[95];
     CHBParaTag m_routeHandle;
-    int m_384[5];
     CAmpParameter m_mode;
     int m_408[5];
     CAmpParameter m_name;
@@ -258,7 +248,6 @@ public:
     CFblockParameter m_380;
     int m_384[5];
     CHBParaTag m_fields;
-    int m_408[5];
     CAmpStreamProperty m_filter;
 };
 
@@ -339,7 +328,6 @@ public:
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CAmpStreamProperty m_location;
 };
 
@@ -351,9 +339,7 @@ public:
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CHBParaTag m_380;
-    int m_384[5];
     CAmpStreamProperty m_track;
 };
 
@@ -385,7 +371,6 @@ public:
     CFblockParameter m_380;
     int m_384[5];
     CHBParaTag m_fields;
-    int m_408[5];
     CAmpParameter m_sorting;
     int m_432[5];
     CAmpStreamProperty m_filter;
@@ -425,7 +410,6 @@ public:
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CGMostDistanceValue m_380;
     int m_384[5];
     CAmpParameter m_criteria;
@@ -446,7 +430,6 @@ public:
 
     int m_0[89];
     CHBParaTag m_routeId;
-    int m_360[5];
     CAmpStreamProperty m_sections;
 };
 

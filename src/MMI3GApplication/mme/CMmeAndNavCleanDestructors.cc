@@ -4,8 +4,8 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBTimer.h"
 
-struct CHBTimer { ~CHBTimer(); char m_d[4]; };
 struct CHBTimerListener { virtual ~CHBTimerListener(); char m_p[28]; };
 struct CHBDmsSqlClientListener { virtual ~CHBDmsSqlClientListener(); char m_p[104]; };
 struct CRecorderDmsData { ~CRecorderDmsData(); int m_d; };

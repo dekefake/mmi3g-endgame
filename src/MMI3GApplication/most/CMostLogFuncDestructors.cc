@@ -1,11 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CMostSubParam24D1Ev=0x0809cfb4 _ZN15CMostSubParam68D1Ev=0x0809b908 _ZN16CMostLogFuncBaseD2Ev=0x080ab768 _ZdlPv=0x0807e414 _ZTV17CMostLogFuncPairA=0x0955a76c _ZN17CMostLogFuncPairAD0Ev=0x08551988 _ZTV17CMostLogFuncPairB=0x095e4188 _ZN17CMostLogFuncPairBD0Ev=0x0875f8a4 _ZTV17CMostLogFuncMixed=0x095e1040 _ZN17CMostLogFuncMixedD0Ev=0x0874d660 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN15CMostSubParam68D1Ev=0x0809b908 _ZN16CMostLogFuncBaseD2Ev=0x080ab768 _ZdlPv=0x0807e414 _ZTV17CMostLogFuncPairA=0x0955a76c _ZN17CMostLogFuncPairAD0Ev=0x08551988 _ZTV17CMostLogFuncPairB=0x095e4188 _ZN17CMostLogFuncPairBD0Ev=0x0875f8a4 _ZTV17CMostLogFuncMixed=0x095e1040 _ZN17CMostLogFuncMixedD0Ev=0x0874d660 */
 #pragma interface
 
-struct CMostSubParam24 {
-    char m_pad[24];
-    ~CMostSubParam24();
-};
+#include "CHBParaTag.h"
 
 struct CMostSubParam68 {
     char m_pad[68];
@@ -31,23 +28,23 @@ struct CMostLogFuncBase {
 
 struct CMostLogFuncPairA : CMostLogFuncBase, CMostLogFuncIface {
     char m_pad0[212];
-    CMostSubParam24 m_param0;
-    CMostSubParam24 m_param1;
+    CHBParaTag m_param0;
+    CHBParaTag m_param1;
     virtual ~CMostLogFuncPairA();
 };
 CMostLogFuncPairA::~CMostLogFuncPairA() {}
 
 struct CMostLogFuncPairB : CMostLogFuncBase, CMostLogFuncIface {
     char m_pad0[212];
-    CMostSubParam24 m_param0;
-    CMostSubParam24 m_param1;
+    CHBParaTag m_param0;
+    CHBParaTag m_param1;
     virtual ~CMostLogFuncPairB();
 };
 CMostLogFuncPairB::~CMostLogFuncPairB() {}
 
 struct CMostLogFuncMixed : CMostLogFuncBase, CMostLogFuncIface {
     char m_pad0[212];
-    CMostSubParam24 m_param0;
+    CHBParaTag m_param0;
     CMostSubParam68 m_param1;
     virtual ~CMostLogFuncMixed();
 };

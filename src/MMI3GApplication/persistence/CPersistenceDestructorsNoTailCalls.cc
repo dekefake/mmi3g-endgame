@@ -1,22 +1,18 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSPDiagSerClientD2Ev=0x085f3cd0 _ZN23CDatabaseAccessPresCtrlD1Ev=0x088ff654 _ZN24CSCradleDiagnoseListenerD2Ev=0x0919ad28 _ZN30CEngineeringAccessPresCtrlBaseD2Ev=0x08953a78 _ZN32CEngineeringAccessPresCtrlCradleD1Ev=0x08929bb8 _ZN38CEngineeringAccessPresCtrlSerialIfTestD1Ev=0x0892314c _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBThreadD1Ev=0x08c779a4 _ZTV23CDatabaseAccessPresCtrl=0x096ba310 _ZTV32CEngineeringAccessPresCtrlCradle=0x096d4794 _ZTV38CEngineeringAccessPresCtrlSerialIfTest=0x096d0074 _ZdlPv=0x0807e414 .LC0=0x096d00f0 .LC1=0x096d0104 .LC2=0x096d0118 .LC3=0x096d47e4 */
 #pragma interface
+
+#include "CHBObject.h"
 
 class CDatabaseAccessPresCtrl;
 class CEngineeringAccessPresCtrlBase;
 class CEngineeringAccessPresCtrlCradle;
 class CEngineeringAccessPresCtrlSerialIfTest;
-class CHBObject;
 class CHBThread;
 class CSCradleDiagnoseListener;
 class CSCradleDiagnoseProxy;
 class CSPDiagSerClient;
 class sqlite3;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-};
 
 class CHBThread {
 public:
@@ -28,7 +24,7 @@ class CDatabaseAccessPresCtrl : public CHBObject {
 public:
     virtual ~CDatabaseAccessPresCtrl();
 
-    int m_4[5];
+    int m_20;
     sqlite3 *m_24;
     int m_28;
     CHBThread m_32;

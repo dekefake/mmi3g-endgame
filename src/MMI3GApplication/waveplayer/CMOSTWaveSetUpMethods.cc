@@ -1,15 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+
+#include "CHBParaTag.h"
 
 class CAmpParameter {
 public:
     unsigned char rawByteValue() __asm__("FUN_0809d03c");
-
-    int m_0;
-};
-
-class CHBParaTag {
-public:
-    unsigned short currentValue() __asm__("FUN_0809d2a8");
 
     int m_0;
 };
@@ -40,7 +35,7 @@ public:
     CAmpParameter m_index;
     int m_384[5];
     CHBParaTag m_repeatCount;
-    int m_408[11];
+    int m_408[6];
     CAmpParameter m_pulsTime;
 };
 

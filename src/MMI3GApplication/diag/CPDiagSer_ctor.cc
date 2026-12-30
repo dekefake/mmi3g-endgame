@@ -4,19 +4,11 @@
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 #pragma interface
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CSPDiagSerStub {
 public:

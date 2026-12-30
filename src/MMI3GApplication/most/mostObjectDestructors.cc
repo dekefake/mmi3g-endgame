@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CMostObjectD0Ev=0x0809854c _ZN12CMostObject2D0Ev=0x087592f4 _ZN12CMostObject3D0Ev=0x087594a8 _ZN12CMostObject4D0Ev=0x0875969c _ZN12CMostObject5D0Ev=0x0875a43c _ZN12CMostObject6D0Ev=0x089efb14 _ZN12CMostObject7D0Ev=0x09039f74 _ZN16CMostObjectBase0D2Ev=0x080a0530 _ZN17CMostObject2Base0D2Ev=0x080ab768 _ZN17CMostObject3Base0D2Ev=0x080ab768 _ZN17CMostObject4Base0D2Ev=0x080ab768 _ZN17CMostObject5Base0D2Ev=0x080ab768 _ZN17CMostObject6Base0D2Ev=0x080ab768 _ZN17CMostObject7Base0D2Ev=0x0903d778 _ZN18CMostObjectMember0D1Ev=0x0809e0c0 _ZN19CMostObject4Member0D1Ev=0x0809cfb4 _ZN19CMostObject6Member0D1Ev=0x0809cfb4 _ZTV11CMostObject=0x093d8274 _ZTV12CMostObject2=0x095e2bf0 _ZTV12CMostObject3=0x095e2c88 _ZTV12CMostObject4=0x095e2d20 _ZTV12CMostObject5=0x095e30a8 _ZTV12CMostObject6=0x09728040 _ZTV12CMostObject7=0x0997fec8 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _ZN11CMostObjectD0Ev=0x0809854c _ZN12CMostObject2D0Ev=0x087592f4 _ZN12CMostObject3D0Ev=0x087594a8 _ZN12CMostObject4D0Ev=0x0875969c _ZN12CMostObject5D0Ev=0x0875a43c _ZN12CMostObject6D0Ev=0x089efb14 _ZN12CMostObject7D0Ev=0x09039f74 _ZN16CMostObjectBase0D2Ev=0x080a0530 _ZN17CMostObject2Base0D2Ev=0x080ab768 _ZN17CMostObject3Base0D2Ev=0x080ab768 _ZN17CMostObject4Base0D2Ev=0x080ab768 _ZN17CMostObject5Base0D2Ev=0x080ab768 _ZN17CMostObject6Base0D2Ev=0x080ab768 _ZN17CMostObject7Base0D2Ev=0x0903d778 _ZN18CMostObjectMember0D1Ev=0x0809e0c0 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZTV11CMostObject=0x093d8274 _ZTV12CMostObject2=0x095e2bf0 _ZTV12CMostObject3=0x095e2c88 _ZTV12CMostObject4=0x095e2d20 _ZTV12CMostObject5=0x095e30a8 _ZTV12CMostObject6=0x09728040 _ZTV12CMostObject7=0x0997fec8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostObjectBase0 {
 public:
@@ -170,18 +172,12 @@ public:
     virtual void v0();
 };
 
-class CMostObject4Member0 {
-public:
-    ~CMostObject4Member0();
-    int m_0;
-};
-
 class CMostObject4 : public CMostObject4Base0, public CMostObject4Base1 {
 public:
     virtual ~CMostObject4();
 private:
     int m_pad0[53];
-    CMostObject4Member0 m_off356;
+    CHBParaTag m_off356;
 };
 
 CMostObject4::~CMostObject4() {}
@@ -273,18 +269,12 @@ public:
     virtual void v0();
 };
 
-class CMostObject6Member0 {
-public:
-    ~CMostObject6Member0();
-    int m_0;
-};
-
 class CMostObject6 : public CMostObject6Base0, public CMostObject6Base1 {
 public:
     virtual ~CMostObject6();
 private:
     int m_pad0[53];
-    CMostObject6Member0 m_off356;
+    CHBParaTag m_off356;
 };
 
 CMostObject6::~CMostObject6() {}

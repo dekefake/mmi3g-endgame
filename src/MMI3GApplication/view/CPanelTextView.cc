@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV14CPanelTextView=0x095e1040 _ZN18CPanelTextViewBaseD2Ev=0x080ab768 _ZN10CStateListD1Ev=0x0809cfb4 _ZN11CTextBufferD1Ev=0x0809b908 _ZN14CPanelTextViewD1Ev=0x0874d5fc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _ZTV14CPanelTextView=0x095e1040 _ZN18CPanelTextViewBaseD2Ev=0x080ab768 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN11CTextBufferD1Ev=0x0809b908 _ZN14CPanelTextViewD1Ev=0x0874d5fc */
+
+#include "CHBParaTag.h"
 
 class CPanelTextViewRoot0 {
 public:
@@ -54,15 +56,6 @@ public:
     virtual ~CPanelTextViewBase();
 };
 
-class CStateList {
-public:
-    CStateList();
-    ~CStateList();
-
-private:
-    int m_0[6];
-};
-
 class CTextBuffer {
 public:
     CTextBuffer();
@@ -80,7 +73,7 @@ public:
     void operator delete(void *object) __asm__("FUN_0807e414");
 
 private:
-    CStateList m_356;
+    CHBParaTag m_356;
     CTextBuffer m_380;
 };
 

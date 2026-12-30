@@ -3,6 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBStringList.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -47,18 +48,12 @@ public:
     CPersistencePresCtrlData m_persistencePresCtrlData;
 };
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_pad[5];
-};
-
 class CEngineeringAccessPresCtrl : public CHBObject {
 public:
     virtual ~CEngineeringAccessPresCtrl();
     void clearAllNotification() __asm__("FUN_088fe6ac");
 
+    int m_20;
     CEngineeringAccessPresCtrlListener *m_engineeringAccessPresCtrlListener[33];
 };
 

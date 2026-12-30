@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN26CASWDLLogModuleIntSWLogPtrC1EP18CIntASWDLLogModule=0x0868d958 _ZN26CASWDLLogModuleIntSWLogPtrD1Ev=0x0868db58 _ZN28CASWDLLogModuleShortSWLogPtrC1EP20CShortASWDLLogModule=0x0868f45c _ZN28CASWDLLogModuleShortSWLogPtrD1Ev=0x0868f65c _ZN26CASWDLLogDeviceIntSWLogPtrC1EP18CIntASWDLLogDevice=0x0869280a _ZN26CASWDLLogDeviceIntSWLogPtrD1Ev=0x08692dd8 _ZN28CASWDLLogDeviceShortSWLogPtrC1EP20CShortASWDLLogDevice=0x086955e2 _ZN28CASWDLLogDeviceShortSWLogPtrD1Ev=0x08695bb0 _ZN25CASWDLDigitalRightsThreadD1Ev=0x0869e060 _ZN25CASWDLDigitalRightsThreadC1ERK9CHBStringRS0_i=0x0869e0e8 _ZN25CASWDLDigitalRightsThreadC1ERK9CHBStringi=0x0869e1c4 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 class CIntASWDLLogDevice;
 class CIntASWDLLogModule;
@@ -103,17 +104,14 @@ public:
     int m_pad;
 };
 
-class CHBWorkerThread {
-public:
-};
-
 class CASWDLDigitalRightsThread : public CHBWorkerThread {
 public:
     ~CASWDLDigitalRightsThread();
     CASWDLDigitalRightsThread(const CHBString &, CHBString &, int);
     CASWDLDigitalRightsThread(const CHBString &, int);
+    virtual int run();
 
-    int m_pad[73];
+    int m_pad[62];
 };
 
 class CHBThread {

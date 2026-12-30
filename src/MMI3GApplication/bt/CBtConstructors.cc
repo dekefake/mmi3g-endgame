@@ -3,6 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBStubBase.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -18,7 +19,6 @@ class CBthsConverter;
 class CBthsInfo;
 class CGTelCallHandler;
 class CGTelNotificationsHandler;
-class CHBObject;
 class CPBTTelStartupHandler;
 class CPBTTelStartupHandlerBase;
 class CSGVersionInfoClientListener;
@@ -98,12 +98,6 @@ class CBtSGVersionInfoClientListener : public CSGVersionInfoClientListener {
 public:
     virtual ~CBtSGVersionInfoClientListener();
     CBtSGVersionInfoClientListener();
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
 };
 
 class CBthsConverter : public CHBObject {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN22CDABTunerIPCheckThreadC1Ev=0x088bbbcc _ZN22CDABTunerIPCheckThreadD1Ev=0x088bbc28 _ZN22CDABTunerIPCheckThreadD0Ev=0x088bbc7c _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN13CDABFMQualityC1Ev=0x09077094 _ZN14CDABDABQualityC1Ev=0x09077118 _ZN11CDABMOTInfoC1Ev=0x09077154 _ZTV22CDABTunerIPCheckThread=0x096986e4 */
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #pragma interface
 
@@ -110,14 +111,6 @@ public:
     CDABDABQuality();
 
     int m_pad[3];
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-
-    int m_pad[10];
 };
 
 class CDABTunerIPCheckThread : public CHBWorkerThread {

@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZTV15CKeyPanelWorker=0x0959b4ec _ZN15CKeyPanelWorkerD1Ev=0x085fc0ec _ZN15CKeyPanelWorkerD0Ev=0x085fc154 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN11CKeyPanelIoD1Ev=0x0807ff4c */
 #pragma interface
 
+#include "CHBWorkerThread.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char sKeyPanelWorkerFile[] __asm__("s_0959b544");
 
@@ -11,13 +13,6 @@ public:
 
 private:
     unsigned char m_keys[26];
-};
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-    char m_4[40];
 };
 
 class CKeyPanelIo {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV21CSGObjectAccessDevice=0x09523d4c _ZN13CHBDeviceBaseC2Ev=0x08075388 _ZN25CSGObjectAccessDeviceStubC2Ev=0x084c5484 _ZN18CSGObjectAccessApiC2EP10CBSSClientRK9CHBStringi=0x08497b90 _ZN21CSGObjectAccessDeviceC1ERK13CHBDeviceInfo=0x08492c30 _ZN10CBSSClientC1ERK9CHBStringS2_S2_i=0x08f70834 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV21CSGObjectAccessDevice=0x09523d4c _ZN9CHBObjectC2Ev=0x08075388 _ZN25CSGObjectAccessDeviceStubC2Ev=0x084c5484 _ZN18CSGObjectAccessApiC2EP10CBSSClientRK9CHBStringi=0x08497b90 _ZN21CSGObjectAccessDeviceC1ERK13CHBDeviceInfo=0x08492c30 _ZN10CBSSClientC1ERK9CHBStringS2_S2_i=0x08f70834 */
 #include "CHBString.h"
+#include "CHBObject.h"
 
 const char *const &objectAccessClientName() __asm__("FUN_0804d424");
 const char *objectAccessHost() __asm__("FUN_08556880");
@@ -24,10 +25,143 @@ private:
     char m_0[0xb8];
 };
 
-class CHBDeviceBase {
+class CSGObjectAccessDeviceStub {
 public:
-    CHBDeviceBase();
-    virtual ~CHBDeviceBase();
+    CSGObjectAccessDeviceStub();
+    virtual ~CSGObjectAccessDeviceStub();
+    virtual void b2();
+    virtual void b3();
+    virtual void b4();
+    virtual void b5();
+    virtual void b6();
+    virtual void b7();
+    virtual void b8();
+    virtual void b9();
+    virtual void b10();
+    virtual void b11();
+    virtual void b12();
+    virtual void b13();
+    virtual void b14();
+    virtual void b15();
+    virtual void b16();
+    virtual void b17();
+    virtual void b18();
+    virtual void b19();
+    virtual void b20();
+    virtual void b21();
+    virtual void b22();
+    virtual void b23();
+    virtual void b24();
+    virtual void b25();
+    virtual void b26();
+    virtual void b27();
+    virtual void b28();
+    virtual void b29();
+    virtual void b30();
+    virtual void b31();
+    virtual void b32();
+    virtual void b33();
+    virtual void b34();
+    virtual void b35();
+    virtual void b36();
+    virtual void b37();
+    virtual void b38();
+    virtual void b39();
+    virtual void b40();
+    virtual void b41();
+    virtual void b42();
+    virtual void b43();
+    virtual void b44();
+    virtual void b45();
+    virtual void b46();
+    virtual void b47();
+    virtual void b48();
+    virtual void b49();
+    virtual void b50();
+    virtual void b51();
+    virtual void b52();
+    virtual void b53();
+    virtual void b54();
+    virtual void b55();
+    virtual void b56();
+    virtual void b57();
+    virtual void b58();
+    virtual void b59();
+    virtual void b60();
+    virtual void b61();
+    virtual void b62();
+    virtual void b63();
+    virtual void b64();
+    virtual void b65();
+    virtual void b66();
+    virtual void b67();
+    virtual void b68();
+    virtual void b69();
+    virtual void b70();
+    virtual void b71();
+    virtual void b72();
+    virtual void b73();
+    virtual void b74();
+    virtual void b75();
+    virtual void b76();
+    virtual void b77();
+    virtual void b78();
+    virtual void b79();
+    virtual void b80();
+    virtual void b81();
+    virtual void b82();
+    virtual void b83();
+    virtual void b84();
+    virtual void b85();
+    virtual void b86();
+    virtual void b87();
+    virtual void b88();
+    virtual void b89();
+    virtual void b90();
+    virtual void b91();
+    virtual void b92();
+    virtual void b93();
+    virtual void b94();
+    virtual void b95();
+    virtual void b96();
+    virtual void b97();
+    virtual void b98();
+    virtual void b99();
+    virtual void b100();
+    virtual void b101();
+    virtual void b102();
+    virtual void b103();
+    virtual void b104();
+    virtual void b105();
+    virtual void b106();
+    virtual void b107();
+    virtual void b108();
+    virtual void b109();
+    virtual void b110();
+    virtual void b111();
+    virtual void b112();
+    virtual void b113();
+    virtual void b114();
+    virtual void b115();
+    virtual void b116();
+
+private:
+    int m_4[28];
+};
+
+class CSGObjectAccessApi {
+public:
+    CSGObjectAccessApi(CBSSClient *client, const CHBString &name, int flag);
+    virtual ~CSGObjectAccessApi();
+
+private:
+    int m_4[38];
+};
+
+class CSGObjectAccessDevice : public CHBObject, public CSGObjectAccessDeviceStub, public CSGObjectAccessApi {
+public:
+    CSGObjectAccessDevice(const CHBDeviceInfo &info);
+    virtual ~CSGObjectAccessDevice();
     virtual void a2();
     virtual void a3();
     virtual void a4();
@@ -173,148 +307,6 @@ public:
     virtual void a144();
     virtual void a145();
     virtual void a146();
-
-private:
-    int m_4[4];
-};
-
-class CSGObjectAccessDeviceStub {
-public:
-    CSGObjectAccessDeviceStub();
-    virtual ~CSGObjectAccessDeviceStub();
-    virtual void b2();
-    virtual void b3();
-    virtual void b4();
-    virtual void b5();
-    virtual void b6();
-    virtual void b7();
-    virtual void b8();
-    virtual void b9();
-    virtual void b10();
-    virtual void b11();
-    virtual void b12();
-    virtual void b13();
-    virtual void b14();
-    virtual void b15();
-    virtual void b16();
-    virtual void b17();
-    virtual void b18();
-    virtual void b19();
-    virtual void b20();
-    virtual void b21();
-    virtual void b22();
-    virtual void b23();
-    virtual void b24();
-    virtual void b25();
-    virtual void b26();
-    virtual void b27();
-    virtual void b28();
-    virtual void b29();
-    virtual void b30();
-    virtual void b31();
-    virtual void b32();
-    virtual void b33();
-    virtual void b34();
-    virtual void b35();
-    virtual void b36();
-    virtual void b37();
-    virtual void b38();
-    virtual void b39();
-    virtual void b40();
-    virtual void b41();
-    virtual void b42();
-    virtual void b43();
-    virtual void b44();
-    virtual void b45();
-    virtual void b46();
-    virtual void b47();
-    virtual void b48();
-    virtual void b49();
-    virtual void b50();
-    virtual void b51();
-    virtual void b52();
-    virtual void b53();
-    virtual void b54();
-    virtual void b55();
-    virtual void b56();
-    virtual void b57();
-    virtual void b58();
-    virtual void b59();
-    virtual void b60();
-    virtual void b61();
-    virtual void b62();
-    virtual void b63();
-    virtual void b64();
-    virtual void b65();
-    virtual void b66();
-    virtual void b67();
-    virtual void b68();
-    virtual void b69();
-    virtual void b70();
-    virtual void b71();
-    virtual void b72();
-    virtual void b73();
-    virtual void b74();
-    virtual void b75();
-    virtual void b76();
-    virtual void b77();
-    virtual void b78();
-    virtual void b79();
-    virtual void b80();
-    virtual void b81();
-    virtual void b82();
-    virtual void b83();
-    virtual void b84();
-    virtual void b85();
-    virtual void b86();
-    virtual void b87();
-    virtual void b88();
-    virtual void b89();
-    virtual void b90();
-    virtual void b91();
-    virtual void b92();
-    virtual void b93();
-    virtual void b94();
-    virtual void b95();
-    virtual void b96();
-    virtual void b97();
-    virtual void b98();
-    virtual void b99();
-    virtual void b100();
-    virtual void b101();
-    virtual void b102();
-    virtual void b103();
-    virtual void b104();
-    virtual void b105();
-    virtual void b106();
-    virtual void b107();
-    virtual void b108();
-    virtual void b109();
-    virtual void b110();
-    virtual void b111();
-    virtual void b112();
-    virtual void b113();
-    virtual void b114();
-    virtual void b115();
-    virtual void b116();
-
-private:
-    int m_4[28];
-};
-
-class CSGObjectAccessApi {
-public:
-    CSGObjectAccessApi(CBSSClient *client, const CHBString &name, int flag);
-    virtual ~CSGObjectAccessApi();
-
-private:
-    int m_4[38];
-};
-
-class CSGObjectAccessDevice : public CHBDeviceBase, public CSGObjectAccessDeviceStub, public CSGObjectAccessApi {
-public:
-    CSGObjectAccessDevice(const CHBDeviceInfo &info);
-    virtual ~CSGObjectAccessDevice();
 };
 
 inline CBSSClient *newClient(const CHBString &thread, const CHBString &name, const CHBString &host, int port)

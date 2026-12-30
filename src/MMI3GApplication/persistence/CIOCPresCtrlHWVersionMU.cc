@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN16CSGOnOffListenerD2Ev=0x0876c2a4 _ZN25CIOCPresCtrlSWApplicationD1Ev=0x0891a2ac _ZN23CIOCPresCtrlHWVersionMUD1Ev=0x0891d488 _ZN27CIOCPresCtrlVersionMostDataD1Ev=0x0891e6b0 _ZTV25CIOCPresCtrlSWApplication=0x096ca510 _ZTV23CIOCPresCtrlHWVersionMU=0x096cc6fc _ZTV27CIOCPresCtrlVersionMostData=0x096cd26c */
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -87,13 +88,6 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_pad[4];
 };
 
 class CCarHandlerBase {

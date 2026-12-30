@@ -3,15 +3,8 @@
 #pragma interface
 
 #include "CHBString.h"
-
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-
-    char m_unused4[12];
-};
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CImportExportFSMEventListener {
 public:
@@ -19,13 +12,6 @@ public:
     virtual void vf00();
 
     char m_unused4[84];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    char m_data0[20];
 };
 
 class CGNavAppAttributeW {
@@ -45,8 +31,10 @@ public:
 class CImportExportFSM : public CHBTimerListener, public CImportExportFSMEventListener {
 public:
     virtual ~CImportExportFSM();
+    virtual void vf04();
 
     CHBTimer m_104;
+    int m_120;
     CHBString m_124;
     int m_128[2];
     CGNavAppAttributeW m_136;

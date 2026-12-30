@@ -5,6 +5,8 @@
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
 #include "CHBStringList.h"
+#include "CHBObject.h"
+#include "CHBWorkerThread.h"
 
 class AMQueue;
 class CAudioManagementListener;
@@ -23,9 +25,7 @@ class CGMmeZoneController;
 class CHBCollator;
 class CHBDmsSqlClientListener;
 class CHBIcuCollator;
-class CHBObject;
 class CHBSharedCollator;
-class CHBWorkerThread;
 class CHddListener;
 class CHddMgrIntProxyAccess;
 class CMmeAudioSource;
@@ -36,16 +36,11 @@ class CMostEventClient;
 class CPMMEMediaModel;
 class CSlogWorkerEvent;
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-};
-
 class CGDriveDevCtrl : public CHBObject {
 public:
     virtual ~CGDriveDevCtrl();
 
-    int m_4[5];
+    int m_20;
     CGDriveDevCtrlItem *m_24;
 };
 
@@ -58,7 +53,7 @@ class CGInternalDriveControl : public CHBObject {
 public:
     virtual ~CGInternalDriveControl();
 
-    int m_4[5];
+    int m_20;
     CGInternalDriveControlItem *m_24;
 };
 
@@ -197,16 +192,10 @@ public:
     void disconnect() __asm__("FUN_0844cc2c");
 };
 
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-};
-
 class CSlogWorkerEvent : public CHBWorkerThread {
 public:
     virtual ~CSlogWorkerEvent();
 
-    int m_4[10];
     int m_44;
 };
 

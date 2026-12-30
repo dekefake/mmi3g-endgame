@@ -4,6 +4,7 @@
 #pragma interface
 #include "CGMap2DCtrl.h"
 #include "CHBString.h"
+#include "CHBObject.h"
 
 class CNavPersistenceStorage;
 class CPNavPersistenceCtrl;
@@ -41,15 +42,6 @@ public:
 
 private:
     int m_4[16];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 class CGMapPersistenceNotifier {

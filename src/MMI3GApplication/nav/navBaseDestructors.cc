@@ -1,9 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CNavObjectD1Ev=0x08d7bee4 _ZN11CNavObject2D1Ev=0x08d7bf64 _ZN11CNavObject3D1Ev=0x08095ac4 _ZN11CNavObject4D1Ev=0x0820769c _ZN11CNavObject5D1Ev=0x0821df18 _ZN11CNavObject6D1Ev=0x08e720c8 _ZN14SGNavDtorBase0D2Ev=0x080753b4 _ZN14SGNavDtorBase1D2Ev=0x0817cb24 _ZN14SGNavDtorBase3D2Ev=0x08108b10 _ZN15CNavObjectBase0D2Ev=0x080753b4 _ZN15CNavObjectBase1D2Ev=0x08101180 _ZN15MapPresCtrlDtorD1Ev=0x08569204 _ZN16CNavObject2Base0D2Ev=0x080753b4 _ZN16CNavObject2Base1D2Ev=0x08101180 _ZN16CNavObject3Base0D2Ev=0x0809b45c _ZN16CNavObject3Base1D2Ev=0x0809b3f8 _ZN16CNavObject4Base0D2Ev=0x08ebb9d8 _ZN16CNavObject4Base1D2Ev=0x08207624 _ZN16CNavObject5Base0D2Ev=0x08ebb9d8 _ZN16CNavObject5Base1D2Ev=0x0821dea0 _ZN16CNavObject6Base0D2Ev=0x08e5b94c _ZN16CNavObject6Base1D2Ev=0x08084bf8 _ZN16SGNavDtorMember0D1Ev=0x08153fb0 _ZN16SGNavDtorMember1D1Ev=0x08153f00 _ZN9CHBStringD1Ev=0x08077774 _ZN16SGNavDtorMember3D1Ev=0x08152e50 _ZN17CNavObjectMember0D1Ev=0x08da1810 _ZN17CNavObjectMember1D1Ev=0x08d7be48 _ZN17CNavObjectMember2D1Ev=0x08d7b5d0 _ZN17CSPHNavSOCtrlDtorD1Ev=0x0859419c _ZN18CNavObject2Member0D1Ev=0x08da1810 _ZN18CNavObject2Member1D1Ev=0x08d7be48 _ZN18CNavObject2Member2D1Ev=0x08d7b5d0 _ZN18CPNavDBCheckerDtorD1Ev=0x08574364 _ZN19CSPHNavLanguageDtorD1Ev=0x08575590 _ZN20MapPresCtrlDtorBase0D2Ev=0x0905fe10 _ZN20MapPresCtrlDtorBase1D2Ev=0x085690cc _ZN22CSPHNavSOCtrlDtorBase0D2Ev=0x08178e4c _ZN22CSPHNavSOCtrlDtorBase1D2Ev=0x08108b10 _ZN22CSPHNavSOCtrlDtorBase2D2Ev=0x080857fc _ZN22MapPresCtrlDtorMember0D1Ev=0x0856dde4 _ZN22MapPresCtrlDtorMember1D1Ev=0x08523fc4 _ZN23CPNavDBCheckerDtorBase0D2Ev=0x0853f958 _ZN23CPNavDBCheckerDtorBase2D2Ev=0x0872830c _ZN23CPNavDBCheckerDtorBase4D2Ev=0x080857fc _ZN24CSPHNavLanguageDtorBase0D2Ev=0x087372d8 _ZN24CSPHNavLanguageDtorBase2D2Ev=0x080fb9f8 _ZN24CSPHNavLanguageDtorBase4D2Ev=0x080857fc _ZN9CHBStringD1Ev=0x08077774 _ZN24CSPHNavSOCtrlDtorMember1D1Ev=0x0855e270 _ZN24CSPHNavSOCtrlDtorMember2D1Ev=0x08094ab4 _ZN25CPNavDBCheckerDtorMember0D1Ev=0x08574224 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN25CPNavDBCheckerDtorMember2D1Ev=0x080728e0 _ZN25CPNavDBCheckerDtorMember3D1Ev=0x08607c60 _ZN25CPNavDBCheckerDtorMember4D1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZN25CPNavDBCheckerDtorMember6D1Ev=0x0856f88c _ZN25CPNavDBCheckerDtorMember7D1Ev=0x0856f8f4 _ZN26CSPHNavLanguageDtorMember0D1Ev=0x08100d88 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN26CSPHNavLanguageDtorMember3D1Ev=0x08094ab4 _ZN9SGNavDtorD1Ev=0x081540dc _ZTV10CNavObject=0x09841c38 _ZTV11CNavObject2=0x09841c38 _ZTV11CNavObject3=0x093d7eac _ZTV11CNavObject4=0x0941c140 _ZTV11CNavObject5=0x09421a7c _ZTV11CNavObject6=0x0986e7a8 _ZTV15MapPresCtrlDtor=0x09561748 _ZTV17CSPHNavSOCtrlDtor=0x09574020 _ZTV18CPNavDBCheckerDtor=0x095690c8 _ZTV19CSPHNavLanguageDtor=0x0956c0c4 _ZTV9SGNavDtor=0x093fda38 */
+/* asmtree-syms: _ZN10CNavObjectD1Ev=0x08d7bee4 _ZN11CNavObject2D1Ev=0x08d7bf64 _ZN11CNavObject3D1Ev=0x08095ac4 _ZN11CNavObject4D1Ev=0x0820769c _ZN11CNavObject5D1Ev=0x0821df18 _ZN11CNavObject6D1Ev=0x08e720c8 _ZN14SGNavDtorBase0D2Ev=0x080753b4 _ZN14SGNavDtorBase1D2Ev=0x0817cb24 _ZN14SGNavDtorBase3D2Ev=0x08108b10 _ZN15CNavObjectBase0D2Ev=0x080753b4 _ZN15CNavObjectBase1D2Ev=0x08101180 _ZN15MapPresCtrlDtorD1Ev=0x08569204 _ZN16CNavObject2Base0D2Ev=0x080753b4 _ZN16CNavObject2Base1D2Ev=0x08101180 _ZN16CNavObject3Base0D2Ev=0x0809b45c _ZN16CNavObject3Base1D2Ev=0x0809b3f8 _ZN16CNavObject4Base0D2Ev=0x08ebb9d8 _ZN16CNavObject4Base1D2Ev=0x08207624 _ZN16CNavObject5Base0D2Ev=0x08ebb9d8 _ZN16CNavObject5Base1D2Ev=0x0821dea0 _ZN16CNavObject6Base0D2Ev=0x08e5b94c _ZN16CNavObject6Base1D2Ev=0x08084bf8 _ZN16SGNavDtorMember0D1Ev=0x08153fb0 _ZN16SGNavDtorMember1D1Ev=0x08153f00 _ZN9CHBStringD1Ev=0x08077774 _ZN16SGNavDtorMember3D1Ev=0x08152e50 _ZN17CNavObjectMember0D1Ev=0x08da1810 _ZN17CNavObjectMember1D1Ev=0x08d7be48 _ZN17CNavObjectMember2D1Ev=0x08d7b5d0 _ZN17CSPHNavSOCtrlDtorD1Ev=0x0859419c _ZN18CNavObject2Member0D1Ev=0x08da1810 _ZN18CNavObject2Member1D1Ev=0x08d7be48 _ZN18CNavObject2Member2D1Ev=0x08d7b5d0 _ZN18CPNavDBCheckerDtorD1Ev=0x08574364 _ZN19CSPHNavLanguageDtorD1Ev=0x08575590 _ZN20MapPresCtrlDtorBase0D2Ev=0x0905fe10 _ZN20MapPresCtrlDtorBase1D2Ev=0x085690cc _ZN22CSPHNavSOCtrlDtorBase0D2Ev=0x08178e4c _ZN22CSPHNavSOCtrlDtorBase1D2Ev=0x08108b10 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN22MapPresCtrlDtorMember0D1Ev=0x0856dde4 _ZN22MapPresCtrlDtorMember1D1Ev=0x08523fc4 _ZN23CPNavDBCheckerDtorBase0D2Ev=0x0853f958 _ZN23CPNavDBCheckerDtorBase2D2Ev=0x0872830c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN24CSPHNavLanguageDtorBase0D2Ev=0x087372d8 _ZN24CSPHNavLanguageDtorBase2D2Ev=0x080fb9f8 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CHBStringD1Ev=0x08077774 _ZN24CSPHNavSOCtrlDtorMember1D1Ev=0x0855e270 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN25CPNavDBCheckerDtorMember0D1Ev=0x08574224 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN25CPNavDBCheckerDtorMember2D1Ev=0x080728e0 _ZN25CPNavDBCheckerDtorMember3D1Ev=0x08607c60 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZN25CPNavDBCheckerDtorMember6D1Ev=0x0856f88c _ZN25CPNavDBCheckerDtorMember7D1Ev=0x0856f8f4 _ZN26CSPHNavLanguageDtorMember0D1Ev=0x08100d88 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9SGNavDtorD1Ev=0x081540dc _ZTV10CNavObject=0x09841c38 _ZTV11CNavObject2=0x09841c38 _ZTV11CNavObject3=0x093d7eac _ZTV11CNavObject4=0x0941c140 _ZTV11CNavObject5=0x09421a7c _ZTV11CNavObject6=0x0986e7a8 _ZTV15MapPresCtrlDtor=0x09561748 _ZTV17CSPHNavSOCtrlDtor=0x09574020 _ZTV18CPNavDBCheckerDtor=0x095690c8 _ZTV19CSPHNavLanguageDtor=0x0956c0c4 _ZTV9SGNavDtor=0x093fda38 */
 #pragma interface
 
 #include "CHBString.h"
 #include "CHBStringList.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class SGNavDtorBase0 {
 public:
@@ -303,11 +305,6 @@ public:
     int m_pad[2];
 };
 
-class CPNavDBCheckerDtorBase4 {
-public:
-    virtual ~CPNavDBCheckerDtorBase4();
-};
-
 class CPNavDBCheckerDtorMember0 {
 public:
     ~CPNavDBCheckerDtorMember0();
@@ -326,12 +323,6 @@ public:
     int m_0;
 };
 
-class CPNavDBCheckerDtorMember4 {
-public:
-    ~CPNavDBCheckerDtorMember4();
-    int m_0;
-};
-
 class CPNavDBCheckerDtorMember6 {
 public:
     ~CPNavDBCheckerDtorMember6();
@@ -344,11 +335,11 @@ public:
     int m_0;
 };
 
-class CPNavDBCheckerDtor : public CPNavDBCheckerDtorBase0, public CPNavDBCheckerDtorBase1, public CPNavDBCheckerDtorBase2, public CPNavDBCheckerDtorBase3, public CPNavDBCheckerDtorBase4 {
+class CPNavDBCheckerDtor : public CPNavDBCheckerDtorBase0, public CPNavDBCheckerDtorBase1, public CPNavDBCheckerDtorBase2, public CPNavDBCheckerDtorBase3, public CHBTimerListener {
 public:
     virtual ~CPNavDBCheckerDtor();
 private:
-    int m_pad0[4];
+    int m_pad12;
     CPNavDBCheckerDtorMember0 m_off76;
     int m_pad1[21];
     CHBStringList m_off164;
@@ -358,14 +349,11 @@ private:
     int m_pad4[3];
     CPNavDBCheckerDtorMember3 m_off284;
     int m_pad5[9];
-    CPNavDBCheckerDtorMember4 m_off324;
-    int m_pad6[3];
-    CPNavDBCheckerDtorMember4 m_off340;
-    int m_pad7[3];
-    CPNavDBCheckerDtorMember4 m_off356;
-    int m_pad8[3];
-    CPNavDBCheckerDtorMember4 m_off372;
-    int m_pad9[4];
+    CHBTimer m_off324;
+    CHBTimer m_off340;
+    CHBTimer m_off356;
+    CHBTimer m_off372;
+    int m_388;
     CHBStringList m_off392;
     CHBStringList m_off408;
     int m_424[2];
@@ -619,28 +607,17 @@ public:
     int m_pad[2];
 };
 
-class CSPHNavLanguageDtorBase4 {
-public:
-    virtual ~CSPHNavLanguageDtorBase4();
-};
-
 class CSPHNavLanguageDtorMember0 {
 public:
     ~CSPHNavLanguageDtorMember0();
     int m_0;
 };
 
-class CSPHNavLanguageDtorMember3 {
-public:
-    ~CSPHNavLanguageDtorMember3();
-    int m_0;
-};
-
-class CSPHNavLanguageDtor : public CSPHNavLanguageDtorBase0, public CSPHNavLanguageDtorBase1, public CSPHNavLanguageDtorBase2, public CSPHNavLanguageDtorBase3, public CSPHNavLanguageDtorBase4 {
+class CSPHNavLanguageDtor : public CSPHNavLanguageDtorBase0, public CSPHNavLanguageDtorBase1, public CSPHNavLanguageDtorBase2, public CSPHNavLanguageDtorBase3, public CHBTimerListener {
 public:
     virtual ~CSPHNavLanguageDtor();
 private:
-    int m_pad0[4];
+    int m_pad12;
     CSPHNavLanguageDtorMember0 m_off76;
     int m_pad1[10];
     CHBString m_off120;
@@ -648,7 +625,7 @@ private:
     CHBString m_off128;
     CHBStringList m_off132;
     int m_148[2];
-    CSPHNavLanguageDtorMember3 m_off156;
+    CHBTimer m_off156;
 };
 
 CSPHNavLanguageDtor::~CSPHNavLanguageDtor() {}
@@ -669,33 +646,22 @@ public:
     int m_pad[3];
 };
 
-class CSPHNavSOCtrlDtorBase2 {
-public:
-    virtual ~CSPHNavSOCtrlDtorBase2();
-};
-
 class CSPHNavSOCtrlDtorMember1 {
 public:
     ~CSPHNavSOCtrlDtorMember1();
     int m_0;
 };
 
-class CSPHNavSOCtrlDtorMember2 {
-public:
-    ~CSPHNavSOCtrlDtorMember2();
-    int m_0;
-};
-
-class CSPHNavSOCtrlDtor : public CSPHNavSOCtrlDtorBase0, public CSPHNavSOCtrlDtorBase1, public CSPHNavSOCtrlDtorBase2 {
+class CSPHNavSOCtrlDtor : public CSPHNavSOCtrlDtorBase0, public CSPHNavSOCtrlDtorBase1, public CHBTimerListener {
 public:
     virtual ~CSPHNavSOCtrlDtor();
 private:
-    int m_pad0[4];
+    int m_pad12;
     CHBString m_off52;
     CHBString m_off56;
     CSPHNavSOCtrlDtorMember1 m_off60;
     int m_pad1[25];
-    CSPHNavSOCtrlDtorMember2 m_off164;
+    CHBTimer m_off164;
 };
 
 CSPHNavSOCtrlDtor::~CSPHNavSOCtrlDtor() {}

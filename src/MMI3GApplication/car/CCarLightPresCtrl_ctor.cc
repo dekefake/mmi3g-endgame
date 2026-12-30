@@ -1,19 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN12CCarPresCtrlC2Ev=0x08075388 _ZN16CCarPresListenerC2Ev=0x0915a014 _ZN17CCarLightPresCtrlC1Ev=0x08866294 _ZTV17CCarLightPresCtrl=0x096757c4 _ZN19CCarLightBAPHandlerC1EP16CCarPresListener=0x0886a64c _ZN20CCarLightCDEFHandlerC1EP16CCarPresListener=0x08868484 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN9CHBObjectC2Ev=0x08075388 _ZN16CCarPresListenerC2Ev=0x0915a014 _ZN17CCarLightPresCtrlC1Ev=0x08866294 _ZTV17CCarLightPresCtrl=0x096757c4 _ZN19CCarLightBAPHandlerC1EP16CCarPresListener=0x0886a64c _ZN20CCarLightCDEFHandlerC1EP16CCarPresListener=0x08868484 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo traceCtor __asm__("d_09cfe970");
 extern const char sourceFile[] __asm__("s_096758a8");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void *operator new(unsigned int size) throw();
-
-class CCarPresCtrl {
-public:
-    CCarPresCtrl();
-    virtual ~CCarPresCtrl();
-    char m_pad[16];
-};
 
 class CCarPresListener {
 public:
@@ -35,7 +29,7 @@ public:
     char m_pad[44];
 };
 
-class CCarLightPresCtrl : public CCarPresCtrl, public CCarPresListener {
+class CCarLightPresCtrl : public CHBObject, public CCarPresListener {
 public:
     CCarLightPresCtrl();
     virtual ~CCarLightPresCtrl();

@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12RTXDtorBase0D2Ev=0x080753b4 _ZN12RTXDtorBase1D2Ev=0x0817f4d4 _ZN12RTXDtorBase2D2Ev=0x08108b10 _ZN12RTXDtorBase3D2Ev=0x0804d544 _ZN13RTXDtor2Base0D2Ev=0x080753b4 _ZN13RTXDtor2Base1D2Ev=0x0817f4d4 _ZN13RTXDtor2Base2D2Ev=0x08108b10 _ZN13RTXDtor2Base3D2Ev=0x0804d544 _ZN14RTXDtorMember0D1Ev=0x0815e660 _ZN14RTXDtorMember1D1Ev=0x081651cc _ZN14RTXDtorMember2D1Ev=0x08163618 _ZN14RTXDtorMember3D1Ev=0x081b0388 _ZN14RTXDtorMember4D1Ev=0x08111ac0 _ZN14RTXDtorMember5D1Ev=0x08111a68 _ZN14RTXDtorMember6D1Ev=0x0815d2c8 _ZN15RTXDtor2Member0D1Ev=0x0815e660 _ZN15RTXDtor2Member1D1Ev=0x081651cc _ZN15RTXDtor2Member2D1Ev=0x08163618 _ZN15RTXDtor2Member3D1Ev=0x081b0388 _ZN15RTXDtor2Member4D1Ev=0x08111ac0 _ZN15RTXDtor2Member5D1Ev=0x08111a68 _ZN15RTXDtor2Member6D1Ev=0x0815d2c8 _ZN16CMapviewerObjectD1Ev=0x08125254 _ZN17CMapviewerObject2D1Ev=0x08125c54 _ZN17CMapviewerObject3D1Ev=0x08d2157c _ZN17CMapviewerObject4D1Ev=0x08d215b4 _ZN21CGCarPositionDataDtorD1Ev=0x08d2090c _ZN21CMapviewerObjectBase0D2Ev=0x0804d544 _ZN21CMapviewerObjectBase1D2Ev=0x08125178 _ZN21CMapviewerObjectBase2D2Ev=0x081250f4 _ZN21CMapviewerObjectBase3D2Ev=0x08d24f2c _ZN22CMapviewerObject2Base0D2Ev=0x0804d544 _ZN22CMapviewerObject2Base1D2Ev=0x08125b10 _ZN22CMapviewerObject2Base2D2Ev=0x081259e8 _ZN22CMapviewerObject2Base3D2Ev=0x08125a00 _ZN22CMapviewerObject2Base4D2Ev=0x08125a30 _ZN22CMapviewerObject2Base5D2Ev=0x08d2768c _ZN22CMapviewerObject3Base0D2Ev=0x080d14a0 _ZN22CMapviewerObject4Base0D2Ev=0x080d14a0 _ZN23CMapviewerObjectMember0D1Ev=0x080c0a0c _ZN24CMapviewerObject2Member0D1Ev=0x080c0a0c _ZN26CGCarPositionDataDtorBase0D2Ev=0x08d20be4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7RTXDtorD1Ev=0x0815e7ec _ZN8RTXDtor2D1Ev=0x0815e8dc _ZTV16CMapviewerObject=0x093ebe1c _ZTV17CMapviewerObject2=0x093ebeb4 _ZTV17CMapviewerObject3=0x09832788 _ZTV17CMapviewerObject4=0x09832788 _ZTV21CGCarPositionDataDtor=0x098324f4 _ZTV7RTXDtor=0x093fff2c _ZTV8RTXDtor2=0x093fff2c */
+/* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN12RTXDtorBase1D2Ev=0x0817f4d4 _ZN12RTXDtorBase2D2Ev=0x08108b10 _ZN12RTXDtorBase3D2Ev=0x0804d544 _ZN9CHBObjectD2Ev=0x080753b4 _ZN13RTXDtor2Base1D2Ev=0x0817f4d4 _ZN13RTXDtor2Base2D2Ev=0x08108b10 _ZN13RTXDtor2Base3D2Ev=0x0804d544 _ZN14RTXDtorMember0D1Ev=0x0815e660 _ZN14RTXDtorMember1D1Ev=0x081651cc _ZN14RTXDtorMember2D1Ev=0x08163618 _ZN14RTXDtorMember3D1Ev=0x081b0388 _ZN14RTXDtorMember4D1Ev=0x08111ac0 _ZN14RTXDtorMember5D1Ev=0x08111a68 _ZN14RTXDtorMember6D1Ev=0x0815d2c8 _ZN15RTXDtor2Member0D1Ev=0x0815e660 _ZN15RTXDtor2Member1D1Ev=0x081651cc _ZN15RTXDtor2Member2D1Ev=0x08163618 _ZN15RTXDtor2Member3D1Ev=0x081b0388 _ZN15RTXDtor2Member4D1Ev=0x08111ac0 _ZN15RTXDtor2Member5D1Ev=0x08111a68 _ZN15RTXDtor2Member6D1Ev=0x0815d2c8 _ZN16CMapviewerObjectD1Ev=0x08125254 _ZN17CMapviewerObject2D1Ev=0x08125c54 _ZN17CMapviewerObject3D1Ev=0x08d2157c _ZN17CMapviewerObject4D1Ev=0x08d215b4 _ZN21CGCarPositionDataDtorD1Ev=0x08d2090c _ZN21CMapviewerObjectBase0D2Ev=0x0804d544 _ZN21CMapviewerObjectBase1D2Ev=0x08125178 _ZN21CMapviewerObjectBase2D2Ev=0x081250f4 _ZN21CMapviewerObjectBase3D2Ev=0x08d24f2c _ZN22CMapviewerObject2Base0D2Ev=0x0804d544 _ZN22CMapviewerObject2Base1D2Ev=0x08125b10 _ZN22CMapviewerObject2Base2D2Ev=0x081259e8 _ZN22CMapviewerObject2Base3D2Ev=0x08125a00 _ZN22CMapviewerObject2Base4D2Ev=0x08125a30 _ZN22CMapviewerObject2Base5D2Ev=0x08d2768c _ZN22CMapviewerObject3Base0D2Ev=0x080d14a0 _ZN22CMapviewerObject4Base0D2Ev=0x080d14a0 _ZN23CMapviewerObjectMember0D1Ev=0x080c0a0c _ZN24CMapviewerObject2Member0D1Ev=0x080c0a0c _ZN26CGCarPositionDataDtorBase0D2Ev=0x08d20be4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7RTXDtorD1Ev=0x0815e7ec _ZN8RTXDtor2D1Ev=0x0815e8dc _ZTV16CMapviewerObject=0x093ebe1c _ZTV17CMapviewerObject2=0x093ebeb4 _ZTV17CMapviewerObject3=0x09832788 _ZTV17CMapviewerObject4=0x09832788 _ZTV21CGCarPositionDataDtor=0x098324f4 _ZTV7RTXDtor=0x093fff2c _ZTV8RTXDtor2=0x093fff2c */
 #pragma interface
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 class CMapviewerObjectBase0 {
 public:
@@ -106,25 +107,6 @@ private:
 
 CMapviewerObject2::~CMapviewerObject2() {}
 
-class RTXDtorBase0 {
-public:
-    virtual ~RTXDtorBase0();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    int m_pad[4];
-};
-
 class RTXDtorBase1 {
 public:
     virtual ~RTXDtorBase1();
@@ -214,9 +196,22 @@ public:
     int m_0;
 };
 
-class RTXDtor : public RTXDtorBase0, public RTXDtorBase1, public RTXDtorBase2, public RTXDtorBase3 {
+class RTXDtor : public CHBObject, public RTXDtorBase1, public RTXDtorBase2, public RTXDtorBase3 {
 public:
     virtual ~RTXDtor();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
 private:
     int m_pad0[9];
     RTXDtorMember0 m_off1084;
@@ -235,25 +230,6 @@ private:
 };
 
 RTXDtor::~RTXDtor() {}
-
-class RTXDtor2Base0 {
-public:
-    virtual ~RTXDtor2Base0();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    int m_pad[4];
-};
 
 class RTXDtor2Base1 {
 public:
@@ -344,9 +320,22 @@ public:
     int m_0;
 };
 
-class RTXDtor2 : public RTXDtor2Base0, public RTXDtor2Base1, public RTXDtor2Base2, public RTXDtor2Base3 {
+class RTXDtor2 : public CHBObject, public RTXDtor2Base1, public RTXDtor2Base2, public RTXDtor2Base3 {
 public:
     virtual ~RTXDtor2();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
 private:
     int m_pad0[9];
     RTXDtor2Member0 m_off1084;

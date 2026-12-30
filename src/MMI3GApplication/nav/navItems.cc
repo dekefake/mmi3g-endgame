@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CNavMemberBGD1Ev=0x08eefde8 _ZN14CNavDtorBase31D2Ev=0x08ef0d0c _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN16CFeatureSequenceD1Ev=0x08e5cb9c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN17CCsetTypeDelBase3D2Ev=0x08e72a3c _ZN17CNavObject10Base0D2Ev=0x08dc6970 _ZN17CNavObject12Base0D2Ev=0x08eefd4c _ZN18CGSNavCommandGroupD1Ev=0x08dc6da8 _ZN19CNavObject12Member0D1Ev=0x08eefdb8 _ZN22CFeatureRefSetElementsD1Ev=0x08e5c298 _ZN8CFufNodeD2Ev=0x08e72088 _ZN8CHBTimerD1Ev=0x08094ab4 _ZdlPv=0x0807e414 _ZTV18CGSNavCommandGroup=0x0985125c _ZTV16CFeatureSequence=0x0986d5fc _ZTV12CNavMemberBG=0x09918614 */
 #pragma interface
+
+#include "CHBTimer.h"
 
 class CCsetTypeDelBase3;
 class CFeatureRefSetElements;
@@ -9,7 +11,6 @@ class NavObject5;
 class CFufNode;
 class CFeatureSequence;
 class CHBRecordColumn;
-class CHBTimer;
 class CNavObject10Base0;
 class NavObject2;
 class NavObject3;
@@ -65,13 +66,6 @@ public:
 class CHBRecordColumn {
 public:
     ~CHBRecordColumn();
-
-    int m_0;
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
 
     int m_0;
 };

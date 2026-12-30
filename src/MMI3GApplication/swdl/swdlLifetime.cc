@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN15CHBSocketStreamD2Ev=0x08c76fb8 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN18CSGOnOffClientBaseD2Ev=0x08769b7c _ZN22CRBLogSoftwareDownloadD2Ev=0x086c786c _ZN22CSPHSwdlDeviceInfoStubC2Ev=0x086325b8 _ZN22CSWDLDevCtrlDeviceInfoC1Ev=0x0862356c _ZN23CSwdlVersionEventClientC2Ev=0x0860cbc0 _ZN24CHBServiceStatusListenerD2Ev=0x0808addc _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN26CSGMostSubsystemClientBaseD2Ev=0x08dd34b0 _ZN29CRBLogDevCtrlSoftwareDownloadD1Ev=0x0869a98c _ZN9CHBObjectC2Ev=0x08075388 _ZdlPv=0x0807e414 _ZTV22CSWDLDevCtrlDeviceInfo=0x095a85dc _ZTV29CRBLogDevCtrlSoftwareDownload=0x095be500 _ZTV25CASWDLCheckedSocketStream=0x095c677c */
 #pragma interface
+
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
@@ -9,7 +11,6 @@ class SwdlObject7;
 class CHBSocketStream;
 class CASWDLCheckedSocketStream;
 class CASWDLHintEvent;
-class CHBObject;
 class CHBServiceStatusListener;
 class CMostEventClient;
 class CRBLogSoftwareDownload;
@@ -59,32 +60,6 @@ public:
 class CASWDLHintEvent {
 public:
     static void addReceiver(CSwdlVersionEventClient *) __asm__("FUN_0860a218");
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    CHBObject();
-
-    int m_pad4[4];
 };
 
 class CHBServiceStatusListener {
@@ -380,6 +355,24 @@ class CSWDLDevCtrlDeviceInfo : public CHBObject, public CSPHSwdlDeviceInfoStub, 
 public:
     CSWDLDevCtrlDeviceInfo();
     virtual ~CSWDLDevCtrlDeviceInfo();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2c();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3c();
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4c();
 
     int m_pad144[3];
     int m_156;

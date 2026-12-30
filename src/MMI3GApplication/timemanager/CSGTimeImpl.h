@@ -6,6 +6,7 @@
 #include "CHBString.h"
 #include "CHBStubBase.h"
 #include "CGeneralTimeSettings.h"
+#include "CHBObject.h"
 
 typedef unsigned STime;
 
@@ -152,15 +153,6 @@ protected:
     int m_hourBell;
     int m_minuteBell;
     int m_state[12];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 class CHBTimerEvent;

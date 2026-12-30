@@ -1,5 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 #include "CHBString.h"
+#include "CHBParaTag.h"
 
 class CHBMemoryStream;
 
@@ -43,13 +44,6 @@ public:
     CAmpStreamProperty m_address;
 };
 
-class CHBParaTag {
-public:
-    unsigned short currentValue() __asm__("FUN_0809d2a8");
-
-    int m_0;
-};
-
 class CBluetoothConnectPhoneConnectorProperty {
 public:
     const CHBMemoryStream &address() __asm__("FUN_08fef808");
@@ -57,7 +51,6 @@ public:
 
     int m_0[95];
     CHBParaTag m_instance;
-    int m_384[5];
     CAmpStreamProperty m_address;
 };
 
@@ -203,7 +196,7 @@ public:
 
     int m_0[89];
     CHBParaTag m_instance;
-    int m_360[17];
+    int m_360[12];
     CAmpStreamProperty m_address;
     int m_432[16];
     CHBParaBitField m_accepted;

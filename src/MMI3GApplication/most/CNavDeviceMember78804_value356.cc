@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 
-class CHBParaTag {
-public:
-    unsigned short value() const __asm__("FUN_0809d2a8");
-
-    char m_0;
-};
+#include "CHBParaTag.h"
 
 class CNavDeviceMember78804 {
 public:
@@ -18,5 +13,5 @@ private:
 
 unsigned short CNavDeviceMember78804::value356()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }

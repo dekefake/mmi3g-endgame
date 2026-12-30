@@ -3,18 +3,10 @@
 
 #pragma interface
 #include "CGTelCallHandler.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo traceTelephonyDevCtrl __asm__("d_09cdb510");
 extern const char sourceFileTelephonyDevCtrl[] __asm__("s_0950be14");
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CMostEventClient {
 public:

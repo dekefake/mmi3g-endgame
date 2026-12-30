@@ -2,6 +2,7 @@
 #define CPMMEPLAYERWORKER_H
 
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #define DEVCTL_MMELAUNCHER_WAIT_FOR_STATE 0x40080503
 
@@ -29,15 +30,6 @@ private:
     int m_0[3];
 };
 
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[10];
-};
-
 struct SPlayerEvent {
     SPlayerEvent(int eventId, int eventValue) : id(eventId), value(eventValue) {}
     int id;
@@ -56,6 +48,7 @@ class CPMMEPlayerWorker : public CHBWorkerThread {
 public:
     CPMMEPlayerWorker();
     virtual ~CPMMEPlayerWorker();
+    virtual int run();
     int execute() __asm__("FUN_087d6364");
 
 private:

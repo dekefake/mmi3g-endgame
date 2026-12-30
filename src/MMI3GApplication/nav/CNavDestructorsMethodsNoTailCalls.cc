@@ -4,10 +4,10 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 class CGMapTrafficArea;
 class CGMapViewCtrl;
-class CHBObject;
 class CHBRecordColumn;
 class CNavCommandObject;
 class CNavObject4;
@@ -17,17 +17,6 @@ class CNavObject4Member;
 class CSGTMCNotificationListener;
 class CSNavServiceData;
 class CSNavServiceDataInterface;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-
-    int m_4[4];
-};
 
 class CGMapViewCtrl {
 public:
@@ -65,6 +54,10 @@ public:
 class CNavObject4 : public CHBObject, public CGMapViewCtrl, public CNavObject4Interface, public CSGTMCNotificationListener {
 public:
     virtual ~CNavObject4();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
 
     int m_44[3];
     CNavObject4Item *m_56;

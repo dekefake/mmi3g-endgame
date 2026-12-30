@@ -1,16 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _ZN17CSwdlTimerProcessD1Ev=0x086eb648 _ZTV17CSwdlTimerProcess=0x095ced78 _ZN12CTimerThreadD2Ev=0x08c78280 _ZN11CFinishHookD2Ev=0x086edc5c _ZN11CFlashTimerD1Ev=0x08c7cdc0 _ZN8CKeyDataD1Ev=0x086de0a0 _ZN15CSwdlFlashEventD1Ev=0x086eb58c */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _ZN17CSwdlTimerProcessD1Ev=0x086eb648 _ZTV17CSwdlTimerProcess=0x095ced78 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN11CFinishHookD2Ev=0x086edc5c _ZN11CFlashTimerD1Ev=0x08c7cdc0 _ZN8CKeyDataD1Ev=0x086de0a0 _ZN15CSwdlFlashEventD1Ev=0x086eb58c */
 #pragma interface
 
-class CTimerThread {
-public:
-    virtual ~CTimerThread();
-    virtual void t1();
-    virtual void t2();
-    virtual void t3();
-    virtual void t4();
-    int m_4[10];
-};
+#include "CHBWorkerThread.h"
 
 class CFinishHook {
 public:
@@ -36,7 +28,7 @@ public:
     int m_0[13];
 };
 
-class CSwdlTimerProcess : public CTimerThread, public CFinishHook {
+class CSwdlTimerProcess : public CHBWorkerThread, public CFinishHook {
 public:
     virtual ~CSwdlTimerProcess();
     CFlashTimer m_timer;

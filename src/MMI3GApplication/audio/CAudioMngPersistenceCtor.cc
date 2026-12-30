@@ -3,6 +3,7 @@
 #pragma interface
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo tracePersistence __asm__("d_09cd918c");
 extern const char msgConstructor[] __asm__("s_09496c28");
@@ -16,15 +17,6 @@ static inline const char *currentThreadName()
 }
 
 enum { SOUND_SETTING_COUNT = 36 };
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CAudioPersistencyListener {
 public:

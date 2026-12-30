@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+
+#include "CHBParaTag.h"
 
 class CMostMember {
 public:
@@ -13,13 +15,6 @@ public:
 private:
     int m_pad[89];
     CMostMember m_member;
-};
-
-class CHBParaTag {
-public:
-    unsigned short value() const __asm__("FUN_0809d2a8");
-
-    char m_0;
 };
 
 class CMostMemberDelegate_45 {
@@ -106,35 +101,35 @@ int CMostMemberDelegate_45::invoke(int b, int c, int d)
 
 unsigned short CMostMemberDelegate_46::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_47::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_48::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_49::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_50::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_51::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }
 
 unsigned short CMostMemberDelegate_52::invoke()
 {
-    return m_member.value();
+    return m_member.currentValue();
 }

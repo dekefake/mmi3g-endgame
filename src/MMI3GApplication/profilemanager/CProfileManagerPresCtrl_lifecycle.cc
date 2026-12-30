@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CTelephonyClientC2EPKc=0x091ca6b4 _ZN16CTelephonyClientD2Ev=0x091ca720 _ZN17CProfMgrPhoneStubC2Ev=0x091ccc30 _ZN17CProfMgrPhoneStubD2Ev=0x091ccc64 _ZN17CProfMgrStateStubC2Ev=0x091d26f8 _ZN17CProfMgrStateStubD2Ev=0x091d272c _ZN18CPersistenceClientC2EPKc=0x08718948 _ZN18CPersistenceClientD2Ev=0x087189b4 _ZN19CDatabaseStartupJobC1EP23CProfileManagerPresCtrl=0x088909b8 _ZN19CObjectAccessClientC2EPKc=0x08fdb13c _ZN19CObjectAccessClientD2Ev=0x08fdb1a8 _ZN19CProfMgrHeadsetStubC2Ev=0x091d10d0 _ZN19CProfMgrHeadsetStubD2Ev=0x091d10fc _ZN19CProfMgrServiceStubC2Ev=0x0919eeac _ZN19CProfMgrServiceStubD2Ev=0x0919ee7c _ZN20CProfMgrDatabaseStubC2Ev=0x091cef48 _ZN20CProfMgrDatabaseStubD2Ev=0x091cef84 _ZN22CDatabaseStartupClientC2EPKc=0x08f59b20 _ZN22CDatabaseStartupClientD2Ev=0x08f59b8c _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN23CProfileManagerJobQueueC1Ev=0x08882efc _ZN23CProfileManagerJobQueueD1Ev=0x08882e9c _ZN23CProfileManagerPresCtrlC1Ev=0x088955e8 _ZN23CProfileManagerPresCtrlD0Ev=0x08894dd4 _ZN23CProfileManagerPresCtrlD1Ev=0x088951e8 _ZN29CProfileManagerCommandHandlerC1EP23CProfileManagerPresCtrl=0x08899900 _ZN7CHBListI12CProfileInfoEC1Ei=0x08895508 _ZN7CHBListI12CProfileInfoED1Ev=0x08894b90 _ZN7CHBListI13CProfileIdentEC1Ei=0x08895578 _ZN7CHBListI13CProfileIdentED1Ev=0x08839524 _ZN7CHBListIiEC1Ei=0x08069378 _ZN7CHBListIiED1Ev=0x0804d504 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CPresCtrlC2Ev=0x08075388 _ZN9CPresCtrlD2Ev=0x080753b4 _ZTV23CHBDmsSqlClientListener=0x09930108 _ZTV23CProfileManagerPresCtrl=0x09689e08 _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZThn856_N23CProfileManagerPresCtrlD1Ev=0x088950fc _ZThn844_N23CProfileManagerPresCtrlD1Ev=0x0889510c _ZThn828_N23CProfileManagerPresCtrlD1Ev=0x0889511c _ZThn816_N23CProfileManagerPresCtrlD1Ev=0x0889512c _ZThn800_N23CProfileManagerPresCtrlD1Ev=0x0889513c _ZThn788_N23CProfileManagerPresCtrlD1Ev=0x0889514c _ZThn772_N23CProfileManagerPresCtrlD1Ev=0x0889515c _ZThn760_N23CProfileManagerPresCtrlD1Ev=0x0889516c _ZThn744_N23CProfileManagerPresCtrlD1Ev=0x0889517c _ZThn740_N23CProfileManagerPresCtrlD1Ev=0x0889518c _ZThn624_N23CProfileManagerPresCtrlD1Ev=0x0889519c _ZThn516_N23CProfileManagerPresCtrlD1Ev=0x088951ac _ZThn360_N23CProfileManagerPresCtrlD1Ev=0x088951bc _ZThn244_N23CProfileManagerPresCtrlD1Ev=0x088951cc _ZThn20_N23CProfileManagerPresCtrlD1Ev=0x088951dc _ZThn856_N23CProfileManagerPresCtrlD0Ev=0x08894ce8 _ZThn844_N23CProfileManagerPresCtrlD0Ev=0x08894cf8 _ZThn828_N23CProfileManagerPresCtrlD0Ev=0x08894d08 _ZThn816_N23CProfileManagerPresCtrlD0Ev=0x08894d18 _ZThn800_N23CProfileManagerPresCtrlD0Ev=0x08894d28 _ZThn788_N23CProfileManagerPresCtrlD0Ev=0x08894d38 _ZThn772_N23CProfileManagerPresCtrlD0Ev=0x08894d48 _ZThn760_N23CProfileManagerPresCtrlD0Ev=0x08894d58 _ZThn744_N23CProfileManagerPresCtrlD0Ev=0x08894d68 _ZThn740_N23CProfileManagerPresCtrlD0Ev=0x08894d78 _ZThn624_N23CProfileManagerPresCtrlD0Ev=0x08894d88 _ZThn516_N23CProfileManagerPresCtrlD0Ev=0x08894d98 _ZThn360_N23CProfileManagerPresCtrlD0Ev=0x08894da8 _ZThn244_N23CProfileManagerPresCtrlD0Ev=0x08894db8 _ZThn20_N23CProfileManagerPresCtrlD0Ev=0x08894dc8 */
+/* asmtree-syms: _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CTelephonyClientC2EPKc=0x091ca6b4 _ZN16CTelephonyClientD2Ev=0x091ca720 _ZN17CProfMgrPhoneStubC2Ev=0x091ccc30 _ZN17CProfMgrPhoneStubD2Ev=0x091ccc64 _ZN17CProfMgrStateStubC2Ev=0x091d26f8 _ZN17CProfMgrStateStubD2Ev=0x091d272c _ZN18CPersistenceClientC2EPKc=0x08718948 _ZN18CPersistenceClientD2Ev=0x087189b4 _ZN19CDatabaseStartupJobC1EP23CProfileManagerPresCtrl=0x088909b8 _ZN19CObjectAccessClientC2EPKc=0x08fdb13c _ZN19CObjectAccessClientD2Ev=0x08fdb1a8 _ZN19CProfMgrHeadsetStubC2Ev=0x091d10d0 _ZN19CProfMgrHeadsetStubD2Ev=0x091d10fc _ZN19CProfMgrServiceStubC2Ev=0x0919eeac _ZN19CProfMgrServiceStubD2Ev=0x0919ee7c _ZN20CProfMgrDatabaseStubC2Ev=0x091cef48 _ZN20CProfMgrDatabaseStubD2Ev=0x091cef84 _ZN22CDatabaseStartupClientC2EPKc=0x08f59b20 _ZN22CDatabaseStartupClientD2Ev=0x08f59b8c _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN23CProfileManagerJobQueueC1Ev=0x08882efc _ZN23CProfileManagerJobQueueD1Ev=0x08882e9c _ZN23CProfileManagerPresCtrlC1Ev=0x088955e8 _ZN23CProfileManagerPresCtrlD0Ev=0x08894dd4 _ZN23CProfileManagerPresCtrlD1Ev=0x088951e8 _ZN29CProfileManagerCommandHandlerC1EP23CProfileManagerPresCtrl=0x08899900 _ZN7CHBListI12CProfileInfoEC1Ei=0x08895508 _ZN7CHBListI12CProfileInfoED1Ev=0x08894b90 _ZN7CHBListI13CProfileIdentEC1Ei=0x08895578 _ZN7CHBListI13CProfileIdentED1Ev=0x08839524 _ZN7CHBListIiEC1Ei=0x08069378 _ZN7CHBListIiED1Ev=0x0804d504 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZTV23CHBDmsSqlClientListener=0x09930108 _ZTV23CProfileManagerPresCtrl=0x09689e08 _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZThn856_N23CProfileManagerPresCtrlD1Ev=0x088950fc _ZThn844_N23CProfileManagerPresCtrlD1Ev=0x0889510c _ZThn828_N23CProfileManagerPresCtrlD1Ev=0x0889511c _ZThn816_N23CProfileManagerPresCtrlD1Ev=0x0889512c _ZThn800_N23CProfileManagerPresCtrlD1Ev=0x0889513c _ZThn788_N23CProfileManagerPresCtrlD1Ev=0x0889514c _ZThn772_N23CProfileManagerPresCtrlD1Ev=0x0889515c _ZThn760_N23CProfileManagerPresCtrlD1Ev=0x0889516c _ZThn744_N23CProfileManagerPresCtrlD1Ev=0x0889517c _ZThn740_N23CProfileManagerPresCtrlD1Ev=0x0889518c _ZThn624_N23CProfileManagerPresCtrlD1Ev=0x0889519c _ZThn516_N23CProfileManagerPresCtrlD1Ev=0x088951ac _ZThn360_N23CProfileManagerPresCtrlD1Ev=0x088951bc _ZThn244_N23CProfileManagerPresCtrlD1Ev=0x088951cc _ZThn20_N23CProfileManagerPresCtrlD1Ev=0x088951dc _ZThn856_N23CProfileManagerPresCtrlD0Ev=0x08894ce8 _ZThn844_N23CProfileManagerPresCtrlD0Ev=0x08894cf8 _ZThn828_N23CProfileManagerPresCtrlD0Ev=0x08894d08 _ZThn816_N23CProfileManagerPresCtrlD0Ev=0x08894d18 _ZThn800_N23CProfileManagerPresCtrlD0Ev=0x08894d28 _ZThn788_N23CProfileManagerPresCtrlD0Ev=0x08894d38 _ZThn772_N23CProfileManagerPresCtrlD0Ev=0x08894d48 _ZThn760_N23CProfileManagerPresCtrlD0Ev=0x08894d58 _ZThn744_N23CProfileManagerPresCtrlD0Ev=0x08894d68 _ZThn740_N23CProfileManagerPresCtrlD0Ev=0x08894d78 _ZThn624_N23CProfileManagerPresCtrlD0Ev=0x08894d88 _ZThn516_N23CProfileManagerPresCtrlD0Ev=0x08894d98 _ZThn360_N23CProfileManagerPresCtrlD0Ev=0x08894da8 _ZThn244_N23CProfileManagerPresCtrlD0Ev=0x08894db8 _ZThn20_N23CProfileManagerPresCtrlD0Ev=0x08894dc8 */
 #pragma interface
 
 #include "CProfileManagerCommand.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
@@ -41,54 +42,6 @@ struct CProfileInfo {
 
 struct CProfileIdent {
     int m_0[3];
-};
-
-class CPresCtrl {
-public:
-    CPresCtrl();
-    virtual ~CPresCtrl();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-
-private:
-    int m_4[4];
 };
 
 class CProfMgrServiceStub {
@@ -535,7 +488,7 @@ public:
     virtual void disconnect(int a, int b);
 };
 
-class CProfileManagerPresCtrl : public CPresCtrl,
+class CProfileManagerPresCtrl : public CHBObject,
                                 public CProfMgrServiceStub,
                                 public CProfMgrPhoneStub,
                                 public CProfMgrDatabaseStub,
@@ -552,6 +505,45 @@ public:
 
     CProfileManagerPresCtrl();
     virtual ~CProfileManagerPresCtrl();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
     virtual void processEvent(const CHBTimerEvent &event);
     virtual void valuesChanged(CHBDmsSqlView *view);
 

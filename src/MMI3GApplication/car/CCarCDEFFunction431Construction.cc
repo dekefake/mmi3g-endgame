@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV19CCarCDEFFunction431=0x099ddf50 _ZN11CHBParaBoolD1Ev=0x0809e644 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN26CHBLogFuncPropUnclassifiedD2Ev=0x08186ef0 _ZN19CCarCDEFFunction431D0Ev=0x091eb2b4 _ZdlPv=0x0807e414 _ZTV19CCarCDEFFunction491=0x099de810 _ZN19CCarCDEFFunction491D0Ev=0x091ee97c _ZTV19CCarCDEFFunction501=0x099de8f0 _ZN19CCarCDEFFunction501D0Ev=0x091eefe8 _ZTV19CCarCDEFFunction503=0x099de9d0 _ZN28CHBLogFuncMethodUnclassifiedD2Ev=0x08c64c44 _ZN19CCarCDEFFunction503D0Ev=0x091ef500 _ZTV19CCarCDEFFunction520=0x099ded28 _ZN19CCarCDEFFunction520D0Ev=0x091f0d28 */
 
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostConnection;
 
@@ -19,13 +21,6 @@ public:
     int m_0;
 };
 
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
-};
-
 class CCarCDEFFunction431 : public CHBLogFuncPropUnclassified {
 public:
     virtual ~CCarCDEFFunction431();
@@ -33,9 +28,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaBool m_472;
     int m_476[4];
     CHBParaBool m_492;
@@ -111,9 +104,7 @@ public:
     CMostConnection *m_136;
     int m_140[73];
     CHBParaTag m_432;
-    int m_436[5];
     CHBParaTag m_456;
-    int m_460[5];
     CHBParaTag m_480;
 };
 
@@ -124,9 +115,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 

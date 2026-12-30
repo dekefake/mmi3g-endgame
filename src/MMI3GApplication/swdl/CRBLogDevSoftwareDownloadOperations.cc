@@ -1,10 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN11CSwdlStringC1Ei=0x08609b1c _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN13CSWDataBufferC1Ei=0x086e4084 _ZN13CSWDataBufferD1Ev=0x086e40b8 */
 #pragma interface
 
+#include "CHBParaTag.h"
+
 class CAmpParameter;
 class CAmpStreamProperty;
-class CHBParaTag;
 class CRBLogDevSoftwareDownload;
 class CSWDataBuffer;
 class CSwdlString;
@@ -24,13 +25,6 @@ public:
 class CAmpStreamProperty {
 public:
     int value() __asm__("FUN_0809baa4");
-
-    int m_0;
-};
-
-class CHBParaTag {
-public:
-    int currentValue() __asm__("FUN_0809d2a8");
 
     int m_0;
 };

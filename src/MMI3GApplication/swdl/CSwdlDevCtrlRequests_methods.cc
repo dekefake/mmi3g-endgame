@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 class SData4;
 class SData5;
@@ -15,20 +16,6 @@ public:
     virtual void vf00();
 
     int m_4;
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    ~CHBWorkerThread();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-
-    char m_unused4[40];
 };
 
 class CGSwdlProgressBase {

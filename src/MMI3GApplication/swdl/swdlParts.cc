@@ -3,31 +3,16 @@
 #pragma interface
 
 #include "CHBStringList.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
-class CHBObject;
 class CSPHSwdlLoggingStub;
 class SwdlObject2;
 class SwdlObject3;
 class CSPSwdlClientClientBase;
 class CSWDLDevCtrlLogging;
 class CSwdlClient;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    CHBObject();
-
-    int m_pad4[4];
-};
 
 class CSPHSwdlLoggingStub {
 public:
@@ -61,6 +46,13 @@ class CSWDLDevCtrlLogging : public CHBObject, public CSPHSwdlLoggingStub {
 public:
     CSWDLDevCtrlLogging();
     virtual ~CSWDLDevCtrlLogging();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
 
     int m_pad24[26];
     int m_128;

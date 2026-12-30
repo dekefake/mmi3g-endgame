@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN12CMapInfoListD1Ev=0x08112394 _ZN13CGMapViewCtrlD2Ev=0x0804d544 _ZN13CGNavAppADRSMD1Ev=0x08150df8 _ZN16CGMapNameHitListD1Ev=0x081117ac _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN20CHBDeviceInputStreamC1Eii=0x0807c970 _ZN22CSGNavAppEventListenerD2Ev=0x08108b10 _ZN6ObjectD0Ev=0x0811edfc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectD2Ev=0x080753b4 _ZTV20CHBDeviceInputStream=0x093d5828 _ZTV6Object=0x093eb6e4 _ZdlPv=0x0807e414 _ZTV13CGNavAppADRSM=0x093fd468 .LC0=0x093fd514 */
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -16,7 +17,6 @@ class NavObject2;
 class NavObject3;
 class CHBIOStream;
 class CHBDeviceInputStream;
-class CHBObject;
 class CMapInfoList;
 class CSGNavAppProxy;
 class CSGNavProxy;
@@ -113,14 +113,6 @@ public:
     int m_16;
 };
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-
-    int m_pad4[4];
-};
-
 class CMapInfoList {
 public:
     ~CMapInfoList();
@@ -141,6 +133,7 @@ public:
 class Object : public CHBObject, public CGMapViewCtrl, public CSGNavAppEventListener {
 public:
     virtual ~Object();
+    virtual void vf08();
 
     int m_pad40[3];
     CSGNavProxy *m_52;

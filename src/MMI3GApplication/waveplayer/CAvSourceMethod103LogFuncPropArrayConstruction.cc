@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV35CAvSourceMethod103LogFuncPropSingle=0x09985b38 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN20CHBLogFuncPropSingleD2Ev=0x08186f34 _ZN35CAvSourceMethod103LogFuncPropSingleD0Ev=0x0904f900 _ZdlPv=0x0807e414 _ZTV34CAvSourceMethod103LogFuncPropArray=0x099859e8 _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN19CHBLogFuncPropArrayD2Ev=0x08c628dc _ZN34CAvSourceMethod103LogFuncPropArrayD1Ev=0x0904fd18 _ZN34CAvSourceMethod103LogFuncPropArrayD0Ev=0x0904fcc0 _ZTV36CAvSourceMethod103MostStandardFblock=0x09985c18 _ZN20CAvSourceProperty202D1Ev=0x0904fb2c _ZN40CAvSourceMethod103MostStandardFblockDataD1Ev=0x0904f898 _ZN20CAvSourceProperty200D1Ev=0x0904f61c _ZN20CAvSourceProperty116D1Ev=0x0904f370 _ZN18CAvSourceMethod103D1Ev=0x0904f0b0 _ZN19CMostStandardFblockD2Ev=0x08e44470 _ZN36CAvSourceMethod103MostStandardFblockD1Ev=0x0904fe00 _ZN36CAvSourceMethod103MostStandardFblockD0Ev=0x0904fd68 */
 
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostConnection;
 
@@ -42,13 +44,6 @@ public:
     int m_4[33];
 };
 
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
-};
-
 class CAvSourceMethod103LogFuncPropSingle : public CHBLogFuncPropSingle {
 public:
     virtual ~CAvSourceMethod103LogFuncPropSingle();
@@ -56,9 +51,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 

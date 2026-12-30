@@ -3,10 +3,10 @@
 #pragma interface
 
 #include "CInterfaceVersion.h"
+#include "CHBObject.h"
 
 class CHBClient;
 class CHBClientMember;
-class CHBObject;
 class CHBProxyBase;
 class CHBProxyMux;
 class CHBThreadAddress;
@@ -74,16 +74,10 @@ public:
     virtual int vf0c(CSpeechRequestObject4 *);
 };
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-};
-
 class CRequestActionHandlerBaseObject5 : public CHBObject {
 public:
     virtual ~CRequestActionHandlerBaseObject5();
 
-    int m_4[4];
     CRequestActionHandlerBaseObject5Item *m_20;
 };
 

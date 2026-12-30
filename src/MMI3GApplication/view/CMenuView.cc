@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV9CMenuView=0x095e46f8 _ZN13CMenuViewBaseD2Ev=0x08186ef0 _ZN11CTextBufferD1Ev=0x0809b908 _ZN10CStateListD1Ev=0x0809cfb4 _ZN11CInputFieldD1Ev=0x08c57098 _ZN9CMenuViewD0Ev=0x08762a90 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _ZTV9CMenuView=0x095e46f8 _ZN13CMenuViewBaseD2Ev=0x08186ef0 _ZN11CTextBufferD1Ev=0x0809b908 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN11CInputFieldD1Ev=0x08c57098 _ZN9CMenuViewD0Ev=0x08762a90 */
+
+#include "CHBParaTag.h"
 
 class CViewContext {
 public:
@@ -33,15 +35,6 @@ private:
     int m_0;
 };
 
-class CStateList {
-public:
-    CStateList();
-    ~CStateList();
-
-private:
-    int m_0[6];
-};
-
 class CInputField {
 public:
     CInputField();
@@ -61,14 +54,14 @@ public:
 private:
     CTextBuffer m_424;
     char m_428[64];
-    CStateList m_492;
-    CStateList m_516;
-    CStateList m_540;
-    CStateList m_564;
-    CStateList m_588;
-    CStateList m_612;
+    CHBParaTag m_492;
+    CHBParaTag m_516;
+    CHBParaTag m_540;
+    CHBParaTag m_564;
+    CHBParaTag m_588;
+    CHBParaTag m_612;
     CInputField m_636;
-    CStateList m_684;
+    CHBParaTag m_684;
 };
 
 CMenuView::~CMenuView()

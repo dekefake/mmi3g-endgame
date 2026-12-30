@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN9COnOffIPCC1Ev=0x086006e4 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV9COnOffIPC=0x0959e3c8 */
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #pragma interface
 
@@ -12,14 +13,6 @@ class CCarComfortPresCtrlListener;
 class CCarKombiPresCtrlListener2;
 class CCarKombiPresCtrlListener;
 class SKombi8;
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual void v0();
-
-    int m_pad[10];
-};
 
 class CIODevice {
 public:

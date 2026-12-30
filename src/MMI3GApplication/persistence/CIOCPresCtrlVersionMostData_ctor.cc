@@ -1,24 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBObjectC2Ev=0x08075388 _ZN16CMostEventClientC2Ev=0x080b44a4 _ZN27CIOCPresCtrlVersionMostDataC1EPv=0x0891e710 _ZTV27CIOCPresCtrlVersionMostData=0x096cd26c */
 #pragma interface
-class CHBObject {
-public:
-    CHBObject();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
 
-private:
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CMostEventClient {
 public:
@@ -33,6 +17,15 @@ void *create(int kind, CMostEventClient *client, int option) __asm__("FUN_084dff
 class CIOCPresCtrlVersionMostData : public CHBObject, public CMostEventClient {
 public:
     CIOCPresCtrlVersionMostData(void *stub);
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
 
 private:
     void *m_stub;

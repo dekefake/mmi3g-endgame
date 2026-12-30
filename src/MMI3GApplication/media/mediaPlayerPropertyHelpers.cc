@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZNK18CExtMediaParamRead11getContentsEPK15CExtMediaColLsti=0x08c63968 _ZN18CExtMediaParamRead11getDurationEPK15CExtMediaColLsti=0x08c639a0 _ZN17CHBPOSIXReqBuffer7replaceERK15CHBPOSIXRequestj=0x08c75c78 _ZN36CExternalMediaPlayerProp104ArrayBaseD1Ev=0x0874ddd8 _ZTV36CExternalMediaPlayerProp104ArrayBase=0x095e1194 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN20CHBLogFuncPropSingleD2Ev=0x08186f34 */
 #pragma interface
+
+#include "CHBParaTag.h"
 
 typedef unsigned int size_t;
 
@@ -79,12 +81,6 @@ struct CMostConnection;
 struct CMostDevice {
     static CMostDevice *current() __asm__("FUN_08c59114");
     void release(CMostConnection *conn) __asm__("FUN_08c59a58");
-};
-
-class CHBParaTag {
-    int m_data[6];
-public:
-    ~CHBParaTag();
 };
 
 class CHBLogFuncPropSingle {
