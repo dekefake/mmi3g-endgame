@@ -1,3 +1,26 @@
+/*
+ * AAC short blocks
+ *
+ * Copyright (C) 2018 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ixheaacd_channel.c of libxaac (https://github.com/ittiam-systems/libxaac), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #include "aac_basic_ops.h"
 #include "aac_filterbank.h"
 
@@ -210,18 +233,16 @@ void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unuse
                           int *work, const AacTables *tables)
 {
     short *overlap;
-    int *in;
     short shifts[AAC_WINDOWS];
     const short *short_window;
     int i;
     const short *long_window;
     int headroom;
     const short *twiddle;
-    int *buffer;
     short temp[64];
     short shift;
     const short *window;
-    int scale;
+    short scale;
     const AacFilterbankTables *base;
     AacWindowState *last;
 
@@ -229,24 +250,20 @@ void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unuse
     window = history->short_windows[aac_window_shape(ics)];
     long_window = history->long_windows[last->window_shape];
     short_window = history->short_windows[last->window_shape];
-    overlap = history->overlap;
+    overlap = history->last.overlap;
     base = tables->filterbank;
     headroom = aac_headroom(spectrum, work, 1024);
     twiddle = base->short_twiddle[0];
-    in = spectrum;
-    buffer = work;
     for (i = 0; i < AAC_WINDOWS; i++) {
-        aac_transform_short(in, buffer, &shifts[i], twiddle, tables->filterbank, headroom);
+        aac_transform_short(spectrum + i * 128, work + i * 128, &shifts[i], twiddle, tables->filterbank, headroom);
         shifts[i] = shifts[i] - headroom;
-        in += 128;
-        buffer += 128;
     }
     scale = shifts[0] + 31;
     shift = scale - 23;
     switch (last->window_sequence) {
     case AAC_ONLY_LONG:
     case AAC_LONG_STOP:
-        aac_overlap_long_to_eight_short(spectrum, overlap, out, window, short_window, long_window, scale - 23, stride);
+        aac_overlap_long_to_eight_short(spectrum, overlap, out, window, short_window, long_window, shift, stride);
         break;
     case AAC_LONG_START:
     case AAC_EIGHT_SHORT:

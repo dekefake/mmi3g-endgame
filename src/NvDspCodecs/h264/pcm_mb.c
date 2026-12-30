@@ -13,7 +13,7 @@ void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index)
     LumaCounts *counts;
     unsigned char *cb;
     unsigned char *cr;
-    int mb_x = mb->mb_x;
+    int mb_x = mb->position.x;
     unsigned char j;
     int i;
 
@@ -26,7 +26,7 @@ void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index)
     saved = (int *)((int)decoder->saved_above_luma_counts + mb_x * 4);
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
-    decoder->above_chroma_counts[mb->mb_x] = decoder->chroma_counts[0];
+    decoder->above_chroma_counts[mb->position.x] = decoder->chroma_counts[0];
     mb->coded_block_pattern = 255;
     luma = decoder->coefficient_bytes + decoder->coefficient_position;
     decoder->pcm_samples[decoder->pcm_index] = luma;

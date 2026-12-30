@@ -27,9 +27,9 @@
 
 int h264bp_picture_order_count(unsigned char is_idr, unsigned frame_num, PicOrder *previous, PicOrder *order, SliceHeader *slice, PictureParameterSet *pps, unsigned char nal_ref_idc, unsigned char bottom, unsigned char field);
 
-int fn_80924700(H264Decoder *decoder, unsigned short frame_num)
+int h264bp_decode_gaps_in_frame_num(H264Decoder *decoder, unsigned short frame_num)
 {
-    unsigned next;
+    unsigned next, start;
     unsigned max_frame_num;
     BufferPool **buffers;
     PicOrder order;
@@ -47,6 +47,7 @@ int fn_80924700(H264Decoder *decoder, unsigned short frame_num)
         next -= max_frame_num;
     if (next == frame_num)
         return 0;
+    start = next;
     order.pic_order_cnt_lsb = 0;
     order.delta_pic_order_cnt_bottom = 0;
     order.delta_pic_order_cnt[0] = 0;
@@ -63,7 +64,7 @@ int fn_80924700(H264Decoder *decoder, unsigned short frame_num)
     if (gap == MAX_GAPS)
         h264bp_error(ERROR_FRAME_NUM_GAP, decoder);
     poc = 0;
-    gaps_start[gap] = next;
+    gaps_start[gap] = start;
     dpb->gaps_end[gap] = frame_num - 1;
     gaps_per_seq = dpb->gaps_per_seq;
     buffers = &decoder->buffers;

@@ -34,9 +34,16 @@ typedef struct {
     unsigned short used[16];
     short energy;
     unsigned char active;
-    unsigned short *correlated;
-    short *random;
 } AacNoise;
+
+typedef struct {
+    unsigned short correlated[16];
+    short random[1];
+} AacNoiseCorrelation;
+
+typedef struct {
+    short seed[2];
+} AacNoiseRandom;
 
 enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 13, AAC_INTENSITY_OUT, AAC_INTENSITY_IN };
 
@@ -60,6 +67,8 @@ typedef struct {
     short global_gain;
     AacStereo *stereo;
     AacNoise noise;
+    AacNoiseCorrelation *correlation;
+    AacNoiseRandom *random;
 } AacChannel;
 
 typedef struct {
@@ -117,12 +126,12 @@ void aac_shift_samples(int *samples, int count, int shift);
 void aac_dequantize(int *out, const short *in, int count, const int *pow43);
 void aac_scale_band(int scale_factor, int *spectrum, int count, const short *pow2_quarter);
 void aac_scale_spectrum(int *spectrum, const short *scale_factors, int bands, const short *offsets, const AacTables *tables);
-void aac_window(const int *in, const int *overlap, short *out, const short *window, int shift, short count, short stride);
+void aac_window(const int *in, const int *overlap, short *out, const short *window, short shift, short count, short stride);
 int aac_huffman_decode(AacHuffmanReader *reader, const AacCodebookInfo *codebook, short *out, const short *offsets, int first_band,
                        int last_band, int windows, const AacTables *tables);
 void aac_pulse_apply(const AacPulse *pulse, const short *band_offsets, short *coefficients);
 void aac_round_samples(short *out, const int *in, int shift, int count);
-void aac_window_overlap(const int *in, const short *overlap, short *out, const short *window, int shift, short count, short stride);
+void aac_window_overlap(const int *in, const short *overlap, short *out, const short *window, short shift, short count, short stride);
 void aac_interleave(short *out, const short *in, int count, short stride);
 void aac_interleave_overlap(short *out, short *overlap, const short *next, short stride);
 void aac_window_flat_stride(const int *in, short *out, short shift, short stride);

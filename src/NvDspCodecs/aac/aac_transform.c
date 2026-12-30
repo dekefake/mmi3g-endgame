@@ -3,40 +3,26 @@
 void aac_pre_twiddle(const int *in, const int *end, int *out, const short *twiddle, int count, int shift)
 {
     int i;
-    int a;
-    int b;
-    int c;
-    int d;
-    int w;
-    int x;
-    int y;
-    int z;
-    short p;
-    short q;
-    short r;
-    short s;
+    int real0, imag0, real1, imag1;
+    short cos0, cos1, sin0, sin1;
 
     for (i = 0; i < count; i++) {
-        w = in[0];
-        q = twiddle[1];
-        y = end[0];
-        r = twiddle[2];
-        z = end[-2];
-        x = in[2];
-        p = twiddle[0];
-        s = twiddle[3];
-        c = -_sadd(_mpylir(s, z), _mpylir(q, x));
-        out[2] = _sshvr(c, shift);
-        a = -_sadd(_mpylir(p, w), _mpylir(r, y));
-        out[0] = _sshvr(a, shift);
-        b = -_ssub(_mpylir(p, y), _mpylir(r, w));
-        out[1] = _sshvr(b, shift);
-        d = -_ssub(_mpylir(q, z), _mpylir(s, x));
-        out[3] = _sshvr(d, shift);
-        out += 4;
-        in += 4;
-        twiddle += 4;
-        end -= 4;
+        cos0 = *twiddle++;
+        cos1 = *twiddle++;
+        sin0 = *twiddle++;
+        sin1 = *twiddle++;
+        real0 = *in;
+        in += 2;
+        imag0 = *end;
+        end -= 2;
+        *out++ = _sshvr(-_sadd(_mpylir(cos0, real0), _mpylir(sin0, imag0)), shift);
+        *out++ = _sshvr(-_ssub(_mpylir(cos0, imag0), _mpylir(sin0, real0)), shift);
+        real1 = *in;
+        in += 2;
+        imag1 = *end;
+        end -= 2;
+        *out++ = _sshvr(-_sadd(_mpylir(cos1, real1), _mpylir(sin1, imag1)), shift);
+        *out++ = _sshvr(-_ssub(_mpylir(cos1, imag1), _mpylir(sin1, real1)), shift);
     }
 }
 
@@ -47,16 +33,14 @@ void aac_twiddle_input(int *out, const int *in, int count, const short *twiddle,
 
 void aac_shift(const int *in, int shift, int count, int *out)
 {
-    int i;
-
     if (shift < 0) {
         shift = (short)-shift;
-        for (i = 0; i < count; i++) {
-            out[i] = *in++ << shift;
+        while (count-- > 0) {
+            *out++ = *in++ << shift;
         }
     } else {
-        for (i = 0; i < count; i++) {
-            out[i] = *in++ >> shift;
+        while (count-- > 0) {
+            *out++ = *in++ >> shift;
         }
     }
 }
@@ -98,44 +82,26 @@ int aac_headroom(const int *restrict in, int *restrict out, int count)
     return _norm(a) - 1;
 }
 
-void aac_post_twiddle(int *restrict out, const int *restrict in, const short *restrict twiddle, int count)
+void aac_post_twiddle(int *out, const int *in, const short *twiddle, int count)
 {
-    int *restrict end;
     int i;
-    int a;
-    int b;
-    int c;
-    int d;
-    int w;
-    int x;
-    int y;
-    int z;
-    short p;
-    short q;
-    short r;
-    short s;
+    short cos0, cos1, sin0, sin1;
+    int real0, imag0, real1, imag1;
 
-    end = out + count;
 #pragma MUST_ITERATE(32,,32)
     for (i = 0; i < count; i += 4) {
-        r = twiddle[2];
-        p = twiddle[0];
-        x = in[1];
-        w = in[0];
-        b = _ssub(_mpylir(p, w), _mpylir(r, x));
-        a = _sadd(_mpylir(p, x), _mpylir(r, w));
-        y = in[2];
-        z = in[3];
-        q = twiddle[1];
-        s = twiddle[3];
-        d = _ssub(_mpylir(s, y), _mpylir(q, z));
-        c = _sadd(_mpylir(q, y), _mpylir(s, z));
-        end[-i - 1] = -b;
-        end[-i - 3] = -d;
-        out[i] = -a;
-        out[i + 2] = -c;
-        in += 4;
-        twiddle += 4;
+        cos0 = *twiddle++;
+        cos1 = *twiddle++;
+        sin0 = *twiddle++;
+        sin1 = *twiddle++;
+        real0 = in[i];
+        imag0 = in[i + 1];
+        real1 = in[i + 2];
+        imag1 = in[i + 3];
+        out[count - 1 - i] = -_ssub(_mpylir(sin0, real0), _mpylir(cos0, imag0));
+        out[i] = -_sadd(_mpylir(cos0, real0), _mpylir(sin0, imag0));
+        out[count - 3 - i] = -_ssub(_mpylir(sin1, real1), _mpylir(cos1, imag1));
+        out[i + 2] = -_sadd(_mpylir(cos1, real1), _mpylir(sin1, imag1));
     }
 }
 void aac_transform_short(int *spectrum, int *work, short *shift, const short *twiddle, const AacFilterbankTables *tables, int headroom)

@@ -16,13 +16,13 @@ typedef struct {
 typedef struct {
     short window_shape;
     short window_sequence;
+    short *overlap;
 } AacWindowState;
 
 typedef struct {
     const short *long_windows[2];
     const short *short_windows[2];
     AacWindowState last;
-    short *overlap;
 } AacChannelHistory;
 
 typedef struct {
@@ -80,7 +80,7 @@ const AacTables *aac_core_tables(const AacCore *core);
 void aac_tables_init_offsets(AacTables *tables);
 void aac_tables_init(AacTables *tables);
 void aac_core_init_tables(AacCore *core);
-AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, AacCore *core, int channels, int clear);
+AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, void *core_memory, int channels, int clear);
 void aac_stream_info_init(AacStreamInfo *stream);
 
 #endif

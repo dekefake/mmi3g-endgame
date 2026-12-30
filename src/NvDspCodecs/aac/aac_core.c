@@ -1,3 +1,26 @@
+/*
+ * AAC decoder core setup
+ *
+ * Copyright (C) 2018 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ixheaacd_initfuncs.c of libxaac (https://github.com/ittiam-systems/libxaac), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #include <string.h>
 
 #include "aac_core.h"
@@ -118,42 +141,40 @@ void aac_core_init_tables(AacCore *core)
     aac_tables_init((AacTables *)core->decoder.tables);
 }
 
-AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, AacCore *core, int channels, int clear)
+AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, void *core_memory, int channels, int clear)
 {
-    const AacRateInfo *rate;
-    int i, k;
+    int i, ch;
+    AacCore *core = core_memory;
 
+    core->decoder.frame = frame;
+    core->decoder.stream = &core->stream;
     if (clear) {
-        core->decoder.frame = frame;
-        core->decoder.stream = &core->stream;
         aac_stream_info_init(core->decoder.stream);
     }
-    for (i = 0; i < channels; i++) {
-        core->decoder.history[i] = &core->history[i];
+    for (ch = 0; ch < channels; ch++) {
+        core->decoder.history[ch] = &core->history[ch];
         core->decoder.unknown_36 = &core->unknown_88;
         if (clear) {
-            core->decoder.history[i]->last.window_shape = 0;
-            core->decoder.history[i]->last.window_sequence = 0;
+            core->decoder.history[ch]->last.window_shape = 0;
+            core->decoder.history[ch]->last.window_sequence = 0;
         }
+        core->decoder.history[ch]->last.overlap = core->overlap[ch].samples;
         if (clear) {
-            core->decoder.history[i]->overlap = core->overlap[i].samples;
-            for (k = 0; k < AAC_FRAME_LENGTH / 2; k++) {
-                core->decoder.history[i]->overlap[k] = 0;
+            for (i = 0; i < AAC_FRAME_LENGTH / 2; i++) {
+                core->decoder.history[ch]->last.overlap[i] = 0;
             }
         }
     }
     if (clear) {
         core->decoder.frame->element = 0;
     }
+    core->decoder.frame->channel_memory = core->decoder.channel_memory;
     if (clear) {
-        core->decoder.frame->channel_memory = core->decoder.channel_memory;
         core->decoder.frame->unknown_4 = 0;
         core->decoder.frame->unknown_8 = 0;
-        rate = core->decoder.tables->section->rates;
-        for (i = 0; i < AAC_SAMPLING_RATES; i++) {
-            if (rate[i].sampling_rate == sampling_rate) {
-                break;
-            }
+        i = 0;
+        while (i < AAC_SAMPLING_RATES && sampling_rate != core->decoder.tables->section->rates[i].sampling_rate) {
+            i++;
         }
         if (i == AAC_SAMPLING_RATES) {
             return 0;

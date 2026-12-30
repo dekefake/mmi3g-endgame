@@ -1,3 +1,26 @@
+/*
+ * AAC decoder start
+ *
+ * Copyright (C) 2018 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ixheaacd_api.c of libxaac (https://github.com/ittiam-systems/libxaac), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #include "aac_adts.h"
 
 int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables,
@@ -330,15 +353,20 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
     single = last == 0;
     if (state->decoding) {
         offset = 0;
-        for (i = 0; config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_PAIR ||
-                    config->element_types[i] == AAC_ELEMENT_LFE || config->element_types[i] == AAC_ELEMENT_COUPLING; i++) {
+        i = 0;
+        while (config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_PAIR ||
+               config->element_types[i] == AAC_ELEMENT_LFE || config->element_types[i] == AAC_ELEMENT_COUPLING) {
             if (config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_LFE) {
                 channels = 1;
             }
+            if (config->element_types[i] == AAC_ELEMENT_PAIR) {
+                channels = 2;
+            }
             if (config->element_types[i] == AAC_ELEMENT_COUPLING) {
+                i++;
                 continue;
             }
-            if (config->element_types[i] == AAC_ELEMENT_PAIR) {
+            if (single == 1) {
                 channels = 2;
             }
             start = offset;
@@ -351,6 +379,7 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
                 result = -1;
             }
             state->unknown_108 = state->decoder_memory;
+            i++;
         }
     }
     return result;

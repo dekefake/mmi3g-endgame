@@ -34,7 +34,7 @@ int H264(sei_buffering_period)(void *unused, Bitstream *bits, H264Decoder *decod
 
     if (!sps->valid)
         return -1;
-    decoder->sei->u.seq_parameter_set_id = id;
+    decoder->sei->seq_parameter_set_id = id;
     decoder->active_sps = sps;
     if (!sps->valid)
         H264(error)(ERROR_NO_ACTIVE_SPS, decoder);
