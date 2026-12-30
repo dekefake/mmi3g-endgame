@@ -1507,6 +1507,8 @@
 808f8f54 h264mp_prepare_output
 808f96a0 h264mp_count_ready
 808f9744 h264mp_fetch_ready_frame
+808f98b0 h264mp_get_implicit_weights
+808f9cd8 h264mp_form_pred_weight_matrix
 808f9ff0 h264mp_frames_for_level
 808fa068 h264mp_sps_changed
 808fa258 fn_808fa258

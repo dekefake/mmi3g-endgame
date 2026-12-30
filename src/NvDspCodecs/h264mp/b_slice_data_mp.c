@@ -39,8 +39,8 @@ void h264mp_cabac_init_contexts(int slice_type, H264Decoder *decoder);
 void fn_809036c0(H264Decoder *decoder);
 void h264mp_convert_frm_mbaff_list(H264Decoder *decoder);
 void fn_80904af4(H264Decoder *decoder);
-void fn_808f98b0(H264Decoder *decoder);
-void fn_808f9cd8(H264Decoder *decoder);
+void h264mp_get_implicit_weights(H264Decoder *decoder);
+void h264mp_form_pred_weight_matrix(H264Decoder *decoder);
 void fn_809d4000();
 int fn_8097af80();
 void fn_8097bc04();
@@ -175,12 +175,12 @@ int h264mp_slice_b(H264Decoder *decoder, int first_mb)
         h264mp_convert_frm_mbaff_list(decoder);
     if (pps->weighted_bipred_idc == 1) {
         h264mp_pred_weight_table(slice, bits);
-        fn_808f9cd8(decoder);
+        h264mp_form_pred_weight_matrix(decoder);
         decoder->unknown_368 = decoder->unknown_364;
     } else if (pps->weighted_bipred_idc == 2) {
         slice->log2_weight_denom = 0x505;
         decoder->unknown_368 = decoder->unknown_364;
-        fn_808f98b0(decoder);
+        h264mp_get_implicit_weights(decoder);
     } else {
         decoder->slice->log2_weight_denom = 0;
     }
