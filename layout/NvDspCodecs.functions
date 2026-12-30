@@ -885,8 +885,7 @@
 8091eea0 448 src/NvDspCodecs/h264/picture_start.c .gap=_h264bp_start_picture 4.32 -o2 -ml3 -mt
 8091f2e8 218 src/NvDspCodecs/h264/picture_start.c .text=_h264bp_mark_reference 4.32 -o2 -ml3 -mt
 8091f500 380 src/NvDspCodecs/h264/picture_start.c .gap=_h264bp_picture_order_count 4.32 -o2 -ml3 -mt
-8091f880 130 src/NvDspCodecs/h264/pic_order.c .gap=_h264bp_add_pending 4.32 -o2 -ml3 -mt -mi10
-8091f9b0 b0 src/NvDspCodecs/h264/pic_order.c .gap=_h264bp_release_gap_entries 4.32 -o2 -ml3 -mt -mi10
+8091f880 1cc src/NvDspCodecs/h264/pic_order.c .text 4.32 -o2 -ml3 -mt -mi10
 8091fa60 3c4 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt -mi10
 8091fe24 3c0 src/NvDspCodecs/h264/dpb.c .text=_h264bp_sliding_window 4.32 -o2 -ml3 -mt -mi10
 809201e4 388 src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt -mi10
