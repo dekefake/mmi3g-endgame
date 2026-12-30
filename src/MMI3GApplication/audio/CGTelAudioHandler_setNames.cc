@@ -1,15 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CHBStringData {
     char m_pad[17];
     char m_chars[1];
-};
-
-struct CHBString {
-    const char *c_str() const { return m_data->m_chars; }
-
-    CHBStringData *m_data;
 };
 
 struct CTelAudioChannels {

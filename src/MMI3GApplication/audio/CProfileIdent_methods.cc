@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13SHbListItem78C1ERKS_=0x0907a87c _ZN13SHbListItem79C1ERKS_=0x0907b568 _ZN9CHBStringC1ERKS_=0x08078b38 strlen=0x0804cc08 */
-extern const char hbEmptyString[] __asm__("d_09a31390");
+
+#include "CHBString.h"
 
 class CHBOutputStream;
 class CHBInputStream;
@@ -51,17 +52,6 @@ class SProfileListEntry {
 public:
     int m_0;
     int m_4;
-};
-
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    CHBString(const CHBString &other);
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    int format(const char *, int, int) __asm__("FUN_080786c8");
-
-    const char *m_text;
 };
 
 class SHbListItem78 {

@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CDirectoryIdC1Ev=0x08730794 */
 
+#include "CHBString.h"
+
 extern char *const emptyString __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_0((char *)&emptyString) {}
-
-private:
-    char *m_0;
-};
 
 class CDirectoryId {
 public:

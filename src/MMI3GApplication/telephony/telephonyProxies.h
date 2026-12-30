@@ -5,7 +5,7 @@
 #include "../object/CChannelList.h"
 #include "../object/CHBClient.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CNameResolveRequest.h"
 #include "../object/COpItemb5.h"
 #include "../object/CPersistenceIntArray.h"

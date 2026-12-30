@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CTVTunerProxy13setAttribute1ERK17TVTunerStubValueA=0x091c05d8 _ZN15CGAMFMTunerStub13setAttribute0ERK20CAMFMTunerAttribute0=0x084476d4 _ZN15CTunerCallbacks13setAttribute0ERKi=0x0844326c _ZN16CSSSPresCtrlStub8setReadyERKi=0x091afe7c _ZN18CSPHSDARSTunerStub13setAttribute1ERK9CHBString=0x091a259c _ZN18CSPHSDARSTunerStub14setAttribute11ERK9CHBString=0x091a2540 _ZN18CTunerRequestQueue13setAttribute1Ei=0x08444bec _ZN19CSPHAddressbookStub13setAttribute4ERKi=0x09124cb4 _ZN20CBrowserPresCtrlStub13setAttribute0ERKi=0x0913daa4 _ZN25CSPHTunerAnnouncementStub13setAttribute2ERKi=0x091bd678 _ZN27CSPHTIMTunerEngineeringStub13setAttribute1Ei=0x091ba7dc _ZN29CSPHSDARSTunerEngineeringStub13setAttribute0ERKi=0x091a3140 */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBString.h"
 
 #pragma interface
 
@@ -11,15 +12,6 @@ public:
 
 private:
     int m_0[111];
-};
-
-class CHBString {
-public:
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
 };
 
 class TVTunerStubValueA {

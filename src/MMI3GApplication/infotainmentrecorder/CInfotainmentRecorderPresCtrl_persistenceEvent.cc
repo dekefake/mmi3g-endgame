@@ -98,7 +98,7 @@ void CInfotainmentRecorderPresCtrl::processPersistenceEvent(const CEventMessage 
             m_identRead = 1;
             m_persistence->cancel(0x80000005, this);
             if (trace.isEnabled(64))
-                trace.debug(textReadStringSucceeded, m_ident.text());
+                trace.debug(textReadStringSucceeded, m_ident.c_str());
         } else {
             trace.info(textReadStringError);
         }

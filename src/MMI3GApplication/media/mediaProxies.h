@@ -5,7 +5,7 @@
 #include "../object/CDriveInformation.h"
 #include "../object/CDriveLoaderInfo.h"
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMediaList.h"
 #include "../object/CMountpointList.h"
 

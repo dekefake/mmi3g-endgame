@@ -1,12 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZN12CStorageListD1Ev=0x084a2bac _ZN16CSpeechSourceMapD1Ev=0x081c412c _ZN18CWaveFileConfigMapD1Ev=0x08544e38 _ZN15CHBVariantEntryD2Ev=0x08327254 _ZN13CHbInnerBaseBD2Ev=0x08327a98 _ZN25CPDMSUserDefinedFunctionsD1Ev=0x085c0904 _ZN18CPDMSJapanCollatorD1Ev=0x085c0a70 _ZN20CPDMSUnicodeCollatorD1Ev=0x085c9e60 _ZN26CPDMSAddressbookStatementsD1Ev=0x085cb460 _ZN21CPDMSExportStatementsD1Ev=0x085ca054 _ZN25CPAddressbookQueryCatalogD1Ev=0x085c1bcc _ZN16CDMSDatabaseDataD1Ev=0x085c0b68 _ZN15CPatternTypeRefD1Ev=0x08e66738 _ZN18CFufObject4Member0D1Ev=0x08e6be30 _ZN18CFufObject3Member0D1Ev=0x08e668e8 _ZTV16CDeviceSmsClient=0x096efe4c _ZN16CDeviceSmsClientD0Ev=0x0896ffbc _ZN27CDeviceSmsClientPrimaryBaseD2Ev=0x08fdf2fc _ZTV18CGWavePlayerConfig=0x09554e2c _ZN18CGWavePlayerConfigD0Ev=0x08544ee8 _ZTV33CHBSystemConfigThreadConfigurator=0x093d7754 _ZN33CHBSystemConfigThreadConfiguratorD0Ev=0x080920e4 _ZN33CHBSystemConfigThreadConfiguratorD1Ev=0x080920b4 _ZN10CHbDtorObjD2Ev=0x08095fb0 _ZTV17CHBVariantMapBase=0x09489414 _ZN17CHBVariantMapBaseD0Ev=0x0832751c _ZN17CHBVariantMapBaseD1Ev=0x0832755c _ZTV19CHBVariantTableBase=0x09489464 _ZN19CHBVariantTableBaseD0Ev=0x08327e24 _ZN19CHBVariantTableBaseD1Ev=0x08327e64 _ZTV13CPDMSDatabase=0x0957c714 _ZN13CPDMSDatabaseD0Ev=0x085c0b80 _ZN13CPDMSDatabaseD1Ev=0x085c0c20 _ZN24CPDMSDatabasePrimaryBaseD2Ev=0x08f5b448 _ZTV17CPatternItemTable=0x0986df84 _ZN17CPatternItemTableD0Ev=0x08e67b58 _ZN21CPatternItemTableBaseD2Ev=0x08e67af8 _ZTV16CSmsNameResolver=0x096edc38 _ZN16CSmsNameResolverD0Ev=0x0896a3ac _ZN16CSmsNameResolverD1Ev=0x08961e48 _ZN27CSmsNameResolverPrimaryBaseD2Ev=0x091228f4 _ZTV14CTraversorBase=0x0986e2f8 _ZN14CTraversorBaseD0Ev=0x08e6bf68 _ZN25CTraversorBasePrimaryBaseD2Ev=0x08e72088 _ZTV14SPatternSource=0x0986de64 _ZN14SPatternSourceD0Ev=0x08e69c94 _ZN25SPatternSourcePrimaryBaseD2Ev=0x08e72088 */
 #pragma interface
 
-class CHBString {
-public:
-    ~CHBString();
-    char m_0;
-};
+#include "CHBString.h"
 
 class CStorageList {
 public:
@@ -171,9 +167,8 @@ public:
     virtual ~CGWavePlayerConfig();
     char m_pad4[4];
     CHBString m_8;
-    char m_pad9[7];
+    char m_pad12[4];
     CHBString m_16;
-    char m_pad17[3];
     CWaveFileConfigMap m_20;
     char m_pad21[63];
     CSpeechSourceMap m_84;

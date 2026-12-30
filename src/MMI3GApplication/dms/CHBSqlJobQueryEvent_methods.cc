@@ -1,17 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CDmsSelectC1ERK9CHBStringRK16CHBSqlStringListiRK9CDmsWhereRK12CTriggerListi=0x08318510 _ZN12CTriggerListC1ERKS_=0x08113928 _ZN13CDmsStatementC1ERKS_=0x08309d88 _ZN13SDmsElement13C1ERKS_=0x0831936c _ZN14CHBSqlJobEventC2Eii=0x08320ea0 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN19CHBSqlJobQueryEventC1EiiP25CHBSqlSerializedRecordseti=0x083186a0 _ZN22CHBSqlJobCloseDatabaseC1Eiiii=0x083202d0 _ZN23CHBSqlJobQueryMultiNoTxC1EiiiRK13CDmsStatementRK9CHBString=0x0831a8d8 _ZN25CHBSqlSerializedRecordsetC1ERKS_=0x08322710 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CHBSqlJobC2Eiii=0x08321cc0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV19CHBSqlJobQueryEvent=0x09487b50 _ZTV22CHBSqlJobCloseDatabase=0x0948869c _ZTV23CHBSqlJobQueryMultiNoTx=0x09487eb8 */
 #pragma interface
 
+#include "CHBString.h"
+
 class CHBOutputStream;
 class CHBInputStream;
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
-};
 
 class CHBSqlStringList {
 public:

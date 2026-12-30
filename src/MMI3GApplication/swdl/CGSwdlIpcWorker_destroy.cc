@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGSwdlIpcWorkerD0Ev=0x08fa5fa0 _ZTV15CGSwdlIpcWorker=0x0994d84c _ZN9CHBStringD1Ev=0x08077774 _ZN16CIpcMessageQueueD1Ev=0x08fa67a0 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    const char *m_data;
-};
+#include "CHBString.h"
 
 class CIpcMessageQueue {
 public:

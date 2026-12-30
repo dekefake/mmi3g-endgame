@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -571,11 +572,6 @@ int CRBDiagBlockFactoryAccess::setDefaultTrigger(void *block, unsigned short fun
 
 struct CRBDiagArguments {
     ~CRBDiagArguments();
-};
-
-struct CHBString {
-    ~CHBString();
-    char *m_text;
 };
 
 class CRBDiagTask {

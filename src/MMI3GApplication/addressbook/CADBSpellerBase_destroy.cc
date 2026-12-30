@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CADBSpellerBaseD0Ev=0x08888f48 _ZN19CAddressbookQueriesD1Ev=0x08889f1c _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CADBSpellerBase=0x09684e7c _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CQuery {
 public:
@@ -12,14 +14,6 @@ class CTransaction {
 public:
     virtual void v0(), v1(), v2(), v3(), v4(), v5(), v6(), v7(), v8(), v9(), v10();
     virtual void cancel(int a, int b);
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    int m_0;
 };
 
 class CAddressbookQueries {

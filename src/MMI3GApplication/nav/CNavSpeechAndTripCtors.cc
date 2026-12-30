@@ -1,10 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV17CNavPoiFilterBase=0x09574e48 _ZN17CNavPoiFilterBaseC2Ev=0x08598e64 _ZN17CNavPoiFilterBaseC1Ev=0x08dd17c0 _ZN14CPoiFilterBaseC1Ev=0x08099b5c _ZN14CPoiFilterListC1Ei=0x08598e34 _ZN14CPoiFilterTailC1Ev=0x08343ed8 _ZTV12CNavSpeakers=0x09868cb8 _ZN12CNavSpeakersC2EPv=0x08e3274c _ZN12CNavSpeakersC1EPv=0x08e32794 _ZN12CNavLanguageC1Ev=0x08e3c238 _ZN12CNavLanguageC1EiiiRK9CHBString=0x08e3c278 _ZTV12CNavLanguage=0x09869f48 _ZN14CNavLangHeaderC1Eiii=0x08e3bfe0 _ZN13CNavSpeakerIdC1Ev=0x08e331cc _ZN14CNavSpeakerExtC1Ev=0x08e3bfb4 _ZN15CNavSpeakerListC1EPv=0x08e32680 _ZTV13CNavTripOrder=0x0986903c _ZN13CNavTripOrderC1Ei=0x08e34860 _ZN13CNavTripOrderC1Ev=0x08e34890 _ZN13CNavTripBase0C2Ev=0x09374574 _ZN15CNavTripStorageC2Ei=0x08e347a0 _ZTV13CNavTripStart=0x09869bf8 _ZN13CNavTripStartC2Ev=0x08e3a9fc _ZN13CNavTripStartC1Ev=0x08e3aa34 _ZN13CNavTripStartC1EPv=0x08e3abd4 _ZN13CNavTripQueueC1Ei=0x08e3a620 _ZTV19CNavSpeechLanguages=0x09869e8c _ZN19CNavSpeechLanguagesC2EPv=0x08e3b8ac _ZN19CNavSpeechLanguagesC1EPv=0x08e3b8e8 _ZN18CNavSpeechLangListC1EPv=0x08e3b83c */
 
 #pragma interface
 
+#include "CHBString.h"
+
 extern const char s_german[] __asm__("s_09869f60");
-struct CHBString { CHBString(const char *); CHBString(const CHBString &); int m_d; };
 struct CPoiFilterBase { CPoiFilterBase(); ~CPoiFilterBase(); char m_d[16]; };
 struct CPoiFilterList { CPoiFilterList(int); ~CPoiFilterList(); char m_d[16]; };
 struct CPoiFilterTail { CPoiFilterTail(); int m_d; };

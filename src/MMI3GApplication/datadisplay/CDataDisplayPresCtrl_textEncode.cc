@@ -1,31 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKcj=0x08078018 _ZN7CDDTextC1Ev=0x088bc664 memset=0x0804b7cc */
 #include "CHBTrace.h"
-
-extern char hbEmptyString[] __asm__("d_09a31390");
-
-class CHBStringIterator {
-public:
-    ~CHBStringIterator() { m_p = hbEmptyString + 17; }
-    int operator*() const __asm__("FUN_080778b4");
-    CHBStringIterator operator++(int) __asm__("FUN_08146e94");
-
-private:
-    const char *m_p;
-};
-
-class CHBString {
-public:
-    CHBString() : m_p(hbEmptyString) {}
-    CHBString(const CHBString &s);
-    CHBString(const char *s, unsigned int n);
-    const char *c_str() const { return m_p + 17; }
-    unsigned int size() const { return *(unsigned int *)(m_p + 8); }
-    CHBStringIterator begin() const __asm__("FUN_080776f6");
-
-private:
-    char *m_p;
-};
+#define CHBSTRING_SIZED_CTOR
+#include "CHBString.h"
 
 class CDDText {
 public:

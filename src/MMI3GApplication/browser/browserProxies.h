@@ -5,7 +5,7 @@
 #include "../object/CBrowserHttpStatus.h"
 #include "../object/CBrowserSerializable.h"
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CSGBrowserListenerProxy : public CHBClient {
 public:

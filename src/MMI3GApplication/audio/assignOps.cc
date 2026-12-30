@@ -1,10 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9S09063320C1ERKS_=0x09063288 _ZN9S09063320D1Ev=0x08562ab4 _ZN9S0906b168C1ERKS_=0x0906b0d0 _ZN9S0906b168D1Ev=0x085ad970 */
 
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    int m_0;
-};
+#include "CHBString.h"
 
 struct S09061b94 {
     S09061b94 &operator=(const S09061b94 &o) __asm__("FUN_09061b94");

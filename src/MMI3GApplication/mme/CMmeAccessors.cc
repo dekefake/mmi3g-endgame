@@ -1,8 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: .LC0=0x0993478c .LC1=0x09934794 */
+
+#include "CHBString.h"
+
 class CDirectoryPair;
 class CFolderTempTables;
-class CHBString;
 class CMmePlaybackAttribute13;
 class CPIPodSkipFolder;
 class CPMMETracksessionManager;
@@ -34,14 +36,6 @@ public:
     const CHBString &folderTempTable() const __asm__("FUN_087b77c8");
 
     int m_0;
-};
-
-class CHBString {
-public:
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-
-private:
-    char *m_data;
 };
 
 class CMmePlaybackAttribute13 {

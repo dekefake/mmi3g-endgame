@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13SHbListItem15C1ERKS_=0x0833a8ac _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CHBVariantDataC1ERKS_=0x08101c24 memcpy=0x08049910 */
 
-class CHBString
-{
-public:
-    CHBString(const CHBString &other);
-    int m_0;
-};
+#include "CHBString.h"
 
 class CHBVariantData
 {

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CWaveplayerBaseCC1Eii=0x0904ebf8 _ZN16CWaveplayerBaseDC1Eii=0x0904eea0 _ZN18CMostResourceQueryC2Ei=0x0904e9cc _ZTV16CWaveplayerBaseC=0x099858e4 _ZTV16CWaveplayerBaseD=0x09985938 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBOutputStream;
 class CHBInputStream;
@@ -25,11 +27,6 @@ public:
     CWaveplayerBaseD(int value, int value2);
 
     int m_8;
-};
-
-class CHBString {
-public:
-    char m_data0[4];
 };
 
 class CHBPairList {

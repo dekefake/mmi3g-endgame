@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CSPUSBSDCAttribute1.h"
 #include "../object/CSPUSBSDCAttribute2.h"
 

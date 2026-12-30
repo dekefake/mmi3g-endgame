@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBMutex.h"
-
-class CHBString
-{
-public:
-    int operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    int m_0;
-};
+#include "CHBString.h"
 
 struct SNamedComponent {
     int m_0[6];

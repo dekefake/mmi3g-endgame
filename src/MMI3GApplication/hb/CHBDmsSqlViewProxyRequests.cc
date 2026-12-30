@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBRequestProxy.h"
+#include "CHBString.h"
 
 struct DmsSqlViewValueA {
     DmsSqlViewValueA &operator=(const DmsSqlViewValueA &other) __asm__("FUN_08316610");
@@ -9,11 +10,6 @@ struct DmsSqlViewValueA {
 
 struct DmsSqlViewValueB {
     DmsSqlViewValueB &operator=(const DmsSqlViewValueB &other) __asm__("FUN_08315a20");
-    char m_0[4];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
     char m_0[4];
 };
 

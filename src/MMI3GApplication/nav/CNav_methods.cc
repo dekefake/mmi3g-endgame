@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12SNavRecord_6C1Ev=0x08228294 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN6SData8C1Ev=0x08228300 _ZdlPv=0x0807e414 memset=0x0804b7cc strlen=0x0804cc08 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBOutputStream;
 class CHBInputStream;
@@ -33,11 +35,6 @@ public:
     CNavCoordinate m_12;
     CNavCoordinate m_24;
     int m_36;
-};
-
-class CHBString {
-public:
-    char m_data0[4];
 };
 
 class SData9 {

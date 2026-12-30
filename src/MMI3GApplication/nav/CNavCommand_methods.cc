@@ -1,21 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBString6D1Ev=0x08077774 _ZN11CNavEntriesC1Ev=0x08dafa70 _ZN12CNavEntries2D2Ev=0x08598cf8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavLocation2D1Ev=0x080ff20c _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CSNavServiceDataC1Ev=0x08dae910 _ZN17CNavDialogueDataBD1Ev=0x08dafe2c _ZN17CNavDialogueDataCD1Ev=0x08db0468 _ZN17CNavDialogueDataED1Ev=0x08db1240 _ZN17CNavDialogueDataGD1Ev=0x08dafaf0 _ZN24CGNavAppPersistentRoutesC1EiRK9CHBStringP5SData=0x08da9dcc _ZN6SData2C2Ev=0x08dae724 _ZN6SData3C1Ev=0x08dafa88 _ZN6SData4C1Ev=0x08dafabc _ZN6SData5C1Ev=0x08dafdfc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV16CSNavServiceData=0x0984f1dc _ZTV24CGNavAppPersistentRoutes=0x0984dfc4 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CNavEntriesC1Ev=0x08dafa70 _ZN12CNavEntries2D2Ev=0x08598cf8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavLocation2D1Ev=0x080ff20c _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CSNavServiceDataC1Ev=0x08dae910 _ZN17CNavDialogueDataBD1Ev=0x08dafe2c _ZN17CNavDialogueDataCD1Ev=0x08db0468 _ZN17CNavDialogueDataED1Ev=0x08db1240 _ZN17CNavDialogueDataGD1Ev=0x08dafaf0 _ZN24CGNavAppPersistentRoutesC1EiRK9CHBStringP5SData=0x08da9dcc _ZN6SData2C2Ev=0x08dae724 _ZN6SData3C1Ev=0x08dafa88 _ZN6SData4C1Ev=0x08dafabc _ZN6SData5C1Ev=0x08dafdfc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV16CSNavServiceData=0x0984f1dc _ZTV24CGNavAppPersistentRoutes=0x0984dfc4 */
 #pragma interface
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
-
-extern const char hbEmptyString[] __asm__("d_09a31390");
+#include "CHBString.h"
 
 class SData;
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data[4];
-};
 
 class CGNavAppPersistentRoutes {
 public:
@@ -140,13 +131,6 @@ public:
     char m_data0[16];
 };
 
-class CHBString6 {
-public:
-    ~CHBString6();
-
-    char m_data0[4];
-};
-
 class CNavLocation2 {
 public:
     ~CNavLocation2();
@@ -158,8 +142,8 @@ class CNavDialogueDataG : public CNavEntries2 {
 public:
     ~CNavDialogueDataG();
 
-    CHBString6 m_16;
-    CHBString6 m_20;
+    CHBString m_16;
+    CHBString m_20;
     CNavLocation2 m_24;
 };
 
@@ -225,11 +209,11 @@ class CNavDialogueDataB {
 public:
     ~CNavDialogueDataB();
 
-    CHBString6 m_0;
+    CHBString m_0;
     CHBSqlStringList m_4;
-    CHBString6 m_20;
-    CHBString6 m_24;
-    CHBString6 m_28;
+    CHBString m_20;
+    CHBString m_24;
+    CHBString m_28;
 };
 
 class CNavDialogueDataC {
@@ -237,18 +221,18 @@ public:
     ~CNavDialogueDataC();
 
     char m_unused0[4];
-    CHBString6 m_4;
+    CHBString m_4;
     char m_unused8[4];
-    CHBString6 m_12;
+    CHBString m_12;
 };
 
 class CNavDialogueDataE {
 public:
     ~CNavDialogueDataE();
 
-    CHBString6 m_0;
-    CHBString6 m_4;
-    CHBString6 m_8;
+    CHBString m_0;
+    CHBString m_4;
+    CHBString m_8;
 };
 
 class SData {

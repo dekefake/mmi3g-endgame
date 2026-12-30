@@ -3,8 +3,7 @@
 #pragma interface
 
 #include "CHBMemoryStream.h"
-
-extern const char hbEmptyString[] __asm__("d_09a31390");
+#include "CHBString.h"
 
 class CHBJob {
 public:
@@ -93,15 +92,6 @@ public:
     CHBMemoryStream m_0;
 };
 
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    ~CHBString();
-
-    const char *m_text;
-    char m_unused4[16];
-};
-
 class CHddPartitionInfoData {
 public:
     CHddPartitionInfoData();
@@ -116,6 +106,7 @@ public:
     SHddListCopy2 &operator=(const SHddListCopy2 &other) __asm__("FUN_08539b88");
 
     CHBString m_0;
+    int m_4[4];
     CHddPartitionInfoData m_20;
 };
 

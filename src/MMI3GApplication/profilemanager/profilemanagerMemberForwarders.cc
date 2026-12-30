@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 class CProfilemanagerTarget {
 public:
@@ -13,13 +15,6 @@ public:
 private:
     int m_pad[306];
     CProfilemanagerTarget m_target;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_0;
 };
 
 class CProfilemanagerForwarder_3 {

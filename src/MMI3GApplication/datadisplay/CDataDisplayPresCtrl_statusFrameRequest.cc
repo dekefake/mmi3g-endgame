@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 
 #include "CHBMemoryStream.h"
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -110,15 +111,6 @@ public:
     int m_activeFrame;
     int m_isStateLineChanged;
     int m_isListItemChanged;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &s) __asm__("FUN_080641d0");
-    const char *c_str() const { return m_p + 17; }
-
-private:
-    char *m_p;
 };
 
 struct CDDListLine {

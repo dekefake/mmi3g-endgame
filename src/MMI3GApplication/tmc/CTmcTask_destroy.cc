@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CTmcTaskBaseD2Ev=0x080d4360 _ZN8CTmcTaskD0Ev=0x080f9400 _ZN9CHBStringD1Ev=0x08077774 _ZTV8CTmcTask=0x093e7800 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CObject {
 public:
     virtual ~CObject();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    int m_0;
 };
 
 class CTmcTaskBase {

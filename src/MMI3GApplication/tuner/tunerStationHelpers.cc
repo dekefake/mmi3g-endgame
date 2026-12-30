@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBProxyBase12isSubscribedEj=0x08093928 _ZNK15CGAMFMTunerAttreqERKS_=0x08445eac _ZlsR15CHBOutputStreamRK13STunerRecord2=0x08473f6c _ZlsR15CHBOutputStreamRK13STunerRecord3=0x08474340 _ZN21CTIMTunerPresCtrlImpl19fastBackwardMessageEv=0x089a4718 _ZN21CTIMTunerPresCtrlImpl11stopMessageEv=0x089a48dc _ZN34CLogFuncPropUnclassifiedObjectBaseD2Ev=0x08df3f98 _ZN34CLogFuncPropUnclassifiedObjectBaseD1Ev=0x08df3ff8 _ZTV34CLogFuncPropUnclassifiedObjectBase=0x0985aff4 _ZN20CHBProxySubscriptionC1EjiPv=0x08092ee4 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN14CMoipTransportD1Ev=0x08df61dc _ZN15CHBWorkerThreadD2Ev=0x08c78280 */
 #pragma interface
+
+#include "CHBString.h"
 
 void operator delete(void *ptr) throw() __asm__("FUN_0807e414");
 
@@ -77,10 +79,6 @@ int CGAMFMTunerAttr::operator==(const CGAMFMTunerAttr &other) const {
     }
     return eq;
 }
-
-struct CHBString {
-    void *m_data;
-};
 
 struct SNameResolveClientData5 {
     int m_data[3];

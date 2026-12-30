@@ -1,9 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN12CBaseFileMapD2Ev=0x08c7c0c8 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN11CGMmeFolderD1Ev=0x083eef44 _ZN11CGMmeFolderD0Ev=0x083eef70 _ZTV11CGMmeFolder=0x0950178c _ZN12CNavSignCtrlD0Ev=0x0859723c _ZN12CNavSignCtrlD1Ev=0x08597290 _ZTV12CNavSignCtrl=0x09574c14 _ZN21CPMMEMediaRecorderDMSD0Ev=0x087a6298 _ZN21CPMMEMediaRecorderDMSD1Ev=0x087a62dc _ZTV21CPMMEMediaRecorderDMS=0x09603d64 _ZN16CRecorderDmsDataD1Ev=0x087a6270 _ZN10CUdFileMapD1Ev=0x087f2c48 _ZN10CUdFileMapD0Ev=0x087f2e3c _ZTV10CUdFileMap=0x09637e8c _ZN15CHBSocketStreamC2Ei=0x08c76f58 _ZN15CHBSocketStreamC1Ei=0x08c76f88 _ZTV15CHBSocketStream=0x09806270 _ZN16CGNavRangeUpdateD1Ev=0x092638f0 _ZN16CGNavRangeUpdateD0Ev=0x09263918 _ZTV16CGNavRangeUpdate=0x099f95bc _ZN19CGMapNameStreetSignD0Ev=0x0929162c _ZN19CGMapNameStreetSignD1Ev=0x09291680 _ZTV19CGMapNameStreetSign=0x099ffdd0 _ZTV14CGMapSignBase0=0x09a0003c _ZN14CGMapSignBase1D2Ev=0x0929fb34 */
 
 #pragma interface
 
-struct CHBString { ~CHBString(); int m_d; };
+#include "CHBString.h"
+
 struct CHBTimer { ~CHBTimer(); char m_d[4]; };
 struct CHBTimerListener { virtual ~CHBTimerListener(); char m_p[28]; };
 struct CHBDmsSqlClientListener { virtual ~CHBDmsSqlClientListener(); char m_p[104]; };

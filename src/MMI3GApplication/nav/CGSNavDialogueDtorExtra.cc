@@ -1,9 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZTV17CGSNavDialogueHMI=0x0984f7b4 _ZN17CGSNavDialogueHMID0Ev=0x08db784c _ZN17CGSNavDialogueHMID1Ev=0x08db7908 _ZN15CDlgHmiBaseDtorD2Ev=0x08dcd4f4 _ZN12CDlgHmiItem0D1Ev=0x08db7090 _ZN12CDlgHmiItem1D1Ev=0x08db703e _ZN12CDlgHmiItem2D1Ev=0x08db70d0 _ZN12CDlgHmiItem3D1Ev=0x08db70fa _ZN12CDlgHmiItem4D1Ev=0x08db711e _ZN12CDlgHmiItem5D1Ev=0x08db7142 _ZN12CDlgHmiItem6D1Ev=0x08db7824 _ZTV23CGSNavDialogueAppAccess=0x098506bc _ZN23CGSNavDialogueAppAccessD0Ev=0x08dbf8f8 _ZN23CGSNavDialogueAppAccessD1Ev=0x08dbf990 _ZN15CDlgAppPolyBaseD2Ev=0x08178e4c _ZN15CDlgAppDataBaseD2Ev=0x08dbf134 _ZN12CDlgAppItem0D1Ev=0x08daef34 _ZN12CDlgAppItem1D1Ev=0x0814d5a4 _ZN12CDlgAppItem2D1Ev=0x080ff20c _ZTV17CGSNavDialoguePOI=0x09850d04 _ZN17CGSNavDialoguePOID0Ev=0x08dc2124 _ZN17CGSNavDialoguePOID1Ev=0x08dc2188 _ZN15CDlgPoiPolyBaseD2Ev=0x08108b10 _ZN15CDlgPoiDataBaseD2Ev=0x08dc1f7c _ZN12CDlgPoiItem0D1Ev=0x08daef94 _ZTV18CGSNavDialogueDBID=0x09850e28 _ZN18CGSNavDialogueDBIDD1Ev=0x08dc2950 _ZN18CGSNavDialogueDBIDD0Ev=0x08dc2994 _ZN16CDlgDbidDataBaseD2Ev=0x08dc28d4 _ZN13CDlgDbidItem0D1Ev=0x08dc2914 */
 
 #pragma interface
 
-struct CHBString { ~CHBString(); int m_d; };
+#include "CHBString.h"
+
 struct CDlgHmiBaseDtor { virtual ~CDlgHmiBaseDtor(); char m_p[104]; };
 struct CDlgHmiItem0 { ~CDlgHmiItem0(); char m_d[36]; };
 struct CDlgHmiItem1 { ~CDlgHmiItem1(); char m_d[4]; };

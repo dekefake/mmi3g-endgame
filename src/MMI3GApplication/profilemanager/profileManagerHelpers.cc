@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CProfileManagerPresCtrl19resetActiveProfilesEv=0x0889667c _ZN29CProfileManagerCommandHandler7setNameEiRK9CHBString=0x08899fe4 _ZN29CProfileManagerCommandHandler6setPinEiRK9CHBString=0x0889a074 _ZN29CProfileManagerCommandHandler8queryAllEv=0x0889a2cc _ZN29CProfileManagerCommandHandler12onDeleteDoneEi=0x0889a4c8 _ZN29CProfileManagerCommandHandler14onMoveHomeDoneEi=0x0889a820 _ZN16CProfileRequests6isBusyEi=0x088a543c _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -17,11 +19,6 @@ public:
 struct CHBStringData {
     char m_pad[17];
     char m_chars[1];
-};
-
-struct CHBString {
-    CHBStringData *m_data;
-    const char *cStr() const { return m_data->m_chars; }
 };
 
 struct CProfileCallback {
@@ -107,7 +104,7 @@ void CProfileManagerCommandHandler::setName(int id, const CHBString &name) {
     Log log(&traceSetName);
     if (id != 0) {
         if (log.isEnabled(64)) {
-            log.detail(kStrSetNameFmt, name.cStr(), id);
+            log.detail(kStrSetNameFmt, name.c_str(), id);
         }
         m_nameQuery->prepareName(id, name);
         m_nameQuery->execute();
@@ -120,7 +117,7 @@ void CProfileManagerCommandHandler::setPin(int id, const CHBString &pin) {
     Log log(&traceSetPin);
     if (id != 0) {
         if (log.isEnabled(64)) {
-            log.detail(kStrSetPinFmt, pin.cStr(), id);
+            log.detail(kStrSetPinFmt, pin.c_str(), id);
         }
         m_pinQuery->preparePin(id, pin);
         m_pinQuery->execute();

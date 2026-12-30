@@ -4,6 +4,7 @@
 
 #include "CHBStubBase.h"
 #include "CInterfaceVersion.h"
+#include "CHBString.h"
 
 class SData;
 
@@ -238,13 +239,6 @@ public:
     SFufRecord m_16;
     CNavInitObj_36 m_28;
     int m_36;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_data[4];
 };
 
 class CNavTarget_28 {

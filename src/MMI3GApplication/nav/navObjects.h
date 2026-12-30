@@ -7,7 +7,7 @@
 #include "../object/CGSegmentId.h"
 #include "../object/CHBSqlJobEvent.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CHRIObject.h"
 #include "../object/CMmiDataSupplierVect.h"
 #include "CHBMemoryStream.h"

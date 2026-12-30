@@ -1,17 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CTTSPresCtrlBase13setAttribute0ERK9CHBString=0x091bcc60 _ZN16CTTSPresCtrlBase13setAttribute1ERK9CHBString=0x091bccbc _ZN16CTTSPresCtrlBase14setAttribute13ERK13TTSStubValueA=0x091bcd18 _ZN21CSPHAMEngineeringStub13setAttribute1ERKi=0x09128e44 _ZN21CSPHAMEngineeringStub13setAttribute5Ei=0x09128d5c _ZN21CSPHAMEngineeringStub13setAttribute6Ei=0x09128d28 _ZN21CSPHAMEngineeringStub13setAttribute7Ei=0x09128cf4 _ZN29CDiagnoseSpeechClientBaseStub13setAttribute0ERK9CHBString=0x0908495c _ZN29CDiagnoseSpeechClientBaseStub13setAttribute1ERK9CHBString=0x09084900 _ZN29CDiagnoseSpeechClientBaseStub13setAttribute3ERK13CHBStringList=0x09084868 */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBString.h"
 
 #pragma interface
-
-class CHBString {
-public:
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
 
 class CHBStringList {
 public:

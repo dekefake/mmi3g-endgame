@@ -10,7 +10,7 @@
 #include "../object/CFaderData.h"
 #include "../object/CForegroundData.h"
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMapView.h"
 #include "../object/CRouteList.h"
 #include "../object/CScaleList.h"

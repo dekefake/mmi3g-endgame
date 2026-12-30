@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV23CGTmcCentralBuilderBase=0x093e3c54 _ZN9CHBStringD1Ev=0x08077774 _ZN23CGTmcCentralBuilderBaseD0Ev=0x080deff4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 .LC0=0x093e3ca0 */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 #pragma interface
-
-class CHBString
-{
-public:
-    ~CHBString();
-    int m_0;
-};
 
 class CTmcBuilderPart
 {

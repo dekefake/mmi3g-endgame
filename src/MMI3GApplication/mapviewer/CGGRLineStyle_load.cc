@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 .LC0=0x09a06f48 */
 
-class CHBString
-{
-public:
-    CHBString(const char *text);
-    ~CHBString();
-    int m_0;
-};
+#include "CHBString.h"
 
 class CGGMemTracker
 {

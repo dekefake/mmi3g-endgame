@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
-/* asmtree-syms: _ZN14CHBStringValueD1Ev=0x08077774 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
+
+#include "CHBString.h"
+
 void operator delete(void *p) __asm__("FUN_0807e414");
 void operator delete[](void *p) __asm__("FUN_0807e79c");
 
@@ -20,11 +23,6 @@ public:
     int next(int position) const __asm__("FUN_08c7c3a0");
 };
 
-class CHBStringValue {
-public:
-    ~CHBStringValue();
-};
-
 class CFeatureNode;
 class CConstituentNode;
 
@@ -36,7 +34,7 @@ struct SNodeRange {
 CConstituentNode *&nodeEntry(CHashTable &table, CConstituentNode *const &key) __asm__("FUN_08e60a10");
 CFeatureNode *&featureEntry(CHashTable &table, CFeatureNode *const &key) __asm__("FUN_08e65954");
 char *&textEntry(CHashTable &table, int position) __asm__("FUN_08e67408");
-CHBStringValue *&stringEntry(CStringTable &table, int position) __asm__("FUN_08e714cc");
+CHBString *&stringEntry(CStringTable &table, int position) __asm__("FUN_08e714cc");
 SNodeRange &rangeEntry(CHashTable &table, CConstituentNode *const &key) __asm__("FUN_08e72cb0");
 
 extern CHashTable nodeRanges __asm__("d_09d116f8");

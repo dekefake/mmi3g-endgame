@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CPersistencyRegistration15sendProfileDataERK9CHBStringRKh=0x08516c08 _ZN24CPersistencyRegistration15sendGeneralDataERK9CHBStringRKh=0x08516c98 _ZN13CNavSelectionaSERKS_=0x08d66e9c _Z21nalCbUnregisterFBlockhh=0x08de5360 _Z17nalCbChangeFBlockiih=0x08de53d0 _ZN16CDriveLoaderInfoaSERKS_=0x08f6fa80 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -16,11 +18,6 @@ public:
 struct CHBStringData {
     char m_pad[17];
     char m_chars[1];
-};
-
-struct CHBString {
-    CHBStringData *m_data;
-    const char *cStr() const { return m_data->m_chars; }
 };
 
 struct CPersistencyClientEntry {
@@ -43,23 +40,23 @@ public:
 
 void CPersistencyRegistration::sendProfileData(const CHBString &roleName, const unsigned char &setId) {
     Log log(&traceRegistration);
-    log.info(kStrSendProfileInfo, roleName.cStr(), setId);
+    log.info(kStrSendProfileInfo, roleName.c_str(), setId);
     CPersistencyClientEntry *client = findClient(roleName);
     if (client != 0) {
         client->sendProfileData(setId);
     } else {
-        log.error(kStrSendProfileErr, roleName.cStr(), setId);
+        log.error(kStrSendProfileErr, roleName.c_str(), setId);
     }
 }
 
 void CPersistencyRegistration::sendGeneralData(const CHBString &roleName, const unsigned char &setId) {
     Log log(&traceRegistration);
-    log.info(kStrSendGeneralInfo, roleName.cStr(), setId);
+    log.info(kStrSendGeneralInfo, roleName.c_str(), setId);
     CPersistencyClientEntry *client = findClient(roleName);
     if (client != 0) {
         client->sendGeneralData(setId);
     } else {
-        log.error(kStrSendGeneralErr, roleName.cStr(), setId);
+        log.error(kStrSendGeneralErr, roleName.c_str(), setId);
     }
 }
 

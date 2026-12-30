@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 close=0x0804d12c stricmp=0x0804a764 _Znwj=0x0807e738 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CNCMv2WrapThrC1EPvS0_S0_=0x08e88b70 _ZN13CNCMv2WrapThrD1Ev=0x08e88b24 _ZN10CSemaphoreC1Ei=0x08e8843c _ZN23TCdmDirectoryPositionerC1EPv=0x08e8c4b0 _ZN23TCdmDirectoryPositionerD1Ev=0x08e8c478 */
+
+#include "CHBString.h"
+
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
 
@@ -79,15 +82,6 @@ int CNavCoreWorkerThreadAccess::wait(int timeout)
 
 extern const char sNavCorePrefix[] __asm__("s_09875fe0");
 
-struct CHBString {
-    CHBString(const char *text);
-    ~CHBString();
-    int append(const char *text) __asm__("FUN_0806a21c");
-    const char *cstr() const { return m_data + 17; }
-
-    char *m_data;
-};
-
 int createNavThread(void **run, void **task, const char **name, const char *text) __asm__("FUN_08e88754");
 
 int startNavThread(void *run, void *task, const char *name) __asm__("FUN_08e887a4");
@@ -98,8 +92,8 @@ int startNavThread(void *run, void *task, const char *name)
     void *taskSlot = task;
     CHBString fullName(sNavCorePrefix);
     fullName.append(name);
-    const char *namePtr = fullName.cstr();
-    return createNavThread(&runSlot, &taskSlot, &namePtr, fullName.cstr());
+    const char *namePtr = fullName.c_str();
+    return createNavThread(&runSlot, &taskSlot, &namePtr, fullName.c_str());
 }
 
 struct CNCMv2WrapThr {

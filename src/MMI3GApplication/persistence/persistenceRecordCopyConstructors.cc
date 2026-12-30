@@ -1,15 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN19CPersistenceRecord1C1ERKS_=0x08516474 _ZN25CPersistenceRecord1Field1C1ERKS_=0x08078b38 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN19CPersistenceRecord1C1ERKS_=0x08516474 _ZN9CHBStringC1ERKS_=0x08078b38 */
 
-struct CPersistenceRecord1Field1 {
-    CPersistenceRecord1Field1(const CPersistenceRecord1Field1 &);
-    char m_[4];
-};
+#include "CHBString.h"
+
 struct CPersistenceRecord1 {
     CPersistenceRecord1(const CPersistenceRecord1 &o);
     int m_0;
     int m_4;
-    CPersistenceRecord1Field1 m_8;
+    CHBString m_8;
     char m_12;
     char m_13;
     char m_14;

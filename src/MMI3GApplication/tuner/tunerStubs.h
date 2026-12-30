@@ -8,7 +8,7 @@
 #include "../object/CDmsOrder.h"
 #include "../object/CGTmcEventCodeList.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CProfileNames.h"

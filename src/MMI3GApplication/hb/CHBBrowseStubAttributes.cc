@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
+#include "CHBString.h"
+
 struct CHBStubClient {
     int m_0[2];
     int m_8;
@@ -7,11 +9,6 @@ struct CHBStubClient {
 
 struct CHBStubClientList {
     CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
     int m_0;
 };
 

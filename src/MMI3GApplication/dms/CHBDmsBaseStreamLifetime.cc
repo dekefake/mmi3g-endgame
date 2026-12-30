@@ -1,11 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CDmsObjectD2Ev=0x08333508 _ZN11CDmsObject2D2Ev=0x08333554 _ZN16CHBBinaryBuilderD1Ev=0x0832c3f8 _ZN16CHBDmsBaseStreamD1Ev=0x0832b5cc _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZTV16CHBDmsBaseStream=0x09489690 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CDmsObject;
 class CDmsObject2;
 class CHBBinaryBuilder;
-class CHBString;
 class CHBDmsBaseStream;
 
 class CDmsObject {
@@ -53,13 +54,6 @@ public:
 class CHBBinaryBuilder {
 public:
     ~CHBBinaryBuilder();
-
-    int m_0;
-};
-
-class CHBString {
-public:
-    ~CHBString();
 
     int m_0;
 };

@@ -1,4 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
+
 class CG3DMatrix;
 class CG3dJVSymbolicFork;
 class CG3dJVSymbolicTripleExit;
@@ -11,7 +14,6 @@ class CGLayer;
 class CGLayerItem;
 class CGSceneryData;
 class CGSignPostPair;
-class CHBString;
 class SGGlobeStyles;
 class SRecordEntry;
 class SRecordEntryOrder;
@@ -35,11 +37,6 @@ public:
 
     int m_0[2038];
     int m_8152;
-};
-
-class CHBString {
-public:
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
 };
 
 class CGSignPostPair {

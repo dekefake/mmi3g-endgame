@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGTmcNavDevCtrlD1Ev=0x080d4320 _ZN16CSGNavClientBaseD2Ev=0x080fb9f8 _ZTV15CGTmcNavDevCtrl=0x093e750c _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CSGNavClientBase {
 public:
@@ -193,13 +195,6 @@ public:
 class CGTmcNavDevCtrl : public CSGNavClientBase, public SData {
 public:
     virtual ~CGTmcNavDevCtrl();
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_data[4];
 };
 
 class CTmcSourceEntry {

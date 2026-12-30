@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBTrace.h"
 #include "CHBMemoryStream.h"
+#include "CHBString.h"
 
 CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
 
@@ -13,17 +14,6 @@ struct CHBStringData {
     int m_0[4];
     char m_16;
     char m_text[1];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    const char *text() const { return m_data->m_text; }
-
-private:
-    CHBStringData *m_data;
 };
 
 class CSinkNames {

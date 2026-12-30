@@ -4,13 +4,7 @@
 #pragma interface
 
 #include "CHBMutex.h"
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
-};
+#include "CHBString.h"
 
 class CIrcDeviceData {
 public:

@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CTIMRecordTimerC1Ev=0x0907c4b8 _ZN11Attribute56C1Ev=0x0907c4f2 _ZN11Attribute64C1Ev=0x0907c508 _ZN20CTIMMessageFrequencyC1Ev=0x0907c540 _ZN5Sub22C1Ev=0x0907c556 _ZN9CHBStringD2Ev=0x08077774 _ZN6K0db8ED1Ev=0x0907ca08 */
+
+#include "CHBString.h"
 
 class Attribute56 {
 public:
@@ -16,13 +18,6 @@ public:
     signed char m_0;
     char m_1[3];
     int m_4;
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
 };
 
 class CTIMMessageFrequency {

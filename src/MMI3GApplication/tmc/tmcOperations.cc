@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CTmcLocationTableEntryC1Ev=0x080e3ae8 _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
 
-class CHBString;
+#include "CHBString.h"
+
 class CNavMutex;
 class CTmcCarResolver;
 class CTmcLocationTableEntry;
@@ -13,13 +14,6 @@ struct TmcObject3;
 class TmcObject4;
 class TmcObject5;
 class TmcObject6;
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
-};
 
 class CNavMutex {
 public:

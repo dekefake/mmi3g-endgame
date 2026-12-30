@@ -1,9 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 */
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    int m_0;
-};
+
+#include "CHBString.h"
+
 struct S09073b14 {
     int m_0, m_4;
     unsigned char m_8, m_9, m_10;

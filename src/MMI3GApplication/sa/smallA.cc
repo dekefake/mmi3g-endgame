@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 extern const CHBTraceInfo ti0905a318 __asm__("d_09d7deec");
 int g0905a318(void *) __asm__("FUN_0906b4a8");
@@ -10,7 +11,6 @@ int f0905a318(void *self, void *p)
     CHBTrace t(&ti0905a318);
     return g0905a318(p);
 }
-
 
 void *new0905e7fc(unsigned) __asm__("FUN_0807e738");
 void ctor0905e7fc(void *, char *, int, int) __asm__("FUN_0905f7c8");
@@ -22,12 +22,6 @@ void *f0905e7fc(void *self, int *p)
         ctor0905e7fc(m, (char *)p + 8, 0x202, *p);
     return m;
 }
-
-
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    int m_0;
-};
 
 struct S09076748 {
     S09076748 &operator=(const S09076748 &o) __asm__("FUN_09076748");
@@ -117,7 +111,6 @@ void f0912eb18(char *self, int v)
     clr0912eb18(self + 124, v, 44);
     post0912eb18(self, 0xc0000006);
 }
-
 
 struct S091549ca {
     unsigned char m_0, m_1, m_2;

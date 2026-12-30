@@ -1,19 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CProfileManagerJobD2Ev=0x088a05d0 _ZN22CProfileManagerSetViewD0Ev=0x0889e404 _ZN9CHBStringD1Ev=0x08077774 _ZTV22CProfileManagerSetView=0x0968f5e8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CQuery {
 public:
     virtual void v0(), v1(), v2(), v3();
     virtual void release();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    int m_0;
 };
 
 class CProfileManagerJob {

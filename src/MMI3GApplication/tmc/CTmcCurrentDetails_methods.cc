@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CTmcHandleC1Ev=0x080d4244 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN12CBthsIntListC1Ev=0x08073e7c _ZN13CTmcEventListC1Ev=0x080dd394 _ZN14CTmcEventList2C1Ev=0x080e3b00 _ZN14CTmcEventRangeC1Ev=0x080d4d3c _ZN14STmcNosibPartBC1Ev=0x080eccb8 _ZN19CTmcMessageRequestsD2Ev=0x080d3768 _ZN20CTmcWindowParameter2C1ER15CHBOutputStream=0x080eeb08 _ZN20CTmcWindowParameter2C1Ev=0x080ee654 _ZN26CSGTmcWindowClientRequest2C1ER15CHBOutputStream=0x080ed204 _ZN27CSGTmcDataClientRequestDataD1Ev=0x080e3054 _ZN27CTmcDetailsRequestsItemDataC1Ev=0x080e30ac _ZN6SData2C1ERKS_=0x080dd2d4 _ZN6SData3D1Ev=0x080e8c24 _ZN6SData4C1EP6SData2ii=0x080e8d90 */
-extern const char hbEmptyString[] __asm__("d_09a31390");
+
+#include "CHBString.h"
 
 class CHBOutputStream;
 
@@ -98,15 +99,6 @@ public:
     STmcNosibPartB m_216;
 };
 
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    ~CHBString();
-
-    const char *m_text;
-    char m_unused4[4];
-};
-
 class CTmcEventList2 {
 public:
     CTmcEventList2();
@@ -143,6 +135,7 @@ public:
 
     CTmcWindowParameter m_0;
     CHBString m_8;
+    int m_12;
     CTmcEventList2 m_16;
     CTmcHandle m_36;
     CTmcHandle m_40;

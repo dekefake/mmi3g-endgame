@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSGTmcCmdCtrlClientBaseD2Ev=0x080f17bc _ZN26CSGTmcDataClientClientBaseD2Ev=0x080ef34c _ZN28CGTmcShmDevCtrlCmdCtrlClientD1Ev=0x080e1cec _ZN9CGTmcDataD1Ev=0x080eb118 _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZTV28CGTmcShmDevCtrlCmdCtrlClient=0x093e41c4 _ZTV9CGTmcData=0x093e6188 */
 #pragma interface
 
-class CHBString;
+#include "CHBString.h"
+
 class CHBObject;
 class TmcObject4;
 class TmcObject5;
@@ -13,13 +14,6 @@ class TmcObject3;
 class CSGTmcCmdCtrlClientBase;
 class CGTmcShmDevCtrlCmdCtrlClient;
 class TmcObject6;
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
-};
 
 class CHBObject {
 public:

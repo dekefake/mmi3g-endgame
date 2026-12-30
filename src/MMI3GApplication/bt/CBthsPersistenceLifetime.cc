@@ -1,13 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CBtObjectBase2D2Ev=0x091b516c _ZN16CBthsPersistenceD1Ev=0x0882f560 _ZN25CSPHPersistenceClientBaseD2Ev=0x087189b4 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZTV16CBthsPersistence=0x0965edc8 */
 #pragma interface
+
+#include "CHBString.h"
 
 class BtObject2;
 class BtObject3;
 class BtObject4;
 class BtObject5;
 class CBtObjectBase2;
-class CHBString;
 class CSPHPersistenceClientBase;
 class CBthsPersistence;
 
@@ -89,13 +90,6 @@ public:
 class CBtObjectBase2 : public BtObject4, public BtObject5 {
 public:
     ~CBtObjectBase2();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
 };
 
 class CSPHPersistenceClientBase : public BtObject2, public BtObject3 {

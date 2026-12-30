@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/Browser7Base.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CBrowserHeaders {
 public:

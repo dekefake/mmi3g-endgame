@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CNdrMessage {
 public:

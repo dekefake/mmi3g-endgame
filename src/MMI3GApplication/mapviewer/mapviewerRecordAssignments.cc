@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringaSERKS_=0x080641d0 _ZN15CMapviewerValueaSERKS_=0x08d149bc _ZN16CMapviewerValue2aSERKS_=0x0930bbdc _ZN16CMapviewerValue3aSERKS_=0x09333590 _ZN16CMapviewerValue4aSERKS_=0x09350390 */
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other);
+/* asmtree-syms: _ZN15CMapviewerValueaSERKS_=0x08d149bc _ZN16CMapviewerValue2aSERKS_=0x0930bbdc _ZN16CMapviewerValue3aSERKS_=0x09333590 _ZN16CMapviewerValue4aSERKS_=0x09350390 */
 
-    int m_0[1];
-};
+#include "CHBString.h"
 
 class SMapviewerRecord {
 public:

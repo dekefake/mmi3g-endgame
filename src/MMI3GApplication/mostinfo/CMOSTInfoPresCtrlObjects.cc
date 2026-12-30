@@ -1,13 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CPersistenceDataD1Ev=0x0835cd58 _ZN16CSPHMOSTInfoStubD2Ev=0x091946c0 _ZN17CMOSTInfoPresCtrlD0Ev=0x088d5eb4 _ZN18CPersistenceClientD2Ev=0x0871a394 _ZN24CHBServiceStatusListenerD2Ev=0x0808addc _ZN42CHBNetBlockInformationNotificationListenerD2Ev=0x08dea9a4 _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBStringD1Ev=0x08077774 _ZTV17CMOSTInfoPresCtrl=0x096a6124 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBMOSTServiceBrokerProxy;
 class CHBNetBlockInformationClientBaseBroker;
 class CHBNetBlockInformationNotificationListener;
 class CHBObject;
 class CHBServiceStatusListener;
-class CHBString;
 class CPersistenceData;
 class CSPHMOSTInfoStub;
 class CPersistenceClient;
@@ -53,13 +54,6 @@ public:
     virtual void vf08();
 
     int m_pad4[3];
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
 };
 
 class CPersistenceData {

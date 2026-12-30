@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 */
 #include "CHBStubBase.h"
+#include "CHBString.h"
 
 struct CAMFMTunerAttribute0 {
     CAMFMTunerAttribute0 &operator=(const CAMFMTunerAttribute0 &v) __asm__("FUN_08445f48");
@@ -10,11 +11,6 @@ struct CAMFMTunerAttribute0 {
 struct CAMFMTunerAttribute3 {
     CAMFMTunerAttribute3 &operator=(const CAMFMTunerAttribute3 &v) __asm__("FUN_08446a04");
     char m_0[60];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct CAMFMTunerAttribute19 {

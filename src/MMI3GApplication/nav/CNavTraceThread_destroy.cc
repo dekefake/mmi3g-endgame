@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CNavTraceThreadD0Ev=0x08e88ad0 _ZN20CNavCoreWorkerThreadD2Ev=0x08e88a38 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CNavTraceThread=0x09875f2c _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    int m_0;
-};
+#include "CHBString.h"
 
 int resizeText(CHBString *part, int mode) __asm__("FUN_0806a1b8");
 

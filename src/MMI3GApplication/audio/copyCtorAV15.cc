@@ -1,14 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5S1167C1ERKS_=0x09116790 _ZN3StrC1ERKS_=0x08078b38 */
-struct Str {
-    int p;
-    Str(const Str &);
-};
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN5S1167C1ERKS_=0x09116790 _ZN9CHBStringC1ERKS_=0x08078b38 */
+
+#include "CHBString.h"
+
 struct S1167 {
     char c0;
     int i4;
     int i8;
-    Str s;
+    CHBString s;
     char c16;
     S1167(const S1167 &o);
 };

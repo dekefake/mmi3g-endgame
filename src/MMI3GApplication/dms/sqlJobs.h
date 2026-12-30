@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CHBSqlJob.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPersistenceIntArray.h"
 
 class CHBSqlJobTrace : public CHBSqlJob {

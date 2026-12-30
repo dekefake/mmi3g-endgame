@@ -5,7 +5,7 @@
 #include "../object/CGTmcEventCodeList.h"
 #include "../object/CHBSqlJobEvent.h"
 #include "../object/CHBSqlSerializedRecordset.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPersistenceIntArray.h"
 
 class CHBDmsTraceOutputBase {

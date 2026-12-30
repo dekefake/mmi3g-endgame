@@ -1,10 +1,7 @@
 #pragma interface
 
 #include "CHBClientBase.h"
-
-class CHBString {
-    const char *m_p;
-};
+#include "CHBString.h"
 
 class CHBStream {
     int m_0[6];

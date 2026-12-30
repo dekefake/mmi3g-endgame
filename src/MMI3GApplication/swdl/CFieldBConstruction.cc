@@ -4,17 +4,11 @@
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CHBString.h"
 
 class CHBSqlStringList {
 public:
     ~CHBSqlStringList();
-
-    int m_0;
-};
-
-class CHBString {
-public:
-    ~CHBString();
 
     int m_0;
 };

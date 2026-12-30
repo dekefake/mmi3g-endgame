@@ -49,7 +49,7 @@ void CInfotainmentRecorderPresCtrl::processCarKombiEvent(const CEventMessage *ms
             char serial[SERIAL_LENGTH];
             for (int i = 0; i < m_serial.size() && i < SERIAL_LENGTH; i++)
                 serial[i] = m_serial.at(i);
-            logStartup(m_year, m_month, m_day, m_hour, m_minute, m_second, m_ident.text(), serial, 0, 0);
+            logStartup(m_year, m_month, m_day, m_hour, m_minute, m_second, m_ident.c_str(), serial, 0, 0);
             m_carKombi->removeClient(this);
             trace.info(textStartupLogged);
         }

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CNavLocationC1Ev=0x08343ed8 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CImportExportFSMD1Ev=0x085a2e88 _ZN18CGNavAppAttributeWD1Ev=0x081310c0 _ZN20CGNavRouteDataVectorD1Ev=0x08153bc4 _ZN29CImportExportFSMEventListenerD2Ev=0x085a1ee0 _ZN7CSdsFSMC1Ei=0x085a9970 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV16CImportExportFSM=0x09578414 _ZTV7CSdsFSM=0x09579f80 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBTimerListener {
 public:
@@ -26,13 +28,6 @@ public:
     char m_data0[20];
 };
 
-class CHBString {
-public:
-    ~CHBString();
-
-    char m_data0[12];
-};
-
 class CGNavAppAttributeW {
 public:
     ~CGNavAppAttributeW();
@@ -53,6 +48,7 @@ public:
 
     CHBTimer m_104;
     CHBString m_124;
+    int m_128[2];
     CGNavAppAttributeW m_136;
     CGNavRouteDataVector m_252;
     CGNavRouteDataVector m_516;

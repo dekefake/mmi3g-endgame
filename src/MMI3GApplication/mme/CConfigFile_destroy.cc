@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CConfigFileD0Ev=0x083eb638 _ZN18CConfigSectionListD1Ev=0x083eb5e0 _ZN9CHBStringD1Ev=0x08077774 _ZTV11CConfigFile=0x095003fc _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CConfigSectionList {
 public:
     ~CConfigSectionList();
-
-private:
-    int m_0;
-};
-
-class CHBString {
-public:
-    ~CHBString();
 
 private:
     int m_0;

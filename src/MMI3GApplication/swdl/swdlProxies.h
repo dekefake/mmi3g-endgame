@@ -5,7 +5,7 @@
 #include "../object/CChannelList.h"
 #include "../object/CHBClient.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CNavSegmentCards.h"
 #include "../object/CNavSelection.h"
 #include "../object/CPersistenceData.h"

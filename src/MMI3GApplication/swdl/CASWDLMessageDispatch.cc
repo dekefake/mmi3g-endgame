@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CSwdlShortPathC1EPKc=0x08078040 _ZN14CSwdlScriptStrC1EPKc=0x08609af8 _ZN14CSwdlScriptStrD1Ev=0x08609ae0 _ZN14CSwdlScriptCtxC1Ev=0x086e6200 _ZN14CSwdlScriptCtxD1Ev=0x086e6554 _ZN14CSwdlMutexLockC1EPv=0x086eb0e4 _ZN14CSwdlMutexLockD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN14CSwdlScriptStrC1EPKc=0x08609af8 _ZN14CSwdlScriptStrD1Ev=0x08609ae0 _ZN14CSwdlScriptCtxC1Ev=0x086e6200 _ZN14CSwdlScriptCtxD1Ev=0x086e6554 _ZN14CSwdlMutexLockC1EPv=0x086eb0e4 _ZN14CSwdlMutexLockD1Ev=0x086eb108 */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 void *swdlGetRegistry() __asm__("FUN_086bd0d8");
 void swdlRegistryRemove(void *reg, void *name, void *iface) __asm__("FUN_086bd888");
@@ -286,11 +287,6 @@ void CSwdlDeviceManager::setStateForAllDevices(int v)
         list->setState(list->at(i), v);
 }
 
-struct CSwdlShortPath {
-    CSwdlShortPath(const char *s);
-    ~CSwdlShortPath();
-    int m_ptr;
-};
 extern const char g_swdlIocBoloPath[] __asm__("s_095cae68");
 extern const char g_swdlIocAppPath[] __asm__("s_095cae8c");
 extern const char g_swdlIocBangBoloPath[] __asm__("s_095caeb0");
@@ -302,19 +298,19 @@ struct CSwdlIocUpdater {
     char m_pad360[148];
     int m_isBootloader;
     void preReset() __asm__("FUN_086b1bd4");
-    CSwdlShortPath getImagePath() __asm__("FUN_086d4e2c");
-    CSwdlShortPath getBackupImagePath() __asm__("FUN_086d5144");
+    CHBString getImagePath() __asm__("FUN_086d4e2c");
+    CHBString getBackupImagePath() __asm__("FUN_086d5144");
     void resetUpdater() __asm__("FUN_086d43ac");
     int mapFlashCode(int v) __asm__("FUN_086d4f9c");
 };
 void finishSwdlSubHandler(void *sub) __asm__("FUN_086db000");
-CSwdlShortPath CSwdlIocUpdater::getImagePath()
+CHBString CSwdlIocUpdater::getImagePath()
 {
-    return CSwdlShortPath(m_isBootloader ? g_swdlIocBoloPath : g_swdlIocAppPath);
+    return CHBString(m_isBootloader ? g_swdlIocBoloPath : g_swdlIocAppPath);
 }
-CSwdlShortPath CSwdlIocUpdater::getBackupImagePath()
+CHBString CSwdlIocUpdater::getBackupImagePath()
 {
-    return CSwdlShortPath(m_isBootloader ? g_swdlIocBangBoloPath : g_swdlIocBangAppPath);
+    return CHBString(m_isBootloader ? g_swdlIocBangBoloPath : g_swdlIocBangAppPath);
 }
 void CSwdlIocUpdater::resetUpdater()
 {

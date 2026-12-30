@@ -2,7 +2,7 @@
 #define EVENTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBMemoryStream.h"
 
 class CEventBase {

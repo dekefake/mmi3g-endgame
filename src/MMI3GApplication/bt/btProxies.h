@@ -12,7 +12,7 @@
 #include "../object/CHBDmsTableChange.h"
 #include "../object/CHBSqlSerializedRecordset.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CNadTemperature.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CSGBluetoothAttribute7.h"

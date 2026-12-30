@@ -5,7 +5,7 @@
 #include "../object/ACCapabilities.h"
 #include "../object/CHBClient.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CSPHCarKombiAttribute1.h"

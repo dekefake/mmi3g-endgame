@@ -1,8 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CCarArgTaskBaseC2Ev=0x08879e24 _ZN31CAdbActionQueueAddressbookTask5C1EiP9CHBString=0x0887a60c _ZN31CAdbActionQueueAddressbookTask6C1EiP9CHBString=0x0887a64c _ZN31CAdbActionQueueAddressbookTask7C1EiP9CHBString=0x0887a68c _ZTV31CAdbActionQueueAddressbookTask5=0x09682f68 _ZTV31CAdbActionQueueAddressbookTask6=0x09682f84 _ZTV31CAdbActionQueueAddressbookTask7=0x09682fa0 */
 #pragma interface
 
-extern const char hbEmptyString[] __asm__("d_09a31390");
+#include "CHBString.h"
 
 class SData14;
 
@@ -13,15 +13,6 @@ public:
     virtual void vf00();
 
     char m_unused4[8];
-};
-
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    const char *m_text;
 };
 
 class CAdbActionQueueAddressbookTask5 : public CCarArgTaskBase {

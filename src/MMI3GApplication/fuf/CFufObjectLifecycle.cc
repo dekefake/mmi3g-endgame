@@ -1,10 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV9CTreeNode=0x0986efb0 _ZN9CTreeNodeC1Ev=0x08e5a250 _ZN9CTreeNodeC1EPvRK9CHBString=0x08e5a354 _ZN13CTreeNodeBaseC2Ev=0x08e5a1c0 _ZN13CTreeNodeBaseC2EPv=0x08e5a330 _ZN13CTreeNodeListC1Ev=0x0868ada4 _ZN13CTreeNodeListC1Ei=0x08823730 _ZTV10CFufObject=0x0986d6ac _ZN11CFufRefBaseC2Ev=0x08084be0 _ZTV14CFufObjectSubA=0x0986e7a8 _ZN14CFufObjectSubAC2Ev=0x08e5c0e4 _ZTV14CFufObjectSubB=0x0986e38c _ZN14CFufObjectSubBC2Ev=0x08e667a0 _ZTV14CTraversorBase=0x0986e2f8 _ZN14CTraversorBaseC1EPv=0x08e6be84 _ZN14CTraversorBaseD1Ev=0x08e77bf0 _ZN14CFufObjectSubAD2Ev=0x08e72088 _ZN15CTraversorStackC2Ev=0x08e6be0c _ZN15CTraversorStackD2Ev=0x08e6be30 _ZTV11CTypedValue=0x0986ee38 _ZN11CTypedValueC2Ev=0x08e753e0 _ZN11CTypedValueC1Ev=0x08e75408 _ZN15CTypedValueBaseC2Ev=0x08e73fe8 _ZTV12CFeatureText=0x0986f028 _ZN12CFeatureTextC1Ev=0x08e773a0 _ZN12CFeatureTextD1Ev=0x08e775c0 _ZN15CFeatureTextBufC1Ev=0x08e77328 _ZN15CFeatureTextBufD1Ev=0x08e77348 */
 
 #pragma interface
 
+#include "CHBString.h"
+
 extern char s_hbEmpty[] __asm__("d_09a31390");
-struct CHBString { CHBString() : m_s(s_hbEmpty) {} CHBString(const CHBString &); char *m_s; };
 struct CTreeNodeBase { CTreeNodeBase(); CTreeNodeBase(void *); virtual ~CTreeNodeBase(); char m_p[20]; };
 struct CTreeNodeList { CTreeNodeList(); CTreeNodeList(int); char m_d[20]; };
 class CTreeNode : public CTreeNodeBase {

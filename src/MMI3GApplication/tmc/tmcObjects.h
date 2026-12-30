@@ -2,7 +2,7 @@
 #define TMCOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CTmcIdList.h"
 
 class CTmcEventPartList {

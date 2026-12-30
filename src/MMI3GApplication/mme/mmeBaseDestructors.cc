@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CMmeObjectD1Ev=0x083f66b8 _ZN11CMmeObject2D1Ev=0x083ff988 _ZN15CMmeObjectBase0D2Ev=0x083ff870 _ZN15CMmeObjectBase1D2Ev=0x08402ff4 _ZN15CMmeObjectBase2D2Ev=0x08400f30 _ZN16CGMmeRipImplDtorD1Ev=0x083d8dd8 _ZN16CMmeObject2Base0D2Ev=0x083ff870 _ZN16CMmeObject2Base1D2Ev=0x08f95740 _ZN17CMmeObjectMember0D1Ev=0x08403344 _ZN17CMmeObjectMember1D1Ev=0x084011b8 _ZN17CMmeObjectMember2D1Ev=0x083fc264 _ZN17CMmeObjectMember3D1Ev=0x084073b4 _ZN21CGMmeRipImplDtorBase0D2Ev=0x083d8c90 _ZN21CGMmeRipImplDtorBase1D2Ev=0x083d8cb0 _ZN23CGMmeRipImplDtorMember0D1Ev=0x083df038 _ZN23CGMmeRipImplDtorMember1D1Ev=0x083eca54 _ZN23CGMmeRipImplDtorMember2D1Ev=0x083d80ba _ZN23CGMmeRipImplDtorMember3D1Ev=0x083d8c68 _ZN23CGMmeRipImplDtorMember4D1Ev=0x08077774 _ZN23CGMmeRipImplDtorMember5D1Ev=0x083eea98 _ZTV10CMmeObject=0x09502fac _ZTV11CMmeObject2=0x095055d8 _ZTV16CGMmeRipImplDtor=0x094f9d54 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CMmeObjectD1Ev=0x083f66b8 _ZN11CMmeObject2D1Ev=0x083ff988 _ZN15CMmeObjectBase0D2Ev=0x083ff870 _ZN15CMmeObjectBase1D2Ev=0x08402ff4 _ZN15CMmeObjectBase2D2Ev=0x08400f30 _ZN16CGMmeRipImplDtorD1Ev=0x083d8dd8 _ZN16CMmeObject2Base0D2Ev=0x083ff870 _ZN16CMmeObject2Base1D2Ev=0x08f95740 _ZN17CMmeObjectMember0D1Ev=0x08403344 _ZN17CMmeObjectMember1D1Ev=0x084011b8 _ZN17CMmeObjectMember2D1Ev=0x083fc264 _ZN17CMmeObjectMember3D1Ev=0x084073b4 _ZN21CGMmeRipImplDtorBase0D2Ev=0x083d8c90 _ZN21CGMmeRipImplDtorBase1D2Ev=0x083d8cb0 _ZN23CGMmeRipImplDtorMember0D1Ev=0x083df038 _ZN23CGMmeRipImplDtorMember1D1Ev=0x083eca54 _ZN23CGMmeRipImplDtorMember2D1Ev=0x083d80ba _ZN23CGMmeRipImplDtorMember3D1Ev=0x083d8c68 _ZN9CHBStringD1Ev=0x08077774 _ZN23CGMmeRipImplDtorMember5D1Ev=0x083eea98 _ZTV10CMmeObject=0x09502fac _ZTV11CMmeObject2=0x095055d8 _ZTV16CGMmeRipImplDtor=0x094f9d54 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CGMmeRipImplDtorBase0 {
 public:
@@ -41,12 +43,6 @@ public:
     int m_0;
 };
 
-class CGMmeRipImplDtorMember4 {
-public:
-    ~CGMmeRipImplDtorMember4();
-    int m_0;
-};
-
 class CGMmeRipImplDtorMember5 {
 public:
     ~CGMmeRipImplDtorMember5();
@@ -66,21 +62,21 @@ private:
     int m_pad3[2];
     CGMmeRipImplDtorMember3 m_off312;
     int m_pad4[12];
-    CGMmeRipImplDtorMember4 m_off364;
-    int m_pad5[5];
-    CGMmeRipImplDtorMember4 m_off388;
-    int m_pad6[5];
+    CHBString m_off364;
+    int m_368[5];
+    CHBString m_off388;
+    int m_392[5];
     CGMmeRipImplDtorMember5 m_off412;
     int m_pad7[30];
-    CGMmeRipImplDtorMember4 m_off536;
-    int m_pad8[1];
-    CGMmeRipImplDtorMember4 m_off544;
-    CGMmeRipImplDtorMember4 m_off548;
-    int m_pad9[13];
-    CGMmeRipImplDtorMember4 m_off604;
-    int m_pad10[8];
-    CGMmeRipImplDtorMember4 m_off640;
-    CGMmeRipImplDtorMember4 m_off644;
+    CHBString m_off536;
+    int m_540;
+    CHBString m_off544;
+    CHBString m_off548;
+    int m_552[13];
+    CHBString m_off604;
+    int m_608[8];
+    CHBString m_off640;
+    CHBString m_off644;
 };
 
 CGMmeRipImplDtor::~CGMmeRipImplDtor() {}

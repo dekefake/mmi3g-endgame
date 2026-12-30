@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHBString2D1Ev=0x08077774 _ZN10CMmeObjectD1Ev=0x087d5d20 _ZN21CPMMEPlayerFolderCtrlD2Ev=0x087c1028 _ZN7SData10D0Ev=0x0879a67c _ZN7SData11D1Ev=0x0879d884 _ZTV7SData10=0x095fdca8 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN10CMmeObjectD1Ev=0x087d5d20 _ZN21CPMMEPlayerFolderCtrlD2Ev=0x087c1028 _ZN7SData10D0Ev=0x0879a67c _ZN7SData11D1Ev=0x0879d884 _ZTV7SData10=0x095fdca8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBOutputStream;
 class CHBInputStream;
@@ -95,20 +97,13 @@ public:
     CMmeObject m_1696;
 };
 
-class CHBString2 {
-public:
-    ~CHBString2();
-
-    char m_data0[4];
-};
-
 class SData11 {
 public:
     ~SData11();
 
     char m_unused0[20];
-    CHBString2 m_20;
-    CHBString2 m_24;
+    CHBString m_20;
+    CHBString m_24;
 };
 
 class CPMMESyncMachine {
@@ -127,13 +122,6 @@ public:
     CPMMESyncMachine m_4;
 };
 
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_data0[12];
-};
-
 class SData {
 public:
     char m_unused0[44];
@@ -146,6 +134,7 @@ class SData2 {
 public:
     char m_unused0[1532];
     CHBString m_1532;
+    int m_1536[2];
     int m_1544;
 };
 

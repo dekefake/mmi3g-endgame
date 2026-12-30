@@ -5,7 +5,7 @@
 #include "../object/CHBJob.h"
 #include "../object/CHBSqlJob.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CQdbJob.h"
 
 class CHBSqlJobNotifyTables : public CHBJob {

@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CChannelList.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CNameResolveRequest.h"
 #include "../object/CTelCallWaitingStatus.h"

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN20CSPHPhonoConvSAEventnwEj=0x0807e738 _ZN20CSPHPhonoConvSAEventC1Eisiiii=0x08700b78 */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 int lockStatus(char *lock) __asm__("FUN_086fb6d4");
@@ -11,10 +12,6 @@ extern const CHBTraceInfo eventTrace __asm__("d_09d7f580");
 extern const char sourceFile[] __asm__("s_099b9518");
 extern const char kanjiToPinYinResultResponse[] __asm__("s_099b9924");
 extern const char unknownEvent[] __asm__("s_099b9964");
-
-struct CHBString {
-    char *m_text;
-};
 
 struct CSPHPhonoConvSAEvent {
     CSPHPhonoConvSAEvent(int service, short id, int a, int b, int counter, int session);
@@ -39,7 +36,6 @@ struct CSPHPhonoConvSAEvent {
     short m_type;
     char m_38[42];
 };
-
 
 struct CSPHPhonoConvSAAttributes {
     char m_0[100];

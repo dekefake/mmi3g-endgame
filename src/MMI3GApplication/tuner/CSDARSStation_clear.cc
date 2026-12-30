@@ -1,13 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CHBString;
 
-class CHBString {
-public:
-    void truncate(int length) __asm__("FUN_080787e0");
-
-private:
-    char *m_p;
-};
+#include "CHBString.h"
 
 class CSDARSStation {
 public:

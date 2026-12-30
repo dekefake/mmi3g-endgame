@@ -2,11 +2,7 @@
 #define CHBDIRECTORYSTUB_H
 
 #include "CHBStubClient.h"
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    int m_0;
-};
+#include "CHBString.h"
 
 struct CIntList {
     CIntList &operator=(const CIntList &other) __asm__("FUN_08086194");

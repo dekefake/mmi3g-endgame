@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CHBLogFuncProperty.h"
 #include "../object/CHBParameter.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBMemoryStream.h"
 
 class CGRequestActionHandlerBase {

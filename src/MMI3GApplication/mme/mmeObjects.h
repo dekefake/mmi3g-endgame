@@ -4,7 +4,7 @@
 #pragma interface
 #include "CHBEventReceiver.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPlaylistEntryList.h"
 #include "../object/CQdbJob.h"
 #include "../object/CSGMmeDVDStub.h"

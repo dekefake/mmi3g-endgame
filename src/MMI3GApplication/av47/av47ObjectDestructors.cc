@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CPNavDBCheckerDelD0Ev=0x085846a8 _ZN22CPNavDBCheckerDelBase0D2Ev=0x0853f958 _ZN22CPNavDBCheckerDelBase2D2Ev=0x0872830c _ZN22CPNavDBCheckerDelBase4D2Ev=0x080857fc _ZN24CPNavDBCheckerDelMember0D1Ev=0x08574224 _ZN24CPNavDBCheckerDelMember1D1Ev=0x0804d4b0 _ZN24CPNavDBCheckerDelMember2D1Ev=0x080728e0 _ZN24CPNavDBCheckerDelMember3D1Ev=0x08607c60 _ZN24CPNavDBCheckerDelMember4D1Ev=0x08094ab4 _ZN24CPNavDBCheckerDelMember5D1Ev=0x08077774 _ZN24CPNavDBCheckerDelMember6D1Ev=0x0856f88c _ZN24CPNavDBCheckerDelMember7D1Ev=0x0856f8f4 _ZN31CASWDLMmiSystemAdapterTargetDelD0Ev=0x086d7cbc _ZN36CASWDLMmiSystemAdapterTargetDelBase0D2Ev=0x08769b7c _ZN36CASWDLMmiSystemAdapterTargetDelBase2D2Ev=0x086dad64 _ZN38CASWDLMmiSystemAdapterTargetDelMember0D1Ev=0x08609ae0 _ZTV17CPNavDBCheckerDel=0x095690c8 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN17CPNavDBCheckerDelD0Ev=0x085846a8 _ZN22CPNavDBCheckerDelBase0D2Ev=0x0853f958 _ZN22CPNavDBCheckerDelBase2D2Ev=0x0872830c _ZN22CPNavDBCheckerDelBase4D2Ev=0x080857fc _ZN24CPNavDBCheckerDelMember0D1Ev=0x08574224 _ZN24CPNavDBCheckerDelMember1D1Ev=0x0804d4b0 _ZN24CPNavDBCheckerDelMember2D1Ev=0x080728e0 _ZN24CPNavDBCheckerDelMember3D1Ev=0x08607c60 _ZN24CPNavDBCheckerDelMember4D1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZN24CPNavDBCheckerDelMember6D1Ev=0x0856f88c _ZN24CPNavDBCheckerDelMember7D1Ev=0x0856f8f4 _ZN31CASWDLMmiSystemAdapterTargetDelD0Ev=0x086d7cbc _ZN36CASWDLMmiSystemAdapterTargetDelBase0D2Ev=0x08769b7c _ZN36CASWDLMmiSystemAdapterTargetDelBase2D2Ev=0x086dad64 _ZN38CASWDLMmiSystemAdapterTargetDelMember0D1Ev=0x08609ae0 _ZTV17CPNavDBCheckerDel=0x095690c8 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CPNavDBCheckerDelBase0 {
 public:
@@ -146,12 +148,6 @@ public:
     int m_0;
 };
 
-class CPNavDBCheckerDelMember5 {
-public:
-    ~CPNavDBCheckerDelMember5();
-    int m_0;
-};
-
 class CPNavDBCheckerDelMember6 {
 public:
     ~CPNavDBCheckerDelMember6();
@@ -191,8 +187,8 @@ private:
     int m_pad10[3];
     CPNavDBCheckerDelMember1 m_off408;
     int m_pad11[5];
-    CPNavDBCheckerDelMember5 m_off432;
-    int m_pad12[2];
+    CHBString m_off432;
+    int m_436[2];
     CPNavDBCheckerDelMember1 m_off444;
     int m_pad13[3];
     CPNavDBCheckerDelMember1 m_off460;

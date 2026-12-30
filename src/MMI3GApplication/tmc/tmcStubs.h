@@ -2,7 +2,7 @@
 #define TMCSTUBS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CTmcCountryName.h"
 #include "../object/CTmcLocationTableList.h"

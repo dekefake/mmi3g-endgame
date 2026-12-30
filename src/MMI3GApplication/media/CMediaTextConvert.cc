@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: strlen=0x0804cc08 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 
+#include "CHBString.h"
+
 extern "C" unsigned strlen(const char *text);
 
 struct CHBStringData {
@@ -9,18 +11,6 @@ struct CHBStringData {
     int m_12;
     char m_16;
     char m_text[1];
-};
-
-class CHBString {
-public:
-    CHBString(const char *text);
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    int length() const { return m_data->m_length; }
-    const char *text() const { return m_data->m_text; }
-
-private:
-    CHBStringData *m_data;
 };
 
 extern char convertedText[] __asm__("d_09a39688");
@@ -40,7 +30,7 @@ void CMediaTextConverter::convert(const CHBString &text, CHBString &result)
 {
     const char *source;
     if (isWide(text))
-        source = text.text();
+        source = text.c_str();
     else
         source = narrow(text);
     int status = 0;

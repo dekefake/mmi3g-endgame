@@ -8,7 +8,7 @@
 #include "../object/CHBMOSTServiceBrokerAttribute7.h"
 #include "../object/CHBMOSTServiceBrokerAttribute8.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMostAddressSet.h"
 #include "CHBMemoryStream.h"
 #include "../object/CPersistenceIntArray.h"

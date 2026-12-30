@@ -5,7 +5,7 @@
 #include "../object/CDvdPlayPosition.h"
 #include "../object/CDvdSubtitleList.h"
 #include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CSGMmeDVDAttribute2.h"
 
 class CSGMmeInternalProxy : public CHBClient {

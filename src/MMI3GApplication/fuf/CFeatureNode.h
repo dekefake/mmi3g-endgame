@@ -3,20 +3,11 @@
 
 #pragma interface
 
+#include "CHBString.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 extern const char emptyStringData[] __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_data(emptyStringData) {}
-    CHBString(const CHBString &other);
-    ~CHBString();
-    const char *text() const { return m_data + 17; }
-
-private:
-    const char *m_data;
-};
 
 class CTypeInfo;
 class CFeatureNode;

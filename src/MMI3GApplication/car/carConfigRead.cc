@@ -1,14 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CCarKeyStringAC1EPKc=0x08078040 _ZN14CCarKeyStringAD1Ev=0x08077774 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
 
-extern const char carConfigKey[] __asm__("s_0968136c");
+#include "CHBString.h"
 
-struct CCarKeyStringA {
-    CCarKeyStringA(const char *s);
-    ~CCarKeyStringA();
-    int rep;
-};
+extern const char carConfigKey[] __asm__("s_0968136c");
 
 void carApplyConfig(void *self, void *cfg) __asm__("FUN_0887afec");
 
@@ -18,7 +14,7 @@ struct CCarConfigReader {
     virtual void v2();
     virtual void v3();
     virtual void close();
-    int read(const CCarKeyStringA &key, void *dst) __asm__("FUN_0887f428");
+    int read(const CHBString &key, void *dst) __asm__("FUN_0887f428");
 };
 
 struct CCarConfigHolder {
@@ -30,7 +26,7 @@ struct CCarConfigHolder {
 };
 
 void CCarConfigHolder::load() {
-    reader->read(CCarKeyStringA(carConfigKey), &configData);
+    reader->read(CHBString(carConfigKey), &configData);
     reader->close();
     reader = 0;
     carApplyConfig(this, &configData);

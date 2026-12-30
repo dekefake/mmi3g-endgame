@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 class CMostBase {
 public:
@@ -18,12 +20,6 @@ public:
 class CMostForwarder_4 : public CMostBase_4 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_0808f000");
-};
-
-class CHBString {
-public:
-    int operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    void truncate(int n) __asm__("FUN_080787e0");
 };
 
 class CMostForwarder_7 : public CHBString {

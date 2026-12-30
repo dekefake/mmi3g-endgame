@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13SHbListItem77C1ERKS_=0x0907a5fc _ZN9CHBStringC1ERKS_=0x08078b38 */
 
-class CHBString
-{
-public:
-    CHBString(const CHBString &other);
-    int m_0;
-};
+#include "CHBString.h"
 
 class SHbListItem77
 {

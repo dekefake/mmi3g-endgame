@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CTTSPresCtrl22funcInternalSetRequestEiRK9CHBString=0x089a79d8 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -17,11 +19,6 @@ struct CHBStringData {
     char m_chars[1];
 };
 
-struct CHBString {
-    CHBStringData *m_data;
-    const char *cStr() const { return m_data->m_chars; }
-};
-
 extern const CHBTraceInfo traceTtsInternal __asm__("d_09d07dc4");
 extern const char kStrTtsInternal[] __asm__("s_0970fb3c");
 
@@ -33,6 +30,6 @@ public:
 
 void CTTSPresCtrl::funcInternalSetRequest(int parameter, const CHBString &value) {
     Log log(&traceTtsInternal);
-    log.info(kStrTtsInternal, parameter, value.cStr());
+    log.info(kStrTtsInternal, parameter, value.c_str());
     requestSetParameter(parameter, value);
 }

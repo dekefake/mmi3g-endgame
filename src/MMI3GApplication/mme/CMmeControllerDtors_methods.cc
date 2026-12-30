@@ -4,6 +4,7 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 class SData2;
 class CGMmeZoneNotifyEvent;
@@ -33,13 +34,6 @@ public:
     virtual void processEvent(const CHBTimerEvent &event);
 
     char m_unused4[64];
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    char m_data[4];
 };
 
 class CMmeObjectMember1 : public CHBTimerListener, public CPlaybackSkipFSMSecondaryBase {

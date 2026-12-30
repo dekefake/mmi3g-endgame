@@ -1,5 +1,7 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CDisplayOrderC1Ev=0x088bc9e0 _ZN9CHBStringD1Ev=0x08077774 */
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -14,18 +16,6 @@ public:
 
 private:
     const CHBTraceInfo *m_info;
-};
-
-class CHBString {
-public:
-    ~CHBString();
-    CHBString &operator=(const CHBString &s) __asm__("FUN_080641d0");
-    const char *c_str() const { return m_p + 17; }
-    unsigned int size() const { return *(unsigned int *)(m_p + 8); }
-    unsigned int length() const { return *(unsigned int *)(m_p + 12); }
-
-private:
-    char *m_p;
 };
 
 extern const CHBTraceInfo d_09d00fb0 __asm__("d_09d00fb0");

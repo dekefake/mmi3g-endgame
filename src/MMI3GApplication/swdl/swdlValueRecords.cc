@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 struct CSwdlString {
     CSwdlString &operator=(const CSwdlString &other) __asm__("FUN_08609dd0");
@@ -22,12 +24,6 @@ struct CPart5685c {
     CPart5685c &operator=(const CPart5685c &other) __asm__("FUN_0865685c");
 
     int m_data[5];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    int m_data;
 };
 
 struct CHBPairList {

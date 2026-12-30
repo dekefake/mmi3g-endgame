@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV9W091be46c=0x09a31388 _ZN9S091be46cC1ERKS_=0x091be46c _ZN9B09076140C2ERKS_=0x09075d30 _ZN9S09076140C1ERKS_=0x09076140 _ZN9B09076140C2Ev=0x09075d08 _ZN9S090762d0C1Ev=0x090762d0 _ZTV9V090762d0=0x09a31388 _ZN9P090feb28C1ERKS_=0x090feb00 _ZN9Q090feb28C1ERKS_=0x090feb14 _ZN9S090feb28C1ERKS_=0x090feb28 _ZN9P09107228C1ERKS_=0x091071e8 _ZN9Q09107228C1ERKS_=0x091071fc _ZN9S09107228C1ERKS_=0x09107228 _ZN9T09078d98C1EPKc=0x08078040 _ZN9U09078d98C1Ev=0x0835cd10 _ZN9S09078d98C1Ev=0x09078d98 _ZN9B09072ab4C2Ev=0x080dd394 _ZN9S09072ab4C1ERKS_=0x09072ab4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV9W091be46c=0x09a31388 _ZN9S091be46cC1ERKS_=0x091be46c _ZN9B09076140C2ERKS_=0x09075d30 _ZN9S09076140C1ERKS_=0x09076140 _ZN9B09076140C2Ev=0x09075d08 _ZN9S090762d0C1Ev=0x090762d0 _ZTV9V090762d0=0x09a31388 _ZN9P090feb28C1ERKS_=0x090feb00 _ZN9Q090feb28C1ERKS_=0x090feb14 _ZN9S090feb28C1ERKS_=0x090feb28 _ZN9P09107228C1ERKS_=0x091071e8 _ZN9Q09107228C1ERKS_=0x091071fc _ZN9S09107228C1ERKS_=0x09107228 _ZN9CHBStringC1EPKc=0x08078040 _ZN9U09078d98C1Ev=0x0835cd10 _ZN9S09078d98C1Ev=0x09078d98 _ZN9B09072ab4C2Ev=0x080dd394 _ZN9S09072ab4C1ERKS_=0x09072ab4 */
+
+#include "CHBString.h"
 
 struct W091be46c {
     W091be46c() {}
@@ -128,11 +130,6 @@ S0836bf20 &S0836bf20::operator=(const S0836bf20 &o)
     return *this;
 }
 
-struct T09078d98 {
-    T09078d98(const char *s);
-    int m_0;
-};
-
 struct U09078d98 {
     U09078d98();
     char m_0[16];
@@ -145,7 +142,7 @@ struct S09078d98 {
     long long m_0;
     int m_8;
     int m_12;
-    T09078d98 m_16;
+    CHBString m_16;
     U09078d98 m_20;
     int m_36;
 };

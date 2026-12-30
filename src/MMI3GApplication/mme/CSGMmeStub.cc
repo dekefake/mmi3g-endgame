@@ -1,17 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CSGMmeMessagenwEj=0x0807e738 _ZN13CSGMmeMessageC1ERK10CHBProcessij=0x08466bf0 memcpy=0x08049910 */
 #include "CHBStubBase.h"
+#include "CHBString.h"
 
 struct CMmeAttribute0 {
     bool operator==(const CMmeAttribute0 &other) const __asm__("FUN_08464dc4");
     CMmeAttribute0 &operator=(const CMmeAttribute0 &v) __asm__("FUN_08464d0c");
     char m_0[36];
-};
-
-struct CHBString {
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct CMmeResponse1Value5 {

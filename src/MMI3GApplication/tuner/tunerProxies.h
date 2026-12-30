@@ -19,7 +19,7 @@
 #include "../object/CGTmcEventCodeList.h"
 #include "../object/CHBClient.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMediaTypeList.h"
 #include "../object/CMlDeviceInfoAttribute1.h"
 #include "../object/CMlDeviceList.h"

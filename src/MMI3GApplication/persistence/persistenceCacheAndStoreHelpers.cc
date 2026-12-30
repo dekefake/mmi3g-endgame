@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBMemoryStream.h"
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -18,15 +19,6 @@ public:
     ~Log();
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
     void warning(const char *fmt, ...) __asm__("FUN_08079d18");
-};
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString(const char *s);
-    CHBString(const CHBString &other);
-    ~CHBString();
-    CHBString &append(const char *s) __asm__("FUN_0806a21c");
 };
 
 class CIdList {
