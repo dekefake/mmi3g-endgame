@@ -27,7 +27,7 @@
 
 void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int frame_num)
 {
-    int (*map)[3] = (int (*)[3])decoder->poc_buf_id_map;
+    int (*map)[3] = decoder->poc_buf_id_map;
     signed char i;
 
     for (i = 0; i < MAX_PENDING; i++) {
@@ -52,7 +52,7 @@ void H264(release_gap_entries)(H264Decoder *decoder)
     DpbManager *dpb = decoder->dpb;
 
     for (i = 0; (i < MAX_PENDING) && dpb->gaps_deleted; i++) {
-        int (*map)[3] = (int (*)[3])decoder->poc_buf_id_map;
+        int (*map)[3] = decoder->poc_buf_id_map;
         int *entry = map[i];
 
         if (GAP_FRAME_NUM == map[i][2]) {

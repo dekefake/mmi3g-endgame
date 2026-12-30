@@ -6,7 +6,7 @@
 
 void h264mp_renumber_pending(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
+    PocBufferId *map = (PocBufferId *)decoder->poc_buf_id_map;
     PocBufferId sorted[MAX_REF_BUFS];
     int count = decoder->num_pending;
     int i, j, lowest, index = -1;
@@ -97,7 +97,7 @@ void h264mp_output_next(H264Decoder *decoder)
 {
     BufferPool *pool;
     BufferStatus status;
-    PocBufferId *map = decoder->poc_buf_id_map;
+    PocBufferId *map = (PocBufferId *)decoder->poc_buf_id_map;
     signed char delay = decoder->output_delay;
     int i, lowest, id = -1, index = -1;
 
@@ -127,7 +127,7 @@ void h264mp_output_next(H264Decoder *decoder)
 
 void h264mp_flush_output(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
+    PocBufferId *map = (PocBufferId *)decoder->poc_buf_id_map;
     BufferPool *pool;
     BufferStatus status;
     int i, j, lowest, id = -1, index = -1;

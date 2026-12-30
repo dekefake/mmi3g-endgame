@@ -377,7 +377,7 @@ struct H264Decoder {
     unsigned char unknown_3f0[4];
     signed char output_delay;
     unsigned char unknown_3f5[3];
-    PocBufferId *poc_buf_id_map;
+    int (*poc_buf_id_map)[3];
     signed char num_pending;
     unsigned char unknown_3fd[3];
     SideBorder side_border;
