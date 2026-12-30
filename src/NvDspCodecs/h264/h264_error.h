@@ -23,6 +23,6 @@ enum {
     ERROR_SIZE_EXCEEDS_MEMORY = 47
 };
 
-int H264(error)(int code, H264Decoder *decoder);
+void H264(error)(int code, void *handle);
 
 #endif

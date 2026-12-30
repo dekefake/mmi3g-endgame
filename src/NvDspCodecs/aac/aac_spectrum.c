@@ -27,7 +27,7 @@ void aac_dequantize(int *out, const short *in, int count, const int *pow43)
     int peak;
     int magnitude;
     double first;
-    int fraction;
+    short fraction;
     int x;
     int peaks;
     int index;
