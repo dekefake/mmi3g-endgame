@@ -34,7 +34,7 @@ static inline int sub16(int a, int b)
     return _sshl(a - b, 16) >> 16;
 }
 
-static inline int shl16(int a, short shift)
+static inline int shl16(short a, short shift)
 {
     return _spack2(0, _sshvl(a, shift));
 }

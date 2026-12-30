@@ -29,6 +29,7 @@
 #define NOISE_OFFSET 90
 #define NOISE_FIRST_BITS 9
 #define NOISE_FIRST_OFFSET 256
+#define NOISE_SHIFT 27
 
 int aac_sqrt(unsigned value, int bits);
 
@@ -128,5 +129,57 @@ void aac_noise_reset_correlated(AacChannel *channel)
 
     for (i = 0; i < 16; i++) {
         correlation->correlated[i] = 0;
+    }
+}
+
+void aac_noise_apply(AacChannel **channels, short channel, const AacTables *tables)
+{
+    const int gains[4] = {0x08000000, 0x09837f05, 0x0b504f33, 0x0d744fcc};
+    AacNoise *noise = &channels[channel]->noise;
+    AacIcsInfo *ics = &channels[channel]->ics;
+
+    if (noise->active) {
+        const short *offsets = aac_sfb_offsets(ics, tables);
+        int window, group, count, band;
+
+        window = 0;
+        for (group = 0; group < aac_window_groups(ics); group++) {
+            for (count = 0; count < aac_group_length(ics, group); count++, window++) {
+                int *spectrum = &channels[channel]->spectrum[AAC_SHORT_LINES * window];
+
+                for (band = 0; band < aac_max_sfb(ics); band++) {
+                    void *current = channels[channel];
+
+                    if (aac_noise_is_used(current, group, band)) {
+                        void *first;
+                        int index;
+                        int gain;
+                        short shift;
+
+                        index = shl16(group, 4) + band;
+                        gain = gains[((AacChannel *)current)->scale_factors[index] & 3];
+                        shift = NOISE_SHIFT - shr16(((AacChannel *)current)->scale_factors[index], 2);
+                        first = channels[0];
+                        if (aac_noise_is_correlated(first, group, band)) {
+                            if (channel == 0) {
+                                ((AacChannel *)first)->correlation->random[index] = ((AacChannel *)first)->random->seed;
+                                aac_noise_generate(gain, shift, spectrum, offsets[band], offsets[band + 1],
+                                                   &channels[0]->random->seed);
+                            } else {
+                                aac_noise_generate(gain, shift, spectrum, offsets[band], offsets[band + 1],
+                                                   &((AacChannel *)first)->correlation->random[index]);
+                            }
+                        } else {
+                            aac_noise_generate(gain, shift, spectrum, offsets[band], offsets[band + 1],
+                                               &((AacChannel *)first)->random->seed);
+                        }
+                    }
+                }
+            }
+        }
+        channels[0]->random->seed += channels[0]->random->frame;
+    }
+    if (channel == 0) {
+        channels[0]->random->frame++;
     }
 }

@@ -703,6 +703,7 @@
 8085c578 c2 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .const -o2 --symdebug:none
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085c840 64 src/NvDspCodecs/aac/aac_interface.c .const 4.32 -o2 -ml3 -mt -ms3 -mo
+8085c8a8 10 src/NvDspCodecs/aac/aac_noise.c .const 4.32 -o2 -ml3 -mt
 8085c920 64 src/NvDspCodecs/wmapro/wmapro_alg.c .const 4.32 -o2 -ml3 -mt
 8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const
@@ -1078,6 +1079,7 @@
 80944a18 54 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_correlated 4.32 -o2 -ml3 -mt
 80944a6c 40 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset 4.32 -o2 -ml3 -mt
 80944aac 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
+80944b04 35c src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_apply 4.32 -o2 -ml3 -mt
 80944e60 1d4 src/NvDspCodecs/aac/aac_transform.c .text=_aac_pre_twiddle 4.32 -o2 -ml3 -mt
 80945034 38 src/NvDspCodecs/aac/aac_transform.c .text=_aac_twiddle_input 4.32 -o2 -ml3 -mt
 8094506c 1a0 src/NvDspCodecs/aac/aac_transform.c .text=_aac_shift 4.32 -o2 -ml3 -mt

@@ -90,7 +90,7 @@ const short *aac_group_lengths(const AacIcsInfo *ics)
     return ics->group_length;
 }
 
-int aac_group_length(const AacIcsInfo *ics, int group)
+int aac_group_length(const AacIcsInfo *ics, short group)
 {
     return ics->group_length[group];
 }
