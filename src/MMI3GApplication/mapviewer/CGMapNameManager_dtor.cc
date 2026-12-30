@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGMapNameManagerD1Ev=0x09288f40 _ZN16CGMapNameManagerD0Ev=0x09288e80 _ZN19CGMapNameCollisionsD1Ev=0x092a0c8c _ZN7CHBListI21SGMapSelectionRequestED1Ev=0x09286870 _ZN7CHBListIP20CGMapSelectionLookupED1Ev=0x09286848 _ZN7CHBListIP9CGMapNameED1Ev=0x0805f374 _ZN8CHBMutexD1Ev=0x080847ec _ZdlPv=0x0807e414 _ZTV16CGMapNameManager=0x099fe728 */
+/* asmtree-syms: _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGMapNameManagerD1Ev=0x09288f40 _ZN16CGMapNameManagerD0Ev=0x09288e80 _ZN19CGMapNameCollisionsD1Ev=0x092a0c8c _ZN7CHBListI21SGMapSelectionRequestED1Ev=0x09286870 _ZN7CHBListIP20CGMapSelectionLookupED1Ev=0x09286848 _ZN7CHBListIP9CGMapNameED1Ev=0x0805f374 _ZN12CHBMutexPairD1Ev=0x080847ec _ZdlPv=0x0807e414 _ZTV16CGMapNameManager=0x099fe728 */
 #pragma interface
 #include "CHBList.h"
+#include "CHBMutex.h"
 
 class CGMapName;
 class CGMapNameDrawContext;
@@ -37,13 +38,6 @@ public:
     int m_0[202];
 };
 
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-    int m_0[2];
-};
-
 class CNavLocation {
 public:
     ~CNavLocation();
@@ -74,7 +68,7 @@ public:
 private:
     int m_16[92];
     CGMapNameCollisions m_collisions;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
     int m_1200[6];
     CGMapSelectionListener *m_listener;
     int m_1228[3];

@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9M08393ad0C1EPcii=0x08397474 _ZN9M0839369cC1EPcii=0x08397474 */
 
+#include "CHBMutex.h"
+
 struct M08393ad0 {
     char m[308];
     static void *operator new(unsigned) throw() __asm__("FUN_0807e738");
@@ -32,13 +34,6 @@ void f083a54fc(int *self, const int *a, int b)
     self[0] = *a;
     self[1] = b;
 }
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-    int m_[4];
-};
 
 struct Guard {
     CHBMutex *m_m;

@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBEventQueueD1Ev=0x08094c6a _ZN18CThreadContextBaseD1Ev=0x08076cb8 _ZN26SAddressbookNosibCompositeD1Ev=0x08076c90 _ZN5SDataD1Ev=0x0807faa4 _ZN8CHBMutexD1Ev=0x08081b8c */
+
+#include "CHBMutex.h"
 
 class CHBEventQueue {
 public:
     ~CHBEventQueue();
 
     char m_data0[12];
-};
-
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-    char m_data0[16];
 };
 
 class SAddressbookNosibComposite {
@@ -38,6 +33,7 @@ public:
     CHBEventQueue m_24;
     CHBEventQueue m_36;
     CHBMutex m_48;
+    int m_56[2];
     SAddressbookNosibComposite m_64;
     SData m_108;
 };

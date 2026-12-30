@@ -5,6 +5,7 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -39,12 +40,6 @@ private:
     unsigned short m_major;
     unsigned short m_minor;
     int m_4;
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 class CMoipOutputStream {

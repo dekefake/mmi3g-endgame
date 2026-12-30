@@ -1,16 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
+#include "CInterfaceVersion.h"
 
 struct AudioManagementData {
     const int &v0() const { return m_0; }
@@ -47,7 +38,7 @@ private:
 
     char m_0[36];
     CInterfaceVersion m_36;
-    char m_42[58];
+    char m_44[56];
     int m_100;
     char m_104[16];
     int m_120;

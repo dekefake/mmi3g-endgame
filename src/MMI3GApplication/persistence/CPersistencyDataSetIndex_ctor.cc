@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionC1ERKS_=0x08084d7e _ZN24CPersistencyDataSetIndexC1ERK17CInterfaceVersion=0x0851a9e4 _ZN28CPersistencyDataSetIndexBaseC2EP13SDataSetSizesi=0x0851a584 */
+
+#include "CInterfaceVersion.h"
+
 struct SDataSetSizes;
 
 extern SDataSetSizes dataSetSizes __asm__("d_09cdf5c8");
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(const CInterfaceVersion &version);
-
-private:
-    int m_0[2];
-};
 
 class CPersistencyDataSetIndexBase {
 public:

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
-/* asmtree-syms: __fpscr_values=0x09a61230 .LC0=0x09a11b44 .LC1=0x09a16fdc _ZTV15CGGRPixelBuffer=0x09a0dce4 _ZTV18CGGRGraphicsDevice=0x09a0f974 _ZTV12CGTmcService=0x09a146a0 _ZTV13CGAccessorMap=0x09a14e80 _ZN15SGVisibleCornerC1ERK12CScreenPointRKf=0x092e1f8e _ZN17CGMapStyleTextureC1ERKS_=0x093118ac _ZN16CGPolygonClipperI16CGHorizontalAxisEC1Eif=0x09312fd4 _ZN16CGPolygonClipperI14CGVerticalAxisEC1Eif=0x09312fe6 _ZN13CGGRTileCacheD1Ev=0x0931dcf4 _ZN15CGGRPixelBufferC1EPvii=0x0931f4f0 _ZN7CHBListI9CGGRValueEC1Ev=0x09321c80 _ZN18CGGRGraphicsDeviceD2Ev=0x093367d0 _ZN18CGGRGraphicsDeviceD1Ev=0x09336804 _ZN12CGTmcServiceC1EP9CGTmcData=0x09352328 _ZN13CGAccessorMapC1Ev=0x093569cc _ZN15SGPolygonVertexC1ERK15SGPolygonVector=0x093c55a8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBMutexD1Ev=0x080847ec _ZN8CHBEventC1Eii=0x08084800 _ZN8CHBEventD1Ev=0x08084844 _ZN12CGGRLineCapsC1Ev=0x092d9620 _ZN12CGGRLineCapsD1Ev=0x092d9638 _ZN29CGGRTemporaryLineContainerJobC1EjP8CGGRTilePKv=0x092f19f8 _ZN9SGGRColorC1Ev=0x092cf2e8 _ZN11CGGRLineObjC1EPKvPvRK9SGGRColor=0x092f3ca8 _ZN11CGGRLineObjD1Ev=0x092f3bc8 _ZN18CG2DGroupMapObjectC1Ei=0x09306ed4 _ZN11CG2DOverlayD1Ev=0x09321a44 _ZN18CGGRPixelBufferJobC1EP8CHBEvent=0x0931f634 _ZN18CGRTileCacheWorkerC1EPv=0x0931e000 _ZN18CGRTileCacheWorkerD1Ev=0x0931e044 _ZN15CGGR2DRenderJobC1EP12CG2DRenderer=0x0931fbb0 _ZN16CGGRMapFillStyleD1Ev=0x09320f9e _ZN21CG3DGeometryPrimitiveC1Ei=0x093c5af0 _ZN19CGGRPixelBufferBaseC2Ev=0x08d12918 _ZN13CGGRDrawStateD1Ev=0x092aff80 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN15SGAccessorEntryC1Ev=0x09355dc4 _ZN15SGAccessorEntryD1Ev=0x09355e50 _ZN19CGAccessorEntryListC1Ev=0x09355ed0 _ZN21CGAccessorRequestListC1Ev=0x09355da4 _ZN17CGGRTemporaryLineD1Ev=0x092f1a2c _ZTV17CGGRTemporaryLine=0x09a0a324 _ZN14CGGRStyleStoreD1Ev=0x09361404 _ZTV14CGGRStyleStore=0x09a17590 _ZN15CGGRTileJobBaseD2Ev=0x092f2fa4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: __fpscr_values=0x09a61230 .LC0=0x09a11b44 .LC1=0x09a16fdc _ZTV15CGGRPixelBuffer=0x09a0dce4 _ZTV18CGGRGraphicsDevice=0x09a0f974 _ZTV12CGTmcService=0x09a146a0 _ZTV13CGAccessorMap=0x09a14e80 _ZN15SGVisibleCornerC1ERK12CScreenPointRKf=0x092e1f8e _ZN17CGMapStyleTextureC1ERKS_=0x093118ac _ZN16CGPolygonClipperI16CGHorizontalAxisEC1Eif=0x09312fd4 _ZN16CGPolygonClipperI14CGVerticalAxisEC1Eif=0x09312fe6 _ZN13CGGRTileCacheD1Ev=0x0931dcf4 _ZN15CGGRPixelBufferC1EPvii=0x0931f4f0 _ZN7CHBListI9CGGRValueEC1Ev=0x09321c80 _ZN18CGGRGraphicsDeviceD2Ev=0x093367d0 _ZN18CGGRGraphicsDeviceD1Ev=0x09336804 _ZN12CGTmcServiceC1EP9CGTmcData=0x09352328 _ZN13CGAccessorMapC1Ev=0x093569cc _ZN15SGPolygonVertexC1ERK15SGPolygonVector=0x093c55a8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CHBMutexPairD1Ev=0x080847ec _ZN8CHBEventC1Eii=0x08084800 _ZN8CHBEventD1Ev=0x08084844 _ZN12CGGRLineCapsC1Ev=0x092d9620 _ZN12CGGRLineCapsD1Ev=0x092d9638 _ZN29CGGRTemporaryLineContainerJobC1EjP8CGGRTilePKv=0x092f19f8 _ZN9SGGRColorC1Ev=0x092cf2e8 _ZN11CGGRLineObjC1EPKvPvRK9SGGRColor=0x092f3ca8 _ZN11CGGRLineObjD1Ev=0x092f3bc8 _ZN18CG2DGroupMapObjectC1Ei=0x09306ed4 _ZN11CG2DOverlayD1Ev=0x09321a44 _ZN18CGGRPixelBufferJobC1EP8CHBEvent=0x0931f634 _ZN18CGRTileCacheWorkerC1EPv=0x0931e000 _ZN18CGRTileCacheWorkerD1Ev=0x0931e044 _ZN15CGGR2DRenderJobC1EP12CG2DRenderer=0x0931fbb0 _ZN16CGGRMapFillStyleD1Ev=0x09320f9e _ZN21CG3DGeometryPrimitiveC1Ei=0x093c5af0 _ZN19CGGRPixelBufferBaseC2Ev=0x08d12918 _ZN13CGGRDrawStateD1Ev=0x092aff80 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN15SGAccessorEntryC1Ev=0x09355dc4 _ZN15SGAccessorEntryD1Ev=0x09355e50 _ZN19CGAccessorEntryListC1Ev=0x09355ed0 _ZN21CGAccessorRequestListC1Ev=0x09355da4 _ZN17CGGRTemporaryLineD1Ev=0x092f1a2c _ZTV17CGGRTemporaryLine=0x09a0a324 _ZN14CGGRStyleStoreD1Ev=0x09361404 _ZTV14CGGRStyleStore=0x09a17590 _ZN15CGGRTileJobBaseD2Ev=0x092f2fa4 */
 #pragma interface
+
+#include "CHBMutex.h"
 
 extern "C" void *operatorNew(unsigned size) __asm__("FUN_0807e738");
 extern "C" void *operatorNewArray(unsigned size) __asm__("FUN_0807e760");
@@ -21,12 +23,6 @@ public:
     void traceNotice(const char *fmt, ...) __asm__("FUN_08079ae4");
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
     int m_handle;
-};
-
-class CHBMutex {
-public:
-    ~CHBMutex();
-    int m_data[4];
 };
 
 class CHBEvent {
@@ -219,7 +215,6 @@ extern int highlightBlue __asm__("d_09a5f69c");
 extern int highlightAlpha __asm__("d_09a5f698");
 extern int highlightFrom __asm__("d_09a5f694");
 extern int highlightTo __asm__("d_09a5f690");
-
 
 class CHBTimerHandle {
 public:
@@ -1267,7 +1262,8 @@ public:
     ~CGGRTileCache();
     int m_0;
     int m_4;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
+    int m_pad2[2];
     unsigned short m_process;
     short m_pad;
     CGGRTileCacheOwner *m_owner;

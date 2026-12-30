@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN14CDSIMsgChannelD1Ev=0x086fc9ec _ZN14CDSIMsgChannelD0Ev=0x086fc8bc _ZTV14CDSIMsgChannel=0x095d48ec _ZN16CDSIQueueElementD1Ev=0x086fc3c8 _ZN12CDSIFreeListD1Ev=0x0805f374 _ZN9CDSIMutexD1Ev=0x080847ec _ZN13CDSISendQueueD1Ev=0x086fc440 _ZN11CDSIChannelD2Ev=0x086ff260 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN14CDSIMsgChannelD1Ev=0x086fc9ec _ZN14CDSIMsgChannelD0Ev=0x086fc8bc _ZTV14CDSIMsgChannel=0x095d48ec _ZN16CDSIQueueElementD1Ev=0x086fc3c8 _ZN12CDSIFreeListD1Ev=0x0805f374 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN13CDSISendQueueD1Ev=0x086fc440 _ZN11CDSIChannelD2Ev=0x086ff260 */
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 #pragma interface
 
 int close(int fd) __asm__("FUN_0804a87c");
@@ -18,14 +19,6 @@ public:
     CDSIStream *stream() __asm__("FUN_086fc3f6");
     CDSIQueueElement *next() __asm__("FUN_086fc3e6");
     void setNext(CDSIQueueElement *next) __asm__("FUN_086fc3d6");
-    int m_0[2];
-};
-
-class CDSIMutex {
-public:
-    ~CDSIMutex();
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
     int m_0[2];
 };
 
@@ -67,7 +60,7 @@ public:
     int m_file;
     int m_34;
     CDSISendQueue m_queue;
-    CDSIMutex m_mutex;
+    CHBMutexPair m_mutex;
     CDSIFreeList m_free;
 };
 

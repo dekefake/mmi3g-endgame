@@ -1,16 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CInterfaceVersionC1Eiii=0x08084d2c */
+/* asmtree-syms: _ZN17CInterfaceVersionC1Ettt=0x08084d2c */
 #pragma interface
+
+#include "CInterfaceVersion.h"
+
 void *hbFill(void *to, int value, unsigned size) __asm__("FUN_0804b7cc");
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor, int revision);
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-private:
-    int m_0[3];
-};
 
 class CHBInputStream {
 public:

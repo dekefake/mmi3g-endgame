@@ -7,18 +7,10 @@
 #include "CBluetoothVariantCodingProviderImpl.h"
 #include "CSPHPersistenceClientBase.h"
 #include "CSPHCarServiceClientBase.h"
+#include "CInterfaceVersion.h"
 
 class CServiceList;
 class C_09638914_464;
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(short major, short minor);
-
-    short major;
-    short minor;
-    short patch;
-};
 
 struct CBTBthsInstance {
     CBTBthsInstance();

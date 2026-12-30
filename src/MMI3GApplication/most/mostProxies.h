@@ -13,6 +13,7 @@
 #include "../object/CMostPayload.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CRegistryChange.h"
+#include "CInterfaceVersion.h"
 
 class CHBMOSTControlProxy : public CHBClient {
 public:
@@ -122,14 +123,6 @@ public:
     CMostPayload m_mostPayload2;
     int m_204;
     CMostPayload m_mostPayload3;
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion();
-    ~CInterfaceVersion();
-
-    short m_0[3];
 };
 
 class CSGPersistencyAdminProxy : public CHBClient {

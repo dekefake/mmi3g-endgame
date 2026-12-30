@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionC1ERKS_=0x08084d7e _ZN6SData2C1EP5SData=0x08519364 _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
+#include "CInterfaceVersion.h"
 
 class CHBByteStream;
 class SData;
@@ -13,13 +14,6 @@ public:
     char m_unused0[48];
     CHBString m_48;
     CHBString m_52;
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-    char m_data0[8];
 };
 
 class SData2 {

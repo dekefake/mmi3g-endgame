@@ -3,14 +3,7 @@
 #pragma interface
 
 #include "CHBTimer.h"
-
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-private:
-    int m_0;
-};
+#include "CHBMutex.h"
 
 class CHBMOSTServiceTimer {
 public:

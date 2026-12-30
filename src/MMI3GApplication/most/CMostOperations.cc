@@ -1,10 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: .LC0=0x093d7f3c */
+
+#include "CHBMutex.h"
+
 class CGNavDevFieldMask;
 class CHBFunctionDestroyArrayWindow;
 class CHBFunctionDestroyArrayWindowData;
 class CHBLogFuncNotificationCheck;
-class CHBMutexPair;
 class CHBParameter;
 class CHBParameterList;
 class CJobTable;
@@ -12,11 +14,6 @@ class CWindowController;
 class CWindowControllerResult;
 class CWindowControllerResult2;
 class CWindowRequestEvent;
-
-class CHBMutexPair {
-public:
-    void release() __asm__("FUN_08095ec8");
-};
 
 class CGNavDevFieldMask {
 public:

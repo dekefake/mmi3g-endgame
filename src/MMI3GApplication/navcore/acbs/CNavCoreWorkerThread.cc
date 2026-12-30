@@ -4,21 +4,11 @@
 #include "CHBWorkerThread.h"
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 struct CHBThreadInfo {
     char m_0[28];
     char m_name[68];
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 class CNavCoreWorkerThread : public CHBWorkerBase {

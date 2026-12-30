@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN5SDataC1Ev=0x083a7b4c _ZN8CHBMutexC1Ev=0x08081b74 */
 
-class CHBMutex {
-public:
-    CHBMutex();
-
-    char m_data0[8];
-};
+#include "CHBMutex.h"
 
 class SData {
 public:

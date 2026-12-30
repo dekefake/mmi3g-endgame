@@ -1,18 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZGVZN14CSPNavFeatures8instanceEvE6config=0x09a75924 __tcf_0=0x08182270 _ZZN14CSPNavFeatures8instanceEvE6config=0x09a7592c _ZN21CNavDevCtrlBaseConfigD1Ev=0x08182208 _ZN21CNavDevCtrlBaseConfigC1ERK9CHBString=0x0818217c atexit=0x0804bfac */
 #include "CHBString.h"
+#include "CHBMutex.h"
 
 class CMoipServer;
 
 class CSPNavFeatures {
 public:
     static CSPNavFeatures *instance() __asm__("FUN_0818228c");
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 class CNavDevCtrlBaseConfig {

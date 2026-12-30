@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
+#include "CHBMutex.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char fileX[] __asm__("s_094ece74");
 extern int *globalX __asm__("d_09a37738");
@@ -31,13 +33,6 @@ void f08394898(char *self, const int *a)
     *(int *)(self + 0xd8) = *a;
     g083ad624(self, 0xc000000d);
 }
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-    int m_[4];
-};
 
 struct Guard {
     CHBMutex *m_m;

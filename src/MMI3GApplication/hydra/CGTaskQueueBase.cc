@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CGTaskQueueBaseC1Ev=0x080b3890 _ZN15CGTaskQueueBaseD1Ev=0x080b3698 _ZN15CGTaskQueueBaseD2Ev=0x080b35f0 _ZN15CGTaskQueueBaseD0Ev=0x080b3740 _ZTV15CGTaskQueueBase=0x093dd8c0 _ZN19CGTaskEventReceiverC1Ev=0x080b3870  _ZN15CGTaskEventBaseC2EP6CGTask=0x080b359c memcpy=0x08049910 _ZN9CHBStringD1Ev=0x08077774 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN15CGTaskQueueBaseC1Ev=0x080b3890 _ZN15CGTaskQueueBaseD1Ev=0x080b3698 _ZN15CGTaskQueueBaseD2Ev=0x080b35f0 _ZN15CGTaskQueueBaseD0Ev=0x080b3740 _ZTV15CGTaskQueueBase=0x093dd8c0 _ZN19CGTaskEventReceiverC1Ev=0x080b3870 _ZN15CGTaskEventBaseC2EP6CGTask=0x080b359c memcpy=0x08049910 _ZN9CHBStringD1Ev=0x08077774 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CGTask.h"
 #include "CGTaskQueue.h"
 #include "CGTaskWorkerThread.h"

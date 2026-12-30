@@ -7,6 +7,7 @@
 #include "CHBString.h"
 #include "CSGTelephonyDevicePhoneClientBase.h"
 #include "CSGErrorMemoryAppClientBase.h"
+#include "CInterfaceVersion.h"
 
 enum {
     DTC_ANTENNA_SHORT = 62,
@@ -47,12 +48,6 @@ private:
     int m_capacity;
     int *m_data;
     int m_default;
-};
-
-struct CInterfaceVersion {
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-    int m_data[3];
 };
 
 class CErrorEnvironment {

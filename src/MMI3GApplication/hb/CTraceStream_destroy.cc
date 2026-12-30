@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CTraceStreamD0Ev=0x0805ef04 _ZTV12CTraceStream=0x093cb05c _ZN8CHBMutexD1Ev=0x0808500c _ZN15CHBTextDataBaseD2Ev=0x0805eb30 _ZTV15CHBTextDataBase=0x093d2ac8 */
 #pragma interface
 
-class CHBMutex {
-public:
-    ~CHBMutex();
-
-private:
-    int m_0;
-};
+#include "CHBMutex.h"
 
 class CHBTextDataBase {
 public:

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CGXvpPaintC2Eiii=0x08d5de98 _ZN11CGLaneShapeC1Ev=0x08d5e238 _ZN11SAIndexListC1Ei=0x08069378 _ZN12CGXvpNoPaintC1Ev=0x08d5dcc8 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN13CGNavPositionC1ERKS_=0x08d65b88 _ZN15CLaneFigureDataC1Ev=0x08d5e1f8 _ZN15CNavGeoPositionC1ERKS_=0x08340424 _ZN16CGMapTrafficAreaC1EiP15CNavGeoPositionS1_i=0x08d65c14 _ZN19CMapviewerInitObj_3C1Ev=0x08d5e1d8 _ZN19CGLaneShapeMember32C1Ev=0x08d5e218 _ZN5SDataC1Ev=0x08d5e04c _ZTV12CGXvpNoPaint=0x0983ba8c */
 #pragma interface
+
+#include "CHBMutex.h"
 
 class CGXvpPaint {
 public:
@@ -20,14 +22,6 @@ public:
     ~SAIndexList();
 
     char m_data0[16];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int, int);
-    ~CHBMutexPair();
-
-    char m_data[4];
 };
 
 class SData {

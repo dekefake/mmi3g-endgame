@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CHBThreadManagerC1EPvPKciiS0_iiS0_=0x080960f8 _ZN8CHBMutexC1Ev=0x08081b74 */
-class CHBMutex {
-public:
-    CHBMutex();
 
-    int m_0[2];
-};
+#include "CHBMutex.h"
 
 class CHBThreadManager {
 public:

@@ -9,6 +9,8 @@ struct CHBPOSIXOcb;
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 
+#include "CHBMutex.h"
+
 class CHBPOSIXDevice;
 
 struct CHBPOSIXAttr {
@@ -52,17 +54,6 @@ public:
     dispatch_context_t *m_context;
     CHBPOSIXAttr m_attr;
     int m_id;
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    ~CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 union CHBDeviceMessage {

@@ -1,16 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionC1Ettt=0x08084d2c _ZN17CInterfaceVersionC1Ett=0x08084d62 _ZN17CInterfaceVersionC1ERKS_=0x08084d7e */
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(unsigned short major, unsigned short minor, unsigned short patch);
-    CInterfaceVersion(unsigned short major, unsigned short minor);
-    CInterfaceVersion(const CInterfaceVersion &other);
 
-private:
-    unsigned short m_major;
-    unsigned short m_minor;
-    unsigned short m_patch;
-};
+#include "CInterfaceVersion.h"
 
 CInterfaceVersion::CInterfaceVersion(unsigned short major, unsigned short minor, unsigned short patch) : m_major(major), m_minor(minor), m_patch(patch)
 {

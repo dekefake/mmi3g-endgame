@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CLinearizerC1ER15CFeatureBuilder=0x08e5b2ac _ZN9CHBStringD1Ev=0x08077774 _ZN11CLinearizerD1Ev=0x08e5b2c4 _ZN10CHBVersionC1Eiii=0x08084d2c _ZN14CGrammarHeaderC1Ev=0x08e5b834 _ZN18CGrammarReaderDataD1Ev=0x08e5cecc _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CGrammarReaderD1Ev=0x08e5cf08 _ZN19CFeatureBuilderBaseD2Ev=0x08e5a6f0 _ZN15CFeatureBuilderD1Ev=0x08e5da48 _ZN12CUnifyEngineC1Ev=0x08e5dd2c _ZN23CFeatureCounterIteratorC1EPK15CFeatureCounter=0x08e5dfb2 */
+/* asmtree-syms: _ZN11CLinearizerC1ER15CFeatureBuilder=0x08e5b2ac _ZN9CHBStringD1Ev=0x08077774 _ZN11CLinearizerD1Ev=0x08e5b2c4 _ZN14CGrammarHeaderC1Ev=0x08e5b834 _ZN18CGrammarReaderDataD1Ev=0x08e5cecc _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CGrammarReaderD1Ev=0x08e5cf08 _ZN19CFeatureBuilderBaseD2Ev=0x08e5a6f0 _ZN15CFeatureBuilderD1Ev=0x08e5da48 _ZN12CUnifyEngineC1Ev=0x08e5dd2c _ZN23CFeatureCounterIteratorC1EPK15CFeatureCounter=0x08e5dfb2 _ZN17CInterfaceVersionC1Ettt=0x08084d2c */
 #include "CHBString.h"
+#include "CInterfaceVersion.h"
 
 class CFeatureCounter;
 
@@ -23,23 +24,14 @@ public:
     const CFeatureCounter *m_0;
 };
 
-class CHBVersion {
-public:
-    CHBVersion(int value1, int value2, int value3);
-
-    short m_0;
-};
-
 class CGrammarHeader {
 public:
     CGrammarHeader();
 
-    CHBVersion m_0;
-    short m_2[2];
-    CHBVersion m_6;
-    int m_8;
-    CHBVersion m_12;
-    short m_14[3];
+    CInterfaceVersion m_0;
+    CInterfaceVersion m_6;
+    CInterfaceVersion m_12;
+    short m_18;
     CHBString m_20;
 };
 

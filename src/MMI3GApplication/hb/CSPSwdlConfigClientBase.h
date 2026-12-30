@@ -2,19 +2,9 @@
 
 #include "CHBClientBase.h"
 #include "CHBString.h"
+#include "CInterfaceVersion.h"
 
 class CHBClient_08608d14;
-
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_major;
-    short m_minor;
-    short m_patch;
-};
 
 class CSwdlConfigStringList {
 public:

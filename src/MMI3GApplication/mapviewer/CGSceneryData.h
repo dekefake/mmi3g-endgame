@@ -4,15 +4,7 @@
 #pragma interface
 
 #include "CGSceneryTileLists.h"
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int recursive, int shared);
-    ~CHBMutexPair();
-
-    int m_count;
-    unsigned m_owner;
-};
+#include "CHBMutex.h"
 
 int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
 int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");

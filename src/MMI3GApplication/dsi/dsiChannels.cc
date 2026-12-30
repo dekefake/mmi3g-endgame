@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -fcheck-new */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZN13CDSIConnectorC1EiPviii=0x08701abc _ZN13CDSIConnectorD1Ev=0x08701b24 _ZN11CDSIChannelC2Ei=0x086ff700 _ZN14CDSIMsgChannelC1Eii=0x086fc69c _ZTV14CDSIMsgChannel=0x095d48ec _ZN15CDSIStreamQueueC1Ev=0x086fc42a _ZN12CHBSemaphoreC1Eii=0x080847d8 _ZN13CDSIAddressesC1Ei=0x086fc67c _ZN10CDSIVectorD2Ev=0x086ff940 _ZN10CDSIVectorD1Ev=0x086ff9cc _ZN10CDSIVectorD0Ev=0x086ffa58 _ZTV10CDSIVector=0x095d58c8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZdaPv=0x0807e79c _Znwj=0x0807e738 _ZN13CDSIConnectorC1EiPviii=0x08701abc _ZN13CDSIConnectorD1Ev=0x08701b24 _ZN11CDSIChannelC2Ei=0x086ff700 _ZN14CDSIMsgChannelC1Eii=0x086fc69c _ZTV14CDSIMsgChannel=0x095d48ec _ZN15CDSIStreamQueueC1Ev=0x086fc42a _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN13CDSIAddressesC1Ei=0x086fc67c _ZN10CDSIVectorD2Ev=0x086ff940 _ZN10CDSIVectorD1Ev=0x086ff9cc _ZN10CDSIVectorD0Ev=0x086ffa58 _ZTV10CDSIVector=0x095d58c8 */
 #pragma interface
 
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "libcImports.h"
+#include "CHBMutex.h"
 
 class CDSIConnector {
 public:
@@ -100,14 +101,6 @@ public:
     void *m_tail;
 };
 
-class CHBSemaphore {
-public:
-    CHBSemaphore(int count, int limit);
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-    int m_0[2];
-};
-
 struct CDSIStream {
     virtual void v0();
     virtual void destroy();
@@ -144,7 +137,7 @@ public:
     int m_connection;
     int m_channel;
     CDSIStreamQueue m_queue;
-    CHBSemaphore m_lock;
+    CHBMutexPair m_lock;
     CDSIAddresses m_freeItems;
     int m_name;
 };

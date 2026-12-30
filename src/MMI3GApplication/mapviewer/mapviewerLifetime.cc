@@ -4,10 +4,10 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBMutex.h"
 
 class CGMapNameHitList;
 class CGMapViewCtrl;
-class CHBMutexPair;
 class CHBObject;
 class CMapInfoList;
 class CSGNavAppEventListener;
@@ -29,13 +29,6 @@ public:
     virtual ~CGMapViewCtrl();
 
     int m_pad4[3];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int, int);
-
-    int m_0;
 };
 
 class CHBObject {
@@ -98,7 +91,6 @@ public:
     int m_56;
     int m_60;
     CHBMutexPair m_64;
-    int m_pad68;
     CHBMutexPair m_72;
 };
 

@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
+
+#include "CInterfaceVersion.h"
+
 class ProxyBase {
 public:
     void setAttributeState(unsigned int id, int state) __asm__("FUN_08093098");
@@ -222,15 +225,6 @@ void P0907094c::handleMessage(const N0907094c &m)
     dispatch(id2, id, type, m.m_seq);
 }
 
-
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &v) __asm__("FUN_0806d09c");
-    short major;
-    short minor;
-    short patch;
-};
 class StrB {
 public:
     StrB &operator=(const StrB &s) __asm__("FUN_08086194");

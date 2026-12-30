@@ -5,19 +5,11 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 extern const CHBTraceInfo traceWindow __asm__("d_09cd9900");
 extern const CHBTraceInfo traceDialog __asm__("d_09cd990c");
 extern const CHBTraceInfo traceAdd __asm__("d_09cd9918");
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
-};
 
 class CHBMutexGuard {
 public:

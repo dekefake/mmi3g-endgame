@@ -3,6 +3,7 @@
 #include "CIconrendererImpl.h"
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 struct FILE;
 
@@ -10,15 +11,6 @@ struct SFileStatus {
     int m_0[11];
     int m_mode;
     int m_48[6];
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-private:
-    int m_0[2];
 };
 
 enum { FILE_TYPE_MASK = 0xf000, FILE_TYPE_LINK = 0xa000 };
@@ -34,7 +26,7 @@ extern "C" unsigned fwrite(const void *data, unsigned size, unsigned count, FILE
 extern "C" int fclose(FILE *file);
 extern "C" int *__get_errno_ptr() __attribute__((const));
 
-extern CHBMutex styleArchiveMutex __asm__("d_09ce017c");
+extern CHBMutexPair styleArchiveMutex __asm__("d_09ce017c");
 extern const CHBTraceInfo traceStyleArchive __asm__("d_09ce0184");
 extern int isInitialized __asm__("d_09a37a58");
 extern const char undefinedPath[] __asm__("s_0955ba28");

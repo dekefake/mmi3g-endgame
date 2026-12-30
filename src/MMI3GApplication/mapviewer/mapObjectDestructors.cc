@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CGMap2DCameraD1Ev=0x08123834 _ZTV13CGMap2DCamera=0x093ebdac _ZN18CGMapPickedObjectsD1Ev=0x08111804 _ZN16CGMapCameraStateD1Ev=0x08111e34 _ZN14CGMapScaleListD1Ev=0x08111b1c _ZN15CGMapViewLoaderD1Ev=0x09332df4 _ZN11CGSyncMutexD1Ev=0x08081b8c _ZN9CHBThreadD1Ev=0x08c779a4 _ZN14CGMapTileCacheD1Ev=0x0934ab94 _ZN19CGRendererLabelListD1Ev=0x092e4958 _ZN22CGRendererPolylineListD1Ev=0x0931beb8 _ZN13CGMapTileListD1Ev=0x09332da0 _ZN16CGMapTileUseListD1Ev=0x093329fc */
+/* asmtree-syms: _ZN13CGMap2DCameraD1Ev=0x08123834 _ZTV13CGMap2DCamera=0x093ebdac _ZN18CGMapPickedObjectsD1Ev=0x08111804 _ZN16CGMapCameraStateD1Ev=0x08111e34 _ZN14CGMapScaleListD1Ev=0x08111b1c _ZN15CGMapViewLoaderD1Ev=0x09332df4 _ZN8CHBMutexD1Ev=0x08081b8c _ZN9CHBThreadD1Ev=0x08c779a4 _ZN14CGMapTileCacheD1Ev=0x0934ab94 _ZN19CGRendererLabelListD1Ev=0x092e4958 _ZN22CGRendererPolylineListD1Ev=0x0931beb8 _ZN13CGMapTileListD1Ev=0x09332da0 _ZN16CGMapTileUseListD1Ev=0x093329fc */
 #pragma interface
+
+#include "CHBMutex.h"
 
 struct CGMapCameraState {
     ~CGMapCameraState();
@@ -47,11 +49,6 @@ struct CGMapTileCache {
     int m_0[39];
 };
 
-struct CGSyncMutex {
-    ~CGSyncMutex();
-    int m_0[2];
-};
-
 class CGMap2DCamera {
 public:
     virtual ~CGMap2DCamera();
@@ -75,8 +72,8 @@ private:
     CGMapTileCache m_tileCache;
     int m_396;
     int m_400;
-    CGSyncMutex m_syncMutex1;
-    CGSyncMutex m_syncMutex2;
+    CHBMutex m_syncMutex1;
+    CHBMutex m_syncMutex2;
 };
 
 CGMap2DCamera::~CGMap2DCamera()

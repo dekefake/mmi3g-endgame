@@ -1,16 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN14CtemicscpMutexD1Ev=0x08084844 */
+
+#include "CHBMutex.h"
 
 class CHBHeapSemaphore {
 public:
     void destroy() __asm__("FUN_08080488");
 
     int m_0;
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int value1, int value2);
 };
 
 class CtemicscpMutex : public CHBHeapSemaphore {
