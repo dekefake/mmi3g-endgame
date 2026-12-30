@@ -876,15 +876,7 @@
 809283d0 f0 src/NvDspCodecs/h264/buffer_manager.c .gap=_h264bp_buffer_get_display_field 4.32 -o2 -ml3 -mt -mi10
 809284c0 10 src/NvDspCodecs/h264/byte_aligned.c .text 4.32 -o2 -ml3 -mt -mi10
 809284e0 b4 src/NvDspCodecs/h264/output_rows.c .text 4.32 -o2 -ml3 -mt -mi10
-809288e0 94 src/NvDspCodecs/h264/nal.c .text=_h264bp_parse_aud 4.32 -o2 -ml3 -mt -mi10
-80928974 8 src/NvDspCodecs/h264/nal.c .text=_h264bp_nal_stub 4.32 -o2 -ml3 -mt -mi10
-8092897c aa8 src/NvDspCodecs/h264/nal.c .gap=_h264bp_parse_sps 4.32 -o2 -ml3 -mt -mi10
-80929424 8 src/NvDspCodecs/h264/nal.c .text=_h264bp_parse_sps_extension 4.32 -o2 -ml3 -mt -mi10
-8092942c 4b4 src/NvDspCodecs/h264/nal.c .gap=_h264bp_parse_pps 4.32 -o2 -ml3 -mt -mi10
-809298e0 38 src/NvDspCodecs/h264/nal.c .text=_h264bp_finish_reference_marking 4.32 -o2 -ml3 -mt -mi10
-80929918 28c src/NvDspCodecs/h264/nal.c .text=_h264bp_decode_nal 4.32 -o2 -ml3 -mt -mi10
-80929ba4 8 src/NvDspCodecs/h264/nal.c .text=_fn_80929ba4 4.32 -o2 -ml3 -mt -mi10
-80929bac 4 src/NvDspCodecs/h264/nal.c .text=_fn_80929bac 4.32 -o2 -ml3 -mt -mi10
+809288e0 12d0 src/NvDspCodecs/h264/nal.c .text 4.32 -o2 -ml3 -mt -mi10
 80929bc0 68 src/NvDspCodecs/h264/random_bytes.c .text 4.32 -o2 -ml3 -mt -mi10
 80929c40 420 src/NvDspCodecs/h264/default_list.c .text 4.32 -o2 -ml3 -mt -mi10
 8092a060 4b8 src/NvDspCodecs/h264/default_list_fill.c .text 4.32 -o2 -ml3 -mt -mi10

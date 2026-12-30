@@ -3,7 +3,7 @@
 
 void *memset(void *target, int value, unsigned size);
 
-#define NEXT_UE() H264(read_exp_golomb)(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
+#define NEXT_UE() H264(read_exp_golomb)(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
 
 int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits)
 {
