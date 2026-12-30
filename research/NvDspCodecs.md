@@ -171,6 +171,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   the parameter with `*out++` differs from an indexed `for`. Locals of an inner block get other registers than those of the function.
 - Flags behind a pointer to their own struct are loaded twice before the first store. One counter shared by an inner and a later loop, `int i, ch;`, fixes the
   order of saved registers. An expression written in both arms is computed twice, a local set before the `if` once. `(table - 11)[i]` folds the constant.
+- A `short` local instead of an `int` cast at each use can turn a register tie. A scalar shared by two loops and an accumulator declared inside the second change the
+  registers of both. `int step = windows << 7;` before the loop keeps the shift where the compiler would reuse another 256 for a multiply. `_extu(word, l, r)` with
+  variable counts packs its field like the image, a hand-written `_extur` does not.
 - A loop whose pointer and counter registers are swapped wants its own counter, declared first. Interface functions use one local cast to the extended type, not a
   cast at each use. A field read through a second form of the expression is loaded again. `x * 512 + x * 256U` keeps two shifts, all signed becomes one multiply.
   `if (x == 1) a = 1; else a = 0;` gives two conditional stores, `?:` a compare.
@@ -256,9 +259,8 @@ Words that differ of the function's length, best draft:
 | `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; 228 of 249; 91 of 100, image 105 long (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried) |
 | `aac_noise_read` | 4 of 66 words differ |
 | `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types and `#line` tried |
-| `aac_tns_filter`, `aac_dequantize` | 213 of 231 (`b7` and `b9` swapped, `a4`, `a5`, `a6` rotated in the last loop), 290 of 302 (`b24` and `b25` swapped: `fraction` and its `short` cast); all the same without registers. Declaration orders, operand orders, types and helper forms tried |
 | `aac_apply_intensity`, `aac_read_stereo_mask` | 56 of 118 differ, only callee-saved registers; 81 of 114 the same without registers (the image saves nine registers, ours also `b12`) |
-| `aac_read_scale_factor`, `aac_huffman_decode`, `aac_noise_apply` | drafts outside the tree: 66 of 82, 571 of 956 (962 long; the image has `windows << 8` in all five branches and 24 bytes of stack), 102 of 215 (225 long, `b10` and `b11` swapped) without registers |
+| `aac_read_scale_factor`, `aac_huffman_decode`, `aac_noise_apply` | drafts outside the tree: 67 of 76 differ, image 78 long; 625 of 956 the same without registers (958 long, `tables` wants `a21`, branch 11 is 6 words too long; `short` parameters break `aac_read_long_spectrum`); 102 of 215 (225 long, `&channels[channel]` wants `b10`; libxaac's form, types, declarations and `#line` tried) |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
