@@ -989,10 +989,7 @@
 8093d94c 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d94c 4.32 -o2 -ml3
 8093eaf0 64 src/NvDspCodecs/cal/cal_component.c .const 4.32 -o2 -ml3
 8093ed88 58 src/NvDspCodecs/cal/cal_component.c .switch 4.32 -o2 -ml3
-8093ee00 124 src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_shift_samples 4.32 -o2 -ml3 -mt
-8093ef24 4b8 src/NvDspCodecs/aac/aac_spectrum.c .gap=_aac_dequantize 4.32 -o2 -ml3 -mt
-8093f3dc 2e8 src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_scale_band 4.32 -o2 -ml3 -mt
-8093f6c4 7c src/NvDspCodecs/aac/aac_spectrum.c .text=_aac_scale_spectrum 4.32 -o2 -ml3 -mt
+8093ee00 940 src/NvDspCodecs/aac/aac_spectrum.c .text 4.32 -o2 -ml3 -mt
 8093f740 314 src/NvDspCodecs/aac/aac_window.c .text 4.32 -o2 -ml3 -mt
 809410a0 39c src/NvDspCodecs/aac/aac_tns.c .gap=_aac_tns_filter 4.32 -o2 -ml3 -mt
 8094143c c src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_present 4.32 -o2 -ml3 -mt
