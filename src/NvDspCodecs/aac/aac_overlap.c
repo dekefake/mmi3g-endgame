@@ -8,7 +8,7 @@ static inline int multiply(int value, short factor)
 }
 
 void aac_overlap_short_to_long(const int *spectrum, const short *overlap, short *out, const short *window, const short *previous,
-                               int shift, short stride)
+                               short shift, short stride)
 {
     int i;
     int a;
@@ -67,7 +67,7 @@ void aac_overlap_short_second_half(const int *spectrum, const short *overlap, sh
 }
 
 void aac_overlap_long_to_eight_short(const int *spectrum, short *overlap, short *out, const short *window, const short *first_window,
-                                     const short *previous, int shift, short stride)
+                                     const short *previous, short shift, short stride)
 {
     int i;
     int a;
@@ -102,7 +102,7 @@ void aac_overlap_long_to_eight_short(const int *spectrum, short *overlap, short 
 }
 
 void aac_overlap_long_to_stop(const int *spectrum, const short *overlap, short *out, const short *previous, const short *window,
-                              int shift, short stride)
+                              short shift, short stride)
 {
     int i;
     int a;
