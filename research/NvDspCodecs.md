@@ -157,6 +157,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `max = 32; if (!flag) max = 16;` gives `mvk 32; [!b0] mvk 16`, `?:` other registers. A loop bound read through a struct field with a `signed char` counter is
   read again every time, one in a local gives a counted loop. Two bytes of one struct read into locals before both are stored share the load of its pointer.
 - Loads through other pointers are scheduled before the stores to a struct that is passed by value, not before those to one passed as `&copy`.
+- `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
+  `unsigned` loop counter. A statement on both paths of the loop's last `if` stands before it: the image has a copy in the delay slots.
+- `-o2` normalises operand order of `+` and `*`, index against pointer, named subexpressions and `>` against `>=`: vary statement order, types and `?:` instead.
 - Positional scores mean nothing while the lengths differ: align the instructions with registers masked instead.
 - An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
   from merging the two.
@@ -237,14 +240,16 @@ Words that differ of the function's length, best draft:
 | `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
 | `h264bp_end_of_picture` | 129 of 185 without registers: the image keeps `previous_id` in `b13` with two conditional `mvk 254`, ours folds it; other types, `register`, an array, a struct, chained assignment and `?:` tried |
-| `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried |
-| `h264bp_decode_p_mbs`, `h264bp_decode_i_mbs` | 348 of 443 (`index` wants `b10`, not `b12`, `slice_end` stays in `a3`; 512 declaration and 720 statement orders), 243 of 273 (the image's order of the motion stores costs the registers at the loop top; 500 declaration and 868 statement orders) |
+| `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried; `chroma_counts[0] = 0` before the two mask stores is closer (63 of 311 differ) |
+| `h264bp_decode_p_mbs` | 348 of 443 the same (`index` wants `b10`, not `b12`, `slice_end` stays in `a3`; 512 declaration and 720 statement orders); `mb_addr = next` before the batch `if`, right for I slices, breaks it |
+| `h264bp_decode_i_mbs` | 24 of 276 words differ: `y` and the constant 135 swapped (`a8`, `a5`), the `or` chain at the loop end in `a4` for `a5`, place of the `mv[1]` store; 700 declaration and 700 statement orders, 299 `#line` values, 39 forms of the count copy tried |
+| `h264bp_parse_slice_groups` | the image keeps `width` in stack slot 44 and reloads it at each use, ours in `b10`; 1,200 declaration orders and 108 type combinations tried; no counterpart in libavc |
 | `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried) |
 | 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
-| `h264bp_skip_mb` | 70 of 113 (two zero registers in the motion reset, `chroma_counts[0]` loaded early) |
-| `h264bp_update_slice_group_map` | right length since the limits are `if (units > size)`, 162 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
+| `h264bp_skip_mb` | 103 of 115 words differ, about 46 when aligned (two zero registers in the motion reset, `chroma_counts[0]` loaded early); 1,400 orders and types of the resets and saves tried |
+| `h264bp_update_slice_group_map` | right length, 171 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` (ours `a17`); the limits are `units < size ? units : size`; 1,024 declaration orders and 16 forms of the product tried |
 | `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried, also libavc's tail, the map as `int (*)[3]` and other types of `deleted` |
-| `h264bp_read_pcm_mb` | 131 of 163: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 66 forms tried |
+| `h264bp_read_pcm_mb` | 38 of 165 differ: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
 | 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
@@ -252,12 +257,12 @@ Words that differ of the function's length, best draft:
 | `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | early drafts |
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
-| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried |
+| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_slice_p` | 135 of 642 words, 9 too long: `b5` and `b6` for the constants 213 and 224, `a18`-`a20` in the map loops, stores of the deblocking `else` not merged; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
 | `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
-| `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms) |
+| `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
 | `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
 | `h264mp_get_frame`, `h264mp_control`, `h264mp_alg_control`, `h264mp_strip_trailing_bits`, `h264mp_next_nal_unit` | early drafts, not worked on |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
