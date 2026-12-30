@@ -35,12 +35,14 @@ NOOPS = {"commctrl#1", "GetStockObject", "LoadCursorW", "LoadImageW", "SetCursor
          "PostMessageW", "PostQuitMessage", "GetForegroundWindow", "DefWindowProcW", "CallWindowProcW", "GetClassInfoW",
          "WSAStartup", "WSACleanup"}
 NATIVE = {
-    "memmove": [0xE1A0C000, 0xE1510000, 0x3A000004, 0xE2522001, 0x24D13001, 0x24CC3001, 0x2AFFFFFB, 0xE12FFF1E, 0xE0811002, 0xE08CC002, 0xE2522001, 0x25713001, 0x256C3001, 0x2AFFFFFB, 0xE12FFF1E],
-    "memset": [0xE1A0C000, 0xE2522001, 0x24CC1001, 0x2AFFFFFC, 0xE12FFF1E],
+    "memmove": [0xE1A0C000, 0xE1500001, 0x8A000009, 0xE2522004, 0x24913004, 0x248C3004, 0x2AFFFFFB, 0xE2922004, 0xE2522001, 0x24D13001, 0x24CC3001, 0x2AFFFFFB, 0xE12FFF1E, 0xE0811002, 0xE08CC002, 0xE2522004, 0x25313004, 0x252C3004, 0x2AFFFFFB, 0xE2922004, 0xE2522001, 0x25713001, 0x256C3001, 0x2AFFFFFB, 0xE12FFF1E],
+    "memset": [0xE1A0C000, 0xE20110FF, 0xE1811401, 0xE1811801, 0xE2522004, 0x248C1004, 0x2AFFFFFC, 0xE2922004, 0xE2522001, 0x24CC1001, 0x2AFFFFFC, 0xE12FFF1E],
     "memcmp": [0xE2522001, 0x33A00000, 0x312FFF1E, 0xE4D03001, 0xE4D1C001, 0xE053300C, 0x0AFFFFF8, 0xE1A00003, 0xE12FFF1E],
     "strcmp": [0xE4D02001, 0xE4D13001, 0xE052C003, 0x1A000001, 0xE3520000, 0x1AFFFFF9, 0xE1A0000C, 0xE12FFF1E],
     "strncmp": [0xE52D4004, 0xE2522001, 0x33A00000, 0x3A000007, 0xE4D03001, 0xE4D14001, 0xE053C004, 0x11A0000C, 0x1A000002, 0xE3530000, 0x1AFFFFF5, 0xE3A00000, 0xE49D4004, 0xE12FFF1E],
     "strlen": [0xE1A01000, 0xE4D12001, 0xE3520000, 0x1AFFFFFC, 0xE0410000, 0xE2400001, 0xE12FFF1E],
+    "__rt_udiv": [0xE3500000, 0x0590C000, 0xE73CF011, 0xE061109C, 0xE1A0000C, 0xE12FFF1E],
+    "TlsGetValue": [0xE30CC800, 0xE34FCFFF, 0xE59CC000, 0xE79C0100, 0xE12FFF1E],
     "nop": [BX_LR],
 }
 NATIVE_ALIAS = {"memcpy": "memmove", "InitializeCriticalSection": "nop", "DeleteCriticalSection": "nop",
@@ -513,9 +515,6 @@ class Emu:
             self.tls_next += 1
             return s
         return 1
-
-    def api_TlsGetValue(self):
-        return self.u32(self.cur.tls + 4 * self.r(UC_ARM_REG_R0))
 
     def api_TlsSetValue(self):
         slot, v = self.args(2)[:2]
@@ -1444,13 +1443,6 @@ class Emu:
     def api_srand(self):
         pass
 
-
-    def api___rt_udiv(self):
-        d, n = self.args(2)[:2]
-        if d == 0:
-            self.fatal("division by zero (called from %#x)" % self.r(UC_ARM_REG_LR))
-            return 0
-        return (n // d, n % d)
 
     def api___rt_sdiv(self):
         d, n = [x - (1 << 32) if x >= 1 << 31 else x for x in self.args(2)[:2]]

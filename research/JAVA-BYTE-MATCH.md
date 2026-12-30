@@ -289,7 +289,11 @@ What the vendor romize does, in pipeline order:
 - `-verify`: the verifier `j9bcv23` is linked into `j9vmall23.dll`; `tools/jar2jxe.py` loads that for it.
 - `tools/jxe_kindorder.py`: the kind-run stream (header word 19) lists the scalar and member slots; the old build wrote
   them in another order. The writer `j9vmall23` `0x10015E20(state, kind, index)` is called after `0x10015F84` starts a
-  class, once per pass over the jar; the hook replays the image's order.
+  class, once per pass over the jar; the hook replays the image's order. The romizer's own order is by index, so one
+  run does it; a class whose slots differ from the image's makes it start over after the first pass, with the streams
+  that pass showed. `~/.cache/mmi3g-endgame/lsd/streams-<fw>.json` remembers those, so later runs start right.
+- `tools/lsd.py step` (what the build runs) keeps its last 20 results in `~/.cache/mmi3g-endgame/lsd`, by the contents
+  of the sources, tools and firmware files it reads; all worktrees share them.
 
 Hidden by the comparator but visible in the ROM: `x = e; return x;` against `return x = e;` (max stack), `this.f += x`
 against `this.f = this.f + x` (`aload_0 dup` against `aload0getfield`), `a = 0; b = 0;` against `a = b = 0;`, explicit

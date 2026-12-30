@@ -7,9 +7,6 @@ TOOLS = ["unlink.py", "jar2jxe.py", "jxe_cporder.py", "jxe_peephole.py", "jxe_ut
 
 
 def build(b):
-    work = "out/lsd" if b.fw == "hnav" else "out/lsd-" + b.fw
-    steps = " && ".join("$python tools/lsd.py " + step for step in ("ref", "build", "jxe --vendor"))
-    b.run(["lsd.jxe", "lsd.jar"],
-          "export LSD_FW=%s $java_env && %s && cp %s/lsd.jxe %s/lsd.jar $outdir" % (b.fw, steps, work, work),
+    b.run(["lsd.jxe", "lsd.jar"], "LSD_FW=%s $java_env $python tools/lsd.py step $outdir" % b.fw,
           needs=[*b.files("src/lsd", "src/lsd-harman", "src/lsd-stubs"), *b.tools(*TOOLS), "layout/%s.fw" % b.fw,
                  b.firmware(orig), b.firmware("efs-system_41/lsd/lsd.sh")])

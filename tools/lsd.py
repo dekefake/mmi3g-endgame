@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import argparse
 import collections
+import glob
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -31,6 +34,8 @@ LSDSH = os.path.join(ROOT, "firmware/%sefs-system_41/lsd/lsd.sh" % TREE)
 CLASSLIB = os.path.join(OUT, "lib.jar")
 BLOBS = os.path.join(OUT, "ref/blobs")
 REF = os.path.join(OUT, "ref/lsd")
+SHARED = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "mmi3g-endgame/lsd")
+SHARED_KEEP = 20
 LIBRARY = ("java/", "javax/", "com/ibm/", "org/osgi/", "fi/hybrid/", "de/dreisoft/")
 STUB = re.compile(r"Decompilation failed|An error occurred while decompiling|This method could not be decompiled")
 SUN_JDK_1_4_2 = os.environ.get("SUN_JDK_1_4_2", "")
@@ -447,10 +452,83 @@ def launcher():
     print("launcher: out/lsd/lsd-jar.sh (%s)" % main)
 
 
+def replace(path, write):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = "%s.%d" % (path, os.getpid())
+    write(tmp)
+    os.replace(tmp, path)
+
+
+def stream_file():
+    return os.path.join(SHARED, "streams-%s.json" % FW)
+
+
+def stored_streams():
+    try:
+        with open(stream_file()) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def known_streams(digests):
+    """Slot streams of earlier runs, by class content, else the class's latest: a guess that jxe_kindorder checks."""
+    return {n: [tuple(slot) for slot in seen.get(digests[n]) or list(seen.values())[-1]]
+            for n, seen in stored_streams().items() if n in digests}
+
+
+def remember_streams(digests, want, streams):
+    stored = stored_streams()
+    for n, s in streams.items():
+        if n in stored or sorted(s, key=lambda slot: slot[1]) != sorted(want.get(n) or s, key=lambda slot: slot[1]):
+            seen = stored.setdefault(n, {})
+            seen.pop(digests[n], None)
+            seen[digests[n]] = s
+            stored[n] = dict(list(seen.items())[-8:])
+
+    def write(path):
+        with open(path, "w") as f:
+            json.dump(stored, f)
+    replace(stream_file(), write)
+
+
+def step_key():
+    files = [f for top in (SRC, HARMAN, STUBS) for d, _, fs in os.walk(top) for f in (os.path.join(d, n) for n in fs)
+             if f.endswith(".java")]
+    files += [os.path.join(ROOT, "tools", n) for n in ("lsd.py", "unlink.py", "jar2jxe.py", "JxeCompact.java")]
+    files += glob.glob(os.path.join(ROOT, "tools/jxe_*.py")) + [os.path.join(ROOT, "layout", FW + ".fw"), JXE, LSDSH]
+    h = hashlib.sha256()
+    for word in (FW, JXE2JAR_REV, SUN_JDK_1_4_2, SUN_JDK_1_5_0, sys.executable, shutil.which("java"), shutil.which("javac")):
+        h.update(("%s\0" % word).encode())
+    for f in sorted(files):
+        with open(f, "rb") as data:
+            h.update(("%s\0%s\0" % (os.path.relpath(f, ROOT), hashlib.sha256(data.read()).hexdigest())).encode())
+    return h.hexdigest()
+
+
+def step(args):
+    names = ("lsd.jxe", "lsd.jar")
+    entry = os.path.join(SHARED, step_key())
+    if all(os.path.exists(os.path.join(entry, n)) for n in names):
+        for n in names:
+            shutil.copyfile(os.path.join(entry, n), os.path.join(args.outdir, n))
+        os.utime(entry)
+        print("lsd: from %s" % entry)
+        return
+    ref(args)
+    build(args)
+    jxe(argparse.Namespace(jar=None, vendor=True))
+    for n in names:
+        shutil.copyfile(os.path.join(OUT, n), os.path.join(args.outdir, n))
+        replace(os.path.join(entry, n), lambda tmp: shutil.copyfile(os.path.join(OUT, n), tmp))
+    entries = sorted((e.stat().st_mtime, e.path) for e in os.scandir(SHARED) if e.is_dir())
+    for _, old in entries[:-SHARED_KEEP]:
+        shutil.rmtree(old, ignore_errors=True)
+
+
 def jxe(args):
     """out/lsd/lsd.jar romized into out/lsd/lsd.jxe by IBM's jar2jxe 2.3 (tools/jar2jxe.py), with the original image's
     startup class and VM options; constant pools rebuilt first, posIndependent set as in the original."""
-    import hashlib
     import jar2jxe
     fetch_jxe2jar()
     rebuilt = args.jar or os.path.join(OUT, "lsd.jar")
@@ -491,19 +569,19 @@ def jxe(args):
     opts += ["-uuid", info.get("uuid") or "%s-%s-%s-%s-%s" % (h[:8], h[8:12], h[12:16], h[16:20], h[20:32])]
     build = info.get("buildDate") if args.vendor else None
     mounts = {"\\in": os.path.join(work, "in"), "\\out": os.path.join(work, "out")}
-    rc = jar2jxe.run(opts + ["-o", "\\out\\lsd", "\\in\\lsd.jar"], mounts, build=build)
-    if rc:
-        sys.exit("jar2jxe failed (%d)" % rc)
+    opts += ["-o", "\\out\\lsd", "\\in\\lsd.jar"]
     if args.vendor:
         import jxe_kindorder
-        with zipfile.ZipFile(os.path.join(work, "out", "lsd.jxe")) as b:
-            rb = b.read("rom.classes")
-        want, have = ref_kinds(), jxe_kindorder.streams(rb, rom_classes(rb))
-        order = {n: (s, want[n]) for n, s in have.items() if s and want.get(n) and s != want[n] and sorted(s) == sorted(want[n])}
-        rc, done, bad = jxe_kindorder.run(opts + ["-o", "\\out\\lsd", "\\in\\lsd.jar"], mounts, order, build=build)
+        want = ref_kinds()
+        with zipfile.ZipFile(jar) as z:
+            digests = {n[:-6]: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith(".class")}
+        rc, done, bad, streams = jxe_kindorder.run(opts, mounts, want, known_streams(digests), build=build)
         if rc or bad:
             sys.exit("jar2jxe failed (%d), kind order not applied in %d classes" % (rc, len(bad)))
-        print("kind-run order of the original in %d of %d classes" % (len(done), len(order)))
+        print("kind-run order of the original in %d classes" % len(done))
+        remember_streams(digests, want, streams)
+    elif rc := jar2jxe.run(opts, mounts, build=build):
+        sys.exit("jar2jxe failed (%d)" % rc)
     out = os.path.join(OUT, name + ".jxe")
     shutil.copy(os.path.join(work, "out", "lsd.jxe"), out)
     set_pos_independent(out)
@@ -1731,6 +1809,9 @@ def main():
     x.add_argument("--vendor", action="store_true", help="romize like the firmware's jar2jxe build: original pool order, "
                    "store/load peephole, verification")
     x.set_defaults(fn=jxe)
+    s = sub.add_parser("step", help="ref, build and jxe --vendor into a build folder, or their result from ~/.cache/mmi3g-endgame")
+    s.add_argument("outdir")
+    s.set_defaults(fn=step)
     c = sub.add_parser("compare")
     c.add_argument("cls", nargs="*", help="classes to diff (dotted or slashed, inner classes included)")
     c.add_argument("--jxe", action="store_true", help="compare out/lsd/lsd.jxe (from jxe) unpacked by jxe2jar, as the original is")
