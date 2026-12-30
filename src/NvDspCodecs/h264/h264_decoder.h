@@ -103,6 +103,39 @@ typedef struct {
 } OutputPlanes;
 
 typedef struct {
+    int unknown_0[2];
+    unsigned short stride;
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
+} OutputTarget;
+
+typedef struct {
+    unsigned char unknown_0[16];
+    int max_output_delay;
+    int unknown_14;
+    int requested_format;
+    unsigned char unknown_1c[12];
+    MemoryParams memory;
+    Setup5 setup5;
+    Setup7 setup7;
+    NalSetup nal_setup;
+    OutputTarget output;
+} DecoderSettings;
+
+typedef struct {
+    unsigned short width;
+    unsigned short height;
+} PictureSize;
+
+typedef struct {
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
+    PictureSize size;
+} DisplayPicture;
+
+typedef struct {
     double *y;
     double *cb;
     double *cr;
@@ -344,7 +377,7 @@ struct H264Decoder {
     unsigned char unknown_3f0[4];
     signed char output_delay;
     unsigned char unknown_3f5[3];
-    PocBufferId *poc_buf_id_map;
+    int (*poc_buf_id_map)[3];
     signed char num_pending;
     unsigned char unknown_3fd[3];
     SideBorder side_border;
@@ -390,16 +423,7 @@ struct H264Decoder {
     unsigned short max_width;
     unsigned short max_height;
     PictureStatus status;
-    unsigned char unknown_4a4[16];
-    int max_output_delay;
-    int unknown_4b8;
-    int requested_format;
-    unsigned char unknown_4c0[12];
-    MemoryParams memory;
-    Setup5 setup5;
-    Setup7 setup7;
-    NalSetup nal_setup;
-    OutputPlanes output;
+    DecoderSettings settings;
     unsigned char unknown_53c[10];
     unsigned char mid_frame;
     unsigned char unknown_547[21];

@@ -30,11 +30,14 @@
 int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
 {
     signed char gap, i, j, min;
-    int *starts, *ends;
-    int start, end, max_frame_num, gap_frame_num, frame, frame_min;
+    int *starts, *ends, gap_frame_num;
+    int start, end;
+    int max_frame_num;
+    int frame, frame_min;
     unsigned char deleted;
-    H264Decoder *decoder = manager->decoder;
+    H264Decoder *decoder;
 
+    decoder = manager->decoder;
     deleted = 1;
     if (0 == manager->num_gaps)
         return 1;
@@ -85,7 +88,7 @@ int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
         frame_min = INVALID_FRAME_NUM;
         min = MAX_BUFFER_IDS;
         for (j = 0; j < MAX_BUFFER_IDS; j++) {
-            frame = decoder->poc_buf_id_map[j].frame_num;
+            frame = decoder->poc_buf_id_map[j][2];
             if (start <= frame && end >= frame) {
                 if (frame < frame_min) {
                     min = j;
@@ -94,9 +97,9 @@ int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
             }
         }
         if (min != MAX_BUFFER_IDS) {
-            decoder->poc_buf_id_map[min].buf_id = -1;
-            decoder->poc_buf_id_map[min].poc = 0x7fffffff;
-            decoder->poc_buf_id_map[min].frame_num = GAP_FRAME_NUM;
+            decoder->poc_buf_id_map[min][0] = -1;
+            decoder->poc_buf_id_map[min][1] = 0x7fffffff;
+            decoder->poc_buf_id_map[min][2] = GAP_FRAME_NUM;
             manager->gaps_deleted++;
             manager->gaps_per_seq[gap]--;
             manager->num_gaps--;
@@ -272,16 +275,16 @@ int H264(delete_gap_frm_mmco)(DpbManager *manager, int frame_num)
         }
     }
     for (j = 0; j < MAX_BUFFER_IDS; j++)
-        if (frame_num == decoder->poc_buf_id_map[j].frame_num)
+        if (frame_num == decoder->poc_buf_id_map[j][2])
             break;
     if (i == MAX_GAPS) {
         H264(error)(ERROR_DPB_MANAGER, decoder);
     } else {
         if (j == MAX_BUFFER_IDS)
             H264(error)(ERROR_DPB_MANAGER, decoder);
-        decoder->poc_buf_id_map[j].buf_id = -1;
-        decoder->poc_buf_id_map[j].poc = 0x7fffffff;
-        decoder->poc_buf_id_map[j].frame_num = GAP_FRAME_NUM;
+        decoder->poc_buf_id_map[j][0] = -1;
+        decoder->poc_buf_id_map[j][1] = 0x7fffffff;
+        decoder->poc_buf_id_map[j][2] = GAP_FRAME_NUM;
         manager->gaps_deleted++;
         manager->gaps_per_seq[i]--;
         manager->num_gaps--;

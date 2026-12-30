@@ -1,95 +1,68 @@
+/*
+ * H.264 picture boundaries and output order
+ *
+ * Copyright (C) 2015 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ih264d_utils.c of libavc (https://github.com/ittiam-systems/libavc), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+#line 1
 #include "h264_codec.h"
 #include "h264_dpb.h"
 #include "h264_error.h"
 
 #ifndef H264_MAIN
-void H264(prepare_output)(H264Decoder *decoder)
-{
-    FrameState *frame = decoder->display.ready_frame;
-    unsigned short width = frame->width;
-    unsigned short stride = decoder->output.stride;
-
-    decoder->output_format = decoder->requested_format;
-    if (stride == 0)
-        stride = width;
-    else if (stride < width)
-        width = stride;
-    decoder->display.output_frame.width = width;
-    decoder->display.output_frame.height = frame->height;
-    decoder->display.output_frame.luma_stride = stride;
-    decoder->display.output_frame.chroma_stride = stride >> 1;
-    decoder->display.output_frame.luma_rows = frame->height;
-    decoder->display.output_frame.chroma_rows = frame->height;
-    decoder->display.output_frame.luma = decoder->output.planes[0];
-    decoder->display.output_frame.cb = decoder->output.planes[1];
-    decoder->display.output_frame.cr = decoder->output.planes[2];
-}
-
-int H264(count_ready)(H264Decoder *decoder)
-{
-    BufferPool *pool = decoder->buffers;
-    BufferStatus status;
-    int count = 0;
-
-    if (NULL != pool) {
-        pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
-        count = pool->state->params->out->queued + decoder->display.frame_ready;
-    }
-    return count;
-}
-
-void H264(fetch_ready_frame)(H264Decoder *decoder, int discard)
-{
-    BufferPool *pool;
-    BufferStatus status;
-
-    if (discard == 0) {
-        pool = decoder->buffers;
-        pool->fxns->control(pool, BUFFER_GET_DISPLAY, &status);
-        decoder->display.display_from_pool = 1;
-        if (status.extended_error == 0) {
-            decoder->display.frame_ready = 1;
-            decoder->display.ready_frame = pool->state->params->out->buffer;
-            H264(prepare_output)(decoder);
-            decoder->display.ready_buf_id = pool->state->params->out->buf_id;
-        } else {
-            decoder->display.frame_ready = 0;
-        }
-    } else {
-        decoder->display.display_from_pool = 0;
-        decoder->display.frame_ready = 0;
-    }
-}
-
+#line 68
 void H264(renumber_pending)(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
-    PocBufferId sorted[MAX_REF_BUFS];
-    int count = decoder->num_pending;
-    int i, j, lowest, index = -1;
+    int j;
+    int i = 0;
+    int lowest;
+    int index = -1;
+    int count;
+    int sorted[MAX_REF_BUFS][3];
+    int k;
+    int (*map)[3] = decoder->poc_buf_id_map;
 
-    for (i = 0; i < MAX_REF_BUFS; i++)
-        sorted[i].buf_id = -1;
-    for (i = 0; i < count; i++) {
+    for (k = 0; k < MAX_REF_BUFS; k++)
+        sorted[k][0] = -1;
+    count = decoder->num_pending;
+    for (; i < count; i++) {
         lowest = 0x7fffffff;
         for (j = 0; j < MAX_PENDING; j++) {
-            if (map[j].buf_id != -1 && map[j].poc < lowest) {
-                lowest = map[j].poc;
+            if (map[j][0] != -1 && map[j][1] < lowest) {
+                lowest = map[j][1];
                 index = j;
-                sorted[i].buf_id = map[j].buf_id;
-                sorted[i].poc = lowest;
+                sorted[i][0] = map[j][0];
+                sorted[i][1] = lowest;
             }
         }
-        map[index].buf_id = -1;
-        map[index].poc = 0x7fffffff;
+        map[index][0] = -1;
+        map[index][1] = 0x7fffffff;
     }
+    lowest = 0x80000000;
     for (i = 0; i < count; i++) {
-        map[i].buf_id = sorted[i].buf_id;
-        map[i].poc = 0x80000000 + i;
+        map[i][0] = sorted[i][0];
+        map[i][1] = lowest++;
     }
     decoder->poc_offset = 0;
 }
 
+#line 97
 int H264(frames_for_level)(int level)
 {
     switch (level) {
@@ -157,31 +130,35 @@ int H264(max_dpb_frames)(const SequenceParameterSet *sps, H264Decoder *decoder)
 
 void H264(wrap_frame_nums)(H264Decoder *decoder)
 {
-    SequenceParameterSet *sps = decoder->active_sps;
-    DpbManager *dpb = decoder->dpb;
-    int frame_num = decoder->frame->frame_num;
-    int max_frame_num = sps->max_frame_num_mask + 1;
-    DpbInfo *node = dpb->st_head;
-    int i, number;
+    DpbManager *dpb;
+    DpbInfo *node;
+    signed char i;
+    int frame_num, max_frame_num;
+    int number;
 
+    max_frame_num = decoder->active_sps->max_frame_num_mask + 1;
+    frame_num = decoder->frame->frame_num;
+    dpb = decoder->dpb;
+    node = dpb->st_head;
     for (i = 0; i < dpb->num_st_ref_bufs; i++) {
-        PictureBuffer *picture = node->picture;
+        int pic_num;
 
-        number = picture->frame_num;
+        number = node->picture->frame_num;
         if (number > frame_num)
-            number = picture->frame_num - max_frame_num;
-        picture->pic_num = number;
-        node->frame_num = number;
-        picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
+            pic_num = number - max_frame_num;
+        else
+            pic_num = number;
+        node->picture->pic_num = pic_num;
+        node->frame_num = pic_num;
+        node->picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
         node = node->prev_short;
     }
-    if (sps->gaps_in_frame_num_value_allowed_flag && dpb->num_gaps) {
+    if (decoder->active_sps->gaps_in_frame_num_value_allowed_flag && dpb->num_gaps) {
+        int start, end;
+
         for (i = 0; i < MAX_GAPS; i++) {
-            int start = dpb->gaps_start[i];
-
+            start = dpb->gaps_start[i];
             if (start != INVALID_FRAME_NUM) {
-                int end;
-
                 if (start > frame_num)
                     start -= max_frame_num;
                 dpb->gaps_start[i] = start;
@@ -196,35 +173,42 @@ void H264(wrap_frame_nums)(H264Decoder *decoder)
 
 void H264(output_next)(H264Decoder *decoder)
 {
+    int i;
     BufferPool *pool;
+    int (*map)[3] = decoder->poc_buf_id_map;
     BufferStatus status;
-    PocBufferId *map = decoder->poc_buf_id_map;
+    int lowest;
     signed char delay = decoder->output_delay;
-    int i, lowest, id = -1, index = -1;
+    int id;
+    int index;
 
-    if (decoder->max_output_delay)
-        delay = decoder->max_output_delay;
+    lowest = 0x7fffffff;
+    id = -1;
+    index = -1;
+    if (decoder->settings.max_output_delay)
+        delay = decoder->settings.max_output_delay;
+    pool = decoder->buffers;
     if (decoder->num_pending >= delay) {
-        pool = decoder->buffers;
-        lowest = 0x7fffffff;
         for (i = 0; i < MAX_PENDING; i++) {
-            if (map[i].buf_id != -1 && map[i].buf_id != NO_BUFFER && map[i].poc < lowest) {
-                lowest = map[i].poc;
-                id = map[i].buf_id;
-                index = i;
+            if ((map[i][0] != -1) && (NO_BUFFER != decoder->poc_buf_id_map[i][0])) {
+                if (map[i][1] < lowest) {
+                    lowest = map[i][1];
+                    id = map[i][0];
+                    index = i;
+                }
             }
         }
-        if (index != -1 && id != NO_BUFFER) {
+        if ((index != -1) && (NO_BUFFER != id)) {
             pool->state->params->in->buf_id = id;
             decoder->display_order++;
             pool->state->params->in->display_order = decoder->display_order;
             pool->fxns->control(pool, BUFFER_SET_DISPLAY_ORDER, &status);
             pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-            map[index].buf_id = -1;
-            map[index].poc = 0x7fffffff;
-            map[index].frame_num = 0;
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
             decoder->num_pending--;
-        } else if (id == NO_BUFFER) {
+        } else if (NO_BUFFER == id) {
             H264(error)(ERROR_FRAME_NUM_GAP, decoder);
         }
     }
@@ -232,35 +216,47 @@ void H264(output_next)(H264Decoder *decoder)
 
 void H264(flush_output)(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
+    int i, j;
+    int lowest;
+    int id;
+    int index;
     BufferPool *pool;
     BufferStatus status;
-    int i, j, lowest, id = -1, index = -1;
+    int (*map)[3] = decoder->poc_buf_id_map;
 
+    lowest = 0x7fffffff;
+    id = -1;
+    index = -1;
     H264(release_gap_entries)(decoder);
     pool = decoder->buffers;
-    for (i = 0; i < decoder->num_pending; i++) {
+    for (j = 0; j < decoder->num_pending; j++) {
         lowest = 0x7fffffff;
-        for (j = 0; j < MAX_PENDING; j++) {
-            if (map[j].buf_id != -1 && map[j].poc < lowest) {
-                lowest = map[j].poc;
-                id = map[j].buf_id;
-                index = j;
+        for (i = 0; i < MAX_PENDING; i++) {
+            if (map[i][0] != -1) {
+                if (map[i][1] < lowest) {
+                    lowest = map[i][1];
+                    id = map[i][0];
+                    index = i;
+                }
             }
         }
-        if (id != NO_BUFFER) {
+        if (NO_BUFFER != id) {
             pool->state->params->in->buf_id = id;
             decoder->display_order++;
             pool->state->params->in->display_order = decoder->display_order;
             pool->fxns->control(pool, BUFFER_SET_DISPLAY_ORDER, &status);
             pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
+        } else {
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
         }
-        map[index].buf_id = -1;
-        map[index].poc = 0x7fffffff;
-        map[index].frame_num = 0;
     }
     decoder->num_pending = 0;
-    decoder->poc_offset += decoder->max_poc + 1;
+    decoder->poc_offset = decoder->poc_offset + decoder->max_poc + 1;
     decoder->max_poc = 0;
 }
 

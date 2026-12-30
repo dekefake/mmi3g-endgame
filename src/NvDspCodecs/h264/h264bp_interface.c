@@ -83,9 +83,9 @@ int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
             decoder->display.display_from_pool = 0;
             if (decoder->output_format == FORMAT_COPY || decoder->output_format == FORMAT_COPY_INTERLEAVED) {
                 out->format = decoder->output_format == FORMAT_COPY ? FORMAT_PLANAR : FORMAT_COPY_INTERLEAVED;
-                out->planes[0] = decoder->output.planes[0];
-                out->planes[1] = decoder->output.planes[1];
-                out->planes[2] = decoder->output.planes[2];
+                out->planes[0] = decoder->settings.output.luma;
+                out->planes[1] = decoder->settings.output.cb;
+                out->planes[2] = decoder->settings.output.cr;
                 out->chroma_stride = frame->width >> 1;
                 out->luma_stride = frame->width;
             }
@@ -196,24 +196,24 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         result = 0;
         break;
     case 5:
-        decoder->setup5 = *(Setup5 *)(*args)->data;
+        decoder->settings.setup5 = *(Setup5 *)(*args)->data;
         result = 0;
         break;
     case 6:
-        decoder->memory = *(MemoryParams *)(*args)->data;
-        decoder->start_dma = decoder->memory.start_dma;
+        decoder->settings.memory = *(MemoryParams *)(*args)->data;
+        decoder->start_dma = decoder->settings.memory.start_dma;
         result = 0;
         break;
     case 7:
-        decoder->setup7 = *(Setup7 *)(*args)->data;
+        decoder->settings.setup7 = *(Setup7 *)(*args)->data;
         result = 0;
         break;
     case 9:
-        decoder->nal_setup = *(NalSetup *)(*args)->data;
+        decoder->settings.nal_setup = *(NalSetup *)(*args)->data;
         result = 0;
         break;
     case 10:
-        decoder->output = *(OutputPlanes *)(*args)->data;
+        decoder->settings.output = *(OutputTarget *)(*args)->data;
         result = 0;
         break;
     case 11: {

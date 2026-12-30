@@ -87,7 +87,7 @@ void fn_8091d1d8(H264Decoder *decoder)
     }
     decoder->slice->frame_num = 0;
     decoder->slice->has_mmco5 = 0;
-    entry = decoder->poc_buf_id_map;
+    entry = (PocBufferId *)decoder->poc_buf_id_map;
     for (i = 0; i < MAX_PENDING_IDS; i++) {
         entry->buf_id = -1;
         entry->poc = 0x7fffffff;
