@@ -1,23 +1,5 @@
 #include "uar.h"
-
-struct GCFListElem {
-    struct GCFListElem *next;
-    int f4[4];
-    char *string;
-};
-
-struct GCFFV {
-    int f0[5];
-    struct GCFListElem *list;
-};
-
-struct GCFStruct {
-    unsigned int type;
-    unsigned int ctrl;
-    int id;
-    int f12[3];
-    void *fvs;
-};
+#include "../gcf.h"
 
 typedef int (*GCFListener)(void *handle, struct GCFStruct *gcfstrct);
 
@@ -40,11 +22,6 @@ int CDispatcher_AddAbrtMsgListener(void *cdispatcher, int instId, const char *na
 int CDispatcher_AddCallMsgListener(void *cdispatcher, int instId, const char *name, const char *in, const char *out,
                                    GCFListener fn, void *arg);
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
-int GCFStruct_CreateRespHeader(struct GCFStruct *call, struct GCFStruct **resp);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-int GCFStruct_GetNextFV4Name(void *fvs, const char *name, struct GCFFV **fv);
-int GCFStruct_CountListElements(struct GCFFV *fv, int *count);
 int StarRec_LL_getFirst(void *list, void *elem);
 int StarRec_LL_getNext(void *list, void *elem);
 int StarRec_LL_remove(void *list, void *elem);

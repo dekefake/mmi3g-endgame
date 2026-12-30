@@ -20,20 +20,32 @@ struct CSPHWavePlayerSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putInt16(short value) __asm__("FUN_08703dcc");
+    bool writeInt16(short value)
+    {
+        putInt16(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHWavePlayerSAAttributes {
     char m_0[100];
@@ -94,51 +106,44 @@ void CSPHWavePlayerSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(515, sourceFile);
     CSPHWavePlayerSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000001) {
         trace.info(setPlayToneResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_setPlayToneResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_setPlayToneResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(audioTriggerResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_audioTriggerResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_audioTriggerResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_playToneInfoValid;
-        event->putInt16(attributes()->m_playToneInfo);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(playToneInfoUpdate, name(), 1, flag(valid));
+        if (event->writeInt16(attributes()->m_playToneInfo) && event->writeInt32(flag(valid)))
+            trace.info(playToneInfoUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_audioRequestValid;
-        event->writeInt32(attributes()->m_audioRequest);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(audioRequestUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_audioRequest) && event->writeInt32(flag(valid)))
+            trace.info(audioRequestUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(599, sourceFile);
-    if (!send(event))
-        hbAssertFailed(601, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(599, sourceFile);
+        if (!send(event))
+            hbAssertFailed(601, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(608, sourceFile);
-done:
     if (event)
         event->destroy();
 }

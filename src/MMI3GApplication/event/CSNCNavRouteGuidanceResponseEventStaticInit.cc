@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSNCNavRouteGuidanceResponseEvent=0x081d26f8 _GLOBAL__I_typeOfCSNCNavRouteGuidanceResponseEvent=0x081d26dc _Z41__static_initialization_and_destruction_0ii=0x081d2644 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSNCNavRouteGuidanceResponseEvent=0x09a76174 typeOfCSNCNavRouteGuidanceResponseEvent=0x09a76180 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSNCNavRouteGuidanceResponseEvent[] __asm__("s_0940ed08");
+CHBEventCreator createCSNCNavRouteGuidanceResponseEvent __asm__("FUN_081d2308");
+
+CHBEventType typeOfCSNCNavRouteGuidanceResponseEvent(nameOfCSNCNavRouteGuidanceResponseEvent);
+CHBSerializationID idOfCSNCNavRouteGuidanceResponseEvent(nameOfCSNCNavRouteGuidanceResponseEvent, createCSNCNavRouteGuidanceResponseEvent);

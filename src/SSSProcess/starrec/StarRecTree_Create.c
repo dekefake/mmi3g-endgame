@@ -47,7 +47,7 @@ struct StarRecTree *StarRecTree_Create(int size)
         return 0;
     }
     for (i = 0; i < size; i++)
-        cand[i].end = -1;
+        cand[i].next = -1;
     tree->used = 1;
     return tree;
 }

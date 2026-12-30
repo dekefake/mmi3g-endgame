@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CEncoderEvent.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CKeyEvent.h"
 
 class CSPHKeyPanelStub : public CHBStubBase {

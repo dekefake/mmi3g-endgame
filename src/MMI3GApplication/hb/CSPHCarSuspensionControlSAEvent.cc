@@ -45,6 +45,7 @@ struct CSPHCarSuspensionControlSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
@@ -52,16 +53,31 @@ struct CSPHCarSuspensionControlSAEvent {
     }
     void put(const CharismaCapabilities &value) __asm__("FUN_090bb144");
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const AirSuspensionCapabilities &value) __asm__("FUN_090bb24c");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarSuspensionControlSAAttributes {
     char m_0[100];
@@ -157,229 +173,167 @@ void CSPHCarSuspensionControlSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1230, sourceFile);
     CSPHCarSuspensionControlSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_charismaCapabilitiesValid;
-        event->put(attributes()->m_charismaCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaCapabilitiesUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_charismaCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(charismaCapabilitiesUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_charismaDriveConceptValid;
-        event->writeInt32(attributes()->m_charismaDriveConcept);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaDriveConceptUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaDriveConcept) && event->writeInt32(flag(valid)))
+            trace.info(charismaDriveConceptUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_charismaSteeringValid;
-        event->writeInt32(attributes()->m_charismaSteering);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaSteeringUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaSteering) && event->writeInt32(flag(valid)))
+            trace.info(charismaSteeringUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_charismaSuspensionControlValid;
-        event->writeInt32(attributes()->m_charismaSuspensionControl);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaSuspensionControlUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaSuspensionControl) && event->writeInt32(flag(valid)))
+            trace.info(charismaSuspensionControlUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_charismaQuattroSportValid;
-        event->writeInt32(attributes()->m_charismaQuattroSport);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaQuattroSportUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaQuattroSport) && event->writeInt32(flag(valid)))
+            trace.info(charismaQuattroSportUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_charismaActiveProfileValid;
-        event->writeInt32(attributes()->m_charismaActiveProfile);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaActiveProfileUpdate, name(), 6, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaActiveProfile) && event->writeInt32(flag(valid)))
+            trace.info(charismaActiveProfileUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 7);
         int valid = attributes()->m_charismaAmbienceLightValid;
-        event->writeInt32(attributes()->m_charismaAmbienceLight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaAmbienceLightUpdate, name(), 7, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaAmbienceLight) && event->writeInt32(flag(valid)))
+            trace.info(charismaAmbienceLightUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 8);
         int valid = attributes()->m_charismaActiveSeatValid;
-        event->writeInt32(attributes()->m_charismaActiveSeat);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaActiveSeatUpdate, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaActiveSeat) && event->writeInt32(flag(valid)))
+            trace.info(charismaActiveSeatUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 9);
         int valid = attributes()->m_charismaSteeringLightValid;
-        event->writeInt32(attributes()->m_charismaSteeringLight);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaSteeringLightUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaSteeringLight) && event->writeInt32(flag(valid)))
+            trace.info(charismaSteeringLightUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 10);
         int valid = attributes()->m_charismaSoundValid;
-        event->writeInt32(attributes()->m_charismaSound);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaSoundUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaSound) && event->writeInt32(flag(valid)))
+            trace.info(charismaSoundUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 11);
         int valid = attributes()->m_charismaBeltPretensionerValid;
-        event->writeInt32(attributes()->m_charismaBeltPretensioner);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaBeltPretensionerUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaBeltPretensioner) && event->writeInt32(flag(valid)))
+            trace.info(charismaBeltPretensionerUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 12);
         int valid = attributes()->m_charismaACCValid;
-        event->writeInt32(attributes()->m_charismaACC);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(charismaACCUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_charismaACC) && event->writeInt32(flag(valid)))
+            trace.info(charismaACCUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 13);
         int valid = attributes()->m_airSuspensionCapabilitiesValid;
-        event->put(attributes()->m_airSuspensionCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionCapabilitiesUpdate, name(), 13, flag(valid));
+        if (event->write(attributes()->m_airSuspensionCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionCapabilitiesUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 14);
         int valid = attributes()->m_airSuspensionActiveProfileValid;
-        event->writeInt32(attributes()->m_airSuspensionActiveProfile);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionActiveProfileUpdate, name(), 14, flag(valid));
+        if (event->writeInt32(attributes()->m_airSuspensionActiveProfile) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionActiveProfileUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 15);
         int valid = attributes()->m_airSuspensionActualNiveauValid;
-        event->writeInt32(attributes()->m_airSuspensionActualNiveau);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionActualNiveauUpdate, name(), 15, flag(valid));
+        if (event->writeInt32(attributes()->m_airSuspensionActualNiveau) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionActualNiveauUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 16);
         int valid = attributes()->m_airSuspensionTargetNiveauValid;
-        event->writeInt32(attributes()->m_airSuspensionTargetNiveau);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionTargetNiveauUpdate, name(), 16, flag(valid));
+        if (event->writeInt32(attributes()->m_airSuspensionTargetNiveau) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionTargetNiveauUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 17);
         int valid = attributes()->m_airSuspensionLiftVehicleValid;
-        event->writeBool(attributes()->m_airSuspensionLiftVehicle);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionLiftVehicleUpdate, name(), 17, flag(valid));
+        if (event->writeBool(attributes()->m_airSuspensionLiftVehicle) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionLiftVehicleUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 18);
         int valid = attributes()->m_airSuspensionSinkVehicleValid;
-        event->writeBool(attributes()->m_airSuspensionSinkVehicle);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionSinkVehicleUpdate, name(), 18, flag(valid));
+        if (event->writeBool(attributes()->m_airSuspensionSinkVehicle) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionSinkVehicleUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 19);
         int valid = attributes()->m_airSuspensionLoadingModeValid;
-        event->writeBool(attributes()->m_airSuspensionLoadingMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionLoadingModeUpdate, name(), 19, flag(valid));
+        if (event->writeBool(attributes()->m_airSuspensionLoadingMode) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionLoadingModeUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 20);
         int valid = attributes()->m_airSuspensionTrailerModeValid;
-        event->writeBool(attributes()->m_airSuspensionTrailerMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionTrailerModeUpdate, name(), 20, flag(valid));
+        if (event->writeBool(attributes()->m_airSuspensionTrailerMode) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionTrailerModeUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 21);
         int valid = attributes()->m_airSuspensionCarJackModeValid;
-        event->writeBool(attributes()->m_airSuspensionCarJackMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(airSuspensionCarJackModeUpdate, name(), 21, flag(valid));
+        if (event->writeBool(attributes()->m_airSuspensionCarJackMode) && event->writeInt32(flag(valid)))
+            trace.info(airSuspensionCarJackModeUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1592, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1594, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1592, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1594, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1601, sourceFile);
-done:
     if (event)
         event->destroy();
 }

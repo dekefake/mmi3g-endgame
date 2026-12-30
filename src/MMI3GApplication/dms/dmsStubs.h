@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBDmsTableChange.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CHBDmsSqlStub : public CHBStubBase {
 public:

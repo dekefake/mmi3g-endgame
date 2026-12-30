@@ -35,7 +35,7 @@ int sMonitorSvc_CBStop(StSvc *s, int *msg)
 {
     int ret = 0;
     const char *result = monitorOk;
-    register StSvc *d __asm__ ("r9");
+    StSvc *d = NULL;
 
     if (s == NULL) {
         ret = 1;

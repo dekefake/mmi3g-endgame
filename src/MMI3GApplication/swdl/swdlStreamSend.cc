@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CSwdlLogStringAC1Ev=0x08609ac0 _ZN15CSwdlLogStringAD1Ev=0x08609ae0 _ZN15CSwdlSocketCrcAC1Ei=0x086c4c4c _ZN15CSwdlSocketCrcAD1Ev=0x086c4c74 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZGVZ12initSwdlOncePPcE5mutex=0x09d0ada8 _ZN15CSwdlLogStringAC1Ev=0x08609ac0 _ZN15CSwdlLogStringAD1Ev=0x08609ae0 _ZN15CSwdlSocketCrcAC1Ei=0x086c4c4c _ZN15CSwdlSocketCrcAD1Ev=0x086c4c74 _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZZ12initSwdlOncePPcE5mutex=0x09d0adb0 __tcf_0=0x08c78558 atexit=0x0804bfac */
 #pragma interface
+
+#include "CHBMutex.h"
 
 struct CSwdlLogStringA {
     CSwdlLogStringA();
@@ -93,28 +95,17 @@ void CSwdlCheckedSocket::send() {
 }
 
 extern int d_09a583c0 __asm__("d_09a583c0");
-extern unsigned char d_09d0ada8 __asm__("d_09d0ada8");
-extern char d_09d0adb0[] __asm__("d_09d0adb0");
-void hbMutexInit(void *m) __asm__("FUN_08081b74");
-int atexit(void (*fn)()) __asm__("FUN_0804bfac");
-void destroySwdlMutex() __asm__("FUN_08c78558");
-void hbMutexLock(void *m) __asm__("FUN_0806b8b0");
-void hbMutexUnlock(void *m) __asm__("FUN_0806b908");
 void swdlInitEnv(char *s) __asm__("FUN_0804bb4c");
 
 void initSwdlOnce(char **p) __asm__("FUN_08c78574");
 void initSwdlOnce(char **p) {
     if (!d_09a583c0) {
-        if (!d_09d0ada8) {
-            hbMutexInit(d_09d0adb0);
-            d_09d0ada8 = 1;
-            atexit(destroySwdlMutex);
-        }
-        hbMutexLock(d_09d0adb0);
+        static CHBMutex mutex;
+        mutex.lock();
         if (!d_09a583c0) {
             swdlInitEnv(*p + 17);
             d_09a583c0 = 1;
         }
-        hbMutexUnlock(d_09d0adb0);
+        mutex.unlock();
     }
 }

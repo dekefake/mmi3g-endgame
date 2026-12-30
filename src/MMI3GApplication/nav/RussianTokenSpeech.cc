@@ -214,3 +214,10 @@ void appendAfterDistance(CRussianSpeech *speech, CRussianText *text, int isPause
     }
     destroyNumber(&number);
 }
+
+void appendTurn(CRussianSpeech *speech, CRussianText *text) __asm__("FUN_082cd620");
+
+void appendTurn(CRussianSpeech *speech, CRussianText *text)
+{
+    appendDirection(speech, text);
+}

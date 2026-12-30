@@ -2,7 +2,7 @@
 #define CSPHNAVSISCTRL_H
 
 #pragma interface
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
 #include "CSPHNavPresCtrl.h"
 
 class CSisStatus {

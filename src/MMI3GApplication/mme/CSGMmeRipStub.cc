@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGMmeRipMessagenwEj=0x0807e738 _ZN16CSGMmeRipMessageC1ERK10CHBProcessij=0x0845d418 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmeRipAttribute0 {
     char m_0[52];
@@ -63,12 +63,15 @@ private:
     char m_unused[4];
 };
 
-class CSGMmeRipStub : public CHBStub {
+class CSGMmeRipStub : public CHBStubBase {
 public:
+    CSGMmeRipStub();
     void sendError(unsigned id) __asm__("FUN_0845b1f4");
     void response1(const int &value0, const int &value1, const CMmeRipResponse1Value2 &value2)
         __asm__("FUN_0845b3fc");
     void response0(const int &value0, const CMmeRipResponse0Value1 &value1) __asm__("FUN_0845b4bc");
+    void setAttribute4(const int &value) __asm__("FUN_0845b7f0");
+    void setAttribute3(const int &value) __asm__("FUN_0845b82c");
     void notifyAttribute(unsigned id) __asm__("FUN_0845b56c");
 
     const CMmeRipAttribute0 &attribute0() const { return m_attribute0; }
@@ -224,4 +227,20 @@ void CSGMmeRipStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGMmeRipStub::setAttribute4(const int &value)
+{
+    if (m_attributeState[4] == 2 && m_attribute4 == value)
+        return;
+    m_attribute4 = value;
+    notifyAttribute(0xc0000004);
+}
+
+void CSGMmeRipStub::setAttribute3(const int &value)
+{
+    if (m_attributeState[3] == 2 && m_attribute3 == value)
+        return;
+    m_attribute3 = value;
+    notifyAttribute(0xc0000003);
 }

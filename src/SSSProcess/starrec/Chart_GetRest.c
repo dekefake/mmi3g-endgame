@@ -3,7 +3,7 @@
 
 int Chart_GetRest(struct Chart *chart, int from, int to, int score)
 {
-    int n = chart->u.score.size;
+    int n = chart->length;
 
-    return chart->u.score.total - (chart->u.score.left[(n - from) * (n - from - 1) / 2 + (n - to)] - score);
+    return chart->total - (chart->left[(n - from) * (n - from - 1) / 2 + (n - to)] - score);
 }

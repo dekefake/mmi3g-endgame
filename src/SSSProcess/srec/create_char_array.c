@@ -3,7 +3,6 @@
 
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 int StarRec_PAL_strlen(const char *text);
-int create_char_array(char *text, int count, char ***array) __asm__("FUN_080bf600");
 
 int create_char_array(char *text, int count, char ***array)
 {

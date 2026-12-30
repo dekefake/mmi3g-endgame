@@ -22,8 +22,16 @@ struct SRouteElementState {
     unsigned int m_15 : 17;
 };
 
+struct SRouteElementId {
+    unsigned int m_direction : 1;
+    unsigned int m_way : 31;
+};
+
 struct SRouteElement {
-    unsigned int m_id;
+    union {
+        unsigned int m_id;
+        SRouteElementId m_idBits;
+    };
     int m_distance;
     union {
         unsigned int m_attributes;
@@ -121,6 +129,17 @@ public:
     int isSkipped(int index) __asm__("FUN_08298d18");
     int next(int index, int limit) __asm__("FUN_08298d5c");
     int all(ElementTest test, int first, int last) __asm__("FUN_08298da4");
+    int hasSigns(int index) __asm__("FUN_082982cc");
+    int isTurnOff(int index) __asm__("FUN_0829853c");
+    int isPassable(int index) __asm__("FUN_082985bc");
+    int isLastAt(int index) __asm__("FUN_082986dc");
+    int isElementKnown(int index) __asm__("FUN_082987c8");
+    int roadClass(int index) __asm__("FUN_08298804");
+    int wayKind(int index) __asm__("FUN_08298840");
+    int distanceAt(int index) __asm__("FUN_0829899c");
+    int readTwid(int index, int *twid, signed char *direction) __asm__("FUN_08298a90");
+    int elementDirection(int index) __asm__("FUN_08298ae0");
+    int isLeftHand(int index) __asm__("FUN_08298cdc");
 
     int m_14004;
     int m_first;

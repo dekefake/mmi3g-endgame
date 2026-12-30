@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "player.h"
 
-int playerAbortWaitCb(struct PromptInst *inst) __asm__("FUN_08061bfc");
+int playerFinished_CB(struct PromptInst *inst) __asm__("FUN_08061bfc");
 int playerAmxBufferCb(void *data) __asm__("FUN_08065170");
 
 int playerGetAmxBuffer2Play(void **io, struct PlayDec *dec, unsigned int kind)
@@ -37,7 +37,7 @@ int playerGetAmxBuffer2Play(void **io, struct PlayDec *dec, unsigned int kind)
                 break;
             case 4:
             case 5:
-                data->cb = playerAbortWaitCb;
+                data->cb = playerFinished_CB;
                 data->inst = dec->inst;
                 data->aoWindowSema = dec->aoWindowSema;
                 data->f12 = 0;

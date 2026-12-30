@@ -1,154 +1,53 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x08e26efc _GLOBAL__I_moduleVersion=0x08e26ee0 _Z41__static_initialization_and_destruction_0ii=0x08e26ad4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 getLI_ValueListGetStatusTrace=0x09d109ac moduleVersion=0x09d10aa8 requestLI_LocationDescriptionTransformTrace=0x09d10a90 requestLI_SelectionCriteriaTrace=0x09d10a9c requestLI_TryBestMatchPlusTrace=0x09d10a48 requestLI_TryBestMatchTrace=0x09d10a54 requestLI_ValueCountGetTrace=0x09d10a84 requestLI_ValueDetailGetTrace=0x09d10a60 requestLI_ValueListGetTrace=0x09d10a78 requestLI_ValueSpellGetTrace=0x09d10a6c requestSDS_GetListInfoTrace=0x09d10a30 requestSDS_PrepareListTrace=0x09d10a3c requestSDS_TranslateListTrace=0x09d10a24 responseLI_LocationDescriptionTransformTrace=0x09d10a00 responseLI_SelectionCriteriaDescriptionTrace=0x09d10a18 responseLI_SelectionCriteriaTrace=0x09d10a0c responseLI_TryBestMatchPlusTrace=0x09d109b8 responseLI_TryBestMatchTrace=0x09d109c4 responseLI_ValueCountGetTrace=0x09d109f4 responseLI_ValueDetailGetTrace=0x09d109d0 responseLI_ValueListGetTrace=0x09d109e8 responseLI_ValueSpellGetTrace=0x09d109dc responseSDS_GetListInfoTrace=0x09d109a0 responseSDS_TranslateListTrace=0x09d10994 */
+#include "CHBTraceInfo.h"
 
+extern const char requestLI_SelectionCriteriaTraceName[] __asm__("s_09864950");
+extern const char requestLI_LocationDescriptionTransformTraceName[] __asm__("s_098649a0");
+extern const char requestLI_ValueCountGetTraceName[] __asm__("s_098649fc");
+extern const char requestLI_ValueListGetTraceName[] __asm__("s_09864a48");
+extern const char requestLI_ValueSpellGetTraceName[] __asm__("s_09864a94");
+extern const char requestLI_ValueDetailGetTraceName[] __asm__("s_09864ae0");
+extern const char requestLI_TryBestMatchTraceName[] __asm__("s_09864b2c");
+extern const char requestLI_TryBestMatchPlusTraceName[] __asm__("s_09864b78");
+extern const char requestSDS_PrepareListTraceName[] __asm__("s_09864bc8");
+extern const char requestSDS_GetListInfoTraceName[] __asm__("s_09864c14");
+extern const char requestSDS_TranslateListTraceName[] __asm__("s_09864c60");
+extern const char responseLI_SelectionCriteriaDescriptionTraceName[] __asm__("s_09864cac");
+extern const char responseLI_SelectionCriteriaTraceName[] __asm__("s_09864d08");
+extern const char responseLI_LocationDescriptionTransformTraceName[] __asm__("s_09864d58");
+extern const char responseLI_ValueCountGetTraceName[] __asm__("s_09864db4");
+extern const char responseLI_ValueListGetTraceName[] __asm__("s_09864e00");
+extern const char responseLI_ValueSpellGetTraceName[] __asm__("s_09864e4c");
+extern const char responseLI_ValueDetailGetTraceName[] __asm__("s_09864e98");
+extern const char responseLI_TryBestMatchTraceName[] __asm__("s_09864ee4");
+extern const char responseLI_TryBestMatchPlusTraceName[] __asm__("s_09864f30");
+extern const char getLI_ValueListGetStatusTraceName[] __asm__("s_09864f80");
+extern const char responseSDS_GetListInfoTraceName[] __asm__("s_09864fcc");
+extern const char responseSDS_TranslateListTraceName[] __asm__("s_09865018");
 const char *implVersion() __asm__("FUN_08e26f18");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
-extern const char *moduleVersion __asm__("d_09d10aa8");
-extern const CHBTraceInfo traceRequestLISelectionCriteria __asm__("d_09d10a9c");
-extern const char textRequestLISelectionCriteria[] __asm__("s_09864950");
-extern const CHBTraceInfo traceRequestLILocationDescriptionTransform __asm__("d_09d10a90");
-extern const char textRequestLILocationDescriptionTransform[] __asm__("s_098649a0");
-extern const CHBTraceInfo traceRequestLIValueCountGet __asm__("d_09d10a84");
-extern const char textRequestLIValueCountGet[] __asm__("s_098649fc");
-extern const CHBTraceInfo traceRequestLIValueListGet __asm__("d_09d10a78");
-extern const char textRequestLIValueListGet[] __asm__("s_09864a48");
-extern const CHBTraceInfo traceRequestLIValueSpellGet __asm__("d_09d10a6c");
-extern const char textRequestLIValueSpellGet[] __asm__("s_09864a94");
-extern const CHBTraceInfo traceRequestLIValueDetailGet __asm__("d_09d10a60");
-extern const char textRequestLIValueDetailGet[] __asm__("s_09864ae0");
-extern const CHBTraceInfo traceRequestLITryBestMatch __asm__("d_09d10a54");
-extern const char textRequestLITryBestMatch[] __asm__("s_09864b2c");
-extern const CHBTraceInfo traceRequestLITryBestMatchPlus __asm__("d_09d10a48");
-extern const char textRequestLITryBestMatchPlus[] __asm__("s_09864b78");
-extern const CHBTraceInfo traceRequestSDSPrepareList __asm__("d_09d10a3c");
-extern const char textRequestSDSPrepareList[] __asm__("s_09864bc8");
-extern const CHBTraceInfo traceRequestSDSGetListInfo __asm__("d_09d10a30");
-extern const char textRequestSDSGetListInfo[] __asm__("s_09864c14");
-extern const CHBTraceInfo traceRequestSDSTranslateList __asm__("d_09d10a24");
-extern const char textRequestSDSTranslateList[] __asm__("s_09864c60");
-extern const CHBTraceInfo traceResponseLISelectionCriteriaDescription __asm__("d_09d10a18");
-extern const char textResponseLISelectionCriteriaDescription[] __asm__("s_09864cac");
-extern const CHBTraceInfo traceResponseLISelectionCriteria __asm__("d_09d10a0c");
-extern const char textResponseLISelectionCriteria[] __asm__("s_09864d08");
-extern const CHBTraceInfo traceResponseLILocationDescriptionTransform __asm__("d_09d10a00");
-extern const char textResponseLILocationDescriptionTransform[] __asm__("s_09864d58");
-extern const CHBTraceInfo traceResponseLIValueCountGet __asm__("d_09d109f4");
-extern const char textResponseLIValueCountGet[] __asm__("s_09864db4");
-extern const CHBTraceInfo traceResponseLIValueListGet __asm__("d_09d109e8");
-extern const char textResponseLIValueListGet[] __asm__("s_09864e00");
-extern const CHBTraceInfo traceResponseLIValueSpellGet __asm__("d_09d109dc");
-extern const char textResponseLIValueSpellGet[] __asm__("s_09864e4c");
-extern const CHBTraceInfo traceResponseLIValueDetailGet __asm__("d_09d109d0");
-extern const char textResponseLIValueDetailGet[] __asm__("s_09864e98");
-extern const CHBTraceInfo traceResponseLITryBestMatch __asm__("d_09d109c4");
-extern const char textResponseLITryBestMatch[] __asm__("s_09864ee4");
-extern const CHBTraceInfo traceResponseLITryBestMatchPlus __asm__("d_09d109b8");
-extern const char textResponseLITryBestMatchPlus[] __asm__("s_09864f30");
-extern const CHBTraceInfo traceGetLIValueListGetStatus __asm__("d_09d109ac");
-extern const char textGetLIValueListGetStatus[] __asm__("s_09864f80");
-extern const CHBTraceInfo traceResponseSDSGetListInfo __asm__("d_09d109a0");
-extern const char textResponseSDSGetListInfo[] __asm__("s_09864fcc");
-extern const CHBTraceInfo traceResponseSDSTranslateList __asm__("d_09d10994");
-extern const char textResponseSDSTranslateList[] __asm__("s_09865018");
-
-void staticInitNavExDeviceLocationInput(int initialize, int priority) __asm__("FUN_08e26ad4");
-
-void staticInitNavExDeviceLocationInput(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLISelectionCriteria, textRequestLISelectionCriteria);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLILocationDescriptionTransform, textRequestLILocationDescriptionTransform);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLIValueCountGet, textRequestLIValueCountGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLIValueListGet, textRequestLIValueListGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLIValueSpellGet, textRequestLIValueSpellGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLIValueDetailGet, textRequestLIValueDetailGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLITryBestMatch, textRequestLITryBestMatch);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestLITryBestMatchPlus, textRequestLITryBestMatchPlus);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestSDSPrepareList, textRequestSDSPrepareList);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestSDSGetListInfo, textRequestSDSGetListInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestSDSTranslateList, textRequestSDSTranslateList);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLISelectionCriteriaDescription, textResponseLISelectionCriteriaDescription);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLISelectionCriteria, textResponseLISelectionCriteria);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLILocationDescriptionTransform, textResponseLILocationDescriptionTransform);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLIValueCountGet, textResponseLIValueCountGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLIValueListGet, textResponseLIValueListGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLIValueSpellGet, textResponseLIValueSpellGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLIValueDetailGet, textResponseLIValueDetailGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLITryBestMatch, textResponseLITryBestMatch);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseLITryBestMatchPlus, textResponseLITryBestMatchPlus);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetLIValueListGetStatus, textGetLIValueListGetStatus);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseSDSGetListInfo, textResponseSDSGetListInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceResponseSDSTranslateList, textResponseSDSTranslateList);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseSDSTranslateList);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseSDSGetListInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetLIValueListGetStatus);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLITryBestMatchPlus);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLITryBestMatch);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLIValueDetailGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLIValueSpellGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLIValueListGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLIValueCountGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLILocationDescriptionTransform);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLISelectionCriteria);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceResponseLISelectionCriteriaDescription);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestSDSTranslateList);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestSDSGetListInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestSDSPrepareList);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLITryBestMatchPlus);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLITryBestMatch);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLIValueDetailGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLIValueSpellGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLIValueListGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLIValueCountGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLILocationDescriptionTransform);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestLISelectionCriteria);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo requestLI_SelectionCriteriaTrace(requestLI_SelectionCriteriaTraceName);
+CHBTraceInfo requestLI_LocationDescriptionTransformTrace(requestLI_LocationDescriptionTransformTraceName);
+CHBTraceInfo requestLI_ValueCountGetTrace(requestLI_ValueCountGetTraceName);
+CHBTraceInfo requestLI_ValueListGetTrace(requestLI_ValueListGetTraceName);
+CHBTraceInfo requestLI_ValueSpellGetTrace(requestLI_ValueSpellGetTraceName);
+CHBTraceInfo requestLI_ValueDetailGetTrace(requestLI_ValueDetailGetTraceName);
+CHBTraceInfo requestLI_TryBestMatchTrace(requestLI_TryBestMatchTraceName);
+CHBTraceInfo requestLI_TryBestMatchPlusTrace(requestLI_TryBestMatchPlusTraceName);
+CHBTraceInfo requestSDS_PrepareListTrace(requestSDS_PrepareListTraceName);
+CHBTraceInfo requestSDS_GetListInfoTrace(requestSDS_GetListInfoTraceName);
+CHBTraceInfo requestSDS_TranslateListTrace(requestSDS_TranslateListTraceName);
+CHBTraceInfo responseLI_SelectionCriteriaDescriptionTrace(responseLI_SelectionCriteriaDescriptionTraceName);
+CHBTraceInfo responseLI_SelectionCriteriaTrace(responseLI_SelectionCriteriaTraceName);
+CHBTraceInfo responseLI_LocationDescriptionTransformTrace(responseLI_LocationDescriptionTransformTraceName);
+CHBTraceInfo responseLI_ValueCountGetTrace(responseLI_ValueCountGetTraceName);
+CHBTraceInfo responseLI_ValueListGetTrace(responseLI_ValueListGetTraceName);
+CHBTraceInfo responseLI_ValueSpellGetTrace(responseLI_ValueSpellGetTraceName);
+CHBTraceInfo responseLI_ValueDetailGetTrace(responseLI_ValueDetailGetTraceName);
+CHBTraceInfo responseLI_TryBestMatchTrace(responseLI_TryBestMatchTraceName);
+CHBTraceInfo responseLI_TryBestMatchPlusTrace(responseLI_TryBestMatchPlusTraceName);
+CHBTraceInfo getLI_ValueListGetStatusTrace(getLI_ValueListGetStatusTraceName);
+CHBTraceInfo responseSDS_GetListInfoTrace(responseSDS_GetListInfoTraceName);
+CHBTraceInfo responseSDS_TranslateListTrace(responseSDS_TranslateListTraceName);

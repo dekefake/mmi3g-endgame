@@ -55,10 +55,10 @@ void CGMapSymbolicJVStyleDB::updateCache()
     loadStyles(this);
     m_key.set(s_type, 4);
     m_borderWidth = 0.0f;
-    register int zero __asm__("r8") = 0;
+    int zero = 0;
+    m_viewports = (const CGMapJVViewport *)zero;
     m_178 = zero;
     m_ec = ((int)this & 2) >> 2;
-    m_viewports = (const CGMapJVViewport *)zero;
     m_transformations = (const int *)zero;
     m_typedTransformations = (const int *)zero;
     m_ranges = (const CGMapJVConfigurationRange *)zero;

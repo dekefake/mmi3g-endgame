@@ -1,6 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSGTmcDevCtrlStubC1Ev=0x0810d814 _ZTV17CSGTmcDevCtrlStub=0x093e8cc8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CTmcMessageStateListC1Ev=0x080d5024 _ZN13CTmcEventListC1Ev=0x080e3b00 _ZN17CSPSwdlConfigStubC1Ev=0x086beac4 _ZTV17CSPSwdlConfigStub=0x095c687c _ZN19CSwdlDomainVersionsC1Ev=0x08607c94 _ZN18CSPHNavigationStubC1Ev=0x0870c8e0 _ZTV18CSPHNavigationStub=0x095d78a4 _ZN16CNavLaneInfoListC1Ev=0x08574af8 _ZN18CRouteListElementsC1Ev=0x08570018 _ZN16CNavManeuverPoisC1Ev=0x08574630 _ZN23CNavManeuverElementListC1Ev=0x0856ffe0 _ZN14CNaviContainerC1Ev=0x085cfef0 _ZN15CNavVersionInfoC1Ev=0x08709140 _ZN11CHBByteListC1Ev=0x08085636 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CCalculatedCostsListC1Ev=0x0856a2c4 _ZN16CRouteCostChangeC1Ev=0x08573ff4 _ZN26CHmiTrailMemoryUtilizationC1Ev=0x085cc370 _ZN9CTurnListC1Ev=0x08574124 _ZN18CNavSegmentKeyListC1Ev=0x0856a288 _ZN13CNavTitleListC1Ev=0x0814d510 _ZN20CNavRouteDescriptionC1Ev=0x08569e24 _ZN20CNavRouteOptionFlagsC1Ev=0x085cee00 _ZN14CHBIntegerListC1Ev=0x08099b5c _ZN17CHmiTraceInfoListC1Ev=0x08591b28 _ZN17CHmiRouteInfoListC1Ev=0x08590718 _ZN21CSPHSwdlSelectionStubC1Ev=0x087299b0 _ZTV21CSPHSwdlSelectionStub=0x095d9424 _ZN20CSwdlVersionInfoListC1Ev=0x0860a714 _ZN14CSwdlSelectionC1Ev=0x08728158 _ZN16CSGBluetoothStubC1Ev=0x08fb08d0 _ZTV16CSGBluetoothStub=0x09951cf4 _ZN13CBTLinkPolicyC1Ev=0x08fafdc4 _ZN16CBTDeviceAddressC1Ev=0x08f6e750 _ZN16CBTClassOfDeviceC1Ev=0x08f6ed60 _ZN13CBTProfileIdsC1Ev=0x08fafe5c _ZN16CBTDeviceRecordsC1Ev=0x08f832f8 _ZN16CBTPasskeyStatusC1Ev=0x08faff34 _ZN28CSPHAMFMTunerEngineeringStubC1Ev=0x0912da4c _ZTV28CSPHAMFMTunerEngineeringStub=0x099d2330 _ZN15CAmFmStationIdsC1Ev=0x0907505e _ZN15CAmFmBandStatusC1Ev=0x09074078 _ZN13CAmFmTestDataC1Ev=0x09074184 _ZN18CAmFmAntennaStatusC1Ev=0x09074384 _ZN18CAmFmStationStatusC1Ev=0x090744b4 _ZN20CAmFmReceptionStatusC1Ev=0x09074668 _ZN18CAmFmQualityStatusC1Ev=0x090748a4 _ZN14CAmFmRdsStatusC1Ev=0x09074b68 _ZN18CAmFmLinkingStatusC1Ev=0x09074cae _ZN17CAmFmTuningStatusC1Ev=0x09074ed8 _ZN17CAmFmRegionStatusC1Ev=0x09074d8c _ZN17CSPHBluetoothStubC1Ev=0x09134590 _ZTV17CSPHBluetoothStub=0x099d293c _ZN19CBTDiscoveredDeviceC1Ev=0x090755b8 _ZN17CBTPairingRequestC1Ev=0x09132eb8 _ZN25CBTIncomingServiceRequestC1Ev=0x09132ff4 _ZN18CBTServiceInfoListC1Ev=0x087f59cc _ZN19CBTPairedDeviceListC1Ev=0x087f5a18 _ZN19CBTConnectionStatusC1Ev=0x09132f74 _ZN16CBTServiceStatusC1Ev=0x09133074 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 extern const char s_tmcDevCtrl[] __asm__("s_093e8d14");
 extern const char s_swdlConfig[] __asm__("s_095c68d8");
@@ -9,15 +12,6 @@ extern const char s_swdlSelection[] __asm__("s_095d9560");
 extern const char s_bluetoothDevice[] __asm__("s_09951df8");
 extern const char s_tunerEngineering[] __asm__("s_099d23e0");
 extern const char s_bluetooth[] __asm__("s_099d2a20");
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *interface, int major);
-    virtual ~CHBStubBase();
-
-protected:
-    int m_4[26];
-};
 
 struct CTmcMessageStateList {
     CTmcMessageStateList();
@@ -84,11 +78,6 @@ struct CNavVersionInfo {
     int m_0[1];
 };
 
-struct CHBByteList {
-    CHBByteList();
-    int m_0[5];
-};
-
 struct CCalculatedCostsList {
     CCalculatedCostsList();
     int m_0[21];
@@ -112,11 +101,6 @@ struct CHmiTraceInfoList {
 struct CHmiRouteInfoList {
     CHmiRouteInfoList();
     int m_0[12];
-};
-
-struct CHBStringList {
-    CHBStringList();
-    int m_0[4];
 };
 
 struct CTurnList {
@@ -311,6 +295,7 @@ private:
     int m_812;
     CNavVersionInfo m_versionInfo;
     CHBByteList m_byteList;
+    int m_pad;
     CRouteListElements m_routeListElements3;
     CNavRouteDescription m_routeDescription2;
     int m_1012;

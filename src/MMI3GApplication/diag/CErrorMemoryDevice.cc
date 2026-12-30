@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN18CErrorMemoryObjectC2Ev=0x08075388 _ZN18CErrorMemoryObjectD2Ev=0x080753b4 _ZN16CErrorMemoryStubC2Ev=0x09029e94 _ZN16CErrorMemoryStubD2Ev=0x09029ec8 _ZN22CErrorMemoryClientStubC2Ev=0x0902ba20 _ZN22CErrorMemoryClientStubD2Ev=0x0902ba4c _ZN26CErrorMemoryFblockListenerC2Ev=0x080b44a4 _ZN26CErrorMemoryFblockListenerD2Ev=0x080b43a4 _ZN23CErrorMemoryApplicationC2Ev=0x08071044 _ZN23CErrorMemoryApplicationD2Ev=0x0807105c _ZN8CDtcListC1Ev=0x08073e7c _ZN8CDtcListD1Ev=0x0804d504 _ZN11CDtcClientsC1Ev=0x080642b0 _ZN11CDtcClientsD1Ev=0x0804d4b0 _ZN16CDtcRequestQueueC1Ev=0x089ba658 _ZN16CDtcRequestQueueD1Ev=0x089ba9b8 _ZN18CErrorMemoryDeviceC1Ev=0x089bbde8 _ZN18CErrorMemoryDeviceD1Ev=0x089bcad4 _ZN18CErrorMemoryDeviceD0Ev=0x089bc8cc _ZTV18CErrorMemoryDevice=0x0971a26c _ZThn260_N18CErrorMemoryDeviceD1Ev=0x089bca98 _ZThn244_N18CErrorMemoryDeviceD1Ev=0x089bcaa8 _ZThn136_N18CErrorMemoryDeviceD1Ev=0x089bcab8 _ZThn20_N18CErrorMemoryDeviceD1Ev=0x089bcac8 _ZThn260_N18CErrorMemoryDeviceD0Ev=0x089bc890 _ZThn244_N18CErrorMemoryDeviceD0Ev=0x089bc8a0 _ZThn136_N18CErrorMemoryDeviceD0Ev=0x089bc8b0 _ZThn20_N18CErrorMemoryDeviceD0Ev=0x089bc8c0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN18CErrorMemoryObjectC2Ev=0x08075388 _ZN18CErrorMemoryObjectD2Ev=0x080753b4 _ZN16CErrorMemoryStubC2Ev=0x09029e94 _ZN16CErrorMemoryStubD2Ev=0x09029ec8 _ZN22CErrorMemoryClientStubC2Ev=0x0902ba20 _ZN22CErrorMemoryClientStubD2Ev=0x0902ba4c _ZN26CErrorMemoryFblockListenerC2Ev=0x080b44a4 _ZN26CErrorMemoryFblockListenerD2Ev=0x080b43a4 _ZN23CErrorMemoryApplicationC2Ev=0x08071044 _ZN23CErrorMemoryApplicationD2Ev=0x0807105c _ZN8CDtcListC1Ev=0x08073e7c _ZN8CDtcListD1Ev=0x0804d504 _ZN11CDtcClientsC1Ev=0x080642b0 _ZN11CDtcClientsD1Ev=0x0804d4b0 _ZN16CDtcRequestQueueC1Ev=0x089ba658 _ZN16CDtcRequestQueueD1Ev=0x089ba9b8 _ZN18CErrorMemoryDeviceC1Ev=0x089bbde8 _ZN18CErrorMemoryDeviceD1Ev=0x089bcad4 _ZN18CErrorMemoryDeviceD0Ev=0x089bc8cc _ZTV18CErrorMemoryDevice=0x0971a26c _ZThn260_N18CErrorMemoryDeviceD1Ev=0x089bca98 _ZThn244_N18CErrorMemoryDeviceD1Ev=0x089bcaa8 _ZThn136_N18CErrorMemoryDeviceD1Ev=0x089bcab8 _ZThn20_N18CErrorMemoryDeviceD1Ev=0x089bcac8 _ZThn260_N18CErrorMemoryDeviceD0Ev=0x089bc890 _ZThn244_N18CErrorMemoryDeviceD0Ev=0x089bc8a0 _ZThn136_N18CErrorMemoryDeviceD0Ev=0x089bc8b0 _ZThn20_N18CErrorMemoryDeviceD0Ev=0x089bc8c0 */
 #include "CErrorMemoryDevice.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo constructorTrace __asm__("d_09d08ac4");
 
@@ -104,4 +106,10 @@ CErrorMemoryDevice::~CErrorMemoryDevice()
     m_fblock->errorMemory()->removeListener(this);
     m_fblock->dtcStatus()->removeListener(this);
     m_fblock->release(this);
+}
+
+CErrorMemoryDevice *createCErrorMemoryDevice() __asm__("FUN_0804def8");
+CErrorMemoryDevice *createCErrorMemoryDevice()
+{
+    return new CErrorMemoryDevice;
 }

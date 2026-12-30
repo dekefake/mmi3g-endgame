@@ -2,20 +2,11 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-class CHBMessageStream {
-public:
-    const unsigned char *data() const __asm__("FUN_0807d964");
-    unsigned size() const { return m_size; }
-
-private:
-    int m_0[4];
-    unsigned m_size;
-};
+#include "CHBMemoryStream.h"
 
 class CNavStreamConverter {
 public:
-    void toHexString(const CHBMessageStream &stream, CHBString &text) __asm__("FUN_085ce958");
+    void toHexString(const CHBMemoryStream &stream, CHBString &text) __asm__("FUN_085ce958");
 };
 
 extern const CHBTraceInfo traceToHexString __asm__("d_09ce172c");
@@ -23,7 +14,7 @@ extern const char sHexDigits[] __asm__("s_0958b260");
 extern const char sEmpty[] __asm__("s_0958b270");
 extern const char sConverted[] __asm__("s_0958b274");
 
-void CNavStreamConverter::toHexString(const CHBMessageStream &stream, CHBString &text)
+void CNavStreamConverter::toHexString(const CHBMemoryStream &stream, CHBString &text)
 {
     CHBTrace trace(&traceToHexString);
     const unsigned char *data = stream.data();

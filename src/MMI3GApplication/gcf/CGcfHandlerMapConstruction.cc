@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV11CGcfMessage=0x09931fb8 _ZN11CGcfMessageC1Ev=0x08f710f0 _ZN9CHBStringD2Ev=0x08077774 _ZN15CGcfHandlerPairD1Ev=0x08f71e74 _ZN11CGcfPendingC1ERKS_=0x08f71b98 _ZN15CGcfPendingPairC1ERKiRK11CGcfPending=0x08f71e8c _ZN18CGcfHandlerMapBaseD2Ev=0x08f71f44 _ZN14CGcfHandlerMapD1Ev=0x08f71f5c _ZN18CGcfPendingMapBaseD2Ev=0x08f7219c _ZN14CGcfPendingMapD1Ev=0x08f721b4 */
 
 #pragma interface
+
+#include "CHBString.h"
 
 class CGcfHandlerMapBase {
 public:
@@ -13,13 +15,6 @@ public:
 class CGcfHandlerMap : public CGcfHandlerMapBase {
 public:
     ~CGcfHandlerMap();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
 };
 
 class CGcfHandlerPair : public CHBString {

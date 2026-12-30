@@ -4,6 +4,8 @@
 #include "CHBTrace.h"
 #include "CSwdlDvdClient.h"
 
+void *operator new(unsigned size) throw();
+
 int scanText(const char *text, const char *format, ...) __asm__("FUN_0804b4d8");
 int initDrive(CSGDriveControlClientBase *client) __asm__("FUN_083cc2b0");
 void readDriveInfo(CSGDriveControlClientBase *client) __asm__("FUN_083cc424");
@@ -93,4 +95,10 @@ void CSwdlDvd::responseDriveInfo(const CSwdlDriveInfo &info)
         m_client->setVersion(swVersion, hwIndex);
     else
         trace.error(s_noClient);
+}
+
+CSwdlDvd *createCSwdlDvd() __asm__("FUN_0804f920");
+CSwdlDvd *createCSwdlDvd()
+{
+    return new CSwdlDvd;
 }

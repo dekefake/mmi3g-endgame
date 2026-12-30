@@ -69,17 +69,20 @@ int triangleKind(const SCrossingData *crossing, const SCrossingState *state, int
         for (unsigned int j = 0; j < names[i].count(); j++) {
             SNameText text;
             bool isShared = false;
+            bool isDone = false;
             for (short other = 0; other <= 2; other++) {
                 if (other != i) {
                     for (unsigned int k = 0; k < names[other].count(); k++) {
                         if (*names[i].at(j) == *names[other].at(k)) {
                             isShared = true;
-                            goto searched;
+                            isDone = true;
+                            break;
                         }
                     }
+                    if (isDone)
+                        break;
                 }
             }
-        searched:
             if (!isShared || readName(*names[i].at(j), &text) || streetNumber(text.m_number) <= 0) {
                 *names[i].at(j) = names[i].last();
                 names[i].removeLast();

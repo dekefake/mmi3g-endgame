@@ -348,8 +348,8 @@ public:
     virtual void sendError(const CHBMessageAddress &client, const unsigned &request, const int &code, const int &detail);
     virtual void v29();
     virtual void v30();
-    virtual void v31();
-    virtual void v32();
+    virtual void getListInfoResult(const CHBMessageAddress &client, const CNavStringList &texts);
+    virtual void translateListResult(const CHBMessageAddress &client, const CNavStringList &texts);
     virtual void v33();
     virtual void v34();
 

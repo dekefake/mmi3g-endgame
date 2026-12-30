@@ -3,16 +3,12 @@
 
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *key, int **value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
 struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *inst,
                                                            const char *domain) __asm__("FUN_080547d4");
 int prompterPlay_StartPrompterThread(struct PromptInst *inst, unsigned int id, const void *data, unsigned int len,
                                      struct GCFStruct *gcf) __asm__("FUN_08056e98");
-int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
 static inline int prompterSendPlayTTSDomain_PreparedResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
@@ -62,7 +58,7 @@ int prompterPlayTTSDomainPrepared(void *arg, struct GCFStruct *gcf)
             CDispatcher_SendError2Router(comp->cdispatcher,
                 "prompterPlayTTSDomainPrepared: Invalid parameter pGCFStruct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayTTSDomainPrepared: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
@@ -114,7 +110,7 @@ int prompterPlayTTSDomainPrepared(void *arg, struct GCFStruct *gcf)
                                 "prompterPlayTTSDomainPrepared: There is no prepared message for this handle");
                             inst->running = 0;
                             inst->runningDomain = 0;
-                        } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, "Mode",
+                        } else if (StarRec_DecoderMgr_SetParam(inst->decoderMgr, inst->ttsDecoder, "Mode",
                                                                "DecodePreProcData") != 0) {
                             CDispatcher_SendError2Router(comp->cdispatcher,
                                 "prompterPlayTTSDomainPrepared: StarRec_DecoderMgr_SetParam() failed");

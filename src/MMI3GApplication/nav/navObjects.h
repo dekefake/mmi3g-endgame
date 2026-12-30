@@ -7,10 +7,10 @@
 #include "../object/CGSegmentId.h"
 #include "../object/CHBSqlJobEvent.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CHRIObject.h"
 #include "../object/CMmiDataSupplierVect.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CNavCharacterSets.h"
 #include "../object/CNavDataBuffer.h"
 #include "../object/CNavDateTime.h"
@@ -821,7 +821,7 @@ public:
     int m_268[2];
     CHBString m_string5;
     int m_280[2];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
     CHBString m_string6;
     CHBString m_string7;
     int m_320;
@@ -1057,7 +1057,7 @@ public:
     int m_4[2];
     CHBString m_string;
     int m_16;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CNavTrailId : public CGSegmentId {

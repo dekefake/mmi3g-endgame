@@ -1,0 +1,47 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_setNav_UserInterfaceLanguageTrace=0x08e2a974 _GLOBAL__I_setNav_UserInterfaceLanguageTrace=0x08e2a958 _Z41__static_initialization_and_destruction_0ii=0x08e2a5b8 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 requestACLineTrace=0x09d10c08 requestNav_PreloadDatabaseTrace=0x09d10c20 responseACLineTrace=0x09d10b90 responseNav_AvailableCharacterSetsTrace=0x09d10bcc responseNav_AvailableMetricSystemsTrace=0x09d10bc0 responseNav_DatabaseAvailableLanguagesTrace=0x09d10be4 responseNav_DatabaseLanguageTrace=0x09d10bd8 responseNav_DateTimeTrace=0x09d10ba8 responseNav_DiskInfoTrace=0x09d10bb4 responseNav_UserInterfaceAvailableLanguagesTrace=0x09d10bfc responseNav_UserInterfaceLanguageTrace=0x09d10bf0 responseNav_VersionInfoTrace=0x09d10b9c sendGetNav_DiskInfoWithIdNavCDLabelTrace=0x09d10c68 sendGetNav_DiskInfoWithIdNavDBLabelTrace=0x09d10c5c sendGetNav_DiskInfoWithIdNavDBMapBoundCoordsTrace=0x09d10c44 sendGetNav_DiskInfoWithIdNavVersionDescriptionTrace=0x09d10c38 sendGetNav_DiskInfoWithIdOtherNavCDLabelTrace=0x09d10c50 setNav_DatabaseLanguageTrace=0x09d10c74 setNav_DateTimeTrace=0x09d10c2c setNav_UserInterfaceLanguageTrace=0x09d10c80 setNav_VersionInfoTrace=0x09d10c14 */
+#include "CHBTraceInfo.h"
+
+extern const char setNav_UserInterfaceLanguageTraceName[] __asm__("s_09866144");
+extern const char setNav_DatabaseLanguageTraceName[] __asm__("s_09866194");
+extern const char sendGetNav_DiskInfoWithIdNavCDLabelTraceName[] __asm__("s_098661e0");
+extern const char sendGetNav_DiskInfoWithIdNavDBLabelTraceName[] __asm__("s_09866238");
+extern const char sendGetNav_DiskInfoWithIdOtherNavCDLabelTraceName[] __asm__("s_09866290");
+extern const char sendGetNav_DiskInfoWithIdNavDBMapBoundCoordsTraceName[] __asm__("s_098662ec");
+extern const char sendGetNav_DiskInfoWithIdNavVersionDescriptionTraceName[] __asm__("s_0986634c");
+extern const char setNav_DateTimeTraceName[] __asm__("s_098663b0");
+extern const char requestNav_PreloadDatabaseTraceName[] __asm__("s_098663f4");
+extern const char setNav_VersionInfoTraceName[] __asm__("s_09866444");
+extern const char requestACLineTraceName[] __asm__("s_0986648c");
+extern const char responseNav_UserInterfaceAvailableLanguagesTraceName[] __asm__("s_098664cc");
+extern const char responseNav_UserInterfaceLanguageTraceName[] __asm__("s_0986652c");
+extern const char responseNav_DatabaseAvailableLanguagesTraceName[] __asm__("s_09866580");
+extern const char responseNav_DatabaseLanguageTraceName[] __asm__("s_098665dc");
+extern const char responseNav_AvailableCharacterSetsTraceName[] __asm__("s_0986662c");
+extern const char responseNav_AvailableMetricSystemsTraceName[] __asm__("s_09866684");
+extern const char responseNav_DiskInfoTraceName[] __asm__("s_098666dc");
+extern const char responseNav_DateTimeTraceName[] __asm__("s_09866724");
+extern const char responseNav_VersionInfoTraceName[] __asm__("s_0986676c");
+extern const char responseACLineTraceName[] __asm__("s_098667b8");
+
+CHBTraceInfo setNav_UserInterfaceLanguageTrace(setNav_UserInterfaceLanguageTraceName);
+CHBTraceInfo setNav_DatabaseLanguageTrace(setNav_DatabaseLanguageTraceName);
+CHBTraceInfo sendGetNav_DiskInfoWithIdNavCDLabelTrace(sendGetNav_DiskInfoWithIdNavCDLabelTraceName);
+CHBTraceInfo sendGetNav_DiskInfoWithIdNavDBLabelTrace(sendGetNav_DiskInfoWithIdNavDBLabelTraceName);
+CHBTraceInfo sendGetNav_DiskInfoWithIdOtherNavCDLabelTrace(sendGetNav_DiskInfoWithIdOtherNavCDLabelTraceName);
+CHBTraceInfo sendGetNav_DiskInfoWithIdNavDBMapBoundCoordsTrace(sendGetNav_DiskInfoWithIdNavDBMapBoundCoordsTraceName);
+CHBTraceInfo sendGetNav_DiskInfoWithIdNavVersionDescriptionTrace(sendGetNav_DiskInfoWithIdNavVersionDescriptionTraceName);
+CHBTraceInfo setNav_DateTimeTrace(setNav_DateTimeTraceName);
+CHBTraceInfo requestNav_PreloadDatabaseTrace(requestNav_PreloadDatabaseTraceName);
+CHBTraceInfo setNav_VersionInfoTrace(setNav_VersionInfoTraceName);
+CHBTraceInfo requestACLineTrace(requestACLineTraceName);
+CHBTraceInfo responseNav_UserInterfaceAvailableLanguagesTrace(responseNav_UserInterfaceAvailableLanguagesTraceName);
+CHBTraceInfo responseNav_UserInterfaceLanguageTrace(responseNav_UserInterfaceLanguageTraceName);
+CHBTraceInfo responseNav_DatabaseAvailableLanguagesTrace(responseNav_DatabaseAvailableLanguagesTraceName);
+CHBTraceInfo responseNav_DatabaseLanguageTrace(responseNav_DatabaseLanguageTraceName);
+CHBTraceInfo responseNav_AvailableCharacterSetsTrace(responseNav_AvailableCharacterSetsTraceName);
+CHBTraceInfo responseNav_AvailableMetricSystemsTrace(responseNav_AvailableMetricSystemsTraceName);
+CHBTraceInfo responseNav_DiskInfoTrace(responseNav_DiskInfoTraceName);
+CHBTraceInfo responseNav_DateTimeTrace(responseNav_DateTimeTraceName);
+CHBTraceInfo responseNav_VersionInfoTrace(responseNav_VersionInfoTraceName);
+CHBTraceInfo responseACLineTrace(responseACLineTraceName);

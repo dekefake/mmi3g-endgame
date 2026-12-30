@@ -547,6 +547,8 @@ struct SMapviewerItem109 {};
 
 struct SMapviewerItem110 {
     SMapviewerItem110();
+    int m_0;
+    int m_4;
 };
 
 struct CGTmcMessageKey {
@@ -683,10 +685,16 @@ struct SMapviewerItem140 {};
 
 struct SMapviewerItem141 {
     SMapviewerItem141();
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 struct SMapviewerItem142 {
     SMapviewerItem142();
+    int m_0;
+    int m_4;
 };
 
 struct SMapviewerItem143 {};
@@ -1194,3 +1202,18 @@ template CHBList<SMapviewerItem140>::~CHBList();
 template CHBList<SMapviewerItem141>::CHBList();
 template CHBList<SMapviewerItem142>::CHBList();
 template void CHBList<SMapviewerItem143>::swap(CHBList<SMapviewerItem143> &);
+
+SMapviewerItem142::SMapviewerItem142()
+    : m_0(0), m_4(0)
+{
+}
+
+SMapviewerItem110::SMapviewerItem110()
+    : m_0(0), m_4(0)
+{
+}
+
+SMapviewerItem141::SMapviewerItem141()
+    : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}

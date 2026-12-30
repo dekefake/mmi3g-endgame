@@ -1,12 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 class CSDTPDataPacket {
 public:
@@ -15,7 +9,7 @@ public:
 private:
     unsigned short m_channel;
     unsigned char m_kind;
-    CHBByteBuffer m_data;
+    CHBMemoryStream m_data;
 };
 
 CSDTPDataPacket &CSDTPDataPacket::operator=(const CSDTPDataPacket &other)

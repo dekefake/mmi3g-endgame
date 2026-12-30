@@ -1,4 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBStubBase.h"
+
 struct CHBDmsError {
     CHBDmsError &operator=(const CHBDmsError &other) __asm__("FUN_08330018");
 
@@ -7,14 +10,6 @@ struct CHBDmsError {
 };
 
 enum { ATTRIBUTE_STATUS = 0xc0000000 };
-
-struct CHBStubClient;
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-
-    int m_0[9];
-};
 
 struct CHBDmsStatusMessage {
     int m_0[14];

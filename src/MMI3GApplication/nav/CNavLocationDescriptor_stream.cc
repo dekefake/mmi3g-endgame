@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
 #include "CNavRISegmentInfoList.h"
 
 extern const char noPositionText[] __asm__("s_09869b5c");
@@ -114,7 +114,7 @@ bool CNavLocationDescriptor::write(CNavDataBuffer &buffer) const
     return isWritten;
 }
 
-bool CNavLocationDescriptor::readValue(const CMostPayload &payload, int type, int kind)
+bool CNavLocationDescriptor::readValue(const CHBMemoryStream &payload, int type, int kind)
 {
     bool isRead = true;
     CHBByteReader reader(payload);
@@ -200,7 +200,7 @@ bool CNavLocationDescriptor::readValue(const CMostPayload &payload, int type, in
     return isRead;
 }
 
-bool CNavLocationDescriptor::read(const CMostPayload &payload)
+bool CNavLocationDescriptor::read(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     CHBString text;

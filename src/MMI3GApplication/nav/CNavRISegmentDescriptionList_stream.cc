@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI24CNavRISegmentDescriptionEixEi=0x08e375bc _ZNK7CHBListI24CNavRISegmentDescriptionEixEi=0x08e374e4 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI24CNavRISegmentDescriptionEixEi=0x08e375bc _ZNK7CHBListI24CNavRISegmentDescriptionEixEi=0x08e374e4 */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavRISegmentDescription>;
@@ -35,7 +35,7 @@ CNavRISegmentDescription &CNavRISegmentDescriptionList::operator[](int index)
     return m_default;
 }
 
-bool CNavRISegmentDescriptionList::readFromStream(const CMostPayload &payload)
+bool CNavRISegmentDescriptionList::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     CHBTrace trace(&segmentListReadTrace);

@@ -4,7 +4,6 @@
 struct SPMMsg;
 struct SPMMsgString;
 
-int MsgQueue_ReceiveMsg(void *queue, struct SPMMsg **msg);
 int StarRec_PAL_SemaSignal(void *sema);
 void *internStarRec_PAL_calloc(unsigned count, unsigned size);
 int Spellm_SetParam(void *spellm, int param, int index, int value) __asm__("FUN_080d45d0");
@@ -12,24 +11,7 @@ int Spellm_GetParam(void *spellm, int param, int *value) __asm__("FUN_080d4cfc")
 int Spellm_MatchReset(void *spellm) __asm__("FUN_080d35fc");
 int Spellm_MatrixLanguageSupport(void *spellm, const char **list, int count, const char ***languages, int *supported)
     __asm__("FUN_080d4024");
-int SPMMsg_GetType(struct SPMMsg *msg) __asm__("FUN_080817a4");
-int SPMMsgGetGCFParam(const char *name, struct SPMMsg *msg, struct GCFStruct **gcf) __asm__("FUN_08081698");
-int SPMMsgGetIntParam(const char *name, struct SPMMsg *msg, int *value) __asm__("FUN_08081724");
-int SPMMsgGetStringListParam(const char *name, struct SPMMsg *msg, struct SPMMsgString **strings)
-    __asm__("FUN_080814b8");
-int SPMMsgString_GetValue(struct SPMMsgString *string, const char **value) __asm__("FUN_0808187c");
-int SPMMsgString_Next(struct SPMMsgString **string) __asm__("FUN_080818a0");
-int SPMMsg_Free(struct SPMMsg **msg) __asm__("FUN_080811d4");
-int SPMConvert_SetAbortFlag(struct SPMConverter *conv, int flag) __asm__("FUN_080758a8");
-int SPMConvert_ResetAbort(struct SPMConverter *conv) __asm__("FUN_08075bd0");
-int SPMConvert_GetStatus(struct SPMConverter *conv) __asm__("FUN_080758c0");
-int SPMConvert_ClearResponse(struct GCFStruct *resp) __asm__("FUN_08078048");
-int SPMConvert_AppendError(struct GCFStruct *gcf, unsigned status) __asm__("FUN_0807806c");
-int SPMConvert_AppendLanguages(struct GCFStruct *gcf, unsigned status, int count, const char **languages)
-    __asm__("FUN_08078158");
-int SPMConvert_SendResponse(struct SPMConverter *conv, struct GCFStruct *resp) __asm__("FUN_08078314");
-int SPMConvert_ConvertList(struct SPMConverter *conv, struct SPMMsg *msg) __asm__("FUN_08076b94");
-int SPMConvertThread(void *arg) __asm__("FUN_08078398");
+int SPMConvertClearRespGCFStruct(struct GCFStruct *resp) __asm__("FUN_08078048");
 
 static inline int spmConvert_reset(struct SPMConverter *conv, struct SPMMsg *msg)
 {
@@ -59,9 +41,9 @@ static inline int spmConvert_reset(struct SPMConverter *conv, struct SPMMsg *msg
     } else if ((err = Spellm_SetParam(conv->spellm, 21, 0, 0)) != 0) {
         conv->p2p = 0;
     } else {
-        if ((err = Spellm_SetParam(conv->spellm, 7, (int)conv->scl, 0)) != 0) {
+        if ((err = Spellm_SetParam(conv->spellm, 7, (int)conv->confMatrix, 0)) != 0) {
             ret = 0;
-        } else if (conv->scl != 0) {
+        } else if (conv->confMatrix != 0) {
             if ((err = Spellm_SetParam(conv->spellm, 22, 0, matrixNo)) != 0)
                 ret = 0;
         }
@@ -98,7 +80,7 @@ static inline int spmConvert_getLanguages(struct SPMConverter *conv, struct SPMM
         conv->state = 4;
         conv->error = 6;
         ret = 0;
-    } else if (conv->scl == 0) {
+    } else if (conv->confMatrix == 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "spmConvert_getLanguages(): no matrix set.");
         conv->state = 4;
         conv->error = 6;
@@ -154,11 +136,11 @@ static inline int spmConvert_getLanguages(struct SPMConverter *conv, struct SPMM
             ret = 0;
         }
     }
-    if (resp != 0 && conv != 0 && SPMConvert_AppendLanguages(resp, conv->error, supported, languages) != 1) {
+    if (resp != 0 && conv != 0 && SPMConvertAppendLanguages(resp, conv->error, supported, languages) != 1) {
         conv->state = 4;
         conv->error = 6;
-        SPMConvert_ClearResponse(resp);
-        if (SPMConvert_AppendLanguages(resp, conv->error, 0, 0) != 1)
+        SPMConvertClearRespGCFStruct(resp);
+        if (SPMConvertAppendLanguages(resp, conv->error, 0, 0) != 1)
             CDispatcher_SendError2Router(conv->cdispatcher, "spmConvert_getLanguages(): failed to create an error response.");
     }
     if (list != 0)
@@ -188,24 +170,24 @@ int SPMConvertThread(void *arg)
                 conv->state = 2;
                 conv->error = ok = 1;
                 ok = 0;
-                SPMConvert_SetAbortFlag(conv, 0);
-                SPMConvert_ResetAbort(conv);
-                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1 && SPMConvert_AppendError(resp, 1) == 1)
-                    ok = SPMConvert_SendResponse(conv, resp) == 1;
+                SPMConvertSetAbortFlag(conv, 0);
+                SPMConvertResetAbort(conv);
+                if (SPMMsgGetGCFStructParam("result_GCFStruct", msg, &resp) == 1 && SPMConvertSetSimpleRespGCFStruct(resp, 1) == 1)
+                    ok = ConvertSendResponse(conv, resp) == 1;
                 if (StarRec_PAL_SemaSignal(conv->doneSema) != 0)
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): StarRec_PAL_SemaSignal() failed");
-                else if (ok == 1 && SPMConvert_ConvertList(conv, msg) != 1 && Spellm_MatchReset(conv->spellm) != 0)
+                else if (ok == 1 && ConverterConvert(conv, msg) != 1 && Spellm_MatchReset(conv->spellm) != 0)
                     CDispatcher_SendError2Router(conv->cdispatcher, "ERROR: SPMConvertThread(): Spellm_MatchReset() failed.");
                 break;
             case 4:
                 resp = 0;
                 ret = 0;
-                state = SPMConvert_GetStatus(conv);
-                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) == 1) {
+                state = SPMConvertGetState(conv);
+                if (SPMMsgGetGCFStructParam("result_GCFStruct", msg, &resp) == 1) {
                     if (state == 3) {
-                        ret = SPMConvert_AppendError(resp, 3);
+                        ret = SPMConvertSetSimpleRespGCFStruct(resp, 3);
                     } else if (state != 4) {
-                        ret = SPMConvert_AppendError(resp, 1);
+                        ret = SPMConvertSetSimpleRespGCFStruct(resp, 1);
                         if (ret != 1) {
                             conv->state = 4;
                             conv->error = 6;
@@ -214,13 +196,13 @@ int SPMConvertThread(void *arg)
                             conv->error = 1;
                         }
                     } else {
-                        ret = SPMConvert_AppendError(resp, conv->error);
+                        ret = SPMConvertSetSimpleRespGCFStruct(resp, conv->error);
                     }
                 }
-                SPMConvert_SetAbortFlag(conv, 0);
-                SPMConvert_ResetAbort(conv);
+                SPMConvertSetAbortFlag(conv, 0);
+                SPMConvertResetAbort(conv);
                 if (ret == 1) {
-                    if (SPMConvert_SendResponse(conv, resp) != 1)
+                    if (ConvertSendResponse(conv, resp) != 1)
                         CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): ConvertSendResponse() failed");
                 } else {
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): SPMConvertSetSimpleRespGCFStruct() failed");
@@ -228,14 +210,14 @@ int SPMConvertThread(void *arg)
                 break;
             case 7:
                 resp = 0;
-                state = SPMConvert_GetStatus(conv);
-                SPMMsgGetGCFParam("result_GCFStruct", msg, &resp);
+                state = SPMConvertGetState(conv);
+                SPMMsgGetGCFStructParam("result_GCFStruct", msg, &resp);
                 if (state == 3) {
-                    ret = SPMConvert_AppendError(resp, 3);
+                    ret = SPMConvertSetSimpleRespGCFStruct(resp, 3);
                 } else if (state == 4) {
-                    ret = SPMConvert_AppendError(resp, conv->error);
+                    ret = SPMConvertSetSimpleRespGCFStruct(resp, conv->error);
                 } else {
-                    ret = SPMConvert_AppendError(resp, 1);
+                    ret = SPMConvertSetSimpleRespGCFStruct(resp, 1);
                     if (ret != 1) {
                         conv->state = 4;
                         conv->error = 6;
@@ -244,10 +226,10 @@ int SPMConvertThread(void *arg)
                         conv->error = 1;
                     }
                 }
-                SPMConvert_SetAbortFlag(conv, 0);
-                SPMConvert_ResetAbort(conv);
+                SPMConvertSetAbortFlag(conv, 0);
+                SPMConvertResetAbort(conv);
                 if (ret == 1) {
-                    if (SPMConvert_SendResponse(conv, resp) != 1)
+                    if (ConvertSendResponse(conv, resp) != 1)
                         CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): ConvertSendResponse() failed");
                 } else {
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): SPMConvertSetSimpleRespGCFStruct() failed");
@@ -258,7 +240,7 @@ int SPMConvertThread(void *arg)
             case 2:
                 conv->error = 1;
                 conv->state = 0;
-                SPMConvert_ResetAbort(conv);
+                SPMConvertResetAbort(conv);
                 if (spmConvert_reset(conv, msg) != 1) {
                     conv->state = 0;
                     conv->error = 6;
@@ -272,19 +254,19 @@ int SPMConvertThread(void *arg)
                 if (Spellm_SetParam(conv->spellm, 21, 0, 0) != 0)
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): reset Spellm_SetParam(P2P) failed.");
                 conv->p2p = 0;
-                SPMConvert_ResetAbort(conv);
+                SPMConvertResetAbort(conv);
                 if (StarRec_PAL_SemaSignal(conv->abortSema) != 0)
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): StarRec_PAL_SemaSignal() failed");
                 break;
             case 11:
                 resp = 0;
-                if (SPMMsgGetGCFParam("result_GCFStruct", msg, &resp) != 1) {
+                if (SPMMsgGetGCFStructParam("result_GCFStruct", msg, &resp) != 1) {
                     CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): SPMMsgGetGCFStructParam(GCFStruct) failed.");
                 } else {
                     result = spmConvert_getLanguages(conv, msg, resp);
                     if (result != 1)
                         CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): spmConvert_getLanguages() failed.");
-                    if (SPMConvert_SendResponse(conv, resp) != 1)
+                    if (ConvertSendResponse(conv, resp) != 1)
                         CDispatcher_SendError2Router(conv->cdispatcher, "SPMConvertThread(): SPMConvertSendResponse() failed.");
                 }
                 ret = StarRec_PAL_SemaSignal(conv->doneSema);

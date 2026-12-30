@@ -7,6 +7,7 @@
 
 class CSwdlNumberList {
 public:
+    bool operator==(const CSwdlNumberList &other) const __asm__("FUN_081d7d04");
     CSwdlNumberList();
     ~CSwdlNumberList();
     CSwdlNumberList &operator=(const CSwdlNumberList &other) __asm__("FUN_080b1208");
@@ -37,6 +38,7 @@ private:
 
 class CSwdlConfiguration {
 public:
+    bool operator==(const CSwdlConfiguration &other) const __asm__("FUN_08607cc4");
     CSwdlConfiguration &operator=(const CSwdlConfiguration &other) __asm__("FUN_08607d54");
 
 private:
@@ -86,6 +88,9 @@ public:
 
     void requestSetModules(const CSwdlNumberList &modules, const CSPVersionVector &versions,
                            const CSPVersionVector &sizes, const CSPVersionVector &checksums) __asm__("FUN_086bee24");
+    void setDefaults(const CSwdlConfiguration &value) __asm__("FUN_086bf038");
+    void setPath(const CHBString &value) __asm__("FUN_086bf098");
+    void setConfiguration(const CSwdlConfiguration &value) __asm__("FUN_086bf0f8");
     void notify(unsigned id) __asm__("FUN_086beef8");
 
 private:
@@ -159,6 +164,14 @@ public:
 
     void requestSetBlockSize(const int &blockSize, const unsigned char &number, const unsigned char &isLame)
         __asm__("FUN_086c1ed4");
+    void setModules(const CSwdlNumberList &value) __asm__("FUN_086c2580");
+    void setPhase(int value) __asm__("FUN_086c246c");
+    void setResult(int value) __asm__("FUN_086c24a8");
+    void setError(int value) __asm__("FUN_086c2508");
+    void setStep(int value) __asm__("FUN_086c2544");
+    void setProgress(int value) __asm__("FUN_086c263c");
+    void setSource(int value) __asm__("FUN_086c2678");
+    void setMode(int value) __asm__("FUN_086c26b4");
     void notify(unsigned id) __asm__("FUN_086c20ec");
 
     const int &state() const { return m_state; }

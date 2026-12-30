@@ -11,7 +11,8 @@
 #include "CSPHPersistenceClientBase.h"
 #include "CSPHSDARSTunerClientBase.h"
 #include "CSGTmcCmdCtrlClientBase.h"
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CByteList {
 public:
@@ -137,16 +138,6 @@ private:
     int m_data[26];
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_data[3];
-};
-
 class CTmcDataServiceBase {
 public:
     CTmcDataServiceBase();
@@ -190,9 +181,15 @@ class CTmcCommand {
 public:
     CTmcCommand(int type, int interval, int timeout, int repeat);
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
+    int get4() const __asm__("FUN_080f4048");
+    int get8() const __asm__("FUN_080f4058");
+    int get12() const __asm__("FUN_080f4068");
 
 private:
-    int m_data[4];
+    int m_data;
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 class CTmcPendingList {
@@ -304,6 +301,7 @@ public:
     void dumpState() __asm__("FUN_085ac430");
 
 private:
+    static int setMessageReductionConsole() __asm__("FUN_085ac7fc");
     void updateWindow(const int windowId) __asm__("FUN_085ac9dc");
     void receiveWindow(const CTmcEventList &events, int msgIndex, const int msgId, unsigned windowId, const int &totalEvents) __asm__("FUN_085af334");
     void sendTmcCommand(CTmcCommand *command) __asm__("FUN_085abd78");
@@ -315,8 +313,8 @@ private:
     int m_maxMessages;
     int m_minMessages;
     int m_updateDelay;
-    int m_1108;
-    int m_1112;
+    int m_delayFactor;
+    int m_delayDivisor;
     CTmcWndProxy *m_windowOne;
     CTmcWndProxy *m_windowTwo;
     CTmcWndProxy *m_windowThree;

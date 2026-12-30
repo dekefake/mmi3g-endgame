@@ -4,9 +4,7 @@
 int StarRec_PAL_SemaInit(void **sema, int count);
 int StarRec_PAL_SemaDeInit(void **sema);
 int StarRec_PAL_SemaWait(void *sema);
-int SSDsr_SetTimer(struct SSDsr *dsr, void *call, void *arg) __asm__("FUN_080e6698");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
-int SSDsr_IsRecogResultActive(struct SSDsr *dsr, int *active) __asm__("FUN_080e8898");
 int SSDsr_Reset(struct SSDsr *dsr) __asm__("FUN_080e9bc0");
 
 int SSDsr_Reset(struct SSDsr *handle)

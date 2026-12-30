@@ -1,22 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBVersionC1Eiii=0x08084d2c */
-#include "CHBThreadLocalBase.h"
-
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_nullVersion=0x08084e04 _GLOBAL__I_nullVersion=0x08084de8 _Z41__static_initialization_and_destruction_0ii=0x08084db0 _ZN10CHBVersionC1Eiii=0x08084d2c nullVersion=0x09a6b5e8 */
 class CHBVersion {
 public:
-    CHBVersion(int major, int minor, int patch);
+    CHBVersion(int, int, int);
+    ~CHBVersion() {}
 
-    int m_major;
-    int m_minor;
-    int m_patch;
+private:
+    char m_data[6];
 };
 
-extern CHBVersion nullVersion __asm__("d_09a6b5e8");
-
-void staticInitHBNullVersion(int initialize, int priority) __asm__("FUN_08084db0");
-
-void staticInitHBNullVersion(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&nullVersion) CHBVersion(0, 0, 0);
-}
+CHBVersion nullVersion(0, 0, 0);

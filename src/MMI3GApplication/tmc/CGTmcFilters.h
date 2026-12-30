@@ -34,14 +34,19 @@ class CTmcSharedMemory;
 
 class CGTmcFilter : public CTmcStorageBase {
 public:
+    virtual int count() __asm__("FUN_080f9ed4");
     virtual int insert(const int &storageId, int context) __asm__("FUN_080f9da0");
     virtual void items(int first, int count, CTmcEntryList &result, int context) __asm__("FUN_080f9f10");
     virtual int retainAll(CTmcIdList &storageIds) __asm__("FUN_080fa38c");
     virtual int eraseId(const int &storageId) __asm__("FUN_080f9ff8");
     virtual int storageIdAt(int position) __asm__("FUN_080fa0e0");
     virtual bool erase(int position) __asm__("FUN_080fa1c4");
+    virtual int find(int storageId) __asm__("FUN_080fa238");
     virtual int update(int context) __asm__("FUN_080f9e7c");
+    virtual void setSource(CTmcSource *source, int position) __asm__("FUN_080f9d58");
     virtual int stateAt(int position) __asm__("FUN_080fa150");
+    virtual int positionOf(int messageId, int &position) __asm__("FUN_080fa290");
+    virtual int fill(int storageId, int context, CTmcEventInfo &info) __asm__("FUN_080fa2f8");
     virtual int matches(const int &storageId);
     virtual CHBString describe(const int &storageId);
 

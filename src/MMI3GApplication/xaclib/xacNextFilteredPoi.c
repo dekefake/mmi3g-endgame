@@ -92,130 +92,157 @@ unsigned xacNextFilteredPoi(int step, unsigned poi, SXacPoiSearch *search, SXacP
     XAC_ASSERT(search, 350);
     xacLock(g_filterLock);
     mark = xacCheckMark();
+    int isFailed = 0;
     if (mark < 0) {
         xacTrace(s_filterLocked);
-        goto failed;
-    }
-    if (!search)
-        goto failed;
-    target = record;
-    if (!record)
-        target = &read;
-    if (xacIsNameId(poi)) {
-        if ((poi & 0xc0000000) != 0xc0000000 || xacGetNumber(poi) != search->m_group
-            || (poi & 0x30000000) >> 28 != search->m_kind)
-            goto failed;
-    } else if (search->m_kind == 0) {
-        poi = (search->m_group & 0xfff) << 16 | 0xc000ffff;
-    } else if (search->m_kind == 1) {
-        poi = (search->m_group & 0xfff) << 16 | 0xd000ffff;
-    } else if (search->m_kind == 2) {
-        poi = (search->m_group & 0x3ff) << 18 | 0xe003ffff;
-    } else {
-        poi = XAC_NO_NAME;
-    }
-    if (xacReadPoiChunk(poi, 16, &chunk))
-        goto failed;
-    if (!xacIsPoiVersion(chunk.m_version))
-        goto failed;
-    if (chunk.m_count <= 0)
-        goto failed;
-    if (xacIsNameId(poi)) {
-        index = xacNameIndex(poi);
-    } else if (chunk.m_version > 7 && search->m_type != -1) {
-        range = chunk.m_ranges;
-        if (!range)
-            goto failed;
-        if (search->m_type >= chunk.m_rangeCount - 1)
-            goto failed;
-        range += search->m_type * 4;
-        first = xacReadLong(range);
-        last = xacReadLong(range + 4);
-        if (first >= last)
-            goto failed;
-        if (step > 0)
-            index = first - 1;
-        else if (step < 0)
-            index = last;
-        else
-            goto failed;
-    } else {
-        if (step > 0)
-            index = -1;
-        else if (step < 0)
-            index = chunk.m_count;
-        else
-            goto failed;
-    }
-    kind = search->m_kind;
-    for (;;) {
-        if (step > 0)
-            index++;
-        else if (step < 0)
-            index--;
-        else
-            step = 1;
-        if (index < 0)
-            goto failed;
-        if (index >= chunk.m_count)
-            goto failed;
-        if (chunk.m_version > 7 && search->m_type != -1) {
-            const char *types = chunk.m_ranges;
-            int low;
-            if (!types)
-                goto failed;
-            if (search->m_type >= chunk.m_rangeCount - 1)
-                goto failed;
-            types += search->m_type * 4;
-            low = xacReadLong(types);
-            last = xacReadLong(types + 4);
-            if (index < low || index >= last)
-                goto failed;
+    } else if (search) {
+        target = record;
+        if (!record)
+            target = &read;
+        if (xacIsNameId(poi)) {
+            if ((poi & 0xc0000000) != 0xc0000000 || xacGetNumber(poi) != search->m_group ||
+                (poi & 0x30000000) >> 28 != search->m_kind)
+                isFailed = 1;
+        } else if (search->m_kind == 0) {
+            poi = (search->m_group & 0xfff) << 16 | 0xc000ffff;
+        } else if (search->m_kind == 1) {
+            poi = (search->m_group & 0xfff) << 16 | 0xd000ffff;
+        } else if (search->m_kind == 2) {
+            poi = (search->m_group & 0x3ff) << 18 | 0xe003ffff;
+        } else {
+            poi = XAC_NO_NAME;
         }
-        if (xacReadPoiRecord(index, &chunk, target, &flags))
-            goto failed;
-        if (search->m_type >= 0 && search->m_type != target->m_type)
-            continue;
-        if (xacReadPoiData(kind, index, &chunk, target, flags, &block))
-            goto failed;
-        if (search->m_radius > 0 && (search->m_place.m_x || search->m_place.m_y))
-            if (xacDistance(&search->m_place, target) > search->m_radius)
-                continue;
-        if (!xacIsNameId(search->m_name))
-            break;
-        if ((poi & 0xf0000000) == 0xd0000000)
-            goto stopped;
-        if ((poi & 0xf0000000) == 0xc0000000) {
-            if ((search->m_name & 0xf0000000) == 0x80000000) {
-                if (target->m_name == search->m_name)
-                    break;
-                if (!xacCheckArea(target->m_name, search->m_name))
-                    break;
-                continue;
+        if (!isFailed && !xacReadPoiChunk(poi, 16, &chunk) && xacIsPoiVersion(chunk.m_version) && chunk.m_count > 0) {
+            if (xacIsNameId(poi)) {
+                index = xacNameIndex(poi);
+            } else if (chunk.m_version > 7 && search->m_type != -1) {
+                range = chunk.m_ranges;
+                if (!range)
+                    isFailed = 1;
+                if (!isFailed) {
+                    if (search->m_type >= chunk.m_rangeCount - 1)
+                        isFailed = 1;
+                    if (!isFailed) {
+                        range += search->m_type * 4;
+                        first = xacReadLong(range);
+                        last = xacReadLong(range + 4);
+                        if (first >= last)
+                            isFailed = 1;
+                        if (!isFailed) {
+                            if (step > 0)
+                                index = first - 1;
+                            else if (step < 0)
+                                index = last;
+                            else
+                                isFailed = 1;
+                        }
+                    }
+                }
+            } else if (step > 0) {
+                index = -1;
+            } else if (step < 0) {
+                index = chunk.m_count;
+            } else {
+                isFailed = 1;
             }
-            xacTrace(s_filterBadArea);
-            goto failed;
-        }
-        if ((poi & 0xf0000000) == 0xe0000000) {
-            if (!(search->m_name & 0xf0000000)) {
-                if (xacGetChunkArea(xacGetBlockChunk((unsigned short)block)) == search->m_area)
+            if (!isFailed) {
+                kind = search->m_kind;
+                int isDone = 0;
+                for (;;) {
+                    if (step > 0)
+                        index++;
+                    else if (step < 0)
+                        index--;
+                    else
+                        step = 1;
+                    if (index < 0) {
+                        isFailed = 1;
+                        break;
+                    }
+                    if (index >= chunk.m_count) {
+                        isFailed = 1;
+                        break;
+                    }
+                    if (chunk.m_version > 7 && search->m_type != -1) {
+                        const char *types = chunk.m_ranges;
+                        int low;
+                        if (!types) {
+                            isFailed = 1;
+                            break;
+                        }
+                        if (search->m_type >= chunk.m_rangeCount - 1) {
+                            isFailed = 1;
+                            break;
+                        }
+                        types += search->m_type * 4;
+                        low = xacReadLong(types);
+                        last = xacReadLong(types + 4);
+                        if (index < low || index >= last) {
+                            isFailed = 1;
+                            break;
+                        }
+                    }
+                    if (xacReadPoiRecord(index, &chunk, target, &flags)) {
+                        isFailed = 1;
+                        break;
+                    }
+                    if (search->m_type >= 0 && search->m_type != target->m_type)
+                        continue;
+                    if (xacReadPoiData(kind, index, &chunk, target, flags, &block)) {
+                        isFailed = 1;
+                        break;
+                    }
+                    if (search->m_radius > 0 && (search->m_place.m_x || search->m_place.m_y)) {
+                        if (xacDistance(&search->m_place, target) > search->m_radius)
+                            continue;
+                    }
+                    if (!xacIsNameId(search->m_name))
+                        break;
+                    if ((poi & 0xf0000000) == 0xd0000000) {
+                        isDone = 1;
+                        break;
+                    }
+                    if ((poi & 0xf0000000) == 0xc0000000) {
+                        if ((search->m_name & 0xf0000000) == 0x80000000) {
+                            if (target->m_name == search->m_name)
+                                break;
+                            if (!xacCheckArea(target->m_name, search->m_name))
+                                break;
+                            continue;
+                        }
+                        xacTrace(s_filterBadArea);
+                        isFailed = 1;
+                        break;
+                    }
+                    if ((poi & 0xf0000000) == 0xe0000000) {
+                        if (!(search->m_name & 0xf0000000)) {
+                            if (xacGetChunkArea(xacGetBlockChunk((unsigned short)block)) == search->m_area)
+                                break;
+                            continue;
+                        }
+                        xacTrace(s_filterBadCountry);
+                        isFailed = 1;
+                        break;
+                    }
                     break;
-                continue;
+                }
+                if (!isFailed) {
+                    if (!isDone) {
+                        if (mark != xacCheckMark()) {
+                            xacTrace(s_filterChanged);
+                            isFailed = 1;
+                        }
+                        if (!isFailed) {
+                            xacUnlock(g_filterLock, 596);
+                            return xacNamePlace(poi) | xacNameIndex(index);
+                        }
+                    }
+                    if (!isFailed)
+                        xacTrace(s_filterStopped);
+                }
             }
-            xacTrace(s_filterBadCountry);
-            goto failed;
         }
-        break;
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_filterChanged);
-        goto failed;
-    }
-    xacUnlock(g_filterLock, 596);
-    return xacNamePlace(poi) | xacNameIndex(index);
-stopped:
-    xacTrace(s_filterStopped);
-failed:
     xacUnlock(g_filterLock, 601);
     return XAC_NO_NAME;
 }

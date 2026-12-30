@@ -16,7 +16,7 @@ int SAIPConfData_GetOptDevParam(struct SAIPConfData *conf, int elem, const char 
     else {
         *str = 0;
         *len = 0;
-        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->str, conf->key->str, &s, &l) != 0)
+        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->text, conf->key->text, &s, &l) != 0)
             ret = 6;
         if (ret == 1 && s != 0) {
             ret = SAIPConfData_GetListElem(elem, &s, &l);

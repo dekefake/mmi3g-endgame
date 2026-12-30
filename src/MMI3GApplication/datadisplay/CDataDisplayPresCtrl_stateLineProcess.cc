@@ -1,5 +1,7 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps -fno-rerun-cse-after-loop */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-follow-jumps -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CDisplayOrderC1Ev=0x088bc9e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE6center=0x09d01178 _ZGVZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE6center=0x09d01158 _ZZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE8complete=0x09d0117c _ZGVZN20CDataDisplayPresCtrl19processSetStateLineERK9CHBStringRKiiE8complete=0x09d01150 __tcf_0=0x088bcafc __tcf_1=0x088bcb18 atexit=0x0804bfac */
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -18,22 +20,6 @@ private:
 };
 
 extern char hbEmptyString[] __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_p(hbEmptyString) {}
-    CHBString(const char *s);
-    ~CHBString();
-    CHBString &operator=(const char *s) __asm__("FUN_0806a1b8");
-    bool operator!=(const CHBString &s) const __asm__("FUN_0813706c");
-    CHBString &operator=(const CHBString &s) __asm__("FUN_080641d0");
-    const char *c_str() const { return m_p + 17; }
-    unsigned int size() const { return *(unsigned int *)(m_p + 8); }
-    unsigned int length() const { return *(unsigned int *)(m_p + 12); }
-
-private:
-    char *m_p;
-};
 
 extern const CHBTraceInfo d_09d00fbc __asm__("d_09d00fbc");
 extern const char d_096997b8[] __asm__("d_096997b8");

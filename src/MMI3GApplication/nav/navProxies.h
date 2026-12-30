@@ -10,16 +10,16 @@
 #include "../object/CGMapRouteStates.h"
 #include "../object/CGNavRouteInfoVector.h"
 #include "../object/CGSegmentId.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBMprcEvent.h"
 #include "../object/CHBNetBlockDeviceInfoRequest.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CHBUnacknowledgedMessage.h"
 #include "../object/CHBUnansweredMessage.h"
 #include "../object/CMapTypeZoomList.h"
 #include "../object/CMapViewerFlags.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CNavCharacterSets.h"
 #include "../object/CNavDataBuffer.h"
 #include "../object/CNavDateTime.h"
@@ -65,7 +65,7 @@
 #include "../object/SWPWaypointInfo.h"
 #include "../object/T.h"
 
-class CGMapWindowManagerProxy : public CHBClient {
+class CGMapWindowManagerProxy : public CHBProxyBase {
 public:
     CGMapWindowManagerProxy();
     virtual ~CGMapWindowManagerProxy();
@@ -79,7 +79,7 @@ public:
     int m_0[3];
 };
 
-class CSNCNavStatusControlProxy : public CHBClient {
+class CSNCNavStatusControlProxy : public CHBProxyBase {
 public:
     CSNCNavStatusControlProxy();
     virtual ~CSNCNavStatusControlProxy();
@@ -104,7 +104,7 @@ public:
     CNavDataBuffer m_navDataBuffer2;
 };
 
-class CSNCNavSpeechOutputProxy : public CHBClient {
+class CSNCNavSpeechOutputProxy : public CHBProxyBase {
 public:
     CSNCNavSpeechOutputProxy();
     virtual ~CSNCNavSpeechOutputProxy();
@@ -134,7 +134,7 @@ public:
     int m_0[11];
 };
 
-class CSNCNavRouteProxy : public CHBClient {
+class CSNCNavRouteProxy : public CHBProxyBase {
 public:
     CSNCNavRouteProxy();
     virtual ~CSNCNavRouteProxy();
@@ -146,13 +146,13 @@ public:
     CNavTripDefinition m_navTripDefinition;
     CNavTripStart m_navTripStart;
     int m_2540;
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     CSNCNavRouteAttribute7 m_sncNavRouteAttribute7;
     CNavTripOrder m_navTripOrder;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
     int m_2672[2];
     CHBString m_string;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload3;
     CGSegmentId m_segmentId;
 };
 
@@ -164,7 +164,7 @@ public:
     int m_0[4];
 };
 
-class CSNCNavPositioningProxy : public CHBClient {
+class CSNCNavPositioningProxy : public CHBProxyBase {
 public:
     CSNCNavPositioningProxy();
     virtual ~CSNCNavPositioningProxy();
@@ -179,7 +179,7 @@ public:
     CMostHandle m_mostHandle;
     CNavTripStart m_navTripStart;
     int m_488[3];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CLISelectionCriteria {
@@ -190,7 +190,7 @@ public:
     int m_0[8];
 };
 
-class CSNCNavLocationInputProxy : public CHBClient {
+class CSNCNavLocationInputProxy : public CHBProxyBase {
 public:
     CSNCNavLocationInputProxy();
     virtual ~CSNCNavLocationInputProxy();
@@ -219,7 +219,7 @@ public:
     CHBSqlStringList m_sqlStringList3;
 };
 
-class CSNCNavMapRouteDisplayProxy : public CHBClient {
+class CSNCNavMapRouteDisplayProxy : public CHBProxyBase {
 public:
     CSNCNavMapRouteDisplayProxy();
     virtual ~CSNCNavMapRouteDisplayProxy();
@@ -230,19 +230,19 @@ public:
     CNavDataBuffer m_navDataBuffer2;
 };
 
-class CSNCNavMapProxy : public CHBClient {
+class CSNCNavMapProxy : public CHBProxyBase {
 public:
     CSNCNavMapProxy();
     virtual ~CSNCNavMapProxy();
 
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     CSNCNavMapAttribute2 m_sncNavMapAttribute2;
     CMostHandle m_mostHandle;
     int m_188[4];
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
 };
 
-class CSNCNavTrailMgtProxy : public CHBClient {
+class CSNCNavTrailMgtProxy : public CHBProxyBase {
 public:
     CSNCNavTrailMgtProxy();
     virtual ~CSNCNavTrailMgtProxy();
@@ -269,7 +269,7 @@ public:
     int m_0[8];
 };
 
-class CSNCWPNavigationProxy : public CHBClient {
+class CSNCWPNavigationProxy : public CHBProxyBase {
 public:
     CSNCWPNavigationProxy();
     virtual ~CSNCWPNavigationProxy();
@@ -314,7 +314,7 @@ public:
     int m_0;
 };
 
-class CSGTMCProxy : public CHBClient {
+class CSGTMCProxy : public CHBProxyBase {
 public:
     CSGTMCProxy();
     virtual ~CSGTMCProxy();
@@ -336,7 +336,7 @@ public:
     int m_0[46];
 };
 
-class CSGMapAppProxy : public CHBClient {
+class CSGMapAppProxy : public CHBProxyBase {
 public:
     CSGMapAppProxy();
     virtual ~CSGMapAppProxy();
@@ -381,14 +381,14 @@ public:
     int m_0[66];
 };
 
-class CSGNavRouteMemoryProxy : public CHBClient {
+class CSGNavRouteMemoryProxy : public CHBProxyBase {
 public:
     CSGNavRouteMemoryProxy();
     virtual ~CSGNavRouteMemoryProxy();
 
     int m_100[3];
     CGNavRouteInfoVector m_navRouteInfoVector;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
     int m_288;
     CGNavMetaDataVector m_navMetaDataVector;
     CNavRoute m_navRoute;
@@ -398,7 +398,7 @@ public:
     CGNavRouteDataVector m_navRouteDataVector;
 };
 
-class CSGSNavProxy : public CHBClient {
+class CSGSNavProxy : public CHBProxyBase {
 public:
     CSGSNavProxy();
     virtual ~CSGSNavProxy();
@@ -420,13 +420,13 @@ public:
     CHBString m_string6;
 };
 
-class CSGMostSubsystemProxy : public CHBClient {
+class CSGMostSubsystemProxy : public CHBProxyBase {
 public:
     CSGMostSubsystemProxy();
     virtual ~CSGMostSubsystemProxy();
 };
 
-class CHBNetBlockInformationProxy : public CHBClient {
+class CHBNetBlockInformationProxy : public CHBProxyBase {
 public:
     CHBNetBlockInformationProxy();
     virtual ~CHBNetBlockInformationProxy();
@@ -434,7 +434,7 @@ public:
     int m_100[2];
     CHBNetBlockDeviceInfoRequest m_netBlockDeviceInfoRequest;
     CHBMprcEvent m_mprcEvent;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CHBMostErrorCounters {
@@ -445,7 +445,7 @@ public:
     int m_0;
 };
 
-class CHBMOSTDiagnosticsProxy : public CHBClient {
+class CHBMOSTDiagnosticsProxy : public CHBProxyBase {
 public:
     CHBMOSTDiagnosticsProxy();
     virtual ~CHBMOSTDiagnosticsProxy();
@@ -456,19 +456,19 @@ public:
     CHBMostErrorCounters m_mostErrorCounters;
 };
 
-class CSGNetworkMasterDiagnosticsClientProxy : public CHBClient {
+class CSGNetworkMasterDiagnosticsClientProxy : public CHBProxyBase {
 public:
     CSGNetworkMasterDiagnosticsClientProxy();
     virtual ~CSGNetworkMasterDiagnosticsClientProxy();
 };
 
-class CSNavOnOffShutDownServiceProxy : public CHBClient {
+class CSNavOnOffShutDownServiceProxy : public CHBProxyBase {
 public:
     CSNavOnOffShutDownServiceProxy();
     virtual ~CSNavOnOffShutDownServiceProxy();
 };
 
-class CSNCSDTPProxy : public CHBClient {
+class CSNCSDTPProxy : public CHBProxyBase {
 public:
     CSNCSDTPProxy();
     virtual ~CSNCSDTPProxy();
@@ -480,25 +480,25 @@ public:
     CChannelList m_channelList;
 };
 
-class CSNCPowerOnOffProxy : public CHBClient {
+class CSNCPowerOnOffProxy : public CHBProxyBase {
 public:
     CSNCPowerOnOffProxy();
     virtual ~CSNCPowerOnOffProxy();
 };
 
-class CSPHMapEngineeringProxy : public CHBClient {
+class CSPHMapEngineeringProxy : public CHBProxyBase {
 public:
     CSPHMapEngineeringProxy();
     virtual ~CSPHMapEngineeringProxy();
 };
 
-class CSPHTmcEngineeringProxy : public CHBClient {
+class CSPHTmcEngineeringProxy : public CHBProxyBase {
 public:
     CSPHTmcEngineeringProxy();
     virtual ~CSPHTmcEngineeringProxy();
 };
 
-class CSPHTmcOnRouteProxy : public CHBClient {
+class CSPHTmcOnRouteProxy : public CHBProxyBase {
 public:
     CSPHTmcOnRouteProxy();
     virtual ~CSPHTmcOnRouteProxy();
@@ -509,7 +509,7 @@ public:
     T m_t;
 };
 
-class CMapPresCtrlHelperProxy : public CHBClient {
+class CMapPresCtrlHelperProxy : public CHBProxyBase {
 public:
     CMapPresCtrlHelperProxy();
     virtual ~CMapPresCtrlHelperProxy();
@@ -519,7 +519,7 @@ public:
     CTmcIdList m_tmcIdList;
 };
 
-class CSGNetworkMasterDiagnosticsProxy : public CHBClient {
+class CSGNetworkMasterDiagnosticsProxy : public CHBProxyBase {
 public:
     CSGNetworkMasterDiagnosticsProxy();
     virtual ~CSGNetworkMasterDiagnosticsProxy();

@@ -2,15 +2,8 @@
 #define MOIPOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-    int m_4[4];
-};
+#include "CHBString.h"
+#include "CHBObject.h"
 
 class CNavSubSystemBaseConfig : public CHBObject {
 public:

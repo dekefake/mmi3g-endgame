@@ -60,7 +60,7 @@ typedef struct TmcData {
     unsigned m_lastFree;
     unsigned m_used;
     int m_statusTime;
-    int m_reserved36;
+    int m_lastTime;
     TmcChannel m_channels[TMC_MAX_CHANNELS];
     TmcDataMessage m_messages[1];
 } TmcData;

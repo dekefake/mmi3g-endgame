@@ -5,7 +5,7 @@ int SAIP_TraceInfo(void *cdispatcher, int instId, const char *name, const char *
 {
     int ret = 1;
     int res = 0;
-    dynstring_t *str = 0;
+    struct DynString *str = 0;
     int err = 0;
 
     if (cdispatcher == 0) {
@@ -28,7 +28,7 @@ int SAIP_TraceInfo(void *cdispatcher, int instId, const char *name, const char *
             if (CDispatcher_SendInfo2Router(cdispatcher, msg) != 0)
                 ret = 3;
         } else {
-            res = CDispatcher_SendInfo2Router(cdispatcher, str->str);
+            res = CDispatcher_SendInfo2Router(cdispatcher, str->text);
             if (res != 0)
                 ret = 3;
         }

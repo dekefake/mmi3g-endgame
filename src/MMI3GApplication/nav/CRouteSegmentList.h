@@ -51,7 +51,9 @@ public:
     int isValid() const __asm__("FUN_0821c06c");
 
 private:
-    int m_data[1620];
+    int m_data;
+    const int *m_segment;
+    int m_pad8[1618];
 };
 
 class CRouteMessage {

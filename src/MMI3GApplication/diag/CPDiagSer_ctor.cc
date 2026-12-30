@@ -2,41 +2,13 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CPDiagSerC1ERK9CHBString=0x085e5808 _ZN14CSPDiagSerStubC2Ev=0x085f2e98 _ZN15CReaderListenerC2Ev=0x085e57e4 _ZN16CSPDiagSerClientC2Ev=0x085f3cac _ZTV9CPDiagSer=0x09594974 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CHBObjectD2Ev=0x080753b4 _ZdlPv=0x0807e414 _ZN9CPDiagSerD1Ev=0x085e571c _ZN9CPDiagSerD0Ev=0x085e5610 _ZN14CSPDiagSerStubD2Ev=0x085f2ecc _ZN15CReaderListenerD2Ev=0x085e55b4 _ZN16CSPDiagSerClientD2Ev=0x085f3cd0 _ZThn164_N9CPDiagSerD1Ev=0x085e56e0 _ZThn148_N9CPDiagSerD1Ev=0x085e56f0 _ZThn132_N9CPDiagSerD1Ev=0x085e5700 _ZThn116_N9CPDiagSerD1Ev=0x085e5710 _ZThn164_N9CPDiagSerD0Ev=0x085e55d4 _ZThn148_N9CPDiagSerD0Ev=0x085e55e4 _ZThn132_N9CPDiagSerD0Ev=0x085e55f4 _ZThn116_N9CPDiagSerD0Ev=0x085e5604 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+#include "CHBObject.h"
 
 #pragma interface
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    void *operator new(unsigned size) throw();
-    void start(int milliseconds, int repeat) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CSPDiagSerStub {
 public:

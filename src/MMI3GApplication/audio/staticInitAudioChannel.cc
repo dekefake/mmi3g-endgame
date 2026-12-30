@@ -1,55 +1,25 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_printStatesTrace=0x08386838 _GLOBAL__I_printStatesTrace=0x0838681c _Z41__static_initialization_and_destruction_0ii=0x083866e0 _ZN10CSoundFifoC1Ei=0x0806b5d4 _ZN10CSoundFifoD1Ev=0x080624a4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cd95b4 globalTrace=0x09cd95c0 printStatesTrace=0x09cd95cc rPMTrace=0x09cd959c soundFifo=0x09cd958c storageTrace=0x09cd95a8 */
+#include "CHBTraceInfo.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+class CSoundFifo {
+public:
+    CSoundFifo(int);
+    ~CSoundFifo();
 
-struct CSoundFifo;
-extern CSoundFifo soundFifo __asm__("d_09cd958c");
-void fifoInit(CSoundFifo *fifo, int size) __asm__("FUN_0806b5d4");
-void fifoFini(CSoundFifo *fifo) __asm__("FUN_080624a4");
+private:
+    int m_data[4];
+};
 
-extern const CHBTraceInfo tracePrintStates __asm__("d_09cd95cc");
-extern const char namePrintStates[] __asm__("s_094e3914");
-extern const CHBTraceInfo traceGlobal __asm__("d_09cd95c0");
-extern const char nameGlobal[] __asm__("s_094e394c");
-extern const CHBTraceInfo traceConstructor __asm__("d_09cd95b4");
-extern const char nameConstructor[] __asm__("s_094e3980");
-extern const CHBTraceInfo traceStorage __asm__("d_09cd95a8");
-extern const char nameStorage[] __asm__("s_094e39b8");
-extern const CHBTraceInfo traceRPM __asm__("d_09cd959c");
-extern const char nameRPM[] __asm__("s_094e39ec");
+extern const char printStatesTraceName[] __asm__("s_094e3914");
+extern const char globalTraceName[] __asm__("s_094e394c");
+extern const char constructorTraceName[] __asm__("s_094e3980");
+extern const char storageTraceName[] __asm__("s_094e39b8");
+extern const char rPMTraceName[] __asm__("s_094e39ec");
 
-void staticInitAudioChannel(int initialize, int priority) __asm__("FUN_083866e0");
-
-void staticInitAudioChannel(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&tracePrintStates, namePrintStates);
-    if (int c = g)
-        traceInfoInit(&traceGlobal, nameGlobal);
-    if (int c = g)
-        traceInfoInit(&traceConstructor, nameConstructor);
-    if (int c = g)
-        traceInfoInit(&traceStorage, nameStorage);
-    if (int c = g)
-        traceInfoInit(&traceRPM, nameRPM);
-    if (int c = g)
-        fifoInit(&soundFifo, 13);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        fifoFini(&soundFifo);
-    if (int c = g)
-        traceInfoFini(&traceRPM);
-    if (int c = g)
-        traceInfoFini(&traceStorage);
-    if (int c = g)
-        traceInfoFini(&traceConstructor);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceGlobal);
-    if (int c = g)
-        traceInfoFini(&tracePrintStates);
-}
+CHBTraceInfo printStatesTrace(printStatesTraceName);
+CHBTraceInfo globalTrace(globalTraceName);
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo storageTrace(storageTraceName);
+CHBTraceInfo rPMTrace(rPMTraceName);
+CSoundFifo soundFifo(13);

@@ -122,6 +122,7 @@ void CHBEZWorkerThread::applySettings(const CBrowserWindowSettings &settings)
         trace.warning(s_fitDeprecated);
         trace.warning(s_fitNoEffect, settings.m_fitIntoPane ? s_on : s_off);
     }
+    bool isTableDefault = false;
     if (settings.m_hasTableLayout) {
         trace.warning(s_tableDeprecated);
         int layout = 0;
@@ -140,11 +141,13 @@ void CHBEZWorkerThread::applySettings(const CBrowserWindowSettings &settings)
             break;
         default:
             trace.info(s_tableDefault);
-            goto windowLayout;
+            isTableDefault = true;
+            break;
         }
-        m_front->setLayout(layout);
+        if (!isTableDefault)
+            m_front->setLayout(layout);
     }
-windowLayout:
+    bool isWindowDefault = false;
     if (settings.m_hasWindowLayout) {
         int layout = 0;
         switch (settings.m_windowLayout) {
@@ -162,11 +165,13 @@ windowLayout:
             break;
         default:
             trace.info(s_windowDefault);
-            goto wrapMode;
+            isWindowDefault = true;
+            break;
         }
-        m_front->setLayout(layout);
+        if (!isWindowDefault) {
+            m_front->setLayout(layout);
+        }
     }
-wrapMode:
     if (settings.m_hasWrapMode)
         trace.warning(s_noWrapMode);
     if (settings.m_hasMediaType) {

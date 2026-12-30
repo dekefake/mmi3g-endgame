@@ -1,50 +1,57 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_setStatusDrawTrace=0x08d0f138 _GLOBAL__I_setStatusDrawTrace=0x08d0f11c _Z41__static_initialization_and_destruction_0ii=0x08d0f024 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN13CGTextureListD1Ev=0x08d0b584 _ZN15CGBatchRendererD1Ev=0x08d10a5c _ZN18CGTextureAllocatorC1Ei=0x08d0b5ac _ZN18CGSurfaceAllocatorC1Ei=0x08d11400 _ZN19CGSharedSurfaceListD1Ev=0x08d0effc imageList=0x09d0cb28 renderTrace=0x09d0cb2c setStatusDrawTrace=0x09d0cb38 surfaceAllocator=0x09d0cb10 textureAllocator=0x09d0cacc */
+#include "CHBTraceInfo.h"
 
-class CGGRImageArray;
-class CGGRImageCache;
-class CGGRImageMap;
-class CGGRImageNodes;
-class CGGRImagePool;
+class CGSharedSurfaceList {
+public:
+    ~CGSharedSurfaceList();
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructImageArray(CGGRImageArray *images, int size) __asm__("FUN_08d11400");
-void constructImageCache(CGGRImageCache *cache, int size) __asm__("FUN_08d0b5ac");
-void destroyImageMap(CGGRImageMap *map) __asm__("FUN_08d10a5c");
-void destroyImagePool(CGGRImagePool *pool) __asm__("FUN_08d0b584");
-void destroyImageNodes(CGGRImageNodes *nodes) __asm__("FUN_08d0effc");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+private:
+    int m_data[4];
+};
 
-extern const CHBTraceInfo traceSetStatusDraw __asm__("d_09d0cb38");
-extern const char textSetStatusDraw[] __asm__("s_0983000c");
-extern const CHBTraceInfo traceRender __asm__("d_09d0cb2c");
-extern const char textRender[] __asm__("s_09830040");
-extern CGGRImageArray gRImageArray __asm__("d_09d0cb10");
-extern CGGRImageCache gRImageCache __asm__("d_09d0cacc");
-extern CGGRImageMap gRImageMap __asm__("d_09d0cae4");
-extern CGGRImagePool gRImagePool __asm__("d_09d0cad0");
-extern CGGRImageNodes gRImageNodes __asm__("d_09d0cb14");
+class CGSurfaceAllocator {
+public:
+    CGSurfaceAllocator(int size);
 
-void staticInitGGRImageList(int initialize, int priority) __asm__("FUN_08d0f024");
+private:
+    int m_surfaceSize;
+    CGSharedSurfaceList m_surfaces;
+    int m_configuration;
+};
 
-void staticInitGGRImageList(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetStatusDraw, textSetStatusDraw);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRender, textRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructImageArray(&gRImageArray, 1024);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructImageCache(&gRImageCache, 1024);
-    if (int now = priority == 0xffff && initialize == 0) {
-        destroyImageMap(&gRImageMap);
-        destroyImagePool(&gRImagePool);
-    }
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyImageNodes(&gRImageNodes);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetStatusDraw);
-}
+class CGTextureList {
+public:
+    ~CGTextureList();
+
+private:
+    int m_data[4];
+};
+
+class CGBatchRenderer {
+public:
+    ~CGBatchRenderer();
+
+private:
+    int m_data[11];
+};
+
+class CGTextureAllocator {
+public:
+    CGTextureAllocator(int size);
+
+private:
+    int m_textureSize;
+    CGTextureList m_textures;
+    int m_configuration;
+    CGBatchRenderer m_batchRenderer;
+};
+
+extern const char setStatusDrawTraceName[] __asm__("s_0983000c");
+extern const char renderTraceName[] __asm__("s_09830040");
+
+CHBTraceInfo setStatusDrawTrace(setStatusDrawTraceName);
+CHBTraceInfo renderTrace(renderTraceName);
+int imageList;
+CGSurfaceAllocator surfaceAllocator(1024);
+CGTextureAllocator textureAllocator(1024);

@@ -1,22 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV16CSNCTMCTunerStub=0x09409698 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CSNCTMCTunerStubC2Ev=0x081b28b4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV16CSNCTMCTunerStub=0x09409698 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CSNCTMCTunerStubC2Ev=0x081b28b4 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
-
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
+#include "CHBStubBase.h"
+#include "CHBMemoryStream.h"
 
 class CSNCTMCTunerStubData {
 public:
@@ -38,12 +26,13 @@ public:
     virtual ~CSNCTMCTunerStub();
 
 private:
+    int m_108;
     CSNCTMCTunerStubData m_112;
     int m_116[9];
     CSNCTMCTunerStubData2 m_152;
     int m_156[14];
-    CMostPayload m_212;
-    int m_216[7];
+    CHBMemoryStream m_212;
+    int m_236[2];
     int m_244;
     int m_248;
     int m_252;

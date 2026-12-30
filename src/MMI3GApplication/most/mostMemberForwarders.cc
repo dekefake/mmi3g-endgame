@@ -1,0 +1,116 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CHBMemoryStream;
+
+class CHBString;
+
+class CMostTarget {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0809d514");
+    char m_0;
+};
+
+class CMostForwarder {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0875e084");
+
+private:
+    int m_pad[83];
+    CMostTarget m_target;
+};
+
+class CNavExLogdevParameter {
+public:
+    const CHBMemoryStream &payload() const __asm__("FUN_0809baa4");
+
+    char m_0;
+};
+
+class CMostForwarder_26 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08e0c698");
+
+private:
+    int m_pad[95];
+    CMostTarget m_target;
+};
+
+class CMostForwarder_27 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08e0c6b4");
+
+private:
+    int m_pad[101];
+    CMostTarget m_target;
+};
+
+class CMostForwarder_28 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08e0caac");
+
+private:
+    int m_pad[89];
+    CMostTarget m_target;
+};
+
+class CMostForwarder_29 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08e0cf7c");
+
+private:
+    int m_pad[89];
+    CMostTarget m_target;
+};
+
+class CMostForwarder_30 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08e0cf98");
+
+private:
+    int m_pad[95];
+    CMostTarget m_target;
+};
+
+class CMostForwarder_37 {
+public:
+    const CHBMemoryStream &invoke() __asm__("FUN_08e19bdc");
+
+private:
+    int m_pad[89];
+    CNavExLogdevParameter m_target;
+};
+
+int CMostForwarder::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+int CMostForwarder_26::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+int CMostForwarder_27::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+int CMostForwarder_28::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+int CMostForwarder_29::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+int CMostForwarder_30::invoke(int b, int c, int d)
+{
+    return m_target.invoke(b, c, d);
+}
+
+const CHBMemoryStream &CMostForwarder_37::invoke()
+{
+    return m_target.payload();
+}

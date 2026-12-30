@@ -1,28 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrEvent {
-    unsigned short type;
-    short f2[13];
-};
-
-struct DsrConfig {
-    int f0[266];
-    int vad;
-    int f1068[209];
-    void (*call)(int handle, int unused, struct DsrEvent *event, void *arg);
-    int input;
-    void *arg;
-    unsigned int last;
-};
-
-int Srec_Lock(void *srec, int id) __asm__("FUN_080c11ac");
-void Srec_Unlock(void *srec, int token) __asm__("FUN_080c1248");
-int Srec_Process(void *srec, int input) __asm__("FUN_080b7a50");
-const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
-int DsrF_GetEvent(int handle, struct DsrEvent **event) __asm__("FUN_080adb3c");
-int DsrF_UpdateState(int handle) __asm__("FUN_080ae7e4");
-
 int DsrF_UpdateState(int handle)
 {
     struct DsrEvent extra;
@@ -51,7 +29,7 @@ int DsrF_UpdateState(int handle)
                     switch (event->type) {
                     case 2:
                     case 9:
-                        both = DSR_handles[handle]->config->vad != 0;
+                        both = DSR_handles[handle]->config->confirmSpeech != 0;
                     case 7:
                     case 11:
                         if (config->last != 1) {
@@ -71,6 +49,6 @@ int DsrF_UpdateState(int handle)
         }
         break;
     }
-    Srec_Unlock(DSR_handles[handle]->srec, token);
+    Srec_LeavePhase(DSR_handles[handle]->srec, token);
     return ret;
 }

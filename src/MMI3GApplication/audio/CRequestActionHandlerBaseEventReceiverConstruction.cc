@@ -1,13 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV38CRequestActionHandlerBaseEventReceiver=0x094946ac _ZN16CHBEventReceiverC2Ev=0x08075770 _ZN38CRequestActionHandlerBaseEventReceiverC1Ev=0x08365e98 */
 
 #pragma interface
 
-class CHBEventReceiver {
-public:
-    CHBEventReceiver();
-    virtual ~CHBEventReceiver();
-};
+#include "CHBEventReceiver.h"
 
 class CRequestActionHandlerBaseEventReceiver : public CHBEventReceiver {
 public:

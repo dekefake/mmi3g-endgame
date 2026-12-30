@@ -1,21 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV9CDDBase20=0x099d5728 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CDDAttributeListC1Ev=0x09170f58 _ZN15CDDVisibilitiesC1Ev=0x0917112c _ZN9CDDBase20C2Ev=0x09171340 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CDDAttributeList {
 public:
     CDDAttributeList();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
 };
 
 class CDDVisibilities {
@@ -31,6 +25,7 @@ public:
     virtual ~CDDBase20();
 
 private:
+    int m_108;
     CDDAttributeList m_112;
     int m_116[8];
     CDDVisibilities m_148;

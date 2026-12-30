@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CGMapNameManagerC1EPiP19CGMapNameCollectionP25CGMapNamingTileCollectionP17CGMapStyleHandlerP20CGMapNameDrawContextS0_S0_=0x0928b3e4 _ZTV16CGMapNameManager=0x099fe728 _ZN14CGMapNameArrayC1Ev=0x092a1b68 _ZN19CGMapNameCollisionsC1EPi=0x092a0b90 _ZN8CHBMutexC1Eii=0x080847d8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 _ZN16CGMapNameLookupsC1Ev=0x09286898 _ZN7CHBListIP9CGMapNameEC2Ei=0x08072908 _ZN22CGMapSelectionRequestsC1Ev=0x092868b0 */
+/* asmtree-syms: _ZN16CGMapNameManagerC1EPiP19CGMapNameCollectionP25CGMapNamingTileCollectionP17CGMapStyleHandlerP20CGMapNameDrawContextS0_S0_=0x0928b3e4 _ZTV16CGMapNameManager=0x099fe728 _ZN14CGMapNameArrayC1Ev=0x092a1b68 _ZN19CGMapNameCollisionsC1EPi=0x092a0b90 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 _ZN16CGMapNameLookupsC1Ev=0x09286898 _ZN7CHBListIP9CGMapNameEC2Ei=0x08072908 _ZN22CGMapSelectionRequestsC1Ev=0x092868b0 */
 #define MAPNAME_FILE "s_099fe8b0"
 #include "CGMapName.h"
 #include "CGMapNameArray.h"
 #include "CHBList.h"
+#include "CHBMutex.h"
 
 class CGMapNameCollection;
 class CGMapNamingTileCollection;
@@ -44,14 +45,6 @@ public:
 
 private:
     int m_0[177];
-};
-
-class CHBMutex {
-public:
-    CHBMutex(int isRecursive, int isShared);
-
-private:
-    int m_0[2];
 };
 
 class CNavLocation {
@@ -139,7 +132,7 @@ private:
     int m_containerItem;
     SGMapNameKey m_selection;
     SGMapNameKey m_target;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
     SGMapNamePoint m_1200;
     SGMapNamePoint m_1208;
     int m_isSelectionChanged;

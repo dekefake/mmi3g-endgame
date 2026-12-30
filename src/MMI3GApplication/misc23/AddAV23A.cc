@@ -72,7 +72,7 @@ void f08438bf4(S *self, int *a, int *const b, int *const c, unsigned char *const
 {
     CHBTrace t(ti);
     t.info(fmt1, *a, *b, *c, *s0, *s1, *s2, self->m_cnt);
-    register int i __asm__("r11");
+    int i;
     for (i = 0; i < self->m_l1.count(); i++) {
         if ((*at1(&self->m_l1, i))->f8 == *a && (*at1(&self->m_l1, i))->f16 == *b) {
             t.info(fmt2, (*at1(&self->m_l1, i))->f0);

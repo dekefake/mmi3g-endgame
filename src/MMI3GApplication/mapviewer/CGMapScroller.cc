@@ -1,6 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV13CGMapScroller=0x09832874 _ZN13CGMapScrollerC1EP9CGMapView=0x08d221a0 abs=0x0804cdac __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV13CGMapScroller=0x09832874 _ZN13CGMapScrollerC1EP9CGMapView=0x08d221a0 abs=0x0804cdac __sdivsi3_i4=0x08048e3c */
 #include "CGMapView.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
+
+void *operator new(unsigned size) throw();
 
 extern "C" int abs(int value);
 double sqrt(double value) __asm__("FUN_08048dcc");
@@ -13,24 +17,6 @@ extern const CHBTraceInfo startDirectionTrace __asm__("d_09d0cfe4");
 extern const CHBTraceInfo startStepTrace __asm__("d_09d0d014");
 extern const char scrollingFormat[] __asm__("s_098328a0");
 extern const char lastStepText[] __asm__("s_098328b0");
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void timerExpired();
-
-private:
-    int m_reserved[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_timer[4];
-};
 
 class CGMapScrollObserver {
 public:
@@ -88,17 +74,14 @@ public:
     virtual void scrollStateChanged(const int &state, const int &x, const int &y);
 };
 
-struct CGMapScrollRegistry {
-    char m_reserved[28];
-    int m_isActive;
-    CGMapScrollObserver *m_observer;
-};
+#include "CGMapStatistics.h"
 
-extern CGMapScrollRegistry scrollRegistry __asm__("d_09d8bcfc");
+extern CGMapStatistics mapStatistics __asm__("d_09d8bb40");
 
 class CGMapScroller : public CHBTimerListener {
 public:
     CGMapScroller(CGMapView *view);
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void start(const CGMapPosition &step, const int &interval);
     virtual void stop();
     virtual void reserved5();
@@ -187,11 +170,31 @@ void CGMapScroller::doStep()
             m_view->dragCenter(m_step);
             m_remaining = 0;
             stop();
-            if (scrollRegistry.m_observer && scrollRegistry.m_isActive)
-                scrollRegistry.m_observer->scrollStateChanged(6, 0, 0);
+            if (mapStatistics.view() && mapStatistics.isActive())
+                ((CGMapScrollObserver *)mapStatistics.view())->scrollStateChanged(6, 0, 0);
             return;
         }
         m_remaining -= m_stepLength;
     }
     m_view->dragCenter(m_step);
+}
+
+class CMapConfiguratorQNX {
+public:
+    CGMapScroller *createMapScroller(CGMapView *view) __asm__("FUN_08557d00");
+};
+
+CGMapScroller *CMapConfiguratorQNX::createMapScroller(CGMapView *view)
+{
+    return new CGMapScroller(view);
+}
+
+class CGMapServiceFactory {
+public:
+    CGMapScroller *createMapScroller(CGMapView *view) __asm__("FUN_08d33318");
+};
+
+CGMapScroller *CGMapServiceFactory::createMapScroller(CGMapView *view)
+{
+    return new CGMapScroller(view);
 }

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV29CSPHSDARSTunerEngineeringStub=0x099d8f80 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN17CSDARSFrequenciesC1Ev=0x0907addc _ZN33CSPHSDARSTunerEngineeringStubDataC1Ev=0x0907adf2 _ZN34CSPHSDARSTunerEngineeringStubData2C1Ev=0x091a2cd8 _ZN29CSPHSDARSTunerEngineeringStubC2Ev=0x091a2dec */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CSDARSFrequencies {
 public:
@@ -38,6 +32,7 @@ public:
     virtual ~CSPHSDARSTunerEngineeringStub();
 
 private:
+    int m_108;
     CSDARSFrequencies m_112;
     CSPHSDARSTunerEngineeringStubData m_116;
     int m_120;

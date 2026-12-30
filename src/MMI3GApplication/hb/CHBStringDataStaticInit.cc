@@ -21,15 +21,3 @@ public:
 CHBStringData::~CHBStringData()
 {
 }
-
-extern CHBStringData emptyStringData __asm__("d_09a6b558");
-
-void staticInitHBStringData(int initialize, int priority) __asm__("FUN_0807de20");
-
-void staticInitHBStringData(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&emptyStringData) CHBStringData;
-    if (int now = priority == 0xffff && initialize == 0)
-        emptyStringData.CHBStringData::~CHBStringData();
-}

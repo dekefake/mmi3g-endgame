@@ -6,7 +6,7 @@ void *SaopDevice_ThreadMain(void *arg)
     int i = 0;
     struct SaopDevice *dev = 0;
     struct SaopChunkMsg *msg = 0;
-    int status[3];
+    struct MsgQueueStatus status;
     int stop = 0;
 
     if (arg != 0) {
@@ -22,8 +22,8 @@ void *SaopDevice_ThreadMain(void *arg)
                     break;
                 case 2:
                     msg->type = 0;
-                    if (MsgQueue_GetStatus(dev->q.queue, status) == 0) {
-                        for (i = 0; i < status[0]; i++) {
+                    if (MsgQueue_GetStatus(dev->q.queue, &status) == 0) {
+                        for (i = 0; i < status.count; i++) {
                             msg = 0;
                             if (MsgQueue_ReceiveMsg(dev->q.queue, &msg) == 0 && msg != 0) {
                                 SaopChunk_Done(msg->chunk);

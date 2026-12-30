@@ -10,8 +10,6 @@ int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadDeInit(void **thread);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *arg), void *arg);
-int MsgQueue_Init(void *queue, int size);
-int MsgQueue_DeInit(void *queue);
 void *EncoderAns_Thread(void *arg) __asm__("FUN_080a20a8");
 int EncoderAns_Create(struct EncoderAns **out, struct CodecConfig *config) __asm__("FUN_080a26f8");
 
@@ -61,7 +59,7 @@ int EncoderAns_Create(struct EncoderAns **out, struct CodecConfig *config)
                     ret = 8;
                 else if (StarRec_PAL_SemaInit(&codec->sema, 0) != 0)
                     ret = 8;
-                else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
+                else if (MsgQueue_Init(&codec->queue, codec->config->queueSize) != 0)
                     ret = 8;
                 else if (StarRec_PAL_ThreadInit(&codec->thread, "EncoderANS_EncoderThread", 3) != 0)
                     ret = 8;
@@ -89,7 +87,7 @@ int EncoderAns_Create(struct EncoderAns **out, struct CodecConfig *config)
             if (codec->mutex != 0)
                 StarRec_PAL_MutexDeInit(&codec->mutex);
             if (codec->queue != 0)
-                MsgQueue_DeInit(codec);
+                MsgQueue_DeInit(&codec->queue);
             if (codec->thread != 0)
                 StarRec_PAL_ThreadDeInit(&codec->thread);
             if (codec->sema != 0)

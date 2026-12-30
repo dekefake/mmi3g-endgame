@@ -1,0 +1,21 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "dsr.h"
+
+int DsrF_PerformTraining(int handle, int word)
+{
+    int ret = DsrF_CheckState(handle, 4, 5, DSR_END_STATES);
+    int err;
+
+    if (ret == 0) {
+        err = Srec_SetTrainingWord(DSR_handles[handle]->srec, word);
+        if (err == -30) {
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not in training mode");
+            ret = 63;
+        } else if (err != 0) {
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unknown");
+            ret = 21;
+        }
+        DsrParam_MutexSignal(DSR_handles[handle]->mutex);
+    }
+    return ret;
+}

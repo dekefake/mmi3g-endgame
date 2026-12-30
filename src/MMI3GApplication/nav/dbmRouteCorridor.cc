@@ -79,6 +79,9 @@ extern const char zielfeBisherText[] __asm__("s_09884e40");
 extern const char zielfeJetztText[] __asm__("s_09884e54");
 extern const char wgl1KdvRwHandleStoreText[] __asm__("s_09884e68");
 
+int getCorridorRouteCount(SCorridorHandle *corridor) __asm__("FUN_08ec2fc0");
+int isRouteLoading() __asm__("FUN_08ea9e50");
+
 int isLongJourney()
 {
     int result = 0;
@@ -185,4 +188,19 @@ void storeFirstLayerRoute(const CRouteWay *source, SNavWay *target)
         link = way.getNextLink();
     }
     vectors.close();
+}
+
+int isRouteLoading()
+{
+    return getCorridorRouteCount(&routeCorridor);
+}
+
+struct CISPosMapFactory;
+
+CISPosMapFactory *getRemovableResourceManager() __asm__("FUN_08ea9a44");
+CISPosMapFactory *getMapFactory() __asm__("FUN_08ea9b94");
+
+CISPosMapFactory *getMapFactory()
+{
+    return getRemovableResourceManager();
 }

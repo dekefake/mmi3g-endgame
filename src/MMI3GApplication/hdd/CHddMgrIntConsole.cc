@@ -1,24 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHddRoleNameListC1Ev=0x080642b0 _ZN16CHddRoleNameListD1Ev=0x0804d4b0 _ZN14SHddTargetTempC1Ev=0x085393ac _ZN14SHddTargetTempD1Ev=0x085393f0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN14SHddTargetTempC1Ev=0x085393ac _ZN14SHddTargetTempD1Ev=0x085393f0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 struct CConsoleCommand;
 struct CConsoleArg;
 
 void getArgInt(const CConsoleCommand *command, const CConsoleArg *arg, int *value) __asm__("FUN_0807c07c");
-
-class CHddRoleNameList {
-public:
-    CHddRoleNameList();
-    ~CHddRoleNameList();
-    const CHBString &operator[](int index) const __asm__("FUN_080643b4");
-    int size() const { return m_size; }
-
-private:
-    int m_size;
-    int m_4[3];
-};
 
 struct SHddTargetTemp {
     SHddTargetTemp();
@@ -30,7 +19,7 @@ struct SHddTargetTemp {
 
 class CHddMgrIntDbgProxy {
 public:
-    static void roleNames(CHddRoleNameList *names) __asm__("FUN_08537fb8");
+    static void roleNames(CHBStringList *names) __asm__("FUN_08537fb8");
     static CHddMgrIntDbgProxy *attach(const char *roleName) __asm__("FUN_08537ff8");
     static void release(CHddMgrIntDbgProxy *proxy) __asm__("FUN_08538024");
     int requestSwitchToState(const void *owner, const int &state, int timeToSwitch) __asm__("FUN_085380bc");
@@ -41,7 +30,7 @@ public:
 
 class CHddMgrIntProxyAccess {
 public:
-    static void roleNames(CHddRoleNameList *names) __asm__("FUN_0852bbcc");
+    static void roleNames(CHBStringList *names) __asm__("FUN_0852bbcc");
     static CHddMgrIntProxyAccess *attach(const char *roleName) __asm__("FUN_0852bc30");
     static void release(CHddMgrIntProxyAccess *proxy) __asm__("FUN_0852bcd0");
     void requestSetDebugMode(const void *owner, int isDebug) __asm__("FUN_0852bff0");
@@ -87,9 +76,9 @@ int consoleSetDrvStatus()
         trace.warning(sWrongDriveStatus);
         return -1;
     }
-    CHddRoleNameList names;
+    CHBStringList names;
     CHddMgrIntDbgProxy::roleNames(&names);
-    if (!names.size()) {
+    if (!names.count()) {
         trace.error(sNoRoleName);
         return -1;
     }
@@ -105,9 +94,9 @@ int consoleSetValue()
     CHBTrace trace(&sSetValueTrace);
     int value = 0;
     getArgInt(&sSetValueCommand, &sSetValueArg, &value);
-    CHddRoleNameList names;
+    CHBStringList names;
     CHddMgrIntDbgProxy::roleNames(&names);
-    if (!names.size()) {
+    if (!names.count()) {
         trace.error(sNoRoleName);
         return -1;
     }
@@ -128,9 +117,9 @@ int consoleSetTemperatures()
     SHddTargetTemp temperatures;
     temperatures.m_0 = second;
     temperatures.m_4 = first;
-    CHddRoleNameList names;
+    CHBStringList names;
     CHddMgrIntDbgProxy::roleNames(&names);
-    if (!names.size()) {
+    if (!names.count()) {
         trace.error(sNoRoleName);
         return -1;
     }
@@ -156,9 +145,9 @@ int consoleSwitchToState()
         trace.warning(sNegativeTime);
         return -1;
     }
-    CHddRoleNameList names;
+    CHBStringList names;
     CHddMgrIntDbgProxy::roleNames(&names);
-    if (!names.size()) {
+    if (!names.count()) {
         trace.error(sNoRoleName);
         return -1;
     }
@@ -175,9 +164,9 @@ int consoleSetDebugMode()
     int isDebug = 0;
     getArgInt(&sSetDebugModeCommand, &sSetDebugModeArg, &isDebug);
     trace.info(sSwitchToMode, isDebug ? sDebug : sNormal);
-    CHddRoleNameList names;
+    CHBStringList names;
     CHddMgrIntProxyAccess::roleNames(&names);
-    if (!names.size()) {
+    if (!names.count()) {
         trace.error(sNoRoleName);
         return -1;
     }

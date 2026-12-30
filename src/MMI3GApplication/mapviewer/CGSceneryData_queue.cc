@@ -78,3 +78,8 @@ CGSceneryImageContainerRef CGSceneryData::takeImage()
     }
     return container;
 }
+
+int CGSceneryData::isEnabled() const
+{
+    return m_isEnabled;
+}

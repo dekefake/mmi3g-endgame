@@ -1,19 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN22CSGVersionInfoResponsenwEj=0x0807e738 _ZN22CSGVersionInfoResponseC1ERKiij=0x08fba7cc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN22CSGVersionInfoResponsenwEj=0x0807e738 _ZN22CSGVersionInfoResponseC1ERK10CHBProcessij=0x08fba7cc */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 class CSGVersionInfoResponse {
 public:
-    CSGVersionInfoResponse(const int &address, int kind, unsigned id);
+    CSGVersionInfoResponse(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
 private:
@@ -47,6 +39,6 @@ void CSGVersionInfoStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        sendResult(client, new CSGVersionInfoResponse(m_clients.at(client).m_8, kind, id));
+        sendResult(client, new CSGVersionInfoResponse(m_clients.at(client).m_process, kind, id));
     }
 }

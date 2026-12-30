@@ -14,6 +14,15 @@ private:
     int m_0[4];
 };
 
+class CVideoDevice {
+public:
+    int control(unsigned command, void *data, int size, int *info, int timeout) __asm__("FUN_0808028c");
+    int error() __asm__("FUN_08082e10");
+
+private:
+    int m_0[3];
+};
+
 class CVideoControlInterface {
 public:
     int openDevice(int quiet) __asm__("FUN_08430da8");
@@ -34,13 +43,20 @@ private:
     int findPath(unsigned char source, unsigned char sink, int &path) __asm__("FUN_08431994");
     int startWatchdog(CVideoConnection *connection, CVideoWatchdog watchdog) __asm__("FUN_084320a4");
     int stopWatchdog(CVideoConnection *connection, unsigned char watchdog) __asm__("FUN_08431350");
+    int isWatchdogActive(unsigned char watchdog) __asm__("FUN_08431130");
+    int findCaptureUnit(CVideoConnection *connection, unsigned char &decoder) __asm__("FUN_08431fc4");
+    int startNotification(int watchdogs) __asm__("FUN_0843117c");
     int control(unsigned request, void *data, int size, int flags, int timeout) __asm__("FUN_0808028c");
     int controlResult() __asm__("FUN_08082e10");
     int commitSettings() __asm__("FUN_08430e54");
     int decoderStandard(const int &standard) __asm__("FUN_08431008");
 
-    int m_0[6];
+    int m_0[3];
+    CVideoDevice m_watchdogDevice;
     CVideoPathSources m_sources;
+    int m_28[2];
+    int m_activeWatchdogs;
+    int m_notifiedWatchdogs;
 };
 
 class CVideoPendingList {
@@ -67,6 +83,7 @@ public:
     void print() __asm__("FUN_08436758");
     void releaseFocus(CVideoConnection *connection) __asm__("FUN_08436990");
     void requestFocus(CVideoConnection *connection) __asm__("FUN_08436bb4");
+    CVideoChannel *self() __asm__("FUN_08429828");
 
 private:
     int applyFeatures(int restore) __asm__("FUN_08435e8c");

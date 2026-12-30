@@ -1,17 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_AppendFV(void *msg, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int DSR_GetRecogResultCb(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ea360");
+int DSR_GetRecogResultCb(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ea360");
 
-int DSR_GetRecogResultCb(struct SSDsr *dsr, struct DsrMessage *msg)
+int DSR_GetRecogResultCb(struct SSDsr *dsr, struct GCFStruct *msg)
 {
     int active = 1;
-    void *fv = 0;
-    void *response = 0;
+    struct GCFFV *fv = 0;
+    struct GCFStruct *response = 0;
 
     if (dsr == 0)
         return 1;
@@ -26,7 +22,7 @@ int DSR_GetRecogResultCb(struct SSDsr *dsr, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_GetRecogResult: SSDsr_SetErrorMsg() failed");
-    if (msg->type == 3) {
+    if (msg->type == GCF_ABRT) {
         if (StarRec_PAL_MutexWait(dsr->audioLock) != 0)
             CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_GetRecogResult(), StarRec_PAL_MutexWait() failed.");
         if (SSDsr_AbortRecog(dsr) != 0) {
@@ -40,7 +36,7 @@ int DSR_GetRecogResultCb(struct SSDsr *dsr, struct DsrMessage *msg)
             CDispatcher_SendError2Router(dsr->router, "ERROR: DSR_GetRecogResult(), StarRec_PAL_MutexSignal() failed.");
         return 0;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_GetRecogResult: Invalid message type");
         return 1;
     }

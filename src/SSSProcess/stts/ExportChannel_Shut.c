@@ -1,16 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct ExportOps {
-    int (*close)(struct ExportOps *ops);
-    int (*connect)(struct ExportOps *ops);
-    int (*send)(struct ChanRef *ref, void *msg);
-    int (*disconnect)(struct ExportOps *ops);
-    struct Chan *chan;
-};
-
 int sss_close(void *connection);
-int GCFParse_DeInit(void **parser);
 int SSSConfigMgr_Free(void **mgr);
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");
 

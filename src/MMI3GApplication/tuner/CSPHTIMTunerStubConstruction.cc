@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CSPHTIMTunerStub=0x099da25c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN10Attribute0C1Ev=0x091b80e0 _ZN11Attribute28C1Ev=0x091b8248 _ZN11Attribute48C1Ev=0x0907c4da _ZN11Attribute56C1Ev=0x0907c4f2 _ZN11Attribute64C1Ev=0x0907c508 _ZN16CSPHTIMTunerStubC2Ev=0x091b8268 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class Attribute0 {
 public:
@@ -36,14 +38,6 @@ public:
     Attribute64();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CSPHTIMTunerStub : public CHBStubBase {

@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -fno-optimize-sibling-calls -fcheck-new */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN12CMemoryRangeC1Ev=0x086f5f84 _ZN14CDSIDescriptorC1ERK9CHBString=0x086f4e88 _ZN14CDtcpProxyBaseC2Ev=0x08fd1e08 _ZN17CDtcpProxyHandlerC2Ev=0x08075388 _ZN14CDtcpDspDeviceC1Ev=0x08739e14 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _Znaj=0x0807e760 _ZN12CMemoryRangeC1Ev=0x086f5f84 _ZN14CDSIDescriptorC1ERK9CHBString=0x086f4e88 _ZN14CDtcpProxyBaseC2Ev=0x08fd1e08 _ZN9CHBObjectC2Ev=0x08075388 _ZN14CDtcpDspDeviceC1Ev=0x08739e14 */
 #include "CASWDLString.h"
 #include "CHBTrace.h"
 #include "libcImports.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -101,13 +102,6 @@ public:
     int m_4[26];
 };
 
-class CDtcpProxyHandler {
-public:
-    CDtcpProxyHandler();
-    virtual void h0();
-    int m_4[4];
-};
-
 class CDtcpDspDevice {
 public:
     CDtcpDspDevice();
@@ -115,7 +109,7 @@ public:
     int m_0[4];
 };
 
-class CGDtcpKeySetProxy : public CDtcpProxyBase, public CDtcpProxyHandler {
+class CGDtcpKeySetProxy : public CDtcpProxyBase, public CHBObject {
 public:
     CGDtcpKeySetProxy();
     virtual void p0();

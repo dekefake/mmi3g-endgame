@@ -323,7 +323,7 @@ public:
     void onFinalizeUpdate(const CPacketSelection &selection) __asm__("FUN_0858392c");
     void reportSisStatus(CNdrResponse &response) __asm__("FUN_08583a1c");
     void responseCheckSignature(int isValid, const CHBString &path) __asm__("FUN_08583e50");
-    void processEvent(const CNavTimerEvent &event) __asm__("FUN_08584170");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_08584170");
     void startAutomaticCheck(const CHBString &path, const CHBString &component) __asm__("FUN_0858372c");
     int updateState() const { return m_progress.m_state; }
     const CInstalledDB &installedDB() const { return m_installedDB; }

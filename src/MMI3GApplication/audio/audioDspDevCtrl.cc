@@ -547,13 +547,18 @@ struct C0835d550 {
     int m_0; Dev_d5 *m_4; M8_d5 *m_8; M12_d550 *m_12; List_d5 m_list;
     void f(const int &flag) __asm__("FUN_0835d550");
 };
+static inline int isOn(const int &value)
+{
+    return value;
+}
+
 void C0835d550::f(const int &flag) {
     CHBTrace trace(&ti0835d550);
     int v = getValDsp2(&m_12->get()->m_1a8);
     Sub90c_d5 *s9 = m_4->get90c();
     int f = 0;
-    if (flag) goto set1;
-    if (v) { set1: f = 1; }
+    if (isOn(flag) || v)
+        f = 1;
     s9->setFlag(f);
     if (flag) {
         m_8->v9(m_8->m_e8 | 2);

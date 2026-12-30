@@ -1,166 +1,65 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x081f76dc _GLOBAL__I_moduleVersion=0x081f76c0 _Z41__static_initialization_and_destruction_0ii=0x081f7284 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN20CNavCoreRingSpeicherC1EPFivES1_=0x08e45f30 _ZN20CNavCoreRingSpeicherD1Ev=0x081b3e64 forwardRequestTrace=0x09a76c24 moduleVersion=0x09a76c9c nYITrace=0x09a76c3c navCoreRingSpeicher=0x09a76b78 readRingSpeicherTrace=0x09a76c18 readWP_ErrorTrace=0x09a76b88 readWP_TrackInfoTrace=0x09a76bac readWP_TrackpointDataCleanTrace=0x09a76be8 readWP_TrackpointDataGetTrace=0x09a76c0c readWP_TrackpointLatestTrace=0x09a76ba0 readWP_TrackpointMemoryUtilizationTrace=0x09a76bd0 readWP_TrackpointModeTrace=0x09a76b94 readWP_TrackpointNavigationDataGetTrace=0x09a76c00 readWP_TrackpointSetOperatingModeTrace=0x09a76bdc readWP_TrackpointUpdateTrace=0x09a76bb8 readWP_WayPointCleanAttributeTrace=0x09a76bc4 readWP_WayPointCreateTrace=0x09a76bf4 requestWP_TrackpointDataCleanTrace=0x09a76c78 requestWP_TrackpointDataGetTrace=0x09a76c90 requestWP_TrackpointMemoryUtilizationTrace=0x09a76c54 requestWP_TrackpointNavigationDataGetTrace=0x09a76c48 requestWP_TrackpointSetOperatingModeTrace=0x09a76c6c requestWP_WayPointCleanAttributeTrace=0x09a76c60 requestWP_WayPointCreateTrace=0x09a76c84 storeDataInRingspeicherTrace=0x09a76c30 */
+#include "CHBTraceInfo.h"
 
-class CNavCoreRingSpeicher;
-typedef int (*ReadRing)();
+class CNavCoreRingSpeicher {
+public:
+    CNavCoreRingSpeicher(int ( *)(), int ( *)());
+    ~CNavCoreRingSpeicher();
 
+private:
+    int m_data[4];
+};
+
+extern const char requestWP_TrackpointDataGetTraceName[] __asm__("s_0941781c");
+extern const char requestWP_WayPointCreateTraceName[] __asm__("s_0941786c");
+extern const char requestWP_TrackpointDataCleanTraceName[] __asm__("s_094178b8");
+extern const char requestWP_TrackpointSetOperatingModeTraceName[] __asm__("s_09417908");
+extern const char requestWP_WayPointCleanAttributeTraceName[] __asm__("s_09417960");
+extern const char requestWP_TrackpointMemoryUtilizationTraceName[] __asm__("s_094179b4");
+extern const char requestWP_TrackpointNavigationDataGetTraceName[] __asm__("s_09417a0c");
+extern const char nYITraceName[] __asm__("s_09417a64");
+extern const char storeDataInRingspeicherTraceName[] __asm__("s_09417a9c");
+extern const char forwardRequestTraceName[] __asm__("s_09417ae8");
+extern const char readRingSpeicherTraceName[] __asm__("s_09417b28");
+extern const char readWP_TrackpointDataGetTraceName[] __asm__("s_09417b6c");
+extern const char readWP_TrackpointNavigationDataGetTraceName[] __asm__("s_09417bb8");
+extern const char readWP_WayPointCreateTraceName[] __asm__("s_09417c0c");
+extern const char readWP_TrackpointDataCleanTraceName[] __asm__("s_09417c54");
+extern const char readWP_TrackpointSetOperatingModeTraceName[] __asm__("s_09417ca0");
+extern const char readWP_TrackpointMemoryUtilizationTraceName[] __asm__("s_09417cf4");
+extern const char readWP_WayPointCleanAttributeTraceName[] __asm__("s_09417d48");
+extern const char readWP_TrackpointUpdateTraceName[] __asm__("s_09417d98");
+extern const char readWP_TrackInfoTraceName[] __asm__("s_09417de4");
+extern const char readWP_TrackpointLatestTraceName[] __asm__("s_09417e28");
+extern const char readWP_TrackpointModeTraceName[] __asm__("s_09417e74");
+extern const char readWP_ErrorTraceName[] __asm__("s_09417ebc");
 const char *implVersion() __asm__("FUN_081f76f8");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructRing(CNavCoreRingSpeicher *ring, ReadRing read, ReadRing readNext) __asm__("FUN_08e45f30");
-void destroyRing(CNavCoreRingSpeicher *ring) __asm__("FUN_081b3e64");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const char *moduleVersion __asm__("d_09a76c9c");
-extern const CHBTraceInfo traceRequestWPTrackpointDataGet __asm__("d_09a76c90");
-extern const char textRequestWPTrackpointDataGet[] __asm__("s_0941781c");
-extern const CHBTraceInfo traceRequestWPWayPointCreate __asm__("d_09a76c84");
-extern const char textRequestWPWayPointCreate[] __asm__("s_0941786c");
-extern const CHBTraceInfo traceRequestWPTrackpointDataClean __asm__("d_09a76c78");
-extern const char textRequestWPTrackpointDataClean[] __asm__("s_094178b8");
-extern const CHBTraceInfo traceRequestWPTrackpointSetOperatingMode __asm__("d_09a76c6c");
-extern const char textRequestWPTrackpointSetOperatingMode[] __asm__("s_09417908");
-extern const CHBTraceInfo traceRequestWPWayPointCleanAttribute __asm__("d_09a76c60");
-extern const char textRequestWPWayPointCleanAttribute[] __asm__("s_09417960");
-extern const CHBTraceInfo traceRequestWPTrackpointMemoryUtilization __asm__("d_09a76c54");
-extern const char textRequestWPTrackpointMemoryUtilization[] __asm__("s_094179b4");
-extern const CHBTraceInfo traceRequestWPTrackpointNavigationDataGet __asm__("d_09a76c48");
-extern const char textRequestWPTrackpointNavigationDataGet[] __asm__("s_09417a0c");
-extern const CHBTraceInfo traceNYI __asm__("d_09a76c3c");
-extern const char textNYI[] __asm__("s_09417a64");
-extern const CHBTraceInfo traceStoreDataInRingspeicher __asm__("d_09a76c30");
-extern const char textStoreDataInRingspeicher[] __asm__("s_09417a9c");
-extern const CHBTraceInfo traceForwardRequest __asm__("d_09a76c24");
-extern const char textForwardRequest[] __asm__("s_09417ae8");
-extern const CHBTraceInfo traceReadRingSpeicher __asm__("d_09a76c18");
-extern const char textReadRingSpeicher[] __asm__("s_09417b28");
-extern const CHBTraceInfo traceReadWPTrackpointDataGet __asm__("d_09a76c0c");
-extern const char textReadWPTrackpointDataGet[] __asm__("s_09417b6c");
-extern const CHBTraceInfo traceReadWPTrackpointNavigationDataGet __asm__("d_09a76c00");
-extern const char textReadWPTrackpointNavigationDataGet[] __asm__("s_09417bb8");
-extern const CHBTraceInfo traceReadWPWayPointCreate __asm__("d_09a76bf4");
-extern const char textReadWPWayPointCreate[] __asm__("s_09417c0c");
-extern const CHBTraceInfo traceReadWPTrackpointDataClean __asm__("d_09a76be8");
-extern const char textReadWPTrackpointDataClean[] __asm__("s_09417c54");
-extern const CHBTraceInfo traceReadWPTrackpointSetOperatingMode __asm__("d_09a76bdc");
-extern const char textReadWPTrackpointSetOperatingMode[] __asm__("s_09417ca0");
-extern const CHBTraceInfo traceReadWPTrackpointMemoryUtilization __asm__("d_09a76bd0");
-extern const char textReadWPTrackpointMemoryUtilization[] __asm__("s_09417cf4");
-extern const CHBTraceInfo traceReadWPWayPointCleanAttribute __asm__("d_09a76bc4");
-extern const char textReadWPWayPointCleanAttribute[] __asm__("s_09417d48");
-extern const CHBTraceInfo traceReadWPTrackpointUpdate __asm__("d_09a76bb8");
-extern const char textReadWPTrackpointUpdate[] __asm__("s_09417d98");
-extern const CHBTraceInfo traceReadWPTrackInfo __asm__("d_09a76bac");
-extern const char textReadWPTrackInfo[] __asm__("s_09417de4");
-extern const CHBTraceInfo traceReadWPTrackpointLatest __asm__("d_09a76ba0");
-extern const char textReadWPTrackpointLatest[] __asm__("s_09417e28");
-extern const CHBTraceInfo traceReadWPTrackpointMode __asm__("d_09a76b94");
-extern const char textReadWPTrackpointMode[] __asm__("s_09417e74");
-extern const CHBTraceInfo traceReadWPError __asm__("d_09a76b88");
-extern const char textReadWPError[] __asm__("s_09417ebc");
-extern CNavCoreRingSpeicher navCoreRingSpeicher __asm__("d_09a76b78");
 int readRing() __asm__("FUN_081fca5c");
 int readRing2() __asm__("FUN_081fca40");
 
-void staticInitSNCWPNavigationImpl(int initialize, int priority) __asm__("FUN_081f7284");
-
-void staticInitSNCWPNavigationImpl(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPTrackpointDataGet, textRequestWPTrackpointDataGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPWayPointCreate, textRequestWPWayPointCreate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPTrackpointDataClean, textRequestWPTrackpointDataClean);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPTrackpointSetOperatingMode, textRequestWPTrackpointSetOperatingMode);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPWayPointCleanAttribute, textRequestWPWayPointCleanAttribute);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPTrackpointMemoryUtilization, textRequestWPTrackpointMemoryUtilization);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestWPTrackpointNavigationDataGet, textRequestWPTrackpointNavigationDataGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceNYI, textNYI);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStoreDataInRingspeicher, textStoreDataInRingspeicher);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceForwardRequest, textForwardRequest);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadRingSpeicher, textReadRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointDataGet, textReadWPTrackpointDataGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointNavigationDataGet, textReadWPTrackpointNavigationDataGet);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPWayPointCreate, textReadWPWayPointCreate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointDataClean, textReadWPTrackpointDataClean);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointSetOperatingMode, textReadWPTrackpointSetOperatingMode);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointMemoryUtilization, textReadWPTrackpointMemoryUtilization);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPWayPointCleanAttribute, textReadWPWayPointCleanAttribute);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointUpdate, textReadWPTrackpointUpdate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackInfo, textReadWPTrackInfo);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointLatest, textReadWPTrackpointLatest);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPTrackpointMode, textReadWPTrackpointMode);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceReadWPError, textReadWPError);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructRing(&navCoreRingSpeicher, readRing, readRing2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRing(&navCoreRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPError);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointMode);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointLatest);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointUpdate);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPWayPointCleanAttribute);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointMemoryUtilization);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointSetOperatingMode);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointDataClean);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPWayPointCreate);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointNavigationDataGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadWPTrackpointDataGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceReadRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceForwardRequest);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStoreDataInRingspeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceNYI);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPTrackpointNavigationDataGet);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPTrackpointMemoryUtilization);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPWayPointCleanAttribute);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPTrackpointSetOperatingMode);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPTrackpointDataClean);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPWayPointCreate);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestWPTrackpointDataGet);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo requestWP_TrackpointDataGetTrace(requestWP_TrackpointDataGetTraceName);
+CHBTraceInfo requestWP_WayPointCreateTrace(requestWP_WayPointCreateTraceName);
+CHBTraceInfo requestWP_TrackpointDataCleanTrace(requestWP_TrackpointDataCleanTraceName);
+CHBTraceInfo requestWP_TrackpointSetOperatingModeTrace(requestWP_TrackpointSetOperatingModeTraceName);
+CHBTraceInfo requestWP_WayPointCleanAttributeTrace(requestWP_WayPointCleanAttributeTraceName);
+CHBTraceInfo requestWP_TrackpointMemoryUtilizationTrace(requestWP_TrackpointMemoryUtilizationTraceName);
+CHBTraceInfo requestWP_TrackpointNavigationDataGetTrace(requestWP_TrackpointNavigationDataGetTraceName);
+CHBTraceInfo nYITrace(nYITraceName);
+CHBTraceInfo storeDataInRingspeicherTrace(storeDataInRingspeicherTraceName);
+CHBTraceInfo forwardRequestTrace(forwardRequestTraceName);
+CHBTraceInfo readRingSpeicherTrace(readRingSpeicherTraceName);
+CHBTraceInfo readWP_TrackpointDataGetTrace(readWP_TrackpointDataGetTraceName);
+CHBTraceInfo readWP_TrackpointNavigationDataGetTrace(readWP_TrackpointNavigationDataGetTraceName);
+CHBTraceInfo readWP_WayPointCreateTrace(readWP_WayPointCreateTraceName);
+CHBTraceInfo readWP_TrackpointDataCleanTrace(readWP_TrackpointDataCleanTraceName);
+CHBTraceInfo readWP_TrackpointSetOperatingModeTrace(readWP_TrackpointSetOperatingModeTraceName);
+CHBTraceInfo readWP_TrackpointMemoryUtilizationTrace(readWP_TrackpointMemoryUtilizationTraceName);
+CHBTraceInfo readWP_WayPointCleanAttributeTrace(readWP_WayPointCleanAttributeTraceName);
+CHBTraceInfo readWP_TrackpointUpdateTrace(readWP_TrackpointUpdateTraceName);
+CHBTraceInfo readWP_TrackInfoTrace(readWP_TrackInfoTraceName);
+CHBTraceInfo readWP_TrackpointLatestTrace(readWP_TrackpointLatestTraceName);
+CHBTraceInfo readWP_TrackpointModeTrace(readWP_TrackpointModeTraceName);
+CHBTraceInfo readWP_ErrorTrace(readWP_ErrorTraceName);
+CNavCoreRingSpeicher navCoreRingSpeicher(readRing, readRing2);

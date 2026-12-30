@@ -3,13 +3,6 @@
 
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
-int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
-int DataBuf_Write(struct SrecPcm *pcm, const short *samples, int count) __asm__("FUN_0810ce2e");
-void Srec_004(int f716, const short *samples, int count) __asm__("FUN_080b3560");
-void Srec_ComputeFeatures(int f196, const short *samples, struct SrecFeature *features) __asm__("FUN_0810d29c");
-int Srec_ProcessFeatures(struct Srec *srec, struct SrecFeature *features, int last) __asm__("FUN_080b76e4");
-int Srec_ProcessData(struct Srec *srec, int last) __asm__("FUN_080b7474");
 
 int Srec_ProcessData(struct Srec *srec, int last)
 {
@@ -23,15 +16,15 @@ int Srec_ProcessData(struct Srec *srec, int last)
     } else {
         int count = srec->frameSize;
 
-        if (srec->f628) {
-            int room = session->pcm->size - DsrPhase_2549(session->pcm);
+        if (srec->recordUtterance) {
+            int room = session->pcm->size - DataBuf_GetCount(session->pcm);
             int written;
 
             if (room < count)
                 DataBuf_Skip(session->pcm, count);
             written = DataBuf_Write(session->pcm, srec->frame, count);
         }
-        Srec_004(srec->f716, srec->frame, count);
+        Srec_WritePcmFile(srec->clearedFile, srec->frame, count);
         if (srec->sink.write) {
             char *data;
             struct SrecRecord record;
@@ -52,7 +45,7 @@ int Srec_ProcessData(struct Srec *srec, int last)
             record.data = srec->f720;
             sink.write(sink.context, 10, &record, sink.user);
         }
-        Srec_ComputeFeatures(srec->f196, srec->frame, srec->features);
+        Srec_ComputeFeatures(srec->filter, srec->frame, srec->features);
         if (Srec_ProcessFeatures(srec, srec->features, last))
             error = 3;
     }

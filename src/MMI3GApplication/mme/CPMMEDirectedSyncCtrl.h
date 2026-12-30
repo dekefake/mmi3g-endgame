@@ -249,7 +249,9 @@ public:
     const CDSyncTrackInfo &getTrackInfo() const __asm__("FUN_08793a56");
 
 private:
-    int m_20[26];
+    int m_20[3];
+    CDSyncTrackInfo m_trackInfo;
+    int m_pad52[18];
 };
 
 struct SPlayModeFolder {

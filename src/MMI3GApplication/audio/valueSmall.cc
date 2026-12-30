@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN9T09075e78C1Ei=0x080787e0 _ZN9S09075e78C1Ev=0x09075e78 _ZN9T0907ae58C1ERKS_=0x08078b38 _ZN9S0907ae58C1ERKS_=0x0907ae58 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9T09075e78C1Ei=0x080787e0 _ZN9S09075e78C1Ev=0x09075e78 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9S0907ae58C1ERKS_=0x0907ae58 */
+
+#include "CHBString.h"
 
 struct S091a5eea {
     bool operator==(const S091a5eea &o) const __asm__("FUN_091a5eea");
@@ -39,11 +41,6 @@ S09075e78::S09075e78() : m_0(0), m_2(0), m_4(0), m_8(0), m_12(0)
 {
 }
 
-struct T0907ae58 {
-    T0907ae58(const T0907ae58 &o);
-    int m_0;
-};
-
 struct S0907ae58 {
     S0907ae58(const S0907ae58 &o);
     char m_0;
@@ -51,7 +48,7 @@ struct S0907ae58 {
     char m_2;
     char m_3;
     char m_4;
-    T0907ae58 m_8;
+    CHBString m_8;
 };
 
 S0907ae58::S0907ae58(const S0907ae58 &o) : m_0(o.m_0), m_1(o.m_1), m_2(o.m_2), m_3(o.m_3), m_4(o.m_4), m_8(o.m_8)

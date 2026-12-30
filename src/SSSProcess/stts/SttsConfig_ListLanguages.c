@@ -4,7 +4,6 @@
 int ConfigMgr_GetPrefixElem(void *mgr, int elem, const char **text, unsigned int *size);
 int SttsConfig_FindBinFile(struct SttsConfig *config, int *found) __asm__("FUN_080df7a4");
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int SttsConfig_ListLanguages(struct SttsConfig *config, char *list, int size) __asm__("FUN_080e009c");
 
 static inline int Languages_IsNew(char (*languages)[7], const char *language, int count)
 {
@@ -48,7 +47,7 @@ int SttsConfig_ListLanguages(struct SttsConfig *config, char *list, int size)
             ret = 1;
             continue;
         }
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &length);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "Lang", &value, &length);
         if (err == 0) {
             ret = SttsConfig_GetSynthesizer(config, 0, &type);
             if (ret == 0) {

@@ -1,0 +1,600 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+struct CHBDeviceRequestId;
+
+class CMMEQueryMapEntry;
+
+class CHbBase {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0804d83c");
+};
+
+class CHbForwarder : public CHbBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0805297c");
+};
+
+class CHbBase_3 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0804d860");
+};
+
+class CHbForwarder_3 : public CHbBase_3 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_080529a4");
+};
+
+class CHbBase_8 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0807a3cc");
+};
+
+class CHbForwarder_8 : public CHbBase_8 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0807a430");
+};
+
+class CHbBase_10 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08071250");
+};
+
+class CHbForwarder_10 : public CHbBase_10 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08093200");
+};
+
+class CDSIConnectorItemBase {
+public:
+    void doProcess() __asm__("FUN_0804d12c");
+};
+
+class CHbForwarder_13 : public CDSIConnectorItemBase {
+public:
+    void forward() __asm__("FUN_0833192c");
+};
+
+class CHbBase_14 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08331bb0");
+};
+
+class CHbForwarder_14 : public CHbBase_14 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08331c34");
+};
+
+class CHbBase_15 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_083417f8");
+};
+
+class CHbForwarder_15 : public CHbBase_15 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08342ef0");
+};
+
+class CHBStringOrder {
+public:
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
+};
+
+class CHbForwarder_19 : public CHBStringOrder {
+public:
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08612b84");
+};
+
+class CHbForwarder_20 : public CHBStringOrder {
+public:
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0861f6f4");
+};
+
+class CHbForwarder_22 : public CHBStringOrder {
+public:
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0868af7c");
+};
+
+class CHbForwarder_23 : public CHBStringOrder {
+public:
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_086bd14c");
+};
+
+class CHBNameOrder {
+public:
+    int compare(const char *const &a, const char *const &b) const __asm__("FUN_08073e10");
+};
+
+class CHbForwarder_25 : public CHBNameOrder {
+public:
+    int forward(const char *const &a, const char *const &b) __asm__("FUN_08744ea0");
+};
+
+class CHbBase_25 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08342ef0");
+};
+
+class CHbForwarder_30 : public CHbBase_25 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08d89d20");
+};
+
+class CHbBase_31 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0907bcee");
+};
+
+class CHbForwarder_35 : public CHbBase_31 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0907bd10");
+};
+
+class CHbBase_32 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0907c194");
+};
+
+class CHbForwarder_36 : public CHbBase_32 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0907c1bc");
+};
+
+class Y0906abd4 {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_080bbb08");
+};
+
+class CHbForwarder_41 : public Y0906abd4 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0908ece0");
+};
+
+class E0887d848 {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_087d1a14");
+};
+
+class CHbForwarder_42 : public E0887d848 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0908ecf4");
+};
+
+class CHBStringList {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_0806c508");
+};
+
+class CHbForwarder_43 : public CHBStringList {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0908ed08");
+};
+
+class CHbForwarder_44 : public E0887d848 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0908ed6c");
+};
+
+class SClockDate {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_09154a14");
+};
+
+class CHbForwarder_46 : public SClockDate {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090b0a30");
+};
+
+class SClockTime {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_09154ad4");
+};
+
+class CHbForwarder_47 : public SClockTime {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090b0a44");
+};
+
+class CHbBase_34 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_09154c9c");
+};
+
+class CHbForwarder_48 : public CHbBase_34 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090b0a58");
+};
+
+class CHbBase_36 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_09154e40");
+};
+
+class CHbForwarder_50 : public CHbBase_36 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090b0a80");
+};
+
+class CatalogFieldQ {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_0870920c");
+};
+
+class CHbForwarder_54 : public CatalogFieldQ {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090d80d8");
+};
+
+class CNaviContainer {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_085cfef0");
+};
+
+class CHbForwarder_55 : public CNaviContainer {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3c24");
+};
+
+class CHbForwarder_56 : public CNaviContainer {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3c38");
+};
+
+class CHbForwarder_57 : public CNaviContainer {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3c4c");
+};
+
+class CHbForwarder_58 : public CNaviContainer {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3c60");
+};
+
+class CHbForwarder_59 : public CNaviContainer {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3c74");
+};
+
+class CNavRouteDescription {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_08569e24");
+};
+
+class CHbForwarder_60 : public CNavRouteDescription {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3d38");
+};
+
+class CHbForwarder_61 : public CNavRouteDescription {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3d4c");
+};
+
+class CHbForwarder_62 : public CNavRouteDescription {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e3d60");
+};
+
+class CHbBase_37 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08709268");
+};
+
+class CHbForwarder_65 : public CHbBase_37 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4c98");
+};
+
+class CAddressbookEntryData {
+public:
+    int copyFrom(int b) __asm__("FUN_0856a454");
+};
+
+class CHbForwarder_66 : public CAddressbookEntryData {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4cac");
+};
+
+class CRouteDescription {
+public:
+    int construct(int b, int c, int d) __asm__("FUN_08577e08");
+};
+
+class CHbForwarder_67 : public CRouteDescription {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4d24");
+};
+
+class CHbForwarder_68 : public CAddressbookEntryData {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4d38");
+};
+
+class CHbForwarder_69 : public CAddressbookEntryData {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4d4c");
+};
+
+class CHbForwarder_70 : public CAddressbookEntryData {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4d60");
+};
+
+class CHbForwarder_71 : public CAddressbookEntryData {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4ea0");
+};
+
+class CHbForwarder_72 : public CRouteDescription {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4eb4");
+};
+
+class CHbBase_38 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_090e4ec8");
+};
+
+class CHbForwarder_73 : public CHbBase_38 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4ef8");
+};
+
+class CHbForwarder_74 : public CHBStringList {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_090e4f80");
+};
+
+class SDeviceData {
+public:
+    SDeviceData &operator=(SDeviceData &deviceData) __asm__("FUN_0918c5b8");
+};
+
+class CHbForwarder_77 : public SDeviceData {
+public:
+    SDeviceData &forward(SDeviceData &deviceData) __asm__("FUN_0918c5e8");
+};
+
+class CSyncRequest {
+public:
+    CSyncRequest &operator=(const CSyncRequest &request) __asm__("FUN_0918c662");
+};
+
+class CHbForwarder_78 : public CSyncRequest {
+public:
+    CSyncRequest &forward(const CSyncRequest &request) __asm__("FUN_0918c68c");
+};
+
+class CHbBase_41 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_09244074");
+};
+
+class CHBMaskedAlphaStream : public CHbBase_41 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_09245448");
+};
+
+int CHbForwarder::forward(int b, int c, int d)
+{
+    return CHbBase::call(b, c, d);
+}
+
+int CHbForwarder_3::forward(int b, int c, int d)
+{
+    return CHbBase_3::call(b, c, d);
+}
+
+int CHbForwarder_8::forward(int b, int c, int d)
+{
+    return CHbBase_8::call(b, c, d);
+}
+
+int CHbForwarder_10::forward(int b, int c, int d)
+{
+    return CHbBase_10::call(b, c, d);
+}
+
+void CHbForwarder_13::forward()
+{
+    doProcess();
+}
+
+int CHbForwarder_14::forward(int b, int c, int d)
+{
+    return CHbBase_14::call(b, c, d);
+}
+
+int CHbForwarder_15::forward(int b, int c, int d)
+{
+    return CHbBase_15::call(b, c, d);
+}
+
+int CHbForwarder_19::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
+{
+    return compare(a, b);
+}
+
+int CHbForwarder_20::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
+{
+    return compare(a, b);
+}
+
+int CHbForwarder_22::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
+{
+    return compare(a, b);
+}
+
+int CHbForwarder_23::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
+{
+    return compare(a, b);
+}
+
+int CHbForwarder_25::forward(const char *const &a, const char *const &b)
+{
+    return compare(a, b);
+}
+
+int CHbForwarder_30::forward(int b, int c, int d)
+{
+    return CHbBase_25::call(b, c, d);
+}
+
+int CHbForwarder_35::forward(int b, int c, int d)
+{
+    return CHbBase_31::call(b, c, d);
+}
+
+int CHbForwarder_36::forward(int b, int c, int d)
+{
+    return CHbBase_32::call(b, c, d);
+}
+
+int CHbForwarder_41::forward(int b, int c, int d)
+{
+    return Y0906abd4::construct(b, c, d);
+}
+
+int CHbForwarder_42::forward(int b, int c, int d)
+{
+    return E0887d848::construct(b, c, d);
+}
+
+int CHbForwarder_43::forward(int b, int c, int d)
+{
+    return CHBStringList::construct(b, c, d);
+}
+
+int CHbForwarder_44::forward(int b, int c, int d)
+{
+    return E0887d848::construct(b, c, d);
+}
+
+int CHbForwarder_46::forward(int b, int c, int d)
+{
+    return SClockDate::construct(b, c, d);
+}
+
+int CHbForwarder_47::forward(int b, int c, int d)
+{
+    return SClockTime::construct(b, c, d);
+}
+
+int CHbForwarder_48::forward(int b, int c, int d)
+{
+    return CHbBase_34::call(b, c, d);
+}
+
+int CHbForwarder_50::forward(int b, int c, int d)
+{
+    return CHbBase_36::call(b, c, d);
+}
+
+int CHbForwarder_54::forward(int b, int c, int d)
+{
+    return CatalogFieldQ::construct(b, c, d);
+}
+
+int CHbForwarder_55::forward(int b, int c, int d)
+{
+    return CNaviContainer::construct(b, c, d);
+}
+
+int CHbForwarder_56::forward(int b, int c, int d)
+{
+    return CNaviContainer::construct(b, c, d);
+}
+
+int CHbForwarder_57::forward(int b, int c, int d)
+{
+    return CNaviContainer::construct(b, c, d);
+}
+
+int CHbForwarder_58::forward(int b, int c, int d)
+{
+    return CNaviContainer::construct(b, c, d);
+}
+
+int CHbForwarder_59::forward(int b, int c, int d)
+{
+    return CNaviContainer::construct(b, c, d);
+}
+
+int CHbForwarder_60::forward(int b, int c, int d)
+{
+    return CNavRouteDescription::construct(b, c, d);
+}
+
+int CHbForwarder_61::forward(int b, int c, int d)
+{
+    return CNavRouteDescription::construct(b, c, d);
+}
+
+int CHbForwarder_62::forward(int b, int c, int d)
+{
+    return CNavRouteDescription::construct(b, c, d);
+}
+
+int CHbForwarder_65::forward(int b, int c, int d)
+{
+    return CHbBase_37::call(b, c, d);
+}
+
+int CHbForwarder_66::forward(int b, int c, int d)
+{
+    return CAddressbookEntryData::copyFrom(b);
+}
+
+int CHbForwarder_67::forward(int b, int c, int d)
+{
+    return CRouteDescription::construct(b, c, d);
+}
+
+int CHbForwarder_68::forward(int b, int c, int d)
+{
+    return CAddressbookEntryData::copyFrom(b);
+}
+
+int CHbForwarder_69::forward(int b, int c, int d)
+{
+    return CAddressbookEntryData::copyFrom(b);
+}
+
+int CHbForwarder_70::forward(int b, int c, int d)
+{
+    return CAddressbookEntryData::copyFrom(b);
+}
+
+int CHbForwarder_71::forward(int b, int c, int d)
+{
+    return CAddressbookEntryData::copyFrom(b);
+}
+
+int CHbForwarder_72::forward(int b, int c, int d)
+{
+    return CRouteDescription::construct(b, c, d);
+}
+
+int CHbForwarder_73::forward(int b, int c, int d)
+{
+    return CHbBase_38::call(b, c, d);
+}
+
+int CHbForwarder_74::forward(int b, int c, int d)
+{
+    return CHBStringList::construct(b, c, d);
+}
+
+SDeviceData &CHbForwarder_77::forward(SDeviceData &deviceData)
+{
+    return SDeviceData::operator=(deviceData);
+}
+
+CSyncRequest &CHbForwarder_78::forward(const CSyncRequest &request)
+{
+    return CSyncRequest::operator=(request);
+}
+
+int CHBMaskedAlphaStream::forward(int b, int c, int d)
+{
+    return CHbBase_41::call(b, c, d);
+}

@@ -2,7 +2,7 @@
 #define DTCCOLLECTORSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CDtcStatusStub : public CHBStubBase {
 public:

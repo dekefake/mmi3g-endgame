@@ -1,0 +1,41 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087a4ab8 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087a4a9c _Z41__static_initialization_and_destruction_0ii=0x087a4780 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMERecDBLCtrl_getCountsTrace=0x09cf9500 cPMMERecDBLCtrl_initDBLCtrlHandlerTrace=0x09cf9530 cPMMERecDBLCtrl_requestChangeFolderTrace=0x09cf953c cPMMERecDBLCtrl_requestListTrace=0x09cf950c cPMMERecDBLCtrl_updateAfterFileSelTrace=0x09cf9524 cPMMERecDBLCtrl_updateAfterFolderSelTrace=0x09cf9518 cPMMERecDBLCtrl_valuesChangedTrace=0x09cf9578 cPMMERecDBLCtrl_vcClientViewCountTrace=0x09cf9554 cPMMERecDBLCtrl_vcClientViewSelectTrace=0x09cf9548 cPMMERecDBLCtrl_vcSelectDelCountsTrace=0x09cf9560 cPMMERecDBLCtrl_vcSelectDelUpdateTrace=0x09cf956c tMMEQueryExecutor_releaseAllTrace=0x09cf95a8 tMMEQueryExecutor_releaseTrace=0x09cf95b4 tMMEQueryExecutor_selectTrace=0x09cf95cc tMMEQueryExecutor_valuesChangedTrace=0x09cf95c0 tPMMEDMSListener_selectTrace=0x09cf9590 tPMMEDMSListener_stateChangedTrace=0x09cf959c tPMMEDMSListener_valuesChangedTrace=0x09cf9584 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_0960348c");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_096034c4");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09603504");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_0960353c");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09603578");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_096035c4");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09603608");
+extern const char cPMMERecDBLCtrl_valuesChangedTraceName[] __asm__("s_09603654");
+extern const char cPMMERecDBLCtrl_vcSelectDelUpdateTraceName[] __asm__("s_09603690");
+extern const char cPMMERecDBLCtrl_vcSelectDelCountsTraceName[] __asm__("s_096036d0");
+extern const char cPMMERecDBLCtrl_vcClientViewCountTraceName[] __asm__("s_09603710");
+extern const char cPMMERecDBLCtrl_vcClientViewSelectTraceName[] __asm__("s_09603750");
+extern const char cPMMERecDBLCtrl_requestChangeFolderTraceName[] __asm__("s_09603790");
+extern const char cPMMERecDBLCtrl_initDBLCtrlHandlerTraceName[] __asm__("s_096037d4");
+extern const char cPMMERecDBLCtrl_updateAfterFileSelTraceName[] __asm__("s_09603814");
+extern const char cPMMERecDBLCtrl_updateAfterFolderSelTraceName[] __asm__("s_09603854");
+extern const char cPMMERecDBLCtrl_requestListTraceName[] __asm__("s_09603898");
+extern const char cPMMERecDBLCtrl_getCountsTraceName[] __asm__("s_096038d4");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_valuesChangedTrace(cPMMERecDBLCtrl_valuesChangedTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_vcSelectDelUpdateTrace(cPMMERecDBLCtrl_vcSelectDelUpdateTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_vcSelectDelCountsTrace(cPMMERecDBLCtrl_vcSelectDelCountsTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_vcClientViewCountTrace(cPMMERecDBLCtrl_vcClientViewCountTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_vcClientViewSelectTrace(cPMMERecDBLCtrl_vcClientViewSelectTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_requestChangeFolderTrace(cPMMERecDBLCtrl_requestChangeFolderTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_initDBLCtrlHandlerTrace(cPMMERecDBLCtrl_initDBLCtrlHandlerTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_updateAfterFileSelTrace(cPMMERecDBLCtrl_updateAfterFileSelTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_updateAfterFolderSelTrace(cPMMERecDBLCtrl_updateAfterFolderSelTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_requestListTrace(cPMMERecDBLCtrl_requestListTraceName);
+CHBTraceInfo cPMMERecDBLCtrl_getCountsTrace(cPMMERecDBLCtrl_getCountsTraceName);

@@ -3,8 +3,6 @@
 
 int StarRec_LL_getLast(void *l, void *item);
 
-int playerSetNumPacketDecodedMarkerLL(struct PromptInst *inst) __asm__("FUN_0806235c");
-
 int playerSetNumPacketDecodedMarkerLL(struct PromptInst *inst)
 {
     struct PromptMarker *marker = 0;

@@ -1,11 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetInteger(struct DsrMessage *msg, const char *name, int **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 void SSDSR_SendDebugRecording(int handle, int type, void *result, struct SSDsr *dsr) __asm__("FUN_080eff84");
-int DSR_SetDebugRecording(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080efda8");
+int DSR_SetDebugRecording(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080efda8");
 
 static inline int SSDSR_SetDebugRecording(struct SSDsr *dsr, int level, int signal)
 {
@@ -37,10 +34,10 @@ static inline int SSDSR_SetDebugRecording(struct SSDsr *dsr, int level, int sign
     return ret;
 }
 
-int DSR_SetDebugRecording(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_SetDebugRecording(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     int *level = 0;
     int *signal = 0;
     int ret = 0;
@@ -58,7 +55,7 @@ int DSR_SetDebugRecording(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_SetDebugRecording: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_SetDebugRecording: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

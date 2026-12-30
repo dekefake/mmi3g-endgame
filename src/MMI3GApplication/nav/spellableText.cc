@@ -38,12 +38,10 @@ const char *spellableText(const char *item)
             isUsable = 1;
             *target = 0;
             if (target - spellBuffer > 8)
-                goto end;
+                break;
         }
-        if (isUsable) {
-        end:
+        if (isUsable)
             return spellBuffer;
-        }
     }
     return 0;
 }

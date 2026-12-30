@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __movstrSI12_i4=0x0804d180 __fpscr_values=0x09a61230 memset=0x0804b7cc */
 #include "CHBTrace.h"
 #include "CG3DBrunnelMgr.h"
+#include "CHBTraceMacros.h"
 
 template <> SGBrunnelCorner &CHBList<SGBrunnelCorner>::operator[](int index) __asm__("FUN_092daa10");
 
@@ -108,9 +109,7 @@ void CGBrunnelRouteSegment::createLayers(int isRoute, float scale, int isCarmine
         trace.info(textWidths, widths[0], widths[1], widths[2]);
         trace.info(textFirstColor, colors[0].red(), colors[0].green(), colors[0].blue(), colors[0].alpha());
         trace.info(textSecondColor, colors[0].red(), colors[0].green(), colors[0].blue(), colors[0].alpha());
-        do {
-            trace.info(textThirdColor, colors[0].red(), colors[0].green(), colors[0].blue(), colors[0].alpha());
-        } while (0);
+        TRACE_INFO(trace, textThirdColor, colors[0].red(), colors[0].green(), colors[0].blue(), colors[0].alpha());
         int first = 0;
         if (isRoute)
             first = LineCount;

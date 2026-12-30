@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CSNCPowerOnOffImplC1Ev=0x081e905c _ZTV18CSNCPowerOnOffImpl=0x09412400 _ZN17CPowerOnOffObjectC2Ev=0x08075388 _ZN18CSNCPowerOnOffStubC2Ev=0x08e4cf48 _ZN21CPowerOnOffRingReaderC2Ev=0x08e45ecc _ZN10CNavLoggerC1ERK9CHBStringi=0x08df1834 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CSNCPowerOnOffImplC1Ev=0x081e905c _ZTV18CSNCPowerOnOffImpl=0x09412400 _ZN17CPowerOnOffObjectC2Ev=0x08075388 _ZN18CSNCPowerOnOffStubC2Ev=0x08e4cf48 _ZN21CPowerOnOffRingReaderC2Ev=0x08e45ecc _ZN10CNavLoggerC1ERK9CHBStringi=0x08df1834 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CSNCPowerOnOffImpl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceSendOrder __asm__("d_09a76634");
 extern const CHBTraceInfo traceReadRingSpeicher __asm__("d_09a76640");
@@ -95,4 +97,10 @@ void CSNCPowerOnOffImpl::readRing()
             break;
         }
     }
+}
+
+CSNCPowerOnOffImpl *createCSNCPowerOnOffImpl() __asm__("FUN_0804e91c");
+CSNCPowerOnOffImpl *createCSNCPowerOnOffImpl()
+{
+    return new CSNCPowerOnOffImpl;
 }

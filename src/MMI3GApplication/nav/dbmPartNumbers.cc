@@ -81,7 +81,7 @@ int selectPartNumber(int chunk)
     int count;
     int number = 0;
     navTrace(navInfo, selectDbPartNumberForText, getChunkName(chunk), chunk);
-    if (__builtin_expect(!isXacLoaded || chunk < 0, 0) || xacHeader->m_chunkCount <= chunk) {
+    if (((!isXacLoaded || chunk < 0) != 0) || xacHeader->m_chunkCount <= chunk) {
         navTrace(xacTraceChannel, dbPartNumberErrorInText, -1, 143);
         return 0;
     }
@@ -112,9 +112,7 @@ int isChunkComplete(int chunk)
         return -1;
     }
     if (!getPartNumbers(chunk, numbers, MAX_PART_NUMBERS, &count)) {
-        do {
-            navTrace(*(const CNavTraceChannel *)0, cdsOfSetCountFeText, discs, chunk, count);
-        } while (0);
+        navTrace(*(const CNavTraceChannel *)0, cdsOfSetCountFeText, discs, chunk, count);
         if (count == discs) {
             result = 0;
             navTrace(navInfo, eachCdOfSetIsText, getChunkName(chunk), chunk);

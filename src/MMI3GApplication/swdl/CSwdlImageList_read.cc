@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CSwdlImageC1Ev=0x086ab764 _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringC1ERKS_=0x08609b84 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CSwdlImageC1Ev=0x086ab764 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CASWDLString.h"
 #include "CHBTrace.h"
 #include "libcImports.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -32,17 +33,7 @@ struct CSwdlImage {
     int m_isHidden;
 };
 
-class CStringList {
-public:
-    CStringList();
-    ~CStringList();
-    void clear() __asm__("FUN_0806e1c4");
-    void append(const CHBString &item) __asm__("FUN_08064d54");
-    int indexOf(const CHBString &item) __asm__("FUN_080af8b8");
-    int m_0[4];
-};
-
-extern CStringList s_ignoredImages __asm__("d_09ce54fc");
+extern CHBStringList s_ignoredImages __asm__("d_09ce54fc");
 
 struct CSwdlImageList {
     void clear() __asm__("FUN_086d3650");
@@ -97,7 +88,7 @@ int CSwdlImageList::read()
     if (persistence->findModule(CASWDLString(module)) == -1)
         return 0;
     clear();
-    CStringList known;
+    CHBStringList known;
     s_ignoredImages.clear();
     unsigned index = 0;
     sscanf(configuration->hardware()->index().c_str(), s_numberFormat, &index);
@@ -124,9 +115,7 @@ int CSwdlImageList::read()
             image.m_isHidden = isHidden;
             if (image.m_kind != 8 && known.indexOf(image.m_name.text()) == -1) {
                 if (trace.isEnabled(64)) {
-                    do {
-                        trace.debug(s_imageAdded, image.m_name.c_str(), image.m_address, image.m_size, image.m_kind, isHidden);
-                    } while (0);
+                    trace.debug(s_imageAdded, image.m_name.c_str(), image.m_address, image.m_size, image.m_kind, isHidden);
                 }
                 append(image);
                 known.append(image.m_name.text());

@@ -3,9 +3,6 @@
 
 int StarRec_BStrClose(void **bs);
 int StarRec_IoMemClose(void **io);
-int GdmDb_Free(struct GdmDb **pdb) __asm__("FUN_08052d1c");
-
-void GdmDb_CloseAll(struct GdmDb **db, void **dict, void **data, void **dictio, void **dataio) __asm__("FUN_08053098");
 
 void GdmDb_CloseAll(struct GdmDb **db, void **dict, void **data, void **dictio, void **dataio)
 {

@@ -246,22 +246,21 @@ int searchDbInfo(const char *begin, const char *end, SCdmDbInfoIterator *iterato
             result = CDM_NO_ENTRY;
             break;
         }
-        if (character == ';')
-            goto next;
-        if (character == '!')
-            goto next;
-        if (isEither(character, '+', '-') || character == '=') {
-            applyDbInfoFilter(line, iterator);
-        } else if (isLetterOffset(kind - 'a') | isLetterOffset(kind - 'A')) {
-            if (!iterator->m_filtered && match(line, iterator, text, size)) {
-                line = skipDbInfoLine(line);
-                iterator->m_position = line - begin;
-                return 0;
+        if (character != ';') {
+            if (character != '!') {
+                if (isEither(character, '+', '-') || character == '=') {
+                    applyDbInfoFilter(line, iterator);
+                } else if (isLetterOffset(kind - 'a') | isLetterOffset(kind - 'A')) {
+                    if (!iterator->m_filtered && match(line, iterator, text, size)) {
+                        line = skipDbInfoLine(line);
+                        iterator->m_position = line - begin;
+                        return 0;
+                    }
+                } else {
+                    CDM_TRACE(cdmFileError, illegalLineText, -1, 0x2a6, character);
+                }
             }
-        } else {
-            CDM_TRACE(cdmFileError, illegalLineText, -1, 0x2a6, character);
         }
-    next:
         line = skipDbInfoLine(line);
     }
     iterator->m_position = end - begin;

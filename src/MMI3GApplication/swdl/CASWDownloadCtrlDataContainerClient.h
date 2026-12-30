@@ -95,6 +95,10 @@ public:
     void exportLines(CSwdlFileLineList &lines, const CSwdlStringList &update) __asm__("FUN_086585f8");
     CASWDLDeviceEntry &at(int i) __asm__("FUN_0860fea4");
     CASWDLDeviceEntry &operator[](int i) const __asm__("FUN_08610820");
+
+private:
+    int m_pad0;
+    int m_count;
 };
 
 struct CASWDLModuleEntry {
@@ -115,6 +119,10 @@ class CASWDLModuleTable {
 public:
     int count() const __asm__("FUN_0860ebe4");
     const CASWDLModuleEntry &at(int i) const __asm__("FUN_086107b4");
+
+private:
+    int m_pad0;
+    int m_count;
 };
 
 struct CASWDLMetaInfoData {

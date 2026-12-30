@@ -6,20 +6,10 @@ struct ResultNode {
     u16 score;
     u16 f6;
     u16 f8;
-    void *features;
+    struct GCFFV *features;
 };
 
 int StarRec_PAL_SemaWait(void *sema);
-int GCFStruct_InitListFV(void **fv, const char *name);
-int GCFStruct_InitFV(void **fv, const char *name);
-int GCFStruct_AppendListFV(void *list, void *fv);
-int GCFStruct_AppendFV(void *msg, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int DsrF_GetResult(int handle, u16 index, struct ResultNode **result) __asm__("FUN_080b09b4");
-int DsrF_RequestResultAlternativeEx(unsigned int handle, unsigned int index, unsigned int *count, unsigned int **words,
-    int *score, u16 *rejected) __asm__("FUN_080b1628");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
-const char *DsrResult_GetWordText(int handle, int word) __asm__("FUN_080aed48");
 int SSDsr_AppendFeaturesToListFV(void *feature, void *list, struct SSDsr *dsr) __asm__("FUN_080f1698");
 int SSDsr_GetParsingResultThread(struct SSDsr *dsr) __asm__("FUN_080f1aa4");
 
@@ -80,14 +70,14 @@ static inline int SSDsr_SendRecognitionResultUtterance(struct SSDsr *dsr)
     return 0;
 }
 
-static inline int SSDsr_CreateResultListFV(struct ResultNode *result, void **list, struct SSDsr *dsr)
+static inline int SSDsr_CreateResultListFV(struct ResultNode *result, struct GCFFV **list, struct SSDsr *dsr)
 {
     int ret = 0;
-    void *item = 0;
-    void *score = 0;
-    void *begin = 0;
-    void *end = 0;
-    void *features = 0;
+    struct GCFFV *item = 0;
+    struct GCFFV *score = 0;
+    struct GCFFV *begin = 0;
+    struct GCFFV *end = 0;
+    struct GCFFV *features = 0;
     struct ResultNode *node;
 
     if (result == 0) {
@@ -200,8 +190,8 @@ static inline int SSDsr_CreateResultListFV(struct ResultNode *result, void **lis
 int SSDsr_GetParsingResultThread(struct SSDsr *dsr)
 {
     struct ResultNode *result = 0;
-    void *list = 0;
-    void *words = 0;
+    struct GCFFV *list = 0;
+    struct GCFFV *words = 0;
     int error;
     int err;
     int found;
@@ -283,9 +273,9 @@ int SSDsr_GetParsingResultThread(struct SSDsr *dsr)
         }
         if (dsr->resultState != 2 && dsr->resultState != 3 && dsr->resultState != 4)
             dsr->resultState = 2;
-        if (dsr->f16[3] != 0) {
-            if ((unsigned int)dsr->f16[3] < (unsigned int)dsr->eventValue)
-                dsr->eventValue = dsr->f16[3];
+        if (dsr->maxResults != 0) {
+            if ((unsigned int)dsr->maxResults < (unsigned int)dsr->eventValue)
+                dsr->eventValue = dsr->maxResults;
         }
         if (dsr->handle >= 0) {
             if (SSDsr_SendRecognitionResultUtterance(dsr) != 0)

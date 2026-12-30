@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN11CLazyWorkerC1EP10SLazyOwner=0x088878d8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10SPairValueC1ERKS_=0x0914467c _ZN10SPairValueD1Ev=0x09144690 _ZN9CCarAttrAC1ERKS_=0x08707990 _ZN9CCarAttrAD1Ev=0x087079a4 _ZN9CCarAttrBC1ERKS_=0x0870792c _ZN9CCarAttrBD1Ev=0x08707940 _ZN12CCarByteListC1Ev=0x08085636 _ZN12CCarByteListD1Ev=0x0808588c _ZN13CCarSubStatusC1Ev=0x0915fb94 _ZN13CCarSubStatusD1Ev=0x0915fc1e */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN11CLazyWorkerC1EP10SLazyOwner=0x088878d8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10SPairValueC1ERKS_=0x0914467c _ZN10SPairValueD1Ev=0x09144690 _ZN9CCarAttrAC1ERKS_=0x08707990 _ZN9CCarAttrAD1Ev=0x087079a4 _ZN9CCarAttrBC1ERKS_=0x0870792c _ZN9CCarAttrBD1Ev=0x08707940 _ZN11CHBByteListC1Ev=0x08085636 _ZN11CHBByteListD1Ev=0x0808588c _ZN13CCarSubStatusC1Ev=0x0915fb94 _ZN13CCarSubStatusD1Ev=0x0915fc1e */
 #include "CHBTrace.h"
+#include "CHBByteList.h"
 void *operator new(unsigned int size) throw();
 
 struct SLazyOwner;
@@ -1863,14 +1864,6 @@ void onSubMode2(SSubModeOwner2 *self, int v)
     }
 }
 
-class CCarByteList {
-public:
-    CCarByteList();
-    ~CCarByteList();
-    void append(const unsigned char &b) __asm__("FUN_08066ae0");
-    int m[4];
-};
-
 class CCarByteSource {
 public:
     virtual void v0();
@@ -1882,7 +1875,7 @@ public:
 };
 
 struct SByteListener {
-    void (**vt)(SByteListener *, const CCarByteList &);
+    void (**vt)(SByteListener *, const CHBByteList &);
 };
 
 extern const CHBTraceInfo traceSubCode __asm__("d_09cff138");
@@ -1901,7 +1894,7 @@ void readSubCode(SSubTimerOwner *self, int v)
         unsigned char buf[17];
         unsigned char zero[17];
         fillBytes(zero, 0, 17);
-        CCarByteList list;
+        CHBByteList list;
         subCodeSource((char *)resolveSubRetry(self->state.handle) + 0x1a8)->read(buf, 17);
         trace.info(sSubCode);
         if (compareBytes(zero, buf, 17)) {
@@ -2055,7 +2048,6 @@ void onKombiPersistRead(SKombiPersistOwner *self, const SPersistMsg *msg)
         }
     }
 }
-
 
 struct SCarSignalMsg {
     char pad[24];

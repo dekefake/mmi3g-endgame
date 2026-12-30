@@ -1,15 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
-int Srec_FinishTraining(void *srec, int rule, int *value, unsigned int *count, int **results) __asm__("FUN_080ba6e8");
-int DsrF_CheckUtterances(int handle, const char *rulename, int *patternId, unsigned int *count, int **list)
-    __asm__("FUN_080aee78");
-
 int DsrF_CheckUtterances(int handle, const char *rulename, int *patternId, unsigned int *count, int **list)
 {
     int index;
-    void *srec;
+    struct Srec *srec;
     struct Dsr **dsr;
     int type;
     int ret = DsrF_CheckState(handle, 11, 13, DSR_END_STATES);

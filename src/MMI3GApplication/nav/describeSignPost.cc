@@ -73,7 +73,8 @@ void describeSignPost(CRGSignPostCalculator *self, const SSignPost *signPost, SS
     description->m_count = 0;
     for (unsigned i = 0; i < count; i++) {
         const SSignPostField *item = fields[i].m_field;
-        if (__builtin_expect(!item, 1) || fields[i].m_placement > 98)
+        const bool isMissing = !item;
+        if (isMissing || fields[i].m_placement > 98)
             continue;
         if (item->m_type == 1 || item->m_type == 2) {
             if (!description->m_number[0]) {

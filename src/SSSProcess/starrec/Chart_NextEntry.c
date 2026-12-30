@@ -9,7 +9,7 @@ struct ChartEntry *Chart_NextEntry(struct Chart *chart)
         entry = &chart->iterBlock->entries[chart->iterPos];
         while (chart->iterPos < chart->iterBlock->count) {
             chart->iterPos++;
-            if (entry->score >= 0 && entry->rule != 0 && (*entry->rule & 0xff0fffff) == chart->iterKey)
+            if (entry->score >= 0 && entry->symbol != 0 && (*entry->symbol & 0xff0fffff) == chart->iterKey)
                 return entry;
             entry++;
         }

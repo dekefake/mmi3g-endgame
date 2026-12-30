@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN9CGMapViewC1ERK9CGMapSizefPKcR13CGMapRendererP15CGMapStyleStoreP11CGMapWindowRK19CGMapViewParametersi=0x08d37420 _ZTV9CGMapView=0x09833788 _ZN18CGMapLayerListBaseC2Ei=0x08072908 _ZN16CGMapViewControlC2Ev=0x08d35d98 _ZN9CHBObjectC2Ev=0x08075388 _ZN24CGMapWindowManagerClientC2Ev=0x08d21544 _ZN19CGMapCameraListenerC2Ev=0x08d35dbc _ZN23CGMapTransitionListenerC2Ev=0x08d35de0 _ZN17CGMapDrawListenerC2Ev=0x0933e39c _ZN23CGMapProjectionListenerC2Ev=0x08d35e04 _ZN18CGMapLayerListenerC2Ev=0x08d35e28 _ZN18CGMapStyleListenerC2Ev=0x0925a484 _ZN19CGMapFilterListenerC2Ev=0x0925a3f4 _ZN17CGMapNameListenerC2Ev=0x0925a364 _ZN18CGMapRouteListenerC2Ev=0x0925a2d4 _ZN19CGMapMarkerListenerC2Ev=0x0925a244 _ZN22CGMapSelectionObserverC2Ev=0x0925a1e0 _ZN14CGMapDrawCacheC1EP9CGMapView=0x08d4f6f0 _ZN15CGMapViewLoaderC1Ev=0x09332ea4 _ZN19CGMapViewStatisticsC1Ev=0x08d33c64 _ZN13CGMapStyleSetC1EP15CGMapStyleStoreR13CGMapRendererP11CGMapWindow=0x0927020c _ZN10CGMapSceneC1ERK13CGMapStyleSetR13CGMapRendereri=0x092a03e0 _ZN15CGMapViewCameraC1Ev=0x08d30aa4 _ZN18CGMapCameraControlC1EP9CGMapViewRK19CGMapViewParameters=0x0935cb88 _ZN20CGMapVisibleTileListC1Ev=0x08d35fe8 _ZN16CGMapRotatedRectC1Ev=0x08d37360 _ZN13CGMapJobQueueC1EPKci=0x08c77d14 _ZN12CGMapOverlayC1ER13CGMapRenderer=0x09338f14 _ZN14CGMapDrawTimerC1EP9CGMapView=0x0935f28c _ZN13CGMapWindowIdC1Ev=0x080d2bbc _ZN13CGCarPositionC1Ev=0x08d203e4 _ZN15CGMapProjectionC1ERK9CGMapSizef=0x09334efc _ZN14CGMapScaleListC1Ei=0x08d36164 _ZN17CGMapRequestTokenC1Ev=0x080d2cc8 _ZN20CGMapAttributeFilterC1EP9CGMapView=0x0934045c _ZN15CGMapTransitionC1EP9CGMapView=0x0935d670 _ZN14CGMapRouteListC1Ei=0x08d361a8 _ZN17CGMapSelectedListC1Ei=0x08d36218 _ZN11CGMapMotionC1Ei=0x08d36d64 _ZN17CGMapRequestQueueC1Ev=0x08d20c80 _ZN20CGMapPerspectiveListC1Ei=0x0815b684 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CGMapViewC1ERK9CGMapSizefPKcR13CGMapRendererP15CGMapStyleStoreP11CGMapWindowRK19CGMapViewParametersi=0x08d37420 _ZTV9CGMapView=0x09833788 _ZN18CGMapLayerListBaseC2Ei=0x08072908 _ZN16CGMapViewControlC2Ev=0x08d35d98 _ZN9CHBObjectC2Ev=0x08075388 _ZN24CGMapWindowManagerClientC2Ev=0x08d21544 _ZN19CGMapCameraListenerC2Ev=0x08d35dbc _ZN23CGMapTransitionListenerC2Ev=0x08d35de0 _ZN17CGMapDrawListenerC2Ev=0x0933e39c _ZN17CGMapDrawListenerD2Ev=0x0933e3b4 _ZTV17CGMapDrawListener=0x09a10f00 _ZN23CGMapProjectionListenerC2Ev=0x08d35e04 _ZN18CGMapLayerListenerC2Ev=0x08d35e28 _ZN18CGMapStyleListenerC2Ev=0x0925a484 _ZN19CGMapFilterListenerC2Ev=0x0925a3f4 _ZN17CGMapNameListenerC2Ev=0x0925a364 _ZN18CGMapRouteListenerC2Ev=0x0925a2d4 _ZN19CGMapMarkerListenerC2Ev=0x0925a244 _ZN22CGMapSelectionObserverC2Ev=0x0925a1e0 _ZN14CGMapDrawCacheC1EP9CGMapView=0x08d4f6f0 _ZN15CGMapViewLoaderC1Ev=0x09332ea4 _ZN19CGMapViewStatisticsC1Ev=0x08d33c64 _ZN13CGMapStyleSetC1EP15CGMapStyleStoreR13CGMapRendererP11CGMapWindow=0x0927020c _ZN10CGMapSceneC1ERK13CGMapStyleSetR13CGMapRendereri=0x092a03e0 _ZN15CGMapViewCameraC1Ev=0x08d30aa4 _ZN18CGMapCameraControlC1EP9CGMapViewRK19CGMapViewParameters=0x0935cb88 _ZN20CGMapVisibleTileListC1Ev=0x08d35fe8 _ZN16CGMapRotatedRectC1Ev=0x08d37360 _ZN13CGMapJobQueueC1EPKci=0x08c77d14 _ZN12CGMapOverlayC1ER13CGMapRenderer=0x09338f14 _ZN14CGMapDrawTimerC1EP9CGMapView=0x0935f28c _ZN13CGMapWindowIdC1Ev=0x080d2bbc _ZN13CGCarPositionC1Ev=0x08d203e4 _ZN15CGMapProjectionC1ERK9CGMapSizef=0x09334efc _ZN14CGMapScaleListC1Ei=0x08d36164 _ZN17CGMapRequestTokenC1Ev=0x080d2cc8 _ZN20CGMapAttributeFilterC1EP9CGMapView=0x0934045c _ZN15CGMapTransitionC1EP9CGMapView=0x0935d670 _ZN14CGMapRouteListC1Ei=0x08d361a8 _ZN17CGMapSelectedListC1Ei=0x08d36218 _ZN11CGMapMotionC1Ei=0x08d36d64 _ZN17CGMapRequestQueueC1Ev=0x08d20c80 _ZN20CGMapPerspectiveListC1Ei=0x0815b684 */
 #pragma interface "CGMapView_ctor.cc"
+
+#include "CHBObject.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char mapViewFile[] __asm__("s_09833bcc");
@@ -92,15 +94,6 @@ public:
 
 private:
     char m_reserved[12];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    char m_reserved[16];
 };
 
 class CGMapWindowSubject {
@@ -669,4 +662,12 @@ CGMapView::CGMapView(const CGMapSize &size, float scale, const char *name, CGMap
     CGMapTransitionListener::enable();
     CGMapLayerListener::enable();
     addWindow(windowId, parameters.m_window);
+}
+
+CGMapDrawListener::CGMapDrawListener()
+{
+}
+
+CGMapDrawListener::~CGMapDrawListener()
+{
 }

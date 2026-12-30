@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN17CHBMessageAddressD1Ev=0x08defd54 _ZN9SNavOrderC1EiRK17CHBMessageAddress=0x08e46c10 _ZN9SNavOrderD1Ev=0x08e46c2c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN8CNavTextC1EPKcii=0x081b0848 _ZN8CNavTextD1Ev=0x081b086c _ZN20CNavStatusControlDsmC1EP24CSNCNavStatusControlImpl=0x081f3e1c _ZN20CNavStatusControlDsmD1Ev=0x081f3d80 _ZN20CNavStatusControlDsmD0Ev=0x081f3cf4 _ZTV20CNavStatusControlDsm=0x09416530 _ZN18CNavStatusReceiverC2Ev=0x081f3df8 _ZN18CNavStatusReceiverD2Ev=0x081f3cc8 _ZN23CNavStatusTimerListenerC2Ev=0x0808581c _ZN23CNavStatusTimerListenerD2Ev=0x080857fc _ZN15CNavStatusTimerC1EP23CNavStatusTimerListener=0x08094968 _ZN15CNavStatusTimerD1Ev=0x08094ab4 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN15CNavOrderVectorD1Ev=0x08e46964 _ZdlPv=0x0807e414 _ZN17SNavMdbUpdateInfoC1Ev=0x081cbefe _ZN17SNavMdbUpdateInfoD1Ev=0x081cbf40 _ZThn16_N20CNavStatusControlDsmD1Ev=0x081f3d74 _ZThn16_N20CNavStatusControlDsmD0Ev=0x081f3ce8 _ZThn16_N20CNavStatusControlDsm7onTimerERK14CNavTimerEvent=0x081f3c64 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN17CHBMessageAddressD1Ev=0x08defd54 _ZN9SNavOrderC1EiRK17CHBMessageAddress=0x08e46c10 _ZN9SNavOrderD1Ev=0x08e46c2c _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN8CNavTextC1EPKcii=0x081b0848 _ZN8CNavTextD1Ev=0x081b086c _ZN20CNavStatusControlDsmC1EP24CSNCNavStatusControlImpl=0x081f3e1c _ZN20CNavStatusControlDsmD1Ev=0x081f3d80 _ZN20CNavStatusControlDsmD0Ev=0x081f3cf4 _ZTV20CNavStatusControlDsm=0x09416530 _ZN18CNavStatusReceiverC2Ev=0x081f3df8 _ZN18CNavStatusReceiverD2Ev=0x081f3cc8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN15CNavOrderVectorD1Ev=0x08e46964 _ZdlPv=0x0807e414 _ZN17SNavMdbUpdateInfoC1Ev=0x081cbefe _ZN17SNavMdbUpdateInfoD1Ev=0x081cbf40 _ZThn16_N20CNavStatusControlDsmD1Ev=0x081f3d74 _ZThn16_N20CNavStatusControlDsmD0Ev=0x081f3ce8 _ZThn16_N20CNavStatusControlDsm12processEventERK13CHBTimerEvent=0x081f3c64 */
 #include "CSNCNavStatusControlImpl.h"
 
 extern const CHBTraceInfo traceReadRingSpeicher __asm__("d_09a76a6c");
@@ -56,7 +56,7 @@ CNavStatusControlDsm::~CNavStatusControlDsm()
     m_timer.stop();
 }
 
-void CNavStatusControlDsm::onTimer(const CNavTimerEvent &event)
+void CNavStatusControlDsm::processEvent(const CHBTimerEvent &event)
 {
     if (*event.m_timer == m_timer && statusRingSpeicherDsm.isReadOk()) {
         startNotification();

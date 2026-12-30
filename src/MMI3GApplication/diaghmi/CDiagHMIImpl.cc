@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN13CBase08075388C2Ev=0x08075388 _ZN21TDiagPersistenceAgentC1Ev=0x088cb3cc _ZN18CDiagHMIMethodImplC1EP21TDiagPersistenceAgent=0x088ca2fc _ZN12CDiagHMIImplC1Ev=0x088c79e4 _ZTV12CDiagHMIImpl=0x0969f284 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBObjectC2Ev=0x08075388 _ZN21TDiagPersistenceAgentC1Ev=0x088cb3cc _ZN18CDiagHMIMethodImplC1EP21TDiagPersistenceAgent=0x088ca2fc _ZN12CDiagHMIImplC1Ev=0x088c79e4 _ZTV12CDiagHMIImpl=0x0969f284 */
+
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char s_0969f294[] __asm__("s_0969f294");
-
-class CBase08075388 {
-public:
-    CBase08075388();
-    virtual ~CBase08075388();
-    char m_pad[16];
-};
 
 class TDiagPersistenceAgent {
 public:
@@ -24,7 +19,7 @@ public:
     char m_pad[0xc4];
 };
 
-class CDiagHMIImpl : public CBase08075388 {
+class CDiagHMIImpl : public CHBObject {
 public:
     CDiagHMIImpl();
     virtual ~CDiagHMIImpl();
@@ -41,4 +36,10 @@ CDiagHMIImpl::CDiagHMIImpl()
     m_method = new CDiagHMIMethodImpl(m_persistence);
     if (m_method == 0)
         hbAssertFailed(33, s_0969f294);
+}
+
+CDiagHMIImpl *createCDiagHMIImpl() __asm__("FUN_0804e298");
+CDiagHMIImpl *createCDiagHMIImpl()
+{
+    return new CDiagHMIImpl;
 }

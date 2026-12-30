@@ -50,3 +50,11 @@ void hbFatal(int code, const char *fmt, ...)
     hbFatalExit(code, 1, fmt, ap);
     abort();
 }
+
+void hbReportAssertion(int, const char *, const char *) __asm__("FUN_08081f9c");
+void hbAssertMessage(int line, const char *file, const char *message) __asm__("FUN_0807eea8");
+
+void hbAssertMessage(int line, const char *file, const char *message)
+{
+    hbReportAssertion(line, file, message);
+}

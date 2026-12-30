@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CHBNamePairMsgnwEj=0x0807e738 _ZN14CHBNamePairMsgC1ERKiij=0x08721f20 */
+/* asmtree-syms: _ZN14CHBNamePairMsgnwEj=0x0807e738 _ZN14CHBNamePairMsgC1ERK10CHBProcessij=0x08721f20 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct CHBNamePairMsg {
-    CHBNamePairMsg(const int &address, int kind, unsigned id);
+    CHBNamePairMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     char m_0[44];
@@ -30,7 +22,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[92];
+    char m_52[60];
     int m_112[1];
 };
 
@@ -134,7 +126,7 @@ void CHBPhonebookStub::sendError(unsigned id, const int &error)
     }
     int client = findClient(request);
     if (client >= 0) {
-        CHBNamePairMsg *msg = new CHBNamePairMsg(m_16.at(client).m_8, kind, id);
+        CHBNamePairMsg *msg = new CHBNamePairMsg(m_16.at(client).m_process, kind, id);
         msg->m_44 = error;
         send(client, msg);
     }

@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBStringList.h"
 
 struct CTelIntList {
     int operator==(const CTelIntList &other) const __asm__("FUN_0860e960");
@@ -15,12 +17,6 @@ struct CTelCallStateList {
 struct CTelCallTypeList {
     int operator==(const CTelCallTypeList &other) const __asm__("FUN_08f7c5e0");
     CTelCallTypeList &operator=(const CTelCallTypeList &other) __asm__("FUN_084aba34");
-    int m_0[4];
-};
-
-struct CTelStringList {
-    int operator==(const CTelStringList &other) const __asm__("FUN_081d7d04");
-    CTelStringList &operator=(const CTelStringList &other) __asm__("FUN_080b1208");
     int m_0[4];
 };
 
@@ -49,9 +45,9 @@ struct CTelCallAttributes {
     CTelIntList ids;
     CTelCallStateList states;
     CTelCallTypeList types;
-    CTelStringList numbers;
+    CHBStringList numbers;
     CTelIntList numberTypes;
-    CTelStringList names;
+    CHBStringList names;
     CTelIntList durations;
     CTelMultipartyList multiparty;
     CTelHoldList holds;

@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-
-    int m_0;
-};
+#include "CHBSemaphore.h"
 
 class CCOMConnectionWorker2 {
 public:
@@ -14,7 +9,7 @@ public:
 private:
     int m_0[2];
     CHBSemaphore m_8;
-    int m_12[8];
+    int m_40;
     int m_44;
 };
 

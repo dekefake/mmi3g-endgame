@@ -29,7 +29,6 @@ int Tracer_GetElem(Tracer *t, const char *section, const char *name, int *value)
     } else {
         hash = sHash_Name16(name);
         do {
-            __asm__("" : "+r" (rc));
             ret = sNameFmt_Set(t, kId, hash, idx);
             if (ret == 0) {
                 rc = ConfigMgr_GetValueStringElem(t->cfg, section, *t->text, 0, &text, &len);
@@ -51,7 +50,7 @@ int Tracer_GetElem(Tracer *t, const char *section, const char *name, int *value)
         if (ret == 0) {
             ret = sNameFmt_Set(t, kValue, hash, idx);
             if (ret == 0) {
-                if (ConfigMgr_GetValueIntegerElem(t->cfg, section, *t->text, 0, value) != 0) {
+                if ((rc = ConfigMgr_GetValueIntegerElem(t->cfg, section, *t->text, 0, value)) != 0) {
                     ret = 1;
                 }
             }

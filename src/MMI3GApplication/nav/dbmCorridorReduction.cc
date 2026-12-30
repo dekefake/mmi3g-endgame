@@ -102,11 +102,11 @@ int reduceChunk(int chunk, int level)
         XAC_TRACE(illegalKorridorSizeFeNumText, -1, 1453, maximum, chunk);
         return 0;
     }
-    if (__builtin_expect(level == 3 && layer == 2, 0))
+    if ((level == 3 && layer == 2) != 0)
         level = 4;
-    if (__builtin_expect(level == 1 && layer == 2, 0))
+    if ((level == 1 && layer == 2) != 0)
         level = 2;
-    if (__builtin_expect(level == 1 && layer <= 1, 0)) {
+    if ((level == 1 && layer <= 1) != 0) {
         XAC_TRACE(illegalLayerFeNumText, -1, 1486, layer, chunk);
         return 0;
     }
@@ -209,11 +209,11 @@ int reduceChunkToLayer(int chunk, int layer)
         XAC_TRACE(illegalKorridorSizeFeNumText, -1, 5627, maximum, chunk);
         return 0;
     }
-    if (__builtin_expect(level == 3 && layer == 2, 0))
+    if (level == 3 && layer == 2)
         level = 4;
-    if (__builtin_expect(level == 1 && layer == 2, 0))
+    if (level == 1 && layer == 2)
         level = 2;
-    if (__builtin_expect(level == 1 && layer <= 1, 0)) {
+    if ((level == 1 && layer <= 1) != 0) {
         XAC_TRACE(illegalLayerFeNumText, -1, 5660, layer, chunk);
         return 0;
     }

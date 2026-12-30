@@ -3,10 +3,10 @@
 
 #pragma interface
 #include "../object/CEncoderEvent.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CKeyEvent.h"
 
-class CSPHKeyPanelProxy : public CHBClient {
+class CSPHKeyPanelProxy : public CHBProxyBase {
 public:
     CSPHKeyPanelProxy();
     virtual ~CSPHKeyPanelProxy();

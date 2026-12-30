@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBLogDevBase.h"
-#include "../object/CHBWorkerThread.h"
+#include "CHBWorkerThread.h"
 #include "../object/CIODevice.h"
 
 class CSystemStarterWorker : public CHBWorkerThread {

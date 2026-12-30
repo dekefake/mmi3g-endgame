@@ -163,35 +163,31 @@ void CGGdbController::requestGetSingleContainer(int token, int client, unsigned 
     bool status;
     if (!(index < MaximumDatabaseAmount)) {
         GN_ASSERT(&traceGetSingleContainer, GnError, 873, textIndexInRange, (textIndexOverflow));
-        goto failed;
+    } else {
+        database = &m_databases[index];
+        lockMutex(&m_mutex);
+        if (!(database->m_state == SGGdbDatabase::Ready)) {
+            GN_ASSERT(&traceGetSingleContainer, GnError, 885, textDatabaseReady, (textNotReady));
+        } else {
+            database->m_requestCount++;
+            unlockMutex(&m_mutex);
+            status = CGGdbGetSingleContainerTask::create(this, database, token, client, layer, container, task);
+            if (!status) {
+                GN_ASSERT(&traceGetSingleContainer, GnError, 900, textStatus, (textCanNotCreateTask));
+            } else {
+                status = m_taskQueue->addTask(task);
+                if (!status) {
+                    GN_ASSERT(&traceGetSingleContainer, GnError, 910, textStatus, (textCanNotAddTask));
+                } else {
+                    return;
+                }
+                task->destroy();
+            }
+            lockMutex(&m_mutex);
+            database->m_requestCount++;
+        }
+        unlockMutex(&m_mutex);
     }
-    database = &m_databases[index];
-    lockMutex(&m_mutex);
-    if (!(database->m_state == SGGdbDatabase::Ready)) {
-        GN_ASSERT(&traceGetSingleContainer, GnError, 885, textDatabaseReady, (textNotReady));
-        goto notReady;
-    }
-    database->m_requestCount++;
-    unlockMutex(&m_mutex);
-    status = CGGdbGetSingleContainerTask::create(this, database, token, client, layer, container, task);
-    if (!status) {
-        GN_ASSERT(&traceGetSingleContainer, GnError, 900, textStatus, (textCanNotCreateTask));
-        goto notStarted;
-    }
-    status = m_taskQueue->addTask(task);
-    if (!status) {
-        GN_ASSERT(&traceGetSingleContainer, GnError, 910, textStatus, (textCanNotAddTask));
-        goto notAdded;
-    }
-    return;
-notAdded:
-    task->destroy();
-notStarted:
-    lockMutex(&m_mutex);
-    database->m_requestCount++;
-notReady:
-    unlockMutex(&m_mutex);
-failed:
     m_server->errorGetSingleContainer(token);
 }
 
@@ -346,12 +342,17 @@ void CGGdbController::getLayers(unsigned type, CHBList<CGLayerInfo> &layers)
     }
 }
 
+inline void appendStyle(CHBStringList &styles, const CHBString &style)
+{
+    styles.insert(styles.count(), 1, &style);
+}
+
 void CGGdbController::getStylesFromProperty(const CGGdbDatabaseReference &database, const char *property,
                                             CHBStringList &styles)
 {
     CGnTraceScope trace(&traceStyles);
     unsigned short size;
-    styles.clear();
+    styles.resize(0, CHBString());
     const char *data;
     if (database.get()->getProperty(property, &data, &size)) {
         const char *end = data + size;
@@ -364,7 +365,7 @@ void CGGdbController::getStylesFromProperty(const CGGdbDatabaseReference &databa
             }
             unsigned length = data - start;
             data++;
-            styles.append(CHBString(start, length));
+            appendStyle(styles, CHBString(start, length));
             GN_TRACE(&traceStyles, GnInfo, (textStyle, property, styles[styles.count() - 1].c_str()));
         }
     }

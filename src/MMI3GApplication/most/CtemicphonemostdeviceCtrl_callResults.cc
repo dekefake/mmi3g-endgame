@@ -2,8 +2,6 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
 #include "CtemicphonemostdeviceCtrl.h"
 
-int timerOwns(int id, CHBTimer *timer) __asm__("FUN_080949b0");
-
 int CtemicphonemostdeviceCtrl::RespHangup(int result, CHBDeviceInfoData *info)
 {
     const CMostMessage *msg = 0;
@@ -286,7 +284,7 @@ void CtemicphonemostdeviceCtrl::processTimer(const CHBTimerEvent &event)
     unsigned i = 0;
     CPhoneCallDurationProperty &prop = m_fblock->callDuration;
     CHBTrace trace(&phoneTrace);
-    if (timerOwns(event.m_id, m_callTimer)) {
+    if (*event.m_timer == *m_callTimer) {
         prop.send();
         for (; i < prop.m_count; i++) {
             int seconds = prop.duration(i);

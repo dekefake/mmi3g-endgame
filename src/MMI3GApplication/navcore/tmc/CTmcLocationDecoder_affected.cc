@@ -45,13 +45,12 @@ bool CTmcLocationDecoder::getAffectedLocations(const TmcMessage *message, int ty
     result = sendAffected(m_queue, &job);
     if (result >= 0) {
         result = 0;
-        goto done;
+    } else {
+        result -= 200;
+        if (result < 0) {
+        failed:
+            sendError(m_queue, request, type, -1, s_getAffectedLocations, messageId, result);
+        }
     }
-    result -= 200;
-    if (result >= 0)
-        goto done;
-failed:
-    sendError(m_queue, request, type, -1, s_getAffectedLocations, messageId, result);
-done:
     return result == 0;
 }

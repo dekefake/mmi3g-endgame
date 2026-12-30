@@ -5,7 +5,7 @@ int SAIPDbgData_Dump(struct SAIPDbgData *dbg, unsigned int module, unsigned int 
                      const char *name, unsigned int channel)
 {
     int ret = 1;
-    dynstring_t *str = 0;
+    struct DynString *str = 0;
     const char *key = 0;
     int mode;
     unsigned int no;
@@ -32,10 +32,10 @@ int SAIPDbgData_Dump(struct SAIPDbgData *dbg, unsigned int module, unsigned int 
             }
             switch (mode) {
             case 2:
-                dbg->trace("SAIP", 0, key, channel, "TY", str->str, 0);
+                dbg->trace("SAIP", 0, key, channel, "TY", str->text, 0);
                 break;
             case 1:
-                dbg->trace("SAIP", size, key, channel, "TY", str->str, data);
+                dbg->trace("SAIP", size, key, channel, "TY", str->text, data);
                 break;
             }
             if (str != 0)

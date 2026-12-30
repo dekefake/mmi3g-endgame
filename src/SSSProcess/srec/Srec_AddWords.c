@@ -7,8 +7,6 @@ void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
 void CRYPTO_InitData(void);
 void CRYPTO_DeCodeString(const char *text, char *to);
-int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length,
-                  unsigned char **data) __asm__("FUN_080bce0c");
 
 int crypto_ready = 0;
 
@@ -26,22 +24,22 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
     unsigned char *start;
     int order = 0x10203;
     unsigned int sum;
-    struct SrecSlot *slots;
-    struct SrecSlot slot;
-    struct SrecWordList *list;
+    struct GrammarNames *slots;
+    struct GrammarNames slot;
+    struct TextNode *list;
     int i;
     unsigned int id;
     unsigned int nwords;
 
     *data = 0;
-    internStarRec_PAL_free(srec->f572);
-    srec->f572 = 0;
+    internStarRec_PAL_free(srec->netData);
+    srec->netData = 0;
     *length = 0;
-    slots = srec->lex->lexicon->rules[rule].slots;
+    slots = srec->phon->net->rules[rule].slots;
     if (word == -1) {
         first = 0;
-        end = srec->lex->lexicon->rules[rule].nslots;
-    } else if (slots[word].list) {
+        end = srec->phon->net->rules[rule].nslots;
+    } else if (slots[word].head) {
         first = word;
         end = word + 1;
     } else {
@@ -52,7 +50,7 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
     size = 34;
     for (i = first; i < end; i++) {
         slot = slots[i];
-        if (slot.list) {
+        if (slot.head) {
             index = i;
             count++;
             delta = index - last;
@@ -62,7 +60,7 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
                 delta -= 255;
             }
             size++;
-            list = slot.list;
+            list = slot.head;
             size++;
             while (list) {
                 size += StarRec_PAL_strlen(list->text) + 1;
@@ -72,7 +70,7 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
     }
     if (!count)
         return 0;
-    srec->f572 = to = internStarRec_PAL_calloc(size, 1);
+    srec->netData = to = internStarRec_PAL_calloc(size, 1);
     if (!to)
         return -5;
     *data = to;
@@ -104,7 +102,7 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
     last = 0;
     for (i = first; i < end; i++) {
         slot = slots[i];
-        if (slot.list) {
+        if (slot.head) {
             index = i;
             delta = index - last;
             last = index;
@@ -117,7 +115,7 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
             to++;
             *to = slot.count;
             to++;
-            list = slot.list;
+            list = slot.head;
             while (list) {
                 if (!crypto_ready) {
                     CRYPTO_InitData();

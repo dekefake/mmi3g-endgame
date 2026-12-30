@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV18CPMMEVideoListener=0x099d71cc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN18CPMMEVideoListenerC2Ev=0x0918858c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[29];
-};
+#include "CHBStubBase.h"
 
 class CPMMEVideoListener : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CPMMEVideoListener();
 
 private:
+    int m_108[3];
     int m_120;
     int m_124;
     int m_128;

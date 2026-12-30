@@ -13764,3 +13764,9 @@ void S084c55fc::handle(const CStubRequest &msg)
     }
 }
 
+int nalAsyncPriority() __asm__("FUN_09217734");
+
+int nalAsyncPriority()
+{
+    return 1;
+}

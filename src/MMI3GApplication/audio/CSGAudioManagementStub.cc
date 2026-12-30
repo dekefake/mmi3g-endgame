@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSGAudioManagementMessagenwEj=0x0807e738 _ZN25CSGAudioManagementMessageC1ERK10CHBProcessij=0x08391e80 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct SAudioConnections {
     SAudioConnections &operator=(const SAudioConnections &other) __asm__("FUN_0838ea88");
@@ -86,8 +86,9 @@ private:
     int m_156[9];
 };
 
-class CSGAudioManagementStub : public CHBStub {
+class CSGAudioManagementStub : public CHBStubBase {
 public:
+    CSGAudioManagementStub();
     void sendError(unsigned id) __asm__("FUN_0838f6b4");
     void notifyAttribute(unsigned id) __asm__("FUN_0838fd7c");
 

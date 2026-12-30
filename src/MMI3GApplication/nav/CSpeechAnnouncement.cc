@@ -114,3 +114,23 @@ bool CSpeechAnnouncement::isConjunction() const
         return false;
     }
 }
+
+int CSpeechAnnouncement::distanceUnit() const
+{
+    return m_distanceUnit;
+}
+
+int CSpeechAnnouncement::distance() const
+{
+    return m_36;
+}
+
+int CSpeechAnnouncement::destination() const
+{
+    return m_destination;
+}
+
+const char *CSpeechAnnouncement::text() const
+{
+    return m_text;
+}

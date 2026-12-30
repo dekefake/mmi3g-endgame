@@ -15,52 +15,56 @@ void CGTexturedFace::draw(CGFaceRenderer *renderer, float yaw, float pitch, cons
 {
     if (isShadow && (!m_hasShadow || m_kind == 1))
         return;
+    bool isDone = false;
     if (!(m_alpha > 0.01f)) {
         if (!m_isKept)
-            goto done;
-        if (isShadow)
-            goto done;
+            isDone = true;
+        if (!isDone) {
+            if (isShadow)
+                isDone = true;
+        }
     }
-    {
-        SGFaceCorners corners;
-        if (m_background) {
-            if (!isShadow) {
-                float x = m_background->width() * m_scale * -0.5f;
-                float y = 0;
-                float angle = pitch;
-                if (m_backgroundKind == 1) {
-                    y = m_background->height() * m_scale * -0.5f;
-                    angle = 0;
+    if (!isDone) {
+        {
+            SGFaceCorners corners;
+            if (m_background) {
+                if (!isShadow) {
+                    float x = m_background->width() * m_scale * -0.5f;
+                    float y = 0;
+                    float angle = pitch;
+                    if (m_backgroundKind == 1) {
+                        y = m_background->height() * m_scale * -0.5f;
+                        angle = 0;
+                    }
+                    setCorners(&corners, renderer, *m_background, x, y);
+                    if (!renderer->selectTexture(m_background))
+                        hbAssertFailed(369, texturedFaceFile);
+                    drawCorners(&corners, m_background, position, yaw, angle, isShadow, m_backgroundKind == 0);
                 }
-                setCorners(&corners, renderer, *m_background, x, y);
-                if (!renderer->selectTexture(m_background))
-                    hbAssertFailed(369, texturedFaceFile);
-                drawCorners(&corners, m_background, position, yaw, angle, isShadow, m_backgroundKind == 0);
             }
+            float x;
+            float y = 0;
+            float angle = pitch;
+            if (m_kind == 1) {
+                float width = m_texture->width() * m_scale;
+                float height = m_texture->height() * m_scale;
+                x = width * -0.5f;
+                y = height * -0.5f;
+                angle = 0;
+            } else if (m_kind == 2) {
+                angle = 90;
+                x = m_anchorX * m_scale;
+            } else {
+                float cosine = _FSin(pitch / 57.2957764f, 1);
+                x = m_anchorX * m_scale;
+                y = m_anchorY * m_scale * cosine;
+            }
+            setCorners(&corners, renderer, *m_texture, x, y);
+            if (!renderer->selectTexture(m_texture))
+                hbAssertFailed(403, texturedFaceFile);
+            drawCorners(&corners, m_texture, position, yaw, angle, isShadow, 0);
         }
-        float x;
-        float y = 0;
-        float angle = pitch;
-        if (m_kind == 1) {
-            float width = m_texture->width() * m_scale;
-            float height = m_texture->height() * m_scale;
-            x = width * -0.5f;
-            y = height * -0.5f;
-            angle = 0;
-        } else if (m_kind == 2) {
-            angle = 90;
-            x = m_anchorX * m_scale;
-        } else {
-            float cosine = _FSin(pitch / 57.2957764f, 1);
-            x = m_anchorX * m_scale;
-            y = m_anchorY * m_scale * cosine;
-        }
-        setCorners(&corners, renderer, *m_texture, x, y);
-        if (!renderer->selectTexture(m_texture))
-            hbAssertFailed(403, texturedFaceFile);
-        drawCorners(&corners, m_texture, position, yaw, angle, isShadow, 0);
     }
-done:
     return;
 }
 

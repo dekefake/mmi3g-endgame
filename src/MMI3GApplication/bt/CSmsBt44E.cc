@@ -1,122 +1,158 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
+#pragma interface
+
 #include "CHBTrace.h"
 #include "CHBString.h"
 
-extern const CHBTraceInfo trace0897b290 __asm__("d_09d0603c");
-extern const char s1_0897b290[] __asm__("s_096f37d8");
-extern const char s2_0897b290[] __asm__("s_096f3808");
-extern const char s3_0897b290[] __asm__("s_096f3854");
-extern const char s4_0897b290[] __asm__("s_096f388c");
-extern const char s5_0897b290[] __asm__("s_096f38d0");
-extern const char s6_0897b290[] __asm__("s_096f391c");
-extern const char s7_0897b290[] __asm__("s_096f3970");
-extern const char s8_0897b290[] __asm__("s_096f39c8");
-extern const char s9_0897b290[] __asm__("s_096f39f0");
-extern const char s10_0897b290[] __asm__("s_096f3a34");
-extern const char file_0897b290[] __asm__("s_096f3484");
-extern const char s11_0897b290[] __asm__("s_096f3a68");
-extern const char s12_0897b290[] __asm__("s_096f3a8c");
-extern const char s13_0897b290[] __asm__("s_096f3aac");
-extern const char s14_0897b290[] __asm__("s_096f3adc");
-extern const char s15_0897b290[] __asm__("s_096f3afc");
+extern const CHBTraceInfo speechEventTrace __asm__("d_09d0603c");
+extern const char msgEvent[] __asm__("s_096f37d8");
+extern const char msgInvalidNotReady[] __asm__("s_096f3808");
+extern const char msgInvalidIgnored[] __asm__("s_096f3854");
+extern const char msgNotReady[] __asm__("s_096f388c");
+extern const char msgWaiting[] __asm__("s_096f38d0");
+extern const char msgReady[] __asm__("s_096f391c");
+extern const char msgNoHdd[] __asm__("s_096f3970");
+extern const char msgUnknownState[] __asm__("s_096f39c8");
+extern const char msgUnknownData[] __asm__("s_096f39f0");
+extern const char msgRequestError[] __asm__("s_096f3a34");
+extern const char speechFile[] __asm__("s_096f3484");
+extern const char assertRequestError[] __asm__("s_096f3a68");
+extern const char msgSendCommand[] __asm__("s_096f3a8c");
+extern const char msgResultError[] __asm__("s_096f3aac");
+extern const char assertResultError[] __asm__("s_096f3adc");
+extern const char assertUnknownType[] __asm__("s_096f3afc");
 
-struct Msg44E {
-    int pad[6];
-    int type;
-    int code;
+void hbAssert(int line, const char *file, const char *text) __asm__("FUN_0807eea8");
+
+enum {
+    RESULT_OK = 0x200,
+    REQUEST_ERROR = 0x201,
+    RESULT_DATA_OK = 0x202,
+    RESULT_DATA_INVALID = 0x203
 };
 
-typedef void (*Vc44E)(void *, void *);
+enum { UPD_ID_COMMAND = 0x80000000, UPD_ID_STATE = 0xc0000000 };
 
-void sync44E(void *o) __asm__("FUN_0897af0c");
-void fail44E(int line, const char *file, const char *text) __asm__("FUN_0807eea8");
+enum { DEVICE_NOT_READY, DEVICE_WAITING, DEVICE_READY };
 
-void f0897b290(char *self, Msg44E *m) __asm__("FUN_0897b290");
-void f0897b290(char *self, Msg44E *m)
+struct SSpeechEvent {
+    int m_0[6];
+    unsigned m_type;
+    unsigned m_id;
+};
+
+class CSpeechHmiDevice {
+public:
+    const int &state() const { return m_state; }
+    const CHBString &command() const { return m_command; }
+
+private:
+    int m_0[25];
+    int m_state;
+    int m_104[2];
+    CHBString m_command;
+};
+
+class CSSSPresCtrlStub {
+public:
+    virtual ~CSSSPresCtrlStub();
+    virtual void s2();
+    virtual void s3();
+    virtual void updateGcfState(const int &state);
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void sendCommand(const CHBString &command);
+
+private:
+    int m_4[33];
+};
+
+class CSSSPresCtrl : public CSSSPresCtrlStub {
+public:
+    void onSpeechEvent(const SSpeechEvent &event) __asm__("FUN_0897b290");
+
+private:
+    void resolveLanguageList() __asm__("FUN_0897af0c");
+
+    int m_136[28];
+    CSpeechHmiDevice *m_speechDevice;
+    int m_252[4];
+    int m_hddState;
+    int m_speechState;
+};
+
+void CSSSPresCtrl::onSpeechEvent(const SSpeechEvent &event)
 {
-    CHBTrace trace(&trace0897b290);
-    unsigned type = m->type;
-    unsigned code = m->code;
-    trace.info(s1_0897b290, code, type);
-    CHBString s;
+    CHBTrace trace(&speechEventTrace);
+    unsigned type = event.m_type;
+    unsigned id = event.m_id;
+    trace.info(msgEvent, id, type);
+    CHBString command;
     switch (type) {
-    case 0x203:
-        if (code == 0xc0000000) {
-            int a3 = 0;
-            *(int *)(self + 0x110) = a3;
-            ((Vc44E) * (int *)(*(char **)self + 16))(self, &a3);
-            trace.warning(s2_0897b290);
-            sync44E(self);
+    case RESULT_DATA_INVALID:
+        if (id == UPD_ID_STATE) {
+            m_speechState = 0;
+            updateGcfState(0);
+            trace.warning(msgInvalidNotReady);
+            resolveLanguageList();
         } else {
-            trace.warning(s3_0897b290, code);
+            trace.warning(msgInvalidIgnored, id);
         }
         break;
-    case 0x202:
-        if (code == 0xc0000000) {
-            int *ps = (int *)(*(char **)(self + 0xf8) + 100);
-            register int st __asm__("r2") = *ps;
-            int one = 1;
-            int a0;
-            int a1;
-            int a2;
-            int a2b;
-            switch (st) {
-            case 0:
-                a0 = st;
-                *(int *)(self + 0x110) = st;
-                ((Vc44E) * (int *)(*(char **)self + 16))(self, &a0);
-                trace.info(s4_0897b290);
+    case RESULT_DATA_OK:
+        if (id == UPD_ID_STATE) {
+            const int state = m_speechDevice->state();
+            switch (state) {
+            case DEVICE_NOT_READY:
+                m_speechState = 0;
+                updateGcfState(0);
+                trace.info(msgNotReady);
                 break;
-            case 1:
-                a1 = 0;
-                *(int *)(self + 0x110) = a1;
-                ((Vc44E) * (int *)(*(char **)self + 16))(self, &a1);
-                trace.info(s5_0897b290);
+            case DEVICE_WAITING:
+                m_speechState = 0;
+                updateGcfState(0);
+                trace.info(msgWaiting);
                 break;
-            case 2: {
-                char *q = self + 0xfc;
-                int v = *(int *)(q + 16);
-                *(int *)(q + 20) = one;
-                if (v == 1) {
-                    a2 = v;
-                    ((Vc44E) * (int *)(*(char **)self + 16))(self, &a2);
-                    trace.info(s6_0897b290);
+            case DEVICE_READY:
+                m_speechState = 1;
+                if (m_hddState == 1) {
+                    updateGcfState(1);
+                    trace.info(msgReady);
                 } else {
-                    a2b = 0;
-                    ((Vc44E) * (int *)(*(char **)self + 16))(self, &a2b);
-                    trace.info(s7_0897b290);
+                    updateGcfState(0);
+                    trace.info(msgNoHdd);
                 }
                 break;
-            }
             default:
-                trace.info(s8_0897b290, st);
+                trace.info(msgUnknownState, state);
                 break;
             }
-            sync44E(self);
+            resolveLanguageList();
         } else {
-            trace.info(s9_0897b290, code);
+            trace.info(msgUnknownData, id);
         }
         break;
-    case 0x201:
+    case REQUEST_ERROR:
     case 0x204:
     case 0x205:
-        trace.error(s10_0897b290, code);
-        fail44E(0x12c, file_0897b290, s11_0897b290);
+        trace.error(msgRequestError, id);
+        hbAssert(300, speechFile, assertRequestError);
         break;
-    case 0x200:
-        if (code == 0x80000000) {
-            s = *(CHBString *)(*(char **)(self + 0xf8) + 112);
+    case RESULT_OK:
+        if (id == UPD_ID_COMMAND) {
+            command = m_speechDevice->command();
             if (trace.isEnabled(64))
-                trace.debug(s12_0897b290, *(char **)&s + 17);
-            ((Vc44E) * (int *)(*(char **)self + 32))(self, &s);
+                trace.debug(msgSendCommand, command.c_str());
+            sendCommand(command);
         } else {
-            trace.error(s13_0897b290, code);
-            fail44E(0x139, file_0897b290, s14_0897b290);
+            trace.error(msgResultError, id);
+            hbAssert(313, speechFile, assertResultError);
         }
         break;
     default:
-        fail44E(0x13e, file_0897b290, s15_0897b290);
+        hbAssert(318, speechFile, assertUnknownType);
         break;
     }
 }

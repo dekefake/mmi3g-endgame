@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "player.h"
 
-int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 int itostr(int value, char **out);
 
 struct PlayTTSParam {
@@ -24,7 +23,7 @@ int playerStartTTS(struct PlayTTSParam *param, struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerStartTTS(), invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 1;
-    } else if (inst->f100 == 0) {
+    } else if (inst->decoderMgr == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerStartTTS(), invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 1;
@@ -57,7 +56,7 @@ int playerStartTTS(struct PlayTTSParam *param, struct PromptInst *inst)
                     if (itostr(inst->f204, &scrapTime) != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerStartTTS(), itostr() failed");
                     } else {
-                        if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, "TTSScrapTimeID",
+                        if (StarRec_DecoderMgr_SetParam(inst->decoderMgr, inst->ttsDecoder, "TTSScrapTimeID",
                             scrapTime) != 0) {
                             CDispatcher_SendError2Router(inst->cdispatcher,
                                 "prompt: playerStartTTS(), can not set output scrap time in TTS decoder !");

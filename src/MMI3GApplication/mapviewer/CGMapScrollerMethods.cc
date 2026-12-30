@@ -1,13 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBTimer.h"
 
 class CTmcLocationTables;
-
-class CHBTimer {
-public:
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
-
-    int m_0;
-};
 
 class CGMapScroller {
 public:
@@ -16,7 +11,7 @@ public:
 private:
     int m_0[5];
     CHBTimer m_availableLocationTables;
-    int m_24[7];
+    int m_24[4];
     int m_52;
 };
 

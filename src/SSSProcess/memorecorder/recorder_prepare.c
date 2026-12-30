@@ -329,7 +329,7 @@ int sRecorder_PersDataMemoGetFileName(struct sRecorder *rec, const char *group, 
             ret = 7;
         } else {
             if (rec->memoFilePath == 0) {
-                if (SS_GetMemoPath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
+                if (SS_GetFilePath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
                     CDC_ThrowMsg(rec->cdispatcher, "sRecorder_PersDataMemoGetFileName(): SS_GetMemoPath() failed.",
                         "sss/SW/memorecorder/recorder.c", 3671, 1, 1);
                     ret = 7;

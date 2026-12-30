@@ -144,7 +144,9 @@ public:
     unsigned short m_cycle;
     char m_unknown5698[10];
     int m_vehicleId;
-    char m_unknown5712[508];
+    char m_unknown5712[76];
+    int m_5788;
+    char m_pad5792[428];
 };
 
 class CPosWriter {

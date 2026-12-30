@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
-int GdmRes_FinishExtern(struct GdmRes *res, int id) __asm__("FUN_080a80e4");
-
 int GdmRes_FinishExtern(struct GdmRes *res, int id)
 {
     int len;

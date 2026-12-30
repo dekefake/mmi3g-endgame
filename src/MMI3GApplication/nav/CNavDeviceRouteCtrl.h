@@ -159,6 +159,16 @@ struct CNavRouteSegments {
     unsigned char m_last;
 };
 
+struct SNavTripDestination {
+    SNavTripDestination(const SNavTripDestination &other);
+    ~SNavTripDestination();
+
+    unsigned char m_routeHandle;
+    int m_criteria;
+    unsigned char m_isDynamic;
+    int m_options;
+};
+
 struct CSNCNavRouteMessage;
 
 class CSNCNavRouteProxy : public CHBRequestProxy {
@@ -185,10 +195,12 @@ public:
     const int &errorCode() const { return m_errorCode; }
     const int &errorInfo() const { return m_errorInfo; }
 
-    int m_20[24];
+    int m_20[20];
+    SNavTripDestination m_destination;
     unsigned char m_capacity;
     CNavRouteStatus m_status;
-    int m_152[16];
+    int m_destinationState;
+    int m_156[15];
     int m_tripStored;
     int m_220[11];
     CMostHandle m_handle;

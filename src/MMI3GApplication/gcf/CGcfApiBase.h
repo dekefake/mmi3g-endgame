@@ -7,21 +7,10 @@
 #include "CHBList.h"
 #include "CGcfMessage.h"
 #include "CGScpApi.h"
+#include "CHBTimer.h"
 
 class CGcfApiBase;
 class CHBTimerListener;
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-
-private:
-    int m_0[4];
-};
 
 class CSGEvent {
 public:

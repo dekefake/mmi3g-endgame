@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-static inline int SAIP_CreateSSEVersionList(struct Saip *saip, struct GCFListFV **list)
+static inline int saip_CreateDefVersionList(struct Saip *saip, struct GCFFV **list)
 {
     const char *name;
-    struct GCFListFV *fv;
+    struct GCFFV *fv;
     int count;
     int *numbers;
     const char *version;
@@ -72,10 +72,10 @@ static inline int SAIP_CreateSSEVersionList(struct Saip *saip, struct GCFListFV 
     return ret;
 }
 
-static inline int SAIP_CreateAudioInVersionList(struct GCFListFV **list)
+static inline int SAIP_CreateAudioInVersionList(struct GCFFV **list)
 {
     int ret = 1;
-    struct GCFListFV *sub;
+    struct GCFFV *sub;
 
     *list = 0;
     sub = 0;
@@ -88,7 +88,7 @@ static inline int SAIP_CreateAudioInVersionList(struct GCFListFV **list)
         ret = 3;
         *list = 0;
     } else {
-        sub->elem = 0;
+        sub->value.list = 0;
         sub->type = 5;
         if (GCFStruct_AppendListFV(*list, sub) != 0) {
             GCFStruct_FreeFV(*list);
@@ -99,13 +99,13 @@ static inline int SAIP_CreateAudioInVersionList(struct GCFListFV **list)
     return ret;
 }
 
-static inline int SAIP_SendVersionResponse(struct Saip *saip, struct GCFStruct *gcf)
+static inline int saip_BuildAndSendGetVersionResp(struct Saip *saip, struct GCFStruct *gcf)
 {
     int ret = 1;
     struct GCFStruct *resp = 0;
     void *cdispatcher = 0;
     const char *name = 0;
-    struct GCFListFV *list = 0;
+    struct GCFFV *list = 0;
 
     if (saip == 0) {
         ret = 0;
@@ -125,7 +125,7 @@ static inline int SAIP_SendVersionResponse(struct Saip *saip, struct GCFStruct *
         }
         if (ret == 1) {
             list = 0;
-            if (SAIP_CreateSSEVersionList(saip, &list) == 1) {
+            if (saip_CreateDefVersionList(saip, &list) == 1) {
                 if (GCFStruct_AppendFV(resp, list) != 0) {
                     ret = 0;
                     GCFStruct_FreeFV(list);
@@ -168,8 +168,6 @@ static inline int SAIP_SendVersionResponse(struct Saip *saip, struct GCFStruct *
     return ret;
 }
 
-int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_08093890");
-
 int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf)
 {
     int ret = 0;
@@ -177,12 +175,12 @@ int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf)
 
     if (saip == 0 || gcf == 0) {
         ret = 1;
-    } else if (gcf->type != 1) {
+    } else if (gcf->type != GCF_CALL) {
         SAIP_SendError(saip, "SAIP_GetVersionCB: Invalid GCF message type.");
         ret = 1;
     } else {
         SAIP_GetName(saip, &name);
-        SAIP_SendVersionResponse(saip, gcf);
+        saip_BuildAndSendGetVersionResp(saip, gcf);
     }
     return ret;
 }

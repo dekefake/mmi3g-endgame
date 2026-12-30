@@ -1,20 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN13CTunerFSMBaseC2Ev=0x0808581c _ZN17CTunerFSMTriggersC2Ev=0x08351da0 _ZN14CTunerFSMTimerC1EP13CTunerFSMBase=0x08094968 _ZN13STunerStationC1Ev=0x08445f9c _ZTV18CTunerExclusiveFSM=0x09491554 _ZN18CTunerExclusiveFSMC1EP22CTunerExclusiveHandler=0x08351dc4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN17CTunerFSMTriggersC2Ev=0x08351da0 _ZN13STunerStationC1Ev=0x08445f9c _ZTV18CTunerExclusiveFSM=0x09491554 _ZN18CTunerExclusiveFSMC1EP22CTunerExclusiveHandler=0x08351dc4 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
 
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
+
 class CTunerExclusiveHandler;
-
-class CTunerFSMBase {
-public:
-    CTunerFSMBase();
-    virtual void enter();
-    virtual void exit();
-    virtual void trigger();
-    virtual void timeout();
-
-private:
-    int m_4[3];
-};
 
 class CTunerFSMTriggers {
 public:
@@ -26,14 +17,6 @@ private:
     int m_4[3];
 };
 
-class CTunerFSMTimer {
-public:
-    CTunerFSMTimer(CTunerFSMBase *owner);
-
-private:
-    int m_0[4];
-};
-
 struct STunerStation {
     STunerStation();
 
@@ -41,7 +24,7 @@ struct STunerStation {
     unsigned short m_programId;
 };
 
-class CTunerExclusiveFSM : public CTunerFSMBase, public CTunerFSMTriggers {
+class CTunerExclusiveFSM : public CHBTimerListener, public CTunerFSMTriggers {
 public:
     CTunerExclusiveFSM(CTunerExclusiveHandler *handler);
     virtual void enter();
@@ -54,7 +37,7 @@ private:
     EState m_history[STATE_COUNT];
     EState m_state;
     int m_busy;
-    CTunerFSMTimer m_timer;
+    CHBTimer m_timer;
     int m_timeout;
     int m_waveband;
     STunerStation m_switchStation;

@@ -56,23 +56,44 @@ struct CSPHPersistenceSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putByte(char value) __asm__("FUN_090c11b8");
+    bool writeByte(char value)
+    {
+        putByte(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHPersistenceSAAttributes {
     char m_0[100];
@@ -139,239 +160,172 @@ void CSPHPersistenceSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1071, sourceFile);
     CSPHPersistenceSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(writeIntResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(readIntResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_readIntValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_readIntValue1) &&
+              event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(writeBufferResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(readBufferResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_writeIntResult) && event->writeInt64(attributes()->m_writeIntValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const ReadBufferValue1List &list = attributes()->m_readBufferValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putByte(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeByte(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_writeIntValue3))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(writeStringResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(readStringResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_readStringValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) &&
+              event->writeString(attributes()->m_readStringValue1) &&
+              event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000006) {
         trace.info(writeArrayResponse, name(), 2006);
         event->setType(4, 2006);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000007) {
         trace.info(readArrayResponse, name(), 2007);
         event->setType(4, 2007);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_writeIntResult) && event->writeInt64(attributes()->m_writeIntValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const ReadArrayValue1List &list = attributes()->m_readArrayValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_writeIntValue3))
+            result = EVENT_FAILED;
     } else if (id == 0x80000008) {
         trace.info(writeIntSetResponse, name(), 2008);
         event->setType(4, 2008);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000009) {
         trace.info(readIntSetResponse, name(), 2009);
         event->setType(4, 2009);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_writeIntResult) && event->writeInt64(attributes()->m_writeIntValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const ReadArrayValue1List &list = attributes()->m_readIntSetValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_writeIntValue3))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000a) {
         trace.info(writeStringSetResponse, name(), 2010);
         event->setType(4, 2010);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_writeIntResult) &&
+              event->writeInt64(attributes()->m_writeIntValue2) && event->writeInt32(attributes()->m_writeIntValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000b) {
         trace.info(readStringSetResponse, name(), 2011);
         event->setType(4, 2011);
-        event->writeInt32(attributes()->m_writeIntResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_writeIntValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeInt32(attributes()->m_writeIntResult) && event->writeInt64(attributes()->m_writeIntValue2))) {
+            result = EVENT_FAILED;
+        } else {
             const ReadStringSetValue1List &list = attributes()->m_readStringSetValue1;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !event->writeInt32(attributes()->m_writeIntValue3))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000c) {
         trace.info(getVisibleSystemLanguagesResponse, name(), 2012);
         event->setType(4, 2012);
-        event->putString(attributes()->m_getVisibleSystemLanguagesResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeString(attributes()->m_getVisibleSystemLanguagesResult))
+            result = EVENT_FAILED;
     } else if (id == 0x8000000d) {
         trace.info(flushSQLDatabaseResponse, name(), 2013);
         event->setType(4, 2013);
-        event->writeInt32(attributes()->m_writeIntValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_writeIntValue3))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_activeSQLDatabaseMediumValid;
-        event->writeInt32(attributes()->m_activeSQLDatabaseMedium);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(activeSQLDatabaseMediumUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_activeSQLDatabaseMedium) && event->writeInt32(flag(valid)))
+            trace.info(activeSQLDatabaseMediumUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1473, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1475, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1473, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1475, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1482, sourceFile);
-done:
     if (event)
         event->destroy();
 }

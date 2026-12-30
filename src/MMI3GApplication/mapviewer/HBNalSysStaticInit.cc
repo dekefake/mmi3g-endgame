@@ -1,135 +1,51 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _GLOBAL__D_initTrace=0x09373250 _GLOBAL__I_initTrace=0x09373234 _Z41__static_initialization_and_destruction_0ii=0x09372f44 _ZN10CGNalMutexC1Eii=0x080847d8 _ZN10CGNalMutexD1Ev=0x080847ec _ZN12CHBConditionC1Ev=0x0807ff34 _ZN12CHBConditionD1Ev=0x0807ff4c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN16CGNalNetServicesC1Ev=0x093c7804 _ZN16CGNalNetServicesD1Ev=0x093c7884 _ZN9CGNalListC1Ei=0x08de13ac _ZN9CGNalListD1Ev=0x0805f374 deinitTrace=0x09d8d934 initTrace=0x09d8d940 lldHandleRxMessageTrace=0x09d8d904 lldResetTrace=0x09d8d910 lldSendMlbMessageTrace=0x09d8d8f8 lldStartTrace=0x09d8d91c nalCondition=0x09d8d7ec nalList=0x09d8d7d4 nalMutex=0x09d8d7e4 nalMutexes=0x09d8d7f8 nalSysAttachI2cInterruptTrace=0x09d8d8e0 nalSysLldBufferFreedTrace=0x09d8d8c8 nalSysLldI2cReceivedTrace=0x09d8d8d4 nalSysLldTransmitI2CTrace=0x09d8d8ec netServices=0x09d8c664 onInitializedTrace=0x09d8d928 */
+#include "CHBTraceInfo.h"
+#include "HBNal.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+class CHBCondition {
+public:
+    CHBCondition();
+    ~CHBCondition();
 
-class CGMutex;
-class CGNalHeap;
-class CGNalList;
-class CHBCondition;
-
-void constructMutex(CGMutex *mutex, int count, int flags) __asm__("FUN_080847d8");
-void destroyMutex(CGMutex *mutex) __asm__("FUN_080847ec");
-void constructCondition(CHBCondition *condition) __asm__("FUN_0807ff34");
-void destroyCondition(CHBCondition *condition) __asm__("FUN_0807ff4c");
-void constructHeap(CGNalHeap *heap) __asm__("FUN_093c7804");
-void destroyHeap(CGNalHeap *heap) __asm__("FUN_093c7884");
-void constructList(CGNalList *list, int capacity) __asm__("FUN_08de13ac");
-void destroyList(CGNalList *list) __asm__("FUN_0805f374");
-
-struct CGNalMutex {
-    int m_data[2];
+private:
+    int m_data[3];
 };
 
-extern CGNalMutex nalMutexes[26] __asm__("d_09d8d7f8");
-extern CHBCondition nalCondition __asm__("d_09d8d7ec");
-extern CGNalHeap nalHeap __asm__("d_09d8c664");
-extern CGMutex nalMutex __asm__("d_09d8d7e4");
-extern CGNalList nalList __asm__("d_09d8d7d4");
-extern const CHBTraceInfo traceHBNalSysInit __asm__("d_09d8d940");
-extern const char textHBNalSysInit[] __asm__("s_09a19c94");
-extern const CHBTraceInfo traceHBNalSysDeinit __asm__("d_09d8d934");
-extern const char textHBNalSysDeinit[] __asm__("s_09a19cc0");
-extern const CHBTraceInfo traceHBNalSysOnInitialized __asm__("d_09d8d928");
-extern const char textHBNalSysOnInitialized[] __asm__("s_09a19cec");
-extern const CHBTraceInfo traceHBNalSysLldStart __asm__("d_09d8d91c");
-extern const char textHBNalSysLldStart[] __asm__("s_09a19d20");
-extern const CHBTraceInfo traceHBNalSysLldReset __asm__("d_09d8d910");
-extern const char textHBNalSysLldReset[] __asm__("s_09a19d50");
-extern const CHBTraceInfo traceHBNalSysLldHandleRxMessage __asm__("d_09d8d904");
-extern const char textHBNalSysLldHandleRxMessage[] __asm__("s_09a19d80");
-extern const CHBTraceInfo traceHBNalSysLldSendMlbMessage __asm__("d_09d8d8f8");
-extern const char textHBNalSysLldSendMlbMessage[] __asm__("s_09a19db8");
-extern const CHBTraceInfo traceHBNalSysNalSysLldTransmitI2C __asm__("d_09d8d8ec");
-extern const char textHBNalSysNalSysLldTransmitI2C[] __asm__("s_09a19df0");
-extern const CHBTraceInfo traceHBNalSysNalSysAttachI2cInterrupt __asm__("d_09d8d8e0");
-extern const char textHBNalSysNalSysAttachI2cInterrupt[] __asm__("s_09a19e2c");
-extern const CHBTraceInfo traceHBNalSysNalSysLldI2cReceived __asm__("d_09d8d8d4");
-extern const char textHBNalSysNalSysLldI2cReceived[] __asm__("s_09a19e6c");
-extern const CHBTraceInfo traceHBNalSysNalSysLldBufferFreed __asm__("d_09d8d8c8");
-extern const char textHBNalSysNalSysLldBufferFreed[] __asm__("s_09a19ea8");
+class CGNalList {
+public:
+    CGNalList(int capacity);
+    ~CGNalList();
 
-void staticInitHBNalSys(int initialize, int priority) __asm__("FUN_09372f44");
+private:
+    int m_data[4];
+};
 
-void staticInitHBNalSys(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysInit, textHBNalSysInit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysDeinit, textHBNalSysDeinit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysOnInitialized, textHBNalSysOnInitialized);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysLldStart, textHBNalSysLldStart);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysLldReset, textHBNalSysLldReset);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysLldHandleRxMessage, textHBNalSysLldHandleRxMessage);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysLldSendMlbMessage, textHBNalSysLldSendMlbMessage);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysNalSysLldTransmitI2C, textHBNalSysNalSysLldTransmitI2C);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysNalSysAttachI2cInterrupt, textHBNalSysNalSysAttachI2cInterrupt);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysNalSysLldI2cReceived, textHBNalSysNalSysLldI2cReceived);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceHBNalSysNalSysLldBufferFreed, textHBNalSysNalSysLldBufferFreed);
-    if (int now = priority == 0xffff && initialize == 1) {
-        CGNalMutex *mutex = nalMutexes;
-        for (int i = 25;; --i) {
-            if (i == -1)
-                break;
-            constructMutex((CGMutex *)mutex, 1, 0);
-            ++mutex;
-        }
-    }
-    if (int now = priority == 0xffff && initialize == 1)
-        constructCondition(&nalCondition);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructHeap(&nalHeap);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&nalMutex, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructList(&nalList, 10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyList(&nalList);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&nalMutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyHeap(&nalHeap);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyCondition(&nalCondition);
-    if (int now = priority == 0xffff && initialize == 0) {
-        CGNalMutex *mutex = nalMutexes + 26;
-        for (;;) {
-            if (mutex == nalMutexes)
-                break;
-            --mutex;
-            destroyMutex((CGMutex *)mutex);
-        }
-    }
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysNalSysLldBufferFreed);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysNalSysLldI2cReceived);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysNalSysAttachI2cInterrupt);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysNalSysLldTransmitI2C);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysLldSendMlbMessage);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysLldHandleRxMessage);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysLldReset);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysLldStart);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysOnInitialized);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysDeinit);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceHBNalSysInit);
-}
+extern const char initTraceName[] __asm__("s_09a19c94");
+extern const char deinitTraceName[] __asm__("s_09a19cc0");
+extern const char onInitializedTraceName[] __asm__("s_09a19cec");
+extern const char lldStartTraceName[] __asm__("s_09a19d20");
+extern const char lldResetTraceName[] __asm__("s_09a19d50");
+extern const char lldHandleRxMessageTraceName[] __asm__("s_09a19d80");
+extern const char lldSendMlbMessageTraceName[] __asm__("s_09a19db8");
+extern const char nalSysLldTransmitI2CTraceName[] __asm__("s_09a19df0");
+extern const char nalSysAttachI2cInterruptTraceName[] __asm__("s_09a19e2c");
+extern const char nalSysLldI2cReceivedTraceName[] __asm__("s_09a19e6c");
+extern const char nalSysLldBufferFreedTraceName[] __asm__("s_09a19ea8");
+
+CHBTraceInfo initTrace(initTraceName);
+CHBTraceInfo deinitTrace(deinitTraceName);
+CHBTraceInfo onInitializedTrace(onInitializedTraceName);
+CHBTraceInfo lldStartTrace(lldStartTraceName);
+CHBTraceInfo lldResetTrace(lldResetTraceName);
+CHBTraceInfo lldHandleRxMessageTrace(lldHandleRxMessageTraceName);
+CHBTraceInfo lldSendMlbMessageTrace(lldSendMlbMessageTraceName);
+CHBTraceInfo nalSysLldTransmitI2CTrace(nalSysLldTransmitI2CTraceName);
+CHBTraceInfo nalSysAttachI2cInterruptTrace(nalSysAttachI2cInterruptTraceName);
+CHBTraceInfo nalSysLldI2cReceivedTrace(nalSysLldI2cReceivedTraceName);
+CHBTraceInfo nalSysLldBufferFreedTrace(nalSysLldBufferFreedTraceName);
+CGNalMutex nalMutexes[26];
+CHBCondition nalCondition;
+CGNalNetServices netServices;
+CGNalMutex nalMutex;
+CGNalList nalList(10);

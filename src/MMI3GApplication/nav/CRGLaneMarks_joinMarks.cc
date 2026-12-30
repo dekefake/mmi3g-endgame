@@ -118,7 +118,7 @@ void joinMarks(CRGLaneMarks *const self, SLaneChoice *choice)
         found:
             unsigned char *mark = markAt(self->m_marks, i);
             int index = listLane(listOf(set), j)->m_index;
-            register void *nextMarks __asm__("r9") = self->m_nextMarks;
+            void *nextMarks = self->m_nextMarks;
             *mark = *markAt(nextMarks, index);
             unsigned char *second = markAt(self->m_marks, after);
             *second = *markAt(nextMarks, listLane(listOf(next), k)->m_index);

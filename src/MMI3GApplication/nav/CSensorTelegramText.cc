@@ -68,6 +68,7 @@ public:
 
     int decode(CSentenceReader *reader, SSensorTelegram *telegram, int *size) __asm__("FUN_09383c60");
     void encode(const SSensorTelegram *source, int size) __asm__("FUN_09383e84");
+    void noop() __asm__("FUN_0938369c");
 };
 
 int CSensorTelegramText::decode(CSentenceReader *reader, SSensorTelegram *telegram, int *size)
@@ -155,4 +156,8 @@ void CSensorTelegramText::encode(const SSensorTelegram *source, int size)
             break;
         }
     }
+}
+
+void CSensorTelegramText::noop()
+{
 }

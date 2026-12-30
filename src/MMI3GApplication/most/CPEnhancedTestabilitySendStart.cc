@@ -2,6 +2,9 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ej=0x0807dc60 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
 
 extern const CHBTraceInfo sendInfo __asm__("d_09cf6718");
 extern const char msgPacketSize[] __asm__("s_095da0f8");
@@ -14,28 +17,6 @@ extern const char msgSingleHold[] __asm__("s_095da290");
 extern const char msgDefault[] __asm__("s_095da2e0");
 extern const char msgDataFailed[] __asm__("s_095da33c");
 extern const char msgSendFailed[] __asm__("s_095da378");
-
-class CHBOutputStream {
-public:
-    CHBOutputStream &operator<<(const unsigned char &value) __asm__("FUN_0805e97e");
-
-private:
-    int m_0;
-};
-
-class CHBInputStream {
-private:
-    int m_0;
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream(unsigned size);
-    ~CHBMemoryStream();
-
-private:
-    int m_8[4];
-};
 
 struct CMostMessage {
     int m_0[9];

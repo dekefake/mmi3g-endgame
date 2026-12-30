@@ -4,9 +4,9 @@
 #pragma interface
 #include "../object/CCombiVersion.h"
 #include "../object/CDDVisibilities.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CSPHDataDisplayProxy : public CHBClient {
+class CSPHDataDisplayProxy : public CHBProxyBase {
 public:
     CSPHDataDisplayProxy();
     virtual ~CSPHDataDisplayProxy();

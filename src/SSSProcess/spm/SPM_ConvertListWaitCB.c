@@ -17,17 +17,17 @@ int SPM_ConvertListWaitCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListWaitCB: no Converter instance exists.");
         return 1;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListWaitCB: Invalid GCF message type");
         return 0;
     }
-    switch (SPMConvert_GetState(converter)) {
+    switch (SPMConvertGetState(converter)) {
     case 1:
         if (BuildAndSendSimpleResp(spm->cdispatcher, 1, msg) != 1)
             return 1;
         break;
     case 4:
-        if (SPMConvert_GetError(converter) == 5) {
+        if (SPMConvertGetError(converter) == 5) {
             if (BuildAndSendSimpleResp(spm->cdispatcher, 5, msg) != 1)
                 return 1;
         } else {
@@ -48,21 +48,21 @@ int SPM_ConvertListWaitCB(void *data, struct GCFStruct *msg)
                 return 0;
             return 1;
         }
-        if (SPMConvert_InitResponse(&resp, msg) != 1) {
+        if (SPMConvertInitRespGCFStruct(&resp, msg) != 1) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: SPMConvertInitRespGCFStruct() failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
                 return 0;
             return 1;
         }
-        if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
+        if (SPMMsgAddGCFStructParam(threadMsg, "result_GCFStruct", resp) != 1) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: SPMMsgAddGCFStructParam() failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
                 return 0;
             return 1;
         }
-        if (MsgQueue_SendMsg(SPMConvert_GetQueue(converter), threadMsg, 0) != 0) {
+        if (MsgQueue_SendMsg(SPMConvertGetQueue(converter), threadMsg, 0) != 0) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_ConvertListWaitCB(): ***ERROR*** could not send msg to the convert thread");

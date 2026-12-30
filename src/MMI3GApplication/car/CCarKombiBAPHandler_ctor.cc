@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CCarKombiHandlerC2EPv=0x08865c50 _ZN12CCarKombiSetC1Ei=0x0807dc60 _ZN19CCarKombiBAPHandlerC1EPv=0x08864784 _ZTV19CCarKombiBAPHandler=0x0967394c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CCarKombiHandlerC2EPv=0x08865c50 _ZN19CCarKombiBAPHandlerC1EPv=0x08864784 _ZTV19CCarKombiBAPHandler=0x0967394c _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceCtor __asm__("d_09cfe6cc");
 int createModel(int a, void *handler, int c) __asm__("FUN_0884d544");
@@ -20,12 +21,6 @@ public:
     char m_pad[20];
 };
 
-class CCarKombiSet {
-public:
-    CCarKombiSet(int n);
-    char m_data[24];
-};
-
 class CCarKombiBAPHandler : public CCarKombiHandler {
 public:
     CCarKombiBAPHandler(void *owner);
@@ -37,7 +32,7 @@ public:
     int m_d;
     int m_x;
     int m_y;
-    CCarKombiSet m_set;
+    CHBMemoryStream m_set;
     int m_e;
     int m_f;
     int m_g;

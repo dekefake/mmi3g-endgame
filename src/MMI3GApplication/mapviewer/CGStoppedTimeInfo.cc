@@ -52,3 +52,18 @@ int CGStoppedTimeInfo::isSame(const CGStoppedTimeInfo &other) const
     return name() == other.name() && file() == other.file() && test() == other.test() && line() == other.line() &&
            threadId() == other.threadId() && threadName() == other.threadName();
 }
+
+int CGStoppedTimeInfo::line() const
+{
+    return m_line;
+}
+
+void CGStoppedTimeInfo::setNext(CGStoppedTimeInfo *next)
+{
+    m_next = next;
+}
+
+CGStoppedTimeInfo *CGStoppedTimeInfo::next() const
+{
+    return m_next;
+}

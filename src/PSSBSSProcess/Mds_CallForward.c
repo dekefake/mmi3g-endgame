@@ -39,9 +39,8 @@ void Mds_CallForward(struct Mds *d, struct GPhoneReq *req)
 {
     struct MdsCcfc *a = &req->a;
     char buf[180];
-    int zero = 0;
+    int rc = 0;
 
-    __asm__ ("" : "+r" (zero));
     if (req->a.reason > 6) {
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;
@@ -55,7 +54,7 @@ void Mds_CallForward(struct Mds *d, struct GPhoneReq *req)
     sprintf(d->cmd, "AT+CCFC=%d,%d", a->mode, req->a.reason);
     if (req->a.reason == 3) {
         if (a->mode != 2)
-            a->time = zero;
+            a->time = 0;
         sprintf(buf, ",%s", a->number);
         StarRec_PAL_strcat(d->cmd, buf);
         if (a->fwd != 0) {
@@ -94,6 +93,7 @@ void Mds_CallForward(struct Mds *d, struct GPhoneReq *req)
         else if (a->mode == 5)
             StarRec_PAL_strcpy(d->cmd, "ATD*#004#;\r");
     }
-    if (GPhoneJob_Start(d->job, d->cmd, 10, 0, 40000, Mds_ReqDone, d) != 0)
+    rc = GPhoneJob_Start(d->job, d->cmd, 10, 0, 40000, Mds_ReqDone, d);
+    if (rc != 0)
         GPhoneSrv_Dispatch(d->srv, req, 5, 0);
 }

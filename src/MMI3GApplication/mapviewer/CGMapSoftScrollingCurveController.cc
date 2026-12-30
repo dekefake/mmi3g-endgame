@@ -4,6 +4,8 @@
 #include "CGMapViewportCamera.h"
 #include "CHBTrace.h"
 
+void *operator new(unsigned size) throw();
+
 extern const CHBTraceInfo traceScroll __asm__("d_09d8bdbc");
 extern const CHBTraceInfo traceProcessTimer __asm__("d_09d8bdb0");
 extern const char msgScroll[] __asm__("s_09a16d5c");
@@ -131,4 +133,14 @@ void CGMapSoftScrollingCurveController::processTimerEvent()
             m_scroller->start(m_profile->getOffset(), m_stepInterval);
         }
     }
+}
+
+class CGMapServiceFactory {
+public:
+    CGMapSoftScrollingCurveController *createMapSoftScrollingCurveController(CGMapView *view) __asm__("FUN_08d33350");
+};
+
+CGMapSoftScrollingCurveController *CGMapServiceFactory::createMapSoftScrollingCurveController(CGMapView *view)
+{
+    return new CGMapSoftScrollingCurveController(view);
 }

@@ -66,3 +66,23 @@ int SotAcdCDConfig::hasFiles() const
     }
     return result;
 }
+
+int SotAcdCDConfig::isReady() const
+{
+    return m_isReady;
+}
+
+void SotAcdCDConfig::clearNew()
+{
+    m_isNew = 0;
+}
+
+int SotAcdCDConfig::isInserted() const
+{
+    return m_isInserted;
+}
+
+int SotAcdCDConfig::isForeign() const
+{
+    return m_isForeign;
+}

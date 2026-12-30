@@ -18,7 +18,7 @@ int inflateInit_(struct SpellmInflate *stream, const char *version, int size);
 int inflate(struct SpellmInflate *stream, int flush);
 void *Spellm_Alloc(void *opaque, unsigned int num, unsigned int size) __asm__("FUN_080cd678");
 void Spellm_FreeBlock(void *opaque, void *p) __asm__("FUN_080cd6b4");
-int TtsUtil_1827(struct Spellm *spellm, int num) __asm__("FUN_080d2e18");
+int Spellm_SetBytesPerUnit(struct Spellm *spellm, int num) __asm__("FUN_080d2e18");
 void TtsData_FindPhone(struct Spellm *spellm, int key, unsigned short *first, unsigned short *second) __asm__(
     "FUN_080cd632");
 int TtsData_ReadPhone(struct Spellm *spellm, const char **text, unsigned short *first, unsigned short *second,
@@ -553,7 +553,7 @@ int Spellm_Load(struct Spellm *spellm, const char *data, int size)
         buffers->type--;
         if (buffers->type != 0 ? stream->f56 != 4 : stream->f56 != 106)
             FAIL(3);
-        ret = TtsUtil_1827(spellm, stream->numParams);
+        ret = Spellm_SetBytesPerUnit(spellm, stream->numParams);
         if (ret != 0)
             FAIL(ret);
         *(int *)spellm->f136 = 0;

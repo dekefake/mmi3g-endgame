@@ -265,56 +265,51 @@ int CCdmNobssManagement::checkHeader()
     }
     if (!checkChecksumOfHeader()) {
         print(g_infoLog, g_invalidCrc);
-        goto failed;
-    }
-    if (m_header->m_magic != HeaderMagic) {
+    } else if (m_header->m_magic != HeaderMagic) {
         print(g_infoLog, g_magicDiffers, m_header->m_magic, HeaderMagic);
-        goto failed;
-    }
-    if (m_header->m_memory != getMemoryStart()) {
-        print(g_infoLog, g_adjustPointers, m_header->m_memory, getMemoryStart());
-        if (!adjustPointers())
-            goto failed;
-    }
-    int i;
-    for (i = 0; i < DriverCount; i++) {
-        if (!m_header->m_drivers[i].m_discs) {
-            if (m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_size || m_header->m_drivers[i].m_priority || m_header->m_drivers[i].m_checksum) {
-                print(g_infoLog, g_removingEntry, i, describeDriver(&m_header->m_drivers[i]));
-                initDriverInfo(&m_header->m_drivers[i]);
+    } else if (m_header->m_memory != getMemoryStart() &&
+               (print(g_infoLog, g_adjustPointers, m_header->m_memory, getMemoryStart()), !adjustPointers())) {
+    } else {
+        int i;
+        for (i = 0; i < DriverCount; i++) {
+            if (!m_header->m_drivers[i].m_discs) {
+                if (m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_size || m_header->m_drivers[i].m_priority || m_header->m_drivers[i].m_checksum) {
+                    print(g_infoLog, g_removingEntry, i, describeDriver(&m_header->m_drivers[i]));
+                    initDriverInfo(&m_header->m_drivers[i]);
+                }
+            } else {
+                if (!m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_data < m_data
+                    || m_header->m_drivers[i].m_data + m_header->m_drivers[i].m_size > m_end) {
+                    REPORT(g_entryOutOfRange, -1, 369, i, describeDriver(&m_header->m_drivers[i]));
+                    goto failed;
+                }
+                int checksum = calcChecksum(0, m_header->m_drivers[i].m_data, m_header->m_drivers[i].m_size);
+                if (checksum != m_header->m_drivers[i].m_checksum) {
+                    REPORT(g_entryCrcDiffers, -1, 376, checksum, i, describeDriver(&m_header->m_drivers[i]));
+                    initDriverInfo(&m_header->m_drivers[i]);
+                }
+                print(g_infoLog, g_foundCorrectEntry, i, describeDriver(&m_header->m_drivers[i]));
             }
-        } else {
-            if (!m_header->m_drivers[i].m_data || m_header->m_drivers[i].m_data < m_data
-                || m_header->m_drivers[i].m_data + m_header->m_drivers[i].m_size > m_end) {
-                REPORT(g_entryOutOfRange, -1, 369, i, describeDriver(&m_header->m_drivers[i]));
+        }
+        for (i = 0; i < DiscCount; i++) {
+            if (m_header->m_directoryCount[i])
+                print(g_infoLog, g_foundDiscEntry, i, describeDisc(&m_header->m_directoryCount[i]));
+        }
+        for (i = 0; i < DiscCount; i++) {
+            int mask = 1 << i;
+            int count = 0;
+            for (int j = 0; j < DriverCount; j++) {
+                if (mask & m_header->m_drivers[j].m_discs)
+                    count++;
+            }
+            if (count != m_header->m_directoryCount[i]) {
+                REPORT(g_directoryCountDiffers, -1, 415, count, m_header->m_directoryCount[i], i);
                 goto failed;
             }
-            int checksum = calcChecksum(0, m_header->m_drivers[i].m_data, m_header->m_drivers[i].m_size);
-            if (checksum != m_header->m_drivers[i].m_checksum) {
-                REPORT(g_entryCrcDiffers, -1, 376, checksum, i, describeDriver(&m_header->m_drivers[i]));
-                initDriverInfo(&m_header->m_drivers[i]);
-            }
-            print(g_infoLog, g_foundCorrectEntry, i, describeDriver(&m_header->m_drivers[i]));
         }
+        print(g_infoLog, g_checkHeaderOk);
+        return 0;
     }
-    for (i = 0; i < DiscCount; i++) {
-        if (m_header->m_directoryCount[i])
-            print(g_infoLog, g_foundDiscEntry, i, describeDisc(&m_header->m_directoryCount[i]));
-    }
-    for (i = 0; i < DiscCount; i++) {
-        int mask = 1 << i;
-        int count = 0;
-        for (int j = 0; j < DriverCount; j++) {
-            if (mask & m_header->m_drivers[j].m_discs)
-                count++;
-        }
-        if (count != m_header->m_directoryCount[i]) {
-            REPORT(g_directoryCountDiffers, -1, 415, count, m_header->m_directoryCount[i], i);
-            goto failed;
-        }
-    }
-    print(g_infoLog, g_checkHeaderOk);
-    return 0;
 failed:
     print(g_infoLog, g_checkHeaderFailed);
     initHeader();

@@ -169,6 +169,11 @@ ch_hash_elem *ch_hash::next_item(ch_hash_elem *p)
     return 0;
 }
 
+ch_hash_elem::ch_hash_elem(void *key, void *inf, ch_hash_elem *next)
+    : k(key), i(inf), succ(next)
+{
+}
+
 ch_hash_elem *ch_hash::first_item()
 {
     ch_hash_elem *p = 0;

@@ -115,7 +115,9 @@ public:
     char m_reservedVisible[1460 - 1292];
     int m_isKindVisible[8];
     int m_isAnyKindVisible;
-    char m_reservedTexts[1588 - 1496];
+    char m_reservedTexts[32];
+    int m_mode;
+    char m_pad1532[56];
     int m_areFlagsVisible;
     char m_reservedFlags[1616 - 1592];
     void *m_texts;

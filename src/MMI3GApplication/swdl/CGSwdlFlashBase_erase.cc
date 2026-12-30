@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivsi3_i4=0x0804a33c _ZN16CSwdlFlashDeviceC1Ev=0x086edb54 _ZN16CSwdlFlashDeviceD1Ev=0x086edb7c printf=0x08048fc4 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo s_eraseTrace __asm__("d_09ce57e4");
 extern const char s_open[] __asm__("s_095cd4e0");
@@ -80,9 +81,7 @@ int CGSwdlFlashBase::erase(unsigned address)
     unsigned start = address / unit * unit;
     unsigned end = address + sectorSize();
     unsigned last = (end + unit - 1) / unit * unit;
-    do {
-        trace.info(s_erasing, start, end - 1, last - 1);
-    } while (0);
+    TRACE_INFO(trace, s_erasing, start, end - 1, last - 1);
     request.m_status = 0;
     request.m_limit = unit;
     request.m_offset = start;
@@ -92,9 +91,7 @@ int CGSwdlFlashBase::erase(unsigned address)
         printf(s_offset, request.m_offset);
         printf(s_limit, request.m_limit);
         status = sendControl(device.fd(), 0x800c0900, &request, sizeof(request), 0);
-        do {
-            printf(s_called, device.fd(), 0x800c0900, sizeof(request), status);
-        } while (0);
+        printf(s_called, device.fd(), 0x800c0900, sizeof(request), status);
         if (status) {
             *errnoAddress() = status;
             trace.info(s_eraseFailed);

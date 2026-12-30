@@ -127,33 +127,35 @@ int xacGetVectorNames(unsigned vector, int kinds, int size, short *count, unsign
         return -1;
     xacLock(g_namesLock);
     mark = xacCheckMark();
+    int isFailed = 0;
     if (mark < 0) {
         xacTrace(s_locked, vector, kinds, size);
-        goto failed;
+    } else {
+        *count = 0;
+        letters = vector & 0x7ffe;
+        part = vector >> 16;
+        area = xacPartArea(part);
+        if (area >= 0) {
+            if ((kinds & 1) && *count < size)
+                xacFindNames(area, part, letters, size, count, names, types);
+            if ((xacHasKind(kinds, 1)) && *count < size) {
+                short added;
+                int error = xacGetLayerNames(0, area, xacPartPlace(part), part, letters, size - *count, &added, names + *count,
+                                             types ? types + *count : 0);
+                *count += added;
+                if (error && !*count)
+                    isFailed = 1;
+            }
+            if (!isFailed) {
+                if (mark != xacCheckMark()) {
+                    xacTrace(s_changed, vector, kinds, size);
+                } else {
+                    xacUnlock(g_namesLock, 4265);
+                    return 0;
+                }
+            }
+        }
     }
-    *count = 0;
-    letters = vector & 0x7ffe;
-    part = vector >> 16;
-    area = xacPartArea(part);
-    if (area < 0)
-        goto failed;
-    if ((kinds & 1) && *count < size)
-        xacFindNames(area, part, letters, size, count, names, types);
-    if ((xacHasKind(kinds, 1)) && *count < size) {
-        short added;
-        int error = xacGetLayerNames(0, area, xacPartPlace(part), part, letters, size - *count, &added, names + *count,
-                                     types ? types + *count : 0);
-        *count += added;
-        if (error && !*count)
-            goto failed;
-    }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_changed, vector, kinds, size);
-        goto failed;
-    }
-    xacUnlock(g_namesLock, 4265);
-    return 0;
-failed:
     xacUnlock(g_namesLock, 4270);
     return -1;
 }

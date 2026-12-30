@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CSceneryLoadedImagesDataD1Ev=0x09367b20 _ZN21CGSceneryLoadedImagesD1Ev=0x09367b6c _ZTV21CGSceneryImageManager=0x09a17ef8 _ZN8CHBMutexC1Ev=0x08081b74 _ZN24CSceneryImageManagerDataC1Ev=0x09367f80 _ZN25CSceneryImageManagerData2C1Ev=0x09367b84 _ZN25CSceneryImageManagerData3C1Ev=0x09368234 _ZN14CGGRTileIdListC1Ei=0x08d13284 _ZN21CGSceneryImageManagerC1Ei=0x0936824c */
 
 #pragma interface
 
+#include "CHBMutex.h"
+
 class CGGRTileIdList {
 public:
     CGGRTileIdList(int value);
-
-    int m_0;
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
 
     int m_0;
 };
@@ -44,7 +39,6 @@ public:
     virtual ~CGSceneryImageManager();
 
     CHBMutex m_4;
-    int m_8;
     CSceneryImageManagerData m_12;
     int m_16[15];
     CSceneryImageManagerData2 m_76;

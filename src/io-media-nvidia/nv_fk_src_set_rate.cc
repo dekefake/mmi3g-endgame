@@ -1,5 +1,7 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __fpscr_values=0x0837a6b4 */
+#include <list>
+
 struct fk_listener {
     virtual void l0();
     virtual void l1();
@@ -12,20 +14,6 @@ struct fk_lst_obj {
     virtual void f0();
     virtual void f1();
     virtual void set_rate(float r);
-};
-
-struct fk_link {
-    fk_link *next;
-    fk_link *prev;
-};
-
-struct fk_node {
-    fk_link link;
-    fk_lst_obj *obj;
-};
-
-struct fk_it {
-    fk_link *n;
 };
 
 struct fk_guard {
@@ -59,7 +47,7 @@ struct fk_src {
     char pad1[24];
     fk_sub sub;
     char pad2[48];
-    fk_node *list;
+    std::list<fk_lst_obj *> list;
     float rate;
     float dir;
     char pad3[20];
@@ -73,31 +61,6 @@ struct fk_src {
             listener->notify(id, ev);
     }
 };
-
-static inline void fk_begin(fk_it *it, fk_node **l)
-{
-    it->n = (*l)->link.next;
-}
-
-static inline void fk_end(fk_it *it, fk_node **l)
-{
-    it->n = (fk_link *)*l;
-}
-
-static inline int fk_ne(const fk_it *a, const fk_it *b)
-{
-    return a->n != b->n;
-}
-
-static inline fk_lst_obj *fk_deref(const fk_it *it)
-{
-    return ((fk_node *)*(fk_link *volatile *)&it->n)->obj;
-}
-
-static inline void fk_next(fk_it *it)
-{
-    it->n = it->n->next;
-}
 
 int fk_src_set_rate(fk_src *s, float r) __asm__("FUN_08179780");
 int fk_src_set_rate(fk_src *s, float r)
@@ -124,16 +87,8 @@ int fk_src_set_rate(fk_src *s, float r)
     s->rate = r;
     if (r != 0.0)
         s->dir = r;
-    {
-        fk_it it;
-        fk_it end;
-        for (fk_begin(&it, &s->list), fk_end(&end, &s->list); fk_ne(&it, &end);
-             fk_next(&it), fk_end(&end, &s->list)) {
-            fk_lst_obj *o = fk_deref(&it);
-            o->set_rate(r);
-        }
-        __asm__("" : : "m"(it), "m"(end));
-    }
+    for (std::list<fk_lst_obj *>::iterator it = s->list.begin(); it != s->list.end(); ++it)
+        (*it)->set_rate(r);
     if (!s->player)
         return 0x8000000a;
     return fk_player_set_rate(s->player, r);

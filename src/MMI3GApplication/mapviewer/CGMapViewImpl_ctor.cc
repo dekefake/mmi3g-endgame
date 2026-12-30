@@ -3,6 +3,7 @@
 
 #include "CHBList.h"
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -142,15 +143,6 @@ public:
 
 private:
     char m_4[612];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    char m_4[16];
 };
 
 class CSGNavAppEventListener {

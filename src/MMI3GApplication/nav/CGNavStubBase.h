@@ -3,7 +3,7 @@
 
 #pragma interface
 
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CGNavStubBase {
 public:

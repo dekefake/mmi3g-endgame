@@ -1,7 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN22CTelephonyPresCtrlStubC2Ev=0x091b2894 _ZN13CIOControllerC2EPKc=0x0918090c _ZN18CBluetoothPresCtrlC2EPKc=0x0913334c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN13CHBDeviceBaseC2Ev=0x08075388 _ZN25CTelephonyDevCtrlListenerC2Ev=0x089836e8 _ZN18CBluetoothListenerC2Ev=0x0913c34c _ZN19CCarServicePresCtrlC2EPKc=0x0916012c _ZN18CTelephonyPresCtrlC1Ev=0x08981ac8 _ZTV18CTelephonyPresCtrl=0x096f3f6c _ZN19CBTTelephonyDevCtrlC1EP18CTelephonyPresCtrlPKci=0x08993aac _ZN20CNADTelephonyDevCtrlC1EP18CTelephonyPresCtrlPKci=0x0899349c _ZN10CBluePhoneC1EP18CTelephonyPresCtrlPKc=0x0899053c _ZN9CNADPhoneC1EP18CTelephonyPresCtrlPKc=0x0898d4fc _ZN15CCallFSMActionsC1EP18CTelephonyPresCtrl=0x08998aa0 _ZN16CPhoneFSMActionsC1EP18CTelephonyPresCtrl=0x08995bac _ZN19CTelephonyCallTableC1Ev=0x0898cd2c _ZN18CTelephonyServicesC1EP18CTelephonyPresCtrl=0x089a291c _ZN18CTelephonySettingsC1EP18CTelephonyPresCtrl=0x0899cb14 _ZN19CTelephonyCallListsC1EP18CTelephonyPresCtrl=0x08989b64 _ZN13CTelephonySimC1EP18CTelephonyPresCtrl=0x08988080 _ZN23CTelephonySupplementaryC1EP18CTelephonyPresCtrl=0x089885b8 _ZN17CTelephonyNetworkC1EP18CTelephonyPresCtrl=0x08986e6c _ZN18CTelephonyMessagesC1EP18CTelephonyPresCtrl=0x089840e4 _ZN15CTelephonyAudioC1Ei=0x08984020 _ZN24CTelephonyPresCtrlTracerC1EP18CTelephonyPresCtrl=0x089851ac _ZN18STelephonyDialDataC1Ev=0x08732720 _ZN15CTelephonyDebugC1EP18CTelephonyPresCtrl=0x08983d98 _ZN8CCallFSMC1EP15CCallFSMActions=0x092220d8 _ZN9CPhoneFSMC1EP16CPhoneFSMActions=0x0921aeb8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListD1Ev=0x0804d4b0 _ZN16STelephonyStatusC1Ev=0x08736698 _ZN16STelephonyStatusD1Ev=0x08736718 _ZN10SIOContextC1Ei=0x08386b84 _ZN10SIOContextD1Ev=0x0835cd58 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN22CTelephonyPresCtrlStubC2Ev=0x091b2894 _ZN13CIOControllerC2EPKc=0x0918090c _ZN18CBluetoothPresCtrlC2EPKc=0x0913334c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN9CHBObjectC2Ev=0x08075388 _ZN25CTelephonyDevCtrlListenerC2Ev=0x089836e8 _ZN18CBluetoothListenerC2Ev=0x0913c34c _ZN19CCarServicePresCtrlC2EPKc=0x0916012c _ZN18CTelephonyPresCtrlC1Ev=0x08981ac8 _ZTV18CTelephonyPresCtrl=0x096f3f6c _ZN19CBTTelephonyDevCtrlC1EP18CTelephonyPresCtrlPKci=0x08993aac _ZN20CNADTelephonyDevCtrlC1EP18CTelephonyPresCtrlPKci=0x0899349c _ZN10CBluePhoneC1EP18CTelephonyPresCtrlPKc=0x0899053c _ZN9CNADPhoneC1EP18CTelephonyPresCtrlPKc=0x0898d4fc _ZN15CCallFSMActionsC1EP18CTelephonyPresCtrl=0x08998aa0 _ZN16CPhoneFSMActionsC1EP18CTelephonyPresCtrl=0x08995bac _ZN19CTelephonyCallTableC1Ev=0x0898cd2c _ZN18CTelephonyServicesC1EP18CTelephonyPresCtrl=0x089a291c _ZN18CTelephonySettingsC1EP18CTelephonyPresCtrl=0x0899cb14 _ZN19CTelephonyCallListsC1EP18CTelephonyPresCtrl=0x08989b64 _ZN13CTelephonySimC1EP18CTelephonyPresCtrl=0x08988080 _ZN23CTelephonySupplementaryC1EP18CTelephonyPresCtrl=0x089885b8 _ZN17CTelephonyNetworkC1EP18CTelephonyPresCtrl=0x08986e6c _ZN18CTelephonyMessagesC1EP18CTelephonyPresCtrl=0x089840e4 _ZN15CTelephonyAudioC1Ei=0x08984020 _ZN24CTelephonyPresCtrlTracerC1EP18CTelephonyPresCtrl=0x089851ac _ZN18STelephonyDialDataC1Ev=0x08732720 _ZN15CTelephonyDebugC1EP18CTelephonyPresCtrl=0x08983d98 _ZN8CCallFSMC1EP15CCallFSMActions=0x092220d8 _ZN9CPhoneFSMC1EP16CPhoneFSMActions=0x0921aeb8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN16STelephonyStatusC1Ev=0x08736698 _ZN16STelephonyStatusD1Ev=0x08736718 _ZN10SIOContextC1Ei=0x08386b84 _ZN10SIOContextD1Ev=0x0835cd58 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
+#include "CHBObject.h"
+#include "CHBTimer.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo telephonyCtorTrace __asm__("d_09d06374");
 extern const char nameIOController[] __asm__("s_096f70c0");
@@ -29,16 +34,6 @@ CMicrophoneDevCtrl *connectMicrophone(const char *name) __asm__("FUN_08fb5e9c");
 int startSpeechIO(const char *name) __asm__("FUN_089c8290");
 int startMicrophone(const char *name) __asm__("FUN_08fb5e80");
 void setTelephonyReady(int ready, int reason) __asm__("FUN_09027f24");
-
-class CStringList {
-public:
-    CStringList();
-    ~CStringList();
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-
-private:
-    int m_0[4];
-};
 
 struct STelephonyStatus {
     STelephonyStatus();
@@ -146,7 +141,7 @@ public:
     virtual void s86();
     virtual void s87();
     virtual void s88();
-    void setEmergencyNumbers(const CStringList &numbers) __asm__("FUN_091b40dc");
+    void setEmergencyNumbers(const CHBStringList &numbers) __asm__("FUN_091b40dc");
     void setPhoneCount(int count) __asm__("FUN_091b413c");
     void setNetworkMode(const int &mode) __asm__("FUN_091b4178");
     void setActivationState(const int &state) __asm__("FUN_091b42d8");
@@ -258,15 +253,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBDeviceBase {
-public:
-    CHBDeviceBase();
-    virtual ~CHBDeviceBase();
-
-private:
-    int m_4[4];
 };
 
 class CTelephonyDevCtrlListener {
@@ -511,20 +497,11 @@ private:
     int m_0[31];
 };
 
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    void start(int milliseconds, int mode) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
-
 class CTelephonyPresCtrl : public CTelephonyPresCtrlStub,
                            public CIOController,
                            public CBluetoothPresCtrl,
                            public CHBTimerListener,
-                           public CHBDeviceBase,
+                           public CHBObject,
                            public CTelephonyDevCtrlListener,
                            public CBluetoothListener,
                            public CCarServicePresCtrl {
@@ -591,7 +568,7 @@ CTelephonyPresCtrl::CTelephonyPresCtrl()
     CHBTrace trace(&telephonyCtorTrace);
     trace.info(msgStarted);
     setTelephonyReady(0, 0);
-    CStringList numbers;
+    CHBStringList numbers;
     for (int i = 0; emergencyNumbers[i]; i++) {
         trace.info(msgEmergencyNumber, i, emergencyNumbers[i]);
         numbers.append(CHBString(emergencyNumbers[i]));
@@ -623,4 +600,10 @@ CTelephonyPresCtrl::CTelephonyPresCtrl()
     registerClient(2, 1, 3, context);
     m_4088.start(90000, startupTimerMode);
     telephonyPresCtrl = this;
+}
+
+CHBObject *createCTelephonyPresCtrl() __asm__("FUN_0804f444");
+CHBObject *createCTelephonyPresCtrl()
+{
+    return new CTelephonyPresCtrl;
 }

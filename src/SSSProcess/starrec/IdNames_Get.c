@@ -1,22 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct IdName {
-    int id;
-    char *name;
-    struct IdName *next;
-};
-
-struct IdNames {
-    int f0[2];
-    struct IdName *names;
-};
+#include "dsr.h"
 
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 int StarRec_PAL_sprintf(char *dst, const char *fmt, ...);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n);
-int IdNames_Get(struct IdNames *names, int id, char **name) __asm__("FUN_080ada44");
 
-int IdNames_Get(struct IdNames *names, int id, char **name)
+int IdNames_Get(struct DsrLists *lists, int id, char **name)
 {
     char text[20];
     int ret = 0;
@@ -29,7 +19,7 @@ int IdNames_Get(struct IdNames *names, int id, char **name)
     char *copy;
 
     if (id != -1) {
-        item = names->names;
+        item = lists->idNames;
         while (item != 0 && !stop) {
             if (item->id > id) {
                 stop = 1;
@@ -50,7 +40,7 @@ int IdNames_Get(struct IdNames *names, int id, char **name)
                 added->id = id;
                 added->next = item;
                 if (prev == 0)
-                    names->names = added;
+                    lists->idNames = added;
                 else
                     prev->next = added;
                 StarRec_PAL_sprintf(text, "%i", id);

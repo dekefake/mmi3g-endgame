@@ -4,35 +4,25 @@
 #pragma interface
 
 #include "CRBDiagAsyncSection.h"
+#include "CHBTimer.h"
 
 class CRBDiagBlockFactory;
 
-class CASWDLTimerListener {
+class CHBTimerListener {
 public:
-    CASWDLTimerListener();
-    virtual ~CASWDLTimerListener();
+    CHBTimerListener();
+    virtual ~CHBTimerListener();
     virtual void timerExpired() = 0;
 
 private:
     int m_4[3];
 };
 
-class CHBTimer {
-public:
-    CHBTimer(CASWDLTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
 class CRBDiagTimer : public CRBDiagBlock {
 public:
     enum { FunctionStart, FunctionStop, FunctionExpired, NoFunction = 0xffff };
 
-    class Impl : public CRBDiagAsyncSection, public CASWDLTimerListener {
+    class Impl : public CRBDiagAsyncSection, public CHBTimerListener {
     public:
         Impl(CRBDiagBlockFactory *factory, CRBDiagTimer *timer);
         virtual ~Impl();

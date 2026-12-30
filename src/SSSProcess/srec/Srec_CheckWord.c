@@ -5,18 +5,6 @@ unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strncpy(char *to, const char *from, int size);
-int DsrPhase_GetF0(int f260) __asm__("FUN_0810a1d4");
-void DsrPhase_2513(int f264, int value) __asm__("FUN_0810b13c");
-unsigned short Phonetizer_Start(struct Srec *srec, const char *text, int max, int single,
-                                int *more) __asm__("FUN_0810a508");
-unsigned short Phonetizer_Next(struct Srec *srec, char **phones, int *more) __asm__("FUN_0810a3f4");
-int StarRec_MapToolError(unsigned short code) __asm__("FUN_080bca54");
-void Srec_066(char *message, int size, const char *separator, const char *text) __asm__("FUN_080bc34c");
-int Srec_CleanPhones(struct Srec *srec, const char *text) __asm__("FUN_080bc83c");
-int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char *text, int converted, int compact,
-                 int mode, int *exists, int coding) __asm__("FUN_080bb6ac");
-int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
-                   int type, int *exists, int coding) __asm__("FUN_080bc3bc");
 
 int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
                    int type, int *exists, int coding)
@@ -29,43 +17,43 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     int count = 0;
     int max = 0;
 
-    if (!srec->parser) {
+    if (!srec->columns) {
         result = -1;
         goto done;
     }
     if (phones && mode == 2) {
-        result = Srec_AddWord(srec, rule, index, name, phones, srec->f1148[0], 0, mode, exists, coding);
+        result = Srec_AddWord(srec, rule, index, name, phones, srec->ipa, 0, mode, exists, coding);
         goto done;
     }
-    if (DsrPhase_GetF0(srec->f260) > 1) {
-        max = srec->f1216;
+    if (LangSet_GetCount(srec->langs) > 1) {
+        max = srec->g2pMaxAlternatives;
     } else {
-        srec->f1120 = srec->f1120 + srec->f1216;
+        srec->f1120 = srec->f1120 + srec->g2pMaxAlternatives;
         max = srec->f1120 - srec->f1116;
         if (max <= 0)
             max = 1;
     }
     switch (type) {
     case 0:
-        DsrPhase_2513(srec->f264, 0);
+        PNet_SetQuotes(srec->pnet, 0);
         break;
     case 1:
-        DsrPhase_2513(srec->f264, 1);
+        PNet_SetQuotes(srec->pnet, 1);
         break;
     }
     result = StarRec_MapToolError(Phonetizer_Start(srec, text, max, mode == 1, &more));
     if (result) {
-        Srec_066(srec->message, 257, ": ", name);
+        Srec_AppendText(srec->message, 257, ": ", name);
         goto done;
     }
     while (more) {
         srec->f1116 = srec->f1116 + 1;
         result = StarRec_MapToolError(Phonetizer_Next(srec, &next, &more));
         if (result) {
-            Srec_066(srec->message, 257, ": ", name);
+            Srec_AppendText(srec->message, 257, ": ", name);
             goto done;
         }
-        if ((mode == 2 && !srec->f1212) || !mode) {
+        if ((mode == 2 && !srec->g2pNoEnroll) || !mode) {
             if (*(unsigned char *)next) {
                 result = Srec_AddWord(srec, rule, index, name, next, 0, 1, mode, exists, coding);
                 if (!result) {
@@ -76,7 +64,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
                     StarRec_PAL_strncpy(unknown, srec->message, 9);
                 } else {
                     StarRec_PAL_strncpy(srec->message, "problem in rule compiler", 257);
-                    Srec_066(srec->message, 257, ": ", name);
+                    Srec_AppendText(srec->message, 257, ": ", name);
                     goto done;
                 }
             }
@@ -100,7 +88,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     } else {
         result = -14;
         StarRec_PAL_strcpy(srec->message, "no suitable transcription for \"");
-        Srec_066(srec->message, 257, name ? name : "", "\"");
+        Srec_AppendText(srec->message, 257, name ? name : "", "\"");
     }
 done:
     return result;

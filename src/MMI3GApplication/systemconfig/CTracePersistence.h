@@ -3,21 +3,7 @@
 
 #pragma interface
 
-class CHBInputStream {
-public:
-    CHBInputStream();
-    virtual ~CHBInputStream();
-};
-
-class CHBOutputStream {
-public:
-    CHBOutputStream();
-    virtual ~CHBOutputStream();
-    virtual void v8();
-    virtual void v12();
-    virtual void v16();
-    virtual int write(const void *data, unsigned size);
-};
+#include "CHBIOStream.h"
 
 class CHBByteStream : public CHBInputStream, public CHBOutputStream {
 public:

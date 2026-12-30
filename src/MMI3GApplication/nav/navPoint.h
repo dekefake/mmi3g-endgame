@@ -4,7 +4,8 @@
 struct SNavPoint {
     int m_x;
     int m_y;
-    int m_z;
+    char m_8;
+    short m_heading;
 };
 
 class CNavPoint : public SNavPoint {

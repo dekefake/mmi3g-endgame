@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGNavSdsNotificationnwEj=0x0807e738 _ZN21CSGNavSdsNotificationC1ERKiij=0x08dd0ef0 */
 #include "CSPHNavSDSCtrl.h"
-
-class CNavSdsStringList {
-public:
-    CNavSdsStringList &operator=(const CNavSdsStringList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_data[4];
-};
+#include "CHBStringList.h"
 
 struct SNavStopover {
     int isEqual(const SNavStopover &other) const __asm__("FUN_08dce548");
@@ -25,8 +18,8 @@ struct SSGNavSdsValues {
     int m_destinationCount;
     CNavLocation m_currentLD;
     int m_pad56;
-    CNavSdsStringList m_fileTypes;
-    CNavSdsStringList m_languages;
+    CHBStringList m_fileTypes;
+    CHBStringList m_languages;
     int m_fileSize;
     CHBString m_inputType;
     CHBString m_fileName;
@@ -72,7 +65,7 @@ class CSGNavSdsStub {
 public:
     void postFile(const CHBString &fileName, const int &status, const CHBString &fileType, const int &criterion) __asm__("FUN_08dceee0");
     void postDestination(const int &status, const CHBString &type, const CHBString &value) __asm__("FUN_08dcefac");
-    void postFileInfo(const CNavSdsStringList &fileTypes, const CNavSdsStringList &languages, const int &size, const CHBString &inputType) __asm__("FUN_08dcf1c8");
+    void postFileInfo(const CHBStringList &fileTypes, const CHBStringList &languages, const int &size, const CHBString &inputType) __asm__("FUN_08dcf1c8");
     const int &getCallResult() const { return m_callResult; }
     const int &getSelectionLevel() const { return m_selectionLevel; }
     const int &getRouteCriterion() const { return m_routeCriterion; }
@@ -84,6 +77,9 @@ public:
 private:
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     void send(int client, CSGNavSdsNotification *message) __asm__("FUN_0806f404");
+    void setCurrentLD(const CNavLocation &value) __asm__("FUN_08dcf5a4");
+    void setDestinationCount(const int &value) __asm__("FUN_08dcf604");
+    void setCallResult(int value) __asm__("FUN_08dcf6dc");
     void notify(unsigned id) __asm__("FUN_08dcf3bc");
     CSGNavSdsNotification *createAttribute(const CSGNavSdsClient &client) __asm__("FUN_08dceb88");
     void sendAttribute(int client, CSGNavSdsNotification *message) __asm__("FUN_0806ed8c");
@@ -134,7 +130,7 @@ void CSGNavSdsStub::postDestination(const int &status, const CHBString &type, co
     }
 }
 
-void CSGNavSdsStub::postFileInfo(const CNavSdsStringList &fileTypes, const CNavSdsStringList &languages, const int &size, const CHBString &inputType)
+void CSGNavSdsStub::postFileInfo(const CHBStringList &fileTypes, const CHBStringList &languages, const int &size, const CHBString &inputType)
 {
     int client = findClient(0x80000005);
     if (client >= 0) {
@@ -216,4 +212,28 @@ void CSGNavSdsStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSGNavSdsStub::setCurrentLD(const CNavLocation &value)
+{
+    if (m_currentLDState != 2 || !(m_currentLD == value)) {
+        m_currentLD = value;
+        notify(0xc0000005);
+    }
+}
+
+void CSGNavSdsStub::setDestinationCount(const int &value)
+{
+    if (m_destinationCountState == 2 && m_destinationCount == value)
+        return;
+    m_destinationCount = value;
+    notify(0xc0000004);
+}
+
+void CSGNavSdsStub::setCallResult(int value)
+{
+    if (m_callResultState == 2 && m_callResult == value)
+        return;
+    m_callResult = value;
+    notify(0xc0000000);
 }

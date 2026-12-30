@@ -37,6 +37,7 @@ public:
 class CGTmcCoordSort : public CTmcCoordSortBase {
 public:
     CGTmcCoordSort(int value1, int value2, int value3);
+    int storageId() const __asm__("FUN_08d62540");
 
     int m_12;
     int m_16;
@@ -117,4 +118,9 @@ CTmcKey::CTmcKey(int value1, int value2)
     m_22 = 0;
     m_24 = 0;
     m_28 = 0;
+}
+
+int CGTmcCoordSort::storageId() const
+{
+    return m_12;
 }

@@ -35,7 +35,7 @@ extern const char recognizerCheckDsr[] __attribute__((visibility("hidden")));
 int sISRecognizer_AbortCheck(ISRecognizer *s)
 {
     int ret = 0;
-    register ISRecognizer *c __asm__ ("r8") = s;
+    ISRecognizer *c = s;
     CheckGcf *gcf;
     void *d;
     int rc;

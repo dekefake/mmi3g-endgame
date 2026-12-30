@@ -1,11 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+
+#include "CHBEvent.h"
 
 class CHBEventDispatcher;
-
-class CHBEvent {
-public:
-    void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_080766c0");
-};
 
 void CHBEvent::dispatch(CHBEventDispatcher *dispatcher)
 {

@@ -63,3 +63,11 @@ DATABASE_INI_SWITCHES(CdmUnit37, "FUN_08e9bb08", "d_09d1f888", "d_09d1f88c", "d_
 DATABASE_INI_SWITCHES(CCdmFileSystemAccess, "FUN_08e9c788", "d_09d1f898", "d_09d1f89c", "d_09d1f8a0", "d_09d1f8a4")
 DATABASE_INI_SWITCHES(CdmUnit39, "FUN_08e9c900", "d_09d22208", "d_09d2220c", "d_09d22210", "d_09d22214")
 DATABASE_INI_SWITCHES(CdmUnit40, "FUN_08e9cb68", "d_09d22218", "d_09d2221c", "d_09d22220", "d_09d22224")
+
+void acquireCdmReadLock(int, const char *) __asm__("FUN_08e94f8c");
+void beginCall(int disc, const char *function) __asm__("FUN_08e8c450");
+
+void beginCall(int disc, const char *function)
+{
+    acquireCdmReadLock(disc, function);
+}

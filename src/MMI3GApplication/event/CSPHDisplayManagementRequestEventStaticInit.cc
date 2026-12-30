@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHDisplayManagementRequestEvent=0x0917cc78 _GLOBAL__I_typeOfCSPHDisplayManagementRequestEvent=0x0917cc5c _Z41__static_initialization_and_destruction_0ii=0x0917cbc4 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHDisplayManagementRequestEvent=0x09d80ab4 typeOfCSPHDisplayManagementRequestEvent=0x09d80ac0 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHDisplayManagementRequestEvent[] __asm__("s_099d6550");
+CHBEventCreator createCSPHDisplayManagementRequestEvent __asm__("FUN_0917cb8c");
+
+CHBEventType typeOfCSPHDisplayManagementRequestEvent(nameOfCSPHDisplayManagementRequestEvent);
+CHBSerializationID idOfCSPHDisplayManagementRequestEvent(nameOfCSPHDisplayManagementRequestEvent, createCSPHDisplayManagementRequestEvent);

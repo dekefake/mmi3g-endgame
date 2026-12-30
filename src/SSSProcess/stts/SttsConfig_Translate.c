@@ -13,7 +13,7 @@ int SttsConfig_Translate(struct SttsConfig *config, const char *key, char *out)
     } else if (out == 0 || StarRec_PAL_memset(out, 0, 512) == 0) {
         ret = 1;
     } else if (key != 0 && *key != 0) {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, key, &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, key, &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

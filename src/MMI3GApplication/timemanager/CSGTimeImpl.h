@@ -4,8 +4,10 @@
 #pragma interface
 
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CGeneralTimeSettings.h"
+#include "CHBObject.h"
+#include "CHBTimerListener.h"
 
 typedef unsigned STime;
 
@@ -114,6 +116,14 @@ protected:
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     CSGTimeMessage *createMessage(const CHBStubClient &client) __asm__("FUN_085543dc");
     void sendAttribute(int client, CSGTimeMessage *message) __asm__("FUN_0806ed8c");
+    void setUserOffsetAttribute(short value) __asm__("FUN_0855487c");
+    void setQuality(const int &value) __asm__("FUN_085548b8");
+    void setUtc(const STime &value) __asm__("FUN_085548f8");
+    void setDaylightsavingAttribute(int value) __asm__("FUN_08554938");
+    void setTimezoneOffsetAttribute(int value) __asm__("FUN_08554974");
+    void setTimezoneAttribute(short value) __asm__("FUN_08554a0c");
+    void setLocaltimeAttribute(const STime &value) __asm__("FUN_08554a48");
+    void setHourBellAttribute(int value) __asm__("FUN_08554808");
     void notify(unsigned id) __asm__("FUN_0855441c");
     const STime &localtime() const { return m_localtime; }
     const short &timezone() const { return m_timezone; }
@@ -146,26 +156,7 @@ protected:
     int m_state[12];
 };
 
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
-
 class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(CHBTimerEvent *event);
-
-private:
-    int m_4[3];
-};
 
 class CHBTimer {
 public:
@@ -197,7 +188,7 @@ public:
     virtual void requestSetUTC(const STime &time, const int &quality) __asm__("FUN_085537f4");
     virtual void requestSetUserOffset(const short &minutes) __asm__("FUN_0855392c");
     virtual void onDataSetGeneralTimeSettings_3_0Changed();
-    virtual void onTimer(CHBTimerEvent *event);
+    virtual void processEvent(const CHBTimerEvent &event);
 
 private:
     void init()

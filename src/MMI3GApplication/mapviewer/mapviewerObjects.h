@@ -3,10 +3,10 @@
 
 #pragma interface
 #include "../object/CGSegmentId.h"
-#include "../object/CHBEventReceiver.h"
+#include "CHBEventReceiver.h"
 #include "../object/CHBRecordColumn.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMapTypeZoomList.h"
 #include "../object/CScaleList.h"
 #include "../object/CTmcIdList.h"

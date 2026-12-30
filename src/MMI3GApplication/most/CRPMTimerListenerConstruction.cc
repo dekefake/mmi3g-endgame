@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CRPMTimerListener=0x09984ae4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN17CRPMTimerListenerC1EP16CRPMTimerManageri=0x0904ae8c _ZN11SMostItem59C1Ev=0x0904af7a _ZTV16CRPMTimerManager=0x09984af8 _ZN20CRPMTimerManagerDataC1Ev=0x0843f818 _ZN21CRPMTimerManagerData2C1Ev=0x0904afe0 _ZN16CRPMTimerManagerC1EP19CRPMTimeoutListener=0x0904aff8 */
 
 #pragma interface
 
+#include "CHBTimerListener.h"
+
 class CRPMTimeoutListener;
 class CRPMTimerManager;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-    int m_4[3];
-};
 
 class CRPMTimerListener : public CHBTimerListener {
 public:

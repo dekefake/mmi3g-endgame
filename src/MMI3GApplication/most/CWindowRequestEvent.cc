@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN19CWindowRequestEventC1Ei=0x09245298 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CWindowRequestEventC1Ei=0x09245298 */
 
-class CHBMessageStream {
-public:
-    CHBMessageStream();
-
-private:
-    int m_0[4];
-};
+#include "CHBMemoryStream.h"
 
 struct CWindowRange {
     CWindowRange() : m_first(0), m_count(0) {}
@@ -30,7 +24,7 @@ private:
     unsigned short m_sequence;
     unsigned char m_position;
     int m_24;
-    CHBMessageStream m_data;
+    CHBMemoryStream m_data;
 };
 
 CWindowRequestEvent::CWindowRequestEvent(int type)

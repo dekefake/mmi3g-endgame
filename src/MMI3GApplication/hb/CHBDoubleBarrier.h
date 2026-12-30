@@ -3,14 +3,7 @@
 
 #pragma interface
 
-class CHBSemaphore {
-public:
-    int wait(int timeout) __asm__("FUN_080804bc");
-    void post() __asm__("FUN_08080678");
-
-private:
-    int m_0[8];
-};
+#include "CHBSemaphore.h"
 
 class CHBDoubleBarrier {
 public:

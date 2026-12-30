@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int DsrF_ReportModel(int code, char *message, const char *name) __asm__("FUN_080af078");
-
 int DsrF_ReportModel(int code, char *message, const char *name)
 {
     int ret = 21;

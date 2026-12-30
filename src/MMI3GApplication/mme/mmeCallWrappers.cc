@@ -1,0 +1,58 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CMmeService {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0877b8b8");
+};
+
+extern CMmeService g_CMmeService __asm__("d_09cf8708");
+int forwardCMmeService(void *unused, int b, int c, int d) __asm__("FUN_0877f264");
+class CMmeService_4 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_087839fc");
+};
+
+int applyCMmeService_4(int stream, CMmeService_4 *obj, int c, int d) __asm__("FUN_08783a1c");
+class CMmeService_5 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_087a105c");
+};
+
+int applyCMmeService_5(int stream, CMmeService_5 *obj, int c, int d) __asm__("FUN_087a11d0");
+class CMmeService_6 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_087a1080");
+};
+
+int applyCMmeService_6(int stream, CMmeService_6 *obj, int c, int d) __asm__("FUN_087a132c");
+class CMmeService_7 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_093c22e0");
+};
+
+class CMmeHandle {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08f95d80");
+private:
+    CMmeService_7 *m_impl;
+};
+
+int applyCMmeService_4(int stream, CMmeService_4 *obj, int c, int d)
+{
+    return obj->invoke(stream, c, d);
+}
+
+int applyCMmeService_5(int stream, CMmeService_5 *obj, int c, int d)
+{
+    return obj->invoke(stream, c, d);
+}
+
+int applyCMmeService_6(int stream, CMmeService_6 *obj, int c, int d)
+{
+    return obj->invoke(stream, c, d);
+}
+
+int CMmeHandle::invoke(int b, int c, int d)
+{
+    return m_impl->invoke(b, c, d);
+}

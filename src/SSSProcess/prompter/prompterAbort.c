@@ -3,7 +3,6 @@
 
 int prompterSendPrompterMessage(struct PromptInst *inst, int id) __asm__("FUN_08053e3c");
 int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e94");
-int StarRec_DecoderMgr_Abort(void *mgr, void *job) __asm__("FUN_0809e920");
 
 int prompterAbort(struct PromptInst *inst) __asm__("FUN_0805614c");
 
@@ -18,7 +17,7 @@ int prompterAbort(struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompterAbort: Invalid parameter pPromptInstHdl->pPromptAMXModeReSetMutex");
         ret = 6;
-    } else if (inst->f100 == 0) {
+    } else if (inst->decoderMgr == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "prompterAbort: Invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 6;
     } else {
@@ -40,8 +39,8 @@ int prompterAbort(struct PromptInst *inst)
                 ret = 9;
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterAbort: prompterSendPrompterMessage() failed");
             }
-            if (inst->job != 0) {
-                rc = StarRec_DecoderMgr_Abort(inst->f100, inst->job);
+            if (inst->activeDecoder != 0) {
+                rc = StarRec_DecoderMgr_Abort(inst->decoderMgr, inst->activeDecoder);
                 if (rc != 0 && rc != 2) {
                     ret = 9;
                     CDispatcher_SendError2Router(inst->cdispatcher, "prompterAbort: StarRec_DecoderMgr_Abort() failed");

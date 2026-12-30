@@ -6,12 +6,9 @@ extern int trace_steps;
 int StarRec_PAL_strlen(const void *s);
 int DynBuf_AddString(char **data, int *size, int *used, const char *text, int step) __asm__("FUN_08107b98");
 int DynBuf_AddStringInclNull(char **data, int *size, int *used, const char *text, int step) __asm__("FUN_08107c08");
-int *PNet_GetAlt(struct PNet *net, int index) __asm__("FUN_0810816e");
-int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsigned short mask,
-    unsigned short other, int node, int next, int size, void *span) __asm__("FUN_08108184");
 
 int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsigned short mask,
-    unsigned short other, int node, int next, int size, void *span)
+    unsigned short other, int node, int next, int size, struct PNetPhase *phase)
 {
     int ret = PNet_AddNode(net);
     int alt;
@@ -30,38 +27,38 @@ int PNet_AddText(struct PNet *net, char *text, int separate, int language, unsig
         "AddPhoneticAlternative: ArrayPhoneticAlternative");
     if (ret != 0)
         return ret;
-    item->f8 = net->altCount - 1;
-    item->f16 = mask;
-    item->f12 = size;
+    item->alt = net->altCount - 1;
+    item->mask = mask;
+    item->size = size;
     item->f20 = 0;
-    item->f24 = other;
+    item->other = other;
     alt = net->altCount - 1;
-    item->scores = span;
-    *PNet_GetAlt(net, alt) = net->textUsed - 1;
+    item->phase = phase;
+    *PNet_GetAlt(net, alt) = net->phoneticsUsed - 1;
     if (StarRec_PAL_strlen(text) != 0) {
         if (language >= 0) {
-            ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed,
-                net->langs->items[language].language, 100);
+            ret = DynBuf_AddString(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed,
+                net->langs->names[language].variant, 100);
             if (ret != 0)
                 return ret;
         }
         if (separate != 0) {
-            ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed, "|", 100);
+            ret = DynBuf_AddString(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed, "|", 100);
             if (ret != 0)
                 return ret;
-            ret = DynBuf_AddString(&net->text, &net->textSize, &net->textUsed, text, 100);
+            ret = DynBuf_AddString(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed, text, 100);
             if (ret != 0)
                 return ret;
-            ret = DynBuf_AddStringInclNull(&net->text, &net->textSize, &net->textUsed, "|", 100);
+            ret = DynBuf_AddStringInclNull(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed, "|", 100);
             if (ret != 0)
                 return ret;
         } else {
-            ret = DynBuf_AddStringInclNull(&net->text, &net->textSize, &net->textUsed, text, 100);
+            ret = DynBuf_AddStringInclNull(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed, text, 100);
             if (ret != 0)
                 return ret;
         }
     } else {
-        ret = DynBuf_AddStringInclNull(&net->text, &net->textSize, &net->textUsed, text, 100);
+        ret = DynBuf_AddStringInclNull(&net->phonetics, &net->phoneticsSize, &net->phoneticsUsed, text, 100);
         if (ret != 0)
             return ret;
     }

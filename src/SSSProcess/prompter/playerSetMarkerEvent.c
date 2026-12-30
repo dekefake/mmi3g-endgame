@@ -2,7 +2,6 @@
 #include "player.h"
 
 void *internStarRec_PAL_malloc(unsigned int size);
-int GCFStruct_CreateEvnt(const char *addr, const char *name, struct GCFStruct **event);
 int StarRec_LL_addLast(void *l, void *item);
 
 struct PlayMarkerParam {
@@ -42,11 +41,11 @@ int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst)
         ret = 1;
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pRespGCFStruct");
-    } else if (inst->gcf->dst == 0) {
+    } else if (inst->gcf->to == 0) {
         ret = 1;
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pRespGCFStruct->gcfheader.dest_addr");
-    } else if (inst->gcf->dst[0] == 0) {
+    } else if (inst->gcf->to[0] == 0) {
         ret = 1;
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerSetMarkerEvent(), invalid parameter "
@@ -60,7 +59,7 @@ int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst)
             ret = 4;
             CDispatcher_SendError2Router(inst->cdispatcher,
                 "prompt: playerSetMarkerEvent(), converted marker name invalid");
-        } else if (GCFStruct_CreateEvnt(inst->gcf->dst[0], name, &event) != 0) {
+        } else if (GCFStruct_CreateEvnt(inst->gcf->to[0], name, &event) != 0) {
             ret = 4;
             CDispatcher_SendError2Router(inst->cdispatcher,
                 "prompt: playerSetMarkerEvent(), GCFStruct_CreateEvnt() failed");

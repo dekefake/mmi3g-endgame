@@ -411,3 +411,5 @@ void CGVBOManager::dump() const
         }
     }
 }
+
+template CHBMapEntry<unsigned, SGVBOEntry *>::CHBMapEntry(const unsigned &key, SGVBOEntry *const &value);

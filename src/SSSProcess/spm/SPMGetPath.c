@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
-int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_08078a0c");
-
 int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path)
 {
     struct GCFFV *config = 0;
@@ -22,7 +20,7 @@ int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path
         &config) != 0 || config == 0 || config->type != 2) {
         ret = 0;
     } else {
-        file = Files_MakeFileName(config->value.str, name);
+        file = Files_MakeFileName(config->value.text, name);
         ret = 1;
         if (file == 0)
             ret = 0;

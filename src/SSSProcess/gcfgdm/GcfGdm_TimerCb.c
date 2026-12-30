@@ -1,0 +1,35 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
+unsigned int StarRec_PAL_strlen(const char *s);
+void *internStarRec_PAL_malloc(unsigned int n);
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
+
+int GcfGdm_TimerCb(int id, struct GdmChan *c)
+{
+    void *queue = 0;
+    char *msg = 0;
+    int busy = 0;
+    struct MsgQueueStatus st;
+    struct GdmData *d;
+    const char *s;
+    unsigned int n;
+
+    if (c == 0)
+        return 0;
+    d = c->ctx;
+    GcfGdmData_GetQueue(d, &queue);
+    GcfGdmData_GetDebugWait(d, &busy);
+    if (busy != 1 && MsgQueue_GetStatus(queue, &st) == 0 && st.size - 1 > st.count) {
+        s = "INTERNAL_TIMER;";
+        n = StarRec_PAL_strlen(s) + 1;
+        msg = internStarRec_PAL_malloc(n);
+        if (msg == 0)
+            return 0;
+        if (StarRec_PAL_strncpy(msg, s, n) == 0)
+            return 0;
+        if (MsgQueue_SendMsg(queue, msg, 256) != 0)
+            return 0;
+    }
+    return 0;
+}

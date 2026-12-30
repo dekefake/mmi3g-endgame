@@ -37,6 +37,7 @@ public:
     CRBLogRequest *module() __asm__("FUN_087665bc");
     CRBLogRequest *application() __asm__("FUN_087665d0");
     CRBLogProgressAttribute *progress() __asm__("FUN_087665e4");
+    void *addr4416() __asm__("FUN_08766580");
 
 private:
     int m_0[158];
@@ -49,7 +50,9 @@ private:
     CRBLogModeAttribute m_mode;
     int m_2316[141];
     CRBLogPhaseAttribute m_phase;
-    int m_2884[509];
+    int m_2884[383];
+    int m_4416;
+    int m_pad4420[125];
     CRBLogStreamAttribute m_dataStatus;
     int m_4924[154];
     CRBLogStreamAttribute m_blockStatus;
@@ -109,4 +112,9 @@ CRBLogRequest *CRBLogDevFblock::application()
 CRBLogProgressAttribute *CRBLogDevFblock::progress()
 {
     return &m_progress;
+}
+
+void *CRBLogDevFblock::addr4416()
+{
+    return &m_4416;
 }

@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV25CPDeviceAudiNetworkMaster=0x099e2b88 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN25CPDeviceAudiNetworkMasterD1Ev=0x09211db0 _ZN25CPDeviceAudiNetworkMasterD0Ev=0x09211dd0 _ZdlPv=0x0807e414 _ZTV18CRemoteProperty200=0x099e2b9c _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN26CHBLogFuncPropUnclassifiedD2Ev=0x08186ef0 _ZN18CRemoteProperty200D0Ev=0x09211fb4 _ZTV18CRemoteProperty461=0x099e2f18 _ZN18CRemoteProperty461D0Ev=0x09212e98 _ZTV18CRemotePropertyCFF=0x099e32e0 _ZN18CRemotePropertyCFFD0Ev=0x09214150 _ZTV18CRemotePropertyE00=0x099e3350 _ZN18CRemotePropertyE00D0Ev=0x092143a4 _ZTV18CRemotePropertyF33=0x099e3970 _ZN18CRemotePropertyF33D0Ev=0x09215e1c _ZTV18CRemotePropertyF34=0x099e39e0 _ZN18CRemotePropertyF34D0Ev=0x092160d0 */
 
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostConnection;
 
@@ -10,13 +12,6 @@ public:
     virtual ~CHBLogFuncPropUnclassified();
 
     int m_4[33];
-};
-
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
 };
 
 class CMostDevice {
@@ -41,9 +36,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -54,9 +47,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -67,9 +58,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -80,9 +69,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -93,9 +80,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -106,9 +91,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 

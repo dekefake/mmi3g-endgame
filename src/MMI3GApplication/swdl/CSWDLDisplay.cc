@@ -3,6 +3,8 @@
 #include "CSWDLDisplay.h"
 #include "CASWDownloadCtrlDataContainerCore.h"
 
+void *operator new(unsigned size) throw();
+
 extern const char s_prefix[] __asm__("s_095c4960");
 extern const char s_wide[] __asm__("s_095c4964");
 extern const char s_small[] __asm__("s_095c496c");
@@ -23,4 +25,10 @@ CSWDLDisplay::CSWDLDisplay()
     else
         name = container->isWideDisplay(display) ? s_wide : s_small;
     m_client = new CSWDLDisplayClient(name, container->isWideDisplay(display));
+}
+
+CSWDLDisplay *createCSWDLDisplay() __asm__("FUN_0804f8f0");
+CSWDLDisplay *createCSWDLDisplay()
+{
+    return new CSWDLDisplay;
 }

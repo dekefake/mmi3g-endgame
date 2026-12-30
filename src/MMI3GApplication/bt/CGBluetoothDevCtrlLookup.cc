@@ -2,13 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CBTDeviceC1ERK9CHBString=0x08f6e968 _ZN9CBTDeviceD1Ev=0x08f6e730 */
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-class CHBTraceArg;
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
-};
+#include "CHBTraceCommand.h"
 
 class CBTDevice {
 public:

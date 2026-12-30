@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN18CSelectionCriteriaaSERKS_=0x08e3abb0 _ZN13CHBStringListaSERKS_=0x080b1208 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN18CSelectionCriteriaaSERKS_=0x08e3abb0 __movstrSI12_i4=0x0804d180 */
 #include "CNavDeviceLocationInputCtrl.h"
 #include "requestValue.h"
 

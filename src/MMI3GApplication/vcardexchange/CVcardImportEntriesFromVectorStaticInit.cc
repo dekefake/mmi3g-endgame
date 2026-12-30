@@ -1,0 +1,13 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cVcardImportEntriesFromVector_performCommandTrace=0x088aa830 _GLOBAL__I_cVcardImportEntriesFromVector_performCommandTrace=0x088aa814 _Z41__static_initialization_and_destruction_0ii=0x088aa740 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cVCardImportEntriesFromVector_transactionResultTrace=0x09d0031c cVcardImportEntriesFromVector_importNextEntriesTrace=0x09d00310 cVcardImportEntriesFromVector_insertEntriesTrace=0x09d00328 cVcardImportEntriesFromVector_performCommandTrace=0x09d00334 */
+#include "CHBTraceInfo.h"
+
+extern const char cVcardImportEntriesFromVector_performCommandTraceName[] __asm__("s_09692470");
+extern const char cVcardImportEntriesFromVector_insertEntriesTraceName[] __asm__("s_096924c4");
+extern const char cVCardImportEntriesFromVector_transactionResultTraceName[] __asm__("s_09692518");
+extern const char cVcardImportEntriesFromVector_importNextEntriesTraceName[] __asm__("s_09692570");
+
+CHBTraceInfo cVcardImportEntriesFromVector_performCommandTrace(cVcardImportEntriesFromVector_performCommandTraceName);
+CHBTraceInfo cVcardImportEntriesFromVector_insertEntriesTrace(cVcardImportEntriesFromVector_insertEntriesTraceName);
+CHBTraceInfo cVCardImportEntriesFromVector_transactionResultTrace(cVCardImportEntriesFromVector_transactionResultTraceName);
+CHBTraceInfo cVcardImportEntriesFromVector_importNextEntriesTrace(cVcardImportEntriesFromVector_importNextEntriesTraceName);

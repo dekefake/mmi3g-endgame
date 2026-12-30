@@ -8,6 +8,7 @@ struct SAbbreviationWord;
 class CInputExpander {
 public:
     unsigned expand(const char *text) __asm__("FUN_093855e0");
+    unsigned getAmount() __asm__("FUN_09385164");
 
 private:
     enum { TextAmount = 8, TextSize = 128 };
@@ -38,4 +39,9 @@ unsigned CInputExpander::expand(const char *text)
         }
     }
     return result;
+}
+
+unsigned CInputExpander::getAmount()
+{
+    return m_textAmount;
 }

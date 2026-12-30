@@ -3,7 +3,7 @@
 
 extern const char *const s_frenchDigits[] __asm__("d_09477054");
 extern const char *const s_frenchFinalDigits[] __asm__("d_0947707c");
-extern const char *const s_frenchOrdinals[] __asm__("d_09477134");
+extern const char *const s_frenchOrdinals[] __asm__("d_09477138");
 
 extern const char premiere[] __asm__("s_09476c64");
 extern const char ieme[] __asm__("s_09476c70");
@@ -21,8 +21,7 @@ int appendFrenchOrdinal(CSpeechText *text, short value)
     if (value == 1)
         return appendText(text, premiere);
     if (value >= 2 && value <= 12) {
-        register const char *const *ordinals __asm__("r0") = s_frenchOrdinals;
-        appendText(text, ordinals[value]);
+        appendText(text, s_frenchOrdinals[value - 1]);
         return appendText(text, ieme);
     }
     speechRangeError(text, zfsF, nte, value);

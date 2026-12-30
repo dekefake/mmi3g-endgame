@@ -726,7 +726,7 @@ static inline int cnt087b30f0(L12087b30f0 *l) { return l->m_count; }
 
 void fn087b30f0(char *self0, int *p, ResultSet *rs)
 {
-    register char *self __asm__("r12") = self0;
+    char *self = self0;
     CHBTrace trace(&trace087b30f0);
     trace.warning(s087b30f0a);
     long long key = 0;

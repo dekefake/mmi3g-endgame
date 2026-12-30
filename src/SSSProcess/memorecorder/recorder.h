@@ -1,8 +1,8 @@
-struct GCFStruct {
-    int type;
-    int f4[2];
-    char **addr;
-};
+#include "../starrec/pdb.h"
+#include "../codecmgr/encodermgr.h"
+#include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct sRecorder;
 
@@ -88,7 +88,7 @@ struct sRecorder {
     struct sRecorderParams *params;
     void *matrix;
     struct sRecorderAmx *amx;
-    void *encoderMgr;
+    struct EncoderMgr *encoderMgr;
     enum sRecorderState state;
     enum sRecorderState stateSaved;
     void *mutex;
@@ -204,8 +204,8 @@ int Recorder_Init(struct sRecorder **handle, void *cdispatcher, void *configMgr,
     __asm__("FUN_0808cdb0");
 int Recorder_DeInit(struct sRecorder **handle) __asm__("FUN_0808c988");
 
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
-int AmxSvcComp_SetMatrixNodeByName(void *matrix, const char *input, const char *output,
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
+int AmxSvcComp_SetMatrixNode(void *matrix, const char *input, const char *output,
                                    int off) __asm__("FUN_0806fbf4");
 int AmxSvcComp_AddOutputChannel(void *matrix, const char *name, int depth, struct sRecorderAmx **amx)
     __asm__("FUN_0806fa5c");
@@ -217,18 +217,6 @@ int seg_SetWordPause(struct sSeg *seg, int count) __asm__("FUN_080b2684");
 int seg_ResetUtterance(struct sSeg *seg) __asm__("FUN_080b2742");
 void **seg_RingNext(void **pos, struct sSeg *seg, int count) __asm__("FUN_080b2478");
 void seg_ItemEvaluate(struct sSegItem *item, struct sSeg *seg) __asm__("FUN_080b2a00");
-int StarRec_Pdb_GetPartOfPDBlock(void *block, int type, void *part, unsigned short *size) __asm__("FUN_080a4d40");
-int StarRec_EncoderMgr_Init(void **mgr) __asm__("FUN_0809ebe0");
-int StarRec_EncoderMgr_Add(void *mgr, const char *name, void *ops, void *param) __asm__("FUN_0809ec60");
-int StarRec_EncoderMgr_DeInit(void **mgr) __asm__("FUN_0809ef04");
-int StarRec_EncoderMgr_SetParam(void *mgr, const char *encoder, const char *name,
-                                const char *value) __asm__("FUN_0809eea4");
-int StarRec_EncoderMgr_Prepare(void *mgr, const char *name, void *file, void (*callback)(void *param, void *src,
-                                                                                         unsigned int type), void *arg) __asm__("FUN_0809ed4c");
-int StarRec_EncoderMgr_WriteHeader(void *mgr, const char *name) __asm__("FUN_0809ede4");
-int StarRec_EncoderMgr_Encode(void *mgr, const char *name, void *src) __asm__("FUN_0809ed9c");
-int StarRec_EncoderMgr_Finish(void *mgr, const char *name) __asm__("FUN_0809ee64");
-int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 
 int ConfigMgr_GetValueString(void *mgr, const char *prefix, const char *key, const char **value, unsigned int *len);
 int ConfigMgr_SetValueString(void *mgr, const char *prefix, const char *key, const char *value);
@@ -251,18 +239,6 @@ int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **han
 int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *params,
                                    const char *resp, void *fn, void *arg);
 int CDispatcher_SendGCFStruct2Router(void *cdispatcher, struct GCFStruct *gcf);
-int GCFStruct_CreateRespHeader(struct GCFStruct *call, struct GCFStruct **resp);
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
-int GCFStruct_InitListFV(void **list, const char *name);
-int GCFStruct_AppendStringListFV(void *list, const char *value);
-int GCFStruct_AppendListFV(void *list, void *item);
-int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
-int GCFStruct_FreeFV(void *fv);
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *name, int **value);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
-int GCFStruct_CreateEvnt(const char *addr, const char *name, struct GCFStruct **evnt);
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 int Files_CheckFile(const char *name);
 int StarRec_IoFileInit(void **file, const char *name, int mode, int flags);
 int StarRec_IoFileClose(void **file);
@@ -294,10 +270,5 @@ char *StarRec_PAL_strcpy(char *d, const char *s);
 char *StarRec_PAL_strcat(char *d, const char *s);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int dynstring_init(void *str);
-int dynstring_deInit(void *str);
-int dynstring_reset(void *str);
-int dynstring_append(void *str, const char *fmt, ...);
-int dynstring_nappend(void *str, const char *s, unsigned int n);
 int itostr(int value, char **str);
 void *memset(void *s, int c, unsigned int n);

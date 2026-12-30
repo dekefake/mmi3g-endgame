@@ -3,14 +3,7 @@
 
 #pragma interface
 
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor);
-    ~CInterfaceVersion();
-
-private:
-    int m_0[2];
-};
+#include "CInterfaceVersion.h"
 
 class CPersistentNavItem {
 public:

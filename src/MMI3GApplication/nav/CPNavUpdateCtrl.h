@@ -328,7 +328,7 @@ public:
     void checkAccessResult(int pathIndex) __asm__("FUN_0858dc58");
     void setWorkerThreadResults(const CWorkerThreadResult &result) __asm__("FUN_0858e6d4");
     void updateNavState(const int &state, const int &status) __asm__("FUN_0858eae4");
-    void processEvent(const CNavTimerEvent &event) __asm__("FUN_0858ec0c");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_0858ec0c");
     void responseReadInt(int device, long long key, int value, const int &status) __asm__("FUN_0858d43c");
     void responseReadBuffer(int device, long long key, const CNavBuffer &data, const int &status)
         __asm__("FUN_0858ad8c");

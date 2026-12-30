@@ -3,10 +3,7 @@
 
 #include "CGTextureCorners.h"
 #include "CGSyncMutex.h"
-
-struct CHBMutexPair {
-    int m_mutex[2];
-};
+#include "CHBMutex.h"
 
 int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
 int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");

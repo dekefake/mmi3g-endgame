@@ -12,16 +12,16 @@ struct E08427138 {
 };
 extern const E08427138 tab08427138[] __asm__("d_09cf5a5c");
 
-int f08427138(unsigned idx, unsigned char *p, unsigned char *q) __asm__("FUN_08427138");
-int f08427138(unsigned idx, unsigned char *p, unsigned char *q)
+int f08427138(unsigned idx, unsigned char &p, unsigned char &q) __asm__("FUN_08427138");
+int f08427138(unsigned idx, unsigned char &p, unsigned char &q)
 {
-    register int ok __asm__("r9") = 0;
     CHBTrace t(&ti08427138);
+    int ok = 0;
     t.info(fmt08427138, idx);
     if (cnt08427138 > idx) {
+        p = tab08427138[idx].a;
+        q = tab08427138[idx].b;
         ok = 1;
-        *p = tab08427138[idx].a;
-        *q = tab08427138[idx].b;
     }
     return ok;
 }
@@ -109,10 +109,10 @@ void f089b4d04(char *self) __asm__("FUN_089b4d04");
 void f089b4d04(char *self)
 {
     CHBTrace t(&ti089b4d04);
-    register int k __asm__("r0") = 0x3c4;
+    int k = 0x3c4;
     *(int *)(self + k) = 0;
     k -= 88;
-    register char *o __asm__("r5") = *(char **)(self + k);
+    char *o = *(char **)(self + k);
     k = 0x244;
     int v = *(int *)(o + k);
     k = 0x3c4;

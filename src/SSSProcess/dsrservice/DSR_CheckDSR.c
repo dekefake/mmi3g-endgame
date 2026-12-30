@@ -1,18 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetIdentifier(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int itostr(int value, char **text);
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr) __asm__("FUN_080e9d74");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
-int SSDsr_SetCheckDSRStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *spmClass)
+int SSDsr_SetCheckDSRStrListsInRespGCFStruct(struct SSDsr *dsr, struct GCFStruct *response, const char *spmClass)
     __asm__("FUN_080ee3b8");
-int DSR_CheckDSR(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ee68c");
+int DSR_CheckDSR(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080ee68c");
 
 static inline int SSDSR_CheckDSR(struct SSDsr *dsr, const char *ard, const char *brd, const char *coverage,
                                  char **version)
@@ -56,7 +51,7 @@ static inline int SSDSR_CheckDSR(struct SSDsr *dsr, const char *ard, const char 
         if (SSDsr_Initialize(brd, ard, dsr) != 0) {
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), SSDsr_Initialize() failed");
             err = 3;
-        } else if (DsrF_GetParam(dsr->handle, 0x20b, &count, &ids) != 0) {
+        } else if (DsrF_GetStarRecParam(dsr->handle, 0x20b, &count, &ids) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                 CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), SSDsr_SetErrorMsg() failed");
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDSR_CheckDSR(), DsrF_GetStarRecParam() failed");
@@ -106,10 +101,10 @@ static inline int SSDSR_CheckDSR(struct SSDsr *dsr, const char *ard, const char 
     return err;
 }
 
-int DSR_CheckDSR(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_CheckDSR(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     char *version = 0;
     const char *ard = 0;
     const char *brd = 0;
@@ -128,7 +123,7 @@ int DSR_CheckDSR(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_CheckDSR: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

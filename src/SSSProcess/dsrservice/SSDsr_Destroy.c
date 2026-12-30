@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
+#include "../starrec/pdb.h"
 
 int StarRec_PAL_ThreadWait(void *thread, int *status);
 int StarRec_PAL_ThreadDeInit(void **thread);
@@ -10,12 +11,6 @@ int StarRec_PAL_TimerUninitializeTiming(void);
 int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_remove(const char *name);
 int AmxSvcComp_RemoveOutputChannel(int comp, void *channel) __asm__("FUN_0806fad0");
-int DsrF_GetStarRecStatus(int handle, u16 *state) __asm__("FUN_080aee18");
-int DsrF_AbortRecog(int handle) __asm__("FUN_080ad894");
-int DsrF_AbortEnroll(int handle) __asm__("FUN_080af980");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_Abort(int handle) __asm__("FUN_080afa84");
-int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 int SSDsr_Destroy(struct SSDsr **handle) __asm__("FUN_080e6d44");
 
 int SSDsr_Destroy(struct SSDsr **handle)
@@ -91,8 +86,8 @@ int SSDsr_Destroy(struct SSDsr **handle)
     if (dsr->handle >= 0) {
         DsrF_GetStarRecStatus(dsr->handle, &s.state);
         if (s.state == 5 || s.state == 10 || s.state == 12) {
-            DsrF_AbortRecog(dsr->handle);
-            DsrF_SetParam(dsr->handle, 0x113, "");
+            DsrF_AbortRecognition(dsr->handle);
+            DsrF_SetStarRecParam(dsr->handle, 0x113, "");
             if (dsr->f128[0] != 0)
                 StarRec_PAL_remove((const char *)dsr->f128[0]);
         }
@@ -102,7 +97,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
         }
         if (dsr->pdb != 0)
             StarRec_Pdb_DeInit(&dsr->pdb);
-        DsrF_Abort(dsr->handle);
+        DsrF_Finish(dsr->handle);
     }
     if (dsr->f128[0] != 0) {
         internStarRec_PAL_free((void *)dsr->f128[0]);
@@ -131,7 +126,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->audio = 0;
     dsr->event = 0;
     dsr->router = 0;
-    dsr->f16[2] = 0;
+    dsr->f24 = 0;
     dsr->response = 0;
     dsr->errorMsg = 0;
     dsr->id = 0;
@@ -145,7 +140,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->closed = 0;
     dsr->busy = 0;
     dsr->training = 0;
-    dsr->f192 = 0;
+    dsr->recogFinished = 0;
     dsr->audioState = 0;
     dsr->f200[0] = 0;
     dsr->f200[1] = 0;

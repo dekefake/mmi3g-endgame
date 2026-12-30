@@ -3,12 +3,8 @@
 
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *key, int **value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
-int StarRec_DecoderMgr_SetParam(void *mgr, void *decoder, const char *name, const char *value) __asm__("FUN_0809e9a0");
 
 static inline int prompterSendTTSSetParamResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
@@ -54,7 +50,7 @@ int prompt_TTSSetParam(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSSetParam: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSSetParam: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
@@ -74,7 +70,7 @@ int prompt_TTSSetParam(void *arg, struct GCFStruct *gcf)
             } else if (GCFStruct_GetString(gcf, "tts_value", &value) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSSetParam: Can not get parameter value");
                 status = "PROMPTER_ERROR";
-            } else if (StarRec_DecoderMgr_SetParam(inst->f100, inst->ttsDecoder, param, value) != 0) {
+            } else if (StarRec_DecoderMgr_SetParam(inst->decoderMgr, inst->ttsDecoder, param, value) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompt_TTSSetParam: StarRec_DecoderMgr_SetParam() failed");
                 status = "PROMPTER_ERROR";

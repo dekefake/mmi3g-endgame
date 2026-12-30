@@ -40,7 +40,7 @@ static inline int playerPlayIncompleteEncodedVEPrompt(void *in, struct PromptIns
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompt: playerPlayIncompleteEncodedVEPrompt(), playerPlayerDecoderInit() failed !");
                 } else {
-                    dec->f4 = "wav";
+                    dec->decoder = "wav";
                     if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                         if (dec->f40 == 1) {
                             if (playerRemoveLastSetMarkerLL(inst) != 0) {
@@ -62,14 +62,14 @@ static inline int playerPlayIncompleteEncodedVEPrompt(void *in, struct PromptIns
                             if (playerStartDecode(in, amx, dec) != 0) {
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "prompt: playerPlayIncompleteEncodedVEPrompt(), playerStartDecode() failed !");
-                                inst->job = 0;
+                                inst->activeDecoder = 0;
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerPlayIncompleteEncodedVEPrompt(), StarRec_PAL_MutexSignal() "
                                         "failed");
                                 }
                             } else {
-                                inst->job = dec->f4;
+                                inst->activeDecoder = dec->decoder;
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerPlayIncompleteEncodedVEPrompt(), StarRec_PAL_MutexSignal() "
@@ -79,13 +79,13 @@ static inline int playerPlayIncompleteEncodedVEPrompt(void *in, struct PromptIns
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerPlayIncompleteEncodedVEPrompt(), StarRec_PAL_SemaWait() failed");
                                 }
-                                if (inst->job != 0) {
+                                if (inst->activeDecoder != 0) {
                                     if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayIncompleteEncodedVEPrompt(), StarRec_PAL_MutexWait() "
                                             "failed");
                                     }
-                                    inst->job = 0;
+                                    inst->activeDecoder = 0;
                                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "prompt: playerPlayIncompleteEncodedVEPrompt(), StarRec_PAL_MutexSignal() "
@@ -213,7 +213,7 @@ int playerStartVE(struct PlayVEParam *param, struct PromptInst *inst)
                                     "prompt: playerStartVE(), can not open prompt file");
                             }
                             if (inst->f180 == 1) {
-                                dynstring_t *ds = 0;
+                                struct DynString *ds = 0;
 
                                 if (dynstring_init(&ds) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
@@ -222,7 +222,7 @@ int playerStartVE(struct PlayVEParam *param, struct PromptInst *inst)
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerStartVE(), dynstring_append() failed !");
                                 }
-                                CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
+                                CDispatcher_SendInfo2Router(inst->cdispatcher, ds->text);
                                 if (ds != 0) {
                                     if (dynstring_deInit(&ds) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,

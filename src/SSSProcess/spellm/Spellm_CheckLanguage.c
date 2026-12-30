@@ -2,7 +2,6 @@
 #include "spellm.h"
 
 int WideText_Length(const int *text) __asm__("FUN_080d2cdc");
-int Spellm_UnpackLanguage(unsigned int id, int *text, int *version, int *variant) __asm__("FUN_080d2aa8");
 
 int Spellm_CheckLanguage(struct Spellm *spellm, int lang, int id, int *found)
 {

@@ -1,6 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV26CSGObjectAccessDeviceProxy=0x0953bff4 _ZN26CSGObjectAccessDeviceProxyC1Eii=0x084c8f28 _ZN10CHBIntListC1Ev=0x08099b5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBPairListC1Ev=0x08498710 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV26CSGObjectAccessDeviceProxy=0x0953bff4 _ZN26CSGObjectAccessDeviceProxyC1Eii=0x084c8f28 _ZN10CHBIntListC1Ev=0x08099b5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBPairListC1Ev=0x08498710 */
 #include "CHBString.h"
+#include "CHBStringList.h"
+
+void *operator new(unsigned size) throw();
 
 class CHBProxy {
 public:
@@ -14,14 +17,6 @@ private:
 class CHBIntList {
 public:
     CHBIntList();
-
-private:
-    int m_0[4];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
 
 private:
     int m_0[4];
@@ -70,9 +65,16 @@ private:
     CHBStringList m_460;
     int m_476;
     CHBPairList m_480;
+    int m_reserved[3];
 };
 
 CSGObjectAccessDeviceProxy::CSGObjectAccessDeviceProxy(int client, int server)
     : CHBProxy(client, server, 111, objectAccessRequestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSGObjectAccessDeviceProxy *createCSGObjectAccessDeviceProxy(int client, int server) __asm__("FUN_084c9020");
+CSGObjectAccessDeviceProxy *createCSGObjectAccessDeviceProxy(int client, int server)
+{
+    return new CSGObjectAccessDeviceProxy(client, server);
 }

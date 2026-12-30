@@ -1,0 +1,13 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "saip.h"
+
+int SAIPDevCBData_GetDevId(struct SAIPDevCBData *d, const char * *v)
+{
+    int ret = 1;
+
+    if (d == 0)
+        ret = 5;
+    else
+        *v = d->id;
+    return ret;
+}

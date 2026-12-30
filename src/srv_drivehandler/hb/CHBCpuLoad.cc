@@ -25,6 +25,7 @@ struct CHBProcessStatus {
 };
 
 extern "C" {
+extern "C" void *memset(void *to, int value, unsigned size);
 int ClockTime(int id, const unsigned long long *next, unsigned long long *old);
 int ClockId(int process, int thread);
 void qsort(void *data, unsigned count, unsigned size, int (*compare)(const void *a, const void *b));
@@ -217,4 +218,17 @@ CHBThreadLoadResult &CHBThreadLoadResult::operator=(const CHBThreadLoadResult &o
         m_priority = other.m_priority;
     }
     return *this;
+}
+
+void CHBCpuLoad::restartTotal()
+{
+    ClockTime(CLOCK_MONOTONIC, 0, &m_totalStartTime);
+    ClockTime(m_idleClock, 0, &m_idleStartTime);
+}
+
+void CHBThreadLoadList::clear()
+{
+    CHBThreadLoad load;
+    memset(&load, 0, sizeof load);
+    resize(0, load);
 }

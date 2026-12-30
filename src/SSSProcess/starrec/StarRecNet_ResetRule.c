@@ -11,8 +11,8 @@ void StarRecNet_ResetRule(struct StarRecNet *net, int rule)
         flags[i] &= ~2;
     if (net->ranges[rule].count > 0) {
         StarRecTree_Free(&net->rules[rule].tree);
-        STARREC_FREE(net->rules[rule].order);
-        if (net->rules[rule].scores != 0)
-            StarRec_PAL_memset(net->rules[rule].scores, 0, net->ranges[rule].count * 4);
+        STARREC_FREE(net->rules[rule].names);
+        if (net->rules[rule].offsets != 0)
+            StarRec_PAL_memset(net->rules[rule].offsets, 0, net->ranges[rule].count * 4);
     }
 }

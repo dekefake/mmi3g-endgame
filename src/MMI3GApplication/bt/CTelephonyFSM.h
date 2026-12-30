@@ -3,31 +3,8 @@
 
 #pragma interface
 #include "CHBString.h"
-
-class CHBEventHandler {
-public:
-    CHBEventHandler();
-    virtual ~CHBEventHandler();
-    virtual void vf08();
-    virtual void vf0c();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBEventHandler *owner);
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_timer;
-};
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CTelephonyFSMContext;
 
@@ -49,9 +26,10 @@ private:
     int m_0[8];
 };
 
-class CTelephonyFSM : public CHBEventHandler, public CTelephonyFSMTriggers {
+class CTelephonyFSM : public CHBTimerListener, public CTelephonyFSMTriggers {
 public:
     CTelephonyFSM(CTelephonyFSMContext *context);
+    virtual void vf0c();
     void resetInitial(int state) __asm__("FUN_09221b08");
     void processEvent(const CHBTimerEvent &event) __asm__("FUN_092284fc");
     void onTimerNoLockStateTimeout() __asm__("FUN_09225980");

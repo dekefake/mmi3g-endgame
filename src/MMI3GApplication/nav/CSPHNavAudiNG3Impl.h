@@ -109,7 +109,8 @@ public:
     CRoute &operator=(const CRoute &other) __asm__("FUN_0833f170");
 
 private:
-    int m_0[34];
+    int m_count;
+    int m_pad4[33];
 };
 
 class CDestination {
@@ -364,7 +365,9 @@ struct CRouteCostSection {
     int m_routeId;
     unsigned int m_60 : 5;
     unsigned int m_isTimeRestricted : 1;
-    unsigned int m_66 : 4;
+    unsigned int m_66 : 1;
+    unsigned int m_isSegmented : 1;
+    unsigned int m_68 : 2;
     unsigned int m_hasTunnel : 1;
     unsigned int m_71 : 3;
     unsigned int m_hasFerry : 1;
@@ -535,7 +538,8 @@ public:
     int value() const __asm__("FUN_0856f780");
 
 private:
-    int m_0[7];
+    int m_0[6];
+    int m_24;
 };
 
 class CHBStringQueue {
@@ -556,7 +560,8 @@ public:
     int seconds() const __asm__("FUN_0856f770");
 
 private:
-    int m_0[4];
+    int m_seconds;
+    int m_pad4[3];
 };
 
 class CNavTitle {
@@ -1940,7 +1945,7 @@ public:
     void responsePoiValueList() __asm__("FUN_085753ac");
     void resetRouteCosts(CRouteCosts &costs) __asm__("FUN_08576ba0");
     void sendCurrentRoute(int reachedDestinations) __asm__("FUN_08575028");
-    void processEvent(const CNavTimerEvent &event) __asm__("FUN_08575284");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_08575284");
     void requestRgSetPosition(const CLocationDescriptions &descriptions) __asm__("FUN_08577220");
     void checkRouteData(const CRouteDescription &description, CRoute &route) __asm__("FUN_08577e4c");
     void requestRgCalculateRoute(const CRouteDescription &description, const int &routeCount)

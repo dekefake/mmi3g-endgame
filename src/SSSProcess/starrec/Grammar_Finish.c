@@ -6,12 +6,12 @@ int Grammar_Finish(struct GrammarList *list)
     struct Grammar *grammar = list->head;
 
     list->count++;
-    if (grammar->f16 != 0) {
+    if (grammar->empty != 0) {
         bitarray_set(grammar->flags, 1);
         bitarray_set(grammar->flags, 3);
         return 0xce81;
     }
-    if (grammar->f20 != 0) {
+    if (grammar->tooLong != 0) {
         bitarray_set(grammar->flags, 1);
         bitarray_set(grammar->flags, 4);
         return 0xce82;

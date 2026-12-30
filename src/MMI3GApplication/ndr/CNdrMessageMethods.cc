@@ -15,6 +15,9 @@ public:
     unsigned setUShort(unsigned short value) __asm__("FUN_08f53610");
     unsigned setShort(short value) __asm__("FUN_08f53650");
     unsigned setSByte(signed char value) __asm__("FUN_08f536d0");
+    int setFloat(float value) __asm__("FUN_08f53490");
+    double toDouble() __asm__("FUN_08f51dd8");
+    unsigned setDouble(double value) __asm__("FUN_08f5344c");
 
     int m_0;
 };
@@ -35,6 +38,9 @@ public:
     int getText(int size, char *text) const __asm__("FUN_08f51798");
     int vf6c(int size, char *text) const __asm__("FUN_08f517b0");
     unsigned setText(const char *text, unsigned length) __asm__("FUN_08f517e0");
+    int setFloat(float value) __asm__("FUN_08f51750");
+    double toDouble() __asm__("FUN_08f51768");
+    unsigned setDouble(double value) __asm__("FUN_08f51780");
 
 private:
     int m_0[4];
@@ -109,4 +115,19 @@ int CNdrMessage::vf6c(int size, char *text) const
 unsigned CNdrMessage::setText(const char *text, unsigned length)
 {
     return m_boolValue.setText(text, length);
+}
+
+int CNdrMessage::setFloat(float value)
+{
+    return m_boolValue.setFloat(value);
+}
+
+double CNdrMessage::toDouble()
+{
+    return m_boolValue.toDouble();
+}
+
+unsigned CNdrMessage::setDouble(double value)
+{
+    return m_boolValue.setDouble(value);
 }

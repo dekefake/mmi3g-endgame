@@ -172,7 +172,7 @@ public:
     virtual ~CGMostFileResourceLocator();
     virtual void processEvent(CGMostEvent *event) __asm__("FUN_080b4b28");
     virtual void destroy() __asm__("FUN_080b40c8");
-    virtual void processEvent(CHBTimerEvent *event) __asm__("FUN_080b4f30");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_080b4f30");
 
     static bool create(CGFileResourceAdministrator *administrator, CGMostFileResourceLocator *&locator)
         __asm__("FUN_080b4794");

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn108_N24CAudioManagementPresCtrl24requestRequestConnectionERK5CConn=0x087e552c _ZThn108_N24CAudioManagementPresCtrl24requestReleaseConnectionERK5CConn=0x087e883c _ZThn108_N24CAudioManagementPresCtrl23requestFadeToConnectionERK5CConn=0x087e5810 _ZThn108_N24CAudioManagementPresCtrl43requestRequestActiveEntertainmentConnectionERKi=0x087e592c _ZThn108_N24CAudioManagementPresCtrl30requestRequestActiveConnectionERKi=0x087e59ac _ZThn108_N24CAudioManagementPresCtrl20requestStopAudioDoneERK5CConn=0x087e5a34 */
 #include "CMixerControl.h"
+#include "CHBTimer.h"
 
 enum { TRACE_INFO = 64 };
 
@@ -423,16 +424,6 @@ class CPClusterConnection {
 public:
     void requestConnection(const CConn &conn) __asm__("FUN_087ee188");
     void releaseConnection(const CConn &conn) __asm__("FUN_087ee400");
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    int isActive() const { return m_12 != 0; }
-
-private:
-    int m_0[3];
-    int m_12;
 };
 
 const char *connectionName(const CConn &conn) __asm__("FUN_087e41e4");
@@ -1364,14 +1355,14 @@ void CPAMEngineering::connectionStarted(const CConn *conn)
 bool CAudioManagementPresCtrl::updateMixerControl(const CConn &conn, const signed char &mode, bool start)
 {
     CHBTrace trace(&traceUpdateMixer);
+    int reserved = 0;
     if (m_variant == 3) {
         trace.info(msgLowVariant);
         return true;
     }
     int a, c;
-    int z = 0;
-    asm volatile("" : "+r"(z));
-    if (findMixerMapping(&conn, &mode, &a, &c, z, z)) {
+    if (findMixerMapping(&conn, &mode, &a, &c, reserved, reserved)) {
+        bool ok = false;
         if (start) {
             trace.info(msgHighStart);
             if (conn.m_id == 22) {
@@ -1379,7 +1370,7 @@ bool CAudioManagementPresCtrl::updateMixerControl(const CConn &conn, const signe
                 setMute(p, 0);
                 releaseSoundMgr(p);
             }
-            bool ok = m_mixer.connect(a, c, 0, 0) == 0;
+            ok = m_mixer.connect(a, c, 0, 0) == 0;
             if (ok) {
                 trace.info(msgMwb);
                 m_engineering.connectionStarted(&conn);
@@ -1461,7 +1452,7 @@ void CAudioManagementPresCtrl::requestRequestConnection(const CConn &conn)
             if (m_entConnection.m_id != conn.m_id) {
                 if (m_entConnection.m_id == 20)
                     avrcpVolumeStop();
-                if (m_stopTimer.isActive()) {
+                if (m_stopTimer.isRunning()) {
                     if (trace.isEnabled(TRACE_INFO))
                         trace.debug(msgStopTimer, connectionName(m_entConnection));
                     m_stopPending = zone;

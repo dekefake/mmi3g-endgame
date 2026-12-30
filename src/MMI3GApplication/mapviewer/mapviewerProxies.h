@@ -8,15 +8,15 @@
 #include "../object/CGMapNameHitList.h"
 #include "../object/CGMapRouteList.h"
 #include "../object/CGMapRouteStates.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CGMapCompassProxy : public CHBClient {
+class CGMapCompassProxy : public CHBProxyBase {
 public:
     CGMapCompassProxy();
     virtual ~CGMapCompassProxy();
 };
 
-class CGMapJVProxy : public CHBClient {
+class CGMapJVProxy : public CHBProxyBase {
 public:
     CGMapJVProxy();
     virtual ~CGMapJVProxy();
@@ -25,7 +25,7 @@ public:
     CGMapIZAttribute1 m_mapIZAttribute1;
 };
 
-class CGMapRGSProxy : public CHBClient {
+class CGMapRGSProxy : public CHBProxyBase {
 public:
     CGMapRGSProxy();
     virtual ~CGMapRGSProxy();
@@ -39,7 +39,7 @@ public:
     int m_0[10];
 };
 
-class CGMapIZProxy : public CHBClient {
+class CGMapIZProxy : public CHBProxyBase {
 public:
     CGMapIZProxy();
     virtual ~CGMapIZProxy();
@@ -57,7 +57,7 @@ public:
     int m_0;
 };
 
-class CGMap2DProxy : public CHBClient {
+class CGMap2DProxy : public CHBProxyBase {
 public:
     CGMap2DProxy();
     virtual ~CGMap2DProxy();

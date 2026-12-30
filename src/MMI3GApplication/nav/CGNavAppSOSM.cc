@@ -8,19 +8,6 @@ extern const char s_updateVicinityDescription[] __asm__("s_093f373c");
 extern const char s_stoppingTimer[] __asm__("s_093f3758");
 extern const CHBTraceInfo traceStatemachineSO __asm__("d_09a6dad4");
 
-void CGNavAppSOSM::processTimerEvent(const CNavTimerEvent &event)
-{
-    CHBTrace trace(&traceStatemachineSO);
-    if (trace.isEnabled(64))
-        trace.debug(s_receivedTimerEvent);
-    if (m_interval) {
-        if (trace.isEnabled(64))
-            trace.debug(s_requestingVicinityDescription);
-        CNavLocation anyLocation;
-        m_ctrl->getNav()->requestLI_GetVicinityDescription(this, anyLocation, m_requestSignpost, m_optionFlags);
-    }
-}
-
 void CGNavAppSOSM::updateVicinityDescription(const int &update, const int &interval, const int &requestSignpost, const int &optionFlags)
 {
     CHBTrace trace(&traceStatemachineSO);
@@ -40,6 +27,19 @@ void CGNavAppSOSM::updateVicinityDescription(const int &update, const int &inter
                 trace.debug(s_stoppingTimer);
             m_timer.stop();
         }
+        if (trace.isEnabled(64))
+            trace.debug(s_requestingVicinityDescription);
+        CNavLocation anyLocation;
+        m_ctrl->getNav()->requestLI_GetVicinityDescription(this, anyLocation, m_requestSignpost, m_optionFlags);
+    }
+}
+
+void CGNavAppSOSM::processEvent(const CHBTimerEvent &event)
+{
+    CHBTrace trace(&traceStatemachineSO);
+    if (trace.isEnabled(64))
+        trace.debug(s_receivedTimerEvent);
+    if (m_interval) {
         if (trace.isEnabled(64))
             trace.debug(s_requestingVicinityDescription);
         CNavLocation anyLocation;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CGGenLogDevCtrl.h"
 
 extern const char raiseConnectText[] __asm__("d_0998086c");
@@ -8,7 +8,7 @@ extern const char connectPendingText[] __asm__("d_099808d0");
 extern const char noChannelsText[] __asm__("d_09980904");
 extern const char disconnectPendingText[] __asm__("d_09980938");
 
-int CGGenLogDevCtrl::raiseConnect(CSinkConnectClient *client, int sink, int delay, const CMostPayload &channels)
+int CGGenLogDevCtrl::raiseConnect(CSinkConnectClient *client, int sink, int delay, const CHBMemoryStream &channels)
 {
     CHBTrace trace(&generalCtrlInfo);
     trace.info(raiseConnectText, m_address, sink);
@@ -58,7 +58,7 @@ int CGGenLogDevCtrl::connect(CSinkConnectClient *client, int sink, int delay, co
         trace.error(noChannelsText, m_address, sink);
     } else {
         m_connection.m_delay = delay;
-        m_connection.m_channels = CMostPayload();
+        m_connection.m_channels = CHBMemoryStream();
         for (int i = 0; i < count; i++)
             m_connection.m_channels.add(channels[i]);
         m_retries = 0;

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CPlayPositionC1ERKS_=0x09182560 _ZTV22CPMediaPlayerModelBase=0x099d6e58 _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN25CMediaPlayerModelBaseDataD1Ev=0x09182ba4 _ZN17CPlaybackModeListD1Ev=0x08776de8 _ZN13CPlayPositionD1Ev=0x09182574 _ZN16CDeviceEntryListD1Ev=0x08776dc0 _ZN14CMediaTypeListD1Ev=0x0879d8cc _ZN18CPlaylistEntryListD1Ev=0x08776d68 _ZN16CPMediaSourceKeyD1Ev=0x091825ec _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN22CPMediaPlayerModelBaseD2Ev=0x09182d6c */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -9,13 +10,6 @@ public:
     ~CDeviceEntryList();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[30];
 };
 
 class CMediaPlayerModelBaseData {
@@ -71,8 +65,10 @@ public:
 
 class CPMediaPlayerModelBase : public CHBStubBase {
 public:
+    CPMediaPlayerModelBase();
     virtual ~CPMediaPlayerModelBase();
 
+    int m_108[4];
     CPMediaSourceKey m_124;
     int m_128[2];
     CPlaylistEntryList m_136;

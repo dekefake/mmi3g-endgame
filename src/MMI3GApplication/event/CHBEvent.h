@@ -3,29 +3,13 @@
 
 #pragma interface
 
+#include "CHBIOStream.h"
+
 class CHBEvent;
 class CHBEventDispatcher;
 class CHBEventReceiver;
 class CHBEventTarget;
 class CHBTraceStream;
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-    virtual int canWrite(int timeout);
-    virtual void flush();
-    virtual void reset();
-    virtual int write(const void *data, unsigned size);
-};
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int hasData(int timeout);
-    virtual void close();
-    virtual void reset();
-    virtual int read(void *data, unsigned size);
-};
 
 class CHBEventType {
 public:
@@ -54,6 +38,8 @@ public:
     virtual void *cast(const CHBEventType &type) __asm__("FUN_08076698");
     virtual void send();
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_080766c0");
+    void post(unsigned thread) __asm__("FUN_0807651c");
+    void post(unsigned thread, int later) __asm__("FUN_08076564");
 
 protected:
     void dispatch(CHBEventDispatcher *dispatcher, const CHBEventType &type, CHBEventHandler handler) __asm__("FUN_080766d0");
@@ -122,7 +108,27 @@ public:
     virtual CHBOutputStream &write(CHBOutputStream &stream) const;
 };
 
-class CHBServiceRequestEvent : public CHBIPCEvent {
+class CHBComponentEvent : public CHBIPCEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09a6b3ac");
+
+    CHBComponentEvent();
+    CHBComponentEvent(CHBInputStream &stream);
+    virtual ~CHBComponentEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_08073a1c");
+};
+
+class CHBProxyEvent : public CHBIPCEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09a6b378");
+
+    CHBProxyEvent();
+    CHBProxyEvent(CHBInputStream &stream);
+    virtual ~CHBProxyEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_0807244c");
+};
+
+class CHBServiceRequestEvent : public CHBComponentEvent {
 public:
     static const CHBEventType s_type __asm__("d_09a6b1d8");
 
@@ -137,7 +143,7 @@ private:
     int m_request[9];
 };
 
-class CHBServiceResponseEvent : public CHBIPCEvent {
+class CHBServiceResponseEvent : public CHBProxyEvent {
 public:
     static const CHBEventType s_type __asm__("d_09a6b1c8");
 

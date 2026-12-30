@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-void DsrF_ReportParam(int handle, unsigned int param, const char *text) __asm__("FUN_080a9100");
-
 void DsrF_ReportParam(int handle, unsigned int param, const char *text)
 {
     const char *name = "unknown enum DsrParamID";

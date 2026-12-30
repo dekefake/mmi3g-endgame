@@ -1,0 +1,19 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cMUSparePartNumberFileReader_constructorTrace=0x08955e18 _GLOBAL__I_cMUSparePartNumberFileReader_constructorTrace=0x08955dfc _Z41__static_initialization_and_destruction_0ii=0x08955bd8 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cFileIO_openTrace=0x09d04e7c cFileIO_operatordeleteTrace=0x09d04e70 cMUSparePartNumberFileReader_checkPartNumberInSnippetTrace=0x09d04e88 cMUSparePartNumberFileReader_constructorTrace=0x09d04eb8 cMUSparePartNumberFileReader_destructorTrace=0x09d04eac cMUSparePartNumberFileReader_findSparePartNumberTrace=0x09d04ea0 cMUSparePartNumberFileReader_readFileContentTrace=0x09d04e94 */
+#include "CHBTraceInfo.h"
+
+extern const char cMUSparePartNumberFileReader_constructorTraceName[] __asm__("s_096e7238");
+extern const char cMUSparePartNumberFileReader_destructorTraceName[] __asm__("s_096e7288");
+extern const char cMUSparePartNumberFileReader_findSparePartNumberTraceName[] __asm__("s_096e72d8");
+extern const char cMUSparePartNumberFileReader_readFileContentTraceName[] __asm__("s_096e7330");
+extern const char cMUSparePartNumberFileReader_checkPartNumberInSnippetTraceName[] __asm__("s_096e7384");
+extern const char cFileIO_openTraceName[] __asm__("s_096e73e0");
+extern const char cFileIO_operatordeleteTraceName[] __asm__("s_096e741c");
+
+CHBTraceInfo cMUSparePartNumberFileReader_constructorTrace(cMUSparePartNumberFileReader_constructorTraceName);
+CHBTraceInfo cMUSparePartNumberFileReader_destructorTrace(cMUSparePartNumberFileReader_destructorTraceName);
+CHBTraceInfo cMUSparePartNumberFileReader_findSparePartNumberTrace(cMUSparePartNumberFileReader_findSparePartNumberTraceName);
+CHBTraceInfo cMUSparePartNumberFileReader_readFileContentTrace(cMUSparePartNumberFileReader_readFileContentTraceName);
+CHBTraceInfo cMUSparePartNumberFileReader_checkPartNumberInSnippetTrace(cMUSparePartNumberFileReader_checkPartNumberInSnippetTraceName);
+CHBTraceInfo cFileIO_openTrace(cFileIO_openTraceName);
+CHBTraceInfo cFileIO_operatordeleteTrace(cFileIO_operatordeleteTraceName);

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CNavContainerC1Ev=0x08e3ecec _ZN13CNavContainerD1Ev=0x08e3ed6c _ZN7CHBListIP17CNavRISegmentInfoE6appendERKS1_=0x0805f580 _ZN7CHBListIP17CNavRISegmentInfoE6resizeEiRKS1_=0x080774b0 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CNavContainerC1Ev=0x08e3ecec _ZN13CNavContainerD1Ev=0x08e3ed6c _ZN7CHBListIP17CNavRISegmentInfoE6appendERKS1_=0x0805f580 _ZN7CHBListIP17CNavRISegmentInfoE6resizeEiRKS1_=0x080774b0 */
 #include "CNavRISegmentInfoList.h"
 
 extern template struct CHBList<CNavRISegmentInfo *>;
@@ -366,7 +366,7 @@ void CNavRISegmentInfoList::copy(const CNavRISegmentInfoList &other)
     }
 }
 
-int CNavRISegmentInfoList::readFromStream(const CMostPayload &payload)
+int CNavRISegmentInfoList::readFromStream(const CHBMemoryStream &payload)
 {
     CHBTrace trace(&readTrace);
     int ok = 1;

@@ -114,7 +114,7 @@ void decodeBase64(CHBMemoryBuffer &source, CHBMemoryStream &target)
         }
         if (length) {
             decodeBlock(in, out);
-            target.write((const char *)out, length - 1);
+            target.append(out, length - 1);
         }
     }
 }

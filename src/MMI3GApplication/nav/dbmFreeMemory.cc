@@ -111,7 +111,7 @@ void requestMemory(const char *name, int size)
             }
         }
     }
-    if (__builtin_expect(navDatabase->m_96 != DELETE_NORMAL && navDatabase->m_96 != DELETE_CAREFUL, 0))
+    if ((navDatabase->m_96 != DELETE_NORMAL && navDatabase->m_96 != DELETE_CAREFUL) != 0)
         XAC_TRACE(illegalDeleteModeTreatingAsText, -1, 191, navDatabase->m_96);
     if (navDatabase->m_96 == DELETE_CAREFUL && navJob.m_kind == SCOUT_JOB) {
         freeScoutMemory(size);

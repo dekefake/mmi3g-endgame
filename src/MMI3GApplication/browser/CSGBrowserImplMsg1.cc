@@ -301,6 +301,8 @@ private:
     char m_438[1];
 };
 
+#define VERIFY(condition, line) ((condition) || (hbAssertFailed(line, sourceFile), 0))
+
 void CSGBrowserImpl::f0839c4e0(BrowserEvt *ev)
 {
     {
@@ -590,18 +592,12 @@ void CSGBrowserImpl::f0839d984(const int &a, const int &b, const int &c)
 {
     CHBTrace trace(&traceInfo9cd97cc);
     trace.info(text94e9580, a, b, c);
-    if (!browserCheck83aa308(browserSub(m_3e4), a)) {
-        hbAssertFailed(375, sourceFile);
-        goto warn;
-    }
-    if (browserCall83a7c9c(browserSub434(m_434), a, b, c) == 1) {
+    if (VERIFY(browserCheck83aa308(browserSub(m_3e4), a), 375) && browserCall83a7c9c(browserSub434(m_434), a, b, c) == 1) {
         BrowserMsg83a66d8 *msg = new BrowserMsg83a66d8(11, 4);
         browserQueue(m_3cc)->post(0, msg);
-        goto done;
+    } else {
+        trace.warning(text94e95ac, a);
     }
-    warn:
-    trace.warning(text94e95ac, a);
-    done:;
 }
 
 void CSGBrowserImpl::f0839ddfc(const int &a, const int &b, const int &c)
@@ -656,36 +652,24 @@ void CSGBrowserImpl::f0839d758(const int &a, const int &b, const int &c)
 {
     CHBTrace trace(&traceInfo9cd97cc);
     trace.info(text94e94c4, a, b, c);
-    if (!browserCheck83aa308(browserSub(m_3e4), a)) {
-        hbAssertFailed(435, sourceFile);
-        goto tail;
-    }
-    if (browserCall83a7cc4(browserSub434(m_434), a, b, c) == 1) {
+    if (VERIFY(browserCheck83aa308(browserSub(m_3e4), a), 435) && browserCall83a7cc4(browserSub434(m_434), a, b, c) == 1) {
         BrowserMsg83a66d8 *msg = new BrowserMsg83a66d8(11, 3);
         browserQueue(m_3cc)->post(0, msg);
-        goto done;
+    } else {
+        trace.info(text94e94ec, a, b, c);
     }
-    tail:
-    trace.info(text94e94ec, a, b, c);
-    done:;
 }
 
 void CSGBrowserImpl::f0839d870(const int &a, const int &b, const int &c)
 {
     CHBTrace trace(&traceInfo9cd9790);
-    if (!browserCheck83aa308(browserSub(m_3e4), a)) {
-        hbAssertFailed(414, sourceFile);
-        goto tail;
-    }
-    if (browserCall83a7c74(browserSub434(m_434), a, b, c) == 1) {
+    if (VERIFY(browserCheck83aa308(browserSub(m_3e4), a), 414) && browserCall83a7c74(browserSub434(m_434), a, b, c) == 1) {
         trace.info(text94e951c, a, b, c);
         BrowserMsg83a66d8 *msg = new BrowserMsg83a66d8(11, 2);
         browserQueue(m_3cc)->post(0, msg);
-        goto done;
+    } else {
+        trace.info(text94e9550, a, b, c);
     }
-    tail:
-    trace.info(text94e9550, a, b, c);
-    done:;
 }
 
 void CSGBrowserImpl::f0839da94(const int &a, const int &b, const int &c)
@@ -695,11 +679,9 @@ void CSGBrowserImpl::f0839da94(const int &a, const int &b, const int &c)
         trace.info(text94e95d0, a, b, c);
         BrowserMsg83a66d8 *msg = new BrowserMsg83a66d8(11, 5);
         browserQueue(m_3cc)->post(0, msg);
-        goto done;
+    } else {
+        trace.info(text94e9608, a, b, c);
     }
-    tail:
-    trace.info(text94e9608, a, b, c);
-    done:;
 }
 
 void CSGBrowserImpl::f0839b760(const int &a, const int &b)

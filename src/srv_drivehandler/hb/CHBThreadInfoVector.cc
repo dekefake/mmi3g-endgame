@@ -27,3 +27,13 @@ CHBThreadInfoVector &CHBThreadInfoVector::operator=(const CHBThreadInfoVector &o
     }
     return *this;
 }
+
+extern "C" void *memcpy(void *to, const void *from, unsigned size);
+extern const char emptyName[] __asm__("d_0807798c");
+
+CHBThreadInfo::CHBThreadInfo(const CHBThreadInfo &other)
+{
+    memcpy(this, &other, sizeof *this);
+    if (!m_processName)
+        m_processName = emptyName;
+}

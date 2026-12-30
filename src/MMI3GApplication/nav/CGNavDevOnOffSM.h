@@ -6,6 +6,7 @@
 #include "CGNavDevRequests.h"
 #include "CGNavDevStateMachines.h"
 #include "CGNavDevTimerListener.h"
+#include "CHBTimerListener.h"
 
 class CGNavDevOnOffSM : public CGNavDevMachine, public CHBTimerListener {
 public:
@@ -26,7 +27,7 @@ public:
     virtual CHBString stateText() const __asm__("FUN_08d9610c");
     virtual ~CGNavDevOnOffSM();
     virtual void reset() __asm__("FUN_08d95cfc");
-    virtual void processTimer(const CNavTimerEvent &event);
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void setNavState(int navState) __asm__("FUN_08d95f70");
     virtual const char *stateName() const __asm__("FUN_08d960c8");
 

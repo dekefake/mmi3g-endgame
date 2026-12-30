@@ -17,7 +17,7 @@ int sSCFService_DeleteDataLineCallback(SetSvc *s, SetCall *call);
 int sSCFService_DeleteDataLineCallback(SetSvc *s, SetCall *call)
 {
     int ret = 0;
-    register SetSvc *c __asm__ ("r8");
+    SetSvc *c = NULL;
 
     if (s == NULL) {
         ret = 1;

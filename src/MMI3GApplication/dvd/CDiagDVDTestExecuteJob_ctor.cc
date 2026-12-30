@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc _ZN7CFileIOnwEj=0x0807e738 _ZN22CDiagDVDTestExecuteJobC1Ea=0x085e1d64 _ZN10CHBJobBaseC2Ev=0x08c78038 _ZN14CFileIOPointerC1EP7CFileIO=0x085e1ae8 _ZN17CDVDTestBlockListC1Ev=0x085e1a2c _ZN9CHBBufferC1Ei=0x0807dc60 _ZTV22CDiagDVDTestExecuteJob=0x09593834 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc _ZN7CFileIOnwEj=0x0807e738 _ZN22CDiagDVDTestExecuteJobC1Ea=0x085e1d64 _ZN10CHBJobBaseC2Ev=0x08c78038 _ZN14CFileIOPointerC1EP7CFileIO=0x085e1ae8 _ZN17CDVDTestBlockListC1Ev=0x085e1a2c _ZTV22CDiagDVDTestExecuteJob=0x09593834 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern "C" void *memset(void *data, int value, unsigned size);
 
@@ -22,14 +23,6 @@ private:
 class CDVDTestBlockList {
 public:
     CDVDTestBlockList();
-
-private:
-    int m_0[6];
-};
-
-class CHBBuffer {
-public:
-    CHBBuffer(int size);
 
 private:
     int m_0[6];
@@ -60,7 +53,7 @@ private:
     signed char m_mode;
     CFileIOPointer m_file;
     CDVDTestBlockList m_blocks;
-    CHBBuffer m_buffer;
+    CHBMemoryStream m_buffer;
     CDVDTestDriveInfo m_driveInfo;
     long long m_position;
     unsigned short m_160;

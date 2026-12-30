@@ -1,12 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-int SPMMatchCreateMsgFromGCFStruct(struct GCFStruct *gcf, void **msg) __asm__("FUN_0807f968");
-int SPMMatchSendResponse(struct SPMMatcher *matcher, struct GCFStruct *resp) __asm__("FUN_0807f994");
-
 int SPMMatchSendResponse(struct SPMMatcher *matcher, struct GCFStruct *resp)
 {
-    void *msg = 0;
+    char *msg = 0;
     int ret = 1;
 
     if (matcher == 0 || resp == 0) {

@@ -66,30 +66,33 @@ int CTelephonyCallListActionHandlerImpl::checkEmergency(const CHBString &number)
 
 void CTelephonyCallListActionHandlerImpl::checkLastDisconnectReason()
 {
+    bool isPending = true;
     CHBTrace trace(&d_09d072c0);
     int id = 0;
     for (int i = 0; i < m_callList.count(); i++) {
         if (m_callList[i].m_state == CALLSTATE_DISCONNECTING)
             id = m_callList[i].m_id;
     }
-    if (id > 0 && m_phone->m_callListFSM->getLastDisconnectReason() == DREASON_NO_INFO_AVAILABLE && !m_phone->m_callAccepted) {
+    if (id > 0 && m_phone->m_callListFSM->getLastDisconnectReason() == DREASON_NO_INFO_AVAILABLE &&
+        !m_phone->m_callAccepted) {
         trace.info(s_0970660c);
         switchState(WAITING_RELEASE_CAUSE);
     } else {
         if (id > 0) {
             trace.info(s_09706658, id, m_phone->m_callListFSM->getLastDisconnectReason(), m_releaseCauses[id - 1]);
-            if (m_phone->m_callListFSM->getLastDisconnectReason() == DREASON_NUMBER_BUSY
-                && m_releaseCauses[id - 1] == RELEASE_USER_REJECTED) {
+            if (m_phone->m_callListFSM->getLastDisconnectReason() == DREASON_NUMBER_BUSY &&
+                m_releaseCauses[id - 1] == RELEASE_USER_REJECTED) {
                 trace.info(s_097066ac);
                 m_phone->m_callListFSM->m_lastDisconnectReason = DREASON_NORMAL;
                 switchState(SENDING_CALLLIST);
-                goto done;
+                isPending = false;
             }
         }
-        trace.info(s_0970670c);
-        switchState(SENDING_CALLLIST);
+        if (isPending) {
+            trace.info(s_0970670c);
+            switchState(SENDING_CALLLIST);
+        }
     }
-done:;
 }
 
 void CTelephonyCallListActionHandlerImpl::hangupDataCalls()

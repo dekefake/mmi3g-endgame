@@ -41,24 +41,23 @@ int sRmssSub_MsgSynchRead(RmssSr *p, RmssOcb *ocb, RmssCtp *ctp, int max);
 
 int sRmssSub_MsgSynchRead(RmssSr *s, RmssOcb *ocb, RmssCtp *ctp, int max)
 {
-    RmssSr *p;
-    register RmssSr *q __asm__ ("r4") = s;
+    RmssSr *p = NULL;
     int ret;
     int n;
     int written;
     RmssAttr *attr;
 
-    if (q == NULL) {
-        CDM_ThrowMsg(q, "sRmssSub_MsgSynchRead(): invalid parameter \"pRmssSubPriv\".", rmssFile, 1102, 1, 1);
+    if (s == NULL) {
+        CDM_ThrowMsg(s, "sRmssSub_MsgSynchRead(): invalid parameter \"pRmssSubPriv\".", rmssFile, 1102, 1, 1);
         ret = 1;
-    } else if (p = q, ocb == NULL) {
-        CDM_ThrowMsg(q, "sRmssSub_MsgSynchRead(): invalid parameter \"pResMgrOcb\".", rmssFile, 1112, 1, 1);
+    } else if (p = s, ocb == NULL) {
+        CDM_ThrowMsg(s, "sRmssSub_MsgSynchRead(): invalid parameter \"pResMgrOcb\".", rmssFile, 1112, 1, 1);
         ret = 1;
     } else if (ctp == NULL) {
-        CDM_ThrowMsg(q, "sRmssSub_MsgSynchRead(): invalid parameter \"pResMgrContext\".", rmssFile, 1118, 1, 1);
+        CDM_ThrowMsg(s, "sRmssSub_MsgSynchRead(): invalid parameter \"pResMgrContext\".", rmssFile, 1118, 1, 1);
         ret = 1;
     } else if (max == 0) {
-        CDM_ThrowMsg(q, "sRmssSub_MsgSynchRead(): invalid parameter \"uMaxBytesToRead\".", rmssFile, 1124, 1, 1);
+        CDM_ThrowMsg(s, "sRmssSub_MsgSynchRead(): invalid parameter \"uMaxBytesToRead\".", rmssFile, 1124, 1, 1);
         ret = 1;
     } else {
         ret = sRmssSub_MsgTryGet(p);

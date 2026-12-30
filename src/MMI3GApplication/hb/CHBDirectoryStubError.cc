@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBDirectoryMsgnwEj=0x0807e738 _ZN15CHBDirectoryMsgC1ERKiij=0x087151c4 */
+/* asmtree-syms: _ZN15CHBDirectoryMsgnwEj=0x0807e738 _ZN15CHBDirectoryMsgC1ERK10CHBProcessij=0x087151c4 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct CHBDirectoryMsg {
-    CHBDirectoryMsg(const int &address, int kind, unsigned id);
+    CHBDirectoryMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[657];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[1624];
+    char m_52[1592];
     int m_1644[59];
 };
 
@@ -542,6 +534,6 @@ void CHBDirectoryStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new CHBDirectoryMsg(m_16.at(client).m_8, kind, id));
+        send(client, new CHBDirectoryMsg(m_16.at(client).m_process, kind, id));
     }
 }

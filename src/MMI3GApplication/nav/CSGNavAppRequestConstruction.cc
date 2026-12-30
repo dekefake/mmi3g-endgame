@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CNavRouteOptionD1Ev=0x0833d48c _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CNavGeoPosD1Ev=0x0834043a _ZN9CHBStringD1Ev=0x08077774 _ZN18CNavNumberedRoutesD1Ev=0x08131060 _ZN9CNavRouteD1Ev=0x0833edd4 _ZN18CGNavAppAttributeWD1Ev=0x081310c0 _ZN16CSGNavAppRequestD1Ev=0x0817b8c8 */
+/* asmtree-syms: _ZN15CNavRouteOptionD1Ev=0x0833d48c _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CNavGeoPosD1Ev=0x0834043a _ZN9CHBStringD1Ev=0x08077774 _ZN18CNavNumberedRoutesD1Ev=0x08131060 _ZN9CNavRouteD1Ev=0x0833edd4 _ZN18CGNavAppAttributeWD1Ev=0x081310c0 _ZN16CSGNavAppRequestD1Ev=0x0817b8c8 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class CGNavAppAttributeW {
 public:
     ~CGNavAppAttributeW();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -81,8 +75,7 @@ private:
     int m_568[14];
     CNavLocation m_624;
     int m_628[8];
-    CMostPayload m_660;
-    int m_664[5];
+    CHBMemoryStream m_660;
     CHBString m_684;
     CHBString m_688;
     int m_692[3];
@@ -96,8 +89,8 @@ private:
     int m_776[11];
     CNavLocation m_820;
     int m_824[7];
-    CMostPayload m_852;
-    int m_856[8];
+    CHBMemoryStream m_852;
+    int m_876[3];
     CNavLocationDetails m_888;
     int m_892[25];
     CNavRouteOption m_992;

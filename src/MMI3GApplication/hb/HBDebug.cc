@@ -3,18 +3,13 @@
 #include "CHBMOSTFilterList.h"
 #include "CHBMOSTMessage.h"
 #include "CHBTrace.h"
+#include "CHBMutex.h"
 
 extern "C" int sprintf(char *buffer, const char *format, ...);
 
 class CHBTracer {
 public:
     const char *name() const __asm__("FUN_0807a4d8");
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
 };
 
 class CHBMutexLock {

@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_deviationCalculate_requestRP_DeviationCalculateTrace=0x081ede00 _GLOBAL__I_deviationCalculate_requestRP_DeviationCalculateTrace=0x081edde4 _Z41__static_initialization_and_destruction_0ii=0x081edd58 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 deviationCalculate_readRP_DeviationCalculateTrace=0x09a76840 deviationCalculate_requestRP_DeviationCalculateTrace=0x09a7684c */
+#include "CHBTraceInfo.h"
+
+extern const char deviationCalculate_requestRP_DeviationCalculateTraceName[] __asm__("s_094142a0");
+extern const char deviationCalculate_readRP_DeviationCalculateTraceName[] __asm__("s_094142f8");
+
+CHBTraceInfo deviationCalculate_requestRP_DeviationCalculateTrace(deviationCalculate_requestRP_DeviationCalculateTraceName);
+CHBTraceInfo deviationCalculate_readRP_DeviationCalculateTrace(deviationCalculate_readRP_DeviationCalculateTraceName);

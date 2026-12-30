@@ -77,6 +77,7 @@ public:
               CGMapTileListener *tileListener, CGMapAreaListener *areaListener, int level, int direction,
               int drawnTiles, int isContentChanged, int zoomState, int changes, int isFollowing,
               const CGMapPosition &centerOffset, int isPrimaryRouteVisible, int motion) __asm__("FUN_09339394");
+    void setSelectionChanged(int isChanged) __asm__("FUN_09336d96");
 
 private:
     CGMapProjection m_projection;
@@ -162,4 +163,9 @@ void CGMapDrawSurface::draw(const CGMapProjection &projection, const CGMapVisibl
     m_isFinished = 0;
     m_isPrimaryRouteVisible = isPrimaryRouteVisible;
     m_motion.m_kind = motion;
+}
+
+void CGMapDrawSurface::setSelectionChanged(int isChanged)
+{
+    m_isSelectionChanged = isChanged;
 }

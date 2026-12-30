@@ -3,6 +3,10 @@
 
 #pragma interface
 #include "CHBString.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
+#include "CInterfaceVersion.h"
+#include "CHBObject.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -92,17 +96,6 @@ enum {
     HYDRA_ERROR_CONTAINERS_IN_AREA = 0x80000003,
     HYDRA_ERROR_STATUS = 0x80000006,
     HYDRA_ERROR_POSITION = 0x80000007
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor);
-    CInterfaceVersion(const CInterfaceVersion &other);
-    ~CInterfaceVersion();
-
-private:
-    short m_major;
-    short m_minor;
 };
 
 struct CHydraPosition {
@@ -231,29 +224,6 @@ public:
     virtual int getContainer(int client, unsigned id, CHydraContainer *container);
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
-class CHydraTimer {
-public:
-    ~CHydraTimer();
-    void start(int interval, int once) __asm__("FUN_08094afc");
-
-private:
-    int m_data[4];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_data[4];
-};
-
 struct CHydraMemory {
     void *address() const { return m_address; }
 
@@ -310,17 +280,17 @@ public:
     void deregisterController(CHydraController *controller) __asm__("FUN_080af888");
     void startResourceCheckTimer() __asm__("FUN_080af90c");
     int containerHeap() const { return m_656[1]; }
-    const CHydraPool &pool() const { return *reinterpret_cast<const CHydraPool *>(m_636); }
+    const CHydraPool &pool() const { return *reinterpret_cast<const CHydraPool *>(&m_heapBaseHint - 3); }
 
 private:
-    int m_636[4];
+    unsigned m_heapBaseHint;
     CHydraMemory *m_memory;
     int m_656[3];
     CHydraController *m_controllers[14];
     int m_containerRequests[14];
     int m_singleRequests[14];
     int m_836[8];
-    CHydraTimer m_resourceTimer;
+    CHBTimer m_resourceTimer;
     int m_mode;
     unsigned short m_language;
 };

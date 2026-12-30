@@ -8,11 +8,11 @@
 #include "../object/CBTPasskeyStatus.h"
 #include "../object/CBTStrings3.h"
 #include "../object/CGTmcEventCodeList.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBDmsTableChange.h"
 #include "../object/CHBSqlSerializedRecordset.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CNadTemperature.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CSGBluetoothAttribute7.h"
@@ -30,7 +30,7 @@
 #include "../object/SNetworkOperator.h"
 #include "../object/STelephonyRegisterState.h"
 
-class CSGVideoManagementProxy : public CHBClient {
+class CSGVideoManagementProxy : public CHBProxyBase {
 public:
     CSGVideoManagementProxy();
     virtual ~CSGVideoManagementProxy();
@@ -55,7 +55,7 @@ public:
     int m_0[4];
 };
 
-class CSGBluetoothDeviceProxy : public CHBClient {
+class CSGBluetoothDeviceProxy : public CHBProxyBase {
 public:
     CSGBluetoothDeviceProxy();
     virtual ~CSGBluetoothDeviceProxy();
@@ -78,7 +78,7 @@ public:
     int m_0;
 };
 
-class CSGObjectAccessDeviceProxy : public CHBClient {
+class CSGObjectAccessDeviceProxy : public CHBProxyBase {
 public:
     CSGObjectAccessDeviceProxy();
     virtual ~CSGObjectAccessDeviceProxy();
@@ -150,7 +150,7 @@ public:
     int m_0[4];
 };
 
-class CSGDeviceDataProxy : public CHBClient {
+class CSGDeviceDataProxy : public CHBProxyBase {
 public:
     CSGDeviceDataProxy();
     virtual ~CSGDeviceDataProxy();
@@ -198,7 +198,7 @@ public:
     int m_0[8];
 };
 
-class CPDeviceProxy : public CHBClient {
+class CPDeviceProxy : public CHBProxyBase {
 public:
     CPDeviceProxy();
     virtual ~CPDeviceProxy();
@@ -224,7 +224,7 @@ public:
     CHBSqlStringList m_sqlStringList2;
 };
 
-class CSPHTTSProxy : public CHBClient {
+class CSPHTTSProxy : public CHBProxyBase {
 public:
     CSPHTTSProxy();
     virtual ~CSPHTTSProxy();
@@ -237,7 +237,7 @@ public:
     CHBSqlStringList m_sqlStringList2;
 };
 
-class CHBDmsSqlProxy : public CHBClient {
+class CHBDmsSqlProxy : public CHBProxyBase {
 public:
     CHBDmsSqlProxy();
     virtual ~CHBDmsSqlProxy();
@@ -295,7 +295,7 @@ public:
     int m_0[35];
 };
 
-class CSGAMFMTunerProxy : public CHBClient {
+class CSGAMFMTunerProxy : public CHBProxyBase {
 public:
     CSGAMFMTunerProxy();
     virtual ~CSGAMFMTunerProxy();
@@ -329,7 +329,7 @@ public:
     int m_0[21];
 };
 
-class CSGBluetoothProxy : public CHBClient {
+class CSGBluetoothProxy : public CHBProxyBase {
 public:
     CSGBluetoothProxy();
     virtual ~CSGBluetoothProxy();
@@ -352,7 +352,7 @@ public:
     CSGBluetoothAttribute7 m_sgBluetoothAttribute72;
 };
 
-class CSGMicrophoneProxy : public CHBClient {
+class CSGMicrophoneProxy : public CHBProxyBase {
 public:
     CSGMicrophoneProxy();
     virtual ~CSGMicrophoneProxy();

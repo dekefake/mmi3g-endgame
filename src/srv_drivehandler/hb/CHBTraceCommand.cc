@@ -85,6 +85,7 @@ public:
     void addResult(CHBTraceArg *arg) __asm__("FUN_080533e4");
     void setResult(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0805309c");
     void setResult(const CHBTraceArg &arg, const char *text, unsigned short size) __asm__("FUN_08052fb0");
+    void setResult(const CHBTraceArg &arg, int value) __asm__("FUN_08053108");
     unsigned char resultCount() const __asm__("FUN_08052ef2");
 
 private:
@@ -188,4 +189,9 @@ void CHBTraceCommandList::remove(const CHBTraceCommand *const &cmd)
     int index = indexOf(cmd);
     if (index >= 0)
         remove(index, index);
+}
+
+void CHBTraceCommand::setResult(const CHBTraceArg &arg, int value)
+{
+    setResult(arg, (const char *)&value, sizeof value);
 }

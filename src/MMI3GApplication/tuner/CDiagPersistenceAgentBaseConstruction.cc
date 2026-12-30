@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV25CDiagPersistenceAgentBase=0x099d5b80 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN30CSPHDiagHMIAttribsResponseDataC1Ev=0x09176930 _ZN25CDiagPersistenceAgentBaseC2Ev=0x091748fc */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[34];
-};
+#include "CHBStubBase.h"
 
 class CSPHDiagHMIAttribsResponseData {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CDiagPersistenceAgentBase();
 
 private:
+    int m_108[8];
     CSPHDiagHMIAttribsResponseData m_140;
     int m_144[10];
     int m_184;

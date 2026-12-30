@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBObject.h"
+
 struct CIconBitmapData {
     int m_reserved[3];
     unsigned m_width;
@@ -155,15 +157,6 @@ struct CRoadIconRendering {
     int m_fontColor;
     int m_deltaX;
     int m_deltaY;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_data[4];
 };
 
 class CSPHIconrendererStub {

@@ -7,7 +7,6 @@ int avn_ComputeScalFact(void *norm, float level);
 float avn_GetScaleFact(void *norm);
 int avn_Scale(float factor, short *samples, int count);
 void avn_DeInit(void **norm);
-short *Srec_GetUtterance(struct Srec *srec, int *count, int level) __asm__("FUN_080c0f34");
 
 short *Srec_GetUtterance(struct Srec *srec, int *count, int level)
 {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 memset=0x0804b7cc strlen=0x0804cc08 itoa=0x08049e18 write=0x0804a72c _ZN20CMediaLauncherReaderC1Ei=0x085df3f4 _ZN12CHBJobThreadC2Ev=0x08c781e8 _ZTV20CMediaLauncherReader=0x09592c9c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 memset=0x0804b7cc strlen=0x0804cc08 itoa=0x08049e18 write=0x0804a72c _ZN20CMediaLauncherReaderC1Ei=0x085df3f4 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV20CMediaLauncherReader=0x09592c9c */
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 extern "C" {
 unsigned strlen(const char *text);
@@ -19,16 +20,7 @@ struct CFileSet {
     unsigned m_bits[8];
 };
 
-class CHBJobThread {
-public:
-    CHBJobThread();
-    virtual ~CHBJobThread();
-
-private:
-    int m_4[10];
-};
-
-class CMediaLauncherReader : public CHBJobThread {
+class CMediaLauncherReader : public CHBWorkerThread {
 public:
     CMediaLauncherReader(int file);
     virtual ~CMediaLauncherReader();

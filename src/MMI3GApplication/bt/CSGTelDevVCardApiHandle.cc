@@ -1,27 +1,28 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CArg_0849fdd8C1Ev=0x0849fdd8 _ZN13CArg_0849fdd8D1Ev=0x0849fe00 _ZN13CArg_084a00dcC1Ev=0x084a00dc _ZN13CArg_084a00dcD1Ev=0x084a0104 */
-#include "CHBTrace.h"
-#include "CHBString.h"
-#include "CTelDevApi.h"
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN20CSGTelDevVCardResultC1Ev=0x0849fdd8 _ZN20CSGTelDevVCardResultD1Ev=0x0849fe00 _ZN18CSGTelDevVCardInfoC1Ev=0x084a00dc _ZN18CSGTelDevVCardInfoD1Ev=0x084a0104 */
+#pragma interface
 
-class CArg_0849fdd8 {
+#include "CHBTrace.h"
+#include "CGcfMessage.h"
+
+class CSGTelDevVCardResult : public CGcfEnum {
 public:
-    CArg_0849fdd8();
-    ~CArg_0849fdd8();
-    int value() __asm__("FUN_0849fe20");
+    CSGTelDevVCardResult();
+    virtual ~CSGTelDevVCardResult();
+    int value() const __asm__("FUN_0849fe20");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084a00dc {
+class CSGTelDevVCardInfo : public CGcfEnum {
 public:
-    CArg_084a00dc();
-    ~CArg_084a00dc();
-    int value() __asm__("FUN_084a0124");
+    CSGTelDevVCardInfo();
+    virtual ~CSGTelDevVCardInfo();
+    int value() const __asm__("FUN_084a0124");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
 class CSGTelDevVCardApi {
@@ -32,87 +33,87 @@ public:
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void Resp_GetAvailableStorage(const int &, const int &, int, int);
+    virtual void Resp_GetAvailableStorage(const int &deviceId, const int &result, int status, int cookie);
     virtual void s7();
-    virtual void Resp_VcardReceived(const int &, int);
-    virtual void Resp_VcardImportCompleted(const int &, const int &, const int &, int);
-    virtual void Resp_VcardSent(const int &, int);
-    void HandleResp_GetAvailableStorage(CBSSArgs *msg, int gcf, int x) __asm__("FUN_0849fedc");
-    void HandleEvnt_VcardReceived(CBSSArgs *msg) __asm__("FUN_084a0064");
-    void HandleEvnt_VcardImportCompleted(CBSSArgs *msg) __asm__("FUN_084a0134");
-    void HandleEvnt_VcardSent(CBSSArgs *msg) __asm__("FUN_084a0224");
+    virtual void Evnt_VcardReceived(const int &count, int status);
+    virtual void Evnt_VcardImportCompleted(const int &info, const int &nOfVcards, const int &nOfUnknown, int status);
+    virtual void Evnt_VcardSent(const int &count, int status);
+    void HandleResp_GetAvailableStorage(CGcfMessage *message, int status, int cookie) __asm__("FUN_0849fedc");
+    void HandleEvnt_VcardReceived(CGcfMessage *message) __asm__("FUN_084a0064");
+    void HandleEvnt_VcardImportCompleted(CGcfMessage *message) __asm__("FUN_084a0134");
+    void HandleEvnt_VcardSent(CGcfMessage *message) __asm__("FUN_084a0224");
 };
 
-extern const CHBTraceInfo trace_GetAvailableStorage __asm__("d_09cddadc");
-extern const char msg_GetAvailableStorage[] __asm__("s_0952c280");
-extern const char name_0952c2c8[] __asm__("s_0952c2c8");
-extern const char name_0952c278[] __asm__("s_0952c278");
-extern const CHBTraceInfo trace_VcardReceived __asm__("d_09cddab8");
-extern const char msg_VcardReceived[] __asm__("s_0952c30c");
-extern const char name_0952c33c[] __asm__("s_0952c33c");
-extern const CHBTraceInfo trace_VcardImportCompleted __asm__("d_09cddaac");
-extern const char msg_VcardImportCompleted[] __asm__("s_0952c344");
-extern const char name_0952c37c[] __asm__("s_0952c37c");
-extern const char name_0952c384[] __asm__("s_0952c384");
-extern const char name_0952c390[] __asm__("s_0952c390");
-extern const CHBTraceInfo trace_VcardSent __asm__("d_09cddaa0");
-extern const char msg_VcardSent[] __asm__("s_0952c3a0");
+extern const CHBTraceInfo traceRespGetAvailableStorage __asm__("d_09cddadc");
+extern const char textRespGetAvailableStorage[] __asm__("s_0952c280");
+extern const CHBTraceInfo traceEvntVcardReceived __asm__("d_09cddab8");
+extern const char textEvntVcardReceived[] __asm__("s_0952c30c");
+extern const CHBTraceInfo traceEvntVcardImportCompleted __asm__("d_09cddaac");
+extern const char textEvntVcardImportCompleted[] __asm__("s_0952c344");
+extern const CHBTraceInfo traceEvntVcardSent __asm__("d_09cddaa0");
+extern const char textEvntVcardSent[] __asm__("s_0952c3a0");
+extern const char nameDeviceId[] __asm__("s_0952c2c8");
+extern const char nameResult[] __asm__("s_0952c278");
+extern const char nameCount[] __asm__("s_0952c33c");
+extern const char nameInfo[] __asm__("s_0952c37c");
+extern const char nameNOfVcards[] __asm__("s_0952c384");
+extern const char nameNOfUnknown[] __asm__("s_0952c390");
 
-void CSGTelDevVCardApi::HandleResp_GetAvailableStorage(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevVCardApi::HandleResp_GetAvailableStorage(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_GetAvailableStorage);
-    trace.info(msg_GetAvailableStorage, gcf);
-    int v0 = 0;
-    CArg_0849fdd8 a0;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getInt(name_0952c2c8, &v0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_0952c278, &a0))
-            gcf = 1;
+    CHBTrace trace(&traceRespGetAvailableStorage);
+    trace.info(textRespGetAvailableStorage, status);
+    int deviceId = 0;
+    CSGTelDevVCardResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getInt(nameDeviceId, &deviceId);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_GetAvailableStorage(v0, a0.value(), gcf, x);
+    Resp_GetAvailableStorage(deviceId, result.value(), status, cookie);
 }
 
-void CSGTelDevVCardApi::HandleEvnt_VcardReceived(CBSSArgs *msg)
+void CSGTelDevVCardApi::HandleEvnt_VcardReceived(CGcfMessage *message)
 {
-    CHBTrace trace(&trace_VcardReceived);
-    trace.info(msg_VcardReceived);
-    int gcf = 0;
-    int v0 = 0;
-    if (!msg->getInt(name_0952c33c, &v0))
-        gcf = 1;
-    Resp_VcardReceived(v0, gcf);
+    CHBTrace trace(&traceEvntVcardReceived);
+    trace.info(textEvntVcardReceived);
+    int status = 0;
+    int count = 0;
+    bool ok = true;
+    ok = ok && message->getInt(nameCount, &count);
+    if (!ok)
+        status = 1;
+    Evnt_VcardReceived(count, status);
 }
 
-void CSGTelDevVCardApi::HandleEvnt_VcardImportCompleted(CBSSArgs *msg)
+void CSGTelDevVCardApi::HandleEvnt_VcardImportCompleted(CGcfMessage *message)
 {
-    CHBTrace trace(&trace_VcardImportCompleted);
-    trace.info(msg_VcardImportCompleted);
-    int gcf = 0;
-    CArg_084a00dc a0;
-    int v0 = 0;
-    int v1 = 0;
-    int ok0 = 0;
-    if (msg->getArg(name_0952c37c, &a0))
-        ok0 = 1;
-    int ok1 = 0;
-    if (ok0 && msg->getInt(name_0952c384, &v0))
-        ok1 = 1;
-    int good1 = ok1 != 0;
-    if (!good1 || !msg->getInt(name_0952c390, &v1))
-        gcf = 1;
-    Resp_VcardImportCompleted(a0.value(), v0, v1, gcf);
+    CHBTrace trace(&traceEvntVcardImportCompleted);
+    trace.info(textEvntVcardImportCompleted);
+    int status = 0;
+    CSGTelDevVCardInfo info;
+    int nOfVcards = 0;
+    int nOfUnknown = 0;
+    bool ok = true;
+    ok = ok && message->getEnum(nameInfo, &info);
+    ok = ok && message->getInt(nameNOfVcards, &nOfVcards);
+    ok = ok && message->getInt(nameNOfUnknown, &nOfUnknown);
+    if (!ok)
+        status = 1;
+    Evnt_VcardImportCompleted(info.value(), nOfVcards, nOfUnknown, status);
 }
 
-void CSGTelDevVCardApi::HandleEvnt_VcardSent(CBSSArgs *msg)
+void CSGTelDevVCardApi::HandleEvnt_VcardSent(CGcfMessage *message)
 {
-    CHBTrace trace(&trace_VcardSent);
-    trace.info(msg_VcardSent);
-    int gcf = 0;
-    int v0 = 0;
-    if (!msg->getInt(name_0952c33c, &v0))
-        gcf = 1;
-    Resp_VcardSent(v0, gcf);
+    CHBTrace trace(&traceEvntVcardSent);
+    trace.info(textEvntVcardSent);
+    int status = 0;
+    int count = 0;
+    bool ok = true;
+    ok = ok && message->getInt(nameCount, &count);
+    if (!ok)
+        status = 1;
+    Evnt_VcardSent(count, status);
 }

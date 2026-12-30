@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _Z10hbListCopyI14CBTServiceInfoEvPT_PKS1_i=0x087fef64 _ZN7CHBListI15CBTPairedDeviceE6insertEiiPKS0_=0x087fdcac _ZN7CHBListI19CBTDiscoveredDeviceE6insertEiiPKS0_=0x087fdeb0 _ZN7CHBListI14CBTServiceInfoE6insertEiiPKS0_=0x087fefe0 _ZN7CHBListI15CBTPairedDeviceEC1Ev=0x087f5a18 _ZThn500_N18CBluetoothPresCtrl12processEventERK8CSGEvent=0x087fc148 _ZN7CHBListI15CBTPairedDeviceE6appendERKS0_=0x087fde18 _ZThn516_N18CBluetoothPresCtrl28responseGetConnectionHistoryERKiR20CBTConnectionHistory=0x087fe928 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn516_N18CBluetoothPresCtrl30vf7_GBluetoothDeviceClientBaseEv=0x087f41f8 _ZThn516_N18CBluetoothPresCtrl31vf11_GBluetoothDeviceClientBaseEv=0x087f4258 _ZThn516_N18CBluetoothPresCtrl31vf17_GBluetoothDeviceClientBaseEv=0x087f4238 _ZThn516_N18CBluetoothPresCtrl31vf18_GBluetoothDeviceClientBaseEv=0x087f4218 _ZThn516_N18CBluetoothPresCtrl31vf21_GBluetoothDeviceClientBaseEv=0x087f4278 _ZThn516_N18CBluetoothPresCtrl31vf23_GBluetoothDeviceClientBaseEv=0x087f4298 _ZThn332_N18CBluetoothPresCtrl27requestDisableHFPIfNoCradleEv=0x087f5bc8 _ZThn628_N18CBluetoothPresCtrl15responseStartupEv=0x087f7364 _ZThn332_N18CBluetoothPresCtrl20vf7_PHBtPresCtrlStubEv=0x087fd8c8 _ZThn332_N18CBluetoothPresCtrl27requestGetBthsInCradleCountEv=0x087f5a38 _ZThn332_N18CBluetoothPresCtrl21requestGetCradleCountEv=0x087f5b00 _ZThn332_N18CBluetoothPresCtrl26requestBthsCheckConnectionEv=0x087fd860 _ZThn516_N18CBluetoothPresCtrl26responseSetEnabledServicesERKi=0x087f61e4 _ZThn544_N18CBluetoothPresCtrl19requestIoctrlFailedEi=0x087f5d4c _ZThn572_N18CBluetoothPresCtrl16onNADStateUpdateERKi=0x087f62d8 _ZThn516_N18CBluetoothPresCtrl31requestSetEnabledServicesFailedEi=0x087f6248 _ZThn544_N18CBluetoothPresCtrl14responseIoctrlEiiiRKii=0x087f5dcc _ZThn572_N18CBluetoothPresCtrl23onActivationStateUpdateERKiS1_=0x087f6354 _ZN7CBTTasknwEj=0x0807e738 _ZN23CBTTaskUserFriendlyNameC1ERK9CHBString=0x08803a98 _ZN12CBTSDPRecordC1Ev=0x08489208 _ZN12CBTSDPRecordD1Ev=0x08489250 _ZN20CBTTaskSwitchBTStateC1ERKi=0x088035f0 _ZN9CHBStringD1Ev=0x08077774 _ZN29CBTTaskRestoreFactorySettingsC1Ev=0x08805654 _ZN9CHBStringC1EPKc=0x08078040 _ZN14CBTTaskInquiryC1ERKjRKiS3_=0x08802d40 _ZN24CBTTaskDisconnectServiceC1ERK9CHBStringRKi=0x08803d64 _ZN21CBTTaskAccessibleModeC1ERKi=0x08803930 _ZN17CInterfaceVersionC1Ess=0x08084d62 _ZN16CBTSDPRecordListC1Ev=0x0848012c _ZN16CBTSDPRecordListD1Ev=0x084804d0 _ZN20CBTTaskSetSDPRecordsC1ERK16CBTSDPRecordList=0x088066b4 _ZN27CBTTaskRemoveAuthenticationC1ERK9CHBStringS2_ii=0x08803264 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CServiceListD1Ev=0x0804d504 _ZN7CHBListI19CBTDiscoveredDeviceEixEi=0x087f8640 _ZN7CHBListI19CBTDiscoveredDeviceE5clearEv=0x087fe188 _ZN7CHBListI19CBTDiscoveredDeviceE6resizeEiRKS0_=0x087fe108 _ZN7CHBListI19CBTDiscoveredDeviceE7reserveEi=0x087fe038 _Z10hbListCopyI19CBTDiscoveredDeviceEvPT_PKS1_i=0x087fde34 _ZN7CHBListI15CBTPairedDeviceEixEi=0x087f87b4 _ZN7CHBListI15CBTPairedDeviceE5clearEv=0x087fcfc8 _ZN7CHBListI15CBTPairedDeviceE6resizeEiRKS0_=0x087fcf48 _ZN7CHBListI15CBTPairedDeviceE7reserveEi=0x087fce78 _Z10hbListCopyI15CBTPairedDeviceEvPT_PKS1_i=0x087f84f0 _ZN19CBTDiscoveredDeviceC1Ev=0x090755b8 _ZN19CBTDiscoveredDeviceD1Ev=0x087f7468 _ZN15CBTPairedDeviceC1Ev=0x09075458 _ZN15CBTPairedDeviceD1Ev=0x087f59ec _ZN7CHBListI14CBTServiceInfoEixEi=0x087f8df0 _ZN21CBTTaskSendHCICommandC1ERK9CHBString=0x0880572c _ZN21CBTTaskConnectServiceC1ERK9CHBStringRKiiii=0x088040b8 _ZN18CBluetoothPresCtrlC1Ev=0x087f7d38 _ZThn516_N18CBluetoothPresCtrl30CSGBluetoothDeviceProcessEventERK8CSGEvent=0x087f4dec _ZN15CBTPairedDeviceC1ERKS_=0x090754cc _ZN7CHBListI15CBTPairedDeviceED1Ev=0x087f7410 _ZN7CHBListI15CBTPairedDeviceEC1ERKS1_=0x087f856c _ZN7CHBListI15CBTPairedDeviceEaSERKS1_=0x087f8600 _ZN7CHBListI15CBTPairedDeviceE4swapERS1_=0x087f84c4 _ZN14CBTServiceInfoC1Ev=0x09075320 _ZN14CBTServiceInfoD1Ev=0x087f59a0 _ZN7CHBListI19CBTDiscoveredDeviceED1Ev=0x087f74c0 _ZN7CHBListI14CBTServiceInfoED1Ev=0x087f7518 _ZN7CHBListI12CBTProfileIdEixEi=0x087fcb20 _ZN7CHBListI15CBTServiceClassEixEi=0x087fcb54 _ZN7CHBListI14CBTServiceInfoE6removeEii=0x087f835c _ZN7CHBListI14CBTServiceInfoE6appendERKS0_=0x087ff14c _ZN7CHBListI15CBTPairedDeviceE6removeEii=0x087f83d4 _ZN7CHBListI19CBTDiscoveredDeviceE6removeEii=0x087f844c _ZN18CBTPasskeyResponseC1Ev=0x087f49dc _ZN18CBTPasskeyResponseD1Ev=0x087f49f4 _ZN15CBTTasksManagerD1Ev=0x087f7598 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CHBListIP7CBTTaskED1Ev=0x087f7570 _ZTV15CBTTasksManager=0x09645ee4 _ZThn332_N18CBluetoothPresCtrl21vf12_PHBtPresCtrlStubERKh=0x087fa98c _ZThn516_N18CBluetoothPresCtrl21responseStoreDatabaseERKi=0x087f6de0 _ZN9CBTDeviceC1ERK9CHBString=0x08f6e968 _ZN9CBTDeviceD1Ev=0x08f6e730 _ZN20CBTTaskAcceptServiceC1ERK9CHBStringRKiRKbi=0x08805094 _ZN26CBTTaskRequestCompleteListC1Ev=0x08803bf8 _ZN19CBTDiscoveredDeviceC1ERKS_=0x09075678 _ZThn464_N18CBluetoothPresCtrl23SGBluetoothProcessEventERK8CSGEvent=0x087ffca4 _ZN9CBTDeviceC1Ev=0x08f6e750 _ZN16CBTPasskeyStatusC1Ev=0x08faff34 _ZN16CBTPasskeyStatusC1ERKS_=0x08faffcc _ZN16CBTPasskeyStatusD1Ev=0x08faff60 _ZN15CBTCompleteListC1Ev=0x08f6d7c0 _ZN15CBTCompleteListD1Ev=0x08f6d7a8 _ZN16CBTClassOfDeviceC1ERKS_=0x08f6ed80 _ZN16CBTClassOfDeviceD1Ev=0x08f6ed72 _ZN13CBTLinkPolicyC1ERKS_=0x08fafe00 _ZN13CBTLinkPolicyD1Ev=0x08fafe14 _ZN25CBTIncomingServiceRequestC1Ev=0x09132ff4 _ZN25CBTIncomingServiceRequestD1Ev=0x0913304c _ZN18CBluetoothPresCtrlD0Ev=0x087f76c0 _ZN18CBluetoothPresCtrlD1Ev=0x087f7a70 _ZTV18CBluetoothPresCtrl=0x0963890c _ZN17CSPHBluetoothStubD2Ev=0x091344e4 _ZN18CSPHBtPresCtrlStubD2Ev=0x09138998 _ZN14C_09638914_464D2Ev=0x08fb3da4 _ZN14C_09638914_480D2Ev=0x080753b4 _ZN14C_09638914_500D2Ev=0x080857fc _ZN28CSGBluetoothDeviceClientBaseD2Ev=0x08fd1674 _ZN26CSPHIOControllerClientBaseD2Ev=0x09180978 _ZN23CSPHTelephonyClientBaseD2Ev=0x0873084c _ZN29CSPHTelephonyStatesClientBaseD2Ev=0x091b6a10 _ZN20CSPHConManClientBaseD2Ev=0x09166cd0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN17CBTPairingRequestD1Ev=0x09132f44 _ZN29CBTCarInfoNotificationHandlerD1Ev=0x08808f98 _ZN12CBTReconnectD1Ev=0x0880a208 _ZN18CBTPersistenceDataD1Ev=0x0880a628 _ZN35CBluetoothVariantCodingProviderImplD1Ev=0x087f4a34 _ZdlPv=0x0807e414 _ZN17CSPHBluetoothStubC2Ev=0x09134590 _ZN18CSPHBtPresCtrlStubC2Ev=0x09138954 _ZN14C_09638914_464C2Ev=0x08fb3d80 _ZN14C_09638914_480C2Ev=0x08075388 _ZN14C_09638914_500C2Ev=0x0808581c _ZN28CSGBluetoothDeviceClientBaseC2EPv=0x08fd1608 _ZN26CSPHIOControllerClientBaseC2EPv=0x0918090c _ZN23CSPHTelephonyClientBaseC2EPv=0x087307e0 _ZN29CSPHTelephonyStatesClientBaseC2EPv=0x091b69a4 _ZN20CSPHConManClientBaseC2EPv=0x09166c64 _Znwj=0x0807e738 _ZN11CBthsCradleC1EP18CBluetoothPresCtrl=0x08807c3c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN7CHBListI19CBTDiscoveredDeviceEC1Ev=0x087f74a0 _ZN7CHBListI14CBTServiceInfoEC1Ev=0x087f59cc _ZN13CHBStringListC1Ev=0x080642b0 _ZN17CBTPairingRequestC1Ev=0x09132eb8 _ZN28CBluetoothPrioManagementImplC1EPv=0x0880ef9c _ZN25CBluetoothPrioListHandlerC1Ev=0x0880d4a8 _ZN29CBTCarInfoNotificationHandlerC1EP18CBluetoothPresCtrl=0x08808e28 _ZN18CBTPersistenceDataC1Ev=0x0880ab18 _ZN12CBTReconnectC1EP18CBluetoothPresCtrl=0x0880a254 _ZN35CBluetoothVariantCodingProviderImplC1Ev=0x0880246c _ZN15CBTTasksManagerC1EP12CSGBluetoothP18CBluetoothPresCtrl=0x08805988 _ZN12CServiceListC1Ev=0x08073e7c _ZN18CBTTaskAutopairingC1EiRK9CHBString=0x088054e8 _ZN7CHBListI19CBTDiscoveredDeviceE6appendERKS0_=0x087fe01c _ZN19CTelActivationStateC1ERKS_=0x087366f8 _ZN19CTelActivationStateD1Ev=0x08736718 _ZThn332_N18CBluetoothPresCtrl20requestForceShutdownERKi=0x087f6134 _ZThn332_N18CBluetoothPresCtrl19getInterfaceVersionEv=0x087f4f20 _ZThn332_N18CBluetoothPresCtrl15requestEnableBTERKi=0x087f5c04 _ZThn516_N18CBluetoothPresCtrl23informationPairingErrorERK9CBTDeviceRKi=0x087f6f8c _ZThn516_N18CBluetoothPresCtrl24informationHciFatalErrorEv=0x087f6e78 _ZThn332_N18CBluetoothPresCtrl15requestShutdownEv=0x087f6014 _ZThn516_N18CBluetoothPresCtrl22responseSendHCICommandERK9CHBStringRKi=0x087f73a0 _ZThn600_N18CBluetoothPresCtrl16onTelPowerUpdateERKiS1_=0x087fc7b4 _ZThn516_N18CBluetoothPresCtrl26informationPairingCompleteERK9CBTDevice=0x087f71bc _ZThn332_N18CBluetoothPresCtrl21vf11_PHBtPresCtrlStubERKi=0x087f8ba8 _ZThn516_N18CBluetoothPresCtrl28responseGetSupportedServicesER16CBTSDPRecordListRKi=0x087fd31c _ZThn572_N18CBluetoothPresCtrl16onCallListUpdateERK14CCallListValue=0x087f9bb8 _ZThn332_N18CBluetoothPresCtrl26requestDisconnectService_2ERKi=0x087faaa0 _ZThn644_N18CBluetoothPresCtrlD0Ev=0x087f75e0 _ZThn628_N18CBluetoothPresCtrlD0Ev=0x087f75f0 _ZThn616_N18CBluetoothPresCtrlD0Ev=0x087f7600 _ZThn600_N18CBluetoothPresCtrlD0Ev=0x087f7610 _ZThn588_N18CBluetoothPresCtrlD0Ev=0x087f7620 _ZThn572_N18CBluetoothPresCtrlD0Ev=0x087f7630 _ZThn560_N18CBluetoothPresCtrlD0Ev=0x087f7640 _ZThn544_N18CBluetoothPresCtrlD0Ev=0x087f7650 _ZThn532_N18CBluetoothPresCtrlD0Ev=0x087f7660 _ZThn516_N18CBluetoothPresCtrlD0Ev=0x087f7670 _ZThn500_N18CBluetoothPresCtrlD0Ev=0x087f7680 _ZThn480_N18CBluetoothPresCtrlD0Ev=0x087f7690 _ZThn464_N18CBluetoothPresCtrlD0Ev=0x087f76a0 _ZThn332_N18CBluetoothPresCtrlD0Ev=0x087f76b0 _ZThn644_N18CBluetoothPresCtrlD1Ev=0x087f7990 _ZThn628_N18CBluetoothPresCtrlD1Ev=0x087f79a0 _ZThn616_N18CBluetoothPresCtrlD1Ev=0x087f79b0 _ZThn600_N18CBluetoothPresCtrlD1Ev=0x087f79c0 _ZThn588_N18CBluetoothPresCtrlD1Ev=0x087f79d0 _ZThn572_N18CBluetoothPresCtrlD1Ev=0x087f79e0 _ZThn560_N18CBluetoothPresCtrlD1Ev=0x087f79f0 _ZThn544_N18CBluetoothPresCtrlD1Ev=0x087f7a00 _ZThn532_N18CBluetoothPresCtrlD1Ev=0x087f7a10 _ZThn516_N18CBluetoothPresCtrlD1Ev=0x087f7a20 _ZThn500_N18CBluetoothPresCtrlD1Ev=0x087f7a30 _ZThn480_N18CBluetoothPresCtrlD1Ev=0x087f7a40 _ZThn464_N18CBluetoothPresCtrlD1Ev=0x087f7a50 _ZThn332_N18CBluetoothPresCtrlD1Ev=0x087f7a60 */
+/* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _Z10hbListCopyI14CBTServiceInfoEvPT_PKS1_i=0x087fef64 _ZN7CHBListI15CBTPairedDeviceE6insertEiiPKS0_=0x087fdcac _ZN7CHBListI19CBTDiscoveredDeviceE6insertEiiPKS0_=0x087fdeb0 _ZN7CHBListI14CBTServiceInfoE6insertEiiPKS0_=0x087fefe0 _ZN7CHBListI15CBTPairedDeviceEC1Ev=0x087f5a18 _ZThn500_N18CBluetoothPresCtrl12processEventERK8CSGEvent=0x087fc148 _ZN7CHBListI15CBTPairedDeviceE6appendERKS0_=0x087fde18 _ZThn516_N18CBluetoothPresCtrl28responseGetConnectionHistoryERKiR20CBTConnectionHistory=0x087fe928 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn516_N18CBluetoothPresCtrl30vf7_GBluetoothDeviceClientBaseEv=0x087f41f8 _ZThn516_N18CBluetoothPresCtrl31vf11_GBluetoothDeviceClientBaseEv=0x087f4258 _ZThn516_N18CBluetoothPresCtrl31vf17_GBluetoothDeviceClientBaseEv=0x087f4238 _ZThn516_N18CBluetoothPresCtrl31vf18_GBluetoothDeviceClientBaseEv=0x087f4218 _ZThn516_N18CBluetoothPresCtrl31vf21_GBluetoothDeviceClientBaseEv=0x087f4278 _ZThn516_N18CBluetoothPresCtrl31vf23_GBluetoothDeviceClientBaseEv=0x087f4298 _ZThn332_N18CBluetoothPresCtrl27requestDisableHFPIfNoCradleEv=0x087f5bc8 _ZThn628_N18CBluetoothPresCtrl15responseStartupEv=0x087f7364 _ZThn332_N18CBluetoothPresCtrl20vf7_PHBtPresCtrlStubEv=0x087fd8c8 _ZThn332_N18CBluetoothPresCtrl27requestGetBthsInCradleCountEv=0x087f5a38 _ZThn332_N18CBluetoothPresCtrl21requestGetCradleCountEv=0x087f5b00 _ZThn332_N18CBluetoothPresCtrl26requestBthsCheckConnectionEv=0x087fd860 _ZThn516_N18CBluetoothPresCtrl26responseSetEnabledServicesERKi=0x087f61e4 _ZThn544_N18CBluetoothPresCtrl19requestIoctrlFailedEi=0x087f5d4c _ZThn572_N18CBluetoothPresCtrl16onNADStateUpdateERKi=0x087f62d8 _ZThn516_N18CBluetoothPresCtrl31requestSetEnabledServicesFailedEi=0x087f6248 _ZThn544_N18CBluetoothPresCtrl14responseIoctrlEiiiRKii=0x087f5dcc _ZThn572_N18CBluetoothPresCtrl23onActivationStateUpdateERKiS1_=0x087f6354 _ZN7CBTTasknwEj=0x0807e738 _ZN23CBTTaskUserFriendlyNameC1ERK9CHBString=0x08803a98 _ZN12CBTSDPRecordC1Ev=0x08489208 _ZN12CBTSDPRecordD1Ev=0x08489250 _ZN20CBTTaskSwitchBTStateC1ERKi=0x088035f0 _ZN9CHBStringD1Ev=0x08077774 _ZN29CBTTaskRestoreFactorySettingsC1Ev=0x08805654 _ZN9CHBStringC1EPKc=0x08078040 _ZN14CBTTaskInquiryC1ERKjRKiS3_=0x08802d40 _ZN24CBTTaskDisconnectServiceC1ERK9CHBStringRKi=0x08803d64 _ZN21CBTTaskAccessibleModeC1ERKi=0x08803930 _ZN16CBTSDPRecordListC1Ev=0x0848012c _ZN16CBTSDPRecordListD1Ev=0x084804d0 _ZN20CBTTaskSetSDPRecordsC1ERK16CBTSDPRecordList=0x088066b4 _ZN27CBTTaskRemoveAuthenticationC1ERK9CHBStringS2_ii=0x08803264 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CServiceListD1Ev=0x0804d504 _ZN7CHBListI19CBTDiscoveredDeviceEixEi=0x087f8640 _ZN7CHBListI19CBTDiscoveredDeviceE5clearEv=0x087fe188 _ZN7CHBListI19CBTDiscoveredDeviceE6resizeEiRKS0_=0x087fe108 _ZN7CHBListI19CBTDiscoveredDeviceE7reserveEi=0x087fe038 _Z10hbListCopyI19CBTDiscoveredDeviceEvPT_PKS1_i=0x087fde34 _ZN7CHBListI15CBTPairedDeviceEixEi=0x087f87b4 _ZN7CHBListI15CBTPairedDeviceE5clearEv=0x087fcfc8 _ZN7CHBListI15CBTPairedDeviceE6resizeEiRKS0_=0x087fcf48 _ZN7CHBListI15CBTPairedDeviceE7reserveEi=0x087fce78 _Z10hbListCopyI15CBTPairedDeviceEvPT_PKS1_i=0x087f84f0 _ZN19CBTDiscoveredDeviceC1Ev=0x090755b8 _ZN19CBTDiscoveredDeviceD1Ev=0x087f7468 _ZN15CBTPairedDeviceC1Ev=0x09075458 _ZN15CBTPairedDeviceD1Ev=0x087f59ec _ZN7CHBListI14CBTServiceInfoEixEi=0x087f8df0 _ZN21CBTTaskSendHCICommandC1ERK9CHBString=0x0880572c _ZN21CBTTaskConnectServiceC1ERK9CHBStringRKiiii=0x088040b8 _ZN18CBluetoothPresCtrlC1Ev=0x087f7d38 _ZThn516_N18CBluetoothPresCtrl30CSGBluetoothDeviceProcessEventERK8CSGEvent=0x087f4dec _ZN15CBTPairedDeviceC1ERKS_=0x090754cc _ZN7CHBListI15CBTPairedDeviceED1Ev=0x087f7410 _ZN7CHBListI15CBTPairedDeviceEC1ERKS1_=0x087f856c _ZN7CHBListI15CBTPairedDeviceEaSERKS1_=0x087f8600 _ZN7CHBListI15CBTPairedDeviceE4swapERS1_=0x087f84c4 _ZN14CBTServiceInfoC1Ev=0x09075320 _ZN14CBTServiceInfoD1Ev=0x087f59a0 _ZN7CHBListI19CBTDiscoveredDeviceED1Ev=0x087f74c0 _ZN7CHBListI14CBTServiceInfoED1Ev=0x087f7518 _ZN7CHBListI12CBTProfileIdEixEi=0x087fcb20 _ZN7CHBListI15CBTServiceClassEixEi=0x087fcb54 _ZN7CHBListI14CBTServiceInfoE6removeEii=0x087f835c _ZN7CHBListI14CBTServiceInfoE6appendERKS0_=0x087ff14c _ZN7CHBListI15CBTPairedDeviceE6removeEii=0x087f83d4 _ZN7CHBListI19CBTDiscoveredDeviceE6removeEii=0x087f844c _ZN18CBTPasskeyResponseC1Ev=0x087f49dc _ZN18CBTPasskeyResponseD1Ev=0x087f49f4 _ZN15CBTTasksManagerD1Ev=0x087f7598 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CHBListIP7CBTTaskED1Ev=0x087f7570 _ZTV15CBTTasksManager=0x09645ee4 _ZThn332_N18CBluetoothPresCtrl21vf12_PHBtPresCtrlStubERKh=0x087fa98c _ZThn516_N18CBluetoothPresCtrl21responseStoreDatabaseERKi=0x087f6de0 _ZN9CBTDeviceC1ERK9CHBString=0x08f6e968 _ZN9CBTDeviceD1Ev=0x08f6e730 _ZN20CBTTaskAcceptServiceC1ERK9CHBStringRKiRKbi=0x08805094 _ZN26CBTTaskRequestCompleteListC1Ev=0x08803bf8 _ZN19CBTDiscoveredDeviceC1ERKS_=0x09075678 _ZThn464_N18CBluetoothPresCtrl23SGBluetoothProcessEventERK8CSGEvent=0x087ffca4 _ZN9CBTDeviceC1Ev=0x08f6e750 _ZN16CBTPasskeyStatusC1Ev=0x08faff34 _ZN16CBTPasskeyStatusC1ERKS_=0x08faffcc _ZN16CBTPasskeyStatusD1Ev=0x08faff60 _ZN15CBTCompleteListC1Ev=0x08f6d7c0 _ZN15CBTCompleteListD1Ev=0x08f6d7a8 _ZN16CBTClassOfDeviceC1ERKS_=0x08f6ed80 _ZN16CBTClassOfDeviceD1Ev=0x08f6ed72 _ZN13CBTLinkPolicyC1ERKS_=0x08fafe00 _ZN13CBTLinkPolicyD1Ev=0x08fafe14 _ZN25CBTIncomingServiceRequestC1Ev=0x09132ff4 _ZN25CBTIncomingServiceRequestD1Ev=0x0913304c _ZN18CBluetoothPresCtrlD0Ev=0x087f76c0 _ZN18CBluetoothPresCtrlD1Ev=0x087f7a70 _ZTV18CBluetoothPresCtrl=0x0963890c _ZN17CSPHBluetoothStubD2Ev=0x091344e4 _ZN18CSPHBtPresCtrlStubD2Ev=0x09138998 _ZN14C_09638914_464D2Ev=0x08fb3da4 _ZN14C_09638914_480D2Ev=0x080753b4 _ZN14C_09638914_500D2Ev=0x080857fc _ZN28CSGBluetoothDeviceClientBaseD2Ev=0x08fd1674 _ZN26CSPHIOControllerClientBaseD2Ev=0x09180978 _ZN23CSPHTelephonyClientBaseD2Ev=0x0873084c _ZN29CSPHTelephonyStatesClientBaseD2Ev=0x091b6a10 _ZN20CSPHConManClientBaseD2Ev=0x09166cd0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN17CBTPairingRequestD1Ev=0x09132f44 _ZN29CBTCarInfoNotificationHandlerD1Ev=0x08808f98 _ZN12CBTReconnectD1Ev=0x0880a208 _ZN18CBTPersistenceDataD1Ev=0x0880a628 _ZN35CBluetoothVariantCodingProviderImplD1Ev=0x087f4a34 _ZdlPv=0x0807e414 _ZN17CSPHBluetoothStubC2Ev=0x09134590 _ZN18CSPHBtPresCtrlStubC2Ev=0x09138954 _ZN14C_09638914_464C2Ev=0x08fb3d80 _ZN14C_09638914_480C2Ev=0x08075388 _ZN14C_09638914_500C2Ev=0x0808581c _ZN28CSGBluetoothDeviceClientBaseC2EPv=0x08fd1608 _ZN26CSPHIOControllerClientBaseC2EPv=0x0918090c _ZN23CSPHTelephonyClientBaseC2EPv=0x087307e0 _ZN29CSPHTelephonyStatesClientBaseC2EPv=0x091b69a4 _ZN20CSPHConManClientBaseC2EPv=0x09166c64 _Znwj=0x0807e738 _ZN11CBthsCradleC1EP18CBluetoothPresCtrl=0x08807c3c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN7CHBListI19CBTDiscoveredDeviceEC1Ev=0x087f74a0 _ZN7CHBListI14CBTServiceInfoEC1Ev=0x087f59cc _ZN13CHBStringListC1Ev=0x080642b0 _ZN17CBTPairingRequestC1Ev=0x09132eb8 _ZN28CBluetoothPrioManagementImplC1EPv=0x0880ef9c _ZN25CBluetoothPrioListHandlerC1Ev=0x0880d4a8 _ZN29CBTCarInfoNotificationHandlerC1EP18CBluetoothPresCtrl=0x08808e28 _ZN18CBTPersistenceDataC1Ev=0x0880ab18 _ZN12CBTReconnectC1EP18CBluetoothPresCtrl=0x0880a254 _ZN35CBluetoothVariantCodingProviderImplC1Ev=0x0880246c _ZN15CBTTasksManagerC1EP12CSGBluetoothP18CBluetoothPresCtrl=0x08805988 _ZN12CServiceListC1Ev=0x08073e7c _ZN18CBTTaskAutopairingC1EiRK9CHBString=0x088054e8 _ZN7CHBListI19CBTDiscoveredDeviceE6appendERKS0_=0x087fe01c _ZN19CTelActivationStateC1ERKS_=0x087366f8 _ZN19CTelActivationStateD1Ev=0x08736718 _ZThn332_N18CBluetoothPresCtrl20requestForceShutdownERKi=0x087f6134 _ZThn332_N18CBluetoothPresCtrl19getInterfaceVersionEv=0x087f4f20 _ZThn332_N18CBluetoothPresCtrl15requestEnableBTERKi=0x087f5c04 _ZThn516_N18CBluetoothPresCtrl23informationPairingErrorERK9CBTDeviceRKi=0x087f6f8c _ZThn516_N18CBluetoothPresCtrl24informationHciFatalErrorEv=0x087f6e78 _ZThn332_N18CBluetoothPresCtrl15requestShutdownEv=0x087f6014 _ZThn516_N18CBluetoothPresCtrl22responseSendHCICommandERK9CHBStringRKi=0x087f73a0 _ZThn600_N18CBluetoothPresCtrl16onTelPowerUpdateERKiS1_=0x087fc7b4 _ZThn516_N18CBluetoothPresCtrl26informationPairingCompleteERK9CBTDevice=0x087f71bc _ZThn332_N18CBluetoothPresCtrl21vf11_PHBtPresCtrlStubERKi=0x087f8ba8 _ZThn516_N18CBluetoothPresCtrl28responseGetSupportedServicesER16CBTSDPRecordListRKi=0x087fd31c _ZThn572_N18CBluetoothPresCtrl16onCallListUpdateERK14CCallListValue=0x087f9bb8 _ZThn332_N18CBluetoothPresCtrl26requestDisconnectService_2ERKi=0x087faaa0 _ZThn644_N18CBluetoothPresCtrlD0Ev=0x087f75e0 _ZThn628_N18CBluetoothPresCtrlD0Ev=0x087f75f0 _ZThn616_N18CBluetoothPresCtrlD0Ev=0x087f7600 _ZThn600_N18CBluetoothPresCtrlD0Ev=0x087f7610 _ZThn588_N18CBluetoothPresCtrlD0Ev=0x087f7620 _ZThn572_N18CBluetoothPresCtrlD0Ev=0x087f7630 _ZThn560_N18CBluetoothPresCtrlD0Ev=0x087f7640 _ZThn544_N18CBluetoothPresCtrlD0Ev=0x087f7650 _ZThn532_N18CBluetoothPresCtrlD0Ev=0x087f7660 _ZThn516_N18CBluetoothPresCtrlD0Ev=0x087f7670 _ZThn500_N18CBluetoothPresCtrlD0Ev=0x087f7680 _ZThn480_N18CBluetoothPresCtrlD0Ev=0x087f7690 _ZThn464_N18CBluetoothPresCtrlD0Ev=0x087f76a0 _ZThn332_N18CBluetoothPresCtrlD0Ev=0x087f76b0 _ZThn644_N18CBluetoothPresCtrlD1Ev=0x087f7990 _ZThn628_N18CBluetoothPresCtrlD1Ev=0x087f79a0 _ZThn616_N18CBluetoothPresCtrlD1Ev=0x087f79b0 _ZThn600_N18CBluetoothPresCtrlD1Ev=0x087f79c0 _ZThn588_N18CBluetoothPresCtrlD1Ev=0x087f79d0 _ZThn572_N18CBluetoothPresCtrlD1Ev=0x087f79e0 _ZThn560_N18CBluetoothPresCtrlD1Ev=0x087f79f0 _ZThn544_N18CBluetoothPresCtrlD1Ev=0x087f7a00 _ZThn532_N18CBluetoothPresCtrlD1Ev=0x087f7a10 _ZThn516_N18CBluetoothPresCtrlD1Ev=0x087f7a20 _ZThn500_N18CBluetoothPresCtrlD1Ev=0x087f7a30 _ZThn480_N18CBluetoothPresCtrlD1Ev=0x087f7a40 _ZThn464_N18CBluetoothPresCtrlD1Ev=0x087f7a50 _ZThn332_N18CBluetoothPresCtrlD1Ev=0x087f7a60 _ZN17CInterfaceVersionC1Ett=0x08084d62 */
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+
+void *operator new(unsigned size) throw();
 
 enum { JOB_INQUIRY = 1 };
 enum { ERROR_GENERAL = 3 };
@@ -165,7 +167,6 @@ void CBluetoothPresCtrl::responseSetEnabledServices(const int &result)
     trace.info(msgResponseSetEnabledServices, enumName(gapErrorNames, result));
 }
 
-
 extern const CHBTraceInfo traceRequestIoctrlFailed __asm__("d_09cfb6f8");
 extern const char msgIoctrlBusy[] __asm__("s_0963ba04");
 extern const char msgIoctrlFailure[] __asm__("s_0963ba40");
@@ -282,7 +283,7 @@ void CBluetoothPresCtrl::onActivationStateUpdate(const int &state, const int &te
     CHBTrace trace(&traceOnActivationStateUpdate);
     if (telState == TEL_STATE_ACTIVE) {
         trace.info(msgActivationState, enumName(activationStateNames, state));
-        if (state != ACTIVATION_STATE_ACTIVATED && m_reconnectTimer.isActive()) {
+        if (state != ACTIVATION_STATE_ACTIVATED && m_reconnectTimer.isRunning()) {
             m_reconnectTimer.stop();
             handleReconnectIndicator(m_reconnect.indicator(), 0);
         }
@@ -304,7 +305,7 @@ void CBluetoothPresCtrl::handleReconnectIndicator(int indicator, int isTelConnec
     trace.info(msgHandleReconnectIndicator, indicator, isTelConnected ? strTrue : strFalse);
     register int update asm("r12");
     update = false;
-    if (m_reconnectTimer.isActive()) {
+    if (m_reconnectTimer.isRunning()) {
         int telState = m_telephonyBroker->telState;
         CTelActivationState state(m_telephonyBroker->activationState);
         trace.info(msgTelActivationState, enumName(activationStateNames, state.value));
@@ -1290,7 +1291,6 @@ template CHBList<CBTPairedDevice>::CHBList(const CHBList &other);
 template CHBList<CBTPairedDevice>::~CHBList();
 template CHBList<CBTPairedDevice> &CHBList<CBTPairedDevice>::operator=(const CHBList &other);
 
-
 template CHBList<CBTDiscoveredDevice>::~CHBList();
 template CHBList<CBTServiceInfo>::~CHBList();
 
@@ -1399,7 +1399,6 @@ public:
     void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
     void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
 };
-
 
 extern const char msgCbStartInquiry[] __asm__("s_0963a3a8");
 extern const char msgCbRemoveAuthentication[] __asm__("s_0963a444");
@@ -2002,17 +2001,17 @@ void CBluetoothPresCtrl::logAllVars()
     trace.info(msgLogActiveServices, mActiveServices);
     trace.info(msgLogActiveCalls, mbActiveCalls ? strTrue : strFalse);
     trace.info(msgLogAccessibleMode, enumName(dsiAccessibleModeNames, m_accessibleMode));
-    trace.info(msgLogTimerAutoDiscoverable, m_timerAccessibleMode.isActive() ? strRunning : strIdle);
+    trace.info(msgLogTimerAutoDiscoverable, m_timerAccessibleMode.isRunning() ? strRunning : strIdle);
     trace.info(msgLogPasskey, mPasskeyResponse.btPasskey.c_str());
     trace.info(msgLogPasskeyAddress, mPasskeyResponse.btDeviceAddress.c_str());
     trace.info(msgLogAuthenticationResponse,
                enumName(authenticationResponseNames, mPasskeyResponse.btAuthenticationResponse));
-    trace.info(msgLogTimerPasskeyResponse, m_timerPasskeyResponse.isActive() ? strRunning : strIdle);
+    trace.info(msgLogTimerPasskeyResponse, m_timerPasskeyResponse.isRunning() ? strRunning : strIdle);
     trace.info(msgLogServiceUpgradeTaskID, mServiceUpgradeTaskID);
     trace.info(msgLogSelfConnectionStep, m_selfConnectionStep);
     trace.info(msgLogSelfConnectionAddress, m_selfConnectionAddress.c_str());
-    trace.info(msgLogTimerSelfConnection, m_timerSelfConnection.isActive() ? strRunning : strIdle);
-    trace.info(msgLogReconnect, m_reconnect.indicator(), m_reconnectTimer.isActive() ? strTrue : strFalse);
+    trace.info(msgLogTimerSelfConnection, m_timerSelfConnection.isRunning() ? strRunning : strIdle);
+    trace.info(msgLogReconnect, m_reconnect.indicator(), m_reconnectTimer.isRunning() ? strTrue : strFalse);
 }
 
 template <> CHBList<CBTTask *>::~CHBList();
@@ -3256,14 +3255,18 @@ void CBluetoothPresCtrl::responseGetConnectionHistory(const int &error, CBTConne
             }
         }
         if (!found) {
-            for (i = 0; i < trusted.count(); i++)
-                if (address == trusted[i].address)
-                    goto next;
-            trace.info(msgRemovingFromHistory, address.c_str(), history[n].profile.uuid);
-            requestRemoveConnectionHistoryEntry(history[n].device, history[n].profile);
-            requestAgain = 1;
+            for (i = 0; i < trusted.count(); i++) {
+                if (address == trusted[i].address) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                trace.info(msgRemovingFromHistory, address.c_str(), history[n].profile.uuid);
+                requestRemoveConnectionHistoryEntry(history[n].device, history[n].profile);
+                requestAgain = 1;
+            }
         }
-    next:;
     }
     for (i = 0; i < mPairedDevices.count(); i++)
         trusted.append(mPairedDevices[i]);
@@ -4113,7 +4116,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
                 notifyAccessibleMode(3, 0, 0);
                 break;
             case DSI_AM_GENERAL_ACCESSIBLE:
-                if (m_timerAccessibleMode.isActive()) {
+                if (m_timerAccessibleMode.isRunning()) {
                     trace.info(msgSGAMAutoDiscoverable);
                     setAccessibleMode(AM_AUTO_DISCOVERABLE_FULL_ACCESSIBLE);
                 } else {
@@ -4125,7 +4128,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
             case DSI_AM_CONNECTABLE_ONLY:
                 trace.info(msgSGAMConnectableOnly);
                 setAccessibleMode(AM_CONNECTABLE_ONLY);
-                if (!m_timerAccessibleMode.isActive())
+                if (!m_timerAccessibleMode.isRunning())
                     notifyAccessibleMode(3, 0, 0);
                 break;
             default:
@@ -4175,7 +4178,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
                 m_reconnect.setTrustedDevices(mPairedDevices);
                 if (m_tasks.currentTaskType() == TASK_INQUIRY)
                     setDiscoveredElements();
-                int restart = m_timerPasskeyResponse.isActive() && m_selfConnectionAddress.isEmpty()
+                int restart = m_timerPasskeyResponse.isRunning() && m_selfConnectionAddress.isEmpty()
                               && result.device.getAddress() == m_pairing.address
                               && isConnected_2(m_pairing.address, CONNECTED_SERVICES);
                 if (restart) {
@@ -4376,706 +4379,13 @@ void CBluetoothPresCtrl::informationPairingComplete(const CBTDevice &device)
     }
 }
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-typedef int (*CommandHandler)();
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-void argInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b720");
-void argFini(const CHBTraceArg *arg) __asm__("FUN_0807b794");
-extern const char nameCtor[] __asm__("s_09642c74");
-extern const char nameCallback[] __asm__("s_09642cc0");
-extern const char nameSGBluetoothProcessEvent[] __asm__("s_09642d00");
-extern const char nameCSGBluetoothDeviceProcessEvent[] __asm__("s_09642d50");
-extern const char nameUpdateTranslateElements[] __asm__("s_09642da4");
-extern const char nameUpdateTrustedElement[] __asm__("s_09642df4");
-extern const char nameUpdateTranslateService[] __asm__("s_09642e40");
-extern const char nameDeleteTranslateElements[] __asm__("s_09642e90");
-extern const char nameRequestSwitchBTState[] __asm__("s_09642ee0");
-extern const char nameRequestReconnectAbort[] __asm__("s_09642f2c");
-extern const char nameRequestReconnectContinue[] __asm__("s_09642f78");
-extern const char nameHandleReconnectIndicator[] __asm__("s_09642fc8");
-extern const char nameRequestRestoreFactorySettings[] __asm__("s_09643018");
-extern const char nameRequestAcceptIncomingServiceRequest[] __asm__("s_0964306c");
-extern const char nameRequestConnectService[] __asm__("s_096430c8");
-extern const char nameRequestDisconnectService[] __asm__("s_09643114");
-extern const char nameConnectWithDiscoveredDevice[] __asm__("s_09643164");
-extern const char nameHandleSContact[] __asm__("s_096431b8");
-extern const char nameOnFirstReconnectAttemptFinished[] __asm__("s_09643200");
-extern const char nameIsSimStateValid[] __asm__("s_09643258");
-extern const char nameOnSimStateValidChanged[] __asm__("s_096432a0");
-extern const char nameHandleMMIshutdown[] __asm__("s_096432f0");
-extern const char nameRequestShutdown[] __asm__("s_09643338");
-extern const char nameRequestAbortConnectService[] __asm__("s_09643380");
-extern const char nameRequestGetServices[] __asm__("s_096433d4");
-extern const char nameRequestAbortGetServices[] __asm__("s_09643420");
-extern const char nameRequestInquiry[] __asm__("s_09643470");
-extern const char nameRequestAbortInquiry[] __asm__("s_096434b8");
-extern const char nameRequestPasskeyResponse[] __asm__("s_09643504");
-extern const char nameRequestRemoveAuthentication[] __asm__("s_09643554");
-extern const char nameRequestSetUserFriendlyName[] __asm__("s_096435a8");
-extern const char nameRequestSetAccessibleMode[] __asm__("s_096435fc");
-extern const char nameRequestServiceResponse[] __asm__("s_0964364c");
-extern const char nameRequestAbortServiceResponse[] __asm__("s_0964369c");
-extern const char nameBuildBTConnection[] __asm__("s_096436f0");
-extern const char nameHandleBTConnection[] __asm__("s_09643738");
-extern const char nameGetInstId[] __asm__("s_09643784");
-extern const CHBTraceInfo traceConnectSPP __asm__("d_09cfb914");
-extern const char nameConnectSPP[] __asm__("s_096437c4");
-extern const CHBTraceInfo traceDisconnectService __asm__("d_09cfb908");
-extern const char nameDisconnectService[] __asm__("s_09643808");
-extern const char nameDisconnectDevice[] __asm__("s_09643850");
-extern const char nameSetPasskeyResponse[] __asm__("s_09643898");
-extern const char nameHandlePasskeyStatus[] __asm__("s_096438e4");
-extern const char nameOnTelPowerUpdate[] __asm__("s_09643930");
-extern const char nameOnActivationStateUpdate[] __asm__("s_09643978");
-extern const char nameOnCallListUpdate[] __asm__("s_096439c8");
-extern const char nameUpdateServiceList[] __asm__("s_09643a10");
-extern const char nameCheckTelephoneConnection[] __asm__("s_09643a58");
-extern const char nameIsServiceConnected[] __asm__("s_09643aa8");
-extern const char nameSetDiscoveredElements[] __asm__("s_09643af4");
-extern const char nameUpdateDiscoveredElement[] __asm__("s_09643b40");
-extern const char nameUpdateInquiryList[] __asm__("s_09643b90");
-extern const char nameResponseGetConnectionHistory[] __asm__("s_09643bd8");
-extern const char nameProcessEventTimer[] __asm__("s_09643c2c");
-extern const CHBTraceInfo traceIsDeviceConnected __asm__("d_09cfb854");
-extern const char nameIsDeviceConnected[] __asm__("s_09643c74");
-extern const char nameIsConnected[] __asm__("s_09643cbc");
-extern const char nameUpdatePrioManagement[] __asm__("s_09643d00");
-extern const CHBTraceInfo traceInvalidatePrioManagement __asm__("d_09cfb830");
-extern const char nameInvalidatePrioManagement[] __asm__("s_09643d4c");
-extern const char nameHandleServiceRequest[] __asm__("s_09643d9c");
-extern const char nameAnswerServiceRequest[] __asm__("s_09643de8");
-extern const char nameUpdateBTDeviceListLogEntry[] __asm__("s_09643e34");
-extern const CHBTraceInfo traceIsHeadset __asm__("d_09cfb800");
-extern const char nameIsHeadset[] __asm__("s_09643e88");
-extern const char nameIsConnectionAllowed[] __asm__("s_09643ec8");
-extern const char nameGetTelDeviceFromST[] __asm__("s_09643f14");
-extern const char nameGetFactoryName[] __asm__("s_09643f60");
-extern const char nameResponseStoreDatabase[] __asm__("s_09643fa8");
-extern const char nameResponseSetEnabledServices[] __asm__("s_09643ff4");
-extern const char nameRequestSetEnabledServicesFailed[] __asm__("s_09644048");
-extern const char nameResponseGetSupportedServices[] __asm__("s_096440a0");
-extern const char nameInformationHciFatalError[] __asm__("s_096440f4");
-extern const char nameInformationPairingError[] __asm__("s_09644144");
-extern const char nameInformationPairingComplete[] __asm__("s_09644194");
-extern const char nameRequestBthsAutopairing[] __asm__("s_096441e8");
-extern const char nameRequestBthsCheckConnection[] __asm__("s_09644238");
-extern const char nameOnFinishedBthsAutopairing[] __asm__("s_0964428c");
-extern const char nameResponseBthsAutopairing[] __asm__("s_096442dc");
-extern const char nameRequestGetBthsInCradleCount[] __asm__("s_0964432c");
-extern const char nameResponseGetBthsInCradleCount[] __asm__("s_09644380");
-extern const char nameRequestGetCradleCount[] __asm__("s_096443d4");
-extern const char nameResponseGetCradleCount[] __asm__("s_09644420");
-extern const char nameRequestDisableHFPIfNoCradle[] __asm__("s_09644470");
-extern const char nameRequestEnableBT[] __asm__("s_096444c4");
-extern const char nameResponseIoctrl[] __asm__("s_0964450c");
-extern const char nameRequestIoctrlFailed[] __asm__("s_09644554");
-extern const char nameOnNADStateUpdate[] __asm__("s_096445a0");
-extern const char nameCbTaskFinished[] __asm__("s_096445e8");
-extern const char nameLogAllLists[] __asm__("s_09644630");
-extern const char nameLogAllVars[] __asm__("s_09644674");
-extern const CHBTraceInfo traceClearReconnect __asm__("d_09cfb6bc");
-extern const char nameClearReconnect[] __asm__("s_096446b8");
-extern const char nameRequestSetCurrentSDPRecord[] __asm__("s_09644700");
-extern const char nameSetSDPRecord[] __asm__("s_09644754");
-extern const char nameUpdateActiveServices[] __asm__("s_09644798");
-extern const char nameIsServiceInSDPRecord[] __asm__("s_096447e4");
-extern const CHBTraceInfo traceRequestStartupFailed __asm__("d_09cfb680");
-extern const char nameRequestStartupFailed[] __asm__("s_09644830");
-extern const char nameResponseStartup[] __asm__("s_0964487c");
-extern const char nameSendHCICommand[] __asm__("s_096448c4");
-extern CHBTraceCommand cmdLogLists __asm__("d_09cfb64c");
-extern const char cmdNameLogLists[] __asm__("s_0964490c");
-extern const char cmdHelpLogLists[] __asm__("s_09644938");
-extern CHBTraceCommand cmdLogVars __asm__("d_09cfb630");
-int cbLogVars() __asm__("FUN_087f4ca0");
-extern const char cmdNameLogVars[] __asm__("s_09644960");
-extern const char cmdHelpLogVars[] __asm__("s_0964498c");
-extern CHBTraceCommand cmdGetBthsCount __asm__("d_09cfb614");
-extern const char cmdNameGetBthsCount[] __asm__("s_096449b8");
-extern const char cmdHelpGetBthsCount[] __asm__("s_096449e8");
-extern CHBTraceCommand cmdBthsAutopairing __asm__("d_09cfb5f8");
-extern const char cmdNameBthsAutopairing[] __asm__("s_096449f8");
-extern const char cmdHelpBthsAutopairing[] __asm__("s_09644a2c");
-extern CHBTraceCommand cmdStartInquiry __asm__("d_09cfb5dc");
-extern const char cmdNameStartInquiry[] __asm__("s_09644a3c");
-extern const char cmdHelpStartInquiry[] __asm__("s_09644a6c");
-extern CHBTraceCommand cmdSwitchBTState __asm__("d_09cfb5c0");
-extern const char cmdNameSwitchBTState[] __asm__("s_09644aa0");
-extern const char cmdHelpSwitchBTState[] __asm__("s_09644ad4");
-extern CHBTraceCommand cmdConnectToDiscoveredDevice __asm__("d_09cfb5a4");
-extern const char cmdNameConnectToDiscoveredDevice[] __asm__("s_09644b28");
-extern const char cmdHelpConnectToDiscoveredDevice[] __asm__("s_09644b68");
-extern CHBTraceCommand cmdAbortInquiry __asm__("d_09cfb588");
-extern const char cmdNameAbortInquiry[] __asm__("s_09644ba8");
-extern const char cmdHelpAbortInquiry[] __asm__("s_09644bd8");
-extern const char cmdNameRemoveAuthentication[] __asm__("s_09644be8");
-extern const char cmdHelpRemoveAuthentication[] __asm__("s_09644c20");
-extern const char argNameBtAddress[] __asm__("s_09644c88");
-extern CHBTraceCommand cmdRemoveBthsAuthentication __asm__("d_09cfb540");
-extern const char cmdNameRemoveBthsAuthentication[] __asm__("s_09644c94");
-extern const char cmdHelpRemoveBthsAuthentication[] __asm__("s_09644cd0");
-extern CHBTraceCommand cmdRestoreFactorySettings __asm__("d_09cfb524");
-extern const char cmdNameRestoreFactorySettings[] __asm__("s_09644d24");
-extern const char cmdHelpRestoreFactorySettings[] __asm__("s_09644d60");
-extern const char cmdNamePasskeyResponse[] __asm__("s_09644dc4");
-extern const char cmdHelpPasskeyResponse[] __asm__("s_09644df8");
-extern const char argNamePassAddress[] __asm__("s_09644e58");
-extern const char argNamePassPin[] __asm__("s_09644e64");
-extern const char cmdNameConnectService[] __asm__("s_09644e6c");
-extern const char cmdHelpConnectService[] __asm__("s_09644ea0");
-extern const char argNameAddress[] __asm__("s_09644edc");
-extern const char argNameService[] __asm__("s_09644ee4");
-extern const char cmdNameDisconnectService[] __asm__("s_09644eec");
-extern const char cmdHelpDisconnectService[] __asm__("s_09644f24");
-extern const char cmdNameAbortConnection[] __asm__("s_09644f64");
-extern const char cmdHelpAbortConnection[] __asm__("s_09644f98");
-extern const char cmdNameSendHciCommand[] __asm__("s_09644fcc");
-extern const char cmdHelpSendHciCommand[] __asm__("s_09645000");
-extern const char argNameCommand[] __asm__("s_09645014");
-extern const char cmdNameSetSDPRecord[] __asm__("s_0964501c");
-extern const char cmdHelpSetSDPRecord[] __asm__("s_0964504c");
-extern CHBTraceCommand cmdRequestShutdown __asm__("d_09cfb3c0");
-extern const char cmdNameRequestShutdown[] __asm__("s_096450d0");
-extern const char cmdHelpRequestShutdown[] __asm__("s_09645104");
-void staticInit(int initialize, int priority) __asm__("FUN_08800d64");
-
-void staticInit(int initialize, int priority)
+CSGBluetooth *CBluetoothPresCtrl::getBluetooth()
 {
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceCtor, nameCtor);
-    if (int c = g)
-        traceInfoInit(&traceCallback, nameCallback);
-    if (int c = g)
-        traceInfoInit(&traceSGBluetoothProcessEvent, nameSGBluetoothProcessEvent);
-    if (int c = g)
-        traceInfoInit(&traceCSGBluetoothDeviceProcessEvent, nameCSGBluetoothDeviceProcessEvent);
-    if (int c = g)
-        traceInfoInit(&traceUpdateTranslateElements, nameUpdateTranslateElements);
-    if (int c = g)
-        traceInfoInit(&traceUpdateTrustedElement, nameUpdateTrustedElement);
-    if (int c = g)
-        traceInfoInit(&traceUpdateTranslateService, nameUpdateTranslateService);
-    if (int c = g)
-        traceInfoInit(&traceDeleteTranslateElements, nameDeleteTranslateElements);
-    if (int c = g)
-        traceInfoInit(&traceRequestSwitchBTState, nameRequestSwitchBTState);
-    if (int c = g)
-        traceInfoInit(&traceRequestReconnectAbort, nameRequestReconnectAbort);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceRequestReconnectContinue, nameRequestReconnectContinue);
-    if (int c = g)
-        traceInfoInit(&traceHandleReconnectIndicator, nameHandleReconnectIndicator);
-    if (int c = g)
-        traceInfoInit(&traceRequestRestoreFactorySettings, nameRequestRestoreFactorySettings);
-    if (int c = g)
-        traceInfoInit(&traceRequestAcceptIncomingServiceRequest, nameRequestAcceptIncomingServiceRequest);
-    if (int c = g)
-        traceInfoInit(&traceRequestConnectService, nameRequestConnectService);
-    if (int c = g)
-        traceInfoInit(&traceRequestDisconnectService, nameRequestDisconnectService);
-    if (int c = g)
-        traceInfoInit(&traceConnectWithDiscoveredDevice, nameConnectWithDiscoveredDevice);
-    if (int c = g)
-        traceInfoInit(&traceHandleSContact, nameHandleSContact);
-    if (int c = g)
-        traceInfoInit(&traceOnFirstReconnectAttemptFinished, nameOnFirstReconnectAttemptFinished);
-    if (int c = g)
-        traceInfoInit(&traceIsSimStateValid, nameIsSimStateValid);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceOnSimStateValidChanged, nameOnSimStateValidChanged);
-    if (int c = g)
-        traceInfoInit(&traceHandleMMIshutdown, nameHandleMMIshutdown);
-    if (int c = g)
-        traceInfoInit(&traceRequestShutdown, nameRequestShutdown);
-    if (int c = g)
-        traceInfoInit(&traceRequestAbortConnectService, nameRequestAbortConnectService);
-    if (int c = g)
-        traceInfoInit(&traceRequestGetServices, nameRequestGetServices);
-    if (int c = g)
-        traceInfoInit(&traceRequestAbortGetServices, nameRequestAbortGetServices);
-    if (int c = g)
-        traceInfoInit(&traceRequestInquiry, nameRequestInquiry);
-    if (int c = g)
-        traceInfoInit(&traceRequestAbortInquiry, nameRequestAbortInquiry);
-    if (int c = g)
-        traceInfoInit(&traceRequestPasskeyResponse, nameRequestPasskeyResponse);
-    if (int c = g)
-        traceInfoInit(&traceRequestRemoveAuthentication, nameRequestRemoveAuthentication);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceRequestSetUserFriendlyName, nameRequestSetUserFriendlyName);
-    if (int c = g)
-        traceInfoInit(&traceRequestSetAccessibleMode, nameRequestSetAccessibleMode);
-    if (int c = g)
-        traceInfoInit(&traceRequestServiceResponse, nameRequestServiceResponse);
-    if (int c = g)
-        traceInfoInit(&traceRequestAbortServiceResponse, nameRequestAbortServiceResponse);
-    if (int c = g)
-        traceInfoInit(&traceBuildBTConnection, nameBuildBTConnection);
-    if (int c = g)
-        traceInfoInit(&traceHandleBTConnection, nameHandleBTConnection);
-    if (int c = g)
-        traceInfoInit(&traceGetInstId, nameGetInstId);
-    if (int c = g)
-        traceInfoInit(&traceConnectSPP, nameConnectSPP);
-    if (int c = g)
-        traceInfoInit(&traceDisconnectService, nameDisconnectService);
-    if (int c = g)
-        traceInfoInit(&traceDisconnectDevice, nameDisconnectDevice);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceSetPasskeyResponse, nameSetPasskeyResponse);
-    if (int c = g)
-        traceInfoInit(&traceHandlePasskeyStatus, nameHandlePasskeyStatus);
-    if (int c = g)
-        traceInfoInit(&traceOnTelPowerUpdate, nameOnTelPowerUpdate);
-    if (int c = g)
-        traceInfoInit(&traceOnActivationStateUpdate, nameOnActivationStateUpdate);
-    if (int c = g)
-        traceInfoInit(&traceOnCallListUpdate, nameOnCallListUpdate);
-    if (int c = g)
-        traceInfoInit(&traceUpdateServiceList, nameUpdateServiceList);
-    if (int c = g)
-        traceInfoInit(&traceCheckTelephoneConnection, nameCheckTelephoneConnection);
-    if (int c = g)
-        traceInfoInit(&traceIsServiceConnected, nameIsServiceConnected);
-    if (int c = g)
-        traceInfoInit(&traceSetDiscoveredElements, nameSetDiscoveredElements);
-    if (int c = g)
-        traceInfoInit(&traceUpdateDiscoveredElement, nameUpdateDiscoveredElement);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceUpdateInquiryList, nameUpdateInquiryList);
-    if (int c = g)
-        traceInfoInit(&traceResponseGetConnectionHistory, nameResponseGetConnectionHistory);
-    if (int c = g)
-        traceInfoInit(&traceProcessEventTimer, nameProcessEventTimer);
-    if (int c = g)
-        traceInfoInit(&traceIsDeviceConnected, nameIsDeviceConnected);
-    if (int c = g)
-        traceInfoInit(&traceIsConnected, nameIsConnected);
-    if (int c = g)
-        traceInfoInit(&traceUpdatePrioManagement, nameUpdatePrioManagement);
-    if (int c = g)
-        traceInfoInit(&traceInvalidatePrioManagement, nameInvalidatePrioManagement);
-    if (int c = g)
-        traceInfoInit(&traceHandleServiceRequest, nameHandleServiceRequest);
-    if (int c = g)
-        traceInfoInit(&traceAnswerServiceRequest, nameAnswerServiceRequest);
-    if (int c = g)
-        traceInfoInit(&traceUpdateBTDeviceListLogEntry, nameUpdateBTDeviceListLogEntry);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceIsHeadset, nameIsHeadset);
-    if (int c = g)
-        traceInfoInit(&traceIsConnectionAllowed, nameIsConnectionAllowed);
-    if (int c = g)
-        traceInfoInit(&traceGetTelDeviceFromST, nameGetTelDeviceFromST);
-    if (int c = g)
-        traceInfoInit(&traceGetFactoryName, nameGetFactoryName);
-    if (int c = g)
-        traceInfoInit(&traceResponseStoreDatabase, nameResponseStoreDatabase);
-    if (int c = g)
-        traceInfoInit(&traceResponseSetEnabledServices, nameResponseSetEnabledServices);
-    if (int c = g)
-        traceInfoInit(&traceRequestSetEnabledServicesFailed, nameRequestSetEnabledServicesFailed);
-    if (int c = g)
-        traceInfoInit(&traceResponseGetSupportedServices, nameResponseGetSupportedServices);
-    if (int c = g)
-        traceInfoInit(&traceInformationHciFatalError, nameInformationHciFatalError);
-    if (int c = g)
-        traceInfoInit(&traceInformationPairingError, nameInformationPairingError);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceInformationPairingComplete, nameInformationPairingComplete);
-    if (int c = g)
-        traceInfoInit(&traceRequestBthsAutopairing, nameRequestBthsAutopairing);
-    if (int c = g)
-        traceInfoInit(&traceRequestBthsCheckConnection, nameRequestBthsCheckConnection);
-    if (int c = g)
-        traceInfoInit(&traceOnFinishedBthsAutopairing, nameOnFinishedBthsAutopairing);
-    if (int c = g)
-        traceInfoInit(&traceResponseBthsAutopairing, nameResponseBthsAutopairing);
-    if (int c = g)
-        traceInfoInit(&traceRequestGetBthsInCradleCount, nameRequestGetBthsInCradleCount);
-    if (int c = g)
-        traceInfoInit(&traceResponseGetBthsInCradleCount, nameResponseGetBthsInCradleCount);
-    if (int c = g)
-        traceInfoInit(&traceRequestGetCradleCount, nameRequestGetCradleCount);
-    if (int c = g)
-        traceInfoInit(&traceResponseGetCradleCount, nameResponseGetCradleCount);
-    if (int c = g)
-        traceInfoInit(&traceRequestDisableHFPIfNoCradle, nameRequestDisableHFPIfNoCradle);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceRequestEnableBT, nameRequestEnableBT);
-    if (int c = g)
-        traceInfoInit(&traceResponseIoctrl, nameResponseIoctrl);
-    if (int c = g)
-        traceInfoInit(&traceRequestIoctrlFailed, nameRequestIoctrlFailed);
-    if (int c = g)
-        traceInfoInit(&traceOnNADStateUpdate, nameOnNADStateUpdate);
-    if (int c = g)
-        traceInfoInit(&traceCbTaskFinished, nameCbTaskFinished);
-    if (int c = g)
-        traceInfoInit(&traceLogAllLists, nameLogAllLists);
-    if (int c = g)
-        traceInfoInit(&traceLogAllVars, nameLogAllVars);
-    if (int c = g)
-        traceInfoInit(&traceClearReconnect, nameClearReconnect);
-    if (int c = g)
-        traceInfoInit(&traceRequestSetCurrentSDPRecord, nameRequestSetCurrentSDPRecord);
-    if (int c = g)
-        traceInfoInit(&traceSetSDPRecord, nameSetSDPRecord);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceUpdateActiveServices, nameUpdateActiveServices);
-    if (int c = g)
-        traceInfoInit(&traceIsServiceInSDPRecord, nameIsServiceInSDPRecord);
-    if (int c = g)
-        traceInfoInit(&traceRequestStartupFailed, nameRequestStartupFailed);
-    if (int c = g)
-        traceInfoInit(&traceResponseStartup, nameResponseStartup);
-    if (int c = g)
-        traceInfoInit(&traceSendHCICommand, nameSendHCICommand);
-    if (int c = g)
-        commandInit(&cmdLogLists, (CommandHandler)cbLogLists, cmdNameLogLists, cmdHelpLogLists);
-    if (int c = g)
-        commandInit(&cmdLogVars, (CommandHandler)cbLogVars, cmdNameLogVars, cmdHelpLogVars);
-    if (int c = g)
-        commandInit(&cmdGetBthsCount, (CommandHandler)cbGetBthsCount, cmdNameGetBthsCount, cmdHelpGetBthsCount);
-    if (int c = g)
-        commandInit(&cmdBthsAutopairing, (CommandHandler)cbBthsAutopairing, cmdNameBthsAutopairing, cmdHelpBthsAutopairing);
-    if (int c = g)
-        commandInit(&cmdStartInquiry, (CommandHandler)cbStartInquiry, cmdNameStartInquiry, cmdHelpStartInquiry);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        commandInit(&cmdSwitchBTState, (CommandHandler)cbSwitchBTState, cmdNameSwitchBTState, cmdHelpSwitchBTState);
-    if (int c = g)
-        commandInit(&cmdConnectToDiscoveredDevice, (CommandHandler)cbConnectToDiscoveredDevice, cmdNameConnectToDiscoveredDevice, cmdHelpConnectToDiscoveredDevice);
-    if (int c = g)
-        commandInit(&cmdAbortInquiry, (CommandHandler)cbAbortInquiry, cmdNameAbortInquiry, cmdHelpAbortInquiry);
-    if (int c = g)
-        commandInit(&cmdRemoveAuthentication, (CommandHandler)cbRemoveAuthentication, cmdNameRemoveAuthentication, cmdHelpRemoveAuthentication);
-    if (int c = g)
-        argInit(&argRemoveAuthenticationAddress, &cmdRemoveAuthentication, argNameBtAddress, 2);
-    if (int c = g)
-        commandInit(&cmdRemoveBthsAuthentication, (CommandHandler)cbRemoveBthsAuthentication, cmdNameRemoveBthsAuthentication, cmdHelpRemoveBthsAuthentication);
-    if (int c = g)
-        commandInit(&cmdRestoreFactorySettings, (CommandHandler)cbRestoreFactorySettings, cmdNameRestoreFactorySettings, cmdHelpRestoreFactorySettings);
-    if (int c = g)
-        commandInit(&cmdPasskeyResponse, (CommandHandler)cbPasskeyResponse, cmdNamePasskeyResponse, cmdHelpPasskeyResponse);
-    if (int c = g)
-        argInit(&argPasskeyAddress, &cmdPasskeyResponse, argNamePassAddress, 2);
-    if (int c = g)
-        argInit(&argPasskeyPin, &cmdPasskeyResponse, argNamePassPin, 2);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        commandInit(&cmdConnectService, (CommandHandler)cbConnectService, cmdNameConnectService, cmdHelpConnectService);
-    if (int c = g)
-        argInit(&argConnectServiceAddress, &cmdConnectService, argNameAddress, 2);
-    if (int c = g)
-        argInit(&argConnectServiceService, &cmdConnectService, argNameService, 2);
-    if (int c = g)
-        commandInit(&cmdDisconnectService, (CommandHandler)cbDisconnectService, cmdNameDisconnectService, cmdHelpDisconnectService);
-    if (int c = g)
-        argInit(&argDisconnectServiceAddress, &cmdDisconnectService, argNameAddress, 2);
-    if (int c = g)
-        argInit(&argDisconnectServiceService, &cmdDisconnectService, argNameService, 2);
-    if (int c = g)
-        commandInit(&cmdAbortConnection, (CommandHandler)cbAbortConnection, cmdNameAbortConnection, cmdHelpAbortConnection);
-    if (int c = g)
-        argInit(&argAbortConnectionAddress, &cmdAbortConnection, argNameAddress, 2);
-    if (int c = g)
-        commandInit(&cmdSendHciCommand, (CommandHandler)cbSendHciCommand, cmdNameSendHciCommand, cmdHelpSendHciCommand);
-    if (int c = g)
-        argInit(&argSendHciCommandCommand, &cmdSendHciCommand, argNameCommand, 2);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        commandInit(&cmdSetSDPRecord, (CommandHandler)cbSetSDPRecord, cmdNameSetSDPRecord, cmdHelpSetSDPRecord);
-    if (int c = g)
-        argInit(&argSetSDPRecordEnable, &cmdSetSDPRecord, strEnable, 1);
-    if (int c = g)
-        argInit(&argSetSDPRecordDisable, &cmdSetSDPRecord, strDisable, 1);
-    if (int c = g)
-        commandInit(&cmdRequestShutdown, (CommandHandler)cbRequestShutdown, cmdNameRequestShutdown, cmdHelpRequestShutdown);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdRequestShutdown);
-    if (int c = g)
-        argFini(&argSetSDPRecordDisable);
-    if (int c = g)
-        argFini(&argSetSDPRecordEnable);
-    if (int c = g)
-        commandFini(&cmdSetSDPRecord);
-    if (int c = g)
-        argFini(&argSendHciCommandCommand);
-    if (int c = g)
-        commandFini(&cmdSendHciCommand);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        argFini(&argAbortConnectionAddress);
-    if (int c = g)
-        commandFini(&cmdAbortConnection);
-    if (int c = g)
-        argFini(&argDisconnectServiceService);
-    if (int c = g)
-        argFini(&argDisconnectServiceAddress);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdDisconnectService);
-    if (int c = g)
-        argFini(&argConnectServiceService);
-    if (int c = g)
-        argFini(&argConnectServiceAddress);
-    if (int c = g)
-        commandFini(&cmdConnectService);
-    if (int c = g)
-        argFini(&argPasskeyPin);
-    if (int c = g)
-        argFini(&argPasskeyAddress);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdPasskeyResponse);
-    if (int c = g)
-        commandFini(&cmdRestoreFactorySettings);
-    if (int c = g)
-        commandFini(&cmdRemoveBthsAuthentication);
-    if (int c = g)
-        argFini(&argRemoveAuthenticationAddress);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdRemoveAuthentication);
-    if (int c = g)
-        commandFini(&cmdAbortInquiry);
-    if (int c = g)
-        commandFini(&cmdConnectToDiscoveredDevice);
-    if (int c = g)
-        commandFini(&cmdSwitchBTState);
-    if (int c = g)
-        commandFini(&cmdStartInquiry);
-    if (int c = g)
-        commandFini(&cmdBthsAutopairing);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdGetBthsCount);
-    if (int c = g)
-        commandFini(&cmdLogVars);
-    if (int c = g)
-        commandFini(&cmdLogLists);
-    if (int c = g)
-        traceInfoFini(&traceSendHCICommand);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceResponseStartup);
-    if (int c = g)
-        traceInfoFini(&traceRequestStartupFailed);
-    if (int c = g)
-        traceInfoFini(&traceIsServiceInSDPRecord);
-    if (int c = g)
-        traceInfoFini(&traceUpdateActiveServices);
-    if (int c = g)
-        traceInfoFini(&traceSetSDPRecord);
-    if (int c = g)
-        traceInfoFini(&traceRequestSetCurrentSDPRecord);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceClearReconnect);
-    if (int c = g)
-        traceInfoFini(&traceLogAllVars);
-    if (int c = g)
-        traceInfoFini(&traceLogAllLists);
-    if (int c = g)
-        traceInfoFini(&traceCbTaskFinished);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceOnNADStateUpdate);
-    if (int c = g)
-        traceInfoFini(&traceRequestIoctrlFailed);
-    if (int c = g)
-        traceInfoFini(&traceResponseIoctrl);
-    if (int c = g)
-        traceInfoFini(&traceRequestEnableBT);
-    if (int c = g)
-        traceInfoFini(&traceRequestDisableHFPIfNoCradle);
-    if (int c = g)
-        traceInfoFini(&traceResponseGetCradleCount);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestGetCradleCount);
-    if (int c = g)
-        traceInfoFini(&traceResponseGetBthsInCradleCount);
-    if (int c = g)
-        traceInfoFini(&traceRequestGetBthsInCradleCount);
-    if (int c = g)
-        traceInfoFini(&traceResponseBthsAutopairing);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceOnFinishedBthsAutopairing);
-    if (int c = g)
-        traceInfoFini(&traceRequestBthsCheckConnection);
-    if (int c = g)
-        traceInfoFini(&traceRequestBthsAutopairing);
-    if (int c = g)
-        traceInfoFini(&traceInformationPairingComplete);
-    if (int c = g)
-        traceInfoFini(&traceInformationPairingError);
-    if (int c = g)
-        traceInfoFini(&traceInformationHciFatalError);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceResponseGetSupportedServices);
-    if (int c = g)
-        traceInfoFini(&traceRequestSetEnabledServicesFailed);
-    if (int c = g)
-        traceInfoFini(&traceResponseSetEnabledServices);
-    if (int c = g)
-        traceInfoFini(&traceResponseStoreDatabase);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceGetFactoryName);
-    if (int c = g)
-        traceInfoFini(&traceGetTelDeviceFromST);
-    if (int c = g)
-        traceInfoFini(&traceIsConnectionAllowed);
-    if (int c = g)
-        traceInfoFini(&traceIsHeadset);
-    if (int c = g)
-        traceInfoFini(&traceUpdateBTDeviceListLogEntry);
-    if (int c = g)
-        traceInfoFini(&traceAnswerServiceRequest);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceHandleServiceRequest);
-    if (int c = g)
-        traceInfoFini(&traceInvalidatePrioManagement);
-    if (int c = g)
-        traceInfoFini(&traceUpdatePrioManagement);
-    if (int c = g)
-        traceInfoFini(&traceIsConnected);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceIsDeviceConnected);
-    if (int c = g)
-        traceInfoFini(&traceProcessEventTimer);
-    if (int c = g)
-        traceInfoFini(&traceResponseGetConnectionHistory);
-    if (int c = g)
-        traceInfoFini(&traceUpdateInquiryList);
-    if (int c = g)
-        traceInfoFini(&traceUpdateDiscoveredElement);
-    if (int c = g)
-        traceInfoFini(&traceSetDiscoveredElements);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceIsServiceConnected);
-    if (int c = g)
-        traceInfoFini(&traceCheckTelephoneConnection);
-    if (int c = g)
-        traceInfoFini(&traceUpdateServiceList);
-    if (int c = g)
-        traceInfoFini(&traceOnCallListUpdate);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceOnActivationStateUpdate);
-    if (int c = g)
-        traceInfoFini(&traceOnTelPowerUpdate);
-    if (int c = g)
-        traceInfoFini(&traceHandlePasskeyStatus);
-    if (int c = g)
-        traceInfoFini(&traceSetPasskeyResponse);
-    if (int c = g)
-        traceInfoFini(&traceDisconnectDevice);
-    if (int c = g)
-        traceInfoFini(&traceDisconnectService);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceConnectSPP);
-    if (int c = g)
-        traceInfoFini(&traceGetInstId);
-    if (int c = g)
-        traceInfoFini(&traceHandleBTConnection);
-    if (int c = g)
-        traceInfoFini(&traceBuildBTConnection);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestAbortServiceResponse);
-    if (int c = g)
-        traceInfoFini(&traceRequestServiceResponse);
-    if (int c = g)
-        traceInfoFini(&traceRequestSetAccessibleMode);
-    if (int c = g)
-        traceInfoFini(&traceRequestSetUserFriendlyName);
-    if (int c = g)
-        traceInfoFini(&traceRequestRemoveAuthentication);
-    if (int c = g)
-        traceInfoFini(&traceRequestPasskeyResponse);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestAbortInquiry);
-    if (int c = g)
-        traceInfoFini(&traceRequestInquiry);
-    if (int c = g)
-        traceInfoFini(&traceRequestAbortGetServices);
-    if (int c = g)
-        traceInfoFini(&traceRequestGetServices);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestAbortConnectService);
-    if (int c = g)
-        traceInfoFini(&traceRequestShutdown);
-    if (int c = g)
-        traceInfoFini(&traceHandleMMIshutdown);
-    if (int c = g)
-        traceInfoFini(&traceOnSimStateValidChanged);
-    if (int c = g)
-        traceInfoFini(&traceIsSimStateValid);
-    if (int c = g)
-        traceInfoFini(&traceOnFirstReconnectAttemptFinished);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceHandleSContact);
-    if (int c = g)
-        traceInfoFini(&traceConnectWithDiscoveredDevice);
-    if (int c = g)
-        traceInfoFini(&traceRequestDisconnectService);
-    if (int c = g)
-        traceInfoFini(&traceRequestConnectService);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestAcceptIncomingServiceRequest);
-    if (int c = g)
-        traceInfoFini(&traceRequestRestoreFactorySettings);
-    if (int c = g)
-        traceInfoFini(&traceHandleReconnectIndicator);
-    if (int c = g)
-        traceInfoFini(&traceRequestReconnectContinue);
-    if (int c = g)
-        traceInfoFini(&traceRequestReconnectAbort);
-    if (int c = g)
-        traceInfoFini(&traceRequestSwitchBTState);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceDeleteTranslateElements);
-    if (int c = g)
-        traceInfoFini(&traceUpdateTranslateService);
-    if (int c = g)
-        traceInfoFini(&traceUpdateTrustedElement);
-    if (int c = g)
-        traceInfoFini(&traceUpdateTranslateElements);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceCSGBluetoothDeviceProcessEvent);
-    if (int c = g)
-        traceInfoFini(&traceSGBluetoothProcessEvent);
-    if (int c = g)
-        traceInfoFini(&traceCallback);
-    if (int c = g)
-        traceInfoFini(&traceCtor);
+    return m_bluetooth;
+}
+
+C_09638914_480 *createCBluetoothPresCtrl() __asm__("FUN_0804f3ac");
+C_09638914_480 *createCBluetoothPresCtrl()
+{
+    return new CBluetoothPresCtrl;
 }

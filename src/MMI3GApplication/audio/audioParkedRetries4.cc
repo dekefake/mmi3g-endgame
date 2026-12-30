@@ -32,12 +32,11 @@ int C08429c48::f(int a)
     if (!m_8c) {
         if (d095d00b4) {
             if (fn08429858(m_54)) {
-                unsigned short *p90 = &m_90;
                 fn084298a8(this);
+                unsigned short *p90 = &m_90;
                 void *p4 = m_54;
                 int v8 = fn08429868(m_54);
                 int r = fn08429bf8(&p4, &v8, &d095d00ac, s08429c48_1);
-                __asm__("" : "+r"(p90) : "r"(r));
                 *p90 = r;
                 if (r != 0x7fff) {
                     m_8c = 1;
@@ -70,74 +69,66 @@ int C08429c48::f(int a)
 extern const CHBTraceInfo ti0842a0f4 __asm__("d_09cdbef0");
 extern int d095d00b0;
 extern unsigned char d095d00a8;
-struct Tbl0842a0f4 {
-    char a;
-    char b;
-    char pad[10];
+static inline unsigned mappingCount()
+{
+    return d095d00a8;
+}
+
+struct SVideoMapping {
+    unsigned char m_source;
+    unsigned char m_sink;
+    char m_2[10];
 };
-extern Tbl0842a0f4 d09cf5a5c[];
+
+struct SConnectionConfig {
+    unsigned char m_source;
+    unsigned char m_sink;
+    char m_2[10];
+};
+
+class CConnectionConfigList {
+public:
+    int count() const { return m_count; }
+    SConnectionConfig &operator[](int i) __asm__("FUN_0842a0bc");
+
+private:
+    int m_count;
+    int m_4[3];
+};
+extern const SVideoMapping d09cf5a5c[];
 extern const char s0842a0f4_1[] __asm__("s_09511be0");
 extern const char s0842a0f4_2[] __asm__("s_09511c44");
-extern char *fn0842a0bc(void *, int) __asm__("FUN_0842a0bc");
-
-extern "C" int FUN_0842a0f4(void *self, int *list)
+extern "C" int FUN_0842a0f4(void *self, CConnectionConfigList &connections)
 {
-    unsigned char i = 0;
-    register int ret __asm__("r13") = 1;
-    CHBTrace t(&ti0842a0f4);
-    if (i < *list) {
-        do {
-            register int ok1 __asm__("r12") = 0;
-            if (!d095d00b0) {
-                register unsigned char *cntp __asm__("r11") = &d095d00a8;
-                register unsigned int j __asm__("r8") = 0;
-                if ((unsigned)ok1 < *cntp) {
-                    do {
-                        register int v __asm__("r3") = fn0842a0bc(list, i)[0];
-                        __asm__("" : "+r"(v));
-                        if (d09cf5a5c[j].a == v)
-                            ok1 = 1;
-                        register int nj __asm__("r1") = j;
-                        __asm__("" : "+r"(nj));
-                        j = (unsigned char)(nj + 1);
-                        __asm__("" : "+r"(j));
-                        if (j >= *cntp)
-                            break;
-                    } while (!ok1);
-                }
-            } else {
-                ok1 = 1;
+    CHBTrace trace(&ti0842a0f4);
+    int result = 1;
+    for (unsigned char i = 0; i < connections.count() && result; i++) {
+        bool isSourceMapped = false;
+        if (!d095d00b0) {
+            for (unsigned char j = 0; j < mappingCount() && !isSourceMapped; j++) {
+                const SConnectionConfig &connection = connections[i];
+                if (connection.m_source == d09cf5a5c[j].m_source)
+                    isSourceMapped = true;
             }
-            register int ok2 __asm__("r11") = 0;
-            register unsigned int j2 __asm__("r8") = 0;
-            if ((unsigned)ok2 < d095d00a8) {
-                do {
-                    register int v __asm__("r3") = fn0842a0bc(list, i)[1];
-                    __asm__("" : "+r"(v));
-                    if (d09cf5a5c[j2].b == v)
-                        ok2 = 1;
-                    register int nj __asm__("r1") = j2;
-                    __asm__("" : "+r"(nj));
-                    j2 = (unsigned char)(nj + 1);
-                    __asm__("" : "+r"(j2));
-                    if (j2 >= d095d00a8)
-                        break;
-                } while (!ok2);
-            }
-            if (!ok1) {
-                ret = 0;
-                t.error(s0842a0f4_1, (unsigned char)fn0842a0bc(list, i)[0], i);
-            }
-            if (!ok2) {
-                ret = 0;
-                t.error(s0842a0f4_2, (unsigned char)fn0842a0bc(list, i)[1], i);
-            }
-            i++;
-            if (i >= *list)
-                break;
-        } while (ret);
+        } else {
+            isSourceMapped = true;
+        }
+        bool isSinkMapped = false;
+        for (unsigned char j = 0; j < mappingCount() && !isSinkMapped; j++) {
+            const SConnectionConfig &connection = connections[i];
+            if (connection.m_sink == d09cf5a5c[j].m_sink)
+                isSinkMapped = true;
+        }
+        if (!isSourceMapped) {
+            trace.error(s0842a0f4_1, connections[i].m_source, i);
+            result = 0;
+        }
+        if (!isSinkMapped) {
+            trace.error(s0842a0f4_2, connections[i].m_sink, i);
+            result = 0;
+        }
     }
-    return ret;
+    return result;
 }
 
 extern const CHBTraceInfo ti089b43f8 __asm__("d_09d0858c");
@@ -319,7 +310,7 @@ extern "C" int FUN_08431884(void *self, const unsigned char *a)
     int ok = 1;
     L1884 list = fn08434560(a);
     if (list.count) {
-        register int i __asm__("r11") = 0;
+        int i = 0;
         if (i < list.count) {
             do {
                 unsigned char a4 = a[4];

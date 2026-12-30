@@ -24,6 +24,8 @@ void initializeTraceInfo(CHBTraceInfo *info, const char *name) __asm__("FUN_0807
 void destroyTraceInfo(CHBTraceInfo *info) __asm__("FUN_08079644");
 
 void initializeMapNames(int initialize, int priority) __asm__("FUN_092a0284");
+void constructStatics() __asm__("FUN_092a036c");
+void destroyStatics() __asm__("FUN_092a0388");
 
 void initializeMapNames(int initialize, int priority)
 {
@@ -44,4 +46,14 @@ void initializeMapNames(int initialize, int priority)
             letter--;
             letter->~SGMapNameLetter();
         }
+}
+
+void constructStatics()
+{
+    initializeMapNames(1, 0xffff);
+}
+
+void destroyStatics()
+{
+    initializeMapNames(0, 0xffff);
 }

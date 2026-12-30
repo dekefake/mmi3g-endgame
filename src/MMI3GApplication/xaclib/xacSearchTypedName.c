@@ -194,8 +194,10 @@ int xacSearchTypedName(SXacGlobals *state, unsigned name, const char *text, int 
     length = strlen(pattern);
     do {
         block = xacReadNameBlock(state, &chunk, id, 0x187);
-        if (!block)
-            goto failed;
+        if (!block) {
+            xacTrace(s_typedNoBlock, id);
+            return -1;
+        }
         for (i = 0; i < block->m_count; i++) {
             if (xacNameIndex(id + i) < first)
                 continue;
@@ -236,7 +238,6 @@ int xacSearchTypedName(SXacGlobals *state, unsigned name, const char *text, int 
 found:
     xacFillInfo(found, id, block, i);
     return 0;
-failed:
     xacTrace(s_typedNoBlock, id);
 unfound:
     return -1;

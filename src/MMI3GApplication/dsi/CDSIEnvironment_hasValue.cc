@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo s_compareTrace __asm__("d_09cf5d6c");
 extern const char s_default[] __asm__("s_095d31b8");
@@ -27,8 +28,6 @@ int CDSIEnvironment::hasValue(const char *name, const char *value, int defaultVa
         return defaultValue;
     }
     int result = compareText(text, value) == 0;
-    do {
-        trace.info(s_compared, name, result ? s_has : s_hasNot, value, result ? s_true : s_false);
-    } while (0);
+    TRACE_INFO(trace, s_compared, name, result ? s_has : s_hasNot, value, result ? s_true : s_false);
     return result;
 }

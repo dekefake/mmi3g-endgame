@@ -1,53 +1,19 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
+#include "CHBString.h"
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
 
 extern const CHBTraceInfo startResultInfo __asm__("d_09cf6808");
 extern const char notFoundText[] __asm__("d_095dad3c");
 extern const char busyText[] __asm__("d_095dad68");
 
-class CHBOutputStream {
-public:
-    CHBOutputStream &operator<<(const unsigned char &value) __asm__("FUN_0805e97e");
-
-private:
-    int m_0[3];
-};
-
-class CHBInputStream {
-public:
-    int m_0;
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream();
-    ~CHBMemoryStream();
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
-    void append(const CHBMemoryStream &source, unsigned length) __asm__("FUN_0807db64");
-    void rewind() { m_20 = 0; }
-    unsigned available() const { return m_16 > m_20 ? m_16 - m_20 : 0; }
-
-private:
-    unsigned m_16;
-    unsigned m_20;
-};
-
 struct CHBStringData {
     int m_0[4];
     char m_16;
     char m_text[1];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    const char *text() const { return m_data->m_text; }
-
-private:
-    CHBStringData *m_data;
 };
 
 class CSinkNames {

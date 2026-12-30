@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-
-    int m_0;
-};
+#include "CHBTimer.h"
 
 class CGDeviceScanner {
 public:
@@ -13,13 +8,9 @@ public:
 
     int m_0[24];
     CHBTimer m_96;
-    int m_100[3];
     CHBTimer m_112;
-    int m_116[3];
     CHBTimer m_128;
-    int m_132[3];
     CHBTimer m_144;
-    int m_148[3];
     CHBTimer m_160;
 };
 

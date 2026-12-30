@@ -38,13 +38,13 @@ void GPhoneCpin_Start(struct GPhoneCpin *c, struct GPhoneReq *req, void *job, un
     int mode = *a++;
     char *p = (char *)a;
     int status = 1;
-    register int z __asm__("r10") = 0;
+    int rc = 0;
     char *cmd;
 
     if (GPhoneJob_GetState(job) != 0 || c->busy)
         return;
     cmd = c->cmd;
-    cmd[0] = z;
+    cmd[0] = 0;
     if (mode != 0) {
         if (mode != 1)
             goto send;
@@ -56,7 +56,8 @@ void GPhoneCpin_Start(struct GPhoneCpin *c, struct GPhoneReq *req, void *job, un
     sprintf(cmd, "AT+CPIN=\"%s\"\r", p);
 send:
     if (c->cmd[0] != 0) {
-        if (GPhoneJob_Start(job, c->cmd, delay, 0, timeout, GPhoneCpin_Run, c) != 0)
+        rc = GPhoneJob_Start(job, c->cmd, delay, 0, timeout, GPhoneCpin_Run, c);
+        if (rc != 0)
             GPhoneSrv_Dispatch(c->feat, req, 5, 0);
         else {
             c->busy = 1;

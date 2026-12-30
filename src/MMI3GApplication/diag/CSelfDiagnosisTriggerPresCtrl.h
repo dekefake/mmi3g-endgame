@@ -7,31 +7,22 @@
 #include "CHBString.h"
 #include "CSGTelephonyDevicePhoneClientBase.h"
 #include "CSGErrorMemoryAppClientBase.h"
+#include "CInterfaceVersion.h"
+#include "CHBTimer.h"
 
 enum {
     DTC_ANTENNA_SHORT = 62,
     DTC_ANTENNA_OPEN = 63
 };
 
-class CHBTimerHandler {
+class CHBTimerListener {
 public:
-    CHBTimerHandler();
-    virtual ~CHBTimerHandler();
+    CHBTimerListener();
+    virtual ~CHBTimerListener();
     virtual void processEvent() = 0;
 
 private:
     int m_data[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerHandler *handler);
-    ~CHBTimer();
-    void start(int period, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_data[4];
 };
 
 class CErrorCodeList {
@@ -47,12 +38,6 @@ private:
     int m_capacity;
     int *m_data;
     int m_default;
-};
-
-struct CInterfaceVersion {
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-    int m_data[3];
 };
 
 class CErrorEnvironment {
@@ -112,7 +97,7 @@ class CSelfDiagnosisTriggerPresCtrl : public CSelfDiagnosisTriggerStub,
                                       public CSGErrorMemoryAppClientBase,
                                       public CErrorMemoryListener,
                                       public CConsoleClient,
-                                      public CHBTimerHandler {
+                                      public CHBTimerListener {
 public:
     CSelfDiagnosisTriggerPresCtrl();
     virtual ~CSelfDiagnosisTriggerPresCtrl();

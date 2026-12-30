@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN15CHBServerThreadC2Ev=0x08069fbc _ZTV14CHBTimerServer=0x093d4624 _ZN12CHBSemaphoreC1ERiiii=0x0807fbd8 _ZN8CHBMutexC1Ev=0x08081b74 _ZN14CHBTimerServerC1EP14CHBTimerStatusiiiii=0x0806c824 _Znwj=0x0807e738 */
 #pragma interface
 
+#include "CHBMutex.h"
+
 void *operator new(__SIZE_TYPE__ size) throw();
 
 class CHBServerThread {
@@ -17,16 +19,6 @@ public:
 
 private:
     int m_0[8];
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 struct CHBTimerStatus {
@@ -48,6 +40,8 @@ public:
     CHBTimerServer(CHBTimerStatus *status, int timers, int process, int priority, int policy, int period);
     virtual ~CHBTimerServer();
     void request(int requester) __asm__("FUN_0806c9e4");
+    void vf0c() __asm__("FUN_0806ca30");
+    int vf18() const __asm__("FUN_0806cbc8");
 
 private:
     int m_owner;
@@ -79,4 +73,17 @@ void CHBTimerServer::request(int requester)
         m_status->m_requester = requester;
     m_statusLock.unlock();
     m_wakeUp.signal();
+}
+
+void CHBTimerServer::vf0c()
+{
+    m_statusLock.lock();
+    m_status->m_4 = 1;
+    m_statusLock.unlock();
+    m_wakeUp.signal();
+}
+
+int CHBTimerServer::vf18() const
+{
+    return m_period;
 }

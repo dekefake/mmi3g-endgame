@@ -2,10 +2,10 @@
 #include "enroll.h"
 
 int SSDsr_SetTimer(void *dsr, void *call, void *arg) __asm__("FUN_080e6698");
-int SSDsr_SetRecogFinished(void *dsr, int finished, void *result) __asm__("FUN_080e6580");
-int SSDsr_SendClosed(void *dsr) __asm__("FUN_080e8a28");
-int SSDsr_SendConfirmed(void *dsr) __asm__("FUN_080e8ab4");
-int SSDsr_SendDetected(void *dsr) __asm__("FUN_080e8b68");
+int SSDSR_SetRecogFinished(void *dsr, int finished, void *result) __asm__("FUN_080e6580");
+int SSDsr_SendRecogClosedEvent2Router(void *dsr) __asm__("FUN_080e8a28");
+int SSDsr_SendSpeechConfirmedEvent2Router(void *dsr) __asm__("FUN_080e8ab4");
+int SSDsr_SendSpeechDetectedEvent2Router(void *dsr) __asm__("FUN_080e8b68");
 void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *data) __asm__("FUN_0806920c");
 
 void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *data)
@@ -28,7 +28,7 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
             "DSR_VoiceEnroll: DsrEnrollCallback(), parameter ssEnroll->GCF_Resp_Mutex invalid.");
         return;
     }
-    if (SSDsr_GetF12(enroll->dsr) != handle) {
+    if (SSDsr_GetHandle(enroll->dsr) != handle) {
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_VoiceEnroll: DsrEnrollCallback(), parameter ssDsr invalid.");
         return;
@@ -48,7 +48,7 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
     }
     switch (*result) {
     case 1:
-        if (SSDsr_SendDetected(enroll->dsr) != 1)
+        if (SSDsr_SendSpeechDetectedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendSpeechDetectedEvent2Router() failed");
         if (StarRec_PAL_MutexSignal(enroll->f72) != 0)
@@ -56,7 +56,7 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
                 "DSR_VoiceEnroll: DsrEnrollCallback() SignalMutex() failed.");
         return;
     case 11:
-        if (SSDsr_SendConfirmed(enroll->dsr) != 1)
+        if (SSDsr_SendSpeechConfirmedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendSpeechConfirmedEvent2Router() failed");
         if (StarRec_PAL_MutexSignal(enroll->f72) != 0)
@@ -65,25 +65,25 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
         return;
     case 7:
         text = "DSR_OK";
-        if (SSDsr_SendDetected(enroll->dsr) != 1)
+        if (SSDsr_SendSpeechDetectedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendSpeechDetectedEvent2Router() failed");
-        if (SSDsr_SendConfirmed(enroll->dsr) != 1)
+        if (SSDsr_SendSpeechConfirmedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendSpeechConfirmedEvent2Router() failed");
-        if (SSDsr_SendClosed(enroll->dsr) != 1)
+        if (SSDsr_SendRecogClosedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendRecogClosedEvent2Router() failed");
-        if (SSDsr_SetRecogFinished(enroll->dsr, 1, result) != 0)
+        if (SSDSR_SetRecogFinished(enroll->dsr, 1, result) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDSR_SetRecogFinished() failed");
         break;
     case 8:
         text = "DSR_RECOG_INIT_TIMEOUT";
-        if (SSDsr_SendClosed(enroll->dsr) != 1)
+        if (SSDsr_SendRecogClosedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDsr_SendRecogClosedEvent2Router() failed");
-        if (SSDsr_SetRecogFinished(enroll->dsr, 1, result) != 0)
+        if (SSDSR_SetRecogFinished(enroll->dsr, 1, result) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback(), SSDSR_SetRecogFinished() failed");
         if (SSDsr_SetErrorMsg(enroll->dsr, "DSR Error: DSR initial timeout", 0) != 1)
@@ -92,13 +92,13 @@ void DsrEnrollCallback(void *handle, int type, unsigned short *result, void *dat
         break;
     case 9:
         text = "DSR_RECOG_MAX_TIMEOUT";
-        if (SSDsr_SendDetected(enroll->dsr) != 1)
+        if (SSDsr_SendSpeechDetectedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrCallback() SSDsr_SendSpeechDetectedEvent2Router() failed");
-        if (SSDsr_SendClosed(enroll->dsr) != 1)
+        if (SSDsr_SendRecogClosedEvent2Router(enroll->dsr) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrCallback() SSDsr_SendRecogClosedEvent2Router() failed");
-        if (SSDsr_SetRecogFinished(enroll->dsr, 1, result) != 0)
+        if (SSDSR_SetRecogFinished(enroll->dsr, 1, result) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: DsrEnrollCallback() SSDSR_SetRecogFinished() failed");
         if (SSDsr_SetErrorMsg(enroll->dsr, "DSR Error: DSR max timeout", 0) != 1)

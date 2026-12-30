@@ -103,8 +103,10 @@ static inline short copyPacked(const char *data, unsigned index, char *name, uns
         data += second;
         for (; skip; skip--) {
             data = xacSkipString(tree, data);
-            if (!data)
-                goto failedFirst;
+            if (!data) {
+                xacTrace(s_stringDecode);
+                return -1;
+            }
         }
         if (!xacDecodeString(tree, data, 0, 0, name, size))
             return -1;
@@ -127,22 +129,21 @@ static inline short copyPacked(const char *data, unsigned index, char *name, uns
         prefix = 0;
         for (; skip; skip--) {
             data = xacDecodeString(tree, data, prefix, 0, name, size);
-            if (!data)
-                goto failedSecond;
+            if (!data) {
+                xacTrace(s_stringDecode);
+                return -1;
+            }
             prefix = (unsigned char)*data++;
         }
         if (!xacDecodeString(tree, data, prefix, 0, name, size))
             return -1;
         return 0;
     }
-    goto end;
-failedFirst:
+    return status;
     xacTrace(s_stringDecode);
     return -1;
-failedSecond:
     xacTrace(s_stringDecode);
     return -1;
-end:
     return status;
 }
 
@@ -152,26 +153,28 @@ int xacReadTmcLocationName(const char *table, unsigned location, char *name, uns
     unsigned offset;
     int result = -1;
 
+    int isDone = 0;
     if (table) {
         if (!name || !size)
-            goto done;
-        *name = 0;
-        result = 0;
-        if (location) {
-            location--;
-            if ((unsigned)table[0] <= 5) {
-                result = copyPlain(table, location, name, size);
-            } else if ((unsigned char)(table[0] - 16) <= 15) {
-                offset = readLong((const unsigned *)(table + 8));
-                if (offset)
-                    result = copyPacked(table + offset, location, name, size);
-                else
+            isDone = 1;
+        if (!isDone) {
+            *name = 0;
+            result = 0;
+            if (location) {
+                location--;
+                if ((unsigned)table[0] <= 5) {
+                    result = copyPlain(table, location, name, size);
+                } else if ((unsigned char)(table[0] - 16) <= 15) {
+                    offset = readLong((const unsigned *)(table + 8));
+                    if (offset)
+                        result = copyPacked(table + offset, location, name, size);
+                    else
+                        result = -1;
+                } else {
                     result = -1;
-            } else {
-                result = -1;
+                }
             }
         }
     }
-done:
     return result;
 }

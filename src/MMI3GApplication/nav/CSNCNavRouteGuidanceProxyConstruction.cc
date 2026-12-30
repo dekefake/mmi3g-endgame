@@ -1,27 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV25CSNCNavRouteGuidanceProxy=0x0940eb60 _ZN15SDistanceTimeExD1Ev=0x081cfd3a _ZN13SDistanceTimeD1Ev=0x081cfcac _ZN11CMostHandleD1Ev=0x08defd54 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN28CSNCNavRouteGuidanceDataDataD1Ev=0x081cff54 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x081cfe44 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN17SRouteSummaryTimeD1Ev=0x081cfda4 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN12CNavSignpostD1Ev=0x08e33924 _ZN16SManeuverTriggerD1Ev=0x081cfc48 _ZN19SManeuverDescriptorD1Ev=0x081cff00 _ZN17SManeuverDistanceD1Ev=0x081cfbf0 _ZN9CHBClientD2Ev=0x080935d0 _ZN25CSNCNavRouteGuidanceProxyD1Ev=0x081d0c78 _ZN25CSNCNavRouteGuidanceProxyD0Ev=0x081d0dcc _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV25CSNCNavRouteGuidanceProxy=0x0940eb60 _ZN15SDistanceTimeExD1Ev=0x081cfd3a _ZN13SDistanceTimeD1Ev=0x081cfcac _ZN11CMostHandleD1Ev=0x08defd54 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN28CSNCNavRouteGuidanceDataDataD1Ev=0x081cff54 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x081cfe44 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN17SRouteSummaryTimeD1Ev=0x081cfda4 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN12CNavSignpostD1Ev=0x08e33924 _ZN16SManeuverTriggerD1Ev=0x081cfc48 _ZN19SManeuverDescriptorD1Ev=0x081cff00 _ZN17SManeuverDistanceD1Ev=0x081cfbf0 _ZN12CHBProxyBaseD2Ev=0x080935d0 _ZN25CSNCNavRouteGuidanceProxyD1Ev=0x081d0c78 _ZN25CSNCNavRouteGuidanceProxyD0Ev=0x081d0dcc _ZdlPv=0x0807e414 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
+#include "CHBProxyBase.h"
 
 #pragma interface
-
-class CHBClient {
-public:
-    virtual ~CHBClient();
-    void disconnect() __asm__("FUN_080933dc");
-
-    int m_4[24];
-};
 
 class CMostHandle {
 public:
     ~CMostHandle();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -103,8 +90,9 @@ public:
     int m_0;
 };
 
-class CSNCNavRouteGuidanceProxy : public CHBClient {
+class CSNCNavRouteGuidanceProxy : public CHBProxyBase {
 public:
+    CSNCNavRouteGuidanceProxy();
     virtual ~CSNCNavRouteGuidanceProxy();
 
 private:
@@ -114,10 +102,8 @@ private:
     CHBString m_116;
     CHBString m_120;
     CHBString m_124;
-    CMostPayload m_128;
-    int m_132[5];
-    CMostPayload m_152;
-    int m_156[5];
+    CHBMemoryStream m_128;
+    CHBMemoryStream m_152;
     SManeuverDescriptor m_176;
     int m_180[6];
     SManeuverTrigger m_204;
@@ -134,8 +120,8 @@ private:
     CHBString m_404;
     CSNCNavRouteGuidanceDataData m_408;
     int m_412[3];
-    CMostPayload m_424;
-    int m_428[34];
+    CHBMemoryStream m_424;
+    int m_448[29];
     CMostHandle m_564;
     short m_568[5];
     SDistanceTime m_578;

@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBObject.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void hbFatal(int line, const char *file, const char *text) __asm__("FUN_0807eebc");
 void **hbThreadSlot(int key) __asm__("FUN_08080f34");
@@ -12,15 +14,6 @@ extern const char notMostCapable[] __asm__("s_093d3850");
 extern const int mostClientType __asm__("d_09a6b810");
 
 class CHBMOSTDevices;
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CHBMOSTClient {
 public:

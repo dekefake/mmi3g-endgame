@@ -67,61 +67,58 @@ int xacGetGroupNames(unsigned name, char *kind, unsigned *names, int size, short
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_groupLocked, name);
-        goto failed;
-    }
-    if (xacGetGroupTable(xacGetNumber(name), &table))
-        goto failed;
-    xacPutLong(key, xacNameIndex(name));
-    entry = xacFindSorted(key, table.m_data, table.m_size, 8, xacCompareRanks);
-    if (entry) {
-        bits = xacGetIdBits();
-        if (bits <= 0)
-            bits = 32;
-        data = entry + 4;
-        start = table.m_names;
-        start += xacReadLong(data) & 0xffffff;
-        end = table.m_names;
-        end += xacReadLong(entry + 12) & 0xffffff;
-        length = end - start;
-        if (bits <= 32) {
-            *count = length / 4;
-            if (*count > size) {
-                xacTrace(s_groupTooLong, name, *count);
-                *count = size;
+    } else if (!xacGetGroupTable(xacGetNumber(name), &table)) {
+        xacPutLong(key, xacNameIndex(name));
+        entry = xacFindSorted(key, table.m_data, table.m_size, 8, xacCompareRanks);
+        if (entry) {
+            bits = xacGetIdBits();
+            if (bits <= 0)
+                bits = 32;
+            data = entry + 4;
+            start = table.m_names;
+            start += xacReadLong(data) & 0xffffff;
+            end = table.m_names;
+            end += xacReadLong(entry + 12) & 0xffffff;
+            length = end - start;
+            if (bits <= 32) {
+                *count = length / 4;
+                if (*count > size) {
+                    xacTrace(s_groupTooLong, name, *count);
+                    *count = size;
+                }
+                for (i = 0; i < *count; i++) {
+                    names[i] = xacReadLong(start);
+                    start += 4;
+                }
+            } else {
+                *count = length / 5;
+                if (*count > size) {
+                    xacTrace(s_groupTooLong, name, *count);
+                    *count = size;
+                }
+                for (i = 0; i < *count; i++) {
+                    short number;
+                    int index;
+                    number = XAC_SHORT(start);
+                    start += 2;
+                    index = (unsigned char)*start++;
+                    index = index << 8 | (unsigned char)*start++;
+                    index = index << 8 | (unsigned char)*start++;
+                    names[i] = (number & 4095) << 16 | (index & 0xffff) | 0x80000000;
+                    if (number != xacGetNumber(names[i]) || index != xacNameIndex(names[i]))
+                        xacAssertFailed(0, XAC_SOURCE_FILE, 3918);
+                }
             }
-            for (i = 0; i < *count; i++) {
-                names[i] = xacReadLong(start);
-                start += 4;
-            }
-        } else {
-            *count = length / 5;
-            if (*count > size) {
-                xacTrace(s_groupTooLong, name, *count);
-                *count = size;
-            }
-            for (i = 0; i < *count; i++) {
-                short number;
-                int index;
-                number = XAC_SHORT(start);
-                start += 2;
-                index = (unsigned char)*start++;
-                index = index << 8 | (unsigned char)*start++;
-                index = index << 8 | (unsigned char)*start++;
-                names[i] = (number & 4095) << 16 | (index & 0xffff) | 0x80000000;
-                if (number != xacGetNumber(names[i]) || index != xacNameIndex(names[i]))
-                    xacAssertFailed(0, XAC_SOURCE_FILE, 3918);
-            }
+            if (kind)
+                *kind = *data;
         }
-        if (kind)
-            *kind = *data;
+        if (mark != xacCheckMark()) {
+            xacTrace(s_groupChanged, name);
+        } else {
+            xacUnlock(g_groupLock, 3934);
+            return 0;
+        }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_groupChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_groupLock, 3934);
-    return 0;
-failed:
     xacUnlock(g_groupLock, 3939);
     return -1;
 }
@@ -160,60 +157,57 @@ int xacGetGroupPart(unsigned name, char *kind, unsigned *names, int size, short 
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_groupLocked, name);
-        goto failed;
-    }
-    if (xacGetGroupTable(xacGetNumber(name), &table))
-        goto failed;
-    xacPutLong(key, xacNameIndex(name));
-    entry = xacFindSorted(key, table.m_data, table.m_size, 8, xacCompareRanks);
-    if (entry) {
-        bits = xacGetIdBits();
-        if (bits <= 0)
-            bits = 32;
-        data = entry + 4;
-        start = table.m_names;
-        start += xacReadLong(data) & 0xffffff;
-        end = table.m_names;
-        end += xacReadLong(entry + 12) & 0xffffff;
-        length = (short)((end - start) / 4);
-        if (total)
-            *total = length;
-        length -= first;
-        if (length > size)
-            *count = size;
-        else
-            *count = length;
-        if (bits <= 32) {
-            start += first * 4;
-            for (i = 0; i < *count; i++) {
-                names[i] = xacReadLong(start);
-                start += 4;
+    } else if (!xacGetGroupTable(xacGetNumber(name), &table)) {
+        xacPutLong(key, xacNameIndex(name));
+        entry = xacFindSorted(key, table.m_data, table.m_size, 8, xacCompareRanks);
+        if (entry) {
+            bits = xacGetIdBits();
+            if (bits <= 0)
+                bits = 32;
+            data = entry + 4;
+            start = table.m_names;
+            start += xacReadLong(data) & 0xffffff;
+            end = table.m_names;
+            end += xacReadLong(entry + 12) & 0xffffff;
+            length = (short)((end - start) / 4);
+            if (total)
+                *total = length;
+            length -= first;
+            if (length > size)
+                *count = size;
+            else
+                *count = length;
+            if (bits <= 32) {
+                start += first * 4;
+                for (i = 0; i < *count; i++) {
+                    names[i] = xacReadLong(start);
+                    start += 4;
+                }
+            } else {
+                start += first * 5;
+                for (i = 0; i < *count; i++) {
+                    short number;
+                    int index;
+                    number = XAC_SHORT(start);
+                    start += 2;
+                    index = (unsigned char)*start++;
+                    index = index << 8 | (unsigned char)*start++;
+                    index = index << 8 | (unsigned char)*start++;
+                    names[i] = (number & 4095) << 16 | (index & 0xffff) | 0x80000000;
+                    if (number != xacGetNumber(names[i]) || index != xacNameIndex(names[i]))
+                        xacAssertFailed(0, XAC_SOURCE_FILE, 4096);
+                }
             }
-        } else {
-            start += first * 5;
-            for (i = 0; i < *count; i++) {
-                short number;
-                int index;
-                number = XAC_SHORT(start);
-                start += 2;
-                index = (unsigned char)*start++;
-                index = index << 8 | (unsigned char)*start++;
-                index = index << 8 | (unsigned char)*start++;
-                names[i] = (number & 4095) << 16 | (index & 0xffff) | 0x80000000;
-                if (number != xacGetNumber(names[i]) || index != xacNameIndex(names[i]))
-                    xacAssertFailed(0, XAC_SOURCE_FILE, 4096);
-            }
+            if (kind)
+                *kind = *data;
         }
-        if (kind)
-            *kind = *data;
+        if (mark != xacCheckMark()) {
+            xacTrace(s_groupChanged, name);
+        } else {
+            xacUnlock(g_partLock, 4112);
+            return 0;
+        }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_groupChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_partLock, 4112);
-    return 0;
-failed:
     xacUnlock(g_partLock, 4117);
     return -1;
 }

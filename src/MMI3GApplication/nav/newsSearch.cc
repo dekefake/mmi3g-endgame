@@ -100,8 +100,8 @@ int nextNews(SNewsIterator *news)
                 continue;
             }
             data += 4;
-            ((char *)&point.m_z)[0] = 0;
-            ((short *)&point.m_z)[1] = ((short *)&news->m_position.m_z)[1];
+            point.m_8 = 0;
+            point.m_heading = news->m_position.m_heading;
             if (pointDistance(&point, &news->m_position) > 10) {
                 data = end;
                 continue;

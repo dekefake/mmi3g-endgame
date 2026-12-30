@@ -16,7 +16,7 @@ int StarRecNet_SetMaxCands(struct StarRecNet *net, int count)
     if (tree->cands == 0)
         return 0xcc10;
     for (i = 0; i < count; i++)
-        tree->cands[i].end = -1;
+        tree->cands[i].next = -1;
     StarRecTree_Reset(tree);
     n = net->nlocal + net->nglobal + net->nshared;
     rule = net->rules;

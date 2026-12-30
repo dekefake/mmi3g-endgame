@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct GrammarNames {
-    unsigned char count;
-    struct TextNode *head;
-};
-
-int GrammarList_GetActiveNames(struct GrammarList *list, struct GrammarNames *names) __asm__("FUN_08110344");
-
 int GrammarList_GetActiveNames(struct GrammarList *list, struct GrammarNames *names)
 {
     struct Grammar *grammar;

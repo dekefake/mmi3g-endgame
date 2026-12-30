@@ -15,7 +15,7 @@ static inline const char *DeletePrompt(struct SSDsrEnroll *enroll, const char *p
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePrompt: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
-    if ((int)SSDsr_GetF12(enroll->dsr) < 0) {
+    if ((int)SSDsr_GetHandle(enroll->dsr) < 0) {
         if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Invalid DSR handle", 0) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePrompt: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
@@ -69,7 +69,7 @@ int DSR_DeletePrompt(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePrompt: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePrompt: Invalid message type");
         return 1;
     }

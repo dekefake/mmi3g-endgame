@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSGVideoManagementMessagenwEj=0x0807e738 _ZN25CSGVideoManagementMessageC1ERK10CHBProcessij=0x0847edbc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CVideoManagementAttribute1 {
+    bool operator==(const CVideoManagementAttribute1 &other) const __asm__("FUN_0847d354");
     CVideoManagementAttribute1 &operator=(const CVideoManagementAttribute1 &v) __asm__("FUN_0847d2a0");
     char m_0[16];
 };
@@ -46,8 +47,9 @@ private:
     CSGVideoManagementPayload m_payload;
 };
 
-class CSGVideoManagementStub : public CHBStub {
+class CSGVideoManagementStub : public CHBStubBase {
 public:
+    CSGVideoManagementStub();
     void response1(const unsigned char &value0, const unsigned char &value1, const int &value2)
         __asm__("FUN_0847d380");
     void response3(const unsigned char &value0, const unsigned char &value1, const int &value2, const int &value3, const int &value4, const int &value5)
@@ -58,6 +60,7 @@ public:
         __asm__("FUN_0847d5bc");
     void response2(const unsigned char &value0, const unsigned char &value1, const int &value2, const int &value3)
         __asm__("FUN_0847d67c");
+    void setAttribute1(const CVideoManagementAttribute1 &value) __asm__("FUN_0847d80c");
     void notifyAttribute(unsigned id) __asm__("FUN_0847d73c");
 
     const int &attribute0() const { return m_attribute0; }
@@ -163,5 +166,13 @@ void CSGVideoManagementStub::notifyAttribute(unsigned id)
             sendAttribute(client, msg);
         }
         break;
+    }
+}
+
+void CSGVideoManagementStub::setAttribute1(const CVideoManagementAttribute1 &value)
+{
+    if (m_attributeState[1] != 2 || !(m_attribute1 == value)) {
+        m_attribute1 = value;
+        notifyAttribute(0xc0000001);
     }
 }

@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CDTCPJobStatus.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CGDTCPDebugStub : public CHBStubBase {
 public:

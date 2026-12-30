@@ -129,13 +129,13 @@ public:
 
 class CGWavePlayerPlayStates : public CGWavePlayerState {
 public:
-    virtual void v3();
-    virtual void v4();
-    virtual void processWavePlayFinish(int reason);
-    virtual void v6();
+    virtual void processAllocate();
+    virtual void processDeAllocate();
+    virtual void processSrcConnect();
+    virtual void processSrcDisConnect();
     virtual void processWavePlay(SMOSTMessage *msg);
-    virtual void processHWStopped(SMOSTMessage *msg);
-    virtual void processHWStarted(SMOSTMessage *msg);
+    virtual void processWavePlayFinish(SMOSTMessage *msg);
+    virtual void processWavePlayStarted(SMOSTMessage *msg);
     virtual void processWaveSetUp(SMOSTMessage *msg);
     virtual void processWaveSynthesizer(SMOSTMessage *msg);
     virtual void sendMOSTState();
@@ -397,7 +397,7 @@ public:
     void processWaveSetUpCurrent(SMOSTMessage *msg) __asm__("FUN_08547b44");
     void processWaveSetUpNext(SMOSTMessage *msg) __asm__("FUN_085478a0");
     void processWavePlay(SMOSTMessage *msg) __asm__("FUN_08547178");
-    void processWavePlayStarted() __asm__("FUN_08549010");
+    void processWavePlayStarted(SMOSTMessage *msg) __asm__("FUN_08549010");
     void processWaveSynthesize(SMOSTMessage *msg) __asm__("FUN_08546c60");
     void processWaveSynthesizerCurrent(SMOSTMessage *msg) __asm__("FUN_0854824c");
     void processWaveSynthesizerNext(SMOSTMessage *msg) __asm__("FUN_085483b8");
@@ -417,7 +417,8 @@ public:
     bool initPlayStates() __asm__("FUN_08549b40");
     bool initAllocateStates() __asm__("FUN_08549688");
     void addReceiver(int receiver) __asm__("FUN_08548a60");
-    void processWavePlayFinish(int reason) __asm__("FUN_0854a178");
+    void processWavePlayFinish(SMOSTMessage *msg) __asm__("FUN_0854a178");
+    void processWavePlayReqStopFinish(SMOSTMessage *msg) __asm__("FUN_0854a1c8");
     void processHWEvent(SMOSTMessage *msg) __asm__("FUN_0854a5f0");
     bool triggerSendPlayToHW() __asm__("FUN_0854a4e4");
     int savePlayState() __asm__("FUN_085475c0");

@@ -84,6 +84,7 @@ struct CSPHCarKombiSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
@@ -91,7 +92,11 @@ struct CSPHCarKombiSAEvent {
     }
     void put(const SIAServiceData &value) __asm__("FUN_090ae52c");
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const SIAOilInspection &value) __asm__("FUN_090ae5d0");
     void put(const ClockDate &value) __asm__("FUN_090ae78c");
     void put(const ClockTime &value) __asm__("FUN_090ae8c0");
@@ -99,18 +104,34 @@ struct CSPHCarKombiSAEvent {
     void put(const BCDisplay &value) __asm__("FUN_090aeb80");
     void put(const BCWarningVelocity &value) __asm__("FUN_090aee64");
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const BCCapabilities &value) __asm__("FUN_090aeee8");
     void put(const SIACapabilities &value) __asm__("FUN_090aef70");
     void put(const SettingsCapabilites &value) __asm__("FUN_090af01c");
     void put(const BCDisplayMenueCapabilities &value) __asm__("FUN_090af124");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHCarKombiSAAttributes {
     char m_0[100];
@@ -210,249 +231,181 @@ void CSPHCarKombiSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(2487, sourceFile);
     CSPHCarKombiSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_sIAServiceDataValid;
-        event->put(attributes()->m_sIAServiceData);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sIAServiceDataUpdate, name(), 1, flag(valid));
+        if (event->write(attributes()->m_sIAServiceData) && event->writeInt32(flag(valid)))
+            trace.info(sIAServiceDataUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_sIAOilInspectionValid;
-        event->put(attributes()->m_sIAOilInspection);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sIAOilInspectionUpdate, name(), 2, flag(valid));
+        if (event->write(attributes()->m_sIAOilInspection) && event->writeInt32(flag(valid)))
+            trace.info(sIAOilInspectionUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_clockDateValid;
-        event->put(attributes()->m_clockDate);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clockDateUpdate, name(), 3, flag(valid));
+        if (event->write(attributes()->m_clockDate) && event->writeInt32(flag(valid)))
+            trace.info(clockDateUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_clockTimeValid;
-        event->put(attributes()->m_clockTime);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clockTimeUpdate, name(), 4, flag(valid));
+        if (event->write(attributes()->m_clockTime) && event->writeInt32(flag(valid)))
+            trace.info(clockTimeUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_clockSourceValid;
-        event->put(attributes()->m_clockSource);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clockSourceUpdate, name(), 5, flag(valid));
+        if (event->write(attributes()->m_clockSource) && event->writeInt32(flag(valid)))
+            trace.info(clockSourceUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_bCDisplayValid;
-        event->put(attributes()->m_bCDisplay);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bCDisplayUpdate, name(), 6, flag(valid));
+        if (event->write(attributes()->m_bCDisplay) && event->writeInt32(flag(valid)))
+            trace.info(bCDisplayUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000008) {
         event->setType(2, 7);
         int valid = attributes()->m_bCWarningVelocityValid;
-        event->put(attributes()->m_bCWarningVelocity);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bCWarningVelocityUpdate, name(), 7, flag(valid));
+        if (event->write(attributes()->m_bCWarningVelocity) && event->writeInt32(flag(valid)))
+            trace.info(bCWarningVelocityUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000009) {
         event->setType(2, 8);
         int valid = attributes()->m_shiftUpIndicationStatusValid;
-        event->writeBool(attributes()->m_shiftUpIndicationStatus);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(shiftUpIndicationStatusUpdate, name(), 8, flag(valid));
+        if (event->writeBool(attributes()->m_shiftUpIndicationStatus) && event->writeInt32(flag(valid)))
+            trace.info(shiftUpIndicationStatusUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 9);
         int valid = attributes()->m_languageValid;
-        event->writeInt32(attributes()->m_language);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(languageUpdate, name(), 9, flag(valid));
+        if (event->writeInt32(attributes()->m_language) && event->writeInt32(flag(valid)))
+            trace.info(languageUpdate, name(), 9, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 10);
         int valid = attributes()->m_temperatureUnitValid;
-        event->writeInt32(attributes()->m_temperatureUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(temperatureUnitUpdate, name(), 10, flag(valid));
+        if (event->writeInt32(attributes()->m_temperatureUnit) && event->writeInt32(flag(valid)))
+            trace.info(temperatureUnitUpdate, name(), 10, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000a) {
         event->setType(2, 11);
         int valid = attributes()->m_distanceUnitValid;
-        event->writeInt32(attributes()->m_distanceUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(distanceUnitUpdate, name(), 11, flag(valid));
+        if (event->writeInt32(attributes()->m_distanceUnit) && event->writeInt32(flag(valid)))
+            trace.info(distanceUnitUpdate, name(), 11, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000b) {
         event->setType(2, 12);
         int valid = attributes()->m_distanceSpeedUnitValid;
-        event->writeInt32(attributes()->m_distanceSpeedUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(distanceSpeedUnitUpdate, name(), 12, flag(valid));
+        if (event->writeInt32(attributes()->m_distanceSpeedUnit) && event->writeInt32(flag(valid)))
+            trace.info(distanceSpeedUnitUpdate, name(), 12, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000c) {
         event->setType(2, 13);
         int valid = attributes()->m_pressureUnitValid;
-        event->writeInt32(attributes()->m_pressureUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(pressureUnitUpdate, name(), 13, flag(valid));
+        if (event->writeInt32(attributes()->m_pressureUnit) && event->writeInt32(flag(valid)))
+            trace.info(pressureUnitUpdate, name(), 13, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000d) {
         event->setType(2, 14);
         int valid = attributes()->m_volumeUnitValid;
-        event->writeInt32(attributes()->m_volumeUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(volumeUnitUpdate, name(), 14, flag(valid));
+        if (event->writeInt32(attributes()->m_volumeUnit) && event->writeInt32(flag(valid)))
+            trace.info(volumeUnitUpdate, name(), 14, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000e) {
         event->setType(2, 15);
         int valid = attributes()->m_consumptionUnitValid;
-        event->writeInt32(attributes()->m_consumptionUnit);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(consumptionUnitUpdate, name(), 15, flag(valid));
+        if (event->writeInt32(attributes()->m_consumptionUnit) && event->writeInt32(flag(valid)))
+            trace.info(consumptionUnitUpdate, name(), 15, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc000000f) {
         event->setType(2, 16);
         int valid = attributes()->m_clockFormatValid;
-        event->writeInt32(attributes()->m_clockFormat);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clockFormatUpdate, name(), 16, flag(valid));
+        if (event->writeInt32(attributes()->m_clockFormat) && event->writeInt32(flag(valid)))
+            trace.info(clockFormatUpdate, name(), 16, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000010) {
         event->setType(2, 17);
         int valid = attributes()->m_dateFormatValid;
-        event->writeInt32(attributes()->m_dateFormat);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(dateFormatUpdate, name(), 17, flag(valid));
+        if (event->writeInt32(attributes()->m_dateFormat) && event->writeInt32(flag(valid)))
+            trace.info(dateFormatUpdate, name(), 17, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000011) {
         event->setType(2, 18);
         int valid = attributes()->m_bCCapabilitiesValid;
-        event->put(attributes()->m_bCCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bCCapabilitiesUpdate, name(), 18, flag(valid));
+        if (event->write(attributes()->m_bCCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(bCCapabilitiesUpdate, name(), 18, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000012) {
         event->setType(2, 19);
         int valid = attributes()->m_sIACapabilitiesValid;
-        event->put(attributes()->m_sIACapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sIACapabilitiesUpdate, name(), 19, flag(valid));
+        if (event->write(attributes()->m_sIACapabilities) && event->writeInt32(flag(valid)))
+            trace.info(sIACapabilitiesUpdate, name(), 19, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000013) {
         event->setType(2, 20);
         int valid = attributes()->m_settingsCapabilitesValid;
-        event->put(attributes()->m_settingsCapabilites);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(settingsCapabilitesUpdate, name(), 20, flag(valid));
+        if (event->write(attributes()->m_settingsCapabilites) && event->writeInt32(flag(valid)))
+            trace.info(settingsCapabilitesUpdate, name(), 20, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000014) {
         event->setType(2, 21);
         int valid = attributes()->m_bCDisplayMenueCapabilitiesValid;
-        event->put(attributes()->m_bCDisplayMenueCapabilities);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bCDisplayMenueCapabilitiesUpdate, name(), 21, flag(valid));
+        if (event->write(attributes()->m_bCDisplayMenueCapabilities) && event->writeInt32(flag(valid)))
+            trace.info(bCDisplayMenueCapabilitiesUpdate, name(), 21, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000015) {
         event->setType(2, 22);
         int valid = attributes()->m_bCLangaugeValid;
-        event->putString(attributes()->m_bCLangauge);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(bCLangaugeUpdate, name(), 22, flag(valid));
+        if (event->writeString(attributes()->m_bCLangauge) && event->writeInt32(flag(valid)))
+            trace.info(bCLangaugeUpdate, name(), 22, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000016) {
         event->setType(2, 23);
         int valid = attributes()->m_clockDateByUserIsChangedValid;
-        event->writeBool(attributes()->m_clockDateByUserIsChanged);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(clockDateByUserIsChangedUpdate, name(), 23, flag(valid));
+        if (event->writeBool(attributes()->m_clockDateByUserIsChanged) && event->writeInt32(flag(valid)))
+            trace.info(clockDateByUserIsChangedUpdate, name(), 23, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(2881, sourceFile);
-    if (!send(event))
-        hbAssertFailed(2883, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(2881, sourceFile);
+        if (!send(event))
+            hbAssertFailed(2883, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(2890, sourceFile);
-done:
     if (event)
         event->destroy();
 }

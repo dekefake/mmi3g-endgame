@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZThn260_N14CNavSubSysImpl12processEventERK14SNCUpdateEvent=0x08304d8c _ZThn244_N14CNavSubSysImpl7onTimerERK13CHBTimerEvent=0x08305070 */
+/* asmtree-syms: _ZThn260_N14CNavSubSysImpl12processEventERK14SNCUpdateEvent=0x08304d8c _ZThn244_N14CNavSubSysImpl12processEventERK13CHBTimerEvent=0x08305070 */
 #include "CNavSubSysImpl.h"
 
 extern const char shutdownInit[] __asm__("s_09486050");
@@ -96,21 +96,21 @@ void CNavSubSysImpl::processEvent(const SNCUpdateEvent &event)
     }
 }
 
-void CNavSubSysImpl::onTimer(const CHBTimerEvent &event)
+void CNavSubSysImpl::processEvent(const CHBTimerEvent &event)
 {
-    if (hbTimerEquals(event.m_timer, &m_startTimer))
+    if (*event.m_timer == m_startTimer)
         traceShutdownStatus();
-    if (hbTimerEquals(event.m_timer, &m_shutdownTimer)) {
+    if (*event.m_timer == m_shutdownTimer) {
         traceText(2, statusTimeout);
         m_shutdownTimer.stop();
         setShutdownStatus(NAV_SHUTDOWN_TIMEOUT);
     }
-    if (hbTimerEquals(event.m_timer, &m_cancelTimer) && m_powerDownStatus) {
+    if (*event.m_timer == m_cancelTimer && m_powerDownStatus) {
         m_logger.error(2, cancelTimeout);
         m_cancelTimer.stop();
         requestCancelShutDown();
     }
-    if (hbTimerEquals(event.m_timer, &m_delayTimer)) {
+    if (*event.m_timer == m_delayTimer) {
         m_isDelaying = 0;
         if (m_delayedRequest) {
             if (m_delayedRequest == 1) {

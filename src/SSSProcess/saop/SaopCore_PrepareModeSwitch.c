@@ -5,7 +5,7 @@ int SaopCore_PrepareModeSwitch(struct SaopCore *core, const char *mode, struct S
 {
     int ret = 0;
     const char *name = 0;
-    dynstring_t *section = 0;
+    struct DynString *section = 0;
     struct SaopConfigData *data = 0;
 
     if (core == 0)
@@ -29,12 +29,12 @@ int SaopCore_PrepareModeSwitch(struct SaopCore *core, const char *mode, struct S
                     core->prepared = 0;
                 else if (SaopChain_GetName(core->current, &name) != 0)
                     core->prepared = 0;
-                else if (StarRec_PAL_strcmp(section->str, name) != 0)
+                else if (StarRec_PAL_strcmp(section->text, name) != 0)
                     core->prepared = 0;
                 else
                     core->prepared = 1;
                 if (core->prepared == 0) {
-                    ret = SaopConfig_Load(core->config, mode, section->str, &data);
+                    ret = SaopConfig_Load(core->config, mode, section->text, &data);
                     if (ret != 0) {
                         if (ret == 5) {
                             core->prepared = 0;
@@ -47,7 +47,7 @@ int SaopCore_PrepareModeSwitch(struct SaopCore *core, const char *mode, struct S
                     }
                     if (core->prepared == 0) {
                         if (SaopChain_Create(&core->next, core->cdispatcher, core->dbg, core->matrix, channel,
-                                             section->str, data) != 0) {
+                                             section->text, data) != 0) {
                             core->prepared = 1;
                             ret = 7;
                         }

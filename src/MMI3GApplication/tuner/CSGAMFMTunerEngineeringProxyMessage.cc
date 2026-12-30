@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CHBProxy.h"
+#include "CHBMemoryStream.h"
 
 class CAMFMTunerEngineeringStatus {
 public:
@@ -25,14 +26,6 @@ public:
 
 private:
     char m_0[16];
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
-
-private:
-    char m_0[4];
 };
 
 class CSGAMFMTunerEngineeringProxyData {

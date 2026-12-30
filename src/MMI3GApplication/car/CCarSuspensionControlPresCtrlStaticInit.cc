@@ -1,0 +1,37 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x08875e34 _GLOBAL__I_constructorTrace=0x08875e18 _Z41__static_initialization_and_destruction_0ii=0x08875b40 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cff204 requestSetAirSuspensionProfileTrace=0x09cff1bc requestSetAirsuspensionCarJackModeTrace=0x09cff1b0 requestSetAirsuspensionLoadingModeTrace=0x09cff198 requestSetAirsuspensionTrailerModeTrace=0x09cff1a4 requestSetCharismaACCTrace=0x09cff150 requestSetCharismaActiveProfileTrace=0x09cff1c8 requestSetCharismaActiveSeatTrace=0x09cff180 requestSetCharismaAmbienceLightTrace=0x09cff18c requestSetCharismaBeltPretensionerTrace=0x09cff15c requestSetCharismaDriveConceptTrace=0x09cff1f8 requestSetCharismaQuattroSportTrace=0x09cff1d4 requestSetCharismaSoundTrace=0x09cff168 requestSetCharismaSteeringLightTrace=0x09cff174 requestSetCharismaSteeringTrace=0x09cff1ec requestSetCharismaSuspensionControlTrace=0x09cff1e0 */
+#include "CHBTraceInfo.h"
+
+extern const char constructorTraceName[] __asm__("s_0967de98");
+extern const char requestSetCharismaDriveConceptTraceName[] __asm__("s_0967def8");
+extern const char requestSetCharismaSteeringTraceName[] __asm__("s_0967df6c");
+extern const char requestSetCharismaSuspensionControlTraceName[] __asm__("s_0967dfdc");
+extern const char requestSetCharismaQuattroSportTraceName[] __asm__("s_0967e054");
+extern const char requestSetCharismaActiveProfileTraceName[] __asm__("s_0967e0c8");
+extern const char requestSetAirSuspensionProfileTraceName[] __asm__("s_0967e13c");
+extern const char requestSetAirsuspensionCarJackModeTraceName[] __asm__("s_0967e1b0");
+extern const char requestSetAirsuspensionTrailerModeTraceName[] __asm__("s_0967e228");
+extern const char requestSetAirsuspensionLoadingModeTraceName[] __asm__("s_0967e2a0");
+extern const char requestSetCharismaAmbienceLightTraceName[] __asm__("s_0967e318");
+extern const char requestSetCharismaActiveSeatTraceName[] __asm__("s_0967e38c");
+extern const char requestSetCharismaSteeringLightTraceName[] __asm__("s_0967e400");
+extern const char requestSetCharismaSoundTraceName[] __asm__("s_0967e474");
+extern const char requestSetCharismaBeltPretensionerTraceName[] __asm__("s_0967e4e0");
+extern const char requestSetCharismaACCTraceName[] __asm__("s_0967e558");
+
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo requestSetCharismaDriveConceptTrace(requestSetCharismaDriveConceptTraceName);
+CHBTraceInfo requestSetCharismaSteeringTrace(requestSetCharismaSteeringTraceName);
+CHBTraceInfo requestSetCharismaSuspensionControlTrace(requestSetCharismaSuspensionControlTraceName);
+CHBTraceInfo requestSetCharismaQuattroSportTrace(requestSetCharismaQuattroSportTraceName);
+CHBTraceInfo requestSetCharismaActiveProfileTrace(requestSetCharismaActiveProfileTraceName);
+CHBTraceInfo requestSetAirSuspensionProfileTrace(requestSetAirSuspensionProfileTraceName);
+CHBTraceInfo requestSetAirsuspensionCarJackModeTrace(requestSetAirsuspensionCarJackModeTraceName);
+CHBTraceInfo requestSetAirsuspensionTrailerModeTrace(requestSetAirsuspensionTrailerModeTraceName);
+CHBTraceInfo requestSetAirsuspensionLoadingModeTrace(requestSetAirsuspensionLoadingModeTraceName);
+CHBTraceInfo requestSetCharismaAmbienceLightTrace(requestSetCharismaAmbienceLightTraceName);
+CHBTraceInfo requestSetCharismaActiveSeatTrace(requestSetCharismaActiveSeatTraceName);
+CHBTraceInfo requestSetCharismaSteeringLightTrace(requestSetCharismaSteeringLightTraceName);
+CHBTraceInfo requestSetCharismaSoundTrace(requestSetCharismaSoundTraceName);
+CHBTraceInfo requestSetCharismaBeltPretensionerTrace(requestSetCharismaBeltPretensionerTraceName);
+CHBTraceInfo requestSetCharismaACCTrace(requestSetCharismaACCTraceName);

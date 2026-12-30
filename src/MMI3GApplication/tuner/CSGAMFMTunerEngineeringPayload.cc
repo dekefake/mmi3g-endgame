@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CTunerQualityC1ERKh=0x08f6c8f4 _ZN31CAMFMTunerEngineeringAttribute0C1Ev=0x08f6c864 _ZN17CTunerPersistenceC1Ev=0x0835cd10 _ZN12CTunerValuesC1Ev=0x0807dd08 _ZN30CSGAMFMTunerEngineeringPayloadC1ERKS_=0x08445348 */
+/* asmtree-syms: _ZN13CTunerQualityC1ERKh=0x08f6c8f4 _ZN31CAMFMTunerEngineeringAttribute0C1Ev=0x08f6c864 _ZN17CTunerPersistenceC1Ev=0x0835cd10 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN30CSGAMFMTunerEngineeringPayloadC1ERKS_=0x08445348 */
+
+#include "CHBMemoryStream.h"
+
 struct CAMFMTunerEngineeringAttribute0 {
     CAMFMTunerEngineeringAttribute0();
     CAMFMTunerEngineeringAttribute0 &operator=(const CAMFMTunerEngineeringAttribute0 &v) __asm__("FUN_08f6c884");
@@ -16,12 +19,6 @@ struct CTunerPersistence {
     CTunerPersistence();
     CTunerPersistence &operator=(const CTunerPersistence &data) __asm__("FUN_08444368");
     int m_0[4];
-};
-
-struct CTunerValues {
-    CTunerValues();
-    CTunerValues &operator=(const CTunerValues &values) __asm__("FUN_0807d6b4");
-    int m_0[6];
 };
 
 class CSGAMFMTunerEngineeringPayload {
@@ -44,7 +41,7 @@ private:
     CTunerQuality m_quality;
     int m_76;
     CTunerPersistence m_persistence;
-    CTunerValues m_values;
+    CHBMemoryStream m_values;
 };
 
 CSGAMFMTunerEngineeringPayload::CSGAMFMTunerEngineeringPayload(const CSGAMFMTunerEngineeringPayload &payload)

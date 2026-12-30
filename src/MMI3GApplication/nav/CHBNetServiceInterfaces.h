@@ -3,18 +3,8 @@
 
 #pragma interface
 
-#include "CHBStub.h"
-
-extern const char hbEmptyString[] __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_p(hbEmptyString) {}
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    const char *m_p;
-};
+#include "CHBStubBase.h"
+#include "CHBString.h"
 
 class CHBStream {
 public:

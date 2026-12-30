@@ -1,19 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14FolderList44b0C1EPv=0x088343e4 _ZN14FolderList44b0D1Ev=0x08834018 */
 #include "CHBTrace.h"
-
-class CBthsHmiSmsA {
-public:
-    int bthsId() const __asm__("FUN_08825314");
-    char m_0[0x57c];
-    int m_57c[3];
-    int m_busy;
-    int m_id;
-};
+#include "CBthsHmiCtrlClass.h"
 
 struct WrapSmsA {
     int m_0[3];
-    CBthsHmiSmsA *m_hmi;
+    CBthsHmiCtrl *m_hmi;
     int m_10[3];
     int m_1c;
     int m_20;
@@ -91,21 +83,9 @@ int CBthsSMSParkedA::onSMSDeleteIdx(int idx)
     if (idx <= 0) {
         ret = 0;
         trace.error(msg_2500b, m_40.m_hmi->bthsId());
-        char *h = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
-        char *p = *(char **)(h + k);
-        if (p != 0) {
-            register char *vt __asm__("r0") = *(char **)p;
-            k -= 20;
-            typedef void (*Fn)(char *, int, int);
-            register Fn fn __asm__("r3") = *(Fn *)(vt + k);
-            register int g __asm__("r1") = 0x588;
-            register char *h0 __asm__("r0") = h;
-            fn(p, 4, *(int *)(h0 + g));
-        }
-        CBthsHmiSmsA *g = m_40.m_hmi;
-        g->m_busy = ret;
-        g->m_id = -1;
+        if (m_40.m_hmi->m_access.api())
+            m_40.m_hmi->m_access.api()->respSmsFolder(4, m_40.m_hmi->m_request.m_userData);
+        m_40.m_hmi->endRequest();
     } else {
         m_7c.m_idx = idx;
         trace.info(msg_2500c, m_40.m_hmi->bthsId(), m_7c.m_idx);
@@ -153,39 +133,15 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
     if (err != 0) {
         if (trace.isEnabled(64))
             trace.debug(msg_3a34b, m_40.m_hmi->bthsId(), *a);
-        char *h = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
-        char *p = *(char **)(h + k);
-        if (p != 0) {
-            register char *vt __asm__("r0") = *(char **)p;
-            k += 24;
-            typedef void (*Fn)(char *, int, int, int);
-            register Fn fn __asm__("r3") = *(Fn *)(vt + k);
-            register int g __asm__("r1") = 0x588;
-            register char *h0 __asm__("r0") = h;
-            fn(p, 0, 4, *(int *)(h0 + g));
-        }
-        CBthsHmiSmsA *hm = m_40.m_hmi;
-        hm->m_busy = 0;
-        hm->m_id = -1;
+        if (m_40.m_hmi->m_access.api())
+            m_40.m_hmi->m_access.api()->respSmsSend(0, 4, m_40.m_hmi->m_request.m_userData);
+        m_40.m_hmi->endRequest();
     } else {
         int v = m_40.m_1c;
         if (v != 0) {
-            char *h = (char *)m_40.m_hmi;
-            register int k __asm__("r1") = 0x134;
-            char *p = *(char **)(h + k);
-            if (p != 0) {
-                register char *vt __asm__("r0") = *(char **)p;
-                k += 24;
-                typedef void (*Fn)(char *, int, int, int);
-                register Fn fn __asm__("r3") = *(Fn *)(vt + k);
-                register int g __asm__("r1") = 0x588;
-                register char *h0 __asm__("r0") = h;
-                fn(p, v, 1, *(int *)(h0 + g));
-            }
-            CBthsHmiSmsA *hm = m_40.m_hmi;
-            hm->m_busy = err;
-            hm->m_id = -1;
+            if (m_40.m_hmi->m_access.api())
+                m_40.m_hmi->m_access.api()->respSmsSend(v, 1, m_40.m_hmi->m_request.m_userData);
+            m_40.m_hmi->endRequest();
             m_40.m_1c = err;
         } else {
             m_40.m_20 = 1;
@@ -201,15 +157,8 @@ void CBthsSMSParkedA::onSMIndicationUpdate(const int *a)
     if (*a == 0) {
         if (trace.isEnabled(64))
             trace.debug(msg_3b48b, m_40.m_hmi->bthsId());
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
-        char *p = *(char **)(h + k);
-        if (p != 0) {
-            register char *vt __asm__("r0") = *(char **)p;
-            k -= 4;
-            typedef int (*Fn)(char *, int, int);
-            (*(Fn)*(int *)(vt + k))(p, 0, 0);
-        }
+        if (m_40.m_hmi->m_access.api())
+            m_40.m_hmi->m_access.api()->eventSmsReceived(0, 0);
     }
 }
 
@@ -219,16 +168,8 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
     if (trace.isEnabled(64))
         trace.debug(msg_44b0, m_40.m_hmi->bthsId());
     if (*a != 0) {
-        register char *h __asm__("r0") = (char *)m_40.m_hmi;
-        register int k __asm__("r1") = 0x134;
-        char *p = *(char **)(h + k);
-        if (p != 0) {
-            register char *vt __asm__("r0") = *(char **)p;
-            k += 32;
-            typedef void (*Fn)(char *, int);
-            register Fn fn __asm__("r0") = *(Fn *)(vt + k);
-            fn(p, 2);
-        }
+        if (m_40.m_hmi->m_access.api())
+            m_40.m_hmi->m_access.api()->v85(2);
     } else if (m_28->m_cc == 2) {
         FolderList44b0 lst(&m_28->m_74);
         int i = 0;
@@ -237,18 +178,10 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
         if (i < lst.m_count) {
             short &a4 = lst.at(i)->m_4;
             short &a6 = lst.at(i)->m_6;
-            register int v4 __asm__("r2") = a4;
+            int v4 = a4;
             if (a6 == v4) {
-                register char *h __asm__("r0") = (char *)m_40.m_hmi;
-                register int k __asm__("r1") = 0x134;
-                char *p = *(char **)(h + k);
-                if (p != 0) {
-                    register char *vt __asm__("r0") = *(char **)p;
-                    k += 32;
-                    typedef void (*Fn)(char *, int);
-                    register Fn fn __asm__("r0") = *(Fn *)(vt + k);
-                    fn(p, 1);
-                }
+                if (m_40.m_hmi->m_access.api())
+                    m_40.m_hmi->m_access.api()->v85(1);
             }
         }
     }

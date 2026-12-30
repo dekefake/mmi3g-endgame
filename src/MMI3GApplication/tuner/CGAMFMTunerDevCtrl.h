@@ -374,6 +374,8 @@ public:
     void updateStations() __asm__("FUN_08364dec");
     void updateLastFrequencies() __asm__("FUN_08364adc");
     void requestFrequency(const struct STunerFrequencyRequest &frequency) __asm__("FUN_083640fc");
+    void requestStation(const unsigned &station) __asm__("FUN_0836402c");
+    void requestSwitchAnnouncement(const unsigned char &announcement) __asm__("FUN_08364308");
     unsigned char getAnnouncement() const { return m_announcement; }
     const STunerFrequencies &getFrequencies() const { return m_frequencies; }
     int isProfileComplete() const { return m_profileComplete; }
@@ -596,6 +598,7 @@ public:
     void audioStateChanged(const int &audioState, const int &audioSink) __asm__("FUN_08356500");
     void deviceAnnouncementState(const int &on) __asm__("FUN_083566b0");
     void deviceSwitchStatus() __asm__("FUN_08356854");
+    void requestSwitch(const int &abort, const int &on) __asm__("FUN_08356abc");
     void reset() __asm__("FUN_08356c34");
     void start() __asm__("FUN_08356d50");
 
@@ -905,6 +908,7 @@ public:
     void wavebandFocusChanged(const int &source, const int &sink, const int &state) __asm__("FUN_0834b214");
     void audioFocusChanged(const int &source, const int &sink, const int &state) __asm__("FUN_0834b464");
     void processAudioEvent(const STunerEvent &event) __asm__("FUN_0834b518");
+    const int &getAbortSwitchPTY31() const { return m_config.m_abortAnnouncement[8]; }
 
 private:
     friend class CTunerProperties;

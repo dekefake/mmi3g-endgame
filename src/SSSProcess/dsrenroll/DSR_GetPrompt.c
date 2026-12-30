@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
+#include "../codecmgr/encodermgr.h"
 
 int StarRec_IoFileClose(void **file);
 int StarRec_IoMemClose(void **file);
@@ -9,7 +10,6 @@ int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_remove(const char *path);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int size);
 void *internStarRec_PAL_malloc(int size);
-void *internStarRec_PAL_calloc(int count, int size);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int len);
@@ -21,14 +21,7 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSVERulePatternList_SetIncompleteEncodedVEPrompt(void *list, const char *name, void **data) __asm__("FUN_08070994");
-int StarRec_EncoderMgr_Prepare(void *mgr, const char *name, void *file, void *callback,
-                               void *arg) __asm__("FUN_0809ed4c");
-int StarRec_EncoderMgr_Encode(void *mgr, const char *name, void *src) __asm__("FUN_0809ed9c");
-int StarRec_EncoderMgr_WriteHeader(void *mgr, const char *name) __asm__("FUN_0809ede4");
-int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
-int StarRec_EncoderMgr_Finish(void *mgr, const char *name) __asm__("FUN_0809ee64");
-int DsrF_GetPrompt(void *handle, int *numSamples, short **samples) __asm__("FUN_080b018c");
-void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason) __asm__("FUN_0806d184");
+void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, unsigned int reason) __asm__("FUN_0806d184");
 int DSR_GetPrompt(void *data, struct GCFStruct *msg) __asm__("FUN_0806c51c");
 
 static inline int GetBaseName(const char *name, char **base)
@@ -135,7 +128,7 @@ static inline int SSDsrEnroll_StartEncode(struct SSDsrEnroll *enroll, void *src,
 
     if (enroll->cdispatcher == 0)
         ret = 1;
-    else if (enroll->source == 0) {
+    else if (enroll->encoderMgr == 0) {
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter ssEnroll->pEncoderMgr !");
         ret = 1;
@@ -156,26 +149,26 @@ static inline int SSDsrEnroll_StartEncode(struct SSDsrEnroll *enroll, void *src,
             "DSR_GetPrompt: SSDsrEnroll_StartEncode(), invalid parameter pDestIoHandle !");
         ret = 1;
     } else {
-        if (StarRec_EncoderMgr_Prepare(enroll->source, enroll->extension, dest, SSDsrEnroll_VEPromptEncodedCb,
+        if (StarRec_EncoderMgr_Prepare(enroll->encoderMgr, enroll->extension, dest, SSDsrEnroll_VEPromptEncodedCb,
                                        enroll) != 0) {
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Prepare() failed !");
             ret = 1;
-        } else if (StarRec_EncoderMgr_WriteHeader(enroll->source, enroll->extension) != 0) {
+        } else if (StarRec_EncoderMgr_WriteHeader(enroll->encoderMgr, enroll->extension) != 0) {
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_WriteHeader() failed !");
             ret = 1;
-        } else if (StarRec_EncoderMgr_Encode(enroll->source, enroll->extension, src) != 0) {
+        } else if (StarRec_EncoderMgr_Encode(enroll->encoderMgr, enroll->extension, src) != 0) {
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Encode() failed !");
             ret = 1;
-        } else if (StarRec_EncoderMgr_Finish(enroll->source, enroll->extension) != 0) {
+        } else if (StarRec_EncoderMgr_Finish(enroll->encoderMgr, enroll->extension) != 0) {
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_GetPrompt: SSDsrEnroll_StartEncode(), StarRec_EncoderMgr_Finish() failed !");
             ret = 1;
         }
         if (ret != 0) {
-            if (StarRec_EncoderMgr_Abort(enroll->source, enroll->extension) == 0)
+            if (StarRec_EncoderMgr_Abort(enroll->encoderMgr, enroll->extension) == 0)
                 StarRec_PAL_SemaWait(enroll->sema);
         }
     }
@@ -211,7 +204,7 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->verulepatternlistCompHandle !");
         text = "DSR_ERROR";
-    } else if (enroll->source == 0) {
+    } else if (enroll->encoderMgr == 0) {
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_GetPrompt: GetPrompt(), invalid parameter ssEnroll->pEncoderMgr !");
         text = "DSR_ERROR";
@@ -310,11 +303,11 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                 if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Passed file name or internal path invalid", 0) != 1)
                     CDispatcher_SendError2Router(enroll->cdispatcher,
                         "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
-            } else if (DsrF_GetPrompt(SSDsr_GetF12(enroll->dsr), &numSamples, &samples) != 0) {
+            } else if (DsrF_GetPrompt(SSDsr_GetHandle(enroll->dsr), &numSamples, &samples) != 0) {
                 CDispatcher_SendError2Router(enroll->cdispatcher,
                     "DSR_GetPrompt: GetPrompt(), DsrF_GetPrompt() failed !");
                 text = "DSR_ERROR";
-                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
                     CDispatcher_SendError2Router(enroll->cdispatcher,
                         "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
             } else if (numSamples <= 0) {
@@ -432,7 +425,7 @@ static inline const char *GetPrompt(struct SSDsrEnroll *enroll, const char *prom
                             if (SSDsr_SetErrorMsg(enroll->dsr, "Error: Can not set VE prompt data", 0) != 1)
                                 CDispatcher_SendError2Router(enroll->cdispatcher,
                                     "DSR_GetPrompt: GetPrompt(), SSDsr_SetErrorMsg() failed");
-                            if (StarRec_EncoderMgr_Abort(enroll->source, enroll->extension) == 0)
+                            if (StarRec_EncoderMgr_Abort(enroll->encoderMgr, enroll->extension) == 0)
                                 StarRec_PAL_SemaWait(enroll->sema);
                         } else {
                             enroll->number = enroll->f40;
@@ -503,16 +496,16 @@ int DSR_GetPrompt(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: SSDsr_SetErrorMsg() failed");
-    if (msg->type == 3) {
+    if (msg->type == GCF_ABRT) {
         StarRec_PAL_MutexWait(enroll->mutex);
-        if (enroll->number >= 0 && enroll->source != 0 && enroll->extension != 0 && enroll->f64 != 0) {
+        if (enroll->number >= 0 && enroll->encoderMgr != 0 && enroll->extension != 0 && enroll->f64 != 0) {
             StarRec_PAL_MutexSignal(enroll->mutex);
             SSDsrEnroll_StorePattern(enroll, enroll->number, enroll->rulename);
         } else
             StarRec_PAL_MutexSignal(enroll->mutex);
         return 0;
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetPrompt: Invalid message type");
         return 1;
     }

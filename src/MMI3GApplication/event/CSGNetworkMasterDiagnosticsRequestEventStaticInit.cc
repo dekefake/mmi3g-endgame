@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGNetworkMasterDiagnosticsRequestEvent=0x08deec0c _GLOBAL__I_typeOfCSGNetworkMasterDiagnosticsRequestEvent=0x08deebf0 _Z41__static_initialization_and_destruction_0ii=0x08deeb58 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGNetworkMasterDiagnosticsRequestEvent=0x09d10138 typeOfCSGNetworkMasterDiagnosticsRequestEvent=0x09d10144 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGNetworkMasterDiagnosticsRequestEvent[] __asm__("s_098595c0");
+CHBEventCreator createCSGNetworkMasterDiagnosticsRequestEvent __asm__("FUN_08deeb20");
+
+CHBEventType typeOfCSGNetworkMasterDiagnosticsRequestEvent(nameOfCSGNetworkMasterDiagnosticsRequestEvent);
+CHBSerializationID idOfCSGNetworkMasterDiagnosticsRequestEvent(nameOfCSGNetworkMasterDiagnosticsRequestEvent, createCSGNetworkMasterDiagnosticsRequestEvent);

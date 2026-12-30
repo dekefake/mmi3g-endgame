@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CSPHDABTunerStubC1Ev=0x09168790 _ZTV16CSPHDABTunerStub=0x099d51cc _ZN12Attribute108C1Ev=0x0907605c _ZN12Attribute124C1Ev=0x09076a28 _ZN12Attribute160C1Ev=0x09076118 _ZN12Attribute188C1Ev=0x090766f4 _ZN12Attribute196C1Ev=0x09168164 _ZN12Attribute224C1Ev=0x091683e8 _ZN12Attribute272C1Ev=0x09168184 _ZN12Attribute312C1Ev=0x09168770 _ZN12Attribute372C1Ev=0x091681a4 _ZN12Attribute392C1Ev=0x090765d0 _ZN12Attribute444C1Ev=0x090767d8 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 extern const char s_dabTuner[] __asm__("s_099d5280");
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int version);
-    virtual void v0();
-    char m_4[104];
-};
 
 struct Attribute108 {
     Attribute108();

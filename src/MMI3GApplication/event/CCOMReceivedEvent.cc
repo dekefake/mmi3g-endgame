@@ -1,8 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN8CCOMDataC1ERKS_=0x086d86e8 _ZN8CCOMDataD1Ev=0x086d8734 _ZTV12CHBDataEventI8CCOMDataE=0x095c65bc _ZN12CHBDataEventI8CCOMDataEC2ERKS0_=0x086bdf5c _ZN12CHBDataEventI8CCOMDataED2Ev=0x086bdf2c _ZN12CHBDataEventI8CCOMDataED1Ev=0x086be37c _ZN12CHBDataEventI8CCOMDataED0Ev=0x086be3ac _ZTV17CCOMReceivedEvent=0x095c65a0 _ZN17CCOMReceivedEventC1ERK8CCOMData=0x086bdf94 _ZN17CCOMReceivedEventD1Ev=0x086be448 _ZN17CCOMReceivedEventD0Ev=0x086be468 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CCOMDataC1ERKS_=0x086d86e8 _ZN8CCOMDataD1Ev=0x086d8734 _ZTV12CHBDataEventI8CCOMDataE=0x095c65bc _ZN12CHBDataEventI8CCOMDataEC2ERKS0_=0x086bdf5c _ZN12CHBDataEventI8CCOMDataED2Ev=0x086bdf2c _ZN12CHBDataEventI8CCOMDataED1Ev=0x086be37c _ZN12CHBDataEventI8CCOMDataED0Ev=0x086be3ac _ZTV17CCOMReceivedEvent=0x095c65a0 _ZN17CCOMReceivedEventC1ERK8CCOMData=0x086bdf94 _ZN17CCOMReceivedEventD1Ev=0x086be448 _ZN17CCOMReceivedEventD0Ev=0x086be468 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CCOMData {
 public:
@@ -60,4 +62,10 @@ void CCOMReceivedEvent::deliver(CCOMReceivedEvent *event, CHBEventListener<CCOMR
 void CCOMReceivedEvent::addReceiver(CHBEventReceiver *receiver)
 {
     s_type.add(receiver);
+}
+
+CHBEvent *createCCOMReceivedEvent(const CCOMData &data) __asm__("FUN_086bdfb8");
+CHBEvent *createCCOMReceivedEvent(const CCOMData &data)
+{
+    return new CCOMReceivedEvent(data);
 }

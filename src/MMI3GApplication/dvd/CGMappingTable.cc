@@ -16,73 +16,73 @@ template <> CHBList<CGMappingEntry>::CHBList(int capacity)
 unsigned char CGMappingKey::distance(const CGMappingKey &a, const CGMappingKey &b)
 {
     unsigned char distance = 0;
+    bool isDecided = false;
     if (&a == &b)
-        goto done;
-    if (a.m_mechanicalStatus != b.m_mechanicalStatus) {
+        isDecided = true;
+    if (!isDecided && a.m_mechanicalStatus != b.m_mechanicalStatus) {
         if (a.m_mechanicalStatus & b.m_mechanicalStatus) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_discStatus != b.m_discStatus) {
+    if (!isDecided && a.m_discStatus != b.m_discStatus) {
         if (a.m_discStatus & b.m_discStatus) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_doorStatus != b.m_doorStatus) {
+    if (!isDecided && a.m_doorStatus != b.m_doorStatus) {
         if (a.m_doorStatus & b.m_doorStatus) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_slotState != b.m_slotState) {
+    if (!isDecided && a.m_slotState != b.m_slotState) {
         if (a.m_slotState & b.m_slotState) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_driveEnabled != b.m_driveEnabled) {
+    if (!isDecided && a.m_driveEnabled != b.m_driveEnabled) {
         if (a.m_driveEnabled & b.m_driveEnabled) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_pickupState != b.m_pickupState) {
+    if (!isDecided && a.m_pickupState != b.m_pickupState) {
         if (a.m_pickupState & b.m_pickupState) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_command != b.m_command) {
+    if (!isDecided && a.m_command != b.m_command) {
         if (a.m_command & b.m_command) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-    if (a.m_request != b.m_request) {
+    if (!isDecided && a.m_request != b.m_request) {
         if (a.m_request & b.m_request) {
             distance++;
         } else {
             distance = 255;
-            goto done;
+            isDecided = true;
         }
     }
-done:
     return distance;
 }
 

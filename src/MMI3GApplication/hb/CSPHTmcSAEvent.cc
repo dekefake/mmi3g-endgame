@@ -40,25 +40,50 @@ struct CSPHTmcSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void put(const TmcWindowOneResultItem &value) __asm__("FUN_0905afd8");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHTmcSAAttributes {
     char m_0[100];
@@ -138,186 +163,150 @@ void CSPHTmcSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(1350, sourceFile);
     CSPHTmcSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(windowChangeResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt64(attributes()->m_windowChangeResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt64(attributes()->m_windowChangeResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000001) {
         trace.info(phonemesForTmcMsgResponse, name(), 2000);
         event->setType(4, 2000);
-        event->putString(attributes()->m_phonemesForTmcMsgResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_phonemesForTmcMsgValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_phonemesForTmcMsgValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_phonemesForTmcMsgValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_phonemesForTmcMsgValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeString(attributes()->m_phonemesForTmcMsgResult) &&
+              event->writeString(attributes()->m_phonemesForTmcMsgValue2) &&
+              event->writeString(attributes()->m_phonemesForTmcMsgValue3) &&
+              event->writeString(attributes()->m_phonemesForTmcMsgValue4) &&
+              event->writeString(attributes()->m_phonemesForTmcMsgValue5)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(tmcWindowOneResponse, name(), 2002);
         event->setType(4, 2002);
         {
             const TmcWindowOneResultList &list = attributes()->m_tmcWindowOneResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_tmcWindowOneValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_tmcWindowOneValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_tmcWindowOneValue2) &&
+                                         event->writeInt32(attributes()->m_tmcWindowOneValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(tmcWindowTwoResponse, name(), 2003);
         event->setType(4, 2003);
         {
             const TmcWindowOneResultList &list = attributes()->m_tmcWindowOneResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_tmcWindowOneValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_tmcWindowOneValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_tmcWindowOneValue2) &&
+                                         event->writeInt32(attributes()->m_tmcWindowOneValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(tmcWindowThreeResponse, name(), 2004);
         event->setType(4, 2004);
         {
             const TmcWindowOneResultList &list = attributes()->m_tmcWindowOneResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_tmcWindowOneValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_tmcWindowOneValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_tmcWindowOneValue2) &&
+                                         event->writeInt32(attributes()->m_tmcWindowOneValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_eventsOnRouteValid;
-        event->writeInt64(attributes()->m_eventsOnRoute);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(eventsOnRouteUpdate, name(), 1, flag(valid));
+        if (event->writeInt64(attributes()->m_eventsOnRoute) && event->writeInt32(flag(valid)))
+            trace.info(eventsOnRouteUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_eventsTotalValid;
-        event->writeInt64(attributes()->m_eventsTotal);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(eventsTotalUpdate, name(), 2, flag(valid));
+        if (event->writeInt64(attributes()->m_eventsTotal) && event->writeInt32(flag(valid)))
+            trace.info(eventsTotalUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_locationTableAvailableValid;
-        event->writeBool(attributes()->m_locationTableAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(locationTableAvailableUpdate, name(), 3, flag(valid));
+        if (event->writeBool(attributes()->m_locationTableAvailable) && event->writeInt32(flag(valid)))
+            trace.info(locationTableAvailableUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_etcLanguageValid;
-        event->writeInt32(attributes()->m_etcLanguage);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(etcLanguageUpdate, name(), 4, flag(valid));
+        if (event->writeInt32(attributes()->m_etcLanguage) && event->writeInt32(flag(valid)))
+            trace.info(etcLanguageUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_tmcStateValid;
-        event->writeInt32(attributes()->m_tmcState);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(tmcStateUpdate, name(), 5, flag(valid));
+        if (event->writeInt32(attributes()->m_tmcState) && event->writeInt32(flag(valid)))
+            trace.info(tmcStateUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_isEngineeringModeValid;
-        event->writeBool(attributes()->m_isEngineeringMode);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(isEngineeringModeUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_isEngineeringMode) && event->writeInt32(flag(valid)))
+            trace.info(isEngineeringModeUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 7);
         int valid = attributes()->m_currentLanguageValid;
-        event->putString(attributes()->m_currentLanguage);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(currentLanguageUpdate, name(), 7, flag(valid));
+        if (event->writeString(attributes()->m_currentLanguage) && event->writeInt32(flag(valid)))
+            trace.info(currentLanguageUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 8);
         int valid = attributes()->m_isTmcProAvailableValid;
-        event->writeBool(attributes()->m_isTmcProAvailable);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(isTmcProAvailableUpdate, name(), 8, flag(valid));
+        if (event->writeBool(attributes()->m_isTmcProAvailable) && event->writeInt32(flag(valid)))
+            trace.info(isTmcProAvailableUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1646, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1648, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1646, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1648, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1655, sourceFile);
-done:
     if (event)
         event->destroy();
 }

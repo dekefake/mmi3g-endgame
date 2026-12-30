@@ -1,13 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 
-class CHBEventCreator;
-
-class CHBEvent {
-public:
-    void post(unsigned thread) __asm__("FUN_0807651c");
-
-    int m_0[5];
-};
+#include "CHBEvent.h"
 
 class CHBErrorNotificationEvent : public CHBEvent {
 public:

@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBTimer {
-public:
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
-
-    int m_0;
-};
+#include "CHBTimer.h"
 
 class CGAppMonSlave {
 public:
@@ -14,7 +9,7 @@ public:
 private:
     int m_0[4];
     CHBTimer m_16;
-    int m_20[6];
+    int m_32[3];
     int m_44;
     unsigned char m_48;
 };

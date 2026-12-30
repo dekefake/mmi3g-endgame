@@ -1,24 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_major;
-    short m_minor;
-    short m_patch;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_data[1];
-};
+#include "CInterfaceVersion.h"
+#include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class CGNavRouteInfoVector {
 public:
@@ -26,14 +11,6 @@ public:
 
 private:
     int m_data[15];
-};
-
-class CGNavMetaDataStream {
-public:
-    CGNavMetaDataStream &operator=(const CGNavMetaDataStream &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_data[6];
 };
 
 class CGNavMetaDataVector {
@@ -76,7 +53,7 @@ struct SSGNavRouteMemoryMessageData {
     const int &activeRoute() const { return m_activeRoute; }
     const int &key() const { return m_key; }
     const int &metaDataKey() const { return m_metaDataKey; }
-    const CGNavMetaDataStream &metaData() const { return m_metaData; }
+    const CHBMemoryStream &metaData() const { return m_metaData; }
     const int &result() const { return m_result; }
     const CGNavMetaDataVector &metaDataEntries() const { return m_metaDataEntries; }
     const CNavSegmentId &segmentId() const { return m_segmentId; }
@@ -97,7 +74,7 @@ struct SSGNavRouteMemoryMessageData {
     int m_activeRoute;
     int m_key;
     int m_metaDataKey;
-    CGNavMetaDataStream m_metaData;
+    CHBMemoryStream m_metaData;
     int m_result;
     CGNavMetaDataVector m_metaDataEntries;
     CNavSegmentId m_segmentId;
@@ -153,7 +130,7 @@ private:
     char m_pad176[80];
     int m_key;
     int m_metaDataKey;
-    CGNavMetaDataStream m_metaData;
+    CHBMemoryStream m_metaData;
     int m_result;
     CGNavMetaDataVector m_metaDataEntries;
     CNavSegmentId m_segmentId;

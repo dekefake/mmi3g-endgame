@@ -1,32 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CInterfaceVersion.h"
+#include "CHBString.h"
+#include "CHBStringList.h"
 
 class TunerValueC {
 public:
@@ -43,8 +20,8 @@ struct TunerAttributes {
     const int &v16() const { return m_16; }
     const int &v20() const { return m_20; }
     const int &v24() const { return m_24; }
-    const CHBPairList &v28() const { return m_28; }
-    const CHBPairList &v44() const { return m_44; }
+    const CHBStringList &v28() const { return m_28; }
+    const CHBStringList &v44() const { return m_44; }
     const int &v60() const { return m_60; }
     const int &v64() const { return m_64; }
     const int &v68() const { return m_68; }
@@ -60,8 +37,8 @@ struct TunerAttributes {
     int m_16;
     int m_20;
     int m_24;
-    CHBPairList m_28;
-    CHBPairList m_44;
+    CHBStringList m_28;
+    CHBStringList m_44;
     int m_60;
     int m_64;
     int m_68;
@@ -81,8 +58,8 @@ public:
     const int &v72() const { return m_56.m_16; }
     const int &v76() const { return m_56.m_20; }
     const int &v80() const { return m_56.m_24; }
-    const CHBPairList &v84() const { return m_56.m_28; }
-    const CHBPairList &v100() const { return m_56.m_44; }
+    const CHBStringList &v84() const { return m_56.m_28; }
+    const CHBStringList &v100() const { return m_56.m_44; }
     const int &v116() const { return m_56.m_60; }
     const int &v120() const { return m_56.m_64; }
     const int &v124() const { return m_56.m_68; }
@@ -111,15 +88,15 @@ private:
 
     char m_0[36];
     CInterfaceVersion m_36;
-    char m_42[58];
+    char m_44[56];
     TunerValueC m_100;
     CHBString m_108;
     CHBString m_112;
     int m_116;
     int m_120;
     int m_124;
-    CHBPairList m_128;
-    CHBPairList m_144;
+    CHBStringList m_128;
+    CHBStringList m_144;
     int m_160;
     int m_164;
     int m_168;

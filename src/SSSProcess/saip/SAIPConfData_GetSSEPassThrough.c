@@ -11,7 +11,7 @@ int SAIPConfData_GetSSEPassThrough(struct SAIPConfData *conf, int *value)
         ret = 4;
     else {
         *value = 0;
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "SSE_PassThrough", 0, 0, 2, 0,
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "SSE_PassThrough", 0, 0, 2, 0,
             value) != 0)
             ret = 6;
     }

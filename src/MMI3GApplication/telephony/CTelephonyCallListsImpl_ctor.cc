@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN26CSPHTelephonyCallListsStubC2Ev=0x09141f78 _ZTV22CCallListsDataListener=0x09930108 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN19CObjectAccessClientC2EPKc=0x08fdb13c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN14CCallListQueueC1Ei=0x08988ff8 _ZN16CCallListRequestC1Ei=0x08989028 _ZN14CCallListIndexC1Ev=0x084be93c _ZN15CCallListCursorC1Ev=0x08988890 _ZTV23CTelephonyCallListsImpl=0x096fcd40 _ZN23CTelephonyCallListsImplC1EP15CTelephonyPhone=0x08989b64 _Znwj=0x0807e738 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 extern const CHBTraceInfo traceConstructor __asm__("d_09d06ba0");
 extern const char objectAccessName[] __asm__("s_096fd548");
@@ -13,24 +15,6 @@ void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 class CTelephonyPhone;
 class CDmsFacade;
 CDmsFacade *openDmsFacade(const CHBString &name) __asm__("FUN_08f5b488");
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processTimerEvent(const void *event);
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_0[4];
-};
 
 class CCallListData {
 public:

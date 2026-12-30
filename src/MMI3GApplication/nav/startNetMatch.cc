@@ -214,85 +214,84 @@ int startNetMatch(const char *caller)
     openWay(&pos, target);
     if (seekWay(&pos, lastIndex)) {
         rgTrace(&traceError, s_seekFailed);
-        goto failed;
-    }
-    if (currentTwid(&pos) != twid) {
+    } else if (currentTwid(&pos) != twid) {
         rgTrace(&traceError, s_notMatching);
-        goto failed;
-    }
-    selectNames(names | 30);
-    if (!isFound) {
-        length = distance = remainingLength(&pos);
-        const SMatchLimits *limits = &matchLimits[level];
-        int least = limits->m_maximum;
-        least += least / 4;
-        if (length < least) {
-            nrmActive = level + 1;
-            rgTrace(&traceInfo, s_tooShort, distance, least, nrmActive);
-            goto failed;
-        }
-        rgTrace(&traceInfo, s_targetDistance, distance, matchLimits[level].m_maximum);
-        if (moveWayPos(&pos, matchLimits[level].m_maximum)) {
-            rgTrace(&traceError, s_moveFailed, matchLimits[level].m_maximum);
-            goto failed;
-        }
-    }
-    twid = currentTwid(&pos);
-next:
-    if (twid) {
-        if (!readTwidPosition(twid, &position)) {
-            remaining = twid ? 0 : -1;
-            const SSegmentPart *part = &position.m_part;
-            if ((part->m_attributes & 0x300) || (part->m_attributes & 0x1c00) == 0x1400 || isRestricted(part)) {
-                twid = nextTwid(&pos);
-                goto next;
-            }
-            selectNames(names);
-            remaining = remainingLength(&pos);
-            if (length - remaining > remaining * 4) {
+    } else {
+        selectNames(names | 30);
+        if (!isFound) {
+            length = distance = remainingLength(&pos);
+            const SMatchLimits *limits = &matchLimits[level];
+            int least = limits->m_maximum;
+            least += least / 4;
+            if (length < least) {
                 nrmActive = level + 1;
-                rgTrace(&traceInfo, s_skipTooLong, length - remaining, remaining * 4, nrmActive);
+                rgTrace(&traceInfo, s_tooShort, distance, least, nrmActive);
                 goto failed;
             }
-            readTargetDirection(&currentPoint, &heading, &beeline);
-            if (beeline <= 49999 && distance > beeline) {
-                nrmActive = level + 1;
-                rgTrace(&traceInfo, s_beeline, beeline, distance);
+            rgTrace(&traceInfo, s_targetDistance, distance, matchLimits[level].m_maximum);
+            if (moveWayPos(&pos, matchLimits[level].m_maximum)) {
+                rgTrace(&traceError, s_moveFailed, matchLimits[level].m_maximum);
                 goto failed;
             }
-            if (isEveryViaActive && countVias(currentTable()) > 0) {
-                via = 0;
-                viaIndex = -1;
-                lastOnRoute(&viaIndex, 0);
-                if (viaIndex < 0) {
-                    rgTrace(&traceInfo, s_noLastVidp);
-                    goto failed;
+        }
+        twid = currentTwid(&pos);
+    next:
+        if (twid) {
+            if (!readTwidPosition(twid, &position)) {
+                remaining = twid ? 0 : -1;
+                const SSegmentPart *part = &position.m_part;
+                if ((part->m_attributes & 0x300) || (part->m_attributes & 0x1c00) == 0x1400 || isRestricted(part)) {
+                    twid = nextTwid(&pos);
+                    goto next;
                 }
-                rgTrace(&traceInfo, s_checkVias, viaIndex);
-                for (; viaIndex < lastIndex; viaIndex++) {
-                    int id = elementId(routeList(), viaIndex);
-                    if (findVia(&via, currentTable(), id))
-                        rgTrace(&traceInfo, s_viaError, viaIndex);
-                    if (via) {
-                        rgTrace(&traceInfo, s_viaFound, viaIndex);
-                        goto failed;
+                selectNames(names);
+                remaining = remainingLength(&pos);
+                if (length - remaining > remaining * 4) {
+                    nrmActive = level + 1;
+                    rgTrace(&traceInfo, s_skipTooLong, length - remaining, remaining * 4, nrmActive);
+                } else {
+                    readTargetDirection(&currentPoint, &heading, &beeline);
+                    if (beeline <= 49999 && distance > beeline) {
+                        nrmActive = level + 1;
+                        rgTrace(&traceInfo, s_beeline, beeline, distance);
+                    } else {
+                        if (isEveryViaActive && countVias(currentTable()) > 0) {
+                            via = 0;
+                            viaIndex = -1;
+                            lastOnRoute(&viaIndex, 0);
+                            if (viaIndex < 0) {
+                                rgTrace(&traceInfo, s_noLastVidp);
+                                goto failed;
+                            }
+                            rgTrace(&traceInfo, s_checkVias, viaIndex);
+                            for (; viaIndex < lastIndex; viaIndex++) {
+                                int id = elementId(routeList(), viaIndex);
+                                if (findVia(&via, currentTable(), id))
+                                    rgTrace(&traceInfo, s_viaError, viaIndex);
+                                if (via) {
+                                    rgTrace(&traceInfo, s_viaFound, viaIndex);
+                                    goto failed;
+                                }
+                            }
+                            rgTrace(&traceInfo, s_noVias, viaIndex);
+                        }
+                        storeWayPos(&pos);
+                        twid = currentTwid(&pos);
+                        rgTrace(&traceInfo, s_stored, twid, remainingLength(&pos));
+                        nrmFlag = 1;
+                        nrmActive = level + 1;
+                        if (nrmLevel < 0 || nrmLevel > remaining)
+                            nrmLevel = remaining;
+                        return 1;
                     }
                 }
-                rgTrace(&traceInfo, s_noVias, viaIndex);
+            } else {
+                rgTrace(&traceError, s_infoFailed, twid);
             }
-            storeWayPos(&pos);
-            twid = currentTwid(&pos);
-            rgTrace(&traceInfo, s_stored, twid, remainingLength(&pos));
-            nrmFlag = 1;
-            nrmActive = level + 1;
-            if (nrmLevel < 0 || nrmLevel > remaining)
-                nrmLevel = remaining;
-            return 1;
+        } else {
+            rgTrace(&traceError, s_noTwid);
         }
-        rgTrace(&traceError, s_infoFailed, twid);
-        goto failed;
     }
-    rgTrace(&traceError, s_noTwid);
 failed:
     selectNames(names);
     initWay(target, 0);

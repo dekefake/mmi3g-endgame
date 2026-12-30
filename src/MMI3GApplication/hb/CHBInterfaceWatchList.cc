@@ -3,6 +3,7 @@
 #include "CHBList.h"
 #define CHBSTRING_IMPL
 #include "CHBString.h"
+#include "CHBMutex.h"
 
 void *operator new[](__SIZE_TYPE__ size) throw();
 void operator delete[](void *p);
@@ -31,12 +32,6 @@ struct CHBInterfaceWatch {
 
 template void CHBList<CHBInterfaceWatch>::squeeze();
 template void CHBList<CHBInterfaceWatch>::insert(int index, int n, const CHBInterfaceWatch *values);
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-};
 
 class CHBMutexLock {
 public:

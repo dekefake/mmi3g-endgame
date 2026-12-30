@@ -144,6 +144,50 @@ inline int copyOffroadWay()
     return error;
 }
 
+static inline void runScoutCalculation(CScoutRequest *request)
+{
+    wayListWriter.init(scoutHandle);
+    do {
+        scoutPath = searchScoutPath();
+        if (!scoutPath)
+            scoutFirst = 0;
+        else
+            scoutFirst = scoutPath->m_first;
+        scoutPathTime = getScoutTime();
+        if (scoutFirst || offroadWay) {
+            wayListWriter.reset();
+            int error;
+            if (scoutFirst)
+                error = copyScoutPath(scoutFirst, scoutPath->m_mode);
+            else
+                error = copyOffroadWay();
+            wayListWriter.finishPart();
+            if (error) {
+                scoutCopyError = error;
+                updateScoutError();
+                return;
+            }
+        } else {
+            wayListWriter.skipPart();
+        }
+    } while (!wayListWriter.isComplete());
+    if (!wayListWriter.write()) {
+        scoutCopyError = 51;
+        updateScoutError();
+        return;
+    }
+    navTrace(scoutTrace, s_wayReady);
+    if (request->m_receiver) {
+        CWayStream stream;
+        stream.init(scoutHandle);
+        if (request->m_receiver(&stream, request->m_context)) {
+            scoutCopyError = 61;
+            updateScoutError();
+        }
+        stream.close();
+    }
+}
+
 void calculateScout(const CScoutOptions *options, CScoutRequest *request) __asm__("FUN_08238b88");
 void calculateScout(const CScoutOptions *options, CScoutRequest *request)
 {
@@ -193,46 +237,7 @@ void calculateScout(const CScoutOptions *options, CScoutRequest *request)
         isTrafficLocked = 0;
         hasTraffic = 0;
     }
-    wayListWriter.init(scoutHandle);
-    do {
-        scoutPath = searchScoutPath();
-        if (!scoutPath)
-            scoutFirst = 0;
-        else
-            scoutFirst = scoutPath->m_first;
-        scoutPathTime = getScoutTime();
-        if (scoutFirst || offroadWay) {
-            wayListWriter.reset();
-            int error;
-            if (scoutFirst)
-                error = copyScoutPath(scoutFirst, scoutPath->m_mode);
-            else
-                error = copyOffroadWay();
-            wayListWriter.finishPart();
-            if (error) {
-                scoutCopyError = error;
-                updateScoutError();
-                goto finished;
-            }
-        } else {
-            wayListWriter.skipPart();
-        }
-    } while (!wayListWriter.isComplete());
-    if (!wayListWriter.write()) {
-        scoutCopyError = 51;
-        updateScoutError();
-        goto finished;
-    }
-    navTrace(scoutTrace, s_wayReady);
-    if (request->m_receiver) {
-        CWayStream stream;
-        stream.init(scoutHandle);
-        if (request->m_receiver(&stream, request->m_context)) {
-            scoutCopyError = 61;
-            updateScoutError();
-        }
-        stream.close();
-    }
+    runScoutCalculation(request);
 finished:
     if (isTrafficLocked)
         unlockTraffic();

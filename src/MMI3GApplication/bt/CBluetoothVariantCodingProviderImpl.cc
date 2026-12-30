@@ -74,29 +74,3 @@ void CBluetoothVariantCodingProviderImpl::onBTDeviceAddressUpdate(const CBTAddre
         }
     }
 }
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-extern const char nameVariantCodingCtor[] __asm__("s_09645db4");
-extern const char nameOnBTDeviceAddressUpdate[] __asm__("s_09645e20");
-extern const char nameRequestGetBluetoothAddress[] __asm__("s_09645e80");
-void staticInit(int initialize, int priority) __asm__("FUN_088026d8");
-
-void staticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceVariantCodingCtor, nameVariantCodingCtor);
-    if (int c = g)
-        traceInfoInit(&traceOnBTDeviceAddressUpdate, nameOnBTDeviceAddressUpdate);
-    if (int c = g)
-        traceInfoInit(&traceRequestGetBluetoothAddress, nameRequestGetBluetoothAddress);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceRequestGetBluetoothAddress);
-    if (int c = g)
-        traceInfoFini(&traceOnBTDeviceAddressUpdate);
-    if (int c = g)
-        traceInfoFini(&traceVariantCodingCtor);
-}

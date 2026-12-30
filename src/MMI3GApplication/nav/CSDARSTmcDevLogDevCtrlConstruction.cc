@@ -1,20 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV28CSDARSTmcDevLogDevCtrlObject=0x0940a148 _ZN22CSDARSTmcDevLogDevCtrlD1Ev=0x081b6c08 _ZN9CHBObjectD2Ev=0x080753b4 _ZN28CSDARSTmcDevLogDevCtrlObjectD1Ev=0x081b6830 _ZN28CSDARSTmcDevLogDevCtrlObjectD0Ev=0x081b6860 _ZdlPv=0x0807e414 _ZTV22CSDARSTmcDevLogDevCtrl=0x0940a158 _ZN20CSDARSTmcEventBrokerD1Ev=0x081b7184 _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN22CSDARSTmcDevLogDevCtrlD0Ev=0x081b6bb8 */
 
 #pragma interface
+
+#include "CHBObject.h"
 
 class CSDARSTmcDevLogDevCtrl;
 
 class CDTCPSinkLogDev {
 public:
     void removeFunctionHandler(CSDARSTmcDevLogDevCtrl *handler) __asm__("FUN_08c6f160");
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_4[4];
 };
 
 class CMostEventClient {

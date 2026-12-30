@@ -38,17 +38,14 @@ int xacGetVectorTree(SXacTreeVector *vector, int a, int b, int c)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_treeLocked, vector->m_vector, vector->m_direction);
-        goto failed;
+    } else if (!xacReadVectorTree(state, 0, 0, vector, a, b, c)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_treeChanged, vector->m_vector, vector->m_direction);
+        } else {
+            xacUnlock(g_treeLock, 1763);
+            return 0;
+        }
     }
-    if (xacReadVectorTree(state, 0, 0, vector, a, b, c))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_treeChanged, vector->m_vector, vector->m_direction);
-        goto failed;
-    }
-    xacUnlock(g_treeLock, 1763);
-    return 0;
-failed:
     xacUnlock(g_treeLock, 1768);
     return -1;
 }

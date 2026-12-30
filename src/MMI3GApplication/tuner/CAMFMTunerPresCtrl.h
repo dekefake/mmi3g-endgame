@@ -4,6 +4,7 @@
 
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 class CTimerClient;
 
@@ -655,15 +656,6 @@ struct SAdditionalStationInfoHD {
     CHBString title;
 };
 
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-    void append(const unsigned char &value) __asm__("FUN_08066ae0");
-    int count;
-    int m_4[3];
-};
-
 struct SProgramDataHD {
     void set(const CHBString &owner, const int &id, const CHBString &commentTitle, const CHBString &comment,
              const CHBString &price, const CHBString &validUntil, const CHBString &contactUrl,
@@ -936,7 +928,6 @@ public:
     virtual ~CHDTunerEngineeringClient();
     virtual void processUpdate();
 };
-
 
 enum EWaveband { WAVEBAND_UNKNOWN, WAVEBAND_FM, WAVEBAND_SW, WAVEBAND_MW, WAVEBAND_LW };
 

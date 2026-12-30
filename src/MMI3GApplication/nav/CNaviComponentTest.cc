@@ -162,6 +162,36 @@ void callSignals(int signal) __asm__("FUN_0830482c");
 const char *executeNaviCommand(const char *command) __asm__("FUN_08304944");
 void textToMultibyte(const char *text, CSecText &converted) __asm__("FUN_08304264");
 
+void CMapSignal::connect(FHandler handler, CNaviComponent *component)
+{
+    m_handler = handler;
+    m_component = component;
+}
+
+void CGuidanceStartSignal::connect(FHandler handler, CNaviComponent *component)
+{
+    m_handler = handler;
+    m_component = component;
+}
+
+void CGuidanceDataSignal::connect(FHandler handler, CNaviComponent *component)
+{
+    m_handler = handler;
+    m_component = component;
+}
+
+void CGuidanceStopSignal::connect(FHandler handler, CNaviComponent *component)
+{
+    m_handler = handler;
+    m_component = component;
+}
+
+void CAnnouncementSignal::connect(FHandler handler, CNaviComponent *component)
+{
+    m_handler = handler;
+    m_component = component;
+}
+
 void CNaviComponent::connect()
 {
     if (m_isConnected)

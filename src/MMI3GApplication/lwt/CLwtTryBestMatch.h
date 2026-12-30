@@ -41,6 +41,7 @@ public:
     int matchState(int cityColumn) __asm__("FUN_08f149b4");
     int matchCity(int cityColumn, int postalColumn, int streetColumn) __asm__("FUN_08f14ab8");
     int tryBestMatch(SLwtBestMatchRequest *request) __asm__("FUN_08f14c08");
+    void reset() __asm__("FUN_08f071bc");
 
 private:
     int check(int column)

@@ -2,13 +2,11 @@
 #include "match.h"
 
 struct SPMMsg;
-struct GCFMessage;
 int Spellm_SetParam(void *spellm, int param, void *data, int value) __asm__("FUN_080d45d0");
 int Spellm_GetParam(void *spellm, int param, unsigned *value) __asm__("FUN_080d4cfc");
-int SPMMsgGetIntParam(const char *name, struct SPMMsg *msg, int *value) __asm__("FUN_08081724");
 int SPMMatchSetVersInfoRespGCFStruct(struct SPMMatcher *matcher, int status,
-                                     struct GCFMessage *msg) __asm__("FUN_0807f49c");
-int MatcherVersionInfo(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFMessage *resp) __asm__("FUN_0807f718");
+                                     struct GCFStruct *msg) __asm__("FUN_0807f49c");
+int MatcherVersionInfo(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFStruct *resp) __asm__("FUN_0807f718");
 
 static inline int VersionInfoFill(struct SPMMatcher *matcher, int matrixNo)
 {
@@ -72,7 +70,7 @@ static inline int VersionInfoFill(struct SPMMatcher *matcher, int matrixNo)
     return ret;
 }
 
-int MatcherVersionInfo(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFMessage *resp)
+int MatcherVersionInfo(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFStruct *resp)
 {
     int ret = 1;
     int matrixNo = 0;

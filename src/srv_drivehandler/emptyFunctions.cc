@@ -74,11 +74,6 @@ void empty0804dc56()
 {
 }
 
-void empty0804ecec() __asm__("FUN_0804ecec");
-void empty0804ecec()
-{
-}
-
 void empty0804f1cc() __asm__("FUN_0804f1cc");
 void empty0804f1cc()
 {

@@ -7,7 +7,6 @@ int StarRec_PAL_fseek(void *fp, int offset, int whence);
 int StarRec_PAL_ftell(void *fp);
 int StarRec_PAL_fread(void *ptr, int size, int count, void *fp);
 int StarRec_PAL_fclose(void *fp);
-int ReadConfMatrix(const char *path, void **matrix) __asm__("FUN_08070e54");
 
 int ReadConfMatrix(const char *path, void **matrix)
 {

@@ -263,34 +263,36 @@ int CHBFunctionMethod::validateParams(CHBMessageStream *stream, CHBParameterList
     CHBMessageStream info;
     unsigned char position = 0;
     unsigned long long session = 0;
+    bool isDone = false;
     if (i >= count)
-        goto finish;
-    for (;;) {
-        CHBParameter *parameter = parameters->at(i);
-        unsigned start = stream->m_size - bytesLeft(stream);
-        if (!parameter->validateStream(stream)) {
-            unsigned end = stream->m_size - bytesLeft(stream);
-            trace.warning(msgValidateError, i);
-            position = i + 1 > 254 ? 0 : i + 1;
-            info.writeByte(position);
-            if (end > start && end <= static_cast<unsigned>(stream->m_size)) {
-                int size = end - start;
-                if (size != info.write(static_cast<const char *>(streamData(stream)) + start, size))
-                    trace.error(msgStreamWriteError);
+        isDone = true;
+    if (!isDone) {
+        for (;;) {
+            CHBParameter *parameter = parameters->at(i);
+            unsigned start = stream->m_size - bytesLeft(stream);
+            if (!parameter->validateStream(stream)) {
+                unsigned end = stream->m_size - bytesLeft(stream);
+                trace.warning(msgValidateError, i);
+                position = i + 1 > 254 ? 0 : i + 1;
+                info.writeByte(position);
+                if (end > start && end <= static_cast<unsigned>(stream->m_size)) {
+                    int size = end - start;
+                    if (size != info.write(static_cast<const char *>(streamData(stream)) + start, size))
+                        trace.error(msgStreamWriteError);
+                }
+                valid = 0;
+                if (sessionOwning(parameters, &session)) {
+                    setSessionErrorCode(session, ERROR_WRONG_PARAMETER);
+                    setSessionErrorInfo(session, info);
+                    sendSessionError(session);
+                } else {
+                    sendError(ERROR_WRONG_PARAMETER, info, receiver);
+                }
             }
-            valid = 0;
-            if (sessionOwning(parameters, &session)) {
-                setSessionErrorCode(session, ERROR_WRONG_PARAMETER);
-                setSessionErrorInfo(session, info);
-                sendSessionError(session);
-            } else {
-                sendError(ERROR_WRONG_PARAMETER, info, receiver);
-            }
+            if (++i >= count || !valid)
+                break;
         }
-        if (++i >= count || !valid)
-            break;
     }
-finish:
     if (valid && !isCompletelyRead(stream)) {
         valid = 0;
         if (sessionOwning(parameters, &session)) {
@@ -907,4 +909,9 @@ int CHBFunctionMethod::vf0c(CHBLogFuncMessage *message, int receiver)
         break;
     }
     return result;
+}
+
+int CHBFunctionMethod::sendResult()
+{
+    return 0;
 }

@@ -1,7 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 #include "CHBString.h"
+#include "CHBParaTag.h"
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CAmpParameter {
 public:
@@ -14,7 +15,7 @@ public:
 
 class CAmpStreamProperty {
 public:
-    const CMostPayload &value() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &value() const __asm__("FUN_0809baa4");
 
     int m_0;
 };
@@ -29,7 +30,7 @@ public:
 
 class CBluetoothClassOfDeviceProperty {
 public:
-    const CMostPayload &deviceClass() __asm__("FUN_08feb524");
+    const CHBMemoryStream &deviceClass() __asm__("FUN_08feb524");
 
     int m_0[95];
     CAmpStreamProperty m_deviceClass;
@@ -37,27 +38,19 @@ public:
 
 class CBluetoothConnectDeviceProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fec548");
+    const CHBMemoryStream &address() __asm__("FUN_08fec548");
 
     int m_0[101];
     CAmpStreamProperty m_address;
 };
 
-class CHBParaTag {
-public:
-    unsigned short currentValue() __asm__("FUN_0809d2a8");
-
-    int m_0;
-};
-
 class CBluetoothConnectPhoneConnectorProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fef808");
+    const CHBMemoryStream &address() __asm__("FUN_08fef808");
     unsigned short instance() __asm__("FUN_08fef824");
 
     int m_0[95];
     CHBParaTag m_instance;
-    int m_384[5];
     CAmpStreamProperty m_address;
 };
 
@@ -65,8 +58,8 @@ class CBluetoothConnectServiceProperty {
 public:
     unsigned char profile() __asm__("FUN_08febfa8");
     unsigned char instance() __asm__("FUN_08febfc4");
-    const CMostPayload &address() __asm__("FUN_08febfe0");
-    const CMostPayload &service() __asm__("FUN_08febffc");
+    const CHBMemoryStream &address() __asm__("FUN_08febfe0");
+    const CHBMemoryStream &service() __asm__("FUN_08febffc");
 
     int m_0[89];
     CAmpStreamProperty m_service;
@@ -88,7 +81,7 @@ public:
 
 class CBluetoothDisconnectDeviceProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fec7f8");
+    const CHBMemoryStream &address() __asm__("FUN_08fec7f8");
 
     int m_0[101];
     CAmpStreamProperty m_address;
@@ -173,7 +166,7 @@ public:
 
 class CBluetoothRemoveAuthenticationProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08feaf24");
+    const CHBMemoryStream &address() __asm__("FUN_08feaf24");
 
     int m_0[101];
     CAmpStreamProperty m_address;
@@ -189,7 +182,7 @@ public:
 
 class CBluetoothServiceListGetProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fef158");
+    const CHBMemoryStream &address() __asm__("FUN_08fef158");
 
     int m_0[106];
     CAmpStreamProperty m_address;
@@ -198,12 +191,12 @@ public:
 class CBluetoothServiceResponseProperty {
 public:
     unsigned short instance() __asm__("FUN_08fecea0");
-    const CMostPayload &address() __asm__("FUN_08fecebc");
+    const CHBMemoryStream &address() __asm__("FUN_08fecebc");
     int accepted() __asm__("FUN_08feced8");
 
     int m_0[89];
     CHBParaTag m_instance;
-    int m_360[17];
+    int m_360[12];
     CAmpStreamProperty m_address;
     int m_432[16];
     CHBParaBitField m_accepted;
@@ -211,7 +204,7 @@ public:
 
 class CBluetoothSetDefaultDeviceProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fee750");
+    const CHBMemoryStream &address() __asm__("FUN_08fee750");
     unsigned short instance() __asm__("FUN_08fee76c");
 
     int m_0[101];
@@ -222,7 +215,7 @@ public:
 
 class CBluetoothSetDeviceNameProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08fee1a8");
+    const CHBMemoryStream &address() __asm__("FUN_08fee1a8");
     const CHBString &name() __asm__("FUN_08fee1c4");
 
     int m_0[101];
@@ -233,7 +226,7 @@ public:
 
 class CBluetoothSetDeviceTrustProperty {
 public:
-    const CMostPayload &address() __asm__("FUN_08feed0c");
+    const CHBMemoryStream &address() __asm__("FUN_08feed0c");
     int trusted() __asm__("FUN_08feed28");
 
     int m_0[101];
@@ -253,7 +246,7 @@ public:
 class CBluetoothSetPasskeyProperty {
 public:
     const CHBString &passkey() __asm__("FUN_08feb2bc");
-    const CMostPayload &address() __asm__("FUN_08feb2d8");
+    const CHBMemoryStream &address() __asm__("FUN_08feb2d8");
     int accepted() __asm__("FUN_08feb2f4");
     int stored() __asm__("FUN_08feb310");
 
@@ -285,7 +278,7 @@ unsigned char CBluetoothInquiryProperty::maxResponses()
     return m_maxResponses.rawByteValue();
 }
 
-const CMostPayload &CBluetoothRemoveAuthenticationProperty::address()
+const CHBMemoryStream &CBluetoothRemoveAuthenticationProperty::address()
 {
     return m_address.value();
 }
@@ -295,7 +288,7 @@ const CHBString &CBluetoothSetPasskeyProperty::passkey()
     return m_passkey.text();
 }
 
-const CMostPayload &CBluetoothSetPasskeyProperty::address()
+const CHBMemoryStream &CBluetoothSetPasskeyProperty::address()
 {
     return m_address.value();
 }
@@ -310,7 +303,7 @@ int CBluetoothSetPasskeyProperty::stored()
     return m_stored.intValue();
 }
 
-const CMostPayload &CBluetoothClassOfDeviceProperty::deviceClass()
+const CHBMemoryStream &CBluetoothClassOfDeviceProperty::deviceClass()
 {
     return m_deviceClass.value();
 }
@@ -335,12 +328,12 @@ unsigned char CBluetoothConnectServiceProperty::instance()
     return m_instance.rawByteValue();
 }
 
-const CMostPayload &CBluetoothConnectServiceProperty::address()
+const CHBMemoryStream &CBluetoothConnectServiceProperty::address()
 {
     return m_address.value();
 }
 
-const CMostPayload &CBluetoothConnectServiceProperty::service()
+const CHBMemoryStream &CBluetoothConnectServiceProperty::service()
 {
     return m_service.value();
 }
@@ -355,12 +348,12 @@ unsigned char CBluetoothDisconnectServiceProperty::instance()
     return m_instance.rawByteValue();
 }
 
-const CMostPayload &CBluetoothConnectDeviceProperty::address()
+const CHBMemoryStream &CBluetoothConnectDeviceProperty::address()
 {
     return m_address.value();
 }
 
-const CMostPayload &CBluetoothDisconnectDeviceProperty::address()
+const CHBMemoryStream &CBluetoothDisconnectDeviceProperty::address()
 {
     return m_address.value();
 }
@@ -370,7 +363,7 @@ unsigned short CBluetoothServiceResponseProperty::instance()
     return m_instance.currentValue();
 }
 
-const CMostPayload &CBluetoothServiceResponseProperty::address()
+const CHBMemoryStream &CBluetoothServiceResponseProperty::address()
 {
     return m_address.value();
 }
@@ -435,7 +428,7 @@ unsigned char CBluetoothConnectionRoleProperty::power()
     return m_power.rawByteValue();
 }
 
-const CMostPayload &CBluetoothSetDeviceNameProperty::address()
+const CHBMemoryStream &CBluetoothSetDeviceNameProperty::address()
 {
     return m_address.value();
 }
@@ -445,7 +438,7 @@ const CHBString &CBluetoothSetDeviceNameProperty::name()
     return m_name.text();
 }
 
-const CMostPayload &CBluetoothSetDefaultDeviceProperty::address()
+const CHBMemoryStream &CBluetoothSetDefaultDeviceProperty::address()
 {
     return m_address.value();
 }
@@ -460,7 +453,7 @@ unsigned short CBluetoothKickDefaultDeviceProperty::instance()
     return m_instance.currentValue();
 }
 
-const CMostPayload &CBluetoothSetDeviceTrustProperty::address()
+const CHBMemoryStream &CBluetoothSetDeviceTrustProperty::address()
 {
     return m_address.value();
 }
@@ -475,12 +468,12 @@ unsigned char CBluetoothInquiryModeProperty::autoConnect()
     return m_autoConnect.rawByteValue();
 }
 
-const CMostPayload &CBluetoothServiceListGetProperty::address()
+const CHBMemoryStream &CBluetoothServiceListGetProperty::address()
 {
     return m_address.value();
 }
 
-const CMostPayload &CBluetoothConnectPhoneConnectorProperty::address()
+const CHBMemoryStream &CBluetoothConnectPhoneConnectorProperty::address()
 {
     return m_address.value();
 }

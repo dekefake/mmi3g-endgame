@@ -142,7 +142,7 @@ int freeUnusedChunks(int isSingle)
             freeXacRecord(&xacChunks[chunk].m_records[XAC_POI]);
             unlockNdl(freePoiLock, 499);
         }
-        if (__builtin_expect(isSingle && size > 0, 0))
+        if ((isSingle && size > 0) != 0)
             break;
     }
     return size;
@@ -230,7 +230,7 @@ int freeForCorridor(int level, int distance)
     for (short chunk = 0; chunk < xacHeader->m_chunkCount; chunk++) {
         if (findStreet(chunk, 1)) {
             int current = getCorridorDistance(corridorRoute, chunk);
-            if (__builtin_expect(current >= distance && current <= MAX_DISTANCE, 0))
+            if ((current >= distance && current <= MAX_DISTANCE) != 0)
                 size += reduceChunk(chunk, level);
         }
     }
@@ -462,13 +462,13 @@ int freeOffRoute(int level)
         lockNdl(offRouteLock);
         for (short chunk = 0; chunk < xacHeader->m_chunkCount; chunk++) {
             int distance = getCorridorDistance(corridorRoute, chunk);
-            if (__builtin_expect(distance >= limit && distance <= 32100, 0)) {
+            if ((distance >= limit && distance <= 32100) != 0) {
                 size += releaseChunkCorridor(chunk);
                 if (isAnyPartLoaded(chunk)) {
                     size += getLoadedSize(chunk, 1, ALL_PARTS);
                     unloadChunk(chunk, 1, ALL_PARTS);
                 }
-            } else if (__builtin_expect(distance > 32000 && distance < limit, 0)) {
+            } else if ((distance > 32000 && distance < limit) != 0) {
                 if (findStreet(chunk, 1))
                     size += reduceChunk(chunk, reduction);
             }

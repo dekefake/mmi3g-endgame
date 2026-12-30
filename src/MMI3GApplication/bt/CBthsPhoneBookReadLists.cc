@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN11CHBDateTimeC1Ev=0x08c7c4a8 _ZN11CHBDateTimeD1Ev=0x08c7c572 _ZN7SItem28C1Ev=0x08837b9c _ZN7SItem28D1Ev=0x08839334 _ZN8CHBDateXC1Ethh=0x08c7c680 _ZN8CHBTimeXC1Ehhhj=0x08c7c69a _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c __udivdi3_i4=0x0804c428 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CBthsHmiCtrlClass.h"
 
 extern const CHBTraceInfo tr_09cfd598 __asm__("d_09cfd598");
 extern const CHBTraceInfo tr_09cfd5a4 __asm__("d_09cfd5a4");
@@ -96,59 +97,31 @@ struct SM20 {
     int m_160;
 };
 
-struct SCb115 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
-    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
-    virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
-    virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91();
-    virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95();
-    virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
-    virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107();
-    virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
-    virtual void v112(); virtual void v113(); virtual void v114();
-    virtual void v115(int, int, SItem28 *, int, int, int);
-};
-
-struct SM300 {
-    char pad[0x134];
-    SCb115 *m_134;
-};
-
 struct CBthsPB {
     char pad0[0x14];
     SM20 *m_14;
-    char pad1[0x300 - 0x18];
-    SM300 *m_300;
+    char pad1[0xc8 - 0x18];
+    int m_c8;
+    char pad2[0xd4 - 0xcc];
+    int m_d4;
+    char pad3[0xe0 - 0xd8];
+    int m_e0;
+    char pad4[0xec - 0xe4];
+    int m_ec;
+    char pad5[0xf8 - 0xf0];
+    int m_f8;
+    char pad6[0x104 - 0xfc];
+    int m_104;
+    char pad7[0x300 - 0x108];
+    CBthsHmiCtrl *m_300;
 };
-
-extern "C" int F08825314(SM300 *) __asm__("FUN_08825314");
 
 static inline int bothPos(int a, int b) { return a > 0 && b > 0; }
 
 extern "C" int FUN_0883a44c(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd5a4);
     if (trace.isEnabled(64))
-        trace.debug(str_09664194, F08825314(self->m_300));
+        trace.debug(str_09664194, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -184,14 +157,8 @@ extern "C" int FUN_0883a44c(CBthsPB *self, int start, int end) {
                 arr[idx].m_18.format(str_0966415c, (int)(dt.getMicroseconds() / 1000000ULL));
                 ++idx;
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 84;
-                p->v115(2, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(2, self->m_e0, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;
@@ -203,7 +170,7 @@ extern "C" int FUN_0883a44c(CBthsPB *self, int start, int end) {
 extern "C" int FUN_0883aa98(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd5bc);
     if (trace.isEnabled(64))
-        trace.debug(str_096641d4, F08825314(self->m_300));
+        trace.debug(str_096641d4, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -239,14 +206,8 @@ extern "C" int FUN_0883aa98(CBthsPB *self, int start, int end) {
                 arr[idx].m_18.format(str_0966415c, (int)(dt.getMicroseconds() / 1000000ULL));
                 ++idx;
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 60;
-                p->v115(1, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(1, self->m_f8, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;
@@ -258,7 +219,7 @@ extern "C" int FUN_0883aa98(CBthsPB *self, int start, int end) {
 extern "C" int FUN_0883a0ac(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd598);
     if (trace.isEnabled(64))
-        trace.debug(str_0966413c, F08825314(self->m_300));
+        trace.debug(str_0966413c, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -303,19 +264,13 @@ extern "C" int FUN_0883a0ac(CBthsPB *self, int start, int end) {
                     arr[idx].m_18.format(str_0966415c, (int)(dt.getMicroseconds() / 1000000ULL));
                 } else {
                     if (trace.isEnabled(64))
-                        trace.debug(str_09664160, F08825314(self->m_300));
+                        trace.debug(str_09664160, self->m_300->bthsId());
                     arr[idx].m_18 = g_empty_09a6b4c0;
                 }
                 ++idx;
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 72;
-                p->v115(9, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(9, self->m_ec, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;
@@ -327,7 +282,7 @@ extern "C" int FUN_0883a0ac(CBthsPB *self, int start, int end) {
 extern "C" int FUN_0883a6f8(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd5b0);
     if (trace.isEnabled(64))
-        trace.debug(str_096641b4, F08825314(self->m_300));
+        trace.debug(str_096641b4, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -372,19 +327,13 @@ extern "C" int FUN_0883a6f8(CBthsPB *self, int start, int end) {
                     arr[idx].m_18.format(str_0966415c, (int)(dt.getMicroseconds() / 1000000ULL));
                 } else {
                     if (trace.isEnabled(64))
-                        trace.debug(str_09664160, F08825314(self->m_300));
+                        trace.debug(str_09664160, self->m_300->bthsId());
                     arr[idx].m_18 = g_empty_09a6b4c0;
                 }
                 ++idx;
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 48;
-                p->v115(10, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(10, self->m_104, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;
@@ -396,7 +345,7 @@ extern "C" int FUN_0883a6f8(CBthsPB *self, int start, int end) {
 extern "C" int FUN_0883ad44(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd5c8);
     if (trace.isEnabled(64))
-        trace.debug(str_096641f4, F08825314(self->m_300));
+        trace.debug(str_096641f4, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -441,19 +390,13 @@ extern "C" int FUN_0883ad44(CBthsPB *self, int start, int end) {
                     arr[idx].m_18.format(str_0966415c, (int)(dt.getMicroseconds() / 1000000ULL));
                 } else {
                     if (trace.isEnabled(64))
-                        trace.debug(str_09664160, F08825314(self->m_300));
+                        trace.debug(str_09664160, self->m_300->bthsId());
                     arr[idx].m_18 = g_empty_09a6b4c0;
                 }
                 ++idx;
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 96;
-                p->v115(8, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(8, self->m_d4, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;
@@ -465,7 +408,7 @@ extern "C" int FUN_0883ad44(CBthsPB *self, int start, int end) {
 extern "C" int FUN_0883b0e4(CBthsPB *self, int start, int end) {
     CHBTrace trace(&tr_09cfd5d4);
     if (trace.isEnabled(64))
-        trace.debug(str_09664214, F08825314(self->m_300));
+        trace.debug(str_09664214, self->m_300->bthsId());
     int ret = 1;
     CHBDateTime dt;
     int count;
@@ -506,17 +449,11 @@ extern "C" int FUN_0883b0e4(CBthsPB *self, int start, int end) {
                     unsigned char d2 = list->at(i)->m_13;
                     unsigned char h2 = list->at(i)->m_14;
                     unsigned char mi2 = list->at(i)->m_15;
-                    trace.debug(str_09664234, F08825314(self->m_300), y2, mo2, d2, h2, mi2);
+                    trace.debug(str_09664234, self->m_300->bthsId(), y2, mo2, d2, h2, mi2);
                 }
             }
-            register char *h __asm__("r3") = (char *)self->m_300;
-            register int k __asm__("r1") = 0x134;
-            register char *h0 __asm__("r0") = h;
-            SCb115 *p = *(SCb115 **)(h0 + k);
-            if (p) {
-                k -= 108;
-                p->v115(0, *(int *)((char *)self + k), arr, count, 1, 0);
-            }
+            if (self->m_300->m_access.api())
+                self->m_300->m_access.api()->respPbkReadEntry(0, self->m_c8, arr, count, 1, 0);
             delete[] arr;
         } else {
             ret = 0;

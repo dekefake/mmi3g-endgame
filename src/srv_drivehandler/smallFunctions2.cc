@@ -284,11 +284,6 @@ void f0805b0a4(int *p)
 }
 
 char d08080738[4] __asm__("d_08080738");
-void *f0805b254(void *p, void *q) __asm__("FUN_0805b254");
-void *f0805b254(void *p, void *q)
-{
-    return q == d08080738 ? p : 0;
-}
 
 struct M0805d0e8 {
     ~M0805d0e8();

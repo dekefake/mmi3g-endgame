@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavLocationInputProxy=0x0940f250 _ZN25CSNCNavLocationInputProxyC1Eii=0x081d86d4 _ZN16CNavValue81d7c70C1Ev=0x081d7c70 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3b37cC1Ei=0x08e3b37c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN16CNavValue8e3a194C1Ev=0x08e3a194 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV25CSNCNavLocationInputProxy=0x0940f250 _ZN25CSNCNavLocationInputProxyC1EPKcRK10CHBChannel=0x081d86d4 _ZN16CNavValue81d7c70C1Ev=0x081d7c70 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3b37cC1Ei=0x08e3b37c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN16CNavValue8e3a194C1Ev=0x08e3a194 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 #pragma interface
-
-class CHBProxy {
-public:
-    CHBProxy(int client, int server, int interface, int *requestMap, int *attributeStates, int *requestStates);
-    virtual ~CHBProxy();
-
-private:
-    char m_4[96];
-};
 
 class CNavValue81d7c70 {
 public:
@@ -45,22 +39,6 @@ private:
     int m_0[14];
 };
 
-class CHBStringList {
-public:
-    CHBStringList();
-
-private:
-    int m_0[4];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-
-private:
-    int m_0[4];
-};
-
 class CNavValue8e3a194 {
 public:
     CNavValue8e3a194();
@@ -69,11 +47,11 @@ private:
     int m_0[26];
 };
 
-int *requestMap() __asm__("FUN_081d83f4");
+const CHBProxyInfo *requestMap() __asm__("FUN_081d83f4");
 
-class CSNCNavLocationInputProxy : public CHBProxy {
+class CSNCNavLocationInputProxy : public CHBProxyBase {
 public:
-    CSNCNavLocationInputProxy(int client, int server);
+    CSNCNavLocationInputProxy(const char *key, const CHBChannel &channel);
     virtual void onMessage();
 
 private:
@@ -105,7 +83,13 @@ private:
     CHBStringList m_708;
 };
 
-CSNCNavLocationInputProxy::CSNCNavLocationInputProxy(int client, int server)
-    : CHBProxy(client, server, 29, requestMap(), m_attributeStates, m_requestStates)
+CSNCNavLocationInputProxy::CSNCNavLocationInputProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 29, requestMap(), m_attributeStates, m_requestStates)
 {
+}
+
+CSNCNavLocationInputProxy *createCSNCNavLocationInputProxy(const char *key, const CHBChannel &channel) __asm__("FUN_081d87f4");
+CSNCNavLocationInputProxy *createCSNCNavLocationInputProxy(const char *key, const CHBChannel &channel)
+{
+    return new CSNCNavLocationInputProxy(key, channel);
 }

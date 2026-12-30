@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DsrF_AbortTraining(int handle) __asm__("FUN_080b1554");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
-int DSR_AbortTraining(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ed0d0");
+int DSR_AbortTraining(struct SSDsr *dsr, struct GCFStruct *msg) __asm__("FUN_080ed0d0");
 
 static inline int SSDsr_AbortTraining(struct SSDsr *dsr)
 {
@@ -40,10 +37,10 @@ static inline int SSDsr_AbortTraining(struct SSDsr *dsr)
     return ret;
 }
 
-int DSR_AbortTraining(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_AbortTraining(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     int ret = 0;
     int err;
 
@@ -59,7 +56,7 @@ int DSR_AbortTraining(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_AbortTraining: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_AbortTraining: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {

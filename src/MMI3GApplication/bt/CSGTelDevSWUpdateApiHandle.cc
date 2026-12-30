@@ -1,27 +1,28 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CArg_084bc3c8C1Ev=0x084bc3c8 _ZN13CArg_084bc3c8D1Ev=0x084bc3f0 _ZN13CArg_084bc578C1Ev=0x084bc578 _ZN13CArg_084bc578D1Ev=0x084bc5a0 */
-#include "CHBTrace.h"
-#include "CHBString.h"
-#include "CTelDevApi.h"
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN24CSGTelDevSWUpdateSuccessC1Ev=0x084bc578 _ZN24CSGTelDevSWUpdateSuccessD1Ev=0x084bc5a0 _ZN23CSGTelDevSWUpdateResultC1Ev=0x084bc3c8 _ZN23CSGTelDevSWUpdateResultD1Ev=0x084bc3f0 */
+#pragma interface
 
-class CArg_084bc3c8 {
+#include "CHBTrace.h"
+#include "CGcfMessage.h"
+
+class CSGTelDevSWUpdateSuccess : public CGcfEnum {
 public:
-    CArg_084bc3c8();
-    ~CArg_084bc3c8();
-    int value() __asm__("FUN_084bc410");
+    CSGTelDevSWUpdateSuccess();
+    virtual ~CSGTelDevSWUpdateSuccess();
+    int value() const __asm__("FUN_084bc5c0");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
-class CArg_084bc578 {
+class CSGTelDevSWUpdateResult : public CGcfEnum {
 public:
-    CArg_084bc578();
-    ~CArg_084bc578();
-    int value() __asm__("FUN_084bc5c0");
+    CSGTelDevSWUpdateResult();
+    virtual ~CSGTelDevSWUpdateResult();
+    int value() const __asm__("FUN_084bc410");
 
 private:
-    char m_0[12];
+    int m_4[2];
 };
 
 class CSGTelDevSWUpdateApi {
@@ -33,28 +34,27 @@ public:
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void Resp_FinishUpdate(const int &, const int &, int, int);
-    void HandleResp_FinishUpdate(CBSSArgs *msg, int gcf, int x) __asm__("FUN_084bc5d0");
+    virtual void Resp_FinishUpdate(const int &success, const int &result, int status, int cookie);
+    void HandleResp_FinishUpdate(CGcfMessage *message, int status, int cookie) __asm__("FUN_084bc5d0");
 };
 
-extern const CHBTraceInfo trace_FinishUpdate __asm__("d_09cde250");
-extern const char msg_FinishUpdate[] __asm__("s_0953773c");
-extern const char name_09537780[] __asm__("s_09537780");
-extern const char name_095376f4[] __asm__("s_095376f4");
+extern const CHBTraceInfo traceRespFinishUpdate __asm__("d_09cde250");
+extern const char textRespFinishUpdate[] __asm__("s_0953773c");
+extern const char nameSuccess[] __asm__("s_09537780");
+extern const char nameResult[] __asm__("s_095376f4");
 
-void CSGTelDevSWUpdateApi::HandleResp_FinishUpdate(CBSSArgs *msg, int gcf, int x)
+void CSGTelDevSWUpdateApi::HandleResp_FinishUpdate(CGcfMessage *message, int status, int cookie)
 {
-    CHBTrace trace(&trace_FinishUpdate);
-    trace.info(msg_FinishUpdate, gcf);
-    CArg_084bc578 a0;
-    CArg_084bc3c8 a1;
-    if (gcf == 0) {
-        int ok0 = 0;
-        if (msg->getArg(name_09537780, &a0))
-            ok0 = 1;
-        int good0 = ok0 != 0;
-        if (!good0 || !msg->getArg(name_095376f4, &a1))
-            gcf = 1;
+    CHBTrace trace(&traceRespFinishUpdate);
+    trace.info(textRespFinishUpdate, status);
+    CSGTelDevSWUpdateSuccess success;
+    CSGTelDevSWUpdateResult result;
+    if (status == 0) {
+        bool ok = true;
+        ok = ok && message->getEnum(nameSuccess, &success);
+        ok = ok && message->getEnum(nameResult, &result);
+        if (!ok)
+            status = 1;
     }
-    Resp_FinishUpdate(a0.value(), a1.value(), gcf, x);
+    Resp_FinishUpdate(success.value(), result.value(), status, cookie);
 }

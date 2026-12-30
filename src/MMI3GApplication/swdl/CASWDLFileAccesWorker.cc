@@ -184,9 +184,7 @@ int CASWDLFileAccesWorker::read()
     } else {
         int size = fileSize(*m_file);
         if (trace.isEnabled(64)) {
-            do {
-                trace.debug(s_opened, m_name.c_str(), size, *m_file);
-            } while (0);
+            trace.debug(s_opened, m_name.c_str(), size, *m_file);
         }
         data.m_state = 6;
         data.m_position = size;

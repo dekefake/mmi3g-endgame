@@ -7,6 +7,8 @@
 #include "CBluetoothFblock.h"
 #include "CTemicBTConnectionList.h"
 #include "CtemicbluetoothDeviceInfo.h"
+#include "CHBMutex.h"
+#include "CHBStringList.h"
 
 typedef struct _iobuf FILE;
 
@@ -91,20 +93,6 @@ public:
 private:
     int m_count;
     char m_4[16];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
-    CHBStringList(int capacity);
-    ~CHBStringList();
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-    const CHBString &operator[](int i) const __asm__("FUN_080643b4");
-    int count() const { return m_count; }
-
-private:
-    int m_count;
-    int m_4[3];
 };
 
 struct CHBSyncEvent {
@@ -240,17 +228,6 @@ public:
 
 private:
     char m_4[12];
-};
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int a, int b);
-    ~CHBMutexPair();
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-private:
-    int m_0[2];
 };
 
 class CtemicbluetoothmostdeviceCtrl : public CMostSubSystem,

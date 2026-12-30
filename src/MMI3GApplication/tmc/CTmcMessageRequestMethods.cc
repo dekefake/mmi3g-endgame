@@ -5,8 +5,11 @@ class CTmcStorageIdUpdate;
 class CTmcMessageRequest {
 public:
     int details() const __asm__("FUN_080f813a");
+    unsigned count() const __asm__("FUN_080f810a");
 
-    int m_0[4];
+    int m_0;
+    unsigned m_count;
+    int m_pad8[2];
     int m_details;
 };
 
@@ -24,4 +27,9 @@ int CTmcMessageRequest::details() const
 void CTmcStorageIdUpdates::append(const CTmcStorageIdUpdate &update)
 {
     doAppend(update);
+}
+
+unsigned CTmcMessageRequest::count() const
+{
+    return m_count;
 }

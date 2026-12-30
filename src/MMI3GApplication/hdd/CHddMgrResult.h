@@ -18,10 +18,10 @@ private:
     int m_stream[4];
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    CMostPayload();
-    ~CMostPayload();
+    CHBMemoryStream();
+    ~CHBMemoryStream();
     CHBByteStream &stream() { return m_stream; }
 
 private:
@@ -37,7 +37,7 @@ public:
     int m_command;
     int m_error;
     int m_data;
-    CMostPayload m_payload;
+    CHBMemoryStream m_payload;
     CHddMgrRequester m_requester;
 };
 

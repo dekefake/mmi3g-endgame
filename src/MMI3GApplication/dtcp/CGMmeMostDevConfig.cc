@@ -16,3 +16,13 @@ CGMmeMostDevConfig::CGMmeMostDevConfig()
 CGMmeMostDevConfig::~CGMmeMostDevConfig()
 {
 }
+
+const CSpeechSourceMap &CGMmeMostDevConfig::resourceInfoMap() const
+{
+    return m_resourceInfoMap;
+}
+
+int CGMmeMostDevConfig::dtcpRequired() const
+{
+    return m_dtcpRequired;
+}

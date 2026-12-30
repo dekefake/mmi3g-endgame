@@ -3,12 +3,10 @@
 
 void StarRec_PAL_msleep(unsigned int ms);
 int StarRec_IoRead(void *io, void *p, unsigned int n, unsigned int *got);
-int StarRec_DecoderMgr_SetOutput(void *mgr, const char *decoder, void *io) __asm__("FUN_0809e8d8");
-int StarRec_DecoderMgr_Stop(void *mgr, const char *decoder) __asm__("FUN_0809e920");
 
-void playerDecoderCb(void *arg, void *io, int event) __asm__("FUN_08062438");
+void playerDecoderCb(void *arg, void *io, unsigned int event) __asm__("FUN_08062438");
 
-void playerDecoderCb(void *arg, void *io, int event)
+void playerDecoderCb(void *arg, void *io, unsigned int event)
 {
     struct PlayDec *dec = 0;
     unsigned int pos = 0;
@@ -21,7 +19,7 @@ void playerDecoderCb(void *arg, void *io, int event)
     dec = arg;
     if (dec->decoderMgr == 0)
         return;
-    if (dec->f4 == 0 || dec->aoWindowSema == 0 || dec->fragmentSema == 0)
+    if (dec->decoder == 0 || dec->aoWindowSema == 0 || dec->fragmentSema == 0)
         return;
     switch (event) {
     case 1:
@@ -33,7 +31,7 @@ void playerDecoderCb(void *arg, void *io, int event)
                 if (playerSendAmxBuffer2Play(&io, dec) == 0) {
                     StarRec_PAL_msleep(0);
                     if (playerGetAmxBuffer2Play(&io, dec, 0) == 0) {
-                        if (StarRec_DecoderMgr_SetOutput(dec->decoderMgr, dec->f4, io) != 0) {
+                        if (StarRec_DecoderMgr_SetDest(dec->decoderMgr, dec->decoder, io) != 0) {
                             StarRec_PAL_SemaWait(dec->aoWindowSema);
                             playerReleaseAmxBuffer(&io, dec);
                         }
@@ -72,7 +70,7 @@ void playerDecoderCb(void *arg, void *io, int event)
         break;
     case 5:
         dec->f44 = 1;
-        StarRec_DecoderMgr_Stop(dec->decoderMgr, dec->f4);
+        StarRec_DecoderMgr_Abort(dec->decoderMgr, dec->decoder);
         break;
     case 6:
         if (dec->inst != 0 && ((struct PromptInst *)dec->inst)->cdispatcher != 0) {

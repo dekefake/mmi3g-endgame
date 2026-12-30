@@ -22,6 +22,7 @@ inline int isIllegal(const float &value)
 class CGyroKalman {
 public:
     void check() __asm__("FUN_0937d00c");
+    int readSimulation(const char *text) __asm__("FUN_0937c498");
 
 private:
     enum { Running = 2, StateSize = 6 };
@@ -59,4 +60,9 @@ void CGyroKalman::check()
             reset(0);
         }
     }
+}
+
+int CGyroKalman::readSimulation(const char *text)
+{
+    return 0;
 }

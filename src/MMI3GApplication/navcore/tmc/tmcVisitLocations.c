@@ -355,67 +355,69 @@ void tmcVisitLocations(const TmcScoutJob *job, unsigned mode, TmcLocationVisitor
                 first = 1;
             }
             if (hasFlag(mode, VISIT_WEIGHT)) {
-                if (total <= 0)
-                    goto next;
-                sum = 0;
-                open = 0;
-                for (i = 0; i <= job->m_lastEvent; i++) {
-                    lengths[i] = 0;
-                    if (tmcClassPace(job->m_events[i].m_kind) > 0) {
-                        if (job->m_events[i].m_length) {
-                            sum += job->m_events[i].m_length;
-                            lengths[i] = job->m_events[i].m_length;
-                        } else {
-                            if (hasDuration(job))
-                                open++;
-                        }
-                    }
-                }
-                if (s_usesRamps && rampKind == 1)
-                    open++;
-                scale = SCALE;
-                if (total > sum && open && ((s_usesRamps && rampKind > 0) || hasDuration(job))) {
-                    rest = total - sum;
-                    if (hasDuration(job)) {
-                        for (i = 0; i <= job->m_lastEvent; i++) {
-                            if (tmcClassPace(job->m_events[i].m_kind) > 0 && !job->m_events[i].m_length) {
-                                lengths[i] = rest / open;
-                                sum += lengths[i];
+                if (total <= 0) {
+                    weight = 0;
+                } else {
+                    sum = 0;
+                    open = 0;
+                    for (i = 0; i <= job->m_lastEvent; i++) {
+                        lengths[i] = 0;
+                        if (tmcClassPace(job->m_events[i].m_kind) > 0) {
+                            if (job->m_events[i].m_length) {
+                                sum += job->m_events[i].m_length;
+                                lengths[i] = job->m_events[i].m_length;
+                            } else {
+                                if (hasDuration(job))
+                                    open++;
                             }
                         }
                     }
-                    if (s_usesRamps && rampKind == 1) {
-                        rampLength = rest / open;
-                        sum += rampLength;
+                    if (s_usesRamps && rampKind == 1)
+                        open++;
+                    scale = SCALE;
+                    if (total > sum && open && ((s_usesRamps && rampKind > 0) || hasDuration(job))) {
+                        rest = total - sum;
+                        if (hasDuration(job)) {
+                            for (i = 0; i <= job->m_lastEvent; i++) {
+                                if (tmcClassPace(job->m_events[i].m_kind) > 0 && !job->m_events[i].m_length) {
+                                    lengths[i] = rest / open;
+                                    sum += lengths[i];
+                                }
+                            }
+                        }
+                        if (s_usesRamps && rampKind == 1) {
+                            rampLength = rest / open;
+                            sum += rampLength;
+                        }
+                    } else {
+                        open = 0;
+                        if (sum > total)
+                            scale = total * SCALE / sum;
                     }
-                } else {
-                    open = 0;
-                    if (sum > total)
-                        scale = total * SCALE / sum;
-                }
-                if (quantifier) {
-                    weight = SCALE;
-                    if (sum > 0 && sum < total)
-                        weight = (total * SCALE + total / 2 - 1) / sum;
-                } else {
-                    int covered = 0;
-                    int excess = 0;
-                    int left;
-                    int share;
-                    for (i = 0; i <= job->m_lastEvent; i++) {
-                        share = scale * lengths[i] / total;
-                        excess += tmcClassPace(job->m_events[i].m_kind) * share / SCALE;
-                        covered += share;
+                    if (quantifier) {
+                        weight = SCALE;
+                        if (sum > 0 && sum < total)
+                            weight = (total * SCALE + total / 2 - 1) / sum;
+                    } else {
+                        int covered = 0;
+                        int excess = 0;
+                        int left;
+                        int share;
+                        for (i = 0; i <= job->m_lastEvent; i++) {
+                            share = scale * lengths[i] / total;
+                            excess += tmcClassPace(job->m_events[i].m_kind) * share / SCALE;
+                            covered += share;
+                        }
+                        if (s_usesRamps && rampKind == 1) {
+                            share = scale * rampLength / total;
+                            excess += tmcClassPace(8) * share / SCALE;
+                            covered += share;
+                        }
+                        left = 0;
+                        if (scale == SCALE && open == 0)
+                            left = scale - covered;
+                        weight = excess + left - SCALE;
                     }
-                    if (s_usesRamps && rampKind == 1) {
-                        share = scale * rampLength / total;
-                        excess += tmcClassPace(8) * share / SCALE;
-                        covered += share;
-                    }
-                    left = 0;
-                    if (scale == SCALE && open == 0)
-                        left = scale - covered;
-                    weight = excess + left - SCALE;
                 }
             } else {
                 isAll = 0;
@@ -442,7 +444,6 @@ void tmcVisitLocations(const TmcScoutJob *job, unsigned mode, TmcLocationVisitor
                 }
             }
         }
-    next:
         if (isLast)
             return;
         start = end;

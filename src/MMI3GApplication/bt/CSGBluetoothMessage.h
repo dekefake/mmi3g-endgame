@@ -3,18 +3,11 @@
 
 #pragma interface
 
+#include "CHBString.h"
+
 extern const int emptyStringRep[] __asm__("d_09a31390");
 
 class CHBStreamIn;
-
-class CHBString {
-public:
-    CHBString() : m_rep(emptyStringRep) {}
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    const int *m_rep;
-};
 
 class CBTDevice {
 public:

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CSGTelephonyDevicePhoneMessagenwEj=0x0807e738 _ZN30CSGTelephonyDevicePhoneMessageC1ERK10CHBProcessij=0x084d9bfc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CCallList {
 public:
@@ -89,9 +89,11 @@ private:
     char m_responses[172];
 };
 
-class CSGTelephonyDevicePhoneStub : public CHBStub {
+class CSGTelephonyDevicePhoneStub : public CHBStubBase {
 public:
+    CSGTelephonyDevicePhoneStub();
     void sendError(unsigned id) __asm__("FUN_084d3fb4");
+    void setAttribute13(const int &value) __asm__("FUN_084d6eac");
     void notifyAttribute(unsigned id) __asm__("FUN_084d6994");
 
     const int &attribute0() const { return m_attribute0; }
@@ -653,4 +655,12 @@ void CSGTelephonyDevicePhoneStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGTelephonyDevicePhoneStub::setAttribute13(const int &value)
+{
+    if (m_attributeState[13] == 2 && m_attribute13 == value)
+        return;
+    m_attribute13 = value;
+    notifyAttribute(0xc000000d);
 }

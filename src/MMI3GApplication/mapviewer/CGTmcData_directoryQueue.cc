@@ -3,8 +3,8 @@
 #include "CGTmcData.h"
 #include "CHBTrace.h"
 
-int tryLockMutex(CHBMutex *mutex) __asm__("FUN_0804c94c");
-int unlockMutex(CHBMutex *mutex) __asm__("FUN_0804bd28");
+int tryLockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c94c");
+int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");
 extern const CHBTraceInfo traceCheckDirectoryQueue __asm__("d_09d8aca4");
 extern const char textDirectoryChanged[] __asm__("s_09a13e00");
 

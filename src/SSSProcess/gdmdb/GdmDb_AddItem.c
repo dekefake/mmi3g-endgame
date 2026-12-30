@@ -8,7 +8,7 @@ struct GdmName *GdmDb_AddItem(struct GdmDb *db, struct GdmList *list, const char
     if (db == 0 || list == 0)
         return 0;
     i = list->used++;
-    if (GdmDb_Reserve(&list->items, &list->n, i, 4) == 0)
+    if (GdmDb_Reserve((void **)&list->items, &list->n, i, 4) == 0)
         return 0;
     if (list->items[i] != 0)
         return 0;

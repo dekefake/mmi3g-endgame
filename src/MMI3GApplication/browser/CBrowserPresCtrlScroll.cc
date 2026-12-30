@@ -1,20 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 extern const CHBTraceInfo traceScrollTimer __asm__("d_09cfc6c8");
 extern const CHBTraceInfo traceZoomRelative __asm__("d_09cfc6bc");
 extern const char msgWindowNotValid[] __asm__("s_0965266c");
 extern const char msgZoomRelative[] __asm__("s_096526c4");
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int interval, int repeat) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
 
 class CBrowserProxy {
 public:

@@ -22,8 +22,8 @@ typedef void (*Vc44C)(void *, int *);
 void f0898d634(char *self, unsigned *k2, unsigned *k1) __asm__("FUN_0898d634");
 void f0898d634(char *self, unsigned *k2, unsigned *k1)
 {
-    register unsigned *p2 __asm__("r8") = k2;
-    register unsigned *p1 __asm__("r9") = k1;
+    unsigned *p2 = k2;
+    unsigned *p1 = k1;
     CHBTrace trace(&trace0898d634);
     char *s44 = *(char **)(self + 44);
     if (*(int *)(s44 + 0x1b0) == 2) {
@@ -79,7 +79,7 @@ void f0898d634(char *self, unsigned *k2, unsigned *k1)
         int a;
         int b;
         int c;
-        register int z __asm__("r8");
+        int z;
         trace.info(m7_0898d634, *p2);
         z = 0;
         int k = 0x4bc;

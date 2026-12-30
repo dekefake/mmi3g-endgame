@@ -146,32 +146,32 @@ void CSDARSTunerPresCtrl::processInfoEvent(const CFBlockInfoEvent &event)
     }
 }
 
-void CSDARSTunerPresCtrl::processTimerEvent(const CTimerEvent &event)
+void CSDARSTunerPresCtrl::processTimerEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceProcessTimerEvent);
-    if (event.m_timer->isSame(m_selectStationTimer)) {
+    if (event.m_timer->operator==(m_selectStationTimer)) {
         trace.warning(sProcessTimerEventSelectStationTimeoutNeitherProcessingNorResult, 1000);
         m_selectStationTimer.stop();
         processResultSelectStation(1);
-    } else if (event.m_timer->isSame(m_operatingModeTimer)) {
+    } else if (event.m_timer->operator==(m_operatingModeTimer)) {
         trace.warning(sProcessTimerEventSelectOperatingModeTimeoutNeitherProcessingNorResult, 1000);
         m_operatingModeTimer.stop();
         processResultSelectOperatingMode(1);
-    } else if (event.m_timer->isSame(m_debugTimer)) {
+    } else if (event.m_timer->operator==(m_debugTimer)) {
         trace.warning(sProcessTimerEventVersionInfoTimeoutNeitherProcessingNorResult, 1000);
         m_debugTimer.stop();
         processResultVersionInfo(1);
-    } else if (event.m_timer->isSame(m_stationListTimer)) {
+    } else if (event.m_timer->operator==(m_stationListTimer)) {
         trace.info(sProcessTimerEventStationListTimeoutEndOfListDetected);
         endOfStationListDetected();
-    } else if (event.m_timer->isSame(m_categoryListTimer)) {
+    } else if (event.m_timer->operator==(m_categoryListTimer)) {
         trace.info(sProcessTimerEventCategoryListTimeoutEndOfListDetected);
         endOfCategoryListDetected();
-    } else if (event.m_timer->isSame(m_notificationTimer)) {
+    } else if (event.m_timer->operator==(m_notificationTimer)) {
         trace.info(sTimerExpiredStartListNotifications);
         m_notificationTimer.stop();
         startListNotifications();
-    } else if (event.m_timer->isSame(m_updateTimer)) {
+    } else if (event.m_timer->operator==(m_updateTimer)) {
         m_updateTimer.stop();
         m_updateCount = -1;
         checkCurrentStation();
@@ -179,7 +179,7 @@ void CSDARSTunerPresCtrl::processTimerEvent(const CTimerEvent &event)
         retuneSelectedStation();
         trace.info(sFormat, subscriptionStatusText(status()));
         CSPHSDARSTunerStub::notify(SDARS_NOTIFY_SUBSCRIPTION);
-    } else if (event.m_timer->isSame(m_radioTextTimer)) {
+    } else if (event.m_timer->operator==(m_radioTextTimer)) {
         const unsigned char station = currentStation().m_number;
         m_radioTextTimer.stop();
         if (m_storedRadioText.m_station == station

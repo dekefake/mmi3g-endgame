@@ -131,6 +131,8 @@ void hbFatal(int line, const char *file, const char *text) __asm__("FUN_0807eea8
 const char *serviceClassName(ServiceClass service) __asm__("FUN_08f6d1b0");
 const char *serviceAnswerName(ServiceAnswer answer) __asm__("FUN_093a4bd4");
 
+#define VERIFY(condition, line) ((condition) || (hbAssertFailed(line, devCtrlSource), 0))
+
 void CGBluetoothDevCtrl::requestConnectDevice(const CBTDeviceAddress &address, const ServiceClass &service,
                                               const unsigned char &instance)
 {
@@ -138,60 +140,52 @@ void CGBluetoothDevCtrl::requestConnectDevice(const CBTDeviceAddress &address, c
     trace.info(connectDevice, address.toString().c_str(), serviceClassName(service), service, instance);
 
     CHBLogDevBluetooth *device = m_device;
-    if (!device) {
-        hbAssertFailed(496, devCtrlSource);
-        goto fail;
-    }
-    if (!isActive() || address.length() <= 0)
-        goto fail;
-
-    device->connectDevice()->setAddress(address.payload());
-    switch (service) {
-    case ServicePhone:
-        m_device->connectDevice()->setService((ServicePhone << 8) + instance);
-        break;
-    case ServicePhoneBook:
-        m_device->connectDevice()->setService((ServicePhoneBook << 8) + instance);
-        break;
-    case ServiceAudio:
-        m_device->connectDevice()->setService((ServiceAudio << 8) + instance);
-        break;
-    case ServiceObjectPush:
-        if (instance >= 1 && instance <= 16) {
-            m_device->connectDevice()->setService((ServiceObjectPush << 8) + instance);
-        } else {
-            trace.error(connectInstance, instance, 1, 16);
-            m_proxy.notifyState(0x80000000);
-            return;
+    if (VERIFY(device, 496) && isActive() && address.length() > 0) {
+        device->connectDevice()->setAddress(address.payload());
+        switch (service) {
+        case ServicePhone:
+            m_device->connectDevice()->setService((ServicePhone << 8) + instance);
+            break;
+        case ServicePhoneBook:
+            m_device->connectDevice()->setService((ServicePhoneBook << 8) + instance);
+            break;
+        case ServiceAudio:
+            m_device->connectDevice()->setService((ServiceAudio << 8) + instance);
+            break;
+        case ServiceObjectPush:
+            if (instance >= 1 && instance <= 16) {
+                m_device->connectDevice()->setService((ServiceObjectPush << 8) + instance);
+            } else {
+                trace.error(connectInstance, instance, 1, 16);
+                m_proxy.notifyState(0x80000000);
+                return;
+            }
+            break;
+        case ServiceMessages:
+            m_device->connectDevice()->setService((ServiceMessages << 8) + instance);
+            break;
+        case ServiceLan:
+            m_device->connectDevice()->setService((ServiceLan << 8) + instance);
+            break;
+        case ServiceFax:
+            m_device->connectDevice()->setService((ServiceFax << 8) + instance);
+            break;
+        case ServiceSerial:
+            m_device->connectDevice()->setService((ServiceSerial << 8) + instance);
+            break;
+        case ServiceDialUp:
+            m_device->connectDevice()->setService((ServiceDialUp << 8) + instance);
+            break;
+        default:
+            hbFatal(550, devCtrlSource, unexpectedClass);
+            break;
         }
-        break;
-    case ServiceMessages:
-        m_device->connectDevice()->setService((ServiceMessages << 8) + instance);
-        break;
-    case ServiceLan:
-        m_device->connectDevice()->setService((ServiceLan << 8) + instance);
-        break;
-    case ServiceFax:
-        m_device->connectDevice()->setService((ServiceFax << 8) + instance);
-        break;
-    case ServiceSerial:
-        m_device->connectDevice()->setService((ServiceSerial << 8) + instance);
-        break;
-    case ServiceDialUp:
-        m_device->connectDevice()->setService((ServiceDialUp << 8) + instance);
-        break;
-    default:
-        hbFatal(550, devCtrlSource, unexpectedClass);
-        break;
+        m_device->connectDevice()->start();
+        m_device->connectDevice()->send();
+    } else {
+        trace.error(connectFailed);
+        m_proxy.notifyState(0x80000000);
     }
-    m_device->connectDevice()->start();
-    m_device->connectDevice()->send();
-    goto done;
-
-fail:
-    trace.error(connectFailed);
-    m_proxy.notifyState(0x80000000);
-done:;
 }
 
 void CGBluetoothDevCtrl::requestDisconnectDevice(const ServiceClass &service, const unsigned char &instance)
@@ -200,59 +194,51 @@ void CGBluetoothDevCtrl::requestDisconnectDevice(const ServiceClass &service, co
     trace.info(disconnectDevice, serviceClassName(service), service, instance);
 
     CHBLogDevBluetooth *device = m_device;
-    if (!device) {
-        hbAssertFailed(571, devCtrlSource);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-
-    switch (service) {
-    case ServicePhone:
-        device->disconnectDevice()->setService((ServicePhone << 8) + instance);
-        break;
-    case ServicePhoneBook:
-        device->disconnectDevice()->setService((ServicePhoneBook << 8) + instance);
-        break;
-    case ServiceAudio:
-        device->disconnectDevice()->setService((ServiceAudio << 8) + instance);
-        break;
-    case ServiceObjectPush:
-        if (instance >= 1 && instance <= 16) {
-            device->disconnectDevice()->setService((ServiceObjectPush << 8) + instance);
-        } else {
-            trace.error(disconnectInstance, instance, 1, 16);
-            m_proxy.notifyState(0x80000003);
-            return;
+    if (VERIFY(device, 571) && isActive()) {
+        switch (service) {
+        case ServicePhone:
+            device->disconnectDevice()->setService((ServicePhone << 8) + instance);
+            break;
+        case ServicePhoneBook:
+            device->disconnectDevice()->setService((ServicePhoneBook << 8) + instance);
+            break;
+        case ServiceAudio:
+            device->disconnectDevice()->setService((ServiceAudio << 8) + instance);
+            break;
+        case ServiceObjectPush:
+            if (instance >= 1 && instance <= 16) {
+                device->disconnectDevice()->setService((ServiceObjectPush << 8) + instance);
+            } else {
+                trace.error(disconnectInstance, instance, 1, 16);
+                m_proxy.notifyState(0x80000003);
+                return;
+            }
+            break;
+        case ServiceMessages:
+            device->disconnectDevice()->setService((ServiceMessages << 8) + instance);
+            break;
+        case ServiceLan:
+            device->disconnectDevice()->setService((ServiceLan << 8) + instance);
+            break;
+        case ServiceFax:
+            device->disconnectDevice()->setService((ServiceFax << 8) + instance);
+            break;
+        case ServiceSerial:
+            device->disconnectDevice()->setService((ServiceSerial << 8) + instance);
+            break;
+        case ServiceDialUp:
+            device->disconnectDevice()->setService((ServiceDialUp << 8) + instance);
+            break;
+        default:
+            hbFatal(624, devCtrlSource, unexpectedClass);
+            break;
         }
-        break;
-    case ServiceMessages:
-        device->disconnectDevice()->setService((ServiceMessages << 8) + instance);
-        break;
-    case ServiceLan:
-        device->disconnectDevice()->setService((ServiceLan << 8) + instance);
-        break;
-    case ServiceFax:
-        device->disconnectDevice()->setService((ServiceFax << 8) + instance);
-        break;
-    case ServiceSerial:
-        device->disconnectDevice()->setService((ServiceSerial << 8) + instance);
-        break;
-    case ServiceDialUp:
-        device->disconnectDevice()->setService((ServiceDialUp << 8) + instance);
-        break;
-    default:
-        hbFatal(624, devCtrlSource, unexpectedClass);
-        break;
+        m_device->disconnectDevice()->start();
+        m_device->disconnectDevice()->send();
+    } else {
+        trace.error(disconnectFailed);
+        m_proxy.notifyState(0x80000003);
     }
-    m_device->disconnectDevice()->start();
-    m_device->disconnectDevice()->send();
-    goto done;
-
-fail:
-    trace.error(disconnectFailed);
-    m_proxy.notifyState(0x80000003);
-done:;
 }
 
 void CGBluetoothDevCtrl::requestAnswerServiceRequest(const CBTDeviceAddress &address, const ServiceClass &service,
@@ -263,18 +249,7 @@ void CGBluetoothDevCtrl::requestAnswerServiceRequest(const CBTDeviceAddress &add
                serviceAnswerName(answer));
 
     CHBLogDevBluetooth *device = m_device;
-    if (!device) {
-        hbAssertFailed(972, devCtrlSource);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    if (addressLength != address.length()) {
-        hbAssertFailed(972, devCtrlSource);
-        goto fail;
-    }
-
-    {
+    if (VERIFY(device, 972) && isActive() && VERIFY(addressLength == address.length(), 972)) {
         device->serviceResponse()->setAddress(address.payload());
         CHBString answerName;
         switch (service) {
@@ -335,13 +310,10 @@ void CGBluetoothDevCtrl::requestAnswerServiceRequest(const CBTDeviceAddress &add
         }
         m_device->serviceResponse()->start();
         m_device->serviceResponse()->send();
+    } else {
+        trace.error(answerFailed);
+        m_proxy.notifyState(0x8000000c);
     }
-    goto done;
-
-fail:
-    trace.error(answerFailed);
-    m_proxy.notifyState(0x8000000c);
-done:;
 }
 
 void CGBluetoothDevCtrl::requestConnectService(const CBTDeviceAddress &address, const CBTServiceUuid &uuid,
@@ -351,66 +323,58 @@ void CGBluetoothDevCtrl::requestConnectService(const CBTDeviceAddress &address, 
     trace.info(connectService, address.toString().c_str(), uuid.value(), serviceClassName(service), instance);
 
     CHBLogDevBluetooth *device = m_device;
-    if (!device) {
-        hbAssertFailed(1070, devCtrlSource);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-
-    switch (service) {
-    case ServicePhone:
-        device->connectService()->setService(ServicePhone);
-        break;
-    case ServicePhoneBook:
-        device->connectService()->setService(ServicePhoneBook);
-        break;
-    case ServiceAudio:
-        device->connectService()->setService(ServiceAudio);
-        break;
-    case ServiceObjectPush:
-        if (instance >= 1 && instance <= 16) {
-            device->connectService()->setService(ServiceObjectPush);
-        } else {
-            trace.error(connectServiceInstance, instance, 1, 16);
-            m_proxy.notifyState(0x8000000d);
-            return;
+    if (VERIFY(device, 1070) && isActive()) {
+        switch (service) {
+        case ServicePhone:
+            device->connectService()->setService(ServicePhone);
+            break;
+        case ServicePhoneBook:
+            device->connectService()->setService(ServicePhoneBook);
+            break;
+        case ServiceAudio:
+            device->connectService()->setService(ServiceAudio);
+            break;
+        case ServiceObjectPush:
+            if (instance >= 1 && instance <= 16) {
+                device->connectService()->setService(ServiceObjectPush);
+            } else {
+                trace.error(connectServiceInstance, instance, 1, 16);
+                m_proxy.notifyState(0x8000000d);
+                return;
+            }
+            break;
+        case ServiceMessages:
+            device->connectService()->setService(ServiceMessages);
+            break;
+        case ServiceLan:
+            device->connectService()->setService(ServiceLan);
+            break;
+        case ServiceFax:
+            device->connectService()->setService(ServiceFax);
+            break;
+        case ServiceSerial:
+            device->connectService()->setService(ServiceSerial);
+            break;
+        case ServiceDialUp:
+            device->connectService()->setService(ServiceDialUp);
+            break;
+        case ServiceUnknown:
+            device->connectService()->setService(0xff);
+            break;
+        default:
+            m_device->connectService()->setService(0xff);
+            hbFatal(1127, devCtrlSource, unhandledClass);
+            break;
         }
-        break;
-    case ServiceMessages:
-        device->connectService()->setService(ServiceMessages);
-        break;
-    case ServiceLan:
-        device->connectService()->setService(ServiceLan);
-        break;
-    case ServiceFax:
-        device->connectService()->setService(ServiceFax);
-        break;
-    case ServiceSerial:
-        device->connectService()->setService(ServiceSerial);
-        break;
-    case ServiceDialUp:
-        device->connectService()->setService(ServiceDialUp);
-        break;
-    case ServiceUnknown:
-        device->connectService()->setService(0xff);
-        break;
-    default:
-        m_device->connectService()->setService(0xff);
-        hbFatal(1127, devCtrlSource, unhandledClass);
-        break;
+        m_device->connectService()->setInstance(instance);
+        m_device->connectService()->setAddress(address.payload());
+        m_device->connectService()->setUuid(uuid.payload());
+        m_device->connectService()->start();
+        m_device->connectService()->send();
+    } else {
+        trace.error(connectServiceFailed);
+        m_proxy.notifyState(0x8000000d);
     }
-    m_device->connectService()->setInstance(instance);
-    m_device->connectService()->setAddress(address.payload());
-    m_device->connectService()->setUuid(uuid.payload());
-    m_device->connectService()->start();
-    m_device->connectService()->send();
-    goto done;
-
-fail:
-    trace.error(connectServiceFailed);
-    m_proxy.notifyState(0x8000000d);
-done:;
 }
 
 void CGBluetoothDevCtrl::requestDisconnectService(const ServiceClass &service, const unsigned char &instance)
@@ -419,62 +383,54 @@ void CGBluetoothDevCtrl::requestDisconnectService(const ServiceClass &service, c
     trace.info(disconnectService, serviceClassName(service), instance);
 
     CHBLogDevBluetooth *device = m_device;
-    if (!device) {
-        hbAssertFailed(1153, devCtrlSource);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-
-    switch (service) {
-    case ServicePhone:
-        device->disconnectService()->setService(ServicePhone);
-        break;
-    case ServicePhoneBook:
-        device->disconnectService()->setService(ServicePhoneBook);
-        break;
-    case ServiceAudio:
-        device->disconnectService()->setService(ServiceAudio);
-        break;
-    case ServiceObjectPush:
-        if (instance >= 1 && instance <= 16) {
-            device->disconnectService()->setService(ServiceObjectPush);
-        } else {
-            trace.error(disconnectServiceInstance, instance, 1, 16);
-            m_proxy.notifyState(0x8000000e);
-            return;
+    if (VERIFY(device, 1153) && isActive()) {
+        switch (service) {
+        case ServicePhone:
+            device->disconnectService()->setService(ServicePhone);
+            break;
+        case ServicePhoneBook:
+            device->disconnectService()->setService(ServicePhoneBook);
+            break;
+        case ServiceAudio:
+            device->disconnectService()->setService(ServiceAudio);
+            break;
+        case ServiceObjectPush:
+            if (instance >= 1 && instance <= 16) {
+                device->disconnectService()->setService(ServiceObjectPush);
+            } else {
+                trace.error(disconnectServiceInstance, instance, 1, 16);
+                m_proxy.notifyState(0x8000000e);
+                return;
+            }
+            break;
+        case ServiceMessages:
+            device->disconnectService()->setService(ServiceMessages);
+            break;
+        case ServiceLan:
+            device->disconnectService()->setService(ServiceLan);
+            break;
+        case ServiceFax:
+            device->disconnectService()->setService(ServiceFax);
+            break;
+        case ServiceSerial:
+            device->disconnectService()->setService(ServiceSerial);
+            break;
+        case ServiceDialUp:
+            device->disconnectService()->setService(ServiceDialUp);
+            break;
+        case ServiceUnknown:
+            device->disconnectService()->setService(0xff);
+            break;
+        default:
+            m_device->disconnectService()->setService(0xff);
+            hbFatal(1210, devCtrlSource, unhandledClass);
+            break;
         }
-        break;
-    case ServiceMessages:
-        device->disconnectService()->setService(ServiceMessages);
-        break;
-    case ServiceLan:
-        device->disconnectService()->setService(ServiceLan);
-        break;
-    case ServiceFax:
-        device->disconnectService()->setService(ServiceFax);
-        break;
-    case ServiceSerial:
-        device->disconnectService()->setService(ServiceSerial);
-        break;
-    case ServiceDialUp:
-        device->disconnectService()->setService(ServiceDialUp);
-        break;
-    case ServiceUnknown:
-        device->disconnectService()->setService(0xff);
-        break;
-    default:
-        m_device->disconnectService()->setService(0xff);
-        hbFatal(1210, devCtrlSource, unhandledClass);
-        break;
+        m_device->disconnectService()->setInstance(instance);
+        m_device->disconnectService()->start();
+        m_device->disconnectService()->send();
+    } else {
+        trace.error(disconnectServiceFailed);
+        m_proxy.notifyState(0x8000000e);
     }
-    m_device->disconnectService()->setInstance(instance);
-    m_device->disconnectService()->start();
-    m_device->disconnectService()->send();
-    goto done;
-
-fail:
-    trace.error(disconnectServiceFailed);
-    m_proxy.notifyState(0x8000000e);
-done:;
 }

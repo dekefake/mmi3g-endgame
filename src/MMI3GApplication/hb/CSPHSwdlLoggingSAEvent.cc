@@ -70,24 +70,44 @@ struct CSPHSwdlLoggingSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
     void putByte(char value) __asm__("FUN_090c11b8");
-    template <class T> void writeByte(const T &value) { putByte(value); }
+    template <class T> bool writeByte(const T &value)
+    {
+        putByte(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHSwdlLoggingSAAttributes {
     char m_0[184];
@@ -165,89 +185,83 @@ void CSPHSwdlLoggingSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(570, sourceFile);
     CSPHSwdlLoggingSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000000) {
         trace.info(getHistoryResponse, name(), 2000);
         event->setType(4, 2000);
         {
             const GetHistoryResultList &list = attributes()->m_getHistoryResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        {
+        if (result == EVENT_WRITTEN) {
             const GetHistoryValue2List &list = attributes()->m_getHistoryValue2;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000001) {
         trace.info(setUpdateResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_setUpdateResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_setUpdateResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000002) {
         trace.info(getGeneralInformationResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeBool(attributes()->m_getGeneralInformationResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getGeneralInformationValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getGeneralInformationValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_getGeneralInformationValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getGeneralInformationValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getGeneralInformationValue6);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!(event->writeBool(attributes()->m_getGeneralInformationResult) &&
+              event->writeString(attributes()->m_getGeneralInformationValue2) &&
+              event->writeString(attributes()->m_getGeneralInformationValue3) &&
+              event->writeBool(attributes()->m_getGeneralInformationValue4) &&
+              event->writeString(attributes()->m_getGeneralInformationValue5) &&
+              event->writeInt32(attributes()->m_getGeneralInformationValue6))) {
+            result = EVENT_FAILED;
+        } else {
             const GetGeneralInformationValue7List &list = attributes()->m_getGeneralInformationValue7;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeBool(attributes()->m_getGeneralInformationValue8);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getGeneralInformationValue9);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (result == EVENT_WRITTEN && event->writeBool(attributes()->m_getGeneralInformationValue8) &&
+            event->writeInt32(attributes()->m_getGeneralInformationValue9)) {
             const GetGeneralInformationValue10List &list = attributes()->m_getGeneralInformationValue10;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
+        } else {
+            result = EVENT_FAILED;
         }
     } else if (id == 0x80000003) {
         trace.info(getUnusualEventsResponse, name(), 2003);
@@ -255,61 +269,54 @@ void CSPHSwdlLoggingSA::onEvent(unsigned id)
         {
             const GetUnusualEventsResultList &list = attributes()->m_getUnusualEventsResult;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putInt32(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeInt32(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        {
+        if (result == EVENT_WRITTEN) {
             const GetUnusualEventsValue2List &list = attributes()->m_getUnusualEventsValue2;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->putString(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->writeString(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
     } else if (id == 0x80000004) {
         trace.info(getUnusualEventResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_getUnusualEventResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getUnusualEventValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getUnusualEventValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_getUnusualEventValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeByte(attributes()->m_getUnusualEventValue5);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_getUnusualEventValue6);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_getUnusualEventResult) &&
+              event->writeString(attributes()->m_getUnusualEventValue2) &&
+              event->writeString(attributes()->m_getUnusualEventValue3) &&
+              event->writeString(attributes()->m_getUnusualEventValue4) &&
+              event->writeByte(attributes()->m_getUnusualEventValue5) &&
+              event->writeInt32(attributes()->m_getUnusualEventValue6)))
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(796, sourceFile);
-    if (!send(event))
-        hbAssertFailed(798, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(796, sourceFile);
+        if (!send(event))
+            hbAssertFailed(798, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(805, sourceFile);
-done:
     if (event)
         event->destroy();
 }

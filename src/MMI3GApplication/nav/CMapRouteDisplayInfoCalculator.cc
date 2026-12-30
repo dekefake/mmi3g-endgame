@@ -32,6 +32,7 @@ public:
     int calculateUpdate(const SMapRouteRequest *request, CEngineListener *listener) __asm__("FUN_0821d190");
     int calculateTrack(const SMapRouteRequest *request, CEngineListener *listener) __asm__("FUN_0821d1e8");
     int calculateInfo(const SMapRouteRequest *request, CEngineListener *listener) __asm__("FUN_0821d240");
+    void clearCancelFlag() __asm__("FUN_0821d0c6");
 
 private:
     char m_segments[4032];
@@ -58,4 +59,9 @@ int CMapRouteDisplayInfoCalculator::calculateInfo(const SMapRouteRequest *reques
             return calculateCorridor(request, listener);
     }
     return 0;
+}
+
+void CMapRouteDisplayInfoCalculator::clearCancelFlag()
+{
+    m_isCancelled = 0;
 }

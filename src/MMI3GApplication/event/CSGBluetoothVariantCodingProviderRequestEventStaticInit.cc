@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGBluetoothVariantCodingProviderRequestEvent=0x0903243c _GLOBAL__I_typeOfCSGBluetoothVariantCodingProviderRequestEvent=0x09032420 _Z41__static_initialization_and_destruction_0ii=0x09032388 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGBluetoothVariantCodingProviderRequestEvent=0x09d7d894 typeOfCSGBluetoothVariantCodingProviderRequestEvent=0x09d7d8a0 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGBluetoothVariantCodingProviderRequestEvent[] __asm__("s_0997d3ac");
+CHBEventCreator createCSGBluetoothVariantCodingProviderRequestEvent __asm__("FUN_09032350");
+
+CHBEventType typeOfCSGBluetoothVariantCodingProviderRequestEvent(nameOfCSGBluetoothVariantCodingProviderRequestEvent);
+CHBSerializationID idOfCSGBluetoothVariantCodingProviderRequestEvent(nameOfCSGBluetoothVariantCodingProviderRequestEvent, createCSGBluetoothVariantCodingProviderRequestEvent);

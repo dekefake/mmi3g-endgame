@@ -1,23 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-struct DynString {
-    char *text;
-};
-
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
-int dynstring_reset(struct DynString *s);
-int GCFStruct_AppendStringListFV(void *fv, const char *value);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
-int DsrF_GetTEPhonetic(void *handle, const char *text, const char *rulename, char *phon,
-                       int *inconsistent) __asm__("FUN_080b1df8");
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int status, const char *text,
                                 int *ok) __asm__("FUN_080659d4");
-int SSDsr_GetStringList(void *dsr, struct GCFStruct *msg, const char *name, const char ***list) __asm__("FUN_080e6844");
+int SSDsr_GetStringListFromGCFStruct(void *dsr, struct GCFStruct *msg, const char *name, const char ***list) __asm__("FUN_080e6844");
 void SSDsr_FreeList(const char ***list) __asm__("FUN_080e6804");
 int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg) __asm__("FUN_0806ac7c");
 
@@ -80,12 +69,12 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                     CDispatcher_SendInfo2Router(enroll->cdispatcher, "DSR_GetTEPPhonetic: SSDsrEnroll_GetTEPPhonetic(), invalid orthography length !");
                     *consistent = 0;
                 } else {
-                    status = DsrF_GetTEPhonetic(SSDsr_GetF12(enroll->dsr), list[i], rulename, phon, &inconsistent);
+                    status = DsrF_GetTEPhonetic(SSDsr_GetHandle(enroll->dsr), list[i], rulename, phon, &inconsistent);
                     if (status != 0) {
                         if (dynstring_init(&text) != 0) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_init() failed");
                         } else if (dynstring_append(text, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), %s parameter ( ",
-                                       DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 0) {
+                                       DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 0) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_append() failed");
                         } else {
                             if (list[i] != 0 && dynstring_append(text, "%s ", list[i]) != 0)
@@ -98,7 +87,7 @@ static inline const char *SSDsrEnroll_GetTEPPhonetic(struct SSDsrEnroll *enroll,
                         ok = 1;
                         if (SSDsrEnroll_EvaluateTEError(enroll, status, text->text, &ok) != 1) {
                             SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), SSDsrEnroll_EvaluateTEError() failed");
-                            SET_ERROR(enroll, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr)));
+                            SET_ERROR(enroll, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr)));
                             if (text != 0) {
                                 if (dynstring_deInit(&text) != 0)
                                     SEND_ERROR(enroll, "DSR_GetTEPPhonetic: DsrF_GetTEPhonetic(), dynstring_deinit() failed");
@@ -206,7 +195,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
 {
     struct SSDsrEnroll *enroll = 0;
     struct GCFStruct *resp = 0;
-    void *tags = 0;
+    struct GCFFV *tags = 0;
     const char *rulename = 0;
     const char **list = 0;
     int consistent = 0;
@@ -226,7 +215,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
     } else if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: SSDsr_SetErrorMsg() failed");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Invalid message type");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
@@ -238,7 +227,7 @@ int DSR_GetTEPPhonetic(void *data, struct GCFStruct *msg)
     } else if (GCFStruct_InitListFV(&tags, "pho_tag_list") != 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not create response message parameter pho_tag_list");
         ret = 1;
-    } else if (SSDsr_GetStringList(enroll->dsr, msg, "ortho_list", &list) != 0) {
+    } else if (SSDsr_GetStringListFromGCFStruct(enroll->dsr, msg, "ortho_list", &list) != 0) {
         SEND_ERROR(enroll, "DSR_GetTEPPhonetic: Can not get parameter ortho_list");
         ret = 1;
     } else {

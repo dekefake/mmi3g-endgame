@@ -112,10 +112,10 @@ void COnOffPresCtrl::startNetwork()
     COnOffProxy::request(1, 1);
 }
 
-void COnOffPresCtrl::processTimerEvent(const CSGEvent &ev)
+void COnOffPresCtrl::processTimerEvent(const CHBTimerEvent &ev)
 {
     CHBTrace t(&tiTimerEvent);
-    if (*ev.timer == breakdownTimer) {
+    if (*ev.m_timer == breakdownTimer) {
         t.info(sBEMBreakdownTimer);
         breakdownTimer.stop();
         sendBreakdownState(7, 0, 0);
@@ -123,7 +123,7 @@ void COnOffPresCtrl::processTimerEvent(const CSGEvent &ev)
         breakdown = 0;
         fsm.setBreakdown(0);
     }
-    if (*ev.timer == startupTimer) {
+    if (*ev.m_timer == startupTimer) {
         t.info(sStartupTimer);
         startupTimer.stop();
         startupTimerExpired();

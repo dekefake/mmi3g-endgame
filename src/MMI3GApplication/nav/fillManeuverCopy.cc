@@ -73,10 +73,10 @@ SManeuverData *fillManeuver(SManeuverCopy *self)
 {
     SManeuverElement &element = self->m_data.m_element;
     SManeuverData *data;
-    data = &self->m_data;
     const short &number = self->m_source->m_number;
     element.m_number = number;
     const int type = self->m_source->m_type;
+    data = &self->m_data;
     element.m_type = type;
     element.m_lanes = self->m_source->m_lanes;
     element.m_length = self->m_source->m_length;
@@ -92,6 +92,5 @@ SManeuverData *fillManeuver(SManeuverCopy *self)
     int isRecalculating = self->m_source->m_isRecalculating == 1;
     state->m_isRecalculating = isRecalculating;
     data->m_4 = self->m_source->m_4;
-    __asm__("" : : "r"(data));
     return data;
 }

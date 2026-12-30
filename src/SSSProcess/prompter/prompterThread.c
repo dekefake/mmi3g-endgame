@@ -26,13 +26,6 @@ struct PromptThreadMsg {
 };
 
 int StarRec_PAL_SemaWait(void *s);
-struct MsgQueueStatus {
-    int count;
-    int f4;
-    int f8;
-};
-
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *status);
 void *internStarRec_PAL_realloc(void *p, unsigned int size);
 int itostr(int value, char **str);
 void prompterFreePrompts(const char **prompts, int count) __asm__("FUN_08054074");
@@ -467,7 +460,7 @@ void *prompterThread(void *arg)
 {
     struct PromptInst *inst = 0;
     struct PromptThreadMsg *msg = 0;
-    void *queue;
+    struct MsgQueue *queue;
     int done = 0;
     struct MsgQueueStatus status;
     int err;

@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGAudioManagementClientResponseEvent=0x0838e524 _GLOBAL__I_typeOfCSGAudioManagementClientResponseEvent=0x0838e508 _Z41__static_initialization_and_destruction_0ii=0x0838e470 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGAudioManagementClientResponseEvent=0x09cd96c4 typeOfCSGAudioManagementClientResponseEvent=0x09cd96d0 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGAudioManagementClientResponseEvent[] __asm__("s_094e73bc");
+CHBEventCreator createCSGAudioManagementClientResponseEvent __asm__("FUN_0838e3f8");
+
+CHBEventType typeOfCSGAudioManagementClientResponseEvent(nameOfCSGAudioManagementClientResponseEvent);
+CHBSerializationID idOfCSGAudioManagementClientResponseEvent(nameOfCSGAudioManagementClientResponseEvent, createCSGAudioManagementClientResponseEvent);

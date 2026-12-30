@@ -7,6 +7,7 @@
 #include "CHBTrace.h"
 #include "CNavCoreRingSpeicher.h"
 #include "CNavDataBuffer.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -263,13 +264,6 @@ struct SDistanceTimeRequest {
     SDistanceTimePayload m_request;
 };
 
-class CGuidanceTimerListener;
-
-class CGuidanceTimer : public CHBTimer {
-public:
-    CGuidanceTimer(CGuidanceTimerListener *listener);
-    ~CGuidanceTimer();
-};
 
 class CGuidanceObject {
 public:
@@ -285,16 +279,6 @@ public:
     CGuidanceEventReceiver();
     virtual ~CGuidanceEventReceiver();
     virtual void checkRingSpeicher();
-
-private:
-    int m_4[3];
-};
-
-class CGuidanceTimerListener {
-public:
-    CGuidanceTimerListener();
-    virtual ~CGuidanceTimerListener();
-    virtual void onTimer(const CNavTimerEvent &event);
 
 private:
     int m_4[3];
@@ -424,7 +408,7 @@ private:
 class CSNCNavRouteGuidanceImpl : public CGuidanceObject,
                                  public CSNCNavRouteGuidanceStub,
                                  public CGuidanceEventReceiver,
-                                 public CGuidanceTimerListener,
+                                 public CHBTimerListener,
                                  public CGuidanceRingReader {
 public:
     CSNCNavRouteGuidanceImpl();
@@ -438,7 +422,7 @@ public:
     virtual void requestDTI_DistanceTimeToNextDestinationEx(const CHBMessageAddress &client,
                                                             const unsigned short &handle) __asm__("FUN_081ede90");
     virtual void checkRingSpeicher() __asm__("FUN_081ee68c");
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081ee6b0");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081ee6b0");
     virtual void readRingSpeicher() __asm__("FUN_081ee6f4");
     int takeOrder(CHBMessageAddress &client, int auftragsnummer) { return m_auftragVector.take(client, auftragsnummer); }
 
@@ -457,7 +441,7 @@ private:
     void readRG_NextManeuverDescriptorAudiD3(const SNavCoreMessage *message) __asm__("FUN_081ee26c");
     void readRoute_RouteSummary(const SNavCoreMessage *message) __asm__("FUN_081ee2d4");
 
-    CGuidanceTimer m_timer;
+    CHBTimer m_timer;
     CNavOrderVector m_auftragVector;
     CNavDataBuffer m_data;
     CNavRouteGuidanceDTIInfo m_dti;

@@ -1,12 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV16CGMmeZoneDevCtrl=0x09501d30 _ZN16CGMmeZoneDevCtrlC1EP15CGMmeZoneConfig=0x083effd0 _ZN19CHBDeviceControllerC2Ev=0x08075388 _ZN22CGMmeZoneEventReceiverC2Ev=0x083effac _ZN16CHBTimerReceiverC2Ev=0x0808581c _ZN17CPropertyListenerC2Ev=0x084666e0 _ZN7CMmeApiC1ERK9CHBStringS2_ijj=0x08f95a20 _ZN18CGMmeZoneDmsAccessC1EP16CGMmeZoneDevCtrlP7CMmeApi=0x083ff948 _ZN17CGMmeZonePlaybackC1EP16CGMmeZoneDevCtrlP7CMmeApiRK9CHBString=0x083f655c _ZN16CGMmeZoneExploreC1EP16CGMmeZoneDevCtrlP7CMmeApiRK9CHBString=0x083f55cc _ZN12CGMmeZoneDvdC1EP16CGMmeZoneDevCtrlP7CMmeApiRK9CHBString=0x083f2cf8 _ZN15CGMmeZoneBrowseC1EP16CGMmeZoneDevCtrlP7CMmeApiRK9CHBString=0x083f0a20 _ZN18CMmeReconnectTimerC1EP16CHBTimerReceiver=0x08094968 strrchr=0x0804a550 */
 #include "CGMmeZoneDevCtrl.h"
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-};
+#include "CHBMutex.h"
 
 extern "C" char *strrchr(const char *text, int character);
 void *findDeviceController(const char *name) __asm__("FUN_08465ab4");

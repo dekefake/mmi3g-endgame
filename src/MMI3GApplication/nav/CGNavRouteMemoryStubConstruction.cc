@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20CGNavRouteMemoryStub=0x09401840 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CGNavRouteInfoVectorC1Ev=0x08153248 _ZN20CGNavRouteMemoryStubC2Ev=0x0817cb54 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CGNavRouteInfoVector {
 public:
@@ -10,20 +12,13 @@ public:
     int m_0;
 };
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[29];
-};
-
 class CGNavRouteMemoryStub : public CHBStubBase {
 public:
     CGNavRouteMemoryStub();
     virtual ~CGNavRouteMemoryStub();
 
 private:
+    int m_108[3];
     CGNavRouteInfoVector m_120;
     int m_124[15];
     int m_184;

@@ -112,7 +112,8 @@ public:
     int getError() const __asm__("FUN_08235f24");
 
 private:
-    int m_4[7];
+    int m_error;
+    int m_pad8[6];
 };
 
 class CLwtManager : public CLwtJobWaiter {

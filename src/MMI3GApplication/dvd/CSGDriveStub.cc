@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CSGDriveMessagenwEj=0x0807e738 _ZN15CSGDriveMessageC1ERK10CHBProcessij=0x0844d9f4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CDriveAttribute3 {
     CDriveAttribute3 &operator=(const CDriveAttribute3 &v) __asm__("FUN_08f6fce8");
@@ -18,6 +18,7 @@ struct CDriveAttribute4 {
 };
 
 struct CDriveAttribute1 {
+    bool operator==(const CDriveAttribute1 &other) const __asm__("FUN_08f6f948");
     CDriveAttribute1 &operator=(const CDriveAttribute1 &v) __asm__("FUN_08f6f92c");
     char m_0[12];
 };
@@ -63,9 +64,11 @@ private:
     char m_unused[12];
 };
 
-class CSGDriveStub : public CHBStub {
+class CSGDriveStub : public CHBStubBase {
 public:
+    CSGDriveStub();
     void sendError(unsigned id) __asm__("FUN_0844bc4c");
+    void setAttribute1(const CDriveAttribute1 &value) __asm__("FUN_0844c590");
     void notifyAttribute(unsigned id) __asm__("FUN_0844c26c");
 
     const CDriveAttribute3 &attribute3() const { return m_attribute3; }
@@ -211,5 +214,13 @@ void CSGDriveStub::notifyAttribute(unsigned id)
             sendAttribute(client, msg);
         }
         break;
+    }
+}
+
+void CSGDriveStub::setAttribute1(const CDriveAttribute1 &value)
+{
+    if (m_attributeState[3] != 2 || !(m_attribute1 == value)) {
+        m_attribute1 = value;
+        notifyAttribute(0xc0000001);
     }
 }

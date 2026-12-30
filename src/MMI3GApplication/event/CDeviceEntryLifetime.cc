@@ -1,0 +1,49 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CDeviceEntryC1Ei=0x08724e98 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c */
+
+#include "CHBString.h"
+#include "CHBStringList.h"
+
+extern char hbEmptyString[] __asm__("d_09a31390");
+
+class CPersistenceIntArray;
+class CDeviceEntry;
+
+class CPersistenceIntArray {
+public:
+    CPersistenceIntArray();
+
+    int m_0;
+};
+
+class CDeviceEntry {
+public:
+    CDeviceEntry(int);
+
+    CHBStringList m_0;
+    CPersistenceIntArray m_16;
+    int m_pad20[5];
+    CHBString m_40;
+    CHBString m_44;
+    int m_pad48;
+    CHBString m_52;
+    int m_pad56;
+    CPersistenceIntArray m_60;
+    int m_pad64[5];
+    CPersistenceIntArray m_84;
+    int m_pad88[3];
+    CPersistenceIntArray m_100;
+    int m_pad104[3];
+    CHBStringList m_116;
+    int m_pad132;
+    CHBString m_136;
+    CHBString m_140;
+    CHBString m_144;
+};
+
+int eventObjectCall(int, CDeviceEntry *) __asm__("FUN_08724d48");
+
+CDeviceEntry::CDeviceEntry(int value)
+{
+    eventObjectCall(value, this);
+}

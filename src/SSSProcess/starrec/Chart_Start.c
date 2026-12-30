@@ -1,17 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct SearchInput {
-    int nrules;
-    int f4[9];
-    int nsymbols;
-};
-
 extern int chartRule_once;
 
-void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, int c, int d) __asm__("FUN_0810f468");
-
-void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, int c, int d)
+void Chart_Start(struct Chart *chart, struct GrammarInfo *info, void *f136, int f140,
+                 const char *(*text)(struct Srec *srec, int index), struct Srec *srec)
 {
     if (chart->info != 0) {
         do {
@@ -20,21 +13,21 @@ void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, i
         } while (chartRule_once);
         return;
     }
-    chart->info = (struct GrammarInfo *)input;
-    chart->used = bitarray_new(input->nsymbols);
+    chart->info = info;
+    chart->used = bitarray_new(info->firstSymbol);
     if (chart->used == 0) {
         CHART_FAIL(chart, chartRule_once);
         return;
     }
-    chart->active = bitarray_new(input->nrules);
+    chart->active = bitarray_new(info->f0);
     if (chart->active == 0) {
         CHART_FAIL(chart, chartRule_once);
         return;
     }
-    chart->f136[0] = a;
-    chart->f136[1] = b;
-    chart->f136[2] = c;
-    chart->f136[3] = d;
+    chart->f136 = f136;
+    chart->f140 = f140;
+    chart->text = text;
+    chart->srec = srec;
     do {
         Chart_InitSymbols(chart);
         if (chart->error != 0)

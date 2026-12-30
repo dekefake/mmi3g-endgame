@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV25CSGTelephonyDeviceConfigB=0x095d0d5c _ZN29CSGTelephonyDeviceConfigBBaseC2Ev=0x08fdb014 _ZN25CSGTelephonyDeviceConfigBC1Ev=0x086f1394 _ZTV25CSGTelephonyDeviceConfigA=0x095d0dac _ZN25CSGTelephonyDeviceConfigAC1Ev=0x086f14d4 _ZN9CDSIValueC1Ev=0x086f1758 _ZN15CDiagDescriptorC1Eii=0x086f176e _ZTV15CDiagParameters=0x0996f980 _ZN19CDiagParametersDataD1Ev=0x086f1eb0 _ZN19CDiagParametersBaseD2Ev=0x086f163c _ZN15CDiagParametersD1Ev=0x086f1f08 _ZN14CDiagFunctionsC1Ei=0x086f2b6c _ZN10SDiagItem2C1Ev=0x086f2b92 _ZN20CDiagDescriptorsBaseC2Ev=0x086f2c04 _ZN16CDiagDescriptorsC1Ev=0x086f2c1c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV25CSGTelephonyDeviceConfigB=0x095d0d5c _ZN29CSGTelephonyDeviceConfigBBaseC2Ev=0x08fdb014 _ZN25CSGTelephonyDeviceConfigBC1Ev=0x086f1394 _ZTV25CSGTelephonyDeviceConfigA=0x095d0dac _ZN25CSGTelephonyDeviceConfigAC1Ev=0x086f14d4 _ZN9CDSIValueC1Ev=0x086f1758 _ZN15CDiagDescriptorC1Eii=0x086f176e _ZTV15CDiagParameters=0x0996f980 _ZN19CDiagParametersDataD1Ev=0x086f1eb0 _ZN19CDiagParametersBaseD2Ev=0x086f163c _ZN15CDiagParametersD1Ev=0x086f1f08 _ZN14CDiagFunctionsC1Ei=0x086f2b6c _ZN10SDiagItem2C1Ev=0x086f2b92 _ZN20CDiagDescriptorsBaseC2Ev=0x086f2c04 _ZN16CDiagDescriptorsC1Ev=0x086f2c1c */
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CDSIValue {
 public:
@@ -121,4 +123,16 @@ SDiagItem2::SDiagItem2()
 
 CDiagDescriptors::CDiagDescriptors()
 {
+}
+
+CSGTelephonyDeviceConfigB *createCSGTelephonyDeviceConfigB() __asm__("FUN_086f13b8");
+CSGTelephonyDeviceConfigB *createCSGTelephonyDeviceConfigB()
+{
+    return new CSGTelephonyDeviceConfigB;
+}
+
+CSGTelephonyDeviceConfigA *createCSGTelephonyDeviceConfigA() __asm__("FUN_086f14f8");
+CSGTelephonyDeviceConfigA *createCSGTelephonyDeviceConfigA()
+{
+    return new CSGTelephonyDeviceConfigA;
 }

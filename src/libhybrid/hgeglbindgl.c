@@ -3,7 +3,7 @@
 
 int hgeglBindGL(void *native, HGEGLSurface *draw, HGEGLSurface *read, int on, HGEGLThread *t, HGEGLFuncs *f)
 {
-    register void *vg __asm__("r13") = native;
+    void *vg = native;
     HGEGLSurface *d = draw;
     HGEGLSurface *r = read;
     int o = on;

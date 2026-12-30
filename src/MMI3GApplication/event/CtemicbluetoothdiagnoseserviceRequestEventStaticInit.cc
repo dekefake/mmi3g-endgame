@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCtemicbluetoothdiagnoseserviceRequestEvent=0x089cbfb0 _GLOBAL__I_typeOfCtemicbluetoothdiagnoseserviceRequestEvent=0x089cbf94 _Z41__static_initialization_and_destruction_0ii=0x089cbefc _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCtemicbluetoothdiagnoseserviceRequestEvent=0x09d08d4c typeOfCtemicbluetoothdiagnoseserviceRequestEvent=0x09d08d58 */
+#include "CHBEventType.h"
+
+extern const char nameOfCtemicbluetoothdiagnoseserviceRequestEvent[] __asm__("s_0971e090");
+CHBEventCreator createCtemicbluetoothdiagnoseserviceRequestEvent __asm__("FUN_089cbe5c");
+
+CHBEventType typeOfCtemicbluetoothdiagnoseserviceRequestEvent(nameOfCtemicbluetoothdiagnoseserviceRequestEvent);
+CHBSerializationID idOfCtemicbluetoothdiagnoseserviceRequestEvent(nameOfCtemicbluetoothdiagnoseserviceRequestEvent, createCtemicbluetoothdiagnoseserviceRequestEvent);

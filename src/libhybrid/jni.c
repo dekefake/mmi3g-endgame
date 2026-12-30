@@ -1496,6 +1496,12 @@ JNIEXPORT void JNICALL Java_fi_hybrid_hwg_Composite_setMask(JNIEnv *env, jclass 
     hgjUnlock(ctx);
 }
 
+static __inline__ void hwgDrawableSetFlag(HWGDrawable *d, int f, int on)
+{
+    hwgSetFlag(d, f, on);
+    hwgSetFlag(d, 0x100, 1);
+}
+
 JNIEXPORT void JNICALL Java_fi_hybrid_hwg_Composite_setGroupOpacityModeEnabled(JNIEnv *env, jclass cls, jint p0, jboolean p1)
 {
     void *ctx;
@@ -1504,21 +1510,7 @@ JNIEXPORT void JNICALL Java_fi_hybrid_hwg_Composite_setGroupOpacityModeEnabled(J
         return;
     ctx = *(void **)p0;
     hgjLock(ctx);
-    {
-        HWGDrawable *d = (HWGDrawable *)p0;
-        int f = 0x10;
-
-        if (p1)
-            d->flags |= f;
-        else
-            d->flags &= ~f;
-        {
-            register int v __asm__("r2") = d->flags;
-            register int k __asm__("r3") = 0x100;
-
-            d->flags = v | k;
-        }
-    }
+    hwgDrawableSetFlag((HWGDrawable *)p0, 0x10, p1);
     hgjUnlock(ctx);
 }
 

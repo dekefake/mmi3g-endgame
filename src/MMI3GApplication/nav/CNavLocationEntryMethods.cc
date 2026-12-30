@@ -45,8 +45,10 @@ class CNavLocationEntry {
 public:
     void setName(const CHBString &name) __asm__("FUN_0813ecc4");
     void setPosition(const CNavPosition &position) __asm__("FUN_081517b8");
+    void setCriterion(int criterion) __asm__("FUN_081270de");
 
-    int m_0[2];
+    int m_criterion;
+    int m_pad4;
     CHBString m_name;
     CNavGeoPosition m_position;
 };
@@ -70,4 +72,9 @@ void CGNavAppPoiInputSM::requestSpellResult()
 void CNavLocationEntry::setPosition(const CNavPosition &position)
 {
     m_position = position;
+}
+
+void CNavLocationEntry::setCriterion(int criterion)
+{
+    m_criterion = criterion;
 }

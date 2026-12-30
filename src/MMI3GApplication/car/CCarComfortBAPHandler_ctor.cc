@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CCarHandlerBaseD2Ev=0x088578a8 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN8CVMValueC1Ei=0x0807dc60 _ZN8CVMValueD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN21CCarComfortBAPHandlerC1EPv=0x08856bbc _ZTV21CCarComfortBAPHandler=0x0966d75c _ZN21CCarComfortBAPHandlerD0Ev=0x08854b44 _ZN21CCarComfortBAPHandlerD1Ev=0x08854c14 _ZdlPv=0x0807e414 _ZThn16_N21CCarComfortBAPHandlerD1Ev=0x08854c08 _ZThn16_N21CCarComfortBAPHandlerD0Ev=0x08854b38 */
+/* asmtree-syms: _ZN15CCarHandlerBaseD2Ev=0x088578a8 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN21CCarComfortBAPHandlerC1EPv=0x08856bbc _ZTV21CCarComfortBAPHandler=0x0966d75c _ZN21CCarComfortBAPHandlerD0Ev=0x08854b44 _ZN21CCarComfortBAPHandlerD1Ev=0x08854c14 _ZdlPv=0x0807e414 _ZThn16_N21CCarComfortBAPHandlerD1Ev=0x08854c08 _ZThn16_N21CCarComfortBAPHandlerD0Ev=0x08854b38 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 #include "CCarHandlerBase.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceComfortBAPHandler __asm__("d_09cfe0b0");
-
-class CVMValue {
-public:
-    CVMValue(int type);
-    ~CVMValue();
-    char m_pad[24];
-};
 
 class CCarRecord {
 public:
@@ -50,7 +44,7 @@ public:
     unsigned char m_67;
     int m_68;
     int m_72;
-    CVMValue m_value;
+    CHBMemoryStream m_value;
     int m_100;
 };
 

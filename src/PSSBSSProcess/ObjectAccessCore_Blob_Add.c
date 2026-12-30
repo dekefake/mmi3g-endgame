@@ -13,7 +13,7 @@ int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
 int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
-int Unidb_LastInsertRowid(void *db) __asm__("FUN_080b4c08");
+long long Unidb_LastInsertRowid(void *db) __asm__("FUN_080b4c08");
 int Unidb_Prepare(void *db, const char *sql, int n, void **stmt, const char **tail) __asm__("FUN_080b4c88");
 int Unidb_BindBlob(void *stmt, int i, const void *p, int n, void (*del)(void *)) __asm__("FUN_080b4cf4");
 int Unidb_Step(void *stmt) __asm__("FUN_080b4d80");
@@ -77,7 +77,6 @@ int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int t
                 ret = 7;
                 ObjectAccessCore_FreeResult(&err);
             } else {
-                __asm__ __volatile__ ("" : "=z" (rowid));
                 rowid = Unidb_LastInsertRowid(core->db);
                 if (Unidb_Reset(stmt) != 0) {
                     ret = 7;

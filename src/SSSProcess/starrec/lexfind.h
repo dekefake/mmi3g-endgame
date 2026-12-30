@@ -1,4 +1,6 @@
 #include <stdarg.h>
+#include "lexcols.h"
+#include "rps.h"
 
 struct LexTab {
     int f0[9];
@@ -74,46 +76,7 @@ struct LexFind {
     int f360;
 };
 
-struct PhoneRule {
-    unsigned char len;
-    unsigned char context;
-    unsigned char code;
-    unsigned char mask;
-};
-
-struct PhoneGroup {
-    unsigned char code;
-    unsigned char mask;
-    unsigned char nrules;
-    unsigned char ncodes;
-};
-
-struct LexCols {
-    int nrules;
-    int firstRule;
-    struct PhoneGroup *altGroups;
-    int firstCode;
-    struct PhoneRule *rules;
-    int f20;
-    short *codes;
-    short *models;
-    int f32;
-    struct PhoneGroup *groups;
-    short boundary;
-    int size;
-    short *right;
-    short *mid;
-    short *left;
-    unsigned char *marks;
-    int nlanguages;
-};
-
-struct Rps {
-    void *items;
-    int count;
-    int f8;
-    char *buf;
-};
+struct StarRecCodeBook;
 
 void *internStarRec_PAL_malloc(int size);
 void *internStarRec_PAL_realloc(void *p, int size);
@@ -121,39 +84,35 @@ void internStarRec_PAL_free(void *p);
 int StarRec_PAL_MutexInitMemPtr(void **m, void *mem, int size);
 void *StarRec_PAL_memcpy(void *dst, const void *src, int size);
 void *StarRec_PAL_memset(void *p, int c, int size);
-int StarRec_PAL_strlen(const void *s);
+int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strcat(char *dst, const char *src);
 int StarRec_PAL_vfprintf(void *file, const char *format, va_list ap);
 int StarRec_PAL_fflush(void *file);
 void *memset(void *p, int c, unsigned int size);
 
-void *Rps_GetValue(struct Rps *rps, const char *name) __asm__("FUN_081045e4");
-int Rps_CopyText(void *value, const char *text, int len) __asm__("FUN_08104598");
 int StarRecPhone_IsClass(short code, short cls) __asm__("FUN_08100bbc");
-int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messageSize, int old, int len, const char *names,
+int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messageSize, int old, int len,
+    const char *names,
     int nameSize, int *nlangs) __asm__("FUN_081067b8");
 void LexFind_LoadNext(struct LexFind *find) __asm__("FUN_08107110");
-int LexFind_Read(struct LexFind *find, void **a, void **out, unsigned short *b, unsigned short *c) __asm__("FUN_08107324");
-int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c, void *d, int compound)
+int LexFind_Read(struct LexFind *find, void **a, void **out, unsigned short *b,
+    unsigned short *c) __asm__("FUN_08107324");
+int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c,
+    void *d, int compound)
     __asm__("FUN_081075f8");
-int LexFind_GetText(struct LexFind *find, const char *text, int *found, unsigned short *left, unsigned short *right, int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
+int LexFind_GetText(struct LexFind *find, const char *text, int *found, unsigned short *left, unsigned short *right,
+    int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
 extern int lexFind_cryptoReady;
 void CRYPTO_InitData(void);
 void CRYPTO_EnCodeString(const void *src, void *dst);
 void CRYPTO_DeCodeString(const void *src, void *dst);
 int UTF8_Code(unsigned short code, char **out, int *left);
-int Rps_SetText(struct Rps *rps, const char *name, const char *text) __asm__("FUN_08104608");
-void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
 void *StarRecMutex_CreateIn(void *mem, int size) __asm__("FUN_081052bc");
-int LexCols_Grow(struct LexCols *cols, int index) __asm__("FUN_08105334");
-int StarRecPhone_ToModels(struct LexCols *cols, const short *from, short *to, int count, int *max, int mode)
-    __asm__("FUN_081056d4");
 void StarRecCodes_Delete(short *a, short *b, short *c, int len, int count, int pos) __asm__("FUN_081053f8");
 void StarRecCodes_MarkContexts(unsigned char *marks, int count, const short *right, const short *mid, const short *left)
     __asm__("FUN_08105444");
-void LexCols_Free(struct LexCols **handle) __asm__("FUN_08105518");
-void StarRecCodeBook_Free(struct StarRecCodeBook **handle) __asm__("FUN_08105690");
+void StarRecModel_Free(struct StarRecCodeBook **handle) __asm__("FUN_08105690");
 int LexTab_ReadOffset(const unsigned char *table, int index) __asm__("FUN_08105e44");
 void LexTab_Free(struct LexTab *tab) __asm__("FUN_08105e68");
 void Lex_ReadBits(const unsigned char **pos, unsigned short *bits, const unsigned short *table)
@@ -167,7 +126,8 @@ int LexFind_HasNext(struct LexFind *find, int *more) __asm__("FUN_081070d8");
 void LexFind_SkipToMatch(struct LexFind *find) __asm__("FUN_08107208");
 int LexFind_Start(struct LexFind *find, unsigned short left, unsigned short right) __asm__("FUN_081072a8");
 int LexFind_Peek(struct LexFind *find, void *a, void **out, void *b, void *c) __asm__("FUN_08107554");
-int Lex_Get(struct LexFind *find, const unsigned short *word, int len, void *a, void *b, void *c, int compound) __asm__("FUN_081077fc");
+int Lex_Get(struct LexFind *find, const unsigned short *word, int len, void *a, void *b, void *c,
+    int compound) __asm__("FUN_081077fc");
 int LexFind_Next(struct LexFind *find, void *a, void **out, void *b, void *c) __asm__("FUN_0810782c");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
 int DynBuf_AddItem(void **data, int *size, int *count, int itemSize, int step, const char *caller)

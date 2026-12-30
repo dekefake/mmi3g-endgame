@@ -1,36 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct ScoreRange {
-    int from;
-    int to;
-    int f8[4];
-    int score;
-};
-
-struct ScoreRanges {
-    int count;
-    int size;
-    struct ScoreRange *ranges;
-};
-
-struct ScoreTable {
-    int f0[4];
-    int *left;
-    int total;
-    int size;
-    int f28[20];
-    int error;
-};
-
 #define LEFT(chart, from, to) \
-    ((chart)->left[((chart)->size - (from)) * ((chart)->size - (from) - 1) / 2 + ((chart)->size - (to))])
+    ((chart)->left[((chart)->length - (from)) * ((chart)->length - (from) - 1) / 2 + ((chart)->length - (to))])
 
 int chartScores_once = 0;
 
-void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges) __asm__("FUN_081134c0");
-
-void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges)
+void Chart_InitScores(struct Chart *chart, const struct ChartWords *words)
 {
     int n;
     int i;
@@ -39,8 +15,8 @@ void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges
     int length;
     int best;
 
-    chart->size = ranges->size;
-    n = chart->size * (chart->size + 1) / 2;
+    chart->length = words->size;
+    n = chart->length * (chart->length + 1) / 2;
     chart->left = internStarRec_PAL_calloc(4, n);
     if (chart->left == 0) {
         CHART_FAIL(chart, chartScores_once);
@@ -48,14 +24,14 @@ void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges
     }
     for (j = 0; j < n; j++)
         chart->left[j] = 0x7fffffff;
-    for (j = 0; j < ranges->count; j++) {
-        int *left = &LEFT(chart, ranges->ranges[j].from, ranges->ranges[j].to);
+    for (j = 0; j < words->count; j++) {
+        int *left = &LEFT(chart, words->words[j].from, words->words[j].to);
 
-        if (*left > ranges->ranges[j].score)
-            *left = ranges->ranges[j].score;
+        if (*left > words->words[j].score)
+            *left = words->words[j].score;
     }
-    for (length = 2; length <= chart->size; length++) {
-        for (i = 0; (j = i + length) <= chart->size; i++) {
+    for (length = 2; length <= chart->length; length++) {
+        for (i = 0; (j = i + length) <= chart->length; i++) {
             best = LEFT(chart, i, j);
             for (k = i + 1; k < j; k++)
                 if (LEFT(chart, i, k) + LEFT(chart, k, j) < best)
@@ -63,5 +39,5 @@ void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges
             LEFT(chart, i, j) = best;
         }
     }
-    chart->total = LEFT(chart, 0, chart->size);
+    chart->total = LEFT(chart, 0, chart->length);
 }

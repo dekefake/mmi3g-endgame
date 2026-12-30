@@ -1,137 +1,46 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _GLOBAL__D_processEventTrace=0x080c338c _GLOBAL__I_processEventTrace=0x080c3370 _Z41__static_initialization_and_destruction_0ii=0x080c2ff8 _ZGVN11CGNullPointIiE4nullE=0x09a61774 _ZN11CGNullPointIiE4nullE=0x09a64004 _ZN11CHBTraceArgC1ER15CHBTraceCommandPKci=0x0807b6ec _ZN11CHBTraceArgD1Ev=0x0807b710 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 distanceParameter=0x09a6c620 distanceToNextManeuverCommand=0x09a6c630 folderParameter=0x09a6c5e8 plotIZCommand=0x09a6c5f8 processEventForTimerTrace=0x09a6c6a0 processEventTrace=0x09a6c6ac requestNextIntersectionTrace=0x09a6c670 resultResult=0x09a6c618 resultResult2=0x09a6c5d0 selectDisplayManeuverTrace=0x09a6c694 selectSignTrace=0x09a6c664 setDistanceToNextManeuverTrace=0x09a6c658 setRouteInfoDataTrace=0x09a6c64c setVisibleTrace=0x09a6c67c stateParameter=0x09a6c5d8 textString=0x09a6c614 tryToCreateJunctionTrace=0x09a6c688 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 #include "CHBString.h"
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+#include "CGSharedStatics.h"
 
-class CParameterInfo;
-class CRequestInfo;
-class CResultInfo;
-typedef void (*RequestHandler)();
+extern const char processEventTraceName[] __asm__("s_093e1944");
+extern const char processEventForTimerTraceName[] __asm__("s_093e1970");
+extern const char selectDisplayManeuverTraceName[] __asm__("s_093e19a4");
+extern const char tryToCreateJunctionTraceName[] __asm__("s_093e19d8");
+extern const char setVisibleTraceName[] __asm__("s_093e1a0c");
+extern const char requestNextIntersectionTraceName[] __asm__("s_093e1a34");
+extern const char selectSignTraceName[] __asm__("s_093e1a6c");
+extern const char setDistanceToNextManeuverTraceName[] __asm__("s_093e1a94");
+extern const char setRouteInfoDataTraceName[] __asm__("s_093e1acc");
+CHBTraceCommandHandler distanceToNextManeuverHandler __asm__("FUN_080c0878");
+extern const char distanceToNextManeuverCommandName[] __asm__("s_093e1afc");
+extern const char distanceToNextManeuverCommandHelp[] __asm__("s_093e1b20");
+extern const char distanceName[] __asm__("s_093e1b34");
+extern const char resultName[] __asm__("s_093e1b40");
+extern const char textText[] __asm__("s_093e1b48");
+CHBTraceCommandHandler plotIZHandler __asm__("FUN_080c0788");
+extern const char plotIZCommandName[] __asm__("s_093e1b4c");
+extern const char plotIZCommandHelp[] __asm__("s_093e1b60");
+extern const char folderName[] __asm__("s_093e1b88");
+extern const char stateName[] __asm__("s_093e1b90");
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void parameterInfoInit(CParameterInfo *info, CRequestInfo *request, const char *name, int type) __asm__("FUN_0807b720");
-void resultInfoInit(CResultInfo *info, CRequestInfo *request, const char *name, int type) __asm__("FUN_0807b6ec");
-void constructString(CHBString *string, const char *text) __asm__("FUN_08078040");
-void resultInfoFini(CResultInfo *info) __asm__("FUN_0807b710");
-void parameterInfoFini(CParameterInfo *info) __asm__("FUN_0807b794");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-void destroyString(CHBString *string) __asm__("FUN_08077774");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09a6c6ac");
-extern const char textProcessEvent[] __asm__("s_093e1944");
-extern const CHBTraceInfo traceProcessEventForTimer __asm__("d_09a6c6a0");
-extern const char textProcessEventForTimer[] __asm__("s_093e1970");
-extern const CHBTraceInfo traceSelectDisplayManeuver __asm__("d_09a6c694");
-extern const char textSelectDisplayManeuver[] __asm__("s_093e19a4");
-extern const CHBTraceInfo traceTryToCreateJunction __asm__("d_09a6c688");
-extern const char textTryToCreateJunction[] __asm__("s_093e19d8");
-extern const CHBTraceInfo traceSetVisible __asm__("d_09a6c67c");
-extern const char textSetVisible[] __asm__("s_093e1a0c");
-extern const CHBTraceInfo traceRequestNextIntersection __asm__("d_09a6c670");
-extern const char textRequestNextIntersection[] __asm__("s_093e1a34");
-extern const CHBTraceInfo traceSelectSign __asm__("d_09a6c664");
-extern const char textSelectSign[] __asm__("s_093e1a6c");
-extern const CHBTraceInfo traceSetDistanceToNextManeuver __asm__("d_09a6c658");
-extern const char textSetDistanceToNextManeuver[] __asm__("s_093e1a94");
-extern const CHBTraceInfo traceSetRouteInfoData __asm__("d_09a6c64c");
-extern const char textSetRouteInfoData[] __asm__("s_093e1acc");
-extern CRequestInfo requestInfoMapViewerJVDistanceToNextManeuver __asm__("d_09a6c630");
-void handleMapViewerJVDistanceToNextManeuver() __asm__("FUN_080c0878");
-extern const char nameMapViewerJVDistanceToNextManeuver[] __asm__("s_093e1afc");
-extern const char helpMapViewerJVDistanceToNextManeuver[] __asm__("s_093e1b20");
-extern CParameterInfo parameterInfoMapViewerJVDistanceToNextManeuverDistance __asm__("d_09a6c620");
-extern const char textDistance[] __asm__("s_093e1b34");
-extern CResultInfo resultInfoMapViewerJVDistanceToNextManeuverResult __asm__("d_09a6c618");
-extern const char textResult[] __asm__("s_093e1b40");
-extern CHBString stringJv __asm__("d_09a6c614");
-extern const char textJv[] __asm__("s_093e1b48");
-extern CRequestInfo requestInfoMapViewerJVPlotIZ __asm__("d_09a6c5f8");
-void handleMapViewerJVPlotIZ() __asm__("FUN_080c0788");
-extern const char nameMapViewerJVPlotIZ[] __asm__("s_093e1b4c");
-extern const char helpMapViewerJVPlotIZ[] __asm__("s_093e1b60");
-extern CParameterInfo parameterInfoMapViewerJVPlotIZFolder __asm__("d_09a6c5e8");
-extern const char textFolder[] __asm__("s_093e1b88");
-extern CParameterInfo parameterInfoMapViewerJVPlotIZState __asm__("d_09a6c5d8");
-extern const char textState[] __asm__("s_093e1b90");
-extern CResultInfo resultInfoMapViewerJVPlotIZResult __asm__("d_09a6c5d0");
-
-void staticInitGMapJVView(int initialize, int priority) __asm__("FUN_080c2ff8");
-
-void staticInitGMapJVView(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullPositionGuard == 1) {
-            nullPosition.m_first = 0;
-            nullPosition.m_second = 0;
-        }
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEventForTimer, textProcessEventForTimer);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSelectDisplayManeuver, textSelectDisplayManeuver);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTryToCreateJunction, textTryToCreateJunction);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetVisible, textSetVisible);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRequestNextIntersection, textRequestNextIntersection);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSelectSign, textSelectSign);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetDistanceToNextManeuver, textSetDistanceToNextManeuver);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetRouteInfoData, textSetRouteInfoData);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoMapViewerJVDistanceToNextManeuver, handleMapViewerJVDistanceToNextManeuver, nameMapViewerJVDistanceToNextManeuver, helpMapViewerJVDistanceToNextManeuver);
-    if (int now = priority == 0xffff && initialize == 1)
-        parameterInfoInit(&parameterInfoMapViewerJVDistanceToNextManeuverDistance, &requestInfoMapViewerJVDistanceToNextManeuver, textDistance, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoMapViewerJVDistanceToNextManeuverResult, &requestInfoMapViewerJVDistanceToNextManeuver, textResult, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructString(&stringJv, textJv);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoMapViewerJVPlotIZ, handleMapViewerJVPlotIZ, nameMapViewerJVPlotIZ, helpMapViewerJVPlotIZ);
-    if (int now = priority == 0xffff && initialize == 1)
-        parameterInfoInit(&parameterInfoMapViewerJVPlotIZFolder, &requestInfoMapViewerJVPlotIZ, textFolder, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        parameterInfoInit(&parameterInfoMapViewerJVPlotIZState, &requestInfoMapViewerJVPlotIZ, textState, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        resultInfoInit(&resultInfoMapViewerJVPlotIZResult, &requestInfoMapViewerJVPlotIZ, textResult, 2);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoMapViewerJVPlotIZResult);
-    if (int now = priority == 0xffff && initialize == 0)
-        parameterInfoFini(&parameterInfoMapViewerJVPlotIZState);
-    if (int now = priority == 0xffff && initialize == 0)
-        parameterInfoFini(&parameterInfoMapViewerJVPlotIZFolder);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoMapViewerJVPlotIZ);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyString(&stringJv);
-    if (int now = priority == 0xffff && initialize == 0)
-        resultInfoFini(&resultInfoMapViewerJVDistanceToNextManeuverResult);
-    if (int now = priority == 0xffff && initialize == 0)
-        parameterInfoFini(&parameterInfoMapViewerJVDistanceToNextManeuverDistance);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoMapViewerJVDistanceToNextManeuver);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetRouteInfoData);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetDistanceToNextManeuver);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSelectSign);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRequestNextIntersection);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetVisible);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTryToCreateJunction);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSelectDisplayManeuver);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEventForTimer);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-}
+template const CGNullPoint<int> CGNullPoint<int>::null;
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo processEventForTimerTrace(processEventForTimerTraceName);
+CHBTraceInfo selectDisplayManeuverTrace(selectDisplayManeuverTraceName);
+CHBTraceInfo tryToCreateJunctionTrace(tryToCreateJunctionTraceName);
+CHBTraceInfo setVisibleTrace(setVisibleTraceName);
+CHBTraceInfo requestNextIntersectionTrace(requestNextIntersectionTraceName);
+CHBTraceInfo selectSignTrace(selectSignTraceName);
+CHBTraceInfo setDistanceToNextManeuverTrace(setDistanceToNextManeuverTraceName);
+CHBTraceInfo setRouteInfoDataTrace(setRouteInfoDataTraceName);
+CHBTraceCommand distanceToNextManeuverCommand(distanceToNextManeuverHandler, distanceToNextManeuverCommandName, distanceToNextManeuverCommandHelp);
+CHBTraceCommandParameter distanceParameter(distanceToNextManeuverCommand, distanceName, 2);
+CHBTraceArg resultResult(distanceToNextManeuverCommand, resultName, 2);
+CHBString textString(textText);
+CHBTraceCommand plotIZCommand(plotIZHandler, plotIZCommandName, plotIZCommandHelp);
+CHBTraceCommandParameter folderParameter(plotIZCommand, folderName, 2);
+CHBTraceCommandParameter stateParameter(plotIZCommand, stateName, 1);
+CHBTraceArg resultResult2(plotIZCommand, resultName, 2);

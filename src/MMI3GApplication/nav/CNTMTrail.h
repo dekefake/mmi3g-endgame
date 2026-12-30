@@ -36,6 +36,7 @@ class CTrailMetaInfo {
 public:
     const SMetaInfoData *data() const __asm__("FUN_0820cca8");
     bool assign(const CTrailText &text) __asm__("FUN_0820cd18");
+    int value_5() const __asm__("FUN_08ea0364");
 };
 
 struct SWayPoint {
@@ -93,6 +94,7 @@ public:
 
     static CNTMTrailManager &instance() __asm__("FUN_0820c9d8");
 
+    CNTMTrail *trail(unsigned id) __asm__("FUN_0820ca98");
     void findFirst() __asm__("FUN_0820c77e");
     bool registerTrail(unsigned id) __asm__("FUN_0820c7b0");
     unsigned short createTrail() __asm__("FUN_0820c7f8");

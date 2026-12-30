@@ -1,0 +1,27 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
+unsigned int StarRec_PAL_strlen(const char *s);
+void *internStarRec_PAL_malloc(unsigned int n);
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
+
+int GcfGdm_ChanSendRack(struct GdmChan *c)
+{
+    int ret = 0;
+    void *queue = 0;
+    unsigned int n;
+    char *msg;
+
+    if (c == 0) {
+        ret = 1;
+    } else if (GcfGdmData_GetQueue(c->ctx, &queue) != 0) {
+        ret = 4;
+    } else {
+        n = StarRec_PAL_strlen("INTERNAL_SEND_RACK;") + 1;
+        msg = internStarRec_PAL_malloc(n);
+        if (msg == 0 || StarRec_PAL_strncpy(msg, "INTERNAL_SEND_RACK;", n) == 0 || MsgQueue_SendMsg(queue, msg,
+            0x100) != 0)
+            ret = 4;
+    }
+    return ret;
+}

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
-/* asmtree-syms: _ZTV7CNdrLog=0x0992f3e0 memset=0x0804b7cc vsnprintf=0x08049d70 slogf=0x0804b660 atexit=0x0804bfac __progname=0x09a611e0 pthread_self=0x0804c3f0 */
+/* asmtree-syms: _ZTV7CNdrLog=0x0992f3e0 memset=0x0804b7cc vsnprintf=0x08049d70 slogf=0x0804b660 atexit=0x0804bfac __progname=0x09a611e0 pthread_self=0x0804c3f0 _ZGVZN7CNdrLog8instanceEvE3log=0x09d767d8 __tcf_0=0x08f56fe4 _ZZN7CNdrLog8instanceEvE3log=0x09d767e0 _ZN7CNdrLogD1Ev=0x08f56fcc */
 #include "ndrTrace.h"
 
 extern "C" {
@@ -19,15 +19,12 @@ enum { NDR_MODULE = 114, SLOG_NDR = 20001 };
 
 void multicoreLogV(int module, int kind, const char *format, va_list arguments) __asm__("FUN_08181990");
 int writeLog(int id, int severity, const char *format, va_list arguments) __asm__("FUN_08f5701c");
-void destroyLog() __asm__("FUN_08f56fe4");
 
 extern NdrTraceOutput traceCritical __asm__("d_09a5c460");
 extern NdrTraceOutput traceError __asm__("d_09a5c464");
 extern NdrTraceOutput traceStandard __asm__("d_09a5c468");
 extern NdrTraceOutput traceInfo __asm__("d_09a5c46c");
 extern short logCode __asm__("d_09a5c470");
-extern char isLogReady __asm__("d_09d767d8");
-extern CNdrLog logInstance __asm__("d_09d767e0");
 extern const char sCritical[] __asm__("s_0992f374");
 extern const char sError[] __asm__("s_0992f390");
 extern const char sStandard[] __asm__("s_0992f3a8");
@@ -101,12 +98,8 @@ void multicoreInfo(const char *format, va_list arguments)
 
 CNdrLog &CNdrLog::instance()
 {
-    if (!isLogReady) {
-        new (&logInstance) CNdrLog;
-        isLogReady = 1;
-        atexit(destroyLog);
-    }
-    return logInstance;
+    static CNdrLog log;
+    return log;
 }
 
 int writeLog(int id, int severity, const char *format, va_list arguments)

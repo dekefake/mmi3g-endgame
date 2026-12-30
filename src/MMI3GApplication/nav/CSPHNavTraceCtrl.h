@@ -81,6 +81,8 @@ public:
     void responseRecording() __asm__("FUN_085ab37c");
     void requestRenameTrace() __asm__("FUN_085aab7c");
     void requestStartGuidance() __asm__("FUN_085aac98");
+    void requestDeleteTrace() __asm__("FUN_085aaa60");
+    void requestDeleteAllTraces() __asm__("FUN_085aa944");
     void requestStoreTrace() __asm__("FUN_085aadb4");
 
 private:
@@ -101,7 +103,7 @@ public:
     CNavSegmentId m_routeSegmentId;
     int m_renameTraceID;
     CHBString m_renameName;
-    int m_120;
+    int m_deleteTraceID;
     CSegmentId m_segmentId;
 };
 
@@ -112,6 +114,8 @@ public:
     virtual void processEvent(const CSGNavAppNotificationEvent &event);
     virtual void processEvent(const CSGNavRouteMemoryNotificationEvent &event);
     void requestTrStoreTrace(const CHBString &name) __asm__("FUN_08591c10");
+    void requestTrDeleteTrace(const int &traceID) __asm__("FUN_08591d50");
+    void requestTrDeleteAllTraces() __asm__("FUN_08591de4");
     void requestTrRenameTrace(const int &traceID, const CHBString &name) __asm__("FUN_08591ca8");
     void requestTrStartGuidance(const int &traceID, const CSegmentId &segmentId) __asm__("FUN_08591e68");
 

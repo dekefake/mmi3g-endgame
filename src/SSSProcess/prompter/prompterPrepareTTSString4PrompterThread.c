@@ -16,8 +16,6 @@ struct PromptPreProc {
     unsigned int size;
 };
 
-int StarRec_DecoderMgr_GetParam(void *mgr, void *decoder, const char *name, void *value,
-                                void *size) __asm__("FUN_0809ea00");
 int prompterSendPlayTTSWaitDomainResp(struct GCFStruct *gcf, void *cdispatcher,
                                       const char *status) __asm__("FUN_0805b098");
 int prompterSendAbortPlayTTSDomainResp(struct GCFStruct *gcf, void *cdispatcher,
@@ -35,7 +33,7 @@ int prompterPrepareTTSString4PrompterThread(struct PromptInst *inst, struct Prom
         if (inst->runningMutex == 0) {
             CDispatcher_SendError2Router(inst->cdispatcher,
                 "prompterPrepareTTSString4PrompterThread: Invalid parameter pPromptInstHdl->pPromptRunningMutex");
-        } else if (inst->f100 == 0) {
+        } else if (inst->decoderMgr == 0) {
             CDispatcher_SendError2Router(inst->cdispatcher,
                 "prompterPrepareTTSString4PrompterThread: Invalid parameter pPromptInstHdl->pDecoderMgr");
         } else if (inst->ttsDecoder == 0) {
@@ -53,7 +51,7 @@ int prompterPrepareTTSString4PrompterThread(struct PromptInst *inst, struct Prom
                     "prompterPrepareTTSString4PrompterThread:  StarRec_PAL_MutexWait() failed");
             }
             if (inst->shutdownRunning != 1 && inst->f252 != 1 && inst->aborted != 1) {
-                inst->job = inst->ttsDecoder;
+                inst->activeDecoder = inst->ttsDecoder;
                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterPrepareTTSString4PrompterThread:  StarRec_PAL_MutexSignal() failed");
@@ -65,7 +63,7 @@ int prompterPrepareTTSString4PrompterThread(struct PromptInst *inst, struct Prom
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterPrepareTTSString4PrompterThread:  There are data stored in the reserved element");
                 } else {
-                    if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, "PreProcData", (void *)data->data,
+                    if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, "PreProcData", (void *)data->data,
                                                     &data->elem->size) != 0) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterPrepareTTSString4PrompterThread: StarRec_DecoderMgr_GetParam() failed");
@@ -79,7 +77,7 @@ int prompterPrepareTTSString4PrompterThread(struct PromptInst *inst, struct Prom
                         if (data->elem->data == 0) {
                             CDispatcher_SendError2Router(inst->cdispatcher,
                                 "prompterPrepareTTSString4PrompterThread: Can not allocate memory");
-                        } else if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, "PreProcData",
+                        } else if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, "PreProcData",
                                                                data->elem->data, &data->elem->size) != 0) {
                             CDispatcher_SendError2Router(inst->cdispatcher,
                                 "prompterPrepareTTSString4PrompterThread: StarRec_DecoderMgr_GetParam() preproc "
@@ -103,7 +101,7 @@ int prompterPrepareTTSString4PrompterThread(struct PromptInst *inst, struct Prom
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterPrepareTTSString4PrompterThread:  StarRec_PAL_MutexWait() failed");
             }
-            inst->job = 0;
+            inst->activeDecoder = 0;
             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                 CDispatcher_SendError2Router(inst->cdispatcher,
                     "prompterPrepareTTSString4PrompterThread:  StarRec_PAL_MutexSignal() failed");

@@ -52,7 +52,7 @@ void d08839864(char *self)
     *(char **)s7 = v6_08839618;
     *(char **)s5 = v7_08839618;
     *(char **)s8 = v8_08839618;
-    register int k __asm__("r0") = 0x80;
+    int k = 0x80;
     *(char **)(self + k) = v9_08839618;
     k += 28;
     *(char **)sb = va_08839618;

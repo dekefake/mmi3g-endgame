@@ -61,8 +61,8 @@ class CGAllocLogDevCtrl : public CGGenLogDevCtrl {
 public:
     CGAllocLogDevCtrl(int address, CLogDevDiagnostics *diagnostics);
     virtual ~CGAllocLogDevCtrl();
-    virtual int allocateErrorRetries(const unsigned char &code, const CMostPayload &data);
-    virtual int deallocateErrorRetries(const unsigned char &code, const CMostPayload &data);
+    virtual int allocateErrorRetries(const unsigned char &code, const CHBMemoryStream &data);
+    virtual int deallocateErrorRetries(const unsigned char &code, const CHBMemoryStream &data);
     virtual int allocateTimeoutRetries();
     virtual int deallocateTimeoutRetries();
 

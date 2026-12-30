@@ -1,6 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN10CHBAddressC1ERKS_=0x08072692 _ZN13CHBRequestKeyC1EiiRK10CHBAddress=0x080604ec */
 
+
+
+
+
+
 struct CHBAddress {
     CHBAddress(const CHBAddress &o);
     int m_0;
@@ -37,6 +42,41 @@ struct CSPHSoundRequest {
     int m_88;
 
     CHBAddress sender() const { return m_sender; }
+};
+
+class Attribute100 {
+public:
+    Attribute100 &operator=(const Attribute100 &other) __asm__("FUN_091aa286");
+
+    int m_0;
+};
+
+class Attribute92 {
+public:
+    Attribute92 &operator=(const Attribute92 &other) __asm__("FUN_091aa242");
+
+    int m_0;
+};
+
+class Attribute84 {
+public:
+    Attribute84 &operator=(const Attribute84 &other) __asm__("FUN_091aa202");
+
+    int m_0;
+};
+
+class Attribute36 {
+public:
+    Attribute36 &operator=(const Attribute36 &other) __asm__("FUN_091aa06c");
+
+    int m_0;
+};
+
+class Attribute20 {
+public:
+    Attribute20 &operator=(const Attribute20 &other) __asm__("FUN_091a9fe4");
+
+    int m_0;
 };
 
 class CSPHSoundStub {
@@ -111,10 +151,26 @@ public:
     virtual void request67(const int &, const int &);
     virtual void request68(const int &, const int &);
     void handleRequest(const CSPHSoundRequest &msg) __asm__("FUN_091ab0f4");
+    void set220(const Attribute100 &value) __asm__("FUN_091ac2b8");
+    void notify(unsigned id) __asm__("FUN_091ab950");
+    void set200(const Attribute92 &value) __asm__("FUN_091ac378");
+    void set192(const Attribute84 &value) __asm__("FUN_091ac3a8");
+    void set144(const Attribute36 &value) __asm__("FUN_091ac4c8");
+    void set128(const Attribute20 &value) __asm__("FUN_091ac528");
 
 private:
     char m_4[96];
     int m_100;
+    int m_pad104[6];
+    Attribute20 m_128;
+    int m_pad132[3];
+    Attribute36 m_144;
+    int m_pad148[11];
+    Attribute84 m_192;
+    int m_pad196;
+    Attribute92 m_200;
+    int m_pad204[4];
+    Attribute100 m_220;
 };
 
 void CSPHSoundStub::handleRequest(const CSPHSoundRequest &msg)
@@ -248,4 +304,34 @@ void CSPHSoundStub::handleRequest(const CSPHSoundRequest &msg)
         }
         m_100 = 0;
     }
+}
+
+void CSPHSoundStub::set220(const Attribute100 &value)
+{
+    m_220 = value;
+    notify(-1073741811);
+}
+
+void CSPHSoundStub::set200(const Attribute92 &value)
+{
+    m_200 = value;
+    notify(-1073741813);
+}
+
+void CSPHSoundStub::set192(const Attribute84 &value)
+{
+    m_192 = value;
+    notify(-1073741816);
+}
+
+void CSPHSoundStub::set144(const Attribute36 &value)
+{
+    m_144 = value;
+    notify(-1073741821);
+}
+
+void CSPHSoundStub::set128(const Attribute20 &value)
+{
+    m_128 = value;
+    notify(-1073741823);
 }

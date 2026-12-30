@@ -12,11 +12,11 @@ static inline const char *GetNrOfPatterns(struct SSDsrEnroll *enroll, const char
         }
         status = "DSR_ERROR";
     } else {
-        rc = DSR_GetParam(SSDsr_GetF12(enroll->dsr), 521, rulename, value);
+        rc = DsrF_GetStarRecParam(SSDsr_GetHandle(enroll->dsr), 521, rulename, value);
         if (rc == 0) {
             status = "DSR_OK";
         } else {
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetNrOfPatterns: SSDsr_SetErrorMsg() failed");
             }
             status = "DSR_ERROR";
@@ -45,7 +45,7 @@ int DSR_GetNrOfPatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg)
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetNrOfPatterns: SSDsr_SetErrorMsg() failed");
     }
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_GetNrOfPatterns: Invalid message type");
         return 1;
     }

@@ -13,11 +13,14 @@ struct SScoutResult {
     int isFinished() const __asm__("FUN_0820a0b2");
     int isFailed() const __asm__("FUN_0820a0c2");
     void setFinished() __asm__("FUN_0820a0a0");
+    int get24_2() const __asm__("FUN_081fd2e0");
 
     int m_way;
     int m_4;
     int m_error;
     int m_status;
+    int m_pad16[2];
+    int m_24;
 };
 
 class CScoutParameter {

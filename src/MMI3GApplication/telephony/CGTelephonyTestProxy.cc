@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN17CTelRoleNamesListC1Ev=0x080642b0 _ZN17CTelRoleNamesListD1Ev=0x0804d4b0 _ZN20CTelephonyTestClientC1Ev=0x08421fe0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CTelephonyTestClientC1Ev=0x08421fe0 */
 #include "../hb/CHBString.h"
 #include "../hb/CHBTrace.h"
+#include "CHBStringList.h"
 
 struct CConsoleCommand;
 struct CConsoleArg;
@@ -10,20 +11,6 @@ void getArgInt(CConsoleCommand *command, CConsoleArg *argument, int *value) __as
 void getArgString(CConsoleCommand *command, CConsoleArg *argument, CHBString *value) __asm__("FUN_0807c09c");
 
 enum { TELEPHONY_ATTRIBUTES = 34 };
-
-class CTelRoleNamesList {
-public:
-    CTelRoleNamesList();
-    ~CTelRoleNamesList();
-    int count() const { return m_count; }
-    const CHBString &operator[](int i) const __asm__("FUN_080643b4");
-
-private:
-    int m_count;
-    int m_capacity;
-    CHBString *m_data;
-    CHBString m_default;
-};
 
 class CTelephonyTestClient {
 public:
@@ -36,7 +23,7 @@ private:
 
 class CSGTelephonyProxy {
 public:
-    static void availableRoleNames(CTelRoleNamesList &names) __asm__("FUN_0846f810");
+    static void availableRoleNames(CHBStringList &names) __asm__("FUN_0846f810");
     static CSGTelephonyProxy *createProxy(const char *roleName) __asm__("FUN_0846f874");
     static void destroyProxy(CSGTelephonyProxy *proxy) __asm__("FUN_0846f8e8");
     void requestNotification(unsigned id, CTelephonyTestClient *client) __asm__("FUN_0846f948");
@@ -63,7 +50,7 @@ int initTelephonyTestProxy()
     int instanceId;
     getArgString(&commandInitProxy, &argumentRoleName, &roleName);
     getArgInt(&commandInitProxy, &argumentInstanceId, &instanceId);
-    CTelRoleNamesList roleNames;
+    CHBStringList roleNames;
     CSGTelephonyProxy::availableRoleNames(roleNames);
     int i;
     for (i = 0; i < roleNames.count(); i++) {

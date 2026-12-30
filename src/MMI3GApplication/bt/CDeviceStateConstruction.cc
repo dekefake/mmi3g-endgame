@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN7SFBListD1Ev=0x08732308 _ZN7SCFListD1Ev=0x08732410 _ZN6S20ObjD1Ev=0x087322e0 _ZN9SDialRespD1Ev=0x08737078 _ZN20CNetworkProviderListD1Ev=0x08732378 _ZN16CSuppServiceInfoD1Ev=0x08736b3c _ZN13SDurationListD1Ev=0x087322b8 _ZN9SCallListD1Ev=0x08732260 _ZN17CTelPhoneIdentityD1Ev=0x08736a18 _ZN16SNetworkOperatorD1Ev=0x087368e8 _ZN23STelephonyRegisterStateD1Ev=0x08736bd4 _ZN14CTelephonyLockD1Ev=0x0873683c _ZN15CNadTemperatureD1Ev=0x087367c0 _ZN14CTelDeviceInfoD2Ev=0x08736718 _ZN12CDeviceStateD1Ev=0x087342a4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN7SFBListD1Ev=0x08732308 _ZN7SCFListD1Ev=0x08732410 _ZN6S20ObjD1Ev=0x087322e0 _ZN9SDialRespD1Ev=0x08737078 _ZN20CNetworkProviderListD1Ev=0x08732378 _ZN16CSuppServiceInfoD1Ev=0x08736b3c _ZN13SDurationListD1Ev=0x087322b8 _ZN9SCallListD1Ev=0x08732260 _ZN17CTelPhoneIdentityD1Ev=0x08736a18 _ZN16SNetworkOperatorD1Ev=0x087368e8 _ZN23STelephonyRegisterStateD1Ev=0x08736bd4 _ZN14CTelephonyLockD1Ev=0x0873683c _ZN15CNadTemperatureD1Ev=0x087367c0 _ZN14CTelDeviceInfoD2Ev=0x08736718 _ZN12CDeviceStateD1Ev=0x087342a4 */
+
+#include "CHBStringList.h"
 
 class CTelDeviceInfo {
 public:
     ~CTelDeviceInfo();
 
     int m_0[5];
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
 };
 
 class SFBList {
@@ -129,8 +124,8 @@ private:
     int m_196[21];
     CSuppServiceInfo m_280;
     int m_284[4];
-    CHBSqlStringList m_300;
-    int m_304[5];
+    CHBStringList m_300;
+    int m_316[2];
     CNetworkProviderList m_324;
     int m_328[5];
     SDialResp m_348;
@@ -141,7 +136,7 @@ private:
     int m_464[6];
     SFBList m_488;
     int m_492[7];
-    CHBSqlStringList m_520;
+    CHBStringList m_520;
 };
 
 CDeviceState::~CDeviceState()

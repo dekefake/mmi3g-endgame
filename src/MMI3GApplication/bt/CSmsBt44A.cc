@@ -36,7 +36,7 @@ void f08987980(char *self, int st, unsigned long long key, int *lst, int *flag)
                         ok44A(*(void **)(p + 0x4f4));
                     }
                 } else {
-                    register int k __asm__("r9") = 0x4bc;
+                    const int k = 0x4bc;
                     int t;
                     int a;
                     int b;

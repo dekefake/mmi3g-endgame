@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBStubBase.h"
+
 class C_09638914_480 {
 public:
     C_09638914_480();
@@ -94,7 +96,7 @@ private:
     int m_4[38];
 };
 
-class CSGBluetoothCallbacksBase {
+class CSGBluetoothCallbacksBase : public CHBStubBase {
 public:
     CSGBluetoothCallbacksBase();
     virtual ~CSGBluetoothCallbacksBase();

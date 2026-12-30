@@ -21,20 +21,32 @@ struct CSPHTunerAnnouncementSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHTunerAnnouncementSAAttributes {
     char m_0[100];
@@ -96,59 +108,48 @@ void CSPHTunerAnnouncementSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(491, sourceFile);
     CSPHTunerAnnouncementSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_filterValid;
-        event->putInt32(attributes()->m_filter);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(filterUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_filter) && event->writeInt32(flag(valid)))
+            trace.info(filterUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_availabilityValid;
-        event->putInt32(attributes()->m_availability);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(availabilityUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_availability) && event->writeInt32(flag(valid)))
+            trace.info(availabilityUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_statusValid;
-        event->writeInt32(attributes()->m_status);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(statusUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_status) && event->writeInt32(flag(valid)))
+            trace.info(statusUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_stationNameValid;
-        event->putString(attributes()->m_stationName);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(stationNameUpdate, name(), 4, flag(valid));
+        if (event->writeString(attributes()->m_stationName) && event->writeInt32(flag(valid)))
+            trace.info(stationNameUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(581, sourceFile);
-    if (!send(event))
-        hbAssertFailed(583, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(581, sourceFile);
+        if (!send(event))
+            hbAssertFailed(583, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(590, sourceFile);
-done:
     if (event)
         event->destroy();
 }

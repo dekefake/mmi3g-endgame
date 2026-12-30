@@ -1,15 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CSGTelephonyMessagenwEj=0x0807e738 _ZN19CSGTelephonyMessageC1ERK10CHBProcessij=0x084711c0 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
+#include "CHBString.h"
 
 struct CTelephonyAttribute19 {
     CTelephonyAttribute19 &operator=(const CTelephonyAttribute19 &v) __asm__("FUN_08086194");
     char m_0[16];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct CTelephonyAttribute10 {
@@ -43,6 +39,7 @@ struct CTelephonyAttribute27 {
 };
 
 struct CTelephonyAttribute28 {
+    bool operator==(const CTelephonyAttribute28 &other) const __asm__("FUN_08f7dc78");
     char m_0[16];
 };
 
@@ -134,9 +131,12 @@ private:
     char m_unused[76];
 };
 
-class CSGTelephonyStub : public CHBStub {
+class CSGTelephonyStub : public CHBStubBase {
 public:
+    CSGTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_0846c660");
+    void setAttribute28(const CTelephonyAttribute28 &value) __asm__("FUN_0846e50c");
+    void setAttribute17(unsigned char value) __asm__("FUN_0846ed34");
     void notifyAttribute(unsigned id) __asm__("FUN_0846d8a0");
 
     const CTelephonyAttribute19 &attribute19() const { return m_attribute19; }
@@ -819,4 +819,20 @@ void CSGTelephonyStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGTelephonyStub::setAttribute28(const CTelephonyAttribute28 &value)
+{
+    if (m_attributeState[29] != 2 || !(m_attribute28 == value)) {
+        m_attribute28 = value;
+        notifyAttribute(0xc000001c);
+    }
+}
+
+void CSGTelephonyStub::setAttribute17(unsigned char value)
+{
+    if (m_attributeState[1] == 2 && m_attribute17 == value)
+        return;
+    m_attribute17 = value;
+    notifyAttribute(0xc0000011);
 }

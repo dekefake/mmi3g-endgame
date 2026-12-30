@@ -2,7 +2,7 @@
 #define DVDSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPDiagDVDTestStub : public CHBStubBase {
 public:

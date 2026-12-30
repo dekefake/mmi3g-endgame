@@ -1,48 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct Phone {
-    int f0;
-    int id;
-};
-
-struct Range {
-    int first;
-    int f4;
-};
-
-struct PairScore {
-    int phone;
-    int nextPhone;
-    int f4;
-    int nextF4;
-    int score;
-};
-
-struct SrecModels {
-    int limit;
-    int scores[62];
-    struct Phone *phones;
-    char *silent;
-    int *offsets;
-    int f264;
-    struct Range *ranges;
-    int f272;
-    int *ids;
-    int *extra;
-    int f284[2];
-    struct PairScore *cache;
-    struct PairScore *idCache;
-    int f300;
-    int firstPhone;
-    int f308;
-    unsigned int *tones;
-};
+#include "decoder.h"
 
 const int triple_kinds[9] = { 0, 1, 13, 2, 3, 16, 19, 22, 4 };
 const int triple_classes[13] = { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0 };
-
-int Srec_LimitScore(int score) __asm__("FUN_0810dc28");
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int class, int nextClass, int f4,
-                        int nextF4) __asm__("FUN_0810dc48");
 
 static inline int CompareTones(unsigned int a, unsigned int b)
 {
@@ -53,11 +13,11 @@ static inline int CompareTones(unsigned int a, unsigned int b)
     return kind;
 }
 
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int class, int nextClass, int f4,
+int Srec_GetTripleScore(struct Decoder *decoder, int phone, int nextPhone, int class, int nextClass, int f4,
                         int nextF4)
 {
     int column;
-    struct Phone *phones = models->phones;
+    struct DecoderWord *words = decoder->words;
     int row;
     int kind;
     unsigned int tone;
@@ -80,11 +40,11 @@ int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int
     column = nextClass > 12 ? 0 : triple_classes[nextClass];
     row = class > 12 ? 0 : triple_classes[class];
     kind = triple_kinds[row * 3 + column];
-    if (kind > 3 && models->tones != 0) {
-        value = phones[phone].f0 - models->firstPhone;
-        tone = class == 10 ? models->tones[value] : 0x2d00;
-        nextValue = phones[nextPhone].f0 - models->firstPhone;
-        nextTone = nextClass == 10 ? models->tones[nextValue] >> 8 : 0x2d;
+    if (kind > 3 && decoder->tones != 0) {
+        value = words[phone].id - decoder->firstWord;
+        tone = class == 10 ? decoder->tones[value] : 0x2d00;
+        nextValue = words[nextPhone].id - decoder->firstWord;
+        nextTone = nextClass == 10 ? decoder->tones[nextValue] >> 8 : 0x2d;
         same = CompareTones(tone & 0xff, nextTone & 0xff);
         if (nextClass == 10)
             kind += same * 3;
@@ -93,38 +53,38 @@ int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int
         kind += CompareTones(tone & 0xff00, nextTone & 0xff00);
     }
     if ((0x1c7000eu >> kind) & 1)
-        return models->scores[kind];
+        return decoder->scores[kind];
     if (class == 10 && nextClass == 10) {
-        if (models->phones[phone].id == models->phones[nextPhone].id)
-            return models->scores[kind];
-        return Srec_LimitScore(models->limit);
+        if (decoder->words[phone].f4 == decoder->words[nextPhone].f4)
+            return decoder->scores[kind];
+        return Srec_LimitScore(decoder->limit);
     }
-    entry = &models->cache[(phone + nextPhone) & 15];
+    entry = &decoder->cache[(phone + nextPhone) & 15];
     if (entry->phone == phone && entry->nextPhone == nextPhone && entry->f4 == f4 && entry->nextF4 == nextF4)
         return entry->score;
     entry->phone = phone;
     entry->nextPhone = nextPhone;
     entry->f4 = f4;
     entry->nextF4 = nextF4;
-    id = models->phones[phone].id;
-    nextId = models->phones[nextPhone].id;
-    offset = models->offsets != 0 ? models->offsets[nextPhone] : 0;
-    pair = &models->idCache[(id + nextId) & 15];
+    id = decoder->words[phone].f4;
+    nextId = decoder->words[nextPhone].f4;
+    offset = decoder->offsets != 0 ? decoder->offsets[nextPhone] : 0;
+    pair = &decoder->idCache[(id + nextId) & 15];
     if (pair->phone == id && pair->nextPhone == nextId) {
         entry->score = pair->score + offset;
         if (f4 != -1 && nextF4 != -1) {
-            if (models->silent[nextPhone] == 1) {
+            if (decoder->silent[nextPhone] == 1) {
                 if (f4 != nextF4)
-                    entry->score = Srec_LimitScore(models->limit);
+                    entry->score = Srec_LimitScore(decoder->limit);
             }
         }
         return entry->score;
     }
     pair->phone = id;
     pair->nextPhone = nextId;
-    first = models->ranges[nextId].first;
-    last = models->ranges[nextId + 1].first - 1;
-    ids = models->ids;
+    first = decoder->ranges[nextId].first;
+    last = decoder->ranges[nextId + 1].first - 1;
+    ids = decoder->ids;
     mid = first;
     index = -1;
     while (first <= last) {
@@ -139,20 +99,20 @@ int Srec_GetTripleScore(struct SrecModels *models, int phone, int nextPhone, int
         mid = (unsigned int)(first + last) >> 1;
     }
     if (index >= 0) {
-        score = models->scores[kind];
-        if (score == 0xfff && models->extra != 0)
-            score = models->extra[index];
+        score = decoder->scores[kind];
+        if (score == 0xfff && decoder->extra != 0)
+            score = decoder->extra[index];
         pair->score = score;
         entry->score = score + offset;
         if (f4 != -1 && nextF4 != -1) {
-            if (models->silent[nextPhone] == 1) {
+            if (decoder->silent[nextPhone] == 1) {
                 if (f4 != nextF4)
-                    entry->score = Srec_LimitScore(models->limit);
+                    entry->score = Srec_LimitScore(decoder->limit);
             }
         }
         return entry->score;
     }
-    pair->score = Srec_LimitScore(models->limit);
+    pair->score = Srec_LimitScore(decoder->limit);
     entry->score = pair->score;
     return entry->score;
 }

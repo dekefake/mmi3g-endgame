@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCarPresCtrl00C2Ev=0x08075388 _ZN14CCarPresCtrl00D2Ev=0x080753b4 _ZN21CCarComfortPresCtrl20C2Ev=0x0914c18c _ZN21CCarComfortPresCtrl20D2Ev=0x0914c2e8 _ZN23CSPHPersistenceListenerC2Ev=0x0871a370 _ZN23CSPHPersistenceListenerD2Ev=0x0871a394 _ZN21CCarComfortBAPHandlerC1EP21CCarComfortPresCtrl20=0x08856bbc _ZN22CCarComfortCDEFHandlerC1EP21CCarComfortPresCtrl20=0x088529f8 _ZTV19CCarComfortPresCtrl=0x0966aea0 _ZN19CCarComfortPresCtrlC1Ev=0x0884dd80 _ZN19CCarComfortPresCtrlD1Ev=0x0884dec0 _ZN19CCarComfortPresCtrlD0Ev=0x0884df88 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn696_N19CCarComfortPresCtrlD1Ev=0x0884dea4 _ZThn20_N19CCarComfortPresCtrlD1Ev=0x0884deb4 _ZThn696_N19CCarComfortPresCtrlD0Ev=0x0884df6c _ZThn20_N19CCarComfortPresCtrlD0Ev=0x0884df7c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN21CCarComfortPresCtrl20C2Ev=0x0914c18c _ZN21CCarComfortPresCtrl20D2Ev=0x0914c2e8 _ZN23CSPHPersistenceListenerC2Ev=0x0871a370 _ZN23CSPHPersistenceListenerD2Ev=0x0871a394 _ZN21CCarComfortBAPHandlerC1EP21CCarComfortPresCtrl20=0x08856bbc _ZN22CCarComfortCDEFHandlerC1EP21CCarComfortPresCtrl20=0x088529f8 _ZTV19CCarComfortPresCtrl=0x0966aea0 _ZN19CCarComfortPresCtrlC1Ev=0x0884dd80 _ZN19CCarComfortPresCtrlD1Ev=0x0884dec0 _ZN19CCarComfortPresCtrlD0Ev=0x0884df88 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn696_N19CCarComfortPresCtrlD1Ev=0x0884dea4 _ZThn20_N19CCarComfortPresCtrlD1Ev=0x0884deb4 _ZThn696_N19CCarComfortPresCtrlD0Ev=0x0884df6c _ZThn20_N19CCarComfortPresCtrlD0Ev=0x0884df7c */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned int size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -10,13 +11,6 @@ extern const CHBTraceInfo traceComfortPresCtrl __asm__("d_09cfdd38");
 extern const char sComfortPresCtrlFile[] __asm__("s_0966b074");
 extern const char sPersistenceProxyNull[] __asm__("s_0966b08c");
 extern const char sPersistencePresCtrl[] __asm__("s_0966b060");
-
-class CCarPresCtrl00 {
-public:
-    CCarPresCtrl00();
-    virtual ~CCarPresCtrl00();
-    char m_pad4[16];
-};
 
 class CCarComfortPresCtrl20 {
 public:
@@ -122,7 +116,7 @@ public:
     char m_pad4[136];
 };
 
-class CCarComfortPresCtrl : public CCarPresCtrl00, public CCarComfortPresCtrl20, public CSPHPersistenceListener {
+class CCarComfortPresCtrl : public CHBObject, public CCarComfortPresCtrl20, public CSPHPersistenceListener {
 public:
     CCarComfortPresCtrl();
     virtual ~CCarComfortPresCtrl();
@@ -185,4 +179,10 @@ CCarComfortPresCtrl::~CCarComfortPresCtrl()
         m_persistence->removeListener(this);
         CSPHPersistenceProxy::release(sPersistencePresCtrl);
     }
+}
+
+CCarComfortPresCtrl *createCCarComfortPresCtrl() __asm__("FUN_0804e0ac");
+CCarComfortPresCtrl *createCCarComfortPresCtrl()
+{
+    return new CCarComfortPresCtrl;
 }

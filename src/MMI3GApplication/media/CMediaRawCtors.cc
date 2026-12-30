@@ -14,7 +14,7 @@ void sub87a6318(int *p) __asm__("FUN_087a5660");
 void ctor87a6318(Raw87a6318 *self, int a) __asm__("FUN_087a6318");
 void ctor87a6318(Raw87a6318 *self, int a)
 {
-    register int z __asm__("r8") = 0;
+    int z = 0;
     self->m_vptr = vt87a6318;
     self->m_4 = a;
     self->m_64.a = z;

@@ -163,10 +163,13 @@ public:
 class CNavExDiagnosisLogdevFunction : public CNavExLogdevFunction {
 public:
     int setCommand(unsigned session, const CHBString &command) __asm__("FUN_081a0f34");
+    const CHBString &result(unsigned session) __asm__("FUN_081a0fa8");
 };
 
 class CNavExDiskInfoLogdevFunction : public CNavExLogdevFunction {
 public:
+    int setId(unsigned char id) __asm__("FUN_08e2909c");
+    int prepare() __asm__("FUN_08188bcc");
     const CNavExLogdevParameter &id() const { return parameter(0x1a8); }
     const CNavExLogdevParameter &text() const { return parameter(0x1c0); }
 };
@@ -312,6 +315,9 @@ public:
 
 class CNavExVicinityDescriptionLogdevFunction : public CNavExLogdevFunction {
 public:
+    int setPosition(const CNavDataBuffer &position) __asm__("FUN_08e2d27c");
+    int prepare() __asm__("FUN_0818b5f8");
+    int send(int operation) __asm__("FUN_08c65774");
     const CNavExLogdevParameter &description() const { return parameter(0x1f4); }
 };
 
@@ -484,6 +490,10 @@ public:
     CNavExSpeechTranslateListLogdevFunction &speechTranslateList() __asm__("FUN_081a94a4");
     CNavExSelectionCriteriaDescriptionLogdevFunction &selectionCriteriaDescription() __asm__("FUN_081a8c54");
     CNavExValueListStatusLogdevFunction &valueListStatus() __asm__("FUN_081a8cf4");
+
+private:
+    int m_pad0[13561];
+    CNavExTrackpointDataLogdevFunction m_trackpointData;
 };
 
 #endif

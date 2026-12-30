@@ -6,37 +6,32 @@ char *StarRec_PAL_strcat(char *to, const char *from);
 int StarRec_PAL_fclose(void *file);
 unsigned int StarRec_PAL_fwrite(const void *data, int size, int count, void *file);
 void internStarRec_PAL_free(void *data);
-void DsrPhase_2550(void **buffer) __asm__("FUN_0810cfac");
-int DsrPhase_2549(void *buffer) __asm__("FUN_0810cf84");
-int DataBuf_Read(void *buffer, short *data, int count) __asm__("FUN_0810ced0");
-int DataBuf_Skip(void *buffer, int count) __asm__("FUN_0810cf58");
-int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm) __asm__("FUN_080b35a4");
 
-int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)
+int Srec_FlushPcmFile(struct Srec *srec, struct SrecPcmFile *file)
 {
-    if (pcm) {
-        int overflow = pcm->overflow;
+    if (file) {
+        int overflow = file->overflow;
         int count;
         short data[1024];
 
         if (overflow) {
-            StarRec_PAL_strcpy(srec + 824, "PCM Buffer overflow for PCM file ");
-            StarRec_PAL_strcat(srec + 824, pcm->name);
-            StarRec_PAL_fclose(pcm->file);
-            DsrPhase_2550(&pcm->buffer);
-            internStarRec_PAL_free(pcm);
-            pcm = 0;
+            StarRec_PAL_strcpy(srec->message, "PCM Buffer overflow for PCM file ");
+            StarRec_PAL_strcat(srec->message, file->name);
+            StarRec_PAL_fclose(file->file);
+            DataBuf_Free(&file->buffer);
+            internStarRec_PAL_free(file);
+            file = 0;
             return 21;
         }
-        count = DsrPhase_2549(pcm->buffer);
+        count = DataBuf_GetCount(file->buffer);
         if (count > 0) {
-            if (DataBuf_Read(pcm->buffer, data, count))
+            if (DataBuf_Read(file->buffer, data, count))
                 return 21;
-            if (DataBuf_Skip(pcm->buffer, count))
+            if (DataBuf_Skip(file->buffer, count))
                 return 21;
-            if (count != StarRec_PAL_fwrite(data, 2, count, pcm->file)) {
-                StarRec_PAL_strcpy(srec + 824, "error writing data to PCM file ");
-                StarRec_PAL_strcat(srec + 824, pcm->name);
+            if (count != StarRec_PAL_fwrite(data, 2, count, file->file)) {
+                StarRec_PAL_strcpy(srec->message, "error writing data to PCM file ");
+                StarRec_PAL_strcat(srec->message, file->name);
                 return 21;
             }
         }

@@ -6,11 +6,6 @@ void internStarRec_PAL_free(void *data);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strcpy(char *to, const char *from);
-int StarRecNet_GetState(struct SrecLexicon *net, int word) __asm__("FUN_081040ec");
-const char *Srec_GetWordText(struct Srec *srec, int index) __asm__("FUN_080bedf0");
-void Srec_079(const char *text, char *name, char *category, int *n1, int *n2) __asm__("FUN_080bf344");
-void TextNode_FreeList(struct SrecWordList **list) __asm__("FUN_08110188");
-int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon) __asm__("FUN_080bee24");
 
 int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
 {
@@ -35,9 +30,9 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
     char *names = 0;
     char *categories = 0;
     char last[16];
-    struct SrecTraining *training;
-    struct SrecWordList *lists = 0;
-    struct SrecWordList *list;
+    struct GrammarList *training;
+    struct TextNode *lists = 0;
+    struct TextNode *list;
     char *words;
     int nwords;
     int k;
@@ -48,9 +43,9 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
     nwords = 0;
     for (i = 0; i < count; i++) {
         link = phon->paths.f8[0][i];
-        phone = phon->lexicon->net->nodes[link - 2].phone;
-        id = phon->models->models[phone].id;
-        if (StarRecNet_GetState(srec->lex->lexicon, id) != 1)
+        phone = phon->net->tree->cands[link - 2].phone;
+        id = phon->decoder->words[phone].id;
+        if (StarRecNet_GetState(srec->phon->net, id) != 1)
             nwords++;
     }
     total = 0;
@@ -66,11 +61,11 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
             nameSize = 0;
             categorySize = 0;
             link = phon->paths.f8[0][i];
-            phone = phon->lexicon->net->nodes[link - 2].phone;
-            id = phon->models->models[phone].id;
+            phone = phon->net->tree->cands[link - 2].phone;
+            id = phon->decoder->words[phone].id;
             text = Srec_GetWordText(srec, id);
-            if (StarRecNet_GetState(srec->lex->lexicon, id) != 1) {
-                Srec_079(text, names + k * nameMax, categories + k * categoryMax, &nameSize, &categorySize);
+            if (StarRecNet_GetState(srec->phon->net, id) != 1) {
+                Srec_SplitName(text, names + k * nameMax, categories + k * categoryMax, &nameSize, &categorySize);
                 size = nameSize + categorySize;
                 if (size > 0)
                     nused++;
@@ -94,7 +89,7 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
         for (i = 0; i <= max && !error; i++) {
             if (nused - i - skip > 1 || nused == 1) {
                 last[0] = 'x';
-                list = internStarRec_PAL_calloc(sizeof(struct SrecWordList), 1);
+                list = internStarRec_PAL_calloc(sizeof(struct TextNode), 1);
                 words = internStarRec_PAL_calloc(1, total + 1);
                 if (list && words) {
                     list->text = words;
@@ -115,10 +110,10 @@ int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon)
             }
         }
     }
-    srec->training->utterance->words = lists;
-    srec->training->utterance->nwords = nlists;
-    srec->training->utterance->empty = empty;
-    srec->training->utterance->f20 = srec->f676;
+    srec->training->head->texts = lists;
+    srec->training->head->nwords = nlists;
+    srec->training->head->empty = empty;
+    srec->training->head->tooLong = srec->f676;
     internStarRec_PAL_free(names);
     names = 0;
     internStarRec_PAL_free(categories);

@@ -38,6 +38,13 @@ public:
     const CWayPosition &getEnd() __asm__("FUN_08228370");
     const CWayPosition &getStart() __asm__("FUN_08228382");
     int getAlternative() __asm__("FUN_08228394");
+
+private:
+    int m_loaded;
+    int m_pad4[2];
+    CWayPosition m_end;
+    CWayPosition m_start;
+    int m_alternative;
 };
 
 struct CWayEnds {
@@ -101,6 +108,9 @@ public:
     void setInfo(const CWayData *way) __asm__("FUN_08228540");
     void setLength(int length, int direction) __asm__("FUN_0822868c");
     void setId(int id) __asm__("FUN_0822871c");
+    void setKind(int kind) __asm__("FUN_082286e8");
+    int getTripSegment() __asm__("FUN_081fd06a");
+    int getRoute() __asm__("FUN_081fd07a");
 
 private:
     int m_trip;

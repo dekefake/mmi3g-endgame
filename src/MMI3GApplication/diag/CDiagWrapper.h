@@ -115,6 +115,18 @@ public:
     int sendReply(int operation, int scope, int id, int subIndex, CDiagParameters *parameters,
                   CDiagParameters *&result) __asm__("FUN_08fd7274");
     int notify(int scope, int id, int subIndex, short operation) __asm__("FUN_08fd89c0");
+    int request21(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd88b8");
+    int clear(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd893c");
+    int deactivateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd8a54");
+    int activateErrorCode(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd8ad8");
+    int closeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd8b5c");
+    int writeFile(int scope, int id, int subIndex, CDiagParameters *parameters, CDiagClient *client)
+        __asm__("FUN_08fd8c64");
 
 private:
     CDiagTransport *m_transport;

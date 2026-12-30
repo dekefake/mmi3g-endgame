@@ -1,17 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN26MediaPlayerStubResponseMsgC1ERKiij=0x0918712c */
+/* asmtree-syms: _ZN26MediaPlayerStubResponseMsgC1ERK10CHBProcessij=0x0918712c */
 
 #include "CHBString.h"
-
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct MediaPlayerValue {
     int m_0[2];
@@ -38,7 +29,7 @@ struct MediaPlayerTrackInfo {
 };
 
 struct MediaPlayerStubResponseMsg {
-    MediaPlayerStubResponseMsg(const int &address, int kind, unsigned id);
+    MediaPlayerStubResponseMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) __asm__("FUN_0807e738");
     struct Body {
         char m_0[456];
@@ -67,7 +58,7 @@ void CSPHMediaPlayerStub::responseTrackInfo(const MediaPlayerTrackInfo &a)
 {
     int client = findClient(0x80000001);
     if (client >= 0) {
-        MediaPlayerStubResponseMsg *msg = new MediaPlayerStubResponseMsg(m_16.at(client).m_8, 512, 0x80000001);
+        MediaPlayerStubResponseMsg *msg = new MediaPlayerStubResponseMsg(m_16.at(client).m_process, 512, 0x80000001);
         msg->body().m_456 = a;
         send(client, msg);
     }

@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 #include "navNumberSpeech.h"
 
-extern const char *const s_germanOrdinals[] __asm__("d_0946c1e0");
+extern const char *const s_germanOrdinals[] __asm__("d_0946c1e4");
 extern const char *const s_germanDigits[] __asm__("d_0946c194");
 extern const char *const s_germanJoinedOnes[] __asm__("d_0946c1bc");
 extern const int s_germanOneForms[] __asm__("d_0946c244");
@@ -139,8 +139,7 @@ int appendGermanNumber(CSpeechText *text, int isFinal, int value, int form)
 int appendGermanOrdinal(CSpeechText *text, short value)
 {
     if (value >= 1 && value <= 12) {
-        register const char *const *ordinals __asm__("r0") = s_germanOrdinals;
-        return appendText(text, ordinals[value]);
+        return appendText(text, s_germanOrdinals[value - 1]);
     }
     speechRangeError(text, moduleName, ordinalFunction, value);
     return 0;

@@ -3,30 +3,23 @@
 
 #pragma interface
 
+#include "CHBMutex.h"
+
 extern "C" void *memset(void *dst, int value, unsigned size);
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char s_CGProvider_cpp[] __asm__("s_09a10f70");
 
-class CHBMutex {
-public:
-    CHBMutex(int recursive, int shared);
-    ~CHBMutex();
-
-private:
-    int m_0[2];
-};
-
-int lockMutex(CHBMutex *mutex) __asm__("FUN_0804c770");
-int unlockMutex(CHBMutex *mutex) __asm__("FUN_0804bd28");
+int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
+int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");
 
 class CGMutexLock {
 public:
-    CGMutexLock(CHBMutex *mutex) : m_mutex(mutex) { lockMutex(m_mutex); }
+    CGMutexLock(CHBMutexPair *mutex) : m_mutex(mutex) { lockMutex(m_mutex); }
     ~CGMutexLock() { unlockMutex(m_mutex); }
 
 private:
-    CHBMutex *m_mutex;
+    CHBMutexPair *m_mutex;
 };
 
 struct CGMapPosition {
@@ -422,7 +415,7 @@ private:
     CGProviderElement m_elements[2];
     int m_current;
     int m_mode;
-    CHBMutex m_mutex;
+    CHBMutexPair m_mutex;
 };
 
 #endif

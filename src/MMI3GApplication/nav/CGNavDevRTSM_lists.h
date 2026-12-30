@@ -252,6 +252,10 @@ public:
     int turnToStreet(CHBString &street) const __asm__("FUN_08e35908");
     int intersection(CHBString &intersection, int options) const __asm__("FUN_08e35bf0");
     int icon(CHBMemoryStream &icon) const __asm__("FUN_08e356b8");
+
+private:
+    int m_pad0[5];
+    int m_expandable;
 };
 
 class CGMostRouteSectionEntry {

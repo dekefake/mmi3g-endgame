@@ -5,8 +5,8 @@
 #include "../object/CHBMOSTServiceBrokerAttribute3.h"
 #include "../object/CHBMOSTServiceBrokerAttribute7.h"
 #include "../object/CHBMOSTServiceBrokerAttribute8.h"
-#include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBString.h"
+#include "CHBStubBase.h"
 #include "../object/CMostAddressSet.h"
 #include "../object/CRegistryChange.h"
 

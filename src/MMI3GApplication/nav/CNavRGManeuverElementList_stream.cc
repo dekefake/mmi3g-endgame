@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN21CNavRGManeuverElementC1Ev=0x08e385a0 _ZN21CNavRGManeuverElementD1Ev=0x08e385c4 _ZTV21CNavRGManeuverElement=0x09869958 _ZNK7CHBListI21CNavRGManeuverElementEixEi=0x08e37ea0 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN21CNavRGManeuverElementC1Ev=0x08e385a0 _ZN21CNavRGManeuverElementD1Ev=0x08e385c4 _ZTV21CNavRGManeuverElement=0x09869958 _ZNK7CHBListI21CNavRGManeuverElementEixEi=0x08e37ea0 */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavRGManeuverElement>;
@@ -31,7 +31,7 @@ const CNavRGManeuverElement &CNavRGManeuverElementList::at(int index) const
     return m_elements[index];
 }
 
-bool CNavRGManeuverElementList::readFromStream(const CMostPayload &payload)
+bool CNavRGManeuverElementList::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     CHBTrace trace(&maneuverListReadTrace);

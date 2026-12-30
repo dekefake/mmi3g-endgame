@@ -1,25 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CInterfaceVersionC1Eiii=0x08084d2c */
+/* asmtree-syms: _ZN17CInterfaceVersionC1Ettt=0x08084d2c */
 #pragma interface
+
+#include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
+
 void *hbFill(void *to, int value, unsigned size) __asm__("FUN_0804b7cc");
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor, int revision);
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-private:
-    int m_0[3];
-};
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int hasData(int timeout);
-    virtual void vf12();
-    virtual void vf16();
-    virtual int read(void *data, unsigned size);
-};
 
 struct CHBVersionNumbers {
     unsigned short m_major;

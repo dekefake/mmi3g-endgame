@@ -1,12 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CPresCtrlBaseD2Ev=0x080753b4 _ZN17CAddressbookBaseAD2Ev=0x0912381c _ZN17CAddressbookBaseBD2Ev=0x091217c0 _ZN17CAddressbookBaseCD2Ev=0x0919e0fc _ZN17CAddressbookBaseDD2Ev=0x091ce9d0 _ZN17CAddressbookBaseED2Ev=0x08f59b8c _ZN17CAddressbookBaseFD2Ev=0x08f5b1f4 _ZN17CAddressbookBaseGD2Ev=0x0887d6d0 _ZN17CAddressbookBaseHD2Ev=0x080857fc _ZN19CAddressbookMemberAD1Ev=0x0804d504 _ZN18CAddressbookStringD1Ev=0x08077774 _ZN19CAddressbookMemberBD1Ev=0x0887ec60 _ZN19CAddressbookMemberCD1Ev=0x08788060 _ZN19CAddressbookMemberDD1Ev=0x085bd820 _ZN19CAddressbookMemberED1Ev=0x0887d5cc _ZN19CAddressbookMemberFD1Ev=0x0887d570 _ZN19CAddressbookMemberGD1Ev=0x08882e9c _ZN20CAddressbookPresCtrlD1Ev=0x0887f08c _ZN20CAddressbookPresCtrlD0Ev=0x0887ed24 _ZTV20CAddressbookPresCtrl=0x09680408 _ZdlPv=0x0807e414 _ZThn392_N20CAddressbookPresCtrlD1Ev=0x0887efe0 _ZThn376_N20CAddressbookPresCtrlD1Ev=0x0887eff0 _ZThn360_N20CAddressbookPresCtrlD1Ev=0x0887f000 _ZThn348_N20CAddressbookPresCtrlD1Ev=0x0887f010 _ZThn332_N20CAddressbookPresCtrlD1Ev=0x0887f020 _ZThn320_N20CAddressbookPresCtrlD1Ev=0x0887f030 _ZThn304_N20CAddressbookPresCtrlD1Ev=0x0887f040 _ZThn292_N20CAddressbookPresCtrlD1Ev=0x0887f050 _ZThn276_N20CAddressbookPresCtrlD1Ev=0x0887f060 _ZThn168_N20CAddressbookPresCtrlD1Ev=0x0887f070 _ZThn20_N20CAddressbookPresCtrlD1Ev=0x0887f080 _ZThn392_N20CAddressbookPresCtrlD0Ev=0x0887ec78 _ZThn376_N20CAddressbookPresCtrlD0Ev=0x0887ec88 _ZThn360_N20CAddressbookPresCtrlD0Ev=0x0887ec98 _ZThn348_N20CAddressbookPresCtrlD0Ev=0x0887eca8 _ZThn332_N20CAddressbookPresCtrlD0Ev=0x0887ecb8 _ZThn320_N20CAddressbookPresCtrlD0Ev=0x0887ecc8 _ZThn304_N20CAddressbookPresCtrlD0Ev=0x0887ecd8 _ZThn292_N20CAddressbookPresCtrlD0Ev=0x0887ece8 _ZThn276_N20CAddressbookPresCtrlD0Ev=0x0887ecf8 _ZThn168_N20CAddressbookPresCtrlD0Ev=0x0887ed08 _ZThn20_N20CAddressbookPresCtrlD0Ev=0x0887ed18 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN17CAddressbookBaseAD2Ev=0x0912381c _ZN17CAddressbookBaseBD2Ev=0x091217c0 _ZN17CAddressbookBaseCD2Ev=0x0919e0fc _ZN17CAddressbookBaseDD2Ev=0x091ce9d0 _ZN17CAddressbookBaseED2Ev=0x08f59b8c _ZN17CAddressbookBaseFD2Ev=0x08f5b1f4 _ZN17CAddressbookBaseGD2Ev=0x0887d6d0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN19CAddressbookMemberAD1Ev=0x0804d504 _ZN9CHBStringD1Ev=0x08077774 _ZN19CAddressbookMemberBD1Ev=0x0887ec60 _ZN19CAddressbookMemberCD1Ev=0x08788060 _ZN19CAddressbookMemberDD1Ev=0x085bd820 _ZN19CAddressbookMemberED1Ev=0x0887d5cc _ZN19CAddressbookMemberFD1Ev=0x0887d570 _ZN19CAddressbookMemberGD1Ev=0x08882e9c _ZN20CAddressbookPresCtrlD1Ev=0x0887f08c _ZN20CAddressbookPresCtrlD0Ev=0x0887ed24 _ZTV20CAddressbookPresCtrl=0x09680408 _ZdlPv=0x0807e414 _ZThn392_N20CAddressbookPresCtrlD1Ev=0x0887efe0 _ZThn376_N20CAddressbookPresCtrlD1Ev=0x0887eff0 _ZThn360_N20CAddressbookPresCtrlD1Ev=0x0887f000 _ZThn348_N20CAddressbookPresCtrlD1Ev=0x0887f010 _ZThn332_N20CAddressbookPresCtrlD1Ev=0x0887f020 _ZThn320_N20CAddressbookPresCtrlD1Ev=0x0887f030 _ZThn304_N20CAddressbookPresCtrlD1Ev=0x0887f040 _ZThn292_N20CAddressbookPresCtrlD1Ev=0x0887f050 _ZThn276_N20CAddressbookPresCtrlD1Ev=0x0887f060 _ZThn168_N20CAddressbookPresCtrlD1Ev=0x0887f070 _ZThn20_N20CAddressbookPresCtrlD1Ev=0x0887f080 _ZThn392_N20CAddressbookPresCtrlD0Ev=0x0887ec78 _ZThn376_N20CAddressbookPresCtrlD0Ev=0x0887ec88 _ZThn360_N20CAddressbookPresCtrlD0Ev=0x0887ec98 _ZThn348_N20CAddressbookPresCtrlD0Ev=0x0887eca8 _ZThn332_N20CAddressbookPresCtrlD0Ev=0x0887ecb8 _ZThn320_N20CAddressbookPresCtrlD0Ev=0x0887ecc8 _ZThn304_N20CAddressbookPresCtrlD0Ev=0x0887ecd8 _ZThn292_N20CAddressbookPresCtrlD0Ev=0x0887ece8 _ZThn276_N20CAddressbookPresCtrlD0Ev=0x0887ecf8 _ZThn168_N20CAddressbookPresCtrlD0Ev=0x0887ed08 _ZThn20_N20CAddressbookPresCtrlD0Ev=0x0887ed18 */
 #pragma interface
 
-class CPresCtrlBase {
-public:
-    virtual ~CPresCtrlBase();
-    char m_pad[16];
-};
+#include "CHBTimerListener.h"
+#include "CHBString.h"
+#include "CHBObject.h"
 
 class CAddressbookBaseA {
 public:
@@ -280,13 +278,6 @@ public:
     void detach() __asm__("FUN_0887a708");
 };
 
-class CAddressbookBaseH {
-public:
-    virtual ~CAddressbookBaseH();
-    virtual void fressbookBaseH_0();
-    char m_pad[20];
-};
-
 class CAddressbookCallback {
 public:
     virtual void v0();
@@ -313,12 +304,6 @@ class CAddressbookMemberA {
 public:
     ~CAddressbookMemberA();
     char m_data[0x14];
-};
-
-class CAddressbookString {
-public:
-    ~CAddressbookString();
-    char *m_p;
 };
 
 class CAddressbookMemberBBase {
@@ -367,9 +352,9 @@ public:
     virtual ~CAddressbookItem();
 };
 
-class CAddressbookPresCtrl : public CPresCtrlBase, public CAddressbookBaseA, public CAddressbookBaseB, public CAddressbookBaseC,
+class CAddressbookPresCtrl : public CHBObject, public CAddressbookBaseA, public CAddressbookBaseB, public CAddressbookBaseC,
                         public CAddressbookBaseD, public CAddressbookBaseE, public CAddressbookBaseF, public CAddressbookBaseG,
-                        public CAddressbookBaseH {
+                        public CHBTimerListener {
 public:
     virtual ~CAddressbookPresCtrl();
     virtual void k0();
@@ -430,10 +415,11 @@ public:
     virtual void k55();
     virtual void k56();
     virtual void k57();
+    int m_pad[2];
     CAddressbookCallback *m_callback;
     CAddressbookHolder m_holder;
     CAddressbookMemberA m_a;
-    CAddressbookString m_name;
+    CHBString m_name;
     int m_1c0;
     CAddressbookMemberB m_b;
     CAddressbookMemberC m_c1;
@@ -442,10 +428,10 @@ public:
     int m_21c[4];
     CAddressbookMemberD m_d;
     CAddressbookMemberE m_e;
-    CAddressbookString m_text1;
+    CHBString m_text1;
     int m_4ec[4];
     CAddressbookMemberF m_f;
-    CAddressbookString m_text2;
+    CHBString m_text2;
     int m_53c;
     CAddressbookItem *m_item1;
     CAddressbookItem *m_item2;
@@ -454,8 +440,8 @@ public:
     CAddressbookItem *m_item5;
     CAddressbookItem *m_item6;
     int m_558[4];
-    CAddressbookString m_text3;
-    CAddressbookString m_text4;
+    CHBString m_text3;
+    CHBString m_text4;
     CAddressbookMemberG m_g;
 };
 

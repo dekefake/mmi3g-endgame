@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 __get_errno_ptr=0x0804acc0 _ZN8CGQdbApiD0Ev=0x08f94738 _ZN8CGQdbApiD1Ev=0x08f94788 _ZTV8CGQdbApi=0x099427b4 _ZN10CGQdbResD0D0Ev=0x08f94df8 _ZTV10CGQdbResD0=0x099427c4 */
 #pragma interface
-#include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceQdbMgmt __asm__("d_09d775d0");
 extern const CHBTraceInfo traceQdbBackup __asm__("d_09d775c4");
@@ -43,10 +43,6 @@ extern const char msgQdbNullName[] __asm__("s_09942954");
 extern const char msgQdbConnFail[] __asm__("s_09942990");
 extern const char msgQdbConnOk[] __asm__("s_099429c4");
 extern const char msgQdbDataSrcFail[] __asm__("s_099429ec");
-extern const char tiQdbMgmt[] __asm__("s_09942cfc");
-extern const char tiQdbBackup[] __asm__("s_09942d2c");
-extern const char tiQdbCollation[] __asm__("s_09942d58");
-extern const char tiQdbAccess[] __asm__("s_09942d88");
 
 extern "C" int *__get_errno_ptr() __attribute__((const));
 
@@ -67,9 +63,6 @@ unsigned long long *qdb_cell(qdb_result_t *res, int r, int c) __asm__("FUN_089f2
 
 const char *connectionModeName(int mode) __asm__("FUN_08f945b0");
 const char *backupScopeName(int scope) __asm__("FUN_08f9491c");
-void qdbStaticInit(int initialize, int priority) __asm__("FUN_08f94ef4");
-void hbTraceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void hbTraceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
 static inline int toFlag(int v)
 {
@@ -296,9 +289,7 @@ int CGQdbApi::connect(int mode)
     }
     m_hdl = qdb_connect(m_name.c_str(), mode);
     if (!m_hdl) {
-        do {
-            trace.error(msgQdbConnFail, m_name.c_str(), connectionModeName(mode), *__get_errno_ptr());
-        } while (0);
+        TRACE_ERROR(trace, msgQdbConnFail, m_name.c_str(), connectionModeName(mode), *__get_errno_ptr());
         return 1;
     }
     trace.info(msgQdbConnOk, m_name.c_str(), connectionModeName(mode));
@@ -311,27 +302,4 @@ int CGQdbApi::connect(int mode)
         m_8.append(buf);
     }
     return 0;
-}
-
-void qdbStaticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        hbTraceInfoInit(&traceQdbMgmt, tiQdbMgmt);
-    if (int c = g)
-        hbTraceInfoInit(&traceQdbBackup, tiQdbBackup);
-    if (int c = g)
-        hbTraceInfoInit(&traceQdbCollation, tiQdbCollation);
-    if (int c = g)
-        hbTraceInfoInit(&traceQdbQuery, tiQdbAccess);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        hbTraceInfoFini(&traceQdbQuery);
-    if (int c = g)
-        hbTraceInfoFini(&traceQdbCollation);
-    if (int c = g)
-        hbTraceInfoFini(&traceQdbBackup);
-    if (int c = g)
-        hbTraceInfoFini(&traceQdbMgmt);
 }

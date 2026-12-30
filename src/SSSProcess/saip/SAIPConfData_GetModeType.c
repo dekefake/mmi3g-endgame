@@ -3,7 +3,7 @@
 
 static inline int SAIPConfData_ReadModeType(struct SAIPConfData *conf, unsigned int *type)
 {
-    dynstring_t *section;
+    struct DynString *section;
     int ret = 1;
     int err;
     const char *key;
@@ -25,26 +25,26 @@ static inline int SAIPConfData_ReadModeType(struct SAIPConfData *conf, unsigned 
         references = 0;
         recordings = 0;
         section = conf->section;
-        err = ConfigMgr_GetKeyElem(conf->configMgr, section->str, 0, &key, &len);
+        err = ConfigMgr_GetKeyElem(conf->configMgr, section->text, 0, &key, &len);
         if (err != 0) {
             if (err == 9)
                 *type = 0;
             else
                 ret = 6;
         } else {
-            err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "InpCount", 0, &inputs);
+            err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->text, "InpCount", 0, &inputs);
             if (err != 0 && err != 9)
                 ret = 6;
             else {
                 if (err == 0)
                     found = 1;
-                err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "RefCount", 0, &references);
+                err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->text, "RefCount", 0, &references);
                 if (err != 0 && err != 9)
                     ret = 6;
                 else {
                     if (err == 0)
                         found = 1;
-                    err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->str, "RecCount", 0, &recordings);
+                    err = ConfigMgr_GetValueIntegerElem(conf->configMgr, section->text, "RecCount", 0, &recordings);
                     if (err != 0) {
                         if (err != 9)
                             ret = 6;

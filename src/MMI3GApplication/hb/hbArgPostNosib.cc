@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 struct CHBProxy {
     char m_0[16];
@@ -31,11 +32,6 @@ struct Arg08444368 {
 
 struct Arg0832d5f8 {
     Arg0832d5f8 &operator=(const Arg0832d5f8 &o) __asm__("FUN_0832d5f8");
-    int m_0;
-};
-
-struct Arg080b1208 {
-    Arg080b1208 &operator=(const Arg080b1208 &o) __asm__("FUN_080b1208");
     int m_0;
 };
 
@@ -133,7 +129,7 @@ struct BrowseBody {
     int m_52;
     Arg0832d5f8 m_56;
     char m_60[12];
-    Arg080b1208 m_72;
+    CHBStringList m_72;
 };
 
 struct BrowseMsg {
@@ -236,9 +232,9 @@ void postBrowsePath(CHBProxy *self, const int a, const ObjectKey b, const Arg083
     proxySend(self, (char *)msg);
 }
 
-void postBrowseIndexedList(CHBProxy *self, const int a, const int b, const int c, const int d, const Arg080b1208 &e) __asm__("FUN_0871a164");
+void postBrowseIndexedList(CHBProxy *self, const int a, const int b, const int c, const int d, const CHBStringList &e) __asm__("FUN_0871a164");
 
-void postBrowseIndexedList(CHBProxy *self, const int a, const int b, const int c, const int d, const Arg080b1208 &e)
+void postBrowseIndexedList(CHBProxy *self, const int a, const int b, const int c, const int d, const CHBStringList &e)
 {
     BrowseMsg *msg = newBrowseMsg(self, 10);
     BrowseBody *body = &msg->m_56;

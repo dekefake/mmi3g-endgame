@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSGNavAppResponsenwEj=0x0807e738 _ZN17CSGNavAppResponseC1ERK10CHBProcessij=0x08109d58 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -39,8 +39,9 @@ public:
     } m_data;
 };
 
-class CSGNavAppStub : public CHBStub {
+class CSGNavAppStub : public CHBStubBase {
 public:
+    CSGNavAppStub();
     void responseGetLocations(const int &error, const CNavLocationDescriptor &start, const CNavAdditionalData &startData,
         const CNavLocationDescriptor &via, const CNavAdditionalData &viaData, const CNavLocationDescriptor &destination,
         const CNavAdditionalData &destinationData) __asm__("FUN_080ff5e8");

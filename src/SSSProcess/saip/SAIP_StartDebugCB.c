@@ -13,12 +13,12 @@ int SAIP_StartDebugCB(struct Saip *saip, struct GCFStruct *gcf)
         ret = 1;
     else {
         SAIP_GetName(saip, &name);
-        if (gcf->type != 1) {
+        if (gcf->type != GCF_CALL) {
             SAIP_SendError(saip, "SAIP_StartDebugCB: Invalid GCF message type.");
             ret = 1;
         } else if (SAIP_GetOperationMode(saip, &opMode) != 1) {
             SAIP_SendError(saip, "SAIP_StartDebugCB: SAIP_GetOperationMode() failed.");
-            SAIP_SendResponse(saip, 3, gcf);
+            saip_BuildAndSendSimpleResp(saip, 3, gcf);
         } else {
             if (SAIP_WaitSAIPMutex(saip) != 1) {
                 SAIP_SendError(saip, "SAIP_StartDebugCB: SAIP_WaitSAIPMutex() failed.");
@@ -36,7 +36,7 @@ int SAIP_StartDebugCB(struct Saip *saip, struct GCFStruct *gcf)
                     res = 3;
                 }
             }
-            SAIP_SendResponse(saip, res, gcf);
+            saip_BuildAndSendSimpleResp(saip, res, gcf);
         }
     }
     return ret;

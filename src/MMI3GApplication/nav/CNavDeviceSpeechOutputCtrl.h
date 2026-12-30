@@ -16,6 +16,13 @@ private:
     int m_4[3];
 };
 
+struct SVoiceOutput {
+    unsigned short m_id;
+    unsigned short m_kind;
+    unsigned short m_priority;
+    CHBString m_text;
+};
+
 struct CSNCNavSpeechOutputMessage;
 
 class CSNCNavSpeechOutputProxy : public CHBRequestProxy {
@@ -31,7 +38,9 @@ public:
     const int &errorCode() const { return m_errorCode; }
     const int &errorInfo() const { return m_errorInfo; }
 
-    char m_20[192];
+    char m_20[132];
+    SVoiceOutput m_output;
+    char m_164[48];
     CNavSpeechLanguage m_language;
     unsigned char m_speaker;
     CMostHandle m_handle;

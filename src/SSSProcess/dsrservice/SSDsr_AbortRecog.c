@@ -4,10 +4,6 @@
 int StarRec_PAL_fclose(void *file);
 int StarRec_PAL_remove(const char *name);
 int RecogFile_Close(void **file) __asm__("FUN_080f2484");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_GetStarRecStatus(int handle, u16 *state) __asm__("FUN_080aee18");
-int DsrF_AbortRecog(int handle) __asm__("FUN_080ad894");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 
 int SSDsr_AbortRecog(struct SSDsr *dsr)
 {
@@ -60,7 +56,7 @@ int SSDsr_AbortRecog(struct SSDsr *dsr)
                 }
             }
             if (s.state == 5 || s.state == 10 || s.state == 12) {
-                if (DsrF_AbortRecog(dsr->handle) != 0) {
+                if (DsrF_AbortRecognition(dsr->handle) != 0) {
                     if (StarRec_PAL_MutexSignal(dsr->lock) != 0)
                     {
                         if (SSDsr_SetErrorMsg(dsr, "Error: StarRec_PAL_MutexSignal() failed", 0) != 1)
@@ -80,7 +76,7 @@ int SSDsr_AbortRecog(struct SSDsr *dsr)
                     CDispatcher_SendError2Router(dsr->router,
                         "ERROR: SSDsr_AbortRecog(), DsrF_GetStarRecStatus() failed");
                 } else if (s.state == 3 || s.state == 4 || s.state == 14 || s.state == 11 || s.state == 13) {
-                    if (DsrF_SetParam(dsr->handle, 0x113, "") != 0)
+                    if (DsrF_SetStarRecParam(dsr->handle, 0x113, "") != 0)
                         CDispatcher_SendError2Router(dsr->router,
                             "ERROR: SSDsr_AbortRecog(), DsrF_SetStarRecParam() failed");
                     else if (dsr->f128[0] != 0)
@@ -107,14 +103,14 @@ int SSDsr_AbortRecog(struct SSDsr *dsr)
             if (dsr->vqv != 0)
                 RecogFile_Close(&dsr->vqv);
             if (dsr->f200[0] == 1) {
-                if (DsrF_SetParam(dsr->handle, 30000, 0) != 0)
+                if (DsrF_SetStarRecParam(dsr->handle, 30000, 0) != 0)
                     CDispatcher_SendError2Router(dsr->router,
                         "ERROR: SSDsr_AbortRecog(), DsrF_SetStarRecParam() reset VQV recording failed.");
                 else
                     dsr->f200[0] = 0;
             }
             if (dsr->f200[1] == 1) {
-                if (DsrF_SetParam(dsr->handle, 30001, 0) != 0)
+                if (DsrF_SetStarRecParam(dsr->handle, 30001, 0) != 0)
                     CDispatcher_SendError2Router(dsr->router,
                         "ERROR: SSDsr_AbortRecog(), DsrF_SetStarRecParam() reset VQV processing failed.");
                 else

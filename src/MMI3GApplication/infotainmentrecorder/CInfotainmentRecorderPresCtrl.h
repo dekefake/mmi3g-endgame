@@ -4,6 +4,8 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBString.h"
+#include "CHBTimer.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const CHBTraceInfo traceDsi __asm__("d_09d01818");
@@ -16,17 +18,6 @@ struct CHBStringData {
 };
 
 extern CHBStringData emptyString __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_data(&emptyString) {}
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    const char *text() const { return m_data->m_text; }
-
-private:
-    CHBStringData *m_data;
-};
 
 class CPersistenceData {
 public:
@@ -72,18 +63,6 @@ public:
     virtual ~CHBTimerListener();
     virtual void onTimer();
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-
-private:
-    int m_0[4];
 };
 
 struct CTimerMessage {

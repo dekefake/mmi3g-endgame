@@ -24,6 +24,7 @@ typedef CHBList<CGVertex> CGVertexList;
 
 class CGBatchRenderer : public CGVertexList {
 public:
+    ~CGBatchRenderer();
     void start();
     void stop();
     void cancel() __asm__("FUN_08d10e94");
@@ -35,7 +36,5 @@ private:
     int m_isStarted;
     int m_isSmooth;
 };
-
-extern CGBatchRenderer batchRenderer __asm__("d_09d0cae4");
 
 #endif

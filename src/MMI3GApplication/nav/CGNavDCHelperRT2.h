@@ -96,6 +96,11 @@ public:
     int isVisible() const __asm__("FUN_08d660ec");
     int color() const __asm__("FUN_08d66120");
     int nightColor() const __asm__("FUN_08d66130");
+
+private:
+    int m_pad0[9];
+    int m_color;
+    int m_nightColor;
 };
 
 class CGNavDCHelperRT2 {

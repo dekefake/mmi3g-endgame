@@ -5,7 +5,7 @@ int PNet_AddNode(struct PNet *net)
 {
     struct PNetNode *node;
     int i;
-    int err = DynBuf_AddItem(&net->nodes, &net->size, &net->count, sizeof(struct PNetNode), 10, "AddNewPNetNode");
+    int err = DynBuf_AddItem(&net->nodes, &net->nodesSize, &net->count, sizeof(struct PNetNode), 10, "AddNewPNetNode");
 
     if (err != 0)
         return err;
@@ -13,9 +13,9 @@ int PNet_AddNode(struct PNet *net)
     node = &net->nodes[i];
     node->child = -1;
     node->next = -1;
-    node->f8 = -1;
-    node->f16 = 0;
-    node->f24 = -1;
-    node->scores = 0;
+    node->alt = -1;
+    node->mask = 0;
+    node->other = -1;
+    node->phase = 0;
     return 0;
 }

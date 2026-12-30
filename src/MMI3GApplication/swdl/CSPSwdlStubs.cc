@@ -190,3 +190,91 @@ void CSPSwdlDevCtrlStub::notify(unsigned id)
         break;
     }
 }
+
+void CSPSwdlConfigBase::setDefaults(const CSwdlConfiguration &value)
+{
+    if (m_defaultsValidity != 2 || !(m_defaults == value)) {
+        m_defaults = value;
+        notify(Defaults);
+    }
+}
+
+void CSPSwdlConfigBase::setPath(const CHBString &value)
+{
+    if (m_pathValidity != 2 || !(m_path == value)) {
+        m_path = value;
+        notify(Path);
+    }
+}
+
+void CSPSwdlConfigBase::setConfiguration(const CSwdlConfiguration &value)
+{
+    if (m_configurationValidity != 2 || !(m_configuration == value)) {
+        m_configuration = value;
+        notify(Configuration);
+    }
+}
+
+void CSPSwdlDevCtrlStub::setModules(const CSwdlNumberList &value)
+{
+    if (m_modulesValidity != 2 || !(m_modules == value)) {
+        m_modules = value;
+        notify(Modules);
+    }
+}
+
+void CSPSwdlDevCtrlStub::setPhase(int value)
+{
+    if (m_phaseValidity == 2 && m_phase == value)
+        return;
+    m_phase = value;
+    notify(Phase);
+}
+
+void CSPSwdlDevCtrlStub::setResult(int value)
+{
+    if (m_resultValidity == 2 && m_result == value)
+        return;
+    m_result = value;
+    notify(Result);
+}
+
+void CSPSwdlDevCtrlStub::setError(int value)
+{
+    if (m_errorValidity == 2 && m_error == value)
+        return;
+    m_error = value;
+    notify(Error);
+}
+
+void CSPSwdlDevCtrlStub::setStep(int value)
+{
+    if (m_stepValidity == 2 && m_step == value)
+        return;
+    m_step = value;
+    notify(Step);
+}
+
+void CSPSwdlDevCtrlStub::setProgress(int value)
+{
+    if (m_progressValidity == 2 && m_progress == value)
+        return;
+    m_progress = value;
+    notify(Progress);
+}
+
+void CSPSwdlDevCtrlStub::setSource(int value)
+{
+    if (m_sourceValidity == 2 && m_source == value)
+        return;
+    m_source = value;
+    notify(Source);
+}
+
+void CSPSwdlDevCtrlStub::setMode(int value)
+{
+    if (m_modeValidity == 2 && m_mode == value)
+        return;
+    m_mode = value;
+    notify(Mode);
+}

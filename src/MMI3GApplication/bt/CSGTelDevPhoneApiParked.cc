@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CIntList54C1Ev=0x08099b5c _ZN10CIntList54D1Ev=0x080728e0 _ZN10CStrList45C1Ev=0x080642b0 _ZN10CStrList45D1Ev=0x0804d4b0 _ZN10CStateLs45C1Ev=0x084b332c _ZN10CStateLs45D1Ev=0x084b33ac _ZN9CResObj45C1Ev=0x084ac52c _ZN9CResObj45D1Ev=0x084ac554 _ZN9CRsnObj45C1Ev=0x084acda0 _ZN9CRsnObj45D1Ev=0x084acdc8 _ZN8CListA54C1Ev=0x084b34ec _ZN8CListA54D1Ev=0x084b356c _ZN8CListB54C1Ev=0x084b369c _ZN8CListB54D1Ev=0x084b371c _ZN8CListC54C1Ev=0x084b384c _ZN8CListC54D1Ev=0x084b38cc _ZN8CListD54C1Ev=0x084b39fc _ZN8CListD54D1Ev=0x084b3a7c _ZN8CListE54C1Ev=0x084b3bac _ZN8CListE54D1Ev=0x084b3c2c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CIntList54C1Ev=0x08099b5c _ZN10CIntList54D1Ev=0x080728e0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN10CStateLs45C1Ev=0x084b332c _ZN10CStateLs45D1Ev=0x084b33ac _ZN9CResObj45C1Ev=0x084ac52c _ZN9CResObj45D1Ev=0x084ac554 _ZN9CRsnObj45C1Ev=0x084acda0 _ZN9CRsnObj45D1Ev=0x084acdc8 _ZN8CListA54C1Ev=0x084b34ec _ZN8CListA54D1Ev=0x084b356c _ZN8CListB54C1Ev=0x084b369c _ZN8CListB54D1Ev=0x084b371c _ZN8CListC54C1Ev=0x084b384c _ZN8CListC54D1Ev=0x084b38cc _ZN8CListD54C1Ev=0x084b39fc _ZN8CListD54D1Ev=0x084b3a7c _ZN8CListE54C1Ev=0x084b3bac _ZN8CListE54D1Ev=0x084b3c2c */
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo trace_45c4 __asm__("d_09cde16c");
 extern const char s_45c4_1[] __asm__("s_0953425c");
@@ -28,7 +29,6 @@ extern const char s_5434_k8[] __asm__("s_09534378");
 extern const char s_5434_k9[] __asm__("s_0953438c");
 
 struct CIntList54 { CIntList54(); ~CIntList54(); char m[16]; };
-struct CStrList45 { CStrList45(); ~CStrList45(); char m[16]; };
 struct CStateLs45 { CStateLs45(); ~CStateLs45(); const void *get() __asm__("FUN_084b4548"); char m[44]; };
 struct CResObj45 { CResObj45(); ~CResObj45(); int get() __asm__("FUN_084ac584"); char m[12]; };
 struct CRsnObj45 { CRsnObj45(); ~CRsnObj45(); int get() __asm__("FUN_084acde8"); char m[12]; };
@@ -42,7 +42,7 @@ struct CMsgPhoneApi {
     int getInt(const char *, int *) __asm__("FUN_08f71190");
     int getIntList(const char *, CIntList54 *) __asm__("FUN_08f71a28");
     int getObjList(const char *, void *) __asm__("FUN_08f71310");
-    int getStrList(const char *, CStrList45 *) __asm__("FUN_08f71964");
+    int getStrList(const char *, CHBStringList *) __asm__("FUN_08f71964");
     int getObj(const char *, void *) __asm__("FUN_08f71230");
 };
 
@@ -54,14 +54,14 @@ struct CMsgPhoneApi {
 class CPhoneApiCb {
 public:
     V8(a) V4(b) virtual void c0();
-    virtual void v13(const int &, const void *, const CStrList45 &, const CStrList45 &, const CStrList45 &, const int &, const int &, int, void *);
+    virtual void v13(const int &, const void *, const CHBStringList &, const CHBStringList &, const CHBStringList &, const int &, const int &, int, void *);
     V4(d) virtual void e0();
-    virtual void v19(const CIntList54 &, const void *, const void *, const CStrList45 &, const CIntList54 &,
-                     const CStrList45 &, const CIntList54 &, const void *, const void *, const void *,
+    virtual void v19(const CIntList54 &, const void *, const void *, const CHBStringList &, const CIntList54 &,
+                     const CHBStringList &, const CIntList54 &, const void *, const void *, const void *,
                      const int &, int, void *);
     V32(f) V4(g) virtual void h0(); virtual void h1();
-    virtual void v58(const CIntList54 &, const void *, const void *, const CStrList45 &, const CIntList54 &,
-                     const CStrList45 &, const CIntList54 &, const void *, const void *, const void *, int);
+    virtual void v58(const CIntList54 &, const void *, const void *, const CHBStringList &, const CIntList54 &,
+                     const CHBStringList &, const CIntList54 &, const void *, const void *, const void *, int);
     void HandleResp_ReadOperatorList(CMsgPhoneApi *msg, int gcfResult, void *ctx) __asm__("FUN_084b45c4");
     void HandleEvnt_PhoneEvCalllist(CMsgPhoneApi *msg) __asm__("FUN_084b5434");
     void HandleResp_GetCallList(CMsgPhoneApi *msg, int gcfResult, void *ctx) __asm__("FUN_084b5750");
@@ -73,9 +73,9 @@ void CPhoneApiCb::HandleResp_ReadOperatorList(CMsgPhoneApi *msg, int gcfResult, 
     trace.info(s_45c4_1, gcfResult);
     int count = 0;
     CStateLs45 states;
-    CStrList45 codes;
-    CStrList45 names;
-    CStrList45 shortNames;
+    CHBStringList codes;
+    CHBStringList names;
+    CHBStringList shortNames;
     CResObj45 resObj;
     CRsnObj45 rsnObj;
     if (gcfResult == 0) {
@@ -101,9 +101,9 @@ void CPhoneApiCb::HandleEvnt_PhoneEvCalllist(CMsgPhoneApi *msg)
     CIntList54 callIds;
     CListA54 callStates;
     CListB54 callTypes;
-    CStrList45 numbers;
+    CHBStringList numbers;
     CIntList54 numTypes;
-    CStrList45 callNames;
+    CHBStringList callNames;
     CIntList54 confs;
     CListC54 rhStates;
     CListD54 relCauses;
@@ -132,9 +132,9 @@ void CPhoneApiCb::HandleResp_GetCallList(CMsgPhoneApi *msg, int gcfResult, void 
     CIntList54 callIds;
     CListA54 callStates;
     CListB54 callTypes;
-    CStrList45 numbers;
+    CHBStringList numbers;
     CIntList54 numTypes;
-    CStrList45 callNames;
+    CHBStringList callNames;
     CIntList54 confs;
     CListC54 rhStates;
     CListD54 relCauses;

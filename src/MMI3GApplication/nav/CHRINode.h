@@ -76,6 +76,7 @@ public:
     void sendChangeStatus(const CHRIChangeStatus &status) __asm__("FUN_08217c3c");
     void sendRemoved() __asm__("FUN_08217d1c");
     void sendChangedWay() __asm__("FUN_08217d58");
+    void sendChangedState() __asm__("FUN_08217d94");
     int find(const CHRISegmentId &id) __asm__("FUN_08217bbc");
     int check() __asm__("FUN_08217dd0");
     void print(const char *name) __asm__("FUN_08217e48");
@@ -126,7 +127,9 @@ public:
     int *data() const __asm__("FUN_082289e4");
 
 private:
-    int m_data[52];
+    int m_data[10];
+    int m_expansion;
+    int m_pad44[41];
 };
 
 class CHRINodeWithWay : public CHRINode {
@@ -252,7 +255,7 @@ public:
     int isHidden() __asm__("FUN_08218fd0");
     int isShown() __asm__("FUN_0821900c");
     int usage() __asm__("FUN_08219084");
-    int isBlocked() __asm__("FUN_082190b0");
+    int unblock() __asm__("FUN_082190b0");
     virtual void update() __asm__("FUN_082190ec");
     void checkUnblock() __asm__("FUN_0821915c");
     virtual CHRIChangeStatus changeStatus() __asm__("FUN_082192bc");
@@ -345,6 +348,7 @@ class CTrailInfo;
 
 class CHRINodeTrail : public CHRIGroupNode {
 public:
+    CHRINodeTrail();
     CHRINodeTrail(const CNTMTrail &trail);
     CHRINodeTrail(const CHRINodeTrail &other);
     virtual ~CHRINodeTrail();
@@ -394,9 +398,10 @@ public:
     void setVisibility(const CHRISegmentId &id, int visibility) __asm__("FUN_082161f0");
     virtual int findChild(const CHRISegmentId &id) __asm__("FUN_08216270");
     int removeAll() __asm__("FUN_08216330");
-    int removeTrails() __asm__("FUN_082163d4");
+    int clearNodes(int selection) __asm__("FUN_082163d4");
     int size() const __asm__("FUN_0821642c");
     int removeTrail(const CHRISegmentId &id) __asm__("FUN_082167b0");
+    int removeTrailNode(const CHRISegmentId &id) __asm__("FUN_08216760");
     virtual void dump() __asm__("FUN_0821644c");
     virtual CHRIChangeStatus changeStatus() __asm__("FUN_082164c4");
     virtual void update() __asm__("FUN_08216658");
@@ -439,6 +444,7 @@ public:
     virtual ~CHRIGuidedTour();
 
     int tourId() const __asm__("FUN_081fd302");
+    int isExpandable() __asm__("FUN_0821589c");
     void set(CGuidedTourSource *source) __asm__("FUN_08215900");
     void setId(int id) __asm__("FUN_0821597c");
     void setGuidedTour(const CHRISegmentId &id, CGuidedTourSource *source) __asm__("FUN_082159d8");
@@ -475,6 +481,7 @@ public:
         __asm__("FUN_08214f58");
     void destinations(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_08215154");
     int isExpandable(int option) __asm__("FUN_082152f8");
+    CHRIGuidedTour *guidedTour(const CHRISegmentId &id, int isCurrent) __asm__("FUN_08215220");
     virtual CHRIChangeStatus changeStatus() __asm__("FUN_082153e8");
 
 private:

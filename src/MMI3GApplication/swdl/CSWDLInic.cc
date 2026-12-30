@@ -3,7 +3,15 @@
 #include "CSWDLInic.h"
 #include "CASWDownloadCtrlDataContainerCore.h"
 
+void *operator new(unsigned size) throw();
+
 CSWDLInic::CSWDLInic()
 {
     m_client = new CSWDLInicClient(swdlContainer()->isNetworkPresent());
+}
+
+CSWDLInic *createCSWDLInic() __asm__("FUN_0804f8c0");
+CSWDLInic *createCSWDLInic()
+{
+    return new CSWDLInic;
 }

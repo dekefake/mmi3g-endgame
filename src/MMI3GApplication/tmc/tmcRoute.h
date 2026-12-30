@@ -66,6 +66,7 @@ public:
     ~CTmcRouteTable();
 
     void clear() __asm__("FUN_0826684c");
+    int count() const __asm__("FUN_08266870");
     int hasRoom(int count) __asm__("FUN_082668b0");
     int isPending() __asm__("FUN_08266920");
     int previous(int index) __asm__("FUN_082667b8");

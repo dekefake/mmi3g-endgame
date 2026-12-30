@@ -1,35 +1,19 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/tuner */
+#include "CGAMFMTunerDevCtrl.h"
 
-struct Q0836402c { int a, b, c, d; };
-int h08347cec(char *, Q0836402c *) __asm__("FUN_08347cec");
-void g0834d40c(char *, Q0836402c *, int *, int *) __asm__("FUN_0834d40c");
-int x08346cd0(char *, int *) __asm__("FUN_08346cd0");
-int x083466fc(char *, int *, int *) __asm__("FUN_083466fc");
-void f0836402c(char *self, int *p) __asm__("FUN_0836402c");
-
-void f0836402c(char *self, int *p)
+void CTunerProperties::requestStation(const unsigned &station)
 {
-    char *o = *(char **)(self + 0x27c);
-    int sel = *(int *)(o + 0xa5c);
-    char *s = o + 68;
-    if (*(int *)(s + 0xbc + 44) && *(int *)(s + 0xbc + 48) && !*(int *)(s + 40)) {
-        int k = *p;
-        sel = x08346cd0(o, &k);
-        if (sel != -1)
-            { register char *b __asm__("r0") = *(char **)(self + 0x27c); *(int *)(b + 0x87c) = sel; }
+    int waveband = m_devCtrl->m_waveband;
+    const CGAMFMTunerConfig &config = m_devCtrl->m_config;
+    if (config.m_piSearchDisabled && config.m_checkFrequency && !config.m_audioFocusEnabled) {
+        waveband = m_devCtrl->isStationListAM(station);
+        if (waveband != -1)
+            m_devCtrl->m_exclusiveFSM.setWaveband(waveband);
     }
-    if (sel != -1) {
-        char *o1 = *(char **)(self + 0x27c);
-        int a = *p;
-        if (x083466fc(o1, &sel, &a)) {
-            Q0836402c q;
-            q.a = 0;
-            q.b = *p;
-            register char *o2 __asm__("r2") = *(char **)(self + 0x27c);
-            char *t = o2 + 0x90c;
-            int x = *(int *)(o2 + 0xcc);
-            int y = h08347cec(o2, &q);
-            g0834d40c(t, &q, &x, &y);
-        }
+    if (waveband != -1 && m_devCtrl->isFrequencyValid(waveband, station)) {
+        STunerRequest request;
+        request.m_type = 0;
+        request.m_waveband = station;
+        m_devCtrl->m_requestFSM.request(request, m_devCtrl->m_config.getAbortAnnouncement(request.m_type), m_devCtrl->isRequestAborting(request.m_type));
     }
 }

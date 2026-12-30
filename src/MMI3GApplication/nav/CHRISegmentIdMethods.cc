@@ -120,11 +120,19 @@ public:
     void packTo(SPackedSegmentId *packed) const __asm__("FUN_08214194");
     void pack(SPackedSegmentId *packed) const __asm__("FUN_082141f8");
     void clear() __asm__("FUN_0821578c");
+    int level() const __asm__("FUN_081fcf8c");
+    int extra() const __asm__("FUN_081fd03a");
+    int entry() const __asm__("FUN_081fd006");
+    int exit() const __asm__("FUN_081fd016");
 
     int m_0;
     short m_tourId;
-    short m_6[5];
+    short m_6;
+    int m_entry;
+    int m_exit;
     unsigned char m_kind;
+    int m_level;
+    int m_extra;
 };
 
 class CManeuverPoint {
@@ -443,4 +451,24 @@ void CHRISegmentId::pack(SPackedSegmentId *packed) const
 void CHRISegmentId::clear()
 {
     reset();
+}
+
+int CHRISegmentId::level() const
+{
+    return m_level;
+}
+
+int CHRISegmentId::extra() const
+{
+    return m_extra;
+}
+
+int CHRISegmentId::entry() const
+{
+    return m_entry;
+}
+
+int CHRISegmentId::exit() const
+{
+    return m_exit;
 }

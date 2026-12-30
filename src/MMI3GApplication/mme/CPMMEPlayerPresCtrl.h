@@ -19,6 +19,19 @@ struct CPMMESessionStore {
     int save(const void *key, int *result) __asm__("FUN_084560d8");
     int setLocale(const void *key, const CHBString &language, const CHBString &country, const int &flags,
                   bool reindex) __asm__("FUN_08456028");
+    const int &localeResult() const { return m_localeResult; }
+    const int &backupResult(int &state) const { state = m_backupState; return m_backupResult; }
+
+    int m_0[27];
+    int m_backupState;
+    int m_112[3];
+    int m_localeResult;
+    int m_backupResult;
+};
+
+struct SStoreEvent {
+    int m_0[7];
+    unsigned id;
 };
 
 struct SDriveEvent {
@@ -309,6 +322,7 @@ public:
 
     C_095fb50c_0 &active() __asm__("FUN_0877c728");
     void onDriveEvent(const SDriveEvent &event, const int drive) __asm__("FUN_0877da5c");
+    void onStoreEvent(const SStoreEvent &event) __asm__("FUN_0877d520");
     void onPlaybackUpdate(const CMmePlaybackUpdate &update) __asm__("FUN_0877d10c");
     void applyState(int state) __asm__("FUN_0877d8ec");
     void sync() __asm__("FUN_0877de04");

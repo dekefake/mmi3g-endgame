@@ -11,3 +11,8 @@ void CRouteManager::exchangeJobs()
 {
     m_job = m_jobs.exchange(m_job);
 }
+
+CRouteCalcTask *CRouteJob::get() const
+{
+    return m_task;
+}

@@ -9,17 +9,16 @@ CGcfMessage::~CGcfMessage()
         GCFStruct_FreeGCFStruct(m_gcf);
 }
 
+static inline int isNull(const void *pointer)
+{
+    return pointer == 0;
+}
+
 int CGcfMessage::getInt(const char *name, int *value)
 {
     int *p = 0;
-    int a = m_gcf == 0;
-    int b = name == 0;
-    if (a | b)
-        goto bad;
-    if (value == 0) {
-bad:
+    if (isNull(m_gcf) | isNull(name) || isNull(value))
         return 0;
-    }
     if (GCFStruct_GetInteger(m_gcf, name, &p) != 0)
         return 0;
     *value = *p;
@@ -29,14 +28,8 @@ bad:
 int CGcfMessage::getString(const char *name, CHBString *value)
 {
     char *p = 0;
-    int a = m_gcf == 0;
-    int b = name == 0;
-    if (a | b)
-        goto bad;
-    if (value == 0) {
-bad:
+    if (isNull(m_gcf) | isNull(name) || isNull(value))
         return 0;
-    }
     if (GCFStruct_GetString(m_gcf, name, &p) != 0)
         return 0;
     *value = p;
@@ -46,14 +39,8 @@ bad:
 int CGcfMessage::getEnum(const char *name, CGcfEnum *value)
 {
     char *p = 0;
-    int a = m_gcf == 0;
-    int b = name == 0;
-    if (a | b)
-        goto bad;
-    if (value == 0) {
-bad:
+    if (isNull(m_gcf) | isNull(name) || isNull(value))
         return 0;
-    }
     if (GCFStruct_GetIdentifier(m_gcf, name, &p) != 0)
         return 0;
     return value->fromString(CHBString(p));
@@ -185,17 +172,15 @@ int CGcfMessage::setIdentList(const char *name, CGcfStringList *list)
     if (create() == 1 && name != 0) {
         GCFFV *fv = 0;
         if (GCFStruct_InitListFV(&fv, name) == 0) {
-            int i = 0;
-            while (i < list->count()) {
-                int rc = GCFStruct_AppendIdentListFV(fv, list->at(i).c_str());
+            int rc = 0;
+            for (int i = 0; i < list->count(); i++) {
+                rc = GCFStruct_AppendIdentListFV(fv, list->at(i).c_str());
                 if (rc != 0)
-                    goto fail;
-                i++;
+                    break;
             }
-            if (GCFStruct_AppendFV(m_gcf, fv) == 0)
+            if (rc == 0 && GCFStruct_AppendFV(m_gcf, fv) == 0)
                 return 1;
         }
-fail:
         if (fv != 0)
             GCFStruct_FreeFV(fv);
     }
@@ -230,12 +215,15 @@ int CGcfMessage::makeIntList(GCFFV **fv, const char *name, const CHBList<int> &l
 {
     if (GCFStruct_InitListFV(fv, name) != 0)
         return 0;
+    bool isValid = true;
     for (int i = 0; i < list.count(); i++) {
-        if (GCFStruct_AppendIntListFV(*fv, list[i]) != 0)
-            goto fail;
+        if (GCFStruct_AppendIntListFV(*fv, list[i]) != 0) {
+            isValid = false;
+            break;
+        }
     }
-    return 1;
-fail:
+    if (isValid)
+        return 1;
     GCFStruct_FreeFV(*fv);
     return 0;
 }
@@ -257,12 +245,15 @@ int CGcfMessage::makeStringList(GCFFV **fv, const char *name, const CHBList<CHBS
 {
     if (GCFStruct_InitListFV(fv, name) != 0)
         return 0;
+    bool isValid = true;
     for (int i = 0; i < list.count(); i++) {
-        if (GCFStruct_AppendStringListFV(*fv, list[i].c_str()) != 0)
-            goto fail;
+        if (GCFStruct_AppendStringListFV(*fv, list[i].c_str()) != 0) {
+            isValid = false;
+            break;
+        }
     }
-    return 1;
-fail:
+    if (isValid)
+        return 1;
     GCFStruct_FreeFV(*fv);
     return 0;
 }

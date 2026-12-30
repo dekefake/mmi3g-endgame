@@ -1,3 +1,6 @@
+#ifndef GDMRES_H
+#define GDMRES_H
+
 typedef unsigned short unichar;
 
 struct GdmRes;
@@ -12,6 +15,7 @@ struct GdmResField {
 
 struct GdmResValue {
     union {
+        int number;
         const char *text;
         unichar *str;
         int *ints;
@@ -252,7 +256,8 @@ struct GdmResValue *GdmRes_RemoveList(struct GdmRes *res, struct GdmResValue *va
 struct GdmResValue *GdmRes_ResizeList(struct GdmRes *res, struct GdmResValue *value, int len) __asm__("FUN_080a7658");
 struct GdmResValue *GdmRes_ResizeString(struct GdmRes *res, struct GdmResValue *value, int len)
     __asm__("FUN_080a7694");
-void GdmRes_SetElement(struct GdmRes *res, struct GdmResValue **value, int n, const int *index, struct GdmResValue *elem,
+void GdmRes_SetElement(struct GdmRes *res, struct GdmResValue **value, int n, const int *index,
+    struct GdmResValue *elem,
                        int refs) __asm__("FUN_080a7774");
 int GdmResPool_Grow(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a78b0");
 struct GdmResPool *GdmResPool_Create(struct GdmRes *res, int size, int count, int blocks) __asm__("FUN_080a7910");
@@ -267,7 +272,7 @@ void GdmRes_OpSetRefElement(struct GdmRes *res, unsigned int op) __asm__("FUN_08
 void GdmRes_OpSetIntElement(struct GdmRes *res, unsigned int op) __asm__("FUN_080a5564");
 struct GdmResValue *GdmRes_IntToString(struct GdmRes *res, int value) __asm__("FUN_080a5af0");
 void *GdmResPool_Get(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a79d8");
-int GdmRes_GetInfo(const void *data, struct GdmResInfo *info) __asm__("FUN_080a7fb4");
+int GdmRes_GetVersion(const void *data, struct GdmResInfo *info) __asm__("FUN_080a7fb4");
 void GdmRes_OpFieldNumbers(struct GdmRes *res) __asm__("FUN_080fc5b0");
 void GdmRes_FreeNumbers(struct GdmRes *res, struct GdmResNumber *numbers) __asm__("FUN_080fd6d4");
 void GdmRes_FreeCode(struct GdmRes *res, struct GdmResCode *code) __asm__("FUN_080fd6fc");
@@ -318,5 +323,16 @@ unichar *GdmRes_GetString(struct GdmRes *res, int no, int *len) __asm__("FUN_080
 int GdmRes_GetResult(struct GdmRes *res, int id, union GdmResSlot **result) __asm__("FUN_080a8040");
 int GdmRes_SetEvent(struct GdmRes *res, int event) __asm__("FUN_080a8224");
 void GdmRes_StartEvent(struct GdmRes *res) __asm__("FUN_080a859c");
+int GdmRes_CreateDynamic(struct GdmRes **res, const void *data) __asm__("FUN_080a5070");
+struct GdmResNode *GdmRes_AllocResult(struct GdmRes *res) __asm__("FUN_080a7f78");
+struct GdmResValue *GdmRes_AllocRanges(struct GdmRes *res, int n) __asm__("FUN_080a7f94");
+struct GdmResValue *GdmRes_Alloc(struct GdmRes *res, int len) __asm__("FUN_080a8014");
+struct GdmResValue *GdmRes_AllocArray(struct GdmRes *res, unsigned int n, int refs) __asm__("FUN_080a8028");
+int GdmRes_FinishExtern(struct GdmRes *res, int id) __asm__("FUN_080a80e4");
+int GdmRes_Destroy(struct GdmRes *res) __asm__("FUN_080a8278");
+int GdmRes_CreateStatic(struct GdmRes **out, const void *data) __asm__("FUN_080a83e4");
+int GdmRes_Lookup(struct GdmRes *res, void **target, int *slot, int *id) __asm__("FUN_080a8628");
 
 #define GDMRES_EMPTY(v) ((v) == 0 || (v)->type == 0)
+
+#endif

@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZTV17CIconrendererImpl=0x0955c314 memset=0x0804b7cc _ZN17CIconrendererImplC1Ev=0x0855baac _ZN17CIconrendererImplD1Ev=0x0855bb74 _ZN17CIconrendererImplD0Ev=0x0855bc10 _ZThn108_N17CIconrendererImplD1Ev=0x0855bb68 _ZThn108_N17CIconrendererImplD0Ev=0x0855bc04 _ZN17CIconrendererImpl32requestResourceIdForTMCEventIconERKiS1_=0x0855bcd0 _ZN17CIconrendererImpl27requestResourceIdForPOIIconERKiS1_=0x0855be08 _ZN17CIconrendererImpl38requestRenderingInformationForRoadIconERKiS1_=0x0855bf48 _ZN20CSPHIconrendererStubC2Ev=0x0905e5b0 _ZN20CSPHIconrendererStubD2Ev=0x0905e5dc _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN11CIconFinderC1EP12CIconLibrary=0x08d1c404 _ZN11CIconFinderD1Ev=0x08d1c43c _ZN11CFontFinderC1EP12CFontLibrary=0x08d1d3c4 _ZN11CFontFinderD1Ev=0x08d1d40c _ZN19CIconrendererDeviceC1Ev=0x0855c650 _ZN19CIconrendererDeviceD1Ev=0x0855c6b8 _ZN8CIconKeyC1Ei=0x08d1c1c8 _ZN8CIconKeyD1Ev=0x08d1c1fc _ZN11CIconBitmapD1Ev=0x08c74f10 _ZN18CRoadIconRenderingC1Ev=0x0905e100 _ZN18CRoadIconRenderingD1Ev=0x0905e142 _ZN22CSPHIconrendererClientC1Ev=0x0855c1f0 _ZN22CSPHIconrendererClientD1Ev=0x0855c274 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZTV17CIconrendererImpl=0x0955c314 memset=0x0804b7cc _ZN17CIconrendererImplC1Ev=0x0855baac _ZN17CIconrendererImplD1Ev=0x0855bb74 _ZN17CIconrendererImplD0Ev=0x0855bc10 _ZThn108_N17CIconrendererImplD1Ev=0x0855bb68 _ZThn108_N17CIconrendererImplD0Ev=0x0855bc04 _ZN17CIconrendererImpl32requestResourceIdForTMCEventIconERKiS1_=0x0855bcd0 _ZN17CIconrendererImpl27requestResourceIdForPOIIconERKiS1_=0x0855be08 _ZN17CIconrendererImpl38requestRenderingInformationForRoadIconERKiS1_=0x0855bf48 _ZN20CSPHIconrendererStubC2Ev=0x0905e5b0 _ZN20CSPHIconrendererStubD2Ev=0x0905e5dc _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN11CIconFinderC1EP12CIconLibrary=0x08d1c404 _ZN11CIconFinderD1Ev=0x08d1c43c _ZN11CFontFinderC1EP12CFontLibrary=0x08d1d3c4 _ZN11CFontFinderD1Ev=0x08d1d40c _ZN19CIconrendererDeviceC1Ev=0x0855c650 _ZN19CIconrendererDeviceD1Ev=0x0855c6b8 _ZN8CIconKeyC1Ei=0x08d1c1c8 _ZN8CIconKeyD1Ev=0x08d1c1fc _ZN11CIconBitmapD1Ev=0x08c74f10 _ZN18CRoadIconRenderingC1Ev=0x0905e100 _ZN18CRoadIconRenderingD1Ev=0x0905e142 _ZN22CSPHIconrendererClientC1Ev=0x0855c1f0 _ZN22CSPHIconrendererClientD1Ev=0x0855c274 */
 #include "CIconrendererImpl.h"
 #include "CHBTrace.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceRequests __asm__("d_09ce02cc");
 extern const CHBTraceInfo traceConstruction __asm__("d_09ce02d8");
@@ -217,4 +219,10 @@ int iconrendererCommand()
         break;
     }
     return 0;
+}
+
+CHBObject *createCIconrendererImpl() __asm__("FUN_0804ef04");
+CHBObject *createCIconrendererImpl()
+{
+    return new CIconrendererImpl;
 }

@@ -8,7 +8,6 @@ struct SpellmEntry {
     int f16;
 };
 
-void Spellm_SortMatches(struct Spellm *spellm) __asm__("FUN_080d4b8c");
 int Spellm_GetSpelling(struct Spellm *spellm, int index, void **text, int *start, int *id) __asm__("FUN_080d9574");
 
 static inline int Text_FromWide(const unsigned int *in, void *out, int charset)

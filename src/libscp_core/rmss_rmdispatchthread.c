@@ -39,7 +39,7 @@ void *sRmss_RmDispatchThread(void *arg)
     RmssDispatchContext *ctx;
     char text[256];
     const char *name;
-    register int keep __asm__("r13");
+    int keep;
 
     memset(text, 0, sizeof(text));
     p = pRmss;

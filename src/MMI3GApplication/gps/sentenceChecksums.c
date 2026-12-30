@@ -19,13 +19,13 @@ int computeSentenceChecksum(const char *text, int mode, int type)
         int includeFirst = ((type > 9999) | (mode == 4)) == 0;
         while (*text) {
             unsigned char c = *text++;
-            if (i > 0)
-                goto add;
-            if (!includeFirst)
-                goto next;
-        add:
-            sum ^= c;
-        next:
+            int isDone = 0;
+            if (i <= 0) {
+                if (!includeFirst)
+                    isDone = 1;
+            }
+            if (!isDone)
+                sum ^= c;
             i++;
         }
     } else if (type >= 200 && type <= 399) {

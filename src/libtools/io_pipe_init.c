@@ -21,7 +21,7 @@ int io_pipe_init(IoPH **out, void *name, int mode, int arg);
 int io_pipe_init(IoPH **out, void *name, int mode, int arg)
 {
     int dir = 1;
-    register int rc __asm__("r9") = 0;
+    int rc = 0;
     IoPH *h;
 
     if (out == 0)
@@ -42,16 +42,19 @@ int io_pipe_init(IoPH **out, void *name, int mode, int arg)
             rc = 2;
         }
         if (rc == 0) {
-            rc = 10;
             h = internStarRec_PAL_calloc(0xc0, 1);
-            if (h != 0) {
+            if (h == 0)
+                rc = 10;
+            else {
                 *out = h;
                 h->fn[0] = io_pipe_read;
                 h->fn[1] = io_pipe_write;
                 h->fn[2] = io_stub1;
                 h->fn[3] = io_stub2;
                 h->fn[4] = io_stub3;
-                if (StarRec_PAL_PipeCreate(h->pipe, name, dir) == 0 && (rc = io_init(*out, mode, arg)) != 0) {
+                if (StarRec_PAL_PipeCreate(h->pipe, name, dir) != 0)
+                    rc = 10;
+                else if ((rc = io_init(*out, mode, arg)) != 0) {
                     internStarRec_PAL_free(h);
                     *out = 0;
                 }

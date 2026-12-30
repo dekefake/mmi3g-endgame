@@ -324,6 +324,16 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **A last call that the original does not tail-call** (`jsr` and the epilogue where ours ends in `jmp`, in a unit
   whose other functions do tail-call): its result went into a dead local the sibcall pass still sees, `int ok = 1;
   ok &= b->Add(...);` (`int ok = b->Add(...)` alone is dropped first and still tail-calls). ndr `CWheelPolarity::Save`.
+  In a constructor or destructor the same `jsr` means that a base or a member has a destructor, even an empty inline
+  one or a declared one of a polymorphic base; where the original does tail-call, declare the base with another
+  virtual function and no destructor. A callee that returns its pointer in a small class by value (`CGImagePtr
+  load(...)`, `return load(...)`) also keeps `jsr`, with the address in `r0`.
+- **A base subobject at a non-zero offset constructed before the vptr store**: an object without virtual functions
+  is a base class, not a member (a member is constructed after the store). The polymorphic base still gets offset 0
+  when it is declared second, but is then constructed second (nav `CGNavDevLaneInfos`).
+- **A `.ctors` entry that points at a function with no `(1, 65535)` pair**: a static initialiser whose objects have
+  no destructor. It is a source with the plain definitions (`int version = getVersion();`), last definition at the
+  lowest address.
 - **A global object loaded ahead of the arguments and copied to `r4`** (`mov.l @rG,r2` first, `mov r2,r4` at the
   call) where ours loads it straight into `r4` in the delay slot: the object came through an inline accessor or a
   pointer local (`senTrace(senTracer(), ...)`), whose result is a pseudo of its own (ndr NavLibs DR traces).
@@ -360,7 +370,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   lowest slot, whatever the declaration order; scalars whose address is taken get theirs later, in argument
   evaluation order. When the two words of a `const &` argument sit above the scalar temporaries (`{36, 0}` at
   `@(12)`/`@(16)` above `0` and `3`), the argument is a `long long` temporary: `o->req(3, 36LL, &m, 0)`
-  (MMI3GApplication `eng/levelRequest.cc`).
+  (MMI3GApplication `persistence/CIOCPresCtrlAmiCable_processEvent.cc`).
 - **A `short` parameter stored to `@r15` at entry and reloaded with `mov.w`/`extu.w` at each use**: its address
   is taken by an inline that takes a reference, `template <class T> void nv_align(T &v, unsigned m) { v = (v + m) &
   ~m; }`; both masks are computed into locals before the first call when the original loads both fields before
@@ -499,10 +509,9 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (`mov.l r8,@(8,r14)` next to `mov r14,r8; add #4,r8` for the neighbouring field and the call): every access to a
   `BLKmode` local at a non-zero frame offset computes `&m` into a fresh pseudo. cse1 merges them, and gcse merges
   them across blocks; combine folds only the first use after the definition (the only one with a log link), and cse
-  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). So the direct store means
-  the unit has no gcse (`-fno-gcse`) and the store is the address's first use. Try the flag on a parked family
-  before reshaping the source (MMI3GApplication `audio/saRequestFlag.cc`, 18 functions parked through several
-  rounds).
+  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). The direct store
+  means the first fields belong to a base class: `struct Request : RequestHeader`, the header holding the client, type
+  and pointer (`hb/CSPH*SANotification.cc`, 44 functions). `-fno-gcse` gives the same bytes but was not the flag.
 - **Three words copied load, load, store, load, store, store** (`mov.l @r5,r1; mov.l @(8,r5),r2; mov.l r1,@r4;
   mov.l @(4,r5),r1; mov.l r2,@(8,r4); mov.l r1,@(4,r4)`): an `int` followed by a `long long` member, each assigned
   on its own; three `int` members or a 12-byte struct copy give other orders or a `__movstrSI12_i4` call
@@ -518,7 +527,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
 - **`add #N,r15` right after a call, ahead of plain stores**, where ours leaves the pop to the epilogue's `mov
   r14,r15`: the statements after the call belong to an inlined function. Expanding an inlined body flushes the
   pending stack adjustment even when the body is empty: a member with an inline empty constructor after a base
-  constructor call (MMI3GApplication `audio/proxyCtorNosib.cc`, 149 proxy constructors), an inline `setOwn(c, v, m)`
+  constructor call (MMI3GApplication `C<Interface>ProxyConstructor.cc`), an inline `setOwn(c, v, m)`
   after the base `set(...)` call (`audio/recordSet.cc`).
 - **A self-assignment test's operand order is the source's**: `cmp/eq r4,r5` is `if (&o != this)`, `cmp/eq r5,r4`
   `if (this != &o)`.
@@ -16002,6 +16011,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 
 ## Copies, shared variables and bases that move registers (GCC 3.4 `-Os`, MMI3GApplication)
 
+- **A copy that forms each byte or halfword source address afresh from the source pointer** (`mov r5,r1; add #20,r1; mov.b @r1,r1`) while the destination steps with `add #2,r2`: `const T &` as the
+  parameter (`T &operator=(const T &other)`), not `T *` (`08de5d58`). Which side of the self-assignment compare comes first is the operand order of `&other != this`.
+- **An address like `add #16,r2; mov.l r1,@(4,r2)` where `@(20,r4)` would reach**: the store is in an inline constructor or method of a member object at 16. For one such load, bind the member to a reference
+  first (`const Value &value = m_144; if (value.m_0) return *value.get();`).
+- **A second vtable loaded from a literal where ours adds a small number to the first**: the primary base has more virtual functions. The distance between the two vtables is 8 plus 4 per slot of the first;
+  GCC adds it only below 128.
 - **Try every callee as pure, one at a time and in pairs**: `mark_constant_function()` marks a callee whose body is
   earlier in the original unit, and in a split file the mark is lost. Besides argument order it changes branch prediction: the call heuristic
   (`.bp` dump) skips pure calls, so the other side of the branch fills its delay slot. Put
@@ -16862,3 +16877,166 @@ Most near misses came from what one cse block can see. It ends at a label and at
   functions).
 - **An inline helper's arguments** are evaluated before its stores: a value loaded ahead of the stores was an
   argument (`btpc_listen`).
+- **A zero kept in a call-saved register for early stores and a later call**: the status variable. `int st = 0; ...
+  st = GPhoneJob_Start(...); if (st != 0)`; because it is set again, cse keeps it as the register for 0, and the
+  stores before it are written as plain `0` (the dial, SMS and call functions).
+- **A constant loaded again behind a loop although its value is known there**: cse follows a jump to a label right
+  behind a barrier, but not when a real loop ends there. `while (1) { ...; if (more != 1) return; }` instead of
+  `do { } while (more == 1); return;` (the `_UrcCscs` parsers).
+
+## Member offsets and copies in GCC 3.4 `-Os` C++ (MMI3GApplication)
+
+- **An address built as base + offset** tells whether a member is nested: for an `int` at `n`, a base of `n & ~60` is
+  the compiler splitting a plain member's offset (`self + 64`, then `@(48)`), and so is `((n + 4) & ~60) - 4` for
+  offsets above 127; any other base is a nested struct at that offset, reached through a reference to it when several
+  fields use the same base register.
+- **A by-value `char` parameter stored to the stack and read back**: it is passed on to an inline setter taking
+  `const char &`.
+- **A `const T &` argument that points at a zero on the stack**: the caller passes a literal (`assign(0)`).
+- **Classes with virtual functions defined in a `.cc`** need `#pragma interface`, or the file emits their vtables.
+### Getting rid of gotos, pins and empty asms (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **`goto warn; ... goto done;` after a search loop**: initialise a status, set it to 0 and `break` in the match, then `if (status != 0) trace.warning(...)`. gcse bypasses the test for every path on which the
+  status is a known constant, so no test is left in the code (`media/CExtMed7F.cc`).
+- **An assert followed by `goto fail`, sharing the failure path with other checks**: an assert that is an expression, `#define VERIFY(c, line) ((c) || (hbAssertFailed(line, file), 0))`, in one condition:
+  `if (VERIFY(m_a, 696) && VERIFY(m_b, 696) && isActive()) { ... } else { ... }`. Several asserts with the same line number are the sign of it (`bt/CGBluetoothDevCtrl.cc`).
+- **A ladder of `if (type == n) { ...; goto ok; }`**: an `if`/`else if` chain with empty arms; each value is a local of the arm that reads it (`hb/CSPH*SARequest.cc`).
+- **A shared `return -1` behind `{ r = n; goto out; }` arms**: two plain switches with a `return` per case (`hb/CSPH*IdConversion.cc`).
+- **A pinned pointer and a `do`/`while` over a list**: `for (int i = 0; i < m_list.count() && !found; i++)` with a list class and an inline `count()`. Reading `m_list.m_count` directly gives another base register.
+- **A pinned base register with an offset**: a getter that returns a reference, or a temporary bound to `const int &` when the types differ. An index pinned to be computed first is a table counted from 1 (`names[value - 1]`).
+- **A pin on r4 to r7 that nothing seems to use**: an argument of a call or trace is missing.
+- **`if (a) goto X; if (b) { X:` where `x == 4 || x == 6` gets folded into a range test**: the tests are calls of an inline predicate (`sub->isState(4) || sub->isState(6)`, `isNull(p) | isNull(q)`), whose results are not folded.
+- **A callee-saved register that is saved but never used**: a `bool` loop flag, `while (!isEnd) { if (size) ...; else isEnd = true; }`. The jumps are threaded past the flag, its register stays in the prologue
+  (`systemconfig/CTracePersistence.cc`).
+- **Nested tests whose failures all reach one shared tail**: `bool isDone = false;`, set at the end of the innermost block, and `if (!isDone) { ... }` after it (`media/CMedParkedC.cc`, `media/CMed9Trace2.cc`).
+- **`default` work shared by nested switches**: `break` everywhere and one `if (result) { ... }` on the status after the outer switch (`nav/convertPosition.cc`).
+- **`goto failed` behind every check of a lock/check/unlock function**: positive nesting. Plain checks are one `&&` chain, a check with a trace is `if (mark < 0) { trace } else if (...) { ... }`, the success path returns from the
+  innermost block and the failure code follows (`xaclib/xacNames.c`). A plain comparison next to a truth value in the chain gets folded (`movt`/`negc`); it has an `if` of its own (`xacGetPoiLinks`).
+- **A `goto` out of nested blocks**: a flag, set where the jump was, with `break` inside loops and switches, and `if (!isDone)` around what the jump skipped. The test disappears like the status test above.
+  A flag also stands for `!a && b` chains over many members (`dvd/CGMappingTable.cc`).
+- **`__builtin_expect(a && b, x)`**: `(a && b) != 0`.
+- **A pinned status that is 0 before a trace object**: declare it after the trace object, `CHBTrace trace(...); int isFound = 0;` (`misc24/TraceAV24A.cc`).
+
+### Turning offset casts into members (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **Who owns a function**: the assert file name and trace name it uses, the vtable slot that holds its address, and declarations with its address in other headers (`grep FUN_<address>`). `*SAEvent.cc` and `*Names.cc` give
+  the name of a request id.
+- **`add #124,r1; mov.l @(12,r1)` against `mov.w #136,r0; mov.l @(r0,r4)`**: the first reads the member by value, the second goes through a getter that returns a reference. An index into a member array adds the
+  offset another way than separate members do (`telephony/CPBTTelStartupHandler_resetStates.cc`).
+- **Attribute setters of a stub**: plain members, `if (m_states[n] != 2 || m_attributes.m_x != value) { ... }` (`hb/*StubSetters.cc`).
+- **`operator==` over many members**: `if (this == &other) return true; bool isEqual = m_a == other.m_a; if (isEqual) isEqual = m_b == other.m_b;` or one `&&` chain that sets a `bool`. A byte compare with
+  `signed char` temporaries is an `unsigned char` member; `& 0xffffff` on both sides is a 24 bit bit-field (`audio/tunerMediaValueEquality.cc`).
+- **Payload stores of request senders**: inline accessors `payload().values().data()`; `char` and `short` fields go through an inline setter that takes a `const char &`.
+- **Setters on a MOST function**: `m_x.set(value)` on a `CHBParaNumber` (24 bytes), `CHBParaBool` (20), `CHBParaStream` (68) or `CHBParaString` (48), then `m_mask.set(n)` on a `CHBParameterMask` (`*_setters.cc`). The
+  parameter has the type of the overload; where that differs, the value is converted in the call.
+- **Trace texts name the method**: `CIOCPresCtrlFront::requestReadInt key(%llx)` gives class, method and parameters; the second text of a copied method can still name the class it was copied from
+  (`persistence/CIOCPresCtrl*_unsupported.cc`).
+- **`extu.b` too much after an `||` of two compares**: the test is an `int`, not a `bool`. Put it in an inline function that returns `int`, or in an `int` local (`persistence/CIOCPresCtrl_readBuffer.cc`).
+- **Range test on a `long long` with other registers**: `key >= a && key <= b` and `case a: case b:` (or `case a ... b:`) give the same `addc` test with other registers. Try the `switch` when the methods next to it use one
+  (`persistence/CIOCPresCtrlLin_request.cc`).
+- **Direct call of a virtual method on `this`**: the original called it with its class name, `CIOCPresCtrlFront::processNextQueueElem()`.
+- **`const T *const` globals** load at another place than `const T *` ones: GCC may move the load of a constant (`logPrefix` in `persistence/CIOCPresCtrlLin_*.cc`).
+- **A class with virtual functions that is defined in a `.cc`** needs `#pragma interface`, or its vtable is emitted and the split step fails.
+- **Prototype and definition must have the same signature**: the firmware name belongs to the prototype. A definition with other parameter types is an overload without a name, which the build and `clscheck.py` drop
+  without a message. Compare the set of defined functions before and after a rewrite.
+- **`int ok1 = 0; if (ok0 && get(...)) ok1 = 1;` per argument**: `bool ok = true; ok = ok && message->getInt(name, &value);` per argument, then `if (!ok) status = 1;` (`bt/CSGObjectAccessApi_responses.cc`,
+  `bt/CSG*ApiHandle.cc`). The API classes derive from `gcf/CGcfApiBase.h`; the message id next to a call is a pointer to the `HandleResp_*` member that the callback object gets.
+
+- **`add #N,r15` of a varargs call with stack arguments placed after the trace destructor's call**: the trace object sits in its own `{ CHBTrace trace(...); ... }` scope inside the function body.
+- **A constant argument passed by reference stored ahead of the other arguments**: it is a named local set before the call, not a literal in the argument list.
+- **`r0 = 0` in the delay slot of the first branch**: `return a && b;`, separate early returns and one result variable set first (`int x = 0; if (...) {...} return x;`) give three different function ends; try all three before anything else.
+
+### Taking register pins and empty asm out again
+
+What replaced about 100 pins and empty asm statements in the libraries and small programs. Older entries that recommend a pin for one of these shapes are superseded.
+
+- **Source with one statement per instruction needs pins; whole expressions in small inline helpers do not.** The float code of libhybrid (`hgFloatAdd`, `hgFloatDiv`, `hgTrigReduce`, `hgFrac`)
+  matches with `hgExponent`, `hgMantissa`, `hgLeadingZeros`, `hgPack`, `hgPositive` (`x & ~(x >> 31)`) and `hgWideShift`. An inline function's return value and its modified parameters are pseudos of
+  their own, which is where the extra copies come from. Look for a helper in a matched sibling first.
+- **`~(x >> 31) & x` through `not`/`neg` against a compare**: `hgMax(x, 0)` written as `if (b > a) a = b; return a;` gives the mask form with a `0` in a register, `v < 0 ? 0 : v` gives `cmp/pz`. Try
+  each spelling of min and max (`if`, `?:`, both operand orders), they all compile differently.
+- **A value sits in an argument register long after the argument is dead**: the parameter is reused (`a = hgMantissa(a)`, `b` as the reciprocal in `hgFloatDiv`). A value in `r0` without a call: the
+  variable was also an array index.
+- **`mov rA,rB; add #n,rB; mov rB,rA` where the original changes `rA` in place and then copies it, or a compare that uses the wrong one of two equal registers**: cse takes the copy that lives longest as the
+  main one. Give the second use of the longer-lived variable its own variable, or reuse a short-lived one further down (`hgFloatAdd`: the swapped operand and the later sum are two variables).
+- **A tested parameter in its incoming register beside a call-saved copy**: `T *p = NULL; if (param == NULL) ... else { p = param; ... }` (the `IS*_DeInit` functions, `TcpCom_Init`).
+- **One status variable for everything**: initialise it once, assign call results to it, and try `||` against separate `else if` arms; both change its reference count (`sSCFService_Free`).
+- **A real call where ours jumps to the callee**: `int rc = f(); if (rc != 0) return rc; return 0;`.
+- **Loop bound in a register**: a plain `for (i = 0; i < 10; i++)` hoists it by itself; no variable for the bound.
+- **`0 >= x` in registers instead of `cmp/pl`**: `if (hgLessEqual(x, 0))` with an inline compare.
+- **Pins depend on each other**: a set that fails one at a time may go together, and one real change (`s->dy = dy;` in `vgiRepeatSpanSetup`) can make the remaining empty asm statements pointless.
+- **The status variable sits in the wrong one of two call-saved registers**: write every failing check as its own arm with its own assignment (`if (p == 0) rc = 12; else if (memcpy(...) == 0) rc = 12; else rc = swap(...);`) instead of
+  `rc = 12; if (p != 0 && ...) rc = ...`. The merged arms compile to the same instructions but raise its reference count (`StarRec_BStrWriteInt32Array`, `sQueue_OpenPair`, `read_elems`, `DbgLvlOutput`; `utf8_put` with
+  `lead` and `shift` set in every arm).
+- **`goto` between two blocks after the return, or empty asm that keeps a jump apart**: a flag cleared in the failing branches and tested again; GCC threads the jumps (`fpga_read_pnp_config`).
+- **A hand-written container needs an empty asm on its iterators**: use the real one. `std::list` with `begin()`,
+  `end()` and `++it` gives the iterators their stack slots (`nv_fk_src_set_rate.cc`, `au_rate_get.cc`).
+- **A member at a large offset whose address is built in a register of its own**: an inline accessor that returns a
+  reference to the member; the member itself or a returned pointer compiles differently (`nv_dec_ctx_seek.cc`).
+- **One pinned local in some arms of a switch**: the variable the other arms use for the same field (`nv_sprm_proxy_cmd.cc`).
+- **A loop counter kept apart from a value that is also 0**: `short i = 0;` at the top and `for (i = 0; ...)` again (`CProcessCh5::reconstruct`).
+- **`x & (e - 1)` with `e` from a compare**: `if (rc == 0 || rc == 5) { if (rc == 5) rc = 0; ... }` (`io_bom_detect`).
+- **A local copy of a parameter**: use the parameters directly, all of them at once; a single one may not match (`vgiRadialSpan`).
+
+- **A block that returns from a loop sits before the loop (`bra` over `mov #1,r0; bra end`)**: a plain `return` inside the loop, which GCC moves out; no `goto`. With two guards in front, write them as two
+  `if`s, not `||` (`signerHas`).
+- **A copy constructor whose loads and stores are the same but scheduled differently**: a member is a class with its own copy constructor, not a scalar (`CDiagParameter`: `CDiagByteOrder m_order`).
+- **An assert called with `jsr` and then the epilogue, while the other branch ends in `jmp`**: two separate tests, `if (!p) assertFailed(..); if (p) p->finish();`; jump threading removes the second one after the
+  sibling-call pass (`loadFinished`).
+- **The null-checked upcast of `this` repeated at each call, with the proxy member reloaded after it**: an inline member that takes the base pointer (`void add(int id, CListener *l) { set(m_proxy, id, l); }`).
+- **Two callee-saved registers swapped in a "find, else ask and cache" function**: put the result of `find()` in a local declared before the flag that is returned (`CHBGWavePlayer::isValidIndex`).
+- **A constructor passes `this` as its second or later base to a member constructor: ours keeps `this + 24` in a call-saved register, the firmware adds it again**: pass it through an inline accessor,
+  `T *self() { return this; }` and `m_valueSpellGet(self())` (`CGNavDevLICheckLastSM`). Read the order of the bases from the secondary vtables (offset to top and slot count).
+- **`and #4,r0; tst r0,r0` and `mov #3,r3; and r3,r1; tst r1,r1` that ours folds into `tst #imm`**: bit-fields read through a pointer to the entry, `!table->m_isSent && (table->m_isEmpty || table->m_isPartial)`
+  (`isStreetReady`).
+- **`memcpy` of 12 bytes called where ours uses `__movstrSI12`**: the source pointer has an incomplete type, so its alignment is unknown (`CLwtPositionDetail::print`).
+- **A list copy constructor stores the new array ahead of the loads for the default value**: the element is a struct with one `int`, not an `int`, and the array comes from an inline `allocate(n)` (`CGMapObjectList`).
+- **A `short` parameter stored to the frame and read back while the next one stays in its register**: `const short` parameters handed to inline setters that take `const short &` (`CGDTCPDebugRequest::send`).
+- **The address of a local kept in a call-saved register from its construction to its use**: its constructor is an inline one that calls an init function with `this` (`formatBlockValue`).
+- **A lifted function that matches as C but not when written out**: compile the lifted text as C++ first, then replace one access at a time; the step that breaks it names the shape.
+
+- **Member copies `L0 S0 L4 S4` where the scalars of ours come out in another schedule**: the members are one-word structs, not `int`s (`CArcEnd`).
+- **A short `memset` on a member stays a call where ours stores inline**: the member is a `char` array of its own class, cleared by an inline method (`m_16.clear()`), so the known alignment is gone (`CSwdlMuInfo`).
+- **`r0` avoided for an address after a call through a function pointer member**: the pointer returns `int`, not `void` (`CVCardParser::reset`).
+- **`mov.l rN,@(0,rM)` instead of `@rM` in a run of field stores**: the fields are direct members addressed as `this + large offset`; a sub-object with its own inline method gives `@rM` (`CLwtNameList::reset`).
+
+- **`write(x); if (status() != -1) goto fail;` after every write, one shared failure block and a second exit for an unknown id**: write methods that return `bool` (`put(value); return isWritten();`) in `&&` chains, and a
+  result `enum { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN }` tested after the `if`/`else if` chain. The success value must not be 0, or it shares a register with `i = 0` of the loops. A loop sets the result and breaks, and what
+  follows it tests the result again (`hb/CSPH*SAEvent.cc`).
+- **`mov #0,rN ... mov #1,rN; extu.b; tst` left behind by such a chain**: an argument is converted to the `const T &` parameter, and its temporary keeps the condition from being split. Make the method a template on the
+  argument type. With only one known id the address of the status is hoisted into the failure block, which a result variable prevents (`hb/CSPHPhonoConvSAEvent.cc`).
+- **`code = -5; goto done;` in many places, and `done: result = code; release(p);`**: a `static` function with a `return` per check, called between the allocation and the release. GCC inlines it whatever its size, because it has
+  one caller (`navcore/tmc/tmcDataCheck.c`). It doesn't fit where the failure code sits behind the success path's own `return` (`loadHeader`, `checkMemory`).
+- **Which form of a guard**: `if (!data) goto failed;` in front of a shared failure block becomes nesting. Each guard has its own form: merged with `&&`, nested, `a || b` split into two `if`s, or `if (a || b) isFailed = 1;` where the
+  firmware computes the `||` as a value (`movt`, `or`). A range test (`x < 0 || x >= n`) that is negated gets folded; split it. Try the flag in both polarities: its start value shares a register with a loop counter that starts at 0
+  (`xaclib/xacPois.c`, `xacGroups.c`).
+- **`p = end; top: if (p == items) goto done; --p; p->~T(); goto top;` in three equal functions**: one virtual destructor with an empty body, emitted as the base, complete and deleting one; the loop destroys the member array
+  (`nav/CNavStaticArrayOps.cc`).
+- **`volatile` parameters of an init function that calls another one first**: a constructor with a base class and an initialiser list (`dms/CHBSqlJobExecute*.cc`).
+- **`int *volatile` that stays**: empty delay slots next to each access and a stack slot although registers are free are a real `volatile` in the original (`zfsInvokeCallback8`).
+- **A tail that several `case`s jump into (`nav/*TokenSpeech.cc`)**: the component is compiled with `-fno-crossjumping`, so repeated tails would stay repeated. The code was shared in the source; these gotos stay.
+
+## Slots, copies and call results (GCC 3.4 `-Os`, MMI3GApplication leaf functions)
+
+- **An unused 4-byte stack slot next to a pair of calls**: an empty scope object whose constructor and destructor do the work.
+- **Field addresses recomputed for every member of a copy**: the copy constructors and `operator=` of the members take `const T &`.
+- **A separate `mov #0,r0` in a loop test**: one variable is set to 0 before the loop and reused for each call result.
+- **Another register holds the base of a table of member pointers**: the pointers to members are taken after the trace object is constructed, not before.
+- **A call by address becomes `jsr` where ours branches directly (or the other way round)**: a `bool` or `unsigned char` return value has to be converted, so the call is not a tail call. A constructor with members or bases that have destructors ends in `jsr` as well.
+- **Two addresses of one callee in the same function**: the source calls it through two classes; one class shares the address.
+- **A static initialiser's variables end on a half word and the next object starts right there** (a `CHBTraceInfo` and a `CInterfaceVersion`, 18 bytes): the assembler pads `.bss` to 4 bytes. Put `-nopad` on the source's cflags line (`waveplayer/StateEngine_BaseStaticInit.cc`).
+
+### Workarounds that hid an invented class (MMI3GApplication)
+
+Most pins and empty asm left at the end sat in functions written against a made-up class while a header already declared the real one. Take the trace table entry and the callees' addresses (`grep FUN_<address>`) first.
+
+- **A far field loaded through `r0` while the pointer to its object is formed as base + displacement**: the pointer is a plain member (`m_phone->m_phoneFSM`), the field goes through an accessor that returns a reference
+  (`retryCounter()`). An owner reloaded in one block and reused in the next is a local in the second (`responseGetPINCount`).
+- **State loaded before the address of its value is computed**: one getter with an out-parameter, `const T &result(int &state) const` (`onStoreEvent` in `mme/CPMMEPlayerPresCtrl.h`).
+- **A temporary filled again for each call while the flag stays in a register**: the flag is a `bool` passed as `const int &`.
+- **A value that skips `r1` around a virtual call**: a call through a cast function pointer hides that the temporary of a `const int &` argument is stored after the vtable load. Declare the virtual functions, in the base class,
+  with the members in the derived one: that changes what the scheduler may move (`bt/CSmsBt44E.cc`).
+- **`movt; movt; or; tst` for `a <= x && x <= b` or `x == c`**: inline functions that return `int`, joined with `|`, the range written as `(unsigned)(x - a) <= b - a` (`bt/CBTR36B.cc`).
+- **A return value set to -1 in a delay slot, with a jump that skips an empty return**: `int result = f(); if (result >= 0) { ...; result = -1; if (complete) goto next; } return result;` (`buildNavDbFileName`).
+- **Big-endian bytes read backwards**: two `unsigned short` halves joined with `+`, `low = (*p << 8) + low;`, then `low | high << 16` (`swdl/loadMemoryRanges.cc`).
+- **`__stackavail` in a bison parser**: QNX's `alloca` macro, `((size + 3 & ~3) < __stackavail()) ? __builtin_alloca(size) : 0`; the rest is bison's skeleton unchanged (`swdl/iniParser.cc`).

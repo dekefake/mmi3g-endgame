@@ -482,3 +482,64 @@ int hbRunProcess(const CHBProcessConfig &config, int count, char **arguments)
     application.shutdown();
     return error;
 }
+
+struct CHBWatchdogStart {
+    CHBErrorReceiver *m_receiver;
+    CHBHandover<CHBList<int> > *m_timeouts;
+    const int *m_threads;
+};
+
+struct CHBTraceStart {
+    CHBHandover<CHBThreadContext> *m_context;
+    CHBTraceEnvironment *m_environment;
+    CHBTraceConfig *m_config;
+};
+
+struct CHBServiceStart {
+    CHBHandover<CHBThreadContext> *m_context;
+    void *const *m_create;
+    const int *m_count;
+    const CHBThreadAddress *m_address;
+    CHBTraceConfig *m_config;
+};
+
+class CHBThread;
+void runWatchdog(void *start, CHBThread *thread) __asm__("FUN_08045444");
+void runTrace(void *start, CHBThread *thread) __asm__("FUN_08045488");
+void runService(void *start, CHBThread *thread) __asm__("FUN_080454c8");
+unsigned short hbCreateThread(void (*entry)(void *argument, CHBThread *thread), void *argument, const char *name) __asm__("FUN_08059cec");
+
+unsigned short hbStartWatchdog(CHBErrorReceiver &receiver, CHBHandover<CHBList<int> > &timeouts, const int &threads,
+                               const char *name)
+{
+    CHBWatchdogStart start;
+    memset(&start, 0, sizeof start);
+    start.m_receiver = &receiver;
+    start.m_timeouts = &timeouts;
+    start.m_threads = &threads;
+    return hbCreateThread(runWatchdog, &start, name);
+}
+
+unsigned short hbStartTrace(CHBHandover<CHBThreadContext> &context, CHBTraceEnvironment &environment,
+                            CHBTraceConfig &config, const char *name)
+{
+    CHBTraceStart start;
+    memset(&start, 0, sizeof start);
+    start.m_context = &context;
+    start.m_environment = &environment;
+    start.m_config = &config;
+    return hbCreateThread(runTrace, &start, name);
+}
+
+unsigned short hbStartService(CHBHandover<CHBThreadContext> &context, void *const &create, const int &count,
+                              const CHBThreadAddress &address, CHBTraceConfig &config, const char *name)
+{
+    CHBServiceStart start;
+    memset(&start, 0, sizeof start);
+    start.m_context = &context;
+    start.m_create = &create;
+    start.m_count = &count;
+    start.m_address = &address;
+    start.m_config = &config;
+    return hbCreateThread(runService, &start, name);
+}

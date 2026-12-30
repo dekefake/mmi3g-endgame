@@ -22,6 +22,8 @@ struct CDial9c920 {
 };
 
 struct Sub6c_c920 {
+    bool isState(int state) const { return m_0 == state; }
+
     int m_0;
 };
 
@@ -69,13 +71,9 @@ void C0897c920::requestDialNumber(const CHBString &number, const int &callType)
         break;
     case 3: {
         Sub6c_c920 *sub = &m_6c;
-        int s = sub->m_0;
-        if (s == 2) {
+        if (sub->isState(2)) {
             F092234c4(m_4f4, number);
-        } else if (s == 4) {
-            goto dial46;
-        } else if (s == 6) {
-        dial46:
+        } else if (sub->isState(4) || sub->isState(6)) {
             F092234c4(m_4f4, number);
             F0897c640(this, 3);
             F0897bb48(m_3fc, 1);

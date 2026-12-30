@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CStartupListener=0x099d9c38 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CStartupListenerC2Ev=0x091b13dc */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[39];
-};
+#include "CHBStubBase.h"
 
 class CStartupListener : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CStartupListener();
 
 private:
+    int m_108[13];
     int m_160;
     int m_164;
     int m_168;

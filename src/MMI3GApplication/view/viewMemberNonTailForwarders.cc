@@ -1,0 +1,21 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+
+class CViewMember {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0809d03c");
+    char m_0;
+};
+
+class CViewMemberDelegate {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_0875da00");
+
+private:
+    int m_pad[89];
+    CViewMember m_member;
+};
+
+int CViewMemberDelegate::invoke(int b, int c, int d)
+{
+    return m_member.invoke(b, c, d);
+}

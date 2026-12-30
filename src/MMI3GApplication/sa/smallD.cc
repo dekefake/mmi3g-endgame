@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9X0905edf8D1Ev=0x0806b194 */
 
+#include "CHBString.h"
+
 struct X0905edf8 {
     char m_0[16];
     ~X0905edf8();
@@ -86,11 +88,6 @@ void *f0905ff5c(void *self, int *p)
     return m;
 }
 
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    bool operator==(const CHBString &o) const __asm__("FUN_0806d7e8");
-    int m_0;
-};
 struct S09132ed8 {
     S09132ed8 &operator=(const S09132ed8 &o) __asm__("FUN_09132ed8");
     int m_0;

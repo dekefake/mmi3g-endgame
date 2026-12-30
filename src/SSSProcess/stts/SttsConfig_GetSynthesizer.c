@@ -12,7 +12,7 @@ int SttsConfig_GetSynthesizer(struct SttsConfig *config, struct DynString *name,
         ret = 1;
     } else {
         *type = -1;
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "tts", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "tts", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

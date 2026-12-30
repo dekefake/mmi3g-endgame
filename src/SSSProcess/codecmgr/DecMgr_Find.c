@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "decodermgr.h"
 
-int DecMgr_Hash(const char *name) __asm__("FUN_0809e5b4");
-int DecMgr_Find(struct DecoderMgr *mgr, const char *name, struct Decoder **decoder) __asm__("FUN_0809e5e4");
-
 int DecMgr_Find(struct DecoderMgr *mgr, const char *name, struct Decoder **decoder)
 {
     int ret = 6;

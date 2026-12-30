@@ -14,3 +14,26 @@ SotWayPointTracer::SotWayPointTracer()
     m_mode.setTracer(this);
     m_extract.init(s_extractPoints, sizeof(s_extractPoints));
 }
+
+SotWayPointList *SotWayPointTracer::points()
+{
+    return &m_points;
+}
+
+SotWayPointList *SotWayPointTracer::extract()
+{
+    return &m_extract;
+}
+
+int SotWayPointTracer::keepAll()
+{
+    return 0;
+}
+
+SotTrack::SotTrack() : m_track(0), m_trackSize(0)
+{
+}
+
+SotTimeSpan::SotTimeSpan() : m_first(-1), m_last(0), m_isSet(0)
+{
+}

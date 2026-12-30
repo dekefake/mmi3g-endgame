@@ -2,9 +2,9 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 
-extern const char litA089c0320[] __asm__("s_09d08b84");
-extern const char litB089c0320[] __asm__("s_09d08b74");
-extern const char litC089c0320[] __asm__("s_09d08b1c");
+extern const char ejectCommand[] __asm__("d_09d08b84");
+extern const char devIdentParameter[] __asm__("d_09d08b74");
+extern const char notificationListener[] __asm__("d_09d08b1c");
 extern char ctx089c0320[] __asm__("d_0971bfa0");
 void fmt089c0320(const char *a, const char *b, CHBString *s) __asm__("FUN_0807c09c");
 char *get089c0320(char *ctx) __asm__("FUN_089bdbdc");
@@ -15,15 +15,15 @@ int f089c0320() __asm__("FUN_089c0320");
 int f089c0320()
 {
     CHBString s;
-    fmt089c0320(litA089c0320, litB089c0320, &s);
+    fmt089c0320(ejectCommand, devIdentParameter, &s);
     char *o = get089c0320(ctx089c0320);
-    use089c0320(o, litC089c0320, &s);
+    use089c0320(o, notificationListener, &s);
     done089c0320(o);
     return 0;
 }
 
-extern const char litA089c0390[] __asm__("s_09d08b58");
-extern const char litB089c0390[] __asm__("s_09d08b48");
+extern const char switchPowerCommand[] __asm__("d_09d08b58");
+extern const char switchOnOffParameter[] __asm__("d_09d08b48");
 void fmt089c0390(const char *a, const char *b, int *x) __asm__("FUN_0807c07c");
 int use089c0390(char *o, const char *a, int on) __asm__("FUN_089bdda4");
 int f089c0390() __asm__("FUN_089c0390");
@@ -31,9 +31,9 @@ int f089c0390() __asm__("FUN_089c0390");
 int f089c0390()
 {
     int x = 0;
-    fmt089c0390(litA089c0390, litB089c0390, &x);
+    fmt089c0390(switchPowerCommand, switchOnOffParameter, &x);
     char *o = get089c0320(ctx089c0320);
-    use089c0390(o, litC089c0320, x != 0);
+    use089c0390(o, notificationListener, x != 0);
     done089c0320(o);
     return 0;
 }

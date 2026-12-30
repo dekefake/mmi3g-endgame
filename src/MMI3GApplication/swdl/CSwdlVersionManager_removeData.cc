@@ -55,19 +55,15 @@ void CSwdlVersionManager::removeData(const CASWDLString &from, const CASWDLStrin
         output.removeExisting(target);
         output.removeExisting(target + CASWDLString(s_packedSuffix));
         int result = output.rename(name + CASWDLString(s_packedSuffix), target + CASWDLString(s_packedSuffix));
-        do {
-            trace.info(s_renamed, (name + CASWDLString(s_packedSuffix)).c_str(),
-                       (target + CASWDLString(s_packedSuffix)).c_str(), result);
-        } while (0);
+        trace.info(s_renamed, (name + CASWDLString(s_packedSuffix)).c_str(),
+                   (target + CASWDLString(s_packedSuffix)).c_str(), result);
         if (!result) {
             hbAssertFailed(549, s_deviceInfoFile);
             output.removeExisting(name + CASWDLString(s_packedSuffix));
         }
         if (file.exists(name + CASWDLString(s_packedSuffix), 0)) {
-            do {
-                trace.error(s_renameFailed, (name + CASWDLString(s_packedSuffix)).c_str(),
-                            (target + CASWDLString(s_packedSuffix)).c_str(), result);
-            } while (0);
+            trace.error(s_renameFailed, (name + CASWDLString(s_packedSuffix)).c_str(),
+                        (target + CASWDLString(s_packedSuffix)).c_str(), result);
         }
     } else {
         trace.info(s_notFound, (name + CASWDLString(s_packedSuffix)).c_str());

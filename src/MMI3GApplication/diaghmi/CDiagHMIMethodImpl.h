@@ -4,6 +4,9 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
+#include "CHBString.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -21,23 +24,6 @@ public:
     void append(const char &value) __asm__("FUN_0832bf24");
     void resize(int size, const char &value) __asm__("FUN_0837d72c");
     int m_0[4];
-};
-
-class CHBString {
-public:
-    CHBString();
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    const char *m_text;
-};
-
-class CHBFormatString {
-public:
-    CHBFormatString(const char *format, ...);
-    ~CHBFormatString();
-    const char *c_str() const __asm__("FUN_0806da0e");
-
-    char m_buffer[256];
 };
 
 class CHBClient_0871a370;
@@ -159,6 +145,7 @@ public:
     ~CRequestQueue();
     void append(CRequest *request) __asm__("FUN_088c84c8");
     CRequest *remove() __asm__("FUN_088c8374");
+    void noop() __asm__("FUN_088c7e46");
     int count() const { return m_count; }
 
     int m_count;
@@ -169,6 +156,7 @@ public:
 struct SMethodQueue {
     SMethodQueue(const int &method, const CRequestQueue &queue);
     SMethodQueue &operator=(const SMethodQueue &other) __asm__("FUN_088ca044");
+    void noop() __asm__("FUN_088c83dc");
 
     int m_method;
     CRequestQueue m_queue;
@@ -193,22 +181,6 @@ public:
     int isEmpty() const __asm__("FUN_088c7df2");
 
     int m_bits;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int m_0[4];
 };
 
 class CSPHDiagHMIAttribsImpl {

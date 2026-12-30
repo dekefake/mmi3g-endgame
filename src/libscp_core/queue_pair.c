@@ -54,34 +54,37 @@ int sQueue_SendClose(CloseOwner *o, void *q)
 
 int sQueue_OpenPair(PqPair *p, const char *name)
 {
-    int ret = 4;
-    __asm__ ("" : "+r" (ret));
+    int ret;
     int len;
-    char *t;
 
     len = StarRec_PAL_strlen(name);
     len += StarRec_PAL_strlen(posixQueueRead);
     len++;
-    if (p != NULL) {
-        ret = 5;
-        t = internStarRec_PAL_calloc(1, len);
-        p->rname = t;
-        if (t != NULL) {
-            StarRec_PAL_strcpy(t, name);
+    if (p == NULL) {
+        ret = 4;
+    } else {
+        p->rname = internStarRec_PAL_calloc(1, len);
+        if (p->rname == NULL) {
+            ret = 5;
+        } else {
+            StarRec_PAL_strcpy(p->rname, name);
             StarRec_PAL_strcat(p->rname, posixQueueRead);
             p->state = 2;
             ret = starRec_PAL_PosixQueuesOpen(&p->rq, p->rname, 1);
             if (ret == 0) {
-                ret = 5;
                 len = StarRec_PAL_strlen(name) + StarRec_PAL_strlen(posixQueueWrite) + 1;
-                t = internStarRec_PAL_calloc(1, len);
-                p->wname = t;
-                if (t != NULL) {
-                    StarRec_PAL_strcpy(t, name);
+                p->wname = internStarRec_PAL_calloc(1, len);
+                if (p->wname == NULL) {
+                    ret = 5;
+                } else {
+                    StarRec_PAL_strcpy(p->wname, name);
                     StarRec_PAL_strcat(p->wname, posixQueueWrite);
                     ret = starRec_PAL_PosixQueuesOpen(&p->wq, p->wname, 0);
                 }
-                if (ret == 0 && (ret = starRec_PAL_PosixQueuesGetMaxMessageSize(p->wq, &p->maxsize)) == 0) {
+                if (ret == 0) {
+                    ret = starRec_PAL_PosixQueuesGetMaxMessageSize(p->wq, &p->maxsize);
+                }
+                if (ret == 0) {
                     p->rbuf = internStarRec_PAL_calloc(1, p->maxsize);
                     if (p->rbuf == NULL) {
                         ret = 5;

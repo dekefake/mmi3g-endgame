@@ -14,7 +14,7 @@ int STTS_StartOutput(struct Stts *stts)
             ret = 1;
         } else {
             if (svox->playing == 0) {
-                if (SAIPSrc_Start(stts->f1112[1], stts->f1112[2]) != 0)
+                if (StarRec_DecoderMgr_Abort(stts->decoderMgr, stts->decoderName) != 0)
                     ret = 1;
                 svox->playing = 1;
             }

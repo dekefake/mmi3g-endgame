@@ -1,24 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMostPayloadD1Ev=0x0807d524 _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN9CNavRouteD1Ev=0x0833edd4 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN15CNavRouteOptionD1Ev=0x0833d48c _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN13CSGNavRequestD1Ev=0x0810c550 */
+/* asmtree-syms: _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN9CNavRouteD1Ev=0x0833edd4 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN15CNavRouteOptionD1Ev=0x0833d48c _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN13CSGNavRequestD1Ev=0x0810c550 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
+#include "CHBStringList.h"
 
 class CGRouteSegment {
 public:
     ~CGRouteSegment();
-
-    int m_0;
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -112,13 +100,12 @@ private:
     CHBString m_2120;
     CHBString m_2124;
     CHBString m_2128;
-    CHBSqlStringList m_2132;
-    int m_2136[3];
+    CHBStringList m_2132;
     CHBString m_2148;
     CHBString m_2152;
     CHBString m_2156;
     int m_2160[10];
-    CMostPayload m_2200;
+    CHBMemoryStream m_2200;
 };
 
 CSGNavRequest::~CSGNavRequest()

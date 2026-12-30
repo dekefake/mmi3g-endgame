@@ -49,7 +49,7 @@ public:
     bool isEmpty() const __asm__("FUN_08227822");
     void insert(IJob *job) __asm__("FUN_08227a84");
     IJob *popFront() __asm__("FUN_08227a08");
-    int popBack() __asm__("FUN_08227e94");
+    IJob *popBack() __asm__("FUN_08227e94");
     CJobIterator begin() __asm__("FUN_08227d88");
     CJobIterator end() __asm__("FUN_08227e68");
     CJobIterator erase(CJobIterator position) __asm__("FUN_08227f00");

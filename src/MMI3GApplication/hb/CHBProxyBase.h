@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CInterfaceVersion.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -97,15 +98,6 @@ public:
 
 private:
     int m_0[2];
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-    short m_major;
-    short m_minor;
-    short m_patch;
 };
 
 struct CHBProxyInfo {

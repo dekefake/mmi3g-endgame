@@ -1,9 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CNavTimerListener=0x0986c2c0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN13CHBSqlIntListC1Ei=0x080728b0 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN17CNavTimerListenerC1Ei=0x08e47838 */
 
 #pragma interface
 
-class CHBTimerListener;
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+
 class CNavTimerListener;
 
 class CHBSqlIntList {
@@ -11,22 +13,6 @@ public:
     CHBSqlIntList(int value);
 
     int m_0;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *timerListener);
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
-
-    int m_0;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-    int m_4[3];
 };
 
 class CNavRingIdList {

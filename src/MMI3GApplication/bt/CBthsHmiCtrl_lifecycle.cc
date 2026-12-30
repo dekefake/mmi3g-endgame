@@ -1,8 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CBthsBaseC2Ev=0x0913fbc8 _ZN9CBthsBaseD2Ev=0x0913fc18 _ZN14CTelephonyStubC2EPKc=0x087307e0 _ZN14CTelephonyStubD2Ev=0x0873084c _ZN14CBluetoothStubC2EPKc=0x0913ad9c _ZN14CBluetoothStubD2Ev=0x0913ae08 _ZN11CCradleStubC2EPKc=0x09138264 _ZN11CCradleStubD2Ev=0x091382d0 _ZN10COnOffStubC2EPKc=0x0919c984 _ZN10COnOffStubD2Ev=0x0919c9f0 _ZN14CBthsApiAccessC2Ev=0x08fbd1c8 _ZN14CBthsApiAccessD2Ev=0x08fbce74 _ZN13CPresCtrlBaseC2Ev=0x08075388 _ZN13CPresCtrlBaseD2Ev=0x080753b4 _ZN14CBthsPhoneBookC1EP12CBthsHandler=0x08839a28 _ZN14CBthsPhoneBookD1Ev=0x08839864 _ZN14CBthsConverterC1Ev=0x08835e94 _ZN14CBthsConverterD1Ev=0x08835ee8 _ZN8CBthsSmsC1EP12CBthsHandler=0x08834c10 _ZN8CBthsSmsD1Ev=0x08834154 _ZN16CBthsPersistenceC1EP12CBthsHandler=0x0882f498 _ZN16CBthsPersistenceD1Ev=0x0882f560 _ZN12SVersionInfoC1Ev=0x08826898 _ZN12SVersionInfoD1Ev=0x08826210 _ZN10CBthsTimerC1EP14CTimerListener=0x08094968 _ZN10CBthsTimerD1Ev=0x08094ab4 _ZTV12CBthsHmiCtrl=0x09658fe0 _ZN12CBthsHmiCtrlC1Ev=0x088268e4 _ZN12CBthsHmiCtrlD1Ev=0x0882663c _ZN12CBthsHmiCtrlD0Ev=0x0882632c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn376_N12CBthsHmiCtrlD1Ev=0x0882658c _ZThn280_N12CBthsHmiCtrlD1Ev=0x0882659c _ZThn276_N12CBthsHmiCtrlD1Ev=0x088265ac _ZThn264_N12CBthsHmiCtrlD1Ev=0x088265bc _ZThn248_N12CBthsHmiCtrlD1Ev=0x088265cc _ZThn236_N12CBthsHmiCtrlD1Ev=0x088265dc _ZThn220_N12CBthsHmiCtrlD1Ev=0x088265ec _ZThn208_N12CBthsHmiCtrlD1Ev=0x088265fc _ZThn192_N12CBthsHmiCtrlD1Ev=0x0882660c _ZThn180_N12CBthsHmiCtrlD1Ev=0x0882661c _ZThn164_N12CBthsHmiCtrlD1Ev=0x0882662c _ZThn376_N12CBthsHmiCtrlD0Ev=0x0882627c _ZThn280_N12CBthsHmiCtrlD0Ev=0x0882628c _ZThn276_N12CBthsHmiCtrlD0Ev=0x0882629c _ZThn264_N12CBthsHmiCtrlD0Ev=0x088262ac _ZThn248_N12CBthsHmiCtrlD0Ev=0x088262bc _ZThn236_N12CBthsHmiCtrlD0Ev=0x088262cc _ZThn220_N12CBthsHmiCtrlD0Ev=0x088262dc _ZThn208_N12CBthsHmiCtrlD0Ev=0x088262ec _ZThn192_N12CBthsHmiCtrlD0Ev=0x088262fc _ZThn180_N12CBthsHmiCtrlD0Ev=0x0882630c _ZThn164_N12CBthsHmiCtrlD0Ev=0x0882631c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CBthsBaseC2Ev=0x0913fbc8 _ZN9CBthsBaseD2Ev=0x0913fc18 _ZN14CTelephonyStubC2EPKc=0x087307e0 _ZN14CTelephonyStubD2Ev=0x0873084c _ZN14CBluetoothStubC2EPKc=0x0913ad9c _ZN14CBluetoothStubD2Ev=0x0913ae08 _ZN11CCradleStubC2EPKc=0x09138264 _ZN11CCradleStubD2Ev=0x091382d0 _ZN10COnOffStubC2EPKc=0x0919c984 _ZN10COnOffStubD2Ev=0x0919c9f0 _ZN14CBthsApiAccessC2Ev=0x08fbd1c8 _ZN14CBthsApiAccessD2Ev=0x08fbce74 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN14CBthsPhoneBookC1EP12CBthsHandler=0x08839a28 _ZN14CBthsPhoneBookD1Ev=0x08839864 _ZN14CBthsConverterC1Ev=0x08835e94 _ZN14CBthsConverterD1Ev=0x08835ee8 _ZN8CBthsSmsC1EP12CBthsHandler=0x08834c10 _ZN8CBthsSmsD1Ev=0x08834154 _ZN16CBthsPersistenceC1EP12CBthsHandler=0x0882f498 _ZN16CBthsPersistenceD1Ev=0x0882f560 _ZN12SVersionInfoC1Ev=0x08826898 _ZN12SVersionInfoD1Ev=0x08826210 _ZN10CBthsTimerC1EP14CTimerListener=0x08094968 _ZN10CBthsTimerD1Ev=0x08094ab4 _ZTV12CBthsHmiCtrl=0x09658fe0 _ZN12CBthsHmiCtrlC1Ev=0x088268e4 _ZN12CBthsHmiCtrlD1Ev=0x0882663c _ZN12CBthsHmiCtrlD0Ev=0x0882632c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn376_N12CBthsHmiCtrlD1Ev=0x0882658c _ZThn280_N12CBthsHmiCtrlD1Ev=0x0882659c _ZThn276_N12CBthsHmiCtrlD1Ev=0x088265ac _ZThn264_N12CBthsHmiCtrlD1Ev=0x088265bc _ZThn248_N12CBthsHmiCtrlD1Ev=0x088265cc _ZThn236_N12CBthsHmiCtrlD1Ev=0x088265dc _ZThn220_N12CBthsHmiCtrlD1Ev=0x088265ec _ZThn208_N12CBthsHmiCtrlD1Ev=0x088265fc _ZThn192_N12CBthsHmiCtrlD1Ev=0x0882660c _ZThn180_N12CBthsHmiCtrlD1Ev=0x0882661c _ZThn164_N12CBthsHmiCtrlD1Ev=0x0882662c _ZThn376_N12CBthsHmiCtrlD0Ev=0x0882627c _ZThn280_N12CBthsHmiCtrlD0Ev=0x0882628c _ZThn276_N12CBthsHmiCtrlD0Ev=0x0882629c _ZThn264_N12CBthsHmiCtrlD0Ev=0x088262ac _ZThn248_N12CBthsHmiCtrlD0Ev=0x088262bc _ZThn236_N12CBthsHmiCtrlD0Ev=0x088262cc _ZThn220_N12CBthsHmiCtrlD0Ev=0x088262dc _ZThn208_N12CBthsHmiCtrlD0Ev=0x088262ec _ZThn192_N12CBthsHmiCtrlD0Ev=0x088262fc _ZThn180_N12CBthsHmiCtrlD0Ev=0x0882630c _ZThn164_N12CBthsHmiCtrlD0Ev=0x0882631c */
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBObject.h"
+
+void *operator new(unsigned size) throw();
 
 class CBthsHandler;
 
@@ -188,15 +191,6 @@ public:
     int m_18[19];
 };
 
-class CPresCtrlBase {
-public:
-    CPresCtrlBase();
-    virtual ~CPresCtrlBase();
-    virtual void presCtrlSlot0();
-
-    int m_4[4];
-};
-
 class CBthsPhoneBook {
 public:
     CBthsPhoneBook(CBthsHandler *handler);
@@ -255,7 +249,7 @@ class CBthsHmiCtrl : public CBthsBase,
                      public CCradleStub,
                      public COnOffStub,
                      public CBthsApiAccess,
-                     public CPresCtrlBase {
+                     public CHBObject {
 public:
     CBthsHmiCtrl();
     virtual ~CBthsHmiCtrl();
@@ -325,4 +319,10 @@ CBthsHmiCtrl::~CBthsHmiCtrl()
     delete m_updater;
     delete m_timer;
     delete m_serviceTimer;
+}
+
+CHBObject *createCBthsHmiCtrl() __asm__("FUN_0804f4ac");
+CHBObject *createCBthsHmiCtrl()
+{
+    return new CBthsHmiCtrl;
 }

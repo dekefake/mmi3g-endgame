@@ -3,14 +3,9 @@
 #pragma interface "CGTelAudioHandler.cc"
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-struct CHBMessage {
-    int m_0[6];
-    unsigned m_result;
-    unsigned m_id;
-
-    const unsigned &id() const { return m_id; }
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+#include "CHBMessage.h"
 
 class CAudioManagementClient {
 public:
@@ -40,28 +35,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimeout() = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    int isRunning() const { return m_handle != 0; }
-
-private:
-    int m_0[3];
-    int m_handle;
 };
 
 enum DataState {
@@ -816,7 +789,7 @@ void CGTelAudioHandler::onTelephonyMessage(const CHBMessage &message)
         case 0x80000002: {
             int state = m_telephony->dialState();
             int result = m_telephony->dialResult();
-            if (message.m_result == 0x200) {
+            if (message.m_type == 0x200) {
                 if (state == DataValid) {
                     if (result)
                         updateAudio();

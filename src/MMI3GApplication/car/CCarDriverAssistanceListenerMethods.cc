@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+
+#include "CHBEvent.h"
 
 class CCarDriverAssistanceListener {
 public:
@@ -14,14 +16,6 @@ private:
     int m_44;
 };
 
-class CHBEvent {
-public:
-    virtual void vf00() = 0;
-    virtual void vf04() = 0;
-    virtual void vf08() = 0;
-    virtual void post() = 0;
-};
-
 CHBEvent *resolveAcc(int handle) __asm__("FUN_091e4402");
 CHBEvent *resolveFlagC(int handle) __asm__("FUN_091e4698");
 CHBEvent *resolveSwa(int handle) __asm__("FUN_091e46c8");
@@ -35,9 +29,9 @@ void CCarDriverAssistanceListener::vf4c()
     m_36 = 0;
     m_40 = 0;
     m_44 = 0;
-    resolveAcc(m_24)->post();
-    resolveFlagA(m_24)->post();
-    resolveFlagC(m_24)->post();
-    resolveSwa(m_24)->post();
-    resolveAwv(m_24)->post();
+    resolveAcc(m_24)->send();
+    resolveFlagA(m_24)->send();
+    resolveFlagC(m_24)->send();
+    resolveSwa(m_24)->send();
+    resolveAwv(m_24)->send();
 }

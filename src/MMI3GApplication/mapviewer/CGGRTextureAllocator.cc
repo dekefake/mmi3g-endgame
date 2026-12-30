@@ -52,7 +52,7 @@ CGTexture::CGTexture(int size) : m_size(size), m_name(0)
 
 void CGTexture::reset()
 {
-    batchRenderer.flush(1);
+    textureAllocator.batchRenderer().flush(1);
     for (int i = 0; i < m_regions.m_count; i++)
         m_regions[i]->set(0, CScreenRect());
     m_regions.resize(0, 0);
@@ -64,7 +64,7 @@ void CGTexture::free(CGTextureRegion *const region)
 {
     if (region->isAllocated()) {
         CGTextureRegionList &regions = m_regions;
-        batchRenderer.flush(1);
+        textureAllocator.batchRenderer().flush(1);
         int index = find(region);
         if (index < 0)
             hbAssertFailed(181, s_0982fca0);

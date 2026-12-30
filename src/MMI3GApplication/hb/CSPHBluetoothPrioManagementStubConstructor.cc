@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN31CSPHBluetoothPrioManagementStubC1Ev=0x0913b360 _ZTV31CSPHBluetoothPrioManagementStub=0x099d3008 _ZN14SBTPrioDevicesC1Ev=0x0913b1a4 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 extern const char s_bluetoothPrioManagement[] __asm__("s_099d3044");
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int version);
-    virtual void v0();
-    char m_4[104];
-};
 
 struct SBTPrioDevices {
     SBTPrioDevices();

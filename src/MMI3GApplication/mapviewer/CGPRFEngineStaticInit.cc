@@ -1,26 +1,26 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdaPv=0x0807e79c */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_registerFontTrace=0x08cfe020 _GLOBAL__I_registerFontTrace=0x08cfe004 _Z41__static_initialization_and_destruction_0ii=0x08cfde94 _ZN10CGPRFCacheC1Ev=0x08cfb63c _ZN10CGPRFCacheD1Ev=0x08cfde44 _ZN12CGPRFFactoryC1Ev=0x08cfb624 _ZN12CGPRFFactoryD1Ev=0x08cfde6c _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZdaPv=0x0807e79c fontCache=0x09d0b730 fontFactory=0x09d0b740 fontMutex=0x09d0b728 glyphRanges=0x09d0b750 rangeMutex=0x09d0b758 registerFontTrace=0x09d0b76c renderTextTrace=0x09d0b760 */
+#include "CHBMutex.h"
+#include "CHBTraceInfo.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-class CGMutex;
-
-void constructMutex(CGMutex *mutex, int count, int flags) __asm__("FUN_080847d8");
-void destroyMutex(CGMutex *mutex) __asm__("FUN_080847ec");
 void operator delete[](void *memory);
 
 class CGPRFFactory {
 public:
-    void construct() __asm__("FUN_08cfb624");
-    void destroy() __asm__("FUN_08cfde6c");
+    CGPRFFactory();
+    ~CGPRFFactory();
+
+private:
+    int m_data[4];
 };
 
 class CGPRFCache {
 public:
-    void construct() __asm__("FUN_08cfb63c");
-    void destroy() __asm__("FUN_08cfde44");
+    CGPRFCache();
+    ~CGPRFCache();
+
+private:
+    int m_data[4];
 };
 
 struct CGPRFGlyphRange {
@@ -30,59 +30,27 @@ struct CGPRFGlyphRange {
     int m_last;
 };
 
-struct CGPRFGlyphRanges {
-    void clear()
+class CGPRFGlyphRanges {
+public:
+    CGPRFGlyphRanges() : m_ranges(0), m_count(0) {}
+    ~CGPRFGlyphRanges()
     {
         delete[] m_ranges;
         m_ranges = 0;
     }
 
+private:
     CGPRFGlyphRange *m_ranges;
     int m_count;
 };
 
-extern CGPRFFactory fontFactory __asm__("d_09d0b740");
-extern CGPRFCache fontCache __asm__("d_09d0b730");
-extern CGMutex fontMutex __asm__("d_09d0b728");
-extern CGMutex rangeMutex __asm__("d_09d0b758");
-extern CGPRFGlyphRanges glyphRanges __asm__("d_09d0b750");
-extern const CHBTraceInfo traceCGPRFEngineRegisterFont __asm__("d_09d0b76c");
-extern const char textCGPRFEngineRegisterFont[] __asm__("s_0982e468");
-extern const CHBTraceInfo traceCGPRFEngineRenderText __asm__("d_09d0b760");
-extern const char textCGPRFEngineRenderText[] __asm__("s_0982e4a0");
+extern const char registerFontTraceName[] __asm__("s_0982e468");
+extern const char renderTextTraceName[] __asm__("s_0982e4a0");
 
-void staticInitCGPRFEngine(int initialize, int priority) __asm__("FUN_08cfde94");
-
-void staticInitCGPRFEngine(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGPRFEngineRegisterFont, textCGPRFEngineRegisterFont);
-    if (int now = priority == 0xffff && initialize == 1)
-        fontFactory.construct();
-    if (int now = priority == 0xffff && initialize == 1)
-        fontCache.construct();
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&fontMutex, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGPRFEngineRenderText, textCGPRFEngineRenderText);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&rangeMutex, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1) {
-        glyphRanges.m_ranges = 0;
-        glyphRanges.m_count = 0;
-    }
-    if (int now = priority == 0xffff && initialize == 0)
-        glyphRanges.clear();
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&rangeMutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGPRFEngineRenderText);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&fontMutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        fontCache.destroy();
-    if (int now = priority == 0xffff && initialize == 0)
-        fontFactory.destroy();
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGPRFEngineRegisterFont);
-}
+CHBTraceInfo registerFontTrace(registerFontTraceName);
+CGPRFFactory fontFactory;
+CGPRFCache fontCache;
+CHBMutexPair fontMutex(1, 0);
+CHBTraceInfo renderTextTrace(renderTextTraceName);
+CHBMutexPair rangeMutex(1, 0);
+CGPRFGlyphRanges glyphRanges;

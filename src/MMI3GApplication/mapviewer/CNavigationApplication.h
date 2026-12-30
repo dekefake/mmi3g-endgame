@@ -3,19 +3,7 @@
 
 #pragma interface
 
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-    virtual void onStart();
-    virtual void onStop();
-    virtual void onIdle();
-    virtual void loadPersistency();
-    virtual void savePersistency();
-
-private:
-    int m_data[4];
-};
+#include "CHBObject.h"
 
 class CHBMOSTDeviceStub {
 public:
@@ -66,6 +54,10 @@ class CNavigationApplication : public CHBObject,
 public:
     CNavigationApplication();
     virtual ~CNavigationApplication();
+    virtual void onStop();
+    virtual void onIdle();
+    virtual void loadPersistency();
+    virtual void savePersistency();
     virtual void onStart();
 
 private:

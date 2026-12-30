@@ -1,25 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 __movstrSI12_i4=0x0804d180 */
 #include "CHBProxy.h"
+#include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 struct CProxyHandle {
     int m_0[3];
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
 };
 
 class CNavValue81cfbb4 {
@@ -120,8 +106,8 @@ struct CSNCNavRouteGuidanceValues {
     CHBString m_16;
     CHBString m_20;
     CHBString m_24;
-    CHBByteBuffer m_28;
-    CHBByteBuffer m_52;
+    CHBMemoryStream m_28;
+    CHBMemoryStream m_52;
     CNavValue81cfed4 m_76;
     CNavValue81cfc14 m_104;
     CNavValue81d115c m_108;
@@ -137,7 +123,7 @@ struct CSNCNavRouteGuidanceValues {
     CNavValue81cfe5c m_276;
     CHBString m_304;
     CNavValue81cff30 m_308;
-    CHBByteBuffer m_324;
+    CHBMemoryStream m_324;
     CProxyHandle m_348;
     unsigned short m_360;
     CNavValue81cfc76 m_362;
@@ -167,8 +153,8 @@ private:
     CHBString m_116;
     CHBString m_120;
     CHBString m_124;
-    CHBByteBuffer m_128;
-    CHBByteBuffer m_152;
+    CHBMemoryStream m_128;
+    CHBMemoryStream m_152;
     CNavValue81cfed4 m_176;
     CNavValue81cfc14 m_204;
     CNavValue81d115c m_208;
@@ -184,7 +170,7 @@ private:
     CNavValue81cfe5c m_376;
     CHBString m_404;
     CNavValue81cff30 m_408;
-    CHBByteBuffer m_424;
+    CHBMemoryStream m_424;
     char m_pad448[116];
     CProxyHandle m_564;
     unsigned short m_576;

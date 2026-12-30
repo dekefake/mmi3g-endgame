@@ -470,6 +470,7 @@ int mostHandleRouteLoaded(SMostOwner *owner, int page, const SMostCdmEvent *even
     }
     if (isTraced())
         navTrace(&mostInfo, s_loaded, state);
+    int isDone = 0;
     switch (state) {
     case 0:
         break;
@@ -492,13 +493,15 @@ int mostHandleRouteLoaded(SMostOwner *owner, int page, const SMostCdmEvent *even
         result = sendRouteDetail(owner, page, 6, 0);
         break;
     default:
-        goto end;
+        isDone = 1;
+        break;
     }
-    if (result) {
-        if (state == 5)
-            closeRoute(owner, page);
+    if (!isDone) {
+        if (result) {
+            if (state == 5)
+                closeRoute(owner, page);
+        }
     }
-end:
     return result;
 }
 

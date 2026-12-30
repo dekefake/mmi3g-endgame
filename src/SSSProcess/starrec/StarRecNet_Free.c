@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-void StarRecNet_FreeNames(void **names) __asm__("FUN_081026a8");
 void StarRecRules_FreeSlots(struct StarRecRule *rules, int index) __asm__("FUN_08100e50");
-void StarRecNet_Free(struct StarRecNet **handle) __asm__("FUN_08103778");
 
 void StarRecNet_Free(struct StarRecNet **handle)
 {
@@ -14,8 +12,8 @@ void StarRecNet_Free(struct StarRecNet **handle)
     int i;
 
     if (net != 0) {
-        StarRecNet_FreeNames(&net->f4);
-        STARREC_FREE(net->f48);
+        SearchNet_Free(&net->search);
+        STARREC_FREE(net->starts);
         STARREC_FREE(net->flags);
         tree = net->tree;
         if (tree != 0) {
@@ -31,14 +29,14 @@ void StarRecNet_Free(struct StarRecNet **handle)
             for (i = 0; i < n; i++) {
                 StarRecTree_Free(&rules[i].tree);
                 StarRecRules_FreeSlots(rules, i);
-                STARREC_FREE(rules[i].scores);
-                STARREC_FREE(rules[i].order);
+                STARREC_FREE(rules[i].offsets);
+                STARREC_FREE(rules[i].names);
                 STARREC_FREE(net->hist[i]);
             }
         }
         STARREC_FREE(net->rules);
         STARREC_FREE(net->hist);
-        STARREC_FREE(net->cands);
+        STARREC_FREE(net->subrules);
         STARREC_FREE(net->ranges);
         STARREC_FREE(net->name);
         STARREC_FREE(*handle);

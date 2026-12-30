@@ -3,9 +3,6 @@
 
 extern int chartValue_once;
 
-struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind) __asm__("FUN_08113eec");
-struct ChartValue *ChartValue_FromTags(struct Chart *chart, struct Tag *tag) __asm__("FUN_08113fcc");
-
 #define CHART_TRY(chart, call) \
     do { \
         call; \

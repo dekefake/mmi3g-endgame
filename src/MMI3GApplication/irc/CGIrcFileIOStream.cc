@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN12CHBErrorDataC1Ei=0x08c7aa24 _ZN12CHBErrorDataD1Ev=0x08c7aa60 _ZN17CGIrcFileContentsD1Ev=0x09028f34 __udivdi3_i4=0x0804c428 memcpy=0x08049910 _Znwj=0x0807e738 _ZN17CGIrcFileContentsC1EPKc=0x09028df8 strlen=0x0804cc08 __stackavail=0x0804a080 strcpy=0x08048cd0 strsep=0x0804c134 _ZThn4_N17CGIrcFileIOStream4readEPvi=0x090294b4 */
 #include "CGIrcFileIOStream.h"
 

@@ -4,6 +4,7 @@
 #pragma interface "CGIrcFileIOStream.h"
 
 #include "../hb/CHBString.h"
+#include "CHBMutex.h"
 
 struct IrcFileCacheData {
     int m_refCount;
@@ -64,14 +65,6 @@ private:
 
 extern "C" int pthread_mutex_lock(void *mutex) __asm__("FUN_0804c770");
 extern "C" int pthread_mutex_unlock(void *mutex) __asm__("FUN_0804bd28");
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int a, int b);
-    ~CHBMutexPair();
-
-    int m_0[2];
-};
 
 class CGIrcMessage;
 

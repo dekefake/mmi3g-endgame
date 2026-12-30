@@ -20,6 +20,7 @@ unsigned profileIdOfDevice(int device) __asm__("FUN_0888f170");
 class CProfileManagerDeleteProfile : public CProfileManagerTransactionCommand {
 public:
     virtual void performCommand() __asm__("FUN_0889ed70");
+    void set(const CProfileIntList *profiles, int homeProfile) __asm__("FUN_0889ecb4");
 
 private:
     const CProfileIntList *m_profiles;
@@ -62,4 +63,10 @@ void CProfileManagerDeleteProfile::performCommand()
         trace.info(s_0968f9a8);
         m_handler->ansDeleteProfile(0);
     }
+}
+
+void CProfileManagerDeleteProfile::set(const CProfileIntList *profiles, int homeProfile)
+{
+    m_profiles = profiles;
+    m_homeProfile = homeProfile;
 }

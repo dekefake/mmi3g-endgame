@@ -1,17 +1,11 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN3LogC1EPv=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN3RowC1Ev=0x08f5b518 _ZN3RowD1Ev=0x08f5b550 _ZN7VariantC1Ev=0x08328cc4 _ZN7VariantD1Ev=0x08305d40 _ZN6StringD1Ev=0x08077774 d_09a31390=0x09a31390 d_09a6b4c0=0x09a6b4c0 d_09cf78dc=0x09cf78dc */
+/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN3LogC1EPv=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN3RowC1Ev=0x08f5b518 _ZN3RowD1Ev=0x08f5b550 _ZN7VariantC1Ev=0x08328cc4 _ZN7VariantD1Ev=0x08305d40 _ZN9CHBStringD1Ev=0x08077774 d_09a31390=0x09a31390 d_09a6b4c0=0x09a6b4c0 d_09cf78dc=0x09cf78dc */
+
+#include "CHBString.h"
+
 extern "C" char d_09a31390[];
 
-struct String {
-    char *p;
-    String() : p(d_09a31390) {}
-    ~String() asm("FUN_08077774");
-    String &operator=(const String &s) asm("FUN_080641d0");
-    String mid(int n) const asm("FUN_0807923c");
-    const char *data() const { return p + 17; }
-};
-
-extern "C" const String d_09a6b4c0;
+extern "C" const CHBString d_09a6b4c0;
 extern "C" char d_09cf78dc[];
 
 struct Variant {
@@ -21,7 +15,7 @@ struct Variant {
     Variant &operator=(const Variant &v) asm("FUN_0832900c");
     int toInt() const asm("FUN_08329088");
     long long toInt64() const asm("FUN_083290cc");
-    String toString() const asm("FUN_08329238");
+    CHBString toString() const asm("FUN_08329238");
 };
 
 struct Row {
@@ -70,8 +64,8 @@ struct Media {
     long long msid;
     long long fid;
     int type;
-    String name;
-    String path;
+    CHBString name;
+    CHBString path;
     int f28;
     int f32;
     int slottype;
@@ -96,7 +90,7 @@ struct MediaList {
 extern "C" {
 extern const char s_095e5fe0[], s_095e6010[], s_095e602c[], s_095e6068[];
 int FUN_0804c9d8(const char *s);
-int FUN_0876dc88(MediaList *l, const String &s);
+int FUN_0876dc88(MediaList *l, const CHBString &s);
 int FUN_0876d6d4(Media *m, int x);
 
 int FUN_0876dd54(MediaList *self, ResultSet *const rs, const Device *const dev, const long long *slot, Media *out)
@@ -124,14 +118,14 @@ int FUN_0876dd54(MediaList *self, ResultSet *const rs, const Device *const dev, 
         Row row;
         Variant v;
         long long time = 0;
-        String s1, s2;
+        CHBString s1, s2;
         for (unsigned i = 0; i < n; i++) {
             rs->row(i, row);
             v = row.get(0);
             long long msid = v.toInt64();
             v = row.get(5);
             s1 = v.toString();
-            FUN_0804c9d8(s1.mid(1).data());
+            FUN_0804c9d8(s1.mid(1).c_str());
             v = row.get(6);
             s2 = v.toString();
             if (msid == dev->msid) {

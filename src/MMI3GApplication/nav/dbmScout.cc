@@ -477,7 +477,7 @@ inline int isDestinationFar()
     int limit = getMaximumSteps();
     int start = getSingleChunk(&scoutDestinations.m_lists[0]);
     int target = getSingleChunk(&scoutDestinations.m_lists[1]);
-    if (__builtin_expect(start == -1 || target == -1, 0))
+    if ((start == -1 || target == -1) != 0)
         return 0;
     if (limit < getChunkSteps(start, target, limit))
         return 1;
@@ -488,7 +488,7 @@ inline int isWalkMissing()
 {
     int start = getSingleChunk(&scoutDestinations.m_lists[0]);
     int target = getSingleChunk(&scoutDestinations.m_lists[1]);
-    if (__builtin_expect(start == -1 || target == -1, 0))
+    if ((start == -1 || target == -1) != 0)
         return 0;
     int steps = countChunkSteps(start, target);
     if (steps <= MAX_STEPS) {
@@ -683,4 +683,20 @@ int isScoutChunk(int chunk)
     int result = getSign(isScoutLoaded(&starts, &targets));
     navTrace(*(const CNavTraceChannel *)0, dbmDynamicFullScoutFlagText2, chunk, result);
     return (short)result;
+}
+
+const char *navIsRegional(int) __asm__("FUN_08ea45a8");
+const char *xacTmcCatalog(int number) __asm__("FUN_08eb3ce4");
+
+const char *xacTmcCatalog(int number)
+{
+    return navIsRegional(number);
+}
+
+const char *isBorderTableLoaded(unsigned char, unsigned char) __asm__("FUN_08ea4578");
+const char *xacFindTmcDetails(unsigned char country, unsigned char table) __asm__("FUN_08eb3cf8");
+
+const char *xacFindTmcDetails(unsigned char country, unsigned char table)
+{
+    return isBorderTableLoaded(country, table);
 }

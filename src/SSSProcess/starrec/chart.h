@@ -1,39 +1,9 @@
 #ifndef STARREC_CHART_H
 #define STARREC_CHART_H
 
-struct TextNode {
-    char *text;
-    struct TextNode *next;
-};
+#include "grammar.h"
 
-struct Grammar {
-    int f0;
-    int id;
-    char *name;
-    void *flags;
-    int f16;
-    int f20;
-    int f24[2];
-    int maxScore;
-    int f36;
-    int maxTotal;
-    int f44[33];
-    struct TextNode *texts;
-    int f180;
-    struct Grammar *next;
-};
-
-struct GrammarList {
-    struct Grammar *head;
-    void **names;
-    int f8[3];
-    int nnames;
-    int count;
-    int f28[33];
-    int source;
-    int f164;
-    int nflags;
-};
+struct Srec;
 
 struct Tag {
     struct Tag *next;
@@ -48,14 +18,51 @@ struct Tag {
     } u;
 };
 
+struct ChartRule {
+    int id;
+    int count;
+    unsigned int symbols[1];
+};
+
 struct ChartEntry {
-    int *rule;
-    int f4;
+    unsigned int *symbol;
+    struct ChartRule *rule;
     int key;
-    int f12[3];
-    int f24;
-    int f28;
+    int f12;
+    int f16;
+    int weight;
+    struct ChartEntry *left;
+    struct ChartEntry *right;
     int score;
+};
+
+struct ChartWord {
+    int from;
+    int to;
+    int symbol;
+    int f12;
+    int f16;
+    int weight;
+    int score;
+};
+
+struct ChartWords {
+    int count;
+    int size;
+    struct ChartWord *words;
+};
+
+struct AgendaEntry {
+    int score;
+    struct ChartEntry *entry;
+    unsigned int span;
+};
+
+struct Agenda {
+    struct AgendaEntry *entries;
+    int count;
+    int pos;
+    int size;
 };
 
 struct ChartBlock {
@@ -65,12 +72,6 @@ struct ChartBlock {
     struct ChartEntry entries[8];
 };
 
-struct AgendaEntry {
-    int f0;
-    void *f4;
-    unsigned int f8;
-};
-
 struct ChartValue {
     struct ChartValue *next;
     struct ChartValue *child;
@@ -78,7 +79,7 @@ struct ChartValue {
     int *scores;
     short kind;
     int key;
-    short count;
+    unsigned short count;
     int f28;
     int f32;
     union {
@@ -87,39 +88,46 @@ struct ChartValue {
     } u;
 };
 
-struct ScoreEntry {
-    int f0;
+struct ChartResult {
+    struct ChartResult *next;
     short from;
     short to;
     short score;
+    struct ChartValue *values;
+    short complete;
+};
+
+struct ChartPath {
+    int cost;
+    int from;
+    struct ChartEntry *entry;
 };
 
 struct GrammarInfo {
-    int f0[4];
+    int f0;
+    int f4;
+    int f8;
+    int f12;
     int nsymbols;
-    int f20[5];
+    int f20;
+    int f24;
+    int f28;
+    int nrules;
+    int f36;
     int firstSymbol;
     int lastSymbol;
     int emptySymbol;
-    int f52[2];
+    int f52;
+    struct ChartRule *rules;
     const unsigned int *actions;
+    const unsigned int *records;
 };
 
 struct Chart {
-    union {
-        struct {
-            struct AgendaEntry *entries;
-            int count;
-            int pos;
-            int size;
-        } agenda;
-        struct {
-            int f0[4];
-            int *left;
-            int total;
-            int size;
-        } score;
-    } u;
+    struct Agenda agenda;
+    int *left;
+    int total;
+    int length;
     int iterPos;
     struct ChartBlock *iterBlock;
     int iterKey;
@@ -128,13 +136,13 @@ struct Chart {
     int bestKey;
     struct ChartBlock **blocks;
     int size;
-    int f60;
+    struct ChartEntry *entry;
     void *symbols;
     short nresults;
-    void **results;
+    struct ChartResult **results;
     int f76;
     int *symbolIds;
-    int f84;
+    int *weights;
     int f88;
     int f92;
     struct GrammarInfo *info;
@@ -146,8 +154,11 @@ struct Chart {
     void *blockPool;
     void *valuePool;
     void *scorePool;
-    int f132;
-    int f136[4];
+    struct ChartPath *path;
+    void *f136;
+    int f140;
+    const char *(*text)(struct Srec *srec, int index);
+    struct Srec *srec;
 };
 
 #define CHART_FAIL(chart, once) \
@@ -157,24 +168,21 @@ struct Chart {
     } while (once)
 
 void bitarray_set(void *bits, int index);
+void bitarray_clr(void *bits, int index);
 int bitarray_tst(void *bits, int index);
 void bitarray_free(void *bits);
 void bitarray_clearall(void *bits);
 void *bitarray_new(int size);
 void *mempool_calloc(void *pool);
 void *mempool_newpool(int size, int count, int grow, const char *name);
+void mempool_clear(void *pool);
+void mempool_freepool(void *pool);
 void mempool_free(void *pool, void *p);
 void *internStarRec_PAL_calloc(int count, int size);
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *dest, const char *src);
 
-void TextNode_FreeList(struct TextNode **list) __asm__("FUN_08110188");
-int Grammar_Add(struct GrammarList *list, int source) __asm__("FUN_081100f8");
-int Grammar_RemoveFirst(struct GrammarList *list) __asm__("FUN_081101c8");
-int Grammar_Finish(struct GrammarList *list) __asm__("FUN_08110210");
-void GrammarList_Free(struct GrammarList **list) __asm__("FUN_081102a8");
-int Grammar_Enable(struct Grammar *grammar, struct Grammar *base, int id, unsigned int mask) __asm__("FUN_0811041c");
 unsigned int Tag_GetRange(struct Tag *tag) __asm__("FUN_081108a8");
 struct Tag *Tag_New(struct Chart *chart, int type, int f4, int f8) __asm__("FUN_08110924");
 void Tag_FreeList(struct Chart *chart, struct Tag *tag) __asm__("FUN_08110a8c");
@@ -182,8 +190,10 @@ struct Tag *Tag_Copy(struct Chart *chart, struct Tag *tag) __asm__("FUN_08110ad8
 struct Tag *Tag_CopyList(struct Chart *chart, struct Tag *tag) __asm__("FUN_08110d28");
 void Tag_RemoveEmpty(struct Chart *chart, struct Tag **link) __asm__("FUN_08110d8c");
 void Agenda_Init(struct Chart *chart) __asm__("FUN_08113174");
+void Agenda_Push(struct Chart *chart, int score, struct ChartEntry *entry, int from, int to) __asm__("FUN_081131f8");
 void Agenda_Reset(struct Chart *chart) __asm__("FUN_081131e0");
-int Agenda_Pop(struct Chart *chart, int *a, void **b, unsigned int *c, unsigned int *d) __asm__("FUN_08113438");
+int Agenda_Pop(struct Chart *chart, int *score, struct ChartEntry **entry, unsigned int *from,
+    unsigned int *to) __asm__("FUN_08113438");
 int Chart_GetRest(struct Chart *chart, int from, int to, int score) __asm__("FUN_08113690");
 void Chart_Init(struct Chart *chart, int size) __asm__("FUN_081136cc");
 struct ChartEntry *Chart_AddEntry(struct Chart *chart, int from, int to) __asm__("FUN_0811378c");
@@ -191,12 +201,45 @@ void Chart_StartIter(struct Chart *chart, int from, int to, int key) __asm__("FU
 struct ChartEntry *Chart_NextEntry(struct Chart *chart) __asm__("FUN_08113880");
 void Chart_StartBest(struct Chart *chart, int from, int to, int key) __asm__("FUN_081138e4");
 struct ChartEntry *Chart_NextBest(struct Chart *chart) __asm__("FUN_08113928");
-struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, int f4, int *rule, int f24, int f28) __asm__("FUN_08113990");
+struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, struct ChartRule *rule,
+                              unsigned int *symbol,
+                              struct ChartEntry *left, struct ChartEntry *right) __asm__("FUN_08113990");
 int Tag_CountSymbols(struct Tag *tag) __asm__("FUN_08113d54");
 int *Tag_GetSymbols(struct Chart *chart, struct Tag *tag, int *symbols) __asm__("FUN_08113d7c");
+void GrammarInfo_Init(struct GrammarInfo *info) __asm__("FUN_0810f43c");
+void Chart_Start(struct Chart *chart, struct GrammarInfo *info, void *f136, int f140,
+                 const char *(*text)(struct Srec *srec, int index), struct Srec *srec) __asm__("FUN_0810f468");
+void Chart_AddRule(struct Chart *chart, int from, int to, struct ChartRule *rule, unsigned int *symbol,
+                   struct ChartEntry *left, struct ChartEntry *right, int score) __asm__("FUN_0810f2d4");
+void Chart_PredictRules(struct Chart *chart, int from, int to, struct ChartEntry *left) __asm__("FUN_0810f638");
+struct ChartResult *Chart_Parse(struct Chart *chart, struct ChartWords *words, unsigned short index)
+    __asm__("FUN_0810f96c");
+struct Tag *Tag_Build(struct Chart *chart, struct ChartEntry *entry) __asm__("FUN_08111018");
+void Chart_InitScores(struct Chart *chart, const struct ChartWords *words) __asm__("FUN_081134c0");
+struct ChartResult *Chart_FindPath(struct Chart *chart, unsigned short index) __asm__("FUN_08113b40");
+struct ChartResult *Chart_NewResult(struct Chart *chart, int from, int to) __asm__("FUN_08113de8");
+struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind) __asm__("FUN_08113eec");
+struct ChartValue *ChartValue_FromTags(struct Chart *chart, struct Tag *tag) __asm__("FUN_08113fcc");
+int Chart_HasSymbols(struct Chart *chart, struct ChartRule *rule) __asm__("FUN_081142f4");
+void Chart_SetSymbols(struct Chart *chart, struct ChartWords *words) __asm__("FUN_0811436c");
 void Chart_InitSymbols(struct Chart *chart) __asm__("FUN_081143d0");
 void Words_Copy(const int *src, int *dest, int count) __asm__("FUN_0811443c");
 
-void Search_Free(struct Chart *chart) __asm__("FUN_0810f81c");
+void Chart_FreeFlags(struct Chart *chart) __asm__("FUN_0810f534");
+void Chart_MarkRecord(struct Chart *chart, int index) __asm__("FUN_0810f594");
+void Chart_ClearMarks(struct Chart *chart) __asm__("FUN_0810f5fc");
+void Chart_StartPhase(struct Chart *chart) __asm__("FUN_0810f76c");
+void Chart_Clear(struct Chart *chart) __asm__("FUN_0810f7a8");
+void Chart_Free(struct Chart *chart) __asm__("FUN_0810f81c");
+struct Chart *Chart_Create(int count) __asm__("FUN_0810f8b8");
+void Chart_EndPhase(struct Chart *chart) __asm__("FUN_08110f44");
+void Agenda_Free(struct Chart *chart) __asm__("FUN_081131b8");
+void Chart_FreeScores(struct Chart *chart) __asm__("FUN_08113498");
+void Chart_FreeBlocks(struct Chart *chart) __asm__("FUN_08113748");
+void Chart_ClearEntry(struct Chart *chart, struct ChartEntry *entry) __asm__("FUN_08113a18");
+void Chart_ClearScores(struct Chart *chart) __asm__("FUN_08113a58");
+void ChartValue_Free(struct ChartValue *value) __asm__("FUN_08113e90");
+void Chart_FreeSymbols(struct Chart *chart) __asm__("FUN_08114410");
+struct Tag *Tag_Find(struct Tag *tag, unsigned int code) __asm__("FUN_08110880");
 
 #endif

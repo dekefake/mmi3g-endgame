@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CHBTimerClientC2Ev=0x0808581c _ZN15CFSMEventClientC2Ev=0x088ebf34 _ZN8CHBTimerC1EP14CHBTimerClient=0x08094968 _ZTV10CPOnOffFSM=0x096b07b8 _ZN10CPOnOffFSMC1EP13COnOffActions=0x088ebf58 */
+/* asmtree-syms: _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN15CFSMEventClientC2Ev=0x088ebf34 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV10CPOnOffFSM=0x096b07b8 _ZN10CPOnOffFSMC1EP13COnOffActions=0x088ebf58 */
 #include "CPOnOffFSM.h"
 
 CPOnOffFSM::CPOnOffFSM(COnOffActions *actions)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGTextToSpeechDevicePayload {
 public:
@@ -19,8 +19,9 @@ private:
     CSGTextToSpeechDevicePayload m_payload;
 };
 
-class CSGTextToSpeechDeviceStub : public CHBStub {
+class CSGTextToSpeechDeviceStub : public CHBStubBase {
 public:
+    CSGTextToSpeechDeviceStub();
     void notifyAttribute(unsigned id) __asm__("FUN_0848e474");
 
     const int &attribute0() const { return m_attribute0; }

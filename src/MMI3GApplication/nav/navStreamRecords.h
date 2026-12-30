@@ -15,7 +15,7 @@ public:
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3c130");
     void get(unsigned char &first, unsigned char &second, unsigned short &country) const __asm__("FUN_08e3c038");
     void set(unsigned char first, unsigned char second, unsigned short country) __asm__("FUN_08e3c05c");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3c078");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3c078");
     void assign(const CNavLanguageCode &other)
     {
         m_first = other.m_first;
@@ -36,7 +36,7 @@ public:
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3c44c");
     void get(unsigned char &first, unsigned char &second, unsigned short &country, CHBString &name) const __asm__("FUN_08e3c31c");
     void set(unsigned char first, unsigned char second, unsigned short country, const CHBString &name) __asm__("FUN_08e3c34c");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3c37c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3c37c");
 
 private:
     unsigned char m_first;
@@ -55,7 +55,7 @@ public:
     const CNavLanguage &at(int index) const __asm__("FUN_08e3b9d0");
     void clear() __asm__("FUN_08e3bb88");
     bool append(const CNavLanguage &language) __asm__("FUN_08e3bde0");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3bdfc");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3bdfc");
 
 private:
     CNavLanguage m_default;
@@ -73,7 +73,7 @@ public:
     int gender() const { return m_gender; }
     const CHBString &name() const { return m_name; }
     void language(unsigned char &first, unsigned char &second, unsigned short &country) const __asm__("FUN_08e33304");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e333b4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e333b4");
 
 private:
     int m_gender;
@@ -91,7 +91,7 @@ public:
     const CNavSpeaker &at(int index) const __asm__("FUN_08e32d80");
     void clear() __asm__("FUN_08e32b3c");
     bool append(const CNavSpeaker &speaker) __asm__("FUN_08e32f34");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e32f50");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e32f50");
 
 private:
     CNavSpeaker m_default;
@@ -127,7 +127,7 @@ public:
     CNavSignPost();
     CNavSignPost(const CNavSignPost &other);
     virtual ~CNavSignPost();
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e33f00");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e33f00");
 
 private:
     int m_type;
@@ -144,7 +144,7 @@ public:
     int count() const __asm__("FUN_08e33564");
     void clear() __asm__("FUN_08e338c8");
     bool addElement(const CNavSignPost &signPost) __asm__("FUN_08e33b60");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e33b7c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e33b7c");
 
 private:
     CNavSignPost m_default;
@@ -157,7 +157,7 @@ public:
     virtual ~CNavRGManeuverElement();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e386c4");
     void set(int type, unsigned char direction, unsigned char distance) __asm__("FUN_08e385f8");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e38614");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e38614");
 
 private:
     int m_type;
@@ -174,7 +174,7 @@ public:
     const CNavRGManeuverElement &at(int index) const __asm__("FUN_08e37f6c");
     void clear() __asm__("FUN_08e38190");
     bool addElement(const CNavRGManeuverElement &element) __asm__("FUN_08e383b8");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e383d4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e383d4");
 
 private:
     CNavRGManeuverElement m_default;
@@ -187,7 +187,7 @@ class CNavLinkNumber : public CNavStreamObject {
 public:
     CNavLinkNumber();
     virtual ~CNavLinkNumber();
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e34688");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e34688");
 
 private:
     int m_4[2];
@@ -199,7 +199,7 @@ public:
     virtual ~CNavLinkNumberList();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3418c");
     const CNavLinkNumber &at(int index) const __asm__("FUN_08e34218");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3445c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3445c");
 
 private:
     CNavLinkNumber m_default;
@@ -210,7 +210,7 @@ class CNavRISegmentDescription : public CNavStreamObject {
 public:
     CNavRISegmentDescription();
     virtual ~CNavRISegmentDescription();
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e37b1c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e37b1c");
 
 private:
     int m_4[25];
@@ -226,7 +226,7 @@ public:
     const CNavRISegmentDescription &at(int index) const __asm__("FUN_08e3751c");
     void addElement(const CNavRISegmentDescription &description) __asm__("FUN_08e374cc");
     CNavRISegmentDescription &operator[](int index) __asm__("FUN_08e375f4");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e377fc");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e377fc");
 
 private:
     CNavRISegmentDescription m_default;
@@ -237,7 +237,7 @@ class CNavMapRouteDisplayInfo : public CNavStreamObject {
 public:
     CNavMapRouteDisplayInfo();
     virtual ~CNavMapRouteDisplayInfo();
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e39320");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e39320");
 
 private:
     int m_4[20];
@@ -251,7 +251,7 @@ public:
     void clear() __asm__("FUN_08e39100");
     void addElement(const CNavMapRouteDisplayInfo &info) __asm__("FUN_08e38ed4");
     CNavMapRouteDisplayInfo &operator[](int index) __asm__("FUN_08e38f24");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e39118");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e39118");
 
 private:
     CNavMapRouteDisplayInfo m_default;
@@ -263,7 +263,7 @@ public:
     CNavMetricSystemList();
     virtual ~CNavMetricSystemList();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e38b4c");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e38ba8");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e38ba8");
 
 private:
     int m_current;
@@ -275,7 +275,7 @@ public:
     CNavCharacterSetList();
     virtual ~CNavCharacterSetList();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3f4d0");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3f52c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3f52c");
 
 private:
     int m_current;
@@ -290,7 +290,7 @@ public:
     int type() const { return m_type; }
     int isValid() const { return m_isValid; }
     int isMandatory() const { return m_isMandatory; }
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3b6d4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3b6d4");
 
 private:
     int m_type;
@@ -305,7 +305,7 @@ public:
     CNavLISelectionOptionVector(int capacity);
     virtual ~CNavLISelectionOptionVector();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3b4e8");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3b3a4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3b3a4");
 
 private:
     void dump(const char *caller) const __asm__("FUN_08e3b238");
@@ -320,7 +320,7 @@ public:
     CNavTripOrder(int capacity);
     virtual ~CNavTripOrder();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e348c4");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e34944");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e34944");
 
 private:
     CHBList<unsigned short> m_order;

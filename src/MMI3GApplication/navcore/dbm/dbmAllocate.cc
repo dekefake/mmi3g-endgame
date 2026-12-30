@@ -173,3 +173,18 @@ char *allocateAreaSectors(int area, SMemoryBlock *memory, int count)
     dbmTrace(&traceNavError, s_noAligned, -1, 285);
     return 0;
 }
+
+char *allocateHighMemory(SMemoryBlock *, int) __asm__("FUN_08eba620");
+char *allocatePool(SMemoryBlock *block, int size) __asm__("FUN_08ec43cc");
+
+char *allocatePool(SMemoryBlock *block, int size)
+{
+    return allocateHighMemory(block, size);
+}
+
+char *allocateBlock(SMemoryBlock *block, int size) __asm__("FUN_08ec43e0");
+
+char *allocateBlock(SMemoryBlock *block, int size)
+{
+    return allocateHighMemory(block, size);
+}

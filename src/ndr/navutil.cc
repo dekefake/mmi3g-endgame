@@ -121,10 +121,8 @@ void swap32(unsigned long *p)
     unsigned char *s = (unsigned char *)&t;
     unsigned char *d = (unsigned char *)p;
     d[0] = s[3];
-    register unsigned char *d1 __asm__("r3") = d + 1;
-    *d1 = s[2];
-    d1++;
-    *d1 = s[1];
+    d[1] = s[2];
+    d[2] = s[1];
     d[3] = s[0];
 }
 

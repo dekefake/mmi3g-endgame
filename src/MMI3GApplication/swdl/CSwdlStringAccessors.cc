@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 class CSwdlDevice;
 class CSwdlString;
-
-class CHBString {
-public:
-    CHBString &operator=(const CSwdlString &other) __asm__("FUN_080641d0");
-    CHBString &append(const CSwdlString &s) __asm__("FUN_0806a1f4");
-
-    int m_0;
-};
 
 class CSwdlDeviceVectorData {
 public:
@@ -30,6 +24,8 @@ class CSwdlString : public CHBString {
 public:
     CSwdlString &append(const CSwdlString &s) __asm__("FUN_08609cd4");
     CSwdlString &operator=(const CSwdlString &s) __asm__("FUN_08609dd0");
+    const CHBString &toHBString() const __asm__("FUN_08609d1c");
+    void trim() __asm__("FUN_08651420");
 };
 
 CSwdlString &CSwdlString::append(const CSwdlString &s)
@@ -47,4 +43,13 @@ CSwdlString &CSwdlString::operator=(const CSwdlString &s)
 CSwdlDevice &CSwdlDeviceVector::operator[](int i)
 {
     return m_4.device(i);
+}
+
+const CHBString &CSwdlString::toHBString() const
+{
+    return *this;
+}
+
+void CSwdlString::trim()
+{
 }

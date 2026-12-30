@@ -65,7 +65,7 @@ private:
 
 class CPayloadAttribute {
 public:
-    const CMostPayload &value() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &value() const __asm__("FUN_0809baa4");
 
 private:
     int m_0[6];
@@ -77,7 +77,7 @@ public:
     int startNotificationCheck() __asm__("FUN_08c6d43a");
     int isErrorPending() const __asm__("FUN_0843cf3c");
     int errorCode() __asm__("FUN_080b40c0");
-    CMostPayload errorData() __asm__("FUN_08409f90");
+    CHBMemoryStream errorData() __asm__("FUN_08409f90");
     void clear() __asm__("FUN_0836dbf4");
 
 private:
@@ -89,14 +89,14 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void allocateStarted(unsigned device, unsigned block, unsigned instance, unsigned source);
-    virtual void allocateDone(unsigned device, unsigned block, unsigned instance, unsigned source, const CMostPayload &channels);
-    virtual void allocateFailed(unsigned code, const CMostPayload &data, unsigned device, unsigned block, unsigned instance, unsigned source);
+    virtual void allocateDone(unsigned device, unsigned block, unsigned instance, unsigned source, const CHBMemoryStream &channels);
+    virtual void allocateFailed(unsigned code, const CHBMemoryStream &data, unsigned device, unsigned block, unsigned instance, unsigned source);
     virtual void allocateTimeout(unsigned device, unsigned block, unsigned instance, unsigned source);
     virtual void deallocateStarted(unsigned device, unsigned block, unsigned instance, unsigned source);
     virtual void deallocateDone(unsigned device, unsigned block, unsigned instance, unsigned source);
-    virtual void deallocateFailed(unsigned code, const CMostPayload &data, unsigned device, unsigned block, unsigned instance, unsigned source);
+    virtual void deallocateFailed(unsigned code, const CHBMemoryStream &data, unsigned device, unsigned block, unsigned instance, unsigned source);
     virtual void deallocateTimeout(unsigned device, unsigned block, unsigned instance, unsigned source);
-    virtual void sourceConnectStarted(unsigned device, unsigned block, unsigned instance, unsigned source, const CMostPayload &channels);
+    virtual void sourceConnectStarted(unsigned device, unsigned block, unsigned instance, unsigned source, const CHBMemoryStream &channels);
     virtual void v11();
     virtual void v12();
     virtual void v13();
@@ -104,13 +104,13 @@ public:
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void connectStarted(unsigned device, unsigned block, unsigned instance, unsigned sink, const CMostPayload &channels);
+    virtual void connectStarted(unsigned device, unsigned block, unsigned instance, unsigned sink, const CHBMemoryStream &channels);
     virtual void connectDone(unsigned device, unsigned block, unsigned instance, unsigned sink);
-    virtual void connectFailed(unsigned code, const CMostPayload &data, unsigned device, unsigned block, unsigned instance, unsigned sink);
+    virtual void connectFailed(unsigned code, const CHBMemoryStream &data, unsigned device, unsigned block, unsigned instance, unsigned sink);
     virtual void connectTimeout(unsigned device, unsigned block, unsigned instance, unsigned sink);
     virtual void disconnectStarted(unsigned device, unsigned block, unsigned instance, unsigned sink);
     virtual void disconnectDone(unsigned device, unsigned block, unsigned instance, unsigned sink);
-    virtual void disconnectFailed(unsigned code, const CMostPayload &data, unsigned device, unsigned block, unsigned instance, unsigned sink);
+    virtual void disconnectFailed(unsigned code, const CHBMemoryStream &data, unsigned device, unsigned block, unsigned instance, unsigned sink);
     virtual void disconnectTimeout(unsigned device, unsigned block, unsigned instance, unsigned sink);
 };
 
@@ -166,14 +166,14 @@ struct CSinkConnection {
     ~CSinkConnection();
 
     unsigned char m_delay;
-    CMostPayload m_channels;
+    CHBMemoryStream m_channels;
 };
 
 class CConnectMethod : public CLogDevMethod {
 public:
     int setSink(unsigned sink) __asm__("FUN_0903bcfc");
     int setDelay(unsigned delay) __asm__("FUN_0903bd54");
-    int setChannels(const CMostPayload &channels) __asm__("FUN_0903bdac");
+    int setChannels(const CHBMemoryStream &channels) __asm__("FUN_0903bdac");
     int send() __asm__("FUN_0903f6e0");
 
     char m_432[92];
@@ -217,11 +217,11 @@ public:
     virtual void v3();
     virtual int isInternal();
     virtual unsigned short device();
-    virtual int maxRetries(const unsigned char &code, const CMostPayload &data);
+    virtual int maxRetries(const unsigned char &code, const CHBMemoryStream &data);
     virtual void v7();
     virtual void processDisconnected() __asm__("FUN_0903d434");
-    virtual int connectErrorRetries(const unsigned char &code, const CMostPayload &data);
-    virtual int disconnectErrorRetries(const unsigned char &code, const CMostPayload &data);
+    virtual int connectErrorRetries(const unsigned char &code, const CHBMemoryStream &data);
+    virtual int disconnectErrorRetries(const unsigned char &code, const CHBMemoryStream &data);
     virtual int connectTimeoutRetries();
     virtual int disconnectTimeoutRetries();
 
@@ -232,7 +232,7 @@ public:
 
 protected:
     CGGenLogDevCtrl *self() __asm__("FUN_0903bea8");
-    int raiseConnect(CSinkConnectClient *client, int sink, int delay, const CMostPayload &channels) __asm__("FUN_0903bf4c");
+    int raiseConnect(CSinkConnectClient *client, int sink, int delay, const CHBMemoryStream &channels) __asm__("FUN_0903bf4c");
     int raiseDisconnect(CSinkConnectClient *client, int sink) __asm__("FUN_0903c070");
     void processConnectResult(const CLogDevEvent &event) __asm__("FUN_0903c3d4");
     void processDisconnectResult(const CLogDevEvent &event) __asm__("FUN_0903c4e0");

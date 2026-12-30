@@ -1,20 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN9CHBStringC2ERKS_=0x08078b38 _ZN12TunerStationC1ERKS_=0x09073478 _ZN11TunerPresetC1Ev=0x09073888 _ZN9CHBStringD1Ev=0x08077774 _ZN24SAdditionalStationInfoHDD1Ev=0x09073ae0 _ZN12CChannelListD1Ev=0x0808588c _ZN23CSPHAMFMTunerAttribute8D1Ev=0x09073d60 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringC2ERKS_=0x08078b38 _ZN12TunerStationC1ERKS_=0x09073478 _ZN11TunerPresetC1Ev=0x09073888 _ZN9CHBStringD1Ev=0x08077774 _ZN24SAdditionalStationInfoHDD1Ev=0x09073ae0 _ZN11CHBByteListD1Ev=0x0808588c _ZN23CSPHAMFMTunerAttribute8D1Ev=0x09073d60 */
 
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    int m_0;
-};
+#include "CHBString.h"
+#include "CHBByteList.h"
 
 class CSPHAMFMTunerAttribute8 {
 public:
@@ -30,7 +18,7 @@ public:
     CHBString m_32;
     CHBString m_36;
     CHBString m_40;
-    CChannelList m_44;
+    CHBByteList m_44;
 };
 
 class SAdditionalStationInfoHD {

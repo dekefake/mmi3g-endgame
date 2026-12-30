@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBStringList.h"
 
 class AccountStubFieldB {
 public:
@@ -28,16 +30,9 @@ public:
     int m_0[27];
 };
 
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-    int m_0;
-};
-
 class CSPHSWDownloadStubDebugBase : public CHBAccountStub {
 public:
-    void setPairList(const CHBPairList &value) __asm__("FUN_0872ef44");
+    void setPairList(const CHBStringList &value) __asm__("FUN_0872ef44");
     void setAccountStubFieldB(const AccountStubFieldB &value) __asm__("FUN_0872ef98");
     void setAccountStubFieldD(const AccountStubFieldD &value) __asm__("FUN_0872efe8");
     void setAccountStubFieldC(const AccountStubFieldC &value) __asm__("FUN_0872f014");
@@ -49,10 +44,10 @@ private:
     int m_180[14];
     AccountStubFieldB m_236;
     int m_240[4];
-    CHBPairList m_256;
+    CHBStringList m_256;
 };
 
-void CSPHSWDownloadStubDebugBase::setPairList(const CHBPairList &value)
+void CSPHSWDownloadStubDebugBase::setPairList(const CHBStringList &value)
 {
     m_256 = value;
     sendAttribute(0xc0000005);

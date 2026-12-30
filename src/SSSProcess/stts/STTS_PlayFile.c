@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
+#include "../codecmgr/decodermgr.h"
 
 #define STTS_ERROR (-9999)
 
@@ -8,11 +9,7 @@ int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n);
 int SVOX_GetDecoderBytes(void *engine, void *channel, void *data, int *size);
-int StarRec_DecoderMgr_Prepare(void *mgr, const char *name, void *io, void *cb, void *cbData) __asm__("FUN_0809e800");
-int StarRec_DecoderMgr_Decode(void *mgr, const char *name, void *io) __asm__("FUN_0809e850");
-int StarRec_DecoderMgr_ReadHeader(void *mgr, const char *name) __asm__("FUN_0809e898");
-int StarRec_DecoderMgr_Finish(void *mgr, const char *name) __asm__("FUN_0809e960");
-void Stts_DecoderCallback(struct Stts *handle, void *io, int event) __asm__("FUN_080e175c");
+void Stts_DecoderCallback(void *arg, void *io, unsigned int event) __asm__("FUN_080e175c");
 int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext, struct Stts *stts)
     __asm__("FUN_080e322c");
 
@@ -22,16 +19,16 @@ static inline int Svox_DrainSemas(struct Svox *svox)
     unsigned int status = 0;
 
     svox->playing = svox == 0;
-    if (svox->f52[1] != 0) {
+    if (svox->consumedSema != 0) {
         while ((status != 1) & !err) {
-            status = StarRec_PAL_SemaTryWait((void *)svox->f52[1]);
+            status = StarRec_PAL_SemaTryWait((void *)svox->consumedSema);
             if (status > 1)
                 err = 1;
         }
     }
-    if (svox->f52[0] != 0) {
+    if (svox->finishedSema != 0) {
         while ((status != 1) & !err) {
-            status = StarRec_PAL_SemaTryWait((void *)svox->f52[0]);
+            status = StarRec_PAL_SemaTryWait((void *)svox->finishedSema);
             if (status > 1)
                 err = 1;
         }
@@ -72,23 +69,23 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
     void *outBuf = 0;
     struct Svox *svox = 0;
 
-    if (stts == 0 || (svox = stts->svox) == 0 || stts->f1112[1] == 0) {
+    if (stts == 0 || (svox = stts->svox) == 0 || stts->decoderMgr == 0) {
         ret = STTS_ERROR;
     } else {
         int err;
 
         err = Svox_DrainSemas(svox);
         if (err != 0 || (err = Stts_GetDecoderName(ext, &name)) != 0
-            || SttsIo_Create(&buf, &io, stts->f1112[3], stts->f1112[3], 1) != 0) {
+            || SttsIo_Create(&buf, &io, stts->blockSize, stts->blockSize, 1) != 0) {
             ret = STTS_ERROR;
         } else {
-            data = internStarRec_PAL_calloc(stts->f1112[3], 1);
+            data = internStarRec_PAL_calloc(stts->blockSize, 1);
             if (data == 0) {
                 ret = -109;
                 SttsIo_Free(io);
-            } else if (StarRec_DecoderMgr_Prepare((void *)stts->f1112[1], name, io, Stts_DecoderCallback, stts) != 0) {
+            } else if (StarRec_DecoderMgr_Prepare(stts->decoderMgr, name, io, Stts_DecoderCallback, stts) != 0) {
                 ret = STTS_ERROR;
-            } else if (StarRec_DecoderMgr_ReadHeader((void *)stts->f1112[1], name) != 0) {
+            } else if (StarRec_DecoderMgr_ReadHeader(stts->decoderMgr, name) != 0) {
                 ret = STTS_ERROR;
                 STTS_StartOutput(stts);
                 opened = 1;
@@ -97,29 +94,29 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
                     struct DynString *msg = 0;
 
                     if (dynstring_init(&msg) == 0 && dynstring_append(msg, "TTS is playing file=\"%s\"",
-                        file) == 0 && stts->buffer != 0
-                        && stts->bufferSize != 0)
-                        ((void (*)(char *, int))stts->buffer)(msg->text, stts->bufferSize);
+                        file) == 0 && stts->textCallback != 0
+                        && stts->textCallbackArg != 0)
+                        stts->textCallback(msg->text, stts->textCallbackArg);
                     if (msg != 0)
                         dynstring_deInit(&msg);
                 }
                 opened = 1;
-                stts->f1112[2] = (int)name;
+                stts->decoderName = name;
                 while (((ret == 0) & (done != 1)) && svox->playing == 0 && stts->f28 == 0) {
-                    size = stts->f1112[3];
+                    size = stts->blockSize;
                     if (SVOX_GetDecoderBytes(svox->engine, svox->channel, data, &size) != 0) {
                         ret = STTS_ERROR;
                         STTS_StartOutput(stts);
                     } else {
                         if (size != 0 && stts->f28 == 0) {
-                            if (SttsIo_Create(&outBuf, &outIo, stts->f1112[3], size, 0) != 0
+                            if (SttsIo_Create(&outBuf, &outIo, stts->blockSize, size, 0) != 0
                                 || StarRec_PAL_memcpy(outBuf, data, size) == 0
-                                || StarRec_DecoderMgr_Decode((void *)stts->f1112[1], name, outIo) != 0) {
+                                || StarRec_DecoderMgr_Decode(stts->decoderMgr, name, outIo) != 0) {
                                 ret = STTS_ERROR;
                                 STTS_StartOutput(stts);
                             } else {
                                 sent = 1;
-                                if (StarRec_PAL_SemaWait((void *)svox->f52[1]) != 0) {
+                                if (StarRec_PAL_SemaWait((void *)svox->consumedSema) != 0) {
                                     ret = STTS_ERROR;
                                     STTS_StartOutput(stts);
                                 }
@@ -127,9 +124,9 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
                                     ret = STTS_ERROR;
                             }
                         }
-                        if (stts->f1112[3] != size) {
+                        if (stts->blockSize != size) {
                             done = 1;
-                            if (StarRec_DecoderMgr_Finish((void *)stts->f1112[1], name) != 0) {
+                            if (StarRec_DecoderMgr_Finish(stts->decoderMgr, name) != 0) {
                                 ret = STTS_ERROR;
                                 STTS_StartOutput(stts);
                             }
@@ -149,10 +146,10 @@ int STTS_PlayFile(void *engine, void *channel, const char *file, const char *ext
     }
     if (stts != 0 && svox != 0) {
         if ((done != 0 || svox->playing == 1) && (sent != 0 || opened != 0)) {
-            if (StarRec_PAL_SemaWait((void *)svox->f52[0]) != 0)
+            if (StarRec_PAL_SemaWait((void *)svox->finishedSema) != 0)
                 ret = STTS_ERROR;
         }
-        *(const char **)&stts->f1112[2] = 0;
+        stts->decoderName = 0;
         svox->playing = 0;
         stts->f28 = 0;
     }

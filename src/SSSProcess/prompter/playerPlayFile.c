@@ -30,7 +30,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
     } else if (filename == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "playerPlayFile(), invalid parameter filename !");
         ret = 1;
-    } else if (StarRec_LL_getFirst(inst->f16, &name) != 0) {
+    } else if (StarRec_LL_getFirst(inst->decoders, &name) != 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "playerPlayFile(), StarRec_LL_getFirst() failed");
         ret = 4;
         name = 0;
@@ -43,7 +43,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                     if (ret == 0) {
                         opened = 1;
                         if (inst->f180 == 1) {
-                            dynstring_t *ds = 0;
+                            struct DynString *ds = 0;
 
                             if (dynstring_init(&ds) != 0) {
                                 CDispatcher_SendError2Router(inst->cdispatcher,
@@ -52,7 +52,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "playerPlayFile(), dynstring_append() failed !");
                             }
-                            CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
+                            CDispatcher_SendInfo2Router(inst->cdispatcher, ds->text);
                             if (ds != 0) {
                                 if (dynstring_deInit(&ds) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
@@ -65,7 +65,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                                 "playerPlayFile(), playerPlayerDecoderInit() failed !");
                             ret = 4;
                         } else {
-                            dec->f4 = (char *)name;
+                            dec->decoder = name;
                             if (playerGetAmxBuffer2Play(&amx, dec, 0) != 0) {
                                 ret = 4;
                                 CDispatcher_SendError2Router(inst->cdispatcher,
@@ -89,13 +89,13 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                                         stop = 1;
                                         CDispatcher_SendError2Router(inst->cdispatcher,
                                             "playerPlayFile(), playerStartDecode() failed !");
-                                        inst->job = 0;
+                                        inst->activeDecoder = 0;
                                         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "playerPlayFile(), StarRec_PAL_MutexSignal() failed");
                                         }
                                     } else {
-                                        inst->job = dec->f4;
+                                        inst->activeDecoder = dec->decoder;
                                         if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                             CDispatcher_SendError2Router(inst->cdispatcher,
                                                 "playerPlayFile(), StarRec_PAL_MutexSignal() failed");
@@ -111,12 +111,12 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                                             ret = 4;
                                             stop = 1;
                                         }
-                                        if (inst->job != 0) {
+                                        if (inst->activeDecoder != 0) {
                                             if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
                                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                                     "playerPlayFile(), StarRec_PAL_MutexWait() failed");
                                             }
-                                            inst->job = 0;
+                                            inst->activeDecoder = 0;
                                             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
                                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                                     "playerPlayFile(), StarRec_PAL_MutexSignal() failed");
@@ -159,7 +159,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
                 }
             }
             name = 0;
-            rc = StarRec_LL_getNext(inst->f16, &name);
+            rc = StarRec_LL_getNext(inst->decoders, &name);
             if (rc != 0 && rc != 3) {
                 CDispatcher_SendError2Router(inst->cdispatcher, "playerPlayFile(), StarRec_LL_getFirst() failed");
                 ret = 4;
@@ -167,7 +167,7 @@ int playerPlayFile(const char *filename, struct PromptInst *inst)
             }
         }
         if (opened == 0) {
-            if (StarRec_LL_isEmpty(inst->f16, &empty) != 0) {
+            if (StarRec_LL_isEmpty(inst->decoders, &empty) != 0) {
                 ret = 4;
                 CDispatcher_SendError2Router(inst->cdispatcher, "playerPlayFile(),  StarRec_LL_isEmpty() failed !");
             } else if (empty == 1) {

@@ -10,8 +10,6 @@ int TtsUtil_Return02(void *data, void *info) __asm__("FUN_080cd358");
 int TtsUtil_Return03(void *data, void *info) __asm__("FUN_080cd368");
 void Text_Invert(char *text, int size, const char *source) __asm__("FUN_080a8d7c");
 void Text_JoinInverted(char *text, int size, ...) __asm__("FUN_080a8da0");
-int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, void *speaker, void *model)
-    __asm__("FUN_080aae50");
 
 int DsrF_CheckLicense(void *data, char *text, int size, unsigned int kind, void *speaker, void *model)
 {

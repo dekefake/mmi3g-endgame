@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10SStationHDC1Ev=0x08f6c558 _ZN9CHBStringD1Ev=0x08077774 _ZN20CSGHDTunerAttribute1D1Ev=0x08f6c748 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN27CAMFMTunerEngineeringStatusC1Ev=0x08f6c864 _ZN21CAMFMTunerAttribute15C1Ev=0x08f6ca14 _ZN17CAMFMTunerStationD1Ev=0x08f6cb98 _ZN22CSGAMFMTunerAttribute8D1Ev=0x08f6cc00 */
+/* asmtree-syms: _ZN10SStationHDC1Ev=0x08f6c558 _ZN9CHBStringD1Ev=0x08077774 _ZN20CSGHDTunerAttribute1D1Ev=0x08f6c748 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN27CAMFMTunerEngineeringStatusC1Ev=0x08f6c864 _ZN21CAMFMTunerAttribute15C1Ev=0x08f6ca14 _ZN17CAMFMTunerStationD1Ev=0x08f6cb98 _ZN22CSGAMFMTunerAttribute8D1Ev=0x08f6cc00 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class CAMFMTunerAttribute15 {
 public:
@@ -10,13 +11,6 @@ public:
     signed char m_4;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
-
 class CAMFMTunerEngineeringStatus {
 public:
     CAMFMTunerEngineeringStatus();
@@ -24,7 +18,7 @@ public:
     int m_0;
     signed char m_4;
     char m_5[3];
-    CMostPayload m_8;
+    CHBMemoryStream m_8;
 };
 
 class CAMFMTunerStation {

@@ -21,7 +21,9 @@ struct PscParam {
 };
 
 void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("__movstrSI12_i4");
+struct PscName {
+    int w[3];
+};
 int GPhoneInd_Get(void *ind, int n, int *out) __asm__("FUN_081a1c46");
 
 void Psc_ReadParam(struct Psc *d, struct PscParam *p) __asm__("FUN_08180ad0");
@@ -33,11 +35,7 @@ void Psc_ReadParam(struct Psc *d, struct PscParam *p)
     StarRec_PAL_memset(&p->u, 0, sizeof p->u);
     switch (p->id) {
     case 4:
-        {
-            register char *(*f)(char *, const char *) __asm__("r3") = StarRec_PAL_strcpy;
-            f(p->u.s, d->name);
-        }
-        __asm__ volatile ("");
+        *(struct PscName *)p->u.s = *(struct PscName *)d->name;
         return;
     case 16:
         p->u.v = d->p16;

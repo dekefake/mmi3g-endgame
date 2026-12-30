@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CSNCNavMapImplC1Ev=0x081e4e5c _ZTV14CSNCNavMapImpl=0x09410e44 _ZN13CNavMapObjectC2Ev=0x08075388 _ZN14CSNCNavMapStubC2Ev=0x08e56784 _ZN19CNavMapRingReceiverC2Ev=0x081e4e14 _ZN20CNavMapEventReceiverC2Ev=0x081e4e38 _ZN20CNavMapTimerListenerC2Ev=0x0808581c _ZN12CNavMapTimerC1EP20CNavMapTimerListener=0x08094968 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZThn212_N14CSNCNavMapImpl7onTimerERK14CNavTimerEvent=0x081e4b40 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CSNCNavMapImplC1Ev=0x081e4e5c _ZTV14CSNCNavMapImpl=0x09410e44 _ZN13CNavMapObjectC2Ev=0x08075388 _ZN14CSNCNavMapStubC2Ev=0x08e56784 _ZN19CNavMapRingReceiverC2Ev=0x081e4e14 _ZN20CNavMapEventReceiverC2Ev=0x081e4e38 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZThn212_N14CSNCNavMapImpl12processEventERK13CHBTimerEvent=0x081e4b40 */
 #include "CSNCNavMapImpl.h"
+
+void *operator new(unsigned size) throw();
 
 extern const CHBTraceInfo traceSendCallBack __asm__("d_09a764d0");
 extern const char textCallBackError[] __asm__("s_09410f80");
@@ -27,7 +29,7 @@ CSNCNavMapImpl::CSNCNavMapImpl()
     m_timer.start(TIMER_INTERVAL, -1);
 }
 
-void CSNCNavMapImpl::onTimer(const CNavTimerEvent &event)
+void CSNCNavMapImpl::processEvent(const CHBTimerEvent &event)
 {
     if (*event.m_timer == m_timer)
         registerNotification();
@@ -57,4 +59,10 @@ void CSNCNavMapImpl::sendIsMapCallBackFunctions()
         }
         m_isRegistered = isRegistered;
     }
+}
+
+CSNCNavMapImpl *createCSNCNavMapImpl() __asm__("FUN_0804eaec");
+CSNCNavMapImpl *createCSNCNavMapImpl()
+{
+    return new CSNCNavMapImpl;
 }

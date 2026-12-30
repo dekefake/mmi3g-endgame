@@ -13,15 +13,3 @@ public:
 CMostConfigManagerLocal::~CMostConfigManagerLocal()
 {
 }
-
-extern CMostConfigManagerLocal mostConfigManager __asm__("d_09a6af70");
-
-void staticInitMostConfigManagerLocal(int initialize, int priority) __asm__("FUN_08065808");
-
-void staticInitMostConfigManagerLocal(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        new (&mostConfigManager) CMostConfigManagerLocal;
-    if (int now = priority == 0xffff && initialize == 0)
-        mostConfigManager.CMostConfigManagerLocal::~CMostConfigManagerLocal();
-}

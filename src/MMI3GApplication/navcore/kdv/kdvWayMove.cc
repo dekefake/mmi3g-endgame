@@ -268,12 +268,14 @@ int movePosition(CKdvMetaArrayPos *position, SKdvWayPos *pos, int distance)
         distance = -distance;
         step = -1;
     }
+    bool isFailed = false;
     while (1) {
         int error = updateCache(position, pos);
         if (error) {
             kdvTrace(&traceKdvWay, s_updateFailed);
             result = error;
-            goto failed;
+            isFailed = true;
+            break;
         }
         if (distance <= 0)
             break;
@@ -309,16 +311,18 @@ int movePosition(CKdvMetaArrayPos *position, SKdvWayPos *pos, int distance)
         if (step > 0 && position->m_position->m_position == position->m_header->m_count && position->isAfterLast()) {
             kdvTrace(&traceKdvWay, s_isAtEnd);
             result = -1;
-            goto failed;
+            isFailed = true;
+            break;
         }
         if (step < 0 && position->m_position->m_position == -1 && position->isBeforeFirst()) {
             kdvTrace(&traceKdvWay, s_isAtStart);
             result = -1;
-            goto failed;
+            isFailed = true;
+            break;
         }
         setPosition(position, pos, pos->m_position.m_position + step);
     }
-    result = updateCache(position, pos);
-failed:
+    if (!isFailed)
+        result = updateCache(position, pos);
     return result;
 }

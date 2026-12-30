@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_ReadDialogs(struct GdmDb *db, void *bs) __asm__("FUN_080e5d58");
-
 int GdmDb_ReadDialogs(struct GdmDb *db, void *bs)
 {
     int size = -1;
@@ -22,7 +20,7 @@ int GdmDb_ReadDialogs(struct GdmDb *db, void *bs)
     if (StarRec_BStrReadInt32(bs, &m) != 0)
         return 18;
     if (n > 0) {
-        if (GdmDb_Reserve(&db->dialogs, &db->n_dialogs, n, 4) == 0) {
+        if (GdmDb_Reserve((void **)&db->dialogs, &db->n_dialogs, n, 4) == 0) {
             err = 1;
         } else {
             i = 0;
@@ -33,11 +31,11 @@ int GdmDb_ReadDialogs(struct GdmDb *db, void *bs)
                     err = 1;
                 } else {
                     db->dialogs[i]->name = GdmDb_ReadString(db->strings, bs);
-                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->major) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->v[0]) != 0)
                         return 18;
-                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->minor) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->v[1]) != 0)
                         return 18;
-                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->revision) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->dialogs[i]->v[2]) != 0)
                         return 18;
                     db->dialogs_used++;
                     i++;
@@ -46,7 +44,7 @@ int GdmDb_ReadDialogs(struct GdmDb *db, void *bs)
         }
     }
     if (m > 0) {
-        if (GdmDb_Reserve(&db->grammars, &db->n_grammars, m, 4) == 0) {
+        if (GdmDb_Reserve((void **)&db->grammars, &db->n_grammars, m, 4) == 0) {
             err = 1;
         } else {
             i = 0;
@@ -57,11 +55,11 @@ int GdmDb_ReadDialogs(struct GdmDb *db, void *bs)
                     err = 1;
                 } else {
                     db->grammars[i]->name = GdmDb_ReadString(db->strings, bs);
-                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->major) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->v[0]) != 0)
                         return 18;
-                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->minor) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->v[1]) != 0)
                         return 18;
-                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->revision) != 0)
+                    if (StarRec_BStrReadChar(bs, &db->grammars[i]->v[2]) != 0)
                         return 18;
                     db->grammars_used++;
                     i++;

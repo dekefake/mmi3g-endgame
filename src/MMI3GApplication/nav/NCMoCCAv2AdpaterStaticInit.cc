@@ -1,58 +1,34 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_mainTrace=0x08e88d98 _GLOBAL__I_mainTrace=0x08e88d7c _Z41__static_initialization_and_destruction_0ii=0x08e88c1c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN14CHBPointerListC1Ev=0x08e88804 _ZN14CHBPointerListD1Ev=0x0805f374 _ZN21CNavCoreAdapterThreadC1Ev=0x08e88730 _ZN21CNavCoreAdapterThreadD1Ev=0x08e88bfc mainTrace=0x09d131ec navCoreAdapterThread=0x09d131dc pointerList=0x09d131cc startMilliseconds=0x09d131b0 workerThreadMainTrace=0x09d131c0 wrapperThreadMainTrace=0x09d131b4 */
+#include "CHBTraceInfo.h"
 
-class CHBPointerList;
-class CNavCoreAdapterThread;
+class CNavCoreAdapterThread {
+public:
+    CNavCoreAdapterThread();
+    ~CNavCoreAdapterThread();
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructAdapterThread(CNavCoreAdapterThread *thread) __asm__("FUN_08e88730");
-void constructMessageList(CHBPointerList *list) __asm__("FUN_08e88804");
+private:
+    int m_data[4];
+};
+
+class CHBPointerList {
+public:
+    CHBPointerList();
+    ~CHBPointerList();
+
+private:
+    int m_data[4];
+};
+
 int currentMilliseconds() __asm__("FUN_08e883a4");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void destroyList(CHBPointerList *list) __asm__("FUN_0805f374");
-void destroyAdapterThread(CNavCoreAdapterThread *thread) __asm__("FUN_08e88bfc");
 
-extern const CHBTraceInfo traceNCMoCCAv2AdpaterMain __asm__("d_09d131ec");
-extern const char textNCMoCCAv2AdpaterMain[] __asm__("s_09875ff0");
-extern CNavCoreAdapterThread navCoreAdapterThread __asm__("d_09d131dc");
-extern CHBPointerList pointerList __asm__("d_09d131cc");
-extern const CHBTraceInfo traceCNavCoreWorkerThreadMain __asm__("d_09d131c0");
-extern const char textCNavCoreWorkerThreadMain[] __asm__("s_09876020");
-extern const CHBTraceInfo traceCNavCoreMoCCAv2WrapperThreadMain __asm__("d_09d131b4");
-extern const char textCNavCoreMoCCAv2WrapperThreadMain[] __asm__("s_09876054");
-extern int startMilliseconds __asm__("d_09d131b0");
+extern const char mainTraceName[] __asm__("s_09875ff0");
+extern const char workerThreadMainTraceName[] __asm__("s_09876020");
+extern const char wrapperThreadMainTraceName[] __asm__("s_09876054");
 
-void staticInitNCMoCCAv2Adpater(int initialize, int priority) __asm__("FUN_08e88c1c");
-
-void staticInitNCMoCCAv2Adpater(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceNCMoCCAv2AdpaterMain, textNCMoCCAv2AdpaterMain);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructAdapterThread(&navCoreAdapterThread);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMessageList(&pointerList);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCNavCoreWorkerThreadMain, textCNavCoreWorkerThreadMain);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCNavCoreMoCCAv2WrapperThreadMain, textCNavCoreMoCCAv2WrapperThreadMain);
-    if (int now = priority == 0xffff && initialize == 1)
-        startMilliseconds = currentMilliseconds();
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCNavCoreMoCCAv2WrapperThreadMain);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCNavCoreWorkerThreadMain);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyList(&pointerList);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyAdapterThread(&navCoreAdapterThread);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceNCMoCCAv2AdpaterMain);
-}
-
-void constructNCMoCCAv2Adpater() __asm__("FUN_08e88d7c");
-
-void constructNCMoCCAv2Adpater()
-{
-    staticInitNCMoCCAv2Adpater(1, 0xffff);
-}
+CHBTraceInfo mainTrace(mainTraceName);
+CNavCoreAdapterThread navCoreAdapterThread;
+CHBPointerList pointerList;
+CHBTraceInfo workerThreadMainTrace(workerThreadMainTraceName);
+CHBTraceInfo wrapperThreadMainTrace(wrapperThreadMainTraceName);
+int startMilliseconds = currentMilliseconds();

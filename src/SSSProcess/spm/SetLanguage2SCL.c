@@ -2,10 +2,9 @@
 #include "convert.h"
 
 int Spellm_GetParam(void *spellm, int param, int *value) __asm__("FUN_080d4cfc");
-int Spellm_BiCompressLanguages(void *spellm, struct SPMText *languages, int count) __asm__("FUN_080d451c");
+int Spellm_BiCompressLanguages(void *spellm, char **languages, int count) __asm__("FUN_080d451c");
 int StarRecSML_GetHeaderInformation(void *sml, int *f12, int *f16, int *f20, const char **language,
                                     const char **region);
-int SetLanguage2SCL(struct SPMConverter *conv) __asm__("FUN_08075ac8");
 
 int SetLanguage2SCL(struct SPMConverter *conv)
 {
@@ -20,7 +19,7 @@ int SetLanguage2SCL(struct SPMConverter *conv)
 
     if (conv == 0) {
         ret = 0;
-    } else if (conv->scl != 0) {
+    } else if (conv->confMatrix != 0) {
         r = Spellm_GetParam(conv->spellm, 29, &isFwi);
         if (r != 0) {
             CDispatcher_SendError2Router(conv->cdispatcher,
@@ -35,7 +34,7 @@ int SetLanguage2SCL(struct SPMConverter *conv)
                 ret = 0;
             else if (region != 0 && *region != 0)
                 ret = dynstring_append(conv->text, "_%s", region) == 0;
-            if (ret == 1 && Spellm_BiCompressLanguages(conv->spellm, conv->text, 1) != 0) {
+            if (ret == 1 && Spellm_BiCompressLanguages(conv->spellm, &conv->text->text, 1) != 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher,
                                              "SetLanguage2SCL(): Spellm_BiCompressLanguages() failed.");
                 ret = 0;

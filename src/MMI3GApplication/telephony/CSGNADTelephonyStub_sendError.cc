@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CSGNADTelephonyErrornwEj=0x0807e738 _ZN20CSGNADTelephonyErrorC1ERK10CHBProcessij=0x0846a454 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGNADTelephonyError : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     char m_56[24];
 };
 
-class CSGNADTelephonyStub : public CHBStub {
+class CSGNADTelephonyStub : public CHBStubBase {
 public:
+    CSGNADTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_08469ebc");
 
 private:

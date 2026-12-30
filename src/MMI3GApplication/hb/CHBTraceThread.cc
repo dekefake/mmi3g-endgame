@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV21CHBClassLoaderRequest=0x093d45e4 _ZN14CHBEventObjectC2Ev=0x08076060 _ZN12CHBArgumentsC1EPKci=0x0806c4e0 _ZN21CHBClassLoaderRequestC1EtPKci=0x0806c144 _ZTV15CHBStateRequest=0x093d4678 _ZN14CHBRequestBaseC2Ev=0x08082564 _ZN15CHBStateRequestC1Eti=0x0806cbdc _ZN15CHBStateMessageC1Eti=0x08092350 _ZTV14CHBTraceThread=0x093d47fc _ZN9CHBThreadC2EiiiPKvi=0x080758b0 _ZN9CHBThreadD2Ev=0x08075988 _ZN14CHBTraceThreadC1EiPK14CHBTraceConfigi=0x0806cf1c _ZN14CHBTraceThreadD1Ev=0x0806cfac _ZN14CHBTraceThreadD0Ev=0x0806cff8 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 strlen=0x0804cc08 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV21CHBClassLoaderRequest=0x093d45e4 _ZN14CHBEventObjectC2Ev=0x08076060 _ZN12CHBArgumentsC1EPKci=0x0806c4e0 _ZN21CHBClassLoaderRequestC1EtPKci=0x0806c144 _ZTV15CHBStateRequest=0x093d4678 _ZN14CHBRequestBaseC2Ev=0x08082564 _ZN15CHBStateRequestC1Eti=0x0806cbdc _ZN15CHBStateMessageC1Eti=0x08092350 _ZTV14CHBTraceThread=0x093d47fc _ZN9CHBThreadC2EiiiPKvi=0x080758b0 _ZN9CHBThreadD2Ev=0x08075988 _ZN14CHBTraceThreadC1EiPK14CHBTraceConfigi=0x0806cf1c _ZN14CHBTraceThreadD1Ev=0x0806cfac _ZN14CHBTraceThreadD0Ev=0x0806cff8 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 strlen=0x0804cc08 _ZN13CHBStringListC2Ei=0x0806c468 _ZN14CHBTraceDeviceD1Ev=0x0806d218 _ZN19CHBTraceEnvironmentD1Ev=0x0806cee8 */
 #pragma interface
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern "C" unsigned strlen(const char *text);
 void hbErrorLog(int code, int level, const char *format, ...) __asm__("FUN_08082e60");
@@ -15,7 +16,7 @@ private:
     int m_4[4];
 };
 
-class CHBArguments {
+class CHBArguments : public CHBStringList {
 public:
     CHBArguments(const char *name, int count);
     ~CHBArguments();
@@ -23,7 +24,7 @@ public:
     void append(const CHBString &text) __asm__("FUN_08064d54");
 
 private:
-    int m_0[5];
+    const char *m_name;
 };
 
 class CHBClassLoaderRequest : public CHBEventObject {
@@ -39,6 +40,11 @@ private:
 CHBClassLoaderRequest::CHBClassLoaderRequest(unsigned short threadId, const char *name, int count)
     : m_threadId(threadId), m_arguments(name, count)
 {
+}
+
+CHBArguments::CHBArguments(const char *name, int count) : CHBStringList(count)
+{
+    m_name = name;
 }
 
 void CHBArguments::add(const char *text)
@@ -174,6 +180,7 @@ extern const char removeFailed[] __asm__("s_093d4854");
 
 class CHBTraceDevice {
 public:
+    ~CHBTraceDevice();
     void close() __asm__("FUN_0806d108");
 
 private:
@@ -195,4 +202,24 @@ void CHBTraceDevice::close()
         m_device.close();
     }
     m_registered = 0;
+}
+
+class CHBTraceEnvironment {
+public:
+    ~CHBTraceEnvironment();
+
+private:
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+    CHBTraceDevice m_device;
+};
+
+CHBTraceEnvironment::~CHBTraceEnvironment()
+{
+    m_4 = 0;
+    m_8 = 0;
+    m_12 = 0;
+    m_device.close();
 }

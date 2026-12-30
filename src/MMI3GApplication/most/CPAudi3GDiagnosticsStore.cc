@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo diagnosticsInfo __asm__("d_09cf6cdc");
 extern const char storeEntered[] __asm__("d_095dfb50");
@@ -11,23 +12,6 @@ extern const char processStore[] __asm__("d_095dfcec");
 extern const char reportState[] __asm__("d_095dfd2c");
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBBuffer {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual unsigned read(void *data, unsigned size);
-    unsigned size() const { return m_16; }
-    void clear() __asm__("FUN_0807a1cc");
-
-private:
-    int m_4[3];
-    unsigned m_16;
-    int m_20;
-};
 
 class CHBTimer {
 public:
@@ -52,7 +36,7 @@ struct CMostMessage {
 
 class CPAudi3GDiagnostics {
 public:
-    void storeErrors(CHBBuffer *errors) __asm__("FUN_08749440");
+    void storeErrors(CHBMemoryStream *errors) __asm__("FUN_08749440");
     void processMessage(const CMostMessage &message) __asm__("FUN_08749b4c");
     void reportError(unsigned short function, unsigned char instance, unsigned char type, unsigned char error,
                      const CHBReportData &data) __asm__("FUN_08749ee4");
@@ -68,11 +52,11 @@ private:
     unsigned char m_56;
     CHBReportData m_60;
     CHBTimer m_76;
-    CHBBuffer m_112;
+    CHBMemoryStream m_112;
     CHBTimer m_136;
 };
 
-void CPAudi3GDiagnostics::storeErrors(CHBBuffer *errors)
+void CPAudi3GDiagnostics::storeErrors(CHBMemoryStream *errors)
 {
     CHBTrace trace(&diagnosticsInfo);
     trace.warning(storeEntered);
@@ -97,7 +81,7 @@ void CPAudi3GDiagnostics::processMessage(const CMostMessage &message)
     CHBTrace trace(&diagnosticsInfo);
     if (!m_76.isRunning(message.m_20) && m_136.isRunning(message.m_20)) {
         trace.warning(processStore);
-        CHBBuffer *errors = &m_112;
+        CHBMemoryStream *errors = &m_112;
         storeErrors(errors);
         errors->clear();
     }

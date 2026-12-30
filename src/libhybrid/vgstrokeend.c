@@ -80,9 +80,7 @@ void vgiStrokeEnd(VGIStroker *c)
         vgiChainLine(c->chain, c->last, c->lastExp, c->first, c->firstExp);
     } else if (c->count == 0) {
         if (c->started != 0 && c->join != 0x1700) {
-            register VGIPair up __asm__("r5") = { 0, 0x4000 };
-
-            c->dir = up;
+            c->dir = vgiPairMake(0, 0x4000);
             c->started = 0;
             vgiStrokeCap(c, 1, 1);
             vgiStrokeCap(c, 0, 1);

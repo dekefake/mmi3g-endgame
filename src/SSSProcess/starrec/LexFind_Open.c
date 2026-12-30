@@ -7,7 +7,7 @@
 
 char *StarRec_PAL_strncpy(char *dst, const char *src, int size);
 int LexFile_Open(const char *name, struct LexLayer *layer, const char *dir, int old, int nwidths) __asm__("FUN_08106280");
-void LexTab_FillMasks(unsigned short *masks, int right, int nlangs, const unsigned char **langs, const char *names,
+void LexFile_BuildMasks(unsigned short *masks, int right, int nlangs, const unsigned char **langs, const char *names,
     int nameSize, const unsigned char *codes, int count) __asm__("FUN_08105f20");
 
 static __inline__ int addLanguages(const unsigned char **langs, struct LexFile *file)
@@ -120,10 +120,10 @@ int LexFind_Open(struct LexFind *find, const char *dir, char *message, int messa
     *nlangs = used;
     p = buf;
     for (i = 0; i < nlayers; i++) {
-        LexTab_FillMasks(p, 0, len + 2, 0, names, nameSize, layers[i].file->tab.f56, layers[i].file->tab.f48);
+        LexFile_BuildMasks(p, 0, len + 2, 0, names, nameSize, layers[i].file->tab.f56, layers[i].file->tab.f48);
         layers[i].left = p;
         p += LEX_ROWS(layers[i].file->tab.f48) * 128;
-        LexTab_FillMasks(p, 1, used, langs, 0, 0, layers[i].file->tab.f68, layers[i].file->tab.f60);
+        LexFile_BuildMasks(p, 1, used, langs, 0, 0, layers[i].file->tab.f68, layers[i].file->tab.f60);
         layers[i].right = p;
         p += LEX_ROWS(layers[i].file->tab.f60) * 128;
     }

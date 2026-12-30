@@ -1,0 +1,81 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+
+class CMOSTChannelSetUp {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_081c3cc4");
+    char m_0;
+};
+
+class CHbNosibForwarder {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_081c4010");
+
+private:
+    int m_pad;
+    CMOSTChannelSetUp m_target;
+};
+
+class E081cafac {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_081c4730");
+    char m_0;
+};
+
+class CHbNosibForwarder_2 {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_081c4788");
+
+private:
+    int m_pad;
+    E081cafac m_target;
+};
+
+class CHBSqlStringList {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_0804d4b0");
+    char m_0;
+};
+
+class CHbNosibForwarder_3 {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_08309b18");
+
+private:
+    int m_pad;
+    CHBSqlStringList m_target;
+};
+
+class E08de364c {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_08de2b70");
+    char m_0;
+};
+
+class CHbNosibForwarder_14 {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_08de2b98");
+
+private:
+    int m_pad;
+    E08de364c m_target;
+};
+
+void CHbNosibForwarder::destroy(int b, int c, int d)
+{
+    m_target.destroy(b, c, d);
+}
+
+void CHbNosibForwarder_2::destroy(int b, int c, int d)
+{
+    m_target.destroy(b, c, d);
+}
+
+void CHbNosibForwarder_3::destroy(int b, int c, int d)
+{
+    m_target.destroy(b, c, d);
+}
+
+void CHbNosibForwarder_14::destroy(int b, int c, int d)
+{
+    m_target.destroy(b, c, d);
+}

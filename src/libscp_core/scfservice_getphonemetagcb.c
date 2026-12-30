@@ -239,6 +239,7 @@ int sSCFService_CreatePhonemeTag(ScfFile *file, int line, const char *orthoName,
             if (ret == 0) {
                 p = phoText;
                 prev = p;
+                int fits, ok;
                 if ((run = more) & (ret == 0)) do {
                     out = buf;
                     n = 0;
@@ -256,12 +257,15 @@ int sSCFService_CreatePhonemeTag(ScfFile *file, int line, const char *orthoName,
                             prev = p;
                             p++;
                         }
-                    } while (more & ({ n + 2 <= sizeof(buf); }));
+                        fits = n + 2 <= sizeof(buf);
+                    } while (more & fits);
                     if (dynstring_nappend(ds, buf, n) != 0) {
                         CDispatcher_SendError2Router(disp, nappendFailed);
                         ret = 1;
                     }
-                } while (({ run = more; run; }) & ({ ret == 0; }));
+                    run = more;
+                    ok = ret == 0;
+                } while (run & ok);
                 if (ret == 0) {
                     if (dynstring_append(ds, phonemeEnd, orthoText) != 0) {
                         CDispatcher_SendError2Router(disp, appendFailed);

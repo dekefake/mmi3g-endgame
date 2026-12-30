@@ -9,7 +9,7 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
 {
     struct PromptInst *inst = 0;
     int ret = 1;
-    dynstring_t *name = 0;
+    struct DynString *name = 0;
 
     if (comp == 0 || comp->cdispatcher == 0) {
         ret = 6;
@@ -31,12 +31,12 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
         } else {
             inst = *out;
             inst->cdispatcher = comp->cdispatcher;
-            inst->f72 = comp->f12;
-            inst->f100 = comp->f4;
+            inst->f72 = comp->svcComp;
+            inst->decoderMgr = comp->decoderMgr;
             inst->params = comp->params;
-            inst->f188 = comp->f36;
-            inst->f184 = comp->f32;
-            inst->f180 = comp->f28;
+            inst->f188 = comp->sampleRate;
+            inst->f184 = comp->blockSize;
+            inst->f180 = comp->sendInfo;
             if (StarRec_PAL_MutexInit(&inst->runningMutex) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterInitPromptInst: StarRec_PAL_MutexInit() pPromptRunningMutex failed !");
@@ -78,7 +78,7 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterInitPromptInst: StarRec_DynArray_Init() failed !");
                 ret = 9;
-            } else if (StarRec_PAL_ThreadInit(&inst->thread, name->str, 3) != 0) {
+            } else if (StarRec_PAL_ThreadInit(&inst->thread, name->text, 3) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompterInitPromptInst: StarRec_PAL_ThreadInit() failed !");
                 ret = 9;

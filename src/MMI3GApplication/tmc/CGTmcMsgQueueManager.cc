@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: strncpy=0x0804b1ac _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN19CTmcStorageIdUpdateC1Eiii=0x080f8880 _ZN20CTmcStorageIdUpdatesC1Ev=0x080f84ec _ZN20CTmcStorageIdUpdatesD1Ev=0x080f84b4 _ZN13CTmcEventPartC1Ev=0x080f7c6c _ZN15CTmcEventPhraseC1Ev=0x080f7d0c _ZN15CTmcStretchListC1Ev=0x080d47d4 _ZN15CTmcStretchListD1Ev=0x080d5254 _ZN11CTmcStretchC1Ev=0x080f7e24 _ZN18CTmcQuantifierListC1Ev=0x080d47b4 _ZN18CTmcQuantifierListD1Ev=0x080d522c _ZN14CTmcQuantifierC1Ev=0x080f7dac _ZN18CHBConvertedStringC1EPKcPK8CHBCodeci=0x081b0848 _ZN18CHBConvertedStringD1Ev=0x081b086c _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 _ZThn36_N20CGTmcMsgQueueManager7onTimerEP13CHBTimerEvent=0x080ea9e8 */
+/* asmtree-syms: strncpy=0x0804b1ac _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN19CTmcStorageIdUpdateC1Eiii=0x080f8880 _ZN20CTmcStorageIdUpdatesC1Ev=0x080f84ec _ZN20CTmcStorageIdUpdatesD1Ev=0x080f84b4 _ZN13CTmcEventPartC1Ev=0x080f7c6c _ZN15CTmcEventPhraseC1Ev=0x080f7d0c _ZN15CTmcStretchListC1Ev=0x080d47d4 _ZN15CTmcStretchListD1Ev=0x080d5254 _ZN11CTmcStretchC1Ev=0x080f7e24 _ZN18CTmcQuantifierListC1Ev=0x080d47b4 _ZN18CTmcQuantifierListD1Ev=0x080d522c _ZN14CTmcQuantifierC1Ev=0x080f7dac _ZN18CHBConvertedStringC1EPKcPK8CHBCodeci=0x081b0848 _ZN18CHBConvertedStringD1Ev=0x081b086c _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 _ZThn36_N20CGTmcMsgQueueManager12processEventERK13CHBTimerEvent=0x080ea9e8 */
 #include "CGTmcMsgQueueManager.h"
 #include "CTmcStorageIdUpdates.h"
 #include "tmcMsgs.h"
+#include "CHBTimer.h"
 
 extern "C" void *memcpy(void *, const void *, unsigned);
 extern void *clearMemory(void *destination, int value, unsigned size) __asm__("FUN_0804b7cc");
@@ -30,15 +31,6 @@ public:
 
 private:
     const CHBCodec *m_codec;
-};
-
-class CHBTimerEvent {
-public:
-    const CHBTimer *timer() const { return m_timer; }
-
-private:
-    int m_0[5];
-    const CHBTimer *m_timer;
 };
 
 extern const CHBCodec *tmcTextCodec __asm__("d_09a328e4");
@@ -70,7 +62,6 @@ extern const char s_sourceEvent[] __asm__("s_093e5f68");
 extern const char s_siriusState[] __asm__("s_093e5f98");
 extern const char s_error[] __asm__("s_093e5fcc");
 extern const char s_unknownType[] __asm__("s_093e5ff4");
-extern int isSameTimer(const CHBTimer *a, const CHBTimer *b) __asm__("FUN_080949b0");
 extern void onTmcQueueEvent(CTmcMsgQueue *queue, int event, int error) __asm__("FUN_080eac6c");
 
 int CGTmcMsgQueueManager::initialize(CTmcDataFSM *fsm)
@@ -88,10 +79,10 @@ int CGTmcMsgQueueManager::initialize(CTmcDataFSM *fsm)
     return 1;
 }
 
-void CGTmcMsgQueueManager::onTimer(CHBTimerEvent *event)
+void CGTmcMsgQueueManager::processEvent(const CHBTimerEvent &event)
 {
     if (m_incoming || !CTmcMsgQueue::isValid(0) || m_outgoing || !CTmcMsgQueue::isValid(0)) {
-        if (isSameTimer(event->timer(), &m_timer)) {
+        if (*event.m_timer == m_timer) {
             CTmcMsgQueue *queue = CTmcMsgQueue::incoming();
             if (queue) {
                 queue->setCallback(onTmcQueueEvent);

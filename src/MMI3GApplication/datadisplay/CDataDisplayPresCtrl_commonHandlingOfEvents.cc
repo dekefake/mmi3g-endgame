@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CDDPowerStatusC1ERKS_=0x0915fd18 _ZN14CDDPowerStatusD1Ev=0x0915fd2c */
+
+#include "CHBString.h"
+
 struct CHBTraceInfo;
 
 class CHBTrace {
@@ -109,15 +112,6 @@ public:
     int m_activeFrame;
     int m_isStateLineChanged;
     int m_isListItemChanged;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &s) __asm__("FUN_080641d0");
-    const char *c_str() const { return m_p + 17; }
-
-private:
-    char *m_p;
 };
 
 struct CDDListLine {

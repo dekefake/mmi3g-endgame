@@ -209,10 +209,11 @@ int GCFDecollator_GetGCFMsg(GCFDecollator *d, char **msg)
     unsigned char c = 0;
     int ret = 0;
 
-    if (d == NULL || msg == NULL || d->magic != DECOLLATOR_MAGIC) {
+    if (d == NULL || msg == NULL) {
+        ret = 3;
+    } else if (d->magic != DECOLLATOR_MAGIC) {
         ret = 3;
     } else {
-        __asm__ ("" : "+r" (ret));
         GCFMem_GetSize(d->mem, &len, &avail);
         if (len == avail || GCFMem_Peek(d->mem, d->pos, &c) == 1) {
             ret = 1;
@@ -249,7 +250,6 @@ int GCFDecollator_ReadGCFMsg(GCFDecollator *d, char *buf, unsigned int *size)
     if (d == NULL || size == NULL || d->magic != DECOLLATOR_MAGIC) {
         ret = 3;
     } else if (GCFMem_GetSize(d->mem, &len, &avail) == 0) {
-        __asm__ ("" : "+r" (ret));
         if (len == avail || GCFMem_Peek(d->mem, d->pos, &c) == 1) {
             ret = 1;
         } else {
@@ -260,8 +260,8 @@ int GCFDecollator_ReadGCFMsg(GCFDecollator *d, char *buf, unsigned int *size)
             if (ret != 1) {
                 GCFMem_GetDataLen(d->mem, d->pos, (int *)&len);
                 if (*size == 0) {
-                    ret = 0;
                     *size = len + 1;
+                    ret = 0;
                 } else if (buf != NULL) {
                     if (*size < len + 1) {
                         ret = 2;

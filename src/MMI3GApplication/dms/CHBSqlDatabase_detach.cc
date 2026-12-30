@@ -1,17 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
 
+#include "CHBString.h"
+
 extern "C" char s_0948919c[];
-
-class CHBString {
-public:
-    CHBString(const char *text);
-    ~CHBString();
-
-private:
-    const char *m_text;
-};
 
 class CHBAttachedDbList {
 public:

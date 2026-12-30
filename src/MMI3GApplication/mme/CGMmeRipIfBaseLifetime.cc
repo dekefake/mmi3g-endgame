@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV14CGMmeRipIfBase=0x0951c7e0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN17CMmeRipIfBaseDataC1Ev=0x0845ace8 _ZN18CMmeRipIfBaseData2C1Ev=0x0845ad00 _ZN14CGMmeRipIfBaseC1Ev=0x0845ad40 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[39];
-};
+#include "CHBStubBase.h"
 
 class CMmeRipIfBaseData {
 public:
@@ -31,6 +25,7 @@ public:
     virtual ~CGMmeRipIfBase();
 
 private:
+    int m_108[13];
     CMmeRipIfBaseData m_160;
     int m_164[9];
     CMmeRipIfBaseData2 m_200;

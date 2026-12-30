@@ -113,6 +113,7 @@ unsigned tmcUnpackGroups(TmcData *data, unsigned channel, unsigned index, int li
         highBits = 12;
         lowBits = 16;
     }
+    bool isDone = false;
     if (index) {
         unsigned length = 0;
         int last;
@@ -144,19 +145,27 @@ unsigned tmcUnpackGroups(TmcData *data, unsigned channel, unsigned index, int li
                     label = label << bits | value >> (32 - bits);
                     needed -= bits;
                 }
-                if (!index)
-                    goto finished;
+                if (!index) {
+                    isDone = true;
+                    break;
+                }
                 const TmcDataMessage *const next = &data->m_messages[index];
                 value = next->m_event;
-                if (value >> 15 & 1)
-                    goto finished;
+                if (value >> 15 & 1) {
+                    isDone = true;
+                    break;
+                }
                 index = next->m_next;
                 value = (value << 16 | next->m_location) << 4;
                 bits = TMC_CONTINUATION_BITS;
             }
+            if (isDone)
+                break;
             const int size = tmcLabelSize(label);
-            if (size < 0)
-                goto finished;
+            if (size < 0) {
+                isDone = true;
+                break;
+            }
             if (size == 0) {
                 content = 0;
             } else {
@@ -173,21 +182,29 @@ unsigned tmcUnpackGroups(TmcData *data, unsigned channel, unsigned index, int li
                         content = content << bits | value >> (32 - bits);
                         needed -= bits;
                     }
-                    if (!index)
-                        goto finished;
+                    if (!index) {
+                        isDone = true;
+                        break;
+                    }
                     const TmcDataMessage *const next = &data->m_messages[index];
                     value = next->m_event;
-                    if (value >> 15 & 1)
-                        goto finished;
+                    if (value >> 15 & 1) {
+                        isDone = true;
+                        break;
+                    }
                     index = next->m_next;
                     value = (value << 16 | next->m_location) << 4;
                     bits = TMC_CONTINUATION_BITS;
                 }
+                if (isDone)
+                    break;
             }
             switch (label) {
             case TMC_LABEL_DURATION:
-                if (!content)
-                    goto finished;
+                if (!content) {
+                    isDone = true;
+                    break;
+                }
                 duration = content;
                 break;
             case TMC_LABEL_CONTROL:
@@ -297,9 +314,10 @@ unsigned tmcUnpackGroups(TmcData *data, unsigned channel, unsigned index, int li
                 length = 0;
                 break;
             }
+            if (isDone)
+                break;
         }
     }
-finished:
     if (isFirst) {
         message->m_flags.m_urgency = 0;
         return 0;

@@ -1,41 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct PathNode {
-    int cost;
-    int from;
-    struct ChartEntry *entry;
-};
-
-struct PathEntry {
-    struct PathEntry *next;
-    short to;
-    short from;
-    short score;
-    void *value;
-};
-
-struct PathChart {
-    int f0[13];
-    struct ChartBlock **blocks;
-    int size;
-    int f60[3];
-    struct PathEntry **results;
-    int f76[5];
-    struct GrammarInfo *info;
-    int f100[2];
-    int error;
-    int f112[5];
-    struct PathNode *path;
-};
-
 extern int chart_once;
-
-struct Tag *Chart_BuildTag(struct PathChart *chart, struct ChartEntry *entry) __asm__("FUN_08111018");
-struct PathEntry *Chart_NewPathEntry(struct PathChart *chart, int from, int to) __asm__("FUN_08113de8");
-void *Chart_BuildValue(struct PathChart *chart, struct Tag *tag) __asm__("FUN_08113fcc");
-void Chart_FreeTags(struct PathChart *chart, struct Tag *tag) __asm__("FUN_08110a8c");
-struct PathEntry *Chart_FindPath(struct PathChart *chart, unsigned short index) __asm__("FUN_08113b40");
 
 #define CHART_TRY(chart, statement) \
     do { \
@@ -44,16 +10,16 @@ struct PathEntry *Chart_FindPath(struct PathChart *chart, unsigned short index) 
             return 0; \
     } while (chart_once)
 
-struct PathEntry *Chart_FindPath(struct PathChart *chart, const unsigned short index)
+struct ChartResult *Chart_FindPath(struct Chart *chart, const unsigned short index)
 {
-    struct PathEntry *first = 0;
-    struct PathEntry **link = &first;
-    struct PathNode *path;
+    struct ChartResult *first = 0;
+    struct ChartResult **link = &first;
+    struct ChartPath *path;
     int i;
     int j;
     int k;
 
-    path = chart->path = internStarRec_PAL_calloc(sizeof(struct PathNode), chart->size + 1);
+    path = chart->path = internStarRec_PAL_calloc(sizeof(struct ChartPath), chart->size + 1);
     if (path == 0) {
         CHART_FAIL(chart, chart_once);
         return 0;
@@ -78,7 +44,7 @@ struct PathEntry *Chart_FindPath(struct PathChart *chart, const unsigned short i
             for (; block != 0; block = block->next, k = 0, entry = block->entries) {
                 for (; k < block->count; entry++) {
                     k++;
-                    if (entry->rule == 0 && entry->score >= 0 && entry->score < score) {
+                    if (entry->symbol == 0 && entry->score >= 0 && entry->score < score) {
                         best = entry;
                         score = entry->score;
                     }
@@ -92,15 +58,15 @@ struct PathEntry *Chart_FindPath(struct PathChart *chart, const unsigned short i
         }
     }
     for (i = chart->size; i != 0; i = path[i].from) {
-        if (path[i].entry != 0 && path[i].entry->key < chart->info->f0[0]) {
+        if (path[i].entry != 0 && path[i].entry->key < chart->info->f0) {
             struct Tag *tag;
 
-            CHART_TRY(chart, tag = Chart_BuildTag(chart, path[i].entry));
-            CHART_TRY(chart, *link = Chart_NewPathEntry(chart, path[i].from, i));
-            CHART_TRY(chart, (*link)->value = Chart_BuildValue(chart, tag));
+            CHART_TRY(chart, tag = Tag_Build(chart, path[i].entry));
+            CHART_TRY(chart, *link = Chart_NewResult(chart, path[i].from, i));
+            CHART_TRY(chart, (*link)->values = ChartValue_FromTags(chart, tag));
             (*link)->score = tag->f8;
             link = &(*link)->next;
-            Chart_FreeTags(chart, tag);
+            Tag_FreeList(chart, tag);
         }
     }
     internStarRec_PAL_free(chart->path);

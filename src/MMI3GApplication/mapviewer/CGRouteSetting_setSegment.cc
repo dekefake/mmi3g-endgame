@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN22CGSelectedRouteSegmentC1Eiiiiii=0x0934121c memcpy=0x08049910 */
 #include "CGRouteSetting.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char s_CGRouteSetting_cpp[] __asm__("s_09a1179c");
@@ -23,9 +24,7 @@ void CGRouteSettingHolder::setSegment(unsigned first, unsigned last, int visible
 {
     CHBTrace trace(&traceSetSegment);
     if (either(isDummy(), first == (unsigned)-1) || either(last == (unsigned)-1, first >= last) || either(color < -2, style < -2)) {
-        do {
-            trace.error(s_invalidSegment, isDummy(), first, last, style, color);
-        } while (0);
+        TRACE_ERROR(trace, s_invalidSegment, isDummy(), first, last, style, color);
         return;
     }
     if (!m_setting)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMixerOutputC1Ev=0x087ed6bc _ZN11CMixerInputC1Eii=0x087f3828 _ZN11CMixerInputD1Ev=0x087f3818 _ZN11CMixerGraphC1Ev=0x087f3850 _ZTV13CMixerControl=0x09634808 _ZN13CMixerControlC1Ev=0x087ed6d4 */
+/* asmtree-syms: _ZTV13CMixerControl=0x09634808 _ZN11CMixerGraphC1Ev=0x087f3850 _ZN12CMixerOutputC1Ev=0x087ed6bc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CMixerInputC1Eii=0x087f3828 _ZN11CMixerInputD1Ev=0x087f3818 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CMixerControlC1Ev=0x087ed6d4 */
 #include "CMixerControl.h"
 
 struct CConsoleCommand;
@@ -13,6 +13,16 @@ extern const char *const inputNames[] __asm__("d_09a39d68");
 extern const CConsoleCommand commandTestConnect __asm__("d_09cfb26c");
 extern const CConsoleArg argumentInput __asm__("d_09cfb25c");
 extern const CConsoleArg argumentOutput __asm__("d_09cfb24c");
+extern const CConsoleCommand commandTestDisconnect __asm__("d_09cfb230");
+extern const CConsoleArg argumentDisconnectOutput __asm__("d_09cfb220");
+extern const CConsoleCommand commandTestDelay __asm__("d_09cfb204");
+extern const CConsoleArg argumentDelayInput __asm__("d_09cfb1f4");
+extern const CConsoleArg argumentDelay __asm__("d_09cfb1e4");
+extern const CHBTraceInfo traceTestDisconnect __asm__("d_09cfb294");
+extern const CHBTraceInfo traceTestDelay __asm__("d_09cfb288");
+extern const char sDisconnectingOutput[] __asm__("s_09634a3c");
+extern const char sSettingDelayOnInput[] __asm__("s_09634a54");
+extern const char sInvalidInput[] __asm__("s_09634a78");
 extern const CHBTraceInfo traceMixerControlCtor __asm__("d_09cfb2dc");
 extern const CHBTraceInfo traceMixerControlSetDelay __asm__("d_09cfb2b8");
 extern const CHBTraceInfo traceMixerControlTestConnect __asm__("d_09cfb2a0");
@@ -64,6 +74,46 @@ int testConnectMixer()
             mixerControl->connect(input, output, 0, 0);
         } else {
             trace.info(sInvalidInputOrOutputSpecification);
+        }
+    } else {
+        trace.info(sMixerControlNotAvailable);
+    }
+    return 0;
+}
+
+int testDisconnectMixer() __asm__("FUN_087edc48");
+int testDisconnectMixer()
+{
+    CHBTrace trace(&traceTestDisconnect);
+    int output = 0;
+    getArgInt(&commandTestDisconnect, &argumentDisconnectOutput, &output);
+    if (mixerControl != 0) {
+        if (unsigned(output) <= 6) {
+            trace.info(sDisconnectingOutput, outputNames[output]);
+            mixerControl->disconnect(output);
+        } else {
+            trace.info(sInvalidInputOrOutputSpecification);
+        }
+    } else {
+        trace.info(sMixerControlNotAvailable);
+    }
+    return 0;
+}
+
+int testDelayMixer() __asm__("FUN_087edcf0");
+int testDelayMixer()
+{
+    CHBTrace trace(&traceTestDelay);
+    int input = 0;
+    getArgInt(&commandTestDelay, &argumentDelayInput, &input);
+    int delay = 0;
+    getArgInt(&commandTestDelay, &argumentDelay, &delay);
+    if (mixerControl != 0) {
+        if (unsigned(input) <= 4) {
+            trace.info(sSettingDelayOnInput, inputNames[input], delay);
+            mixerControl->setDelay(input, delay);
+        } else {
+            trace.info(sInvalidInput);
         }
     } else {
         trace.info(sMixerControlNotAvailable);

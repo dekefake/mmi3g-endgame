@@ -1,12 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-int DSR_SetParam(void *handle, int id, ...) __asm__("FUN_080aa180");
-int DsrF_AbortRecog(void *handle) __asm__("FUN_080ad894");
-int DSR_GetState(void *handle, unsigned short *state) __asm__("FUN_080aee18");
-int DsrF_RegisterCallbackEx(void *handle, int type, void *call, void *arg) __asm__("FUN_080b026c");
 int SSDsr_StopAudio(void *dsr) __asm__("FUN_080e699c");
-int SSDsr_SendClosed(void *dsr) __asm__("FUN_080e8a28");
+int SSDsr_SendRecogClosedEvent2Router(void *dsr) __asm__("FUN_080e8a28");
 int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll) __asm__("FUN_08069598");
 
 int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll)
@@ -49,7 +45,7 @@ int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll)
                 "DSR_VoiceEnroll: AbortVoiceEnroll() SSDsr_SetErrorMsg() failed");
         return 0;
     }
-    if (DsrF_RegisterCallbackEx(SSDsr_GetF12(enroll->dsr), 0, 0, 0) != 0 || DSR_GetState(SSDsr_GetF12(enroll->dsr),
+    if (DsrF_RegisterCallbackEx(SSDsr_GetHandle(enroll->dsr), 0, 0, 0) != 0 || DsrF_GetStarRecStatus(SSDsr_GetHandle(enroll->dsr),
                                                                                          &s.state) != 0) {
         if (StarRec_PAL_MutexSignal(enroll->f80) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher,
@@ -57,26 +53,26 @@ int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll)
         if (StarRec_PAL_MutexSignal(enroll->f72) != 0)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: AbortVoiceEnroll() SignalMutex() failed.");
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher,
                 "DSR_VoiceEnroll: AbortVoiceEnroll() SSDsr_SetErrorMsg() failed");
         return 0;
     }
     if (s.state == 10 || s.state == 12) {
-        if (DsrF_AbortRecog(SSDsr_GetF12(enroll->dsr)) != 0 || DSR_SetParam(SSDsr_GetF12(enroll->dsr), 270, 0) != 0) {
+        if (DsrF_AbortRecognition(SSDsr_GetHandle(enroll->dsr)) != 0 || DsrF_SetStarRecParam(SSDsr_GetHandle(enroll->dsr), 270, 0) != 0) {
             if (StarRec_PAL_MutexSignal(enroll->f80) != 0)
                 CDispatcher_SendError2Router(enroll->cdispatcher,
                     "DSR_VoiceEnroll: AbortVoiceEnroll() SignalMutex() failed.");
             if (StarRec_PAL_MutexSignal(enroll->f72) != 0)
                 CDispatcher_SendError2Router(enroll->cdispatcher,
                     "DSR_VoiceEnroll: AbortVoiceEnroll() SignalMutex() LockStatusMutex failed.");
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
                 CDispatcher_SendError2Router(enroll->cdispatcher,
                     "DSR_VoiceEnroll: AbortVoiceEnroll() SSDsr_SetErrorMsg() failed");
             return 0;
         }
     }
-    if (SSDsr_SendClosed(enroll->dsr) != 1)
+    if (SSDsr_SendRecogClosedEvent2Router(enroll->dsr) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_VoiceEnroll(), AbortVoiceEnroll()  SSDsr_SendRecogClosedEvent2Router() failed");
     enroll->f120 = 2;

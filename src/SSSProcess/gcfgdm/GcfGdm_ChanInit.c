@@ -1,0 +1,42 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
+unsigned int StarRec_PAL_strlen(const char *s);
+void *internStarRec_PAL_malloc(unsigned int n);
+void internStarRec_PAL_free(void *p);
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
+int StarRec_PAL_strcmp(const char *a, const char *b);
+
+int GcfGdm_ChanInit(struct GdmChan *c, int state)
+{
+    int ret = 0;
+    void *queue = 0;
+    void *reply = 0;
+    char *answer = 0;
+    struct GdmData *ctx;
+    unsigned int n;
+    char *msg;
+
+    if (c == 0) {
+        ret = 1;
+    } else {
+        ctx = c->ctx;
+        if (GcfGdmData_GetQueue(ctx, &queue) != 0)
+            ret = 4;
+        if (GcfGdmData_GetReplyQueue(ctx, &reply) != 0) {
+            ret = 4;
+        } else {
+            n = StarRec_PAL_strlen("INTERNAL_STATE_INIT;") + 1;
+            msg = internStarRec_PAL_malloc(n);
+            if (msg == 0 || StarRec_PAL_strncpy(msg, "INTERNAL_STATE_INIT;", n) == 0
+                || MsgQueue_SendMsg(queue, msg, 0xff) != 0 || MsgQueue_ReceiveMsg(reply, &answer) != 0
+                || StarRec_PAL_strcmp("INTERNAL_STATE_INIT_DONE;", answer) != 0)
+                ret = 4;
+            else
+                GcfGdmData_SetState(ctx, state);
+            internStarRec_PAL_free(answer);
+            answer = 0;
+        }
+    }
+    return ret;
+}

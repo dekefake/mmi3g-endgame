@@ -1,0 +1,76 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_requestSetActiveMediaTrace=0x087875a8 _GLOBAL__I_requestSetActiveMediaTrace=0x0878758c _Z41__static_initialization_and_destruction_0ii=0x08786f7c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 actionParameter=0x09cf8738 adjustMixAndRepeatTrace=0x09cf88a8 calculatePlaybackInfoTrace=0x09cf8770 changePlaybackFolderTrace=0x09cf87b8 getMmeDevCtrlPlaybackStateTrace=0x09cf8890 onDetailInfoRequestCompletedTrace=0x09cf877c onNextPlayableFolderFoundTrace=0x09cf87ac onStoppedEventTrace=0x09cf87a0 playNextFolderTrace=0x09cf8788 processEventPeriodicTrace=0x09cf8878 processPlaybackEventTrace=0x09cf8884 requestChangeFolderTrace=0x09cf8830 requestDetailInfoTrace=0x09cf8848 requestEnableContentFilterTrace=0x09cf8800 requestFindNextPlayableFolderCommand=0x09cf8748 requestFullyQualifiedNameTrace=0x09cf8860 requestListTrace=0x09cf87f4 requestResetFactorySettingsTrace=0x09cf87dc requestSeekTrace=0x09cf88b4 requestSetActiveMediaTrace=0x09cf88d8 requestSetBrowseModeTrace=0x09cf883c requestSetEntryTrace=0x09cf88cc requestSetPlaybackModeTrace=0x09cf8824 requestSetRatingTrace=0x09cf886c requestSetVideoFormatTrace=0x09cf889c requestSetVideoNormTrace=0x09cf87d0 requestSkipTrace=0x09cf88c0 requestStillSkipTrace=0x09cf8854 setDeviceIsReadyForPlaybackTrace=0x09cf87e8 setFolderForPlayModeTrace=0x09cf8818 setHighlightTrace=0x09cf8764 setPlaybackFolderPathTrace=0x09cf880c storeLastModeTrace=0x09cf87c4 triggerNextFolderSearchTrace=0x09cf8794 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
+
+extern const char requestSetActiveMediaTraceName[] __asm__("s_095f22c4");
+extern const char requestSetEntryTraceName[] __asm__("s_095f2314");
+extern const char requestSkipTraceName[] __asm__("s_095f235c");
+extern const char requestSeekTraceName[] __asm__("s_095f23a0");
+extern const char adjustMixAndRepeatTraceName[] __asm__("s_095f23e4");
+extern const char requestSetVideoFormatTraceName[] __asm__("s_095f2430");
+extern const char getMmeDevCtrlPlaybackStateTraceName[] __asm__("s_095f2480");
+extern const char processPlaybackEventTraceName[] __asm__("s_095f24d4");
+extern const char processEventPeriodicTraceName[] __asm__("s_095f2520");
+extern const char requestSetRatingTraceName[] __asm__("s_095f256c");
+extern const char requestFullyQualifiedNameTraceName[] __asm__("s_095f25b4");
+extern const char requestStillSkipTraceName[] __asm__("s_095f2608");
+extern const char requestDetailInfoTraceName[] __asm__("s_095f2650");
+extern const char requestSetBrowseModeTraceName[] __asm__("s_095f269c");
+extern const char requestChangeFolderTraceName[] __asm__("s_095f26e8");
+extern const char requestSetPlaybackModeTraceName[] __asm__("s_095f2734");
+extern const char setFolderForPlayModeTraceName[] __asm__("s_095f2784");
+extern const char setPlaybackFolderPathTraceName[] __asm__("s_095f27d0");
+extern const char requestEnableContentFilterTraceName[] __asm__("s_095f2820");
+extern const char requestListTraceName[] __asm__("s_095f2874");
+extern const char setDeviceIsReadyForPlaybackTraceName[] __asm__("s_095f28b8");
+extern const char requestResetFactorySettingsTraceName[] __asm__("s_095f290c");
+extern const char requestSetVideoNormTraceName[] __asm__("s_095f2960");
+extern const char storeLastModeTraceName[] __asm__("s_095f29ac");
+extern const char changePlaybackFolderTraceName[] __asm__("s_095f29f4");
+extern const char onNextPlayableFolderFoundTraceName[] __asm__("s_095f2a40");
+extern const char onStoppedEventTraceName[] __asm__("s_095f2a94");
+extern const char triggerNextFolderSearchTraceName[] __asm__("s_095f2adc");
+extern const char playNextFolderTraceName[] __asm__("s_095f2b2c");
+extern const char onDetailInfoRequestCompletedTraceName[] __asm__("s_095f2b74");
+extern const char calculatePlaybackInfoTraceName[] __asm__("s_095f2bc8");
+extern const char setHighlightTraceName[] __asm__("s_095f2c18");
+CHBTraceCommandHandler requestFindNextPlayableFolderHandler __asm__("FUN_08784c68");
+extern const char requestFindNextPlayableFolderCommandName[] __asm__("s_095f2c5c");
+extern const char requestFindNextPlayableFolderCommandHelp[] __asm__("s_095f2c90");
+extern const char actionName[] __asm__("s_095f2cb0");
+
+CHBTraceInfo requestSetActiveMediaTrace(requestSetActiveMediaTraceName);
+CHBTraceInfo requestSetEntryTrace(requestSetEntryTraceName);
+CHBTraceInfo requestSkipTrace(requestSkipTraceName);
+CHBTraceInfo requestSeekTrace(requestSeekTraceName);
+CHBTraceInfo adjustMixAndRepeatTrace(adjustMixAndRepeatTraceName);
+CHBTraceInfo requestSetVideoFormatTrace(requestSetVideoFormatTraceName);
+CHBTraceInfo getMmeDevCtrlPlaybackStateTrace(getMmeDevCtrlPlaybackStateTraceName);
+CHBTraceInfo processPlaybackEventTrace(processPlaybackEventTraceName);
+CHBTraceInfo processEventPeriodicTrace(processEventPeriodicTraceName);
+CHBTraceInfo requestSetRatingTrace(requestSetRatingTraceName);
+CHBTraceInfo requestFullyQualifiedNameTrace(requestFullyQualifiedNameTraceName);
+CHBTraceInfo requestStillSkipTrace(requestStillSkipTraceName);
+CHBTraceInfo requestDetailInfoTrace(requestDetailInfoTraceName);
+CHBTraceInfo requestSetBrowseModeTrace(requestSetBrowseModeTraceName);
+CHBTraceInfo requestChangeFolderTrace(requestChangeFolderTraceName);
+CHBTraceInfo requestSetPlaybackModeTrace(requestSetPlaybackModeTraceName);
+CHBTraceInfo setFolderForPlayModeTrace(setFolderForPlayModeTraceName);
+CHBTraceInfo setPlaybackFolderPathTrace(setPlaybackFolderPathTraceName);
+CHBTraceInfo requestEnableContentFilterTrace(requestEnableContentFilterTraceName);
+CHBTraceInfo requestListTrace(requestListTraceName);
+CHBTraceInfo setDeviceIsReadyForPlaybackTrace(setDeviceIsReadyForPlaybackTraceName);
+CHBTraceInfo requestResetFactorySettingsTrace(requestResetFactorySettingsTraceName);
+CHBTraceInfo requestSetVideoNormTrace(requestSetVideoNormTraceName);
+CHBTraceInfo storeLastModeTrace(storeLastModeTraceName);
+CHBTraceInfo changePlaybackFolderTrace(changePlaybackFolderTraceName);
+CHBTraceInfo onNextPlayableFolderFoundTrace(onNextPlayableFolderFoundTraceName);
+CHBTraceInfo onStoppedEventTrace(onStoppedEventTraceName);
+CHBTraceInfo triggerNextFolderSearchTrace(triggerNextFolderSearchTraceName);
+CHBTraceInfo playNextFolderTrace(playNextFolderTraceName);
+CHBTraceInfo onDetailInfoRequestCompletedTrace(onDetailInfoRequestCompletedTraceName);
+CHBTraceInfo calculatePlaybackInfoTrace(calculatePlaybackInfoTraceName);
+CHBTraceInfo setHighlightTrace(setHighlightTraceName);
+CHBTraceCommand requestFindNextPlayableFolderCommand(requestFindNextPlayableFolderHandler, requestFindNextPlayableFolderCommandName, requestFindNextPlayableFolderCommandHelp);
+CHBTraceCommandParameter actionParameter(requestFindNextPlayableFolderCommand, actionName, 1);

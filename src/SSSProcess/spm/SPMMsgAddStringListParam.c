@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "msg.h"
 
-int SPMMsgAddStringListParam(struct SPMMsg *msg, const char *name,
-                             struct SPMMsgString *strings) __asm__("FUN_0808140c");
-
 int SPMMsgAddStringListParam(struct SPMMsg *msg, const char *name, struct SPMMsgString *strings)
 {
     struct SPMMsgParam *param;

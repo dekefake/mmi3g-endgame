@@ -1,0 +1,25 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087aa398 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087aa37c _Z41__static_initialization_and_destruction_0ii=0x087aa1c4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMEMediaRecorderCINH_constructorTrace=0x09cf9888 cPMMEMediaRecorderCINH_destructorTrace=0x09cf987c cPMMEMediaRecorderCINH_processEventTrace=0x09cf9870 tMMEQueryExecutor_releaseAllTrace=0x09cf98b8 tMMEQueryExecutor_releaseTrace=0x09cf98c4 tMMEQueryExecutor_selectTrace=0x09cf98dc tMMEQueryExecutor_valuesChangedTrace=0x09cf98d0 tPMMEDMSListener_selectTrace=0x09cf98a0 tPMMEDMSListener_stateChangedTrace=0x09cf98ac tPMMEDMSListener_valuesChangedTrace=0x09cf9894 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_09605ae0");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_09605b18");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09605b58");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_09605b90");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09605bcc");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_09605c18");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09605c5c");
+extern const char cPMMEMediaRecorderCINH_constructorTraceName[] __asm__("s_09605ca8");
+extern const char cPMMEMediaRecorderCINH_destructorTraceName[] __asm__("s_09605cf4");
+extern const char cPMMEMediaRecorderCINH_processEventTraceName[] __asm__("s_09605d34");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cPMMEMediaRecorderCINH_constructorTrace(cPMMEMediaRecorderCINH_constructorTraceName);
+CHBTraceInfo cPMMEMediaRecorderCINH_destructorTrace(cPMMEMediaRecorderCINH_destructorTraceName);
+CHBTraceInfo cPMMEMediaRecorderCINH_processEventTrace(cPMMEMediaRecorderCINH_processEventTraceName);

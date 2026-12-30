@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN17CInterfaceVersionC1Ess=0x08084d62 _ZN10C_099d3010C2Ev=0x0913b360 _ZN10C_099d3010D2Ev=0x0913b324 _ZN14C_0964f67c_160C2Ev=0x0808581c _ZN14C_0964f67c_160D2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CHBListIiEC1Ei=0x0880ecf8 _ZN7CHBListIiED1Ev=0x0880ed28 _Z10hbListCopyIiEvPT_PKS0_i=0x0880ee70 _ZN7CHBListIiE7reserveEi=0x0880eec0 _ZN7CHBListIiE6resizeEiRKi=0x0880ef30 _ZN7CHBListIiEixEi=0x0880f090 _ZTV28CBluetoothPrioManagementImpl=0x0964f674 _ZN28CBluetoothPrioManagementImplC1EPv=0x0880ef9c _ZN28CBluetoothPrioManagementImplD1Ev=0x0880edf4 _ZN28CBluetoothPrioManagementImplD0Ev=0x0880ed60 _ZThn160_N28CBluetoothPrioManagementImpl12processEventERK8CSGEvent=0x0880e0e0 _ZThn160_N28CBluetoothPrioManagementImplD1Ev=0x0880ede4 _ZThn160_N28CBluetoothPrioManagementImplD0Ev=0x0880ed50 */
+/* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN10C_099d3010C2Ev=0x0913b360 _ZN10C_099d3010D2Ev=0x0913b324 _ZN14C_0964f67c_160C2Ev=0x0808581c _ZN14C_0964f67c_160D2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CHBListIiEC1Ei=0x0880ecf8 _ZN7CHBListIiED1Ev=0x0880ed28 _Z10hbListCopyIiEvPT_PKS0_i=0x0880ee70 _ZN7CHBListIiE7reserveEi=0x0880eec0 _ZN7CHBListIiE6resizeEiRKi=0x0880ef30 _ZN7CHBListIiEixEi=0x0880f090 _ZTV28CBluetoothPrioManagementImpl=0x0964f674 _ZN28CBluetoothPrioManagementImplC1EPv=0x0880ef9c _ZN28CBluetoothPrioManagementImplD1Ev=0x0880edf4 _ZN28CBluetoothPrioManagementImplD0Ev=0x0880ed60 _ZThn160_N28CBluetoothPrioManagementImpl12processEventERK8CSGEvent=0x0880e0e0 _ZThn160_N28CBluetoothPrioManagementImplD1Ev=0x0880ede4 _ZThn160_N28CBluetoothPrioManagementImplD0Ev=0x0880ed50 _ZN17CInterfaceVersionC1Ett=0x08084d62 */
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+#include "CHBTraceCommand.h"
 
 enum { TRACE_DEBUG = 0x40 };
 enum {
@@ -15,13 +16,6 @@ enum { SIM_REMOVED = 0, SIM_INSERTED = 1 };
 enum { SERVICE_TELEPHONY_HANDSET = 0x10 };
 enum { UPD_ID_TEL_POWER = 0xc0000000 };
 
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-};
-
 extern const CHBTraceInfo traceCtor __asm__("d_09cfc1a4");
 extern const CHBTraceInfo traceCallback __asm__("d_09cfc198");
 extern const CHBTraceInfo traceRequestSimCardStatusChanged __asm__("d_09cfc18c");
@@ -31,7 +25,7 @@ extern const CHBTraceInfo traceValidateSimState __asm__("d_09cfc168");
 extern const CHBTraceInfo traceConnectionChange __asm__("d_09cfc15c");
 extern const CHBTraceInfo traceConnectionEvaluated __asm__("d_09cfc150");
 extern const CHBTraceInfo traceConnectionChangeFinished __asm__("d_09cfc144");
-extern const CHBTraceInfo traceSetActiveTelDeviceAddr __asm__("d_09cfc138");
+
 extern const CHBTraceInfo traceUpdateTelephoneConnection __asm__("d_09cfc12c");
 extern const CHBTraceInfo traceProcessEventTimer __asm__("d_09cfc120");
 extern const CHBTraceInfo traceSetTelPower __asm__("d_09cfc114");
@@ -405,7 +399,7 @@ CBluetoothPrioManagementImpl::~CBluetoothPrioManagementImpl()
 }
 
 template void hbListCopy<int>(int *dst, const int *src, int n);
-template void CHBList<int>::reserve(int n);
+
 template void CHBList<int>::resize(int n, const int &fill);
 
 CBluetoothPrioManagementImpl::CBluetoothPrioManagementImpl(void *context)
@@ -420,8 +414,6 @@ CBluetoothPrioManagementImpl::CBluetoothPrioManagementImpl(void *context)
     trace.info(msgCtorSetAvailableSim);
     setAvailableSim(mSimState);
 }
-
-template int &CHBList<int>::operator[](int i);
 
 int CBluetoothPrioManagementImpl::evaluateTelDevice()
 {
@@ -475,115 +467,7 @@ void CBluetoothPrioManagementImpl::requestSimCardStatusChanged(const int &telDev
     }
 }
 
-typedef int (*CommandHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-void argInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b720");
-void argFini(const CHBTraceArg *arg) __asm__("FUN_0807b794");
-
-extern const char nameCBluetoothPrioManagementImpl[] __asm__("s_0965064c");
-extern const char nameCallback[] __asm__("s_096506ac");
-extern const char nameRequestSimCardStatusChanged[] __asm__("s_096506f8");
-extern const char nameEvaluateTelDevice[] __asm__("s_09650754");
-extern const char nameInvalidateSimState[] __asm__("s_096507a8");
-extern const char nameValidateSimState[] __asm__("s_096507fc");
-extern const char nameConnectionChange[] __asm__("s_09650850");
-extern const char nameConnectionEvaluated[] __asm__("s_096508a4");
-extern const char nameConnectionChangeFinished[] __asm__("s_096508f8");
-extern const char nameSetActiveTelDeviceAddr[] __asm__("s_09650954");
-extern const char nameUpdateTelephoneConnection[] __asm__("s_096509ac");
-extern const char nameProcessEventTimer[] __asm__("s_09650a08");
-extern const char nameSetTelPower[] __asm__("s_09650a5c");
-extern const char nameEnableSimStateReporting[] __asm__("s_09650aa8");
-extern const char nameRequestTelPower[] __asm__("s_09650b00");
-extern const char cmdNameRequestSimCardStatusChanged[] __asm__("s_09650b50");
-extern const char cmdHelpRequestSimCardStatusChanged[] __asm__("s_09650b90");
-extern const char argNameTelDevice[] __asm__("s_09650bd8");
-extern const char argNameSimState[] __asm__("s_09650be4");
-void staticInit(int initialize, int priority) __asm__("FUN_0880f334");
-
-void staticInit(int initialize, int priority)
+int CBluetoothPrioManagementImpl::getSimState()
 {
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceCtor, nameCBluetoothPrioManagementImpl);
-    if (int c = g)
-        traceInfoInit(&traceCallback, nameCallback);
-    if (int c = g)
-        traceInfoInit(&traceRequestSimCardStatusChanged, nameRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoInit(&traceEvaluateTelDevice, nameEvaluateTelDevice);
-    if (int c = g)
-        traceInfoInit(&traceInvalidateSimState, nameInvalidateSimState);
-    if (int c = g)
-        traceInfoInit(&traceValidateSimState, nameValidateSimState);
-    if (int c = g)
-        traceInfoInit(&traceConnectionChange, nameConnectionChange);
-    if (int c = g)
-        traceInfoInit(&traceConnectionEvaluated, nameConnectionEvaluated);
-    if (int c = g)
-        traceInfoInit(&traceConnectionChangeFinished, nameConnectionChangeFinished);
-    if (int c = g)
-        traceInfoInit(&traceSetActiveTelDeviceAddr, nameSetActiveTelDeviceAddr);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceUpdateTelephoneConnection, nameUpdateTelephoneConnection);
-    if (int c = g)
-        traceInfoInit(&traceProcessEventTimer, nameProcessEventTimer);
-    if (int c = g)
-        traceInfoInit(&traceSetTelPower, nameSetTelPower);
-    if (int c = g)
-        traceInfoInit(&traceEnableSimStateReporting, nameEnableSimStateReporting);
-    if (int c = g)
-        traceInfoInit(&traceRequestTelPower, nameRequestTelPower);
-    if (int c = g)
-        commandInit(&cmdRequestSimCardStatusChanged, (CommandHandler)cmdRequestSimCardStatusChangedHandler, cmdNameRequestSimCardStatusChanged, cmdHelpRequestSimCardStatusChanged);
-    if (int c = g)
-        argInit(&argTelDevice, &cmdRequestSimCardStatusChanged, argNameTelDevice, 2);
-    if (int c = g)
-        argInit(&argSimState, &cmdRequestSimCardStatusChanged, argNameSimState, 2);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        argFini(&argSimState);
-    if (int c = g)
-        argFini(&argTelDevice);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoFini(&traceRequestTelPower);
-    if (int c = g)
-        traceInfoFini(&traceEnableSimStateReporting);
-    if (int c = g)
-        traceInfoFini(&traceSetTelPower);
-    if (int c = g)
-        traceInfoFini(&traceProcessEventTimer);
-    if (int c = g)
-        traceInfoFini(&traceUpdateTelephoneConnection);
-    if (int c = g)
-        traceInfoFini(&traceSetActiveTelDeviceAddr);
-    if (int c = g)
-        traceInfoFini(&traceConnectionChangeFinished);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceConnectionEvaluated);
-    if (int c = g)
-        traceInfoFini(&traceConnectionChange);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceValidateSimState);
-    if (int c = g)
-        traceInfoFini(&traceInvalidateSimState);
-    if (int c = g)
-        traceInfoFini(&traceEvaluateTelDevice);
-    if (int c = g)
-        traceInfoFini(&traceRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoFini(&traceCallback);
-    if (int c = g)
-        traceInfoFini(&traceCtor);
+    return mActiveTelDevice;
 }

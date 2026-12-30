@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
-int SPMAddEmptyResult(struct GCFStruct *msg, unsigned status) __asm__("FUN_0807d830");
-
 int SPMAddEmptyResult(struct GCFStruct *msg, unsigned status)
 {
     struct GCFFV *fv = 0;

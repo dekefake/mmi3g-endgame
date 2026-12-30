@@ -1,0 +1,22 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gcfgdm.h"
+
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
+
+int GcfGdmData_SetCalls(struct GdmData *d, struct GdmHandler *calls)
+{
+    int ret = 0;
+
+    if (d == 0 || calls == 0) {
+        ret = 1;
+    } else {
+        StarRec_PAL_MutexWait(d->mutex);
+        d->calls = calls;
+        while (StarRec_PAL_strncmp("REGF", calls->name, 4) != 0) {
+            calls->id = GcfGdm_Hash(calls->name);
+            calls++;
+        }
+        StarRec_PAL_MutexSignal(d->mutex);
+    }
+    return ret;
+}

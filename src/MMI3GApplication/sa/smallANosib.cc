@@ -1,8 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    int m_0;
-};
+
+#include "CHBString.h"
 
 void ctor0905f6dc(char *) __asm__("FUN_0905e100");
 int assign0905f6dc(char *, const char *) __asm__("FUN_0905e11a");

@@ -10,7 +10,7 @@ int SAIPConfData_GetWindowing(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "Windowing", 0, 1, 1000, 10,
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "Windowing", 0, 1, 1000, 10,
                                              value) != 0)
             ret = 6;
     }

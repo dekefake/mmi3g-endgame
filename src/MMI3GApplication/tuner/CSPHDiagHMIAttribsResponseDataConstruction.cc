@@ -1,13 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CSPHDiagHMIAttribsResponseDataC1Ev=0x09176930 _ZTV22CSPHDiagHMIMethodsStub=0x099d5d70 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN22CSPHDiagHMIMethodsStubC2Ev=0x09176a7c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-};
+#include "CHBStubBase.h"
 
 class CSPHDiagHMIAttribsResponseData {
 public:

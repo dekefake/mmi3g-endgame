@@ -50,47 +50,49 @@ int xacFirstLayerVector(SXacVectorReader *reader, const char *data, int size, un
         return -1;
     xacLock(g_firstVectorLock);
     mark = xacCheckMark();
+    int isFailed = 0;
     if (mark < 0) {
         xacTrace(s_firstVectorLocked, vector, direction, data, size);
-        goto failed;
-    }
-    xacGetGroupRange(vector >> 16, &group, &count);
-    if (group < 0)
-        goto failed;
-    if (count <= 0)
-        goto failed;
-    xacGetGroupBlock(group, 1, 0, &block);
-    reader->m_mark = mark;
-    reader->m_direction = direction;
-    reader->m_data = data;
-    reader->m_size = size;
-    reader->m_vector = vector;
-    reader->m_32 = -1;
-    reader->m_36 = -1;
-    reader->m_first = block;
-    if (count == 1) {
-        reader->m_position = 0;
-        *first = vector;
-        *firstDirection = direction;
-        xacUnlock(g_firstVectorLock, 649);
-        return 0;
-    }
-    position = 0;
-    while (size > 0) {
-        if ((unsigned char)(((unsigned char)*data & 0xc0) >> 6))
-            break;
-        if (size <= 4)
-            goto failed;
-        position += ((unsigned char)*data & 63) + 1;
-        if (!direction)
+    } else {
+        xacGetGroupRange(vector >> 16, &group, &count);
+        if (group >= 0 && count > 0) {
+            xacGetGroupBlock(group, 1, 0, &block);
+            reader->m_mark = mark;
+            reader->m_direction = direction;
             reader->m_data = data;
-        data += 5;
-        size -= 5;
+            reader->m_size = size;
+            reader->m_vector = vector;
+            reader->m_32 = -1;
+            reader->m_36 = -1;
+            reader->m_first = block;
+            if (count == 1) {
+                reader->m_position = 0;
+                *first = vector;
+                *firstDirection = direction;
+                xacUnlock(g_firstVectorLock, 649);
+                return 0;
+            }
+            position = 0;
+            while (size > 0) {
+                if ((unsigned char)(((unsigned char)*data & 0xc0) >> 6))
+                    break;
+                if (size <= 4) {
+                    isFailed = 1;
+                    break;
+                }
+                position += ((unsigned char)*data & 63) + 1;
+                if (!direction)
+                    reader->m_data = data;
+                data += 5;
+                size -= 5;
+            }
+            if (!isFailed) {
+                reader->m_position = position;
+                xacUnlock(g_firstVectorLock, 643);
+                return xacNextLayerVector(reader, first, firstDirection);
+            }
+        }
     }
-    reader->m_position = position;
-    xacUnlock(g_firstVectorLock, 643);
-    return xacNextLayerVector(reader, first, firstDirection);
-failed:
     xacUnlock(g_firstVectorLock, 654);
     return -1;
 }

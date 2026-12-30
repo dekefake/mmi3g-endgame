@@ -32,7 +32,7 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
 {
     int ret = 0;
     struct Saip *saip = 0;
-    dynstring_t *errors = 0;
+    struct DynString *errors = 0;
     int instId = 0;
     struct SaipModule *module = svc;
 
@@ -67,7 +67,7 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_Debug",
             "debug_mode:[SAIP_NO_DEBUG,SAIP_DEVICE_DEBUG,SAIP_CC_SRC_DEBUG,SAIP_SSE_DEBUG,                 "
             "SAIP_SSE_INTERNAL_DEBUG,SAIP_SSE_INTERNAL_DEBUG_OFF,SAIP_AMX_DEBUG,SAIP_DEVICE_IN_DEBUG,SAIP_CC_DEBUG], "
-            "debug_options:LIST(1) OF INT, debug_data:[true,false]", errors->str,
+            "debug_options:LIST(1) OF INT, debug_data:[true,false]", errors->text,
                                                   SAIP_StartDebugCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_StartDebug) failed.");
             ret = 1;
@@ -79,12 +79,12 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
             ret = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_SetEvent",
             "mode:[SAIP_MODE_SET,SAIP_MODE_RESET], event_trigger:[SAIP_PRE_MODE_SWITCH,SAIP_CYCLE_TIME],               "
-            "  event_cycle_time:INT, event_params:LIST(1) OF STRING, evnt_dest_addr:STRING", errors->str,
+            "  event_cycle_time:INT, event_params:LIST(1) OF STRING, evnt_dest_addr:STRING", errors->text,
                                                   SAIP_SetEventCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_SetEvent) failed.");
             ret = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_SetSSEParam",
-            "sse_param_id:STRING, sse_param:STRING", errors->str,
+            "sse_param_id:STRING, sse_param:STRING", errors->text,
                                                   SAIP_SetSSEParamCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_SetSSEParam) failed.");
             ret = 1;
@@ -92,11 +92,11 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
             SAIP_SendError(saip, "SAIP_Init(): dynstring_append() failed.");
             ret = 1;
         } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_GetSSEParam",
-            "sse_param_id:STRING", errors->str,
+            "sse_param_id:STRING", errors->text,
                                                   SAIP_GetSSEParamCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_GetSSEParam) failed.");
             ret = 1;
-        } else if (CDispatcher_AddCtrlMsgListener(cdispatcher, module->name, 12, SAIP_PreSetModeCB, saip) != 0) {
+        } else if (CDispatcher_AddCtrlMsgListener(cdispatcher, module->name, 12, PreSetModeCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_StopDebug) failed.");
             ret = 1;
         }

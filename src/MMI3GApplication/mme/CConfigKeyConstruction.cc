@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN10CConfigKeyC1Ev=0x083eb4b8 _ZN18CConfigSectionDataC1Ev=0x083eb500 _ZN14CConfigSectionC1Ev=0x083eb578 _ZTV11CConfigFile=0x095003fc _ZN15CConfigFileDataC1Ev=0x083eb5c0 _ZN11CConfigFileC1EPKc=0x083eb6c4 */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN10CConfigKeyC1Ev=0x083eb4b8 _ZN18CConfigSectionDataC1Ev=0x083eb500 _ZN14CConfigSectionC1Ev=0x083eb578 _ZTV11CConfigFile=0x095003fc _ZN15CConfigFileDataC1Ev=0x083eb5c0 _ZN11CConfigFileC1EPKc=0x083eb6c4 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -22,19 +23,12 @@ public:
     CConfigFileData m_16;
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
-
 class CConfigKey {
 public:
     CConfigKey();
 
     CHBString m_0;
-    CNavStringList m_4;
+    CHBStringList m_4;
 };
 
 class CConfigSectionData {

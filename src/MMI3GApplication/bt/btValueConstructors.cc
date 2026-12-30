@@ -1,0 +1,48 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN9SBtRecordC1Ev=0x084a2dbc _ZN11SBtRecord_5C1Ev=0x084ceeb0 _ZN12SBtPairEntryC1ERKiS1_=0x08989090 _ZN14SBtPairEntry_2C1ERKiS1_=0x08f89ed8 */
+
+struct SBtRecord {
+    SBtRecord();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SBtRecord_5 {
+    SBtRecord_5();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SBtPairEntry {
+    SBtPairEntry(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+struct SBtPairEntry_2 {
+    SBtPairEntry_2(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+SBtRecord::SBtRecord() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SBtRecord_5::SBtRecord_5() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SBtPairEntry::SBtPairEntry(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SBtPairEntry_2::SBtPairEntry_2(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}

@@ -2,8 +2,6 @@
 #include "enroll.h"
 
 int playerIsTep(const char *name) __asm__("FUN_080654d0");
-int DSR_GetState(void *handle, unsigned short *state) __asm__("FUN_080aee18");
-int DsrF_AbortEnroll(void *handle) __asm__("FUN_080af980");
 int SSDsr_AbortRecog(void *dsr) __asm__("FUN_080e963c");
 int DSR_AbortEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_0806aa50");
 
@@ -11,8 +9,8 @@ static inline const char *AbortEnroll(struct SSDsrEnroll *enroll)
 {
     struct { unsigned short state; } s;
 
-    if (DSR_GetState(SSDsr_GetF12(enroll->dsr), &s.state) != 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+    if (DsrF_GetStarRecStatus(SSDsr_GetHandle(enroll->dsr), &s.state) != 0) {
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_AbortEnroll: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
@@ -20,14 +18,14 @@ static inline const char *AbortEnroll(struct SSDsrEnroll *enroll)
         if (SSDsr_AbortRecog(enroll->dsr) != 0)
             return "DSR_ERROR";
     }
-    if (DSR_GetState(SSDsr_GetF12(enroll->dsr), &s.state) != 0) {
-        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+    if (DsrF_GetStarRecStatus(SSDsr_GetHandle(enroll->dsr), &s.state) != 0) {
+        if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
             CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_AbortEnroll: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
     if (s.state == 14 || s.state == 11 || s.state == 13 || s.state == 15) {
-        if (DsrF_AbortEnroll(SSDsr_GetF12(enroll->dsr)) != 0) {
-            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1)
+        if (DsrF_AbortEnroll(SSDsr_GetHandle(enroll->dsr)) != 0) {
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DsrF_GetErrorText(SSDsr_GetHandle(enroll->dsr))) != 1)
                 CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_AbortEnroll: SSDsr_SetErrorMsg() failed");
             return "DSR_ERROR";
         }
@@ -61,7 +59,7 @@ int DSR_AbortEnroll(void *data, struct GCFStruct *msg)
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_AbortEnroll: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_AbortEnroll: Invalid message type");
         return 1;
     }

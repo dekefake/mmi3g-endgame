@@ -10,6 +10,7 @@ class CHBOutputStream;
 
 class CNavValue81d2a6c {
 public:
+    bool operator==(const CNavValue81d2a6c &other) const __asm__("FUN_081d2ada");
     CNavValue81d2a6c();
     CNavValue81d2a6c &operator=(const CNavValue81d2a6c &other) __asm__("FUN_081d2a8a");
 

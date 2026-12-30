@@ -65,7 +65,7 @@ int parseBlock(SMostBlock *block, const char *text)
     if (text[0] != '0' && text[1] != 'x') {
         result = 0;
     } else {
-        for (unsigned short i = 2; __builtin_expect(text[i] && i <= 127, 1); i++) {
+        for (unsigned short i = 2; ((text[i] && i <= 127) != 0); i++) {
             unsigned char digit = text[i];
             if (digit >= 'A' && digit <= 'F')
                 digit -= 'A' - 10;

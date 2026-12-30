@@ -112,9 +112,7 @@ int CDSIServiceAdapter::sendStream(CDSIStream *stream)
                     function = packet->function();
                     int duration = elapsedTime(packet->start());
                     int length = packet->size();
-                    do {
-                        recordCall(0, function, length, duration);
-                    } while (0);
+                    recordCall(0, function, length, duration);
                 }
                 if (!m_channel->send(packet)) {
                     if (packet)
@@ -129,27 +127,21 @@ int CDSIServiceAdapter::sendStream(CDSIStream *stream)
         stream->m_part = 1;
         stream->m_parts = 1;
         if (trace.isEnabled(64)) {
-            do {
-                trace.debug(s_sendingPart, stream->type(), stream->instance(),
-                            stream->proxy(), stream->function(), stream->part(), stream->parts(),
-                            stream->time(), m_channel->number());
-            } while (0);
+            trace.debug(s_sendingPart, stream->type(), stream->instance(),
+                        stream->proxy(), stream->function(), stream->part(), stream->parts(),
+                        stream->time(), m_channel->number());
         }
     } else {
         if (trace.isEnabled(64)) {
-            do {
-                trace.debug(s_sending, stream->type(), stream->instance(),
-                            stream->proxy(), stream->function(), m_channel->number());
-            } while (0);
+            trace.debug(s_sending, stream->type(), stream->instance(),
+                        stream->proxy(), stream->function(), m_channel->number());
         }
     }
     if (m_isMeasuring) {
         function = stream->function();
         int duration = elapsedTime(stream->start());
         int length = stream->size();
-        do {
-            recordCall(0, function, length, duration);
-        } while (0);
+        recordCall(0, function, length, duration);
     }
     return m_channel->send(stream);
 }

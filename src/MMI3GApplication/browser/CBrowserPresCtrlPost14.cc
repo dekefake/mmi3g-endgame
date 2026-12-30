@@ -146,7 +146,7 @@ extern const char text96529a0[] __asm__("s_096529a0");
 extern const char text9653b34[] __asm__("s_09653b34");
 extern const char text9653af8[] __asm__("s_09653af8");
 int getValue(void *p) __asm__("FUN_0881f348");
-void call1e4e0(void *o, int a, int b) __asm__("FUN_0881e4e0");
+void call1e4e0(void *o, int a) __asm__("FUN_0881e4e0");
 void call94afc(void *o, int a, int b) __asm__("FUN_08094afc");
 
 class CBrowserPresCtrlB {
@@ -188,11 +188,10 @@ void CBrowserPresCtrlB::f08815e34(int unused, const int &b, const CHBString &a)
 void CBrowserPresCtrlB::f088147d0()
 {
     CHBTrace trace(&traceInfo9cfc494);
-    register int one __asm__("r6") = 1;
     if (m_3a8 == 0)
-        call1e4e0(m_1c8, 8, one);
+        call1e4e0(m_1c8, 8);
     else
-        call94afc(m_4e8, m_4f8, one);
+        call94afc(m_4e8, m_4f8, 1);
 }
 
 extern const CHBTraceInfo traceInfo9cfc5f0 __asm__("d_09cfc5f0");

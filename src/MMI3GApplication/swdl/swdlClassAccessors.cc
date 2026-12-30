@@ -1,0 +1,704 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CByteList {
+public:
+    int get16() const __asm__("FUN_08085604");
+
+private:
+    int m_pad0[4];
+    int m_16;
+};
+
+class SSwdlData {
+public:
+    int value() const __asm__("FUN_08556800");
+    int value_2() const __asm__("FUN_08556814");
+    int value_3() const __asm__("FUN_08556838");
+    int value_4() const __asm__("FUN_08556848");
+};
+
+class CSPSwdlConfigNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08608c16");
+
+private:
+    int m_0;
+};
+
+class CASWDLFileCopyThread {
+public:
+    int get4() const __asm__("FUN_0863cb40");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CASWDLDeviceInfoSummary {
+public:
+    int get4() const __asm__("FUN_08651870");
+    int get4_2() const __asm__("FUN_08651880");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class E086563e4 {
+public:
+    int get4() const __asm__("FUN_086562f0");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class S0865c06c {
+public:
+    void noop() __asm__("FUN_0865c084");
+};
+
+class SSwdlSortedCmp20 {
+public:
+    void noop() __asm__("FUN_0865dc96");
+};
+
+class E08688afc {
+public:
+    void set0(int value) __asm__("FUN_086878f4");
+
+private:
+    int m_0;
+};
+
+class E0868ed50 {
+public:
+    void set0(int value) __asm__("FUN_0868d958");
+    void set0_2(int value) __asm__("FUN_0868d968");
+
+private:
+    int m_0;
+};
+
+class E0868ea28 {
+public:
+    int get4() const __asm__("FUN_0868da30");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CASWDLLogUnusualEventWriterObject2Data {
+public:
+    int get4() const __asm__("FUN_0868da54");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class E08690864 {
+public:
+    void set0(int value) __asm__("FUN_0868f45c");
+    void set0_2(int value) __asm__("FUN_0868f46c");
+
+private:
+    int m_0;
+};
+
+class E0869053c {
+public:
+    int get4() const __asm__("FUN_0868f534");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CASWDLLogUnusualEventWriterObject4Data {
+public:
+    int get4() const __asm__("FUN_0868f558");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class SSwdlRecord {
+public:
+    int get0() const __asm__("FUN_08692748");
+
+private:
+    int m_0;
+};
+
+class E08694c00 {
+public:
+    void set0(int value) __asm__("FUN_08692848");
+    void set0_2(int value) __asm__("FUN_08692884");
+
+private:
+    int m_0;
+};
+
+class E086945c8 {
+public:
+    void set0(int value) __asm__("FUN_086928d8");
+
+private:
+    int m_0;
+};
+
+class E08694430 {
+public:
+    int get4() const __asm__("FUN_08692ab4");
+    int get4_2() const __asm__("FUN_08692b28");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class E086979e4 {
+public:
+    void set0(int value) __asm__("FUN_08695620");
+    void set0_2(int value) __asm__("FUN_0869565c");
+
+private:
+    int m_0;
+};
+
+class E086973ac {
+public:
+    void set0(int value) __asm__("FUN_086956b0");
+
+private:
+    int m_0;
+};
+
+class E08697214 {
+public:
+    int get4() const __asm__("FUN_0869588c");
+    int get4_2() const __asm__("FUN_08695900");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class R08698ae4 {
+public:
+    int get4() const __asm__("FUN_08698360");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CCOMReceiverStarter {
+public:
+    void set0(int value) __asm__("FUN_086bda6c");
+
+private:
+    int m_0;
+};
+
+class CSPSwdlClientNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_086bff42");
+
+private:
+    int m_0;
+};
+
+class CSPSwdlDevCtrlNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_086c3c22");
+
+private:
+    int m_0;
+};
+
+class SSwdlData_10 {
+public:
+    void *addr4() __asm__("FUN_086c5b5c");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CSwdlDownloadMonitorObjectData {
+public:
+    int get4() const __asm__("FUN_086c8884");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class SSwdlPairEntry {
+public:
+    void noop() __asm__("FUN_086cc628");
+};
+
+class CCOMData {
+public:
+    CCOMData *self() __asm__("FUN_086d87b4");
+};
+
+class E086e02f0 {
+public:
+    int get4() const __asm__("FUN_086df6f4");
+    int get4_2() const __asm__("FUN_086df704");
+    void set0(int value) __asm__("FUN_086df714");
+
+private:
+    int m_0;
+    int m_4;
+};
+
+class SSwdlData_13 {
+public:
+    void noop() __asm__("FUN_086e1b9c");
+
+private:
+    int m_0;
+};
+
+class CSwdlSection {
+public:
+    void set0(int value) __asm__("FUN_086e1c40");
+
+private:
+    int m_0;
+};
+
+class CSWDataBuffer {
+public:
+    void *addr4() __asm__("FUN_086e4128");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CSwdlFlashDevice {
+public:
+    void reset0() __asm__("FUN_086edb54");
+
+private:
+    int m_0;
+};
+
+class CSwdlProcesses {
+public:
+    void noop() __asm__("FUN_086ee4f0");
+    void noop_2() __asm__("FUN_086ee4fe");
+};
+
+class SSwdlSortedCmp29 {
+public:
+    void noop() __asm__("FUN_086ef258");
+};
+
+class CSPHStartupNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_0871e44a");
+
+private:
+    int m_0;
+};
+
+class CSPHSwdlDeviceInfoNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_087219e6");
+
+private:
+    int m_0;
+};
+
+class CSPHSwdlLoggingNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08724522");
+
+private:
+    int m_0;
+};
+
+class CSwdlConnectionInfo {
+public:
+    void noop() __asm__("FUN_08725420");
+};
+
+class CSPHSwdlProgressNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_087271b6");
+
+private:
+    int m_0;
+};
+
+class CSPHOnOffNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08768f12");
+
+private:
+    int m_0;
+};
+
+class CSGOnOffNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_0876c182");
+
+private:
+    int m_0;
+};
+
+class CSGRouteTreeExtensionNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08dd310e");
+
+private:
+    int m_0;
+};
+
+class CHBSWDLMMI3GFileData {
+public:
+    void set44(int value) __asm__("FUN_08f9cfec");
+    void set48(int value) __asm__("FUN_08f9cffc");
+    void set32(int value) __asm__("FUN_08f9d00c");
+    void set36(int value) __asm__("FUN_08f9d01c");
+
+private:
+    int m_pad0[8];
+    int m_32;
+    int m_36;
+    int m_pad1;
+    int m_44;
+    int m_48;
+};
+
+class R08fa516c {
+public:
+    void noop() __asm__("FUN_08fa67a0");
+};
+
+class CSGBTTelephonyNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08fb7bf6");
+
+private:
+    int m_0;
+};
+int CByteList::get16() const
+{
+    return m_16;
+}
+
+int SSwdlData::value() const
+{
+    return 65536;
+}
+
+int SSwdlData::value_2() const
+{
+    return 10;
+}
+
+int SSwdlData::value_3() const
+{
+    return 48;
+}
+
+int SSwdlData::value_4() const
+{
+    return 49;
+}
+
+void CSPSwdlConfigNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+int CASWDLFileCopyThread::get4() const
+{
+    return m_4;
+}
+
+int CASWDLDeviceInfoSummary::get4() const
+{
+    return m_4;
+}
+
+int CASWDLDeviceInfoSummary::get4_2() const
+{
+    return m_4;
+}
+
+int E086563e4::get4() const
+{
+    return m_4;
+}
+
+void S0865c06c::noop()
+{
+}
+
+void SSwdlSortedCmp20::noop()
+{
+}
+
+void E08688afc::set0(int value)
+{
+    m_0 = value;
+}
+
+void E0868ed50::set0(int value)
+{
+    m_0 = value;
+}
+
+void E0868ed50::set0_2(int value)
+{
+    m_0 = value;
+}
+
+int E0868ea28::get4() const
+{
+    return m_4;
+}
+
+int CASWDLLogUnusualEventWriterObject2Data::get4() const
+{
+    return m_4;
+}
+
+void E08690864::set0(int value)
+{
+    m_0 = value;
+}
+
+void E08690864::set0_2(int value)
+{
+    m_0 = value;
+}
+
+int E0869053c::get4() const
+{
+    return m_4;
+}
+
+int CASWDLLogUnusualEventWriterObject4Data::get4() const
+{
+    return m_4;
+}
+
+int SSwdlRecord::get0() const
+{
+    return m_0;
+}
+
+void E08694c00::set0(int value)
+{
+    m_0 = value;
+}
+
+void E08694c00::set0_2(int value)
+{
+    m_0 = value;
+}
+
+void E086945c8::set0(int value)
+{
+    m_0 = value;
+}
+
+int E08694430::get4() const
+{
+    return m_4;
+}
+
+int E08694430::get4_2() const
+{
+    return m_4;
+}
+
+void E086979e4::set0(int value)
+{
+    m_0 = value;
+}
+
+void E086979e4::set0_2(int value)
+{
+    m_0 = value;
+}
+
+void E086973ac::set0(int value)
+{
+    m_0 = value;
+}
+
+int E08697214::get4() const
+{
+    return m_4;
+}
+
+int E08697214::get4_2() const
+{
+    return m_4;
+}
+
+int R08698ae4::get4() const
+{
+    return m_4;
+}
+
+void CCOMReceiverStarter::set0(int value)
+{
+    m_0 = value;
+}
+
+void CSPSwdlClientNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSPSwdlDevCtrlNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void *SSwdlData_10::addr4()
+{
+    return &m_4;
+}
+
+int CSwdlDownloadMonitorObjectData::get4() const
+{
+    return m_4;
+}
+
+void SSwdlPairEntry::noop()
+{
+}
+
+CCOMData *CCOMData::self()
+{
+    return this;
+}
+
+int E086e02f0::get4() const
+{
+    return m_4;
+}
+
+int E086e02f0::get4_2() const
+{
+    return m_4;
+}
+
+void E086e02f0::set0(int value)
+{
+    m_0 = value;
+}
+
+void SSwdlData_13::noop()
+{
+}
+
+void CSwdlSection::set0(int value)
+{
+    m_0 = value;
+}
+
+void *CSWDataBuffer::addr4()
+{
+    return &m_4;
+}
+
+void CSwdlFlashDevice::reset0()
+{
+    m_0 = 0;
+}
+
+void CSwdlProcesses::noop()
+{
+}
+
+void CSwdlProcesses::noop_2()
+{
+}
+
+void SSwdlSortedCmp29::noop()
+{
+}
+
+void CSPHStartupNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSPHSwdlDeviceInfoNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSPHSwdlLoggingNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSwdlConnectionInfo::noop()
+{
+}
+
+void CSPHSwdlProgressNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSPHOnOffNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGOnOffNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGRouteTreeExtensionNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CHBSWDLMMI3GFileData::set44(int value)
+{
+    m_44 = value;
+}
+
+void CHBSWDLMMI3GFileData::set48(int value)
+{
+    m_48 = value;
+}
+
+void CHBSWDLMMI3GFileData::set32(int value)
+{
+    m_32 = value;
+}
+
+void CHBSWDLMMI3GFileData::set36(int value)
+{
+    m_36 = value;
+}
+
+void R08fa516c::noop()
+{
+}
+
+void CSGBTTelephonyNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}

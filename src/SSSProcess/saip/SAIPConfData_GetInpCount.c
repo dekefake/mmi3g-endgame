@@ -10,7 +10,7 @@ int SAIPConfData_GetInpCount(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "InpCount", 0, 0, 100, 1, value) != 0)
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "InpCount", 0, 0, 100, 1, value) != 0)
             ret = 6;
     }
     return ret;

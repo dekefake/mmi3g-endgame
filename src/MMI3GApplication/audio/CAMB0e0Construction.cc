@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV7CAMB0e0=0x099d96f8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN9LowerInfoC1Ev=0x091a9f28 _ZN11Attribute12C1Ev=0x091a9f76 _ZN10TrebleInfoC1Ev=0x091a9fce _ZN8BassInfoC1Ev=0x091aa012 _ZN11Attribute36C1Ev=0x091aa056 _ZN9FaderInfoC1Ev=0x091aa09a _ZN11Attribute52C1Ev=0x091aa0de _ZN11Attribute60C1Ev=0x091aa122 _ZN11Attribute68C1Ev=0x091aa166 _ZN10VolumeInfoC1Ev=0x091aa1aa _ZN11Attribute84C1Ev=0x091aa1ee _ZN11Attribute92C1Ev=0x091aa22c _ZN9RangeInfoC1Ev=0x091aa270 _ZN16SoundSetListInfoC1Ev=0x091aa2ca _ZN11CAMB0e0DataC1Ev=0x091aa344 _ZN7CAMB0e0C2Ev=0x091aaad0 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class Attribute12 {
 public:
@@ -57,14 +59,6 @@ public:
     BassInfo();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class LowerInfo {

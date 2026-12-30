@@ -14,26 +14,7 @@
 
 extern int tag_once;
 
-struct Rule {
-    int f0;
-    int count;
-    unsigned int symbols[1];
-};
-
-struct ParseNode {
-    unsigned int *pos;
-    struct Rule *rule;
-    int symbol;
-    int f12;
-    int f16;
-    int f20;
-    struct ParseNode *left;
-    struct ParseNode *right;
-};
-
-struct Tag *Tag_Find(struct Tag *tag, unsigned int code) __asm__("FUN_08110880");
 struct Tag *Tag_JoinLists(struct Chart *chart, struct Tag *list, struct Tag *other) __asm__("FUN_08110dcc");
-struct Tag *Tag_Build(struct Chart *chart, struct ParseNode *node) __asm__("FUN_08111018");
 
 static inline struct Tag *Tag_BuildPath(struct Chart *chart, unsigned int **pos, int score)
 {
@@ -53,7 +34,7 @@ static inline struct Tag *Tag_BuildPath(struct Chart *chart, unsigned int **pos,
     return head;
 }
 
-static inline struct Tag *Tag_ApplyRule(struct Chart *chart, struct Tag *list, struct ParseNode *node)
+static inline struct Tag *Tag_ApplyRule(struct Chart *chart, struct Tag *list, struct ChartEntry *node)
 {
     int mark = list->f20;
     unsigned int *pos;
@@ -66,10 +47,10 @@ static inline struct Tag *Tag_ApplyRule(struct Chart *chart, struct Tag *list, s
         return 0;
     TAG_TRY(chart, score = Tag_Copy(chart, Tag_Find(list, 0)));
     Tag_RemoveEmpty(chart, &list);
-    if (node->pos == 0)
+    if (node->symbol == 0)
         pos = &node->rule->symbols[node->rule->count - 1];
     else
-        pos = node->pos - 1;
+        pos = node->symbol - 1;
     last = pos;
     while (pos > node->rule->symbols && CODE_IS_ACTION(*pos))
         pos--;
@@ -119,9 +100,9 @@ static inline const unsigned int *Grammar_GetActions(struct GrammarInfo *info, i
     return actions;
 }
 
-static inline struct Tag *Tag_ApplyActions(struct Chart *chart, struct Tag *list, struct ParseNode *node)
+static inline struct Tag *Tag_ApplyActions(struct Chart *chart, struct Tag *list, struct ChartEntry *node)
 {
-    const unsigned int *pos = Grammar_GetActions(chart->info, node->symbol);
+    const unsigned int *pos = Grammar_GetActions(chart->info, node->key);
     struct Tag *result;
     const unsigned int *end;
     int f8;
@@ -132,7 +113,7 @@ static inline struct Tag *Tag_ApplyActions(struct Chart *chart, struct Tag *list
     struct Tag *tag;
 
     if (pos == 0) {
-        if (node->symbol < chart->info->f20[4]) {
+        if (node->key < chart->info->f36) {
             TAG_TRY(chart, result = Tag_Copy(chart, Tag_Find(list, 0)));
             Tag_FreeList(chart, list);
         } else
@@ -220,7 +201,7 @@ static inline struct Tag *Tag_ApplyActions(struct Chart *chart, struct Tag *list
     return result;
 }
 
-struct Tag *Tag_Build(struct Chart *chart, struct ParseNode *node)
+struct Tag *Tag_Build(struct Chart *chart, struct ChartEntry *node)
 {
     struct Tag *left = 0;
     struct Tag *right = 0;
@@ -234,24 +215,24 @@ struct Tag *Tag_Build(struct Chart *chart, struct ParseNode *node)
     int score;
     int i;
 
-    if (node->left == 0 && node->right == 0 && node->pos == 0) {
-        if (node->symbol == chart->info->emptySymbol)
+    if (node->left == 0 && node->right == 0 && node->symbol == 0) {
+        if (node->key == chart->info->emptySymbol)
             return 0;
-        ((int *)chart->f84)[chart->f88] = node->f20;
+        chart->weights[chart->f88] = node->weight;
         if (node->f16 > -1)
             chart->symbolIds[chart->f88++] = node->f12;
         else
-            chart->symbolIds[chart->f88++] = node->symbol;
-        TAG_TRY(chart, tag = Tag_New(chart, 0, 0, node->f20));
+            chart->symbolIds[chart->f88++] = node->key;
+        TAG_TRY(chart, tag = Tag_New(chart, 0, 0, node->weight));
         tag->u.range = (chart->f88 - 1) << 8 | chart->f88;
         tag->f20 = node->f16;
         return tag;
     }
-    if (node->pos == 0 && node->left != 0 && node->left->symbol == chart->info->emptySymbol) {
+    if (node->symbol == 0 && node->left != 0 && node->left->key == chart->info->emptySymbol) {
         TAG_TRY(chart, tag = Tag_Build(chart, node->right));
         return tag;
     }
-    if (node->pos == 0 && node->right != 0 && node->right->symbol == chart->info->emptySymbol) {
+    if (node->symbol == 0 && node->right != 0 && node->right->key == chart->info->emptySymbol) {
         TAG_TRY(chart, tag = Tag_Build(chart, node->left));
         return tag;
     }
@@ -262,11 +243,11 @@ struct Tag *Tag_Build(struct Chart *chart, struct ParseNode *node)
         TAG_TRY(chart, right = Tag_ApplyRule(chart, right, node));
     }
     TAG_TRY(chart, tag = Tag_JoinLists(chart, left, right));
-    if (node->pos == 0) {
+    if (node->symbol == 0) {
         range = Tag_GetRange(tag);
         from = range >> 8 & 0xffu;
         to = range & 0xff;
-        weight = &((int *)chart->f84)[from];
+        weight = &chart->weights[from];
         score = *weight++;
         for (i = from + 1; i < to; i++)
             score = (score * *weight++ + 500) / 1000;

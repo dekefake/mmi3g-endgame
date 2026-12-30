@@ -50,7 +50,7 @@ int sRmss_ChSendMsg(RmssSmCh *ch, char *gcf)
     RmssSmGcf *hdr = NULL;
     RmssSm *p;
     RmssSmCd *cd;
-    register RmssSm *t __asm__("r4");
+    RmssSm *t;
 
     if (ch == NULL) {
         CDM_ThrowMsg(NULL, "sRmss_ChSendMsg(): invalid parameter \"pChannel\".", rmssFile2, 517, 1, 1);

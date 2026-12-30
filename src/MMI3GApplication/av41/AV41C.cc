@@ -49,16 +49,16 @@ extern const char s95a1d30[] __asm__("s_095a1d30");
 int f08604274(char *self, int a, const char *b) __asm__("FUN_08604274");
 int f08604274(char *self, int a, const char *b)
 {
-    register int z __asm__("r0") = 0;
-    const char *s = (const char *)z;
-    K4274N *n = (K4274N *)z;
+    int rc = 0;
+    const char *s = 0;
+    K4274N *n = 0;
     CHBTrace trace(&ti08604274);
     trace.info(s95a1984);
     int bad = a == 0 || b == 0;
     if (bad)
         trace.info(s95a19b4);
     else {
-        int rc = scan4274(b, s95a1a00, &s);
+        rc = scan4274(b, s95a1a00, &s);
         if (rc)
             trace.info(s95a1a04, rc);
         else if (s) {

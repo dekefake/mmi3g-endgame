@@ -1,9 +1,19 @@
-#include "../starrec/segment.h"
+#ifndef SREC_SREC_H
+#define SREC_SREC_H
 
-struct SrecRange {
-    int first;
-    int last;
-};
+#include "../starrec/analysis.h"
+#include "../starrec/lexcols.h"
+#include "../starrec/pnet.h"
+#include "../starrec/models.h"
+#include "../starrec/rpsstate.h"
+#include "../starrec/scoreblock.h"
+#include "../starrec/scoretable.h"
+#include "../starrec/segment.h"
+#include "../starrec/starrecdata.h"
+#include "../starrec/starrecfront.h"
+
+struct LexFind;
+struct Normalization;
 
 struct SrecOutput {
     int context;
@@ -34,27 +44,6 @@ struct SrecPairsOutput {
     void (*print)(int context, int user, const struct SrecPair *pairs, int count, int level);
 };
 
-struct SrecCandidates {
-    int count;
-    short *ids;
-    int *scores;
-    int f12;
-    int nbest;
-    short *bestIds;
-    int *bestScores;
-};
-
-struct SrecVoices {
-    int first;
-    int f4[38];
-    struct SrecCandidates candidates;
-};
-
-struct SrecTransform {
-    int f0[2];
-    int size;
-};
-
 struct SrecProgress {
     int last;
     int energy;
@@ -74,16 +63,6 @@ struct SrecSignal {
     struct SrecPeak *peak;
 };
 
-struct SrecFrame {
-    int data;
-    int size;
-};
-
-struct SrecFeature {
-    void *data;
-    int size;
-};
-
 struct SrecSegment {
     int f0[2];
     int f8;
@@ -94,23 +73,34 @@ struct SrecGraph {
     int f0[20];
 };
 
-struct SrecText {
-    int f0;
+struct SrecPcmFile {
+    void *file;
+    struct DataBuf *buffer;
+    int overflow;
+    const char *name;
+};
+
+struct SrecEvent {
+    int type;
+    int begin;
+    int end;
     int count;
+    int snr;
+    int threshold;
+    struct SrecPaths *paths;
 };
 
-struct SrecMean {
-    int f0;
-    int f4;
-};
-
-struct SrecPcm {
-    int size;
+struct SrecStrings {
+    const char *language;
+    char **ruleNames;
+    char **textNames;
+    char **voiceNames;
+    int *patterns;
 };
 
 struct SrecSession {
     int running;
-    int f4;
+    int hasReference;
     int f8;
     int skip;
     int count;
@@ -125,7 +115,7 @@ struct SrecSession {
     int delay;
     short *delayed;
     short *delayBuffer;
-    struct SrecPcm *pcm;
+    struct DataBuf *pcm;
     struct SrecSamplesOutput samples;
     struct SrecValuesOutput f80;
     struct SrecValuesOutput f92;
@@ -144,101 +134,14 @@ struct SrecRecord {
 };
 
 struct SrecSink {
-    void (*write)(int context, int type, struct SrecRecord *record, int user);
-    int user;
+    void (*write)(int context, int type, struct SrecRecord *record, void *user);
+    void *user;
     int context;
 };
 
-struct SrecResult {
-    int f0[7];
-    struct SrecResult *next;
-};
-
-struct SrecUtterance {
-    int f0[4];
-    int empty;
-    int f20;
-    int nwords;
-    int f28[2];
-    int f36;
-    int f40;
-    int f44;
-    int f48[32];
-    struct SrecWordList *words;
-    int f180;
-    struct SrecUtterance *next;
-};
-
-struct SrecTraining {
-    struct SrecUtterance *utterance;
-    int **scores;
-    int f8;
-    int nwords;
-    int f16;
-    int done;
-    int count;
-    int nresults;
-    int results[1];
-};
-
-struct SrecScores {
-    int f0;
-    int *f4;
-    int *f8;
-};
-
-struct SrecParams {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-    int f28;
-    int f32;
-    int f36;
-    int f40;
-    int f44;
-    int f48;
-    int f52;
-    int f56;
-    int f60;
-    struct SrecRange f64;
-    int f72;
-    int f76;
-    int f80;
-    int nstates;
-    int f88;
-    int f92;
-    int f96;
-    int f100;
-};
-
-struct SrecDtmf {
-    int f0[2];
-    int f8;
-};
-
-struct SrecModelParams {
-    struct SrecDtmf *dtmf;
-    void *parser;
-    void *lexicon;
-    void *models;
-    int f16;
-    void *prototypes;
-    int f24;
-    int f28;
-};
-
-struct SrecPhase {
-    int f0[2];
-    int f8;
-};
-
 struct Srec {
-    struct SrecParams *params;
-    struct SrecModelParams *modelParams;
+    struct StarRecFront *params;
+    struct StarRec *modelParams;
     unsigned int level;
     int frameSize;
     int f16;
@@ -246,42 +149,44 @@ struct Srec {
     void *sse;
     struct SrecSignal *signal;
     short *frame;
-    int f196;
-    struct SrecFeature *features;
-    void *f204;
-    void *f208;
-    struct SrecFrame *f212;
+    struct PreFilter *filter;
+    struct Features *features;
+    struct RpsState *rps;
+    struct RpsExtra *rpsExtra;
+    struct RpsTable *rpsTable;
     struct Segmenter *search;
-    struct SrecPhase *phase;
-    int *f224;
-    struct SrecMean *mean;
-    int *f232;
-    struct SrecTransform *transform;
-    int *f240;
-    struct SrecVoices *voices;
-    struct SrecPhon *lex;
-    struct SrecText *parser;
+    struct PartModel *parts;
+    int *partValues;
+    struct NoiseModel *noise;
+    int *noiseValues;
+    struct MeanBlock *means;
+    int *meanValues;
+    struct Voices *voices;
+    struct SrecPhon *phon;
+    struct LexCols *columns;
     int f256;
-    int f260;
-    int f264;
+    struct LangSet *langs;
+    struct PNet *pnet;
     int flags;
     char grammar[256];
-    struct SrecTraining *training;
-    int f532;
-    int f536;
-    int f540;
+    struct GrammarList *training;
+    int utteranceLimit;
+    int simUtteranceLimit;
+    int sloppyReject;
     int f544;
     int f548;
     unsigned int charset;
-    int f556[2];
+    int spmId;
+    int hasSpmId;
     int f564;
     int f568;
-    void *f572;
+    unsigned char *netData;
     int pending;
-    int f580[2];
-    void *f588;
-    struct SrecScores *phase2;
-    void *speaker;
+    int speaker;
+    struct Voice *voice;
+    struct FrameScore *frameScore;
+    struct ScoreBlock *scoreBlock;
+    unsigned char *speakerData;
     void *ident;
     int f604;
     int f608;
@@ -289,32 +194,31 @@ struct Srec {
     int f616;
     int f620;
     unsigned int f624;
-    int f628;
+    int recordUtterance;
     int f632;
-    int f636;
+    struct SegFrame *stored;
     short *samples;
     int nsamples;
-    int f648;
-    void *rows;
-    int *f656;
-    struct SrecResult *results;
-    void *triples;
-    int f668;
-    int f672;
+    int samplesSize;
+    struct Row *rows;
+    struct Block *candidates;
+    struct Block *results;
+    struct Triples *triples;
+    int initialTimeout;
+    int maxUtteranceLen;
     int f676;
-    int f680[3];
-    int f692;
-    int f696[3];
-    int files[2];
-    int f716;
+    struct SrecEvent event;
+    struct SrecPcmFile *primaryFile;
+    struct SrecPcmFile *referenceFile;
+    struct SrecPcmFile *clearedFile;
     char *f720;
     int f724;
     struct SrecSink sink;
     struct SrecSink sinks[6];
     struct SrecSink progress;
     char message[260];
-    void *find;
-    void *normalization;
+    struct LexFind *find;
+    struct Normalization *normalization;
     int *f1092;
     void *f1096;
     char *text;
@@ -327,28 +231,28 @@ struct Srec {
     int maxPhones;
     int *phones;
     short *codes;
-    int f1140;
+    unsigned char *f1140;
     int profile;
-    int f1148[4];
-    int nstates;
-    int f1168;
+    int ipa;
+    int spelledParts;
+    int spelledCased;
+    int spelledDigits;
+    int nbest;
+    int nbestAlternatives;
     int f1172;
     int nframes;
-    int f1180;
+    struct SrecStrings *strings;
     int energy;
-    int f1188[2];
-    int f1196;
-    int f1200[3];
-    int f1212;
-    int f1216;
-    int f1220[3];
-};
-
-struct SrecPcmFile {
-    void *file;
-    void *buffer;
-    int overflow;
-    const char *name;
+    int disableAdaptation;
+    int netFlags;
+    int trainingResult;
+    char *g2pConfig;
+    int g2pLogLevel;
+    const char *g2pLog;
+    int g2pNoEnroll;
+    int g2pMaxAlternatives;
+    int cleanSubset;
+    int f1224[2];
 };
 
 struct SrecHeader {
@@ -369,12 +273,6 @@ struct SrecSize {
     int bytes;
 };
 
-struct SrecNode {
-    int phone;
-    int f4;
-    int next;
-};
-
 struct bitarray {
     unsigned int *words;
     unsigned int size;
@@ -383,154 +281,6 @@ struct bitarray {
 struct SrecNodeSet {
     int first;
     struct bitarray *bits;
-};
-
-struct SrecNet {
-    int f0[19];
-    struct SrecNode *nodes;
-};
-
-struct SrecArc {
-    int to;
-    int score;
-};
-
-struct SrecTreeNode {
-    int arcs;
-    int f4;
-    int phone;
-    int loop;
-    int skip;
-};
-
-struct SrecTree {
-    int nnodes;
-    struct SrecTreeNode *nodes;
-    int f8;
-    struct SrecArc *arcs;
-    int f16;
-    int f20;
-    int f24;
-};
-
-struct SrecRuleSize {
-    int count;
-    int growing;
-    int f8;
-    int flags;
-};
-
-struct SrecWordList {
-    char *text;
-    struct SrecWordList *next;
-};
-
-struct SrecSlot {
-    char count;
-    struct SrecWordList *list;
-};
-
-struct SrecRule {
-    struct SrecRuleTree *tree;
-    int used;
-    int size;
-    int *offsets;
-    char *names;
-    struct SrecSlot *slots;
-    int nslots;
-};
-
-struct SrecRuleNode {
-    int phone;
-    int next;
-};
-
-struct SrecTranscript {
-    int first;
-    int next;
-    int f8[2];
-};
-
-struct SrecRuleTree {
-    int f0[4];
-    struct SrecTranscript *transcripts;
-    int f20[7];
-    short *phones;
-    int f52;
-    int count;
-    struct SrecRuleNode *nodes;
-    int f64;
-};
-
-struct SrecGroup {
-    int f0[2];
-    int first;
-    int f12;
-};
-
-struct SrecClass {
-    int rule;
-    int first;
-    int last;
-};
-
-struct SrecItem {
-    short id;
-    struct SrecItem *next;
-};
-
-struct SrecLexicon {
-    struct SrecNet *net;
-    struct SrecTree *tree;
-    int f8[8];
-    unsigned char *classes;
-    unsigned char *flags;
-    int f48;
-    int nrules;
-    int f56;
-    int f60;
-    struct SrecGroup *groups;
-    int f68;
-    struct SrecRule *rules;
-    struct SrecClass *subrules;
-    struct SrecRuleSize *sizes;
-    int f84[2];
-    struct SrecItem **items;
-};
-
-struct SrecModel {
-    int id;
-    int f4;
-};
-
-struct SrecVoice {
-    int name;
-    int f4[4];
-};
-
-struct SrecModels {
-    int f0[51];
-    int nvoices;
-    char *strings;
-    struct SrecVoice *voices;
-    int f216[2];
-    int silence;
-    int voice;
-    int *rules;
-    int nrules;
-    int f240;
-    int f244;
-    int f248;
-    struct SrecModel *models;
-    unsigned char *f256;
-    int f260[2];
-    struct SrecRange *f268;
-    int f272;
-    int *f276;
-    int f280[6];
-    int firstWord;
-    int f308;
-    int *groups;
 };
 
 struct SrecState {
@@ -549,7 +299,7 @@ struct SrecFrames {
     int f24;
     int limit;
     int beam;
-    int f36;
+    int garbageFilter;
 };
 
 struct SrecTrace {
@@ -586,11 +336,11 @@ struct SrecBlock {
 struct SrecBuffer {
     struct SrecNodeSet *sets;
     int nsets;
-    int f8;
+    int maxSets;
     struct SrecBlock *blocks;
     int count;
     int size;
-    int f24;
+    int maxBlocks;
     int last;
     int *scores;
     int maxScores;
@@ -598,38 +348,36 @@ struct SrecBuffer {
     int f44[6];
 };
 
-struct SrecSegmentStats {
-    int hits;
-    int average;
-    int length;
-    int offset;
-};
-
 struct SrecPaths {
     int count;
     int *lengths;
     int **f8;
-    int **f12;
-    int **f16;
-    int **f20;
-    int **f24;
-    int **f28;
-    int **f32;
-    int *f36;
-    int *f40;
-    int f44[200];
-    int f844[100];
-    struct SrecSegmentStats f1244[200];
-    int **f4444;
+    int **words;
+    int **ids;
+    int **names;
+    int **begins;
+    int **ends;
+    int **scores;
+    int *costs;
+    int *values;
+    int confidences[200];
+    int inVoc[100];
+    struct ConfValues confValues[200];
+    int **links;
     int f4448;
 };
 
 struct SrecFeatures {
     int f0[11];
-    int f44;
-    int f48;
-    int f52;
-    int f56;
+    struct ScoreTable table;
+};
+
+struct SrecSizes {
+    int f0[4];
+    int total;
+    int f20[11];
+    unsigned char *runs;
+    int *offsets;
 };
 
 struct SrecPhon {
@@ -641,12 +389,12 @@ struct SrecPhon {
     int *f28;
     int *f32;
     struct SrecFeatures *features;
-    struct SrecLexicon *lexicon;
-    struct SrecModels *models;
+    struct StarRecNet *net;
+    struct Decoder *decoder;
     struct SrecBuffer *buffer;
-    int f52;
-    int f56;
-    int f60;
+    struct ConfNet *confidence;
+    struct ConfNet *confidenceAlt;
+    struct ConfNet *confidenceInvoc;
     struct SrecState *states;
     struct SrecState *next;
     struct SrecState **index;
@@ -654,9 +402,9 @@ struct SrecPhon {
     struct SrecPaths paths;
     struct SrecFrames frames;
     int nstates;
-    int f4576;
+    int nbestAlternatives;
     int nlists;
-    int f4584;
+    int maxAlternatives;
     int nframes;
     struct SrecTrace trace;
     struct SrecHistory history;
@@ -675,3 +423,182 @@ struct SrecAdaptive {
     int inv;
     int ptv;
 };
+
+int Srec_ReadInt(const unsigned char *data) __asm__("FUN_080b3308");
+int Srec_ReadShort(const unsigned char *data) __asm__("FUN_080b3358");
+int Srec_OpenPcmFile(struct Srec *srec, const char *name, struct SrecPcmFile **handle) __asm__("FUN_080b33a8");
+void Srec_WritePcmFile(struct SrecPcmFile *file, const short *samples, int count) __asm__("FUN_080b3560");
+int Srec_FlushPcmFile(struct Srec *srec, struct SrecPcmFile *file) __asm__("FUN_080b35a4");
+void Srec_FreeParams(struct Srec *srec) __asm__("FUN_080b3718");
+void Srec_DeleteIdents(void *ident) __asm__("FUN_080b38d4");
+int Srec_FreeData(struct Srec *srec) __asm__("FUN_080b3950");
+int Srec_MapFile(void **file, const char *name, int *size, void **data) __asm__("FUN_080b3a30");
+int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
+int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped) __asm__("FUN_080b458c");
+int Srec_Create(struct Srec **handle) __asm__("FUN_080b4d24");
+int Srec_Profile(int profile, int id, const char *name) __asm__("FUN_080b5230");
+void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");
+struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size) __asm__("FUN_080b5564");
+unsigned int Srec_GetSaveSize(struct Srec *srec) __asm__("FUN_080b56a4");
+int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data) __asm__("FUN_080b56fc");
+int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data) __asm__("FUN_080b5a38");
+int Srec_FindModel(struct Srec *srec, const char *name, int *rule) __asm__("FUN_080b5cc4");
+int Srec_ResetSession(struct Srec *srec, int hasReference, const char *primary, const char *reference, const char
+                      *cleared, int keepLocal, int keepGlobal, int f1188, int f1220) __asm__("FUN_080b5d18");
+int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, int trainingTime, int store, int
+               maxTime, int timeout, int adapt, int f532, int f536, int f540, int skip, int f1196, int wildcard, int
+               f1596) __asm__("FUN_080b5f54");
+void Srec_FreeSearch(struct Srec *srec) __asm__("FUN_080b688c");
+void Srec_Stop(struct Srec *srec) __asm__("FUN_080b68f4");
+void Srec_SetInput(struct Srec *srec, const short *samples, int count) __asm__("FUN_080b69f0");
+void Srec_SetReference(struct Srec *srec, const short *samples, int count) __asm__("FUN_080b6a94");
+int Srec_StoreSamples(struct Srec *srec, struct DataBuf *pcm, struct Segmenter *search) __asm__("FUN_080b6b00");
+int Srec_ProcessInput(struct Srec *srec, int last) __asm__("FUN_080b6d48");
+int Srec_SetFrame(struct Srec *srec, short *frame, short size) __asm__("FUN_080b7414");
+int Srec_ProcessData(struct Srec *srec, int last) __asm__("FUN_080b7474");
+int Srec_ProcessFeatures(struct Srec *srec, struct Features *features, int last) __asm__("FUN_080b76e4");
+int Srec_ProcessRecorded(struct Srec *srec, int type) __asm__("FUN_080b7958");
+int Srec_Process(struct Srec *srec, int last) __asm__("FUN_080b7a50");
+int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word) __asm__("FUN_080b7b50");
+int Srec_IsTraining(struct Srec *srec) __asm__("FUN_080b8854");
+int Srec_StartTraining(struct Srec *srec, int speaker) __asm__("FUN_080b8890");
+int Srec_StopTraining(struct Srec *srec) __asm__("FUN_080b896c");
+int Srec_ClearTrainingFlags(struct Srec *srec) __asm__("FUN_080b89c4");
+int Srec_SetTrainingFlags(struct Srec *srec) __asm__("FUN_080b8a14");
+int Srec_AddFrameScore(void *arg, struct FrameScore *score) __asm__("FUN_080b8a60");
+int Srec_SetTrainingWord(struct Srec *srec, int word) __asm__("FUN_080b8aa4");
+int Srec_PrepareTraining(struct Srec *srec) __asm__("FUN_080b8bd4");
+int Srec_IsTrainingReady(struct Srec *srec) __asm__("FUN_080b8d28");
+int Srec_IsAdapting(struct Srec *srec) __asm__("FUN_080b8d6c");
+int Srec_IsLoading(struct Srec *srec) __asm__("FUN_080b8daa");
+int Srec_RestartTraining(struct Srec *srec) __asm__("FUN_080b8de8");
+int Srec_Adapt(struct Srec *srec) __asm__("FUN_080b8ea4");
+int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char **data) __asm__("FUN_080b8fe8");
+int Srec_CheckHeader(const unsigned char *data, const char *magic, int *size, int *swapped) __asm__("FUN_080b93a0");
+int Srec_SetSpeaker(struct Srec *srec, int speaker, const unsigned char *data) __asm__("FUN_080b94f4");
+int Srec_StartWords(struct Srec *srec, int rule, int word) __asm__("FUN_080b9748");
+int Srec_BuildRule(struct Srec *srec, int rule, int first, int last) __asm__("FUN_080b9814");
+int Srec_ScoreWords(struct Srec *srec, int *scores, int *total, int nwords, int first) __asm__("FUN_080b98fc");
+int Srec_TrainUtterance(struct Srec *srec) __asm__("FUN_080b9b24");
+int Srec_ScoreUtterance(struct Srec *srec, int rule) __asm__("FUN_080ba434");
+int Srec_FinishTraining(struct Srec *srec, int rule, int *value, int *count, int **results) __asm__("FUN_080ba6e8");
+int Srec_FinishWords(struct Srec *srec, int rule, int word, int *similar) __asm__("FUN_080bac78");
+int Srec_CheckAlternatives(struct Srec *srec, int rule, int from, int to) __asm__("FUN_080baf20");
+int Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054");
+void Srec_StopNet(struct Srec *srec) __asm__("FUN_080bb1f4");
+void Srec_AbortWords(struct Srec *srec) __asm__("FUN_080bb268");
+int Srec_StartNet(struct Srec *srec, unsigned int kind, int rule, int count) __asm__("FUN_080bb2fc");
+int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char *text, int converted, int compact,
+                 int mode, int *exists, int coding) __asm__("FUN_080bb6ac");
+void Srec_PrintGraPho(struct Srec *srec, const char *graphemes, const char *phonemes, int level)
+    __asm__("FUN_080bc1f4");
+void Srec_AppendText(char *message, int size, const char *separator, const char *text) __asm__("FUN_080bc34c");
+int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int
+                   mode, int type, int *exists, int coding) __asm__("FUN_080bc3bc");
+int Srec_CleanPhones(struct Srec *srec, const char *text) __asm__("FUN_080bc83c");
+int StarRec_MapToolError(unsigned short code) __asm__("FUN_080bca54");
+int Srec_FinishNet(struct Srec *srec, int kind, int rule) __asm__("FUN_080bcca8");
+void Srec_ResetRule(struct Srec *srec, int rule) __asm__("FUN_080bcdcc");
+int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, unsigned char **data)
+    __asm__("FUN_080bce0c");
+int Srec_LoadWords(struct Srec *srec, int rule, const unsigned char *data, int replace, int word)
+    __asm__("FUN_080bd30c");
+int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data) __asm__("FUN_080bda0c");
+int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data) __asm__("FUN_080be3bc");
+struct SrecEvent *Srec_GetResult(struct Srec *srec) __asm__("FUN_080beca8");
+const char *Srec_GetWordText(struct Srec *srec, int word) __asm__("FUN_080bedf0");
+int Srec_AddUtterance(struct Srec *srec, struct SrecPhon *phon) __asm__("FUN_080bee24");
+void Srec_SplitName(const char *text, char *name, char *category, int *nameSize, int *categorySize)
+    __asm__("FUN_080bf344");
+int Srec_FindWord(struct Srec *srec, const char *text) __asm__("FUN_080bf4ac");
+int Srec_GetWordCount(struct Srec *srec) __asm__("FUN_080bf4e0");
+int init_string_lists(struct SrecStrings **lists) __asm__("FUN_080bf508");
+void free_string_lists(struct SrecStrings **lists) __asm__("FUN_080bf570");
+int create_char_array(char *text, int count, char ***array) __asm__("FUN_080bf600");
+int Srec_GetSubsetMax(struct Srec *srec) __asm__("FUN_080bf6dc");
+char **Srec_GetRuleNames(struct Srec *srec) __asm__("FUN_080bf708");
+int Srec_GetRate(struct Srec *srec) __asm__("FUN_080bf778");
+const char **Srec_GetLanguage(struct Srec *srec) __asm__("FUN_080bf79c");
+int StarRecNet_CountRules(struct StarRecNet *net, int first, int last) __asm__("FUN_080bf914");
+int Srec_GetVoiceRuleCount(struct Srec *srec) __asm__("FUN_080bf988");
+int Srec_GetTextRuleCount(struct Srec *srec) __asm__("FUN_080bf9c4");
+char **Srec_GetVoiceRuleNames(struct Srec *srec) __asm__("FUN_080bfa10");
+char **Srec_GetTextRuleNames(struct Srec *srec) __asm__("FUN_080bfaf0");
+int Srec_GetPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bfb9c");
+int Srec_GetEnrolledPatterns(struct Srec *srec, const char *name, int *patterns) __asm__("FUN_080bfc8c");
+int Srec_GetEnrolledPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bfd5c");
+int Srec_GetAvailablePattern(struct Srec *srec, const char *name) __asm__("FUN_080bfd88");
+int Srec_GetEnrolledPatternList(struct Srec *srec, const char *name, int **list, int *count) __asm__("FUN_080bfe90");
+const char *Srec_GetErrorText(struct Srec *srec) __asm__("FUN_080bffb8");
+int Srec_IsGarbage(struct Srec *srec, int word) __asm__("FUN_080bffd8");
+int Srec_GetWordType(struct Srec *srec, int word) __asm__("FUN_080c0034");
+int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0, int *flag8)
+    __asm__("FUN_080c0068");
+void Srec_SetF1060(struct Srec *srec, int value) __asm__("FUN_080c01b8");
+void Srec_SetF1872(struct Srec *srec, int value) __asm__("FUN_080c0200");
+void Srec_SetSearchRange(struct Srec *srec, int from, int to) __asm__("FUN_080c02a0");
+void Srec_SetF4908(struct Srec *srec, int value) __asm__("FUN_080c032c");
+void Srec_GetStage(struct Srec *srec, int stage, unsigned short *size, void **data) __asm__("FUN_080c0364");
+int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned char *data) __asm__("FUN_080c0790");
+void Srec_SetWordOutput(struct SrecSession *session, struct SrecOutput output) __asm__("FUN_080c0e80");
+void Srec_SetPhoneOutput(struct SrecSession *session, struct SrecOutput output) __asm__("FUN_080c0eba");
+int Srec_HasReference(struct Srec *srec) __asm__("FUN_080c0ef4");
+int Srec_GetFrameStep(struct Srec *srec) __asm__("FUN_080c0f16");
+short *Srec_GetUtterance(struct Srec *srec, int *count, int level) __asm__("FUN_080c0f34");
+int Srec_GetStageOfType(int type) __asm__("FUN_080c1064");
+void Srec_SetStateCount(struct Srec *srec, int nstates) __asm__("FUN_080c10bc");
+void Srec_SetMaxFrames(struct Srec *srec, int nframes) __asm__("FUN_080c10e0");
+void Srec_SetDataTypes(struct Srec *srec, int types) __asm__("FUN_080c1104");
+int Srec_GetDataTypes(struct Srec *srec) __asm__("FUN_080c1128");
+int Srec_IsOffline(struct Srec *srec) __asm__("FUN_080c114c");
+int Srec_IsEnrolled(int flags) __asm__("FUN_080c118c");
+int Srec_Lock(struct Srec *srec, int phase) __asm__("FUN_080c11ac");
+void Srec_EnterPhase(struct Srec *srec, int phase) __asm__("FUN_080c120c");
+void Srec_LeavePhase(struct Srec *srec, int phase) __asm__("FUN_080c1248");
+int Srec_Restart(struct Srec *srec) __asm__("FUN_080c1284");
+int Srec_GetTiming(struct Srec *srec) __asm__("FUN_080c12b4");
+int Srec_GetProfileTime(int profile) __asm__("FUN_080c12e0");
+int Srec_SetListEnrollment(struct Srec *srec, int mode) __asm__("FUN_080c12f8");
+int Srec_GetSetNode(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
+void Srec_AddBlockScore(struct SrecPhon *phon, int index, int score) __asm__("FUN_080c16c4");
+int Srec_AddNodeSet(struct SrecPhon *phon, int first, struct SrecBlock *block) __asm__("FUN_080c18cc");
+void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes, int node)
+    __asm__("FUN_080c1a8c");
+void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes, int node)
+    __asm__("FUN_080c3188");
+void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *symbols, const short *ranges, int
+                     start, int end, int *scores, int score, int subrule) __asm__("FUN_080c383c");
+void Srec_MarkSymbol(struct SrecPhon *phon, unsigned char *flags, int symbol, int score, int subrule)
+    __asm__("FUN_080c3b7c");
+struct SrecState *Srec_EnterArcs(struct SrecPhon *phon, struct SrecState *next, int path, int score, unsigned char
+                                 *flags, int *paths) __asm__("FUN_080c3cb8");
+struct SrecState *Srec_ExitFrame(struct SrecPhon *phon, struct SrecState *next, int frame) __asm__("FUN_080c3fa8");
+struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo
+                                 *info, struct ConfNet *confidence, struct ConfNet *confidenceAlt, struct ConfNet
+                                 *confidenceInvoc, int nstates, int f4576, int nframes, int *missing)
+    __asm__("FUN_080c454c");
+int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576) __asm__("FUN_080c535c");
+void Srec_FreePhon(struct SrecPhon **handle) __asm__("FUN_080c5c78");
+void Srec_FreePhonStates(struct SrecPhon *phon) __asm__("FUN_080c61a0");
+int Srec_BuildPhonNet(const char *grammar, struct SrecPhon *phon) __asm__("FUN_080c6284");
+int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
+void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best) __asm__("FUN_080c6880");
+void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states, struct SrecFrames
+                      *frames) __asm__("FUN_080c6f88");
+int Srec_HasPath(struct SrecPhon *phon) __asm__("FUN_080c738c");
+int Srec_IsSilent(struct SrecPhon *phon) __asm__("FUN_080c73c8");
+int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
+int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
+void Srec_ResolveLink(struct SrecPhon *phon, int link, int *state, int *rule, int *word, int *index)
+    __asm__("FUN_080ca884");
+int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
+void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets, int
+                      *counts) __asm__("FUN_080cab8c");
+int Srec_CollectTriples(struct SrecPhon *phon, struct Triples *triples, int state) __asm__("FUN_080cb2a0");
+int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count, int
+                   **durations) __asm__("FUN_080cb448");
+int Srec_SetPhonVersion(struct SrecPhon *phon, int version) __asm__("FUN_080cbb2c");
+int Srec_ForEachFrame(struct FrameScore *score, struct SrecPhon *phon, struct Block *samples, struct Triples *words,
+                      void *arg, int (*call)(void *arg, struct FrameScore *score)) __asm__("FUN_0810c554");
+
+#endif

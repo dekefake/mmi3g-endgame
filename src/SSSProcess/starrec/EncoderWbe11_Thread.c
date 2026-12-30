@@ -8,7 +8,6 @@ struct Wbe11Stream {
 
 int StarRec_PAL_SemaWait(void *sema);
 void *StarRec_PAL_memset(void *p, int c, unsigned int size);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int StarRec_IoRead(void *io, void *data, unsigned int size, unsigned int *got);
 int StarRec_SRC_getInfo(void *src, int what, unsigned int *out);
 int StarRec_SRC_Read_open(void **src, struct CodecRates *rates);
@@ -19,7 +18,6 @@ struct Wbe11Stream *Wbe11Stream_Create(void) __asm__("FUN_080db1d0");
 int Wbe11Stream_Free(struct Wbe11Stream *stream) __asm__("FUN_080db21c");
 int Wbe11Stream_Reset(struct Wbe11Stream *stream) __asm__("FUN_080db230");
 int Wbe11Stream_Process(struct Wbe11Stream *stream) __asm__("FUN_080db258");
-int EncoderWbe11_FireCallback(struct EncoderWbe11 *codec, void **msg, int event) __asm__("FUN_080a3c4c");
 void *EncoderWbe11_Thread(void *arg) __asm__("FUN_080a3d68");
 
 void *EncoderWbe11_Thread(void *arg)

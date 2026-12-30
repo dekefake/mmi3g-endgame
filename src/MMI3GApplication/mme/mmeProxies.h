@@ -4,11 +4,11 @@
 #pragma interface
 #include "../object/CDvdPlayPosition.h"
 #include "../object/CDvdSubtitleList.h"
-#include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBString.h"
 #include "../object/CSGMmeDVDAttribute2.h"
 
-class CSGMmeInternalProxy : public CHBClient {
+class CSGMmeInternalProxy : public CHBProxyBase {
 public:
     CSGMmeInternalProxy();
     virtual ~CSGMmeInternalProxy();
@@ -22,7 +22,7 @@ public:
     int m_0;
 };
 
-class CSGMmeExploreProxy : public CHBClient {
+class CSGMmeExploreProxy : public CHBProxyBase {
 public:
     CSGMmeExploreProxy();
     virtual ~CSGMmeExploreProxy();
@@ -33,7 +33,7 @@ public:
     CExploreItemList m_exploreItemList;
 };
 
-class CSGMmeDBProxy : public CHBClient {
+class CSGMmeDBProxy : public CHBProxyBase {
 public:
     CSGMmeDBProxy();
     virtual ~CSGMmeDBProxy();
@@ -42,7 +42,7 @@ public:
     CHBString m_string;
 };
 
-class CSGMmeDVDProxy : public CHBClient {
+class CSGMmeDVDProxy : public CHBProxyBase {
 public:
     CSGMmeDVDProxy();
     virtual ~CSGMmeDVDProxy();
@@ -61,7 +61,7 @@ public:
     int m_0;
 };
 
-class CSGMmeRipProxy : public CHBClient {
+class CSGMmeRipProxy : public CHBProxyBase {
 public:
     CSGMmeRipProxy();
     virtual ~CSGMmeRipProxy();
@@ -72,7 +72,7 @@ public:
     CSGMmeRipAttribute2 m_sgMmeRipAttribute2;
 };
 
-class CSGMmeBrowseProxy : public CHBClient {
+class CSGMmeBrowseProxy : public CHBProxyBase {
 public:
     CSGMmeBrowseProxy();
     virtual ~CSGMmeBrowseProxy();
@@ -126,7 +126,7 @@ public:
     int m_0;
 };
 
-class CSGMmePlaybackProxy : public CHBClient {
+class CSGMmePlaybackProxy : public CHBProxyBase {
 public:
     CSGMmePlaybackProxy();
     virtual ~CSGMmePlaybackProxy();
@@ -153,7 +153,7 @@ public:
     int m_0[10];
 };
 
-class CSGMmeProxy : public CHBClient {
+class CSGMmeProxy : public CHBProxyBase {
 public:
     CSGMmeProxy();
     virtual ~CSGMmeProxy();
@@ -187,7 +187,7 @@ public:
     int m_0;
 };
 
-class CSPHMedialistProxy : public CHBClient {
+class CSPHMedialistProxy : public CHBProxyBase {
 public:
     CSPHMedialistProxy();
     virtual ~CSPHMedialistProxy();

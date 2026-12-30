@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-int GCFStruct_GetIdentifier(struct GCFStruct *gcf, const char *name, const char **value);
 int SSDsrEnroll_SetVERulePatternInListRespMsgCb(void *data, struct GCFStruct *msg) __asm__("FUN_0806b654");
 
 int SSDsrEnroll_SetVERulePatternInListRespMsgCb(void *data, struct GCFStruct *msg)

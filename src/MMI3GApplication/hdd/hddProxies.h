@@ -2,7 +2,7 @@
 #define HDDPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHddDiagnostics.h"
 #include "../object/CHddModes.h"
 #include "../object/CHddOperation.h"
@@ -48,7 +48,7 @@ public:
     int m_0;
 };
 
-class CHddMgrIntProxy : public CHBClient {
+class CHddMgrIntProxy : public CHBProxyBase {
 public:
     CHddMgrIntProxy();
     virtual ~CHddMgrIntProxy();
@@ -68,7 +68,7 @@ public:
     CHddPartitionDetails m_hddPartitionDetails;
 };
 
-class CHddMgrDebugIntProxy : public CHBClient {
+class CHddMgrDebugIntProxy : public CHBProxyBase {
 public:
     CHddMgrDebugIntProxy();
     virtual ~CHddMgrDebugIntProxy();

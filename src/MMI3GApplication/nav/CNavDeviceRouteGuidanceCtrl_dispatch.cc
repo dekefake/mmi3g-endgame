@@ -136,7 +136,7 @@ void CNavDeviceRouteGuidanceCtrl::onUpdate(const SNCUpdateEvent &event)
         trace.warning(unexpectedUpdateId);
         break;
     case 0xc0000000:
-        updateGuidanceState(update);
+        updateManeuverDistance(update);
         break;
     case 0xc0000001:
         updateCurrentRoad(update);
@@ -157,19 +157,19 @@ void CNavDeviceRouteGuidanceCtrl::onUpdate(const SNCUpdateEvent &event)
         updateExitNumber(update);
         break;
     case 0xc0000007:
-        updateDistanceToTurn(update);
+        updateManeuverTrigger(update);
         break;
     case 0xc0000008:
         updateGuidanceMode(update);
         break;
     case 0xc0000009:
-        updateRecommendation(update);
+        updateLaneDescription(update);
         break;
     case 0xc000000e:
         updateRouteState(update);
         break;
     case 0xc000000f:
-        updateBargraph(update);
+        updateRouteSummary(update);
         break;
     case 0xc0000010:
         updateTurnList();

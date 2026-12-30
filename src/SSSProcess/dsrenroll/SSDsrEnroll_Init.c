@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
-
-struct DynString {
-    char *text;
-};
+#include "../codecmgr/encodermgr.h"
 
 struct Text2 {
     char text[2] __attribute__((aligned(2)));
@@ -30,20 +27,11 @@ int ConfigMgr_GetNumValueElems(void *mgr, const char *section, const char *key, 
 int StarRec_PAL_MutexInit(void **m);
 int StarRec_PAL_SemaInit(void **sema, int value);
 void *internStarRec_PAL_malloc(int size);
-void *internStarRec_PAL_calloc(int count, int size);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int len);
 char *StarRec_PAL_strncat(char *dst, const char *src, unsigned int len);
 int itostr(int value, char **str);
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
-int dynstring_reset(struct DynString *s);
-int EncMgr_Init(void **mgr) __asm__("FUN_0809ebe0");
-int EncMgr_Register(void *mgr, const char *name, void *ops, void *param) __asm__("FUN_0809ec60");
-int StarRec_EncoderMgr_SetParam(void *mgr, const char *encoder, const char *name,
-                                const char *value) __asm__("FUN_0809eea4");
 int SSDsr_Init(void **dsr, void *cdispatcher, void *configMgr, void *params) __asm__("FUN_080e70a0");
 int SSDsrEnroll_Destroy(struct SSDsrEnroll **handle) __asm__("FUN_0806582c");
 int SSDsrEnroll_CtrlRsetCb(void *data) __asm__("FUN_0806b4e8");
@@ -223,7 +211,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                 enroll->f56 = 0;
                 enroll->f60 = 0;
                 enroll->extension = 0;
-                enroll->source = 0;
+                enroll->encoderMgr = 0;
                 enroll->rulename = 0;
                 enroll->lastPattern = 0;
                 enroll->f64 = 0;
@@ -241,7 +229,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                 enroll->f108 = 0;
                 enroll->numIgnoredErrors = 0;
                 enroll->f124 = 0;
-                if (EncMgr_Init(&enroll->source) != 0) {
+                if (StarRec_EncoderMgr_Init(&enroll->encoderMgr) != 0) {
                     SSDsrEnroll_Destroy(&enroll);
                     ret = 1;
                 } else if (SSDsrEnroll_CheckEncoderConfiguration(enroll, configMgr) != 0) {
@@ -308,8 +296,8 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                     }
                     for (; enroll->config->encoders[i].name != 0; i++) {
                         if (StarRec_PAL_strcmp(enroll->config->encoders[i].name, enroll->extension) == 0) {
-                            if (EncMgr_Register(enroll->source, enroll->config->encoders[i].name,
-                                                enroll->config->encoders[i].ops, enroll->config->encoders[i].param) != 0) {
+                            if (StarRec_EncoderMgr_Add(enroll->encoderMgr, enroll->config->encoders[i].name,
+                                                enroll->config->encoders[i].ops, enroll->config->encoders[i].config) != 0) {
                                 SSDsrEnroll_Destroy(&enroll);
                                 if (prate != 0) {
                                     internStarRec_PAL_free(prate);
@@ -322,7 +310,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                                 ret = 1;
                                 goto end;
                             }
-                            if (StarRec_EncoderMgr_SetParam(enroll->source, enroll->config->encoders[i].name,
+                            if (StarRec_EncoderMgr_SetParam(enroll->encoderMgr, enroll->config->encoders[i].name,
                                                             "InputSampleRateID", rate) != 0) {
                                 SSDsrEnroll_Destroy(&enroll);
                                 if (prate != 0) {
@@ -336,7 +324,7 @@ int SSDsrEnroll_Init(struct SSDsrEnroll **handle, void *cdispatcher, void *confi
                                 ret = 1;
                                 goto end;
                             }
-                            if (StarRec_EncoderMgr_SetParam(enroll->source, enroll->config->encoders[i].name,
+                            if (StarRec_EncoderMgr_SetParam(enroll->encoderMgr, enroll->config->encoders[i].name,
                                                             "OutputSampleRateID", prate) != 0) {
                                 SSDsrEnroll_Destroy(&enroll);
                                 if (prate != 0) {

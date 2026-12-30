@@ -3,13 +3,8 @@
 
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
-int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);
-int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
-int GCFStruct_GetInteger(struct GCFStruct *gcf, const char *key, int **value);
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
-int StarRec_DecoderMgr_GetParam(void *mgr, void *decoder, const char *name, void *value,
-                                unsigned int *size) __asm__("FUN_0809ea00");
 
 static inline int prompterSendTTSGetParamResp(struct GCFStruct *gcf, void *cdispatcher, const char *value,
                                               const char *status)
@@ -62,7 +57,7 @@ int prompt_TTSGetParam(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSGetParam: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 1) {
+        } else if (gcf->type != GCF_CALL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSGetParam: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
@@ -79,7 +74,7 @@ int prompt_TTSGetParam(void *arg, struct GCFStruct *gcf)
             } else if (GCFStruct_GetString(gcf, "tts_param", &param) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSGetParam: Can not get parameter key");
                 status = "PROMPTER_ERROR";
-            } else if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, param, 0, &size) != 0) {
+            } else if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, param, 0, &size) != 0) {
                 CDispatcher_SendError2Router(comp->cdispatcher,
                     "prompt_TTSGetParam: StarRec_DecoderMgr_GetParam() length failed");
                 status = "PROMPTER_ERROR";
@@ -91,7 +86,7 @@ int prompt_TTSGetParam(void *arg, struct GCFStruct *gcf)
                 if (value == 0) {
                     CDispatcher_SendError2Router(comp->cdispatcher, "prompt_TTSGetParam: Can not allocate memory");
                     status = "PROMPTER_ERROR";
-                } else if (StarRec_DecoderMgr_GetParam(inst->f100, inst->ttsDecoder, param, value, &size) != 0) {
+                } else if (StarRec_DecoderMgr_GetParam(inst->decoderMgr, inst->ttsDecoder, param, value, &size) != 0) {
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "prompt_TTSGetParam: StarRec_DecoderMgr_GetParam() failed");
                     status = "PROMPTER_ERROR";

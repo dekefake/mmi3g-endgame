@@ -2,7 +2,7 @@
 #define INFOTAINMENTRECORDERSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPHDisplayMgmtInternalCtrlStub : public CHBStubBase {
 public:

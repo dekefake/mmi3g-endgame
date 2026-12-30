@@ -43,7 +43,7 @@ void CHBMOSTServiceEntry::setPower(const int &power)
 void CHBMOSTServiceRegistry::stopTimer(CHBMOSTServiceEntry &entry)
 {
     CHBTimer *timer = entry.timer();
-    if (timer && timer->isActive() == 1)
+    if (timer && timer->isRunning() == 1)
         entry.timer()->stop();
 }
 

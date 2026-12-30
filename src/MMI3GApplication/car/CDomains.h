@@ -4,25 +4,16 @@
 #pragma interface
 
 #include "CDomainHandler.h"
+#include "CHBTimer.h"
 
 class CSGEvent;
 
-class CEventClient {
+class CHBTimerListener {
 public:
-    CEventClient();
-    virtual ~CEventClient();
+    CHBTimerListener();
+    virtual ~CHBTimerListener();
     virtual void processTimerEvent(const CSGEvent &event);
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CEventClient *client);
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-    int m_0[4];
 };
 
 class CSGEvent {
@@ -107,7 +98,7 @@ public:
     int m_80;
 };
 
-class CDomainSwdl : public CDomain, public CEventClient {
+class CDomainSwdl : public CDomain, public CHBTimerListener {
 public:
     CDomainSwdl();
     virtual ~CDomainSwdl();
@@ -137,7 +128,7 @@ public:
     int m_state;
 };
 
-class CDomainSDS : public CDomain, public CEventClient, public CTTSListener {
+class CDomainSDS : public CDomain, public CHBTimerListener, public CTTSListener {
 public:
     CDomainSDS();
     virtual ~CDomainSDS();
@@ -153,7 +144,7 @@ public:
     CHBTimer *m_timer;
 };
 
-class CDomainCar : public CDomain, public CEventClient {
+class CDomainCar : public CDomain, public CHBTimerListener {
 public:
     CDomainCar();
     virtual ~CDomainCar();
@@ -167,7 +158,7 @@ public:
     CHBTimer *m_timer;
 };
 
-class CDomainInfo : public CDomain, public CEventClient {
+class CDomainInfo : public CDomain, public CHBTimerListener {
 public:
     CDomainInfo();
     virtual ~CDomainInfo();
@@ -201,7 +192,7 @@ public:
     int m_state;
 };
 
-class CDomainNav : public CDomain, public CNaviListener, public CEventClient {
+class CDomainNav : public CDomain, public CNaviListener, public CHBTimerListener {
 public:
     CDomainNav();
     virtual ~CDomainNav();
@@ -225,7 +216,7 @@ public:
     void unregisterAttribute(unsigned id, CDomainPhoneListener *listener) __asm__("FUN_091b7318");
 };
 
-class CDomainPhone : public CDomain, public CEventClient {
+class CDomainPhone : public CDomain, public CHBTimerListener {
 public:
     CDomainPhone();
     virtual ~CDomainPhone();
@@ -240,7 +231,7 @@ public:
     CHBTimer *m_timer;
 };
 
-class CDomainAddressbook : public CDomain, public CEventClient {
+class CDomainAddressbook : public CDomain, public CHBTimerListener {
 public:
     CDomainAddressbook();
     virtual ~CDomainAddressbook();
@@ -270,7 +261,7 @@ public:
     void unregisterAttribute(unsigned id, CMediaListener *listener) __asm__("FUN_0918551c");
 };
 
-class CDomainMedia : public CDomain, public CMediaListener, public CEventClient {
+class CDomainMedia : public CDomain, public CMediaListener, public CHBTimerListener {
 public:
     CDomainMedia();
     virtual ~CDomainMedia();
@@ -302,7 +293,7 @@ public:
     void unregisterAttribute(unsigned id, CAudioListener *listener) __asm__("FUN_09131ddc");
 };
 
-class CDomainTuner : public CDomain, public CAudioListener, public CEventClient {
+class CDomainTuner : public CDomain, public CAudioListener, public CHBTimerListener {
 public:
     CDomainTuner();
     virtual ~CDomainTuner();

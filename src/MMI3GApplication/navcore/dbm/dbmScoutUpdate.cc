@@ -165,18 +165,22 @@ int updateVirtualScout(const SFePath *path, int views, int loadedViews)
         int isUsed = 0;
         if (isUsed || others.m_count)
             isUsed = 1;
+        bool isDone = false;
         for (other.m_index = 0; other.m_index < others.m_count; other.m_index++) {
             neighbour = others.m_fes[other.m_index];
             if (fe == neighbour)
                 break;
-            if (group == groupIndex(neighbour))
-                goto next;
+            if (group == groupIndex(neighbour)) {
+                isDone = true;
+                break;
+            }
         }
-        for (neighbour = 0; neighbour < s_dbmHeader->m_feCount; neighbour++) {
-            if (group == groupIndex(neighbour))
-                addVirtualLayer(neighbour, 3, views, loadedViews);
+        if (!isDone) {
+            for (neighbour = 0; neighbour < s_dbmHeader->m_feCount; neighbour++) {
+                if (group == groupIndex(neighbour))
+                    addVirtualLayer(neighbour, 3, views, loadedViews);
+            }
         }
-    next:;
     }
     for (group = 0; group < MAX_GROUPS; group++)
         isGroupAdded[group] = 0;

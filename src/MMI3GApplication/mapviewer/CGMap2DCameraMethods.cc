@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+struct SGMapScrollPoint;
+
 class CMapCompassWindowData;
 class CMapJctWindowData;
 class CMapRgsWindowData;
@@ -11,12 +13,22 @@ public:
     int m_0;
 };
 
+class CGMap2DProxy {
+public:
+    void request9() __asm__("FUN_08d2b0f8");
+    void scroll(const SGMapScrollPoint &point) __asm__("FUN_08d2bce8");
+};
+
 class CGMap2DCamera {
 public:
     void vf40(const CScaleList &value) __asm__("FUN_08124ea8");
+    void request9() __asm__("FUN_08124cc4");
+    void scroll(const SGMapScrollPoint &point) __asm__("FUN_08124cfc");
 
     int m_0[150];
     CScaleList m_600;
+    int m_pad604[4];
+    CGMap2DProxy *m_map2DProxy;
 };
 
 class CGMapCompassWindow {
@@ -76,4 +88,14 @@ void CGMap2DCamera::vf40(const CScaleList &value)
 void CGMapJctWindow::vf08(const int &value1, const int &value2)
 {
     m_24->vf08(value1, value2);
+}
+
+void CGMap2DCamera::request9()
+{
+    m_map2DProxy->request9();
+}
+
+void CGMap2DCamera::scroll(const SGMapScrollPoint &point)
+{
+    m_map2DProxy->scroll(point);
 }

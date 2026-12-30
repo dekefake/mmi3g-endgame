@@ -34,6 +34,7 @@ struct CGGRFixedPoint {
 class CGGRFixedTriangleRasterizer {
 public:
     void fill(const CGGRFixedPoint &first, const CGGRFixedPoint &second, const CGGRFixedPoint &third) __asm__("FUN_0932a474");
+    void noop() __asm__("FUN_09329f18");
 
 private:
     void fillSpan(int y, int left, int right)
@@ -140,4 +141,8 @@ void CGGRFixedTriangleRasterizer::fill(const CGGRFixedPoint &first, const CGGRFi
             left = middleX + fixedProduct(center, step);
         }
     }
+}
+
+void CGGRFixedTriangleRasterizer::noop()
+{
 }

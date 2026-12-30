@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGMmeDVDMessagenwEj=0x0807e738 _ZN16CSGMmeDVDMessageC1ERK10CHBProcessij=0x08459ecc memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmeDVDAttribute13 {
     CMmeDVDAttribute13 &operator=(const CMmeDVDAttribute13 &v) __asm__("FUN_084572c4");
@@ -8,6 +8,7 @@ struct CMmeDVDAttribute13 {
 };
 
 struct CMmeDVDAttribute2 {
+    bool operator==(const CMmeDVDAttribute2 &other) const __asm__("FUN_08f7401c");
     char m_0[24];
 };
 
@@ -17,6 +18,7 @@ struct CMmeDVDAttribute4 {
 };
 
 struct CMmeDVDAttribute0 {
+    bool operator==(const CMmeDVDAttribute0 &other) const __asm__("FUN_08f73fd4");
     int m_0[3];
 };
 
@@ -26,6 +28,7 @@ struct CMmeDVDAttribute5 {
 };
 
 struct CMmeDVDAttribute8 {
+    bool operator==(const CMmeDVDAttribute8 &other) const __asm__("FUN_08f74084");
     char m_0[6];
 };
 
@@ -87,10 +90,16 @@ private:
     char m_unused[4];
 };
 
-class CSGMmeDVDStub : public CHBStub {
+class CSGMmeDVDStub : public CHBStubBase {
 public:
+    CSGMmeDVDStub();
     void response1(const int &value0, const long long &value1) __asm__("FUN_08457eb0");
     void response0(const int &value0, const int &value1, const long long &value2) __asm__("FUN_08457f58");
+    void setAttribute8(const CMmeDVDAttribute8 &value) __asm__("FUN_08458564");
+    void setAttribute2(const CMmeDVDAttribute2 &value) __asm__("FUN_08458810");
+    void setAttribute0(const CMmeDVDAttribute0 &value) __asm__("FUN_08458750");
+    void setAttribute12(int value) __asm__("FUN_084584b0");
+    void setAttribute10(const int &value) __asm__("FUN_084584ec");
     void notifyAttribute(unsigned id) __asm__("FUN_0845800c");
 
     const int &attribute3() const { return m_attribute3; }
@@ -287,4 +296,44 @@ void CSGMmeDVDStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGMmeDVDStub::setAttribute8(const CMmeDVDAttribute8 &value)
+{
+    if (m_attributeState[10] != 2 || !(m_attribute8 == value)) {
+        m_attribute8 = value;
+        notifyAttribute(0xc0000008);
+    }
+}
+
+void CSGMmeDVDStub::setAttribute2(const CMmeDVDAttribute2 &value)
+{
+    if (m_attributeState[2] != 2 || !(m_attribute2 == value)) {
+        m_attribute2 = value;
+        notifyAttribute(0xc0000002);
+    }
+}
+
+void CSGMmeDVDStub::setAttribute0(const CMmeDVDAttribute0 &value)
+{
+    if (m_attributeState[4] != 2 || !(m_attribute0 == value)) {
+        m_attribute0 = value;
+        notifyAttribute(0xc0000000);
+    }
+}
+
+void CSGMmeDVDStub::setAttribute12(int value)
+{
+    if (m_attributeState[13] == 2 && m_attribute12 == value)
+        return;
+    m_attribute12 = value;
+    notifyAttribute(0xc000000c);
+}
+
+void CSGMmeDVDStub::setAttribute10(const int &value)
+{
+    if (m_attributeState[12] == 2 && m_attribute10 == value)
+        return;
+    m_attribute10 = value;
+    notifyAttribute(0xc000000a);
 }

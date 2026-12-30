@@ -1,60 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-struct Voice {
-    int *f0;
-    int *offsets;
-    int *means;
-    int id;
-    struct Voice *next;
-};
-
-struct VoiceBest {
-    int num;
-    short *ids;
-    int *scores;
-    int voice;
-    int voiceNum;
-    short *voiceIds;
-    int *voiceScores;
-};
-
-struct Voices {
-    int nvectors;
-    int nmatrices;
-    int size;
-    int block;
-    short *products;
-    int f20;
-    int *limits;
-    int f28;
-    int *penalties;
-    int scale;
-    int f40;
-    short *vectors;
-    int vectorScale;
-    int vectorShift;
-    short *shared;
-    signed char *matrices;
-    int f64;
-    int matrixShift;
-    int *index;
-    int *order;
-    int f80[11];
-    struct Voice *voices;
-    int count;
-    short *ids;
-    short *voiceIds;
-    int *scores;
-    int *voiceScores;
-    int score;
-    int baseScore;
-    struct VoiceBest best;
-};
+#include "voices.h"
 
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int size);
-int Candidates_GetBest(struct Voices *voices, int max, int *num, short *ids, int *scores) __asm__("FUN_080cc8ae");
 int LogProbs_Normalize(int n, int *probs) __asm__("FUN_080cc964");
-int Voices_Score(struct Voices *voices, const int *in) __asm__("FUN_080cca24");
 
 #define ROUND_SHIFT(value, shift) \
     ((value) >= 0 ? ((value) + (1 << ((shift) - 1))) >> (shift) : -((-(value) + (1 << ((shift) - 1))) >> (shift)))
@@ -108,9 +56,9 @@ static inline int Voices_ScoreAll(struct Voices *voices, const int *in)
 {
     short vector[128];
     int count = 0;
-    int nvectors = voices->nvectors;
+    int nvectors = voices->count;
     int nmatrices = voices->nmatrices;
-    int size = voices->size;
+    int size = voices->width;
     short *ids = voices->ids;
     int *scores = voices->scores;
     const short *input = 0;
@@ -161,7 +109,7 @@ static inline int Voices_ScoreAll(struct Voices *voices, const int *in)
     if (order == 0) {
         for (id = 0; id < nvectors; id++) {
             if (voices->limits[id] <= 0x1ffff) {
-                scores[count] = voices->penalties[id];
+                scores[count] = voices->constants[id];
                 ids[count++] = id;
             }
         }
@@ -169,7 +117,7 @@ static inline int Voices_ScoreAll(struct Voices *voices, const int *in)
         for (i = 0; i < nvectors; i++) {
             id = order[i];
             if (voices->limits[id] <= 0x1ffff) {
-                scores[count] = voices->penalties[id];
+                scores[count] = voices->constants[id];
                 ids[count++] = id;
             }
         }
@@ -185,11 +133,11 @@ static inline int Voices_ScoreAll(struct Voices *voices, const int *in)
     for (b = 1; b <= nblocks; b++) {
         product = voices->products + offset;
         if (index == 0) {
-            shared = voices->shared + offset * nmatrices;
+            shared = voices->tables.shared + offset * nmatrices;
         } else {
-            matrices = voices->matrices + offset * nmatrices;
+            matrices = voices->tables.matrices + offset * nmatrices;
             input = vector + pos;
-            means = voices->vectors + pos * voices->nvectors;
+            means = voices->vectors + pos * voices->count;
         }
         if (pos + block > size)
             block = size - pos;
@@ -244,16 +192,16 @@ static inline int Voices_ScoreAll(struct Voices *voices, const int *in)
         score += best;
     }
     voices->score = score;
-    voices->count = nvectors;
+    voices->ncandidates = nvectors;
     return 0;
 }
 
 static inline int Voices_ScoreVoice(struct Voices *voices, const int *in, struct Voice *voice)
 {
-    int count = voices->count;
-    int size = voices->size;
-    int *offsets = voice->offsets;
-    int *means = voice->means;
+    int count = voices->ncandidates;
+    int size = voices->width;
+    int *offsets = voice->constants;
+    int *means = voice->vectors;
     short *ids = voices->ids;
     short *voiceIds = voices->voiceIds;
     int *scores = voices->scores;
@@ -301,7 +249,7 @@ int Voices_Score(struct Voices *voices, const int *in)
     int i;
 
     Voices_ScoreAll(voices, in);
-    Candidates_GetBest(voices, 10, &num, ids, scores);
+    Voices_GetCandidates(voices, 10, &num, ids, scores);
     score = LogProbs_Normalize(num, scores);
     score += voices->score;
     best->num = num;
@@ -311,12 +259,12 @@ int Voices_Score(struct Voices *voices, const int *in)
     }
     voice = voices->voices;
     if (voice != 0) {
-        StarRec_PAL_memcpy(voices->voiceScores, voices->scores, voices->count * 4);
-        StarRec_PAL_memcpy(voices->voiceIds, voices->ids, voices->count * 2);
+        StarRec_PAL_memcpy(voices->voiceScores, voices->scores, voices->ncandidates * 4);
+        StarRec_PAL_memcpy(voices->voiceIds, voices->ids, voices->ncandidates * 2);
         voices->baseScore = voices->score;
         do {
             Voices_ScoreVoice(voices, in, voice);
-            Candidates_GetBest(voices, 10, &num, ids, scores);
+            Voices_GetCandidates(voices, 10, &num, ids, scores);
             value = LogProbs_Normalize(num, scores);
             value += voices->score;
             if (value < score) {

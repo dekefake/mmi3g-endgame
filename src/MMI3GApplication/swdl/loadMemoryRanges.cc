@@ -42,24 +42,18 @@ int loadRanges(int, CDiagBuffer *data)
             unsigned at = 0;
             while (at < size) {
                 if ((short)(size - at) > 10) {
-                    register const unsigned char *entry __asm__("r2") = bytes + at;
-                    __asm__("" : "+r"(entry));
-                    register unsigned char high __asm__("r3") = *entry;
-                    register const unsigned char *second __asm__("r1") = entry;
-                    __asm__("" : "+r"(second), "+r"(entry));
+                    const unsigned char *entry = bytes + at;
+                    unsigned short id = entry[1] | entry[0] << 8;
                     entry += 6;
-                    unsigned length = *entry;
-                    unsigned id = *++second;
+                    unsigned short low = *entry;
                     entry--;
-                    length |= *entry-- << 8;
-                    register unsigned top __asm__("r1") = *entry--;
-                    register unsigned last __asm__("r2") = *entry;
-                    last <<= 8;
-                    top |= last;
-                    top <<= 16;
-                    __asm__("" : "+r"(top));
-                    length |= top;
-                    s_ranges.append(CMemoryRange(s_nextAddress, length, id | high << 8, 0));
+                    low = (*entry << 8) + low;
+                    entry--;
+                    unsigned short high = *entry;
+                    entry--;
+                    high = (*entry << 8) + high;
+                    unsigned length = low | high << 16;
+                    s_ranges.append(CMemoryRange(s_nextAddress, length, id, 0));
                     unsigned next = s_nextAddress;
                     s_nextAddress = next + length;
                     if (!length)

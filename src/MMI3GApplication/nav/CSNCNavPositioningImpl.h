@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CNavCoreRingSpeicher.h"
 #include "CNavDataBuffer.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -252,22 +253,6 @@ private:
     int m_4[3];
 };
 
-class CNavPosTimerListener {
-public:
-    CNavPosTimerListener();
-    virtual ~CNavPosTimerListener();
-    virtual void onTimer(const CNavTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CNavPosTimer : public CHBTimer {
-public:
-    CNavPosTimer(CNavPosTimerListener *listener);
-    ~CNavPosTimer();
-};
-
 class CNavPosRingReader {
 public:
     CNavPosRingReader();
@@ -294,7 +279,7 @@ private:
 class CSNCNavPositioningImpl : public CNavPosObject,
                                public CSNCNavPositioningStub,
                                public CNavPosEventReceiver,
-                               public CNavPosTimerListener,
+                               public CHBTimerListener,
                                public CNavPosRingReader {
 public:
     CSNCNavPositioningImpl();
@@ -305,7 +290,7 @@ public:
     virtual void requestCarPosDisplayFrequency(const CHBMessageAddress &client, const int &frequency) __asm__("FUN_081e6c10");
     virtual void readRingSpeicher() __asm__("FUN_081e77c8");
     virtual void processEvent() __asm__("FUN_081e77ec");
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081e7830");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081e7830");
     int takeOrder(CHBMessageAddress &client, int auftragsnummer) { return m_auftragVector.take(client, auftragsnummer); }
 
 private:
@@ -329,7 +314,7 @@ private:
     int m_sensorStatusCount;
     int m_sensorStatus;
     int m_hasPosition;
-    CNavPosTimer m_timer;
+    CHBTimer m_timer;
     CNavOrderVector m_auftragVector;
     int m_channelGRM;
     int m_channelMMI;

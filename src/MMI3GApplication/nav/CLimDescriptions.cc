@@ -25,6 +25,8 @@ public:
     int commit(int length, unsigned short value, char kind) __asm__("FUN_0938c154");
     void set(const int *data) __asm__("FUN_0938c1d8");
     const char *next() __asm__("FUN_0938c200");
+    int get0() const __asm__("FUN_08f014f4");
+    unsigned short get4() const __asm__("FUN_08f014e0");
 
 private:
     enum { Rounding = 3, SizeMask = 0xfffc };
@@ -133,4 +135,14 @@ const char *CLimDescriptions::next()
         m_index++;
     }
     return text;
+}
+
+int CLimDescriptions::get0() const
+{
+    return m_headSize;
+}
+
+unsigned short CLimDescriptions::get4() const
+{
+    return m_space;
 }

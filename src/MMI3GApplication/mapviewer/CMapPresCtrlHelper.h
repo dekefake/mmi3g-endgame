@@ -6,6 +6,7 @@
 #include "CHBString.h"
 #include "CSGMapAppClientBase.h"
 #include "MapPresCtrlConv.h"
+#include "CHBObject.h"
 
 class CMapPosition {
 public:
@@ -68,15 +69,6 @@ private:
     int m_capacity;
     CDestinationRequest *m_data;
     int m_default[11];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_data[4];
 };
 
 class CSGMapAppClient : public CSGMapAppClientBase {

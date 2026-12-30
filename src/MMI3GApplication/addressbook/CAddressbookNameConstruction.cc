@@ -23,6 +23,10 @@ class CAddressbookName {
 public:
     CAddressbookName();
     virtual ~CAddressbookName();
+    const CHBString &lastName() const __asm__("FUN_085bfb4c");
+    const CHBString &lastNameSound() const __asm__("FUN_085bfb5e");
+    const CHBString &firstName() const __asm__("FUN_085bfba0");
+    const CHBString &firstNameSound() const __asm__("FUN_085bfbb2");
 
     CHBString m_lastName;
     CHBString m_lastNameSound;
@@ -55,4 +59,24 @@ CAddressbookName::~CAddressbookName()
 
 CAddressbookUrl::~CAddressbookUrl()
 {
+}
+
+const CHBString &CAddressbookName::lastName() const
+{
+    return m_lastName;
+}
+
+const CHBString &CAddressbookName::lastNameSound() const
+{
+    return m_lastNameSound;
+}
+
+const CHBString &CAddressbookName::firstName() const
+{
+    return m_firstName;
+}
+
+const CHBString &CAddressbookName::firstNameSound() const
+{
+    return m_firstNameSound;
 }

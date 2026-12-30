@@ -10,6 +10,7 @@
 #include "CHBFontManager.h"
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void *operator new(unsigned size) __asm__("FUN_0807e738");
@@ -877,15 +878,6 @@ public:
     CBrowserProgressPtr m_progress;
 };
 
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[10];
-};
-
 struct CBrowserCallbacks {
     CBrowserCallbacks() { clearMemory(this, 0, sizeof(CBrowserCallbacks)); }
 
@@ -905,6 +897,7 @@ class CHBEZWorkerThread : public CHBWorkerThread {
 public:
     CHBEZWorkerThread(const CBrowserThreadSettings &settings);
     ~CHBEZWorkerThread();
+    virtual int run();
     virtual int execute() __asm__("FUN_083a7ea4");
     int currentPanel() const { return m_front->m_panel; }
     int isInitialized() const { return m_initialized; }

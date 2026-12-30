@@ -1,0 +1,111 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+
+class CHbNosibBase {
+public:
+    void call(int b, int c, int d) __asm__("FUN_08070170");
+};
+
+class CHbNosibForwarder : public CHbNosibBase {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_08070c64");
+};
+
+class CHbNosibBase_2 {
+public:
+    void call(int b, int c, int d) __asm__("FUN_0808273c");
+};
+
+class CHbNosibForwarder_2 : public CHbNosibBase_2 {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_08082d10");
+};
+
+class E0860ca4c {
+public:
+    void destroy(int b, int c, int d) __asm__("FUN_08609ae0");
+};
+
+class CHbNosibForwarder_8 : public E0860ca4c {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_0864d01c");
+};
+
+class CHbNosibForwarder_9 : public E0860ca4c {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_086ec494");
+};
+
+class CSPHSwdlLoggingClientBaseBase {
+public:
+    void call(int b, int c, int d) __asm__("FUN_08070064");
+};
+
+class CSPHSwdlLoggingClientBase : public CSPHSwdlLoggingClientBaseBase {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_08722c10");
+};
+
+class CHbNosibBase_5 {
+public:
+    void call(int b, int c, int d) __asm__("FUN_088deb6c");
+};
+
+class CHbNosibForwarder_11 : public CHbNosibBase_5 {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_088dec80");
+};
+
+class CHbNosibBase_6 {
+public:
+    void call(int b, int c, int d) __asm__("FUN_088dec80");
+};
+
+class CHbNosibForwarder_12 : public CHbNosibBase_6 {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_088dec98");
+};
+
+class UPD_ID_informationRipEvent : public CSPHSwdlLoggingClientBaseBase {
+public:
+    void forward(int b, int c, int d) __asm__("FUN_089bd7d4");
+};
+
+void CHbNosibForwarder::forward(int b, int c, int d)
+{
+    CHbNosibBase::call(b, c, d);
+}
+
+void CHbNosibForwarder_2::forward(int b, int c, int d)
+{
+    CHbNosibBase_2::call(b, c, d);
+}
+
+void CHbNosibForwarder_8::forward(int b, int c, int d)
+{
+    E0860ca4c::destroy(b, c, d);
+}
+
+void CHbNosibForwarder_9::forward(int b, int c, int d)
+{
+    E0860ca4c::destroy(b, c, d);
+}
+
+void CSPHSwdlLoggingClientBase::forward(int b, int c, int d)
+{
+    CSPHSwdlLoggingClientBaseBase::call(b, c, d);
+}
+
+void CHbNosibForwarder_11::forward(int b, int c, int d)
+{
+    CHbNosibBase_5::call(b, c, d);
+}
+
+void CHbNosibForwarder_12::forward(int b, int c, int d)
+{
+    CHbNosibBase_6::call(b, c, d);
+}
+
+void UPD_ID_informationRipEvent::forward(int b, int c, int d)
+{
+    CSPHSwdlLoggingClientBaseBase::call(b, c, d);
+}

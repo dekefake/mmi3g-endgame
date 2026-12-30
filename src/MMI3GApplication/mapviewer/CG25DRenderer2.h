@@ -39,7 +39,8 @@ public:
     void draw() __asm__("FUN_09326d54");
 
 private:
-    int m_0[12];
+    int m_0[8];
+    CScreenRect m_area;
 };
 
 struct SG25DBufferedRect {

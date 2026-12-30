@@ -95,6 +95,10 @@ class CNavRouteAreaList {
 public:
     unsigned count() const __asm__("FUN_08e3cf6c");
     const SNavRouteArea &at(int i) const __asm__("FUN_08e3cf8e");
+
+private:
+    int m_pad0;
+    unsigned m_count;
 };
 
 struct SNavTripDestination {
@@ -479,6 +483,7 @@ private:
     void readRing() __asm__("FUN_081ec9f0");
     void handleRouteSections(SRouteEvent *event) __asm__("FUN_081ec420");
     void handleReorderTripDefinition(SRouteEvent *event) __asm__("FUN_081ecff4");
+    void sendImportBusy() __asm__("FUN_081ec3c4");
     void readRI_GetRouteSections(const SNavCoreMessage *message) __asm__("FUN_081ec504");
     void readRI_NewRouteSectionEntered(const SNavCoreMessage *message) __asm__("FUN_081ec5a4");
     void readRP_RouteCalculate(const SNavCoreMessage *message) __asm__("FUN_081ec60c");
@@ -538,7 +543,8 @@ public:
     virtual void getRouteSectionsResult(const CHBMessageAddress &client, const unsigned short &handle, const unsigned char &isLast,
                                         const CNavDataBuffer &data);
     virtual void v32();
-    virtual void v33();
+    virtual void newRouteSectionEntered(const CHBMessageAddress &client, const unsigned short &handle, const int &first,
+                                        const int &second);
     virtual void reorderTripDefinitionResult(const CHBMessageAddress &client, const int &error, const CNavTripOrder &order);
     virtual void sendError(const CHBMessageAddress &client, const unsigned &request, const int &code, const int &detail);
     virtual void routeCalculateResult(const CHBMessageAddress &client, const unsigned short &handle);

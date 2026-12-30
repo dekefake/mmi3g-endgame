@@ -1,21 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct ExportOps {
-    int (*close)(struct ExportOps *ops);
-    int (*connect)(struct ExportOps *ops);
-    int (*send)(struct ChanRef *ref, void *msg);
-    int (*disconnect)(struct ExportOps *ops);
-    struct Chan *chan;
-};
-
 int SSSConfigMgr_Request(const char *path, void **mgr);
 int ConfigMgr_GetValueIntegerElem(void *mgr, const char *section, const char *key, int index, int *value);
-int GCFParse_Init(void **parser);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadCreate(void *thread, int (*fn)(struct Chan *), void *arg);
 int ExportConfig_Load(struct Chan *chan, void *config, struct ConfigSet *set) __asm__("FUN_080e3d3c");
-int ExportChannel_RegisterRemote(struct Chan *chan) __asm__("FUN_080e4114");
+int sExport_Register_Remote(struct Chan *chan) __asm__("FUN_080e4114");
 int ExportRemoteReadThread(struct Chan *chan) __asm__("FUN_080e4920");
 int ExportRemoteWriteThread(struct Chan *chan) __asm__("FUN_080e4bf4");
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");
@@ -84,11 +75,11 @@ int ExportChannel_Open(struct ExportOps *ops)
             if (blocking != 0 || chan->closed != 0) {
                 ExportChannel_SendInfo2Router(chan,
                     "configured for blocking connect, please start the sss with the speech_api_server");
-                err = ExportChannel_Connect(chan, 0, 10);
+                err = sExport_Connect(chan, 0, 10);
                 if (err == 0)
                     ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
             } else {
-                err = ExportChannel_Connect(chan, 1, 10);
+                err = sExport_Connect(chan, 1, 10);
                 if (err == 0)
                     ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
             }
@@ -123,10 +114,10 @@ int ExportChannel_Open(struct ExportOps *ops)
                     "ExportChannel_Run(): StarRec_PAL_ThreadCreate() for ExportRemoteReadThread failed, shutdown "
                     "service.");
                 ret = 4;
-            } else if (ExportChannel_RegisterRemote(chan) != 0) {
+            } else if (sExport_Register_Remote(chan) != 0) {
                 ExportChannel_Send(chan, "ExportChannel_Run(): sExport_Register_Remote() failed, shutdown service.");
                 ret = 4;
-            } else if (ExportChannel_RegisterLocal(chan) != 0) {
+            } else if (sExport_Register_Local(chan) != 0) {
                 ExportChannel_Send(chan, "ExportChannel_Run(): sExport_Register_Local() failed, shutdown service.");
                 ret = 4;
             } else {

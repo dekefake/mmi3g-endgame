@@ -50,19 +50,15 @@ int gs_fclose(gs_FILE *fp)
 int gs_fseek(gs_FILE *fp, long off, u32 whence) __asm__("FUN_08224500");
 int gs_fseek(gs_FILE *fp, long off, u32 whence)
 {
-    register int w __asm__("r6");
     switch (whence) {
     case 0:
-        w = 0;
-        break;
+        return fseek(fp, off, 0);
     case 1:
-        w = 1;
-        break;
+        return fseek(fp, off, 1);
     case 2:
-        w = 2;
-        break;
+        return fseek(fp, off, 2);
     }
-    return fseek(fp, off, w);
+    return fseek(fp, off, whence);
 }
 
 long gs_ftell(gs_FILE *fp) __asm__("FUN_08224580");

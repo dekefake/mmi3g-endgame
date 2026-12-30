@@ -154,6 +154,7 @@ int sss_write(void *handle, const void *data, unsigned int size)
 
 int sss_read(void *handle, void *data, unsigned int size, unsigned int *total)
 {
+    char *buf = NULL;
     int nread = 0;
     SSS *sss = handle;
     int err;
@@ -163,7 +164,7 @@ int sss_read(void *handle, void *data, unsigned int size, unsigned int *total)
             sss->error = SSS_ERR_PARAM;
         } else if (StarRec_PAL_MutexWait(sss->read_mutex) == 0) {
             if (sss->magic == SSS_MAGIC) {
-                register char *buf __asm__("r8") = data;
+                buf = data;
 
                 *total = 0;
                 sss->error = SSS_OK;

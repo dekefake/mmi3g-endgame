@@ -1,5 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV14CPhonePresCtrl=0x096f3f6c _ZN14CPhonePresCtrlD1Ev=0x089814b0 _ZN14CPhonePresCtrlD0Ev=0x089810f4 _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN10CPhoneBaseD2Ev=0x091b27b0 _ZN13CPhoneClientAD2Ev=0x09180978 _ZN13CPhoneClientBD2Ev=0x091333b8 _ZN19CPhoneTimerListenerD2Ev=0x080857fc _ZN16CPhoneDeviceBaseD2Ev=0x080753b4 _ZN10CPhoneStubD2Ev=0x08983774 _ZN14CPhoneListenerD2Ev=0x0913c370 _ZN13CPhoneClientCD2Ev=0x09160198 _ZN11CPhonePart1D1Ev=0x08993c7c _ZN11CPhonePart2D1Ev=0x089935b0 _ZN11CPhonePart3D1Ev=0x08990318 _ZN11CPhonePart4D1Ev=0x0898d568 _ZN11CPhonePart5D1Ev=0x0897c5ac _ZN11CPhonePart6D1Ev=0x0897e47c _ZN11CPhonePart7D1Ev=0x0898cbbc _ZN11CPhonePart8D1Ev=0x08980f64 _ZN11CPhonePart9D1Ev=0x0897e3ec _ZN12CPhonePart10D1Ev=0x08988f1c _ZN12CPhonePart11D1Ev=0x08987e60 _ZN12CPhonePart12D1Ev=0x08988624 _ZN12CPhonePart13D1Ev=0x08986f54 _ZN12CPhonePart14D1Ev=0x08984114 _ZN12CPhonePart15D1Ev=0x08984058 _ZN12CPhonePart16D1Ev=0x08985238 _ZN12CPhonePart17D1Ev=0x08732308 _ZN12CPhonePart18D1Ev=0x08983de0 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV14CPhonePresCtrl=0x096f3f6c _ZN14CPhonePresCtrlD1Ev=0x089814b0 _ZN14CPhonePresCtrlD0Ev=0x089810f4 _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN10CPhoneBaseD2Ev=0x091b27b0 _ZN13CPhoneClientAD2Ev=0x09180978 _ZN13CPhoneClientBD2Ev=0x091333b8 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CHBObjectD2Ev=0x080753b4 _ZN10CPhoneStubD2Ev=0x08983774 _ZN14CPhoneListenerD2Ev=0x0913c370 _ZN13CPhoneClientCD2Ev=0x09160198 _ZN11CPhonePart1D1Ev=0x08993c7c _ZN11CPhonePart2D1Ev=0x089935b0 _ZN11CPhonePart3D1Ev=0x08990318 _ZN11CPhonePart4D1Ev=0x0898d568 _ZN11CPhonePart5D1Ev=0x0897c5ac _ZN11CPhonePart6D1Ev=0x0897e47c _ZN11CPhonePart7D1Ev=0x0898cbbc _ZN11CPhonePart8D1Ev=0x08980f64 _ZN11CPhonePart9D1Ev=0x0897e3ec _ZN12CPhonePart10D1Ev=0x08988f1c _ZN12CPhonePart11D1Ev=0x08987e60 _ZN12CPhonePart12D1Ev=0x08988624 _ZN12CPhonePart13D1Ev=0x08986f54 _ZN12CPhonePart14D1Ev=0x08984114 _ZN12CPhonePart15D1Ev=0x08984058 _ZN12CPhonePart16D1Ev=0x08985238 _ZN12CPhonePart17D1Ev=0x08732308 _ZN12CPhonePart18D1Ev=0x08983de0 */
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
+#include "CHBObject.h"
+
 class CPhoneBase {
 public:
     ~CPhoneBase();
@@ -189,23 +194,6 @@ public:
     ~CPhoneClientB();
 };
 
-class CPhoneTimerListener {
-public:
-    ~CPhoneTimerListener();
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    int m_4[3];
-};
-
-class CPhoneDeviceBase {
-public:
-    ~CPhoneDeviceBase();
-    virtual void slot0();
-    virtual void slot1();
-    int m_4[4];
-};
-
 class CPhoneStub {
 public:
     ~CPhoneStub();
@@ -281,13 +269,6 @@ class CPhoneClientC : public CPhoneClientCFirst, public CPhoneClientCSecond {
 public:
     ~CPhoneClientC();
     void detach(unsigned mask, int flags) __asm__("FUN_09160314");
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    int m_0[4];
 };
 
 class CPhoneDeletable {
@@ -394,8 +375,8 @@ struct CPhonePart18 {
 class CPhonePresCtrl : public CPhoneBase,
                        public CPhoneClientA,
                        public CPhoneClientB,
-                       public CPhoneTimerListener,
-                       public CPhoneDeviceBase,
+                       public CHBTimerListener,
+                       public CHBObject,
                        public CPhoneStub,
                        public CPhoneListener,
                        public CPhoneClientC {

@@ -1,0 +1,166 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CMapviewerAllocBase {
+public:
+    int release(int b, int c, int d) __asm__("FUN_0807e414");
+};
+
+class CMapviewerForwarder : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804db80");
+};
+
+class CMapviewerForwarder_2 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804e360");
+};
+
+class CMapviewerForwarder_3 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804e408");
+};
+
+class CMapviewerForwarder_4 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804e498");
+};
+
+class CMapviewerForwarder_5 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804e528");
+};
+
+class CMapviewerForwarder_6 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0804e5b8");
+};
+
+class CHBNameOrder {
+public:
+    int compare(const char *const &a, const char *const &b) const __asm__("FUN_08073e10");
+};
+
+class CMapviewerForwarder_11 : public CHBNameOrder {
+public:
+    int forward(const char *const &a, const char *const &b) __asm__("FUN_08074144");
+};
+
+class CMapviewerBase_5 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08076a5c");
+};
+
+class CMapviewerForwarder_12 : public CMapviewerBase_5 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_080765e4");
+};
+
+class CG3dJVSymbolicFork2 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_080cd544");
+};
+
+class CMapviewerBase_7 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0804d260");
+};
+
+class CMapviewerForwarder_14 : public CMapviewerBase_7 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08cf9268");
+};
+
+class CMapviewerBase_8 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_08d0a04c");
+};
+
+class CMapviewerForwarder_15 : public CMapviewerBase_8 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08d0a9fc");
+};
+
+class CGNamingTexturedInitializer : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0927dfcc");
+};
+
+class CGNamingTexturedInitializer_2 : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0927e014");
+};
+
+class CGMapNameCityText : public CMapviewerAllocBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0927e05c");
+};
+
+int CMapviewerForwarder::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_2::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_3::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_4::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_5::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_6::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_11::forward(const char *const &a, const char *const &b)
+{
+    return compare(a, b);
+}
+
+int CMapviewerForwarder_12::forward(int b, int c, int d)
+{
+    return CMapviewerBase_5::call(b, c, d);
+}
+
+int CG3dJVSymbolicFork2::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CMapviewerForwarder_14::forward(int b, int c, int d)
+{
+    return CMapviewerBase_7::call(b, c, d);
+}
+
+int CMapviewerForwarder_15::forward(int b, int c, int d)
+{
+    return CMapviewerBase_8::call(b, c, d);
+}
+
+int CGNamingTexturedInitializer::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CGNamingTexturedInitializer_2::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}
+
+int CGMapNameCityText::forward(int b, int c, int d)
+{
+    return CMapviewerAllocBase::release(b, c, d);
+}

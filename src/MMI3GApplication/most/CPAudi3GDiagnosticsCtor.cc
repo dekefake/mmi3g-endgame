@@ -1,6 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CDiagnosticsSlaveC2Ev=0x0904162c _ZN12CLogListenerC2Ev=0x08de84b8 _ZN14CTimerListenerC2Ev=0x0808581c _ZN11CReportDataC1Ev=0x0874906c _ZN6CTimerC1EP14CTimerListener=0x08094968 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _Znaj=0x0807e760 _ZTV19CPAudi3GDiagnostics=0x095df950 _ZN19CPAudi3GDiagnosticsC1EP15CDiagnosticsLog=0x08749d50 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CDiagnosticsSlaveC2Ev=0x0904162c _ZN12CLogListenerC2Ev=0x08de84b8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN11CReportDataC1Ev=0x0874906c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _Znaj=0x0807e760 _ZTV19CPAudi3GDiagnostics=0x095df950 _ZN19CPAudi3GDiagnosticsC1EP15CDiagnosticsLog=0x08749d50 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -31,21 +34,6 @@ private:
     int m_4[3];
 };
 
-class CTimerListener {
-public:
-    CTimerListener();
-    virtual ~CTimerListener();
-private:
-    int m_4[3];
-};
-
-class CTimer {
-public:
-    CTimer(CTimerListener *listener);
-private:
-    int m_0[4];
-};
-
 class CChannelList {
 public:
     int count() const { return m_count; }
@@ -63,13 +51,6 @@ struct CReportData {
     CChannelList m_8;
 };
 
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-private:
-    int m_0[6];
-};
-
 class CDiagnosticsLog {
 public:
     void registerListener(unsigned id, CLogListener *listener) __asm__("FUN_08de7c1c");
@@ -77,7 +58,7 @@ public:
 
 class CGSyncSourceSRM;
 
-class CPAudi3GDiagnostics : public CDiagnosticsSlave, public CLogListener, public CTimerListener {
+class CPAudi3GDiagnostics : public CDiagnosticsSlave, public CLogListener, public CHBTimerListener {
 public:
     CPAudi3GDiagnostics(CDiagnosticsLog *log);
     virtual ~CPAudi3GDiagnostics();
@@ -90,14 +71,14 @@ private:
     int m_44;
     CDiagnosticsLog *m_48;
     CReportData m_52;
-    CTimer m_76;
+    CHBTimer m_76;
     int m_state;
     unsigned m_96;
     int m_100;
     int m_104;
     int m_108;
     CHBMemoryStream m_112;
-    CTimer m_136;
+    CHBTimer m_136;
     CGSyncSourceSRM *m_152;
 };
 

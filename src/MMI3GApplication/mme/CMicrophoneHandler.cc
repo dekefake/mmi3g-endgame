@@ -62,10 +62,9 @@ int IntList::lastIndexOf(const int &v) const
     int i = -1;
     if (m_count > 0) {
         i = m_count;
-    again:
-        i--;
-        if (i != -1 && v != m_data[i])
-            goto again;
+        do {
+            i--;
+        } while (i != -1 && v != m_data[i]);
     }
     return i;
 }

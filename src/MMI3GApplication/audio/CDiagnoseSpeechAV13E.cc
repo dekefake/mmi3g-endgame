@@ -7,6 +7,11 @@ int h08676a30(char *p) __asm__("FUN_08676a30");
 void u0862fa84(char *s, const int &v) __asm__("FUN_0862fa84");
 void f0860c6bc(char *self) __asm__("FUN_0860c6bc");
 
+static inline bool isZero(int value)
+{
+    return value == 0;
+}
+
 void f0860c6bc(char *self)
 {
     char *s = self + 40;
@@ -14,11 +19,7 @@ void f0860c6bc(char *self)
     a08630500(s);
     int k = k0860c630(self);
     int y = h08676a30(g08681224());
-    if (y == 0) {
-        if (k != 0)
-            goto done;
-    }
-    v = 1;
-done:
+    if (!(isZero(y) && !isZero(k)))
+        v = 1;
     u0862fa84(s, (int)v);
 }

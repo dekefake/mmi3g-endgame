@@ -1,28 +1,19 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV22CTunerRequestQueueBase=0x0951b210 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN22CTunerRequestQueueBaseD2Ev=0x08443de4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV22CTunerRequestQueueBase=0x0951b210 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN22CTunerRequestQueueBaseD2Ev=0x08443de4 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[28];
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
+#include "CHBStubBase.h"
+#include "CHBMemoryStream.h"
 
 class CTunerRequestQueueBase : public CHBStubBase {
 public:
+    CTunerRequestQueueBase();
     virtual ~CTunerRequestQueueBase();
 
 private:
-    CMostPayload m_116;
+    int m_108[2];
+    CHBMemoryStream m_116;
 };
 
 CTunerRequestQueueBase::~CTunerRequestQueueBase()

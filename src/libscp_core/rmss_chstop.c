@@ -24,7 +24,7 @@ int sRmss_ChStop(RmssStopCh *ch)
 {
     int ret = 0;
     RmssStop *p;
-    register RmssStop *t __asm__("r4");
+    RmssStop *t;
 
     if (ch == NULL) {
         CDM_ThrowMsg(NULL, "sRmss_ChStop(): invalid parameter \"pChannel\".", rmssFile2, 651, 1, 1);

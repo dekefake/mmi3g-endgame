@@ -72,14 +72,6 @@ long long f087a3108(char *self)
     return *(long long *)(self + 0xfc + 8);
 }
 
-void sub087a4780(int a, int b) __asm__("FUN_087a4780");
-void f087a4ab8() __asm__("FUN_087a4ab8");
-
-void f087a4ab8()
-{
-    sub087a4780(0, 0xffff);
-}
-
 struct S087a4b3c {
     int m_0;
     int m_4;

@@ -5,6 +5,7 @@ public:
     unsigned maxForward() __asm__("FUN_089c5d58");
     unsigned maxBackward() __asm__("FUN_089c5d6a");
     void construct() __asm__("FUN_089c6244");
+    unsigned adjustPeriod() __asm__("FUN_089c5dc4");
 
 private:
     int m_0;
@@ -29,4 +30,9 @@ void CSGTimeClock::construct()
 {
     m_0 = 0;
     m_0 = SGTimeClockShm::createShm();
+}
+
+unsigned CSGTimeClock::adjustPeriod()
+{
+    return 120;
 }

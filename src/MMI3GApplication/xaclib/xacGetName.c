@@ -116,52 +116,50 @@ int xacGetName(unsigned name, char *text, int size)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_nameLocked, name);
-        goto failed;
-    }
-    if (xacReadNameChunk(state, name, 1, &chunk))
-        goto failed;
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk.m_count)
-        goto failed;
-    entry = chunk.m_entries + (index & ~15);
-    data = chunk.m_texts + xacReadLong(chunk.m_blocks + (index >> 4) * 12 + 8);
-    last = (chunk.m_count - 1) & ~15;
-    count = index < last ? 16 : chunk.m_count - last;
-    position = name & 15;
-    if (position >= count)
-        goto failed;
-    for (i = 0; i <= position; i++) {
-        data = xacUnpackName(chunk.m_tokens, data, entry->m_flags & 31, 0, state->m_reserved278c, 224);
-        if (!data) {
-            xacTrace(s_nameBadText, name);
-            goto failed;
-        }
-        if ((name & 0xc0000000) == 0xc0000000) {
-            data = xacSkipPoiDetails(&chunk, entry, data);
-            if (!data) {
-                xacTrace(s_nameBadPoi, name);
-                goto failed;
+    } else if (!xacReadNameChunk(state, name, 1, &chunk)) {
+        index = xacNameIndex(name);
+        if (index >= 0 && index < chunk.m_count) {
+            entry = chunk.m_entries + (index & ~15);
+            data = chunk.m_texts + xacReadLong(chunk.m_blocks + (index >> 4) * 12 + 8);
+            last = (chunk.m_count - 1) & ~15;
+            count = index < last ? 16 : chunk.m_count - last;
+            position = name & 15;
+            if (position < count) {
+                for (i = 0; i <= position; i++) {
+                    data = xacUnpackName(chunk.m_tokens, data, entry->m_flags & 31, 0, state->m_reserved278c, 224);
+                    if (!data) {
+                        xacTrace(s_nameBadText, name);
+                        goto failed;
+                    }
+                    if ((name & 0xc0000000) == 0xc0000000) {
+                        data = xacSkipPoiDetails(&chunk, entry, data);
+                        if (!data) {
+                            xacTrace(s_nameBadPoi, name);
+                            goto failed;
+                        }
+                    } else {
+                        if ((unsigned char)entry->m_flags >> 6 & 1) {
+                            if (chunk.m_count > 0x10000)
+                                data += 3;
+                            else
+                                data += 2;
+                        }
+                        if (entry->m_flags < 0)
+                            data = skipLinks(data, chunk.m_place);
+                    }
+                    entry++;
+                }
+                strncpy(text, state->m_reserved278c, size);
+                text[size - 1] = 0;
+                if (mark != xacCheckMark()) {
+                    xacTrace(s_nameChanged, name);
+                } else {
+                    xacUnlock(g_nameLock, 2258);
+                    return 0;
+                }
             }
-        } else {
-            if ((unsigned char)entry->m_flags >> 6 & 1) {
-                if (chunk.m_count > 0x10000)
-                    data += 3;
-                else
-                    data += 2;
-            }
-            if (entry->m_flags < 0)
-                data = skipLinks(data, chunk.m_place);
         }
-        entry++;
     }
-    strncpy(text, state->m_reserved278c, size);
-    text[size - 1] = 0;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_nameChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_nameLock, 2258);
-    return 0;
 failed:
     xacUnlock(g_nameLock, 2263);
     return -1;

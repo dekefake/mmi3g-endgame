@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV16Ctemicscpsacimpl=0x09727980 _ZN16CtemicscpsacimplC1Ev=0x089ece84 _ZN16CtemicscpsacimplD1Ev=0x089ecdac _ZN16CtemicscpsacimplD0Ev=0x089eccd8 _ZN16CtemicscpSACStubC2Ev=0x089edbf8 _ZN16CtemicscpSACStubD2Ev=0x089edc38 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN17CSACEventReceiverC2Ev=0x089ece60 _ZN17CSACEventReceiverD2Ev=0x089ecc9c _ZN9CtemicSacC1EPKci=0x0923a8e8 _ZN9CHBThreadC1EPKci=0x08c77d14 _ZN9CHBThreadD1Ev=0x08c779a4 _ZN12CtemicSACJobC1Ev=0x089ecfd0 _ZThn136_N16Ctemicscpsacimpl12processEventERK16CSACMessageEvent=0x089ecc18 _ZThn136_N16CtemicscpsacimplD1Ev=0x089ecd90 _ZThn116_N16CtemicscpsacimplD1Ev=0x089ecda0 _ZThn136_N16CtemicscpsacimplD0Ev=0x089eccbc _ZThn116_N16CtemicscpsacimplD0Ev=0x089ecccc */
 #include "Ctemicscpsacimpl.h"
 
+void *operator new(unsigned size) throw();
+
 extern const char openCalled[] __asm__("s_097279f8");
 extern const char readerThread[] __asm__("s_09727a1c");
 extern const char eventReceived[] __asm__("s_09727a2c");
@@ -79,7 +81,7 @@ void Ctemicscpsacimpl::requestClose()
     unsigned closed = 0;
     CHBTrace trace(&sacServiceTrace);
     if (m_sac)
-        closed = m_sac->close();
+        closed = m_sac->reset();
     else
         responseClose(3);
     responseClose(mapResult(closed));
@@ -112,4 +114,10 @@ Ctemicscpsacimpl::~Ctemicscpsacimpl()
         delete m_sac;
         m_sac = 0;
     }
+}
+
+CHBObject *createCtemicscpsacimpl() __asm__("FUN_0804f600");
+CHBObject *createCtemicscpsacimpl()
+{
+    return new Ctemicscpsacimpl;
 }

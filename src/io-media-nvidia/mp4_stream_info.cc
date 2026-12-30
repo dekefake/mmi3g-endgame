@@ -105,11 +105,8 @@ int mp4_rd_audio_info(void *r, Mp4AudioInfo *out)
             idx = ((p[0] & 7) << 1) | ((p[1] & 0x80) >> 7);
             if (idx == 15) {
                 out->channels = (p[4] & 0x78) >> 3;
-                register char *q __asm__("r2") = dsi->data + 1;
-                u32 rate = (unsigned char)(*q++ << 1) << 16;
-                rate |= *q++ << 9;
-                rate |= *q++ << 1;
-                rate |= (*q & 0x80) >> 7;
+                u32 rate = ((unsigned char)(dsi->data[1] << 1) << 16)
+                    | (dsi->data[2] << 9) | (dsi->data[3] << 1) | ((dsi->data[4] & 0x80) >> 7);
                 out->rate = rate;
             } else {
                 u32 ch = (p[1] & 0x78) >> 3;

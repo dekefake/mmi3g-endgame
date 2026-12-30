@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct SttsMap {
-    int count;
-    char **keys;
-    char **values;
-    char *text;
-};
-
 int SttsText_Load(const char *path, struct SttsMap *map) __asm__("FUN_080dd7f0");
 
 int SttsText_Load(const char *path, struct SttsMap *map)

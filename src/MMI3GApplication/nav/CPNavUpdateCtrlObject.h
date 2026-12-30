@@ -4,6 +4,7 @@
 #pragma interface
 #include "CHBString.h"
 #include "CNavStringList.h"
+#include "CHBTimerListener.h"
 
 class CNavUpdateNavClientProxy {
 public:
@@ -120,16 +121,6 @@ class CNavUpdateSwdlClient : public CNavUpdateSwdlClientProxy, public CNavUpdate
 public:
     CNavUpdateSwdlClient();
     ~CNavUpdateSwdlClient();
-};
-
-class CNavUpdateTimerListener {
-public:
-    CNavUpdateTimerListener();
-    ~CNavUpdateTimerListener();
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-
-protected:
-    int m_4[3];
 };
 
 class CNavUpdatePersistenceClientProxy {
@@ -278,7 +269,7 @@ private:
 class CPNavUpdateCtrlObject : public CNavUpdateNavClient,
         public CNavUpdateMediaClient,
         public CNavUpdateSwdlClient,
-        public CNavUpdateTimerListener,
+        public CHBTimerListener,
         public CNavUpdatePersistenceClient,
         public CNavUpdateHydraClient,
         public CNavUpdateOnOffClient {

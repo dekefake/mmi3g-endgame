@@ -14,6 +14,11 @@ public:
     const CRBDiagConnection *first() const __asm__("FUN_093a6e66");
     const CRBDiagConnection *unknown() const __asm__("FUN_093a6e76");
     const CRBDiagConnection *find(unsigned id, unsigned char size) const __asm__("FUN_093a7fa4");
+
+private:
+    int m_pad0[11];
+    const CRBDiagConnection *m_44;
+    const CRBDiagConnection *m_unknown;
 };
 
 class CRBDiagProcessor {

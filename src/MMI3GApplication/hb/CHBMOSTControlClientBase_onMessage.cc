@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: */
 #include "CHBMOSTControlClientBase.h"
+#include "CHBMessage.h"
 
 extern const char fileName[] __asm__("s_09801534");
-
-class CHBMessage {
-public:
-    int m_0[6];
-    int m_kind;
-    unsigned m_id;
-    int m_sequence;
-};
 
 void CHBMOSTControlClientBase::onMessage(CHBMessage *msg)
 {
@@ -19,7 +12,7 @@ void CHBMOSTControlClientBase::onMessage(CHBMessage *msg)
         hbAssertFailed(161, fileName);
         return;
     }
-    int kind = msg->m_kind;
+    int kind = msg->m_type;
     unsigned id = msg->m_id;
     m_sequence = msg->m_sequence;
     switch (kind) {

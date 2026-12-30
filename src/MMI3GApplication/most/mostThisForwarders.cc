@@ -1,0 +1,102 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
+
+class CMostBase {
+public:
+    int call(int b, int c, int d) __asm__("FUN_080668dc");
+};
+
+class CMostForwarder : public CMostBase {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_08066914");
+};
+
+class CMostBase_4 {
+public:
+    int call(int b, int c, int d) __asm__("FUN_0808efc8");
+};
+
+class CMostForwarder_4 : public CMostBase_4 {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0808f000");
+};
+
+class CMostForwarder_7 : public CHBString {
+public:
+    void forward(int n) __asm__("FUN_08c57bf4");
+};
+
+class CHBCentralResourceManager {
+public:
+    int findJob(int b) __asm__("FUN_09046bdc");
+};
+
+class CGCRM : public CHBCentralResourceManager {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_09046cd4");
+};
+
+class CHBFunctionMethod {
+public:
+    int finishSession(int b) __asm__("FUN_080ae940");
+};
+
+class CHBFunctionMoveArrayWindow : public CHBFunctionMethod {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0923fadc");
+};
+
+class CHBFunctionDynArrayIns : public CHBFunctionMethod {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_09240cac");
+};
+
+class CHBFunctionDynArrayDel : public CHBFunctionMethod {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_0924159c");
+};
+
+class CHBFunctionDestroyArrayWindow : public CHBFunctionMethod {
+public:
+    int forward(int b, int c, int d) __asm__("FUN_09241a98");
+};
+int CMostForwarder::forward(int b, int c, int d)
+{
+    return CMostBase::call(b, c, d);
+}
+
+int CMostForwarder_4::forward(int b, int c, int d)
+{
+    return CMostBase_4::call(b, c, d);
+}
+
+void CMostForwarder_7::forward(int n)
+{
+    truncate(n);
+}
+
+int CGCRM::forward(int b, int c, int d)
+{
+    return CHBCentralResourceManager::findJob(b);
+}
+
+int CHBFunctionMoveArrayWindow::forward(int b, int c, int d)
+{
+    return CHBFunctionMethod::finishSession(b);
+}
+
+int CHBFunctionDynArrayIns::forward(int b, int c, int d)
+{
+    return CHBFunctionMethod::finishSession(b);
+}
+
+int CHBFunctionDynArrayDel::forward(int b, int c, int d)
+{
+    return CHBFunctionMethod::finishSession(b);
+}
+
+int CHBFunctionDestroyArrayWindow::forward(int b, int c, int d)
+{
+    return CHBFunctionMethod::finishSession(b);
+}

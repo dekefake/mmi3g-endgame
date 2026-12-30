@@ -11,7 +11,7 @@ struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst 
                                                               const char *domain, const char *mode)
 {
     struct PromptDomain *elem = 0;
-    dynstring_t *key = 0;
+    struct DynString *key = 0;
     int count = 0;
     int ok = 0;
     unsigned int len;
@@ -65,7 +65,7 @@ struct PromptDomain *prompterCreatePreProcDataDomainArrayElem(struct PromptInst 
                 } else if (dynstring_sprintf(key, "%s_%s", "Prompter_HandleCount", elem->name) != 0) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterCreatePreProcDataDomainArrayElem: dynstring_sprintf() failed");
-                } else if (ConfigMgr_GetValueIntegerElemDef(config, inst->params->svcName, key->str, 0, 0, 20, 1,
+                } else if (ConfigMgr_GetValueIntegerElemDef(config, inst->params->svcName, key->text, 0, 0, 20, 1,
                                                             &count) != 0) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterCreatePreProcDataDomainArrayElem: ConfigMgr_GetValueIntegerElemDef() failed");

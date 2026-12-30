@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavLISelectionOptionC1Ev=0x08e3b674 _ZN21CNavLISelectionOptionD1Ev=0x08e3b6a0 _ZNK7CHBListI21CNavLISelectionOptionEixEi=0x08e3b4b0 _ZN7CHBListI21CNavLISelectionOptionE6appendERKS0_=0x081e3bfc */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavLISelectionOptionC1Ev=0x08e3b674 _ZN21CNavLISelectionOptionD1Ev=0x08e3b6a0 _ZNK7CHBListI21CNavLISelectionOptionEixEi=0x08e3b4b0 _ZN7CHBListI21CNavLISelectionOptionE6appendERKS0_=0x081e3bfc */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavLISelectionOption>;
@@ -11,7 +11,7 @@ extern const char writeCaller[] __asm__("s_09869e14");
 void reportFatal(int line, const char *file) __asm__("FUN_08084cfc");
 void clearOptions(CHBList<CNavLISelectionOption> *options) __asm__("FUN_081e3a54");
 
-bool CNavLISelectionOptionVector::readFromStream(const CMostPayload &payload)
+bool CNavLISelectionOptionVector::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     int size = 0;

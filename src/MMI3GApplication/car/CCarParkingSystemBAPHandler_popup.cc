@@ -40,6 +40,7 @@ public:
     void logPopup(int set, const char *where, int status) __asm__("FUN_08872378");
     void sendCancelPopup(int a, const int &v) __asm__("FUN_08870524");
     void sendShowPopup(const int &v) __asm__("FUN_088706b0");
+    int get36() const __asm__("FUN_08870198");
 
     inline int checkA(int v) { return checkA_(v); }
     inline int askChime(int v) { return askChime_(v); }
@@ -106,24 +107,24 @@ void CCarParkingSystemBAPHandler::sendCancelPopup(int a, const int &v)
     CHBTrace trace(&traceCancelPopup);
     logPopup(0, sCancelPopupName, statusReceived);
     trace.info(sCancelPopupInfo, v);
-    if (enabled != 1)
-        goto end;
-    currentPopup = 0;
-    if (isChimeReady() && (checkA(1) || askChime(1) || checkC(1) || checkD(1))) {
-        cancelChime(1);
-        displayStatus = 0;
-        popupFlag = 0;
-        if (isChimeAvailable()) {
-            hideChime(1);
-            return;
+    const bool isEnabled = enabled == 1;
+    if (isEnabled) {
+        currentPopup = 0;
+        if (isChimeReady() && (checkA(1) || askChime(1) || checkC(1) || checkD(1))) {
+            cancelChime(1);
+            displayStatus = 0;
+            popupFlag = 0;
+            if (isChimeAvailable()) {
+                hideChime(1);
+                return;
+            }
+        }
+        if (isChimeAvailable() && (checkA(2) || askChime(2) || checkC(2) || checkD(2) || checkE())) {
+            hideChime(2);
+            displayStatus = 0;
+            popupFlag = 0;
         }
     }
-    if (isChimeAvailable() && (checkA(2) || askChime(2) || checkC(2) || checkD(2) || checkE())) {
-        hideChime(2);
-        displayStatus = 0;
-        popupFlag = 0;
-    }
-end:;
 }
 
 void CCarParkingSystemBAPHandler::sendShowPopup(const int &v)
@@ -162,4 +163,43 @@ void CCarParkingSystemBAPHandler::sendShowPopup(const int &v)
             }
         }
     }
+}
+
+int CCarParkingSystemBAPHandler::checkA_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 1 && propByte((char *)resolveParking(handle) + 0x388) == 1)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 1 && propByte((char *)resolveRvc(handle) + 0x2c8) == 1)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkC_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 2)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 2)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkD_(const int &v)
+{
+    if (v == 1 && propByte((char *)resolveParking(handle) + 0x370) == 1)
+        return 1;
+    if (v == 2 && propByte((char *)resolveRvc(handle) + 0x2b0) == 1)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::checkE()
+{
+    if (propByte((char *)resolveRvc(handle) + 0x2b0) == 255 && propByte((char *)resolveRvc(handle) + 0x2c8) == 0)
+        return 1;
+    return 0;
+}
+
+int CCarParkingSystemBAPHandler::get36() const
+{
+    return ready;
 }

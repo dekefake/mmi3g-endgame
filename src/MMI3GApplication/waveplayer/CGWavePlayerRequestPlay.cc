@@ -114,10 +114,10 @@ void CGWavePlayerRequestPlay::processWaveSynthesizer(SMOSTMessage *msg)
     }
 }
 
-void CGWavePlayerRequestPlay::processWavePlayFinish(int reason)
+void CGWavePlayerRequestPlay::processWavePlayFinish(SMOSTMessage *msg)
 {
     CHBTrace trace(&traceRequestPlay);
-    m_player->processWavePlayFinish(reason);
+    m_player->processWavePlayFinish(msg);
     if (!m_previous) {
         trace.error(sNoPreviousFinish);
     } else if (m_previous->id() == STATE_REQUEST_STOP) {

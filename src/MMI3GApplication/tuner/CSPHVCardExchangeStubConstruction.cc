@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV21CSPHVCardExchangeStub=0x099dabe8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN21CSPHVCardExchangeStubC2Ev=0x091c36fc */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[34];
-};
+#include "CHBStubBase.h"
 
 class CSPHVCardExchangeStub : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CSPHVCardExchangeStub();
 
 private:
+    int m_108[8];
     int m_140;
     int m_144;
     int m_148;

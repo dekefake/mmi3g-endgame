@@ -13,7 +13,7 @@ int SttsConfig_GetLicenseDir(struct SttsConfig *config, struct DynString *dir)
     } else if (dynstring_reset(dir) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->stts->name, "license_dir", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->lang->text, "license_dir", &value, &size);
         if (err != 0 && err != 9) {
             ret = 1;
         } else if (err == 0) {

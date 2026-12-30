@@ -3,30 +3,8 @@
 
 #pragma interface
 #include "CHBString.h"
-
-class CHBEventHandler {
-public:
-    CHBEventHandler();
-    virtual ~CHBEventHandler();
-    virtual void vf08();
-    virtual void vf0c();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBEventHandler *owner);
-
-private:
-    int m_0[4];
-};
-
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_timer;
-};
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CCallListFSMContext;
 
@@ -48,9 +26,10 @@ private:
     int m_4[3];
 };
 
-class CCallListFSM : public CHBEventHandler, public CCallListFSMTriggers {
+class CCallListFSM : public CHBTimerListener, public CCallListFSMTriggers {
 public:
     CCallListFSM(CCallListFSMContext *context);
+    virtual void vf0c();
     void processEvent(const CHBTimerEvent &event) __asm__("FUN_0921bd18");
     void onTimerDisconnectTimeout() __asm__("FUN_0921bbec");
     void onTimerNoExtendedReleaseCauseUpdate() __asm__("FUN_0921baa4");

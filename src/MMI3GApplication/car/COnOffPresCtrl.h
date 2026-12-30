@@ -4,6 +4,7 @@
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "CStarterHandler.h"
+#include "CHBTimer.h"
 
 extern const CHBTraceInfo tiRebootSystem __asm__("d_09d01c14");
 extern const CHBTraceInfo tiPowerState __asm__("d_09d01d04");
@@ -70,31 +71,12 @@ extern const char sBEMBreakdownTimer[] __asm__("s_096a7c14");
 extern const char sStartupTimer[] __asm__("s_096a7c4c");
 extern const CHBTraceInfo tiStartNetworkRequest __asm__("d_09d01df4");
 
-class CTimerClient {
+class CHBTimerListener {
 public:
-    CTimerClient();
-    virtual ~CTimerClient();
+    CHBTimerListener();
+    virtual ~CHBTimerListener();
     virtual void onEvent();
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CTimerClient *client);
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-    int isActive() const { return m_0[3] != 0; }
-
-private:
-    int m_0[4];
-};
-
-class CSGEvent {
-public:
-    int m_0[5];
-    const CHBTimer *timer;
 };
 
 class CMOSTClientHead {
@@ -680,7 +662,7 @@ struct CTimeService;
 struct COnOffPresCtrl : COnOffOwner, CPresCtrlBase, CListener, CPowerStateListener, CStartupListener, COnOffProxy,
                         CPersistence, CNaviSubSystem, CDevCtrlListener, CPersistenceClient, CKeyPanelListener,
                         CBtListener, CTelephonyListener, CPhoneListener, CSoundListener, CAttributeListener,
-                        CCarServiceClient, CKombiListener, CPersistencySysListener, CPackageListener, CTimerClient,
+                        CCarServiceClient, CKombiListener, CPersistencySysListener, CPackageListener, CHBTimerListener,
                         CHddListener, CPlayerListener {
     COnOffPresCtrl();
     virtual void v13();
@@ -806,7 +788,7 @@ struct COnOffPresCtrl : COnOffOwner, CPresCtrlBase, CListener, CPowerStateListen
     void persistenceStored() __asm__("FUN_088d6e58");
     void persistenceRestored() __asm__("FUN_088d6b5c");
     void startNetwork() __asm__("FUN_088d77fc");
-    void processTimerEvent(const CSGEvent &ev) __asm__("FUN_088d927c");
+    void processTimerEvent(const CHBTimerEvent &ev) __asm__("FUN_088d927c");
     void childProcessDied(int pid) __asm__("FUN_088d7dac");
     void checkNetworkReady() __asm__("FUN_088d9c74");
     void dumpUptime() __asm__("FUN_088d9988");

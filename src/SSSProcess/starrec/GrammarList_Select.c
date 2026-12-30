@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-int Grammar_Clear(struct Grammar *grammar) __asm__("FUN_08110540");
-int GrammarList_Select(struct GrammarList *list, int which, int skip, int margin, int limit, int recheck)
-    __asm__("FUN_08110578");
-
 #define NO_SCORE 2500000
 
 static inline int GetMargin(struct Grammar *h, struct Grammar *g, int i, int j)
@@ -103,18 +99,18 @@ int GrammarList_Select(struct GrammarList *list, int which, int skip, int margin
         g = list->head;
         n = Grammar_Clear(g);
         count = Grammar_Enable(g, g, bestId, 1 << (list->count - 1));
-        list->f28[0] = count--;
+        list->nresults = count--;
         n--;
         while (g != 0) {
             if (bitarray_tst(g->flags, 0)) {
-                list->f28[1 + count] = n;
+                list->results[count] = n;
                 count--;
             }
             g = g->next;
             n--;
         }
     } else {
-        list->f28[0] = 0;
+        list->nresults = 0;
     }
     return 0;
 }

@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 __movstrSI12_i4=0x0804d180 */
 #include "CHBProxy.h"
+#include "CHBString.h"
+#include "CHBStringList.h"
 
 struct CProxyHandle {
     int m_0[3];
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
 };
 
 class CNavValue8086194 {
@@ -20,14 +14,6 @@ public:
 
 private:
     int m_0[4];
-};
-
-class CNavValue80b1208 {
-public:
-    CNavValue80b1208 &operator=(const CNavValue80b1208 &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0;
 };
 
 class CNavValue81d7d30 {
@@ -85,8 +71,7 @@ struct CSNCNavLocationInputValues {
     unsigned char m_148;
     unsigned char m_149;
     char m_pad150[2];
-    CNavValue80b1208 m_152;
-    char m_pad156[12];
+    CHBStringList m_152;
     CNavValue8086194 m_168;
     CHBString m_184;
     CHBString m_188;
@@ -107,9 +92,8 @@ struct CSNCNavLocationInputValues {
     int m_456;
     int m_460;
     CHBString m_464;
-    CNavValue80b1208 m_468;
-    char m_pad472[12];
-    CNavValue80b1208 m_484;
+    CHBStringList m_468;
+    CHBStringList m_484;
 };
 
 class CSNCNavLocationInputEvent : public CHBProxyMessage {
@@ -137,8 +121,7 @@ private:
     unsigned char m_372;
     unsigned char m_373;
     char m_pad374[2];
-    CNavValue80b1208 m_376;
-    char m_pad380[12];
+    CHBStringList m_376;
     CNavValue8086194 m_392;
     CHBString m_408;
     CHBString m_412;
@@ -159,9 +142,8 @@ private:
     int m_680;
     int m_684;
     CHBString m_688;
-    CNavValue80b1208 m_692;
-    char m_pad696[12];
-    CNavValue80b1208 m_708;
+    CHBStringList m_692;
+    CHBStringList m_708;
 };
 
 void CSNCNavLocationInputProxy::onMessage(const CSNCNavLocationInputEvent &message)

@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
-int Utf8_Next(const char **in, unsigned int *code) __asm__("FUN_081130cc");
+int Utf8_Decode(const char **in, unsigned int *code) __asm__("FUN_081130cc");
 int StarRecPhone_Convert(char *to, const char *text, int language) __asm__("FUN_0810063c");
 
 const char phoneBeforeRhotic[] = "9:AEIOUYaou";
@@ -123,7 +123,7 @@ int StarRecPhone_Convert(char *to, const char *text, int language)
         char *p;
         const char *s;
 
-        if (Utf8_Next(&state.in, &state.code) == 0)
+        if (Utf8_Decode(&state.in, &state.code) == 0)
             return 1;
         symbol = GetSymbol(state.code);
         lang = language;

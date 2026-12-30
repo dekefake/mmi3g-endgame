@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGErrorMemoryAppClientRequestEvent=0x0902eac0 _GLOBAL__I_typeOfCSGErrorMemoryAppClientRequestEvent=0x0902eaa4 _Z41__static_initialization_and_destruction_0ii=0x0902ea0c _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGErrorMemoryAppClientRequestEvent=0x09d7d7c8 typeOfCSGErrorMemoryAppClientRequestEvent=0x09d7d7d4 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGErrorMemoryAppClientRequestEvent[] __asm__("s_0997cd58");
+CHBEventCreator createCSGErrorMemoryAppClientRequestEvent __asm__("FUN_0902e9d4");
+
+CHBEventType typeOfCSGErrorMemoryAppClientRequestEvent(nameOfCSGErrorMemoryAppClientRequestEvent);
+CHBSerializationID idOfCSGErrorMemoryAppClientRequestEvent(nameOfCSGErrorMemoryAppClientRequestEvent, createCSGErrorMemoryAppClientRequestEvent);

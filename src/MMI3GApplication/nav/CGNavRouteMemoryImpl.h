@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "CGNavPersistence.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CGNavRouteMemory.h"
 #include "CSGNavEvents.h"
 #include "CSPHNavTraceCtrl.h"
@@ -261,6 +261,10 @@ public:
     const int &getSize() const { return m_size; }
     CGNavRouteInfoVector &getRouteInfoVector() { return m_routeInfos; }
 
+    void setSize(int value) __asm__("FUN_0817d568");
+    void setIsPersistent(int value) __asm__("FUN_0817d5a4");
+    void setIsOperable(int value) __asm__("FUN_0817d5e0");
+    void setCapacity(int value) __asm__("FUN_0817d61c");
     void notify(unsigned id) __asm__("FUN_0817d3b8");
 
 private:

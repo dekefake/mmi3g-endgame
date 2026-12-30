@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV10CEventBase=0x0954e640 _ZN17CInterfaceVersionD1Ev=0x08084da2 _ZN10CEventBaseD2Ev=0x085236ec */
 
 #pragma interface
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-
-    short m_0;
-};
+#include "CInterfaceVersion.h"
 
 class CEventBase {
 public:

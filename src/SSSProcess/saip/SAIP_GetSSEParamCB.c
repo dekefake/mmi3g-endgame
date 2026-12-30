@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-static inline int SAIP_SendSSEDataResponse(struct Saip *saip, int result, const char *data, struct GCFStruct *gcf)
+static inline int saip_BuildAndSendGetSSEDataResp(struct Saip *saip, int result, const char *data, struct GCFStruct *gcf)
 {
     int ret = 1;
     struct GCFStruct *resp = 0;
@@ -83,7 +83,7 @@ int SAIP_GetSSEParamCB(struct Saip *saip, struct GCFStruct *gcf)
         ret = 1;
     else {
         SAIP_GetName(saip, &name);
-        if (gcf->type != 1) {
+        if (gcf->type != GCF_CALL) {
             SAIP_SendError(saip, "SAIP_GetSSEParamCB: Invalid GCF message type.");
             ret = 1;
             res = 3;
@@ -102,7 +102,7 @@ int SAIP_GetSSEParamCB(struct Saip *saip, struct GCFStruct *gcf)
                 res = 3;
             }
         }
-        SAIP_SendSSEDataResponse(saip, res, data, gcf);
+        saip_BuildAndSendGetSSEDataResp(saip, res, data, gcf);
         if (data != 0) {
             internStarRec_PAL_free(data);
             data = 0;

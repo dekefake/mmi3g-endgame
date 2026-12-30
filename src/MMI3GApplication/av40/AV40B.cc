@@ -55,86 +55,84 @@ void f08606c90(char *self, const unsigned char *kind, int a, R606C *r)
     }
     if (bad) {
         trace.error(e08606c90);
-        goto out;
-    }
-    r->m_20 = bad;
-    int ret;
-    if (*kind == 1) {
-        if (trace.isEnabled(64))
-            trace.debug(d1_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 1, &s);
-        ret = 0;
-    }     else if (*kind == 2) {
-        if (trace.isEnabled(64))
-            trace.debug(d2_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 2, &s);
-        ret = 0;
-    }     else if (*kind == 3) {
-        if (trace.isEnabled(64))
-            trace.debug(d3_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 3, &s);
-        ret = 0;
-    }     else if (*kind == 4) {
-        if (trace.isEnabled(64))
-            trace.debug(d4_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 5) {
-        if (trace.isEnabled(64))
-            trace.debug(d5_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 6) {
-        if (trace.isEnabled(64))
-            trace.debug(d6_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 7) {
-        if (trace.isEnabled(64))
-            trace.debug(d7_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 8) {
-        if (trace.isEnabled(64))
-            trace.debug(d8_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 9) {
-        if (trace.isEnabled(64))
-            trace.debug(d9_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 10) {
-        if (trace.isEnabled(64))
-            trace.debug(d10_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 11) {
-        if (trace.isEnabled(64))
-            trace.debug(d11_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 12) {
-        if (trace.isEnabled(64))
-            trace.debug(d12_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 13) {
-        if (trace.isEnabled(64))
-            trace.debug(d13_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 4, &s);
-        ret = 0;
-    }     else if (*kind == 14) {
-        if (trace.isEnabled(64))
-            trace.debug(d14_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
-        req08606c90(self + 0x80, 5, &s);
-        ret = 0;
     } else {
-        trace.warning(w08606c90);
-        ret = 0;
+        r->m_20 = bad;
+        int ret;
+        if (*kind == 1) {
+            if (trace.isEnabled(64))
+                trace.debug(d1_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 1, &s);
+            ret = 0;
+        } else if (*kind == 2) {
+            if (trace.isEnabled(64))
+                trace.debug(d2_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 2, &s);
+            ret = 0;
+        } else if (*kind == 3) {
+            if (trace.isEnabled(64))
+                trace.debug(d3_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 3, &s);
+            ret = 0;
+        } else if (*kind == 4) {
+            if (trace.isEnabled(64))
+                trace.debug(d4_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 5) {
+            if (trace.isEnabled(64))
+                trace.debug(d5_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 6) {
+            if (trace.isEnabled(64))
+                trace.debug(d6_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 7) {
+            if (trace.isEnabled(64))
+                trace.debug(d7_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 8) {
+            if (trace.isEnabled(64))
+                trace.debug(d8_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 9) {
+            if (trace.isEnabled(64))
+                trace.debug(d9_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 10) {
+            if (trace.isEnabled(64))
+                trace.debug(d10_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 11) {
+            if (trace.isEnabled(64))
+                trace.debug(d11_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 12) {
+            if (trace.isEnabled(64))
+                trace.debug(d12_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 13) {
+            if (trace.isEnabled(64))
+                trace.debug(d13_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 4, &s);
+            ret = 0;
+        } else if (*kind == 14) {
+            if (trace.isEnabled(64))
+                trace.debug(d14_08606c90, r->m_16 > (unsigned)r->m_20 ? r->m_16 - r->m_20 : 0);
+            req08606c90(self + 0x80, 5, &s);
+            ret = 0;
+        } else {
+            trace.warning(w08606c90);
+            ret = 0;
+        }
+        r->m_20 = ret;
+        done08606c90(r);
     }
-    r->m_20 = ret;
-    done08606c90(r);
-out:
-    ;
 }

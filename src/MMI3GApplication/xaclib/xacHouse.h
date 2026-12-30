@@ -8,6 +8,7 @@
 typedef struct {
     unsigned m_name;
     short m_version;
+    short m_chunk;
     const char *m_base;
     int m_12;
     int m_count;

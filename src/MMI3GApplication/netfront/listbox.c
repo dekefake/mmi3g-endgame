@@ -680,6 +680,8 @@ int ListVisibleLines(int w)
 	if (id) {
 		int line = ListLineOfItem(w, id);
 
+		int isFull = 0;
+
 		do {
 			int lines = ListItemGetLines(w, id);
 			int h = ListItemGetHeight(w, id);
@@ -688,16 +690,19 @@ int ListVisibleLines(int w)
 			for (i = 0; i < lines; i++) {
 				if (line >= top) {
 					height += h;
-					if (height > area[3])
-						goto done;
+					if (height > area[3]) {
+						isFull = 1;
+						break;
+					}
 					n++;
 				}
 				line++;
 			}
+			if (isFull)
+				break;
 			id = FUN_08a6bd54(&l->items, id);
 		} while (id);
 	}
-done:
 	WindowUnlockData(w);
 	if (n == 0)
 		n = 1;

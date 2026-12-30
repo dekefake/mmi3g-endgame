@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
-int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_08078a0c");
-int SPMCheckSML(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078b20");
-
 int SPMCheckSML(void *cdispatcher, const char *name, char **path)
 {
     void *file = 0;

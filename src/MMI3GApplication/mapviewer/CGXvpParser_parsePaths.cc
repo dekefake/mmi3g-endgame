@@ -43,11 +43,13 @@ void CGXvpParser::parsePaths()
         int cx = x;
         int cy = y;
         int nx, ny, fx1, fy1, fx2, fy2, fx3, fy3;
+        bool isDone = false;
         for (;;) {
             unsigned int operation = reader.read(3);
             switch (operation) {
             case OP_END:
-                goto done;
+                isDone = true;
+                break;
             case OP_MOVE:
                 nx = x + reader.readSigned(bits);
                 x = nx;
@@ -137,7 +139,8 @@ void CGXvpParser::parsePaths()
                 vertices->cubicTo(CGXvpFixedPoint(fx1, fy1), CGXvpFixedPoint(fx2, fy2), CGXvpFixedPoint(fx3, fy3));
                 break;
             }
+            if (isDone)
+                break;
         }
-    done:;
     }
 }

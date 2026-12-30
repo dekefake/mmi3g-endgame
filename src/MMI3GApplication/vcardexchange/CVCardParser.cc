@@ -68,3 +68,8 @@ CHBString CVCardParser::toString(const char *value, int charset)
     CHBTrace trace(&traceVCardToString);
     return CHBString(value);
 }
+
+void CVCardParser::setMaxEntries(int maxEntries)
+{
+    m_maxEntries = maxEntries;
+}

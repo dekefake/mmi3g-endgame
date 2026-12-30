@@ -4,9 +4,14 @@ class CPhonemeTable {
 public:
     int state() const __asm__("FUN_08301156");
     void setState(int state) __asm__("FUN_08301168");
+    void *entriesBuffer() const __asm__("FUN_08301124");
+    void *textBuffer() const __asm__("FUN_08301146");
 
 private:
-    int m_0[25];
+    int m_0[6];
+    void *m_entriesBuffer;
+    void *m_textBuffer;
+    int m_pad32[17];
     int m_state;
 };
 
@@ -18,4 +23,14 @@ int CPhonemeTable::state() const
 void CPhonemeTable::setState(int state)
 {
     m_state = state;
+}
+
+void *CPhonemeTable::entriesBuffer() const
+{
+    return m_entriesBuffer;
+}
+
+void *CPhonemeTable::textBuffer() const
+{
+    return m_textBuffer;
 }

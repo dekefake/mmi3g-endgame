@@ -11,7 +11,7 @@ int SttsConfig_GetDll(struct SttsConfig *config, struct DynString *name)
         ret = 1;
     } else if (dynstring_reset(name) != 0) {
         ret = 1;
-    } else if (ConfigMgr_GetValueStringDef(config->mgr, config->stts->name, "dll", "svoxdll.dll", &value,
+    } else if (ConfigMgr_GetValueStringDef(config->mgr, config->lang->text, "dll", "svoxdll.dll", &value,
                                            &size) != 0) {
         ret = 1;
     } else if (dynstring_nappend(name, value, size) != 0) {

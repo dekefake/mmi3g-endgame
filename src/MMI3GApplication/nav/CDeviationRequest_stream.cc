@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN17CDeviationRequestC1Ev=0x08e3df6c _ZN17CDeviationRequestD1Ev=0x08e3dfdc _ZN17CDeviationRequestD0Ev=0x08e3e040 _ZTV17CDeviationRequest=0x0986a0fc _ZN17CDeviationRequestaSERKS_=0x08e3e184 _ZN22CNavDeviationParameterC1Ev=0x08e3e478 _ZN22CNavDeviationParameterD1Ev=0x08e3e4c0 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN17CDeviationRequestC1Ev=0x08e3df6c _ZN17CDeviationRequestD1Ev=0x08e3dfdc _ZN17CDeviationRequestD0Ev=0x08e3e040 _ZTV17CDeviationRequest=0x0986a0fc _ZN17CDeviationRequestaSERKS_=0x08e3e184 _ZN22CNavDeviationParameterC1Ev=0x08e3e478 _ZN22CNavDeviationParameterD1Ev=0x08e3e4c0 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
 #include "navStreamObject.h"
 
 #pragma interface
@@ -14,7 +14,7 @@ public:
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const;
     CNavDeviationParameter &operator=(const CNavDeviationParameter &other) __asm__("FUN_08e3f0fc");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3e890");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3e890");
 
 private:
     CNavDataBuffer *m_buffer;
@@ -31,7 +31,7 @@ public:
     CDeviationRequest &operator=(const CDeviationRequest &other);
     int count() const __asm__("FUN_08e3e0ac");
     const CNavDeviationParameter &at(int index) const __asm__("FUN_08e3e1f0");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3e21c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3e21c");
 
 private:
     void copy(const CDeviationRequest &other) __asm__("FUN_08e3e0d0");
@@ -97,7 +97,7 @@ const CNavDeviationParameter &CDeviationRequest::at(int index) const
     return m_default;
 }
 
-bool CDeviationRequest::readFromStream(const CMostPayload &payload)
+bool CDeviationRequest::readFromStream(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     CHBByteReader reader(payload);

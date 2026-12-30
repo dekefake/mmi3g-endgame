@@ -10,31 +10,21 @@ unsigned short xacNameArea(unsigned name) __asm__("FUN_082827ec");
 int xacNameIndex(unsigned name) __asm__("FUN_08282844");
 int xacOpenHouses(int area, SXacHouse *house) __asm__("FUN_0827f8f4");
 
-int xacGetFirstHouse(SXacHouse *house, unsigned name)
+static int readFirstHouse(SXacHouse *house, unsigned name)
 {
     int index;
     const char *data, *entry;
     unsigned start;
     unsigned offset;
 
-    if (!house) {
-        xacAssertFailed(0, XAC_SOURCE_FILE, 627);
-        return -1;
-    }
-    xacLock(g_firstHouseMutex);
-    house->m_mark = xacCheckMark();
-    if (house->m_mark < 0) {
-        xacTrace(s_firstStale, name);
-        goto failed;
-    }
     if ((name & 0xf0000000) != 0x80000000) {
         xacTrace(s_notZen, name);
-        goto failed;
+        return -1;
     }
     if (xacOpenHouses(xacNameArea(name), house))
-        goto failed;
+        return -1;
     if (house->m_count <= 0 || house->m_size <= 0)
-        goto failed;
+        return -1;
     index = xacNameIndex(name);
     if (house->m_version <= 2) {
         entry = house->m_index + index * 4;
@@ -42,7 +32,7 @@ int xacGetFirstHouse(SXacHouse *house, unsigned name)
         house->m_next = house->m_base + start;
         house->m_end = house->m_base + xacReadLong(entry + 4);
     } else if (house->m_version <= 5) {
-again:
+    again:
         entry = house->m_index + index * 3;
         data = house->m_base;
         start = (unsigned char)*entry++ << 8;
@@ -57,7 +47,7 @@ again:
         offset |= (unsigned char)*entry;
         house->m_end = data + offset;
         if (house->m_next == house->m_end)
-            goto failed;
+            return -1;
         if (house->m_version > 3 && !*house->m_next) {
             data = house->m_next + 1;
             index--;
@@ -75,10 +65,10 @@ again:
             goto again;
         }
     } else {
-        goto failed;
+        return -1;
     }
     if (house->m_next == house->m_end)
-        goto failed;
+        return -1;
     house->m_block = -1;
     house->m_offset = -1;
     house->m_nextBlock = -1;
@@ -90,16 +80,30 @@ again:
     house->m_nextOffset = house->m_next - house->m_base;
     house->m_endOffset = house->m_end - house->m_base;
     if (xacParseHouse(house))
-        goto failed;
+        return -1;
     house->m_nextOffset = house->m_next - house->m_base;
     house->m_endOffset = house->m_end - house->m_base;
-    if (house->m_mark != xacCheckMark()) {
-        xacTrace(s_firstChanged, name);
-        goto failed;
-    }
-    xacUnlock(g_firstHouseMutex, 755);
     return 0;
-failed:
+}
+
+int xacGetFirstHouse(SXacHouse *house, unsigned name)
+{
+    if (!house) {
+        xacAssertFailed(0, XAC_SOURCE_FILE, 627);
+        return -1;
+    }
+    xacLock(g_firstHouseMutex);
+    house->m_mark = xacCheckMark();
+    if (house->m_mark < 0) {
+        xacTrace(s_firstStale, name);
+    } else if (!readFirstHouse(house, name)) {
+        if (house->m_mark != xacCheckMark()) {
+            xacTrace(s_firstChanged, name);
+        } else {
+            xacUnlock(g_firstHouseMutex, 755);
+            return 0;
+        }
+    }
     xacUnlock(g_firstHouseMutex, 760);
     return -1;
 }

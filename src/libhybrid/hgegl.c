@@ -1940,9 +1940,7 @@ static __inline__ void hgeglSurfaceUnbind(HGEGLSurface *sf, HGEGLState *const s)
 static __inline__ void hgeglSurfaceReleaseVG(HGEGLSurface *sf, HGEGLState *s)
 {
     if (sf->vgImage != 0 && s->vg != 0) {
-        register void (*f)(int, void *) __asm__("r0") = s->vg->release;
-
-        f(0, sf->vgImage);
+        s->vg->release(0, sf->vgImage);
         sf->buffer = 0;
     }
     sf->unk5c = 0;
@@ -2173,12 +2171,12 @@ void hgeglContextInit(HGEGLContext *c, void *native, int api, int kind)
 int hgeglConfigMaxSize(EGLConfig config, HGEGLState *s)
 {
     int max = 0;
-    int w = 2048;
     int h = 2048;
+    EGLConfig handle = config;
+    int w = 2048;
     int attrs[29];
 
-    __asm__ ("" : : "r" (w));
-    hgeglConfigGet(attrs, config, s);
+    hgeglConfigGet(attrs, handle, s);
     switch (attrs[26]) {
     case 1:
     case 2:

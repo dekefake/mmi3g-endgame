@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-void DsrF_ReportParam(int handle, int param, const char *text) __asm__("FUN_080a9100");
-int DsrParam_SetInt(int value, int min, int max, void *dst, unsigned int size, int handle, int no) __asm__("FUN_080a9ad8");
-
 int DsrParam_SetInt(int value, int min, int max, void *dst, unsigned int size, int handle, int no)
 {
     int ret = 0;

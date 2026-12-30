@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN11CDiagStreamC1ERKS_=0x0807d454 _ZN11CDiagStreamD1Ev=0x0807d524 _ZN13CDiagTelegramC1Ei=0x08fd9ba8 _ZN13CDiagTelegramD1Ev=0x08fda0dc */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN13CDiagTelegramC1Ei=0x08fd9ba8 _ZN13CDiagTelegramD1Ev=0x08fda0dc */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -13,18 +14,6 @@ extern const char s_notStarted[] __asm__("s_095d0fec");
 extern const char s_byte[] __asm__("s_095d0fb4");
 extern const char s_noData[] __asm__("s_095d1010");
 extern const char s_reason[] __asm__("s_095d1030");
-
-class CDiagStream {
-public:
-    CDiagStream(const CDiagStream &stream);
-    ~CDiagStream();
-    CDiagStream &operator=(const CDiagStream &stream) __asm__("FUN_0807d6b4");
-    int size() const { return m_size; }
-    const unsigned char *data() const __asm__("FUN_0807d964");
-    int m_0[4];
-    int m_size;
-    int m_14;
-};
 
 class CDiagTelegram {
 public:
@@ -61,15 +50,15 @@ void operator delete(void *);
 
 struct CPDiagnosis {
     void receive(const CDiagMessage *message) __asm__("FUN_086f1904");
-    void activate(CDiagStream stream) __asm__("FUN_086f4c58");
-    const CDiagStream &streamOf(int function, int size) __asm__("FUN_086f4c90");
+    void activate(CHBMemoryStream stream) __asm__("FUN_086f4c58");
+    const CHBMemoryStream &streamOf(int function, int size) __asm__("FUN_086f4c90");
     int startupResult() __asm__("FUN_08fd3b4c");
     const unsigned char *startupData() __asm__("FUN_08fd3b64");
     void sendDiagTelegram(int size, const unsigned char *data, unsigned function) __asm__("FUN_086f1818");
     void process(const CDiagTelegram &telegram, int kind) __asm__("FUN_08fd3a20");
     void restart(CDiagTimer *timer) __asm__("FUN_08fd3a88");
     int m_0[51];
-    CDiagStream m_stream;
+    CHBMemoryStream m_stream;
     int m_e4[5];
     CDiagTimer *m_timer;
 };
@@ -93,7 +82,7 @@ void CPDiagnosis::receive(const CDiagMessage *const message)
     case 8: {
         trace.info(s_set);
         int function = message->m_header.m_function;
-        const CDiagStream &content = streamOf(function, header.m_size);
+        const CHBMemoryStream &content = streamOf(function, header.m_size);
         m_stream = content;
         if (!startupResult()) {
             sendDiagTelegram(10, startupData(), function);

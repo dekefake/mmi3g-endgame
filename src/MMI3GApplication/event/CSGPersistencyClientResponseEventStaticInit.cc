@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGPersistencyClientResponseEvent=0x085284e8 _GLOBAL__I_typeOfCSGPersistencyClientResponseEvent=0x085284cc _Z41__static_initialization_and_destruction_0ii=0x08528434 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGPersistencyClientResponseEvent=0x09cdf6a4 typeOfCSGPersistencyClientResponseEvent=0x09cdf6b0 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGPersistencyClientResponseEvent[] __asm__("s_0954f424");
+CHBEventCreator createCSGPersistencyClientResponseEvent __asm__("FUN_085283bc");
+
+CHBEventType typeOfCSGPersistencyClientResponseEvent(nameOfCSGPersistencyClientResponseEvent);
+CHBSerializationID idOfCSGPersistencyClientResponseEvent(nameOfCSGPersistencyClientResponseEvent, createCSGPersistencyClientResponseEvent);

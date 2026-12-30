@@ -7,18 +7,11 @@
 #include "CBluetoothVariantCodingProviderImpl.h"
 #include "CSPHPersistenceClientBase.h"
 #include "CSPHCarServiceClientBase.h"
+#include "CInterfaceVersion.h"
+#include "CHBTimer.h"
 
 class CServiceList;
 class C_09638914_464;
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(short major, short minor);
-
-    short major;
-    short minor;
-    short patch;
-};
 
 struct CBTBthsInstance {
     CBTBthsInstance();
@@ -260,20 +253,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-    int isActive() const { return m_12 != 0; }
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-
-private:
-    int m_0[3];
-    int m_12;
 };
 
 #include "CBluetoothPrioManagementImpl.h"

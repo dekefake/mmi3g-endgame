@@ -71,3 +71,16 @@ void CGAGLQnx::cleanup(CGSurfaceQnx *surface)
     surface->m_visibleSize = CGSurfaceSize(0, 0);
     surface->m_size = CGSurfaceSize(0, 0);
 }
+
+void CGAGLQnx::setConfiguration(int configuration)
+{
+}
+
+void CGAGLQnx::activate()
+{
+}
+
+gf_dev_t CGAGLQnx::device() const
+{
+    return m_device;
+}

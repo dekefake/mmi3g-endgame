@@ -2,8 +2,6 @@
 #include "srec.h"
 
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
-void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states,
-                      struct SrecFrames *frames) __asm__("FUN_080c6f88");
 
 void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states, struct SrecFrames *frames)
 {
@@ -11,8 +9,8 @@ void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecStat
     int best;
     int bestInner;
     int limit;
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecTreeNode *nodes = lexicon->tree->nodes;
+    struct StarRecNet *net = phon->net;
+    struct SearchNode *nodes = net->search->nodes;
     int i;
     int first;
     int second;
@@ -21,15 +19,15 @@ void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecStat
     int scale = 0;
     int extra;
 
-    first = lexicon->tree->f16;
-    second = lexicon->tree->f20;
-    end = lexicon->tree->f24;
+    first = net->search->f16;
+    second = net->search->f20;
+    end = net->search->f24;
     bestInner = 0x10000;
     best = 0x10000;
     for (i = 0; i < count; i++) {
         int node = states[i].node;
 
-        states[i].score = states[i].score + scores[nodes[node].f4];
+        states[i].score = states[i].score + scores[nodes[node].code];
     }
     for (i = 0; i < count; i++) {
         int score;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI23CNavMapRouteDisplayInfoEixEi=0x08e38eec */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CHBListI23CNavMapRouteDisplayInfoEixEi=0x08e38eec */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavMapRouteDisplayInfo>;
@@ -17,7 +17,7 @@ CNavMapRouteDisplayInfo &CNavMapRouteDisplayInfoList::operator[](int index)
     return m_default;
 }
 
-bool CNavMapRouteDisplayInfoList::readFromStream(const CMostPayload &payload)
+bool CNavMapRouteDisplayInfoList::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     CHBTrace trace(&infoListReadTrace);

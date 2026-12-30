@@ -10,37 +10,6 @@ struct SseConfig {
     int f108[11];
 };
 
-struct PartInfo {
-    int f0;
-    int size;
-    int f8;
-    int f12;
-};
-
-struct MeanInfo {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-};
-
-struct VoicesInfo {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-    int f28;
-    int f32;
-    int f36;
-    struct SrecRange f40;
-    int f48;
-    int f52;
-    int f56;
-};
-
 void *ident_init(int size);
 int ident_get(void *ident, const char *name, void *value, int *size);
 unsigned int StarRec_PAL_strlen(const char *text);
@@ -49,24 +18,8 @@ char *StarRec_PAL_strcat(char *to, const char *from);
 void *StarRec_PAL_memset(void *to, int value, unsigned int size);
 void StarRec_PAL_UnmapFile(void **file, int *size);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-void Srec_006(struct Srec *srec) __asm__("FUN_080b3718");
-int Srec_009(void **file, const char *name, int *size, void **data) __asm__("FUN_080b3a30");
 int HwDsr_ReadBrdFile(void *data, const char *name, void *ident, struct Srec *srec) __asm__("FUN_080fe7d4");
-int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0,
-                      int *flag8) __asm__("FUN_080c0068");
-void DsrPhase_2550(struct SrecPcm **pcm) __asm__("FUN_0810cfac");
-int DataBuf_Alloc(int size, struct SrecPcm **out) __asm__("FUN_0810cfdc");
 int sseInit(struct SseConfig *config, void **sse, struct SrecSignal **signal);
-int Analysis_Create(int size, int *analysis, struct SrecFeature **features) __asm__("FUN_0810d0fc");
-int Feat_Create(void **f204, void **f208, int rate, int size, int high) __asm__("FUN_0810eba4");
-int RpsTable_Create(struct SrecFrame **table, void *info) __asm__("FUN_0810e6e0");
-int DsrPhase_2582(void *f204) __asm__("FUN_0810e7ec");
-int seg_Init(struct Segmenter **seg, int count, unsigned int blockSize, int blocks) __asm__("FUN_080b2520");
-int PartModel_Create(struct SrecPhase **phase, int **map, struct PartInfo *info) __asm__("FUN_0810b19c");
-int NoiseModel_Create(struct SrecMean **mean, int **extra, int size, int input) __asm__("FUN_0810c6f0");
-int MeanBlock_Create(struct SrecTransform **transform, int **extra, struct MeanInfo *info) __asm__("FUN_0810d6dc");
-int TtsData_Create(struct SrecVoices **voices, struct VoicesInfo *info) __asm__("FUN_080cbd60");
-int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
 
 int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
 {
@@ -77,7 +30,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
     void *ident = srec->ident = ident_init(30);
     int result = 0;
     int error = 1;
-    struct SrecParams *params = 0;
+    struct StarRecFront *params = 0;
 
     if (!name || !StarRec_PAL_strlen(name)) {
         name = "";
@@ -89,7 +42,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int size = 0;
         void *data = 0;
 
-        if (!Srec_009(&file, name, &size, &data)) {
+        if (!Srec_MapFile(&file, name, &size, &data)) {
             error = HwDsr_ReadBrdFile(data, (const char *)size, ident, srec);
             params = srec->params;
             StarRec_PAL_UnmapFile(&file, &size);
@@ -144,8 +97,8 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int size;
         int failed;
 
-        failed = ident_get(srec->ident, "SPM", &srec->f556[0], &size);
-        srec->f556[1] = !failed;
+        failed = ident_get(srec->ident, "SPM", &srec->spmId, &size);
+        srec->hasSpmId = !failed;
         failed = Srec_GetMelParams(srec->ident, &rate, &srec->frameSize, &high, &flag4, &flag0, &flag8);
         if (failed) {
             StarRec_PAL_strcpy(srec->message, "error: recognizer data and SW-release mismatch");
@@ -157,7 +110,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int failed;
 
         if (session->pcm)
-            DsrPhase_2550(&session->pcm);
+            DataBuf_Free(&session->pcm);
         failed = DataBuf_Alloc(srec->frameSize * 32 + 2, &session->pcm);
         srec->f16 = 256;
         session->rest = 0;
@@ -221,7 +174,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         }
     }
     if (!result) {
-        switch (Analysis_Create(srec->frameSize, &srec->f196, &srec->features)) {
+        switch (Analysis_Create(srec->frameSize, &srec->filter, &srec->features)) {
         case 0:
             break;
         case 1:
@@ -234,63 +187,63 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         }
     }
     if (!result) {
-        struct SrecParams *mel;
+        struct StarRecFrontConfig *mel;
         int failed;
         int kind;
         struct PartInfo part;
         struct MeanInfo mean;
         struct VoicesInfo voices;
 
-        failed = Feat_Create(&srec->f204, &srec->f208, rate, srec->f16, high);
-        mel = params;
+        failed = Feat_Create(&srec->rps, &srec->rpsExtra, rate, srec->f16, high);
+        mel = &params->config;
         if (!failed)
-            failed = RpsTable_Create(&srec->f212, srec->f204);
+            failed = RpsTable_Create(&srec->rpsTable, srec->rps);
         if (!failed)
-            failed = seg_Init(&srec->search, 500, DsrPhase_2582(srec->f204) * sizeof(int), srec->nframes);
+            failed = seg_Init(&srec->search, 500, RpsState_GetSize(srec->rps) * sizeof(int), srec->nframes);
         if (!failed) {
             srec->search->step = (srec->frameSize * 1000 + rate / 2) / rate;
             srec->search->speechLimit = srec->search->step * 2 + 1;
             srec->search->ringSize = srec->search->levelLimit / srec->search->step;
         }
         if (!failed) {
-            part.size = mel->f4 - 1;
+            part.size = mel->nfeatures - 1;
             part.f0 = high;
-            part.f8 = params->f96;
+            part.f8 = params->dct;
             kind = 2;
-            part.f12 = kind == 1 ? 1 : params->f100;
-            failed = PartModel_Create(&srec->phase, &srec->f224, &part);
+            part.f12 = kind == 1 ? 1 : params->dctScale;
+            failed = PartModel_Create(&srec->parts, &srec->partValues, &part);
         }
         if (!failed) {
-            if (srec->phase)
-                params->f96 = srec->phase->f8;
+            if (srec->parts)
+                params->dct = srec->parts->f8;
             else
-                params->f96 = 0;
+                params->dct = 0;
         }
         if (!failed)
-            failed = NoiseModel_Create(&srec->mean, &srec->f232, mel->f4 - 1, params->f32);
+            failed = NoiseModel_Create(&srec->noise, &srec->noiseValues, mel->nfeatures - 1, params->means);
         if (!failed) {
-            mean.f0 = mel->f4;
-            mean.f4 = mel->f8;
-            mean.f8 = mel->f12;
-            mean.f12 = params->f60;
-            failed = MeanBlock_Create(&srec->transform, &srec->f240, &mean);
+            mean.f0 = mel->nfeatures;
+            mean.f4 = mel->nframes;
+            mean.f8 = mel->nmatrices;
+            mean.values = params->ldaSorted;
+            failed = MeanBlock_Create(&srec->means, &srec->meanValues, &mean);
         }
         if (!failed) {
             voices.f16 = mel->f24;
-            voices.f0 = mel->f16;
-            voices.f8 = mel->f12;
-            voices.f12 = mel->f20;
-            voices.f4 = mel->f28;
-            voices.f52 = params->f76;
-            voices.f56 = params->f80;
-            voices.f40 = params->f64;
+            voices.count = mel->nitems;
+            voices.width = mel->nmatrices;
+            voices.block = mel->f20;
+            voices.nmatrices = mel->nclasses;
+            voices.index = params->itemClass;
+            voices.order = params->classItems;
+            voices.tables = params->covar;
             voices.f20 = params->f40;
-            voices.f24 = params->f36;
-            voices.f32 = params->f48;
-            voices.f28 = params->f44;
-            voices.f36 = params->f52;
-            voices.f48 = params->f72;
-            failed = TtsData_Create(&srec->voices, &voices);
+            voices.constants = params->gamma;
+            voices.vectors = params->kmb;
+            voices.scale = params->gammaScale;
+            voices.vectorScale = params->kmbScale;
+            voices.matrixScale = params->covarScale;
+            failed = Voices_Create(&srec->voices, &voices);
         }
         if (failed) {
             StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
@@ -298,7 +251,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         }
     }
     if (result)
-        Srec_006(srec);
+        Srec_FreeParams(srec);
     else
         result = 0;
     return result;

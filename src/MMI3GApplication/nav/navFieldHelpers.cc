@@ -1,0 +1,374 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+struct SNavState {
+    void assign(int b) __asm__("FUN_081fd1d0");
+    int m_pad0[3];
+    int m_12;
+    int m_16;
+};
+
+struct SNavSlot {
+    int take() __asm__("FUN_081ffe3c");
+    int m_0;
+};
+
+struct SNavTypedField {
+    unsigned short get296() const __asm__("FUN_0820aaf4");
+    int m_pad0[74];
+    unsigned short m_296;
+};
+
+struct SNavTypedField_2 {
+    unsigned char get16() const __asm__("FUN_0820da60");
+    int m_pad0[4];
+    unsigned char m_16;
+};
+
+struct SNavState_5 {
+    void assign() __asm__("FUN_0821dd0c");
+    int m_pad0[4];
+    int m_16;
+    int m_20;
+};
+
+struct SNavState_9 {
+    void assign() __asm__("FUN_0822f690");
+    int m_0;
+};
+
+extern short g_navScalar __asm__("d_09c9a676");
+short getNavScalar() __asm__("FUN_0827e7f8");
+extern unsigned char g_navScalar_2 __asm__("d_09c9a66c");
+unsigned char getNavScalar_2() __asm__("FUN_08280774");
+extern signed char g_navScalar_3 __asm__("d_09cb0578");
+signed char getNavScalar_3() __asm__("FUN_0829d60c");
+extern signed char g_navScalar_4 __asm__("d_09cb0591");
+signed char getNavScalar_4() __asm__("FUN_082a1eb8");
+extern signed char g_navScalar_5 __asm__("d_09cb3f5c");
+signed char getNavScalar_5() __asm__("FUN_082a4708");
+extern short g_navScalar_6 __asm__("d_09cb3f70");
+short getNavScalar_6() __asm__("FUN_082a4e3c");
+struct SNavTypedField_9 {
+    unsigned short get4() const __asm__("FUN_082abfd0");
+    int m_pad0;
+    unsigned short m_4;
+};
+
+extern signed char g_navScalar_7 __asm__("d_09cb7ba4");
+signed char getNavScalar_7() __asm__("FUN_082acc14");
+extern signed char g_navScalar_8 __asm__("d_09cb7bd0");
+signed char getNavScalar_8() __asm__("FUN_082adb68");
+extern signed char g_navScalar_9 __asm__("d_09cb7e4e");
+signed char getNavScalar_9() __asm__("FUN_082b18d8");
+extern signed char g_navScalar_10 __asm__("d_09cb7e4d");
+signed char getNavScalar_10() __asm__("FUN_082b1920");
+extern signed char g_navScalar_11 __asm__("d_09cb7e4c");
+signed char getNavScalar_11() __asm__("FUN_082b1950");
+extern short g_navScalar_12 __asm__("d_09cb7e54");
+short getNavScalar_12() __asm__("FUN_082b2154");
+extern signed char g_navScalar_13 __asm__("d_09cb81c4");
+signed char getNavScalar_13() __asm__("FUN_082b434c");
+extern signed char g_navScalar_14 __asm__("d_09cb81c8");
+signed char getNavScalar_14() __asm__("FUN_082b453c");
+extern signed char g_navScalar_15 __asm__("d_09cb81c7");
+signed char getNavScalar_15() __asm__("FUN_082b4554");
+extern signed char g_navScalar_16 __asm__("d_09cb81c6");
+signed char getNavScalar_16() __asm__("FUN_082b458c");
+extern signed char g_navScalar_17 __asm__("d_09cb86d4");
+signed char getNavScalar_17() __asm__("FUN_082b6658");
+extern short g_navScalar_18 __asm__("d_09cb8ee8");
+short getNavScalar_18() __asm__("FUN_082b81c0");
+struct SNavState_25 {
+    void assign() __asm__("FUN_082cd780");
+    signed char m_0;
+};
+
+struct SNavState_29 {
+    void assign() __asm__("FUN_082e9b1c");
+    signed char m_0;
+};
+
+struct SNavState_36 {
+    void assign(int b) __asm__("FUN_08e7c79c");
+    signed char m_0;
+};
+
+struct SNavState_37 {
+    void assign(int b, int c) __asm__("FUN_08e7e8c0");
+    int m_0;
+    int m_4;
+    int m_8;
+};
+
+struct SNavState_39 {
+    void assign() __asm__("FUN_08e9f284");
+    signed char m_0;
+};
+
+struct SNavState_40 {
+    void assign() __asm__("FUN_08e9f370");
+    signed char m_0;
+};
+
+struct SNavState_41 {
+    void assign() __asm__("FUN_08e9f3f0");
+    signed char m_0;
+};
+
+struct SNavState_42 {
+    void assign() __asm__("FUN_08e9f470");
+    signed char m_0;
+};
+
+struct SNavState_43 {
+    void assign() __asm__("FUN_08e9f5f0");
+    short m_0;
+};
+
+struct SNavState_44 {
+    void assign() __asm__("FUN_08e9f670");
+    short m_0;
+};
+
+struct SNavState_45 {
+    void assign() __asm__("FUN_08e9f6f0");
+    short m_0;
+};
+
+struct SNavState_46 {
+    void assign() __asm__("FUN_08e9f770");
+    short m_0;
+};
+
+struct SNavState_47 {
+    void assign() __asm__("FUN_08e9f7f0");
+    short m_0;
+};
+
+extern short g_navScalar_19 __asm__("d_09a5bddc");
+short getNavScalar_19() __asm__("FUN_08eac4fc");
+extern short g_navScalar_20 __asm__("d_09a5bdde");
+short getNavScalar_20() __asm__("FUN_08eac8a8");
+extern short g_navScalar_21 __asm__("d_09a5bedc");
+short getNavScalar_21() __asm__("FUN_08ec6834");
+struct SNavTypedField_18 {
+    short get8() const __asm__("FUN_08ecda28");
+    int m_pad0[2];
+    short m_8;
+};
+
+void SNavState::assign(int b)
+{
+    m_12 = -1;
+    m_16 = b;
+}
+
+int SNavSlot::take()
+{
+    int prev = m_0;
+    m_0 = 0;
+    return prev;
+}
+
+unsigned short SNavTypedField::get296() const
+{
+    return m_296;
+}
+
+unsigned char SNavTypedField_2::get16() const
+{
+    return m_16;
+}
+
+void SNavState_5::assign()
+{
+    m_20 = 0;
+    m_16 = 0;
+}
+
+void SNavState_9::assign()
+{
+    m_0 = 0;
+}
+
+short getNavScalar()
+{
+    return g_navScalar;
+}
+
+unsigned char getNavScalar_2()
+{
+    return g_navScalar_2;
+}
+
+signed char getNavScalar_3()
+{
+    return g_navScalar_3;
+}
+
+signed char getNavScalar_4()
+{
+    return g_navScalar_4;
+}
+
+signed char getNavScalar_5()
+{
+    return g_navScalar_5;
+}
+
+short getNavScalar_6()
+{
+    return g_navScalar_6;
+}
+
+unsigned short SNavTypedField_9::get4() const
+{
+    return m_4;
+}
+
+signed char getNavScalar_7()
+{
+    return g_navScalar_7;
+}
+
+signed char getNavScalar_8()
+{
+    return g_navScalar_8;
+}
+
+signed char getNavScalar_9()
+{
+    return g_navScalar_9;
+}
+
+signed char getNavScalar_10()
+{
+    return g_navScalar_10;
+}
+
+signed char getNavScalar_11()
+{
+    return g_navScalar_11;
+}
+
+short getNavScalar_12()
+{
+    return g_navScalar_12;
+}
+
+signed char getNavScalar_13()
+{
+    return g_navScalar_13;
+}
+
+signed char getNavScalar_14()
+{
+    return g_navScalar_14;
+}
+
+signed char getNavScalar_15()
+{
+    return g_navScalar_15;
+}
+
+signed char getNavScalar_16()
+{
+    return g_navScalar_16;
+}
+
+signed char getNavScalar_17()
+{
+    return g_navScalar_17;
+}
+
+short getNavScalar_18()
+{
+    return g_navScalar_18;
+}
+
+void SNavState_25::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_29::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_36::assign(int b)
+{
+    m_0 = b;
+}
+
+void SNavState_37::assign(int b, int c)
+{
+    m_0 = b;
+    m_4 = -1;
+    m_8 = c;
+}
+
+void SNavState_39::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_40::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_41::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_42::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_43::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_44::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_45::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_46::assign()
+{
+    m_0 = 0;
+}
+
+void SNavState_47::assign()
+{
+    m_0 = 0;
+}
+
+short getNavScalar_19()
+{
+    return g_navScalar_19;
+}
+
+short getNavScalar_20()
+{
+    return g_navScalar_20;
+}
+
+short getNavScalar_21()
+{
+    return g_navScalar_21;
+}
+
+short SNavTypedField_18::get8() const
+{
+    return m_8;
+}

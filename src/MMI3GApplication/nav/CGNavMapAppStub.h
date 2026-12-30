@@ -69,6 +69,7 @@ struct CGNavMapAppAttributeI {
 };
 
 struct CGNavMapAppAttributeJ {
+    bool operator==(const CGNavMapAppAttributeJ &other) const __asm__("FUN_08166ab4");
     CGNavMapAppAttributeJ();
     CGNavMapAppAttributeJ &operator=(const CGNavMapAppAttributeJ &other) __asm__("FUN_08121778");
     int m_data[5];
@@ -81,24 +82,28 @@ struct CGNavMapAppAttributeK {
 };
 
 struct CGNavMapAppAttributeL {
+    bool operator==(const CGNavMapAppAttributeL &other) const __asm__("FUN_08d6735e");
     CGNavMapAppAttributeL();
     CGNavMapAppAttributeL &operator=(const CGNavMapAppAttributeL &other) __asm__("FUN_08d6731c");
     int m_data[5];
 };
 
 struct CGNavMapAppAttributeM {
+    bool operator==(const CGNavMapAppAttributeM &other) const __asm__("FUN_08d315a8");
     CGNavMapAppAttributeM();
     CGNavMapAppAttributeM &operator=(const CGNavMapAppAttributeM &other) __asm__("FUN_08d31550");
     int m_data[6];
 };
 
 struct CGNavMapAppAttributeN {
+    bool operator==(const CGNavMapAppAttributeN &other) const __asm__("FUN_08166b58");
     CGNavMapAppAttributeN();
     CGNavMapAppAttributeN &operator=(const CGNavMapAppAttributeN &other) __asm__("FUN_08123e94");
     int m_data[13];
 };
 
 struct CGNavMapAppAttributeO {
+    bool operator==(const CGNavMapAppAttributeO &other) const __asm__("FUN_08166c0c");
     CGNavMapAppAttributeO();
     CGNavMapAppAttributeO &operator=(const CGNavMapAppAttributeO &other) __asm__("FUN_08166d5c");
     int m_data[6];
@@ -222,6 +227,28 @@ public:
 
     void sendMapArea(const CNavLocation &topLeft, const CNavLocation &bottomRight) __asm__("FUN_08166664");
     void sendMapPosition(const long long &packedPoint, const float &scale) __asm__("FUN_0816651c");
+    void setAttribute616(const CGNavMapAppAttributeO &value) __asm__("FUN_081679f8");
+    void setAttribute532(const CGNavMapAppAttributeM &value) __asm__("FUN_08167ad4");
+    void setAttribute512(const CGNavMapAppAttributeL &value) __asm__("FUN_08167b34");
+    void setAttribute388(const CGNavMapAppAttributeJ &value) __asm__("FUN_08167cb4");
+    void setAttribute368(const CGNavMapAppAttributeJ &value) __asm__("FUN_08167d14");
+    void setAttribute564(const CGNavMapAppAttributeN &value) __asm__("FUN_081682c4");
+    void setValue560(int value) __asm__("FUN_08167a58");
+    void setValue556(const int &value) __asm__("FUN_08167a94");
+    void setValue504(const int &value) __asm__("FUN_08167be4");
+    void setValue408(int value) __asm__("FUN_08167c78");
+    void setValue364(int value) __asm__("FUN_08167d74");
+    void setValue172(int value) __asm__("FUN_08167e10");
+    void setValue148(int value) __asm__("FUN_08167f08");
+    void setValue144(const int &value) __asm__("FUN_08167f44");
+    void setValue140(int value) __asm__("FUN_08167f84");
+    void setValue104(const int &value) __asm__("FUN_08168020");
+    void setValue100(const int &value) __asm__("FUN_08168060");
+    void setValue96(const int &value) __asm__("FUN_081680a0");
+    void setValue12(int value) __asm__("FUN_081681cc");
+    void setValue8(const int &value) __asm__("FUN_08168208");
+    void setValue0(int value) __asm__("FUN_08168288");
+    void setFactor508(float value) __asm__("FUN_08167b94");
     void notify(unsigned id) __asm__("FUN_08166e70");
 
 private:

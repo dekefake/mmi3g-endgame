@@ -3,24 +3,9 @@
 
 #pragma interface
 
+#include "CHBSemaphore.h"
+
 void **hbThreadSlot(int key) __asm__("FUN_08080f34");
-
-struct CHBSemaphoreData {
-    int m_0[8];
-};
-
-extern const CHBSemaphoreData semaphoreInit __asm__("d_093d5ec0");
-
-class CHBSemaphore {
-public:
-    CHBSemaphore() : m_data(semaphoreInit) {}
-    void create(int count, int a, int max) __asm__("FUN_08080380");
-    void destroy() __asm__("FUN_08080488");
-    int wait(int timeout) __asm__("FUN_080804bc");
-
-private:
-    CHBSemaphoreData m_data;
-};
 
 template <class T> class CHBThreadLocal {
 public:
@@ -55,8 +40,10 @@ class CHBWorkerThread : public CHBWorkerBase {
 public:
     CHBWorkerThread();
     virtual ~CHBWorkerThread();
-    virtual int execute();
-    virtual void stop();
+    virtual int execute() __asm__("FUN_08c7839c");
+    virtual void stop() __asm__("FUN_08c78408");
+    virtual int v4() __asm__("FUN_08c783ec");
+    virtual int run() = 0;
 
 private:
     CHBSemaphore m_event;

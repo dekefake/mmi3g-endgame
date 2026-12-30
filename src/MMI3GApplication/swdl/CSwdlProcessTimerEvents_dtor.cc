@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN23CSwdlProcessTimerEventsD0Ev=0x086ea974 _ZN23CSwdlProcessTimerEventsD1Ev=0x086eaa78 _ZTV23CSwdlProcessTimerEvents=0x095cec5c _ZN11CTimerEventD2Ev=0x09088b18 _ZN13CTimerHandlerD2Ev=0x080857fc _ZN11CWorkerListD1Ev=0x0861db94 _ZN12CProcessListD1Ev=0x0861dc2c */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN23CSwdlProcessTimerEventsD0Ev=0x086ea974 _ZN23CSwdlProcessTimerEventsD1Ev=0x086eaa78 _ZTV23CSwdlProcessTimerEvents=0x095cec5c _ZN11CTimerEventD2Ev=0x09088b18 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN11CWorkerListD1Ev=0x0861db94 _ZN12CProcessListD1Ev=0x0861dc2c */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CWorker {
 public:
@@ -22,13 +24,6 @@ public:
     virtual void e9();
 };
 
-class CTimerHandler {
-public:
-    ~CTimerHandler();
-    virtual void timeout();
-    int m_4[3];
-};
-
 class CWorkerList {
 public:
     ~CWorkerList();
@@ -44,7 +39,7 @@ public:
     int m_0[4];
 };
 
-class CSwdlProcessTimerEvents : public CTimerEvent, public CTimerHandler {
+class CSwdlProcessTimerEvents : public CTimerEvent, public CHBTimerListener {
 public:
     virtual ~CSwdlProcessTimerEvents();
     void *m_owner;

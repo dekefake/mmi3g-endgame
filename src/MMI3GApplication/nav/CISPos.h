@@ -959,8 +959,12 @@ public:
     float m_deviationY;
     char m_5732[44];
     CISPosGeo m_tunnelPosition;
-    char m_5788[444];
+    char m_5788[440];
+    int m_satelliteState;
     int m_fixState;
+    int m_drivingLeft;
+    int m_turning;
+    int m_restarting;
 };
 
 class CISPosKernel {
@@ -1028,6 +1032,8 @@ public:
     CISPosBasket m_basket;
     CISPosDemo m_demo;
     CISPosCar m_car;
+    int m_pad13464[24];
+    IPathMap *m_map;
 };
 
 CISPosMainObj *getPosition() __asm__("FUN_08ee8698");

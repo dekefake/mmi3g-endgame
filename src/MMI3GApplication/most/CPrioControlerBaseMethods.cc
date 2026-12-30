@@ -3,8 +3,14 @@
 class CPrioControlerBase {
 public:
     void updateSyncConnectionTable() __asm__("FUN_09042010");
+    CPrioControlerBase *self() __asm__("FUN_09041958");
 };
 
 void CPrioControlerBase::updateSyncConnectionTable()
 {
+}
+
+CPrioControlerBase *CPrioControlerBase::self()
+{
+    return this;
 }

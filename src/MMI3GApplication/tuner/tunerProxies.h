@@ -17,13 +17,13 @@
 #include "../object/CDeviceEntryList.h"
 #include "../object/CDmsOrder.h"
 #include "../object/CGTmcEventCodeList.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMediaTypeList.h"
 #include "../object/CMlDeviceInfoAttribute1.h"
 #include "../object/CMlDeviceList.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CPlaylistEntryList.h"
 #include "../object/CProfileNames.h"
@@ -150,7 +150,7 @@ public:
     int m_0;
 };
 
-class CSGTVHI01Proxy : public CHBClient {
+class CSGTVHI01Proxy : public CHBProxyBase {
 public:
     CSGTVHI01Proxy();
     virtual ~CSGTVHI01Proxy();
@@ -158,9 +158,9 @@ public:
     CTVStation m_tvStation;
     TVList m_tvList;
     int m_220;
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     int m_248;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
     int m_276[8];
     CTVEpgList m_tvEpgList;
     CTVEpgInfo m_tvEpgInfo;
@@ -168,7 +168,7 @@ public:
     CTVEwsList m_tvEwsList;
 };
 
-class CSGPersistencyClientProxy : public CHBClient {
+class CSGPersistencyClientProxy : public CHBProxyBase {
 public:
     CSGPersistencyClientProxy();
     virtual ~CSGPersistencyClientProxy();
@@ -177,7 +177,7 @@ public:
     CHBString m_string;
 };
 
-class CSGPersistencyProxy : public CHBClient {
+class CSGPersistencyProxy : public CHBProxyBase {
 public:
     CSGPersistencyProxy();
     virtual ~CSGPersistencyProxy();
@@ -186,18 +186,18 @@ public:
     CHBString m_string;
 };
 
-class CSGDTCPParamsProviderProxy : public CHBClient {
+class CSGDTCPParamsProviderProxy : public CHBProxyBase {
 public:
     CSGDTCPParamsProviderProxy();
     virtual ~CSGDTCPParamsProviderProxy();
 
     int m_100[5];
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
+    CHBMemoryStream m_mostPayload3;
 };
 
-class CSPHSDARSTunerProxy : public CHBClient {
+class CSPHSDARSTunerProxy : public CHBProxyBase {
 public:
     CSPHSDARSTunerProxy();
     virtual ~CSPHSDARSTunerProxy();
@@ -212,7 +212,7 @@ public:
     CSDARSRadioText m_sdarsRadioText;
 };
 
-class CSGHDTunerEngineeringProxy : public CHBClient {
+class CSGHDTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSGHDTunerEngineeringProxy();
     virtual ~CSGHDTunerEngineeringProxy();
@@ -226,7 +226,7 @@ public:
     int m_0;
 };
 
-class CSGHDTunerProxy : public CHBClient {
+class CSGHDTunerProxy : public CHBProxyBase {
 public:
     CSGHDTunerProxy();
     virtual ~CSGHDTunerProxy();
@@ -235,19 +235,19 @@ public:
     CSGHDTunerAttribute1 m_sghdTunerAttribute1;
 };
 
-class CSGAMFMTunerEngineeringProxy : public CHBClient {
+class CSGAMFMTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSGAMFMTunerEngineeringProxy();
     virtual ~CSGAMFMTunerEngineeringProxy();
 
     int m_100[2];
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     int m_132[28];
     CPersistenceData m_persistenceData;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
 };
 
-class CSPHTmcWndClientProxy : public CHBClient {
+class CSPHTmcWndClientProxy : public CHBProxyBase {
 public:
     CSPHTmcWndClientProxy();
     virtual ~CSPHTmcWndClientProxy();
@@ -256,13 +256,13 @@ public:
     CTmcEventList m_tmcEventList;
 };
 
-class CSPDiagDVDTestProxy : public CHBClient {
+class CSPDiagDVDTestProxy : public CHBProxyBase {
 public:
     CSPDiagDVDTestProxy();
     virtual ~CSPDiagDVDTestProxy();
 };
 
-class CSPDiagHddProxy : public CHBClient {
+class CSPDiagHddProxy : public CHBProxyBase {
 public:
     CSPDiagHddProxy();
     virtual ~CSPDiagHddProxy();
@@ -300,7 +300,7 @@ public:
     int m_0;
 };
 
-class CSPHMlDeviceInfoProxy : public CHBClient {
+class CSPHMlDeviceInfoProxy : public CHBProxyBase {
 public:
     CSPHMlDeviceInfoProxy();
     virtual ~CSPHMlDeviceInfoProxy();
@@ -329,7 +329,7 @@ public:
     int m_0;
 };
 
-class CSPHUsbDeviceInfoProxy : public CHBClient {
+class CSPHUsbDeviceInfoProxy : public CHBProxyBase {
 public:
     CSPHUsbDeviceInfoProxy();
     virtual ~CSPHUsbDeviceInfoProxy();
@@ -339,7 +339,7 @@ public:
     CUsbDeviceDetails m_usbDeviceDetails;
 };
 
-class CDiagnoseSpeechProxy : public CHBClient {
+class CDiagnoseSpeechProxy : public CHBProxyBase {
 public:
     CDiagnoseSpeechProxy();
     virtual ~CDiagnoseSpeechProxy();
@@ -358,7 +358,7 @@ public:
     CHBString m_string7;
 };
 
-class CDiagnoseSpeechServiceProxy : public CHBClient {
+class CDiagnoseSpeechServiceProxy : public CHBProxyBase {
 public:
     CDiagnoseSpeechServiceProxy();
     virtual ~CDiagnoseSpeechServiceProxy();
@@ -374,7 +374,7 @@ public:
     CHBSqlStringList m_sqlStringList3;
 };
 
-class CDSIAccessProxy : public CHBClient {
+class CDSIAccessProxy : public CHBProxyBase {
 public:
     CDSIAccessProxy();
     virtual ~CDSIAccessProxy();
@@ -383,7 +383,7 @@ public:
     CHBString m_string;
 };
 
-class CDSIServiceProxy : public CHBClient {
+class CDSIServiceProxy : public CHBProxyBase {
 public:
     CDSIServiceProxy();
     virtual ~CDSIServiceProxy();
@@ -413,7 +413,7 @@ public:
     int m_0;
 };
 
-class CSPHAddressbookProxy : public CHBClient {
+class CSPHAddressbookProxy : public CHBProxyBase {
 public:
     CSPHAddressbookProxy();
     virtual ~CSPHAddressbookProxy();
@@ -432,13 +432,13 @@ public:
     CAddressbookMemberE m_addressbookMemberE;
 };
 
-class CSPHAMEngineeringProxy : public CHBClient {
+class CSPHAMEngineeringProxy : public CHBProxyBase {
 public:
     CSPHAMEngineeringProxy();
     virtual ~CSPHAMEngineeringProxy();
 };
 
-class CSPHAMFMTunerProxy : public CHBClient {
+class CSPHAMFMTunerProxy : public CHBProxyBase {
 public:
     CSPHAMFMTunerProxy();
     virtual ~CSPHAMFMTunerProxy();
@@ -455,7 +455,7 @@ public:
     CSPHAMFMTunerAttribute8 m_sphamfmTunerAttribute8;
 };
 
-class CSPHAMFMTunerEngineeringProxy : public CHBClient {
+class CSPHAMFMTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSPHAMFMTunerEngineeringProxy();
     virtual ~CSPHAMFMTunerEngineeringProxy();
@@ -468,13 +468,13 @@ public:
     CHBString m_string3;
 };
 
-class CSPHAudioManagementProxy : public CHBClient {
+class CSPHAudioManagementProxy : public CHBProxyBase {
 public:
     CSPHAudioManagementProxy();
     virtual ~CSPHAudioManagementProxy();
 };
 
-class CSPHBluetoothProxy : public CHBClient {
+class CSPHBluetoothProxy : public CHBProxyBase {
 public:
     CSPHBluetoothProxy();
     virtual ~CSPHBluetoothProxy();
@@ -495,7 +495,7 @@ public:
     CTmcIdList m_tmcIdList;
 };
 
-class CSPHBtPresCtrlProxy : public CHBClient {
+class CSPHBtPresCtrlProxy : public CHBProxyBase {
 public:
     CSPHBtPresCtrlProxy();
     virtual ~CSPHBtPresCtrlProxy();
@@ -507,7 +507,7 @@ public:
     CHBString m_string3;
 };
 
-class CSPHBluetoothPrioManagementProxy : public CHBClient {
+class CSPHBluetoothPrioManagementProxy : public CHBProxyBase {
 public:
     CSPHBluetoothPrioManagementProxy();
     virtual ~CSPHBluetoothPrioManagementProxy();
@@ -518,7 +518,7 @@ public:
     CSPHBluetoothPrioManagementAttribute2 m_sphBluetoothPrioManagementAttribute2;
 };
 
-class CSPHBrowserProxy : public CHBClient {
+class CSPHBrowserProxy : public CHBProxyBase {
 public:
     CSPHBrowserProxy();
     virtual ~CSPHBrowserProxy();
@@ -531,7 +531,7 @@ public:
     CHBString m_string3;
 };
 
-class CSPHCallListsProxy : public CHBClient {
+class CSPHCallListsProxy : public CHBProxyBase {
 public:
     CSPHCallListsProxy();
     virtual ~CSPHCallListsProxy();
@@ -545,7 +545,7 @@ public:
     CSPHCallListsAttribute1 m_sphCallListsAttribute16;
 };
 
-class CSPHCarComfortProxy : public CHBClient {
+class CSPHCarComfortProxy : public CHBProxyBase {
 public:
     CSPHCarComfortProxy();
     virtual ~CSPHCarComfortProxy();
@@ -564,7 +564,7 @@ public:
     WiperCapabilities m_wiperCapabilities;
 };
 
-class CSPHCarDriverAssistanceProxy : public CHBClient {
+class CSPHCarDriverAssistanceProxy : public CHBProxyBase {
 public:
     CSPHCarDriverAssistanceProxy();
     virtual ~CSPHCarDriverAssistanceProxy();
@@ -576,7 +576,7 @@ public:
     CSPHCarDriverAssistanceAttribute5 m_sphCarDriverAssistanceAttribute5;
 };
 
-class CSPHCarServiceProxy : public CHBClient {
+class CSPHCarServiceProxy : public CHBProxyBase {
 public:
     CSPHCarServiceProxy();
     virtual ~CSPHCarServiceProxy();
@@ -589,7 +589,7 @@ public:
     CSPHCarServiceAttribute5 m_sphCarServiceAttribute5;
 };
 
-class CSPHCarSuspensionControlProxy : public CHBClient {
+class CSPHCarSuspensionControlProxy : public CHBProxyBase {
 public:
     CSPHCarSuspensionControlProxy();
     virtual ~CSPHCarSuspensionControlProxy();
@@ -598,13 +598,13 @@ public:
     CSPHCarSuspensionControlAttribute2 m_sphCarSuspensionControlAttribute2;
 };
 
-class CSPHConManProxy : public CHBClient {
+class CSPHConManProxy : public CHBProxyBase {
 public:
     CSPHConManProxy();
     virtual ~CSPHConManProxy();
 };
 
-class CSPHDABTunerProxy : public CHBClient {
+class CSPHDABTunerProxy : public CHBProxyBase {
 public:
     CSPHDABTunerProxy();
     virtual ~CSPHDABTunerProxy();
@@ -624,7 +624,7 @@ public:
     CHBString m_string3;
 };
 
-class CSPHDABTunerEngineeringProxy : public CHBClient {
+class CSPHDABTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSPHDABTunerEngineeringProxy();
     virtual ~CSPHDABTunerEngineeringProxy();
@@ -637,7 +637,7 @@ public:
     CGTmcEventCodeList m_tmcEventCodeList;
 };
 
-class CSPHDataDisplayEngineeringProxy : public CHBClient {
+class CSPHDataDisplayEngineeringProxy : public CHBProxyBase {
 public:
     CSPHDataDisplayEngineeringProxy();
     virtual ~CSPHDataDisplayEngineeringProxy();
@@ -651,7 +651,7 @@ public:
     int m_0;
 };
 
-class CSPHDiagHMIAttribsProxy : public CHBClient {
+class CSPHDiagHMIAttribsProxy : public CHBProxyBase {
 public:
     CSPHDiagHMIAttribsProxy();
     virtual ~CSPHDiagHMIAttribsProxy();
@@ -660,25 +660,25 @@ public:
     CSPHDiagHMIAttribsAttribute1 m_sphDiagHMIAttribsAttribute1;
 };
 
-class CSPHDiagHMIMethodsProxy : public CHBClient {
+class CSPHDiagHMIMethodsProxy : public CHBProxyBase {
 public:
     CSPHDiagHMIMethodsProxy();
     virtual ~CSPHDiagHMIMethodsProxy();
 };
 
-class CSPHDisplayManagementProxy : public CHBClient {
+class CSPHDisplayManagementProxy : public CHBProxyBase {
 public:
     CSPHDisplayManagementProxy();
     virtual ~CSPHDisplayManagementProxy();
 };
 
-class CSPHDtcCollectorProxy : public CHBClient {
+class CSPHDtcCollectorProxy : public CHBProxyBase {
 public:
     CSPHDtcCollectorProxy();
     virtual ~CSPHDtcCollectorProxy();
 };
 
-class CSPHInfotainmentRecorderProxy : public CHBClient {
+class CSPHInfotainmentRecorderProxy : public CHBProxyBase {
 public:
     CSPHInfotainmentRecorderProxy();
     virtual ~CSPHInfotainmentRecorderProxy();
@@ -687,13 +687,13 @@ public:
     CGTmcEventCodeList m_tmcEventCodeList;
 };
 
-class CSPHInfotainmentRecorderInternalProxy : public CHBClient {
+class CSPHInfotainmentRecorderInternalProxy : public CHBProxyBase {
 public:
     CSPHInfotainmentRecorderInternalProxy();
     virtual ~CSPHInfotainmentRecorderInternalProxy();
 };
 
-class CSPHIOControllerProxy : public CHBClient {
+class CSPHIOControllerProxy : public CHBProxyBase {
 public:
     CSPHIOControllerProxy();
     virtual ~CSPHIOControllerProxy();
@@ -703,25 +703,25 @@ public:
     CPersistenceData m_persistenceData2;
 };
 
-class CSPHMediaDiagnosisProxy : public CHBClient {
+class CSPHMediaDiagnosisProxy : public CHBProxyBase {
 public:
     CSPHMediaDiagnosisProxy();
     virtual ~CSPHMediaDiagnosisProxy();
 };
 
-class CSPHMediaDblCtrlProxy : public CHBClient {
+class CSPHMediaDblCtrlProxy : public CHBProxyBase {
 public:
     CSPHMediaDblCtrlProxy();
     virtual ~CSPHMediaDblCtrlProxy();
 };
 
-class CSPHMediaMMECtrlProxy : public CHBClient {
+class CSPHMediaMMECtrlProxy : public CHBProxyBase {
 public:
     CSPHMediaMMECtrlProxy();
     virtual ~CSPHMediaMMECtrlProxy();
 };
 
-class CSPHMediaRecorderProxy : public CHBClient {
+class CSPHMediaRecorderProxy : public CHBProxyBase {
 public:
     CSPHMediaRecorderProxy();
     virtual ~CSPHMediaRecorderProxy();
@@ -742,13 +742,13 @@ public:
     CPlaylistEntryList m_playlistEntryList2;
 };
 
-class CSPHMediaRecorderDiagnosisProxy : public CHBClient {
+class CSPHMediaRecorderDiagnosisProxy : public CHBProxyBase {
 public:
     CSPHMediaRecorderDiagnosisProxy();
     virtual ~CSPHMediaRecorderDiagnosisProxy();
 };
 
-class CSPHMOSTInfoProxy : public CHBClient {
+class CSPHMOSTInfoProxy : public CHBProxyBase {
 public:
     CSPHMOSTInfoProxy();
     virtual ~CSPHMOSTInfoProxy();
@@ -759,7 +759,7 @@ public:
     CGTmcEventCodeList m_tmcEventCodeList;
 };
 
-class CSPHObexAuthenticationProxy : public CHBClient {
+class CSPHObexAuthenticationProxy : public CHBProxyBase {
 public:
     CSPHObexAuthenticationProxy();
     virtual ~CSPHObexAuthenticationProxy();
@@ -770,7 +770,7 @@ public:
     CHBString m_string2;
 };
 
-class CSPHPhonoConvProxy : public CHBClient {
+class CSPHPhonoConvProxy : public CHBProxyBase {
 public:
     CSPHPhonoConvProxy();
     virtual ~CSPHPhonoConvProxy();
@@ -790,7 +790,7 @@ public:
     int m_0;
 };
 
-class CSCradleDiagnoseProxy : public CHBClient {
+class CSCradleDiagnoseProxy : public CHBProxyBase {
 public:
     CSCradleDiagnoseProxy();
     virtual ~CSCradleDiagnoseProxy();
@@ -799,13 +799,13 @@ public:
     CTelDriverInfo m_telDriverInfo;
 };
 
-class CSPHPowerManagementProxy : public CHBClient {
+class CSPHPowerManagementProxy : public CHBProxyBase {
 public:
     CSPHPowerManagementProxy();
     virtual ~CSPHPowerManagementProxy();
 };
 
-class CSPHProfileManagerProxy : public CHBClient {
+class CSPHProfileManagerProxy : public CHBProxyBase {
 public:
     CSPHProfileManagerProxy();
     virtual ~CSPHProfileManagerProxy();
@@ -815,7 +815,7 @@ public:
     CHBString m_string;
 };
 
-class CSPHSDARSTunerEngineeringProxy : public CHBClient {
+class CSPHSDARSTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSPHSDARSTunerEngineeringProxy();
     virtual ~CSPHSDARSTunerEngineeringProxy();
@@ -824,7 +824,7 @@ public:
     CSPHSDARSTunerEngineeringAttribute1 m_sphsdarsTunerEngineeringAttribute1;
 };
 
-class CSPHSelfDiagnosisTriggerProxy : public CHBClient {
+class CSPHSelfDiagnosisTriggerProxy : public CHBProxyBase {
 public:
     CSPHSelfDiagnosisTriggerProxy();
     virtual ~CSPHSelfDiagnosisTriggerProxy();
@@ -846,7 +846,7 @@ public:
     int m_0;
 };
 
-class CSPHSMSProxy : public CHBClient {
+class CSPHSMSProxy : public CHBProxyBase {
 public:
     CSPHSMSProxy();
     virtual ~CSPHSMSProxy();
@@ -861,7 +861,7 @@ public:
     CSmsStatusReport m_smsStatusReport;
 };
 
-class CSPHSoundProxy : public CHBClient {
+class CSPHSoundProxy : public CHBProxyBase {
 public:
     CSPHSoundProxy();
     virtual ~CSPHSoundProxy();
@@ -892,7 +892,7 @@ public:
     RangeInfo m_rangeInfo9;
 };
 
-class CSPHSSSProxy : public CHBClient {
+class CSPHSSSProxy : public CHBProxyBase {
 public:
     CSPHSSSProxy();
     virtual ~CSPHSSSProxy();
@@ -903,7 +903,7 @@ public:
     CHBString m_string;
 };
 
-class CSPBTHSPresCtrlProxy : public CHBClient {
+class CSPBTHSPresCtrlProxy : public CHBProxyBase {
 public:
     CSPBTHSPresCtrlProxy();
     virtual ~CSPBTHSPresCtrlProxy();
@@ -912,13 +912,13 @@ public:
     CHBString m_string;
 };
 
-class CSPHTelephonyStatesProxy : public CHBClient {
+class CSPHTelephonyStatesProxy : public CHBProxyBase {
 public:
     CSPHTelephonyStatesProxy();
     virtual ~CSPHTelephonyStatesProxy();
 };
 
-class CSPHTIMTunerProxy : public CHBClient {
+class CSPHTIMTunerProxy : public CHBProxyBase {
 public:
     CSPHTIMTunerProxy();
     virtual ~CSPHTIMTunerProxy();
@@ -927,7 +927,7 @@ public:
     CSPHTIMTunerAttribute2 m_sphtimTunerAttribute2;
 };
 
-class CSPHTIMTunerEngineeringProxy : public CHBClient {
+class CSPHTIMTunerEngineeringProxy : public CHBProxyBase {
 public:
     CSPHTIMTunerEngineeringProxy();
     virtual ~CSPHTIMTunerEngineeringProxy();
@@ -935,7 +935,7 @@ public:
     CSPHTIMTunerEngineeringAttribute1 m_sphtimTunerEngineeringAttribute1;
 };
 
-class CSPHTunerAnnouncementProxy : public CHBClient {
+class CSPHTunerAnnouncementProxy : public CHBProxyBase {
 public:
     CSPHTunerAnnouncementProxy();
     virtual ~CSPHTunerAnnouncementProxy();
@@ -944,7 +944,7 @@ public:
     CHBString m_string;
 };
 
-class CSPHVCardExchangeProxy : public CHBClient {
+class CSPHVCardExchangeProxy : public CHBProxyBase {
 public:
     CSPHVCardExchangeProxy();
     virtual ~CSPHVCardExchangeProxy();
@@ -955,25 +955,25 @@ public:
     CHBString m_string2;
 };
 
-class CSPHWavePlayerProxy : public CHBClient {
+class CSPHWavePlayerProxy : public CHBProxyBase {
 public:
     CSPHWavePlayerProxy();
     virtual ~CSPHWavePlayerProxy();
 };
 
-class CSPVCardProxy : public CHBClient {
+class CSPVCardProxy : public CHBProxyBase {
 public:
     CSPVCardProxy();
     virtual ~CSPVCardProxy();
 };
 
-class CSPShutdownCallbackProxy : public CHBClient {
+class CSPShutdownCallbackProxy : public CHBProxyBase {
 public:
     CSPShutdownCallbackProxy();
     virtual ~CSPShutdownCallbackProxy();
 };
 
-class CSPPhonebookDownloadCtrlProxy : public CHBClient {
+class CSPPhonebookDownloadCtrlProxy : public CHBProxyBase {
 public:
     CSPPhonebookDownloadCtrlProxy();
     virtual ~CSPPhonebookDownloadCtrlProxy();
@@ -987,7 +987,7 @@ public:
     int m_0;
 };
 
-class CSPProfileManagerProxy : public CHBClient {
+class CSPProfileManagerProxy : public CHBProxyBase {
 public:
     CSPProfileManagerProxy();
     virtual ~CSPProfileManagerProxy();
@@ -996,7 +996,7 @@ public:
     CProfileIdentList m_profileIdentList;
 };
 
-class CSPProfMgrAdbProxy : public CHBClient {
+class CSPProfMgrAdbProxy : public CHBProxyBase {
 public:
     CSPProfMgrAdbProxy();
     virtual ~CSPProfMgrAdbProxy();

@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSPHMediaProxyC1Eii=0x09185fd0 _ZTV14CSPHMediaProxy=0x099d6f98 _ZN12Attribute116C1Ev=0x091825b2 _ZN12Attribute128C1Ev=0x08774414 _ZN12Attribute208C1Ev=0x0879d8ac _ZN12Attribute252C1Ev=0x0879d568 _ZN12Attribute360C1Ev=0x09182524 _ZN12Attribute372C1Ev=0x08774138 _ZN12Attribute416C1Ev=0x09182714 _ZN12Attribute452C1Ev=0x08073e7c _ZN12Attribute704C1Ev=0x09185cf0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSPHMediaProxyC1Eii=0x09185fd0 _ZTV14CSPHMediaProxy=0x099d6f98 _ZN12Attribute116C1Ev=0x091825b2 _ZN12Attribute128C1Ev=0x08774414 _ZN12Attribute208C1Ev=0x0879d8ac _ZN12Attribute252C1Ev=0x0879d568 _ZN12Attribute360C1Ev=0x09182524 _ZN12Attribute372C1Ev=0x08774138 _ZN12Attribute416C1Ev=0x09182714 _ZN12Attribute452C1Ev=0x08073e7c _ZN12Attribute704C1Ev=0x09185cf0 */
 #include "CHBString.h"
+
+void *operator new(unsigned size) throw();
 
 const int *attributeInfo() __asm__("FUN_09185c94");
 
@@ -89,9 +91,16 @@ private:
     char m_684[20];
     Attribute704 m_704;
     CHBString m_796;
+    int m_reserved[4];
 };
 
 CSPHMediaProxy::CSPHMediaProxy(int a, int b)
     : CHBClient(a, b, 64, attributeInfo(), reinterpret_cast<char *>(this) + 496, reinterpret_cast<char *>(this) + 600)
 {
+}
+
+CSPHMediaProxy *createCSPHMediaProxy(int a, int b) __asm__("FUN_091860e8");
+CSPHMediaProxy *createCSPHMediaProxy(int a, int b)
+{
+    return new CSPHMediaProxy(a, b);
 }

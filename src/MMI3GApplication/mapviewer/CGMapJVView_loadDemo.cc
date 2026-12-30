@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: fopen=0x0804b778 fclose=0x0804b98c rewind=0x0804c700 fgetc=0x0804bf04 feof=0x08049be8 strstr=0x0804ae2c sscanf=0x0804b4d8 sprintf=0x0804bf58 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN10CGManeuverC1Ev=0x08d572c4 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CGIZTextBufferC1EP4FILE=0x08d57330 _ZN14CGIZTextBufferD1Ev=0x08d578a4 _ZN13CGMapJVSymbolC1Ev=0x0833fb94 _ZN13CGMapJVSymbolD1Ev=0x0833fb48 _ZN20CGManeuverAppearanceC1Ev=0x08340e70 _ZN20CGManeuverAppearanceD1Ev=0x08052a70 _ZN9CHBStringC1EPKj=0x080784cc _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CGSignPostTextC1EiRK9CHBString=0x08340b54 _ZN7CHBListI11CGMapJVSignE6resizeEiRKS0_=0x080c2658 _ZN7CHBListI11CGMapJVSignE6insertEiiPKS0_=0x080c2700 _ZN7CHBListI11CGMapJVSignEixEi=0x080c10d0 _ZN7CHBListI10CGLaneDataEC1Ev=0x080c1658 _ZN7CHBListI10CGLaneDataED1Ev=0x080bbe80 _Z17appendPresetLanesP7CHBListI10CGLaneDataEi=0x08d06278 */
+/* asmtree-syms: fopen=0x0804b778 fclose=0x0804b98c rewind=0x0804c700 fgetc=0x0804bf04 feof=0x08049be8 strstr=0x0804ae2c sscanf=0x0804b4d8 sprintf=0x0804bf58 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN10CGManeuverC1Ev=0x08d572c4 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN14CGIZTextBufferC1EP4FILE=0x08d57330 _ZN14CGIZTextBufferD1Ev=0x08d578a4 _ZN13CGMapJVSymbolC1Ev=0x0833fb94 _ZN13CGMapJVSymbolD1Ev=0x0833fb48 _ZN20CGManeuverAppearanceC1Ev=0x08340e70 _ZN20CGManeuverAppearanceD1Ev=0x08052a70 _ZN9CHBStringC1EPKj=0x080784cc _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CGSignPostTextC1EiRK9CHBString=0x08340b54 _ZN7CHBListI11CGMapJVSignE6resizeEiRKS0_=0x080c2658 _ZN7CHBListI11CGMapJVSignE6insertEiiPKS0_=0x080c2700 _ZN7CHBListI11CGMapJVSignEixEi=0x080c10d0 _ZN7CHBListI10CGLaneDataEC1Ev=0x080c1658 _ZN7CHBListI10CGLaneDataED1Ev=0x080bbe80 _Z17appendPresetLanesP7CHBListI10CGLaneDataEi=0x08d06278 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #define CHBSTRING_UNICODE_CTOR
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGMapJVView.h"
 #include "CGMapLaneRecommendation.h"
+#include "CHBMemoryStream.h"
 
 typedef __SIZE_TYPE__ size_t;
 struct FILE;
@@ -20,15 +21,6 @@ int sprintf(char *text, const char *format, ...);
 }
 void *operator new[](size_t size) throw();
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-private:
-    int m_0[6];
-};
-
 struct CGSignPostText {
     CGSignPostText(int type, const CHBString &text);
 
@@ -40,7 +32,7 @@ class CGIZTextBuffer {
 public:
     CGIZTextBuffer(FILE *file);
     ~CGIZTextBuffer();
-    int read(CGManeuverTile *tile, CGManeuver *maneuvers, CMostPayload *payload, CGMapJVSymbol *symbol, int *maneuver,
+    int read(CGManeuverTile *tile, CGManeuver *maneuvers, CHBMemoryStream *payload, CGMapJVSymbol *symbol, int *maneuver,
              int unused) const __asm__("FUN_08d57424");
 
 private:
@@ -135,7 +127,7 @@ void CGMapJVView::loadDemo(const CHBString &name)
 {
     FILE *file = fopen(name.c_str(), s_readMode);
     CGManeuver maneuvers[ManeuverAmount];
-    CMostPayload payload;
+    CHBMemoryStream payload;
     if (file) {
         CGIZTextBuffer buffer(file);
         CGMapJVSymbol symbol;

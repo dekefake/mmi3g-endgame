@@ -14,13 +14,11 @@ int CSecDriver::retrievePhoneme(const char *name, CSecText &phoneme)
         secWarning.print(nullPointer);
         return 0;
     }
+    phoneme.clear();
+    int count = table->count();
     const char *entry = 0;
     int i = 0;
-    phoneme.clear();
-    __asm__ __volatile__("" : "+r"(entry));
-    int count = table->count();
     if ((int)entry < count) {
-        __asm__("" : "+r"(i));
         do {
             entry = table->name(i);
             if (entry && compareText(entry, name) == 0) {

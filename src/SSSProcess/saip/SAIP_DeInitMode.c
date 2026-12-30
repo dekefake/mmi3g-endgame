@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saipmodule.h"
 
-static inline int SAIP_DeInitCCResultBuffer(struct Saip *saip)
+static inline int saip_DeInitCCResultBuffer(struct Saip *saip)
 {
     int ret = 1;
 
@@ -46,7 +46,7 @@ int SAIP_DeInitMode(struct Saip *saip)
             }
             saip->f88[1] = 0;
             saip->f88[2] = 0;
-            if (saip->amxCtrl->setInputSendCb(saip->amxCtrl, 1, SAIP_ActivateSendRecogDataCB, saip) != 0)
+            if (saip->amxCtrl->setInputSendCb(saip->amxCtrl, 1, saip_ActivateSendRecogDataCB, saip) != 0)
                 SAIP_SendError(saip, "SAIP_DeInitMode: fpSetInputSendCb(data channel) failed.");
         }
         if (saip->amxRefCtrl != 0) {
@@ -59,7 +59,7 @@ int SAIP_DeInitMode(struct Saip *saip)
             SAIP_SendError(saip, "SAIP_DeInitMode: SAIPDevData_DevDataListDeInit() failed.");
         if (SAIP_DeInitCC(saip) != 1)
             SAIP_SendError(saip, "SAIP_DeInitMode: saip_DeInitCC() failed.");
-        ret = SAIP_DeInitCCResultBuffer(saip);
+        ret = saip_DeInitCCResultBuffer(saip);
         if (ret != 1)
             SAIP_SendError(saip, "SAIP_DeInitMode: saip_DeInitCCResultBuffer() failed.");
         if (SAIP_ResetDbgStatus(saip) != 1)

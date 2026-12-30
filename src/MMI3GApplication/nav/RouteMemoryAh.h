@@ -11,6 +11,7 @@ public:
     RouteMemoryAh(CSGNavRouteMemoryListener *listener, CSPHNavPresCtrl *ctrl);
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
     void requestRmRouteAdd(CSGNavRouteMemoryProxy *const &proxy, const CNavRoute &route, const CHBString &name) __asm__("FUN_0859cf80");
+    void requestRM_SetRouteTitle(CSGNavRouteMemoryProxy *const &proxy, const int &routeID, const CHBString &name) __asm__("FUN_0859d174");
     void responseRmRouteGetResult(const int &resultCode, const CNavRoute &route) __asm__("FUN_0859d39c");
 
 private:

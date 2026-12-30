@@ -6,14 +6,6 @@ void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 int sseSetParam(void *sse, int id, int value) __asm__("sseSetParam");
 int sseProcess(void *sse, struct SrecSignal *signal, const short **input, int f12,
                const short **input2) __asm__("sseProcess");
-void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
-int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
-int DataBuf_Write(struct SrecPcm *pcm, const short *samples, int count) __asm__("FUN_0810ce2e");
-void Srec_004(int f716, const short *samples, int count) __asm__("FUN_080b3560");
-void Srec_ComputeFeatures(int f196, const short *samples, struct SrecFeature *features) __asm__("FUN_0810d29c");
-int Srec_ProcessFeatures(struct Srec *srec, struct SrecFeature *features, int last) __asm__("FUN_080b76e4");
-int Srec_ProcessInput(struct Srec *srec, int last) __asm__("FUN_080b6d48");
 
 int Srec_ProcessInput(struct Srec *srec, int last)
 {
@@ -36,12 +28,12 @@ int Srec_ProcessInput(struct Srec *srec, int last)
         count += session->delay;
     else
         count2 = count2 - session->delay;
-    if (session->f4)
+    if (session->hasReference)
         sseSetParam(srec->sse, 7, 2);
     else
         sseSetParam(srec->sse, 7, 1);
-    while (count >= size && (!session->f4 || count2 >= size)) {
-        if (session->f4) {
+    while (count >= size && (!session->hasReference || count2 >= size)) {
+        if (session->hasReference) {
             if (session->delay > 0) {
                 if (session->delay > size) {
                     StarRec_PAL_memcpy(session->buffer, session->delayed, size * 2);
@@ -90,24 +82,24 @@ int Srec_ProcessInput(struct Srec *srec, int last)
             session->input += size;
         }
         count = count - size;
-        Srec_013(srec->profile, 10, 0);
+        Srec_Profile(srec->profile, 10, 0);
         sseProcess(srec->sse, srec->signal, &input, 0, &input2);
-        Srec_013(srec->profile, 10, 0);
+        Srec_Profile(srec->profile, 10, 0);
         if (session->skip > 0) {
             session->skip = session->skip - 1;
             continue;
         }
         if (session->samples.print)
             session->samples.print(session->samples.context, session->samples.user, input, size, 2);
-        if (srec->f628) {
+        if (srec->recordUtterance) {
             int written;
-            int room = session->pcm->size - DsrPhase_2549(session->pcm);
+            int room = session->pcm->size - DataBuf_GetCount(session->pcm);
 
             if (room < size)
                 DataBuf_Skip(session->pcm, size);
             written = DataBuf_Write(session->pcm, *srec->signal->samples, size);
         }
-        Srec_004(srec->f716, *srec->signal->samples, size);
+        Srec_WritePcmFile(srec->clearedFile, *srec->signal->samples, size);
         if (srec->sink.write) {
             char *data;
             struct SrecRecord record;
@@ -128,7 +120,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
             record.data = srec->f720;
             sink.write(sink.context, 10, &record, sink.user);
         }
-        Srec_ComputeFeatures(srec->f196, *srec->signal->samples, srec->features);
+        Srec_ComputeFeatures(srec->filter, *srec->signal->samples, srec->features);
         error = Srec_ProcessFeatures(srec, srec->features, last);
         if (error)
             return error;

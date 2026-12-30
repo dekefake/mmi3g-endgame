@@ -8,6 +8,6 @@ void PreFilter_Reset(struct PreFilter *filter)
 
     for (i = 0; i < n; i++)
         filter->state[i] = 0.0f;
-    filter->count = 0;
+    filter->pos = 0;
     filter->first = 1;
 }

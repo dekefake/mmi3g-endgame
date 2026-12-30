@@ -1,15 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "uar.h"
 
-struct MsgQueueStatus {
-    int count;
-    int f4[2];
-};
-
 int uarLocal(struct uar *uar, void *play) __asm__("FUN_080f9b18");
 int uarRemote(struct uar *uar, void *play) __asm__("FUN_080fa714");
 int uarSysCallWaitResponse(struct uar *uar, struct GCFStruct *gcfRef, const char *result) __asm__("FUN_0809e2e8");
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *status);
 void *memset(void *s, int c, unsigned int n);
 void *uarProcessingSystemCallThread(void *param) __asm__("FUN_0809bb40");
 

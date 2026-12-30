@@ -1,8 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV28CSPHDtcCollectorRequestEvent=0x099d66c4 _ZN28CSPHDtcCollectorRequestEventD1Ev=0x0917d8e0 _ZN28CSPHDtcCollectorRequestEventD0Ev=0x0917d900 _ZN28CSPHDtcCollectorRequestEventC1ER14CHBInputStream=0x0917d8bc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV29CSPHDtcCollectorResponseEvent=0x099d6674 _ZN29CSPHDtcCollectorResponseEventD1Ev=0x0917d6ac _ZN29CSPHDtcCollectorResponseEventD0Ev=0x0917d6cc _ZN29CSPHDtcCollectorResponseEventC1Eiii=0x0917d640 _ZN29CSPHDtcCollectorResponseEventC1EiRKS_=0x0917d664 _ZN29CSPHDtcCollectorResponseEventC1ER14CHBInputStream=0x0917d688 _ZN38CSPHDtcCollectorNotificationAttributesC1Ev=0x0917d3c4 _ZN38CSPHDtcCollectorNotificationAttributesD1Ev=0x0917d3de _ZTV12CHBDataEventI38CSPHDtcCollectorNotificationAttributesE=0x099d6608 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesEC2Ev=0x0917d3f0 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED2Ev=0x0917d420 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED1Ev=0x0917d474 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED0Ev=0x0917d4a4 _ZTV33CSPHDtcCollectorNotificationEvent=0x099d6624 _ZN33CSPHDtcCollectorNotificationEventC1Ev=0x0917d450 _ZN33CSPHDtcCollectorNotificationEventD1Ev=0x0917d4dc _ZN33CSPHDtcCollectorNotificationEventD0Ev=0x0917d4fc _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV28CSPHDtcCollectorRequestEvent=0x099d66c4 _ZN28CSPHDtcCollectorRequestEventD1Ev=0x0917d8e0 _ZN28CSPHDtcCollectorRequestEventD0Ev=0x0917d900 _ZN28CSPHDtcCollectorRequestEventC1ER14CHBInputStream=0x0917d8bc _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV29CSPHDtcCollectorResponseEvent=0x099d6674 _ZN29CSPHDtcCollectorResponseEventD1Ev=0x0917d6ac _ZN29CSPHDtcCollectorResponseEventD0Ev=0x0917d6cc _ZN29CSPHDtcCollectorResponseEventC1Eiii=0x0917d640 _ZN29CSPHDtcCollectorResponseEventC1EiRKS_=0x0917d664 _ZN29CSPHDtcCollectorResponseEventC1ER14CHBInputStream=0x0917d688 _ZN38CSPHDtcCollectorNotificationAttributesC1Ev=0x0917d3c4 _ZN38CSPHDtcCollectorNotificationAttributesD1Ev=0x0917d3de _ZTV12CHBDataEventI38CSPHDtcCollectorNotificationAttributesE=0x099d6608 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesEC2Ev=0x0917d3f0 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED2Ev=0x0917d420 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED1Ev=0x0917d474 _ZN12CHBDataEventI38CSPHDtcCollectorNotificationAttributesED0Ev=0x0917d4a4 _ZTV33CSPHDtcCollectorNotificationEvent=0x099d6624 _ZN33CSPHDtcCollectorNotificationEventC1Ev=0x0917d450 _ZN33CSPHDtcCollectorNotificationEventD1Ev=0x0917d4dc _ZN33CSPHDtcCollectorNotificationEventD0Ev=0x0917d4fc _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
+
+class CSPHDtcCollectorRequest {
+};
 
 class CSPHDtcCollectorRequestEvent : public CHBServiceRequestEvent {
 public:
@@ -15,6 +20,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_0917d954");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_0917d988");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_0917d968");
+
+private:
+    CSPHDtcCollectorRequest m_request;
 };
 
 CSPHDtcCollectorRequestEvent::CSPHDtcCollectorRequestEvent(CHBInputStream &stream)
@@ -50,6 +58,9 @@ CHBOutputStream &CSPHDtcCollectorRequestEvent::write(CHBOutputStream &stream) co
     return stream;
 }
 
+class CSPHDtcCollectorResponse {
+};
+
 class CSPHDtcCollectorResponseEvent : public CHBServiceResponseEvent {
 public:
     static const CHBEventType s_type __asm__("d_09d80b00");
@@ -63,6 +74,9 @@ public:
     virtual const CHBEventCreator &creator() const __asm__("FUN_0917d720");
     virtual CHBTraceStream &print(CHBTraceStream &stream) const __asm__("FUN_0917d754");
     virtual CHBOutputStream &write(CHBOutputStream &stream) const __asm__("FUN_0917d734");
+
+private:
+    CSPHDtcCollectorResponse m_response;
 };
 
 CSPHDtcCollectorResponseEvent::CSPHDtcCollectorResponseEvent(int proxy, int type, int id)
@@ -158,4 +172,28 @@ void CSPHDtcCollectorNotificationEvent::dispatch(CHBEventDispatcher *dispatcher)
 void CSPHDtcCollectorNotificationEvent::deliver(CSPHDtcCollectorNotificationEvent *event, CHBEventListener<CSPHDtcCollectorNotificationEvent> *listener)
 {
     listener->onEvent(event);
+}
+
+CHBEvent *createCSPHDtcCollectorNotificationEvent() __asm__("FUN_0917d0e0");
+CHBEvent *createCSPHDtcCollectorNotificationEvent()
+{
+    return new CSPHDtcCollectorNotificationEvent;
+}
+
+CHBEvent *createCSPHDtcCollectorResponseEvent(CHBInputStream &stream) __asm__("FUN_0917d774");
+CHBEvent *createCSPHDtcCollectorResponseEvent(CHBInputStream &stream)
+{
+    return new CSPHDtcCollectorResponseEvent(stream);
+}
+
+CHBEvent *createCSPHDtcCollectorResponseEvent(const CSPHDtcCollectorResponseEvent &other, int proxy) __asm__("FUN_0917d7ac");
+CHBEvent *createCSPHDtcCollectorResponseEvent(const CSPHDtcCollectorResponseEvent &other, int proxy)
+{
+    return new CSPHDtcCollectorResponseEvent(proxy, other);
+}
+
+CHBEvent *createCSPHDtcCollectorRequestEvent(CHBInputStream &stream) __asm__("FUN_0917d9a8");
+CHBEvent *createCSPHDtcCollectorRequestEvent(CHBInputStream &stream)
+{
+    return new CSPHDtcCollectorRequestEvent(stream);
 }

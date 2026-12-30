@@ -3,6 +3,8 @@
 #include "CGGMemTracker.h"
 #include "CGCityModelRendererVbo.h"
 
+void *operator new(unsigned size) throw();
+
 void glVertexPointer(int size, int type, int stride, const void *pointer) __asm__("FUN_0804b5b8");
 void glNormalPointer(int type, int stride, const void *pointer) __asm__("FUN_0804c9a0");
 void glTexCoordPointer(int size, int type, int stride, const void *pointer) __asm__("FUN_08048c44");
@@ -163,4 +165,10 @@ void CGCityModelRendererVbo::newTile(const CGSceneryTilePointer &container)
         hbAssertFailed(103, rendererFile);
         trace.error(textNoAccessor, container.m_container->id().m_tile, container.m_container->id().m_layer);
     }
+}
+
+CGCityModelRendererVbo *createCGCityModelRendererVbo(int bufferSize, int flags) __asm__("FUN_09361ec4");
+CGCityModelRendererVbo *createCGCityModelRendererVbo(int bufferSize, int flags)
+{
+    return new CGCityModelRendererVbo(bufferSize, flags);
 }

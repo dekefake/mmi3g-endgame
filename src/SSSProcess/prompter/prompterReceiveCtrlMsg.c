@@ -3,12 +3,11 @@
 
 int prompterSendPrompterMessage(struct PromptInst *inst, int id) __asm__("FUN_08053e3c");
 int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e94");
-int StarRec_DecoderMgr_Abort(void *mgr, void *job) __asm__("FUN_0809e920");
-int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *value, dynstring_t **name,
-                                   dynstring_t **path) __asm__("FUN_0805433c");
+int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *value, struct DynString **name,
+                                   struct DynString **path) __asm__("FUN_0805433c");
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
                     const char *filePath) __asm__("FUN_08057904");
-int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFv **fv);
+int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFV **fv);
 int StarRec_LL_seek(void *l, void *item);
 int StarRec_PAL_SemaWait(void *s);
 extern void *prompter_calls;
@@ -26,7 +25,7 @@ static inline int prompterReset(struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompterReset: Invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 6;
-    } else if (inst->f100 == 0) {
+    } else if (inst->decoderMgr == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: Invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 6;
     } else {
@@ -70,8 +69,8 @@ static inline int prompterReset(struct PromptInst *inst)
                 ret = 9;
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: prompterSendPrompterMessage() failed");
             }
-            if (inst->aborted == 0 && inst->job != 0) {
-                rc = StarRec_DecoderMgr_Abort(inst->f100, inst->job);
+            if (inst->aborted == 0 && inst->activeDecoder != 0) {
+                rc = StarRec_DecoderMgr_Abort(inst->decoderMgr, inst->activeDecoder);
                 if (rc != 0 && rc != 2) {
                     ret = 9;
                     CDispatcher_SendError2Router(inst->cdispatcher, "prompterReset: StarRec_DecoderMgr_Abort() failed");
@@ -175,9 +174,9 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
     struct PromptInst *inst = 0;
-    struct GCFFv *fv = 0;
-    dynstring_t *name = 0;
-    dynstring_t *path = 0;
+    struct GCFFV *fv = 0;
+    struct DynString *name = 0;
+    struct DynString *path = 0;
     struct PromptDomain *elem = 0;
     int empty = 0;
     int found = 0;
@@ -201,11 +200,11 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
         } else if (gcf == 0) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid parameter pGCFStrct");
             ret = 1;
-        } else if (gcf->type != 5) {
+        } else if (gcf->type != GCF_CTRL) {
             CDispatcher_SendError2Router(comp->cdispatcher, "prompterReceiveCtrlMsg: Invalid GCF message type");
             ret = 1;
         } else {
-            switch (gcf->f4) {
+            switch (gcf->ctrl) {
             case 12:
                 if (prompterResetPrompting(comp) != 1) {
                     CDispatcher_SendError2Router(comp->cdispatcher,
@@ -241,8 +240,8 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                             CDispatcher_SendError2Router(comp->cdispatcher,
                                 "prompterReceiveCtrlMsg: No OTD file name entry in GCF CNTRL CNFG message defined");
                             ret = 1;
-                        } else if (StarRec_PAL_strcmp(fv->value, "") != 0) {
-                            if (prompterExtractOTDFileNamePath(inst, fv->value, &name, &path) != 1) {
+                        } else if (StarRec_PAL_strcmp(fv->value.text, "") != 0) {
+                            if (prompterExtractOTDFileNamePath(inst, fv->value.text, &name, &path) != 1) {
                                 CDispatcher_SendError2Router(comp->cdispatcher,
                                     "prompterReceiveCtrlMsg: prompterExtractOTDFileNamePath() failed");
                                 ret = 1;
@@ -255,20 +254,20 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                                     "prompterReceiveCtrlMsg: dynstring_init() filepath failed");
                                                 ret = 1;
                                             } else {
-                                                if (dynstring_append(inst->f160, path->str) != 0) {
+                                                if (dynstring_append(inst->f160, path->text) != 0) {
                                                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                         "prompterReceiveCtrlMsg: dynstring_append() filenpath failed");
                                                     ret = 1;
                                                 }
                                                 load = 1;
                                             }
-                                        } else if (StarRec_PAL_strcmp(path->str, inst->f160->str) != 0) {
+                                        } else if (StarRec_PAL_strcmp(path->text, inst->f160->text) != 0) {
                                             if (dynstring_reset(inst->f160) != 0) {
                                                 CDispatcher_SendError2Router(comp->cdispatcher,
                                                     "prompterReceiveCtrlMsg: dynstring_reset() filepath failed");
                                                 ret = 1;
                                             } else {
-                                                if (dynstring_append(inst->f160, path->str) != 0) {
+                                                if (dynstring_append(inst->f160, path->text) != 0) {
                                                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                         "prompterReceiveCtrlMsg: dynstring_append() filepath failed");
                                                     ret = 1;
@@ -286,7 +285,7 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                                             "prompterReceiveCtrlMsg: dynstring_init() filename failed");
                                                         ret = 1;
                                                     } else {
-                                                        if (dynstring_append(inst->f156, name->str) != 0) {
+                                                        if (dynstring_append(inst->f156, name->text) != 0) {
                                                             CDispatcher_SendError2Router(comp->cdispatcher,
                                                                 "prompterReceiveCtrlMsg: dynstring_append() filename "
                                                                 "failed");
@@ -294,14 +293,14 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                                         }
                                                         load = 1;
                                                     }
-                                                } else if (StarRec_PAL_strcmp(name->str, inst->f156->str) != 0) {
+                                                } else if (StarRec_PAL_strcmp(name->text, inst->f156->text) != 0) {
                                                     if (dynstring_reset(inst->f156) != 0) {
                                                         CDispatcher_SendError2Router(comp->cdispatcher,
                                                             "prompterReceiveCtrlMsg: dynstring_reset() filename "
                                                             "failed");
                                                         ret = 1;
                                                     } else {
-                                                        if (dynstring_append(inst->f156, name->str) != 0) {
+                                                        if (dynstring_append(inst->f156, name->text) != 0) {
                                                             CDispatcher_SendError2Router(comp->cdispatcher,
                                                                 "prompterReceiveCtrlMsg: dynstring_append() filename "
                                                                 "failed");
@@ -322,8 +321,8 @@ int prompterReceiveCtrlMsg(void *arg, struct GCFStruct *gcf)
                                 }
                                 if (ret == 0 && load) {
                                     if (inst->f156 != 0 && inst->f160 != 0) {
-                                        if (prompterLoadOTD(inst, (const unsigned char *)inst->f156->str,
-                                                            inst->f160->str) != 1) {
+                                        if (prompterLoadOTD(inst, (const unsigned char *)inst->f156->text,
+                                                            inst->f160->text) != 1) {
                                             CDispatcher_SendError2Router(comp->cdispatcher,
                                                 "prompterReceiveCtrlMsg: Could not load OTD file");
                                         }

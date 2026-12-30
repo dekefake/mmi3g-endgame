@@ -46,7 +46,7 @@ int moveMemory(SMemoryBlock *block, char *target)
     }
     if (block->m_memory == target)
         return 0;
-    if (__builtin_expect(!block->m_memory || !target, 0)) {
+    if ((!block->m_memory || !target) != 0) {
         XAC_TRACE(moveMemoryFromToCalledText, -1, 921, block->m_memory, target);
         dumpMemoryBlock(moveMemoryText, block);
         return -1;

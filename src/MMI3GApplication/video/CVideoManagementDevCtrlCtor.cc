@@ -2,22 +2,13 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBObjectC2Ev=0x08075388 _ZN26CSGVideoManagementStubBaseC2Ev=0x0847d1d8 _ZN21CDataSetProfileClientC2Ev=0x0847abac _ZN22CVideoManagementAccessC2Ev=0x08427338 _ZN16CVideoStubAccessC1ERK9CHBStringP22CVideoManagementAccess=0x0842cfec _ZN17CVideoPersistencyC1ERK9CHBStringR16CVideoStubAccess=0x08523eb4 _ZN19CVideoFocusNotifierC1ER16CVideoStubAccess=0x0842e138 _ZN13CVideoManagerC1EP26CSGVideoManagementStubBaseP21CDataSetProfileClientR19CVideoFocusNotifier=0x0842ab90 _ZTV23CVideoManagementDevCtrl=0x09510754 _ZTV19CVideoConfigHandler=0x09510098 _ZN23CVideoManagementDevCtrlC1Ev=0x08427418 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo traceVideoManagementDevCtrl __asm__("d_09cdbec0");
 extern const char msgConstructor[] __asm__("s_0951093c");
 
 int currentThread() __asm__("FUN_0807543c");
 const char *const &threadName(const int &thread) __asm__("FUN_08074a88");
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual void object0();
-    virtual void object1();
-
-private:
-    int m_4[4];
-};
 
 class CSGVideoManagementStubBase {
 public:

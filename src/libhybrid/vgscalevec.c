@@ -21,46 +21,67 @@ typedef struct { VGIVec v; int e; } VGIScaledVec;
         v >>= 2; \
     n += 2 >> v
 
+static __inline__ int hgPositive(int x)
+{
+    return x & ~(x >> 31);
+}
+
+static __inline__ unsigned hgMagnitude(int x)
+{
+    return (x >> 31) ^ x;
+}
+
+static __inline__ VGIVec vgiShift(int x, int y, int l, int k)
+{
+    VGIVec t;
+
+    x <<= l;
+    k = -k;
+    y <<= l;
+    x >>= -k;
+    y >>= -k;
+    t.x = x;
+    t.y = y;
+    return t;
+}
+
 VGIScaledVec vgiScaleVec(int x, int y)
 {
     VGIScaledVec r;
     VGIScaledVec s;
     VGIVec t;
-    unsigned a = (x >> 31) ^ x;
-    unsigned v = (y >> 31) ^ y;
-    register int n __asm__("r7");
-    int l, sh, xs, ys;
+    unsigned v;
+    int n, k;
 
-    v |= a;
-    hgLeadingZeros(v, n);
-    n -= 18;
-    l = n & ~(n >> 31);
-    sh = -n;
-    sh &= ~(sh >> 31);
-    xs = x << l;
-    sh = -sh;
-    ys = (y << l) >> -sh;
-    t.x = xs >> -sh;
-    __asm__("" : "+r" (t.x));
+    v = hgMagnitude(x) | hgMagnitude(y);
+    hgLeadingZeros(v, k);
+    n = k - 18;
+    t = vgiShift(x, y, hgPositive(n), hgPositive(-n));
     s.v.x = t.x;
-    s.v.y = ys;
+    s.v.y = t.y;
     r.v = s.v;
     r.e = n;
     return r;
+}
+
+static __inline__ int hgMin(int a, int b)
+{
+    return a < b ? a : b;
 }
 
 int vgiFixedBatch(VGIVec *dst, const VGIVec *src, int count, int bits, int limit)
 {
     unsigned o = 0;
     unsigned v;
-    register int n __asm__("r7");
+    int n;
     int e, i, k;
 
     for (i = count - 1; i >= 0; i--) {
         int x = src[i].x;
         int y = src[i].y;
 
-        n = (x >> 31) ^ x;
+        n = x >> 31;
+        n ^= x;
         n |= (y >> 31) ^ y;
         o |= n;
     }
@@ -85,11 +106,7 @@ int vgiFixedBatch(VGIVec *dst, const VGIVec *src, int count, int bits, int limit
             *d = t;
         }
     } else {
-        register int s __asm__("r2") = -e;
-
-        k = 31;
-        if (k > s)
-            k = s;
+        k = hgMin(-e, 31);
         for (i = count - 1; i >= 0; i--) {
             unsigned off = i * sizeof(VGIVec);
             VGIVec *d = (VGIVec *)(off + (unsigned)dst);

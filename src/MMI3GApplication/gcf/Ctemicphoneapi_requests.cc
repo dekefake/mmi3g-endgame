@@ -525,7 +525,7 @@ int Ctemicphoneapi::onCLIR(CtemicscpCallback *cookie, int action, int mode)
 {
     int ok = 1;
     CHBString cmd;
-    register int zero __asm__("r0") = 0;
+    int zero = 0;
     const char *actionName = (const char *)zero;
     const char *modeName;
     CHBTrace trace(&tracePhoneApi);

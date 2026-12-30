@@ -20,3 +20,8 @@ void SotWayPointList::init(SotWayPoint *points, unsigned int size)
     m_count = 0;
     m_position = 0;
 }
+
+void SotWayPoint::setTime(int time)
+{
+    m_time = time;
+}

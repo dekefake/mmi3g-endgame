@@ -21,7 +21,7 @@ class CHddSmartLog {
 public:
     CHddSmartLog();
     ~CHddSmartLog();
-    CHddSmartLog &operator=(const CMostPayload &payload) __asm__("FUN_0807d6b4");
+    CHddSmartLog &operator=(const CHBMemoryStream &payload) __asm__("FUN_0807d6b4");
 
     int m_data[6];
     int m_result;

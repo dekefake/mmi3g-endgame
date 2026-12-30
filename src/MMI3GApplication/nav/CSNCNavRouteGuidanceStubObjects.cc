@@ -1,22 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV24CSNCNavRouteGuidanceStub=0x0986cd58 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN28CSNCNavRouteGuidanceDataDataD1Ev=0x081cff54 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x081cfe44 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN17SRouteSummaryTimeD1Ev=0x081cfda4 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN12CNavSignpostD1Ev=0x08e33924 _ZN16SManeuverTriggerD1Ev=0x081cfc48 _ZN19SManeuverDescriptorD1Ev=0x081cff00 _ZN17SManeuverDistanceD1Ev=0x081cfbf0 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN24CSNCNavRouteGuidanceStubD1Ev=0x08e50b78 _ZN24CSNCNavRouteGuidanceStubD0Ev=0x08e50c94 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV24CSNCNavRouteGuidanceStub=0x0986cd58 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN28CSNCNavRouteGuidanceDataDataD1Ev=0x081cff54 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x081cfe44 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN17SRouteSummaryTimeD1Ev=0x081cfda4 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN12CNavSignpostD1Ev=0x08e33924 _ZN16SManeuverTriggerD1Ev=0x081cfc48 _ZN19SManeuverDescriptorD1Ev=0x081cff00 _ZN17SManeuverDistanceD1Ev=0x081cfbf0 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN24CSNCNavRouteGuidanceStubD1Ev=0x08e50b78 _ZN24CSNCNavRouteGuidanceStubD0Ev=0x08e50c94 _ZdlPv=0x0807e414 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
 
 class CNavSignpost {
 public:
@@ -83,6 +71,7 @@ public:
 
 class CSNCNavRouteGuidanceStub : public CHBStubBase {
 public:
+    CSNCNavRouteGuidanceStub();
     virtual ~CSNCNavRouteGuidanceStub();
 
 private:
@@ -92,10 +81,8 @@ private:
     CHBString m_124;
     CHBString m_128;
     CHBString m_132;
-    CMostPayload m_136;
-    int m_140[5];
-    CMostPayload m_160;
-    int m_164[5];
+    CHBMemoryStream m_136;
+    CHBMemoryStream m_160;
     SManeuverDescriptor m_184;
     int m_188[6];
     SManeuverTrigger m_212;
@@ -112,7 +99,7 @@ private:
     CHBString m_412;
     CSNCNavRouteGuidanceDataData m_416;
     int m_420[3];
-    CMostPayload m_432;
+    CHBMemoryStream m_432;
 };
 
 CSNCNavRouteGuidanceStub::~CSNCNavRouteGuidanceStub()

@@ -1,48 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct LangName {
-    char name[20];
-    char variant[20];
-};
-
-struct CartModel {
-    int f0[7];
-    int f28[2];
-    void *starts;
-    void *nodes;
-    void *graphemes;
-    void *phonemeStarts;
-    void *phonemes;
-};
-
-struct Trigram {
-    short count;
-    unsigned char *chars;
-    int *scores;
-};
-
-struct LangModel {
-    unsigned short count;
-    unsigned short *chars;
-    int *scores;
-    unsigned short numTrigrams;
-    unsigned char *trigramChars;
-    int *trigramScores;
-    struct Trigram *trigrams;
-};
-
-struct LangSet {
-    int num;
-    struct LangName *names;
-    int namesSize;
-    int numNames;
-    struct CartModel *carts;
-    int cartsSize;
-    int numCarts;
-    struct LangModel *models;
-    int modelsSize;
-    int numModels;
-    int disabled;
-};
+#include "pnet.h"
 
 extern int trace_steps;
 extern int Lex_log;
@@ -53,14 +10,10 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 int DynBuf_SetCount(void *data, int *size, int *count, int itemSize, int n, int spare, const char *caller)
     __asm__("FUN_081079c8");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
-int PNet_SameText(const char *a, const char *b, int max) __asm__("FUN_08108488");
 int NetFile_ReadItems(int fd, int swap, int size, void *data, int count) __asm__("FUN_08108a44");
 int NetFile_LoadItems(int fd, int swap, int size, void *data, const char *caller) __asm__("FUN_08108ac4");
 int NetFile_ReadText(int fd, int swap, char *text, int size) __asm__("FUN_08108b34");
 int NetFile_SameTag(const char *a, const char *b) __asm__("FUN_08108b58");
-void CartModel_Init(struct CartModel *cart) __asm__("FUN_08112d04");
-int LangSet_Free(struct LangSet **set) __asm__("FUN_08107c88");
-int LangSet_Read(int fd, int size, struct LangSet **out) __asm__("FUN_08108b70");
 
 static inline unsigned short LangSet_Create(struct LangSet **out)
 {
@@ -76,7 +29,7 @@ static inline unsigned short LangSet_Create(struct LangSet **out)
     return 0;
 }
 
-static inline unsigned short CartModel_Read(int fd, struct CartModel *cart)
+static inline unsigned short CartModel_Read(int fd, struct LexiconModel *cart)
 {
     char tag[12];
     int order;
@@ -84,10 +37,10 @@ static inline unsigned short CartModel_Read(int fd, struct CartModel *cart)
     int err;
 
     cart->nodes = 0;
-    cart->starts = 0;
-    cart->graphemes = 0;
-    cart->phonemeStarts = 0;
-    cart->phonemes = 0;
+    cart->roots = 0;
+    cart->ranges = 0;
+    cart->offsets = 0;
+    cart->symbols = 0;
     err = NetFile_ReadItems(fd, 0, 1, tag, 8);
     if (err != 0)
         goto done;
@@ -96,43 +49,43 @@ static inline unsigned short CartModel_Read(int fd, struct CartModel *cart)
     if (err != 0)
         goto done;
     swap = order != 1;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[0], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->window, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[1], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->center, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[2], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->left, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[3], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->right, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[4], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->f16, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[5], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->f20, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 4, &cart->f0[6], 1);
+    err = NetFile_ReadItems(fd, swap, 4, &cart->rangeCount, 1);
     if (err != 0)
         goto done;
-    err = NetFile_ReadItems(fd, swap, 2, &cart->f28, 1);
+    err = NetFile_ReadItems(fd, swap, 2, &cart->unknown, 1);
     if (err != 0)
         goto done;
-    err = NetFile_LoadItems(fd, swap, 2, &cart->nodes, "ReadArdBlock_CART: pCrtModel->pNodes");
+    err = NetFile_LoadItems(fd, swap, 2, (void **)&cart->nodes, "ReadArdBlock_CART: pCrtModel->pNodes");
     if (err != 0)
         goto done;
-    err = NetFile_LoadItems(fd, swap, 4, &cart->starts, "ReadArdBlock_CART: pCrtModel->pTreeStart");
+    err = NetFile_LoadItems(fd, swap, 4, (void **)&cart->roots, "ReadArdBlock_CART: pCrtModel->pTreeStart");
     if (err != 0)
         goto done;
-    err = NetFile_LoadItems(fd, swap, 2, &cart->graphemes, "ReadArdBlock_CART: pCrtModel->pGraphemeRanges");
+    err = NetFile_LoadItems(fd, swap, 2, (void **)&cart->ranges, "ReadArdBlock_CART: pCrtModel->pGraphemeRanges");
     if (err != 0)
         goto done;
-    err = NetFile_LoadItems(fd, swap, 2, &cart->phonemeStarts, "ReadArdBlock_CART: pCrtModel->pPhonemeStart");
+    err = NetFile_LoadItems(fd, swap, 2, (void **)&cart->offsets, "ReadArdBlock_CART: pCrtModel->pPhonemeStart");
     if (err != 0)
         goto done;
-    err = NetFile_LoadItems(fd, swap, 1, &cart->phonemes, "ReadArdBlock_CART: pCrtModel->pPhoneme");
+    err = NetFile_LoadItems(fd, swap, 1, (void **)&cart->symbols, "ReadArdBlock_CART: pCrtModel->pPhoneme");
 done:
     return err;
 }
@@ -316,7 +269,7 @@ int LangSet_Read(int fd, int size, struct LangSet **out)
                           "ReadArdBlock: ArrayLanguage");
     if (err != 0)
         goto done;
-    err = DynBuf_SetCount(&set->carts, &set->cartsSize, &set->numCarts, sizeof(struct CartModel), set->num, 5,
+    err = DynBuf_SetCount(&set->carts, &set->cartsSize, &set->numCarts, sizeof(struct LexiconModel), set->num, 5,
                           "ReadArdBlock: ArrayCrtModel");
     if (err != 0)
         goto done;
@@ -325,7 +278,7 @@ int LangSet_Read(int fd, int size, struct LangSet **out)
     if (err != 0)
         goto done;
     for (i = 0; i < set->numCarts; i++)
-        CartModel_Init(&set->carts[i]);
+        LexiconModel_Init(&set->carts[i]);
     for (i = 0; i < set->numModels; i++) {
         set->models[i].chars = 0;
         set->models[i].scores = 0;
@@ -352,7 +305,7 @@ int LangSet_Read(int fd, int size, struct LangSet **out)
     set->disabled = 0;
     for (i = 0; i < set->num; i++) {
         struct LangName *name = &set->names[i];
-        struct CartModel *cart = &set->carts[i];
+        struct LexiconModel *cart = &set->carts[i];
         struct LangModel *model = &set->models[i];
 
         err = NetFile_ReadItems(fd, 0, 1, tag, 8);

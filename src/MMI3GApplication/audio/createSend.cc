@@ -54,14 +54,14 @@ void C09065408::f(const int &first, const T09065408 &second)
     send(m);
 }
 
-struct T090652d8_24 {
-    T090652d8_24 & operator=(const T090652d8_24 &o) __asm__("FUN_09061834");
+struct MapViewerStubValueA {
+    MapViewerStubValueA & operator=(const MapViewerStubValueA &o) __asm__("FUN_09061834");
     char m_0[4];
 };
 struct D090652d8 {
     char m_pad0[36];
-    T090652d8_24 m_36;
-    void set36(const T090652d8_24 &v) { m_36 = v; }
+    MapViewerStubValueA m_36;
+    void set36(const MapViewerStubValueA &v) { m_36 = v; }
     char m_pad40[4];
     short m_44;
     void set44(const short &v) { m_44 = v; }
@@ -76,10 +76,10 @@ struct M090652d8 {
 struct C090652d8 {
     M090652d8 *create(int kind) __asm__("FUN_09065074");
     void send(M090652d8 *m) __asm__("FUN_08093164");
-    void f(const T090652d8_24 &a, short b, int c) __asm__("FUN_090652d8");
+    void f(const MapViewerStubValueA &a, short b, int c) __asm__("FUN_090652d8");
 };
 
-void C090652d8::f(const T090652d8_24 &a, short b, int c)
+void C090652d8::f(const MapViewerStubValueA &a, short b, int c)
 {
     M090652d8 *m = create(50);
     m->m_data.set36(a);
@@ -88,8 +88,8 @@ void C090652d8::f(const T090652d8_24 &a, short b, int c)
     send(m);
 }
 
-struct T09066070_124 {
-    T09066070_124 & operator=(const T09066070_124 &o) __asm__("FUN_085655c4");
+struct CNavLocationDescriptor {
+    CNavLocationDescriptor & operator=(const CNavLocationDescriptor &o) __asm__("FUN_085655c4");
     char m_0[4];
 };
 struct D09066070 {
@@ -100,8 +100,8 @@ struct D09066070 {
     int m_48;
     void set48(const int &v) { m_48 = v; }
     char m_pad52[240];
-    T09066070_124 m_292;
-    void set292(const T09066070_124 &v) { m_292 = v; }
+    CNavLocationDescriptor m_292;
+    void set292(const CNavLocationDescriptor &v) { m_292 = v; }
 };
 struct M09066070 {
     char m_0[56];
@@ -110,10 +110,10 @@ struct M09066070 {
 struct C09066070 {
     M09066070 *create(int kind) __asm__("FUN_09065074");
     void send(M09066070 *m) __asm__("FUN_08093164");
-    void f(const T09066070_124 &a, short b, int c) __asm__("FUN_09066070");
+    void f(const CNavLocationDescriptor &a, short b, int c) __asm__("FUN_09066070");
 };
 
-void C09066070::f(const T09066070_124 &a, short b, int c)
+void C09066070::f(const CNavLocationDescriptor &a, short b, int c)
 {
     M09066070 *m = create(51);
     m->m_data.set292(a);

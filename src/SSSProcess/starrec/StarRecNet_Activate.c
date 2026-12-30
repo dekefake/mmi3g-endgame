@@ -5,8 +5,6 @@
 #define IS_RULE(kind) \
     ((kind) == 7 || (kind) == 8 || (kind) == 11 || (kind) == 12 || (kind) == 5 || (kind) == 6)
 
-void StarRecNet_Activate(struct StarRecNet *net, int word, int rule) __asm__("FUN_081023b4");
-
 void StarRecNet_Activate(struct StarRecNet *net, int word, int rule)
 {
     struct StarRecNode *nodes;
@@ -16,7 +14,7 @@ void StarRecNet_Activate(struct StarRecNet *net, int word, int rule)
     int range = -1;
     int first = -1;
     int pos = -1;
-    int kind = (unsigned char)net->states[word];
+    int kind = net->states[word];
     struct StarRecTree *tree;
     struct StarRecCand *cands;
     struct StarRecLink *links;
@@ -32,7 +30,7 @@ void StarRecNet_Activate(struct StarRecNet *net, int word, int rule)
         int found = 0;
         int end;
 
-        range = net->cands[word - net->nplain].rule;
+        range = net->subrules[word - net->nplain].rule;
         i = net->ranges[range].first;
         end = net->ranges[range].count + i;
         for (; i < end && !found; i++) {
@@ -64,11 +62,11 @@ void StarRecNet_Activate(struct StarRecNet *net, int word, int rule)
     if (IS_RULE(kind)) {
         int idx = word - net->nplain;
 
-        range = net->cands[idx].rule;
-        last = net->cands[idx].end;
+        range = net->subrules[idx].rule;
+        last = net->subrules[idx].last;
         if (last == -1)
             last = net->ranges[range].count;
-        word = net->cands[idx].node;
+        word = net->subrules[idx].first;
         first = net->ranges[range].first;
     }
 next_word:
@@ -98,8 +96,8 @@ next_word:
 
                         new = ncands++;
                         words[node] = new;
-                        cands[new].rule = rule;
-                        cands[new].node = pos;
+                        cands[new].phone = rule;
+                        cands[new].index = pos;
                         do {
                             if (marks[node] != 0)
                                 hit = 1;
@@ -111,12 +109,12 @@ next_word:
                         int n = 1;
                         int c = cand;
 
-                        while ((c = (tail = &cands[c])->end) != -1)
+                        while ((c = (tail = &cands[c])->next) != -1)
                             n++;
                         new = ncands++;
-                        tail->end = new;
-                        cands[new].rule = rule;
-                        cands[new].node = pos;
+                        tail->next = new;
+                        cands[new].phone = rule;
+                        cands[new].index = pos;
                         net->tree->f80 = MAX(n + 1, net->tree->f80);
                     }
                 }

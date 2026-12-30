@@ -23,6 +23,21 @@ void CRBDiagInputQueue::append(CRBDiagQueuedInput *input)
     m_last->setNext((CRBDiagQueuedInput *)-1);
 }
 
+CRBDiagQueuedInput *CRBDiagInputQueue::removeFirst()
+{
+    CRBDiagQueuedInput *node = 0;
+    if (m_count > 0) {
+        node = m_first;
+        CRBDiagQueuedInput *next = node->next();
+        m_first = next;
+        if (!next)
+            m_last = next;
+        --m_count;
+        node->setNext(0);
+    }
+    return node;
+}
+
 CRBDiagRunner::~CRBDiagRunner()
 {
     for (unsigned short i = 0; i != m_blocks.count(); i++)

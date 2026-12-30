@@ -8,7 +8,6 @@ struct Wbd11Stream {
 
 int StarRec_PAL_SemaWait(void *sema);
 void *StarRec_PAL_memset(void *p, int c, unsigned int size);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int StarRec_IoRead(void *io, void *data, unsigned int size, unsigned int *got);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int StarRec_SRC_Write_close(void **src);
@@ -17,8 +16,7 @@ int StarRec_SRC_Write_getData(void *src, short *samples, unsigned int count, uns
 struct Wbd11Stream *Wbd11Stream_Create(void) __asm__("FUN_080dab34");
 int Wbd11Stream_Free(struct Wbd11Stream *stream) __asm__("FUN_080dacb4");
 int Wbd11Stream_Reset(struct Wbd11Stream *stream) __asm__("FUN_080dace8");
-int Wbd11Stream_Process(struct Wbd11Stream *stream) __asm__("FUN_080daef0");
-int DecoderWbd11_FireCallback(struct DecoderWbd11 *codec, void **msg, int event) __asm__("FUN_080a2f04");
+int Acelp_DecodeFrame(struct Wbd11Stream *stream) __asm__("FUN_080daef0");
 void *DecoderWbd11_Thread(void *arg) __asm__("FUN_080a3030");
 
 void *DecoderWbd11_Thread(void *arg)
@@ -128,7 +126,7 @@ void *DecoderWbd11_Thread(void *arg)
                     break;
                 }
                 case 2:
-                    if (Wbd11Stream_Process(stream) != 0)
+                    if (Acelp_DecodeFrame(stream) != 0)
                         ret = 10;
                     else
                         phase = 3;

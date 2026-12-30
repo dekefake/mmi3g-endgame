@@ -1,22 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN12CHBAllocatednwEj=0x0807e738 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBObjectC2Ev=0x08075388 _ZN14CSPDiagDVDTestC1Ev=0x085e1314 _ZN18CSPDiagDVDTestStubC2Ev=0x085f1384 _ZN22CDVDTestResultListenerC2Ev=0x085e1284 _ZN21CDVDTestBlockListenerC2Ev=0x085e12a8 _ZN22CDVDTestStatusListenerC2Ev=0x085e12cc _ZN21CDVDTestErrorListenerC2Ev=0x085e12f0 _ZN9CHBThreadC1EPKci=0x08c77d14 _ZTV14CSPDiagDVDTest=0x095932c4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CHBObjectD2Ev=0x080753b4 _ZdlPv=0x0807e414 _ZN14CSPDiagDVDTestD1Ev=0x085e1134 _ZN14CSPDiagDVDTestD0Ev=0x085e0f7c _ZN18CSPDiagDVDTestStubD2Ev=0x085f13c4 _ZN22CDVDTestResultListenerD2Ev=0x085e0e9c _ZN21CDVDTestBlockListenerD2Ev=0x085e0ebc _ZN22CDVDTestStatusListenerD2Ev=0x085e0edc _ZN21CDVDTestErrorListenerD2Ev=0x085e0efc _ZN9CHBThreadD1Ev=0x08c779a4 _ZN8CHBTimerD1Ev=0x08094ab4 _ZThn252_N14CSPDiagDVDTestD1Ev=0x085e10d4 _ZThn236_N14CSPDiagDVDTestD1Ev=0x085e10e4 _ZThn220_N14CSPDiagDVDTestD1Ev=0x085e10f4 _ZThn204_N14CSPDiagDVDTestD1Ev=0x085e1104 _ZThn188_N14CSPDiagDVDTestD1Ev=0x085e1114 _ZThn168_N14CSPDiagDVDTestD1Ev=0x085e1124 _ZThn252_N14CSPDiagDVDTestD0Ev=0x085e0f1c _ZThn236_N14CSPDiagDVDTestD0Ev=0x085e0f2c _ZThn220_N14CSPDiagDVDTestD0Ev=0x085e0f3c _ZThn204_N14CSPDiagDVDTestD0Ev=0x085e0f4c _ZThn188_N14CSPDiagDVDTestD0Ev=0x085e0f5c _ZThn168_N14CSPDiagDVDTestD0Ev=0x085e0f6c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN12CHBAllocatednwEj=0x0807e738 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN9CHBObjectC2Ev=0x08075388 _ZN14CSPDiagDVDTestC1Ev=0x085e1314 _ZN18CSPDiagDVDTestStubC2Ev=0x085f1384 _ZN22CDVDTestResultListenerC2Ev=0x085e1284 _ZN21CDVDTestBlockListenerC2Ev=0x085e12a8 _ZN22CDVDTestStatusListenerC2Ev=0x085e12cc _ZN21CDVDTestErrorListenerC2Ev=0x085e12f0 _ZN9CHBThreadC1EPKci=0x08c77d14 _ZTV14CSPDiagDVDTest=0x095932c4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CHBObjectD2Ev=0x080753b4 _ZdlPv=0x0807e414 _ZN14CSPDiagDVDTestD1Ev=0x085e1134 _ZN14CSPDiagDVDTestD0Ev=0x085e0f7c _ZN18CSPDiagDVDTestStubD2Ev=0x085f13c4 _ZN22CDVDTestResultListenerD2Ev=0x085e0e9c _ZN21CDVDTestBlockListenerD2Ev=0x085e0ebc _ZN22CDVDTestStatusListenerD2Ev=0x085e0edc _ZN21CDVDTestErrorListenerD2Ev=0x085e0efc _ZN9CHBThreadD1Ev=0x08c779a4 _ZN8CHBTimerD1Ev=0x08094ab4 _ZThn252_N14CSPDiagDVDTestD1Ev=0x085e10d4 _ZThn236_N14CSPDiagDVDTestD1Ev=0x085e10e4 _ZThn220_N14CSPDiagDVDTestD1Ev=0x085e10f4 _ZThn204_N14CSPDiagDVDTestD1Ev=0x085e1104 _ZThn188_N14CSPDiagDVDTestD1Ev=0x085e1114 _ZThn168_N14CSPDiagDVDTestD1Ev=0x085e1124 _ZThn252_N14CSPDiagDVDTestD0Ev=0x085e0f1c _ZThn236_N14CSPDiagDVDTestD0Ev=0x085e0f2c _ZThn220_N14CSPDiagDVDTestD0Ev=0x085e0f3c _ZThn204_N14CSPDiagDVDTestD0Ev=0x085e0f4c _ZThn188_N14CSPDiagDVDTestD0Ev=0x085e0f5c _ZThn168_N14CSPDiagDVDTestD0Ev=0x085e0f6c */
 #include "CHBTrace.h"
+#include "CHBObject.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event);
-
-private:
-    int m_4[3];
-};
 
 class CHBAllocated {
 public:
@@ -32,15 +26,6 @@ public:
 
 private:
     int m_0[4];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 struct CDVDTestRequest;
@@ -75,7 +60,6 @@ public:
     virtual void slot14();
     virtual void slot15();
     virtual void slot16();
-    virtual void slot17();
     void setStatus(int value) __asm__("FUN_085f1b08");
     void setMinRate(int value) __asm__("FUN_085f1acc");
     void setMaxRate(int value) __asm__("FUN_085f1a90");
@@ -145,6 +129,7 @@ class CSPDiagDVDTest : public CSPDiagDVDTestStub,
 public:
     CSPDiagDVDTest();
     virtual ~CSPDiagDVDTest();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void processResult();
     virtual void processBlock();
     virtual void processStatus();
@@ -194,4 +179,10 @@ CSPDiagDVDTest::~CSPDiagDVDTest()
         m_thread->stop();
     delete m_thread;
     delete m_timer;
+}
+
+CHBObject *createCSPDiagDVDTest() __asm__("FUN_0805042c");
+CHBObject *createCSPDiagDVDTest()
+{
+    return new CSPDiagDVDTest;
 }

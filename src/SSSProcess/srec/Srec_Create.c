@@ -4,14 +4,8 @@
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void *internStarRec_PAL_malloc(unsigned int size);
 void LexFind_Init(void *find) __asm__("FUN_08106c68");
-void Srec_SetWordOutput(struct SrecSession *session, struct SrecOutput output) __asm__("FUN_080c0e80");
-void Srec_SetPhoneOutput(struct SrecSession *session, struct SrecOutput output) __asm__("FUN_080c0eba");
 void DsrPhase_Nop(int value) __asm__("FUN_0810e340");
-int Srec_013(int profile, int id, const char *name) __asm__("FUN_080b5230");
-int init_string_lists(int *lists) __asm__("FUN_080bf508");
-unsigned short UniConv_Normalization_Init(void **normalization);
-void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");
-int Srec_Create(struct Srec **handle) __asm__("FUN_080b4d24");
+unsigned short UniConv_Normalization_Init(struct Normalization **normalization);
 
 int Srec_Create(struct Srec **handle)
 {
@@ -42,7 +36,7 @@ int Srec_Create(struct Srec **handle)
     LexFind_Init(srec->find);
     session = &srec->session;
     session->running = 0;
-    session->f4 = 0;
+    session->hasReference = 0;
     session->pcm = 0;
     session->maxDelay = 1024;
     session->delay = 0;
@@ -63,12 +57,12 @@ int Srec_Create(struct Srec **handle)
     srec->f612 = 0;
     srec->f620 = 0;
     srec->f624 = 0;
-    srec->f628 = 0;
+    srec->recordUtterance = 0;
     srec->f632 = 0;
-    srec->f636 = 0;
+    srec->stored = 0;
     srec->samples = 0;
     srec->nsamples = 0;
-    srec->f648 = 0;
+    srec->samplesSize = 0;
     srec->training = 0;
     srec->f608 = 0;
     srec->sink.write = 0;
@@ -81,13 +75,13 @@ int Srec_Create(struct Srec **handle)
     srec->f720 = 0;
     srec->f724 = 0;
     srec->message[0] = 0;
-    srec->f1148[0] = 0;
-    srec->nstates = 10;
+    srec->ipa = 0;
+    srec->nbest = 10;
     srec->nframes = 2000;
     srec->f1172 = 2000;
-    srec->f1188[1] = 0;
+    srec->netFlags = 0;
     DsrPhase_Nop(30);
-    error = Srec_013(*&srec->profile, 16, 0);
+    error = Srec_Profile(*&srec->profile, 16, 0);
     if (error) {
         Srec_Free(handle);
         return error;
@@ -147,14 +141,14 @@ int Srec_Create(struct Srec **handle)
         }
         if (!name)
             continue;
-        error = Srec_013(srec->profile, i, name);
+        error = Srec_Profile(srec->profile, i, name);
         if (error) {
             Srec_Free(handle);
             return error;
         }
     }
-    Srec_013(srec->profile, 42, 0);
-    error = init_string_lists(&srec->f1180);
+    Srec_Profile(srec->profile, 42, 0);
+    error = init_string_lists(&srec->strings);
     if (error) {
         Srec_Free(handle);
         return error;

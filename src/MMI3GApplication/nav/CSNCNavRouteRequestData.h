@@ -2,6 +2,7 @@
 #define CSNCNAVROUTEREQUESTDATA_H
 
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -37,17 +38,6 @@ public:
 
 private:
     int m_0[6];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-    void read(CHBInputStream &stream) __asm__("FUN_0808c5b4");
-    void write(CHBOutputStream &stream) const __asm__("FUN_0808c4d8");
-
-private:
-    int m_0[4];
 };
 
 class CNavLocation {

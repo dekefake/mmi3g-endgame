@@ -3,9 +3,6 @@
 
 int chartValue_once = 0;
 
-void ChartValue_Free(struct ChartValue *value) __asm__("FUN_08113e90");
-struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind) __asm__("FUN_08113eec");
-
 struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind)
 {
     struct ChartValue *value = mempool_calloc(chart->valuePool);

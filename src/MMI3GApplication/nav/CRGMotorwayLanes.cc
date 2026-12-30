@@ -146,6 +146,7 @@ int calculateMotorwayLanes(SMotorwayLanes *self, SLaneChoice *choice)
     self->m_leastStraight = 7;
     self->m_leastTurned = 7;
     self->m_isTurnOnly = 0;
+    bool isDone = false;
     if (!isInterrupted(choice)) {
         if (setCount(choice) == laneCount(lanesOf(choice->m_lanes))) {
             for (unsigned int i = 0; i < laneCount(lanesOf(choice->m_lanes)); i++) {
@@ -162,7 +163,7 @@ int calculateMotorwayLanes(SMotorwayLanes *self, SLaneChoice *choice)
                             lane->m_mark = 0;
                             markLane(lane, infoAt(self->m_infos, i)->m_mark);
                         }
-                        goto resolved;
+                        isDone = true;
                     }
                 } else {
                     rgTrace(s_infoTrace, zflaneOnMotorwaySomeLanesHaveNotValidTo);
@@ -170,12 +171,13 @@ int calculateMotorwayLanes(SMotorwayLanes *self, SLaneChoice *choice)
             }
         }
     }
-    for (unsigned int i = 0; i < infoCount(self->m_infos); i++) {
-        SRouteLane *lane = laneOf(choice->m_lanes, i);
-        lane->m_mark = 0;
-        markLane(lane, 1);
+    if (!isDone) {
+        for (unsigned int i = 0; i < infoCount(self->m_infos); i++) {
+            SRouteLane *lane = laneOf(choice->m_lanes, i);
+            lane->m_mark = 0;
+            markLane(lane, 1);
+        }
     }
-resolved:
     if (s_isDividerHidden) {
         for (unsigned int i = 0; i < laneCount(lanesOf(choice->m_lanes)); i++)
             laneOf(choice->m_lanes, i)->m_divider = 1;

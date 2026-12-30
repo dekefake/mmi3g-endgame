@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 #include "navNumberSpeech.h"
 
-extern const char *const s_italianOrdinals[] __asm__("d_09474308");
+extern const char *const s_italianOrdinals[] __asm__("d_0947430c");
 extern const char *const s_italianDigits[] __asm__("d_094741ec");
 extern const char *const s_italianFinalDigits[] __asm__("d_094741c4");
 extern const char *const s_italianTeens[] __asm__("d_0947423c");
@@ -70,8 +70,7 @@ int appendItalianOrdinal(CSpeechText *text, short value)
 {
     if (value >= 1 && value <= 12) {
         appendText(text, numberStart);
-        register const char *const *ordinals __asm__("r0") = s_italianOrdinals;
-        appendText(text, ordinals[value]);
+        appendText(text, s_italianOrdinals[value - 1]);
         return appendText(text, numberEnd);
     }
     speechRangeError(text, moduleName, ordinalFunction, value);

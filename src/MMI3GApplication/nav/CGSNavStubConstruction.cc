@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV10CGSNavStub=0x09851dcc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN10CGSNavStubC2Ev=0x08dce634 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[32];
-};
+#include "CHBStubBase.h"
 
 class CNavLocation {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CGSNavStub();
 
 private:
+    int m_108[6];
     CNavLocation m_132;
     int m_136[7];
     int m_164;

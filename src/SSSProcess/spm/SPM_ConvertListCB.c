@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "callback.h"
 
-int SPMCheckSML(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078b20");
-int SPMCheckSCL(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078bb4");
-int SCLList_Contains(void *lists, const char *name) __asm__("FUN_08084210");
 int SPM_ConvertListCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071dd4");
 
 static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
@@ -33,7 +30,7 @@ static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, s
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: could not open match_list.");
         else if (dynstring_append(spm->text, "CreateConvertMessage():  could not open match_list %s .",
             matchListPath) == 0)
-            CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+            CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
         ret = 4;
     } else if (GCFStruct_GetString(gcf, "convert_list", &convertList) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,
@@ -43,7 +40,7 @@ static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, s
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: invalid list name");
         ret = 4;
     } else if (SPMCheckSCL(spm->cdispatcher, convertList, &convertListPath) == 1 ||
-               SCLList_Contains(spm->lists, convertList) == 1) {
+               SPMSCLBuffContains(spm->lists, convertList) == 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: scl already exists");
         ret = 4;
     }
@@ -79,7 +76,7 @@ static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, s
         }
     }
     if (ret == 1 && spm != 0) {
-        if (SPMConvert_InitResponse(&resp, gcf) != 1) {
+        if (SPMConvertInitRespGCFStruct(&resp, gcf) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateConvertMessage: SPMConvertInitRespGCFStruct() failed");
             ret = 6;
@@ -89,35 +86,35 @@ static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, s
         if ((msg = SPMMsg_Create(0)) == 0) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateConvertMessage: could not create msg for convert thread");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "match_list", matchList) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "match_list_path", matchListPath) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "convert_column", column) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddIntParam(msg, "sort_column", sort) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddIntParam(msg, "storage_type", storage) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "convert_list", convertList) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
-        } else if (SPMMsgAddGCFParam(msg, "result_GCFStruct", resp) != 1) {
+        } else if (SPMMsgAddGCFStructParam(msg, "result_GCFStruct", resp) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: SPMMsgAdd*Param to msg failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else {
             if (storage <= 1) {
@@ -162,33 +159,33 @@ int SPM_ConvertListCB(void *data, struct GCFStruct *msg)
     if (converter == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: no Converter instance exists.");
         ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: Invalid GCF message type");
-    } else if (SPMConvert_GetState(converter) == 0) {
+    } else if (SPMConvertGetState(converter) == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: converter not configured.");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
-    } else if (SPMConvert_GetState(converter) == 2) {
+    } else if (SPMConvertGetState(converter) == 2) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: conversion process running");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 2, msg) != 1)
             ret = 1;
-    } else if (SPMConvert_SetAbortFlag(spm->converter, 0) != 1) {
+    } else if (SPMConvertSetAbortFlag(spm->converter, 0) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB(): SPMConvertSetAbortFlag() failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
-    } else if (SPMConvert_SetAbort(spm->converter) != 1) {
+    } else if (SPMConvertSetAbort(spm->converter) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB(): SPMConvertSetAbort() failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
     } else if ((status = CreateConvertMessage(spm, msg, &threadMsg)) != 1) {
         if (BuildAndSendSimpleResp(spm->cdispatcher, status, msg) != 1)
             ret = 1;
-    } else if (MsgQueue_SendMsg(SPMConvert_GetQueue(converter), threadMsg, 0) != 0) {
+    } else if (MsgQueue_SendMsg(SPMConvertGetQueue(converter), threadMsg, 0) != 0) {
         SPMMsg_Free(&threadMsg);
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: could not send msg to the convert thread");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
-    } else if (StarRec_PAL_SemaWait(SPMConvert_GetDoneSema(spm->converter)) != 0) {
+    } else if (StarRec_PAL_SemaWait(SPMConvertGetDoneSema(spm->converter)) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: StarRec_PAL_SemaWait() failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;

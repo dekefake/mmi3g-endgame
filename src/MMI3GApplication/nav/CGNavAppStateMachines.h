@@ -5,6 +5,7 @@
 #include "CGNavAppCtrl.h"
 #include "CHBTimer.h"
 #include "CSGNavProxies.h"
+#include "CHBTimerListener.h"
 
 class CGNavAppPersistenceClient;
 
@@ -35,7 +36,9 @@ public:
     void set(const int &value) __asm__("FUN_081374d8");
 
 private:
-    int m_0[5];
+    int m_0;
+    int m_4;
+    int m_pad8[3];
 };
 
 class CGNavAppPersistentCount {
@@ -260,16 +263,6 @@ public:
     virtual void interfaceSlot2();
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void timerSlot0();
-
-private:
-    int m_4[3];
-};
-
 class CGNavAppSOSM : public CGNavAppStateMachine, public CGNavAppSOInterface, public CSGNavAppEventListener, public CHBTimerListener {
 public:
     explicit CGNavAppSOSM(CGNavAppImpl *ctrl);
@@ -277,7 +270,7 @@ public:
     virtual void slot2();
     virtual void updateVicinityDescription(const int &update, const int &interval, const int &requestSignpost, const int &optionFlags) __asm__("FUN_08136924");
     virtual void slot4();
-    virtual void processTimerEvent(const CNavTimerEvent &event) __asm__("FUN_0813685c");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_0813685c");
     virtual void processNavEvent(const CNavCtrlEvent &event) __asm__("FUN_08135f48");
 
 private:

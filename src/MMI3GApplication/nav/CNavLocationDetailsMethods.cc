@@ -15,6 +15,7 @@ public:
     void setDescription(const CNavLocation &description) __asm__("FUN_0810f570");
     const CNavLocation &details() const __asm__("FUN_0811e53c");
     void setTitle(const CHBString &title) __asm__("FUN_081358dc");
+    const CNavLocation &getDetails() const __asm__("FUN_081270ee");
 
     int m_0[8];
     CNavLocation m_details;
@@ -55,4 +56,9 @@ const CNavLocation &CNavLocationDetails::details() const
 void CNavLocationDetails::setTitle(const CHBString &title)
 {
     m_title = title;
+}
+
+const CNavLocation &CNavLocationDetails::getDetails() const
+{
+    return m_description;
 }

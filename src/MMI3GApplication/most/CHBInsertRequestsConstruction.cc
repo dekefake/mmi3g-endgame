@@ -1,19 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CHBInsertRequestC1Ev=0x08c69724 _ZN11SMostItem44C1Ev=0x08c6985c _ZN19CInsertRequestsBaseD2Ev=0x08c69894 _ZN17CHBInsertRequestsD1Ev=0x08c698ac */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBInsertRequestC1Ev=0x08c69724 _ZN11SMostItem44C1Ev=0x08c6985c _ZN19CInsertRequestsBaseD2Ev=0x08c69894 _ZN17CHBInsertRequestsD1Ev=0x08c698ac */
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CHBInsertRequest {
 public:
     CHBInsertRequest();
 
     int m_0[2];
-    CMostPayload m_8;
+    CHBMemoryStream m_8;
 };
 
 class CInsertRequestsBase {

@@ -3,8 +3,8 @@
 
 #pragma interface
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
-#include "../object/CHBWorkerThread.h"
+#include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 class CMediaDetectorConfig {
 public:

@@ -154,3 +154,23 @@ void sayAnnouncement(int announcement, int option)
     continueOutput(556);
     speechPending = 0;
 }
+
+struct SManeuver;
+
+struct SGuidanceList {
+    char m_unused0[6108];
+    char m_6108;
+};
+
+SManeuver *currentManeuver(SGuidanceList *list) __asm__("FUN_082a422e");
+
+SManeuver *currentManeuver(SGuidanceList *list)
+{
+    return (SManeuver *)&list->m_6108;
+}
+
+void announceRepeat() __asm__("FUN_082a4798");
+
+void announceRepeat()
+{
+}

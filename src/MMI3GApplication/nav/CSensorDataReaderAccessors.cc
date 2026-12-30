@@ -15,6 +15,7 @@ public:
     unsigned char getLength() const __asm__("FUN_093812f2");
     const void *getData() const __asm__("FUN_09381314");
     int getInteger() const __asm__("FUN_09381364");
+    float getFloat() const __asm__("FUN_09381418");
 
     int m_0;
 };
@@ -26,6 +27,8 @@ public:
     unsigned char length() const __asm__("FUN_09375c80");
     const void *data() const __asm__("FUN_09375c98");
     unsigned char doDoIdentifier() const __asm__("FUN_093812d2");
+    float readFloat() const __asm__("FUN_0937a438");
+    int value() const __asm__("FUN_09375b4c");
 };
 
 int CSensorDataReader::doReadInteger() const
@@ -54,4 +57,14 @@ void CGyroKalman::predictStep(int time)
     v2();
     v3();
     doPredictStep(time);
+}
+
+float CSensorDataReader::readFloat() const
+{
+    return getFloat();
+}
+
+int CSensorDataReader::value() const
+{
+    return 20;
 }

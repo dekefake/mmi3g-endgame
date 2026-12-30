@@ -1,20 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCarPresCtrl00C2Ev=0x08075388 _ZN14CCarPresCtrl00D2Ev=0x080753b4 _ZN21CCarClimatePresCtrl20C2Ev=0x09144ec8 _ZN21CCarClimatePresCtrl20D2Ev=0x0914503c _ZN21CCarClimateBAPHandlerC1EP21CCarClimatePresCtrl20=0x0884d650 _ZN22CCarClimateCDEFHandlerC1EP21CCarClimatePresCtrl20=0x088470c8 _ZTV19CCarClimatePresCtrl=0x096665b0 _ZN19CCarClimatePresCtrlC1Ev=0x0884042c _ZN19CCarClimatePresCtrlD1Ev=0x08840510 _ZN19CCarClimatePresCtrlD0Ev=0x08840594 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn20_N19CCarClimatePresCtrlD1Ev=0x08840504 _ZThn20_N19CCarClimatePresCtrlD0Ev=0x08840588 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN21CCarClimatePresCtrl20C2Ev=0x09144ec8 _ZN21CCarClimatePresCtrl20D2Ev=0x0914503c _ZN21CCarClimateBAPHandlerC1EP21CCarClimatePresCtrl20=0x0884d650 _ZN22CCarClimateCDEFHandlerC1EP21CCarClimatePresCtrl20=0x088470c8 _ZTV19CCarClimatePresCtrl=0x096665b0 _ZN19CCarClimatePresCtrlC1Ev=0x0884042c _ZN19CCarClimatePresCtrlD1Ev=0x08840510 _ZN19CCarClimatePresCtrlD0Ev=0x08840594 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn20_N19CCarClimatePresCtrlD1Ev=0x08840504 _ZThn20_N19CCarClimatePresCtrlD0Ev=0x08840588 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned int size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 extern const CHBTraceInfo traceClimatePresCtrl __asm__("d_09cfd8c8");
 extern const char sClimatePresCtrlFile[] __asm__("s_096667f8");
-
-class CCarPresCtrl00 {
-public:
-    CCarPresCtrl00();
-    virtual ~CCarPresCtrl00();
-    char m_pad4[16];
-};
 
 class CCarClimatePresCtrl20 {
 public:
@@ -37,7 +31,7 @@ public:
     char m_pad4[128];
 };
 
-class CCarClimatePresCtrl : public CCarPresCtrl00, public CCarClimatePresCtrl20 {
+class CCarClimatePresCtrl : public CHBObject, public CCarClimatePresCtrl20 {
 public:
     CCarClimatePresCtrl();
     virtual ~CCarClimatePresCtrl();
@@ -108,4 +102,10 @@ CCarClimatePresCtrl::~CCarClimatePresCtrl()
     m_bap = 0;
     delete m_cdef;
     m_cdef = 0;
+}
+
+CCarClimatePresCtrl *createCCarClimatePresCtrl() __asm__("FUN_0804e07c");
+CCarClimatePresCtrl *createCCarClimatePresCtrl()
+{
+    return new CCarClimatePresCtrl;
 }

@@ -429,6 +429,7 @@ int twidsOfNames(int targetNumber, int number, const SKdvPoint *position)
     const SKdvPoint *center = 0;
     const SKdvNameTarget *names = nameTargetOf(targetNumber);
     SKdvTarget *target = targetOf(number);
+    bool isFailed = false;
     if (!names) {
         kdvTrace(&traceKdvError, s_noTarget, -1, 671, targetNumber);
         return -1;
@@ -455,9 +456,10 @@ int twidsOfNames(int targetNumber, int number, const SKdvPoint *position)
         kdvTrace(&traceKdv, s_radius, names->m_center.m_x);
         break;
     case TARGET_OFF_ROAD:
-        if (center)
+        if (center) {
             kdvTrace(&traceKdv, s_center, center->m_x, center->m_y, (signed char)center->m_layer,
                 (unsigned short)center->m_scale);
+        }
         break;
     }
     touchTarget(target);
@@ -542,40 +544,49 @@ int twidsOfNames(int targetNumber, int number, const SKdvPoint *position)
         }
         if (target->m_position.m_x || target->m_position.m_y)
             kdvTrace(&traceKdv, s_onlyPosition);
-        if (!findTwids(&buffer.m_sort, &target->m_kind, &target->m_position, center, position, distance, s_nearRadius,
-                &filter)) {
+        if (!findTwids(&buffer.m_sort, &target->m_kind, &target->m_position, center, position, distance, s_nearRadius, &filter)) {
             kdvTrace(&traceKdvError, s_noTwids, -1, 888);
-            goto failed;
+            isFailed = true;
         }
-        if (sortedCount(&buffer.m_sort) > 0)
-            reduceSort(&buffer.m_sort, NO_DISTANCE, 2, buffer.m_sort.m_capacity, 1);
-    }
-    reduceToNearest(&buffer.m_sort, NO_DISTANCE, 2);
-    if (target->m_kind == TARGET_HOUSE || target->m_kind == TARGET_HOUSE_RANGE) {
-        closeSort(&buffer.m_sort);
-        finishSides(&buffer.m_sort, (short *)&target->m_center.m_x, (short *)&target->m_center.m_x + 1);
-    }
-    {
-        int error = finishSort(&buffer.m_sort, (SSortCallback)addTwid, target);
-        if (error) {
-            kdvTrace(&traceKdvError, s_finishFailed, error, 924);
-            goto failed;
+        if (!isFailed) {
+            if (sortedCount(&buffer.m_sort) > 0)
+                reduceSort(&buffer.m_sort, NO_DISTANCE, 2, buffer.m_sort.m_capacity, 1);
         }
     }
-    touchTarget(target);
-    kdvChanged();
-    if (target->m_count <= 0 && target->m_kind != TARGET_OFF_ROAD) {
-        kdvTrace(&traceKdvError, s_noTwidsOfKind, -1, 932, target->m_kind, target->m_count);
-        return -1;
+    if (!isFailed) {
+        reduceToNearest(&buffer.m_sort, NO_DISTANCE, 2);
+        if (target->m_kind == TARGET_HOUSE || target->m_kind == TARGET_HOUSE_RANGE) {
+            closeSort(&buffer.m_sort);
+            finishSides(&buffer.m_sort, (short *)&target->m_center.m_x, (short *)&target->m_center.m_x + 1);
+        }
+        {
+            int error = finishSort(&buffer.m_sort, (SSortCallback)addTwid, target);
+            if (error) {
+                kdvTrace(&traceKdvError, s_finishFailed, error, 924);
+                isFailed = true;
+            }
+        }
+        if (!isFailed) {
+            touchTarget(target);
+            kdvChanged();
+            if (target->m_count <= 0 && target->m_kind != TARGET_OFF_ROAD) {
+                kdvTrace(&traceKdvError, s_noTwidsOfKind, -1, 932, target->m_kind, target->m_count);
+                return -1;
+            }
+            if (names->m_kind == TARGET_NAME_KIND) {
+                target->m_kind = names->m_kind;
+                target->m_center = names->m_center;
+            }
+            return 0;
+        }
     }
-    if (names->m_kind == TARGET_NAME_KIND) {
-        target->m_kind = names->m_kind;
-        target->m_center = names->m_center;
-    }
-    return 0;
-failed:
     finishSort(&buffer.m_sort, 0, 0);
     touchTarget(target);
     kdvChanged();
     return -1;
+}
+
+void addVector(STwidSort *sort, const SKdvTwidInfo *info)
+{
+    addVectorOfSide(sort, info, 0);
 }

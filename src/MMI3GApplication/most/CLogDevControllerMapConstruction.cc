@@ -1,18 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CLogDevClientListC1Ev=0x09038b34 _ZN11SMostItem54C1Ev=0x09038c54 _ZN24CLogDevControllerMapBaseD2Ev=0x09038c8c _ZN20CLogDevControllerMapD1Ev=0x09038ca4 */
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CLogDevClientList : public CGPointerListBase {
 public:
     CLogDevClientList();
-
-    int m_12;
 };
 
 class CLogDevControllerMapBase {
@@ -38,7 +31,7 @@ public:
 
 CLogDevClientList::CLogDevClientList()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 SMostItem54::SMostItem54()

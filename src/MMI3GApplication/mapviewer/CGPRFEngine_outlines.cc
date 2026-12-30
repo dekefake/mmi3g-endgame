@@ -7,13 +7,16 @@ bool CGPRFEngine::createOutlines(const CGPRFont *font, const CGPRFGlyph *glyphs,
 {
     if (!isBoth(count > 0, glyphs != 0) || !isBoth(outlines != 0, font != 0))
         return false;
+    bool isFailed = false;
     for (count--; __builtin_expect(count >= 0, 0); count--) {
         outlines[0] = glyphs[0];
         outlines[count] = glyphs[count];
-        if (!font->placeGlyph(outlines[count]))
-            goto failed;
+        if (!font->placeGlyph(outlines[count])) {
+            isFailed = true;
+            break;
+        }
     }
-    return true;
-failed:
+    if (!isFailed)
+        return true;
     return false;
 }

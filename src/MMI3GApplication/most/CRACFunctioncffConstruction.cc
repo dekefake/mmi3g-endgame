@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZTV15CRACFunctioncff=0x09976758 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN26CHBLogFuncPropUnclassifiedD2Ev=0x08186ef0 _ZN15CRACFunctioncffD0Ev=0x09001470 _ZdlPv=0x0807e414 _ZTV15CRACFunctione00=0x099767c8 _ZN15CRACFunctione00D0Ev=0x090016c4 */
 
 #pragma interface
+
+#include "CHBParaTag.h"
 
 class CMostConnection;
 
@@ -10,13 +12,6 @@ public:
     virtual ~CHBLogFuncPropUnclassified();
 
     int m_4[33];
-};
-
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
 };
 
 class CMostDevice {
@@ -31,9 +26,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 
@@ -44,9 +37,7 @@ public:
     CMostConnection *m_136;
     int m_140[71];
     CHBParaTag m_424;
-    int m_428[5];
     CHBParaTag m_448;
-    int m_452[5];
     CHBParaTag m_472;
 };
 

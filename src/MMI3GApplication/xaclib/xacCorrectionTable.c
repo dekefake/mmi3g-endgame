@@ -77,137 +77,147 @@ int xacGetCorrections(unsigned vector, char *buffer, int size, int *used)
     *used = 0;
     xacLock(g_tableLock);
     mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_tableLocked, vector, buffer, size);
-        goto failed;
-    }
-    chunk = vector >> 16;
-    id = vector & 0x7ffe;
-    xacGetGroupRange(chunk, &group, &count);
-    if (group < 0)
-        goto failed;
-    if (count <= 0)
-        goto failed;
-    if (count == 1) {
-        xacUnlock(g_tableLock, 146);
-        return 1;
-    }
-    if (xacGetPartTables(xacGetPartChunk(group, count), group, count, &tables))
-        goto failed;
-    if (!tables.m_indexCount)
-        goto failed;
-    if (size <= 0)
-        goto failed;
-    chunk -= tables.m_letters;
-    key[0] = chunk >> 8;
-    key[1] = chunk;
-    key[2] = id >> 8;
-    key[3] = id;
-    data = tables.m_names;
-    for (index = tables.m_nameCount; index > 0; index--) {
-        int order = xacCompareKeys((const unsigned char *)data, key);
-        if (order == 0)
-            goto matched;
-        if (order > 0) {
-            if (data != tables.m_names) {
-                data -= XAC_CORRECTION_SIZE;
-                kind = 2;
-                goto previous;
-            }
+    do {
+        if (mark < 0) {
+            xacTrace(s_tableLocked, vector, buffer, size);
             break;
         }
-        data += XAC_CORRECTION_SIZE;
-    }
-    if (data == tables.m_names)
-        goto failed;
-    data -= XAC_CORRECTION_SIZE;
-    kind = 2;
-previous:
-    first = *data++ << 8;
-    first |= (unsigned char)*data++;
-    if (first == chunk)
-        goto position;
-    goto failed;
-matched:
-    data += 2;
-    kind = 1;
-position:
-    number = *data++ << 8;
-    number |= (unsigned char)*data++;
-    offset = (unsigned char)*data++;
-    offset = offset << 8 | (unsigned char)*data++;
-    offset = offset << 8 | (unsigned char)*data++;
-    offset = offset << 8 | (unsigned char)*data++;
-    index = 0;
-    start = tables.m_index + offset;
-    if (kind == 2) {
-        for (index = 1; index <= 16; index++) {
-            number += (unsigned char)*data++;
-            if (number == id)
+        chunk = vector >> 16;
+        id = vector & 0x7ffe;
+        xacGetGroupRange(chunk, &group, &count);
+        if (group < 0)
+            break;
+        if (count <= 0)
+            break;
+        if (count == 1) {
+            xacUnlock(g_tableLock, 146);
+            return 1;
+        }
+        if (xacGetPartTables(xacGetPartChunk(group, count), group, count, &tables))
+            break;
+        if (!tables.m_indexCount)
+            break;
+        if (size <= 0)
+            break;
+        chunk -= tables.m_letters;
+        key[0] = chunk >> 8;
+        key[1] = chunk;
+        key[2] = id >> 8;
+        key[3] = id;
+        data = tables.m_names;
+        int isDone = 0;
+        for (index = tables.m_nameCount; index > 0; index--) {
+            int order = xacCompareKeys((const unsigned char *)data, key);
+            if (order == 0)
+                goto matched;
+            if (order > 0) {
+                if (data != tables.m_names) {
+                    data -= XAC_CORRECTION_SIZE;
+                    kind = 2;
+                    isDone = 1;
+                    break;
+                }
+                break;
+            }
+            data += XAC_CORRECTION_SIZE;
+        }
+        if (!isDone) {
+            if (data == tables.m_names)
+                break;
+            data -= XAC_CORRECTION_SIZE;
+            kind = 2;
+        }
+        first = *data++ << 8;
+        first |= (unsigned char)*data++;
+        if (first == chunk)
+            goto position;
+        break;
+    matched:
+        data += 2;
+        kind = 1;
+    position:
+        number = *data++ << 8;
+        number |= (unsigned char)*data++;
+        offset = (unsigned char)*data++;
+        offset = offset << 8 | (unsigned char)*data++;
+        offset = offset << 8 | (unsigned char)*data++;
+        offset = offset << 8 | (unsigned char)*data++;
+        index = 0;
+        start = tables.m_index + offset;
+        if (kind == 2) {
+            for (index = 1; index <= 16; index++) {
+                number += (unsigned char)*data++;
+                if (number == id)
+                    break;
+            }
+            if (index > 16)
                 break;
         }
-        if (index > 16)
-            goto failed;
-    }
-    end = tables.m_index + tables.m_size;
-    data = start;
-    length = 0;
-    while (index > -2) {
-        if (data > end)
-            goto failed;
-        if (data == end)
-            goto found;
-        switch ((unsigned char)(((unsigned char)*data & 0xc0) >> 6)) {
-        case 0:
-            if ((unsigned char)data[3] >> 6 & 1) {
-                if (index == 0) {
-                    start = data;
-                    length = 0;
-                } else if (index < 0) {
-                    goto found;
+        end = tables.m_index + tables.m_size;
+        data = start;
+        length = 0;
+        int isFound = 0;
+        while (index > -2) {
+            if (data > end)
+                break;
+            if (data == end) {
+                isFound = 1;
+                break;
+            }
+            switch ((unsigned char)(((unsigned char)*data & 0xc0) >> 6)) {
+            case 0:
+                if ((unsigned char)data[3] >> 6 & 1) {
+                    if (index == 0) {
+                        start = data;
+                        length = 0;
+                    } else if (index < 0) {
+                        isFound = 1;
+                        break;
+                    }
+                    index--;
                 }
-                index--;
+                data += 5;
+                length += 5;
+                break;
+            case 1:
+                part = (unsigned char)*data & 63;
+                if (part < 63) {
+                    data++;
+                    length++;
+                } else {
+                    data += 3;
+                    length += 3;
+                }
+                break;
+            default:
+                part = *data & 63;
+                if (part < 63) {
+                    data++;
+                    length++;
+                } else {
+                    data += 3;
+                    length += 3;
+                }
+                break;
             }
-            data += 5;
-            length += 5;
+            if (isFound)
+                break;
+        }
+        if (!isFound)
             break;
-        case 1:
-            part = (unsigned char)*data & 63;
-            if (part < 63) {
-                data++;
-                length++;
-            } else {
-                data += 3;
-                length += 3;
-            }
+        if (!length)
             break;
-        default:
-            part = *data & 63;
-            if (part < 63) {
-                data++;
-                length++;
-            } else {
-                data += 3;
-                length += 3;
-            }
+        if (length > size)
+            break;
+        *used = length;
+        memcpy(buffer, start, length);
+        if (mark != xacCheckMark()) {
+            xacTrace(s_tableChanged, vector, buffer, size);
             break;
         }
-    }
-    goto failed;
-found:
-    if (!length)
-        goto failed;
-    if (length > size)
-        goto failed;
-    *used = length;
-    memcpy(buffer, start, length);
-    if (mark != xacCheckMark()) {
-        xacTrace(s_tableChanged, vector, buffer, size);
-        goto failed;
-    }
-    xacUnlock(g_tableLock, 339);
-    return 0;
-failed:
+        xacUnlock(g_tableLock, 339);
+        return 0;
+    } while (0);
     xacUnlock(g_tableLock, 344);
     return -1;
 }

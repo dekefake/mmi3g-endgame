@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN7CHBListI13CGMapManeuverEaSERKS1_=0x08125720 */
 #include "CGMapManeuver.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CGMapViewerAttributes {
     int m_state;
@@ -17,10 +17,12 @@ private:
     CGMapViewerAttributes m_attributes;
 };
 
-class CGMapViewerStub : public CHBStub {
+class CGMapViewerStub : public CHBStubBase {
 public:
+    CGMapViewerStub();
     enum { NumberOfAttributes = 3 };
 
+    void setState(int value) __asm__("FUN_08d241cc");
     void sendAttribute(unsigned id) __asm__("FUN_08d24068");
 
 private:
@@ -28,7 +30,7 @@ private:
     const int &state() const { return m_attributes.m_state; }
     const short &id() const { return m_attributes.m_id; }
     const CHBList<CGMapManeuver> &maneuvers() const { return m_attributes.m_maneuvers; }
-    void send(int client, CGMapViewerReply *message) { CHBStub::sendAttribute(client, message); }
+    void send(int client, CGMapViewerReply *message) { CHBStubBase::sendAttribute(client, message); }
 
     CGMapViewerAttributes m_attributes;
     int m_states[NumberOfAttributes];
@@ -66,4 +68,12 @@ void CGMapViewerStub::sendAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CGMapViewerStub::setState(int value)
+{
+    if (m_states[0] == 2 && m_attributes.m_state == value)
+        return;
+    m_attributes.m_state = value;
+    sendAttribute(0xc0000000);
 }

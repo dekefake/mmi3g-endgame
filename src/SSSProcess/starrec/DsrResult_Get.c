@@ -1,25 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct DsrResult {
-    unsigned int count;
-    int f4[3];
-    int *f16;
-    int *f20;
-    int f24[2];
-    int *f32;
-    int *f36;
-    int *f40;
-    int *f44;
-    short *f48;
-    int *f52;
-    int inVoc;
-};
-
 int uint2dezstr(unsigned int value, char *dest);
-int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *value) __asm__("FUN_080ae600");
-
-#define RESULT(handle) ((struct DsrResult *)DSR_handles[handle]->f540[105])
 
 int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *value)
 {
@@ -35,7 +17,7 @@ int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *valu
         DsrParam_MutexSignal((*dsr)->mutex);
         return 2;
     }
-    if (index >= ((struct DsrResult *)(*dsr)->f540[105])->count) {
+    if (index >= (unsigned int)(*dsr)->lists->count) {
         message = StarRec_PAL_strcpy((*dsr)->message, "alternative ");
         uint2dezstr(index, message + StarRec_PAL_strlen(message));
         StarRec_PAL_strcat(message, " out of range");
@@ -45,36 +27,36 @@ int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *valu
     ret = 0;
     switch (param) {
     case 1:
-        *(int *)value = RESULT(handle)->f16[index];
+        *(int *)value = DSR_handles[handle]->lists->lengths[index];
         break;
     case 2:
-        *(int *)value = RESULT(handle)->f20[index];
+        *(int *)value = (int)DSR_handles[handle]->lists->words[index];
         break;
     case 3:
-        *(int *)value = RESULT(handle)->f32[index];
+        *(int *)value = (int)DSR_handles[handle]->lists->begins[index];
         break;
     case 4:
-        *(int *)value = RESULT(handle)->f36[index];
+        *(int *)value = (int)DSR_handles[handle]->lists->ends[index];
         break;
     case 5:
-        *(int *)value = RESULT(handle)->f40[index];
+        *(int *)value = (int)DSR_handles[handle]->lists->scores[index];
         break;
     case 6:
-        *(int *)value = RESULT(handle)->f52[index];
+        *(int *)value = (int)DSR_handles[handle]->lists->confidences[index];
         break;
     case 7:
-        *(short *)value = RESULT(handle)->f48[index];
+        *(short *)value = DSR_handles[handle]->lists->weights[index];
         break;
     case 8:
         if (index == 0) {
-            *(int *)value = RESULT(handle)->inVoc;
+            *(int *)value = (int)DSR_handles[handle]->lists->inVoc;
         } else {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, "InVoc Score not defined for Alternative");
             ret = 5;
         }
         break;
     case 9:
-        *(int *)value = RESULT(handle)->f44[index];
+        *(int *)value = DSR_handles[handle]->lists->values[index];
         break;
     default:
         StarRec_PAL_strcpy((*dsr)->message, "invalid parameter");

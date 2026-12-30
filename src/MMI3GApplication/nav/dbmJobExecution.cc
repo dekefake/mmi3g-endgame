@@ -133,242 +133,245 @@ int executeDatabaseJob()
     }
     navCoreUnlock();
     navTrace(navInfo, starteJobVomTypText, navJob.m_kind, getJobName(navJob.m_kind));
+    int isValid = 1;
     if (!navDatabase->m_isValid) {
         if (navJob.m_kind == JOB_SYSTEM_UPDATE) {
             navTrace(*(const CNavTraceChannel *)0, jobTypIgnoresDbIsText, JOB_SYSTEM_UPDATE);
         } else {
             navTrace(xacTraceChannel, dbIsNotValidText, -1, 365);
             error = -1;
-            goto finish;
+            isValid = 0;
         }
     }
-    isNavJobActive = 1;
-    navDatabase->m_96 = MODE_LOADING;
-    if (navJob.m_minimum)
-        traceStartArea();
-    switch (navJob.m_kind) {
-    case JOB_LAYER:
-        copyChunkList(&navDatabase->m_kept, &navJob.m_request);
-        error = loadUpperLayers(1);
-        break;
-    case JOB_LOCAL_AREA:
-        if (isListEmpty(&navJob.m_request))
-            updateStartChunk();
-        else
+    if (isValid) {
+        isNavJobActive = 1;
+        navDatabase->m_96 = MODE_LOADING;
+        if (navJob.m_minimum)
+            traceStartArea();
+        switch (navJob.m_kind) {
+        case JOB_LAYER:
             copyChunkList(&navDatabase->m_kept, &navJob.m_request);
-        error = loadLocalArea(UPPER_LAYERS);
-        break;
-    case JOB_CALC_START:
-        error = 0;
-        findStartChunk(navJob.m_64);
-        break;
-    case JOB_LOAD:
-        {
-            SListIndex index;
-            int chunk;
-            int isStartNeeded = 0;
-            int isGroupNeeded = 0;
-            int start = -1;
-            navDatabase->m_removed = 0;
-            int group = navJob.m_group;
-            if (group <= start && ((navJob.m_sections & PARTS_GLOBAL) || (navJob.m_options & PARTS_GLOBAL)))
-                isGroupNeeded = 1;
-            initChunkList(&navDatabase->m_kept);
-            for (index.m_value = 0; index.m_value < navJob.m_request.m_count; index.m_value++) {
-                chunk = navJob.m_request.m_chunks[index.m_value];
-                if (chunk < 0) {
-                    if ((navJob.m_sections & PARTS_CHUNK) || (navJob.m_options & PARTS_CHUNK)
-                        || (navJob.m_sections & PARTS_GLOBAL) || (navJob.m_options & PARTS_GLOBAL))
-                        isStartNeeded = 1;
-                } else {
-                    addChunk(&navDatabase->m_kept, chunk);
-                }
-            }
-            if (isGroupNeeded | isStartNeeded) {
-                findStartChunk(1);
-                start = navJob.m_chunk;
-                if (start < 0) {
-                    navTrace(navInfo, loadFe1UnknownStartText);
-                    error = -1;
-                    break;
-                }
-                if (isGroupNeeded)
-                    group = xacGetFirstBlock(start);
-            }
-            if (isStartNeeded) {
-                navTrace(navInfo, loadStartFeTeileText, start, getChunkListText(&navJob.m_chunks, text, TEXT_SIZE),
-                    navJob.m_sections, navJob.m_options);
-                error = loadPage(group, start, navJob.m_layer, navJob.m_sections, navJob.m_options);
-                if (error)
-                    break;
-                for (index.m_value = 0; index.m_value < navJob.m_chunks.m_count; index.m_value++) {
-                    chunk = navJob.m_chunks.m_chunks[index.m_value];
-                    if (chunk != start) {
-                        int result = loadPage(group, chunk, navJob.m_layer, navJob.m_sections & PARTS_CHUNK,
-                            navJob.m_options & PARTS_CHUNK);
-                        if (result)
-                            navTrace(xacTraceChannel, loadingFeInSurroundingFailedText, result, 524, chunk);
+            error = loadUpperLayers(1);
+            break;
+        case JOB_LOCAL_AREA:
+            if (isListEmpty(&navJob.m_request))
+                updateStartChunk();
+            else
+                copyChunkList(&navDatabase->m_kept, &navJob.m_request);
+            error = loadLocalArea(UPPER_LAYERS);
+            break;
+        case JOB_CALC_START:
+            error = 0;
+            findStartChunk(navJob.m_64);
+            break;
+        case JOB_LOAD:
+            {
+                SListIndex index;
+                int chunk;
+                int isStartNeeded = 0;
+                int isGroupNeeded = 0;
+                int start = -1;
+                navDatabase->m_removed = 0;
+                int group = navJob.m_group;
+                if (group <= start && ((navJob.m_sections & PARTS_GLOBAL) || (navJob.m_options & PARTS_GLOBAL)))
+                    isGroupNeeded = 1;
+                initChunkList(&navDatabase->m_kept);
+                for (index.m_value = 0; index.m_value < navJob.m_request.m_count; index.m_value++) {
+                    chunk = navJob.m_request.m_chunks[index.m_value];
+                    if (chunk < 0) {
+                        if ((navJob.m_sections & PARTS_CHUNK) || (navJob.m_options & PARTS_CHUNK)
+                            || (navJob.m_sections & PARTS_GLOBAL) || (navJob.m_options & PARTS_GLOBAL))
+                            isStartNeeded = 1;
+                    } else {
+                        addChunk(&navDatabase->m_kept, chunk);
                     }
                 }
-            } else {
-                error = loadPage(group, -1, -1, (int)navJob.m_sections & ~PARTS_CHUNK, (int)navJob.m_options & ~PARTS_CHUNK);
-                if (error)
-                    break;
-            }
-            navTrace(navInfo, loadZielFesTeileText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE), navJob.m_sections,
-                navJob.m_options);
-            for (index.m_value = 0; index.m_value < navDatabase->m_kept.m_count; index.m_value++) {
-                chunk = navDatabase->m_kept.m_chunks[index.m_value];
-                error = loadPage(group, chunk, navJob.m_layer,
-                    navJob.m_sections & PARTS_CHUNK, navJob.m_options & PARTS_CHUNK);
-                if (error)
-                    break;
-            }
-        }
-        break;
-    case JOB_LOAD_AT_POSITION:
-        {
-            SListIndex index;
-            int isForced = navJob.m_64;
-            int chunk;
-            if (isForced > 0 && NAV_BIT(navJob.m_sections, 3))
-                setExtendedMode(1);
-            if (hasNoPoint(&navJob.m_position)) {
-                traceStartArea();
-                position = navJob.m_start;
-                chunk = navJob.m_chunk;
-                copyChunkList(&list, &navJob.m_chunks);
-                if (__builtin_expect(chunk != -1 && isForced >= 0, 1)) {
-                    initChunkList(&list);
-                    chunk = findChunksOfPosition(position, &list, isForced);
+                if (isGroupNeeded | isStartNeeded) {
+                    findStartChunk(1);
+                    start = navJob.m_chunk;
+                    if (start < 0) {
+                        navTrace(navInfo, loadFe1UnknownStartText);
+                        error = -1;
+                        break;
+                    }
+                    if (isGroupNeeded)
+                        group = xacGetFirstBlock(start);
                 }
-            } else {
-                position = navJob.m_position;
-                initChunkList(&list);
-                chunk = findChunksOfPosition(position, &list, isForced);
-            }
-            if (getExtendedMode())
-                setExtendedMode(0);
-            navCoreLock();
-            navJob.m_destination = position;
-            navJob.m_destinationId = isForced;
-            navJob.m_destinationChunk = chunk;
-            copyChunkList(&navJob.m_destinations, &list);
-            navJob.m_destinationTime = navTime();
-            navCoreUnlock();
-            if (chunk == -1) {
-                navTrace(xacTraceChannel, getFeNumKoordFailedText, -1, 615, position.m_longitude, position.m_latitude);
-                error = -1;
-                break;
-            }
-            copyChunkList(&navDatabase->m_kept, &list);
-            for (index.m_value = 0; index.m_value < navDatabase->m_kept.m_count; index.m_value++) {
-                error = loadLayers(navDatabase->m_kept.m_chunks[index.m_value], navJob.m_layer, navJob.m_sections,
+                if (isStartNeeded) {
+                    navTrace(navInfo, loadStartFeTeileText, start, getChunkListText(&navJob.m_chunks, text, TEXT_SIZE),
+                        navJob.m_sections, navJob.m_options);
+                    error = loadPage(group, start, navJob.m_layer, navJob.m_sections, navJob.m_options);
+                    if (error)
+                        break;
+                    for (index.m_value = 0; index.m_value < navJob.m_chunks.m_count; index.m_value++) {
+                        chunk = navJob.m_chunks.m_chunks[index.m_value];
+                        if (chunk != start) {
+                            int result = loadPage(group, chunk, navJob.m_layer, navJob.m_sections & PARTS_CHUNK,
+                                navJob.m_options & PARTS_CHUNK);
+                            if (result)
+                                navTrace(xacTraceChannel, loadingFeInSurroundingFailedText, result, 524, chunk);
+                        }
+                    }
+                } else {
+                    error = loadPage(group, -1, -1, (int)navJob.m_sections & ~PARTS_CHUNK, (int)navJob.m_options & ~PARTS_CHUNK);
+                    if (error)
+                        break;
+                }
+                navTrace(navInfo, loadZielFesTeileText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE), navJob.m_sections,
                     navJob.m_options);
-                if (error)
-                    goto finish;
-            }
-            error = 0;
-        }
-        break;
-    case JOB_EXTERNAL_POI_INDEX:
-        poi = &navDatabase->m_poi;
-        navTrace(navInfo, ladeEPIText, navJob.m_name);
-        error = initExternalPoi(poi, navJob.m_name);
-        if (error)
-            break;
-        error = loadExternalPoiIndex(poi);
-        break;
-    case JOB_EXTERNAL_POI_BLOCK:
-        {
-            poi = &navDatabase->m_poi;
-            int offset = navJob.m_offset;
-            int size = navJob.m_size;
-            navTrace(navInfo, ladeEPDText, navJob.m_name);
-            error = checkExternalPoiId(poi, navJob.m_name);
-            if (error)
-                break;
-            if (!findExternalPoi(navJob.m_name)) {
-                error = -1;
-                break;
-            }
-            if (getExternalPoiData(navJob.m_name, offset, offset + size))
-                break;
-            error = loadExternalPoiBlock(poi, offset, size);
-        }
-        break;
-    case JOB_EXTERNAL_POI_CITIES:
-        error = -1;
-        navTrace(xacTraceChannel, extPoiNotSupportedText, -1, 741);
-        break;
-    case JOB_LOAD_UNSTRIPPED:
-        {
-            SListIndex index;
-            int options = navJob.m_options;
-            error = 0;
-            copyChunkList(&navDatabase->m_kept, &navJob.m_request);
-            for (index.m_value = 0; index.m_value < navJob.m_request.m_count; index.m_value++) {
-                int chunk = navJob.m_request.m_chunks[index.m_value];
-                int missing = navJob.m_sections;
-                missing &= ~getLoadedLayers(-1, chunk, 1);
-                if (missing) {
-                    error = loadUnstrippedChunk(chunk, missing, options);
+                for (index.m_value = 0; index.m_value < navDatabase->m_kept.m_count; index.m_value++) {
+                    chunk = navDatabase->m_kept.m_chunks[index.m_value];
+                    error = loadPage(group, chunk, navJob.m_layer,
+                        navJob.m_sections & PARTS_CHUNK, navJob.m_options & PARTS_CHUNK);
                     if (error)
                         break;
                 }
             }
+            break;
+        case JOB_LOAD_AT_POSITION:
+            {
+                SListIndex index;
+                int isForced = navJob.m_64;
+                int chunk;
+                if (isForced > 0 && NAV_BIT(navJob.m_sections, 3))
+                    setExtendedMode(1);
+                if (hasNoPoint(&navJob.m_position)) {
+                    traceStartArea();
+                    position = navJob.m_start;
+                    chunk = navJob.m_chunk;
+                    copyChunkList(&list, &navJob.m_chunks);
+                    if ((chunk != -1 && isForced >= 0) != 0) {
+                        initChunkList(&list);
+                        chunk = findChunksOfPosition(position, &list, isForced);
+                    }
+                } else {
+                    position = navJob.m_position;
+                    initChunkList(&list);
+                    chunk = findChunksOfPosition(position, &list, isForced);
+                }
+                if (getExtendedMode())
+                    setExtendedMode(0);
+                navCoreLock();
+                navJob.m_destination = position;
+                navJob.m_destinationId = isForced;
+                navJob.m_destinationChunk = chunk;
+                copyChunkList(&navJob.m_destinations, &list);
+                navJob.m_destinationTime = navTime();
+                navCoreUnlock();
+                if (chunk == -1) {
+                    navTrace(xacTraceChannel, getFeNumKoordFailedText, -1, 615, position.m_longitude, position.m_latitude);
+                    error = -1;
+                    break;
+                }
+                copyChunkList(&navDatabase->m_kept, &list);
+                for (index.m_value = 0; index.m_value < navDatabase->m_kept.m_count; index.m_value++) {
+                    error = loadLayers(navDatabase->m_kept.m_chunks[index.m_value], navJob.m_layer, navJob.m_sections,
+                        navJob.m_options);
+                    if (error)
+                        goto finish;
+                }
+                error = 0;
+            }
+            break;
+        case JOB_EXTERNAL_POI_INDEX:
+            poi = &navDatabase->m_poi;
+            navTrace(navInfo, ladeEPIText, navJob.m_name);
+            error = initExternalPoi(poi, navJob.m_name);
+            if (error)
+                break;
+            error = loadExternalPoiIndex(poi);
+            break;
+        case JOB_EXTERNAL_POI_BLOCK:
+            {
+                poi = &navDatabase->m_poi;
+                int offset = navJob.m_offset;
+                int size = navJob.m_size;
+                navTrace(navInfo, ladeEPDText, navJob.m_name);
+                error = checkExternalPoiId(poi, navJob.m_name);
+                if (error)
+                    break;
+                if (!findExternalPoi(navJob.m_name)) {
+                    error = -1;
+                    break;
+                }
+                if (getExternalPoiData(navJob.m_name, offset, offset + size))
+                    break;
+                error = loadExternalPoiBlock(poi, offset, size);
+            }
+            break;
+        case JOB_EXTERNAL_POI_CITIES:
+            error = -1;
+            navTrace(xacTraceChannel, extPoiNotSupportedText, -1, 741);
+            break;
+        case JOB_LOAD_UNSTRIPPED:
+            {
+                SListIndex index;
+                int options = navJob.m_options;
+                error = 0;
+                copyChunkList(&navDatabase->m_kept, &navJob.m_request);
+                for (index.m_value = 0; index.m_value < navJob.m_request.m_count; index.m_value++) {
+                    int chunk = navJob.m_request.m_chunks[index.m_value];
+                    int missing = navJob.m_sections;
+                    missing &= ~getLoadedLayers(-1, chunk, 1);
+                    if (missing) {
+                        error = loadUnstrippedChunk(chunk, missing, options);
+                        if (error)
+                            break;
+                    }
+                }
+            }
+            break;
+        case JOB_INSTALL:
+            error = 0;
+            if (NAV_BIT(navJob.m_to, 16))
+                navJob.m_to |= INSTALL_DEFAULTS;
+            if (navJob.m_to & 1)
+                error = installSystem(navJob.m_from, navJob.m_name, 0);
+            if (NAV_BIT(navJob.m_to, 5)) {
+                int result = installResources(navJob.m_from, navJob.m_name, 0);
+                if (!error)
+                    error = result;
+            }
+            if (NAV_BIT(navJob.m_to, 6)) {
+                int result = installTables();
+                if (!error)
+                    error = result;
+            }
+            break;
+        case JOB_RENAME:
+            error = renameFile(navJob.m_name);
+            break;
+        case JOB_INSTALL_VOICE:
+            error = installVoice(navJob.m_name, navJob.m_mode);
+            break;
+        case JOB_SYSTEM_UPDATE:
+            error = executeSystemUpdate(navJob.m_name);
+            break;
+        case JOB_PREPARE_START:
+            beginStartChunks();
+            error = loadStartChunks();
+            endStartChunks();
+            error = finishPreparing(error);
+            break;
+        case JOB_PREPARE_FULL_SCOUT:
+            error = prepareFullScout();
+            finishPreparing(error);
+            break;
+        case JOB_PREPARE_CORRIDOR:
+            error = loadCorridor();
+            finishPreparing(error);
+            break;
+        case JOB_PREPARE_GENERAL_SCOUT:
+            error = prepareGeneralScout(&navJob.m_scout);
+            break;
+        case JOB_PREPARE_QUICK_SCOUT:
+            error = prepareQuickScout(&navJob.m_scout);
+            break;
+        default:
+            navTrace(xacTraceChannel, ungueltigerJobText, -1, 890, navJob.m_kind);
+            error = -1;
+            break;
         }
-        break;
-    case JOB_INSTALL:
-        error = 0;
-        if (NAV_BIT(navJob.m_to, 16))
-            navJob.m_to |= INSTALL_DEFAULTS;
-        if (navJob.m_to & 1)
-            error = installSystem(navJob.m_from, navJob.m_name, 0);
-        if (NAV_BIT(navJob.m_to, 5)) {
-            int result = installResources(navJob.m_from, navJob.m_name, 0);
-            if (!error)
-                error = result;
-        }
-        if (NAV_BIT(navJob.m_to, 6)) {
-            int result = installTables();
-            if (!error)
-                error = result;
-        }
-        break;
-    case JOB_RENAME:
-        error = renameFile(navJob.m_name);
-        break;
-    case JOB_INSTALL_VOICE:
-        error = installVoice(navJob.m_name, navJob.m_mode);
-        break;
-    case JOB_SYSTEM_UPDATE:
-        error = executeSystemUpdate(navJob.m_name);
-        break;
-    case JOB_PREPARE_START:
-        beginStartChunks();
-        error = loadStartChunks();
-        endStartChunks();
-        error = finishPreparing(error);
-        break;
-    case JOB_PREPARE_FULL_SCOUT:
-        error = prepareFullScout();
-        finishPreparing(error);
-        break;
-    case JOB_PREPARE_CORRIDOR:
-        error = loadCorridor();
-        finishPreparing(error);
-        break;
-    case JOB_PREPARE_GENERAL_SCOUT:
-        error = prepareGeneralScout(&navJob.m_scout);
-        break;
-    case JOB_PREPARE_QUICK_SCOUT:
-        error = prepareQuickScout(&navJob.m_scout);
-        break;
-    default:
-        navTrace(xacTraceChannel, ungueltigerJobText, -1, 890, navJob.m_kind);
-        error = -1;
-        break;
     }
 finish:
     navDatabase->m_removed = 0;

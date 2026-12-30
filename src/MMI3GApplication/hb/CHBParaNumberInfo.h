@@ -23,6 +23,13 @@ union CHBParaNumberValue {
 
 class CHBParaNumberInfo {
 public:
+    CHBParaNumberInfo(int type);
+    CHBParaNumberInfo(signed char min, signed char max);
+    CHBParaNumberInfo(unsigned char min, unsigned char max);
+    CHBParaNumberInfo(short min, short max);
+    CHBParaNumberInfo(unsigned short min, unsigned short max);
+    CHBParaNumberInfo(int min, int max);
+    CHBParaNumberInfo(unsigned min, unsigned max);
     virtual ~CHBParaNumberInfo();
 
     int type() const { return m_type; }

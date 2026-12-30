@@ -133,3 +133,65 @@ void CSGTimeStub::notify(unsigned id)
         break;
     }
 }
+
+void CSGTimeStub::setUserOffsetAttribute(short value)
+{
+    if (m_state[7] == STATE_VALID && m_userOffset == value)
+        return;
+    m_userOffset = value;
+    notify(ATTRIBUTE_USER_OFFSET);
+}
+
+void CSGTimeStub::setQuality(const int &value)
+{
+    if (m_state[6] == STATE_VALID && m_quality == value)
+        return;
+    m_quality = value;
+    notify(ATTRIBUTE_QUALITY);
+}
+
+void CSGTimeStub::setUtc(const STime &value)
+{
+    if (m_state[5] == STATE_VALID && m_utc == value)
+        return;
+    m_utc = value;
+    notify(ATTRIBUTE_UTC);
+}
+
+void CSGTimeStub::setDaylightsavingAttribute(int value)
+{
+    if (m_state[4] == STATE_VALID && m_daylightsaving == value)
+        return;
+    m_daylightsaving = value;
+    notify(ATTRIBUTE_DAYLIGHTSAVING);
+}
+
+void CSGTimeStub::setTimezoneOffsetAttribute(int value)
+{
+    if (m_state[3] == STATE_VALID && m_timezoneOffset == value)
+        return;
+    m_timezoneOffset = value;
+    notify(ATTRIBUTE_TIMEZONE_OFFSET);
+}
+
+void CSGTimeStub::setTimezoneAttribute(short value)
+{
+    if (m_state[1] == STATE_VALID && m_timezone == value)
+        return;
+    m_timezone = value;
+    notify(ATTRIBUTE_TIMEZONE);
+}
+
+void CSGTimeStub::setLocaltimeAttribute(const STime &value)
+{
+    if (m_state[0] == STATE_VALID && m_localtime == value)
+        return;
+    m_localtime = value;
+    notify(ATTRIBUTE_LOCALTIME);
+}
+
+void CSGTimeStub::setHourBellAttribute(int value)
+{
+    m_hourBell = value;
+    notify(ATTRIBUTE_HOUR_BELL);
+}

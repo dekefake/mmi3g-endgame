@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CAddressbookTask.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CAddressbookPhone {
 public:

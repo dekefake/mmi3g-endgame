@@ -36,25 +36,29 @@ void CMostScreens::showPage(int number, const SMostName *name, const SMostHistor
     SMostScreenEvent event;
     SMostScreenEvent leaveEvent;
     if (name) {
+        bool isDone2 = false;
         warnScreen(&g_screenTrace, g_nextPage, name);
         const SMostScreen *const *screens = m_screens;
         const SMostScreen *cur;
+        bool isDone = false;
         while (isValid(cur = *screens) & 1) {
             const SMostName *found = &cur->m_name;
-            if (found->m_words[1] == name->m_words[1] && found->m_words[2] == name->m_words[2]
-                && found->m_words[0] == name->m_words[0] && found->m_words[3] == name->m_words[3])
-                goto matched;
+            if (found->m_words[1] == name->m_words[1] && found->m_words[2] == name->m_words[2] &&
+                found->m_words[0] == name->m_words[0] && found->m_words[3] == name->m_words[3]) {
+                isDone = true;
+                break;
+            }
             screens++;
         }
-        goto fail;
-    matched:
-        screen = cur;
-        if (screen)
-            goto ready;
-    fail:
-        warnScreen(&g_screenFailure, g_screenFile, 1019, 0);
-        return;
-    ready:;
+        if (isDone) {
+            screen = cur;
+            if (screen)
+                isDone2 = true;
+        }
+        if (!isDone2) {
+            warnScreen(&g_screenFailure, g_screenFile, 1019, 0);
+            return;
+        }
     } else {
         screen = page->m_screen;
     }
@@ -76,7 +80,8 @@ void CMostScreens::showPage(int number, const SMostName *name, const SMostHistor
         }
         m_timerAmount = left;
         for (i = 0; i < g_requests.m_amount; i++) {
-            if (g_requests.m_requests[i].m_page == page && !(g_requests.m_requests[i].m_state & SMostRequest::IsFinished)) {
+            if (g_requests.m_requests[i].m_page == page &&
+                !(g_requests.m_requests[i].m_state & SMostRequest::IsFinished)) {
                 g_requests.m_requests[i].m_state |= SMostRequest::IsStopped;
                 stopRequest(&g_requests, page, g_requests.m_requests[i].m_8);
             }

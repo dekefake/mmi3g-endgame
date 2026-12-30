@@ -1,0 +1,53 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CNavcoreDtorBase1 {
+public:
+    void noop() __asm__("FUN_082691b8");
+};
+
+class SNavcoreData {
+public:
+    int value() const __asm__("FUN_08e8b9c0");
+    int value_2() const __asm__("FUN_08e8bb40");
+};
+
+class CTwidFlags {
+public:
+    void reset0() __asm__("FUN_08ed3792");
+
+private:
+    int m_0;
+};
+
+class CKdvMetaArrayPos {
+public:
+    void reset12() __asm__("FUN_08ed6994");
+
+private:
+    int m_pad0[3];
+    int m_12;
+};
+
+void CNavcoreDtorBase1::noop()
+{
+}
+
+int SNavcoreData::value() const
+{
+    return 0;
+}
+
+int SNavcoreData::value_2() const
+{
+    return 0;
+}
+
+void CTwidFlags::reset0()
+{
+    m_0 = 0;
+}
+
+void CKdvMetaArrayPos::reset12()
+{
+    m_12 = 0;
+}

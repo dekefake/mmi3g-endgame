@@ -3,6 +3,10 @@
 
 #pragma interface
 
+#include "CHBTimerListener.h"
+#include "CHBObject.h"
+#include "CHBTimer.h"
+
 struct CHBTraceInfo;
 
 void *operator new(unsigned size) throw();
@@ -15,38 +19,6 @@ public:
     unsigned short m_major;
     unsigned short m_minor;
     unsigned short m_patch;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
-
-class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int isCyclic) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 struct SHddRequestEvent;
@@ -242,6 +214,7 @@ private:
     CHddMgrIntStub m_stub;
     CHddStateMachine m_stateMachine;
     CHddMgrIntClient m_client;
+    int m_reserved[21];
 };
 
 #endif

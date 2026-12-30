@@ -103,7 +103,7 @@ public:
     int serialize(CHBLogdevStream &stream) const __asm__("FUN_081b05d4");
 
 private:
-    int m_0[25];
+    int m_0[21];
 };
 
 struct CPositionNames {
@@ -134,6 +134,17 @@ struct CPositionDescription {
     CPositionText m_text;
 };
 
+struct SNavGpsAccuracy {
+    SNavGpsAccuracy(const SNavGpsAccuracy &other);
+    ~SNavGpsAccuracy();
+    SNavGpsAccuracy &operator=(const SNavGpsAccuracy &other) __asm__("FUN_081d59f6");
+
+    unsigned char m_fix;
+    unsigned char m_visible;
+    unsigned char m_used;
+    short m_accuracy;
+};
+
 struct CSNCNavPositioningMessage;
 
 class CSNCNavPositioningProxy : public CHBRequestProxy {
@@ -148,12 +159,14 @@ public:
     const int &errorCode() const { return m_errorCode; }
     const int &errorInfo() const { return m_errorInfo; }
 
-    char m_20[172];
+    char m_20[164];
+    SNavGpsAccuracy m_gpsAccuracy;
     CPositionInfo m_position;
     char m_232[4];
     CGpsInfo m_gps;
     char m_248[36];
     CPositionDescription m_description;
+    CWgsPosition m_wgsPosition;
     CMostHandle m_handle;
     int m_searchResult[14];
     unsigned m_errorId;
@@ -190,7 +203,7 @@ public:
     void convertPosition(const CMostHandle &handle) __asm__("FUN_081c0944");
     void handlePositionSet(const SNCUpdate &update) __asm__("FUN_081c0748");
     void updatePositionInfo(const SNCUpdate &update) __asm__("FUN_081c0b18");
-    void updateMapMatching(const SNCUpdate &update) __asm__("FUN_081c0b3c");
+    void updateGpsAccuracy(const SNCUpdate &update) __asm__("FUN_081c0b3c");
     void updateTime(const SNCUpdate &update) __asm__("FUN_081c0bcc");
     void updatePosition(const SNCUpdate &update) __asm__("FUN_081c0c0c");
     void updateSensorState(const SNCUpdate &update) __asm__("FUN_081c0ce8");

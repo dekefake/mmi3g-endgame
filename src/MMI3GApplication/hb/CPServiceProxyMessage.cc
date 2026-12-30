@@ -1,36 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
+#include "CInterfaceVersion.h"
+#include "CHBString.h"
+#include "CHBStringList.h"
 
 class CIntList {
 public:
     CIntList &operator=(const CIntList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[4];
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
 private:
     int m_0[4];
@@ -54,11 +31,11 @@ private:
 
 struct ServiceAttributes {
     const CHBString &v0() const { return m_0; }
-    const CHBPairList &v4() const { return m_4; }
+    const CHBStringList &v4() const { return m_4; }
     const CStringList &v20() const { return m_20; }
-    const CHBPairList &v36() const { return m_36; }
+    const CHBStringList &v36() const { return m_36; }
     const CIntList &v52() const { return m_52; }
-    const CHBPairList &v68() const { return m_68; }
+    const CHBStringList &v68() const { return m_68; }
     const char &v84() const { return m_84; }
     const char &v85() const { return m_85; }
     const CStringList &v88() const { return m_88; }
@@ -66,7 +43,7 @@ struct ServiceAttributes {
     const int &v120() const { return m_120; }
     const int &v124() const { return m_124; }
     const ServiceValueD &v128() const { return m_128; }
-    const CHBPairList &v144() const { return m_144; }
+    const CHBStringList &v144() const { return m_144; }
     const int &v160() const { return m_160; }
     const int &v164() const { return m_164; }
     const int &v168() const { return m_168; }
@@ -79,11 +56,11 @@ struct ServiceAttributes {
     const CHBString &v196() const { return m_196; }
 
     CHBString m_0;
-    CHBPairList m_4;
+    CHBStringList m_4;
     CStringList m_20;
-    CHBPairList m_36;
+    CHBStringList m_36;
     CIntList m_52;
-    CHBPairList m_68;
+    CHBStringList m_68;
     char m_84;
     char m_85;
     CStringList m_88;
@@ -91,7 +68,7 @@ struct ServiceAttributes {
     int m_120;
     int m_124;
     ServiceValueD m_128;
-    CHBPairList m_144;
+    CHBStringList m_144;
     int m_160;
     int m_164;
     int m_168;
@@ -108,11 +85,11 @@ class ServiceMessage {
 public:
     CInterfaceVersion interfaceVersion() const __asm__("FUN_0806e928");
     const CHBString &v56() const { return m_56.m_0; }
-    const CHBPairList &v60() const { return m_56.m_4; }
+    const CHBStringList &v60() const { return m_56.m_4; }
     const CStringList &v76() const { return m_56.m_20; }
-    const CHBPairList &v92() const { return m_56.m_36; }
+    const CHBStringList &v92() const { return m_56.m_36; }
     const CIntList &v108() const { return m_56.m_52; }
-    const CHBPairList &v124() const { return m_56.m_68; }
+    const CHBStringList &v124() const { return m_56.m_68; }
     const char &v140() const { return m_56.m_84; }
     const char &v141() const { return m_56.m_85; }
     const CStringList &v144() const { return m_56.m_88; }
@@ -120,7 +97,7 @@ public:
     const int &v176() const { return m_56.m_120; }
     const int &v180() const { return m_56.m_124; }
     const ServiceValueD &v184() const { return m_56.m_128; }
-    const CHBPairList &v200() const { return m_56.m_144; }
+    const CHBStringList &v200() const { return m_56.m_144; }
     const int &v216() const { return m_56.m_160; }
     const int &v220() const { return m_56.m_164; }
     const int &v224() const { return m_56.m_168; }
@@ -152,14 +129,14 @@ private:
 
     char m_0[36];
     CInterfaceVersion m_36;
-    char m_42[58];
+    char m_44[56];
     CHBString m_100;
     char m_104[96];
-    CHBPairList m_200;
+    CHBStringList m_200;
     CStringList m_216;
-    CHBPairList m_232;
+    CHBStringList m_232;
     CIntList m_248;
-    CHBPairList m_264;
+    CHBStringList m_264;
     char m_280;
     char m_281;
     CStringList m_284;
@@ -167,7 +144,7 @@ private:
     int m_316;
     int m_320;
     ServiceValueD m_324;
-    CHBPairList m_340;
+    CHBStringList m_340;
     int m_356;
     int m_360;
     int m_364;

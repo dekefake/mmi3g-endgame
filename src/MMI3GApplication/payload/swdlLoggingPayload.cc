@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZlsR15CHBOutputStreamRK22CSPHSwdlLoggingRequest=0x087250e4 _ZlsR15CHBOutputStreamRK9CHBString=0x08077954 _ZlsR15CHBOutputStreamRKt=0x0805e9ba _ZrsR14CHBInputStreamR22CSPHSwdlLoggingRequest=0x08725080 _ZrsR14CHBInputStreamR9CHBString=0x0807809c _ZrsR14CHBInputStreamRt=0x0805e99c _ZrsR14CHBInputStreamR17SSwdlLoggingData1=0x0872551c _ZrsR14CHBInputStreamRb=0x0805e960 _ZlsR15CHBOutputStreamRK17SSwdlLoggingData1=0x087254c4 _ZlsR15CHBOutputStreamRKb=0x0805e97e */
 #include "swdlLoggingPayload.h"
 

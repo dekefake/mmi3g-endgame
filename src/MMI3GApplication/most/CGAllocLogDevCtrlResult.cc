@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadC1ERKS_=0x0807d454 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
 #include "CGAllocLogDevCtrl.h"
 
 extern const char processExtDeallocateResultText[] __asm__("d_0997ff44");
@@ -92,7 +92,7 @@ void CGAllocLogDevCtrl::processExtAllocateResult(const CLogDevEvent &)
         m_pending = PENDING_NONE;
         if (m_extAllocate->m_source.value() == source) {
             CChannelList channels;
-            CMostPayload data = m_extAllocate->m_channels.value();
+            CHBMemoryStream data = m_extAllocate->m_channels.value();
             for (unsigned i = 0; i < data.size(); i++)
                 channels.append(data.data()[i]);
             unsigned short device = m_device->m_66;
@@ -129,7 +129,7 @@ void CGAllocLogDevCtrl::processAllocateResult(const CLogDevEvent &)
         int type = allocateNetType(net);
         if (m_allocate->m_source.value() == source) {
             CChannelList channels;
-            CMostPayload data = m_allocate->m_channels.value();
+            CHBMemoryStream data = m_allocate->m_channels.value();
             for (unsigned i = 0; i < data.size(); i++)
                 channels.append(data.data()[i]);
             unsigned short device = m_device->m_66;

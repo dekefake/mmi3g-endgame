@@ -13,27 +13,16 @@ struct bitarray *bitarray_new(unsigned int size);
 void bitarray_free(struct bitarray *bits);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_set(struct bitarray *bits, unsigned int index);
-const char *StarRecCode_GetName(struct SrecLexicon *lexicon, int code) __asm__("FUN_08103f58");
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-void Srec_151(struct SrecPhon *phon, int link, int *rule, int *id, int *code, int *f4) __asm__("FUN_080ca884");
-int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int next, int class, int nextClass, int f4,
-                        int nextF4) __asm__("FUN_0810dc48");
-int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
-void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets,
-                      int *counts) __asm__("FUN_080cab8c");
-int Confidence_Compute(int model, struct SrecSegmentStats *stats, int nstates) __asm__("FUN_0810caa0");
-int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
 
 int vit_GenerateResult(struct SrecPhon *phon)
 {
     const char *function = "vit_GenerateResult";
     int error = 0;
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecModels *models = phon->models;
-    unsigned char *classes = lexicon->classes;
-    struct SrecModel *table = models->models;
-    struct SrecNode *nodes = lexicon->net->nodes;
+    struct StarRecNet *net = phon->net;
+    struct Decoder *decoder = phon->decoder;
+    unsigned char *classes = net->states;
+    struct DecoderWord *table = decoder->words;
+    struct StarRecCand *nodes = net->tree->cands;
     int nstates = phon->nstates;
     int state;
     int begin;
@@ -56,13 +45,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
     unsigned int otherLength;
     unsigned int length;
     const char *otherName;
-    const char *name;
+    const const char *name;
     struct SrecTrace *trace = &phon->trace;
     struct SrecPaths *paths = &phon->paths;
     struct SrecFrames *frames = &phon->frames;
     int score;
     int low;
-    struct SrecSegmentStats *stats = paths->f1244;
+    struct ConfValues *stats = paths->confValues;
     int bestScore;
     int lastScore;
     int offset;
@@ -102,7 +91,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
     result = 0;
     for (i = 0; i < nstates; i++) {
         state = frames->count * nstates + i;
-        paths->f36[result] = trace->f0[state];
+        paths->costs[result] = trace->f0[state];
         count = 0;
         first = 1;
         last = !trace->previous[state];
@@ -112,14 +101,14 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 struct SrecNodeSet *members = &phon->buffer->sets[-link - 1];
 
                 total = total > members->bits->size ? total : members->bits->size;
-                found = Srec_130(link, phon);
+                found = Srec_GetSetNode(link, phon);
                 link = nodes[found].phone;
-                Srec_151(phon, found, &rule, &modelId, &code, &f4);
-                name = StarRecCode_GetName(phon->lexicon, code);
+                Srec_ResolveLink(phon, found, &rule, &modelId, &code, &f4);
+                name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
             } else {
-                Srec_151(phon, link, &rule, &modelId, &code, &f4);
-                name = StarRecCode_GetName(phon->lexicon, code);
+                Srec_ResolveLink(phon, link, &rule, &modelId, &code, &f4);
+                name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
                 if (link > 1)
                     link = nodes[link - 2].phone;
@@ -134,16 +123,16 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 count--;
                 for (j = 0; j < count; j++) {
                     paths->f8[result][j] = paths->f8[result][j + 1];
-                    paths->f24[result][j] = paths->f24[result][j + 1];
-                    paths->f28[result][j] = paths->f28[result][j + 1];
-                    paths->f32[result][j] = paths->f32[result][j + 1];
+                    paths->begins[result][j] = paths->begins[result][j + 1];
+                    paths->ends[result][j] = paths->ends[result][j + 1];
+                    paths->scores[result][j] = paths->scores[result][j + 1];
                 }
             }
             if (first && (class > 1 || last)) {
                 if (trace->links[state] < 0)
-                    paths->f36[result] = paths->f36[result] + Srec_GetBestScore(phon, trace->links[state], 0);
+                    paths->costs[result] = paths->costs[result] + Srec_GetBestScore(phon, trace->links[state], 0);
                 else
-                    paths->f36[result] = paths->f36[result] + Srec_GetTripleScore(models, link, 0, class, 4, -1, -1);
+                    paths->costs[result] = paths->costs[result] + Srec_GetTripleScore(decoder, link, 0, class, 4, -1, -1);
                 first = 0;
             }
             matched = 0;
@@ -162,18 +151,18 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         int k;
                         struct SrecNodeSet *members = &phon->buffer->sets[-other - 2];
                         int node;
-                        struct SrecNode *list = phon->lexicon->net->nodes;
+                        struct StarRecCand *list = phon->net->tree->cands;
 
                         k = 0;
                         node = members->first;
                         while (members->bits->size > k) {
-                            Srec_151(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
-                            otherName = StarRecCode_GetName(phon->lexicon, otherCode);
+                            Srec_ResolveLink(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
+                            otherName = StarRecNet_GetWordName(phon->net, otherCode);
                             otherLength = StarRec_PAL_strlen(otherName);
                             if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                                 stats[segment].hits = stats[segment].hits + 1;
                                 hits[segment] = 1;
-                                paths->f4444[result][count] = segment;
+                                paths->links[result][count] = segment;
                                 matched = 1;
                                 break;
                             }
@@ -181,13 +170,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
                             node = list[node].next;
                         }
                     } else {
-                        Srec_151(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
-                        otherName = StarRecCode_GetName(phon->lexicon, otherCode);
+                        Srec_ResolveLink(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
+                        otherName = StarRecNet_GetWordName(phon->net, otherCode);
                         otherLength = StarRec_PAL_strlen(otherName);
                         if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                             stats[segment].hits = stats[segment].hits + 1;
                             hits[segment] = 1;
-                            paths->f4444[result][count] = segment;
+                            paths->links[result][count] = segment;
                             matched = 1;
                             break;
                         }
@@ -197,7 +186,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
             if (!matched) {
                 rows[nsegments] = result;
                 columns[nsegments] = count;
-                paths->f4444[result][count] = nsegments;
+                paths->links[result][count] = nsegments;
                 ends[nsegments] = end;
                 begins[nsegments] = begin;
                 low = 9431;
@@ -234,13 +223,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 for (segment = begin; segment < split; segment++)
                     score = score - phon->history.beams[segment];
                 score += phon->history.bests[split] - trace->f0[trace->previous[state]];
-                paths->f32[result][count] = score * 30 / 4096;
+                paths->scores[result][count] = score * 30 / 4096;
                 if (any)
-                    stats[nsegments].offset = bestScore - paths->f36[result];
+                    stats[nsegments].offset = bestScore - paths->costs[result];
                 if (nsegments < 199)
                     nsegments++;
             } else {
-                paths->f32[result][count] = paths->f32[rows[segment]][columns[segment]];
+                paths->scores[result][count] = paths->scores[rows[segment]][columns[segment]];
             }
             if (trace->links[state] < 0) {
                 int value = trace->links[state];
@@ -248,19 +237,19 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 entry = value - 1;
             }
             paths->f8[result][count] = entry;
-            paths->f24[result][count] = begin;
-            paths->f28[result][count] = end;
+            paths->begins[result][count] = begin;
+            paths->ends[result][count] = end;
             count++;
             state = trace->previous[state];
             last = !trace->previous[state];
         }
         paths->lengths[result] = count;
-        if (any && paths->f36[result] < 23000) {
+        if (any && paths->costs[result] < 23000) {
             int k;
 
             for (k = 0; paths->lengths[0] > k; k++) {
                 if (!hits[k] && !done[k]) {
-                    stats[k].offset = paths->f36[result] - bestScore;
+                    stats[k].offset = paths->costs[result] - bestScore;
                     done[k] = 1;
                 }
                 hits[k] = 0;
@@ -277,13 +266,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     break;
                 }
             }
-            if (paths->f36[k] < 12288) {
+            if (paths->costs[k] < 12288) {
                 paths->f4448 = nsegments;
-                lastScore = paths->f36[result];
-                paths->f40[result] = paths->f36[result] + offset + 3144;
+                lastScore = paths->costs[result];
+                paths->values[result] = paths->costs[result] + offset + 3144;
                 if (!any) {
                     any = 1;
-                    bestScore = paths->f36[result];
+                    bestScore = paths->costs[result];
                 }
                 result++;
             } else {
@@ -296,23 +285,23 @@ int vit_GenerateResult(struct SrecPhon *phon)
         for (i = 0; paths->lengths[0] > i; i++) {
             if (!done[i])
                 stats[i].offset = lastScore - bestScore;
-            if (phon->f52)
-                paths->f44[i] = Confidence_Compute(phon->f52, &stats[i], nstates);
-            if (phon->f60)
-                paths->f844[i] = Confidence_Compute(phon->f60, &stats[i], nstates);
+            if (phon->confidence)
+                paths->confidences[i] = ConfNet_Compute(phon->confidence, &stats[i], nstates);
+            if (phon->confidenceInvoc)
+                paths->inVoc[i] = ConfNet_Compute(phon->confidenceInvoc, &stats[i], nstates);
         }
-        if (phon->f56) {
+        if (phon->confidenceAlt) {
             for (i = paths->lengths[0]; paths->f4448 > i; i++)
-                paths->f44[i] = Confidence_Compute(phon->f56, &stats[i], nstates);
+                paths->confidences[i] = ConfNet_Compute(phon->confidenceAlt, &stats[i], nstates);
         }
     }
     if (!error) {
         int npaths = 0;
         int expanded = 0;
-        int limit = phon->f4584;
+        int limit = phon->maxAlternatives;
         int lastRow = 0;
         int *counts = internStarRec_PAL_calloc(nstates, sizeof(int));
-        struct SrecNode *list = phon->lexicon->net->nodes;
+        struct StarRecCand *list = phon->net->tree->cands;
         struct bitarray **sets = 0;
         int *sizes = 0;
         struct bitarray *members = 0;
@@ -399,9 +388,9 @@ int vit_GenerateResult(struct SrecPhon *phon)
                                 }
                                 if (previousLink > 1) {
                                     phone = list[previousLink - 2].phone;
-                                    phoneF4 = list[previousLink - 2].f4;
+                                    phoneF4 = list[previousLink - 2].index;
                                 }
-                                if (Srec_HasTriple(phon, list[member].phone, phone, list[member].f4, phoneF4)) {
+                                if (Srec_HasTriple(phon, list[member].phone, phone, list[member].index, phoneF4)) {
                                     bitarray_set(bits, bit);
                                     current[bit] = *previous;
                                 }
@@ -415,8 +404,8 @@ int vit_GenerateResult(struct SrecPhon *phon)
                                 other = otherSet->first;
                                 while (members->size > otherBit) {
                                     if (bitarray_tst(members, otherBit) &&
-                                        Srec_HasTriple(phon, list[member].phone, list[other].phone, list[member].f4,
-                                                       list[other].f4)) {
+                                        Srec_HasTriple(phon, list[member].phone, list[other].phone, list[member].index,
+                                                       list[other].index)) {
                                         if (!bitarray_tst(bits, bit))
                                             bitarray_set(bits, bit);
                                         current[bit] = current[bit] + previous[otherBit];
@@ -439,9 +428,9 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     int j;
 
                     if (value > 1)
-                        phone = phon->lexicon->net->nodes[value - 2].phone;
-                    phoneId = phon->models->models[phone].id;
-                    phoneClass = phoneId >= 0 ? phon->lexicon->classes[phoneId] : 4;
+                        phone = phon->net->tree->cands[value - 2].phone;
+                    phoneId = phon->decoder->words[phone].id;
+                    phoneClass = phoneId >= 0 ? phon->net->states[phoneId] : 4;
                     if (phoneClass > 1)
                         previousLink = value;
                     for (j = 0; j < total; j++)
@@ -456,7 +445,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     sum += current[j];
             }
             if (!error &&
-                (!sum || (phon->frames.f36 && paths->lengths[i] == k && !previousLink && i > 0))) {
+                (!sum || (phon->frames.garbageFilter && paths->lengths[i] == k && !previousLink && i > 0))) {
                 int j;
                 int set;
 
@@ -466,18 +455,18 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 for (j = i; nrows - 1 > j; j++) {
                     for (k = 0; paths->lengths[j + 1] > k; k++) {
                         paths->f8[j][k] = paths->f8[j + 1][k];
-                        paths->f24[j][k] = paths->f24[j + 1][k];
-                        paths->f28[j][k] = paths->f28[j + 1][k];
-                        paths->f32[j][k] = paths->f32[j + 1][k];
-                        paths->f4444[j][k] = paths->f4444[j + 1][k];
+                        paths->begins[j][k] = paths->begins[j + 1][k];
+                        paths->ends[j][k] = paths->ends[j + 1][k];
+                        paths->scores[j][k] = paths->scores[j + 1][k];
+                        paths->links[j][k] = paths->links[j + 1][k];
                     }
                     while (paths->lengths[j] > k) {
                         paths->f8[j][k] = -1;
                         k++;
                     }
                     paths->lengths[j] = paths->lengths[j + 1];
-                    paths->f36[j] = paths->f36[j + 1];
-                    paths->f40[j] = paths->f40[j + 1];
+                    paths->costs[j] = paths->costs[j + 1];
+                    paths->values[j] = paths->values[j + 1];
                 }
                 nrows--;
                 i--;
@@ -526,62 +515,62 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     phon->paths.f8 = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f12, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.words, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f12 = grown;
+                    phon->paths.words = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f16, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.ids, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f16 = grown;
+                    phon->paths.ids = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f20, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.names, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f20 = grown;
+                    phon->paths.names = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f24, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.begins, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f24 = grown;
+                    phon->paths.begins = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f28, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.ends, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f28 = grown;
+                    phon->paths.ends = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f32, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.scores, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f32 = grown;
+                    phon->paths.scores = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f4444, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.links, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f4444 = grown;
+                    phon->paths.links = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f36, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.costs, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f36 = grown;
+                    phon->paths.costs = grown;
                 else
                     failed = 1;
-                grown = internStarRec_PAL_realloc(phon->paths.f40, need * sizeof(int *));
+                grown = internStarRec_PAL_realloc(phon->paths.values, need * sizeof(int *));
                 if (grown)
-                    phon->paths.f40 = grown;
+                    phon->paths.values = grown;
                 else
                     failed = 1;
                 if (!failed) {
                     for (j = phon->nlists; j < npaths && !failed; j++) {
                         phon->paths.f8[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f12[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f16[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f20[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f24[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f28[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f32[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        phon->paths.f4444[j] = internStarRec_PAL_calloc(100, sizeof(int));
-                        if (!phon->paths.f8[j] || !phon->paths.f12[j] || !phon->paths.f16[j] || !phon->paths.f20[j] || !phon->paths.f24[j] || !phon->paths.f28[j] || !phon->paths.f32[j] || !phon->paths.f4444[j]) {
+                        phon->paths.words[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.ids[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.names[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.begins[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.ends[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.scores[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        phon->paths.links[j] = internStarRec_PAL_calloc(100, sizeof(int));
+                        if (!phon->paths.f8[j] || !phon->paths.words[j] || !phon->paths.ids[j] || !phon->paths.names[j] || !phon->paths.begins[j] || !phon->paths.ends[j] || !phon->paths.scores[j] || !phon->paths.links[j]) {
                             failed = 1;
                             npaths = j + 1;
                         }
@@ -640,10 +629,10 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     int pathF4;
                     int pathCode;
 
-                    Srec_151(phon, paths->f8[npaths][i], &pathRule, &pathId, &pathCode, &pathF4);
-                    paths->f12[npaths][i] = pathId;
-                    paths->f16[npaths][i] = pathCode;
-                    paths->f20[npaths][i] = pathF4;
+                    Srec_ResolveLink(phon, paths->f8[npaths][i], &pathRule, &pathId, &pathCode, &pathF4);
+                    paths->words[npaths][i] = pathId;
+                    paths->ids[npaths][i] = pathCode;
+                    paths->names[npaths][i] = pathF4;
                 }
             }
         }

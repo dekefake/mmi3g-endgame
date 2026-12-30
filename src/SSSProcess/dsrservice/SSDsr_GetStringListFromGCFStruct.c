@@ -1,23 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-struct GcfValue {
-    struct GcfValue *next;
-    int f4[3];
-    int type;
-    void *value;
-};
-
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg, const char *name, char ***list)
+int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct GCFStruct *msg, const char *name, char ***list)
     __asm__("FUN_080e6844");
 
-int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg, const char *name, char ***list)
+int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct GCFStruct *msg, const char *name, char ***list)
 {
-    struct GcfValue *fv = 0;
+    struct GCFFV *fv = 0;
     int count = 0;
     int ret = 0;
-    struct GcfValue *node;
+    struct GCFFV *node;
     char **p;
 
     if (dsr == 0) {
@@ -39,7 +32,7 @@ int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg,
         CDispatcher_SendError2Router(dsr->router,
             "SSDsr_GetStringListFromGCFStruct(): Invalid parameter *pppStringArray");
         ret = 3;
-    } else if (GCFStruct_GetNextFV4Name(msg->values, name, (void **)&fv) != 0) {
+    } else if (GCFStruct_GetNextFV4Name(msg->values, name, &fv) != 0) {
         CDispatcher_SendError2Router(dsr->router,
             "SSDsr_GetStringListFromGCFStruct(): Can not find string list in GCF message");
         ret = 3;
@@ -48,7 +41,7 @@ int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg,
             "SSDsr_GetStringListFromGCFStruct(): Invalid string list feature value structure");
         ret = 3;
     } else {
-        node = fv->value;
+        node = fv->value.list;
         while (node != 0) {
             if (node->type == 2) {
                 node = node->next;
@@ -60,7 +53,7 @@ int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg,
                 node = 0;
             }
         }
-        if ((fv->value != 0 && count == 0) || ret == 3) {
+        if ((fv->value.list != 0 && count == 0) || ret == 3) {
             CDispatcher_SendError2Router(dsr->router, "SSDsr_GetStringListFromGCFStruct(): List is not a string list");
             ret = 3;
         } else if (count != 0) {
@@ -71,10 +64,10 @@ int SSDsr_GetStringListFromGCFStruct(struct SSDsr *dsr, struct DsrResponse *msg,
                 ret = 3;
             } else {
                 p = *list;
-                node = fv->value;
+                node = fv->value.list;
                 while (node != 0) {
                     if (node->type == 2) {
-                        *p = node->value;
+                        *p = (char *)node->value.text;
                         node = node->next;
                     } else {
                         ret = 3;

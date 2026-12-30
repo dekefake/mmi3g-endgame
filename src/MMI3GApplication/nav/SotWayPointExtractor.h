@@ -21,6 +21,7 @@ public:
     int deviation(int first, int last) __asm__("FUN_08f3a734");
     void project(int index, SotWayPoint *point) __asm__("FUN_08f3a86c");
     int moveOrigin(int index, SotWayPoint *point) __asm__("FUN_08f3a9c4");
+    void noop() __asm__("FUN_08f38228");
 
 private:
     SotWayPointTracer *m_tracer;

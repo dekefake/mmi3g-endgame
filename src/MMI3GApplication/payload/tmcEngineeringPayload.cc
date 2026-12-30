@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR21ETmcEngineeringValue1=0x0906c154 _ZlsR15CHBOutputStreamRK21ETmcEngineeringValue1=0x0906c172 _ZrsR14CHBInputStreamR26CSPHTmcEngineeringResponse=0x0906ded0 _ZrsR14CHBInputStreamRj=0x0805ed94 _ZlsR15CHBOutputStreamRK26CSPHTmcEngineeringResponse=0x0906df34 _ZlsR15CHBOutputStreamRKj=0x0805edb2 _ZlsR15CHBOutputStreamRK25CSPHTmcEngineeringRequest=0x0906e288 _ZrsR14CHBInputStreamR25CSPHTmcEngineeringRequest=0x0906e234 */
 #include "tmcEngineeringPayload.h"
 

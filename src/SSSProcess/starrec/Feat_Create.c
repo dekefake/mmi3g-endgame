@@ -1,11 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
-#include "rpsstate.h"
-
-void *internStarRec_PAL_calloc(int count, int size);
-void RpsState_Free(struct RpsState **handle, struct RpsExtra **extra) __asm__("FUN_0810e440");
-int Feat_Create(struct RpsState **handle, struct RpsExtra **extra, int rate, int size, int order)
-    __asm__("FUN_0810eba4");
 
 int Feat_Create(struct RpsState **handle, struct RpsExtra **extra, int rate, int size, int order)
 {
@@ -54,16 +48,16 @@ int Feat_Create(struct RpsState **handle, struct RpsExtra **extra, int rate, int
                 int nbuffers = state->work->nbuffers * (order - 1);
 
                 work->half = half - 1;
-                state->buffer = internStarRec_PAL_calloc(nbuffers * 2 + half + 1, 4);
-                state->f12 = internStarRec_PAL_calloc(order, 4);
-                state->f16 = internStarRec_PAL_calloc(order, 4);
+                state->weights = internStarRec_PAL_calloc(nbuffers * 2 + half + 1, 4);
+                state->first = internStarRec_PAL_calloc(order, 4);
+                state->count = internStarRec_PAL_calloc(order, 4);
                 work->window = internStarRec_PAL_calloc(half, 4);
                 work->f8 = internStarRec_PAL_calloc(order, 4);
                 work->f4 = internStarRec_PAL_calloc(order, 4);
                 work->f36 = internStarRec_PAL_calloc(order, 4);
                 work->f40 = internStarRec_PAL_calloc(order, 4);
                 work->f44 = internStarRec_PAL_calloc(order, 4);
-                if (state->buffer != 0 && state->f12 != 0 && state->f16 != 0 && work->window != 0 && work->f8 != 0
+                if (state->weights != 0 && state->first != 0 && state->count != 0 && work->window != 0 && work->f8 != 0
                     && work->f4 != 0 && work->f36 != 0 && work->f40 != 0 && work->f44 != 0)
                     err = Feat_Init(state, 1.0f);
             }

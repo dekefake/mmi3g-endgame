@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CSGSNavResponseD1Ev=0x08dd0dcc */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CSGSNavResponseD1Ev=0x08dd0dcc */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CNavLocation {
 public:
@@ -24,10 +18,9 @@ private:
     int m_0[6];
     CNavLocation m_24;
     int m_28[8];
-    CHBSqlStringList m_60;
-    int m_64[3];
-    CHBSqlStringList m_76;
-    int m_80[4];
+    CHBStringList m_60;
+    CHBStringList m_76;
+    int m_92;
     CHBString m_96;
     CHBString m_100;
     int m_104[2];

@@ -26,11 +26,14 @@ public:
     const CGMostDistanceFunction *distanceToDestination() __asm__("FUN_081a8d94");
     CGMostDatabaseUpdate *databaseUpdate() __asm__("FUN_081a9564");
     CGMostDatabaseLocation *databaseLocation() __asm__("FUN_081a957c");
+    void *addr14748() __asm__("FUN_081a8c40");
 
 private:
     int m_0[1720];
     CGMostNavigationState m_state;
-    int m_6884[4916];
+    int m_6884[1966];
+    int m_addr14748;
+    int m_pad14752[2949];
     CGMostDistanceFunction m_distanceToDestination;
     int m_26552[14965];
     CGMostDatabaseUpdate m_databaseUpdate;
@@ -56,4 +59,9 @@ CGMostDatabaseUpdate *CGMostNavigationProxy::databaseUpdate()
 CGMostDatabaseLocation *CGMostNavigationProxy::databaseLocation()
 {
     return &m_databaseLocation;
+}
+
+void *CGMostNavigationProxy::addr14748()
+{
+    return &m_addr14748;
 }

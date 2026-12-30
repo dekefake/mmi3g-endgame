@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-int SPMMatch_ReadNames(struct SPMMatcher *matcher, const char *name, struct SPMMultiListConfig ***names) __asm__("FUN_080792e0");
-int SPMMatch_FreeNames(struct SPMMultiListConfig **names) __asm__("FUN_08079358");
-int MatcherCloseMultiList(struct SPMMatcher *matcher) __asm__("FUN_08080acc");
-int SPM_MatchSCLDelete(struct SPMMatcher *matcher, const char *name) __asm__("FUN_08081048");
-
 int SPM_MatchSCLDelete(struct SPMMatcher *matcher, const char *name)
 {
     struct SPMNameNode *node = 0;
@@ -14,7 +9,7 @@ int SPM_MatchSCLDelete(struct SPMMatcher *matcher, const char *name)
 
     if (matcher == 0 || name == 0)
         return 6;
-    if (SPMMatch_ReadNames(matcher, name, &names) == 1) {
+    if (SPMMatchFindConfig(matcher, name, &names) == 1) {
         node = (*names)->first;
         while (node != 0 && ret == 1) {
             if (node->name != 0) {
@@ -27,7 +22,7 @@ int SPM_MatchSCLDelete(struct SPMMatcher *matcher, const char *name)
             }
             node = node->next;
         }
-        if (SPMMatch_FreeNames(names) != 1) {
+        if (SPMMatchFreeConfig(names) != 1) {
             matcher->state = 4;
             matcher->error = 6;
             ret = 6;

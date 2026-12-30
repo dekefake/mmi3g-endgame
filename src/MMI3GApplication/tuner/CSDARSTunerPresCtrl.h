@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "CHBList.h"
+#include "CHBTimer.h"
 
 extern const char *unknownName __asm__("d_09a50420");
 extern const char *undefinedName __asm__("d_09a50424");
@@ -22,7 +23,7 @@ enum {
 
 class CFBlockInfoListener;
 class CAudioManagementListener;
-class CTimerListener;
+class CHBTimerListener;
 
 class CHBComponent {
 public:
@@ -31,22 +32,6 @@ public:
 
 private:
     int m_0;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isSame(const CHBTimer &other) const __asm__("FUN_080949b0");
-    int isRunning() const { return m_id != 0; }
-
-private:
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_id;
 };
 
 class CPositionSet {
@@ -509,11 +494,6 @@ struct CFBlockInfoEvent {
     CFBlockInfo m_info;
 };
 
-struct CTimerEvent {
-    int m_0[5];
-    CHBTimer *m_timer;
-};
-
 class CSDARSTunerPresCtrlBase {
 public:
     CSDARSTunerPresCtrlBase();
@@ -638,10 +618,10 @@ private:
     int m_4[26];
 };
 
-class CTimerListener {
+class CHBTimerListener {
 public:
-    CTimerListener();
-    virtual ~CTimerListener();
+    CHBTimerListener();
+    virtual ~CHBTimerListener();
     virtual void vf2();
 
 private:
@@ -691,7 +671,7 @@ class CSDARSTunerPresCtrl : public CSDARSTunerPresCtrlBase,
                             public CSPHSDARSTunerStub,
                             public CSPHSDARSTunerEngineeringStub,
                             public CSGPersistencyClient,
-                            public CTimerListener,
+                            public CHBTimerListener,
                             public CFBlockInfoListener,
                             public CAudioManagementListener,
                             public CPersistencyListener {
@@ -762,7 +742,7 @@ public:
     void processError(const CFBlockInfoEvent &event) __asm__("FUN_0895b4ec");
     void processResult(const CFBlockInfoEvent &event) __asm__("FUN_0895b554");
     void processInfoEvent(const CFBlockInfoEvent &event) __asm__("FUN_0895b5cc");
-    void processTimerEvent(const CTimerEvent &event) __asm__("FUN_0895b6f4");
+    void processTimerEvent(const CHBTimerEvent &event) __asm__("FUN_0895b6f4");
     void deviceConnected() __asm__("FUN_089597bc");
     void processResultSelectStation(int error) __asm__("FUN_089599e8");
     void endOfStationListDetected() __asm__("FUN_0895b038");

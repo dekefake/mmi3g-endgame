@@ -13,45 +13,6 @@ void call08047ba0(void *p, I08047ba0 *i)
     i->v2(p);
 }
 
-struct I0804c12c {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2(void *p);
-};
-
-void call0804c12c(void *p, I0804c12c *i) __asm__("FUN_0804c12c");
-
-void call0804c12c(void *p, I0804c12c *i)
-{
-    i->v2(p);
-}
-
-struct I0804c688 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2(void *p);
-};
-
-void call0804c688(void *p, I0804c688 *i) __asm__("FUN_0804c688");
-
-void call0804c688(void *p, I0804c688 *i)
-{
-    i->v2(p);
-}
-
-struct I0804e7e0 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2(void *p);
-};
-
-void call0804e7e0(void *p, I0804e7e0 *i) __asm__("FUN_0804e7e0");
-
-void call0804e7e0(void *p, I0804e7e0 *i)
-{
-    i->v2(p);
-}
-
 struct I0805ba7c {
     virtual void v0();
     virtual void v1();

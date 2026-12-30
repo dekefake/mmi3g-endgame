@@ -1,8 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN31CGSwdlIpcWorkerNotificationDataC1ERKS_=0x08fa5e78 _ZN31CGSwdlIpcWorkerNotificationDataD1Ev=0x08fa5e8c _ZTV12CHBDataEventI31CGSwdlIpcWorkerNotificationDataE=0x0994d888 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataEC2ERKS0_=0x08fa6038 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED2Ev=0x08fa6008 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED1Ev=0x08fa656c _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED0Ev=0x08fa659c _ZTV32CGSwdlIpcWorkerNotificationEvent=0x0994d86c _ZN32CGSwdlIpcWorkerNotificationEventC1ERK31CGSwdlIpcWorkerNotificationData=0x08fa6070 _ZN32CGSwdlIpcWorkerNotificationEventD1Ev=0x08fa6660 _ZN32CGSwdlIpcWorkerNotificationEventD0Ev=0x08fa6680 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN31CGSwdlIpcWorkerNotificationDataC1ERKS_=0x08fa5e78 _ZN31CGSwdlIpcWorkerNotificationDataD1Ev=0x08fa5e8c _ZTV12CHBDataEventI31CGSwdlIpcWorkerNotificationDataE=0x0994d888 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataEC2ERKS0_=0x08fa6038 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED2Ev=0x08fa6008 _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED1Ev=0x08fa656c _ZN12CHBDataEventI31CGSwdlIpcWorkerNotificationDataED0Ev=0x08fa659c _ZTV32CGSwdlIpcWorkerNotificationEvent=0x0994d86c _ZN32CGSwdlIpcWorkerNotificationEventC1ERK31CGSwdlIpcWorkerNotificationData=0x08fa6070 _ZN32CGSwdlIpcWorkerNotificationEventD1Ev=0x08fa6660 _ZN32CGSwdlIpcWorkerNotificationEventD0Ev=0x08fa6680 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 
 #pragma interface
+
+void *operator new(unsigned size) throw();
 
 class CGSwdlIpcWorkerNotificationData {
 public:
@@ -66,4 +68,10 @@ void CGSwdlIpcWorkerNotificationEvent::removeReceiver(CHBEventReceiver *receiver
 void CGSwdlIpcWorkerNotificationEvent::addReceiver(CHBEventReceiver *receiver)
 {
     s_type.add(receiver);
+}
+
+CHBEvent *createCGSwdlIpcWorkerNotificationEvent(const CGSwdlIpcWorkerNotificationData &data) __asm__("FUN_08fa6094");
+CHBEvent *createCGSwdlIpcWorkerNotificationEvent(const CGSwdlIpcWorkerNotificationData &data)
+{
+    return new CGSwdlIpcWorkerNotificationEvent(data);
 }

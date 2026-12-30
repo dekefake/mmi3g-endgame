@@ -37,7 +37,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
             ret = 1;
             continue;
         }
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "license_dir", &value, &length);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "license_dir", &value, &length);
         if (err == 0)
             continue;
         if (err != 9) {
@@ -46,7 +46,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
         }
         count++;
         if (*language != 0) {
-            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &length);
+            err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "Lang", &value, &length);
             if (err == 0) {
                 if (StarRec_PAL_strncmp(language, value, length) != 0 || length != StarRec_PAL_strlen(language))
                     continue;
@@ -59,7 +59,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
         if (ret != 0)
             return ret;
         if (*gender != 0) {
-            err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Gender", &voiceGender, &length);
+            err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "Gender", &voiceGender, &length);
             if (err == 0) {
                 if (StarRec_PAL_strncmp(gender, voiceGender, length) != 0 || length != StarRec_PAL_strlen(gender))
                     continue;
@@ -82,7 +82,7 @@ int SttsConfig_FindVoice(struct SttsConfig *config, void *voice, int size, const
             if (out > names + size - ((struct ConfigName *)config->voice)->length + 5)
                 ret = 1;
             else
-                out += StarRec_PAL_sprintf(out, "%s ", config->voice->name + 5);
+                out += StarRec_PAL_sprintf(out, "%s ", config->voice->text + 5);
         }
     }
     if (ret != 0)

@@ -1,0 +1,114 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10SFufRecordC1Ev=0x08e5b1d8 _ZN12SFufRecord_5C1Ev=0x08e6557e _ZN13SFufPairEntryC1ERKiS1_=0x08e65644 _ZN15SFufPairEntry_5C1ERKiS1_=0x08e6edc4 _ZN15SFufPairEntry_6C1ERKiS1_=0x08e6f238 _ZN18SFufShortPairEntryC1ERKsRKi=0x08e6f3de _ZN13SFufRecord_10C1Ev=0x08e76a04 _ZN13SFufRecord_11C1Ev=0x08e77bd8 _ZN15SFufPairEntry_9C1ERKiS1_=0x08e77f90 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CFufInitObjC1Ev=0x09244d48 */
+
+#include "CGPointerListBase.h"
+
+struct SFufRecord {
+    SFufRecord();
+
+    int m_0;
+    int m_4;
+    int m_8;
+};
+
+struct SFufRecord_5 {
+    SFufRecord_5();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SFufPairEntry {
+    SFufPairEntry(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+struct SFufPairEntry_5 {
+    SFufPairEntry_5(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+struct SFufPairEntry_6 {
+    SFufPairEntry_6(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+struct SFufShortPairEntry {
+    SFufShortPairEntry(const short &key, const int &value);
+    short m_key;
+    int m_value;
+};
+
+struct SFufRecord_10 {
+    SFufRecord_10();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SFufRecord_11 {
+    SFufRecord_11();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SFufPairEntry_9 {
+    SFufPairEntry_9(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+class CFufInitObj : public CGPointerListBase {
+public:
+    CFufInitObj();
+};
+SFufRecord::SFufRecord() : m_0(0), m_4(0), m_8(0)
+{
+}
+
+SFufRecord_5::SFufRecord_5() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SFufPairEntry::SFufPairEntry(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SFufPairEntry_5::SFufPairEntry_5(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SFufPairEntry_6::SFufPairEntry_6(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SFufShortPairEntry::SFufShortPairEntry(const short &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SFufRecord_10::SFufRecord_10() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SFufRecord_11::SFufRecord_11() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SFufPairEntry_9::SFufPairEntry_9(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+CFufInitObj::CFufInitObj()
+{
+    m_default = 0;
+}

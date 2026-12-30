@@ -56,6 +56,11 @@ int readMessageKeys(unsigned link, unsigned isReverse, int kind, int limit, shor
 void getDistance(const void *from, const void *to, int *length, short *heading) __asm__("FUN_0827c708");
 int linkPace(int way, int kind, int linkClass) __asm__("FUN_0827e458");
 
+int giveReadAccess(TmcLock *lock) __asm__("FUN_08e8939c");
+int giveWriteAccess(TmcLock *lock) __asm__("FUN_08e89524");
+void unlockTraffic() __asm__("FUN_0824afd8");
+void tmcReleaseScout() __asm__("FUN_0824b030");
+
 static inline int isSet(const int value)
 {
     return value != 0;
@@ -366,4 +371,14 @@ int tmcReadDelays(const TmcRoute *route, TmcDelayTotals *totals)
     if (tmcSumDelays(route, 0, totals, 0) < 0)
         return -1;
     return 0;
+}
+
+void unlockTraffic()
+{
+    giveReadAccess(&s_lock);
+}
+
+void tmcReleaseScout()
+{
+    giveWriteAccess(&s_lock);
 }

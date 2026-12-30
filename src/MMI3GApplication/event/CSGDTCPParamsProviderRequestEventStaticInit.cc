@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGDTCPParamsProviderRequestEvent=0x0852bbb0 _GLOBAL__I_typeOfCSGDTCPParamsProviderRequestEvent=0x0852bb94 _Z41__static_initialization_and_destruction_0ii=0x0852bafc _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGDTCPParamsProviderRequestEvent=0x09cdf750 typeOfCSGDTCPParamsProviderRequestEvent=0x09cdf75c */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGDTCPParamsProviderRequestEvent[] __asm__("s_0954f908");
+CHBEventCreator createCSGDTCPParamsProviderRequestEvent __asm__("FUN_0852bac4");
+
+CHBEventType typeOfCSGDTCPParamsProviderRequestEvent(nameOfCSGDTCPParamsProviderRequestEvent);
+CHBSerializationID idOfCSGDTCPParamsProviderRequestEvent(nameOfCSGDTCPParamsProviderRequestEvent, createCSGDTCPParamsProviderRequestEvent);

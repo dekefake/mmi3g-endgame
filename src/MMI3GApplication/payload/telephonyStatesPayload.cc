@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZlsR15CHBOutputStreamRK22ETelephonyStatesValue1=0x091b7a62 _ZrsR14CHBInputStreamR22ETelephonyStatesValue1=0x091b7a44 _ZrsR14CHBInputStreamR27CSPHTelephonyStatesResponse=0x091b7a80 _ZrsR14CHBInputStreamRj=0x0805ed94 _ZlsR15CHBOutputStreamRK27CSPHTelephonyStatesResponse=0x091b7ae8 _ZlsR15CHBOutputStreamRKj=0x0805edb2 */
 #include "telephonyStatesPayload.h"
 

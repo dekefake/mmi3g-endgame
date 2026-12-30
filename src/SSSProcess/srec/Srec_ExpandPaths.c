@@ -4,9 +4,6 @@
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
-int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
-void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets,
-                      int *counts) __asm__("FUN_080cab8c");
 
 void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets, int *counts)
 {
@@ -24,7 +21,7 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
     int id;
     int class;
     struct SrecNodeSet *members;
-    struct SrecNode *nodes = phon->lexicon->net->nodes;
+    struct StarRecCand *nodes = phon->net->tree->cands;
     int last = 0;
     int set = start;
     int found = 0;
@@ -89,9 +86,9 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
                         }
                         if (last > 1) {
                             phone = nodes[last - 2].phone;
-                            f4 = nodes[last - 2].f4;
+                            f4 = nodes[last - 2].index;
                         }
-                        if (Srec_HasTriple(phon, nodes[value].phone, phone, nodes[value].f4, f4)) {
+                        if (Srec_HasTriple(phon, nodes[value].phone, phone, nodes[value].index, f4)) {
                             paths->f8[to][i] = value + 2;
                             last = value + 2;
                             pos += 2;
@@ -111,9 +108,9 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
                 int phone = value;
 
                 if (value > 1)
-                    phone = phon->lexicon->net->nodes[value - 2].phone;
-                id = phon->models->models[phone].id;
-                class = id >= 0 ? phon->lexicon->classes[id] : 4;
+                    phone = phon->net->tree->cands[value - 2].phone;
+                id = phon->decoder->words[phone].id;
+                class = id >= 0 ? phon->net->states[id] : 4;
                 if (class > 1)
                     last = value;
                 paths->f8[to][i] = value;
@@ -121,14 +118,14 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
             }
             if (!found)
                 break;
-            paths->f24[to][i] = paths->f24[from][i];
-            paths->f28[to][i] = paths->f28[from][i];
-            paths->f32[to][i] = paths->f32[from][i];
-            paths->f4444[to][i] = paths->f4444[from][i];
+            paths->begins[to][i] = paths->begins[from][i];
+            paths->ends[to][i] = paths->ends[from][i];
+            paths->scores[to][i] = paths->scores[from][i];
+            paths->links[to][i] = paths->links[from][i];
         }
         paths->lengths[to] = paths->lengths[from];
-        paths->f36[to] = paths->f36[from];
-        paths->f40[to] = paths->f40[from];
+        paths->costs[to] = paths->costs[from];
+        paths->values[to] = paths->values[from];
         if (found) {
             to--;
             made++;

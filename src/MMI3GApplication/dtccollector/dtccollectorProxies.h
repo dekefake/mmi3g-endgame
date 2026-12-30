@@ -2,7 +2,7 @@
 #define DTCCOLLECTORPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
 class CHBErrorData {
 public:
@@ -12,7 +12,7 @@ public:
     int m_0;
 };
 
-class CSGErrorMemoryCtrlProxy : public CHBClient {
+class CSGErrorMemoryCtrlProxy : public CHBProxyBase {
 public:
     CSGErrorMemoryCtrlProxy();
     virtual ~CSGErrorMemoryCtrlProxy();
@@ -21,7 +21,7 @@ public:
     CHBErrorData m_errorData;
 };
 
-class CSGErrorMemoryAppClientProxy : public CHBClient {
+class CSGErrorMemoryAppClientProxy : public CHBProxyBase {
 public:
     CSGErrorMemoryAppClientProxy();
     virtual ~CSGErrorMemoryAppClientProxy();

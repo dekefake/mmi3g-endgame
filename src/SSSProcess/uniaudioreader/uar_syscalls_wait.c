@@ -18,7 +18,7 @@ int uarSysCallWaitCallback(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallWaitCallback(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1204);
-        } else if (gcfstrct->type != 1) {
+        } else if (gcfstrct->type != GCF_CALL) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarSysCallWaitCallback(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1212);
@@ -154,7 +154,7 @@ int uarAbortWaitCallback(void *handle, struct GCFStruct *gcfstrct)
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarAbortWaitCallback(), invalid parameter \"gcfstrct\"",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1374);
-        } else if (gcfstrct->type != 3) {
+        } else if (gcfstrct->type != GCF_ABRT) {
             ret = 1;
             uarError(uar->cdispatcher, 1, "uarAbortWaitCallback(), invalid message type",
                 "sss/SW/uniaudioreader/uar_syscalls.c", 1383);

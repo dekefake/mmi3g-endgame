@@ -1,21 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int GCFStruct_GetString(struct DsrMessage *msg, const char *name, const char **value);
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strlen(const char *s);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
-int DsrF_SetParam(int handle, int no, ...) __asm__("FUN_080aa180");
-int DsrF_GetParam(int handle, int no, ...) __asm__("FUN_080aacb0");
-int DsrF_SetParams(int handle, const char *params) __asm__("FUN_080a99f8");
-int DsrF_LoadParams(int handle) __asm__("FUN_080aaf0c");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
-int SSDSR_GetGrammarMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
+int SSDSR_GetMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
     __asm__("FUN_080e6b40");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-int DSR_LoadBasicData(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080eb9d8");
+int DSR_LoadBasicData(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080eb9d8");
 
 static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
 {
@@ -36,7 +29,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
         return 3;
     }
     if (dsr->f128[4] != 0) {
-        if (SSDSR_GetGrammarMMAPPath(dsr, (void *)dsr->f128[4], name, &path) != 0)
+        if (SSDSR_GetMMAPPath(dsr, (void *)dsr->f128[4], name, &path) != 0)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: Can not get BRD MMAP path.");
     }
     if (path == 0) {
@@ -54,7 +47,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
         return 3;
     }
-    err = DsrF_SetParam(dsr->handle, 0x101, path);
+    err = DsrF_SetStarRecParam(dsr->handle, 0x101, path);
     if (err != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
@@ -115,7 +108,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             }
         }
     }
-    err = DsrF_LoadParams(dsr->handle);
+    err = DsrF_LoadRecogParams(dsr->handle);
     if (err != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
@@ -129,7 +122,7 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
             return 3;
         }
     }
-    if (DsrF_GetParam(dsr->handle, 0x201, &rate) != 0) {
+    if (DsrF_GetStarRecParam(dsr->handle, 0x201, &rate) != 0) {
         if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
             CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
         StarRec_PAL_MutexSignal(dsr->audioLock);
@@ -145,10 +138,10 @@ static inline int SSDsr_LoadBasicData(struct SSDsr *dsr, const char *name)
     return 0;
 }
 
-int DSR_LoadBasicData(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_LoadBasicData(struct SSDsr *handle, struct GCFStruct *msg)
 {
     const char *name = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     struct SSDsr *dsr = handle;
     int err;
 
@@ -160,7 +153,7 @@ int DSR_LoadBasicData(struct SSDsr *handle, struct DsrMessage *msg)
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1)
         CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: SSDsr_SetErrorMsg() failed");
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(dsr->router, "DSR_LoadBasicData: Invalid message type");
         return 1;
     }

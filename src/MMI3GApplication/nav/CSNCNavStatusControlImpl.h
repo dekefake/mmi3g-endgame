@@ -7,12 +7,14 @@
 #include "CHBTrace.h"
 #include "CNavCoreRingSpeicher.h"
 #include "CNavDataBuffer.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
 class CNavLanguageCode {
 public:
     CNavLanguageCode();
+    CNavLanguageCode(unsigned char language, unsigned char region, unsigned short variant);
     virtual ~CNavLanguageCode();
     void get(unsigned char &language, unsigned char &region, unsigned short &variant) const __asm__("FUN_08e3c038");
 
@@ -26,9 +28,16 @@ class CNavLanguageList {
 public:
     CNavLanguageList(int capacity);
     virtual ~CNavLanguageList();
+    int count() const __asm__("FUN_08e3b7b8");
 
 private:
     int m_4[11];
+};
+
+class CNavLanguageListRingSp : public CNavLanguageList {
+public:
+    CNavLanguageListRingSp(const void *data);
+    virtual ~CNavLanguageListRingSp();
 };
 
 class CNavCharacterSetList {
@@ -234,22 +243,6 @@ public:
     virtual void readRingSpeicher();
 };
 
-class CNavStatusTimerListener {
-public:
-    CNavStatusTimerListener();
-    virtual ~CNavStatusTimerListener();
-    virtual void onTimer(const CNavTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CNavStatusTimer : public CHBTimer {
-public:
-    CNavStatusTimer(CNavStatusTimerListener *listener);
-    ~CNavStatusTimer();
-};
-
 class CNavStatusReceiver {
 public:
     CNavStatusReceiver();
@@ -260,11 +253,11 @@ private:
     int m_4[3];
 };
 
-class CNavStatusControlDsm : public CNavStatusReceiver, public CNavStatusTimerListener {
+class CNavStatusControlDsm : public CNavStatusReceiver, public CHBTimerListener {
 public:
     CNavStatusControlDsm(CSNCNavStatusControlImpl *impl);
     virtual ~CNavStatusControlDsm();
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081f3c70");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081f3c70");
     void requestMdbFindDatabaseResource(const CHBMessageAddress &client, const CHBString &pattern) __asm__("FUN_081f3f2c");
 
 private:
@@ -278,7 +271,7 @@ private:
 
     CNavOrderVector m_auftragVector;
     CSNCNavStatusControlImpl *m_impl;
-    CNavStatusTimer m_timer;
+    CHBTimer m_timer;
 };
 
 class CNavStatusControlFromICB : public CNavStatusRingReader {
@@ -344,6 +337,10 @@ public:
     virtual void v34();
     virtual void v35();
     virtual void v36();
+    void reportError(const CHBMessageAddress &client, unsigned request, int code, int detail)
+    {
+        sendError(client, request, code, detail);
+    }
     unsigned char stateOfOperation() const { return m_stateOfOperation; }
 
 private:
@@ -355,7 +352,7 @@ private:
 class CSNCNavStatusControlImpl : public CNavStatusObject,
                                  public CSNCNavStatusControlStub,
                                  public CNavStatusRingReader,
-                                 public CNavStatusTimerListener {
+                                 public CHBTimerListener {
 public:
     CSNCNavStatusControlImpl();
     virtual ~CSNCNavStatusControlImpl();
@@ -371,7 +368,7 @@ public:
     virtual void requestTriggerCommand(const CHBMessageAddress &client, const unsigned short &kind, const unsigned short &priority,
                                        const CHBString &text) __asm__("FUN_081f2e4c");
     virtual void readRingSpeicher() __asm__("FUN_081f2870");
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081f2894");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081f2894");
 
 private:
     void setNotification(int isStopped) __asm__("FUN_081f2980");
@@ -389,7 +386,7 @@ private:
     void readDiskStatus(const SNavCoreMessage *message) __asm__("FUN_081f2108");
     void readTriggerCommand(const SNavCoreMessage *message) __asm__("FUN_081f2574");
 
-    CNavStatusTimer m_timer;
+    CHBTimer m_timer;
     CNavOrderVector m_auftragVector;
     int m_controlChannel;
     int m_outputChannel;

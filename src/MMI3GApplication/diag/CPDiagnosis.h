@@ -151,6 +151,9 @@ public:
     int m_f8;
     CDiagDescriptors *m_descriptors;
     CDiagFunctions m_functions;
+
+private:
+    int m_reserved[4];
 };
 
 #endif

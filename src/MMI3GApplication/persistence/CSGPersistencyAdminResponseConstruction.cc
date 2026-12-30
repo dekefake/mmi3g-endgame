@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN31CSGPersistencyAdminResponseDataC1Ev=0x08084d46 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN27CSGPersistencyAdminResponseC1Ev=0x08526714 */
+/* asmtree-syms: _ZN31CSGPersistencyAdminResponseDataC1Ev=0x08084d46 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN27CSGPersistencyAdminResponseC1Ev=0x08526714 */
 #include "CHBString.h"
-
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CSGPersistencyAdminResponseData {
 public:
@@ -26,7 +20,7 @@ private:
     short m_20;
     CSGPersistencyAdminResponseData m_22;
     int m_24;
-    CMostPayload m_28;
+    CHBMemoryStream m_28;
 };
 
 CSGPersistencyAdminResponse::CSGPersistencyAdminResponse()

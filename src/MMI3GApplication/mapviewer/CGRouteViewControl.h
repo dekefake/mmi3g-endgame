@@ -1,10 +1,7 @@
 #ifndef CGROUTEVIEWCONTROL_H
 #define CGROUTEVIEWCONTROL_H
 
-class CHBMutex {
-public:
-    int m_0[2];
-};
+#include "CHBMutex.h"
 
 int lockMutex(CHBMutex *mutex) __asm__("FUN_0804c770");
 int unlockMutex(CHBMutex *mutex) __asm__("FUN_0804bd28");

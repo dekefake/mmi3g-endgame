@@ -62,6 +62,7 @@ public:
     int getJobResult(ECdmUser user, int *result) __asm__("FUN_08e90ea4");
     void cancelJob(ECdmUser user) __asm__("FUN_08e90ed0");
     int isWorkPossible(const struct SCdmFileHandle *root) __asm__("FUN_08e91008");
+    int get0() const __asm__("FUN_08e93448");
 
     int m_activeUser;
     int m_state;

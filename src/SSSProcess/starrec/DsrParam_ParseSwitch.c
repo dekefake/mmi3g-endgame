@@ -2,8 +2,6 @@
 extern const char rps_off[], rps_on[];
 #include "dsr.h"
 
-struct DsrSwitch DsrParam_ParseSwitch(const char *text) __asm__("FUN_080aa3c4");
-
 struct DsrSwitch DsrParam_ParseSwitch(const char *text)
 {
     struct DsrSwitch ret;

@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CGDTCPTimerEvent=0x0951a870 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CGDTCPTimerEventC1EP18CGDTCPTimerManageri=0x0843f618 _ZN10SDtcpItem6C1Ev=0x0843f744 _ZN10SDtcpItem7C1Ev=0x0843f83e _ZTV19CLogDevTimerManager=0x0951a884 _ZN23CLogDevTimerManagerDataC1Ev=0x0843f818 _ZN24CLogDevTimerManagerData2C1Ev=0x0843f8a4 _ZN19CLogDevTimerManagerC1EP20CLogDevTimerListener=0x0843f8bc */
 
 #pragma interface
 
+#include "CHBTimerListener.h"
+
 class CGDTCPTimerManager;
 class CLogDevTimerListener;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-    int m_4[3];
-};
 
 class CGDTCPTimerEvent : public CHBTimerListener {
 public:

@@ -1,0 +1,38 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdm.h"
+
+int StarRecUniConv_Init(void **conv, const char *charset, int a, int b, int c);
+int StarRecUniConv_UTF8ToX(void *conv, const char *in, void *out, unsigned int *len);
+int StarRecUniConv_Deinit(void **conv);
+
+int GDM_CreateString(struct Gdm *g, struct GdmResValue **out, const char *s)
+{
+    int ret = 0;
+    void *conv = 0;
+    unsigned int len = 0;
+    struct GdmResValue *p;
+
+    if (g == 0 || out == 0 || s == 0) {
+        ret = 7;
+    } else if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
+        ret = 27;
+    } else {
+        if (StarRecUniConv_UTF8ToX(conv, s, 0, &len) != 0) {
+            GDM_AppendError(g, " error StarRecUniConv_UTF8ToX");
+            ret = 27;
+        } else {
+            p = GdmRes_Alloc(g->res, len - 1);
+            *out = p;
+            if (p == 0) {
+                GDM_AppendError(g, " error GDM_CreateString__");
+                ret = 1;
+            } else if (StarRecUniConv_UTF8ToX(conv, s, p, &len) != 0) {
+                GDM_AppendError(g, " error StarRecUniConv_UTF8ToX");
+                ret = 27;
+            }
+        }
+        if (StarRecUniConv_Deinit(&conv) != 0)
+            ret = 27;
+    }
+    return ret;
+}

@@ -1,21 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CSGSoundProxyC1Eii=0x08395af4 _ZTV13CSGSoundProxy=0x094e7908 _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CSGSoundProxyC1EPKcRK10CHBChannel=0x08395af4 _ZTV13CSGSoundProxy=0x094e7908 _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CSoundLevelC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CSGSoundPayload.h"
+#include "CHBProxyBase.h"
 
-const void *soundInterfaceVersion() __asm__("FUN_08395a98");
+const CHBProxyInfo *soundInterfaceVersion() __asm__("FUN_08395a98");
 
-class CHBClient {
+class CSGSoundProxy : public CHBProxyBase {
 public:
-    CHBClient(int owner, int address, int id, const void *version, int *requests, int *responses);
-    virtual ~CHBClient();
-
-private:
-    int m_4[24];
-};
-
-class CSGSoundProxy : public CHBClient {
-public:
-    CSGSoundProxy(int owner, int address);
+    CSGSoundProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGSoundProxy();
 
 private:
@@ -56,7 +48,13 @@ private:
     CSoundLevel m_level3;
 };
 
-CSGSoundProxy::CSGSoundProxy(int owner, int address)
-    : CHBClient(owner, address, 54, soundInterfaceVersion(), m_attributeStates, m_requestStates)
+CSGSoundProxy::CSGSoundProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 54, soundInterfaceVersion(), m_attributeStates, m_requestStates)
 {
+}
+
+CSGSoundProxy *createCSGSoundProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08395c88");
+CSGSoundProxy *createCSGSoundProxy(const char *key, const CHBChannel &channel)
+{
+    return new CSGSoundProxy(key, channel);
 }

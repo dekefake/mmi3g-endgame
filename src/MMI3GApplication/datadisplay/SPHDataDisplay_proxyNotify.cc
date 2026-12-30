@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &v) __asm__("FUN_0806d09c");
-    short major;
-    short minor;
-    short patch;
-};
+#include "CInterfaceVersion.h"
 
 class CDDVisibilities {
 public:
@@ -57,6 +50,7 @@ public:
 
 class CSPHDataDisplayProxy : public CDDProxyBaseP6 {
 public:
+    CSPHDataDisplayProxy();
     void handleMessage(const CDDNotification &m) __asm__("FUN_09172720");
 
     int m_powerState;

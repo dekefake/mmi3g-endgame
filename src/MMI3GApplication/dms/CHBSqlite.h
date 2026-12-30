@@ -20,6 +20,9 @@ void *sqlite3_profile(sqlite3 *database, void (*callback)(void *, const char *, 
 int sqlite3_create_collation(sqlite3 *database, const char *name, int encoding, void *context,
                              int (*compare)(void *, int, const void *, int, const void *)) __asm__("FUN_0804cb44");
 char *sqlite3_vmprintf(const char *format, va_list arguments) __asm__("FUN_080497f8");
+int sqlite3_reset(sqlite3_stmt *statement) __asm__("FUN_0804ab38");
+sqlite3 *sqlite3_db_handle(sqlite3_stmt *statement) __asm__("FUN_08049734");
+int sqlite3_changes(sqlite3 *database) __asm__("FUN_08049b94");
 void sqlite3_free(void *p) __asm__("FUN_0804c674");
 long long sqlite3_last_insert_rowid(sqlite3 *database) __asm__("FUN_0804b2a8");
 int sqlite3_prepare_v2(sqlite3 *database, const char *sql, int length, sqlite3_stmt **statement, const char **tail)

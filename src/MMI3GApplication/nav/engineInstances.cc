@@ -119,3 +119,49 @@ CManeuverListEngine *CManeuverListEngine::getInstance()
 {
     return waitForEngine(s_instance, s_unknownCManeuverListEngine, s_startCManeuverListEngine, s_endCManeuverListEngine);
 }
+
+struct CVicinityEngine;
+
+CVicinityEngine *getWhereAmIEngine() __asm__("FUN_0820da94");
+CVicinityEngine *vicinityEngine() __asm__("FUN_0820db20");
+
+CVicinityEngine *vicinityEngine()
+{
+    return getWhereAmIEngine();
+}
+
+struct CReorderEngine;
+
+CReorderEngine *getReorderTripDefinitionEngine() __asm__("FUN_08219fd8");
+CReorderEngine *reorderEngine() __asm__("FUN_0821a064");
+
+CReorderEngine *reorderEngine()
+{
+    return getReorderTripDefinitionEngine();
+}
+
+struct CRouteListEngine;
+
+CRouteListEngine *getPoiOnRouteEngine() __asm__("FUN_0821b8e8");
+CRouteListEngine *signListEngine() __asm__("FUN_0821b974");
+
+CRouteListEngine *signListEngine()
+{
+    return getPoiOnRouteEngine();
+}
+
+CRouteListEngine *getMapRouteDisplayInfoEngine() __asm__("FUN_0821ca58");
+CRouteListEngine *poiListEngine() __asm__("FUN_0821cae4");
+
+CRouteListEngine *poiListEngine()
+{
+    return getMapRouteDisplayInfoEngine();
+}
+
+CRouteListEngine *getManeuverListEngine() __asm__("FUN_0821ee54");
+CRouteListEngine *tmcListEngine() __asm__("FUN_0821eee0");
+
+CRouteListEngine *tmcListEngine()
+{
+    return getManeuverListEngine();
+}

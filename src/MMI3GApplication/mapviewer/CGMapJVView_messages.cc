@@ -5,15 +5,7 @@
 #include "CGArrayReader.h"
 #include "CGMapLaneRecommendation.h"
 #include "CHBTrace.h"
-
-struct CHBMessage {
-    int m_0[7];
-    const unsigned &id() const
-    {
-        return m_id;
-    }
-    unsigned m_id;
-};
+#include "CHBMessage.h"
 
 struct CGDistanceToManeuver {
     CGDistanceToManeuver(const CGDistanceToManeuver &other);
@@ -25,7 +17,7 @@ struct CGDistanceToManeuver {
     int m_maneuver;
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
     const void *data() const __asm__("FUN_0807d964");
     int size() const
@@ -48,8 +40,8 @@ struct CGNavigationState {
     CGDistanceToManeuver m_distance;
     int m_1bc[9];
     CHBList<CGLaneData> m_lanes;
-    CMostPayload m_maneuverAnnouncement;
-    CMostPayload m_maneuverDescriptions;
+    CHBMemoryStream m_maneuverAnnouncement;
+    CHBMemoryStream m_maneuverDescriptions;
     int m_250[36];
     CHBString m_turnToStreet;
     int m_2e4[1016];
@@ -67,11 +59,11 @@ struct CGNavigationState {
     int m_intersectionDataState;
     int m_143c[172];
     unsigned short m_intersectionId;
-    CMostPayload m_intersectionData;
+    CHBMemoryStream m_intersectionData;
 };
 
 template <> const CGLaneData &CHBList<CGLaneData>::operator[](int i) const;
-void readSigns(CHBList<CGMapJVSign> *signs, const CMostPayload &payload) __asm__("FUN_08d30138");
+void readSigns(CHBList<CGMapJVSign> *signs, const CHBMemoryStream &payload) __asm__("FUN_08d30138");
 
 static inline const CGNavigationState *navigationState(const CSGNavClientBaseBroker *navigation)
 {
@@ -104,7 +96,7 @@ void CGMapJVView::onMessage(CHBMessage *message)
         trace.info(s_maneuverDescriptions);
         if (m_navigation) {
             const int state = navigationState(m_navigation)->m_maneuverDescriptionsState;
-            const CMostPayload &descriptions = navigationState(m_navigation)->m_maneuverDescriptions;
+            const CHBMemoryStream &descriptions = navigationState(m_navigation)->m_maneuverDescriptions;
             if (state == CGNavigationState::Valid) {
                 trace.info(s_stateValid);
                 readSigns(&m_signs, descriptions);
@@ -161,7 +153,7 @@ void CGMapJVView::onMessage(CHBMessage *message)
                 m_timer.stop();
                 trace.info(s_maneuver, maneuver);
                 const int dataState = navigationState(m_navigation)->m_intersectionDataState;
-                const CMostPayload &payload = navigationState(m_navigation)->m_intersectionData;
+                const CHBMemoryStream &payload = navigationState(m_navigation)->m_intersectionData;
                 if (dataState == CGNavigationState::Valid) {
                     CGArrayReader data(payload.data(), payload.size());
                     const CGManeuver *description = m_requests.find(maneuver);
@@ -195,7 +187,7 @@ void CGMapJVView::onMessage(CHBMessage *message)
     case 0xc0000024:
         trace.info(s_maneuverAnnouncement);
         if (m_navigation) {
-            const CMostPayload &announcement = navigationState(m_navigation)->m_maneuverAnnouncement;
+            const CHBMemoryStream &announcement = navigationState(m_navigation)->m_maneuverAnnouncement;
             if (navigationState(m_navigation)->m_maneuverAnnouncementState == CGNavigationState::Valid) {
                 m_requests.load(reinterpret_cast<const CHBByteArray &>(announcement));
                 m_requests.select(m_tiles, TileAmount, 200, 2, 1, 0);

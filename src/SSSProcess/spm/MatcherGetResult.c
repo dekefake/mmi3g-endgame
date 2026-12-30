@@ -2,28 +2,23 @@
 #include "match.h"
 #include "result.h"
 
-struct SPMMsg;
-struct GCFMessage;
-struct StarRecIoFile;
 struct StarRecTEF;
 
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
-int StarRec_IoFileCRCInit(struct StarRecIoFile **file, const char *name, int mode, int flags);
-int StarRec_IoFileClose(struct StarRecIoFile **file);
-int StarRec_IoFormatWriteBOM(struct StarRecIoFile *file, int on);
-int StarRec_IoFormatSetCharSize(struct StarRecIoFile *file, int size);
-int StarRec_IoLinePut(struct StarRecIoFile *file, const void *line, unsigned *written);
-int StarRec_IoLinePutUTF16(struct StarRecIoFile *file, const void *line, unsigned *written);
+int StarRec_IoFileCRCInit(void **file, const char *name, int mode, int flags);
+int StarRec_IoFormatWriteBOM(void *file, int on);
+int StarRec_IoFormatSetCharSize(void *file, int size);
+int StarRec_IoLinePut(void *file, const void *line, unsigned *written);
+int StarRec_IoLinePutUTF16(void *file, const void *line, unsigned *written);
 int StarRecUniConv_Init(void **conv, const char *charset, int a, int b, int c);
 int StarRecUniConv_Deinit(void **conv);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-unsigned StarRec_PAL_strlen(const char *s);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned size);
 int StarRec_PAL_remove(const char *name);
 void StarRec_PAL_qsort(void *base, unsigned count, int size, int (*compare)());
 void *internStarRec_PAL_calloc(unsigned count, unsigned size);
-int StarRecTEF_Open(struct StarRecTEF **tef, struct StarRecIoFile *file, int flags);
-int StarRecTEF_OpenUniversal(struct StarRecTEF **tef, struct StarRecIoFile *file, int a, int b, int c, int d);
+int StarRecTEF_Open(struct StarRecTEF **tef, void *file, int flags);
+int StarRecTEF_OpenUniversal(struct StarRecTEF **tef, void *file, int a, int b, int c, int d);
 int StarRecTEF_Close(struct StarRecTEF *tef);
 int StarRecTEF_SetHeaderInformation(struct StarRecTEF *tef, const char *charset, const char *language,
                                     const char *region, int terminator, unsigned char separator);
@@ -32,40 +27,9 @@ int StarRecTEF_SetHeaderInformation33(struct StarRecTEF *tef, const char *charse
 int StarRecTEF_SetTEFData2(struct StarRecTEF *tef, unsigned line, const char *ortho, const char *pho);
 int StarRecTEF_SetTEF33Data(struct StarRecTEF *tef, unsigned line, const char *id, unsigned northo, const char **ortho,
                             unsigned npho, const char **pho);
-int SPMMatch_ConvertString(struct SPMMatcher *matcher, const char *str, unsigned encoding, const void **out)
-    __asm__("FUN_080795f8");
-int SPMMatch_JoinStrings(const char **strings, unsigned count, char **str, unsigned *size, unsigned *length)
-    __asm__("FUN_080796b4");
-int SPMMatch_TraceSMLSize(struct SPMMatcher *matcher, void *file, const char *name) __asm__("FUN_0807c904");
-int SPMMatch_WriteSML(struct SPMMatcher *matcher, const char *file, const char *name, struct SPMResultItem **items,
-                      int encoding) __asm__("FUN_0807ca00");
-int SPMMatch_AddResults(struct SPMMatcher *matcher, struct SPMResultItem **items, unsigned limit, unsigned column,
-                        unsigned count, struct GCFMessage *resp) __asm__("FUN_0807d378");
-int SPMAddErrorResult(struct GCFMessage *msg, int status) __asm__("FUN_0807d830");
-int SPMCheck_GetF52(struct SPMMatcher *matcher) __asm__("FUN_08078eae");
-int SPMSortStrings(char **strings, unsigned count) __asm__("FUN_0807a7bc");
-int SPMMsgGetIntParam(const char *name, struct SPMMsg *msg, int *value) __asm__("FUN_08081724");
-int SPMMsgGetStringParam(const char *name, struct SPMMsg *msg, char **str) __asm__("FUN_08081384");
-int SPMResult_GetHeader(struct SPMResult *result, unsigned char **list, unsigned char **language,
-                        unsigned char **region, char *separator)
-    __asm__("FUN_08082534");
-int SPMResult_GetList(struct SPMResult *result, char **list) __asm__("FUN_080825bc");
-int SPMResult_FindEntry(struct SPMResult *result, const char *name, unsigned *index, int *value)
-    __asm__("FUN_08081fc4");
-int SPMResult_GetEntry(struct SPMResult *result, unsigned index, char **str, int *value) __asm__("FUN_0808210c");
-int SPMResult_GetF28(struct SPMResult *result, int *value) __asm__("FUN_08082190");
-int SPMResult_GetCount(struct SPMResult *result, unsigned *count) __asm__("FUN_080821f8");
-int SPMResult_Next(struct SPMResult *result, struct SPMResultItem **item) __asm__("FUN_08082220");
-int SPMResult_First(struct SPMResult *result) __asm__("FUN_08082358");
-int SPMResult_GetStrings(struct SPMResult *result, struct SPMResultItem *item, unsigned column, const char ***strings,
-                         unsigned *count) __asm__("FUN_08082768");
-int SPMResultItem_IsMarked(struct SPMResultItem *item, int *marked) __asm__("FUN_08082710");
-int SPMResultItem_GetString(struct SPMResultItem *item, unsigned column, char **str) __asm__("FUN_0808273a");
-int SPMResult_CompareFlags() __asm__("FUN_0808287c");
-int SPMResult_CompareF8() __asm__("FUN_080828b0");
-int SPMResult_CompareStrings() __asm__("FUN_080828e4");
-int SPMResult_Unique(struct SPMResultItem **items, unsigned *count, int mode) __asm__("FUN_08082918");
-int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFMessage *resp) __asm__("FUN_0807d9cc");
+int SPMMatchSetMatchResRespGCFStruct(struct SPMMatcher *matcher, struct SPMResultItem **items, unsigned limit, unsigned column,
+                        unsigned count, struct GCFStruct *resp) __asm__("FUN_0807d378");
+int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFStruct *resp) __asm__("FUN_0807d9cc");
 
 static inline int sortByF8(struct SPMResultItem **items, unsigned const count)
 {
@@ -109,7 +73,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
     int i = 0;
     unsigned n = 0;
     char *str = 0;
-    struct StarRecIoFile *io = 0;
+    void *io = 0;
     unsigned written = 0;
     const void *line = 0;
     unsigned count = 0;
@@ -122,7 +86,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
         if (StarRec_IoFileCRCInit(&io, file, 4, 0) != 0) {
             ret = 6;
         } else if (encoding == 0) {
-            if (SPMResult_GetList(matcher->result, &list) != 1) {
+            if (SPMResBuffGetEncoding(matcher->result, &list) != 1) {
                 ret = 6;
             } else if (StarRec_PAL_strcmp(list, "ISO_8859-1") == 0) {
                 encoding = 1;
@@ -190,7 +154,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
             }
         }
         if (ret == 1) {
-            if (SPMResult_GetCount(matcher->result, &count) != 1) {
+            if (SPMResBuffGetCount(matcher->result, &count) != 1) {
                 ret = 6;
             } else {
                 strings = internStarRec_PAL_malloc(count * sizeof(*strings));
@@ -213,7 +177,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
                             n++;
                         }
                     }
-                    if (matcher->f32[2] == 1 && ret == 1) {
+                    if (matcher->sortResult == 1 && ret == 1) {
                         if (SPMSortStrings(strings, n) != 1)
                             ret = 6;
                     }
@@ -223,7 +187,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
             while (i < n && ret == 1 && strings != 0) {
                 str = strings[i];
                 if (StarRec_PAL_strcmp(str, "") != 0) {
-                    if (SPMMatch_ConvertString(matcher, str, encoding, &line) != 1)
+                    if (SPMMatchConvertString(matcher, str, encoding, &line) != 1)
                         ret = 6;
                     else if (encoding == 2) {
                         if (StarRec_IoLinePutUTF16(io, line, &written) != 0)
@@ -240,7 +204,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
         ret = 6;
     }
     if (ret == 1)
-        ret = SPMMatch_TraceSMLSize(matcher, io, name);
+        ret = SPMMatchTraceSMLSize(matcher, io, name);
     if (io != 0) {
         if (StarRec_IoFileClose(&io) != 0)
             ret = 6;
@@ -261,7 +225,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
     int written = 0;
     const void *line = 0;
     unsigned count = 0;
-    struct StarRecIoFile *io = 0;
+    void *io = 0;
     char **strings = 0;
     char *list = 0;
     int stop = 0;
@@ -278,7 +242,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
         if (StarRec_IoFileCRCInit(&io, file, 4, 0) != 0) {
             ret = 6;
         } else if (encoding == 0) {
-            if (SPMResult_GetList(matcher->result, &list) != 1) {
+            if (SPMResBuffGetEncoding(matcher->result, &list) != 1) {
                 ret = 6;
             } else if (StarRec_PAL_strcmp(list, "ISO_8859-1") == 0) {
                 encoding = 1;
@@ -346,7 +310,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
             }
         }
         if (ret == 1) {
-            if (SPMResult_GetEntry(matcher->result, column, &str, &marked) != 1)
+            if (SPMResBuffGetEntry(matcher->result, column, &str, &marked) != 1)
                 ret = 6;
             else if (StarRec_PAL_strcmp(str, "Pho") == 0)
                 joined = 1;
@@ -354,7 +318,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
                 joined = 1;
         }
         if (ret == 1) {
-            if (SPMResult_GetCount(matcher->result, &count) != 1) {
+            if (SPMResBuffGetCount(matcher->result, &count) != 1) {
                 ret = 6;
             } else {
                 strings = internStarRec_PAL_calloc(count, sizeof(*strings));
@@ -375,9 +339,9 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
                         item = items[i];
                         size = 0;
                         if (joined == 1) {
-                            if (SPMResult_GetStrings(matcher->result, item, column, &parts, &nparts) != 1) {
+                            if (SPMResBuffGetStrings(matcher->result, item, column, &parts, &nparts) != 1) {
                                 ret = 6;
-                            } else if (SPMMatch_JoinStrings(parts, nparts, &strings[n], &size, &length) != 1) {
+                            } else if (SPMMatchJoinStrings(parts, nparts, &strings[n], &size, &length) != 1) {
                                 ret = 6;
                             } else {
                                 i++;
@@ -399,7 +363,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
                             }
                         }
                     }
-                    if (matcher->f32[2] == 1 && ret == 1) {
+                    if (matcher->sortResult == 1 && ret == 1) {
                         if (SPMSortStrings(strings, n) != 1)
                             ret = 6;
                     }
@@ -409,7 +373,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
             while (i < n && ret == 1 && strings != 0) {
                 str = strings[i];
                 if (StarRec_PAL_strcmp(str, "") != 0) {
-                    if (SPMMatch_ConvertString(matcher, str, encoding, &line) != 1)
+                    if (SPMMatchConvertString(matcher, str, encoding, &line) != 1)
                         ret = 6;
                     else if (encoding == 2) {
                         if (StarRec_IoLinePutUTF16(io, line, &written) != 0)
@@ -426,7 +390,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
         ret = 6;
     }
     if (ret == 1)
-        ret = SPMMatch_TraceSMLSize(matcher, io, name);
+        ret = SPMMatchTraceSMLSize(matcher, io, name);
     if (io != 0) {
         if (StarRec_IoFileClose(&io) != 0)
             ret = 6;
@@ -457,7 +421,7 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
     const char *charset = 0;
     unsigned char *list = 0;
     unsigned char *language = 0;
-    struct StarRecIoFile *io = 0;
+    void *io = 0;
     unsigned char *region = 0;
     char separator = ';';
     struct StarRecTEF *tef = 0;
@@ -476,11 +440,12 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
         ret = 6;
     else if (StarRecTEF_Open(&tef, io, 0) != 0)
         ret = 6;
-    else if (SPMResult_GetHeader(matcher->result, &list, &language, &region, &separator) != 1)
+    else if (SPMResBuffGetHeader(matcher->result, (char **)&list, (char **)&language, (char **)&region,
+                                 &separator) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, "Ortho", &ortho, &type) != 1)
+    else if (SPMResBuffFindEntry(matcher->result, "Ortho", &ortho, &type) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, "Pho", &pho, &type) != 1)
+    else if (SPMResBuffFindEntry(matcher->result, "Pho", &pho, &type) != 1)
         noPho = 1;
     if (ret == 1) {
         switch (encoding) {
@@ -511,7 +476,7 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
         }
     }
     if (ret == 1) {
-        if (SPMResult_GetCount(matcher->result, &count) != 1) {
+        if (SPMResBuffGetCount(matcher->result, &count) != 1) {
             ret = 6;
         } else {
             i = 0;
@@ -548,7 +513,7 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
     if (tef != 0 && StarRecTEF_Close(tef) != 0)
         ret = 6;
     if (ret == 1)
-        ret = SPMMatch_TraceSMLSize(matcher, io, name);
+        ret = SPMMatchTraceSMLSize(matcher, io, name);
     if (io != 0) {
         if (StarRec_IoFileClose(&io) != 0)
             ret = 6;
@@ -562,7 +527,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
                                 struct SPMResultItem **items, unsigned encoding)
 {
     unsigned i = 0;
-    struct StarRecIoFile *io = 0;
+    void *io = 0;
     unsigned count = 0;
     const char **parts = 0;
     int pseudo = 0;
@@ -594,14 +559,15 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
         ret = 6;
     else if (StarRecTEF_OpenUniversal(&tef, io, 0, 0, 0, 0) != 0)
         ret = 6;
-    else if (SPMResult_GetHeader(matcher->result, &list, &language, &region, &separator) != 1)
+    else if (SPMResBuffGetHeader(matcher->result, (char **)&list, (char **)&language, (char **)&region,
+                                 &separator) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, "DBID", &dbid, &type) != 1)
+    else if (SPMResBuffFindEntry(matcher->result, "DBID", &dbid, &type) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, "Pho", &pho, &type) != 1)
+    else if (SPMResBuffFindEntry(matcher->result, "Pho", &pho, &type) != 1)
         noPho = 1;
     if (ret == 1) {
-        if (SPMResult_FindEntry(matcher->result, "Pseudo", &pseudo, &type) != 1)
+        if (SPMResBuffFindEntry(matcher->result, "Pseudo", &pseudo, &type) != 1)
             noPseudo = 1;
         switch (encoding) {
         case 3:
@@ -631,7 +597,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
         }
     }
     if (ret == 1) {
-        if (SPMResult_GetCount(matcher->result, &count) != 1) {
+        if (SPMResBuffGetCount(matcher->result, &count) != 1) {
             ret = 6;
         } else {
             i = 0;
@@ -647,7 +613,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
                 item = items[i];
                 if (SPMResultItem_GetString(item, dbid, &id) != 1)
                     ret = 6;
-                else if (SPMResult_GetStrings(matcher->result, item, 0, &parts, &nparts) != 1)
+                else if (SPMResBuffGetStrings(matcher->result, item, 0, &parts, &nparts) != 1)
                     ret = 6;
                 if (ret == 1) {
                     if (noPho == 1 && noPseudo == 1) {
@@ -679,7 +645,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
     if (tef != 0 && StarRecTEF_Close(tef) != 0)
         ret = 6;
     if (ret == 1)
-        ret = SPMMatch_TraceSMLSize(matcher, io, name);
+        ret = SPMMatchTraceSMLSize(matcher, io, name);
     if (io != 0) {
         if (StarRec_IoFileClose(&io) != 0)
             ret = 6;
@@ -709,7 +675,7 @@ static inline int storeTefResults(struct SPMMatcher *matcher, const char *file, 
     return storeMultiTef(matcher, file, name, items, encoding);
 }
 
-int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFMessage *resp)
+int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFStruct *resp)
 {
     int ok = 1;
     char *file = 0;
@@ -732,7 +698,7 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
 
     if (matcher == 0 || msg == 0 || resp == 0) {
         ok = 0;
-    } else if (SPMResult_GetF28(matcher->result, &ready) != 1) {
+    } else if (SPMResBuffGetF28(matcher->result, &ready) != 1) {
         err = 6;
         ok = 0;
     } else if (ready == 0) {
@@ -756,10 +722,10 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
     } else if (SPMMsgGetIntParam("result_list_type", msg, &listType) != 1) {
         err = 6;
         ok = 0;
-    } else if (SPMResult_GetCount(matcher->result, &count) != 1) {
+    } else if (SPMResBuffGetCount(matcher->result, &count) != 1) {
         ok = 0;
         err = 6;
-    } else if (SPMResult_First(matcher->result) != 1) {
+    } else if (SPMResBuffFirst(matcher->result) != 1) {
         ok = 0;
         err = 6;
     } else {
@@ -770,7 +736,7 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         } else {
             i = 0;
             while (i < count && ok == 1) {
-                ok = SPMResult_Next(matcher->result, &item);
+                ok = SPMResBuffNext(matcher->result, &item);
                 if (ok == 1) {
                     items[i] = item;
                     i++;
@@ -792,7 +758,7 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
                 }
                 if (ok == 1) {
                     n = count;
-                    if (SPMResult_Unique(items, &n, matcher->f112[0]) != 1) {
+                    if (SPMResBuffRemoveDuplicates(items, &n, matcher->f112[0]) != 1) {
                         ok = 0;
                         err = 6;
                     } else {
@@ -814,10 +780,10 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         }
     }
     if (ok == 1 && matcher != 0 && StarRec_PAL_strcmp("", name) != 0) {
-        encoding = SPMCheck_GetF52(matcher);
+        encoding = SPMMatchGetEncoding(matcher);
         switch (listType) {
         case 1:
-            if (SPMResult_FindEntry(matcher->result, columnName, &column, &type) != 1) {
+            if (SPMResBuffFindEntry(matcher->result, columnName, &column, &type) != 1) {
                 err = 6;
                 CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): invalid result column");
                 ok = 0;
@@ -837,7 +803,7 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
             }
             break;
         case 2:
-            err = SPMMatch_WriteSML(matcher, file, name, items, encoding);
+            err = SPMMatchWriteSML(matcher, file, name, items, encoding);
             if (err != 1) {
                 CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): StoreSMLResults() failed");
                 ok = 0;
@@ -851,14 +817,14 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
     }
     if (ok == 1 && matcher != 0) {
         if (limit != 0) {
-            if (SPMResult_FindEntry(matcher->result, columnName, &column, &type) != 1) {
+            if (SPMResBuffFindEntry(matcher->result, columnName, &column, &type) != 1) {
                 err = 6;
                 CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): invalid result column");
                 ok = 0;
             }
         }
         if (ok == 1) {
-            if (SPMMatch_AddResults(matcher, items, limit, column, count, resp) != 1) {
+            if (SPMMatchSetMatchResRespGCFStruct(matcher, items, limit, column, count, resp) != 1) {
                 err = 6;
                 CDispatcher_SendError2Router(matcher->cdispatcher,
                     "MatcherGetResult(): SPMMatchSetMatchResRespGCFStruct() failed.");
@@ -867,7 +833,7 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         }
     }
     if (ok != 1 && matcher != 0) {
-        if (SPMAddErrorResult(resp, err) != 1) {
+        if (SPMAddEmptyResult(resp, err) != 1) {
             CDispatcher_SendError2Router(matcher->cdispatcher,
                 "MatcherGetResult(): SPMMatchSetMatchResRespGCFStruct(error) failed.");
             ok = 0;

@@ -216,7 +216,7 @@ int sRecorder_SegProcess(struct sRecorder *rec, unsigned int type, void *msg, un
 static inline int sRecorder_ConfigGetRecording(struct sRecorder *rec)
 {
     int ret = 0;
-    char **prefix = 0;
+    struct DynString *prefix = 0;
 
     if (dynstring_init(&prefix) != 0) {
         CDC_ThrowMsg(rec->cdispatcher, "sRecorder_ConfigGetRecording(): dynstring_init() failed.",
@@ -237,20 +237,20 @@ static inline int sRecorder_ConfigGetRecording(struct sRecorder *rec)
             }
         }
         if (ret == 0) {
-            if (ConfigMgr_GetValueIntegerElemDef(rec->configMgr, *prefix, "InputCtrl", 0, 0, 1, 1,
+            if (ConfigMgr_GetValueIntegerElemDef(rec->configMgr, prefix->text, "InputCtrl", 0, 0, 1, 1,
                                                  &rec->inputCtrl) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher,
                     "sRecorder_ConfigGetRecording(): ConfigMgr_GetValueIntegerElemDef() failed.",
                     "sss/SW/memorecorder/recorder.c", 1563, 1, 1);
                 ret = 7;
-            } else if (ConfigMgr_GetValueIntegerElemDef(rec->configMgr, *prefix, "RecChNum", 0, 1, 16, 1,
+            } else if (ConfigMgr_GetValueIntegerElemDef(rec->configMgr, prefix->text, "RecChNum", 0, 1, 16, 1,
                                                         &rec->channel) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher,
                     "sRecorder_ConfigGetRecording(): ConfigMgr_GetValueIntegerElemDef() failed.",
                     "sss/SW/memorecorder/recorder.c", 1579, 1, 1);
                 ret = 7;
             } else {
-                ret = sRecorder_ConfigGetStrValue(rec, rec->configMgr, *prefix, "InputChName", &rec->inputChName);
+                ret = sRecorder_ConfigGetStrValue(rec, rec->configMgr, prefix->text, "InputChName", &rec->inputChName);
                 if (ret != 0 && ret != 3) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_ConfigGetRecording(): sRecorder_ConfigGetStrValue() failed.",
@@ -289,7 +289,7 @@ int sRecorder_RecordingPrepare(struct sRecorder *rec)
                 "sss/SW/memorecorder/recorder.c", 9716, 1, 1);
         } else {
             if (rec->inputChName != 0) {
-                if (AmxSvcComp_SetMatrixNodeByName(rec->matrix, rec->inputChName, "Recorder", 0) != 0) {
+                if (AmxSvcComp_SetMatrixNode(rec->matrix, rec->inputChName, "Recorder", 0) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_RecordingPrepare(): AmxSvcComp_SetMatrixNodeByName() failed.",
                         "sss/SW/memorecorder/recorder.c", 9731, 1, 1);
@@ -353,7 +353,7 @@ int sRecorder_RecordingAbort(struct sRecorder *rec)
                 }
             }
             if (ret == 0 && rec->inputChName != 0 && rec->matrixNodeSet == 1) {
-                if (AmxSvcComp_SetMatrixNodeByName(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
+                if (AmxSvcComp_SetMatrixNode(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_RecordingAbort(): AmxSvcComp_SetMatrixNodeByName() failed.",
                         "sss/SW/memorecorder/recorder.c", 9282, 1, 1);

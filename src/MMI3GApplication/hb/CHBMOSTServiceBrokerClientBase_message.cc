@@ -1,13 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBMOSTServiceBrokerClientBase.h"
-
-class CHBMessage {
-public:
-    int m_0[6];
-    int m_type;
-    int m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 extern const char sourceFile[] __asm__("s_093d6ec0");
 

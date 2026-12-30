@@ -137,7 +137,9 @@ public:
     CSdarsQualityFunction *qualityFunction() __asm__("FUN_081facca");
     CSdarsDataChannels *dataChannels() __asm__("FUN_081facde");
 
-    int m_84[1855];
+    int m_84[3];
+    CSdarsConfigFunction m_configFunction;
+    int m_pad516[1746];
     CSdarsChannelTable m_channels;
 };
 

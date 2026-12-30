@@ -31,17 +31,17 @@ void Iphone_UrcClip(struct Iphone *h, char **line, int *status) __asm__("FUN_081
 void Iphone_UrcClip(struct Iphone *h, char **line, int *status)
 {
     struct IphoneClip *clip = 0;
-    int z;
-    __asm__ ("" : : "m" (clip));
-    z = 0;
+    int rc = 0;
+
     if (h->charset == 4)
-        FUN_081a2578(h->clip, line, status, CSet_UCS2hex_To_UTF8, &clip, z, z);
+        FUN_081a2578(h->clip, line, status, CSet_UCS2hex_To_UTF8, &clip, rc, rc);
     else if (h->charset == 11)
-        FUN_081a2578(h->clip, line, status, 0, &clip, z, z);
+        FUN_081a2578(h->clip, line, status, 0, &clip, rc, rc);
     else
-        FUN_081a2578(h->clip, line, status, gsm0_To_utf8, &clip, z, z);
+        FUN_081a2578(h->clip, line, status, gsm0_To_utf8, &clip, rc, rc);
     if (clip != 0) {
-        if (GPhoneInd_GetValue(h->ind, 0) <= 0)
+        rc = GPhoneInd_GetValue(h->ind, 0);
+        if (rc <= 0)
             GPhoneSrv_SetLine(h->srv, 1, clip->number, clip->type, clip->name);
         GPhoneInd_AtStart(h->ind);
         Timer_Start(h->timer, 10000);

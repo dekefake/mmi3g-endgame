@@ -38,6 +38,7 @@ public:
     CPoiRouteList *previous() __asm__("FUN_0821bfd0");
     void reset(const SRouteRequest *request) __asm__("FUN_0821c0c8");
     void updateSegment(CRouteIterator *iterator, CRouteSegmentList *list) __asm__("FUN_0821c19c");
+    void swap() __asm__("FUN_0821c294");
     void send(CRouteListener *listener, const STripInfo *trip, const CHRIWay *way, const CRouteSegmentList *list)
         __asm__("FUN_0821c2c8");
     void sendPrevious(CRouteListener *listener, const STripInfo *trip, const CHRIWay *way) __asm__("FUN_0821c338");

@@ -1,13 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-void *internStarRec_PAL_realloc(void *p, int size);
 void internStarRec_PAL_free(void *p);
 void *StarRec_PAL_memmove(void *dst, const void *src, int size);
-int StarRecTree_Finish(struct StarRecTree *tree) __asm__("FUN_081014a0");
-int StarRecTree_Reopen(struct StarRecTree *tree) __asm__("FUN_08101650");
 int StarRecTree_MergeNodes(struct StarRecTree *tree, int node, int child, int *freed) __asm__("FUN_08101940");
-int StarRecTree_Remove(struct StarRecTree *tree, int rule) __asm__("FUN_08101af4");
 
 int StarRecTree_Remove(struct StarRecTree *tree, int rule)
 {

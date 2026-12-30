@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBContactMsgnwEj=0x0807e738 _ZN13CHBContactMsgC1ERKiij=0x087249e8 */
+/* asmtree-syms: _ZN13CHBContactMsgnwEj=0x0807e738 _ZN13CHBContactMsgC1ERK10CHBProcessij=0x087249e8 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct CHBContactMsg {
-    CHBContactMsg(const int &address, int kind, unsigned id);
+    CHBContactMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[53];
@@ -73,6 +65,6 @@ void CHBContactStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new CHBContactMsg(m_16.at(client).m_8, kind, id));
+        send(client, new CHBContactMsg(m_16.at(client).m_process, kind, id));
     }
 }

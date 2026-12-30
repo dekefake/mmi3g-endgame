@@ -1,23 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "codecs.h"
 
-struct QueueStatus {
-    int count;
-    int f4[2];
-};
-
 int StarRec_PAL_SemaTryWait(void *sema);
-int MsgQueue_GetStatus(void *queue, struct QueueStatus *status);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 void *memset(void *p, int c, unsigned int size);
-int EncoderWav_FireCallback(struct EncoderWav *codec, void **msg, int event) __asm__("FUN_080a0044");
 
 int EncoderWav_Close(struct EncoderWav *codec)
 {
     int ret = 0;
     int event = 0;
     int last = 2;
-    struct QueueStatus status;
+    struct MsgQueueStatus status;
     void *msg = 0;
     int i;
 

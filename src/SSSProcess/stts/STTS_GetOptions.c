@@ -5,8 +5,6 @@ void *memset(void *p, int c, unsigned int size);
 int SttsOption_Match(const char *name, const char **pos) __asm__("FUN_080ddaa4");
 int STTS_GetSampleRate(struct Stts *stts, int *value) __asm__("FUN_080dde58");
 int STTS_GetSampleSize(struct Stts *stts, int *value) __asm__("FUN_080dde72");
-int STTS_FindVoiceName(struct SttsEngine *engine, const char **pos, char *voice, int size) __asm__("FUN_080dde8c");
-int STTS_ListLanguages(struct SttsEngine *engine, char *langs, int size) __asm__("FUN_080ddf08");
 
 int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, int size)
 {
@@ -78,7 +76,7 @@ int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, in
             } else if (SttsOption_Match(name = "SampleRate", &pos) == 0) {
                 ret = STTS_GetSampleRate(stts, &rate);
                 if (ret == 0)
-                    StarRec_PAL_sprintf(option, "%s=%i", name, stts->f0[4]);
+                    StarRec_PAL_sprintf(option, "%s=%i", name, stts->sampleRate);
             } else if (SttsOption_Match(name = "BytesPerSample", &pos) == 0) {
                 ret = STTS_GetSampleSize(stts, &bytes);
                 if (ret == 0)

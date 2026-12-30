@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-struct CHBMessage {
-    int m_0[6];
-    int m_id;
-    int m_code;
-    int m_32;
-};
+#include "CHBMessage.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char sourceFile[] __asm__("s_09952550");
@@ -296,9 +291,9 @@ void CSGTelephonyClientBase::onMessage(CHBMessage *msg)
         hbAssertFailed(649, sourceFile);
         return;
     }
-    int id = msg->m_id;
-    unsigned code = msg->m_code;
-    int status = msg->m_32;
+    int id = msg->m_type;
+    unsigned code = msg->m_id;
+    int status = msg->m_sequence;
     m_24 = status;
     CSGTelephonyState value;
     switch (id) {

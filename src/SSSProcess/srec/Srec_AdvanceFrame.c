@@ -1,20 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void Decoder_ResetHyps(struct SrecModels *models) __asm__("FUN_0810df00");
-struct SrecState *Srec_137(struct SrecPhon *phon, struct SrecState *next, int path, int score, unsigned char *f32,
-                           int *f40) __asm__("FUN_080c3cb8");
-struct SrecState *Srec_138(struct SrecPhon *phon, struct SrecState *next, int frame) __asm__("FUN_080c3fa8");
-void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes,
-                       int node) __asm__("FUN_080c3188");
-void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes,
-                     int node) __asm__("FUN_080c1a8c");
-void Scores_Accumulate(int *to, int *from, int frame) __asm__("FUN_0810d5ac");
-void Srec_ScoreStates(struct SrecPhon *phon, int f48, int count, struct SrecState *states,
-                      struct SrecFrames *frames) __asm__("FUN_080c6f88");
-void Srec_AdvanceFrame(struct SrecPhon *phon, int frame) __asm__("FUN_080c6880");
-
-void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
+void Srec_AdvanceFrame(struct SrecPhon *phon, struct VoiceBest *best)
 {
     int j;
     int i;
@@ -24,13 +11,13 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
     struct SrecState *states = phon->states;
     struct SrecState *next = phon->next;
     struct SrecFrames *frames = &phon->frames;
-    struct SrecLexicon *lexicon = phon->lexicon;
-    int nnodes = lexicon->tree->nnodes;
-    struct SrecTreeNode *nodes = lexicon->tree->nodes;
-    struct SrecNode *list = lexicon->net->nodes;
-    struct SrecModels *models = phon->models;
+    struct StarRecNet *net = phon->net;
+    int nnodes = net->search->count;
+    struct SearchNode *nodes = net->search->nodes;
+    struct StarRecCand *list = net->tree->cands;
+    struct Decoder *decoder = phon->decoder;
     int nstates = frames->nstates;
-    int best;
+    int lowest;
     struct SrecHistory *history = &phon->history;
     int beam = frames->beam;
     int limit = frames->limit;
@@ -39,16 +26,16 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
         return;
     phon->history.f56 = 0;
     phon->history.beams[frames->frame] = beam;
-    Decoder_ResetHyps(models);
+    Decoder_ResetCache(decoder);
     count = 0;
     state = states;
-    best = state->score;
-    if (best > limit)
-        best = 0x10000;
+    lowest = state->score;
+    if (lowest > limit)
+        lowest = 0x10000;
     else
-        best += beam;
+        lowest += beam;
     phon->index[state->node] = 0;
-    next = Srec_137(phon, next, state->path, best, phon->history.f32, phon->history.f40);
+    next = Srec_EnterArcs(phon, next, state->path, lowest, phon->history.f32, phon->history.f40);
     state++;
     for (i = 0; i < nstates - 1; i++, state++) {
         int base;
@@ -56,10 +43,10 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
         int to;
         int score;
         struct SrecState *target;
-        struct SrecTreeNode *node;
+        struct SearchNode *node;
         struct SrecState **index = phon->nextIndex;
         int from = state->node;
-        struct SrecArc *arc;
+        struct SearchArc *arc;
         int narcs;
 
         phon->index[from] = 0;
@@ -71,7 +58,7 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
         phone = node->phone;
         if (phone > 0) {
             phone--;
-            if (lexicon->classes[models->models[list[phone].phone].id] == 10)
+            if (net->states[decoder->words[list[phone].phone].id] == 10)
                 Srec_EnterSilence(phon, base, state->path, list, phone);
             else
                 Srec_EnterPhone(phon, base, state->path, list, phone);
@@ -106,7 +93,7 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
                 target->path = state->path;
             }
         }
-        arc = &lexicon->tree->arcs[j = node->arcs];
+        arc = &net->search->arcs[j = node->arcs];
         narcs = node[1].arcs - j;
         for (j = 0; j < narcs; j++, arc++) {
             to = arc->to;
@@ -126,13 +113,13 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
     }
     if (*history->f0 <= 0xffff) {
         frames->count = frames->frame;
-        next = Srec_138(phon, next, frames->frame);
+        next = Srec_ExitFrame(phon, next, frames->frame);
     }
     count = next - phon->next;
     next = phon->next;
     phon->history.bests[frames->frame] = phon->next->score;
-    f48 = phon->features->f48;
-    Scores_Accumulate(phon->f28, &phon->features->f44, input);
+    f48 = phon->features->table.count;
+    Scores_Accumulate(phon->f28, &phon->features->table, best);
     Srec_ScoreStates(phon, f48, count, next, frames);
     phon->history.gains[frames->frame] = phon->next->score - phon->history.bests[frames->frame];
     frames->nstates = count;

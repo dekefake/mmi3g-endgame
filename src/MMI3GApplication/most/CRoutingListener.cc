@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV16CRoutingListener=0x095da01c _ZN20CRoutingListenerBaseD2Ev=0x080753b4 _ZN22CRoutingListenerBase20D2Ev=0x08c55ed0 _ZN23CRoutingListenerBase128D2Ev=0x08182f1c _ZN16CRoutingListenerD0Ev=0x08739bbc */
+/* asmtree-syms: _ZTV16CRoutingListener=0x095da01c _ZN9CHBObjectD2Ev=0x080753b4 _ZN22CRoutingListenerBase20D2Ev=0x08c55ed0 _ZN23CRoutingListenerBase128D2Ev=0x08182f1c _ZN16CRoutingListenerD0Ev=0x08739bbc */
+
+#include "CHBObject.h"
 
 class CRoutingListenerRoot128;
 
@@ -14,12 +16,6 @@ public:
 
 private:
     int m_4[4];
-};
-
-class CRoutingListenerBase : public CRoutingListenerRoot0 {
-public:
-    CRoutingListenerBase();
-    virtual ~CRoutingListenerBase();
 };
 
 class CRoutingListenerRoot20 {
@@ -57,7 +53,7 @@ public:
     ~CRoutingListenerBase128();
 };
 
-class CRoutingListener : public CRoutingListenerBase, public CRoutingListenerBase20, public CRoutingListenerBase128 {
+class CRoutingListener : public CHBObject, public CRoutingListenerBase20, public CRoutingListenerBase128 {
 public:
     CRoutingListener();
     virtual void c_0();

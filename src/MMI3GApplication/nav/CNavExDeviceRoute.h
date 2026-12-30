@@ -29,6 +29,8 @@ public:
     void responseRI_GetRouteSections(const CMostHandle &handle, int routeHandle, int state, const CNavWritable &sections) __asm__("FUN_08e23558");
     void responseRI_RouteSectionChanged(const CMostHandle &handle, int routeHandle, const CNavSegmentId &section, int change) __asm__("FUN_08e2369c");
     void responseRP_DeviationSegmentsGet(const CMostHandle &handle, int routeHandle, int start, const CNavDeviationSegments &segments) __asm__("FUN_08e23778");
+    void responseRoute_NewTrip(const CMostHandle &handle, const CNavWritable &trip) __asm__("FUN_08e233d8");
+    void responseGDT_Visibility(const CMostHandle &handle, const CNavSegmentId &segment) __asm__("FUN_08e23858");
 
 private:
     void registerClients() __asm__("FUN_08e23904");

@@ -807,7 +807,7 @@ public:
     virtual ~CGMapJVRenderer();
     virtual void slot18();
     virtual void drawImage(const CGImage *image, int x, int y) __asm__("FUN_080bd6f4");
-    virtual void processEvent(CHBTimerEvent *event) __asm__("FUN_080bdde8");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_080bdde8");
     virtual void setWindowId(const CGMapWindowId &window) __asm__("FUN_080be25c");
     virtual void slot22();
     virtual void responseUpdate(int client, const CGMapSurface &surface) __asm__("FUN_080be198");

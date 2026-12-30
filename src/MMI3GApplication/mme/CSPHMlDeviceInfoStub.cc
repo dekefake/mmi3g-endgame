@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CSPHMlDeviceInfoStubMessagenwEj=0x0807e738 _ZN27CSPHMlDeviceInfoStubMessageC1ERKiij=0x085f8cc0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMlStubMessageHeader {
     int m_0[11];
@@ -15,8 +15,9 @@ struct CSPHMlDeviceInfoStubMessage : public CMlStubMessageHeader {
     int m_56[51];
 };
 
-class CSPHMlDeviceInfoStub : public CHBStub {
+class CSPHMlDeviceInfoStub : public CHBStubBase {
 public:
+    CSPHMlDeviceInfoStub();
     void sendError(unsigned id, const int &error) __asm__("FUN_085f80f8");
 
 private:

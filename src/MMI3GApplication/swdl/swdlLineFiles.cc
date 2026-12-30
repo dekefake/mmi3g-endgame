@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListD1Ev=0x0804d4b0 _ZN13CSwdlChecksumC1Ei=0x086c4c4c _ZN13CSwdlChecksumD1Ev=0x086c4c74 _ZN15CSwdlFileOutZipC1Ev=0x086e6200 _ZN15CSwdlFileOutZipD1Ev=0x086e6554 */
+/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN13CSwdlChecksumC1Ei=0x086c4c4c _ZN13CSwdlChecksumD1Ev=0x086c4c74 _ZN15CSwdlFileOutZipC1Ev=0x086e6200 _ZN15CSwdlFileOutZipD1Ev=0x086e6554 */
 #include "CASWDLString.h"
 #include "libcImports.h"
+#include "CHBStringList.h"
 
 extern const char s_versionsFile[] __asm__("s_095c9e0c");
 extern const char s_versionsChecksum[] __asm__("s_095ca110");
@@ -15,16 +16,6 @@ extern const char s_devicesFormat[] __asm__("s_095cc3a8");
 extern "C" int sscanf(const char *text, const char *format, ...) __asm__("FUN_0804b4d8");
 CASWDLString operator+(const CASWDLString &a, const CASWDLString &b) __asm__("FUN_08609c98");
 int startsWith(const CASWDLString &text, const CASWDLString &start, int from) __asm__("FUN_086e35b0");
-
-class CStringList {
-public:
-    CStringList();
-    ~CStringList();
-    void clear() __asm__("FUN_0806e1c4");
-    void append(const CHBString &item) __asm__("FUN_08064d54");
-    CStringList &operator=(const CStringList &list) __asm__("FUN_080b1208");
-    int m_0[4];
-};
 
 class CSwdlChecksum {
 public:
@@ -46,13 +37,13 @@ public:
     int m_0[50];
 };
 
-int readVersionLines(const CASWDLString &name, CStringList &lines) __asm__("FUN_086d2cd8");
+int readVersionLines(const CASWDLString &name, CHBStringList &lines) __asm__("FUN_086d2cd8");
 
 struct CSwdlDeviceInfo {
-    int readLines(const CASWDLString &name, CStringList &lines) __asm__("FUN_086d9fb8");
+    int readLines(const CASWDLString &name, CHBStringList &lines) __asm__("FUN_086d9fb8");
 };
 
-int readVersionLines(const CASWDLString &name, CStringList &lines)
+int readVersionLines(const CASWDLString &name, CHBStringList &lines)
 {
     lines.clear();
     CSwdlFileOutZip file;
@@ -62,7 +53,7 @@ int readVersionLines(const CASWDLString &name, CStringList &lines)
             return 0;
         }
         CSwdlChecksum checksum(1);
-        CStringList content;
+        CHBStringList content;
         CASWDLString line;
         int isRead;
         int isFound = 0;
@@ -94,7 +85,7 @@ int readVersionLines(const CASWDLString &name, CStringList &lines)
     return 1;
 }
 
-int CSwdlDeviceInfo::readLines(const CASWDLString &name, CStringList &lines)
+int CSwdlDeviceInfo::readLines(const CASWDLString &name, CHBStringList &lines)
 {
     lines.clear();
     CSwdlFileOutZip file;
@@ -104,7 +95,7 @@ int CSwdlDeviceInfo::readLines(const CASWDLString &name, CStringList &lines)
             return 0;
         }
         CSwdlChecksum checksum(1);
-        CStringList content;
+        CHBStringList content;
         CASWDLString line;
         int isRead;
         int isFound = 0;

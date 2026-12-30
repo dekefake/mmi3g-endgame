@@ -126,7 +126,7 @@ public:
     virtual ~CTMCTunerDevController();
     virtual void onUpdate(const SNCUpdateEvent &event) __asm__("FUN_081b496c");
     virtual void onRingData(const CSDTPRingEvent &event) __asm__("FUN_081b3ebc");
-    virtual void onTimer(const CHBTimerEvent &event) __asm__("FUN_081b4fc0");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081b4fc0");
     virtual void checkRing() __asm__("FUN_081b4dc4");
 
 private:

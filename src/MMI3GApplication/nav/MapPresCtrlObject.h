@@ -3,6 +3,7 @@
 
 #pragma interface
 #include "CHBString.h"
+#include "CHBTimerListener.h"
 
 class CMapPresenterInfoService {
 public:
@@ -158,16 +159,6 @@ protected:
     int m_4[3];
 };
 
-class CMapPresenterTimerListener {
-public:
-    CMapPresenterTimerListener();
-    ~CMapPresenterTimerListener();
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-
-protected:
-    int m_4[3];
-};
-
 class CMapPresenterLocationsListener {
 public:
     CMapPresenterLocationsListener();
@@ -218,7 +209,7 @@ public:
 
 class CHBPeriodicTimer {
 public:
-    CHBPeriodicTimer(CMapPresenterTimerListener *listener);
+    CHBPeriodicTimer(CHBTimerListener *listener);
     ~CHBPeriodicTimer();
 
 private:
@@ -239,7 +230,7 @@ class MapPresCtrlObject : public CMapPresenterBase,
         public CMapPresenterAppClient,
         public CMapPresenterInfoListener,
         public CMapPresenterMapListener,
-        public CMapPresenterTimerListener,
+        public CHBTimerListener,
         public CMapPresenterLocationsListener {
 public:
     MapPresCtrlObject();

@@ -1,0 +1,7 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "gdmres.h"
+
+struct GdmResValue *GdmRes_AllocArray(struct GdmRes *res, unsigned int n, int refs)
+{
+    return GdmRes_NewList(res, n, refs == 0);
+}

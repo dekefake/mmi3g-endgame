@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV27CSPHDABTunerEngineeringStub=0x099d5448 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN10Attribute4C1Ev=0x09076d58 _ZN11Attribute36C1Ev=0x09076e44 _ZN11Attribute48C1Ev=0x09076e84 _ZN11Attribute56C1Ev=0x0916cdb4 _ZN31CSPHDABTunerEngineeringStubDataC1Ev=0x09077208 _ZN32CSPHDABTunerEngineeringStubData2C1Ev=0x0916d024 _ZN32CSPHDABTunerEngineeringStubData3C1Ev=0x0916d044 _ZN32CSPHDABTunerEngineeringStubData4C1Ev=0x0916d064 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN27CSPHDABTunerEngineeringStubC2Ev=0x0916d084 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class Attribute36 {
 public:
@@ -38,14 +40,6 @@ public:
     int m_0;
 };
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
-
 class CSPHDABTunerEngineeringStubData {
 public:
     CSPHDABTunerEngineeringStubData();
@@ -80,6 +74,7 @@ public:
     virtual ~CSPHDABTunerEngineeringStub();
 
 private:
+    int m_108;
     Attribute4 m_112;
     int m_116[2];
     Attribute4 m_124;

@@ -2,7 +2,6 @@
 #include "prompter.h"
 
 int prompterDeInitPromptInst(struct PromptInst **pinst) __asm__("FUN_08056500");
-int StarRec_DecoderMgr_DeInit(void **mgr) __asm__("FUN_0809ea68");
 
 int prompterDeInit(struct PromptComp **pcomp) __asm__("FUN_08056c64");
 
@@ -91,17 +90,17 @@ int prompterDeInit(struct PromptComp **pcomp)
                     }
                 }
             }
-            if (comp->f4 != 0) {
-                if (StarRec_DecoderMgr_DeInit(&comp->f4) != 0) {
+            if (comp->decoderMgr != 0) {
+                if (StarRec_DecoderMgr_DeInit(&comp->decoderMgr) != 0) {
                     ret = 1;
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "prompterDeInit: StarRec_DecoderMgr_DeInit() failed.");
                 }
-                comp->f4 = 0;
+                comp->decoderMgr = 0;
             }
-            if (comp->f8 != 0) {
-                internStarRec_PAL_free((void *)comp->f8);
-                comp->f8 = 0;
+            if (comp->ttsDecoder != 0) {
+                internStarRec_PAL_free((void *)comp->ttsDecoder);
+                comp->ttsDecoder = 0;
             }
             if (comp->instances != 0) {
                 if (StarRec_LL_deInit(&comp->instances) != 0) {

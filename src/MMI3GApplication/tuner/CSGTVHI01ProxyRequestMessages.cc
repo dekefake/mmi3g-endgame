@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMostPayloadaSERKS_=0x0807d6b4 _ZN14CSGTVHI01Proxy10newRequestEi=0x08478014 _ZN14CSGTVHI01Proxy8request0Ei=0x08478068 _ZN14CSGTVHI01Proxy8request2Ei=0x084780dc _ZN14CSGTVHI01Proxy8request3Ev=0x08478114 _ZN14CSGTVHI01Proxy9request17Ev=0x0847813c _ZN14CSGTVHI01Proxy8request5ERK12CMostPayload=0x084781a4 _ZN14CSGTVHI01Proxy9request15Ei=0x0847833c */
+/* asmtree-syms: _ZN14CSGTVHI01Proxy10newRequestEi=0x08478014 _ZN14CSGTVHI01Proxy8request0Ei=0x08478068 _ZN14CSGTVHI01Proxy8request2Ei=0x084780dc _ZN14CSGTVHI01Proxy8request3Ev=0x08478114 _ZN14CSGTVHI01Proxy9request17Ev=0x0847813c _ZN14CSGTVHI01Proxy8request5ERK15CHBMemoryStream=0x084781a4 _ZN14CSGTVHI01Proxy9request15Ei=0x0847833c */
 #include "CHBRequestProxy.h"
-
-class CMostPayload {
-public:
-    CMostPayload &operator=(const CMostPayload &other);
-
-private:
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 struct SSGTVHI01Params0 {
     int m_0;
@@ -33,9 +26,9 @@ struct SSGTVHI01Request2 : public CHBRequestMessage {
 
 struct SSGTVHI01Params5 {
     int m_0[6];
-    CMostPayload m_24;
+    CHBMemoryStream m_24;
 
-    void set24(const CMostPayload &value) { m_24 = value; }
+    void set24(const CHBMemoryStream &value) { m_24 = value; }
 };
 
 struct SSGTVHI01Request5 : public CHBRequestMessage {
@@ -59,7 +52,7 @@ public:
     void request2(int value);
     void request3();
     void request17();
-    void request5(const CMostPayload &value);
+    void request5(const CHBMemoryStream &value);
     void request15(int value);
 
 private:
@@ -90,7 +83,7 @@ void CSGTVHI01Proxy::request17()
     post(newRequest(17));
 }
 
-void CSGTVHI01Proxy::request5(const CMostPayload &value)
+void CSGTVHI01Proxy::request5(const CHBMemoryStream &value)
 {
     SSGTVHI01Request5 *request = static_cast<SSGTVHI01Request5 *>(newRequest(5));
     request->m_data.set24(value);

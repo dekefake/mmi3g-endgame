@@ -1,18 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
-struct GCFFv {
-    struct GCFFv *next;
-    char *name;
-    int f8[2];
-    int type;
-    void *value;
-};
-
-int GCFStruct_GetFVIdentifier(void *fv, const char *name, const char **value);
-int GCFStruct_GetNextFV4Name(void *fv, const char *name, struct GCFFv **out);
-
-static inline int SaopDbgInfo_ParseMode(void *values, int *module)
+static inline int SaopDbgInfo_ParseMode(struct GCFFV *values, int *module)
 {
     int ret = 0;
     const char *value = 0;
@@ -40,7 +29,7 @@ static inline int SaopDbgInfo_ParseMode(void *values, int *module)
     return ret;
 }
 
-static inline int SaopDbgInfo_ParseData(void *values, int *on)
+static inline int SaopDbgInfo_ParseData(struct GCFFV *values, int *on)
 {
     int ret = 0;
     const char *value = 0;
@@ -63,17 +52,17 @@ static inline int SaopDbgInfo_ParseData(void *values, int *on)
     return ret;
 }
 
-static inline int SaopDbgInfo_CountOptions(struct GCFFv *list, int *ints, int *others)
+static inline int SaopDbgInfo_CountOptions(struct GCFFV *list, int *ints, int *others)
 {
     int ret = 0;
-    struct GCFFv *fv;
+    struct GCFFV *fv;
 
     if (list == 0)
         ret = 1;
     else {
         *ints = ret == 1;
         *others = ret == 1;
-        for (fv = list->value; fv != 0; fv = fv->next) {
+        for (fv = list->value.list; fv != 0; fv = fv->next) {
             if (fv->type == 3)
                 *ints += 1;
             else
@@ -83,15 +72,15 @@ static inline int SaopDbgInfo_CountOptions(struct GCFFv *list, int *ints, int *o
     return ret;
 }
 
-int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, void *values)
+int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, struct GCFFV *values)
 {
     int ret = 0;
     int module = 0;
     int data = 0;
-    struct GCFFv *list = 0;
+    struct GCFFV *list = 0;
     int ints = 0;
     int others = 0;
-    struct GCFFv *fv;
+    struct GCFFV *fv;
     unsigned int i;
     int k;
     int channel;
@@ -115,12 +104,12 @@ int SaopDbgInfo_SetValues(struct SaopDbgInfo *dbg, void *values)
             dbg->dataOn[module] = data;
             for (i = 0; i < dbg->channels; i++)
                 dbg->channelOn[module][i] = 0;
-            fv = list->value;
+            fv = list->value.list;
             for (k = 0; k < ints; k++) {
                 while (fv != 0 && fv->type != 3)
                     fv = fv->next;
                 if (fv != 0) {
-                    channel = (int)fv->value;
+                    channel = fv->value.number;
                     if (channel < 1)
                         ret = 7;
                     else if (dbg->channels < channel)

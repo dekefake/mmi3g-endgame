@@ -5,45 +5,60 @@ static __inline__ int hgMin(int a, int b)
     return a;
 }
 
+typedef union HGWide {
+    long long q;
+    struct {
+        unsigned lo;
+        int hi;
+    } w;
+} HGWide;
+
+static __inline__ int hgPositive(int x)
+{
+    return x & ~(x >> 31);
+}
+
+static __inline__ int hgExponent(unsigned x)
+{
+    return (x + x) >> 24;
+}
+
+static __inline__ unsigned hgMantissa(unsigned x)
+{
+    return (0x7fffff & x) | 0x800000;
+}
+
+static __inline__ HGWide hgWideMul(int a, int b)
+{
+    HGWide p;
+
+    __asm__("dmuls.l %2,%3\n\tsts macl,%1\n\tsts mach,%0" : "=r" (p.w.hi), "=r" (p.w.lo) : "r" (a), "r" (b));
+    return p;
+}
+
+static __inline__ int hgWideShift(int k, unsigned low, int high)
+{
+    int m = (k > 31) - 1;
+    unsigned r = (low & ~m) | (high & m);
+
+    low = (low >> 1) & m;
+    r <<= k;
+    r |= low >> (31 ^ k);
+    return r;
+}
+
 int hgTrigReduce(int x)
 {
-    register unsigned t __asm__("r1") = (unsigned)x + x;
-    register int e __asm__("r3") = t;
-    int m;
-    register int l __asm__("r5");
-    register int r __asm__("r6");
-    register long long q __asm__("r8");
-    unsigned u;
-    register int v __asm__("r2");
-    int n, w;
+    int e, m, l, r;
+    HGWide q;
 
-    e = (unsigned)e >> 24;
-    u = 0x7fffff & x;
-    u |= 0x800000;
-    m = u << 6;
+    e = hgExponent(x);
+    m = hgMantissa(x) << 6;
     if (x < 0)
         m = -m;
     e -= 125;
-    v = e & ~(e >> 31);
-    v = hgMin(v, 63);
-    l = v;
-    t = -e;
-    t &= ~((int)t >> 31);
-    r = t;
-    r += 2;
-    r = hgMin(r, 31);
-    t = 0x517cc191;
-    __asm__("dmuls.l %2,%3\n\tsts macl,%0\n\tsts mach,%S1" : "=r" (t), "=r" (q) : "r" (m), "r" (t));
-    e = (l > 31) - 1;
-    n = ~e;
-    w = t & n;
-    w |= e & (unsigned)(q >> 32);
-    t = (t >> 1) & e;
-    w <<= l;
-    n = 31 ^ l;
-    n = -n;
-    t >>= -n;
-    w |= t;
-    t = -r;
-    return w >> -(int)t;
+    l = hgMin(hgPositive(e), 63);
+    r = hgMin(hgPositive(-e) + 2, 31);
+    q = hgWideMul(m, 0x517cc191);
+    return hgWideShift(l, q.w.lo, q.w.hi) >> r;
 }

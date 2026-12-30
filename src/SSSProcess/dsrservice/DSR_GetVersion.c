@@ -1,14 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-rerun-cse-after-loop */
 #include "dsrservice.h"
 
-int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
-int DsrF_Initialize(void) __asm__("FUN_080ac104");
-int DsrF_Abort(int handle) __asm__("FUN_080afa84");
-const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
+int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, struct GCFStruct *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
-int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ee0cc");
+int DSR_GetVersion(struct SSDsr *handle, struct GCFStruct *msg) __asm__("FUN_080ee0cc");
 
 static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char **info)
 {
@@ -61,7 +57,7 @@ static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char
                 internStarRec_PAL_free(value);
                 value = 0;
             }
-            if (DsrF_Abort(dsr->handle) != 0) {
+            if (DsrF_Finish(dsr->handle) != 0) {
                 if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
                     CDispatcher_SendError2Router(dsr->router,
                         "DSR_GetVersion: SSDsr_GetVersion(), SSDsr_SetErrorMsg() failed");
@@ -81,10 +77,10 @@ static inline int SSDsr_GetVersion(struct SSDsr *dsr, const char **version, char
     return ret;
 }
 
-int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
+int DSR_GetVersion(struct SSDsr *handle, struct GCFStruct *msg)
 {
     struct SSDsr *dsr = 0;
-    void *response = 0;
+    struct GCFStruct *response = 0;
     char *info = 0;
     const char *version = 0;
     int ret = 0;
@@ -101,14 +97,14 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
         } else if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: SSDsr_SetErrorMsg() failed");
             ret = 1;
-        } else if (msg->type != 1) {
+        } else if (msg->type != GCF_CALL) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Can not create response header");
             ret = 1;
         } else if (SSDsr_GetVersion(dsr, &version, &info) != 0) {
-            if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
+            if (SSDsr_SetVersionStrListsInRespGCFStruct(dsr, response, version, info) != 0) {
                 CDispatcher_SendError2Router(dsr->router,
                     "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;
@@ -118,7 +114,7 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
                 ret = 1;
             }
         } else {
-            if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
+            if (SSDsr_SetVersionStrListsInRespGCFStruct(dsr, response, version, info) != 0) {
                 CDispatcher_SendError2Router(dsr->router,
                     "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;

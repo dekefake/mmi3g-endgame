@@ -14,14 +14,14 @@
 #include "../object/CHBMprcEvent.h"
 #include "../object/CHBNetBlockDeviceInfoRequest.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBString.h"
+#include "CHBStubBase.h"
 #include "../object/CHBUnacknowledgedMessage.h"
 #include "../object/CHBUnansweredMessage.h"
 #include "../object/CMapTypeZoomList.h"
 #include "../object/CMapView.h"
 #include "../object/CMapViewerFlags.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CNavCharacterSets.h"
 #include "../object/CNavDataBuffer.h"
 #include "../object/CNavDateTime.h"
@@ -140,11 +140,11 @@ public:
     int m_428[2];
     CGNavDistance m_navDistance;
     CGNavAppAttributeM m_navAppAttributeM;
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
     CGMapManeuverInfo m_mapManeuverInfo1;
     CGMapManeuverInfo m_mapManeuverInfo2;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload3;
     int m_672[10];
     CNavSignpost m_navSignpost;
     int m_740;
@@ -383,7 +383,7 @@ public:
     CSNCNavMapStub();
     virtual ~CSNCNavMapStub();
 
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
     CSNCNavMapAttribute2 m_sncNavMapAttribute2;
 };
 

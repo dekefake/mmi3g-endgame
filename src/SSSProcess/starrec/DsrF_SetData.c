@@ -1,25 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-struct SrecLevels {
-    int f0;
-    int low;
-    int high;
-};
-
-struct SrecSignal {
-    int f0[4];
-    struct SrecLevels *levels;
-};
-
-struct Srec {
-    int f0[47];
-    struct SrecSignal *signal;
-};
-
-int Srec_SetFrame(void *srec, void *data, int count) __asm__("FUN_080b7414");
-int DsrF_SetData(int handle, int kind, void *data, short count) __asm__("FUN_080ad950");
-
 int DsrF_SetData(int handle, int kind, void *data, short count)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
@@ -37,9 +18,9 @@ int DsrF_SetData(int handle, int kind, void *data, short count)
                     ret = 21;
                 }
             } else if (kind == 4) {
-                ((struct Srec *)dsr->srec)->signal->levels->low = *(int *)data;
+                dsr->srec->signal->peak->f4 = *(int *)data;
             } else if (kind == 5) {
-                ((struct Srec *)dsr->srec)->signal->levels->high = *(int *)data;
+                dsr->srec->signal->peak->f8 = *(int *)data;
             }
         }
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);

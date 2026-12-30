@@ -67,7 +67,7 @@ int CGMapViewerApp::showPosition(CHBMemoryStream &stream)
 {
     if (m_mapCtrl && m_position) {
         CGMapPosition target(0.0, 0.0);
-        if (stream.count() == 0)
+        if (stream.size() == 0)
             target = m_position->position();
         else
             stream >> target;

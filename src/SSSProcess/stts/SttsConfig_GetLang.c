@@ -11,7 +11,7 @@ int SttsConfig_GetLang(struct SttsConfig *config, char *lang)
     if (config == 0 || lang == 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->text, "Lang", &value, &size);
         if (err != 0) {
             if (err == 9)
                 StarRec_PAL_memset(lang, 0, 7);

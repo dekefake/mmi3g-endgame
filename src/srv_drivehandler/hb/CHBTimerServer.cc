@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZN15CHBServerThreadC2Ev=0x080455b4 _ZTV14CHBTimerServer=0x08075fa0 _ZN12CHBSemaphoreC1ERiiii=0x08056560 _ZN8CHBMutexC1Ev=0x080583ac _ZN14CHBTimerServerC1EP14CHBTimerStatusiiiii=0x08048278 _Znwj=0x080550a0 */
+/* asmtree-syms: _ZN15CHBServerThreadC2Ev=0x080455b4 _ZTV14CHBTimerServer=0x08075fa0 _ZN12CHBSemaphoreC1ERiiii=0x08056560 _ZN8CHBMutexC1Ev=0x080583ac _ZN14CHBTimerServerC1EP14CHBTimerStatusiiiii=0x08048278 _Znwj=0x080550a0 _ZN14CHBTimerServerD1Ev=0x08048320 _ZN14CHBTimerServerD0Ev=0x08048380 _ZN15CHBServerThreadD2Ev=0x080455cc _ZN12CHBSemaphoreD1Ev=0x080565cc _ZN8CHBMutexD1Ev=0x080583c4 _ZdlPv=0x08054dcc */
 #pragma interface
 
 class CHBServerThread {
@@ -10,6 +10,7 @@ public:
 class CHBSemaphore {
 public:
     CHBSemaphore(int &owner, int count, int a, int b);
+    ~CHBSemaphore();
     void signal() __asm__("FUN_08056638");
 
 private:
@@ -19,6 +20,7 @@ private:
 class CHBMutex {
 public:
     CHBMutex();
+    ~CHBMutex();
     void lock() __asm__("FUN_080470d0");
     void unlock() __asm__("FUN_08047128");
 
@@ -76,4 +78,12 @@ void CHBTimerServer::request(int requester)
         m_status->m_requester = requester;
     m_statusLock.unlock();
     m_wakeUp.signal();
+}
+
+CHBTimerServer::~CHBTimerServer()
+{
+    m_process = 0;
+    m_period = 0;
+    m_status = 0;
+    delete m_entries;
 }

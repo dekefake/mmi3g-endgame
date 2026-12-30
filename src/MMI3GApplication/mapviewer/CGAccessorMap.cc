@@ -28,6 +28,11 @@ extern const CHBTraceInfo traceUpdate __asm__("d_09d8ae3c");
 extern const CHBTraceInfo traceRequestContainer __asm__("d_09d8ae48");
 
 template <> CGAccessorRequest &CHBList<CGAccessorRequest>::operator[](int index);
+
+CGAccessorRequest::CGAccessorRequest(unsigned long long index, int state)
+    : m_index(index), m_state(state), m_accessor(0)
+{
+}
 template <> CGLoadedAccessor &CHBList<CGLoadedAccessor>::operator[](int index);
 template <> CHBList<CGLoadedAccessor> &CHBList<CHBList<CGLoadedAccessor> >::operator[](int index);
 template <> void CHBList<CGLoadedAccessor>::insert(int index, int count, const CGLoadedAccessor *values);
@@ -72,26 +77,26 @@ int CGAccessorMap::getAccessorToLoad(unsigned long long &index)
         if (m_requests[i].m_state == ACCESSOR_OPEN) {
             m_requests[i].m_state = ACCESSOR_LOADING;
             index = m_requests[i].m_index;
-            m_semaphore.signal();
+            m_semaphore.post();
             trace.info(msgOpen, (unsigned int)(index >> 32), (unsigned int)index);
             return 1;
         }
     }
     if (m_isIdleTaken) {
         m_isIdleTaken = 0;
-        m_idle.signal();
+        m_idle.post();
     }
     for (i = 0; i < m_requests.count(); i++) {
         if (m_requests[i].m_state == ACCESSOR_PREFETCH) {
             m_requests[i].m_state = ACCESSOR_LOADING;
             index = m_requests[i].m_index;
-            m_semaphore.signal();
+            m_semaphore.post();
             trace.info(msgPrefetch, (unsigned int)(index >> 32), (unsigned int)index);
             return 1;
         }
     }
     m_isLoading = 0;
-    m_semaphore.signal();
+    m_semaphore.post();
     return 0;
 }
 
@@ -111,7 +116,7 @@ void CGAccessorMap::accessorLoadingFailed()
             break;
         }
     }
-    m_semaphore.signal();
+    m_semaphore.post();
 }
 
 void CGAccessorMap::accessorLoaded(CGSoarAccessor *accessor)
@@ -129,7 +134,7 @@ void CGAccessorMap::accessorLoaded(CGSoarAccessor *accessor)
         hbAssertFailed(168, s_CGAccessorMap_cpp);
     m_requests[i].m_state = ACCESSOR_LOADED;
     m_requests[i].m_accessor = accessor;
-    m_semaphore.signal();
+    m_semaphore.post();
 }
 
 unsigned int CGAccessorMap::getNumberOfLoadedContainers()
@@ -243,8 +248,8 @@ int CGAccessorMap::update()
         }
         m_requests.remove(i, i);
     }
-    m_semaphore.signal();
-    m_idle.signal();
+    m_semaphore.post();
+    m_idle.post();
     return isOk;
 }
 
@@ -266,7 +271,7 @@ void CGAccessorMap::requestContainer(const unsigned long long &index)
         m_isIdleTaken = 1;
         hasToWait = 1;
     }
-    m_semaphore.signal();
+    m_semaphore.post();
     if (hasToWait)
         m_idle.wait(-1);
     if (!m_isLoading) {

@@ -139,7 +139,8 @@ def place(a):
                                                                  for n in o["undefined"] if n in want)]) for o in single))
     roots = [name for o in single for name, _, bind, kind, code in sorted(o["known"])
              if bind == 1 and code or bind == 2 and kind != 1]
-    save(a.output + "/externs.txt", lines(roots + ["FUN_" + o["address"] for o in split]))
+    variables = [name for o in split for name, _, bind, kind, _ in sorted(o["known"]) if bind == 1 and kind == 1]
+    save(a.output + "/externs.txt", lines(roots + ["FUN_" + o["address"] for o in split] + variables))
 
 
 def alias(a):

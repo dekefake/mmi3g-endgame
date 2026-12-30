@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char fileName[] __asm__("s_096a2144");
@@ -19,14 +20,6 @@ struct CHBStringData {
     int m_0[4];
     char m_10;
     char m_text[1];
-};
-
-class CHBString {
-public:
-    const char *text() const { return m_data->m_text; }
-
-private:
-    CHBStringData *m_data;
 };
 
 class CHBClient_0871a370;

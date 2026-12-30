@@ -28,7 +28,7 @@ void f08908804(int *p, int a)
     init28B(p + 18);
     int *q = p + 31;
     int *s;
-    register int z __asm__("r1");
+    int z;
     __asm__ volatile("mov #0,%0" : "=r"(z));
     __asm__ volatile("mov %1,%0\n\tadd #64,%0" : "=r"(s) : "r"(p));
     q[1] = z;
@@ -60,7 +60,7 @@ void f0890a908(int *p, int a)
     init28B(p + 18);
     int *q = p + 31;
     int *s;
-    register int z __asm__("r1");
+    int z;
     __asm__ volatile("mov #0,%0" : "=r"(z));
     __asm__ volatile("mov %1,%0\n\tadd #64,%0" : "=r"(s) : "r"(p));
     q[1] = z;
@@ -92,7 +92,7 @@ void f0890652c(int *p, int a)
     init28B(p + 18);
     int *q = p + 31;
     int *s;
-    register int z __asm__("r1");
+    int z;
     __asm__ volatile("mov #0,%0" : "=r"(z));
     __asm__ volatile("mov %1,%0\n\tadd #64,%0" : "=r"(s) : "r"(p));
     q[1] = z;

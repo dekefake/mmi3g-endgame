@@ -207,14 +207,13 @@ int xacGetLaneRecord(unsigned way, SXacLaneRecord *record)
         return -1;
     xacLock(g_laneMutex);
     mark = xacCheckMark();
-    if (mark < 0)
-        goto failed;
-    result = xacReadLaneRecord(way, record);
-    if (mark != xacCheckMark())
-        goto failed;
-    xacUnlock(g_laneMutex, 375);
-    return result;
-failed:
+    if (mark >= 0) {
+        result = xacReadLaneRecord(way, record);
+        if (mark == xacCheckMark()) {
+            xacUnlock(g_laneMutex, 375);
+            return result;
+        }
+    }
     xacUnlock(g_laneMutex, 380);
     return -1;
 }

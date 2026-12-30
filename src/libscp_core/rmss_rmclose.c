@@ -22,8 +22,8 @@ int sRmss_RmClose(void *ctp, void *reserved, RmCloseOcb *arg)
 {
     RmCloseOcb *ocb = arg;
     int ret = 0;
-    register RmCloseAttr *t __asm__("r4");
-    RmCloseAttr *a;
+    RmCloseAttr *t;
+    RmCloseAttr *a = NULL;
     int *m;
 
     if (ocb == NULL) {

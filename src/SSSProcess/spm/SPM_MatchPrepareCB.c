@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "callback.h"
 
-int SPMCheckSCL(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078bb4");
-int SCLList_Contains(void *lists, const char *name) __asm__("FUN_08084210");
 int SPM_MatchPrepareCB(void *data, struct GCFStruct *msg) __asm__("FUN_08072c70");
 
 static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
@@ -21,7 +19,7 @@ static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, str
     } else if (StarRec_PAL_strcmp("", temp) == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: invalid list name");
         ret = 4;
-    } else if (SPMCheckSCL(spm->cdispatcher, temp, &tempPath) == 1 || SCLList_Contains(spm->lists, temp) == 1) {
+    } else if (SPMCheckSCL(spm->cdispatcher, temp, &tempPath) == 1 || SPMSCLBuffContains(spm->lists, temp) == 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: convert_list_temp already exists");
         ret = 4;
     } else if (GCFStruct_GetString(gcf, "convert_list_persistent", &persistent) != 0) {
@@ -35,9 +33,9 @@ static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, str
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: could not open persistent SCL list.");
         else if (dynstring_append(spm->text, "CreateMatchPrepMsg():  could not open persistent SCL list %s .",
             persistentPath) == 0)
-            CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+            CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
         ret = 4;
-    } else if (SPMConvert_InitResponse(&resp, gcf) != 1) {
+    } else if (SPMConvertInitRespGCFStruct(&resp, gcf) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: SPMConvertInitRespGCFStruct() failed");
         ret = 6;
     }
@@ -45,19 +43,19 @@ static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, str
         if ((msg = SPMMsg_Create(10)) == 0) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateMatchPrepMsg: could not create msg for matcher thread");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "convert_list", persistent) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateMatchPrepMsg: SPMMsgAddStringListParam(convert_list)  failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
         } else if (SPMMsgAddStringParam(msg, "convert_list_temp", temp) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateMatchPrepMsg: SPMMsgAddStringListParam(convert_list)  failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             ret = 6;
-        } else if (SPMMsgAddGCFParam(msg, "result_GCFStruct", resp) != 1) {
+        } else if (SPMMsgAddGCFStructParam(msg, "result_GCFStruct", resp) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "CreateMatchPrepMsg: SPMMsgAddGCFStructParam(result_GCFStruct)  failed");
             ret = 6;
@@ -96,16 +94,16 @@ int SPM_MatchPrepareCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: no Matcher instance exists.");
         if ((err = BuildAndSendSimpleResp(spm->cdispatcher, 6, msg)) != 1)
             ret = 1;
-    } else if (msg->type != 1) {
+    } else if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: Invalid GCF message type");
-    } else if (SPMCheck_GetState(matcher) == 2) {
+    } else if (SPMMatchGetState(matcher) == 2) {
         if (BuildAndSendSimpleResp(spm->cdispatcher, 2, msg) != 1)
             ret = 1;
-    } else if (SPMCheck_GetState(matcher) == 0) {
+    } else if (SPMMatchGetState(matcher) == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: Matcher  not configured.");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
-    } else if (SPMMatch_SetAbortFlag(spm->matcher, 0) != 1) {
+    } else if (SPMMatchSetAbortFlag(spm->matcher, 0) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher,
             "SPM_MatchPrepareCB(): ***ERROR*** SPMMatchSetAbortFlag() failed");
         res = BuildAndSendSimpleResp(spm->cdispatcher, 6, msg);
@@ -117,11 +115,11 @@ int SPM_MatchPrepareCB(void *data, struct GCFStruct *msg)
             failed = 1;
             if (BuildAndSendSimpleResp(spm->cdispatcher, status, msg) != 1)
                 ret = 1;
-        } else if ((res = MsgQueue_SendMsg(SPMMatch_GetQueue(matcher), threadMsg, 0)) != 0) {
+        } else if ((res = MsgQueue_SendMsg(SPMMatchGetQueue(matcher), threadMsg, 0)) != 0) {
             failed = 1;
             if ((res = BuildAndSendSimpleResp(spm->cdispatcher, 6, msg)) != 1)
                 ret = 1;
-        } else if ((res = StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher))) != 0) {
+        } else if ((res = StarRec_PAL_SemaWait(SPMMatchGetDoneSema(spm->matcher))) != 0) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchPrepareCB: StarRec_PAL_SemaWait() failed");
             ret = 1;
         }

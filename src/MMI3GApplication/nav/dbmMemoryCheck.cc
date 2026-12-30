@@ -55,7 +55,7 @@ extern const char emptyText2[] __asm__("s_09889010");
 inline int checkBlock(const SMemoryBlock *first, const SMemoryBlock *last, const SMemoryBlock *block)
 {
     int result;
-    if (__builtin_expect(!first || !last, 0)) {
+    if ((!first || !last) != 0) {
         navTrace(navInfo, dbmMmpPreCheckMemblkText, first, last);
         return -1;
     }

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "spm.h"
+#include "callback.h"
 
-int SCLList_Contains(void *lists, const char *name) __asm__("FUN_08084210");
-int SPMCheckSCL(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078bb4");
 void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
 int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg) __asm__("FUN_08073964");
 
@@ -16,7 +14,7 @@ int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg)
 
     if (spm == 0 || msg == 0)
         return 1;
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAvailableCB: Invalid GCF message type");
         status = 6;
         ret = 1;
@@ -28,7 +26,7 @@ int SPM_ConvertListAvailableCB(void *data, struct GCFStruct *msg)
     } else if (StarRec_PAL_strcmp("", name) == 0) {
         status = 6;
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListCB: invalid list name");
-    } else if (SCLList_Contains(spm->lists, name) != 1 && SPMCheckSCL(spm->cdispatcher, name, &path) != 1) {
+    } else if (SPMSCLBuffContains(spm->lists, name) != 1 && SPMCheckSCL(spm->cdispatcher, name, &path) != 1) {
         if (path == 0)
             status = 6;
         else

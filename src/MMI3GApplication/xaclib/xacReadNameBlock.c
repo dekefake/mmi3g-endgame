@@ -125,178 +125,175 @@ SXacNameBlock *xacReadNameBlock(SXacGlobals *state, SXacNameChunk *chunk, unsign
     if (!state)
         return 0;
     allowed = partsOfName(name);
-    if (!allowed)
-        goto failed;
-    if (parts & ~allowed)
-        parts &= allowed;
-    if (parts & 0x30)
-        chunkParts = 9;
-    if (!chunk || (xacHasPart(chunkParts, 3) && lacksEntries(chunk))) {
-        chunk = &read;
-        if (xacReadNameChunk(state, name, chunkParts, &read)) {
+    if (allowed) {
+        if (parts & ~allowed)
+            parts &= allowed;
+        if (parts & 0x30)
+            chunkParts = 9;
+        if ((!chunk || (xacHasPart(chunkParts, 3) && lacksEntries(chunk))) &&
+            (chunk = &read, xacReadNameChunk(state, name, chunkParts, &read))) {
             xacTrace(s_noChunk, name);
-            goto failed;
-        }
-    }
-    index = xacNameIndex(name);
-    if (index < 0 || index >= chunk->m_count) {
-        if (index == chunk->m_count)
-            goto failed;
-        xacTrace(s_badIndex, name);
-        goto failed;
-    }
-    cache = &state->m_names;
-    mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_locked, name);
-        goto failed;
-    }
-    if (mark != state->m_layer) {
-        state->m_layer = mark;
-        xacClearNameCache(cache);
-    }
-    block = xacGetNameBlock(cache, name);
-    if (!block) {
-        xacTrace(s_noBlock, name);
-        goto failed;
-    }
-    parts &= ~block->m_parts;
-    if (parts & 0x1c8)
-        parts |= 1;
-    if (xacHasPart(parts, 0))
-        parts |= 0x40;
-    if (parts) {
-        entry = chunk->m_entries + (index & ~15);
-        data = chunk->m_texts + xacReadLong(chunk->m_blocks + (index >> 4) * 12 + 8);
-        last = (chunk->m_count - 1) & ~15;
-        count = index < last ? 16 : chunk->m_count - last;
-        block->m_count = count;
-        for (i = 0; i < count; i++, entry++) {
-            if (xacHasPart(parts, 1) || xacHasPart(parts, 2)) {
-                if (readKind(entry->m_type, chunk, &block->m_languages[i], &block->m_types[i]))
-                    goto badType;
-                block->m_parts |= 6;
-            }
-            if (xacHasPart(parts, 3))
-                block->m_aliases[i] = XAC_NO_NAME;
-            if (xacHasPart(parts, 5) || xacHasPart(parts, 4)) {
-                int area = xacAreaOf(chunk, (index & ~15) + i);
-                if (lacksPart((unsigned char)entry->m_flags, 5)) {
-                    block->m_ownAreas[i] = XAC_NO_NAME;
-                    block->m_areas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
+        } else {
+            index = xacNameIndex(name);
+            if (index < 0 || index >= chunk->m_count) {
+                if (index != chunk->m_count)
+                    xacTrace(s_badIndex, name);
+            } else {
+                cache = &state->m_names;
+                mark = xacCheckMark();
+                if (mark < 0) {
+                    xacTrace(s_locked, name);
                 } else {
-                    block->m_ownAreas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
-                    area = xacAreaOf(chunk, area);
-                    block->m_areas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
-                }
-            }
-            if (xacHasPart(parts, 8)) {
-                block->m_links[i][0] = chunk->m_layer;
-                block->m_links[i][1] = -1;
-            }
-            if (xacHasPart(parts, 6))
-                block->m_linkData[i] = 0;
-            if (xacHasPart(parts, 0)) {
-                if (i == 0)
-                    data = xacUnpackName(chunk->m_tokens, data, 0, 0, block->m_texts[0], 224);
-                else
-                    data = xacUnpackName(chunk->m_tokens, data, entry->m_flags & 31, block->m_texts[i - 1],
-                                         block->m_texts[i], 224);
-                if (!data)
-                    goto badText;
-                if ((name & 0xc0000000) == 0xc0000000) {
-                    block->m_types[i] = -1;
-                    block->m_languages[i] = 0;
-                    data = xacSkipPoiDetails(chunk, entry, data);
-                    if (!data) {
-                        xacTrace(s_badPoi, name);
+                    if (mark != state->m_layer) {
+                        state->m_layer = mark;
+                        xacClearNameCache(cache);
+                    }
+                    block = xacGetNameBlock(cache, name);
+                    if (!block) {
+                        xacTrace(s_noBlock, name);
                         return 0;
                     }
-                } else {
-                    if ((unsigned char)entry->m_flags >> 6 & 1) {
-                        if ((name & 0xf0000000) != 0x10000000) {
-                            if (xacHasPart(parts, 3)) {
-                                int alias;
-                                if (chunk->m_count > 0x10000) {
-                                    alias = *data++ & 3;
-                                    alias = alias << 8 | *data++;
-                                    alias = alias << 8 | *data++;
-                                } else {
-                                    alias = *data++;
-                                    alias = alias << 8 | *data++;
+                    parts &= ~block->m_parts;
+                    if (parts & 0x1c8)
+                        parts |= 1;
+                    if (xacHasPart(parts, 0))
+                        parts |= 0x40;
+                    if (parts) {
+                        entry = chunk->m_entries + (index & ~15);
+                        data = chunk->m_texts + xacReadLong(chunk->m_blocks + (index >> 4) * 12 + 8);
+                        last = (chunk->m_count - 1) & ~15;
+                        count = index < last ? 16 : chunk->m_count - last;
+                        block->m_count = count;
+                        for (i = 0; i < count; i++, entry++) {
+                            if (xacHasPart(parts, 1) || xacHasPart(parts, 2)) {
+                                if (readKind(entry->m_type, chunk, &block->m_languages[i], &block->m_types[i])) {
+                                    xacTrace(s_badType, name);
+                                    return 0;
                                 }
-                                block->m_aliases[i] = xacNameId(chunk->m_place, chunk->m_layer, alias);
-                            } else {
-                                if (chunk->m_count > 0x10000)
-                                    data += 3;
+                                block->m_parts |= 6;
+                            }
+                            if (xacHasPart(parts, 3))
+                                block->m_aliases[i] = XAC_NO_NAME;
+                            if (xacHasPart(parts, 5) || xacHasPart(parts, 4)) {
+                                int area = xacAreaOf(chunk, (index & ~15) + i);
+                                if (lacksPart((unsigned char)entry->m_flags, 5)) {
+                                    block->m_ownAreas[i] = XAC_NO_NAME;
+                                    block->m_areas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
+                                } else {
+                                    block->m_ownAreas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
+                                    area = xacAreaOf(chunk, area);
+                                    block->m_areas[i] = xacNameId(chunk->m_place, chunk->m_layer, area);
+                                }
+                            }
+                            if (xacHasPart(parts, 8)) {
+                                block->m_links[i][0] = chunk->m_layer;
+                                block->m_links[i][1] = -1;
+                            }
+                            if (xacHasPart(parts, 6))
+                                block->m_linkData[i] = 0;
+                            if (xacHasPart(parts, 0)) {
+                                if (i == 0)
+                                    data = xacUnpackName(chunk->m_tokens, data, 0, 0, block->m_texts[0], 224);
                                 else
-                                    data += 2;
+                                    data = xacUnpackName(chunk->m_tokens, data, entry->m_flags & 31,
+                                                         block->m_texts[i - 1], block->m_texts[i], 224);
+                                if (!data)
+                                    goto badText;
+                                if ((name & 0xc0000000) == 0xc0000000) {
+                                    block->m_types[i] = -1;
+                                    block->m_languages[i] = 0;
+                                    data = xacSkipPoiDetails(chunk, entry, data);
+                                    if (!data) {
+                                        xacTrace(s_badPoi, name);
+                                        return 0;
+                                    }
+                                } else {
+                                    if ((unsigned char)entry->m_flags >> 6 & 1) {
+                                        if ((name & 0xf0000000) != 0x10000000) {
+                                            if (xacHasPart(parts, 3)) {
+                                                int alias;
+                                                if (chunk->m_count > 0x10000) {
+                                                    alias = *data++ & 3;
+                                                    alias = alias << 8 | *data++;
+                                                    alias = alias << 8 | *data++;
+                                                } else {
+                                                    alias = *data++;
+                                                    alias = alias << 8 | *data++;
+                                                }
+                                                block->m_aliases[i] = xacNameId(chunk->m_place, chunk->m_layer, alias);
+                                            } else {
+                                                if (chunk->m_count > 0x10000)
+                                                    data += 3;
+                                                else
+                                                    data += 2;
+                                            }
+                                        }
+                                    } else if (xacHasPart(parts, 3)) {
+                                        block->m_aliases[i] = XAC_NO_NAME;
+                                    }
+                                    if (entry->m_flags < 0) {
+                                        unsigned kind;
+                                        if (xacHasPart(parts, 6))
+                                            block->m_linkData[i] = data;
+                                        kind = chunk->m_place & 0xf0000000;
+                                        if (kind == 0x80000000) {
+                                            unsigned isMore;
+                                            do {
+                                                unsigned size;
+                                                isMore = (signed char)*data < 0;
+                                                size = *data & 127;
+                                                if (size <= 125)
+                                                    data++;
+                                                else if (size == 126)
+                                                    data += 2;
+                                                else if (size == 127)
+                                                    data += 3;
+                                            } while (isMore);
+                                        } else if (kind == 0) {
+                                            if (parts >> 8 & 1) {
+                                                short links = 0;
+                                                unsigned char high;
+                                                do {
+                                                    int link;
+                                                    high = *data++;
+                                                    link = (high & 127) << 8 | *data++;
+                                                    if (links < 16)
+                                                        block->m_links[i][links++] = link;
+                                                } while ((signed char)high < 0);
+                                                if (links < 16)
+                                                    block->m_links[i][links] = -1;
+                                            } else {
+                                                signed char high;
+                                                do {
+                                                    high = *data;
+                                                    data += 2;
+                                                } while (high < 0);
+                                            }
+                                        } else if (kind == 0x10000000) {
+                                            signed char high;
+                                            do {
+                                                high = *data;
+                                                data += 3;
+                                            } while (high < 0);
+                                        }
+                                    }
+                                }
                             }
                         }
-                    } else if (xacHasPart(parts, 3)) {
-                        block->m_aliases[i] = XAC_NO_NAME;
+                        block->m_parts |= parts;
                     }
-                    if (entry->m_flags < 0) {
-                        unsigned kind;
-                        if (xacHasPart(parts, 6))
-                            block->m_linkData[i] = data;
-                        kind = chunk->m_place & 0xf0000000;
-                        if (kind == 0x80000000) {
-                            unsigned isMore;
-                            do {
-                                unsigned size;
-                                isMore = (signed char)*data < 0;
-                                size = *data & 127;
-                                if (size <= 125)
-                                    data++;
-                                else if (size == 126)
-                                    data += 2;
-                                else if (size == 127)
-                                    data += 3;
-                            } while (isMore);
-                        } else if (kind == 0) {
-                            if (parts >> 8 & 1) {
-                                short links = 0;
-                                unsigned char high;
-                                do {
-                                    int link;
-                                    high = *data++;
-                                    link = (high & 127) << 8 | *data++;
-                                    if (links < 16)
-                                        block->m_links[i][links++] = link;
-                                } while ((signed char)high < 0);
-                                if (links < 16)
-                                    block->m_links[i][links] = -1;
-                            } else {
-                                signed char high;
-                                do {
-                                    high = *data;
-                                    data += 2;
-                                } while (high < 0);
-                            }
-                        } else if (kind == 0x10000000) {
-                            signed char high;
-                            do {
-                                high = *data;
-                                data += 3;
-                            } while (high < 0);
-                        }
-                    }
+                    i = name & 15;
+                    if (block->m_count > i)
+                        return block;
+                    xacTrace(s_badNumber, name);
+                    return 0;
+                badText:
+                    xacTrace(s_badText, name);
+                    return 0;
+                    xacTrace(s_badType, name);
                 }
             }
         }
-        block->m_parts |= parts;
     }
-    i = name & 15;
-    if (block->m_count > i)
-        return block;
-    xacTrace(s_badNumber, name);
-    return 0;
-badText:
-    xacTrace(s_badText, name);
-    return 0;
-badType:
-    xacTrace(s_badType, name);
-failed:
     return 0;
 }

@@ -17,7 +17,7 @@ int STTS_SynthToBuffer(const char *text, void *handle, struct Stts *stts, void *
         ret = 1;
     } else {
         const char *conv = text;
-        if (STTS_ConvertText(stts, text, stts->converted) != 0)
+        if (STTSTag_ParseText(stts, text, stts->converted) != 0)
             ret = 1;
         else
             conv = stts->converted->text;

@@ -28,7 +28,7 @@ CFeatureRef CCsetType::unifyType(const CFeatureRef &other)
     CCsetType *set = getCsetType(other.m_node);
     if (!set)
         return CFeatureRef(0);
-    trace.print(textUnifyingSets, getKind().text(), describeSet().text(), other->describe().text());
+    trace.print(textUnifyingSets, getKind().c_str(), describeSet().c_str(), other->describe().c_str());
     CFeatureRef type((CFeatureNode *)(CFufNode *)new CCsetType(CSetRef(this), CSetRef(set)));
     if (isSetEmpty)
         return CFeatureRef(0);

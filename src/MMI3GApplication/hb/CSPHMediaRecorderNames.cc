@@ -1,0 +1,171 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+void enumFail(void *obj, int line) __asm__("FUN_086fb7b4");
+extern char enumLock[] __asm__("d_09cf5e04");
+extern const char p099b0000[] __asm__("s_099b0000");
+extern const char p099affb8[] __asm__("s_099affb8");
+extern const char p099affdc[] __asm__("s_099affdc");
+extern const char p099aff94[] __asm__("s_099aff94");
+extern const char p099b0058[] __asm__("s_099b0058");
+extern const char p099b0034[] __asm__("s_099b0034");
+extern const char p099b0080[] __asm__("s_099b0080");
+extern const char p099b00a4[] __asm__("s_099b00a4");
+extern const char p099aff6c[] __asm__("s_099aff6c");
+extern const char p099b0114[] __asm__("s_099b0114");
+extern const char p099b00ec[] __asm__("s_099b00ec");
+extern const char p099b013c[] __asm__("s_099b013c");
+extern const char p099b0164[] __asm__("s_099b0164");
+extern const char p099b00c4[] __asm__("s_099b00c4");
+extern const char p099b01b0[] __asm__("s_099b01b0");
+extern const char p099b018c[] __asm__("s_099b018c");
+extern const char p099b01d8[] __asm__("s_099b01d8");
+extern const char p099b0200[] __asm__("s_099b0200");
+extern const char p099aff44[] __asm__("s_099aff44");
+extern const char p099b04a8[] __asm__("s_099b04a8");
+extern const char p099b026c[] __asm__("s_099b026c");
+extern const char p099b0298[] __asm__("s_099b0298");
+extern const char p099b0248[] __asm__("s_099b0248");
+extern const char p099b02d8[] __asm__("s_099b02d8");
+extern const char p099b02b4[] __asm__("s_099b02b4");
+extern const char p099b030c[] __asm__("s_099b030c");
+extern const char p099b0338[] __asm__("s_099b0338");
+extern const char p099b0224[] __asm__("s_099b0224");
+extern const char p099b03ac[] __asm__("s_099b03ac");
+extern const char p099b0388[] __asm__("s_099b0388");
+extern const char p099b03d0[] __asm__("s_099b03d0");
+extern const char p099b03f4[] __asm__("s_099b03f4");
+extern const char p099b0360[] __asm__("s_099b0360");
+extern const char p099b043c[] __asm__("s_099b043c");
+extern const char p099b0414[] __asm__("s_099b0414");
+extern const char p099b0464[] __asm__("s_099b0464");
+extern const char p099b0480[] __asm__("s_099b0480");
+extern const char p099b0530[] __asm__("s_099b0530");
+extern const char p099b0510[] __asm__("s_099b0510");
+extern const char p099b0544[] __asm__("s_099b0544");
+extern const char p099b04fc[] __asm__("s_099b04fc");
+extern const char p099b056c[] __asm__("s_099b056c");
+extern const char p099b0558[] __asm__("s_099b0558");
+extern const char p099b057c[] __asm__("s_099b057c");
+extern const char p099b0590[] __asm__("s_099b0590");
+extern const char p099b04e4[] __asm__("s_099b04e4");
+extern const char p099b05d8[] __asm__("s_099b05d8");
+extern const char p099b05c0[] __asm__("s_099b05c0");
+extern const char p099b05f0[] __asm__("s_099b05f0");
+extern const char p099b0608[] __asm__("s_099b0608");
+extern const char p099b05a8[] __asm__("s_099b05a8");
+extern const char p099b0634[] __asm__("s_099b0634");
+extern const char p099b0620[] __asm__("s_099b0620");
+extern const char p099b064c[] __asm__("s_099b064c");
+extern const char p099b0664[] __asm__("s_099b0664");
+extern const char p099b04d0[] __asm__("s_099b04d0");
+extern const char p099b06e8[] __asm__("s_099b06e8");
+extern const char p099b06b8[] __asm__("s_099b06b8");
+extern const char p099b06cc[] __asm__("s_099b06cc");
+extern const char p099b0698[] __asm__("s_099b0698");
+extern const char p099b0738[] __asm__("s_099b0738");
+extern const char p099b070c[] __asm__("s_099b070c");
+extern const char p099b075c[] __asm__("s_099b075c");
+extern const char p099b0778[] __asm__("s_099b0778");
+extern const char p099b0678[] __asm__("s_099b0678");
+extern const char p099b07cc[] __asm__("s_099b07cc");
+extern const char p099b07b0[] __asm__("s_099b07b0");
+extern const char p099b07e8[] __asm__("s_099b07e8");
+extern const char p099b0804[] __asm__("s_099b0804");
+extern const char p099b0798[] __asm__("s_099b0798");
+extern const char p099b0840[] __asm__("s_099b0840");
+extern const char p099b0820[] __asm__("s_099b0820");
+extern const char p099b0860[] __asm__("s_099b0860");
+extern const char p099b087c[] __asm__("s_099b087c");
+extern const char p099b0898[] __asm__("d_099b0898");
+
+class CSPHMediaRecorderNames {
+public:
+    const char *name(int id, bool attribute) __asm__("FUN_090d26fc");
+};
+
+const char *CSPHMediaRecorderNames::name(int id, bool attribute)
+{
+    if (attribute) {
+        switch (id) {
+        case 1: return p099b0000;
+        case 2: return p099affb8;
+        case 3: return p099affdc;
+        case 4: return p099aff94;
+        case 5: return p099b0058;
+        case 6: return p099b0034;
+        case 7: return p099b0080;
+        case 8: return p099b00a4;
+        case 9: return p099aff6c;
+        case 10: return p099b0114;
+        case 11: return p099b00ec;
+        case 12: return p099b013c;
+        case 13: return p099b0164;
+        case 14: return p099b00c4;
+        case 15: return p099b01b0;
+        case 16: return p099b018c;
+        case 17: return p099b01d8;
+        case 18: return p099b0200;
+        case 1000: return p099aff44;
+        case 1001: return p099b04a8;
+        case 1002: return p099b026c;
+        case 1003: return p099b0298;
+        case 1004: return p099b0248;
+        case 1005: return p099b02d8;
+        case 1006: return p099b02b4;
+        case 1007: return p099b030c;
+        case 1008: return p099b0338;
+        case 1009: return p099b0224;
+        case 1010: return p099b03ac;
+        case 1011: return p099b0388;
+        case 1012: return p099b03d0;
+        case 1013: return p099b03f4;
+        case 1014: return p099b0360;
+        case 1015: return p099b043c;
+        case 1016: return p099b0414;
+        case 2000: return p099b0464;
+        case 2001: return p099b0480;
+        }
+    } else {
+        switch (id) {
+        case static_cast<int>(0x80000000u): return p099b0530;
+        case static_cast<int>(0x80000001u): return p099b0510;
+        case static_cast<int>(0xc0000000u): return p099b0544;
+        case static_cast<int>(0xc0000001u): return p099b04fc;
+        case static_cast<int>(0xc0000002u): return p099b056c;
+        case static_cast<int>(0xc0000003u): return p099b0558;
+        case static_cast<int>(0xc0000004u): return p099b057c;
+        case static_cast<int>(0xc0000005u): return p099b0590;
+        case static_cast<int>(0xc0000006u): return p099b04e4;
+        case static_cast<int>(0xc0000007u): return p099b05d8;
+        case static_cast<int>(0xc0000008u): return p099b05c0;
+        case static_cast<int>(0xc0000009u): return p099b05f0;
+        case static_cast<int>(0xc000000au): return p099b0608;
+        case static_cast<int>(0xc000000bu): return p099b05a8;
+        case static_cast<int>(0xc000000cu): return p099b0634;
+        case static_cast<int>(0xc000000du): return p099b0620;
+        case static_cast<int>(0xc000000eu): return p099b064c;
+        case static_cast<int>(0xc000000fu): return p099b0664;
+        case static_cast<int>(0xc0000010u): return p099b04d0;
+        case static_cast<int>(0xc0000011u): return p099b06e8;
+        case 0: return p099b06b8;
+        case 1: return p099b06cc;
+        case 2: return p099b0698;
+        case 3: return p099b0738;
+        case 4: return p099b070c;
+        case 5: return p099b075c;
+        case 6: return p099b0778;
+        case 7: return p099b0678;
+        case 8: return p099b07cc;
+        case 9: return p099b07b0;
+        case 10: return p099b07e8;
+        case 11: return p099b0804;
+        case 12: return p099b0798;
+        case 13: return p099b0840;
+        case 14: return p099b0820;
+        case 15: return p099b0860;
+        case 16: return p099b087c;
+        }
+    }
+    enumFail(enumLock, 8);
+    return p099b0898;
+}

@@ -184,7 +184,7 @@ void CASWDLDigitalRightsThread::updateIllegal()
     event->send();
 }
 
-int CASWDLDigitalRightsThread::run()
+int CASWDLDigitalRightsThread::v4()
 {
     CHBTrace trace(&s_traceRun);
     CSWString name;

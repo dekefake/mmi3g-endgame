@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmdb.h"
 
-int GdmDb_GetId(struct GdmDb *db, const char *name, int *id) __asm__("FUN_08053d00");
-
 int GdmDb_GetId(struct GdmDb *db, const char *name, int *id)
 {
     int i = 0;

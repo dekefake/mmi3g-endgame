@@ -66,7 +66,7 @@ struct SpellmEntry {
     int f16;
 };
 
-int SpellTables_Free(struct SpellmTLM *tlm) __asm__("FUN_080d97a8");
+int Spellm_TwoListMatch_Deinit(struct SpellmTLM *tlm) __asm__("FUN_080d97a8");
 void Tts_Sort(int *keys, int *order, int from, int to) __asm__("FUN_080d987c");
 void Tts_MinPairs(const int *pairs, int count, u16 *values, u16 *old) __asm__("FUN_080d995c");
 void Tts_JoinResults(struct SpellmTLM *tlm, int *count, int numPairs, const int *pairs, const u16 *pairCosts,
@@ -88,12 +88,12 @@ static inline int Spellm_TwoListMatch_Step3(struct SpellmTLM *tlm, struct Spellm
         return 1;
     err = Spellm_GetSpelling(spellm, 0, &text, 0, 0);
     if (err != 0) {
-        if (SpellTables_Free(tlm))
+        if (Spellm_TwoListMatch_Deinit(tlm))
             return 5;
         return err;
     }
     if (tlm->scores2 != (u16 *)spellm->f876 || (unsigned int)spellm->f744 > 1) {
-        if (SpellTables_Free(tlm))
+        if (Spellm_TwoListMatch_Deinit(tlm))
             return 5;
         return 2;
     }
@@ -102,7 +102,7 @@ static inline int Spellm_TwoListMatch_Step3(struct SpellmTLM *tlm, struct Spellm
         tlm->scores2[i] = 30000;
     if ((tlm->order2 = internStarRec_PAL_malloc(spellm->f44 * 4)) == 0
         || (tlm->units2 = internStarRec_PAL_malloc(spellm->f44 * 4)) == 0)
-        return SpellTables_Free(tlm) ? 5 : 4;
+        return Spellm_TwoListMatch_Deinit(tlm) ? 5 : 4;
     for (i = 0; i < spellm->f44; i++) {
         unit = ((struct SpellmEntry *)spellm->f772)[spellm->f764[i]].unit;
         if (unit == 0xffffff)
@@ -152,13 +152,13 @@ static inline int Spellm_TwoListMatch_Join(struct SpellmTLM *tlm, int **pairs)
     if (tlm == 0)
         return 3;
     if (pairs == 0) {
-        if (SpellTables_Free(tlm))
+        if (Spellm_TwoListMatch_Deinit(tlm))
             return 5;
         return 3;
     }
     maxResults = tlm->maxResults;
     if (tlm->owner != 0 && (tlm->owner->f872 != 1 || tlm->owner->crc != tlm->language2)) {
-        if (SpellTables_Free(tlm))
+        if (Spellm_TwoListMatch_Deinit(tlm))
             return 5;
         return 3;
     }
@@ -264,7 +264,7 @@ done:
                     tlm->scores, &limit);
     result = internStarRec_PAL_malloc(maxResults * 8);
     if (result == 0)
-        return SpellTables_Free(tlm) ? 5 : 4;
+        return Spellm_TwoListMatch_Deinit(tlm) ? 5 : 4;
     for (i = 0; i < maxResults; i++) {
         if (i < count) {
             lo = 0;
@@ -299,7 +299,7 @@ done:
         }
     }
     *pairs = result;
-    SpellTables_Free(tlm);
+    Spellm_TwoListMatch_Deinit(tlm);
     return 0;
 }
 

@@ -50,6 +50,8 @@ public:
     char *readField(char *buffer, int size) __asm__("FUN_08e7dd4c");
     char *readQuotedText(char *buffer, int size) __asm__("FUN_08e7dc14");
     bool skipText(const char *text) __asm__("FUN_08e7de38");
+    void setDelimiters(const char *delimiters) __asm__("FUN_08e7d870");
+    int callReadHexadecimal() __asm__("FUN_08e7be08");
 
 private:
     const char *m_text;
@@ -365,4 +367,14 @@ char *CSentenceReader::readQuotedText(char *buffer, int size)
     } while (m_text[m_position]);
     m_isValid = 0;
     return 0;
+}
+
+void CSentenceReader::setDelimiters(const char *delimiters)
+{
+    m_delimiters = delimiters;
+}
+
+int CSentenceReader::callReadHexadecimal()
+{
+    return readHexadecimal();
 }

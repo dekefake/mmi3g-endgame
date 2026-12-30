@@ -51,7 +51,7 @@ int hash_grow(HTab *h, unsigned int n)
                 t.tab = tab;
                 rc = 0;
                 {
-                    register int off __asm__("r10");
+                    int off;
                     i = 0;
                     if ((i < h->n) & (rc == 0)) {
                         off = 0;

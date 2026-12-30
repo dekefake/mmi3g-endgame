@@ -5,6 +5,7 @@
 
 #include "CGMapLayerWindow.h"
 #include "gf.h"
+#include "CHBObject.h"
 
 class CHBMessage;
 class CHBString;
@@ -14,6 +15,7 @@ class CSGMapWindow {
 public:
     CSGMapWindow(int id, int display, unsigned flags, const CSGMapExtent &position, const CSGMapExtent &size);
     void setPriority(int priority) __asm__("FUN_080d2c84");
+    unsigned flags() const __asm__("FUN_080d2d44");
 
 private:
     int m_id;
@@ -50,16 +52,6 @@ public:
 
 private:
     int m_4[26];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    ~CHBObject();
-    virtual void destroy();
-
-private:
-    int m_4[4];
 };
 
 class CGMapLayerWindowMap {

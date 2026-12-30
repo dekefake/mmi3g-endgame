@@ -280,3 +280,16 @@ int writeJobStatistics(const SKdvJobStatistics *statistics)
     s_jobStatistics.m_count = count + 1;
     return 0;
 }
+
+void moveJobs(SKdvJob *jobs, int distance) __asm__("FUN_08ed0040");
+
+void moveJobs(SKdvJob *jobs, int distance)
+{
+}
+
+int clearViaList(int list) __asm__("FUN_08ed086c");
+
+int clearViaList(int list)
+{
+    return -123;
+}

@@ -1,21 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CHBDmsSourceStub=0x09489b7c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN18CHBDmsSourceChangeC1Ev=0x0832fff8 _ZN16CHBDmsSourceStubC2Ev=0x083300e0 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CHBDmsSourceChange {
 public:
     CHBDmsSourceChange();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CHBDmsSourceStub : public CHBStubBase {

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV19CProfMgrServiceStub=0x099d8bcc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN10CValueHeadC1Ev=0x0919edf4 _ZN19CProfMgrServiceStubC2Ev=0x0919eeac */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[28];
-};
+#include "CHBStubBase.h"
 
 class CValueHead {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CProfMgrServiceStub();
 
 private:
+    int m_108[2];
     CValueHead m_116;
     int m_120[16];
     int m_184;

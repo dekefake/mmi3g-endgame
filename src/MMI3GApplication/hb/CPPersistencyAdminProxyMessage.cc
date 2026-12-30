@@ -1,32 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
-};
+#include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
+#include "CHBString.h"
 
 struct CPPersistencyAdminProxyAttributes {
     const int &v0() const { return m_0; }
@@ -88,7 +65,7 @@ private:
 
     char m_0[36];
     CInterfaceVersion m_36;
-    char m_42[58];
+    char m_44[56];
     int m_100;
     char m_104;
     char m_105[3];

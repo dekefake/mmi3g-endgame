@@ -16,6 +16,8 @@ extern const char s9_0897b514[] __asm__("s_096f3c7c");
 extern const char s10_0897b514[] __asm__("s_096f3cac");
 
 struct Msg44D {
+    bool isCode(int value) const { return code == value; }
+
     int pad[6];
     int type;
     int code;
@@ -34,10 +36,7 @@ void f0897b514(char *self, Msg44D *m)
     int code = m->code;
     switch (m->type) {
     case 0x205: {
-        if (code == 1)
-            goto ok;
-        if (code == 0x80000004) {
-        ok:
+        if (m->isCode(1) || m->isCode(0x80000004)) {
             int r;
             {
                 char *o = self + 0x108;

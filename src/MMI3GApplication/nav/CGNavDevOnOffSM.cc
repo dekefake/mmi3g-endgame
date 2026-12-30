@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN15CGNavDevOnOffSMC1EP12CGNavDevCtrl=0x08d96250 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CGNavDevOnOffSM=0x0984a128 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN15CGNavDevOnOffSMC1EP12CGNavDevCtrl=0x08d96250 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV15CGNavDevOnOffSM=0x0984a128 */
 #include "CGNavDevCtrl.h"
 #include "CGNavDevOnOffSM.h"
+
+void *operator new(unsigned size) throw();
 
 extern const char s_cGNavDevOnOffSM[] __asm__("s_0984a2dc");
 extern const char s_navStateOfOperationReceived[] __asm__("s_0984a194");
@@ -101,4 +103,14 @@ CHBString CGNavDevOnOffSM::stateText() const
     CHBString text;
     text.format(s_stateMIsConnected, stateName(), m_isConnected);
     return name() += text;
+}
+
+class CGNavDevStateMachineFactory {
+public:
+    CGNavDevOnOffSM *createOnOffSM(CGNavDevCtrl *controller) __asm__("FUN_08d7baf4");
+};
+
+CGNavDevOnOffSM *CGNavDevStateMachineFactory::createOnOffSM(CGNavDevCtrl *controller)
+{
+    return new CGNavDevOnOffSM(controller);
 }

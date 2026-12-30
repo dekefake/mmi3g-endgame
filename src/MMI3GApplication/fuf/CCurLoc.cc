@@ -52,6 +52,10 @@ private:
     CSavedLocations m_saved;
 };
 
+SSavedLocation::SSavedLocation(const int &level, CNameList *const &names) : m_level(level), m_names(names)
+{
+}
+
 void CCurLoc::restore()
 {
     SSavedLocation saved(m_saved.getLast());

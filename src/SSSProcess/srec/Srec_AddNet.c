@@ -5,21 +5,19 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
 unsigned int StarRec_PAL_strlen(const char *text);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-int Srec_120(int flags) __asm__("FUN_080c118c");
-int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data) __asm__("FUN_080bda0c");
 
 int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
 {
     unsigned int length;
-    struct SrecLexicon *lexicon;
-    struct SrecGroup *groups;
-    struct SrecRule *rules;
-    struct SrecRuleSize *sizes;
-    struct SrecRuleTree *tree;
-    struct SrecTranscript *transcripts;
+    struct StarRecNet *net;
+    struct StarRecName *groups;
+    struct StarRecRule *rules;
+    struct StarRecRange *sizes;
+    struct StarRecTree *tree;
+    struct StarRecNode *nodes;
     int node;
     int transcript;
-    struct SrecRuleNode *nodes;
+    struct StarRecLink *links;
     short *phones;
     int word;
     int previous;
@@ -41,29 +39,29 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
 
     *size = 0;
     *data = 0;
-    internStarRec_PAL_free(srec->f572);
-    srec->f572 = 0;
-    lexicon = srec->lex->lexicon;
-    groups = lexicon->groups;
-    rules = lexicon->rules;
-    sizes = lexicon->sizes;
-    flags = lexicon->flags;
+    internStarRec_PAL_free(srec->netData);
+    srec->netData = 0;
+    net = srec->phon->net;
+    groups = net->names;
+    rules = net->rules;
+    sizes = net->ranges;
+    flags = net->flags;
     previous = 0;
     nwords = 0;
     length = 34;
     word = groups[rule].first;
-    first = sizes[rule].flags;
+    first = sizes[rule].first;
     end = sizes[rule].count + first;
     tree = rules[rule].tree;
     if (!tree)
         return 0;
-    transcripts = tree->transcripts;
     nodes = tree->nodes;
-    phones = tree->phones;
+    links = tree->links;
+    phones = tree->syms;
     names = rules[rule].names;
     offsets = rules[rule].offsets;
     for (i = first; i < end; i++, word++) {
-        if (Srec_120(flags[i])) {
+        if (Srec_IsEnrolled(flags[i])) {
             nwords++;
             length++;
             delta = word - previous;
@@ -78,21 +76,21 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
             length++;
             while (node != -1) {
                 length += 2;
-                transcript = nodes[node].phone;
+                transcript = links[node].word;
                 while (transcript != -1) {
-                    phone = transcripts[transcript].first;
+                    phone = nodes[transcript].sym;
                     do
                         length += 2;
                     while (phones[phone++] >= 0);
-                    transcript = transcripts[transcript].next;
+                    transcript = nodes[transcript].prev;
                 }
-                node = nodes[node].next;
+                node = links[node].next;
             }
         }
     }
     if (!nwords)
         return 0;
-    srec->f572 = out = internStarRec_PAL_calloc(length, 1);
+    srec->netData = out = internStarRec_PAL_calloc(length, 1);
     if (!out)
         return -5;
     *data = out;
@@ -126,16 +124,16 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
     out = body + 10;
     previous = 0;
     word = groups[rule].first;
-    first = sizes[rule].flags;
+    first = sizes[rule].first;
     end = sizes[rule].count + first;
     tree = rules[rule].tree;
-    transcripts = tree->transcripts;
     nodes = tree->nodes;
-    phones = tree->phones;
+    links = tree->links;
+    phones = tree->syms;
     names = rules[rule].names;
     offsets = rules[rule].offsets;
     for (i = first; i < end; i++, word++) {
-        if (Srec_120(flags[i])) {
+        if (Srec_IsEnrolled(flags[i])) {
             int start;
             int code;
             unsigned char n;
@@ -155,16 +153,16 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
             n = 0;
             while (node != -1) {
                 n++;
-                node = nodes[node].next;
+                node = links[node].next;
             }
             *out++ = n;
             node = i - first;
             while (node != -1) {
                 count = 0;
                 text = out + 2;
-                transcript = nodes[node].phone;
+                transcript = links[node].word;
                 while (transcript != -1) {
-                    phone = transcripts[transcript].first;
+                    phone = nodes[transcript].sym;
                     start = phone;
                     while (phones[phone] >= 0)
                         phone++;
@@ -176,7 +174,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
                         *text++ = (unsigned int)code >> 8;
                         *text++ = code;
                     }
-                    transcript = transcripts[transcript].next;
+                    transcript = nodes[transcript].prev;
                 }
                 *out++ = count & 0xff;
                 *out++ = (unsigned int)count >> 8;
@@ -187,7 +185,7 @@ int Srec_AddNet(struct Srec *srec, int rule, int *size, unsigned char **data)
                     *text-- = c;
                 }
                 out += count;
-                node = nodes[node].next;
+                node = links[node].next;
             }
         }
     }

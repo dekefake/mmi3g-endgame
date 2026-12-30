@@ -5,6 +5,8 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CTelList.h"
+#include "CHBMutex.h"
+#include "CHBTimer.h"
 
 typedef CTelList<CHBString> CTTSStringList;
 
@@ -192,17 +194,6 @@ struct CDeviceNotificationEvent {
     int m_id;
 };
 
-class CHBMutex {
-public:
-    CHBMutex(int count, int shared);
-    ~CHBMutex();
-    void lock() __asm__("FUN_0807c6b4");
-    void unlock() __asm__("FUN_0807c6cc");
-
-private:
-    int m_0[2];
-};
-
 class CHBTimerListener {
 public:
     CHBTimerListener();
@@ -211,17 +202,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int delay, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 struct CTTSJob {
@@ -631,7 +611,7 @@ private:
     int m_repeat;
     int m_hddAttached;
     CTelList<CTTSJob> m_jobs;
-    CHBMutex m_jobMutex;
+    CHBMutexPair m_jobMutex;
     CHBTimer m_jobTimer;
 };
 

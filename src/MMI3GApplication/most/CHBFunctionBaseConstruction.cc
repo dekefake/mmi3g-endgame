@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV18CMostValueProperty=0x093d8d54 _ZN19CHBFunctionPropertyC2Ev=0x080a0594 _ZN16CHBParameterListC1Ev=0x0809e100 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZTV15CHBFunctionBase=0x093d8398 _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN15CHBFunctionBaseD2Ev=0x08099da4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV18CMostValueProperty=0x093d8d54 _ZN19CHBFunctionPropertyC2Ev=0x080a0594 _ZN16CHBParameterListC1Ev=0x0809e100 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZTV15CHBFunctionBase=0x093d8398 _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CHBFunctionBaseD2Ev=0x08099da4 */
 
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CHBRecordColumn {
 public:
     ~CHBRecordColumn();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -22,10 +17,10 @@ public:
     virtual ~CHBFunctionBase();
 
     int m_4[6];
-    CMostPayload m_28;
-    int m_32[6];
-    CMostPayload m_56;
-    int m_60[7];
+    CHBMemoryStream m_28;
+    int m_52;
+    CHBMemoryStream m_56;
+    int m_80[2];
     int m_block;
     int m_92[6];
     CHBRecordColumn m_116;

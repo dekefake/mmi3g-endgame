@@ -18,7 +18,7 @@ public:
     unsigned ids() const { return m_ids; }
     int count() const __asm__("FUN_08e30aec");
     int valueAt(int index) const __asm__("FUN_08e30d50");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e30dcc");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e30dcc");
     bool store(CNavDataBuffer &buffer) __asm__("FUN_08e30eac");
     bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e30f2c");
 

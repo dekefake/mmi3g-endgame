@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN37CFunctionPropMotherArrayData2BaseBaseD2Ev=0x08096b74 _ZN33CFunctionPropMotherArrayData2BaseD2Ev=0x08096e0c _ZTV26CHBFunctionPropMotherArray=0x093d8030 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN28CFunctionPropMotherArrayDataC1Ev=0x08096f5c _ZN29CFunctionPropMotherArrayData2C1Ev=0x08096ab0 _ZN26CHBFunctionPropMotherArrayC1Ev=0x08096f74 */
 
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CFunctionPropMotherArrayData {
 public:
@@ -34,14 +36,6 @@ public:
     CGTmcEventCodeList();
 
     int m_0;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-
-    int m_4[3];
 };
 
 class CHBFunctionPropMotherArray : public CHBTimerListener {

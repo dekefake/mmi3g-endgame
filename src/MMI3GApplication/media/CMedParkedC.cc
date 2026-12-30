@@ -211,6 +211,7 @@ void C7760::selectIdx(int idx)
 {
     CHBTrace trace(&ti_7760);
     int sz = m_list.count();
+    bool isDone = false;
     if (sz > idx) {
         if (idx >= 0) {
             Obj7760 o;
@@ -218,11 +219,11 @@ void C7760::selectIdx(int idx)
             int v = m_list.at(idx).m_8;
             trace.info(s_7760_ok, idx);
             select(o, v);
-            goto done;
+            isDone = true;
         }
     }
-    trace.warning(s_7760_err, idx, sz);
-done:;
+    if (!isDone)
+        trace.warning(s_7760_err, idx, sz);
 }
 
 struct C9a68 {

@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9L0842a64cC1Ev=0x084298c4 _ZN9L0842a64cD1Ev=0x08429a0c _ZN9B0842ab90C2Ev=0x08429924 _ZN10M10842ab90C1Ev=0x08429994 _ZN10M20842ab90C1Ev=0x08429bd8 _ZN10M30842ab90C1Ev=0x084316b0 _ZTV9C0842ab90=0x09511514 _ZN9C0842ab90C1Eiii=0x0842ab90 _ZN6S3012AC1Ev=0x0842f0b0 _ZN6S3012AD1Ev=0x0842f0da _ZN9R08431558D1Ev=0x084297ce */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/video -Isrc/MMI3GApplication/tuner */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CVideoFocusListC1Ev=0x084298c4 _ZN15CVideoFocusListD1Ev=0x08429a0c _ZN9B0842ab90C2Ev=0x08429924 _ZN10M10842ab90C1Ev=0x08429994 _ZN10M20842ab90C1Ev=0x08429bd8 _ZN10M30842ab90C1Ev=0x084316b0 _ZTV9C0842ab90=0x09511514 _ZN9C0842ab90C1Eiii=0x0842ab90 _ZN6S3012AC1Ev=0x0842f0b0 _ZN6S3012AD1Ev=0x0842f0da _ZN9R08431558D1Ev=0x084297ce */
 #pragma interface
 #include "CHBTrace.h"
+#include "CVideoManager.h"
+#include "CGAMFMTunerDevCtrl.h"
 
 struct Item089bad70 {
     int a;
@@ -21,7 +23,7 @@ void f089bad70(char *self)
     while (i >= 0) {
         char *list = self + 0x23fc;
         Item089bad70 *it = *at089bad70(list, i);
-        register int k __asm__("r0") = 0x80;
+        int k = 0x80;
         if (*(int *)(self + k) != 1)
             break;
         use089bad70(self, &it->a, &it->b, &it->c);
@@ -36,28 +38,16 @@ void f089bad70(char *self)
 
 extern const CHBTraceInfo ti08364308 __asm__("d_09cd90f4");
 extern const char s08364308[] __asm__("s_094940a4");
-extern void set08364308(char *, const int &, const int &) __asm__("FUN_08356abc");
-void f08364308(char *self, const unsigned char *a) __asm__("FUN_08364308");
-void f08364308(char *self, const unsigned char *a)
+void CTunerProperties::requestSwitchAnnouncement(const unsigned char &announcement)
 {
-    CHBTrace t(&ti08364308);
-    int b0 = *a & 1;
-    register int k0 __asm__("r0") = 0x27c;
-    char *dev = *(char **)(self + k0);
-    k0 = 0xe8;
-    int v0 = *(int *)(dev + k0);
-    set08364308(dev + 0x78c, v0, b0);
-    int b1 = (*a >> 1) & 1;
-    register int kf8 __asm__("r1") = 0xf8;
-    k0 = 0x27c;
-    char *dev2 = *(char **)(self + k0);
-    if (*(int *)(dev2 + kf8)) {
-        k0 = 0xec;
-        int v1 = *(int *)(dev2 + k0);
-        set08364308(dev2 + 0x764, v1, b1);
-    } else if (b1) {
-        t.warning(s08364308);
-    }
+    CHBTrace trace(&ti08364308);
+    int ta = (announcement & 1) != 0;
+    m_devCtrl->m_taFSM.requestSwitch(+m_devCtrl->m_config.getAbortSwitchTA(), ta);
+    int pty31 = (announcement & 2) ? 1 : 0;
+    if (m_devCtrl->m_config.isPTY31SwitchEnabled())
+        m_devCtrl->m_pty31FSM.requestSwitch(+m_devCtrl->getAbortSwitchPTY31(), pty31);
+    else if (pty31)
+        trace.warning(s08364308);
 }
 
 extern const CHBTraceInfo ti08426984 __asm__("d_09cdb93c");
@@ -84,95 +74,86 @@ void f08426984(char *self, char *a)
 extern int sprintf08430c2c(char *, const char *, ...) __asm__("FUN_0804bf58");
 extern char buf08430c2c[] __asm__("s_09a377e8");
 extern const char fmt08430c2c[] __asm__("s_09514554");
+static inline short get(const short &v) { return v; }
+struct P08430c2c {
+    short c, d;
+    short gc() const { return c; }
+    short gd() const { return d; }
+    const short &rc() const { return c; }
+    const short &rd() const { return d; }
+};
 struct S08430c2c {
     short a, b;
-    unsigned short c_raw;
-    short d;
+    short c, d;
 };
-char *f08430c2c(S08430c2c *s) __asm__("FUN_08430c2c");
-char *f08430c2c(S08430c2c *s)
+char *f08430c2c(const S08430c2c &s) __asm__("FUN_08430c2c");
+char *f08430c2c(const S08430c2c &s)
 {
-    int a = s->a;
-    int b = s->b;
-    register char *p __asm__("r1") = (char *)s + 4;
-    int c = *(short *)p;
-    sprintf08430c2c(buf08430c2c, fmt08430c2c, a, b, c, s->d);
+    sprintf08430c2c(buf08430c2c, fmt08430c2c, s.a, s.b, s.c, s.d);
     return buf08430c2c;
 }
 
 extern const CHBTraceInfo ti08432cb4 __asm__("d_09cdbf90");
 extern const char s08432cb4[] __asm__("s_09515f14");
-extern int f08427090_cb(unsigned char, unsigned char, unsigned char *) __asm__("FUN_08427090");
+extern int f08427090_cb(unsigned char, unsigned char, unsigned char &) __asm__("FUN_08427090");
 extern int f08432bcc_cb(char *, unsigned char) __asm__("FUN_08432bcc");
-int f08432cb4(char *self, const unsigned char *a, const unsigned char *b, unsigned char *out, int flag) __asm__("FUN_08432cb4");
-int f08432cb4(char *self, const unsigned char *a, const unsigned char *b, unsigned char *out, int flag)
+int f08432cb4(char *self, const unsigned char &a, const unsigned char &b, unsigned char &out, int flag) __asm__("FUN_08432cb4");
+int f08432cb4(char *self, const unsigned char &a, const unsigned char &b, unsigned char &out, int flag)
 {
-    register int ok __asm__("r8") = 0;
     CHBTrace t(&ti08432cb4);
-    t.info(s08432cb4, *a, *b);
-    *out = ok;
+    t.info(s08432cb4, a, b);
+    int ok = false;
+    out = 0;
     do {
-        ok = f08427090_cb(*a, *b, out);
+        ok = f08427090_cb(a, b, out);
         if (!ok)
             break;
         if (flag)
-            ok = f08432bcc_cb(self, *out);
+            ok = f08432bcc_cb(self, out);
         if (ok)
             break;
-        (*out)++;
-    } while (*out != 0);
+        out++;
+    } while (out != 0);
     return ok;
 }
 
 extern const CHBTraceInfo ti0842a64c __asm__("d_09cdbecc");
 extern const char s0842a64c_1[] __asm__("s_09511d40");
 extern const char s0842a64c_2[] __asm__("s_09511d7c");
-struct Pair0842a64c {
-    unsigned char a;
-    unsigned char b;
+struct SVideoFocus {
+    unsigned char m_source;
+    unsigned char m_sink;
 };
-struct L0842a64c {
-    char d[16];
-    L0842a64c();
-    ~L0842a64c();
-    void add(const Pair0842a64c &) __asm__("FUN_0842a630");
+
+class CVideoFocusList {
+public:
+    CVideoFocusList();
+    ~CVideoFocusList();
+    void append(const SVideoFocus &focus) __asm__("FUN_0842a630");
+
+private:
+    int m_0[4];
 };
-struct Sink0842a64c {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5(const L0842a64c &);
-};
-extern char *at0842a64c(char *, int) __asm__("FUN_08429eac");
-extern char *get0842a64c(char *) __asm__("FUN_08429838");
-void f0842a64c(char *self) __asm__("FUN_0842a64c");
-void f0842a64c(char *self)
+
+void CVideoManager::updateConnectionTable()
 {
-    int i = 0;
-    CHBTrace t(&ti0842a64c);
-    t.info(s0842a64c_1);
-    Pair0842a64c p;
-    L0842a64c l;
-    register int z __asm__("r0") = 0;
-    __asm__("" : "+r"(z));
-    if (z < *(int *)(self + 28)) {
-        do {
-            char *e = get0842a64c(at0842a64c(self + 28, i));
-            if (e) {
-                p.a = e[4];
-                p.b = e[5];
-                l.add(p);
-            }
-            i++;
-        } while (i < *(int *)(self + 28));
+    CHBTrace trace(&ti0842a64c);
+    trace.info(s0842a64c_1);
+    SVideoFocus focus;
+    CVideoFocusList list;
+    CVideoConnection *connection = 0;
+    for (int i = 0; i < m_channels.count(); i++) {
+        connection = m_channels[i].connection();
+        if (connection) {
+            focus.m_source = connection->source();
+            focus.m_sink = connection->sink();
+            list.append(focus);
+        }
     }
-    Sink0842a64c *s = *(Sink0842a64c **)(self + 16);
-    if (s)
-        s->v5(l);
+    if (m_stub)
+        m_stub->notifyConnections(list);
     else
-        t.error(s0842a64c_2);
+        trace.error(s0842a64c_2);
 }
 
 extern const CHBTraceInfo ti08433a90 __asm__("d_09cdbf9c");
@@ -260,24 +241,23 @@ C0842ab90::C0842ab90(int a, int b, int c)
 extern const char s08432d60_1[] __asm__("s_09515f50");
 extern const char s08432d60_2[] __asm__("s_09515fa8");
 extern const char s08432d60_3[] __asm__("s_09516018");
-extern void clr08432d60(char *, int, const unsigned char *) __asm__("FUN_08066840");
+extern void clr08432d60(char *, int, const unsigned char &) __asm__("FUN_08066840");
 extern int find08432d60(char *, int, int, int *) __asm__("FUN_08431994");
 extern void rem08432d60(char *, int, int) __asm__("FUN_08412a04");
 extern void fin08432d60(char *) __asm__("FUN_084317c8");
 int f08432d60(char *self, int a, int b) __asm__("FUN_08432d60");
 int f08432d60(char *self, int a, int b)
 {
-    register int ret __asm__("r9") = 0;
     CHBTrace t(&ti08432cb4);
     char *list = self + 24;
     t.info(s08432d60_1, a, b, *(int *)(self + 24));
+    int ret = false;
     if (*(int *)(self + 24)) {
         if (b == 255) {
-            unsigned char z = ret;
-            clr08432d60(list, 0, &z);
+            clr08432d60(list, 0, 0);
             ret = 1;
         } else {
-            int idx = ret;
+            int idx = 0;
             if (find08432d60(self, a, b, &idx)) {
                 rem08432d60(list, idx, idx);
                 ret = 1;
@@ -300,32 +280,32 @@ struct E0843aac4 {
     unsigned short m_0;
     unsigned short m_2;
 };
-extern int assign0843aac4(char *, const int *) __asm__("FUN_084385d0");
-extern E0843aac4 *at0843aac4(char *, int) __asm__("FUN_08437f84");
-extern void fin0843aac4(char *) __asm__("FUN_0843a49c");
-void f0843aac4(char *self, const int *a) __asm__("FUN_0843aac4");
-void f0843aac4(char *self, const int *a)
+struct List0843aac4 {
+    int m_count;
+    int m_pad[3];
+    int count() const { return m_count; }
+    List0843aac4 &operator=(const List0843aac4 &o) __asm__("FUN_084385d0");
+    E0843aac4 &at(int i) const __asm__("FUN_08437f84");
+};
+struct C0843aac4 {
+    char m_pad[0x144];
+    List0843aac4 m_list;
+    int m_154;
+    void f(const List0843aac4 &a) __asm__("FUN_0843aac4");
+};
+extern void fin0843aac4(void *) __asm__("FUN_0843a49c");
+void C0843aac4::f(const List0843aac4 &a)
 {
-    register int z __asm__("r9") = 0;
-    register int i __asm__("r11") = 0;
     CHBTrace t(&ti0843aac4);
-    t.info(s0843aac4_1, *a);
-    register int k __asm__("r0") = 0x154;
-    *(int *)(self + k) = z;
-    char *l = self + 0x144;
-    assign0843aac4(l, a);
-    if (z < *(int *)l) {
-        register char *lp __asm__("r9");
-        do {
-            lp = (char *)0x144;
-            lp += (int)self;
-            unsigned short v1 = at0843aac4(lp, i)->m_2;
-            unsigned short v0 = at0843aac4(lp, i)->m_0;
-            t.info(s0843aac4_2, i, v1, v0);
-            i++;
-        } while (i < *(int *)lp);
+    t.info(s0843aac4_1, a.m_count);
+    m_154 = 0;
+    m_list = a;
+    for (int i = 0; i < m_list.count(); i++) {
+        unsigned short y = m_list.at(i).m_2;
+        unsigned short x = m_list.at(i).m_0;
+        t.info(s0843aac4_2, i, y, x);
     }
-    fin0843aac4(self);
+    fin0843aac4(this);
 }
 
 extern const CHBTraceInfo ti0843df00 __asm__("d_09cdc24c");
@@ -528,8 +508,8 @@ extern void err08431350(void *, int) __asm__("FUN_084353fc");
 int f08431350(char *self, void *a, int b) __asm__("FUN_08431350");
 int f08431350(char *self, void *a, int b)
 {
-    register int ok __asm__("r9") = 0;
     CHBTrace t(&ti08432cb4);
+    int ok = 0;
     int mask = 1 << b;
     char *o = self + 12;
     devctl0843(o, 0x80040502, &mask, 4, ok, tmoA4);
@@ -577,7 +557,7 @@ extern int assign08431558(void *, const R08431558 &) __asm__("FUN_08430cac");
 int f08431558(char *self, int a, void *out) __asm__("FUN_08431558");
 int f08431558(char *self, int a, void *out)
 {
-    register int ok __asm__("r9") = 0;
+    int ok = 0;
     CHBTrace t(&ti08432cb4);
     M08430f14 m = { 0, 0 };
     devctl0843((m.a = a, self + 12), 0xc0080505, &m, 8, ok, tmoA4);
@@ -596,7 +576,7 @@ int f08431558(char *self, int a, void *out)
     if (ok) {
     body:
         t.info(s2_1558, *(int *)((char *)&t + 16));
-        register char *fp __asm__("r5") = (char *)&t;
+        char *fp = (char *)&t;
         R08431558 r = mk08431558(self, (M08430f14 *)(fp + 12));
         assign08431558(out, r);
     }

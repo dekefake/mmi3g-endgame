@@ -32,7 +32,7 @@ extern const char spmGetVersionInfo[] __attribute__((visibility("hidden")));
 int sISSpm_AbortCheck(ISSpm *s)
 {
     int ret = 0;
-    register ISSpm *c __asm__ ("r8") = s;
+    ISSpm *c = s;
     CheckGcf *gcf;
     void *d;
     int rc;

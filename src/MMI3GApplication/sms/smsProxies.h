@@ -2,8 +2,8 @@
 #define SMSPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBString.h"
 
 class CSmsItemList {
 public:
@@ -13,7 +13,7 @@ public:
     int m_0;
 };
 
-class CSPSmsForBthsProxy : public CHBClient {
+class CSPSmsForBthsProxy : public CHBProxyBase {
 public:
     CSPSmsForBthsProxy();
     virtual ~CSPSmsForBthsProxy();

@@ -1,0 +1,34 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBMutex.h"
+
+class CHBMutexLock {
+public:
+    CHBMutexLock(CHBMutexPair *mutex) : m_mutex(mutex) { m_mutex->lock(); }
+    ~CHBMutexLock() { m_mutex->unlock(); }
+
+    CHBMutexPair *m_mutex;
+};
+
+class CUnsignedIntList {
+public:
+    void append(const unsigned &) __asm__("FUN_0806bec8");
+};
+
+extern const char sCHBXimBitmapImplementationCpp[] __asm__("d_099f027c");
+extern CUnsignedIntList g_unsignedIntList __asm__("d_09d836d0");
+extern CHBMutexPair g_mutex __asm__("d_09d836e0");
+
+void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
+void unlock(unsigned value) __asm__("FUN_0924354c");
+
+void unlock(unsigned value)
+{
+    if (!value) {
+        hbAssertFailed(539, sCHBXimBitmapImplementationCpp);
+    } else {
+        CHBMutexLock lock(&g_mutex);
+        unsigned result = value;
+        g_unsignedIntList.append(result);
+    }
+}

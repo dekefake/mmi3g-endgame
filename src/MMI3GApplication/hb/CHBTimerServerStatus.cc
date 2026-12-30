@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memset=0x0804b7cc qsort=0x08049718 sprintf=0x0804bf58 _ZN13CHBThreadListC1ERK21CHBTimerServerEntries=0x080821b4 _ZN13CHBThreadListD1Ev=0x08082274 */
+
+#include "CHBMutex.h"
+
 extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" void qsort(void *base, unsigned count, unsigned size, int (*compare)(const void *, const void *));
 extern "C" int sprintf(char *to, const char *format, ...);
@@ -33,15 +36,6 @@ public:
 
 private:
     int m_0[25];
-};
-
-class CHBMutex {
-public:
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 int hbProcessId() __asm__("FUN_0808085c");

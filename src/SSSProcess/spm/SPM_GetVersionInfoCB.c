@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
-int SPMCheckConfMatrix(void *cdispatcher, const char *name, char **path) __asm__("FUN_08078a8c");
-int ReadConfMatrix(const char *path, void **matrix) __asm__("FUN_08070e54");
 int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg) __asm__("FUN_08073b50");
 
 static inline int CreateGetVersionInfoMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
@@ -16,19 +14,19 @@ static inline int CreateGetVersionInfoMessage(struct SPM *spm, struct GCFStruct 
         ret = 6;
     } else if (GCFStruct_GetInteger(gcf, "confusion_matrix_no", &matrixNo) != 0) {
         ret = 6;
-    } else if (SPMConvert_InitResponse(&resp, gcf) != 1) {
+    } else if (SPMConvertInitRespGCFStruct(&resp, gcf) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher,
             "CreateGetVersionInfoMessage: SPMConvertInitRespGCFStruct() failed");
         ret = 6;
     } else if ((msg = SPMMsg_Create(8)) == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,
             "CreateGetVersionInfoMessage: could not create getVersionInfo msg for matcher thread");
-        SPMConvert_FreeResponse(&resp);
+        SPMConvertFreeRespGCFStruct(&resp);
         ret = 6;
-    } else if (SPMMsgAddGCFParam(msg, "result_GCFStruct", resp) != 1) {
+    } else if (SPMMsgAddGCFStructParam(msg, "result_GCFStruct", resp) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher,
             "CreateGetVersionInfoMessage: SPMMsgAddGCFStructParam(result_GCFStruct)  failed");
-        SPMConvert_FreeResponse(&resp);
+        SPMConvertFreeRespGCFStruct(&resp);
         ret = 6;
     } else if (SPMMsgAddIntParam(msg, "confusion_matrix_no", *matrixNo) != 1) {
         ret = 6;
@@ -42,9 +40,9 @@ static inline int BuildAndSendGetVersInfoResp(void *cdispatcher, int status, str
 {
     int ret = 1;
     struct GCFStruct *gcf = 0;
-    void *to = 0;
-    void *from = 0;
-    void *out = 0;
+    const char **to = 0;
+    const char **from = 0;
+    char *out = 0;
     struct GCFFV *fv = 0;
     struct GCFFV *list = 0;
     struct GCFFV *entry = 0;
@@ -56,13 +54,13 @@ static inline int BuildAndSendGetVersInfoResp(void *cdispatcher, int status, str
         ret = 0;
     } else if (GCFStruct_Init(&gcf) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&to, *(void **)msg->from) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&to, *msg->from) != 0) {
         ret = 0;
-    } else if (GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
+    } else if (GCFStruct_AddGCFAddr(&from, *msg->to) != 0) {
         ret = 0;
     } else if (gcf != 0) {
         gcf->id = msg->id;
-        gcf->type = 2;
+        gcf->type = GCF_RESP;
         gcf->to = to;
         gcf->from = from;
     } else {
@@ -165,14 +163,14 @@ int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg)
 
     if (spm == 0 || msg == 0)
         return 1;
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: Invalid GCF message type");
         return 0;
     }
     if (spm->matcher == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: no Matcher instance exists.");
         status = 6;
-    } else if ((state = SPMCheck_GetState(spm->matcher)) == 2) {
+    } else if ((state = SPMMatchGetState(spm->matcher)) == 2) {
         status = 2;
     } else if (GCFStruct_GetString(msg, "confusion_matrix", &name) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,
@@ -190,7 +188,7 @@ int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg)
             } else {
                 load = 0;
             }
-        } else if (state != 0 || SPMConvert_GetState(spm->converter) != 0) {
+        } else if (state != 0 || SPMConvertGetState(spm->converter) != 0) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_GetVersionInfoCB: the confusion matrix differs from the previous matrix used for the SPMService "
                 "configuration.");
@@ -210,7 +208,7 @@ int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg)
         if (ReadConfMatrix(path, &matrix) == 0) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: ReadConfMatrix failed");
             status = 6;
-        } else if (SPMMatch_SetConfMatrix(spm->matcher, matrix) == 0) {
+        } else if (SPMMatchSetConfMatrix(spm->matcher, matrix) == 0) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: SPMMatchSetConfMatrix failed");
             status = 6;
         }
@@ -222,12 +220,12 @@ int SPM_GetVersionInfoCB(void *data, struct GCFStruct *msg)
             if (threadMsg != 0)
                 SPMMsg_Free(&threadMsg);
             status = 6;
-        } else if (MsgQueue_SendMsg(SPMMatch_GetQueue(spm->matcher), threadMsg, 0) != 0) {
+        } else if (MsgQueue_SendMsg(SPMMatchGetQueue(spm->matcher), threadMsg, 0) != 0) {
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_GetVersionInfoCB: could not send msg to the match thread");
             SPMMsg_Free(&threadMsg);
             status = 6;
-        } else if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
+        } else if (StarRec_PAL_SemaWait(SPMMatchGetDoneSema(spm->matcher)) != 0) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionInfoCB: StarRec_PAL_SemaWait() failed");
             status = 6;
             ret = 1;

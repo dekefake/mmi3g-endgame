@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN20CHBThreadAddressListC1Ev=0x0806ddec _ZN20CHBThreadAddressListD1Ev=0x0806db2c */
 #pragma interface
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char componentRegistryFile[] __asm__("s_093d494c");
@@ -27,12 +28,6 @@ public:
 
 private:
     int m_0[5];
-};
-
-class CHBStringList {
-public:
-    void clear() __asm__("FUN_0806e1c4");
-    void append(const CHBString &text) __asm__("FUN_08064d54");
 };
 
 class CHBComponentRegistry {

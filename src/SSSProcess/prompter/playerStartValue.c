@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "player.h"
 
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int prompterAddSubdir2Filename(struct PromptInst *inst, const char *name, char **path) __asm__("FUN_08053f4c");
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second) __asm__("FUN_08061880");
@@ -53,11 +53,11 @@ int playerStartValue(struct PlayValueParam *param, struct PromptInst *inst)
                     ret = 4;
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompt: playerStartValue(), prompterAddSubdir2Filename() failed");
-                } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
+                } else if (SS_GetFilePath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
                     ret = 4;
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompt: playerStartValue(), SS_GetPromptPath() subdir failed");
-                } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
+                } else if (SS_GetFilePath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
                     ret = 4;
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompt: playerStartValue(), SS_GetPromptPath() failed");
@@ -70,7 +70,7 @@ int playerStartValue(struct PlayValueParam *param, struct PromptInst *inst)
                                 CDispatcher_SendError2Router(inst->cdispatcher, "prompt: Can not open prompt file");
                             }
                             if (inst->f180 == 1) {
-                                dynstring_t *ds = 0;
+                                struct DynString *ds = 0;
 
                                 if (dynstring_init(&ds) != 0) {
                                     CDispatcher_SendError2Router(inst->cdispatcher,
@@ -79,7 +79,7 @@ int playerStartValue(struct PlayValueParam *param, struct PromptInst *inst)
                                     CDispatcher_SendError2Router(inst->cdispatcher,
                                         "prompt: playerStartValue(), dynstring_append() failed !");
                                 }
-                                CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
+                                CDispatcher_SendInfo2Router(inst->cdispatcher, ds->text);
                                 if (ds != 0) {
                                     if (dynstring_deInit(&ds) != 0) {
                                         CDispatcher_SendError2Router(inst->cdispatcher,

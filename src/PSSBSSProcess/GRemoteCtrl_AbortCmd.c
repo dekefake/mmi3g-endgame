@@ -15,14 +15,13 @@ void GRemoteCtrl_AbortCmd(struct GRemoteCtrl *grc)
     int abort = 0;
 
     if (grc->opened) {
-        { register int k __asm__ ("r8"); __asm__ ("" : : "r" (k)); }
         if (RemoteCtrl_DownloadAbort(s) != 0)
             abort = 1;
         if (grc->cmd != 0) {
             StarRec_PAL_sprintf(buf, "Command %d is aborted!", grc->cmd);
-            abort = 1;
             CDispatcher_SendError2Router(s->owner, buf);
             grc->cmd = 0;
+            abort = 1;
         }
         if (abort) {
             GRemoteCtrl_PostMsg(grc->owner, 91, 0, 0);

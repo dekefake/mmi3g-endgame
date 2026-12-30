@@ -1,25 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-struct TtsVoice {
-    int *f0;
-    int *f4;
-    int *f8;
-};
-
 void internStarRec_PAL_free(void *data);
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-struct TtsVoice *TtsData_FindVoice(struct SrecVoices *voices, const char *name) __asm__("FUN_080cc0cc");
-int TtsUtil_GetF0(struct SrecVoices *voices) __asm__("FUN_080cc1a4");
-int TtsUtil_GetF8(struct SrecVoices *voices) __asm__("FUN_080cc1b4");
-int Srec_044(struct Srec *srec) __asm__("FUN_080b8daa");
-int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned char **data) __asm__("FUN_080b8fe8");
 
-int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned char **data)
+int Srec_LoadSpeaker(struct Srec *srec, int speaker, int *length, unsigned char **data)
 {
-    struct SrecVoices *voices;
-    struct TtsVoice *voice = 0;
+    struct Voices *voices;
+    struct Voice *voice = 0;
     unsigned int size;
     unsigned char *to;
     unsigned char *body;
@@ -34,21 +23,21 @@ int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned 
 
     *length = 0;
     *data = 0;
-    internStarRec_PAL_free(srec->speaker);
-    srec->speaker = 0;
+    internStarRec_PAL_free(srec->speakerData);
+    srec->speakerData = 0;
     voices = srec->voices;
-    if (!Srec_044(srec)) {
-        voice = TtsData_FindVoice(voices, name);
+    if (!Srec_IsLoading(srec)) {
+        voice = Voices_Find(voices, speaker);
         if (!voice)
             return -1;
         own = 0;
     } else {
         own = 1;
     }
-    nmeans = TtsUtil_GetF0(voices);
-    nvalues = TtsUtil_GetF8(voices);
+    nmeans = Voices_GetCount(voices);
+    nvalues = Voices_GetWidth(voices);
     size = (nvalues * 4 + 8) * nmeans + 36;
-    srec->speaker = to = internStarRec_PAL_calloc(size, 1);
+    srec->speakerData = to = internStarRec_PAL_calloc(size, 1);
     if (!to)
         return -2;
     *data = to;
@@ -72,19 +61,19 @@ int Srec_LoadSpeaker(struct Srec *srec, const char *name, int *length, unsigned 
     body[9] = charset >> 8;
     body[10] = charset >> 16;
     body[11] = charset >> 24;
-    if (!Srec_044(srec)) {
+    if (!Srec_IsLoading(srec)) {
         to = body + 12;
-        StarRec_PAL_memcpy(to, voice->f0, nmeans * 4);
+        StarRec_PAL_memcpy(to, voice->counts, nmeans * 4);
         to += nmeans * 4;
-        StarRec_PAL_memcpy(to, voice->f4, nmeans * 4);
+        StarRec_PAL_memcpy(to, voice->constants, nmeans * 4);
         to += nmeans * 4;
-        StarRec_PAL_memcpy(to, voice->f8, nvalues * nmeans * 4);
+        StarRec_PAL_memcpy(to, voice->vectors, nvalues * nmeans * 4);
     } else {
         to = body + 12;
-        StarRec_PAL_memcpy(to, srec->phase2->f4, nmeans * 4);
+        StarRec_PAL_memcpy(to, srec->scoreBlock->counts, nmeans * 4);
         to += nmeans * 4;
         to += nmeans * 4;
-        StarRec_PAL_memcpy(to, srec->phase2->f8, nvalues * nmeans * 4);
+        StarRec_PAL_memcpy(to, srec->scoreBlock->sums, nvalues * nmeans * 4);
     }
     sum = 0;
     to = body;

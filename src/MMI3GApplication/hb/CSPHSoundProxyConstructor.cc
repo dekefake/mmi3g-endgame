@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSPHSoundProxyC1Eii=0x091ad9c4 _ZTV14CSPHSoundProxy=0x099d9854 _ZN12Attribute100C1Ev=0x091a9f28 _ZN12Attribute112C1Ev=0x091a9f76 _ZN12Attribute120C1Ev=0x091a9fce _ZN12Attribute128C1Ev=0x091aa012 _ZN12Attribute136C1Ev=0x091aa056 _ZN12Attribute144C1Ev=0x091aa09a _ZN12Attribute152C1Ev=0x091aa0de _ZN12Attribute160C1Ev=0x091aa122 _ZN12Attribute168C1Ev=0x091aa166 _ZN12Attribute176C1Ev=0x091aa1aa _ZN12Attribute184C1Ev=0x091aa1ee _ZN12Attribute192C1Ev=0x091aa22c _ZN12Attribute200C1Ev=0x091aa270 _ZN12Attribute236C1Ev=0x091aa2ca _ZN12Attribute284C1Ev=0x091aa344 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSPHSoundProxyC1Eii=0x091ad9c4 _ZTV14CSPHSoundProxy=0x099d9854 _ZN12Attribute100C1Ev=0x091a9f28 _ZN12Attribute112C1Ev=0x091a9f76 _ZN12Attribute120C1Ev=0x091a9fce _ZN12Attribute128C1Ev=0x091aa012 _ZN12Attribute136C1Ev=0x091aa056 _ZN12Attribute144C1Ev=0x091aa09a _ZN12Attribute152C1Ev=0x091aa0de _ZN12Attribute160C1Ev=0x091aa122 _ZN12Attribute168C1Ev=0x091aa166 _ZN12Attribute176C1Ev=0x091aa1aa _ZN12Attribute184C1Ev=0x091aa1ee _ZN12Attribute192C1Ev=0x091aa22c _ZN12Attribute200C1Ev=0x091aa270 _ZN12Attribute236C1Ev=0x091aa2ca _ZN12Attribute284C1Ev=0x091aa344 */
+
+void *operator new(unsigned size) throw();
 
 const int *attributeInfo() __asm__("FUN_091ad96c");
 
@@ -132,9 +134,16 @@ private:
     Attribute236 m_236;
     Attribute284 m_284;
     Attribute200 m_440;
+    int m_reserved[4];
 };
 
 CSPHSoundProxy::CSPHSoundProxy(int a, int b)
     : CHBClient(a, b, 71, attributeInfo(), reinterpret_cast<char *>(this) + 316, reinterpret_cast<char *>(this) + 412)
 {
+}
+
+CSPHSoundProxy *createCSPHSoundProxy(int a, int b) __asm__("FUN_091adb64");
+CSPHSoundProxy *createCSPHSoundProxy(int a, int b)
+{
+    return new CSPHSoundProxy(a, b);
 }

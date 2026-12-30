@@ -57,10 +57,10 @@ extern const char sMapGCFMessageToApiNotKnowAddressS[] __asm__("s_099e9dac");
 
 void CscpObjectPushApi::parseObjectPushErrorcode(GCFStruct *gcf, int *rc)
 {
-    register int zero __asm__("r0") = 0;
-    char *result = (char *)zero;
+    int err = 0;
+    char *result = 0;
     CHBTrace trace(&traceObjectPushApi);
-    int err = GCFStruct_GetIdentifier(gcf, sResult, &result);
+    err = GCFStruct_GetIdentifier(gcf, sResult, &result);
     if (err) {
         trace.info(sParseObjectPushErrorcodeParseErrorD, err);
         *rc = 5;

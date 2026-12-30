@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
+#include "../gdmdb/gdmdb.h"
 
 int StarRec_IoFileCRCInit(void **file, const char *name, int a, int b);
 int StarRec_IoFileClose(void **file);
@@ -10,7 +11,6 @@ int prompterSendInfo(struct PromptInst *inst, const char *text, const char *arg)
 void OTD_FreeConceptStringArray(const char ***table) __asm__("FUN_080e611c");
 void OTD_FreeConceptNames(struct PromptText **table) __asm__("FUN_080e6164");
 void OTD_FreeConceptArray(void **data) __asm__("FUN_080e61b0");
-int OTD_LoadConceptArray(void *bstr, void **data, unsigned int tag) __asm__("FUN_080e6054");
 int OTD_LoadConceptNames(void *bstr, struct PromptText **table, unsigned int tag) __asm__("FUN_080e6244");
 int OTD_LoadConceptStringArray(void *bstr, const char ***table, unsigned int tag) __asm__("FUN_080e6338");
 
@@ -21,7 +21,7 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
 {
     void *file = 0;
     void *bstr = 0;
-    dynstring_t *path = 0;
+    struct DynString *path = 0;
     int abort = 0;
     int skip = 0;
     int ret = 1;
@@ -75,8 +75,8 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterLoadOTD: dynstring_append() filename failed");
                     ret = 9;
-                } else if (StarRec_IoFileCRCInit(&file, path->str, 0, 2) != 0) {
-                    if (prompterSendInfo(inst, "prompterLoadOTD: Can not open OTD-file ", path->str) != 1) {
+                } else if (StarRec_IoFileCRCInit(&file, path->text, 0, 2) != 0) {
+                    if (prompterSendInfo(inst, "prompterLoadOTD: Can not open OTD-file ", path->text) != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterLoadOTD: prompterSendInfoMsg2Router() failed");
                     }

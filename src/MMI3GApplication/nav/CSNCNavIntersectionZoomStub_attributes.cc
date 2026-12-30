@@ -1,13 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CSNCNavStubMessage.h"
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 class CZoomPosition {
 public:
@@ -19,13 +12,13 @@ private:
 
 class CSNCNavIntersectionZoomData {
 public:
-    CHBByteBuffer m_0;
+    CHBMemoryStream m_0;
     CZoomPosition m_24;
 };
 
 class CSNCNavIntersectionZoomAttributes : public CSNCNavIntersectionZoomData {
 public:
-    void setValue0(const CHBByteBuffer &value) { m_0 = value; }
+    void setValue0(const CHBMemoryStream &value) { m_0 = value; }
     void setValue24(const CZoomPosition &value) { m_24 = value; }
 };
 
@@ -44,7 +37,7 @@ private:
     SNCNavIntersectionZoomAttributeMessage *createMessage(const SNavStubClient &client) __asm__("FUN_08e5698c");
 
     char m_32[76];
-    CHBByteBuffer m_108;
+    CHBMemoryStream m_108;
     CZoomPosition m_132;
     int m_states[2];
 };

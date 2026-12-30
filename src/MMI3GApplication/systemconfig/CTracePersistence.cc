@@ -18,22 +18,22 @@ int closeFile(FILE *file) __asm__("FUN_0804b98c");
 
 void CTracePersistence::load(const char *name, CHBByteStream *stream)
 {
-    register int keep __asm__("r11");
     char path[256];
     char buffer[256];
     stream->clear();
     formatText(path, s_fileName, s_directory, name);
     FILE *file = openFile(path, s_read);
     if (file) {
-        for (;;) {
+        bool isEnd = false;
+        while (!isEnd) {
             unsigned size = readFile(buffer, 1, sizeof(buffer), file);
-            if (!size)
-                break;
-            stream->write(buffer, size);
+            if (size)
+                stream->write(buffer, size);
+            else
+                isEnd = true;
         }
         closeFile(file);
     }
-    __asm__ ("" : : "r" (keep));
 }
 
 void CTracePersistence::save(const char *name, CHBByteStream *stream)

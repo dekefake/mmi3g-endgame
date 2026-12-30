@@ -252,26 +252,6 @@ Z0805b08c::Z0805b08c() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }
 
-struct U24 {
-    char m_d[24];
-    unsigned short m_24;
-};
-unsigned short f0804c198(const U24 *s) __asm__("FUN_0804c198");
-unsigned short f0804c198(const U24 *s)
-{
-    return s->m_24;
-}
-
-struct U32 {
-    char m_d[32];
-    unsigned short m_32;
-};
-unsigned short f0804c7b4(const U32 *s) __asm__("FUN_0804c7b4");
-unsigned short f0804c7b4(const U32 *s)
-{
-    return s->m_32;
-}
-
 void f0804daa8(void *p, int *v) __asm__("FUN_0804daa8");
 void f0804daa8(void *p, int *v)
 {

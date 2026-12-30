@@ -1,17 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct SvoxEngine {
-    void *system;
-    int f4[3];
-    void *mutex;
-    void *list;
-    int count;
-};
-
 int SVOX_CloseEngine(void *system, struct Svox *svox);
 
-int Svox_Close(void *engine, struct Svox **svox)
+int Svox_Close(struct SvoxEngine *engine, struct Svox **svox)
 {
     int ret = 0;
     int err;
@@ -19,17 +11,17 @@ int Svox_Close(void *engine, struct Svox **svox)
     if (svox == 0 || engine == 0) {
         ret = 1;
     } else if (*svox != 0) {
-        if (StarRec_PAL_MutexWait(((struct SvoxEngine *)engine)->mutex) != 0) {
+        if (StarRec_PAL_MutexWait(engine->mutex) != 0) {
             ret = 1;
         } else {
-            err = StarRec_LL_remove(((struct SvoxEngine *)engine)->list, *svox);
+            err = StarRec_LL_remove(engine->channels, *svox);
             if (err != 0) {
                 if (err != 3)
                     ret = 1;
             } else {
-                ((struct SvoxEngine *)engine)->count--;
+                engine->channelCount--;
             }
-            if (StarRec_PAL_MutexSignal(((struct SvoxEngine *)engine)->mutex) != 0)
+            if (StarRec_PAL_MutexSignal(engine->mutex) != 0)
                 ret = 1;
         }
         if ((*svox)->engine != 0) {
@@ -40,7 +32,7 @@ int Svox_Close(void *engine, struct Svox **svox)
             }
             if ((*svox)->decoder != 0 && SVOX_CloseChannel((*svox)->engine, &(*svox)->decoder) != 0)
                 ret = 1;
-            if (SVOX_CloseEngine(((struct SvoxEngine *)engine)->system, *svox) != 0) {
+            if (SVOX_CloseEngine(engine->system, *svox) != 0) {
                 ret = 1;
                 (*svox)->state = 0;
             }
@@ -53,9 +45,9 @@ int Svox_Close(void *engine, struct Svox **svox)
             ret = 1;
         if ((*svox)->name != 0 && dynstring_deInit(&(*svox)->name) != 0)
             ret = 1;
-        if ((*svox)->f52[0] != 0 && StarRec_PAL_SemaDeInit((void **)&(*svox)->f52[0]) != 0)
+        if ((*svox)->finishedSema != 0 && StarRec_PAL_SemaDeInit((void **)&(*svox)->finishedSema) != 0)
             ret = 1;
-        if ((*svox)->f52[1] != 0 && StarRec_PAL_SemaDeInit((void **)&(*svox)->f52[1]) != 0)
+        if ((*svox)->consumedSema != 0 && StarRec_PAL_SemaDeInit((void **)&(*svox)->consumedSema) != 0)
             ret = 1;
         if ((*svox)->playMutex != 0 && StarRec_PAL_MutexDeInit((void **)&(*svox)->playMutex) != 0)
             ret = 1;
@@ -63,7 +55,7 @@ int Svox_Close(void *engine, struct Svox **svox)
             internStarRec_PAL_free((*svox)->text);
             (*svox)->text = 0;
         }
-        if ((*svox)->playItem != 0 && Player_Release((struct Player *)engine, &(*svox)->playItem) != 0)
+        if ((*svox)->lingware != 0 && Svox_ReleaseLingware(engine, &(*svox)->lingware) != 0)
             ret = 1;
         if ((*svox)->mutex != 0 && StarRec_PAL_MutexDeInit(&(*svox)->mutex) != 0)
             ret = 1;

@@ -1,0 +1,397 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13SNavPairEntryC1ERKiS1_=0x08052bf8 _ZN10SNavRecordC1Ev=0x081cff18 _ZN12SNavRecord_3C1Ev=0x0820c2ec _ZN12SNavRecord_4C1Ev=0x0820e19c _ZN12SNavRecord_5C1Ev=0x08227758 _ZN12SNavRecord_6C1Ev=0x08228294 _ZN13SNavIntPair_9C1Eii=0x0829b4b4 _ZN14SNavIntPair_10C1Eii=0x0829b534 _ZN14SNavIntPair_11C1Eii=0x0829b5b4 _ZN14SNavIntPair_12C1Eii=0x0829b634 _ZN14SNavIntPair_13C1Eii=0x082c3a58 _ZN19CRoundaboutBaseDataC1Ev=0x082ee108 _ZTV15CRoundaboutBase=0x094685ac _ZN15CRoundaboutBaseC1Ev=0x082ee12c _ZN14SNavIntPair_15C1Eii=0x08302d08 _ZN14SNavIntPair_16C1Eii=0x08302d1a _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN14SNavIntPair_22C1Eii=0x0856d64c _ZN13SNavRecord_13C1Ev=0x08d672ac _ZN13CNavInitObj_6C1Ev=0x08d87a58 _ZN14CNavRingIdListC2Ev=0x08072908 _ZN13CNavInitObj_8C1Ev=0x08dae8f0 _ZN19CSNavHmiTriggerBaseC2Ev=0x08db702c _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN11CCurNodeRefC2Ev=0x08e711e2 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN13SNavRecord_18C1Ev=0x08e913c4 _ZN13SNavRecord_26C1Ev=0x08ef0bc0 */
+
+#pragma interface
+
+#include "CGPointerListBase.h"
+
+struct SNavPairEntry {
+    SNavPairEntry(const int &key, const int &value);
+    int m_key;
+    int m_value;
+};
+
+struct SNavRecord {
+    SNavRecord();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+};
+
+struct SNavRecord_3 {
+    SNavRecord_3();
+
+    int m_0;
+    int m_4;
+    int m_8;
+};
+
+struct SNavRecord_4 {
+    SNavRecord_4();
+
+    int m_0;
+    int m_4;
+};
+
+struct SNavRecord_5 {
+    SNavRecord_5();
+
+    int m_0;
+    int m_4;
+};
+
+struct SNavRecord_6 {
+    SNavRecord_6();
+
+    int m_0;
+    int m_4;
+    int m_8;
+};
+
+struct SNavIntPair_9 {
+    SNavIntPair_9(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_10 {
+    SNavIntPair_10(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_11 {
+    SNavIntPair_11(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_12 {
+    SNavIntPair_12(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_13 {
+    SNavIntPair_13(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct CRoundaboutBaseData {
+    CRoundaboutBaseData();
+    int m_0;
+};
+
+class CRoundaboutBase {
+public:
+    CRoundaboutBase();
+    virtual void vf0();
+
+private:
+    CRoundaboutBaseData m_4;
+};
+
+struct SNavIntPair_15 {
+    SNavIntPair_15(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_16 {
+    SNavIntPair_16(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavIntPair_22 {
+    SNavIntPair_22(int first, int second);
+    int m_first;
+    int m_second;
+};
+
+struct SNavRecord_13 {
+    SNavRecord_13();
+
+    short m_0;
+    short m_2;
+};
+
+class CNavInitObj_6 : public CGPointerListBase {
+public:
+    CNavInitObj_6();
+};
+
+class CNavRingIdList {
+public:
+    CNavRingIdList();
+    int m_base[3];
+};
+
+class CNavInitObj_8 : public CNavRingIdList {
+public:
+    CNavInitObj_8();
+    int m_12;
+};
+
+class CSNavHmiTriggerBase {
+public:
+    CSNavHmiTriggerBase();
+    int m_base;
+};
+
+class CNavInitObj_9 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_9();
+    int m_4;
+};
+
+class CNavInitObj_10 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_10();
+    int m_4;
+};
+
+class CNavInitObj_15 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_15();
+    int m_4;
+};
+
+class CNavInitObj_18 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_18();
+    int m_4;
+};
+
+class CNavInitObj_20 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_20();
+    int m_4;
+};
+
+class CNavInitObj_21 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_21();
+    int m_4;
+};
+
+class CNavInitObj_25 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_25();
+    int m_4;
+};
+
+class CNavInitObj_26 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_26();
+    int m_4;
+};
+
+class CNavInitObj_27 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_27();
+    int m_4;
+};
+
+class CNavInitObj_30 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_30();
+    int m_4;
+};
+
+class CNavInitObj_32 : public CSNavHmiTriggerBase {
+public:
+    CNavInitObj_32();
+    int m_4;
+};
+
+struct SNavRecord_14 {
+    SNavRecord_14();
+
+    int m_0;
+    int m_4;
+};
+
+struct SNavRecord_15 {
+    SNavRecord_15();
+
+    int m_0;
+    int m_4;
+};
+
+struct SNavRecord_16 {
+    SNavRecord_16();
+
+    int m_0;
+    int m_4;
+};
+
+class CCurNodeRef {
+public:
+    CCurNodeRef();
+    int m_base;
+};
+
+class CNavInitObj_36 : public CCurNodeRef {
+public:
+    CNavInitObj_36();
+    int m_4;
+};
+
+struct SNavRecord_18 {
+    SNavRecord_18();
+
+    int m_0;
+    int m_4;
+};
+
+struct SNavRecord_26 {
+    SNavRecord_26();
+
+    int m_0;
+    int m_4;
+};
+
+SNavPairEntry::SNavPairEntry(const int &key, const int &value) : m_key(key), m_value(value)
+{
+}
+
+SNavRecord::SNavRecord() : m_0(0), m_4(0), m_8(0), m_12(0)
+{
+}
+
+SNavRecord_3::SNavRecord_3() : m_0(0), m_4(0), m_8(0)
+{
+}
+
+SNavRecord_4::SNavRecord_4() : m_0(262143), m_4(0)
+{
+}
+
+SNavRecord_5::SNavRecord_5() : m_0(0), m_4(0)
+{
+}
+
+SNavRecord_6::SNavRecord_6() : m_0(0), m_4(-1), m_8(0)
+{
+}
+
+SNavIntPair_9::SNavIntPair_9(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_10::SNavIntPair_10(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_11::SNavIntPair_11(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_12::SNavIntPair_12(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_13::SNavIntPair_13(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+CRoundaboutBase::CRoundaboutBase()
+{
+}
+
+SNavIntPair_15::SNavIntPair_15(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_16::SNavIntPair_16(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavIntPair_22::SNavIntPair_22(int first, int second) : m_first(first), m_second(second)
+{
+}
+
+SNavRecord_13::SNavRecord_13() : m_0(0), m_2(0)
+{
+}
+
+CNavInitObj_6::CNavInitObj_6()
+{
+    m_default = 0;
+}
+
+CNavInitObj_8::CNavInitObj_8() : m_12(0)
+{
+}
+
+CNavInitObj_9::CNavInitObj_9() : m_4(0)
+{
+}
+
+CNavInitObj_10::CNavInitObj_10() : m_4(0)
+{
+}
+
+CNavInitObj_15::CNavInitObj_15() : m_4(0)
+{
+}
+
+CNavInitObj_18::CNavInitObj_18() : m_4(0)
+{
+}
+
+CNavInitObj_20::CNavInitObj_20() : m_4(0)
+{
+}
+
+CNavInitObj_21::CNavInitObj_21() : m_4(0)
+{
+}
+
+CNavInitObj_25::CNavInitObj_25() : m_4(0)
+{
+}
+
+CNavInitObj_26::CNavInitObj_26() : m_4(0)
+{
+}
+
+CNavInitObj_27::CNavInitObj_27() : m_4(0)
+{
+}
+
+CNavInitObj_30::CNavInitObj_30() : m_4(0)
+{
+}
+
+CNavInitObj_32::CNavInitObj_32() : m_4(0)
+{
+}
+
+SNavRecord_14::SNavRecord_14() : m_0(0), m_4(0)
+{
+}
+
+SNavRecord_15::SNavRecord_15() : m_0(0), m_4(0)
+{
+}
+
+SNavRecord_16::SNavRecord_16() : m_0(0), m_4(0)
+{
+}
+
+CNavInitObj_36::CNavInitObj_36() : m_4(0)
+{
+}
+
+SNavRecord_18::SNavRecord_18() : m_0(96), m_4(2)
+{
+}
+
+SNavRecord_26::SNavRecord_26() : m_0(0), m_4(0)
+{
+}

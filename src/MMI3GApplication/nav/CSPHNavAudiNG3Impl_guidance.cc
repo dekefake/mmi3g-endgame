@@ -67,7 +67,7 @@ void CSPHNavAudiNG3Impl::sendCurrentRoute(int reachedDestinations)
     }
 }
 
-void CSPHNavAudiNG3Impl::processEvent(const CNavTimerEvent &event)
+void CSPHNavAudiNG3Impl::processEvent(const CHBTimerEvent &event)
 {
     if (*event.m_timer == m_distanceTimer) {
         if (m_isDistanceSent == 2)

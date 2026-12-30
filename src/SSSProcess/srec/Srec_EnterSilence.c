@@ -1,18 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int next, int class, int nextClass, int f4,
-                        int nextF4) __asm__("FUN_0810dc48");
-void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes,
-                       int node) __asm__("FUN_080c3188");
-
-void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes, int node)
+void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes, int node)
 {
     int insert;
     int delta;
     int end;
     int id;
-    struct SrecModel *model;
+    struct DecoderWord *model;
     unsigned char *classes;
     int *scores;
     int *bestScores;
@@ -20,7 +15,7 @@ void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNo
     int *bestLinks;
     int *previous;
     int *bestPaths;
-    int *groups = phon->models->groups;
+    int *groups = phon->decoder->tones;
     int nstates;
     int k;
     int pos;
@@ -41,8 +36,8 @@ void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNo
     int group;
 
     nstates = phon->nstates;
-    classes = phon->lexicon->classes;
-    model = phon->models->models;
+    classes = phon->net->states;
+    model = phon->decoder->words;
     scores = phon->trace.f0;
     delta = score - scores[path];
     links = phon->trace.links;
@@ -68,20 +63,20 @@ void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNo
                 phone = nodes[phone - 2].phone;
             id = model[phone].id;
             class = id >= 0 ? classes[id] : 4;
-            score += Srec_GetTripleScore(phon->models, phone, nextPhone, class, nextClass, -1, -1);
+            score += Srec_GetTripleScore(phon->decoder, phone, nextPhone, class, nextClass, -1, -1);
         }
         if (!phone)
             return;
-        score += Srec_GetTripleScore(phon->models, phone, silence, class, 10, -1, -1);
+        score += Srec_GetTripleScore(phon->decoder, phone, silence, class, 10, -1, -1);
         insert = nstates - 1;
         if (bestScores[insert] > score) {
             if (groups) {
                 worst = 0;
                 worstScore = 0;
                 count = 0;
-                max = phon->f4576;
-                word = model[silence].id - phon->models->firstWord;
-                group = phon->models->groups[word] & 0xff00;
+                max = phon->nbestAlternatives;
+                word = model[silence].id - phon->decoder->firstWord;
+                group = phon->decoder->tones[word] & 0xff00;
                 for (k = insert; k >= 0; k--) {
                     other = bestLinks[k];
                     if (other > 1)
@@ -89,8 +84,8 @@ void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct SrecNo
                     id = model[other].id;
                     otherClass = id >= 0 ? classes[id] : 4;
                     if (otherClass == 10) {
-                        otherWord = id - phon->models->firstWord;
-                        otherGroup = phon->models->groups[otherWord] & 0xff00;
+                        otherWord = id - phon->decoder->firstWord;
+                        otherGroup = phon->decoder->tones[otherWord] & 0xff00;
                         if (otherGroup == group) {
                             if (!count) {
                                 worst = k;

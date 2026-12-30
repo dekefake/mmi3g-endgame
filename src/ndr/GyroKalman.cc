@@ -40,7 +40,6 @@ static inline int Illegal(const float *f)
     return bad;
 }
 
-void gkMeasureBias(GyroKalman *k, float bias, float r, int force) __asm__("FUN_08077750");
 
 static inline int GpsHeld(CGpsCheck *g)
 {
@@ -1529,21 +1528,15 @@ void GyroKalman::UpdateBias(short temp)
             if (gSenCfg.mUseTempCalib != 0)
                 mBias = k->mBias;
         } else if (gSenCfg.mUseTempCalib != 0 && k->IsValid()) {
-            if (mWheelOk != 0) {
-                int direct = 0;
-                if (direct)
-                    MeasureBias(k->mBias, k->mP[0][0], 1);
-                register void (*m)(GyroKalman *, float, float, int) __asm__ ("r6") = gkMeasureBias;
-                m(this, k->mBias, k->mP[0][0], 1);
-            } else {
+            if (mWheelOk == 0) {
                 mBias = k->mBias;
-                register int one __asm__ ("r9") = 1;
-                mBiasUsed = one;
+                mBiasUsed = 1;
+            } else {
+                MeasureBias(k->mBias, k->mP[0][0], 1);
             }
         }
     }
-    register int z __asm__ ("r4") = 0;
-    mBiasReset = z;
+    mBiasReset = 0;
 }
 
 void GyroKalman::InitNoise()

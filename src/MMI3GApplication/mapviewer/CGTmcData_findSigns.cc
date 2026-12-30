@@ -3,8 +3,8 @@
 #include "CGTmcData.h"
 #include "CHBTrace.h"
 
-extern "C" int pthread_mutex_lock(CHBMutex *mutex);
-extern "C" int pthread_mutex_unlock(CHBMutex *mutex);
+extern "C" int pthread_mutex_lock(CHBMutexPair *mutex);
+extern "C" int pthread_mutex_unlock(CHBMutexPair *mutex);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 CGTmcEventArea intersected(const CGTmcEventArea &first, const CGTmcEventArea &second) __asm__("FUN_08cfd3e4");
 
@@ -94,10 +94,10 @@ struct CGTmcMessageRules {
 };
 
 struct CGTmcDataLock {
-    CGTmcDataLock(CHBMutex &mutex) : m_mutex(&mutex) { pthread_mutex_lock(m_mutex); }
+    CGTmcDataLock(CHBMutexPair &mutex) : m_mutex(&mutex) { pthread_mutex_lock(m_mutex); }
     ~CGTmcDataLock() { pthread_mutex_unlock(m_mutex); }
 
-    CHBMutex *m_mutex;
+    CHBMutexPair *m_mutex;
 };
 
 static inline bool isEmpty(const CGTmcEventArea &area)

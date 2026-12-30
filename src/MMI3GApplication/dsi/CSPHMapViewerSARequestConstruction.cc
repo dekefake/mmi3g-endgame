@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18ConfigureFlagsListD1Ev=0x09056a78 _ZN9CHBStringD1Ev=0x08077774 _ZN14VisiblePOIListD1Ev=0x08562a64 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN26CSPHMapViewerSARequestDataD1Ev=0x09056ae0 _ZN22CSPHMapViewerSARequestD1Ev=0x09056bf8 _ZN14ScreenViewPortC1ERKS_=0x09052bc0 _ZN21ScreenViewportSettingC1ERKS_=0x090586cc _ZN11MapLocationC2ERKS_=0x0856a454 _ZN14LocationTargetC1ERKS_=0x09058768 _ZN16CVisiblePoisBaseC2Ev=0x09058368 _ZN11VisiblePoisC1ERKS_=0x090587b4 _ZN9CHBStringC2ERKS_=0x08078b38 _ZN14DistanceStringC1ERKS_=0x090587c8 */
 
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    int m_0;
-};
+#include "CHBString.h"
 
 class CNaviContainer {
 public:

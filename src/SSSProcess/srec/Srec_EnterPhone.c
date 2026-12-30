@@ -4,17 +4,10 @@
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_clearall(struct bitarray *bits);
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-void Srec_131(struct SrecPhon *phon, int index, int score) __asm__("FUN_080c16c4");
-int Srec_132(struct SrecPhon *phon, int node, struct SrecBlock *block) __asm__("FUN_080c18cc");
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int next, int class, int nextClass, int f4,
-                        int nextF4) __asm__("FUN_0810dc48");
-void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes,
-                     int node) __asm__("FUN_080c1a8c");
 
 const int srec_wordClass = 2;
 
-void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode *nodes, int node)
+void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes, int node)
 {
     int insert;
     int delta;
@@ -24,7 +17,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
     int class;
     int id;
     int beam;
-    struct SrecModel *model;
+    struct DecoderWord *model;
     unsigned char *classes;
     int *scores;
     int *bestScores;
@@ -49,7 +42,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
     int nextClass;
     int found;
     int first = node;
-    struct SrecNode current = nodes[node];
+    struct StarRecCand current = nodes[node];
     int result = current.phone;
     int sibling;
     int next;
@@ -72,10 +65,10 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
     int mode = 0;
 
     *nvalues = 0;
-    nextF4 = nodes[node].f4;
+    nextF4 = nodes[node].index;
     nstates = phon->nstates;
-    classes = phon->lexicon->classes;
-    model = phon->models->models;
+    classes = phon->net->states;
+    model = phon->decoder->words;
     id = model[result].id;
     class = classes[id];
     end = path / nstates;
@@ -99,15 +92,15 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
         score = scores[pos] + delta;
         phone = links[pos];
         if (phone < 0) {
-            found = Srec_130(phone, phon);
+            found = Srec_GetSetNode(phone, phon);
             phone = nodes[found].phone;
-            f4 = nodes[found].f4;
+            f4 = nodes[found].index;
         } else if (phone > 1) {
             found = phone;
             phone = nodes[found - 2].phone;
-            f4 = nodes[found - 2].f4;
+            f4 = nodes[found - 2].index;
         } else {
-            f4 = nodes[phone].f4;
+            f4 = nodes[phone].index;
         }
         id = model[phone].id;
         phoneClass = id >= 0 ? classes[id] : 4;
@@ -117,19 +110,19 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
             pos = previous[pos];
             phone = links[pos];
             if (phone < 0) {
-                found = Srec_130(phone, phon);
+                found = Srec_GetSetNode(phone, phon);
                 phone = nodes[found].phone;
-                f4 = nodes[found].f4;
+                f4 = nodes[found].index;
             } else if (phone > 1) {
                 found = phone;
                 phone = nodes[found - 2].phone;
-                f4 = nodes[found - 2].f4;
+                f4 = nodes[found - 2].index;
             } else {
-                f4 = nodes[phone].f4;
+                f4 = nodes[phone].index;
             }
             id = model[phone].id;
             phoneClass = id >= 0 ? classes[id] : 4;
-            score += Srec_GetTripleScore(phon->models, phone, nextPhone, phoneClass, nextClass, f4, nextF4);
+            score += Srec_GetTripleScore(phon->decoder, phone, nextPhone, phoneClass, nextClass, f4, nextF4);
         }
         if (!phone)
             return;
@@ -140,14 +133,14 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
         a = phone;
         phone = links[pos];
         next = first;
-        nextF4 = nodes[next].f4;
+        nextF4 = nodes[next].index;
         if (nodes[next].next >= 0)
             several = 1;
         mode = 0;
         any = 0;
         while (next >= 0) {
             sibling = nodes[next].phone;
-            nextF4 = nodes[next].f4;
+            nextF4 = nodes[next].index;
             next = nodes[next].next;
             id = model[sibling].id;
             class = id >= 0 ? classes[id] : 4;
@@ -167,11 +160,11 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                     } else {
                         bit++;
                         b = nodes[member].phone;
-                        f4 = nodes[member].f4;
+                        f4 = nodes[member].index;
                         member = nodes[member].next;
                         id = model[b].id;
                         phoneClass = b >= 0 ? classes[id] : 4;
-                        triple = Srec_GetTripleScore(phon->models, b, sibling, phoneClass, class, f4, nextF4);
+                        triple = Srec_GetTripleScore(phon->decoder, b, sibling, phoneClass, class, f4, nextF4);
                         if (triple <= limit) {
                             j = 0;
                             while (*nvalues > j) {
@@ -198,10 +191,10 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                     if (*nvalues > 1) {
                         several = 1;
                         for (j = 0; *nvalues > j; j++)
-                            Srec_131(phon, index, values[j]);
+                            Srec_AddBlockScore(phon, index, values[j]);
                     } else if (*nvalues == 1) {
                         if (several) {
-                            Srec_131(phon, index, *values);
+                            Srec_AddBlockScore(phon, index, *values);
                         } else {
                             base += *values;
                             mode = 2;
@@ -210,13 +203,13 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                 }
             } else {
                 if (several) {
-                    triple = Srec_GetTripleScore(phon->models, a, sibling, phoneClass, class, f4, nextF4);
+                    triple = Srec_GetTripleScore(phon->decoder, a, sibling, phoneClass, class, f4, nextF4);
                     if (triple > limit)
                         continue;
-                    Srec_131(phon, index, triple);
+                    Srec_AddBlockScore(phon, index, triple);
                     mode = 1;
                 } else {
-                    base += Srec_GetTripleScore(phon->models, a, sibling, phoneClass, class, f4, nextF4);
+                    base += Srec_GetTripleScore(phon->decoder, a, sibling, phoneClass, class, f4, nextF4);
                     mode = 2;
                 }
             }
@@ -236,7 +229,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                 if (phon->history.f0[insert] <= score)
                     continue;
                 if ((*blocks)[i].f8 > 1) {
-                    result = Srec_132(phon, first, &(*blocks)[i]);
+                    result = Srec_AddNodeSet(phon, first, &(*blocks)[i]);
                     class = result > 1 ? classes[model[result].id] : 4;
                 } else {
                     int entry = first;
@@ -260,7 +253,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                 bestLink = bestLinks[k];
                 b = bestLink;
                 if (b < 0) {
-                    found = Srec_130(bestLink, phon);
+                    found = Srec_GetSetNode(bestLink, phon);
                     b = nodes[found].phone;
                 } else if (b > 1) {
                     b = nodes[b - 2].phone;
@@ -275,7 +268,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                     bestLink = links[bestPath];
                     b = bestLink;
                     if (b < 0) {
-                        found = Srec_130(bestLink, phon);
+                        found = Srec_GetSetNode(bestLink, phon);
                         b = nodes[found].phone;
                     } else if (b > 1) {
                         b = nodes[b - 2].phone;
@@ -292,7 +285,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                     link = links[linkPath];
                     a = link;
                     if (a < 0) {
-                        found = Srec_130(link, phon);
+                        found = Srec_GetSetNode(link, phon);
                         a = nodes[found].phone;
                     } else if (a > 1) {
                         a = nodes[a - 2].phone;
@@ -311,14 +304,14 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                         continue;
                     a = link;
                     if (a < 0) {
-                        found = Srec_130(link, phon);
+                        found = Srec_GetSetNode(link, phon);
                         a = nodes[found].phone;
                     } else if (a > 1) {
                         a = nodes[a - 2].phone;
                     }
                     b = bestLink;
                     if (b < 0) {
-                        found = Srec_130(bestLink, phon);
+                        found = Srec_GetSetNode(bestLink, phon);
                         b = nodes[found].phone;
                     } else if (b > 1) {
                         b = nodes[b - 2].phone;
@@ -336,7 +329,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                         link = links[linkPath];
                         a = link;
                         if (a < 0) {
-                            found = Srec_130(link, phon);
+                            found = Srec_GetSetNode(link, phon);
                             a = nodes[found].phone;
                         } else if (a > 1) {
                             a = nodes[a - 2].phone;
@@ -347,7 +340,7 @@ void Srec_EnterPhone(struct SrecPhon *phon, int score, int path, struct SrecNode
                         bestLink = links[bestPath];
                         b = bestLink;
                         if (b < 0) {
-                            found = Srec_130(bestLink, phon);
+                            found = Srec_GetSetNode(bestLink, phon);
                             b = nodes[found].phone;
                         } else if (b > 1) {
                             b = nodes[b - 2].phone;

@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCarPresCtrl00C2Ev=0x08075388 _ZN14CCarPresCtrl00D2Ev=0x080753b4 _ZN19CCarKombiPresCtrl20C2Ev=0x09155c00 _ZN19CCarKombiPresCtrl20D2Ev=0x09155d34 _ZN23CSPHPersistenceListenerC2Ev=0x0871a370 _ZN23CSPHPersistenceListenerD2Ev=0x0871a394 _ZN19CCarKombiBAPHandlerC1EP19CCarKombiPresCtrl20=0x08864784 _ZN20CCarKombiCDEFHandlerC1EP19CCarKombiPresCtrl20=0x0886049c _ZTV17CCarKombiPresCtrl=0x09671da4 _ZN17CCarKombiPresCtrlC1Ev=0x0885c7e4 _ZN17CCarKombiPresCtrlD1Ev=0x0885c928 _ZN17CCarKombiPresCtrlD0Ev=0x0885c9f0 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn576_N17CCarKombiPresCtrlD1Ev=0x0885c90c _ZThn20_N17CCarKombiPresCtrlD1Ev=0x0885c91c _ZThn576_N17CCarKombiPresCtrlD0Ev=0x0885c9d4 _ZThn20_N17CCarKombiPresCtrlD0Ev=0x0885c9e4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN19CCarKombiPresCtrl20C2Ev=0x09155c00 _ZN19CCarKombiPresCtrl20D2Ev=0x09155d34 _ZN23CSPHPersistenceListenerC2Ev=0x0871a370 _ZN23CSPHPersistenceListenerD2Ev=0x0871a394 _ZN19CCarKombiBAPHandlerC1EP19CCarKombiPresCtrl20=0x08864784 _ZN20CCarKombiCDEFHandlerC1EP19CCarKombiPresCtrl20=0x0886049c _ZTV17CCarKombiPresCtrl=0x09671da4 _ZN17CCarKombiPresCtrlC1Ev=0x0885c7e4 _ZN17CCarKombiPresCtrlD1Ev=0x0885c928 _ZN17CCarKombiPresCtrlD0Ev=0x0885c9f0 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn576_N17CCarKombiPresCtrlD1Ev=0x0885c90c _ZThn20_N17CCarKombiPresCtrlD1Ev=0x0885c91c _ZThn576_N17CCarKombiPresCtrlD0Ev=0x0885c9d4 _ZThn20_N17CCarKombiPresCtrlD0Ev=0x0885c9e4 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned int size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -10,13 +11,6 @@ extern const CHBTraceInfo traceKombiPresCtrl __asm__("d_09cfe440");
 extern const char sKombiPresCtrlFile[] __asm__("s_09671f10");
 extern const char sPersistenceProxyNull[] __asm__("s_09671ef0");
 extern const char sPersistencePresCtrl[] __asm__("s_09671edc");
-
-class CCarPresCtrl00 {
-public:
-    CCarPresCtrl00();
-    virtual ~CCarPresCtrl00();
-    char m_pad4[16];
-};
 
 class CCarKombiPresCtrl20 {
 public:
@@ -99,7 +93,7 @@ public:
     char m_pad4[56];
 };
 
-class CCarKombiPresCtrl : public CCarPresCtrl00, public CCarKombiPresCtrl20, public CSPHPersistenceListener {
+class CCarKombiPresCtrl : public CHBObject, public CCarKombiPresCtrl20, public CSPHPersistenceListener {
 public:
     CCarKombiPresCtrl();
     virtual ~CCarKombiPresCtrl();
@@ -155,4 +149,10 @@ CCarKombiPresCtrl::~CCarKombiPresCtrl()
         m_persistence->removeListener(this);
         CSPHPersistenceProxy::release(sPersistencePresCtrl);
     }
+}
+
+CCarKombiPresCtrl *createCCarKombiPresCtrl() __asm__("FUN_0804e16c");
+CCarKombiPresCtrl *createCCarKombiPresCtrl()
+{
+    return new CCarKombiPresCtrl;
 }

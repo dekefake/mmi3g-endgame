@@ -171,6 +171,7 @@ private:
 class CSPHNavLanguage {
 public:
     void responseSetLanguage(const int &result) __asm__("FUN_08584994");
+    void responseAFA_TriggerVoiceOutputExResult(const int &result, int handle) __asm__("FUN_08584af4");
     void requestAFA_TriggerVoiceOutputExFailed(int result) __asm__("FUN_08584a64");
     void requestSetLanguageFailed(int result) __asm__("FUN_08584b84");
     CHBString languageName(const CLanguageCode &code) __asm__("FUN_08584c10");
@@ -188,7 +189,7 @@ public:
     void setSpeaking(int isSpeaking) __asm__("FUN_08585b40");
     void setGuidanceActive(int isActive) __asm__("FUN_08585b5c");
     void setCurrentSpeaker(unsigned char id) __asm__("FUN_085858f0");
-    void processEvent(const CNavTimerEvent &event) __asm__("FUN_08585c08");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_08585c08");
     void setAvailableNavLanguages(const CNavSpeakerList &languages) __asm__("FUN_08585cd0");
 
 private:

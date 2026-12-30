@@ -28,7 +28,7 @@ void CInfotainmentRecorderPresCtrl::requestLogMessage(const int &component, cons
                                                       const int &line, const int &count, const int &flags,
                                                       const CHBString &text)
 {
-    logMessage(component, level, code, line, count, flags, text.text(), 0, 0);
+    logMessage(component, level, code, line, count, flags, text.c_str(), 0, 0);
 }
 
 void CInfotainmentRecorderPresCtrl::requestLogEnvironment(const unsigned &kind)

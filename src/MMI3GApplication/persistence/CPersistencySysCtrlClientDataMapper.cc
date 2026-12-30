@@ -87,7 +87,7 @@ int CPersistencySysCtrlClientDataMapper::storeProfileData(int setId, const CPers
 void CPersistencySysCtrlClientDataMapper::traceUpdate(const CHBMessage *msg)
 {
     CHBTrace trace(&tiGlobal);
-    switch (msg->updateId()) {
+    switch (msg->id()) {
     case 0:
         trace.info(sRequestStoreGeneralData, m_name.c_str());
         break;
@@ -122,7 +122,7 @@ void CPersistencySysCtrlClientDataMapper::traceUpdate(const CHBMessage *msg)
         trace.info(sNop, m_name.c_str());
         break;
     default:
-        trace.info(sUnexpected, m_name.c_str(), msg->updateId());
+        trace.info(sUnexpected, m_name.c_str(), msg->id());
         break;
     }
 }

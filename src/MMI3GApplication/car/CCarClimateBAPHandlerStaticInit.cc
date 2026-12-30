@@ -1,0 +1,59 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x0884dbb0 _GLOBAL__I_constructorTrace=0x0884db94 _Z41__static_initialization_and_destruction_0ii=0x0884d6fc _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cfdbec isFuncAvailableTrace=0x09cfdacc mapEnumDsiInhaltToLogDevIndexInhaltTrace=0x09cfdb08 mapEnumIndexInhaltToDsiInhaltTrace=0x09cfdafc processConnectedTrace=0x09cfdbe0 processDisconnectedTrace=0x09cfdbd4 processStatusACMasterAirDistributionLeftTrace=0x09cfdb80 processStatusACMasterAirDistributionRightTrace=0x09cfdb74 processStatusACMasterAirVolumeLeftTrace=0x09cfdb68 processStatusACMasterAirVolumeRightTrace=0x09cfdb5c processStatusACMasterCapabilitiesTrace=0x09cfdb98 processStatusACMasterConfigurationTrace=0x09cfdba4 processStatusACMasterSeatCapabilitiesTrace=0x09cfdb38 processStatusACMasterSetupInfoTrace=0x09cfdb8c processStatusACMasterSyncModeTrace=0x09cfdb44 processStatusACMasterTemperatureUnitTrace=0x09cfdb50 processStatusACMasterTrace=0x09cfdbbc processStatusAUXHeaterCapabilitiesTrace=0x09cfdb20 processStatusMultiPopupFSGRequestTrace=0x09cfdb14 processStatusStandheizungAUXTimerStatusTrace=0x09cfdb2c processStatusStandheizungTrace=0x09cfdbb0 sendAUXTimerTrace=0x09cfdad8 sendSwitchAUXAuxHeaterTrace=0x09cfdaf0 sendSwitchAUXHeaterTrace=0x09cfdbc8 sendSwitchAUXVantilationTrace=0x09cfdae4 setHMIIsReadyTrace=0x09cfdab4 setTempmetricTrace=0x09cfdac0 */
+#include "CHBTraceInfo.h"
+
+extern const char constructorTraceName[] __asm__("s_0966a3cc");
+extern const char processConnectedTraceName[] __asm__("s_0966a41c");
+extern const char processDisconnectedTraceName[] __asm__("s_0966a470");
+extern const char sendSwitchAUXHeaterTraceName[] __asm__("s_0966a4c8");
+extern const char processStatusACMasterTraceName[] __asm__("s_0966a520");
+extern const char processStatusStandheizungTraceName[] __asm__("s_0966a578");
+extern const char processStatusACMasterConfigurationTraceName[] __asm__("s_0966a5d4");
+extern const char processStatusACMasterCapabilitiesTraceName[] __asm__("s_0966a63c");
+extern const char processStatusACMasterSetupInfoTraceName[] __asm__("s_0966a6a0");
+extern const char processStatusACMasterAirDistributionLeftTraceName[] __asm__("s_0966a704");
+extern const char processStatusACMasterAirDistributionRightTraceName[] __asm__("s_0966a770");
+extern const char processStatusACMasterAirVolumeLeftTraceName[] __asm__("s_0966a7dc");
+extern const char processStatusACMasterAirVolumeRightTraceName[] __asm__("s_0966a844");
+extern const char processStatusACMasterTemperatureUnitTraceName[] __asm__("s_0966a8ac");
+extern const char processStatusACMasterSyncModeTraceName[] __asm__("s_0966a914");
+extern const char processStatusACMasterSeatCapabilitiesTraceName[] __asm__("s_0966a974");
+extern const char processStatusStandheizungAUXTimerStatusTraceName[] __asm__("s_0966a9dc");
+extern const char processStatusAUXHeaterCapabilitiesTraceName[] __asm__("s_0966aa48");
+extern const char processStatusMultiPopupFSGRequestTraceName[] __asm__("s_0966aab0");
+extern const char mapEnumDsiInhaltToLogDevIndexInhaltTraceName[] __asm__("s_0966ab14");
+extern const char mapEnumIndexInhaltToDsiInhaltTraceName[] __asm__("s_0966ab7c");
+extern const char sendSwitchAUXAuxHeaterTraceName[] __asm__("s_0966abdc");
+extern const char sendSwitchAUXVantilationTraceName[] __asm__("s_0966ac38");
+extern const char sendAUXTimerTraceName[] __asm__("s_0966ac94");
+extern const char isFuncAvailableTraceName[] __asm__("s_0966ace4");
+extern const char setTempmetricTraceName[] __asm__("s_0966ad38");
+extern const char setHMIIsReadyTraceName[] __asm__("s_0966ad88");
+
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo processConnectedTrace(processConnectedTraceName);
+CHBTraceInfo processDisconnectedTrace(processDisconnectedTraceName);
+CHBTraceInfo sendSwitchAUXHeaterTrace(sendSwitchAUXHeaterTraceName);
+CHBTraceInfo processStatusACMasterTrace(processStatusACMasterTraceName);
+CHBTraceInfo processStatusStandheizungTrace(processStatusStandheizungTraceName);
+CHBTraceInfo processStatusACMasterConfigurationTrace(processStatusACMasterConfigurationTraceName);
+CHBTraceInfo processStatusACMasterCapabilitiesTrace(processStatusACMasterCapabilitiesTraceName);
+CHBTraceInfo processStatusACMasterSetupInfoTrace(processStatusACMasterSetupInfoTraceName);
+CHBTraceInfo processStatusACMasterAirDistributionLeftTrace(processStatusACMasterAirDistributionLeftTraceName);
+CHBTraceInfo processStatusACMasterAirDistributionRightTrace(processStatusACMasterAirDistributionRightTraceName);
+CHBTraceInfo processStatusACMasterAirVolumeLeftTrace(processStatusACMasterAirVolumeLeftTraceName);
+CHBTraceInfo processStatusACMasterAirVolumeRightTrace(processStatusACMasterAirVolumeRightTraceName);
+CHBTraceInfo processStatusACMasterTemperatureUnitTrace(processStatusACMasterTemperatureUnitTraceName);
+CHBTraceInfo processStatusACMasterSyncModeTrace(processStatusACMasterSyncModeTraceName);
+CHBTraceInfo processStatusACMasterSeatCapabilitiesTrace(processStatusACMasterSeatCapabilitiesTraceName);
+CHBTraceInfo processStatusStandheizungAUXTimerStatusTrace(processStatusStandheizungAUXTimerStatusTraceName);
+CHBTraceInfo processStatusAUXHeaterCapabilitiesTrace(processStatusAUXHeaterCapabilitiesTraceName);
+CHBTraceInfo processStatusMultiPopupFSGRequestTrace(processStatusMultiPopupFSGRequestTraceName);
+CHBTraceInfo mapEnumDsiInhaltToLogDevIndexInhaltTrace(mapEnumDsiInhaltToLogDevIndexInhaltTraceName);
+CHBTraceInfo mapEnumIndexInhaltToDsiInhaltTrace(mapEnumIndexInhaltToDsiInhaltTraceName);
+CHBTraceInfo sendSwitchAUXAuxHeaterTrace(sendSwitchAUXAuxHeaterTraceName);
+CHBTraceInfo sendSwitchAUXVantilationTrace(sendSwitchAUXVantilationTraceName);
+CHBTraceInfo sendAUXTimerTrace(sendAUXTimerTraceName);
+CHBTraceInfo isFuncAvailableTrace(isFuncAvailableTraceName);
+CHBTraceInfo setTempmetricTrace(setTempmetricTraceName);
+CHBTraceInfo setHMIIsReadyTrace(setHMIIsReadyTraceName);

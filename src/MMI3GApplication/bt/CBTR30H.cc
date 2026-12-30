@@ -116,13 +116,13 @@ void Fsm08973c14::exitState(int s)
         m_sub[7] = 8;
         break;
     case 13: {
-        register char *p __asm__("r2") = (char *)this;
+        char *p = (char *)this;
         __asm__ volatile("add #72,%0" : "+r"(p));
         *(int *)p = 14;
         break;
     }
     case 17: {
-        register char *p __asm__("r2") = (char *)this;
+        char *p = (char *)this;
         __asm__ volatile("add #88,%0" : "+r"(p));
         *(int *)p = 18;
         break;
@@ -162,19 +162,19 @@ void Fsm0881a774::exitState(int s)
         m_sub[6] = 7;
         break;
     case 8: {
-        register char *p __asm__("r2") = (char *)this;
+        char *p = (char *)this;
         __asm__ volatile("add #68,%0" : "+r"(p));
         *(int *)p = 9;
         break;
     }
     case 10: {
-        register char *p __asm__("r2") = (char *)this;
+        char *p = (char *)this;
         __asm__ volatile("add #76,%0" : "+r"(p));
         *(int *)p = 11;
         break;
     }
     case 13: {
-        register char *p __asm__("r2") = (char *)this;
+        char *p = (char *)this;
         __asm__ volatile("add #88,%0" : "+r"(p));
         *(int *)p = 16;
         break;

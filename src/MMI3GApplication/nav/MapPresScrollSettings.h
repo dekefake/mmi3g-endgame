@@ -52,7 +52,13 @@ public:
     CMapScrollValue *mode() __asm__("FUN_085690a0");
 
 private:
-    int m_0[49];
+    char m_0[28];
+    CMapScrollValue m_frameRate;
+    char m_pad29[27];
+    CMapScrollValue m_timeInterval;
+    char m_pad57[27];
+    CMapScrollValue m_speed1;
+    char m_pad85[111];
 };
 
 class CMapScrollClient {

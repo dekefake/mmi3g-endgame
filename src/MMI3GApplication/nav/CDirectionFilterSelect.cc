@@ -16,6 +16,7 @@ private:
 class CDirectionFilter {
 public:
     void select(const SCandidate *candidate) __asm__("FUN_0820e9d4");
+    int mode() const __asm__("FUN_0820e268");
 
 private:
     int m_0[200];
@@ -33,4 +34,9 @@ void CDirectionFilter::select(const SCandidate *candidate)
     m_types.read(candidate->m_segment, m_options);
     memcpy(&m_candidate, candidate, sizeof(SCandidate));
     m_found = m_types.find(m_type);
+}
+
+int CDirectionFilter::mode() const
+{
+    return m_mode;
 }

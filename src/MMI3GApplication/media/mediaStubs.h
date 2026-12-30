@@ -2,7 +2,7 @@
 #define MEDIASTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CMediaList.h"
 #include "../object/CMlDeviceInfoAttribute1.h"
 #include "../object/CMlDeviceList.h"

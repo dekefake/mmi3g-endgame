@@ -47,7 +47,9 @@ public:
     const CTmcCoordinatesList &positions() const __asm__("FUN_080f6b7a");
 
 private:
-    int m_0[38];
+    int m_0[22];
+    CTmcCoordinatesList m_positions;
+    int m_pad112[10];
 };
 
 class CTmcMessageList {

@@ -1,0 +1,101 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+#pragma interface
+
+class IMapviewerSelfVoid {
+public:
+    virtual void vf0(int b, int c, int d);
+    virtual void vf4(int b, int c, int d);
+    virtual void vf8(int b, int c, int d);
+    virtual void vfc(int b, int c, int d);
+    virtual void vf10(int b, int c, int d);
+    virtual void vf14(int b, int c, int d);
+    virtual void vf18(int b, int c, int d);
+    virtual void vf1c(int b, int c, int d);
+    virtual void vf20(int b, int c, int d);
+    virtual void vf24(int b, int c, int d);
+    virtual void vf28(int b, int c, int d);
+    virtual void vf2c(int b, int c, int d);
+    virtual void vf30(int b, int c, int d);
+};
+
+class CHBPOSIXDevice {
+public:
+    int onEvent(int b) __asm__("FUN_08c75968");
+};
+
+int applyCMapviewerService_2(int stream, CHBPOSIXDevice *obj, int c, int d) __asm__("FUN_08c83ae8");
+class CMapviewerService_3 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08cf6e88");
+};
+
+class CMapviewerWrap : public CMapviewerService_3 {
+public:
+    int call(int unused, int c, int d) __asm__("FUN_08cf6eac");
+};
+
+class CMapviewerService_4 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08cf6f34");
+};
+
+class CMapviewerWrap_2 : public CMapviewerService_4 {
+public:
+    int call(int unused, int c, int d) __asm__("FUN_08cf6f58");
+};
+
+class CMapviewerService_5 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08cf6fe0");
+};
+
+class CMapviewerWrap_3 : public CMapviewerService_5 {
+public:
+    int call(int unused, int c, int d) __asm__("FUN_08cf7004");
+};
+
+class CMapviewerService_6 {
+public:
+    int invoke(int b, int c, int d) __asm__("FUN_08d5dfa4");
+};
+
+class CMapviewerWrap_4 : public CMapviewerService_6 {
+public:
+    int call(int unused, int c, int d) __asm__("FUN_08d5e00c");
+};
+
+class CMapviewerDispatch : public IMapviewerSelfVoid {
+public:
+    void dispatch(int b, int c, int d) __asm__("FUN_093302de");
+};
+
+int applyCMapviewerService_2(int stream, CHBPOSIXDevice *obj, int c, int d)
+{
+    return obj->onEvent(stream);
+}
+
+int CMapviewerWrap::call(int unused, int c, int d)
+{
+    return CMapviewerService_3::invoke(0, c, d);
+}
+
+int CMapviewerWrap_2::call(int unused, int c, int d)
+{
+    return CMapviewerService_4::invoke(0, c, d);
+}
+
+int CMapviewerWrap_3::call(int unused, int c, int d)
+{
+    return CMapviewerService_5::invoke(0, c, d);
+}
+
+int CMapviewerWrap_4::call(int unused, int c, int d)
+{
+    return CMapviewerService_6::invoke(32, c, d);
+}
+
+void CMapviewerDispatch::dispatch(int b, int c, int d)
+{
+    vf30(b, c, d);
+}

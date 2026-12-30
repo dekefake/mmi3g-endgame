@@ -69,7 +69,7 @@ void CHBSyncRoutingStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBSyncRoutingStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_attributes.m_availableChannels = availableChannels();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_BOUNDARY:
@@ -78,7 +78,7 @@ void CHBSyncRoutingStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBSyncRoutingStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_attributes.m_boundary = boundary();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     }
@@ -176,4 +176,12 @@ void CHBSyncRoutingProxy::handleMessage(const CHBSyncRoutingMessage &message)
     }
     }
     dispatch(attribute, id, type, message.m_sequence);
+}
+
+void CHBSyncRoutingStub::setBoundary(unsigned char value)
+{
+    if (m_boundaryState == 2 && m_attributes.m_boundary == value)
+        return;
+    m_attributes.m_boundary = value;
+    sendAttribute(ATTRIBUTE_BOUNDARY);
 }

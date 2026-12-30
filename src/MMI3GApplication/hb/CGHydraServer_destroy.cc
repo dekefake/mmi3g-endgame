@@ -1,6 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CGHydraServerD1Ev=0x080afcf4 _ZN13CGHydraServerD0Ev=0x080afaf4 _ZTV13CGHydraServer=0x093db578 _ZN9CHBObjectD2Ev=0x080753b4 _ZN16CHydraServerStubD2Ev=0x08c87c68 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN14CHydraRequestsD1Ev=0x0805f374 _ZN15CHBSharedMemoryD1Ev=0x08c7b53c _ZN14CHydraDatabaseD1Ev=0x080b7730 _ZdlPv=0x0807e414 _ZThn632_N13CGHydraServerD1Ev=0x080afcd8 _ZThn20_N13CGHydraServerD1Ev=0x080afce8 _ZThn632_N13CGHydraServerD0Ev=0x080afad8 _ZThn20_N13CGHydraServerD0Ev=0x080afae8 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+#include "CHBStringList.h"
+#include "CHBObject.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -52,30 +57,6 @@ enum { CGTRACE_WARNING = 2, CGTRACE_START = 16, CGTRACE_CALL = 32, CGTRACE_CHANG
         }                                                                                                              \
     } while (0)
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-
-private:
-    int m_4[4];
-};
-
 class CHydraServerStub {
 public:
     virtual ~CHydraServerStub();
@@ -115,27 +96,6 @@ public:
 
 private:
     int m_4[152];
-};
-
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-private:
-    int m_0[6];
-};
-
-class CHBStringList {
-public:
-    ~CHBStringList();
-
-private:
-    int m_0[4];
 };
 
 class CHydraRequests {
@@ -208,9 +168,25 @@ static inline void releaseHydra()
 class CGHydraServer : public CHBObject, public CHydraServerStub, public CHBTimerListener {
 public:
     virtual ~CGHydraServer();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2c();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3c();
+    virtual void vf40();
+    virtual void vf44();
 
 private:
-    int m_636[4];
+    int m_648;
     CHBSharedMemory *m_memory;
     int m_656;
     CHydraDatabase *m_database;
@@ -220,7 +196,9 @@ private:
     CHydraRequests m_requests;
     CHBStringList m_names;
     CHBTimer m_queueTimer;
+    int m_pad9[2];
     CHBTimer m_resourceTimer;
+    int m_pad[2];
     int m_916[4];
     CHBTimer m_statusTimer;
 };

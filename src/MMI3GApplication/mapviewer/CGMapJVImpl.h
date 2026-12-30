@@ -4,15 +4,7 @@
 #pragma interface
 
 #include "CGMapJVView.h"
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_0[4];
-};
+#include "CHBObject.h"
 
 class CGMapViewerJVStub {
 public:

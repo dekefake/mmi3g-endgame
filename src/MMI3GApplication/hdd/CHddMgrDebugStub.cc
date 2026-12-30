@@ -2,7 +2,7 @@
 /* asmtree-syms: _ZN19CHddMgrDebugFailureC1ERK10CHBProcessij=0x08538aec */
 void *operator new(unsigned) throw() __asm__("FUN_0807e738");
 
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CHddMgrDebugFailure : public CHBStubMessage {
 public:
@@ -12,8 +12,9 @@ private:
     char m_data[28];
 };
 
-class CHddMgrDebugStub : public CHBStub {
+class CHddMgrDebugStub : public CHBStubBase {
 public:
+    CHddMgrDebugStub();
     void requestFailed(unsigned id) __asm__("FUN_08537750");
 
 private:

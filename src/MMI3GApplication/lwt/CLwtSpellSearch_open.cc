@@ -42,14 +42,13 @@ void SLwtSpellCharacters::open(CLwtSpellCursor *cursor, const char *text, int is
     m_amount = 0;
     m_text[0] = 0;
     m_characters[1] = 0;
-    position = 0;
     prefixLength = textLength(text);
     m_length = prefixLength;
+    position = 0;
     remaining = TextSize - 1;
     m_isFinished = (cursor->count() == 1);
     const char *current = m_isFinished ? cursor->next() : text;
     if (current) {
-        __asm__("" : : "r"(position));
         position = copyText(m_text, current, TextSize);
         remaining = remaining - position;
     }

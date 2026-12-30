@@ -10,7 +10,7 @@ int SAIPConfData_GetSSEFrameSize(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "SSE_FrameSize", 0, 0, 236, 118,
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "SSE_FrameSize", 0, 0, 236, 118,
                                              value) != 0)
             ret = 6;
     }

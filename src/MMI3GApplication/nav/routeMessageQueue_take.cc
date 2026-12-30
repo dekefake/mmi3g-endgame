@@ -58,3 +58,16 @@ int CNavCoreRecorder::position()
         return -1;
     return m_position;
 }
+
+struct SKdvWayPos {
+    char m_unused0[680];
+    char m_680;
+};
+
+void clearWayInfo(char *) __asm__("FUN_08ecc264");
+void toWayStart(SKdvWayPos *pos) __asm__("FUN_08ecd44c");
+
+void toWayStart(SKdvWayPos *pos)
+{
+    clearWayInfo(&pos->m_680);
+}

@@ -1,181 +1,57 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-
-struct CEvTime;
-class CRequestInfo;
-class CParameterInfo;
-typedef void (*RequestHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *trace, const char *name) __asm__("FUN_0807c028");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-void parameterInfoInit(CParameterInfo *info, CRequestInfo *request, const char *name, int direction) __asm__("FUN_0807b720");
-void parameterInfoFini(CParameterInfo *info) __asm__("FUN_0807b794");
-void evTimeCopy(CEvTime *time, const CEvTime *from) __asm__("FUN_08084d7e");
-void evTimeFini(CEvTime *time) __asm__("FUN_08084da2");
-
-extern CEvTime wavePlayerTimeout __asm__("d_09d08970");
-extern const CEvTime zeroTime __asm__("d_09a6b5e8");
-extern const CHBTraceInfo traceCtor __asm__("d_09d08964");
-extern const char textCtor[] __asm__("s_0971978c");
-extern const CHBTraceInfo traceRequestAudioTrigger __asm__("d_09d08958");
-extern const char textRequestAudioTrigger[] __asm__("s_097197cc");
-extern const CHBTraceInfo traceRequestAudioTriggerDefaultTone __asm__("d_09d0894c");
-extern const char textRequestAudioTriggerDefaultTone[] __asm__("s_09719818");
-extern const CHBTraceInfo traceSendResponse __asm__("d_09d08940");
-extern const char textSendResponse[] __asm__("s_09719870");
-extern const CHBTraceInfo traceRequestSetPlayTone __asm__("d_09d08934");
-extern const char textRequestSetPlayTone[] __asm__("s_097198b8");
-extern const CHBTraceInfo traceProcessLogDevInfoEvent __asm__("d_09d08928");
-extern const char textProcessLogDevInfoEvent[] __asm__("s_09719904");
-extern const CHBTraceInfo traceProcessAMEvent __asm__("d_09d0891c");
-extern const char textProcessAMEvent[] __asm__("s_09719954");
-extern const CHBTraceInfo traceProcessFunctionID __asm__("d_09d08910");
-extern const char textProcessFunctionID[] __asm__("s_0971999c");
-extern const CHBTraceInfo traceOnAMAvailable __asm__("d_09d08904");
-extern const char textOnAMAvailable[] __asm__("s_097199e8");
-extern const CHBTraceInfo traceProcessWaveSetup __asm__("d_09d088f8");
-extern const char textProcessWaveSetup[] __asm__("s_09719a30");
-extern const CHBTraceInfo traceProcessWavePlay __asm__("d_09d088ec");
-extern const char textProcessWavePlay[] __asm__("s_09719a7c");
-extern const CHBTraceInfo traceSwitchState __asm__("d_09d088e0");
-extern const char textSwitchState[] __asm__("s_09719ac4");
-extern const CHBTraceInfo tracePreparePlayer __asm__("d_09d088d4");
-extern const char textPreparePlayer[] __asm__("s_09719b08");
-extern const CHBTraceInfo traceShowCurrentToneId __asm__("d_09d088c8");
-extern const char textShowCurrentToneId[] __asm__("s_09719b50");
-extern const CHBTraceInfo traceTestSaveToneId __asm__("d_09d088bc");
-extern const char textTestSaveToneId[] __asm__("s_09719b9c");
-extern const CHBTraceInfo traceOnDataSetGeneralToneID10Changed __asm__("d_09d088b0");
-extern const char textOnDataSetGeneralToneID10Changed[] __asm__("s_09719be4");
-extern const CHBTraceInfo traceProcessEmptyGeneralData __asm__("d_09d088a4");
-extern const char textProcessEmptyGeneralData[] __asm__("s_09719c40");
-extern const CHBTraceInfo traceProcessEmptyProfileData __asm__("d_09d08898");
-extern const char textProcessEmptyProfileData[] __asm__("s_09719c90");
-void handleTestPresCtrlFunctions() __asm__("FUN_089b89d0");
-extern CRequestInfo infoTestPresCtrlFunctions __asm__("d_09d0887c");
-extern const char traceTextProjectPresctrlWaveplayerTestCallback[] __asm__("s_09719ce0");
-extern const char textTestPresCtrlFunctions[] __asm__("s_09719d0c");
-void handleTestSystemtoneFunctions() __asm__("FUN_089b8a8c");
-extern CRequestInfo infoTestSystemtoneFunctions __asm__("d_09d08860");
-extern const char traceTextProjectPresctrlSystemtoneTestCallback[] __asm__("s_09719d24");
-extern const char textTestSystemtoneFunctions[] __asm__("s_09719d50");
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_interfaceVersion=0x089b9598 _GLOBAL__I_interfaceVersion=0x089b957c _Z41__static_initialization_and_destruction_0ii=0x089b9184 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN17CInterfaceVersionC1ERKS_=0x08084d7e _ZN17CInterfaceVersionD1Ev=0x08084da2 ctorTrace=0x09d08964 interfaceVersion=0x09d08970 lastToneIndex=0x09d0885e onAMAvailableTrace=0x09d08904 onDataSetGeneralToneID_1_0ChangedTrace=0x09d088b0 preparePlayerTrace=0x09d088d4 processAMEventTrace=0x09d0891c processEmptyGeneralDataTrace=0x09d088a4 processEmptyProfileDataTrace=0x09d08898 processFunctionIDTrace=0x09d08910 processLogDevInfoEventTrace=0x09d08928 processWavePlayTrace=0x09d088ec processWaveSetupTrace=0x09d088f8 requestAudioTriggerDefaultToneTrace=0x09d0894c requestAudioTriggerTrace=0x09d08958 requestSetPlayToneTrace=0x09d08934 sendResponseTrace=0x09d08940 showCurrentToneIdTrace=0x09d088c8 switchStateTrace=0x09d088e0 testCallbackCommand=0x09d0887c testCallbackCommand2=0x09d08860 testSaveToneIdTrace=0x09d088bc toneIndexCount=0x09d0885c */
+#include "CInterfaceVersion.h"
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
 extern const int toneCount __asm__("d_095d0104");
-extern short lastToneIndex __asm__("d_09d0885e");
-extern short toneIndexCount __asm__("d_09d0885c");
 
-void staticInitWavePlayerPresCtrl(int initialize, int priority) __asm__("FUN_089b9184");
+extern const CInterfaceVersion nullVersion __asm__("d_09a6b5e8");
+extern const char ctorTraceName[] __asm__("s_0971978c");
+extern const char requestAudioTriggerTraceName[] __asm__("s_097197cc");
+extern const char requestAudioTriggerDefaultToneTraceName[] __asm__("s_09719818");
+extern const char sendResponseTraceName[] __asm__("s_09719870");
+extern const char requestSetPlayToneTraceName[] __asm__("s_097198b8");
+extern const char processLogDevInfoEventTraceName[] __asm__("s_09719904");
+extern const char processAMEventTraceName[] __asm__("s_09719954");
+extern const char processFunctionIDTraceName[] __asm__("s_0971999c");
+extern const char onAMAvailableTraceName[] __asm__("s_097199e8");
+extern const char processWaveSetupTraceName[] __asm__("s_09719a30");
+extern const char processWavePlayTraceName[] __asm__("s_09719a7c");
+extern const char switchStateTraceName[] __asm__("s_09719ac4");
+extern const char preparePlayerTraceName[] __asm__("s_09719b08");
+extern const char showCurrentToneIdTraceName[] __asm__("s_09719b50");
+extern const char testSaveToneIdTraceName[] __asm__("s_09719b9c");
+extern const char onDataSetGeneralToneID_1_0ChangedTraceName[] __asm__("s_09719be4");
+extern const char processEmptyGeneralDataTraceName[] __asm__("s_09719c40");
+extern const char processEmptyProfileDataTraceName[] __asm__("s_09719c90");
+CHBTraceCommandHandler testCallbackHandler __asm__("FUN_089b89d0");
+extern const char testCallbackCommandName[] __asm__("s_09719ce0");
+extern const char testCallbackCommandHelp[] __asm__("s_09719d0c");
+CHBTraceCommandHandler testCallbackHandler2 __asm__("FUN_089b8a8c");
+extern const char testCallbackCommandName2[] __asm__("s_09719d24");
+extern const char testCallbackCommandHelp2[] __asm__("s_09719d50");
 
-void staticInitWavePlayerPresCtrl(int initialize, int priority)
-{
-    int k = 0xffff;
-    int first = priority == k;
-    int starting = initialize == 1;
-    int g = first & starting;
-    if (int c = g)
-        evTimeCopy(&wavePlayerTimeout, &zeroTime);
-    if (int c = g)
-        traceInfoInit(&traceCtor, textCtor);
-    if (int c = g)
-        traceInfoInit(&traceRequestAudioTrigger, textRequestAudioTrigger);
-    if (int c = g)
-        traceInfoInit(&traceRequestAudioTriggerDefaultTone, textRequestAudioTriggerDefaultTone);
-    if (int c = g)
-        traceInfoInit(&traceSendResponse, textSendResponse);
-    if (int c = g)
-        traceInfoInit(&traceRequestSetPlayTone, textRequestSetPlayTone);
-    if (int c = g)
-        traceInfoInit(&traceProcessLogDevInfoEvent, textProcessLogDevInfoEvent);
-    if (int c = g)
-        traceInfoInit(&traceProcessAMEvent, textProcessAMEvent);
-    if (int c = g)
-        traceInfoInit(&traceProcessFunctionID, textProcessFunctionID);
-    if (int c = g)
-        traceInfoInit(&traceOnAMAvailable, textOnAMAvailable);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        traceInfoInit(&traceProcessWaveSetup, textProcessWaveSetup);
-    if (int c = g)
-        traceInfoInit(&traceProcessWavePlay, textProcessWavePlay);
-    if (int c = g)
-        traceInfoInit(&traceSwitchState, textSwitchState);
-    if (int c = g)
-        traceInfoInit(&tracePreparePlayer, textPreparePlayer);
-    if (int c = g)
-        traceInfoInit(&traceShowCurrentToneId, textShowCurrentToneId);
-    if (int c = g)
-        traceInfoInit(&traceTestSaveToneId, textTestSaveToneId);
-    if (int c = g)
-        traceInfoInit(&traceOnDataSetGeneralToneID10Changed, textOnDataSetGeneralToneID10Changed);
-    if (int c = g)
-        traceInfoInit(&traceProcessEmptyGeneralData, textProcessEmptyGeneralData);
-    if (int c = g)
-        traceInfoInit(&traceProcessEmptyProfileData, textProcessEmptyProfileData);
-    if (int c = g)
-        requestInfoInit(&infoTestPresCtrlFunctions, handleTestPresCtrlFunctions, traceTextProjectPresctrlWaveplayerTestCallback, textTestPresCtrlFunctions);
-    first = priority == k;
-    starting = initialize == 1;
-    g = first & starting;
-    if (int c = g)
-        requestInfoInit(&infoTestSystemtoneFunctions, handleTestSystemtoneFunctions, traceTextProjectPresctrlSystemtoneTestCallback, textTestSystemtoneFunctions);
-    if (int c = g)
-        lastToneIndex = toneCount - 1;
-    if (int c = g)
-        toneIndexCount = lastToneIndex + 1;
-    int stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        requestInfoFini(&infoTestSystemtoneFunctions);
-    if (int c = g)
-        requestInfoFini(&infoTestPresCtrlFunctions);
-    if (int c = g)
-        traceInfoFini(&traceProcessEmptyProfileData);
-    if (int c = g)
-        traceInfoFini(&traceProcessEmptyGeneralData);
-    if (int c = g)
-        traceInfoFini(&traceOnDataSetGeneralToneID10Changed);
-    if (int c = g)
-        traceInfoFini(&traceTestSaveToneId);
-    if (int c = g)
-        traceInfoFini(&traceShowCurrentToneId);
-    first = priority == k;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&tracePreparePlayer);
-    if (int c = g)
-        traceInfoFini(&traceSwitchState);
-    if (int c = g)
-        traceInfoFini(&traceProcessWavePlay);
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&traceProcessWaveSetup);
-    if (int c = g)
-        traceInfoFini(&traceOnAMAvailable);
-    if (int c = g)
-        traceInfoFini(&traceProcessFunctionID);
-    if (int c = g)
-        traceInfoFini(&traceProcessAMEvent);
-    if (int c = g)
-        traceInfoFini(&traceProcessLogDevInfoEvent);
-    if (int c = g)
-        traceInfoFini(&traceRequestSetPlayTone);
-    if (int c = g)
-        traceInfoFini(&traceSendResponse);
-    first = priority == k;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&traceRequestAudioTriggerDefaultTone);
-    if (int c = g)
-        traceInfoFini(&traceRequestAudioTrigger);
-    if (int c = g)
-        traceInfoFini(&traceCtor);
-    stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        evTimeFini(&wavePlayerTimeout);
-}
+CInterfaceVersion interfaceVersion(nullVersion);
+CHBTraceInfo ctorTrace(ctorTraceName);
+CHBTraceInfo requestAudioTriggerTrace(requestAudioTriggerTraceName);
+CHBTraceInfo requestAudioTriggerDefaultToneTrace(requestAudioTriggerDefaultToneTraceName);
+CHBTraceInfo sendResponseTrace(sendResponseTraceName);
+CHBTraceInfo requestSetPlayToneTrace(requestSetPlayToneTraceName);
+CHBTraceInfo processLogDevInfoEventTrace(processLogDevInfoEventTraceName);
+CHBTraceInfo processAMEventTrace(processAMEventTraceName);
+CHBTraceInfo processFunctionIDTrace(processFunctionIDTraceName);
+CHBTraceInfo onAMAvailableTrace(onAMAvailableTraceName);
+CHBTraceInfo processWaveSetupTrace(processWaveSetupTraceName);
+CHBTraceInfo processWavePlayTrace(processWavePlayTraceName);
+CHBTraceInfo switchStateTrace(switchStateTraceName);
+CHBTraceInfo preparePlayerTrace(preparePlayerTraceName);
+CHBTraceInfo showCurrentToneIdTrace(showCurrentToneIdTraceName);
+CHBTraceInfo testSaveToneIdTrace(testSaveToneIdTraceName);
+CHBTraceInfo onDataSetGeneralToneID_1_0ChangedTrace(onDataSetGeneralToneID_1_0ChangedTraceName);
+CHBTraceInfo processEmptyGeneralDataTrace(processEmptyGeneralDataTraceName);
+CHBTraceInfo processEmptyProfileDataTrace(processEmptyProfileDataTraceName);
+CHBTraceCommand testCallbackCommand(testCallbackHandler, testCallbackCommandName, testCallbackCommandHelp);
+CHBTraceCommand testCallbackCommand2(testCallbackHandler2, testCallbackCommandName2, testCallbackCommandHelp2);
+short lastToneIndex = toneCount - 1;
+short toneIndexCount = lastToneIndex + 1;

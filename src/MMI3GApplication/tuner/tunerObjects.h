@@ -4,8 +4,8 @@
 #pragma interface
 #include "../object/CHBLogFuncProperty.h"
 #include "../object/CHBParameter.h"
-#include "../object/CHBString.h"
-#include "../object/CMostPayload.h"
+#include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class CGRequestActionHandlerBase {
 public:
@@ -72,8 +72,8 @@ public:
     CHBParaClassifiedStream();
     virtual ~CHBParaClassifiedStream();
 
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
     CHBString m_string1;
     CHBString m_string2;
 };

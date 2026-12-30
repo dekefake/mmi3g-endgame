@@ -30,6 +30,31 @@ private:
     int m_0[7];
 };
 
+class CRBDiagIOSubMember40 {
+public:
+    int fileSize(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b2e08");
+    int append(CDiagParameters *values) __asm__("FUN_093b2fc4");
+    int activateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b31d0");
+    int deactivateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b329c");
+    int initArray(CDiagParameters *values) __asm__("FUN_093b307c");
+    int store(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b3368");
+    int load(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b3654");
+    int remove(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b3438");
+    int set(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isFirst) __asm__("FUN_093b2158");
+    int notify(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isGet, int isMultiple) __asm__("FUN_093b4b78");
+    int clear(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b2400");
+    int setMode(CDiagParameters *values) __asm__("FUN_093b2510");
+    int sendTrigger(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b25b8");
+    int openFile(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b2698");
+    int closeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b2ca0");
+    int writeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b2ac4");
+    int readFile(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b2860");
+    int seek(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b355c");
+    int start(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b3758");
+    int stop(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b3840");
+    int clearNotify(CRBDiagExecInfo *execInfo, CDiagParameters *values) __asm__("FUN_093b47b8");
+};
+
 class CRBDiagIOSub : public CRBDiagBlock {
 public:
     enum {
@@ -70,7 +95,7 @@ public:
         NoFunction = 0xffff
     };
 
-    class Impl : public CDiagClient, public CRBDiagAsyncSection, public CASWDLTimerListener {
+    class Impl : public CDiagClient, public CRBDiagAsyncSection, public CHBTimerListener {
     public:
         enum { AnyIndex = -99, Open = -1, SameType = -2 };
 

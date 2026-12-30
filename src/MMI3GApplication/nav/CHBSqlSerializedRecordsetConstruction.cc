@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV25CHBSqlSerializedRecordset=0x09488a10 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN17CSqlRecordsetDataD1Ev=0x08321fdc _ZN17CSqlRecordsetBaseD2Ev=0x083271b4 _ZN25CHBSqlSerializedRecordsetD0Ev=0x083220e4 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV25CHBSqlSerializedRecordset=0x09488a10 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN17CSqlRecordsetDataD1Ev=0x08321fdc _ZN17CSqlRecordsetBaseD2Ev=0x083271b4 _ZN25CHBSqlSerializedRecordsetD0Ev=0x083220e4 _ZdlPv=0x0807e414 */
 
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CSqlRecordsetBase {
 public:
@@ -24,13 +26,6 @@ public:
     int m_0;
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
-
 class CSqlRecordsetData {
 public:
     ~CSqlRecordsetData();
@@ -46,8 +41,7 @@ public:
 private:
     CSqlRecordsetData m_16;
     int m_20[3];
-    CHBSqlStringList m_32;
-    int m_36[3];
+    CHBStringList m_32;
     CTmcIdList m_48;
     int m_52[3];
     CHBSqlText m_64;

@@ -101,17 +101,21 @@ int CExtFD::assign(const CHBString *name, const CHBString *type)
     if (copyTo(name))
         return 1;
     CConstituentNode *owner = findPattern(0);
+    bool isFailed = false;
     if (owner && !isInPattern(owner, name)) {
-        if (bottomTypeName == type)
-            goto failed;
-        if (!getNode(m_root.m_node, name, 0)) {
-            m_storage.attach(createNode(m_root.m_node, name, SFufTypes::instance()->getBottomType()), name);
-            return 1;
+        if (bottomTypeName == type) {
+            isFailed = true;
+        } else {
+            if (!getNode(m_root.m_node, name, 0)) {
+                m_storage.attach(createNode(m_root.m_node, name, SFufTypes::instance()->getBottomType()), name);
+                return 1;
+            }
         }
     }
-    if (assignType(name, type))
-        return 1;
-failed:
+    if (!isFailed) {
+        if (assignType(name, type))
+            return 1;
+    }
     if (pendingFeatures)
         hbAssertFailed(106, sourceFileExtFD);
     pendingFeatures |= getFeatureMask(name);

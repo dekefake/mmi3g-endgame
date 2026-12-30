@@ -12,7 +12,7 @@ int SAIPConfData_GetSSEOperationMode(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_OperationMode", &str, &len) != 0)
+        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_OperationMode", &str, &len) != 0)
             ret = 6;
         if (ret == 1) {
             if (StarRec_PAL_strncmp(str, "Recog", len) == 0)

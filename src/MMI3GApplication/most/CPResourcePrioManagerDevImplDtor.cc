@@ -1,20 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV28CPResourcePrioManagerDevImpl=0x095def64 _ZN28CPResourcePrioManagerDevImplD1Ev=0x08743c28 _ZN28CPResourcePrioManagerDevImplD0Ev=0x08743dc0 _ZN12CMostDevImplD2Ev=0x080753b4 _ZN18CMostEventListenerD2Ev=0x08c55ed0 _ZN20CMostControlListenerD2Ev=0x08de6c10 _ZN16CConnectionTableD1Ev=0x0904710c _ZN14CSourceManagerD1Ev=0x0874a724 _ZN14CPrioControlerD1Ev=0x087443e8 _ZN19CPAudi3GDiagnosticsD1Ev=0x08749cb8 _ZN16CStaticBlockListD1Ev=0x087448ac _ZN17CGeneralLogDevSetD1Ev=0x08744720 _ZN12CPrioChannelD1Ev=0x08743a00 */
+/* asmtree-syms: _ZTV28CPResourcePrioManagerDevImpl=0x095def64 _ZN28CPResourcePrioManagerDevImplD1Ev=0x08743c28 _ZN28CPResourcePrioManagerDevImplD0Ev=0x08743dc0 _ZN9CHBObjectD2Ev=0x080753b4 _ZN18CMostEventListenerD2Ev=0x08c55ed0 _ZN20CMostControlListenerD2Ev=0x08de6c10 _ZN16CConnectionTableD1Ev=0x0904710c _ZN14CSourceManagerD1Ev=0x0874a724 _ZN14CPrioControlerD1Ev=0x087443e8 _ZN19CPAudi3GDiagnosticsD1Ev=0x08749cb8 _ZN16CStaticBlockListD1Ev=0x087448ac _ZN17CGeneralLogDevSetD1Ev=0x08744720 _ZN12CPrioChannelD1Ev=0x08743a00 */
 #pragma interface
 
+#include "CHBObject.h"
 
 extern const char subsystemName[] __asm__("d_095df250");
 
 void releaseSubsystem(const char *name) __asm__("FUN_08de7ba4");
-
-class CMostDevImpl {
-public:
-    virtual ~CMostDevImpl();
-    virtual void onEvent();
-
-private:
-    int m_4[4];
-};
 
 class CMostEventListener {
 public:
@@ -130,9 +122,10 @@ public:
     virtual ~CSyncResourceManager();
 };
 
-class CPResourcePrioManagerDevImpl : public CMostDevImpl, public CMostEventListener, public CMostControlListener {
+class CPResourcePrioManagerDevImpl : public CHBObject, public CMostEventListener, public CMostControlListener {
 public:
     virtual ~CPResourcePrioManagerDevImpl();
+    virtual void onEvent();
     void operator delete(void *object) __asm__("FUN_0807e414");
 
 private:

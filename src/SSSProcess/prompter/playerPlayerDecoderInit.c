@@ -24,7 +24,7 @@ int playerPlayerDecoderInit(struct PlayDec **ppDec, struct PromptInst *inst)
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayerDecoderInit(), invalid parameter pPromptInstHdl->pAMXInpChannel");
         ret = 1;
-    } else if (inst->f100 == 0) {
+    } else if (inst->decoderMgr == 0) {
         CDispatcher_SendError2Router(inst->cdispatcher,
             "prompt: playerPlayerDecoderInit(), invalid parameter pPromptInstHdl->pDecoderMgr");
         ret = 1;
@@ -45,9 +45,9 @@ int playerPlayerDecoderInit(struct PlayDec **ppDec, struct PromptInst *inst)
         } else {
             (*ppDec)->aoWindowSema = inst->aoWindowSema;
             (*ppDec)->channel = inst->channel;
-            (*ppDec)->decoderMgr = inst->f100;
+            (*ppDec)->decoderMgr = inst->decoderMgr;
             (*ppDec)->inst = inst;
-            (*ppDec)->f4 = 0;
+            (*ppDec)->decoder = 0;
             (*ppDec)->fragmentSema = inst->fragmentSema;
             (*ppDec)->f32 = 0;
             (*ppDec)->blockSize = inst->f184;

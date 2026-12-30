@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN12CHBEventListC1Ev=0x08094c54 _ZN8CHBMutexC1Ev=0x08081b74 _ZN15CHBEventTargetsC1Ev=0x08076e90 _ZN13CHBDispatcherC1Ev=0x08076d10 __movstrSI12_i4=0x0804d180 */
 #pragma interface
 
+#include "CHBMutex.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void hbAtomicAdd(int *value, int n) __asm__("FUN_0804992c");
 void hbPostSemaphore(int *value, int n) __asm__("FUN_0804bb68");
@@ -39,16 +41,6 @@ public:
 private:
     int m_0[2];
     int m_count;
-};
-
-class CHBMutex {
-public:
-    CHBMutex();
-    void lock() __asm__("FUN_0806b8b0");
-    void unlock() __asm__("FUN_0806b908");
-
-private:
-    int m_0[2];
 };
 
 class CHBEventTargets {

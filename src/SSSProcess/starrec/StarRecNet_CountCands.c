@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-int StarRecNet_CountCands(struct StarRecNet *net, int rule) __asm__("FUN_081021c4");
-
 int StarRecNet_CountCands(struct StarRecNet *net, int rule)
 {
     struct StarRecTree *tree;
@@ -17,9 +15,9 @@ int StarRecNet_CountCands(struct StarRecNet *net, int rule)
 
     if (rule >= net->nplain) {
         rule -= net->nplain;
-        node = net->cands[rule].node;
-        end = net->cands[rule].end;
-        index = net->cands[rule].rule;
+        node = net->subrules[rule].first;
+        end = net->subrules[rule].last;
+        index = net->subrules[rule].rule;
         if (end == -1)
             end = net->ranges[index].count;
         first = net->ranges[index].first;

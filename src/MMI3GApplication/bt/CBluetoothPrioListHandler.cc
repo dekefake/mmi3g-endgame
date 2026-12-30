@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-builtin -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN15CBTBthsInstanceC1Ev=0x0880b678 _ZN17CBTPriorityObjectC1Ev=0x0880b690 _ZN17CBTPriorityObjectD1Ev=0x0880b6a8 _ZN17CBTPriorityObjectC1ERKS_=0x0880bcfc _ZN15CBTPriorityItemC1Ev=0x0880b844 _ZN15CBTPriorityItemD1Ev=0x0880b860 _ZN15CBTPriorityItemC1ERKiRK17CBTPriorityObject=0x0880c0fc _ZN13CBTBthsDeviceC1Ev=0x0880bcc4 _ZN7CHBListI13CBTBthsDeviceEC1Ev=0x0880bcdc _ZN7CHBListI13CBTBthsDeviceED1Ev=0x0880c0a4 _ZN7CHBListI13CBTBthsDeviceEixEi=0x0880c718 _ZN7CHBListI13CBTBthsDeviceE6insertEiiPKS0_=0x0880cca0 _Z10hbListCopyI13CBTBthsDeviceEvPT_PKS1_i=0x0880cc24 _ZN7CHBListI13CBTBthsDeviceE6appendERKS0_=0x0880ce08 _ZN7CHBListI15CBTPriorityItemEC1Ev=0x0880c118 _ZN7CHBListI15CBTPriorityItemED1Ev=0x0880c138 _ZNK7CHBListI15CBTPriorityItemEixEi=0x0880c190 _ZN7CHBListI15CBTPriorityItemEixEi=0x0880c6e0 _Z10hbListCopyI15CBTPriorityItemEvPT_PKS1_i=0x0880cfec _ZN7CHBListI15CBTPriorityItemE6insertEiiPKS0_=0x0880d068 _ZN7CHBListI15CBTPriorityItemE7reserveEi=0x0880d654 _ZN7CHBListI15CBTPriorityItemE6resizeEiRKS0_=0x0880d724 _ZN7CHBListI15CBTPriorityItemE5clearEv=0x0880d7a4 _ZNK13CHBSortedListI15CBTPriorityItem10CHBCompareIS0_EEixEi=0x0880c1c8 _ZN13CHBSortedListI15CBTPriorityItem10CHBCompareIS0_EED2Ev=0x0880ca20 _ZN13CHBSortedListI15CBTPriorityItem10CHBCompareIS0_EEC2Ei=0x0880cb20 _ZNK13CHBSortedListI15CBTPriorityItem10CHBCompareIS0_EE4findERKS0_=0x0880cf98 _ZN13CHBSortedListI15CBTPriorityItem10CHBCompareIS0_EE6insertERKS0_=0x0880d1d4 _ZN14CBTPriorityMapD1Ev=0x0880ca38 _ZN14CBTPriorityMapC1Ev=0x0880cb50 _ZN14CBTPriorityMap6insertERKiRK17CBTPriorityObject=0x0880d248 _ZN25CBluetoothPrioListHandlerD0Ev=0x0880ca50 _ZN25CBluetoothPrioListHandlerD1Ev=0x0880cab4 _ZN25CBluetoothPrioListHandlerC1Ev=0x0880d4a8 _ZNK10CHBCompareI15CBTPriorityItemE7compareERKS0_S3_=0x0880cb68 _ZN10CHBCompareI15CBTPriorityItemEC1Ev=0x0880cb10 _ZN10CHBCompareI15CBTPriorityItemEC1ERKS1_=0x0880cf88 _Z12hbLowerBoundI15CBTPriorityItem10CHBCompareIS0_EEiPKT_iRS4_RKT0_=0x0880cb84 _ZTV25CBluetoothPrioListHandler=0x0964d874 */
 #define CHBLIST_CTOR_OUT_OF_LINE
-#include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+#include "CHBTraceMacros.h"
+#include "CHBTraceCommand.h"
 
 enum {
     TELD_NO_PHONE = 0,
@@ -54,15 +55,6 @@ inline int isspace(int c)
     return _Ctype[c] & CT_SPACE;
 }
 
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void setResult(const CHBTraceArg &arg, const CHBString &value) __asm__("FUN_0807c2c4");
-};
-
-extern const CHBTraceInfo traceLogPriorityList __asm__("d_09cfc0b4");
-extern const CHBTraceInfo traceUpdateBTHSSAP __asm__("d_09cfc0a8");
 extern const CHBTraceInfo traceGetCollisiongroup __asm__("d_09cfc09c");
 extern const CHBTraceInfo traceGetPriority __asm__("d_09cfc090");
 extern const CHBTraceInfo traceLoadPriorityList __asm__("d_09cfc084");
@@ -71,10 +63,10 @@ extern const CHBTraceInfo traceParseConfigLine __asm__("d_09cfc06c");
 extern const CHBTraceInfo traceParseConfigEntry __asm__("d_09cfc060");
 extern const CHBTraceInfo traceUpdatePriorityList __asm__("d_09cfc054");
 extern const CHBTraceInfo traceGetIdxOfPriorityName __asm__("d_09cfc048");
-extern const CHBTraceInfo traceIsPriorityListValid __asm__("d_09cfc03c");
+
 extern const CHBTraceInfo traceUpdateBTHSDeviceList __asm__("d_09cfc030");
 extern const CHBTraceInfo traceIsBTHSDevice __asm__("d_09cfc024");
-extern const CHBTraceInfo traceIsRemovedByUser __asm__("d_09cfc018");
+
 extern const CHBTraceInfo traceSetRemovedByUser __asm__("d_09cfc00c");
 extern const CHBTraceInfo traceSetPreferredBTHS __asm__("d_09cfc000");
 extern const CHBTraceInfo traceAllocateBTHSInstID __asm__("d_09cfbff4");
@@ -664,9 +656,7 @@ int CBluetoothPrioListHandler::getCollisiongroup_1(const int &service, const CHB
     } else {
         group = getCollisiongroup_2(nameInternalSim);
     }
-    do {
-        trace.info(msgCollisiongroup1, enumName(serviceTypeNames, service), address.c_str(), group);
-    } while (0);
+    TRACE_INFO(trace, msgCollisiongroup1, enumName(serviceTypeNames, service), address.c_str(), group);
     return group;
 }
 
@@ -922,184 +912,4 @@ int CBluetoothPrioListHandler::loadPrioList()
     parsePrioListContent(content);
     result = 1;
     return result;
-}
-
-extern const char nameLogPriorityList[] __asm__("s_0964ee84");
-extern const char nameUpdateBTHSSAP[] __asm__("s_0964eed4");
-extern const char nameGetCollisiongroup[] __asm__("s_0964ef20");
-extern const char nameGetPriority[] __asm__("s_0964ef70");
-extern const char nameLoadPriorityList[] __asm__("s_0964efbc");
-extern const char nameParsePrioListContent[] __asm__("s_0964f00c");
-extern const char nameParseConfigLine[] __asm__("s_0964f060");
-extern const char nameParseConfigEntry[] __asm__("s_0964f0b0");
-extern const char nameUpdatePriorityList[] __asm__("s_0964f100");
-extern const char nameGetIdxOfPriorityName[] __asm__("s_0964f150");
-extern const char nameIsPriorityListValid[] __asm__("s_0964f1a4");
-extern const char nameUpdateBTHSDeviceList[] __asm__("s_0964f1f8");
-extern const char nameIsBTHSDevice[] __asm__("s_0964f24c");
-extern const char nameIsRemovedByUser[] __asm__("s_0964f298");
-extern const char nameSetRemovedByUser[] __asm__("s_0964f2e8");
-extern const char nameSetPreferredBTHS[] __asm__("s_0964f338");
-extern const char nameAllocateBTHSInstID[] __asm__("s_0964f388");
-extern const char nameGetBTHSInstID[] __asm__("s_0964f3d8");
-extern const char nameGetBthsBtDeviceAddress[] __asm__("s_0964f424");
-extern const char nameRemoveInstance[] __asm__("s_0964f478");
-extern const char cmdNameGetBTHSinstances[] __asm__("s_0964f4c4");
-extern const char cmdHelpGetBTHSinstances[] __asm__("s_0964f4f8");
-extern const char argNameInstance1[] __asm__("s_0964f534");
-extern const char argNameInstance2[] __asm__("s_0964f540");
-extern const char keyBths1Apap[] __asm__("s_0964f54c");
-extern const char keyBths2Apap[] __asm__("s_0964f558");
-
-typedef int (*CommandHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-void resultInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b6ec");
-void resultFini(const CHBTraceArg *arg) __asm__("FUN_0807b710");
-void stringInit(CHBString *s, const char *text) __asm__("FUN_08078040");
-void stringFini(CHBString *s) __asm__("FUN_08077774");
-void staticInit(int initialize, int priority) __asm__("FUN_0880d994");
-
-void staticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g;
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceLogPriorityList, nameLogPriorityList);
-    if (int c = g)
-        traceInfoInit(&traceUpdateBTHSSAP, nameUpdateBTHSSAP);
-    if (int c = g)
-        traceInfoInit(&traceGetCollisiongroup, nameGetCollisiongroup);
-    if (int c = g)
-        traceInfoInit(&traceGetPriority, nameGetPriority);
-    if (int c = g)
-        traceInfoInit(&traceLoadPriorityList, nameLoadPriorityList);
-    if (int c = g)
-        traceInfoInit(&traceParsePrioListContent, nameParsePrioListContent);
-    if (int c = g)
-        traceInfoInit(&traceParseConfigLine, nameParseConfigLine);
-    if (int c = g)
-        traceInfoInit(&traceParseConfigEntry, nameParseConfigEntry);
-    if (int c = g)
-        traceInfoInit(&traceUpdatePriorityList, nameUpdatePriorityList);
-    if (int c = g)
-        traceInfoInit(&traceGetIdxOfPriorityName, nameGetIdxOfPriorityName);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceIsPriorityListValid, nameIsPriorityListValid);
-    if (int c = g)
-        traceInfoInit(&traceUpdateBTHSDeviceList, nameUpdateBTHSDeviceList);
-    if (int c = g)
-        traceInfoInit(&traceIsBTHSDevice, nameIsBTHSDevice);
-    if (int c = g)
-        traceInfoInit(&traceIsRemovedByUser, nameIsRemovedByUser);
-    if (int c = g)
-        traceInfoInit(&traceSetRemovedByUser, nameSetRemovedByUser);
-    if (int c = g)
-        traceInfoInit(&traceSetPreferredBTHS, nameSetPreferredBTHS);
-    if (int c = g)
-        traceInfoInit(&traceAllocateBTHSInstID, nameAllocateBTHSInstID);
-    if (int c = g)
-        traceInfoInit(&traceGetBTHSInstID, nameGetBTHSInstID);
-    if (int c = g)
-        traceInfoInit(&traceGetBthsBtDeviceAddress, nameGetBthsBtDeviceAddress);
-    if (int c = g)
-        traceInfoInit(&traceRemoveInstance, nameRemoveInstance);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        commandInit(&cmdGetBTHSinstances, (CommandHandler)cmdGetBTHSinstancesHandler, cmdNameGetBTHSinstances, cmdHelpGetBTHSinstances);
-    if (int c = g)
-        resultInit(&argInstance1, &cmdGetBTHSinstances, argNameInstance1, 2);
-    if (int c = g)
-        resultInit(&argInstance2, &cmdGetBTHSinstances, argNameInstance2, 2);
-    if (int c = g)
-        stringInit(&nameInternalSim, keyInternalSim);
-    if (int c = g)
-        stringInit(&nameHfp, keyHfp);
-    if (int c = g)
-        stringInit(&nameBths1, keyBths1);
-    if (int c = g)
-        stringInit(&nameBths2, keyBths2);
-    if (int c = g)
-        stringInit(&nameSimapme, keySimapme);
-    if (int c = g)
-        stringInit(&nameBths1Apap, keyBths1Apap);
-    if (int c = g)
-        stringInit(&nameBths2Apap, keyBths2Apap);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        stringInit(&nameHeadset, keyHeadset);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        stringFini(&nameHeadset);
-    if (int c = g)
-        stringFini(&nameBths2Apap);
-    if (int c = g)
-        stringFini(&nameBths1Apap);
-    if (int c = g)
-        stringFini(&nameSimapme);
-    if (int c = g)
-        stringFini(&nameBths2);
-    if (int c = g)
-        stringFini(&nameBths1);
-    if (int c = g)
-        stringFini(&nameHfp);
-    if (int c = g)
-        stringFini(&nameInternalSim);
-    if (int c = g)
-        resultFini(&argInstance2);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        resultFini(&argInstance1);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdGetBTHSinstances);
-    if (int c = g)
-        traceInfoFini(&traceRemoveInstance);
-    if (int c = g)
-        traceInfoFini(&traceGetBthsBtDeviceAddress);
-    if (int c = g)
-        traceInfoFini(&traceGetBTHSInstID);
-    if (int c = g)
-        traceInfoFini(&traceAllocateBTHSInstID);
-    if (int c = g)
-        traceInfoFini(&traceSetPreferredBTHS);
-    if (int c = g)
-        traceInfoFini(&traceSetRemovedByUser);
-    if (int c = g)
-        traceInfoFini(&traceIsRemovedByUser);
-    if (int c = g)
-        traceInfoFini(&traceIsBTHSDevice);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceUpdateBTHSDeviceList);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceIsPriorityListValid);
-    if (int c = g)
-        traceInfoFini(&traceGetIdxOfPriorityName);
-    if (int c = g)
-        traceInfoFini(&traceUpdatePriorityList);
-    if (int c = g)
-        traceInfoFini(&traceParseConfigEntry);
-    if (int c = g)
-        traceInfoFini(&traceParseConfigLine);
-    if (int c = g)
-        traceInfoFini(&traceParsePrioListContent);
-    if (int c = g)
-        traceInfoFini(&traceLoadPriorityList);
-    if (int c = g)
-        traceInfoFini(&traceGetPriority);
-    if (int c = g)
-        traceInfoFini(&traceGetCollisiongroup);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceUpdateBTHSSAP);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceLogPriorityList);
 }

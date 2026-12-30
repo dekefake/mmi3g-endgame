@@ -27,6 +27,7 @@ public:
     void stopQuery(int *cookie) __asm__("FUN_0879cea0");
     void selectDetailInfo(const long long &entryID) __asm__("FUN_087bcb04");
     void requestDetailInfo(const long long &entryID) __asm__("FUN_087bcbf8");
+    CPMMEPlayerFolderCtrl *self() __asm__("FUN_087b7798");
 
     char m_pad0[0x37c];
     struct {
@@ -77,4 +78,9 @@ void CPMMEPlayerFolderCtrl::requestDetailInfo(const long long &entryID)
         trace.info(msgSameEntryID);
         m_responses->responseTrackInfo(m_detailInfo);
     }
+}
+
+CPMMEPlayerFolderCtrl *CPMMEPlayerFolderCtrl::self()
+{
+    return this;
 }

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
 
+class CSWNamedVersion;
 class CSWReleaseEntry;
 class SSpeechValue;
 
@@ -22,6 +23,12 @@ public:
     CSWReleaseEntry &at(int index) __asm__("FUN_0868a8a0");
 };
 
+class CSWVersionMap {
+public:
+    CSWNamedVersion &doAt(int index) __asm__("FUN_0860f648");
+    CSWNamedVersion &at(int index) __asm__("FUN_0868a854");
+};
+
 class SSpeechValue {
 public:
     int m_0;
@@ -29,6 +36,11 @@ public:
 };
 
 CSWReleaseEntry &CSWReleaseMap::at(int index)
+{
+    return doAt(index);
+}
+
+CSWNamedVersion &CSWVersionMap::at(int index)
 {
     return doAt(index);
 }

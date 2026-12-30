@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "../audiomatrix.h"
+#include "audiomatrix.h"
 
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_MutexInit(void **m);
@@ -8,8 +8,6 @@ int StarRec_PAL_SemaInit(void **s, int count);
 int StarRec_PAL_SemaDeInit(void **s);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadDeInit(void **thread);
-int MsgQueue_Init(struct MsgQueue **q, int size);
-int MsgQueue_DeInit(struct MsgQueue **q);
 void *MemMgr_Init(void *pools, int count);
 void MemMgr_Shutdown(void *mm);
 

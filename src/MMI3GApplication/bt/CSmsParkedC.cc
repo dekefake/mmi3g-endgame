@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -fno-optimize-sibling-calls -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CBaseA67ccC2Ev=0x0808581c _ZN10CBaseB67ccC2Ev=0x089767a8 _ZN10CMem104_67C1EPv=0x08094968 _ZN9C089767ccC1EPv=0x089767cc _ZTV9C089767cc=0x096f2518 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN10CBaseB67ccC2Ev=0x089767a8 _ZN9C089767ccC1EPv=0x089767cc _ZTV9C089767cc=0x096f2518 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 extern const CHBTraceInfo trace_75c8 __asm__("d_09d0699c");
 extern const char msg_75c8_1[] __asm__("s_096fbde4");
@@ -53,13 +55,6 @@ void C089875c8::f089875c8(int a, unsigned long long key, const int *err)
     }
 }
 
-class CBaseA67cc {
-public:
-    CBaseA67cc();
-    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
-    char m_a[12];
-};
-
 class CBaseB67cc {
 public:
     CBaseB67cc();
@@ -68,12 +63,7 @@ public:
     char m_b[12];
 };
 
-struct CMem104_67 {
-    int m[4];
-    CMem104_67(void *p);
-};
-
-class C089767cc : public CBaseA67cc, public CBaseB67cc {
+class C089767cc : public CHBTimerListener, public CBaseB67cc {
 public:
     virtual void a0();
     C089767cc(void *arg);
@@ -81,12 +71,12 @@ public:
     int m_t[54];
     int m_fc;
     int m_100;
-    CMem104_67 m_104;
+    CHBTimer m_104;
     int m_114;
 };
 
 C089767cc::C089767cc(void *arg)
-    : CBaseA67cc(), CBaseB67cc(), m_20(arg), m_fc(53), m_100(0), m_104(this)
+    : CHBTimerListener(), CBaseB67cc(), m_20(arg), m_fc(53), m_100(0), m_104(this)
 {
     m_114 = 0x493e0;
     m_t[0] = 50; m_t[1] = 2; m_t[2] = 53; m_t[3] = 4; m_t[4] = 5;

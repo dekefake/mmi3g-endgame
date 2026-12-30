@@ -437,6 +437,7 @@ extern const char proxyPersistencySysCtrlSGPersistency[] __asm__("s_093d2994");
 extern const char proxyPersistencySysCtrlSGPersistencyAdmin[] __asm__("s_093d29b8");
 
 void staticInitHBSystemConfig(int initialize, int priority) __asm__("FUN_08059f9c");
+void constructStatics() __asm__("FUN_0805dc24");
 
 void staticInitHBSystemConfig(int initialize, int priority)
 {
@@ -879,4 +880,9 @@ void staticInitHBSystemConfig(int initialize, int priority)
         destroyVersion(&version);
     if (int now = priority == 0xffff && initialize == 0)
         destroyString(&stringSlotTA);
+}
+
+void constructStatics()
+{
+    staticInitHBSystemConfig(1, 0xffff);
 }

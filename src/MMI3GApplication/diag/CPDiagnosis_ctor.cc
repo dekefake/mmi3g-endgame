@@ -2,6 +2,8 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN11CPDiagnosisC1Ev=0x086f2c30 _ZTV11CPDiagnosis=0x095d0e04 _ZN11CDiagFblockC2Ev=0x08fd3908 _ZN13CTimerHandlerC2Ev=0x08075388 _ZN13COnOffHandlerC2Ev=0x08182f60 _ZN13CDiagObserverC2Ev=0x08c55ea4 _ZN14CPowerObserverC2Ev=0x0871a370 _ZN13CLockObserverC2Ev=0x08706ec8 _ZN13CTriggerPanelC2Ev=0x086f1e40 _ZN11CDiagStreamC1Ev=0x0807dd08 _ZN14CDiagFunctionsC1Ei=0x086f2b6c _ZN16CDiagDescriptorsC1Ev=0x086f2c1c printf=0x08048fc4 */
 #include "CPDiagnosis.h"
 
+void *operator new(unsigned size) throw();
+
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size);
 extern "C" int printf(const char *format, ...);
@@ -30,4 +32,10 @@ CPDiagnosis::CPDiagnosis()
     start();
     printf(s_started);
     open();
+}
+
+CTimerHandler *createCPDiagnosis() __asm__("FUN_08050020");
+CTimerHandler *createCPDiagnosis()
+{
+    return new CPDiagnosis;
 }

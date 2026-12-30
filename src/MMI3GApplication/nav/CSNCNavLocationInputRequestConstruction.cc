@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN11CMostHandleD2Ev=0x08defd54 _ZN27CSNCNavLocationInputRequestD1Ev=0x081d9eb4 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN11CMostHandleD2Ev=0x08defd54 _ZN27CSNCNavLocationInputRequestD1Ev=0x081d9eb4 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CMostHandle {
 public:
@@ -40,8 +34,7 @@ private:
     CHBString m_272;
     CHBString m_276;
     CHBString m_280;
-    CHBSqlStringList m_284;
-    int m_288[3];
+    CHBStringList m_284;
     CHBString m_300;
     CHBString m_304;
     CHBString m_308;

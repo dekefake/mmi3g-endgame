@@ -1,27 +1,27 @@
-/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
-#include "CIOSTraceName.h"
-
+/* cflags: -gcc=sjlj -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
+/* asmtree-syms: _GLOBAL__D_errorThreadInfo=0x08f59b04 _GLOBAL__I_errorThreadInfo=0x08f59ae8 _Z41__static_initialization_and_destruction_0ii=0x08f59a50 _ZN11CThreadInfoC1EiP15CIOSErrorObjectPKci=0x08f59a2c _ZN13CIOSTraceNameC1EPKc=0x08f588ec _ZN13CIOSTraceNameD1Ev=0x08f588fc errorThreadInfo=0x09d768d4 traceCThreadInfo=0x09d768d0 */
 class CIOSErrorObject;
 
 class CThreadInfo {
 public:
-    void construct(int thread, CIOSErrorObject *error, const char *name, int flags) __asm__("FUN_08f59a2c");
+    CThreadInfo(int, CIOSErrorObject *, const char *, int);
+
+private:
+    int m_data[11];
 };
 
-extern CIOSTraceName traceCThreadInfo __asm__("d_09d768d0");
-extern CThreadInfo errorThreadInfo __asm__("d_09d768d4");
+class CIOSTraceName {
+public:
+    CIOSTraceName(const char *);
+    ~CIOSTraceName();
+
+private:
+    int m_data;
+};
+
 extern CIOSErrorObject errorObject __asm__("d_09d76830");
-extern const char textErrorThread[] __asm__("s_0992fe8c");
-extern const char textCThreadInfo[] __asm__("s_0992fe98");
+extern const char errorThreadText[] __asm__("s_0992fe8c");
+extern const char cThreadInfoText[] __asm__("s_0992fe98");
 
-void staticInitCThreadInfo(int initialize, int priority) __asm__("FUN_08f59a50");
-
-void staticInitCThreadInfo(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        errorThreadInfo.construct(-1, &errorObject, textErrorThread, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceCThreadInfo.set(textCThreadInfo);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceCThreadInfo.clear();
-}
+CThreadInfo errorThreadInfo(-1, &errorObject, errorThreadText, 0);
+CIOSTraceName traceCThreadInfo(cThreadInfoText);

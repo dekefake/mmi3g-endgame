@@ -7,6 +7,7 @@
 #include "CHBString.h"
 #include "CPersistencyFileCache.h"
 #include "CPersistencyTimer.h"
+#include "CHBIOStream.h"
 
 class CHBStream {
 public:
@@ -15,15 +16,6 @@ public:
     virtual void v3();
     virtual void v4();
     virtual int write(const unsigned char *data, unsigned size);
-};
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual int read(unsigned char *data, unsigned size);
 };
 
 class CHBByteStream : public CHBInputStream, public CHBStream {
@@ -444,7 +436,7 @@ public:
     virtual int processTransactionExport(const CPersistencyFileIOJob &job) __asm__("FUN_0851b1a8");
     virtual int openForWriting(const CHBString &path, const CHBString &name, int thread, int skipSmall) __asm__("FUN_0851cfbc");
     virtual int openForReading(const CHBString &path, const CHBString &name, int thread, int skipSmall) __asm__("FUN_0851cd68");
-    virtual void processEvent(const CHBTimerEvent *event) __asm__("FUN_0851a91c");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_0851a91c");
 
     CHBByteStream getStreamFromFile(const CPersistencyDataSetStreams *changes) __asm__("FUN_0851b7d8");
     int storeData(const CHBString &path, const CPersistencyFileIOJob &job, int early) __asm__("FUN_0851e4a4");

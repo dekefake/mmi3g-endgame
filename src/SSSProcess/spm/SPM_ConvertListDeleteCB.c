@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "spm.h"
+#include "callback.h"
 
-int SPM_MatchSCLDelete(void *matcher, const char *name) __asm__("FUN_08081048");
 int SPM_ConvertListDeleteCB(struct SPM *spm, struct GCFStruct *msg) __asm__("FUN_08073a6c");
 
 int SPM_ConvertListDeleteCB(struct SPM *spm, struct GCFStruct *msg)
@@ -12,7 +11,7 @@ int SPM_ConvertListDeleteCB(struct SPM *spm, struct GCFStruct *msg)
 
     if (spm == 0 || msg == 0)
         return 1;
-    if (msg->type != 1) {
+    if (msg->type != GCF_CALL) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListDeleteCB: Invalid GCF message type");
         return 0;
     }

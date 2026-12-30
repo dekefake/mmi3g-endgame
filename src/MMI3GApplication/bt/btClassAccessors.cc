@@ -1,0 +1,519 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+
+class CHBMOSTServiceEntry {
+public:
+    void reset4() __asm__("FUN_080967ec");
+
+private:
+    int m_pad0;
+    int m_4;
+};
+
+class CHBStringColumn {
+public:
+    int value() const __asm__("FUN_081b8fe4");
+};
+
+class CBTTelephonyConfigBase {
+public:
+    int get8() const __asm__("FUN_0840a5f0");
+
+private:
+    int m_pad0[2];
+    int m_8;
+};
+
+class CSGVideoManagementNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_0847e84a");
+
+private:
+    int m_0;
+};
+
+class L08484938 {
+public:
+    void noop() __asm__("FUN_0848492a");
+};
+
+class SBtData {
+public:
+    void noop() __asm__("FUN_08484b4c");
+};
+
+class CSGBluetoothDeviceNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_0848b056");
+
+private:
+    int m_0;
+};
+
+class SDTCPSetupFlags {
+public:
+    void noop() __asm__("FUN_0848c3a6");
+};
+
+class CSGDTCPSetupNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_0848cfc2");
+
+private:
+    int m_0;
+};
+
+class CSGObjectAccessDeviceNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_084c98a6");
+
+private:
+    int m_0;
+};
+
+class CSGDeviceDataNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_084cf6ca");
+
+private:
+    int m_0;
+};
+
+class CSGTelephonyDevicePhoneNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_084d924a");
+
+private:
+    int m_0;
+};
+
+class CAddressbookName {
+public:
+    void *addr40() __asm__("FUN_085bf880");
+    void *addr44() __asm__("FUN_085bf892");
+
+private:
+    int m_pad0[10];
+    int m_40;
+    int m_44;
+};
+
+class CTelephonyLock {
+public:
+    void noop() __asm__("FUN_0873683c");
+};
+
+class CSPHTTSNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_087385aa");
+
+private:
+    int m_0;
+};
+
+class CSPHTTSResponseBase {
+public:
+    void noop() __asm__("FUN_08739486");
+};
+
+class CBTPersistenceData {
+public:
+    void set28(int value) __asm__("FUN_0880a9a0");
+
+private:
+    int m_pad0[7];
+    int m_28;
+};
+
+class SBtData_7 {
+public:
+    void noop() __asm__("FUN_0881fe4c");
+};
+
+class E088a3780 {
+public:
+    void noop() __asm__("FUN_088a20c6");
+    void noop_2() __asm__("FUN_088a20ea");
+};
+
+class SBtData_9 {
+public:
+    int value_12() const __asm__("FUN_0897a864");
+};
+
+class SBtData_11 {
+public:
+    void noop() __asm__("FUN_0898b1c0");
+};
+
+class SBtData_12 {
+public:
+    void set32(int value) __asm__("FUN_08993868");
+
+private:
+    int m_pad0[8];
+    int m_32;
+};
+
+class CHBTime {
+public:
+    int get40() const __asm__("FUN_08c7c44a");
+
+private:
+    int m_pad0[10];
+    int m_40;
+};
+
+class CDmsViewBase {
+public:
+    CDmsViewBase *self() __asm__("FUN_08f5d564");
+};
+
+class CHBDmsSqlNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08f6007e");
+
+private:
+    int m_0;
+};
+
+class SBtData_13 {
+public:
+    int get20() const __asm__("FUN_08f61758");
+
+private:
+    int m_pad0[5];
+    int m_20;
+};
+
+class CBTProfileId {
+public:
+    void noop() __asm__("FUN_08f6d3a6");
+};
+
+class CBTClassOfDevice {
+public:
+    void reset0() __asm__("FUN_08f6ed60");
+    void noop() __asm__("FUN_08f6ed72");
+
+private:
+    int m_0;
+};
+
+class CGcfApiBase {
+public:
+    void noop() __asm__("FUN_08f72908");
+    void noop_2() __asm__("FUN_08f72f38");
+};
+
+class CSGMicrophoneResponseData {
+public:
+    void noop() __asm__("FUN_08f73be8");
+};
+
+class SDialUpMode {
+public:
+    void noop() __asm__("FUN_08f7bb16");
+};
+
+class SCallCaps {
+public:
+    void noop() __asm__("FUN_08f7c1a4");
+};
+
+class C0898cd2c {
+public:
+    void set208(int value) __asm__("FUN_08f7eba8");
+
+private:
+    int m_pad0[52];
+    int m_208;
+};
+
+class L08f89efc {
+public:
+    void noop() __asm__("FUN_08f89eee");
+};
+
+class SBtData_17 {
+public:
+    void noop() __asm__("FUN_08f8a110");
+};
+
+class CSGAMFMTunerNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08fafa8e");
+
+private:
+    int m_0;
+};
+
+class CBTLinkPolicy {
+public:
+    void noop() __asm__("FUN_08fafe14");
+};
+
+class CSGBluetoothNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08fb3c82");
+
+private:
+    int m_0;
+};
+
+class CSGMicrophoneNotificationAttributes {
+public:
+    void reset0() __asm__("FUN_08fb6442");
+
+private:
+    int m_0;
+};
+
+class CBluetoothArrayc11 {
+public:
+    int value() const __asm__("FUN_08ff94e2");
+};
+
+class CCarSubStatus {
+public:
+    void noop() __asm__("FUN_0915fc1e");
+};
+
+class CDDPowerStatus {
+public:
+    void noop() __asm__("FUN_0915fd2c");
+};
+
+class CCarServiceBaseData {
+public:
+    void noop() __asm__("FUN_0915fdaa");
+};
+
+class CSPHCarServiceAttribute5 {
+public:
+    void noop() __asm__("FUN_0915fe28");
+};
+
+class S3040Data {
+public:
+    void noop() __asm__("FUN_091a5edc");
+};
+void CHBMOSTServiceEntry::reset4()
+{
+    m_4 = 0;
+}
+
+int CHBStringColumn::value() const
+{
+    return 65;
+}
+
+int CBTTelephonyConfigBase::get8() const
+{
+    return m_8;
+}
+
+void CSGVideoManagementNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void L08484938::noop()
+{
+}
+
+void SBtData::noop()
+{
+}
+
+void CSGBluetoothDeviceNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void SDTCPSetupFlags::noop()
+{
+}
+
+void CSGDTCPSetupNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGObjectAccessDeviceNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGDeviceDataNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGTelephonyDevicePhoneNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void *CAddressbookName::addr40()
+{
+    return &m_40;
+}
+
+void *CAddressbookName::addr44()
+{
+    return &m_44;
+}
+
+void CTelephonyLock::noop()
+{
+}
+
+void CSPHTTSNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSPHTTSResponseBase::noop()
+{
+}
+
+void CBTPersistenceData::set28(int value)
+{
+    m_28 = value;
+}
+
+void SBtData_7::noop()
+{
+}
+
+void E088a3780::noop()
+{
+}
+
+void E088a3780::noop_2()
+{
+}
+
+int SBtData_9::value_12() const
+{
+    return 60000;
+}
+
+void SBtData_11::noop()
+{
+}
+
+void SBtData_12::set32(int value)
+{
+    m_32 = value;
+}
+
+int CHBTime::get40() const
+{
+    return m_40;
+}
+
+CDmsViewBase *CDmsViewBase::self()
+{
+    return this;
+}
+
+void CHBDmsSqlNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+int SBtData_13::get20() const
+{
+    return m_20;
+}
+
+void CBTProfileId::noop()
+{
+}
+
+void CBTClassOfDevice::reset0()
+{
+    m_0 = 0;
+}
+
+void CBTClassOfDevice::noop()
+{
+}
+
+void CGcfApiBase::noop()
+{
+}
+
+void CGcfApiBase::noop_2()
+{
+}
+
+void CSGMicrophoneResponseData::noop()
+{
+}
+
+void SDialUpMode::noop()
+{
+}
+
+void SCallCaps::noop()
+{
+}
+
+void C0898cd2c::set208(int value)
+{
+    m_208 = value;
+}
+
+void L08f89efc::noop()
+{
+}
+
+void SBtData_17::noop()
+{
+}
+
+void CSGAMFMTunerNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CBTLinkPolicy::noop()
+{
+}
+
+void CSGBluetoothNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+void CSGMicrophoneNotificationAttributes::reset0()
+{
+    m_0 = 0;
+}
+
+int CBluetoothArrayc11::value() const
+{
+    return 84;
+}
+
+void CCarSubStatus::noop()
+{
+}
+
+void CDDPowerStatus::noop()
+{
+}
+
+void CCarServiceBaseData::noop()
+{
+}
+
+void CSPHCarServiceAttribute5::noop()
+{
+}
+
+void S3040Data::noop()
+{
+}

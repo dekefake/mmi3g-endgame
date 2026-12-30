@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHCarClimateProxyC1Eii=0x09148c48 _ZTV19CSPHCarClimateProxy=0x099d3af4 _ZN12Attribute100C1Ev=0x091443b8 _ZN12Attribute112C1Ev=0x0914421c _ZN12Attribute232C1Ev=0x0914442c _ZN12Attribute264C1Ev=0x091444fc _ZN12Attribute336C1Ev=0x0914477c _ZN12Attribute352C1Ev=0x09144570 _ZN12Attribute408C1Ev=0x091446e2 _ZN12Attribute456C1Ev=0x0914463a _ZN12Attribute516C1Ev=0x09144802 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHCarClimateProxyC1Eii=0x09148c48 _ZTV19CSPHCarClimateProxy=0x099d3af4 _ZN12Attribute100C1Ev=0x091443b8 _ZN12Attribute112C1Ev=0x0914421c _ZN12Attribute232C1Ev=0x0914442c _ZN12Attribute264C1Ev=0x091444fc _ZN12Attribute336C1Ev=0x0914477c _ZN12Attribute352C1Ev=0x09144570 _ZN12Attribute408C1Ev=0x091446e2 _ZN12Attribute456C1Ev=0x0914463a _ZN12Attribute516C1Ev=0x09144802 */
+
+void *operator new(unsigned size) throw();
 
 const int *attributeInfo() __asm__("FUN_09148bec");
 
@@ -93,9 +95,16 @@ private:
     Attribute232 m_536;
     char m_568[192];
     Attribute456 m_760;
+    int m_reserved[8];
 };
 
 CSPHCarClimateProxy::CSPHCarClimateProxy(int a, int b)
     : CHBClient(a, b, 90, attributeInfo(), reinterpret_cast<char *>(this) + 552, reinterpret_cast<char *>(this) + 732)
 {
+}
+
+CSPHCarClimateProxy *createCSPHCarClimateProxy(int a, int b) __asm__("FUN_09148d74");
+CSPHCarClimateProxy *createCSPHCarClimateProxy(int a, int b)
+{
+    return new CSPHCarClimateProxy(a, b);
 }

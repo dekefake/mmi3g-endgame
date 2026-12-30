@@ -12,7 +12,7 @@ int SAIPConfData_GetMultiplexSSEData(struct SAIPConfData *conf, int *value)
         ret = 4;
     else {
         *value = 0;
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "MultiplexSSEData", 0, 0, 1, 0,
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "MultiplexSSEData", 0, 0, 1, 0,
             &val) != 0)
             ret = 6;
         else if (val != 0)

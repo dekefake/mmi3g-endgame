@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 strlen=0x0804cc08 _ZN15CHBSqlStatementC1EP14CHBSqlDatabase=0x083239c8 _ZN15CHBSqlStatementD1Ev=0x08323a54 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN15CHBSqlValueListD1Ev=0x083288a0 _ZN11CHBSqlValueD1Ev=0x08305d40 _ZN17CHBSqlTransactionC1EP14CHBSqlDatabase=0x08321df4 _ZN17CHBSqlTransactionD1Ev=0x08321e48 */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 strlen=0x0804cc08 _ZN15CHBSqlStatementC1EP14CHBSqlDatabase=0x083239c8 _ZN15CHBSqlStatementD1Ev=0x08323a54 _ZN10CHBSqlTextD1Ev=0x0832ca78 _ZN15CHBSqlValueListD1Ev=0x083288a0 _ZN11CHBSqlValueD1Ev=0x08305d40 _ZN17CHBSqlTransactionC1EP14CHBSqlDatabase=0x08321df4 _ZN17CHBSqlTransactionD1Ev=0x08321e48 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN11CHBSqlValueC1ERK15CHBSqlValueList=0x08328f10 _ZN15CHBSqlRecordsetC1Ev=0x083238b8 _ZN15CHBSqlRecordsetD1Ev=0x08323884 _ZN25CHBSqlSerializedRecordsetC1ER15CHBSqlRecordsetii=0x083233bc _ZN25CHBSqlSerializedRecordsetC1Ev=0x08322004 _ZN25CHBSqlSerializedRecordsetD1Ev=0x08322154 _ZN12CHBSqlSchemaC1Ev=0x08324248 _ZN12CHBSqlSchemaD1Ev=0x0831942c _ZN17CHBSqlCommandListC1ERKS_=0x08309d88 _ZN13CHBSqlIntListC1Ei=0x080728b0 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN39CHBSqlJobExecuteWithoutTransactionEventD1Ev=0x0831a7ac _ZN34CHBSqlJobExecuteWithoutTransaction9sendErrorERK12CHBSqlResultRK9CHBString=0x0831b020 _ZN34CHBSqlJobExecuteWithoutTransaction10sendResultEv=0x0831b078 _ZN39CHBSqlJobExecuteWithoutTransactionEventC1EiiRK12CHBSqlResultRK9CHBStringiiS5_=0x0831a700 _ZN39CHBSqlJobExecuteWithoutTransactionEventC1EiiiiiiRK9CHBString=0x0831a688 */
 #pragma interface
 
 #include "CHBSqlStatement.h"
@@ -7,6 +7,23 @@
 extern const char sqlNumberFormat[] __asm__("s_09487f3c");
 extern const char msgEmptyStatement[] __asm__("s_09487f40");
 extern const char msgEmptyList[] __asm__("s_09487f50");
+
+class CHBSqlJobExecuteWithoutTransactionEvent : public CHBSqlJobEvent {
+public:
+    CHBSqlJobExecuteWithoutTransactionEvent(int client, int id, int lastId, int executed, int version, int changes,
+         const CHBString &name);
+    CHBSqlJobExecuteWithoutTransactionEvent(int client, int id, const CHBSqlResult &result, const CHBString &message, int executed,
+         int changes, const CHBString &name);
+    virtual ~CHBSqlJobExecuteWithoutTransactionEvent();
+    void send() const __asm__("FUN_0831b000");
+
+private:
+    int m_executed;
+    int m_lastId;
+    int m_version;
+    int m_changes;
+    CHBString m_name;
+};
 
 class CHBSqlJobExecuteWithoutTransaction : public CHBSqlJob {
 public:
@@ -26,6 +43,7 @@ private:
     int m_version;
     int m_changes;
     int m_empty;
+    CHBString m_name;
 };
 
 bool CHBSqlJobExecuteWithoutTransaction::executeCommand(const CHBSqlCommand &command, int *changes)
@@ -133,4 +151,14 @@ int CHBSqlJobExecuteWithoutTransaction::execute()
         sendError(CHBSqlResult(m_database->errorCode()), CHBString(m_database->errorMessage()));
     }
     return 1;
+}
+
+void CHBSqlJobExecuteWithoutTransaction::sendError(const CHBSqlResult &result, const CHBString &message)
+{
+    CHBSqlJobExecuteWithoutTransactionEvent(m_client, m_id, result, message, m_executed, m_changes, m_name).send();
+}
+
+void CHBSqlJobExecuteWithoutTransaction::sendResult()
+{
+    CHBSqlJobExecuteWithoutTransactionEvent(m_client, m_id, m_lastId, m_executed, m_version, m_changes, m_name).send();
 }

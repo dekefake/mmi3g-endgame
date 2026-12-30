@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBTraceArgListD1Ev=0x0805f374 _ZdlPv=0x0807e414 _ZN11CHBTraceArgC1EP15CHBTraceCommandPKci=0x0807b6ec _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN15CHBTraceArgListC1Ev=0x0807c134 _ZN23CHBTraceCommandRegistryC1Ev=0x0807bde0 _Znwj=0x0807e738 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 */
+/* asmtree-syms: _ZN15CHBTraceArgListD1Ev=0x0805f374 _ZdlPv=0x0807e414 _ZN11CHBTraceArgC1EP15CHBTraceCommandPKci=0x0807b6ec _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN15CHBTraceArgListC1Ev=0x0807c134 _ZN23CHBTraceCommandRegistryC1Ev=0x0807bde0 _Znwj=0x0807e738 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 _ZN19CHBTraceCommandListC1Ei=0x0807bdc0 _ZN5SDataC1Ev=0x0807c6e0 */
 #include "CHBString.h"
 #include "CHBTraceStream.h"
 
@@ -38,6 +38,8 @@ private:
 
 class CHBTraceCommandList {
 public:
+    CHBTraceCommandList(int capacity);
+    ~CHBTraceCommandList();
     void append(const CHBTraceCommand *const &cmd) __asm__("FUN_0805f580");
     void remove(const CHBTraceCommand *const &cmd) __asm__("FUN_0807bf28");
     int indexOf(const CHBTraceCommand *const &cmd) __asm__("FUN_0807be4c");
@@ -50,6 +52,15 @@ private:
     const CHBTraceCommand *m_default;
 };
 
+class SData {
+public:
+    SData();
+    ~SData();
+
+private:
+    int m_data[2];
+};
+
 class CHBTraceCommandRegistry {
 public:
     CHBTraceCommandRegistry();
@@ -58,8 +69,7 @@ public:
 
 private:
     CHBTraceCommandList m_commands;
-    int m_16;
-    int m_20;
+    SData m_16;
 };
 
 extern CHBTraceCommandRegistry *s_registry __asm__("d_09a313a8");
@@ -189,4 +199,8 @@ void CHBTraceCommandList::remove(const CHBTraceCommand *const &cmd)
     int index = indexOf(cmd);
     if (index >= 0)
         remove(index, index);
+}
+
+CHBTraceCommandRegistry::CHBTraceCommandRegistry() : m_commands(100)
+{
 }

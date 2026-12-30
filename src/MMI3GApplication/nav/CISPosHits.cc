@@ -86,3 +86,43 @@ void CISPosCallback::call(CISPosGeo position, int radius, int amount)
     if (m_function)
         m_function(m_argument, position, radius, amount);
 }
+
+int CISPosHits::getRadius() const
+{
+    return m_radius;
+}
+
+int CISPosHits::getAngle() const
+{
+    return m_angle;
+}
+
+int CISPosHits::getMinimumLength() const
+{
+    return m_minimumLength;
+}
+
+int CISPosHits::getMaximumClass() const
+{
+    return m_maximumClass;
+}
+
+int CISPosHits::getMinimumSpeed() const
+{
+    return m_minimumSpeed;
+}
+
+int CISPosHits::isForced() const
+{
+    return m_isForced;
+}
+
+int CISPosHits::isNew() const
+{
+    return m_isNew;
+}
+
+int CISPosHits::getAmount() const
+{
+    return m_amount;
+}

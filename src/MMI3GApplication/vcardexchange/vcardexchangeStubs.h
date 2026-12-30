@@ -2,7 +2,7 @@
 #define VCARDEXCHANGESTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPVCardExchangeStub : public CHBStubBase {
 public:

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CRBDiagBlockC2EPKciS1_=0x093ac814 _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN19CRBDiagAsyncSectionC2EP19CRBDiagBlockFactory=0x093ac838 _ZN19CRBDiagAsyncSectionD2Ev=0x093ac884 _ZN19CASWDLTimerListenerC2Ev=0x0808581c _ZN19CASWDLTimerListenerD2Ev=0x080857fc _ZN11CDiagClientD2Ev=0x093b1b30 _ZTV11CDiagClient=0x09a25f00 _ZN14CDiagNotifyMapC1Ev=0x093b43f8 _ZN14CDiagNotifyMapD1Ev=0x093b425c _ZN8CHBTimerC1EP19CASWDLTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN12CRBDiagIOSubC1EiiiiiP19CRBDiagBlockFactoryPKcS3_=0x093b44d0 _ZN12CRBDiagIOSubD1Ev=0x093b39d8 _ZN12CRBDiagIOSubD0Ev=0x093b3a0c _ZTV12CRBDiagIOSub=0x09a25ec8 _ZN12CRBDiagIOSub4ImplC1EiiiiiP19CRBDiagBlockFactoryPS_=0x093b4410 _ZN12CRBDiagIOSub4ImplD1Ev=0x093b4330 _ZN12CRBDiagIOSub4ImplD0Ev=0x093b428c _ZThn4_N12CRBDiagIOSub4ImplD1Ev=0x093b4324 _ZThn4_N12CRBDiagIOSub4ImplD0Ev=0x093b4280 _ZThn40_N12CRBDiagIOSub4ImplD1Ev=0x093b4318 _ZThn40_N12CRBDiagIOSub4ImplD0Ev=0x093b4274 _ZTVN12CRBDiagIOSub4ImplE=0x09a25e88 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CRBDiagBlockC2EPKciS1_=0x093ac814 _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN19CRBDiagAsyncSectionC2EP19CRBDiagBlockFactory=0x093ac838 _ZN19CRBDiagAsyncSectionD2Ev=0x093ac884 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN11CDiagClientD2Ev=0x093b1b30 _ZTV11CDiagClient=0x09a25f00 _ZN14CDiagNotifyMapC1Ev=0x093b43f8 _ZN14CDiagNotifyMapD1Ev=0x093b425c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN12CRBDiagIOSubC1EiiiiiP19CRBDiagBlockFactoryPKcS3_=0x093b44d0 _ZN12CRBDiagIOSubD1Ev=0x093b39d8 _ZN12CRBDiagIOSubD0Ev=0x093b3a0c _ZTV12CRBDiagIOSub=0x09a25ec8 _ZN12CRBDiagIOSub4ImplC1EiiiiiP19CRBDiagBlockFactoryPS_=0x093b4410 _ZN12CRBDiagIOSub4ImplD1Ev=0x093b4330 _ZN12CRBDiagIOSub4ImplD0Ev=0x093b428c _ZThn4_N12CRBDiagIOSub4ImplD1Ev=0x093b4324 _ZThn4_N12CRBDiagIOSub4ImplD0Ev=0x093b4280 _ZThn40_N12CRBDiagIOSub4ImplD1Ev=0x093b4318 _ZThn40_N12CRBDiagIOSub4ImplD0Ev=0x093b4274 _ZTVN12CRBDiagIOSub4ImplE=0x09a25e88 */
 #include "CRBDiagIOSub.h"
 
 extern const char textIOSub[] __asm__("s_09a266cc");
@@ -47,4 +47,109 @@ CRBDiagIOSub::~CRBDiagIOSub()
 CHBString CRBDiagIOSub::logName() const
 {
     return CHBString(textPrefix) + fullName();
+}
+
+int CRBDiagIOSub::fileSize(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result)
+{
+    return m_impl->fileSize(execInfo, values, result);
+}
+
+int CRBDiagIOSub::append(CDiagParameters *values)
+{
+    return m_impl->append(values);
+}
+
+int CRBDiagIOSub::activateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->activateErrorCode(execInfo, values);
+}
+
+int CRBDiagIOSub::deactivateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->deactivateErrorCode(execInfo, values);
+}
+
+int CRBDiagIOSub::initArray(CDiagParameters *values)
+{
+    return m_impl->initArray(values);
+}
+
+int CRBDiagIOSub::store(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->store(execInfo, values);
+}
+
+int CRBDiagIOSub::load(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->load(execInfo, values);
+}
+
+int CRBDiagIOSub::remove(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->remove(execInfo, values);
+}
+
+int CRBDiagIOSub::set(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isFirst)
+{
+    return m_impl->set(execInfo, values, isFirst);
+}
+
+int CRBDiagIOSub::notify(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isGet, int isMultiple)
+{
+    return m_impl->notify(execInfo, values, isGet, isMultiple);
+}
+
+int CRBDiagIOSub::clear(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->clear(execInfo, values);
+}
+
+int CRBDiagIOSub::setMode(CDiagParameters *values)
+{
+    return m_impl->setMode(values);
+}
+
+int CRBDiagIOSub::sendTrigger(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->sendTrigger(execInfo, values);
+}
+
+int CRBDiagIOSub::openFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->openFile(execInfo, values);
+}
+
+int CRBDiagIOSub::closeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->closeFile(execInfo, values);
+}
+
+int CRBDiagIOSub::writeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->writeFile(execInfo, values);
+}
+
+int CRBDiagIOSub::readFile(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result)
+{
+    return m_impl->readFile(execInfo, values, result);
+}
+
+int CRBDiagIOSub::seek(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->seek(execInfo, values);
+}
+
+int CRBDiagIOSub::start(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->start(execInfo, values);
+}
+
+int CRBDiagIOSub::stop(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->stop(execInfo, values);
+}
+
+int CRBDiagIOSub::clearNotify(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->clearNotify(execInfo, values);
 }

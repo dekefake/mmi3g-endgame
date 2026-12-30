@@ -129,7 +129,7 @@ int CHBDmsViewClient::query(const CDmsSelectOptions *options, int first, int cou
 
 void CHBDmsViewClient::onTimer(const CHBTimerEvent *event)
 {
-    if (timerOwns(event->m_timer, &m_timer))
+    if (*event->m_timer == m_timer)
         notifyState();
     else
         hbAssertFailed(623, sourceFileDmsSqlClientViewEvents, textUnknownTimer);

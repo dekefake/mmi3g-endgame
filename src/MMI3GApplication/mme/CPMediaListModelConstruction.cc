@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CPMediaListModel=0x099d773c _ZN19CPlaybackDeviceListD1Ev=0x0876e5ac _ZN23CSPHMedialistAttribute2D1Ev=0x0918c9a4 _ZN11CMediumListD1Ev=0x0876e40c _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN16CPMediaListModelD1Ev=0x0918ca78 _ZN16CPMediaListModelD0Ev=0x0918ca1c _ZdlPv=0x0807e414 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CMediumList {
 public:
@@ -33,6 +28,7 @@ public:
 
 class CPMediaListModel : public CHBStubBase {
 public:
+    CPMediaListModel();
     virtual ~CPMediaListModel();
 
 private:

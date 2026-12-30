@@ -29,7 +29,7 @@ int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, un
 {
     int ret = 0;
     DefElem *elem = NULL;
-    register const char *n __asm__ ("r10") = name;
+    const char *n = name;
     ISCoreCd *cc = c;
     DefVer *v;
 
@@ -48,7 +48,7 @@ int ISCore_CheckDefVerNum(ISCoreCd *c, const char *name, unsigned char major, un
         CDispatcher_SendError2Router(cc->disp, "ISCore_CheckDefVerNum(): StarRec_PAL_MutexWait() failed.");
         ret = 7;
     } else {
-        { register int k __asm__ ("r1") = 1; *out = k; }
+        { int k = 1; *out = k; }
         ret = sNameListC_Find(cc->list, n, &elem);
         switch (ret) {
         case 0:

@@ -1,19 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
-
-struct CHBPairList {
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-    int m_0[4];
-};
+#include "CHBStubBase.h"
+#include "CHBStringList.h"
 
 struct AccountStubFieldB {
     AccountStubFieldB &operator=(const AccountStubFieldB &other) __asm__("FUN_0872e990");
@@ -36,7 +24,7 @@ struct AccountStubAttributes {
     int m_124;
     AccountStubFieldB m_128;
     int m_144;
-    CHBPairList m_148;
+    CHBStringList m_148;
     int m_164;
 };
 
@@ -59,12 +47,12 @@ private:
     const int &v124() const { return m_108.m_124; }
     const AccountStubFieldB &v128() const { return m_108.m_128; }
     const int &v144() const { return m_108.m_144; }
-    const CHBPairList &v148() const { return m_108.m_148; }
+    const CHBStringList &v148() const { return m_108.m_148; }
     const int &v164() const { return m_108.m_164; }
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[88];
+    char m_52[56];
     AccountStubAttributes m_108;
     int m_276[7];
 };

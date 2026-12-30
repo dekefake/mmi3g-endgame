@@ -619,7 +619,7 @@ extern const unsigned char rgExitMain[] __asm__("d_0947b994");
 
 void CRGWgtAudiManeuverDescriptor::setExit(CRGAudiManDescriptor &d, int right, int lanes, int mainRoad)
 {
-    register int t __asm__("r1");
+    int t;
     if (right)
         t = 1;
     else
@@ -627,7 +627,6 @@ void CRGWgtAudiManeuverDescriptor::setExit(CRGAudiManDescriptor &d, int right, i
     int i = t;
     if (mainRoad)
         i += 2;
-    __asm__("" : : "r"(t));
     d.setSymbol(rgExitSymbol[i]);
     unsigned char v = rgExitDirection[i];
     d.setDirection(v);
@@ -913,19 +912,18 @@ extern const char s_0947b94c[] __asm__("s_0947b94c");
 void CRGWgtAudiManeuverDescriptor::send()
 {
     CRGRingMessage msg;
-    int zero = 0;
-    __asm__("" : "+r"(zero));
-    msg.m_id = zero;
+    msg.m_id = 0;
     msg.m_type = 0xe8;
     msg.m_size = 0xdc;
-    msg.m_number = zero;
+    msg.m_number = 0;
     unsigned char *data = msg.m_data;
     char symbol = m_desc.m_symbol;
+    int n = 0;
     if (symbol == 0) {
-        msg.m_length = zero;
+        msg.m_length = n;
     } else {
         data[0] = symbol;
-        int n = 1;
+        n = 1;
         if (m_desc.m_hasDirection) {
             data[1] = m_desc.m_direction;
             n = 2;

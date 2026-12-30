@@ -1,12 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 
-class CHBEvent {
-public:
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void post() = 0;
-};
+#include "CHBEvent.h"
 
 class CSPHSoundSARequest {
 public:
@@ -16,5 +10,5 @@ public:
 
 void CSPHSoundSARequest::send()
 {
-    doSend()->post();
+    doSend()->send();
 }

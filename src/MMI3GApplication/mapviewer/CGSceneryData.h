@@ -4,15 +4,8 @@
 #pragma interface
 
 #include "CGSceneryTileLists.h"
-
-class CHBMutexPair {
-public:
-    CHBMutexPair(int recursive, int shared);
-    ~CHBMutexPair();
-
-    int m_count;
-    unsigned m_owner;
-};
+#include "CHBMutex.h"
+#include "CGPointerListBase.h"
 
 int lockMutex(CHBMutexPair *mutex) __asm__("FUN_0804c770");
 int unlockMutex(CHBMutexPair *mutex) __asm__("FUN_0804bd28");
@@ -68,21 +61,6 @@ public:
 
 private:
     int m_listener[3];
-};
-
-struct CGPointerListBase {
-    CGPointerListBase() __asm__("FUN_0805f2ec");
-    ~CGPointerListBase();
-    void *&at(int index) __asm__("FUN_0805f3e4");
-    void remove(int first, int last) __asm__("FUN_080772e0");
-    void resize(int count, void *const &value) __asm__("FUN_080774b0");
-    void insert(int index, int count, void *const *values) __asm__("FUN_0805f480");
-    int count() const { return m_count; }
-
-    int m_count;
-    int m_capacity;
-    void **m_data;
-    void *m_default;
 };
 
 template <class T> struct CGSceneryPointerList : CGPointerListBase {

@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CTrackpointGuidanceC1Ev=0x081de51c _ZN13CDistanceToGoC1Ev=0x081de576 _ZN12CTimedLengthC1Ev=0x081de5ca _ZN14CRouteCountersC1Ev=0x081de62a _ZN11SWPDistanceC1Ev=0x081de68a _ZN12SWPDirectionC1Ev=0x081de6ee _ZN12SWPDirectionD1Ev=0x081de738 _ZN14CNavTrackpointD1Ev=0x08e310dc _ZN9CHBStringD2Ev=0x08077774 _ZN15SWPWaypointInfoD1Ev=0x081de768 _ZN15CWaypointImportD1Ev=0x081de898 */
+
+#include "CHBString.h"
 
 class CDistanceToGo {
 public:
@@ -7,13 +9,6 @@ public:
 
     int m_0;
     int m_4;
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
 };
 
 class CNavTrackpoint {

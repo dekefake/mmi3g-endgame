@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdaPv=0x0807e79c sprintf=0x0804bf58 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN20CGNalTransmitMessageC1ERK12CGNalAddressRK15CGNalDataStreamii=0x0808cd48 _ZN12CGNalAddressC1Etiiiii=0x0808d18c _ZN12CGNalAddressD1Ev=0x0808d21c _ZN15CGNalDataStreamC1Ei=0x0807dc60 _ZN15CGNalDataStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivsi3_i4=0x0804a33c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdaPv=0x0807e79c sprintf=0x0804bf58 _ZN12CGNalMessageC1Ev=0x0808cd14 _ZN20CGNalTransmitMessageC1ERK12CGNalAddressRK15CHBMemoryStreamii=0x0808cd48 _ZN12CGNalAddressC1Etiiiii=0x0808d18c _ZN12CGNalAddressD1Ev=0x0808d21c _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivsi3_i4=0x0804a33c _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #include "HBNal.h"
 #include "HBNalSys.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 enum {
     TRANSMITTED = 0x10,
@@ -85,15 +86,6 @@ private:
     int m_0[3];
 };
 
-class CGNalDataStream {
-public:
-    CGNalDataStream(int size);
-    ~CGNalDataStream();
-
-private:
-    int m_0[6];
-};
-
 struct MhpPacketCounts {
     char m_0[42];
     unsigned short m_total;
@@ -102,7 +94,7 @@ struct MhpPacketCounts {
 
 class CGNalTransmitMessage : public CGNalMessage {
 public:
-    CGNalTransmitMessage(const CGNalAddress &address, const CGNalDataStream &data, int type, int status);
+    CGNalTransmitMessage(const CGNalAddress &address, const CHBMemoryStream &data, int type, int status);
 };
 
 extern "C" int sprintf(char *text, const char *format, ...);
@@ -257,7 +249,7 @@ int mhpTxStatus(unsigned status, MhpTransmitTelegram *telegram)
         if (result == TRANSMITTED) {
             if (telegram->m_type == 0) {
                 telegram->m_type = 0xff;
-                CGNalMessage *message = new CGNalTransmitMessage(address, CGNalDataStream(0), 1, result);
+                CGNalMessage *message = new CGNalTransmitMessage(address, CHBMemoryStream(0), 1, result);
                 trace.info(textTransmitted);
                 nalCallbacks->m_onTransmitted(message);
             } else if (telegram->m_type == 0x16) {
@@ -274,7 +266,7 @@ int mhpTxStatus(unsigned status, MhpTransmitTelegram *telegram)
                     trace.info(textClosed, telegram->m_header.m_fblock);
             }
         } else {
-            CGNalMessage *message = new CGNalTransmitMessage(address, CGNalDataStream(0), 1, result);
+            CGNalMessage *message = new CGNalTransmitMessage(address, CHBMemoryStream(0), 1, result);
             trace.info(textTransmitFailed);
             nalCallbacks->m_onTransmitted(message);
         }

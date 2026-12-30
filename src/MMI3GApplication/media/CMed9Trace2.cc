@@ -79,18 +79,20 @@ void f08791580(Ctl08791580 *self)
 {
     CHBTrace trace(&trace08791580);
     char *o = self->m_16;
+    bool isDone = false;
     if (*(int *)(o + 0xfc + 16) == 2 && *(int *)(o + 0xfc + 24) == 2) {
         int idx = find08791580(o + 0x98, o + 0x98 - 24);
         if (idx >= 0) {
             trace.info(fmt08791580a, idx);
             char *t = self->m_8;
             ((void (**)(char *, int))(*(char **)t + 64))[5](t, idx);
-            goto done;
+            isDone = true;
         }
     }
-    trace.info(fmt08791580b);
-    post08791580(self->m_8, 0xc000000d);
-done:;
+    if (!isDone) {
+        trace.info(fmt08791580b);
+        post08791580(self->m_8, 0xc000000d);
+    }
 }
 
 struct T087af614 {

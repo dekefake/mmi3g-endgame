@@ -1,72 +1,20 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
+/* asmtree-syms: _GLOBAL__D_processJobFinishedEventTrace=0x086ab0a0 _GLOBAL__I_processJobFinishedEventTrace=0x086ab084 _Z41__static_initialization_and_destruction_0ii=0x086aaf24 _ZN12CASWDLStringC1EPKc=0x08609af8 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CHBStringD1Ev=0x08077774 emptyString=0x09ce4c14 muGPSString=0x09ce4c08 onBlockExReceivedTrace=0x09ce4c30 onReceivedDeviceDescriptionTrace=0x09ce4c24 onSystemFileOpenedTrace=0x09ce4c3c processJobFinishedEventTrace=0x09ce4c48 triggerUpdateTrace=0x09ce4c18 */
+#include "CHBTraceInfo.h"
 #include "CHBString.h"
-#include "CHBTrace.h"
+#include "CASWDLString.h"
 
-inline void *operator new(unsigned, void *place) throw()
-{
-    return place;
-}
+extern const char processJobFinishedEventTraceName[] __asm__("s_095c2474");
+extern const char onSystemFileOpenedTraceName[] __asm__("s_095c24b0");
+extern const char onBlockExReceivedTraceName[] __asm__("s_095c24e8");
+extern const char onReceivedDeviceDescriptionTraceName[] __asm__("s_095c2520");
+extern const char triggerUpdateTraceName[] __asm__("s_095c2560");
+extern const char muGPSText[] __asm__("s_095c2594");
 
-class CASWDLString;
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructSwdlString(CASWDLString *string, const char *text) __asm__("FUN_08609af8");
-void destroySwdlString(CASWDLString *string) __asm__("FUN_08609ae0");
-void destroyString(CHBString *string) __asm__("FUN_08077774");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const CHBTraceInfo traceProcessJobFinishedEvent __asm__("d_09ce4c48");
-extern const char textProcessJobFinishedEvent[] __asm__("s_095c2474");
-extern const CHBTraceInfo traceOnSystemFileOpened __asm__("d_09ce4c3c");
-extern const char textOnSystemFileOpened[] __asm__("s_095c24b0");
-extern const CHBTraceInfo traceOnBlockExReceived __asm__("d_09ce4c30");
-extern const char textOnBlockExReceived[] __asm__("s_095c24e8");
-extern const CHBTraceInfo traceOnReceivedDeviceDescription __asm__("d_09ce4c24");
-extern const char textOnReceivedDeviceDescription[] __asm__("s_095c2520");
-extern const CHBTraceInfo traceTriggerUpdate __asm__("d_09ce4c18");
-extern const char textTriggerUpdate[] __asm__("s_095c2560");
-extern CHBString defaultString __asm__("d_09ce4c14");
-extern CASWDLString aSWDLStringMuGPS __asm__("d_09ce4c08");
-extern const char textMuGPS[] __asm__("s_095c2594");
-
-void staticInitSwdlGpsClient(int initialize, int priority) __asm__("FUN_086aaf24");
-
-void staticInitSwdlGpsClient(int initialize, int priority)
-{
-    int k = 0xffff;
-    int first = priority == k;
-    int starting = initialize == 1;
-    int g = first & starting;
-    if (int c = g)
-        traceInfoInit(&traceProcessJobFinishedEvent, textProcessJobFinishedEvent);
-    if (int c = g)
-        traceInfoInit(&traceOnSystemFileOpened, textOnSystemFileOpened);
-    if (int c = g)
-        traceInfoInit(&traceOnBlockExReceived, textOnBlockExReceived);
-    if (int c = g)
-        traceInfoInit(&traceOnReceivedDeviceDescription, textOnReceivedDeviceDescription);
-    if (int c = g)
-        traceInfoInit(&traceTriggerUpdate, textTriggerUpdate);
-    if (int c = g)
-        new (&defaultString) CHBString;
-    if (int c = g)
-        constructSwdlString(&aSWDLStringMuGPS, textMuGPS);
-    int stopping = initialize == 0;
-    g = first & stopping;
-    if (int c = g)
-        destroySwdlString(&aSWDLStringMuGPS);
-    if (int c = g)
-        destroyString(&defaultString);
-    if (int c = g)
-        traceInfoFini(&traceTriggerUpdate);
-    first = priority == k;
-    g = first & stopping;
-    if (int c = g)
-        traceInfoFini(&traceOnReceivedDeviceDescription);
-    if (int c = g)
-        traceInfoFini(&traceOnBlockExReceived);
-    if (int c = g)
-        traceInfoFini(&traceOnSystemFileOpened);
-    if (int c = g)
-        traceInfoFini(&traceProcessJobFinishedEvent);
-}
+CHBTraceInfo processJobFinishedEventTrace(processJobFinishedEventTraceName);
+CHBTraceInfo onSystemFileOpenedTrace(onSystemFileOpenedTraceName);
+CHBTraceInfo onBlockExReceivedTrace(onBlockExReceivedTraceName);
+CHBTraceInfo onReceivedDeviceDescriptionTrace(onReceivedDeviceDescriptionTraceName);
+CHBTraceInfo triggerUpdateTrace(triggerUpdateTraceName);
+CHBString emptyString;
+CASWDLString muGPSString(muGPSText);

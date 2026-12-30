@@ -1,0 +1,23 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087a5644 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087a5628 _Z41__static_initialization_and_destruction_0ii=0x087a5488 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMERecorderCtrl_makeTrackListTrace=0x09cf95d8 cPMMERecorderCtrl_selectTracksInFolderTrace=0x09cf95e4 tMMEQueryExecutor_releaseAllTrace=0x09cf9614 tMMEQueryExecutor_releaseTrace=0x09cf9620 tMMEQueryExecutor_selectTrace=0x09cf9638 tMMEQueryExecutor_valuesChangedTrace=0x09cf962c tPMMEDMSListener_selectTrace=0x09cf95fc tPMMEDMSListener_stateChangedTrace=0x09cf9608 tPMMEDMSListener_valuesChangedTrace=0x09cf95f0 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_09603afc");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_09603b34");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09603b74");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_09603bac");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09603be8");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_09603c34");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09603c78");
+extern const char cPMMERecorderCtrl_selectTracksInFolderTraceName[] __asm__("s_09603cc4");
+extern const char cPMMERecorderCtrl_makeTrackListTraceName[] __asm__("s_09603d18");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cPMMERecorderCtrl_selectTracksInFolderTrace(cPMMERecorderCtrl_selectTracksInFolderTraceName);
+CHBTraceInfo cPMMERecorderCtrl_makeTrackListTrace(cPMMERecorderCtrl_makeTrackListTraceName);

@@ -1,7 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 #include "CHBString.h"
+#include "CHBParaTag.h"
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CAmpParameter {
 public:
@@ -14,7 +15,7 @@ public:
 
 class CAmpStreamProperty {
 public:
-    const CMostPayload &value() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &value() const __asm__("FUN_0809baa4");
 
     int m_0;
 };
@@ -40,17 +41,10 @@ public:
     int m_0;
 };
 
-class CHBParaTag {
-public:
-    unsigned short currentValue() __asm__("FUN_0809d2a8");
-
-    int m_0;
-};
-
 class CNavExBestMatchFunction {
 public:
     unsigned char mode() __asm__("FUN_08e08340");
-    const CMostPayload &criteria() __asm__("FUN_08e0835c");
+    const CHBMemoryStream &criteria() __asm__("FUN_08e0835c");
 
     int m_0[95];
     CAmpParameter m_mode;
@@ -65,7 +59,7 @@ public:
     int type() __asm__("FUN_08e08d44");
     unsigned char mode() __asm__("FUN_08e08d60");
     int flags() __asm__("FUN_08e08d7c");
-    const CMostPayload &criteria() __asm__("FUN_08e08d98");
+    const CHBMemoryStream &criteria() __asm__("FUN_08e08d98");
 
     int m_0[95];
     CFblockParameter m_start;
@@ -100,9 +94,7 @@ public:
 
     int m_0[83];
     CHBParaTag m_mask;
-    int m_336[5];
     CHBParaTag m_year;
-    int m_360[5];
     CAmpParameter m_month;
     int m_384[5];
     CAmpParameter m_day;
@@ -130,7 +122,7 @@ public:
 
 class CNavExDeviationCalculateFunction {
 public:
-    const CMostPayload &deviation() __asm__("FUN_08e01398");
+    const CHBMemoryStream &deviation() __asm__("FUN_08e01398");
 
     int m_0[95];
     CAmpStreamProperty m_deviation;
@@ -138,7 +130,7 @@ public:
 
 class CNavExDeviationSegmentsFunction {
 public:
-    const CMostPayload &segments() __asm__("FUN_08e016a4");
+    const CHBMemoryStream &segments() __asm__("FUN_08e016a4");
 
     int m_0[95];
     CAmpStreamProperty m_segments;
@@ -146,7 +138,7 @@ public:
 
 class CNavExLocationDescriptionTransformFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfd330");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfd330");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -154,7 +146,7 @@ public:
 
 class CNavExNewTripFunction {
 public:
-    const CMostPayload &trip() __asm__("FUN_08dffab8");
+    const CHBMemoryStream &trip() __asm__("FUN_08dffab8");
 
     int m_0[95];
     CAmpStreamProperty m_trip;
@@ -170,7 +162,6 @@ public:
 
     int m_0[83];
     CHBParaTag m_mask;
-    int m_336[5];
     CGMostDistanceValue m_longitude;
     int m_360[5];
     CGMostDistanceValue m_latitude;
@@ -182,7 +173,7 @@ public:
 
 class CNavExPreloadDatabaseFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dff1e4");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dff1e4");
 
     int m_0[89];
     CAmpStreamProperty m_criteria;
@@ -193,11 +184,10 @@ public:
     unsigned short routeHandle() __asm__("FUN_08e00104");
     unsigned char mode() __asm__("FUN_08e00120");
     const CHBString &name() __asm__("FUN_08e0013c");
-    const CMostPayload &options() __asm__("FUN_08e00158");
+    const CHBMemoryStream &options() __asm__("FUN_08e00158");
 
     int m_0[95];
     CHBParaTag m_routeHandle;
-    int m_384[5];
     CAmpParameter m_mode;
     int m_408[5];
     CAmpParameter m_name;
@@ -207,7 +197,7 @@ public:
 
 class CNavExSelectionCriteriaFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfcef0");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfcef0");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -215,7 +205,7 @@ public:
 
 class CNavExSpeechListInfoFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08e14d70");
+    const CHBMemoryStream &criteria() __asm__("FUN_08e14d70");
 
     int m_0[89];
     CAmpStreamProperty m_criteria;
@@ -223,7 +213,7 @@ public:
 
 class CNavExSpeechPrepareListFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08e14848");
+    const CHBMemoryStream &criteria() __asm__("FUN_08e14848");
 
     int m_0[89];
     CAmpStreamProperty m_criteria;
@@ -231,7 +221,7 @@ public:
 
 class CNavExSpeechTranslateListFunction {
 public:
-    const CMostPayload &entries() __asm__("FUN_08e15044");
+    const CHBMemoryStream &entries() __asm__("FUN_08e15044");
 
     int m_0[89];
     CAmpStreamProperty m_entries;
@@ -239,7 +229,7 @@ public:
 
 class CNavExTrailDeleteFunction {
 public:
-    const CMostPayload &segment() __asm__("FUN_08e11f5c");
+    const CHBMemoryStream &segment() __asm__("FUN_08e11f5c");
 
     int m_0[89];
     CAmpStreamProperty m_segment;
@@ -250,7 +240,7 @@ public:
     int start() __asm__("FUN_08e116a4");
     int count() __asm__("FUN_08e116c0");
     unsigned short fields() __asm__("FUN_08e116dc");
-    const CMostPayload &filter() __asm__("FUN_08e116f8");
+    const CHBMemoryStream &filter() __asm__("FUN_08e116f8");
 
     int m_0[89];
     CFblockParameter m_start;
@@ -258,13 +248,12 @@ public:
     CFblockParameter m_380;
     int m_384[5];
     CHBParaTag m_fields;
-    int m_408[5];
     CAmpStreamProperty m_filter;
 };
 
 class CNavExTrailStoreMetaInfoFunction {
 public:
-    const CMostPayload &trail() __asm__("FUN_08e119c8");
+    const CHBMemoryStream &trail() __asm__("FUN_08e119c8");
 
     int m_0[89];
     CAmpStreamProperty m_trail;
@@ -272,7 +261,7 @@ public:
 
 class CNavExTrailVisibilityFunction {
 public:
-    const CMostPayload &segment() __asm__("FUN_08e11cb0");
+    const CHBMemoryStream &segment() __asm__("FUN_08e11cb0");
     unsigned char visible() __asm__("FUN_08e11ccc");
 
     int m_0[89];
@@ -283,7 +272,7 @@ public:
 
 class CNavExTripVisibilityFunction {
 public:
-    const CMostPayload &segment() __asm__("FUN_08e19ec4");
+    const CHBMemoryStream &segment() __asm__("FUN_08e19ec4");
     unsigned char visible() __asm__("FUN_08e19ee0");
 
     int m_0[89];
@@ -294,7 +283,7 @@ public:
 
 class CNavExValueCountFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfd878");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfd878");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -302,7 +291,7 @@ public:
 
 class CNavExValueDetailFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfee14");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfee14");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -310,7 +299,7 @@ public:
 
 class CNavExValueListFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfdf30");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfdf30");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -318,7 +307,7 @@ public:
 
 class CNavExValueSpellFunction {
 public:
-    const CMostPayload &criteria() __asm__("FUN_08dfe758");
+    const CHBMemoryStream &criteria() __asm__("FUN_08dfe758");
 
     int m_0[95];
     CAmpStreamProperty m_criteria;
@@ -326,7 +315,7 @@ public:
 
 class CNavExVersionInfoFunction {
 public:
-    const CMostPayload &version() __asm__("FUN_08e12184");
+    const CHBMemoryStream &version() __asm__("FUN_08e12184");
 
     int m_0[100];
     CAmpStreamProperty m_version;
@@ -335,11 +324,10 @@ public:
 class CNavExWaypointExportFunction {
 public:
     unsigned short position() __asm__("FUN_08e10d78");
-    const CMostPayload &location() __asm__("FUN_08e10d94");
+    const CHBMemoryStream &location() __asm__("FUN_08e10d94");
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CAmpStreamProperty m_location;
 };
 
@@ -347,13 +335,11 @@ class CNavExWaypointImportFunction {
 public:
     unsigned short position() __asm__("FUN_08e10a74");
     unsigned short count() __asm__("FUN_08e10a90");
-    const CMostPayload &track() __asm__("FUN_08e10aac");
+    const CHBMemoryStream &track() __asm__("FUN_08e10aac");
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CHBParaTag m_380;
-    int m_384[5];
     CAmpStreamProperty m_track;
 };
 
@@ -361,7 +347,7 @@ class CNavExWaypointListFunction {
 public:
     int start() __asm__("FUN_08e0bc20");
     int count() __asm__("FUN_08e0bc3c");
-    const CMostPayload &filter() __asm__("FUN_08e0bc74");
+    const CHBMemoryStream &filter() __asm__("FUN_08e0bc74");
 
     int m_0[89];
     CFblockParameter m_start;
@@ -377,7 +363,7 @@ public:
     int count() __asm__("FUN_08e0d38c");
     unsigned short fields() __asm__("FUN_08e0d3a8");
     unsigned char sorting() __asm__("FUN_08e0d3c4");
-    const CMostPayload &filter() __asm__("FUN_08e0d3e0");
+    const CHBMemoryStream &filter() __asm__("FUN_08e0d3e0");
 
     int m_0[89];
     CFblockParameter m_start;
@@ -385,7 +371,6 @@ public:
     CFblockParameter m_380;
     int m_384[5];
     CHBParaTag m_fields;
-    int m_408[5];
     CAmpParameter m_sorting;
     int m_432[5];
     CAmpStreamProperty m_filter;
@@ -395,7 +380,7 @@ class CNavExWaypointSearchFunction {
 public:
     int start() __asm__("FUN_08e0c2d4");
     int count() __asm__("FUN_08e0c2f0");
-    const CMostPayload &filter() __asm__("FUN_08e0c328");
+    const CHBMemoryStream &filter() __asm__("FUN_08e0c328");
 
     int m_0[89];
     CFblockParameter m_start;
@@ -425,7 +410,6 @@ public:
 
     int m_0[89];
     CHBParaTag m_position;
-    int m_360[5];
     CGMostDistanceValue m_380;
     int m_384[5];
     CAmpParameter m_criteria;
@@ -442,11 +426,10 @@ public:
 class CRouteSectionsProperty {
 public:
     unsigned short routeId() __asm__("FUN_08e03ab4");
-    const CMostPayload &sections() __asm__("FUN_08e03ad0");
+    const CHBMemoryStream &sections() __asm__("FUN_08e03ad0");
 
     int m_0[89];
     CHBParaTag m_routeId;
-    int m_360[5];
     CAmpStreamProperty m_sections;
 };
 
@@ -545,42 +528,42 @@ unsigned short CNavExPositionSettingFunction::height()
     return m_height.value();
 }
 
-const CMostPayload &CNavExSelectionCriteriaFunction::criteria()
+const CHBMemoryStream &CNavExSelectionCriteriaFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExLocationDescriptionTransformFunction::criteria()
+const CHBMemoryStream &CNavExLocationDescriptionTransformFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExValueCountFunction::criteria()
+const CHBMemoryStream &CNavExValueCountFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExValueListFunction::criteria()
+const CHBMemoryStream &CNavExValueListFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExValueSpellFunction::criteria()
+const CHBMemoryStream &CNavExValueSpellFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExValueDetailFunction::criteria()
+const CHBMemoryStream &CNavExValueDetailFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExPreloadDatabaseFunction::criteria()
+const CHBMemoryStream &CNavExPreloadDatabaseFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExNewTripFunction::trip()
+const CHBMemoryStream &CNavExNewTripFunction::trip()
 {
     return m_trip.value();
 }
@@ -600,7 +583,7 @@ const CHBString &CNavExRouteOptionsFunction::name()
     return m_name.text();
 }
 
-const CMostPayload &CNavExRouteOptionsFunction::options()
+const CHBMemoryStream &CNavExRouteOptionsFunction::options()
 {
     return m_options.value();
 }
@@ -610,12 +593,12 @@ unsigned short CRouteActivationProperty::mode()
     return m_mode.currentValue();
 }
 
-const CMostPayload &CNavExDeviationCalculateFunction::deviation()
+const CHBMemoryStream &CNavExDeviationCalculateFunction::deviation()
 {
     return m_deviation.value();
 }
 
-const CMostPayload &CNavExDeviationSegmentsFunction::segments()
+const CHBMemoryStream &CNavExDeviationSegmentsFunction::segments()
 {
     return m_segments.value();
 }
@@ -625,7 +608,7 @@ unsigned short CRouteSectionsProperty::routeId()
     return m_routeId.currentValue();
 }
 
-const CMostPayload &CRouteSectionsProperty::sections()
+const CHBMemoryStream &CRouteSectionsProperty::sections()
 {
     return m_sections.value();
 }
@@ -635,7 +618,7 @@ unsigned char CNavExBestMatchFunction::mode()
     return m_mode.rawByteValue();
 }
 
-const CMostPayload &CNavExBestMatchFunction::criteria()
+const CHBMemoryStream &CNavExBestMatchFunction::criteria()
 {
     return m_criteria.value();
 }
@@ -665,7 +648,7 @@ int CNavExBestMatchPlusFunction::flags()
     return m_flags.number();
 }
 
-const CMostPayload &CNavExBestMatchPlusFunction::criteria()
+const CHBMemoryStream &CNavExBestMatchPlusFunction::criteria()
 {
     return m_criteria.value();
 }
@@ -680,7 +663,7 @@ int CNavExWaypointListFunction::count()
     return m_380.number();
 }
 
-const CMostPayload &CNavExWaypointListFunction::filter()
+const CHBMemoryStream &CNavExWaypointListFunction::filter()
 {
     return m_filter.value();
 }
@@ -695,7 +678,7 @@ int CNavExWaypointSearchFunction::count()
     return m_380.number();
 }
 
-const CMostPayload &CNavExWaypointSearchFunction::filter()
+const CHBMemoryStream &CNavExWaypointSearchFunction::filter()
 {
     return m_filter.value();
 }
@@ -720,7 +703,7 @@ unsigned char CNavExWaypointNavigationFunction::sorting()
     return m_sorting.rawByteValue();
 }
 
-const CMostPayload &CNavExWaypointNavigationFunction::filter()
+const CHBMemoryStream &CNavExWaypointNavigationFunction::filter()
 {
     return m_filter.value();
 }
@@ -735,7 +718,7 @@ unsigned short CNavExWaypointImportFunction::count()
     return m_380.currentValue();
 }
 
-const CMostPayload &CNavExWaypointImportFunction::track()
+const CHBMemoryStream &CNavExWaypointImportFunction::track()
 {
     return m_track.value();
 }
@@ -745,7 +728,7 @@ unsigned short CNavExWaypointExportFunction::position()
     return m_position.currentValue();
 }
 
-const CMostPayload &CNavExWaypointExportFunction::location()
+const CHBMemoryStream &CNavExWaypointExportFunction::location()
 {
     return m_location.value();
 }
@@ -765,17 +748,17 @@ unsigned short CNavExTrailStoreFunction::fields()
     return m_fields.currentValue();
 }
 
-const CMostPayload &CNavExTrailStoreFunction::filter()
+const CHBMemoryStream &CNavExTrailStoreFunction::filter()
 {
     return m_filter.value();
 }
 
-const CMostPayload &CNavExTrailStoreMetaInfoFunction::trail()
+const CHBMemoryStream &CNavExTrailStoreMetaInfoFunction::trail()
 {
     return m_trail.value();
 }
 
-const CMostPayload &CNavExTrailVisibilityFunction::segment()
+const CHBMemoryStream &CNavExTrailVisibilityFunction::segment()
 {
     return m_segment.value();
 }
@@ -785,27 +768,27 @@ unsigned char CNavExTrailVisibilityFunction::visible()
     return m_visible.rawByteValue();
 }
 
-const CMostPayload &CNavExTrailDeleteFunction::segment()
+const CHBMemoryStream &CNavExTrailDeleteFunction::segment()
 {
     return m_segment.value();
 }
 
-const CMostPayload &CNavExVersionInfoFunction::version()
+const CHBMemoryStream &CNavExVersionInfoFunction::version()
 {
     return m_version.value();
 }
 
-const CMostPayload &CNavExSpeechPrepareListFunction::criteria()
+const CHBMemoryStream &CNavExSpeechPrepareListFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExSpeechListInfoFunction::criteria()
+const CHBMemoryStream &CNavExSpeechListInfoFunction::criteria()
 {
     return m_criteria.value();
 }
 
-const CMostPayload &CNavExSpeechTranslateListFunction::entries()
+const CHBMemoryStream &CNavExSpeechTranslateListFunction::entries()
 {
     return m_entries.value();
 }
@@ -845,7 +828,7 @@ int CRouteListProperty::options()
     return m_options.number();
 }
 
-const CMostPayload &CNavExTripVisibilityFunction::segment()
+const CHBMemoryStream &CNavExTripVisibilityFunction::segment()
 {
     return m_segment.value();
 }

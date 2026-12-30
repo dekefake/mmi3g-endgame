@@ -26,6 +26,12 @@ struct SNCNavStatusControlAttributeMessage {
 
 class CSNCNavStatusControlStub : public CSNCNavStubBase {
 public:
+    void set289(unsigned char value) __asm__("FUN_08e4f44c");
+    void set288(unsigned char value) __asm__("FUN_08e4f488");
+    void setAvailableMetricSystems(const CNavValue8e38b28 &value) __asm__("FUN_08e4f4f4");
+    void setAvailableCharacterSets(const CNavValue8e3f498 &value) __asm__("FUN_08e4f524");
+    void setAvailableDatabaseLanguages(const CNavValue8e3b8ac &value) __asm__("FUN_08e4f554");
+    void setAvailableUserInterfaceLanguages(const CNavValue8e3b8ac &value) __asm__("FUN_08e4f584");
     void notify(unsigned id) __asm__("FUN_08e4f028");
 
 private:
@@ -154,4 +160,44 @@ void CSNCNavStatusControlStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavStatusControlStub::set289(unsigned char value)
+{
+    if (m_states[8] == VALID && m_289 == value)
+        return;
+    m_289 = value;
+    notify(0xc0000008);
+}
+
+void CSNCNavStatusControlStub::set288(unsigned char value)
+{
+    if (m_states[7] == VALID && m_288 == value)
+        return;
+    m_288 = value;
+    notify(0xc0000007);
+}
+
+void CSNCNavStatusControlStub::setAvailableMetricSystems(const CNavValue8e38b28 &value)
+{
+    m_260 = value;
+    notify(0xc0000005);
+}
+
+void CSNCNavStatusControlStub::setAvailableCharacterSets(const CNavValue8e3f498 &value)
+{
+    m_236 = value;
+    notify(0xc0000004);
+}
+
+void CSNCNavStatusControlStub::setAvailableDatabaseLanguages(const CNavValue8e3b8ac &value)
+{
+    m_188 = value;
+    notify(0xc0000003);
+}
+
+void CSNCNavStatusControlStub::setAvailableUserInterfaceLanguages(const CNavValue8e3b8ac &value)
+{
+    m_140 = value;
+    notify(0xc0000002);
 }

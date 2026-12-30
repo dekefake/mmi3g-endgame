@@ -5,6 +5,7 @@
 
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 enum {
     SMS_NOTIFY_UPDATE_INDICATION = 0xc0000000,
@@ -184,6 +185,7 @@ private:
 class CSmsObject {
 public:
     CSmsObject();
+    CSmsObject(const CSmsObject &other);
     int m_objectId;
     int m_index;
     int m_status;
@@ -281,12 +283,6 @@ struct CSmsSendSettings {
     int m_storeOnSend;
 };
 
-class CHBStubBase {
-public:
-    int newRequest() __asm__("FUN_0806fb00");
-    void resumeRequest(int handle) __asm__("FUN_0806f7f0");
-};
-
 class CIdList {
 public:
     CIdList();
@@ -351,8 +347,8 @@ void reportError(int code, const char *text, int a, int b) __asm__("FUN_090281c8
 
 class CSmsStub : public CHBStubBase {
 public:
-    virtual void stub0();
-    virtual void stub1();
+    CSmsStub();
+    virtual ~CSmsStub();
     virtual void stub2();
     virtual void stub3();
     virtual void responseSelect(const int &error);
@@ -392,7 +388,6 @@ public:
     CHBString &centerNumber() { return m_centerNumber; }
 
 protected:
-    int m_0[26];
     int m_updateIndication;
     CSmsSendSettings m_sendSettings;
     int m_124[5];
@@ -404,8 +399,8 @@ protected:
 
 class CSmsFolderStub : public CHBStubBase {
 public:
-    virtual void stub0();
-    virtual void stub1();
+    CSmsFolderStub();
+    virtual ~CSmsFolderStub();
     virtual void stub2();
     virtual void stub3();
     virtual void updateBusy(int busy);
@@ -423,7 +418,6 @@ public:
     int connected() const { return m_connected; }
 
 private:
-    int m_0[26];
     int m_connected;
     int m_112[2];
 };

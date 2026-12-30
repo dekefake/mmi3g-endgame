@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBMOSTDeviceC1Ettti=0x08063ac0 _ZN13CHBMOSTDeviceD1Ev=0x08063ade _ZN17CHBMOSTDeviceListC1Ev=0x080631c8 _ZN17CHBMOSTDeviceListD1Ev=0x0806318c _ZN14CHBMOSTAddressD1Ev=0x080624a4 _ZN14CHBMOSTAddressC1Ev=0x0806244c _ZN12CHBMOSTNamesC1Ev=0x080642b0 _ZN12CHBMOSTNamesD1Ev=0x0804d4b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBMOSTDeviceC1Ettti=0x08063ac0 _ZN13CHBMOSTDeviceD1Ev=0x08063ade _ZN17CHBMOSTDeviceListC1Ev=0x080631c8 _ZN17CHBMOSTDeviceListD1Ev=0x0806318c _ZN14CHBMOSTAddressD1Ev=0x080624a4 _ZN14CHBMOSTAddressC1Ev=0x0806244c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CHBLogDevAdmin.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern const char deviceRegistryFile[] __asm__("s_093d392c");
 extern const char deviceClassName[] __asm__("s_093d3948");
@@ -80,20 +81,6 @@ extern CHBMOSTPending pendingAddresses __asm__("d_09a6af70");
 struct CHBMOSTNamedDevice {
     unsigned short m_address;
     CHBString m_name;
-};
-
-class CHBMOSTNames {
-public:
-    CHBMOSTNames();
-    ~CHBMOSTNames();
-
-    int count() const { return m_count; }
-    CHBString &at(int index) __asm__("FUN_080643b4");
-    void append(const CHBString &name) __asm__("FUN_08064d54");
-
-private:
-    int m_count;
-    int m_0[3];
 };
 
 struct CHBMOSTServiceMessage {
@@ -222,7 +209,7 @@ void CHBMOSTNameMap::announce(const CHBLogDevMessage *message)
 {
     if (count() == 0)
         return;
-    CHBMOSTNames names;
+    CHBStringList names;
     unsigned char instanceId = message->m_message.m_instanceId;
     unsigned char fblockId = message->m_message.m_fblockId;
     unsigned short address = instanceId | fblockId << 8;
@@ -254,7 +241,7 @@ void CHBMOSTNameMap::announce(const CHBLogDevMessage *message)
     }
     if (names.count() > 0) {
         for (int i = names.count(); i-- > 0;)
-            hbNotifyService(names.at(i).c_str());
+            hbNotifyService(names.operator[](i).c_str());
         const CHBMOSTServiceMessage *request = (const CHBMOSTServiceMessage *)message;
         CHBMOSTReply::create((const char *)&request->m_link)->send(request->m_sender, request->m_receiver);
     }

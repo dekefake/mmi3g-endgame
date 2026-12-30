@@ -3,8 +3,6 @@
 
 int StarRec_PAL_strncmp(const char *a, const char *b, int size);
 void StarRecDict_ParseWord(struct StarRecDict *dict, int word, int *first, int *last, int *rule) __asm__("FUN_081032d4");
-void StarRecNet_Free(struct StarRecNet **handle) __asm__("FUN_08103778");
-struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict) __asm__("FUN_08103894");
 
 struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
 {
@@ -47,8 +45,8 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
     net->nshared = dict->nshared;
     nrules = net->nglobal + net->nshared + net->nlocal;
     names = net->names = dict->names;
-    net->f48 = internStarRec_PAL_calloc(dict->f12 + dict->nlocal + dict->nglobal + dict->nshared + 1, 2);
-    if (net->f48 == 0) {
+    net->starts = internStarRec_PAL_calloc(dict->f12 + dict->nlocal + dict->nglobal + dict->nshared + 1, 2);
+    if (net->starts == 0) {
         StarRecNet_Free(&net);
         return 0;
     }
@@ -75,8 +73,8 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
                 found = 1;
             }
         }
-        net->cands = internStarRec_PAL_calloc(dict->f32 - net->nplain, sizeof(*net->cands));
-        if (net->cands == 0) {
+        net->subrules = internStarRec_PAL_calloc(dict->f32 - net->nplain, sizeof(*net->subrules));
+        if (net->subrules == 0) {
             StarRecNet_Free(&net);
             return 0;
         }
@@ -86,26 +84,26 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
             if (first == 1 && last == 1) {
                 first = 0;
                 if (StarRec_PAL_strcmp(dict->words + dict->wordOffsets[i], "@voice:+vt+[1..0]") == 0) {
-                    ranges[rule].f4 = 1;
+                    ranges[rule].growing = 1;
                     last = -1;
                 } else {
-                    last = dict->names[rule].f4;
+                    last = dict->names[rule].count;
                 }
             } else if (last == -1) {
                 if (rule < net->nlocal)
                     return 0;
-                ranges[rule].f4 = 1;
+                ranges[rule].growing = 1;
                 last = -1;
             } else {
-                ranges[rule].f4 = 0;
+                ranges[rule].growing = 0;
                 if (ranges[rule].count < last)
                     ranges[rule].count = last;
             }
-            net->cands[j].node = first;
-            net->cands[j].end = last;
-            net->cands[j].rule = rule;
+            net->subrules[j].first = first;
+            net->subrules[j].last = last;
+            net->subrules[j].rule = rule;
         }
-        offset = names->f12;
+        offset = names->offset;
         for (rule = 0; rule < nrules; rule++) {
             ranges[rule].f8 = offset;
             ranges[rule].first = offset;
@@ -114,23 +112,23 @@ struct StarRecNet *StarRecNet_Create(struct StarRecDict *dict)
         }
         for (rule = 0; rule < nrules; rule++) {
             if (net->ranges[rule].count > 0) {
-                struct StarRecSlot *slots;
+                struct GrammarNames *slots;
                 int count;
 
-                rules[rule].scores = internStarRec_PAL_calloc(net->ranges[rule].count, sizeof(int));
-                if (rules[rule].scores == 0) {
+                rules[rule].offsets = internStarRec_PAL_calloc(net->ranges[rule].count, sizeof(int));
+                if (rules[rule].offsets == 0) {
                     StarRecNet_Free(&net);
                     return 0;
                 }
                 slots = internStarRec_PAL_calloc(net->ranges[rule].count, sizeof(*slots));
                 if (slots == 0) {
-                    internStarRec_PAL_free(rules[rule].scores);
+                    internStarRec_PAL_free(rules[rule].offsets);
                     StarRecNet_Free(&net);
                     return 0;
                 }
                 count = ranges[rule].count;
                 for (i = 0; i < count; i++)
-                    slots[i].used = 0;
+                    slots[i].head = 0;
                 rules[rule].nslots = count;
                 rules[rule].slots = slots;
                 net->hist[rule] = internStarRec_PAL_calloc(net->ranges[rule].count, sizeof(struct StarRecHist));

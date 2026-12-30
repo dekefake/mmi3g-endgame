@@ -140,7 +140,7 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
     int ret = 0;
     int stored = 1;
     char *group = 0;
-    char **str = 0;
+    struct DynString *str = 0;
     int time = 0;
 
     if (rec == 0) {
@@ -233,7 +233,7 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
                             CDC_ThrowMsg(rec->cdispatcher,
                                 "Recorder_MemoAccessRequest(): sRecorder_PersDataMemoGetFileName() failed.",
                                 "sss/SW/memorecorder/recorder.c", 12979, 1, 1);
-                        } else if (StarRec_IoFileInit(&rec->memoFileHandle, *str, 0, 2) != 0) {
+                        } else if (StarRec_IoFileInit(&rec->memoFileHandle, str->text, 0, 2) != 0) {
                             CDC_ThrowMsg(rec->cdispatcher,
                                 "Recorder_MemoAccessRequest(): StarRec_IoFileInit() failed.",
                                 "sss/SW/memorecorder/recorder.c", 12988, 1, 1);

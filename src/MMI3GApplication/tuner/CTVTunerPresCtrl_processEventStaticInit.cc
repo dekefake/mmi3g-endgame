@@ -1,0 +1,63 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_processEventTrace=0x089b5c3c _GLOBAL__I_processEventTrace=0x089b5c20 _Z41__static_initialization_and_destruction_0ii=0x089b573c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 processAVNormTrace=0x09d0864c processAudioFormatTrace=0x09d08658 processAutostoreStatusTrace=0x09d08598 processDeviceActivatedTrace=0x09d086c4 processDeviceAvailableTrace=0x09d086d0 processEPGDetailDataTrace=0x09d08604 processEPGListDataTrace=0x09d08610 processEPGModeTrace=0x09d08628 processEPGProgressTrace=0x09d0861c processEWSListTrace=0x09d0858c processEventTrace=0x09d086dc processKeyPanelStatusTrace=0x09d08634 processMuteStateTrace=0x09d086a0 processProgramListTrace=0x09d086b8 processResponseGetEPGDetailDataTrace=0x09d085c8 processResponseSelectNextServiceTrace=0x09d085e0 processResponseSelectServiceTrace=0x09d085ec processResponseStartAutostoreTrace=0x09d085b0 processResponseStopAutostoreTrace=0x09d085a4 processResponseSwitchSourceTrace=0x09d085d4 processTVFixModeTrace=0x09d08694 processTVNormAreaTrace=0x09d08664 processTVNormListTrace=0x09d08670 processTVPresetKeyPanelTrace=0x09d085f8 processTVSourceTrace=0x09d08688 processTVStatusTrace=0x09d0867c processTerminalModeTrace=0x09d08640 processTunedProgramTrace=0x09d086ac processTunerInfoTrace=0x09d085bc */
+#include "CHBTraceInfo.h"
+
+extern const char processEventTraceName[] __asm__("s_0971748c");
+extern const char processDeviceAvailableTraceName[] __asm__("s_097174cc");
+extern const char processDeviceActivatedTraceName[] __asm__("s_09717518");
+extern const char processProgramListTraceName[] __asm__("s_09717564");
+extern const char processTunedProgramTraceName[] __asm__("s_097175ac");
+extern const char processMuteStateTraceName[] __asm__("s_097175f4");
+extern const char processTVFixModeTraceName[] __asm__("s_09717638");
+extern const char processTVSourceTraceName[] __asm__("s_0971767c");
+extern const char processTVStatusTraceName[] __asm__("s_097176c0");
+extern const char processTVNormListTraceName[] __asm__("s_09717704");
+extern const char processTVNormAreaTraceName[] __asm__("s_09717748");
+extern const char processAudioFormatTraceName[] __asm__("s_0971778c");
+extern const char processAVNormTraceName[] __asm__("s_097177d4");
+extern const char processTerminalModeTraceName[] __asm__("s_09717814");
+extern const char processKeyPanelStatusTraceName[] __asm__("s_0971785c");
+extern const char processEPGModeTraceName[] __asm__("s_097178a4");
+extern const char processEPGProgressTraceName[] __asm__("s_097178e8");
+extern const char processEPGListDataTraceName[] __asm__("s_09717930");
+extern const char processEPGDetailDataTraceName[] __asm__("s_09717978");
+extern const char processTVPresetKeyPanelTraceName[] __asm__("s_097179c0");
+extern const char processResponseSelectServiceTraceName[] __asm__("s_09717a0c");
+extern const char processResponseSelectNextServiceTraceName[] __asm__("s_09717a5c");
+extern const char processResponseSwitchSourceTraceName[] __asm__("s_09717ab0");
+extern const char processResponseGetEPGDetailDataTraceName[] __asm__("s_09717b00");
+extern const char processTunerInfoTraceName[] __asm__("s_09717b54");
+extern const char processResponseStartAutostoreTraceName[] __asm__("s_09717b98");
+extern const char processResponseStopAutostoreTraceName[] __asm__("s_09717be8");
+extern const char processAutostoreStatusTraceName[] __asm__("s_09717c38");
+extern const char processEWSListTraceName[] __asm__("s_09717c84");
+
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo processDeviceAvailableTrace(processDeviceAvailableTraceName);
+CHBTraceInfo processDeviceActivatedTrace(processDeviceActivatedTraceName);
+CHBTraceInfo processProgramListTrace(processProgramListTraceName);
+CHBTraceInfo processTunedProgramTrace(processTunedProgramTraceName);
+CHBTraceInfo processMuteStateTrace(processMuteStateTraceName);
+CHBTraceInfo processTVFixModeTrace(processTVFixModeTraceName);
+CHBTraceInfo processTVSourceTrace(processTVSourceTraceName);
+CHBTraceInfo processTVStatusTrace(processTVStatusTraceName);
+CHBTraceInfo processTVNormListTrace(processTVNormListTraceName);
+CHBTraceInfo processTVNormAreaTrace(processTVNormAreaTraceName);
+CHBTraceInfo processAudioFormatTrace(processAudioFormatTraceName);
+CHBTraceInfo processAVNormTrace(processAVNormTraceName);
+CHBTraceInfo processTerminalModeTrace(processTerminalModeTraceName);
+CHBTraceInfo processKeyPanelStatusTrace(processKeyPanelStatusTraceName);
+CHBTraceInfo processEPGModeTrace(processEPGModeTraceName);
+CHBTraceInfo processEPGProgressTrace(processEPGProgressTraceName);
+CHBTraceInfo processEPGListDataTrace(processEPGListDataTraceName);
+CHBTraceInfo processEPGDetailDataTrace(processEPGDetailDataTraceName);
+CHBTraceInfo processTVPresetKeyPanelTrace(processTVPresetKeyPanelTraceName);
+CHBTraceInfo processResponseSelectServiceTrace(processResponseSelectServiceTraceName);
+CHBTraceInfo processResponseSelectNextServiceTrace(processResponseSelectNextServiceTraceName);
+CHBTraceInfo processResponseSwitchSourceTrace(processResponseSwitchSourceTraceName);
+CHBTraceInfo processResponseGetEPGDetailDataTrace(processResponseGetEPGDetailDataTraceName);
+CHBTraceInfo processTunerInfoTrace(processTunerInfoTraceName);
+CHBTraceInfo processResponseStartAutostoreTrace(processResponseStartAutostoreTraceName);
+CHBTraceInfo processResponseStopAutostoreTrace(processResponseStopAutostoreTraceName);
+CHBTraceInfo processAutostoreStatusTrace(processAutostoreStatusTraceName);
+CHBTraceInfo processEWSListTrace(processEWSListTraceName);

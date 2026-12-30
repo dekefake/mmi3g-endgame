@@ -3,40 +3,14 @@
 
 #include "CHBList.h"
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-    virtual void w2();
-    virtual void w3();
-    virtual void w4();
-    virtual unsigned write(const char *data, unsigned size);
-};
 
 inline unsigned writeBytes(CHBOutputStream &stream, const char *data, unsigned size)
 {
     return stream.write(data, size);
 }
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream();
-    virtual ~CHBMemoryStream();
-    const char *data() const __asm__("FUN_0807d964");
-    unsigned size() const { return m_size; }
-
-private:
-    int m_8[2];
-    unsigned m_size;
-    int m_20;
-};
 
 class CNaviContainer {
 public:

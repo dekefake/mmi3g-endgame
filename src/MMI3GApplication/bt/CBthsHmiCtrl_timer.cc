@@ -60,6 +60,7 @@ void CBthsHmiCtrl::processTimerEvent(const CBthsTimerEvent &event)
                 break;
             }
         } else {
+            bool isKnown = true;
             switch (m_request.m_state) {
             case 10:
                 if (m_access.api())
@@ -164,9 +165,11 @@ void CBthsHmiCtrl::processTimerEvent(const CBthsTimerEvent &event)
                 break;
             default:
                 trace.info(msgUnknownRequest);
-                goto done;
+                isKnown = false;
+                break;
             }
-            endRequest();
+            if (isKnown)
+                endRequest();
         }
     } else if (event.m_timer == m_request.m_serviceTimer) {
         if (m_updater) {
@@ -177,5 +180,4 @@ void CBthsHmiCtrl::processTimerEvent(const CBthsTimerEvent &event)
         trace.info(msgOtherTimer);
         m_access.processEvent(event);
     }
-done:;
 }

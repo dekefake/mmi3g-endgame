@@ -120,6 +120,7 @@ public:
     void getCurrent(SNavPosition *position) __asm__("FUN_08f3b4b4");
     int finishState() __asm__("FUN_08f3dce4");
     int startState(SotNavigation *navigation) __asm__("FUN_08f3dc70");
+    void doUpdate2() __asm__("FUN_08f3abea");
 
 private:
     SotPositionRing m_ring;

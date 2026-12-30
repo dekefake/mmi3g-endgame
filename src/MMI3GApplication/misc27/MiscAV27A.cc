@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9X089b5fd4C1Ev=0x08424b64 */
+#pragma interface
 #include "CHBTrace.h"
 
 struct V08436990 {
@@ -48,7 +49,7 @@ void f0842635c(char *self, S0842635c *a)
     t.info(fmt0842635c, a->a, a->b);
     char *p = *(char **)(self + 648);
     if (p) {
-        register int k __asm__("r0") = 308;
+        int k = 308;
         if (!*(int *)(self + k) || a->a != 2)
             (*(void (**)(char *, S0842635c *))(*(char **)p + 8))(p, a);
         else {
@@ -63,36 +64,106 @@ void f0842635c(char *self, S0842635c *a)
     }
 }
 
-struct S084265f8 {
-    int a;
-};
 extern const CHBTraceInfo ti084265f8 __asm__("d_09cdb930");
 extern const char fmt084265f8[] __asm__("s_0950fd88");
 extern const char err084265f8[] __asm__("s_0950fdb4");
-void f084265f8(char *self, S084265f8 *a) __asm__("FUN_084265f8");
+struct Next084265f8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2(const int &value);
+};
 
-void f084265f8(char *self, S084265f8 *a)
+class C084265f8 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65(void *const &next);
+    void f(const int &value) __asm__("FUN_084265f8");
+    const int &state() const { return m_292; }
+
+private:
+    char m_4[288];
+    int m_292;
+    char m_296[356];
+    Next084265f8 *m_652;
+};
+
+void C084265f8::f(const int &value)
 {
     CHBTrace t(&ti084265f8);
-    t.info(fmt084265f8, a->a);
-    char *p = *(char **)(self + 652);
-    if (p) {
-        register int k __asm__("r0") = 292;
-        if (*(int *)(self + k) != 2 || a->a == 0)
-            (*(void (**)(char *, S084265f8 *))(*(char **)p + 8))(p, a);
+    t.info(fmt084265f8, value);
+    if (m_652) {
+        if (state() != 2 || value == 0)
+            m_652->v2(value);
         else {
             t.error(err084265f8);
-            char *q = 0;
-            register char *vt __asm__("r0") = *(char **)self;
-            register int o __asm__("r1") = 260;
-            (*(void (**)(char *, char **))(vt + o))(self, &q);
+            v65(0);
         }
-    } else {
-        char *q = p;
-        register char *vt __asm__("r0") = *(char **)self;
-        register int o __asm__("r1") = 260;
-        (*(void (**)(char *, char **))(vt + o))(self, &q);
-    }
+    } else
+        v65(0);
 }
 
 extern const CHBTraceInfo ti0842406c __asm__("d_09cdb688");
@@ -122,10 +193,9 @@ struct S0842406c {
 void S0842406c::f(int a, B0842406c *b)
 {
     CHBTrace t(&ti0842406c);
-    register int a6 __asm__("r6") = a;
+    int a6 = a;
     t.info(fmt0842406c, a6);
-    register int v __asm__("r6") = b->m_4;
-    if (v == 0) {
+    if (b->m_4 == 0) {
         if (b->c() == 1) {
             int *r = h0842406c(g0842406c(m_8) + 0x1a8);
             t.info(fmtB0842406c, *r + 17);
@@ -135,7 +205,7 @@ void S0842406c::f(int a, B0842406c *b)
             assert0842406c(59, file0842406c, errA0842406c);
         }
     } else {
-        t.error(errB0842406c);
+        t.error(errB0842406c, b->m_4);
         assert0842406c(66, file0842406c, exprB0842406c);
     }
 }

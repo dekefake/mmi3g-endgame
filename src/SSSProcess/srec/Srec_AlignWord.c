@@ -1,44 +1,19 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-struct SrecSamples {
-    int f0[3];
-    int size;
-    unsigned char *levels;
-    short *values;
-    int *f24;
-};
-
-struct SrecSample {
-    int level;
-    short *values;
-    int *f8;
-    int f12;
-    int f16;
-    short *f20;
-    int *f24;
-};
-
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
-int StarRecTree_CountSubrule(struct SrecLexicon *lexicon, int rule) __asm__("FUN_081021c4");
-int StarRecTree_CountLinks(struct SrecNet *net, int rule) __asm__("FUN_0810218c");
-int StarRecNet_SetMaxCands(struct SrecLexicon *lexicon, int count) __asm__("FUN_0810230c");
-void StarRecTree_Expand(struct SrecLexicon *lexicon, int rule, int flat) __asm__("FUN_081023b4");
-int StarRecTree_Build(struct SrecModels *models, struct SrecLexicon *lexicon,
+int StarRecNet_Build(struct Decoder *decoder, struct StarRecNet *net,
                       struct SrecFeatures *features) __asm__("FUN_08102fdc");
-void Scores_Accumulate(int *to, int *from, struct SrecSample *sample) __asm__("FUN_0810d5ac");
-int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule, int first, int last, int *count,
-                   int **durations) __asm__("FUN_080cb448");
 
-int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule, int first, int last, int *count,
+int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count,
                    int **durations)
 {
     int error;
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecTreeNode *nodes;
-    struct SrecArc *arcs;
-    struct SrecArc *arc;
+    struct StarRecNet *net = phon->net;
+    struct SearchNode *nodes;
+    struct SearchArc *arcs;
+    struct SearchArc *arc;
     int frame;
     int nlinks;
     int nstates = 0;
@@ -58,27 +33,27 @@ int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule,
     int score;
     int sum;
     unsigned char class;
-    struct SrecSample sample;
+    struct VoiceBest sample;
 
     back = 0;
     scores = next = 0;
     lengths = 0;
-    class = lexicon->classes[rule];
+    class = net->states[rule];
     if (class == 7 || class == 8 || class == 11 || class == 12)
-        nlinks = StarRecTree_CountSubrule(lexicon, rule);
+        nlinks = StarRecNet_CountCands(net, rule);
     else
-        nlinks = StarRecTree_CountLinks(lexicon->net, rule);
-    error = StarRecNet_SetMaxCands(lexicon, nlinks);
+        nlinks = StarRecTree_CountLinks(net->tree, rule);
+    error = StarRecNet_SetMaxCands(net, nlinks);
     if (!error) {
-        StarRecTree_Expand(lexicon, rule, 0);
-        error = StarRecTree_Build(phon->models, lexicon, phon->features);
+        StarRecNet_Activate(net, rule, 0);
+        error = StarRecNet_Build(phon->decoder, net, phon->features);
     }
     if (error)
         goto done;
-    nodes = lexicon->tree->nodes;
-    arcs = lexicon->tree->arcs;
+    nodes = net->search->nodes;
+    arcs = net->search->arcs;
     error = 50448;
-    nstates = lexicon->tree->nnodes;
+    nstates = net->search->count;
     back = internStarRec_PAL_calloc((last - first) * nstates, sizeof(int));
     if (!back)
         goto done;
@@ -88,7 +63,7 @@ int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule,
     next = internStarRec_PAL_calloc(nstates, sizeof(int));
     if (!next)
         goto done;
-    size = samples->size;
+    size = samples->width;
     lengths = internStarRec_PAL_calloc(nstates, sizeof(int));
     if (!lengths)
         goto done;
@@ -133,16 +108,16 @@ int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule,
         }
         if (nstates > to && active < to)
             active = to;
-        sample.level = sample.f16 = samples->levels[frame];
-        sample.values = sample.f20 = samples->values + frame * size;
-        sample.f8 = sample.f24 = samples->f24 + frame * size;
-        sample.f12 = 0;
-        Scores_Accumulate(values, &phon->features->f44, &sample);
+        sample.num = sample.voiceNum = samples->sizes[frame];
+        sample.ids = sample.voiceIds = samples->keys + frame * size;
+        sample.scores = sample.voiceScores = samples->values + frame * size;
+        sample.voice = 0;
+        Scores_Accumulate(values, &phon->features->table, &sample);
         for (state = 0; state <= active; state++) {
             score = next[state];
             if (score >= 0x88800)
                 continue;
-            next[state] = values[nodes[state].f4] + score;
+            next[state] = values[nodes[state].code] + score;
         }
         swap = next;
         next = scores;

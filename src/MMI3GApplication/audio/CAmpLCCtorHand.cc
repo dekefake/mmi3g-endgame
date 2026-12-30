@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN10AmpFunctorD1Ev=0x08077774 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
+
+#include "CHBString.h"
+
 struct Skin {
     virtual int v0();
     virtual int v1();
@@ -77,18 +80,13 @@ void ampText(char *, int, char *) __asm__("FUN_0809ca50");
 void ampGroup(char *, int) __asm__("FUN_0809e120");
 void ampGroupAdd(char *, char *) __asm__("FUN_0809e178");
 void ampFlag(char *, int, int) __asm__("FUN_0809b69c");
-struct AmpFunctor {
-    char *vptr;
-    AmpFunctor() : vptr(amp_d_09a31390) {}
-    ~AmpFunctor();
-};
-void ampList(char *, const AmpFunctor &, int, int, int, int, int) __asm__("FUN_08c57028");
+void ampList(char *, const CHBString &, int, int, int, int, int) __asm__("FUN_08c57028");
 void f0837078c(char *self) __asm__("FUN_0837078c");
 void f0837078c(char *self)
 {
     ampBase(self, ampCreate(ampCtx(), ampSkin()->v2(), ampSkin()->v3(), 5000, ampSkin()->v5(), ampSkin()->v11(), ampSkin()->v12(), 1000, 0, ampSkin()->v15(), ampSkin()->v16(), 1000, 0, 1000, 0, 1000, 0, 0, 0, ampSkin()->v23(), ampSkin()->v24()));
     *(char **)(self + 0) = amp_d_09498754;
-    ampList(self + 0x1a8, AmpFunctor(), 11, 0, 0, 0, 63);
+    ampList(self + 0x1a8, CHBString(), 11, 0, 0, 0, 63);
     ampText(self + 0x1d8, 0, amp_d_09a6ba18);
     *(int *)(self + 20) = 0;
     *(int *)(self + 16) = 1;

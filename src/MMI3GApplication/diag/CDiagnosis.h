@@ -44,6 +44,7 @@ public:
         CDiagParameters *&result);
     void start(CDiagOwner *owner, const char *fallbackConfig) __asm__("FUN_08fd3414");
     void onMessage(const CDiagMessage *message) __asm__("FUN_08fd3a88");
+    int startupResult() __asm__("FUN_08fd33e0");
 
 private:
     CDiagOwner *m_owner;

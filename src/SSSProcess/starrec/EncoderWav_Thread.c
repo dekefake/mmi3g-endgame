@@ -23,14 +23,12 @@ struct WavHeader wav_header;
 
 int StarRec_PAL_SemaWait(void *sema);
 void *memset(void *p, int c, unsigned int size);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int StarRec_IoRead(void *io, void *data, unsigned int size, unsigned int *got);
 int StarRec_IoSeek(void *io, int offset, int whence);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int StarRec_SRC_Write_close(void **src);
 int StarRec_SRC_Write_process(void *src, const short *samples, unsigned int count, unsigned int *produced);
 int StarRec_SRC_Write_getData(void *src, short *samples, unsigned int count, unsigned int *frames);
-int EncoderWav_FireCallback(struct EncoderWav *codec, void **msg, int event) __asm__("FUN_080a0044");
 void *EncoderWav_Thread(void *arg) __asm__("FUN_080a0164");
 
 static __inline__ void swapShort(unsigned short *p)

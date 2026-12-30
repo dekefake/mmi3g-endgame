@@ -1,14 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CDeviceEntryC1ERKS_=0x08724b68 _ZN9CHBBufferC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c */
+/* asmtree-syms: _ZN12CDeviceEntryC1ERKS_=0x08724b68 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c */
 
-class CHBBuffer {
-public:
-    CHBBuffer();
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBString.h"
+#include "CHBStringList.h"
 
 class CStringList {
 public:
@@ -21,21 +15,12 @@ private:
 
 extern char *const emptyString __asm__("d_09a31390");
 
-class CHBString {
-public:
-    CHBString() : m_0((char *)&emptyString) {}
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    char *m_0;
-};
-
 class CDeviceEntry {
 public:
     CDeviceEntry(const CDeviceEntry &other);
 
 private:
-    CHBBuffer m_0;
+    CHBStringList m_0;
     CStringList m_16;
     short m_32;
     int m_36;
@@ -49,7 +34,7 @@ private:
     short m_80;
     CStringList m_84;
     CStringList m_100;
-    CHBBuffer m_116;
+    CHBStringList m_116;
     int m_132;
     CHBString m_136;
     CHBString m_140;

@@ -7,8 +7,14 @@ public:
     int m_0;
 };
 
+class CNavCoreRingSpeicher {
+public:
+    int nextAuftragsnummer() __asm__("FUN_08e46434");
+};
+
 class CSNCNavRouteImpl {
 public:
+    static int nextAuftragsnummer() __asm__("FUN_081e943c");
     void requestLANG_LoadLanguage(const int &language, const int &speakerType, const unsigned char &speakerId) __asm__("FUN_081e9420");
 
 private:
@@ -16,7 +22,14 @@ private:
     CNavRouteGRMQueue m_2648;
 };
 
+extern CNavCoreRingSpeicher routeRingSpeicherTrip __asm__("d_09a76650");
+
 void CSNCNavRouteImpl::requestLANG_LoadLanguage(const int &language, const int &speakerType, const unsigned char &speakerId)
 {
     m_2648.requestGDT_Delete(language, speakerType);
+}
+
+int CSNCNavRouteImpl::nextAuftragsnummer()
+{
+    return routeRingSpeicherTrip.nextAuftragsnummer();
 }

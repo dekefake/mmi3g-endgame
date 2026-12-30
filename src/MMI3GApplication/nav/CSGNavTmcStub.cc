@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
 class CTmcEventList {
 public:
+    bool operator==(const CTmcEventList &other) const __asm__("FUN_080ed85c");
     CTmcEventList &operator=(const CTmcEventList &other) __asm__("FUN_080eda8c");
 
 private:
@@ -37,8 +38,13 @@ private:
     CSGNavTmcAttributes m_attributes;
 };
 
-class CSGNavTmcStub : public CHBStub {
+class CSGNavTmcStub : public CHBStubBase {
 public:
+    CSGNavTmcStub();
+    void setEvents(const CTmcEventList &value) __asm__("FUN_0810dec4");
+    void setSourceCount(int value) __asm__("FUN_0810dd84");
+    void setCountry(unsigned short value) __asm__("FUN_0810de20");
+    void setStatus(int value) __asm__("FUN_0810de88");
     void sendAttributes(unsigned id) __asm__("FUN_0810db74");
 
 private:
@@ -113,4 +119,36 @@ void CSGNavTmcStub::sendAttributes(unsigned id)
         }
         break;
     }
+}
+
+void CSGNavTmcStub::setEvents(const CTmcEventList &value)
+{
+    if (m_states[5] != 2 || !(m_attributes.m_events == value)) {
+        m_attributes.m_events = value;
+        sendAttributes(0xc0000005);
+    }
+}
+
+void CSGNavTmcStub::setSourceCount(int value)
+{
+    if (m_states[4] == 2 && m_attributes.m_sourceCount == value)
+        return;
+    m_attributes.m_sourceCount = value;
+    sendAttributes(0xc0000003);
+}
+
+void CSGNavTmcStub::setCountry(unsigned short value)
+{
+    if (m_states[2] == 2 && m_attributes.m_country == value)
+        return;
+    m_attributes.m_country = value;
+    sendAttributes(0xc0000002);
+}
+
+void CSGNavTmcStub::setStatus(int value)
+{
+    if (m_states[0] == 2 && m_attributes.m_status == value)
+        return;
+    m_attributes.m_status = value;
+    sendAttributes(0xc0000000);
 }

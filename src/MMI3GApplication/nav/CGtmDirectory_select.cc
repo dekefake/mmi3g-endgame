@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN14CGtmTourReaderC1Ei=0x08232d52 _ZN14CGtmTourReaderD1Ev=0x08232d74 strncpy=0x0804b1ac */
+/* asmtree-syms: _ZN13CGtmDirectoryC1Ev=0x08232520 _ZN13CGtmDirAccessC1Ev=0x08233190 _ZN14CGtmFileReaderC1Ei=0x08232d52 _ZN14CGtmTourReaderC1Ei=0x08232d52 _ZN14CGtmTourReaderD1Ev=0x08232d74 strncpy=0x0804b1ac */
 #include "CNavTrace.h"
 #include "CGtmFileReader.h"
 
+extern "C" char *strcpy(char *to, const char *from);
 extern "C" char *strncpy(char *to, const char *from, unsigned int size);
 
 extern const char s_idFormat[] __asm__("s_09425358");
@@ -28,11 +29,17 @@ extern const char s_fixedPath[] __asm__("s_0942532c");
 
 class CGtmDirAccess {
 public:
+    CGtmDirAccess();
     const char *getPath() __asm__("FUN_08232450");
+    void setPath(const char *path) __asm__("FUN_082331fc");
+    void set4(int value) __asm__("FUN_0823246a");
     bool openDir() __asm__("FUN_08233558");
     int closeDir() __asm__("FUN_08233300");
     const char *getNextName() __asm__("FUN_0823374c");
     const char *getFirstName() __asm__("FUN_08233828");
+
+private:
+    int m_values[770];
 };
 
 class CGtmTourReader : public CGtmFileReader {
@@ -43,9 +50,10 @@ public:
 
 class CGtmDirectory {
 public:
+    CGtmDirectory();
     int getFirstGuidedTour(int isSelected) __asm__("FUN_082328fc");
-    static const char *getGTImportPath() __asm__("FUN_082324b8");
-    static const char *getGTFixedPath() __asm__("FUN_082324ec");
+    const char *getGTImportPath() __asm__("FUN_082324b8");
+    const char *getGTFixedPath() __asm__("FUN_082324ec");
     int getNextGuidedTour(int isSelected) __asm__("FUN_08232760");
     int getGuidedTourId(const char *name) __asm__("FUN_0823271c");
     bool findAndSelectGT(int id) __asm__("FUN_082325e4");
@@ -54,7 +62,8 @@ public:
 private:
     int m_id;
     CGtmFileReader m_reader;
-    int m_values[1540];
+    CGtmDirAccess m_importDir;
+    CGtmDirAccess m_fixedDir;
     unsigned int m_pathCount;
     CGtmDirAccess *m_paths[2];
     char m_path[1024];
@@ -62,6 +71,21 @@ private:
     int m_tourId;
     unsigned int m_pathIndex;
 };
+
+CGtmDirectory::CGtmDirectory()
+    : m_id(0), m_reader(0), m_pathCount(2)
+{
+    m_fixedDir.setPath(getGTFixedPath());
+    m_fixedDir.set4(0);
+    m_importDir.setPath(getGTImportPath());
+    m_importDir.set4(1);
+    m_paths[0] = &m_fixedDir;
+    m_paths[1] = &m_importDir;
+    strcpy(m_path, "");
+    m_tourName = 0;
+    m_tourId = 0;
+    m_pathIndex = 0;
+}
 
 bool CGtmDirectory::findAndSelectGT(int id)
 {

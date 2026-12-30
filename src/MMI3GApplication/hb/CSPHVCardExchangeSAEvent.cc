@@ -41,25 +41,50 @@ struct CSPHVCardExchangeSAEvent {
     void *operator new(unsigned size) throw();
     virtual void destroyInPlace();
     virtual void destroy();
+    static bool isWritten() { return lockStatus(&saLock) == -1; }
     void setType(int kind, short type)
     {
         m_kind = kind;
         m_type = type;
     }
     void putInt32(int value) __asm__("FUN_08700a80");
-    template <class T> void writeInt32(const T &value) { putInt32(value); }
+    template <class T> bool writeInt32(const T &value)
+    {
+        putInt32(value);
+        return isWritten();
+    }
     void put(const ViewValue2Item &value) __asm__("FUN_0908c1e8");
+    template <class T> bool write(const T &value)
+    {
+        put(value);
+        return isWritten();
+    }
     void putInt64(long long value) __asm__("FUN_09052abc");
-    template <class T> void writeInt64(const T &value) { putInt64(value); }
+    template <class T> bool writeInt64(const T &value)
+    {
+        putInt64(value);
+        return isWritten();
+    }
     void putString(const CHBString &value) __asm__("FUN_08700aa8");
+    bool writeString(const CHBString &value)
+    {
+        putString(value);
+        return isWritten();
+    }
     void putBool(int value) __asm__("FUN_09052b14");
-    template <class T> void writeBool(const T &value) { putBool(value); }
+    template <class T> bool writeBool(const T &value)
+    {
+        putBool(value);
+        return isWritten();
+    }
 
     char m_4[28];
     int m_kind;
     short m_type;
     char m_38[42];
 };
+
+enum EventResult { EVENT_FAILED, EVENT_WRITTEN, EVENT_UNKNOWN };
 
 struct CSPHVCardExchangeSAAttributes {
     char m_0[100];
@@ -140,187 +165,143 @@ void CSPHVCardExchangeSA::onEvent(unsigned id)
     if (!m_attributes)
         hbAssertFailed(862, sourceFile);
     CSPHVCardExchangeSAEvent *event = createEvent(session(id), this->id(), nextEventCounter());
+    EventResult result = EVENT_WRITTEN;
     if (id == 0x80000001) {
         trace.info(viewResponse, name(), 2000);
         event->setType(4, 2000);
-        event->writeInt32(attributes()->m_viewResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        const ViewValue2List &list = attributes()->m_viewValue2;
-        int count = list.count();
-        event->writeInt32(count);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        for (int i = 0; i < count; ++i) {
-            event->put(list.at(i));
-            if (lockStatus(&saLock) != -1)
-                goto fail;
+        if (!event->writeInt32(attributes()->m_viewResult)) {
+            result = EVENT_FAILED;
+        } else {
+            const ViewValue2List &list = attributes()->m_viewValue2;
+            int count = list.count();
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
+            }
         }
     } else if (id == 0x80000002) {
         trace.info(invalidDataResponse, name(), 2001);
         event->setType(4, 2001);
-        event->writeInt32(attributes()->m_invalidDataResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_invalidDataResult))
+            result = EVENT_FAILED;
     } else if (id == 0x80000000) {
         trace.info(spellerResponse, name(), 2002);
         event->setType(4, 2002);
-        event->writeInt32(attributes()->m_viewResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        {
+        if (!event->writeInt32(attributes()->m_viewResult)) {
+            result = EVENT_FAILED;
+        } else {
             const ViewValue2List &list = attributes()->m_viewValue2;
             int count = list.count();
-            event->writeInt32(count);
-            if (lockStatus(&saLock) != -1)
-                goto fail;
-            for (int i = 0; i < count; ++i) {
-                event->put(list.at(i));
-                if (lockStatus(&saLock) != -1)
-                    goto fail;
+            if (!event->writeInt32(count)) {
+                result = EVENT_FAILED;
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    if (!event->write(list.at(i))) {
+                        result = EVENT_FAILED;
+                        break;
+                    }
+                }
             }
         }
-        event->writeInt64(attributes()->m_spellerValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putString(attributes()->m_spellerValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeBool(attributes()->m_spellerValue4);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (result == EVENT_WRITTEN && !(event->writeInt64(attributes()->m_spellerValue1) &&
+                                         event->writeString(attributes()->m_spellerValue2) &&
+                                         event->writeString(attributes()->m_spellerValue3) &&
+                                         event->writeBool(attributes()->m_spellerValue4)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000003) {
         trace.info(importVCardResponse, name(), 2003);
         event->setType(4, 2003);
-        event->writeInt32(attributes()->m_viewResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_importVCardValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_importVCardValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_importVCardValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_viewResult) && event->writeInt64(attributes()->m_importVCardValue1) &&
+              event->writeInt64(attributes()->m_importVCardValue2) &&
+              event->writeInt32(attributes()->m_importVCardValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000004) {
         trace.info(exportVCardResponse, name(), 2004);
         event->setType(4, 2004);
-        event->writeInt32(attributes()->m_viewResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_importVCardValue1);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt64(attributes()->m_importVCardValue2);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->writeInt32(attributes()->m_importVCardValue3);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!(event->writeInt32(attributes()->m_viewResult) && event->writeInt64(attributes()->m_importVCardValue1) &&
+              event->writeInt64(attributes()->m_importVCardValue2) &&
+              event->writeInt32(attributes()->m_importVCardValue3)))
+            result = EVENT_FAILED;
     } else if (id == 0x80000005) {
         trace.info(setSortOrderResponse, name(), 2005);
         event->setType(4, 2005);
-        event->writeInt32(attributes()->m_viewResult);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
+        if (!event->writeInt32(attributes()->m_viewResult))
+            result = EVENT_FAILED;
     } else if (id == 0xc0000000) {
         event->setType(2, 1);
         int valid = attributes()->m_sdCardLeftInsertedValid;
-        event->writeInt32(attributes()->m_sdCardLeftInserted);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sdCardLeftInsertedUpdate, name(), 1, flag(valid));
+        if (event->writeInt32(attributes()->m_sdCardLeftInserted) && event->writeInt32(flag(valid)))
+            trace.info(sdCardLeftInsertedUpdate, name(), 1, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000001) {
         event->setType(2, 2);
         int valid = attributes()->m_sdCardRightInsertedValid;
-        event->writeInt32(attributes()->m_sdCardRightInserted);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(sdCardRightInsertedUpdate, name(), 2, flag(valid));
+        if (event->writeInt32(attributes()->m_sdCardRightInserted) && event->writeInt32(flag(valid)))
+            trace.info(sdCardRightInsertedUpdate, name(), 2, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000002) {
         event->setType(2, 3);
         int valid = attributes()->m_usbStickInsertedValid;
-        event->writeInt32(attributes()->m_usbStickInserted);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(usbStickInsertedUpdate, name(), 3, flag(valid));
+        if (event->writeInt32(attributes()->m_usbStickInserted) && event->writeInt32(flag(valid)))
+            trace.info(usbStickInsertedUpdate, name(), 3, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000003) {
         event->setType(2, 4);
         int valid = attributes()->m_scanProgressValid;
-        event->writeInt64(attributes()->m_scanProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(scanProgressUpdate, name(), 4, flag(valid));
+        if (event->writeInt64(attributes()->m_scanProgress) && event->writeInt32(flag(valid)))
+            trace.info(scanProgressUpdate, name(), 4, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000004) {
         event->setType(2, 5);
         int valid = attributes()->m_importProgressValid;
-        event->writeInt64(attributes()->m_importProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(importProgressUpdate, name(), 5, flag(valid));
+        if (event->writeInt64(attributes()->m_importProgress) && event->writeInt32(flag(valid)))
+            trace.info(importProgressUpdate, name(), 5, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000005) {
         event->setType(2, 6);
         int valid = attributes()->m_objectPushInProgressValid;
-        event->writeBool(attributes()->m_objectPushInProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(objectPushInProgressUpdate, name(), 6, flag(valid));
+        if (event->writeBool(attributes()->m_objectPushInProgress) && event->writeInt32(flag(valid)))
+            trace.info(objectPushInProgressUpdate, name(), 6, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000006) {
         event->setType(2, 7);
         int valid = attributes()->m_exportProgressValid;
-        event->writeInt64(attributes()->m_exportProgress);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(exportProgressUpdate, name(), 7, flag(valid));
+        if (event->writeInt64(attributes()->m_exportProgress) && event->writeInt32(flag(valid)))
+            trace.info(exportProgressUpdate, name(), 7, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else if (id == 0xc0000007) {
         event->setType(2, 8);
         int valid = attributes()->m_viewSizeValid;
-        event->writeInt32(attributes()->m_viewSize);
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        event->putInt32(flag(valid));
-        if (lockStatus(&saLock) != -1)
-            goto fail;
-        trace.info(viewSizeUpdate, name(), 8, flag(valid));
+        if (event->writeInt32(attributes()->m_viewSize) && event->writeInt32(flag(valid)))
+            trace.info(viewSizeUpdate, name(), 8, flag(valid));
+        else
+            result = EVENT_FAILED;
     } else {
         trace.error(unknownEvent, name(), id);
-        goto done;
+        result = EVENT_UNKNOWN;
     }
-    if (!event)
-        hbAssertFailed(1170, sourceFile);
-    if (!send(event))
-        hbAssertFailed(1172, sourceFile);
-    return;
-fail:
-    if (lockStatus(&saLock) == -1)
+    if (result == EVENT_WRITTEN) {
+        if (!event)
+            hbAssertFailed(1170, sourceFile);
+        if (!send(event))
+            hbAssertFailed(1172, sourceFile);
+        return;
+    }
+    if (result == EVENT_FAILED && lockStatus(&saLock) == -1)
         hbAssertFailed(1179, sourceFile);
-done:
     if (event)
         event->destroy();
 }

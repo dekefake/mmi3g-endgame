@@ -2,7 +2,7 @@
 #define CSPHNAVSOCTRL_H
 
 #pragma interface
-#include "../profilemanager/CHBTimer.h"
+#include "CHBTimer.h"
 #include "CHmiLocationDetails.h"
 #include "CSGNavEvents.h"
 #include "CSPHNavSDSCtrl.h"

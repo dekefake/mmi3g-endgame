@@ -41,6 +41,7 @@ void collectMemory(int area, SMemoryBlock *block, int size, const char *reason)
     cpu = cpuTime();
     ticks = clockTicks();
     getChain(area, &chain);
+    bool isDone = false;
     if (areBoth(block != 0, size > 0)) {
         int before = gapAfter(block->m_previous);
         if (before > 0) {
@@ -52,96 +53,112 @@ void collectMemory(int area, SMemoryBlock *block, int size, const char *reason)
                 unlockDatabase(s_lockOwn, 199);
                 total = block->m_size;
                 if (status >= 0)
-                    goto finished;
+                    isDone = true;
             }
         }
-        size = -1;
+        if (!isDone)
+            size = -1;
     }
-    if (areBoth(block == 0, size != 0)) {
-        if (size < 0)
-            size = 0;
-        for (block = chain.m_first; block; block = block->m_next) {
-            if (gapAfter(block) > 0)
-                break;
+    if (!isDone) {
+        if (areBoth(block == 0, size != 0)) {
+            if (size < 0)
+                size = 0;
+            for (block = chain.m_first; block; block = block->m_next) {
+                if (gapAfter(block) > 0)
+                    break;
+            }
+            if (!block)
+                isDone = true;
+            if (!isDone) {
+                if (size > 0) {
+                    gap = 0;
+                    current = block;
+                    do {
+                        SMemoryBlock *next = current->m_next;
+                        int sum = gap;
+                        if (next) {
+                            gap = gapAfter(current);
+                            sum += gap;
+                            if (sum >= size) {
+                                lockDatabase(s_lockGap);
+                                int status = shiftBlock(current, current->m_address + gap);
+                                unlockDatabase(s_lockGap, 251);
+                                total += current->m_size;
+                                if (status >= 0) {
+                                    isDone = true;
+                                    break;
+                                }
+                            }
+                        }
+                        current = next;
+                    } while (current);
+                }
+            }
         }
-        if (!block)
-            goto finished;
-        if (size > 0) {
-            gap = 0;
-            current = block;
-            do {
-                SMemoryBlock *next = current->m_next;
-                int sum = gap;
-                if (next) {
-                    gap = gapAfter(current);
-                    sum += gap;
-                    if (sum >= size) {
-                        lockDatabase(s_lockGap);
-                        int status = shiftBlock(current, current->m_address + gap);
-                        unlockDatabase(s_lockGap, 251);
-                        total += current->m_size;
-                        if (status >= 0)
-                            goto finished;
+        if (!isDone) {
+            current = chain.m_last;
+            while (areBoth(current != 0, current != block)) {
+                current = current->m_previous;
+                if (isEither(current == 0, current == block))
+                    break;
+                gap = gapAfter(current);
+                if (areBoth(size > 0, gap >= size)) {
+                    isDone = true;
+                    break;
+                }
+                if (gap > 0) {
+                    lockDatabase(s_lockUp);
+                    shiftBlock(current, current->m_address + gap);
+                    unlockDatabase(s_lockUp, 286);
+                    total += current->m_size;
+                    moved += current->m_size;
+                    if (moved > CHECK_SIZE) {
+                        moved = 0;
+                        if (isPowerDownRequested(POWER_DOWN) && hasJobError(0)) {
+                            dbmTrace(&traceDbm, s_stopped);
+                            isDone = true;
+                            break;
+                        }
                     }
                 }
-                current = next;
-            } while (current);
-        }
-    }
-    current = chain.m_last;
-    while (areBoth(current != 0, current != block)) {
-        current = current->m_previous;
-        if (isEither(current == 0, current == block))
-            break;
-        gap = gapAfter(current);
-        if (areBoth(size > 0, gap >= size))
-            goto finished;
-        if (gap > 0) {
-            lockDatabase(s_lockUp);
-            shiftBlock(current, current->m_address + gap);
-            unlockDatabase(s_lockUp, 286);
-            total += current->m_size;
-            moved += current->m_size;
-            if (moved > CHECK_SIZE) {
-                moved = 0;
-                if (isPowerDownRequested(POWER_DOWN) && hasJobError(0)) {
-                    dbmTrace(&traceDbm, s_stopped);
-                    goto finished;
+            }
+            if (!isDone && !isEither(block == 0, size == 0)) {
+                if (!current) {
+                    dbmTrace(&traceNavError, s_notFound, -1, 330);
+                } else {
+                    current = chain.m_first;
+                    while (areBoth(current != 0, current != block)) {
+                        SMemoryBlock *previous = current;
+                        current = current->m_next;
+                        if (!current) {
+                            isDone = true;
+                            break;
+                        }
+                        gap = gapAfter(previous);
+                        if (areBoth(size > 0, gap >= size)) {
+                            isDone = true;
+                            break;
+                        }
+                        if (gap > 0) {
+                            lockDatabase(s_lockDown);
+                            shiftBlock(current, current->m_address - gap);
+                            unlockDatabase(s_lockDown, 355);
+                            total += current->m_size;
+                            moved += current->m_size;
+                            if (moved > CHECK_SIZE) {
+                                moved = 0;
+                                if (isPowerDownRequested(POWER_DOWN) && hasJobError(0)) {
+                                    dbmTrace(&traceDbm, s_stopped);
+                                    isDone = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
-    if (isEither(block == 0, size == 0))
-        goto finished;
-    if (!current) {
-        dbmTrace(&traceNavError, s_notFound, -1, 330);
-        goto finished;
-    }
-    current = chain.m_first;
-    while (areBoth(current != 0, current != block)) {
-        SMemoryBlock *previous = current;
-        current = current->m_next;
-        if (!current)
-            goto finished;
-        gap = gapAfter(previous);
-        if (areBoth(size > 0, gap >= size))
-            goto finished;
-        if (gap > 0) {
-            lockDatabase(s_lockDown);
-            shiftBlock(current, current->m_address - gap);
-            unlockDatabase(s_lockDown, 355);
-            total += current->m_size;
-            moved += current->m_size;
-            if (moved > CHECK_SIZE) {
-                moved = 0;
-                if (isPowerDownRequested(POWER_DOWN) && hasJobError(0)) {
-                    dbmTrace(&traceDbm, s_stopped);
-                    goto finished;
-                }
-            }
-        }
-    }
-finished:
     ticks = clockTicks() - ticks;
     cpu = cpuTime() - cpu;
     traceTiming(s_timingChannel, s_end);

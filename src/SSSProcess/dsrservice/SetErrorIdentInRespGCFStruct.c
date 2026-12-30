@@ -3,8 +3,8 @@
 
 int SetErrorIdentInRespGCFStruct(struct SSDsr *dsr, const char *value)
 {
-    void *fv = 0;
-    void *values;
+    struct GCFFV *fv = 0;
+    struct GCFFV *values;
 
     if (dsr == 0)
         return DSR_ERROR;
@@ -19,7 +19,7 @@ int SetErrorIdentInRespGCFStruct(struct SSDsr *dsr, const char *value)
         StarRec_PAL_MutexSignal(dsr->lock);
         return DSR_ERROR;
     }
-    values = ((struct DsrResponse *)dsr->response)->values;
+    values = dsr->response->values;
     if (GCFStruct_GetNextFV4Name(values, "getrec_error", &fv) != 0) {
         fv = 0;
         if (GCFStruct_GetNextFV4Name(values, "recfile_error", &fv) != 0) {

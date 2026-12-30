@@ -57,33 +57,21 @@ int CG3DRenderer::heightAt(const SGGlobeVector &position, float &height, SG3DHin
     SG3DCell cell = cellAt(position, m_level);
     long long value = heightHint(cell);
     SG3DHint &current = *(SG3DHint *)&value;
-    do {
-        trace.info(textHints, hint.value(), current.value());
-    } while (0);
+    trace.info(textHints, hint.value(), current.value());
     if (hint.value() == current.value()) {
-        do {
-            trace.info(textSameHint);
-        } while (0);
+        trace.info(textSameHint);
         return 1;
     }
-    do {
-        trace.info(textOffsets, m_heightScale, m_nextHeightScale);
-    } while (0);
+    trace.info(textOffsets, m_heightScale, m_nextHeightScale);
     if (((const int *)&hint)[1] == ((const int *)&current)[1] && m_heightScale == 1 && m_nextHeightScale == 1) {
-        do {
-            trace.info(textScaledHint, current.m_height, hint.m_height);
-        } while (0);
+        trace.info(textScaledHint, current.m_height, hint.m_height);
         height *= current.m_height / hint.m_height;
         hint = current;
         return 1;
     }
     if (heightAt(height, position, tileAt(cell), current.m_state == StreamedState)) {
-        do {
-            trace.info(textTileHeight, height);
-        } while (0);
-        do {
-            trace.info(textMultiply, heightScale());
-        } while (0);
+        trace.info(textTileHeight, height);
+        trace.info(textMultiply, heightScale());
         height *= heightScale();
         if (height < 1)
             current.m_state = StreamedState;

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CChannelListD1Ev=0x0808588c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CHBByteListD1Ev=0x0808588c */
 #include "CHBTrace.h"
+#include "CHBByteList.h"
 
 extern const CHBTraceInfo syncInfo __asm__("d_09cf6d04");
 extern const char deallocateText[] __asm__("d_095e0188");
@@ -12,24 +13,11 @@ extern const char sourceFile[] __asm__("d_095e0124");
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
-class CChannelList {
-public:
-    CChannelList(const CChannelList &other);
-    ~CChannelList();
-    int count() const { return m_count; }
-    const unsigned char &at(int index) const __asm__("FUN_08085ef4");
-    void resize(int count, const unsigned char &value) __asm__("FUN_08066840");
-
-private:
-    int m_count;
-    int m_4[3];
-};
-
 class CSyncEndpoint {
 public:
     virtual ~CSyncEndpoint();
     virtual int device();
-    void setChannels(const CChannelList &channels) __asm__("FUN_09036af0");
+    void setChannels(const CHBByteList &channels) __asm__("FUN_09036af0");
 };
 
 class CSyncConnection {
@@ -38,7 +26,7 @@ public:
     CSyncEndpoint *sink() __asm__("FUN_090455d0");
 };
 
-CChannelList allocatedChannels(CSyncEndpoint *endpoint) __asm__("FUN_0874af58");
+CHBByteList allocatedChannels(CSyncEndpoint *endpoint) __asm__("FUN_0874af58");
 
 class CPSyncChannelSRM {
 public:
@@ -76,7 +64,7 @@ void CPSyncChannelSRM::deallocate(CSyncConnection *connection)
         else
             trace.info(matchText, connection->job(), connection->sink()->device(), m_device);
         CSyncEndpoint *sink = connection->sink();
-        CChannelList channels = allocatedChannels(sink);
+        CHBByteList channels = allocatedChannels(sink);
         if (channels.count()) {
             channels.resize(0, 0);
             sink->setChannels(channels);

@@ -101,6 +101,21 @@ public:
     virtual void v32();
     virtual void onTimer(const CSWTimer *timer) __asm__("FUN_086a1e78");
     void removeIds(int id) __asm__("FUN_086a362c");
+    void startTimerWaitForEachDeviceAfterStartApp(int isLong) __asm__("FUN_086a1200");
+    void startTimerWaitForEachDeviceAfterSendDlMode() __asm__("FUN_086a1280");
+    int isProcessingPending(int device) __asm__("FUN_086a21ec");
+    int isRetryPending(int device) __asm__("FUN_086a228c");
+    void startTimerFlashDevice(int seconds, unsigned device) __asm__("FUN_086a2a1c");
+    void stopTimerWaitDownloadDevice(int device, int expected) __asm__("FUN_086a305c");
+    void stopFlashDeviceTimer(int device) __asm__("FUN_086a2fec");
+    void stopTimerDelaySendDownloadAvailable(int device) __asm__("FUN_086a2f78");
+    void stopTimerWaitForReboot(int device) __asm__("FUN_086a30d0");
+    void stopKeepAliveTimer(int device, int expected) __asm__("FUN_086a3144");
+    void stopTimerOpenProcessing(int device) __asm__("FUN_086a3244");
+    void stopProgressTimer(int device, int expected) __asm__("FUN_086a32b4");
+    void stopRetryTimer(int device) __asm__("FUN_086a2f1c");
+    void stopTimerWaitForEachDeviceAfterSendDlMode(int expected) __asm__("FUN_086a337c");
+    void stopTimerWaitForEachDeviceAfterStartApp(int expected) __asm__("FUN_086a33e4");
 
 private:
     void deleteTimers(CSWTimerMap &timers) __asm__("FUN_086a16f4");
@@ -108,6 +123,7 @@ private:
     CSWTimer *createTimerOnDemand(const CHBString &name, int id, CSWTimerMap &timers) __asm__("FUN_086a2620");
     int deviceId(const CHBString &name, int id) __asm__("FUN_086a1da0");
     void setId(const CHBString &name, int id) __asm__("FUN_086a25ac");
+    void startTimer(const CHBString &name, unsigned device, CSWTimerMap &timers, int milliseconds, int repeat) __asm__("FUN_086a2720");
     void removeName(const CHBString &name, int expected) __asm__("FUN_086a2ca0");
     void stopTimer(CSWTimer *timer, const CHBString &name, int expected) __asm__("FUN_086a2d4c");
     void stopTimers(const CHBString &name, int id, CSWTimerMap &timers, int expected) __asm__("FUN_086a2e00");
@@ -123,31 +139,31 @@ private:
 
     CASWDLTimerHandler *m_handler;
     CSWTimerMap m_deviceTimers;
-    CSWTimerMap m_blockTimers;
-    CSWTimerMap m_resetTimers;
+    CSWTimerMap m_flashDeviceTimers;
+    CSWTimerMap m_openProcessingTimers;
     CSWTimerMap m_checkTimers;
-    CSWTimer *m_mediaTimer;
-    CSWTimer *m_shutdownTimer;
-    CSWTimerMap m_requestTimers;
-    CSWTimerMap m_eraseTimers;
+    CSWTimer *m_startAppTimer;
+    CSWTimer *m_sendDlModeTimer;
+    CSWTimerMap m_rebootTimers;
+    CSWTimerMap m_downloadAvailableTimers;
     CSWTimer *m_startTimer;
-    CSWTimerMap m_versionTimers;
+    CSWTimerMap m_keepAliveTimers;
     CSWTimerMap m_retryTimers;
     CSWTimer *m_releaseTimer;
     CSWTimerMap m_progressTimers;
     CSWTimerIdMap m_ids;
     CHBString m_deviceName;
     CHBString m_startName;
-    CHBString m_blockName;
-    CHBString m_requestName;
-    CHBString m_eraseName;
-    CHBString m_resetName;
+    CHBString m_downloadAvailableName;
+    CHBString m_keepAliveName;
+    CHBString m_flashDeviceName;
+    CHBString m_openProcessingName;
     CHBString m_checkName;
-    CHBString m_versionName;
     CHBString m_retryName;
     CHBString m_progressName;
-    CHBString m_mediaName;
-    CHBString m_releaseName;
+    CHBString m_rebootName;
+    CHBString m_startAppName;
+    CHBString m_sendDlModeName;
     CHBString m_shutdownName;
 };
 

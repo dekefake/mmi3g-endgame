@@ -1,5 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
+
+class Attribute32 {
+public:
+    Attribute32 &operator=(const Attribute32 &other) __asm__("FUN_0907cba8");
+
+    int m_0;
+};
+
 class CTVTunerPresCtrl {
 public:
     void setc0000003(const int &v) __asm__("FUN_091c0568");
@@ -14,9 +22,12 @@ public:
     void setc0000014(const int &v) __asm__("FUN_091c0130");
     void setc0000018(int v) __asm__("FUN_091c0058");
     void notify91bf7d4(unsigned id) __asm__("FUN_091bf7d4");
+    void set140(const Attribute32 &value) __asm__("FUN_091c05a8");
 
 private:
     int &word(int off) { return *(int *)((char *)this + off); }
+    int m_pad0[35];
+    Attribute32 m_140;
 };
 
 void CTVTunerPresCtrl::setc0000003(const int &v)
@@ -105,4 +116,10 @@ void CTVTunerPresCtrl::setc0000018(int v)
         word(480) = v;
         notify91bf7d4(0xc0000018);
     }
+}
+
+void CTVTunerPresCtrl::set140(const Attribute32 &value)
+{
+    m_140 = value;
+    notify91bf7d4(-1073741822);
 }

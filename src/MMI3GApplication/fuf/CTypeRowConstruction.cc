@@ -6,6 +6,7 @@ class CTypeTable;
 class CTypeRow {
 public:
     CTypeRow(const unsigned int *value, const CTypeTable *typeTable);
+    CTypeRow *self() __asm__("FUN_08e76018");
 
 private:
     const unsigned int *m_bits;
@@ -16,4 +17,9 @@ CTypeRow::CTypeRow(const unsigned int *value, const CTypeTable *typeTable)
 {
     m_bits = value;
     m_4 = typeTable;
+}
+
+CTypeRow *CTypeRow::self()
+{
+    return this;
 }

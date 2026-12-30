@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN24CMapWatchdogListenerBaseD2Ev=0x08d5bfe4 _ZN20CMapWatchdogListenerD1Ev=0x08557174 _ZTV20CMapWatchdogListener=0x0955b6c0 _ZN20CMapPresentationBaseD2Ev=0x08d45134 _ZN16CMapPresentationD1Ev=0x08557688 _ZTV16CMapPresentation=0x0955b728 _ZN16CMapPresentationC1EP16IGMapViewFactory=0x085575bc _ZN20CMapPresentationBaseC2EP16IGMapViewFactory=0x08d44824 */
+/* asmtree-syms: _ZN24CMapWatchdogListenerBaseD2Ev=0x08d5bfe4 _ZN20CMapWatchdogListenerD1Ev=0x08557174 _ZTV20CMapWatchdogListener=0x0955b6c0 _ZN20CMapPresentationBaseD2Ev=0x08d45134 _ZN16CMapPresentationD1Ev=0x08557688 _ZN16CMapPresentationD0Ev=0x08557750 _ZdlPv=0x0807e414 _ZTV16CMapPresentation=0x0955b728 _ZN16CMapPresentationC1EP16IGMapViewFactory=0x085575bc _ZN20CMapPresentationBaseC2EP16IGMapViewFactory=0x08d44824 */
 #pragma interface
 
 class CMapWatchdogListenerBase {

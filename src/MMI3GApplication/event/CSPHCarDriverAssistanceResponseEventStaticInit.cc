@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHCarDriverAssistanceResponseEvent=0x09153db8 _GLOBAL__I_typeOfCSPHCarDriverAssistanceResponseEvent=0x09153d9c _Z41__static_initialization_and_destruction_0ii=0x09153d04 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHCarDriverAssistanceResponseEvent=0x09d8066c typeOfCSPHCarDriverAssistanceResponseEvent=0x09d80678 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHCarDriverAssistanceResponseEvent[] __asm__("s_099d4270");
+CHBEventCreator createCSPHCarDriverAssistanceResponseEvent __asm__("FUN_09153c8c");
+
+CHBEventType typeOfCSPHCarDriverAssistanceResponseEvent(nameOfCSPHCarDriverAssistanceResponseEvent);
+CHBSerializationID idOfCSPHCarDriverAssistanceResponseEvent(nameOfCSPHCarDriverAssistanceResponseEvent, createCSPHCarDriverAssistanceResponseEvent);

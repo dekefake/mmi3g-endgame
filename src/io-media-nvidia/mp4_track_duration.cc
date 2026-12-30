@@ -8,7 +8,7 @@ struct Mp4Trak {
 int mp4_track_movie(Mp4Trak *t, void **m) __asm__("FUN_0812d200");
 int mp4_track_media(Mp4Trak *t, void **m) __asm__("FUN_0812d240");
 int mp4_movie_scale(void *m, unsigned *s) __asm__("FUN_0812f7e0");
-int mp4_media_scale(void *m, unsigned *s) __asm__("FUN_08131680");
+int mp4_media_duration(void *m, unsigned long long *d) __asm__("FUN_08131680");
 int mp4_movie_fn_0360(void *m, Mp4Trak *t) __asm__("FUN_08130360");
 
 int mp4_track_movie_op(Mp4Trak *t) __asm__("FUN_0812ce80");
@@ -36,8 +36,7 @@ int mp4_track_duration(Mp4Trak *t, unsigned long long *out)
     void *movie;
     void *media;
     unsigned movie_scale;
-    unsigned media_scale;
-    unsigned x;
+    unsigned long long media_dur;
     unsigned d;
     err = 0;
     if (t == 0 || out == 0) {
@@ -53,11 +52,10 @@ int mp4_track_duration(Mp4Trak *t, unsigned long long *out)
     err = mp4_movie_scale(movie, &movie_scale);
     if (err)
         goto bail;
-    err = mp4_media_scale(media, &media_scale);
+    err = mp4_media_duration(media, &media_dur);
     if (err)
         goto bail;
     err = t->calc_duration(t, movie_scale);
-    __asm__("" : : "m"(x));
     if (err)
         goto bail;
     err = t->get_duration(t, &d);

@@ -39,7 +39,7 @@ void CPMMEPlayerPresCtrl::resetMaxDriveTemperature()
         if (v >= -199 && v <= 199)
             m_57c.m_value = v;
         else {
-            register int k __asm__("r2") = 0;
+            int k = 0;
             m_57c.m_value = k;
         }
         trace.info(mb0877bf84, m_57c.m_value);

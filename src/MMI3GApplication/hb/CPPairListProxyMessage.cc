@@ -1,44 +1,21 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
-
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CInterfaceVersion.h"
+#include "CHBString.h"
+#include "CHBStringList.h"
 
 struct PairListAttributes {
     const int &v4() const { return m_4; }
     const int &v8() const { return m_8; }
-    const CHBPairList &v12() const { return m_12; }
-    const CHBPairList &v28() const { return m_28; }
+    const CHBStringList &v12() const { return m_12; }
+    const CHBStringList &v28() const { return m_28; }
 
     CHBString m_0;
     int m_4;
     int m_8;
-    CHBPairList m_12;
-    CHBPairList m_28;
+    CHBStringList m_12;
+    CHBStringList m_28;
 };
 
 class ProxyMessage {
@@ -72,13 +49,13 @@ private:
 
     char m_0[36];
     CInterfaceVersion m_36;
-    char m_42[58];
+    char m_44[56];
     CHBString m_100;
     char m_104[20];
     int m_124;
     int m_128;
-    CHBPairList m_132;
-    CHBPairList m_148;
+    CHBStringList m_132;
+    CHBStringList m_148;
 };
 
 void CPairListProxy::handleMessage(const ProxyMessage &message)

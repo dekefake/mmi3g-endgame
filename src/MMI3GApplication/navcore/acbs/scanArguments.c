@@ -145,32 +145,32 @@ int scanArguments(const char **text, const char **format, Arguments arguments)
                 }
             }
             if (value == width)
-                goto finish;
+                break;
             if (width-- && toLower(character) == 'e') {
                 char isExponentNegative;
                 (*text)++;
                 isExponentNegative = 0;
                 if (isNoDigit(scanSign(text, &isExponentNegative, &width)))
-                    goto finish;
+                    break;
                 value = scanWidth(text, &width);
                 if (isExponentNegative) {
                     scale = number;
                     if (value > MaximumDoubleExponent)
-                        goto finish;
+                        break;
                     number /= getPowerOfTen(value);
                     if (scale != 0 && number == 0)
-                        goto finish;
+                        break;
                     if (!isLong && number < _Flt.m_minimum)
-                        goto finish;
+                        break;
                 } else {
                     scale = isLong ? _Dbl.m_maximum : _Flt.m_maximum;
                     base = isLong ? MaximumDoubleExponent : MaximumFloatExponent;
                     if (value + digits > base)
-                        goto finish;
+                        break;
                     if (value + digits == base) {
                         scale /= getPowerOfTen(base - digits);
                         if (number > scale)
-                            goto finish;
+                            break;
                     }
                     number *= getPowerOfTen(value);
                 }
@@ -194,7 +194,7 @@ int scanArguments(const char **text, const char **format, Arguments arguments)
             character = scanSign(text, &flag, &width);
             if (character == '0') {
                 if (!width)
-                    goto finish;
+                    break;
                 if (toLower((*text)[1]) == 'x' && width > 1) {
                     base = 16;
                     *text += 2;
@@ -219,7 +219,7 @@ int scanArguments(const char **text, const char **format, Arguments arguments)
             int number;
             int digit;
             if (!width || getDigit(character, base) == NoDigit)
-                goto finish;
+                break;
             number = 0;
             while ((value = digit = getDigit(**text, base)) != NoDigit && width--) {
                 number = number * base + value;
@@ -308,7 +308,7 @@ int scanArguments(const char **text, const char **format, Arguments arguments)
                 if (*(*text)++ == '%')
                     continue;
             }
-            goto finish;
+            break;
         default:
             return count;
         }

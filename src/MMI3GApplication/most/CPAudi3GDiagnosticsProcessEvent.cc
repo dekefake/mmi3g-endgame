@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -102,29 +103,6 @@ struct CReportData {
     unsigned char m_3;
     unsigned char m_4;
     CChannelList m_8;
-};
-
-class CHBOutputStream {
-private:
-    int m_0;
-};
-
-class CHBInputStream {
-private:
-    int m_0;
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream(const CHBMemoryStream &other);
-    ~CHBMemoryStream();
-    unsigned size() const { return m_16; }
-    const unsigned char *data() const __asm__("FUN_0807d964");
-
-private:
-    int m_8[2];
-    int m_16;
-    int m_20;
 };
 
 CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");

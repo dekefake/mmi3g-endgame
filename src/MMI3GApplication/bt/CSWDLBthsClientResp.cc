@@ -157,7 +157,7 @@ public:
 
 static inline List18e4 *listAt18e4(void *p)
 {
-    register unsigned long k __asm__("r10") = 0x154;
+    unsigned long k = 0x154;
     k += (unsigned long)p;
     return (List18e4 *)k;
 }

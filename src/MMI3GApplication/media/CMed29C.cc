@@ -1,89 +1,58 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mme */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CPlayerStatusC1ERKS_=0x0845fba0 _ZN13CPlayerStatusD1Ev=0x0845fbb4 */
 #include "CHBTrace.h"
+#include "CPMMEPlayerPresCtrl.h"
 
-class CPlayerStatus {
-public:
-    CPlayerStatus(const CPlayerStatus &status);
-    ~CPlayerStatus();
+extern const CHBTraceInfo traceStoreEvent __asm__("d_09cf839c");
+extern const char sSetLocale[] __asm__("s_095ed314");
+extern const char sLocaleResult[] __asm__("s_095ed33c");
+extern const char sBackupFinished[] __asm__("s_095ed364");
+extern const char sBackupFailed[] __asm__("s_095ed38c");
+extern const char sInvalidBackupResult[] __asm__("s_095ed3b8");
+extern const char sReadyToShutdown[] __asm__("s_095ed270");
+extern const char sInvalidPlayState[] __asm__("s_095ed3e4");
+const char *localeResultName(int result) __asm__("FUN_08f74d74");
+const char *backupResultName(int result) __asm__("FUN_08f74cfc");
 
-    int m_state;
-    int m_4;
-};
+enum { VALUE_VALID = 2 };
 
-extern const CHBTraceInfo t0877d520 __asm__("d_09cf839c");
-extern const char s0877d520a[] __asm__("s_095ed314");
-extern const char s0877d520b[] __asm__("s_095ed33c");
-extern const char s0877d520c[] __asm__("s_095ed364");
-extern const char s0877d520d[] __asm__("s_095ed38c");
-extern const char s0877d520e[] __asm__("s_095ed3b8");
-extern const char s0877d520f[] __asm__("s_095ed270");
-extern const char s0877d520g[] __asm__("s_095ed3e4");
-const char *n0877d520a(int v) __asm__("FUN_08f74d74");
-const char *n0877d520b(int v) __asm__("FUN_08f74cfc");
-
-struct V0877d520 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7(const int &a);
-};
-
-void f0877d520(char *self, int *msg) __asm__("FUN_0877d520");
-void f0877d520(char *self, int *msg)
+void CPMMEPlayerPresCtrl::onStoreEvent(const SStoreEvent &event)
 {
-    int zero = 0;
-    CHBTrace trace(&t0877d520);
-    switch (msg[7]) {
-    case 0x80000001:
-        trace.info(s0877d520a);
-        {
-            int *p = (int *)(*(char **)(self + 0x8f0) + 124);
-            int v = *p;
-            if (trace.isEnabled(64))
-                trace.debug(s0877d520b, n0877d520a(v));
-        }
+    bool isReady = false;
+    CHBTrace trace(&traceStoreEvent);
+    switch (event.id) {
+    case 0x80000001: {
+        trace.info(sSetLocale);
+        int result = m_store->localeResult();
+        if (trace.isEnabled(64))
+            trace.debug(sLocaleResult, localeResultName(result));
         break;
+    }
     case 0x80000000: {
-        trace.info(s0877d520c);
-        char *store = *(char **)(self + 0x8f0);
-        char *b = store + 64;
-        __asm__("" : "+r"(b));
-        int *pb = (int *)(store + 0x80);
-        if (*(int *)(b + 44) == 2) {
-            char *q = self + 0x2e7c;
-            *(int *)(q + 8) = 1;
-            int v = *pb;
-            if (v == 0) {
-                *(int *)(q + 12) = 1;
+        trace.info(sBackupFinished);
+        int state;
+        const int &result = m_store->backupResult(state);
+        if (state == VALUE_VALID) {
+            m_shutdownPending = 1;
+            if (result == 0) {
+                m_shutdownReady = 1;
             } else {
-                trace.warning(s0877d520d, n0877d520b(v));
-                *(int *)(q + 12) = zero;
+                trace.warning(sBackupFailed, backupResultName(result));
+                m_shutdownReady = isReady;
             }
         } else {
-            trace.warning(s0877d520e);
-            char *o = self + 0x3f8;
-            char *vp = *(char **)o;
-            int z = zero;
-            (*(void (**)(char *, int *))(vp + 28))(o, &z);
+            trace.warning(sInvalidBackupResult);
+            shutdownObserver().readyToShutdown(isReady);
         }
-        char *s2 = *(char **)(self + 0x8ec);
-        if (*(int *)(s2 + 0x124) == 2) {
-            CPlayerStatus st(*(CPlayerStatus *)(s2 + 104));
-            if (st.m_state == 1 || st.m_state == 2) {
-                trace.info(s0877d520f);
-                ((V0877d520 *)(self + 0x3f8))->v7(*(int *)(self + 0x2e88));
+        if (m_player->m_124 == VALUE_VALID) {
+            CPlayerStatus status(m_player->m_status);
+            if (status.m_state == 1 || status.m_state == 2) {
+                trace.info(sReadyToShutdown);
+                shutdownObserver().readyToShutdown(m_shutdownReady);
             }
         } else {
-            trace.warning(s0877d520g);
-            char *o = self + 0x3f8;
-            char *vp = *(char **)o;
-            int z = 0;
-            (*(void (**)(char *, int *))(vp + 28))(o, &z);
+            trace.warning(sInvalidPlayState);
+            shutdownObserver().readyToShutdown(0);
         }
         break;
     }

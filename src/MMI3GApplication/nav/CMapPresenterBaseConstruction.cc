@@ -1,7 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CMapPresenterBase=0x0998b574 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11CHBByteListC1Ev=0x08085636 _ZN11Attribute32C1Ev=0x0855e094 _ZN9CDmsOrderC1Ev=0x0810f770 _ZN19CGBrunnelHeightListC1Ev=0x081231d0 _ZN11MapPositionC1Ev=0x08560280 _ZN11ScreenPointC1Ev=0x0856025c _ZN10CMapMotionC1Ev=0x08560c58 _ZN17CSelectedSegmentsC1Ev=0x09061b78 _ZN9CPPosInfoC1Ev=0x0855e2a0 _ZN15CNavSegmentListC1Ev=0x0855e124 _ZN8CMapViewC1Ev=0x09061bd4 _ZN17CMapPresenterBaseC2Ev=0x09062728 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
+#include "CHBByteList.h"
 
 class Attribute32 {
 public:
@@ -22,21 +25,6 @@ public:
     CGBrunnelHeightList();
 
     int m_0;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-
-    int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[30];
 };
 
 class CMapMotion {
@@ -94,8 +82,8 @@ public:
     virtual ~CMapPresenterBase();
 
 private:
+    int m_108[4];
     CHBByteList m_124;
-    int m_128[3];
     Attribute32 m_140;
     int m_144[6];
     CDmsOrder m_168;
@@ -111,7 +99,7 @@ private:
     CMapMotion m_252;
     int m_256[8];
     CHBByteList m_288;
-    int m_292[5];
+    int m_304[2];
     CSelectedSegments m_312;
     int m_316[2];
     CPPosInfo m_324;

@@ -63,7 +63,7 @@ void C089bfdb8::h(char *msg)
         char *p = (char *)this + 0x17c;
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
-        register int k __asm__("r0") = 0x1b0;
+        int k = 0x1b0;
         v5(*(int *)((char *)this + k));
         break;
     }
@@ -83,7 +83,7 @@ void C089bfdb8::h(char *msg)
         char *p = (char *)this + 0x17c;
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
-        register int k __asm__("r0") = 0x1b0;
+        int k = 0x1b0;
         v5(*(int *)((char *)this + k));
         break;
     }
@@ -137,7 +137,7 @@ void C089bfdb8::h(char *msg)
         char *p = (char *)this + 0x17c;
         *(int *)(p + 60) = 0;
         *(int *)(p + 52) = 0;
-        register int k __asm__("r0") = 0x1b0;
+        int k = 0x1b0;
         v5(*(int *)((char *)this + k));
         break;
     }

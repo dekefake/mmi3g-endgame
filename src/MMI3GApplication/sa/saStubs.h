@@ -2,8 +2,8 @@
 #define SASTUBS_H
 
 #pragma interface
-#include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBString.h"
+#include "CHBStubBase.h"
 #include "../object/CSmsEntryList.h"
 #include "../object/CSmsFolderMap.h"
 #include "../object/S3040Data.h"

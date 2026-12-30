@@ -31,14 +31,14 @@ int sRouter_SendMsgBuf(SmbOwner *o, void *key, char *buf, int timeout)
     } else if (StarRec_PAL_MutexWait(r->mutex) != 0) {
         ret = 12;
     } else {
-        __asm__ ("" : "+r" (ret));
-        buf -= 8;
-        *(void **)buf = key;
+        void **hdr = (void **)(buf - 8);
+
+        *hdr = key;
         if (StarRec_PAL_MutexSignal(r->mutex) != 0) {
             ret = 12;
         }
         if (ret == 0) {
-            if (MsgQueue_SendMsg(r->queue, buf, timeout) != 0) {
+            if (MsgQueue_SendMsg(r->queue, hdr, timeout) != 0) {
                 ret = 12;
             }
         }

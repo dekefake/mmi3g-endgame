@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 extern const char s_NO_STRING_DEFINED[] __asm__("s_09499134");
 extern const char s_LC_MUDVD_AMP[] __asm__("s_09499148");
@@ -249,11 +250,6 @@ extern const char s_eLS_ALL_SOURCES[] __asm__("s_0949a4b8");
 
 enum { TRACE_DEBUG = 0x40 };
 enum { NO_CONNECTION = -1 };
-
-class CHBTimer {
-public:
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-};
 
 class CHBTimerManager {
 public:

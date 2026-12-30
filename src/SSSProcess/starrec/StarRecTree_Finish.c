@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-void *internStarRec_PAL_realloc(void *p, int size);
-int StarRecTree_Finish(struct StarRecTree *tree) __asm__("FUN_081014a0");
-
 int StarRecTree_Finish(struct StarRecTree *tree)
 {
     struct StarRecNode *nodes;
@@ -57,7 +54,7 @@ int StarRecTree_Finish(struct StarRecTree *tree)
             if (words[i] != -1) {
                 k = words[i];
                 do {
-                    int link = cands[k].rule;
+                    int link = cands[k].phone;
 
                     if (links[link].word != -1) {
                         while (links[link].next != -1)
@@ -66,7 +63,7 @@ int StarRecTree_Finish(struct StarRecTree *tree)
                         link = links[link].next;
                     }
                     links[link].word = i;
-                    k = cands[k].end;
+                    k = cands[k].next;
                 } while (k != -1);
             }
             for (node = nodes[i].child; node != -1; node = nodes[node].next)
