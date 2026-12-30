@@ -9,7 +9,7 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | Car | 3G Basic | 3G High | 3G+ |
 | --- | :---: | :---: | :---: |
 | **Latest firmware** | BNav_EU_K0260_1_D1 | HNav_EU_K0257_6_D1 | HN+_EU_AU3G_K0942_3 |
-| A4 B8 | ⏳ | ⏳ | ❌ |
+| A4 B8 | ⏳ | ✅ | ❌ |
 | A5 B8 | ⏳ | ✅ | ❌ |
 | A6 C6 | ⏳ | ✅ | ❌ |
 | A8 D3 | ❌ | ⏳ | ❌ |
@@ -26,6 +26,7 @@ Not a conclusive list: not every report includes the head unit's part number, an
 | --- | :---: |
 | A5 B8 Coupé (MU9307) | ✅ |
 | 4E0 035 666 J | ✅ |
+| 8T1 035 666 H | ✅ |
 | 8T2 035 666 | ✅ |
 | 8T2 035 666 E | ✅ |
 
