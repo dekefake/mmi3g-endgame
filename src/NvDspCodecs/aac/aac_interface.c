@@ -444,16 +444,17 @@ int aac_alg_moved(IALG_Handle handle, const IALG_MemRec *records, const AacFunct
     int used = 0;
     int channels;
     int i;
+    AacConfig *config = &object->instance.config;
 
     if (aac_check_memory(records)) {
         object->moved = 1;
     }
     object->instance.state = records[AAC_MEM_STATE].base;
-    object->instance.state->config = &object->instance.config;
+    object->instance.state->config = config;
     object->instance.state->scratch = records[AAC_MEM_SCRATCH].base;
-    object->instance.state->channel_memory = (char *)(((int)object->instance.state + sizeof(AacState) + 7) & ~7);
-    object->instance.state->core = (AacCore *)(object->instance.state->channel_memory + 128);
+    object->instance.state->channel_memory = (char *)(((int)((AacInstance *)((int)object + 4))->state + sizeof(AacState) + 7) & ~7);
     channels = object->instance.state->config->channels;
+    object->instance.state->core = (AacCore *)(object->instance.state->channel_memory + 128);
     used = aac_core_size();
     aac_core_open(object->instance.state->core, &used, channels == 1 ? 1 : 2, 0);
     aac_attach_tables(object, records);
