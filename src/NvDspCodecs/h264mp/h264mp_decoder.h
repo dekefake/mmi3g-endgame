@@ -1,4 +1,17 @@
 typedef struct {
+    unsigned char state;
+    unsigned char mps;
+} CabacContext;
+
+typedef struct {
+    unsigned char mb_type;
+    unsigned char cbp;
+    unsigned char intra_chroma_pred_mode;
+    unsigned char unknown_3[7];
+    unsigned char mv[4][4];
+} CabacMbInfo;
+
+typedef struct {
     unsigned short range;
     unsigned short offset;
 } CabacEngine;
@@ -56,12 +69,20 @@ struct H264Decoder {
     unsigned char unknown_6a[2];
     CabacEngine cabac;
     const void *cabac_tables[3];
-    unsigned char unknown_7c[7];
+    struct H264Decoder *cabac_decoder;
+    unsigned char unknown_80[2];
+    signed char prev_mb_qp_delta;
     unsigned char nal_unit_type;
     unsigned char *unknown_84;
-    unsigned char unknown_88[12];
-    unsigned char *unknown_94;
-    unsigned char unknown_98[60];
+    CabacMbInfo *left_mb;
+    CabacMbInfo *top_mb;
+    CabacMbInfo *curr_mb;
+    CabacMbInfo *default_mb;
+    unsigned char unknown_98[32];
+    unsigned char (*left_mv_ctx)[4];
+    unsigned char unknown_bc;
+    unsigned char is_b_slice;
+    unsigned char unknown_be[22];
     unsigned short *slice_map;
     unsigned char *unknown_d8;
     unsigned char unknown_dc[4];
@@ -72,19 +93,20 @@ struct H264Decoder {
     const void *cavlc_tables[6];
     const struct CodecTables *tables;
     unsigned char unknown_11c[40];
-    unsigned char *unknown_144;
-    unsigned char unknown_148[12];
-    unsigned char *unknown_154;
-    unsigned char *unknown_158;
-    unsigned char *unknown_15c;
-    unsigned char *unknown_160;
-    unsigned char *unknown_164;
-    unsigned char *unknown_168;
-    unsigned char *unknown_16c;
-    unsigned char *unknown_170;
-    unsigned char *unknown_174;
-    unsigned char *unknown_178;
-    unsigned char *unknown_17c[15];
+    CabacContext *ctx_table;
+    CabacContext *ctx_mb_type;
+    unsigned char unknown_14c[8];
+    CabacContext *ctx_mvd_x;
+    CabacContext *ctx_mvd_y;
+    CabacContext *ctx_ref_idx;
+    CabacContext *ctx_mb_qp_delta;
+    CabacContext *ctx_intra_chroma;
+    CabacContext *ctx_prev_intra4x4;
+    CabacContext *ctx_rem_intra4x4;
+    CabacContext *ctx_mb_field;
+    CabacContext *ctx_cbp_luma;
+    CabacContext *ctx_cbp_chroma;
+    CabacContext *ctx_residual[15];
     unsigned char unknown_1b8[36];
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;

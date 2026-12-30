@@ -129,4 +129,16 @@ typedef struct MainDisplayState {
     int output_format;
 } MainDisplayState;
 
+typedef struct MainCabacEnv {
+    unsigned short range;
+    unsigned short offset;
+    const void *tables[3];
+    H264Decoder *decoder;
+} MainCabacEnv;
+
+unsigned h264mp_cabac_decode_bins(signed char max_bins, signed char mode, unsigned ctx_inc, signed char shift, CabacContext *ctx, Bitstream *bits, CabacEngine *cabac);
+unsigned h264mp_cabac_bypass(CabacEngine *cabac, signed char mode, unsigned *data, signed char count, unsigned pos, unsigned *pos_ptr);
+unsigned h264mp_cabac_terminate(CabacEngine *cabac, Bitstream *bits);
+unsigned char h264mp_cabac_intra_mb_type(unsigned char is_inter, H264Decoder *decoder);
+
 #endif
