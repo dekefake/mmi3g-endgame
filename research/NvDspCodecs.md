@@ -160,6 +160,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - The pending map typed `int (*)[3]` (Main `int (*)[4]`) in the struct, not only in the function, closed `h264bp_delete_gap_frm_mmco`. Main's `PictureBuffer` has 84 bytes.
 - The image is older than libavc 2015: where a libavc comment describes another form (packed weights in `form_pred_weight_matrix`, the index formula of the implicit weights),
   the image has that one. Motion vector indexes are 16-bit in the image, 32-bit in libavc.
+- Take libavc's exact signedness first: an `unsigned` parameter with `(int)` casts and an `int` for a value read from an `int` field took `do_mmco_buffer` from 8 to 470
+  exact words without another change. `if (i == n && gaps) .. else if (i == n)` branches differently from the nested form.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -253,9 +255,13 @@ Words that differ of the function's length, best draft:
 | 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
 | `h264bp_skip_mb` | 103 of 115 words differ, about 46 when aligned (two zero registers in the motion reset, `chroma_counts[0]` loaded early); 1,400 orders and types of the resets and saves tried |
 | `h264bp_update_slice_group_map` | right length, 171 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` (ours `a17`); the limits are `units < size ? units : size`; 1,024 declaration orders and 16 forms of the product tried |
-| `h264bp_delete_gap_frm_sliding`, `h264bp_delete_st_node_or_make_lt` | 112 words differ at the right length, 165 differ |
+| `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried |
+| `h264mp_decode_gaps_in_frame_num` | 7 of 215 words: the offsets 1076 and 1284 in the other register of a pair; shares `frame_gap.c` with Baseline, which matches; 10 forms tried |
+| `h264mp_delete_st_node_or_make_lt`, `h264bp_delete_st_node_or_make_lt` | 63 of 239 words: the image loads `previous->frame_num` once in the search loop, ours twice; 40 loop forms tried |
+| `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once; 25 forms tried |
+| `h264mp_start_picture`, `h264mp_max_dpb_frames`, `h264bp_output_next` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms); 19 of 184, constants 128 and 1020 hoisted the other way round |
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
-| `h264bp_strip_trailing_bits` | right length with an `int bytes` and `bits->size` read at each use, registers and 8 words left (draft outside the tree) |
+| `h264bp_strip_trailing_bits`, `h264bp_next_nal_unit` | 5 of 43 words; its source differs from Main's, early draft |
 | `h264mp_cabac_mvd_component` | 7 of 107 words differ (draft outside the tree) |
 | `h264bp_read_pcm_mb` | 38 of 165 differ: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
@@ -277,7 +283,7 @@ Words that differ of the function's length, best draft:
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
 | `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
-| `h264mp_get_frame`, `h264mp_control`, `h264mp_alg_control`, `h264mp_strip_trailing_bits`, `h264mp_next_nal_unit` | early drafts, not worked on |
+| `h264mp_get_frame`, `h264mp_control`, `h264mp_alg_control` | early drafts, not worked on |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
@@ -315,10 +321,8 @@ Compile libavc's first version (`8d3d303`) unmodified with Main's options before
 
 | Address | libavc function | Agrees |
 |---|---|---|
-| 0x808f62e0 | `rbsp_to_sodb` | 94% |
 | 0x808ff470 | `ih264_inter_pred_luma_copy` | 89% |
 | 0x8097e9e0 | `get_cabac_context_mbaff` | 74% |
-| 0x808fb5f8 | `decode_pic_order_cnt` | 67% |
 | 0x808f98b0 | `get_implicit_weights` | 65% |
 | 0x809d2e00 | `decode_temporal_direct` | 64% |
 
