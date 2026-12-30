@@ -1512,6 +1512,7 @@
 808fa258 fn_808fa258
 808fa590 h264mp_wrap_frame_nums
 808faac8 h264mp_flush_output
+808faf24 h264mp_start_picture
 808fb3a8 h264mp_mark_reference
 808fbb00 h264mp_add_pending
 808fbc58 h264mp_release_gap_entries
@@ -1527,6 +1528,7 @@
 808fd378 h264mp_init_ref_bufs
 808fd4f0 h264mp_delete_lt_node
 808fd7c0 h264mp_delete_st_node_or_make_lt
+808fdb80 h264mp_do_mmco_buffer
 808fe380 h264mp_layout_conceal_buffers
 808fe614 h264mp_conceal_records
 808fe64c fn_808fe64c

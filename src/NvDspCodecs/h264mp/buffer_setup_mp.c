@@ -28,7 +28,7 @@ typedef struct {
 #define REQUEST(n, field, bytes) (request.buffers[n].target = &(field), request.buffers[n].size = (bytes))
 #define ALLOCATE(kind, n) \
     (request.count = (n), \
-     h264mp_arena_alloc_request(kind, 1, &request, &decoder->memory->arena, decoder->error_env))
+     h264mp_arena_alloc_request(kind, 1, &request, &decoder->memory->arena[0], decoder->error_env))
 #define CONCEAL_BYTES 412
 #define BATCH_BYTES 46976
 #define MAX_BATCH_BYTES 62464
@@ -98,7 +98,7 @@ int h264mp_init_state(H264Decoder *decoder)
         h264mp_error(1, decoder);
     h264mp_init_conceal_buffers(decoder->unknown_e0, decoder);
 
-    memory = ALIGNED(decoder->memory->batch, 16);
+    memory = ALIGNED(decoder->memory->start[2].next, 16);
     decoder->top_y[0] = (unsigned *)memory;
     memory += half * 640 + 160;
     decoder->top_y[1] = (unsigned *)memory;
@@ -222,7 +222,7 @@ int fn_809015bc(void)
 void h264mp_create_buffer_pool(int kind, int format, unsigned char count, BufferPool **pool, H264Decoder *decoder)
 {
     PictureRequest request;
-    MemoryArena *arena = &decoder->memory->arena;
+    MemoryArena *arena = &decoder->memory->arena[0];
     const BufapiFunctions *fxns = &h264mp_bufapi_fxns;
     unsigned char frame_mbs_only = decoder->active_sps->frame_mbs_only_flag;
     MemoryRecord *records;
@@ -266,7 +266,7 @@ void h264mp_create_buffer_pool(int kind, int format, unsigned char count, Buffer
     request.sizes[0] = decoder->luma_stride * decoder->luma_rows;
     request.sizes[1] = decoder->chroma_stride * decoder->chroma_rows;
     request.sizes[2] = decoder->chroma_stride * decoder->chroma_rows;
-    h264mp_arena_alloc_request(kind, 1, &request, &decoder->memory->arena, decoder->error_env);
+    h264mp_arena_alloc_request(kind, 1, &request, &decoder->memory->arena[0], decoder->error_env);
     luma_rows = 20 << (1 - frame_mbs_only);
     chroma_rows = 8 << (1 - frame_mbs_only);
     for (k = 0; k < count; k++) {

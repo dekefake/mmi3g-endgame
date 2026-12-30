@@ -26,6 +26,9 @@
 #include "../h264/h264_dpb.h"
 #include "../h264/h264_error.h"
 #include "h264mp_types.h"
+#include "h264mp_memory.h"
+
+void fn_807d9a00(void *channel, unsigned short lines);
 
 void h264mp_renumber_pending(H264Decoder *decoder)
 {
@@ -78,9 +81,34 @@ int h264mp_frames_for_level(int level)
 
 #include "../h264/picture_boundary.c"
 
-int fn_808fa110(H264Decoder *decoder)
+void fn_808fa110(H264Decoder *decoder, unsigned char level_idc)
 {
-    return 0;
+    SequenceParameterSet *sps = decoder->active_sps;
+
+    if (level_idc != 30) {
+        decoder->unknown_580 = 64;
+        if (decoder->width_in_mbs > 8)
+            decoder->mbs_per_batch = 4;
+        else
+            decoder->mbs_per_batch = (decoder->width_in_mbs >> sps->frame_mbs_only_flag) & ~1;
+        if (sps->frame_mbs_only_flag) {
+            if (decoder->width_in_mbs > 12)
+                decoder->mbs_per_batch = 6;
+        }
+    } else {
+        decoder->unknown_580 = 32;
+        if (decoder->width_in_mbs > 8)
+            decoder->mbs_per_batch = 4;
+        else
+            decoder->mbs_per_batch = (decoder->width_in_mbs >> sps->frame_mbs_only_flag) & ~1;
+        if (decoder->width_in_mbs > 16)
+            decoder->mbs_per_batch = 8;
+        if (decoder->width_in_mbs > 20)
+            decoder->mbs_per_batch = 10;
+    }
+    decoder->half_mbs_per_batch = decoder->mbs_per_batch >> 1;
+    fn_807d9a00(decoder->dma[6], decoder->mbs_per_batch);
+    fn_807d9a00(decoder->dma[7], decoder->mbs_per_batch);
 }
 
 void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift)
@@ -307,4 +335,139 @@ unsigned char h264mp_is_new_picture(unsigned short frame_num, unsigned char nal_
         idr_pic_changed = idr_pic_id != previous->idr_pic_id;
     return frame_num_changed + field_changed + bottom_changed + reference_changed + order_changed + delta_changed +
            idr_pic_changed;
+}
+
+typedef struct {
+    unsigned char mb_type;
+    unsigned char cbp;
+    unsigned char intra_chroma_pred_mode;
+    unsigned char unknown_3;
+    unsigned char yuv_dc_csbp;
+    unsigned char unknown_5;
+    signed char ref_idx[4];
+    unsigned char mv[16];
+} DefaultCabacMb;
+
+#define CAB_SKIP 16
+
+int h264mp_init_state(H264Decoder *decoder);
+void h264mp_create_buffer_pool(int kind, int format, unsigned char count, BufferPool **pool, H264Decoder *decoder);
+int h264mp_attach_motion(int kind, unsigned char count, unsigned width, unsigned height, BufferPool *pool, MemoryArena *arena,
+                         int *error_env);
+
+int h264mp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc, MainPictureParameterSet *pps)
+{
+    SequenceParameterSet *sps = pps->sps;
+    MainSequenceFormat *format = &decoder->format;
+
+    decoder->slice->frame_num = frame_num;
+    decoder->slice->poc = poc;
+    decoder->pps = pps;
+    decoder->pps->decoder = decoder;
+    decoder->active_sps = sps;
+    decoder->dpb->max_frame_num = sps->max_frame_num_mask + 1;
+    sps->max_mb_addr = (sps->width_in_mbs * (decoder->pic_height >> (4 + decoder->slice->field_pic_flag))) - 1;
+    decoder->height_in_mbs = (decoder->pic_height >> (4 + decoder->slice->field_pic_flag));
+    if (decoder->height_in_mbs < 2)
+        H264(error)(ERROR_UNSUPPORTED_SIZE, decoder);
+    if (!decoder->picture_started || h264mp_sps_changed((SequenceFormat *)format, sps, decoder)) {
+        decoder->memory->arena[0] = decoder->memory->start[0];
+        decoder->memory->arena[2] = decoder->memory->start[2];
+        decoder->memory->arena[1] = decoder->memory->start[1];
+        decoder->memory->arena[0].error_env = decoder->memory->arena[2].error_env = decoder->memory->arena[1].error_env =
+            decoder->error_env;
+        decoder->output_delay = h264mp_max_dpb_frames(sps, (H264Decoder *)decoder->error_env);
+        decoder->num_buffers = decoder->output_delay + 4;
+        if (decoder->picture_started) {
+            h264mp_release_pics_in_dpb(decoder->buffers, decoder->num_buffers);
+            h264mp_flush_output(decoder);
+            h264mp_reset_ref_bufs(decoder->dpb, decoder->buffers);
+        }
+        fn_808fa110(decoder, sps->level_idc);
+        h264mp_create_buffer_pool(1, 0, decoder->num_buffers, &decoder->buffers, decoder);
+        h264mp_init_state(decoder);
+        h264mp_attach_motion(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, decoder->buffers,
+                             &decoder->memory->arena[0], decoder->error_env);
+        decoder->picture_started = 1;
+        format->width_in_mbs = sps->width_in_mbs;
+        format->level_idc = sps->level_idc;
+        format->profile_idc = sps->profile_idc;
+        format->height_in_mbs = sps->height_in_mbs;
+        format->frame_mbs_only_flag = sps->frame_mbs_only_flag;
+        format->direct_8x8_inference_flag = sps->direct_8x8_inference_flag;
+        decoder->display_order = 0;
+        decoder->poc_offset = 0;
+        decoder->max_poc = 0;
+        decoder->ref_lists[0] = 0;
+        {
+            DefaultCabacMb *def = (DefaultCabacMb *)decoder->unknown_84 - 1;
+            unsigned char *p;
+            signed char i;
+
+            def->mb_type = CAB_SKIP;
+            def->cbp = 0x0f;
+            def->intra_chroma_pred_mode = 0;
+            def->yuv_dc_csbp = 0x7;
+            p = (unsigned char *)def->ref_idx;
+            for (i = 0; i < 4; i++, p++)
+                (*p) = 0;
+            p = (unsigned char *)def->mv;
+            for (i = 0; i < 16; i++, p++)
+                (*p) = 0;
+            decoder->default_mb = (CabacMbInfo *)def;
+        }
+        decoder->unknown_38d = 1;
+        decoder->unknown_38e = 0;
+    }
+    decoder->marking->valid = 0;
+    return 0;
+}
+
+#define NAL_IDR_SLICE 5
+#define TOP_FLD 0x01
+#define BOT_FLD 0x02
+#define TOP_REF 0x08
+#define BOT_REF 0x10
+
+int h264mp_mark_reference(H264Decoder *decoder)
+{
+    unsigned char pic_type, nal_ref_idc;
+    MainSliceHeader *slice = decoder->slice;
+    BufferPool *pool = decoder->buffers;
+
+    pic_type = 0;
+    nal_ref_idc = slice->nal_ref_idc;
+    if (nal_ref_idc) {
+        if (slice->nal_unit_type == NAL_IDR_SLICE) {
+            if (decoder->marking->long_term_reference_flag == 0) {
+                h264mp_reset_ref_bufs(decoder->dpb, pool);
+                h264mp_insert_st_node(decoder->dpb, (PictureBuffer *)decoder->frame, decoder->buf_id, slice->frame_num);
+            } else {
+                h264mp_insert_st_node(decoder->dpb, (PictureBuffer *)decoder->frame, decoder->buf_id, slice->frame_num);
+                h264mp_delete_st_node_or_make_lt(decoder->dpb, pool, slice->frame_num, 0, slice->field_pic_flag);
+                decoder->dpb->max_long_term_idx_plus1 = 1;
+            }
+        } else {
+            h264mp_do_mmco_buffer(decoder->marking, decoder->dpb, pool, decoder->active_sps->num_ref_frames, slice->frame_num,
+                                  decoder->active_sps->max_frame_num_mask, decoder->nal_unit_type,
+                                  (PictureBuffer *)decoder->frame, decoder->buf_id, slice->field_pic_flag);
+        }
+        h264mp_update_default_index_list(decoder->dpb);
+    }
+    if (slice->field_pic_flag) {
+        if (slice->bottom_field_flag) {
+            if (nal_ref_idc)
+                pic_type = pic_type | BOT_REF;
+            pic_type = pic_type | BOT_FLD;
+        } else {
+            if (nal_ref_idc)
+                pic_type = pic_type | TOP_REF;
+            pic_type = pic_type | TOP_FLD;
+        }
+    } else
+        pic_type = TOP_REF | BOT_REF;
+    ((MainFrameState *)decoder->frame)->marking |= pic_type;
+    if (slice->field_pic_flag)
+        decoder->slice_done = 1 - decoder->slice_done;
+    return 0;
 }
