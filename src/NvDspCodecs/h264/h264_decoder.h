@@ -250,7 +250,7 @@ struct H264Decoder {
     short coefficient_count;
     unsigned char unknown_7e[2];
     unsigned char *coefficient_bytes;
-    int coefficient_position;
+    unsigned coefficient_position;
     unsigned char *row_y;
     unsigned char *row_cb;
     unsigned char *row_cr;
@@ -266,7 +266,7 @@ struct H264Decoder {
     int batch_index;
     struct BlockMotion *mb_motion;
     struct BlockMotion *above_mb_motion;
-    unsigned char unknown_f0[4];
+    struct BlockMotion *next_above_motion;
     const unsigned char **display_counts;
     void (*start_dma)(void *handle);
     unsigned char unknown_fc[12];
@@ -378,7 +378,9 @@ struct H264Decoder {
     short first_mb_y;
     unsigned short batch_luma_stride;
     unsigned short batch_chroma_stride;
-    unsigned char unknown_47e[6];
+    unsigned short saved_luma_stride;
+    unsigned short saved_chroma_stride;
+    unsigned short unknown_482;
     void (*unknown_484)(void);
     void (*copy_block)(const unsigned char *source, unsigned char *target, int width, int height, int source_stride,
                        int target_stride);

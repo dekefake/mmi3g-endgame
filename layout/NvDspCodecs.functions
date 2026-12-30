@@ -988,6 +988,7 @@
 8092d308 64 src/NvDspCodecs/h264/alg.c .const 4.32 -o2 -ml3 -mt -mi10
 8092db38 64 src/NvDspCodecs/h264/bufapi.c .const 4.32 -o2 -ml3 -mt -mi10
 8092dc4c 20 src/NvDspCodecs/h264/nal.c .switch 4.32 -o2 -ml3 -mt -mi10
+8092dd00 2f0 src/NvDspCodecs/h264/reconstruct.c .text 4.32 -o2 -ml3 -mt -mi10
 80930040 158 src/NvDspCodecs/h264/add_residual.c .text 4.32 -o2 -ml3 -mt -mi10
 80931e20 174 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_put_edge 4.32 -o2 -ml3 -mt -mi10
 80931f94 390 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_fetch_row 4.32 -o2 -ml3 -mt -mi10
