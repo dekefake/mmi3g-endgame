@@ -35,9 +35,15 @@ def set_layout_size(text, section, size):
     return text[:start] + body + text[end:]
 
 
+def only(text, units):
+    keep = re.compile(r"\[(common|(\w+@)?(%s))[\\\]]" % "|".join(units))
+    head, *sections = re.split(r"(?m)^(?=\[)", text)
+    return head + "".join(section for section in sections if keep.match(section))
+
+
 def main():
     if len(sys.argv) < 4:
-        sys.exit("usage: fw_metainfo.py <metainfo2.txt> <unit> <component>=<image>|post:<unit>=<script>|release=<name>|common:<key>=<value>|module:<component>:<key>=<value>|version:<component>=<n>...")
+        sys.exit("usage: fw_metainfo.py <metainfo2.txt> <unit> <component>=<image>|post:<unit>=<script>|only=<unit>,...|release=<name>|common:<key>=<value>|module:<component>:<key>=<value>|version:<component>=<n>...")
     path, unit = sys.argv[1], sys.argv[2]
     text = open(path, "rb").read().decode("latin-1")
     if metafile_checksum(text) != re.search(r'MetafileChecksum = "([0-9a-f]*)"', text).group(1):
@@ -65,6 +71,9 @@ def main():
             body = re.sub(r'(?m)^%s = "[^"]*"\r\n' % re.escape(key), "", text[start:end] + "\r\n")
             body = body + '%s = "%s"' % (key, image) if image else body[:-2]
             text = text[:start] + body + text[end:]
+            continue
+        if comp == "only":
+            text = only(text, image.split(","))
             continue
         if comp == "release":
             text = re.sub(r'(?m)^release = "[^"]*"', 'release = "%s"' % image, text, count=1)

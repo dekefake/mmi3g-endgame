@@ -78,7 +78,7 @@ one. Add the archive to the Nix store once:
 nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
 ```
 
-`fw-hnav-us/` links to `nix build .#fw-k0133`; `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
+`fw-hnav-us/` links to `nix build .#fw-k0133`; its `metainfo2.txt` lists the main unit only, as the other modules of the update are not in it. `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
 go to `out/build-hnav-us/`. `research/3G-HIGH-US.md` says what differs from the EU firmware. Small differences are
 `#ifdef HNAV_US` in the shared source, larger ones are files in `src/<name>/hnav-us/`. `PSSBSSProcess` links the same
 objects in another order (`src/PSSBSSProcess/hnav-us/order.txt`). No Java class comes from the image: `src/lsd-hnav-us/`
