@@ -1006,7 +1006,7 @@
 80942a7c 174 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_scale_factors 4.32 -o2 -ml3 -mt
 80942bf0 3a0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat_stride 4.32 -o2 -ml3 -mt
 80942f94 1c4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat 4.32 -o2 -ml3 -mt
-80943158 428 src/NvDspCodecs/aac/aac_long_block.c .gap=_aac_long_filterbank 4.32 -o2 -ml3 -mt
+80943158 428 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_long_filterbank 4.32 -o2 -ml3 -mt
 80943580 cc src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave 4.32 -o2 -ml3 -mt
 8094364c 118 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave_overlap 4.32 -o2 -ml3 -mt
 80943768 398 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_read_short_spectrum 4.32 -o2 -ml3 -mt
