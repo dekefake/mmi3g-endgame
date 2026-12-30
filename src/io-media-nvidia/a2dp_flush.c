@@ -25,7 +25,7 @@ struct a2dp {
 
 enum { NEXT = 1, PREV, DEVICE, FF, REW, SCANEND, SEEK, PHONE, PAUSE, TRACK };
 enum { SKIPPING = 1, PAUSED };
-enum { CUSHION_MS = 250, SKIP_MS = 600, QUIET_RUN = 3 };
+enum { CUSHION_MS = 120, SKIP_MS = 600, QUIET_RUN = 3 };
 
 int sprintf(char *s, const char *fmt, ...);
 int clock_gettime(int clock, struct timespec *ts);
@@ -184,7 +184,7 @@ int a2dp_count_rd(const unsigned char *data, unsigned len, int codec)
     long t = now_ms();
     long wait = t - fl.begin_ms;
     long held = fl.rd_ms ? fl.begin_ms - fl.rd_ms : 0;
-    int dry = fl.primed && wait > 2 * fl.iv + 150;
+    int dry = fl.primed && wait > 500;
     int silent = codec == 32 ? nv_bt_aac_silent(data, len) : -1;
 
     if (wait < 1000)
@@ -436,7 +436,7 @@ void a2dp_phone_moved(int from, int to, int dur)
     char line[96];
     int move = phone_move(from, to, dur);
 
-    if (move == PHONE_SAME || !fl.ctx || fl.scan || (fl.key_ms && now_ms() - fl.key_ms < PHONE_KEY_MS))
+    if (move == PHONE_SAME || !fl.ctx || !fl.primed || fl.scan || (fl.key_ms && now_ms() - fl.key_ms < PHONE_KEY_MS))
         return;
     iom_dbg_line(line, sprintf(line, "phone %s: %d -> %d of %d\n", move == PHONE_SKIP ? "skip" : "seek", from, to, dur));
     a2dp_flush_request(0, move == PHONE_SKIP ? DEVICE : SEEK);

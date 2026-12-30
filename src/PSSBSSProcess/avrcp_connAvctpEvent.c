@@ -101,14 +101,42 @@ int avrcp_reqAttrText(struct avrcp_conn *c, unsigned char mask) __asm__("FUN_082
 int avctp_idleSignal(void);
 static unsigned int avrcp_retry;
 static int avrcp_playSeen;
+static struct avrcp_conn *avrcp_active_conn;
+static unsigned int avrcp_silent_run;
+static unsigned int avrcp_last_pos;
+static int avrcp_pos_back;
+static int avrcp_synth_paused;
 
 static void avrcp_playStatus(struct avrcp_conn *c, unsigned char status)
 {
+    avrcp_active_conn = c;
     avrcp_playSeen = status + 1;
     c->msg.status = 0x50;
     c->msg.err = 0;
     c->msg.v[0] = avrcp_batteryFromStatus(status);
     avrcp_connMsgNotify(c);
+}
+
+void avrcp_a2dpPacket(unsigned int n)
+{
+    if (n <= 32) {
+        avrcp_silent_run++;
+        if (avrcp_active_conn != 0 && avrcp_playSeen == 2 && !avrcp_synth_paused) {
+            if ((avrcp_pos_back && avrcp_silent_run >= 8) || avrcp_silent_run >= 26) {
+                avrcp_synth_paused = 1;
+                a2dp_dbg_conn("avrcpsynth", 2, avrcp_silent_run, avrcp_pos_back);
+                avrcp_playStatus(avrcp_active_conn, 2);
+            }
+        }
+    } else {
+        avrcp_silent_run = 0;
+        avrcp_pos_back = 0;
+        if (avrcp_synth_paused && avrcp_active_conn != 0) {
+            avrcp_synth_paused = 0;
+            a2dp_dbg_conn("avrcpsynth", 1, n, 0);
+            avrcp_playStatus(avrcp_active_conn, 1);
+        }
+    }
 }
 
 static void avrcp_retryAdd(int ev)
@@ -888,7 +916,12 @@ static void avrcp_onNotify(struct avrcp_conn *c, struct avrcp_ev *e)
     a2dp_dbg_conn("avrcpnot", e->u.notif.id, e->u.notif.u.i, c->event);
     switch (e->u.notif.id) {
     case 1:
-        avrcp_playStatus(c, e->u.notif.u.b);
+        avrcp_active_conn = c;
+        avrcp_synth_paused = 0;
+        avrcp_silent_run = 0;
+        avrcp_pos_back = 0;
+        if (e->u.notif.u.b + 1 != avrcp_playSeen)
+            avrcp_playStatus(c, e->u.notif.u.b);
         if (c->evPlayStatusOn != 1)
             return;
         if (avrcp_connSetEvent(c, 1, 0) == 2) {
@@ -943,6 +976,17 @@ static void avrcp_onNotify(struct avrcp_conn *c, struct avrcp_ev *e)
         }
         return;
     case 5:
+        avrcp_active_conn = c;
+        if (e->u.notif.u.i < avrcp_last_pos && avrcp_last_pos - e->u.notif.u.i < 500)
+            avrcp_pos_back = 1;
+        else if (e->u.notif.u.i > avrcp_last_pos) {
+            avrcp_pos_back = 0;
+            if (avrcp_synth_paused) {
+                avrcp_synth_paused = 0;
+                avrcp_playStatus(c, 1);
+            }
+        }
+        avrcp_last_pos = e->u.notif.u.i;
         c->msg.status = 0x54;
         c->msg.err = 0;
         c->msg.v[0] = e->u.notif.u.i;
@@ -1080,6 +1124,11 @@ void avrcp_connAvctpEvent(struct avrcp_conn *c, struct avrcp_ev *e)
     if (e->type == 3) {
         avrcp_retry = 0;
         avrcp_playSeen = 0;
+        avrcp_active_conn = 0;
+        avrcp_silent_run = 0;
+        avrcp_last_pos = 0;
+        avrcp_pos_back = 0;
+        avrcp_synth_paused = 0;
     }
     if (!avctp_idleSignal() && avrcp_retry)
         avrcp_retryRun(c);

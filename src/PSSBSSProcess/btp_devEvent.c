@@ -26,6 +26,7 @@ int btp_subRelease(struct btp_sub *s) __asm__("FUN_0821c658");
 void btp_flush(struct btp_conn *c) __asm__("FUN_08214ae8");
 unsigned short bt_linkMtu(unsigned short h) __asm__("FUN_082279c0");
 int btp_txStart(struct btp_conn *c, struct btp_pkt *p) __asm__("FUN_08214490");
+void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
 void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e) __asm__("FUN_08214dec");
 
@@ -90,6 +91,7 @@ void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e)
         if (d->pending == 0 || d->pending->dev != d)
             break;
         p = e->p;
+        a2dp_dbg_conn("btpsep", p[0], *(int *)(p + 4), (p[8] << 8) | p[9]);
         if (*(int *)(p + 4) != 0)
             break;
         if (p[8] != 0)
@@ -116,6 +118,9 @@ void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e)
         c = d->pending;
         if (*(unsigned char *)e->p == 7) {
             c->flags &= ~8;
+            a2dp_dbg_conn("btpcap", ((unsigned char *)e->p)[4],
+                d->pending->sub.f1c ? *(unsigned char *)d->pending->sub.f1c : -1,
+                ((unsigned char *)e->p)[5]);
             if (d->pending->sub.f1c == 0)
                 break;
             if (((unsigned char *)e->p)[4] != *(unsigned char *)d->pending->sub.f1c)
@@ -143,6 +148,7 @@ void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e)
         if (d->pending == 0 || d->pending->dev != d)
             break;
         c = d->pending;
+        a2dp_dbg_conn("btpdone", e->f14, c->flags, c->peer ? c->peer->id : -1);
         if ((c->flags & 32) == 0) {
             if (e->f14 == 0) {
                 if (c->flags & 8) {
@@ -157,11 +163,15 @@ void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e)
                     btp_notify(c, e);
                 }
             } else {
-                c->flags |= 4;
-                if (btp_subState(&c->sub) != 0)
+                if (btp_subState(&c->sub) != 0) {
+                    c->flags |= 4;
                     btp_subRelease(&c->sub);
-                else
+                } else {
+                    if (btp_sendNext(c) == 2)
+                        break;
+                    c->flags |= 4;
                     btp_notify(c, e);
+                }
             }
         } else {
             c->flags &= ~32;
@@ -175,10 +185,12 @@ void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e)
             c->peer = 0;
         }
         c->peer = (struct btp_peer *)dl_removeHead(&btpool_bufFree);
-        c->peer->fc = 0;
-        c->peer->id = ((struct avdt_sep *)e->sep)->fb;
-        c->peer->f10 = ((struct avdt_sep *)e->sep)->f8;
-        c->peer->f11 = ((struct avdt_sep *)e->sep)->f9;
+        if (c->peer != 0) {
+            c->peer->fc = 0;
+            c->peer->id = ((struct avdt_sep *)e->sep)->fb;
+            c->peer->f10 = ((struct avdt_sep *)e->sep)->f8;
+            c->peer->f11 = ((struct avdt_sep *)e->sep)->f9;
+        }
         m.type = 1;
         if ((c->flags & 64) == 0)
             d->open++;

@@ -38,9 +38,9 @@ void a2dp_dbg_gap(const char *tag, int code, int handle, const char *service);
 int BssGap_CallServiceRejectCB(struct BssGap *g, void *req) __asm__("FUN_081b06e0");
 
 struct BssGapServiceEntry bssgap_services[] __asm__("d_083b5a48") = {
-    { "A2DP_SOURCE", "CALL BSS_GAP_ServiceReject:%d BSS_A2DP_Reject remoteAddr='%s' localStreamrole=SINK ;",
+    { "A2DP_SOURCE", "CALL BSS_GAP_ServiceReject:%d BSS_A2DP_Reject remoteAddr='%s' localStreamRole=SINK ;",
         "BSS_A2DP_OK" },
-    { "A2DP_SINK", "CALL BSS_GAP_ServiceReject:%d BSS_A2DP_Reject remoteAddr='%s' localStreamrole=SOURCE ;",
+    { "A2DP_SINK", "CALL BSS_GAP_ServiceReject:%d BSS_A2DP_Reject remoteAddr='%s' localStreamRole=SOURCE ;",
         "BSS_A2DP_OK" },
     { "AVRCP_CONTROLLER", "CALL BSS_GAP_ServiceReject:%d BSS_AVRCP_Reject addr='%s' role=TARGET ;", "BSS_AVRCP_OK" },
     { "AVRCP_TARGET", "CALL BSS_GAP_ServiceReject:%d BSS_AVRCP_Reject addr='%s' role=CONTROLLER ;", "BSS_AVRCP_OK" },

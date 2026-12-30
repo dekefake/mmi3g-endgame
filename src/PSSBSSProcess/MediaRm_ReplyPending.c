@@ -78,6 +78,8 @@ void a2dp_dbg_write(const char *line, int n)
     close(fd);
 }
 
+void avrcp_a2dpPacket(unsigned int n);
+
 void a2dp_dbg_stack(void *ring, int kind, unsigned int n)
 {
     char line[160];
@@ -88,6 +90,8 @@ void a2dp_dbg_stack(void *ring, int kind, unsigned int n)
 
     if (ring == 0 || (dev = *(struct MediaRm_dev **)((char *)ring + 0x38)) == 0 || (d = MediaRm_Ext(dev)) == 0)
         return;
+    if (kind == 0)
+        avrcp_a2dpPacket(n);
     if (kind == 0 || kind == 3) {
         d->stk[kind]++;
         d->stk[kind + 1] += n;

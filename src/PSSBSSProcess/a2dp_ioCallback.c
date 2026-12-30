@@ -231,10 +231,14 @@ void a2dp_ioCallback(struct a2dp_ioev *ev, struct a2dp_iostream *s)
     a2dp_dbg_conn("iocb", ev->type, ev->status, s ? s->active : -1);
     if (s == 0 || (self = s->self) == 0 || s->active == 0)
         return;
-    if ((key = ev->key) != 0) {
-        if (StarRec_LL_search(s->pending, &resp, key, avrcp_differ) != 0)
-            resp = 0;
-        StarRec_LL_remove(s->pending, key);
+    if (ev->type < 48) {
+        if ((key = ev->key) != 0) {
+            if (StarRec_LL_search(s->pending, &resp, key, avrcp_differ) != 0)
+                resp = 0;
+            StarRec_LL_remove(s->pending, key);
+        }
+        if (resp == 0)
+            return;
     }
     switch (ev->type) {
     case 4:

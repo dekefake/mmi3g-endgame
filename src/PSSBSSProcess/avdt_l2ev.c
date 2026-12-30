@@ -24,6 +24,7 @@ int avdt_lnkConnect(struct avdt_lnk *l, void *addr, int b) __asm__("FUN_0821d0e0
 int avdt_lnkAccept(struct avdt_lnk *l, int ok) __asm__("FUN_0821d124");
 void avdt_sepInsert(struct avdt_sep *s) __asm__("FUN_0821d174");
 void avdt_connInit(struct avdt_conn *c) __asm__("FUN_0821d1b4");
+void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
 struct avdt_lnk *avdt_lnkByAddr(void *addr, unsigned short cid)
 {
@@ -51,10 +52,30 @@ void avdt_l2Event(unsigned short cid, struct avdt_l2ev *e)
     if (c != 0) {
         if (e->type != 1) {
             l = avdt_lnkFind(c, cid);
+            if (e->type == 2 || e->type == 4) {
+                a2dp_dbg_conn("avdtl2", cid, e->type, l ? l->state : -1);
+                if (l == 0) {
+                    a2dp_dbg_conn("avdtmiss", c->sep ? c->sep->seid : -1, c->sep ? c->sep->used : -1,
+                                  c->sep ? c->sep->lnk.cid : -1);
+                    if (e->type == 2 && c->sep != 0 && c->sep->lnk.cid == 0 && c->sep->used >= 1) {
+                        l = &c->sep->lnk;
+                        l->cid = cid;
+                        l->state = 1;
+                        l->f8 = c->lnk.f8;
+                        c->sep->used = 2;
+                    }
+                } else if (e->type == 2 && c->sep != 0 && l == &c->sep->lnk) {
+                    if (c->sep->used < 2)
+                        c->sep->used = 2;
+                    if (l->state == 0)
+                        l->state = 1;
+                }
+            }
             if (l == 0)
                 return;
         } else {
             l = avdt_lnkFind(c, 0);
+            a2dp_dbg_conn("avdtl2", cid, 1, l ? l->state : -1);
             if (l == 0) {
                 bt_l2ConnectRsp(cid, 4, 0);
                 return;
