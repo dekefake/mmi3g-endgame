@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN20CSPHSwdlLoggingProxyC1Eii=0x087240a8 _ZTV20CSPHSwdlLoggingProxy=0x095d8dd8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN7CHBListIiEC1Ev=0x08099b5c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CSPHSwdlLoggingProxyC1EPKcRK10CHBChannel=0x087240a8 _ZTV20CSPHSwdlLoggingProxy=0x095d8dd8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN7CHBListIiEC1Ev=0x08099b5c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_08723e60");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08723e60");
 
 template <class T>
 class CHBList {
@@ -30,9 +20,9 @@ struct CHBStringList {
     int m_0[4];
 };
 
-class CSPHSwdlLoggingProxy : public CHBClient {
+class CSPHSwdlLoggingProxy : public CHBProxyBase {
 public:
-    CSPHSwdlLoggingProxy(int a, int b);
+    CSPHSwdlLoggingProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHSwdlLoggingProxy();
 
 private:
@@ -57,14 +47,14 @@ private:
     int m_332[2];
 };
 
-CSPHSwdlLoggingProxy::CSPHSwdlLoggingProxy(int a, int b)
-    : CHBClient(a, b, 11, attributeInfo(), 0, m_requests)
+CSPHSwdlLoggingProxy::CSPHSwdlLoggingProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 11, attributeInfo(), 0, m_requests)
 {
 }
 
-CSPHSwdlLoggingProxy *createCSPHSwdlLoggingProxy(int a, int b) __asm__("FUN_08724168");
+CSPHSwdlLoggingProxy *createCSPHSwdlLoggingProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08724168");
 
-CSPHSwdlLoggingProxy *createCSPHSwdlLoggingProxy(int a, int b)
+CSPHSwdlLoggingProxy *createCSPHSwdlLoggingProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHSwdlLoggingProxy(a, b);
+    return new CSPHSwdlLoggingProxy(key, channel);
 }

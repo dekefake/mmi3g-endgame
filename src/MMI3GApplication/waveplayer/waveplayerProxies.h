@@ -2,10 +2,10 @@
 #define WAVEPLAYERPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 
-class CSGTimeProxy : public CHBClient {
+class CSGTimeProxy : public CHBProxyBase {
 public:
     CSGTimeProxy();
     virtual ~CSGTimeProxy();

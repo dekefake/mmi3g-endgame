@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CSGVersionInfoClientProxyC1Eii=0x08fba10c _ZTV25CSGVersionInfoClientProxy=0x0995263c _ZN13CPayloadBase8C1Ev=0x084a6594 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN25CSGVersionInfoClientProxyC1EPKcRK10CHBChannel=0x08fba10c _ZTV25CSGVersionInfoClientProxy=0x0995263c _ZN13CPayloadBase8C1Ev=0x084a6594 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08fb9fdc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08fb9fdc");
 
 struct CPayloadBase8 {
     CPayloadBase8();
@@ -20,9 +11,9 @@ struct CPayloadBase8 {
     int m_0[6];
 };
 
-class CSGVersionInfoClientProxy : public CHBClient {
+class CSGVersionInfoClientProxy : public CHBProxyBase {
 public:
-    CSGVersionInfoClientProxy(int a, int b);
+    CSGVersionInfoClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGVersionInfoClientProxy();
 
 private:
@@ -30,14 +21,14 @@ private:
     CPayloadBase8 m_104;
 };
 
-CSGVersionInfoClientProxy::CSGVersionInfoClientProxy(int a, int b)
-    : CHBClient(a, b, 2, attributeInfo(), 0, m_requests)
+CSGVersionInfoClientProxy::CSGVersionInfoClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 2, attributeInfo(), 0, m_requests)
 {
 }
 
-CSGVersionInfoClientProxy *createCSGVersionInfoClientProxy(int a, int b) __asm__("FUN_08fba168");
+CSGVersionInfoClientProxy *createCSGVersionInfoClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08fba168");
 
-CSGVersionInfoClientProxy *createCSGVersionInfoClientProxy(int a, int b)
+CSGVersionInfoClientProxy *createCSGVersionInfoClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGVersionInfoClientProxy(a, b);
+    return new CSGVersionInfoClientProxy(key, channel);
 }

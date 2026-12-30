@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSPHSelfDiagnosisTriggerProxyC1Eii=0x091a4fdc _ZTV29CSPHSelfDiagnosisTriggerProxy=0x099d9238 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSPHSelfDiagnosisTriggerProxyC1EPKcRK10CHBChannel=0x091a4fdc _ZTV29CSPHSelfDiagnosisTriggerProxy=0x099d9238 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091a4f8c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091a4f8c");
 
-class CHBClient {
+class CSPHSelfDiagnosisTriggerProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHSelfDiagnosisTriggerProxy : public CHBClient {
-public:
-    CSPHSelfDiagnosisTriggerProxy(int a, int b);
+    CSPHSelfDiagnosisTriggerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHSelfDiagnosisTriggerProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[2];
 };
 
-CSPHSelfDiagnosisTriggerProxy::CSPHSelfDiagnosisTriggerProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, 0)
+CSPHSelfDiagnosisTriggerProxy::CSPHSelfDiagnosisTriggerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHSelfDiagnosisTriggerProxy *createCSPHSelfDiagnosisTriggerProxy(int a, int b) __asm__("FUN_091a502c");
+CSPHSelfDiagnosisTriggerProxy *createCSPHSelfDiagnosisTriggerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091a502c");
 
-CSPHSelfDiagnosisTriggerProxy *createCSPHSelfDiagnosisTriggerProxy(int a, int b)
+CSPHSelfDiagnosisTriggerProxy *createCSPHSelfDiagnosisTriggerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHSelfDiagnosisTriggerProxy(a, b);
+    return new CSPHSelfDiagnosisTriggerProxy(key, channel);
 }

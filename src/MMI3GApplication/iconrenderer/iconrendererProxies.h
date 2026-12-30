@@ -2,7 +2,7 @@
 #define ICONRENDERERPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
 class CRoadIconRendering {
 public:
@@ -12,7 +12,7 @@ public:
     int m_0;
 };
 
-class CSPHIconrendererProxy : public CHBClient {
+class CSPHIconrendererProxy : public CHBProxyBase {
 public:
     CSPHIconrendererProxy();
     virtual ~CSPHIconrendererProxy();

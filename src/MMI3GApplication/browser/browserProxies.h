@@ -4,10 +4,10 @@
 #pragma interface
 #include "../object/CBrowserHttpStatus.h"
 #include "../object/CBrowserSerializable.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 
-class CSGBrowserListenerProxy : public CHBClient {
+class CSGBrowserListenerProxy : public CHBProxyBase {
 public:
     CSGBrowserListenerProxy();
     virtual ~CSGBrowserListenerProxy();
@@ -18,7 +18,7 @@ public:
     CHBString m_string3;
 };
 
-class CSGBrowserProxy : public CHBClient {
+class CSGBrowserProxy : public CHBProxyBase {
 public:
     CSGBrowserProxy();
     virtual ~CSGBrowserProxy();

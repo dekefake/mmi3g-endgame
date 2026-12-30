@@ -2,12 +2,12 @@
 #define USBPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 #include "../object/CSPUSBSDCAttribute1.h"
 #include "../object/CSPUSBSDCAttribute2.h"
 
-class CSPUSBSDCProxy : public CHBClient {
+class CSPUSBSDCProxy : public CHBProxyBase {
 public:
     CSPUSBSDCProxy();
     virtual ~CSPUSBSDCProxy();

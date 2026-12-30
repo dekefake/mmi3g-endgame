@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN15CSPDiagSerProxyC1Eii=0x085f37e0 _ZTV15CSPDiagSerProxy=0x0959a2f8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CSPDiagSerProxyC1EPKcRK10CHBChannel=0x085f37e0 _ZTV15CSPDiagSerProxy=0x0959a2f8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_085f3788");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_085f3788");
 
-class CHBClient {
+class CSPDiagSerProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPDiagSerProxy : public CHBClient {
-public:
-    CSPDiagSerProxy(int a, int b);
+    CSPDiagSerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPDiagSerProxy();
 
 private:
@@ -25,14 +16,14 @@ private:
     int m_requests[4];
 };
 
-CSPDiagSerProxy::CSPDiagSerProxy(int a, int b)
-    : CHBClient(a, b, 8, attributeInfo(), m_versions, m_requests)
+CSPDiagSerProxy::CSPDiagSerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 8, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPDiagSerProxy *createCSPDiagSerProxy(int a, int b) __asm__("FUN_085f3830");
+CSPDiagSerProxy *createCSPDiagSerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_085f3830");
 
-CSPDiagSerProxy *createCSPDiagSerProxy(int a, int b)
+CSPDiagSerProxy *createCSPDiagSerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPDiagSerProxy(a, b);
+    return new CSPDiagSerProxy(key, channel);
 }

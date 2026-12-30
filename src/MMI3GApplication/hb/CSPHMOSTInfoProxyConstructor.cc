@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CSPHMOSTInfoProxyC1Eii=0x0919533c _ZTV17CSPHMOSTInfoProxy=0x099d7e98 _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11CHBByteListC1Ev=0x08085636 _ZN7CHBListItEC1Ev=0x0806244c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CSPHMOSTInfoProxyC1EPKcRK10CHBChannel=0x0919533c _ZTV17CSPHMOSTInfoProxy=0x099d7e98 _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11CHBByteListC1Ev=0x08085636 _ZN7CHBListItEC1Ev=0x0806244c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091951c0");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091951c0");
 
 template <class T>
 class CHBList {
@@ -35,9 +26,9 @@ struct CHBByteList {
     int m_0[4];
 };
 
-class CSPHMOSTInfoProxy : public CHBClient {
+class CSPHMOSTInfoProxy : public CHBProxyBase {
 public:
-    CSPHMOSTInfoProxy(int a, int b);
+    CSPHMOSTInfoProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHMOSTInfoProxy();
 
 private:
@@ -49,14 +40,14 @@ private:
     CHBList<unsigned short> m_180;
 };
 
-CSPHMOSTInfoProxy::CSPHMOSTInfoProxy(int a, int b)
-    : CHBClient(a, b, 9, attributeInfo(), m_versions, m_requests)
+CSPHMOSTInfoProxy::CSPHMOSTInfoProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 9, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHMOSTInfoProxy *createCSPHMOSTInfoProxy(int a, int b) __asm__("FUN_091953bc");
+CSPHMOSTInfoProxy *createCSPHMOSTInfoProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091953bc");
 
-CSPHMOSTInfoProxy *createCSPHMOSTInfoProxy(int a, int b)
+CSPHMOSTInfoProxy *createCSPHMOSTInfoProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHMOSTInfoProxy(a, b);
+    return new CSPHMOSTInfoProxy(key, channel);
 }

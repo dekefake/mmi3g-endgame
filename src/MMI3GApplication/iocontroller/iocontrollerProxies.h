@@ -2,9 +2,9 @@
 #define IOCONTROLLERPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CSPHSplashscreenCtrlProxy : public CHBClient {
+class CSPHSplashscreenCtrlProxy : public CHBProxyBase {
 public:
     CSPHSplashscreenCtrlProxy();
     virtual ~CSPHSplashscreenCtrlProxy();

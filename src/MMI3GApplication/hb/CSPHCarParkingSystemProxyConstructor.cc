@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CSPHCarParkingSystemProxyC1Eii=0x0915e69c _ZTV25CSPHCarParkingSystemProxy=0x099d4880 _ZN12Attribute100C1Ev=0x0915c828 _ZN12Attribute152C1Ev=0x0915c8f4 _ZN12Attribute168C1Ev=0x0915c978 _ZN12Attribute196C1Ev=0x0915c9fc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN25CSPHCarParkingSystemProxyC1EPKcRK10CHBChannel=0x0915e69c _ZTV25CSPHCarParkingSystemProxy=0x099d4880 _ZN12Attribute100C1Ev=0x0915c828 _ZN12Attribute152C1Ev=0x0915c8f4 _ZN12Attribute168C1Ev=0x0915c978 _ZN12Attribute196C1Ev=0x0915c9fc _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0915e640");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0915e640");
 
 struct Attribute100 {
     Attribute100();
@@ -38,9 +29,9 @@ struct Attribute196 {
     int m_0[6];
 };
 
-class CSPHCarParkingSystemProxy : public CHBClient {
+class CSPHCarParkingSystemProxy : public CHBProxyBase {
 public:
-    CSPHCarParkingSystemProxy(int a, int b);
+    CSPHCarParkingSystemProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHCarParkingSystemProxy();
 
 private:
@@ -52,14 +43,14 @@ private:
     int m_requests[4];
 };
 
-CSPHCarParkingSystemProxy::CSPHCarParkingSystemProxy(int a, int b)
-    : CHBClient(a, b, 34, attributeInfo(), m_versions, m_requests)
+CSPHCarParkingSystemProxy::CSPHCarParkingSystemProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 34, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHCarParkingSystemProxy *createCSPHCarParkingSystemProxy(int a, int b) __asm__("FUN_0915e734");
+CSPHCarParkingSystemProxy *createCSPHCarParkingSystemProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0915e734");
 
-CSPHCarParkingSystemProxy *createCSPHCarParkingSystemProxy(int a, int b)
+CSPHCarParkingSystemProxy *createCSPHCarParkingSystemProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHCarParkingSystemProxy(a, b);
+    return new CSPHCarParkingSystemProxy(key, channel);
 }

@@ -2,9 +2,9 @@
 #define OBJECTPROXIES_H
 
 #pragma interface
-#include "CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CSPHNetworkMasterDtcCollectorProxy : public CHBClient {
+class CSPHNetworkMasterDtcCollectorProxy : public CHBProxyBase {
 public:
     CSPHNetworkMasterDtcCollectorProxy();
     virtual ~CSPHNetworkMasterDtcCollectorProxy();

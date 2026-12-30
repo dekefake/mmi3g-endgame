@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSGTmcWindowClientProxyC1Eii=0x080ebc78 _ZTV23CSGTmcWindowClientProxy=0x093e64e8 _ZN10CHBIntListC1Ev=0x08073e7c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSGTmcWindowClientProxyC1EPKcRK10CHBChannel=0x080ebc78 _ZTV23CSGTmcWindowClientProxy=0x093e64e8 _ZN10CHBIntListC1Ev=0x08073e7c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_080ebb44");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_080ebb44");
 
 struct CHBIntList {
     CHBIntList();
@@ -20,9 +11,9 @@ struct CHBIntList {
     int m_0[4];
 };
 
-class CSGTmcWindowClientProxy : public CHBClient {
+class CSGTmcWindowClientProxy : public CHBProxyBase {
 public:
-    CSGTmcWindowClientProxy(int a, int b);
+    CSGTmcWindowClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTmcWindowClientProxy();
 
 private:
@@ -30,14 +21,14 @@ private:
     CHBIntList m_120;
 };
 
-CSGTmcWindowClientProxy::CSGTmcWindowClientProxy(int a, int b)
-    : CHBClient(a, b, 8, attributeInfo(), 0, m_requests)
+CSGTmcWindowClientProxy::CSGTmcWindowClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 8, attributeInfo(), 0, m_requests)
 {
 }
 
-CSGTmcWindowClientProxy *createCSGTmcWindowClientProxy(int a, int b) __asm__("FUN_080ebcd4");
+CSGTmcWindowClientProxy *createCSGTmcWindowClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_080ebcd4");
 
-CSGTmcWindowClientProxy *createCSGTmcWindowClientProxy(int a, int b)
+CSGTmcWindowClientProxy *createCSGTmcWindowClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTmcWindowClientProxy(a, b);
+    return new CSGTmcWindowClientProxy(key, channel);
 }

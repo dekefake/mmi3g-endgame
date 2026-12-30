@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CMapPresCtrlHelperProxyC1Eii=0x09070820 _ZTV23CMapPresCtrlHelperProxy=0x0998c250 _ZN12Attribute116C1Ev=0x08112374 _ZN10CHBIntListC1Ev=0x08073e7c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CMapPresCtrlHelperProxyC1EPKcRK10CHBChannel=0x09070820 _ZTV23CMapPresCtrlHelperProxy=0x0998c250 _ZN12Attribute116C1Ev=0x08112374 _ZN10CHBIntListC1Ev=0x08073e7c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_090706cc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_090706cc");
 
 struct Attribute116 {
     Attribute116();
@@ -26,9 +17,9 @@ struct CHBIntList {
     int m_0[5];
 };
 
-class CMapPresCtrlHelperProxy : public CHBClient {
+class CMapPresCtrlHelperProxy : public CHBProxyBase {
 public:
-    CMapPresCtrlHelperProxy(int a, int b);
+    CMapPresCtrlHelperProxy(const char *key, const CHBChannel &channel);
     virtual ~CMapPresCtrlHelperProxy();
 
 private:
@@ -37,14 +28,14 @@ private:
     CHBIntList m_300;
 };
 
-CMapPresCtrlHelperProxy::CMapPresCtrlHelperProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), 0, m_requests)
+CMapPresCtrlHelperProxy::CMapPresCtrlHelperProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), 0, m_requests)
 {
 }
 
-CMapPresCtrlHelperProxy *createCMapPresCtrlHelperProxy(int a, int b) __asm__("FUN_09070890");
+CMapPresCtrlHelperProxy *createCMapPresCtrlHelperProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09070890");
 
-CMapPresCtrlHelperProxy *createCMapPresCtrlHelperProxy(int a, int b)
+CMapPresCtrlHelperProxy *createCMapPresCtrlHelperProxy(const char *key, const CHBChannel &channel)
 {
-    return new CMapPresCtrlHelperProxy(a, b);
+    return new CMapPresCtrlHelperProxy(key, channel);
 }

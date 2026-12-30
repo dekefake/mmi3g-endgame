@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN28CSGTelephonyDevicePhoneProxyC1Eii=0x084d8660 _ZTV28CSGTelephonyDevicePhoneProxy=0x0953ce68 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN19CTelNetworkOperatorC1Ev=0x08f7bf24 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN12CTelCallListC1Ev=0x08f7c480 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZN16CTelOperatorListC1Ev=0x084a7bf0 _ZN13CHBStringListC1Ev=0x080642b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN28CSGTelephonyDevicePhoneProxyC1EPKcRK10CHBChannel=0x084d8660 _ZTV28CSGTelephonyDevicePhoneProxy=0x0953ce68 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN19CTelNetworkOperatorC1Ev=0x08f7bf24 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN12CTelCallListC1Ev=0x08f7c480 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZN16CTelOperatorListC1Ev=0x084a7bf0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_084d83d4");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_084d83d4");
 
 struct CTelDeviceAddress {
     CTelDeviceAddress();
@@ -57,9 +47,9 @@ struct CHBStringList {
     int m_0[9];
 };
 
-class CSGTelephonyDevicePhoneProxy : public CHBClient {
+class CSGTelephonyDevicePhoneProxy : public CHBProxyBase {
 public:
-    CSGTelephonyDevicePhoneProxy(int a, int b);
+    CSGTelephonyDevicePhoneProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTelephonyDevicePhoneProxy();
 
 private:
@@ -86,14 +76,14 @@ private:
     int m_736[1];
 };
 
-CSGTelephonyDevicePhoneProxy::CSGTelephonyDevicePhoneProxy(int a, int b)
-    : CHBClient(a, b, 108, attributeInfo(), m_versions, m_requests)
+CSGTelephonyDevicePhoneProxy::CSGTelephonyDevicePhoneProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 108, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGTelephonyDevicePhoneProxy *createCSGTelephonyDevicePhoneProxy(int a, int b) __asm__("FUN_084d874c");
+CSGTelephonyDevicePhoneProxy *createCSGTelephonyDevicePhoneProxy(const char *key, const CHBChannel &channel) __asm__("FUN_084d874c");
 
-CSGTelephonyDevicePhoneProxy *createCSGTelephonyDevicePhoneProxy(int a, int b)
+CSGTelephonyDevicePhoneProxy *createCSGTelephonyDevicePhoneProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTelephonyDevicePhoneProxy(a, b);
+    return new CSGTelephonyDevicePhoneProxy(key, channel);
 }

@@ -1,24 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/bt -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CBTDeviceC1Ev=0x08f6e750 _ZN13CBTLinkPolicyC1Ev=0x08fafdc4 _ZN16CBTClassOfDeviceC1Ev=0x08f6ed60 _ZN13CBTProfileIdsC1Ev=0x08fafe5c _ZN16CBTDeviceRecordsC1Ev=0x08f832f8 _ZN16CBTPasskeyStatusC1Ev=0x08faff34 _ZN15CBTCompleteListC1Ev=0x08f6d7c0 _ZN16CBTInquiryResultC1Ev=0x08f6d6d8 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSGBluetoothProxy=0x09951e1c _ZN17CSGBluetoothProxyC1Eii=0x08fb35e4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN9CBTDeviceC1Ev=0x08f6e750 _ZN13CBTLinkPolicyC1Ev=0x08fafdc4 _ZN16CBTClassOfDeviceC1Ev=0x08f6ed60 _ZN13CBTProfileIdsC1Ev=0x08fafe5c _ZN16CBTDeviceRecordsC1Ev=0x08f832f8 _ZN16CBTPasskeyStatusC1Ev=0x08faff34 _ZN15CBTCompleteListC1Ev=0x08f6d7c0 _ZN16CBTInquiryResultC1Ev=0x08f6d6d8 _ZTV17CSGBluetoothProxy=0x09951e1c _ZN17CSGBluetoothProxyC1EPKcRK10CHBChannel=0x08fb35e4 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
 #include "CSGBluetoothMessage.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
+const CHBProxyInfo *bluetoothRequestMap() __asm__("FUN_08fb334c");
 
-class CHBProxy {
+class CSGBluetoothProxy : public CHBProxyBase {
 public:
-    CHBProxy(int client, int server, int interface, int *requestMap, int *attributeStates, int *requestStates);
-    virtual ~CHBProxy();
-
-private:
-    char m_4[96];
-};
-
-int *bluetoothRequestMap() __asm__("FUN_08fb334c");
-
-class CSGBluetoothProxy : public CHBProxy {
-public:
-    CSGBluetoothProxy(int client, int server);
+    CSGBluetoothProxy(const char *key, const CHBChannel &channel);
     virtual void onMessage();
 
 private:
@@ -61,13 +51,13 @@ private:
     CBTDeviceRecords m_foundRecords;
 };
 
-CSGBluetoothProxy::CSGBluetoothProxy(int client, int server)
-    : CHBProxy(client, server, 57, bluetoothRequestMap(), m_attributeStates, m_requestStates)
+CSGBluetoothProxy::CSGBluetoothProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 57, bluetoothRequestMap(), m_attributeStates, m_requestStates)
 {
 }
 
-CSGBluetoothProxy *createCSGBluetoothProxy(int client, int server) __asm__("FUN_08fb36ec");
-CSGBluetoothProxy *createCSGBluetoothProxy(int client, int server)
+CSGBluetoothProxy *createCSGBluetoothProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08fb36ec");
+CSGBluetoothProxy *createCSGBluetoothProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGBluetoothProxy(client, server);
+    return new CSGBluetoothProxy(key, channel);
 }

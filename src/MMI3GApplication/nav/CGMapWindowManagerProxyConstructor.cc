@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CGMapWindowManagerProxyC1Eii=0x080d1c7c _ZTV23CGMapWindowManagerProxy=0x093e21c4 _ZN13CGMapWindowIdC1Ev=0x080d2bbc _ZN12CSGMapWindowC1Ev=0x080d2cc8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CGMapWindowManagerProxyC1EPKcRK10CHBChannel=0x080d1c7c _ZTV23CGMapWindowManagerProxy=0x093e21c4 _ZN13CGMapWindowIdC1Ev=0x080d2bbc _ZN12CSGMapWindowC1Ev=0x080d2cc8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_080d1c24");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_080d1c24");
 
 struct CGMapWindowId {
     CGMapWindowId();
@@ -26,9 +17,9 @@ struct CSGMapWindow {
     int m_0[8];
 };
 
-class CGMapWindowManagerProxy : public CHBClient {
+class CGMapWindowManagerProxy : public CHBProxyBase {
 public:
-    CGMapWindowManagerProxy(int a, int b);
+    CGMapWindowManagerProxy(const char *key, const CHBChannel &channel);
     virtual ~CGMapWindowManagerProxy();
 
 private:
@@ -37,14 +28,14 @@ private:
     CSGMapWindow m_112;
 };
 
-CGMapWindowManagerProxy::CGMapWindowManagerProxy(int a, int b)
-    : CHBClient(a, b, 13, attributeInfo(), 0, m_requests)
+CGMapWindowManagerProxy::CGMapWindowManagerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 13, attributeInfo(), 0, m_requests)
 {
 }
 
-CGMapWindowManagerProxy *createCGMapWindowManagerProxy(int a, int b) __asm__("FUN_080d1ce4");
+CGMapWindowManagerProxy *createCGMapWindowManagerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_080d1ce4");
 
-CGMapWindowManagerProxy *createCGMapWindowManagerProxy(int a, int b)
+CGMapWindowManagerProxy *createCGMapWindowManagerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CGMapWindowManagerProxy(a, b);
+    return new CGMapWindowManagerProxy(key, channel);
 }

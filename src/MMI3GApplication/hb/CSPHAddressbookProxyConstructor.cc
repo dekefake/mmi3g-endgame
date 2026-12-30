@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN20CSPHAddressbookProxyC1Eii=0x09126424 _ZTV20CSPHAddressbookProxy=0x099d1b14 _ZN17CAddressbookQueryC1Ev=0x085bf2b0 _ZN23CAddressbookListEntriesC1Ev=0x0887ae9c _ZN10CHBIntListC1Ev=0x08073e7c _ZN12Attribute620C1Ev=0x0896a150 _ZN17CDmsParameterListC1Ev=0x08787ffc _ZN21CAddressbookEntryListC1Ev=0x0887a6cc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CSPHAddressbookProxyC1EPKcRK10CHBChannel=0x09126424 _ZTV20CSPHAddressbookProxy=0x099d1b14 _ZN17CAddressbookQueryC1Ev=0x085bf2b0 _ZN23CAddressbookListEntriesC1Ev=0x0887ae9c _ZN10CHBIntListC1Ev=0x08073e7c _ZN12Attribute620C1Ev=0x0896a150 _ZN17CDmsParameterListC1Ev=0x08787ffc _ZN21CAddressbookEntryListC1Ev=0x0887a6cc _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_091261dc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091261dc");
 
 struct CAddressbookQuery {
     CAddressbookQuery();
@@ -51,9 +41,9 @@ struct CAddressbookEntryList {
     int m_0[87];
 };
 
-class CSPHAddressbookProxy : public CHBClient {
+class CSPHAddressbookProxy : public CHBProxyBase {
 public:
-    CSPHAddressbookProxy(int a, int b);
+    CSPHAddressbookProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHAddressbookProxy();
 
 private:
@@ -73,14 +63,14 @@ private:
     CAddressbookEntryList m_688;
 };
 
-CSPHAddressbookProxy::CSPHAddressbookProxy(int a, int b)
-    : CHBClient(a, b, 57, attributeInfo(), m_versions, m_requests)
+CSPHAddressbookProxy::CSPHAddressbookProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 57, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHAddressbookProxy *createCSPHAddressbookProxy(int a, int b) __asm__("FUN_091264f4");
+CSPHAddressbookProxy *createCSPHAddressbookProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091264f4");
 
-CSPHAddressbookProxy *createCSPHAddressbookProxy(int a, int b)
+CSPHAddressbookProxy *createCSPHAddressbookProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHAddressbookProxy(a, b);
+    return new CSPHAddressbookProxy(key, channel);
 }

@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHSDARSTunerProxyC1Eii=0x0871bcd0 _ZTV19CSPHSDARSTunerProxy=0x095d8580 _ZN12Attribute112C1Ev=0x0907abe4 _ZN12Attribute132C1Ev=0x0907ac46 _ZN12Attribute160C1Ev=0x0907acbc _ZN12Attribute192C1Ev=0x0907ad3c _ZN13CSDARSStationC1Ev=0x0907a5d0 _ZN12Attribute224C1Ev=0x0871b9f4 _ZN12Attribute256C1Ev=0x0871bcb0 _ZN15CSDARSRadioTextC1Ev=0x0907a9a8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CSPHSDARSTunerProxyC1EPKcRK10CHBChannel=0x0871bcd0 _ZTV19CSPHSDARSTunerProxy=0x095d8580 _ZN12Attribute112C1Ev=0x0907abe4 _ZN12Attribute132C1Ev=0x0907ac46 _ZN12Attribute160C1Ev=0x0907acbc _ZN12Attribute192C1Ev=0x0907ad3c _ZN13CSDARSStationC1Ev=0x0907a5d0 _ZN12Attribute224C1Ev=0x0871b9f4 _ZN12Attribute256C1Ev=0x0871bcb0 _ZN15CSDARSRadioTextC1Ev=0x0907a9a8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_0871b974");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0871b974");
 
 struct Attribute112 {
     Attribute112();
@@ -63,9 +53,9 @@ struct CSDARSRadioText {
     int m_0[9];
 };
 
-class CSPHSDARSTunerProxy : public CHBClient {
+class CSPHSDARSTunerProxy : public CHBProxyBase {
 public:
-    CSPHSDARSTunerProxy(int a, int b);
+    CSPHSDARSTunerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHSDARSTunerProxy();
 
 private:
@@ -84,14 +74,14 @@ private:
     int m_requests[2];
 };
 
-CSPHSDARSTunerProxy::CSPHSDARSTunerProxy(int a, int b)
-    : CHBClient(a, b, 15, attributeInfo(), m_versions, m_requests)
+CSPHSDARSTunerProxy::CSPHSDARSTunerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 15, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(int a, int b) __asm__("FUN_0871bdc0");
+CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0871bdc0");
 
-CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(int a, int b)
+CSPHSDARSTunerProxy *createCSPHSDARSTunerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHSDARSTunerProxy(a, b);
+    return new CSPHSDARSTunerProxy(key, channel);
 }

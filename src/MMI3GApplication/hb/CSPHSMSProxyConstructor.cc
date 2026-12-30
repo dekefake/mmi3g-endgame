@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN12CSPHSMSProxyC1Eii=0x091a87f4 _ZTV12CSPHSMSProxy=0x099d9544 _ZN16CSmsSendSettingsC1Ev=0x091a5e90 _ZN13CSmsFolderMapC1Ev=0x089624f8 _ZN13CSmsEntryListC1Ev=0x08961f24 _ZN11CSmsMessageC1Ev=0x091a5d98 _ZN16CSmsStatusReportC1Ev=0x091a5f1c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN12CSPHSMSProxyC1EPKcRK10CHBChannel=0x091a87f4 _ZTV12CSPHSMSProxy=0x099d9544 _ZN16CSmsSendSettingsC1Ev=0x091a5e90 _ZN13CSmsFolderMapC1Ev=0x089624f8 _ZN13CSmsEntryListC1Ev=0x08961f24 _ZN11CSmsMessageC1Ev=0x091a5d98 _ZN16CSmsStatusReportC1Ev=0x091a5f1c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_091a8614");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091a8614");
 
 struct CSmsSendSettings {
     CSmsSendSettings();
@@ -45,9 +35,9 @@ struct CSmsStatusReport {
     int m_0[9];
 };
 
-class CSPHSMSProxy : public CHBClient {
+class CSPHSMSProxy : public CHBProxyBase {
 public:
-    CSPHSMSProxy(int a, int b);
+    CSPHSMSProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHSMSProxy();
 
 private:
@@ -63,14 +53,14 @@ private:
     CSmsStatusReport m_276;
 };
 
-CSPHSMSProxy::CSPHSMSProxy(int a, int b)
-    : CHBClient(a, b, 29, attributeInfo(), m_versions, m_requests)
+CSPHSMSProxy::CSPHSMSProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 29, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHSMSProxy *createCSPHSMSProxy(int a, int b) __asm__("FUN_091a88a4");
+CSPHSMSProxy *createCSPHSMSProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091a88a4");
 
-CSPHSMSProxy *createCSPHSMSProxy(int a, int b)
+CSPHSMSProxy *createCSPHSMSProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHSMSProxy(a, b);
+    return new CSPHSMSProxy(key, channel);
 }

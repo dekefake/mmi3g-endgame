@@ -2,7 +2,7 @@
 #define NDRPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 
 class CNdrMessage {
@@ -13,7 +13,7 @@ public:
     int m_0;
 };
 
-class CNdrServiceProxy : public CHBClient {
+class CNdrServiceProxy : public CHBProxyBase {
 public:
     CNdrServiceProxy();
     virtual ~CNdrServiceProxy();
@@ -22,13 +22,13 @@ public:
     CNdrMessage m_ndrMessage;
 };
 
-class CNdrServiceClientProxy : public CHBClient {
+class CNdrServiceClientProxy : public CHBProxyBase {
 public:
     CNdrServiceClientProxy();
     virtual ~CNdrServiceClientProxy();
 };
 
-class CHBDmsAdministrationProxy : public CHBClient {
+class CHBDmsAdministrationProxy : public CHBProxyBase {
 public:
     CHBDmsAdministrationProxy();
     virtual ~CHBDmsAdministrationProxy();

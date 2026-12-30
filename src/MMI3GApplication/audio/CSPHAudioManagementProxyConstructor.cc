@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN24CSPHAudioManagementProxyC1Eii=0x09131fec _ZTV24CSPHAudioManagementProxy=0x099d266c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN24CSPHAudioManagementProxyC1EPKcRK10CHBChannel=0x09131fec _ZTV24CSPHAudioManagementProxy=0x099d266c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09131f90");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09131f90");
 
-class CHBClient {
+class CSPHAudioManagementProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHAudioManagementProxy : public CHBClient {
-public:
-    CSPHAudioManagementProxy(int a, int b);
+    CSPHAudioManagementProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHAudioManagementProxy();
 
 private:
@@ -25,14 +16,14 @@ private:
     int m_requests[6];
 };
 
-CSPHAudioManagementProxy::CSPHAudioManagementProxy(int a, int b)
-    : CHBClient(a, b, 14, attributeInfo(), m_versions, m_requests)
+CSPHAudioManagementProxy::CSPHAudioManagementProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 14, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHAudioManagementProxy *createCSPHAudioManagementProxy(int a, int b) __asm__("FUN_0913203c");
+CSPHAudioManagementProxy *createCSPHAudioManagementProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0913203c");
 
-CSPHAudioManagementProxy *createCSPHAudioManagementProxy(int a, int b)
+CSPHAudioManagementProxy *createCSPHAudioManagementProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHAudioManagementProxy(a, b);
+    return new CSPHAudioManagementProxy(key, channel);
 }

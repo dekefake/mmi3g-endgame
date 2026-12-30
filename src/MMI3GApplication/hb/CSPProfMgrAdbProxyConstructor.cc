@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSPProfMgrAdbProxyC1Eii=0x091cfe58 _ZTV18CSPProfMgrAdbProxy=0x099dbb60 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSPProfMgrAdbProxyC1EPKcRK10CHBChannel=0x091cfe58 _ZTV18CSPProfMgrAdbProxy=0x099dbb60 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091cfe00");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091cfe00");
 
-class CHBClient {
+class CSPProfMgrAdbProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPProfMgrAdbProxy : public CHBClient {
-public:
-    CSPProfMgrAdbProxy(int a, int b);
+    CSPProfMgrAdbProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPProfMgrAdbProxy();
 
 private:
@@ -25,14 +16,14 @@ private:
     int m_requests[8];
 };
 
-CSPProfMgrAdbProxy::CSPProfMgrAdbProxy(int a, int b)
-    : CHBClient(a, b, 16, attributeInfo(), m_versions, m_requests)
+CSPProfMgrAdbProxy::CSPProfMgrAdbProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 16, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPProfMgrAdbProxy *createCSPProfMgrAdbProxy(int a, int b) __asm__("FUN_091cfeac");
+CSPProfMgrAdbProxy *createCSPProfMgrAdbProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091cfeac");
 
-CSPProfMgrAdbProxy *createCSPProfMgrAdbProxy(int a, int b)
+CSPProfMgrAdbProxy *createCSPProfMgrAdbProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPProfMgrAdbProxy(a, b);
+    return new CSPProfMgrAdbProxy(key, channel);
 }

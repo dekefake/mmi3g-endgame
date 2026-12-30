@@ -4,12 +4,12 @@
 #pragma interface
 #include "../object/CDriveInformation.h"
 #include "../object/CDriveLoaderInfo.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 #include "../object/CMediaList.h"
 #include "../object/CMountpointList.h"
 
-class CSGDriveControlProxy : public CHBClient {
+class CSGDriveControlProxy : public CHBProxyBase {
 public:
     CSGDriveControlProxy();
     virtual ~CSGDriveControlProxy();
@@ -20,7 +20,7 @@ public:
     CDriveInformation m_driveInformation;
 };
 
-class CSGMediaDetectorProxy : public CHBClient {
+class CSGMediaDetectorProxy : public CHBProxyBase {
 public:
     CSGMediaDetectorProxy();
     virtual ~CSGMediaDetectorProxy();
@@ -32,7 +32,7 @@ public:
     CHBString m_string3;
 };
 
-class CSGDisplayManagementProxy : public CHBClient {
+class CSGDisplayManagementProxy : public CHBProxyBase {
 public:
     CSGDisplayManagementProxy();
     virtual ~CSGDisplayManagementProxy();

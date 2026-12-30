@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSPHAMFMTunerProxyC1Eii=0x0912c1e4 _ZTV18CSPHAMFMTunerProxy=0x099d2180 _ZN8SStationC1Ev=0x0907344c _ZN12Attribute116C1Ev=0x0912a4e0 _ZN7CHBListItEC1Ev=0x0806244c _ZN12Attribute176C1Ev=0x0912a8f0 _ZN12Attribute208C1Ev=0x090737d8 _ZN24SAdditionalStationInfoHDC1Ev=0x09073ab0 _ZN12Attribute264C1Ev=0x09073dc0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSPHAMFMTunerProxyC1EPKcRK10CHBChannel=0x0912c1e4 _ZTV18CSPHAMFMTunerProxy=0x099d2180 _ZN8SStationC1Ev=0x0907344c _ZN12Attribute116C1Ev=0x0912a4e0 _ZN7CHBListItEC1Ev=0x0806244c _ZN12Attribute176C1Ev=0x0912a8f0 _ZN12Attribute208C1Ev=0x090737d8 _ZN24SAdditionalStationInfoHDC1Ev=0x09073ab0 _ZN12Attribute264C1Ev=0x09073dc0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0912bfd8");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0912bfd8");
 
 template <class T>
 class CHBList {
@@ -59,9 +50,9 @@ struct Attribute264 {
     int m_0[15];
 };
 
-class CSPHAMFMTunerProxy : public CHBClient {
+class CSPHAMFMTunerProxy : public CHBProxyBase {
 public:
-    CSPHAMFMTunerProxy(int a, int b);
+    CSPHAMFMTunerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHAMFMTunerProxy();
 
 private:
@@ -77,14 +68,14 @@ private:
     int m_requests[10];
 };
 
-CSPHAMFMTunerProxy::CSPHAMFMTunerProxy(int a, int b)
-    : CHBClient(a, b, 29, attributeInfo(), m_versions, m_requests)
+CSPHAMFMTunerProxy::CSPHAMFMTunerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 29, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHAMFMTunerProxy *createCSPHAMFMTunerProxy(int a, int b) __asm__("FUN_0912c2b4");
+CSPHAMFMTunerProxy *createCSPHAMFMTunerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0912c2b4");
 
-CSPHAMFMTunerProxy *createCSPHAMFMTunerProxy(int a, int b)
+CSPHAMFMTunerProxy *createCSPHAMFMTunerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHAMFMTunerProxy(a, b);
+    return new CSPHAMFMTunerProxy(key, channel);
 }

@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN20CDiagnoseSpeechProxyC1Eii=0x090852e4 _ZTV20CDiagnoseSpeechProxy=0x0998ec54 _ZN13CHBStringListC1Ev=0x080642b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CDiagnoseSpeechProxyC1EPKcRK10CHBChannel=0x090852e4 _ZTV20CDiagnoseSpeechProxy=0x0998ec54 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_090850ec");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_090850ec");
 
 struct CHBStringList {
     CHBStringList();
@@ -21,9 +11,9 @@ struct CHBStringList {
     int m_0[4];
 };
 
-class CDiagnoseSpeechProxy : public CHBClient {
+class CDiagnoseSpeechProxy : public CHBProxyBase {
 public:
-    CDiagnoseSpeechProxy(int a, int b);
+    CDiagnoseSpeechProxy(const char *key, const CHBChannel &channel);
     virtual ~CDiagnoseSpeechProxy();
 
 private:
@@ -44,14 +34,14 @@ private:
     int m_260[2];
 };
 
-CDiagnoseSpeechProxy::CDiagnoseSpeechProxy(int a, int b)
-    : CHBClient(a, b, 28, attributeInfo(), m_versions, m_requests)
+CDiagnoseSpeechProxy::CDiagnoseSpeechProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 28, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CDiagnoseSpeechProxy *createCDiagnoseSpeechProxy(int a, int b) __asm__("FUN_09085384");
+CDiagnoseSpeechProxy *createCDiagnoseSpeechProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09085384");
 
-CDiagnoseSpeechProxy *createCDiagnoseSpeechProxy(int a, int b)
+CDiagnoseSpeechProxy *createCDiagnoseSpeechProxy(const char *key, const CHBChannel &channel)
 {
-    return new CDiagnoseSpeechProxy(a, b);
+    return new CDiagnoseSpeechProxy(key, channel);
 }

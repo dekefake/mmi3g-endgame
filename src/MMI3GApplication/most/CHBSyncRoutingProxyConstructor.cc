@@ -1,24 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CHBSyncRoutingProxyC1Eii=0x08de7e58 _ZTV19CHBSyncRoutingProxy=0x09858e2c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CHBSyncRoutingProxyC1EPKcRK10CHBChannel=0x08de7e58 _ZTV19CHBSyncRoutingProxy=0x09858e2c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBMemoryStream.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08de7dfc");
 
-const int *attributeInfo() __asm__("FUN_08de7dfc");
-
-class CHBClient {
+class CHBSyncRoutingProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CHBSyncRoutingProxy : public CHBClient {
-public:
-    CHBSyncRoutingProxy(int a, int b);
+    CHBSyncRoutingProxy(const char *key, const CHBChannel &channel);
     virtual ~CHBSyncRoutingProxy();
 
 private:
@@ -35,14 +25,14 @@ private:
     int m_232[1];
 };
 
-CHBSyncRoutingProxy::CHBSyncRoutingProxy(int a, int b)
-    : CHBClient(a, b, 10, attributeInfo(), m_versions, m_requests)
+CHBSyncRoutingProxy::CHBSyncRoutingProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 10, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CHBSyncRoutingProxy *createCHBSyncRoutingProxy(int a, int b) __asm__("FUN_08de7edc");
+CHBSyncRoutingProxy *createCHBSyncRoutingProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08de7edc");
 
-CHBSyncRoutingProxy *createCHBSyncRoutingProxy(int a, int b)
+CHBSyncRoutingProxy *createCHBSyncRoutingProxy(const char *key, const CHBChannel &channel)
 {
-    return new CHBSyncRoutingProxy(a, b);
+    return new CHBSyncRoutingProxy(key, channel);
 }

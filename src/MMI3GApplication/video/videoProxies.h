@@ -2,9 +2,9 @@
 #define VIDEOPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CSGVideoManagementClientProxy : public CHBClient {
+class CSGVideoManagementClientProxy : public CHBProxyBase {
 public:
     CSGVideoManagementClientProxy();
     virtual ~CSGVideoManagementClientProxy();

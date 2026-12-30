@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSPHDiagHMIAttribsProxyC1Eii=0x091756b8 _ZTV23CSPHDiagHMIAttribsProxy=0x099d5c04 _ZN12Attribute132C1Ev=0x09176930 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSPHDiagHMIAttribsProxyC1EPKcRK10CHBChannel=0x091756b8 _ZTV23CSPHDiagHMIAttribsProxy=0x099d5c04 _ZN12Attribute132C1Ev=0x09176930 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09175670");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09175670");
 
 struct Attribute132 {
     Attribute132();
@@ -20,9 +11,9 @@ struct Attribute132 {
     int m_0[11];
 };
 
-class CSPHDiagHMIAttribsProxy : public CHBClient {
+class CSPHDiagHMIAttribsProxy : public CHBProxyBase {
 public:
-    CSPHDiagHMIAttribsProxy(int a, int b);
+    CSPHDiagHMIAttribsProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHDiagHMIAttribsProxy();
 
 private:
@@ -31,14 +22,14 @@ private:
     int m_versions[13];
 };
 
-CSPHDiagHMIAttribsProxy::CSPHDiagHMIAttribsProxy(int a, int b)
-    : CHBClient(a, b, 13, attributeInfo(), m_versions, 0)
+CSPHDiagHMIAttribsProxy::CSPHDiagHMIAttribsProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 13, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHDiagHMIAttribsProxy *createCSPHDiagHMIAttribsProxy(int a, int b) __asm__("FUN_0917571c");
+CSPHDiagHMIAttribsProxy *createCSPHDiagHMIAttribsProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0917571c");
 
-CSPHDiagHMIAttribsProxy *createCSPHDiagHMIAttribsProxy(int a, int b)
+CSPHDiagHMIAttribsProxy *createCSPHDiagHMIAttribsProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHDiagHMIAttribsProxy(a, b);
+    return new CSPHDiagHMIAttribsProxy(key, channel);
 }

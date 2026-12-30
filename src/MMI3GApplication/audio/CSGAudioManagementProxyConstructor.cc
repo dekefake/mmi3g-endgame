@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSGAudioManagementProxyC1Eii=0x08391410 _ZTV23CSGAudioManagementProxy=0x094e754c _ZN15CForegroundDataC1Ev=0x0838ea70 _ZN11CVolumeDataC1Ev=0x0838e898 _ZN11CTrebleDataC1Ev=0x0838e8e8 _ZN9CBassDataC1Ev=0x0838e938 _ZN12CBalanceDataC1Ev=0x0838e988 _ZN10CFaderDataC1Ev=0x0838e9d8 _ZN13CSurroundDataC1Ev=0x0838ea28 _ZN12Attribute188C1Ev=0x0838ee38 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSGAudioManagementProxyC1EPKcRK10CHBChannel=0x08391410 _ZTV23CSGAudioManagementProxy=0x094e754c _ZN15CForegroundDataC1Ev=0x0838ea70 _ZN11CVolumeDataC1Ev=0x0838e898 _ZN11CTrebleDataC1Ev=0x0838e8e8 _ZN9CBassDataC1Ev=0x0838e938 _ZN12CBalanceDataC1Ev=0x0838e988 _ZN10CFaderDataC1Ev=0x0838e9d8 _ZN13CSurroundDataC1Ev=0x0838ea28 _ZN12Attribute188C1Ev=0x0838ee38 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_083911ec");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_083911ec");
 
 struct CForegroundData {
     CForegroundData();
@@ -62,9 +53,9 @@ struct Attribute188 {
     int m_0[7];
 };
 
-class CSGAudioManagementProxy : public CHBClient {
+class CSGAudioManagementProxy : public CHBProxyBase {
 public:
-    CSGAudioManagementProxy(int a, int b);
+    CSGAudioManagementProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGAudioManagementProxy();
 
 private:
@@ -81,14 +72,14 @@ private:
     int m_requests[12];
 };
 
-CSGAudioManagementProxy::CSGAudioManagementProxy(int a, int b)
-    : CHBClient(a, b, 49, attributeInfo(), m_versions, m_requests)
+CSGAudioManagementProxy::CSGAudioManagementProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 49, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGAudioManagementProxy *createCSGAudioManagementProxy(int a, int b) __asm__("FUN_083914ec");
+CSGAudioManagementProxy *createCSGAudioManagementProxy(const char *key, const CHBChannel &channel) __asm__("FUN_083914ec");
 
-CSGAudioManagementProxy *createCSGAudioManagementProxy(int a, int b)
+CSGAudioManagementProxy *createCSGAudioManagementProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGAudioManagementProxy(a, b);
+    return new CSGAudioManagementProxy(key, channel);
 }

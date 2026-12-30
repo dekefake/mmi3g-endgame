@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN15CSGBrowserProxyC1Eii=0x08f6a858 _ZTV15CSGBrowserProxy=0x09930f64 _ZN16CSGBrowserWindowC1Ev=0x08f66b88 _ZN18CBrowserHttpStatusC1Ev=0x08f66bda */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CSGBrowserProxyC1EPKcRK10CHBChannel=0x08f6a858 _ZTV15CSGBrowserProxy=0x09930f64 _ZN16CSGBrowserWindowC1Ev=0x08f66b88 _ZN18CBrowserHttpStatusC1Ev=0x08f66bda _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_08f6a7fc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08f6a7fc");
 
 struct CSGBrowserWindow {
     CSGBrowserWindow();
@@ -27,9 +17,9 @@ struct CBrowserHttpStatus {
     int m_0[2];
 };
 
-class CSGBrowserProxy : public CHBClient {
+class CSGBrowserProxy : public CHBProxyBase {
 public:
-    CSGBrowserProxy(int a, int b);
+    CSGBrowserProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGBrowserProxy();
 
 private:
@@ -42,14 +32,14 @@ private:
     int m_212[6];
 };
 
-CSGBrowserProxy::CSGBrowserProxy(int a, int b)
-    : CHBClient(a, b, 58, attributeInfo(), m_versions, m_requests)
+CSGBrowserProxy::CSGBrowserProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 58, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGBrowserProxy *createCSGBrowserProxy(int a, int b) __asm__("FUN_08f6a8d0");
+CSGBrowserProxy *createCSGBrowserProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08f6a8d0");
 
-CSGBrowserProxy *createCSGBrowserProxy(int a, int b)
+CSGBrowserProxy *createCSGBrowserProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGBrowserProxy(a, b);
+    return new CSGBrowserProxy(key, channel);
 }

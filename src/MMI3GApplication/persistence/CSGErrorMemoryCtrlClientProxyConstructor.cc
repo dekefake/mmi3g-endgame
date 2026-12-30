@@ -1,33 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSGErrorMemoryCtrlClientProxyC1Eii=0x0902f0bc _ZTV29CSGErrorMemoryCtrlClientProxy=0x0997cddc */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSGErrorMemoryCtrlClientProxyC1EPKcRK10CHBChannel=0x0902f0bc _ZTV29CSGErrorMemoryCtrlClientProxy=0x0997cddc _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0902f070");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0902f070");
 
-class CHBClient {
+class CSGErrorMemoryCtrlClientProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGErrorMemoryCtrlClientProxy : public CHBClient {
-public:
-    CSGErrorMemoryCtrlClientProxy(int a, int b);
+    CSGErrorMemoryCtrlClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGErrorMemoryCtrlClientProxy();
 };
 
-CSGErrorMemoryCtrlClientProxy::CSGErrorMemoryCtrlClientProxy(int a, int b)
-    : CHBClient(a, b, 1, attributeInfo(), 0, 0)
+CSGErrorMemoryCtrlClientProxy::CSGErrorMemoryCtrlClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 1, attributeInfo(), 0, 0)
 {
 }
 
-CSGErrorMemoryCtrlClientProxy *createCSGErrorMemoryCtrlClientProxy(int a, int b) __asm__("FUN_0902f108");
+CSGErrorMemoryCtrlClientProxy *createCSGErrorMemoryCtrlClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0902f108");
 
-CSGErrorMemoryCtrlClientProxy *createCSGErrorMemoryCtrlClientProxy(int a, int b)
+CSGErrorMemoryCtrlClientProxy *createCSGErrorMemoryCtrlClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGErrorMemoryCtrlClientProxy(a, b);
+    return new CSGErrorMemoryCtrlClientProxy(key, channel);
 }

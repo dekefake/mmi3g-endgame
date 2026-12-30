@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN20CSNCNavTrailMgtProxyC1Eii=0x081dd3a4 _ZTV20CSNCNavTrailMgtProxy=0x0940f8b4 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN11CGSegmentIdC1Ev=0x081b030c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CSNCNavTrailMgtProxyC1EPKcRK10CHBChannel=0x081dd3a4 _ZTV20CSNCNavTrailMgtProxy=0x0940f8b4 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN11CGSegmentIdC1Ev=0x081b030c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_081dd34c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_081dd34c");
 
 struct CProxyHandle {
     CProxyHandle();
@@ -26,9 +17,9 @@ struct CGSegmentId {
     int m_0[8];
 };
 
-class CSNCNavTrailMgtProxy : public CHBClient {
+class CSNCNavTrailMgtProxy : public CHBProxyBase {
 public:
-    CSNCNavTrailMgtProxy(int a, int b);
+    CSNCNavTrailMgtProxy(const char *key, const CHBChannel &channel);
     virtual ~CSNCNavTrailMgtProxy();
 
 private:
@@ -37,14 +28,14 @@ private:
     CGSegmentId m_140;
 };
 
-CSNCNavTrailMgtProxy::CSNCNavTrailMgtProxy(int a, int b)
-    : CHBClient(a, b, 11, attributeInfo(), 0, m_requests)
+CSNCNavTrailMgtProxy::CSNCNavTrailMgtProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 11, attributeInfo(), 0, m_requests)
 {
 }
 
-CSNCNavTrailMgtProxy *createCSNCNavTrailMgtProxy(int a, int b) __asm__("FUN_081dd414");
+CSNCNavTrailMgtProxy *createCSNCNavTrailMgtProxy(const char *key, const CHBChannel &channel) __asm__("FUN_081dd414");
 
-CSNCNavTrailMgtProxy *createCSNCNavTrailMgtProxy(int a, int b)
+CSNCNavTrailMgtProxy *createCSNCNavTrailMgtProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSNCNavTrailMgtProxy(a, b);
+    return new CSNCNavTrailMgtProxy(key, channel);
 }

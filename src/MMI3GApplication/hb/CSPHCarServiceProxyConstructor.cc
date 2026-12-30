@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHCarServiceProxyC1Eii=0x091625d0 _ZTV19CSPHCarServiceProxy=0x099d4bb4 _ZN11CHBByteListC1Ev=0x08085636 _ZN12Attribute124C1Ev=0x0915fb94 _ZN12SClampSignalC1Ev=0x0915fcdc _ZN19CCarServiceBaseDataC1Ev=0x0915fd74 _ZN20CCarServiceBaseData2C1Ev=0x0915fde6 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CSPHCarServiceProxyC1EPKcRK10CHBChannel=0x091625d0 _ZTV19CSPHCarServiceProxy=0x099d4bb4 _ZN11CHBByteListC1Ev=0x08085636 _ZN12Attribute124C1Ev=0x0915fb94 _ZN12SClampSignalC1Ev=0x0915fcdc _ZN19CCarServiceBaseDataC1Ev=0x0915fd74 _ZN20CCarServiceBaseData2C1Ev=0x0915fde6 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09162424");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09162424");
 
 struct CHBByteList {
     CHBByteList();
@@ -44,9 +35,9 @@ struct CCarServiceBaseData2 {
     int m_0[16];
 };
 
-class CSPHCarServiceProxy : public CHBClient {
+class CSPHCarServiceProxy : public CHBProxyBase {
 public:
-    CSPHCarServiceProxy(int a, int b);
+    CSPHCarServiceProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHCarServiceProxy();
 
 private:
@@ -59,14 +50,14 @@ private:
     int m_versions[25];
 };
 
-CSPHCarServiceProxy::CSPHCarServiceProxy(int a, int b)
-    : CHBClient(a, b, 26, attributeInfo(), m_versions, 0)
+CSPHCarServiceProxy::CSPHCarServiceProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 26, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHCarServiceProxy *createCSPHCarServiceProxy(int a, int b) __asm__("FUN_09162670");
+CSPHCarServiceProxy *createCSPHCarServiceProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09162670");
 
-CSPHCarServiceProxy *createCSPHCarServiceProxy(int a, int b)
+CSPHCarServiceProxy *createCSPHCarServiceProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHCarServiceProxy(a, b);
+    return new CSPHCarServiceProxy(key, channel);
 }

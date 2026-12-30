@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSGMediaDetectorProxyC1Eii=0x08468a1c _ZTV21CSGMediaDetectorProxy=0x0951d368 _ZN15CMountpointListC1Ev=0x083d07e8 _ZN10CMediaListC1Ev=0x083d0758 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSGMediaDetectorProxyC1EPKcRK10CHBChannel=0x08468a1c _ZTV21CSGMediaDetectorProxy=0x0951d368 _ZN15CMountpointListC1Ev=0x083d07e8 _ZN10CMediaListC1Ev=0x083d0758 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_0846887c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0846887c");
 
 struct CMountpointList {
     CMountpointList();
@@ -27,9 +17,9 @@ struct CMediaList {
     int m_0[6];
 };
 
-class CSGMediaDetectorProxy : public CHBClient {
+class CSGMediaDetectorProxy : public CHBProxyBase {
 public:
-    CSGMediaDetectorProxy(int a, int b);
+    CSGMediaDetectorProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGMediaDetectorProxy();
 
 private:
@@ -42,14 +32,14 @@ private:
     CHBString m_184;
 };
 
-CSGMediaDetectorProxy::CSGMediaDetectorProxy(int a, int b)
-    : CHBClient(a, b, 3, attributeInfo(), m_versions, m_requests)
+CSGMediaDetectorProxy::CSGMediaDetectorProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 3, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGMediaDetectorProxy *createCSGMediaDetectorProxy(int a, int b) __asm__("FUN_08468aa4");
+CSGMediaDetectorProxy *createCSGMediaDetectorProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08468aa4");
 
-CSGMediaDetectorProxy *createCSGMediaDetectorProxy(int a, int b)
+CSGMediaDetectorProxy *createCSGMediaDetectorProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGMediaDetectorProxy(a, b);
+    return new CSGMediaDetectorProxy(key, channel);
 }

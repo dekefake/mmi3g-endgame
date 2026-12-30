@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CHBMOSTServiceBrokerProxyC1Eii=0x0808a4a8 _ZTV25CHBMOSTServiceBrokerProxy=0x093d6ee4 _ZN25CHBMOSTServiceAddressListC1Ev=0x080631c8 _ZN21CHBMOSTInstanceChangeC1Ev=0x08089664 _ZN12Attribute148C1Ev=0x080895ac _ZN12Attribute396C1Ev=0x08063730 _ZN12Attribute420C1Ev=0x08062c68 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN25CHBMOSTServiceBrokerProxyC1EPKcRK10CHBChannel=0x0808a4a8 _ZTV25CHBMOSTServiceBrokerProxy=0x093d6ee4 _ZN25CHBMOSTServiceAddressListC1Ev=0x080631c8 _ZN21CHBMOSTInstanceChangeC1Ev=0x08089664 _ZN12Attribute148C1Ev=0x080895ac _ZN12Attribute396C1Ev=0x08063730 _ZN12Attribute420C1Ev=0x08062c68 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0808a44c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0808a44c");
 
 struct CHBMOSTServiceAddressList {
     CHBMOSTServiceAddressList();
@@ -44,9 +35,9 @@ struct Attribute420 {
     int m_0[6];
 };
 
-class CHBMOSTServiceBrokerProxy : public CHBClient {
+class CHBMOSTServiceBrokerProxy : public CHBProxyBase {
 public:
-    CHBMOSTServiceBrokerProxy(int a, int b);
+    CHBMOSTServiceBrokerProxy(const char *key, const CHBChannel &channel);
     virtual ~CHBMOSTServiceBrokerProxy();
 
 private:
@@ -65,14 +56,14 @@ private:
     CHBMOSTServiceAddressList m_552;
 };
 
-CHBMOSTServiceBrokerProxy::CHBMOSTServiceBrokerProxy(int a, int b)
-    : CHBClient(a, b, 26, attributeInfo(), m_versions, m_requests)
+CHBMOSTServiceBrokerProxy::CHBMOSTServiceBrokerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 26, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CHBMOSTServiceBrokerProxy *createCHBMOSTServiceBrokerProxy(int a, int b) __asm__("FUN_0808a58c");
+CHBMOSTServiceBrokerProxy *createCHBMOSTServiceBrokerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0808a58c");
 
-CHBMOSTServiceBrokerProxy *createCHBMOSTServiceBrokerProxy(int a, int b)
+CHBMOSTServiceBrokerProxy *createCHBMOSTServiceBrokerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CHBMOSTServiceBrokerProxy(a, b);
+    return new CHBMOSTServiceBrokerProxy(key, channel);
 }

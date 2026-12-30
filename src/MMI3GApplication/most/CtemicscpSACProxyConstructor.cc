@@ -1,23 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CtemicscpSACProxyC1Eii=0x089ee6bc _ZTV17CtemicscpSACProxy=0x09727e34 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CtemicscpSACProxyC1EPKcRK10CHBChannel=0x089ee6bc _ZTV17CtemicscpSACProxy=0x09727e34 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
+const CHBProxyInfo *attributeInfo() __asm__("FUN_089ee664");
 
-const int *attributeInfo() __asm__("FUN_089ee664");
-
-class CHBClient {
+class CtemicscpSACProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CtemicscpSACProxy : public CHBClient {
-public:
-    CtemicscpSACProxy(int a, int b);
+    CtemicscpSACProxy(const char *key, const CHBChannel &channel);
     virtual ~CtemicscpSACProxy();
 
 private:
@@ -28,14 +18,14 @@ private:
     int m_136[1];
 };
 
-CtemicscpSACProxy::CtemicscpSACProxy(int a, int b)
-    : CHBClient(a, b, 7, attributeInfo(), m_versions, m_requests)
+CtemicscpSACProxy::CtemicscpSACProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 7, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CtemicscpSACProxy *createCtemicscpSACProxy(int a, int b) __asm__("FUN_089ee720");
+CtemicscpSACProxy *createCtemicscpSACProxy(const char *key, const CHBChannel &channel) __asm__("FUN_089ee720");
 
-CtemicscpSACProxy *createCtemicscpSACProxy(int a, int b)
+CtemicscpSACProxy *createCtemicscpSACProxy(const char *key, const CHBChannel &channel)
 {
-    return new CtemicscpSACProxy(a, b);
+    return new CtemicscpSACProxy(key, channel);
 }

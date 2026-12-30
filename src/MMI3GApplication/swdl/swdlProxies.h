@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CChannelList.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBSqlStringList.h"
 #include "CHBString.h"
 #include "../object/CNavSegmentCards.h"
@@ -14,7 +14,7 @@
 #include "../object/CSystemUptime.h"
 #include "../object/CTmcIdList.h"
 
-class CSPSwdlConfigProxy : public CHBClient {
+class CSPSwdlConfigProxy : public CHBProxyBase {
 public:
     CSPSwdlConfigProxy();
     virtual ~CSPSwdlConfigProxy();
@@ -29,13 +29,13 @@ public:
     CTmcIdList m_tmcIdList3;
 };
 
-class CSPSwdlClientProxy : public CHBClient {
+class CSPSwdlClientProxy : public CHBProxyBase {
 public:
     CSPSwdlClientProxy();
     virtual ~CSPSwdlClientProxy();
 };
 
-class CSPSwdlDevCtrlProxy : public CHBClient {
+class CSPSwdlDevCtrlProxy : public CHBProxyBase {
 public:
     CSPSwdlDevCtrlProxy();
     virtual ~CSPSwdlDevCtrlProxy();
@@ -59,13 +59,13 @@ public:
     CTmcIdList m_tmcIdList3;
 };
 
-class CSPHStartupProxy : public CHBClient {
+class CSPHStartupProxy : public CHBProxyBase {
 public:
     CSPHStartupProxy();
     virtual ~CSPHStartupProxy();
 };
 
-class CPPhonebookProxy : public CHBClient {
+class CPPhonebookProxy : public CHBProxyBase {
 public:
     CPPhonebookProxy();
     virtual ~CPPhonebookProxy();
@@ -90,7 +90,7 @@ public:
     CHBString m_string5;
 };
 
-class CSPHSwdlLoggingProxy : public CHBClient {
+class CSPHSwdlLoggingProxy : public CHBProxyBase {
 public:
     CSPHSwdlLoggingProxy();
     virtual ~CSPHSwdlLoggingProxy();
@@ -131,7 +131,7 @@ public:
     int m_0[6];
 };
 
-class CSPHSwdlProgressProxy : public CHBClient {
+class CSPHSwdlProgressProxy : public CHBProxyBase {
 public:
     CSPHSwdlProgressProxy();
     virtual ~CSPHSwdlProgressProxy();
@@ -151,7 +151,7 @@ public:
     CHBString m_string4;
 };
 
-class CSPHOnOffProxy : public CHBClient {
+class CSPHOnOffProxy : public CHBProxyBase {
 public:
     CSPHOnOffProxy();
     virtual ~CSPHOnOffProxy();
@@ -163,13 +163,13 @@ public:
     CPersistenceData m_persistenceData2;
 };
 
-class CSGOnOffProxy : public CHBClient {
+class CSGOnOffProxy : public CHBProxyBase {
 public:
     CSGOnOffProxy();
     virtual ~CSGOnOffProxy();
 };
 
-class CSGRouteTreeExtensionProxy : public CHBClient {
+class CSGRouteTreeExtensionProxy : public CHBProxyBase {
 public:
     CSGRouteTreeExtensionProxy();
     virtual ~CSGRouteTreeExtensionProxy();
@@ -179,7 +179,7 @@ public:
     CNavSegmentCards m_navSegmentCards;
 };
 
-class CSGBTTelephonyProxy : public CHBClient {
+class CSGBTTelephonyProxy : public CHBProxyBase {
 public:
     CSGBTTelephonyProxy();
     virtual ~CSGBTTelephonyProxy();

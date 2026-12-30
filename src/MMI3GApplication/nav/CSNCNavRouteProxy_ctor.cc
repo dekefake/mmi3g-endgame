@@ -1,20 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1Eii=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1EPKcRK10CHBChannel=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBMemoryStream.h"
+#include "CHBProxyBase.h"
 
 #pragma interface
-
-void *operator new(unsigned size) throw();
-
-class CHBProxy {
-public:
-    CHBProxy(int client, int server, int interface, int *requestMap, int *attributeStates, int *requestStates);
-    virtual ~CHBProxy();
-
-private:
-    char m_4[96];
-};
 
 class CNavValue81d2a6c {
 public:
@@ -80,11 +70,11 @@ private:
     int m_0;
 };
 
-int *requestMap() __asm__("FUN_081d3454");
+const CHBProxyInfo *requestMap() __asm__("FUN_081d3454");
 
-class CSNCNavRouteProxy : public CHBProxy {
+class CSNCNavRouteProxy : public CHBProxyBase {
 public:
-    CSNCNavRouteProxy(int client, int server);
+    CSNCNavRouteProxy(const char *key, const CHBChannel &channel);
     virtual void onMessage();
 
 private:
@@ -114,13 +104,13 @@ private:
     int m_reserved[4];
 };
 
-CSNCNavRouteProxy::CSNCNavRouteProxy(int client, int server)
-    : CHBProxy(client, server, 39, requestMap(), m_attributeStates, m_requestStates)
+CSNCNavRouteProxy::CSNCNavRouteProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 39, requestMap(), m_attributeStates, m_requestStates)
 {
 }
 
-CSNCNavRouteProxy *createCSNCNavRouteProxy(int client, int server) __asm__("FUN_081d35bc");
-CSNCNavRouteProxy *createCSNCNavRouteProxy(int client, int server)
+CSNCNavRouteProxy *createCSNCNavRouteProxy(const char *key, const CHBChannel &channel) __asm__("FUN_081d35bc");
+CSNCNavRouteProxy *createCSNCNavRouteProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSNCNavRouteProxy(client, server);
+    return new CSNCNavRouteProxy(key, channel);
 }

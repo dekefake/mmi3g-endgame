@@ -3,17 +3,17 @@
 
 #pragma interface
 #include "../object/CDTCPJobStatus.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBMemoryStream.h"
 #include "../object/Ctemicscpapi.h"
 
-class CGDTCPDebugProxy : public CHBClient {
+class CGDTCPDebugProxy : public CHBProxyBase {
 public:
     CGDTCPDebugProxy();
     virtual ~CGDTCPDebugProxy();
 };
 
-class CGDTCPProxy : public CHBClient {
+class CGDTCPProxy : public CHBProxyBase {
 public:
     CGDTCPProxy();
     virtual ~CGDTCPProxy();
@@ -22,7 +22,7 @@ public:
     CHBMemoryStream m_mostPayload;
 };
 
-class CSGDTCPSetupProxy : public CHBClient {
+class CSGDTCPSetupProxy : public CHBProxyBase {
 public:
     CSGDTCPSetupProxy();
     virtual ~CSGDTCPSetupProxy();
@@ -32,7 +32,7 @@ public:
     CHBMemoryStream m_mostPayload2;
 };
 
-class CSGTelephonyDeviceSWUpdateProxy : public CHBClient {
+class CSGTelephonyDeviceSWUpdateProxy : public CHBProxyBase {
 public:
     CSGTelephonyDeviceSWUpdateProxy();
     virtual ~CSGTelephonyDeviceSWUpdateProxy();

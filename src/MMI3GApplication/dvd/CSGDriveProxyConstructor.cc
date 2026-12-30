@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN13CSGDriveProxyC1Eii=0x0844d068 _ZTV13CSGDriveProxy=0x0951b920 _ZN15CAudioDriveInfoC1Ev=0x08f6fb84 _ZN11CPickupInfoC1Ev=0x08f6ff28 _ZN15CSlotStatusListC1Ev=0x0844b610 _ZN11CDriveStateC1Ev=0x08f6f8b4 _ZN12CLoaderStateC1Ev=0x08f70064 _ZN13CSlotNameListC1Ev=0x0844b980 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CSGDriveProxyC1EPKcRK10CHBChannel=0x0844d068 _ZTV13CSGDriveProxy=0x0951b920 _ZN15CAudioDriveInfoC1Ev=0x08f6fb84 _ZN11CPickupInfoC1Ev=0x08f6ff28 _ZN15CSlotStatusListC1Ev=0x0844b610 _ZN11CDriveStateC1Ev=0x08f6f8b4 _ZN12CLoaderStateC1Ev=0x08f70064 _ZN13CSlotNameListC1Ev=0x0844b980 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0844ce80");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0844ce80");
 
 struct CAudioDriveInfo {
     CAudioDriveInfo();
@@ -50,9 +41,9 @@ struct CSlotNameList {
     int m_0[5];
 };
 
-class CSGDriveProxy : public CHBClient {
+class CSGDriveProxy : public CHBProxyBase {
 public:
-    CSGDriveProxy(int a, int b);
+    CSGDriveProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGDriveProxy();
 
 private:
@@ -66,14 +57,14 @@ private:
     int m_requests[6];
 };
 
-CSGDriveProxy::CSGDriveProxy(int a, int b)
-    : CHBClient(a, b, 19, attributeInfo(), m_versions, m_requests)
+CSGDriveProxy::CSGDriveProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 19, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGDriveProxy *createCSGDriveProxy(int a, int b) __asm__("FUN_0844d124");
+CSGDriveProxy *createCSGDriveProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0844d124");
 
-CSGDriveProxy *createCSGDriveProxy(int a, int b)
+CSGDriveProxy *createCSGDriveProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGDriveProxy(a, b);
+    return new CSGDriveProxy(key, channel);
 }

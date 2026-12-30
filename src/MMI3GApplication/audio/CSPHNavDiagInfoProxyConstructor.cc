@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN20CSPHNavDiagInfoProxyC1Eii=0x09069560 _ZTV20CSPHNavDiagInfoProxy=0x0998b9f4 _ZN11CHBByteListC1Ev=0x08085636 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN20CSPHNavDiagInfoProxyC1EPKcRK10CHBChannel=0x09069560 _ZTV20CSPHNavDiagInfoProxy=0x0998b9f4 _ZN11CHBByteListC1Ev=0x08085636 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0906942c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0906942c");
 
 struct CHBByteList {
     CHBByteList();
@@ -20,9 +11,9 @@ struct CHBByteList {
     int m_0[5];
 };
 
-class CSPHNavDiagInfoProxy : public CHBClient {
+class CSPHNavDiagInfoProxy : public CHBProxyBase {
 public:
-    CSPHNavDiagInfoProxy(int a, int b);
+    CSPHNavDiagInfoProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHNavDiagInfoProxy();
 
 private:
@@ -32,14 +23,14 @@ private:
     CHBByteList m_124;
 };
 
-CSPHNavDiagInfoProxy::CSPHNavDiagInfoProxy(int a, int b)
-    : CHBClient(a, b, 5, attributeInfo(), m_versions, m_requests)
+CSPHNavDiagInfoProxy::CSPHNavDiagInfoProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 5, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHNavDiagInfoProxy *createCSPHNavDiagInfoProxy(int a, int b) __asm__("FUN_090695bc");
+CSPHNavDiagInfoProxy *createCSPHNavDiagInfoProxy(const char *key, const CHBChannel &channel) __asm__("FUN_090695bc");
 
-CSPHNavDiagInfoProxy *createCSPHNavDiagInfoProxy(int a, int b)
+CSPHNavDiagInfoProxy *createCSPHNavDiagInfoProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHNavDiagInfoProxy(a, b);
+    return new CSPHNavDiagInfoProxy(key, channel);
 }

@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN15CHddMgrIntProxyC1Eii=0x0852c418 _ZTV15CHddMgrIntProxy=0x0954f92c _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN12Attribute124C1Ev=0x08539510 _ZN12Attribute424C1Ev=0x08539a20 _ZN12Attribute556C1Ev=0x0852c178 _ZN17CHddDriveIdentityC1Ev=0x08539868 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN12CHddSmartLogC1Ev=0x08539984 _ZN12Attribute764C1Ev=0x0852c3f8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN15CHddMgrIntProxyC1EPKcRK10CHBChannel=0x0852c418 _ZTV15CHddMgrIntProxy=0x0954f92c _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN12Attribute124C1Ev=0x08539510 _ZN12Attribute424C1Ev=0x08539a20 _ZN12Attribute556C1Ev=0x0852c178 _ZN17CHddDriveIdentityC1Ev=0x08539868 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN12CHddSmartLogC1Ev=0x08539984 _ZN12Attribute764C1Ev=0x0852c3f8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0852c0c0");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0852c0c0");
 
 struct CHddOperation {
     CHddOperation();
@@ -68,9 +59,9 @@ struct Attribute764 {
     int m_0[17];
 };
 
-class CHddMgrIntProxy : public CHBClient {
+class CHddMgrIntProxy : public CHBProxyBase {
 public:
-    CHddMgrIntProxy(int a, int b);
+    CHddMgrIntProxy(const char *key, const CHBChannel &channel);
     virtual ~CHddMgrIntProxy();
 
 private:
@@ -91,14 +82,14 @@ private:
     Attribute764 m_764;
 };
 
-CHddMgrIntProxy::CHddMgrIntProxy(int a, int b)
-    : CHBClient(a, b, 46, attributeInfo(), m_versions, m_requests)
+CHddMgrIntProxy::CHddMgrIntProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 46, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CHddMgrIntProxy *createCHddMgrIntProxy(int a, int b) __asm__("FUN_0852c510");
+CHddMgrIntProxy *createCHddMgrIntProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0852c510");
 
-CHddMgrIntProxy *createCHddMgrIntProxy(int a, int b)
+CHddMgrIntProxy *createCHddMgrIntProxy(const char *key, const CHBChannel &channel)
 {
-    return new CHddMgrIntProxy(a, b);
+    return new CHddMgrIntProxy(key, channel);
 }

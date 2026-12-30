@@ -1,33 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSGAudioManagementClientProxyC1Eii=0x0838dddc _ZTV29CSGAudioManagementClientProxy=0x094e72a4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSGAudioManagementClientProxyC1EPKcRK10CHBChannel=0x0838dddc _ZTV29CSGAudioManagementClientProxy=0x094e72a4 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0838dd8c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0838dd8c");
 
-class CHBClient {
+class CSGAudioManagementClientProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGAudioManagementClientProxy : public CHBClient {
-public:
-    CSGAudioManagementClientProxy(int a, int b);
+    CSGAudioManagementClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGAudioManagementClientProxy();
 };
 
-CSGAudioManagementClientProxy::CSGAudioManagementClientProxy(int a, int b)
-    : CHBClient(a, b, 5, attributeInfo(), 0, 0)
+CSGAudioManagementClientProxy::CSGAudioManagementClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 5, attributeInfo(), 0, 0)
 {
 }
 
-CSGAudioManagementClientProxy *createCSGAudioManagementClientProxy(int a, int b) __asm__("FUN_0838de28");
+CSGAudioManagementClientProxy *createCSGAudioManagementClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0838de28");
 
-CSGAudioManagementClientProxy *createCSGAudioManagementClientProxy(int a, int b)
+CSGAudioManagementClientProxy *createCSGAudioManagementClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGAudioManagementClientProxy(a, b);
+    return new CSGAudioManagementClientProxy(key, channel);
 }

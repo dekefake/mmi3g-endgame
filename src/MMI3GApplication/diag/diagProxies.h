@@ -2,16 +2,16 @@
 #define DIAGPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBString.h"
 
-class CSPDiagSerProxy : public CHBClient {
+class CSPDiagSerProxy : public CHBProxyBase {
 public:
     CSPDiagSerProxy();
     virtual ~CSPDiagSerProxy();
 };
 
-class CSGTextToSpeechDeviceProxy : public CHBClient {
+class CSGTextToSpeechDeviceProxy : public CHBProxyBase {
 public:
     CSGTextToSpeechDeviceProxy();
     virtual ~CSGTextToSpeechDeviceProxy();
@@ -20,7 +20,7 @@ public:
     CHBString m_string;
 };
 
-class CSGErrorMemoryAppProxy : public CHBClient {
+class CSGErrorMemoryAppProxy : public CHBProxyBase {
 public:
     CSGErrorMemoryAppProxy();
     virtual ~CSGErrorMemoryAppProxy();

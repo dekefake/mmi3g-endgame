@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CSPHDABTunerProxyC1Eii=0x0916aae0 _ZTV17CSPHDABTunerProxy=0x099d52a4 _ZN12Attribute100C1Ev=0x0907605c _ZN12Attribute116C1Ev=0x09076a28 _ZN12Attribute152C1Ev=0x09076118 _ZN12Attribute180C1Ev=0x090766f4 _ZN12Attribute188C1Ev=0x09168164 _ZN12Attribute216C1Ev=0x091683e8 _ZN12Attribute264C1Ev=0x09168184 _ZN12Attribute304C1Ev=0x09168770 _ZN12Attribute364C1Ev=0x091681a4 _ZN12Attribute384C1Ev=0x090765d0 _ZN12Attribute436C1Ev=0x090767d8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CSPHDABTunerProxyC1EPKcRK10CHBChannel=0x0916aae0 _ZTV17CSPHDABTunerProxy=0x099d52a4 _ZN12Attribute100C1Ev=0x0907605c _ZN12Attribute116C1Ev=0x09076a28 _ZN12Attribute152C1Ev=0x09076118 _ZN12Attribute180C1Ev=0x090766f4 _ZN12Attribute188C1Ev=0x09168164 _ZN12Attribute216C1Ev=0x091683e8 _ZN12Attribute264C1Ev=0x09168184 _ZN12Attribute304C1Ev=0x09168770 _ZN12Attribute364C1Ev=0x091681a4 _ZN12Attribute384C1Ev=0x090765d0 _ZN12Attribute436C1Ev=0x090767d8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_0916a87c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0916a87c");
 
 struct Attribute100 {
     Attribute100();
@@ -81,9 +71,9 @@ struct Attribute436 {
     int m_0[11];
 };
 
-class CSPHDABTunerProxy : public CHBClient {
+class CSPHDABTunerProxy : public CHBProxyBase {
 public:
-    CSPHDABTunerProxy(int a, int b);
+    CSPHDABTunerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHDABTunerProxy();
 
 private:
@@ -104,13 +94,13 @@ private:
     int m_572[8];
 };
 
-CSPHDABTunerProxy::CSPHDABTunerProxy(int a, int b)
-    : CHBClient(a, b, 37, attributeInfo(), &m_484, m_572)
+CSPHDABTunerProxy::CSPHDABTunerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 37, attributeInfo(), &m_484, m_572)
 {
 }
 
-CSPHDABTunerProxy *createCSPHDABTunerProxy(int a, int b) __asm__("FUN_0916abfc");
-CSPHDABTunerProxy *createCSPHDABTunerProxy(int a, int b)
+CSPHDABTunerProxy *createCSPHDABTunerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0916abfc");
+CSPHDABTunerProxy *createCSPHDABTunerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHDABTunerProxy(a, b);
+    return new CSPHDABTunerProxy(key, channel);
 }
