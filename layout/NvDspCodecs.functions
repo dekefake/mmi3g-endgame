@@ -689,6 +689,7 @@
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085a5c0 64 src/NvDspCodecs/h264mp/alg_mp.c .const 4.32 -o2 -ml3 -mt
 8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
+8085a6c8 a src/NvDspCodecs/h264mp/cabac_header_mp.c .const 4.32 -o2 -ml3 -mt
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
 8085b168 287 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .const --symdebug:none -o2
@@ -1098,7 +1099,7 @@
 809724ac 18 src/NvDspCodecs/mp3dec/mp3dec_put_sample24.c .text:_mp3dec_put_sample24 4.32 -o2 -ml3
 80972dc0 8 src/NvDspCodecs/mp3dec/mp3dec_state_size.c .text:_mp3dec_state_size 4.32 -o2 -ml3
 80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
-8097d640 260 src/NvDspCodecs/h264mp/cabac_header_mp.c .gap=_h264mp_cabac_sub_mb_type 4.32 -o2 -ml3 -mt
+8097d640 260 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_sub_mb_type 4.32 -o2 -ml3 -mt
 8097d8a0 1d4 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_ref_idx 4.32 -o2 -ml3 -mt
 8097da74 1ac src/NvDspCodecs/h264mp/cabac_header_mp.c .gap=_h264mp_cabac_mvd_component 4.32 -o2 -ml3 -mt
 8097dc20 204 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_mvd 4.32 -o2 -ml3 -mt

@@ -50,13 +50,11 @@ unsigned h264mp_cabac_sub_mb_type(const unsigned char is_b_slice, CabacEngine *c
         if (bin) {
             bin = (unsigned char)h264mp_cabac_decode_bins(1, 1, 2, 4, ctx, bits, cabac);
             if (bin) {
-                signed char n;
-
                 sub_mb_type = 7;
                 bin = (unsigned char)h264mp_cabac_decode_bins(1, 1, 3, 4, ctx, bits, cabac);
                 sub_mb_type += bin << 2;
-                n = !bin;
-                bin = (unsigned char)h264mp_cabac_decode_bins(n + 1, n + 1, ctx_incs[n], shifts[n], ctx, bits, cabac);
+                bin = !bin;
+                bin = (unsigned char)h264mp_cabac_decode_bins(bin + 1, bin + 1, ctx_incs[bin], shifts[bin], ctx, bits, cabac);
                 return sub_mb_type + bin;
             } else {
                 bin = (unsigned char)h264mp_cabac_decode_bins(2, 2, 0x33, 12, ctx, bits, cabac);
