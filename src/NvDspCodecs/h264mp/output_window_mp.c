@@ -49,6 +49,21 @@ void h264mp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->output_height = decoder->display_height;
 }
 
+void h264mp_copy_row_pairs(const unsigned char *source, unsigned char *target, int width, int height, int source_stride)
+{
+    unsigned short row = 0;
+    int i;
+
+    for (; height; height--) {
+        for (i = width; i; i--)
+            *target++ = *source++;
+        source += source_stride - width;
+        if (row & 1)
+            target += width * 2;
+        row++;
+    }
+}
+
 void h264mp_copy_from_picture(const unsigned char *source, unsigned char *target, unsigned width, int height, int source_stride)
 {
     for (; height; height--) {

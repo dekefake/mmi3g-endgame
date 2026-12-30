@@ -59,21 +59,14 @@ typedef struct {
     unsigned char unknown_22[6];
     unsigned char *col_zero_flag;
     MainMvPred *mv;
-    unsigned char unknown_30[12];
+    int poc;
+    unsigned char unknown_34[8];
     int top_field_order_cnt;
     int bottom_field_order_cnt;
     unsigned char unknown_44[4];
     unsigned char picture_type;
     unsigned char unknown_49[11];
 } MainPicBuf;
-
-typedef struct {
-    unsigned char unknown_0[60];
-    const unsigned char *num_submb_part;
-    unsigned char unknown_40[84];
-    const unsigned char *top_left_mb_part_indx_mod;
-    const unsigned char *submb_indx_mod_sp_drct;
-} MainDirectTables;
 
 typedef void (*ParseMvDirectFn)(H264Decoder *, MainPicBuf *, DirectMv *, unsigned char, int, MainMbInfo *);
 
@@ -90,7 +83,7 @@ void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, Direct
 void h264mp_fld_to_mbaff(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                          int sub_mb_ofst, MainMbInfo *cur_mb_info);
 
-#pragma CODE_SECTION(h264mp_one_to_one, ".text:_h264mp_one_to_one")
+#pragma CODE_SECTION(h264mp_one_to_one, ".text_one_to_one")
 void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                        int sub_mb_ofst, MainMbInfo *cur_mb_info)
 {
@@ -101,8 +94,8 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     col_mb_pred_mode = col_zero_flag_start[decoder->sub_mb_num];
     init_colzero_flag = col_zero_flag_start[decoder->sub_mb_num] & 1;
     col_mb_pred_mode >>= 6;
-    direct->col_zeroflag_change = 0;
     direct->vert_mv_scale = 0;
+    direct->col_zeroflag_change = 0;
 
     if (wd_x == 16) {
         decoder->curr_b_type = (!!col_mb_pred_mode);
@@ -132,22 +125,21 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     }
 
     {
-        const MainDirectTables *tables = (const MainDirectTables *)decoder->tables;
         const unsigned char *top_lt_mb_part_idx;
-        unsigned char col_sub_mb_pred_mode, blk, sub_blk, submb_col = 0;
-        unsigned char num_sub_blks, direct8x8inf, *col_zero_flag;
-        const unsigned char *num_sub_mb_part = tables->num_submb_part;
+        unsigned char col_sub_mb_pred_mode, blk, sub_blk, submb_col;
+        unsigned char num_sub_blks, direct8x8inf, *col_zero_flag, sub_mb_num;
+        const unsigned char *num_sub_mb_part = ((const unsigned char **)decoder->tables)[15];
         unsigned char num_partitions = 0, partition_size;
         unsigned short mv_index;
         const unsigned char *top_lt_sub_mb_idx;
 
         sub_mb_num = decoder->sub_mb_num;
         direct8x8inf = decoder->slice->direct_8x8_inference_flag;
-        top_lt_mb_part_idx = tables->top_left_mb_part_indx_mod + (3 << 1) + 1;
+        top_lt_mb_part_idx = ((const unsigned char **)decoder->tables)[37] + (3 << 1) + 1;
 
         for (blk = 0; blk < num_blks; blk++) {
             partition_size = 3;
-            top_lt_sub_mb_idx = tables->submb_indx_mod_sp_drct;
+            top_lt_sub_mb_idx = ((const unsigned char **)decoder->tables)[38];
             if (direct8x8inf == 1) {
                 submb_col = sub_mb_num | (sub_mb_num >> 1);
                 mv_index = sub_mb_ofst + submb_col;
@@ -176,6 +168,183 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
             sub_mb_num = *top_lt_mb_part_idx++;
         }
         direct->num_partitions = num_partitions;
+    }
+}
+
+#pragma CODE_SECTION(h264mp_mbaff_cross_pmbair, ".text:_h264mp_mbaff_cross_pmbair")
+void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
+                               int sub_mb_ofst, MainMbInfo *cur_mb_info)
+{
+    unsigned char *col_zero_flag_start, *col_zero_flag, sub_mb_num, sub_mb_num_col;
+    unsigned char num_blks, col_mb_pred_mode, blk, col_sub_mb_pred_mode;
+    unsigned char num_partitions = 0, partition_size;
+    unsigned short mv_index;
+    unsigned char num_sub_blks;
+    unsigned char is_cur_mb_fld, i;
+    unsigned char init_colzero_flag;
+
+    is_cur_mb_fld = cur_mb_info->mb_field_decoding_flag;
+    direct->col_zeroflag_change = 0;
+    sub_mb_num = decoder->sub_mb_num;
+
+    if (0 == is_cur_mb_fld) {
+        direct->vert_mv_scale = 2;
+        if (wd_x == 16) {
+            col_zero_flag_start = col_pic->col_zero_flag + sub_mb_ofst;
+            col_mb_pred_mode = col_zero_flag_start[0];
+            init_colzero_flag = col_mb_pred_mode & 1;
+            col_mb_pred_mode >>= 6;
+            if (col_mb_pred_mode & 0x2) {
+                decoder->curr_b_type = 1;
+                if (col_mb_pred_mode == 2) {
+                    direct->num_partitions = 2;
+                    direct->mv_indices[0] = sub_mb_ofst;
+                    direct->submb_num[0] = 0;
+                    direct->partitionsize[0] = 2;
+                    direct->mv_indices[1] = sub_mb_ofst + 2;
+                    direct->submb_num[1] = 2;
+                    direct->partitionsize[1] = 2;
+                    if ((col_zero_flag_start[2] & 1) != init_colzero_flag)
+                        direct->col_zeroflag_change = 1;
+                } else {
+                    for (i = 0; i < 2; i++) {
+                        col_zero_flag = col_zero_flag_start + sub_mb_num;
+                        col_sub_mb_pred_mode = (*col_zero_flag & 0x10);
+                        if (col_sub_mb_pred_mode) {
+                            num_sub_blks = 2;
+                            partition_size = 3;
+                        } else {
+                            partition_size = 2;
+                            num_sub_blks = 1;
+                        }
+                        for (blk = 0; blk < num_sub_blks; blk++) {
+                            sub_mb_num_col = sub_mb_num | (sub_mb_num >> 1);
+                            sub_mb_num_col &= 0x7;
+                            mv_index = sub_mb_ofst + sub_mb_num_col;
+
+                            direct->mv_indices[num_partitions] = mv_index;
+                            direct->submb_num[num_partitions] = sub_mb_num;
+                            direct->partitionsize[num_partitions] = partition_size;
+                            num_partitions++;
+                            if ((col_zero_flag_start[sub_mb_num_col] & 1) != init_colzero_flag)
+                                direct->col_zeroflag_change = 1;
+                            sub_mb_num += 8;
+                        }
+                        sub_mb_num = 2;
+                    }
+                    direct->num_partitions = num_partitions;
+                    return;
+                }
+            } else {
+                direct->num_partitions = 1;
+                direct->mv_indices[0] = sub_mb_ofst;
+                direct->submb_num[0] = 0;
+                direct->partitionsize[0] = 0;
+                decoder->curr_b_type = 0;
+                return;
+            }
+        } else {
+            sub_mb_num_col = sub_mb_num | (sub_mb_num >> 1);
+            sub_mb_num_col &= 0x7;
+
+            direct->mv_indices[0] = sub_mb_ofst + sub_mb_num_col;
+            direct->submb_num[0] = sub_mb_num;
+            direct->partitionsize[0] = 3;
+            direct->num_partitions = 1;
+        }
+    } else {
+        direct->vert_mv_scale = 1;
+        col_zero_flag_start = col_pic->col_zero_flag + sub_mb_ofst;
+        init_colzero_flag = col_zero_flag_start[0] & 1;
+
+        if (wd_x == 16) {
+            unsigned char submb_col;
+
+            decoder->curr_b_type = 1;
+            for (i = 0; i < 2; i++) {
+                col_zero_flag_start = col_pic->col_zero_flag + sub_mb_ofst;
+                col_mb_pred_mode = col_zero_flag_start[sub_mb_num] >> 6;
+                if (col_mb_pred_mode & 0x2) {
+                    num_blks = 2;
+                    partition_size = 3;
+                } else {
+                    num_blks = 1;
+                    partition_size = 1;
+                }
+
+                for (blk = 0; blk < num_blks; blk++) {
+                    submb_col = (sub_mb_num & 0x7) ? 1 : 0;
+                    submb_col += sub_mb_num;
+                    mv_index = sub_mb_ofst + submb_col;
+                    direct->mv_indices[num_partitions] = mv_index;
+                    direct->submb_num[num_partitions] = sub_mb_num;
+                    direct->partitionsize[num_partitions] = partition_size;
+                    num_partitions++;
+                    if ((col_zero_flag_start[submb_col] & 1) != init_colzero_flag)
+                        direct->col_zeroflag_change = 1;
+                    sub_mb_num += 2;
+                }
+                sub_mb_num = 8;
+                sub_mb_ofst += 16;
+            }
+            direct->num_partitions = num_partitions;
+            return;
+        } else {
+            sub_mb_num_col = sub_mb_num | (sub_mb_num >> 1);
+            sub_mb_num_col &= 0xb;
+            sub_mb_ofst += (sub_mb_num >> 3) ? 16 : 0;
+
+            direct->mv_indices[0] = sub_mb_ofst + sub_mb_num_col;
+            direct->submb_num[0] = sub_mb_num;
+            direct->partitionsize[0] = 3;
+            direct->num_partitions = 1;
+            return;
+        }
+    }
+}
+
+#pragma CODE_SECTION(h264mp_fld_to_mbaff, ".text:_h264mp_fld_to_mbaff")
+void h264mp_fld_to_mbaff(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
+                         int sub_mb_ofst, MainMbInfo *cur_mb_info)
+{
+    if ((col_pic->picture_type & 0x7) == 3) {
+        unsigned char is_cur_mb_fld;
+
+        is_cur_mb_fld = cur_mb_info->mb_field_decoding_flag;
+        sub_mb_ofst = (sub_mb_ofst & 0xffe0);
+        sub_mb_ofst >>= 1;
+        col_pic = (MainPicBuf *)decoder->ref_lists[1][0];
+        if (is_cur_mb_fld) {
+            if (1 - cur_mb_info->topmb)
+                col_pic = (MainPicBuf *)decoder->ref_lists[1][MAX_REF_BUFS];
+            h264mp_one_to_one(decoder, col_pic, direct, wd_x, sub_mb_ofst, cur_mb_info);
+        } else {
+            if (col_pic->top_field_order_cnt >= col_pic->bottom_field_order_cnt)
+                col_pic = (MainPicBuf *)decoder->ref_lists[1][MAX_REF_BUFS];
+            if (cur_mb_info->topmb == 0)
+                sub_mb_ofst += 8;
+            h264mp_mbaff_cross_pmbair(decoder, col_pic, direct, wd_x, sub_mb_ofst, cur_mb_info);
+        }
+        decoder->col_pic = (struct PictureBuffer *)col_pic;
+    } else {
+        unsigned char *col_zero_flag = col_pic->col_zero_flag + sub_mb_ofst;
+        unsigned char temp, is_cur_mb_fld, iscol_mb_fld;
+
+        iscol_mb_fld = (*col_zero_flag & 0x2) >> 1;
+        is_cur_mb_fld = cur_mb_info->mb_field_decoding_flag;
+        temp = (iscol_mb_fld ^ is_cur_mb_fld);
+        if (temp == 0)
+            h264mp_one_to_one(decoder, col_pic, direct, wd_x, sub_mb_ofst, cur_mb_info);
+        else {
+            sub_mb_ofst &= 0xffef;
+            if (is_cur_mb_fld == 0) {
+                if (col_pic->top_field_order_cnt >= col_pic->bottom_field_order_cnt)
+                    sub_mb_ofst += 0x10;
+                if (cur_mb_info->topmb == 0)
+                    sub_mb_ofst += 8;
+            }
+            h264mp_mbaff_cross_pmbair(decoder, col_pic, direct, wd_x, sub_mb_ofst, cur_mb_info);
+        }
     }
 }
 
@@ -670,7 +839,7 @@ void h264mp_fld_to_frm(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
             } else {
                 unsigned char num_partitions = 0;
                 unsigned char partition_size;
-                unsigned mv_index;
+                unsigned short mv_index;
                 unsigned char num_sub_blks, i, col_sub_mb_pred_mode;
 
                 sub_mb_num = decoder->sub_mb_num;
@@ -719,9 +888,61 @@ void h264mp_fld_to_frm(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     }
 }
 
-void fn_80904710(H264Decoder *decoder)
+void h264mp_convert_frm_mbaff_list(H264Decoder *decoder)
 {
-    decoder->curr_b_type = 0;
+    MainPicBuf **ref_pic_lx;
+    unsigned char max_ref_idx, idx;
+    unsigned short frm_wd_y, frm_wd_uv;
+    MainPicBuf **ref_pic_buf_lx;
+    unsigned half_num_of_sub_mbs = ((decoder->pic_height * decoder->pic_width) >> 5);
+
+    ref_pic_buf_lx = (MainPicBuf **)decoder->ref_lists[0];
+    ref_pic_lx = (MainPicBuf **)decoder->ref_lists[0];
+    max_ref_idx = decoder->slice->num_ref_idx_active[0];
+    for (idx = 0; idx < max_ref_idx; idx++) {
+        ref_pic_lx[idx]->pic_type = 1;
+        ref_pic_lx[idx]->poc = ref_pic_lx[idx]->top_field_order_cnt;
+    }
+    frm_wd_y = decoder->luma_stride;
+    frm_wd_uv = decoder->chroma_stride;
+
+    for (idx = 0; idx < max_ref_idx; idx++) {
+        *ref_pic_lx[idx + MAX_REF_BUFS] = *ref_pic_buf_lx[idx];
+        ref_pic_lx[idx + MAX_REF_BUFS]->buf1 = ref_pic_buf_lx[idx]->buf1 + frm_wd_y;
+        ref_pic_lx[idx + MAX_REF_BUFS]->buf2 = ref_pic_buf_lx[idx]->buf2 + frm_wd_uv;
+        ref_pic_lx[idx + MAX_REF_BUFS]->buf3 = ref_pic_buf_lx[idx]->buf3 + frm_wd_uv;
+
+        ref_pic_lx[idx + MAX_REF_BUFS]->pic_type = 2;
+        ref_pic_lx[idx + MAX_REF_BUFS]->poc = ref_pic_buf_lx[idx]->bottom_field_order_cnt;
+        if (ref_pic_buf_lx[idx]->picture_type & 0x3) {
+            ref_pic_lx[idx + MAX_REF_BUFS]->col_zero_flag = ref_pic_buf_lx[idx]->col_zero_flag + half_num_of_sub_mbs;
+            ref_pic_lx[idx + MAX_REF_BUFS]->mv = ref_pic_buf_lx[idx]->mv + half_num_of_sub_mbs;
+        }
+    }
+
+    if (decoder->is_b_slice) {
+        ref_pic_buf_lx = (MainPicBuf **)decoder->ref_lists[1];
+        ref_pic_lx = (MainPicBuf **)decoder->ref_lists[1];
+        max_ref_idx = decoder->slice->num_ref_idx_active[1];
+        for (idx = 0; idx < max_ref_idx; idx++) {
+            ref_pic_lx[idx]->pic_type = 1;
+            ref_pic_lx[idx]->poc = ref_pic_lx[idx]->top_field_order_cnt;
+        }
+
+        for (idx = 0; idx < max_ref_idx; idx++) {
+            *ref_pic_lx[idx + MAX_REF_BUFS] = *ref_pic_buf_lx[idx];
+            ref_pic_lx[idx + MAX_REF_BUFS]->buf1 = ref_pic_buf_lx[idx]->buf1 + frm_wd_y;
+            ref_pic_lx[idx + MAX_REF_BUFS]->buf2 = ref_pic_buf_lx[idx]->buf2 + frm_wd_uv;
+            ref_pic_lx[idx + MAX_REF_BUFS]->buf3 = ref_pic_buf_lx[idx]->buf3 + frm_wd_uv;
+            ref_pic_lx[idx + MAX_REF_BUFS]->pic_type = 2;
+            ref_pic_lx[idx + MAX_REF_BUFS]->poc = ref_pic_buf_lx[idx]->bottom_field_order_cnt;
+
+            if (ref_pic_buf_lx[idx]->picture_type & 0x3) {
+                ref_pic_lx[idx + MAX_REF_BUFS]->col_zero_flag = ref_pic_buf_lx[idx]->col_zero_flag + half_num_of_sub_mbs;
+                ref_pic_lx[idx + MAX_REF_BUFS]->mv = ref_pic_buf_lx[idx]->mv + half_num_of_sub_mbs;
+            }
+        }
+    }
 }
 
 void h264mp_cal_col_pic(H264Decoder *decoder)
