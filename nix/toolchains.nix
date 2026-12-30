@@ -390,11 +390,13 @@ rec {
           nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
       '';
     }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
-    nativeBuildInputs = [ pkgs.libarchive ];
+    nativeBuildInputs = [ pkgs.libarchive pkgs.python3 ];
     preferLocalBuild = true;
   } ''
     mkdir -p $out/sss/general
     bsdtar -xf $src -C $out metainfo2.txt MU9307 MU9308
+    chmod u+w $out/metainfo2.txt
+    python3 -I ${../tools/fw_metainfo.py} $out/metainfo2.txt MU9308 only=MU9307,MU9308
     bsdtar -xf $src -C $out/sss/general --strip-components 4 sss/general/0/default
     (cd $out && sha256sum -c --quiet ${../layout/hnav-us.fw.sha256})
   '';
