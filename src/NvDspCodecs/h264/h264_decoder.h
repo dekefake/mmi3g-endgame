@@ -428,7 +428,7 @@ struct H264Decoder {
     unsigned char mid_frame;
     unsigned char unknown_547[21];
     int frame_type;
-    unsigned char unknown_560[4];
+    void *unknown_560;
     int unknown_564;
     struct ConcealBuffers *conceal;
     DisplayState display;

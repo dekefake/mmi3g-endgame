@@ -88,7 +88,7 @@ int H264(next_nal_unit)(const unsigned char *data, unsigned start, unsigned size
 {
     unsigned position = start;
     int zeros = 0;
-    int length = 0;
+    unsigned first;
 
     while (position < size) {
         if (data[position] == 0) {
@@ -101,22 +101,21 @@ int H264(next_nal_unit)(const unsigned char *data, unsigned start, unsigned size
         }
         position++;
     }
-    *offset = position;
+    first = position;
+    *offset = first;
     zeros = 0;
     while (position < size) {
         if (data[position] == 0) {
             zeros++;
         } else if (data[position] == 1 & zeros >= 2) {
             position++;
-            length = position - zeros - *offset - 1;
-            break;
+            return position - zeros - first - 1;
         } else {
             zeros = 0;
         }
         position++;
-        length = position - zeros - *offset;
     }
-    return length;
+    return position - zeros - first;
 }
 #endif
 

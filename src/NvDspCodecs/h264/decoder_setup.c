@@ -208,4 +208,115 @@ void fn_8091d970(unsigned char **table)
 {
     *table = var_809dab00;
 }
+
+#include "h264_codec.h"
+
+#define MAX_SPS 32
+
+typedef struct {
+    int size;
+    int height;
+    unsigned width;
+    int unknown_c[5];
+    int header_length;
+    unsigned *header;
+    int unknown_28[36];
+} InitParams;
+
+typedef struct {
+    unsigned *data;
+    unsigned length;
+    int unknown_8[4];
+} InitHeader;
+
+typedef struct {
+    H264Decoder *decoder;
+    void *unknown_c;
+} HandleState;
+
+typedef struct {
+    void *fxns;
+    ControlArgs *args;
+    HandleState state;
+} InitHandle;
+
+int printf(const char *format, ...);
+int h264bp_num_alloc(void);
+int h264bp_init_state(H264Decoder *decoder);
+void h264bp_abort_decode(int code, int *env);
+
+int h264bp_init(InitHandle *handle, MemoryRecord *records, void *parent, const void *alg_params)
+{
+    const InitParams *params = alg_params;
+    H264Decoder *decoder;
+    volatile int status = 0;
+    InitHeader header;
+    unsigned count;
+    unsigned i;
+    HandleState *state = &handle->state;
+
+    count = h264bp_num_alloc();
+    for (i = 1; i < count; i++) {
+        if (NULL == records[i].base)
+            printf("\n*********NULL ADDRESS***********\n");
+    }
+    state->decoder = records[1].base;
+    decoder = state->decoder;
+    decoder->unknown_560 = state->unknown_c;
+    decoder->error_env = records[6].base;
+    status = setjmp(decoder->error_env);
+    if (status > 0)
+        return status;
+    status = 1;
+    decoder->picture = records[2].base;
+    decoder->memory_records = records[4].base;
+    decoder->partial_nal.running = records[5].base;
+    memcpy(decoder->memory_records, records, (h264bp_bufapi_fxns.num_alloc() + 53) * 20);
+    decoder->pps_table = records[7].base;
+    decoder->sps = records[8].base;
+    decoder->sei = records[9].base;
+    decoder->display_counts = records[10].base;
+    decoder->dpb = records[11].base;
+    decoder->marking = records[12].base;
+    memset(decoder->pps_table, 0, MAX_PPS * sizeof(PictureParameterSet));
+    memset(decoder->sps, 0, MAX_SPS * sizeof(SequenceParameterSet));
+    decoder->bits = records[13].base;
+    decoder->bits->data = records[3].base;
+    decoder->slice = records[14].base;
+    decoder->poc_buf_id_map = records[15].base;
+    decoder->tables = records[16].base;
+    decoder->slice_group_map = records[17].base;
+    decoder->settings = *(const DecoderSettings *)params;
+    decoder->chroma_stride = 0;
+    decoder->luma_stride = 0;
+    decoder->dpb->decoder = decoder;
+    decoder->sei->pic_struct_received = 0;
+    fn_8091d1d8(decoder);
+    decoder->width_in_mbs = params->width >> 4;
+    fn_8091d040(decoder);
+    decoder->buffers = NULL;
+    decoder->pic_width = params->width;
+    decoder->pic_height = params->height;
+    h264bp_init_tables((const void **)decoder->tables, (int)records, decoder);
+    *decoder->display_counts = var_809dab00;
+    decoder->bits->decoder = decoder;
+    decoder->slice->decoder = decoder;
+    decoder->dpb->decoder = decoder;
+    if (!params->header_length) {
+        decoder->max_width = params->width;
+        decoder->max_height = params->height;
+    } else {
+        header.data = params->header;
+        header.length = params->header_length;
+        decoder->nal = (NalBuffer *)&header;
+        decoder->max_width = 65535;
+        decoder->max_height = 65535;
+        h264bp_decode_nal(decoder);
+        decoder->max_height = decoder->pic_height;
+        decoder->max_width = decoder->pic_width;
+    }
+    if (h264bp_init_state(decoder))
+        h264bp_abort_decode(47, decoder->error_env);
+    return 0;
+}
 #endif

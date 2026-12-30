@@ -44,73 +44,98 @@ int h264bp_free(CodecHandle *handle, void *records)
     return h264bp_bufapi_fxns.num_alloc() + 53;
 }
 
+typedef struct {
+    DecoderSettings settings;
+    DisplayState display;
+    int output_format;
+} DisplaySettings;
+
 int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
 {
     H264Decoder *decoder;
     BufferPool *pool;
+    DisplaySettings *display;
     BufferStatus status;
+    FrameState *frame;
     unsigned char buf_id, pic_struct;
 
     out->frames_left = 0;
     if (NULL == handle || NULL == (decoder = handle->decoder) || NULL == (pool = decoder->buffers))
         return STATUS_NO_FRAME;
+    display = (DisplaySettings *)&decoder->settings;
     if (decoder->display.display_from_pool == 1 || decoder->display.frame_ready) {
-        FrameState *frame;
-
-        if (decoder->display.display_from_pool == 1) {
-            pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
-            out->frames_left = pool->state->params->out->queued;
-            pool->fxns->control(pool, BUFFER_GET_DISPLAY, &status);
-            if (status.extended_error)
-                return STATUS_NO_FRAME;
-            frame = pool->state->params->out->buffer;
-            buf_id = pool->state->params->out->buf_id;
-            out->unknown_10 = 0;
-            out->format = FORMAT_PLANAR;
-            out->unknown_14 = 1;
-            out->planes[0] = frame->luma + frame->luma_offset;
-            out->planes[1] = frame->cb + frame->chroma_offset;
-            out->planes[2] = frame->cr + frame->chroma_offset;
-            out->chroma_stride = frame->chroma_stride;
-            out->luma_stride = frame->luma_stride;
-            out->external = 0;
-        } else {
-            pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
-            out->frames_left = pool->state->params->out->queued + 1;
-            frame = decoder->display.ready_frame;
-            buf_id = decoder->display.ready_buf_id;
-            decoder->display.frame_ready = 0;
-            decoder->display.display_from_pool = 0;
-            if (decoder->output_format == FORMAT_COPY || decoder->output_format == FORMAT_COPY_INTERLEAVED) {
-                out->format = decoder->output_format == FORMAT_COPY ? FORMAT_PLANAR : FORMAT_COPY_INTERLEAVED;
-                out->planes[0] = decoder->settings.output.luma;
-                out->planes[1] = decoder->settings.output.cb;
-                out->planes[2] = decoder->settings.output.cr;
-                out->chroma_stride = frame->width >> 1;
-                out->luma_stride = frame->width;
-            }
-            decoder->display.ready_frame = NULL;
-            out->external = 1;
+        if (!display->display.frame_ready) {
+            display->display.ready_frame = NULL;
+            return STATUS_NO_FRAME;
         }
-        out->unknown_8 = 0;
-        out->height = frame->height;
-        out->width = frame->width;
+        pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
+        out->frames_left = pool->state->params->out->queued + 1;
+        frame = display->display.ready_frame;
+        buf_id = display->display.ready_buf_id;
+        display->display.display_from_pool = 0;
+        display->display.frame_ready = 0;
+        if (display->output_format == FORMAT_COPY) {
+            out->format = FORMAT_PLANAR;
+            out->planes[0] = display->settings.output.luma;
+            out->planes[1] = display->settings.output.cb;
+            out->planes[2] = display->settings.output.cr;
+            out->chroma_stride = frame->width >> 1;
+            out->luma_stride = frame->width;
+            out->height = frame->height;
+            out->width = frame->width;
+        }
+        if (display->output_format == FORMAT_COPY_INTERLEAVED) {
+            out->format = FORMAT_COPY_INTERLEAVED;
+            out->planes[0] = display->settings.output.luma;
+            out->planes[1] = display->settings.output.cb;
+            out->planes[2] = display->settings.output.cr;
+            out->chroma_stride = frame->width >> 1;
+            out->luma_stride = (short)frame->width;
+            out->height = frame->height;
+            out->width = frame->width;
+            out->chroma_stride = frame->width >> 1;
+            out->luma_stride = frame->width;
+            out->height = frame->height;
+            out->width = frame->width;
+        }
+        out->external = 1;
         out->unknown_0 = 0;
         out->display_order = frame->display_order;
-        pic_struct = frame->pic_struct;
-        if (pic_struct == 0 || pic_struct >= 7) {
-            out->bottom_field = -1;
-            out->field = -1;
-        } else {
-            out->field = pic_struct >= 5;
-            out->bottom_field = pic_struct & 1;
-        }
-        pool->state->params->in->buf_id = buf_id;
-        pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-        return 0;
+        display->display.ready_frame = NULL;
+    } else {
+        pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
+        out->frames_left = pool->state->params->out->queued;
+        pool->fxns->control(pool, BUFFER_GET_DISPLAY, &status);
+        if (status.extended_error)
+            return STATUS_NO_FRAME;
+        frame = pool->state->params->out->buffer;
+        buf_id = pool->state->params->out->buf_id;
+        out->unknown_10 = 0;
+        out->format = FORMAT_PLANAR;
+        out->unknown_14 = 1;
+        out->unknown_8 = 0;
+        out->unknown_0 = 0;
+        out->display_order = frame->display_order;
+        out->planes[0] = frame->luma + frame->luma_offset;
+        out->planes[1] = frame->cb + frame->chroma_offset;
+        out->planes[2] = frame->cr + frame->chroma_offset;
+        out->chroma_stride = frame->chroma_stride;
+        out->luma_stride = frame->luma_stride;
+        out->height = frame->height;
+        out->width = frame->width;
+        out->external = 0;
     }
-    decoder->display.ready_frame = NULL;
-    return STATUS_NO_FRAME;
+    pic_struct = frame->pic_struct;
+    if (pic_struct == 0 || pic_struct >= 7) {
+        out->bottom_field = -1;
+        out->field = -1;
+    } else {
+        out->field = pic_struct >= 5;
+        out->bottom_field = pic_struct & 1;
+    }
+    pool->state->params->in->buf_id = buf_id;
+    pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+    return 0;
 }
 
 int h264bp_process(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
@@ -154,8 +179,8 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
         if (!mid_frame)
             h264bp_decode_nal(decoder);
         else
-            fn_80927014((H264Decoder *)decoder->slice, out);
-        if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5)) {
+            fn_80927014(decoder, out);
+        if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 5u | decoder->nal_unit_type == 1)) {
             int types = decoder->frame->coding_types;
 
             if (types & 4)
@@ -164,10 +189,8 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
                 out->frame_type = 1;
             else if (!(types & 1))
                 out->frame_type = -1;
-            else if (decoder->nal_unit_type == 5)
-                out->frame_type = 3;
             else
-                out->frame_type = 0;
+                out->frame_type = decoder->nal_unit_type == 5 ? 3 : 0;
         } else {
             out->frame_type = -1;
         }
