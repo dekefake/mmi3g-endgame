@@ -38,6 +38,7 @@ struct MainPictureParameterSet;
 struct MainSliceHeader;
 struct MainSetup;
 struct MainDisplayState;
+struct MbNeighbour;
 
 struct H264Decoder {
     unsigned char *unknown_0;
@@ -47,7 +48,7 @@ struct H264Decoder {
     struct MainSliceHeader *slice;
     struct MainPictureParameterSet *pps_table;
     SequenceParameterSet *sps;
-    unsigned char unknown_1c[4];
+    struct MbNeighbour *cur_mb;
     int *saved_above_luma_counts;
     int *luma_counts;
     int *above_luma_counts;
@@ -64,11 +65,13 @@ struct H264Decoder {
     unsigned short chroma_rows;
     unsigned short width_in_mbs;
     unsigned short height_in_mbs;
-    unsigned char unknown_54[8];
+    int sub_mb_offset;
+    unsigned char unknown_58[4];
     unsigned short pic_width;
     unsigned short pic_height;
     unsigned char reference_marking_done;
-    unsigned char unknown_61[2];
+    unsigned char mb_ngbr_availability;
+    unsigned char unknown_62;
     unsigned char qp;
     unsigned char qp_div_6;
     unsigned char chroma_qp_div_6;
@@ -231,12 +234,18 @@ struct H264Decoder {
     unsigned char picture_started;
     unsigned char unknown_539;
     MainSequenceFormat format;
-    unsigned char unknown_544[4];
+    unsigned char cur_mb_fld_dec_flag;
+    unsigned char unknown_545[3];
     unsigned char *unknown_548;
     unsigned char unknown_54c[8];
     unsigned char *unknown_554;
     unsigned char *unknown_558;
-    unsigned char unknown_55c[20];
+    unsigned char unknown_55c[9];
+    unsigned char topleft_mbtype;
+    unsigned char unknown_566[2];
+    short prev_slice_mbx;
+    short prev_slice_mby;
+    unsigned char unknown_56c[4];
     PictureState *picture;
     int *unknown_574;
     unsigned char unknown_578[2];
