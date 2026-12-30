@@ -91,6 +91,8 @@ struct timespec {
 
 int clock_gettime(int clock, struct timespec *ts);
 
+static long resume_ms;
+
 static long mono_ms(void)
 {
     struct timespec ts;
@@ -138,7 +140,9 @@ static void position(struct wms *h)
         h->priv->dur = 0;
     pthread_mutex_unlock(&h->priv->mutex);
     if (r == 0) {
-        if (playing && !strstr(h->priv->path, "/aad/"))
+        long t = mono_ms();
+        int resuming = resume_ms && t != -1 && t - resume_ms < 2000;
+        if (playing && !resuming && !strstr(h->priv->path, "/aad/"))
             a2dp_phone_moved(old, tp[0], had);
         if (had > 0 && tp[0] >= 0 && (tp[0] + 1000 < old || (tp[0] == 0 && old > 0)))
             a2dp_position_jump();
@@ -149,9 +153,11 @@ static void position(struct wms *h)
 
 void wms_media_set(struct wms *h, int media)
 {
-    if (media == 1 && h->priv->media != 1)
-        h->priv->base = h->priv->pos - mono_ms();
-    else if (media != 1 && h->priv->media == 1)
+    if (media == 1 && h->priv->media != 1) {
+        long t = mono_ms();
+        h->priv->base = h->priv->pos - t;
+        resume_ms = t;
+    } else if (media != 1 && h->priv->media == 1)
         h->priv->pos = h->priv->base + mono_ms();
     h->priv->media = media;
 }
@@ -296,7 +302,7 @@ void *wms_poller(struct wms *h)
                     h->priv->flags = 0x100;
             } else if ((media == 2 || media == 3) && !h->priv->pause_due && h->priv->flags != 64) {
                 h->priv->pause_due = mono_ms();
-                h->priv->pause_due = h->priv->pause_due == -1 ? 1 : h->priv->pause_due + 1500;
+                h->priv->pause_due = h->priv->pause_due == -1 ? 1 : h->priv->pause_due + 250;
             }
             pthread_mutex_unlock(&h->priv->mutex);
             if (media == 1) {

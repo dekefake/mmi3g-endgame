@@ -9402,6 +9402,7 @@ FUN_0820a2ac
 FUN_0820a38c
 unusedEmpty2
 FUN_0820a3f4
+avrcp_a2dpPacket
 d_083c15b8
 FUN_0820b744
 FUN_0820b764

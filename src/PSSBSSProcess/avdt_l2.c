@@ -70,8 +70,12 @@ struct avdt_lnk *avdt_lnkFind(struct avdt_conn *c, unsigned short cid)
                 l = &((struct avdt_sep *)n)->lnk;
                 break;
             }
-        if (n == &c->q)
-            l = 0;
+        if (n == &c->q) {
+            if (cid != 0 && c->sep != 0 && c->sep->lnk.cid == cid)
+                l = &c->sep->lnk;
+            else
+                l = 0;
+        }
     }
     return l;
 }
