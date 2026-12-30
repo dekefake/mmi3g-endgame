@@ -1086,6 +1086,7 @@
 8099c1d8 108 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_read_bits 4.32 -o2 -ml3 -mt -mi10
 8099c2e0 90 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_read_bit 4.32 -o2 -ml3 -mt -mi10
 8099c370 60 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_skip_bits 4.32 -o2 -ml3 -mt -mi10
+8099c3e0 4c0 src/NvDspCodecs/h264/ref_list_reordering.c .text 4.32 -o2 -ml3 -mt -mi10
 8099c8a0 380 src/NvDspCodecs/h264/ref_pic_marking.c .text=_h264bp_dec_ref_pic_marking 4.32 -o2 -ml3 -mt -mi10
 8099cc20 6d0 src/NvDspCodecs/h264/p_slice_data.c .text=_h264bp_p_slice_data 4.32 -o2 -ml3 -mt -mi10
 8099d300 444 src/NvDspCodecs/h264/i_slice_data.c .text=_h264bp_i_slice_data 4.32 -o2 -ml3 -mt -mi10
