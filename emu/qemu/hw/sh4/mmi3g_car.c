@@ -6,6 +6,7 @@
 #include "mmi3g_most.h"
 
 #define RPC_CAR_MENU_OPERATION 0x40
+#define RPC_STEERING_WHEEL 0x15
 #define RPC_VEHICLE_MODEL_LINE 0x18
 #define DATASET_TEL_SETTINGS 3
 #define DATASET_CAR_MENU 7
@@ -193,6 +194,7 @@ static const struct {
 };
 
 static uint8_t car_model_line = 6;
+static bool car_rhd;
 
 bool mmi3g_car_set_model(const char *name)
 {
@@ -205,10 +207,19 @@ bool mmi3g_car_set_model(const char *name)
     return false;
 }
 
+void mmi3g_car_set_rhd(bool rhd)
+{
+    car_rhd = rhd;
+}
+
 unsigned mmi3g_car_coding(unsigned id, uint8_t *p)
 {
     unsigned n = 0;
 
+    if (id == RPC_STEERING_WHEEL) {
+        p[0] = car_rhd;
+        return 1;
+    }
     if (id == RPC_VEHICLE_MODEL_LINE) {
         p[0] = car_model_line;
         return 1;

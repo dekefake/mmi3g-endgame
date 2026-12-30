@@ -76,11 +76,11 @@ fi
 display=(-display none)
 if [ -n "${PANEL:-}" ]; then
   panel=$(nix build --no-link --print-out-paths .#emu-panel)/bin/emu-panel
-  car=b8
+  car=b8 rhd=
   for a in "${@:2}"; do
-    case $a in *mmi3g-fpga.car=*) car=${a##*mmi3g-fpga.car=} ;; esac
+    case $a in *mmi3g-fpga.car=*) car=${a##*mmi3g-fpga.car=} ;; *mmi3g-fpga.rhd=on) rhd=--rhd ;; esac
   done
-  opts=(-q "$emu/ioc.sock" --pid $$ --car "$car")
+  opts=(-q "$emu/ioc.sock" --pid $$ --car "$car" $rhd)
   case $PANEL in 1) ;; *) opts+=(--layout "$PANEL") ;; esac
   [ "$FW_MACHINE" != mmi3g-basic ] || opts+=(--no-joystick)
   rm -f "$emu/ioc.sock"
