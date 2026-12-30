@@ -1,9 +1,68 @@
+/*
+ * AAC perceptual noise substitution
+ *
+ * Copyright (C) 2018 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ixheaacd_pns_js_thumb.c of libxaac (https://github.com/ittiam-systems/libxaac), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
+#line 1
+
 #include "aac_basic_ops.h"
 #include "aac_channel.h"
 
 #define NOISE_OFFSET 90
 #define NOISE_FIRST_BITS 9
 #define NOISE_FIRST_OFFSET 256
+
+int aac_sqrt(unsigned value, int bits);
+
+void aac_noise_generate(int gain, int shift, int *spectrum, int start, int stop, short *seed)
+{
+    int i;
+    int value;
+    int energy = 0;
+    int even;
+    short norm;
+    short random;
+
+    if (start < stop) {
+        random = *seed;
+        for (i = start; i < stop; i++) {
+            random = random * 1321 + 14975;
+            value = _sshl(random, 13);
+            spectrum[i] = value;
+            energy = _sadd(energy, mul32_q31(value, value));
+        }
+        *seed = random;
+    }
+    norm = _norm(energy);
+    even = norm & ~1;
+    if (norm) {
+        energy = _sshvl(energy, even);
+        shift -= even >> 1;
+    }
+    energy = aac_sqrt(energy, 32);
+    gain = div32_pos_norm(gain, energy);
+    for (i = start; i < stop; i++) {
+        spectrum[i] = _sshvr(mul32_q31(spectrum[i], gain), shift);
+    }
+}
 
 void aac_noise_set_correlated(AacChannel *channel, short group, short band)
 {

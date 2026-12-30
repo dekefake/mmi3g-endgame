@@ -55,7 +55,7 @@ void h264bp_end_of_picture(H264Decoder *decoder)
     }
     pool->state->params->in->buf_id = buf_id;
     pool->state->params->in->references = references;
-    display_counts = decoder->sei->u.display_counts;
+    display_counts = *decoder->display_counts;
     decoder->sei->pic_struct_received = 0;
     displays = 1;
     if (decoder->sei->pic_struct_received == 1)

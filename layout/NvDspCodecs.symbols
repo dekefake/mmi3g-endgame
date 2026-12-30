@@ -1618,7 +1618,7 @@
 80924180 h264bp_load_motion
 809241a8 h264bp_match_motion
 8092434c h264bp_conceal_motion
-80924700 fn_80924700
+80924700 h264bp_decode_gaps_in_frame_num
 80924a60 h264bp_register_sections
 80924b4c h264bp_split_nal_units
 80924b98 h264bp_free
@@ -1827,6 +1827,7 @@
 80943cc0 aac_read_short_scale_factors
 80943ea8 aac_clear_side_info
 80943f80 aac_short_filterbank
+80944520 aac_noise_generate
 80944860 aac_noise_set_correlated
 809448b8 aac_noise_read
 809449c0 aac_noise_is_used
@@ -1859,6 +1860,7 @@
 809465a8 aac_sfb_count
 809465b4 aac_sfb_offsets
 809465e8 aac_tns_max_bands
+80946620 aac_sqrt
 809468c0 aac_pulse_read
 809469e4 aac_pulse_apply
 80946b20 aac_get_bits
