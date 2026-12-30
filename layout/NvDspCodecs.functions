@@ -873,9 +873,7 @@
 8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_h264bp_init_tables 4.32 -o2 -ml3 -mt -mi10
 8091d970 10 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d970 4.32 -o2 -ml3 -mt -mi10
 8091def0 98 src/NvDspCodecs/h264/frame_type.c .text 4.32 -o2 -ml3 -mt -mi10
-8091dfa0 ac src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_prepare_output 4.32 -o2 -ml3 -mt -mi10
-8091e04c a0 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_count_ready 4.32 -o2 -ml3 -mt -mi10
-8091e0ec 134 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_fetch_ready_frame 4.32 -o2 -ml3 -mt -mi10
+8091dfa0 27c src/NvDspCodecs/h264/ready_frame.c .text 4.32 -o2 -ml3 -mt -mi10
 8091e220 1cc src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_renumber_pending 4.32 -o2 -ml3 -mt -mi10
 8091e3ec 78 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_frames_for_level 4.32 -o2 -ml3 -mt -mi10
 8091e464 a8 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_sps_changed 4.32 -o2 -ml3 -mt -mi10
