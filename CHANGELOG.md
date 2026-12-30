@@ -3,7 +3,14 @@
 ## 2005
 
 - Android Auto detects left- or right-hand drive automatically
-- Android Auto gets the model name of every Audi with MMI 3G
+- Android Auto gets the model name of every Audi with MMI 3G (2004: only A4, A5 and Q5)
+- Android Auto starts faster
+- More accurate Android Auto roundabout, ferry and destination arrows in the cluster
+- Android Auto track info no longer goes missing
+- Track progress bar in the cluster now shows, for Bluetooth audio too (3G High)
+- Russian and Greek text in Latin letters in the cluster, with a switch in SETUP MMI
+- Bluetooth audio comes back after a Bluetooth restart, and two hangs fixed
+- Fault code 03276 no longer left behind by an update
 
 ## 2004
 
