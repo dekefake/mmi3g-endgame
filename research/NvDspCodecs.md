@@ -158,6 +158,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
   address order. A caller-saved register that stays live across a call means that the callee is in the same file. An `int` flag can become 0 and -1, an
   `unsigned char` stays 0 and 1.
+- A loop whose pointer and counter registers are swapped wants its own counter, declared first. Interface functions use one local cast to the extended type, not a
+  cast at each use. A field read through a second form of the expression is loaded again. `x * 512 + x * 256U` keeps two shifts, all signed becomes one multiply.
+  `if (x == 1) a = 1; else a = 0;` gives two conditional stores, `?:` a compare.
 - One address may have several names in `layout/NvDspCodecs.symbols` (`address name alias...`): the linker's section start symbols share the address of a function.
 
 ### Parked
@@ -232,8 +235,11 @@ Words that differ of the function's length, best draft:
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 50 of 75 (the image keeps `decoder` in both `a10` and `b10`), 100 of 136, 86 of 144 |
-| `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
-| `aac_skip_bits`, `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move`, `aac_read_audio_specific_config`, `aac_control`, `aac_process`, `aac_alg_moved`, `aac_alg_alloc` | 28 of 39, 55 of 121 (the image walks pointers), 175 of 232, 63 of 114, 181 of 236, 178 of 189, 88 of 142, 98 of 139, 66 of 99 the same |
+| `aac_alg_free`, `aac_work_buffers` (0x80984e00) | 6 of 48 words (a store and a load swapped), 3 of 8 words (order in one packet; 200 forms and 11 option sets tried) |
+| `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
+| `aac_control`, `aac_process` | 199 words for 197 (load and store order of RESET, the shared `return 0`), 143 for 140 (the image computes `&config` again for the decode call) |
+| `aac_read_audio_specific_config`, `aac_alg_alloc`, `aac_skip_bits` | 100 of 236 words (state, tables, error want `a10`, `a12`, `a13`; the image reloads `object_type`), 59 of 104, 27 of 39 (336 forms) |
+| `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move` | 55 of 121 (the image walks pointers), 175 of 232, 63 of 114 the same |
 | `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
 | `aac_apply_mid_side`, `aac_noise_read`, `aac_noise_reset_correlated`, `aac_shift` | 87 of 92 (`a5` and `a7` swapped), 60 of 66 (1012 and 90 swap `a3` and `a5`), 20 of 22 (the image loads the pointer twice before the first store; 504 forms), 91 of 104 (about 3,000 forms) |
 | `aac_read_short_spectrum`, `aac_long_filterbank`, `aac_short_filterbank` | 227 of 230 and 248 of 266 without registers, 214 of 360 (320 bytes of stack in the image, 280 in ours) |
