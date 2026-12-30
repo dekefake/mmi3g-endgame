@@ -1556,6 +1556,11 @@
 80903120 fn_80903120
 80903134 fn_80903134
 809036c0 h264mp_fill_default_list_b
+8090430c h264mp_frm_to_fld
+809044ac h264mp_mbaff_to_fld
+80904510 h264mp_fld_to_frm
+80904710 h264mp_convert_frm_mbaff_list
+80904af4 h264mp_cal_col_pic
 80904ce0 h264mp_init_default_list
 80905100 h264mp_fill_default_list
 809083dc fn_809083dc

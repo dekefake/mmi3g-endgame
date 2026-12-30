@@ -37,7 +37,7 @@ int h264mp_dec_ref_pic_marking(H264Decoder *decoder);
 void h264mp_pred_weight_table(MainSliceHeader *slice, Bitstream *bits);
 void h264mp_cabac_init_contexts(int slice_type, H264Decoder *decoder);
 void h264mp_fill_default_list(H264Decoder *decoder);
-void fn_80904710(H264Decoder *decoder);
+void h264mp_convert_frm_mbaff_list(H264Decoder *decoder);
 void fn_808f9cd8(H264Decoder *decoder);
 void fn_808f3700();
 int fn_8097af80();
@@ -149,7 +149,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
         decoder->unknown_368 = decoder->unknown_364;
     }
     if (mbaff && field == 0)
-        fn_80904710(decoder);
+        h264mp_convert_frm_mbaff_list(decoder);
     if (slice->nal_ref_idc) {
         if (decoder->marking->valid == 0)
             decoder->marking_bits = h264mp_dec_ref_pic_marking(decoder);

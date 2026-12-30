@@ -37,7 +37,7 @@ int h264mp_dec_ref_pic_marking(H264Decoder *decoder);
 void h264mp_pred_weight_table(MainSliceHeader *slice, Bitstream *bits);
 void h264mp_cabac_init_contexts(int slice_type, H264Decoder *decoder);
 void fn_809036c0(H264Decoder *decoder);
-void fn_80904710(H264Decoder *decoder);
+void h264mp_convert_frm_mbaff_list(H264Decoder *decoder);
 void fn_80904af4(H264Decoder *decoder);
 void fn_808f98b0(H264Decoder *decoder);
 void fn_808f9cd8(H264Decoder *decoder);
@@ -172,7 +172,7 @@ int h264mp_slice_b(H264Decoder *decoder, int first_mb)
         }
     }
     if (decoder->slice->mbaff_frame_flag && decoder->slice->field_pic_flag == 0)
-        fn_80904710(decoder);
+        h264mp_convert_frm_mbaff_list(decoder);
     if (pps->weighted_bipred_idc == 1) {
         h264mp_pred_weight_table(slice, bits);
         fn_808f9cd8(decoder);
