@@ -67,7 +67,7 @@ int setjmp(int *env);
 void *memcpy(void *target, const void *source, unsigned size);
 int fn_808f64e8(unsigned *data, int start, int length, DecodeResult *result);
 int h264bp_nal_unit_length(unsigned *data, int start, int length, DecodeResult *result);
-int fn_80927014(SliceHeader *slice, DecodeResult *result);
+void fn_80927014(H264Decoder *decoder, DecodeResult *result);
 int h264bp_decode_nal(H264Decoder *decoder);
 void H264(reset_output)(H264Decoder *decoder);
 void H264(prepare_output)(H264Decoder *decoder);

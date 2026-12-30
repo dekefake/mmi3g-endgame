@@ -94,6 +94,12 @@ typedef struct {
 } Setup7;
 
 typedef struct {
+    int unknown_0;
+    unsigned (*extract)(unsigned *target, int *written, const unsigned char *data, unsigned size, int zeros, int unknown,
+                        unsigned char position, unsigned word, const unsigned char **next);
+} NalSetup;
+
+typedef struct {
     int unknown_0[2];
     unsigned short stride;
     unsigned char *planes[3];
@@ -133,7 +139,15 @@ typedef struct {
 typedef struct {
     unsigned *data;
     unsigned length;
+    int unknown_8[2];
+    int last;
 } NalBuffer;
+
+typedef struct {
+    unsigned length;
+    unsigned zeros;
+    int *running;
+} PartialNal;
 
 typedef struct {
     unsigned short width_in_mbs;
@@ -235,7 +249,7 @@ struct H264Decoder {
     signed char previous_mb_skipped;
     unsigned char unknown_71[3];
     unsigned short *slice_map;
-    unsigned char unknown_78[4];
+    unsigned char *unknown_78;
     short coefficient_count;
     unsigned char unknown_7e[2];
     unsigned char *coefficient_bytes;
@@ -246,7 +260,7 @@ struct H264Decoder {
     short *coefficients;
     int unknown_98;
     int unknown_9c;
-    unsigned char unknown_a0[24];
+    const void *cavlc_tables[6];
     const struct CodecTables *tables;
     int chroma_counts[2];
     int saved_left_luma_counts[2];
@@ -271,7 +285,8 @@ struct H264Decoder {
     int poc_offset;
     int max_poc;
     struct DeblockInfo *deblock_infos;
-    unsigned char unknown_210[8];
+    unsigned char unknown_210[4];
+    void *unknown_214;
     void *unknown_218;
     int *frame_luma_counts;
     struct BufferPool *buffers;
@@ -282,14 +297,17 @@ struct H264Decoder {
     unsigned char buf_id;
     unsigned char unknown_278[2];
     unsigned char num_buffers;
-    unsigned char unknown_27b[5];
+    unsigned char unknown_27b;
+    void *unknown_27c;
     struct PictureBuffer **ref_lists[2];
     int *reference_ids;
     unsigned char unknown_28c[16];
     struct DpbManager *dpb;
     struct RefPicMarking *marking;
     struct MacroblockInfo *mb_infos;
-    unsigned char unknown_2a8[12];
+    unsigned char *unknown_2a8;
+    unsigned char *unknown_2ac;
+    unsigned char *unknown_2b0;
     unsigned char *batch_planes[3][2];
     unsigned char batch_toggle;
     unsigned char unknown_2cd;
@@ -310,7 +328,7 @@ struct H264Decoder {
     void *row_motion[2];
     void *row_ref[2];
     struct DeblockInfo *row_deblock_infos;
-    unsigned char unknown_34c[4];
+    void *unknown_34c;
     void *row_mb[2];
     void *row_nonzero[2];
     SeiState *sei;
@@ -338,19 +356,22 @@ struct H264Decoder {
     SequenceFormat format;
     unsigned char **pcm_samples;
     unsigned char pcm_index;
-    unsigned char unknown_439[7];
+    unsigned char unknown_439[3];
+    unsigned char *unknown_43c;
     unsigned char *decoded_mbs;
     unsigned short mb_count;
     unsigned char unknown_446[2];
     struct BlockMotion *above_motion;
-    unsigned char unknown_44c[4];
+    int unknown_44c;
     PictureState *picture;
     unsigned char one_reference;
-    unsigned char unknown_455[3];
+    unsigned char batch_columns;
+    unsigned char unknown_456[2];
     struct BlockMotion *last_motion_row;
     struct BlockMotion *last_above_motion;
     unsigned short motion_mb_y;
-    unsigned char unknown_462[6];
+    unsigned char unknown_462[2];
+    void *unknown_464;
     MacroblockType *row_mb_types;
     unsigned char unknown_46c[8];
     unsigned char left_mb_type;
@@ -359,7 +380,10 @@ struct H264Decoder {
     short first_mb_y;
     unsigned short batch_luma_stride;
     unsigned short batch_chroma_stride;
-    unsigned char unknown_47e[14];
+    unsigned char unknown_47e[6];
+    void (*unknown_484)(void);
+    void (*copy_block)(const unsigned char *source, unsigned char *target, int width, int height, int source_stride,
+                       int target_stride);
     int (*next_mb)(H264Decoder *decoder, unsigned short mb_addr, struct MacroblockInfo *mb, int first);
     const unsigned char *slice_group_map;
     NalBuffer *nal;
@@ -374,20 +398,21 @@ struct H264Decoder {
     MemoryParams memory;
     Setup5 setup5;
     Setup7 setup7;
-    Setup7 setup9;
+    NalSetup nal_setup;
     OutputPlanes output;
     unsigned char unknown_53c[10];
     unsigned char mid_frame;
     unsigned char unknown_547[21];
     int frame_type;
-    unsigned char unknown_560[8];
+    unsigned char unknown_560[4];
+    int unknown_564;
     struct ConcealBuffers *conceal;
     DisplayState display;
     int output_format;
     int frame_rate;
-    unsigned char unknown_5cc[8];
-    int *stop_flag;
-    unsigned char unknown_5d8[4];
+    PartialNal partial_nal;
+    unsigned char find_start;
+    unsigned char unknown_5d9[3];
     unsigned char num_ref_idx_active;
     unsigned char unknown_5dd[3];
     struct BlockMotion *motion;

@@ -84,7 +84,12 @@ typedef struct PictureBuffer {
     unsigned char unknown_c[20];
     unsigned char is_short_term;
 #ifdef H264_MAIN
-    unsigned char unknown_21[23];
+    unsigned char unknown_21;
+    unsigned char buf_id;
+    unsigned char unknown_23[5];
+    unsigned char *unknown_28;
+    struct MotionRecord *motion;
+    unsigned char unknown_30[8];
     int frame_num;
     unsigned char unknown_3c[12];
     unsigned char picture_type;
