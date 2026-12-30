@@ -35,7 +35,7 @@ typedef struct {
 
 void *memset(void *target, int value, unsigned size);
 void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift);
-void fn_808fe8c4(void *buffer, H264Decoder *decoder);
+void h264mp_init_conceal_buffers(void *buffer, H264Decoder *decoder);
 
 int h264mp_init_state(H264Decoder *decoder)
 {
@@ -61,14 +61,14 @@ int h264mp_init_state(H264Decoder *decoder)
     REQUEST(2, decoder->dpb->default_list[0][0], 64 * sizeof(PictureBuffer));
     REQUEST(3, decoder->dpb->default_list[1][0], 64 * sizeof(PictureBuffer));
     REQUEST(4, decoder->unknown_36c, *num_ref_frames * *num_ref_frames * 96);
-    REQUEST(5, decoder->unknown_5a0, 76);
+    REQUEST(5, decoder->conceal, 76);
     REQUEST(6, decoder->unknown_364, 12288);
     ALLOCATE(REQUEST_BUFFERS, 7);
     memset(decoder->slice_map, -1, ((decoder->pic_width >> 4) + 2) * ((decoder->pic_height >> 4) + 2));
 
     mbs = decoder->mbs_per_batch;
     REQUEST(0, decoder->unknown_35c, CONCEAL_BYTES);
-    REQUEST(1, decoder->unknown_144, 800);
+    REQUEST(1, decoder->ctx_table, 800);
     REQUEST(2, decoder->unknown_28c, 26);
     REQUEST(3, decoder->unknown_360, *num_ref_frames * *num_ref_frames * 4);
     REQUEST(4, decoder->unknown_548, mbs * 20u);
@@ -96,7 +96,7 @@ int h264mp_init_state(H264Decoder *decoder)
     half = columns >> 1;
     if (half * 3 * 8 * 80 + columns * 192u + decoder->luma_stride + decoder->chroma_stride * 3 + 992 > (unsigned)MAX_BATCH_BYTES)
         h264mp_error(1, decoder);
-    fn_808fe8c4(decoder->unknown_e0, decoder);
+    h264mp_init_conceal_buffers(decoder->unknown_e0, decoder);
 
     memory = ALIGNED(decoder->memory->batch, 16);
     decoder->top_y[0] = (unsigned *)memory;
@@ -179,16 +179,16 @@ int h264mp_init_state(H264Decoder *decoder)
 
     offset = 20 << field_shift;
     decoder->luma_counts += 8;
-    decoder->unknown_154 = decoder->unknown_144 + 80;
-    decoder->unknown_15c = decoder->unknown_144 + 108;
-    decoder->unknown_160 = decoder->unknown_144 + 120;
-    decoder->unknown_164 = decoder->unknown_144 + 128;
-    decoder->unknown_168 = decoder->unknown_144 + 136;
-    decoder->unknown_16c = decoder->unknown_144 + 138;
-    decoder->unknown_170 = decoder->unknown_144 + 140;
-    decoder->unknown_158 = decoder->unknown_144 + 94;
-    decoder->unknown_174 = decoder->unknown_144 + 146;
-    decoder->unknown_178 = decoder->unknown_144 + 154;
+    decoder->ctx_mvd_x = decoder->ctx_table + 40;
+    decoder->ctx_ref_idx = decoder->ctx_table + 54;
+    decoder->ctx_mb_qp_delta = decoder->ctx_table + 60;
+    decoder->ctx_intra_chroma = decoder->ctx_table + 64;
+    decoder->ctx_prev_intra4x4 = decoder->ctx_table + 68;
+    decoder->ctx_rem_intra4x4 = decoder->ctx_table + 69;
+    decoder->ctx_mb_field = decoder->ctx_table + 70;
+    decoder->ctx_mvd_y = decoder->ctx_table + 47;
+    decoder->ctx_cbp_luma = decoder->ctx_table + 73;
+    decoder->ctx_cbp_chroma = decoder->ctx_table + 77;
     memory = ALIGNED(decoder->unknown_84, 8);
     decoder->unknown_84 += 26;
     decoder->unknown_390 += 24;
@@ -201,16 +201,16 @@ int h264mp_init_state(H264Decoder *decoder)
     memory += (10 << field_shift) * 8;
     memory = ALIGNED(memory, 8);
     decoder->side_border.cr = (double *)memory;
-    decoder->unknown_17c[0] = decoder->unknown_144 + 170;
-    decoder->unknown_17c[1] = decoder->unknown_144 + 178;
-    decoder->unknown_17c[2] = decoder->unknown_144 + 186;
-    decoder->unknown_17c[3] = decoder->unknown_144 + 194;
-    decoder->unknown_17c[4] = decoder->unknown_144 + 202;
-    decoder->unknown_17c[10] = decoder->unknown_144 + 454;
-    decoder->unknown_17c[11] = decoder->unknown_144 + 474;
-    decoder->unknown_17c[12] = decoder->unknown_144 + 494;
-    decoder->unknown_17c[13] = decoder->unknown_144 + 514;
-    decoder->unknown_17c[14] = decoder->unknown_144 + 532;
+    decoder->ctx_residual[0] = decoder->ctx_table + 85;
+    decoder->ctx_residual[1] = decoder->ctx_table + 89;
+    decoder->ctx_residual[2] = decoder->ctx_table + 93;
+    decoder->ctx_residual[3] = decoder->ctx_table + 97;
+    decoder->ctx_residual[4] = decoder->ctx_table + 101;
+    decoder->ctx_residual[10] = decoder->ctx_table + 227;
+    decoder->ctx_residual[11] = decoder->ctx_table + 237;
+    decoder->ctx_residual[12] = decoder->ctx_table + 247;
+    decoder->ctx_residual[13] = decoder->ctx_table + 257;
+    decoder->ctx_residual[14] = decoder->ctx_table + 266;
     return result;
 }
 

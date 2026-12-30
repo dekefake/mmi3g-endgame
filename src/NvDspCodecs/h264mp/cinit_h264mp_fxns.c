@@ -9,7 +9,7 @@ extern void h264mp_num_alloc(void);
 extern void h264mp_process(void);
 extern void h264mp_control(void);
 extern void h264mp_split_nal_units(void);
-extern void L_808f5768(void);
+extern void h264mp_get_frame(void);
 extern void h264mp_default_params(void);
 extern void h264mp_version(void);
 extern void h264mp_register_sections(void);
@@ -48,7 +48,7 @@ const struct {
         .xdm_control = h264mp_control,
         .codec = {
             h264mp_split_nal_units,
-            L_808f5768,
+            h264mp_get_frame,
             h264mp_default_params,
             h264mp_version,
             h264mp_register_sections,
