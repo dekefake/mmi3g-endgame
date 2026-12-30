@@ -166,6 +166,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   counter one sign-extended copy that is reused; the callee's own code stays the same.
 - A struct of two `short` gives `*+p(2)`, `array[1]` an `add 2,p` first. `x += y` loads `y` first, `x = y + x` loads `x`. A `const` array with an initializer inside a
   function is copied from `.const` with two `lddw`/`stdw` pairs.
+- An `unsigned` field read into an `unsigned short` local gives `ldhu` with an address add for offsets above 62, an `unsigned short` field a hoisted index constant.
+  Locals set after an early `return` choose the load registers by their order. `(mb_y != 0) * margin` gives `mpysu`.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -284,6 +286,8 @@ Words that differ of the function's length, best draft:
 | 0x808ff470 (row copy with strides) | draft outside the tree, 17 of 63 words; 486 type combinations and 265 `#line` values tried |
 | `h264mp_cabac_init_contexts` | 76 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
+| `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | 98 and 29 of 146 words agree: zero and `state[3]` in `a5` and `a7`, load order of the direct block; the records on the A side in the image. 36 field orders and 250 declaration orders, 120 declaration orders tried. The image passes the copy struct by value, the callees read it through a pointer: an old-style definition or another prototype per file would explain it |
+| Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; 0x809063e4, 0x80906548, 0x809066f0 only adapted from Baseline |
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
 | `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
@@ -329,7 +333,9 @@ Compile libavc's first version (`8d3d303`) unmodified with Main's options before
 | 0x808ff470 | `ih264_inter_pred_luma_copy` | 89% |
 | 0x8097e9e0 | `get_cabac_context_mbaff` | 74% |
 | 0x808f98b0 | `get_implicit_weights` | 65% |
-| 0x809d2e00 | `decode_temporal_direct` | 64% |
+| 0x809d2e00 | `decode_temporal_direct` | 64% (frame layout, motion record offsets and the colocated lookup differ) |
+| 0x8097bc04 | `parse_bmb_cabac` | 34% |
+| 0x8099bc90 | `parse_islice_data_cavlc` | 34% |
 
 Interpolation, transform, intra prediction, the edge filters, the CAVLC reader and the CABAC residual loop agree 40% or less. libxaac's first version stays below 44% for what is
 left of AAC. `aac_fft` (0x80945c80) is a relative of TI's
