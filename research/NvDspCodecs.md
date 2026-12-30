@@ -318,8 +318,9 @@ Compile libavc's first version (`8d3d303`) unmodified with Main's options before
 | 0x809d2e00 | `decode_temporal_direct` | 64% |
 
 Interpolation, transform, intra prediction, the edge filters, the CAVLC reader and the CABAC residual loop agree 40% or less. libxaac's first version stays below 44% for what is
-left of AAC. `aac_fft` (0x80945c80) is TI's `DSP_fft16x32`: in DSPLIB 3.4 (`DSP_fft16x32_sa.sa`, BSD-3-Clause) the second loop agrees in 42 of 43 instructions, the first
-is unrolled once more for the C64x+.
+left of AAC. `aac_fft` (0x80945c80) is a relative of TI's
+`DSP_fft16x32`: the second loop agrees in 42 of 43 instructions with DSPLIB 3.4 (`DSP_fft16x32_sa.sa`, BSD-3-Clause), but the image's first loop does one butterfly per pass
+with `pack2` and `packh2`, TI's two. DSPLIB 1.04b of 2003 is no closer: its assembly has 1,088 bytes for 896, its C and linear assembly match with none of 600 option sets.
 
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
