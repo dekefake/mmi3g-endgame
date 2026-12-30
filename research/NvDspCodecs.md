@@ -153,6 +153,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   where the image's file does.
 - Exp-Golomb reads: the reader takes the `Bitstream *`, not the address of its position. Read into an `unsigned char` local, store `value + 4` in the field and
   check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
+- `restrict` on the decoder parameter and reading `chroma_qp[qp]` twice instead of through a local closed `qp.c`.
 - An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
   from merging the two.
 - Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
@@ -237,7 +238,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried) |
 | 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
 | `h264bp_skip_mb` | 70 of 113 (two zero registers in the motion reset, `chroma_counts[0]` loaded early) |
-| `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
+| `h264bp_update_slice_group_map` | right length since the limits are `if (units > size)`, 162 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
 | `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried, also libavc's tail, the map as `int (*)[3]` and other types of `deleted` |
 | `h264bp_read_pcm_mb` | 131 of 163: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 66 forms tried |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
@@ -248,7 +249,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried |
-| 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
+| 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
