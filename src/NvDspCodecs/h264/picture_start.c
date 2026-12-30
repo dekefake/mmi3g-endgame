@@ -29,6 +29,7 @@
 
 #define NAL_IDR_SLICE 5
 #define MIN_DIRECT_LEVEL 30
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void *memcpy(void *target, const void *source, unsigned size);
 void fn_8091d040(H264Decoder *decoder);
@@ -128,101 +129,137 @@ int h264bp_mark_reference(H264Decoder *decoder)
     return 0;
 }
 
-int h264bp_picture_order_count(int idr, int frame_num, PicOrder *previous, PicOrder *order, const SliceHeader *slice,
-                               PictureParameterSet *pps, int nal_ref_idc)
+int h264bp_picture_order_count(unsigned char is_idr, unsigned frame_num, PicOrder *previous, PicOrder *order, SliceHeader *slice,
+                               PictureParameterSet *pps, unsigned char nal_ref_idc)
 {
-    SequenceParameterSet *sps = pps->sps;
-    int top = 0;
-    int bottom = 0;
-    int previous_frame_num;
-    int frame_num_offset;
-    int abs_frame_num;
-    int cycle_delta;
-    int expected;
-    int count;
-    int last;
-    int i;
     short msb;
+    int top = 0, bottom = 0;
+    SequenceParameterSet *sps = pps->sps;
+    int prev_frame_num_offset;
+    int poc;
 
     switch (sps->pic_order_cnt_type) {
     case 0:
-        if (idr) {
+        if (is_idr) {
+            previous->pic_order_cnt_msb = 0;
             previous->pic_order_cnt_lsb = 0;
-            previous->pic_order_cnt_msb = 0;
-        } else if (previous->has_mmco5) {
-            if (previous->bottom_field == 1)
-                previous->pic_order_cnt_lsb = 0;
-            else
-                previous->pic_order_cnt_lsb = previous->top_field_order_cnt;
-            previous->pic_order_cnt_msb = 0;
         }
-        if (order->pic_order_cnt_lsb < previous->pic_order_cnt_lsb &&
-            previous->pic_order_cnt_lsb - order->pic_order_cnt_lsb >= sps->max_pic_order_cnt_lsb >> 1)
+        if (previous->has_mmco5) {
+            if (previous->bottom_field != 1) {
+                previous->pic_order_cnt_msb = 0;
+                previous->pic_order_cnt_lsb = previous->top_field_order_cnt;
+            } else {
+                previous->pic_order_cnt_msb = 0;
+                previous->pic_order_cnt_lsb = 0;
+            }
+        }
+        if ((order->pic_order_cnt_lsb < previous->pic_order_cnt_lsb) &&
+            ((previous->pic_order_cnt_lsb - order->pic_order_cnt_lsb) >= (sps->max_pic_order_cnt_lsb >> 1))) {
             msb = previous->pic_order_cnt_msb + sps->max_pic_order_cnt_lsb;
-        else if (order->pic_order_cnt_lsb > previous->pic_order_cnt_lsb &&
-                 order->pic_order_cnt_lsb - previous->pic_order_cnt_lsb >= sps->max_pic_order_cnt_lsb >> 1)
+        } else if ((order->pic_order_cnt_lsb > previous->pic_order_cnt_lsb) &&
+                   ((order->pic_order_cnt_lsb - previous->pic_order_cnt_lsb) >= (sps->max_pic_order_cnt_lsb >> 1))) {
             msb = previous->pic_order_cnt_msb - sps->max_pic_order_cnt_lsb;
-        else
+        } else {
             msb = previous->pic_order_cnt_msb;
-        order->pic_order_cnt_msb = msb;
+        }
         top = msb + order->pic_order_cnt_lsb;
         bottom = top + order->delta_pic_order_cnt_bottom;
+        order->pic_order_cnt_msb = msb;
         break;
-    case 1:
-        previous_frame_num = slice->frame_num;
-        if (!idr && slice->has_mmco5)
-            previous_frame_num = 0;
-        if (idr) {
-            order->delta_pic_order_cnt[0] = 0;
+    case 1: {
+        unsigned char i;
+        int prev_frame_num;
+        int frame_num_offset;
+        int abs_frame_num;
+        int cycle_count, frame_num_in_cycle;
+        int expected_delta;
+        int expected;
+
+        prev_frame_num = (int)slice->frame_num;
+        if (!is_idr) {
+            if (slice->has_mmco5) {
+                prev_frame_num = 0;
+                prev_frame_num_offset = 0;
+            } else {
+                prev_frame_num_offset = previous->frame_num_offset;
+            }
+        } else
+            prev_frame_num_offset = 0;
+        if (is_idr) {
             frame_num_offset = 0;
-        } else if (previous_frame_num > frame_num) {
-            frame_num_offset = previous->frame_num_offset + sps->max_frame_num_mask + 1;
-        } else {
-            frame_num_offset = previous->frame_num_offset;
+            order->delta_pic_order_cnt[0] = 0;
+        } else if (prev_frame_num > ((int)frame_num)) {
+            frame_num_offset = prev_frame_num_offset + sps->max_frame_num_mask + 1;
+        } else
+            frame_num_offset = prev_frame_num_offset;
+        if (0 != sps->num_ref_frames_in_pic_order_cnt_cycle)
+            abs_frame_num = frame_num_offset + frame_num;
+        else
+            abs_frame_num = 0;
+        if ((nal_ref_idc == 0) && (abs_frame_num > 0))
+            abs_frame_num = abs_frame_num - 1;
+        expected_delta = 0;
+        for (i = 0; i < sps->num_ref_frames_in_pic_order_cnt_cycle; i++) {
+            expected_delta += sps->offset_for_ref_frame[i];
         }
-        count = sps->num_ref_frames_in_pic_order_cnt_cycle;
-        abs_frame_num = count ? frame_num_offset + frame_num : 0;
-        if (nal_ref_idc == 0 && abs_frame_num > 0)
-            abs_frame_num--;
-        cycle_delta = 0;
-        for (i = 0; i < count; i++)
-            cycle_delta += sps->offset_for_ref_frame[i];
-        expected = 0;
         if (abs_frame_num > 0) {
-            last = (abs_frame_num - 1) % count;
-            expected = (abs_frame_num - 1) / count * cycle_delta;
-            for (i = 0; i <= last; i++)
-                expected += sps->offset_for_ref_frame[i];
+            cycle_count = (abs_frame_num - 1) / sps->num_ref_frames_in_pic_order_cnt_cycle;
+            frame_num_in_cycle = (abs_frame_num - 1) % sps->num_ref_frames_in_pic_order_cnt_cycle;
+            expected = cycle_count * expected_delta;
+            for (i = 0; i <= frame_num_in_cycle; i++) {
+                expected = expected + sps->offset_for_ref_frame[i];
+            }
+        } else
+            expected = 0;
+        if (nal_ref_idc == 0) {
+            expected = expected + sps->offset_for_non_ref_pic;
         }
-        if (nal_ref_idc == 0)
-            expected += sps->offset_for_non_ref_pic;
         top = expected + order->delta_pic_order_cnt[0];
         bottom = top + sps->offset_for_top_to_bottom_field + order->delta_pic_order_cnt[1];
         order->frame_num_offset = frame_num_offset;
+    }
         break;
-    case 2:
-        previous_frame_num = slice->frame_num;
-        if (!idr && slice->has_mmco5)
-            previous_frame_num = 0;
-        if (idr) {
+    case 2: {
+        int prev_frame_num;
+        int frame_num_offset;
+        int tmp_poc;
+
+        prev_frame_num = (int)slice->frame_num;
+        if (!is_idr) {
+            if (slice->has_mmco5) {
+                prev_frame_num = 0;
+                prev_frame_num_offset = 0;
+            } else
+                prev_frame_num_offset = previous->frame_num_offset;
+        } else
+            prev_frame_num_offset = 0;
+        if (is_idr) {
+            frame_num_offset = 0;
             order->delta_pic_order_cnt[0] = 0;
             order->delta_pic_order_cnt[1] = 0;
-            frame_num_offset = 0;
-        } else if (previous_frame_num > frame_num) {
-            frame_num_offset = previous->frame_num_offset + sps->max_frame_num_mask + 1;
-        } else {
-            frame_num_offset = previous->frame_num_offset;
-        }
-        top = idr ? 0 : 2 * (frame_num_offset + frame_num) - (nal_ref_idc == 0);
+        } else if (prev_frame_num > ((int)frame_num)) {
+            frame_num_offset = prev_frame_num_offset + sps->max_frame_num_mask + 1;
+        } else
+            frame_num_offset = prev_frame_num_offset;
+        if (is_idr)
+            tmp_poc = 0;
+        else if (nal_ref_idc == 0)
+            tmp_poc = ((frame_num_offset + frame_num) << 1) - 1;
+        else
+            tmp_poc = ((frame_num_offset + frame_num) << 1);
+        top = tmp_poc;
+        bottom = tmp_poc;
         previous->frame_num_offset = frame_num_offset;
-        bottom = top;
         order->frame_num_offset = frame_num_offset;
+    }
         break;
     default:
-        h264bp_error(21, slice->decoder);
+        h264bp_error(ERROR_POC_TYPE, slice->decoder);
+        break;
     }
+    poc = MIN(top, bottom);
     pps->top_field_order_cnt = top;
     pps->bottom_field_order_cnt = bottom;
-    pps->pic_order_cnt = top < bottom ? top : bottom;
-    return pps->pic_order_cnt;
+    pps->pic_order_cnt = poc;
+    return poc;
 }
