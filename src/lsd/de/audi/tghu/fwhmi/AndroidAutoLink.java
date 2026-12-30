@@ -15,7 +15,6 @@ import de.audi.tghu.navi.app.command.DSIResponseContainer;
 import de.audi.tghu.navi.app.guidance.ClusterService;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -44,7 +43,6 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
     static final int SOUND_KEY = 12;
     static final int HOME_KEY = 9;
     static final String OFF_FILE = "/HBpersistence/aa_off";
-    static final String CAR_FILE = "/HBpersistence/aa_car";
     private static AndroidAutoLink instance;
     private boolean skipShown;
     private static volatile boolean off = new File(OFF_FILE).exists();
@@ -518,58 +516,80 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         int n = SysConst.getSysConst(30);
         int n2 = SysConst.getSysConst(27);
         int n3 = SysConst.getSysConst(49);
-        if (n == 4) {
-            return n3 == 1 ? "SQ5" : "Q5";
-        }
-        if (n != 3) {
-            return null;
-        }
         String string = n3 == 1 ? "S" : (n3 == 2 ? "RS" : "A");
-        switch (n2) {
-            case 0: {
-                return string + "4";
+        switch (n) {
+            case 0:
+            case 5: {
+                return n3 == 1 ? "S8" : "A8";
             }
-            case 1: {
-                return string + "4 Avant";
+            case 1:
+            case 6: {
+                switch (n2) {
+                    case 1: {
+                        return string + "6 Avant";
+                    }
+                    case 4: {
+                        return string + "7 Sportback";
+                    }
+                    case 5: {
+                        return "A6 allroad";
+                    }
+                }
+                return string + "6";
             }
             case 2: {
-                return string + "5 Cabriolet";
+                return "Q7";
             }
             case 3: {
-                return string + "5 Coup\u00e9";
+                switch (n2) {
+                    case 0: {
+                        return string + "4";
+                    }
+                    case 1: {
+                        return string + "4 Avant";
+                    }
+                    case 2: {
+                        return string + "5 Cabriolet";
+                    }
+                    case 3: {
+                        return string + "5 Coup\u00e9";
+                    }
+                    case 4: {
+                        return string + "5 Sportback";
+                    }
+                    case 5: {
+                        return "A4 allroad";
+                    }
+                }
+                return null;
+            }
+            case 4: {
+                return n3 == 1 ? "SQ5" : "Q5";
+            }
+            case 7: {
+                switch (n2) {
+                    case 2: {
+                        return string + "3 Cabriolet";
+                    }
+                    case 4: {
+                        return string + "3 Sportback";
+                    }
+                }
+                return string + "3";
+            }
+            case 8: {
+                return (n3 == 1 ? "S1" : "A1") + (n2 == 4 ? " Sportback" : "");
+            }
+            case 9: {
+                return n3 == 1 ? "TTS" : (n3 == 2 ? "TT RS" : "TT");
             }
         }
         return null;
     }
 
-    private void saveCar() {
+    private void sendCar() {
         String string = AndroidAutoLink.carModel();
-        File file = new File(CAR_FILE);
-        try {
-            if (string == null) {
-                if (file.delete()) {
-                    this.log("car unknown");
-                }
-                return;
-            }
-            byte[] byArray = string.getBytes("UTF-8");
-            if (file.length() == (long)byArray.length) {
-                byte[] byArray2 = new byte[byArray.length];
-                FileInputStream fileInputStream = new FileInputStream(file);
-                int n = fileInputStream.read(byArray2);
-                fileInputStream.close();
-                if (n == byArray.length && new String(byArray2, "UTF-8").equals(string)) {
-                    return;
-                }
-            }
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            fileOutputStream.write(byArray);
-            fileOutputStream.close();
-            this.log("car " + string);
-        }
-        catch (Throwable throwable) {
-            this.log("car file: " + throwable);
-        }
+        this.send("CAR " + (SysConst.getSysConst(54) == 1 ? 1 : 0) + " " + (string == null ? "" : string));
     }
 
     public void run() {
@@ -610,7 +630,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
             this.log("android auto off, QUIT");
             this.send("QUIT");
         }
-        this.saveCar();
+        this.sendCar();
         this.amListen();
         this.sendState();
         try {
@@ -979,7 +999,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         }
         try {
             synchronized (socket) {
-                socket.getOutputStream().write((string + "\n").getBytes());
+                socket.getOutputStream().write((string + "\n").getBytes("UTF-8"));
             }
         }
         catch (Throwable throwable) {

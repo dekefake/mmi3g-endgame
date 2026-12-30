@@ -454,7 +454,7 @@ static void usage(void)
 
 int main(int argc, char **argv)
 {
-	struct aa_config cfg = { "MMI 3G", "Audi MMI 3G High", 0, 140, 0, 0,
+	struct aa_config cfg = { "MMI 3G", "Audi MMI 3G High", 2, 140, 0, 0,
 				   AA_FEAT_MEDIA_AUDIO | AA_FEAT_SPEECH_AUDIO | AA_FEAT_SYSTEM_AUDIO | AA_FEAT_MIC |
 					   AA_FEAT_MEDIA_STATUS | AA_FEAT_MEDIA_BROWSER | AA_FEAT_NAV_STATUS,
 				   800, 480, 1 };

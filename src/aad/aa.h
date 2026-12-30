@@ -175,20 +175,20 @@ struct aa_location {
 };
 
 enum { AA_CLUSTER_IMAGE = 1, AA_CLUSTER_ENUM = 2 };
+enum { AA_DRIVER_LEFT = 0, AA_DRIVER_RIGHT = 1 };
 
 struct aa_config {
 	const char *name;
 	const char *model;
-	int video_fps60;
+	int video_fps_code;
 	int dpi;
 	int margin_w;
 	int margin_h;
 	int features;
 	int touch_w;
 	int touch_h;
-	int left_hand_drive;
+	int right_hand_drive;
 	unsigned sensors;
-	int video_fps_code;
 	int version_minor;
 	int tls_chacha;
 	int hold_video;
