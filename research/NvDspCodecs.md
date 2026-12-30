@@ -302,6 +302,25 @@ The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag
 
 `h264bp_process` passes `decoder->slice` to 0x80927014, which uses it as a decoder: the image does so too, the reason is not known.
 
+Compile libavc's first version (`8d3d303`) unmodified with Main's options before drafting a function: `ih264d_fill_bs_for_extra_top_edge` and `_left_edge` (0x809cd400) and
+`ih264d_assign_pic_num` (0x808fa590) match as they are, given the image's struct offsets. The image differs from libavc's structs: `pic_buffer_t` has 84 bytes, not 88; in
+`dec_struct_t` the SPS is at 8, the slice at 16, the current picture at 752, the DPB manager at 896. Share of the instruction sequence that agrees for the others:
+
+| Address | libavc function | Agrees |
+|---|---|---|
+| 0x80904710 | `convert_frm_mbaff_list` | 95% |
+| 0x808f62e0 | `rbsp_to_sodb` | 94% |
+| 0x808ff470, 0x80907438 | `ih264_inter_pred_luma_copy` | 89%, 87% |
+| 0x8097e9e0 | `get_cabac_context_mbaff` | 74% |
+| 0x809cad00 | `one_to_one` | 72% |
+| 0x808fb5f8 | `decode_pic_order_cnt` | 67% |
+| 0x808f98b0 | `get_implicit_weights` | 65% |
+| 0x809d2e00 | `decode_temporal_direct` | 64% |
+
+Interpolation, transform, intra prediction, the edge filters, the CAVLC reader and the CABAC residual loop agree 40% or less. libxaac's first version stays below 44% for what is
+left of AAC. `aac_fft` (0x80945c80) is TI's `DSP_fft16x32`: in DSPLIB 3.4 (`DSP_fft16x32_sa.sa`, BSD-3-Clause) the second loop agrees in 42 of 43 instructions, the first
+is unrolled once more for the C64x+.
+
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
 
