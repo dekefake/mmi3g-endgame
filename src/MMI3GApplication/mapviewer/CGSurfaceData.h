@@ -5,6 +5,7 @@
 
 #include "CGSyncMutex.h"
 #include "CHBMutex.h"
+#include "CGPointerListBase.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -312,25 +313,13 @@ public:
     int m_flags;
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-    ~CGPointerListBase();
-
-    int m_count;
-    int m_capacity;
-    CGSurfaceDataResponseHandler **m_data;
-};
-
 struct CGSurfaceHandlerList : CGPointerListBase {
-    CGSurfaceHandlerList() : m_default(0) {}
+    CGSurfaceHandlerList() { m_default = 0; }
     CGSurfaceDataResponseHandler *&at(int index) __asm__("FUN_0805f3e4");
     void removeLast() __asm__("FUN_0805f304");
     void insert(int index, int n, CGSurfaceDataResponseHandler *const *handlers) __asm__("FUN_0805f480");
     void append(CGSurfaceDataResponseHandler *handler) { insert(m_count, 1, &handler); }
     int count() const { return m_count; }
-
-    CGSurfaceDataResponseHandler *m_default;
 };
 
 class CGSurfaceTimer {

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CGMapSubject=0x09832714 _ZN12CGMapSubjectC1Ev=0x08d20c80 _ZN12CGMapSubjectC2Ev=0x08d20cbc _ZN17CGPointerListBaseC2Ev=0x0805f2ec */
 #pragma interface
+
+#include "CGPointerListBase.h"
 
 class CGMapSubject;
 
@@ -11,24 +13,11 @@ public:
     virtual void subjectChanged(CGMapSubject *subject);
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-protected:
-    int m_count;
-    int m_capacity;
-    void *m_data;
-};
-
 class CGMapObserverList : public CGPointerListBase {
 public:
-    CGMapObserverList() : m_default(0) {}
+    CGMapObserverList() { m_default = 0; }
     int count() const { return m_count; }
     CGMapObserver *&operator[](int index) __asm__("FUN_0805f3e4");
-
-private:
-    CGMapObserver *m_default;
 };
 
 class CGMapSubject {

@@ -2,19 +2,11 @@
 /* asmtree-syms: _ZN11CHBByteListD1Ev=0x0808588c _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN11CSyncSourceD1Ev=0x09033df8 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN12CGRPMJobListC1Ev=0x09033e24 */
 
 #include "CHBByteList.h"
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CGRPMJobList : public CGPointerListBase {
 public:
     CGRPMJobList();
-
-    int m_12;
 };
 
 class CHBRecordColumn {
@@ -40,5 +32,5 @@ CSyncSource::~CSyncSource()
 
 CGRPMJobList::CGRPMJobList()
 {
-    m_12 = 0;
+    m_default = 0;
 }

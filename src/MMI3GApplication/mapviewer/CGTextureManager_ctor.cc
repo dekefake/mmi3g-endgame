@@ -2,23 +2,11 @@
 /* asmtree-syms: _ZN16CGTextureManagerC1Ev=0x092afffc _ZN20CGTextureManagerBaseC2Ev=0x092affe4 _ZN8CHBMutexC1Ev=0x08081b74 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN12CHBMutexPairC1Eii=0x080847d8 */
 
 #include "CHBMutex.h"
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-private:
-    int m_count;
-    int m_capacity;
-    void **m_data;
-};
+#include "CGPointerListBase.h"
 
 class CGTextureList : public CGPointerListBase {
 public:
-    CGTextureList() : m_default(0) {}
-
-private:
-    void *m_default;
+    CGTextureList() { m_default = 0; }
 };
 
 class CGTextureManagerBase {

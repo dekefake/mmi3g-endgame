@@ -1,18 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN15CDescriptorListC1Ev=0x09046860 _ZN11SMostItem57C1Ev=0x09046f28 _ZN9CJobIndexC1Ev=0x09046fcc _ZN11SMostItem58C1Ev=0x09046fe4 _ZN19CResourceManagerMapC1Ev=0x090471ec */
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CDescriptorList : public CGPointerListBase {
 public:
     CDescriptorList();
-
-    int m_12;
 };
 
 class CJobIndex {
@@ -46,7 +39,7 @@ public:
 
 CDescriptorList::CDescriptorList()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 SMostItem57::SMostItem57()

@@ -2,19 +2,11 @@
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN15CDSIPointerListC1Ev=0x086f9b6c _ZN13CHBStringListD2Ev=0x0804d4b0 _ZN9CTextListD1Ev=0x086fb124 */
 
 #include "CHBStringList.h"
-
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-
-    int m_0[3];
-};
+#include "CGPointerListBase.h"
 
 class CDSIPointerList : public CGPointerListBase {
 public:
     CDSIPointerList();
-
-    int m_12;
 };
 
 class CTextList : public CHBStringList {
@@ -24,7 +16,7 @@ public:
 
 CDSIPointerList::CDSIPointerList()
 {
-    m_12 = 0;
+    m_default = 0;
 }
 
 CTextList::~CTextList()

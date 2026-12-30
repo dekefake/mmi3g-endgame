@@ -9,6 +9,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CGSceneryTileLists.h"
+#include "CGPointerListBase.h"
 
 extern const char s_CGCollector_cpp[] __asm__("s_099f7d48");
 
@@ -180,7 +181,6 @@ private:
 
 typedef TGReference<CGTile> CGTilePointer;
 typedef CHBList<CGTilePointer> CGTileList;
-
 
 struct CGTileGrid {
     CGTileGrid() : m_type(0xee)
@@ -426,27 +426,15 @@ public:
     virtual void requestStarted();
 };
 
-class CGPointerListBase {
-public:
-    CGPointerListBase();
-    ~CGPointerListBase();
-
-    int m_count;
-    int m_capacity;
-    void **m_data;
-};
-
 template <class T> class CGListenerList : public CGPointerListBase {
 public:
-    CGListenerList() : m_default(0) {}
+    CGListenerList() { m_default = 0; }
     int count() const { return m_count; }
     T *operator[](int index) const { return at(index); }
     void remove(T *const &listener);
 
 private:
     T *const &at(int index) const;
-
-    T *m_default;
 };
 
 class IGCollector {

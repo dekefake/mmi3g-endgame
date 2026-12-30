@@ -32,7 +32,7 @@ struct CGLayerChange {
 
 template <class T> class CGPointerList : public CGPointerListBase {
 public:
-    CGPointerList() : m_default(0) {}
+    CGPointerList() { m_default = 0; }
     T *&operator[](int index) { return reinterpret_cast<T *&>(at(index)); }
     int count() const { return m_count; }
     void append(T *const &object) { insert(m_count, 1, reinterpret_cast<void *const *>(&object)); }
@@ -50,8 +50,6 @@ private:
     void insert(int index, int count, void *const *objects) __asm__("FUN_0805f480");
     void resize(int count, void *const &fill) __asm__("FUN_080774b0");
     void remove(int first, int last) __asm__("FUN_080772e0");
-
-    void *m_default;
 };
 
 class CGLayerUpdateEvents {
