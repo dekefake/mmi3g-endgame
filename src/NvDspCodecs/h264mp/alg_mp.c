@@ -209,7 +209,7 @@ int h264mp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         result = 0;
         break;
     case 7:
-        decoder->setup->setup7 = *(Setup7 *)(*args)->data;
+        decoder->setup->cache = *(MainCacheSetup *)(*args)->data;
         result = 0;
         break;
     case 9:

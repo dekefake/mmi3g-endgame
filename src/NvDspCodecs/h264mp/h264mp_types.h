@@ -110,13 +110,18 @@ typedef struct MainFrameState {
     unsigned char unknown_51[3];
 } MainFrameState;
 
+typedef struct MainCacheSetup {
+    int unknown_0;
+    void (*flush)(void *address, unsigned short size, int mode, int wait);
+} MainCacheSetup;
+
 typedef struct MainSetup {
     unsigned char unknown_0[24];
     int requested_format;
     unsigned char unknown_1c[12];
     MemoryParams memory;
     Setup5 setup5;
-    Setup7 setup7;
+    MainCacheSetup cache;
     NalSetup nal_setup;
     OutputPlanes output;
     unsigned char unknown_98[10];

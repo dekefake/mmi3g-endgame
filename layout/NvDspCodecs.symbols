@@ -1504,7 +1504,12 @@
 808f87d0 fn_808f87d0
 808f8ce0 fn_808f8ce0
 808f8ce8 h264mp_reset_output
+808f8d80 h264mp_transfer_batch
 808f8f54 h264mp_prepare_output
+808f8ff8 h264mp_overlay_start
+808f90e0 h264mp_overlay_start_slice
+808f9320 h264mp_overlay_load
+808f9458 h264mp_overlay_finish_slice
 808f96a0 h264mp_count_ready
 808f9744 h264mp_fetch_ready_frame
 808f98b0 h264mp_get_implicit_weights
