@@ -21,7 +21,6 @@
  * The license is in the file LICENSE next to this one.
  */
 
-#line 1
 #include "h264_error.h"
 #include "h264_mb.h"
 
@@ -63,7 +62,7 @@ int fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
     unsigned char left_available = BOOLEAN(available & LEFT_MB_AVAILABLE_MASK);
     unsigned char use_top_right_mb = BOOLEAN(available & TOP_RIGHT_MB_AVAILABLE_MASK);
     unsigned char use_top_mb = top_available;
-    unsigned short use_left_mb = left_available;
+    unsigned char use_left_mb = left_available;
     unsigned short use_left_mb_pack;
     unsigned char *dst_y;
     unsigned char *top_y;
@@ -91,16 +90,16 @@ int fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
     if (decoder->pps->constrained_intra_pred_flag) {
         use_top_mb = use_top_mb && ((top_mb->mb_type != P_MB) && (top_mb->mb_type != B_MB));
         use_left_mb = use_left_mb && ((left_mb->mb_type != P_MB) && (left_mb->mb_type != B_MB));
-        use_left_mb_pack = (use_left_mb << 8) + use_left_mb;
         use_top_right_mb = use_top_right_mb && ((top_right_mb->mb_type != P_MB) && (top_right_mb->mb_type != B_MB));
+        use_left_mb_pack = (use_left_mb << 8) + use_left_mb;
     }
 
     dst_y = decoder->dst_y;
     dst_cb = decoder->dst_cb;
     dst_cr = decoder->dst_cr;
     stride = decoder->batch_luma_stride;
-    chroma_stride = decoder->batch_chroma_stride;
     left_stride = decoder->saved_luma_stride;
+    chroma_stride = decoder->batch_chroma_stride;
     left_chroma_stride = decoder->saved_chroma_stride;
 
     top_y = decoder->unknown_2a8 + (mb_x << 4);
@@ -115,14 +114,14 @@ int fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
         top_left_cb = &decoder->unknown_2e8[1];
         top_left_cr = &decoder->unknown_2e8[2];
     } else {
+        left_stride = stride;
+        left_chroma_stride = chroma_stride;
         left_y = dst_y - 1;
         left_cb = dst_cb - 1;
         left_cr = dst_cr - 1;
         top_left_y = top_y - 1;
         top_left_cb = top_cb - 1;
         top_left_cr = top_cr - 1;
-        left_stride = stride;
-        left_chroma_stride = chroma_stride;
     }
 
     if (mb_type != I_4x4_MB) {
@@ -195,13 +194,16 @@ int fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
             if (sub_blk_x) {
                 left = dst_y - 1;
                 sub_left_stride = stride;
-                top_left = top - 1;
             } else {
                 left = left_y;
-                sub_left_stride = left_stride;
-                if (sub_mb_num)
-                    top_left = left - left_stride;
                 left_y += left_stride << 2;
+                sub_left_stride = left_stride;
+            }
+            if (sub_mb_num) {
+                if (sub_blk_x)
+                    top_left = top - 1;
+                else
+                    top_left = left - left_stride;
             }
 
             intra_pred = ((left_pred_mode < 0) | (top_pred_mode < 0)) ? DC : MIN(left_pred_mode, top_pred_mode);
