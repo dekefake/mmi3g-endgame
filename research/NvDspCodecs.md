@@ -255,9 +255,9 @@ Words that differ of the function's length, best draft:
 | `h264bp_decode_p_mbs` | 348 of 443 the same (`index` wants `b10`, not `b12`, `slice_end` stays in `a3`; 512 declaration and 720 statement orders); `mb_addr = next` before the batch `if`, right for I slices, breaks it |
 | `h264bp_decode_i_mbs` | 24 of 276 words differ: `y` and the constant 135 swapped (`a8`, `a5`), the `or` chain at the loop end in `a4` for `a5`, place of the `mv[1]` store; 700 declaration and 700 statement orders, 299 `#line` values, 39 forms of the count copy tried |
 | `h264bp_parse_slice_groups` | the image keeps `width` in stack slot 44 and reloads it at each use, ours in `b10`; 1,200 declaration orders and 108 type combinations tried; no counterpart in libavc |
-| `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried) |
-| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
-| `h264bp_skip_mb` | 103 of 115 words differ, about 46 when aligned (two zero registers in the motion reset, `chroma_counts[0]` loaded early); 1,400 orders and types of the resets and saves tried |
+| `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried; `restrict` on the decoder makes it 12 words too short) |
+| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours; the image calls 0x807d9a00 and 0x807d9a60 before it clips, that draft has 348 words) |
+| `h264bp_skip_mb` | 103 of 115 words differ, about 46 when aligned (two zero registers in the motion reset, `chroma_counts[0]` loaded early); 1,400 orders and types of the resets and saves tried; a `signed char` for `BlockMotion.unknown_5`, as in libavc, gives the right length and 78 of 113, not yet tried in the shared header |
 | `h264bp_update_slice_group_map` | right length, 171 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` (ours `a17`); the limits are `units < size ? units : size`; 1,024 declaration orders and 16 forms of the product tried |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried |
 | `h264mp_decode_gaps_in_frame_num` | 7 of 215 words: the offsets 1076 and 1284 in the other register of a pair; shares `frame_gap.c` with Baseline, which matches; 10 forms tried |
@@ -267,7 +267,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
 | `h264bp_strip_trailing_bits`, `h264bp_next_nal_unit` | 5 of 43 words; its source differs from Main's, early draft |
 | `h264mp_cabac_mvd_component` | 7 of 107 words differ (draft outside the tree) |
-| `h264bp_read_pcm_mb` | 38 of 165 differ: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
+| `h264bp_read_pcm_mb` | 37 of 165 differ, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
 | 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
@@ -314,7 +314,7 @@ Words that differ of the function's length, best draft:
 H.264 Baseline's kernels at 0x8092e5e0-0x8092fac0, 0x80930ae0-0x80931e20 and 0x80932f80-0x80934e00 (about 18,000 bytes) stay assembly: they put the loop branch and
 the return branch in one packet, make constants in multiplier slots and store below the stack pointer without a frame, which the compiler never did. Not tried: `.sa`.
 
-The CAVLC table readers at 0x8098dac0-0x8098ec60 (Baseline) and 0x8099a000-0x8099b1a0 (Main) are hand-written too.
+The CAVLC table readers at 0x8098dac0-0x8098ec60, the motion vector prediction at 0x8098ec60-0x8098ef40 (Baseline) and 0x8099a000-0x8099b1a0 (Main) are hand-written too.
 
 The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag the other way round than the H.264 standard.
 

@@ -38,7 +38,7 @@ int h264bp_wrap_frame_nums(H264Decoder *decoder);
 int fn_8098d8a0(H264Decoder *decoder, unsigned short mb_addr, MacroblockInfo *mb, int first);
 int fn_8098fda0(H264Decoder *decoder, unsigned short mb_addr, MacroblockInfo *mb, int first);
 
-int h264bp_start_of_picture(H264Decoder *decoder, int poc, const PicOrder *order, unsigned short frame_num, PictureParameterSet *pps)
+int h264bp_start_of_picture(H264Decoder * restrict decoder, int poc, const PicOrder *order, unsigned short frame_num, PictureParameterSet *pps)
 {
     SliceHeader *slice = decoder->slice;
     PicOrder *current = &decoder->order;
