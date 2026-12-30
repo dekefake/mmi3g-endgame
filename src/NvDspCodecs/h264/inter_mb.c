@@ -164,6 +164,6 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
         h264bp_error(29, decoder);
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
-    decoder->above_chroma_counts[mb->mb_x] = decoder->chroma_counts[0];
+    decoder->above_chroma_counts[mb->position.x] = decoder->chroma_counts[0];
     return 0;
 }

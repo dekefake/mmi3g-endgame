@@ -55,6 +55,31 @@ void h264bp_renumber_pending(H264Decoder *decoder);
 int h264bp_p_slice_data(H264Decoder *decoder, int first_mb);
 int h264bp_i_slice_data(H264Decoder *decoder, int first_mb);
 void fn_80935820(H264Decoder *decoder);
+void h264bp_release_current_buffer(H264Decoder *decoder);
+
+void h264bp_error(int code, void *handle)
+{
+    H264Decoder *decoder = handle;
+    H264Decoder *batch = handle;
+    int i;
+    int fatal;
+
+    decoder->picture->errors |= 1;
+    if (decoder->picture_started) {
+        fatal = (code == 1) | (code == 2) | (code == 3);
+        h264bp_release_current_buffer(decoder);
+        if (fatal)
+            decoder->picture_started = 0;
+    }
+    batch->coefficient_count = 0;
+    batch->coefficient_position = 0;
+    batch->mb_types = batch->mb_type_buffer;
+    for (i = 0; i < DMA_CHANNELS; i++) {
+        batch->start_dma(batch->dma[i]);
+        decoder_dma_wait(batch->dma[i]);
+    }
+    h264bp_abort_decode(code, batch->error_env);
+}
 
 int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decoder *decoder)
 {
