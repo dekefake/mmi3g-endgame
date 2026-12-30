@@ -173,32 +173,60 @@ void h264mp_wrap_frame_nums(H264Decoder *decoder)
 
 void h264mp_output_next(H264Decoder *decoder)
 {
+    int i;
     BufferPool *pool;
+    PocMapEntry *map = decoder->poc_buf_id_map;
     BufferStatus status;
-    PocBufferId *map = (PocBufferId *)decoder->poc_buf_id_map;
+    int lowest;
     signed char delay = decoder->output_delay;
-    int i, lowest, id = -1, index = -1;
+    int id;
+    int index;
 
+    lowest = 0x7fffffff;
+    id = -1;
+    index = -1;
+    pool = decoder->buffers;
     if (decoder->num_pending >= delay) {
-        pool = decoder->buffers;
-        lowest = 0x7fffffff;
-        for (i = 0; i < MAX_PENDING; i++) {
-            if (map[i].buf_id != -1 && map[i].buf_id != NO_BUFFER && map[i].poc < lowest) {
-                lowest = map[i].poc;
-                id = map[i].buf_id;
-                index = i;
+        for (i = 0; i < MAX_BUFFER_IDS; i++) {
+            if (decoder->poc_buf_id_map[i][3] == 1) {
+                if ((map[i][0] != -1) && (NO_BUFFER != decoder->poc_buf_id_map[i][0])) {
+                    if (map[i][1] < lowest) {
+                        lowest = map[i][1];
+                        id = map[i][0];
+                        index = i;
+                    }
+                }
+            } else {
+                if (map[i][0] != -1) {
+                    if (map[i][1] < lowest) {
+                        lowest = map[i][1];
+                        id = map[i][0];
+                        index = i;
+                    }
+                }
             }
         }
-        if (index != -1 && id != NO_BUFFER) {
+        if ((index != -1) && (NO_BUFFER != id)) {
             pool->state->params->in->buf_id = id;
             decoder->display_order++;
             pool->state->params->in->display_order = decoder->display_order;
             pool->fxns->control(pool, BUFFER_SET_DISPLAY_ORDER, &status);
             pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-            map[index].buf_id = -1;
-            map[index].poc = 0x7fffffff;
-            map[index].frame_num = 0;
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
+            map[index][3] = -1;
             decoder->num_pending--;
+        } else if (NO_BUFFER == id) {
+            if (decoder->poc_buf_id_map[index][3] == 1) {
+                H264(error)(ERROR_FRAME_NUM_GAP, decoder);
+            } else {
+                map[index][0] = -1;
+                map[index][1] = 0x7fffffff;
+                map[index][2] = 0;
+                map[index][3] = -1;
+                decoder->num_pending--;
+            }
         }
     }
 }

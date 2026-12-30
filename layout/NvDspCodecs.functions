@@ -801,7 +801,7 @@
 808fa258 1d0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_fn_808fa258 4.32 -o2 -ml3 -mt
 808fa428 168 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_max_dpb_frames 4.32 -o2 -ml3 -mt
 808fa590 264 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_wrap_frame_nums 4.32 -o2 -ml3 -mt
-808fa7f4 2d4 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_output_next 4.32 -o2 -ml3 -mt
+808fa7f4 2d4 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_output_next 4.32 -o2 -ml3 -mt
 808faac8 2e0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_flush_output 4.32 -o2 -ml3 -mt
 808fada8 17c src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_is_new_picture 4.32 -o2 -ml3 -mt
 808fbb00 1f8 src/NvDspCodecs/h264mp/pic_order_mp.c .text 4.32 -o2 -ml3 -mt
