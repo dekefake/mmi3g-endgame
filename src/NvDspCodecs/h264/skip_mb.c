@@ -6,7 +6,7 @@ void fn_8098ef40(int width, int x, int height, int y, int block_x, int block_y, 
 
 void h264bp_skip_mb(H264Decoder *decoder, MacroblockInfo *mb, int *motion_out, int unknown)
 {
-    int x = mb->mb_x;
+    int x = mb->position.x;
     int *above = decoder->above_luma_counts;
     int *saved = decoder->saved_above_luma_counts;
     int *counts;
@@ -27,7 +27,7 @@ void h264bp_skip_mb(H264Decoder *decoder, MacroblockInfo *mb, int *motion_out, i
     counts[3] = 0;
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
-    decoder->above_chroma_counts[mb->mb_x] = decoder->chroma_counts[0];
+    decoder->above_chroma_counts[mb->position.x] = decoder->chroma_counts[0];
     motion = decoder->motion;
     motion->mv[0] = 0;
     motion->mv[1] = 0;

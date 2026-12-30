@@ -49,12 +49,12 @@ int h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
     unsigned char index;
     int new_motion_row;
     unsigned *data = decoder->bits->data;
-    BlockMotion *above;
     short *vector;
     unsigned slice_end;
     unsigned char mb_type;
     unsigned position;
     short next;
+    BlockMotion *above;
     MacroblockInfo *mb;
     int *reference_ids;
     BlockMotion *motion_out;
@@ -89,13 +89,13 @@ int h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             read_mb_type = more;
         }
         next = decoder->next_mb(decoder, mb_addr, mb, new_row);
-        mb_y = mb->mb_y;
+        mb_y = mb->position.y;
         previous_mb_y = decoder->motion_mb_y;
-        h264bp_init_deblock_params(deblock, slice, decoder->neighbours);
         new_motion_row = mb_y != previous_mb_y;
+        h264bp_init_deblock_params(deblock, slice, decoder->neighbours);
         if (new_motion_row)
             h264bp_copy_motion_row((const int *)decoder->last_motion_row, (int *)decoder->last_above_motion);
-        above = decoder->above_motion + mb->mb_x * 4;
+        above = decoder->above_motion + mb->position.x * 4;
         if (keep_motion)
             decoder->above_mb_motion = above - 1;
         if (skip_run) {
@@ -146,7 +146,7 @@ int h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             more = bits->position < bits->size;
         }
         if (keep_motion)
-            ((LumaCounts *)decoder->frame_luma_counts)[mb->mb_y * (width + 2) + mb->mb_x] = ((LumaCounts *)decoder->luma_counts)[mb->mb_x];
+            ((LumaCounts *)decoder->frame_luma_counts)[mb->position.y * (width + 2) + mb->position.x] = ((LumaCounts *)decoder->luma_counts)[mb->position.x];
         reference_ids = decoder->reference_ids;
         deblock->reference[0] = (void *)reference_ids[motion_out[0].ref_idx + 1];
         reference_ids++;
@@ -158,9 +158,9 @@ int h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         if (keep_motion)
             decoder->mb_motion = decoder->batch_motion + index * 16;
         decoder->last_motion_row = decoder->batch_motion + index * 16 + 12;
-        decoder->last_above_motion = decoder->above_motion + mb->mb_x * 4;
+        decoder->last_above_motion = decoder->above_motion + mb->position.x * 4;
         decoder->mb_count++;
-        decoder->motion_mb_y = mb->mb_y;
+        decoder->motion_mb_y = mb->position.y;
         index++;
         if (decoder->mb_count >= decoder->active_sps->total_mbs) {
             decoder->mb_count = decoder->active_sps->total_mbs;
