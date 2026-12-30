@@ -215,23 +215,23 @@ Words that differ of the function's length, best draft:
 | `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
 | `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
-| `h264bp_finish_picture`, `h264bp_end_of_picture` | 126 of 128 (`slice`, `order`, `idr` want `a10`, `a11`, `a13`; all 120 declaration orders tried), 134 of 182 (the image keeps `previous_id` in a register with two conditional `mvk 254`, ours folds it) |
+| `h264bp_end_of_picture` | 129 of 185 without registers: the image keeps `previous_id` in `b13` with two conditional `mvk 254`, ours folds it; other types, `register`, an array, a struct, chained assignment and `?:` tried |
 | `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried |
 | `h264bp_decode_p_mbs`, `h264bp_decode_i_mbs` | 326 of 443 (`index` and `mb_type` swap `b10` and `b12`, load order at the loop end; the best one to retry), 166 of 273 (the image extends `next` to 16 bits later) |
 | `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` and keeps `decoder` in `a11`; 482 declaration orders tried), 201 of 452 (store order; 7 instructions too long) |
 | 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (spill slot order; its call of 0x8098ef40 scores higher with `int` parameters), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
 | `h264bp_update_qp`, `h264bp_skip_mb` | 63 of 104 (stores come after the `chroma_qp` load), 70 of 113 (order of zero stores and copies) |
 | `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
-| `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried |
+| `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried, also libavc's tail, the map as `int (*)[3]` and other types of `deleted` |
 | `h264bp_read_pcm_mb` | 138 of 163 the same |
-| 0x8092b040 (`edge_rows.c`), 0x80924700 (`frame_gap.c`) | 39 of 103 words, registers of the B side only; 155 of 204 words, the image spills `max_frame_num` |
+| 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
 | 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
-| 0x80928594 (batch window), `h264bp_set_left_part` (`output_window.c`) | 207 words for 204, early draft; close, registers |
+| 0x80928594 (batch window) | 207 words for 204, early draft |
 | 0x8091d040, 0x8091d1d8, 0x8091cd10 (outside the tree: `dma.c` is one whole entry) | drafts, 303 of 311 words long the second |
 | `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | early drafts |
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
-| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders and 1,536 declaration orders tried |
+| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 50 of 75 (the image keeps `decoder` in both `a10` and `b10`), 100 of 136, 86 of 144 |
