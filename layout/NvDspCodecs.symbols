@@ -1716,7 +1716,9 @@
 8092f100 h264bp_mc_luma_centre_v
 8092f580 h264bp_mc_luma_half_h
 8092f800 h264bp_mc_luma_half_v
+8092fac0 h264bp_store_mbs
 80930040 h264bp_add_residual
+809301a0 fn_809301a0
 80930ae0 h264bp_idct4x4_add
 80930e20 h264bp_intra_4x4
 80931360 h264bp_intra_16x16_chroma
