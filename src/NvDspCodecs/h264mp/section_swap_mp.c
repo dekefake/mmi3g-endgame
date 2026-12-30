@@ -16,7 +16,7 @@ typedef struct {
     short count;
 } SwapCopy;
 
-void fn_808f9320(void *dma, SwapCopy copy, H264Decoder *decoder);
+void h264mp_overlay_load(void *dma, SwapCopy copy, H264Decoder *decoder);
 
 void fn_808ec9a0(H264Decoder *decoder, int slice_type)
 {
@@ -62,7 +62,7 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
             copy.target = records[3].target;
             copy.size = records[3].size;
         }
-        fn_808f9320(dma, copy, decoder);
+        h264mp_overlay_load(dma, copy, decoder);
     }
     if (load_mbaff) {
         if (slice->mbaff_frame_flag) {
@@ -74,7 +74,7 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
             copy.target = records[7].target;
             copy.size = records[7].size;
         }
-        fn_808f9320(dma, copy, decoder);
+        h264mp_overlay_load(dma, copy, decoder);
     }
     if (load_entropy) {
         if (entropy) {
@@ -86,7 +86,7 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
             copy.target = records[1].target;
             copy.size = records[1].size;
         }
-        fn_808f9320(dma, copy, decoder);
+        h264mp_overlay_load(dma, copy, decoder);
     }
     if (slice_type) {
         copy.source = records[4].source;
@@ -97,5 +97,5 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
         copy.target = records[5].target;
         copy.size = records[5].size;
     }
-    fn_808f9320(dma, copy, decoder);
+    h264mp_overlay_load(dma, copy, decoder);
 }

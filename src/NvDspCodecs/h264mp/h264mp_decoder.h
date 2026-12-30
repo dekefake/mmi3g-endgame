@@ -34,6 +34,14 @@ typedef struct {
     unsigned char unknown_9;
 } MainSequenceFormat;
 
+typedef struct {
+    unsigned char *source[3];
+    unsigned char *target[3];
+    unsigned char unknown_18[16];
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+} MainTransfer;
+
 struct MainPictureParameterSet;
 struct MainSliceHeader;
 struct MainSetup;
@@ -102,7 +110,10 @@ struct H264Decoder {
     unsigned char *unknown_d8;
     unsigned char unknown_dc[4];
     unsigned char *unknown_e0;
-    unsigned char unknown_e4[16];
+    unsigned char unknown_e4[4];
+    unsigned char *batch_luma;
+    unsigned char *batch_cb;
+    unsigned char *batch_cr;
     unsigned char *unknown_f4;
     unsigned char unknown_f8[8];
     const void *cavlc_tables[6];
@@ -129,7 +140,9 @@ struct H264Decoder {
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;
     unsigned char *unknown_1e4;
-    unsigned char unknown_1e8[152];
+    unsigned char unknown_1e8[20];
+    MainTransfer transfer;
+    unsigned char unknown_228[88];
     unsigned char slice_type;
     unsigned char slice_type_seen;
     unsigned char picture_done;
@@ -181,7 +194,10 @@ struct H264Decoder {
     unsigned char *unknown_3ac;
     unsigned char *unknown_3b0;
     unsigned char *unknown_3b4;
-    unsigned char unknown_3b8[44];
+    unsigned char unknown_3b8[26];
+    unsigned short batch_luma_width;
+    unsigned short batch_chroma_width[2];
+    unsigned char unknown_3d8[12];
     unsigned char *unknown_3e4;
     unsigned char *unknown_3e8;
     unsigned char *unknown_3ec;
@@ -256,7 +272,7 @@ struct H264Decoder {
     unsigned char unknown_588[4];
     PictureStatus *status;
     struct MainSetup *setup;
-    unsigned char unknown_594[4];
+    int cache_wait;
     int frame_type;
     unsigned short mb_count;
     unsigned char unknown_59e[2];
