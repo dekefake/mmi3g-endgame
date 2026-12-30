@@ -1827,6 +1827,7 @@
 80943cc0 aac_read_short_scale_factors
 80943ea8 aac_clear_side_info
 80943f80 aac_short_filterbank
+80944520 aac_noise_generate
 80944860 aac_noise_set_correlated
 809448b8 aac_noise_read
 809449c0 aac_noise_is_used

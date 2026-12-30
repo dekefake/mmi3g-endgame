@@ -26,4 +26,32 @@ static inline int negate16(int a)
     return _spack2(0, -a);
 }
 
+static inline int mul32_q31(int a, int b)
+{
+    return _mpyhir(a, b) + (_mpyhslu(b, a) >> 15);
+}
+
+static inline int div32_pos_norm(int a, int b)
+{
+    int quotient;
+    unsigned nr = a;
+    unsigned dr = b;
+    int i;
+
+    if (a == b) {
+        quotient = 0x7fffffff;
+    } else {
+        quotient = 0;
+        for (i = 0; i < 32; i++) {
+            quotient <<= 1;
+            if (nr >= dr) {
+                nr -= dr;
+                quotient++;
+            }
+            nr <<= 1;
+        }
+    }
+    return quotient;
+}
+
 #endif

@@ -1014,6 +1014,7 @@
 80943cc0 1e8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_read_short_scale_factors 4.32 -o2 -ml3 -mt
 80943ea8 d8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_clear_side_info 4.32 -o2 -ml3 -mt
 80943f80 5a0 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_short_filterbank 4.32 -o2 -ml3 -mt
+80944520 340 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_generate 4.32 -o2 -ml3 -mt
 80944860 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_set_correlated 4.32 -o2 -ml3 -mt
 809448b8 108 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_read 4.32 -o2 -ml3 -mt
 809449c0 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_used 4.32 -o2 -ml3 -mt
