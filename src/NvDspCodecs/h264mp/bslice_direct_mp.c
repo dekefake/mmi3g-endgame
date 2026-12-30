@@ -25,6 +25,7 @@
 #include "../h264/h264_buffer.h"
 #include "../h264/h264_mb.h"
 #include "h264mp_types.h"
+#include "../h264/h264_dpb.h"
 
 typedef struct {
     unsigned short mv_indices[16];
@@ -178,9 +179,385 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     }
 }
 
-void fn_809036c0(H264Decoder *decoder)
+typedef struct MotionRecord {
+    unsigned char unknown_0[12];
+} MotionRecord;
+
+void *memcpy(void *dst, const void *src, unsigned n);
+
+void fn_80903120(PictureBuffer *dst, const PictureBuffer *src)
 {
-    decoder->curr_b_type = 0;
+    *dst = *src;
+}
+
+void fn_80903134(PictureBuffer *list, unsigned char *count_ptr, H264Decoder *decoder, unsigned char num_short_term)
+{
+    unsigned char count = *count_ptr, i, l1, lx, j;
+    PictureBuffer *ref[2], *out;
+    unsigned char bottom_field_flag;
+    MainSliceHeader *slice;
+    unsigned char ref_mask[2], fld[2], same_fld, op_fld;
+    unsigned half;
+
+    l1 = 0;
+    lx = 0;
+    slice = decoder->slice;
+    out = list - MAX_REF_BUFS;
+    ref[0] = list;
+    ref[1] = list;
+    bottom_field_flag = slice->bottom_field_flag;
+    half = (decoder->pic_height * decoder->pic_width) >> 5;
+    if (bottom_field_flag) {
+        ref_mask[0] = 16;
+        ref_mask[1] = 8;
+        fld[0] = 2;
+        fld[1] = 1;
+        same_fld = 2;
+        op_fld = 1;
+    } else {
+        ref_mask[0] = 8;
+        ref_mask[1] = 16;
+        fld[0] = 1;
+        fld[1] = 2;
+        same_fld = 1;
+        op_fld = 2;
+    }
+
+    for (j = 0; j < 2; j++) {
+        i = (j == 0) ? 0 : num_short_term;
+        count = (j == 0) ? num_short_term : *count_ptr;
+        for (; i < count; i++, ref[0]++) {
+            if (ref[0]->unknown_21 & ref_mask[0]) {
+                *out = *ref[0];
+                out->pic_num = out->pic_num * 2 + 1;
+                out->long_term_pic_num = out->long_term_frame_idx * 2 + 1;
+                out->unknown_21 = same_fld;
+                if (fld[0] & 2) {
+                    out->unknown_21 = 2;
+                    out->luma += out->luma_stride;
+                    out->cb += out->chroma_stride;
+                    out->cr += out->chroma_stride;
+                    if (out->picture_type & 3) {
+                        out->unknown_28 += half;
+                        out->motion += half;
+                    }
+                    out->poc = out->bottom_field_order_cnt;
+                    out->avg_poc = out->bottom_field_order_cnt;
+                } else {
+                    out->unknown_21 = 1;
+                    out->poc = out->top_field_order_cnt;
+                    out->avg_poc = out->top_field_order_cnt;
+                }
+
+                out++;
+                lx++;
+                if (l1 < count && ref[1]) {
+                    while (!(ref[1]->unknown_21 & ref_mask[1])) {
+                        ref[1]++;
+                        l1++;
+                        if (l1 >= count)
+                            ref[1] = 0;
+                        if (!ref[1])
+                            break;
+                    }
+
+                    if (ref[1]) {
+                        l1++;
+                        *out = *ref[1];
+                        out->unknown_21 = op_fld;
+                        out->pic_num = out->pic_num * 2;
+                        out->long_term_pic_num = out->long_term_frame_idx * 2;
+                        if (fld[1] & 2) {
+                            out->unknown_21 = 2;
+                            out->luma += out->luma_stride;
+                            out->cb += out->chroma_stride;
+                            out->cr += out->chroma_stride;
+                            if (out->picture_type & 3) {
+                                out->unknown_28 += half;
+                                out->motion += half;
+                            }
+                            out->poc = out->bottom_field_order_cnt;
+                            out->avg_poc = out->bottom_field_order_cnt;
+                        } else {
+                            out->unknown_21 = 1;
+                            out->poc = out->top_field_order_cnt;
+                            out->avg_poc = out->top_field_order_cnt;
+                        }
+                        out++;
+                        lx++;
+                        ref[1]++;
+                    }
+                }
+            }
+        }
+
+        if (ref[1]) {
+            for (; l1 < count; l1++) {
+                if (ref[1]->unknown_21 & ref_mask[1]) {
+                    *out = *ref[1];
+                    out->unknown_21 = op_fld;
+                    out->pic_num = out->pic_num * 2;
+                    out->long_term_pic_num = out->long_term_frame_idx * 2;
+                    if (op_fld == 2) {
+                        out->unknown_21 = 2;
+                        out->luma += out->luma_stride;
+                        out->cb += out->chroma_stride;
+                        out->cr += out->chroma_stride;
+                        if (out->picture_type & 3) {
+                            out->unknown_28 += half;
+                            out->motion += half;
+                        }
+                        out->poc = out->bottom_field_order_cnt;
+                        out->avg_poc = out->bottom_field_order_cnt;
+                    } else {
+                        out->poc = out->top_field_order_cnt;
+                        out->avg_poc = out->top_field_order_cnt;
+                    }
+                    out++;
+                    lx++;
+                    ref[1]++;
+                }
+            }
+        }
+    }
+    *count_ptr = lx;
+}
+
+void h264mp_fill_default_list_b(H264Decoder *decoder)
+{
+    PictureBuffer *out;
+    DpbManager *manager;
+    DpbInfo *node;
+    int current, max_poc, min_poc, ref_poc, poc;
+    int i;
+    unsigned char max_idx, min_idx, idx;
+    unsigned char field_pic_flag;
+    MainSliceHeader *slice;
+    unsigned char count0, count1;
+    unsigned char num_short_term;
+    unsigned char num_active0, num_active1;
+
+    slice = decoder->slice;
+    field_pic_flag = slice->field_pic_flag;
+    num_active0 = slice->num_ref_idx_active[0] << field_pic_flag;
+    num_active1 = slice->num_ref_idx_active[1] << field_pic_flag;
+
+    manager = decoder->dpb;
+    current = ((PictureBuffer *)decoder->frame)->poc;
+
+    max_poc = current;
+    min_poc = current;
+    max_idx = NO_LONG_TERM_INDEX;
+    min_idx = NO_LONG_TERM_INDEX;
+    node = manager->st_head;
+    for (i = 0; i < manager->num_st_ref_bufs; i++) {
+        ref_poc = node->picture->poc;
+        if (ref_poc < current)
+            min_poc = min_poc < ref_poc ? min_poc : ref_poc;
+        else
+            max_poc = max_poc > ref_poc ? max_poc : ref_poc;
+        node = node->prev_short;
+    }
+
+    node = manager->lt_head;
+    if (node) {
+        max_idx = node->lt_idx;
+        min_idx = node->lt_idx;
+    }
+    for (i = 0; i < manager->num_lt_ref_bufs; i++) {
+        idx = node->lt_idx;
+        max_idx = (unsigned char)(max_idx > idx ? max_idx : idx);
+        min_idx = (unsigned char)(min_idx < idx ? min_idx : idx);
+        node = node->prev_long;
+    }
+
+    count0 = 0;
+    if (field_pic_flag) {
+        out = manager->default_list[0][0];
+        out += MAX_REF_BUFS;
+        poc = current;
+    } else {
+        out = manager->default_list[0][0];
+        poc = current - 1;
+    }
+    for (; poc >= min_poc; poc--) {
+        node = manager->st_head;
+        for (i = 0; i < manager->num_st_ref_bufs; i++) {
+            if ((int)node->picture->poc == poc) {
+                *out = *node->picture;
+                out++;
+                count0++;
+                break;
+            }
+            node = node->prev_short;
+        }
+    }
+
+    {
+        for (poc = current + 1; poc <= max_poc; poc++) {
+            node = manager->st_head;
+            for (i = 0; i < manager->num_st_ref_bufs; i++) {
+                if ((int)node->picture->poc == poc) {
+                    *out = *node->picture;
+                    out++;
+                    count0++;
+                    break;
+                }
+                node = node->prev_short;
+            }
+        }
+    }
+
+    num_short_term = count0;
+    for (idx = min_idx; idx <= max_idx; idx++) {
+        node = manager->lt_head;
+        for (i = 0; i < manager->num_lt_ref_bufs; i++) {
+            if (node->lt_idx == idx) {
+                *out = *node->picture;
+                out->long_term_pic_num = out->long_term_frame_idx;
+                out++;
+                count0++;
+                break;
+            }
+            node = node->prev_long;
+        }
+    }
+
+    if (field_pic_flag) {
+        {
+            unsigned char j;
+            PictureBuffer *first;
+
+            first = manager->default_list[0][0] + MAX_REF_BUFS;
+            if (NULL == first->luma)
+                first = (PictureBuffer *)decoder->frame;
+            for (j = count0; j < num_active0; j++) {
+                *out = *first;
+                out++;
+            }
+        }
+        fn_80903134(manager->default_list[0][0] + MAX_REF_BUFS, &count0, decoder, num_short_term);
+        out = manager->default_list[0][0] + count0;
+    }
+    (&decoder->slice->default_list_size)[0] = count0;
+    {
+        unsigned char j;
+        PictureBuffer *first;
+
+        first = manager->default_list[0][0];
+        if (NULL == first->luma)
+            first = (PictureBuffer *)decoder->frame;
+        for (j = count0; j < num_active0; j++) {
+            *out = *first;
+            out++;
+        }
+    }
+    {
+        count1 = 0;
+        if (field_pic_flag)
+            out = manager->default_list[1][0] + MAX_REF_BUFS;
+        else
+            out = manager->default_list[1][0];
+
+        for (poc = current + 1; poc <= max_poc; poc++) {
+            node = manager->st_head;
+            for (i = 0; i < manager->num_st_ref_bufs; i++) {
+                if ((int)node->picture->poc == poc) {
+                    *out = *node->picture;
+                    out++;
+                    count1++;
+                    break;
+                }
+                node = node->prev_short;
+            }
+        }
+        if (field_pic_flag)
+            poc = current;
+        else
+            poc = current - 1;
+
+        for (; poc >= min_poc; poc--) {
+            node = manager->st_head;
+            for (i = 0; i < manager->num_st_ref_bufs; i++) {
+                if ((int)node->picture->poc == poc) {
+                    *out = *node->picture;
+                    out++;
+                    count1++;
+                    break;
+                }
+                node = node->prev_short;
+            }
+        }
+
+        num_short_term = count1;
+        node = manager->lt_head;
+        for (idx = min_idx; idx <= max_idx; idx++) {
+            for (i = 0; i < manager->num_lt_ref_bufs; i++) {
+                if (node->lt_idx == idx) {
+                    *out = *node->picture;
+                    out->long_term_pic_num = out->long_term_frame_idx;
+                    out++;
+                    count1++;
+                    break;
+                }
+                node = node->prev_long;
+            }
+        }
+
+        if (field_pic_flag) {
+            {
+                unsigned char j;
+                PictureBuffer *first;
+
+                first = manager->default_list[1][0] + MAX_REF_BUFS;
+                if (NULL == first->luma)
+                    first = (PictureBuffer *)decoder->frame;
+                for (j = count1; j < num_active1; j++) {
+                    *out = *first;
+                    out++;
+                }
+            }
+            fn_80903134(manager->default_list[1][0] + MAX_REF_BUFS, &count1, decoder, num_short_term);
+            out = manager->default_list[1][0] + count1;
+        }
+        (&decoder->slice->default_list_size)[1] = count1;
+        {
+            unsigned char j;
+            PictureBuffer *first;
+
+            first = manager->default_list[1][0];
+            if (NULL == first->luma)
+                first = (PictureBuffer *)decoder->frame;
+            for (j = count1; j < num_active1; j++) {
+                *out = *first;
+                out++;
+            }
+        }
+
+        {
+            PictureBuffer *list0, *list1;
+            PictureBuffer temp;
+
+            list0 = manager->default_list[0][0];
+            list1 = manager->default_list[1][0];
+            if ((count0 == count1) && (count0 > 1)) {
+                int index, swap;
+
+                swap = 1;
+                for (index = 0; index < count0; index++) {
+                    if (list0[index].luma != list1[index].luma) {
+                        swap = 0;
+                        break;
+                    }
+                }
+                if (1 == swap) {
+                    memcpy(&temp, &list1[1], sizeof(PictureBuffer));
+                    memcpy(&list1[1], &list1[0], sizeof(PictureBuffer));
+                    memcpy(&list1[0], &temp, sizeof(PictureBuffer));
+                }
+            }
+        }
+    }
 }
 
 void h264mp_frm_to_fld(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,

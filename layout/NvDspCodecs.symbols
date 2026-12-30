@@ -1554,6 +1554,7 @@
 80902d20 h264mp_step_output_rows
 80903120 fn_80903120
 80903134 fn_80903134
+809036c0 h264mp_fill_default_list_b
 80904ce0 h264mp_init_default_list
 80905100 h264mp_fill_default_list
 809083dc fn_809083dc

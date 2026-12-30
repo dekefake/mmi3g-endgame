@@ -36,7 +36,7 @@ int h264mp_ref_list_reordering(H264Decoder *decoder, int list);
 int h264mp_dec_ref_pic_marking(H264Decoder *decoder);
 void h264mp_pred_weight_table(MainSliceHeader *slice, Bitstream *bits);
 void h264mp_cabac_init_contexts(int slice_type, H264Decoder *decoder);
-void fn_80905100(H264Decoder *decoder);
+void h264mp_fill_default_list(H264Decoder *decoder);
 void fn_80904710(H264Decoder *decoder);
 void fn_808f9cd8(H264Decoder *decoder);
 void fn_808f3700();
@@ -86,7 +86,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
     reordering = h264mp_read_bit(bits);
     if (decoder->picture_done || (!decoder->slice_type_seen & (decoder->slice_type != decoder->slice->slice_type)) ||
         decoder->num_ref_idx_active != slice->num_ref_idx_active[0])
-        fn_80905100(decoder);
+        h264mp_fill_default_list(decoder);
     if (decoder->picture_done & decoder->slice_type_seen)
         decoder->picture_done = 0;
     decoder->num_ref_idx_active = slice->num_ref_idx_active[0];
