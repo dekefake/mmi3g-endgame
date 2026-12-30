@@ -2267,6 +2267,8 @@
 809c89dc divx3_get_bits
 809c8a30 divx3_show_bits
 809ca380 h264mp_filter_run h264mp_filter_load
+809cad00 h264mp_one_to_one
+809ce210 h264mp_fld_to_mbaff
 809d0560 ac3_parse_bsi
 809d0d9c ac3_read_bsi
 809d1ac0 buf_num_alloc

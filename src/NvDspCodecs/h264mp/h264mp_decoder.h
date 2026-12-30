@@ -49,8 +49,8 @@ struct H264Decoder {
     const short *luma_scale;
     const short *chroma_scale;
     unsigned char unknown_3c[8];
-    unsigned short unknown_44;
-    unsigned short unknown_46;
+    unsigned short mb_x;
+    unsigned short mb_y;
     unsigned short luma_stride;
     unsigned short luma_rows;
     unsigned short chroma_stride;
@@ -73,7 +73,8 @@ struct H264Decoder {
     CabacEngine cabac;
     const void *cabac_tables[3];
     struct H264Decoder *cabac_decoder;
-    unsigned char unknown_80[2];
+    unsigned char unknown_80;
+    unsigned char curr_b_type;
     signed char prev_mb_qp_delta;
     unsigned char nal_unit_type;
     unsigned char *unknown_84;
@@ -83,7 +84,7 @@ struct H264Decoder {
     CabacMbInfo *default_mb;
     unsigned char unknown_98[32];
     unsigned char (*left_mv_ctx)[4];
-    unsigned char unknown_bc;
+    unsigned char sub_mb_num;
     unsigned char is_b_slice;
     unsigned char unknown_be[22];
     unsigned short *slice_map;
@@ -199,7 +200,9 @@ struct H264Decoder {
     void (*start_dma)(void *handle);
     unsigned char unknown_4d8[16];
     int *error_env;
-    unsigned char unknown_4ec[12];
+    unsigned char unknown_4ec[4];
+    struct PictureBuffer *col_pic;
+    void (*parse_mvdirect)();
     unsigned char *unknown_4f8;
     unsigned char *unknown_4fc;
     unsigned char unknown_500[4];
