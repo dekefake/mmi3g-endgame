@@ -1,5 +1,7 @@
 # Changelog
 
+## 2006
+
 ## 2005
 
 - Android Auto detects left- or right-hand drive automatically
