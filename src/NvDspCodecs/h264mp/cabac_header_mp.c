@@ -50,13 +50,11 @@ unsigned h264mp_cabac_sub_mb_type(const unsigned char is_b_slice, CabacEngine *c
         if (bin) {
             bin = (unsigned char)h264mp_cabac_decode_bins(1, 1, 2, 4, ctx, bits, cabac);
             if (bin) {
-                signed char n;
-
                 sub_mb_type = 7;
                 bin = (unsigned char)h264mp_cabac_decode_bins(1, 1, 3, 4, ctx, bits, cabac);
                 sub_mb_type += bin << 2;
-                n = !bin;
-                bin = (unsigned char)h264mp_cabac_decode_bins(n + 1, n + 1, ctx_incs[n], shifts[n], ctx, bits, cabac);
+                bin = !bin;
+                bin = (unsigned char)h264mp_cabac_decode_bins(bin + 1, bin + 1, ctx_incs[bin], shifts[bin], ctx, bits, cabac);
                 return sub_mb_type + bin;
             } else {
                 bin = (unsigned char)h264mp_cabac_decode_bins(2, 2, 0x33, 12, ctx, bits, cabac);
@@ -110,7 +108,7 @@ short h264mp_cabac_mvd_component(Bitstream *bits, CabacEngine *cabac, CabacConte
     short mvd;
     unsigned short abs_mvd = abs_top + abs_left;
     unsigned ctx_inc = 1;
-    short prefix;
+    unsigned prefix;
 
     if (abs_mvd < 3)
         ctx_inc = 0;
@@ -119,10 +117,11 @@ short h264mp_cabac_mvd_component(Bitstream *bits, CabacEngine *cabac, CabacConte
     ctx_inc |= 0x65430;
     prefix = h264mp_cabac_decode_bins(9, 5, ctx_inc, 1, ctx, bits, cabac);
     mvd = prefix;
-    if (prefix == 9) {
+    if ((short)prefix == 9) {
         k = h264mp_cabac_bypass(cabac, 1, bits->data, 32, bits->position, &bits->position);
         suf = h264mp_cabac_bypass(cabac, 4, bits->data, (signed char)(k + 3), bits->position, &bits->position);
-        mvd = prefix + (((1 << k) - 1) << 3) + suf;
+        suf += ((1 << k) - 1) << 3;
+        mvd = (short)prefix + suf;
     }
     if (mvd) {
         if ((unsigned char)h264mp_cabac_bypass(cabac, 4, bits->data, 1, bits->position, &bits->position))
@@ -142,41 +141,56 @@ void h264mp_cabac_mvd(unsigned char sub_mb, unsigned char b2, unsigned char part
     short *pmv = &mv[b2];
 
     if (dec_mvd) {
-        CabacEngine *cabac = &decoder->cabac;
-        Bitstream *bits = decoder->bits;
         short mv_x, mv_y;
-        unsigned short left_x = left_mv_ctx[0];
-        unsigned short left_y = left_mv_ctx[1];
-        unsigned short top_x = top_mv_ctx[0];
-        unsigned short top_y = top_mv_ctx[1];
 
-        mv_x = h264mp_cabac_mvd_component(bits, cabac, decoder->ctx_mvd_x, left_x, top_x);
-        mv_y = h264mp_cabac_mvd_component(bits, cabac, decoder->ctx_mvd_y, left_y, top_y);
+        {
+            CabacEngine *cabac = &decoder->cabac;
+            Bitstream *bits = decoder->bits;
+            unsigned short left_x, top_x, left_y, top_y;
+
+            top_x = top_mv_ctx[0];
+            top_y = top_mv_ctx[1];
+            left_x = left_mv_ctx[0];
+            left_y = left_mv_ctx[1];
+            mv_x = h264mp_cabac_mvd_component(bits, cabac, decoder->ctx_mvd_x, left_x, top_x);
+            mv_y = h264mp_cabac_mvd_component(bits, cabac, decoder->ctx_mvd_y, left_y, top_y);
+        }
         abs_mvd_x = MP_CLIP(MP_ABS(mv_x));
         abs_mvd_y = MP_CLIP(MP_ABS(mv_y));
         pmv[0] = mv_x;
         pmv[1] = mv_y;
     }
     {
-        unsigned short packed = abs_mvd_x | (abs_mvd_y << 8);
         unsigned short *top = (unsigned short *)top_mv_ctx;
         unsigned short *left = (unsigned short *)left_mv_ctx;
+        unsigned short packed = (unsigned short)((abs_mvd_y << 8) | abs_mvd_x);
+        unsigned char wd = part_wd, ht = part_ht;
 
+        wd--;
         *top = packed;
-        if (part_wd - 1) {
-            top[2] = packed;
-            if (part_wd - 2) {
-                top[4] = packed;
-                top[6] = packed;
-            }
+        top += 2;
+        if (wd) {
+            wd--;
+            *top = packed;
+            top += 2;
         }
+        if (wd) {
+            *top = packed;
+            top += 2;
+            *top = packed;
+        }
+        ht--;
         *left = packed;
-        if (part_ht - 1) {
-            left[2] = packed;
-            if (part_ht - 2) {
-                left[4] = packed;
-                left[6] = packed;
-            }
+        left += 2;
+        if (ht) {
+            ht--;
+            *left = packed;
+            left += 2;
+        }
+        if (ht) {
+            *left = packed;
+            left += 2;
+            *left = packed;
         }
     }
 }

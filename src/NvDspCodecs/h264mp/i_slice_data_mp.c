@@ -31,7 +31,7 @@
 #define READ_SE_AT() h264mp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_SE, position, data)
 
 int h264mp_dec_ref_pic_marking(H264Decoder *decoder);
-void fn_80904ce0(H264Decoder *decoder);
+void h264mp_init_default_list(H264Decoder *decoder);
 void fn_8099b1a0();
 void fn_8099b368();
 int fn_8099bc90(H264Decoder *decoder, MainSliceHeader *slice, int first_mb);
@@ -94,7 +94,7 @@ int h264mp_slice_i(H264Decoder *decoder, int first_mb)
         fn_8099bc90(decoder, slice, first_mb);
     }
     if (NULL == decoder->ref_lists[0]) {
-        fn_80904ce0(decoder);
+        h264mp_init_default_list(decoder);
         if (decoder->slice->default_list_size)
             decoder->ref_lists[0] = decoder->dpb->default_list[0];
     }
