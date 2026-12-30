@@ -1,3 +1,26 @@
+/*
+ * H.264 picture boundaries and output order
+ *
+ * Copyright (C) 2015 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ih264d_utils.c of libavc (https://github.com/ittiam-systems/libavc), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+#line 1
 #include "h264_codec.h"
 #include "h264_dpb.h"
 #include "h264_error.h"
@@ -6,33 +29,40 @@
 #line 68
 void H264(renumber_pending)(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
-    PocBufferId sorted[MAX_REF_BUFS];
-    int count = decoder->num_pending;
-    int i, j, lowest, index = -1;
+    int j;
+    int i = 0;
+    int lowest;
+    int index = -1;
+    int count;
+    int sorted[MAX_REF_BUFS][3];
+    int k;
+    int (*map)[3] = (int (*)[3])decoder->poc_buf_id_map;
 
-    for (i = 0; i < MAX_REF_BUFS; i++)
-        sorted[i].buf_id = -1;
-    for (i = 0; i < count; i++) {
+    for (k = 0; k < MAX_REF_BUFS; k++)
+        sorted[k][0] = -1;
+    count = decoder->num_pending;
+    for (; i < count; i++) {
         lowest = 0x7fffffff;
         for (j = 0; j < MAX_PENDING; j++) {
-            if (map[j].buf_id != -1 && map[j].poc < lowest) {
-                lowest = map[j].poc;
+            if (map[j][0] != -1 && map[j][1] < lowest) {
+                lowest = map[j][1];
                 index = j;
-                sorted[i].buf_id = map[j].buf_id;
-                sorted[i].poc = lowest;
+                sorted[i][0] = map[j][0];
+                sorted[i][1] = lowest;
             }
         }
-        map[index].buf_id = -1;
-        map[index].poc = 0x7fffffff;
+        map[index][0] = -1;
+        map[index][1] = 0x7fffffff;
     }
+    lowest = 0x80000000;
     for (i = 0; i < count; i++) {
-        map[i].buf_id = sorted[i].buf_id;
-        map[i].poc = 0x80000000 + i;
+        map[i][0] = sorted[i][0];
+        map[i][1] = lowest++;
     }
     decoder->poc_offset = 0;
 }
 
+#line 97
 int H264(frames_for_level)(int level)
 {
     switch (level) {
@@ -100,31 +130,35 @@ int H264(max_dpb_frames)(const SequenceParameterSet *sps, H264Decoder *decoder)
 
 void H264(wrap_frame_nums)(H264Decoder *decoder)
 {
-    SequenceParameterSet *sps = decoder->active_sps;
-    DpbManager *dpb = decoder->dpb;
-    int frame_num = decoder->frame->frame_num;
-    int max_frame_num = sps->max_frame_num_mask + 1;
-    DpbInfo *node = dpb->st_head;
-    int i, number;
+    DpbManager *dpb;
+    DpbInfo *node;
+    signed char i;
+    int frame_num, max_frame_num;
+    int number;
 
+    max_frame_num = decoder->active_sps->max_frame_num_mask + 1;
+    frame_num = decoder->frame->frame_num;
+    dpb = decoder->dpb;
+    node = dpb->st_head;
     for (i = 0; i < dpb->num_st_ref_bufs; i++) {
-        PictureBuffer *picture = node->picture;
+        int pic_num;
 
-        number = picture->frame_num;
+        number = node->picture->frame_num;
         if (number > frame_num)
-            number = picture->frame_num - max_frame_num;
-        picture->pic_num = number;
-        node->frame_num = number;
-        picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
+            pic_num = number - max_frame_num;
+        else
+            pic_num = number;
+        node->picture->pic_num = pic_num;
+        node->frame_num = pic_num;
+        node->picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
         node = node->prev_short;
     }
-    if (sps->gaps_in_frame_num_value_allowed_flag && dpb->num_gaps) {
+    if (decoder->active_sps->gaps_in_frame_num_value_allowed_flag && dpb->num_gaps) {
+        int start, end;
+
         for (i = 0; i < MAX_GAPS; i++) {
-            int start = dpb->gaps_start[i];
-
+            start = dpb->gaps_start[i];
             if (start != INVALID_FRAME_NUM) {
-                int end;
-
                 if (start > frame_num)
                     start -= max_frame_num;
                 dpb->gaps_start[i] = start;
