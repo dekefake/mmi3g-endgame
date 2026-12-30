@@ -1515,6 +1515,7 @@
 808faac8 h264mp_flush_output
 808faf24 h264mp_start_picture
 808fb3a8 h264mp_mark_reference
+808fb5f8 h264mp_picture_order_count
 808fbb00 h264mp_add_pending
 808fbc58 h264mp_release_gap_entries
 808fbd00 h264mp_delete_gap_frm_sliding
