@@ -826,6 +826,7 @@
 808ff438 38 src/NvDspCodecs/h264mp/advance_mb_mp.c .text 4.32 -o2 -ml3 -mt
 808fff24 a4 src/NvDspCodecs/h264mp/copy_plane_mp.c .text 4.32 -o2 -ml3 -mt
 809001d0 24 src/NvDspCodecs/h264mp/abort_decode_mp.c .text 4.32 -o2 -ml3 -mt
+80900200 360 src/NvDspCodecs/h264mp/frame_gap_mp.c .gap=_h264mp_decode_gaps_in_frame_num 4.32 -o2 -ml3 -mt
 80900560 43c src/NvDspCodecs/h264mp/memory_arena.c .text 4.32 -o2 -ml3 -mt
 809009a0 c1c src/NvDspCodecs/h264mp/buffer_setup_mp.c .gap=_h264mp_init_state 4.32 -o2 -ml3 -mt
 809015bc 8 src/NvDspCodecs/h264mp/buffer_setup_mp.c .text=_fn_809015bc 4.32 -o2 -ml3 -mt
