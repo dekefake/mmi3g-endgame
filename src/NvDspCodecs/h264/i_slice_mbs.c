@@ -37,8 +37,8 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         mb = decoder->mb_infos + index;
         next = decoder->next_mb(decoder, mb_addr, mb, new_row);
         mb->in_use = 1;
-        mb->mb_x = decoder->mb_x;
-        mb->mb_y = decoder->mb_y;
+        mb->position.x = decoder->mb_x;
+        mb->position.y = decoder->mb_y;
         mb->available = decoder->neighbours;
         deblock = decoder->deblock_infos + index;
         h264bp_init_deblock_params(deblock, slice, decoder->neighbours);
@@ -67,7 +67,7 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         h264bp_fill_motion((const int *)motion, (int *)(decoder->batch_motion + index * 16));
         more = decoder->bits->position < decoder->bits->size;
         if (!decoder->one_reference)
-            ((LumaCounts *)decoder->frame_luma_counts)[mb->mb_y * (width + 2) + mb->mb_x] = ((LumaCounts *)decoder->luma_counts)[mb->mb_x];
+            ((LumaCounts *)decoder->frame_luma_counts)[mb->position.y * (width + 2) + mb->position.x] = ((LumaCounts *)decoder->luma_counts)[mb->position.x];
         decoder->mb_count++;
         index++;
         if (decoder->mb_count >= decoder->active_sps->total_mbs) {

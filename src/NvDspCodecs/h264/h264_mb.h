@@ -31,6 +31,11 @@ typedef struct BlockMotion {
     unsigned char unknown_7;
 } BlockMotion;
 
+typedef struct MacroblockPosition {
+    unsigned short x;
+    unsigned short y;
+} MacroblockPosition;
+
 typedef struct MacroblockInfo {
     unsigned char mb_type;
     unsigned char intra_chroma_pred_mode;
@@ -44,8 +49,7 @@ typedef struct MacroblockInfo {
     unsigned short left_mask;
     unsigned short unknown_c;
     unsigned short unknown_e;
-    unsigned short mb_x;
-    unsigned short mb_y;
+    MacroblockPosition position;
     unsigned char use_predicted_mode[16];
     unsigned char intra_4x4_pred_mode[16];
     short coefficient_start;
