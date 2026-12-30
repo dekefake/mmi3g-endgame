@@ -16,6 +16,7 @@ int aac_align_bits(AacBitBuffer *buffer)
 
 int aac_read_program_config(AacProgramConfig *program, AacBitBuffer *buffer)
 {
+    int j;
     char side;
     int error;
     char front;
@@ -92,8 +93,8 @@ int aac_read_program_config(AacProgramConfig *program, AacBitBuffer *buffer)
         program->channels += 1;
         program->lfe_tag[i] = aac_get_bits(buffer, 4);
     }
-    for (i = 0; i < program->data_count; i++) {
-        program->data_tag[i] = aac_get_bits(buffer, 4);
+    for (j = 0; j < program->data_count; j++) {
+        program->data_tag[j] = aac_get_bits(buffer, 4);
     }
     for (i = 0; i < program->coupling_count; i++) {
         program->channels += 2;

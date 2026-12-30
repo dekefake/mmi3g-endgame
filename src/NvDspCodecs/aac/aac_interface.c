@@ -66,6 +66,7 @@ int aac_check_handle(IALG_Handle handle)
 int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacStatus *status)
 {
     AacObject *object = (AacObject *)handle;
+    AacExtendedStatus *extended = (AacExtendedStatus *)status;
     int *element;
 
     if (aac_check_handle(handle)) {
@@ -73,32 +74,31 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
     }
     switch (command) {
     case XDM_GETSTATUS:
-        if (!status || (status->size != sizeof(AacExtendedStatus) && status->size != sizeof(AacStatus))) {
+        if (!extended || (extended->status.size != sizeof(AacExtendedStatus) && extended->status.size != sizeof(AacStatus))) {
             return -1;
         }
-        status->lfe_channels = 0;
-        status->bit_rate = object->instance.config.unknown_24;
-        status->sampling_rate = object->instance.config.unknown_28;
-        status->extended_error = object->instance.state->error;
+        extended->status.extended_error = object->instance.state->error;
+        extended->status.bit_rate = object->instance.config.unknown_24;
+        extended->status.sampling_rate = object->instance.config.unknown_28;
+        extended->status.lfe_channels = 0;
         element = object->instance.config.element_types;
-        while (*element == AAC_ELEMENT_SINGLE || *element == AAC_ELEMENT_PAIR || *element == AAC_ELEMENT_COUPLING ||
-               *element == AAC_ELEMENT_LFE) {
-            status->lfe_channels += *element == AAC_ELEMENT_LFE;
+        while (*element == AAC_ELEMENT_SINGLE || *element == AAC_ELEMENT_PAIR || *element == AAC_ELEMENT_LFE || *element == AAC_ELEMENT_COUPLING) {
+            extended->status.lfe_channels += (unsigned)*element == AAC_ELEMENT_LFE;
             element++;
         }
-        status->output_format = 1;
-        status->auto_position = 0;
-        status->fast_forward_length = object->instance.state->bytes_consumed;
-        status->frame_length = object->instance.state->frame_length;
-        status->bits_per_sample = object->instance.config.bits_per_sample;
-        status->buffers.minNumInBufs = 1;
-        status->buffers.minNumOutBufs = 1;
-        status->buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256;
-        status->buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
-        if (status->size == sizeof(AacExtendedStatus)) {
-            ((AacExtendedStatus *)status)->unknown_184 = object->instance.config.unknown_40[4];
-            ((AacExtendedStatus *)status)->unknown_180 = object->instance.config.unknown_40[3];
-            ((AacExtendedStatus *)status)->unknown_176 = object->instance.config.channel_mask;
+        extended->status.output_format = 1;
+        extended->status.auto_position = 0;
+        extended->status.fast_forward_length = object->instance.state->bytes_consumed;
+        extended->status.frame_length = object->instance.state->frame_length;
+        extended->status.bits_per_sample = object->instance.config.bits_per_sample;
+        extended->status.buffers.minNumInBufs = 1;
+        extended->status.buffers.minNumOutBufs = 1;
+        extended->status.buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256U;
+        extended->status.buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
+        if (extended->status.size == sizeof(AacExtendedStatus)) {
+            extended->unknown_184 = object->instance.config.unknown_40[4];
+            extended->unknown_180 = object->instance.config.unknown_40[3];
+            extended->unknown_176 = object->instance.config.channel_mask;
         }
         break;
     case XDM_SETPARAMS:
@@ -113,15 +113,15 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         params->output_format = 1;
         break;
     case XDM_RESET:
-        object->instance.config.unknown_24 = object->saved_316;
-        object->instance.config.unknown_32 = object->saved_312;
         object->moved = 0;
         object->instance.config.size = 7;
         object->instance.config.initialized = 0;
+        object->instance.config.unknown_32 = object->saved_312;
         object->instance.config.unknown_40[5] = 1;
         object->instance.config.unknown_28 = 2;
         object->instance.config.unknown_40[3] = 3;
         object->instance.config.unknown_40[4] = 2;
+        object->instance.config.unknown_24 = object->saved_316;
         object->instance.config.program_present = 0;
         object->instance.state->config = &object->instance.config;
         aac_state_open(object->instance.state, &object->instance.config, &object->tables, object->reserved_table, object->unknown_516);
@@ -136,13 +136,13 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         object->instance.state->flushing = 1;
         break;
     case XDM_GETBUFINFO:
-        if (!status || (status->size != sizeof(AacExtendedStatus) && status->size != sizeof(AacStatus))) {
+        if (!extended || (extended->status.size != sizeof(AacExtendedStatus) && extended->status.size != sizeof(AacStatus))) {
             return -1;
         }
-        status->buffers.minNumInBufs = 1;
-        status->buffers.minNumOutBufs = 1;
-        status->buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256;
-        status->buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
+        extended->status.buffers.minNumOutBufs = 1;
+        extended->status.buffers.minNumInBufs = 1;
+        extended->status.buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256U;
+        extended->status.buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
         break;
     default:
         return -1;
@@ -180,9 +180,10 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
 {
     AacObject *object = (AacObject *)handle;
     int error;
+    AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
 
-    if (out_args && out_args->size > (int)sizeof out_args->size) {
-        memset(&out_args->extended_error, 0, out_args->size - sizeof out_args->size);
+    if (extended && extended->base.size > (int)sizeof extended->base.size) {
+        memset(&extended->base.extended_error, 0, extended->base.size - sizeof extended->base.size);
     }
     if (aac_check_handle(handle)) {
         return -1;
@@ -203,24 +204,26 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
         error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], &object->tables,
                                 object->reserved_table, object->unknown_516);
     }
-    switch (out_args->size) {
-    case sizeof(AacExtendedOutArgs):
-        ((AacExtendedOutArgs *)out_args)->error = error;
-        if (error < 0) {
-            out_args->extended_error |= 1 << 15;
+    if (extended->base.size != sizeof(AacExtendedOutArgs)) {
+        if (extended->base.size != sizeof(AacOutArgs)) {
+            return -1;
         }
-        out_args->bytes_consumed = object->instance.state->bytes_consumed;
-        ((AacExtendedOutArgs *)out_args)->decoding = object->instance.state->decoding;
-        ((AacExtendedOutArgs *)out_args)->flushing = object->instance.state->flushing == 1 ? 1 : 0;
-        break;
-    case sizeof(AacOutArgs):
+        extended->base.bytes_consumed = object->instance.state->bytes_consumed;
         if (error < 0) {
-            out_args->extended_error |= 1 << 15;
+            extended->base.extended_error |= 1 << 15;
         }
-        out_args->bytes_consumed = object->instance.state->bytes_consumed;
-        break;
-    default:
-        return -1;
+    } else {
+        extended->base.bytes_consumed = object->instance.state->bytes_consumed;
+        extended->error = error;
+        if (error < 0) {
+            extended->base.extended_error |= 1 << 15;
+        }
+        extended->decoding = object->instance.state->decoding;
+        if (object->instance.state->flushing == 1) {
+            extended->flushing = 1;
+        } else {
+            extended->flushing = 0;
+        }
     }
     if (error < 0) {
         return -1;
@@ -441,16 +444,17 @@ int aac_alg_moved(IALG_Handle handle, const IALG_MemRec *records, const AacFunct
     int used = 0;
     int channels;
     int i;
+    AacConfig *config = &object->instance.config;
 
     if (aac_check_memory(records)) {
         object->moved = 1;
     }
     object->instance.state = records[AAC_MEM_STATE].base;
-    object->instance.state->config = &object->instance.config;
+    object->instance.state->config = config;
     object->instance.state->scratch = records[AAC_MEM_SCRATCH].base;
-    object->instance.state->channel_memory = (char *)(((int)object->instance.state + sizeof(AacState) + 7) & ~7);
-    object->instance.state->core = (AacCore *)(object->instance.state->channel_memory + 128);
+    object->instance.state->channel_memory = (char *)(((int)((AacInstance *)((int)object + 4))->state + sizeof(AacState) + 7) & ~7);
     channels = object->instance.state->config->channels;
+    object->instance.state->core = (AacCore *)(object->instance.state->channel_memory + 128);
     used = aac_core_size();
     aac_core_open(object->instance.state->core, &used, channels == 1 ? 1 : 2, 0);
     aac_attach_tables(object, records);
