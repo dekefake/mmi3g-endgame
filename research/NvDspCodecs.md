@@ -155,6 +155,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
 - An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
   from merging the two.
+- Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
+  address order. A caller-saved register that stays live across a call means that the callee is in the same file. An `int` flag can become 0 and -1, an
+  `unsigned char` stays 0 and 1.
 - One address may have several names in `layout/NvDspCodecs.symbols` (`address name alias...`): the linker's section start symbols share the address of a function.
 
 ### Parked
@@ -217,8 +220,14 @@ Words that differ of the function's length, best draft:
 | `h264bp_update_qp`, `h264bp_skip_mb` | 63 of 104 (stores come after the `chroma_qp` load), 70 of 113 (order of zero stores and copies) |
 | `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
 | `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried |
-| `h264bp_read_pcm_mb`, 0x80928594 | 138 of 163, 37 of 207 the same |
-| `h264bp_attach_motion` | matches, but its file starts at 0x80925ca0, which has to be written first |
+| `h264bp_read_pcm_mb` | 138 of 163 the same |
+| 0x8092b040 (`edge_rows.c`), 0x80924700 (`frame_gap.c`) | 39 of 103 words, registers of the B side only; 155 of 204 words, the image spills `max_frame_num` |
+| 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
+| 0x80928594 (batch window), `h264bp_set_left_part` (`output_window.c`) | 207 words for 204, early draft; close, registers |
+| 0x8091d040, 0x8091d1d8, 0x8091cd10 (outside the tree: `dma.c` is one whole entry) | drafts, 303 of 311 words long the second |
+| `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | early drafts |
+| `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
+| `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders and 1,536 declaration orders tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
@@ -246,6 +255,8 @@ the return branch in one packet, make constants in multiplier slots and store be
 The CAVLC table readers at 0x8098dac0-0x8098ec60 (Baseline) and 0x8099a000-0x8099b1a0 (Main) are hand-written too.
 
 The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag the other way round than the H.264 standard.
+
+`h264bp_process` passes `decoder->slice` to 0x80927014, which uses it as a decoder: the image does so too, the reason is not known.
 
 `src/NvDspCodecs/h264/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice.
 
