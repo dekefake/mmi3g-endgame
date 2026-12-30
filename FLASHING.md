@@ -22,7 +22,7 @@ How a card built here gets onto the 3G High (K0257). Installing a release is in 
   layout and the stock file list. How a tested zip is released is in `BUILD.md`, "Releasing".
 - Nothing on the card can refuse an installed firmware: metainfo has no version prerequisite, and the SWDL runs a
   device's `scriptPre` only until it ends or its `scriptPreMaxTime` runs out (`CASWDLScriptManager`), whatever it
-  returns, then flashes. Only the variant (MU9307/MU9308, MU9303/MU9304) is checked.
+  returns, then flashes. Only the variant (MU9307/MU9308, MU9303/MU9304) and the region are checked.
 - Start from an empty FAT32 SD card. Copy the contents of the card directory to its root and compare every file
   afterwards.
 
