@@ -31,8 +31,8 @@ The latest build of \`main\`, from $sha. Replaced on every merge.
 > Built automatically and not tested on a real unit.
 >
 > Pick the zip for your unit:
-> - HNav_endgame_nightly.zip: 3G High
 > - BNav_endgame_nightly.zip: 3G Basic
+> - HNav_endgame_nightly.zip: 3G High
 >
 > To go back to the stock firmware, use the zips in the [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock).
 EOF

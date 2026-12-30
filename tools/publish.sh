@@ -26,6 +26,6 @@ done
 gh api -H 'Accept: application/vnd.github.raw+json' 'repos/{owner}/{repo}/contents/CHANGELOG.md?ref=main' > "$tmp/changelog"
 changes=$(awk -v h="## $ver" '$0 == h { on = 1; next } /^## / { on = 0 } on' "$tmp/changelog" | sed '/./,$!d')
 [ -n "$changes" ] || { echo "CHANGELOG.md on main: nothing under \"## $ver\"" >&2; exit 1; }
-printf '%s\n\n> [!WARNING]\n> Pick the zip for your unit:\n> - HNav_endgame_%s.zip: 3G High\n> - BNav_endgame_%s.zip: 3G Basic\n>\n> To go back to the stock firmware, use the zips in the [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock).\n>\n> The BNav zips have not been tested on a real unit.\n' "$changes" "$ver" "$ver" > "$tmp/notes.md"
+printf '%s\n\n> [!WARNING]\n> Pick the zip for your unit:\n> - BNav_endgame_%s.zip: 3G Basic\n> - HNav_endgame_%s.zip: 3G High\n>\n> To go back to the stock firmware, use the zips in the [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock).\n>\n> The BNav zips have not been tested on a real unit.\n' "$changes" "$ver" "$ver" > "$tmp/notes.md"
 
 gh release create "$tag" "${zips[@]}" --verify-tag --latest --title "mmi3g-endgame $ver" --notes-file "$tmp/notes.md"
