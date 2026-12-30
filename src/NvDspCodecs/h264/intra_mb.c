@@ -88,7 +88,7 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
 
             scale = *(unsigned char *)decoder->luma_scale;
             decoder->left_luma_counts = decoder->saved_left_luma_counts[0];
-            above_count = (unsigned char *)(decoder->above_luma_counts + mb->mb_x);
+            above_count = (unsigned char *)(decoder->above_luma_counts + mb->position.x);
             context = 0;
             blocks = 0;
             if (left_available) {
@@ -109,7 +109,7 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
     }
     mb->qp = decoder->qp;
     if (!mb->coded_block_pattern) {
-        unsigned short x = mb->mb_x;
+        unsigned short x = mb->position.x;
         int *above = decoder->above_luma_counts;
 
         decoder->saved_above_luma_counts[x] = above[x];
@@ -125,6 +125,6 @@ int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, 
     }
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
-    decoder->above_chroma_counts[mb->mb_x] = decoder->chroma_counts[0];
+    decoder->above_chroma_counts[mb->position.x] = decoder->chroma_counts[0];
     return 0;
 }

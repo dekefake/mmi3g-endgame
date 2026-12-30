@@ -1,3 +1,26 @@
+/*
+ * AAC short blocks
+ *
+ * Copyright (C) 2018 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ixheaacd_channel.c of libxaac (https://github.com/ittiam-systems/libxaac), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #include "aac_basic_ops.h"
 #include "aac_filterbank.h"
 
@@ -227,7 +250,7 @@ void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unuse
     window = history->short_windows[aac_window_shape(ics)];
     long_window = history->long_windows[last->window_shape];
     short_window = history->short_windows[last->window_shape];
-    overlap = history->overlap;
+    overlap = history->last.overlap;
     base = tables->filterbank;
     headroom = aac_headroom(spectrum, work, 1024);
     twiddle = base->short_twiddle[0];

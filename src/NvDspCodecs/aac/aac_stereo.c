@@ -32,22 +32,21 @@ void aac_apply_mid_side(AacChannel **channels, const short *offsets, const short
     short group;
     short window;
     short start;
-    int *right_spectrum;
     int *r;
     int *l;
     short band;
     AacStereo *stereo;
-    int right;
     int i;
     short width;
-    int left;
-    int *left_spectrum;
 
     stereo = channels[0]->stereo;
     window = 0;
     for (group = 0; group < groups; group++) {
         mask = 1 << group;
         for (count = 0; count < lengths[group]; count++) {
+            int *left_spectrum;
+            int *right_spectrum;
+
             left_spectrum = channels[0]->spectrum + window * 128;
             right_spectrum = channels[1]->spectrum + window * 128;
             for (band = 0; band < bands; band++) {
@@ -57,8 +56,9 @@ void aac_apply_mid_side(AacChannel **channels, const short *offsets, const short
                     l = left_spectrum + start;
                     r = right_spectrum + start;
                     for (i = 0; i < width; i++) {
-                        left = *l;
-                        right = *r;
+                        int left = *l;
+                        int right = *r;
+
                         *l++ = _sadd(left, right);
                         *r++ = _ssub(left, right);
                     }

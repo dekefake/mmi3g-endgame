@@ -184,7 +184,7 @@ void aac_long_filterbank(AacChannelHistory *history, int *spectrum, void *unused
     last = &history->last;
     long_window = history->long_windows[last->window_shape];
     short_window = history->short_windows[last->window_shape];
-    overlap = history->overlap;
+    overlap = history->last.overlap;
     aac_transform_long(spectrum, work, &scale, tables->filterbank->long_twiddle[0], tables->filterbank);
     shift = scale + 5;
     switch (ics->window_sequence) {
