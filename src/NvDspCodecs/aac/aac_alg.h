@@ -211,9 +211,8 @@ struct AacState {
 };
 
 typedef struct {
-    unsigned char *unknown_0;
-    unsigned char *unknown_4;
-    unsigned char *unknown_8;
+    void *base;
+    void *extra[2];
 } AacWorkBuffers;
 
 extern const AacParams var_8081c80c;
@@ -243,7 +242,7 @@ int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, u
 void aac_list_elements(AacState *state);
 int aac_find_header(AacState *state, unsigned char *input, int size, int unknown_40, int *consumed, const AacSectionTables *tables,
                     int unknown_44);
-void aac_work_buffers(AacWorkBuffers *buffers, unsigned char *first, unsigned char *second, int single, int channels);
+void aac_work_buffers(AacWorkBuffers *buffers, void *base, void *output, int channels, int max_channels);
 int aac_decode_block(AacDecoder *decoder, short *unknown_84, int *sampling_rate, char *unknown_86, short *channels,
                      unsigned char *output, int unknown_1, int *position, AacWorkBuffers *buffers, int decoding, int *element_types,
                      int *type, int *element, AacBitBuffer *buffer, int unknown_20, int unknown_24, int *element_tags, int unknown_32,
