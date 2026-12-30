@@ -1437,6 +1437,7 @@
 808c3390 dc_high_motion_chroma_vlc_stages
 808c3400 var_808c3400
 808c3500 var_808c3500
+808ec9a0 fn_808ec9a0
 808ecc40 h264mp_error
 808ecd48 h264mp_decode_slice
 808edd60 h264mp_slice_i
