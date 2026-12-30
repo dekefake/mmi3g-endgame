@@ -236,7 +236,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_decode_p_mbs`, `h264bp_decode_i_mbs` | 348 of 443 (`index` wants `b10`, not `b12`, `slice_end` stays in `a3`; 512 declaration and 720 statement orders), 243 of 273 (the image's order of the motion stores costs the registers at the loop top; 500 declaration and 868 statement orders) |
 | `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried) |
 | 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
-| `h264bp_update_qp`, `h264bp_skip_mb` | 77 of 104 (the image delays the `qp_mod_6` and `qp_div_6` stores into the second remainder call; locals of five types, bit-fields and arrays tried), 70 of 113 (two zero registers in the motion reset, `chroma_counts[0]` loaded early) |
+| `h264bp_skip_mb` | 70 of 113 (two zero registers in the motion reset, `chroma_counts[0]` loaded early) |
 | `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
 | `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried, also libavc's tail, the map as `int (*)[3]` and other types of `deleted` |
 | `h264bp_read_pcm_mb` | 131 of 163: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 66 forms tried |
@@ -250,7 +250,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
-| `h264bp_ref_list_reordering`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
+| 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
 | `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
 | `aac_control`, `aac_process` | 99 of 199 differ (the image gives the shared `return -1` its own return sequence, ours does so only without the `size == 188` block of GETSTATUS: that block was written differently), 39 of 140 (a `state` local gives the right instructions but computes the tables address before the size check) |
@@ -280,7 +280,7 @@ The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag
 
 `h264bp_process` passes `decoder->slice` to 0x80927014, which uses it as a decoder: the image does so too, the reason is not known.
 
-`src/NvDspCodecs/h264/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
+`src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
 
 `fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
