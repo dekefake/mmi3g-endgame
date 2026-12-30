@@ -3,6 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBMutex.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
@@ -13,7 +14,6 @@ class CGMapObjectInfoListListener;
 class CGMapTrafficAreaListener;
 class CGMapUpdateEvent;
 class CHBInputStream;
-class CHBTraceArg;
 class CNavSubSystemConfiguration;
 
 class CNavSubSystemBaseConfig {
@@ -22,11 +22,6 @@ public:
     ~CNavSubSystemBaseConfig();
 };
 class CTmcPosition;
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
-};
 
 class CGMapJVView {
 public:

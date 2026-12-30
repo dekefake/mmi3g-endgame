@@ -2,6 +2,7 @@
 
 #include "CHBRequestProxy.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 struct AddressbookValueA {
     AddressbookValueA &operator=(const AddressbookValueA &other) __asm__("FUN_080d6bd4");
@@ -18,11 +19,6 @@ struct AddressbookValueC {
     char m_0[16];
 };
 
-struct CHBBuffer {
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-    char m_0[16];
-};
-
 struct CSPHAddressbookRequestData {
     AddressbookValueC m_0;
     char m_16[328];
@@ -33,7 +29,7 @@ struct CSPHAddressbookRequestData {
     char m_384[4];
     AddressbookValueB m_388;
     char m_404[4];
-    CHBBuffer m_408;
+    CHBStringList m_408;
     char m_424[4];
     CHBString m_428;
     CHBString m_432;
@@ -55,7 +51,7 @@ public:
     int requestInsertEntry(const void *owner, const AddressbookValueC &value) __asm__("FUN_091258fc");
     int requestSpellerAddChars(const void *owner, const CHBString &value) __asm__("FUN_09125c10");
     int requestSpellerAddChars2nd(const void *owner, const CHBString &value) __asm__("FUN_09125e8c");
-    int requestResolvePhoneNumbers(const void *owner, const CHBBuffer &value) __asm__("FUN_0912666c");
+    int requestResolvePhoneNumbers(const void *owner, const CHBStringList &value) __asm__("FUN_0912666c");
     int requestUpdateEntry(const void *owner, const AddressbookValueC &value1, int value2) __asm__("FUN_091259c0");
 
 private:
@@ -142,7 +138,7 @@ int CSPHAddressbookProxy::requestSpellerAddChars2nd(const void *owner, const CHB
     return m_sequence;
 }
 
-int CSPHAddressbookProxy::requestResolvePhoneNumbers(const void *owner, const CHBBuffer &value)
+int CSPHAddressbookProxy::requestResolvePhoneNumbers(const void *owner, const CHBStringList &value)
 {
     attach(0x8000000c, ++m_sequence, owner);
     CSPHAddressbookRequest *message = createMessage(14);

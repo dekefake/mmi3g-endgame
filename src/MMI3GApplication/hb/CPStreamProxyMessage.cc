@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class StreamValueA {
-public:
-    StreamValueA &operator=(const StreamValueA &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class StreamMessage {
 public:
     const int &v56() const { return m_56; }
-    const StreamValueA &v60() const { return m_60; }
+    const CHBMemoryStream &v60() const { return m_60; }
 
     char m_0[32];
     unsigned m_32;
@@ -19,7 +13,7 @@ public:
     int m_40;
     char m_44[12];
     int m_56;
-    StreamValueA m_60;
+    CHBMemoryStream m_60;
 };
 
 class CPStreamProxy {
@@ -32,7 +26,7 @@ private:
 
     char m_0[108];
     int m_108;
-    StreamValueA m_112;
+    CHBMemoryStream m_112;
 };
 
 void CPStreamProxy::handleMessage(const StreamMessage &message)

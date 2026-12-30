@@ -2,10 +2,9 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
-
-class CHBTraceArg;
 
 class CDataDisplayPresCtrlListener {
 public:
@@ -37,12 +36,6 @@ public:
     int m_value2;
     int m_pad3[73];
     signed char m_flag;
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-    void getArg2(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
 };
 
 class CDataDisplayProxy {
@@ -134,7 +127,7 @@ int CDataDisplayPresCtrl::drawTitleLine()
     if (ddCheckProxy() == 1) {
         trace.info(sDDPointerValid);
         CHBString string;
-        g_traceCommand2.getArg2(g_traceArg2, string);
+        g_traceCommand2.getArg(g_traceArg2, string);
         handle2(g_dataDisplayProxy, &string);
     } else {
         trace.info(sDDNOProxy);
@@ -149,7 +142,7 @@ int CDataDisplayPresCtrl::drawSteetName()
     if (ddCheckProxy() == 1) {
         trace.info(sDDPointerValid);
         CHBString string;
-        g_traceCommand3.getArg2(g_traceArg3, string);
+        g_traceCommand3.getArg(g_traceArg3, string);
         g_dataDisplayProxy->drawRGIName(string);
     } else {
         trace.info(sDDNOProxy);
@@ -164,7 +157,7 @@ int CDataDisplayPresCtrl::drawSteetName2()
     if (ddCheckProxy() == 1) {
         trace.info(sDDPointerValid);
         CHBString string;
-        g_traceCommand4.getArg2(g_traceArg4, string);
+        g_traceCommand4.getArg(g_traceArg4, string);
         handle3(g_dataDisplayProxy, &string);
     } else {
         trace.info(sDDNOProxy);
@@ -179,7 +172,7 @@ int CDataDisplayPresCtrl::drawETA()
     if (ddCheckProxy() == 1) {
         trace.info(sDDPointerValid);
         CHBString string;
-        g_traceCommand5.getArg2(g_traceArg5, string);
+        g_traceCommand5.getArg(g_traceArg5, string);
         handle4(g_dataDisplayProxy, &string);
     } else {
         trace.info(sDDNOProxy);
@@ -194,7 +187,7 @@ int CDataDisplayPresCtrl::drawDTD()
     if (ddCheckProxy() == 1) {
         trace.info(sDDPointerValid);
         CHBString string;
-        g_traceCommand6.getArg2(g_traceArg6, string);
+        g_traceCommand6.getArg(g_traceArg6, string);
         handle5(g_dataDisplayProxy, &string);
     } else {
         trace.info(sDDNOProxy);

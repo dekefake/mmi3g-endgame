@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CInterfaceVersion.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class ContactValueB {
 public:
@@ -143,7 +136,7 @@ struct ContactAttributes {
     const ContactValueM &v280() const { return m_280; }
     const int &v292() const { return m_292; }
     const int &v296() const { return m_296; }
-    const CHBPairList &v300() const { return m_300; }
+    const CHBStringList &v300() const { return m_300; }
     const int &v316() const { return m_316; }
     const int &v320() const { return m_320; }
     const ContactValueD &v324() const { return m_324; }
@@ -154,7 +147,7 @@ struct ContactAttributes {
     const ContactValueG &v488() const { return m_488; }
     const int &v512() const { return m_512; }
     const int &v516() const { return m_516; }
-    const CHBPairList &v520() const { return m_520; }
+    const CHBStringList &v520() const { return m_520; }
 
     ContactValueH m_0;
     int m_16;
@@ -175,7 +168,7 @@ struct ContactAttributes {
     ContactValueM m_280;
     int m_292;
     int m_296;
-    CHBPairList m_300;
+    CHBStringList m_300;
     int m_316;
     int m_320;
     ContactValueD m_324;
@@ -186,7 +179,7 @@ struct ContactAttributes {
     ContactValueG m_488;
     int m_512;
     int m_516;
-    CHBPairList m_520;
+    CHBStringList m_520;
 };
 
 class ContactMessage {
@@ -211,7 +204,7 @@ public:
     const ContactValueM &v336() const { return m_56.m_280; }
     const int &v348() const { return m_56.m_292; }
     const int &v352() const { return m_56.m_296; }
-    const CHBPairList &v356() const { return m_56.m_300; }
+    const CHBStringList &v356() const { return m_56.m_300; }
     const int &v372() const { return m_56.m_316; }
     const int &v376() const { return m_56.m_320; }
     const ContactValueD &v380() const { return m_56.m_324; }
@@ -222,7 +215,7 @@ public:
     const ContactValueG &v544() const { return m_56.m_488; }
     const int &v568() const { return m_56.m_512; }
     const int &v572() const { return m_56.m_516; }
-    const CHBPairList &v576() const { return m_56.m_520; }
+    const CHBStringList &v576() const { return m_56.m_520; }
     const ContactAttributes &attributes() const { return m_56; }
 
     char m_0[32];
@@ -263,7 +256,7 @@ private:
     ContactValueM m_380;
     int m_392;
     int m_396;
-    CHBPairList m_400;
+    CHBStringList m_400;
     int m_416;
     char m_420[124];
     int m_544;
@@ -275,7 +268,7 @@ private:
     ContactValueG m_712;
     int m_736;
     int m_740;
-    CHBPairList m_744;
+    CHBStringList m_744;
 };
 
 struct ContactEventMap {

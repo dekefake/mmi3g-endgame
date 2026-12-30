@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBMemoryStream.h"
 
 struct CNavLocation {
     CNavLocation &operator=(const CNavLocation &other) __asm__("FUN_081b03bc");
@@ -16,12 +18,6 @@ struct CNavLocationElements {
     CNavLocationElements &operator=(const CNavLocationElements &other) __asm__("FUN_08100aec");
 
     int m_data[95];
-};
-
-struct CHBByteBuffer {
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-    int m_data[6];
 };
 
 struct CGRPMJobList {
@@ -66,7 +62,7 @@ struct SNavBufferJob {
 
     char m_0;
     short m_2;
-    CHBByteBuffer m_4;
+    CHBMemoryStream m_4;
     char m_28;
     int m_32;
     int m_36;

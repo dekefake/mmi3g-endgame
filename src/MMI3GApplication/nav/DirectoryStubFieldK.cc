@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -29,16 +30,10 @@ public:
     CGSNavFileQueryAttributeData *m_gsNavFileQueryAttributeData;
 };
 
-class CHBPairList {
-public:
-    CHBPairList &operator=(CHBPairList &) __asm__("FUN_080b1208");
-};
-
 class CGSNavFileQueryAttributeData {
 public:
     CHBString m_string;
-    CHBPairList m_pairList;
-    int m_pad[3];
+    CHBStringList m_pairList;
     CHBString m_string2;
     CHBString m_string3;
     CHBString m_string4;
@@ -52,7 +47,7 @@ public:
     virtual void v3();
 };
 
-class CNavStringList : public CHBPairList {
+class CNavStringList : public CHBStringList {
 public:
     CNavStringList(const CNavStringList &);
 };

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 struct CHBProxy {
     char m_0[16];
@@ -13,11 +14,6 @@ void proxySend(CHBProxy *self, char *msg) __asm__("FUN_08093164");
 static inline void put(short &dst, const short &value) { dst = value; }
 
 static inline void put(bool &dst, const bool &value) { dst = value; }
-
-struct Arg080b1208 {
-    Arg080b1208 &operator=(const Arg080b1208 &o) __asm__("FUN_080b1208");
-    int m_0;
-};
 
 struct Arg085655c4 {
     Arg085655c4 &operator=(const Arg085655c4 &o) __asm__("FUN_085655c4");
@@ -66,8 +62,7 @@ struct DirectoryBody {
     int m_672;
     char m_676[104];
     int m_780;
-    Arg080b1208 m_784;
-    char m_788[12];
+    CHBStringList m_784;
     CHBString m_800;
     CHBString m_804;
     int m_808;
@@ -217,9 +212,9 @@ int requestFlagged(CHBProxy *self, int token, const int &a, const CHBString &b, 
     return self->m_16;
 }
 
-int requestListed(CHBProxy *self, int token, const int &a, const Arg080b1208 &b, const CHBString &c, const CHBString &d, const int &e) __asm__("FUN_08712834");
+int requestListed(CHBProxy *self, int token, const int &a, const CHBStringList &b, const CHBString &c, const CHBString &d, const int &e) __asm__("FUN_08712834");
 
-int requestListed(CHBProxy *self, int token, const int &a, const Arg080b1208 &b, const CHBString &c, const CHBString &d, const int &e)
+int requestListed(CHBProxy *self, int token, const int &a, const CHBStringList &b, const CHBString &c, const CHBString &d, const int &e)
 {
     proxyTrack(self, 0x80000009, ++self->m_16, token);
     DirectoryMsg *msg = newDirectoryMsg(self, 38);

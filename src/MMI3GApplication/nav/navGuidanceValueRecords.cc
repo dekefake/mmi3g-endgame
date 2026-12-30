@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CManoeuvreDescriptorC1ERKS_=0x0833ff3c _ZN10CPart680acC1ERKS_=0x08d680ac _ZN19CReceivedManoeuvresC1ERKS_=0x08d681f0 */
+
+#include "CHBStringList.h"
 
 struct CParta4358 {
     CParta4358 &operator=(const CParta4358 &other) __asm__("FUN_082a4358");
@@ -17,12 +19,6 @@ struct CParte8894 {
     CParte8894 &operator=(const CParte8894 &other) __asm__("FUN_082e8894");
 
     int m_data[33];
-};
-
-struct CHBPairList {
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-    int m_data[4];
 };
 
 struct CPart15ddc {
@@ -72,7 +68,7 @@ struct SMapPairLists {
     SMapPairLists &operator=(const SMapPairLists &other) __asm__("FUN_08315e1c");
 
     CPart15ddc m_0;
-    CHBPairList m_64;
+    CHBStringList m_64;
     int m_80;
     int m_84;
     int m_88;

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CScaleListD1Ev=0x08111b1c _ZN10CNavGeoPosD1Ev=0x0834043a _ZN20CGMapRestrictionInfoC1Ev=0x08d66ca8 _ZN14CMapTypeScalesC1Ev=0x08d67638 */
-class CHBTraceArg;
+
+#include "CHBTraceCommand.h"
 
 class CGMapJctProxy {
 public:
@@ -10,11 +11,6 @@ public:
 class CGMapViewerJVProxy : public CGMapJctProxy {
 public:
     void setEnabled(unsigned char) __asm__("FUN_08d24960");
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
 };
 
 class CGMapRestrictionInfoList {

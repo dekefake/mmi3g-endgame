@@ -4,6 +4,7 @@
 
 #include "CHBMutex.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 typedef unsigned int size_t;
 
@@ -155,19 +156,14 @@ int CBrowserHeaders::count() const {
     return n0;
 }
 
-struct CStringList {
-    int m_data[4];
-    CStringList &operator=(const CStringList &other) __asm__("FUN_080b1208");
-};
-
 struct CVersionList {
     int m_data[4];
     CVersionList &operator=(const CVersionList &other) __asm__("FUN_080d6bd4");
 };
 
 class CBrowserFilterList {
-    CStringList m_s0;
-    CStringList m_s1;
+    CHBStringList m_s0;
+    CHBStringList m_s1;
     CVersionList m_v;
 public:
     CBrowserFilterList &operator=(const CBrowserFilterList &other);

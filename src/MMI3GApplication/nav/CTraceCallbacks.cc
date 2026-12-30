@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CGNavAppRRSMC2Ev=0x08136afc _ZN13CStatemachineC1EP12CGNavAppImpl=0x08136b14 _ZN13CStatemachineD1Ev=0x08136b8c _ZN20CGNavAppStateMachineC2EP12CGNavAppImpl=0x08150b8c _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN12CNavLocationC1Ev=0x08343ed8 _ZTV13CStatemachine=0x093f379c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
@@ -10,7 +11,6 @@ void *operator new(unsigned size) throw();
 class CFieldA;
 class CGNavAppImpl;
 class CHBOutputStream;
-class CHBTraceArg;
 class CNavAppStateMachine;
 class CNavLocation;
 class CSGNavAppProxy;
@@ -61,11 +61,6 @@ public:
 class CSGNavClientBaseBroker {
 public:
     static CSGNavClientBaseBroker *attach(const char *text, int value) __asm__("FUN_08105ba8");
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
 };
 
 class CSGNavLiPoiProxy {

@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CGMapAreaStylesC1Ev=0x0927d3bc */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
@@ -14,7 +15,6 @@ class CGMapStyleAreaListener;
 class CGRetryTimerListener;
 class CGTile;
 class CGTileTGReference;
-class CHBTraceArg;
 class CMapTexturePool;
 
 class CGRetryTimer {
@@ -111,11 +111,6 @@ public:
     int m_pad[6];
     int m_value;
     int m_pad2[3];
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
 };
 
 class CGMapCollisionEntries {

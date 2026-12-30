@@ -2,15 +2,11 @@
 
 #include "CHBRequestProxy.h"
 #include "CHBString.h"
-
-struct CHBBuffer {
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-    char m_0[16];
-};
+#include "CHBStringList.h"
 
 struct CSGMmeRequestData {
     char m_0[20];
-    CHBBuffer m_20;
+    CHBStringList m_20;
     CHBString m_36;
     char m_40[40];
     int m_80;
@@ -25,7 +21,7 @@ struct CSGMmeRequest : public CHBRequestMessage {
 class CSGMmeProxy : public CHBRequestProxy {
 public:
     void sendRequest10(const int &value) __asm__("FUN_08465e8c");
-    void setEncodings(const CHBBuffer &value1, const CHBString &value2) __asm__("FUN_084661ac");
+    void setEncodings(const CHBStringList &value1, const CHBString &value2) __asm__("FUN_084661ac");
 
 private:
     CSGMmeRequest *createMessage(int kind) __asm__("FUN_08465b80");
@@ -38,7 +34,7 @@ void CSGMmeProxy::sendRequest10(const int &value)
     post(message);
 }
 
-void CSGMmeProxy::setEncodings(const CHBBuffer &value1, const CHBString &value2)
+void CSGMmeProxy::setEncodings(const CHBStringList &value1, const CHBString &value2)
 {
     CSGMmeRequest *message = createMessage(14);
     message->data().m_20 = value1;

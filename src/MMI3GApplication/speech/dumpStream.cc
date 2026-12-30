@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo tiStreamDump __asm__("d_09ce3038");
 
@@ -9,19 +10,9 @@ extern const char sStreamSize[] __asm__("s_095a35ec");
 extern const char sText21a[] __asm__("s_095a35fc");
 extern const char sString[] __asm__("s_095a3608");
 
-class CHBStream {
-public:
-    const unsigned char *data() const __asm__("FUN_0807d964");
-    unsigned size() const { return m_size; }
+void dumpStream(const CHBMemoryStream &stream) __asm__("FUN_08605e08");
 
-private:
-    int m_0[4];
-    unsigned m_size;
-};
-
-void dumpStream(const CHBStream &stream) __asm__("FUN_08605e08");
-
-void dumpStream(const CHBStream &stream)
+void dumpStream(const CHBMemoryStream &stream)
 {
     CHBTrace trace(&tiStreamDump);
     const unsigned char *data = stream.data();

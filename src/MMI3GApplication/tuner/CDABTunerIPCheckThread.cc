@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN22CDABTunerIPCheckThreadC1Ev=0x088bbbcc _ZN22CDABTunerIPCheckThreadD1Ev=0x088bbc28 _ZN22CDABTunerIPCheckThreadD0Ev=0x088bbc7c _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN13CDABFMQualityC1Ev=0x09077094 _ZN14CDABDABQualityC1Ev=0x09077118 _ZN11CDABMOTInfoC1Ev=0x09077154 _ZTV22CDABTunerIPCheckThread=0x096986e4 */
 #include "CHBTrace.h"
 #include "CHBWorkerThread.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
@@ -10,12 +11,6 @@ class CDABDataService;
 class CDABEnsemble;
 class CDABFMQuality;
 class CDABService;
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-};
 
 class CDabClient {
 public:

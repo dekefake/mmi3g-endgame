@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class SData {
 public:
@@ -14,19 +15,12 @@ public:
     int m_16;
 };
 
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-    char m_data0[16];
-};
-
 class SData2 {
 public:
     SData2 &operator=(const SData2 &other) __asm__("FUN_08db4004");
 
     CHBString m_0;
-    CHBPairList m_4;
+    CHBStringList m_4;
     CHBString m_20;
     CHBString m_24;
     CHBString m_28;

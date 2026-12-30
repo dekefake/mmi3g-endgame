@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CDiagTelegramC1Ev=0x08fd61bc _ZN13CDiagTelegramD1Ev=0x086f1f08 _ZN12CDiagMessageC1EiijiiP13CDiagTelegram=0x08fd716c */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -14,15 +15,6 @@ extern const char s_variableType[] __asm__("s_095d187c");
 extern const char s_operation[] __asm__("s_095d1888");
 extern const char s_errorId[] __asm__("s_095d1894");
 extern const char s_unexpected[] __asm__("s_095d18a4");
-
-class CDiagStream {
-public:
-    int size() const { return m_size; }
-    const unsigned char *data() const __asm__("FUN_0807d964");
-    int m_0[4];
-    int m_size;
-    int m_14;
-};
 
 class CDiagTelegram {
 public:
@@ -59,7 +51,7 @@ struct CLockSubject {
     const int &key() const { return m_key; }
     int m_0[27];
     int m_key;
-    CDiagStream m_stream;
+    CHBMemoryStream m_stream;
 };
 
 struct CSPPersistenceEngineeringNotificationEvent {

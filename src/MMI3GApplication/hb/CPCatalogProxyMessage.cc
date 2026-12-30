@@ -3,18 +3,11 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CIntList {
 public:
     CIntList &operator=(const CIntList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[4];
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
 private:
     int m_0[4];
@@ -232,8 +225,8 @@ struct CatalogAttributes {
     const int &v1380() const { return m_1380; }
     const int &v1384() const { return m_1384; }
     const int &v1388() const { return m_1388; }
-    const CHBPairList &v1392() const { return m_1392; }
-    const CHBPairList &v1408() const { return m_1408; }
+    const CHBStringList &v1392() const { return m_1392; }
+    const CHBStringList &v1408() const { return m_1408; }
     const CHBString &v1424() const { return m_1424; }
     const int &v1428() const { return m_1428; }
     const CatalogValueT &v1432() const { return m_1432; }
@@ -266,8 +259,8 @@ struct CatalogAttributes {
     const CatalogValueF &v2064() const { return m_2064; }
     const CHBString &v2168() const { return m_2168; }
     const int &v2172() const { return m_2172; }
-    const CHBPairList &v2176() const { return m_2176; }
-    const CHBPairList &v2192() const { return m_2192; }
+    const CHBStringList &v2176() const { return m_2176; }
+    const CHBStringList &v2192() const { return m_2192; }
     const int &v2208() const { return m_2208; }
     const int &v2212() const { return m_2212; }
     const int &v2216() const { return m_2216; }
@@ -357,8 +350,8 @@ struct CatalogAttributes {
     int m_1380;
     int m_1384;
     int m_1388;
-    CHBPairList m_1392;
-    CHBPairList m_1408;
+    CHBStringList m_1392;
+    CHBStringList m_1408;
     CHBString m_1424;
     int m_1428;
     CatalogValueT m_1432;
@@ -391,8 +384,8 @@ struct CatalogAttributes {
     CatalogValueF m_2064;
     CHBString m_2168;
     int m_2172;
-    CHBPairList m_2176;
-    CHBPairList m_2192;
+    CHBStringList m_2176;
+    CHBStringList m_2192;
     int m_2208;
     int m_2212;
     int m_2216;
@@ -486,8 +479,8 @@ public:
     const int &v1436() const { return m_56.m_1380; }
     const int &v1440() const { return m_56.m_1384; }
     const int &v1444() const { return m_56.m_1388; }
-    const CHBPairList &v1448() const { return m_56.m_1392; }
-    const CHBPairList &v1464() const { return m_56.m_1408; }
+    const CHBStringList &v1448() const { return m_56.m_1392; }
+    const CHBStringList &v1464() const { return m_56.m_1408; }
     const CHBString &v1480() const { return m_56.m_1424; }
     const int &v1484() const { return m_56.m_1428; }
     const CatalogValueT &v1488() const { return m_56.m_1432; }
@@ -520,8 +513,8 @@ public:
     const CatalogValueF &v2120() const { return m_56.m_2064; }
     const CHBString &v2224() const { return m_56.m_2168; }
     const int &v2228() const { return m_56.m_2172; }
-    const CHBPairList &v2232() const { return m_56.m_2176; }
-    const CHBPairList &v2248() const { return m_56.m_2192; }
+    const CHBStringList &v2232() const { return m_56.m_2176; }
+    const CHBStringList &v2248() const { return m_56.m_2192; }
     const int &v2264() const { return m_56.m_2208; }
     const int &v2268() const { return m_56.m_2212; }
     const int &v2272() const { return m_56.m_2216; }
@@ -631,8 +624,8 @@ private:
     int m_1480;
     int m_1484;
     int m_1488;
-    CHBPairList m_1492;
-    CHBPairList m_1508;
+    CHBStringList m_1492;
+    CHBStringList m_1508;
     CHBString m_1524;
     int m_1528;
     CatalogValueT m_1532;
@@ -666,8 +659,8 @@ private:
     CatalogValueF m_2660;
     CHBString m_2764;
     int m_2768;
-    CHBPairList m_2772;
-    CHBPairList m_2788;
+    CHBStringList m_2772;
+    CHBStringList m_2788;
     int m_2804;
     int m_2808;
     int m_2812;

@@ -3,14 +3,7 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBString.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class SessionValueC {
 public:
@@ -32,9 +25,9 @@ struct SessionAttributes {
     const SessionValueD &v0() const { return m_0; }
     const SessionValueC &v8() const { return m_8; }
     const int &v28() const { return m_28; }
-    const CHBPairList &v32() const { return m_32; }
+    const CHBStringList &v32() const { return m_32; }
     const int &v48() const { return m_48; }
-    const CHBPairList &v52() const { return m_52; }
+    const CHBStringList &v52() const { return m_52; }
     const int &v68() const { return m_68; }
     const int &v72() const { return m_72; }
     const char &v76() const { return m_76; }
@@ -52,9 +45,9 @@ struct SessionAttributes {
     SessionValueD m_0;
     SessionValueC m_8;
     int m_28;
-    CHBPairList m_32;
+    CHBStringList m_32;
     int m_48;
-    CHBPairList m_52;
+    CHBStringList m_52;
     int m_68;
     int m_72;
     char m_76;
@@ -76,9 +69,9 @@ public:
     const SessionValueD &v56() const { return m_56.m_0; }
     const SessionValueC &v64() const { return m_56.m_8; }
     const int &v84() const { return m_56.m_28; }
-    const CHBPairList &v88() const { return m_56.m_32; }
+    const CHBStringList &v88() const { return m_56.m_32; }
     const int &v104() const { return m_56.m_48; }
-    const CHBPairList &v108() const { return m_56.m_52; }
+    const CHBStringList &v108() const { return m_56.m_52; }
     const int &v124() const { return m_56.m_68; }
     const int &v128() const { return m_56.m_72; }
     const char &v132() const { return m_56.m_76; }
@@ -116,9 +109,9 @@ private:
     SessionValueD m_100;
     SessionValueC m_108;
     int m_128;
-    CHBPairList m_132;
+    CHBStringList m_132;
     int m_148;
-    CHBPairList m_152;
+    CHBStringList m_152;
     char m_168[76];
     int m_244;
     int m_248;

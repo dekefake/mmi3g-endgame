@@ -3,14 +3,7 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBString.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CStringList {
 public:
@@ -38,7 +31,7 @@ struct DownloadAttributes {
     const CHBString &v40() const { return m_40; }
     const CStringList &v44() const { return m_44; }
     const CStringList &v60() const { return m_60; }
-    const CHBPairList &v76() const { return m_76; }
+    const CHBStringList &v76() const { return m_76; }
     const CHBString &v92() const { return m_92; }
 
     int m_0;
@@ -50,7 +43,7 @@ struct DownloadAttributes {
     CHBString m_40;
     CStringList m_44;
     CStringList m_60;
-    CHBPairList m_76;
+    CHBStringList m_76;
     CHBString m_92;
 };
 
@@ -65,7 +58,7 @@ public:
     const CHBString &v96() const { return m_56.m_40; }
     const CStringList &v100() const { return m_56.m_44; }
     const CStringList &v116() const { return m_56.m_60; }
-    const CHBPairList &v132() const { return m_56.m_76; }
+    const CHBStringList &v132() const { return m_56.m_76; }
     const CHBString &v148() const { return m_56.m_92; }
     const DownloadAttributes &attributes() const { return m_56; }
 
@@ -98,7 +91,7 @@ private:
     CHBString m_184;
     CStringList m_188;
     CStringList m_204;
-    CHBPairList m_220;
+    CHBStringList m_220;
     CHBString m_236;
 };
 

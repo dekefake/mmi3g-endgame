@@ -2,17 +2,11 @@
 #pragma interface
 
 #include "CHBString.h"
-
-class CHBPairList
-{
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct SDestinationsInfo {
-    CHBPairList m_names;
-    CHBPairList m_values;
+    CHBStringList m_names;
+    CHBStringList m_values;
     int m_count;
     CHBString m_title;
 };
@@ -29,13 +23,13 @@ public:
 class CGSNavDestinationsInfoAttribute
 {
 public:
-    void set(const CHBPairList &names, const CHBPairList &values, int count,
+    void set(const CHBStringList &names, const CHBStringList &values, int count,
              const CHBString &title) __asm__("FUN_08dbfdc0");
     CAttributeListener *m_listener;
     SDestinationsInfo *m_info;
 };
 
-void CGSNavDestinationsInfoAttribute::set(const CHBPairList &names, const CHBPairList &values, int count,
+void CGSNavDestinationsInfoAttribute::set(const CHBStringList &names, const CHBStringList &values, int count,
                                           const CHBString &title)
 {
     m_info->m_names = names;

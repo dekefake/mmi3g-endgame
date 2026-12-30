@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBMemoryStream.h"
 
 struct CHBProxy {
     char m_0[16];
@@ -15,11 +17,6 @@ struct CProfileVersion {
     short m_0[3];
 };
 
-struct CProfileData {
-    CProfileData &operator=(const CProfileData &other) __asm__("FUN_0807d6b4");
-    int m_0[6];
-};
-
 void proxyTrack(CHBProxy *self, unsigned event, int sequence, void *client) __asm__("FUN_08094130");
 void proxySend(CHBProxy *self, char *message) __asm__("FUN_08093164");
 char *newRequest(CHBProxy *self, int request) __asm__("FUN_090304ec");
@@ -29,7 +26,7 @@ static inline void put(char &destination, const char &value) { destination = val
 int requestProfileData(CHBProxy *self, void *client, const CProfileText &name, char profile, char module)
     __asm__("FUN_090305d4");
 int requestSetProfileData(CHBProxy *self, void *client, const CProfileText &name, char profile, char module,
-                          const CProfileVersion &version, const CProfileData &data, const int &size,
+                          const CProfileVersion &version, const CHBMemoryStream &data, const int &size,
                           const int &checksum) __asm__("FUN_09030650");
 
 int requestProfileData(CHBProxy *self, void *client, const CProfileText &name, char profile, char module)
@@ -45,7 +42,7 @@ int requestProfileData(CHBProxy *self, void *client, const CProfileText &name, c
 }
 
 int requestSetProfileData(CHBProxy *self, void *client, const CProfileText &name, char profile, char module,
-                          const CProfileVersion &version, const CProfileData &data, const int &size,
+                          const CProfileVersion &version, const CHBMemoryStream &data, const int &size,
                           const int &checksum)
 {
     proxyTrack(self, 0x80000005, ++self->m_16, client);
@@ -55,7 +52,7 @@ int requestSetProfileData(CHBProxy *self, void *client, const CProfileText &name
     put(message[60], profile);
     put(message[68], module);
     *(CProfileVersion *)(message + 70) = version;
-    *(CProfileData *)(message + 76) = data;
+    *(CHBMemoryStream *)(message + 76) = data;
     *(int *)(body + 44) = size;
     *(int *)(body + 48) = checksum;
     *(int *)(message + 52) = self->m_16;

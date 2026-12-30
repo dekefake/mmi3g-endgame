@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 struct CSwdlString {
     CSwdlString &operator=(const CSwdlString &other) __asm__("FUN_08609dd0");
@@ -24,12 +25,6 @@ struct CPart5685c {
     CPart5685c &operator=(const CPart5685c &other) __asm__("FUN_0865685c");
 
     int m_data[5];
-};
-
-struct CHBPairList {
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-    int m_data[4];
 };
 
 struct SSwdlDevice {
@@ -105,8 +100,8 @@ struct CSwdlSelectionAttribute {
     CSwdlSelectionAttribute &operator=(const CSwdlSelectionAttribute &other) __asm__("FUN_08728218");
 
     CHBString m_0;
-    CHBPairList m_4;
-    CHBPairList m_20;
+    CHBStringList m_4;
+    CHBStringList m_20;
 };
 
 SSwdlDevice &SSwdlDevice::operator=(const SSwdlDevice &other)

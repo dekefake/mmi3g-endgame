@@ -3,6 +3,7 @@
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CBluetoothPresCtrl.h"
 #include "CHBTraceMacros.h"
+#include "CHBTraceCommand.h"
 
 enum {
     TELD_NO_PHONE = 0,
@@ -53,13 +54,6 @@ inline int isspace(int c)
 {
     return _Ctype[c] & CT_SPACE;
 }
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void setResult(const CHBTraceArg &arg, const CHBString &value) __asm__("FUN_0807c2c4");
-};
 
 extern const CHBTraceInfo traceGetCollisiongroup __asm__("d_09cfc09c");
 extern const CHBTraceInfo traceGetPriority __asm__("d_09cfc090");

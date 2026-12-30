@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/audio */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/audio -Isrc/MMI3GApplication/hb */
 
-class CHBByteStream {
-public:
-    CHBByteStream &operator=(const CHBByteStream &other) __asm__("FUN_0807d6b4");
-    int m_type;
-    int m_data[5];
-};
+#include "CHBMemoryStream.h"
 
 struct SProfileItemBase {
     SProfileItemBase &operator=(const SProfileItemBase &other) __asm__("FUN_0836bf20");
@@ -13,7 +8,7 @@ struct SProfileItemBase {
 };
 
 struct SProfileItem : public SProfileItemBase {
-    CHBByteStream m_stream;
+    CHBMemoryStream m_stream;
 };
 
 struct SProfileTreble : public SProfileItem {

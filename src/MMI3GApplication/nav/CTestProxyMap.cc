@@ -1,20 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x0993c2e8 .LC1=0x0993c328 .LC2=0x0993c468 .LC3=0x0993c4a4 .LC4=0x0993c4e4 .LC5=0x0993c524 .LC6=0x0993c568 .LC7=0x0993c5a0 .LC8=0x0993c664 .LC9=0x0993c698 */
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
-class CHBTraceArg;
-class CHBTraceCommand;
 class CSGBluetooth;
 class CTestProxyMap;
-
-class CHBTraceArg {
-public:
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
-};
 
 class CSGBluetooth {
 public:

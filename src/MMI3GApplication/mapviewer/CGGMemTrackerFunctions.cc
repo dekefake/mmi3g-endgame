@@ -1,13 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CFloatListC1ERS_=0x081129bc _ZN15CNavGeoPositionC1ERS_=0x08340424 _ZN20CGMapRestrictionInfoC1ER24CGMapRestrictionInfoData=0x08d66cd0 _ZN14CMapTypeScalesC1ER18CMapTypeScalesData=0x08d67664 */
-class CGMapRestrictionInfoData;
-class CHBTraceArg;
-class CMapTypeScalesData;
 
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-};
+#include "CHBTraceCommand.h"
+
+class CGMapRestrictionInfoData;
+class CMapTypeScalesData;
 
 class CGGMemTracker {
 public:

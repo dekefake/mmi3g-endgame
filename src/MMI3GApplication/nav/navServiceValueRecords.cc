@@ -1,12 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
-
-struct CHBByteBuffer {
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-    int m_data[6];
-};
+#include "CHBMemoryStream.h"
+#include "CHBStringList.h"
 
 struct CSyncSource {
     CSyncSource &operator=(const CSyncSource &other) __asm__("FUN_081c4388");
@@ -22,12 +18,6 @@ struct CPartcafac {
 
 struct CNavLocation {
     CNavLocation &operator=(const CNavLocation &other) __asm__("FUN_081b03bc");
-
-    int m_data;
-};
-
-struct CHBPairList {
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
     int m_data;
 };
@@ -58,7 +48,7 @@ struct SNavBufferItem {
     short m_8;
     CHBString m_12;
     int m_16;
-    CHBByteBuffer m_20;
+    CHBMemoryStream m_20;
     int m_44;
 };
 
@@ -73,7 +63,7 @@ struct SSourceBufferItem {
     SSourceBufferItem &operator=(const SSourceBufferItem &other) __asm__("FUN_081c8e48");
 
     char m_0;
-    CHBByteBuffer m_4;
+    CHBMemoryStream m_4;
 };
 
 struct SSourceValueItem {
@@ -94,14 +84,14 @@ struct CNavParam17 {
     CNavParam17 &operator=(const CNavParam17 &other) __asm__("FUN_081cfe5c");
 
     short m_0;
-    CHBByteBuffer m_4;
+    CHBMemoryStream m_4;
 };
 
 struct CNavParam21 {
     CNavParam21 &operator=(const CNavParam21 &other) __asm__("FUN_081cfed4");
 
     char m_0;
-    CHBByteBuffer m_4;
+    CHBMemoryStream m_4;
 };
 
 struct CNavRouteValue {
@@ -135,7 +125,7 @@ struct CNavParam25 {
     int m_4;
     int m_8;
     int m_12;
-    CHBPairList m_16;
+    CHBStringList m_16;
 };
 
 struct CZoomFormat {

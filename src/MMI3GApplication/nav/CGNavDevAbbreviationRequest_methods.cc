@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN27CGNavDevAbbreviationRequestC1ERKS_=0x08d9c92c _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
 #include "CHBByteList.h"
+#include "CHBStringList.h"
 
 class CGNavDevContext {
 public:
@@ -53,19 +54,12 @@ public:
     int m_8;
 };
 
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-    char m_data0[16];
-};
-
 class SData4 {
 public:
     signed char m_0;
     char m_unused1[3];
     int m_4;
-    CHBPairList m_8;
+    CHBStringList m_8;
     CHBByteList m_24;
 };
 
@@ -74,7 +68,7 @@ public:
     signed char m_0;
     char m_unused1[3];
     int m_4;
-    CHBPairList m_8;
+    CHBStringList m_8;
     CHBByteList m_24;
 };
 

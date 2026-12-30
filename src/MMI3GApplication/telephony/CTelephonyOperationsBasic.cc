@@ -2,22 +2,11 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
-class CHBTraceArg;
-class CHBTraceCommand;
 class CPhonePart14;
 class CTelStub;
 class CTelephonyPresCtrlDebug;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-};
-
-class CHBTraceArg {
-public:
-};
 
 class CTelStub {
 public:

@@ -1,17 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 __movstrSI12_i4=0x0804d180 */
 #include "CHBProxy.h"
+#include "CHBMemoryStream.h"
 
 struct CProxyHandle {
     int m_0[3];
-};
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0;
 };
 
 class CNavValue81d59f6 {
@@ -99,7 +92,7 @@ struct CSNCNavPositioningValues {
     int m_324;
     int m_328;
     int m_332;
-    CHBByteBuffer m_336;
+    CHBMemoryStream m_336;
 };
 
 class CSNCNavPositioningEvent : public CHBProxyMessage {
@@ -132,7 +125,7 @@ private:
     int m_488;
     int m_492;
     int m_496;
-    CHBByteBuffer m_500;
+    CHBMemoryStream m_500;
 };
 
 void CSNCNavPositioningProxy::onMessage(const CSNCNavPositioningEvent &message)

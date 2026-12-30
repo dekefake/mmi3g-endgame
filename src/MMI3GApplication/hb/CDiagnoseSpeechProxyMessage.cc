@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 #include "CHBString.h"
 #include "CInterfaceVersion.h"
-
-class CHBBuffer {
-public:
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct DiagnoseSpeechReplyMap {
     char m_0[28];
@@ -22,13 +15,13 @@ struct DiagnoseSpeechData {
     const CHBString &v0() const { return m_0; }
     const CHBString &v4() const { return m_4; }
     const int &v8() const { return m_8; }
-    const CHBBuffer &v12() const { return m_12; }
+    const CHBStringList &v12() const { return m_12; }
     const CHBString &v28() const { return m_28; }
     const CHBString &v32() const { return m_32; }
     const CHBString &v36() const { return m_36; }
-    const CHBBuffer &v40() const { return m_40; }
+    const CHBStringList &v40() const { return m_40; }
     const CHBString &v56() const { return m_56; }
-    const CHBBuffer &v60() const { return m_60; }
+    const CHBStringList &v60() const { return m_60; }
     const short &v76() const { return m_76; }
     const short &v78() const { return m_78; }
     const short &v80() const { return m_80; }
@@ -40,13 +33,13 @@ struct DiagnoseSpeechData {
     CHBString m_0;
     CHBString m_4;
     int m_8;
-    CHBBuffer m_12;
+    CHBStringList m_12;
     CHBString m_28;
     CHBString m_32;
     CHBString m_36;
-    CHBBuffer m_40;
+    CHBStringList m_40;
     CHBString m_56;
-    CHBBuffer m_60;
+    CHBStringList m_60;
     short m_76;
     short m_78;
     short m_80;
@@ -83,13 +76,13 @@ private:
     CHBString m_100;
     CHBString m_104;
     int m_108;
-    CHBBuffer m_112;
+    CHBStringList m_112;
     CHBString m_128;
     CHBString m_132;
     CHBString m_136;
-    CHBBuffer m_140;
+    CHBStringList m_140;
     CHBString m_156;
-    CHBBuffer m_160;
+    CHBStringList m_160;
     short m_176;
     short m_178;
     short m_180;

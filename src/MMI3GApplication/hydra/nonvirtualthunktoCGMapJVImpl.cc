@@ -1,11 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CGMapViewerJVProxy;
-class CHBTraceArg;
 
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-};
+#include "CHBTraceCommand.h"
+
+class CGMapViewerJVProxy;
 
 extern CHBTraceArg g_traceArg __asm__("d_09a6c2d4");
 extern CHBTraceCommand g_traceCommand __asm__("d_09a6c2e4");

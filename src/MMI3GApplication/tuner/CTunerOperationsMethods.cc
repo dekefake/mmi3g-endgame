@@ -1,22 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x0971448c .LC1=0x097144a8 .LC2=0x097144bc */
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
-class CHBTraceArg;
-class CHBTraceCommand;
 class CSPHPersistenceData;
 class CTVTunerConsoleClient;
 class CTVTunerProxy;
 class DABTunerStubValueB;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
-};
-
-class CHBTraceArg {
-public:
-};
 
 class CTVTunerProxy {
 public:

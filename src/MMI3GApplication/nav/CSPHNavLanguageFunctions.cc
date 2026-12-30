@@ -2,8 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
-
-class CHBTraceArg;
+#include "CHBTraceCommand.h"
 
 class CSPHNavLanguage {
 public:
@@ -18,11 +17,6 @@ public:
     int m_pad2[5];
     int m_value;
     signed char m_flag;
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
 };
 
 extern CSPHNavLanguage *g_navLanguage __asm__("d_09a37a78");

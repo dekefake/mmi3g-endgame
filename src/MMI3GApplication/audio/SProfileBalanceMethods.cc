@@ -1,13 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBMemoryStream.h"
 
 class SProfileVolume;
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-    int m_0;
-};
 
 class CPersistentData {
 public:
@@ -21,7 +16,7 @@ public:
     SProfileVolume &operator=(const SProfileVolume &item) __asm__("FUN_0836bf5c");
 
 private:
-    CHBByteBuffer m_24;
+    CHBMemoryStream m_24;
 };
 
 SProfileVolume &SProfileVolume::operator=(const SProfileVolume &item)

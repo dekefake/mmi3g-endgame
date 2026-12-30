@@ -2,27 +2,20 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CHBProxy.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    char m_0[16];
-};
+#include "CHBStringList.h"
 
 class CSGBTTelephonyProxyData {
 public:
     const int &value100() const { return m_value100; }
     const int &value104() const { return m_value104; }
     const int &value108() const { return m_value108; }
-    const CHBPairList &pairs() const { return m_pairs; }
+    const CHBStringList &pairs() const { return m_pairs; }
 
 private:
     int m_value100;
     int m_value104;
     int m_value108;
-    CHBPairList m_pairs;
+    CHBStringList m_pairs;
 };
 
 class CSGBTTelephonyProxyMessage : public CHBProxyMessage {
@@ -41,7 +34,7 @@ private:
     int m_value100;
     int m_value104;
     int m_value108;
-    CHBPairList m_pairs;
+    CHBStringList m_pairs;
 };
 
 void CSGBTTelephonyProxy::handleMessage(const CSGBTTelephonyProxyMessage &message)

@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 
+#include "CHBStringList.h"
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 extern const char file_093cd400[] __asm__("s_093cd400");
@@ -2613,12 +2615,8 @@ void copy084ab3f4(E084ab3f4 *dst, const E084ab3f4 *src, int n)
         dst[n] = src[n];
 }
 
-struct E084c5f1c {
-    E084c5f1c &operator=(const E084c5f1c &e) __asm__("FUN_080b1208");
-    char m_d[16];
-};
-void copy084c5f1c(E084c5f1c *dst, const E084c5f1c *src, int n) __asm__("FUN_084c5f1c");
-void copy084c5f1c(E084c5f1c *dst, const E084c5f1c *src, int n)
+void copy084c5f1c(CHBStringList *dst, const CHBStringList *src, int n) __asm__("FUN_084c5f1c");
+void copy084c5f1c(CHBStringList *dst, const CHBStringList *src, int n)
 {
     if ((dst == 0 || src == 0 || n < 0) != 0) {
         hbAssertFailed(51, file_0953bfbc);

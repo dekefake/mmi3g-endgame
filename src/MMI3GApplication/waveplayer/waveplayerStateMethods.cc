@@ -3,6 +3,7 @@
 #pragma interface
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo traceWaveStopConfirmed __asm__("d_09cdff00");
 extern const char sWaveStopConfirmed[] __asm__("s_0955735c");
@@ -13,12 +14,6 @@ extern const char sWavePlayingLocked[] __asm__("s_09559994");
 extern const CHBTraceInfo traceWaveRequestPlay __asm__("d_09cdff90");
 extern const char sWaveRequestPlay[] __asm__("s_09559f4c");
 
-struct CWaveFileStringList {
-    CWaveFileStringList &operator=(const CWaveFileStringList &other) __asm__("FUN_080b1208");
-
-    int m_0;
-};
-
 struct CWaveFileEntry {
     CWaveFileEntry &operator=(const CWaveFileEntry &other) __asm__("FUN_085446a4");
 
@@ -26,8 +21,7 @@ struct CWaveFileEntry {
     int m_id;
     int m_type;
     CHBString m_path;
-    CWaveFileStringList m_files;
-    int m_pad1[3];
+    CHBStringList m_files;
     int m_loopBegin;
     int m_loopEnd;
 };

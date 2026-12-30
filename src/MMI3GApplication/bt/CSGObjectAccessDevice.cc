@@ -3,13 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBStringList.h"
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-};
+#include "CHBTraceCommand.h"
 
 class CGcfApiBase {
 public:

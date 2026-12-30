@@ -3,18 +3,11 @@
 
 #include "CHBProxy.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CStringList {
 public:
     CStringList &operator=(const CStringList &other) __asm__("FUN_0832d5f8");
-
-private:
-    int m_0[4];
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
 private:
     int m_0[4];
@@ -56,11 +49,11 @@ public:
     const int &value384() const { return m_value384; }
     const int &value388() const { return m_value388; }
     const CStringList &texts392() const { return m_texts392; }
-    const CHBPairList &pairs408() const { return m_pairs408; }
-    const CHBPairList &pairs424() const { return m_pairs424; }
+    const CHBStringList &pairs408() const { return m_pairs408; }
+    const CHBStringList &pairs424() const { return m_pairs424; }
     const int &value440() const { return m_value440; }
     const CStringList &texts444() const { return m_texts444; }
-    const CHBPairList &pairs460() const { return m_pairs460; }
+    const CHBStringList &pairs460() const { return m_pairs460; }
     const int &value476() const { return m_value476; }
     const CIdList &ids480() const { return m_ids480; }
 
@@ -91,11 +84,11 @@ private:
     int m_value384;
     int m_value388;
     CStringList m_texts392;
-    CHBPairList m_pairs408;
-    CHBPairList m_pairs424;
+    CHBStringList m_pairs408;
+    CHBStringList m_pairs424;
     int m_value440;
     CStringList m_texts444;
-    CHBPairList m_pairs460;
+    CHBStringList m_pairs460;
     int m_value476;
     CIdList m_ids480;
 };
@@ -140,11 +133,11 @@ private:
     int m_value384;
     int m_value388;
     CStringList m_texts392;
-    CHBPairList m_pairs408;
-    CHBPairList m_pairs424;
+    CHBStringList m_pairs408;
+    CHBStringList m_pairs424;
     int m_value440;
     CStringList m_texts444;
-    CHBPairList m_pairs460;
+    CHBStringList m_pairs460;
     int m_value476;
     CIdList m_ids480;
 };
