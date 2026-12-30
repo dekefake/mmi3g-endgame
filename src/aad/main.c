@@ -65,13 +65,13 @@ extern const char aa_hu_key[];
 #define HOLD_MS 180000
 #define HOLD_FRESH_MS 6000
 #define PHONE_WAIT_MS 20000
+#define CAR_WAIT_MS 5000
 #define HOLD_PACKAGE "START_RECLAIM"
 #define EARLY_TICK_MS 1000
 #define TRAIL_SWITCH "/HBpersistence/aa_trail"
 #define TRAIL_FILE "/HBpersistence/aad_trail.log"
 #define TRAIL_OLD "/HBpersistence/aad_trail.old"
 #define TRAIL_MAX 131072
-#define CAR_FILE "/HBpersistence/aa_car"
 #define WHEEL_FILE "/HBpersistence/aa_wheel"
 #define WHEEL_STALE_US 2000000ULL
 #define WHEEL_SEND_US 500000ULL
@@ -199,6 +199,14 @@ static struct {
 	unsigned key_big_ms;
 	unsigned key_big_n;
 } g;
+
+static struct {
+	pthread_mutex_t lock;
+	pthread_cond_t cond;
+	int known;
+	int rhd;
+	char model[32];
+} car = { PTHREAD_MUTEX_INITIALIZER };
 
 static pthread_mutex_t play_lock = PTHREAD_MUTEX_INITIALIZER;
 
@@ -1712,6 +1720,33 @@ static void hmi_key(char type, int code, int a, int b, long stamp)
 		turn_mode(t1);
 }
 
+static void car_coding(const char *v)
+{
+	pthread_mutex_lock(&car.lock);
+	car.rhd = v[0] == '1';
+	snprintf(car.model, sizeof(car.model), "%s", v[0] && v[1] ? v + 2 : "");
+	car.known = 1;
+	pthread_cond_signal(&car.cond);
+	pthread_mutex_unlock(&car.lock);
+}
+
+static void car_await(void)
+{
+	struct timespec t;
+	int rc = 0;
+
+	clock_gettime(CLOCK_MONOTONIC, &t);
+	t.tv_sec += CAR_WAIT_MS / 1000;
+	pthread_mutex_lock(&car.lock);
+	while (!car.known && !rc)
+		rc = pthread_cond_timedwait(&car.cond, &car.lock, &t);
+	if (car.known)
+		logmsg("car: %s, driver on the %s", car.model[0] ? car.model : "model unknown", car.rhd ? "right" : "left");
+	else
+		logmsg("car: no coding from the HMI in %d ms, driver on the left", CAR_WAIT_MS);
+	pthread_mutex_unlock(&car.lock);
+}
+
 static void hmi_line(char *line)
 {
 	if (line[0] == 'K' && line[1] == ' ') {
@@ -1730,6 +1765,8 @@ static void hmi_line(char *line)
 	} else if (!strcmp(line, "QUIT")) {
 		logmsg("hmi > QUIT");
 		kill(getpid(), SIGTERM);
+	} else if (!strncmp(line, "CAR ", 4)) {
+		car_coding(line + 4);
 	} else if (!strncmp(line, "SHOWN ", 6)) {
 		shown(atoi(line + 6) != 0);
 	} else if (!strncmp(line, "AM ", 3)) {
@@ -1877,23 +1914,16 @@ static void meter(void)
 	g.meter_aus = 0;
 }
 
-static void read_car(struct aa_config *cfg)
+static void car_config(struct aa_config *cfg)
 {
-	static char car[48];
-	int fd = open(CAR_FILE, O_RDONLY);
-	ssize_t n = fd < 0 ? -1 : read(fd, car, sizeof(car) - 1);
-	char *side;
+	static char model[sizeof(car.model)];
 
-	if (fd >= 0)
-		close(fd);
-	car[n > 0 ? n : 0] = 0;
-	side = strchr(car, '\n');
-	if (side) {
-		*side++ = 0;
-		cfg->right_hand_drive = !strncmp(side, "RHD", 3);
-	}
-	if (car[0])
-		cfg->model = car;
+	pthread_mutex_lock(&car.lock);
+	strcpy(model, car.model);
+	cfg->right_hand_drive = car.rhd;
+	pthread_mutex_unlock(&car.lock);
+	if (model[0])
+		cfg->model = model;
 }
 
 static void session_state(void)
@@ -1933,7 +1963,7 @@ static void run_session(void)
 	io.entropy = entropy;
 	io.defer_video_ack = (g.ack_lag_ms > 0 || g.ack_aus > 0) && g.tcp;
 
-	read_car(&cfg);
+	car_config(&cfg);
 	if (!g.audio.media_offer)
 		cfg.features &= ~AA_FEAT_MEDIA_AUDIO;
 	feedrm_reset();
@@ -1962,7 +1992,8 @@ static void run_session(void)
 	g.pause_wait_idr = 0;
 	if (g.crop_w && g.crop_w < cfg.touch_w)
 		cfg.margin_w = cfg.touch_w - g.crop_w;
-	logmsg("sensors 0x%x, car %s %s", cfg.sensors, cfg.name, cfg.model);
+	logmsg("sensors 0x%x, car %s %s, driver on the %s", cfg.sensors, cfg.name, cfg.model,
+	       cfg.right_hand_drive ? "right" : "left");
 	g.aa = aa_new(&cfg, &io, aa_hu_cert, aa_hu_key);
 	if (g.aa)
 		car_state(g.aa);
@@ -2198,6 +2229,7 @@ int main(int argc, char **argv)
 {
 	static char url[300];
 	static sigset_t sigs;
+	pthread_condattr_t ca;
 	pthread_t t;
 	int i, seconds = 0, meter_ms = -1;
 	uint64_t start;
@@ -2362,6 +2394,9 @@ int main(int argc, char **argv)
 	pthread_mutex_init(&g.graph_lock, NULL);
 	pthread_cond_init(&g.graph_cond, NULL);
 	pthread_mutex_init(&g.hmi_lock, NULL);
+	pthread_condattr_init(&ca);
+	pthread_condattr_setclock(&ca, CLOCK_MONOTONIC);
+	pthread_cond_init(&car.cond, &ca);
 	if (pipe(g.wake) == 0) {
 		fcntl(g.wake[0], F_SETFL, O_NONBLOCK);
 		fcntl(g.wake[1], F_SETFL, O_NONBLOCK);
@@ -2418,6 +2453,7 @@ int main(int argc, char **argv)
 		return 1;
 	audio_prio();
 	early_start();
+	car_await();
 
 	start = now_us(NULL);
 	for (;;) {

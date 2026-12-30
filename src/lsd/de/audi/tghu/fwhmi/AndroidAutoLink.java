@@ -15,7 +15,6 @@ import de.audi.tghu.navi.app.command.DSIResponseContainer;
 import de.audi.tghu.navi.app.guidance.ClusterService;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -44,7 +43,6 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
     static final int SOUND_KEY = 12;
     static final int HOME_KEY = 9;
     static final String OFF_FILE = "/HBpersistence/aa_off";
-    static final String CAR_FILE = "/HBpersistence/aa_car";
     private static AndroidAutoLink instance;
     private boolean skipShown;
     private static volatile boolean off = new File(OFF_FILE).exists();
@@ -542,37 +540,9 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         return null;
     }
 
-    private void saveCar() {
+    private void sendCar() {
         String string = AndroidAutoLink.carModel();
-        if (SysConst.getSysConst(54) == 1) {
-            string = (string == null ? "" : string) + "\nRHD";
-        }
-        File file = new File(CAR_FILE);
-        try {
-            if (string == null) {
-                if (file.delete()) {
-                    this.log("car unknown");
-                }
-                return;
-            }
-            byte[] byArray = string.getBytes("UTF-8");
-            if (file.length() == (long)byArray.length) {
-                byte[] byArray2 = new byte[byArray.length];
-                FileInputStream fileInputStream = new FileInputStream(file);
-                int n = fileInputStream.read(byArray2);
-                fileInputStream.close();
-                if (n == byArray.length && new String(byArray2, "UTF-8").equals(string)) {
-                    return;
-                }
-            }
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            fileOutputStream.write(byArray);
-            fileOutputStream.close();
-            this.log("car " + string.replace('\n', ' '));
-        }
-        catch (Throwable throwable) {
-            this.log("car file: " + throwable);
-        }
+        this.send("CAR " + (SysConst.getSysConst(54) == 1 ? 1 : 0) + " " + (string == null ? "" : string));
     }
 
     public void run() {
@@ -613,7 +583,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
             this.log("android auto off, QUIT");
             this.send("QUIT");
         }
-        this.saveCar();
+        this.sendCar();
         this.amListen();
         this.sendState();
         try {
@@ -982,7 +952,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         }
         try {
             synchronized (socket) {
-                socket.getOutputStream().write((string + "\n").getBytes());
+                socket.getOutputStream().write((string + "\n").getBytes("UTF-8"));
             }
         }
         catch (Throwable throwable) {

@@ -2409,14 +2409,16 @@ others have no Android Auto sensor in aasdk.
 
 Service discovery names the car `Audi` with the model from the unit's coding. `AndroidAutoLink` decodes `SysConst`
 30 (platform: 3 B8, 4 Q5), 27 (body: 0 sedan, 1 Avant, 2 Cabriolet, 3 Coupé) and 49 (line: 1 S, 2 RS) into `A4`,
-`A4 Avant`, `A5 Cabriolet`, `A5 Coupé`, their S and RS models, `Q5` or `SQ5`, and writes it to `/HBpersistence/aa_car`
-when `aad` connects, only when it changed. `aad` reads the file at each session start, so the name the phone keeps
-stays the same; without the file (first start, body codes 4-6, other platforms) the model is `MMI 3G`. The head unit
-model is `MMI 3G High`.
+`A4 Avant`, `A5 Cabriolet`, `A5 Coupé`, their S and RS models, `Q5` or `SQ5`, and sends it with the steering side as
+`CAR <0|1> <model>` (1: right-hand drive, `SysConst` 54) first thing when `aad` connects; the model is empty for body
+codes 4-6 and other platforms, which gives `MMI 3G`. The head unit model is `MMI 3G High`.
 
 Field 6 of service discovery is the driver's position (0 left, 1 right, 2 centre, 3 unknown), not the "left-hand
-drive" bool of older aasdk definitions; the phone puts its sidebar on that side. It is left unless the steering wheel
-coding (`SysConst` 54) is 1: then `aa_car` has a second line `RHD`, also when the model is unknown (empty first line).
+drive" bool of older aasdk definitions; the phone puts its sidebar on that side.
+
+Service discovery is answered once per session, so `aad` waits for the `CAR` line at its start, before it looks for
+the phone, for at most 5 s; then it goes on with `MMI 3G` and the driver on the left (`car: no coding from the HMI`).
+In the car logs up to 2026-12-28 the HMI connected 0.05 to 0.6 s after `aad starting`, before the first `usb insert`.
 
 ### Sensors
 
