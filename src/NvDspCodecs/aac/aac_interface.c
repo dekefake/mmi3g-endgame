@@ -180,9 +180,10 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
 {
     AacObject *object = (AacObject *)handle;
     int error;
+    AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
 
-    if (out_args && out_args->size > (int)sizeof out_args->size) {
-        memset(&out_args->extended_error, 0, out_args->size - sizeof out_args->size);
+    if (extended && extended->base.size > (int)sizeof extended->base.size) {
+        memset(&extended->base.extended_error, 0, extended->base.size - sizeof extended->base.size);
     }
     if (aac_check_handle(handle)) {
         return -1;
@@ -203,24 +204,26 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
         error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], &object->tables,
                                 object->reserved_table, object->unknown_516);
     }
-    switch (out_args->size) {
-    case sizeof(AacExtendedOutArgs):
-        ((AacExtendedOutArgs *)out_args)->error = error;
-        if (error < 0) {
-            out_args->extended_error |= 1 << 15;
+    if (extended->base.size != sizeof(AacExtendedOutArgs)) {
+        if (extended->base.size != sizeof(AacOutArgs)) {
+            return -1;
         }
-        out_args->bytes_consumed = object->instance.state->bytes_consumed;
-        ((AacExtendedOutArgs *)out_args)->decoding = object->instance.state->decoding;
-        ((AacExtendedOutArgs *)out_args)->flushing = object->instance.state->flushing == 1 ? 1 : 0;
-        break;
-    case sizeof(AacOutArgs):
+        extended->base.bytes_consumed = object->instance.state->bytes_consumed;
         if (error < 0) {
-            out_args->extended_error |= 1 << 15;
+            extended->base.extended_error |= 1 << 15;
         }
-        out_args->bytes_consumed = object->instance.state->bytes_consumed;
-        break;
-    default:
-        return -1;
+    } else {
+        extended->base.bytes_consumed = object->instance.state->bytes_consumed;
+        extended->error = error;
+        if (error < 0) {
+            extended->base.extended_error |= 1 << 15;
+        }
+        extended->decoding = object->instance.state->decoding;
+        if (object->instance.state->flushing == 1) {
+            extended->flushing = 1;
+        } else {
+            extended->flushing = 0;
+        }
     }
     if (error < 0) {
         return -1;
