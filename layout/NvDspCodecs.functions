@@ -859,7 +859,7 @@
 80924090 a4 src/NvDspCodecs/h264/copy_plane.c .text 4.32 -o2 -ml3 -mt -mi10
 80924140 24 src/NvDspCodecs/h264/abort_decode.c .text 4.32 -o2 -ml3 -mt -mi10
 80924180 570 src/NvDspCodecs/h264/conceal_motion.c .text 4.32 -o2 -ml3 -mt -mi10
-80924700 360 src/NvDspCodecs/h264/frame_gap.c .gap=_fn_80924700 4.32 -o2 -ml3 -mt -mi10
+80924700 354 src/NvDspCodecs/h264/frame_gap.c .text 4.32 -o2 -ml3 -mt -mi10
 80924a60 ec src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_register_sections 4.32 -o2 -ml3 -mt -mi10
 80924b4c 4c src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_split_nal_units 4.32 -o2 -ml3 -mt -mi10
 80924b98 d0 src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_free 4.32 -o2 -ml3 -mt -mi10

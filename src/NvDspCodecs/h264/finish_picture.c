@@ -24,7 +24,7 @@
 #include "h264_mb.h"
 
 int h264bp_mark_reference(H264Decoder *decoder);
-void fn_80924700(H264Decoder *decoder, int frame_num);
+void h264bp_decode_gaps_in_frame_num(H264Decoder *decoder, int frame_num);
 void h264bp_release_current_buffer(H264Decoder *decoder);
 
 void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
@@ -56,7 +56,7 @@ void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
         if (idr || slice->has_mmco5)
             decoder->previous_ref_frame_num = 0;
         if (decoder->active_sps->gaps_in_frame_num_value_allowed_flag)
-            fn_80924700(decoder, frame_num);
+            h264bp_decode_gaps_in_frame_num(decoder, frame_num);
         previous->frame_num_offset = order->frame_num_offset;
         previous->unknown_1a = order->unknown_1a;
         previous->has_mmco5 = slice->has_mmco5;
