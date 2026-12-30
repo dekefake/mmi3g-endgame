@@ -1513,6 +1513,8 @@
 808fa590 h264mp_wrap_frame_nums
 808faac8 h264mp_flush_output
 808fb3a8 h264mp_mark_reference
+808fbb00 h264mp_add_pending
+808fbc58 h264mp_release_gap_entries
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc134 h264mp_sliding_window
 808fc4ec h264mp_do_mmco_for_gaps

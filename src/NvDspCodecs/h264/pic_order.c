@@ -25,12 +25,16 @@
 #include "h264_dpb.h"
 #include "h264_error.h"
 
+#ifdef H264_MAIN
+void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int frame_num, int unknown_c)
+#else
 void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int frame_num)
+#endif
 {
-    int (*map)[3] = decoder->poc_buf_id_map;
+    PocMapEntry *map = decoder->poc_buf_id_map;
     signed char i;
 
-    for (i = 0; i < MAX_PENDING; i++) {
+    for (i = 0; i < MAX_BUFFER_IDS; i++) {
         if (map[i][0] == -1) {
             if (GAP_FRAME_NUM == map[i][2])
                 decoder->dpb->gaps_deleted--;
@@ -39,10 +43,13 @@ void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int 
             map[i][0] = buf_id;
             map[i][1] = poc;
             map[i][2] = frame_num;
+#ifdef H264_MAIN
+            map[i][3] = unknown_c;
+#endif
             break;
         }
     }
-    if (MAX_PENDING == i)
+    if (MAX_BUFFER_IDS == i)
         H264(error)(ERROR_FRAME_NUM_GAP, decoder);
 }
 
@@ -51,8 +58,8 @@ void H264(release_gap_entries)(H264Decoder *decoder)
     signed char i;
     DpbManager *dpb = decoder->dpb;
 
-    for (i = 0; (i < MAX_PENDING) && dpb->gaps_deleted; i++) {
-        int (*map)[3] = decoder->poc_buf_id_map;
+    for (i = 0; (i < MAX_BUFFER_IDS) && dpb->gaps_deleted; i++) {
+        PocMapEntry *map = decoder->poc_buf_id_map;
         int *entry = map[i];
 
         if (GAP_FRAME_NUM == map[i][2]) {

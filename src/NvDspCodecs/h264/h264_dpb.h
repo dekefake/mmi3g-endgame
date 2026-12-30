@@ -31,8 +31,10 @@
 #define MAX_GAPS 16
 #ifdef H264_MAIN
 #define MAX_BUFFER_IDS 32
+typedef int PocMapEntry[4];
 #else
 #define MAX_BUFFER_IDS 16
+typedef int PocMapEntry[3];
 #endif
 #define INVALID_FRAME_NUM 0xfffffff
 #define GAP_FRAME_NUM 0x1fffffff
