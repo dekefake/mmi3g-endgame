@@ -741,8 +741,7 @@
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 808ecc40 108 src/NvDspCodecs/h264mp/error_mp.c .text 4.32 -o2 -ml3 -mt
-808eeb80 588 src/NvDspCodecs/h264mp/ref_pic_marking_mp.c .gap=_h264mp_ref_list_reordering 4.32 -o2 -ml3 -mt
-808ef108 380 src/NvDspCodecs/h264mp/ref_pic_marking_mp.c .text=_h264mp_dec_ref_pic_marking 4.32 -o2 -ml3 -mt
+808eeb80 908 src/NvDspCodecs/h264mp/ref_pic_marking_mp.c .text 4.32 -o2 -ml3 -mt
 808effa0 328 src/NvDspCodecs/h264mp/pred_weight_mp.c .text 4.32 -o2 -ml3 -mt
 808f02e0 9c src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_show_bits 4.32 -o2 -ml3 -mt
 808f037c 108 src/NvDspCodecs/h264mp/bitstream_mp.c .gap=_h264mp_read_bits 4.32 -o2 -ml3 -mt
