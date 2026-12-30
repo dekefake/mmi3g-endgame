@@ -153,6 +153,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   where the image's file does.
 - Exp-Golomb reads: the reader takes the `Bitstream *`, not the address of its position. Read into an `unsigned char` local, store `value + 4` in the field and
   check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
+- An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
+  from merging the two.
 - One address may have several names in `layout/NvDspCodecs.symbols` (`address name alias...`): the linker's section start symbols share the address of a function.
 
 ### Parked
@@ -209,7 +211,10 @@ Words that differ of the function's length, best draft:
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
 | `h264bp_finish_picture`, `h264bp_end_of_picture` | 126 of 128 (`slice`, `order`, `idr` want `a10`, `a11`, `a13`; all 120 declaration orders tried), 134 of 182 (the image keeps `previous_id` in a register with two conditional `mvk 254`, ours folds it) |
 | `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried |
-| `h264bp_decode_i_mbs`, `h264bp_update_qp`, `h264bp_skip_mb` | 201 of 273, 79 of 104, 71 of 113 the same |
+| `h264bp_decode_p_mbs`, `h264bp_decode_i_mbs` | 326 of 443 (`index` and `mb_type` swap `b10` and `b12`, load order at the loop end; the best one to retry), 166 of 273 (the image extends `next` to 16 bits later) |
+| `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` and keeps `decoder` in `a11`; 482 declaration orders tried), 201 of 452 (store order; 7 instructions too long) |
+| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (spill slot order; its call of 0x8098ef40 scores higher with `int` parameters), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
+| `h264bp_update_qp`, `h264bp_skip_mb` | 63 of 104 (stores come after the `chroma_qp` load), 70 of 113 (order of zero stores and copies) |
 | `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
 | `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried |
 | `h264bp_read_pcm_mb`, 0x80928594 | 138 of 163, 37 of 207 the same |
@@ -217,7 +222,7 @@ Words that differ of the function's length, best draft:
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders and 1,536 declaration orders tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
-| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
+| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 50 of 75 (the image keeps `decoder` in both `a10` and `b10`), 100 of 136, 86 of 144 |
 | `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
 | `aac_skip_bits`, `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move`, `aac_read_audio_specific_config`, `aac_control`, `aac_process`, `aac_alg_moved`, `aac_alg_alloc` | 28 of 39, 55 of 121 (the image walks pointers), 175 of 232, 63 of 114, 181 of 236, 178 of 189, 88 of 142, 98 of 139, 66 of 99 the same |
 | `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
