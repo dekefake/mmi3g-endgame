@@ -174,6 +174,8 @@ struct aa_location {
 	int has;
 };
 
+enum { AA_CLUSTER_IMAGE = 1, AA_CLUSTER_ENUM = 2 };
+
 struct aa_config {
 	const char *name;
 	const char *model;

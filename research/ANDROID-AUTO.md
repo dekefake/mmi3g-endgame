@@ -2504,8 +2504,9 @@ reading to find the scale.
 
 ### Turn-by-turn in the cluster
 
-`aad` advertises the navigation status service (channel 9: `minimum_interval_ms` 500, type IMAGE, 100×100×16, the
-values of Google's DHU) and the media playback status service (channel 10). Message IDs and fields are Google's "gal"
+`aad` advertises the navigation status service (channel 9: `minimum_interval_ms` 500, type ENUM: turn codes without
+pictures, which `aad` has no use for; Google's DHU asks for IMAGE, 100×100×16) and the media playback status
+service (channel 10). Message IDs and fields are Google's "gal"
 protos (aa-proxy-rs `src/protos/protos.proto`); aasdk has only the descriptor.
 
 | ID | Message | `aad` |
