@@ -802,7 +802,7 @@
 808fa110 148 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_fn_808fa110 4.32 -o2 -ml3 -mt
 808fa258 1d0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_fn_808fa258 4.32 -o2 -ml3 -mt
 808fa428 168 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_max_dpb_frames 4.32 -o2 -ml3 -mt
-808fa590 264 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_wrap_frame_nums 4.32 -o2 -ml3 -mt
+808fa590 264 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_wrap_frame_nums 4.32 -o2 -ml3 -mt
 808fa7f4 2d4 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_output_next 4.32 -o2 -ml3 -mt
 808faac8 2e0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_flush_output 4.32 -o2 -ml3 -mt
 808fada8 17c src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_is_new_picture 4.32 -o2 -ml3 -mt
@@ -1243,6 +1243,7 @@
 809c3760 a4 src/NvDspCodecs/ac3/ac3_state_reset.c .text 4.32 -o2 -ml3 -ms2
 809c7860 8 src/NvDspCodecs/divx3/divx3_memory_record_count.c .text:_divx3_memory_record_count 4.32 -o2 -ml3
 809c8960 24 src/NvDspCodecs/divx3/divx3_num_alloc.c .text:_divx3_alg_num_alloc 4.32 -o2 -ml3
+809cd400 470 src/NvDspCodecs/h264mp/extra_edge_strengths_mp.c .text 4.32 -o2 -ml3 -mt
 809d0560 83c src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_parse_bsi 4.32 -o2 -ml3
 809d0d9c 2c4 src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_read_bsi 4.32 -o2 -ml3
 809d1ac0 8 src/NvDspCodecs/cal/buf_alg.c .text=_buf_num_alloc 4.32 -o2 -mt -ml3

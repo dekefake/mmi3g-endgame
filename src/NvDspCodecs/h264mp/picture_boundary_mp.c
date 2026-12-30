@@ -1,3 +1,26 @@
+/*
+ * H.264 picture boundaries and output order
+ *
+ * Copyright (C) 2015 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ih264d_utils.c of libavc (https://github.com/ittiam-systems/libavc), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #define H264_MAIN
 #include "../h264/h264_codec.h"
 #include "../h264/h264_dpb.h"
@@ -102,22 +125,49 @@ int h264mp_max_dpb_frames(const SequenceParameterSet *sps, H264Decoder *decoder)
 
 void h264mp_wrap_frame_nums(H264Decoder *decoder)
 {
-    SequenceParameterSet *sps = decoder->active_sps;
-    DpbManager *dpb = decoder->dpb;
-    int frame_num = decoder->frame->frame_num;
-    int max_frame_num = sps->max_frame_num_mask + 1;
-    DpbInfo *node = dpb->st_head;
-    int i, number;
+    DpbManager *dpb;
+    DpbInfo *node;
+    signed char i;
+    int frame_num, max_frame_num;
+    int number;
+    unsigned char field = ((MainSliceHeader *)decoder->slice)->field_pic_flag;
 
+    max_frame_num = decoder->active_sps->max_frame_num_mask + 1;
+    frame_num = ((PictureBuffer *)decoder->frame)->frame_num;
+    dpb = decoder->dpb;
+    node = dpb->st_head;
     for (i = 0; i < dpb->num_st_ref_bufs; i++) {
-        PictureBuffer *picture = node->picture;
+        int pic_num;
 
-        number = picture->frame_num;
+        number = node->picture->frame_num;
         if (number > frame_num)
-            number = picture->frame_num - max_frame_num;
-        node->frame_num = number;
-        picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
+            pic_num = number - max_frame_num;
+        else
+            pic_num = number;
+        node->picture->pic_num = pic_num;
+        node->frame_num = pic_num;
+        node->picture->long_term_frame_idx = NO_LONG_TERM_INDEX;
+        if (field) {
+            node->top.pic_num = pic_num * 2 + !((MainSliceHeader *)decoder->slice)->bottom_field_flag;
+            node->bottom.pic_num = pic_num * 2 + ((MainSliceHeader *)decoder->slice)->bottom_field_flag;
+        }
         node = node->prev_short;
+    }
+    if (decoder->active_sps->gaps_in_frame_num_value_allowed_flag && dpb->num_gaps) {
+        int start, end;
+
+        for (i = 0; i < MAX_GAPS; i++) {
+            start = dpb->gaps_start[i];
+            if (start != INVALID_FRAME_NUM) {
+                if (start > frame_num)
+                    start -= max_frame_num;
+                dpb->gaps_start[i] = start;
+                end = dpb->gaps_end[i];
+                if (end > frame_num)
+                    end -= max_frame_num;
+                dpb->gaps_end[i] = end;
+            }
+        }
     }
 }
 
