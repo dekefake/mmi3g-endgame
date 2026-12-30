@@ -330,15 +330,20 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
     single = last == 0;
     if (state->decoding) {
         offset = 0;
-        for (i = 0; config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_PAIR ||
-                    config->element_types[i] == AAC_ELEMENT_LFE || config->element_types[i] == AAC_ELEMENT_COUPLING; i++) {
+        i = 0;
+        while (config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_PAIR ||
+               config->element_types[i] == AAC_ELEMENT_LFE || config->element_types[i] == AAC_ELEMENT_COUPLING) {
             if (config->element_types[i] == AAC_ELEMENT_SINGLE || config->element_types[i] == AAC_ELEMENT_LFE) {
                 channels = 1;
             }
+            if (config->element_types[i] == AAC_ELEMENT_PAIR) {
+                channels = 2;
+            }
             if (config->element_types[i] == AAC_ELEMENT_COUPLING) {
+                i++;
                 continue;
             }
-            if (config->element_types[i] == AAC_ELEMENT_PAIR) {
+            if (single == 1) {
                 channels = 2;
             }
             start = offset;
@@ -351,6 +356,7 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
                 result = -1;
             }
             state->unknown_108 = state->decoder_memory;
+            i++;
         }
     }
     return result;
