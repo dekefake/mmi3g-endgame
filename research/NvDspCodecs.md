@@ -167,6 +167,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Spill slots are numbered in the order of their first store. Calls with seven or more arguments use `a10`, `b10`, `a12` and `b12`, so nothing that lives across them
   is there. A `void *` parameter read into typed locals keeps the pointer in two registers. A nested member, `mb->position.x`, is not hoisted over an `if` with a
   store in it, a direct one is.
+- Score a `.gap` function with a pipelined loop in its file, its `.gap=` line taken out for the run: alignment pads hide the real score. `while (count-- > 0)` on
+  the parameter with `*out++` differs from an indexed `for`. Locals of an inner block get other registers than those of the function.
+- Flags behind a pointer to their own struct are loaded twice before the first store. One counter shared by an inner and a later loop, `int i, ch;`, fixes the
+  order of saved registers. An expression written in both arms is computed twice, a local set before the `if` once. `(table - 11)[i]` folds the constant.
 - A loop whose pointer and counter registers are swapped wants its own counter, declared first. Interface functions use one local cast to the extended type, not a
   cast at each use. A field read through a second form of the expression is loaded again. `x * 512 + x * 256U` keeps two shifts, all signed becomes one multiply.
   `if (x == 1) a = 1; else a = 0;` gives two conditional stores, `?:` a compare.
@@ -244,16 +248,16 @@ Words that differ of the function's length, best draft:
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
-| `aac_alg_free`, `aac_work_buffers` (0x80984e00) | 6 of 48 words (a store and a load swapped), 3 of 8 words (order in one packet; 200 forms and 11 option sets tried) |
+| `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
 | `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
-| `aac_control`, `aac_process` | 199 words for 197 (load and store order of RESET, the shared `return 0`), 143 for 140 (the image computes `&config` again for the decode call) |
+| `aac_control`, `aac_process` | 99 of 199 differ (the image gives the shared `return -1` its own return sequence, ours does so only without the `size == 188` block of GETSTATUS: that block was written differently), 39 of 140 (a `state` local gives the right instructions but computes the tables address before the size check) |
 | `aac_read_audio_specific_config`, `aac_alg_alloc`, `aac_skip_bits` | 100 of 236 words (state, tables, error want `a10`, `a12`, `a13`; the image reloads `object_type`), 59 of 104, 27 of 39 (336 forms) |
-| `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move` | 55 of 121 (the image walks pointers), 175 of 232, 63 of 114 the same |
-| `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
-| `aac_apply_mid_side`, `aac_noise_read`, `aac_noise_reset_correlated`, `aac_shift` | 87 of 92 (`a5` and `a7` swapped), 60 of 66 (1012 and 90 swap `a3` and `a5`), 20 of 22 (the image loads the pointer twice before the first store; 504 forms), 91 of 104 (about 3,000 forms) |
-| `aac_read_short_spectrum`, `aac_long_filterbank` | 227 of 230 and 248 of 266 without registers |
+| `aac_next_element` (0x80988ca0), `aac_state_move` | 91 of 232 differ (the image keeps `used` in its argument register and spills `element`, ours the reverse), 12 of 114 differ |
+| `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; 228 of 249; 91 of 100, image 105 long (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried) |
+| `aac_noise_read` | 4 of 66 words differ |
+| `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types and `#line` tried |
 | `aac_tns_filter`, `aac_dequantize` | 213 of 231 (`b7` and `b9` swapped, `a4`, `a5`, `a6` rotated in the last loop), 290 of 302 (`b24` and `b25` swapped: `fraction` and its `short` cast); all the same without registers. Declaration orders, operand orders, types and helper forms tried |
-| `aac_apply_intensity`, `aac_read_stereo_mask` | 113 of 121, 81 of 114 without registers (the image saves nine registers, ours also `b12`) |
+| `aac_apply_intensity`, `aac_read_stereo_mask` | 56 of 118 differ, only callee-saved registers; 81 of 114 the same without registers (the image saves nine registers, ours also `b12`) |
 | `aac_read_scale_factor`, `aac_huffman_decode`, `aac_noise_apply` | drafts outside the tree: 66 of 82, 571 of 956 (962 long; the image has `windows << 8` in all five branches and 24 bytes of stack), 102 of 215 (225 long, `b10` and `b11` swapped) without registers |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
