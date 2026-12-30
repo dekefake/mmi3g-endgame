@@ -2414,6 +2414,10 @@ when `aad` connects, only when it changed. `aad` reads the file at each session 
 stays the same; without the file (first start, body codes 4-6, other platforms) the model is `MMI 3G`. The head unit
 model is `MMI 3G High`.
 
+Field 6 of service discovery is the driver's position (0 left, 1 right, 2 centre, 3 unknown), not the "left-hand
+drive" bool of older aasdk definitions; the phone puts its sidebar on that side. It is left unless the steering wheel
+coding (`SysConst` 54) is 1: then `aa_car` has a second line `RHD`, also when the model is unknown (empty first line).
+
 ### Sensors
 
 `AndroidAutoLink` forwards car data to `aad` on the control socket; `aad` keeps the last values and hands them to each

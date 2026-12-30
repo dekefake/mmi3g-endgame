@@ -544,6 +544,9 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
 
     private void saveCar() {
         String string = AndroidAutoLink.carModel();
+        if (SysConst.getSysConst(54) == 1) {
+            string = (string == null ? "" : string) + "\nRHD";
+        }
         File file = new File(CAR_FILE);
         try {
             if (string == null) {
@@ -565,7 +568,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
             FileOutputStream fileOutputStream = new FileOutputStream(file);
             fileOutputStream.write(byArray);
             fileOutputStream.close();
-            this.log("car " + string);
+            this.log("car " + string.replace('\n', ' '));
         }
         catch (Throwable throwable) {
             this.log("car file: " + throwable);

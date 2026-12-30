@@ -498,7 +498,7 @@ static int send_service_discovery(struct aa_session *s)
 	pbw_str(&w, 3, s->cfg.model);
 	pbw_str(&w, 4, "2009");
 	pbw_str(&w, 5, "0001");
-	pbw_bool(&w, 6, s->cfg.left_hand_drive);
+	pbw_uint(&w, 6, s->cfg.right_hand_drive ? AA_DRIVER_RIGHT : AA_DRIVER_LEFT);
 	pbw_str(&w, 7, "mmi3g-aa");
 	pbw_str(&w, 8, "MMI 3G High");
 	pbw_str(&w, 9, "1");

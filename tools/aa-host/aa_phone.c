@@ -648,7 +648,15 @@ static void message(int ch, const uint8_t *m, size_t n)
 		pbw_str(&w, 4, "Emulator Phone");
 		send_pbw(CH_CONTROL, 0, 5, &w);
 	} else if (ch == CH_CONTROL && id == 6) {
-		say("service discovery response, %zu bytes", n);
+		pbr r;
+		pbf f;
+
+		pbr_init(&r, m, n);
+		while (pbr_next(&r, &f) > 0)
+			if (f.field == 3)
+				say("car model %.*s", (int)f.len, (const char *)f.data);
+		pb_find_uint(m, n, 6, &v);
+		say("service discovery response, %zu bytes, driver position %d", n, (int)v);
 		open_channel(CH_MEDIA);
 		open_channel(CH_SPEECH);
 		open_channel(CH_SYSTEM);

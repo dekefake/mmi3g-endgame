@@ -174,6 +174,8 @@ struct aa_location {
 	int has;
 };
 
+enum { AA_DRIVER_LEFT = 0, AA_DRIVER_RIGHT = 1 };
+
 struct aa_config {
 	const char *name;
 	const char *model;
@@ -184,7 +186,7 @@ struct aa_config {
 	int features;
 	int touch_w;
 	int touch_h;
-	int left_hand_drive;
+	int right_hand_drive;
 	unsigned sensors;
 	int video_fps_code;
 	int version_minor;

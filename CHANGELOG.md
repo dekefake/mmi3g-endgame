@@ -2,6 +2,8 @@
 
 ## 2005
 
+- Android Auto puts its sidebar on the driver's side
+
 ## 2004
 
 - Volume pop-up from the 3G+, with a switch in SETUP MMI

@@ -52,7 +52,7 @@ struct phone {
 	mbedtls_x509_crt cert;
 	mbedtls_pk_context key;
 	int encrypted;
-	int got_version, got_auth, got_discovery, got_open, got_setup, acks;
+	int driver_right, got_version, got_auth, got_discovery, got_open, got_setup, acks;
 	int video_channel_seen;
 	int nav_channel_seen, media_status_seen;
 	unsigned sensors;
@@ -275,10 +275,12 @@ static void p_message(int ch, int flags, const uint8_t *m, size_t n)
 		pbw_str(&w, 4, "Test Phone");
 		p_send(0, 0, 5, w.buf, w.len, 0x4000);
 	} else if (ch == 0 && id == 6) {
+		uint64_t side = 0;
 		pbr r;
 		pbf f;
 
 		phone.got_discovery = 1;
+		phone.driver_right = pb_find_uint(m, n, 6, &side) && side == AA_DRIVER_RIGHT;
 		pbr_init(&r, m, n);
 		while (pbr_next(&r, &f) > 0) {
 			uint64_t cid;
@@ -1080,7 +1082,7 @@ int main(int argc, char **argv)
 	nav_ok = nav_test() && rgi_test();
 	audio_ok = audio_test() && video_focus_test();
 	focus_ok = focus_test() && resample_test() && media_test();
-	rc = hold_ok && audio_ok && focus_ok && nav_ok && phone.got_version && phone.got_auth && phone.got_discovery && phone.video_channel_seen &&
+	rc = hold_ok && audio_ok && focus_ok && nav_ok && phone.got_version && phone.got_auth && phone.got_discovery && phone.driver_right && phone.video_channel_seen &&
 	     phone.got_open && phone.got_setup && phone.acks == 1 && video_bytes == 40000 && video_last[3] == 1 &&
 	     mbedtls_ssl_get_peer_cert(&phone.ssl) != NULL && gps_ok && phone.sensors == want_sensors &&
 	     phone.events == (1u << AA_SENSOR_NIGHT | 1u << AA_SENSOR_LOCATION | 1u << AA_SENSOR_FUEL |

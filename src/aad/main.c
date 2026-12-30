@@ -1877,20 +1877,23 @@ static void meter(void)
 	g.meter_aus = 0;
 }
 
-static const char *car_model(void)
+static void read_car(struct aa_config *cfg)
 {
-	static char model[32];
+	static char car[48];
 	int fd = open(CAR_FILE, O_RDONLY);
-	ssize_t n = fd < 0 ? -1 : read(fd, model, sizeof(model) - 1);
+	ssize_t n = fd < 0 ? -1 : read(fd, car, sizeof(car) - 1);
+	char *side;
 
 	if (fd >= 0)
 		close(fd);
-	while (n > 0 && (model[n - 1] == '\n' || model[n - 1] == ' '))
-		n--;
-	if (n <= 0)
-		return "MMI 3G";
-	model[n] = 0;
-	return model;
+	car[n > 0 ? n : 0] = 0;
+	side = strchr(car, '\n');
+	if (side) {
+		*side++ = 0;
+		cfg->right_hand_drive = !strncmp(side, "RHD", 3);
+	}
+	if (car[0])
+		cfg->model = car;
 }
 
 static void session_state(void)
@@ -1912,9 +1915,9 @@ static void session_state(void)
 
 static void run_session(void)
 {
-	struct aa_config cfg = { "Audi", car_model(), 0, 140, 0, 0,
+	struct aa_config cfg = { "Audi", "MMI 3G", 0, 140, 0, 0,
 				   AA_FEAT_MEDIA_AUDIO | AA_FEAT_SPEECH_AUDIO | AA_FEAT_SYSTEM_AUDIO | AA_FEAT_MIC |
-				   AA_FEAT_NAV_STATUS | AA_FEAT_MEDIA_STATUS | AA_FEAT_MEDIA_BROWSER, 800, 480, 1 };
+				   AA_FEAT_NAV_STATUS | AA_FEAT_MEDIA_STATUS | AA_FEAT_MEDIA_BROWSER, 800, 480 };
 	struct aa_io io;
 
 	memset(&io, 0, sizeof(io));
@@ -1930,6 +1933,7 @@ static void run_session(void)
 	io.entropy = entropy;
 	io.defer_video_ack = (g.ack_lag_ms > 0 || g.ack_aus > 0) && g.tcp;
 
+	read_car(&cfg);
 	if (!g.audio.media_offer)
 		cfg.features &= ~AA_FEAT_MEDIA_AUDIO;
 	feedrm_reset();
