@@ -151,6 +151,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   member puts a `short` in an 8-byte stack slot. An inline function passed to a macro that uses its argument twice is expanded twice.
 - `*out++ = *node->picture` copies a struct differently from `memcpy`. Loop pads depend on the function's offset mod 32 in its file, so a file has to start
   where the image's file does.
+- Exp-Golomb reads: the reader takes the `Bitstream *`, not the address of its position. Read into an `unsigned char` local, store `value + 4` in the field and
+  check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
 - One address may have several names in `layout/NvDspCodecs.symbols` (`address name alias...`): the linker's section start symbols share the address of a function.
 
 ### Parked
@@ -208,10 +210,11 @@ Words that differ of the function's length, best draft:
 | `h264bp_finish_picture`, `h264bp_end_of_picture` | 126 of 128 (`slice`, `order`, `idr` want `a10`, `a11`, `a13`; all 120 declaration orders tried), 134 of 182 (the image keeps `previous_id` in a register with two conditional `mvk 254`, ours folds it) |
 | `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried |
 | `h264bp_decode_i_mbs`, `h264bp_update_qp`, `h264bp_skip_mb` | 201 of 273, 79 of 104, 71 of 113 the same |
-| `h264bp_parse_sps`, `h264bp_parse_pps`, `h264bp_update_slice_group_map` | 648 of 664 (registers, about 1,000 forms), 267 of 288, 203 of 221 (`pps` in `a16`, not `a5`) |
-| `h264bp_delete_gap_frm_mmco`, `h264bp_read_pcm_mb`, 0x80928594 | 181 of 189 (one swapped store), 138 of 163, 37 of 207 the same |
+| `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
+| `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried |
+| `h264bp_read_pcm_mb`, 0x80928594 | 138 of 163, 37 of 207 the same |
 | `h264bp_attach_motion` | matches, but its file starts at 0x80925ca0, which has to be written first |
-| `h264bp_extend_side` | 2 of 210 words: two parallel moves swapped |
+| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders and 1,536 declaration orders tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
