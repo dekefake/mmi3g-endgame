@@ -2407,7 +2407,9 @@ others have no Android Auto sensor in aasdk.
 
 ### Car name
 
-Service discovery names the car `Audi` with the model from the unit's coding. `AndroidAutoLink` decodes
+Service discovery names the car `Audi` with the model from the unit's coding, in `headunit_info` (17) and as
+`Audi <model>` in `display_name` (14). Fields 2-5 and 7-10 repeat it for older phones; Google's current definition
+marks them deprecated. `session_configuration` (13) replaces the old `hide_clock` (12). `AndroidAutoLink` decodes
 `SysConst` 30 (platform: 0 D3, 1 C6, 2 Q7, 3 B8, 4 Q5, 5 D4, 6 C7, 7 AB2 which is the A3 8P, 8 AU250, AU210
 in the engineering menu, which is the A1 8X, 9 TT), 27 (body: 0 saloon, 1 Avant, 2 Cabriolet, 3 Coupé, 4
 Sportback, 5 allroad, 6 SUV) and 49 (line: 0 S line, 1 S, 2 RS, 3 standard) into `A1`, `A1 Sportback`, `A3`,

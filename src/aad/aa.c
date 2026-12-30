@@ -379,6 +379,7 @@ static int send_service_discovery(struct aa_session *s)
 	};
 	unsigned sensors = s->cfg.sensors | 1u << AA_SENSOR_DRIVING_STATUS | 1u << AA_SENSOR_NIGHT;
 	uint8_t out[2048], db[256], cb[256], sb[64];
+	char display[96];
 	pbw w, desc, ch, sub;
 	unsigned i;
 
@@ -403,7 +404,7 @@ static int send_service_discovery(struct aa_session *s)
 	pbw_uint(&ch, 1, 3);
 	pbw_init(&sub, sb, sizeof(sb));
 	pbw_uint(&sub, 1, 1);
-	pbw_uint(&sub, 2, s->cfg.video_fps_code ? s->cfg.video_fps_code : s->cfg.video_fps60 ? 2 : 1);
+	pbw_uint(&sub, 2, s->cfg.video_fps_code);
 	pbw_uint(&sub, 3, s->cfg.margin_w);
 	pbw_uint(&sub, 4, s->cfg.margin_h);
 	pbw_uint(&sub, 5, s->cfg.dpi);
@@ -503,8 +504,19 @@ static int send_service_discovery(struct aa_session *s)
 	pbw_str(&w, 8, "MMI 3G High");
 	pbw_str(&w, 9, "1");
 	pbw_str(&w, 10, "0.1");
-	pbw_bool(&w, 11, 0);
-	pbw_bool(&w, 12, 0);
+	pbw_uint(&w, 13, 0);
+	snprintf(display, sizeof(display), "%s %s", s->cfg.name, s->cfg.model);
+	pbw_str(&w, 14, display);
+	pbw_init(&sub, cb, sizeof(cb));
+	pbw_str(&sub, 1, s->cfg.name);
+	pbw_str(&sub, 2, s->cfg.model);
+	pbw_str(&sub, 3, "2009");
+	pbw_str(&sub, 4, "0001");
+	pbw_str(&sub, 5, "mmi3g-aa");
+	pbw_str(&sub, 6, "MMI 3G High");
+	pbw_str(&sub, 7, "1");
+	pbw_str(&sub, 8, "0.1");
+	pbw_msg(&w, 17, &sub);
 	return send_pb(s, AA_CH_CONTROL, MSG_SERVICE_DISCOVERY_RESPONSE, &w);
 }
 
@@ -824,8 +836,8 @@ static int handle_av(struct aa_session *s, int ch, int id, const uint8_t *p, siz
 		s->ch[ch].started = v != 0;
 		aalog(s, "channel %d input %s", ch, v ? "open" : "close");
 		pbw_init(&w, b, sizeof(b));
-		pbw_int(&w, 1, s->ch[ch].session);
-		pbw_uint(&w, 2, 0);
+		pbw_uint(&w, 1, 0);
+		pbw_int(&w, 2, s->ch[ch].session);
 		if (send_pb(s, ch, MSG_AV_INPUT_OPEN_RESPONSE, &w) < 0)
 			return -1;
 		if (s->io.event)

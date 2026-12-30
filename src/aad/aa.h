@@ -179,7 +179,7 @@ enum { AA_DRIVER_LEFT = 0, AA_DRIVER_RIGHT = 1 };
 struct aa_config {
 	const char *name;
 	const char *model;
-	int video_fps60;
+	int video_fps_code;
 	int dpi;
 	int margin_w;
 	int margin_h;
@@ -188,7 +188,6 @@ struct aa_config {
 	int touch_h;
 	int right_hand_drive;
 	unsigned sensors;
-	int video_fps_code;
 	int version_minor;
 	int tls_chacha;
 	int hold_video;
