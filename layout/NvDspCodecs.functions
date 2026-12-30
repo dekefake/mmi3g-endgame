@@ -1028,7 +1028,7 @@
 80945470 a8 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_short 4.32 -o2 -ml3 -mt
 80945518 d0 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_long 4.32 -o2 -ml3 -mt
 80945600 1c8 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_read_stereo_mask 4.32 -o2 -ml3 -mt
-809457c8 170 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_mid_side 4.32 -o2 -ml3 -mt
+809457c8 170 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_apply_mid_side 4.32 -o2 -ml3 -mt
 80945938 164 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_scale_intensity 4.32 -o2 -ml3 -mt
 80945a9c 1e4 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_intensity 4.32 -o2 -ml3 -mt
 80946340 2d4 src/NvDspCodecs/aac/aac_ics.c .text 4.32 -o2 -ml3 -mt
