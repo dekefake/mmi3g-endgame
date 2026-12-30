@@ -168,6 +168,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   function is copied from `.const` with two `lddw`/`stdw` pairs.
 - An `unsigned` field read into an `unsigned short` local gives `ldhu` with an address add for offsets above 62, an `unsigned short` field a hoisted index constant.
   Locals set after an early `return` choose the load registers by their order. `(mb_y != 0) * margin` gives `mpysu`.
+- A compare with an unsigned constant, `x == 5u`, is not shared with a later `x == 5`. An `unsigned short` stride assigned to an `unsigned` variable gives `mpyhlu` and `mpyu`.
+  A draft that is much too short lacks logic: read the image's branches before trying forms.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -267,16 +269,19 @@ Words that differ of the function's length, best draft:
 | `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once; 25 forms tried |
 | `h264mp_start_picture`, `h264mp_max_dpb_frames`, `h264bp_output_next` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms); 19 of 184, constants 128 and 1020 hoisted the other way round |
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
-| `h264bp_strip_trailing_bits`, `h264bp_next_nal_unit` | 5 of 43 words; its source differs from Main's, early draft |
+| `h264bp_strip_trailing_bits` | 5 of 43 words: the two `size >> 5` shifts feed the opposite branches; its source differs from Main's; 11 forms tried |
 | `h264mp_cabac_mvd_component` | 7 of 107 words differ (draft outside the tree) |
 | `h264bp_read_pcm_mb` | 37 of 165 differ, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse |
 | 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
 | 0x8091d040, 0x8091d1d8, 0x8091cd10 (outside the tree: `dma.c` is one whole entry) | drafts, 303 of 311 words long the second |
-| `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | early drafts |
+| `h264bp_conceal_frame`, 0x80922a20, 0x80922c88, 0x80923568 | early drafts |
+| 0x809227c0, 0x809232b8 | 136 of 152 words: the image multiplies `y * 16` and `y * 8` as 32-bit values and does not share the last chroma offset (16 forms); 134 of 135, it adds 2 to `width >> 4` a second time for the map multiply (40 forms) |
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
-| `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
+| `h264bp_init` (0x8091d980, 1,392 bytes) | right length, 60% aligned without registers: the image spills `records` at entry and reloads it at each use, `&decoder->chroma_stride` in `a14`; 60 declaration orders, 128 type and 64 structure toggles tried |
+| `h264bp_control`, `h264bp_alg_control`, `h264bp_get_frame` | 112 of 112 words, 90% aligned, registers of slice, NAL type and released flag (60 forms); 173 of 173, 86%, decoder in `a11` and result in `a10` (84 forms); 274 of 286, the image reads `handle->decoder` twice and keeps 0, 20, 51 and 284 in saved registers |
+| 0x809301a0 (`intra_recon.c`), 0x809326c4, 0x80935820 | compiled, one function each: intra macroblock reconstruction (`ih264d_process_intra_mb`; 591 of 586 words, 34% aligned, the image keeps `mb` in `a13` and the 4x4 counter on the stack, 64 forms), the deblocking's reference fetch (2,224 bytes) and picture deblocking (3,976 bytes), the last two without a draft |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_slice_p` | right length: registers of two loops (at 0x244 and 0x3a4), and the image shares the zero stores of the deblocking branches, ours has them twice; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
