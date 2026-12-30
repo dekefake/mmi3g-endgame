@@ -158,6 +158,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   read again every time, one in a local gives a counted loop. Two bytes of one struct read into locals before both are stored share the load of its pointer.
 - Loads through other pointers are scheduled before the stores to a struct that is passed by value, not before those to one passed as `&copy`.
 - The pending map typed `int (*)[3]` (Main `int (*)[4]`) in the struct, not only in the function, closed `h264bp_delete_gap_frm_mmco`. Main's `PictureBuffer` has 84 bytes.
+- The image is older than libavc 2015: where a libavc comment describes another form (packed weights in `form_pred_weight_matrix`, the index formula of the implicit weights),
+  the image has that one. Motion vector indexes are 16-bit in the image, 32-bit in libavc.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -265,7 +267,12 @@ Words that differ of the function's length, best draft:
 | `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
-| `h264mp_slice_p` | 135 of 642 words, 9 too long: `b5` and `b6` for the constants 213 and 224, `a18`-`a20` in the map loops, stores of the deblocking `else` not merged; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
+| `h264mp_slice_p` | right length: registers of two loops (at 0x244 and 0x3a4), and the image shares the zero stores of the deblocking branches, ours has them twice; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
+| `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
+| `h264mp_get_mb_info_cavlc_nonmbaff` | right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
+| 0x809cde60 (`mbaff_cross_pmbair`), 0x809ce210 (`fld_to_mbaff`) | drafts outside the tree: right length, the image keeps the decoder and the constants 129 and 1 on the B side (36 forms); the second differs only in `a21` and `a22`, which follow from the first |
+| 0x808ff470 (row copy with strides) | draft outside the tree, 17 of 63 words; 486 type combinations and 265 `#line` values tried |
+| `h264mp_cabac_init_contexts` | 76 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
@@ -308,11 +315,9 @@ Compile libavc's first version (`8d3d303`) unmodified with Main's options before
 
 | Address | libavc function | Agrees |
 |---|---|---|
-| 0x80904710 | `convert_frm_mbaff_list` | 95% |
 | 0x808f62e0 | `rbsp_to_sodb` | 94% |
-| 0x808ff470, 0x80907438 | `ih264_inter_pred_luma_copy` | 89%, 87% |
+| 0x808ff470 | `ih264_inter_pred_luma_copy` | 89% |
 | 0x8097e9e0 | `get_cabac_context_mbaff` | 74% |
-| 0x809cad00 | `one_to_one` | 72% |
 | 0x808fb5f8 | `decode_pic_order_cnt` | 67% |
 | 0x808f98b0 | `get_implicit_weights` | 65% |
 | 0x809d2e00 | `decode_temporal_direct` | 64% |
