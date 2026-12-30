@@ -740,6 +740,8 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+808ecc40 108 src/NvDspCodecs/h264mp/error_mp.c .text 4.32 -o2 -ml3 -mt
+808effa0 328 src/NvDspCodecs/h264mp/pred_weight_mp.c .text 4.32 -o2 -ml3 -mt
 808f02e0 9c src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_show_bits 4.32 -o2 -ml3 -mt
 808f037c 108 src/NvDspCodecs/h264mp/bitstream_mp.c .gap=_h264mp_read_bits 4.32 -o2 -ml3 -mt
 808f0484 94 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_read_bit 4.32 -o2 -ml3 -mt
@@ -808,6 +810,8 @@
 809024a0 c0 src/NvDspCodecs/h264mp/ceil_log2_mp.c .text 4.32 -o2 -ml3 -mt
 80902560 788 src/NvDspCodecs/h264mp/vui_mp.c .text 4.32 -o2 -ml3 -mt
 80902d00 10 src/NvDspCodecs/h264mp/byte_aligned_mp.c .text 4.32 -o2 -ml3 -mt
+80902d20 c8 src/NvDspCodecs/h264mp/output_rows_mp.c .text 4.32 -o2 -ml3 -mt
+80908c38 cc src/NvDspCodecs/h264mp/pcm_mb_mp.c .text 4.32 -o2 -ml3 -mt
 80908d20 8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_num_alloc 4.32 -o2 -ml3 -mt
 80908d28 e4 src/NvDspCodecs/h264mp/bufapi_mp.c .gap=_h264mp_bufapi_init 4.32 -o2 -ml3 -mt
 80908e0c 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_moved 4.32 -o2 -ml3 -mt

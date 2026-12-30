@@ -67,7 +67,10 @@ typedef struct MainSliceHeader {
     unsigned char direct_8x8_inference_flag;
     unsigned char has_mmco5;
     unsigned char pic_order_cnt_type;
-    unsigned char unknown_37[425];
+    unsigned char unknown_37[37];
+    unsigned short log2_weight_denom;
+    unsigned short weights[2][32][3];
+    unsigned char unknown_1de[2];
     H264Decoder *decoder;
     unsigned char picture_released;
     unsigned char unknown_1e5[3];

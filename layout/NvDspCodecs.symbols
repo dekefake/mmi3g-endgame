@@ -1450,6 +1450,7 @@
 808f0484 h264mp_read_bit
 808f0518 h264mp_skip_bits
 808f0580 h264mp_cabac_init_engine
+808f1100 fn_808f1100
 808f12b0 fn_808f12b0
 808f1668 fn_808f1668
 808f16c0 h264mp_extend_lines
@@ -1538,7 +1539,9 @@
 80902560 h264mp_parse_hrd
 80902768 h264mp_parse_vui
 80902d00 h264mp_byte_aligned
+80902d20 h264mp_step_output_rows
 809086e0 h264mp_ipcm_mb
+80908c38 h264mp_copy_pcm_mb
 80908d20 h264mp_bufapi_num_alloc
 80908d28 h264mp_bufapi_init
 80908e0c h264mp_bufapi_moved
