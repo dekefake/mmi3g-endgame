@@ -61,9 +61,9 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         motion->mv[0] = 0;
         motion->mv[1] = 0;
         motion->ref_idx = -1;
-        motion->unknown_6 = 0;
         motion->unknown_7 = 0;
         motion->unknown_5 = 0;
+        motion->unknown_6 = 0;
         h264bp_fill_motion((const int *)motion, (int *)(decoder->batch_motion + index * 16));
         more = decoder->bits->position < decoder->bits->size;
         if (!decoder->one_reference)
@@ -75,7 +75,7 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             more = 0;
         }
         new_row = next != mb_addr + 1;
-        if ((more == 0) | (index == decoder->mbs_per_batch) | (width - decoder->mb_x == 1) | new_row) {
+        if ((index == decoder->mbs_per_batch) | (more == 0) | (width - decoder->mb_x == 1) | new_row) {
             h264bp_mb_run(decoder, index, 2);
             index = 0;
         }
