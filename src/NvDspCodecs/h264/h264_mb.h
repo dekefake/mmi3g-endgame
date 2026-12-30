@@ -6,9 +6,21 @@
 typedef struct CodecTables {
     unsigned char unknown_0[36];
     const unsigned char *chroma_qp;
-    unsigned char unknown_28[92];
+    unsigned char unknown_28[20];
+    const unsigned char *sub_mb_num_parts;
+    const unsigned char *sub_mb_width;
+    const unsigned char *sub_mb_height;
+    const unsigned char *mb_num_parts;
+    const unsigned char *mb_part_width;
+    const unsigned char *mb_part_height;
+    unsigned char unknown_54[12];
+    const unsigned char *sub_mb_index;
+    unsigned char unknown_64[12];
+    const unsigned char *cbp_inter;
+    unsigned char unknown_74[16];
     const unsigned char *cbp[2];
-    unsigned char unknown_8c[12];
+    unsigned char unknown_8c[24];
+    void *scans[3];
 } CodecTables;
 
 typedef struct BlockMotion {
@@ -23,7 +35,7 @@ typedef struct MacroblockInfo {
     unsigned char mb_type;
     unsigned char intra_chroma_pred_mode;
     unsigned char coded_block_pattern;
-    unsigned char unknown_3;
+    unsigned char mb_mode;
     unsigned char qp;
     unsigned char in_use;
     unsigned char available;
@@ -36,12 +48,15 @@ typedef struct MacroblockInfo {
     unsigned short mb_y;
     unsigned char use_predicted_mode[16];
     unsigned char intra_4x4_pred_mode[16];
-    unsigned char unknown_34[8];
+    short coefficient_start;
+    unsigned char unknown_36[6];
     MacroblockType *current;
     MacroblockType *above;
     MacroblockType *above_right;
     MacroblockType *above_copy;
-    unsigned char unknown_4c[34];
+    unsigned char unknown_4c[28];
+    unsigned char unknown_68;
+    unsigned char unknown_69[5];
     unsigned char left_type;
     unsigned char unknown_6f;
 } MacroblockInfo;

@@ -2,8 +2,8 @@
 #include "h264_error.h"
 #include "h264_mb.h"
 
-#define READ_UE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
-#define READ_SE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
+#define READ_UE_AT() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
+#define READ_SE_AT() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_SE, position, data)
 
 unsigned char h264bp_bit_length(unsigned value);
 void h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);

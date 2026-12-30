@@ -6,7 +6,7 @@
 
 void *memset(void *data, int value, unsigned size);
 void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index);
-void fn_8092dd00(H264Decoder *decoder, int count, int slice_type);
+void h264bp_mb_run(H264Decoder *decoder, int count, int slice_type);
 
 int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
 {
@@ -43,7 +43,7 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         deblock = decoder->deblock_infos + index;
         h264bp_init_deblock_params(deblock, slice, decoder->neighbours);
         position = bits->position;
-        mb_type = h264bp_read_exp_golomb(&bits->position, 0, &position, EXP_GOLOMB_UE, position, data);
+        mb_type = h264bp_read_exp_golomb(bits, 0, &position, EXP_GOLOMB_UE, position, data);
         if (mb_type > MB_TYPES_I)
             h264bp_error(32, decoder);
         mb->mb_type = mb_type;
@@ -61,9 +61,9 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         motion->mv[0] = 0;
         motion->mv[1] = 0;
         motion->ref_idx = -1;
-        motion->unknown_6 = 0;
         motion->unknown_7 = 0;
         motion->unknown_5 = 0;
+        motion->unknown_6 = 0;
         h264bp_fill_motion((const int *)motion, (int *)(decoder->batch_motion + index * 16));
         more = decoder->bits->position < decoder->bits->size;
         if (!decoder->one_reference)
@@ -75,8 +75,8 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             more = 0;
         }
         new_row = next != mb_addr + 1;
-        if ((more == 0) | (index == decoder->mbs_per_batch) | (width - decoder->mb_x == 1) | new_row) {
-            fn_8092dd00(decoder, index, 2);
+        if ((index == decoder->mbs_per_batch) | (more == 0) | (width - decoder->mb_x == 1) | new_row) {
+            h264bp_mb_run(decoder, index, 2);
             index = 0;
         }
         mb_addr = next;

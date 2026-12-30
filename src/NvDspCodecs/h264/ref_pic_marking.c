@@ -24,7 +24,7 @@
 #include "h264_error.h"
 #include "h264_mb.h"
 
-#define READ_UE_LOCAL() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
+#define READ_UE_LOCAL() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
 
 int h264bp_dec_ref_pic_marking(H264Decoder *decoder)
 {

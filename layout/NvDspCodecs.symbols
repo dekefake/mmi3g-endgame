@@ -1665,6 +1665,8 @@
 8092942c h264bp_parse_pps
 809298e0 h264bp_finish_reference_marking
 80929918 h264bp_decode_nal
+80929ba4 fn_80929ba4
+80929bac fn_80929bac
 80929bc0 h264bp_random_bytes
 80929c40 h264bp_init_default_list
 8092a060 h264bp_fill_default_list
@@ -2040,6 +2042,7 @@
 8098e600 h264bp_cavlc_residual_block
 8098f4e0 h264bp_fill_motion
 8098f570 h264bp_copy_motion_row
+80990000 h264bp_set_neighbour_masks
 80990060 h264bp_next_mb_in_slice_group
 80990160 h264bp_init_deblock_params
 80990200 h264bp_skip_mb
@@ -2079,6 +2082,7 @@
 8099d760 h264bp_decode_i_mbs
 8099dbc0 h264bp_error
 8099dcf4 h264bp_decode_slice
+8099ea00 h264bp_start_of_picture
 8099f140 h264bp_release_current_buffer
 8099f234 h264bp_end_of_picture
 8099f528 fn_8099f528
