@@ -108,7 +108,7 @@ int aac_windows_per_frame(const AacIcsInfo *ics);
 int aac_window_shape(const AacIcsInfo *ics);
 int aac_window_groups(const AacIcsInfo *ics);
 const short *aac_group_lengths(const AacIcsInfo *ics);
-int aac_group_length(const AacIcsInfo *ics, int group);
+int aac_group_length(const AacIcsInfo *ics, short group);
 int aac_max_sfb(const AacIcsInfo *ics);
 int aac_sfb_count(const AacIcsInfo *ics);
 const short *aac_sfb_offsets(const AacIcsInfo *ics, const AacTables *tables);

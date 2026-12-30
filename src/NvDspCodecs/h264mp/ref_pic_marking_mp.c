@@ -1,40 +1,102 @@
+/*
+ * H.264 reference picture syntax
+ *
+ * Copyright (C) 2015 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ih264d_dpb_mgr.c of libavc (https://github.com/ittiam-systems/libavc), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #define H264_MAIN
+#include "../h264/h264_dpb.h"
 #include "../h264/h264_error.h"
 #include "../h264/h264_mb.h"
 #include "h264mp_types.h"
 
 #define READ_UE_LOCAL() h264mp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
 
-int h264mp_ref_list_reordering(H264Decoder *decoder)
+int h264mp_ref_list_reordering(H264Decoder *decoder, int list)
 {
-    Bitstream *bits = decoder->bits;
-    unsigned *data = bits->data;
-    unsigned position = bits->position;
-    unsigned start = position;
-    unsigned char flag;
-    unsigned idc;
+    DpbManager *dpb = decoder->dpb;
+    unsigned short frame_num = decoder->slice->frame_num;
+    unsigned short max_frame_num = decoder->active_sps->max_frame_num_mask + 1;
+    int i;
+    unsigned operation;
+    unsigned value;
+    short predicted = frame_num;
+    int pic_num;
+    unsigned short used = 0;
+    unsigned char index = 0;
+    unsigned *data = decoder->bits->data;
+    unsigned position = decoder->bits->position;
+    MainSliceHeader *slice = decoder->slice;
+    unsigned char field = slice->field_pic_flag;
 
-    flag = h264mp_read_bit(bits);
-    if (flag) {
-        position = bits->position;
-        idc = READ_UE_LOCAL();
-        while (idc != 3) {
-            READ_UE_LOCAL();
-            idc = READ_UE_LOCAL();
-        }
+    if (field) {
+        frame_num = frame_num * 2 + 1;
+        max_frame_num = max_frame_num * 2;
     }
-    if (decoder->slice->slice_type == 1) {
-        flag = h264mp_read_bit(bits);
-        if (flag) {
-            position = bits->position;
-            idc = READ_UE_LOCAL();
-            while (idc != 3) {
-                READ_UE_LOCAL();
-                idc = READ_UE_LOCAL();
+    predicted = frame_num;
+    operation = READ_UE_LOCAL();
+    while (operation != 3) {
+        value = READ_UE_LOCAL();
+        if (operation != 2) {
+            value = value + 1;
+            if (operation == 0) {
+                pic_num = predicted - value;
+                if (pic_num < 0)
+                    pic_num += max_frame_num;
+            } else {
+                pic_num = predicted + value;
+                if (pic_num >= max_frame_num)
+                    pic_num -= max_frame_num;
             }
+            if (pic_num > frame_num)
+                pic_num = pic_num - max_frame_num;
+            for (i = 0; i < (&slice->default_list_size)[list]; i++) {
+                if (dpb->default_list[list][i]->pic_num == pic_num)
+                    break;
+            }
+            if (i == (&slice->default_list_size)[list])
+                h264mp_error(4, dpb->decoder);
+            used |= (1 << i);
+            dpb->ref_list[list][index++] = dpb->default_list[list][i];
+            predicted = pic_num;
+        } else {
+            unsigned char lt_idx = (unsigned char)value;
+
+            for (i = 0; i < (&slice->default_list_size)[list]; i++) {
+                if (!dpb->default_list[list][i]->is_short_term) {
+                    if (dpb->default_list[list][i]->long_term_pic_num == lt_idx)
+                        break;
+                }
+            }
+            if (i == (&slice->default_list_size)[list])
+                h264mp_error(4, dpb->decoder);
+            used |= (1 << i);
+            dpb->ref_list[list][index++] = dpb->default_list[list][i];
         }
+        operation = READ_UE_LOCAL();
     }
-    return bits->position - start;
+    for (i = 0; i < slice->num_ref_idx_active[list]; i++) {
+        if (!(used & (1 << i)))
+            dpb->ref_list[list][index++] = dpb->default_list[list][i];
+    }
+    return 0;
 }
 
 int h264mp_dec_ref_pic_marking(H264Decoder *decoder)

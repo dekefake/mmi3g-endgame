@@ -55,7 +55,7 @@ void fn_80922a20(int index, unsigned short column, unsigned short row, int colum
     area->work.start_dma(dma);
 }
 
-void fn_80922c88(int index, const BlockMotion *motion, unsigned block_width, unsigned block_height, unsigned short x, unsigned short y, int width, int height, const FrameState *references, ConcealBuffers *area, int unused, void *dma)
+void fn_80922c88(int index, const BlockMotion *motion, unsigned block_width, unsigned block_height, unsigned short x, unsigned short y, int width, int height, const FrameState *references, ConcealBuffers *area, unsigned char unused, void *dma)
 {
     unsigned short luma_stride = references[motion->ref_idx].luma_stride;
     unsigned short chroma_stride = references[motion->ref_idx].chroma_stride;
@@ -146,13 +146,13 @@ void fn_809231ac(int index, unsigned short column, unsigned short row, int colum
     area->work.start_dma(dma);
 }
 
-void fn_809232b8(int index, int column, int row, int columns, int rows, int width, int height, const unsigned short *slice_map, PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma)
+void fn_809232b8(int index, int column, int row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map, PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma)
 {
     BlockMotion motion[4];
     unsigned short map_stride = (width >> 4) + 2;
-    unsigned short mb_x = column * 2;
     unsigned short mb_y = row * 4;
-    const unsigned short *map = &slice_map[mb_x + ((width >> 4) + 2) * mb_y];
+    unsigned short mb_x = column * 2;
+    const unsigned short *map = &slice_map[mb_x + map_stride * mb_y];
     int skip = map_stride - columns;
     unsigned char mb = 0;
     unsigned char i;

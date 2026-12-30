@@ -31,8 +31,10 @@
 #define MAX_GAPS 16
 #ifdef H264_MAIN
 #define MAX_BUFFER_IDS 32
+typedef int PocMapEntry[4];
 #else
 #define MAX_BUFFER_IDS 16
+typedef int PocMapEntry[3];
 #endif
 #define INVALID_FRAME_NUM 0xfffffff
 #define GAP_FRAME_NUM 0x1fffffff
@@ -81,13 +83,13 @@ int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num);
 void H264(sliding_window)(DpbManager *manager, BufferPool *pool, unsigned frame_num, unsigned char num_ref_frames);
 void H264(do_mmco_for_gaps)(DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames);
 int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames,
-                         int frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
+                         unsigned frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
                          unsigned char buf_id, unsigned char field);
 int H264(delete_gap_frm_mmco)(DpbManager *manager, int frame_num);
 int H264(update_default_index_list)(DpbManager *manager);
 void H264(reset_ref_bufs)(DpbManager *manager, BufferPool *pool);
 void H264(release_pics_in_dpb)(BufferPool *pool, unsigned char count);
-int H264(insert_st_node)(DpbManager *manager, PictureBuffer *picture, unsigned char buf_id, int frame_num);
+int H264(insert_st_node)(DpbManager *manager, PictureBuffer *picture, unsigned char buf_id, unsigned frame_num);
 void H264(insert_lt_node)(DpbManager *manager, DpbInfo *node, unsigned lt_idx, unsigned char field);
 void H264(init_ref_bufs)(DpbManager *manager);
 int H264(delete_lt_node)(DpbManager *manager, BufferPool *pool, unsigned lt_idx, unsigned char field, DpbInfo *insert);

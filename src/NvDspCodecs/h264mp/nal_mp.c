@@ -1,3 +1,26 @@
+/*
+ * H.264 NAL units and parameter sets
+ *
+ * Copyright (C) 2015 The Android Open Source Project
+ * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
+ *
+ * Follows ih264d_parse_headers.c of libavc (https://github.com/ittiam-systems/libavc), changed for the DM642 image.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * The license is in the file LICENSE next to this one.
+ */
+
 #define H264_MAIN
 #include "../h264/nal.c"
 #include "h264mp_types.h"
@@ -39,10 +62,10 @@ int h264mp_parse_sps(H264Decoder *decoder, Bitstream *bits)
     if (id & 0xe0)
         h264mp_error(MP_ERROR_INVALID_PARAMETER_SET, decoder);
     sps = &decoder->sps[id];
-    sps->valid = 0;
-    sps->profile_idc = profile_idc;
     sps->level_idc = level_idc;
     sps->seq_parameter_set_id = id;
+    sps->profile_idc = profile_idc;
+    sps->valid = 0;
 
     sps->log2_max_frame_num = MP_UE() + 4;
     if (sps->log2_max_frame_num > 16)

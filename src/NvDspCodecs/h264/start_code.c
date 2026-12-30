@@ -74,7 +74,7 @@ void fn_80927014(H264Decoder *decoder, DecodeResult *result)
 {
     Bitstream *bits = decoder->bits;
     unsigned (*extract)(unsigned *, int *, const unsigned char *, unsigned, int, int, unsigned char, unsigned,
-                        const unsigned char **) = decoder->nal_setup.extract;
+                        const unsigned char **) = decoder->settings.nal_setup.extract;
     NalBuffer *nal = decoder->nal;
     unsigned length = nal->length;
     PartialNal *partial = &decoder->partial_nal;

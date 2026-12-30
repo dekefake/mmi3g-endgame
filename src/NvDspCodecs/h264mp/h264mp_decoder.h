@@ -17,6 +17,13 @@ typedef struct {
 } CabacEngine;
 
 typedef struct {
+    short mv[4];
+    signed char ref_frame[2];
+    unsigned char col_ref_pic_idx;
+    unsigned char pic_type;
+} MvPred;
+
+typedef struct {
     unsigned short width_in_mbs;
     unsigned short height_in_mbs;
     unsigned char frame_mbs_only_flag;
@@ -27,10 +34,19 @@ typedef struct {
     unsigned char unknown_9;
 } MainSequenceFormat;
 
+typedef struct {
+    unsigned char *source[3];
+    unsigned char *target[3];
+    unsigned char unknown_18[16];
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+} MainTransfer;
+
 struct MainPictureParameterSet;
 struct MainSliceHeader;
 struct MainSetup;
 struct MainDisplayState;
+struct MbNeighbour;
 
 struct H264Decoder {
     unsigned char *unknown_0;
@@ -40,7 +56,7 @@ struct H264Decoder {
     struct MainSliceHeader *slice;
     struct MainPictureParameterSet *pps_table;
     SequenceParameterSet *sps;
-    unsigned char unknown_1c[4];
+    struct MbNeighbour *cur_mb;
     int *saved_above_luma_counts;
     int *luma_counts;
     int *above_luma_counts;
@@ -57,11 +73,13 @@ struct H264Decoder {
     unsigned short chroma_rows;
     unsigned short width_in_mbs;
     unsigned short height_in_mbs;
-    unsigned char unknown_54[8];
+    int sub_mb_offset;
+    unsigned char unknown_58[4];
     unsigned short pic_width;
     unsigned short pic_height;
     unsigned char reference_marking_done;
-    unsigned char unknown_61[2];
+    unsigned char mb_ngbr_availability;
+    unsigned char unknown_62;
     unsigned char qp;
     unsigned char qp_div_6;
     unsigned char chroma_qp_div_6;
@@ -86,12 +104,16 @@ struct H264Decoder {
     unsigned char (*left_mv_ctx)[4];
     unsigned char sub_mb_num;
     unsigned char is_b_slice;
-    unsigned char unknown_be[22];
+    unsigned char unknown_be[10];
+    MvPred default_mv_pred;
     unsigned short *slice_map;
     unsigned char *unknown_d8;
     unsigned char unknown_dc[4];
     unsigned char *unknown_e0;
-    unsigned char unknown_e4[16];
+    unsigned char unknown_e4[4];
+    unsigned char *batch_luma;
+    unsigned char *batch_cb;
+    unsigned char *batch_cr;
     unsigned char *unknown_f4;
     unsigned char unknown_f8[8];
     const void *cavlc_tables[6];
@@ -118,9 +140,14 @@ struct H264Decoder {
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;
     unsigned char *unknown_1e4;
-    unsigned char unknown_1e8[154];
+    unsigned char unknown_1e8[20];
+    MainTransfer transfer;
+    unsigned char unknown_228[88];
+    unsigned char slice_type;
+    unsigned char slice_type_seen;
     unsigned char picture_done;
-    unsigned char unknown_283[5];
+    unsigned char unknown_283;
+    int marking_bits;
     unsigned char slice_done;
     unsigned char unknown_289[3];
     unsigned char *unknown_28c;
@@ -144,9 +171,12 @@ struct H264Decoder {
     unsigned char *unknown_35c;
     unsigned char *unknown_360;
     unsigned char *unknown_364;
-    unsigned char unknown_368[4];
+    unsigned char *unknown_368;
     unsigned char *unknown_36c;
-    unsigned char unknown_370[16];
+    void (*parse_inter_mb)();
+    void (*mv_pred_ref_tfr)();
+    int (*parse_inter_slice)();
+    void (*get_mb_info)();
     struct DpbManager *dpb;
     struct RefPicMarking *marking;
     unsigned char *unknown_388;
@@ -164,7 +194,10 @@ struct H264Decoder {
     unsigned char *unknown_3ac;
     unsigned char *unknown_3b0;
     unsigned char *unknown_3b4;
-    unsigned char unknown_3b8[44];
+    unsigned char unknown_3b8[26];
+    unsigned short batch_luma_width;
+    unsigned short batch_chroma_width[2];
+    unsigned char unknown_3d8[12];
     unsigned char *unknown_3e4;
     unsigned char *unknown_3e8;
     unsigned char *unknown_3ec;
@@ -208,7 +241,7 @@ struct H264Decoder {
     unsigned char unknown_500[4];
     signed char output_delay;
     unsigned char unknown_505[3];
-    PocBufferId *poc_buf_id_map;
+    int (*poc_buf_id_map)[4];
     signed char num_pending;
     unsigned char unknown_50d[3];
     SideBorder side_border;
@@ -217,21 +250,29 @@ struct H264Decoder {
     unsigned char picture_started;
     unsigned char unknown_539;
     MainSequenceFormat format;
-    unsigned char unknown_544[4];
+    unsigned char cur_mb_fld_dec_flag;
+    unsigned char unknown_545[3];
     unsigned char *unknown_548;
     unsigned char unknown_54c[8];
     unsigned char *unknown_554;
     unsigned char *unknown_558;
-    unsigned char unknown_55c[20];
+    unsigned char unknown_55c[9];
+    unsigned char topleft_mbtype;
+    unsigned char unknown_566[2];
+    short prev_slice_mbx;
+    short prev_slice_mby;
+    unsigned char unknown_56c[4];
     PictureState *picture;
     int *unknown_574;
-    unsigned char unknown_578[8];
+    unsigned char unknown_578[2];
+    unsigned short mv_2mb[2];
+    unsigned char unknown_57e[2];
     int unknown_580;
     int unknown_584;
     unsigned char unknown_588[4];
     PictureStatus *status;
     struct MainSetup *setup;
-    unsigned char unknown_594[4];
+    int cache_wait;
     int frame_type;
     unsigned short mb_count;
     unsigned char unknown_59e[2];
@@ -243,6 +284,7 @@ struct H264Decoder {
     unsigned char unknown_5b9[39];
     struct MainDisplayState *display;
     int frame_rate;
-    unsigned char unknown_5e8[4];
+    unsigned char num_ref_idx_active;
+    unsigned char unknown_5e9[3];
     int *unknown_5ec;
 };

@@ -1444,6 +1444,7 @@
 808c3390 dc_high_motion_chroma_vlc_stages
 808c3400 var_808c3400
 808c3500 var_808c3500
+808ec9a0 fn_808ec9a0
 808ecc40 h264mp_error
 808ecd48 h264mp_decode_slice
 808edd60 h264mp_slice_i
@@ -1511,14 +1512,27 @@
 808f87d0 fn_808f87d0
 808f8ce0 fn_808f8ce0
 808f8ce8 h264mp_reset_output
+808f8d80 h264mp_transfer_batch
 808f8f54 h264mp_prepare_output
+808f8ff8 h264mp_overlay_start
+808f90e0 h264mp_overlay_start_slice
+808f9320 h264mp_overlay_load
+808f9458 h264mp_overlay_finish_slice
 808f96a0 h264mp_count_ready
 808f9744 h264mp_fetch_ready_frame
+808f98b0 h264mp_get_implicit_weights
+808f9cd8 h264mp_form_pred_weight_matrix
 808f9ff0 h264mp_frames_for_level
 808fa068 h264mp_sps_changed
+808fa110 h264mp_init_mb_group
 808fa258 fn_808fa258
+808fa590 h264mp_wrap_frame_nums
 808faac8 h264mp_flush_output
+808faf24 h264mp_start_picture
 808fb3a8 h264mp_mark_reference
+808fb5f8 h264mp_picture_order_count
+808fbb00 h264mp_add_pending
+808fbc58 h264mp_release_gap_entries
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc134 h264mp_sliding_window
 808fc4ec h264mp_do_mmco_for_gaps
@@ -1531,13 +1545,16 @@
 808fd378 h264mp_init_ref_bufs
 808fd4f0 h264mp_delete_lt_node
 808fd7c0 h264mp_delete_st_node_or_make_lt
+808fdb80 h264mp_do_mmco_buffer
 808fe380 h264mp_layout_conceal_buffers
 808fe614 h264mp_conceal_records
 808fe64c fn_808fe64c
 808fe664 h264mp_conceal_picture
 808fe8c4 h264mp_init_conceal_buffers
 808ff148 fn_808ff148
+808ff260 fn_808ff260
 808ff438 h264mp_advance_mb
+808ff470 h264mp_copy_rows_strides
 808ff820 fn_808ff820
 808fff24 h264mp_copy_plane
 809001d0 h264mp_abort_decode
@@ -1560,6 +1577,16 @@
 80902d00 h264mp_byte_aligned
 80902d20 h264mp_step_output_rows
 80903120 fn_80903120
+80903134 fn_80903134
+809036c0 h264mp_fill_default_list_b
+8090430c h264mp_frm_to_fld
+809044ac h264mp_mbaff_to_fld
+80904510 h264mp_fld_to_frm
+80904710 h264mp_convert_frm_mbaff_list
+80904af4 h264mp_cal_col_pic
+80904ce0 h264mp_init_default_list
+80905100 h264mp_fill_default_list
+80907438 h264mp_copy_row_pairs
 809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
 80908c38 h264mp_copy_pcm_mb
@@ -1641,7 +1668,7 @@
 80921234 h264bp_delete_lt_node
 809214f8 h264bp_delete_st_node_or_make_lt
 80921884 h264bp_do_mmco_buffer
-809220bc fn_809220bc
+809220c0 fn_809220c0
 809220d8 h264bp_layout_conceal_buffers
 809224cc h264bp_conceal_records
 8092252c h264bp_conceal_picture
@@ -1740,7 +1767,7 @@
 8092d020 h264bp_copy_block_rows
 8092d068 h264bp_average_chroma
 8092d2b4 h264bp_bufapi_fxns
-8092d304 h264bp_bufapi_params
+8092d300 h264bp_bufapi_params
 8092d390 luma_4x4_block_scan
 8092d3a0 var_8092d3a0
 8092d3b0 var_8092d3b0
@@ -1758,7 +1785,9 @@
 8092f100 h264bp_mc_luma_centre_v
 8092f580 h264bp_mc_luma_half_h
 8092f800 h264bp_mc_luma_half_v
+8092fac0 h264bp_store_mbs
 80930040 h264bp_add_residual
+809301a0 fn_809301a0
 80930ae0 h264bp_idct4x4_add
 80930e20 h264bp_intra_4x4
 80931360 h264bp_intra_16x16_chroma
@@ -2029,6 +2058,9 @@
 8097de24 h264mp_cabac_mb_qp_delta
 8097df60 h264mp_cabac_mb_type
 8097e418 h264mp_cabac_coded_block_pattern
+8097e640 fn_8097e640
+8097f278 fn_8097f278
+8097fda4 fn_8097fda4
 80980220 h264mp_cabac_intra_4x4_modes
 80980320 h264mp_cabac_intra_mb_type
 80980510 h264mp_cabac_intra_chroma_mode
@@ -2119,6 +2151,9 @@
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block
+8099b1a0 h264mp_get_mb_info_cavlc_nonmbaff
+8099b368 fn_8099b368
+8099bc90 fn_8099bc90
 8099c080 h264mp_cavlc_intra_4x4_modes
 8099c120 h264bp_show_bits
 8099c1d8 h264bp_read_bits
@@ -2279,6 +2314,9 @@
 809ca380 h264mp_filter_run h264mp_filter_load
 809cad00 h264mp_one_to_one
 809ccf00 h264mp_direct_run h264mp_direct_load
+809cd400 h264mp_fill_bs_extra_top_edge
+809cd4c8 h264mp_fill_bs_extra_left_edge
+809cde60 h264mp_mbaff_cross_pmbair
 809ce210 h264mp_fld_to_mbaff
 809d0560 ac3_parse_bsi
 809d0d9c ac3_read_bsi

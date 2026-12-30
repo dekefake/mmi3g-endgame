@@ -42,7 +42,8 @@ typedef struct {
 } AacNoiseCorrelation;
 
 typedef struct {
-    short seed[2];
+    short seed;
+    short frame;
 } AacNoiseRandom;
 
 enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 13, AAC_INTENSITY_OUT, AAC_INTENSITY_IN };

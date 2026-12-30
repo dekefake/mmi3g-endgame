@@ -81,20 +81,28 @@ typedef struct PictureBuffer {
     unsigned char *luma;
     unsigned char *cb;
     unsigned char *cr;
-    unsigned char unknown_c[20];
-    unsigned char is_short_term;
 #ifdef H264_MAIN
+    unsigned char unknown_c[8];
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+    unsigned char unknown_18[8];
+    unsigned char is_short_term;
     unsigned char unknown_21;
     unsigned char buf_id;
     unsigned char unknown_23[5];
     unsigned char *unknown_28;
     struct MotionRecord *motion;
-    unsigned char unknown_30[8];
+    int poc;
+    int pic_num;
     int frame_num;
-    unsigned char unknown_3c[12];
+    int top_field_order_cnt;
+    int bottom_field_order_cnt;
+    int avg_poc;
     unsigned char picture_type;
     unsigned char unknown_49;
 #else
+    unsigned char unknown_c[20];
+    unsigned char is_short_term;
     unsigned char marking;
     unsigned char buf_id;
     unsigned char unknown_23;
@@ -107,7 +115,11 @@ typedef struct PictureBuffer {
 #endif
     unsigned char long_term_frame_idx;
     unsigned char long_term_pic_num;
+#ifdef H264_MAIN
+    unsigned char unknown_4c[8];
+#else
     unsigned char unknown_43[9];
+#endif
 } PictureBuffer;
 
 #endif

@@ -8,10 +8,8 @@ typedef struct {
 } MemoryArena;
 
 typedef struct DecoderMemory {
-    unsigned char unknown_0[24];
-    unsigned char *batch;
-    unsigned char unknown_1c[8];
-    MemoryArena arena;
+    MemoryArena start[3];
+    MemoryArena arena[3];
 } DecoderMemory;
 
 enum {

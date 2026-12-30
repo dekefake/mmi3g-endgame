@@ -29,8 +29,7 @@ int h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps
         units = slice->slice_group_change_cycle * pps->slice_group_change_rate;
         units = units < size ? units : size;
         for (i = 0; i < size; i++)
-            *map++ = 1;
-        map -= size;
+            map[i] = 1;
         x = (width - pps->slice_group_change_direction_flag) >> 1;
         y = (height - pps->slice_group_change_direction_flag) >> 1;
         left = right = x;
