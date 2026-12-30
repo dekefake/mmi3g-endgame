@@ -1450,7 +1450,10 @@
 808f0484 h264mp_read_bit
 808f0518 h264mp_skip_bits
 808f0580 h264mp_cabac_init_engine
+808f12b0 fn_808f12b0
+808f1668 fn_808f1668
 808f16c0 h264mp_extend_lines
+808f1a00 fn_808f1a00
 808f2dc0 h264mp_deblock_edge_v
 808f3340 h264mp_deblock_edge_h
 808f3620 h264mp_deblock_mb
@@ -1480,7 +1483,9 @@
 808f623c h264mp_alloc
 808f62d0 h264mp_activate
 808f62e0 h264mp_strip_trailing_bits
+808f63f8 h264mp_next_nal_unit
 808f64e8 fn_808f64e8
+808f6520 h264mp_trim_trailing_zeros
 808f6590 h264mp_find_start_code
 808f6b60 h264mp_parse_aud
 808f6bf4 h264mp_nal_stub
@@ -1493,8 +1498,13 @@
 808f7ecc h264mp_init_tables
 808f821c fn_808f821c
 808f87d0 fn_808f87d0
+808f8ce0 fn_808f8ce0
+808f8ce8 h264mp_reset_output
+808f96a0 h264mp_count_ready
+808f9ff0 h264mp_frames_for_level
 808fa068 h264mp_sps_changed
 808fa258 fn_808fa258
+808faac8 h264mp_flush_output
 808fb3a8 h264mp_mark_reference
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc134 h264mp_sliding_window
@@ -1510,6 +1520,7 @@
 808fd7c0 h264mp_delete_st_node_or_make_lt
 808fe8c4 fn_808fe8c4
 808ff438 h264mp_advance_mb
+808fff24 h264mp_copy_plane
 809001d0 h264mp_abort_decode
 80900560 h264mp_arena_alloc
 809005e0 h264mp_arena_alloc_aligned
