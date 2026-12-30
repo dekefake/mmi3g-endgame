@@ -20,7 +20,7 @@ public:
     virtual bool v2();
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const;
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3efec");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3efec");
     CNavContainer &operator=(const CNavContainer &other) __asm__("FUN_08e3f0fc");
     void clear() __asm__("FUN_08e3ed14");
     int size() const __asm__("FUN_08e3edd4");
@@ -57,7 +57,7 @@ public:
     virtual void v16();
     virtual void v17();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e39b10");
-    bool read(const CMostPayload &payload) __asm__("FUN_08e39e94");
+    bool read(const CHBMemoryStream &payload) __asm__("FUN_08e39e94");
     CNavLocationDescriptor &operator=(const CNavLocationDescriptor &other) __asm__("FUN_08d8a17c");
     int convertToText(int isFinal) __asm__("FUN_08e39710");
     void convertToPosition() __asm__("FUN_08e39804");
@@ -65,7 +65,7 @@ public:
 
 private:
     bool writeValue(CNavDataBuffer &buffer, int kind) const __asm__("FUN_08e39954");
-    bool readValue(const CMostPayload &payload, int type, int kind) __asm__("FUN_08e39bf4");
+    bool readValue(const CHBMemoryStream &payload, int type, int kind) __asm__("FUN_08e39bf4");
 
     int m_type;
     int m_kind;
@@ -85,7 +85,7 @@ public:
     int count() const { return m_count; }
     const CNavLocationDescriptor &at(int index) const __asm__("FUN_08e3ac84");
     CNavLocationDescriptor &operator[](int index) __asm__("FUN_08e3af94");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3b020");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3b020");
     CNavLocationDescription &operator=(const CNavLocationDescription &other) __asm__("FUN_08e3abb0");
     void clear() __asm__("FUN_08e3a9d8");
     bool append(const CNavLocationDescriptor &descriptor) __asm__("FUN_08e3af40");
@@ -112,21 +112,21 @@ public:
     virtual bool getInfo13(int &value) const;
     virtual bool getInfo14(int &value) const;
     virtual bool read(CNavDataBuffer &buffer);
-    virtual int readFromStream(const CMostPayload &payload) __asm__("FUN_08e3694c");
+    virtual int readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3694c");
     virtual int write2Stream(CNavDataBuffer &buffer) const __asm__("FUN_08e36d4c");
     static CNavRISegmentInfo *create() __asm__("FUN_08e37054");
     static void destroy(CNavRISegmentInfo *info) __asm__("FUN_08e37084");
     void clear() __asm__("FUN_08e3605c");
     const CNavLocationDescription *location() const { return m_location; }
     CNavRISegmentInfo &operator=(const CNavRISegmentInfo &other) __asm__("FUN_08e36368");
-    int readNumberPair(const CMostPayload &payload) __asm__("FUN_08e36454");
-    int readColors(const CMostPayload &payload) __asm__("FUN_08e36508");
+    int readNumberPair(const CHBMemoryStream &payload) __asm__("FUN_08e36454");
+    int readColors(const CHBMemoryStream &payload) __asm__("FUN_08e36508");
     int writeColors(CNavDataBuffer &buffer) const __asm__("FUN_08e365f4");
     int writeNumberPair(CNavDataBuffer &buffer) const __asm__("FUN_08e366c8");
-    bool readRoadSegment(const CMostPayload &payload) __asm__("FUN_08e3677c");
+    bool readRoadSegment(const CHBMemoryStream &payload) __asm__("FUN_08e3677c");
     bool writeRoadSegment(CNavDataBuffer &buffer) const __asm__("FUN_08e36830");
     bool writeLinkNumbers(CNavDataBuffer &buffer) const __asm__("FUN_08e36ce8");
-    bool readLinkNumbers(const CMostPayload &payload) __asm__("FUN_08e36894");
+    bool readLinkNumbers(const CHBMemoryStream &payload) __asm__("FUN_08e36894");
 
 private:
     void createContainer();
@@ -152,7 +152,7 @@ public:
     virtual int storeStandardInfoId(const CNavRISegmentInfo &info) __asm__("FUN_08e34e58");
     virtual bool read(CNavDataBuffer &buffer);
     virtual int write2Stream(CNavDataBuffer &buffer) const __asm__("FUN_08e35058");
-    int readFromStream(const CMostPayload &payload) __asm__("FUN_08e35cf0");
+    int readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e35cf0");
     void removeAll() __asm__("FUN_08e351a0");
     void copy(const CNavRISegmentInfoList &other) __asm__("FUN_08e35c28");
     int count() const __asm__("FUN_08e34e00");

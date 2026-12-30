@@ -1,13 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN14CGrammarReaderC1ER12CGrammarFileR16CGrammarCompiler=0x08e5cf34 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CHBByteReaderC1ER15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN14CGrammarReaderC1ER12CGrammarFileR16CGrammarCompiler=0x08e5cf34 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
 class CGrammarCompiler;
 class CGrammarConverterListener;
 class CGrammarFile;
-class CMostPayload;
 class CNavTripItemData;
 class SCdmDriver;
 class SCdmDriverState;
@@ -21,18 +21,13 @@ public:
 
 class CHBByteReader : public CHBIStreamMOSTRead {
 public:
-    CHBByteReader(CMostPayload &);
+    CHBByteReader(CHBMemoryStream &);
     ~CHBByteReader();
     void read3(const unsigned char &) __asm__("FUN_08df0d28");
     void read2(const unsigned short &) __asm__("FUN_08df0dec");
     void read(const int &) __asm__("FUN_08df0f34");
 
     int m_value;
-};
-
-class CMostPayload {
-public:
-    CMostPayload();
 };
 
 class CNavContainer {
@@ -100,8 +95,7 @@ public:
     int m_value;
     int m_value2;
     int m_value3;
-    CMostPayload m_mostPayload;
-    int m_pad[5];
+    CHBMemoryStream m_mostPayload;
     int m_value4;
     int m_pad2[18];
     CGrammarCompiler *m_grammarCompiler;
@@ -207,17 +201,17 @@ void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
 void handle(const int *, CHBString *) __asm__("FUN_08e5ce90");
 int handle2(const int &) __asm__("FUN_08e666d4");
 int handle3(CCdmTraceValues *) __asm__("FUN_08e94b88");
-int read(CNavSignPostDataData *navSignPostDataData, CMostPayload *mostPayload) __asm__("FUN_08e38798");
+int read(CNavSignPostDataData *navSignPostDataData, CHBMemoryStream *mostPayload) __asm__("FUN_08e38798");
 void clear(CNavTripItemData2 *navTripItemData2) __asm__("FUN_08e39458");
 void clear2(CNavTripItemData3 *navTripItemData3, int value, int value2, int value3) __asm__("FUN_08e39650");
-int read2(CNavDateTimeData *navDateTimeData, CMostPayload *mostPayload) __asm__("FUN_08e3e954");
-int read3(CNavDateValueData *navDateValueData, CMostPayload *mostPayload) __asm__("FUN_08e3ec04");
+int read2(CNavDateTimeData *navDateTimeData, CHBMemoryStream *mostPayload) __asm__("FUN_08e3e954");
+int read3(CNavDateValueData *navDateValueData, CHBMemoryStream *mostPayload) __asm__("FUN_08e3ec04");
 int set(int, int value) __asm__("FUN_08e69dc0");
 void getState(CCdmMultiDatabaseAccess *cdmMultiDatabaseAccess, SCdmDriver *cdmDriver) __asm__("FUN_08e9214c");
 CCdmTraceEndData *append(CCdmTraceEndData *cdmTraceEndData, unsigned value) __asm__("FUN_08e94bd0");
 void getState2(CCdmFileSystemAccess *cdmFileSystemAccess, SCdmDriver *cdmDriver) __asm__("FUN_08e9c744");
 
-int read(CNavSignPostDataData *navSignPostDataData, CMostPayload *mostPayload)
+int read(CNavSignPostDataData *navSignPostDataData, CHBMemoryStream *mostPayload)
 {
     CHBByteReader byteReader(*mostPayload);
     byteReader.read(navSignPostDataData->m_value);
@@ -261,7 +255,7 @@ void clear2(CNavTripItemData3 *navTripItemData3, int value, int value2, int valu
     navTripItemData3->m_value5 = value3;
 }
 
-int read2(CNavDateTimeData *navDateTimeData, CMostPayload *mostPayload)
+int read2(CNavDateTimeData *navDateTimeData, CHBMemoryStream *mostPayload)
 {
     CHBByteReader byteReader(*mostPayload);
     byteReader.read2(navDateTimeData->m_value);
@@ -281,7 +275,7 @@ int read2(CNavDateTimeData *navDateTimeData, CMostPayload *mostPayload)
     return !byteReader.m_value;
 }
 
-int read3(CNavDateValueData *navDateValueData, CMostPayload *mostPayload)
+int read3(CNavDateValueData *navDateValueData, CHBMemoryStream *mostPayload)
 {
     CHBByteReader byteReader(*mostPayload);
     byteReader.read2(navDateValueData->m_value);

@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZTV17CDeviceListClient=0x095df950 _ZN21CDeviceListClientBaseD2Ev=0x09041644 _ZN22CDeviceListClientBase4D2Ev=0x08de84dc _ZN23CDeviceListClientBase20D2Ev=0x080857fc _ZN15CDeviceListLockD1Ev=0x0808588c _ZN16CDeviceListQueueD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CDeviceListClientD1Ev=0x08749cb8 _ZdaPv=0x0807e79c */
 #pragma interface
 
+#include "CHBMemoryStream.h"
+
 class CDeviceListClientRoot0 {
 public:
     virtual ~CDeviceListClientRoot0();
@@ -91,15 +93,6 @@ public:
 
 private:
     int m_0;
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-    ~CHBMemoryStream();
-
-private:
-    int m_0[6];
 };
 
 class CDeviceListClient : public CDeviceListClientBase, public CDeviceListClientBase4, public CDeviceListClientBase20 {

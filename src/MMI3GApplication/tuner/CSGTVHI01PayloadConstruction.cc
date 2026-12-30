@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CTVEwsListD1Ev=0x0847521c _ZN12CTVTunerInfoD1Ev=0x08474dbc _ZN10CTVEpgInfoD1Ev=0x08474d94 _ZN10CTVEpgListD1Ev=0x08475114 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN6TVListD1Ev=0x08475038 _ZN10CTVStationD2Ev=0x08474d64 _ZN16CSGTVHI01PayloadD1Ev=0x084792d0 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CTVEwsListD1Ev=0x0847521c _ZN12CTVTunerInfoD1Ev=0x08474dbc _ZN10CTVEpgInfoD1Ev=0x08474d94 _ZN10CTVEpgListD1Ev=0x08475114 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN6TVListD1Ev=0x08475038 _ZN10CTVStationD2Ev=0x08474d64 _ZN16CSGTVHI01PayloadD1Ev=0x084792d0 */
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CTVStation {
 public:
@@ -57,10 +52,10 @@ public:
 private:
     TVList m_92;
     int m_96[7];
-    CMostPayload m_124;
-    int m_128[6];
-    CMostPayload m_152;
-    int m_156[13];
+    CHBMemoryStream m_124;
+    int m_148;
+    CHBMemoryStream m_152;
+    int m_176[8];
     CTVEpgList m_208;
     int m_212[11];
     CTVEpgInfo m_256;

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN26CVideoWatchdogNotificationC1ERKS_=0x08430566 _ZN26CVideoWatchdogNotificationD1Ev=0x0843057c _ZTV12CHBDataEventI26CVideoWatchdogNotificationE=0x09514180 _ZN12CHBDataEventI26CVideoWatchdogNotificationEC2ERKS0_=0x08430790 _ZN12CHBDataEventI26CVideoWatchdogNotificationED2Ev=0x08430760 _ZN12CHBDataEventI26CVideoWatchdogNotificationED1Ev=0x084309e4 _ZN12CHBDataEventI26CVideoWatchdogNotificationED0Ev=0x08430a14 _ZTV31CVideoWatchdogNotificationEvent=0x09514164 _ZN31CVideoWatchdogNotificationEventC1ERK26CVideoWatchdogNotification=0x084307c8 _ZN31CVideoWatchdogNotificationEventD1Ev=0x08430afc _ZN31CVideoWatchdogNotificationEventD0Ev=0x08430b1c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

@@ -23,7 +23,7 @@
 #include "../object/CMediaTypeList.h"
 #include "../object/CMlDeviceInfoAttribute1.h"
 #include "../object/CMlDeviceList.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CPlaylistEntryList.h"
 #include "../object/CProfileNames.h"
@@ -158,9 +158,9 @@ public:
     CTVStation m_tvStation;
     TVList m_tvList;
     int m_220;
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     int m_248;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
     int m_276[8];
     CTVEpgList m_tvEpgList;
     CTVEpgInfo m_tvEpgInfo;
@@ -192,9 +192,9 @@ public:
     virtual ~CSGDTCPParamsProviderProxy();
 
     int m_100[5];
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
+    CHBMemoryStream m_mostPayload3;
 };
 
 class CSPHSDARSTunerProxy : public CHBClient {
@@ -241,10 +241,10 @@ public:
     virtual ~CSGAMFMTunerEngineeringProxy();
 
     int m_100[2];
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     int m_132[28];
     CPersistenceData m_persistenceData;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
 };
 
 class CSPHTmcWndClientProxy : public CHBClient {

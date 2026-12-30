@@ -6,44 +6,13 @@
 #include "CGMapFeature.h"
 #include "CGMapRestriction.h"
 #include "CGZoomCtrl.h"
+#include "CHBMemoryStream.h"
 
-class CHBOutputStream;
 class CGMapRgsCtrl;
 class CGISZoomCtrl;
 class CGMapJctCtrl;
 class CGMapCompassCtrl;
 class CGMapEventListener;
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int size();
-    virtual int available();
-    virtual int peekBytes(void *data, int size);
-    virtual int readBytes(void *data, int size);
-};
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-    virtual int writeBytes(const void *data, int size);
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream();
-    CHBMemoryStream(const CHBMemoryStream &other);
-    virtual ~CHBMemoryStream();
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
-    void clear() __asm__("FUN_0807a1cc");
-    int count() const { return m_count; }
-
-private:
-    int m_position;
-    int m_capacity;
-    int m_count;
-    void *m_buffer;
-};
 
 struct CGMapScreenPoint : CGMapPoint {
     CGMapScreenPoint();

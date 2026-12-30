@@ -18,7 +18,7 @@
 #include "../object/CHBString.h"
 #include "../object/CMMIStateProperty.h"
 #include "../object/CMmeRemoteBlock.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CMostRemoteBlock.h"
 #include "../object/CMostTextProperty.h"
 #include "../object/CMostValueProperty.h"
@@ -46,8 +46,8 @@ public:
     CMostStringItem();
     virtual ~CMostStringItem();
 
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
 };
 
 class CHBParaBool : public CHBParameter {

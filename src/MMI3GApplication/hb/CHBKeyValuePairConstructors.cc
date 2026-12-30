@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHBAddressC1ERKS_=0x08072692 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN15CHBAddressEntryC1ERKS_=0x0806ebcc _ZN14CHBKeyedStringC1ERKS_=0x08082624 _ZN19CHBAddressEntryPairC1ERKiRK15CHBAddressEntry=0x0806ec1c _ZN18CHBKeyedStringPairC1ERKiRK14CHBKeyedString=0x0808264c _ZN17CHBByteBufferPairC1ERKiRK13CHBByteBuffer=0x08152f3c _ZN13CHBByteBufferC1ERKS_=0x0807d454 _ZN17CHBStringListPairC1ERKiRK13CHBStringList=0x08309afc _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN22CHBDmsSourceChangePairC1ERKiRK18CHBDmsSourceChange=0x08309b30 _ZN18CHBDmsSourceChangeC1ERKS_=0x08330040 _ZN20CHBBrowserStringPairC1ERKiRK9CHBString=0x083a5de8 _ZN12CMcdRulePairC1ERKiRK8CMcdRule=0x083d19d4 _ZN8CMcdRuleC1ERKS_=0x084678d0 _ZN26CSwdlCurrentDeviceCopyPairC1ERKiRK22CSwdlCurrentDeviceCopy=0x0865bc78 _ZN22CSwdlCurrentDeviceCopyC1ERKS_=0x0865bb20 _ZN18CHBMediaStringPairC1ERKiRK9CHBString=0x0887d760 _ZN18CHBTunerStringPairC1ERKiRK9CHBString=0x088a207c _ZN18CGTmcPointListPairC1ERKiRK14CGTmcPointList=0x08d149a0 _ZN14CGTmcPointListC1ERKS_=0x08d14920 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CHBAddressC1ERKS_=0x08072692 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN15CHBAddressEntryC1ERKS_=0x0806ebcc _ZN14CHBKeyedStringC1ERKS_=0x08082624 _ZN19CHBAddressEntryPairC1ERKiRK15CHBAddressEntry=0x0806ec1c _ZN18CHBKeyedStringPairC1ERKiRK14CHBKeyedString=0x0808264c _ZN17CHBByteBufferPairC1ERKiRK15CHBMemoryStream=0x08152f3c _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN17CHBStringListPairC1ERKiRK13CHBStringList=0x08309afc _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN22CHBDmsSourceChangePairC1ERKiRK18CHBDmsSourceChange=0x08309b30 _ZN18CHBDmsSourceChangeC1ERKS_=0x08330040 _ZN20CHBBrowserStringPairC1ERKiRK9CHBString=0x083a5de8 _ZN12CMcdRulePairC1ERKiRK8CMcdRule=0x083d19d4 _ZN8CMcdRuleC1ERKS_=0x084678d0 _ZN26CSwdlCurrentDeviceCopyPairC1ERKiRK22CSwdlCurrentDeviceCopy=0x0865bc78 _ZN22CSwdlCurrentDeviceCopyC1ERKS_=0x0865bb20 _ZN18CHBMediaStringPairC1ERKiRK9CHBString=0x0887d760 _ZN18CHBTunerStringPairC1ERKiRK9CHBString=0x088a207c _ZN18CGTmcPointListPairC1ERKiRK14CGTmcPointList=0x08d149a0 _ZN14CGTmcPointListC1ERKS_=0x08d14920 */
+
+#include "CHBMemoryStream.h"
 
 class CHBAddress {
 public:
@@ -28,10 +30,6 @@ private:
     int m_key;
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer(const CHBByteBuffer &other);
-};
 class CHBStringList {
 public:
     CHBStringList(const CHBStringList &other);
@@ -87,13 +85,13 @@ CHBKeyedStringPair::CHBKeyedStringPair(const int &key, const CHBKeyedString &val
 
 class CHBByteBufferPair {
 public:
-    CHBByteBufferPair(const int &key, const CHBByteBuffer &value);
+    CHBByteBufferPair(const int &key, const CHBMemoryStream &value);
 private:
     int m_key;
-    CHBByteBuffer m_value;
+    CHBMemoryStream m_value;
 };
 
-CHBByteBufferPair::CHBByteBufferPair(const int &key, const CHBByteBuffer &value) : m_key(key), m_value(value)
+CHBByteBufferPair::CHBByteBufferPair(const int &key, const CHBMemoryStream &value) : m_key(key), m_value(value)
 {
 }
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR17EProfMgrAdbValue1=0x091d0614 _ZlsR15CHBOutputStreamRK17EProfMgrAdbValue1=0x091d0632 _ZlsR15CHBOutputStreamRK17EProfMgrAdbValue2=0x091d066e _ZrsR14CHBInputStreamR17EProfMgrAdbValue2=0x091d0650 _ZrsR14CHBInputStreamR21CSPProfMgrAdbResponse=0x091d068c _ZrsR14CHBInputStreamRi=0x0805e9d8 _ZrsR14CHBInputStreamRj=0x0805ed94 _ZlsR15CHBOutputStreamRK21CSPProfMgrAdbResponse=0x091d0768 _ZlsR15CHBOutputStreamRKi=0x0805e9f6 _ZlsR15CHBOutputStreamRKj=0x0805edb2 _ZlsR15CHBOutputStreamRK20CSPProfMgrAdbRequest=0x091d0b34 _ZlsR15CHBOutputStreamRK9CHBString=0x08077954 _ZrsR14CHBInputStreamR20CSPProfMgrAdbRequest=0x091d0af0 _ZrsR14CHBInputStreamR9CHBString=0x0807809c */
 #include "profMgrAdbPayload.h"
 

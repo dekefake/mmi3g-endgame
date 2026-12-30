@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CChannelListD1Ev=0x0808588c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadC1ERKS_=0x0807d454 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CChannelListD1Ev=0x0808588c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CGSyncSrcSRM.h"
 
 extern const char allocText[] __asm__("d_0997e5fc");
@@ -11,7 +11,7 @@ extern const char subJobText[] __asm__("d_0997e70c");
 
 int allocateSource(CSyncAllocator *allocator, CSyncAllocatorClient *client, unsigned source, int operation) __asm__("FUN_0903a25c");
 int allocateExternalSource(CSyncAllocator *allocator, CSyncAllocatorClient *client, unsigned source, unsigned block, unsigned instance) __asm__("FUN_0903a410");
-int allocateMostSource(CSyncMostAllocator *allocator, CSyncAllocatorClient *client, unsigned source, CMostPayload channels, unsigned block) __asm__("FUN_090398b8");
+int allocateMostSource(CSyncMostAllocator *allocator, CSyncAllocatorClient *client, unsigned source, CHBMemoryStream channels, unsigned block) __asm__("FUN_090398b8");
 
 void CGSyncSrcSRM::allocate(CSyncJob *job)
 {
@@ -48,7 +48,7 @@ void CGSyncSrcSRM::allocate(CSyncJob *job)
                             }
                         } else if (entry->m_36->mostAllocator()) {
                             const CChannelList &channels = ::allocatedChannels(subJob->sink());
-                            CMostPayload payload;
+                            CHBMemoryStream payload;
                             for (int i = 0; i < channels.count(); i++)
                                 payload.add((unsigned char)channels[i]);
                             allocateMostSource(entry->m_36->mostAllocator(), this, source->source(), payload, source->block());

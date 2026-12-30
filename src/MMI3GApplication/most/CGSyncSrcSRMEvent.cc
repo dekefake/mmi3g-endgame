@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CGSyncSrcSRM.h"
 
 extern const char eventText[] __asm__("d_0997db88");
@@ -75,11 +75,11 @@ void CGSyncSrcSRM::processEv(const CSyncRoutingEvent &event)
                     if (index != -1) {
                         CSyncSource *entry = m_80.at(index).m_source;
                         if (entry->m_40.count() > 0) {
-                            CMostPayload label;
+                            CHBMemoryStream label;
                             label.add(entry->m_40.at(0));
                             trace.info(labelText, entry->m_40.at(0));
                             if (m_116)
-                                m_116->connect(this, deallocateName, label, CMostPayload());
+                                m_116->connect(this, deallocateName, label, CHBMemoryStream());
                         }
                     }
                 }

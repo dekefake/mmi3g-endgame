@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCarPresCtrl00C2Ev=0x08075388 _ZN14CCarPresCtrl00D2Ev=0x080753b4 _ZN14CCarPresCtrl20C2Ev=0x09150eec _ZN14CCarPresCtrl20D2Ev=0x09150fa4 _ZN18CCarListenerBaseDAC2EP14CCarPresCtrl20=0x0885c6b0 _ZN8CVMValueC1Ei=0x0807dc60 _ZTV28CCarDriverAssistanceListener=0x0966fe4c _ZN28CCarDriverAssistanceListenerC1EP14CCarPresCtrl20=0x0885ae58 _ZN27CCarDriverAssistanceStorageC1EP14CCarPresCtrl20=0x0885bf60 _ZTV28CCarDriverAssistancePresCtrl=0x0966f5e4 _ZN28CCarDriverAssistancePresCtrlC1Ev=0x08857b00 _ZN28CCarDriverAssistancePresCtrlD1Ev=0x08857bd8 _ZN28CCarDriverAssistancePresCtrlD0Ev=0x08857c54 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn20_N28CCarDriverAssistancePresCtrlD1Ev=0x08857bcc _ZThn20_N28CCarDriverAssistancePresCtrlD0Ev=0x08857c48 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CCarPresCtrl00C2Ev=0x08075388 _ZN14CCarPresCtrl00D2Ev=0x080753b4 _ZN14CCarPresCtrl20C2Ev=0x09150eec _ZN14CCarPresCtrl20D2Ev=0x09150fa4 _ZN18CCarListenerBaseDAC2EP14CCarPresCtrl20=0x0885c6b0 _ZTV28CCarDriverAssistanceListener=0x0966fe4c _ZN28CCarDriverAssistanceListenerC1EP14CCarPresCtrl20=0x0885ae58 _ZN27CCarDriverAssistanceStorageC1EP14CCarPresCtrl20=0x0885bf60 _ZTV28CCarDriverAssistancePresCtrl=0x0966f5e4 _ZN28CCarDriverAssistancePresCtrlC1Ev=0x08857b00 _ZN28CCarDriverAssistancePresCtrlD1Ev=0x08857bd8 _ZN28CCarDriverAssistancePresCtrlD0Ev=0x08857c54 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZThn20_N28CCarDriverAssistancePresCtrlD1Ev=0x08857bcc _ZThn20_N28CCarDriverAssistancePresCtrlD0Ev=0x08857c48 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 void *operator new(unsigned int size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -46,12 +47,6 @@ public:
     char m_pad4[20];
 };
 
-class CVMValue {
-public:
-    CVMValue(int type);
-    char m_pad[24];
-};
-
 class CCarDriverAssistanceListener : public CCarListenerBaseDA {
 public:
     CCarDriverAssistanceListener(CCarPresCtrl20 *owner);
@@ -80,7 +75,7 @@ public:
     int m_68;
     int m_72;
     int m_76;
-    CVMValue m_value;
+    CHBMemoryStream m_value;
 };
 
 CCarDriverAssistanceListener::CCarDriverAssistanceListener(CCarPresCtrl20 *owner)

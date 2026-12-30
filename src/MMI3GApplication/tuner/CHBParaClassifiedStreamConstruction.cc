@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV23CHBParaClassifiedStream=0x098082f0 _ZN12CHBParameterC2Ev=0x0809e198 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN23CHBParaClassifiedStreamC1EtRK9CHBString=0x08c7cfa8 */
+/* asmtree-syms: _ZTV23CHBParaClassifiedStream=0x098082f0 _ZN12CHBParameterC2Ev=0x0809e198 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN23CHBParaClassifiedStreamC1EtRK9CHBString=0x08c7cfa8 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -12,13 +13,6 @@ public:
     short m_4[3];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
-
 class CHBParaClassifiedStream : public CHBParameter {
 public:
     CHBParaClassifiedStream(unsigned short value, const CHBString &string);
@@ -26,10 +20,8 @@ public:
 
 private:
     unsigned short m_10;
-    CMostPayload m_12;
-    int m_16[5];
-    CMostPayload m_36;
-    int m_40[5];
+    CHBMemoryStream m_12;
+    CHBMemoryStream m_36;
     CHBString m_60;
     CHBString m_64;
 };

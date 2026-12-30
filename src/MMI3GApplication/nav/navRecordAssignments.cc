@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CNavValueaSERKS_=0x08063a08 _ZN10CNavValue2aSERKS_=0x08344ee0 _ZN18SSGNavAppArgument2aSERKS_=0x0833f170 _ZN12CMostPayloadaSERKS_=0x0807d6b4 _ZN10CNavValue3aSERKS_=0x081575e8 _ZN10CNavValue4aSERKS_=0x08de364c */
+/* asmtree-syms: _ZN9CNavValueaSERKS_=0x08063a08 _ZN10CNavValue2aSERKS_=0x08344ee0 _ZN18SSGNavAppArgument2aSERKS_=0x0833f170 _ZN10CNavValue3aSERKS_=0x081575e8 _ZN10CNavValue4aSERKS_=0x08de364c */
+
+#include "CHBMemoryStream.h"
+
 class CNavValue {
 public:
     CNavValue &operator=(const CNavValue &other);
@@ -46,19 +49,12 @@ public:
     SSGNavAppArgument2 m_value;
 };
 
-class CMostPayload {
-public:
-    CMostPayload &operator=(const CMostPayload &other);
-
-    int m_0[1];
-};
-
 class SNavRecord4 {
 public:
     SNavRecord4 &operator=(const SNavRecord4 &other) __asm__("FUN_081574b0");
 
     int m_id;
-    CMostPayload m_value;
+    CHBMemoryStream m_value;
 };
 
 class CNavValue3 {

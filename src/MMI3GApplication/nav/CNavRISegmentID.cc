@@ -1,15 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN15CNavRISegmentIDC1Ev=0x081b02d4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN15CNavRISegmentIDC1Ev=0x081b02d4 */
 #include "CHBTrace.h"
 
-class CMostPayload;
+class CHBMemoryStream;
 
 extern const CHBTraceInfo segmentTrace __asm__("d_09a75d9c");
 extern const char readErrorMessage[] __asm__("s_094091f8");
 
 class CHBByteReader {
 public:
-    CHBByteReader(const CMostPayload &payload);
+    CHBByteReader(const CHBMemoryStream &payload);
     ~CHBByteReader();
     void read(int &value) __asm__("FUN_08df0f34");
     int isReadErr() const { return m_error; }
@@ -23,7 +23,7 @@ class CNavRISegmentID {
 public:
     CNavRISegmentID();
     int operator==(const CNavRISegmentID &other) const __asm__("FUN_081b029c");
-    int readFromStream(const CMostPayload &payload) __asm__("FUN_081b04b4");
+    int readFromStream(const CHBMemoryStream &payload) __asm__("FUN_081b04b4");
 
 private:
     int m_0;
@@ -48,7 +48,7 @@ CNavRISegmentID::CNavRISegmentID()
         m_ids[i] = 0;
 }
 
-int CNavRISegmentID::readFromStream(const CMostPayload &payload)
+int CNavRISegmentID::readFromStream(const CHBMemoryStream &payload)
 {
     int ok = 1;
     CHBTrace trace(&segmentTrace);

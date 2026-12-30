@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CDDErrorInfoD1Ev=0x0807d524 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
+
+#include "CHBMemoryStream.h"
+
 struct CHBTraceInfo;
 
 class CHBTrace {
@@ -219,7 +222,7 @@ public:
     void requestHideFrame(const int &frame) __asm__("FUN_088c3890");
     void processShowFrame(const int &frame, int fromQueue) __asm__("FUN_088c3958");
     void processGetTxBufferFreeElements() __asm__("FUN_088bd628");
-    void handleError(const unsigned char &code, const class CDDErrorInfo &info) __asm__("FUN_088c3d88");
+    void handleError(const unsigned char &code, const class CHBMemoryStream &info) __asm__("FUN_088c3d88");
     void resetMembers() __asm__("FUN_088bfd2c");
     void sendFrameDataNew(const int &frame, int fromQueue) __asm__("FUN_088c26ec");
     void processStatusFrameRequest(int error) __asm__("FUN_088c4220");
@@ -290,21 +293,6 @@ public:
     int isHidingAllFrames() const { return m_hideAllFramesStep != 0; }
 };
 
-
-class CDDErrorInfo {
-public:
-    ~CDDErrorInfo();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual int read(void *data, int len);
-
-    char m_pad4[20 - 4];
-    int m_readPos;
-};
-
 struct CDDValue {
     int get() __asm__("FUN_0809d03c");
 };
@@ -312,7 +300,7 @@ struct CDDValue {
 class CDDFrameRequest {
 public:
     unsigned char getErrorCode() __asm__("FUN_080b40c0");
-    CDDErrorInfo getErrorInfo() __asm__("FUN_08409f6c");
+    CHBMemoryStream getErrorInfo() __asm__("FUN_08409f6c");
 
     char m_pad0[0x1a8];
     CDDValue m_frame;

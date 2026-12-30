@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN19CDriveLoaderMessageC1ERKS_=0x083cfc40 _ZN19CDriveLoaderMessageD1Ev=0x083cfc74 _ZTV12CHBDataEventI19CDriveLoaderMessageE=0x094f7a50 _ZN12CHBDataEventI19CDriveLoaderMessageEC2ERKS0_=0x083cffbc _ZN12CHBDataEventI19CDriveLoaderMessageED2Ev=0x083cff8c _ZN12CHBDataEventI19CDriveLoaderMessageED1Ev=0x083d049c _ZN12CHBDataEventI19CDriveLoaderMessageED0Ev=0x083d04cc _ZTV20CGInternalDriveEvent=0x094f7a34 _ZN20CGInternalDriveEventC1ERK19CDriveLoaderMessage=0x083cfff4 _ZN20CGInternalDriveEventD1Ev=0x083d05d8 _ZN20CGInternalDriveEventD0Ev=0x083d05f8 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

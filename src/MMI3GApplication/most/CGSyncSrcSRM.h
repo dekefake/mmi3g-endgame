@@ -15,7 +15,7 @@ class CChannelList;
 class CSyncJob;
 class CSyncJobTable;
 class CSyncAllocatorClient;
-class CMostPayload;
+class CHBMemoryStream;
 
 void queueJob(CSyncJobTable *jobs, CSyncJob *job) __asm__("FUN_09043c28");
 
@@ -284,12 +284,12 @@ public:
 
 class CHBSyncClient;
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    CMostPayload();
-    CMostPayload(const CMostPayload &other);
-    ~CMostPayload();
-    CMostPayload &operator=(const CMostPayload &other) __asm__("FUN_0807d6b4");
+    CHBMemoryStream();
+    CHBMemoryStream(const CHBMemoryStream &other);
+    ~CHBMemoryStream();
+    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
     const unsigned char *data() const __asm__("FUN_0807d964");
     unsigned size() const { return m_4.m_size; }
     void add(const unsigned char &value) { m_4.add(value); }
@@ -320,7 +320,7 @@ private:
 
 class CHBSyncRouting {
 public:
-    int connect(CHBSyncClient *client, const CHBString &name, const CMostPayload &label, const CMostPayload &data) __asm__("FUN_08de7cac");
+    int connect(CHBSyncClient *client, const CHBString &name, const CHBMemoryStream &label, const CHBMemoryStream &data) __asm__("FUN_08de7cac");
     void getStatus(int &status) const { status = m_status; }
 
     int m_0[28];

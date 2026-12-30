@@ -2,31 +2,13 @@
 #define CGRPMCTRL_H
 
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
 
 #pragma interface
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBOutputStream {
-public:
-    CHBOutputStream &operator<<(const unsigned char &value) __asm__("FUN_0805e97e");
-
-    int m_0[3];
-    unsigned m_size;
-    int m_16;
-};
-
-class CHBInputStream {
-public:
-    int m_0;
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream();
-    ~CHBMemoryStream();
-    const unsigned char *data() const __asm__("FUN_0807d964");
-};
 
 class CChannelList {
 public:

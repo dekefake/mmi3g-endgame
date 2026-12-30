@@ -1,15 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN24CSGNavRouteMemoryRequestC1Ev=0x0817edc8 _ZN9CNavRouteC1Ev=0x0833eed4 _ZN13CHBByteStreamC1Ev=0x0807dd08 _ZN20CGNavRouteDataVectorC1Ev=0x08156f44 _ZN10CHBIntListC1Ev=0x08073e7c _ZN27CSNCNavLocationInputRequestC1Ev=0x081d9fc0 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN31CSGTelephonyDevicePhoneResponseC1Ev=0x084d9b58 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN19CTelNetworkOperatorC1Ev=0x08f7bf24 _ZN12CTelCallListC1Ev=0x08f7c480 _ZN16CTelOperatorListC1Ev=0x084a7bf0 _ZN21CSPHNavigationRequestC1Ev=0x08717c7c _ZN14CNaviContainerC1Ev=0x085cfef0 _ZN14CNavStateBytesC1Ev=0x0870920c _ZN19CNavPoiPositionListC1Ev=0x08574c50 _ZN17CAddressbookEntryC1Ev=0x085bf2b0 _ZN20CNavRouteDescriptionC1Ev=0x08569e24 _ZN20CNavRouteOptionFlagsC1Ev=0x085cee00 _ZN22CSPHSWDownloadResponseC1Ev=0x0872f8bc _ZN19CSwdlDeviceTypeListC1Ev=0x08623868 _ZN21CSwdlDeviceStatusListC1Ev=0x08657eac _ZN20CSwdlDeviceSelectionC1Ev=0x0872f788 */
+/* asmtree-syms: _ZN24CSGNavRouteMemoryRequestC1Ev=0x0817edc8 _ZN9CNavRouteC1Ev=0x0833eed4 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN20CGNavRouteDataVectorC1Ev=0x08156f44 _ZN10CHBIntListC1Ev=0x08073e7c _ZN27CSNCNavLocationInputRequestC1Ev=0x081d9fc0 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN31CSGTelephonyDevicePhoneResponseC1Ev=0x084d9b58 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN19CTelNetworkOperatorC1Ev=0x08f7bf24 _ZN12CTelCallListC1Ev=0x08f7c480 _ZN16CTelOperatorListC1Ev=0x084a7bf0 _ZN21CSPHNavigationRequestC1Ev=0x08717c7c _ZN14CNaviContainerC1Ev=0x085cfef0 _ZN14CNavStateBytesC1Ev=0x0870920c _ZN19CNavPoiPositionListC1Ev=0x08574c50 _ZN17CAddressbookEntryC1Ev=0x085bf2b0 _ZN20CNavRouteDescriptionC1Ev=0x08569e24 _ZN20CNavRouteOptionFlagsC1Ev=0x085cee00 _ZN22CSPHSWDownloadResponseC1Ev=0x0872f8bc _ZN19CSwdlDeviceTypeListC1Ev=0x08623868 _ZN21CSwdlDeviceStatusListC1Ev=0x08657eac _ZN20CSwdlDeviceSelectionC1Ev=0x0872f788 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 struct CNavRoute {
     CNavRoute();
     int m_0[36];
-};
-
-struct CHBByteStream {
-    CHBByteStream();
-    int m_0[6];
 };
 
 struct CHBIntList {
@@ -120,7 +116,7 @@ private:
     CNavRoute m_route;
     CHBString m_text;
     int m_148[4];
-    CHBByteStream m_byteStream;
+    CHBMemoryStream m_byteStream;
     CHBIntList m_intList;
     CGNavRouteDataVector m_routeDataVector;
 };

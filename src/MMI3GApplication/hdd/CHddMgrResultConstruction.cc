@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CHddMgrResultC1ERKiRK16CHddMgrRequester=0x08533944 _ZN18CHddStrategyResultC1ERKiS1_RK16CHddMgrRequester=0x0853397c _ZN30CHddPartitionDetailsResultBaseC2Ev=0x0852c3f8 _ZN26CHddPartitionDetailsResultC1ERK16CHddMgrRequester=0x08534098 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CHddMgrResultC1ERKiRK16CHddMgrRequester=0x08533944 _ZN18CHddStrategyResultC1ERKiS1_RK16CHddMgrRequester=0x0853397c _ZN30CHddPartitionDetailsResultBaseC2Ev=0x0852c3f8 _ZN26CHddPartitionDetailsResultC1ERK16CHddMgrRequester=0x08534098 */
+
+#include "CHBMemoryStream.h"
 
 class SHddMgrResultValue36 {
 public:
@@ -12,13 +14,6 @@ public:
     SHddMgrResultValue36 m_0;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
-
 class CHddMgrResult {
 public:
     CHddMgrResult(const int &value, const CHddMgrRequester &hddMgrRequester);
@@ -26,8 +21,7 @@ public:
     int m_0;
     int m_4;
     int m_8;
-    CMostPayload m_12;
-    int m_16[5];
+    CHBMemoryStream m_12;
     SHddMgrResultValue36 m_36;
 };
 

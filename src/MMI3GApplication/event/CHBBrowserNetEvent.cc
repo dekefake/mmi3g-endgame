@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN18CBrowserReadyEventD1Ev=0x083a47c6 _ZTV12CHBDataEventI18CBrowserReadyEventE=0x094e9e28 _ZN12CHBDataEventI18CBrowserReadyEventEC2ERKS0_=0x083a2450 _ZN12CHBDataEventI18CBrowserReadyEventED2Ev=0x083a2474 _ZN12CHBDataEventI18CBrowserReadyEventED1Ev=0x083a2948 _ZN12CHBDataEventI18CBrowserReadyEventED0Ev=0x083a2978 _ZTV26CHBBrowserNetResponseEvent=0x094e9e0c _ZN26CHBBrowserNetResponseEventC1ERK18CBrowserReadyEvent=0x083a24a4 _ZN26CHBBrowserNetResponseEventD1Ev=0x083a2a3c _ZN26CHBBrowserNetResponseEventD0Ev=0x083a2a5c _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

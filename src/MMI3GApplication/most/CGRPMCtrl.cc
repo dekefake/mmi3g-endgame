@@ -48,7 +48,7 @@ void CGRPMCtrl::processRequestResource(const CGRPMEvent &event)
         CGRPMDescriptor *sink = m_28->createSink(m_32->type());
         int valid = source != 0 && sink != 0;
         if (valid && m_32->application() != invalidApplication) {
-            unsigned size = m_32->descriptor()->m_size;
+            unsigned size = m_32->descriptor()->size();
             if (source->parse(m_32->descriptor()->data(), size)) {
                 CSyncJob *job = m_28->findJob(source, m_32->application());
                 if (job && (job->state() == 1 || job->state() == 2 || job->state() == 3 || job->state() == 5 || job->state() == 4 || job->state() == 10 || job->state() == 6)) {

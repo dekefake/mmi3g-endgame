@@ -10,7 +10,7 @@
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"
 #include "../object/CMostAddressSet.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CRegistryChange.h"
 #include "CInterfaceVersion.h"
@@ -119,10 +119,10 @@ public:
     CHBString m_string1;
     CHBString m_string2;
     int m_152;
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
     int m_204;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload3;
 };
 
 class CSGPersistencyAdminProxy : public CHBClient {
@@ -134,7 +134,7 @@ public:
     CHBString m_string;
     short m_164;
     CInterfaceVersion m_interfaceVersion;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CSGBluetoothVariantCodingProviderProxy : public CHBClient {

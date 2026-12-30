@@ -1,36 +1,26 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN4M134C1Ev=0x086059a0 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN4M134C1Ev=0x086059a0 */
 #include "CHBString.h"
-
-class CHBOutputStream;
-class CHBInputStream;
-
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data0[24];
-};
+#include "CHBMemoryStream.h"
 
 class M134 {
 public:
     M134();
 
-    CMostPayload m_0;
-    CMostPayload m_24;
-    CMostPayload m_48;
-    CMostPayload m_72;
-    CMostPayload m_96;
-    CMostPayload m_120;
-    CMostPayload m_144;
-    CMostPayload m_168;
-    CMostPayload m_192;
-    CMostPayload m_216;
-    CMostPayload m_240;
-    CMostPayload m_264;
-    CMostPayload m_288;
-    CMostPayload m_312;
+    CHBMemoryStream m_0;
+    CHBMemoryStream m_24;
+    CHBMemoryStream m_48;
+    CHBMemoryStream m_72;
+    CHBMemoryStream m_96;
+    CHBMemoryStream m_120;
+    CHBMemoryStream m_144;
+    CHBMemoryStream m_168;
+    CHBMemoryStream m_192;
+    CHBMemoryStream m_216;
+    CHBMemoryStream m_240;
+    CHBMemoryStream m_264;
+    CHBMemoryStream m_288;
+    CHBMemoryStream m_312;
 };
 
 class CHBPairList {

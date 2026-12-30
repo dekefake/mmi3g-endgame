@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZlsR15CHBOutputStreamRK22CSPDiagDVDTestResponse=0x085f2068 _ZlsR15CHBOutputStreamRKt=0x0805e9ba _ZlsR15CHBOutputStreamRKi=0x0805e9f6 _ZlsR15CHBOutputStreamRKj=0x0805edb2 _ZrsR14CHBInputStreamR22CSPDiagDVDTestResponse=0x085f1f8c _ZrsR14CHBInputStreamRt=0x0805e99c _ZrsR14CHBInputStreamRi=0x0805e9d8 _ZrsR14CHBInputStreamRj=0x0805ed94 _ZrsR14CHBInputStreamR21CSPDiagDVDTestRequest=0x085f23b0 _ZlsR15CHBOutputStreamRK21CSPDiagDVDTestRequest=0x085f23ec */
 #include "diagDVDTestPayload.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CBtEnumParser15parseERKi=0x084887e8 _ZN14CBtEnumParser25parseERKi=0x08488984 _ZNK7CFieldEeqERKS_=0x08736910 _ZNK7CFieldFeqERKS_=0x08736a50 _ZNK7CFieldDeqERKS_=0x08736bfc _ZN12CBthsHmiCtrl8isActiveEv=0x08828258 _ZN16CASWDLBthsUpdate10initUpdateEv=0x0882fd60 _ZN16CASWDLBthsUpdate13onSWDLGetFileEi=0x0882fdf4 _ZN15CAdbActionQueueD1Ev=0x08882e9c _ZN12CBtListItemAC1ERKS_=0x088a20f8 _ZN14CSmsJobQueueBt11addDownloadEi=0x08967a28 _ZN14CSmsJobQueueBt10addTextJobEiRK9CHBString=0x08967f8c _ZN13CSmsQueueWrap7takeJobEv=0x0896cd78 _ZN12CSmsJobQueue7takeJobEv=0x0896e5ec _ZN12CSmsJobQueue8instanceEv=0x0896e7a4 _ZN12SPHTelephony12onDriverInfoEiRK9CHBString=0x08990098 _ZN19CTelephonyEntryCtrl11deleteEntryEiii=0x089a2858 _ZNK15CBTDeviceRecordeqERKS_=0x08f6e074 _ZeqRK9SBtValue4S1_=0x08f6ec6c _ZN16CBTClassOfDevice8readFromER12CMostPayload=0x08f6ed96 _ZN16CBTClassOfDeviceaSER12CMostPayload=0x08f6ee02 _ZNK10CBtFlagValneERKS_=0x08f6ee5a _Z14writeBtLogElemR15CHBOutputStreamRK11SBtLogEntry=0x08f7e0c4 _ZNK18CSGBluetoothValueC6equalsERKS_=0x08fafee8 _Z17bthsNotifyDefaultv=0x08fbc50c _ZN16CASWDLBthsUpdate11sendStatBufEi=0x08fbc99c _Z14btListModeNamei=0x093a49dc _Z18connectionRoleNamei=0x093a4ad8 _Z17serviceAnswerNamei=0x093a4bd4 _ZTV15CAdbActionQueue=0x09683460 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN14CAdbActionListD1Ev=0x08882e10 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN15CSmsDownloadJobC1EiP18CSmsDeviceListener=0x0896de40 _ZN11CSmsTextJobC1EiP18CSmsDeviceListener9CHBString=0x0896cf00 _ZN15CSmsGenJobQueueC1Ev=0x0896e750 */
+/* asmtree-syms: _ZN14CBtEnumParser15parseERKi=0x084887e8 _ZN14CBtEnumParser25parseERKi=0x08488984 _ZNK7CFieldEeqERKS_=0x08736910 _ZNK7CFieldFeqERKS_=0x08736a50 _ZNK7CFieldDeqERKS_=0x08736bfc _ZN12CBthsHmiCtrl8isActiveEv=0x08828258 _ZN16CASWDLBthsUpdate10initUpdateEv=0x0882fd60 _ZN16CASWDLBthsUpdate13onSWDLGetFileEi=0x0882fdf4 _ZN15CAdbActionQueueD1Ev=0x08882e9c _ZN12CBtListItemAC1ERKS_=0x088a20f8 _ZN14CSmsJobQueueBt11addDownloadEi=0x08967a28 _ZN14CSmsJobQueueBt10addTextJobEiRK9CHBString=0x08967f8c _ZN13CSmsQueueWrap7takeJobEv=0x0896cd78 _ZN12CSmsJobQueue7takeJobEv=0x0896e5ec _ZN12CSmsJobQueue8instanceEv=0x0896e7a4 _ZN12SPHTelephony12onDriverInfoEiRK9CHBString=0x08990098 _ZN19CTelephonyEntryCtrl11deleteEntryEiii=0x089a2858 _ZNK15CBTDeviceRecordeqERKS_=0x08f6e074 _ZeqRK9SBtValue4S1_=0x08f6ec6c _ZN16CBTClassOfDevice8readFromER15CHBMemoryStream=0x08f6ed96 _ZN16CBTClassOfDeviceaSER15CHBMemoryStream=0x08f6ee02 _ZNK10CBtFlagValneERKS_=0x08f6ee5a _Z14writeBtLogElemR15CHBOutputStreamRK11SBtLogEntry=0x08f7e0c4 _ZNK18CSGBluetoothValueC6equalsERKS_=0x08fafee8 _Z17bthsNotifyDefaultv=0x08fbc50c _ZN16CASWDLBthsUpdate11sendStatBufEi=0x08fbc99c _Z14btListModeNamei=0x093a49dc _Z18connectionRoleNamei=0x093a4ad8 _Z17serviceAnswerNamei=0x093a4bd4 _ZTV15CAdbActionQueue=0x09683460 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN14CAdbActionListD1Ev=0x08882e10 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN15CSmsDownloadJobC1EiP18CSmsDeviceListener=0x0896de40 _ZN11CSmsTextJobC1EiP18CSmsDeviceListener9CHBString=0x0896cf00 _ZN15CSmsGenJobQueueC1Ev=0x0896e750 */
 #pragma interface
 
 #include "CHBTimer.h"
@@ -573,7 +573,7 @@ int operator==(const SBtValue4 &a, const SBtValue4 &b) {
     return 0;
 }
 
-struct CMostPayload {
+struct CHBMemoryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4();
     virtual int read(unsigned char *buf, int len);
@@ -582,11 +582,11 @@ struct CMostPayload {
 class CBTClassOfDevice {
     unsigned m_val;
 public:
-    int readFrom(CMostPayload &payload);
-    CBTClassOfDevice &operator=(CMostPayload &payload);
+    int readFrom(CHBMemoryStream &payload);
+    CBTClassOfDevice &operator=(CHBMemoryStream &payload);
 };
 
-int CBTClassOfDevice::readFrom(CMostPayload &payload) {
+int CBTClassOfDevice::readFrom(CHBMemoryStream &payload) {
     unsigned char buf[3];
     m_val = 0;
     int res = payload.read(buf, 3);
@@ -594,7 +594,7 @@ int CBTClassOfDevice::readFrom(CMostPayload &payload) {
     return res;
 }
 
-CBTClassOfDevice &CBTClassOfDevice::operator=(CMostPayload &payload) {
+CBTClassOfDevice &CBTClassOfDevice::operator=(CHBMemoryStream &payload) {
     unsigned char buf[3];
     payload.read(buf, 3);
     m_val = ((unsigned)buf[0] << 16) | ((unsigned)buf[1] << 8) | buf[2];

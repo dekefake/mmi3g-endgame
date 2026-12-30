@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CDDErrorInfoD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceProcessInternalError __asm__("d_09d00e9c");
 extern const CHBTraceInfo traceProcessError __asm__("d_09d00ea8");
@@ -8,11 +9,6 @@ extern const char s_0969cc44[] __asm__("s_0969cc44");
 extern const char s_0969cc64[] __asm__("s_0969cc64");
 extern const char s_0969cc8c[] __asm__("s_0969cc8c");
 extern const char s_0969cca4[] __asm__("s_0969cca4");
-
-struct CDDErrorInfo {
-    char m_0[24];
-    ~CDDErrorInfo();
-};
 
 class CDDAttribute {
 public:
@@ -22,7 +18,7 @@ public:
     virtual void setInternalError();
 
     unsigned char getErrorCode() __asm__("FUN_080b40c0");
-    CDDErrorInfo getErrorInfo() __asm__("FUN_08409f6c");
+    CHBMemoryStream getErrorInfo() __asm__("FUN_08409f6c");
 };
 
 class CDDModel {
@@ -56,7 +52,7 @@ public:
     void processStatusFrameRequest(int error) __asm__("FUN_088c4220");
     void processStatusFrame(int error) __asm__("FUN_088c4f08");
     void processStatusTxBuffer(int error) __asm__("FUN_088c4d74");
-    void handleError(const unsigned char &code, const CDDErrorInfo &info) __asm__("FUN_088c3d88");
+    void handleError(const unsigned char &code, const CHBMemoryStream &info) __asm__("FUN_088c3d88");
 
     char m_pad0[0x198];
     CDDModel *m_model;

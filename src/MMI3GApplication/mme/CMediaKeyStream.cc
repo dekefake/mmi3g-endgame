@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CByteListC1Ev=0x0835cd10 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 
+#include "CHBIOStream.h"
+
 class CByteList {
 public:
     CByteList();
@@ -15,11 +17,6 @@ private:
 };
 
 struct CMediaKeyTail;
-
-class CHBInputStream {
-public:
-    void get(int &value) __asm__("FUN_0805e9d8");
-};
 
 int readInt(void *stream, int &value) __asm__("FUN_0805e9d8");
 int writeInt(void *stream, const int &value) __asm__("FUN_0805e9f6");

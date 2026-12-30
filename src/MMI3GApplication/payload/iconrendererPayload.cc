@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR18SIconrendererData1=0x0905e198 _ZrsR14CHBInputStreamR24EMOSTServiceBrokerValue1=0x08062310 _ZlsR15CHBOutputStreamRK18SIconrendererData1=0x0905e150 _ZlsR15CHBOutputStreamRK24EMOSTServiceBrokerValue1=0x0806232e _ZlsR15CHBOutputStreamRK24CSPHIconrendererResponse=0x0905f794 _ZrsR14CHBInputStreamR24CSPHIconrendererResponse=0x0905f730 _ZrsR14CHBInputStreamR23CSPHIconrendererRequest=0x0905fac0 _ZlsR15CHBOutputStreamRK23CSPHIconrendererRequest=0x0905fb2c */
 #include "iconrendererPayload.h"
 

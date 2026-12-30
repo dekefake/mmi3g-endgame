@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN11CNavSpeakerC1EihhtRK9CHBString=0x08e33208 _ZN11CNavSpeakerC1ERKS_=0x08e3331c _ZN11CNavSpeakerD1Ev=0x08e33248 _ZTV11CNavSpeaker=0x09868de4 _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16CNavLanguageCodeC1Ehht=0x08e3bfe0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN7CHBListI11CNavSpeakerEaSERKS1_=0x08e32918 _ZNK7CHBListI11CNavSpeakerEixEi=0x08e32c34 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN11CNavSpeakerC1EihhtRK9CHBString=0x08e33208 _ZN11CNavSpeakerC1ERKS_=0x08e3331c _ZN11CNavSpeakerD1Ev=0x08e33248 _ZTV11CNavSpeaker=0x09868de4 _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16CNavLanguageCodeC1Ehht=0x08e3bfe0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN7CHBListI11CNavSpeakerEaSERKS1_=0x08e32918 _ZNK7CHBListI11CNavSpeakerEixEi=0x08e32c34 */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavSpeaker>;
@@ -58,7 +58,7 @@ const CNavSpeaker &CNavSpeakerList::at(int index) const
     return *speaker;
 }
 
-bool CNavSpeakerList::readFromStream(const CMostPayload &payload)
+bool CNavSpeakerList::readFromStream(const CHBMemoryStream &payload)
 {
     CHBTrace trace(&speakerListReadTrace);
     bool ok = true;
@@ -119,7 +119,7 @@ CNavSpeaker::CNavSpeaker(const CNavSpeaker &other) : CNavStreamObject(), m_gende
     m_name = other.m_name;
 }
 
-bool CNavSpeaker::readFromStream(const CMostPayload &payload)
+bool CNavSpeaker::readFromStream(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     unsigned char gender = 0;

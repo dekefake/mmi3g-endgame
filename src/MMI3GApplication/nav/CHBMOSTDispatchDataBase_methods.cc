@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN28CHBNetBlockDeviceInfoRequestC1Ev=0x08de90bc _ZN30CHBNetBlockInformationResponseC1Ev=0x08deac6c _ZN6SData2C1ERKS_=0x08de2cd8 _ZN6SData4C1ERK5SDataRK6SData2=0x08de2d60 _ZN6SData5C1Ev=0x08de2b46 _ZN6SData6C1Ev=0x08de2e6c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN28CHBNetBlockDeviceInfoRequestC1Ev=0x08de90bc _ZN30CHBNetBlockInformationResponseC1Ev=0x08deac6c _ZN6SData2C1ERKS_=0x08de2cd8 _ZN6SData4C1ERK5SDataRK6SData2=0x08de2d60 _ZN6SData5C1Ev=0x08de2b46 _ZN6SData6C1Ev=0x08de2e6c */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class SData;
 
@@ -61,14 +63,6 @@ public:
     char m_data0[24];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CHBNetBlockInformationResponse {
 public:
     CHBNetBlockInformationResponse();
@@ -76,7 +70,7 @@ public:
     char m_unused0[8];
     CHBNetBlockDeviceInfoRequest m_8;
     CHBMprcEvent m_12;
-    CMostPayload m_36;
+    CHBMemoryStream m_36;
 };
 
 class SData {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 class CGGenLogDevCtrl {
 public:
@@ -42,14 +43,6 @@ public:
 
     int m_pad[86];
     CChangeFlags m_changeFlags;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-    CMostPayload();
-
-    int m_pad[6];
 };
 
 class CGDTCPClientBaseBroker {
@@ -112,7 +105,7 @@ int CDTCPContentKeyProcedure::startResult()
 void update(CDTCPPersistentDataData *dtcpPersistentDataData)
 {
     if (dtcpPersistentDataData->m_value)
-        CMostPayload mostPayload;
+        CHBMemoryStream mostPayload;
 }
 
 CGDTCPClientBaseBroker *CGDTCPClientBaseBroker::attach(const char *text, int value)

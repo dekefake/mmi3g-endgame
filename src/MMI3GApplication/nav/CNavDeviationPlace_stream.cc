@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN9CHBStringD1Ev=0x08077774 */
 #include "navStreamObject.h"
 
 class CNavDeviationPlace {
@@ -7,7 +7,7 @@ public:
     virtual ~CNavDeviationPlace();
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3dd48");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3dc4c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3dc4c");
     void clear() __asm__("FUN_08e3db70");
 
 private:
@@ -23,7 +23,7 @@ public:
     virtual ~CNavDeviationLength();
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const;
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3de64");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3de64");
     void clear() __asm__("FUN_08e3de04");
 
 private:
@@ -31,7 +31,7 @@ private:
     int m_length;
 };
 
-bool CNavDeviationPlace::readFromStream(const CMostPayload &payload)
+bool CNavDeviationPlace::readFromStream(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     unsigned short kind = 0;
@@ -72,7 +72,7 @@ bool CNavDeviationPlace::write(CNavDataBuffer &buffer) const
     return true;
 }
 
-bool CNavDeviationLength::readFromStream(const CMostPayload &payload)
+bool CNavDeviationLength::readFromStream(const CHBMemoryStream &payload)
 {
     clear();
     CHBByteReader reader(payload);

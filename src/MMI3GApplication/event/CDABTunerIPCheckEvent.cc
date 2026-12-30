@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV12CHBDataEventI20CDABTunerIPCheckDataE=0x096989ac _ZN12CHBDataEventI20CDABTunerIPCheckDataEC2ERKS0_=0x088bbcdc _ZN12CHBDataEventI20CDABTunerIPCheckDataED2Ev=0x088bbd0c _ZN12CHBDataEventI20CDABTunerIPCheckDataED1Ev=0x088bbf30 _ZN12CHBDataEventI20CDABTunerIPCheckDataED0Ev=0x088bbf50 _ZTV21CDABTunerIPCheckEvent=0x09698990 _ZN21CDABTunerIPCheckEventC1ERK20CDABTunerIPCheckData=0x088bbd2c _ZN21CDABTunerIPCheckEventD1Ev=0x088bc058 _ZN21CDABTunerIPCheckEventD0Ev=0x088bc078 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

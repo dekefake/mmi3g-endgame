@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CNavTrackpointListC1Ev=0x08e30234 _ZN18CNavTrackpointListC1Ei=0x08e301c4 _ZN18CNavTrackpointListD0Ev=0x08e305e8 _ZN18CNavTrackpointListD1Ev=0x08e30654 _ZTV18CNavTrackpointList=0x09868a8c _ZdlPv=0x0807e414 _ZN14CNavTrackpointC1Ev=0x08e310a8 _ZN14CNavTrackpointD1Ev=0x08e310dc _ZN7CHBListI14CNavTrackpointEC1Ei=0x08e30154 _ZN7CHBListI14CNavTrackpointED1Ev=0x081df6c4 _ZN7CHBListI14CNavTrackpointEixEi=0x08e30294 _ZNK7CHBListI14CNavTrackpointEixEi=0x08e302cc _ZN7CHBListI14CNavTrackpointE6appendERKS0_=0x08e3083c _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
+/* asmtree-syms: _ZN18CNavTrackpointListC1Ev=0x08e30234 _ZN18CNavTrackpointListC1Ei=0x08e301c4 _ZN18CNavTrackpointListD0Ev=0x08e305e8 _ZN18CNavTrackpointListD1Ev=0x08e30654 _ZTV18CNavTrackpointList=0x09868a8c _ZdlPv=0x0807e414 _ZN14CNavTrackpointC1Ev=0x08e310a8 _ZN14CNavTrackpointD1Ev=0x08e310dc _ZN7CHBListI14CNavTrackpointEC1Ei=0x08e30154 _ZN7CHBListI14CNavTrackpointED1Ev=0x081df6c4 _ZN7CHBListI14CNavTrackpointEixEi=0x08e30294 _ZNK7CHBListI14CNavTrackpointEixEi=0x08e302cc _ZN7CHBListI14CNavTrackpointE6appendERKS0_=0x08e3083c _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
 #include "CNavTrackpointList.h"
 
 static inline int isOutside(int index, int count)
@@ -97,7 +97,7 @@ bool CNavTrackpointList::read(int count, CNavDataBuffer &buffer)
     return ok;
 }
 
-bool CNavTrackpointList::readFromStream(const CMostPayload &payload)
+bool CNavTrackpointList::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     clear();
@@ -128,7 +128,7 @@ void CNavTrackpoint::set(int longitude, int latitude, int altitude, int timeHigh
     m_speed = speed;
 }
 
-bool CNavTrackpoint::readFromStream(const CMostPayload &payload)
+bool CNavTrackpoint::readFromStream(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     reader.readCount(m_longitude);

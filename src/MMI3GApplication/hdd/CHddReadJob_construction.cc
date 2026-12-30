@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10SHddRecordC1Ev=0x08539488 _ZN11CHddReadJobC1Eii=0x0853662c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CHBByteBufferC1ERKS_=0x085399f0 _ZN13SHddListCopy2C1ERKS_=0x08539bd4 _ZN15CHddDiagnosticsC1ERKS_=0x0853968c _ZN15CTimeoutHandlerC1Ev=0x0853ce98 _ZN18CHddMgrIntBaseDataC1Ev=0x08539510 _ZN21CHddPartitionInfoDataC1Ev=0x08539acc _ZN6CHBJobC2Ev=0x08c78038 _ZTV11CHddReadJob=0x09552dec */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10SHddRecordC1Ev=0x08539488 _ZN11CHddReadJobC1Eii=0x0853662c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CHBByteBufferC1ERKS_=0x085399f0 _ZN13SHddListCopy2C1ERKS_=0x08539bd4 _ZN15CHddDiagnosticsC1ERKS_=0x0853968c _ZN15CTimeoutHandlerC1Ev=0x0853ce98 _ZN18CHddMgrIntBaseDataC1Ev=0x08539510 _ZN21CHddPartitionInfoDataC1Ev=0x08539acc _ZN6CHBJobC2Ev=0x08c78038 _ZTV11CHddReadJob=0x09552dec */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 extern const char hbEmptyString[] __asm__("d_09a31390");
 
@@ -83,20 +85,12 @@ public:
     SHddRecord m_260;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CHBByteBuffer {
 public:
     CHBByteBuffer(const CHBByteBuffer &other);
     CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_085399c0");
 
-    CMostPayload m_0;
+    CHBMemoryStream m_0;
 };
 
 class CHBString {

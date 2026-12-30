@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 memcpy=0x08049910 _ZTV12CHBDataEventI27CGAMFMTunerDevCtrlAbortDataE=0x094929a8 _ZN12CHBDataEventI27CGAMFMTunerDevCtrlAbortDataEC2ERKS0_=0x083597b8 _ZN12CHBDataEventI27CGAMFMTunerDevCtrlAbortDataED2Ev=0x083597f4 _ZN12CHBDataEventI27CGAMFMTunerDevCtrlAbortDataED1Ev=0x083598b8 _ZN12CHBDataEventI27CGAMFMTunerDevCtrlAbortDataED0Ev=0x083598d8 _ZTV28CGAMFMTunerDevCtrlAbortEvent=0x0949298c _ZN28CGAMFMTunerDevCtrlAbortEventC1ERK27CGAMFMTunerDevCtrlAbortData=0x08359814 _ZN28CGAMFMTunerDevCtrlAbortEventD1Ev=0x083599e0 _ZN28CGAMFMTunerDevCtrlAbortEventD0Ev=0x08359a00 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV19CCarLightBAPHandler=0x09676aa4 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN23CCarLightBAPHandlerBaseD2Ev=0x0886af64 _ZN19CCarLightBAPHandlerD1Ev=0x088699ec _ZN19CCarLightBAPHandlerD0Ev=0x08869970 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV19CCarLightBAPHandler=0x09676aa4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN23CCarLightBAPHandlerBaseD2Ev=0x0886af64 _ZN19CCarLightBAPHandlerD1Ev=0x088699ec _ZN19CCarLightBAPHandlerD0Ev=0x08869970 _ZdlPv=0x0807e414 */
 
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CCarLightModel;
 
@@ -12,13 +14,6 @@ public:
     int m_4[5];
 };
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CCarLightBAPHandler : public CCarLightBAPHandlerBase {
 public:
     virtual ~CCarLightBAPHandler();
@@ -27,7 +22,7 @@ public:
 private:
     CCarLightModel *m_24;
     int m_28[4];
-    CMostPayload m_44;
+    CHBMemoryStream m_44;
 };
 
 class CCarLightModel {

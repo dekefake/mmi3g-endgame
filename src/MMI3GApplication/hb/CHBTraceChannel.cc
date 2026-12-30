@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN20CHBDeviceInputStreamC1ER11CHBIODevicei=0x0807c970 _ZN20CHBDeviceInputStreamD1Ev=0x0807c9b8 _ZN15CHBTraceRequestC1ER14CHBInputStream=0x0807b634 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 _ZN15CHBMemoryStreamD1Ev=0x0807d524 strlen=0x0804cc08 */
 #pragma interface
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 extern "C" unsigned strlen(const char *text);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -29,16 +30,6 @@ private:
     int m_0[3];
 };
 
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-};
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-};
-
 class CHBDeviceInputStream : public CHBInputStream {
 public:
     CHBDeviceInputStream(CHBIODevice &device, int timeout);
@@ -46,19 +37,6 @@ public:
 
 private:
     int m_4[4];
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream(unsigned capacity);
-    ~CHBMemoryStream();
-    const char *data() const __asm__("FUN_0807d964");
-    int size() const { return m_written; }
-
-private:
-    int m_8[2];
-    int m_written;
-    int m_read;
 };
 
 class CHBTraceRequest {

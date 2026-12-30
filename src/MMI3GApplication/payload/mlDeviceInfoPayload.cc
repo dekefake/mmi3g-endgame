@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZlsR15CHBOutputStreamRK23CSPHMlDeviceInfoRequest=0x085f9518 _ZlsR15CHBOutputStreamRK9CHBString=0x08077954 _ZrsR14CHBInputStreamR23CSPHMlDeviceInfoRequest=0x085f94d4 _ZrsR14CHBInputStreamR9CHBString=0x0807809c _ZrsR14CHBInputStreamR18SMlDeviceInfoData1=0x085f99e0 _ZrsR14CHBInputStreamRb=0x0805e960 _ZlsR15CHBOutputStreamRK18SMlDeviceInfoData1=0x085f99a8 _ZlsR15CHBOutputStreamRKb=0x0805e97e _ZlsR15CHBOutputStreamRK18SMlDeviceInfoData2=0x085f9a18 _ZlsR15CHBOutputStreamRKt=0x0805e9ba _ZrsR14CHBInputStreamR18SMlDeviceInfoData2=0x085f9ad8 _ZrsR14CHBInputStreamRt=0x0805e99c */
 #include "mlDeviceInfoPayload.h"
 

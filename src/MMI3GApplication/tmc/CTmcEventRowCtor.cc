@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN13CTmcEventDataC2Ev=0x080f5a6c _ZN13CSwdlFileListC1Ev=0x08073e7c _ZTV12CTmcEventRow=0x093e2c9c _ZN12CTmcEventRowC1Ev=0x080f454c _ZN12CMostPayloadC1Ei=0x0807dc60 _ZTV11CTmcStation=0x0986c688 _ZN11CTmcStationC1Ev=0x08e49fb0 */
+/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CTmcEventDataC2Ev=0x080f5a6c _ZN13CSwdlFileListC1Ev=0x08073e7c _ZTV12CTmcEventRow=0x093e2c9c _ZN12CTmcEventRowC1Ev=0x080f454c _ZTV11CTmcStation=0x0986c688 _ZN11CTmcStationC1Ev=0x08e49fb0 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 extern char g_emptyStringData[] __asm__("d_09a31390");
 
@@ -35,12 +37,6 @@ public:
     CSwdlFileList m_list;
 };
 
-class CMostPayload {
-public:
-    CMostPayload(int size);
-    char m_data[24];
-};
-
 class CTmcStation {
 public:
     CTmcStation();
@@ -50,7 +46,7 @@ public:
     short m_8;
     char *m_name;
     int m_16;
-    CMostPayload m_payload;
+    CHBMemoryStream m_payload;
     int m_44;
 };
 

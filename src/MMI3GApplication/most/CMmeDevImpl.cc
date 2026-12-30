@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV11CMmeDevImpl=0x095da838 _ZN11CMmeDevImplC1Ei=0x0873aec0 _ZN11CMmeDevBaseC2Ei=0x08fe63d0 _ZN14CMmeDevBase364C2Ev=0x08fd1e08 _ZN14CMmeDevBase472C2Ev=0x0907f85c _ZN18CDTCPCommunicationC1EP11CMmeDevImplP12CAudioDevice=0x0873dd98 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 */
 
+#include "CHBMemoryStream.h"
+
 class CMostProperty {
 public:
     int send() __asm__("FUN_08099b1a");
@@ -214,14 +216,6 @@ public:
 
 private:
     int m_0[42];
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-
-private:
-    int m_0[6];
 };
 
 CSinkNames createSinkNames(int instance) __asm__("FUN_0873bff8");

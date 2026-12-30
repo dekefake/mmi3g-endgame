@@ -1,15 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBTrace.h"
-
-class CHBMessageStream {
-public:
-    CHBMessageStream();
-    ~CHBMessageStream();
-
-private:
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 struct CArrayWindow {
     int m_0[2];
@@ -120,7 +112,7 @@ int CArrayWindowProperty::updateWindow(CArrayWindow *window)
     CHBTrace trace(&traceWindow);
     int sent = 0;
     if (selectWindow(window)) {
-        CHBMessageStream stream;
+        CHBMemoryStream stream;
         trace.info(sArrayWindowStatusIsSendTag0xXPos, m_tag, m_position);
         sendWindowStatus(window, m_tag, m_position);
         sent = 1;

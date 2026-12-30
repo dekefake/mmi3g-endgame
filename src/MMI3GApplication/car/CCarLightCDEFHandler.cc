@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadC1Ei=0x0807dc60 _ZN19CCarLightBAPHandlerC1EP16CCarPresListener=0x0886a64c _ZN16CCarLightHandlerC2EPv=0x0886af88 _ZTV19CCarLightBAPHandler=0x09676aa4 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN19CCarLightBAPHandlerC1EP16CCarPresListener=0x0886a64c _ZN16CCarLightHandlerC2EPv=0x0886af88 _ZTV19CCarLightBAPHandler=0x09676aa4 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -39,12 +40,6 @@ public:
     int m_pad[5];
 };
 
-class CMostPayload {
-public:
-    CMostPayload(int);
-    CMostPayload();
-};
-
 class CCarLightBAPHandler : public CCarLightHandler {
 public:
     CCarLightBAPHandler(CCarPresListener *carPresListener);
@@ -54,8 +49,7 @@ public:
     int m_value;
     int m_value2;
     int m_pad[2];
-    CMostPayload m_mostPayload;
-    int m_pad2[5];
+    CHBMemoryStream m_mostPayload;
     signed char m_flag;
     signed char m_flag2;
 };

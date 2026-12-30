@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CAmpParameter {
 public:
@@ -11,7 +11,7 @@ public:
 
 class CAmpStreamProperty {
 public:
-    const CMostPayload &value() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &value() const __asm__("FUN_0809baa4");
 
     int m_0;
 };
@@ -71,7 +71,7 @@ public:
 
 class CRecorderFunction1536 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f93f0");
+    const CHBMemoryStream &value() __asm__("FUN_084f93f0");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -79,7 +79,7 @@ public:
 
 class CRecorderFunction1538 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f95d4");
+    const CHBMemoryStream &value() __asm__("FUN_084f95d4");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -87,7 +87,7 @@ public:
 
 class CRecorderFunction1539 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f97b8");
+    const CHBMemoryStream &value() __asm__("FUN_084f97b8");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -95,7 +95,7 @@ public:
 
 class CRecorderFunction1540 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f999c");
+    const CHBMemoryStream &value() __asm__("FUN_084f999c");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -103,7 +103,7 @@ public:
 
 class CRecorderFunction1542 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f9b80");
+    const CHBMemoryStream &value() __asm__("FUN_084f9b80");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -111,7 +111,7 @@ public:
 
 class CRecorderFunction1545 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f9d64");
+    const CHBMemoryStream &value() __asm__("FUN_084f9d64");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -119,7 +119,7 @@ public:
 
 class CRecorderFunction1546 {
 public:
-    const CMostPayload &value() __asm__("FUN_084f9f48");
+    const CHBMemoryStream &value() __asm__("FUN_084f9f48");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -127,7 +127,7 @@ public:
 
 class CRecorderFunction1547 {
 public:
-    const CMostPayload &value() __asm__("FUN_084fa12c");
+    const CHBMemoryStream &value() __asm__("FUN_084fa12c");
 
     int m_0[83];
     CAmpStreamProperty m_value;
@@ -182,42 +182,42 @@ unsigned char CRecorderFunction1535::value()
     return m_value.rawByteValue();
 }
 
-const CMostPayload &CRecorderFunction1536::value()
+const CHBMemoryStream &CRecorderFunction1536::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1538::value()
+const CHBMemoryStream &CRecorderFunction1538::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1539::value()
+const CHBMemoryStream &CRecorderFunction1539::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1540::value()
+const CHBMemoryStream &CRecorderFunction1540::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1542::value()
+const CHBMemoryStream &CRecorderFunction1542::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1545::value()
+const CHBMemoryStream &CRecorderFunction1545::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1546::value()
+const CHBMemoryStream &CRecorderFunction1546::value()
 {
     return m_value.value();
 }
 
-const CMostPayload &CRecorderFunction1547::value()
+const CHBMemoryStream &CRecorderFunction1547::value()
 {
     return m_value.value();
 }

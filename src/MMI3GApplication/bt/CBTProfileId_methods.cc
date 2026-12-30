@@ -2,7 +2,7 @@
 
 #pragma interface
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class SData {
 public:
@@ -11,14 +11,14 @@ public:
 
 class CBTProfileId {
 public:
-    void update(CMostPayload &payload) __asm__("FUN_08f6d3e0");
+    void update(CHBMemoryStream &payload) __asm__("FUN_08f6d3e0");
 
     short m_0;
     SData m_2;
     SData m_3;
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
     virtual void vf00();
     virtual void vf04();
@@ -28,9 +28,9 @@ public:
     virtual int vf14(SData *, int) const;
 };
 
-int serviceUuid(CMostPayload &) __asm__("FUN_08f6eed0");
+int serviceUuid(CHBMemoryStream &) __asm__("FUN_08f6eed0");
 
-void CBTProfileId::update(CMostPayload &payload)
+void CBTProfileId::update(CHBMemoryStream &payload)
 {
     m_0 = serviceUuid(payload);
     payload.vf14(&m_2, 1);

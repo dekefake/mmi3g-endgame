@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR19ECtemicscpSACValue1=0x089eee58 _ZlsR15CHBOutputStreamRK19ECtemicscpSACValue1=0x089eee76 _ZrsR14CHBInputStreamR19ECtemicscpSACValue2=0x089eee94 _ZlsR15CHBOutputStreamRK19ECtemicscpSACValue2=0x089eeeb2 _ZrsR14CHBInputStreamR20CtemicscpSACResponse=0x089eef5c _ZrsR14CHBInputStreamR9CHBString=0x0807809c _ZlsR15CHBOutputStreamRK20CtemicscpSACResponse=0x089eefdc _ZlsR15CHBOutputStreamRK9CHBString=0x08077954 _ZlsR15CHBOutputStreamRK19CtemicscpSACRequest=0x089ef3d4 _ZrsR14CHBInputStreamR19CtemicscpSACRequest=0x089ef36c */
 #include "ctemicscpSACPayload.h"
 

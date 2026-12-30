@@ -11,7 +11,7 @@ extern const char sourceConnectFile[] __asm__("d_0997f9fc");
 class CSourceConnectMethod : public CLogDevMethod {
 public:
     int setSource(unsigned source) __asm__("FUN_090396e4");
-    int setChannels(const CMostPayload &channels) __asm__("FUN_0903973c");
+    int setChannels(const CHBMemoryStream &channels) __asm__("FUN_0903973c");
     int send() __asm__("FUN_0903e870");
 };
 
@@ -26,14 +26,14 @@ public:
     CGSConnLogDevCtrl(int address, CLogDevDiagnostics *diagnostics);
     virtual ~CGSConnLogDevCtrl();
 
-    int connectSource(CSourceAllocateClient *client, unsigned source, const CMostPayload &channels, int net) __asm__("FUN_090398b8");
+    int connectSource(CSourceAllocateClient *client, unsigned source, const CHBMemoryStream &channels, int net) __asm__("FUN_090398b8");
     int disconnectSource(CSourceAllocateClient *client, unsigned source, int net) __asm__("FUN_09039a50");
 
 private:
     int raiseSourceConnect(CSourceAllocateClient *client, unsigned source, int net) __asm__("FUN_09039794");
     int raiseSourceDisconnect(CSourceAllocateClient *client, unsigned source, int net) __asm__("FUN_09039954");
 
-    CMostPayload m_channels;
+    CHBMemoryStream m_channels;
     CSourceConnectMethod *m_sourceConnect;
     CSourceDisconnectMethod *m_sourceDisconnect;
 };

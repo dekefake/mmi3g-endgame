@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
 #include "CGAllocLogDevCtrl.h"
 
 extern const char processExtDeallocateErrorText[] __asm__("d_0998011c");
@@ -25,7 +25,7 @@ void CGAllocLogDevCtrl::processExtDeallocateError(const CLogDevEvent &)
     trace.error(processExtDeallocateErrorText, m_address, m_source);
     if (m_extDeallocate->isErrorPending()) {
         unsigned char code = m_extDeallocate->errorCode();
-        CMostPayload data = m_extDeallocate->errorData();
+        CHBMemoryStream data = m_extDeallocate->errorData();
         trace.error(processExtDeallocateErrorCodeText, code);
         m_extDeallocate->clear();
         if (m_retries <= deallocateErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {
@@ -58,7 +58,7 @@ void CGAllocLogDevCtrl::processDeallocateError(const CLogDevEvent &)
     trace.error(processDeallocateErrorText, m_address, m_source);
     if (m_deallocate->isErrorPending()) {
         unsigned char code = m_deallocate->errorCode();
-        CMostPayload data = m_deallocate->errorData();
+        CHBMemoryStream data = m_deallocate->errorData();
         trace.error(processDeallocateErrorCodeText, code);
         m_deallocate->clear();
         if (m_retries <= deallocateErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {
@@ -91,7 +91,7 @@ void CGAllocLogDevCtrl::processExtAllocateError(const CLogDevEvent &)
     trace.error(processExtAllocateErrorText, m_address, m_source);
     if (m_extAllocate->isErrorPending()) {
         unsigned char code = m_extAllocate->errorCode();
-        CMostPayload data = m_extAllocate->errorData();
+        CHBMemoryStream data = m_extAllocate->errorData();
         trace.error(processExtAllocateErrorCodeText, code);
         m_extAllocate->clear();
         if (m_retries <= allocateErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {
@@ -125,7 +125,7 @@ void CGAllocLogDevCtrl::processAllocateError(const CLogDevEvent &)
     trace.error(processAllocateErrorText, m_address, m_source);
     if (m_allocate->isErrorPending()) {
         unsigned char code = m_allocate->errorCode();
-        CMostPayload data = m_allocate->errorData();
+        CHBMemoryStream data = m_allocate->errorData();
         trace.error(processAllocateErrorCodeText, code);
         m_allocate->clear();
         if (m_retries <= allocateErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {

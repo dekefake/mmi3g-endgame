@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV31CNavAppAttributeWNavAppListener=0x093ec950 _ZN15CNavAppListenerC2Ev=0x08178e28 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN31CNavAppAttributeWNavAppListenerC1Ev=0x08133980 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV31CNavAppAttributeWNavAppListener=0x093ec950 _ZN15CNavAppListenerC2Ev=0x08178e28 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN31CNavAppAttributeWNavAppListenerC1Ev=0x08133980 */
 
 #pragma interface
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CNavAppListener {
 public:
@@ -24,7 +19,7 @@ public:
     virtual ~CNavAppAttributeWNavAppListener();
 
 private:
-    CMostPayload m_16;
+    CHBMemoryStream m_16;
 };
 
 CNavAppAttributeWNavAppListener::CNavAppAttributeWNavAppListener()

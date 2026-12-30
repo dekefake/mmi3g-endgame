@@ -2,7 +2,7 @@
 #define CDSISTREAM_H
 
 #include "CDSIVector.h"
-#include "CHBIOStream.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 

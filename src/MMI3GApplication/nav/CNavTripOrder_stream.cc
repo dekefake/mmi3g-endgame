@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZNK7CHBListItEixEi=0x080860a8 _ZN7CHBListItE6resizeEiRKt=0x0806b6c8 _ZN7CHBListItE7reserveEi=0x08062744 _ZN7CHBListItE6appendERKt=0x08064768 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZNK7CHBListItEixEi=0x080860a8 _ZN7CHBListItE6resizeEiRKt=0x0806b6c8 _ZN7CHBListItE7reserveEi=0x08062744 _ZN7CHBListItE6appendERKt=0x08064768 */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<unsigned short>;
@@ -21,7 +21,7 @@ bool CNavTripOrder::write(CNavDataBuffer &buffer) const
     return ok;
 }
 
-bool CNavTripOrder::readFromStream(const CMostPayload &payload)
+bool CNavTripOrder::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     CHBByteReader reader(payload);

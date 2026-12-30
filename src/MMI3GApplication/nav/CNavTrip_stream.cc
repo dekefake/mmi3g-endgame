@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec */
 #include "CNavTripSegmentList.h"
 
 void writeFlag(CNavDataBuffer *buffer, int value) __asm__("FUN_08df01a0");
 
-int CNavTrip::readFromStream(const CMostPayload &payload, int hasId)
+int CNavTrip::readFromStream(const CHBMemoryStream &payload, int hasId)
 {
     int ok = 1;
     m_isResolved = 1;

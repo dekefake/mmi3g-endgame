@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN18CNavWayPointFilterD1Ev=0x08e30ab0 _ZTV18CNavWayPointFilter=0x09868aac memcpy=0x08049910 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN18CNavWayPointFilterD1Ev=0x08e30ab0 _ZTV18CNavWayPointFilter=0x09868aac memcpy=0x08049910 */
 #include "CNavWayPointFilter.h"
 
 extern const char sourceFile[] __asm__("s_09868ac8");
@@ -161,7 +161,7 @@ int CNavWayPointFilter::valueAt(int index) const
     return result;
 }
 
-bool CNavWayPointFilter::readFromStream(const CMostPayload &payload)
+bool CNavWayPointFilter::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     CHBByteReader reader(payload);

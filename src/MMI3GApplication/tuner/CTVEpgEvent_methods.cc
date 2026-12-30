@@ -1,9 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN10CTVEpgListC1Ev=0x0847516c _ZN10CTVEwsListC1Ev=0x084754dc _ZN10CTVProgramC1Ev=0x08474848 _ZN10CTVStationC1Ev=0x08474750 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CTVTunerInfoC1Ev=0x08474aec _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN14CTVProgramListC1Ev=0x08475090 _ZN14CTVStationListC1Ev=0x08424b64 _ZN16CSGTVHI01PayloadC1ER15CHBOutputStream=0x08479d54 _ZN16CSGTVHI01PayloadC1Ev=0x084793c0 _ZN16CTVTeletextStateC1Ev=0x08474888 */
-extern const char hbEmptyString[] __asm__("d_09a31390");
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CTVEpgInfoC1Ev=0x084749ec _ZN10CTVEpgListC1Ev=0x0847516c _ZN10CTVEwsListC1Ev=0x084754dc _ZN10CTVProgramC1Ev=0x08474848 _ZN10CTVStationC1Ev=0x08474750 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CTVTunerInfoC1Ev=0x08474aec _ZN13CTVKeyCommandC1Ev=0x084748a6 _ZN14CTVProgramListC1Ev=0x08475090 _ZN14CTVStationListC1Ev=0x08424b64 _ZN16CSGTVHI01PayloadC1ER15CHBOutputStream=0x08479d54 _ZN16CSGTVHI01PayloadC1Ev=0x084793c0 _ZN16CTVTeletextStateC1Ev=0x08474888 */
 
-class CHBOutputStream;
-class CHBInputStream;
+#include "CHBMemoryStream.h"
+
+extern const char hbEmptyString[] __asm__("d_09a31390");
 
 class SNameResolveClientData3 {
 public:
@@ -115,14 +115,6 @@ public:
     char m_data0[32];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data0[28];
-};
-
 class CTVStationList {
 public:
     CTVStationList();
@@ -186,8 +178,10 @@ public:
 
     CTVStation m_0;
     CTVProgramList m_92;
-    CMostPayload m_124;
-    CMostPayload m_152;
+    CHBMemoryStream m_124;
+    int m_148;
+    CHBMemoryStream m_152;
+    int m_176;
     char m_unused180[4];
     CTVStationList m_184;
     CTVEpgList m_208;

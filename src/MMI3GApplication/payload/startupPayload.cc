@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZlsR15CHBOutputStreamRK14EStartupValue1=0x0871e780 _ZrsR14CHBInputStreamR14EStartupValue1=0x0871e79e _ZlsR15CHBOutputStreamRK14EStartupValue2=0x0871e7bc _ZrsR14CHBInputStreamR14EStartupValue2=0x0871e7da _ZrsR14CHBInputStreamR19CSPHStartupResponse=0x0871e900 _ZlsR15CHBOutputStreamRK19CSPHStartupResponse=0x0871e7f8 _ZrsR14CHBInputStreamR18CSPHStartupRequest=0x0871ecc0 _ZlsR15CHBOutputStreamRK18CSPHStartupRequest=0x0871ec70 */
 #include "startupPayload.h"
 

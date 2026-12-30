@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9S08f8307cD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
+
+#include "CHBMemoryStream.h"
 
 int get08ff9278(void *p) __asm__("FUN_08ff9278");
 int get08ff92b2(void *p) __asm__("FUN_08ff92b2");
@@ -17,14 +19,9 @@ void f08f82aa0(char *self, int b)
     }
 }
 
-struct S08f8307c {
-    ~S08f8307c();
-    char m_d[24];
-};
-
 int get08ff9302(void *p) __asm__("FUN_08ff9302");
-S08f8307c mk08f6ee84(void *b) __asm__("FUN_08f6ee84");
-int use08f825c0(int h, const S08f8307c &s) __asm__("FUN_08f825c0");
+CHBMemoryStream mk08f6ee84(void *b) __asm__("FUN_08f6ee84");
+int use08f825c0(int h, const CHBMemoryStream &s) __asm__("FUN_08f825c0");
 int fin08c6d43a(int h) __asm__("FUN_08c6d43a");
 
 void f08f8307c(char *self, void *b) __asm__("FUN_08f8307c");

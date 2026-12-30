@@ -14,7 +14,7 @@ public:
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e31d14");
     CNavTripSegment &operator=(const CNavTripSegment &other) __asm__("FUN_08e31ba0");
     bool setValues(int count, const int *values) __asm__("FUN_08e31b34");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e31bec");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e31bec");
 
 private:
     CNavLocationDescription m_location;
@@ -34,7 +34,7 @@ public:
     void clear() __asm__("FUN_08e32248");
     const CNavTripSegment &at(int index) const __asm__("FUN_08e32040");
     CNavTripSegment &operator[](int index) __asm__("FUN_08e32594");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3247c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3247c");
 
 private:
     CNavTripSegment m_default;
@@ -46,7 +46,7 @@ public:
     CNavTrip();
     virtual ~CNavTrip();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e34c3c");
-    int readFromStream(const CMostPayload &payload, int hasId) __asm__("FUN_08e34b28");
+    int readFromStream(const CHBMemoryStream &payload, int hasId) __asm__("FUN_08e34b28");
 
 private:
     int m_id;

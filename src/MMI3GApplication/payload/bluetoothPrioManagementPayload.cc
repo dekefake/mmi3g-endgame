@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR30EBluetoothPrioManagementValue1=0x0913c5a2 _ZlsR15CHBOutputStreamRK30EBluetoothPrioManagementValue1=0x0913c584 _ZrsR14CHBInputStreamR30EBluetoothPrioManagementValue2=0x0913c5de _ZlsR15CHBOutputStreamRK30EBluetoothPrioManagementValue2=0x0913c5c0 _ZlsR15CHBOutputStreamRK30EBluetoothPrioManagementValue3=0x0913cb6c _ZrsR14CHBInputStreamR30EBluetoothPrioManagementValue3=0x0913cb8a _ZlsR15CHBOutputStreamRK34CSPHBluetoothPrioManagementRequest=0x0913cba8 _ZrsR14CHBInputStreamR34CSPHBluetoothPrioManagementRequest=0x0913cc04 */
 #include "bluetoothPrioManagementPayload.h"
 

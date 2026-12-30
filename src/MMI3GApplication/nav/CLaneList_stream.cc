@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN10CLaneEntryC1Ev=0x08e3c57c _ZN10CLaneEntryD1Ev=0x08e3c5b8 _ZN7CHBListI10CLaneEntryED1Ev=0x08e3c7d0 _ZNK7CHBListI10CLaneEntryEixEi=0x08d76488 _ZN7CHBListI10CLaneEntryE6appendERKS0_=0x081ef9fc _ZN7CHBListIhE6resizeEiRKh=0x08066840 _ZN7CHBListIhE6appendERKh=0x08066ae0 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN10CLaneEntryC1Ev=0x08e3c57c _ZN10CLaneEntryD1Ev=0x08e3c5b8 _ZN7CHBListI10CLaneEntryED1Ev=0x08e3c7d0 _ZNK7CHBListI10CLaneEntryEixEi=0x08d76488 _ZN7CHBListI10CLaneEntryE6appendERKS0_=0x081ef9fc _ZN7CHBListIhE6resizeEiRKh=0x08066840 _ZN7CHBListIhE6appendERKh=0x08066ae0 _ZdaPv=0x0807e79c */
 #include "CHBList.h"
 #include "navStreamObject.h"
 
@@ -12,7 +12,7 @@ public:
     virtual ~CLaneDirections();
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const;
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3da00");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3da00");
 
 private:
     CHBList<unsigned char> m_directions;
@@ -25,7 +25,7 @@ public:
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const;
     CLaneEntry &operator=(const CLaneEntry &other) __asm__("FUN_081d05d0");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3c620");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3c620");
     bool writeLane(CNavDataBuffer &buffer) const __asm__("FUN_08e3c6ac");
 
 private:
@@ -41,7 +41,7 @@ public:
     virtual ~CLaneList();
     virtual bool read(CNavDataBuffer &buffer);
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3c9c4");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3c8c4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3c8c4");
 
 private:
     CHBList<CLaneEntry> m_lanes;
@@ -50,7 +50,7 @@ private:
 template CHBList<CLaneEntry>::~CHBList();
 extern template struct CHBList<CLaneEntry>;
 
-bool CLaneEntry::readFromStream(const CMostPayload &payload)
+bool CLaneEntry::readFromStream(const CHBMemoryStream &payload)
 {
     unsigned char value;
     CHBByteReader reader(payload);
@@ -64,7 +64,7 @@ bool CLaneEntry::readFromStream(const CMostPayload &payload)
     return isRead;
 }
 
-bool CLaneList::readFromStream(const CMostPayload &payload)
+bool CLaneList::readFromStream(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     clearLanes(&m_lanes);
@@ -102,7 +102,7 @@ bool CLaneList::write(CNavDataBuffer &buffer) const
     return isWritten;
 }
 
-bool CLaneDirections::readFromStream(const CMostPayload &payload)
+bool CLaneDirections::readFromStream(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     m_directions.resize(0, 0);

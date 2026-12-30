@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
-/* asmtree-syms: _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16CHBListContainerC1Eiii=0x0805f3bc _ZN16CHBErrorReceiverC1Eii=0x0806b940 _ZN17CHBTraceScopeInfoC1EPKca=0x080795f8 _ZN12CMostPayloadC1Ei=0x0807dc60 _ZN12CMostInitObjC1Ev=0x08099de8 _ZTV15CHBFunctionBase=0x093d8398 _ZN15CHBFunctionBaseC2Ev=0x08099e08 */
+/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16CHBListContainerC1Eiii=0x0805f3bc _ZN16CHBErrorReceiverC1Eii=0x0806b940 _ZN17CHBTraceScopeInfoC1EPKca=0x080795f8 _ZN12CMostInitObjC1Ev=0x08099de8 _ZTV15CHBFunctionBase=0x093d8398 _ZN15CHBFunctionBaseC2Ev=0x08099e08 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CMapviewerInitObj {
 public:
@@ -53,12 +55,6 @@ public:
     short registerInfo(CHBTraceScopeInfo *info) __asm__("FUN_08095908");
 };
 
-class CMostPayload {
-public:
-    CMostPayload(int size);
-    int m_data[6];
-};
-
 class CMostInitObj {
 public:
     CMostInitObj();
@@ -76,9 +72,9 @@ public:
     short m_16;
     int m_20;
     signed char m_24;
-    CMostPayload m_payloadA;
+    CHBMemoryStream m_payloadA;
     signed char m_52;
-    CMostPayload m_payloadB;
+    CHBMemoryStream m_payloadB;
     int m_80;
     int m_84;
     int m_88;

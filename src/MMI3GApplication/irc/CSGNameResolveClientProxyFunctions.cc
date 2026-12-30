@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CTVSignal;
 
-class CHBOutputStream {
-public:
-    CHBOutputStream &operator<<(const unsigned char &) __asm__("FUN_0805e97e");
-};
+#include "CHBMemoryStream.h"
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
+
+class CTVSignal;
 
 class CNavStateWriter : public CHBOutputStream {
 public:

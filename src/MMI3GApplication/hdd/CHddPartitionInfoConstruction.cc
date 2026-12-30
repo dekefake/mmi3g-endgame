@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHddPartitionD1Ev=0x08539384 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN15CHddTemperatureC1ERKS_=0x085393dc _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddDiagnosticsD1Ev=0x08539728 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN18CHddTimingSettingsD1Ev=0x08539974 _ZN12CMostPayloadC2Ei=0x0807dc60 _ZN12CHddSmartLogC1Ev=0x08539984 _ZN12CMostPayloadD2Ev=0x0807d524 _ZN12CHddSmartLogD1Ev=0x085399a8 _ZN21CHddPartitionInfoDataC1Ev=0x08539acc _ZN17CHddPartitionInfoC1Ev=0x08539b5c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHddPartitionD1Ev=0x08539384 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN15CHddTemperatureC1ERKS_=0x085393dc _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddDiagnosticsD1Ev=0x08539728 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN18CHddTimingSettingsD1Ev=0x08539974 _ZN15CHBMemoryStreamC2Ei=0x0807dc60 _ZN12CHddSmartLogC1Ev=0x08539984 _ZN15CHBMemoryStreamD2Ev=0x0807d524 _ZN12CHddSmartLogD1Ev=0x085399a8 _ZN21CHddPartitionInfoDataC1Ev=0x08539acc _ZN17CHddPartitionInfoC1Ev=0x08539b5c */
 #include "CHBString.h"
 
 class CHddDiagnostics {
@@ -42,15 +42,15 @@ public:
     CHddPartitionInfoData m_20;
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    CMostPayload(int value);
-    ~CMostPayload();
+    CHBMemoryStream(int value);
+    ~CHBMemoryStream();
 
     int m_0[6];
 };
 
-class CHddSmartLog : public CMostPayload {
+class CHddSmartLog : public CHBMemoryStream {
 public:
     CHddSmartLog();
     ~CHddSmartLog();
@@ -121,7 +121,7 @@ CHddTimingSettings::~CHddTimingSettings()
 }
 
 CHddSmartLog::CHddSmartLog()
-    : CMostPayload(0)
+    : CHBMemoryStream(0)
 {
     m_24 = 515;
 }

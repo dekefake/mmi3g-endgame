@@ -13,7 +13,7 @@ private:
     CHBBuffer *m_object;
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
     void release() __asm__("FUN_0807d4a0");
 
@@ -27,7 +27,7 @@ CHBBufferPointer::~CHBBufferPointer()
         m_object->release();
 }
 
-void CMostPayload::release()
+void CHBMemoryStream::release()
 {
     if (m_object) {
         m_object->release();

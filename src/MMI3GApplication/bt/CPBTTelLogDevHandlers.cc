@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CBtTelSnapshotC1ERKS_=0x0807d454 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern char s_emptyStringBuf[] __asm__("d_09a31390");
 
@@ -8,11 +9,6 @@ struct SBtFormattedString {
     char *m_data;
     int format(const char *fmt, int value) __asm__("FUN_080786c8");
     void destroy() __asm__("FUN_08077774");
-};
-
-struct CBtTelSnapshot {
-    char m_data[64];
-    CBtTelSnapshot(const CBtTelSnapshot &other);
 };
 
 struct SBtTelEvent {
@@ -55,7 +51,7 @@ public:
     void handleToggleFlag(int *value) __asm__("FUN_08408bac");
     void handleModeSelect(int *value) __asm__("FUN_08408cf4");
     void cleanup() __asm__("FUN_08409c0c");
-    CBtTelSnapshot snapshot() __asm__("FUN_08409f6c");
+    CHBMemoryStream snapshot() __asm__("FUN_08409f6c");
     void onEvent(SBtTelEvent *event) __asm__("FUN_0840a1f8");
     int mapMode(int mode) __asm__("FUN_0840db2c");
 
@@ -79,7 +75,7 @@ private:
     int m_12;
     int m_target;
     char m_20[16];
-    CBtTelSnapshot m_snapshot;
+    CHBMemoryStream m_snapshot;
 };
 
 void CPBTTelLogDevListener::handleIndexedValue(int index, int *value)
@@ -182,7 +178,7 @@ void CPBTTelLogDevListener::cleanup()
     releaseMostTelCtrl(getMostTelCtrl(m_owner));
 }
 
-CBtTelSnapshot CPBTTelLogDevListener::snapshot()
+CHBMemoryStream CPBTTelLogDevListener::snapshot()
 {
     return m_snapshot;
 }

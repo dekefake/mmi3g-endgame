@@ -37,7 +37,7 @@ public:
     CBTCompleteList &operator=(CBTCompleteList &btCompleteList) __asm__("FUN_08f6e4dc");
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
     virtual void v0();
     virtual void v1();
@@ -78,7 +78,7 @@ extern const char sEventABActiveProfilePidFlag[] __asm__("s_09967b48");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 void handle(CBTProfileIdList *, int, CBTProfileId *) __asm__("FUN_08f6dcb4");
 int assign(CBTCompleteList *, CBTCompleteList *) __asm__("FUN_08f6e49c");
-unsigned short serviceUuid(CMostPayload &mostPayload) __asm__("FUN_08f6eed0");
+unsigned short serviceUuid(CHBMemoryStream &mostPayload) __asm__("FUN_08f6eed0");
 
 void CBTServiceClassList::clear()
 {
@@ -99,7 +99,7 @@ CBTCompleteList &CBTCompleteList::operator=(CBTCompleteList &btCompleteList)
     return *this;
 }
 
-unsigned short serviceUuid(CMostPayload &mostPayload)
+unsigned short serviceUuid(CHBMemoryStream &mostPayload)
 {
     CBTDeviceClassData btDeviceClassData;
     mostPayload.v5(&btDeviceClassData, 2);

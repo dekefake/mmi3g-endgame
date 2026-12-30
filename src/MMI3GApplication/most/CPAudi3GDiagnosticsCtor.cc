@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -48,13 +49,6 @@ struct CReportData {
     unsigned char m_3;
     unsigned char m_4;
     CChannelList m_8;
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-private:
-    int m_0[6];
 };
 
 class CDiagnosticsLog {

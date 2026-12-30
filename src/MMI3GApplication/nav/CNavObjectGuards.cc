@@ -12,7 +12,7 @@ class CGNavDevFunctions;
 class CGNavDevFunctionsRef;
 class CGNavDevNotifications;
 class CGNavDevNotifiedFunction;
-class CMostPayload;
+class CHBMemoryStream;
 class CPNavPersistenceStoragePersistency;
 class CPersistencyPayload;
 class CRoutePart;
@@ -101,9 +101,9 @@ public:
     CGNavDevNotifiedFunction *find(int functionId) __asm__("FUN_08d89134");
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    CMostPayload &operator=(const CMostPayload &other) __asm__("FUN_0807d6b4");
+    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
 
     int m_0;
 };
@@ -112,14 +112,14 @@ class CPersistencyPayload {
 public:
     int size() const { return m_16; }
 
-    CMostPayload m_0;
+    CHBMemoryStream m_0;
     int m_4[3];
     int m_16;
 };
 
 class CPNavPersistenceStoragePersistency {
 public:
-    int readStream(CMostPayload &stream) __asm__("FUN_08f768ac");
+    int readStream(CHBMemoryStream &stream) __asm__("FUN_08f768ac");
 
     int m_0[36];
     CPersistencyPayload m_144;
@@ -201,7 +201,7 @@ char CSecBufferText::vf38()
     return m_8[textLength(m_8) - 1];
 }
 
-int CPNavPersistenceStoragePersistency::readStream(CMostPayload &stream)
+int CPNavPersistenceStoragePersistency::readStream(CHBMemoryStream &stream)
 {
     const CPersistencyPayload &payload = m_144;
     if (!payload.size())

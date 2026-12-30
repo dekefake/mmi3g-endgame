@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CAmpResolverC1Ev=0x0836d98c _ZTV12CAmpResolver=0x09497148 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CAmpResolverC1Ev=0x0836d98c _ZTV12CAmpResolver=0x09497148 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-    CMostPayload();
-
-    int m_pad[6];
-};
 
 class CAmpResolver {
 public:
@@ -66,7 +59,7 @@ int set(CAmpSendTargetSubwooferSetGet2Data *ampSendTargetSubwooferSetGet2Data) _
 void update(CAudioMngPersistenceData *audioMngPersistenceData)
 {
     if (audioMngPersistenceData->m_value)
-        CMostPayload mostPayload;
+        CHBMemoryStream mostPayload;
 }
 
 CAmpResolver::CAmpResolver()

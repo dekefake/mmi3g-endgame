@@ -3,6 +3,7 @@
 #pragma interface
 #define CHBSTRING_IMPL
 #include "CHBString.h"
+#include "CHBIOStream.h"
 
 extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" void *memset(void *to, int value, unsigned size);
@@ -40,15 +41,6 @@ public:
 
 private:
     CHBBuffer *m_buffer;
-};
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int hasData(int timeout);
-    virtual void vf12();
-    virtual void vf16();
-    virtual int read(void *data, unsigned size);
 };
 
 class CHBMemoryStream {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9S08425208C1Ev=0x0807dd08 _ZN9S08425208D1Ev=0x0807d524 _ZN9S08425464C1Ev=0x08424b64 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9S08425464C1Ev=0x08424b64 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 void getv(const char *a, const char *b, int *out) __asm__("FUN_0807c07c");
 
@@ -154,26 +155,20 @@ char *f08425180(char *self)
     return self;
 }
 
-class S08425208 {
-public:
-    S08425208();
-    ~S08425208();
-    char m[24];
-};
-void gets08425208(const char *a, const char *b, S08425208 *out) __asm__("FUN_0807c0dc");
+void gets08425208(const char *a, const char *b, CHBMemoryStream *out) __asm__("FUN_0807c0dc");
 extern const CHBTraceInfo ti08425208 __asm__("d_09cdb918");
 extern char oa08425208[] __asm__("d_09cdb7d4");
 extern char ob08425208[] __asm__("d_09cdb7c4");
 extern const char str08425208[] __asm__("s_0950f4f4");
 char *look08425208(const char *s) __asm__("FUN_08477f60");
-void set08425208(char *o, const S08425208 &x) __asm__("FUN_084781a4");
+void set08425208(char *o, const CHBMemoryStream &x) __asm__("FUN_084781a4");
 void fin08425208(char *o) __asm__("FUN_08477fa4");
 char *f08425208(char *self) __asm__("FUN_08425208");
 
 char *f08425208(char *self)
 {
     CHBTrace trace(&ti08425208);
-    S08425208 s;
+    CHBMemoryStream s;
     gets08425208(oa08425208, ob08425208, &s);
     char *o = look08425208(str08425208);
     if (o) {

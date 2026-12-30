@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadD1Ev=0x0807d524 _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN11CMostHandleD1Ev=0x08defd54 _ZN19SNavVehiclePositionD1Ev=0x081d5c24 _ZN22SNavCarDisplayPositionD1Ev=0x081d5d0c _ZN22SNavPositionAttributesD1Ev=0x081d5c68 _ZN14SNavLocRawdataD1Ev=0x081d5b30 _ZN15SNavGpsAccuracyD1Ev=0x081d5a40 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN15SNavGpsPositionD2Ev=0x08e3cab0 _ZN22CSNCNavPositioningDataD1Ev=0x081d720c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN11CMostHandleD1Ev=0x08defd54 _ZN19SNavVehiclePositionD1Ev=0x081d5c24 _ZN22SNavCarDisplayPositionD1Ev=0x081d5d0c _ZN22SNavPositionAttributesD1Ev=0x081d5c68 _ZN14SNavLocRawdataD1Ev=0x081d5b30 _ZN15SNavGpsAccuracyD1Ev=0x081d5a40 _ZN14CNavDataBufferD1Ev=0x08defea8 _ZN15SNavGpsPositionD2Ev=0x08e3cab0 _ZN22CSNCNavPositioningDataD1Ev=0x081d720c */
+
+#include "CHBMemoryStream.h"
 
 class CMostHandle {
 public:
     ~CMostHandle();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -92,7 +87,7 @@ private:
     int m_260[2];
     CNavTripStart m_268;
     int m_272[16];
-    CMostPayload m_336;
+    CHBMemoryStream m_336;
 };
 
 CSNCNavPositioningData::~CSNCNavPositioningData()

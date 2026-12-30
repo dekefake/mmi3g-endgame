@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN11CMostHeaderC1ERKS_=0x0808cd84 _ZN11CMostHeaderC1ERK12CMostAddressRK15CHBMemoryStreamii=0x0808cd48 _ZN11CMostHeaderD1Ev=0x0808cdc0 _ZN12CMostAddressC1Etiiiit=0x0808d18c _ZN12CMostAddressD1Ev=0x0808d21c _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN15CHBQueueAddressC1Eti=0x08073d1c */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -14,38 +15,6 @@ extern const char msgNotificationError[] __asm__("d_095e5084");
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 int hbThreadId() __asm__("FUN_08083014");
-
-class CHBInputStream {
-public:
-    virtual void i0();
-    virtual void i1();
-    virtual void i2();
-    virtual void i3();
-    virtual void i4();
-    virtual int read(void *data, int size);
-};
-
-class CHBOutputStream {
-public:
-    virtual void o0();
-    virtual void o1();
-    virtual void o2();
-    virtual void o3();
-    virtual void o4();
-    virtual int write(const void *data, int size);
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream();
-    ~CHBMemoryStream();
-    int size() const { return m_16; }
-
-private:
-    int m_8[2];
-    int m_16;
-    int m_20;
-};
 
 class CMostAddress {
 public:
